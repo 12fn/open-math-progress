@@ -1,0 +1,17 @@
+import Mathlib
+#check ZMod.natCast_eq_natCast_iff
+#check Nat.ModEq.eq_of_lt_of_lt
+#check Nat.Coprime.mul_dvd_of_dvd_of_dvd
+#check IsCoprime.mul_dvd
+#check Nat.Prime.coprime_iff_not_dvd
+#check Nat.coprime_primes
+#check Nat.not_prime_mul
+#check Nat.not_prime_of_dvd_of_ne
+#check Nat.Prime.not_dvd_one
+#check Nat.Coprime.isCoprime
+#check Finset.sum_ite_eq'
+#check Finset.sum_ite_eq
+#check Nat.exists_prime_gt_modEq_one
+#check Nat.even_iff
+#check Nat.odd_iff
+#check Nat.ModEq.symm

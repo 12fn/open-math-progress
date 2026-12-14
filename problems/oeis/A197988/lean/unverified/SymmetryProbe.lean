@@ -1,0 +1,10 @@
+import RimSymmetry
+#check Equiv.Perm.subtypePerm
+#check Equiv.Perm.subtypePermHom
+#check Fintype.equivFin
+#check Equiv.Perm.sumCongrHom
+#check Equiv.Perm.sumCongr
+#check Equiv.Perm.eq_one_iff
+#check Equiv.Perm.pow_apply_eq_self_of_apply_eq_self
+#check Nat.card_pos_iff
+#check Fintype.card_congr

@@ -1,0 +1,12 @@
+import Mathlib
+#check Nat.Coprime.dvd_of_dvd_mul_right
+#check Nat.Coprime.dvd_of_dvd_mul_left
+#check Nat.dvd_add_iff_left
+#check Nat.dvd_add_iff_right
+#check Odd.coprime_two_right
+#check Odd.coprime_two_left
+#check Nat.Coprime.pow_left
+#check Nat.even_iff
+#check Nat.odd_iff
+#check Nat.dvd_mul_right
+#check Nat.mul_dvd_mul_left

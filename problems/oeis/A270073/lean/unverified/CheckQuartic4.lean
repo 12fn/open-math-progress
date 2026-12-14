@@ -1,0 +1,13 @@
+import QSelect4
+#check ZMod.exists_sq_eq_two_iff
+#check ZMod.exists_sq_eq_neg_three_iff
+#check Nat.Prime.dvd_prime
+#check Nat.prime_dvd_prime_iff_eq
+#check Int.natCast_dvd_natCast
+#check Int.pow_dvd_pow_iff
+#check IsSquare.of_mul_isSquare
+#check IsSquare.div
+#check IsSquare.mul
+#check IsSquare.neg
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check Nat.dvd_prime

@@ -1,0 +1,12 @@
+import Extent
+#check Real.exists_rat_eq_convergent
+#check Rat.den_div_eq_of_coprime
+#check Rat.den_div_dvd
+#check Rat.den_dvd
+#check Rat.den_dvd_iff
+#check Rat.den_div_le
+#check Rat.den_dvd_of_mul_eq_one
+#check Rat.mul_den_eq_num
+#check Rat.den_dvd_iff_mul_eq_int
+#check Rat.den_div_intCast_dvd
+#check Rat.den_div_natCast_dvd

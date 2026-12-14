@@ -1,0 +1,10 @@
+import Mathlib
+#check Nat.exists_infinite_primes
+#check Nat.Prime.dvd_finset_prod_iff
+#check Nat.Prime.dvd_of_dvd_pow
+#check Finset.sum_le_sum_of_subset_of_nonneg
+#check Finset.single_le_sum
+#check Nat.le_of_dvd
+#check List.mem_append_left
+#check Nat.sInf_mem
+#check Nat.sInf_le

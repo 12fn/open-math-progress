@@ -1,0 +1,1 @@
+-- oeis-a251618: no Lean lemmas proved (triage only; see note.md).

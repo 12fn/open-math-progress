@@ -1,0 +1,16 @@
+import Mathlib
+#check ZMod.val_natCast
+#check ZMod.natCast_zmod_val
+#check ZMod.natCast_eq_zero_iff
+#check ZMod.intCast_eq_intCast_iff
+#check ZMod.natCast_eq_natCast_iff
+#check ZMod.val_lt
+#check Int.ModEq.mul_right_cancel'
+#check Int.ModEq.mul_right
+#check Int.ModEq.mul_left'
+#check Nat.mod_add_div
+#check Nat.mod_add_div'
+#check Nat.div_eq_of_lt_le
+#check Int.ModEq.mul_left_cancel_iff
+#check Int.ModEq.mul_right_cancel_iff
+#check Nat.mod_lt

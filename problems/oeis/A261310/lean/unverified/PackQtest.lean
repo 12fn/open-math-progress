@@ -1,0 +1,26 @@
+import Volume
+open Finset
+#check Nat.factorization_le_iff_dvd
+#check Nat.dvd_iff_prime_pow_dvd_dvd
+#check Nat.factorization_prod
+#check Nat.factorization_gcd
+#check Nat.factorization_pow
+#check Nat.factorization_mul
+#check Nat.factorization_le_iff_dvd
+#check Nat.factorization_le_iff_dvd'
+#check Nat.factorization_le_of_dvd
+#check Finsupp.le_def
+#check Finset.sum_product
+#check Finset.sum_comm
+#check Finset.sum_filter
+#check Finsupp.sum_apply
+#check Finset.card_filter
+#check Finset.sum_ite
+#check Finset.sum_boole
+#check Finset.prod_le_prod'
+#check Nat.gcd_pos_of_pos_left
+#check Nat.eq_of_dvd_of_div_eq_one
+#check Nat.le_of_dvd
+#check Nat.factorization_prod_apply
+#check Nat.factorization_mul_apply
+

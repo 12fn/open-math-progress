@@ -1,0 +1,10 @@
+import Symmetric3
+#check padicValNat.mul
+#check padicValNat.eq_zero_of_not_dvd
+#check Nat.eq_sq_add_sq_iff
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check ZMod.intCast_eq_zero_iff_dvd
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check Nat.isUnit_iff
+#check Int.natCast_dvd_natCast
+#check ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_three

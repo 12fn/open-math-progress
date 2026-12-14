@@ -1,0 +1,7 @@
+import Anchor
+open OMA.A274721
+set_option maxRecDepth 3000 in
+theorem initial : checks 17 [2,4,7,13,23,40,71,125,220,388,684,1204,2119,3731,6568,
+  11167,18985,32276,54870,93280,158577,269582,458291,779096,1324464,2251590,3827704,
+  4200000,7000000,12000000] 2 38 = true := by decide +kernel
+#print axioms initial

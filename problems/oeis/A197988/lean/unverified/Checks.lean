@@ -1,0 +1,10 @@
+import Basic
+#check Relation.ReflTransGen.head
+#check Relation.ReflTransGen.tail
+#check Relation.ReflTransGen.symm
+#check Relation.ReflTransGen.symmetric
+#check Relation.ReflTransGen.single
+#check Finite.of_injective
+#check Nat.strong_induction_on
+#check Finset.card_erase_add_one
+#check Finset.sum_filter_add_sum_filter_not

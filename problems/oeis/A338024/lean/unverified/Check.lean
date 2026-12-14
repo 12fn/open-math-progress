@@ -1,0 +1,14 @@
+import Mathlib
+#check Fin.addCases
+#check Fin.natAdd_lt_natAdd_iff
+#check Fin.castAdd_lt_natAdd
+#check Fin.castAdd_inj
+#check Fin.natAdd_inj
+#check List.length_filterMap
+#check List.countP_cons
+#check List.all_eq_true
+#check List.sum_cons
+#check Function.update_comp_eq_of_injective
+#check Function.comp_update
+#check Fin.sum_univ_add
+#print Fin.addCases

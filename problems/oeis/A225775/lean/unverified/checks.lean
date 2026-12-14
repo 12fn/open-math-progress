@@ -1,0 +1,15 @@
+import Mathlib
+#check Nat.even_mul_succ_self
+#check Nat.two_dvd_mul_add_one
+#check Nat.mul_div_cancel'
+#check Nat.mul_div_cancel_left
+#check Finset.sum_range_id
+#check Nat.div_mul_cancel
+#check Nat.mul_div_cancel
+#check Nat.div_add_div_same
+#check Nat.prime_def_lt
+#check Nat.Prime.divisors
+#check Finset.sum_le_sum_of_subset
+#check Nat.sum_divisors_prime
+#check Nat.sum_divisors_eq_sum_properDivisors_add_self
+#check Nat.sum_properDivisors_pos

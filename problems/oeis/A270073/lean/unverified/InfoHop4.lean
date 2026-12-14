@@ -1,0 +1,9 @@
+import CircBackIff4
+#check Nat.card_sigma
+#check Fintype.card_subtype_compl
+#check Fintype.card_subtype_neq
+#check Nat.card_congr
+#check Nat.card_subtype_compl
+#check Fintype.card_sigma
+#check Finite.of_equiv
+#check Nat.card_eq_fintype_card

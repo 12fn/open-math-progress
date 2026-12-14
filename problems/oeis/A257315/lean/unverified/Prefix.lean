@@ -1,0 +1,179 @@
+import Base
+namespace Shift32.Prefix
+open OMA.S_oeis_a257315 OMA.R_oeis_a257315_R1
+
+def checkDiv (x : ℕ) : ℕ → ℕ → Bool
+  | 0, d => decide (x < d*d)
+  | k+1, d => if x < d*d then true else
+    if x%d == 0 then false else checkDiv x k (d+1)
+
+def primeTest (x : ℕ) : Bool := decide (2 ≤ x) && checkDiv x x 2
+
+lemma checkDiv_spec (x k d : ℕ) (hd : 2 ≤ d) (hk : x ≤ d+k) :
+    checkDiv x k d = true ↔ ∀ e : ℕ, d ≤ e → e*e ≤ x → ¬ e ∣ x := by
+  induction k generalizing d with
+  | zero =>
+    have ht : x < d*d := by nlinarith
+    simp only [checkDiv,decide_eq_true_eq,ht,true_iff]
+    intro e he hsq
+    exact (ht.not_ge ((Nat.mul_self_le_mul_self he).trans hsq)).elim
+  | succ k ih =>
+    rw [checkDiv]
+    split
+    next ht =>
+      simp only [true_iff]
+      intro e he hsq
+      exact (ht.not_ge ((Nat.mul_self_le_mul_self he).trans hsq)).elim
+    next ht =>
+      split
+      next hm =>
+        simp only [Bool.false_eq_true,false_iff]
+        exact fun h => h d le_rfl (le_of_not_gt ht) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp hm))
+      next hm =>
+        rw [ih (d+1) (by omega) (by omega)]
+        constructor
+        · intro h e he hsq
+          rcases he.eq_or_lt with rfl | hgt
+          · exact fun he => hm (beq_iff_eq.mpr (Nat.mod_eq_zero_of_dvd he))
+          exact h e hgt hsq
+        · exact fun h e he => h e (by omega)
+
+lemma primeTest_spec (x : ℕ) : primeTest x = true ↔ x.Prime := by
+  rw [primeTest,Bool.and_eq_true,decide_eq_true_eq,checkDiv_spec _ _ _ le_rfl (by omega)]
+  constructor
+  · rintro ⟨hx,h⟩
+    by_contra hno
+    have hp := Nat.minFac_prime (by omega : x ≠ 1)
+    have hs := Nat.minFac_sq_le_self (by omega : x > 0) hno
+    rw [pow_two] at hs
+    exact h _ hp.two_le hs (Nat.minFac_dvd _)
+  · intro hp
+    refine ⟨hp.two_le,?_⟩
+    intro e he hsq hd
+    rcases hp.eq_one_or_self_of_dvd e hd with h | rfl
+    · omega
+    nlinarith
+
+def multiples (l : List ℕ) (f : ℕ) : ℕ → Bool
+  | 0 => true
+  | k+1 => (!primeTest (f*(k+1)-32) || l.contains (f*(k+1))) && multiples l f k
+
+lemma multiples_spec {l : List ℕ} {f k : ℕ} (h : multiples l f k = true) :
+    ∀ t, 1 ≤ t → t ≤ k → (f*t-32).Prime → f*t ∈ l := by
+  induction k with
+  | zero => intro t ht hl; omega
+  | succ k ih =>
+    rw [multiples,Bool.and_eq_true] at h
+    intro t ht hl hp
+    rcases hl.eq_or_lt with rfl | hlt
+    · have hx := h.1
+      simpa [(primeTest_spec _).mpr hp] using hx
+    exact ih h.2 t ht (by omega) hp
+
+def stepTest (l : List ℕ) (fs : List ℕ) (m : ℕ) : Bool :=
+  (fs.prod == l.headI) && fs.all primeTest && primeTest (m-32) &&
+  !(l.contains m) && decide (1 < Nat.gcd m l.headI) &&
+  fs.all (fun f => multiples l f ((m-1)/f))
+
+lemma factor_mem {q : ℕ} (hq : q.Prime) {fs : List ℕ}
+    (hp : fs.all primeTest = true) (hd : q ∣ fs.prod) : q ∈ fs := by
+  induction fs with
+  | nil =>
+    have h := Nat.eq_one_of_dvd_one (by simpa using hd : q ∣ 1)
+    exact (hq.ne_one h).elim
+  | cons f fs ih =>
+    rw [List.prod_cons] at hd
+    rw [List.all_cons,Bool.and_eq_true] at hp
+    rcases hq.dvd_mul.mp hd with h | h
+    · exact List.mem_cons.mpr (.inl ((Nat.prime_dvd_prime_iff_eq hq
+        ((primeTest_spec f).mp hp.1)).mp h))
+    exact List.mem_cons.mpr (.inr (ih hp.2 h))
+
+lemma stepTest_spec {n m : ℕ} {fs : List ℕ} (hn : 2 ≤ n)
+    (h : stepTest (L (n-1)) fs m = true) : a (n+1) = m := by
+  simp only [stepTest,Bool.and_eq_true,beq_iff_eq,Bool.not_eq_true',
+    decide_eq_true_eq,primeTest_spec] at h
+  obtain ⟨⟨⟨⟨⟨he,hfs⟩,hp⟩,hnmem⟩,hg⟩,hcheck⟩ := h
+  obtain ⟨hnew,hgcd,hmin⟩ := a_step_props hn
+  have h2 := hp.two_le
+  have hle := hmin m ⟨m-32,hp,by omega⟩ (by simpa using hnmem) hg
+  apply hle.eq_or_lt.resolve_right
+  intro hlt
+  let g := Nat.gcd (a (n+1)) (a n)
+  have hgp : 1 < g := hgcd
+  let q := g.minFac
+  have hq : q.Prime := Nat.minFac_prime (by omega)
+  have hd : q ∣ a n := dvd_trans (Nat.minFac_dvd g) (Nat.gcd_dvd_right _ _)
+  have hfsq : q ∈ fs := factor_mem hq hfs (by rw [he]; exact hd)
+  have hc := List.all_eq_true.mp hcheck q hfsq
+  have hd' : q ∣ a (n+1) := dvd_trans (Nat.minFac_dvd g) (Nat.gcd_dvd_left _ _)
+  obtain ⟨t,ht⟩ := hd'
+  have hy := (a_odd_and_ge_35 (by omega : 2 ≤ n+1)).2
+  have ht1 : 1 ≤ t := by by_contra! h0; rw [show t = 0 by omega,mul_zero] at ht; omega
+  have htk : t ≤ (m-1)/q :=
+    (Nat.le_div_iff_mul_le hq.pos).mpr (by rw [Nat.mul_comm]; omega)
+  apply hnew
+  rw [ht]
+  apply multiples_spec hc t ht1 htk
+  rw [← ht]
+  exact sub_32_mapsTo (Set.mem_Ici.mpr (by omega : 1 ≤ n+1))
+
+abbrev Trace := List (List ℕ × ℕ)
+
+def checkTrace : List ℕ → Trace → Bool
+  | _, [] => true
+  | l, (fs,m)::xs => stepTest l fs m && checkTrace (m::l) xs
+
+lemma follows {n : ℕ} (hn : 2 ≤ n) :
+    L n = a (n+1) :: L (n-1) := by
+  obtain ⟨k,rfl⟩ : ∃ k, n = k+2 := ⟨n-2,by omega⟩
+  simp [L,a]
+
+lemma trace_spec {n : ℕ} (hn : 2 ≤ n) {t : Trace}
+    (h : checkTrace (L (n-1)) t = true) :
+    ∀ m ∈ t.map Prod.snd, ∃ i, n < i ∧ i ≤ n+t.length ∧ a i = m := by
+  induction t generalizing n with
+  | nil => simp
+  | cons entry t ih =>
+    obtain ⟨fs,y⟩ := entry
+    rw [checkTrace,Bool.and_eq_true] at h
+    have he := stepTest_spec hn h.1
+    have hl : L (n+1-1) = y :: L (n-1) := by rw [Nat.add_sub_cancel,follows hn,he]
+    have ht := h.2
+    rw [← hl] at ht
+    intro m hm
+    simp only [List.map_cons,List.mem_cons] at hm
+    rw [List.length_cons]
+    rcases hm with rfl | hm
+    · exact ⟨n+1,by omega,by omega,he⟩
+    obtain ⟨i,hi,hj,ha⟩ := ih (by omega : 2 ≤ n+1) ht m hm
+    exact ⟨i,by omega,by omega,ha⟩
+
+def checkCover (l : List ℕ) : ℕ → Bool
+  | 0 => true
+  | n+1 => (!primeTest n || l.contains (n+32)) && checkCover l n
+
+lemma checkCover_spec {l : List ℕ} {b : ℕ} (h : checkCover l b = true)
+    {p : ℕ} (hp : p.Prime) (hb : p < b) : p+32 ∈ l := by
+  induction b with
+  | zero => omega
+  | succ b ih =>
+    rw [checkCover,Bool.and_eq_true] at h
+    rcases (show p ≤ b by omega).eq_or_lt with rfl | hl
+    · simpa [(primeTest_spec p).mpr hp] using h.1
+    exact ih h.2 hl
+
+def certificate (t : Trace) (b : ℕ) : Bool :=
+  checkTrace [35,34] t && checkCover (34::35::t.map Prod.snd) b
+
+lemma certificate_sound {b : ℕ} {t : Trace} (h : certificate t b = true)
+    (p : ℕ) (hp : p.Prime) (hb : p < b) :
+    ∃ i, 1 ≤ i ∧ i ≤ 2+t.length ∧ a i - 32 = p := by
+  rw [certificate,Bool.and_eq_true] at h
+  have hm := checkCover_spec h.2 hp hb
+  simp only [List.mem_cons] at hm
+  rcases hm with h1 | h2 | hm
+  · exact ⟨1,by omega,by omega,by change 34-32=p; omega⟩
+  · exact ⟨2,by omega,by omega,by change 35-32=p; omega⟩
+  obtain ⟨i,hi,hj,he⟩ := trace_spec (t := t) (by decide : 2 ≤ 2) h.1 (p+32) hm
+  exact ⟨i,by omega,hj,by omega⟩

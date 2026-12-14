@@ -1,0 +1,9 @@
+#print axioms A258802.unbounded_digits
+#print axioms A258802.implies_A258778
+#print axioms A258802.square_iff
+#print axioms A258802.desc_iff
+#print axioms A258802.five_le_of_good
+#print axioms A258802.finite_iff
+#print axioms A258802.exact_implication
+#print axioms A258802.factor_cycle
+#print axioms A258802.split_iff

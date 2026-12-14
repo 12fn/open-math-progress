@@ -1,0 +1,12 @@
+import RegEquiv
+open Matrix
+#check det_succ_row_zero
+#check det_fin_three
+#check det_fin_two
+#check det_mul
+#check det_transpose
+#check det_fin_four
+#check Fin.sum_univ_four
+#check Fin.succAbove_zero
+#check Matrix.cons_val
+#check Matrix.det_succ_column_zero

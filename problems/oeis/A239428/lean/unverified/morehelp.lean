@@ -1,0 +1,19 @@
+import Local8
+open Finset Nat
+#check Nat.ModEq.mul_left_cancel'
+#check Nat.ModEq.cancel_left_of_coprime
+#check Nat.ModEq.mul_left_cancel_iff
+#check Nat.ModEq.add_right_cancel'
+#check Nat.ModEq.add
+#check Nat.ModEq.add_left_cancel'
+#check Nat.ModEq.modEq_iff_dvd
+#check Nat.modEq_iff_dvd
+#check Nat.div_lt_iff_lt_mul
+#check Nat.div_mul_le_self
+#check Nat.one_le_pow
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.exists_le_of_sum_le
+#check Finset.exists_le_of_sum_le'
+#check Finset.exists_le_of_sum_le_of_nonempty
+#check Finset.card_biUnion_le
+#check Finset.card_sdiff_of_subset

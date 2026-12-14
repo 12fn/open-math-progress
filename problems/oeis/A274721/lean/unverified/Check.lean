@@ -1,0 +1,16 @@
+import Mathlib
+#check Prime.dvd_of_dvd_pow
+#check Prime.pow_dvd_of_dvd_mul_left
+#check Prime.pow_dvd_of_dvd_mul_right
+#check IsCoprime.pow_dvd_of_dvd_mul_left
+#check dvd_of_mul_dvd_mul_left
+#check Prime.dvd_or_dvd
+#check Nat.Prime.eq_one_or_self_of_dvd
+#check Nat.pow_le_pow_left
+#check Int.le_of_dvd
+#check Nat.exists_sq_mul_squarefree
+#check Nat.squarefree_part
+#check Nat.sq_mul_squarefree
+#check Nat.squarefree_iff_prime_squarefree
+#check Nat.Coprime.pow_dvd_of_dvd_mul_left
+#check Int.ofNat_dvd_left

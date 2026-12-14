@@ -1,0 +1,1 @@
+-- No original Lean lemmas were proved before the complete written proof was located.

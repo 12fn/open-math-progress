@@ -1,0 +1,17 @@
+import Mathlib
+open Finset
+#check Finset.card_filter
+#check Finset.sum_product_right
+#check Finset.sum_product
+#check Finset.sum_Ico_eq_sum_range
+#check Finset.sum_range_id
+#check Finset.sum_Icc_eq_sum_range
+#check Finset.card_image_iff
+#check Nat.nth_count
+#check Finset.sum_Ico_consecutive
+#check Finset.sum_Ico_eq_add_neg
+#check Finset.sum_eq_sum_Ico_succ_bot
+#check Int.fract_add_intCast
+#check Finset.sum_Ico_succ_bot
+#check Finset.sum_Ico_succ_top
+#check Nat.Ico_succ_right

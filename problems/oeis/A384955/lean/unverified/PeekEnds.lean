@@ -1,0 +1,14 @@
+import Ends
+#check List.getLast_append_of_ne_nil
+#check List.getLast_append
+#check List.getLast_append_singleton
+#check List.length_take
+#check List.length_drop
+#check List.length_pos_iff
+#check List.length_pos_iff_ne_nil
+#check List.append_cancel_left
+#check List.append_left_cancel
+#check List.take_append_drop
+#check List.eq_nil_iff_length_eq_zero
+#check List.mem_append
+#check List.getLast_congr

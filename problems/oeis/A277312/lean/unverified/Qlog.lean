@@ -1,0 +1,20 @@
+import Bvalue
+open Finset ArithmeticFunction Complex
+#check DirichletCharacter.LSeriesSummable_log
+#check DirichletCharacter.LSeriesSummable_log_of_one_lt_re
+#check LSeriesSummable_of_bounded_of_one_lt_re
+#check Complex.hasSum_re
+#check HasSum.re
+#check Complex.re_sum
+#check HasSum.le
+#check HasSum.nonneg
+#check HasSum.div_const
+#check HasSum.mul_left
+#check HasSum.tsum_eq
+#check HasSum.norm_le_of_bounded
+#check norm_tsum_le_tsum_norm
+#check DirichletCharacter.LSeries_ne_zero_of_one_lt_re
+#check Complex.exp_ne_zero
+#check MulChar.map_nonunit
+#check eq_inv_of_mul_eq_one_left
+#check DirichletCharacter.card_eq_totient

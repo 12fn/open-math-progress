@@ -1,0 +1,13 @@
+import BadResult5
+#check Finset.exists_ne_map_eq_of_card_lt_of_maps_to
+#check Finset.card_insert_le
+#check Nat.chineseRemainderOfFinset
+#check Nat.chineseRemainderOfFinset_modEq
+#check Nat.chineseRemainder'
+#check Nat.modEq_iff_dvd
+#check ZMod.natCast_eq_natCast_iff
+#check Nat.coprime_primes
+#check Nat.primeFactors
+#check Nat.mem_primeFactors
+#check Nat.prime_of_mem_primeFactors
+#check Int.natAbs_dvd_natAbs

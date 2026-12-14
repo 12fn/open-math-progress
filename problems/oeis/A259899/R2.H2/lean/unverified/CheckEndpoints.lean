@@ -1,0 +1,13 @@
+import R2
+#check Nat.exists_greatest_of_bdd
+#check Nat.find_min'
+#check Nat.exists_least_of_bdd
+#check Nat.findGreatest_spec
+#check Nat.le_findGreatest
+#check Nat.find_spec
+#check Int.modEq_iff_dvd
+#check Real.exists_nat_abs_mul_sub_round_le
+#check pow_le_pow_left₀
+#check Nat.le_self_pow
+#check Nat.pow_le_pow_left
+#check le_of_mul_le_mul_right

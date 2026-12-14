@@ -1,0 +1,20 @@
+import Mathlib
+#check Nat.factorization_prod_pow_eq_self
+#check Nat.factorization_inj
+#check Nat.pow_factorization_dvd
+#check Nat.factorization_eq_zero_of_not_dvd
+#check Nat.factorization_eq_zero_of_non_prime
+#check Nat.factorization_eq_zero_iff
+#check Nat.factorization_support
+#check Nat.primeFactors
+#check Nat.mem_primeFactors
+#check Nat.factorization_le_iff_dvd
+#check Nat.factorization_eq_iff
+#check Fintype.card_fun
+#check Finset.card_le_card_of_injOn
+#check Finset.card_biUnion_le
+#check Nat.pow_le_pow_left
+#check Nat.lt_of_pow_lt_pow_right
+#check Nat.pow_lt_pow_right
+#check Finsupp.ext
+

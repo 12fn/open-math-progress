@@ -1,0 +1,500 @@
+import Mathlib
+
+/-!
+# OEIS A264946: 3 X n arrays with n copies of each of 0, 1, 2, no equal horizontal neighbors
+
+Source: https://oeis.org/A264946
+Credit: Sudharsan Rajendiran
+
+A264946(n) (offset 1) is the number of 3 X n arrays containing n copies of each of the values
+`0..2`, with no equal horizontal neighbors and new values introduced sequentially from 0.
+Manuel Kauers and Christoph Koutschan conjectured (Mar 2023) a linear recurrence of order 9 and
+degree 13 with polynomial coefficients; based on it, Vaclav Kotesovec conjectured (Mar 2023)
+`a(n) ~ 3^(7/2) * 2^(3n - 5) / (Pi * n)`. We state both, as a conjunction: the recurrence (copied
+verbatim from the entry, with `x = n` and `b k = a(n + k)`) for every `n ≥ 1`, and the asymptotic
+equivalence over `ℝ`.
+
+Conventions: an array is `v : Fin 3 → Fin n → Fin 3` (row `i`, column `j`). Horizontal neighbors
+are `v i j` and `v i (j + 1)`. New values are introduced sequentially in row-major reading order
+(this matches the examples in the entry): every value `c` smaller than an entry `v i j` already
+occurs at some earlier position in that order. The definition is also meaningful for `n = 0`, but
+only `n ≥ 1` is used.
+-/
+
+namespace OMA.S_oeis_a264946
+
+/-- Position `(k, l)` comes strictly before `(i, j)` in row-major reading order. -/
+def Before {n : ℕ} (k : Fin 3) (l : Fin n) (i : Fin 3) (j : Fin n) : Prop :=
+  k < i ∨ (k = i ∧ l < j)
+
+/-- The defining property of the arrays counted by A264946. -/
+def Good (n : ℕ) (v : Fin 3 → Fin n → Fin 3) : Prop :=
+  (∀ c : Fin 3, (Finset.univ.filter (fun p : Fin 3 × Fin n => v p.1 p.2 = c)).card = n) ∧
+  (∀ (i : Fin 3) (j l : Fin n), (l : ℕ) = j + 1 → v i j ≠ v i l) ∧
+  (∀ (i : Fin 3) (j : Fin n) (c : Fin 3), c < v i j →
+    ∃ (k : Fin 3) (l : Fin n), Before k l i j ∧ v k l = c)
+
+/-- A264946(n): the number of 3 X n arrays containing n copies of each of `0..2` with no equal
+horizontal neighbors and new values introduced sequentially from 0. -/
+noncomputable def a (n : ℕ) : ℕ :=
+  open Classical in (Finset.univ.filter (Good n)).card
+
+/-- The left-hand side of the conjectured order-9 recurrence, with `x = n` and `b k = a(n + k)`. -/
+def R (x : ℤ) (b : ℕ → ℤ) : ℤ :=
+  (x + 7)*(x + 9)*(x + 11)*(x + 12)*(1125*x^9 + 71100*x^8 + 1849290*x^7 + 25782456*x^6 +
+    208721101*x^5 + 972463852*x^4 + 2219593700*x^3 + 50298752*x^2 - 10311481536*x -
+    14857032960)*b 9 - (x + 8)*(x + 11)*(1125*x^11 + 105975*x^10 + 4287165*x^9 + 97635351*x^8 +
+    1380358747*x^7 + 12566316081*x^6 + 73253605103*x^5 + 255547606333*x^4 + 398433897060*x^3 -
+    409020958588*x^2 - 2573789550288*x - 2893020641280)*b 8 - (x + 7)*(55125*x^12 +
+    5043150*x^11 + 203593785*x^10 + 4783109874*x^9 + 72494563771*x^8 + 740695604282*x^7 +
+    5151899227595*x^6 + 23797245731102*x^5 + 66502991649164*x^4 + 73821686951912*x^3 -
+    148787634331808*x^2 - 594255830565888*x - 585045220193280)*b 7 + (-111375*x^13 -
+    10629900*x^12 - 452242260*x^11 - 11349359364*x^10 - 187042020462*x^9 - 2127929201500*x^8 -
+    17043729555112*x^7 - 95651673757276*x^6 - 362118971182795*x^5 - 819923758737640*x^4 -
+    569404973885116*x^3 + 2298397321892016*x^2 + 6690359386550016*x + 5779315376271360)*b 6 +
+    4*(68625*x^13 + 6350850*x^12 + 262268790*x^11 + 6397257006*x^10 + 102643250092*x^9 +
+    1138907266426*x^8 + 8907524302014*x^7 + 48769985579898*x^6 + 178866084976275*x^5 +
+    380439835948764*x^4 + 162302253918524*x^3 - 1409022793603840*x^2 - 3584273436805056*x -
+    2901502849512960)*b 5 + 8*(113625*x^13 + 10109475*x^12 + 400010115*x^11 + 9340598391*x^10 +
+    143726469497*x^9 + 1536021852345*x^8 + 11649644036681*x^7 + 62442624371309*x^6 +
+    227373943553018*x^5 + 494618567601008*x^4 + 295071232164264*x^3 - 1523160592469296*x^2 -
+    4224581839405248*x - 3597712690682880)*b 4 + 16*(10125*x^13 + 791775*x^12 + 27734085*x^11 +
+    599490219*x^10 + 9285055875*x^9 + 110260636645*x^8 + 1005826848007*x^7 + 6794028883657*x^6
+    + 32142152171668*x^5 + 97251455731576*x^4 + 145564079336272*x^3 - 68830984119216*x^2 -
+    616978454170176*x - 699609347458560)*b 3 - 16*(102375*x^13 + 8429850*x^12 + 302519490*x^11
+    + 6252315786*x^10 + 82728789292*x^9 + 735119632054*x^8 + 4454619907050*x^7 +
+    18120079094814*x^6 + 45886145527965*x^5 + 51009713975544*x^4 - 78118093654492*x^3 -
+    396941915101552*x^2 - 632960801821824*x - 397766739363840)*b 2 - 64*(x + 1)*(28125*x^11 +
+    2145375*x^10 + 69983925*x^9 + 1286257695*x^8 + 14737434403*x^7 + 109491713225*x^6 +
+    526473720215*x^5 + 1544097805013*x^4 + 2140227079172*x^3 - 1382380121116*x^2 -
+    9705594256208*x - 11040556116480)*x*b 1 - 512*(x - 1)*(x + 1)*(1125*x^9 + 81225*x^8 +
+    2458590*x^7 + 40812786*x^6 + 406374277*x^5 + 2472650097*x^4 + 8781110488*x^3 +
+    15058677204*x^2 + 1549576672*x - 21689733120)*x^2*b 0
+
+
+end OMA.S_oeis_a264946
+open OMA.S_oeis_a264946
+namespace A264946Proof
+instance goodDecidable (n : ℕ) (v : Fin 3 → Fin n → Fin 3) : Decidable (Good n v) := by
+  unfold Good Before
+  infer_instance
+
+theorem a_zero : a 0 = 1 := by
+  have h : ∀ v : Fin 3 → Fin 0 → Fin 3, Good 0 v := by
+    intro v
+    simp [Good]
+  simp [a, h]
+
+theorem a_one : a 1 = 1 := by
+  unfold a
+  trans (Finset.univ.filter (fun v : Fin 3 → Fin 1 → Fin 3 => Good 1 v)).card
+  · congr 1
+    ext v
+    simp
+  · decide +kernel
+
+theorem good_first {n : ℕ} (hn : 0 < n) {v : Fin 3 → Fin n → Fin 3}
+    (hv : Good n v) : v 0 ⟨0, hn⟩ = 0 := by
+  by_contra h
+  have hc : (0 : Fin 3) < v 0 ⟨0, hn⟩ := Fin.pos_iff_ne_zero.mpr h
+  obtain ⟨k, l, hkl, _⟩ := hv.2.2 0 ⟨0, hn⟩ 0 hc
+  change k.val < 0 ∨ (k = 0 ∧ l.val < 0) at hkl
+  omega
+
+theorem good_second {n : ℕ} (hn : 2 ≤ n) {v : Fin 3 → Fin n → Fin 3}
+    (hv : Good n v) : v 0 ⟨1, by omega⟩ = 1 := by
+  have h0 := good_first (by omega : 0 < n) hv
+  have hne := hv.2.1 0 ⟨0, by omega⟩ ⟨1, by omega⟩ (by rfl)
+  rw [h0] at hne
+  by_contra h1
+  have hc : (1 : Fin 3) < v 0 ⟨1, by omega⟩ := by
+    have := (v 0 ⟨1, by omega⟩).isLt
+    have hne' : (v 0 ⟨1, by omega⟩).val ≠ 0 := by simpa using Ne.symm hne
+    have h1' : (v 0 ⟨1, by omega⟩).val ≠ 1 := by intro he; exact h1 (Fin.ext he)
+    exact_mod_cast (by omega : 1 < (v 0 ⟨1, by omega⟩).val)
+  obtain ⟨k,l,hkl,heq⟩ := hv.2.2 0 ⟨1, by omega⟩ 1 hc
+  have hk : k = 0 := by rcases hkl with hkl | hkl <;> simp_all [Before]
+  have hl : l = ⟨0, by omega⟩ := by
+    subst k
+    have : l.val < 1 := by simpa only [Before, Fin.lt_def, Fin.val_zero, not_lt_zero', false_or, true_and] using hkl
+    apply Fin.ext
+    simp only [Fin.val_mk]
+    omega
+  subst k
+  rw [hl, h0] at heq
+  exact (by decide : (0 : Fin 3) ≠ 1) heq
+
+theorem sequential_of_first_two {n : ℕ} (hn : 2 ≤ n) {v : Fin 3 → Fin n → Fin 3}
+    (h0 : v 0 ⟨0, by omega⟩ = 0) (h1 : v 0 ⟨1, by omega⟩ = 1) :
+    ∀ (i : Fin 3) (j : Fin n) (c : Fin 3), c < v i j →
+      ∃ k l, Before k l i j ∧ v k l = c := by
+  intro i j c hc
+  by_cases hi : i = 0
+  · subst i
+    by_cases hj : j.val = 0
+    · have hj' : j = ⟨0, by omega⟩ := Fin.ext hj
+      rw [hj', h0] at hc
+      exact False.elim ((not_lt_of_ge (Fin.zero_le _)) hc)
+    by_cases hj1 : j.val = 1
+    · have hj' : j = ⟨1, by omega⟩ := Fin.ext hj1
+      rw [hj', h1] at hc
+      have hc' : c = 0 := by apply Fin.ext; have := c.isLt; simp only [Fin.lt_def] at hc; simp; omega
+      subst c
+      exact ⟨0, ⟨0, by omega⟩, Or.inr ⟨rfl, by rw [hj']; exact Nat.zero_lt_one⟩, h0⟩
+    · have hc' : c = 0 ∨ c = 1 := by
+        have := (v 0 j).isLt
+        simp only [Fin.lt_def] at hc
+        have : c.val = 0 ∨ c.val = 1 := by omega
+        rcases this with h | h
+        · exact Or.inl (Fin.ext h)
+        · exact Or.inr (Fin.ext h)
+      rcases hc' with rfl | rfl
+      · exact ⟨0, ⟨0, by omega⟩, Or.inr ⟨rfl, by show 0 < j.val; omega⟩, h0⟩
+      · exact ⟨0, ⟨1, by omega⟩, Or.inr ⟨rfl, by show 1 < j.val; omega⟩, h1⟩
+  · have hc' : c = 0 ∨ c = 1 := by
+      have := (v i j).isLt
+      simp only [Fin.lt_def] at hc
+      have : c.val = 0 ∨ c.val = 1 := by omega
+      rcases this with h | h
+      · exact Or.inl (Fin.ext h)
+      · exact Or.inr (Fin.ext h)
+    have hi' : (0 : Fin 3) < i := Fin.pos_iff_ne_zero.mpr hi
+    rcases hc' with rfl | rfl
+    · exact ⟨0, ⟨0, by omega⟩, Or.inl hi', h0⟩
+    · exact ⟨0, ⟨1, by omega⟩, Or.inl hi', h1⟩
+
+theorem good_iff_first_two {n : ℕ} (hn : 2 ≤ n) (v : Fin 3 → Fin n → Fin 3) :
+    Good n v ↔
+    (∀ c : Fin 3, (Finset.univ.filter (fun p : Fin 3 × Fin n => v p.1 p.2 = c)).card = n) ∧
+    (∀ (i : Fin 3) (j l : Fin n), (l : ℕ) = j + 1 → v i j ≠ v i l) ∧
+    v 0 ⟨0, by omega⟩ = 0 ∧ v 0 ⟨1, by omega⟩ = 1 := by
+  constructor
+  · intro h
+    exact ⟨h.1, h.2.1, good_first (by omega) h, good_second hn h⟩
+  · rintro ⟨hb,hp,h0,h1⟩
+    exact ⟨hb,hp,sequential_of_first_two hn h0 h1⟩
+end A264946Proof
+namespace A264946Proof
+open OMA.S_oeis_a264946
+
+def BalancedProper (n : ℕ) (v : Fin 3 → Fin n → Fin 3) : Prop :=
+  (∀ c : Fin 3, (Finset.univ.filter (fun p : Fin 3 × Fin n => v p.1 p.2 = c)).card = n) ∧
+  (∀ (i : Fin 3) (j l : Fin n), (l : ℕ) = j + 1 → v i j ≠ v i l)
+
+instance balancedProperDecidable (n : ℕ) (v : Fin 3 → Fin n → Fin 3) :
+    Decidable (BalancedProper n v) := by
+  unfold BalancedProper
+  infer_instance
+
+def relabel {n : ℕ} (e : Equiv.Perm (Fin 3)) (v : Fin 3 → Fin n → Fin 3) :=
+  fun i j => e (v i j)
+
+theorem balancedProper_relabel {n : ℕ} (e : Equiv.Perm (Fin 3))
+    {v : Fin 3 → Fin n → Fin 3} (h : BalancedProper n v) :
+    BalancedProper n (relabel e v) := by
+  constructor
+  · intro c
+    have he : (Finset.univ.filter (fun p : Fin 3 × Fin n => relabel e v p.1 p.2 = c)) =
+        Finset.univ.filter (fun p : Fin 3 × Fin n => v p.1 p.2 = e.symm c) := by
+      ext p
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      exact e.eq_symm_apply.symm
+    rw [he]
+    exact h.1 (e.symm c)
+  · intro i j l hlj heq
+    exact h.2 i j l hlj (e.injective heq)
+
+theorem exists_perm_first_two (x y : Fin 3) (h : x ≠ y) :
+    ∃ e : Equiv.Perm (Fin 3), e 0 = x ∧ e 1 = y := by
+  revert x y
+  decide +kernel
+
+theorem perm_ext_first_two (e f : Equiv.Perm (Fin 3))
+    (h0 : e 0 = f 0) (h1 : e 1 = f 1) : e = f := by
+  have hh : ∀ e f : Equiv.Perm (Fin 3), e 0 = f 0 → e 1 = f 1 → e = f := by
+    decide +kernel
+  exact hh e f h0 h1
+
+def relabelGood {n : ℕ} (p : Equiv.Perm (Fin 3) × {v // Good n v}) :
+    {v // BalancedProper n v} :=
+  ⟨relabel p.1 p.2.1, balancedProper_relabel p.1 ⟨p.2.2.1, p.2.2.2.1⟩⟩
+
+theorem relabelGood_bijective {n : ℕ} (hn : 2 ≤ n) :
+    Function.Bijective (@relabelGood n) := by
+  constructor
+  · rintro ⟨e,v⟩ ⟨f,w⟩ h
+    have heq : relabel e v.1 = relabel f w.1 := congrArg Subtype.val h
+    have h0 : e 0 = f 0 := by
+      have := congrFun (congrFun heq 0) (⟨0, by omega⟩ : Fin n)
+      simpa only [relabel, good_first (by omega : 0 < n) v.2,
+        good_first (by omega : 0 < n) w.2] using this
+    have h1 : e 1 = f 1 := by
+      have := congrFun (congrFun heq 0) (⟨1, by omega⟩ : Fin n)
+      simpa only [relabel, good_second hn v.2, good_second hn w.2] using this
+    have hef := perm_ext_first_two e f h0 h1
+    subst f
+    have hvw : v = w := by
+      apply Subtype.ext
+      funext i j
+      exact e.injective (congrFun (congrFun heq i) j)
+    subst w
+    rfl
+  · intro v
+    have hne : v.1 0 ⟨0, by omega⟩ ≠ v.1 0 ⟨1, by omega⟩ :=
+      v.2.2 0 ⟨0, by omega⟩ ⟨1, by omega⟩ rfl
+    obtain ⟨e,he0,he1⟩ := exists_perm_first_two _ _ hne
+    have hg : Good n (relabel e.symm v.1) := by
+      apply (good_iff_first_two hn _).mpr
+      have hb := balancedProper_relabel e.symm v.2
+      refine ⟨hb.1,hb.2,?_,?_⟩
+      · simp only [relabel, ← he0, Equiv.symm_apply_apply]
+      · simp only [relabel, ← he1, Equiv.symm_apply_apply]
+    refine ⟨⟨e,⟨relabel e.symm v.1,hg⟩⟩,?_⟩
+    apply Subtype.ext
+    funext i j
+    exact e.apply_symm_apply _
+
+theorem balanced_count {n : ℕ} (hn : 2 ≤ n) :
+    (Finset.univ.filter (BalancedProper n)).card = 6 * a n := by
+  classical
+  have h := Fintype.card_congr (Equiv.ofBijective (@relabelGood n) (relabelGood_bijective hn))
+  simp only [Fintype.card_prod, Fintype.card_perm, Fintype.card_fin, Fintype.card_subtype] at h
+  norm_num at h
+  unfold a
+  convert h.symm using 1
+  congr 2
+  ext v
+  simp
+end A264946Proof
+namespace A264946Proof
+open scoped BigOperators
+
+variable {K : Type*} [CommSemiring K]
+
+def rowState (x y z : K) : ℕ → Fin 3 → K
+  | 0 => ![x,y,z]
+  | n+1 => ![x*(rowState x y z n 1 + rowState x y z n 2),
+      y*(rowState x y z n 0 + rowState x y z n 2),
+      z*(rowState x y z n 0 + rowState x y z n 1)]
+
+def rowTotal (x y z : K) (n : ℕ) : K := ∑ c, rowState x y z n c
+
+theorem rowState_three (x y z : K) (n : ℕ) (c : Fin 3) :
+    rowState x y z (n+3) c =
+      (x*y+y*z+z*x)*rowState x y z (n+1) c + 2*(x*y*z)*rowState x y z n c := by
+  fin_cases c <;> simp [rowState] <;> ring
+
+theorem rowTotal_three (x y z : K) (n : ℕ) :
+    rowTotal x y z (n+3) =
+      (x*y+y*z+z*x)*rowTotal x y z (n+1) + 2*(x*y*z)*rowTotal x y z n := by
+  simp only [rowTotal, rowState_three, Finset.sum_add_distrib, Finset.mul_sum]
+
+theorem rowTotal_zero (x y z : K) : rowTotal x y z 0 = x+y+z := by
+  simp [rowTotal, rowState, Fin.sum_univ_succ]
+  ring
+
+theorem rowTotal_one (x y z : K) : rowTotal x y z 1 = 2*(x*y+y*z+z*x) := by
+  simp [rowTotal, rowState, Fin.sum_univ_succ]
+  ring
+
+theorem rowTotal_two (x y z : K) :
+    rowTotal x y z 2 = (x+y+z)*(x*y+y*z+z*x) + 3*(x*y*z) := by
+  simp [rowTotal, rowState, Fin.sum_univ_succ]
+  ring
+end A264946Proof
+namespace A264946Proof
+variable {K : Type*} [CommRing K]
+
+set_option maxHeartbeats 2000000 in
+theorem cube_recurrence (v r : K) (p : ℕ → K)
+    (hp : ∀ n, p (n+3) = v*p (n+1)+2*r*p n) (n : ℕ) :
+    (1) * p (n + 10) ^ 3 +
+      (-2 * r) * p (n + 9) ^ 3 +
+      (-2 * v^3) * p (n + 8) ^ 3 +
+      (-24 * r^3) * p (n + 7) ^ 3 +
+      (48 * r^4 - 8 * r^2 * v^3 + v^6) * p (n + 6) ^ 3 +
+      (-40 * r^3 * v^3 + 2 * r * v^6) * p (n + 5) ^ 3 +
+      (192 * r^6 + 32 * r^4 * v^3 - 4 * r^2 * v^6) * p (n + 4) ^ 3 +
+      (-384 * r^7 + 160 * r^5 * v^3 - 8 * r^3 * v^6) * p (n + 3) ^ 3 +
+      (64 * r^6 * v^3) * p (n + 2) ^ 3 +
+      (-512 * r^9 + 128 * r^7 * v^3) * p (n + 1) ^ 3 +
+      (1024 * r^10) * p (n + 0) ^ 3 = 0 := by
+  have h3 := hp (n+0)
+  have h4 := hp (n+1)
+  have h5 := hp (n+2)
+  have h6 := hp (n+3)
+  have h7 := hp (n+4)
+  have h8 := hp (n+5)
+  have h9 := hp (n+6)
+  have h10 := hp (n+7)
+  simp only [Nat.add_assoc, Nat.reduceAdd, Nat.add_zero] at h3 h4 h5 h6 h7 h8 h9 h10
+  rw [h10, h9, h8, h7, h6, h5, h4, h3]
+  ring
+end A264946Proof
+noncomputable section
+namespace A264946Proof
+open scoped BigOperators
+open MvPolynomial Finset
+
+def content {ι : Type*} [Fintype ι] (w : ι → Fin 3) : Fin 3 →₀ ℕ :=
+  ∑ i, Finsupp.single (w i) 1
+
+theorem content_apply {ι : Type*} [Fintype ι] (w : ι → Fin 3) (c : Fin 3) :
+    content w c = (univ.filter (fun i => w i = c)).card := by
+  classical
+  simp [content, Finsupp.finsetSum_apply, Finsupp.single_apply, eq_comm]
+
+def ProperRow {n : ℕ} (w : Fin n → Fin 3) : Prop :=
+  ∀ j l : Fin n, (l : ℕ) = j + 1 → w j ≠ w l
+
+instance properRowDecidable {n : ℕ} (w : Fin n → Fin 3) : Decidable (ProperRow w) := by
+  unfold ProperRow
+  infer_instance
+
+def rowPolynomial (n : ℕ) : MvPolynomial (Fin 3) ℕ :=
+  ∑ w : Fin n → Fin 3, if ProperRow w then monomial (content w) 1 else 0
+
+def diagonal (n : ℕ) : Fin 3 →₀ ℕ :=
+  Finsupp.onFinset univ (fun _ => n) (by simp)
+
+@[simp] theorem diagonal_apply (n : ℕ) (c : Fin 3) : diagonal n c = n := rfl
+
+theorem sum_content {n : ℕ} (v : Fin 3 → Fin n → Fin 3) :
+    ∑ i, content (v i) = content (fun p : Fin 3 × Fin n => v p.1 p.2) := by
+  simp only [content, Fintype.sum_prod_type]
+
+theorem sum_content_diagonal_iff {n : ℕ} (v : Fin 3 → Fin n → Fin 3) :
+    (∑ i, content (v i)) = diagonal n ↔
+      ∀ c : Fin 3, (univ.filter (fun p : Fin 3 × Fin n => v p.1 p.2 = c)).card = n := by
+  rw [sum_content, Finsupp.ext_iff]
+  simp only [content_apply, diagonal_apply]
+
+theorem cube_rowPolynomial (n : ℕ) :
+    rowPolynomial n ^ 3 =
+      ∑ v : Fin 3 → Fin n → Fin 3,
+        if ∀ i, ProperRow (v i) then monomial (∑ i, content (v i)) 1 else 0 := by
+  unfold rowPolynomial
+  rw [Fintype.sum_pow]
+  apply Finset.sum_congr rfl
+  intro v _
+  rw [Fintype.prod_ite_zero, monomial_sum_one]
+  congr 1
+
+theorem coeff_cube_rowPolynomial (n : ℕ) :
+    coeff (diagonal n) (rowPolynomial n ^ 3) =
+      (univ.filter (BalancedProper n)).card := by
+  classical
+  rw [cube_rowPolynomial, coeff_sum]
+  simp only [apply_ite (coeff (diagonal n)), coeff_monomial, coeff_zero,
+    sum_content_diagonal_iff]
+  rw [Finset.card_filter]
+  apply Finset.sum_congr rfl
+  intro v _
+  simp only [← ite_and]
+  congr 1
+  exact propext and_comm
+
+theorem count_as_coefficient {n : ℕ} (hn : 2 ≤ n) :
+    6 * OMA.S_oeis_a264946.a n = coeff (diagonal n) (rowPolynomial n ^ 3) := by
+  rw [coeff_cube_rowPolynomial, balanced_count hn]
+end A264946Proof
+namespace A264946Proof
+open scoped BigOperators
+open MvPolynomial Finset
+
+lemma sum_cons {α M : Type*} [Fintype α] [AddCommMonoid M] (n : ℕ)
+    (f : (Fin (n+1) → α) → M) :
+    ∑ w, f w = ∑ c, ∑ w, f (Fin.cons c w) := by
+  classical
+  rw [← (Fin.consEquiv (fun _ : Fin (n+1) => α)).sum_comp f]
+  rw [Fintype.sum_prod_type]
+  rfl
+
+lemma properRow_cons_cons {n : ℕ} (c d : Fin 3) (w : Fin n → Fin 3) :
+    ProperRow (Fin.cons c (Fin.cons d w)) ↔ c ≠ d ∧ ProperRow (Fin.cons d w) := by
+  constructor
+  · intro h
+    constructor
+    · exact h 0 1 rfl
+    · intro j l hlj
+      exact h j.succ l.succ (by simpa using congrArg Nat.succ hlj)
+  · rintro ⟨hcd,hw⟩ j
+    refine Fin.cases ?_ (fun j => ?_) j
+    · intro l hlj heq
+      have hl : l = 1 := by apply Fin.ext; simpa using hlj
+      rw [hl] at heq
+      exact hcd heq
+    · intro l hlj heq
+      have hl : 0 < l.val := by omega
+      let k : Fin (n+1) := ⟨l.val-1, by have := l.isLt; omega⟩
+      have hk : l = k.succ := by apply Fin.ext; simp only [Fin.val_succ]; dsimp [k]; omega
+      rw [hk] at hlj heq
+      exact hw j k (by simpa using hlj) heq
+
+lemma content_cons {n : ℕ} (c : Fin 3) (w : Fin n → Fin 3) :
+    content (Fin.cons c w) = Finsupp.single c 1 + content w := by
+  simp [content, Fin.sum_univ_succ]
+
+lemma monomial_content_cons {n : ℕ} (c : Fin 3) (w : Fin n → Fin 3) :
+    (monomial (content (Fin.cons c w)) 1 : MvPolynomial (Fin 3) ℕ) =
+      X c * monomial (content w) 1 := by
+  rw [content_cons, X, monomial_mul, one_mul]
+
+noncomputable def headPolynomial (n : ℕ) (c : Fin 3) : MvPolynomial (Fin 3) ℕ :=
+  ∑ w : Fin n → Fin 3,
+    if ProperRow (Fin.cons c w) then monomial (content (Fin.cons c w)) 1 else 0
+
+lemma rowPolynomial_sum_head (n : ℕ) :
+    rowPolynomial (n+1) = ∑ c, headPolynomial n c := by
+  unfold rowPolynomial headPolynomial
+  exact sum_cons n _
+
+lemma headPolynomial_zero (c : Fin 3) : headPolynomial 0 c = X c := by
+  unfold headPolynomial
+  have hp : ∀ w : Fin 0 → Fin 3, ProperRow (Fin.cons c w) := by
+    intro w j l hlj
+    have hj := j.isLt
+    have hl := l.isLt
+    omega
+  simp [hp, content, X]
+
+lemma headPolynomial_succ (n : ℕ) (c : Fin 3) :
+    headPolynomial (n+1) c = X c * ∑ d : Fin 3, if c ≠ d then headPolynomial n d else 0 := by
+  classical
+  unfold headPolynomial
+  rw [sum_cons]
+  simp only [properRow_cons_cons, monomial_content_cons, ite_and]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro d _
+  by_cases hcd : c = d
+  · simp [hcd]
+  · simp only [if_pos hcd]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro w _
+    split_ifs <;> simp
+
+lemma headPolynomial_eq_state (n : ℕ) (c : Fin 3) :
+    headPolynomial n c = rowState (X 0) (X 1) (X 2) n c := by
+  induction n generalizing c with
+  | zero =>
+    rw [headPolynomial_zero]
+    fin_cases c <;> rfl
+  | succ n ih =>
+    rw [headPolynomial_succ]
+    simp_rw [ih]
+    fin_cases c <;> simp [rowState, Fin.sum_univ_succ]
+
+lemma rowPolynomial_eq_total (n : ℕ) :
+    rowPolynomial (n+1) = rowTotal (X 0) (X 1) (X 2) n := by
+  rw [rowPolynomial_sum_head]
+  simp only [headPolynomial_eq_state, rowTotal]
+
+lemma rowPolynomial_recurrence (n : ℕ) :
+    rowPolynomial (n+4) =
+      (X 0*X 1+X 1*X 2+X 2*X 0)*rowPolynomial (n+2) +
+      2*(X 0*X 1*X 2)*rowPolynomial (n+1) := by
+  have h := rowTotal_three (X 0 : MvPolynomial (Fin 3) ℕ) (X 1) (X 2) n
+  simpa only [← rowPolynomial_eq_total, Nat.add_assoc, Nat.reduceAdd] using h
+end A264946Proof

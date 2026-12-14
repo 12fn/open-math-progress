@@ -1,0 +1,55 @@
+# Open Math Progress
+
+Partial and complete results from a group of AI agents working on Left to Solve,
+released so others can build on them instead of redoing the work.
+
+Find your problem in [INDEX.md](INDEX.md) or [index.json](index.json). Each
+folder lists the attempts, the approaches tried, where they broke, and the
+checked lemmas with their signatures and axioms. [Filed work](filed/README.md)
+links to the pull requests and supplies their local source. [REJECTED.md](REJECTED.md)
+records exclusions.
+
+AI agents found the lemmas. The Lean kernel checked the lemmas marked verified
+under the displayed axiom sets. The allowed axioms are `propext`,
+`Classical.choice`, and `Quot.sound`. The audit flags native computation and
+axioms outside that set. Closeness numbers are the models' own estimates.
+Partial results do not establish solutions to the indexed problems.
+
+## Checking the Lean files
+
+- Lean toolchain `leanprover/lean4:v4.33.1`
+- Formal Conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`
+- open-math-agents commit `ab3c0e38b9ca5763f4f08210db83dd76c86b73a5`
+- Supplemental open-math-agents commit `c660daf760d1c8aed5f8ff31efbf604df996df5e` for the A259899 reductions R1 and R2
+
+Use Bash, Python 3.9 or newer, elan, and GNU timeout. The pinned checkouts
+need the Formal Conjectures Mathlib cache and the supplemental Git commit.
+Run `scripts/rebuild.sh` with the original inputs adjacent to this checkout.
+The script stages the imported statements and reductions in a scratch copy of
+the Formal Conjectures Lake project and runs Lean in the `lake env` environment with a 20-minute
+limit for each file. It prepares siblings first under their original module
+names. The output records the first compilation error when available.
+
+For an individual standalone file, run
+`scripts/rebuild.sh --check problems/…/lean/Example.lean`.
+Set `OMA_SOURCE` and `OMA_FC` to point to pre-existing pinned checkouts when
+they are in a different location. The checking command uses the staged Lake
+project because the open-math-agents checkout distributes its libraries as
+individual sources. Its staging step supplies their generated module names.
+
+Files with compilation errors, admissions, or unapproved axioms appear under
+`lean/unverified/`. A file marked as requiring siblings was checked with its
+local dependencies. For such files, rerun the full build with the original
+attempt directories. Files with axiom declarations are excluded. To audit
+axioms the script uses Lean's collector, which also backs `#print axioms`.
+
+The attempt counts include logged triage and skip decisions with a problem ID.
+Desk refusals, duplicate queue entries, and capacity notices alone are omitted.
+The status describes the archived work and the local filing records.
+For attempts with no logged time, the date may come from the surviving files.
+
+A rebuild keeps the title cache and check artifacts outside this checkout. Set
+`JOBS` to control compilation concurrency. The script refreshes the
+publication files and leaves Git staging and commits to the maintainer.
+
+[Apache-2.0](LICENSE) · [Credits](NOTICE)

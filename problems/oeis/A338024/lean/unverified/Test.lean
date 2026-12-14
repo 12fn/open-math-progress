@@ -1,0 +1,15 @@
+import Mathlib
+#check Finset.orderIsoOfFin
+#check Finset.orderEmbOfFin
+#check Finset.card_lt_card
+#check Finset.sum_update_of_mem
+#check Finset.sum_update
+#check Fin.sum_univ_succ
+#check Fin.sum_univ_castSucc
+#check Nat.sInf_mem
+#check Nat.sInf_le
+#check List.eraseDups
+#check List.idxOf
+#check Finset.sort
+#check Finset.orderIsoOfFin_symm_apply
+#check List.idxOf_lt_length_iff

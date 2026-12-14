@@ -1,0 +1,21 @@
+import Rank
+open Set Filter Topology
+#check dense_iInter_of_isOpen
+#check dense_iff_inter_open
+#check dense_iff_exists_between
+#check Dense.exists_between
+#check intermediate_value_Icc
+#check intermediate_value_Icc'
+#check isOpen_iff_forall_mem_open
+#check IsOpen.mem_nhds
+#check Real.exists_rat_btwn
+#check exists_rat_btwn
+#check Int.lt_floor_add_one
+#check HeightSwitch.Isolation.rational_grid
+#check HeightSwitch.Descent.frac_range
+#check ContinuousAt.div_const
+#check MeasureTheory.measure_limsup_atTop_eq_zero
+#check MeasureTheory.ae_eventually_notMem
+#check MeasureTheory.measure_iUnion_le
+#check MeasureTheory.volume_real_Icc
+#check LipschitzOnWith.of_dist_le_mul

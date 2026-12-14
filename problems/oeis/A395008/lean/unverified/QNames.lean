@@ -1,0 +1,9 @@
+import Mathlib
+#check Array.mem_iff_getElem
+#check getElem!_pos
+#check Array.getElem!_eq_getElem
+#check Int.cast_max
+#check Int.cast_min
+#check Int.cast_abs
+#check div_le_div_of_nonneg_right
+#check Nat.dvd_prime

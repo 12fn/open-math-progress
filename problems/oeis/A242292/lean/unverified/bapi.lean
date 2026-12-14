@@ -1,0 +1,39 @@
+import Mathlib
+open Polynomial Finset
+open scoped Polynomial.Bivariate
+#check Bivariate.swap_monomial
+#check Bivariate.swap_monomial_monomial
+#check Polynomial.induction_on'
+#check coeff_monomial
+#check coeff_map
+#check evalEval
+#check eval_taylor
+#check evalEval_C
+#check Polynomial.induction_on
+#check natDegree_le_iff_coeff_eq_zero
+#check natDegree_le_iff_degree_le
+#check natDegree_sum_le_of_forall_le
+#check natDegree_prod_le
+#check Matrix.det_apply'
+#check Matrix.det_apply
+#check natDegree_smul_le
+#check Int.units_eq_one_or
+#check Polynomial.natDegree_C_mul
+#check irreducible_iff_prime
+#check UniqueFactorizationMonoid.induction_on_prime
+#check Irreducible.isPrimitive
+#check IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map
+#check Irreducible.coprime_iff_not_dvd
+#check Irreducible.isCoprime_iff_not_dvd
+#check Irreducible.isCoprime_or_dvd
+#check Irreducible.isCoprime_of_not_dvd
+#check Polynomial.eq_C_of_natDegree_eq_zero
+#check Polynomial.eq_C_mul_X_pow_of_monomial
+#check Polynomial.eq_C_mul_X_pow_of_natDegree_le
+#check Polynomial.as_sum_range_C_mul_X_pow
+#check Polynomial.eval₂_eq_sum_range
+#check Polynomial.evalEval_mul
+#check Polynomial.eval₂_at_apply
+#check Polynomial.eval₂_eq_eval_map
+#check coeff_comp_C_mul_X
+

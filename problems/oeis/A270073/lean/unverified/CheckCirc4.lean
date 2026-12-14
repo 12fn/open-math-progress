@@ -1,0 +1,16 @@
+import RotorPrimeTest4
+#check ZMod.valMinAbs
+#check ZMod.coe_valMinAbs
+#check ZMod.natAbs_valMinAbs_le
+#check ZMod.valMinAbs_le
+#check ZMod.valMinAbs_spec
+#check ZMod.intCast_valMinAbs
+#check ZMod.valMinAbs_nonneg_iff
+#check ZMod.exists_sq_eq_neg_one_iff
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check ZMod.natCast_eq_zero_iff
+#check Int.natCast_dvd_natCast
+#check Nat.dvd_of_mod_eq_zero
+#check ZMod.val_min_abs
+#check ZMod.natCast_self
+#check Nat.Prime.ne_zero

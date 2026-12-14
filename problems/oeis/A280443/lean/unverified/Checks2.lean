@@ -1,0 +1,11 @@
+import Mathlib
+#check Int.natCast_dvd
+#check Int.natCast_dvd_natCast
+#check Int.natAbs_dvd
+#check Int.natCast_dvd_iff
+#check Int.natCast_dvd_natCast
+#check Int.natAbs_dvd_natAbs
+#check Int.emod_eq_zero_of_dvd
+#check Nat.Prime.eq_two_or_odd
+#check Nat.Prime.dvd_factorial
+#check Nat.Prime.not_coprime_iff_dvd

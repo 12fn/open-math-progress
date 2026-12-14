@@ -1,0 +1,10 @@
+import Mathlib
+#check Int.mod_modEq
+#check Int.emod_modEq
+#check Int.ModEq.pow
+#check Int.add_emod
+#check Int.mul_emod
+#check Int.emod_emod
+#check Int.ModEq
+#check Int.isCoprime_iff_gcd_eq_one
+#check isCoprime_iff_gcd_eq_one

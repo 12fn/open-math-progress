@@ -1,0 +1,21 @@
+import Mathlib
+#check Fintype.exists_ne_map_eq_of_card_lt
+#check Fintype.card_fun
+#check ZMod.card
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check Int.natCast_pow
+#check Int.natAbs_sum_le
+#check Int.ModEq.pow
+#check Int.ModEq.mul_left
+#check Nat.ModEq.pow
+#check Nat.ModEq.add_left
+#check Nat.ModEq.pow_totient
+#check Nat.Prime.totient
+#check Nat.ModEq.pow_card_sub_one_eq_one
+#check Int.natCast_modEq_iff
+#check natCast_zmod_eq_zero_iff_dvd
+#check Nat.modEq_iff_dvd
+#check Finset.sum_le_card_nsmul
+#check Finset.sum_lt_card_nsmul
+#check Fintype.card_prod
+

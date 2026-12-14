@@ -1,0 +1,22 @@
+import Mathlib
+open Filter Finset
+#check tendsto_nat_floor_atTop
+#check tendsto_nat_floor_div_atTop
+#check tendsto_natFloor_div_atTop
+#check Nat.floor_le
+#check Nat.lt_floor_add_one
+#check Nat.le_floor_iff
+#check tendsto_natCast_atTop_atTop
+#check Filter.Tendsto.atTop_div_const
+#check Finset.sum_fiberwise
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.sum_fiberwise_eq_sum_filter
+#check Finset.sum_ite_eq
+#check Finset.sum_ite_eq'
+#check Function.Periodic.map_mod_nat
+#check Function.Periodic.nat_mul
+#check Function.Periodic.nsmul
+#check Function.Periodic.map_vadd
+#check Filter.Tendsto.eventually_lt_const
+#check Filter.Tendsto.eventually_const_lt
+#check Filter.Tendsto.eventually_lt_const

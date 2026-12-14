@@ -1,0 +1,23 @@
+import Mathlib
+#check Nat.testBit_one
+#check Nat.testBit_one_zero
+#check Nat.testBit_shiftLeft
+#check Nat.testBit_two_pow_sub_one
+#check Nat.testBit_two_pow
+#check Set.one_lt_ncard_iff
+#check Set.finite_Icc
+#check Set.Finite.prod
+#check Set.finite_Iic
+#check Nat.le_mul_of_pos_right
+#check Nat.pow_le_pow_left
+#check Nat.le_pow
+#check Nat.shiftLeft_eq
+#check Nat.testBit_xor
+#check Bool.xor_eq_true
+#check Bool.xor_eq_true_iff
+#check Nat.testBit_zero
+#check Nat.testBit_mod_two_pow
+#check Nat.testBit_shiftRight
+#check Nat.shiftLeft_eq_mul_pow
+#check Nat.even_mul_succ_self
+example : ((1 : ℕ) <<< 78611) - 1 = ((1 : ℕ) <<< 78610) * 2 - 1 := by decide +kernel

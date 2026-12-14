@@ -1,0 +1,7562 @@
+import Mathlib
+
+/-!
+# A259899: A formula for the modal height of Dyck paths
+
+Sources: https://oeis.org/A259899, https://oeis.org/A080936, and
+https://oeis.org/A265179 (the exact definition of the slope constant).
+-/
+
+namespace OMA.S_oeis_a259899
+
+/-- A path is represented by its heights at times `0, ..., 2*n`. -/
+def dyckHeightCount (n height : ℕ) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun path : Fin (2 * n + 1) → Fin (n + 1) =>
+    (path 0).val = 0 ∧
+    (path (Fin.last (2 * n))).val = 0 ∧
+    (∀ i : Fin (2 * n),
+      (path i.castSucc).val + 1 = (path i.succ).val ∨
+      (path i.succ).val + 1 = (path i.castSucc).val) ∧
+    (∀ i, (path i).val ≤ height) ∧ (∃ i, (path i).val = height))).card
+
+/-- The least height attaining the largest count, over heights `1` to `n`. -/
+noncomputable def modalHeight (n : ℕ) : ℕ :=
+  sInf {h : ℕ | 1 ≤ h ∧ h ≤ n ∧
+    ∀ k : ℕ, 1 ≤ k → k ≤ n → dyckHeightCount n k ≤ dyckHeightCount n h}
+
+/-- The function on positive reals whose maximum defines A265179. -/
+noncomputable def heightDensity (x : ℝ) : ℝ :=
+  x * ∑' j : ℕ,
+    let a := (j : ℝ) + 1
+    a ^ 2 * (2 * a ^ 2 * x ^ 2 - 3) * Real.exp (-(a ^ 2 * x ^ 2))
+
+end OMA.S_oeis_a259899
+
+open OMA.S_oeis_a259899 Finset
+
+namespace HeightSwitch
+
+/-- Walks with a one-way edge from a+1 to a+2. -/
+def J (a b : ℕ) : ℕ → ℕ → ℕ
+  | 0, i => if i = 1 then 1 else 0
+  | t+1, i =>
+    if 0 < i ∧ i ≤ a+b+2 then
+      J a b t (i-1) + if i = a+1 then 0 else J a b t (i+1)
+    else 0
+
+@[simp] lemma left (a b t : ℕ) : J a b t 0 = 0 := by
+  cases t <;> simp [J]
+
+lemma right (a b t i : ℕ) (hi : a+b+2 < i) : J a b t i = 0 := by
+  cases t <;> simp only [J] <;> split <;> omega
+
+lemma step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ a+b+2) :
+    J a b (t+1) i = J a b t (i-1) + if i = a+1 then 0 else J a b t (i+1) := by
+  rw [J, if_pos ⟨hi, hi'⟩]
+
+def E (a b t : ℕ) := J a b t (a+b+2)
+
+lemma terminal (a b t : ℕ) :
+    E a b (t+2) = J a b t (a+b) + if b = 0 then 0 else E a b t := by
+  unfold E
+  rw [step _ _ _ _ (by omega) (by omega), if_neg (by omega), right a b (t+1) (a+b+2+1) (by omega),
+    Nat.add_zero, step _ _ _ _ (by omega) (by omega)]
+  simp
+
+lemma diagonal (a b i : ℕ) (hi : i < a+b+2) : 0 < J a b i (i+1) := by
+  induction i with
+  | zero => simp [J]
+  | succ i ih =>
+    rw [step _ _ _ _ (by omega) (by omega), Nat.add_sub_cancel]
+    exact Nat.add_pos_left (ih (by omega)) _
+
+lemma terminal_pos (a b k : ℕ) (hb : 0 < b) : 0 < E a b (a+b+1+2*k) := by
+  induction k with
+  | zero => exact diagonal a b (a+b+1) (by omega)
+  | succ k ih =>
+    rw [Nat.mul_succ, ← Nat.add_assoc, terminal, if_neg hb.ne']
+    exact Nat.add_pos_right _ ih
+
+lemma cross {x y u v p q r s : ℕ} (A B : Prop) [Decidable A] [Decidable B]
+    (h₁ : x * v ≤ y * u) (h₂ : x * s ≤ y * r)
+    (h₃ : p * v ≤ q * u) (h₄ : p * s ≤ q * r) :
+    (x + if A then 0 else p) * (v + if B then 0 else s) ≤
+    (y + if A then 0 else q) * (u + if B then 0 else r) := by
+  by_cases ha : A <;> by_cases hb : B <;>
+    simp only [ha, hb, if_true, if_false, add_zero, add_mul, mul_add] <;> omega
+
+lemma compare_space (a b x y : ℕ) (hx : y ≤ 1) (hy : x = 0 ∨ y = 0)
+    (t i j : ℕ) (hij : i ≤ j) (hp : i % 2 = j % 2) :
+    J a b (x+t) i * J (a+1) b (y+t) (j+1) ≤
+    J (a+1) b (y+t) (i+1) * J a b (x+t) j := by
+  induction t generalizing i j with
+  | zero =>
+    simp only [Nat.add_zero]
+    rcases hy with rfl | rfl
+    · by_cases hi : i = 1
+      · subst i
+        by_cases hj : j = 1
+        · subst j; exact le_of_eq (mul_comm _ _)
+        · interval_cases y <;> simp [J, show j ≠ 0 by omega, show j ≠ 1 by omega]
+      · simp [J, hi]
+    · by_cases hj : j = 0
+      · have : i = 0 := by omega
+        simp [this]
+      · simp [J, hj]
+  | succ t ih =>
+    by_cases hi : i = 0
+    · simp [hi]
+    by_cases hj : a+b+2 < j
+    · rw [right (a+1) b _ (j+1) (by omega), mul_zero]; omega
+    by_cases he : i = j
+    · subst i; exact le_of_eq (mul_comm _ _)
+    simp only [← Nat.add_assoc x t 1, ← Nat.add_assoc y t 1]
+    rw [step a b _ i (by omega) (by omega), step (a+1) b _ (j+1) (by omega) (by omega),
+      step (a+1) b _ (i+1) (by omega) (by omega), step a b _ j (by omega) (by omega)]
+    rw [show i+1-1 = i-1+1 by omega, show j+1-1 = j-1+1 by omega]
+    simp only [Nat.add_right_cancel_iff]
+    apply cross
+    all_goals apply ih <;> omega
+
+lemma compare_time (a b x y : ℕ) (hy : y ≤ 1) (hz : x = 0 ∨ y = 0) (t : ℕ) :
+    E a b (x+t+2) * E (a+1) b (y+t) ≤ E (a+1) b (y+t+2) * E a b (x+t) := by
+  have h := compare_space a b x y hy hz t (a+b) (a+b+2) (by omega) (by omega)
+  rw [terminal, terminal]
+  unfold E
+  rw [show a+1+b = a+b+1 by omega, show a+b+1+2 = a+b+2+1 by omega]
+  split <;> simp only [add_zero, add_mul] <;> nlinarith only [h]
+
+def W (a t i : ℕ) := if i ≤ a+1 then J a 0 t i else 0
+
+@[simp] lemma W_zero (a t : ℕ) : W a t 0 = 0 := by simp [W]
+
+lemma W_out (a t i : ℕ) (hi : a+1 < i) : W a t i = 0 := by
+  simp [W, hi.not_ge]
+
+@[simp] lemma W_init (a i : ℕ) : W a 0 i = if i = 1 then 1 else 0 := by
+  simp only [W, J]
+  split <;> split <;> omega
+
+lemma W_step (a t i : ℕ) (hi : 0 < i) (hi' : i ≤ a+1) :
+    W a (t+1) i = W a t (i-1) + W a t (i+1) := by
+  unfold W
+  rw [if_pos hi', if_pos (show i-1 ≤ a+1 by omega), step _ _ _ _ hi (by omega)]
+  split <;> split <;> first | rfl | omega
+
+lemma J_first (a b t i : ℕ) (hi : i ≤ a+1) : J a b t i = W a t i := by
+  induction t generalizing i with
+  | zero => simp [J]
+  | succ t ih =>
+    by_cases he : i = 0
+    · simp [he]
+    rw [step _ _ _ _ (by omega) (by omega), W_step _ _ _ (by omega) hi, ih _ (by omega)]
+    split
+    · rw [W_out _ _ (i+1) (by omega)]
+    · rw [ih (i+1) (by omega)]
+
+def C (a b t i : ℕ) := ∑ k ∈ range t, W a (t-1-k) (a+1) * W b k i
+
+@[simp] lemma C_zero (a b t : ℕ) : C a b t 0 = 0 := by simp [C]
+
+lemma C_step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ b+1) :
+    C a b (t+1) i = C a b t (i-1) + C a b t (i+1) +
+      if i = 1 then W a t (a+1) else 0 := by
+  unfold C
+  rw [sum_range_succ', ← sum_add_distrib]
+  congr 1
+  · apply sum_congr rfl
+    intro k _
+    rw [W_step _ _ _ hi hi', mul_add, show t+1-1-(k+1) = t-1-k by omega]
+  · simp [mul_ite]
+
+lemma J_second (a b t i : ℕ) (hi : 0 < i) :
+    J a b t (a+1+i) = C a b t i := by
+  induction t generalizing i with
+  | zero => simp [J, C, show a+1+i ≠ 1 by omega]
+  | succ t ih =>
+    by_cases hb : b+1 < i
+    · rw [right _ _ _ _ (by omega)]
+      simp [C, W_out b _ i hb]
+    rw [step _ _ _ _ (by omega) (by omega), if_neg (by omega), C_step _ _ _ _ hi (by omega),
+      Nat.add_assoc (a+1) i 1, ih (i+1) (by omega)]
+    split
+    · subst i
+      rw [Nat.add_sub_cancel, J_first _ _ _ _ le_rfl, Nat.sub_self, C_zero]
+      omega
+    · rw [show a+1+i-1 = a+1+(i-1) by omega, ih (i-1) (by omega)]
+      omega
+
+lemma E_swap (a b t : ℕ) : E a b t = E b a t := by
+  unfold E
+  rw [show a+b+2 = a+1+(b+1) by omega, show b+a+2 = b+1+(a+1) by omega,
+    J_second _ _ _ _ (by omega), J_second _ _ _ _ (by omega)]
+  unfold C
+  rw [← sum_range_reflect (fun k => W b (t-1-k) (b+1) * W a k (a+1)) t]
+  apply sum_congr rfl
+  intro k hk
+  rw [mem_range] at hk
+  rw [show t-1-(t-1-k) = k by omega, mul_comm]
+
+lemma unfold_walk (h t i : ℕ) (hi : i ≤ h+2) :
+    W (h+1) t i = W h t i + C h (h+1) t (h+3-i) := by
+  induction t generalizing i with
+  | zero => simp [C]
+  | succ t ih =>
+    by_cases hz : i = 0
+    · subst i
+      rw [W_zero, W_zero]
+      simp [C, W_out (h+1) _ (h+3) (by omega)]
+    rw [W_step _ _ _ (by omega) hi, C_step _ _ _ _ (by omega) (by omega),
+      ih (i-1) (by omega), show h+3-(i-1) = h+3-i+1 by omega]
+    by_cases ht : i = h+2
+    · subst i
+      rw [W_out (h+1) t (h+2+1) (by omega), W_out h (t+1) (h+2) (by omega),
+        if_pos (by omega), show h+3-(h+2)-1 = 0 by omega, C_zero, show h+2-1 = h+1 by omega]
+      omega
+    · rw [if_neg (by omega), W_step h t i (by omega) (by omega), ih (i+1) (by omega),
+        show h+3-(i+1) = h+3-i-1 by omega]
+      omega
+
+lemma W_return (h t : ℕ) :
+    W (h+1) t 1 = W h t 1 + E h (h+1) t := by
+  rw [unfold_walk _ _ _ (by omega)]
+  unfold E
+  rw [show h+(h+1)+2 = h+1+(h+2) by omega, J_second _ _ _ _ (by omega)]
+  rfl
+
+def P (n h t i : ℕ) : Finset (Fin (t+1) → Fin (n+1)) :=
+  univ.filter fun p => (p 0).val = 0 ∧ (p (Fin.last t)).val + 1 = i ∧
+    (∀ k : Fin t, (p k.castSucc).val + 1 = (p k.succ).val ∨
+      (p k.succ).val + 1 = (p k.castSucc).val) ∧ (∀ k, (p k).val ≤ h)
+
+lemma mem_P {n h t i : ℕ} {p : Fin (t+1) → Fin (n+1)} :
+    p ∈ P n h t i ↔ (p 0).val = 0 ∧ (p (Fin.last t)).val + 1 = i ∧
+    (∀ k : Fin t, (p k.castSucc).val + 1 = (p k.succ).val ∨
+      (p k.succ).val + 1 = (p k.castSucc).val) ∧ (∀ k, (p k).val ≤ h) := by
+  simp only [P, mem_filter, mem_univ, true_and]
+
+lemma trim {n h t i : ℕ} (p : Fin (t+1) → Fin (n+1))
+    (q : Fin (t+2) → Fin (n+1)) (hq : ∀ k, q k.castSucc = p k)
+    (he : (q (Fin.last (t+1))).val + 1 = i) (hi : i ≤ h+1) :
+    q ∈ P n h (t+1) i ↔ p ∈ P n h t (i-1) ∪ P n h t (i+1) := by
+  rw [mem_union, mem_P, mem_P, mem_P]
+  have he' := he
+  change (q (Fin.last t.succ)).val + 1 = i at he
+  have hz := hq 0
+  rw [Fin.castSucc_zero] at hz
+  constructor
+  · rintro ⟨h₀, _, hs, hb⟩
+    have hs' := fun k : Fin t => hs k.castSucc
+    simp only [Fin.succ_castSucc, hq] at hs'
+    have hb' : ∀ k, (p k).val ≤ h := fun k => (hq k) ▸ hb k.castSucc
+    have hl := hs (Fin.last t)
+    rw [hq, Fin.succ_last] at hl
+    rw [← hz]
+    rcases hl with hl | hl
+    · exact Or.inl ⟨h₀, by omega, hs', hb'⟩
+    · exact Or.inr ⟨h₀, by omega, hs', hb'⟩
+  · rintro (⟨h₀, hl, hs, hb⟩ | ⟨h₀, hl, hs, hb⟩)
+    all_goals
+      refine ⟨hz ▸ h₀, he, ?_, ?_⟩
+      · intro k
+        cases k using Fin.lastCases with
+        | last => rw [hq, Fin.succ_last]; omega
+        | cast k => rw [Fin.succ_castSucc, hq, hq]; exact hs k
+      · intro k
+        cases k using Fin.lastCases with
+        | last => omega
+        | cast k => rw [hq]; exact hb k
+
+lemma P_step (n h t i : ℕ) (hn : h ≤ n) (hi : 0 < i) (hi' : i ≤ h+1) :
+    #(P n h (t+1) i) = #(P n h t (i-1)) + #(P n h t (i+1)) := by
+  have hd : Disjoint (P n h t (i-1)) (P n h t (i+1)) := by
+    rw [Finset.disjoint_left]
+    intro p hp hp'
+    have := (mem_P.mp hp).2.1
+    have := (mem_P.mp hp').2.1
+    omega
+  rw [← card_union_of_disjoint hd]
+  let v : Fin (n+1) := ⟨i-1, by omega⟩
+  let f : (Fin (t+1) → Fin (n+1)) → Fin (t+2) → Fin (n+1) :=
+    fun p => Fin.snoc (α := fun _ => Fin (n+1)) p v
+  have hf (p : Fin (t+1) → Fin (n+1)) (k : Fin (t+1)) : f p k.castSucc = p k :=
+    Fin.snoc_castSucc (α := fun _ => Fin (n+1)) v p k
+  have hl (p : Fin (t+1) → Fin (n+1)) : (f p (Fin.last (t+1))).val + 1 = i := by
+    simp only [f, Fin.snoc_last, v]
+    omega
+  symm
+  apply card_bij (fun p _ => f p)
+  · exact fun p hp => (trim p _ (hf p) (hl p) hi').mpr hp
+  · intro p _ r _ he
+    funext k
+    simpa only [hf] using congrFun he k.castSucc
+  · intro q hq
+    let p := fun k : Fin (t+1) => q k.castSucc
+    have he := (mem_P.mp hq).2.1
+    refine ⟨p, (trim p q (fun _ => rfl) he hi').mp hq, ?_⟩
+    funext k
+    cases k using Fin.lastCases with
+    | last => apply Fin.ext; have := hl p; omega
+    | cast k => exact hf p k
+
+lemma P_card (n h t i : ℕ) (hn : h ≤ n) : #(P n h t i) = W h t i := by
+  induction t generalizing i with
+  | zero =>
+    rw [W_init]
+    split
+    next he =>
+      subst i
+      have hp : P n h 0 1 = {fun _ => 0} := by
+        ext p
+        rw [mem_P, mem_singleton]
+        constructor
+        · intro h
+          funext k
+          rw [show k = 0 by omega]
+          exact Fin.ext h.1
+        · rintro rfl
+          simp
+      rw [hp, card_singleton]
+    next he =>
+      rw [card_eq_zero, eq_empty_iff_forall_notMem]
+      intro p hp
+      obtain ⟨h₀,hl,_⟩ := mem_P.mp hp
+      rw [show Fin.last 0 = 0 by omega] at hl
+      omega
+  | succ t ih =>
+    by_cases hi : 0 < i ∧ i ≤ h+1
+    · rw [P_step _ _ _ _ hn hi.1 hi.2, ih, ih, W_step _ _ _ hi.1 hi.2]
+    · have hp : P n h (t+1) i = ∅ := by
+        rw [eq_empty_iff_forall_notMem]
+        intro p hp
+        obtain ⟨_, he, _, hb⟩ := mem_P.mp hp
+        specialize hb (Fin.last (t+1))
+        omega
+      rw [hp, card_empty]
+      rcases Nat.eq_zero_or_pos i with rfl | hi'
+      · rw [W_zero]
+      · rw [W_out _ _ _ (by omega)]
+
+lemma count_E (n h : ℕ) (hn : h+1 ≤ n) :
+    dyckHeightCount n (h+1) = E h (h+1) (2*n) := by
+  classical
+  have he : P n (h+1) (2*n) 1 = P n h (2*n) 1 ∪
+      (P n (h+1) (2*n) 1).filter (fun p => ∃ i, (p i).val = h+1) := by
+    ext p
+    simp only [mem_union, mem_filter, mem_P]
+    constructor
+    · rintro ⟨h₀, hl, hs, hb⟩
+      by_cases hh : ∃ i, (p i).val = h+1
+      · exact .inr ⟨⟨h₀,hl,hs,hb⟩,hh⟩
+      · push Not at hh
+        exact .inl ⟨h₀,hl,hs,fun i => by specialize hh i; specialize hb i; omega⟩
+    · rintro (⟨h₀, hl, hs, hb⟩ | ⟨hp, _⟩)
+      · exact ⟨h₀, hl, hs, fun i => (hb i).trans (by omega)⟩
+      · exact hp
+  have hd : Disjoint (P n h (2*n) 1)
+      ((P n (h+1) (2*n) 1).filter (fun p => ∃ i, (p i).val = h+1)) := by
+    rw [disjoint_left]
+    intro p hp hp'
+    obtain ⟨i, hpi⟩ := (mem_filter.mp hp').2
+    have := (mem_P.mp hp).2.2.2 i
+    omega
+  have hc := congrArg Finset.card he
+  rw [card_union_of_disjoint hd, P_card _ _ _ _ hn, P_card _ h _ _ (by omega), W_return] at hc
+  rw [Nat.add_left_cancel hc]
+  simp only [dyckHeightCount, P, filter_filter, and_assoc, Nat.succ.injEq]
+
+lemma count_pos (n h : ℕ) (hh : 1 ≤ h) (hn : h ≤ n) : 0 < dyckHeightCount n h := by
+  obtain _ | h := h
+  · omega
+  rw [count_E n h hn, show 2*n = h+(h+1)+1+2*(n-(h+1)) by omega]
+  exact terminal_pos _ _ _ (by omega)
+
+lemma middle_pos (n h : ℕ) (hn : h+2 ≤ n) : 0 < E (h+1) (h+1) (2*n-1) := by
+  rw [show 2*n-1 = h+1+(h+1)+1+2*(n-(h+2)) by omega]
+  exact terminal_pos _ _ _ (by omega)
+
+lemma chain_ratio {x y u v p q : ℕ} (h₁ : x * v ≤ y * u) (h₂ : u * q ≤ v * p)
+    (hu : 0 < u) (hv : 0 < v) : x * q ≤ y * p := by
+  apply le_of_mul_le_mul_right _ (Nat.mul_pos hu hv)
+  calc
+    _ = (x * v) * (u * q) := by ring
+    _ ≤ (y * u) * (v * p) := Nat.mul_le_mul h₁ h₂
+    _ = _ := by ring
+
+lemma compare_next (n h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) :
+    dyckHeightCount (n+1) h * dyckHeightCount n (h+1) ≤
+    dyckHeightCount n h * dyckHeightCount (n+1) (h+1) := by
+  obtain _ | h := h
+  · omega
+  rw [count_E _ h (by omega), count_E _ (h+1) hn, count_E _ h (by omega),
+    count_E _ (h+1) (by omega), E_swap (h+1) (h+2), E_swap (h+1) (h+2)]
+  refine chain_ratio ?_ ?_ (middle_pos (n+1) h (by omega)) (middle_pos n h hn)
+  · have he := compare_time h (h+1) 1 0 (by omega) (by omega) (2*n-1)
+    rw [show 1+(2*n-1) = 2*n by omega, zero_add, show 2*n-1+2 = 2*(n+1)-1 by omega,
+      show 2*n+2 = 2*(n+1) by omega, mul_comm (E _ _ (2*(n+1)-1))] at he
+    exact he
+  · have he := compare_time (h+1) (h+1) 0 1 (by omega) (by omega) (2*n-1)
+    rw [show 1+(2*n-1) = 2*n by omega, zero_add, show 2*n-1+2 = 2*(n+1)-1 by omega,
+      show 2*n+2 = 2*(n+1) by omega, mul_comm (E (h+1+1) _ (2*(n+1)))] at he
+    exact he
+
+theorem compare_rows (n m h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) (hm : n ≤ m) :
+    dyckHeightCount m h * dyckHeightCount n (h+1) ≤
+    dyckHeightCount n h * dyckHeightCount m (h+1) := by
+  induction m, hm using Nat.le_induction with
+  | base => exact le_rfl
+  | succ m hm ih =>
+    have he := compare_next m h hh (by omega)
+    rw [mul_comm (dyckHeightCount m h)] at he
+    rw [mul_comm (dyckHeightCount n h)] at ih
+    rw [mul_comm (dyckHeightCount n h)]
+    exact chain_ratio he ih (count_pos m h hh (by omega))
+      (count_pos m (h+1) (by omega) (by omega))
+
+theorem higher_later (n m h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) (hm : n ≤ m)
+    (hwin : dyckHeightCount n h < dyckHeightCount n (h+1)) :
+    dyckHeightCount m h < dyckHeightCount m (h+1) := by
+  have hc := compare_rows n m h hh hn hm
+  by_contra! he
+  exact (not_lt_of_ge hc) <| calc
+    _ ≤ dyckHeightCount n h * dyckHeightCount m h := Nat.mul_le_mul_left _ he
+    _ = _ := mul_comm _ _
+    _ < _ := Nat.mul_lt_mul_of_pos_left hwin (count_pos _ _ hh (by omega))
+
+theorem compare_columns (n m i j : ℕ) (hi : 1 ≤ i) (hij : i ≤ j) (hj : j ≤ n) (hm : n ≤ m) :
+    dyckHeightCount m i * dyckHeightCount n j ≤
+    dyckHeightCount n i * dyckHeightCount m j := by
+  induction j, hij using Nat.le_induction with
+  | base => exact le_of_eq (mul_comm _ _)
+  | succ j hij ih =>
+    exact chain_ratio (ih (by omega)) (compare_rows n m j (by omega) hj hm)
+      (count_pos m j (by omega) (by omega)) (count_pos n j (by omega) (by omega))
+
+lemma mode_spec (n : ℕ) (hn : 1 ≤ n) :
+    1 ≤ modalHeight n ∧ modalHeight n ≤ n ∧
+    ∀ k : ℕ, 1 ≤ k → k ≤ n → dyckHeightCount n k ≤ dyckHeightCount n (modalHeight n) := by
+  unfold modalHeight
+  apply Nat.sInf_mem (s := {h : ℕ | 1 ≤ h ∧ h ≤ n ∧
+    ∀ k : ℕ, 1 ≤ k → k ≤ n → dyckHeightCount n k ≤ dyckHeightCount n h})
+  obtain ⟨k, hk, hmax⟩ := exists_max_image (Icc 1 n) (dyckHeightCount n)
+    ⟨1, mem_Icc.mpr ⟨le_rfl, hn⟩⟩
+  exact ⟨k, (mem_Icc.mp hk).1, (mem_Icc.mp hk).2, fun i hi hi' => hmax i (mem_Icc.mpr ⟨hi, hi'⟩)⟩
+
+lemma mode_strict (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) (hkn : k < modalHeight n) :
+    dyckHeightCount n k < dyckHeightCount n (modalHeight n) := by
+  by_contra! h
+  obtain ⟨_, hm, hmax⟩ := mode_spec n hn
+  apply hkn.not_ge
+  unfold modalHeight
+  apply Nat.sInf_le
+  exact ⟨hk, hkn.le.trans hm, fun j hj hj' => (hmax j hj hj').trans h⟩
+
+theorem mode_mono (n m : ℕ) (hn : 1 ≤ n) (hm : n ≤ m) :
+    modalHeight n ≤ modalHeight m := by
+  by_contra! h
+  obtain ⟨hn₁, hn₂, _⟩ := mode_spec n hn
+  obtain ⟨hm₁, _, hmax⟩ := mode_spec m (hn.trans hm)
+  have hc := compare_columns n m _ _ hm₁ h.le hn₂ hm
+  apply (not_lt_of_ge hc)
+  calc
+    _ ≤ dyckHeightCount n (modalHeight m) * dyckHeightCount m (modalHeight m) :=
+      Nat.mul_le_mul_left _ (hmax _ hn₁ (hn₂.trans hm))
+    _ = _ := mul_comm _ _
+    _ < _ := Nat.mul_lt_mul_of_pos_left (mode_strict n _ hn hm₁ h)
+      (count_pos m _ hm₁ (by omega))
+
+lemma peak (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
+    (hl : ∀ i, 1 ≤ i → i < k → dyckHeightCount n i < dyckHeightCount n (i+1))
+    (hr : ∀ i, k ≤ i → i < n → dyckHeightCount n (i+1) ≤ dyckHeightCount n i) :
+    modalHeight n = k := by
+  obtain ⟨ha, hb, hm⟩ := mode_spec n (by omega)
+  rcases lt_trichotomy (modalHeight n) k with h|h|h
+  · exact ((hl _ ha h).not_ge (hm _ (by omega) (by omega))).elim
+  · exact h
+  · have hle : ∀ i, k ≤ i → i ≤ n → dyckHeightCount n i ≤ dyckHeightCount n k := by
+      intro i hi
+      induction i, hi using Nat.le_induction with
+      | base => exact fun _ => le_rfl
+      | succ i hi ih => exact fun hi' => (hr i hi hi').trans (ih (by omega))
+    exact ((mode_strict n k (by omega) hk h).not_ge (hle _ h.le hb)).elim
+
+def Switches (f : ℕ → ℕ) : Prop :=
+  ∀ h : ℕ, 1 ≤ h → h < f h ∧
+    dyckHeightCount (f h) h < dyckHeightCount (f h) (h+1) ∧
+    (h+1 < f h → dyckHeightCount (f h-1) (h+1) ≤ dyckHeightCount (f h-1) h)
+
+lemma win_iff {f : ℕ → ℕ} (hs : Switches f) (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ f h ≤ n := by
+  obtain ⟨hf, hw, hl⟩ := hs h hh
+  constructor
+  · intro hwin
+    by_contra! hlt
+    exact (higher_later n (f h-1) h hh hn (by omega) hwin).not_ge (hl (by omega))
+  · exact fun he => higher_later _ _ _ hh hf he hw
+
+lemma mode_of_switches {f : ℕ → ℕ} (hs : Switches f)
+    (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
+    (hf : ∀ i : ℕ, 1 ≤ i → i < n → (f i ≤ n ↔ i < k)) :
+    modalHeight n = k := by
+  apply peak n k hk hk'
+  · exact fun i hi hi' => (win_iff hs n i hi (by omega)).mpr ((hf i hi (by omega)).mpr hi')
+  · intro i hi hi'
+    apply le_of_not_gt
+    rw [win_iff hs n i (by omega) hi', hf i (by omega) hi']
+    exact hi.not_gt
+
+noncomputable def boundary (s q : ℝ) (h : ℕ) : ℕ :=
+  ⌈(((h : ℝ)+2)^2-q)/s⌉₊
+
+lemma boundary_le {s q : ℝ} (hs : 0 < s) (n h : ℕ) :
+    boundary s q h ≤ n ↔ ((h : ℝ)+2)^2 ≤ s*n+q := by
+  rw [boundary, Nat.ceil_le, div_le_iff₀ hs]
+  constructor <;> intro <;> linarith
+
+lemma floor_boundary {s q : ℝ} (hs : 0 < s) (n h : ℕ) (hp : 0 ≤ s*n+q) :
+    boundary s q h ≤ n ↔ (h : ℤ) < ⌊Real.sqrt (s*n+q)-1⌋ := by
+  rw [boundary_le hs, ← Real.le_sqrt (by positivity) hp, ← Int.add_one_le_iff, Int.le_floor]
+  push_cast
+  constructor <;> intro <;> linarith
+
+lemma boundary_above {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4)
+    (h : ℕ) (hh : 1 ≤ h) : h < boundary s q h := by
+  rw [← not_le, boundary_le hs]
+  have hh' : 1 ≤ (h : ℝ) := by exact_mod_cast hh
+  nlinarith
+
+lemma boundary_incr {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) :
+    boundary s q h < boundary s q (h+1) := by
+  rw [← not_le, boundary_le hs]
+  by_cases hz : boundary s q h = 0
+  · rw [hz]
+    push_cast
+    nlinarith [Nat.cast_nonneg (α := ℝ) h]
+  have hh : ¬ boundary s q h ≤ boundary s q h - 1 := by omega
+  rw [boundary_le hs, Nat.cast_sub (by omega), Nat.cast_one] at hh
+  push_cast
+  nlinarith [Nat.cast_nonneg (α := ℝ) h]
+
+lemma formula_of_switches {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
+    (ht : Switches (boundary s q)) (n : ℕ) (hn : 1 ≤ n) :
+    0 ≤ s*n+q ∧ (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋ := by
+  have hn' : 1 ≤ (n : ℝ) := by exact_mod_cast hn
+  have hp : 0 ≤ s*n+q := by nlinarith
+  have hs₀ : 0 < s := by linarith
+  let m := ⌊Real.sqrt (s*n+q)-1⌋
+  have hlo : (0 : ℤ) < m := by
+    rw [← Int.natCast_zero, ← floor_boundary hs₀ n 0 hp, boundary_le hs₀]
+    push_cast
+    nlinarith
+  have hhi : m ≤ n := by
+    apply le_of_not_gt
+    rw [← floor_boundary hs₀ n n hp]
+    exact (boundary_above hs₀ hs' hq' n hn).not_ge
+  have he : modalHeight n = m.toNat := by
+    apply mode_of_switches ht n _ (by omega) (by omega)
+    intro i hi hi'
+    rw [floor_boundary hs₀ n i hp]
+    omega
+  exact ⟨hp, by rw [he]; exact Int.toNat_of_nonneg hlo.le⟩
+
+lemma switches_of_formula {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq' : q ≤ 4)
+    (hf : ∀ n : ℕ, 1 ≤ n → 0 ≤ s*n+q ∧
+      (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋) :
+    Switches (boundary s q) := by
+  have hs₀ : 0 < s := by linarith
+  have he (n i : ℕ) (hn : 1 ≤ n) : boundary s q i ≤ n ↔ i < modalHeight n := by
+    rw [floor_boundary hs₀ n i (hf n hn).1, ← (hf n hn).2]
+    exact_mod_cast Iff.rfl
+  intro h hh
+  have hlo := boundary_above hs₀ hs' hq' h hh
+  have hhi := boundary_incr hs₀ hs' hq' h
+  refine ⟨hlo, ?_, ?_⟩
+  · have he₁ := (he (boundary s q h) h (by omega)).mp le_rfl
+    have he₂ := mt (he (boundary s q h) (h+1) (by omega)).mpr hhi.not_ge
+    have hwin := mode_strict _ _ (by omega) hh he₁
+    rwa [show modalHeight (boundary s q h) = h+1 by omega] at hwin
+  · intro hp
+    have he₁ := mt (he (boundary s q h-1) h (by omega)).mpr (by omega)
+    have hi := boundary_incr hs₀ hs' hq' (h-1)
+    rw [Nat.sub_add_cancel hh] at hi
+    have he₂ := (he (boundary s q h-1) (h-1) (by omega)).mp (by omega)
+    have hw := (mode_spec (boundary s q h-1) (by omega)).2.2 (h+1) (by omega) (by omega)
+    rwa [show modalHeight (boundary s q h-1) = h by omega] at hw
+
+theorem floor_criterion {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+    (∀ n : ℕ, 1 ≤ n → 0 ≤ s*n+q ∧
+      (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋) ↔ Switches (boundary s q) :=
+  ⟨switches_of_formula hs hs' hq', fun ht => formula_of_switches hs hs' hq hq' ht⟩
+
+theorem sufficient (K q : ℝ) (hK : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hs : 2 ≤ K^2) (hs' : K^2 ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
+    (ht : Switches (boundary (K^2) q)) :
+    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
+      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
+        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋ := by
+  refine ⟨K, q, -1, hK, hm, ?_⟩
+  simpa only [sub_eq_add_neg] using (floor_criterion hs hs' hq hq').mpr ht
+
+open OMA.S_oeis_a259899 Finset
+open Real Filter Topology
+noncomputable section
+
+def term (k n : ℕ) (u : ℝ) : ℝ :=
+  ((n : ℝ)+1)^(2*k) * exp (-u*((n : ℝ)+1)^2)
+
+def G (k : ℕ) (u : ℝ) := ∑' n : ℕ, term k n u
+
+lemma term_sum (k : ℕ) {u : ℝ} (hu : 0 < u) : Summable (fun n => term k n u) := by
+  have h := (summable_nat_add_iff 1).mpr (summable_pow_mul_exp_neg_nat_mul (2*k) hu)
+  apply Summable.of_nonneg_of_le _ _ h
+  · intro n; unfold term; positivity
+  · intro n
+    unfold term
+    push_cast
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    rw [exp_le_exp]
+    apply mul_le_mul_of_nonpos_left _ (by linarith)
+    nlinarith [Nat.cast_nonneg (α := ℝ) n]
+
+lemma term_deriv (k n : ℕ) (u : ℝ) :
+    HasDerivAt (term k n) (-term (k+1) n u) u := by
+  unfold term
+  convert! (((hasDerivAt_id' u).neg.mul_const (((n : ℝ)+1)^2)).exp.const_mul
+    (((n : ℝ)+1)^(2*k))) using 1
+  rw [Nat.mul_add, pow_add]
+  dsimp
+  ring
+
+lemma G_deriv (k : ℕ) {u : ℝ} (hu : 0 < u) :
+    HasDerivAt (G k) (-G (k+1) u) u := by
+  have hu' : u ∈ Set.Ioi (u/2) := by simp; linarith
+  unfold G
+  rw [← tsum_neg]
+  refine hasDerivAt_tsum_of_isPreconnected (g := term k)
+    (g' := fun n x => -term (k+1) n x) (term_sum (k+1) (half_pos hu))
+    isOpen_Ioi isPreconnected_Ioi (fun n x _ => term_deriv k n x) ?_ hu'
+    (term_sum k hu) hu'
+  intro n x hx
+  rw [norm_neg, Real.norm_of_nonneg (show 0 ≤ term (k+1) n x by unfold term; positivity)]
+  unfold term
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  rw [exp_le_exp]
+  exact mul_le_mul_of_nonneg_right (neg_le_neg (le_of_lt hx)) (sq_nonneg _)
+
+lemma theta_int {u : ℝ} (hu : 0 < u) :
+    ∑' n : ℤ, exp (-u*(n : ℝ)^2) = 1 + 2 * G 0 u := by
+  have h : HasSum (fun n : ℕ => exp (-u*((n : ℝ)+1)^2)) (G 0 u) := by
+    simpa only [G, term, mul_zero, pow_zero, one_mul] using (term_sum 0 hu).hasSum
+  have h' : HasSum (fun n : ℕ => exp (-u*(n : ℝ)^2)) (G 0 u + 1) := by
+    have he := (hasSum_nat_add_iff (f := fun n : ℕ => exp (-u*(n : ℝ)^2)) 1).mp
+      (show HasSum _ (G 0 u) by simpa using h)
+    simpa using he
+  rw [show 1 + 2 * G 0 u = G 0 u + 1 + G 0 u by ring]
+  apply HasSum.tsum_eq
+  apply HasSum.of_nat_of_neg_add_one
+  · simpa using h'
+  · simpa only [Int.cast_neg, Int.cast_add, Int.cast_one, Int.cast_natCast, neg_sq] using h
+
+lemma inversion {x : ℝ} (hx : 0 < x) :
+    x * (1 + 2 * G 0 (x^2)) = √π * (1 + 2 * G 0 ((π/x)^2)) := by
+  have he := Real.tsum_exp_neg_mul_int_sq (a := x^2/π) (by positivity)
+  rw [show -π * (x^2/π) = -(x^2) by field_simp,
+      show -π / (x^2/π) = -((π/x)^2) by field_simp,
+      theta_int (by positivity), theta_int (by positivity),
+      ← Real.sqrt_eq_rpow, Real.sqrt_div (by positivity), Real.sqrt_sq hx.le] at he
+  rw [he]
+  field_simp
+
+lemma density_eq {x : ℝ} (hx : 0 < x) :
+    heightDensity x = 2*x^3 * G 2 (x^2) - 3*x * G 1 (x^2) := by
+  unfold heightDensity G
+  rw [← tsum_mul_left, ← tsum_mul_left, ← tsum_mul_left,
+    ← ((term_sum 2 (sq_pos_of_pos hx)).mul_left _).tsum_sub
+      ((term_sum 1 (sq_pos_of_pos hx)).mul_left _)]
+  apply tsum_congr
+  intro n
+  dsimp [term]
+  rw [show -x^2 * ((n : ℝ)+1)^2 = -(((n : ℝ)+1)^2*x^2) by ring]
+  ring
+
+lemma G_sq (k : ℕ) {x : ℝ} (hx : 0 < x) :
+    HasDerivAt (fun z => G k (z^2)) (-2*x * G (k+1) (x^2)) x := by
+  convert! (G_deriv k (sq_pos_of_pos hx)).comp (h := fun y : ℝ => y^2) x ((hasDerivAt_id' x).pow 2) using 1
+  norm_num
+  ring
+
+lemma G_inv (k : ℕ) {x : ℝ} (hx : 0 < x) :
+    HasDerivAt (fun z => G k ((π/z)^2)) (2*π^2/x^3 * G (k+1) ((π/x)^2)) x := by
+  have hi : HasDerivAt (fun z : ℝ => π/z) (-π/x^2) x := by
+    convert! (hasDerivAt_const x π).div (hasDerivAt_id' x) hx.ne' using 1
+    simp
+  convert! (G_deriv k (show 0 < (π/x)^2 by positivity)).comp x (hi.pow 2) using 1
+  norm_num
+  field_simp
+
+lemma inversion_one {x : ℝ} (hx : 0 < x) :
+    1 + 2 * G 0 (x^2) - 4*x^2 * G 1 (x^2) =
+    4 * √π * π^2 / x^3 * G 1 ((π/x)^2) := by
+  have ha := (hasDerivAt_id' x).fun_mul (((G_sq 0 hx).const_mul 2).const_add 1)
+  have hb := (((G_inv 0 hx).const_mul 2).const_add 1).const_mul (√π)
+  have he := ha.unique (hb.congr_of_eventuallyEq (by
+    filter_upwards [Ioi_mem_nhds hx] with y hy using inversion hy))
+  dsimp at he
+  field_simp at he ⊢
+  linarith
+
+lemma density_dual {x : ℝ} (hx : 0 < x) :
+    heightDensity x = √π / π^2 * ((π/x)^3 * heightDensity (π/x)) := by
+  have ha := (((G_sq 0 hx).const_mul 2).const_add 1).fun_sub
+    ((((hasDerivAt_id' x).pow 2).const_mul 4).fun_mul (G_sq 1 hx))
+  have hb := ((hasDerivAt_const x (4 * √π * π^2)).div
+    ((hasDerivAt_id' x).pow 3) (by dsimp; positivity)).fun_mul (G_inv 1 hx)
+  have he := ha.unique (hb.congr_of_eventuallyEq (by
+    filter_upwards [Ioi_mem_nhds hx] with y hy using inversion_one hy))
+  rw [density_eq hx, density_eq (by positivity)]
+  norm_num at he
+  field_simp at he ⊢
+  linarith
+
+lemma G_positive (k : ℕ) {u : ℝ} (hu : 0 < u) : 0 < G k u := by
+  apply (term_sum k hu).tsum_pos (i := 0)
+  · intro n; unfold term; positivity
+  · unfold term; positivity
+
+lemma G_grows (k : ℕ) {u : ℝ} (hu : 0 < u) : G k u ≤ G (k+1) u := by
+  refine (term_sum k hu).tsum_le_tsum ?_ (term_sum (k+1) hu)
+  intro n
+  unfold term
+  apply mul_le_mul_of_nonneg_right _ (exp_pos _).le
+  exact pow_le_pow_right₀ (by simp) (by omega)
+
+lemma density_deriv {x : ℝ} (hx : 0 < x) : HasDerivAt heightDensity
+    (12*x^2 * G 2 (x^2) - 4*x^4 * G 3 (x^2) - 3 * G 1 (x^2)) x := by
+  have hd := ((((hasDerivAt_id' x).pow 3).const_mul 2).fun_mul (G_sq 2 hx)).fun_sub
+    (((hasDerivAt_id' x).const_mul 3).fun_mul (G_sq 1 hx))
+  refine HasDerivAt.congr_of_eventuallyEq ?_
+    (show heightDensity =ᶠ[𝓝 x] fun y => 2*y^3 * G 2 (y^2) - 3*y * G 1 (y^2) from by
+      filter_upwards [Ioi_mem_nhds hx] with y hy using density_eq hy)
+  convert! hd using 1
+  norm_num
+  ring
+
+lemma weighted_deriv {x : ℝ} (hx : 0 < x) :
+    HasDerivAt (fun t => t^3 * heightDensity t)
+      (x^3 * (18*x^2 * G 2 (x^2) - 4*x^4 * G 3 (x^2) - 12 * G 1 (x^2))) x := by
+  convert! ((hasDerivAt_id' x).pow 3).fun_mul (density_deriv hx) using 1
+  norm_num [density_eq hx]
+  ring
+
+lemma tail_negative {x a c : ℝ} (hx : 0 < x) (hc : 0 < c) (h : a ≤ 4*x^2) :
+    a*x^2 * G 2 (x^2) - 4*x^4 * G 3 (x^2) - c * G 1 (x^2) < 0 := by
+  have hp := sq_pos_of_pos hx
+  have he : a*x^2 * G 2 (x^2) ≤ (4*x^2)*x^2 * G 3 (x^2) :=
+    mul_le_mul (mul_le_mul_of_nonneg_right h hp.le) (G_grows 2 hp) (G_positive 2 hp).le
+      (by positivity)
+  linarith only [he, mul_pos hc (G_positive 1 hp)]
+
+lemma right_tail : StrictAntiOn heightDensity (Set.Ici (√3)) := by
+  apply strictAntiOn_of_deriv_neg (convex_Ici _)
+  · intro x hx
+    exact (density_deriv (lt_of_lt_of_le (by positivity : 0 < √3) hx)).continuousAt.continuousWithinAt
+  · intro x hx
+    have he : √3 ≤ x := interior_subset hx
+    have hp : 0 < x := lt_of_lt_of_le (by positivity : 0 < √3) he
+    rw [(density_deriv hp).deriv]
+    exact tail_negative hp (by norm_num) (by linarith [(sqrt_le_iff.mp he).2])
+
+lemma dual_tail : StrictAntiOn (fun y : ℝ => y^3 * heightDensity y) (Set.Ici (π/√2)) := by
+  apply strictAntiOn_of_deriv_neg (convex_Ici _)
+  · intro y hy
+    have hp : 0 < y := lt_of_lt_of_le (by positivity : 0 < π/√2) hy
+    exact (weighted_deriv hp).continuousAt.continuousWithinAt
+  · intro y hy
+    have he : π/√2 ≤ y := interior_subset hy
+    have hp : 0 < y := lt_of_lt_of_le (by positivity : 0 < π/√2) he
+    have hb := pow_le_pow_left₀ (by positivity) he 2
+    rw [div_pow, sq_sqrt (by norm_num)] at hb
+    rw [(weighted_deriv hp).deriv]
+    apply mul_neg_of_pos_of_neg (by positivity)
+    exact tail_negative hp (by norm_num) (by nlinarith [pi_gt_three])
+
+lemma left_tail {x : ℝ} (hx : 0 < x) (hl : x < √2) : heightDensity x < heightDensity (√2) := by
+  rw [density_dual hx, density_dual (show 0 < √2 by positivity)]
+  have he : π/√2 < π/x := div_lt_div_of_pos_left pi_pos hx hl
+  exact mul_lt_mul_of_pos_left (dual_tail (Set.mem_Ici.mpr le_rfl)
+    (Set.mem_Ici.mpr he.le) he) (by positivity)
+
+/-- The interval giving the correct scale is compact, and the density
+    outside it is strictly below one of its endpoint values. -/
+theorem scale_exists : ∃ K : ℝ, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
+    2 ≤ K^2 ∧ K^2 ≤ 3 := by
+  have hle : √2 ≤ √3 := sqrt_le_sqrt (by norm_num)
+  have hc : ContinuousOn heightDensity (Set.Icc (√2) (√3)) := by
+    intro x hx
+    exact (density_deriv (lt_of_lt_of_le (by positivity : 0 < √2) hx.1)).continuousAt.continuousWithinAt
+  obtain ⟨K, ⟨hlo, hhi⟩, hmax⟩ :=
+    isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.mpr hle) hc
+  have hk : 0 < K := lt_of_lt_of_le (by positivity : 0 < √2) hlo
+  refine ⟨K, hk, ?_, (sqrt_le_iff.mp hlo).2, (le_sqrt hk.le (by norm_num)).mp hhi⟩
+  intro x hx
+  rcases lt_or_ge x (√2) with h|h
+  · exact (left_tail hx h).le.trans (hmax ⟨le_rfl, hle⟩)
+  rcases le_or_gt x (√3) with h'|h'
+  · exact hmax ⟨h,h'⟩
+  · exact (right_tail (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr h'.le) h').le.trans
+      (hmax ⟨hle,le_rfl⟩)
+
+def major (a u : ℝ) := 4 * a^4 * (u*a^2-2)^2 * exp (-u*a^2)
+
+lemma major_start {u : ℝ} (hu : 2 ≤ u) : major 2 u ≤ 6 * exp (-u) := by
+  have he : 384 ≤ exp 6 := by
+    have hl : 2.71 ≤ exp 1 := by linarith [exp_one_gt_d9]
+    have hh := pow_le_pow_left₀ (by norm_num) hl 6
+    rw [← exp_nat_mul] at hh
+    norm_num at hh
+    linarith
+  have hv : u*2^2 - 2 ≤ 6 * exp (3*(u-2)/2) := by
+    linarith [add_one_le_exp (3*(u-2)/2)]
+  unfold major
+  calc
+    _ ≤ 4 * 2^4 * (6 * exp (3*(u-2)/2))^2 * exp (-u*2^2) := by
+      gcongr; linarith
+    _ = 2304 * exp (-u) / exp 6 := by
+      rw [mul_pow, sq (exp _), ← exp_add, ← mul_assoc, mul_assoc (4 * 2^4 * 6^2), ← exp_add,
+        show 3*(u-2)/2+3*(u-2)/2 + -u*2^2 = -u-6 by ring, exp_sub]
+      ring
+    _ ≤ _ := by
+      rw [div_le_iff₀ (exp_pos _)]
+      nlinarith only [mul_le_mul_of_nonneg_left he (exp_pos (-u)).le]
+
+lemma major_step {a u : ℝ} (ha : 2 ≤ a) (hu : 2 ≤ u) :
+    major (a+1) u ≤ major a u * (1/8) := by
+  have hb : a+1 ≤ 3/2*a := by linarith
+  have hc : u*(a+1)^2-2 ≤ 3*(u*a^2-2) := by
+    have he : 2 ≤ 3*a^2 - (a+1)^2 := by nlinarith
+    nlinarith [mul_le_mul hu he (by norm_num) (by linarith)]
+  have hd : exp (-u*(a+1)^2) ≤ exp (-u*a^2) / 1024 := by
+    rw [le_div_iff₀ (by norm_num : (0:ℝ)<1024)]
+    have he : 1024 ≤ exp 10 := by
+      have hh := pow_le_pow_left₀ (by norm_num) exp_one_gt_two.le 10
+      rw [← exp_nat_mul] at hh
+      norm_num at hh
+      exact hh
+    refine (mul_le_mul_of_nonneg_left he (exp_pos _).le).trans ?_
+    rw [← exp_add, exp_le_exp]
+    nlinarith
+  have hh : 0 ≤ u*(a+1)^2-2 := by
+    nlinarith [mul_le_mul hu
+      (show (1 : ℝ) ≤ (a+1)^2 by nlinarith) (by norm_num) (by linarith)]
+  unfold major
+  calc
+    _ ≤ 4 * (3/2*a)^4 * (3*(u*a^2-2))^2 * (exp (-u*a^2)/1024) := by
+      gcongr
+    _ ≤ _ := by
+      have he : 0 ≤ a^4 * (u*a^2-2)^2 * exp (-u*a^2) := by positivity
+      linarith only [he]
+
+lemma major_bound {u : ℝ} (hu : 2 ≤ u) (n : ℕ) :
+    major ((n : ℝ)+2) u ≤ 6 * exp (-u) * (1/8)^n := by
+  induction n with
+  | zero => simpa using major_start hu
+  | succ n ih =>
+    rw [Nat.cast_succ, show (n : ℝ)+1+2 = n+2+1 by ring, pow_succ, ← mul_assoc]
+    exact (major_step (by simp) hu).trans (mul_le_mul_of_nonneg_right ih (by norm_num))
+
+def curvature (u : ℝ) := 4*u^2*G 4 u - 20*u*G 3 u + 15*G 2 u
+def summand (u : ℝ) (n : ℕ) :=
+  4*u^2*term 4 n u - 20*u*term 3 n u + 15*term 2 n u
+
+lemma summand_major {u : ℝ} (hu : 2 ≤ u) (n : ℕ) :
+    summand u (n+1) ≤ major ((n : ℝ)+2) u := by
+  unfold summand major term
+  rw [Nat.cast_succ, show (n : ℝ)+1+1 = n+2 by ring]
+  have hp : 0 ≤ ((n : ℝ)+2)^4 * (4*u*((n : ℝ)+2)^2+1) * exp (-u*((n : ℝ)+2)^2) := by
+    have : 0 ≤ u := by linarith
+    positivity
+  norm_num
+  rw [neg_mul] at hp
+  linarith only [hp]
+
+lemma curvature_neg {u : ℝ} (hu : 2 ≤ u) (hu' : u ≤ 3) : curvature u < 0 := by
+  have hp : 0 < u := by linarith
+  have hh : HasSum (summand u) (curvature u) :=
+    (((term_sum 4 hp).hasSum.mul_left (4*u^2)).sub
+      ((term_sum 3 hp).hasSum.mul_left (20*u))).add ((term_sum 2 hp).hasSum.mul_left 15)
+  have ht : HasSum (fun n => summand u (n+1)) (curvature u - summand u 0) := by
+    rw [hasSum_nat_add_iff]
+    simpa using hh
+  have hb := hasSum_le (fun n => (summand_major hu n).trans (major_bound hu n)) ht
+    ((hasSum_geometric_of_lt_one (r := (1:ℝ)/8) (by norm_num) (by norm_num)).mul_left
+      (6 * exp (-u)))
+  have he : summand u 0 ≤ -9 * exp (-u) := by
+    norm_num [summand, term]
+    have h : 4*u^2-20*u+15 ≤ -9 := by nlinarith
+    linarith only [mul_le_mul_of_nonneg_right h (exp_pos (-u)).le]
+  linarith [exp_pos (-u)]
+
+lemma density_second {x : ℝ} (hx : 0 < x) :
+    HasDerivAt (deriv heightDensity) (2*x*curvature (x^2)) x := by
+  have hd := (((((hasDerivAt_id' x).pow 2).const_mul 12).fun_mul (G_sq 2 hx)).fun_sub
+    ((((hasDerivAt_id' x).pow 4).const_mul 4).fun_mul (G_sq 3 hx))).fun_sub
+      ((G_sq 1 hx).const_mul 3)
+  refine (show HasDerivAt (fun y => 12*y^2 * G 2 (y^2) - 4*y^4 * G 3 (y^2) - 3 * G 1 (y^2)) (2*x*curvature (x^2)) x from ?_).congr_of_eventuallyEq ?_
+  · convert! hd using 1
+    norm_num [curvature]
+    ring
+  · filter_upwards [Ioi_mem_nhds hx] with y hy using (density_deriv hy).deriv
+
+lemma slope_strict : StrictAntiOn (deriv heightDensity) (Set.Icc (√2) (√3)) := by
+  apply strictAntiOn_of_deriv_neg (convex_Icc _ _)
+  · intro x hx
+    have hp : 0 < x := lt_of_lt_of_le (by positivity : 0 < √2) hx.1
+    exact (density_second hp).continuousAt.continuousWithinAt
+  · intro x hx
+    obtain ⟨hl, hr⟩ := (show x ∈ Set.Icc (√2) (√3) from interior_subset hx)
+    have hp : 0 < x := lt_of_lt_of_le (by positivity : 0 < √2) hl
+    rw [(density_second hp).deriv]
+    exact mul_neg_of_pos_of_neg (by positivity)
+      (curvature_neg (sqrt_le_iff.mp hl).2 ((le_sqrt hp.le (by norm_num)).mp hr))
+
+lemma scale_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    K ∈ Set.Icc (√2) (√3) := by
+  constructor
+  · by_contra! he
+    exact (left_tail hk he).not_ge (hm (show (0:ℝ) < √2 by positivity))
+  · by_contra! he
+    exact (right_tail (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr he.le) he).not_ge
+      (hm (show (0:ℝ) < √3 by positivity))
+
+theorem scale_unique : ∃! K : ℝ, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K := by
+  obtain ⟨K, hk, hm, _⟩ := scale_exists
+  refine ⟨K, ⟨hk, hm⟩, ?_⟩
+  rintro y ⟨hy, hm'⟩
+  apply slope_strict.injOn (scale_range hy hm') (scale_range hk hm)
+  rw [(hm'.isLocalMax (Ioi_mem_nhds hy)).deriv_eq_zero,
+    (hm.isLocalMax (Ioi_mem_nhds hk)).deriv_eq_zero]
+
+def bin (t : ℕ) (z : ℤ) : ℝ := if 0 ≤ z then t.choose z.toNat else 0
+
+lemma bin_vanish (t : ℕ) (z : ℤ) (h : z < 0 ∨ (t : ℤ) < z) : bin t z = 0 := by
+  unfold bin
+  split
+  · rw [Nat.choose_eq_zero_of_lt (by omega)]
+    simp
+  · rfl
+
+lemma bin_reflect (t : ℕ) (z : ℤ) : bin t (t-z) = bin t z := by
+  by_cases h : 0 ≤ z ∧ z ≤ (t : ℤ)
+  · rw [bin, bin, if_pos (by omega), if_pos h.1,
+      Nat.choose_symm_of_eq_add (show t = ((t : ℤ)-z).toNat + z.toNat by omega)]
+  · rw [bin_vanish t _ (by omega), bin_vanish t _ (by omega)]
+
+lemma bin_pascal (t : ℕ) (z : ℤ) : bin (t+1) z = bin t (z-1) + bin t z := by
+  rcases lt_trichotomy z 0 with h|rfl|h
+  · rw [bin_vanish _ _ (.inl h), bin_vanish _ _ (.inl (by omega)), bin_vanish _ _ (.inl h)]
+    simp
+  · simp [bin]
+  · rw [bin, bin, bin, if_pos (by omega), if_pos (by omega), if_pos (by omega),
+      show z.toNat = (z-1).toNat+1 by omega, Nat.choose_succ_succ, Nat.cast_add]
+
+def per (t : ℕ) (L z : ℤ) : ℝ := ∑' j : ℤ, bin t (z+j*L)
+
+lemma per_sum (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) :
+    Summable (fun j : ℤ => bin t (z+j*L)) := by
+  apply summable_of_ne_finset_zero (s := Icc (-(z.natAbs : ℤ)) (t+z.natAbs : ℤ))
+  intro j hj
+  rw [mem_Icc] at hj
+  apply bin_vanish
+  rcases le_or_gt 0 j with h|h
+  · have := mul_le_mul_of_nonneg_left hL h
+    omega
+  · have := mul_le_mul_of_nonpos_left hL h.le
+    omega
+
+lemma per_step (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) :
+    per (t+1) L z = per t L (z-1) + per t L z := by
+  unfold per
+  rw [← (per_sum t hL _).tsum_add (per_sum t hL _)]
+  apply tsum_congr
+  intro j
+  rw [bin_pascal, show z+j*L-1 = z-1+j*L by ring]
+
+lemma per_symm (t : ℕ) (L z : ℤ) : per t L (t-z) = per t L z := by
+  unfold per
+  rw [← (Equiv.neg ℤ).tsum_eq (fun j => bin t (z+j*L))]
+  apply tsum_congr
+  intro j
+  change bin t _ = bin t (z+ -j*L)
+  rw [show (t : ℤ)-z+j*L = t-(z+ -j*L) by ring, bin_reflect]
+
+lemma per_shift (t : ℕ) (L z : ℤ) : per t L (z+L) = per t L z := by
+  unfold per
+  rw [← (Equiv.addRight 1).tsum_eq (fun j => bin t (z+j*L))]
+  apply tsum_congr
+  intro j
+  change bin t _ = bin t (z+(j+1)*L)
+  rw [show z+L+j*L = z+(j+1)*L by ring]
+
+lemma per_init {L z : ℤ} (hz : 0 ≤ z) (hz' : z < L) :
+    per 0 L z = if z = 0 then 1 else 0 := by
+  unfold per
+  rw [tsum_eq_single 0]
+  · simp only [zero_mul, add_zero]
+    split
+    · subst z; simp [bin]
+    · exact bin_vanish _ _ (by omega)
+  · intro j hj
+    apply bin_vanish
+    rcases lt_or_gt_of_ne hj with h|h
+    · have := mul_le_mul_of_nonneg_right (show j ≤ -1 by omega) (show 0 ≤ L by omega)
+      omega
+    · have := mul_le_mul_of_nonneg_right (show 1 ≤ j by omega) (show 0 ≤ L by omega)
+      omega
+
+lemma images (a t i : ℕ) (z : ℤ) (hi : i ≤ a+2) (hz : 2*z = (t:ℤ)+i-1) :
+    (W a t i : ℝ) = per t (a+2) z - per t (a+2) (z+1) := by
+  induction t generalizing z i with
+  | zero =>
+    rw [W_init, per_init (by omega) (by omega), per_init (by omega) (by omega)]
+    split_ifs <;> first | omega | norm_num
+  | succ t ih =>
+    by_cases h₀ : i = 0
+    · subst i
+      rw [W_zero, show z+1 = ((t+1 : ℕ) : ℤ)-z by omega, per_symm]
+      simp
+    by_cases h₁ : i = a+2
+    · rw [W_out _ _ _ (by omega), show z+1 = ((t+1 : ℕ) : ℤ)-z+(a+2) by omega,
+        per_shift, per_symm]
+      simp
+    rw [W_step _ _ _ (by omega) (by omega), Nat.cast_add,
+      ih (i-1) (z-1) (by omega) (by omega), ih (i+1) z (by omega) (by omega),
+      per_step t (by omega) z, per_step t (by omega) (z+1), sub_add_cancel, add_sub_cancel_right]
+    ring
+
+def B (n : ℕ) (k : ℤ) := bin (2*n) (n+k)
+
+def diff (f : ℤ → ℝ) (k : ℤ) := f (k+1) - 2*f k + f (k-1)
+
+lemma B_symm (n : ℕ) (k : ℤ) : B n (-k) = B n k := by
+  unfold B
+  rw [show (n:ℤ)+ -k = ((2*n:ℕ):ℤ) - (n+k) by omega, bin_reflect]
+
+lemma paired {f : ℤ → ℝ} (hf : Summable f) :
+    HasSum (fun j : ℕ => f (↑j+1) + f (-(↑j+1))) ((∑' k, f k) - f 0) := by
+  have he := hf.hasSum.nat_add_neg
+  have h := (hasSum_nat_add_iff (f := fun j : ℕ => f j + f (-↑j)) 1
+    (g := (∑' k, f k) - f 0)).mpr
+  simp only [sum_range_one, Nat.cast_zero, neg_zero, Nat.cast_add, Nat.cast_one] at h
+  apply h
+  convert! he using 1
+  ring
+
+lemma reflection (a n : ℕ) :
+    HasSum (fun j : ℕ => diff (B n) ((j+1 : ℤ)*(a+2)))
+      (B n 0 - B n 1 - (W a (2*n) 1 : ℝ)) := by
+  have hL : (1:ℤ) ≤ a+2 := by omega
+  have he := (paired (per_sum (2*n) hL (n+1))).sub (paired (per_sum (2*n) hL n))
+  rw [images a (2*n) 1 n (by omega) (by omega)]
+  convert! he using 1
+  · funext j
+    let k := ((j:ℤ)+1)*(a+2)
+    change diff (B n) k = bin (2*n) (n+1+k) + bin (2*n) (n+1+ -((j:ℤ)+1)*(a+2)) -
+      (bin (2*n) (n+k) + bin (2*n) (n+ -((j:ℤ)+1)*(a+2)))
+    rw [neg_mul]
+    change diff (B n) k = bin (2*n) (n+1+k) + bin (2*n) (n+1+ -k) - (B n k + B n (-k))
+    rw [show (n:ℤ)+1+k = n+(k+1) by ring, show (n:ℤ)+1+ -k = n+ -(k-1) by ring]
+    change diff (B n) k = B n (k+1) + B n (-(k-1)) - (B n k + B n (-k))
+    rw [B_symm, B_symm, diff]
+    ring
+  · simp only [B, per, zero_mul, add_zero]
+    ring
+
+lemma telescope_down (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
+    ∑ v ∈ range m, diff f (k-v) = (f (k+1) - f k) - (f (k-m+1) - f (k-m)) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [sum_range_succ, ih, diff, Nat.cast_succ,
+      show k-(m+1) = k-m-1 by ring, sub_add_cancel]
+    ring
+
+lemma telescope_up (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
+    ∑ u ∈ range m, (f (k+u+1) - f (k+u)) = f (k+m) - f k := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [sum_range_succ, ih, Nat.cast_succ, ← add_assoc]
+    ring
+
+lemma triangle (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
+    ∑ u ∈ range m, ∑ v ∈ range m, diff f (k+u-v) =
+      f (k+m) - 2*f k + f (k-m) := by
+  simp_rw [telescope_down]
+  rw [sum_sub_distrib, telescope_up]
+  simp_rw [show ∀ u : ℕ, k+u-m = k-m+u by intro; ring]
+  rw [telescope_up, sub_add_cancel]
+  ring
+
+def triangleTerm (n h j : ℕ) : ℝ :=
+  ∑ u ∈ range (j+1), ∑ v ∈ range (j+1),
+    diff (diff (B n)) (((j:ℤ)+1)*(h+2)+u-v)
+
+lemma compare_sum (n h : ℕ) (hn : h+2 ≤ n) :
+    HasSum (triangleTerm n (h+1))
+      ((dyckHeightCount n (h+1) : ℝ) - dyckHeightCount n (h+2)) := by
+  have he := ((reflection (h+2) n).sub ((reflection (h+1) n).mul_left 2)).add (reflection h n)
+  rw [count_E n h (by omega), count_E n (h+1) hn]
+  convert! he using 1
+  · funext j
+    rw [triangleTerm, triangle]
+    push_cast
+    rw [show ((j:ℤ)+1)*(h+1+2)+(j+1) = (j+1)*(h+2+2) by ring,
+      show ((j:ℤ)+1)*(h+1+2)-(j+1) = (j+1)*(h+2) by ring]
+  · rw [W_return (h+1), W_return h, Nat.cast_add, Nat.cast_add]
+    ring
+
+lemma bin_raise (t : ℕ) (z : ℤ) :
+    bin t z * ((t:ℝ)+1) = bin (t+1) z * (t+1-(z:ℝ)) := by
+  by_cases he : 0 ≤ z ∧ z ≤ (t:ℤ)+1
+  · have ht : z.toNat ≤ t+1 := by omega
+    rw [bin, bin, if_pos he.1, if_pos he.1]
+    have hh := congrArg Nat.cast (α := ℕ) (β := ℝ) (Nat.choose_mul_succ_eq t z.toNat)
+    rwa [Nat.cast_mul, Nat.cast_mul, Nat.cast_sub ht, Nat.cast_add, Nat.cast_one,
+      show ((z.toNat : ℕ):ℝ) = z by exact_mod_cast Int.toNat_of_nonneg he.1] at hh
+  · rw [bin_vanish t z (by omega), bin_vanish (t+1) z (by omega), zero_mul, zero_mul]
+
+lemma bin_raise' (t : ℕ) (z : ℤ) :
+    bin t (z-1) * ((t:ℝ)+1) = bin (t+1) z * (z:ℝ) := by
+  rw [← bin_reflect t (z-1), bin_raise, show (t:ℤ)-(z-1) = ((t+1:ℕ):ℤ)-z by omega,
+    bin_reflect]
+  push_cast
+  ring
+
+/-- Backward differences, scaled by the rising factorial. -/
+def delta (t : ℕ) : ℕ → ℤ → ℝ
+  | 0, z => bin t z
+  | k+1, z => (delta t k z - delta t k (z-1)) * ((t+k : ℕ)+1 : ℝ)
+
+lemma delta_step {t k : ℕ} (p : ℝ → ℝ → ℝ)
+    (h : ∀ z : ℤ, delta t k z = bin (t+k) z * p (t+k) (2*z-(t+k) : ℝ)) (z : ℤ) :
+    delta t (k+1) z = bin (t+k+1) z *
+      (((t+k:ℝ)+1-z) * p (t+k) (2*z-(t+k)) - z * p (t+k) (2*(z-1)-(t+k))) := by
+  rw [delta, h, h, sub_mul, mul_right_comm, mul_right_comm (bin _ (z-1)),
+    bin_raise, bin_raise']
+  push_cast
+  ring
+
+lemma delta_one (t : ℕ) (z : ℤ) :
+    delta t 1 z = bin (t+1) z * (-(2*(z:ℝ)-(t+1))) := by
+  rw [delta, delta, delta, Nat.add_zero, sub_mul, bin_raise, bin_raise']
+  ring
+
+lemma delta_two (t : ℕ) (z : ℤ) :
+    delta t 2 z = bin (t+2) z * ((2*(z:ℝ)-(t+2))^2-(t+2)) := by
+  rw [delta_step (k := 1) (fun _ x => -x) (by simpa using delta_one t)]
+  push_cast
+  ring
+
+lemma delta_three (t : ℕ) (z : ℤ) :
+    delta t 3 z = bin (t+3) z *
+      (-(2*(z:ℝ)-(t+3))^3+(3*(t+3)-2)*(2*z-(t+3))) := by
+  rw [delta_step (k := 2) (fun N x => x^2-N) (by simpa using delta_two t)]
+  push_cast
+  ring
+
+lemma delta_four (t : ℕ) (z : ℤ) :
+    delta t 4 z = bin (t+4) z * ((2*(z:ℝ)-(t+4))^4 -
+      (6*(t+4)-8)*(2*z-(t+4))^2 + 3*(t+4)*(t+2)) := by
+  rw [delta_step (k := 3) (fun N x => -x^3+(3*N-2)*x) (by simpa using delta_three t)]
+  push_cast
+  ring
+
+def normFactor (n : ℕ) : ℝ := (2*n+1 : ℝ)*(2*n+2)*(2*n+3)*(2*n+4)
+
+def quartic (n : ℕ) (k : ℤ) : ℝ :=
+  16*(k:ℝ)^4 - 4*(6*(2*n+4)-8)*k^2 + 3*(2*n+4)*(2*n+2)
+
+lemma delta_diff (n : ℕ) (k : ℤ) :
+    delta (2*n) 4 (n+k+2) = normFactor n * diff (diff (B n)) k := by
+  simp only [delta, diff, B, normFactor]
+  push_cast
+  ring_nf
+
+lemma fourth (n : ℕ) (k : ℤ) :
+    normFactor n * diff (diff (B n)) k = B (n+2) k * quartic n k := by
+  rw [← delta_diff, delta_four, B, quartic, show 2*(n+2) = 2*n+4 by omega,
+    show ((n+2:ℕ):ℤ)+k = n+k+2 by omega]
+  push_cast
+  ring
+
+def weighted (n h j : ℕ) : ℝ :=
+  ∑ u ∈ range (j+1), ∑ v ∈ range (j+1),
+    let k : ℤ := ((j:ℤ)+1)*(h+2)+u-v
+    B (n+2) k * quartic n k
+
+lemma compare_weighted (n h : ℕ) (hn : h+2 ≤ n) :
+    HasSum (weighted n (h+1))
+      (normFactor n * ((dyckHeightCount n (h+1) : ℝ) - dyckHeightCount n (h+2))) := by
+  convert! (compare_sum n h hn).mul_left (normFactor n) using 1
+  funext j
+  simp only [weighted, triangleTerm, mul_sum, fourth]
+
+def width (n : ℕ) : ℝ := n+5/2
+def ratio (n k : ℕ) : ℝ := B (n+2) k / B (n+2) 0
+def qarg (m k : ℝ) := k^2/m
+def loss (m k : ℝ) := qarg m k + (qarg m k)^2/(6*m) - qarg m k/(12*m^2)
+def gap (m k : ℝ) := (k+1/2)/m
+
+lemma width_pos (n : ℕ) : 0 < width n := by unfold width; positivity
+
+lemma B_nonneg (n : ℕ) (k : ℤ) : 0 ≤ B n k := by
+  unfold B bin
+  split <;> positivity
+
+lemma B_pos (n : ℕ) : 0 < B n 0 := by
+  rw [B, add_zero, bin, if_pos (by omega), Int.toNat_natCast]
+  exact_mod_cast Nat.choose_pos (by omega : n ≤ 2*n)
+
+lemma ratio_nonneg (n k : ℕ) : 0 ≤ ratio n k :=
+  div_nonneg (B_nonneg _ _) (B_pos _).le
+
+@[simp] lemma ratio_zero (n : ℕ) : ratio n 0 = 1 := by
+  simp [ratio, (B_pos (n+2)).ne']
+
+lemma B_next (n k : ℕ) :
+    B n (k+1) * (n+1+(k:ℝ)) = B n k * (n-(k:ℝ)) := by
+  unfold B
+  have h₁ := bin_raise (2*n) ((n:ℤ)+(k+1))
+  have h₂ := bin_raise' (2*n) ((n:ℤ)+(k+1))
+  rw [show (n:ℤ)+(k+1)-1 = n+k by ring] at h₂
+  push_cast at h₁ h₂
+  apply mul_right_cancel₀ (show (2*(n:ℝ)+1) ≠ 0 by positivity)
+  linear_combination (n+1+(k:ℝ)) * h₁ - (n-(k:ℝ)) * h₂
+
+lemma ratio_step (n k : ℕ) :
+    ratio n (k+1) = ratio n k * ((1 - gap (width n) k)/(1 + gap (width n) k)) := by
+  have he := B_next (n+2) k
+  rw [ratio, ratio, Nat.cast_succ]
+  push_cast at he
+  unfold gap width
+  field_simp [(B_pos (n+2)).ne']
+  linarith only [he]
+
+lemma loss_step (m k : ℝ) (hm : 0 < m) :
+    loss m (k+1) = loss m k + (2 * gap m k + 2 * (gap m k)^3/3) := by
+  unfold loss qarg gap
+  field_simp
+  ring
+
+lemma ratio_exp {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) :
+    (1-v)/(1+v) = exp (-log ((1+v)/(1-v))) := by
+  rw [exp_neg, exp_log (div_pos (by linarith) (by linarith)), inv_div]
+
+lemma step_upper {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) :
+    (1-v)/(1+v) ≤ exp (-(2*v+2*v^3/3)) := by
+  rw [ratio_exp hv hv', exp_le_exp]
+  have he := Real.sum_range_le_log_div hv hv' 2
+  norm_num [sum_range_succ] at he
+  linarith
+
+lemma step_lower {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1/2) :
+    exp (-(2*v+2*v^3/3)-3*v^5) ≤ (1-v)/(1+v) := by
+  rw [ratio_exp hv (by linarith), exp_le_exp]
+  have he := Real.log_div_le_sum_range_add hv (by linarith) 2
+  norm_num [sum_range_succ] at he
+  have hb : 2*(v^5/(1-v^2)) ≤ 3*v^5 := by
+    rw [← mul_div_assoc, div_le_iff₀ (by nlinarith : 0 < 1-v^2)]
+    nlinarith [mul_le_mul_of_nonneg_left (show 2 ≤ 3*(1-v^2) by nlinarith)
+      (show 0 ≤ v^5 by positivity)]
+  linarith
+
+lemma ratio_upper (n k : ℕ) : ratio n k ≤ exp (-loss (width n) k) := by
+  have hm := width_pos n
+  induction k with
+  | zero => simp [loss, qarg]
+  | succ k ih =>
+    rw [ratio_step, Nat.cast_succ, loss_step _ _ hm, neg_add, exp_add]
+    have hv : 0 ≤ gap (width n) k := by unfold gap; positivity
+    by_cases hl : gap (width n) k < 1
+    · exact mul_le_mul ih (step_upper hv hl) (div_nonneg (by linarith) (by linarith))
+        (exp_pos _).le
+    · exact (mul_nonpos_of_nonneg_of_nonpos (ratio_nonneg n k)
+        (div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith))).trans (by positivity)
+
+lemma fifth (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
+    3*k^6/m^5 + 3*(gap m k)^5 ≤ 3*(k+1)^6/m^5 := by
+  unfold gap
+  rw [div_pow, ← mul_div_assoc, ← add_div]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  have he := pow_le_pow_left₀ (by positivity) (show k+1/2 ≤ k+1 by linarith) 5
+  linarith only [he, mul_le_mul_of_nonneg_left
+      (pow_le_pow_left₀ hk (show k ≤ k+1 by linarith) 5) hk]
+
+lemma ratio_lower (n k : ℕ) (hk : 2*(k:ℝ) ≤ width n) :
+    exp (-loss (width n) k - 3*(k:ℝ)^6/(width n)^5) ≤ ratio n k := by
+  have hm := width_pos n
+  induction k with
+  | zero => simp [loss, qarg]
+  | succ k ih =>
+    rw [Nat.cast_succ] at hk
+    rw [ratio_step, Nat.cast_succ, loss_step _ _ hm]
+    have hv : 0 ≤ gap (width n) k := by unfold gap; positivity
+    have hv' : gap (width n) k ≤ 1/2 := by
+      rw [gap, div_le_iff₀ hm]; linarith
+    refine le_trans ?_ (mul_le_mul (ih (by linarith)) (step_lower hv hv')
+      (exp_pos _).le (ratio_nonneg _ _))
+    rw [← exp_add, exp_le_exp]
+    linarith only [fifth _ _ hm (Nat.cast_nonneg (α := ℝ) k)]
+
+lemma exp_upper {d : ℝ} (hd : 0 ≤ d) : exp (-d) ≤ 1-d+d^2 := by
+  rcases le_or_gt d 1 with h|h
+  · have he := (abs_le.mp (Real.abs_exp_sub_one_sub_id_le
+      (show |-d| ≤ 1 by rwa [abs_neg, abs_of_nonneg hd]))).2
+    linarith
+  · exact (Real.exp_le_one_iff.mpr (by linarith : -d ≤ 0)).trans (by nlinarith)
+
+lemma loss_bounds (m : ℝ) (hm : 0 < m) (k : ℕ) :
+    0 ≤ loss m k - qarg m k ∧ loss m k - qarg m k ≤ (qarg m k)^2/(6*m) := by
+  have hp : 0 ≤ qarg m k := div_nonneg (sq_nonneg _) hm.le
+  constructor
+  · unfold loss qarg
+    field_simp
+    by_cases hk : k = 0
+    · simp [hk]
+    · have hk' : 1 ≤ (k:ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hk
+      have h := pow_le_pow_right₀ hk' (by decide : 2 ≤ 4)
+      nlinarith
+  · unfold loss
+    linarith [show 0 ≤ qarg m k / (12*m^2) by positivity]
+
+def errorPoly (p : ℝ) := p/12+16*p^2+3*p^3+p^4/36
+
+lemma bin_error_hi (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
+    ratio n k ≤ exp (-p) * (1-p^2/(6*m) + errorPoly p/m^2) := by
+  have hm' : 0 < m := hm.symm ▸ width_pos n
+  have hp' : 0 ≤ p := by rw [hp, qarg]; positivity
+  have hu := ratio_upper n k
+  rw [← hm, show -loss m k = -p + -(loss m k - p) by ring, exp_add] at hu
+  refine hu.trans (mul_le_mul_of_nonneg_left ?_ (exp_pos _).le)
+  have hd := loss_bounds m hm' k
+  rw [← hp] at hd
+  refine (exp_upper hd.1).trans ?_
+  have hs := pow_le_pow_left₀ hd.1 hd.2 2
+  refine (add_le_add (le_refl _) hs).trans ?_
+  rw [loss, ← hp, errorPoly]
+  field_simp
+  linarith only [sq_nonneg p, show 0 ≤ p^3 by positivity]
+
+lemma bin_error_lo (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
+    exp (-p) * (1-p^2/(6*m) - errorPoly p/m^2) ≤ ratio n k := by
+  have hm' : 0 < m := hm.symm ▸ width_pos n
+  have hp' : 0 ≤ p := by rw [hp, qarg]; positivity
+  by_cases hk : 2*(k:ℝ) ≤ m
+  · have hl := ratio_lower n k (by rwa [← hm])
+    rw [← hm, show -loss m k - 3*(k:ℝ)^6/m^5 = -p + (p-loss m k-3*p^3/m^2) by
+      rw [hp, qarg]; field_simp; ring, exp_add] at hl
+    refine le_trans (mul_le_mul_of_nonneg_left (le_trans ?_ (add_one_le_exp _))
+      (exp_pos _).le) hl
+    rw [loss, ← hp, errorPoly]
+    field_simp
+    nlinarith [sq_nonneg (p^2)]
+  · refine le_trans (mul_nonpos_of_nonneg_of_nonpos (exp_pos _).le ?_) (ratio_nonneg n k)
+    have hb : m ≤ 4*p := by
+      rw [hp, qarg, ← mul_div_assoc, le_div_iff₀ hm']
+      nlinarith
+    have he : 1 ≤ errorPoly p / m^2 := by
+      rw [le_div_iff₀ (by positivity), errorPoly]
+      nlinarith [pow_le_pow_left₀ hm'.le hb 2, show 0 ≤ p^3 by positivity, sq_nonneg (p^2)]
+    linarith [show 0 ≤ p^2/(6*m) by positivity]
+
+lemma bin_error (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
+    |ratio n k - exp (-p)*(1-p^2/(6*m))| ≤ exp (-p) * (errorPoly p/m^2) := by
+  rw [abs_le]
+  constructor <;> linarith only [bin_error_hi n k m p hm hp, bin_error_lo n k m p hm hp]
+
+def pol (p : ℝ) := 4*p^2-12*p+3
+def lin (p : ℝ) := 14*p-6
+def leading (p : ℝ) := exp (-p) * pol p
+def corr (p : ℝ) := exp (-p) * (lin p - p^2*pol p/6)
+def kernel (n k : ℕ) := ratio n k * (quartic n k / (4 * (width n)^2))
+
+lemma kernel_eq (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
+    kernel n k = ratio n k * (pol p + lin p/m + 9/(4*m^2)) := by
+  rw [kernel, ← hm, hp, pol, lin, qarg, quartic]
+  push_cast
+  subst m
+  unfold width
+  field_simp
+  ring
+
+lemma pol_bound {p A : ℝ} (hA : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A) :
+    |pol p| ≤ 20*A^2 ∧ |lin p| ≤ 20*A ∧ errorPoly p ≤ 20*A^4 := by
+  have ht := pow_le_pow_left₀ hp hp' 2
+  have ha : A ≤ A^2 := by nlinarith
+  have h₂ : A^2 ≤ A^4 := pow_le_pow_right₀ hA (by decide)
+  have h₃ := (pow_le_pow_left₀ hp hp' 3).trans (pow_le_pow_right₀ hA (by decide : 3 ≤ 4))
+  have h₄ := pow_le_pow_left₀ hp hp' 4
+  unfold pol lin errorPoly
+  rw [abs_le, abs_le]
+  refine ⟨⟨?_,?_⟩,⟨?_,?_⟩,?_⟩ <;> nlinarith
+
+lemma ratio_le (n k : ℕ) {m p : ℝ} (hm : m = width n) (hp : p = qarg m k) :
+    ratio n k ≤ exp (-p) := by
+  subst p m
+  exact (ratio_upper n k).trans (exp_le_exp.mpr (neg_le_neg (sub_nonneg.mp
+    (loss_bounds _ (width_pos n) k).1)))
+
+lemma ratio_scaled (n k : ℕ) {m p A : ℝ} (hm : m = width n) (hp : p = qarg m k)
+    (hA : 1 ≤ A) (hp' : p ≤ A) :
+    |m^2 * (ratio n k - exp (-p)*(1-p^2/(6*m)))| ≤ exp (-p) * (20*A^4) ∧
+    |m * (ratio n k - exp (-p))| ≤ exp (-p) * (21*A^4) := by
+  have hm' : 1 ≤ m := by rw [hm, width]; linarith [Nat.cast_nonneg (α := ℝ) n]
+  have hmp : 0 < m := by linarith
+  have hpp : 0 ≤ p := by rw [hp, qarg]; positivity
+  have he := bin_error n k m p hm hp
+  have hs : |m^2 * (ratio n k - exp (-p)*(1-p^2/(6*m)))| ≤ exp (-p) * (20*A^4) := by
+    rw [abs_mul, abs_of_nonneg (sq_nonneg _)]
+    refine (mul_le_mul_of_nonneg_left he (sq_nonneg _)).trans ?_
+    rw [show m^2 * (exp (-p) * (errorPoly p/m^2)) = exp (-p)*errorPoly p by field_simp]
+    exact mul_le_mul_of_nonneg_left (pol_bound hA hpp hp').2.2 (exp_pos _).le
+  refine ⟨hs, ?_⟩
+  rw [show m * (ratio n k - exp (-p)) = m^2 * (ratio n k - exp (-p)*(1-p^2/(6*m)))/m -
+    exp (-p)*p^2/6 by field_simp; ring]
+  refine (abs_sub _ _).trans ?_
+  rw [abs_div, abs_of_pos hmp, abs_of_nonneg (by positivity : 0 ≤ exp (-p)*p^2/6)]
+  have he' := (div_le_self (abs_nonneg _) hm').trans hs
+  have ht := (pow_le_pow_left₀ hpp hp' 2).trans (pow_le_pow_right₀ hA (by decide : 2 ≤ 4))
+  linarith only [he', mul_le_mul_of_nonneg_left ht (exp_pos (-p)).le,
+    show 0 ≤ exp (-p)*p^2 by positivity]
+
+lemma kernel_bound (n k : ℕ) {m p A M : ℝ} (hm : m = width n) (hp : p = qarg m k)
+    (hA : 1 ≤ A) (hp' : p ≤ A) (hM : exp (-p) ≤ M) :
+    |kernel n k - (leading p + corr p/m)| ≤ 1000*A^6*M/m^2 := by
+  have hmp : 0 < m := hm.symm ▸ width_pos n
+  have hpp : 0 ≤ p := by rw [hp, qarg]; positivity
+  have hAp : 0 < A := by linarith
+  have hMp : 0 < M := lt_of_lt_of_le (exp_pos _) hM
+  obtain ⟨h₁,h₂⟩ := ratio_scaled n k hm hp hA hp'
+  obtain ⟨h₃,h₄,_⟩ := pol_bound hA hpp hp'
+  have h₅ := (ratio_le n k hm hp).trans hM
+  rw [le_div_iff₀ (by positivity : 0 < m^2), mul_comm, ← abs_of_nonneg (sq_nonneg m)]
+  rw [← abs_mul]
+  rw [show m^2 * (kernel n k - (leading p + corr p/m)) =
+      m^2 * (ratio n k - exp (-p)*(1-p^2/(6*m))) * pol p +
+      m * (ratio n k - exp (-p)) * lin p + ratio n k * (9/4) by
+    rw [kernel_eq n k m p hm hp, leading, corr]
+    field_simp
+    ring]
+  refine (abs_add_le _ _).trans ((add_le_add (abs_add_le _ _) le_rfl).trans ?_)
+  rw [abs_mul _ (pol p), abs_mul _ (lin p), abs_of_nonneg
+    (show 0 ≤ ratio n k * (9/4) by have := ratio_nonneg n k; positivity)]
+  calc
+    _ ≤ M * (20*A^4)*(20*A^2) + M*(21*A^4)*(20*A) + M*(9/4) := by
+      refine add_le_add (add_le_add ?_ ?_) (by gcongr)
+      · exact mul_le_mul (h₁.trans (by gcongr)) h₃ (abs_nonneg _) (by positivity)
+      · exact mul_le_mul (h₂.trans (by gcongr)) h₄ (abs_nonneg _) (by positivity)
+    _ ≤ _ := by
+      linarith only [mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hA (by decide : 5 ≤ 6)) hMp.le,
+        mul_le_mul_of_nonneg_left (one_le_pow₀ hA (n := 6)) hMp.le, hMp]
+
+def lead1 (p : ℝ) := exp (-p) * (-4*p^2+20*p-15)
+def lead2 (p : ℝ) := exp (-p) * (4*p^2-28*p+35)
+def lead3 (p : ℝ) := exp (-p) * (-4*p^2+36*p-63)
+def lead4 (p : ℝ) := exp (-p) * (4*p^2-44*p+99)
+def corr1 (p : ℝ) := exp (-p) * (2/3*p^4-14/3*p^3+13/2*p^2-15*p+20)
+def corr2 (p : ℝ) := exp (-p) * (-2/3*p^4+22/3*p^3-41/2*p^2+28*p-35)
+
+lemma quad_der (a b c p : ℝ) :
+    HasDerivAt (fun x => exp (-x) * (a*x^2+b*x+c))
+      (exp (-p) * (-a*p^2+(2*a-b)*p+(b-c))) p := by
+  have h := hasDerivAt_id' p
+  convert! h.neg.exp.fun_mul ((((h.pow 2).const_mul a).fun_add
+    (h.const_mul b)).add_const c) using 1
+  norm_num
+  ring
+
+lemma lead_der1 (p : ℝ) : HasDerivAt leading (lead1 p) p := by
+  convert! quad_der 4 (-12) 3 p using 1
+  · ext x; unfold leading pol; ring
+  · unfold lead1; ring
+
+lemma lead_der2 (p : ℝ) : HasDerivAt lead1 (lead2 p) p := by
+  convert! quad_der (-4) 20 (-15) p using 1
+  · unfold lead2; ring
+
+lemma lead_der3 (p : ℝ) : HasDerivAt lead2 (lead3 p) p := by
+  convert! quad_der 4 (-28) 35 p using 1
+  · ext x; unfold lead2; ring
+  · unfold lead3; ring
+
+lemma lead_der4 (p : ℝ) : HasDerivAt lead3 (lead4 p) p := by
+  convert! quad_der (-4) 36 (-63) p using 1
+  · unfold lead4; ring
+
+lemma corr_der1 (p : ℝ) : HasDerivAt corr (corr1 p) p := by
+  have h := hasDerivAt_id' p
+  convert! (quad_der 0 14 (-6) p).fun_sub
+    ((((h.pow 2).fun_mul (lead_der1 p))).div_const 6) using 1
+  · ext x; simp only [corr, lin, leading, Pi.pow_apply]; ring
+  · norm_num [corr1, leading, lead1, pol]
+    ring
+
+lemma corr_der2 (p : ℝ) : HasDerivAt corr1 (corr2 p) p := by
+  have h := hasDerivAt_id' p
+  convert! h.neg.exp.fun_mul ((((((h.pow 4).const_mul (2/3)).fun_sub
+    ((h.pow 3).const_mul (14/3))).fun_add ((h.pow 2).const_mul (13/2))).fun_sub
+      (h.const_mul 15)).add_const 20) using 1
+  norm_num [corr2]
+  ring
+
+lemma lead_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A)
+    (he : exp (-p) ≤ M) :
+    |lead2 p| ≤ 200*A^2*M ∧ |lead3 p| ≤ 200*A^2*M ∧ |lead4 p| ≤ 200*A^2*M := by
+  have h := pow_le_pow_left₀ hp hp' 2
+  have hh : A ≤ A^2 := by nlinarith
+  rw [lead2, lead3, lead4, abs_mul, abs_mul, abs_mul, abs_of_pos (exp_pos _),
+    mul_comm (200*A^2)]
+  refine ⟨?_,?_,?_⟩
+  all_goals
+    apply mul_le_mul he _ (abs_nonneg _) ((exp_pos _).le.trans he)
+    rw [abs_le]
+    constructor <;> linarith [sq_nonneg p]
+
+lemma corr_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A)
+    (he : exp (-p) ≤ M) :
+    |corr1 p| ≤ 100*A^4*M ∧ |corr2 p| ≤ 100*A^4*M := by
+  have h₁ : A ≤ A^4 := by simpa using pow_le_pow_right₀ ha (by decide : 1 ≤ 4)
+  have h₂ := (pow_le_pow_left₀ hp hp' 2).trans (pow_le_pow_right₀ ha (by decide : 2 ≤ 4))
+  have h₃ := (pow_le_pow_left₀ hp hp' 3).trans (pow_le_pow_right₀ ha (by decide : 3 ≤ 4))
+  have h₄ := pow_le_pow_left₀ hp hp' 4
+  rw [corr1, corr2, abs_mul, abs_mul, abs_of_pos (exp_pos _), mul_comm (100*A^4)]
+  constructor
+  all_goals
+    apply mul_le_mul he _ (abs_nonneg _) ((exp_pos _).le.trans he)
+    rw [abs_le]
+    constructor <;> linarith [sq_nonneg p, pow_nonneg hp 3, pow_nonneg hp 4]
+
+lemma center_bound {p z x : ℝ} (hx : x ∈ Set.uIcc z p) : |p-x| ≤ |p-z| := by
+  rw [Set.mem_uIcc] at hx
+  rcases hx with h|h
+  · rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]
+    linarith
+  · rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]
+    linarith
+
+def cubic (z d : ℝ) :=
+  leading z + lead1 z*d + lead2 z*d^2/2 + lead3 z*d^3/6
+
+lemma cubic_der (p t : ℝ) :
+    HasDerivAt (fun x => cubic x (p-x)) (lead4 t*(p-t)^3/6) t := by
+  have h := (hasDerivAt_id' t).const_sub p
+  have hh := (((lead_der1 t).fun_add ((lead_der2 t).fun_mul h)).fun_add
+    (((lead_der3 t).fun_mul (h.pow 2)).div_const 2)).fun_add
+      (((lead_der4 t).fun_mul (h.pow 3)).div_const 6)
+  convert! hh using 1
+  simp only [Pi.pow_apply]
+  ring
+
+lemma taylor_lead {p z F : ℝ} (hF : 0 ≤ F)
+    (hb : ∀ x ∈ Set.uIcc z p, |lead4 x| ≤ F) :
+    |leading p - cubic z (p-z)| ≤ F*(p-z)^4 := by
+  have ht : ∀ x ∈ Set.uIcc z p, ‖lead4 x*(p-x)^3/6‖ ≤ F*|p-z|^3 := by
+    intro x hx
+    rw [Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 6)]
+    exact (div_le_self (by positivity) (by norm_num : (1:ℝ) ≤ 6)).trans
+      (mul_le_mul (hb x hx) (pow_le_pow_left₀ (abs_nonneg _) (center_bound hx) 3) (by positivity) hF)
+  have he := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+    (fun x _ => (cubic_der p x).hasDerivWithinAt) ht (convex_uIcc z p)
+    Set.left_mem_uIcc Set.right_mem_uIcc
+  have h₀ : cubic p (p-p) = leading p := by simp [cubic]
+  rw [Real.norm_eq_abs, h₀, Real.norm_eq_abs, mul_assoc, ← pow_succ, Even.pow_abs (by decide : Even 4)] at he
+  exact he
+
+lemma linear_der (p t : ℝ) :
+    HasDerivAt (fun x => corr x + corr1 x*(p-x)) (corr2 t*(p-t)) t := by
+  convert! (corr_der1 t).fun_add ((corr_der2 t).fun_mul ((hasDerivAt_id' t).const_sub p)) using 1
+  ring
+
+lemma taylor_corr {p z F : ℝ} (hF : 0 ≤ F) (hb : ∀ x ∈ Set.uIcc z p, |corr2 x| ≤ F) :
+    |corr p - (corr z + corr1 z*(p-z))| ≤ F*(p-z)^2 := by
+  have ht : ∀ x ∈ Set.uIcc z p, ‖corr2 x*(p-x)‖ ≤ F*|p-z| := by
+    intro x hx
+    rw [Real.norm_eq_abs, abs_mul]
+    exact mul_le_mul (hb x hx) (center_bound hx) (abs_nonneg _) hF
+  have he := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+    (fun x _ => (linear_der p x).hasDerivWithinAt) ht (convex_uIcc z p)
+    Set.left_mem_uIcc Set.right_mem_uIcc
+  simpa only [Real.norm_eq_abs, sub_self, mul_zero, add_zero, mul_assoc, ← sq, sq_abs] using he
+
+lemma kernel_taylor (n k : ℕ) {m p z A M : ℝ} (hm : m = width n) (hp : p = qarg m k)
+    (hA : 1 ≤ A) (hp' : p ≤ A) (hz : 0 ≤ z) (hz' : z ≤ A)
+    (hM : exp (-p) ≤ M) (hzM : exp (-z) ≤ M) (hd : (p-z)^2 ≤ 4*A^2/m) :
+    |kernel n k - (cubic z (p-z) + (corr z + corr1 z*(p-z))/m)| ≤ 5000*A^6*M/m^2 := by
+  have hmp : 0 < m := hm.symm ▸ width_pos n
+  have hpp : 0 ≤ p := by rw [hp, qarg]; positivity
+  have hAp : 0 < A := by linarith
+  have hMp : 0 < M := lt_of_lt_of_le (exp_pos _) hM
+  have hb (x : ℝ) (hx : x ∈ Set.uIcc z p) : 0 ≤ x ∧ x ≤ A ∧ exp (-x) ≤ M := by
+    rw [Set.mem_uIcc] at hx
+    rcases hx with ⟨h,h'⟩|⟨h,h'⟩
+    · exact ⟨hz.trans h, h'.trans hp', (exp_le_exp.mpr (neg_le_neg h)).trans hzM⟩
+    · exact ⟨hpp.trans h, h'.trans hz', (exp_le_exp.mpr (neg_le_neg h)).trans hM⟩
+  have ht := taylor_lead (p := p) (z := z) (show 0 ≤ 200*A^2*M by positivity) (fun x hx =>
+    (lead_bounds hA (hb x hx).1 (hb x hx).2.1 (hb x hx).2.2).2.2)
+  have hu := taylor_corr (p := p) (z := z) (show 0 ≤ 100*A^4*M by positivity) (fun x hx =>
+    (corr_bounds hA (hb x hx).1 (hb x hx).2.1 (hb x hx).2.2).2)
+  have hv := kernel_bound n k hm hp hA hp' hM
+  have ht' : |leading p - cubic z (p-z)| ≤ 3200*A^6*M/m^2 := by
+    rw [show (p-z)^4 = ((p-z)^2)^2 by ring] at ht
+    refine ht.trans ((mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (sq_nonneg _) hd 2)
+      (by positivity)).trans_eq ?_)
+    ring
+  have hu' : |(corr p - (corr z + corr1 z*(p-z)))/m| ≤ 400*A^6*M/m^2 := by
+    rw [abs_div, abs_of_pos hmp]
+    refine (div_le_div_of_nonneg_right (hu.trans (mul_le_mul_of_nonneg_left hd
+      (by positivity))) hmp.le).trans_eq ?_
+    ring
+  have he : 0 ≤ A^6*M/m^2 := by positivity
+  rw [abs_le] at hv ht' hu' ⊢
+  constructor <;> simp only [sub_div, add_div, mul_div_assoc] at * <;> linarith
+
+def approx (z m d : ℝ) := cubic z d + (corr z + corr1 z*d)/m
+
+def localTerm (z m b r : ℝ) :=
+  leading z + (lead1 z*b + lead2 z*r/2 + corr z)/m
+
+lemma avg_eq {z m b c r t : ℝ} (hm : 0 < m) (he : m^2*c^2 = m*r + t) :
+    (approx z m (b/m+c) + approx z m (b/m-c))/2 - localTerm z m b r =
+    (lead2 z * (b^2+t)/2 + lead3 z * b * (b^2/m + 3*m*c^2)/6 + corr1 z*b)/m^2 := by
+  unfold approx cubic localTerm
+  field_simp
+  linear_combination 12*m * lead2 z * he
+
+lemma avg_bound {z m b c r t A M : ℝ} (hm : 1 ≤ m) (he : m^2*c^2 = m*r+t)
+    (ha : 1 ≤ A) (hz : 0 ≤ z) (hz' : z ≤ A) (hM : exp (-z) ≤ M)
+    (hb : |b| ≤ A) (hc : m*c^2 ≤ A^2) (ht : |t| ≤ A^2) :
+    |(approx z m (b/m+c) + approx z m (b/m-c))/2 - localTerm z m b r| ≤
+      1000*A^6*M/m^2 := by
+  have hm' : 0 < m := by linarith
+  have ha' : 0 < A := by linarith
+  have hmM : 0 < M := lt_of_lt_of_le (exp_pos _) hM
+  obtain ⟨h₂,h₃,_⟩ := lead_bounds ha hz hz' hM
+  have h₁ := (corr_bounds ha hz hz' hM).1
+  have hb' : b^2 ≤ A^2 := by simpa using pow_le_pow_left₀ (abs_nonneg _) hb 2
+  have hd : |b^2+t| ≤ 2*A^2 := by
+    rw [abs_le] at ht ⊢
+    constructor <;> linarith [sq_nonneg b]
+  have hf : |b^2/m + 3*m*c^2| ≤ 4*A^2 := by
+    rw [abs_of_nonneg (by positivity : 0 ≤ b^2/m + 3*m*c^2)]
+    linarith only [hc, (div_le_self (sq_nonneg _) hm).trans hb']
+  rw [avg_eq hm' he, abs_div, abs_of_pos (sq_pos_of_pos hm')]
+  apply div_le_div_of_nonneg_right _ (sq_nonneg _)
+  refine (abs_add_le _ _).trans ((add_le_add (abs_add_le _ _) le_rfl).trans ?_)
+  simp only [abs_div, abs_mul, abs_of_pos (by norm_num : (0:ℝ)<2), abs_of_pos (by norm_num : (0:ℝ)<6)]
+  calc
+    _ ≤ 200*A^2*M * (2*A^2)/2 + 200*A^2*M*A * (4*A^2)/6 + 100*A^4*M*A := by
+      gcongr
+    _ ≤ _ := by
+      linarith only [mul_le_mul_of_nonneg_right (pow_le_pow_right₀ ha (by decide : 4 ≤ 6)) hmM.le,
+        mul_le_mul_of_nonneg_right (pow_le_pow_right₀ ha (by decide : 5 ≤ 6)) hmM.le,
+        show 0 ≤ A^6*M by positivity]
+
+structure Window (s m L : ℝ) : Prop where
+  sl : 2 ≤ s
+  sr : s ≤ 3
+  ml : 25 ≤ m
+  ll : 0 ≤ L
+  near : |L^2-s*m| ≤ 8
+
+def radius (a : ℝ) := 10*a^2
+def weight (a : ℝ) := exp (-(a^2))
+def drift (s m L a r : ℝ) := a^2*(L^2-s*m)+r^2
+def tilt (m L a r : ℝ) := 2*a*L*r/m
+
+variable {s m L a r : ℝ}
+
+lemma Window.square (h : Window s m L) :
+    2*m-8 ≤ L^2 ∧ L^2 ≤ 4*m ∧ 1 ≤ L := by
+  obtain ⟨hs,hs',hm,hl,hw⟩ := h
+  rw [abs_le] at hw
+  refine ⟨?_, ?_, ?_⟩ <;> nlinarith
+
+lemma radius_ge (ha : 1 ≤ a) : 1 ≤ radius a := by unfold radius; nlinarith
+
+lemma center_range (h : Window s m L) (_ha : 1 ≤ a) :
+    0 ≤ a^2*s ∧ a^2*s ≤ radius a ∧ exp (-(a^2*s)) ≤ weight a := by
+  unfold radius weight
+  rw [exp_le_exp]
+  have := mul_le_mul_of_nonneg_left h.sl (sq_nonneg a)
+  have := mul_le_mul_of_nonneg_left h.sr (sq_nonneg a)
+  refine ⟨?_, ?_, ?_⟩ <;> nlinarith
+
+lemma arg_range (h : Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+    a^2 ≤ qarg m (a*L+r) ∧ qarg m (a*L+r) ≤ radius a := by
+  have hm : 0 < m := by linarith [h.ml]
+  have hl := h.square
+  have ha' : 0 ≤ a := by linarith
+  rw [abs_le] at hr
+  rw [qarg, radius, le_div_iff₀ hm, div_le_iff₀ hm]
+  constructor
+  · have he : m ≤ (L-1)^2 := by nlinarith [sq_nonneg (L-4), h.ml]
+    refine (mul_le_mul_of_nonneg_left he (sq_nonneg a)).trans ?_
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (mul_nonneg ha' (by linarith)) (by linarith) 2
+  · have he : (L+1)^2 ≤ 10*m := by nlinarith [sq_nonneg (L-1), h.ml]
+    have hp : 0 ≤ a*L+r := by nlinarith
+    refine (pow_le_pow_left₀ hp (show a*L+r ≤ a*(L+1) by linarith) 2).trans ?_
+    rw [mul_pow]
+    linarith only [mul_le_mul_of_nonneg_left he (sq_nonneg a)]
+
+lemma geom_bounds (h : Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+    |drift s m L a r| ≤ radius a ∧ m*(tilt m L a r)^2 ≤ (radius a)^2 ∧
+    |4*a^2*(L^2-s*m)*r^2| ≤ (radius a)^2 := by
+  have hr' : r^2 ≤ a^2 := by simpa using pow_le_pow_left₀ (abs_nonneg r) hr 2
+  have hm : 0 < m := by linarith [h.ml]
+  have hw := h.near
+  unfold drift radius tilt
+  refine ⟨?_, ?_, ?_⟩
+  · rw [abs_le] at hw ⊢
+    constructor <;> linarith [mul_le_mul_of_nonneg_left hw.1 (sq_nonneg a),
+      mul_le_mul_of_nonneg_left hw.2 (sq_nonneg a), sq_nonneg r]
+  · have he := mul_le_mul h.square.2.1 hr' (sq_nonneg r) (by positivity)
+    field_simp
+    linarith [show 0 ≤ m*a^2 by positivity,
+      show 0 ≤ a^4*m by positivity]
+  · rw [abs_mul, abs_mul, abs_of_nonneg (show 0 ≤ 4*a^2 by positivity), abs_of_nonneg (sq_nonneg r)]
+    calc
+      _ ≤ 4*a^2*8*a^2 := by gcongr
+      _ ≤ _ := by linarith [show 0 ≤ a^4 by positivity]
+
+lemma deviation (h : Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+    (drift s m L a r/m + tilt m L a r)^2 ≤ 4*(radius a)^2/m := by
+  obtain ⟨hb,hc,_⟩ := geom_bounds h ha hr
+  have hm : 0 < m := by linarith [h.ml]
+  have hb' := pow_le_pow_left₀ (abs_nonneg _) hb 2
+  rw [sq_abs] at hb'
+  have he : (drift s m L a r/m)^2 ≤ (radius a)^2/m := by
+    rw [div_pow]
+    exact (div_le_div_of_nonneg_right hb' (sq_nonneg m)).trans (div_le_div_of_nonneg_left (sq_nonneg _) hm (by nlinarith [h.ml]))
+  have hf := (le_div_iff₀ hm).mpr (show (tilt m L a r)^2*m ≤ (radius a)^2 by linarith)
+  rw [mul_div_assoc]
+  linarith only [he, hf, sq_nonneg (drift s m L a r/m - tilt m L a r)]
+
+lemma kernel_window {n k : ℕ} (hm : m = width n) (h : Window s m L)
+    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) :
+    |kernel n k - approx (a^2*s) m (drift s m L a r/m + tilt m L a r)| ≤
+      5000*(radius a)^6*weight a/m^2 := by
+  have hp : 0 < m := by linarith [h.ml]
+  have he : qarg m (a*L+r) - a^2*s = drift s m L a r/m + tilt m L a r := by
+    unfold qarg drift tilt
+    field_simp
+    ring
+  rw [← he, approx]
+  obtain ⟨h₁,h₂,h₃⟩ := center_range h ha
+  exact kernel_taylor n k hm (by rw [hk]) (radius_ge ha) (arg_range h ha hr).2 h₁ h₂
+    (exp_le_exp.mpr (neg_le_neg (arg_range h ha hr).1)) h₃ (by rw [he]; exact deviation h ha hr)
+
+def localApprox (s m L a r : ℝ) :=
+  localTerm (a^2*s) m (drift s m L a r) (4*(a^2*s)*r^2)
+
+lemma pair_estimate {n k l : ℕ} (hm : m = width n) (h : Window s m L)
+    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
+    |(kernel n k + kernel n l)/2 - localApprox s m L a r| ≤
+      6000*(radius a)^6*weight a/m^2 := by
+  have hp : 0 < m := by linarith [h.ml]
+  have hu := kernel_window hm h ha hr hk
+  have hv := kernel_window (k := l) (r := -r) hm h ha (by rwa [abs_neg]) (by rw [hl]; ring)
+  rw [show drift s m L a (-r) = drift s m L a r by unfold drift; rw [neg_sq],
+      show tilt m L a (-r) = -tilt m L a r by unfold tilt; ring, ← sub_eq_add_neg] at hv
+  obtain ⟨hb,hc,ht⟩ := geom_bounds h ha hr
+  obtain ⟨hz,hz',hM⟩ := center_range h ha
+  have he : m^2*(tilt m L a r)^2 = m*(4*(a^2*s)*r^2)+4*a^2*(L^2-s*m)*r^2 := by
+    unfold tilt
+    field_simp
+    ring
+  have hw := avg_bound (by linarith [h.ml]) he (radius_ge ha) hz hz' hM hb hc ht
+  unfold localApprox
+  rw [abs_le] at hu hv hw ⊢
+  simp only [div_eq_mul_inv] at hu hv hw ⊢
+  constructor <;> linarith only [hu, hv, hw]
+
+def offset (h j u v : ℕ) := (j+1)*(h+2)+u-v
+
+lemma offset_ge (h j u v : ℕ) (hv : v ∈ range (j+1)) :
+    v ≤ (j+1)*(h+2)+u := by
+  rw [mem_range] at hv
+  have hh := Nat.le_mul_of_pos_right (j+1) (by omega : 0 < h+2)
+  omega
+
+lemma offset_cast (h j u v : ℕ) (hv : v ∈ range (j+1)) :
+    (offset h j u v : ℝ) = ((j:ℝ)+1)*(h+2)+((u:ℝ)-v) := by
+  rw [offset, Nat.cast_sub (offset_ge h j u v hv)]
+  push_cast
+  ring
+
+def block (n h j : ℕ) : ℝ :=
+  ∑ u ∈ range (j+1), ∑ v ∈ range (j+1), kernel n (offset h j u v)
+
+def comparison (n h : ℕ) : ℝ :=
+  normFactor n * ((dyckHeightCount n h : ℝ) - dyckHeightCount n (h+1)) /
+    (B (n+2) 0 * (4*(width n)^2))
+
+lemma block_sum (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+    HasSum (block n h) (comparison n h) := by
+  obtain _|h := h
+  · omega
+  refine ((compare_weighted n h hn).div_const (B (n+2) 0 * (4*(width n)^2))).congr_fun ?_
+  intro j
+  unfold block weighted
+  rw [Finset.sum_div]
+  apply sum_congr rfl
+  intro u _
+  rw [Finset.sum_div]
+  apply sum_congr rfl
+  intro v hv
+  rw [kernel, ratio, offset, Nat.cast_sub (offset_ge _ _ _ _ hv)]
+  push_cast
+  rw [div_mul_div_comm]
+
+lemma block_avg (n h j : ℕ) :
+    block n h j =
+    ∑ u ∈ range (j+1), ∑ v ∈ range (j+1),
+      (kernel n (offset h j u v) + kernel n (offset h j v u))/2 := by
+  unfold block
+  simp only [← sum_div, sum_add_distrib]
+  rw [sum_comm (f := fun u v => kernel n (offset h j v u))]
+  ring
+
+lemma sum_first (n : ℕ) : ∑ i ∈ range n, (i : ℝ) = n*(n-1 : ℝ)/2 := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [sum_range_succ, ih, Nat.cast_succ]; ring
+
+lemma sum_square (n : ℕ) :
+    ∑ i ∈ range n, (i : ℝ)^2 = n*(n-1 : ℝ)*(2*n-1)/6 := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [sum_range_succ, ih, Nat.cast_succ]; ring
+
+lemma moment (n : ℕ) :
+    ∑ u ∈ range n, ∑ v ∈ range n, ((u:ℝ)-v)^2 = (n:ℝ)^2*((n:ℝ)^2-1)/6 := by
+  simp only [sub_sq, sum_add_distrib, sum_sub_distrib, sum_const, card_range, nsmul_eq_mul,
+    ← mul_sum, ← sum_mul, sum_square, sum_first]
+  ring
+
+def baseTerm (s a : ℝ) := a^2*leading (a^2*s)
+def slopeTerm (s a : ℝ) := a^4*lead1 (a^2*s)
+def constantTerm (s a : ℝ) :=
+  a^2*corr (a^2*s) + a^2*(a^2-1)/6 * (lead1 (a^2*s) + 2*(a^2*s)*lead2 (a^2*s))
+def model (s m L a : ℝ) :=
+  baseTerm s a + (slopeTerm s a*(L^2-s*m) + constantTerm s a)/m
+
+lemma sum_local (s m L : ℝ) (j : ℕ) :
+    ∑ u ∈ range j, ∑ v ∈ range j, localApprox s m L j ((u:ℝ)-v) =
+      model s m L j := by
+  have he (r : ℝ) : localApprox s m L j r =
+      (leading ((j:ℝ)^2*s) + (lead1 ((j:ℝ)^2*s) * ((j:ℝ)^2*(L^2-s*m)) +
+        corr ((j:ℝ)^2*s))/m) +
+      ((lead1 ((j:ℝ)^2*s) + 2*((j:ℝ)^2*s)*lead2 ((j:ℝ)^2*s))/m) * r^2 := by
+    unfold localApprox localTerm drift
+    ring
+  simp only [he, sum_add_distrib, sum_const, nsmul_eq_mul, card_range, ← mul_sum, moment]
+  unfold model baseTerm slopeTerm constantTerm
+  ring
+
+def cost (a : ℝ) := 6000*a^2*(radius a)^6*weight a
+
+lemma block_estimate {n h j : ℕ} (hw : Window s (width n) (h+2)) :
+    |block n h j - model s (width n) (h+2) (j+1)| ≤ cost (j+1)/(width n)^2 := by
+  rw [show (j:ℝ)+1 = ((j+1:ℕ):ℝ) by simp, block_avg, ← sum_local, ← sum_sub_distrib]
+  refine (abs_sum_le_sum_abs _ _).trans ?_
+  let a : ℝ := ((j+1:ℕ):ℝ)
+  let c := 6000*(radius a)^6*weight a/(width n)^2
+  have he : cost a / (width n)^2 = ∑ _u ∈ range (j+1), ∑ _v ∈ range (j+1), c := by
+    simp only [cost, sum_const, nsmul_eq_mul, card_range, c, a]
+    ring
+  rw [he]
+  apply sum_le_sum
+  intro u hu
+  rw [← sum_sub_distrib]
+  refine (abs_sum_le_sum_abs _ _).trans ?_
+  apply sum_le_sum
+  intro v hv
+  have hr : |(u:ℝ)-v| ≤ a := by
+    have hu' : (u:ℝ) < a := by unfold a; exact_mod_cast mem_range.mp hu
+    have hv' : (v:ℝ) < a := by unfold a; exact_mod_cast mem_range.mp hv
+    rw [abs_le]
+    constructor <;> linarith [Nat.cast_nonneg (α := ℝ) u, Nat.cast_nonneg (α := ℝ) v]
+  apply pair_estimate rfl hw (show 1 ≤ a by simp [a]) hr
+  · simpa [a] using offset_cast h j u v hv
+  · rw [offset_cast h j v u hu]
+    dsimp [a]
+    push_cast
+    ring
+
+def bias (s : ℝ) :=
+  ((-2*s^4+4*s^3)/3)*G 5 s + (2*s^3/3-10*s^2)*G 4 s +
+    (19*s^2/2+15*s)*G 3 s + (-s-5/2)*G 2 s + (-7/2)*G 1 s
+
+def errorConstant := 6000 * 10^6 * G 7 1
+
+lemma error_pos : 0 < errorConstant := by
+  unfold errorConstant
+  have := G_positive 7 (by norm_num : (0:ℝ) < 1)
+  positivity
+
+lemma cost_sum :
+    HasSum (fun j : ℕ => cost ((j:ℝ)+1)) errorConstant := by
+  refine ((term_sum 7 (by norm_num : (0:ℝ) < 1)).hasSum.mul_left (6000*10^6)).congr_fun ?_
+  intro j
+  unfold cost radius weight term
+  ring_nf
+
+lemma bias_sum (hs : 0 < s) : HasSum (fun j : ℕ => constantTerm s ((j:ℝ)+1)) (bias s) := by
+  refine ((((((term_sum 5 hs).hasSum.mul_left ((-2*s^4+4*s^3)/3)).add
+    ((term_sum 4 hs).hasSum.mul_left (2*s^3/3-10*s^2))).add
+    ((term_sum 3 hs).hasSum.mul_left (19*s^2/2+15*s))).add
+    ((term_sum 2 hs).hasSum.mul_left (-s-5/2))).add
+    ((term_sum 1 hs).hasSum.mul_left (-7/2))).congr_fun ?_
+  intro j
+  unfold constantTerm corr lin pol lead1 lead2 term
+  ring_nf
+
+lemma slope_sum (hs : 0 < s) :
+    HasSum (fun j : ℕ => slopeTerm s ((j:ℝ)+1)) (-curvature s) := by
+  refine ((((term_sum 4 hs).hasSum.mul_left (4*s^2)).sub
+    ((term_sum 3 hs).hasSum.mul_left (20*s))).add
+      ((term_sum 2 hs).hasSum.mul_left 15)).neg.congr_fun ?_
+  intro j
+  unfold slopeTerm lead1 term
+  ring_nf
+
+lemma base_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    HasSum (fun j : ℕ => baseTerm (K^2) ((j:ℝ)+1)) 0 := by
+  have he := (hm.isLocalMax (Ioi_mem_nhds hk)).hasDerivAt_eq_zero (density_deriv hk)
+  have hs := sq_pos_of_pos hk
+  have hh := ((((term_sum 2 hs).hasSum.mul_left (12*K^2)).sub
+    ((term_sum 3 hs).hasSum.mul_left (4*K^4))).sub
+      ((term_sum 1 hs).hasSum.mul_left 3)).neg
+  unfold G at he
+  rw [he, neg_zero] at hh
+  apply hh.congr_fun
+  intro j
+  unfold baseTerm leading pol term
+  ring_nf
+
+lemma model_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (m L : ℝ) :
+    HasSum (fun j : ℕ => model (K^2) m L ((j:ℝ)+1))
+      ((-curvature (K^2)*(L^2-K^2*m) + bias (K^2))/m) := by
+  have hs := sq_pos_of_pos hk
+  simpa only [model, zero_add] using (base_sum hk hm).add
+    ((((slope_sum hs).mul_right (L^2-K^2*m)).add (bias_sum hs)).div_const m)
+
+def shiftQ (s : ℝ) := 5*s/2 + bias s/curvature s
+def residual (s : ℝ) (n h : ℕ) := ((h:ℝ)+2)^2-s*n-shiftQ s
+
+lemma scale_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    2 ≤ K^2 ∧ K^2 ≤ 3 :=
+  ⟨(sqrt_le_iff.mp (scale_range hk hm).1).2,
+    (le_sqrt hk.le (by norm_num)).mp (scale_range hk hm).2⟩
+
+lemma scale_curv {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    curvature (K^2) < 0 :=
+  curvature_neg (scale_bounds hk hm).1 (scale_bounds hk hm).2
+
+lemma shift_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n h : ℕ) :
+    -curvature (K^2) * residual (K^2) n h =
+    -curvature (K^2) * (((h:ℝ)+2)^2 - K^2*width n) + bias (K^2) := by
+  have he := (scale_curv hk hm).ne
+  unfold residual shiftQ width
+  field_simp
+  ring
+
+theorem comparison_expansion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Window (K^2) (width n) (h+2)) :
+    |comparison n h - (-curvature (K^2) * residual (K^2) n h)/width n| ≤
+      errorConstant/(width n)^2 := by
+  rw [shift_formula hk hm]
+  have ht := (block_sum n h hh hn).sub (model_sum hk hm (width n) (h+2))
+  have hu := cost_sum.div_const ((width n)^2)
+  rw [abs_le]
+  refine ⟨hasSum_le ?_ hu.neg ht, hasSum_le ?_ ht hu⟩
+  · intro j
+    exact (abs_le.mp (block_estimate (j := j) hw)).1
+  · intro j
+    exact (abs_le.mp (block_estimate (j := j) hw)).2
+
+lemma comparison_sign (n h : ℕ) : comparison n h < 0 ↔
+    dyckHeightCount n h < dyckHeightCount n (h+1) := by
+  have he : 0 < normFactor n := by unfold normFactor; positivity
+  have hf : 0 < B (n+2) 0 * (4*(width n)^2) := by
+    have := B_pos (n+2)
+    have := width_pos n
+    positivity
+  rw [comparison, div_lt_iff₀ hf, zero_mul, ← mul_zero (normFactor n), mul_lt_mul_iff_right₀ he, sub_neg]
+  exact_mod_cast Iff.rfl
+
+theorem outside_error {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Window (K^2) (width n) (h+2))
+    (hsep : errorConstant < -curvature (K^2) * |residual (K^2) n h| * width n) :
+    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n := by
+  rw [← comparison_sign, boundary_le (sq_pos_of_pos hk)]
+  have he := abs_le.mp (comparison_expansion hk hm hh hn hw)
+  have hp := width_pos n
+  have he₁ := he.1
+  have he₂ := he.2
+  field_simp at he₁ he₂
+  unfold residual at *
+  rcases le_or_gt (((h:ℝ)+2)^2) (K^2*n + shiftQ (K^2)) with hle|hlt
+  · rw [abs_of_nonpos (by linarith : ((h:ℝ)+2)^2 - K^2*n - shiftQ (K^2) ≤ 0)] at hsep
+    exact iff_of_true (by nlinarith [sq_pos_of_pos hp]) hle
+  · rw [abs_of_pos (by linarith : 0 < ((h:ℝ)+2)^2 - K^2*n - shiftQ (K^2))] at hsep
+    exact iff_of_false (by nlinarith [sq_pos_of_pos hp]) hlt.not_ge
+
+lemma exp_eight : 2900 ≤ exp 8 := by
+  have hh := pow_le_pow_left₀ (by norm_num) (show 2.71 ≤ exp 1 by linarith [exp_one_gt_d9]) 8
+  rw [← exp_nat_mul] at hh
+  norm_num at hh
+  linarith
+
+lemma exp_large : 1200000000 ≤ exp 21 := by
+  have hh := pow_le_pow_left₀ (by norm_num) (show 2.71 ≤ exp 1 by linarith [exp_one_gt_d9]) 21
+  rw [← exp_nat_mul] at hh
+  norm_num at hh
+  linarith
+
+lemma two_bound {s : ℝ} (hs : 8/3 ≤ s) :
+    exp (-(2^2*s)) ≤ exp (-s)/2900 := by
+  rw [le_div_iff₀ (by norm_num : (0:ℝ)<2900)]
+  exact (mul_le_mul_of_nonneg_left exp_eight (exp_pos _).le).trans
+    (by rw [← exp_add, exp_le_exp]; linarith)
+
+lemma tail_power {s : ℝ} (hs : 8/3 ≤ s) (j : ℕ) :
+    ((j:ℝ)+3)^10 * exp (-(((j:ℝ)+3)^2*s)) ≤ exp (-s)/20000 * (1/2)^j := by
+  induction j with
+  | zero =>
+    rw [Nat.cast_zero, zero_add, pow_zero, mul_one, le_div_iff₀ (by norm_num : (0:ℝ)<20000)]
+    calc
+      _ ≤ exp (-(3^2*s)) * exp 21 := by
+        linarith only [mul_le_mul_of_nonneg_left exp_large (exp_pos (-(3^2*s))).le,
+          exp_pos (-(3^2*s))]
+      _ ≤ _ := by rw [← exp_add, exp_le_exp]; linarith
+  | succ j ih =>
+    rw [Nat.cast_succ, show (j:ℝ)+1+3 = j+3+1 by ring, pow_succ (1/2:ℝ), ← mul_assoc]
+    let a := (j:ℝ)+3
+    have ha : 3 ≤ a := by simp [a]
+    have hb : a+1 ≤ 4/3*a := by linarith
+    have he : exp (-((a+1)^2*s)) ≤ exp (-(a^2*s))/2900 := by
+      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2900)]
+      refine (mul_le_mul_of_nonneg_left exp_eight (exp_pos _).le).trans ?_
+      rw [← exp_add, exp_le_exp]
+      nlinarith
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right ih (by norm_num : (0:ℝ)≤1/2))
+    change (a+1)^10 * _ ≤ a^10 * _ * _
+    calc
+      _ ≤ (4/3*a)^10 * (exp (-(a^2*s))/2900) :=
+        mul_le_mul (pow_le_pow_left₀ (by linarith) hb _) he (exp_pos _).le (by positivity)
+      _ ≤ _ := by
+        linarith only [show 0 ≤ a^10 * exp (-(a^2*s)) by positivity]
+
+lemma three_tail {s c S : ℝ} (hs : 8/3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ)
+    (hf : HasSum (fun j : ℕ => f (j+1)) S)
+    (hb : ∀ a : ℝ, 3 ≤ a → |f a| ≤ c*(a^10 * exp (-(a^2*s)))) :
+    |S - (f 1 + f 2)| ≤ c * exp (-s)/10000 := by
+  have ht : HasSum (fun j : ℕ => f ((j:ℝ)+3)) (S-(f 1 + f 2)) := by
+    have he : HasSum (fun j : ℕ => f (((j+2 : ℕ):ℝ)+1)) (S-(f 1 + f 2)) := by
+      rw [hasSum_nat_add_iff (f := fun j : ℕ => f ((j:ℝ)+1))]
+      norm_num [sum_range_succ]
+      convert! hf using 1
+    apply he.congr_fun
+    intro j
+    push_cast
+    congr 1
+    ring
+  have hg := (hasSum_geometric_of_lt_one (r := (1:ℝ)/2) (by norm_num)
+    (by norm_num)).mul_left (c*(exp (-s)/20000))
+  have hx (j : ℕ) : |f ((j:ℝ)+3)| ≤ c*(exp (-s)/20000)*(1/2)^j := by
+    rw [mul_assoc c]
+    exact (hb _ (by simp)).trans (mul_le_mul_of_nonneg_left (tail_power hs j) hc)
+  have hl := hasSum_le (fun j => (abs_le.mp (hx j)).1) hg.neg ht
+  have hr := hasSum_le (fun j => (abs_le.mp (hx j)).2) ht hg
+  rw [abs_le]
+  constructor <;> linarith
+
+lemma base_general {x : ℝ} (hx : 0 < x) :
+    HasSum (fun j : ℕ => baseTerm (x^2) ((j:ℝ)+1)) (-deriv heightDensity x) := by
+  rw [(density_deriv hx).deriv]
+  have hs := sq_pos_of_pos hx
+  refine ((((term_sum 2 hs).hasSum.mul_left (12*x^2)).sub
+    ((term_sum 3 hs).hasSum.mul_left (4*x^4))).sub
+      ((term_sum 1 hs).hasSum.mul_left 3)).neg.congr_fun ?_
+  intro j
+  unfold baseTerm leading pol term
+  ring_nf
+
+lemma base_small : 0 < deriv heightDensity (√(8/3)) := by
+  have hh := base_general (show 0 < √(8/3) by positivity)
+  rw [sq_sqrt (by norm_num)] at hh
+  have ht := three_tail (s := 8/3) (c := 100) le_rfl (by norm_num) (baseTerm (8/3)) hh
+  have hb (a : ℝ) (ha : 3 ≤ a) :
+      |baseTerm (8/3) a| ≤ 100*(a^10 * exp (-(a^2*(8/3)))) := by
+    have ha' : 1 ≤ a := by linarith
+    have hu := pow_le_pow_right₀ ha' (by decide : 6 ≤ 10)
+    have hv := pow_le_pow_right₀ ha' (by decide : 4 ≤ 10)
+    have hw := pow_le_pow_right₀ ha' (by decide : 2 ≤ 10)
+    rw [baseTerm, leading, pol, mul_comm (exp _), ← mul_assoc, abs_mul, abs_of_pos (exp_pos _), ← mul_assoc 100]
+    apply mul_le_mul_of_nonneg_right _ (exp_pos _).le
+    rw [abs_le]
+    constructor <;> linarith [pow_nonneg (show 0 ≤ a by linarith) 2, pow_nonneg (show 0 ≤ a by linarith) 4, pow_nonneg (show 0 ≤ a by linarith) 6]
+  have he := (abs_le.mp (ht hb)).2
+  simp only [baseTerm, leading, pol, one_pow, one_mul] at he
+  linarith only [he, two_bound (s := 8/3) le_rfl, exp_pos (-(8/3))]
+
+theorem scale_refined {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    8/3 ≤ K^2 ∧ K^2 ≤ 11/4 := by
+  constructor
+  · have hx : √(8/3) ∈ Set.Icc (√2) (√3) :=
+      ⟨sqrt_le_sqrt (by norm_num), sqrt_le_sqrt (by norm_num)⟩
+    rw [← show √(8/3) ≤ K ↔ 8/3 ≤ K^2 by rw [sqrt_le_iff, and_iff_right hk.le]]
+    by_contra! h
+    have he := slope_strict (scale_range hk hm) hx h
+    rw [(hm.isLocalMax (Ioi_mem_nhds hk)).deriv_eq_zero] at he
+    exact base_small.not_gt he
+  · by_contra! hb
+    have hpos (j : ℕ) : 0 < baseTerm (K^2) ((j:ℝ)+1) := by
+      have ha : 1 ≤ ((j:ℝ)+1)^2 := one_le_pow₀ (by simp)
+      have hz : 11/4 < ((j:ℝ)+1)^2*K^2 := by nlinarith
+      have he : 0 < pol (((j:ℝ)+1)^2*K^2) := by unfold pol; nlinarith
+      unfold baseTerm leading
+      positivity
+    have ht := base_sum hk hm
+    have hp := ht.summable.tsum_pos (fun j => (hpos j).le) 0 (hpos 0)
+    rw [ht.tsum_eq] at hp
+    exact lt_irrefl _ hp
+
+def correctionTest (s q a : ℝ) := (5*s/2-q) * slopeTerm s a - constantTerm s a
+def polyTest (s q a : ℝ) := 7/2*a^2 +
+    (-15*(5*s/2-q)+s+5/2)*a^4 +
+    (20*s*(5*s/2-q)-(19*s^2/2+15*s))*a^6 +
+    (-4*s^2*(5*s/2-q)-(2*s^3/3-10*s^2))*a^8 +
+    ((2*s^4-4*s^3)/3)*a^10
+
+lemma test_eq (s q a : ℝ) :
+    correctionTest s q a = polyTest s q a * exp (-(a^2*s)) := by
+  unfold correctionTest polyTest slopeTerm constantTerm lead1 lead2 corr lin pol
+  ring
+
+lemma poly_bound {s q a : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4)
+    (hq : 3 ≤ q) (hq' : q ≤ 4) (ha : 3 ≤ a) :
+    |polyTest s q a| ≤ 1000*a^10 := by
+  have hp : 0 ≤ s := by linarith
+  have hp' : s ≤ 3 := by linarith
+  have hp₂ := pow_le_pow_left₀ hp hp' 2
+  have hp₃ := pow_le_pow_left₀ hp hp' 3
+  have hp₄ := pow_le_pow_left₀ hp hp' 4
+  have h₀ : 0 ≤ 5*s/2-q := by linarith
+  have h₁ : 5*s/2-q ≤ 4 := by linarith
+  have hh : 1 ≤ a := by linarith
+  have bound (x : ℝ) (k : ℕ) (hk : k ≤ 10) (hx : |x| ≤ 200) :
+      |x*a^k| ≤ 200*a^10 := by
+    rw [abs_mul, abs_of_nonneg (pow_nonneg (by linarith : 0 ≤ a) k)]
+    exact mul_le_mul hx (pow_le_pow_right₀ hh hk) (by positivity) (by norm_num)
+  unfold polyTest
+  refine (abs_add_le _ _).trans ?_
+  calc
+    _ ≤ (200*a^10+200*a^10+200*a^10+200*a^10) + 200*a^10 := by
+      refine add_le_add ((abs_add_le _ _).trans ?_) (bound _ _ (by decide) ?_)
+      · refine add_le_add ((abs_add_le _ _).trans ?_) (bound _ _ (by decide) ?_)
+        · refine add_le_add ((abs_add_le _ _).trans ?_) (bound _ _ (by decide) ?_)
+          · exact add_le_add (bound _ _ (by decide) (by norm_num)) (bound _ _ (by decide)
+              (by rw [abs_le]; constructor <;> linarith))
+          · rw [abs_le]
+            have := mul_le_mul hp' h₁ h₀ (by norm_num)
+            have := mul_nonneg hp h₀
+            constructor <;> linarith [sq_nonneg s]
+        · rw [abs_le]
+          have := mul_le_mul hp₂ h₁ h₀ (by norm_num)
+          have := mul_nonneg (sq_nonneg s) h₀
+          constructor <;> linarith [sq_nonneg s, pow_nonneg hp 3]
+      · rw [abs_le]
+        constructor <;> linarith [pow_nonneg hp 3, pow_nonneg hp 4]
+    _ = _ := by ring
+
+lemma test_bounds {s : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
+    4 ≤ polyTest s 3 1 ∧ 0 ≤ polyTest s 3 2 ∧
+    polyTest s 4 1 ≤ -4 ∧ polyTest s 4 2 ≤ 7000 := by
+  have hd : 0 ≤ s-8/3 := by linarith
+  have hd' : s-8/3 ≤ 1/12 := by linarith
+  have h₂ := pow_le_pow_left₀ hd hd' 2
+  have h₃ := pow_le_pow_left₀ hd hd' 3
+  have h₄ := pow_le_pow_left₀ hd hd' 4
+  have h₂' := pow_nonneg hd 2
+  have h₃' := pow_nonneg hd 3
+  have h₄' := pow_nonneg hd 4
+  unfold polyTest
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
+
+lemma test_tail {s q : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4)
+    (hq : 3 ≤ q) (hq' : q ≤ 4) :
+    |(-curvature s)*(shiftQ s - q) -
+      (polyTest s q 1 * exp (-s) + polyTest s q 2 * exp (-(2^2*s)))| ≤
+      1000 * exp (-s)/10000 := by
+  have hp : 0 < s := by linarith
+  have hc := (curvature_neg (show 2 ≤ s by linarith) (by linarith)).ne
+  have hh : HasSum (fun j : ℕ => correctionTest s q ((j:ℝ)+1)) ((-curvature s)*(shiftQ s-q)) := by
+    rw [show -curvature s*(shiftQ s-q) = (5*s/2-q)*(-curvature s) - bias s by
+      unfold shiftQ; field_simp; ring]
+    exact ((slope_sum hp).mul_left (5*s/2-q)).sub (bias_sum hp)
+  have he := three_tail hs (by norm_num : (0:ℝ) ≤ 1000) _ hh (fun a ha => by
+    rw [test_eq, abs_mul, abs_of_pos (exp_pos _), ← mul_assoc 1000]
+    exact mul_le_mul_of_nonneg_right (poly_bound hs hs' hq hq' ha) (exp_pos _).le)
+  simpa only [test_eq, one_pow, one_mul] using he
+
+theorem shift_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    3 ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ 4 := by
+  obtain ⟨hs,hs'⟩ := scale_refined hk hm
+  have hc := neg_pos.mpr (scale_curv hk hm)
+  obtain ⟨h₁,h₂,h₃,h₄⟩ := test_bounds hs hs'
+  have he₁ := exp_pos (-(K^2))
+  have he₂ := exp_pos (-(2^2*K^2))
+  constructor
+  · have ht := (abs_le.mp (test_tail hs hs' le_rfl (by norm_num))).1
+    apply le_of_mul_le_mul_left _ hc
+    have hA := mul_le_mul_of_nonneg_right h₁ he₁.le
+    have hB := mul_nonneg h₂ he₂.le
+    linear_combination ht + hA + hB + (39/10)*he₁.le
+  · have ht := (abs_le.mp (test_tail hs hs' (by norm_num) le_rfl)).2
+    apply le_of_mul_le_mul_left _ hc
+    linear_combination ht + mul_le_mul_of_nonneg_right h₃ he₁.le +
+      mul_le_mul_of_nonneg_right h₄ he₂.le + 7000 * two_bound hs + (39/10-70/29) * he₁.le
+
+def Near (s : ℝ) (n h : ℕ) : Prop :=
+  width n < 25 ∨ -curvature s * |residual s n h| * width n ≤ errorConstant
+
+def CloseChecks (s : ℝ) : Prop :=
+  ∀ n h : ℕ, 1 ≤ h → h < n →
+    (n = boundary s (shiftQ s) h ∨ n+1 = boundary s (shiftQ s) h) →
+    Near s n h →
+    (dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary s (shiftQ s) h ≤ n)
+
+lemma boundary_window {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 1 ≤ h)
+    (hn : n = boundary (K^2) (shiftQ (K^2)) h ∨ n+1 = boundary (K^2) (shiftQ (K^2)) h)
+    (hn' : 25 ≤ width n) : Window (K^2) (width n) (h+2) := by
+  obtain ⟨hs,hs'⟩ := scale_bounds hk hm
+  obtain ⟨hq,hq'⟩ := shift_range hk hm
+  have hp := sq_pos_of_pos hk
+  have hb := boundary_above hp hs' hq' h hh
+  have ha : boundary (K^2) (shiftQ (K^2)) h ≤ n+1 := by omega
+  have hc : ¬boundary (K^2) (shiftQ (K^2)) h ≤ n-1 := by omega
+  rw [boundary_le hp, Nat.cast_succ] at ha
+  rw [boundary_le hp, Nat.cast_sub (by omega), Nat.cast_one] at hc
+  refine ⟨hs, hs', hn', by positivity, ?_⟩
+  rw [abs_le, width]
+  constructor <;> linarith
+
+lemma near_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    CloseChecks (K^2) ↔ Switches (boundary (K^2) (shiftQ (K^2))) := by
+  obtain ⟨hs,hs'⟩ := scale_bounds hk hm
+  obtain ⟨hq,hq'⟩ := shift_range hk hm
+  constructor
+  · intro ht h hh
+    have he := boundary_above (sq_pos_of_pos hk) hs' hq' h hh
+    have hu (n : ℕ) (hn : h < n)
+        (hb : n = boundary (K^2) (shiftQ (K^2)) h ∨ n+1 = boundary (K^2) (shiftQ (K^2)) h) :
+        dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n := by
+      by_cases hc : Near (K^2) n h
+      · exact ht n h hh hn hb hc
+      rw [Near, not_or, not_lt, not_le] at hc
+      exact outside_error hk hm hh hn (boundary_window hk hm hh hb hc.1) hc.2
+    refine ⟨he, (hu _ he (.inl rfl)).mpr le_rfl, ?_⟩
+    intro hp
+    apply le_of_not_gt
+    rw [hu _ (by omega) (.inr (by omega))]
+    omega
+  · exact fun ht n h hh hn _ _ => win_iff ht n h hh hn
+
+theorem reduction {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    CloseChecks (K^2) ↔
+    ∀ n : ℕ, 1 ≤ n → 0 ≤ K^2*n + shiftQ (K^2) ∧
+      (modalHeight n : ℤ) = ⌊Real.sqrt (K^2*n + shiftQ (K^2)) - 1⌋ := by
+  obtain ⟨hs,hs'⟩ := scale_bounds hk hm
+  obtain ⟨hq,hq'⟩ := shift_range hk hm
+  exact (near_iff hk hm).trans (floor_criterion hs hs' hq hq').symm
+
+theorem from_close (ht : ∀ K : ℝ, 0 < K → IsMaxOn heightDensity (Set.Ioi 0) K →
+    CloseChecks (K^2)) :
+    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
+      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
+        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋ := by
+  obtain ⟨K, hk, hm, _⟩ := scale_exists
+  refine ⟨K, shiftQ (K^2), -1, hk, hm, ?_⟩
+  simpa only [sub_eq_add_neg] using (reduction hk hm).mp (ht K hk hm)
+
+def angle (h : ℕ) := π / (h+2)
+def wave (h i : ℕ) := sin (i * angle h)
+def rate (h : ℕ) := 2*cos (angle h)
+
+lemma wave_positive (h i : ℕ) (hi : 0 < i) (hi' : i ≤ h+1) : 0 < wave h i := by
+  unfold wave angle
+  apply sin_pos_of_pos_of_lt_pi (by positivity)
+  rw [← mul_div_assoc, div_lt_iff₀ (by positivity), mul_comm (i:ℝ)]
+  exact mul_lt_mul_of_pos_left (by exact_mod_cast (show i < h+2 by omega)) pi_pos
+
+@[simp] lemma wave_zero (h : ℕ) : wave h 0 = 0 := by simp [wave]
+
+@[simp] lemma wave_end (h : ℕ) : wave h (h+2) = 0 := by
+  unfold wave angle
+  push_cast
+  rw [mul_div_cancel₀ _ (by positivity)]
+  exact sin_pi
+
+lemma rate_pos (h : ℕ) (hh : 1 ≤ h) : 0 < rate h := by
+  unfold rate angle
+  apply mul_pos (by norm_num)
+  apply cos_pos_of_mem_Ioo
+  constructor
+  · exact lt_trans (by linarith [pi_pos] : -(π/2) < 0) (by positivity)
+  · exact div_lt_div_of_pos_left pi_pos (by norm_num) (by linarith [show (1:ℝ) ≤ h by exact_mod_cast hh])
+
+lemma rate_lt (h : ℕ) : rate h < rate (h+1) := by
+  unfold rate angle
+  apply mul_lt_mul_of_pos_left _ (by norm_num)
+  refine cos_lt_cos_of_nonneg_of_le_pi (by positivity) ?_ ?_
+  · exact div_le_self pi_pos.le (by linarith [Nat.cast_nonneg (α := ℝ) h])
+  · apply div_lt_div_of_pos_left pi_pos (by positivity)
+    push_cast; linarith
+
+lemma wave_step (h i : ℕ) (hi : 0 < i) :
+    wave h (i-1) + wave h (i+1) = rate h * wave h i := by
+  unfold wave rate
+  rw [Nat.cast_sub hi, Nat.cast_one, Nat.cast_succ, sin_add_sin]
+  rw [show (((i:ℝ)-1)*angle h + (i+1)*angle h)/2 = i*angle h by ring,
+    show (((i:ℝ)-1)*angle h - (i+1)*angle h)/2 = -angle h by ring, cos_neg]
+  ring
+
+lemma W_reach (h t i : ℕ) (hh : 1 ≤ h) (hi : 0 < i) (hi' : i ≤ h+1)
+    (ht : i ≤ t+1) (hp : i%2 = (t+1)%2) : 0 < W h t i := by
+  induction t generalizing i with
+  | zero => simp [show i = 1 by omega]
+  | succ t ih =>
+    rw [W_step _ _ _ hi hi']
+    by_cases he : i = 1
+    · exact Nat.add_pos_right _ (ih (i+1) (by omega) (by omega) (by omega) (by omega))
+    · exact Nat.add_pos_left (ih (i-1) (by omega) (by omega) (by omega) (by omega)) _
+
+lemma W_upper (h t i : ℕ) (hi : i ≤ h+2) :
+    (W h t i : ℝ)*wave h 1 ≤ rate h ^ t * wave h i := by
+  induction t generalizing i with
+  | zero =>
+    rw [W_init, pow_zero, one_mul]
+    split
+    · subst i; simp
+    · simp only [Nat.cast_zero, zero_mul]
+      by_cases he : i = 0 ∨ i = h+2
+      · rcases he with rfl|rfl <;> simp
+      exact (wave_positive h i (by omega) (by omega)).le
+  | succ t ih =>
+    by_cases he : i = 0 ∨ i = h+2
+    · rcases he with rfl|rfl
+      · simp
+      · rw [W_out _ _ _ (by omega), wave_end]; simp
+    rw [W_step _ _ _ (by omega) (by omega), Nat.cast_add, add_mul, pow_succ, mul_assoc,
+      ← wave_step _ _ (by omega), mul_add]
+    exact add_le_add (ih _ (by omega)) (ih _ (by omega))
+
+lemma W_lower (h t i : ℕ) (hh : 1 ≤ h) (hi : i ≤ h+2) (hp : i%2 = (t+1)%2) :
+    rate h ^ t * wave h i ≤ (W h (2*h+t) i : ℝ) := by
+  induction t generalizing i with
+  | zero =>
+    rw [pow_zero, one_mul]
+    by_cases he : i = 0 ∨ i = h+2
+    · rcases he with rfl|rfl <;> simp
+    have hh' : 1 ≤ W h (2*h+0) i := W_reach h _ _ hh (by omega) (by omega) (by omega) (by omega)
+    exact (sin_le_one _).trans (by exact_mod_cast hh')
+  | succ t ih =>
+    by_cases he : i = 0 ∨ i = h+2
+    · rcases he with rfl|rfl <;> simp
+    rw [← Nat.add_assoc, W_step _ _ _ (by omega) (by omega), Nat.cast_add, pow_succ,
+      mul_assoc, ← wave_step _ _ (by omega), mul_add]
+    exact add_le_add (ih _ (by omega) (by omega)) (ih _ (by omega) (by omega))
+
+lemma W_return_upper (h t : ℕ) : (W h t 1 : ℝ) ≤ rate h ^ t :=
+  le_of_mul_le_mul_right (W_upper h t 1 (by omega)) (wave_positive h 1 (by omega) (by omega))
+
+lemma W_growth (h : ℕ) (hh : 1 ≤ h) : ∃ n : ℕ, h < n ∧ W h (2*n) 1 * 2 < W (h+1) (2*n) 1 := by
+  have hr := rate_pos h hh
+  have hw := wave_positive (h+1) 1 (by omega) (by omega)
+  have ht : 1 < (rate (h+1) / rate h)^2 :=
+    one_lt_pow₀ ((one_lt_div hr).mpr (rate_lt h)) (by decide)
+  obtain ⟨t, ht'⟩ := pow_unbounded_of_one_lt (2*rate h^(2*(h+1))/wave (h+1) 1) ht
+  refine ⟨h+1+t, by omega, ?_⟩
+  rw [← pow_mul, div_pow, div_lt_div_iff₀ hw (pow_pos hr _)] at ht'
+  have hu := W_return_upper h (2*(h+1+t))
+  rw [Nat.mul_add, pow_add, ← Nat.mul_add] at hu
+  have hl := W_lower (h+1) (2*t) 1 (by omega) (by omega) (by omega)
+  rw [← Nat.mul_add] at hl
+  have he : (W h (2*(h+1+t)) 1 : ℝ)*2 < W (h+1) (2*(h+1+t)) 1 := by
+    linarith only [ht', hu, hl]
+  exact_mod_cast he
+
+lemma eventually_win (h : ℕ) (hh : 1 ≤ h) :
+    ∀ᶠ n : ℕ in atTop, dyckHeightCount n h < dyckHeightCount n (h+1) := by
+  obtain ⟨n, hn, he⟩ := W_growth h hh
+  have hw : dyckHeightCount n h < dyckHeightCount n (h+1) := by
+    obtain _|h := h
+    · omega
+    rw [count_E _ _ (by omega), count_E _ _ hn]
+    rw [W_return (h+1), W_return h] at he
+    omega
+  exact (eventually_ge_atTop n).mono fun m hm => higher_later n m h hh hn hm hw
+
+lemma mode_unbounded : Tendsto modalHeight atTop atTop := by
+  refine tendsto_atTop.2 ?_
+  intro a
+  have h : ∀ᶠ n in atTop, ∀ i ∈ Icc 1 a, dyckHeightCount n i < dyckHeightCount n (i+1) := by
+    rw [eventually_all_finset]
+    exact fun i hi => eventually_win i (mem_Icc.mp hi).1
+  filter_upwards [h, eventually_gt_atTop a] with n hn ha
+  obtain ⟨hl,_,hm⟩ := mode_spec n (by omega)
+  by_contra! he
+  exact (hn _ (mem_Icc.mpr ⟨hl,he.le⟩)).not_ge (hm _ (by omega) (by omega))
+
+/-- In the switch region a fixed nonzero margin eventually decides the sign. -/
+lemma stable_sign {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hε : 0 < ε) :
+    ∀ᶠ h : ℕ in atTop, ∀ n : ℕ, h < n →
+      ε ≤ |residual (K^2) n h| → |residual (K^2) n h| ≤ 3 →
+      (dyckHeightCount n h < dyckHeightCount n (h+1) ↔ residual (K^2) n h ≤ 0) := by
+  have hc := neg_pos.mpr (scale_curv hk hm)
+  obtain ⟨N,hN⟩ := exists_nat_gt (errorConstant/(-curvature (K^2)*ε))
+  rw [div_lt_iff₀ (mul_pos hc hε)] at hN
+  filter_upwards [eventually_ge_atTop 25, eventually_ge_atTop N] with h hh hh'
+  intro n hn hlo hhi
+  have hmn : 25 ≤ width n := by
+    unfold width
+    linarith [show 25 ≤ (n:ℝ) by exact_mod_cast (by omega : 25 ≤ n)]
+  have hN' : (N:ℝ) ≤ width n := by
+    unfold width
+    linarith [show (N:ℝ) ≤ n by exact_mod_cast (by omega : N ≤ n)]
+  have hw : Window (K^2) (width n) (h+2) := by
+    obtain ⟨hs,hs'⟩ := scale_refined hk hm
+    obtain ⟨hq,hq'⟩ := shift_range hk hm
+    refine ⟨by linarith,by linarith,hmn,by positivity,?_⟩
+    rw [residual, abs_le] at hhi
+    rw [width, abs_le]
+    constructor <;> linarith
+  have he : errorConstant < -curvature (K^2)*|residual (K^2) n h| * width n := by
+    rw [mul_comm (N:ℝ)] at hN
+    exact hN.trans_le (mul_le_mul (mul_le_mul_of_nonneg_left hlo hc.le) hN'
+      (by positivity) (by positivity))
+  rw [outside_error hk hm (by omega) hn hw he, boundary_le (sq_pos_of_pos hk), residual]
+  constructor <;> intro <;> linarith
+
+lemma wide_boundary {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq : q ≤ 5)
+    {h : ℕ} (hh : 2 ≤ h) : h+1 < boundary s q h := by
+  rw [← not_le, boundary_le hs, Nat.cast_succ]
+  have hh' : 2 ≤ (h:ℝ) := by exact_mod_cast hh
+  nlinarith
+
+lemma straddle {s q : ℝ} (hs : 0 < s) (h : ℕ) (hf : 1 ≤ boundary s q h) :
+    s*((boundary s q h : ℝ)-1)+q < ((h:ℝ)+2)^2 ∧
+      ((h:ℝ)+2)^2 ≤ s*boundary s q h+q := by
+  have he : ¬ boundary s q h ≤ boundary s q h - 1 := by omega
+  rw [boundary_le hs, Nat.cast_sub hf, Nat.cast_one, not_le] at he
+  exact ⟨he,(boundary_le hs _ _).mp le_rfl⟩
+
+theorem stable_comparisons {K ε : ℝ} (hk : 0 < K)
+    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) (hε' : ε ≤ 1/4) :
+    ∀ᶠ h : ℕ in atTop, ∀ n : ℕ, h < n →
+      (residual (K^2) n h ≤ -ε → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
+      (ε < residual (K^2) n h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h) := by
+  have hs := sq_pos_of_pos hk
+  have hs' := (scale_refined hk hm).2
+  obtain ⟨hq,hq'⟩ := shift_range hk hm
+  filter_upwards [stable_sign hk hm hε, eventually_ge_atTop 2] with h he hh
+  intro n hn
+  constructor
+  · intro hlo
+    let q := shiftQ (K^2)-ε
+    let m := boundary (K^2) q h
+    have hh' : h+1 < m := wide_boundary hs (by linarith) (by dsimp [q]; linarith) hh
+    have hl : m ≤ n := by
+      rw [show m = boundary (K^2) q h from rfl, boundary_le hs]
+      dsimp [q]
+      unfold residual at hlo
+      linarith
+    have hm' : -3 ≤ residual (K^2) m h ∧ residual (K^2) m h ≤ -ε := by
+      have hb := straddle (q := q) hs h (by omega)
+      change K^2*((m:ℝ)-1)+q < _ ∧ _ ≤ K^2*m+q at hb
+      dsimp [q] at hb
+      unfold residual
+      constructor <;> linarith
+    have hb := he m (by omega) (by rw [abs_of_nonpos (by linarith)]; linarith)
+      (by rw [abs_le]; constructor <;> linarith)
+    exact higher_later m n h (by omega) (by omega) hl (hb.mpr (by linarith))
+  · intro hhi
+    let q := shiftQ (K^2)+ε
+    let m := boundary (K^2) q h
+    have hh' : h+1 < m := wide_boundary hs (by linarith) (by dsimp [q]; linarith) hh
+    have hu : n < m := by
+      rw [← not_le, show m = boundary (K^2) q h from rfl, boundary_le hs]
+      dsimp [q]
+      unfold residual at hhi
+      linarith
+    have hm' : ε < residual (K^2) (m-1) h ∧ residual (K^2) (m-1) h ≤ 3 := by
+      have hb := straddle (q := q) hs h (by omega)
+      change K^2*((m:ℝ)-1)+q < _ ∧ _ ≤ K^2*m+q at hb
+      dsimp [q] at hb
+      rw [residual, Nat.cast_sub (by omega), Nat.cast_one]
+      constructor <;> linarith
+    have hb := he (m-1) (by omega) (by rw [abs_of_pos (by linarith)]; linarith)
+      (by rw [abs_le]; constructor <;> linarith)
+    by_contra! hwin
+    have := hb.mp (higher_later n _ h (by omega) hn (by omega) hwin)
+    linarith
+
+theorem mode_straddles {K ε : ℝ} (hk : 0 < K)
+    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop,
+      ((modalHeight n : ℝ)+1)^2 ≤ K^2*n+shiftQ (K^2)+ε ∧
+      K^2*n+shiftQ (K^2)-ε < ((modalHeight n : ℝ)+2)^2 := by
+  let δ := min ε (1/4)
+  have hd : 0 < δ := lt_min hε (by norm_num)
+  have hd' : δ ≤ ε := min_le_left _ _
+  obtain ⟨H,hH⟩ := eventually_atTop.mp (stable_comparisons hk hm hd (min_le_right _ _))
+  filter_upwards [mode_unbounded.eventually (eventually_ge_atTop (H+2)),
+    eventually_ge_atTop 1] with n hN hn
+  change H+2 ≤ modalHeight n at hN
+  obtain ⟨_,hl,hmax⟩ := mode_spec n hn
+  constructor
+  · have hh := (hH (modalHeight n-1) (by omega) n (by omega)).2
+    rw [Nat.sub_add_cancel (by omega : 1 ≤ modalHeight n)] at hh
+    have hu := mt hh (mode_strict n (modalHeight n-1) hn (by omega) (by omega)).not_ge
+    rw [residual, Nat.cast_sub (by omega), Nat.cast_one] at hu
+    linarith
+  · rcases hl.eq_or_lt with he|he
+    · rw [he]
+      have hs := (scale_bounds hk hm).2
+      have hq := (shift_range hk hm).2
+      nlinarith [Nat.cast_nonneg (α := ℝ) n]
+    · have hh := (hH (modalHeight n) (by omega) n he).1
+      have hu := mt hh (hmax _ (by omega) he).not_gt
+      unfold residual at hu
+      linarith
+
+theorem eventual_floor_bounds {K ε : ℝ} (hk : 0 < K)
+    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop,
+      ⌊√(K^2*n+shiftQ (K^2)-ε)-1⌋ ≤ (modalHeight n : ℤ) ∧
+      (modalHeight n : ℤ) ≤ ⌊√(K^2*n+shiftQ (K^2)+ε)-1⌋ := by
+  filter_upwards [mode_straddles hk hm hε] with n hn
+  obtain ⟨hl,hr⟩ := hn
+  constructor
+  · rw [← Int.lt_add_one_iff, Int.floor_lt]
+    push_cast
+    have he : √(K^2*n+shiftQ (K^2)-ε) < (modalHeight n:ℝ)+2 :=
+      (Real.sqrt_lt' (by positivity)).mpr hr
+    linarith
+  · rw [Int.le_floor, Int.cast_natCast]
+    exact le_sub_iff_add_le.mpr ((le_sqrt (by positivity) ((sq_nonneg _).trans hl)).mpr hl)
+
+def Formula (s q r : ℝ) : Prop :=
+  ∀ n : ℕ, 1 ≤ n → 0 ≤ s*n+q ∧ (modalHeight n : ℤ) = ⌊√(s*n+q)+r⌋
+
+lemma formula_cross {s q r : ℝ} (hf : Formula s q r) {n h : ℕ} (hn : 1 ≤ n)
+    (hh : r ≤ (h:ℝ)+1) :
+    h < modalHeight n ↔ ((h:ℝ)+1-r)^2 ≤ s*n+q := by
+  have h₁ : h < modalHeight n ↔ (h:ℤ)+1 ≤ (modalHeight n:ℤ) := by omega
+  rw [h₁, (hf n hn).2, Int.le_floor, ← Real.le_sqrt (by linarith) (hf n hn).1]
+  push_cast
+  constructor <;> intro <;> linarith
+
+lemma mode_cross {s q : ℝ} {n h : ℕ}
+    (h₁ : ((modalHeight n : ℝ)+1)^2 ≤ s*n+q+1)
+    (h₂ : s*n+q-1 < ((modalHeight n : ℝ)+2)^2) :
+    (((h:ℝ)+2)^2 ≤ s*n+q-1 → h < modalHeight n) ∧
+    (h < modalHeight n → ((h:ℝ)+2)^2 ≤ s*n+q+1) := by
+  constructor
+  · intro hh
+    by_contra! he
+    exact (h₂.not_ge ((pow_le_pow_left₀ (by positivity)
+      (show (modalHeight n:ℝ)+2 ≤ h+2 by gcongr) 2).trans hh))
+  · intro hh
+    exact (pow_le_pow_left₀ (by positivity) (by
+      have ht : (h:ℝ)+1 ≤ modalHeight n := by exact_mod_cast hh
+      linarith) 2).trans h₁
+
+lemma formula_dist {K q r : ℝ} (hk : 0 < K)
+    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hf : Formula (K^2) q r) :
+    ∀ᶠ h : ℕ in atTop, |(((h:ℝ)+1-r)^2-((h:ℝ)+2)^2) - (q-shiftQ (K^2))| ≤ 4 := by
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (mode_straddles hk hm (by norm_num : (0:ℝ)<1))
+  obtain ⟨R,hR⟩ := exists_nat_gt r
+  have hs := sq_pos_of_pos hk
+  have hs' := (scale_bounds hk hm).2
+  obtain ⟨hq,hq'⟩ := shift_range hk hm
+  filter_upwards [eventually_ge_atTop N, eventually_ge_atTop R, eventually_ge_atTop 2]
+    with h h₀ h₁ h₂
+  have hr : r ≤ (h:ℝ)+1 := by linarith [show (R:ℝ) ≤ h by exact_mod_cast h₁]
+  rw [abs_le]
+  constructor
+  · let m := boundary (K^2) (shiftQ (K^2)+1) h
+    have hh : h+1 < m := wide_boundary hs hs' (by linarith) h₂
+    have hb := straddle (q := shiftQ (K^2)+1) hs h (by omega)
+    obtain ⟨hlo,hhi⟩ := hN (m-1) (by omega)
+    have he := (formula_cross hf (n := m-1) (by omega) hr).mpr
+    have ht := (mode_cross (h := h) hlo hhi).2
+    rw [Nat.cast_sub (by omega), Nat.cast_one] at he ht
+    change K^2*((m:ℝ)-1)+_ < _ ∧ _ ≤ K^2*m+_ at hb
+    have hu := mt (ht ∘ he) (by linarith)
+    linarith
+  · let m := boundary (K^2) (shiftQ (K^2)-1) h
+    have hh : h+1 < m := wide_boundary hs hs' (by linarith) h₂
+    have hb := straddle (q := shiftQ (K^2)-1) hs h (by omega)
+    obtain ⟨hlo,hhi⟩ := hN m (by omega)
+    have he := (formula_cross hf (n := m) (by omega) hr).mp
+    have ht := (mode_cross (h := h) hlo hhi).1
+    change K^2*((m:ℝ)-1)+_ < _ ∧ _ ≤ K^2*m+_ at hb
+    have hu := he (ht (by linarith))
+    linarith
+
+theorem forced_r {K q r : ℝ} (hk : 0 < K)
+    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hf : Formula (K^2) q r) : r = -1 := by
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (formula_dist hk hm hf)
+  have aux (h : ℕ) (hh : N ≤ h) : |2*((h:ℝ)-N)*(r+1)| ≤ 8 := by
+    have h₁ := abs_le.mp (hN h hh)
+    have h₂ := abs_le.mp (hN N le_rfl)
+    rw [abs_le]
+    constructor <;> linarith
+  by_contra h
+  have hp : 0 < |r+1| := abs_pos.mpr (by intro he; apply h; linarith)
+  obtain ⟨k,hk'⟩ := exists_nat_gt (4/|r+1|)
+  rw [div_lt_iff₀ hp] at hk'
+  have he := aux (N+k) (by omega)
+  rw [Nat.cast_add, add_sub_cancel_left, abs_mul, abs_of_nonneg (by positivity : 0 ≤ 2*(k:ℝ))] at he
+  linarith
+
+abbrev Circle := AddCircle (1 : ℝ)
+
+lemma circle_return (x : Circle) :
+    ∃ f : ℕ → ℕ, Tendsto f atTop atTop ∧ Tendsto (fun i => f i • x) atTop (𝓝 0) := by
+  obtain ⟨y, φ, hφ, ht⟩ := CompactSpace.tendsto_subseq (fun n : ℕ => n • x)
+  let f (n : ℕ) := φ (n+n)-φ n
+  have hf (n : ℕ) : n ≤ f n := by
+    have he : ∀ k : ℕ, φ n + k ≤ φ (n+k) := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ih => exact Nat.succ_le_of_lt (lt_of_le_of_lt ih (hφ (by omega)))
+    dsimp [f]
+    specialize he n
+    omega
+  have hh : Tendsto (fun n : ℕ => n+n) atTop atTop :=
+    tendsto_atTop_mono (fun n => Nat.le_add_right n n) tendsto_id
+  refine ⟨f, tendsto_atTop_mono hf tendsto_id, ?_⟩
+  have he := (ht.comp hh).sub ht
+  rw [sub_self] at he
+  refine he.congr' (Eventually.of_forall fun n => ?_)
+  dsimp [Function.comp]
+  rw [eq_comm, eq_sub_iff_add_eq, ← add_smul, show f n + φ n = φ (n+n) by
+    dsimp [f]; exact Nat.sub_add_cancel (hφ.monotone (by omega))]
+
+lemma square_return (x : Circle) (N : ℕ) :
+    (0 : Circle) ∈ closure {y : Circle | ∃ m : ℕ, N ≤ m ∧ m^2 • x = y} := by
+  let S := {y : Circle | ∃ m : ℕ, N ≤ m ∧ m^2 • x = y}
+  obtain ⟨f,hf,ht⟩ := circle_return x
+  obtain ⟨y,φ,hφ,hy⟩ := CompactSpace.tendsto_subseq (fun n => f n ^ 2 • x)
+  have hf' := hf.comp hφ.tendsto_atTop
+  have hy' : y ∈ closure S := by
+    apply isClosed_closure.mem_of_tendsto hy
+    filter_upwards [hf'.eventually (eventually_ge_atTop N)] with i hi
+    exact subset_closure ⟨f (φ i), hi, rfl⟩
+  have hadd : Set.MapsTo (fun a => a + y) S (closure S) := by
+    rintro _ ⟨m,hm,rfl⟩
+    have hlim := (ht.comp hφ.tendsto_atTop).const_smul (2*m)
+    have hsum := ((tendsto_const_nhds (x := m^2 • x)).add hlim).add hy
+    rw [smul_zero, add_zero] at hsum
+    apply isClosed_closure.mem_of_tendsto hsum
+    refine Eventually.of_forall fun i => subset_closure ⟨m+f (φ i), by omega, ?_⟩
+    dsimp [Function.comp]
+    rw [add_sq, add_smul, add_smul, mul_smul (2*m)]
+  have hadd' (a : Circle) (ha : a ∈ closure S) : a+y ∈ closure S := by
+    simpa only [closure_closure, Pi.add_apply, id_eq] using map_mem_closure
+      (continuous_id.add (continuous_const (y := y))) ha hadd
+  have hn (k : ℕ) : (k+1) • y ∈ closure S := by
+    induction k with
+    | zero => simpa using hy'
+    | succ k ih => rw [add_smul, one_smul]; exact hadd' _ ih
+  obtain ⟨g,hg,hg'⟩ := circle_return y
+  apply isClosed_closure.mem_of_tendsto hg'
+  filter_upwards [hg.eventually (eventually_ge_atTop 1)] with i hi
+  simpa only [Nat.sub_add_cancel hi] using hn (g i-1)
+
+lemma tiny_square (α : ℝ) (N : ℕ) {δ : ℝ} (hd : 0 < δ) :
+    ∃ m : ℕ, N ≤ m ∧ ∃ z : ℤ, |(m:ℝ)^2*α-z| < δ := by
+  obtain ⟨_,⟨m,hm,rfl⟩,h⟩ := Metric.mem_closure_iff.mp
+    (square_return (α : Circle) N) δ hd
+  rw [dist_zero_left, ← AddCircle.coe_nsmul, nsmul_eq_mul, AddCircle.norm_eq] at h
+  push_cast at h
+  simp only [inv_one, one_mul, mul_one] at h
+  exact ⟨m,hm,_,h⟩
+
+lemma square_grid {δ d t : ℝ} (hδ : 0 < δ) (hd : 0 < d) (hs : d < 1)
+    (hs' : d < δ^2/8) (ht : 1 ≤ t) (ht' : t < 2) :
+    ∃ k : ℕ, 1 ≤ k ∧ |(k:ℝ)^2*d-t| < δ := by
+  let x := √(t/d)
+  have hx : 1 ≤ x := (le_sqrt (by norm_num) (by positivity)).mpr
+    (by rw [one_pow, le_div_iff₀ hd]; linarith)
+  have he : x^2*d = t := by rw [show x = √(t/d) from rfl, sq_sqrt (by positivity), div_mul_cancel₀ _ hd.ne']
+  let k := ⌊x⌋₊
+  have h₁ : (k:ℝ) ≤ x := Nat.floor_le (by linarith)
+  have h₂ : x < (k:ℝ)+1 := Nat.lt_floor_add_one _
+  have h₃ : 0 ≤ (k:ℝ) := by positivity
+  have h₄ : 2*x*d < δ := by
+    have hl : (2*x*d)^2 < δ^2 := by
+      calc
+        _ = 4*(x^2*d)*d := by ring
+        _ = 4*t*d := by rw [he]
+        _ < _ := by nlinarith
+    nlinarith
+  have h₅ : x^2 - (k:ℝ)^2 ≤ 2*x := by nlinarith
+  refine ⟨k, ?_, ?_⟩
+  · by_contra! h
+    rw [show k = 0 by omega, Nat.cast_zero] at h₂
+    linarith
+  · rw [abs_lt]
+    constructor
+    · linarith [mul_le_mul_of_nonneg_right h₅ hd.le]
+    · linarith [mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h₃ h₁ 2) hd.le]
+
+lemma signed_grid {δ d : ℝ} (β : ℝ) (hδ : 0 < δ) (hd : d ≠ 0)
+    (hs : |d| < 1) (hs' : |d| < δ^2/8) :
+    ∃ k : ℕ, 1 ≤ k ∧ ∃ j : ℤ, |(k:ℝ)^2*d - j - β| < δ := by
+  have step (b : ℝ) :
+      ∃ k : ℕ, 1 ≤ k ∧ ∃ j : ℤ, |(k:ℝ)^2*|d| - j - b| < δ := by
+    obtain ⟨k,hk,he⟩ := square_grid hδ (abs_pos.mpr hd) hs hs' (t := Int.fract b + 1)
+      (by linarith [Int.fract_nonneg b]) (by linarith [Int.fract_lt_one b])
+    refine ⟨k,hk,1-⌊b⌋,?_⟩
+    rw [Int.fract] at he
+    push_cast
+    convert! he using 2
+    ring
+  rcases lt_or_gt_of_ne hd with h|h
+  · obtain ⟨k,hk,j,hj⟩ := step (-β)
+    rw [abs_of_neg h] at hj
+    refine ⟨k,hk,-j,?_⟩
+    rw [Int.cast_neg, ← abs_neg]
+    convert! hj using 2
+    ring
+  · simpa only [abs_of_pos h] using step β
+
+lemma irrational_squares {α : ℝ} (hα : Irrational α) (β : ℝ) (N : ℕ)
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∃ L : ℕ, N ≤ L ∧ ∃ n : ℤ, |(L:ℝ)^2*α - n - β| < δ := by
+  obtain ⟨m,hm,z,hz⟩ := tiny_square α (N+1)
+    (show 0 < min 1 (δ^2/8) by positivity)
+  have hd : (m:ℝ)^2*α - z ≠ 0 := by
+    have he := (hα.natCast_mul (pow_ne_zero 2 (by omega : m ≠ 0))).ne_int z
+    rw [Nat.cast_pow] at he
+    exact sub_ne_zero.mpr he
+  obtain ⟨k,hk,j,hj⟩ := signed_grid β hδ hd (lt_min_iff.mp hz).1 (lt_min_iff.mp hz).2
+  refine ⟨k*m, le_trans (by omega : N ≤ m) (Nat.le_mul_of_pos_left m hk),
+    (k:ℤ)^2*z+j, ?_⟩
+  push_cast
+  convert! hj using 2
+  ring
+
+theorem gap_hits {s u v : ℝ} (hs : 0 < s) (hi : Irrational s)
+    (huv : u < v) (N : ℕ) :
+    ∃ n h : ℕ, N ≤ n ∧ u < ((h:ℝ)+2)^2-s*n ∧ ((h:ℝ)+2)^2-s*n < v := by
+  obtain ⟨M,hM⟩ := exists_nat_gt (v+s*N)
+  obtain ⟨L,hL,z,hz⟩ := irrational_squares hi.inv ((v+u)/(2*s)) (M+2)
+    (show 0 < (v-u)/(2*s) by exact div_pos (by linarith) (by positivity))
+  rw [abs_lt] at hz
+  have hl := hz.1
+  have hr := hz.2
+  field_simp at hl hr
+  have hh : (N:ℝ) ≤ z := by
+    by_contra! hc
+    have hl' : (M:ℝ)+2 ≤ L := by exact_mod_cast hL
+    nlinarith [Nat.cast_nonneg (α := ℝ) M, mul_lt_mul_of_pos_left hc hs]
+  have hn : (N:ℤ) ≤ z := by exact_mod_cast hh
+  refine ⟨z.toNat,L-2,by omega,?_⟩
+  rw [Nat.cast_sub (by omega), Nat.cast_ofNat, sub_add_cancel,
+    show ((z.toNat:ℕ):ℝ) = z by exact_mod_cast Int.toNat_of_nonneg (by omega : 0 ≤ z)]
+  constructor <;> linarith
+
+theorem forced_q {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hi : Irrational (K^2)) (hf : Formula (K^2) q r) : q = shiftQ (K^2) := by
+  have hr := forced_r hk hm hf
+  subst r
+  by_contra hq
+  let ε := |q-shiftQ (K^2)|/2
+  have hε : 0 < ε := half_pos (abs_pos.mpr (sub_ne_zero.mpr hq))
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (mode_straddles hk hm hε)
+  have hc (n h : ℕ) (hn : N+1 ≤ n) :
+      h < modalHeight n ↔ ((h:ℝ)+2)^2-K^2*n ≤ q := by
+    rw [formula_cross hf (by omega) (by linarith [Nat.cast_nonneg (α := ℝ) h])]
+    constructor <;> intro <;> linarith
+  rcases lt_or_gt_of_ne hq with h|h
+  · have he : q < shiftQ (K^2)-ε := by
+      dsimp [ε]; rw [abs_of_neg (by linarith)]; linarith
+    obtain ⟨n,i,hn,hl,hu⟩ := gap_hits (sq_pos_of_pos hk) hi he (N+1)
+    have hh : modalHeight n ≤ i := le_of_not_gt (mt (hc _ _ hn).mp hl.not_ge)
+    have hh' : (modalHeight n : ℝ) ≤ i := by exact_mod_cast hh
+    nlinarith [(hN n (by omega)).2, Nat.cast_nonneg (α := ℝ) (modalHeight n)]
+  · have he : shiftQ (K^2)+ε < q := by
+      dsimp [ε]; rw [abs_of_pos (by linarith)]; linarith
+    obtain ⟨n,i,hn,hl,hu⟩ := gap_hits (sq_pos_of_pos hk) hi he (N+1)
+    have hh := (hc n i hn).mpr hu.le
+    have hh' : (i:ℝ)+1 ≤ modalHeight n := by exact_mod_cast hh
+    nlinarith [(hN n (by omega)).1, Nat.cast_nonneg (α := ℝ) i]
+
+theorem exact_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hi : Irrational (K^2)) :
+    (∃ J q r : ℝ, J ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧
+      Formula (J^2) q r) ↔ CloseChecks (K^2) := by
+  constructor
+  · rintro ⟨J,q,r,hj,hj',hf⟩
+    have he := scale_unique.unique (y₁ := J) (y₂ := K) ⟨hj,hj'⟩ ⟨hk,hm⟩
+    subst J
+    have hr := forced_r hk hm hf
+    have hq := forced_q hk hm hi hf
+    subst r q
+    apply (reduction hk hm).mpr
+    simpa only [Formula,sub_eq_add_neg] using hf
+  · intro hc
+    refine ⟨K,shiftQ (K^2),-1,hk,hm,?_⟩
+    simpa only [Formula,sub_eq_add_neg] using (reduction hk hm).mp hc
+
+def loss2 (m k : ℝ) := loss m k + (k^6/15 - k^4/12 + 7*k^2/240)/m^5
+
+lemma loss2_step (m k : ℝ) (hm : 0 < m) :
+    loss2 m (k+1) = loss2 m k +
+      (2*gap m k + 2*(gap m k)^3/3 + 2*(gap m k)^5/5) := by
+  rw [loss2, loss2, loss_step _ _ hm]
+  unfold gap
+  field_simp
+  ring
+
+lemma log_step2 {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1/2) :
+    exp (-(2*v+2*v^3/3+2*v^5/5)-3*v^7) ≤ (1-v)/(1+v) ∧
+      (1-v)/(1+v) ≤ exp (-(2*v+2*v^3/3+2*v^5/5)) := by
+  rw [ratio_exp hv (by linarith), exp_le_exp, exp_le_exp]
+  have he := Real.log_div_le_sum_range_add hv (by linarith) 3
+  have hf := Real.sum_range_le_log_div hv (by linarith) 3
+  norm_num [sum_range_succ] at he hf
+  have hb : 2*(v^7/(1-v^2)) ≤ 3*v^7 := by
+    rw [← mul_div_assoc, div_le_iff₀ (by nlinarith : 0 < 1-v^2)]
+    nlinarith [mul_le_mul_of_nonneg_left (show 2 ≤ 3*(1-v^2) by nlinarith)
+      (show 0 ≤ v^7 by positivity)]
+  constructor <;> linarith
+
+lemma seventh (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
+    3*k^8/m^7 + 3*(gap m k)^7 ≤ 3*(k+1)^8/m^7 := by
+  unfold gap
+  rw [div_pow, ← mul_div_assoc, ← add_div]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  have he := pow_le_pow_left₀ (by positivity) (show k+1/2 ≤ k+1 by linarith) 7
+  linarith only [he, mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ hk (show k ≤ k+1 by linarith) 7) hk]
+
+lemma ratio_sandwich (n k : ℕ) (hk : 2*(k:ℝ) ≤ width n) :
+    exp (-loss2 (width n) k - 3*(k:ℝ)^8/(width n)^7) ≤ ratio n k ∧
+      ratio n k ≤ exp (-loss2 (width n) k) := by
+  have hm := width_pos n
+  induction k with
+  | zero => simp [loss2, loss, qarg]
+  | succ k ih =>
+    rw [Nat.cast_succ] at hk
+    rw [ratio_step, Nat.cast_succ, loss2_step _ _ hm]
+    have hv : 0 ≤ gap (width n) k := by unfold gap; positivity
+    have hv' : gap (width n) k ≤ 1/2 := by rw [gap, div_le_iff₀ hm]; linarith
+    obtain ⟨hl,hu⟩ := ih (by linarith)
+    obtain ⟨ha,hb⟩ := log_step2 hv hv'
+    constructor
+    · refine le_trans ?_ (mul_le_mul hl ha (exp_pos _).le (ratio_nonneg _ _))
+      rw [← exp_add, exp_le_exp]
+      linarith only [seventh _ _ hm (Nat.cast_nonneg (α := ℝ) k)]
+    · rw [neg_add, exp_add]
+      exact mul_le_mul hu hb ((exp_pos _).le.trans ha) (exp_pos _).le
+
+def logFix (p x c : ℝ) := p/12-p^3/15+p^2*x/12-7*p*x^2/240 - c*p^4*x
+
+lemma loss2_cast (m k c : ℝ) (hm : 0 < m) :
+    -loss2 m k - c*k^8/m^7 =
+      -qarg m k + (-(qarg m k)^2/6 / m + logFix (qarg m k) m⁻¹ c / m^2) := by
+  unfold logFix loss2 loss qarg
+  field_simp
+  ring
+
+section Limits
+
+variable {ι : Type} {l : Filter ι} {m u v p : ι → ℝ} {U V z : ℝ}
+
+lemma exp_small_limit (hm : Tendsto m l atTop) (hu : Tendsto u l (𝓝 U))
+    (hv : Tendsto v l (𝓝 V)) :
+    Tendsto (fun i => m i ^ 2 * (exp (u i/m i+v i/m i^2) - (1+u i/m i))) l
+      (𝓝 (V + U^2/2)) := by
+  let d := fun i => u i/m i+v i/m i^2
+  have hm' := hm.eventually (eventually_gt_atTop 0)
+  have ht : Tendsto (fun i => u i + v i/m i) l (𝓝 U) := by
+    simpa only [add_zero] using hu.add (hv.div_atTop hm)
+  have hd : Tendsto d l (𝓝 0) := by
+    refine (ht.div_atTop hm).congr' ?_
+    filter_upwards [hm'] with i hi
+    dsimp [d]
+    field_simp
+  have he : Tendsto (fun i => m i ^ 2 * (exp (d i) - (1+d i+(d i)^2/2))) l (𝓝 0) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    simp only [sub_zero, Real.norm_eq_abs]
+    refine squeeze_zero' (Eventually.of_forall fun i => abs_nonneg _)
+      ?_ (((ht.abs.pow 3).mul_const (4/18)).div_atTop hm)
+    filter_upwards [hm', hd.abs.eventually_le_const (show |(0:ℝ)| < 1 by norm_num)] with i hi hi'
+    have hb := Real.exp_bound hi' (by decide : 0 < 3)
+    norm_num [sum_range_succ, Nat.factorial] at hb
+    rw [abs_mul, abs_of_pos (sq_pos_of_pos hi)]
+    refine (mul_le_mul_of_nonneg_left hb (sq_nonneg _)).trans_eq ?_
+    rw [show d i = (u i + v i/m i)/m i by dsimp [d]; field_simp,
+      abs_div, abs_of_pos hi]
+    field_simp
+    ring
+  have hc := he.add (hv.add ((ht.pow 2).div_const 2))
+  rw [zero_add] at hc
+  refine hc.congr' ?_
+  filter_upwards [hm'] with i hi
+  dsimp [d]
+  field_simp
+  ring
+
+def bSecond (z : ℝ) := z/12-z^3/15+z^4/72
+
+lemma exp_ratio_limit (hm : Tendsto m l atTop) (hp : Tendsto p l (𝓝 z)) (c : ℝ) :
+    Tendsto (fun i => m i ^ 2 * (exp (-p i+(-(p i)^2/6/m i + logFix (p i) (m i)⁻¹ c/m i^2)) -
+      exp (-p i)*(1-(p i)^2/(6*m i)))) l (𝓝 (exp (-z)*bSecond z)) := by
+  have hu := ((hp.pow 2).neg).div_const 6
+  have hv : Tendsto (fun i => logFix (p i) (m i)⁻¹ c) l (𝓝 (logFix z 0 c)) := by
+    have ht := hm.inv_tendsto_atTop
+    unfold logFix
+    simpa only [Pi.inv_apply] using
+      ((((hp.div_const 12).sub ((hp.pow 3).div_const 15)).add
+        (((hp.pow 2).mul ht).div_const 12)).sub
+          ((((hp.const_mul 7).mul (ht.pow 2)).div_const 240))).sub
+          ((((hp.pow 4).const_mul c).mul ht))
+  have he := hp.neg.rexp.mul (exp_small_limit hm hu hv)
+  rw [show logFix z 0 c + (-z^2/6)^2/2 = bSecond z by unfold logFix bSecond; ring] at he
+  refine he.congr' (Eventually.of_forall fun i => ?_)
+  dsimp only
+  rw [exp_add (-p i)]
+  ring
+
+variable {n k : ι → ℕ}
+
+lemma bin_second (hm : Tendsto (fun i => width (n i)) l atTop)
+    (hp : Tendsto (fun i => qarg (width (n i)) (k i)) l (𝓝 z)) :
+    Tendsto (fun i =>
+      let w := width (n i)
+      let t := qarg w (k i)
+      w^2 * (ratio (n i) (k i) - exp (-t)*(1-t^2/(6*w)))) l (𝓝 (exp (-z)*bSecond z)) := by
+  have hk : ∀ᶠ i in l, 2 * (k i : ℝ) ≤ width (n i) := by
+    filter_upwards [hp.eventually_le_const (lt_add_one z),
+      hm.eventually (eventually_ge_atTop (4*(z+1)))] with i hi hi'
+    rw [qarg, div_le_iff₀ (width_pos _)] at hi
+    have hh := width_pos (n i)
+    nlinarith [mul_le_mul_of_nonneg_right hi' hh.le]
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' (exp_ratio_limit hm hp 3)
+    (exp_ratio_limit hm hp 0) ?_ ?_
+  · filter_upwards [hk] with i hi
+    rw [← loss2_cast _ _ _ (width_pos _)]
+    exact mul_le_mul_of_nonneg_left (sub_le_sub (ratio_sandwich _ _ hi).1 le_rfl) (sq_nonneg _)
+  · filter_upwards [hk] with i hi
+    rw [← loss2_cast _ _ _ (width_pos _), zero_mul, zero_div, sub_zero]
+    exact mul_le_mul_of_nonneg_left (sub_le_sub (ratio_sandwich _ _ hi).2 le_rfl) (sq_nonneg _)
+
+def kernel2 (z : ℝ) :=
+  exp (-z) * (9/4 - lin z*z^2/6 + pol z * bSecond z)
+
+lemma kernel_second (hm : Tendsto (fun i => width (n i)) l atTop)
+    (hp : Tendsto (fun i => qarg (width (n i)) (k i)) l (𝓝 z)) :
+    Tendsto (fun i =>
+      let w := width (n i)
+      let t := qarg w (k i)
+      w^2 * (kernel (n i) (k i) - (leading t + corr t/w))) l (𝓝 (kernel2 z)) := by
+  let w i := width (n i)
+  let t i := qarg (w i) (k i)
+  have hb := bin_second hm hp
+  have h₁ : Tendsto (fun i => w i * (ratio (n i) (k i) - exp (-t i))) l
+      (𝓝 (0 - exp (-z)*z^2/6)) := by
+    refine ((hb.div_atTop hm).sub ((hp.neg.rexp.mul (hp.pow 2)).div_const 6)).congr'
+      (Eventually.of_forall fun i => ?_)
+    dsimp [t, w]
+    have hi := width_pos (n i)
+    field_simp
+    ring
+  have h₂ : Tendsto (fun i => ratio (n i) (k i)) l (𝓝 (exp (-z))) := by
+    have he := (h₁.div_atTop hm).add hp.neg.rexp
+    rw [zero_add] at he
+    refine he.congr' (Eventually.of_forall fun i => ?_)
+    dsimp [w,t]
+    have hi := width_pos (n i)
+    field_simp
+    ring
+  have hpol : Continuous pol := by unfold pol; fun_prop
+  have hlin : Continuous lin := by unfold lin; fun_prop
+  have he := ((hb.mul (hpol.tendsto z |>.comp hp)).add
+    (h₁.mul (hlin.tendsto z |>.comp hp))).add (h₂.mul_const (9/4))
+  convert! he using 2
+  · rename_i i
+    dsimp [Function.comp, t, w]
+    rw [kernel_eq _ _ _ _ rfl rfl, leading, corr]
+    have hi := width_pos (n i)
+    field_simp
+    ring
+  · unfold kernel2
+    ring
+
+lemma remainder_point (f g ψ G : ℝ → ℝ) (p z : ℝ)
+    (hf : ∀ x, HasDerivAt f (ψ x * G x) x)
+    (hg : ∀ x, HasDerivAt g (G x) x)
+    (hn : ∀ x, p ≠ x → G x ≠ 0) :
+    ∃ c ∈ Set.uIcc z p, f p - f z = ψ c * (g p - g z) := by
+  have he (a b : ℝ) (hab : a < b) (hp : p = a ∨ p = b) :
+      ∃ c ∈ Set.Icc a b, f b - f a = ψ c * (g b - g a) := by
+    obtain ⟨c,hc,hh⟩ := exists_ratio_hasDerivAt_eq_ratio_slope f
+      (fun x => ψ x * G x) hab (fun x _ => (hf x).continuousAt.continuousWithinAt)
+      (fun x _ => hf x) g G (fun x _ => (hg x).continuousAt.continuousWithinAt)
+        (fun x _ => hg x)
+    refine ⟨c, Set.Ioo_subset_Icc_self hc, ?_⟩
+    apply mul_right_cancel₀ (hn c (by rcases hp with h|h <;> grind))
+    linarith only [hh]
+  rcases lt_trichotomy z p with h|h|h
+  · rw [Set.uIcc_of_le h.le]
+    exact he z p h (.inr rfl)
+  · subst z
+    exact ⟨p,Set.left_mem_uIcc,by simp⟩
+  · rw [Set.uIcc_of_ge h.le]
+    obtain ⟨c,hc,hc'⟩ := he p z h (.inl rfl)
+    exact ⟨c,hc,by linarith⟩
+
+lemma fourth_remainder (p z : ℝ) :
+    ∃ c ∈ Set.uIcc z p, leading p - cubic z (p-z) = lead4 c * ((p-z)^4/24) := by
+  have hf (x : ℝ) : HasDerivAt (fun t => cubic t (p-t)) (lead4 x*((p-x)^3/6)) x := by
+    rw [← mul_div_assoc]
+    exact cubic_der p x
+  have hg (x : ℝ) : HasDerivAt (fun t => -(p-t)^4/24) ((p-x)^3/6) x := by
+    convert! (((((hasDerivAt_id' x).const_sub p).pow 4).neg).div_const 24) using 1
+    norm_num
+    ring
+  obtain ⟨c,hc,h⟩ := remainder_point _ _ lead4 (fun x => (p-x)^3/6) p z hf hg
+    (by intro x hx; exact div_ne_zero (pow_ne_zero _ (sub_ne_zero.mpr hx)) (by norm_num))
+  refine ⟨c,hc,?_⟩
+  have he : cubic p (p-p) = leading p := by simp [cubic]
+  rw [he] at h
+  linarith only [h]
+
+lemma second_remainder (p z : ℝ) :
+    ∃ c ∈ Set.uIcc z p, corr p - (corr z + corr1 z*(p-z)) = corr2 c * ((p-z)^2/2) := by
+  have hg (x : ℝ) : HasDerivAt (fun t => -(p-t)^2/2) (p-x) x := by
+    convert! (((((hasDerivAt_id' x).const_sub p).pow 2).neg).div_const 2) using 1
+    norm_num
+  obtain ⟨c,hc,h⟩ := remainder_point _ _ corr2 (fun x => p-x) p z
+    (linear_der p) hg (by intro x hx; exact sub_ne_zero.mpr hx)
+  exact ⟨c,hc,by linarith only [h]⟩
+
+lemma tendsto_mid {c : ι → ℝ} (hp : Tendsto p l (𝓝 z))
+    (hc : ∀ i, c i ∈ Set.uIcc z (p i)) : Tendsto c l (𝓝 z) := by
+  have hlo := (tendsto_const_nhds (x := z)).min hp
+  have hhi := (tendsto_const_nhds (x := z)).max hp
+  rw [min_self] at hlo
+  rw [max_self] at hhi
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlo hhi (fun i => (hc i).1) (fun i => (hc i).2)
+
+def pointCorrection (z D : ℝ) := kernel2 z + lead4 z*(D^2/24) + corr2 z*(D/2)
+
+lemma point_limit {D : ℝ} (hm : Tendsto (fun i => width (n i)) l atTop)
+    (hp : Tendsto (fun i => qarg (width (n i)) (k i)) l (𝓝 z))
+    (hd : Tendsto (fun i => width (n i) * (qarg (width (n i)) (k i) - z)^2) l (𝓝 D)) :
+    Tendsto (fun i => (width (n i))^2 * (kernel (n i) (k i) -
+      approx z (width (n i)) (qarg (width (n i)) (k i)-z))) l (𝓝 (pointCorrection z D)) := by
+  let p := fun i => qarg (width (n i)) (k i)
+  choose c hc he using fun i => fourth_remainder (p i) z
+  choose b hb hf using fun i => second_remainder (p i) z
+  have hu := ((show Continuous lead4 by unfold lead4; fun_prop).tendsto z).comp (tendsto_mid hp hc)
+  have hv := ((show Continuous corr2 by unfold corr2; fun_prop).tendsto z).comp (tendsto_mid hp hb)
+  refine (((kernel_second hm hp).add (hu.mul ((hd.pow 2).div_const 24))).add
+    (hv.mul (hd.div_const 2))).congr' (Eventually.of_forall fun i => ?_)
+  dsimp only [Function.comp, approx]
+  have h₁ := (he i).symm
+  have h₂ := (hf i).symm
+  dsimp [p] at h₁ h₂
+  have hi := width_pos (n i)
+  field_simp
+  linear_combination 48*width (n i)*h₁ + 48*h₂
+
+variable {L : ι → ℝ} {s w a r : ℝ}
+
+lemma tilt_square_limit (hm : Tendsto m l atTop)
+    (hw : Tendsto (fun i => (L i)^2-s*m i) l (𝓝 w)) (a r : ℝ) :
+    Tendsto (fun i => m i * (tilt (m i) (L i) a r)^2) l (𝓝 (4*(a^2*s)*r^2)) := by
+  have he := (((hw.const_mul (4*a^2)).mul_const (r^2)).div_atTop hm).const_add (4*(a^2*s)*r^2)
+  rw [add_zero] at he
+  refine he.congr' ?_
+  filter_upwards [hm.eventually (eventually_gt_atTop 0)] with i hi
+  dsimp [tilt]
+  field_simp
+  ring
+
+lemma tendsto_zero_sq {u : ι → ℝ} (hu : Tendsto (fun i => u i ^ 2) l (𝓝 0)) :
+    Tendsto u l (𝓝 0) := by
+  have he := hu.sqrt
+  rw [sqrt_zero] at he
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  simpa only [sqrt_sq_eq_abs, sub_zero, Real.norm_eq_abs] using he
+
+lemma tilt_limit (hm : Tendsto m l atTop)
+    (hw : Tendsto (fun i => (L i)^2-s*m i) l (𝓝 w)) (a r : ℝ) :
+    Tendsto (fun i => tilt (m i) (L i) a r) l (𝓝 0) := by
+  apply tendsto_zero_sq
+  refine ((tilt_square_limit hm hw a r).div_atTop hm).congr' ?_
+  filter_upwards [hm.eventually (eventually_gt_atTop 0)] with i hi
+  field_simp
+
+lemma drift_limit (hw : Tendsto (fun i => (L i)^2-s*m i) l (𝓝 w)) (a r : ℝ) :
+    Tendsto (fun i => drift s (m i) (L i) a r) l (𝓝 (a^2*w+r^2)) :=
+  (hw.const_mul (a^2)).add_const (r^2)
+
+lemma offset_limit (hm : Tendsto (fun i => width (n i)) l atTop)
+    (hw : Tendsto (fun i => L i ^ 2-s*width (n i)) l (𝓝 w))
+    (hk : ∀ i, (k i : ℝ) = a*L i+r) :
+    Tendsto (fun i => width (n i)^2 * (kernel (n i) (k i) -
+      approx (a^2*s) (width (n i)) (drift s (width (n i)) (L i) a r/width (n i) +
+        tilt (width (n i)) (L i) a r))) l (𝓝 (pointCorrection (a^2*s) (4*(a^2*s)*r^2))) := by
+  let m := fun i => width (n i)
+  let p := fun i => qarg (m i) (k i)
+  let b := fun i => drift s (m i) (L i) a r
+  let c := fun i => tilt (m i) (L i) a r
+  have he (i) : p i - a^2*s = b i/m i + c i := by
+    dsimp [p,b,c,qarg,drift,tilt,m]
+    rw [hk i]
+    have := width_pos (n i)
+    field_simp
+    ring
+  have hb := drift_limit hw a r
+  have hc := tilt_limit hm hw a r
+  have hd : Tendsto p l (𝓝 (a^2*s)) := by
+    have hf := ((hb.div_atTop hm).add hc).add_const (a^2*s)
+    rw [zero_add,zero_add] at hf
+    refine hf.congr' (Eventually.of_forall fun i => ?_)
+    exact (sub_eq_iff_eq_add.mp (he i)).symm
+  have hsq : Tendsto (fun i => m i*(p i-a^2*s)^2) l (𝓝 (4*(a^2*s)*r^2)) := by
+    have hf := (((hb.pow 2).div_atTop hm).add (((hb.mul hc).const_mul 2))).add
+      (tilt_square_limit hm hw a r)
+    simp only [mul_zero, zero_add] at hf
+    refine hf.congr' (Eventually.of_forall fun i => ?_)
+    change b i ^ 2 / m i + 2*(b i*c i) + m i*c i^2 = m i*(p i-a^2*s)^2
+    rw [he]
+    have : 0 < m i := width_pos _
+    field_simp
+    ring
+  exact (point_limit hm hd hsq).congr' (Eventually.of_forall fun i =>
+    by dsimp only; rw [show qarg (width (n i)) (k i) - a^2*s = _ from he i])
+
+def extra (z B D T : ℝ) :=
+  lead2 z*(B^2+T)/2 + lead3 z*B*D/2 + corr1 z*B
+
+def coefficient (s w a r : ℝ) :=
+  pointCorrection (a^2*s) (4*(a^2*s)*r^2) +
+    extra (a^2*s) (a^2*w+r^2) (4*(a^2*s)*r^2) (4*a^2*w*r^2)
+
+lemma extra_limit (hpos : ∀ i, 0 < m i) (hm : Tendsto m l atTop) (hw : Tendsto (fun i => L i ^ 2-s*m i) l (𝓝 w))
+    (a r : ℝ) :
+    Tendsto (fun i =>
+      let b := drift s (m i) (L i) a r
+      let c := tilt (m i) (L i) a r
+      (m i)^2 * ((approx (a^2*s) (m i) (b/m i+c) + approx (a^2*s) (m i) (b/m i-c))/2 -
+        localApprox s (m i) (L i) a r)) l
+      (𝓝 (extra (a^2*s) (a^2*w+r^2) (4*(a^2*s)*r^2) (4*a^2*w*r^2))) := by
+  let z := a^2*s
+  have hb := drift_limit hw a r
+  have hc := tilt_square_limit hm hw a r
+  have ht := (hw.const_mul (4*a^2)).mul_const (r^2)
+  have he := (((((hb.pow 2).add ht).const_mul (lead2 z)).div_const 2).add
+    (((hb.const_mul (lead3 z)).mul (((hb.pow 2).div_atTop hm).add (hc.const_mul 3))).div_const 6)).add
+      (hb.const_mul (corr1 z))
+  convert! he using 2
+  · rename_i i
+    let b := drift s (m i) (L i) a r
+    let c := tilt (m i) (L i) a r
+    have hi := hpos i
+    have heq : m i^2*c^2 = m i*(4*(a^2*s)*r^2)+4*a^2*(L i^2-s*m i)*r^2 := by
+      dsimp [c,tilt]
+      field_simp
+      ring
+    dsimp only [localApprox,z]
+    rw [avg_eq hi heq]
+    field_simp
+    ring
+  · unfold extra z
+    ring
+
+lemma pair_limit {k' : ι → ℕ} (hm : Tendsto (fun i => width (n i)) l atTop)
+    (hw : Tendsto (fun i => L i ^ 2-s*width (n i)) l (𝓝 w))
+    (hk : ∀ i, (k i : ℝ) = a*L i+r) (hk' : ∀ i, (k' i : ℝ) = a*L i-r) :
+    Tendsto (fun i => width (n i)^2 *
+      ((kernel (n i) (k i)+kernel (n i) (k' i))/2-localApprox s (width (n i)) (L i) a r))
+      l (𝓝 (coefficient s w a r)) := by
+  have hu := offset_limit hm hw hk
+  have hv := offset_limit (k := k') (r := -r) (a := a) hm hw
+    (fun i => by rw [hk']; ring)
+  have he := ((hu.add hv).div_const 2).add (extra_limit (fun i => width_pos (n i)) hm hw a r)
+  convert! he using 2
+  · rename_i i
+    dsimp only
+    rw [show drift s (width (n i)) (L i) a (-r) = drift s (width (n i)) (L i) a r by
+      unfold drift; rw [neg_sq],
+      show tilt (width (n i)) (L i) a (-r) = -tilt (width (n i)) (L i) a r by unfold tilt; ring]
+    simp only [sub_eq_add_neg]
+    ring
+  · rw [neg_sq, coefficient]
+    ring
+
+def blockCorrection (s w : ℝ) (j : ℕ) :=
+  ∑ u ∈ range (j+1), ∑ v ∈ range (j+1), coefficient s w (j+1) ((u:ℝ)-v)
+
+def nextCoeff (s w : ℝ) := ∑' j : ℕ, blockCorrection s w j
+
+variable {h : ι → ℕ}
+
+lemma block_limit (hm : Tendsto (fun i => width (n i)) l atTop)
+    (hw : Tendsto (fun i => ((h i:ℝ)+2)^2-s*width (n i)) l (𝓝 w)) (j : ℕ) :
+    Tendsto (fun i => width (n i)^2 * (block (n i) (h i) j -
+      model s (width (n i)) (h i+2) (j+1))) l (𝓝 (blockCorrection s w j)) := by
+  simp only [block_avg, show (j:ℝ)+1 = ((j+1:ℕ):ℝ) by simp, ← sum_local,
+    ← sum_sub_distrib, mul_sum, blockCorrection]
+  apply tendsto_finsetSum
+  intro u hu
+  apply tendsto_finsetSum
+  intro v hv
+  push_cast
+  apply pair_limit hm hw
+  · intro i
+    rw [offset_cast _ _ _ _ hv]
+  · intro i
+    rw [offset_cast _ _ _ _ hu]
+    ring
+
+lemma second_expansion {K : ℝ} (hk : 0 < K) (hK : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hm : Tendsto (fun i => width (n i)) l atTop)
+    (hw : Tendsto (fun i => ((h i:ℝ)+2)^2-K^2*width (n i)) l (𝓝 w))
+    (hh : ∀ᶠ i in l, 1 ≤ h i ∧ h i < n i ∧ Window (K^2) (width (n i)) (h i+2)) :
+    Tendsto (fun i => width (n i)^2 * (comparison (n i) (h i) -
+      (-curvature (K^2)*residual (K^2) (n i) (h i))/width (n i))) l
+        (𝓝 (nextCoeff (K^2) w)) := by
+  have he := tendsto_tsum_of_dominated_convergence cost_sum.summable
+    (block_limit hm hw)
+  have hg : ∀ᶠ i in l, ∀ j : ℕ, ‖width (n i)^2 * (block (n i) (h i) j -
+      model (K^2) (width (n i)) (h i+2) (j+1))‖ ≤ cost (j+1) := by
+    filter_upwards [hh] with i hi
+    intro j
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg _), mul_comm]
+    exact (le_div_iff₀ (sq_pos_of_pos (width_pos _))).mp (block_estimate hi.2.2)
+  refine (he hg).congr' ?_
+  filter_upwards [hh] with i hi
+  rw [shift_formula hk hK]
+  exact (((block_sum (n i) (h i) hi.1 hi.2.1).sub
+    (model_sum hk hK (width (n i)) (h i+2))).mul_left _).tsum_eq
+
+end Limits
+
+lemma exp_eight_up : exp (8+7/100) ≤ 3400 := by
+  have he := pow_le_pow_left₀ (exp_pos 1).le (show exp 1 ≤ 2.72 by linarith [exp_one_lt_d9]) 8
+  rw [← exp_nat_mul] at he
+  norm_num at he
+  rw [exp_add]
+  refine (mul_le_mul he (exp_bound_div_one_sub_of_interval
+    (by norm_num : (0:ℝ) ≤ 7/100) (by norm_num)) (exp_pos _).le (by norm_num)).trans ?_
+  norm_num
+
+lemma two_lower {s : ℝ} (hs : s ≤ 269/100) :
+    exp (-s)/3400 ≤ exp (-(2^2*s)) := by
+  rw [div_le_iff₀ (by norm_num : (0:ℝ)<3400)]
+  exact le_trans (by rw [← exp_add, exp_le_exp]; linarith)
+    (mul_le_mul_of_nonneg_left exp_eight_up (exp_pos _).le)
+
+lemma base_tail {s : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
+    |-deriv heightDensity (√s) -
+      (pol s * exp (-s) + 4 * pol (2^2*s) * exp (-(2^2*s)))| ≤ 100*exp (-s)/10000 := by
+  have hp : 0 < s := by linarith
+  have hh := base_general (sqrt_pos_of_pos hp)
+  rw [sq_sqrt hp.le] at hh
+  have ht := three_tail hs (c := 100) (by norm_num) (baseTerm s) hh (fun a ha => by
+    have ha' : 1 ≤ a := by linarith
+    have hu := pow_le_pow_right₀ ha' (by decide : 6 ≤ 10)
+    have hv := pow_le_pow_right₀ ha' (by decide : 4 ≤ 10)
+    have hw := pow_le_pow_right₀ ha' (by decide : 2 ≤ 10)
+    rw [baseTerm, leading, mul_comm (exp _), ← mul_assoc, abs_mul, abs_of_pos (exp_pos _),
+      ← mul_assoc 100]
+    apply mul_le_mul_of_nonneg_right _ (exp_pos _).le
+    have h₁ : a^2*s ≤ 3*a^2 := by nlinarith
+    have h₂ := pow_le_pow_left₀ (by positivity) h₁ 2
+    have h₃ : 0 ≤ a^2*s := by positivity
+    rw [pol, abs_le]
+    constructor <;> linarith [mul_le_mul_of_nonneg_left h₁ (sq_nonneg a),
+      mul_le_mul_of_nonneg_left h₂ (sq_nonneg a), mul_nonneg (sq_nonneg a) h₃,
+      mul_nonneg (sq_nonneg a) (sq_nonneg (a^2*s)), pow_nonneg (show 0 ≤ a by linarith) 4])
+  convert! ht using 2
+  unfold baseTerm leading
+  ring_nf
+
+lemma sharp_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    267/100 ≤ K^2 ∧ K^2 ≤ 269/100 := by
+  have ha : √(267/100) ∈ Set.Icc (√2) (√3) :=
+    ⟨sqrt_le_sqrt (by norm_num), sqrt_le_sqrt (by norm_num)⟩
+  have hb : √(269/100) ∈ Set.Icc (√2) (√3) :=
+    ⟨sqrt_le_sqrt (by norm_num), sqrt_le_sqrt (by norm_num)⟩
+  have hd := (hm.isLocalMax (Ioi_mem_nhds hk)).deriv_eq_zero
+  constructor
+  · rw [← show √(267/100) ≤ K ↔ 267/100 ≤ K^2 by rw [sqrt_le_iff, and_iff_right hk.le]]
+    by_contra! h
+    have he := slope_strict (scale_range hk hm) ha h
+    rw [hd] at he
+    have ht := (abs_le.mp (base_tail (s := 267/100) (by norm_num) (by norm_num))).2
+    unfold pol at ht
+    linarith only [ht, he, two_bound (s := 267/100) (by norm_num), exp_pos (-(267/100))]
+  · rw [← le_sqrt hk.le (by norm_num : (0:ℝ) ≤ 269/100)]
+    by_contra! h
+    have he := slope_strict hb (scale_range hk hm) h
+    rw [hd] at he
+    have ht := (abs_le.mp (base_tail (s := 269/100) (by norm_num) (by norm_num))).1
+    unfold pol at ht
+    linarith only [ht, he, two_lower (s := 269/100) le_rfl, exp_pos (-(269/100))]
+
+lemma sharp_tests {s : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100) :
+    -102/100 ≤ polyTest s (354/100) 1 ∧ 3900 ≤ polyTest s (354/100) 2 ∧
+    polyTest s (365/100) 1 ≤ -174/100 ∧ polyTest s (365/100) 2 ≤ 4600 := by
+  have hd : 0 ≤ s-267/100 := by linarith
+  have hd' : s-267/100 ≤ 2/100 := by linarith
+  have h₂ := pow_le_pow_left₀ hd hd' 2
+  have h₃ := pow_le_pow_left₀ hd hd' 3
+  have h₄ := pow_le_pow_left₀ hd hd' 4
+  have h₂' := pow_nonneg hd 2
+  have h₃' := pow_nonneg hd 3
+  have h₄' := pow_nonneg hd 4
+  unfold polyTest
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
+
+lemma sharp_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    354/100 ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ 365/100 := by
+  obtain ⟨hs,hs'⟩ := sharp_scale hk hm
+  obtain ⟨hl,hr⟩ := scale_refined hk hm
+  have hc := neg_pos.mpr (scale_curv hk hm)
+  obtain ⟨h₁,h₂,h₃,h₄⟩ := sharp_tests hs hs'
+  have he₁ := exp_pos (-(K^2))
+  have he₂ := exp_pos (-(2^2*K^2))
+  constructor
+  · have ht := (abs_le.mp (test_tail (q := 354/100) hl hr (by norm_num) (by norm_num))).1
+    apply le_of_mul_le_mul_left _ hc
+    linear_combination ht + mul_le_mul_of_nonneg_right h₁ he₁.le +
+      mul_le_mul_of_nonneg_right h₂ he₂.le + 3900 * two_lower hs' +
+      (39/34-102/100-1/10) * he₁.le
+  · have ht := (abs_le.mp (test_tail (q := 365/100) hl hr (by norm_num) (by norm_num))).2
+    apply le_of_mul_le_mul_left _ hc
+    linear_combination ht + mul_le_mul_of_nonneg_right h₃ he₁.le +
+      mul_le_mul_of_nonneg_right h₄ he₂.le + 4600 * two_bound hl +
+      (174/100-1/10-46/29) * he₁.le
+
+def plain (s w a r : ℝ) :=
+  let z := a^2*s
+  let B := a^2*w+r^2
+  let D := 4*z*r^2
+  let T := 4*a^2*w*r^2
+  (9/4 - lin z*z^2/6 + pol z*bSecond z) +
+  (4*z^2-44*z+99)*(D^2/24) +
+  (-2/3*z^4+22/3*z^3-41/2*z^2+28*z-35)*(D/2) +
+  (4*z^2-28*z+35)*(B^2+T)/2 + (-4*z^2+36*z-63)*B*D/2 +
+  (2/3*z^4-14/3*z^3+13/2*z^2-15*z+20)*B
+
+lemma coeff_plain (s w a r : ℝ) :
+    coefficient s w a r = plain s w a r * exp (-(a^2*s)) := by
+  unfold coefficient pointCorrection extra kernel2 lead2 lead3 lead4 corr1 corr2 plain
+  ring
+
+lemma abs_monomial {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a)
+    (hr : |r| ≤ a) (i j k l : ℕ) (hk : k+l ≤ 12) :
+    -(3^i*4^j*a^12) ≤ s^i*w^j*a^k*r^l ∧ s^i*w^j*a^k*r^l ≤ 3^i*4^j*a^12 := by
+  rw [← abs_le, abs_mul, abs_mul, abs_mul, abs_pow, abs_pow, abs_pow, abs_pow, abs_of_pos
+    (by linarith : 0 < a)]
+  have hp : 0 < a := by linarith
+  calc
+    _ ≤ (3:ℝ)^i*4^j*a^k*a^l := by gcongr
+    _ ≤ _ := by
+      rw [mul_assoc _ (a^k) (a^l), ← pow_add]
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ ha hk) (by positivity)
+
+lemma plain_bound {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a)
+    (hr : |r| ≤ a) : |plain s w a r| ≤ 20000*a^12 := by
+  have h := abs_monomial hs hw ha hr
+  unfold plain lin pol bSecond
+  rw [abs_le]
+  constructor <;> linarith only [show 0 ≤ a^12 by positivity,
+    h 2 2 8 0 (by decide),
+    h 2 1 6 2 (by decide),
+    h 2 0 4 4 (by decide),
+    h 1 2 6 0 (by decide),
+    h 1 1 4 2 (by decide),
+    h 1 0 2 4 (by decide),
+    h 0 2 4 0 (by decide),
+    h 0 1 2 2 (by decide),
+    h 0 0 0 4 (by decide),
+    h 3 1 8 2 (by decide),
+    h 3 0 6 4 (by decide),
+    h 4 0 8 4 (by decide),
+    h 4 1 10 0 (by decide),
+    h 4 0 8 2 (by decide),
+    h 3 1 8 0 (by decide),
+    h 3 0 6 2 (by decide),
+    h 2 1 6 0 (by decide),
+    h 2 0 4 2 (by decide),
+    h 1 1 4 0 (by decide),
+    h 1 0 2 2 (by decide),
+    h 0 1 2 0 (by decide),
+    h 0 0 0 2 (by decide),
+    h 5 0 10 2 (by decide),
+    h 3 0 6 0 (by decide),
+    h 0 0 0 0 (by decide),
+    h 5 0 10 0 (by decide),
+    h 6 0 12 0 (by decide),
+    h 4 0 8 0 (by decide),
+    h 1 0 2 0 (by decide)]
+
+def plainBlock (s q : ℝ) (j : ℕ) :=
+  ∑ u ∈ range (j+1), ∑ v ∈ range (j+1), plain s (q-5*s/2) (j+1) ((u:ℝ)-v)
+
+lemma block_plain (s q : ℝ) (j : ℕ) :
+    blockCorrection s (q-5*s/2) j = plainBlock s q j * exp (-(((j:ℝ)+1)^2*s)) := by
+  simp only [blockCorrection, coeff_plain, plainBlock, sum_mul]
+
+lemma shifted_bound {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
+    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) (i j : ℕ) :
+    -((1/100)^i*(6/100)^j) ≤ (s-268/100)^i * (q-36/10)^j ∧
+      (s-268/100)^i * (q-36/10)^j ≤ (1/100)^i*(6/100)^j := by
+  have ha : |s-268/100| ≤ 1/100 := by rw [abs_le]; constructor <;> linarith
+  have hb : |q-36/10| ≤ 6/100 := by rw [abs_le]; constructor <;> linarith
+  rw [← abs_le, abs_mul, abs_pow, abs_pow]
+  gcongr
+
+lemma eval_block_0 (s q : ℝ) :
+    plainBlock s q 0 = (2)*s^2*q^2 +
+    (-44/3)*s^3*q +
+    (3001/120)*s^4 +
+    (-14)*s*q^2 +
+    (153/2)*s^2*q +
+    (-2119/20)*s^3 +
+    (35/2)*q^2 +
+    (-205/2)*s*q +
+    (1175/8)*s^2 +
+    (2/3)*s^4*q +
+    (-21/10)*s^5 +
+    (20)*q +
+    (-199/4)*s +
+    (9/4) +
+    (1/18)*s^6 := by
+  simp only [plainBlock, sum_range_succ, sum_range_zero, plain, pol, lin, bSecond]
+  push_cast
+  ring
+
+lemma bound_block_0 {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
+    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) :
+    plainBlock s q 0 ≤ 51/100 := by
+  rw [eval_block_0]
+  have h := shifted_bound hs hs' hq hq'
+  linarith only [h 2 2, h 3 1, h 4 0, h 1 2, h 2 1, h 3 0, h 0 2, h 1 1, h 2 0, h 4 1, h 5 0, h 0 1, h 1 0, h 6 0]
+
+lemma eval_block_1 (s q : ℝ) :
+    plainBlock s q 1 = (2048)*s^2*q^2 +
+    (-57344/3)*s^3*q +
+    (30336)*s^2*q +
+    (675968/15)*s^4 +
+    (-323136/5)*s^3 +
+    (32680)*s^2 +
+    (-3584)*s*q^2 +
+    (-13280)*s*q +
+    (-4696)*s +
+    (1120)*q^2 +
+    (1160)*q +
+    (84) +
+    (8192/3)*s^4*q +
+    (-169984/15)*s^5 +
+    (8192/9)*s^6 := by
+  simp only [plainBlock, sum_range_succ, sum_range_zero, plain, pol, lin, bSecond]
+  push_cast
+  ring
+
+lemma bound_block_1 {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
+    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) :
+    plainBlock s q 1 ≤ -2600 := by
+  rw [eval_block_1]
+  have h := shifted_bound hs hs' hq hq'
+  linarith only [h 2 2, h 3 1, h 2 1, h 4 0, h 3 0, h 2 0, h 1 2, h 1 1, h 1 0, h 0 2, h 0 1, h 4 1, h 5 0, h 6 0]
+
+lemma eval_block_2 (s q : ℝ) :
+    plainBlock s q 2 = (118098)*s^2*q^2 +
+    (-1495908)*s^3*q +
+    (2473497/2)*s^2*q +
+    (195537483/40)*s^4 +
+    (-78229719/20)*s^3 +
+    (8690895/8)*s^2 +
+    (-91854)*s*q^2 +
+    (-557685/2)*s*q +
+    (-347679/4)*s +
+    (25515/2)*q^2 +
+    (12960)*q +
+    (3561/4) +
+    (354294)*s^4*q +
+    (-20608101/10)*s^5 +
+    (531441/2)*s^6 := by
+  simp only [plainBlock, sum_range_succ, sum_range_zero, plain, pol, lin, bSecond]
+  push_cast
+  ring
+
+lemma bound_block_2 {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
+    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) :
+    plainBlock s q 2 ≤ 0 := by
+  rw [eval_block_2]
+  have h := shifted_bound hs hs' hq hq'
+  linarith only [h 2 2, h 3 1, h 2 1, h 4 0, h 3 0, h 2 0, h 1 2, h 1 1, h 1 0, h 0 2, h 0 1, h 4 1, h 5 0, h 6 0]
+
+lemma correction_tail {s : ℝ} (hs : 8/3 ≤ s) (j : ℕ) :
+    20000*((j:ℝ)+4)^14 * exp (-(((j:ℝ)+4)^2*s)) ≤ exp (-s)/1000 * (1/2)^j := by
+  induction j with
+  | zero =>
+    rw [Nat.cast_zero, zero_add, pow_zero, mul_one, le_div_iff₀ (by norm_num : (0:ℝ)<1000)]
+    have he := pow_le_pow_left₀ (by norm_num) exp_eight 5
+    rw [← exp_nat_mul] at he
+    norm_num at he
+    calc
+      _ ≤ exp (-(4^2*s)) * exp 40 := by
+        linarith only [mul_le_mul_of_nonneg_left he (exp_pos (-(4^2*s))).le,
+          exp_pos (-(4^2*s))]
+      _ ≤ _ := by rw [← exp_add, exp_le_exp]; linarith
+  | succ j ih =>
+    rw [Nat.cast_succ, show (j:ℝ)+1+4 = j+4+1 by ring, pow_succ (1/2:ℝ), ← mul_assoc]
+    let a := (j:ℝ)+4
+    have ha : 4 ≤ a := by simp [a]
+    have hb : a+1 ≤ 5/4*a := by linarith
+    have he : exp (-((a+1)^2*s)) ≤ exp (-(a^2*s))/2900 := by
+      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2900)]
+      refine (mul_le_mul_of_nonneg_left exp_eight (exp_pos _).le).trans ?_
+      rw [← exp_add, exp_le_exp]
+      nlinarith
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right ih (by norm_num : (0:ℝ)≤1/2))
+    change 20000*(a+1)^14 * _ ≤ 20000*a^14 * _ * _
+    calc
+      _ ≤ 20000*(5/4*a)^14 * (exp (-(a^2*s))/2900) := by gcongr
+      _ ≤ _ := by linarith only [show 0 ≤ a^14*exp (-(a^2*s)) by positivity]
+
+lemma tail_actual {s q : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) (hq : 3 ≤ q) (hq' : q ≤ 4)
+    (j : ℕ) : |blockCorrection s (q-5*s/2) (j+3)| ≤ exp (-s)/1000*(1/2)^j := by
+  rw [block_plain, abs_mul, abs_of_pos (exp_pos _), Nat.cast_add, Nat.cast_ofNat,
+    show (j:ℝ)+3+1 = j+4 by ring]
+  refine le_trans (mul_le_mul_of_nonneg_right ?_ (exp_pos _).le) (correction_tail hs j)
+  have hw : |q-5*s/2| ≤ 4 := by rw [abs_le]; constructor <;> linarith
+  have ht : |s| ≤ 3 := by rw [abs_le]; constructor <;> linarith
+  let c := 20000*((j:ℝ)+4)^12
+  have he : 20000*((j:ℝ)+4)^14 = ∑ _u ∈ range (j+3+1), ∑ _v ∈ range (j+3+1), c := by
+    simp only [sum_const, nsmul_eq_mul, card_range, c]
+    push_cast
+    ring
+  rw [he]
+  unfold plainBlock
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
+  intro u hu
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
+  intro v hv
+  rw [mem_range] at hu hv
+  have hu' : (u:ℝ) < j+4 := by exact_mod_cast hu
+  have hv' : (v:ℝ) < j+4 := by exact_mod_cast hv
+  push_cast
+  rw [show (j:ℝ)+3+1 = j+4 by ring]
+  apply plain_bound ht hw
+  · linarith [Nat.cast_nonneg (α := ℝ) j]
+  · rw [abs_le]
+    constructor <;> linarith [Nat.cast_nonneg (α := ℝ) v, Nat.cast_nonneg (α := ℝ) u]
+
+theorem correction_neg {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    nextCoeff (K^2) (shiftQ (K^2)-5*K^2/2) < 0 := by
+  obtain ⟨hs,hs'⟩ := sharp_scale hk hm
+  obtain ⟨hq,hq'⟩ := sharp_shift hk hm
+  obtain ⟨hl,hr⟩ := scale_refined hk hm
+  obtain ⟨ha,hb⟩ := shift_range hk hm
+  let s := K^2
+  let q := shiftQ s
+  let f := blockCorrection s (q-5*s/2)
+  have ht : ∀ j : ℕ, |f (j+3)| ≤ exp (-s)/1000*(1/2)^j := tail_actual hl hr ha hb
+  have hg := (hasSum_geometric_of_lt_one (r := (1:ℝ)/2) (by norm_num)
+    (by norm_num)).mul_left (exp (-s)/1000)
+  have hh : Summable (fun j => f (j+3)) :=
+    Summable.of_norm_bounded hg.summable (by simpa only [Real.norm_eq_abs] using ht)
+  have hu := hasSum_le (fun j => (le_abs_self _).trans (ht j)) hh.hasSum hg
+  have he := (hasSum_nat_add_iff 3 (f := f)).mp hh.hasSum
+  change ∑' j, f j < 0
+  rw [he.tsum_eq, sum_range_succ, sum_range_succ, sum_range_succ, sum_range_zero, zero_add]
+  have h₀ : f 0 ≤ 51/100 * exp (-s) := by
+    unfold f
+    rw [block_plain, Nat.cast_zero, zero_add, one_pow, one_mul]
+    exact mul_le_mul_of_nonneg_right (bound_block_0 hs hs' hq hq') (exp_pos _).le
+  have h₁ : f 1 ≤ -2600 * (exp (-s)/3400) := by
+    unfold f
+    rw [block_plain, Nat.cast_one, show (1:ℝ)+1 = 2 by norm_num]
+    exact (mul_le_mul_of_nonneg_right (bound_block_1 hs hs' hq hq') (exp_pos _).le).trans
+      (mul_le_mul_of_nonpos_left (two_lower hs') (by norm_num))
+  have h₂ : f 2 ≤ 0 := by
+    unfold f
+    rw [block_plain]
+    exact mul_nonpos_of_nonpos_of_nonneg (bound_block_2 hs hs' hq hq') (exp_pos _).le
+  norm_num at hu
+  linarith only [hu,h₀,h₁,h₂,exp_pos (-s)]
+
+def tau (s : ℝ) := nextCoeff s (shiftQ s-5*s/2) / curvature s
+
+lemma tau_pos {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    0 < tau (K^2) := div_pos_of_neg_of_neg (correction_neg hk hm) (scale_curv hk hm)
+
+def scaled (s : ℝ) (n h : ℕ) := width n * residual s n h
+
+def closeSet (s : ℝ) : Set (ℕ × ℕ) := {p |
+  1 ≤ p.2 ∧ p.2 < p.1 ∧ Window s (width p.1) (p.2+2) ∧
+    |scaled s p.1 p.2| ≤ errorConstant / (-curvature s) + tau s}
+
+def focus (s : ℝ) : Filter (ℕ × ℕ) :=
+  comap Prod.fst atTop ⊓ 𝓟 (closeSet s)
+
+lemma focus_rows (s : ℝ) : Tendsto Prod.fst (focus s) (atTop : Filter ℕ) :=
+  tendsto_comap.mono_left inf_le_left
+
+lemma width_top : Tendsto width atTop atTop := by
+  apply tendsto_atTop_mono _ (tendsto_natCast_atTop_atTop (R := ℝ))
+  intro n
+  unfold width
+  linarith
+
+lemma focus_mem (s : ℝ) : ∀ᶠ p in focus s, p ∈ closeSet s := by
+  rw [focus, eventually_inf_principal]
+  exact Eventually.of_forall (fun _ => id)
+
+lemma focus_zero {K : ℝ} (_hk : 0 < K) (_hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Tendsto (fun p : ℕ × ℕ => residual (K^2) p.1 p.2) (focus (K^2)) (𝓝 0) := by
+  have htop := width_top.comp (focus_rows (K^2))
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  refine squeeze_zero' (Eventually.of_forall fun i => norm_nonneg _)
+    ?_ ((tendsto_const_nhds (x := errorConstant / (-curvature (K^2)) + tau (K^2))).div_atTop htop)
+  filter_upwards [focus_mem (K^2)] with p hp
+  have he := hp.2.2.2
+  rw [sub_zero, Real.norm_eq_abs, Function.comp_apply, le_div_iff₀ (width_pos _), mul_comm]
+  rwa [scaled, abs_mul, abs_of_pos (width_pos _)] at he
+
+def normalized (s : ℝ) (n h : ℕ) :=
+  (width n)^2 * comparison n h / (-curvature s)
+
+lemma focus_limit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Tendsto (fun p : ℕ × ℕ => normalized (K^2) p.1 p.2 - scaled (K^2) p.1 p.2)
+      (focus (K^2)) (𝓝 (-tau (K^2))) := by
+  have hw : Tendsto (fun p : ℕ × ℕ => ((p.2:ℝ)+2)^2-K^2*width p.1)
+      (focus (K^2)) (𝓝 (shiftQ (K^2)-5*K^2/2)) := by
+    have he := (focus_zero hk hm).add_const (shiftQ (K^2)-5*K^2/2)
+    rw [zero_add] at he
+    refine he.congr' (Eventually.of_forall fun p => ?_)
+    dsimp only [residual,width]
+    ring
+  have he := (second_expansion (n := Prod.fst) (h := Prod.snd) hk hm
+    (width_top.comp (focus_rows (K^2))) hw ((focus_mem (K^2)).mono
+      (fun p hp => ⟨hp.1,hp.2.1,hp.2.2.1⟩))).div_const (-curvature (K^2))
+  rw [div_neg, ← tau] at he
+  refine he.congr' (Eventually.of_forall fun p => ?_)
+  dsimp only [normalized, scaled]
+  have := (scale_curv hk hm).ne
+  have := width_pos p.1
+  field_simp
+  ring
+
+lemma normalized_sign {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n h : ℕ) :
+    normalized (K^2) n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h+1) := by
+  rw [← comparison_sign, normalized, div_lt_iff₀ (neg_pos.mpr (scale_curv hk hm)),
+    zero_mul, ← mul_zero ((width n)^2), mul_lt_mul_iff_right₀ (sq_pos_of_pos (width_pos n)), mul_zero]
+
+lemma close_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop, ∀ h : ℕ, (n,h) ∈ closeSet (K^2) →
+      (scaled (K^2) n h < tau (K^2)-ε → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
+      (tau (K^2)+ε < scaled (K^2) n h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h) := by
+  have he := (focus_limit hk hm).eventually
+    (Ioo_mem_nhds (show -tau (K^2)-ε < -tau (K^2) by linarith)
+      (show -tau (K^2) < -tau (K^2)+ε by linarith))
+  rw [focus, eventually_inf_principal, eventually_comap] at he
+  filter_upwards [he] with n hn
+  intro h hh
+  have hu := hn (n,h) rfl hh
+  dsimp only at hu
+  rw [← normalized_sign hk hm, ← not_lt, ← normalized_sign hk hm]
+  constructor <;> intro <;> linarith
+
+lemma near_close {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Window (K^2) (width n) (h+2))
+    (he : Near (K^2) n h) : (n,h) ∈ closeSet (K^2) := by
+  refine ⟨hh,hn,hw,le_add_of_le_of_nonneg ?_ (tau_pos hk hm).le⟩
+  change |scaled _ n h| ≤ _
+  rw [scaled, abs_mul, abs_of_pos (width_pos _), le_div_iff₀ (neg_pos.mpr (scale_curv hk hm))]
+  linarith only [he.resolve_left hw.ml.not_gt]
+
+def SwitchRow (s : ℝ) (n h : ℕ) :=
+  n = boundary s (shiftQ s) h ∨ n+1 = boundary s (shiftQ s) h
+
+lemma timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    ∀ᶠ h : ℕ in atTop,
+      let n := boundary (K^2) (shiftQ (K^2)) h
+      dyckHeightCount n h < dyckHeightCount n (h+1) := by
+  have ht := tau_pos hk hm
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (close_estimate hk hm (half_pos ht))
+  have hp := sq_pos_of_pos hk
+  filter_upwards [eventually_ge_atTop N, eventually_ge_atTop 25] with h h₁ h₂
+  let m := boundary (K^2) (shiftQ (K^2)) h
+  have hi : h < m := boundary_above hp (scale_bounds hk hm).2 (shift_range hk hm).2 _ (by omega)
+  have hw := boundary_window hk hm (by omega : 1 ≤ h) (n := m) (.inl rfl)
+    (by unfold width; linarith [show (25:ℝ) ≤ m by exact_mod_cast (by omega : 25 ≤ m)])
+  by_cases he : Near (K^2) m h
+  · apply (hN m (by omega) h (near_close hk hm (by omega) hi hw he)).1
+    have hl : residual (K^2) m h ≤ 0 := by
+      unfold residual
+      linarith only [(boundary_le hp m h).mp le_rfl]
+    exact lt_of_le_of_lt (mul_nonpos_of_nonneg_of_nonpos (width_pos _).le hl) (by linarith)
+  · rw [Near,not_or,not_le] at he
+    exact (outside_error hk hm (by omega) hi hw he.2).mpr le_rfl
+
+def previous (s : ℝ) (h : ℕ) := boundary s (shiftQ s) h - 1
+def remainder (s : ℝ) (h : ℕ) :=
+  (((h:ℝ)+2)^2-shiftQ s)/s + 1 - boundary s (shiftQ s) h
+def grid (s : ℝ) (h : ℕ) := ((h:ℝ)+2)^2 * remainder s h
+
+lemma grid_facts {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (h : ℕ) (hh : 2 ≤ h) :
+    h < previous (K^2) h ∧ 0 < remainder (K^2) h ∧ remainder (K^2) h ≤ 1 ∧
+    residual (K^2) (previous (K^2) h) h = K^2 * remainder (K^2) h ∧
+    grid (K^2) h ≤ scaled (K^2) (previous (K^2) h) h ∧
+    scaled (K^2) (previous (K^2) h) h ≤ grid (K^2) h + 8 * remainder (K^2) h := by
+  have hp := sq_pos_of_pos hk
+  obtain ⟨hs,hs'⟩ := sharp_scale hk hm
+  obtain ⟨hq,hq'⟩ := sharp_shift hk hm
+  have hb := wide_boundary (q := shiftQ (K^2)) hp (by linarith) (by linarith) hh
+  obtain ⟨hl,hr⟩ := straddle hp h (by omega : 1 ≤ boundary (K^2) (shiftQ (K^2)) h)
+  have hd : 0 < remainder (K^2) h ∧ remainder (K^2) h ≤ 1 := by
+    unfold remainder
+    constructor <;> field_simp <;> linarith
+  have he : residual (K^2) (previous (K^2) h) h = K^2 * remainder (K^2) h := by
+    rw [residual, previous, Nat.cast_sub (by omega), Nat.cast_one, remainder]
+    field_simp
+    ring
+  refine ⟨by unfold previous; omega, hd.1, hd.2, he, ?_⟩
+  have hw : 0 ≤ width (previous (K^2) h)*K^2 - ((h:ℝ)+2)^2 ∧
+      width (previous (K^2) h)*K^2 - ((h:ℝ)+2)^2 ≤ 8 := by
+    rw [width, previous, Nat.cast_sub (by omega), Nat.cast_one]
+    constructor <;> linarith
+  rw [scaled, he, grid]
+  constructor <;> linarith only [mul_nonneg hw.1 hd.1.le,
+    mul_le_mul_of_nonneg_right hw.2 hd.1.le]
+
+lemma previous_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hε : 0 < ε) :
+    ∀ᶠ h : ℕ in atTop,
+      let n := previous (K^2) h
+      (grid (K^2) h < tau (K^2)-ε → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
+      (tau (K^2)+ε < grid (K^2) h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h) := by
+  have ht := tau_pos hk hm
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (close_estimate hk hm (half_pos hε))
+  obtain ⟨M,hM⟩ := exists_nat_gt (16*tau (K^2)/ε)
+  rw [div_lt_iff₀ hε] at hM
+  filter_upwards [eventually_ge_atTop N, eventually_ge_atTop 25, eventually_ge_atTop M]
+    with h h₁ h₂ h₃
+  let n := previous (K^2) h
+  obtain ⟨hi,hd,_,he,hlo,hhi⟩ := grid_facts hk hm h (by omega)
+  have hn : n+1 = boundary (K^2) (shiftQ (K^2)) h := by unfold n previous at *; omega
+  have hw := boundary_window hk hm (by omega : 1 ≤ h) (n := n) (.inr hn)
+    (by unfold width; linarith [show (25:ℝ) ≤ n by exact_mod_cast (by omega : 25 ≤ n)])
+  constructor
+  · intro hg
+    have hb : 8 * remainder (K^2) h < ε/2 := by
+      have hl : (M:ℝ) ≤ ((h:ℝ)+2)^2 := by
+        have hh' : (M:ℝ) ≤ h := by exact_mod_cast h₃
+        nlinarith [Nat.cast_nonneg (α := ℝ) h]
+      by_contra! hh
+      unfold grid at hg
+      nlinarith [mul_le_mul hl hh (by positivity) (sq_nonneg _)]
+    have hl : scaled (K^2) n h < tau (K^2)-ε/2 := by dsimp [n]; linarith
+    have hc : (n,h) ∈ closeSet (K^2) := by
+      refine ⟨by omega, hi, hw, ?_⟩
+      change |scaled _ n h| ≤ _
+      have hpos : 0 ≤ scaled (K^2) n h := by
+        unfold n scaled; rw [he]; exact mul_nonneg (width_pos _).le (by positivity)
+      rw [abs_of_nonneg hpos]
+      linarith [div_pos error_pos (neg_pos.mpr (scale_curv hk hm))]
+    exact (hN n (by omega) h hc).1 hl
+  · intro hg
+    by_cases hc : Near (K^2) n h
+    · exact (hN n (by omega) h (near_close hk hm (by omega) hi hw hc)).2 (by dsimp [n]; linarith)
+    · rw [Near,not_or,not_le] at hc
+      apply le_of_not_gt
+      rw [outside_error hk hm (by omega) hi hw hc.2]
+      omega
+
+lemma rational_spacing {s : ℝ} (hr : ¬ Irrational s) :
+    ∃ d : ℝ, 0 < d ∧ ∀ n h : ℕ, 0 < residual s n h → d ≤ residual s n h := by
+  obtain ⟨y,hy⟩ := Classical.not_not.mp hr
+  have he : 0 < (y.den:ℝ) := by exact_mod_cast y.den_pos
+  have hq : s * (y.den:ℝ) = y.num := by
+    rw [← hy, Rat.cast_def, div_mul_cancel₀ _ he.ne']
+  let x := shiftQ s * y.den
+  have hx := Int.lt_floor_add_one x
+  refine ⟨(⌊x⌋+1-x)/y.den, div_pos (by linarith) he, ?_⟩
+  intro n h hp
+  let z : ℤ := ((h:ℤ)+2)^2*(y.den:ℤ)-y.num*(n:ℤ)
+  have hz : residual s n h * y.den = z - x := by
+    unfold residual z x
+    push_cast
+    linear_combination -(n:ℝ)*hq
+  have hzx : x < z := by linarith [mul_pos hp he]
+  have hh : (⌊x⌋:ℝ) + 1 ≤ z := by
+    exact_mod_cast (show ⌊x⌋+1 ≤ z by have := Int.floor_lt.mpr hzx; omega)
+  rw [div_le_iff₀ he, hz]
+  linarith
+
+lemma rational_grid {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hr : ¬ Irrational (K^2)) :
+    Tendsto (grid (K^2)) atTop atTop := by
+  obtain ⟨d,hd,hpos⟩ := rational_spacing hr
+  have hp := sq_pos_of_pos hk
+  apply tendsto_atTop.2
+  intro c
+  obtain ⟨N,hN⟩ := exists_nat_gt (c*K^2/d)
+  rw [div_lt_iff₀ hd] at hN
+  filter_upwards [eventually_ge_atTop N, eventually_ge_atTop 2] with h hh hh'
+  obtain ⟨_,hlo,_,he,_⟩ := grid_facts hk hm h hh'
+  have hv := hpos (previous (K^2) h) h (by rw [he]; positivity)
+  rw [he] at hv
+  have hl : (N:ℝ) ≤ ((h:ℝ)+2)^2 := by
+    nlinarith [show (N:ℝ) ≤ h by exact_mod_cast hh, Nat.cast_nonneg (α := ℝ) h]
+  apply le_of_mul_le_mul_right _ hp
+  unfold grid
+  linarith only [hN, mul_le_mul hl hv hd.le (sq_nonneg _)]
+
+theorem required_grid_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hf : ∃ J q r : ℝ, J ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧
+      Formula (J^2) q r) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ h : ℕ in atTop, tau (K^2)-ε ≤ grid (K^2) h := by
+  intro ε hε
+  by_cases hi : Irrational (K^2)
+  · have ht := (near_iff hk hm).mp ((exact_criterion hk hm hi).mp hf)
+    filter_upwards [previous_estimate hk hm hε, eventually_ge_atTop 2] with h he hh
+    obtain ⟨_,_,hw⟩ := ht h (by omega)
+    have hb := wide_boundary (q := shiftQ (K^2)) (sq_pos_of_pos hk) (scale_bounds hk hm).2
+      (by linarith [(shift_range hk hm).2]) hh
+    exact le_of_not_gt (mt he.1 (hw hb).not_gt)
+  · exact (rational_grid hk hm hi).eventually (eventually_ge_atTop _)
+
+theorem eventual_switches {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hε : 0 < ε) (hg : ∀ᶠ h : ℕ in atTop, tau (K^2)+ε < grid (K^2) h) :
+    ∀ᶠ h : ℕ in atTop,
+      let n := boundary (K^2) (shiftQ (K^2)) h
+      dyckHeightCount n h < dyckHeightCount n (h+1) ∧
+      dyckHeightCount (n-1) (h+1) ≤ dyckHeightCount (n-1) h := by
+  filter_upwards [previous_estimate hk hm hε, timely hk hm, hg] with h he ht hh
+  exact ⟨ht, he.2 hh⟩
+
+lemma all_large_columns {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    ∀ᶠ n : ℕ in atTop, ∀ h : ℕ, 1 ≤ h → h < n →
+      (boundary (K^2) (shiftQ (K^2)) h ≤ n → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
+      (n+1 < boundary (K^2) (shiftQ (K^2)) h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h) := by
+  have hs := sq_pos_of_pos hk
+  have hs' := scale_bounds hk hm
+  obtain ⟨H,hH⟩ := eventually_atTop.mp ((timely hk hm).and
+    (stable_comparisons hk hm (by norm_num : (0:ℝ)<1/4) le_rfl))
+  have hsmall : ∀ᶠ n : ℕ in atTop, ∀ h ∈ Icc 1 H,
+      dyckHeightCount n h < dyckHeightCount n (h+1) ∧ boundary (K^2) (shiftQ (K^2)) h ≤ n := by
+    rw [eventually_all_finset]
+    intro h hh
+    exact (eventually_win h (mem_Icc.mp hh).1).and (eventually_ge_atTop _)
+  filter_upwards [hsmall] with n hn
+  intro h hh hi
+  rcases le_or_gt H h with hle|hlt
+  · constructor
+    · exact fun he => higher_later _ _ h hh (boundary_above hs hs'.2 (shift_range hk hm).2 _ hh)
+        he (hH h hle).1
+    · intro he
+      rw [← not_le, boundary_le hs, Nat.cast_succ] at he
+      exact ((hH h hle).2 n hi).2 (by unfold residual; linarith)
+  · obtain ⟨hwin,hb⟩ := hn h (mem_Icc.mpr ⟨hh,hlt.le⟩)
+    exact ⟨fun _ => hwin,fun he => by omega⟩
+
+theorem eventually_unimodal {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    ∀ᶠ n : ℕ in atTop, ∀ i j : ℕ, 1 ≤ i → i < j → j < n →
+      dyckHeightCount n (i+1) ≤ dyckHeightCount n i →
+      dyckHeightCount n (j+1) ≤ dyckHeightCount n j := by
+  have hp := sq_pos_of_pos hk
+  have hi : StrictMono (boundary (K^2) (shiftQ (K^2))) :=
+    strictMono_nat_of_lt_succ (boundary_incr hp (scale_bounds hk hm).2 (shift_range hk hm).2)
+  filter_upwards [all_large_columns hk hm] with n hn
+  intro i j h₁ h₂ h₃ h₄
+  have ht := mt (hn i h₁ (by omega)).1 h₄.not_gt
+  exact (hn j (by omega) h₃).2 (by have := hi h₂; omega)
+
+def guess (s : ℝ) (n : ℕ) : ℤ := ⌊√(s*n+shiftQ s)-1⌋
+
+theorem between_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    ∀ᶠ n : ℕ in atTop, guess (K^2) n ≤ (modalHeight n : ℤ) ∧
+      (modalHeight n : ℤ) ≤ guess (K^2) (n+1) := by
+  have hs := sq_pos_of_pos hk
+  have hs' := (scale_bounds hk hm).2
+  have hq := shift_range hk hm
+  have hq' : 0 < shiftQ (K^2) := by linarith
+  filter_upwards [all_large_columns hk hm, eventually_ge_atTop 1,
+    mode_unbounded.eventually (eventually_ge_atTop 2)] with n hn hp hN
+  obtain ⟨ha,hb,hmax⟩ := mode_spec n hp
+  change 2 ≤ modalHeight n at hN
+  constructor
+  · by_contra! he
+    have hh := (floor_boundary (q := shiftQ (K^2)) hs n (modalHeight n) (by positivity)).mpr he
+    have ht := boundary_above hs hs' hq.2 _ ha
+    exact (hn _ ha (ht.trans_le hh)).1 hh |>.not_ge (hmax _ (by omega) (by omega))
+  · have ht := mode_strict n (modalHeight n-1) hp (by omega) (by omega)
+    have he := (hn (modalHeight n-1) (by omega) (by omega)).2
+    rw [Nat.sub_add_cancel ha] at he
+    have hu := (floor_boundary (q := shiftQ (K^2)) hs (n+1) (modalHeight n-1)
+      (by positivity)).mp (le_of_not_gt (mt he ht.not_ge))
+    unfold guess
+    omega
+
+lemma guess_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n : ℕ) : guess (K^2) (n+1) ≤ guess (K^2) n + 1 := by
+  have hs := sq_pos_of_pos hk
+  have hs' := scale_bounds hk hm
+  have hq := shift_range hk hm
+  have hq' : 0 < shiftQ (K^2) := by linarith
+  have hr : 1 ≤ √(K^2*n+shiftQ (K^2)) := by
+    rw [le_sqrt (by norm_num) (by positivity)]
+    linarith [show 0 ≤ K^2*n by positivity]
+  have ht : √(K^2*(n+1:ℕ)+shiftQ (K^2)) ≤ √(K^2*n+shiftQ (K^2))+1 := by
+    rw [sqrt_le_iff]
+    constructor
+    · positivity
+    push_cast
+    nlinarith [sq_sqrt (show 0 ≤ K^2*n+shiftQ (K^2) by positivity)]
+  unfold guess
+  rw [← Int.floor_add_one]
+  exact Int.floor_mono (by linarith)
+
+lemma guess_mono (s : ℝ) (hs : 0 ≤ s) : Monotone (guess s) := by
+  intro n m hnm
+  unfold guess
+  exact Int.floor_mono (by gcongr)
+
+def misses (s : ℝ) (N : ℕ) := #{n ∈ range N | (modalHeight n : ℤ) ≠ guess s n}
+
+theorem exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    ∃ H : ℕ, ∀ N : ℕ, (misses (K^2) N : ℝ) ≤ H + √(K^2*N+shiftQ (K^2)) := by
+  obtain ⟨H,hH⟩ := eventually_atTop.mp (between_rows hk hm)
+  have hs := sq_pos_of_pos hk
+  have hq := shift_range hk hm
+  have hp : 0 ≤ guess (K^2) 0 := by
+    rw [guess, Int.le_floor]
+    simp only [Int.cast_zero, Nat.cast_zero, mul_zero, zero_add, sub_nonneg]
+    rw [le_sqrt (by norm_num) (by linarith)]
+    linarith
+  refine ⟨H,fun N => ?_⟩
+  have hb : (misses (K^2) N : ℤ) ≤ H + guess (K^2) N := by
+    have he (n : ℕ) :
+        (if (modalHeight n : ℤ) ≠ guess (K^2) n then (1:ℤ) else 0) ≤
+        (if n < H then 1 else 0) + (guess (K^2) (n+1)-guess (K^2) n) := by
+      have ht := guess_mono _ hs.le (show n ≤ n+1 by omega)
+      by_cases hn : n < H
+      · split_ifs <;> omega
+      · have hh := hH n (by omega)
+        split_ifs <;> omega
+    have hu := sum_le_sum (s := range N) (fun n _ => he n)
+    rw [sum_add_distrib, sum_range_sub, sum_boole, sum_boole] at hu
+    have hl : #{n ∈ range N | n < H} ≤ H := by
+      rw [← card_range H]
+      exact card_le_card (fun n hn => mem_range.mpr (by simpa using (mem_filter.mp hn).2))
+    unfold misses
+    omega
+  have hh : (misses (K^2) N : ℝ) ≤ H + (guess (K^2) N : ℝ) := by exact_mod_cast hb
+  exact hh.trans (add_le_add_right ((Int.floor_le _).trans (by linarith)) _)
+
+theorem density_one {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Tendsto (fun N : ℕ => (misses (K^2) N : ℝ)/N) atTop (𝓝 0) := by
+  obtain ⟨H,hH⟩ := exceptions hk hm
+  have ht := tendsto_natCast_atTop_atTop (R := ℝ)
+  have hl := (tendsto_const_nhds (x := (H:ℝ))).div_atTop ht
+  have hu := ((tendsto_const_nhds (x := K^2)).div_atTop ht).add
+    (((tendsto_const_nhds (x := shiftQ (K^2))).div_atTop ht).div_atTop ht)
+  have he := hl.add hu.sqrt
+  simp only [zero_add,sqrt_zero] at he
+  refine squeeze_zero' (Eventually.of_forall fun N => by positivity) ?_ he
+  filter_upwards [eventually_gt_atTop 0] with N hN
+  have hq : 0 ≤ shiftQ (K^2) := by linarith [(shift_range hk hm).1]
+  refine (div_le_div_of_nonneg_right (hH N) (by positivity : 0 ≤ (N:ℝ))).trans_eq ?_
+  rw [add_div, show K^2/N + shiftQ (K^2)/N/N = (K^2*N+shiftQ (K^2))/(N:ℝ)^2 by
+      field_simp, Real.sqrt_div (by positivity), sqrt_sq (by positivity)]
+
+def fastB (n k : ℕ) :=
+  if k ≤ n then (2*n).factorial / ((n+k).factorial*(n-k).factorial) else 0
+
+def unitTerm (n L j : ℕ) : ℤ :=
+  let k := j*L
+  (4*(k:ℤ)^2-(2*n+2 : ℤ))*fastB (n+1) k
+
+def fastSum (n L : ℕ) : ℕ → ℤ
+  | 0 => 0
+  | j+1 => fastSum n L j + unitTerm n L (j+1)
+
+def strip (n h : ℕ) := fastSum n (h+2) ((n+1)/(h+2))
+
+def signTest (n h : ℕ) : ℤ :=
+  strip n (h+1) - 2 * strip n h + strip n (h-1)
+
+lemma fastB_cast (n k : ℕ) : (fastB n k : ℝ) = B n k := by
+  rw [B, bin, if_pos (by omega), fastB, ← Nat.cast_add, Int.toNat_natCast]
+  split
+  · rw [Nat.choose_eq_factorial_div_factorial (by omega), show 2*n-(n+k)=n-k by omega]
+  · rw [Nat.choose_eq_zero_of_lt (by omega)]
+
+lemma double_diff (n : ℕ) (k : ℤ) :
+    (2*n+1:ℝ)*(2*n+2)*diff (B n) k =
+      (4*(k:ℝ)^2-(2*n+2))*B (n+1) k := by
+  have he := delta_two (2*n) (n+k+1)
+  simp only [delta] at he
+  rw [show 2*n+2 = 2*(n+1) by omega, show (n:ℤ)+k+1 = ((n+1:ℕ):ℤ)+k by omega] at he
+  unfold diff B
+  push_cast at he ⊢
+  ring_nf at he ⊢
+  linarith only [he]
+
+lemma unit_cast (n a j : ℕ) :
+    (unitTerm n (a+2) (j+1) : ℝ) = ((2*n+1:ℝ)*(2*n+2))*diff (B n) ((j+1:ℤ)*(a+2)) := by
+  rw [double_diff]
+  simp only [unitTerm, Int.cast_mul, Int.cast_sub, Int.cast_pow, Int.cast_ofNat, Int.cast_add,
+    Int.cast_natCast, fastB_cast]
+  push_cast
+  ring
+
+lemma fastSum_eq (n L u : ℕ) :
+    (fastSum n L u : ℝ) = ∑ j ∈ range u, (unitTerm n L (j+1) : ℝ) := by
+  induction u with
+  | zero => simp [fastSum]
+  | succ u ih => rw [fastSum, Int.cast_add, ih, sum_range_succ]
+
+lemma strip_eq (n a : ℕ) :
+    (strip n a : ℝ) = ((2*n+1:ℝ)*(2*n+2))*
+      (B n 0-B n 1-(W a (2*n) 1 : ℝ)) := by
+  have he := (reflection a n).mul_left ((2*n+1:ℝ)*(2*n+2))
+  rw [strip, fastSum_eq]
+  refine (hasSum_sum_of_ne_finset_zero ?_).unique (he.congr_fun (unit_cast n a))
+  intro j hj
+  rw [mem_range] at hj
+  have hlt : n+1 < (j+1)*(a+2) := (Nat.div_lt_iff_lt_mul (by omega)).mp (by omega)
+  simp [unitTerm, fastB, hlt.not_ge]
+
+lemma sign_exact (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+    signTest n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h+1) := by
+  obtain _|h := h
+  · omega
+  rw [← Int.cast_lt (R := ℝ), Int.cast_zero, signTest, Nat.add_sub_cancel,
+    Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_ofNat, strip_eq, strip_eq, strip_eq,
+    W_return (h+1), W_return h, Nat.cast_add, Nat.cast_add,
+    count_E _ h (by omega), count_E _ (h+1) hn, ← Nat.cast_lt (α := ℝ)]
+  have he : 0 < (2*n+1:ℝ)*(2*n+2) := by positivity
+  conv_rhs => rw [← mul_lt_mul_iff_right₀ he]
+  constructor <;> intro <;> linarith
+
+lemma exp_interval {x : ℝ} (hx : |x| ≤ 1) :
+    let S := 1+x+x^2/2+x^3/6+x^4/24+x^5/120+x^6/720+x^7/5040
+    S - x^8/30000 ≤ exp x ∧ exp x ≤ S + x^8/30000 := by
+  have he := Real.exp_bound hx (by decide : 0 < 8)
+  rw [Even.pow_abs (by decide : Even 8)] at he
+  norm_num [sum_range_succ, Nat.factorial] at he
+  dsimp only
+  constructor <;> linarith only [abs_le.mp he, sq_nonneg (x^4)]
+
+def sLo : ℝ := 267996985/100000000
+def sHi : ℝ := 267996987/100000000
+def qLo : ℝ := 359340/100000
+def qHi : ℝ := 359343/100000
+
+lemma exp_close_bounds {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) :
+    (31023325/10000 ≤ exp (3*s) ∧ exp (3*s) ≤ 31023328/10000) ∧
+    (2047000000 ≤ exp (8*s) ∧ exp (8*s) ≤ 2048000000) := by
+  have hl : (2.7182818283:ℝ)^8 ≤ exp 8 := by
+    have := pow_le_pow_left₀ (by norm_num) exp_one_gt_d9.le 8
+    rwa [← exp_nat_mul, Nat.cast_ofNat, mul_one] at this
+  have hu : exp 8 ≤ (2.7182818286:ℝ)^8 := by
+    have := pow_le_pow_left₀ (exp_pos _).le exp_one_lt_d9.le 8
+    rwa [← exp_nat_mul, Nat.cast_ofNat, mul_one] at this
+  have hl' : (2.7182818283:ℝ)^21 ≤ exp 21 := by
+    have := pow_le_pow_left₀ (by norm_num) exp_one_gt_d9.le 21
+    rwa [← exp_nat_mul, Nat.cast_ofNat, mul_one] at this
+  have hu' : exp 21 ≤ (2.7182818286:ℝ)^21 := by
+    have := pow_le_pow_left₀ (exp_pos _).le exp_one_lt_d9.le 21
+    rwa [← exp_nat_mul, Nat.cast_ofNat, mul_one] at this
+  refine ⟨⟨?_,?_⟩,?_,?_⟩
+  · refine le_trans ?_ (exp_le_exp.mpr (show 3*sLo ≤ 3*s by linarith))
+    rw [show 3*sLo = 8+0.03990955 by norm_num [sLo], exp_add]
+    have h := (exp_interval (show |(0.03990955:ℝ)| ≤ 1 by norm_num)).1
+    exact le_trans (by norm_num) (mul_le_mul hl h (by norm_num) (exp_pos _).le)
+  · refine le_trans (exp_le_exp.mpr (show 3*s ≤ 3*sHi by linarith)) ?_
+    rw [show 3*sHi = 8+0.03990961 by norm_num [sHi], exp_add]
+    have h := (exp_interval (show |(0.03990961:ℝ)| ≤ 1 by norm_num)).2
+    exact le_trans (mul_le_mul hu h (exp_pos _).le (by positivity)) (by norm_num)
+  · refine le_trans ?_ (exp_le_exp.mpr (show 8*sLo ≤ 8*s by linarith))
+    rw [show 8*sLo = 21+0.4397588 by norm_num [sLo], exp_add]
+    have h := (exp_interval (show |(0.4397588:ℝ)| ≤ 1 by norm_num)).1
+    exact le_trans (by norm_num) (mul_le_mul hl' h (by norm_num) (exp_pos _).le)
+  · refine le_trans (exp_le_exp.mpr (show 8*s ≤ 8*sHi by linarith)) ?_
+    rw [show 8*sHi = 21+0.43975896 by norm_num [sHi], exp_add]
+    have h := (exp_interval (show |(0.43975896:ℝ)| ≤ 1 by norm_num)).2
+    exact le_trans (mul_le_mul hu' h (exp_pos _).le (by positivity)) (by norm_num)
+
+lemma four_tail {s c S : ℝ} (hs : 8/3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ)
+    (hf : HasSum (fun j : ℕ => f (j+1)) S)
+    (hb : ∀ a : ℝ, 4 ≤ a → |f a| ≤ c*(a^10 * exp (-(a^2*s)))) :
+    |S - (f 1 + f 2 + f 3)| ≤ c * exp (-s)/2500000000 := by
+  have ht : HasSum (fun j : ℕ => f ((j:ℝ)+4)) (S-(f 1 + f 2 + f 3)) := by
+    have he : HasSum (fun j : ℕ => f (((j+3 : ℕ):ℝ)+1)) (S-(f 1 + f 2 + f 3)) := by
+      rw [hasSum_nat_add_iff (f := fun j : ℕ => f ((j:ℝ)+1))]
+      norm_num [sum_range_succ]
+      convert! hf using 1
+    apply he.congr_fun
+    intro j
+    push_cast
+    congr 1
+    ring
+  have hg := (hasSum_geometric_of_lt_one (r := (1:ℝ)/2) (by norm_num)
+    (by norm_num)).mul_left (c*(exp (-s)/5000000000))
+  have hx (j : ℕ) : |f ((j:ℝ)+4)| ≤ c*(exp (-s)/5000000000)*(1/2)^j := by
+    rw [mul_assoc c]
+    refine (hb _ (by simp)).trans (mul_le_mul_of_nonneg_left ?_ hc)
+    have h₀ : 250*((j:ℝ)+4)^10 ≤ ((j:ℝ)+4)^14 := by
+      rw [show 14 = 4+10 by decide, pow_add]
+      have he := pow_le_pow_left₀ (by norm_num) (show (4:ℝ) ≤ j+4 by simp) 4
+      gcongr
+      linarith
+    linarith only [correction_tail hs j,
+      mul_le_mul_of_nonneg_right h₀ (exp_pos (-(((j:ℝ)+4)^2*s))).le]
+  have hl := hasSum_le (fun j => (abs_le.mp (hx j)).1) hg.neg ht
+  have hr := hasSum_le (fun j => (abs_le.mp (hx j)).2) ht hg
+  rw [abs_le]
+  constructor <;> linarith
+
+lemma rel_exp {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) :
+    exp (-s)/3102.3328 ≤ exp (-(2^2*s)) ∧ exp (-(2^2*s)) ≤ exp (-s)/3102.3325 ∧
+    exp (-s)/2048000000 ≤ exp (-(3^2*s)) ∧ exp (-(3^2*s)) ≤ exp (-s)/2047000000 := by
+  obtain ⟨⟨h₁,h₂⟩,h₃,h₄⟩ := exp_close_bounds hs hs'
+  rw [show -(2^2*s) = -s-3*s by ring, show -(3^2*s) = -s-8*s by ring, exp_sub, exp_sub]
+  refine ⟨?_,?_,?_,?_⟩
+  all_goals apply div_le_div_of_nonneg_left (exp_pos _).le (by positivity); linarith
+
+lemma base_tail3 {s : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
+    |-deriv heightDensity (√s) -
+      (pol s * exp (-s) + 4 * pol (2^2*s) * exp (-(2^2*s)) + 9 * pol (3^2*s) * exp (-(3^2*s)))| ≤ 100*exp (-s)/2500000000 := by
+  have hp : 0 < s := by linarith
+  have hh := base_general (sqrt_pos_of_pos hp)
+  rw [sq_sqrt hp.le] at hh
+  have ht := four_tail hs (c := 100) (by norm_num) (baseTerm s) hh (fun a ha => by
+    have ha' : 1 ≤ a := by linarith
+    have hu := pow_le_pow_right₀ ha' (by decide : 6 ≤ 10)
+    have hv := pow_le_pow_right₀ ha' (by decide : 4 ≤ 10)
+    have hw := pow_le_pow_right₀ ha' (by decide : 2 ≤ 10)
+    rw [baseTerm, leading, mul_comm (exp _), ← mul_assoc, abs_mul, abs_of_pos (exp_pos _),
+      ← mul_assoc 100]
+    apply mul_le_mul_of_nonneg_right _ (exp_pos _).le
+    have h₁ : a^2*s ≤ 3*a^2 := by nlinarith
+    have h₂ := pow_le_pow_left₀ (by positivity) h₁ 2
+    have h₃ : 0 ≤ a^2*s := by positivity
+    rw [pol, abs_le]
+    constructor <;> linarith [mul_le_mul_of_nonneg_left h₁ (sq_nonneg a),
+      mul_le_mul_of_nonneg_left h₂ (sq_nonneg a), mul_nonneg (sq_nonneg a) h₃,
+      mul_nonneg (sq_nonneg a) (sq_nonneg (a^2*s)), pow_nonneg (show 0 ≤ a by linarith) 4])
+  convert! ht using 2
+  unfold baseTerm leading
+  ring_nf
+
+
+
+lemma precise_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    sLo ≤ K^2 ∧ K^2 ≤ sHi := by
+  have ha : √sLo ∈ Set.Icc (√2) (√3) :=
+    ⟨sqrt_le_sqrt (by norm_num [sLo]), sqrt_le_sqrt (by norm_num [sLo])⟩
+  have hb : √sHi ∈ Set.Icc (√2) (√3) :=
+    ⟨sqrt_le_sqrt (by norm_num [sHi]), sqrt_le_sqrt (by norm_num [sHi])⟩
+  have hd := (hm.isLocalMax (Ioi_mem_nhds hk)).deriv_eq_zero
+  have hs : sLo ≤ sHi := by norm_num [sLo,sHi]
+  constructor
+  · rw [← show √sLo ≤ K ↔ sLo ≤ K^2 by rw [sqrt_le_iff, and_iff_right hk.le]]
+    by_contra! h
+    have he := slope_strict (scale_range hk hm) ha h
+    rw [hd] at he
+    have ht := (abs_le.mp (base_tail3 (s := sLo) (by norm_num [sLo]) (by norm_num [sLo]))).2
+    have hu := rel_exp le_rfl hs
+    have hv := exp_pos (-sLo)
+    unfold pol at ht
+    unfold sLo at he ht hu hv
+    norm_num at ht he hu hv
+    linarith only [ht,he,hu,hv]
+  · rw [← le_sqrt hk.le (by norm_num [sHi] : (0:ℝ) ≤ sHi)]
+    by_contra! h
+    have he := slope_strict hb (scale_range hk hm) h
+    rw [hd] at he
+    have ht := (abs_le.mp (base_tail3 (s := sHi) (by norm_num [sHi]) (by norm_num [sHi]))).1
+    have hu := rel_exp hs le_rfl
+    have hv := exp_pos (-sHi)
+    unfold pol at ht
+    unfold sHi at he ht hu hv
+    norm_num at ht he hu hv
+    linarith only [ht,he,hu,hv]
+
+lemma tight_tests {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) :
+    -1.37235 ≤ polyTest s qLo 1 ∧ 4257.33 ≤ polyTest s qLo 2 ∧ 355700 ≤ polyTest s qLo 3 ∧
+    polyTest s qHi 1 ≤ -1.37264 ∧ polyTest s qHi 2 ≤ 4257.46 ∧ polyTest s qHi 3 ≤ 355800 := by
+  unfold sLo at hs
+  unfold sHi at hs'
+  have hd : 0 ≤ s-2.67996985 := by linarith
+  have hd' : s-2.67996985 ≤ 0.00000002 := by linarith
+  have h₂ := pow_le_pow_left₀ hd hd' 2
+  have h₃ := pow_le_pow_left₀ hd hd' 3
+  have h₄ := pow_le_pow_left₀ hd hd' 4
+  have h₂' := pow_nonneg hd 2
+  have h₃' := pow_nonneg hd 3
+  have h₄' := pow_nonneg hd 4
+  unfold polyTest qLo qHi
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+lemma test_tail3 {s q : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4)
+    (hq : 3 ≤ q) (hq' : q ≤ 4) :
+    |(-curvature s)*(shiftQ s - q) -
+      (polyTest s q 1 * exp (-s) + polyTest s q 2 * exp (-(2^2*s)) + polyTest s q 3 * exp (-(3^2*s)))| ≤
+      1000 * exp (-s)/2500000000 := by
+  have hp : 0 < s := by linarith
+  have hc := (curvature_neg (show 2 ≤ s by linarith) (by linarith)).ne
+  have hh : HasSum (fun j : ℕ => correctionTest s q ((j:ℝ)+1)) ((-curvature s)*(shiftQ s-q)) := by
+    rw [show -curvature s*(shiftQ s-q) = (5*s/2-q)*(-curvature s) - bias s by
+      unfold shiftQ; field_simp; ring]
+    exact ((slope_sum hp).mul_left (5*s/2-q)).sub (bias_sum hp)
+  have he := four_tail hs (by norm_num : (0:ℝ) ≤ 1000) _ hh (fun a ha => by
+    rw [test_eq, abs_mul, abs_of_pos (exp_pos _), ← mul_assoc 1000]
+    exact mul_le_mul_of_nonneg_right (poly_bound hs hs' hq hq' (by linarith : 3 ≤ a)) (exp_pos _).le)
+  simpa only [test_eq, one_pow, one_mul] using he
+
+
+
+theorem precise_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    qLo ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ qHi := by
+  obtain ⟨hs,hs'⟩ := precise_scale hk hm
+  obtain ⟨hl,hr⟩ := scale_refined hk hm
+  have hc := neg_pos.mpr (scale_curv hk hm)
+  obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆⟩ := tight_tests hs hs'
+  have he₁ := exp_pos (-(K^2))
+  have he₂ := exp_pos (-(2^2*K^2))
+  have he₃ := exp_pos (-(3^2*K^2))
+  obtain ⟨ha,hb,hu,hv⟩ := rel_exp hs hs'
+  constructor
+  · have ht := (abs_le.mp (test_tail3 (q := qLo) hl hr (by norm_num [qLo]) (by norm_num [qLo]))).1
+    apply le_of_mul_le_mul_left _ hc
+    linear_combination ht + mul_le_mul_of_nonneg_right h₁ he₁.le +
+      mul_le_mul_of_nonneg_right h₂ he₂.le + mul_le_mul_of_nonneg_right h₃ he₃.le +
+      4257.33 * ha + 355700 * hu +
+      (4257.33/3102.3328+355700/2048000000-1.37235-1000/2500000000) * he₁.le
+  · have ht := (abs_le.mp (test_tail3 (q := qHi) hl hr (by norm_num [qHi]) (by norm_num [qHi]))).2
+    apply le_of_mul_le_mul_left _ hc
+    linear_combination ht + mul_le_mul_of_nonneg_right h₄ he₁.le +
+      mul_le_mul_of_nonneg_right h₅ he₂.le + mul_le_mul_of_nonneg_right h₆ he₃.le +
+      4257.46 * hb + 355800 * hv +
+      (1.37264-4257.46/3102.3325-355800/2047000000-1000/2500000000) * he₁.le
+
+def firstRow (h : ℕ) : ℕ :=
+  ((h+2)^2*100000000 - 359340000 + 267996984) / 267996985
+
+def verify (h : ℕ) : Bool :=
+  let m := firstRow h
+  decide (h+1 < m ∧
+    (m-1)*267996987 + 359343000 < (h+2)^2*100000000 ∧
+    (h+2)^2*100000000 ≤ m*267996985 + 359340000 ∧
+    signTest m h < 0 ∧ 0 ≤ signTest (m-1) h)
+
+def segment (a : ℕ) : ℕ → Bool
+  | 0 => true
+  | j+1 => segment a j && verify (a+j)
+
+lemma segment_spec (a j : ℕ) (hs : segment a j = true) (h : ℕ) (hl : a ≤ h) (hr : h < a+j) :
+    verify h = true := by
+  induction j with
+  | zero => omega
+  | succ j ih =>
+    rw [segment, Bool.and_eq_true] at hs
+    rcases lt_or_eq_of_le (show h ≤ a+j by omega) with h₁|rfl
+    · exact ih hs.1 h₁
+    · exact hs.2
+
+lemma checked_row {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 1 ≤ h) (hv : verify h = true) :
+    boundary (K^2) (shiftQ (K^2)) h = firstRow h ∧
+    h+1 < firstRow h ∧
+    dyckHeightCount (firstRow h) h < dyckHeightCount (firstRow h) (h+1) ∧
+    dyckHeightCount (firstRow h-1) (h+1) ≤ dyckHeightCount (firstRow h-1) h := by
+  unfold verify at hv
+  simp only [decide_eq_true_eq] at hv
+  obtain ⟨hn,hl,hr,h₁,h₂⟩ := hv
+  refine ⟨?_,hn,(sign_exact _ _ hh (by omega)).mp h₁,
+    le_of_not_gt (mt (sign_exact _ _ hh (by omega)).mpr h₂.not_gt)⟩
+  have hp := sq_pos_of_pos hk
+  obtain ⟨hs,hs'⟩ := precise_scale hk hm
+  obtain ⟨hq,hq'⟩ := precise_shift hk hm
+  have hlo : (((firstRow h-1:ℕ):ℝ))*267996987 + 359343000 <
+      ((h:ℝ)+2)^2*100000000 := by exact_mod_cast hl
+  have hhi : ((h:ℝ)+2)^2*100000000 ≤ firstRow h * (267996985:ℝ) + 359340000 :=
+    by exact_mod_cast hr
+  have hb : boundary (K^2) (shiftQ (K^2)) h ≤ firstRow h := by
+    rw [boundary_le hp]
+    have he := mul_le_mul_of_nonneg_right hs (Nat.cast_nonneg (α := ℝ) (firstRow h))
+    unfold sLo at he
+    unfold qLo at hq
+    linarith only [hhi,he,hq]
+  have ha : ¬ boundary (K^2) (shiftQ (K^2)) h ≤ firstRow h-1 := by
+    rw [boundary_le hp]
+    have he := mul_le_mul_of_nonneg_right hs' (Nat.cast_nonneg (α := ℝ) (firstRow h-1))
+    unfold sHi at he
+    unfold qHi at hq'
+    linarith only [hlo,he,hq']
+  omega
+
+lemma quartic_pos {n : ℕ} {k : ℤ} (hk : 11*((n:ℝ)+2) ≤ 4*(k:ℝ)^2) :
+    0 < quartic n k := by
+  let x := (k:ℝ)^2
+  let y := (n:ℝ)+2
+  have hp : 0 < y := by dsimp [y]; positivity
+  have hl : 11*y ≤ 4*x := hk
+  have hd : 0 ≤ (4*x-11*y)*(4*x-y) := mul_nonneg (by linarith) (by linarith)
+  unfold quartic
+  dsimp [x,y] at hd hl hp
+  linarith only [hd,hl,hp, sq_nonneg ((n:ℝ)+2)]
+
+theorem descending_tail (n h : ℕ) (hh : 1 ≤ h) (hn : h < n)
+    (ht : 11*(n+2) ≤ 4*(h+2)^2) : dyckHeightCount n (h+1) ≤ dyckHeightCount n h := by
+  obtain _|h := h
+  · omega
+  have he := compare_weighted n h hn
+  have hu : 0 ≤ normFactor n *
+      ((dyckHeightCount n (h+1) : ℝ) - dyckHeightCount n (h+2)) := by
+    rw [← he.tsum_eq]
+    apply tsum_nonneg
+    intro j
+    unfold weighted
+    apply sum_nonneg
+    intro u hu
+    apply sum_nonneg
+    intro v hv
+    refine mul_nonneg (B_nonneg _ _) (quartic_pos ?_).le
+    rw [mem_range] at hv
+    have hk : ((h:ℤ)+1)+2 ≤ ((j:ℤ)+1)*(h+1+2)+u-v := by
+      nlinarith [Int.natCast_nonneg u, show (v:ℤ) ≤ j by exact_mod_cast Nat.le_of_lt_succ hv]
+    have hh' : (h:ℝ)+1+2 ≤ ((((j:ℤ)+1)*(h+1+2)+u-v : ℤ):ℝ) := by exact_mod_cast hk
+    exact le_trans (by exact_mod_cast ht : 11*((n:ℝ)+2) ≤ 4*((h:ℝ)+1+2)^2)
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hh' 2) (by norm_num))
+  have hp : 0 < normFactor n := by unfold normFactor; positivity
+  have hv := sub_nonneg.mp (nonneg_of_mul_nonneg_right hu hp)
+  exact_mod_cast hv
+
+lemma win_of_check {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (hv : verify h = true) :
+    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n := by
+  obtain ⟨he,hf,hw,hl⟩ := checked_row hk hm hh hv
+  rw [he]
+  constructor
+  · intro hwin
+    by_contra! hlt
+    exact (higher_later n (firstRow h-1) h hh hn (by omega) hwin).not_ge hl
+  · exact fun hle => higher_later _ _ _ hh (by omega) hle hw
+
+lemma tail_agrees {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (ht : 11*(n+2) ≤ 4*(h+2)^2) :
+    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n := by
+  rw [iff_false_intro (descending_tail n h hh hn ht).not_gt, boundary_le (sq_pos_of_pos hk),
+    false_iff]
+  have he : 11*((n:ℝ)+2) ≤ 4*((h:ℝ)+2)^2 := by exact_mod_cast ht
+  linarith only [he,(shift_range hk hm).2,
+    mul_le_mul_of_nonneg_right (scale_refined hk hm).2 (Nat.cast_nonneg (α := ℝ) n)]
+
+set_option maxRecDepth 100000 in
+lemma first_segment : segment 1 64 = true := by decide +kernel
+set_option maxRecDepth 100000 in
+lemma second_segment : segment 65 36 = true := by decide +kernel
+
+theorem verified_prefix (h : ℕ) (hh : 1 ≤ h) (hu : h ≤ 100) : verify h = true := by
+  by_cases h' : h ≤ 64
+  · exact segment_spec _ _ first_segment h hh (by omega)
+  · exact segment_spec _ _ second_segment h (by omega) (by omega)
+
+theorem prefix_comparison {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (hu : n ≤ 3855) :
+    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n := by
+  by_cases h' : h ≤ 100
+  · exact win_of_check hk hm n h hh hn (verified_prefix h hh h')
+  · apply tail_agrees hk hm n h hh hn
+    have he := Nat.pow_le_pow_left (show 103 ≤ h+2 by omega) 2
+    omega
+
+theorem prefix_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 3855) :
+    0 ≤ K^2*n+shiftQ (K^2) ∧ (modalHeight n : ℤ) = guess (K^2) n := by
+  have hs₀ := sq_pos_of_pos hk
+  obtain ⟨hs,hs'⟩ := scale_bounds hk hm
+  obtain ⟨hq,hq'⟩ := shift_range hk hm
+  have hn' : 1 ≤ (n : ℝ) := by exact_mod_cast hn
+  have hp : 0 ≤ K^2*n+shiftQ (K^2) := by nlinarith
+  let m := guess (K^2) n
+  have hlo : (0 : ℤ) < m := by
+    unfold m guess
+    rw [← Int.natCast_zero, ← floor_boundary hs₀ n 0 hp, boundary_le hs₀]
+    push_cast
+    nlinarith
+  have hhi : m ≤ n := by
+    apply le_of_not_gt
+    unfold m guess
+    rw [← floor_boundary hs₀ n n hp]
+    exact (boundary_above hs₀ hs' hq' n hn).not_ge
+  have he (i : ℕ) (hi : 1 ≤ i) (hi' : i < n) :
+      dyckHeightCount n i < dyckHeightCount n (i+1) ↔ (i : ℤ) < m :=
+    (prefix_comparison hk hm n i hi hi' hu).trans (floor_boundary hs₀ n i hp)
+  have hh : modalHeight n = m.toNat := by
+    apply peak n _ (by omega) (by omega)
+    · exact fun i hi hi' => (he i hi (by omega)).mpr (by omega)
+    · intro i hi hi'
+      apply le_of_not_gt
+      rw [he i (by omega) hi']
+      omega
+  exact ⟨hp, by rw [hh]; exact Int.toNat_of_nonneg hlo.le⟩
+
+namespace Bounds
+
+def S : ℤ := 10^230*10^230
+lemma S_pos : (0:ℝ) < S := by norm_num [S]
+
+structure Box where
+  lo : ℤ
+  hi : ℤ
+  deriving Repr
+
+def Fits (b : Box) (u : ℝ) : Prop := b.lo ≤ u*(S:ℝ) ∧ u*(S:ℝ) ≤ b.hi
+
+def whole (a : ℕ) : Box := ⟨a*S,a*S⟩
+
+lemma Fits.whole (a : ℕ) : Fits (Bounds.whole a) a := by simp [Fits, Bounds.whole]
+
+instance : Add Box := ⟨fun a b => ⟨a.lo+b.lo,a.hi+b.hi⟩⟩
+instance : Neg Box := ⟨fun a => ⟨-a.hi,-a.lo⟩⟩
+instance : Sub Box := ⟨fun a b => a + (-b)⟩
+
+def down (a b : ℤ) := a/b
+def up (a b : ℤ) := -((-a)/b)
+def shrink (a : Box) (b : ℕ) : Box := ⟨down a.lo b, up a.hi b⟩
+
+def times (a b : Box) : Box :=
+  let ll := a.lo*b.lo
+  let lr := a.lo*b.hi
+  let rl := a.hi*b.lo
+  let rr := a.hi*b.hi
+  ⟨down (min (min ll lr) (min rl rr)) S, up (max (max ll lr) (max rl rr)) S⟩
+
+instance : Mul Box := ⟨times⟩
+
+variable {a b : Box} {x y : ℝ}
+
+lemma Fits.add (ha : Fits a x) (hb : Fits b y) : Fits (a+b) (x+y) := by
+  change Fits ⟨a.lo+b.lo,a.hi+b.hi⟩ _
+  simp only [Fits, Int.cast_add, add_mul]
+  exact ⟨add_le_add ha.1 hb.1,add_le_add ha.2 hb.2⟩
+
+lemma Fits.neg (ha : Fits a x) : Fits (-a) (-x) := by
+  change Fits ⟨-a.hi,-a.lo⟩ _
+  simp only [Fits, Int.cast_neg, neg_mul, neg_le_neg_iff]
+  exact ⟨ha.2,ha.1⟩
+
+lemma Fits.sub (ha : Fits a x) (hb : Fits b y) : Fits (a-b) (x-y) := ha.add hb.neg
+
+lemma down_le (a b : ℤ) (hb : (0:ℝ) < b) : (down a b:ℝ)*b ≤ a := by
+  have h : 0 < b := by exact_mod_cast hb
+  exact_mod_cast Int.ediv_mul_le a h.ne'
+
+lemma le_up (a b : ℤ) (hb : (0:ℝ) < b) : (a:ℝ) ≤ (up a b:ℝ)*b := by
+  unfold up
+  have h := down_le (-a) b hb
+  unfold down at h
+  push_cast at *
+  linarith
+
+lemma Fits.div (ha : Fits a x) (n : ℕ) (hn : 0 < n) : Fits (shrink a n) (x/n) := by
+  have hh : (0:ℝ) < (n:ℤ) := by exact_mod_cast hn
+  have he := down_le a.lo n hh
+  have hf := le_up a.hi n hh
+  rw [Int.cast_natCast] at he hf
+  unfold Fits shrink
+  rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity), div_le_iff₀ (by positivity)]
+  exact ⟨he.trans ha.1,ha.2.trans hf⟩
+
+lemma mul_corners {p q u v : ℝ} (hp : p ≤ x) (hq : x ≤ q) (hu : u ≤ y) (hv : y ≤ v) :
+    min (min (p*u) (p*v)) (min (q*u) (q*v)) ≤ x*y ∧
+    x*y ≤ max (max (p*u) (p*v)) (max (q*u) (q*v)) := by
+  have H (t : ℝ) : min (t*u) (t*v) ≤ t*y ∧ t*y ≤ max (t*u) (t*v) := by
+    rcases le_total 0 t with ht|ht
+    · exact ⟨min_le_of_left_le (mul_le_mul_of_nonneg_left hu ht),
+        le_max_of_le_right (mul_le_mul_of_nonneg_left hv ht)⟩
+    · exact ⟨min_le_of_right_le (mul_le_mul_of_nonpos_left hv ht),
+        le_max_of_le_left (mul_le_mul_of_nonpos_left hu ht)⟩
+  rcases le_total 0 y with hy|hy
+  · exact ⟨min_le_of_left_le ((H p).1.trans (mul_le_mul_of_nonneg_right hp hy)),
+      le_max_of_le_right ((mul_le_mul_of_nonneg_right hq hy).trans (H q).2)⟩
+  · exact ⟨min_le_of_right_le ((H q).1.trans (mul_le_mul_of_nonpos_right hq hy)),
+      le_max_of_le_left ((mul_le_mul_of_nonpos_right hp hy).trans (H p).2)⟩
+
+lemma Fits.mul (ha : Fits a x) (hb : Fits b y) : Fits (a*b) (x*y) := by
+  have hh := mul_corners ha.1 ha.2 hb.1 hb.2
+  change Fits (times a b) _
+  unfold Fits times
+  dsimp only
+  constructor
+  · apply le_of_mul_le_mul_right _ S_pos
+    refine (down_le _ _ S_pos).trans ?_
+    push_cast
+    rw [show x*y*(S:ℝ)*S=x*S*(y*S) by ring]
+    exact hh.1
+  · apply le_of_mul_le_mul_right _ S_pos
+    refine le_trans ?_ (le_up _ _ S_pos)
+    push_cast
+    rw [show x*y*(S:ℝ)*S=x*S*(y*S) by ring]
+    exact hh.2
+
+def compute {α : Type} [Add α] [Sub α] [Mul α] [Neg α]
+    (nat : ℕ → α) (frac : α → ℕ → α) (z b D T x e i j k : α) : α × α × α := 
+  let d := (D + (x * T))
+  let v := (z + (b * x))
+  let A0 := ((-b) - (frac (z * z) 6))
+  let A1 := ((((frac (-((b * (v + z)) + d)) 6) + (frac v 12)) - (frac (v * ((v * v) + (((nat 3) * x) * d))) 15)) + (x * e))
+  let B1 := ((frac (-v) 3) + (x * ((frac (nat 1) 12) - (frac (((nat 3) * (v * v)) + (x * d)) 15))))
+  let A := (A0 + (x * A1))
+  let B := ((-(nat 1)) + (x * B1))
+  let P := ((((nat 4) * (z * z)) - ((nat 12) * z)) + (nat 3))
+  let E0 := (((((((nat 8) * z) - (nat 12)) * b) + ((nat 4) * D)) + ((nat 14) * z)) - (nat 6))
+  let E1 := (((((nat 4) * (b * b)) + ((nat 4) * T)) + ((nat 14) * b)) + (frac (nat 9) 4))
+  let E := (E0 + (x * E1))
+  let O0 := (((nat 8) * z) - (nat 12))
+  let O1 := (((nat 8) * b) + (nat 14))
+  let O := (O0 + (x * O1))
+  let u := ((x * d) * (B * B))
+  let F := ((frac (T + ((d * B1) * (B - (nat 1)))) 2) + ((frac ((d * d) * ((B * B) * (B * B))) 24) * ((nat 1) + (frac (u * i) 30))))
+  let G := ((frac (d * (B * B)) 6) * ((nat 1) + (frac (u * j) 20)))
+  let H := (A1 + ((frac (A * A) 2) * ((nat 1) + (frac ((x * A) * k) 3))))
+  let M := ((E0 + (frac (P * D) 2)) - (D * O0))
+  let N := ((((E1 + (frac (E * D) 2)) + ((P + (x * E)) * F)) - (T * O0)) + (d * (((B1 * O) - O1) + ((B * O) * G))))
+  let R := ((N + (A0 * (M + (x * N)))) + (H * (P + (x * (M + (x * N))))))
+  let U := (x * A)
+  (U, u, R)
+
+def fdiv (t : ℝ) (n : ℕ) := t/n
+
+set_option maxHeartbeats 2000000 in
+lemma compute_fits {z b D T x e i j k : ℝ}
+    {z' b' D' T' x' e' i' j' k' : Box}
+    (hz : Fits z' z)
+    (hb : Fits b' b)
+    (hD : Fits D' D)
+    (hT : Fits T' T)
+    (hx : Fits x' x)
+    (he : Fits e' e)
+    (hi : Fits i' i)
+    (hj : Fits j' j)
+    (hk : Fits k' k)
+    :
+    let c := compute whole shrink z' b' D' T' x' e' i' j' k'
+    let t := compute Nat.cast fdiv z b D T x e i j k
+    Fits c.1 t.1 ∧ Fits c.2.1 t.2.1 ∧ Fits c.2.2 t.2.2 := by
+  have hd := (hD.add (hx.mul hT))
+  have hv := (hz.add (hb.mul hx))
+  have hA0 := ((hb.neg).sub ((hz.mul hz).div 6 (by decide)))
+  have hA1 := (((((((hb.mul (hv.add hz)).add hd).neg).div 6 (by decide)).add (hv.div 12 (by decide))).sub ((hv.mul ((hv.mul hv).add (((Fits.whole 3).mul hx).mul hd))).div 15 (by decide))).add (hx.mul he))
+  have hB1 := (((hv.neg).div 3 (by decide)).add (hx.mul (((Fits.whole 1).div 12 (by decide)).sub ((((Fits.whole 3).mul (hv.mul hv)).add (hx.mul hd)).div 15 (by decide)))))
+  have hA := (hA0.add (hx.mul hA1))
+  have hB := (((Fits.whole 1).neg).add (hx.mul hB1))
+  have hP := ((((Fits.whole 4).mul (hz.mul hz)).sub ((Fits.whole 12).mul hz)).add (Fits.whole 3))
+  have hE0 := (((((((Fits.whole 8).mul hz).sub (Fits.whole 12)).mul hb).add ((Fits.whole 4).mul hD)).add ((Fits.whole 14).mul hz)).sub (Fits.whole 6))
+  have hE1 := (((((Fits.whole 4).mul (hb.mul hb)).add ((Fits.whole 4).mul hT)).add ((Fits.whole 14).mul hb)).add ((Fits.whole 9).div 4 (by decide)))
+  have hE := (hE0.add (hx.mul hE1))
+  have hO0 := (((Fits.whole 8).mul hz).sub (Fits.whole 12))
+  have hO1 := (((Fits.whole 8).mul hb).add (Fits.whole 14))
+  have hO := (hO0.add (hx.mul hO1))
+  have hu := ((hx.mul hd).mul (hB.mul hB))
+  have hF := (((hT.add ((hd.mul hB1).mul (hB.sub (Fits.whole 1)))).div 2 (by decide)).add ((((hd.mul hd).mul ((hB.mul hB).mul (hB.mul hB))).div 24 (by decide)).mul ((Fits.whole 1).add ((hu.mul hi).div 30 (by decide)))))
+  have hG := (((hd.mul (hB.mul hB)).div 6 (by decide)).mul ((Fits.whole 1).add ((hu.mul hj).div 20 (by decide))))
+  have hH := (hA1.add (((hA.mul hA).div 2 (by decide)).mul ((Fits.whole 1).add (((hx.mul hA).mul hk).div 3 (by decide)))))
+  have hM := ((hE0.add ((hP.mul hD).div 2 (by decide))).sub (hD.mul hO0))
+  have hN := ((((hE1.add ((hE.mul hD).div 2 (by decide))).add ((hP.add (hx.mul hE)).mul hF)).sub (hT.mul hO0)).add (hd.mul (((hB1.mul hO).sub hO1).add ((hB.mul hO).mul hG))))
+  have hR := ((hN.add (hA0.mul (hM.add (hx.mul hN)))).add (hH.mul (hP.add (hx.mul (hM.add (hx.mul hN))))))
+  have hU := (hx.mul hA)
+  exact ⟨hU, hu, hR⟩
+
+def micro (l u : ℤ) : Box := ⟨l*10^221*10^221,u*10^221*10^221⟩
+
+def scaleBox : Box := micro 2679969850000000000 2679969870000000000
+def xBox : Box := ⟨0, S/3800+1⟩
+def remBox : Box := ⟨-3*S,3*S⟩
+def wBox (t : ℕ) : Box :=
+  micro (-3106530000000000000-t*100000000000000) (-3106470000000000000+t*100000000000000)
+def errBox (a : ℕ) : Box :=
+  let U := (3:ℤ)*a*a
+  ⟨-(U^4*(S/20)+S),U^2*S⟩
+
+def boxes (sb wb xb : Box) (a r : ℕ) :=
+  let aa := whole (a*a)
+  let rr := whole (r*r)
+  let z := aa * sb
+  let w := aa * wb
+  compute whole shrink z (w+rr) (whole 4*z*rr) (whole 4*w*rr)
+    xb (errBox a) remBox remBox remBox
+
+def values (t a r : ℕ) := boxes scaleBox (wBox t) xBox a r
+
+def passes (c : Box × Box × Box) : Prop :=
+  (-S) ≤ c.1.lo ∧ c.1.hi ≤ S ∧ c.2.1.hi ≤ S
+
+instance (c : Box × Box × Box) : Decidable (passes c) := by unfold passes; infer_instance
+
+def safe (t a r : ℕ) := passes (values t a r)
+
+instance (t a r : ℕ) : Decidable (safe t a r) := by unfold safe; infer_instance
+
+def multBox (a : ℕ) : Box :=
+  if a = 1 then whole 1 else if a = 2 then micro 322337000000000 322340000000000
+  else if a = 3 then micro 0 500000000 else micro 0 10
+
+def unitBox (t a r : ℕ) := multBox a * (values t a r).2.2
+
+def headBox (t : ℕ) :=
+  let f := unitBox t
+  f 1 0 + (whole 2*f 2 0 + whole 2*f 2 1) +
+    (whole 3*f 3 0 + whole 4*f 3 1 + whole 2*f 3 2) +
+    (whole 4*f 4 0 + whole 6*f 4 1 + whole 4*f 4 2 + whole 2*f 4 3)
+
+def valid (t : ℕ) : Prop :=
+  safe t 1 0 ∧ safe t 2 0 ∧ safe t 2 1 ∧ safe t 3 0 ∧ safe t 3 1 ∧ safe t 3 2 ∧
+  safe t 4 0 ∧ safe t 4 1 ∧ safe t 4 2 ∧ safe t 4 3
+
+instance (t : ℕ) : Decidable (valid t) := by unfold valid; infer_instance
+
+set_option maxRecDepth 10000 in
+lemma valid_three : valid 10 ∧ valid 1000 ∧ valid 27000 := by decide +kernel
+
+set_option maxRecDepth 10000 in
+lemma bounds_three :
+    (-14)*S ≤ 10*(headBox 10).lo ∧ 10*(headBox 10).hi ≤ -4*S ∧
+    (-12)*S ≤ (headBox 1000).lo ∧ (headBox 1000).hi ≤ 12*S ∧
+    (-400)*S ≤ (headBox 27000).lo ∧ (headBox 27000).hi ≤ 400*S := by decide +kernel
+
+lemma scale_fits {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) : Fits scaleBox s := by
+  norm_num [Fits,micro,scaleBox,S,sLo,sHi] at *
+  constructor <;> linarith
+
+lemma x_fits {x : ℝ} (hx : 0 < x) (hx' : x ≤ 1/3800) : Fits xBox x := by
+  norm_num [Fits,xBox,S]
+  constructor <;> linarith
+
+lemma w_fits {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n h t : ℕ) (ht : |residual (K^2) n h| ≤ t/10000) :
+    Fits (wBox t) (((h:ℝ)+2)^2-K^2*width n) := by
+  obtain ⟨ha,hb⟩ := precise_scale hk hm
+  obtain ⟨hc,hd⟩ := precise_shift hk hm
+  unfold sLo at ha
+  unfold sHi at hb
+  unfold qLo at hc
+  unfold qHi at hd
+  rw [abs_le,residual] at ht
+  norm_num [Fits,micro,wBox,S,width]
+  constructor <;> linarith
+
+lemma rem_fits {y : ℝ} (hy : |y| ≤ 3) : Fits remBox y := by
+  rw [abs_le] at hy
+  norm_num [Fits, remBox, S]
+  constructor <;> linarith
+
+lemma err_fits (a : ℕ) {e : ℝ} (he : -(3*(a:ℝ)^2)^4/20-1 ≤ e) (he' : e ≤ (3*(a:ℝ)^2)^2) :
+    Fits (errBox a) e := by
+  norm_num [Fits,errBox,S]
+  constructor <;> linarith
+
+lemma mult_fits {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) {a : ℕ} (ha : 1 ≤ a) (ha' : a ≤ 4) :
+    Fits (multBox a) (exp (-((a:ℝ)^2*s))/exp (-s)) := by
+  obtain ⟨h1,h2,h3,h4⟩ := rel_exp hs hs'
+  have hp := exp_pos (-s)
+  have he : exp (-(4^2*s)) * 100000000000000000 ≤ exp (-s) := by
+    have h := pow_le_pow_left₀ (by norm_num) exp_eight 5
+    rw [← exp_nat_mul] at h
+    norm_num at h
+    refine le_trans (mul_le_mul_of_nonneg_left (show 100000000000000000 ≤ exp 40 by
+      linarith only [h]) (exp_pos _).le) ?_
+    rw [← exp_add, exp_le_exp]
+    unfold sLo at hs
+    linarith
+  interval_cases a
+  · norm_num [Fits,micro,multBox,whole,ne_of_gt hp]
+  all_goals
+    norm_num [Fits,micro,multBox,S,div_mul_eq_mul_div,le_div_iff₀ hp,div_le_iff₀ hp] at *
+    constructor <;> first | positivity | linarith
+
+lemma valid.safe_at {t : ℕ} (hv : valid t) {a r : ℕ} (ha : a ≤ 4) (hr : r < a) :
+    safe t a r := by
+  rcases hv with ⟨h1,h2,h3,h4,h5,h6,h7,h8,h9,h10⟩
+  interval_cases a <;> interval_cases r
+  · exact h1
+  · exact h2
+  · exact h3
+  · exact h4
+  · exact h5
+  · exact h6
+  · exact h7
+  · exact h8
+  · exact h9
+  · exact h10
+
+def ApproxBox (bnd : Box) (z b D T x e : ℝ) : Prop :=
+  ∀ i j k : ℝ, |i| ≤ 3 → |j| ≤ 3 → |k| ≤ 3 →
+    let u := compute Nat.cast fdiv z b D T x e i j k
+    |u.1| ≤ 1 ∧ u.2.1 ≤ 1 ∧ Fits bnd u.2.2
+
+lemma box_approx {a r : ℕ} {sb wb xb : Box} (hsa : passes (boxes sb wb xb a r)) {s w x e : ℝ}
+    (hs : Fits sb s) (hw : Fits wb w) (hx : Fits xb x)
+    (he : Fits (errBox a) e) :
+    ApproxBox (boxes sb wb xb a r).2.2 ((a:ℝ)^2*s) ((a:ℝ)^2*w+(r:ℝ)^2)
+      (4*((a:ℝ)^2*s)*(r:ℝ)^2) (4*((a:ℝ)^2*w)*(r:ℝ)^2) x e := by
+  have aa : Fits (whole (a*a)) ((a:ℝ)^2) := by simpa [pow_two] using Fits.whole (a*a)
+  have rr : Fits (whole (r*r)) ((r:ℝ)^2) := by simpa [pow_two] using Fits.whole (r*r)
+  have four : Fits (whole 4) 4 := by simpa using Fits.whole 4
+  intro i j k hi hj hk u
+  obtain ⟨h₁,h₂,h₃⟩ := compute_fits (aa.mul hs) ((aa.mul hw).add rr)
+    ((four.mul (aa.mul hs)).mul rr) ((four.mul (aa.mul hw)).mul rr)
+    hx he (rem_fits hi) (rem_fits hj) (rem_fits hk)
+  let c := boxes sb wb xb a r
+  change Fits c.1 u.1 at h₁
+  change Fits c.2.1 u.2.1 at h₂
+  obtain ⟨hl,hr,hu⟩ := hsa
+  have hl' : -(S:ℝ) ≤ c.1.lo := by exact_mod_cast hl
+  have hr' : (c.1.hi:ℝ) ≤ S := by exact_mod_cast hr
+  have hu' : (c.2.1.hi:ℝ) ≤ S := by exact_mod_cast hu
+  refine ⟨abs_le.mpr ⟨?_,?_⟩,?_,h₃⟩
+  · apply le_of_mul_le_mul_right _ S_pos
+    simpa using hl'.trans h₁.1
+  · apply le_of_mul_le_mul_right _ S_pos
+    simpa using h₁.2.trans hr'
+  · apply le_of_mul_le_mul_right _ S_pos
+    simpa using h₂.2.trans hu'
+
+end Bounds
+
+lemma jet_bound {p c : ℝ} (hp : |p| ≤ 1) (hc : c ∈ Set.uIcc 0 p) :
+    |exp c| ≤ 3 := by
+  rw [abs_of_pos (exp_pos c)]
+  apply le_trans (b := exp 1) _ (by linarith [exp_one_lt_d9])
+  rw [exp_le_exp]
+  have he := (abs_le.mp hp).2
+  rw [Set.mem_uIcc] at hc
+  rcases hc with h|h <;> linarith
+
+def expJet (t d : ℝ) := exp t + exp t*d + exp t*d^2/2
+
+lemma exp_jet (p : ℝ) (hp : |p| ≤ 1) :
+    ∃ u : ℝ, |u| ≤ 3 ∧ exp p = 1 + p + p^2/2 + p^3*u/6 := by
+  have hf (t : ℝ) : HasDerivAt (fun x => expJet x (p-x))
+      (exp t * ((p-t)^2/2)) t := by
+    have h := (hasDerivAt_id' t).const_sub p
+    convert! (((Real.hasDerivAt_exp t).fun_add
+      ((Real.hasDerivAt_exp t).fun_mul h)).fun_add
+      (((Real.hasDerivAt_exp t).fun_mul (h.pow 2)).div_const 2)) using 1
+    norm_num
+    ring
+  have hg (t : ℝ) : HasDerivAt (fun x => -(p-x)^3/6) ((p-t)^2/2) t := by
+    convert! (((((hasDerivAt_id' t).const_sub p).pow 3).neg).div_const 6) using 1
+    norm_num
+    ring
+  obtain ⟨c,hc,he⟩ := remainder_point _ _ exp (fun t => (p-t)^2/2) p 0 hf hg
+    (by intro t ht; exact div_ne_zero (pow_ne_zero _ (sub_ne_zero.mpr ht)) (by norm_num))
+  refine ⟨exp c,?_,?_⟩
+  · exact jet_bound hp hc
+  · norm_num [expJet] at he
+    linarith only [he]
+
+def coshJet (t d : ℝ) := cosh t + sinh t*d + cosh t*d^2/2 + sinh t*d^3/6 + cosh t*d^4/24 + sinh t*d^5/120
+
+lemma cosh_jet (p : ℝ) (hp : |p| ≤ 1) :
+    ∃ u : ℝ, |u| ≤ 3 ∧ cosh p = 1 + p^2/2 + p^4/24 + p^6*u/720 := by
+  have hf (t : ℝ) : HasDerivAt (fun x => coshJet x (p-x))
+      (cosh t * ((p-t)^5/120)) t := by
+    have h := (hasDerivAt_id' t).const_sub p
+    convert! ((((((Real.hasDerivAt_cosh t).fun_add
+      ((Real.hasDerivAt_sinh t).fun_mul h)).fun_add
+      (((Real.hasDerivAt_cosh t).fun_mul (h.pow 2)).div_const 2)).fun_add
+      (((Real.hasDerivAt_sinh t).fun_mul (h.pow 3)).div_const 6)).fun_add
+      (((Real.hasDerivAt_cosh t).fun_mul (h.pow 4)).div_const 24)).fun_add
+      (((Real.hasDerivAt_sinh t).fun_mul (h.pow 5)).div_const 120)) using 1
+    norm_num
+    ring
+  have hg (t : ℝ) : HasDerivAt (fun x => -(p-x)^6/720) ((p-t)^5/120) t := by
+    convert! (((((hasDerivAt_id' t).const_sub p).pow 6).neg).div_const 720) using 1
+    norm_num
+    ring
+  obtain ⟨c,hc,he⟩ := remainder_point _ _ cosh (fun t => (p-t)^5/120) p 0 hf hg
+    (by intro t ht; exact div_ne_zero (pow_ne_zero _ (sub_ne_zero.mpr ht)) (by norm_num))
+  refine ⟨cosh c,?_,?_⟩
+  · have hc' : -c ∈ Set.uIcc 0 (-p) := by
+      rw [Set.mem_uIcc] at hc ⊢
+      rcases hc with h|h
+      · right; constructor <;> linarith
+      · left; constructor <;> linarith
+    have h1 := abs_le.mp (jet_bound hp hc)
+    have h2 := abs_le.mp (jet_bound (p := -p) (by rwa [abs_neg]) hc')
+    rw [cosh_eq, abs_le]
+    constructor <;> linarith
+  · norm_num [coshJet] at he
+    linarith only [he]
+
+def sinhJet (t d : ℝ) := sinh t + cosh t*d + sinh t*d^2/2 + cosh t*d^3/6 + sinh t*d^4/24
+
+lemma sinh_jet (p : ℝ) (hp : |p| ≤ 1) :
+    ∃ u : ℝ, |u| ≤ 3 ∧ sinh p = p + p^3/6 + p^5*u/120 := by
+  have hf (t : ℝ) : HasDerivAt (fun x => sinhJet x (p-x))
+      (cosh t * ((p-t)^4/24)) t := by
+    have h := (hasDerivAt_id' t).const_sub p
+    convert! (((((Real.hasDerivAt_sinh t).fun_add
+      ((Real.hasDerivAt_cosh t).fun_mul h)).fun_add
+      (((Real.hasDerivAt_sinh t).fun_mul (h.pow 2)).div_const 2)).fun_add
+      (((Real.hasDerivAt_cosh t).fun_mul (h.pow 3)).div_const 6)).fun_add
+      (((Real.hasDerivAt_sinh t).fun_mul (h.pow 4)).div_const 24)) using 1
+    norm_num
+    ring
+  have hg (t : ℝ) : HasDerivAt (fun x => -(p-x)^5/120) ((p-t)^4/24) t := by
+    convert! (((((hasDerivAt_id' t).const_sub p).pow 5).neg).div_const 120) using 1
+    norm_num
+    ring
+  obtain ⟨c,hc,he⟩ := remainder_point _ _ cosh (fun t => (p-t)^4/24) p 0 hf hg
+    (by intro t ht; exact div_ne_zero (pow_ne_zero _ (sub_ne_zero.mpr ht)) (by norm_num))
+  refine ⟨cosh c,?_,?_⟩
+  · have hc' : -c ∈ Set.uIcc 0 (-p) := by
+      rw [Set.mem_uIcc] at hc ⊢
+      rcases hc with h|h
+      · right; constructor <;> linarith
+      · left; constructor <;> linarith
+    have h1 := abs_le.mp (jet_bound hp hc)
+    have h2 := abs_le.mp (jet_bound (p := -p) (by rwa [abs_neg]) hc')
+    rw [cosh_eq, abs_le]
+    constructor <;> linarith
+  · norm_num [sinhJet] at he
+    linarith only [he]
+
+def expo (x e p : ℝ) := -p - x*p^2/6 + x^2*(p/12-p^3/15) + x^3*e
+def quart (x p : ℝ) := pol p + x*lin p + x^2*(9/4)
+def sample (x e p : ℝ) := exp (expo x e p) * quart x p
+
+lemma expo_split (x e z b d c : ℝ) (hc : c^2 = x*d) :
+    let v := z+b*x
+    let A0 := -b-z*z/6
+    let A1 := -(b*(v+z)+d)/6+v/12-v*(v*v+3*x*d)/15+x*e
+    let B1 := -v/3+x*(1/12-(3*(v*v)+x*d)/15)
+    expo x e (v+c) = -z+x*(A0+x*A1)+c*(-1+x*B1) := by
+  unfold expo
+  dsimp only
+  linear_combination (-x/6-x^2*(3*(z+b*x)+c)/15)*hc
+
+lemma quart_split (x z b D T c : ℝ) (hc : c^2 = x*(D+x*T)) :
+    let P := 4*(z*z)-12*z+3
+    let E0 := (8*z-12)*b+4*D+14*z-6
+    let E1 := 4*(b*b)+4*T+14*b+9/4
+    quart x (z+b*x+c) = P+x*(E0+x*E1)+c*(8*z-12+x*(8*b+14)) := by
+  unfold quart pol lin
+  dsimp only
+  linear_combination 4*hc
+
+lemma mean_exp (z y u V W : ℝ) :
+    (exp (-z+y+u)*(V+W)+exp (-z+y+(-u))*(V+(-W)))/2 =
+    exp (-z)*exp y*(V*cosh u+W*sinh u) := by
+  rw [cosh_eq,sinh_eq,exp_add,exp_add,exp_add,exp_add]
+  ring
+
+lemma cosh_expand (x d D T B B1 i c : ℝ) (hc : c^2 = x*d)
+    (hd : d = D+x*T) (hb : B = -1+x*B1)
+    (hi : cosh (c*B) = 1+(c*B)^2/2+(c*B)^4/24+(c*B)^6*i/720) :
+    cosh (c*B) = 1+x*D/2+x^2*((T+d*B1*(B-1))/2+
+      (d*d)*((B*B)*(B*B))/24*(1+x*d*(B*B)*i/30)) := by
+  rw [hi,show (c*B)^6 = ((c*B)^2)^3 by ring, show (c*B)^4 = ((c*B)^2)^2 by ring,
+    mul_pow, hc]
+  linear_combination x/2*hd + x*d*(B-1)/2*hb
+
+lemma sinh_expand (x d B j c : ℝ) (hc : c^2 = x*d)
+    (hj : sinh (c*B) = c*B+(c*B)^3/6+(c*B)^5*j/120) :
+    sinh (c*B) = c*B*(1+x*(d*(B*B)/6*(1+x*d*(B*B)*j/20))) := by
+  rw [hj,show (c*B)^5 = ((c*B)^2)^2*(c*B) by ring,
+    show (c*B)^3 = (c*B)^2*(c*B) by ring, mul_pow,hc]
+  ring
+
+lemma exp_expand (x A A0 A1 k : ℝ) (ha : A = A0+x*A1)
+    (hk : exp (x*A) = 1+x*A+(x*A)^2/2+(x*A)^3*k/6) :
+    exp (x*A) = 1+x*A0+x^2*(A1+(A*A)/2*(1+x*A*k/3)) := by
+  rw [hk]
+  linear_combination x*ha
+
+lemma inside_expand (x d D T B B1 c P E E0 E1 O O0 O1 F G : ℝ) (hc : c^2 = x*d)
+    (hd : d = D+x*T) (hb : B = -1+x*B1)
+    (he : E = E0+x*E1) (ho : O = O0+x*O1) :
+    let M := E0+P*D/2-D*O0
+    let N := E1+E*D/2+(P+x*E)*F-T*O0+d*(B1*O-O1+B*O*G)
+    (P+x*E)*(1+x*D/2+x^2*F)+c*O*(c*B*(1+x*G)) = P+x*(M+x*N) := by
+  dsimp only
+  linear_combination x*he + O*B*(1+x*G)*hc + x*d*O*hb - x*d*ho - x*O0*hd
+
+lemma outer_expand (x A0 H P M N : ℝ) :
+    (1+x*A0+x^2*H)*(P+x*(M+x*N)) =
+    P+x*(M+A0*P)+x^2*(N+A0*(M+x*N)+H*(P+x*(M+x*N))) := by ring
+
+def localX (z x b D : ℝ) := leading z + x*(lead1 z*b + lead2 z*D/2 + corr z)
+
+lemma localX_eq (z x b D : ℝ) :
+    let P := 4*(z*z)-12*z+3
+    let M := (8*z-12)*b+4*D+14*z-6+P*D/2-D*(8*z-12)
+    exp (-z)*(P+x*(M+(-b-z*z/6)*P)) = localX z x b D := by
+  unfold localX leading lead1 lead2 corr lin pol
+  dsimp only
+  ring
+
+open Bounds
+
+set_option maxHeartbeats 1500000 in
+lemma sample_pair {bnd : Box} {z b D T x e c : ℝ}
+    (h : ApproxBox bnd z b D T x e) (hc : c^2 = x*(D+x*T)) :
+    ∃ R : ℝ, Fits bnd R ∧
+      (sample x e (z+b*x+c)+sample x e (z+b*x-c))/2 =
+      localX z x b D + exp (-z)*x^2*R := by
+  let d := D+x*T
+  let v := z+b*x
+  let A0 := -b-z*z/6
+  let A1 := -(b*(v+z)+d)/6+v/12-v*(v*v+3*x*d)/15+x*e
+  let B1 := -v/3+x*(1/12-(3*(v*v)+x*d)/15)
+  let A := A0+x*A1
+  let B := -1+x*B1
+  let P := 4*(z*z)-12*z+3
+  let E0 := (8*z-12)*b+4*D+14*z-6
+  let E1 := 4*(b*b)+4*T+14*b+9/4
+  let E := E0+x*E1
+  let O0 := 8*z-12
+  let O1 := 8*b+14
+  let O := O0+x*O1
+  let u := x*d*(B*B)
+  let F (i : ℝ) := (T+d*B1*(B-1))/2+(d*d)*((B*B)*(B*B))/24*(1+u*i/30)
+  let G (j : ℝ) := d*(B*B)/6*(1+u*j/20)
+  let H (k : ℝ) := A1+(A*A)/2*(1+x*A*k/3)
+  let M := E0+P*D/2-D*O0
+  let N (i j : ℝ) := E1+E*D/2+(P+x*E)*F i-T*O0+d*(B1*O-O1+B*O*G j)
+  let R (i j k : ℝ) := N i j+A0*(M+x*N i j)+H k*(P+x*(M+x*N i j))
+  have hcpt (i j k : ℝ) :
+      compute Nat.cast fdiv z b D T x e i j k = (x*A,u,R i j k) := by
+    simp only [compute,fdiv,Nat.cast_ofNat,Nat.cast_one]
+    rfl
+  have h₀ := h 0 0 0 (by norm_num) (by norm_num) (by norm_num)
+  rw [hcpt] at h₀
+  have hB : |c*B| ≤ 1 := by
+    have hle : (c*B)^2 ≤ 1 := by rw [mul_pow,hc,pow_two B]; exact h₀.2.1
+    rw [abs_le]
+    constructor <;> nlinarith
+  obtain ⟨i,hi,hi'⟩ := cosh_jet _ hB
+  obtain ⟨j,hj,hj'⟩ := sinh_jet _ hB
+  obtain ⟨k,hk,hk'⟩ := exp_jet (x*A) h₀.1
+  have hr := h i j k hi hj hk
+  rw [hcpt] at hr
+  refine ⟨R i j k,hr.2.2,?_⟩
+  have hp (y : ℝ) (hy : y^2 = x*d) :
+      sample x e (v+y) = exp (-z+x*A+y*B)*(P+x*E+y*O) :=
+    congrArg₂ (· * ·) (congrArg exp (expo_split x e z b d y hy)) (quart_split x z b D T y hy)
+  rw [sub_eq_add_neg (z+b*x),hp c hc,hp (-c) (by rwa [neg_sq]), neg_mul, neg_mul,
+      mean_exp, cosh_expand x d D T B B1 i c hc rfl rfl hi',
+      sinh_expand x d B j c hc hj',exp_expand x A A0 A1 k rfl hk']
+  have he := inside_expand x d D T B B1 c P E E0 E1 O O0 O1 (F i) (G j) hc rfl rfl rfl rfl
+  change exp (-z)*(1+x*A0+x^2*H k)*
+    ((P+x*E)*(1+x*D/2+x^2*F i)+c*O*(c*B*(1+x*G j))) = _
+  rw [he,mul_assoc,outer_expand, mul_add,localX_eq z x b D]
+  rw [← mul_assoc]
+
+lemma small_log {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1/6) :
+    exp (-(2*v+2*v^3/3+2*v^5/5)-2*v^7/5) ≤ (1-v)/(1+v) := by
+  rw [ratio_exp hv (by linarith), exp_le_exp]
+  have he := Real.log_div_le_sum_range_add hv (by linarith) 4
+  norm_num [sum_range_succ] at he
+  have hb : 2*(v^9/(1-v^2)) ≤ v^7/10 := by
+    rw [← mul_div_assoc, div_le_iff₀ (by nlinarith : 0 < 1-v^2)]
+    linarith only [mul_le_mul_of_nonneg_left (show 2*v^2 ≤ (1-v^2)/10 by nlinarith)
+      (show 0 ≤ v^7 by positivity)]
+  linarith [show 0 ≤ v^7 by positivity]
+
+lemma seventh_tight (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
+    k^8/20/m^7 + 2*(gap m k)^7/5 ≤ (k+1)^8/20/m^7 := by
+  unfold gap
+  field_simp
+  norm_num
+  linarith only [show 0 ≤ k^6 by positivity,show 0 ≤ k^5 by positivity,
+    show 0 ≤ k^4 by positivity,show 0 ≤ k^3 by positivity, sq_nonneg k,hk]
+
+lemma ratio_refined (n k : ℕ) (hk : 6*(k:ℝ) ≤ width n) :
+    exp (-loss2 (width n) k - (k:ℝ)^8/20/(width n)^7) ≤ ratio n k := by
+  have hm := width_pos n
+  induction k with
+  | zero => simp [loss2, loss, qarg]
+  | succ k ih =>
+    rw [Nat.cast_succ] at hk
+    rw [ratio_step, Nat.cast_succ, loss2_step _ _ hm]
+    have hv : 0 ≤ gap (width n) k := by unfold gap; positivity
+    have hv' : gap (width n) k ≤ 1/6 := by rw [gap, div_le_iff₀ hm]; linarith
+    refine le_trans ?_ (mul_le_mul (ih (by linarith)) (small_log hv hv')
+      (exp_pos _).le (ratio_nonneg _ _))
+    rw [← exp_add, exp_le_exp]
+    linarith only [seventh_tight _ _ hm (Nat.cast_nonneg (α := ℝ) k)]
+
+lemma ratio_pair (n k : ℕ) {p x U : ℝ} (hn : 3800 ≤ width n)
+    (hx : x = (width n)⁻¹) (hp : p = qarg (width n) k)
+    (hu : p ≤ U) (hu' : 36*U ≤ width n) :
+    exp (expo x (-U^4/20-1) p) ≤ ratio n k ∧ ratio n k ≤ exp (expo x (U^2) p) := by
+  have hm := width_pos n
+  have hx0 : 0 < x := hx.symm ▸ inv_pos.mpr hm
+  have hx1 : x ≤ 1/3800 := by rw [hx,inv_eq_one_div]; gcongr
+  have hpp : 0 ≤ p := by rw [hp,qarg]; positivity
+  have hk : 6*(k:ℝ) ≤ width n := by
+    have h : p ≤ width n/36 := by linarith
+    rw [hp,qarg,div_le_iff₀ hm] at h
+    nlinarith [Nat.cast_nonneg (α := ℝ) k]
+  have he (b : ℝ) :
+      -loss2 (width n) k - b*(k:ℝ)^8/(width n)^7 =
+      expo x (p^2/12-7*p*x/240-b*p^4) p := by
+    rw [loss2_cast _ _ b hm,← hp,expo,hx,logFix]
+    field_simp
+    ring
+  have hf {u v : ℝ} (huv : u ≤ v) : exp (expo x u p) ≤ exp (expo x v p) := by
+    rw [exp_le_exp,expo,expo]
+    gcongr
+  constructor
+  · refine le_trans ?_ (ratio_refined n k hk)
+    rw [show (k:ℝ)^8/20 = (1/20)*(k:ℝ)^8 by ring,he]
+    apply hf
+    linarith only [pow_le_pow_left₀ hpp hu 4, sq_nonneg p,show 7*p*x/240 ≤ 1 by
+      rw [hx]; field_simp; linarith]
+  · refine le_trans (ratio_sandwich n k (by linarith [Nat.cast_nonneg (α := ℝ) k])).2 ?_
+    have h := he 0
+    rw [zero_mul,zero_div,sub_zero] at h
+    rw [h]
+    apply hf
+    nlinarith [pow_le_pow_left₀ hpp hu 2]
+
+structure Sharp (s m L : ℝ) : Prop extends Window s m L where
+  smin : sLo ≤ s
+  smax : s ≤ sHi
+  mmin : 3800 ≤ m
+  Lmin : 103 ≤ L
+
+lemma Sharp.arg {s m L a r : ℝ} (h : Sharp s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+    5/2*a^2 ≤ qarg m (a*L+r) ∧ qarg m (a*L+r) ≤ 3*a^2 := by
+  have hm : 0 < m := by linarith [h.mmin]
+  have hl := h.Lmin
+  have h₁ := h.smin
+  have h₂ := h.smax
+  unfold sLo at h₁
+  unfold sHi at h₂
+  have he := abs_le.mp h.near
+  have h₃ : 2.6*m ≤ L^2 := by nlinarith [h.mmin]
+  have h₄ : L^2 ≤ 2.75*m := by nlinarith [h.mmin]
+  rw [abs_le] at hr
+  have hh : 0.99*a*L ≤ a*L+r := by nlinarith
+  have hh' : a*L+r ≤ 1.01*a*L := by nlinarith
+  have hh₀ : 0 ≤ 0.99*a*L := by nlinarith
+  rw [qarg,le_div_iff₀ hm,div_le_iff₀ hm]
+  constructor
+  · refine le_trans ?_ (pow_le_pow_left₀ hh₀ hh 2)
+    linarith only [mul_le_mul_of_nonneg_left h₃ (sq_nonneg a),
+      mul_nonneg (sq_nonneg a) hm.le]
+  · refine (pow_le_pow_left₀ (hh₀.trans hh) hh' 2).trans ?_
+    linarith only [mul_le_mul_of_nonneg_left h₄ (sq_nonneg a),
+      mul_nonneg (sq_nonneg a) hm.le]
+
+lemma quart_nonneg {x p : ℝ} (hx : 0 ≤ x) (hp : 3 ≤ p) : 0 ≤ quart x p := by
+  unfold quart pol lin
+  nlinarith [mul_nonneg hx (show 0 ≤ 14*p-6 by linarith)]
+
+lemma ratio_weight {n k : ℕ} {x p U : ℝ} (hn : 3800 ≤ width n)
+    (hx : x = (width n)⁻¹) (hp : p = qarg (width n) k)
+    (hu : p ≤ U) (hu' : 36*U ≤ width n) :
+    (0 ≤ quart x p →
+      sample x (-U^4/20-1) p ≤ kernel n k ∧ kernel n k ≤ sample x (U^2) p) ∧
+    (quart x p ≤ 0 →
+      sample x (U^2) p ≤ kernel n k ∧ kernel n k ≤ sample x (-U^4/20-1) p) := by
+  obtain ⟨h₁,h₂⟩ := ratio_pair n k hn hx hp hu hu'
+  have he : kernel n k = ratio n k * quart x p := by
+    rw [kernel_eq n k (width n) p rfl hp,hx,quart]
+    ring
+  rw [he,sample,sample]
+  exact ⟨fun h => ⟨mul_le_mul_of_nonneg_right h₁ h,mul_le_mul_of_nonneg_right h₂ h⟩,
+    fun h => ⟨mul_le_mul_of_nonpos_right h₂ h,mul_le_mul_of_nonpos_right h₁ h⟩⟩
+
+lemma real_pair_sandwich {s L a r x : ℝ} {n k l : ℕ}
+    (h : Sharp s (width n) L) (hx : x = (width n)⁻¹)
+    (ha : 1 ≤ a) (ha' : 36*(3*a^2) ≤ width n) (hr : |r| ≤ a) (hr' : 2 ≤ a ∨ r = 0)
+    (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
+    let U := 3*a^2
+    let p := qarg (width n) k
+    let q := qarg (width n) l
+    let f := fun e => (sample x e p+sample x e q)/2
+    let y := (kernel n k+kernel n l)/2
+    (f (-U^4/20-1) ≤ y ∧ y ≤ f (U^2)) ∨ (f (U^2) ≤ y ∧ y ≤ f (-U^4/20-1)) := by
+  intro U p q f y
+  have hu : 36*U ≤ width n := ha'
+  have hp : 5/2*a^2 ≤ p ∧ p ≤ U := by unfold p; rw [hk]; exact h.arg ha hr
+  have hq : 5/2*a^2 ≤ q ∧ q ≤ U := by
+    unfold q
+    rw [hl,sub_eq_add_neg]
+    exact h.arg ha (by rwa [abs_neg])
+  have h₁ := ratio_weight (k := k) h.mmin hx (show p = _ from rfl) hp.2 hu
+  have h₂ := ratio_weight (k := l) h.mmin hx (show q = _ from rfl) hq.2 hu
+  have hx' : 0 ≤ x := hx.symm ▸ (inv_pos.mpr (width_pos n)).le
+  have he : (0 ≤ quart x p ∧ 0 ≤ quart x q) ∨ (quart x p ≤ 0 ∧ quart x q ≤ 0) := by
+    rcases hr' with ht|ht
+    · exact .inl ⟨quart_nonneg hx' (by nlinarith [hp.1]),quart_nonneg hx' (by nlinarith [hq.1])⟩
+    · have he : p = q := by unfold p q; rw [hk,hl,ht,add_zero,sub_zero]
+      rw [he]
+      rcases le_total 0 (quart x q) with hd|hd
+      · exact .inl ⟨hd,hd⟩
+      · exact .inr ⟨hd,hd⟩
+  dsimp only [f,y,U]
+  rcases he with h'|h'
+  · left
+    exact ⟨by linarith only [h₁.1 h'.1,h₂.1 h'.2], by linarith only [h₁.1 h'.1,h₂.1 h'.2]⟩
+  · right
+    exact ⟨by linarith only [h₁.2 h'.1,h₂.2 h'.2], by linarith only [h₁.2 h'.1,h₂.2 h'.2]⟩
+
+lemma fit_sandwich {b : Box} {u v y : ℝ} (hu : Fits b u) (hv : Fits b v)
+    (h : u ≤ y ∧ y ≤ v) : Fits b y :=
+  ⟨hu.1.trans (mul_le_mul_of_nonneg_right h.1 S_pos.le),
+    (mul_le_mul_of_nonneg_right h.2 S_pos.le).trans hv.2⟩
+
+def normalizeAt (s m : ℝ) := m^2 / exp (-s)
+
+lemma scaled_sample {s m L : ℝ} {a r : ℕ} {sb wb xb mb : Box}
+    (h : Sharp s m L) (hs : Fits sb s) (hw : Fits wb (L^2-s*m)) (hx : Fits xb m⁻¹)
+    (hmul : Fits mb (exp (-((a:ℝ)^2*s))/exp (-s))) (hsa : passes (boxes sb wb xb a r))
+    {e : ℝ} (he : Fits (errBox a) e) :
+    Fits (mb*(boxes sb wb xb a r).2.2)
+      (normalizeAt s m*((sample m⁻¹ e (qarg m (a*L+r))+
+        sample m⁻¹ e (qarg m (a*L-r)))/2-localApprox s m L a r)) := by
+  have hm : 0 < m := by linarith [h.mmin]
+  let z := (a:ℝ)^2*s
+  let b := (a:ℝ)^2*(L^2-s*m)+(r:ℝ)^2
+  let c := 2*a*L*r/m
+  let D := 4*z*(r:ℝ)^2
+  let T := 4*((a:ℝ)^2*(L^2-s*m))*(r:ℝ)^2
+  have hc : c^2 = m⁻¹*(D+m⁻¹*T) := by
+    dsimp [c,D,T,z]
+    field_simp
+    ring
+  obtain ⟨R,hR,hr⟩ := sample_pair (box_approx hsa hs hw hx he) hc
+  have hp : qarg m (a*L+r) = z+b*m⁻¹+c := by
+    unfold qarg
+    dsimp [z,b,c]
+    field_simp
+    ring
+  have hq : qarg m (a*L-r) = z+b*m⁻¹-c := by
+    unfold qarg
+    dsimp [z,b,c]
+    field_simp
+    ring
+  have hlocal : localApprox s m L a r = localX z m⁻¹ b D := by
+    unfold localApprox drift localTerm localX
+    dsimp [D,b,z]
+    ring
+  rw [hp,hq,hlocal,hr,add_sub_cancel_left]
+  convert! hmul.mul hR using 1
+  unfold normalizeAt
+  field_simp
+
+lemma paired_box {s L : ℝ} {a r n k l : ℕ} {sb wb xb mb : Box}
+    (h : Sharp s (width n) L) (hsc : Fits sb s) (hw : Fits wb (L^2-s*width n))
+    (hx : Fits xb (width n)⁻¹) (hmul : Fits mb (exp (-((a:ℝ)^2*s))/exp (-s)))
+    (hsa : passes (boxes sb wb xb a r)) (ha : 36*(3*(a:ℝ)^2) ≤ width n) (hr : r < a)
+    (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
+    Fits (mb*(boxes sb wb xb a r).2.2)
+      (normalizeAt s (width n)*((kernel n k+kernel n l)/2-localApprox s (width n) L a r)) := by
+  have ha' : 1 ≤ a := by omega
+  have e1 := scaled_sample h hsc hw hx hmul hsa (err_fits a le_rfl (by
+    linarith only [sq_nonneg (3*(a:ℝ)^2), show 0 ≤ (3*(a:ℝ)^2)^4 by positivity]))
+  have e2 := scaled_sample h hsc hw hx hmul hsa (err_fits a (by
+    linarith only [sq_nonneg (3*(a:ℝ)^2), show 0 ≤ (3*(a:ℝ)^2)^4 by positivity]) le_rfl)
+  rw [← hk,← hl] at e1 e2
+  have hre : 2 ≤ (a:ℝ) ∨ (r:ℝ) = 0 := by exact_mod_cast (by omega : 2 ≤ a ∨ r = 0)
+  have hrr : |(r:ℝ)| ≤ a := by rw [abs_of_nonneg (by positivity)]; exact_mod_cast hr.le
+  have hs := real_pair_sandwich h rfl (by exact_mod_cast ha') ha hrr hre hk hl
+  have hp : 0 ≤ normalizeAt s (width n) := by unfold normalizeAt; positivity
+  rcases hs with h'|h'
+  · apply fit_sandwich e1 e2
+    exact ⟨mul_le_mul_of_nonneg_left (sub_le_sub h'.1 le_rfl) hp,
+      mul_le_mul_of_nonneg_left (sub_le_sub h'.2 le_rfl) hp⟩
+  · apply fit_sandwich e2 e1
+    exact ⟨mul_le_mul_of_nonneg_left (sub_le_sub h'.1 le_rfl) hp,
+      mul_le_mul_of_nonneg_left (sub_le_sub h'.2 le_rfl) hp⟩
+
+def measured (s : ℝ) (n h j : ℕ) :=
+  normalizeAt s (width n) * (block n h j - model s (width n) (h+2) (j+1))
+
+def piece (s : ℝ) (n h j r : ℕ) :=
+  normalizeAt s (width n)*((kernel n ((j+1)*(h+2)+r)+kernel n ((j+1)*(h+2)-r))/2 -
+    localApprox s (width n) (h+2) (j+1) r)
+
+lemma piece_fits {s : ℝ} {t n h : ℕ} (hw : Sharp s (width n) (h+2))
+    (hb : Fits (wBox t) (((h:ℝ)+2)^2-s*width n)) (hv : valid t)
+    (j r : ℕ) (hj : j ≤ 3) (hr : r ≤ j) :
+    Fits (unitBox t (j+1) r) (piece s n h j r) := by
+  unfold piece
+  rw [show (j:ℝ)+1 = ((j+1:ℕ):ℝ) by push_cast; rfl]
+  have he : 36*(3*((j+1:ℕ):ℝ)^2) ≤ width n := by
+    have hj' : ((j+1:ℕ):ℝ) ≤ 4 := by exact_mod_cast (show j+1 ≤ 4 by omega)
+    nlinarith [hw.mmin, Nat.cast_nonneg (α := ℝ) (j+1)]
+  apply paired_box hw (scale_fits hw.smin hw.smax) hb
+    (x_fits (inv_pos.mpr (width_pos n)) (by rw [inv_eq_one_div]; gcongr; exact hw.mmin))
+    (mult_fits hw.smin hw.smax (by omega : 1 ≤ j+1) (by omega))
+    (hv.safe_at (by omega : j+1 ≤ 4) (by omega : r < j+1)) he (by omega)
+  · push_cast; ring
+  · have hh := Nat.le_mul_of_pos_right (j+1) (by omega : 0 < h+2)
+    rw [Nat.cast_sub (by omega)]
+    push_cast; ring
+
+lemma measured_eq (s : ℝ) (n h j : ℕ) :
+    measured s n h j =
+    ∑ u ∈ range (j+1), ∑ v ∈ range (j+1), piece s n h j (u-v+(v-u)) := by
+  rw [measured,block_avg,show (j:ℝ)+1 = ((j+1:ℕ):ℝ) by simp, ← sum_local,
+    ← sum_sub_distrib,mul_sum]
+  apply sum_congr rfl
+  intro u hu
+  rw [← sum_sub_distrib,mul_sum]
+  apply sum_congr rfl
+  intro v hv
+  unfold piece
+  rw [Nat.cast_succ]
+  have hl : localApprox s (width n) (h+2) (j+1) ((u:ℝ)-v) =
+      localApprox s (width n) (h+2) (j+1) (u-v+(v-u) : ℕ) := by
+    have he : ((u:ℝ)-v)^2 = ((u-v+(v-u) : ℕ):ℝ)^2 := by
+      rcases le_total u v with ht|ht
+      · rw [Nat.sub_eq_zero_of_le ht,zero_add,Nat.cast_sub ht]
+        ring
+      · rw [Nat.sub_eq_zero_of_le ht,add_zero,Nat.cast_sub ht]
+    unfold localApprox drift
+    rw [he]
+  rw [hl]
+  unfold offset
+  rcases le_total u v with ht|ht
+  · rw [show (j+1)*(h+2)+u-v = (j+1)*(h+2)-(u-v+(v-u)) by omega,
+        show (j+1)*(h+2)+v-u = (j+1)*(h+2)+(u-v+(v-u)) by omega,add_comm (kernel _ _)]
+  · rw [show (j+1)*(h+2)+u-v = (j+1)*(h+2)+(u-v+(v-u)) by omega,
+        show (j+1)*(h+2)+v-u = (j+1)*(h+2)-(u-v+(v-u)) by omega]
+
+lemma head_fits {s : ℝ} {t n h : ℕ} (hw : Sharp s (width n) (h+2))
+    (hb : Fits (wBox t) (((h:ℝ)+2)^2-s*width n)) (hv : valid t) :
+    Fits (headBox t) (∑ j ∈ range 4, measured s n h j) := by
+  have h₁ := piece_fits hw hb hv
+  let p := fun j r => piece s n h j r
+  have he : ∑ j ∈ range 4, measured s n h j =
+      p 0 0 + (2*p 1 0 + 2*p 1 1) + (3*p 2 0 + 4*p 2 1 + 2*p 2 2) +
+      (4*p 3 0 + 6*p 3 1 + 4*p 3 2 + 2*p 3 3) := by
+    norm_num [sum_range_succ,measured_eq,p]
+    ring
+  rw [he]
+  have h₂ : Fits (whole 2) 2 := by simpa using Fits.whole 2
+  have h₃ : Fits (whole 3) 3 := by simpa using Fits.whole 3
+  have h₄ : Fits (whole 4) 4 := by simpa using Fits.whole 4
+  have h₆ : Fits (whole 6) 6 := by simpa using Fits.whole 6
+  have h₁' := h₁ 0 0 (by decide) (by decide)
+  have b₁ := (h₂.mul (h₁ 1 0 (by decide) (by decide))).add (h₂.mul (h₁ 1 1 (by decide) (by decide)))
+  have b₂ := ((h₃.mul (h₁ 2 0 (by decide) (by decide))).add
+    (h₄.mul (h₁ 2 1 (by decide) (by decide)))).add (h₂.mul (h₁ 2 2 (by decide) (by decide)))
+  have b₃ := (((h₄.mul (h₁ 3 0 (by decide) (by decide))).add
+    (h₆.mul (h₁ 3 1 (by decide) (by decide)))).add
+    (h₄.mul (h₁ 3 2 (by decide) (by decide)))).add (h₂.mul (h₁ 3 3 (by decide) (by decide)))
+  exact ((h₁'.add b₁).add b₂).add b₃
+
+open Bounds
+
+def sharpWeight (a : ℝ) := exp (-(5/2*a^2))
+def sharpCost (a : ℝ) := 6000*a^2*(radius a)^6*sharpWeight a
+
+lemma Sharp.weight {s m L a : ℝ} (h : Sharp s m L) : exp (-(a^2*s)) ≤ sharpWeight a := by
+  unfold sharpWeight
+  rw [exp_le_exp]
+  have hs := h.smin
+  unfold sLo at hs
+  linarith only [mul_le_mul_of_nonneg_left (show 5/2 ≤ s by linarith) (sq_nonneg a)]
+
+variable {s m L a r : ℝ}
+
+lemma sharp_kernel_window {n k : ℕ} (hm : m = width n) (h : Sharp s m L)
+    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) :
+    |kernel n k - approx (a^2*s) m (drift s m L a r/m + tilt m L a r)| ≤
+      5000*(radius a)^6*sharpWeight a/m^2 := by
+  have hp : 0 < m := by linarith [h.ml]
+  have he : qarg m (a*L+r) - a^2*s = drift s m L a r/m + tilt m L a r := by
+    unfold qarg drift tilt
+    field_simp
+    ring
+  rw [← he, approx]
+  obtain ⟨h₁,h₂,_⟩ := center_range h.toWindow ha
+  exact kernel_taylor n k hm (by rw [hk]) (radius_ge ha) (arg_range h.toWindow ha hr).2 h₁ h₂
+    (exp_le_exp.mpr (neg_le_neg (h.arg ha hr).1)) h.weight (by rw [he]; exact deviation h.toWindow ha hr)
+
+
+lemma sharp_pair_estimate {n k l : ℕ} (hm : m = width n) (h : Sharp s m L)
+    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
+    |(kernel n k + kernel n l)/2 - localApprox s m L a r| ≤
+      6000*(radius a)^6*sharpWeight a/m^2 := by
+  have hp : 0 < m := by linarith [h.ml]
+  have hu := sharp_kernel_window hm h ha hr hk
+  have hv := sharp_kernel_window (k := l) (r := -r) hm h ha (by rwa [abs_neg]) (by rw [hl]; ring)
+  rw [show drift s m L a (-r) = drift s m L a r by unfold drift; rw [neg_sq],
+      show tilt m L a (-r) = -tilt m L a r by unfold tilt; ring, ← sub_eq_add_neg] at hv
+  obtain ⟨hb,hc,ht⟩ := geom_bounds h.toWindow ha hr
+  obtain ⟨hz,hz',_⟩ := center_range h.toWindow ha
+  have he : m^2*(tilt m L a r)^2 = m*(4*(a^2*s)*r^2)+4*a^2*(L^2-s*m)*r^2 := by
+    unfold tilt
+    field_simp
+    ring
+  have hw := avg_bound (by linarith [h.ml]) he (radius_ge ha) hz hz' h.weight hb hc ht
+  unfold localApprox
+  rw [abs_le] at hu hv hw ⊢
+  simp only [div_eq_mul_inv] at hu hv hw ⊢
+  constructor <;> linarith only [hu, hv, hw]
+
+
+lemma sharp_block_estimate {n h j : ℕ} (hw : Sharp s (width n) (h+2)) :
+    |block n h j - model s (width n) (h+2) (j+1)| ≤ sharpCost (j+1)/(width n)^2 := by
+  rw [show (j:ℝ)+1 = ((j+1:ℕ):ℝ) by simp, block_avg, ← sum_local, ← sum_sub_distrib]
+  refine (abs_sum_le_sum_abs _ _).trans ?_
+  let a : ℝ := ((j+1:ℕ):ℝ)
+  let c := 6000*(radius a)^6*sharpWeight a/(width n)^2
+  have he : sharpCost a / (width n)^2 = ∑ _u ∈ range (j+1), ∑ _v ∈ range (j+1), c := by
+    simp only [sharpCost, sum_const, nsmul_eq_mul, card_range, c, a]
+    ring
+  rw [he]
+  apply sum_le_sum
+  intro u hu
+  rw [← sum_sub_distrib]
+  refine (abs_sum_le_sum_abs _ _).trans ?_
+  apply sum_le_sum
+  intro v hv
+  have hr : |(u:ℝ)-v| ≤ a := by
+    have hu' : (u:ℝ) < a := by unfold a; exact_mod_cast mem_range.mp hu
+    have hv' : (v:ℝ) < a := by unfold a; exact_mod_cast mem_range.mp hv
+    rw [abs_le]
+    constructor <;> linarith [Nat.cast_nonneg (α := ℝ) u, Nat.cast_nonneg (α := ℝ) v]
+  apply sharp_pair_estimate rfl hw (show 1 ≤ a by simp [a]) hr
+  · simpa [a] using offset_cast h j u v hv
+  · rw [offset_cast h j v u hu]
+    dsimp [a]
+    push_cast
+    ring
+
+
+
+lemma sharpCost_eq (a : ℝ) : sharpCost a = 6000000000*a^14*exp (-(5/2*a^2)) := by
+  unfold sharpCost radius sharpWeight
+  ring
+
+lemma sharp_tail (hs : s ≤ 3) (j : ℕ) :
+    sharpCost (j+5) ≤ exp (-s)/1000 * (1/2)^j := by
+  induction j with
+  | zero =>
+    rw [Nat.cast_zero, zero_add, pow_zero, mul_one, le_div_iff₀ (by norm_num : (0:ℝ)<1000),
+      sharpCost_eq]
+    have he := pow_le_pow_left₀ (by norm_num) exp_eight 7
+    rw [← exp_nat_mul] at he
+    norm_num at he
+    calc
+      _ ≤ exp (-(5/2*5^2)) * exp 56 := by
+        linarith only [mul_le_mul_of_nonneg_left he (exp_pos (-(5/2*5^2))).le,
+          exp_pos (-(5/2*5^2))]
+      _ ≤ _ := by rw [← exp_add, exp_le_exp]; linarith
+  | succ j ih =>
+    rw [Nat.cast_succ, show (j:ℝ)+1+5 = j+5+1 by ring, pow_succ (1/2:ℝ), ← mul_assoc]
+    let a := (j:ℝ)+5
+    have ha : 5 ≤ a := by simp [a]
+    have hb : a+1 ≤ 5/4*a := by linarith
+    have he : exp (-(5/2*(a+1)^2)) ≤ exp (-(5/2*a^2))/2900 := by
+      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2900)]
+      refine (mul_le_mul_of_nonneg_left exp_eight (exp_pos _).le).trans ?_
+      rw [← exp_add, exp_le_exp]
+      linarith
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right ih (by norm_num : (0:ℝ)≤1/2))
+    change sharpCost (a+1) ≤ sharpCost a * _
+    rw [sharpCost_eq,sharpCost_eq]
+    calc
+      _ ≤ 6000000000*(5/4*a)^14 * (exp (-(5/2*a^2))/2900) := by gcongr
+      _ ≤ _ := by linarith only [show 0 ≤ a^14*exp (-(5/2*a^2)) by positivity]
+
+lemma measured_tail {n h : ℕ} (hw : Sharp s (width n) (h+2)) (j : ℕ) :
+    |measured s n h (j+4)| ≤ 1/1000*(1/2)^j := by
+  have hm := width_pos n
+  have he := exp_pos (-s)
+  rw [measured,normalizeAt,abs_mul,abs_of_pos (by positivity : 0 < width n^2/exp (-s))]
+  refine (mul_le_mul_of_nonneg_left (sharp_block_estimate hw) (by positivity)).trans ?_
+  rw [Nat.cast_add,Nat.cast_ofNat,show (j:ℝ)+4+1 = j+5 by ring]
+  calc
+    _ = sharpCost (j+5)/exp (-s) := by field_simp
+    _ ≤ _ := by
+      rw [div_le_iff₀ he]
+      linarith only [sharp_tail hw.sr j]
+
+def slopeScale (s : ℝ) := -curvature s / exp (-s)
+def observed (s : ℝ) (n h : ℕ) := normalizeAt s (width n)*comparison n h
+def adjustment (s : ℝ) (n h : ℕ) := observed s n h - slopeScale s*scaled s n h
+
+lemma measured_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) :
+    HasSum (measured (K^2) n h) (adjustment (K^2) n h) := by
+  have he := ((block_sum n h hh hn).sub (model_sum hk hm (width n) (h+2))).mul_left
+    (normalizeAt (K^2) (width n))
+  have hw := width_pos n
+  convert! he using 1
+  unfold adjustment observed slopeScale scaled normalizeAt
+  have hu := shift_formula hk hm n h
+  field_simp
+  linear_combination -hu
+
+lemma effective_tail {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Sharp (K^2) (width n) (h+2)) :
+    |adjustment (K^2) n h - ∑ j ∈ range 4, measured (K^2) n h j| ≤ 1/500 := by
+  have he : HasSum (fun j : ℕ => measured (K^2) n h (j+4))
+      (adjustment (K^2) n h - ∑ j ∈ range 4, measured (K^2) n h j) := by
+    rw [hasSum_nat_add_iff]
+    convert! measured_sum hk hm hh hn using 1
+    ring
+  have hg := (hasSum_geometric_of_lt_one (r := (1:ℝ)/2) (by norm_num)
+    (by norm_num)).mul_left (1/1000)
+  have hl := hasSum_le (fun j => (abs_le.mp (measured_tail hw j)).1) hg.neg he
+  have hr := hasSum_le (fun j => (abs_le.mp (measured_tail hw j)).2) he hg
+  rw [abs_le]
+  constructor <;> linarith
+
+lemma slope_term_bound (hs : 8/3 ≤ s) (hs' : s ≤ 3) (ha : 3 ≤ a) :
+    |slopeTerm s a| ≤ 200*(a^10 * exp (-(a^2*s))) := by
+  have hu : 1 ≤ a := by linarith
+  have h₁ := pow_le_pow_right₀ hu (by decide : 4 ≤ 10)
+  have h₂ := pow_le_pow_right₀ hu (by decide : 6 ≤ 10)
+  have h₃ := pow_le_pow_right₀ hu (by decide : 8 ≤ 10)
+  have hb : |a^4*(-4*(a^2*s)^2 + 20*(a^2*s) -15)| ≤ 200*a^10 := by
+    rw [abs_le]
+    have hp : 0 ≤ s := by linarith
+    constructor <;> linarith only [h₁,h₂,h₃,
+      mul_le_mul_of_nonneg_left hs' (show 0 ≤ a^6 by positivity),
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hp hs' 2) (show 0 ≤ a^8 by positivity),
+      show 0 ≤ a^8*s^2 by positivity, show 0 ≤ a^6*s by positivity,
+      show 0 ≤ a^4 by positivity,show 0 ≤ a^10 by positivity]
+  unfold slopeTerm lead1
+  rw [mul_left_comm, abs_mul, abs_of_pos (exp_pos _)]
+  exact (mul_le_mul_of_nonneg_left hb (exp_pos _).le).trans_eq (by ring)
+
+lemma slope_scale_bound (hs : sLo ≤ s) (hs' : s ≤ sHi) :
+    8 ≤ slopeScale s ∧ slopeScale s ≤ 9 := by
+  obtain ⟨h₁,h₂,_⟩ := rel_exp hs hs'
+  unfold sLo at hs
+  unfold sHi at hs'
+  have hp := exp_pos (-s)
+  obtain ⟨hl,hr⟩ := abs_le.mp (three_tail (s := s) (by linarith) (by norm_num : (0:ℝ) ≤ 200)
+    (slopeTerm s) (slope_sum (by linarith)) (fun _ ha => slope_term_bound (by linarith) (by linarith) ha))
+  have hu : 9.8 ≤ -4*s^2+20*s-15 ∧ -4*s^2+20*s-15 ≤ 9.9 := by
+    constructor <;> nlinarith
+  have hv : -4300 ≤ 16*(-4*(2^2*s)^2+20*(2^2*s)-15) ∧
+      16*(-4*(2^2*s)^2+20*(2^2*s)-15) ≤ -4100 := by constructor <;> nlinarith
+  simp only [slopeTerm,lead1,one_pow,one_mul] at hl hr
+  rw [slopeScale, le_div_iff₀ hp,div_le_iff₀ hp]
+  constructor
+  · linear_combination hl + mul_le_mul_of_nonneg_right hu.1 hp.le +
+      mul_le_mul_of_nonneg_right hv.1 (exp_pos (-(2^2*s))).le + 4300*h₂ +
+      (9.8-0.02-4300/3102.3325-8)*hp.le
+  · linear_combination hr + mul_le_mul_of_nonneg_right hu.2 hp.le +
+      mul_le_mul_of_nonneg_right hv.2 (exp_pos (-(2^2*s))).le + 4100*h₁ +
+      (9-9.9-0.02+4100/3102.3328)*hp.le
+
+lemma fit_bounds {b : Box} {v : ℝ} {l u p : ℤ} (h : Fits b v) (hp : 0 < p)
+    (hl : l*S ≤ p*b.lo) (hu : p*b.hi ≤ u*S) :
+    l ≤ (p:ℝ)*v ∧ (p:ℝ)*v ≤ u := by
+  have hl' : (l:ℝ)*S ≤ (p:ℝ)*b.lo := by exact_mod_cast hl
+  have hu' : (p:ℝ)*b.hi ≤ (u:ℝ)*S := by exact_mod_cast hu
+  have hp' : (0:ℝ) < p := by exact_mod_cast hp
+  constructor
+  · apply le_of_mul_le_mul_right _ S_pos
+    rw [mul_assoc]
+    exact hl'.trans (mul_le_mul_of_nonneg_left h.1 hp'.le)
+  · apply le_of_mul_le_mul_right _ S_pos
+    rw [mul_assoc]
+    exact (mul_le_mul_of_nonneg_left h.2 hp'.le).trans hu'
+
+lemma adjustment_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Sharp (K^2) (width n) (h+2)) :
+    (|residual (K^2) n h| ≤ 0.001 →
+      -1.41 ≤ adjustment (K^2) n h ∧ adjustment (K^2) n h ≤ -0.39) ∧
+    (|residual (K^2) n h| ≤ 0.1 → |adjustment (K^2) n h| ≤ 13) ∧
+    (|residual (K^2) n h| ≤ 2.7 → |adjustment (K^2) n h| ≤ 401) := by
+  have he := abs_le.mp (effective_tail hk hm hh hn hw)
+  have hf (t : ℕ) (hv : valid t) (ht : |residual (K^2) n h| ≤ t/10000) :=
+    head_fits hw (w_fits hk hm n h t ht) hv
+  obtain ⟨h1,h2,h3⟩ := valid_three
+  obtain ⟨b1,b2,b3,b4,b5,b6⟩ := bounds_three
+  refine ⟨?_,?_,?_⟩
+  · intro ha
+    have hc := fit_bounds (hf 10 h1 (by norm_num; linarith)) (by decide) b1 b2
+    norm_num at hc
+    constructor <;> linarith only [he,hc]
+  · intro ha
+    have hc := fit_bounds (p := 1) (l := -12) (u := 12) (hf 1000 h2 (by norm_num; linarith))
+      (by decide) (by rw [one_mul]; exact b3) (by rw [one_mul]; exact b4)
+    norm_num at hc
+    rw [abs_le]
+    constructor <;> linarith only [he,hc]
+  · intro ha
+    have hc := fit_bounds (p := 1) (l := -400) (u := 400) (hf 27000 h3 (by norm_num; linarith))
+      (by decide) (by rw [one_mul]; exact b5) (by rw [one_mul]; exact b6)
+    norm_num at hc
+    rw [abs_le]
+    constructor <;> linarith only [he,hc]
+
+lemma switch_estimates {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 100 < h) (hb : SwitchRow (K^2) n h) :
+    Sharp (K^2) (width n) (h+2) ∧ |residual (K^2) n h| ≤ 2.7 := by
+  have hp := sq_pos_of_pos hk
+  have hs := precise_scale hk hm
+  have hq := shift_range hk hm
+  have he := boundary_above hp (scale_bounds hk hm).2 hq.2 h (by omega)
+  have hh' : 103 ≤ (h:ℝ)+2 := by exact_mod_cast (by omega : 103 ≤ h+2)
+  have hs' : K^2 ≤ 2.7 := by unfold sHi at hs; linarith
+  unfold SwitchRow at hb
+  have ha : boundary (K^2) (shiftQ (K^2)) h ≤ n+1 := by omega
+  have hc : ¬boundary (K^2) (shiftQ (K^2)) h ≤ n-1 := by omega
+  rw [boundary_le hp,Nat.cast_succ] at ha
+  rw [boundary_le hp, Nat.cast_sub (by omega), Nat.cast_one] at hc
+  have hn' : 3800 ≤ width n := by
+    unfold width
+    nlinarith [pow_le_pow_left₀ (by norm_num) hh' 2]
+  refine ⟨⟨boundary_window hk hm (by omega) hb (by linarith),hs.1,hs.2,hn',hh'⟩,?_⟩
+  rw [abs_le,residual]
+  constructor <;> linarith
+
+lemma sign_arithmetic {m C R V : ℝ} (hm : 3800 ≤ m) (hc : 8 ≤ C) (hc' : C ≤ 9)
+    (h₁ : |R| ≤ 0.001 → -1.41 ≤ V - C*(m*R) ∧ V - C*(m*R) ≤ -0.39)
+    (h₂ : |R| ≤ 0.1 → |V - C*(m*R)| ≤ 13) (h₃ : |V - C*(m*R)| ≤ 401) :
+    (m*R ≤ 0.04 → V < 0) ∧ (0.18 ≤ m*R → 0 < V) := by
+  have hp : 0 < m := by linarith
+  by_cases h : |R| ≤ 0.001
+  · obtain ⟨hl,hr⟩ := h₁ h
+    constructor
+    · intro hu
+      linarith only [hr,hc',mul_le_mul_of_nonneg_left hu (by linarith : 0 ≤ C)]
+    · intro hu
+      linarith only [hl,hc,mul_le_mul_of_nonneg_left hu (by linarith : 0 ≤ C)]
+  have he (d E : ℝ) (hd : 0 < d) (hd' : d < |R|) (hE : E < 8*3800*d)
+      (he : |V - C*(m*R)| ≤ E) (hd'' : 0.04 < 3800*d) :
+      (m*R ≤ 0.04 → V < 0) ∧ (0.18 ≤ m*R → 0 < V) := by
+    rw [abs_le] at he
+    have hx : 3800*d < |m*R| := by
+      rw [abs_mul,abs_of_pos hp]
+      exact mul_lt_mul_of_le_of_lt_of_nonneg_of_pos hm hd' hd.le hp
+    rw [lt_abs] at hx
+    have hl := mul_le_mul_of_nonneg_right hc (show 0 ≤ 3800*d by positivity)
+    rcases hx with hu|hu
+    · have hg := mul_le_mul_of_nonneg_left hu.le (show 0 ≤ C by linarith)
+      constructor <;> intro <;> linarith
+    · have hg := mul_le_mul_of_nonneg_left hu.le (show 0 ≤ C by linarith)
+      constructor <;> intro <;> linarith
+  by_cases hu : |R| ≤ 0.1
+  · exact he 0.001 13 (by norm_num) (lt_of_not_ge h) (by norm_num) (h₂ hu) (by norm_num)
+  · exact he 0.1 401 (by norm_num) (lt_of_not_ge hu) (by norm_num) h₃ (by norm_num)
+
+lemma observed_sign (s : ℝ) (n h : ℕ) : observed s n h < 0 ↔
+    dyckHeightCount n h < dyckHeightCount n (h+1) := by
+  have hp : 0 < normalizeAt s (width n) := div_pos (sq_pos_of_pos (width_pos _)) (exp_pos _)
+  rw [observed, ← mul_zero (normalizeAt s (width n)), mul_lt_mul_iff_right₀ hp,comparison_sign]
+
+theorem switch_signs {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 100 < h) (hn : h < n) (hb : SwitchRow (K^2) n h) :
+    (scaled (K^2) n h ≤ 0.04 → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
+    (0.18 ≤ scaled (K^2) n h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h) := by
+  obtain ⟨hw,hr⟩ := switch_estimates hk hm hh hb
+  obtain ⟨h₁,h₂,h₃⟩ := adjustment_bounds hk hm (by omega) hn hw
+  have hc := slope_scale_bound hw.smin hw.smax
+  have he := sign_arithmetic (V := observed (K^2) n h) hw.mmin hc.1 hc.2 h₁ h₂ (h₃ hr)
+  exact ⟨fun h => (observed_sign _ _ _).mp (he.1 h),
+    fun h => le_of_not_gt (mt (observed_sign _ _ _).mpr (he.2 h).le.not_gt)⟩
+
+theorem all_timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (h : ℕ) (hh : 1 ≤ h) :
+    let n := boundary (K^2) (shiftQ (K^2)) h
+    dyckHeightCount n h < dyckHeightCount n (h+1) := by
+  intro n
+  have hp := sq_pos_of_pos hk
+  have hn : h < n := boundary_above hp (scale_bounds hk hm).2 (shift_range hk hm).2 h hh
+  by_cases h' : h ≤ 100
+  · exact (win_of_check hk hm n h hh hn (verified_prefix _ hh h')).mpr le_rfl
+  apply (switch_signs hk hm (by omega) hn (.inl rfl)).1
+  have hl : residual (K^2) n h ≤ 0 := by
+    unfold residual
+    linarith only [(boundary_le hp n h).mp le_rfl]
+  exact (mul_nonpos_of_nonneg_of_nonpos (width_pos n).le hl).trans (by norm_num)
+
+set_option maxRecDepth 10000 in
+lemma extra_certificate : valid 54000 ∧ (-1100)*S ≤ (headBox 54000).lo ∧
+    (headBox 54000).hi ≤ 1100*S := by decide +kernel
+
+lemma two_before {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 100 < h) (hn : h < n) (hb : n+2 = boundary (K^2) (shiftQ (K^2)) h) :
+    dyckHeightCount n (h+1) ≤ dyckHeightCount n h := by
+  have hp := sq_pos_of_pos hk
+  have hs := precise_scale hk hm
+  have hq := shift_range hk hm
+  have hh' : 103 ≤ (h:ℝ)+2 := by exact_mod_cast (by omega : 103 ≤ h+2)
+  have hs' : 2.6 ≤ K^2 ∧ K^2 ≤ 2.7 := by
+    unfold sLo sHi at hs
+    constructor <;> linarith
+  have ha := straddle (q := shiftQ (K^2)) hp h (by omega)
+  rw [← hb] at ha
+  push_cast at ha
+  have hn' : 3800 ≤ width n := by
+    unfold width
+    nlinarith [pow_le_pow_left₀ (by norm_num) hh' 2]
+  have hw : Sharp (K^2) (width n) (h+2) := by
+    refine ⟨⟨by linarith,by linarith,by linarith,by positivity,?_⟩,hs.1,hs.2,hn',hh'⟩
+    rw [abs_le,width]
+    constructor <;> linarith
+  obtain ⟨hv,hl,hr⟩ := extra_certificate
+  have hR : 2.6 ≤ residual (K^2) n h ∧ residual (K^2) n h ≤ 5.4 := by
+    unfold residual
+    constructor <;> linarith
+  have hf := head_fits hw (w_fits hk hm n h 54000 (by rw [abs_le]; norm_num; constructor <;> linarith)) hv
+  have hc := fit_bounds (p := 1) (l := -1100) (u := 1100) hf (by decide)
+    (by rw [one_mul]; exact hl) (by rw [one_mul]; exact hr)
+  norm_num at hc
+  have he := abs_le.mp (effective_tail hk hm (by omega) hn hw)
+  have hd : -1101 ≤ adjustment (K^2) n h := by linarith only [he,hc]
+  have ht : 3800*2.6 ≤ scaled (K^2) n h :=
+    mul_le_mul hn' hR.1 (by norm_num) (width_pos _).le
+  rw [← not_lt, ← observed_sign (K^2)]
+  unfold adjustment at hd
+  linarith only [hd,mul_le_mul (slope_scale_bound hs.1 hs.2).1 ht (by norm_num)
+    (by linarith [(slope_scale_bound hs.1 hs.2).1])]
+
+theorem column_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+    (boundary (K^2) (shiftQ (K^2)) h ≤ n → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
+    (n+1 < boundary (K^2) (shiftQ (K^2)) h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h) := by
+  have he := boundary_above (sq_pos_of_pos hk) (scale_bounds hk hm).2 (shift_range hk hm).2 h hh
+  refine ⟨fun ht => higher_later _ n h hh he ht (all_timely hk hm h hh),?_⟩
+  intro ht
+  by_cases h' : h ≤ 100
+  · apply le_of_not_gt
+    rw [win_of_check hk hm n h hh hn (verified_prefix h hh h')]
+    omega
+  let m := boundary (K^2) (shiftQ (K^2)) h - 2
+  have hnm : n ≤ m := by unfold m; omega
+  have hu := two_before hk hm (by omega : 100 < h) (hn.trans_le hnm) (by unfold m; omega)
+  exact le_of_not_gt (mt (higher_later n m h hh hn hnm) hu.not_gt)
+
+theorem unimodal (n i j : ℕ) (h₁ : 1 ≤ i) (h₂ : i < j) (h₃ : j < n)
+    (h₄ : dyckHeightCount n (i+1) ≤ dyckHeightCount n i) :
+    dyckHeightCount n (j+1) ≤ dyckHeightCount n j := by
+  obtain ⟨K,hk,hm,_⟩ := scale_exists
+  have hi : StrictMono (boundary (K^2) (shiftQ (K^2))) :=
+    strictMono_nat_of_lt_succ (boundary_incr (sq_pos_of_pos hk) (scale_bounds hk hm).2
+      (shift_range hk hm).2)
+  have ht := mt (column_bounds hk hm n i h₁ (by omega)).1 h₄.not_gt
+  exact (column_bounds hk hm n j (by omega) h₃).2 (by have := hi h₂; omega)
+
+theorem all_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n : ℕ) (hp : 1 ≤ n) :
+    guess (K^2) n ≤ (modalHeight n : ℤ) ∧ (modalHeight n : ℤ) ≤ guess (K^2) (n+1) := by
+  have hs := sq_pos_of_pos hk
+  have hs' := (scale_bounds hk hm).2
+  have hq := shift_range hk hm
+  have hq' : 0 < shiftQ (K^2) := by linarith
+  have hn := column_bounds hk hm n
+  obtain ⟨ha,hb,hmax⟩ := mode_spec n hp
+  constructor
+  · by_contra! he
+    have hh := (floor_boundary (q := shiftQ (K^2)) hs n (modalHeight n) (by positivity)).mpr he
+    have ht := boundary_above hs hs' hq.2 _ ha
+    exact (hn _ ha (ht.trans_le hh)).1 hh |>.not_ge (hmax _ (by omega) (by omega))
+  · by_cases hN : 2 ≤ modalHeight n
+    · have ht := mode_strict n (modalHeight n-1) hp (by omega) (by omega)
+      have he := (hn (modalHeight n-1) (by omega) (by omega)).2
+      rw [Nat.sub_add_cancel ha] at he
+      have hu := (floor_boundary (q := shiftQ (K^2)) hs (n+1) (modalHeight n-1)
+        (by positivity)).mp (le_of_not_gt (mt he ht.not_ge))
+      unfold guess
+      omega
+    · have hu : (0:ℤ) < guess (K^2) (n+1) := by
+        unfold guess
+        rw [← Int.natCast_zero,← floor_boundary hs (n+1) 0 (by positivity), boundary_le hs]
+        push_cast
+        nlinarith [(scale_bounds hk hm).1,show 0 ≤ K^2*n by positivity]
+      omega
+
+lemma rational_repeat (hp : 0 < s) (hi : ¬ Irrational s) (n h N : ℕ) :
+    ∃ i j : ℕ, N < i ∧ ((j:ℝ)+2)^2-s*i = ((h:ℝ)+2)^2-s*n := by
+  obtain ⟨y,hy⟩ := Classical.not_not.mp hi
+  have he : 0 < (y.den:ℝ) := by exact_mod_cast y.den_pos
+  have hq : s * (y.den:ℝ) = y.num := by
+    rw [← hy, Rat.cast_def, div_mul_cancel₀ _ he.ne']
+  have hy' : 0 < y.num := by
+    have hp' : (0:ℝ) < y.num := by rw [← hq]; positivity
+    exact_mod_cast hp'
+  let a := y.num.toNat
+  have ha : s*(y.den:ℝ) = a := by rw [hq]; exact_mod_cast (Int.toNat_of_nonneg hy'.le).symm
+  have hd := y.den_pos
+  let T := N+1
+  let D := 2*(h+2) + a*T
+  have hD : 0 < D := by unfold D; omega
+  refine ⟨n+T*(y.den*D), h+a*T, ?_, ?_⟩
+  · have hh := Nat.le_mul_of_pos_right T (Nat.mul_pos hd hD)
+    unfold T at *
+    omega
+  · dsimp only [D]
+    push_cast
+    linear_combination -(T:ℝ)*(2*(h+2)+a*T)*ha
+
+lemma exact_residual {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hf : Formula (K^2) q r) (n h : ℕ) (hn : 1 ≤ n) (hh : h < modalHeight n) :
+    residual (K^2) n h ≤ 0 := by
+  have hr := forced_r hk hm hf
+  subst r
+  have hc (n h : ℕ) (hn : 1 ≤ n) :
+      h < modalHeight n ↔ ((h:ℝ)+2)^2-K^2*n ≤ q := by
+    rw [formula_cross hf hn (by linarith [Nat.cast_nonneg (α := ℝ) h])]
+    constructor <;> intro <;> linarith
+  have hh' := (hc n h hn).mp hh
+  by_cases hi : Irrational (K^2)
+  · unfold residual
+    linarith only [forced_q hk hm hi hf,hh']
+  · by_contra! ht
+    obtain ⟨N,hN⟩ := eventually_atTop.mp (mode_straddles hk hm (half_pos ht))
+    obtain ⟨i,j,hi',he⟩ := rational_repeat (sq_pos_of_pos hk) hi n h N
+    have hu := (hc i j (by omega)).mpr (he.trans_le hh')
+    have hj : (j:ℝ)+1 ≤ modalHeight i := by exact_mod_cast hu
+    have hg := pow_le_pow_left₀ (by positivity) (add_le_add_left hj 1) 2
+    unfold residual at ht
+    have hl := (hN i (by omega)).1
+    unfold residual at hl
+    linarith only [hg,hl,he,ht]
+
+theorem forced_prediction {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hf : Formula (K^2) q r) (n : ℕ) (hn : 1 ≤ n) : (modalHeight n:ℤ) = guess (K^2) n := by
+  obtain ⟨ha,_,_⟩ := mode_spec n hn
+  have hq : 0 < shiftQ (K^2) := by linarith [(shift_range hk hm).1]
+  have he := exact_residual hk hm hf n (modalHeight n-1) hn (by omega)
+  unfold residual at he
+  have hp := sq_pos_of_pos hk
+  have hu := (floor_boundary (q := shiftQ (K^2)) hp n (modalHeight n-1) (by positivity)).mp
+    ((boundary_le hp _ _).mpr (by linarith only [he]))
+  exact le_antisymm (by unfold guess; omega) (all_rows hk hm n hn).1
+
+def Law : Prop :=
+  ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
+    Formula (K^2) q r
+
+theorem law_iff_switches {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Law ↔ Switches (boundary (K^2) (shiftQ (K^2))) := by
+  rw [← floor_criterion (scale_bounds hk hm).1 (scale_bounds hk hm).2
+    (shift_range hk hm).1 (shift_range hk hm).2]
+  constructor
+  · rintro ⟨J,q,r,hj,hj',hf⟩ n hn
+    have he := scale_unique.unique (y₁ := J) (y₂ := K) ⟨hj,hj'⟩ ⟨hk,hm⟩
+    subst J
+    have hq : 0 < shiftQ (K^2) := by linarith [(shift_range hk hm).1]
+    exact ⟨by positivity,forced_prediction hk hm hf n hn⟩
+  · intro ht
+    exact ⟨K,shiftQ (K^2),-1,hk,hm,by simpa only [Formula,sub_eq_add_neg] using ht⟩
+
+lemma before_boundary {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 100 < h) :
+    h < previous (K^2) h ∧ previous (K^2) h + 1 = boundary (K^2) (shiftQ (K^2)) h := by
+  have he := (grid_facts hk hm h (by omega)).1
+  exact ⟨he, by unfold previous at *; omega⟩
+
+def lateTest (s : ℝ) (h : ℕ) : Prop :=
+  0 ≤ signTest (previous s h) h
+
+lemma late_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 100 < h) :
+    lateTest (K^2) h ↔ dyckHeightCount (previous (K^2) h) (h+1) ≤
+      dyckHeightCount (previous (K^2) h) h := by
+  rw [lateTest, ← not_lt,sign_exact _ _ (by omega) (before_boundary hk hm hh).1,not_lt]
+
+theorem late_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 100 < h) :
+    (lateTest (K^2) h → 0.039 ≤ grid (K^2) h) ∧
+    (0.18 ≤ grid (K^2) h → lateTest (K^2) h) := by
+  obtain ⟨hn,hb⟩ := before_boundary hk hm hh
+  obtain ⟨h₁,h₂⟩ := switch_signs hk hm hh hn (.inr hb)
+  obtain ⟨_,hr,_,_,hl,hu⟩ := grid_facts hk hm h (by omega)
+  rw [late_iff hk hm hh]
+  refine ⟨?_,fun hf => h₂ (hf.trans hl)⟩
+  intro hw
+  have ht := lt_of_not_ge (mt h₁ hw.not_gt)
+  have he : 103 ≤ (h:ℝ)+2 := by exact_mod_cast (by omega : 103 ≤ h+2)
+  have hg : 103^2*remainder (K^2) h ≤ grid (K^2) h :=
+    mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num) he 2) hr.le
+  linarith only [ht,hg,hu]
+
+theorem law_iff_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Law ↔ ∀ h : ℕ, 100 < h → lateTest (K^2) h := by
+  rw [law_iff_switches hk hm]
+  constructor
+  · intro ht h hh
+    rw [late_iff hk hm hh]
+    have hb := before_boundary hk hm hh
+    apply (ht h (by omega)).2.2
+    omega
+  · intro ht h hh
+    have hp := sq_pos_of_pos hk
+    refine ⟨boundary_above hp (scale_bounds hk hm).2 (shift_range hk hm).2 h hh,
+      all_timely hk hm h hh, ?_⟩
+    intro hn
+    by_cases hl : h ≤ 100
+    · obtain ⟨he,_,_,hf⟩ := checked_row hk hm hh (verified_prefix h hh hl)
+      rwa [he]
+    exact (late_iff hk hm (by omega : 100 < h)).mp (ht h (by omega))
+
+theorem effective_reduction {K : ℝ} (hk : 0 < K)
+    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Law ↔ ∀ h : ℕ, 100 < h → grid (K^2) h < 0.18 →
+      0.039 ≤ grid (K^2) h ∧ lateTest (K^2) h := by
+  rw [law_iff_late hk hm]
+  constructor
+  · exact fun ht h hh _ => ⟨(late_bounds hk hm hh).1 (ht h hh),ht h hh⟩
+  · intro ht h hh
+    rcases lt_or_ge (grid (K^2) h) 0.18 with h'|h'
+    · exact (ht h hh h').2
+    · exact (late_bounds hk hm hh).2 h'
+
+theorem of_grid_bound {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hg : ∀ h : ℕ, 100 < h → 0.18 ≤ grid (K^2) h) : Law := by
+  rw [law_iff_late hk hm]
+  exact fun h hh => (late_bounds hk hm hh).2 (hg h hh)
+
+namespace Lattice
+open Bounds
+
+def powers (x : Box) : ℕ → Box
+  | 0 => whole 1
+  | n+1 => powers x n * x
+
+lemma powers_ok {x : Box} {v : ℝ} (hx : Fits x v) (n : ℕ) : Fits (powers x n) (v^n) := by
+  induction n with
+  | zero => simpa [powers] using Fits.whole 1
+  | succ n ih => rw [powers,pow_succ]; exact ih.mul hx
+
+def seriesBox (x : Box) : ℕ → Box × Box
+  | 0 => (whole 0, whole 1)
+  | n+1 =>
+    let b := seriesBox x n
+    (b.1+b.2,shrink (b.2*x) (n+1))
+
+lemma series_ok {x : Box} {v : ℝ} (hx : Fits x v) (n : ℕ) :
+    Fits (seriesBox x n).1 (∑ k ∈ range n, v^k/k.factorial) ∧
+    Fits (seriesBox x n).2 (v^n/n.factorial) := by
+  induction n with
+  | zero =>
+    constructor
+    · simpa [seriesBox] using Fits.whole 0
+    · simpa [seriesBox] using Fits.whole 1
+  | succ n ih =>
+    rw [seriesBox,sum_range_succ]
+    refine ⟨ih.1.add ih.2,?_⟩
+    rw [pow_succ,Nat.factorial_succ,Nat.cast_mul,mul_comm ((n+1:ℕ):ℝ),← div_div,
+      ← div_mul_eq_mul_div]
+    exact (ih.2.mul hx).div (n+1) (by omega)
+
+def evBox (b : Box) := powers ((seriesBox (shrink (-b) 4) 280).1 + ⟨-1,1⟩) 4
+
+lemma series_accuracy {v : ℝ} (hv : |v| ≤ 1) :
+    Fits ⟨-1,1⟩ (exp v - ∑ k ∈ range 280, v^k/k.factorial) := by
+  have he := Real.exp_bound hv (by decide : 0 < 280)
+  have h : 281*S ≤ ((Nat.factorial 280:ℤ)*280) := by decide +kernel
+  have hh : (281:ℝ)*S ≤ (Nat.factorial 280:ℝ)*280 := by exact_mod_cast h
+  have hi : |exp v - ∑ k ∈ range 280, v^k/k.factorial| * S ≤ 1 := by
+    refine le_trans (mul_le_mul_of_nonneg_right he S_pos.le) ?_
+    have h1 := pow_le_one₀ (abs_nonneg v) hv (n := 280)
+    refine le_trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right h1 (by positivity)) S_pos.le) ?_
+    rw [one_mul,div_mul_eq_mul_div,div_le_iff₀ (by positivity),one_mul]
+    exact_mod_cast hh
+  rw [← abs_of_pos S_pos,← abs_mul,abs_le] at hi
+  simpa [Fits] using hi
+
+lemma ev_ok {b : Box} {s : ℝ} (hb : Fits b s) (hs : 2 ≤ s) (hs' : s ≤ 3) :
+    Fits (evBox b) (exp (-s)) := by
+  have hv : |-s/4| ≤ 1 := by rw [abs_le]; constructor <;> linarith
+  have ht := (series_ok (hb.neg.div 4 (by decide)) 280).1
+  rw [Nat.cast_ofNat] at ht
+  have he := powers_ok (ht.add (series_accuracy hv)) 4
+  rwa [add_sub_cancel, ← exp_nat_mul,Nat.cast_ofNat,show 4*(-s/4) = -s by ring] at he
+def a0 : ℕ := 2679969859528661318968482068934634562079521416020698206308865265236834541836041029329383070380982915077932305098550171825487074761662754934844554453986673182983511847151824975652592449024699130409507295832009018103515349479227331882224030174470503860357442077598363755163079357484362934216956266969416618003936178853146240028450312375977485780675111205752155760701437787845839279779550505065039293085871295826256716991187974193346242
+def b0 : ℕ := 35934147640689834124489890504675840357748729485387611967898599838661336531813703504629509415059089431063203943830214930180350670090031076459922946664606555136042278676811368479793547385087902805633941832777705347959886266327089588261927560940277154170432567407069966516483595306508484330429728323954376538904948805085652624247545364551140793442893655488354096502095620087835497172323016561607745895838676484560025014708471331
+
+def baseB (x : Box) (a : ℕ) :=
+  let z := powers (whole a) 2 * x
+  powers (whole a) 2 * (whole 4*powers z 2-whole 12*z+whole 3) *
+    powers (evBox x) (a^2)
+
+def testB (x y : Box) (a : ℕ) :=
+  let A := powers (whole a)
+  let u := shrink (whole 5*x) 2 - y
+  (shrink (whole 7) 2*A 2 +
+    (-whole 15*u+x+shrink (whole 5) 2)*A 4 +
+    (whole 20*x*u-(shrink (whole 19*powers x 2) 2+whole 15*x))*A 6 +
+    (-whole 4*powers x 2*u-(shrink (whole 2*powers x 3) 3-whole 10*powers x 2))*A 8 +
+    shrink (whole 2*powers x 4-whole 4*powers x 3) 3*A 10) *
+    powers (evBox x) (a^2)
+
+lemma ev_power {b : Box} {s : ℝ} (hb : Fits b s) (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
+    Fits (powers (evBox b) (a^2)) (exp (-((a:ℝ)^2*s))) := by
+  have he := powers_ok (ev_ok hb hs hs') (a^2)
+  rwa [← exp_nat_mul,Nat.cast_pow,mul_neg] at he
+
+lemma baseB_ok {x : Box} {s : ℝ} (hx : Fits x s) (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
+    Fits (baseB x a) (baseTerm s a) := by
+  have ha := powers_ok (Fits.whole a) 2
+  have hz := ha.mul hx
+  have hp := (((Fits.whole 4).mul (powers_ok hz 2)).sub ((Fits.whole 12).mul hz)).add
+    (Fits.whole 3)
+  have ht := (ha.mul hp).mul (ev_power hx hs hs' a)
+  rw [baseTerm,leading,mul_comm (exp _),← mul_assoc]
+  simpa only [Nat.cast_ofNat,pol,baseB] using ht
+
+lemma testB_ok {x y : Box} {s q : ℝ} (hx : Fits x s) (hy : Fits y q)
+    (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
+    Fits (testB x y a) (correctionTest s q a) := by
+  have ha := powers_ok (Fits.whole a)
+  have hz := powers_ok hx
+  have hu := (((Fits.whole 5).mul hx).div 2 (by decide)).sub hy
+  have h1 := ((Fits.whole 7).div 2 (by decide)).mul (ha 2)
+  have h2 := (((((Fits.whole 15).neg.mul hu).add hx).add
+    ((Fits.whole 5).div 2 (by decide)))).mul (ha 4)
+  have h3 := ((((Fits.whole 20).mul hx).mul hu).sub
+    ((((Fits.whole 19).mul (hz 2)).div 2 (by decide)).add ((Fits.whole 15).mul hx))).mul (ha 6)
+  have h4 := ((((Fits.whole 4).neg.mul (hz 2)).mul hu).sub
+    ((((Fits.whole 2).mul (hz 3)).div 3 (by decide)).sub
+      ((Fits.whole 10).mul (hz 2)))).mul (ha 8)
+  have h5 := ((((Fits.whole 2).mul (hz 4)).sub
+    ((Fits.whole 4).mul (hz 3))).div 3 (by decide)).mul (ha 10)
+  have ht := ((((h1.add h2).add h3).add h4).add h5).mul (ev_power hx hs hs' a)
+  rw [test_eq]
+  simpa only [Nat.cast_ofNat,polyTest,testB] using ht
+
+def firstBoxes (f : ℕ → Box) : ℕ → Box
+  | 0 => whole 0
+  | n+1 => firstBoxes f n + f (n+1)
+
+lemma first_ok {f : ℕ → Box} {g : ℝ → ℝ} (hf : ∀ a : ℕ, Fits (f a) (g a)) (n : ℕ) :
+    Fits (firstBoxes f n) (∑ j ∈ range n, g ((j:ℝ)+1)) := by
+  induction n with
+  | zero => simpa [firstBoxes] using Fits.whole 0
+  | succ n ih =>
+    rw [firstBoxes,sum_range_succ]
+    exact ih.add (by simpa only [Nat.cast_succ] using hf (n+1))
+
+def leftS : Box := ⟨(a0-1:ℤ)*10^28,(a0-1:ℤ)*10^28⟩
+def rightS : Box := ⟨(a0+2:ℤ)*10^28,(a0+2:ℤ)*10^28⟩
+def betweenS : Box := ⟨leftS.lo,rightS.hi⟩
+def leftQ : Box := ⟨(b0-1:ℤ)*10^36,(b0-1:ℤ)*10^36⟩
+def rightQ : Box := ⟨(b0+2:ℤ)*10^36,(b0+2:ℤ)*10^36⟩
+
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 2000000 in
+lemma sign_cert :
+    (firstBoxes (baseB leftS) 20).hi < -(10^15) ∧
+    10^15 < (firstBoxes (baseB rightS) 20).lo ∧
+    10^15 < (firstBoxes (testB betweenS leftQ) 20).lo ∧
+    (firstBoxes (testB betweenS rightQ) 20).hi < -(10^15) := by decide +kernel
+
+lemma far_terms {s : ℝ} (hs : 8/3 ≤ s) (j : ℕ) :
+    1000*(((j:ℝ)+21)^10*exp (-(((j:ℝ)+21)^2*s))) ≤ (1/(S:ℝ))*(1/2)^j := by
+  induction j with
+  | zero =>
+    rw [Nat.cast_zero, zero_add, pow_zero, mul_one, le_div_iff₀ S_pos]
+    have he := pow_le_pow_left₀ (by norm_num) exp_eight 147
+    rw [← exp_nat_mul] at he
+    norm_num at he
+    have ht : 1000*21^10*(S:ℝ) ≤ exp (21^2*s) := by
+      refine le_trans ?_ (le_trans he (exp_le_exp.mpr (by linarith)))
+      norm_num [S]
+    rw [exp_neg]
+    have hp := exp_pos (21^2*s)
+    field_simp
+    linarith only [ht]
+  | succ j ih =>
+    rw [Nat.cast_succ, show (j:ℝ)+1+21 = j+21+1 by ring, pow_succ (1/2:ℝ), ← mul_assoc (1/(S:ℝ))]
+    let a := (j:ℝ)+21
+    have ha : 21 ≤ a := by simp [a]
+    have hb : a+1 ≤ 5/4*a := by linarith
+    have he : exp (-((a+1)^2*s)) ≤ exp (-(a^2*s))/2900 := by
+      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2900)]
+      refine (mul_le_mul_of_nonneg_left exp_eight (exp_pos _).le).trans ?_
+      rw [← exp_add, exp_le_exp]
+      nlinarith
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right ih (by norm_num : (0:ℝ)≤1/2))
+    change 1000*((a+1)^10 * _) ≤ 1000*(a^10 * _) * _
+    calc
+      _ ≤ 1000*((5/4*a)^10 * (exp (-(a^2*s))/2900)) := by gcongr
+      _ ≤ _ := by linarith only [show 0 ≤ a^10*exp (-(a^2*s)) by positivity]
+
+lemma far_fit {s v : ℝ} (hs : 8/3 ≤ s) (f : ℝ → ℝ) (g : ℕ → Box)
+    (hf : HasSum (fun j : ℕ => f (j+1)) v)
+    (hb : ∀ a : ℝ, 21 ≤ a → |f a| ≤ 1000*(a^10 * exp (-(a^2*s))))
+    (hg : ∀ a : ℕ, Fits (g a) (f a)) :
+    Fits (firstBoxes g 20 + ⟨-2,2⟩) v := by
+  have ht : HasSum (fun j : ℕ => f ((j:ℝ)+21)) (v-∑ j ∈ range 20, f ((j:ℝ)+1)) := by
+    have he : HasSum (fun j : ℕ => f (((j+20 : ℕ):ℝ)+1)) (v-∑ j ∈ range 20, f ((j:ℝ)+1)) := by
+      rw [hasSum_nat_add_iff (f := fun j : ℕ => f ((j:ℝ)+1))]
+      convert! hf using 1
+      ring
+    apply he.congr_fun
+    intro j
+    push_cast
+    congr 1
+    ring
+  have hgeo := (hasSum_geometric_of_lt_one (r := (1:ℝ)/2) (by norm_num)
+    (by norm_num)).mul_left (1/(S:ℝ))
+  have hx (j : ℕ) : |f ((j:ℝ)+21)| ≤ 1/(S:ℝ)*(1/2)^j :=
+    (hb _ (by simp)).trans (far_terms hs j)
+  have hl := hasSum_le (fun j => (abs_le.mp (hx j)).1) hgeo.neg ht
+  have hr := hasSum_le (fun j => (abs_le.mp (hx j)).2) ht hgeo
+  have hh : Fits ⟨-2,2⟩ (v-∑ j ∈ range 20, f ((j:ℝ)+1)) := by
+    norm_num [Fits]
+    constructor
+    · rw [← div_le_iff₀ S_pos]
+      norm_num [div_eq_mul_inv] at hl ⊢
+      linarith only [hl]
+    · rw [← le_div_iff₀ S_pos]
+      norm_num [div_eq_mul_inv] at hr ⊢
+      linarith only [hr]
+  simpa only [add_sub_cancel] using (first_ok hg 20).add hh
+
+lemma base_eval {x : Box} {s : ℝ} (hx : Fits x s) (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
+    Fits (firstBoxes (baseB x) 20 + ⟨-2,2⟩) (-deriv heightDensity (√s)) := by
+  have hp : 0 < s := by linarith
+  have hh := base_general (sqrt_pos_of_pos hp)
+  rw [sq_sqrt hp.le] at hh
+  refine far_fit hs (baseTerm s) _ hh ?_ (baseB_ok hx (by linarith) (by linarith))
+  intro a ha
+  have ha' : 1 ≤ a := by linarith
+  have hu := pow_le_pow_right₀ ha' (by decide : 6 ≤ 10)
+  have hv := pow_le_pow_right₀ ha' (by decide : 4 ≤ 10)
+  have hw := pow_le_pow_right₀ ha' (by decide : 2 ≤ 10)
+  rw [baseTerm, leading, mul_comm (exp _), ← mul_assoc, abs_mul, abs_of_pos (exp_pos _),
+    ← mul_assoc 1000]
+  apply mul_le_mul_of_nonneg_right _ (exp_pos _).le
+  have h₁ : a^2*s ≤ 3*a^2 := by nlinarith
+  have h₂ := pow_le_pow_left₀ (by positivity) h₁ 2
+  have h₃ : 0 ≤ a^2*s := by positivity
+  rw [pol, abs_le]
+  constructor <;> linarith [mul_le_mul_of_nonneg_left h₁ (sq_nonneg a),
+    mul_le_mul_of_nonneg_left h₂ (sq_nonneg a), mul_nonneg (sq_nonneg a) h₃,
+    mul_nonneg (sq_nonneg a) (sq_nonneg (a^2*s)), pow_nonneg (show 0 ≤ a by linarith) 4]
+
+lemma test_eval {x y : Box} {s q : ℝ} (hx : Fits x s) (hy : Fits y q)
+    (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+    Fits (firstBoxes (testB x y) 20 + ⟨-2,2⟩) ((-curvature s)*(shiftQ s-q)) := by
+  have hp : 0 < s := by linarith
+  have hc := (curvature_neg (show 2 ≤ s by linarith) (by linarith)).ne
+  have hh : HasSum (fun j : ℕ => correctionTest s q ((j:ℝ)+1)) ((-curvature s)*(shiftQ s-q)) := by
+    rw [show -curvature s*(shiftQ s-q) = (5*s/2-q)*(-curvature s) - bias s by
+      unfold shiftQ; field_simp; ring]
+    exact ((slope_sum hp).mul_left (5*s/2-q)).sub (bias_sum hp)
+  refine far_fit hs _ _ hh ?_ (testB_ok hx hy (by linarith) (by linarith))
+  intro a ha
+  rw [test_eq, abs_mul, abs_of_pos (exp_pos _), ← mul_assoc 1000]
+  exact mul_le_mul_of_nonneg_right (poly_bound hs hs' hq hq' (by linarith : 3 ≤ a)) (exp_pos _).le
+
+lemma neg_of_cert {x : Box} {s : ℝ} (h : Fits (x+⟨-2,2⟩) s)
+    (hu : x.hi < -(10^15)) : s < 0 := by
+  have hh : (x.hi:ℝ) < -(10^15) := by exact_mod_cast hu
+  have he : s*S ≤ ((x.hi+2:ℤ):ℝ) := h.2
+  push_cast at he
+  exact neg_of_mul_neg_left (by linarith : s*S < 0) S_pos.le
+
+lemma pos_of_cert {x : Box} {s : ℝ} (h : Fits (x+⟨-2,2⟩) s)
+    (hu : 10^15 < x.lo) : 0 < s := by
+  have hh : (10:ℝ)^15 < x.lo := by exact_mod_cast hu
+  have he : ((x.lo + -2:ℤ):ℝ) ≤ s*S := h.1
+  push_cast at he
+  exact pos_of_mul_pos_left (by linarith : 0 < s*S) S_pos.le
+
+def val (z : ℤ) : ℝ := z / (S:ℝ)
+
+lemma val_ok (b : Box) (hb : b.lo = b.hi) : Fits b (val b.lo) := by
+  rw [Fits,val,div_mul_cancel₀ _ S_pos.ne',hb]
+  exact ⟨le_rfl,le_rfl⟩
+
+lemma val_s {z : ℤ} (h : 8*S ≤ 3*z ∧ 4*z ≤ 11*S) :
+    8/3 ≤ val z ∧ val z ≤ 11/4 := by
+  have hl : 8*(S:ℝ) ≤ 3*(z:ℝ) := by exact_mod_cast h.1
+  have hu : 4*(z:ℝ) ≤ 11*(S:ℝ) := by exact_mod_cast h.2
+  rw [val, le_div_iff₀ S_pos,div_le_iff₀ S_pos]
+  constructor <;> linarith
+
+lemma val_q {z : ℤ} (h : 3*S ≤ z ∧ z ≤ 4*S) :
+    3 ≤ val z ∧ val z ≤ 4 := by
+  rw [val, le_div_iff₀ S_pos,div_le_iff₀ S_pos]
+  exact_mod_cast h
+
+theorem fine_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Fits betweenS (K^2) ∧ Fits ⟨leftQ.lo,rightQ.hi⟩ (shiftQ (K^2)) := by
+  obtain ⟨h₁,h₂,h₃,h₄⟩ := sign_cert
+  have hd := (hm.isLocalMax (Ioi_mem_nhds hk)).deriv_eq_zero
+  have hl := val_s (z := leftS.lo) (by decide +kernel)
+  have hr := val_s (z := rightS.lo) (by decide +kernel)
+  have ha : √(val leftS.lo) ∈ Set.Icc (√2) (√3) :=
+    ⟨sqrt_le_sqrt (by linarith),sqrt_le_sqrt (by linarith)⟩
+  have hb : √(val rightS.lo) ∈ Set.Icc (√2) (√3) :=
+    ⟨sqrt_le_sqrt (by linarith),sqrt_le_sqrt (by linarith)⟩
+  have hs : Fits betweenS (K^2) := by
+    change (leftS.lo:ℝ) ≤ K^2*S ∧ K^2*S ≤ (rightS.lo:ℝ)
+    rw [← div_le_iff₀ S_pos,← le_div_iff₀ S_pos]
+    change val leftS.lo ≤ K^2 ∧ K^2 ≤ val rightS.lo
+    constructor
+    · rw [← show √(val leftS.lo) ≤ K ↔ val leftS.lo ≤ K^2 by
+        rw [sqrt_le_iff,and_iff_right hk.le]]
+      by_contra! h
+      have he := slope_strict (scale_range hk hm) ha h
+      rw [hd] at he
+      linarith only [neg_of_cert (base_eval (val_ok leftS rfl) hl.1 hl.2) h₁,he]
+    · rw [← le_sqrt hk.le (by linarith : 0 ≤ val rightS.lo)]
+      by_contra! h
+      have he := slope_strict hb (scale_range hk hm) h
+      rw [hd] at he
+      linarith only [pos_of_cert (base_eval (val_ok rightS rfl) hr.1 hr.2) h₂,he]
+  refine ⟨hs,?_⟩
+  have hq := val_q (z := leftQ.lo) (by decide +kernel)
+  have hq' := val_q (z := rightQ.lo) (by decide +kernel)
+  obtain ⟨hs₁,hs₂⟩ := scale_refined hk hm
+  have hp := neg_pos.mpr (scale_curv hk hm)
+  change (leftQ.lo:ℝ) ≤ shiftQ (K^2)*S ∧ shiftQ (K^2)*S ≤ (rightQ.lo:ℝ)
+  rw [← div_le_iff₀ S_pos,← le_div_iff₀ S_pos]
+  change val leftQ.lo ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ val rightQ.lo
+  constructor
+  · have hl' := pos_of_cert (test_eval hs (val_ok leftQ rfl) hs₁ hs₂ hq.1 hq.2) h₃
+    exact le_of_lt (sub_pos.mp (pos_of_mul_pos_right hl' hp.le))
+  · have hr' := neg_of_cert (test_eval hs (val_ok rightQ rfl) hs₁ hs₂ hq'.1 hq'.2) h₄
+    exact le_of_lt (sub_neg.mp (neg_of_mul_neg_right hr' hp.le))
+
+end Lattice
+
+namespace Lattice
+open Bounds
+
+structure Step where
+  u : ℕ
+  v : ℕ
+  prevNum : ℕ
+  prevDen : ℕ
+  num : ℕ
+  den : ℕ
+  sign : ℤ
+
+def Step.next (c : Step) : Step :=
+  let k := c.u / c.v
+  ⟨c.v,c.u%c.v,c.num,c.den,c.prevNum+k*c.num,c.prevDen+k*c.den,-c.sign⟩
+
+def initial : Step := ⟨S.toNat,leftS.lo.toNat,0,1,1,0,1⟩
+
+def Step.inv (c : Step) := c.sign*c.prevDen
+def Step.last (c : Step) := (c.den-1).sqrt
+
+def lower (p M B : ℕ) : ℤ :=
+  p*leftQ.lo + min (p*leftS.lo-M*S) 0 * (B:ℤ)^2
+
+def upper (p M B : ℕ) : ℤ :=
+  p*rightQ.hi + max (p*rightS.hi-M*S) 0 * (B:ℤ)^2
+
+def clearAt (A B M : ℕ) (v d : ℤ) : Bool :=
+  let k := (v*d % M).toNat
+  decide (k < A^2 ∨ B^2 < k ∨ k.sqrt^2 ≠ k)
+
+def clearRun (A B M : ℕ) (v d : ℤ) : ℕ → Bool
+  | 0 => true
+  | j+1 => clearRun A B M v d j && clearAt A B M v (d+j)
+
+def band (A B p M : ℕ) (v : ℤ) : Bool :=
+  let lo := lower p M B
+  let hi := upper p M B
+  let D := 2*(A:ℤ)^2
+  let l := -((-lo)/S)
+  let m := ((D*hi+p*S)/(D*S)+1-l).toNat
+  decide (B^2 < M ∧ (v*p)%M = 1%M ∧ (l-1)*S < lo ∧
+    D*hi+p*S < (l+m)*D*S) && clearRun A B M v l m
+
+def scan (c : Step) (A : ℕ) : ℕ → ℕ
+  | 0 => A
+  | j+1 =>
+    if c.last < A then scan c.next A j
+    else if band A c.last c.num c.den c.inv then scan c.next (c.last+1) j
+    else A
+
+def limit := scan initial 103 385
+
+
+lemma clearRun_spec {A B M : ℕ} {v d : ℤ} {j : ℕ} (ht : clearRun A B M v d j = true)
+    (u : ℤ) (hl : d ≤ u) (hu : u < d+j) : clearAt A B M v u = true := by
+  induction j with
+  | zero => omega
+  | succ j ih =>
+    rw [clearRun,Bool.and_eq_true] at ht
+    rcases lt_or_eq_of_le (show u ≤ d+j by omega) with h|rfl
+    · exact ih ht.1 h
+    · exact ht.2
+
+lemma excluded {A B p M L n : ℕ} {v : ℤ} (hl : A ≤ L) (hr : L ≤ B) (hM : B^2 < M)
+    (hv : (v*p)%M = 1%M)
+    (he : clearAt A B M v (p*(L:ℤ)^2-M*n) = true) : False := by
+  have hp : v*p ≡ 1 [ZMOD (M:ℤ)] := hv
+  have ht : (p:ℤ)*(L:ℤ)^2-M*n ≡ (p:ℤ)*(L:ℤ)^2 [ZMOD (M:ℤ)] := by
+    rw [Int.modEq_iff_dvd,sub_sub_cancel]
+    exact dvd_mul_right _ _
+  have heq : v*(p*(L:ℤ)^2-M*n) ≡ (L:ℤ)^2 [ZMOD (M:ℤ)] := by
+    apply (ht.mul_left v).trans
+    rw [← mul_assoc]
+    simpa using hp.mul_right ((L:ℤ)^2)
+  have hb := Nat.pow_le_pow_left hr 2
+  have hlt : (L:ℤ)^2 < M := by exact_mod_cast hb.trans_lt hM
+  have hval : (v*(p*(L:ℤ)^2-M*n)%M).toNat = L^2 := by
+    rw [heq, Int.emod_eq_of_lt (by positivity) hlt,← Int.natCast_pow,Int.toNat_natCast]
+  unfold clearAt at he
+  simp only [hval,decide_eq_true_eq] at he
+  rcases he with h|h|h
+  · exact h.not_ge (Nat.pow_le_pow_left hl 2)
+  · exact h.not_ge hb
+  · exact h (by rw [pow_two L, Nat.sqrt_eq, pow_two])
+
+def Threat (s q : ℝ) (L : ℕ) : Prop :=
+  ∃ n : ℕ, n ≤ L^2 ∧ 0 < (L:ℝ)^2-s*n-q ∧ 2*(L:ℝ)^2*((L:ℝ)^2-s*n-q) ≤ 1
+
+lemma band_impossible {A B p M L n : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B)
+    (ht : band A B p M v = true)
+    (h₁ : lower p M B ≤ ((p:ℤ)*L^2-M*n)*S)
+    (h₂ : (2*(A:ℤ)^2)*(((p:ℤ)*L^2-M*n)*S) ≤ (2*(A:ℤ)^2)*upper p M B+p*S) : False := by
+  let D := 2*(A:ℤ)^2
+  let l := -((-lower p M B)/S)
+  let m := ((D*upper p M B+p*S)/(D*S)+1-l).toNat
+  let d := (p:ℤ)*L^2-M*n
+  have hp : (0:ℤ) < S := by exact_mod_cast S_pos
+  have hd : 0 < D := by dsimp [D]; positivity
+  change (decide (B^2 < M ∧ (v*p)%M = 1%M ∧ (l-1)*S < lower p M B ∧
+    D*upper p M B+p*S < (l+m)*D*S) && clearRun A B M v l m) = true at ht
+  rw [Bool.and_eq_true,decide_eq_true_eq] at ht
+  obtain ⟨⟨hM,hv,ha,hb⟩,hc⟩ := ht
+  have hd1 : l ≤ d := by
+    have hu : l-1 < d := lt_of_mul_lt_mul_right (ha.trans_le h₁) hp.le
+    exact Int.sub_one_lt_iff.mp hu
+  have hd2 : d < l+m := by
+    apply lt_of_mul_lt_mul_right _ (mul_pos hd hp).le
+    rw [← mul_assoc (l+m:ℤ),show d*(D*S) = D*(d*S) by ring]
+    exact lt_of_le_of_lt h₂ hb
+  exact excluded hl hr hM hv (clearRun_spec hc d hd1 hd2)
+
+lemma mul_interval {a b x y N : ℝ} (ha : a ≤ x) (hb : x ≤ b) (hy : 0 ≤ y) (hn : y ≤ N) :
+    min a 0*N ≤ x*y ∧ x*y ≤ max b 0*N := by
+  constructor
+  · exact (mul_le_mul_of_nonpos_left hn (min_le_right a 0)).trans
+      (mul_le_mul_of_nonneg_right ((min_le_left a 0).trans ha) hy)
+  · exact (mul_le_mul_of_nonneg_right (hb.trans (le_max_left b 0)) hy).trans
+      (mul_le_mul_of_nonneg_left hn (le_max_right b 0))
+
+lemma threat_impossible {s q : ℝ} (hs : Fits betweenS s) (hq : Fits ⟨leftQ.lo,rightQ.hi⟩ q)
+    {A B p M L : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B)
+    (ht : band A B p M v = true) (he : Threat s q L) : False := by
+  obtain ⟨n,hn,hr0,hr1⟩ := he
+  have hn' : (n:ℝ) ≤ (B:ℝ)^2 := by exact_mod_cast hn.trans (Nat.pow_le_pow_left hr 2)
+  have ha : (A:ℝ)^2 ≤ (L:ℝ)^2 := by exact_mod_cast Nat.pow_le_pow_left hl 2
+  have hp := Nat.cast_nonneg (α := ℝ) p
+  have h₁ := mul_interval
+    (sub_le_sub (mul_le_mul_of_nonneg_left hs.1 hp) (le_refl ((M:ℝ)*S)))
+    (sub_le_sub (mul_le_mul_of_nonneg_left hs.2 hp) (le_refl ((M:ℝ)*S)))
+    (Nat.cast_nonneg (α := ℝ) n) hn'
+  have h₂ := add_le_add (mul_le_mul_of_nonneg_left hq.1 hp) h₁.1
+  have h₃ := add_le_add (mul_le_mul_of_nonneg_left hq.2 hp) h₁.2
+  have h₄ : 2*(A:ℝ)^2*((L:ℝ)^2-s*n-q) ≤ 1 :=
+    le_trans (mul_le_mul_of_nonneg_right (by linarith only [ha]) hr0.le) hr1
+  dsimp only [betweenS] at h₂ h₃
+  have hS := S_pos
+  apply band_impossible (n := n) hA hl hr ht
+  · rw [← Int.cast_le (R := ℝ),lower]
+    push_cast
+    linear_combination h₂ + (p:ℝ)*(S:ℝ)*hr0.le
+  · rw [← Int.cast_le (R := ℝ),upper]
+    push_cast
+    linear_combination 2*(A:ℝ)^2*h₃ + (p:ℝ)*(S:ℝ)*h₄
+
+lemma scan_safe {s q : ℝ} (hs : Fits betweenS s) (hq : Fits ⟨leftQ.lo,rightQ.hi⟩ q)
+    (c : Step) (A fuel L : ℕ) (hA : 0 < A) (hl : A ≤ L) (hr : L < scan c A fuel) :
+    ¬ Threat s q L := by
+  induction fuel generalizing c A with
+  | zero => rw [scan] at hr; exact (hr.not_ge hl).elim
+  | succ j ih =>
+    rw [scan] at hr
+    split at hr
+    · exact ih c.next A hA hl hr
+    · split at hr
+      · rename_i ht
+        rcases le_or_gt L c.last with h|h
+        · exact threat_impossible hs hq hA hl h ht
+        · exact ih c.next _ (Nat.succ_pos _) h hr
+      · exact (hr.not_ge hl).elim
+
+lemma threat_of_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (h : ℕ) (hh : 100 < h) (hg : grid (K^2) h < 0.18) :
+    Threat (K^2) (shiftQ (K^2)) (h+2) := by
+  obtain ⟨_,hp,_,he,_⟩ := grid_facts hk hm h (by omega)
+  have hs := (precise_scale hk hm).2
+  unfold sHi at hs
+  have hx : 0 < residual (K^2) (previous (K^2) h) h := by rw [he]; positivity
+  refine ⟨previous (K^2) h,?_,?_,?_⟩
+  · unfold residual at hx
+    have ht : (previous (K^2) h:ℝ) ≤ ((h:ℝ)+2)^2 := by
+      nlinarith only [hx,(shift_range hk hm).1,
+        mul_le_mul_of_nonneg_right (scale_bounds hk hm).1 (Nat.cast_nonneg (α := ℝ)
+          (previous (K^2) h)), Nat.cast_nonneg (α := ℝ) (previous (K^2) h)]
+    exact_mod_cast ht
+  · push_cast
+    exact hx
+  · push_cast
+    change 2*((h:ℝ)+2)^2*residual (K^2) (previous (K^2) h) h ≤ _
+    rw [he]
+    unfold grid at hg
+    linarith only [mul_le_mul_of_nonneg_left hg.le (sq_nonneg K),hs]
+
+lemma grid_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (h : ℕ) (hh : 100 < h) (hu : h+2 < limit) : 0.18 ≤ grid (K^2) h := by
+  obtain ⟨hs,hq⟩ := fine_bounds hk hm
+  unfold limit at hu
+  have hl : 103 ≤ h+2 := Nat.add_le_add_right (show 101 ≤ h from hh) 2
+  exact le_of_not_gt (fun ht => scan_safe hs hq initial 103 385 (h+2)
+    (by decide) hl hu (threat_of_small hk hm h hh ht))
+
+lemma known_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 1 ≤ h) (hu : h+2 < limit) {n : ℕ} (hn : h < n)
+    (hwin : dyckHeightCount n h < dyckHeightCount n (h+1)) :
+    boundary (K^2) (shiftQ (K^2)) h ≤ n := by
+  by_cases ht : h ≤ 100
+  · exact (win_of_check hk hm n h hh hn (verified_prefix h hh ht)).mp hwin
+  have hl : 100 < h := lt_of_not_ge ht
+  have he := (late_iff hk hm hl).mp ((late_bounds hk hm hl).2 (grid_prefix hk hm h hl hu))
+  by_contra! hlt
+  have hf : n ≤ previous (K^2) h := by unfold previous; exact Nat.le_sub_one_of_lt hlt
+  exact (higher_later n _ h hh hn hf hwin).not_ge he
+
+theorem long_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n : ℕ) (hn : 1 ≤ n) (hu : K^2*(n+1:ℕ)+shiftQ (K^2) < (limit:ℝ)^2) :
+    (modalHeight n:ℤ) = guess (K^2) n := by
+  have hp := sq_pos_of_pos hk
+  have hq := shift_range hk hm
+  have hq' : 0 < shiftQ (K^2) := by linarith
+  obtain ⟨hl,hr⟩ := all_rows hk hm n hn
+  refine le_antisymm ?_ hl
+  obtain ⟨ha,hb,_⟩ := mode_spec n hn
+  let h := modalHeight n - 1
+  have he : (h:ℤ) < modalHeight n := by unfold h; omega
+  have hf := floor_boundary (q := shiftQ (K^2)) hp n h (by positivity)
+  have hg := (floor_boundary (q := shiftQ (K^2)) hp (n+1) h (by positivity)).mpr (he.trans_le hr)
+  have hs := ((boundary_le hp _ _).mp hg).trans_lt hu
+  have hlim : h+2 < limit := by
+    have ht : (h:ℝ)+2 < limit := lt_of_pow_lt_pow_left₀ 2 (Nat.cast_nonneg _) hs
+    exact_mod_cast ht
+  have hd : boundary (K^2) (shiftQ (K^2)) h ≤ n := by
+    by_cases ht : 1 ≤ h
+    · have ht' : h < modalHeight n := by exact_mod_cast he
+      have hh := mode_strict n h hn ht ht'
+      rw [show modalHeight n = h+1 by unfold h; omega] at hh
+      exact known_prefix hk hm ht hlim (ht'.trans_le hb) hh
+    · rw [boundary_le hp]
+      have hz : (h:ℝ) = 0 := by exact_mod_cast (by omega : h = 0)
+      have hn' : (1:ℝ) ≤ n := by exact_mod_cast hn
+      rw [hz]
+      nlinarith [(scale_bounds hk hm).1]
+  have ht : (h:ℤ) < guess (K^2) n := hf.mp hd
+  unfold h at ht
+  omega
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+lemma covered : 18*10^99 < limit := by decide +kernel
+
+theorem certified_200 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 10^200) :
+    0 ≤ K^2*n + shiftQ (K^2) ∧ (modalHeight n : ℤ) = ⌊√(K^2*n+shiftQ (K^2)) - 1⌋ := by
+  have hq := shift_range hk hm
+  have hq' : 0 < shiftQ (K^2) := by linarith
+  refine ⟨by positivity,long_prefix hk hm n hn ?_⟩
+  have hh : (18:ℝ)*10^99 ≤ limit := by exact_mod_cast covered.le
+  have hl : (n:ℝ) ≤ 10^200 := by exact_mod_cast hu
+  have he := mul_le_mul_of_nonneg_right (scale_bounds hk hm).2 (Nat.cast_nonneg (α := ℝ) (n+1))
+  have h1 := pow_le_pow_left₀ (by norm_num) hh 2
+  rw [Nat.cast_succ] at he ⊢
+  norm_num at h1
+  have ht : (3:ℝ)*10^200+7 < (18*10^99)^2 := by norm_num
+  have ht' := ht.trans_le (pow_le_pow_left₀ (by norm_num) hh 2)
+  linarith only [ht',hl,he,hq.2]
+
+theorem unbounded_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Law ↔ ∀ h : ℕ, 18*10^99 < h+2 → grid (K^2) h < 0.18 →
+      0.039 ≤ grid (K^2) h ∧ lateTest (K^2) h := by
+  rw [effective_reduction hk hm]
+  constructor
+  · intro ht h hh
+    exact ht h (by omega)
+  · intro ht h hh hg
+    apply ht h _ hg
+    by_contra! h'
+    exact hg.not_ge (grid_prefix hk hm h hh (h'.trans_lt covered))
+
+end Lattice
+
+namespace Threshold
+open Bounds _root_.HeightSwitch.Lattice
+
+def tinyX : Box := ⟨0,10^131*10^130⟩
+def narrowW :=
+  (⟨leftQ.lo,rightQ.hi⟩ : Box) - shrink (whole 5*betweenS) 2 + ⟨0,10^131*10^131⟩
+
+def fineUnit (a r : ℕ) : Box :=
+  powers (evBox betweenS) (a^2-1) * (boxes betweenS narrowW tinyX a r).2.2
+
+def sumB (f : ℕ → Box) : ℕ → Box
+  | 0 => whole 0
+  | j+1 => sumB f j + f j
+
+def total :=
+  sumB (fun j => sumB (fun u => fineUnit (j+1) 0 +
+    whole 2 * sumB (fun v => fineUnit (j+1) (v+1)) u) (j+1)) 13
+
+def audit (a : ℕ) : ℕ → Bool
+  | 0 => true
+  | r+1 => audit a r && decide (passes (boxes betweenS narrowW tinyX a r))
+
+def tested : ℕ → Bool
+  | 0 => true
+  | j+1 => tested j && audit (j+1) (j+1)
+
+def slopeBox :=
+  (firstBoxes (testB betweenS (whole 3)) 20 + ⟨-2,2⟩) -
+    (firstBoxes (testB betweenS (whole 4)) 20 + ⟨-2,2⟩)
+
+def interceptBox := evBox betweenS * (total + ⟨-(10^140*10^140),10^140*10^140⟩)
+def digits : ℤ := 1047129519234539540115830571455582147955719696804403323099413812366157163025080779912072456491186974776064464903390787273188503000348047693441914201273670218378
+def edge (i : ℤ) : Box :=
+  ⟨(digits+i)*(10^150*10^150),(digits+i)*(10^150*10^150)⟩
+def thresholdBox (i : ℤ) := slopeBox*edge i + interceptBox
+variable {s : ℝ}
+
+lemma tail13 (hs : s ≤ 3) (j : ℕ) :
+    sharpCost (j+14) ≤ exp (-s)/(2*10^180) * (1/2)^j := by
+  induction j with
+  | zero =>
+    rw [Nat.cast_zero, zero_add, pow_zero, mul_one, le_div_iff₀ (by norm_num : (0:ℝ)<(2*10^180)),
+      sharpCost_eq]
+    have he := pow_le_pow_left₀ (by norm_num) exp_eight 60
+    rw [← exp_nat_mul] at he
+    norm_num at he
+    calc
+      _ ≤ exp (-(5/2*14^2)) * exp 480 := by
+        linarith only [mul_le_mul_of_nonneg_left he (exp_pos (-(5/2*14^2))).le,
+          exp_pos (-(5/2*14^2))]
+      _ ≤ _ := by rw [← exp_add, exp_le_exp]; linarith
+  | succ j ih =>
+    rw [Nat.cast_succ, show (j:ℝ)+1+14 = j+14+1 by ring, pow_succ (1/2:ℝ), ← mul_assoc]
+    let a := (j:ℝ)+14
+    have ha : 5 ≤ a := by unfold a; linarith [Nat.cast_nonneg (α := ℝ) j]
+    have hb : a+1 ≤ 5/4*a := by linarith
+    have he : exp (-(5/2*(a+1)^2)) ≤ exp (-(5/2*a^2))/2900 := by
+      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2900)]
+      refine (mul_le_mul_of_nonneg_left exp_eight (exp_pos _).le).trans ?_
+      rw [← exp_add, exp_le_exp]
+      linarith
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right ih (by norm_num : (0:ℝ)≤1/2))
+    change sharpCost (a+1) ≤ sharpCost a * _
+    rw [sharpCost_eq,sharpCost_eq]
+    calc
+      _ ≤ 6000000000*(5/4*a)^14 * (exp (-(5/2*a^2))/2900) := by gcongr
+      _ ≤ _ := by linarith only [show 0 ≤ a^14*exp (-(5/2*a^2)) by positivity]
+
+lemma measured13 {n h : ℕ} (hw : Sharp s (width n) (h+2)) (j : ℕ) :
+    |measured s n h (j+13)| ≤ 1/(2*10^180)*(1/2)^j := by
+  have hm := width_pos n
+  have he := exp_pos (-s)
+  rw [measured,normalizeAt,abs_mul,abs_of_pos (by positivity : 0 < width n^2/exp (-s))]
+  refine (mul_le_mul_of_nonneg_left (sharp_block_estimate hw) (by positivity)).trans ?_
+  rw [Nat.cast_add,Nat.cast_ofNat,show (j:ℝ)+13+1 = j+14 by ring]
+  calc
+    _ = sharpCost (j+14)/exp (-s) := by field_simp
+    _ ≤ _ := by
+      rw [div_le_iff₀ he]
+      linarith only [tail13 hw.sr j]
+
+lemma effective13 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Sharp (K^2) (width n) (h+2)) :
+    |adjustment (K^2) n h - ∑ j ∈ range 13, measured (K^2) n h j| ≤ 1/10^180 := by
+  have he : HasSum (fun j : ℕ => measured (K^2) n h (j+13))
+      (adjustment (K^2) n h - ∑ j ∈ range 13, measured (K^2) n h j) := by
+    rw [hasSum_nat_add_iff]
+    convert! measured_sum hk hm hh hn using 1
+    ring
+  have hg := (hasSum_geometric_of_lt_one (r := (1:ℝ)/2) (by norm_num)
+    (by norm_num)).mul_left (1/(2*10^180))
+  have hl := hasSum_le (fun j => (abs_le.mp (measured13 hw j)).1) hg.neg he
+  have hr := hasSum_le (fun j => (abs_le.mp (measured13 hw j)).2) he hg
+  rw [abs_le]
+  constructor <;> linarith
+
+
+lemma audit_ok (a b : ℕ) (h : audit a b = true) (r : ℕ) (hr : r < b) :
+    passes (boxes betweenS narrowW tinyX a r) := by
+  induction b with
+  | zero => omega
+  | succ b ih =>
+    rw [audit,Bool.and_eq_true,decide_eq_true_eq] at h
+    rcases lt_or_eq_of_le (show r ≤ b by omega) with h'|rfl
+    · exact ih h.1 h'
+    · exact h.2
+
+lemma tested_ok (n : ℕ) (h : tested n = true) (j r : ℕ) (hj : j < n) (hr : r ≤ j) :
+    passes (boxes betweenS narrowW tinyX (j+1) r) := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rw [tested,Bool.and_eq_true] at h
+    rcases lt_or_eq_of_le (show j ≤ n by omega) with h'|rfl
+    · exact ih h.1 h'
+    · exact audit_ok _ _ h.2 r (by omega)
+
+lemma sumB_ok {f : ℕ → Box} {g : ℕ → ℝ} (n : ℕ)
+    (h : ∀ j, j < n → Fits (f j) (g j)) : Fits (sumB f n) (∑ j ∈ range n, g j) := by
+  induction n with
+  | zero => simpa [sumB] using Fits.whole 0
+  | succ n ih =>
+    rw [sumB,sum_range_succ]
+    exact (ih fun j hj => h j (by omega)).add (h n (by omega))
+
+lemma fine_power (hs : Fits betweenS s) (hl : 2 ≤ s) (hu : s ≤ 3)
+    {a : ℕ} (ha : 1 ≤ a) :
+    Fits (powers (evBox betweenS) (a^2-1)) (exp (-((a:ℝ)^2*s))/exp (-s)) := by
+  have he := powers_ok (ev_ok hs hl hu) (a^2-1)
+  rw [← exp_nat_mul,Nat.cast_sub (one_le_pow₀ ha),Nat.cast_pow,Nat.cast_one] at he
+  rw [← exp_sub,show -((a:ℝ)^2*s) - -s = ((a:ℝ)^2-1)* -s by ring]
+  exact he
+
+lemma precise_piece {s : ℝ} {n h : ℕ} (hw : Sharp s (width n) (h+2))
+    (hs : Fits betweenS s) (hb : Fits narrowW (((h:ℝ)+2)^2-s*width n))
+    (hx : Fits tinyX (width n)⁻¹) (hm : 10^199 ≤ width n) (hv : tested 13 = true)
+    (j r : ℕ) (hj : j < 13) (hr : r ≤ j) :
+    Fits (fineUnit (j+1) r) (piece s n h j r) := by
+  unfold piece
+  rw [show (j:ℝ)+1 = ((j+1:ℕ):ℝ) by simp]
+  have he : 36*(3*((j+1:ℕ):ℝ)^2) ≤ width n := by
+    have hj' : ((j+1:ℕ):ℝ) ≤ 13 := by exact_mod_cast (show j+1 ≤ 13 by omega)
+    have hm' : 20000 ≤ width n := le_trans (by norm_num) hm
+    nlinarith [Nat.cast_nonneg (α := ℝ) (j+1)]
+  apply paired_box hw hs hb hx (fine_power hs hw.sl hw.sr (by omega : 1 ≤ j+1))
+    (tested_ok 13 hv j r hj hr) he (by omega)
+  · push_cast; ring
+  · have hh := Nat.le_mul_of_pos_right (j+1) (by omega : 0 < h+2)
+    rw [Nat.cast_sub (by omega)]
+    push_cast; ring
+
+lemma double_eq (f : ℕ → ℝ) (n : ℕ) :
+    (∑ u ∈ range n, ∑ v ∈ range n, f (u-v+(v-u))) =
+    ∑ u ∈ range n, (f 0 + 2*∑ v ∈ range u, f (v+1)) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, sum_range_succ (fun u => f 0 + 2*∑ v ∈ range u, f (v+1))]
+    simp only [sum_range_succ, sum_add_distrib, ih, Nat.sub_self, zero_add]
+    have h1 : (∑ u ∈ range n, f (u-n+(n-u))) = ∑ v ∈ range n, f (v+1) := by
+      rw [← sum_range_reflect (fun v => f (v+1))]
+      exact sum_congr rfl (fun u hu => congrArg f (by rw [mem_range] at hu; omega))
+    have h2 : (∑ v ∈ range n, f (n-v+(v-n))) = ∑ v ∈ range n, f (v+1) := by
+      rw [← sum_range_reflect (fun v => f (v+1))]
+      exact sum_congr rfl (fun v hv => congrArg f (by rw [mem_range] at hv; omega))
+    rw [h1,h2]
+    ring
+
+lemma total_fit {s : ℝ} {n h : ℕ} (hw : Sharp s (width n) (h+2))
+    (hs : Fits betweenS s) (hb : Fits narrowW (((h:ℝ)+2)^2-s*width n))
+    (hx : Fits tinyX (width n)⁻¹) (hm : 10^199 ≤ width n) (hv : tested 13 = true) :
+    Fits total (∑ j ∈ range 13, measured s n h j) := by
+  unfold total
+  apply sumB_ok
+  intro j hj
+  rw [measured_eq, double_eq]
+  apply sumB_ok
+  intro u hu
+  apply Fits.add (precise_piece hw hs hb hx hm hv j 0 hj (by omega))
+  apply Fits.mul (show Fits (whole 2) 2 by simpa using Fits.whole 2)
+  apply sumB_ok
+  intro v hv'
+  exact precise_piece hw hs hb hx hm hv j _ hj (by omega)
+
+lemma slope_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Fits slopeBox (-curvature (K^2)) := by
+  obtain ⟨hl,hu⟩ := scale_refined hk hm
+  have ht := (fine_bounds hk hm).1
+  have he := test_eval ht (Fits.whole 3) hl hu (by norm_num) (by norm_num)
+  have hf := test_eval ht (Fits.whole 4) hl hu (by norm_num) (by norm_num)
+  convert! he.sub hf using 1
+  push_cast
+  ring
+
+lemma close_input {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.18) :
+    let n := previous (K^2) h
+    10^199 ≤ width n ∧ Fits tinyX (width n)⁻¹ ∧
+    Fits narrowW (((h:ℝ)+2)^2-K^2*width n) ∧ scaled (K^2) n h ≤ grid (K^2) h + 1/10^190 := by
+  intro n
+  have hh' : 18*10^99 ≤ (h:ℝ)+2 := by exact_mod_cast hh.le
+  have hl : (10:ℝ)^200 ≤ ((h:ℝ)+2)^2 :=
+    le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hh' 2)
+  have hb := before_boundary hk hm (by omega : 100 < h)
+  have hw := (switch_estimates (n := previous (K^2) h) hk hm (by omega : 100 < h) (.inr hb.2)).1
+  obtain ⟨_,hr,_,he,_,hu⟩ := grid_facts hk hm h (by omega)
+  have hn : 10^199 ≤ width n := by
+    have hy : ((h:ℝ)+2)^2 ≤ 4*width n := hw.toWindow.square.2.1
+    norm_num at hl ⊢
+    linarith only [hy,hl]
+  have ht : remainder (K^2) h ≤ 1/10^200 := by
+    have hj := mul_le_mul_of_nonneg_right hl hr.le
+    unfold grid at hg
+    rw [le_div_iff₀ (by norm_num)]
+    linarith only [hj,hg]
+  have hp := width_pos n
+  refine ⟨hn,?_,?_,?_⟩
+  · have hc : (width n)⁻¹ ≤ 1/10^199 := by rw [inv_eq_one_div]; gcongr
+    norm_num [Fits,tinyX,S]
+    constructor
+    · positivity
+    · linarith only [hc]
+  · obtain ⟨hs,hq⟩ := fine_bounds hk hm
+    have hf := hq.sub (((Fits.whole 5).mul hs).div 2 (by decide))
+    simp only [Nat.cast_ofNat] at hf
+    have hR : 0 ≤ residual (K^2) n h ∧ residual (K^2) n h ≤ 1/10^198 := by
+      change residual (K^2) n h = _ at he
+      rw [he]
+      refine ⟨by positivity,?_⟩
+      have hj := mul_le_mul (scale_bounds hk hm).2 ht hr.le (by norm_num)
+      linarith only [hj]
+    have hbox : Fits ⟨0,10^131*10^131⟩ (residual (K^2) n h) := by
+      norm_num [Fits,S]
+      constructor <;> linarith only [hR]
+    convert! hf.add hbox using 1
+    unfold residual width
+    ring
+  · change scaled (K^2) n h ≤ _ at hu
+    linarith only [hu,ht]
+
+def cutoff (i : ℤ) : ℝ := ((digits:ℝ)+i)/10^160
+
+lemma cutoff_fit (i : ℤ) : Fits (edge i) (cutoff i) := by
+  simp only [Fits,edge,cutoff,S,Int.cast_add,Int.cast_pow,Int.cast_ofNat,Int.cast_mul]
+  constructor <;> apply le_of_eq <;> ring
+
+lemma threshold_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.18)
+    (hv : tested 13 = true) (i : ℤ) :
+    let n := previous (K^2) h
+    Fits (thresholdBox i) ((-curvature (K^2))*cutoff i + exp (-(K^2))*adjustment (K^2) n h) := by
+  intro n
+  have hb := before_boundary hk hm (by omega : 100 < h)
+  have hw := (switch_estimates (n := previous (K^2) h) hk hm (by omega : 100 < h) (.inr hb.2)).1
+  obtain ⟨hn,hx,hm',_⟩ := close_input hk hm hh hg
+  have hs := (fine_bounds hk hm).1
+  have ht := total_fit hw hs hm' hx hn hv
+  have he := abs_le.mp (effective13 hk hm (by omega) hb.1 hw)
+  let y := ∑ j ∈ range 13, measured (K^2) n h j
+  have hj : Fits ⟨-(10^140*10^140),10^140*10^140⟩ (adjustment (K^2) n h - y) := by
+    change -(1/10^180) ≤ adjustment (K^2) n h - y ∧ adjustment (K^2) n h - y ≤ 1/10^180 at he
+    norm_num [Fits,S]
+    constructor <;> linarith only [he]
+  apply Fits.add ((slope_fit hk hm).mul (cutoff_fit i))
+  apply Fits.mul (ev_ok hs hw.sl hw.sr)
+  simpa only [y,n, add_sub_cancel] using ht.add hj
+
+def Certificate : Prop :=
+  tested 13 = true ∧ (thresholdBox (-1)).hi < 0 ∧ 0 < (thresholdBox 2).lo
+
+lemma sign_cut {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.18) (hc : Certificate) :
+    let n := previous (K^2) h
+    (scaled (K^2) n h ≤ cutoff (-1) → observed (K^2) n h < 0) ∧
+    (cutoff 2 ≤ scaled (K^2) n h → 0 < observed (K^2) n h) := by
+  intro n
+  have he := exp_pos (-(K^2))
+  have hs := neg_pos.mpr (scale_curv hk hm)
+  have hx (i : ℤ) :
+      Fits (thresholdBox i)
+        (exp (-(K^2))*observed (K^2) n h + -curvature (K^2)*(cutoff i-scaled (K^2) n h)) := by
+    convert! threshold_fit hk hm hh hg hc.1 i using 1
+    unfold adjustment slopeScale
+    dsimp only [n]
+    field_simp
+    ring
+  constructor
+  · intro hl
+    have hu : ((thresholdBox (-1)).hi:ℝ) < 0 := by exact_mod_cast hc.2.1
+    have hn := neg_of_mul_neg_left (((hx (-1)).2.trans_lt hu)) S_pos.le
+    apply neg_of_mul_neg_right _ he.le
+    linarith only [hn,mul_nonneg hs.le (sub_nonneg.mpr hl)]
+  · intro hl
+    have hu : (0:ℝ) < (thresholdBox 2).lo := by exact_mod_cast hc.2.2
+    have hn := pos_of_mul_pos_left (hu.trans_le (hx 2).1) S_pos.le
+    apply pos_of_mul_pos_right _ he.le
+    linarith only [hn,mul_nonpos_of_nonneg_of_nonpos hs.le (sub_nonpos.mpr hl)]
+
+lemma edge_bounds :
+    cutoff 2 < 0.18 ∧ cutoff (-2) + 1/10^190 ≤ cutoff (-1) ∧
+    0.10471295192345 < cutoff (-2) ∧ cutoff 2 < 0.10471295192346 := by
+  norm_num [cutoff,digits]
+
+lemma sharp_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 18*10^99 < h+2) (hc : Certificate) :
+    (lateTest (K^2) h → cutoff (-2) < grid (K^2) h) ∧
+    (cutoff 2 ≤ grid (K^2) h → lateTest (K^2) h) := by
+  have hl : 100 < h := by omega
+  obtain ⟨h₁,h₂,h₃,h₄⟩ := edge_bounds
+  by_cases hg : grid (K^2) h < 0.18
+  · have he := sign_cut hk hm hh hg hc
+    have hz := (close_input hk hm hh hg).2.2.2
+    have ht := (grid_facts hk hm h (by omega)).2.2.2.2.1
+    rw [late_iff hk hm hl,← not_lt, ← observed_sign (K^2)]
+    exact ⟨fun h => lt_of_not_ge fun h' => h (he.1 (by linarith only [hz,h',h₂])),
+      fun h => (he.2 (h.trans ht)).le.not_gt⟩
+  · have hle := le_of_not_gt hg
+    exact ⟨fun _ => by unfold cutoff at *; push_cast at *; linarith, fun _ => (late_bounds hk hm hl).2 hle⟩
+
+lemma with_cutoff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hc : Certificate) :
+    Law ↔ ∀ h : ℕ, 18*10^99 < h+2 →
+      cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h) := by
+  constructor
+  · intro law h hh
+    have he := (law_iff_late hk hm).mp law h (by omega)
+    exact ⟨(sharp_late hk hm hh hc).1 he,fun _ => he⟩
+  · intro ht
+    apply (law_iff_late hk hm).mpr
+    intro h hh
+    rcases le_or_gt (h+2) (18*10^99) with hu|hu
+    · exact (late_bounds hk hm hh).2 (grid_prefix hk hm h hh (hu.trans_lt covered))
+    rcases lt_or_ge (grid (K^2) h) (cutoff 2) with h'|h'
+    · exact (ht h hu).2 h'
+    · exact (sharp_late hk hm hu hc).2 h'
+
+lemma width_cutoff : cutoff 2 - cutoff (-2) = 4/10^160 := by
+  unfold cutoff
+  push_cast
+  ring
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 5000000 in
+lemma tight_cert :
+    tested 13 = true ∧ (thresholdBox (-1)).hi < 0 ∧ 0 < (thresholdBox 2).lo := by decide +kernel
+
+theorem exact_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Law ↔ ∀ h : ℕ, 18*10^99 < h+2 →
+      cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h) :=
+  with_cutoff hk hm tight_cert
+
+theorem sufficient_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (hg : ∀ h : ℕ, 18*10^99 < h+2 → cutoff 2 ≤ grid (K^2) h) : Law := by
+  apply (exact_test hk hm).mpr
+  intro h hh
+  have ht : cutoff (-2) < cutoff 2 := by linarith only [width_cutoff]
+  exact ⟨ht.trans_le (hg h hh),fun h' => (h'.not_ge (hg h hh)).elim⟩
+
+end Threshold
+
+namespace Isolation
+open Bounds _root_.HeightSwitch.Lattice Threshold
+
+def possible (s : ℝ) (h : ℕ) : Prop :=
+  18*10^99 < h+2 ∧ grid s h < 0.18
+
+lemma residual_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {i h : ℕ} (hl : i ≤ h) (he : possible (K^2) h) :
+    0 ≤ residual (K^2) (previous (K^2) h) h ∧
+      residual (K^2) (previous (K^2) h) h ≤ 1/((i:ℝ)+2)^2 := by
+  rcases he with ⟨hh,hg⟩
+  obtain ⟨_,hp,_,hr,_⟩ := grid_facts hk hm h (by omega)
+  rw [hr]
+  refine ⟨by positivity,?_⟩
+  rw [le_div_iff₀ (by positivity)]
+  have hj : ((i:ℝ)+2)^2 ≤ ((h:ℝ)+2)^2 := by gcongr
+  have ht := mul_le_mul_of_nonneg_left hj hp.le
+  unfold grid at hg
+  have h := (scale_bounds hk hm).2
+  linarith only [mul_le_mul_of_nonneg_left hg.le (sq_nonneg K),
+    mul_le_mul_of_nonneg_left ht (sq_nonneg K),h]
+
+def Separation (s : ℝ) (D : ℕ) (δ : ℝ) : Prop :=
+  ∀ u : ℕ, 1 ≤ u → u ≤ D^3 → ∀ v : ℤ, δ ≤ |(u:ℝ)-s*v|
+
+def Sparse (s : ℝ) (N D : ℕ) : Prop :=
+  ∀ i j k : ℕ, N ≤ i → i < j → j < k → k-i ≤ D →
+    possible s i → possible s j → possible s k → False
+
+lemma triangle {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {i j k D : ℕ} (hij : i < j) (hjk : j < k) (hd : k-i ≤ D)
+    (hi : possible (K^2) i) (hj : possible (K^2) j) (hk' : possible (K^2) k) :
+    ∃ u : ℕ, 1 ≤ u ∧ u ≤ D^3 ∧ ∃ v : ℤ,
+      |(u:ℝ)-K^2*v| ≤ D*(1/((i:ℝ)+2)^2) := by
+  let d := j-i
+  let e := k-j
+  let n := previous (K^2)
+  let R := fun h => residual (K^2) (n h) h
+  have hd' : d+e ≤ D := by unfold d e; omega
+  have hd₁ : 0 < d := by unfold d; omega
+  have he₁ : 0 < e := by unfold e; omega
+  refine ⟨d*e*(d+e),by exact Nat.succ_le_of_lt (by positivity),?_,
+    (e:ℤ)*n i + (d:ℤ)*n k - ((d:ℤ)+e)*n j,?_⟩
+  · rw [pow_succ,pow_two]
+    exact Nat.mul_le_mul (Nat.mul_le_mul (by omega) (by omega)) hd'
+  · have hh : (d:ℝ)*(e:ℝ)*(d+e:ℝ) -
+        K^2*((e:ℝ)*n i + (d:ℝ)*n k - ((d:ℝ)+e)*n j) =
+        e*R i+d*R k-((d:ℝ)+e)*R j := by
+      unfold R residual d e
+      rw [Nat.cast_sub hij.le, Nat.cast_sub hjk.le]
+      ring
+    push_cast
+    rw [hh]
+    let B := 1/((i:ℝ)+2)^2
+    have hb : 0 < B := by unfold B; positivity
+    have h0 : 0 ≤ R i ∧ R i ≤ B := residual_small hk hm le_rfl hi
+    have h1 : 0 ≤ R j ∧ R j ≤ B := residual_small hk hm hij.le hj
+    have h2 : 0 ≤ R k ∧ R k ≤ B := residual_small hk hm (hij.trans hjk).le hk'
+    have hle : (d:ℝ)+e ≤ D := by exact_mod_cast hd'
+    have hu := mul_le_mul_of_nonneg_right hle hb.le
+    change |_| ≤ (D:ℝ)*B
+    rw [abs_le]
+    constructor <;> linarith only [hu,
+      mul_le_mul_of_nonneg_left h0.2 (Nat.cast_nonneg (α := ℝ) e),
+      mul_le_mul_of_nonneg_left h1.2 (by positivity : (0:ℝ) ≤ d+e),
+      mul_le_mul_of_nonneg_left h2.2 (Nat.cast_nonneg (α := ℝ) d),
+      mul_nonneg (Nat.cast_nonneg (α := ℝ) e) h0.1,
+      mul_nonneg (Nat.cast_nonneg (α := ℝ) d) h2.1,
+      mul_nonneg (by positivity : (0:ℝ) ≤ d+e) h1.1]
+def P : ℕ := 334524194541648067222984613569340944788400897679019276688010789289960834239396126979859752110268168020454418429218613478543645378125691550393953595646
+def Q : ℕ := 124823864474536434848438767446835191467750897181568167577686580156462940304344962417844004276467486785041201811608881652614298608518365671704446022047
+
+set_option maxRecDepth 20000 in
+lemma rational_cert : 10^147 < P ∧ Q ≤ 2*10^149 ∧ P.Coprime Q ∧
+    -(S:ℤ) ≤ 10^149*((Q:ℤ)*betweenS.lo-P*S) ∧
+    10^149*((Q:ℤ)*betweenS.hi-P*S) ≤ S := by decide +kernel
+
+lemma rational_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    |(Q:ℝ)*K^2-P| ≤ 1/10^149 := by
+  have hs := (fine_bounds hk hm).1
+  obtain ⟨_,_,_,hl,hr⟩ := rational_cert
+  have hl' : -(S:ℝ) ≤ 10^149*((Q:ℝ)*betweenS.lo-P*S) := by exact_mod_cast hl
+  have hr' : 10^149*((Q:ℝ)*betweenS.hi-P*S) ≤ S := by exact_mod_cast hr
+  rw [abs_le]
+  have hq := Nat.cast_nonneg (α := ℝ) Q
+  constructor
+  · apply le_of_mul_le_mul_right _ S_pos
+    linarith only [hl',mul_le_mul_of_nonneg_left hs.1 hq]
+  · apply le_of_mul_le_mul_right _ S_pos
+    linarith only [hr',mul_le_mul_of_nonneg_left hs.2 hq]
+
+lemma separated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Separation (K^2) (10^49) (1/10^150) := by
+  intro u hu hu' v
+  by_contra! he
+  have hu0 : (1:ℝ) ≤ u := by exact_mod_cast hu
+  have hu1 : (u:ℝ) ≤ 10^147 := by
+    exact_mod_cast (show u ≤ 10^147 from hu'.trans_eq (by norm_num))
+  have hv : |(v:ℝ)| ≤ 10^147 := by
+    have hy := abs_lt.mp he
+    have hs := (scale_bounds hk hm).1
+    rw [abs_le]
+    constructor
+    · by_contra! hv'
+      nlinarith only [hu0,hy,mul_le_mul_of_nonpos_right hs (show (v:ℝ) ≤ 0 by linarith),hv']
+    · by_contra! hv'
+      nlinarith only [hu1,hy,mul_le_mul_of_nonneg_right hs (show (0:ℝ) ≤ v by linarith),hv']
+  have hQ : (Q:ℝ) ≤ 2*10^149 := by exact_mod_cast rational_cert.2.1
+  have h₁ := mul_le_mul hQ he.le (abs_nonneg _) (by norm_num)
+  have h₂ := mul_le_mul (rational_est hk hm) hv (abs_nonneg _) (by norm_num)
+  have ht : |(Q:ℝ)*u-P*v| < 1 := by
+    rw [show (Q:ℝ)*u-P*v = Q*(u-K^2*v) + (Q*K^2-P)*v by ring]
+    refine (abs_add_le _ _).trans_lt ?_
+    rw [abs_mul,abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) Q)]
+    linarith only [h₁,h₂]
+  have hz : |(Q:ℤ)*u-P*v| < 1 := by exact_mod_cast ht
+  have he' : (Q:ℤ)*u = P*v := by rw [abs_lt] at hz; omega
+  have hv' : Q*u = P*v.natAbs := by
+    simpa [Int.natAbs_mul] using congrArg Int.natAbs he'
+  have hd := rational_cert.2.2.1.dvd_of_dvd_mul_left (show P ∣ Q*u from ⟨v.natAbs,hv'⟩)
+  exact ((Nat.le_of_dvd hu hd).trans (show u ≤ 10^147 from hu'.trans_eq
+    (by norm_num))).not_gt rational_cert.1
+
+theorem isolated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Sparse (K^2) 0 (10^49) := by
+  intro i j k _ hij hjk hd hi hj hk'
+  obtain ⟨u,hu,hu',v,hv⟩ := triangle hk hm hij hjk hd hi hj hk'
+  have ht := separated hk hm u hu hu' v
+  have he : 18*10^99 ≤ (i:ℝ)+2 := by exact_mod_cast hi.1.le
+  have hb := ht.trans hv
+  rw [mul_one_div,le_div_iff₀ (by positivity)] at hb
+  push_cast at hb
+  linarith only [hb,pow_le_pow_left₀ (by norm_num) he 2]
+
+lemma irr_sep {s : ℝ} (hs : 0 < s) (hi : Irrational s) (D : ℕ) :
+    ∃ δ : ℝ, 0 < δ ∧ Separation s D δ := by
+  let f := fun u : ℕ => |(u:ℝ)-s*round ((u:ℝ)/s)|
+  have hp (u : ℕ) (hu : 1 ≤ u) : 0 < f u := by
+    have hu' : 0 < (u:ℝ) := by positivity
+    apply abs_pos.mpr
+    intro he
+    have he' := sub_eq_zero.mp he
+    let z := round ((u:ℝ)/s)
+    have hz : (z:ℝ) ≠ 0 := by
+      change (u:ℝ) = s*z at he'
+      intro h
+      rw [h,mul_zero] at he'
+      exact hu'.ne' he'
+    apply hi
+    refine ⟨(u:ℚ)/z,?_⟩
+    push_cast
+    exact (div_eq_iff hz).mpr he'
+  let U := Icc 1 (D^3+1)
+  obtain ⟨m,hm,hmin⟩ := U.exists_min_image f ⟨1,mem_Icc.mpr ⟨le_rfl,by omega⟩⟩
+  refine ⟨f m,hp m (mem_Icc.mp hm).1,?_⟩
+  intro u hu hu' v
+  refine (hmin u (mem_Icc.mpr ⟨hu,by omega⟩)).trans ?_
+  have h := mul_le_mul_of_nonneg_left (round_le ((u:ℝ)/s) v) hs.le
+  rwa [← abs_of_pos hs,← abs_mul,← abs_mul,mul_sub,mul_sub,abs_of_pos hs,mul_div_cancel₀ _ hs.ne'] at h
+
+theorem sparse_all {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (D : ℕ) : ∃ N, Sparse (K^2) N D := by
+  by_cases hi : Irrational (K^2)
+  · obtain ⟨δ,hδ,hsep⟩ := irr_sep (sq_pos_of_pos hk) hi D
+    obtain ⟨N,hN⟩ := exists_nat_gt (D/δ)
+    rw [div_lt_iff₀ hδ] at hN
+    refine ⟨N,?_⟩
+    intro i j k hni hij hjk hd hi hj hk'
+    obtain ⟨u,hu,hu',v,hv⟩ := triangle hk hm hij hjk hd hi hj hk'
+    have hb := (hsep u hu hu' v).trans hv
+    rw [mul_one_div,le_div_iff₀ (by positivity)] at hb
+    have he : (N:ℝ) ≤ ((i:ℝ)+2)^2 := by
+      nlinarith [show (N:ℝ) ≤ i by exact_mod_cast hni,Nat.cast_nonneg (α := ℝ) i]
+    linarith only [hN,hb,mul_le_mul_of_nonneg_right he hδ.le]
+  · obtain ⟨N,hN⟩ := eventually_atTop.mp ((rational_grid hk hm hi).eventually
+      (eventually_ge_atTop 0.18))
+    exact ⟨N,fun i _ _ hni _ _ _ hi _ _ => hi.2.not_ge (hN i hni)⟩
+
+lemma miss_position {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {n : ℕ} (hn : 1 ≤ n) (he : (modalHeight n:ℤ) ≠ guess (K^2) n) :
+    let h := modalHeight n-1
+    possible (K^2) h ∧ n = previous (K^2) h := by
+  intro h
+  have hg := all_rows hk hm n hn
+  obtain ⟨ha,hb,_⟩ := mode_spec n hn
+  have hf := lt_of_le_of_ne hg.1 (Ne.symm he)
+  have hs := sq_pos_of_pos hk
+  have hq := shift_range hk hm
+  have hq' : 0 < shiftQ (K^2) := by linarith
+  have ht : (h:ℤ) < (modalHeight n:ℤ) := by unfold h; omega
+  have hr : ¬boundary (K^2) (shiftQ (K^2)) h ≤ n := by
+    rw [floor_boundary hs n h (by positivity)]
+    change ¬ (h:ℤ) < guess (K^2) n
+    unfold h
+    omega
+  have hu := (floor_boundary (q := shiftQ (K^2)) hs (n+1) h (by positivity)).mpr
+    (ht.trans_le hg.2)
+  have hp : n = previous (K^2) h := by unfold previous; omega
+  have hh : 1 ≤ h := by
+    by_contra! hl
+    rw [boundary_le hs] at hr
+    have h0 : (h:ℝ) = 0 := by exact_mod_cast (by omega : h = 0)
+    have hn' : (1:ℝ) ≤ n := by exact_mod_cast hn
+    rw [h0] at hr
+    nlinarith [(scale_bounds hk hm).1]
+  have hi : h < modalHeight n := by exact_mod_cast ht
+  have hh' := mode_strict n h hn hh hi
+  rw [show modalHeight n = h+1 by unfold h; omega] at hh'
+  have hl : 18*10^99 < h+2 := by
+    by_contra! hlim
+    exact hr (known_prefix hk hm hh (hlim.trans_lt covered) (hi.trans_le hb) hh')
+  refine ⟨⟨hl,?_⟩,hp⟩
+  by_contra! hbad
+  have hw := (late_iff hk hm (by omega : 100 < h)).mp ((late_bounds hk hm (by omega : 100 < h)).2 hbad)
+  rw [← hp] at hw
+  exact hh'.not_ge hw
+
+lemma sort_three (f : ℕ → Prop) (a b c : ℕ) (ha : f a) (hb : f b) (hc : f c)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    ∃ i j k, i < j ∧ j < k ∧ f i ∧ f j ∧ f k := by
+  rcases lt_or_gt_of_ne hab with h|h
+  · rcases lt_or_gt_of_ne hbc with h'|h'
+    · exact ⟨a,b,c,h,h',ha,hb,hc⟩
+    · rcases lt_or_gt_of_ne hac with hu|hu
+      · exact ⟨a,c,b,hu,h',ha,hc,hb⟩
+      · exact ⟨c,a,b,hu,h,hc,ha,hb⟩
+  · rcases lt_or_gt_of_ne hac with h'|h'
+    · exact ⟨b,a,c,h,h',hb,ha,hc⟩
+    · rcases lt_or_gt_of_ne hbc with hu|hu
+      · exact ⟨b,c,a,hu,h',hb,hc,ha⟩
+      · exact ⟨c,b,a,hu,h,hc,hb,ha⟩
+
+lemma sparse_card {s : ℝ} {N D : ℕ} (h : Sparse s N D) (hd : 0 < D)
+    (T : Finset ℕ) (H : ℕ) (ht : ∀ i ∈ T, i ≤ H ∧ N ≤ i ∧ possible s i) :
+    T.card ≤ 2*(H/D+1) := by
+  rw [← card_range (H/D+1)]
+  apply card_le_mul_card_image_of_maps_to (f := fun i => i/D)
+  · exact fun a ha => mem_range.mpr (Nat.lt_succ_of_le (Nat.div_le_div_right (ht a ha).1))
+  intro b _
+  by_contra! he
+  obtain ⟨u,v,w,hu,hv,hw,huv,huw,hvw⟩ := two_lt_card_iff.mp he
+  obtain ⟨i,j,k,hij,hjk,hi,hj,hk⟩ := sort_three
+    (fun i => i ∈ T ∧ i/D = b) u v w (mem_filter.mp hu) (mem_filter.mp hv) (mem_filter.mp hw)
+    huv huw hvw
+  have hl := Nat.div_mul_le_self i D
+  have hr := Nat.lt_mul_div_succ k hd
+  rw [hi.2] at hl
+  rw [hk.2,mul_comm D,Nat.add_mul,one_mul] at hr
+  exact h i j k (ht i hi.1).2.1 hij hjk (by omega)
+    (ht i hi.1).2.2 (ht j hj.1).2.2 (ht k hk.1).2.2
+
+lemma sparse_misses {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {B D : ℕ} (hb : Sparse (K^2) B D) (hd : 0 < D)
+    (N : ℕ) : misses (K^2) N ≤ 1+B+2*((guess (K^2) N).toNat/D+1) := by
+  classical
+  let H := (guess (K^2) N).toNat
+  let T := {i ∈ range (H+1) | B ≤ i ∧ possible (K^2) i}
+  have hT : T.card ≤ 2*(H/D+1) := by
+    apply sparse_card hb hd
+    intro i hi
+    exact ⟨Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hi).1),(mem_filter.mp hi).2⟩
+  let U := {n ∈ range N | (modalHeight n:ℤ) ≠ guess (K^2) n}
+  have hU : U.card ≤ 1 + (U.erase 0).card := by
+    by_cases h : 0 ∈ U
+    · rw [card_erase_of_mem h]; omega
+    · rw [erase_eq_of_notMem h]; omega
+  have he (n : ℕ) (hn : n ∈ U.erase 0) : possible (K^2) (modalHeight n-1) ∧
+      n = previous (K^2) (modalHeight n-1) := by
+    obtain ⟨h1,h2⟩ := mem_erase.mp hn
+    exact miss_position hk hm (by omega) (mem_filter.mp h2).2
+  have hf : (U.erase 0).card ≤ (range B ∪ T).card := by
+    apply card_le_card_of_injOn (fun n => modalHeight n-1)
+    · intro n hn
+      obtain ⟨h1,h2⟩ := mem_erase.mp hn
+      have hl := mem_range.mp (mem_filter.mp h2).1
+      have hc := ((all_rows hk hm n (by omega)).2.trans
+        (guess_mono _ (sq_nonneg K) (show n+1 ≤ N by omega)))
+      have hu : modalHeight n-1 < H+1 := by unfold H; omega
+      rcases lt_or_ge (modalHeight n-1) B with h|h
+      · exact mem_union_left _ (mem_range.mpr h)
+      · exact mem_union_right _ (mem_filter.mpr ⟨mem_range.mpr hu,h,(he n hn).1⟩)
+    · intro n hn m hm' heq
+      exact (he n hn).2.trans ((congrArg (previous (K^2)) heq).trans (he m hm').2.symm)
+  have hh := hf.trans (card_union_le (range B) T)
+  rw [card_range] at hh
+  change U.card ≤ 1+B+2*(H/D+1)
+  omega
+
+lemma sparse_estimate {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {B D : ℕ} (hb : Sparse (K^2) B D) (hd : 0 < D)
+    (N : ℕ) (hn : 1 ≤ N) :
+    (misses (K^2) N:ℝ)*D ≤ ((B:ℝ)+3)*D + 6*√(N:ℝ) := by
+  have h := Nat.mul_le_mul_right D (sparse_misses hk hm hb hd N)
+  have he : misses (K^2) N*D ≤ (B+3)*D+2*(guess (K^2) N).toNat := by
+    refine h.trans ?_
+    linarith only [Nat.div_mul_le_self (guess (K^2) N).toNat D]
+  have hh : (misses (K^2) N:ℝ)*D ≤ ((B:ℝ)+3)*D+2*((guess (K^2) N).toNat:ℝ) :=
+    by exact_mod_cast he
+  have hn' : 1 ≤ (N:ℝ) := by exact_mod_cast hn
+  have hh' : ((guess (K^2) N).toNat:ℝ) ≤ 3*√(N:ℝ) := by
+    rcases le_total (guess (K^2) N) 0 with hu|hu
+    · rw [Int.toNat_of_nonpos hu,Nat.cast_zero]; positivity
+    · rw [← Int.cast_natCast, Int.toNat_of_nonneg hu]
+      apply (Int.floor_le _).trans
+      have h₁ : √(K^2*N+shiftQ (K^2)) ≤ 3*√(N:ℝ) := by
+        rw [sqrt_le_iff]
+        refine ⟨by positivity,?_⟩
+        rw [mul_pow,sq_sqrt (by positivity)]
+        linarith only [hn', (shift_range hk hm).2,
+          mul_le_mul_of_nonneg_right (scale_bounds hk hm).2
+            (Nat.cast_nonneg (α := ℝ) N)]
+      linarith
+  linarith only [hh,hh']
+
+theorem uniform_exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (N : ℕ) (hn : 1 ≤ N) : (misses (K^2) N:ℝ) ≤ 3 + 6*√(N:ℝ)/10^49 := by
+  have h := sparse_estimate hk hm (isolated hk hm) (by positivity) N hn
+  push_cast at h
+  linarith only [h]
+
+theorem negligible {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Tendsto (fun N : ℕ => (misses (K^2) N:ℝ)/√(N:ℝ)) atTop (𝓝 0) := by
+  rw [tendsto_order]
+  constructor
+  · exact fun a ha => Eventually.of_forall fun n => ha.trans_le (by positivity)
+  intro ε hε
+  obtain ⟨D,hD⟩ := exists_nat_gt (12/ε)
+  have hd' : (0:ℝ) < D := lt_trans (by positivity) hD
+  have hd : 0 < D := by exact_mod_cast hd'
+  rw [div_lt_iff₀ hε] at hD
+  obtain ⟨B,hB⟩ := sparse_all hk hm D
+  have ht := Real.tendsto_sqrt_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
+  filter_upwards [eventually_ge_atTop 1,ht.eventually
+    (eventually_gt_atTop (((B:ℝ)+3)*D))] with N hn hu
+  have hp : 0 < √(N:ℝ) := by positivity
+  change ((B:ℝ)+3)*D < √(N:ℝ) at hu
+  rw [div_lt_iff₀ hp]
+  apply lt_of_mul_lt_mul_right _ hd'.le
+  linarith only [sparse_estimate hk hm hB hd N hn,hu,mul_lt_mul_of_pos_right hD hp,hp]
+
+end Isolation
+
+namespace Records
+open Bounds _root_.HeightSwitch.Lattice Threshold
+
+def num (α : ℝ) (m : ℕ) := round (m*α)
+
+def err (α : ℝ) (m : ℕ) := |m*α - num α m|
+
+def Record (α : ℝ) (m : ℕ) := 0 < m ∧ ∀ j : ℕ, 0 < j → j < m → err α m < err α j
+
+lemma record_exists (α : ℝ) (N : ℕ) (hn : 0 < N) :
+    ∃ m : ℕ, Record α m ∧ m ≤ N ∧ err α m ≤ 1/((N:ℝ)+1) := by
+  let U := Icc 1 N
+  obtain ⟨i,hi,hle⟩ := U.exists_min_image (err α) ⟨1,mem_Icc.mpr ⟨le_rfl,hn⟩⟩
+  let T := U.filter fun j => err α j = err α i
+  have ht : T.Nonempty := ⟨i,mem_filter.mpr ⟨hi,rfl⟩⟩
+  let m := T.min' ht
+  obtain ⟨hm,he⟩ := mem_filter.mp (T.min'_mem ht)
+  obtain ⟨hl,hu⟩ := mem_Icc.mp hm
+  refine ⟨m,⟨hl,?_⟩,hu,?_⟩
+  · intro j hj hj'
+    have hmem : j ∈ U := mem_Icc.mpr ⟨hj,hj'.le.trans hu⟩
+    rw [he]
+    refine lt_of_le_of_ne (hle _ hmem) ?_
+    intro hh
+    exact hj'.not_ge (T.min'_le _ (mem_filter.mpr ⟨hmem,hh.symm⟩))
+  · obtain ⟨k,hk,hk',h⟩ := Real.exists_nat_abs_mul_sub_round_le α hn
+    rw [he]
+    exact (hle k (mem_Icc.mpr ⟨hk,hk'⟩)).trans h
+
+def classValue (s : ℝ) (m : ℕ) := ⌊(m:ℝ)*(shiftQ s/s)+2/3⌋
+
+lemma class_forced {α β : ℝ} {m X n : ℕ} (hx : 0 < X)
+    (hm : m ≤ 3*X) (he : err α m ≤ 1/((3:ℝ)*X+1))
+    (hr : 0 < X*α-n-β) (hg : (X:ℝ)*(X*α-n-β) < 0.11) :
+    num α m * (X:ℤ) - m*n = ⌊(m:ℝ)*β+2/3⌋ := by
+  have hl : (m:ℝ) ≤ 3*X := by exact_mod_cast hm
+  have hp : 0 ≤ X*α-n-β := hr.le
+  have h1 : (m:ℝ)*(X*α-n-β) < 0.33 := by
+    linarith only [hg,mul_le_mul_of_nonneg_right hl hp]
+  have h2 : |(X:ℝ)*(m*α-num α m)| < 1/3 := by
+    rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg _)]
+    refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left he (Nat.cast_nonneg _)) ?_
+    rw [mul_one_div,div_lt_iff₀ (by positivity)]
+    linarith
+  have h3 := mul_nonneg (Nat.cast_nonneg (α := ℝ) m) hp
+  rw [abs_lt] at h2
+  symm
+  rw [Int.floor_eq_iff]
+  push_cast
+  constructor <;> linarith only [h1,h2,h3]
+
+def aStar : ℕ := 2590431220199043400749284292952380615062909636784687422371234236139090198666330885731781025525514061786709231566486056117690156639086543963151627086991354527725092907078647136004799824377151815347295 
+def mStar : ℕ := 6942277593315489080208500615085064466000655704591598639642714749735761588687013515131935886723788601382928234583418135376818604112050367972485228811253501538866648567799130166361028168149249937889534
+
+lemma record_coprime {α : ℝ} {m : ℕ} (h : Record α m) :
+    m.Coprime (num α m).natAbs := by
+  apply Nat.coprime_of_dvd
+  intro k hk hkm hkp
+  obtain ⟨j,hj⟩ := hkm
+  obtain ⟨z,hz⟩ := Int.natCast_dvd.mpr hkp
+  have hj' : 0 < j := Nat.pos_of_ne_zero (by intro he; rw [he,mul_zero] at hj; exact h.1.ne' hj)
+  have hlt : j < m := by nlinarith [hk.two_le]
+  have h0 := h.2 j hj' hlt
+  have h₁ : err α j ≤ |j*α-z| := round_le _ _
+  have h₂ : err α m = k*|j*α-z| := by
+    unfold err
+    rw [hz,hj, Nat.cast_mul,Int.cast_mul, Int.cast_natCast,
+      mul_assoc,← mul_sub,abs_mul,abs_of_nonneg (Nat.cast_nonneg _)]
+  have h₃ : (1:ℝ) ≤ k := by exact_mod_cast hk.one_lt.le
+  rw [h₂] at h0
+  exact h0.not_ge (h₁.trans (le_mul_of_one_le_left (abs_nonneg _) h₃))
+
+lemma unique_class {s : ℝ} {m : ℕ} (h : Record (1/s) m) {X Y : ℤ}
+    (hx : num (1/s) m * X ≡ classValue s m [ZMOD (m:ℤ)])
+    (hy : num (1/s) m * Y ≡ classValue s m [ZMOD (m:ℤ)]) :
+    X ≡ Y [ZMOD (m:ℤ)] := by
+  have hg : Int.gcd (m:ℤ) (num (1/s) m) = 1 := by
+    change (Int.natAbs (m:ℤ)).gcd _ = _
+    simpa using (record_coprime h).gcd_eq_one
+  have hp : (0:ℤ) < m := by exact_mod_cast h.1
+  simpa only [hg,Nat.cast_one,Int.ediv_one] using (hx.trans hy.symm).cancel_left_div_gcd hp
+
+set_option maxRecDepth 10000 in
+lemma check_star : mStar.Coprime aStar ∧ 10^198 < mStar ∧ mStar ≤ 10^199 ∧
+    -(S:ℤ) ≤ 10^200*((aStar:ℤ)*betweenS.lo-mStar*S) ∧
+    10^200*((aStar:ℤ)*betweenS.hi-mStar*S) ≤ S := by decide +kernel
+
+lemma star_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    |(aStar:ℝ)*K^2-mStar| ≤ 1/10^200 := by
+  have hs := (fine_bounds hk hm).1
+  obtain ⟨_,_,_,hl,hr⟩ := check_star
+  have hl' : -(S:ℝ) ≤ 10^200*((aStar:ℝ)*betweenS.lo-mStar*S) := by exact_mod_cast hl
+  have hr' : 10^200*((aStar:ℝ)*betweenS.hi-mStar*S) ≤ S := by exact_mod_cast hr
+  rw [abs_le]
+  have hq := Nat.cast_nonneg (α := ℝ) aStar
+  constructor
+  · apply le_of_mul_le_mul_right _ S_pos
+    linarith only [hl',mul_le_mul_of_nonneg_left hs.1 hq]
+  · apply le_of_mul_le_mul_right _ S_pos
+    linarith only [hr',mul_le_mul_of_nonneg_left hs.2 hq]
+
+lemma record_large {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {m : ℕ} (h : Record (1/K^2) m) (he : err (1/K^2) m ≤ 1/10^200) :
+    10^198 < m := by
+  by_contra! hsmall
+  have h1 : |mStar*(1/K^2) - aStar| ≤ 1/10^200 := by
+    rw [show mStar*(1/K^2) - aStar = -(aStar*K^2-mStar)/K^2 by field_simp; ring,
+      abs_div,abs_neg,abs_of_pos (sq_pos_of_pos hk)]
+    exact (div_le_self (abs_nonneg _) (by linarith [(scale_bounds hk hm).1])).trans (star_est hk hm)
+  let p := num (1/K^2) m
+  have h2 : |m*(1/K^2) - (p:ℝ)| ≤ 1/10^200 := he
+  have hu : (mStar:ℝ) ≤ 10^199 := by exact_mod_cast check_star.2.2.1
+  have hv : (m:ℝ) ≤ 10^198 := by exact_mod_cast hsmall
+  have hs : |(m:ℝ)*aStar-mStar*(p:ℝ)| < 1 := by
+    rw [show (m:ℝ)*aStar-mStar*(p:ℝ) =
+        mStar*(m*(1/K^2) - (p:ℝ)) - m*(mStar*(1/K^2) - (aStar:ℝ)) by ring]
+    refine (abs_sub _ _).trans_lt ?_
+    rw [abs_mul,abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) mStar),
+      abs_of_nonneg (Nat.cast_nonneg (α := ℝ) m)]
+    linarith only [mul_le_mul hu h2 (abs_nonneg _) (by positivity),
+      mul_le_mul hv h1 (abs_nonneg _) (by positivity)]
+  have hz : |(m:ℤ)*aStar-mStar*p| < 1 := by exact_mod_cast hs
+  have hf : (m:ℤ)*aStar=mStar*p := by rw [abs_lt] at hz; omega
+  have hd := check_star.1.dvd_of_dvd_mul_right
+    (show mStar ∣ m*aStar by rw [← Int.natCast_dvd_natCast, Nat.cast_mul]; exact ⟨p,hf⟩)
+  exact ((Nat.le_of_dvd h.1 hd).trans hsmall).not_gt check_star.2.1
+
+def Candidate (s : ℝ) (m X : ℕ) : Prop :=
+  m ≤ 3*X ∧ (3*(X:ℝ)+1)*err (1/s) m ≤ 1 ∧
+    num (1/s) m * (X:ℤ) ≡ classValue s m [ZMOD (m:ℤ)]
+
+lemma candidate_exists {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.11) :
+    ∃ m : ℕ, 10^198 < m ∧ Record (1/K^2) m ∧ Candidate (K^2) m ((h+2)^2) := by
+  let X := (h+2)^2
+  have hp : 0 < X := by unfold X; positivity
+  obtain ⟨m,hrec,hm',he⟩ := record_exists (1/K^2) (3*X) (by positivity)
+  push_cast at he
+  have hh' : 18*10^99 ≤ (h:ℝ)+2 := by exact_mod_cast hh.le
+  have hx : (10:ℝ)^200 ≤ X := by
+    unfold X
+    push_cast
+    exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hh' 2)
+  have he' : err (1/K^2) m ≤ 1/10^200 := he.trans
+    (div_le_div_of_nonneg_left (by norm_num) (by norm_num) (by linarith))
+  refine ⟨m,record_large hk hm hrec he',hrec,hm',?_,?_⟩
+  · rw [mul_comm]
+    exact (le_div_iff₀ (by positivity : 0 < 3*(X:ℝ)+1)).mp he
+  · have hr : (X:ℝ)*(1/K^2) - previous (K^2) h - shiftQ (K^2)/K^2 =
+        remainder (K^2) h := by
+      have hb := before_boundary hk hm (by omega : 100 < h)
+      unfold X remainder
+      rw [← hb.2]
+      push_cast
+      ring
+    have ht := (grid_facts hk hm h (by omega)).2.1
+    rw [← hr] at ht
+    have hX : (X:ℝ) = ((h:ℝ)+2)^2 := by simp [X]
+    have hi := class_forced hp hm' he ht (by rw [hr,hX]; exact hg)
+    rw [Int.modEq_iff_dvd]
+    change (m:ℤ) ∣ classValue (K^2) m - num (1/K^2) m * (X:ℤ)
+    unfold classValue
+    rw [← hi]
+    exact ⟨-(previous (K^2) h:ℤ), by ring⟩
+
+theorem record_criterion {K : ℝ} (hk : 0 < K)
+    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Law ↔ ∀ m : ℕ, 10^198 < m → Record (1/K^2) m →
+      ∀ h : ℕ, 18*10^99 < h+2 → Candidate (K^2) m ((h+2)^2) →
+        cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h) := by
+  rw [exact_test hk hm]
+  constructor
+  · exact fun ht _ _ _ h hh _ => ht h hh
+  · intro ht h hh
+    by_cases hg : grid (K^2) h < 0.11
+    · obtain ⟨m,hm',hr,hc⟩ := candidate_exists hk hm hh hg
+      exact ht m hm' hr h hh hc
+    · have hl := edge_bounds.2.2.2
+      have hu : cutoff (-2) < cutoff 2 := by linarith only [width_cutoff]
+      exact ⟨by linarith, fun h' => by linarith⟩
+
+def deviationAt (α : ℝ) (m : ℕ) := m*α - num α m
+
+lemma record_opposite {α : ℝ} {m n : ℕ} (hm : Record α m) (hn : Record α n) (h : m < n)
+    (hh : n < 2*m) : deviationAt α m * deviationAt α n < 0 := by
+  have h1 := hn.2 m hm.1 h
+  have h2 := hm.2 (n-m) (by omega) (by omega)
+  have hd : err α (n-m) ≤ |deviationAt α n - deviationAt α m| := by
+    have he := round_le ((n-m:ℕ)*α) (num α n-num α m)
+    unfold err num deviationAt
+    convert! he using 2
+    push_cast [Nat.cast_sub h.le]
+    ring
+  change |deviationAt α n| < |deviationAt α m| at h1
+  have hv : |deviationAt α m| < |deviationAt α n - deviationAt α m| := h2.trans_le hd
+  generalize deviationAt α m = x, deviationAt α n = y at h1 hv ⊢
+  rcases lt_trichotomy x 0 with hx|hx|hx
+  · apply mul_neg_of_neg_of_pos hx
+    by_contra! hy
+    rw [abs_of_neg hx,abs_of_nonpos hy] at h1
+    rw [abs_of_neg hx,abs_of_pos (by linarith : 0 < y-x)] at hv
+    linarith
+  · rw [hx,abs_zero] at h1
+    exact (h1.not_ge (abs_nonneg _)).elim
+  · apply mul_neg_of_pos_of_neg hx
+    by_contra! hy
+    rw [abs_of_pos hx,abs_of_nonneg hy] at h1
+    rw [abs_of_pos hx,abs_of_neg (by linarith : y-x < 0)] at hv
+    linarith
+
+theorem records_double {α : ℝ} {i j k : ℕ}
+    (hi : Record α i) (hj : Record α j) (hk : Record α k) (hij : i < j) (hjk : j < k) :
+    2*i ≤ k := by
+  by_contra! h
+  have h₁ := record_opposite hi hj hij (by omega)
+  have h₂ := record_opposite hi hk (by omega) h
+  have h₃ := record_opposite hj hk hjk (by omega)
+  have hh := mul_pos_of_neg_of_neg h₁ h₂
+  linarith only [hh,mul_nonpos_of_nonneg_of_nonpos (sq_nonneg (deviationAt α i)) h₃.le]
+
+lemma determinant_ne {α : ℝ} {m n : ℕ} (hm : Record α m) (hn : Record α n) (h : m < n) :
+    (m:ℤ)*num α n - n*num α m ≠ 0 := by
+  intro he
+  have hh := hn.2 m hm.1 h
+  have he' : (m:ℝ)*num α n = n*(num α m:ℝ) := by exact_mod_cast sub_eq_zero.mp he
+  have hu : (m:ℝ)*err α n = n*err α m := by
+    unfold err
+    rw [← abs_of_nonneg (Nat.cast_nonneg (α := ℝ) m), ← abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
+    simp only [abs_of_nonneg (Nat.cast_nonneg (α := ℝ) m),abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
+    have eq : (m:ℝ)*(n*α-num α n) = n*(m*α-num α m) := by linarith
+    simpa only [abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) m),
+      abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)] using congrArg abs eq
+  have hp : (0:ℝ) < m := by exact_mod_cast hm.1
+  have hq : (m:ℝ) ≤ n := by exact_mod_cast h.le
+  have hge : 0 ≤ err α m := abs_nonneg _
+  exact (hu ▸ (mul_lt_mul_of_pos_left hh hp) : (n:ℝ)*err α m < m*err α m).not_ge
+    (mul_le_mul_of_nonneg_right hq hge)
+
+lemma candidate_span {s : ℝ} {m n X : ℕ} (hm : Record (1/s) m) (hn : Record (1/s) n)
+    (h : m < n) (hc : Candidate s m X) : 3*X+1 < m+n := by
+  let α := 1/s
+  have ht : (1:ℤ) ≤ |(m:ℤ)*num α n-n*num α m| :=
+    Int.add_one_le_of_lt (abs_pos.mpr (determinant_ne hm hn h))
+  have he : (1:ℝ) ≤ |(m:ℝ)*num α n-n*num α m| := by exact_mod_cast ht
+  have hu : 1 < ((m:ℝ)+n)*err α m := by
+    have hlt := hn.2 m hm.1 h
+    have hp : (0:ℝ) < m := by exact_mod_cast hm.1
+    rw [show (m:ℝ)*num α n-n*num α m =
+        n*(m*α-num α m)-m*(n*α-num α n) by ring] at he
+    have hh := he.trans (abs_sub _ _)
+    rw [abs_mul,abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) m),
+      abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)] at hh
+    change 1 ≤ n*err α m + m*err α n at hh
+    change err α n < err α m at hlt
+    linarith only [hh,mul_lt_mul_of_pos_left hlt hp]
+  have hv := lt_of_mul_lt_mul_right (hc.2.1.trans_lt hu)
+    (show 0 ≤ err α m by exact abs_nonneg _)
+  exact_mod_cast hv
+
+lemma candidate_unique {s : ℝ} {m n X Y : ℕ} (hm : Record (1/s) m) (hn : Record (1/s) n)
+    (h : m < n) (hd : n ≤ 3*m)
+    (hx : Candidate s m X) (hy : Candidate s m Y) : X = Y := by
+  have he := unique_class hm hx.2.2 hy.2.2
+  have ht : X ≡ Y [MOD m] := by
+    change X%m = Y%m
+    rw [← Int.natCast_inj,Int.natCast_emod,Int.natCast_emod]
+    exact he
+  have hu := candidate_span hm hn h hx
+  have hv := candidate_span hm hn h hy
+  apply ht.eq_of_abs_lt
+  have hx' := hx.1
+  have hy' := hy.1
+  rw [abs_lt]
+  omega
+
+lemma later_record {α : ℝ} (hi : Irrational α) (m : ℕ) (hm : Record α m) :
+    ∃ n : ℕ, Record α n ∧ m < n := by
+  have hp : 0 < err α m :=
+    abs_pos.mpr (sub_ne_zero.mpr ((hi.natCast_mul hm.1.ne').ne_int _))
+  obtain ⟨N,hN⟩ := exists_nat_gt (1/err α m)
+  rw [div_lt_iff₀ hp] at hN
+  have hn : 0 < N := by by_contra! h; rw [show N=0 by omega,Nat.cast_zero,zero_mul] at hN; norm_num at hN
+  obtain ⟨n,hr,_,he⟩ := record_exists α N hn
+  have ht : err α n < err α m :=
+    he.trans_lt ((div_lt_iff₀ (by positivity : (0:ℝ) < N+1)).mpr (by linarith))
+  refine ⟨n,hr,?_⟩
+  rcases lt_trichotomy n m with h|h|h
+  · exact ((hm.2 n hr.1 h).asymm ht).elim
+  · exact (ht.ne (congrArg _ h)).elim
+  · exact h
+
+def Required (s : ℝ) (m h : ℕ) :=
+  18*10^99 < h+2 ∧ Candidate s m ((h+2)^2) ∧ grid s h < 0.11
+
+theorem finite_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+    (m : ℕ) (hr : Record (1/K^2) m) : {h : ℕ | Required (K^2) m h}.Finite := by
+  by_cases hi : Irrational (K^2)
+  · have hi' : Irrational (1/K^2) := by simpa using hi.inv
+    obtain ⟨n,hn,hlt⟩ := later_record hi' m hr
+    refine (Set.finite_Iio (m+n)).subset ?_
+    intro h hh
+    have he := candidate_span hr hn hlt hh.2.1
+    change h < m+n
+    nlinarith
+  · obtain ⟨N,hN⟩ := eventually_atTop.mp ((rational_grid hk hm hi).eventually
+      (eventually_ge_atTop 0.11))
+    refine (Set.finite_Iio N).subset ?_
+    exact fun h hh => lt_of_not_ge fun ht => hh.2.2.not_ge (hN h ht)
+
+theorem sparse_criterion {K : ℝ} (hk : 0 < K)
+    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Law ↔ ∀ m : ℕ, 10^198 < m → Record (1/K^2) m → ∀ h, Required (K^2) m h →
+      cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h) := by
+  rw [record_criterion hk hm]
+  constructor
+  · exact fun ht m hm hr h hh => ht m hm hr h hh.1 hh.2.1
+  · intro ht m hm hr h hh hc
+    by_cases hg : grid (K^2) h < 0.11
+    · exact ht m hm hr h ⟨hh,hc,hg⟩
+    · have hl := edge_bounds.2.2.2
+      have hu : cutoff (-2) < cutoff 2 := by linarith only [width_cutoff]
+      exact ⟨by linarith, fun h' => by linarith⟩
+
+def rootClass (s : ℝ) (m : ℕ) : ℕ :=
+  ((Int.gcdB m (num (1/s) m) * classValue s m) % (m:ℤ)).toNat
+
+lemma rootClass_spec {s : ℝ} {m : ℕ} (hr : Record (1/s) m) :
+    rootClass s m < m ∧ num (1/s) m * (rootClass s m:ℤ) ≡ classValue s m [ZMOD (m:ℤ)] := by
+  have hpos : (0:ℤ) < m := by exact_mod_cast hr.1
+  let p := num (1/s) m
+  let d := classValue s m
+  let b := Int.gcdB m p
+  let a := Int.gcdA m p
+  have hg : Int.gcd (m:ℤ) p = 1 := by
+    change (Int.natAbs (m:ℤ)).gcd _ = _
+    simpa [p] using (record_coprime hr).gcd_eq_one
+  have he : 1 = m*a+p*b := by
+    have ht := Int.gcd_eq_gcd_ab m p
+    rwa [hg,Nat.cast_one] at ht
+  have hb : (rootClass s m:ℤ) = b*d%m := Int.toNat_of_nonneg (Int.emod_nonneg _ hpos.ne')
+  constructor
+  · have hl : (rootClass s m:ℤ) < m := hb.trans_lt (Int.emod_lt_of_pos _ hpos)
+    exact_mod_cast hl
+  · have h₁ : p*(b*d) ≡ d [ZMOD (m:ℤ)] := by
+      rw [Int.modEq_iff_dvd]
+      exact ⟨a*d,by linear_combination d*he⟩
+    have h₂ : (rootClass s m:ℤ) ≡ b*d [ZMOD (m:ℤ)] := by
+      rw [hb]
+      exact Int.emod_emod _ _
+    exact (h₂.mul_left p).trans h₁
+
+lemma candidate_mod {s : ℝ} {m X : ℕ} (hr : Record (1/s) m) (hc : Candidate s m X) :
+    X % m = rootClass s m := by
+  obtain ⟨h₁,h₂⟩ := rootClass_spec hr
+  have ht := unique_class hr hc.2.2 h₂
+  have he : X%m = rootClass s m % m := by
+    rw [← Int.natCast_inj,Int.natCast_emod,Int.natCast_emod]
+    exact ht
+  exact he.trans (Nat.mod_eq_of_lt h₁)
+
+def indexSquare (s : ℝ) (m j : ℕ) := rootClass s m + m*j
+
+lemma candidate_index {s : ℝ} {m h : ℕ} (hr : Record (1/s) m)
+    (hc : Candidate s m ((h+2)^2)) :
+    ∃ j : ℕ, indexSquare s m j = (h+2)^2 ∧
+      ∀ n, Record (1/s) n → m < n → 3*m*j < m+n := by
+  let X := (h+2)^2
+  refine ⟨X/m,?_,?_⟩
+  · unfold indexSquare
+    rw [← candidate_mod hr hc]
+    exact Nat.mod_add_div X m
+  · intro n hn hm
+    have ht := candidate_span hr hn hm hc
+    have hh := Nat.mul_div_le X m
+    unfold X at *
+    nlinarith
+
+def Check (s : ℝ) (m j : ℕ) : Prop :=
+  let X := indexSquare s m j
+  let h := X.sqrt-2
+  (h+2)^2 = X → Required s m h →
+    cutoff (-2) < grid s h ∧ (grid s h < cutoff 2 → lateTest s h)
+
+theorem final_criterion {K : ℝ} (hk : 0 < K)
+    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+    Law ↔ ∀ m : ℕ, 10^198 < m → Record (1/K^2) m → ∀ j : ℕ,
+      (∀ n, Record (1/K^2) n → m < n → 3*m*j < m+n) → Check (K^2) m j := by
+  rw [sparse_criterion hk hm]
+  constructor
+  · intro ht m hm hr j _ _ hh
+    exact ht m hm hr _ hh
+  · intro ht m hm hr h hh
+    obtain ⟨j,he,hj⟩ := candidate_index hr hh.2.1
+    have hc := ht m hm hr j hj
+    dsimp only [Check] at hc
+    rw [he,pow_two (h+2),Nat.sqrt_eq,Nat.add_sub_cancel] at hc
+    exact hc (by rw [pow_two]) hh
+
+theorem by_records
+    (H : ∀ K : ℝ, 0 < K → IsMaxOn heightDensity (Set.Ioi 0) K →
+      ∀ m : ℕ, 10^198 < m → Record (1/K^2) m → ∀ j : ℕ,
+        (∀ n, Record (1/K^2) n → m < n → 3*m*j < m+n) → Check (K^2) m j) :
+    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
+      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
+        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋ := by
+  obtain ⟨K,hk,hm,_⟩ := scale_exists
+  exact (final_criterion hk hm).mpr (H K hk hm)
+
+end Records
+end
+end HeightSwitch
+#print axioms HeightSwitch.Records.by_records
+#print axioms HeightSwitch.Records.sparse_criterion
+#print axioms HeightSwitch.Records.finite_step
+#print axioms HeightSwitch.Records.records_double
+#print axioms HeightSwitch.Records.candidate_unique
+#print axioms HeightSwitch.Isolation.uniform_exceptions
+#print axioms HeightSwitch.Isolation.negligible
+#print axioms HeightSwitch.Threshold.exact_test
+#print axioms HeightSwitch.Lattice.certified_200
+#print axioms HeightSwitch.all_rows
+#print axioms HeightSwitch.unimodal
+#print axioms HeightSwitch.required_grid_gap

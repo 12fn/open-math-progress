@@ -1,0 +1,9 @@
+import CircNode4
+#check Nat.prime_of_mem_primeFactorsList
+#check Nat.prod_primeFactorsList
+#check Nat.primeFactorsList_prime
+#check Nat.Prime.primeFactorsList
+#check List.prod_cons
+#check List.mem_cons
+#check Quaternion.normSq_one
+#check Nat.primeFactorsList_unique

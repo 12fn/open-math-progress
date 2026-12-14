@@ -1,0 +1,9 @@
+import Mathlib
+#check Derivation.map_ofNat
+#check Derivation.map_natCast
+#check Derivation.map_intCast
+#check Derivation.map_algebraMap
+#check Derivation.leibniz_pow
+#check HahnSeries.ofPowerSeries_injective
+#check LaurentSeries.coeff_coe
+#check LaurentSeries.algebraMap_apply

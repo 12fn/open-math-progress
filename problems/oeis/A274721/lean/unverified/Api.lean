@@ -1,0 +1,12 @@
+import Mathlib
+#check Finset.sum_range_diag_flip
+#check Finset.sum_range_add_sum_Ico
+#check Nat.modEq_zero_iff_dvd
+#check Nat.ModEq.sum
+#check Nat.ModEq.add_right
+#check Nat.ModEq.of_dvd
+#check Nat.ModEq.mul_right
+#check Finset.dvd_sum
+#check Finset.sum_congr
+#check Finset.sum_range_succ
+#check Nat.ModEq.dvd_iff

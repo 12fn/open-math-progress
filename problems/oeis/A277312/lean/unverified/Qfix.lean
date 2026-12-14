@@ -1,0 +1,16 @@
+import Amaximal
+open Nat
+#check Nat.ModEq.of_dvd
+#check Nat.ModEq.dvd_iff
+#check Nat.ModEq.mul_left
+#check Nat.ModEq.add_right
+#check Nat.ModEq.add_left
+#check Nat.ModEq.add_left_cancel
+#check Nat.ModEq.pow_totient
+#check Nat.totient_pos
+#check Nat.coprime_of_dvd
+#check Nat.coprime_iff_gcd_eq_one
+#check Nat.coprime_div_gcd_div_gcd
+#check Nat.coprime_of_dvd'
+#check Nat.dvd_pow_self
+#check Nat.dvd_gcd

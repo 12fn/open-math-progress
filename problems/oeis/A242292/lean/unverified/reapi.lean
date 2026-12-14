@@ -1,0 +1,24 @@
+import Mathlib
+open Real Finset
+#check Real.exp_eq_exp_ℝ
+#check Real.exp_eq_exp
+#check Real.hasSum_pow_div_factorial
+#check NormedSpace.expSeries_div_hasSum_exp
+#check NormedSpace.exp_eq_exp_ℝ
+#check HasSum.sum_le
+#check HasSum.tsum_eq
+#check HasSum.sum_add_tsum_nat_add
+#check Summable.sum_add_tsum_nat_add
+#check hasSum_nat_add_iff'
+#check HasSum.le
+#check HasSum.mul_left
+#check Real.exp_nat_mul
+#check Real.exp_log
+#check Real.exp_le_exp
+#check Real.exp_add
+#check Real.log_pos
+#check Nat.floor_le
+#check Nat.lt_floor_add_one
+#check Nat.floor_lt
+#check Int.eq_of_abs_sub_lt_one
+#check Int.abs_lt_one_iff

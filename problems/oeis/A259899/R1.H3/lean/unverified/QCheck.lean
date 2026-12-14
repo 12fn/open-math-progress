@@ -1,0 +1,10 @@
+import salvage
+#check intermediate_value_Icc'
+#check intermediate_value_Icc
+#check Nat.ceil_eq_iff
+#check Nat.ceil_eq_iff_pos
+#check Nat.lt_ceil
+#check Nat.ceil_lt_add_one
+#check ContinuousOn.div
+#check HeightSwitch.curvature_neg
+#check HeightSwitch.sharp_scale

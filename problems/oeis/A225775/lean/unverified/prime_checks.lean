@@ -1,0 +1,10 @@
+import Mathlib
+#check Nat.Coprime.dvd_of_dvd_mul_left
+#check Nat.Coprime.dvd_of_dvd_mul_right
+#check Nat.coprime_self_succ
+#check Nat.exists_eq_two_pow_mul_odd
+#check Nat.eq_of_mul_eq_mul_left
+#check Nat.dvd_prime
+#check Odd.coprime_two_left
+#check Odd.coprime_two_right
+#check Nat.Prime.sum_divisors

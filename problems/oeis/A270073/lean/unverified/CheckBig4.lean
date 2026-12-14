@@ -1,0 +1,15 @@
+import QResult4
+open Finset
+#check Finset.sum_card_fiberwise_eq_card_filter
+#check Finset.sum_card_fiberwise_eq_card_filter
+#check Finset.card_eq_sum_card_fiberwise
+#check Finset.card_le_card_of_injOn
+#check Finset.card_le_card_of_injOn
+#check Finset.card_le_card_of_injOn
+#check Finset.card_le_card_of_injOn
+#check Int.card_Ioc
+#check Int.card_Icc
+#check Real.exp_one_gt_d9
+#check Real.log_exp
+#check Real.sqrt_sq
+#check Real.sq_sqrt

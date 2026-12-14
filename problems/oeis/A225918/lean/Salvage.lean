@@ -1,0 +1,1 @@
+-- No independent lemmas were proved before finding the existing exact disproof.

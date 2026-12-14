@@ -1,0 +1,16 @@
+import Base
+open FourSquareRefinement
+#check Frame.posF
+#check Int.natAbs_sq
+#check Int.natAbs_mul
+#check Int.natAbs_eq_iff
+#check sq_eq_sq_iff_eq_or_eq_neg
+#check abs_lt.mp
+#check Nat.strong_induction_on
+#check Int.natAbs_lt_natAbs
+#check Int.natAbs_lt_natAbs_of_nonneg_of_lt
+#check abs_eq_natAbs
+#check Int.natCast_natAbs
+#check Int.natAbs_ne_zero
+#check Int.natAbs_add_le
+#check Int.natAbs_of_nonneg

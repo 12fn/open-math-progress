@@ -1,0 +1,10 @@
+import Mathlib
+#check MulAction.orbitRel_apply
+#check MulAction.mem_orbit_iff
+#check MulAction.orbitRel_def
+#check MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group
+#check Quotient.congr
+#check Quotient.congrRight
+#check Quotient.inductionOn
+#check Fintype.card_congr
+#check Nat.card_coe_set_eq

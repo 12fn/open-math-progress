@@ -1,0 +1,64 @@
+import Mathlib
+namespace FourSquareRefinement
+
+def bigFactor (n : ℕ) := n / n.gcd 191493523207727120601415087551766204404608484596397087837302416918033571261029442699459456672945910512622972616820713775968406244545878519818592641731975681962693979350300943921205768447779988201714373126009106150075969196334765508675528632076340408544492237655810651247662396834133570016146931813688758459989531435632784097981007102589764098392353215515757134535756955715145429072280907483643294437280583015359413349999080643374114321510646164794589316185047371543232230890057135026460459545808808694206339569172288025165339906305495458139696541940738616182658569397234222888890667096404574245991952186965219276278077025500456133571037175292062683262582446626482739158216986488306277839088414228323796224520805188750492748970471130813282149277135840946940229538208658498078755707806619342620327071187095287734032459800716067328319081029969752649609890763774863102275040613161574072320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def bad4 := 789684529530902304011073578312353048912552970050768911426492033575714115764956253572501433337
+def bad8 := 894077780024060440141125145668099428717352187971926250127353799084890584767521972648616241806885
+
+lemma largeFactor {n p : ℕ} (hn : n ≤ 200000) (hn' : 0 < n)
+    (hp : p.Prime) (hd : p ∣ n) (hl : 447 < p) : bigFactor n = p := by
+  have hf : 191493523207727120601415087551766204404608484596397087837302416918033571261029442699459456672945910512622972616820713775968406244545878519818592641731975681962693979350300943921205768447779988201714373126009106150075969196334765508675528632076340408544492237655810651247662396834133570016146931813688758459989531435632784097981007102589764098392353215515757134535756955715145429072280907483643294437280583015359413349999080643374114321510646164794589316185047371543232230890057135026460459545808808694206339569172288025165339906305495458139696541940738616182658569397234222888890667096404574245991952186965219276278077025500456133571037175292062683262582446626482739158216986488306277839088414228323796224520805188750492748970471130813282149277135840946940229538208658498078755707806619342620327071187095287734032459800716067328319081029969752649609890763774863102275040613161574072320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 = Nat.factorial 447 := by decide +kernel
+  obtain ⟨m,rfl⟩ := hd
+  have hm := Nat.pos_of_mul_pos_left hn'
+  have hm' : m ≤ 447 := by nlinarith
+  have hc := hp.coprime_iff_not_dvd.mpr (mt hp.dvd_factorial.mp (not_le_of_gt hl))
+  unfold bigFactor
+  rw [hf,hc.gcd_mul_left_cancel, Nat.gcd_eq_left (Nat.dvd_factorial hm hm'),Nat.mul_div_cancel _ hm]
+
+def passes (n : ℕ) : Bool :=
+  n % 4 != 0 && n % 9 != 0 && n % 25 != 0 && n % 49 != 0 &&
+    (n.gcd bad4 != 1 || bigFactor n % 4 == 3) &&
+    (n.gcd bad8 != 1 || bigFactor n % 8 == 5 || bigFactor n % 8 == 7)
+
+def possiblePrime (p : ℕ) : Prop :=
+  p=2 ∨ p=3 ∨ p=5 ∨ p=7 ∨ p=11 ∨ p=13 ∨ p=17 ∨ p=19 ∨ p.gcd 121645100408832000 = 1
+
+instance (p : ℕ) : Decidable (possiblePrime p) := by unfold possiblePrime; infer_instance
+
+lemma possibleOfPrime {p : ℕ} (hp : p.Prime) : possiblePrime p := by
+  have h := hp.two_le
+  rcases le_or_gt p 19 with h'|h'
+  · interval_cases p <;> first | decide | norm_num at hp
+  · have hc := hp.coprime_iff_not_dvd.mpr (mt hp.dvd_factorial.mp (not_le_of_gt h'))
+    have he : Nat.factorial 19 = 121645100408832000 := by decide
+    rw [he] at hc
+    unfold possiblePrime
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hc.gcd_eq_one)))))))
+
+lemma passesOf {n : ℕ} (hn : n ≤ 200000) (hs : Squarefree n)
+    (h₄ : ∃ p : ℕ, p.Prime ∧ p ∣ n ∧ p % 4 = 3)
+    (h₈ : ∃ p : ℕ, p.Prime ∧ p ∣ n ∧ (p % 8 = 5 ∨ p % 8 = 7)) :
+    passes n = true := by
+  have hn' := Nat.pos_of_ne_zero hs.ne_zero
+  have hbad (p : ℕ) (hp : 1 < p) : n % (p*p) ≠ 0 := fun he =>
+    (show ¬IsUnit p by rw [Nat.isUnit_iff]; omega) (hs p (Nat.dvd_of_mod_eq_zero he))
+  have h₁ : n.gcd bad4 ≠ 1 ∨ bigFactor n % 4 = 3 := by
+    obtain ⟨p,hp,hd,hm⟩ := h₄
+    rcases lt_or_ge 447 p with hl|hl
+    · exact .inr (by rw [largeFactor hn hn' hp hd hl,hm])
+    · have hh : ∀ i : Fin 448, possiblePrime i.val → i.val % 4 = 3 → i.val ∣ bad4 := by decide +kernel
+      exact .inl (fun he => hp.not_dvd_one (he ▸ Nat.dvd_gcd hd (hh ⟨p,by omega⟩ (possibleOfPrime hp) hm)))
+  have h₂ : n.gcd bad8 ≠ 1 ∨ bigFactor n % 8 = 5 ∨ bigFactor n % 8 = 7 := by
+    obtain ⟨p,hp,hd,hm⟩ := h₈
+    rcases lt_or_ge 447 p with hl|hl
+    · exact .inr (by rwa [largeFactor hn hn' hp hd hl])
+    · have hh : ∀ i : Fin 448, possiblePrime i.val → i.val % 8 = 5 ∨ i.val % 8 = 7 → i.val ∣ bad8 :=
+        by decide +kernel
+      exact .inl (fun he => hp.not_dvd_one (he ▸ Nat.dvd_gcd hd (hh ⟨p,by omega⟩ (possibleOfPrime hp) hm)))
+  simp only [passes, Bool.and_eq_true, Bool.or_eq_true, bne_iff_ne, beq_iff_eq]
+  have h := hbad 2 (by decide)
+  have h' := hbad 3 (by decide)
+  have h'' := hbad 5 (by decide)
+  have h''' := hbad 7 (by decide)
+  omega
+

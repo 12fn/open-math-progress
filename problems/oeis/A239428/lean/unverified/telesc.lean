@@ -1,0 +1,12 @@
+import General
+open Finset
+#check sum_Ico_sub
+#check sum_Ico_eq_sub
+#check sum_Ico_add
+#check Ico_add_one_add_one_eq_Ioc
+#check sum_range_sub'
+#check sum_range_sub
+#check sum_attach
+#check sum_boole
+#check Finset.card_biUnion_le
+#check Real.log_le_self

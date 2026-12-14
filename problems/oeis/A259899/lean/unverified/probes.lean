@@ -1,0 +1,23 @@
+import Mathlib
+open Real Filter Topology
+#check Real.tsum_exp_neg_mul_int_sq
+#check summable_pow_mul_exp_neg_nat_mul
+#check hasDerivAt_tsum_of_isPreconnected
+#check HasSum.nat_add_neg
+#check HasSum.pos_add_zero_add_neg
+#check HasSum.of_nat_of_neg_add_one
+#check HasSum.of_nat_of_neg
+#check Summable.tsum_nat_add_neg
+#check Summable.tsum_eq_zero_add
+#check hasSum_nat_add_iff
+#check summable_nat_add_iff
+#check HasDerivAt.congr_of_eventuallyEq
+#check HasDerivAt.fun_comp
+#check antitoneOn_of_deriv_nonpos
+#check Real.sqrt_sq
+#check Real.sqrt_div
+#check Real.pi_gt_three
+#check IsCompact.exists_isMaxOn
+#check HasDerivAt.div
+#check HasDerivAt.exp
+#check Summable.tsum_le_tsum

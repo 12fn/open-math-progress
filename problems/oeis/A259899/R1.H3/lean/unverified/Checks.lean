@@ -1,0 +1,13 @@
+import Gaps
+#check HeightSwitch.rational_grid
+#check HeightSwitch.eventual_switches
+#check HeightSwitch.Treshold.edge_bounds
+#check Nat.ceil_lt_add_one
+#check Nat.le_ceil
+#check Nat.ceil_le
+#check abs_sub_le_iff
+#check Real.norm_eq_abs
+#check abs_sub_lt_iff
+#check Irrational.natCast_mul
+#check Nat.pow_le_pow_left
+#check Filter.tendsto_atTop.1

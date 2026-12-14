@@ -1,0 +1,16 @@
+import Mathlib
+#check ZMod.intCast_eq_zero_iff_dvd
+#check ZMod.intCast_eq_intCast_iff
+#check ZMod.natCast_eq_zero_iff
+#check ZMod.natCast_zmod_val
+#check ZMod.natCast_zmod_eq_zero_iff_dvd
+#check ZMod.val_natCast
+#check Nat.Prime.dvd_of_dvd_pow
+#check Nat.ModEq.modulus_mul_add
+#check Nat.ModEq.modulus_mul_add_rev
+#check Nat.ModEq.modulus_add
+#check Nat.ModEq.modulus_add_modEq
+#check Nat.mod_modEq
+#check Nat.dvd_pow_self
+#check Nat.Prime.ne_one
+#check Nat.dvd_prime

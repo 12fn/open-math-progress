@@ -1,0 +1,21 @@
+import Mathlib
+open Nat Finset
+#check Nat.gcd_pos_of_pos_left
+#check Nat.gcd_pos_of_pos_right
+#check Nat.gcd_le_right
+#check Nat.gcd_dvd_left
+#check Nat.gcd_dvd_right
+#check Nat.dvd_gcd
+#check Nat.prod_primeFactors_dvd
+#check Nat.squarefree_prod_primeFactors
+#check Nat.prod_primeFactors_dvd_iff
+#check Finset.prod_primes_dvd
+#check Finset.prod_dvd_of_coprime
+#check Nat.Prime.coprime_iff_not_dvd
+#check Nat.Prime.coprime_iff_ne
+#check Nat.Prime.coprime_iff_ne'
+#check Nat.primorial
+#print Nat.primorial
+#check Nat.dvd_primorial
+#check Nat.primorial_le_four_pow
+#check Nat.primorial_pos

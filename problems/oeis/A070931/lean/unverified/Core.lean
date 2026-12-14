@@ -1,0 +1,216 @@
+import Mathlib
+
+/-!
+# OEIS A070931: least nonnegative x^3 - k^2 equals least nonnegative x^2 - k^3
+
+Source: https://oeis.org/A070931
+Credit: Sudharsan Rajendiran
+
+A070931 lists the numbers `k` such that the smallest integer value `≥ 0` of the form `x^3 - k^2`
+equals the smallest integer value `≥ 0` of the form `x^2 - k^3` (equivalently
+`⌈k^(2/3)⌉^3 - k^2 = ⌈k^(3/2)⌉^2 - k^3`), offset 1: `1, 64, 68, 120, 729, 4096, ...`.
+Colin Barker conjectured (Jun 2017) the g.f.
+`x(1 + 57x - 359x^2 + 953x^3 - 888x^4 + 1352x^5 - 895x^6 + 1001x^7 - 771x^8 + 325x^9 - 56x^10)/(1 - x)^7`
+and the recurrence `a(n) = 7a(n-1) - 21a(n-2) + 35a(n-3) - 35a(n-4) + 21a(n-5) - 7a(n-6) + a(n-7)`
+for `n > 11`. We state both, the g.f. as an identity of formal power series over `ℚ` with the
+denominator multiplied across; since the offset is 1, the coefficient of `x^0` is taken to be `0`.
+
+Conventions: the sequence consists of positive integers `k` (as in the PARI program, which starts
+at `1`); `x` ranges over all integers; `a n` is the `n`-th such `k` in increasing order (`n ≥ 1`),
+i.e. `Nat.nth P (n - 1)`.
+-/
+
+namespace OMA.S_oeis_a070931
+
+/-- The smallest integer value `≥ 0` of the form `x^3 - k^2` with `x` an integer. -/
+noncomputable def minCube (k : ℕ) : ℕ :=
+  sInf {v : ℕ | ∃ x : ℤ, x ^ 3 - (k : ℤ) ^ 2 = v}
+
+/-- The smallest integer value `≥ 0` of the form `x^2 - k^3` with `x` an integer. -/
+noncomputable def minSquare (k : ℕ) : ℕ :=
+  sInf {v : ℕ | ∃ x : ℤ, x ^ 2 - (k : ℤ) ^ 3 = v}
+
+/-- The defining property of the terms of A070931. -/
+def P (k : ℕ) : Prop := 1 ≤ k ∧ minCube k = minSquare k
+
+/-- A070931(n), for `n ≥ 1`: the `n`-th positive integer `k` with `minCube k = minSquare k`. -/
+noncomputable def a (n : ℕ) : ℕ := Nat.nth P (n - 1)
+
+end OMA.S_oeis_a070931
+
+
+namespace OMA.A070931Work
+open OMA.S_oeis_a070931
+
+lemma minCube_eq_of_certificate (k c d : ℕ)
+    (_hc : 0 < c) (hl : ((c : ℤ) - 1)^3 < (k : ℤ)^2)
+    (he : (c : ℤ)^3 - (k : ℤ)^2 = (d : ℤ)) : minCube k = d := by
+  apply IsLeast.csInf_eq
+  refine ⟨⟨(c : ℤ), he⟩, ?_⟩
+  rintro v ⟨x, hx⟩
+  have hcx : (c : ℤ) ≤ x := by
+    by_contra h
+    have hxle : x ≤ (c : ℤ) - 1 := by omega
+    have hp : x^3 ≤ ((c : ℤ) - 1)^3 := (Odd.strictMono_pow (by decide : Odd 3)).monotone hxle
+    have hv : (0 : ℤ) ≤ v := Int.natCast_nonneg _
+    omega
+  have hp : (c : ℤ)^3 ≤ x^3 := (Odd.strictMono_pow (by decide : Odd 3)).monotone hcx
+  exact_mod_cast (show (d : ℤ) ≤ v by omega)
+
+lemma minSquare_eq_of_certificate (k s d : ℕ)
+    (hs : 0 < s) (hl : ((s : ℤ) - 1)^2 < (k : ℤ)^3)
+    (he : (s : ℤ)^2 - (k : ℤ)^3 = (d : ℤ)) : minSquare k = d := by
+  apply IsLeast.csInf_eq
+  refine ⟨⟨(s : ℤ), he⟩, ?_⟩
+  rintro v ⟨x, hx⟩
+  have hsa : (s : ℤ) ≤ |x| := by
+    by_contra h
+    have hle : |x| ≤ (s : ℤ) - 1 := by omega
+    have h0 : (0 : ℤ) ≤ (s : ℤ) - 1 := by omega
+    have hp : |x|^2 ≤ ((s : ℤ) - 1)^2 := pow_le_pow_left₀ (abs_nonneg x) hle 2
+    rw [sq_abs] at hp
+    have hv : (0 : ℤ) ≤ v := Int.natCast_nonneg _
+    omega
+  have hp : (s : ℤ)^2 ≤ |x|^2 := pow_le_pow_left₀ (Int.natCast_nonneg _) hsa 2
+  rw [sq_abs] at hp
+  exact_mod_cast (show (d : ℤ) ≤ v by omega)
+
+lemma sixth_power_mem (t : ℕ) (ht : 0 < t) : P (t^6) := by
+  have hc : minCube (t^6) = 0 := by
+    apply Nat.eq_zero_of_le_zero
+    apply csInf_le' (s := {v : ℕ | ∃ x : ℤ, x^3 - ((t^6 : ℕ) : ℤ)^2 = v})
+    refine ⟨(t : ℤ)^4, ?_⟩
+    push_cast
+    ring
+  have hs : minSquare (t^6) = 0 := by
+    apply Nat.eq_zero_of_le_zero
+    apply csInf_le' (s := {v : ℕ | ∃ x : ℤ, x^2 - ((t^6 : ℕ) : ℤ)^3 = v})
+    refine ⟨(t : ℤ)^9, ?_⟩
+    push_cast
+    ring
+  exact ⟨Nat.one_le_iff_ne_zero.mpr (pow_ne_zero 6 (Nat.ne_of_gt ht)), hc.trans hs.symm⟩
+
+lemma mem_68 : P 68 := by
+  refine ⟨by norm_num, ?_⟩
+  rw [minCube_eq_of_certificate 68 17 289 (by norm_num) (by norm_num) (by norm_num),
+      minSquare_eq_of_certificate 68 561 289 (by norm_num) (by norm_num) (by norm_num)]
+
+lemma mem_120 : P 120 := by
+  refine ⟨by norm_num, ?_⟩
+  rw [minCube_eq_of_certificate 120 25 1225 (by norm_num) (by norm_num) (by norm_num),
+      minSquare_eq_of_certificate 120 1315 1225 (by norm_num) (by norm_num) (by norm_num)]
+
+
+def cubeRoot (k : ℕ) : ℕ := Nat.nthRoot 3 (k^2-1) + 1
+
+def squareRoot (k : ℕ) : ℕ := Nat.nthRoot 2 (k^3-1) + 1
+
+lemma cubeRoot_spec (k : ℕ) (hk : 0 < k) :
+    (cubeRoot k - 1)^3 < k^2 ∧ k^2 ≤ (cubeRoot k)^3 := by
+  have hpos : 0 < k^2 := pow_pos hk _
+  have h₁ := Nat.pow_nthRoot_le (n := 3) (a := k^2-1) (Or.inl (by decide))
+  have h₂ := Nat.lt_pow_nthRoot_add_one (by decide : 3 ≠ 0) (k^2-1)
+  simp only [cubeRoot, Nat.add_sub_cancel]
+  omega
+
+lemma squareRoot_spec (k : ℕ) (hk : 0 < k) :
+    (squareRoot k - 1)^2 < k^3 ∧ k^3 ≤ (squareRoot k)^2 := by
+  have hpos : 0 < k^3 := pow_pos hk _
+  have h₁ := Nat.pow_nthRoot_le (n := 2) (a := k^3-1) (Or.inl (by decide))
+  have h₂ := Nat.lt_pow_nthRoot_add_one (by decide : 2 ≠ 0) (k^3-1)
+  simp only [squareRoot, Nat.add_sub_cancel]
+  omega
+
+lemma minCube_formula (k : ℕ) (hk : 0 < k) :
+    minCube k = cubeRoot k ^ 3 - k ^ 2 := by
+  have hc : 0 < cubeRoot k := by simp [cubeRoot]
+  obtain ⟨hl, hu⟩ := cubeRoot_spec k hk
+  apply minCube_eq_of_certificate k (cubeRoot k) _ hc
+  · rw [← Nat.cast_one, ← Nat.cast_sub (by omega : 1 ≤ _)]
+    exact_mod_cast hl
+  · rw [Nat.cast_sub hu]
+    push_cast
+    rfl
+
+lemma minSquare_formula (k : ℕ) (hk : 0 < k) :
+    minSquare k = squareRoot k ^ 2 - k ^ 3 := by
+  have hs : 0 < squareRoot k := by simp [squareRoot]
+  obtain ⟨hl, hu⟩ := squareRoot_spec k hk
+  apply minSquare_eq_of_certificate k (squareRoot k) _ hs
+  · rw [← Nat.cast_one, ← Nat.cast_sub (by omega : 1 ≤ _)]
+    exact_mod_cast hl
+  · rw [Nat.cast_sub hu]
+    push_cast
+    rfl
+
+def testP (k : ℕ) : Prop :=
+  1 ≤ k ∧ cubeRoot k ^ 3 - k^2 = squareRoot k ^ 2 - k^3
+
+instance (k : ℕ) : Decidable (testP k) := inferInstanceAs (Decidable (_ ∧ _))
+
+lemma P_iff_testP (k : ℕ) : P k ↔ testP k := by
+  by_cases hk : 0 < k
+  · simp [P, testP, minCube_formula k hk, minSquare_formula k hk]
+  · have : k = 0 := by omega
+    simp [P, testP, this]
+
+lemma minCube_cube_zero (t : ℕ) : minCube (t^3) = 0 := by
+  apply Nat.eq_zero_of_le_zero
+  apply csInf_le' (s := {v : ℕ | ∃ x : ℤ, x^3 - ((t^3 : ℕ) : ℤ)^2 = v})
+  refine ⟨(t : ℤ)^2, ?_⟩
+  push_cast
+  ring
+
+lemma minSquare_square_zero (t : ℕ) : minSquare (t^2) = 0 := by
+  apply Nat.eq_zero_of_le_zero
+  apply csInf_le' (s := {v : ℕ | ∃ x : ℤ, x^2 - ((t^2 : ℕ) : ℤ)^3 = v})
+  refine ⟨(t : ℤ)^3, ?_⟩
+  push_cast
+  ring
+
+lemma zero_gaps_iff (k : ℕ) (hk : 0 < k) :
+    (minCube k = 0 ∧ minSquare k = 0) ↔ ∃ t : ℕ, k = t^6 := by
+  constructor
+  · rintro ⟨hc, hs⟩
+    rw [minCube_formula k hk] at hc
+    rw [minSquare_formula k hk] at hs
+    have hc' : k^2 = cubeRoot k ^ 3 := by
+      have := (cubeRoot_spec k hk).2
+      omega
+    have hs' : k^3 = squareRoot k ^ 2 := by
+      have := (squareRoot_spec k hk).2
+      omega
+    obtain ⟨u, hu, _⟩ := Nat.exists_eq_pow_of_exponent_coprime_of_pow_eq_pow
+      (by decide : Nat.Coprime 2 3) hc'
+    obtain ⟨v, hv, _⟩ := Nat.exists_eq_pow_of_exponent_coprime_of_pow_eq_pow
+      (by decide : Nat.Coprime 3 2) hs'
+    obtain ⟨t, ht, _⟩ := Nat.exists_eq_pow_of_exponent_coprime_of_pow_eq_pow
+      (by decide : Nat.Coprime 3 2) (hu.symm.trans hv)
+    exact ⟨t, by rw [hu, ht, ← pow_mul]⟩
+  · rintro ⟨t, rfl⟩
+    constructor
+    · have h := minCube_cube_zero (t^2)
+      rw [← pow_mul] at h
+      exact h
+    · have h := minSquare_square_zero (t^3)
+      rw [← pow_mul] at h
+      exact h
+
+lemma square_or_cube_mem_iff (k : ℕ) (hk : 0 < k)
+    (hpow : (∃ t : ℕ, k = t^2) ∨ ∃ t : ℕ, k = t^3) :
+    P k ↔ ∃ t : ℕ, k = t^6 := by
+  constructor
+  · intro h
+    apply (zero_gaps_iff k hk).mp
+    rcases hpow with ⟨t, rfl⟩ | ⟨t, rfl⟩
+    · have hs := minSquare_square_zero t
+      exact ⟨h.2.trans hs, hs⟩
+    · have hc := minCube_cube_zero t
+      exact ⟨hc, h.2.symm.trans hc⟩
+  · rintro ⟨t, rfl⟩
+    apply sixth_power_mem
+    by_contra h
+    have : t = 0 := by omega
+    simp [this] at hk
+
+end OMA.A070931Work

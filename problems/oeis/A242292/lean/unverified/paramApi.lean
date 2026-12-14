@@ -1,0 +1,16 @@
+import Mathlib
+#check Nat.nthRoot
+#check Nat.nthRoot_le
+#check Nat.pow_nthRoot_le
+#check Nat.le_nthRoot
+#check Nat.le_nthRoot_iff
+#check Nat.sqrt
+#check Nat.sqrt_pos
+#check Nat.sq_sqrt
+#check Nat.sqrt_le
+#check Nat.le_sqrt
+#check Nat.sqrt_sq_le
+#check Nat.le_div_iff_mul_le
+#check Nat.log_le_self
+#check Nat.lt_pow_succ_log_self
+#check Nat.log_lt_self

@@ -1,0 +1,14 @@
+import Mathlib
+#check Nat.ordProj
+#check Nat.ordCompl
+#check Nat.ordProj_mul_ordCompl_eq_self
+#check Nat.coprime_ordCompl
+#check Nat.Coprime.pow_right
+#check Nat.le_of_mul_le_mul_left
+#check Nat.eq_of_dvd_of_lt
+#check Nat.lt_of_mul_lt_mul_left
+#check Finset.card_le_one
+#check Finset.sum_le_card_nsmul
+#check Finset.sum_le_card_nsmul_of_le
+#check Nat.dvd_of_mod_eq_zero
+#check Nat.eq_zero_of_dvd_of_lt

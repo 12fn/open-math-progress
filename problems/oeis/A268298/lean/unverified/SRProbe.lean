@@ -1,0 +1,11 @@
+import SRFront
+#check Nat.log2_self_le
+#check Nat.lt_log2_self
+#check Nat.log2_eq_log_two
+#check Nat.pow_log_le_self
+#check Nat.lt_pow_succ_log_self
+#check Real.log_two_gt_d9
+#check Real.log_two_lt_d9
+#check Real.log_le_log
+#check Nat.div_mul_le_self
+#check exists_deriv_eq_slope

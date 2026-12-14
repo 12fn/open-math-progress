@@ -1,0 +1,3 @@
+import FamilyObstruction
+#print axioms FourPositiveCubes.arbitrarily_large_primes_outside_seven
+#print axioms FourPositiveCubes.not_eventually_seven_coverage

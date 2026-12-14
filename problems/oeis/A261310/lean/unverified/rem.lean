@@ -1,0 +1,130 @@
+
+open Finset
+def kept (E : Finset ℕ) (b t : ℕ) :=
+  ∑ i ∈ Ico (b+1) t, if 1 < g i ∧ i ∉ E then g i else 0
+def ignored (E : Finset ℕ) (t : ℕ) := (E.filter (fun i => i < t)).card
+
+theorem next_ignored (E : Finset ℕ) (t : ℕ) :
+    ignored E (t+1) = ignored E t + if t ∈ E then 1 else 0 := by
+  unfold ignored
+  by_cases ht : t ∈ E
+  · have he : E.filter (· < t+1) = insert t (E.filter (· < t)) := by
+      ext i
+      simp only [mem_filter,mem_insert]
+      by_cases hi : i = t
+      · subst i; simp [ht]
+      · simp [hi, show i < t+1 ↔ i < t by omega]
+    rw [he, card_insert_of_notMem (by simp), if_pos ht]
+  · have he : E.filter (· < t+1) = E.filter (· < t) := by
+      ext i
+      by_cases hi : i = t
+      · subst i; simp [ht]
+      · simp only [mem_filter, show i < t+1 ↔ i < t by omega]
+    rw [he, if_neg ht, Nat.add_zero]
+
+theorem next_kept (E : Finset ℕ) {b t : ℕ} (ht : b < t) :
+    kept E b (t+1) = kept E b t + if 1 < g t ∧ t ∉ E then g t else 0 := by
+  unfold kept
+  exact sum_Ico_succ_top ht _
+
+
+namespace Cycle
+variable {b n : ℕ} (h : Cycle b n)
+include h
+
+set_option maxHeartbeats 800000 in
+theorem kept_bound (E : Finset ℕ) {t : ℕ} (ht : b+1 ≤ t) (hi : t ≤ n) :
+    ∀ q, 1 < q → q ∣ C t →
+      H t+22*B b+11*(a t%q+1) ≤
+        2^ignored E t*(10+22*B b+12*kept E b t)+11*q := by
+  induction t, ht using Nat.le_induction with
+  | base =>
+    intro q hq _
+    have he : H (b+1) = 10 := by rw [H, reset h.pos h.start]; unfold X; omega
+    have hm := Nat.mod_lt (a (b+1)) (by omega : 0 < q)
+    have := Nat.le_mul_of_pos_left (10+22*B b+12*kept E b (b+1)) (Nat.two_pow_pos (ignored E (b+1)))
+    omega
+  | succ t ht ih =>
+    specialize ih (by omega)
+    have hs := h.advance ht hi
+    have hh := h.hstep ht hi
+    have hg := h.pos_g ht hi
+    have hx : g t ∣ X t := Nat.gcd_dvd_right _ _
+    have hv : g t ∣ a t := Nat.gcd_dvd_left _ _
+    have hc : g t ∣ C t := dvd_add hx (dvd_mul_of_dvd_right hv 10)
+    intro q hq hd
+    have hrem := Nat.mod_lt (a (t+1)) (by omega : 0 < q)
+    rw [next_kept E ht]
+    by_cases hj : 1 < g t
+    · by_cases he : t ∈ E
+      · have hl : g t < C t := by unfold C X; omega
+        have hn := Nat.not_prime_of_dvd_of_lt hc hj hl
+        have hmin := (Nat.minFac_prime (show C t ≠ 1 by omega)).one_lt
+        have hsq : (C t).minFac ≤ B b :=
+          (Nat.le_sqrt'.mpr (Nat.minFac_sq_le_self (by omega) hn)).trans
+            (Nat.sqrt_le_sqrt (h.candidate_cap ht (by omega)))
+        specialize ih _ hmin (Nat.minFac_dvd _)
+        rw [next_ignored, if_pos he, if_neg (by simp [he] : ¬ (1 < g t ∧ t ∉ E)),
+          Nat.add_zero (kept E b t),pow_succ', mul_assoc 2]
+        omega
+      · specialize ih _ hj hc
+        rw [Nat.mod_eq_zero_of_dvd hv] at ih
+        rw [next_ignored, if_neg he, Nat.add_zero (ignored E t), if_pos ⟨hj,he⟩]
+        have := Nat.le_mul_of_pos_left (12*g t) (Nat.two_pow_pos (ignored E t))
+        nlinarith only [this,ih,hrem,hh.1]
+    · have hu : g t = 1 := by omega
+      have eq : C (t+1) = C t := by unfold C X; omega
+      rw [eq] at hd
+      have hnd : ¬ q ∣ a t := by
+        intro hqv
+        have hX := (Nat.dvd_add_iff_left (dvd_mul_of_dvd_right hqv 10)).mpr hd
+        have hh : q ∣ g t := Nat.dvd_gcd hqv hX
+        rw [hu] at hh
+        have := Nat.eq_one_of_dvd_one hh
+        omega
+      rw [hu] at hs
+      have hmod := dec_mod (u := a (t+1)) hq (hs.symm ▸ hnd)
+      rw [hs] at hmod
+      specialize ih q hq hd
+      rw [if_neg (by simp [hj] : ¬ (1 < g t ∧ t ∉ E)), Nat.add_zero (kept E b t)]
+      have hpow := Nat.pow_le_pow_right (by decide : 0 < 2)
+        (show ignored E t ≤ ignored E (t+1) by rw [next_ignored]; omega)
+      have := Nat.mul_le_mul_right (10+22*B b+12*kept E b t) hpow
+      omega
+
+
+theorem kept_necessary (hc : ¬ (X n).Prime) (E : Finset ℕ) :
+    X b ≤ 2^E.card*(10+22*B b+12*kept E b n) := by
+  have hmin := (Nat.minFac_prime (show X n ≠ 1 by unfold X; omega)).one_lt
+  have ht : C n = X n := by simp [C,h.stop]
+  have hcap := h.candidate_cap h.lt le_rfl
+  rw [ht] at hcap
+  have hsq : (X n).minFac ≤ B b :=
+    (Nat.le_sqrt'.mpr (Nat.minFac_sq_le_self (by unfold X; omega) hc)).trans
+      (Nat.sqrt_le_sqrt hcap)
+  have hh := h.kept_bound E h.lt le_rfl _ hmin (by rw [ht]; exact Nat.minFac_dvd _)
+  have hl : X b ≤ H n := by have := h.lt; rw [H,h.stop]; unfold X; omega
+  have hk : ignored E n ≤ E.card := card_filter_le _ _
+  have := Nat.mul_le_mul_right (10+22*B b+12*kept E b n)
+    (Nat.pow_le_pow_right (by decide : 0 < 2) hk)
+  omega
+end Cycle
+
+theorem of_small_remainder
+    (h : ∀ n, N₁ < n → ¬ (X n).Prime →
+      ∀ c v m, Reach (X n) c v m → 36*(v-m)+30 < X n) :
+    ∀ n : ℕ, 1 ≤ n → a n = 0 → (10*n+9).Prime := by
+  apply of_no_crossing
+  intro n hn hc ht
+  obtain ⟨c,v,m,hr,_,he⟩ := ht.large_rest (Reach.start) (by unfold X; omega)
+  exact (not_le_of_gt (h n hn hc c v m hr)) he
+
+theorem of_sparse_jumps
+    (h : ∀ b n, N₁ ≤ b → Cycle b n → (X b).Prime →
+      ∃ E : Finset ℕ, 2^E.card*(10+22*B b+12*kept E b n) < X b) :
+    ∀ n : ℕ, 1 ≤ n → a n = 0 → (10*n+9).Prime := by
+  intro n hn hz
+  by_contra hc
+  obtain ⟨b,m,hl,hh,hp,hbad,_⟩ := obstruction ⟨n,hn,hz,hc⟩
+  obtain ⟨E,hE⟩ := h b m hl hh hp
+  exact (not_le_of_gt hE) (hh.kept_necessary hbad E)

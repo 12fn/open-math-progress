@@ -1,0 +1,14 @@
+import Mathlib
+#check Nat.coprime_div_gcd_div_gcd
+#check Nat.Coprime.dvd_of_dvd_mul_left
+#check Nat.Coprime.pow_left
+#check Nat.gcd_dvd_left
+#check Nat.gcd_dvd_right
+#check Squarefree
+#print Squarefree
+#check Nat.isUnit_iff
+#check Nat.gcd_mul_lcm
+#check Nat.div_mul_cancel
+#check Nat.le_of_dvd
+#check Nat.mul_dvd_mul_iff_left
+#check Nat.pow_dvd_pow_iff

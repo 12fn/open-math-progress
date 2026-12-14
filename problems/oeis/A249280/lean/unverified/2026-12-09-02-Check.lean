@@ -1,0 +1,17 @@
+import Mathlib
+#check Nat.add_div
+#check Nat.add_div_eq_of_add_mod_lt
+#check Nat.add_div_eq_of_add_mod_ge
+#check Nat.div_eq_of_lt_le
+#check Nat.pow_lt_pow_right
+#check List.zipWith_reverse
+#check List.getD_reverse
+#check List.getD_eq_getElem
+#check List.getElem_mem
+#check List.take_append_drop
+#check List.drop_reverse
+#check List.take_reverse
+#check List.reverse_take
+#check Nat.ofDigits_append
+#check Nat.digits_ofDigits
+#check Nat.digitsAppend

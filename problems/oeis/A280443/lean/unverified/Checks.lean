@@ -1,0 +1,17 @@
+import Mathlib
+#check Odd.of_dvd
+#check Int.odd_of_dvd
+#check Rat.divInt_eq_div
+#check Rat.num_dvd
+#check Int.add_emod
+#check Int.sum_emod
+#check Finset.sum_range_succ'
+#check Nat.factorial_mul_descFactorial
+#check Nat.mul_factorial_pred
+#check Nat.factorial_succ
+#check Nat.even_iff
+#check Int.even_iff
+#check Finset.dvd_prod_of_mem
+#check Nat.factorial_dvd_factorial
+#check Nat.Coprime.dvd_mul_left
+#check Int.ediv_mul_cancel

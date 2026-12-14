@@ -1,0 +1,17 @@
+import ExactSearch
+#check ZMod.pow_card
+#check ZMod.pow_card_sub_one_eq_one
+#check ZMod.val_natCast_of_lt
+#check ZMod.val_intCast_of_lt
+#check ZMod.val_injective
+#check ZMod.natCast_zmod_val
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check ZMod.natCast_eq_zero_iff
+#check ZMod.val_lt
+#check sq_eq_sq_iff_eq_or_eq_neg
+#check Nat.Prime.eq_one_or_self_of_dvd
+#check Int.ofNat_eq_coe
+#check Int.natAbs_of_pos
+#check ZMod.val_intCast
+#check Int.dvd_of_mul_dvd_mul_left
+#check Int.natAbs_ofNat

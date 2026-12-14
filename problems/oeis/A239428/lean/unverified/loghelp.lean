@@ -1,0 +1,17 @@
+import Local16
+open Nat
+#check Nat.le_log_of_pow_le
+#check Nat.pow_log_le_self
+#check Nat.log_mul_base
+#check Nat.log_mono_right
+#check Nat.log_mul_base_pow
+#check Nat.pow_le_pow_iff_right
+#check Nat.pow_le_pow_left
+#check Nat.log_le_self
+#check Nat.log_lt_iff_lt_pow
+#check Nat.lt_pow_succ_log_self
+#check Nat.le_log_iff_pow_le
+#check Nat.mul_div_le
+#check Nat.div_add_mod
+#check Nat.lt_div_add_one_mul_self
+#check Nat.lt_mul_div_succ

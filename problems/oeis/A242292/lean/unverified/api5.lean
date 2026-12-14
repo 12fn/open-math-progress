@@ -1,0 +1,19 @@
+import Mathlib
+open Nat Finset
+#check Nat.mem_primesLE
+#check Nat.primesLE_card_eq_primeCounting
+#check Finset.prod_sdiff
+#check Finset.prod_sdiff_of_subset
+#check Finset.prod_subset
+#check Finset.prod_le_prod_of_subset_of_one_le'
+#check Nat.factorization_eq_zero_of_not_dvd
+#check Nat.dvd_of_mem_primeFactors
+#check Nat.prod_primeFactors_pow_factorization
+#check Nat.primesLE
+#check Nat.pow_le_pow_iff_right
+#check Nat.log_le_self
+#check Nat.primeCounting
+#check Nat.primeCounting_le
+#check Chebyshev.eventually_primeCounting_le
+#check Nat.primeCounting_lt
+#check Nat.primeCounting'_le

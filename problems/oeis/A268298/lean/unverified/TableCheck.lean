@@ -1,0 +1,13 @@
+import OddCubeH
+open Finset
+#check Finset.sum_image_le
+#check Finset.sum_le_sum_of_subset_of_nonneg
+#check Finset.sum_bij
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.sum_product
+#check Finset.sum_product'
+#check Finset.prod_pow
+#check Real.sqrt_inv
+#check Real.sq_sqrt
+#check Nat.mem_primesBelow
+#check Finset.sum_le_sum_of_subset

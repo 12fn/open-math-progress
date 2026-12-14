@@ -1,0 +1,3007 @@
+import OMAStatements.S_oeis_a274721
+
+-- Problem: A274721: a(n) is the least k such that A051903(k^2+1) = n.
+-- Upstream: formal-conjectures statements/oeis-a274721.lean:0 (declaration OMA.S_oeis_a274721.main)
+
+-- Prove EXACTLY this target. No sorry, no axiom, no native_decide.
+
+namespace OMA.A274721
+
+/-- The coefficients of (1-t)^(-d-1), extended polynomially to all integers. -/
+def f (d : ℕ) (j : ℤ) : GaussianInt := (Ring.multichoose (j+1) d : ℤ)
+
+theorem f_zero (j : ℤ) : f 0 j = 1 := by simp [f]
+
+theorem f_pascal (d : ℕ) (j : ℤ) : f (d+1) j - f (d+1) (j-1) = f d j := by
+  simp only [f, sub_add_cancel, Ring.multichoose_succ_succ, Int.cast_add, add_sub_cancel_left]
+
+theorem f_rec (d : ℕ) (j : ℤ) : (j : GaussianInt) * f d j = (j + (d : GaussianInt)) * f d (j-1) := by
+  have h : j * Ring.multichoose (j+1) d = (j+d) * Ring.multichoose j d := by
+    apply mul_left_cancel₀ (show (d.factorial : ℤ) ≠ 0 by positivity)
+    rw [mul_left_comm, mul_left_comm _ (j + _), ← nsmul_eq_mul, ← nsmul_eq_mul,
+      Ring.factorial_nsmul_multichoose_eq_ascPochhammer,
+      Ring.factorial_nsmul_multichoose_eq_ascPochhammer]
+    have E := congrArg (fun p : Polynomial ℕ => p.smeval j)
+      ((ascPochhammer_succ_left ℕ d).symm.trans (ascPochhammer_succ_right ℕ d))
+    simp only [Polynomial.smeval_mul, Polynomial.smeval_comp, Polynomial.smeval_add,
+      Polynomial.smeval_X, Polynomial.smeval_one, npow_one, npow_zero,
+      ← Polynomial.C_eq_natCast, Polynomial.smeval_C, nsmul_eq_mul, mul_one] at E
+    exact E.trans (mul_comm _ _)
+  simp only [f, sub_add_cancel]
+  exact_mod_cast h
+
+def u (d : ℕ) (j : ℤ) : GaussianInt := if 0 ≤ j then f d j else 0
+
+def tr (X Y : GaussianInt) (g : ℤ → GaussianInt) : ℕ → ℤ → GaussianInt
+  | 0, j => g j
+  | m+1, j => X * tr X Y g m j - Y * tr X Y g m (j-1)
+
+variable {X Y : GaussianInt} {g : ℤ → GaussianInt}
+
+theorem tr_lin (a b : GaussianInt) (g h : ℤ → GaussianInt) (m : ℕ) (j : ℤ) :
+    tr X Y (fun i => a * g i + b * h i) m j =
+    a * tr X Y g m j + b * tr X Y h m j := by
+  induction m generalizing j with
+  | zero => rfl
+  | succ m ih => simp only [tr, ih]; ring
+
+def Rec (d : ℕ) (g : ℤ → GaussianInt) : Prop :=
+  ∀ j : ℤ, (j : GaussianInt) * g j = (j + (d : GaussianInt)) * g (j-1)
+
+theorem u_rec (d : ℕ) : Rec d (u d) := by
+  intro j
+  rcases lt_trichotomy j 0 with neg | rfl | pos
+  · simp only [u, if_neg neg.not_ge, if_neg (show ¬0 ≤ j-1 by omega), mul_zero]
+  · simp [u]
+  · simpa only [u, if_pos pos.le, if_pos (show 0 ≤ j-1 by omega)] using f_rec d j
+
+theorem tr_rec {d : ℕ} (hg : Rec d g) (m : ℕ) (j : ℤ) :
+    (j : GaussianInt) * tr X Y g (m+1) j - (j+(d : GaussianInt)) * tr X Y g (m+1) (j-1) =
+      -(↑(m+1 : ℕ) : GaussianInt) * Y * (tr X Y g m (j-1) - tr X Y g m (j-1-1)) := by
+  induction m generalizing j with
+  | zero =>
+    have e := hg (j-1)
+    push_cast at e
+    simp only [tr]
+    linear_combination X * hg j - Y * e
+  | succ m ih =>
+    have a := ih j
+    have b := ih (j-1)
+    simp only [tr, Nat.cast_add, Nat.cast_one, Int.cast_sub, Int.cast_one] at a b ⊢
+    linear_combination X * a - Y * b
+
+/-- Adjacent zeros propagate down to the starting coefficient. -/
+theorem tr_no_pair {d : ℕ} (hg : Rec d g) (h0 : g 0 ≠ 0)
+    (hx : X ≠ 0) (hy : Y ≠ 0) (hxy : X ≠ Y) (m : ℕ) (j : ℤ)
+    (lo : 0 ≤ j) (hi : j ≤ m) (a : tr X Y g m j = 0)
+    (b : tr X Y g m (j-1) = 0) : False := by
+  induction m generalizing j with
+  | zero =>
+    obtain rfl : j = 0 := by omega
+    exact h0 a
+  | succ m ih =>
+    have e := tr_rec (X:=X) (Y:=Y) hg m j
+    rw [a, b, mul_zero, mul_zero, sub_zero] at e
+    have hm : (↑(m+1 : ℕ) : GaussianInt) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
+    have he := sub_eq_zero.mp ((mul_eq_zero.mp e.symm).resolve_left
+      (mul_ne_zero (neg_ne_zero.mpr hm) hy))
+    rw [tr, ← he, ← sub_mul] at b
+    have hz := (mul_eq_zero.mp b).resolve_left (sub_ne_zero.mpr hxy)
+    by_cases h : j = 0
+    · rw [tr, hz, mul_zero, sub_zero] at a
+      exact ih _ lo (by omega) ((mul_eq_zero.mp a).resolve_left hx) hz
+    · exact ih (j-1) (by omega) (by omega) hz (he.symm.trans hz)
+
+
+def v (d : ℕ) (j : ℤ) : GaussianInt := f d j - u d j
+
+theorem tr_u_dvd (d m s : ℕ) (j : ℤ) (hj : j+s ≤ m) :
+    X^s ∣ tr X Y (u d) m j := by
+  induction m generalizing s j with
+  | zero =>
+    by_cases e : s = 0
+    · simp [e]
+    · simp [tr, u, show ¬ 0 ≤ j by omega]
+  | succ m ih =>
+    cases s with
+    | zero => simp
+    | succ s =>
+      rw [tr]
+      apply dvd_sub
+      · rw [pow_succ']
+        exact mul_dvd_mul_left X (ih _ j (by omega))
+      · exact dvd_mul_of_dvd_right (ih _ (j-1) (by omega)) Y
+
+theorem tr_v_dvd (d m s : ℕ) (j : ℤ) (hj : s ≤ j+d+1) :
+    Y^s ∣ tr X Y (v d) m j := by
+  induction m generalizing s j with
+  | zero =>
+    by_cases e : s = 0
+    · simp [e]
+    by_cases h : 0 ≤ j
+    · simp [tr, v, u, h]
+    have h' : j+1 = -↑(-(j+1)).toNat := by omega
+    rw [tr, v, u, if_neg h, sub_zero, f, h',
+      Ring.multichoose_neg_of_lt (-(j+1)).toNat d (by omega), Int.cast_zero]
+    exact dvd_zero _
+  | succ m ih =>
+    cases s with
+    | zero => simp
+    | succ s =>
+      rw [tr]
+      apply dvd_sub
+      · exact dvd_mul_of_dvd_right (ih _ j hj) X
+      · rw [pow_succ']
+        exact mul_dvd_mul_left Y (ih _ (j-1) (by omega))
+
+theorem tr_pascal (X Y : GaussianInt) (m d : ℕ) (j : ℤ) :
+    tr X Y (f (d+1)) m j - tr X Y (f (d+1)) m (j-1) = tr X Y (f d) m j := by
+  induction m generalizing j with
+  | zero => exact f_pascal d j
+  | succ m ih =>
+    simp only [tr]
+    rw [← ih j, ← ih (j-1)]
+    ring
+
+theorem tr_constant (X Y : GaussianInt) (m : ℕ) (j : ℤ) :
+    tr X Y (f 0) m j = (X-Y)^m := by
+  induction m generalizing j with
+  | zero => simp [tr, f_zero]
+  | succ m ih => rw [tr, ih, ih, ← sub_mul, pow_succ']
+
+noncomputable def mag (z : GaussianInt) : ℝ := ‖GaussianInt.toComplex z‖
+
+theorem mag_mul (a b : GaussianInt) : mag (a*b) = mag a * mag b := by
+  simp [mag]
+
+theorem mag_sub (a b : GaussianInt) : mag (a-b) ≤ mag a + mag b := by
+  unfold mag
+  rw [map_sub]
+  exact norm_sub_le _ _
+
+theorem mag_sq (a : GaussianInt) : mag a ^ 2 = (a.norm : ℝ) := by
+  rw [GaussianInt.intCast_real_norm, Complex.normSq_eq_norm_sq]
+  rfl
+
+theorem mag_lb {a : GaussianInt} (ha : a ≠ 0) : 1 ≤ mag a := by
+  have h : 1 ≤ a.norm := GaussianInt.norm_pos.mpr ha
+  have e : (1 : ℝ) ≤ mag a ^ 2 := by rw [mag_sq]; exact_mod_cast h
+  have hn : 0 ≤ mag a := norm_nonneg _
+  nlinarith
+
+theorem f_bound (d j : ℕ) : mag (f d j) ≤ (2:ℝ)^j * 2^d := by
+  have h : Ring.multichoose ((j:ℤ)+1) d = ((j+d).choose d : ℤ) := by
+    rw [← Nat.cast_succ]
+    change ((j+1+d-1).choose d : ℤ) = _
+    rw [show j+1+d-1=j+d by omega]
+  simp only [mag, f, h, map_natCast, Int.cast_natCast, Complex.norm_natCast, ← pow_add]
+  exact_mod_cast Nat.choose_le_two_pow (j+d) d
+
+theorem tr_f_bound {D E L : ℝ}
+    (hx : mag (X-Y) ≤ D) (hy : mag Y ≤ E) (he : 2 ≤ L)
+    (hd : 0 ≤ D) (hl : 0 ≤ E) (eq : D*L + E = L * (D+E/L))
+    (m d j : ℕ) : mag (tr X Y (f d) m j) ≤ 2^j * L^d * (D+E/L)^m := by
+  have hp : 0 < L := by linarith
+  induction m generalizing d with
+  | zero =>
+    rw [tr, pow_zero, mul_one]
+    exact (f_bound d j).trans (by gcongr)
+  | succ m ih =>
+    cases d with
+    | zero =>
+      rw [tr_constant, pow_zero, mul_one]
+      have hh : mag ((X-Y)^(m+1)) = mag (X-Y)^(m+1) := by simp [mag]
+      rw [hh]
+      refine le_trans ?_ (le_mul_of_one_le_left (by positivity) (one_le_pow₀ (by norm_num)))
+      exact pow_le_pow_left₀ (norm_nonneg _) (hx.trans (le_add_of_nonneg_right (by positivity))) _
+    | succ d =>
+      rw [tr, show tr X Y (f (d+1)) m (j-1) =
+        tr X Y (f (d+1)) m j - tr X Y (f d) m j from
+        (eq_sub_iff_add_eq.mpr (by linear_combination -tr_pascal X Y m d j))]
+      rw [show ∀ a b : GaussianInt, X*a-Y*(a-b) = (X-Y)*a-(-Y)*b from by intros; ring]
+      refine (mag_sub _ _).trans ?_
+      rw [mag_mul, mag_mul, show mag (-Y) = mag Y by simp [mag]]
+      refine le_trans (add_le_add (mul_le_mul hx (ih (d+1)) (norm_nonneg _) hd)
+        (mul_le_mul hy (ih d) (norm_nonneg _) hl)) ?_
+      rw [pow_succ (L:ℝ), pow_succ (D+E/L) m]
+      apply le_of_eq
+      linear_combination (2:ℝ)^j * L^d * (D+E/L)^m * eq
+
+theorem tr_u_neg (X Y : GaussianInt) (m d : ℕ) (j : ℤ) (hj : j < 0) :
+    tr X Y (u d) m j = 0 := by
+  induction m generalizing j with
+  | zero => simp [tr, u, hj.not_ge]
+  | succ m ih => rw [tr, ih _ hj, ih _ (by omega), mul_zero, mul_zero, sub_zero]
+
+theorem tr_u_bound {Q R : ℝ} (hx : mag X ≤ Q) (hy : mag Y ≤ Q)
+    (hq : 0 ≤ Q) (hr : 3*Q ≤ 2*R)
+    (m d j : ℕ) : mag (tr X Y (u d) m j) ≤ 2^j * 2^d * R^m := by
+  have hp : 0 ≤ R := by linarith
+  induction m generalizing j with
+  | zero => simpa [tr, u] using f_bound d j
+  | succ m ih =>
+    rw [tr, pow_succ (R:ℝ)]
+    refine (mag_sub _ _).trans ?_
+    rw [mag_mul, mag_mul]
+    have h : mag (tr X Y (u d) m (j-1)) ≤ 2^j * 2^d * R^m / 2 := by
+      cases j with
+      | zero =>
+        rw [tr_u_neg _ _ _ _ _ (by norm_num), show mag 0 = 0 by simp [mag]]
+        positivity
+      | succ j =>
+        rw [Nat.cast_succ, add_sub_cancel_right, pow_succ]
+        exact (ih j).trans (le_of_eq (by ring))
+    refine le_trans (add_le_add (mul_le_mul hx (ih j) (norm_nonneg _) hq)
+      (mul_le_mul hy h (norm_nonneg _) hq)) ?_
+    linarith only [mul_le_mul_of_nonneg_right hr (show 0 ≤ (2:ℝ)^j * 2^d * R^m by positivity)]
+
+def weights (a b : GaussianInt) (d : ℕ) (j : ℤ) := a * f d j + -b * u d j
+
+theorem weights_rec (a b : GaussianInt) (d : ℕ) : Rec d (weights a b d) := by
+  intro j
+  unfold weights
+  linear_combination a * f_rec d j - b * u_rec d j
+
+theorem weights_dvd {a b : GaussianInt} {d m s : ℕ} {j : ℤ}
+    (hx : X^s ∣ a) (hy : Y^s ∣ a-b) (h1 : j+s ≤ m) (h2 : s ≤ j+d+1) :
+    (X*Y)^s ∣ tr X Y (weights a b d) m j := by
+  have e : weights a b d = fun t => (a-b)*u d t + a*v d t := by
+    funext t
+    unfold weights v
+    ring
+  rw [e, tr_lin, mul_pow]
+  exact dvd_add (by rw [mul_comm (X^s)]; exact mul_dvd_mul hy (tr_u_dvd d m s j h1))
+    (mul_dvd_mul hx (tr_v_dvd d m s j h2))
+
+theorem weights_bound {a b : GaussianInt} (hx : mag X ≤ 169) (hy : mag Y ≤ 169)
+    (hxy : mag (X-Y) ≤ 3/2) (n : ℕ) (ha : mag a ≤ 5^n) (hb : mag b ≤ 2)
+    (k j : ℕ) (hj : j ≤ 2*k) :
+    mag (tr X Y (weights a b k) (5*k) j) ≤
+    5^n * (2^(2*k)*338^k*2^(5*k)) + 2*(2^(2*k)*2^k*256^(5*k)) := by
+  unfold weights
+  rw [tr_lin, neg_mul, ← sub_eq_add_neg]
+  refine (mag_sub _ _).trans ?_
+  rw [mag_mul, mag_mul]
+  refine le_trans (add_le_add
+    (mul_le_mul ha (show mag (tr X Y (f k) (5*k) j) ≤ 2^j * 338^k * 2^(5*k) by
+      simpa only [show (3:ℝ)/2+169/338 = 2 by norm_num] using
+        tr_f_bound hxy hy (by norm_num : (2:ℝ) ≤ 338) (by norm_num) (by norm_num)
+          (by norm_num) (5*k) k j) (norm_nonneg _) (by positivity))
+    (mul_le_mul hb (tr_u_bound hx hy (by norm_num) (by norm_num : (3:ℝ)*169 ≤ 2*256) _ _ _) (norm_nonneg _) (by norm_num))) ?_
+  gcongr <;> norm_num
+
+theorem rates {k n : ℕ} (hk : 24 ≤ k) (hn : n ≤ 12*k+11) :
+    (5:ℝ)^n * (2^(2*k)*338^k*2^(5*k)) + 2*(2^(2*k)*2^k*256^(5*k)) <
+      13^(12*k) := by
+  refine lt_of_le_of_lt (add_le_add_left
+    (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (show (1:ℝ) ≤ 5 by norm_num) hn)
+      (by positivity)) _) ?_
+  rw [pow_add, pow_mul, pow_mul, pow_mul, pow_mul, pow_mul]
+  clear hn
+  induction k, hk using Nat.le_induction with
+  | base => norm_num
+  | succ k _ ih =>
+    simp only [pow_succ _ k]
+    nlinarith only [ih, show 0 ≤ ((5:ℝ)^12)^k * ((2^2)^k * 338^k * (2^5)^k) by positivity,
+      show 0 ≤ ((2:ℝ)^2)^k * 2^k * (256^5)^k by positivity]
+
+theorem no_small_pair {a b : GaussianInt} {k n : ℕ} (hk : 24 ≤ k) (hn : n ≤ 12*k+11)
+    (xsz : mag X ≤ 169) (ysz : mag Y ≤ 169) (dsz : mag (X-Y) ≤ 3/2)
+    (prod : mag (X*Y) = 13^4) (xn : X ≠ 0) (yn : Y ≠ 0) (ne : X ≠ Y)
+    (hx : X^(3*k) ∣ a) (hy : Y^(3*k) ∣ a-b)
+    (ha : mag a ≤ 5^n) (hb : mag b ≤ 2) (hab : a-b ≠ 0) : False := by
+  have zero (j : ℕ) (lo : 2*k ≤ j+1) (hi : j ≤ 2*k) :
+      tr X Y (weights a b k) (5*k) j = 0 := by
+    have lt := (weights_bound xsz ysz dsz n ha hb k j hi).trans_lt (rates hk hn)
+    obtain ⟨q,eq⟩ := weights_dvd (d:=k) (m:=5*k) (j:=j) hx hy (by omega) (by omega)
+    rw [eq] at lt ⊢
+    have hpow : mag ((X*Y)^(3*k)) = 13^(12*k) := by
+      rw [show 12*k = 4*(3*k) by omega, pow_mul (13:ℝ), ← prod]
+      simp [mag]
+    rw [mag_mul, hpow] at lt
+    by_cases h : q = 0
+    · rw [h, mul_zero]
+    · exact False.elim (lt_irrefl _ (lt_of_le_of_lt
+        (le_mul_of_one_le_right (by positivity) (mag_lb h)) lt))
+  have start : weights a b k 0 ≠ 0 := by
+    simpa [weights, u, f, Ring.multichoose_one, sub_eq_add_neg] using hab
+  apply tr_no_pair (weights_rec a b k) start xn yn ne (5*k) (↑(2*k)) (by omega)
+    (by omega) (zero (2*k) (by omega) le_rfl)
+  rw [show (↑(2*k) : ℤ)-1 = ↑(2*k-1) by omega]
+  exact zero _ (by omega) (by omega)
+
+def P : GaussianInt := ⟨3,2⟩
+def I : GaussianInt := ⟨0,1⟩
+def A : GaussianInt := ⟨-119,120⟩
+def B : GaussianInt := ⟨-120,119⟩
+
+theorem div_A {x : ℤ} {k : ℕ} (h : (13:ℤ) ∣ x-5)
+    (hd : (13:ℤ)^(12*k) ∣ x^2+1) : A^(3*k) ∣ (x:GaussianInt)-I := by
+  have hc : IsCoprime P (5 + I) := ⟨⟨-5,2⟩, 4, by decide⟩
+  obtain ⟨r,hr⟩ := h
+  have hr' : (x:GaussianInt) - 5 = 13 * (r:GaussianInt) := by exact_mod_cast hr
+  have e : (x:GaussianInt)+I = 5+I+P*(star P * r) := by
+    rw [← mul_assoc P, show P*star P = 13 by decide]
+    linear_combination hr'
+  have hc' : IsCoprime (P^(12*k)) ((x:GaussianInt)+I) := by
+    rw [e]
+    exact (hc.add_mul_left_right _).pow_left
+  rw [show A = P^4 by decide, ← pow_mul, show 4*(3*k)=12*k by omega]
+  apply hc'.dvd_of_dvd_mul_left
+  rw [show ((x:GaussianInt)+I)*(x-I) = (x:GaussianInt)^2 - I^2 by ring,
+    show I^2 = -1 by decide, sub_neg_eq_add]
+  have h13 : P ∣ (13:GaussianInt) := ⟨star P, by decide⟩
+  exact (pow_dvd_pow_of_dvd h13 _).trans (by exact_mod_cast hd)
+
+theorem div_B {x : ℤ} {k : ℕ} (h : A^(3*k) ∣ (x:GaussianInt)-I) :
+    B^(3*k) ∣ (x:GaussianInt)+I := by
+  have e := map_dvd (starRingEnd GaussianInt) h
+  rw [map_pow, map_sub, map_intCast, starRingEnd_apply, starRingEnd_apply,
+      show star I = -I by decide, sub_neg_eq_add] at e
+  rw [show B = -I * star A by decide, mul_pow]
+  have hu : -I ∣ (1:GaussianInt) := ⟨I, by decide⟩
+  simpa using mul_dvd_mul (pow_dvd_pow_of_dvd hu (3*k)) e
+
+theorem mag_A : mag A = 169 := by
+  have h := mag_sq A
+  rw [show A.norm = 28561 by decide] at h
+  norm_num at h
+  nlinarith [show 0 ≤ mag A from norm_nonneg _]
+
+theorem mag_B : mag B = 169 := by
+  have h := mag_sq B
+  rw [show B.norm = 28561 by decide] at h
+  norm_num at h
+  nlinarith [show 0 ≤ mag B from norm_nonneg _]
+
+theorem exclude_signed {x : ℤ} {k n : ℕ} (hk : 24 ≤ k) (hn : n ≤ 12*k+11)
+    (hx : x.natAbs < 5^n) (h : (13:ℤ) ∣ x-5)
+    (hd : (13:ℤ)^(12*k) ∣ x^2+1) : False := by
+  have hA := div_A h hd
+  have hB := div_B hA
+  have e : (x:GaussianInt)-I - (-2*I) = (x:GaussianInt)+I := by ring
+  have hI : mag I = 1 := by
+    have t := mag_sq I
+    rw [show I.norm = 1 by decide] at t
+    norm_num at t
+    exact t.resolve_right (by have hh : 0 ≤ mag I := norm_nonneg _; linarith)
+  have hD : mag (A-B) ≤ 3/2 := by
+    have t := mag_sq (A-B)
+    rw [show (A-B).norm = 2 by decide] at t
+    norm_num at t
+    nlinarith
+  apply no_small_pair (b:=-2*I) hk hn mag_A.le mag_B.le hD
+    (by rw [mag_mul, mag_A, mag_B]; norm_num) (by decide) (by decide) (by decide)
+    hA (by rw [e]; exact hB)
+  · apply (mag_sub _ _).trans
+    rw [hI, show mag (x:GaussianInt) = (x.natAbs:ℝ) by simp [mag]]
+    exact_mod_cast (show x.natAbs + 1 ≤ 5^n from hx)
+  · rw [mag_mul, hI, mul_one]
+    rw [show (-2:GaussianInt) = -((2:ℕ):GaussianInt) by norm_num]
+    simp only [mag, map_neg, norm_neg, map_natCast, Complex.norm_natCast]
+    norm_num
+  · rw [e]
+    intro he
+    have hi := congrArg (fun z : GaussianInt => (GaussianInt.toComplex z).im) he
+    simp [I] at hi
+
+/-- A uniform bound for the 13-adic comparison. -/
+theorem tail13 {n x : ℕ} (hn : 288 ≤ n) (hx : x < 5^n) (hd : 13^n ∣ x^2+1) :
+    False := by
+  let k := n / 12
+  have hk : 24 ≤ k := by unfold k; omega
+  have hn' : n ≤ 12*k+11 := by unfold k; omega
+  have d : (13:ℤ)^(12*k) ∣ (x:ℤ)^2+1 := by
+    exact_mod_cast (pow_dvd_pow 13 (show 12*k ≤ n by unfold k; omega)).trans hd
+  have t : (13:ℤ) ∣ (x:ℤ)^2+1 := (dvd_pow_self _ (by omega : 12*k ≠ 0)).trans d
+  have t' : (13:ℤ) ∣ ((x:ℤ)-5)*(-(x:ℤ)-5) := by
+    rw [show ((x:ℤ)-5)*(-(x:ℤ)-5) = 13*2-((x:ℤ)^2+1) by ring]
+    exact dvd_sub (dvd_mul_right _ _) t
+  have prime : Prime (13:ℤ) := by norm_num
+  rcases prime.dvd_or_dvd t' with h | h
+  · exact exclude_signed hk hn' (by simpa using hx) h d
+  · exact exclude_signed hk hn' (by simpa using hx) h (by simpa using d)
+
+
+
+end OMA.A274721
+
+namespace OMA.A274721
+open OMA.S_oeis_a274721
+
+theorem possible_prime {p n x : ℕ} (hp : p.Prime) (hn : 1 < n)
+    (hx : x < 5^n) (h : p^n ∣ x^2+1) : p = 5 ∨ p = 13 ∨ p = 17 := by
+  have lt : x^2+1 < 25^n := by
+    rw [show 25 = 5^2 by rfl, ← pow_mul, mul_comm, pow_mul]
+    have : 1 < 5^n := one_lt_pow₀ (by decide) (by omega)
+    nlinarith
+  have bound : p < 25 := by
+    by_contra! hge
+    exact lt.not_ge ((Nat.pow_le_pow_left hge n).trans (Nat.le_of_dvd (by positivity) h))
+  have dvd : p^2 ∣ x^2+1 := (pow_dvd_pow _ hn).trans h
+  by_cases two : p = 2
+  · subst p
+    have small := (((Nat.mod_modEq x (2^2)).pow 2).add_right 1).dvd_iff (dvd_refl _) |>.mpr dvd
+    have e : x % (2^2) < 4 := Nat.mod_lt _ (by decide)
+    interval_cases x % (2^2) <;> revert small <;> decide
+  have dvd' : p ∣ x^2+1 := (dvd_pow_self p (by decide : 2 ≠ 0)).trans dvd
+  have small := (((Nat.mod_modEq x p).pow 2).add_right 1).dvd_iff (dvd_refl _) |>.mpr dvd'
+  have tab : ∀ q : Fin 25, Nat.Prime q.val → q.val ≠ 2 → ∀ y : Fin q.val, q.val ∣ y.val^2+1 →
+      q.val = 5 ∨ q.val = 13 ∨ q.val = 17 := by decide
+  exact tab ⟨p,bound⟩ hp two ⟨_,Nat.mod_lt _ hp.pos⟩ small
+
+theorem max_witness {n m : ℕ} (hn : 0 < n) (hm : m ≠ 0)
+    (h : maxExp m = n) : ∃ p : ℕ, p.Prime ∧ p^n ∣ m ∧ ¬p^(n+1) ∣ m := by
+  have ne : m.primeFactors.Nonempty := by
+    by_contra he
+    rw [maxExp, Finset.not_nonempty_iff_eq_empty.mp he, Finset.sup_empty] at h
+    exact hn.ne h
+  obtain ⟨p,hp,e⟩ := Finset.exists_mem_eq_sup _ ne m.factorization
+  have pr := Nat.prime_of_mem_primeFactors hp
+  have eq : m.factorization p = n := e.symm.trans h
+  exact ⟨p, pr, (pr.pow_dvd_iff_le_factorization hm).mpr eq.ge, by
+    rw [pr.pow_dvd_iff_le_factorization hm, eq]; omega⟩
+
+theorem eligible {x n : ℕ} (hn : 1 < n) (hx : x < 5^n)
+    (hd : 5^n ∣ x^2+1) (he : ¬5^(n+1) ∣ x^2+1) : maxExp (x^2+1) = n := by
+  have p5 : Nat.Prime 5 := by decide
+  have hm : x^2+1 ≠ 0 := by positivity
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro p hp
+    have pr := Nat.prime_of_mem_primeFactors hp
+    by_contra! h
+    have hd' := (pr.pow_dvd_iff_le_factorization hm).mpr h
+    have dn := (pow_dvd_pow _ (Nat.le_succ n)).trans hd'
+    have large : 5 < p := by
+      rcases possible_prime pr hn hx dn with e | e | e
+      · subst p; contradiction
+      all_goals omega
+    have cop : Nat.Coprime 5 p := (Nat.coprime_primes p5 pr).mpr large.ne
+    have hprod := ((cop.pow_left n).pow_right n).mul_dvd_of_dvd_of_dvd hd dn
+    have sz := Nat.le_of_dvd (by positivity) hprod
+    nlinarith [Nat.pow_lt_pow_left large (by omega : n ≠ 0)]
+  · have mem : 5 ∈ (x^2+1).primeFactors := Nat.mem_primeFactors.mpr
+      ⟨p5, (dvd_pow_self 5 (by omega : n ≠ 0)).trans hd, hm⟩
+    exact ((p5.pow_dvd_iff_le_factorization hm).mp hd).trans (Finset.le_sup (f := Nat.factorization _) mem)
+
+theorem root_sum {p n x y : ℕ} (pr : p.Prime) (odd : 2 < p) (hn : 0 < n)
+    (hx : p^n ∣ x^2+1) (hy : p^n ∣ y^2+1) (hne : x ≠ y)
+    (lx : x < p^n) (ly : y < p^n) : x+y = p^n := by
+  wlog hlt : x < y generalizing x y
+  · rw [add_comm]
+    exact this hy hx hne.symm ly lx (by omega)
+  have div : p^n ∣ (x+y)*(y-x) := by
+    rw [show (x+y)*(y-x) = (y^2+1)-(x^2+1) by
+      obtain ⟨t,rfl⟩ := Nat.exists_eq_add_of_le hlt.le
+      rw [Nat.add_sub_cancel_left]
+      symm
+      apply Nat.sub_eq_of_eq_add; ring]
+    exact Nat.dvd_sub hy hx
+  have no : ¬ p ∣ y-x := by
+    intro h
+    have hs : ¬ p ∣ x+y := by
+      intro hs
+      have h2x := Nat.dvd_sub hs h
+      rw [show x+y-(y-x)=2*x by omega] at h2x
+      have hpx := (pr.dvd_mul.mp h2x).resolve_left (Nat.not_dvd_of_pos_of_lt (by decide) odd)
+      have hh := Nat.dvd_sub ((dvd_pow_self p hn.ne').trans hx)
+        (hpx.trans (dvd_pow_self _ (by decide : 2 ≠ 0)))
+      simp [pr.ne_one] at hh
+    have hd := (pr.coprime_pow_of_not_dvd (m:=n) hs).symm.dvd_of_dvd_mul_left div
+    exact (not_le_of_gt (by omega : y-x < p^n)) (Nat.le_of_dvd (by omega) hd)
+  have hd := (pr.coprime_pow_of_not_dvd (m:=n) no).symm.dvd_of_dvd_mul_right div
+  have lt : x+y < 2*p^n := by omega
+  obtain ⟨t,ht⟩ := hd
+  have : t < 2 := by nlinarith
+  interval_cases t <;> simp_all
+
+theorem root_exists (n : ℕ) : ∃ x : ℕ, 5^n ∣ x^2+1 := by
+  induction n with
+  | zero => exact ⟨0, by simp⟩
+  | succ n ih =>
+    by_cases hz : n = 0
+    · subst n; exact ⟨2, by decide⟩
+    obtain ⟨x,hx⟩ := ih
+    have d : 5 ∣ x^2+1 := (dvd_pow_self 5 hz).trans hx
+    have h : 5 ∣ 4*x^4 + 1 := by
+      have e := dvd_mul_of_dvd_right d (4*(x^2-1))
+      have h1 : 1 ≤ x^2 := by
+        have := Nat.le_of_dvd (by positivity) d
+        omega
+      obtain ⟨u,hu⟩ := Nat.exists_eq_add_of_le h1
+      convert Nat.dvd_add e (dvd_refl 5) using 1
+      rw [show x^4=(x^2)^2 by ring, hu, Nat.add_sub_cancel_left]
+      ring
+    refine ⟨x*(2*x^2+1), ?_⟩
+    rw [pow_succ, show (x*(2*x^2+1))^2+1=(x^2+1)*(4*x^4+1) by ring]
+    exact Nat.mul_dvd_mul hx h
+
+theorem first_root (n : ℕ) (hn : 0 < n) :
+    0 < A034939 n ∧ A034939 n < 5^n ∧ 5^n ∣ (A034939 n)^2+1 := by
+  let S := {x : ℕ | 5^n ∣ x^2+1}
+  have ne : S.Nonempty := root_exists n
+  have h : 5^n ∣ (A034939 n)^2+1 := Nat.sInf_mem ne
+  have red : (A034939 n)%5^n ∈ S :=
+    ((((Nat.mod_modEq _ _).pow 2).add_right 1).dvd_iff (dvd_refl (5^n))).mpr h
+  refine ⟨?_,lt_of_le_of_lt (Nat.sInf_le red) (Nat.mod_lt _ (by positivity)), h⟩
+  by_contra! he
+  rw [Nat.eq_zero_of_le_zero he] at h
+  have := Nat.le_of_dvd (by positivity) h
+  have := one_lt_pow₀ (show 1 < (5:ℕ) by decide) hn.ne'
+  omega
+
+noncomputable def limit5 (n : ℕ) : ℕ :=
+  if 5^(n+1) ∣ (A034939 n)^2+1 then 5^n-A034939 n else A034939 n
+
+theorem mate_five {n : ℕ} (hn : 1 < n) : 5^n ∣ (5^n-A034939 n)^2+1 := by
+  obtain ⟨pos,lt,dvd⟩ := first_root n (by omega)
+  let r := A034939 n
+  let s := 5^n-r
+  have sum : r+s = 5^n := Nat.add_sub_of_le lt.le
+  have d : 5^n ∣ s^2+1 := by
+    have e := Nat.dvd_sub (dvd_add (dvd_mul_left (5^n) s) dvd)
+      (dvd_mul_left (5^n) r)
+    rw [← sum, show A034939 n = r from rfl, show s*(r+s)+(r^2+1)-r*(r+s)=s^2+1 by
+      apply Nat.sub_eq_of_eq_add; ring] at e
+    rwa [← sum]
+  exact d
+
+theorem limit_spec {n : ℕ} (hn : 1 < n) :
+    limit5 n < 5^n ∧ maxExp ((limit5 n)^2+1) = n := by
+  unfold limit5
+  obtain ⟨pos,lt,dvd⟩ := first_root n (by omega)
+  let r := A034939 n
+  let s := 5^n-r
+  have sum : r+s = 5^n := Nat.add_sub_of_le lt.le
+  have lt' : s < 5^n := by change 0 < r at pos; omega
+  have d : 5^n ∣ s^2+1 := mate_five hn
+  by_cases he : 5^(n+1) ∣ r^2+1
+  · rw [if_pos he]
+    refine ⟨lt',eligible hn lt' d ?_⟩
+    intro he'
+    have more : 5^n < 5^(n+1) := Nat.pow_lt_pow_right (by decide) (by omega)
+    have ne : r ≠ s := by
+      intro h
+      have odd : Odd (5^n) := Odd.pow (by decide : Odd 5)
+      obtain ⟨z,hz⟩ := odd
+      omega
+    have rr : r < 5^n := lt
+    exact more.ne (sum.symm.trans
+      (root_sum (by decide) (by decide) (by omega) he he' ne (rr.trans more) (lt'.trans more)))
+  · rw [if_neg he]
+    exact ⟨lt,eligible hn lt dvd he⟩
+
+theorem exact_five {n : ℕ} (hn : 1 < n) :
+    ∃ x : ℕ, x < 5^n ∧ maxExp (x^2+1) = n :=
+  ⟨limit5 n,limit_spec hn⟩
+
+theorem least_properties {n : ℕ} (hn : 1 < n) :
+    a n < 5^n ∧ maxExp ((a n)^2+1) = n ∧ (n = 4 → a n ≤ 182) := by
+  let S := {x : ℕ | maxExp (x^2+1) = n}
+  obtain ⟨x,lt,eq⟩ := exact_five hn
+  have mem : x ∈ S := eq
+  refine ⟨lt_of_le_of_lt (Nat.sInf_le mem) lt, Nat.sInf_mem (Set.nonempty_of_mem mem), ?_⟩
+  intro h
+  rw [h]
+  exact Nat.sInf_le (s:={x : ℕ | maxExp (x^2+1) = 4})
+    (show maxExp (182^2+1) = 4 from eligible (by decide) (by decide) (by decide) (by decide))
+
+theorem from_five {n : ℕ} (hn : 1 < n) (hd : 5^n ∣ (a n)^2+1) :
+    a n = A034939 n ∨ a n = 5^n - A034939 n := by
+  by_cases e : a n = A034939 n
+  · exact Or.inl e
+  obtain ⟨_,lt,d⟩ := first_root n (by omega)
+  have h := root_sum (by decide) (by decide) (by omega) hd d e (least_properties hn).1 lt
+  exact Or.inr (by omega)
+
+/-- Each cut point carries a residue which bounds the whole interval to the next cut. -/
+def checks (p : ℕ) : List ℕ → ℕ → ℕ → Bool
+  | [], _, _ => true
+  | e::es, s, r =>
+    let radius := if s = 4 ∧ e = 4 then 183 else 5^e
+    decide (0 < s ∧ s ≤ e ∧ p^s ∣ r^2+1 ∧ radius ≤ r ∧ r+radius ≤ p^s) &&
+      checks p es (e+1) ((r^3+3*r)/2 % p^(e+1))
+
+theorem checks_sound {p : ℕ} (hp : p.Prime) (hp' : 2 < p)
+    {n : ℕ} (hn : 1 < n) (hd : p^n ∣ (a n)^2+1) (es : List ℕ)
+    (s r : ℕ) (start : s ≤ n) (ok : checks p es s r = true) : ∀ e ∈ es, e < n := by
+  induction es generalizing s r with
+  | nil => simp
+  | cons e es ih =>
+    rw [checks, Bool.and_eq_true, decide_eq_true_eq] at ok
+    obtain ⟨⟨pos,_,dr,lo,hi⟩,tail⟩ := ok
+    have outside : e < n := by
+      by_contra! he
+      obtain ⟨small,_,four⟩ := least_properties hn
+      have lt : a n < (if s = 4 ∧ e = 4 then 183 else 5^e) := by
+        split
+        · exact Nat.lt_succ_of_le (four (by omega))
+        · exact small.trans_le (Nat.pow_le_pow_right (by decide) he)
+      have eq := root_sum hp hp' pos ((pow_dvd_pow _ start).trans hd) dr
+        (lt.trans_le lo).ne (by omega) (by omega)
+      omega
+    simpa [outside] using ih (e+1) _ outside tail
+
+theorem exclude13 {n : ℕ} (hn : 1 < n) (hd : 13^n ∣ (a n)^2+1) : False := by
+  have h := checks_sound (by decide) (by decide) hn hd
+    [2,3,4,7,9,15,23,37,58,93,149,238,379] 2 70 hn (by decide +kernel)
+    379 (by simp)
+  exact tail13 (by omega) (least_properties hn).1 hd
+
+theorem small17 {n : ℕ} (hn : 1 < n) (hd : 17^n ∣ (a n)^2+1) : 6568 < n := by
+  exact checks_sound (by decide) (by decide) hn hd
+    [2,4,7,13,23,40,71,125,220,388,684,1204,2119,3731,6568] 2 38 hn (by decide +kernel)
+    6568 (by simp)
+
+theorem reduction (h17 : ∀ n x : ℕ, 6568 < n → x < 5^n → 17^n ∣ x^2+1 →
+      ¬17^(n+1) ∣ x^2+1 → False) :
+    ∀ n : ℕ, 1 < n → a n = A034939 n ∨ a n = 5^n - A034939 n := by
+  intro n hn
+  obtain ⟨lt,h,_⟩ := least_properties hn
+  obtain ⟨p,pr,hd,he⟩ := max_witness (by omega) (by positivity) h
+  rcases possible_prime pr hn lt hd with rfl | rfl | rfl
+  · exact from_five hn hd
+  · exact False.elim (exclude13 hn hd)
+  · exact False.elim (h17 n _ (small17 hn hd) lt hd he)
+
+end OMA.A274721
+
+
+namespace OMA.A274721
+open OMA.S_oeis_a274721
+
+theorem margin_nat {a s h : ℕ} (hh : 480*s ≤ h) (ha : 4*a ≤ 7*h) (hs : 0 < s) :
+    2^(10*s) * 5^a < 17^h := by
+  have h1 : 2^(40*s) * 5^(7*h) < 17^(4*h) := by
+    obtain ⟨t,ht⟩ := Nat.exists_eq_add_of_le hh
+    rw [ht, mul_add 7, mul_add 4, pow_add, pow_add, ← mul_assoc]
+    refine Nat.mul_lt_mul_of_lt_of_le ?_ ?_ (by positivity)
+    · rw [← mul_assoc 7, ← mul_assoc 4, pow_mul, pow_mul 5, pow_mul 17, ← mul_pow]
+      exact Nat.pow_lt_pow_left (by decide +kernel) hs.ne'
+    · rw [pow_mul, pow_mul]
+      exact Nat.pow_le_pow_left (by decide) _
+  apply lt_of_pow_lt_pow_left₀ 4 (by positivity)
+  rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, show 10*s*4=40*s by omega, mul_comm a,
+    mul_comm h]
+  exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) ha)) h1
+
+theorem margin {a s h : ℕ} (hh : 480*s ≤ h) (ha : 4*a ≤ 7*h) (hs : 0 < s) :
+    (2:ℝ)^(10*s) * 5^a < 17^h := by exact_mod_cast margin_nat hh ha hs
+
+def J : GaussianInt := ⟨4,1⟩
+
+theorem oriented {x : ℕ} {n : ℕ} (hn : 0 < n) (hd : 17^n ∣ x^2+1) :
+    ∃ z : ℤ, z.natAbs = x ∧ J^n ∣ (z:GaussianInt)-I ∧ (star J)^n ∣ (z:GaussianInt)+I := by
+  have hi : (17:ℤ)^n ∣ (x:ℤ)^2 + 1 := by exact_mod_cast hd
+  have d : (17:ℤ) ∣ (x:ℤ)^2+1 := (dvd_pow_self _ hn.ne').trans hi
+  have dt : (17:ℤ) ∣ ((x:ℤ)-4)*(-(x:ℤ)-4) := by
+    rw [show ((x:ℤ)-4)*(-(x:ℤ)-4) = 17-((x:ℤ)^2+1) by ring]
+    exact dvd_sub (dvd_refl _) d
+  have pr : Prime (17:ℤ) := by norm_num
+  obtain ⟨z,hz,div⟩ : ∃ z : ℤ, z.natAbs = x ∧ (17:ℤ) ∣ z+4 := by
+    rcases pr.dvd_or_dvd dt with t | t
+    · exact ⟨-x, by simp, by simpa [add_comm, sub_eq_add_neg] using dvd_neg.mpr t⟩
+    · exact ⟨x,by simp, by simpa [add_comm, sub_eq_add_neg] using dvd_neg.mpr t⟩
+  have e : (17:GaussianInt)^n ∣ (z:GaussianInt)^2+1 := by
+    have eq : (z:ℤ)^2=(x:ℤ)^2 := by rw [← hz]; simp
+    have h : (17:ℤ)^n ∣ z^2+1 := by rwa [eq]
+    exact_mod_cast h
+  have cop : IsCoprime J (-4+I) := ⟨⟨2,-1⟩,2, by decide⟩
+  obtain ⟨r,hr⟩ := div
+  have hr' : (z:GaussianInt) + 4 = 17 * (r:GaussianInt) := by exact_mod_cast hr
+  have he : (z:GaussianInt)+I = -4+I + J*(star J * r) := by
+    rw [← mul_assoc J, show J * star J = 17 by decide]
+    linear_combination hr'
+  have hc : IsCoprime (J^n) ((z:GaussianInt)+I) := by
+    rw [he]
+    exact (cop.add_mul_left_right _).pow_left
+  have hj : J^n ∣ (z:GaussianInt)-I := by
+    apply hc.dvd_of_dvd_mul_left
+    rw [show ((z:GaussianInt)+I)*(z-I) = (z:GaussianInt)^2-I^2 by ring,
+      show I^2 = -1 by decide, sub_neg_eq_add]
+    exact (pow_dvd_pow_of_dvd (show J ∣ (17:GaussianInt) from ⟨star J, by decide⟩) n).trans e
+  refine ⟨z,hz,hj,?_⟩
+  have hh := map_dvd (starRingEnd GaussianInt) hj
+  rwa [map_pow,map_sub,map_intCast,starRingEnd_apply,starRingEnd_apply,
+    show star I = -I by decide,sub_neg_eq_add] at hh
+
+section
+variable {X Y a b : GaussianInt}
+
+theorem oriented_dvd {n m M d j s h : ℕ}
+    (hx : J^n ∣ X) (hy : (star J)^n ∣ Y)
+    (ha : J^m ∣ a) (hb : (star J)^m ∣ a-b)
+    (h1 : j+s ≤ M) (h2 : s ≤ j+d+1) (h3 : h ≤ n*s) (h4 : h ≤ m) :
+    (17:GaussianInt)^h ∣ tr X Y (weights a b d) M j := by
+  have e : weights a b d = fun t => (a-b)*u d t + a*v d t := by
+    funext t
+    unfold weights v
+    ring
+  rw [e, tr_lin, show (17:GaussianInt) = J * star J by decide, mul_pow]
+  have xu : J^h ∣ tr X Y (u d) M j := by
+    apply (pow_dvd_pow J h3).trans
+    rw [pow_mul]
+    exact (pow_dvd_pow_of_dvd hx s).trans (tr_u_dvd d M s _ (by omega))
+  have yv : (star J)^h ∣ tr X Y (v d) M j := by
+    apply (pow_dvd_pow (star J) h3).trans
+    rw [pow_mul]
+    exact (pow_dvd_pow_of_dvd hy s).trans (tr_v_dvd d M s _ (by omega))
+  rw [mul_comm (a-b)]
+  exact dvd_add (mul_dvd_mul xu ((pow_dvd_pow _ h4).trans hb))
+    (mul_dvd_mul ((pow_dvd_pow _ h4).trans ha) yv)
+
+theorem oriented_bound {n m M d j : ℕ} (hn : 0 < n)
+    (hx : mag X ≤ 5^n) (hy : mag Y ≤ 5^n) (hxy : mag (X-Y) ≤ 2)
+    (ha : mag a ≤ 5^m) (hb : mag b ≤ 2) :
+    mag (tr X Y (weights a b d) M j) ≤
+      2^(j+2*M) * 5^(m+n*d) + 2^(1+j+d+M) * 5^(n*M) := by
+  have h : (2:ℝ) ≤ 5^n := by
+    exact le_trans (by norm_num : (2:ℝ) ≤ 5^1) (pow_le_pow_right₀ (by norm_num) hn)
+  have e : (5:ℝ)^n / 5^n = 1 := div_self (by positivity)
+  have hC := tr_f_bound hxy hy h (by norm_num) (by positivity) (by rw [e]; ring) M d j
+  rw [e] at hC
+  have hU := tr_u_bound hx hy (by positivity)
+    (by linarith : (3:ℝ)*5^n ≤ 2*(2*5^n)) M d j
+  unfold weights
+  rw [tr_lin, neg_mul, ← sub_eq_add_neg]
+  refine (mag_sub _ _).trans ?_
+  rw [mag_mul, mag_mul]
+  refine le_trans (add_le_add (mul_le_mul ha hC (norm_nonneg _) (by positivity))
+    (mul_le_mul hb hU (norm_nonneg _) (by norm_num))) ?_
+  apply add_le_add
+  · rw [pow_add,pow_mul,pow_add,pow_mul]
+    refine le_trans (b:=5^m * (2^j * ((5:ℝ)^n)^d * (2^2)^M)) ?_ (by exact le_of_eq (by ring))
+    gcongr
+    norm_num
+  · simp only [pow_add, pow_one, mul_pow, pow_mul]
+    exact le_of_eq (by ring)
+
+theorem oriented_zero {n m M d j s h : ℕ} (hn : 0 < n)
+    (hx : J^n ∣ X) (hy : (star J)^n ∣ Y)
+    (ha : J^m ∣ a) (hb : (star J)^m ∣ a-b)
+    (xs : mag X ≤ 5^n) (ys : mag Y ≤ 5^n) (ds : mag (X-Y) ≤ 2)
+    (as' : mag a ≤ 5^m) (bs : mag b ≤ 2)
+    (hs : 0 < s) (h1 : j+s ≤ M) (h2 : s ≤ j+d+1) (h3 : h ≤ n*s) (h4 : h ≤ m)
+    (h5 : 480*s ≤ h) (h6 : 4*(m+n*d) ≤ 7*h) (h7 : 4*(n*M) ≤ 7*h)
+    (h8 : M ≤ 2*s) (h9 : j+d ≤ s) :
+    tr X Y (weights a b d) M j = 0 := by
+  have small : mag (tr X Y (weights a b d) M j) < 17^h := by
+    refine lt_of_le_of_lt (oriented_bound hn xs ys ds as' bs) ?_
+    have u1 : (2:ℝ)*2^(j+2*M)*5^(m+n*d) < 17^h := by
+      rw [← pow_succ']
+      exact lt_of_le_of_lt (by gcongr <;> first | omega | norm_num) (margin h5 h6 hs)
+    have u2 : (2:ℝ)*2^(1+j+d+M)*5^(n*M) < 17^h := by
+      rw [← pow_succ']
+      exact lt_of_le_of_lt (by gcongr <;> first | omega | norm_num) (margin h5 h7 hs)
+    linarith
+  obtain ⟨z,e⟩ := oriented_dvd hx hy ha hb h1 h2 h3 h4
+  rw [e] at small ⊢
+  have eq : mag ((17:GaussianInt)^h) = 17^h := by
+    rw [show (17:GaussianInt) = ↑(17:ℕ) by norm_num]
+    simp only [mag, map_pow, map_natCast, norm_pow, Complex.norm_natCast]
+    norm_num
+  rw [mag_mul, eq] at small
+  by_cases hz : z = 0
+  · rw [hz, mul_zero]
+  · exact False.elim (small.not_ge (le_mul_of_one_le_right (by positivity) (mag_lb hz)))
+
+theorem mag_sub_I (x : ℤ) : mag ((x:GaussianInt)-I) ≤ x.natAbs + 1 := by
+  have h : mag I = 1 := by
+    have e := mag_sq I
+    rw [show I.norm = 1 by decide] at e
+    norm_num at e
+    exact e.resolve_right (by have : 0 ≤ mag I := norm_nonneg _; linarith)
+  exact (mag_sub _ _).trans (by rw [h]; simp [mag])
+
+theorem mag_add_I (x : ℤ) : mag ((x:GaussianInt)+I) ≤ x.natAbs + 1 := by
+  have h := mag_sub_I (-x)
+  rw [Int.cast_neg, show -(x:GaussianInt)-I = -(x+I) by ring, Int.natAbs_neg] at h
+  simpa only [mag, map_neg, norm_neg] using h
+
+theorem nonzero_plus (x : ℤ) : (x:GaussianInt)+I ≠ 0 := by
+  intro e
+  have hi := congrArg (fun z : GaussianInt => (GaussianInt.toComplex z).im) e
+  simp [I] at hi
+
+theorem single_identity (X Y a b : GaussianInt) :
+    tr X Y (weights a b 1) 4 1 =
+    a*(X-Y)^3*(2*X+2*Y) - b*(2*X^4-4*Y*X^3) := by
+  unfold weights
+  rw [tr_lin]
+  have h1 (j : ℤ) : f 1 j = j + (1:GaussianInt) := by simp [f]
+  norm_num [tr, u, h1]
+  ring
+
+theorem single_nonzero (x y : ℤ) (hx : 3 < x.natAbs) :
+    tr ((x:GaussianInt)-I) (x+I) (weights (y-I) (-2*I) 1) 4 1 ≠ 0 := by
+  rw [single_identity]
+  have eq : ∀ t w : GaussianInt,
+      (w-I)*(t-I-(t+I))^3*(2*(t-I)+2*(t+I)) -
+        (-2*I)*(2*(t-I)^4 - 4*(t+I)*(t-I)^3) =
+      4*I*(8*t*w-t^4-6*t^2+3) := by
+    intro t w
+    have e : I^2 = -1 := by decide
+    linear_combination (-32*w*I*t + 24*I*t^2 + 12*I^3 - 12*I) * e
+  rw [eq]
+  apply mul_ne_zero (by decide)
+  intro hz
+  have h : 8*x*y-x^4-6*x^2+3 = (0:ℤ) := by exact_mod_cast hz
+  have d : x ∣ (3:ℤ) := ⟨x^3+6*x-8*y, by linear_combination h⟩
+  exact hx.not_ge (Int.natAbs_le_of_dvd_ne_zero d (by decide))
+
+theorem parameters {n m : ℕ} (hn : 6568 < n) (hm : 7*n < 4*m)
+    (out : 2*m < 5*n ∨ 3*n ≤ m) :
+    ∃ s d h : ℕ, 0 < s ∧ d < s ∧ h ≤ n*s ∧ h ≤ m ∧ 480*s ≤ h ∧
+      4*(m+n*d) ≤ 7*h ∧ 4*(n*(2*s-d)) ≤ 7*h := by
+  rcases out with lo | hi
+  · exact ⟨2,1,min (n*2) m, by norm_num, by norm_num, by omega, by omega, by omega,
+      by omega, by norm_num; omega⟩
+  by_cases l : m < 4*n
+  · exact ⟨3,1,n*3,by norm_num,by norm_num,le_rfl,by omega,by omega,by omega,by norm_num; omega⟩
+  let s := m/n
+  have hs : 4 ≤ s := (Nat.le_div_iff_mul_le (by omega)).mpr (by omega)
+  have le : n*s ≤ m := Nat.mul_div_le _ _
+  have lt : m < n*(s+1) := by
+    rw [mul_comm]
+    by_contra! he
+    have bad : s+1 ≤ s := (Nat.le_div_iff_mul_le (by omega : 0 < n)).mpr he
+    omega
+  have h1 := Nat.mul_le_mul_left n (show 2*(s/2) ≤ s by omega)
+  have h2 := Nat.mul_le_mul_left n (show 4*(2*s-s/2) ≤ 7*s by omega)
+  have h3 := Nat.mul_le_mul_left n hs
+  rw [mul_add, mul_one] at lt
+  rw [mul_left_comm] at h1
+  rw [mul_left_comm, mul_left_comm n 7] at h2
+  exact ⟨s,s/2,n*s,by omega,by omega,le_rfl,le,Nat.mul_le_mul_right _ (by omega),
+    by omega, h2⟩
+
+theorem separated17 {n m x y : ℕ} (hn : 6568 < n) (hl : n < m)
+    (hx : x < 5^n) (hy : y < 5^m) (dx : 17^n ∣ x^2+1) (dy : 17^m ∣ y^2+1)
+    (ne : x ≠ y) : 7*n < 4*m := by
+  by_contra! h
+  have e := margin_nat (s:=1) (by omega) h (by decide)
+  have z : x < 5^m := hx.trans_le (Nat.pow_le_pow_right (by decide) hl.le)
+  norm_num at e
+  have hh := root_sum (by decide) (by decide) (by omega) dx
+    ((pow_dvd_pow _ hl.le).trans dy) ne (by omega) (by omega)
+  omega
+
+theorem unique17 {n m x y : ℕ} (hn : 6568 < n) (hl : n < m)
+    (hx : x < 5^n) (hy : y < 5^m) (dx : 17^n ∣ x^2+1) (dy : 17^m ∣ y^2+1) :
+    x = y := by
+  by_contra ne
+  have hh := separated17 hn hl hx hy dx dy ne
+  obtain ⟨z,hz,hX,hY⟩ := oriented (by omega) dx
+  obtain ⟨w,hw,hA,hB⟩ := oriented (by omega) dy
+  let X : GaussianInt := z-I
+  let Y : GaussianInt := z+I
+  let a : GaussianInt := w-I
+  let b : GaussianInt := -2*I
+  have ee : a-b = (w:GaussianInt)+I := by unfold a b; ring
+  have hs1 : mag X ≤ 5^n := (mag_sub_I z).trans (by exact_mod_cast (show z.natAbs+1 ≤ 5^n by omega))
+  have hs2 : mag Y ≤ 5^n := (mag_add_I z).trans (by exact_mod_cast (show z.natAbs+1 ≤ 5^n by omega))
+  have hs3 : mag a ≤ 5^m := (mag_sub_I w).trans (by exact_mod_cast (show w.natAbs+1 ≤ 5^m by omega))
+  have hXY : X-Y = b := by unfold X Y b; ring
+  have hs4 : mag b ≤ 2 := by
+    have e := mag_sq b
+    rw [show b.norm = 4 by decide] at e
+    norm_num at e
+    nlinarith
+  have zer := @oriented_zero X Y a b n m
+  have ze {M d j s h : ℕ} := zer (M:=M) (d:=d) (j:=j) (s:=s) (h:=h)
+    (by omega) hX hY hA (by rw [ee]; exact hB)
+    hs1 hs2 (by rw [hXY]; exact hs4) hs3 hs4
+  by_cases out : 2*m < 5*n ∨ 3*n ≤ m
+  · obtain ⟨s,d,h,hs,hd,h3,h4,h5,h6,h7⟩ := parameters hn hh out
+    have start : weights a b d 0 ≠ 0 := by
+      have e : a-b ≠ 0 := by rw [ee]; exact nonzero_plus w
+      simpa [weights,u,f,Ring.multichoose_one,sub_eq_add_neg] using e
+    have x0 : X ≠ 0 := by
+      intro e
+      have hi := congrArg (fun t : GaussianInt => (GaussianInt.toComplex t).im) e
+      simp [X,I] at hi
+    have dist : X ≠ Y := sub_ne_zero.mp (hXY ▸ (by decide : b ≠ 0))
+    apply tr_no_pair (weights_rec a b d) start x0 (nonzero_plus z) dist
+      (2*s-d) (↑(s-d)) (by omega) (by omega)
+    · exact ze hs (by omega) (by omega) h3 h4 h5 h6 h7 (by omega) (by omega)
+    · rw [show (↑(s-d):ℤ)-1 = ↑(s-d-1) by omega]
+      exact ze hs (by omega) (by omega) h3 h4 h5 h6 h7 (by omega) (by omega)
+  · have eq := ze (M:=4) (d:=1) (j:=1) (s:=3) (h:=m) (by decide) (by decide)
+      (by decide) (by omega) le_rfl (by omega) (by omega) (by omega) (by decide) (by decide)
+    have x3 : 3 < z.natAbs := by
+      have le : 17 ≤ x^2+1 := Nat.le_of_dvd (by positivity)
+        ((dvd_pow_self _ (by omega : n ≠ 0)).trans dx)
+      rw [hz]
+      nlinarith
+    exact single_nonzero z w x3 eq
+
+end
+
+def Exception (n : ℕ) : Prop :=
+  1 < n ∧ ¬(a n = A034939 n ∨ a n = 5^n - A034939 n)
+
+theorem exception17 {n : ℕ} (e : Exception n) :
+    6568 < n ∧ a n < 5^n ∧ 17^n ∣ (a n)^2+1 ∧ ¬17^(n+1) ∣ (a n)^2+1 := by
+  obtain ⟨hn,bad⟩ := e
+  obtain ⟨lt,h,_⟩ := least_properties hn
+  obtain ⟨p,pr,hd,he⟩ := max_witness (by omega) (by positivity) h
+  rcases possible_prime pr hn lt hd with rfl | rfl | rfl
+  · exact False.elim (bad (from_five hn hd))
+  · exact False.elim (exclude13 hn hd)
+  · exact ⟨small17 hn hd,lt,hd,he⟩
+
+theorem at_most_one {n m : ℕ} (en : Exception n) (em : Exception m) : n = m := by
+  wlog le : n ≤ m generalizing n m
+  · exact (this em en (by omega)).symm
+  by_contra ne
+  obtain ⟨hn,lx,dx,_⟩ := exception17 en
+  obtain ⟨_,ly,dy,_⟩ := exception17 em
+  have eq := unique17 hn (lt_of_le_of_ne le ne) lx ly dx dy
+  have h := (least_properties en.1).2.1
+  rw [eq, (least_properties em.1).2.1] at h
+  exact ne h.symm
+
+end OMA.A274721
+
+namespace OMA.A274721
+open Finset OMA.S_oeis_a274721
+
+def total (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | i+1 => total f i + f i
+
+def column (d : ℕ → ℕ) (i : ℕ) : ℕ := total (fun j => d j * d (i-j)) (i+1)
+
+def carry (B : ℕ) (d : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 1
+  | i+1 => (carry B d i + column d i) / B
+
+def balanced (B : ℕ) (d : ℕ → ℕ) : ℕ → Bool
+  | 0 => true
+  | i+1 => balanced B d i && decide
+    (B ∣ carry B d i + column d i ∧ B ≤ 1024*d i ∧ 1024*(d i+1)+B ≤ 1024*B)
+
+def blocks (B r : ℕ) : ℕ → List ℕ × ℕ
+  | 0 => ([r], (r*r+1)/B)
+  | i+1 =>
+    let prev := blocks B r i
+    let z := prev.2 + column (fun j => prev.1[j]?.getD 0) (i+1)
+    let t := (z%B * ((r*((B+1)/2)) % B)) % B
+    (prev.1 ++ [t], (z + 2*r*t)/B)
+
+def sample (p : ℕ) : ℕ → ℕ
+  | 0 => 4
+  | i+1 =>
+    let z := sample p i
+    ((z^3+3*z)/2) % (17^(min p (2^(i+1))))
+
+def testDigits (i : ℕ) := (blocks (17^6000000) (sample 6000000 23) 9).1[i]?.getD 0
+
+theorem total_eq (f : ℕ → ℕ) (i : ℕ) :
+    total f i = ∑ j ∈ range i, f j := by
+  induction i with
+  | zero => simp [total]
+  | succ i ih => rw [total, ih, sum_range_succ]
+
+def value (B : ℕ) (d : ℕ → ℕ) (k : ℕ) := ∑ i ∈ range k, B^i*d i
+
+theorem square_columns (B : ℕ) (d : ℕ → ℕ) (k : ℕ) :
+    (∑ i ∈ range k, B^i*column d i) ≡ (value B d k)^2 [MOD B^k] := by
+  let f (i j : ℕ) := B^i*d i*(B^j*d j)
+  have h : ∀ i, B^i * column d i = ∑ j ∈ range (i+1), f j (i-j) := by
+    intro i
+    unfold column
+    rw [total_eq, Finset.mul_sum]
+    apply sum_congr rfl
+    intro j hj
+    have hj' := Nat.le_of_lt_succ (mem_range.mp hj)
+    dsimp [f]
+    rw [show B^i=B^j*B^(i-j) by rw [← pow_add,Nat.add_sub_of_le hj']]
+    ring
+  simp_rw [h]
+  rw [sum_range_diag_flip, value, sq, sum_mul]
+  apply Nat.ModEq.sum
+  intro i hi
+  rw [mul_sum]
+  change (∑ j ∈ range (k-i), f i j) ≡ ∑ j ∈ range k, f i j [MOD B^k]
+  rw [← sum_range_add_sum_Ico (f i) (Nat.sub_le k i)]
+  have e : B^k ∣ ∑ j ∈ Ico (k-i) k, f i j := by
+    apply dvd_sum
+    intro j hj
+    have hj' := mem_Ico.mp hj
+    have h' := pow_dvd_pow B (by omega : k ≤ i+j)
+    unfold f
+    rw [show B^i*d i*(B^j*d j) = B^(i+j)*(d i*d j) by rw [pow_add]; ring]
+    exact dvd_mul_of_dvd_left h' _
+  simpa using (Nat.modEq_zero_iff_dvd.mpr e).symm.add_left (∑ j ∈ range (k-i), f i j)
+
+theorem block_root {B : ℕ} {d : ℕ → ℕ} {k : ℕ} (ok : balanced B d k = true) :
+    B^k ∣ (value B d k)^2+1 := by
+  have h : (∑ i ∈ range k, B^i*column d i) + 1 = B^k * carry B d k := by
+    induction k with
+    | zero => simp [carry]
+    | succ k ih =>
+      obtain ⟨prev, pass⟩ := Bool.and_eq_true_iff.mp ok
+      obtain ⟨div, _⟩ := of_decide_eq_true pass
+      rw [sum_range_succ,add_right_comm,ih prev,← mul_add,pow_succ, mul_assoc,
+        carry, Nat.mul_div_cancel' div]
+  exact (((square_columns B d k).add_right 1).dvd_iff (dvd_refl _)).mp ⟨_,h⟩
+
+theorem block_size {B : ℕ} {d : ℕ → ℕ} {k : ℕ} (pos : 0 < k)
+    (ok : balanced B d k = true) :
+    B^k ≤ 1024*value B d k ∧ 1024*value B d k + B^k ≤ 1024*B^k := by
+  induction k with
+  | zero => omega
+  | succ k ih =>
+    obtain ⟨prev,pass⟩ := Bool.and_eq_true_iff.mp ok
+    obtain ⟨_,lo,hi⟩ := of_decide_eq_true pass
+    have h : value B d k ≤ B^k := by
+      by_cases e : k = 0
+      · simp [e,value]
+      · have := ih (by omega) prev
+        omega
+    rw [show value B d (k+1) = value B d k + B^k*d k by rw [value, value, sum_range_succ],
+      pow_succ]
+    constructor
+    · nlinarith only [Nat.mul_le_mul_left (B^k) lo, Nat.zero_le (value B d k)]
+    · nlinarith only [Nat.mul_le_mul_left (B^k) hi,h]
+
+theorem prefix_ok {B : ℕ} {d : ℕ → ℕ} {k l : ℕ} (hl : k ≤ l)
+    (ok : balanced B d l = true) : balanced B d k = true := by
+  induction l, hl using Nat.le_induction with
+  | base => exact ok
+  | succ l _ ih => exact ih (Bool.and_eq_true_iff.mp ok).1
+
+theorem block_range {d : ℕ → ℕ} {n : ℕ}
+    (ok : balanced (17^6000000) d 10 = true) (hn : 12000000 < n)
+    (hd : 17^n ∣ (a n)^2+1) : 105000000 < n := by
+  by_contra! hu
+  let k := min 10 (n/6000000)
+  have hk : 0 < k := by unfold k; omega
+  have h : 6000000*k ≤ n := by unfold k; omega
+  have h' : 4*n ≤ 7*(6000000*k) := by unfold k; omega
+  have bound := margin_nat (s:=1) (by omega) h' (by decide)
+  have test := prefix_ok (show k ≤ 10 by unfold k; omega) ok
+  have r := block_root test
+  have sz := block_size hk test
+  rw [← pow_mul] at r sz
+  obtain ⟨lt,_,_⟩ := least_properties (show 1 < n by omega)
+  norm_num at bound
+  have eq := root_sum (by decide) (by decide) (by omega)
+    ((pow_dvd_pow _ h).trans hd) r (by omega) (by omega) (by omega)
+  omega
+
+
+theorem testBalanced : balanced (17^6000000) testDigits 10 = true := by decide +kernel
+theorem initial : checks 17 [2,4,7,13,23,40,71,125,220,388,684,1204,2119,3731,6568,
+  11167,18985,32276,54870,93280,158577,269582,458291,779096,1324464,2251590,3827704,
+  4200000,7000000,12000000] 2 38 = true := by decide +kernel
+
+theorem exception_large {n : ℕ} (e : Exception n) : 105000000 < n := by
+  have hd := (exception17 e).2.2.1
+  have l := checks_sound (by decide) (by decide) e.1 hd _ 2 38 e.1 initial
+    12000000 (by simp)
+  exact block_range testBalanced l hd
+
+theorem verified {n : ℕ} (hn : 1 < n) (he : n ≤ 105000000) :
+    a n = A034939 n ∨ a n = 5^n - A034939 n := by
+  by_contra bad
+  exact he.not_gt (exception_large ⟨hn,bad⟩)
+
+end OMA.A274721
+
+
+namespace OMA.A274721
+open OMA.S_oeis_a274721
+
+theorem limit_min {n x : ℕ} (hn : 1 < n) (lt : x < 5^n) (d : 5^n ∣ x^2+1)
+    (h : maxExp (x^2+1) = n) : limit5 n ≤ x := by
+  unfold limit5
+  split
+  · rename_i he
+    have ne : x ≠ A034939 n := by
+      intro eq
+      rw [← eq] at he
+      have p5 : Nat.Prime 5 := by decide
+      have non : x^2+1 ≠ 0 := by positivity
+      have mem := Nat.mem_primeFactors.mpr
+        ⟨p5,(dvd_pow_self _ (by omega : n ≠ 0)).trans d,non⟩
+      have le : n+1 ≤ maxExp (x^2+1) := ((p5.pow_dvd_iff_le_factorization non).mp he).trans
+        (Finset.le_sup (f:=Nat.factorization _) mem)
+      omega
+    obtain ⟨_,small,dv⟩ := first_root n (by omega)
+    have := root_sum (by decide) (by decide) (by omega) d dv ne lt small
+    omega
+  · exact Nat.sInf_le (s:={r : ℕ | 5^n ∣ r^2+1}) d
+
+theorem limit_eq {n : ℕ} (hn : 1 < n) :
+    (a n = A034939 n ∨ a n = 5^n - A034939 n) ↔ a n = limit5 n := by
+  constructor
+  · intro eq
+    obtain ⟨lt,h,_⟩ := least_properties hn
+    have d : 5^n ∣ (a n)^2+1 := by
+      rcases eq with e | e
+      · rw [e]
+        exact (first_root n (by omega)).2.2
+      · rw [e]
+        exact mate_five hn
+    have l : a n ≤ limit5 n := Nat.sInf_le (s:={x : ℕ | maxExp (x^2+1)=n})
+      (limit_spec hn).2
+    exact le_antisymm l (limit_min hn lt d h)
+  · intro h
+    rw [h]
+    unfold limit5
+    split <;> simp
+
+theorem eligible17 {x n : ℕ} (hn : 1 < n) (hx : x < 5^n)
+    (hd : 17^n ∣ x^2+1) (he : ¬17^(n+1) ∣ x^2+1) : maxExp (x^2+1) = n := by
+  have p17 : Nat.Prime 17 := by decide
+  have hm : x^2+1 ≠ 0 := by positivity
+  have mem : 17 ∈ (x^2+1).primeFactors := Nat.mem_primeFactors.mpr
+    ⟨p17, (dvd_pow_self _ (by omega : n ≠ 0)).trans hd, hm⟩
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro p hp
+    have pr := Nat.prime_of_mem_primeFactors hp
+    by_contra! h
+    have d := (pr.pow_dvd_iff_le_factorization hm).mpr h
+    have dn := (pow_dvd_pow _ (Nat.le_succ n)).trans d
+    obtain ⟨le,ne⟩ : 5 ≤ p ∧ p ≠ 17 := by
+      rcases possible_prime pr hn hx dn with e | e | e
+      · omega
+      · omega
+      · subst p; contradiction
+    have cop := (Nat.coprime_primes pr p17).mpr ne
+    have prod := ((cop.pow_left n).pow_right n).mul_dvd_of_dvd_of_dvd dn hd
+    have sz := Nat.le_of_dvd (by positivity) prod
+    have ls := Nat.mul_le_mul_right (17^n) (Nat.pow_le_pow_left le n)
+    nlinarith [Nat.pow_lt_pow_left (by decide : 5 < 17) (by omega : n ≠ 0)]
+  · exact ((p17.pow_dvd_iff_le_factorization hm).mp hd).trans
+      (Finset.le_sup (f:=Nat.factorization _) mem)
+
+theorem exception_iff_short {n : ℕ} (hn : 1 < n) :
+    Exception n ↔ ∃ x < limit5 n, 17^n ∣ x^2+1 ∧ ¬17^(n+1) ∣ x^2+1 := by
+  constructor
+  · intro e
+    have l : a n ≤ limit5 n := Nat.sInf_le (s:={x : ℕ | maxExp (x^2+1)=n})
+      (limit_spec hn).2
+    exact ⟨_,lt_of_le_of_ne l (fun h => e.2 ((limit_eq hn).mpr h)), (exception17 e).2.2⟩
+  · rintro ⟨x,hx,d,h⟩
+    have l : a n ≤ x := Nat.sInf_le (s:={u : ℕ | maxExp (u^2+1)=n})
+      (eligible17 hn (hx.trans (limit_spec hn).1) d h)
+    exact ⟨hn, fun he => (l.trans_lt hx).ne ((limit_eq hn).mp he)⟩
+
+theorem norm_power (n : ℕ) : (J^n).norm = (17:ℤ)^n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pow_succ, Zsqrtd.norm_mul, ih, show J.norm = 17 by decide, pow_succ]
+
+theorem norm_quot {n : ℕ} {x : ℤ} {c : GaussianInt}
+    (e : (x:GaussianInt)-I = J^n * c) :
+    x.natAbs^2+1 = 17^n * c.norm.natAbs := by
+  have h := congrArg Zsqrtd.norm e
+  rw [Zsqrtd.norm_mul,norm_power] at h
+  have he : ((x:GaussianInt)-I).norm = x^2+1 := by
+    simp [Zsqrtd.norm_def,I,sq]
+  rw [he] at h
+  apply Int.ofNat_injective
+  simpa [GaussianInt.abs_natCast_norm,Int.natAbs_sq] using h
+
+def Short (n : ℕ) (c : GaussianInt) : Prop :=
+  (J^n*c).im = -1 ∧ ¬17 ∣ c.norm.natAbs ∧ 17^n*c.norm.natAbs ≤ (limit5 n)^2
+
+theorem criterion {n : ℕ} (hn : 1 < n) :
+    Exception n ↔ ∃ c : GaussianInt, Short n c := by
+  rw [exception_iff_short hn]
+  constructor
+  · rintro ⟨x,hx,d,h⟩
+    obtain ⟨z,hz,⟨c,e⟩,_⟩ := oriented (by omega) d
+    have eq := norm_quot e
+    rw [hz] at eq
+    refine ⟨c,?_,?_,?_⟩
+    · rw [← e]; simp [I]
+    · intro div
+      exact h (by rw [eq,pow_succ]; exact Nat.mul_dvd_mul_left _ div)
+    · rw [← eq]
+      exact Nat.pow_lt_pow_left hx (by decide)
+  · rintro ⟨c,hi,hp,hc⟩
+    let x := (J^n*c).re
+    have e : (x:GaussianInt)-I = J^n*c := by
+      apply Zsqrtd.ext
+      · simp [x,I]
+      · simp [hi,I]
+    have eq := norm_quot e
+    rw [← eq] at hc
+    refine ⟨x.natAbs,?_,⟨_,eq⟩,?_⟩
+    · by_contra! ge
+      have := Nat.pow_le_pow_left ge 2
+      omega
+    · rwa [eq, pow_succ, Nat.mul_dvd_mul_iff_left (by positivity)]
+
+theorem bezout_criterion {n : ℕ} (hn : 1 < n) :
+    Exception n ↔ ∃ u v : ℤ, (J^n).re*v + (J^n).im*u = -1 ∧
+      ¬17 ∣ u^2+v^2 ∧ 17^n*(u^2+v^2) ≤ (limit5 n : ℤ)^2 := by
+  rw [criterion hn]
+  have e (u v : ℤ) : Short n ⟨u,v⟩ ↔
+      (J^n).re*v + (J^n).im*u = -1 ∧ ¬17 ∣ u^2+v^2 ∧
+      17^n*(u^2+v^2) ≤ (limit5 n : ℤ)^2 := by
+    let c : GaussianInt := ⟨u,v⟩
+    have eq : (c.norm.natAbs : ℤ) = u^2+v^2 := by
+      rw [GaussianInt.abs_natCast_norm]
+      simp [c, Zsqrtd.norm_def, sq]
+    rw [← eq]
+    unfold Short
+    rw [Zsqrtd.im_mul]
+    exact_mod_cast Iff.rfl
+  constructor
+  · rintro ⟨⟨u,v⟩,h⟩
+    exact ⟨u,v,(e u v).mp h⟩
+  · rintro ⟨u,v,h⟩
+    exact ⟨_,(e u v).mpr h⟩
+
+end OMA.A274721
+
+namespace OMA.A274721.PellAux
+open Zsqrtd
+variable {d : ℤ} {z : ℤ√d}
+
+theorem norm_sq_pow (h : z.norm = -1) (n : ℕ) : (z^n).norm ^ 2 = 1 := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [pow_succ z, norm_mul, mul_pow, ih, h]; decide
+
+theorem im_dvd (z : ℤ√d) (n : ℕ) : z.im ∣ (z^n).im := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, im_mul]
+    exact dvd_add (dvd_mul_left _ _) (dvd_mul_of_dvd_left ih _)
+
+theorem growth (hd : 0 < d) (hx : 0 < z.re) (hy : 0 < z.im) (k : ℕ) :
+    1 ≤ (z^k).re ∧ k * z.im ≤ (z^k).im := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have h1 : 1 ≤ z.re := hx
+    have h2 := mul_nonneg (show (0:ℤ) ≤ k by positivity) hy.le
+    rw [pow_succ, re_mul, im_mul, Nat.cast_succ]
+    constructor
+    · have := mul_le_mul ih.1 h1 (by decide) (by omega)
+      nlinarith [mul_nonneg (mul_nonneg hd.le (h2.trans ih.2)) hy.le]
+    · nlinarith [mul_le_mul_of_nonneg_right ih.1 hy.le,
+        mul_le_mul_of_nonneg_left h1 (h2.trans ih.2),ih.2]
+
+theorem scalar_real (h : z.norm^2 = 1) (hy : 17 ∣ z.im) : ¬17 ∣ z.re := by
+  intro hx
+  have hr : 17 ∣ z.norm := by
+    rw [norm_def]; exact dvd_sub (dvd_mul_of_dvd_left hx _) (dvd_mul_of_dvd_right hy _)
+  have hh := hr.trans (dvd_pow_self _ (by decide : 2 ≠ 0))
+  rw [h] at hh
+  exact (by decide : ¬ (17:ℤ) ∣ 1) hh
+
+
+theorem diff_dvd (hz : z.norm = -1) {i j : ℕ} (le : i ≤ j)
+    (eq : 17 ∣ (z^i).re * (z^j).im - (z^i).im * (z^j).re) :
+    17 ∣ (z^(j-i)).im := by
+  have hn := norm_sq_pow hz i
+  have fact : (z^i).re * (z^j).im - (z^i).im * (z^j).re =
+      (z^i).norm * (z^(j-i)).im := by
+    have e : z^j = z^i * z^(j-i) := by rw [← pow_add, Nat.add_sub_of_le le]
+    conv => lhs; rw [e, im_mul, re_mul]
+    rw [norm_def]; ring
+  rw [fact] at eq
+  have h := dvd_mul_of_dvd_right eq (z^i).norm
+  rwa [← mul_assoc, ← sq, hn, one_mul] at h
+
+theorem scalar_index (hz : z.norm = -1) {k : ℕ} (hk : 0 < k) (h : 17 ∣ (z^k).im) :
+    ∃ t : ℕ, 0 < t ∧ t ≤ 18 ∧ t ∣ k ∧ 17 ∣ (z^t).im := by
+  classical
+  have ex : ∃ j : ℕ, 0 < j ∧ 17 ∣ (z^j).im := ⟨_,hk,h⟩
+  let t := Nat.find ex
+  obtain ⟨ht,hi⟩ : 0 < t ∧ 17 ∣ (z^t).im := Nat.find_spec ex
+  have small {l : ℕ} (hl : 0 < l) (hl' : l < t) : ¬17 ∣ (z^l).im :=
+    fun hd => hl'.not_ge (Nat.find_min' ex ⟨hl,hd⟩)
+  refine ⟨t,ht,?_,?_,hi⟩
+  · by_contra! big
+    let _ : Fact (Nat.Prime 17) := ⟨by decide⟩
+    let r : ℕ → ZMod 17 := fun j => ((z^j).re : ZMod 17) / ((z^j).im : ZMod 17)
+    obtain ⟨i,j,ne,eq⟩ := Fintype.exists_ne_map_eq_of_card_lt
+      (fun i : Fin 18 => r (i.val+1)) (by simp)
+    have aux {a b : ℕ} (ha : 0 < a) (hab : a < b) (hb : b < t) (he : r a = r b) : False := by
+      have hn {l : ℕ} (h1 : 0 < l) (h2 : l < t) : ((z^l).im : ZMod 17) ≠ 0 := by
+        rw [Ne, ZMod.intCast_zmod_eq_zero_iff_dvd]
+        simpa using small h1 h2
+      have hq := (div_eq_div_iff (hn (l:=a) ha (by omega)) (hn (l:=b) (by omega) hb)).mp he
+      apply small (l:=b-a) (by omega) (by omega)
+      apply diff_dvd hz hab.le
+      rw [show (17:ℤ) = (↑(17:ℕ) : ℤ) by rfl, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
+      push_cast
+      rw [sub_eq_zero, mul_comm _ ((z^b).re : ZMod 17)]
+      exact hq
+    rcases lt_or_gt_of_ne ne with h | h
+    · exact aux (a:=i.val+1) (b:=j.val+1) (by omega) (by omega) (by omega) eq
+    · exact aux (a:=j.val+1) (b:=i.val+1) (by omega) (by omega) (by omega) eq.symm
+  · have hl := Nat.mul_div_le k t
+    have hi' : 17 ∣ (z^(t*(k/t))).im := by
+      rw [pow_mul]; exact hi.trans (im_dvd _ _)
+    have h' := diff_dvd hz hl (dvd_sub (dvd_mul_of_dvd_right h _) (dvd_mul_of_dvd_left hi' _))
+    rw [← Nat.mod_eq_sub_mul_div] at h'
+    apply Nat.dvd_of_mod_eq_zero
+    by_contra ne
+    exact small (by omega) (Nat.mod_lt k ht) h'
+
+
+theorem first_terms (hy : 17 ∣ z.im) (n : ℕ) :
+    289 ∣ (z^(n+1)).re - z.re^(n+1) ∧
+    289*z.im ∣ (z^(n+1)).im - ((n:ℤ)+1)*z.re^n*z.im := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    obtain ⟨⟨a,ha⟩,⟨b,hb⟩⟩ := ih
+    obtain ⟨w,hw⟩ := im_dvd z (n+1)
+    obtain ⟨u,hu⟩ := hy
+    rw [pow_succ z (n+1), re_mul, im_mul, pow_succ z.re (n+1), Nat.cast_succ]
+    constructor
+    · refine ⟨a*z.re+d*w*u^2,?_⟩
+      rw [hw, hu]
+      linear_combination z.re * ha
+    · refine ⟨a+b*z.re,?_⟩
+      rw [pow_succ z.re n]
+      rw [pow_succ z.re n] at ha
+      linear_combination z.im * ha + z.re * hb
+
+
+theorem prime_step (hd : 0 < d) (hz : z.norm^2 = 1) (hx : 0 < z.re) (hy : 0 < z.im)
+    (div : 17 ∣ z.im) {p s : ℕ} (hp : p.Prime) (eq : (z^p).im = 17^s) : False := by
+  have pr : Prime (17:ℤ) := Int.prime_iff_natAbs_prime.mpr (by decide)
+  have bound : 1 < z.re := by
+    have hl := Int.le_of_dvd hy div
+    have hg : 17*17 ≤ d*z.im*z.im := by
+      have hm := mul_le_mul_of_nonneg_right (show 1 ≤ d from hd) hy.le
+      nlinarith [mul_le_mul_of_nonneg_right hm hy.le]
+    rw [norm_def] at hz
+    by_contra! h
+    have hq : z.re * z.re - d * z.im * z.im ≤ -2 := by nlinarith
+    nlinarith only [hz,hq]
+  have more : (p:ℤ)*z.im < (z^p).im := by
+    obtain ⟨m,hm⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne_zero
+    have hm' : 0 < m := by have := hp.two_le; omega
+    obtain ⟨u,v⟩ := growth hd hx hy m
+    rw [hm,pow_succ,im_mul,Nat.cast_succ]
+    have hpos : 0 < (m:ℤ)*z.im := by positivity
+    nlinarith [mul_le_mul_of_nonneg_right u hy.le,
+      mul_lt_mul_of_pos_left bound (hpos.trans_le v)]
+  obtain ⟨b,hb⟩ := im_dvd z p
+  have hbig : (p:ℤ) < b := by
+    rw [hb, mul_comm z.im] at more
+    exact lt_of_mul_lt_mul_right more hy.le
+  have hbpos : 0 < b := by omega
+  obtain ⟨k,hk,ek⟩ := (Nat.dvd_prime_pow (p:=17) (m:=s) (i:=b.toNat) (by decide)).mp (by
+    rw [← Int.natCast_dvd_natCast, Int.toNat_of_nonneg hbpos.le]
+    push_cast
+    exact ⟨z.im, by rw [← eq,hb,mul_comm]⟩)
+  have eb : b = 17^k := by
+    exact_mod_cast (Int.toNat_of_nonneg hbpos.le).symm.trans (congrArg Nat.cast ek)
+  have hkpos : 0 < k := by
+    have := hp.two_le
+    by_contra! h
+    rw [show k = 0 by omega,pow_zero] at eb
+    omega
+  have dd : 289 ∣ b - (p:ℤ)*z.re^(p-1) := by
+    have e := (first_terms div (p-1)).2
+    rw [Nat.sub_add_cancel hp.one_le, hb, Nat.cast_sub hp.one_le, Nat.cast_one,
+      sub_add_cancel, mul_comm (289:ℤ), mul_comm _ z.im, ← mul_sub] at e
+    exact (Int.mul_dvd_mul_iff_left hy.ne').mp e
+  have db : 17 ∣ b := eb.symm ▸ dvd_pow_self _ hkpos.ne'
+  have pd : 17 ∣ (p:ℤ)*z.re^(p-1) :=
+    (dvd_sub_right db).mp ((by decide : (17:ℤ) ∣ 289).trans dd)
+  have h17 := (pr.dvd_or_dvd pd).resolve_right
+    (fun h => scalar_real hz div (pr.dvd_of_dvd_pow h))
+  have ep := (Nat.prime_dvd_prime_iff_eq (by decide : Nat.Prime 17) hp).mp
+    (by exact_mod_cast h17)
+  subst p
+  have hk2 : 2 ≤ k := by
+    by_contra! h
+    rw [show k = 1 by omega,pow_one] at eb
+    omega
+  have db' : 289 ∣ b := by rw [eb]; exact pow_dvd_pow (17:ℤ) hk2
+  have df := (dvd_sub_right db').mp dd
+  norm_num at df
+  exact scalar_real hz div (pr.dvd_of_dvd_pow ((Int.mul_dvd_mul_iff_left
+    (by decide : (17:ℤ) ≠ 0)).mp (show 17*17 ∣ 17*z.re^16 from df)))
+
+
+theorem index_bound (hd : 0 < d) (hz : z.norm = -1) (hx : 0 < z.re) (hy : 0 < z.im)
+    {k s : ℕ} (hk : 0 < k) (hs : 0 < s) (eq : (z^k).im = 17^s) : k ≤ 18 := by
+  obtain ⟨t, ht, ht', ⟨m,hm⟩, div⟩ := scalar_index hz hk (by
+    rw [eq]; exact dvd_pow_self _ hs.ne')
+  by_contra! big
+  have hm1 : m ≠ 1 := by rintro rfl; simp at hm; omega
+  obtain ⟨p,hp,⟨l,hl⟩⟩ := Nat.exists_prime_and_dvd hm1
+  have he : k = t*l*p := by rw [hm,hl]; ring
+  have htl : 0 < t*l := Nat.pos_of_mul_pos_right (he ▸ hk)
+  obtain ⟨a,b⟩ := growth hd hx hy (t*l)
+  apply prime_step hd (norm_sq_pow hz (t*l)) (by omega)
+    (lt_of_lt_of_le (by positivity) b) _ hp (s:=s)
+  · rwa [← pow_mul, ← he]
+  · rw [pow_mul]; exact div.trans (im_dvd _ _)
+
+
+open Pell
+
+theorem coe_power (g : Solution₁ d) (n : ℕ) :
+    ((g^n : Solution₁ d) : ℤ√d) = (g : ℤ√d)^n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [pow_succ, pow_succ, ← ih]; rfl
+
+theorem generator (hd : 1 < d) (hz : z.norm = -1) (hx : 0 < z.re) (hy : 0 < z.im) :
+    ∃ (g : Solution₁ d) (w : ℤ√d) (k : ℕ), IsFundamental g ∧
+      w.norm = -1 ∧ 0 < w.re ∧ 0 < w.im ∧ 0 < k ∧ w^2 = g ∧ w^k = z := by
+  let q : Solution₁ d := ⟨z^2,norm_eq_one_iff_mem_unitary.mp (by
+    rw [sq,norm_mul,hz]; decide)⟩
+  have hqx : 1 < q.x := by
+    change 1 < (z^2).re
+    rw [sq,re_mul]
+    have hm := mul_le_mul_of_nonneg_left (show 1 ≤ z.im from hy) (show 0 ≤ d by omega)
+    nlinarith [mul_le_mul_of_nonneg_right hm hy.le]
+  have hqy : 0 < q.y := by
+    change 0 < (z^2).im
+    rw [sq,im_mul]
+    positivity
+  obtain ⟨g,hg⟩ := IsFundamental.exists_of_not_isSquare (by omega : 0 < d)
+    (Solution₁.d_nonsquare_of_one_lt_x hqx)
+  obtain ⟨k,he⟩ := hg.eq_pow_of_nonneg (a:=q) (by omega) hqy.le
+  let m := k/2
+  let v := g^m
+  let w := z * (↑(v⁻¹) : ℤ√d)
+  have hw : w.norm = -1 := by
+    unfold w
+    rw [norm_mul,
+      norm_eq_one_iff_mem_unitary.mpr (v⁻¹).property, hz, mul_one]
+  have hv : w * (v : ℤ√d) = z := by
+    unfold w
+    rw [mul_assoc, show (↑(v⁻¹) : ℤ√d) * ↑v = 1 from
+      congrArg (fun u : Solution₁ d => (u : ℤ√d)) (inv_mul_cancel v), mul_one]
+  have hsq : w^2 = ((g^(k%2) : Solution₁ d) : ℤ√d) := by
+    change (z * (↑(v⁻¹) : ℤ√d))^2 = _
+    rw [mul_pow, show z^2 = (↑(g^k) : ℤ√d) from
+      congrArg (fun u : Solution₁ d => (u : ℤ√d)) he, ← coe_power]
+    have e : g^k * (v⁻¹)^2 = g^(k%2) := by
+      rw [show g^k = g^(k%2) * v^2 by
+        unfold v m; rw [← pow_mul, ← pow_add]; congr 1; omega, mul_assoc, ← mul_pow, mul_inv_cancel,
+        one_pow, mul_one]
+    exact congrArg (fun u : Solution₁ d => (u : ℤ√d)) e
+  have odd : k%2 = 1 := by
+    by_contra hn
+    rw [show k%2 = 0 by omega,pow_zero] at hsq
+    have he' : (w^2).re = 1 := by rw [hsq]; rfl
+    rw [sq,re_mul] at he'
+    rw [norm_def] at hw
+    have hwi : d * w.im^2 = 1 := by nlinarith
+    have hdiv : d ∣ 1 := ⟨_,hwi.symm⟩
+    have := Int.le_of_dvd (by decide : (0:ℤ)<1) hdiv
+    omega
+  rw [odd,pow_one] at hsq
+  have pos : 0 < w.re * w.im := by
+    have h : 0 < (w^2).im := hsq.symm ▸ (show 0 < (g:ℤ√d).im from hg.2.1)
+    rw [sq,im_mul] at h
+    nlinarith
+  have hwpos : 0 < w.re ∧ 0 < w.im := by
+    rcases mul_pos_iff.mp pos with h | ⟨a,b⟩
+    · exact h
+    have h : 0 < (w*(v:ℤ√d)).im := by rwa [hv]
+    have vx : 0 < (v:ℤ√d).re := Solution₁.x_pow_pos hg.x_pos m
+    have vy : 0 ≤ (v:ℤ√d).im := by
+      change 0 ≤ ((g^m : Solution₁ d) : ℤ√d).im
+      rw [coe_power]
+      exact le_trans (by exact mul_nonneg (Int.natCast_nonneg _) hg.2.1.le)
+        (growth hg.d_pos (z:=(g:ℤ√d)) hg.x_pos hg.2.1 m).2
+    rw [im_mul] at h
+    exact False.elim (h.not_ge (add_nonpos (mul_nonpos_of_nonpos_of_nonneg a.le vy)
+      (mul_nonpos_of_nonpos_of_nonneg b.le vx.le)))
+  refine ⟨g,w,k,hg,hw,hwpos.1,hwpos.2,by omega,hsq,?_⟩
+  rw [show k = 1 + 2*m by unfold m; omega, pow_add, pow_one, pow_mul, hsq, ← coe_power]
+  exact hv
+
+
+structure Reduced (d a : ℤ) where
+  p : ℤ
+  q : ℤ
+  lo : 0 ≤ p
+  hi : p ≤ a
+  lower : a-p < q
+  upper : q ≤ a+p
+  factor : q ∣ d-p^2
+
+namespace Reduced
+variable {a : ℤ}
+
+theorem pos (s : Reduced d a) : 0 < s.q := by
+  have := s.hi
+  have := s.lower
+  omega
+
+def start (ha : 0 < a) (d : ℤ) : Reduced d a :=
+  ⟨a,1,ha.le,le_rfl,by omega,by omega,one_dvd _⟩
+
+def digit (s : Reduced d a) := (a+s.p)/s.q
+def nxt (s : Reduced d a) := a-(a+s.p)%s.q
+
+theorem digit_bounds (s : Reduced d a) : 1 ≤ s.digit ∧ s.digit ≤ 2*a := by
+  have h := s.pos
+  have u := s.upper
+  have v := s.hi
+  have l : 1 ≤ s.digit := by
+    unfold digit
+    exact (Int.le_ediv_iff_mul_le h).mpr (by omega)
+  have e := Int.emod_add_mul_ediv (a+s.p) s.q
+  change (a+s.p)%s.q + s.q*s.digit = a+s.p at e
+  have w := Int.emod_nonneg (a+s.p) h.ne'
+  exact ⟨l,by nlinarith⟩
+
+theorem nxt_eq (s : Reduced d a) : s.nxt = s.q*s.digit-s.p := by
+  unfold nxt digit
+  linarith [Int.emod_add_mul_ediv (a+s.p) s.q]
+
+theorem nxt_bounds (s : Reduced d a) :
+    0 ≤ s.nxt ∧ s.nxt ≤ a ∧ a-s.nxt < s.q ∧ s.q ≤ a+s.nxt := by
+  have h := s.pos
+  have v := s.hi
+  have w := Int.emod_nonneg (a+s.p) h.ne'
+  have r := Int.emod_lt_of_pos (a+s.p) h
+  have g : s.q ≤ s.nxt+s.p := by
+    rw [nxt_eq]; nlinarith [s.digit_bounds.1]
+  unfold nxt at *
+  omega
+
+theorem nxt_dvd (s : Reduced d a) : s.q ∣ d-s.nxt^2 := by
+  obtain ⟨x,hx⟩ := s.factor
+  refine ⟨x+2*s.digit*s.p-s.q*s.digit^2,?_⟩
+  rw [nxt_eq]
+  linear_combination hx
+
+def den (s : Reduced d a) := (d-s.nxt^2)/s.q
+
+theorem den_eq (s : Reduced d a) : s.den*s.q = d-s.nxt^2 :=
+  Int.ediv_mul_cancel s.nxt_dvd
+
+theorem den_bounds (s : Reduced d a) (hl : a^2 < d) (hu : d < (a+1)^2) :
+    a-s.nxt < s.den ∧ s.den ≤ a+s.nxt := by
+  obtain ⟨p,h,l,u⟩ := s.nxt_bounds
+  have e := s.den_eq
+  constructor
+  · apply lt_of_mul_lt_mul_right _ s.pos.le
+    nlinarith [mul_le_mul_of_nonneg_left u (sub_nonneg.mpr h)]
+  · suffices s.den < a+s.nxt+1 by omega
+    apply lt_of_mul_lt_mul_right _ s.pos.le
+    have b : a+1-s.nxt ≤ s.q := by omega
+    nlinarith [mul_le_mul_of_nonneg_left b (by omega : 0 ≤ a+s.nxt+1)]
+
+def step (hl : a^2 < d) (hu : d < (a+1)^2) (s : Reduced d a) : Reduced d a :=
+  ⟨s.nxt,s.den,s.nxt_bounds.1,s.nxt_bounds.2.1,(s.den_bounds hl hu).1,
+    (s.den_bounds hl hu).2,⟨_,s.den_eq.symm⟩⟩
+
+
+theorem unique {s t : Reduced d a} (p : s.p = t.p) (q : s.q = t.q) : s=t := by
+  cases s; cases t; simp_all
+
+theorem digit_unique {s t : Reduced d a} (e : s.nxt = t.nxt) (f : s.q = t.q) :
+    s.digit ≤ t.digit := by
+  by_contra! h
+  have hm := mul_le_mul_of_nonneg_left (show t.digit+1 ≤ s.digit by omega) s.pos.le
+  rw [nxt_eq,nxt_eq,f] at e
+  rw [f,mul_add,mul_one] at hm
+  have := t.lower
+  have := s.hi
+  omega
+
+theorem step_inj (hl : a^2 < d) (hu : d < (a+1)^2) :
+    Function.Injective (step hl hu) := by
+  intro s t e
+  have eq : s.nxt = t.nxt := congrArg p e
+  have ed : s.den = t.den := congrArg q e
+  have eq' : s.q = t.q := by
+    have h : 0 < s.den := (step hl hu s).pos
+    apply mul_left_cancel₀ h.ne'
+    rw [s.den_eq, ed, t.den_eq, eq]
+  have dd := le_antisymm (digit_unique eq eq') (digit_unique eq.symm eq'.symm)
+  rw [nxt_eq,nxt_eq,eq',dd] at eq
+  exact unique (by omega) eq'
+
+def code (s : Reduced d a) : Fin (a.toNat+1) × Fin (2*a.toNat) :=
+  (⟨s.p.toNat,by have := s.hi; have := s.lo; omega⟩,
+   ⟨(s.q-1).toNat,by have := s.upper; have := s.hi; have := s.pos; omega⟩)
+
+theorem code_inj : Function.Injective (code (d:=d) (a:=a)) := by
+  intro s t e
+  have e₁ : s.p.toNat = t.p.toNat := congrArg (fun v => v.1.val) e
+  have e₂ : (s.q-1).toNat = (t.q-1).toNat := congrArg (fun v => v.2.val) e
+  have := s.lo; have := t.lo; have := s.pos; have := t.pos
+  exact unique (by omega) (by omega)
+
+theorem returns (hl : a^2 < d) (hu : d < (a+1)^2) (s : Reduced d a) :
+    ∃ n : ℕ, 0 < n ∧ n ≤ (a.toNat+1)*(2*a.toNat) ∧ (step hl hu)^[n] s = s := by
+  let N := (a.toNat+1)*(2*a.toNat)
+  obtain ⟨i,j,ne,eq⟩ := Fintype.exists_ne_map_eq_of_card_lt
+    (fun i : Fin (N+1) => code ((step hl hu)^[i.val] s)) (by simp [N])
+  have aux {u v : ℕ} (hlt : u < v) (hle : v ≤ N)
+      (he : code ((step hl hu)^[u] s) = code ((step hl hu)^[v] s)) :
+      ∃ n : ℕ, 0 < n ∧ n ≤ N ∧ (step hl hu)^[n] s = s := by
+    refine ⟨v-u,by omega,by omega,?_⟩
+    apply (step_inj hl hu).iterate u
+    rw [← Function.iterate_add_apply, Nat.add_sub_of_le hlt.le]
+    exact code_inj he.symm
+  rcases lt_or_gt_of_ne ne with h | h
+  · exact aux (u:=i.val) (v:=j.val) h (by omega) eq
+  · exact aux (u:=j.val) (v:=i.val) h (by omega) eq.symm
+
+
+def size (a : ℤ) (w : ℤ√d) := w.re + (a+1)*w.im
+
+structure Rep (s : Reduced d a) (w : ℤ√d) : Prop where
+  re : 0 < w.re
+  im : 0 ≤ w.im
+  norm : w.norm^2 = s.q^2
+  left : s.q ∣ w.re - s.p*w.im
+  right : s.q ∣ d*w.im - s.p*w.re
+
+theorem advance (hl : a^2 < d) (hu : d < (a+1)^2) {s : Reduced d a} {w : ℤ√d}
+    (h : Rep s w) :
+    ∃ v, Rep (step hl hu s) v ∧ 0 < v.im ∧ s.q * size a v ≤ (2*a+1)*size a w := by
+  obtain ⟨x,ex⟩ := h.right
+  obtain ⟨y,ey⟩ := h.left
+  let v : ℤ√d := ⟨x+s.digit*w.re,y+s.digit*w.im⟩
+  have r : s.q*v.re = s.nxt*w.re + d*w.im := by
+    change s.q*(x+s.digit*w.re) = _
+    rw [nxt_eq]; linear_combination -ex
+  have i : s.q*v.im = w.re+s.nxt*w.im := by
+    change s.q*(y+s.digit*w.im) = _
+    rw [nxt_eq]; linear_combination -ey
+  have hd : 0 < d := by nlinarith
+  have np : 0 < s.nxt := by obtain ⟨l,u⟩ := s.den_bounds hl hu; omega
+  have nr := h.re
+  have ni := h.im
+  have q := s.pos
+  have vr : 0 < v.re := pos_of_mul_pos_right (by rw [r]; positivity : 0 < s.q*v.re) q.le
+  have vi : 0 < v.im := pos_of_mul_pos_right (by rw [i]; positivity : 0 < s.q*v.im) q.le
+  have vn : v.norm^2 = s.den^2 := by
+    have e : s.q^2 * v.norm = (d-s.nxt^2)*(-w.norm) := by
+      simp only [norm_def]
+      linear_combination (s.q*v.re + s.nxt*w.re + d*w.im) * r
+        - d * (s.q*v.im + w.re+s.nxt*w.im) * i
+    have b := congrArg (fun t : ℤ => t^2) e
+    simp only [mul_pow,neg_sq,h.norm,← s.den_eq] at b
+    apply mul_left_cancel₀ (show (s.q^2)^2 ≠ 0 by positivity)
+    linear_combination b
+  refine ⟨v,⟨vr,vi.le,vn,⟨w.im,?_⟩,⟨w.re,?_⟩⟩,vi,?_⟩
+  · change v.re - s.nxt*v.im = s.den*w.im
+    apply mul_left_cancel₀ q.ne'
+    linear_combination r - s.nxt * i - w.im * s.den_eq
+  · change d*v.im - s.nxt*v.re = s.den*w.re
+    apply mul_left_cancel₀ q.ne'
+    linear_combination d*i - s.nxt*r - w.re*s.den_eq
+  · have ha := s.nxt_bounds.2.1
+    have ap : 0 < a := by omega
+    unfold size
+    calc
+      _ = (s.nxt+a+1)*w.re + (d+s.nxt*(a+1))*w.im := by
+        linear_combination r + (a+1)*i
+      _ ≤ _ := by
+        rw [mul_add (2*a+1)]
+        apply add_le_add (mul_le_mul_of_nonneg_right (by omega) nr.le)
+        rw [← mul_assoc (2*a+1)]
+        apply mul_le_mul_of_nonneg_right _ ni
+        nlinarith [mul_le_mul_of_nonneg_right ha (by omega : 0 ≤ a+1)]
+
+
+theorem orbit (ha : 0 < a) (hl : a^2 < d) (hu : d < (a+1)^2) (n : ℕ) :
+    ∃ w, Rep ((step hl hu)^[n] (start ha d)) w ∧
+      (0 < n → 0 < w.im) ∧ size a w ≤ (2*a+1)^n := by
+  induction n with
+  | zero =>
+    refine ⟨1,?_,by simp,by simp [size]⟩
+    rw [Function.iterate_zero_apply]
+    constructor <;> simp [start]
+  | succ n ih =>
+    obtain ⟨w,h,_,b⟩ := ih
+    obtain ⟨v,hv,pv,sv⟩ := advance hl hu h
+    have vl : 0 ≤ size a v := by unfold size; have := hv.re; positivity
+    have sv := (le_mul_of_one_le_left vl (show 1 ≤ _ from pos _)).trans sv
+    rw [Function.iterate_succ_apply',pow_succ']
+    exact ⟨v,hv,fun _ => pv,sv.trans (mul_le_mul_of_nonneg_left b (by omega))⟩
+
+theorem fund_bound (ha : 0 < a) (hl : a^2 < d) (hu : d < (a+1)^2)
+    {g : Solution₁ d} (hg : IsFundamental g) :
+    g.x ≤ ((2*a+1)^((a.toNat+1)*(2*a.toNat)))^2 := by
+  obtain ⟨n,pn,sn,e⟩ := returns hl hu (start ha d)
+  obtain ⟨w,hw,hi,sz⟩ := orbit ha hl hu n
+  rw [e] at hw
+  have hx := hw.re
+  have hy := hi pn
+  have hd := hg.d_pos
+  have nw : w.norm^2 = 1 := by simpa [start] using hw.norm
+  let u : Solution₁ d := ⟨w^2, norm_eq_one_iff_mem_unitary.mp (by
+    rw [sq,norm_mul,← sq,nw])⟩
+  have ux : u.x = w.re*w.re + d*w.im*w.im := by
+    change (w^2).re = _; rw [sq,re_mul]
+  have hux : 1 < u.x := by
+    rw [ux]
+    have h : 0 < d*w.im*w.im := by positivity
+    nlinarith
+  apply (hg.x_le_x hux).trans
+  calc
+    u.x ≤ size a w ^ 2 := by
+      rw [ux]; unfold size
+      nlinarith [mul_le_mul_of_nonneg_right hu.le (sq_nonneg w.im),
+        show 0 < (a+1)*w.re*w.im by positivity]
+    _ ≤ _ := pow_le_pow_left₀ (by unfold size; positivity)
+      (sz.trans (pow_le_pow_right₀ (by omega) sn)) _
+
+end Reduced
+
+
+def lucas (a : ℕ) : ℕ → ℕ × ℕ
+  | 0 => (0,1)
+  | n+1 => let t := lucas a n; (t.2,(2*a*t.2+t.1)%289)
+
+theorem lucas_eq (hz : z.norm = -1) (hy : z.im = 1) {a : ℕ}
+    (ha : z.re ≡ a [ZMOD 289]) (n : ℕ) :
+    (z^n).im ≡ (lucas a n).1 [ZMOD 289] ∧
+    (z^(n+1)).im ≡ (lucas a n).2 [ZMOD 289] := by
+  induction n with
+  | zero => simp [hy,lucas]
+  | succ n ih =>
+    refine ⟨ih.2,?_⟩
+    have recur : (z^(n+1+1)).im = 2*z.re*(z^(n+1)).im + (z^n).im := by
+      rw [pow_succ z (n+1),pow_succ z n,im_mul,re_mul,im_mul]
+      rw [norm_def] at hz
+      linear_combination -(z^n).im * hz
+    rw [recur,lucas]
+    push_cast
+    exact ((((ha.mul_left 2).mul ih.2).add ih.1)).trans (Int.mod_modEq _ _).symm
+
+theorem tiny_rank : ∀ p : Fin 19, p.val.Prime → 2 < p.val → p.val ≠ 3 →
+    ∀ a : Fin 289, (lucas a.val p.val).1 ≠ 0 := by decide +kernel
+
+theorem lucas_small (a n : ℕ) : (lucas a n).1 < 289 ∧ (lucas a n).2 < 289 := by
+  induction n with
+  | zero => simp [lucas]
+  | succ n ih => exact ⟨ih.2,Nat.mod_lt _ (by decide)⟩
+
+theorem rank_three_dvd {p s : ℕ} (hp : p.Prime) (le : p ≤ 18)
+    (hz : z.norm = -1) (hy : z.im = 1) (hs : 2 ≤ s) (h2 : 2 < p) (e : (17:ℤ)^s ∣ (z^p).im) : p=3 := by
+  let a : Fin 289 := ⟨(z.re%289).toNat,by omega⟩
+  have ha : z.re ≡ a.val [ZMOD 289] := by
+    change z.re ≡ (↑(z.re%289).toNat:ℤ) [ZMOD 289]
+    rw [Int.toNat_of_nonneg (by omega)]
+    exact (Int.mod_modEq _ _).symm
+  have r := (lucas_eq hz hy ha p).1
+  rw [Int.modEq_iff_dvd] at r
+  have d1 : 289 ∣ (17:ℤ)^s := pow_dvd_pow (17:ℤ) hs
+  have d2 := (dvd_sub_left (d1.trans e)).mp r
+  have b := (lucas_small a.val p).1
+  by_contra ne
+  exact tiny_rank ⟨p,by omega⟩ hp h2 ne a (show (lucas a.val p).1 = 0 by omega)
+
+
+theorem rank_three {p s : ℕ} (hp : p.Prime) (le : p ≤ 18)
+    (hz : z.norm = -1) (hy : z.im = 1) (hs : 2 ≤ s) (e : (z^p).im = 17^s) : p=3 := by
+  have h2 : 2 < p := by
+    by_contra! h
+    rw [show p = 2 by have := hp.two_le; omega,sq,im_mul] at e
+    have odd : Odd ((17:ℤ)^s) := (by decide : Odd (17:ℤ)).pow
+    obtain ⟨k,hk⟩ := odd
+    rw [hy] at e
+    omega
+  exact rank_three_dvd hp le hz hy hs h2 (dvd_of_eq e.symm)
+
+theorem not17 (k : ℕ) (hk : 0 < k) (hu : k ≤ 18) (s : ℕ) (hs : 0 < s) :
+    ((⟨4,1⟩ : ℤ√17)^k).im ≠ 17^s := by
+  have h : ∀ n : Fin 19, 0 < n.val →
+      ((⟨4,1⟩ : ℤ√17)^n.val).im ≠ 17 ∧ ¬289 ∣ ((⟨4,1⟩ : ℤ√17)^n.val).im := by
+    decide +kernel
+  obtain ⟨a,b⟩ := h ⟨k,by omega⟩ hk
+  intro he
+  rcases eq_or_lt_of_le (show 1 ≤ s from hs) with rfl | h2
+  · exact a he
+  · exact b (he.symm ▸ (show (289:ℤ) ∣ 17^s from pow_dvd_pow (17:ℤ) h2))
+
+theorem no17pell (z : ℤ√17) (hz : z.norm = -1) (hx : 0 < z.re)
+    {s : ℕ} (hs : 0 < s) (hi : z.im = 17^s) : False := by
+  obtain ⟨g,w,k,hg,hw,u,v,hk,hsq,e⟩ := generator (by decide) hz hx
+    (by rw [hi]; positivity)
+  subst z
+  have le := index_bound (by decide) hw u v hk hs hi
+  have b : (w^2).re ≤ 33 := by
+    rw [hsq]
+    exact hg.x_le_x (a:=Solution₁.mk 33 8 (by decide)) (by decide)
+  rw [sq,re_mul] at b
+  rw [norm_def] at hw
+  have w1 : w.im = 1 := by nlinarith
+  have w4 : w.re = 4 := by rw [w1] at hw; nlinarith
+  have we : w = ⟨4,1⟩ := Zsqrtd.ext w4 w1
+  rw [we] at hi
+  exact not17 k hk le s hs hi
+
+theorem not17power {x : ℤ} {s : ℕ} (hx : 0 < x) (hs : 2 ≤ s)
+    (eq : x^2+1 = 17^s) : False := by
+  have odd : s%2 = 1 := by
+    by_contra h
+    let y := (17:ℤ)^(s/2)
+    have hy : 0 < y := by unfold y; positivity
+    have e : x^2+1 = y^2 := by
+      rw [eq]; unfold y; rw [← pow_mul]; congr 1; omega
+    have hlt : x < y := by nlinarith
+    nlinarith
+  apply no17pell (⟨x,17^(s/2)⟩ : ℤ√17) _ hx (show 0 < s/2 by omega) rfl
+  simp only [norm_def, ← sq, mul_assoc, ← pow_mul]
+  rw [← pow_succ', show s/2*2+1 = s by omega]
+  linarith
+
+
+theorem exact_index (hd : 0 < d) (hz : z.norm = -1) (hx : 0 < z.re) (hy : 0 < z.im)
+    {k s : ℕ} (hk : 0 < k) (hs : 2 ≤ s) (eq : (z^k).im = 17^s) : k = 1 := by
+  by_contra ne
+  have bd := index_bound hd hz hx hy hk (by omega) eq
+  obtain ⟨p,hp,⟨m,hm⟩⟩ := Nat.exists_prime_and_dvd ne
+  have pm : 0 < m := Nat.pos_of_mul_pos_left (hm ▸ hk)
+  have pl : p ≤ 18 := le_trans (Nat.le_of_dvd hk ⟨m,hm⟩) bd
+  let w := z^m
+  have hwp : w^p = z^k := by unfold w; rw [← pow_mul, mul_comm, ← hm]
+  have ep : (w^p).im = 17^s := by rwa [hwp]
+  obtain ⟨r,i⟩ := growth hd hx hy m
+  have wx : 0 < w.re := lt_of_lt_of_le (by decide) r
+  have wy : 0 < w.im := lt_of_lt_of_le (by positivity) i
+  have wn : w.norm^2 = 1 := norm_sq_pow hz m
+  have wi : w.im = 1 := by
+    have div : w.im.toNat ∣ 17^s := by
+      rw [← Int.natCast_dvd_natCast, Int.toNat_of_nonneg wy.le]
+      push_cast
+      rw [← ep]; exact im_dvd w p
+    obtain ⟨j,_,hj⟩ := (Nat.dvd_prime_pow (by decide : Nat.Prime 17)).mp div
+    cases j with
+    | zero => simp at hj; omega
+    | succ j =>
+      have div' : 17 ∣ w.im := by
+        have : 17 ∣ w.im.toNat := hj.symm ▸ dvd_pow_self _ (by omega)
+        rw [← Int.natCast_dvd_natCast, Int.toNat_of_nonneg wy.le] at this
+        exact this
+      exact False.elim (prime_step hd wn wx wy div' hp ep)
+  have me : m = 1 := by
+    change (m:ℤ)*z.im ≤ w.im at i
+    nlinarith
+  have wh : w.norm = -1 := by simpa [w,me] using hz
+  have pe := rank_three hp pl wh wi hs ep
+  rw [pe, pow_succ w 2, sq, im_mul, re_mul, im_mul, wi] at ep
+  rw [norm_def,wi] at wh
+  apply not17power (x:=2*w.re) (by positivity) hs
+  linear_combination ep + wh
+
+theorem fundamental (hd : 1 < d) (hz : z.norm = -1) (hx : 0 < z.re)
+    {s : ℕ} (hs : 2 ≤ s) (hy : z.im = 17^s) :
+    ∃ g : Solution₁ d, IsFundamental g ∧ (g : ℤ√d) = z^2 := by
+  obtain ⟨g,w,k,hg,hw,u,v,hk,hsq,e⟩ := generator hd hz hx
+    (by rw [hy]; positivity)
+  have ke := exact_index (by omega) hw u v hk hs (by rwa [e])
+  rw [ke,pow_one] at e
+  exact ⟨g,hg,hsq.symm.trans (congrArg (·^2) e)⟩
+
+
+theorem pell_bound {x D s : ℕ} (hx : 0 < x) (hs : 2 ≤ s)
+    (eq : x^2+1 = D * (17^s)^2) :
+    17^s ≤ (2*D.sqrt+1)^((D.sqrt+1)*(2*D.sqrt)) := by
+  let z : ℤ√(D:ℤ) := ⟨x,17^s⟩
+  have hx' : 0 < z.re := Int.natCast_pos.mpr hx
+  have he : (x:ℤ)^2+1 = (D:ℤ)*((17:ℤ)^s)^2 := by exact_mod_cast eq
+  have hz : z.norm = -1 := by
+    simp only [z,norm_def]; nlinarith
+  have hd : 1 < (D:ℤ) := by
+    by_contra! h
+    have hn : D ≤ 1 := by omega
+    interval_cases D
+    · simp at eq
+    · rw [Nat.cast_one, one_mul, ← pow_mul] at he
+      exact not17power (by positivity) (by omega) he
+  obtain ⟨g,hg,eg⟩ := fundamental hd hz hx' hs rfl
+  let a : ℤ := D.sqrt
+  have h₁ : a^2 < (D:ℤ) := by
+    have h : a*a ≤ (D:ℤ) := by unfold a; exact_mod_cast Nat.sqrt_le D
+    rw [sq]
+    exact lt_of_le_of_ne h (fun e => hg.d_nonsquare ⟨a,e.symm⟩)
+  have h₂ : (D:ℤ) < (a+1)^2 := by
+    unfold a; rw [sq]; exact_mod_cast Nat.lt_succ_sqrt D
+  have ha : 0 < a := by
+    have an : 0 ≤ a := by unfold a; positivity
+    by_contra! h
+    rw [show a=0 by omega] at h₂
+    norm_num at h₂; omega
+  have lo : ((17:ℤ)^s)^2 ≤ g.x := by
+    change _ ≤ (g:ℤ√(D:ℤ)).re
+    rw [eg,sq z,re_mul]
+    simp only [z]
+    nlinarith [mul_le_mul_of_nonneg_right hd.le (sq_nonneg ((17:ℤ)^s))]
+  have b := lo.trans (Reduced.fund_bound ha h₁ h₂ hg)
+  have r := le_of_sq_le_sq b (by positivity)
+  simp only [a, Int.toNat_natCast] at r
+  exact_mod_cast r
+
+
+theorem cofactor_bound {x n M : ℕ} (hx : 0 < x) (hn : 4 ≤ n)
+    (eq : x^2+1 = 17^n * M) :
+    let t := (17^(n%2)*M).sqrt
+    n/2 < (Nat.log 17 (2*t+1)+1)*((t+1)*(2*t)) := by
+  let D := 17^(n%2)*M
+  let t := D.sqrt
+  let e := (t+1)*(2*t)
+  have h : 17^(n/2) ≤ (2*t+1)^e := by
+    apply pell_bound hx (by omega)
+    rw [eq]; unfold D
+    rw [← pow_mul,mul_right_comm,← pow_add,show n%2+n/2*2=n by omega]
+  have he : 0 < e := by
+    by_contra! hn'
+    rw [show e = 0 by omega,pow_zero] at h
+    exact h.not_gt (one_lt_pow₀ (by decide) (by omega))
+  have b := h.trans_lt (Nat.pow_lt_pow_left (Nat.lt_pow_succ_log_self
+    (by decide : 1 < 17) (2*t+1)) he.ne')
+  rw [← pow_mul] at b
+  exact lt_of_not_ge (fun hle => b.not_ge (Nat.pow_le_pow_right (by decide) hle))
+
+theorem numeric_bound {x n M : ℕ} (hx : 0 < x) (hn : 105000000 < n)
+    (eq : x^2+1 = 17^n * M) : 6500000 < 17^(n%2)*M := by
+  have h := cofactor_bound hx (by omega) eq
+  by_contra! hle
+  let t := (17^(n%2)*M).sqrt
+  have ht : t ≤ 2549 := (Nat.sqrt_le_sqrt hle).trans (Nat.le_of_lt_succ (Nat.sqrt_lt.mpr (by decide)))
+  have l : Nat.log 17 (2*t+1) ≤ 3 :=
+    (Nat.log_mono_right (show 2*t+1 ≤ 5100 by omega)).trans (by decide)
+  have k : n/2 < (3+1)*((2549+1)*(2*2549)) :=
+    h.trans_le (Nat.mul_le_mul (Nat.add_le_add_right l _)
+      (Nat.mul_le_mul (Nat.add_le_add_right ht _) (Nat.mul_le_mul_left _ ht)))
+  omega
+
+end OMA.A274721.PellAux
+
+
+namespace OMA.A274721.Weight
+open Classical
+open PellAux PellAux.Reduced Finset
+variable {d a : ℤ}
+
+noncomputable def base (d q : ℤ) : ℤ :=
+  if h : ∃ p : ℤ, q ∣ d-p^2 then h.choose else 0
+
+theorem split_mod (s : Reduced d a) :
+    ∃ e f : ℕ, e*f = s.q.toNat ∧ (e:ℤ) ∣ s.p-base d s.q ∧ (f:ℤ) ∣ s.p+base d s.q := by
+  have ex : ∃ p : ℤ, s.q ∣ d-p^2 := ⟨s.p,s.factor⟩
+  have h : s.q ∣ d-(base d s.q)^2 := by
+    rw [base,dif_pos ex]; exact ex.choose_spec
+  have m : s.q ∣ (s.p-base d s.q)*(s.p+base d s.q) := by
+    rw [show (s.p-base d s.q)*(s.p+base d s.q) = (d-(base d s.q)^2)-(d-s.p^2) by ring]
+    exact dvd_sub h s.factor
+  rw [← Int.natAbs_dvd_natAbs,Int.natAbs_mul,show s.q.natAbs = s.q.toNat by have := s.pos; omega,
+    Nat.dvd_mul] at m
+  obtain ⟨e,f,x,y,k⟩ := m
+  exact ⟨e,f,k,Int.natCast_dvd.mpr x,Int.natCast_dvd.mpr y⟩
+
+abbrev Triple := ℕ × ℕ × ℕ
+def mass (c : Triple) : ℕ := c.1 * c.2.1 * c.2.2
+
+structure Encodes (s : Reduced d a) (c : Triple) (f r : ℕ) : Prop where
+  gpos : 0 < c.1
+  ipos : 0 < c.2.1
+  kpos : 0 < c.2.2
+  eq : c.1*c.2.1*f = s.q.toNat
+  gcd : Nat.gcd (c.1*c.2.1) f = c.1
+  left : (↑(c.1*c.2.1) : ℤ) ∣ s.p-base d s.q
+  right : (f:ℤ) ∣ s.p+base d s.q
+  rem : r = (a-s.p).toNat / Nat.lcm (c.1*c.2.1) f
+  low : r < c.1
+  last : f = c.2.2+r
+
+theorem enc (s : Reduced d a) : ∃ c : Triple, ∃ f r, Encodes s c f r := by
+  obtain ⟨e,f,eq,u,v⟩ := split_mod s
+  have hq := s.pos
+  have hi := s.hi
+  have hl := s.lower
+  have hp : 0 < e*f := by omega
+  have ep := Nat.pos_of_mul_pos_right hp
+  have fp := Nat.pos_of_mul_pos_left hp
+  let g := Nat.gcd e f
+  have gl : 0 < g := Nat.gcd_pos_of_pos_left f ep
+  obtain ⟨i,ei⟩ : g ∣ e := Nat.gcd_dvd_left _ _
+  have ip := Nat.pos_of_mul_pos_left (show 0 < g*i by omega)
+  let r := (a-s.p).toNat / Nat.lcm e f
+  have rl : r < g := by
+    apply (Nat.div_lt_iff_lt_mul (Nat.lcm_pos ep fp)).mpr
+    unfold g; rw [Nat.gcd_mul_lcm,eq]; omega
+  have gf := Nat.le_of_dvd fp (show g ∣ f from Nat.gcd_dvd_right _ _)
+  refine ⟨(g,i,f-r),f,r,gl,ip,by dsimp;omega,?_,?_,?_,v,?_,rl,by dsimp;omega⟩
+  · simpa only [← ei] using eq
+  · dsimp; rw [← ei]
+  · simpa only [← ei] using u
+  · dsimp; rw [← ei]
+
+
+theorem same {s t : Reduced d a} {c : Triple} {f u r v : ℕ}
+    (h : Encodes s c f r) (j : Encodes t c u v) : s=t := by
+  have hf : c.1 ∣ f := h.gcd ▸ Nat.gcd_dvd_right _ _
+  have hu : c.1 ∣ u := j.gcd ▸ Nat.gcd_dvd_right _ _
+  have er : r = v := by
+    have lr := h.low
+    have lv := j.low
+    apply Nat.ModEq.eq_of_lt_of_lt _ lr lv
+    apply Nat.ModEq.add_left_cancel' c.2.2
+    rw [← h.last,← j.last]
+    exact (Nat.mod_eq_zero_of_dvd hf).trans (Nat.mod_eq_zero_of_dvd hu).symm
+  subst v
+  have ef : f = u := h.last.trans j.last.symm
+  subst u
+  have eq : s.q = t.q := by
+    have := h.eq.symm.trans j.eq
+    have := s.pos
+    have := t.pos
+    omega
+  apply Reduced.unique _ eq
+  let e := c.1*c.2.1
+  let l := Nat.lcm e f
+  have dl : (e:ℤ) ∣ t.p-s.p := by
+    have h' := h.left
+    rw [eq] at h'
+    simpa [e] using dvd_sub j.left h'
+  have dr : (f:ℤ) ∣ t.p-s.p := by
+    have h' := h.right
+    rw [eq] at h'
+    simpa using dvd_sub j.right h'
+  have dd : (l:ℤ) ∣ t.p-s.p :=
+    Int.natCast_dvd.mpr (Nat.lcm_dvd (Int.natCast_dvd.mp dl) (Int.natCast_dvd.mp dr))
+  have md : (a-s.p).toNat ≡ (a-t.p).toNat [MOD l] := by
+    rw [Nat.modEq_iff_dvd]
+    rw [Int.toNat_of_nonneg (sub_nonneg.mpr s.hi), Int.toNat_of_nonneg (sub_nonneg.mpr t.hi)]
+    rw [show a - t.p - (a - s.p) = -(t.p-s.p) by ring]; exact dvd_neg.mpr dd
+  have g : (a-s.p).toNat / l = (a-t.p).toNat / l := h.rem.symm.trans j.rem
+  have u1 := Nat.div_add_mod (a-s.p).toNat l
+  rw [g,show (a-s.p).toNat%l = (a-t.p).toNat%l from md,Nat.div_add_mod] at u1
+  have := s.hi; have := t.hi
+  omega
+
+noncomputable def triple (s : Reduced d a) := (enc s).choose
+
+theorem triple_inj : Function.Injective (triple (d:=d) (a:=a)) := by
+  intro s t eq
+  obtain ⟨_,_,h⟩ : ∃ f r, Encodes s (triple s) f r := (enc s).choose_spec
+  obtain ⟨_,_,j⟩ : ∃ f r, Encodes t (triple t) f r := (enc t).choose_spec
+  rw [eq] at h
+  exact same h j
+
+
+def box (B : ℕ) := Icc 1 B ×ˢ (Icc 1 B ×ˢ Icc 1 B)
+
+theorem in_box (s : Reduced d a) :
+    triple s ∈ box (2*a.toNat+1) ∧ mass (triple s) ≤ s.q.toNat := by
+  obtain ⟨f,r,h⟩ : ∃ f r, Encodes s (triple s) f r := (enc s).choose_spec
+  have bound : mass (triple s) ≤ s.q.toNat := by
+    unfold mass
+    rw [← h.eq]
+    apply Nat.mul_le_mul_left
+    exact h.last.symm ▸ Nat.le_add_right _ _
+  refine ⟨?_,bound⟩
+  have g := h.gpos
+  have i := h.ipos
+  have k := h.kpos
+  have x : 1 ≤ (triple s).1 * (triple s).2.1 := by exact Nat.mul_pos g i
+  have y : (triple s).1 * (triple s).2.1 ≤ mass (triple s) := Nat.le_mul_of_pos_right _ k
+  have z : (triple s).2.2 ≤ mass (triple s) := Nat.le_mul_of_pos_left _ x
+  have := Nat.le_mul_of_pos_left (triple s).2.1 g
+  have := Nat.le_mul_of_pos_right (triple s).1 i
+  have := s.upper; have := s.hi
+  simp only [box,mem_product,mem_Icc]
+  omega
+
+open Real
+
+noncomputable def cost (R : ℝ) (k : ℕ) := max 0 (log (R/k))
+
+theorem log_aux {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    x*log (y/x) ≤ y-x := by
+  have h := mul_le_mul_of_nonneg_left (log_le_sub_one_of_pos (div_pos hy hx)) hx.le
+  rwa [mul_sub,mul_div_cancel₀ _ hx.ne',mul_one] at h
+
+theorem sum_cost_aux (R : ℝ) (hR : 0 < R) (n : ℕ) :
+    (∑ i ∈ Icc 1 n, cost R i) ≤ R ∧
+    ((n:ℝ) ≤ R → (∑ i ∈ Icc 1 n, cost R i) ≤ n*log (R/n) + n) := by
+  induction n with
+  | zero => simp [hR.le]
+  | succ n ih =>
+    rw [sum_Icc_succ_top (by omega)]
+    have hp : (0:ℝ) < n+1 := by positivity
+    have hp' : (0:ℝ) < (↑(n+1:ℕ):ℝ) := by positivity
+    rcases le_or_gt (↑(n+1:ℕ):ℝ) R with h | h
+    · have he : cost R (n+1) = log (R/(↑(n+1:ℕ):ℝ)) :=
+        max_eq_right (log_nonneg ((one_le_div hp').mpr h))
+      rw [he]
+      push_cast at *
+      suffices (∑ i ∈ Icc 1 n, cost R i) + log (R/(n+1)) ≤
+          (n+1)*log (R/(n+1)) + (n+1) by
+        exact ⟨this.trans (by linarith [log_aux hp hR]),fun _ => this⟩
+      by_cases hn : n=0
+      · simp [hn]
+      have hn' : 0 < (n:ℝ) := by positivity
+      have b := ih.2 (by linarith)
+      have l := log_aux hn' hp
+      rw [log_div hR.ne' hn'.ne'] at b
+      rw [log_div hp.ne' hn'.ne'] at l
+      rw [log_div hR.ne' hp.ne']
+      linarith
+    · have he : cost R (n+1) = 0 := max_eq_left
+        (log_nonpos (by positivity) ((div_le_one hp').mpr h.le))
+      exact ⟨by rw [he,add_zero]; exact ih.1,fun h' => (h.not_ge h').elim⟩
+
+
+noncomputable def fee (B : ℕ) (c : Triple) := cost B (mass c)
+
+theorem fee_total (B : ℕ) (h : 0 < B) :
+    ∑ c ∈ box B, fee B c ≤ B*(1+log B)^2 := by
+  have b : 0 < (B:ℝ) := by positivity
+  have harm : ∑ i ∈ Icc 1 B, (i:ℝ)⁻¹ ≤ 1+log B := by
+    simpa only [harmonic_eq_sum_Icc,Rat.cast_sum,Rat.cast_inv,Rat.cast_natCast]
+      using harmonic_le_one_add_log B
+  unfold box
+  simp only [sum_product]
+  calc
+    _ ≤ ∑ i ∈ Icc 1 B, ∑ j ∈ Icc 1 B, (B:ℝ)*(i:ℝ)⁻¹*(j:ℝ)⁻¹ := by
+      apply sum_le_sum
+      intro i hi
+      apply sum_le_sum
+      intro j hj
+      have ip : 0 < i := (mem_Icc.mp hi).1
+      have jp : 0 < j := (mem_Icc.mp hj).1
+      have ss := (sum_cost_aux (B/(i:ℝ)/j) (by positivity) B).1
+      simpa only [fee,cost,mass,Nat.cast_mul,div_eq_mul_inv,
+        mul_inv_rev, mul_assoc,mul_comm,mul_left_comm] using ss
+    _ = (B:ℝ)*(∑ i ∈ Icc 1 B, (i:ℝ)⁻¹)^2 := by
+      simp only [← Finset.mul_sum,← mul_assoc,sq]
+      rw [← Finset.sum_mul,← Finset.mul_sum]
+    _ ≤ _ := by gcongr
+
+theorem step_cost (ha : 0 < a) (hl : a^2 < d) (hu : d < (a+1)^2)
+    {s : Reduced d a} {w : ℤ√d} (h : Rep s w) :
+    ∃ v, Rep (step hl hu s) v ∧ 0 < v.im ∧
+      log (size a v) ≤ log (size a w) + fee (2*a.toNat+1) (triple s) := by
+  obtain ⟨v,hv,pv,bv⟩ := advance hl hu h
+  refine ⟨v,hv,pv,?_⟩
+  let B := 2*a.toNat+1
+  let u := mass (triple s)
+  have ui : 0 < u := by
+    obtain ⟨_,_,e⟩ : ∃ f r, Encodes s (triple s) f r := (enc s).choose_spec
+    exact Nat.mul_pos (Nat.mul_pos e.gpos e.ipos) e.kpos
+  have le : (u:ℤ) ≤ s.q := by
+    have : u ≤ s.q.toNat := (in_box s).2
+    have := s.pos; omega
+  have pv' : 0 < size a v := by have := hv.re; unfold size; positivity
+  have pw' : 0 < size a w := by have := h.re; have := h.im; unfold size; positivity
+  have e : (B:ℤ) = 2*a+1 := by unfold B; omega
+  have b : (u:ℤ)*size a v ≤ (B:ℤ)*size a w := by
+    rw [e]; exact (mul_le_mul_of_nonneg_right le pv'.le).trans bv
+  apply le_trans _ (add_le_add_right (le_max_right 0 (log ((B:ℝ)/u))) _)
+  have ur : 0 < (u:ℝ) := by positivity
+  have vr : 0 < (size a v:ℝ) := by exact_mod_cast pv'
+  have wr : 0 < (size a w:ℝ) := by exact_mod_cast pw'
+  rw [← log_mul wr.ne' (by unfold B; positivity)]
+  apply log_le_log vr
+  rw [← mul_div_assoc,le_div_iff₀ ur,mul_comm _ (u:ℝ),mul_comm _ (B:ℝ)]
+  exact_mod_cast b
+
+
+theorem first_period (hl : a^2 < d) (hu : d < (a+1)^2) (s : Reduced d a) :
+    ∃ n : ℕ, 0 < n ∧ (step hl hu)^[n] s = s ∧
+      Set.InjOn (fun i => triple ((step hl hu)^[i] s)) (↑(range n)) := by
+  obtain ⟨n,pn,_,e⟩ := returns hl hu s
+  have ex : ∃ m : ℕ, 0 < m ∧ (step hl hu)^[m] s = s := ⟨n,pn,e⟩
+  refine ⟨Nat.find ex,(Nat.find_spec ex).1,(Nat.find_spec ex).2,?_⟩
+  have aux {i j : ℕ} (lt : i < j) (le : j < Nat.find ex)
+      (eq : (step hl hu)^[i] s = (step hl hu)^[j] s) : False := by
+    have r : (step hl hu)^[j-i] s = s := by
+      apply (step_inj hl hu).iterate i
+      rw [← Function.iterate_add_apply,Nat.add_sub_of_le lt.le]
+      exact eq.symm
+    have := Nat.find_min' ex (m:=j-i) ⟨by omega,r⟩
+    omega
+  intro i hi j hj eq
+  have l := triple_inj eq
+  by_contra ne
+  rcases lt_or_gt_of_ne ne with h | h
+  · exact aux h (mem_range.mp hj) l
+  · exact aux h (mem_range.mp hi) l.symm
+
+theorem orbit_cost (ha : 0 < a) (hl : a^2 < d) (hu : d < (a+1)^2) (n : ℕ) :
+    ∃ w, Rep ((step hl hu)^[n] (start ha d)) w ∧
+      (0 < n → 0 < w.im) ∧ log (size a w) ≤
+        ∑ i ∈ range n, fee (2*a.toNat+1) (triple ((step hl hu)^[i] (start ha d))) := by
+  induction n with
+  | zero =>
+    refine ⟨1,?_,by simp,by simp [size]⟩
+    rw [Function.iterate_zero_apply]
+    constructor <;> simp [start]
+  | succ n ih =>
+    obtain ⟨w,h,_,b⟩ := ih
+    obtain ⟨v,hv,pv,sv⟩ := step_cost ha hl hu h
+    rw [Function.iterate_succ_apply',sum_range_succ]
+    exact ⟨v,hv,fun _ => pv,sv.trans (add_le_add_left b _)⟩
+
+theorem short_unit (ha : 0 < a) (hl : a^2 < d) (hu : d < (a+1)^2) :
+    let B := 2*a.toNat+1
+    ∃ w : ℤ√d, 0 < w.re ∧ 0 < w.im ∧ w.norm^2=1 ∧ log (size a w) ≤ B*(1+log B)^2 := by
+  let B := 2*a.toNat+1
+  obtain ⟨n,pn,e,hi⟩ := first_period hl hu (start ha d)
+  obtain ⟨w,hw,hy,l⟩ := orbit_cost ha hl hu n
+  rw [e] at hw
+  refine ⟨w,hw.re,hy pn,by simpa [start] using hw.norm,l.trans ?_⟩
+  let f := fun i => triple ((step hl hu)^[i] (start ha d))
+  have sub : (range n).image f ⊆ box B := by
+    intro t ht
+    obtain ⟨i,_,rfl⟩ := mem_image.mp ht
+    exact (in_box _).1
+  apply le_trans _ (fee_total B (by unfold B; omega))
+  rw [← sum_image (f:=fee B) (g:=f) hi]
+  exact sum_le_sum_of_subset_of_nonneg sub (by intros; exact le_max_left _ _)
+
+
+open Pell Zsqrtd
+
+theorem height {x D s : ℕ} (hx : 0 < x) (hs : 2 ≤ s)
+    (eq : x^2+1 = D * (17^s)^2) :
+    let B := 2*D.sqrt+1
+    (s:ℝ)*log 17 ≤ B*(1+log B)^2 := by
+  let z : ℤ√(D:ℤ) := ⟨x,17^s⟩
+  have hx' : 0 < z.re := Int.natCast_pos.mpr hx
+  have he : (x:ℤ)^2+1 = (D:ℤ)*((17:ℤ)^s)^2 := by exact_mod_cast eq
+  have hz : z.norm = -1 := by
+    simp only [z,norm_def]; nlinarith
+  have hd : 1 < (D:ℤ) := by
+    by_contra! h
+    have hn : D ≤ 1 := by omega
+    interval_cases D
+    · simp at eq
+    · rw [Nat.cast_one,one_mul,← pow_mul] at he
+      exact not17power (by positivity) (by omega) he
+  obtain ⟨g,hg,eg⟩ := fundamental hd hz hx' hs rfl
+  let a : ℤ := D.sqrt
+  have h₁ : a^2 < (D:ℤ) := by
+    have h : a*a ≤ (D:ℤ) := by unfold a; exact_mod_cast Nat.sqrt_le D
+    rw [sq]
+    exact lt_of_le_of_ne h (fun e => hg.d_nonsquare ⟨a,e.symm⟩)
+  have h₂ : (D:ℤ) < (a+1)^2 := by
+    unfold a; rw [sq]; exact_mod_cast Nat.lt_succ_sqrt D
+  have ha : 0 < a := by
+    have an : 0 ≤ a := by unfold a; positivity
+    by_contra! h
+    rw [show a=0 by omega] at h₂
+    norm_num at h₂; omega
+  have lo : ((17:ℤ)^s)^2 ≤ g.x := by
+    change _ ≤ (g:ℤ√(D:ℤ)).re
+    rw [eg,sq z,re_mul]
+    simp only [z]
+    nlinarith [mul_le_mul_of_nonneg_right hd.le (sq_nonneg ((17:ℤ)^s))]
+  obtain ⟨w,wx,wy,wn,l⟩ := short_unit ha h₁ h₂
+  let u : Solution₁ (D:ℤ) := ⟨w^2,norm_eq_one_iff_mem_unitary.mp (by
+    rw [sq,norm_mul,← sq,wn])⟩
+  have ux : u.x = w.re*w.re + (D:ℤ)*w.im*w.im := by
+    change (w^2).re = _; rw [sq,re_mul]
+  have hux : 1 < u.x := by
+    rw [ux]
+    have h : 0 < (D:ℤ)*w.im*w.im := by have := hg.d_pos; positivity
+    nlinarith
+  have hi : u.x ≤ size a w ^ 2 := by
+    rw [ux]; unfold size
+    nlinarith [mul_le_mul_of_nonneg_right h₂.le (sq_nonneg w.im),
+      show 0 < (a+1)*w.re*w.im by positivity]
+  have v := le_of_sq_le_sq (lo.trans ((hg.x_le_x hux).trans hi)) (by unfold size; positivity)
+  rw [← Real.log_pow]
+  simp only [a,Int.toNat_natCast] at l
+  exact (log_le_log (by positivity) (by exact_mod_cast v)).trans l
+
+theorem log17 : 8 < 3 * log 17 := by
+  have e : exp 1 < 2.72 := by linarith [Real.exp_one_lt_d9]
+  have h : exp 8 < (17:ℝ)^3 := by
+    rw [show (8:ℝ) = (↑(8:ℕ):ℝ)*1 by norm_num, Real.exp_nat_mul]
+    exact lt_trans (pow_lt_pow_left₀ e (exp_pos 1).le (by decide : 8 ≠ 0)) (by norm_num)
+  have t := Real.log_lt_log (Real.exp_pos 8) h
+  rw [log_exp,log_pow] at t
+  norm_num at t
+  exact t
+
+theorem logB : log 600001 < 14 := by
+  have e : 2.7 < exp 1 := by linarith [Real.exp_one_gt_d9]
+  have h : 600001 < exp 14 := by
+    rw [show (14:ℝ) = (↑(14:ℕ):ℝ)*1 by norm_num,Real.exp_nat_mul]
+    exact lt_trans (by norm_num : (600001:ℝ)<2.7^14)
+      (pow_lt_pow_left₀ e (by norm_num) (by decide))
+  exact (Real.log_lt_iff_lt_exp (by norm_num)).mpr h
+
+
+theorem cofactor {x n M : ℕ} (hx : 0 < x) (hn : 105000000 < n)
+    (eq : x^2+1 = 17^n*M) : 90000000000 < 17^(n%2)*M := by
+  let D := 17^(n%2)*M
+  let B := 2*D.sqrt+1
+  have he : x^2+1 = D * (17^(n/2))^2 := by
+    rw [eq]; unfold D
+    rw [← pow_mul,mul_right_comm,← pow_add,show n%2+n/2*2=n by omega]
+  have h : ((n/2:ℕ):ℝ)*log 17 ≤ B*(1+log B)^2 := height hx (by omega) he
+  by_contra! hle
+  have ht : D.sqrt ≤ 300000 :=
+    (Nat.sqrt_le_sqrt hle).trans (Nat.le_of_lt_succ (Nat.sqrt_lt.mpr (by decide)))
+  have bl : (1:ℝ) ≤ B := by exact_mod_cast (show 1 ≤ B by unfold B; omega)
+  have bu : (B:ℝ) ≤ 600001 := by exact_mod_cast (show B ≤ 600001 by unfold B; omega)
+  have lo := Real.log_nonneg bl
+  have hi := (Real.log_le_log (by linarith : (0:ℝ) < B) bu).trans logB.le
+  have hu : (B:ℝ)*(1+log B)^2 ≤ 600001*(1+14:ℝ)^2 := by gcongr
+  have ns : (52500000:ℝ) ≤ (↑(n/2:ℕ):ℝ) :=
+    by exact_mod_cast (show 52500000 ≤ n/2 by omega)
+  nlinarith [log17,h.trans hu]
+
+end OMA.A274721.Weight
+
+
+namespace OMA.A274721
+open OMA.S_oeis_a274721
+
+theorem exceptional_cofactor {n : ℕ} (e : Exception n) :
+    ∃ M : ℕ, (a n)^2+1 = 17^n*M ∧ ¬17 ∣ M ∧
+      90000000000 < 17^(n%2)*M ∧ 17^n*M ≤ limit5 n ^ 2 ∧
+      let t := (17^(n%2)*M).sqrt
+      n/2 < (Nat.log 17 (2*t+1)+1)*((t+1)*(2*t)) := by
+  obtain ⟨_,_,⟨M,eq⟩,exactly⟩ := exception17 e
+  have l := exception_large e
+  have hx : 0 < a n := by
+    by_contra! h
+    have h1 := Nat.le_of_dvd (show 0 < (a n)^2+1 by positivity) (show 17^n ∣ _ from ⟨M,eq⟩)
+    rw [show a n = 0 by omega] at h1
+    have h2 : 1 < (17:ℕ)^n := one_lt_pow₀ (by decide) (by omega)
+    norm_num at h1
+    omega
+  refine ⟨M,eq,?_,Weight.cofactor hx l eq,?_,PellAux.cofactor_bound hx (by omega) eq⟩
+  · intro d
+    apply exactly
+    rw [eq,pow_succ]
+    exact Nat.mul_dvd_mul_left _ d
+  · have hm : a n ≤ limit5 n :=
+      Nat.sInf_le (s:={u : ℕ | maxExp (u^2+1)=n}) (limit_spec e.1).2
+    have ht := lt_of_le_of_ne hm (fun h => e.2 ((limit_eq e.1).mpr h))
+    rw [← eq]
+    exact Nat.pow_lt_pow_left ht (by decide)
+
+end OMA.A274721
+
+
+
+
+namespace OMA.A274721.KernelBound
+open PellAux PellAux.Reduced Zsqrtd Pell
+variable {d : ℤ} {z : ℤ√d}
+
+def shrink (z : ℤ√d) : ℤ√(d*z.im^2) := ⟨z.re,1⟩
+
+theorem shrink_pow (z : ℤ√d) (n : ℕ) :
+    (z^n).re = (shrink z ^ n).re ∧ (z^n).im = z.im*(shrink z ^ n).im := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ z n,pow_succ (shrink z) n,re_mul,re_mul,im_mul,im_mul,ih.1,ih.2]
+    simp only [shrink]
+    constructor <;> ring
+
+theorem not_double {p : ℕ} (hp : p.Prime) (hz : z.norm = -1) (hy : 0 < z.im)
+    (hb : 17 ∣ z.im) : ¬289 ∣ (shrink z ^ p).im := by
+  have pr : Prime (17:ℤ) := Int.prime_iff_natAbs_prime.mpr (by decide)
+  have hn : z.norm^2 = 1 := by rw [hz];decide
+  have hnd : ¬17 ∣ z.re^(p-1) := fun h => scalar_real hn hb (pr.dvd_of_dvd_pow h)
+  have e := (first_terms hb (p-1)).2
+  rw [Nat.sub_add_cancel hp.one_le,(shrink_pow z p).2,Nat.cast_sub hp.one_le,
+    Nat.cast_one,sub_add_cancel,mul_comm (289:ℤ),mul_comm _ z.im,← mul_sub,
+    Int.mul_dvd_mul_iff_left hy.ne'] at e
+  intro dd
+  have h := (dvd_sub_right dd).mp e
+  have h17 := (pr.dvd_or_dvd ((by decide : (17:ℤ) ∣ 289).trans h)).resolve_right hnd
+  have ep := (Nat.prime_dvd_prime_iff_eq (by decide : Nat.Prime 17) hp).mp
+    (by exact_mod_cast h17)
+  subst p
+  apply hnd
+  exact (Int.mul_dvd_mul_iff_left (by decide : (17:ℤ) ≠ 0)).mp
+    (show 17*17 ∣ 17*z.re^(17-1:ℕ) from h)
+
+theorem drop_factor {b c : ℤ} (hc : ¬289 ∣ c) {s : ℕ} (hs : 1 ≤ s)
+    (div : (17:ℤ)^s ∣ b*c) : (17:ℤ)^(s-1) ∣ b := by
+  have pr : Prime (17:ℤ) := Int.prime_iff_natAbs_prime.mpr (by decide)
+  by_cases h : 17 ∣ c
+  · obtain ⟨v,rfl⟩ := h
+    have nv : ¬17 ∣ v := fun g => hc (mul_dvd_mul_left (17:ℤ) g)
+    apply pr.pow_dvd_of_dvd_mul_right _ nv
+    have e : (17:ℤ)^s = 17*17^(s-1) := by rw [← pow_succ',Nat.sub_add_cancel hs]
+    rwa [e,mul_left_comm b,Int.mul_dvd_mul_iff_left (by decide : (17:ℤ) ≠ 0)] at div
+  · exact (pow_dvd_pow _ (Nat.sub_le s 1)).trans (pr.pow_dvd_of_dvd_mul_right _ h div)
+
+
+theorem prime_factor_bound {p s : ℕ} (hp : p.Prime) (hd : 0 < d)
+    (pe : 2 < p) (hz : z.norm = -1) (hx : 0 < z.re) (hy : 0 < z.im)
+    (hs : 2 ≤ s) (div : (17:ℤ)^s ∣ (z^p).im) :
+    (17:ℤ)^s ≤ 4*z.re^2+1 := by
+  have pr : Prime (17:ℤ) := Int.prime_iff_natAbs_prime.mpr (by decide)
+  have d1 : 17 ∣ (z^p).im := (dvd_pow_self _ (by omega : s ≠ 0)).trans div
+  rw [(shrink_pow z p).2] at div
+  by_cases hb : 17 ∣ z.im
+  · have he := drop_factor (not_double hp hz hy hb) (by omega) div
+    have l := Int.le_of_dvd hy he
+    have hle : (17:ℤ)^s ≤ (z.im)^2 := by
+      have h' := pow_le_pow_right₀ (by decide : (1:ℤ) ≤ 17) (by omega : s ≤ (s-1)*2)
+      rw [pow_mul] at h'
+      exact h'.trans (pow_le_pow_left₀ (by positivity) l 2)
+    rw [norm_def] at hz
+    nlinarith [mul_le_mul_of_nonneg_right (show 1 ≤ d from hd) (sq_nonneg z.im)]
+  · obtain ⟨t,_,ht,htp,ti⟩ := scalar_index hz hp.pos d1
+    have tp := (hp.eq_one_or_self_of_dvd t htp).resolve_left (by
+      rintro rfl; rw [pow_one] at ti; exact hb ti)
+    have sv := pr.pow_dvd_of_dvd_mul_left s hb div
+    have eq : (shrink z).norm = -1 := by
+      simp only [shrink,norm_def]; rw [norm_def] at hz; nlinarith
+    have ep := rank_three_dvd hp (by omega) eq rfl hs pe sv
+    rw [ep, pow_succ _ 2, sq (shrink z), im_mul, re_mul, im_mul] at sv
+    simp only [shrink,mul_one,one_mul] at sv
+    rw [norm_def] at hz
+    apply Int.le_of_dvd (by positivity)
+    rw [show 4*z.re^2+1 = z.re*z.re + d*z.im^2+(z.re+z.re)*z.re by nlinarith]
+    exact sv
+
+
+theorem long_power {p s : ℕ} (hp : p.Prime) (hd : 0 < d)
+    (hz : z.norm = -1) (hx : 0 < z.re) (hy : 0 < z.im)
+    (hs : 2 ≤ s) (div : (17:ℤ)^s ∣ (z^p).im) (hn : (z^p).norm = -1) :
+    (17:ℤ)^(3*s) ≤ 16*(z^p).re^2 := by
+  have pe : 2 < p := by
+    by_contra! h
+    rw [show p = 2 by have := hp.two_le; omega, sq, norm_mul, hz] at hn
+    contradiction
+  have hl := prime_factor_bound hp hd pe hz hx hy hs div
+  have lo : 4*z.re^3+3*z.re ≤ (z^p).re := by
+    have h : (z^3).re = 4*z.re^3+3*z.re := by
+      rw [pow_succ _ 2,sq,re_mul,re_mul,im_mul]
+      rw [norm_def] at hz
+      linear_combination -3*z.re*hz
+    rw [← h,show p=3+(p-3) by omega,pow_add,re_mul]
+    obtain ⟨rx,ry⟩ := growth hd hx hy (p-3)
+    obtain ⟨a,b⟩ := growth hd hx hy 3
+    have : 0 ≤ (z^(p-3)).im := le_trans (by positivity) ry
+    have : 0 ≤ (z^3).im := le_trans (by positivity) b
+    exact le_add_of_le_of_nonneg (le_mul_of_one_le_right (by omega) rx)
+      (by positivity)
+  rw [Nat.mul_comm,pow_mul]
+  calc
+    _ ≤ (4*z.re^2+1)^3 := pow_le_pow_left₀ (by positivity) hl _
+    _ ≤ 16*(4*z.re^3+3*z.re)^2 := by
+      have : 1 ≤ z.re := hx
+      nlinarith [one_le_pow₀ this (n:=2),sq_nonneg (z.re^2),sq_nonneg (z.re^3)]
+    _ ≤ _ := by gcongr
+
+theorem no_power {s : ℕ} (hd : 0 < d)
+    (hz : z.norm = -1) (hx : 0 < z.re) (hy : 0 < z.im)
+    {k : ℕ} (hk : 0 < k) (hs : 2 ≤ s) (div : (17:ℤ)^s ∣ (z^k).im)
+    (hn : (z^k).norm = -1) (short : 16*(z^k).re^2 < (17:ℤ)^(3*s)) :
+    k = 1 := by
+  by_contra ne
+  obtain ⟨p,hp,⟨m,hm⟩⟩ := Nat.exists_prime_and_dvd ne
+  have pm : 0 < m := Nat.pos_of_mul_pos_left (hm ▸ hk)
+  have e : z^k = (z^m)^p := by rw [← pow_mul,mul_comm,← hm]
+  rw [e] at div hn short
+  have hw : (z^m).norm = -1 := by
+    by_contra h
+    have he : (z^m).norm = 1 := by
+      have h1 : ((z^m).norm-1)*((z^m).norm+1) = 0 := by nlinarith [norm_sq_pow hz m]
+      rcases mul_eq_zero.mp h1 with h1|h1 <;> omega
+    have h1 (j : ℕ) : ((z^m)^j).norm = 1 := by
+      induction j with
+      | zero => simp
+      | succ j ih => rw [pow_succ (z^m),Zsqrtd.norm_mul,he,ih,one_mul]
+    rw [h1] at hn
+    contradiction
+  obtain ⟨u,v⟩ := growth hd hx hy m
+  exact short.not_ge (long_power hp hd hw (by omega)
+    (lt_of_lt_of_le (by positivity) v) hs div hn)
+
+
+theorem minimal {s : ℕ} (hd : 1 < d) (hz : z.norm = -1)
+    (hx : 0 < z.re) (hy : 0 < z.im) (hs : 2 ≤ s)
+    (div : (17:ℤ)^s ∣ z.im) (short : 16*z.re^2 < (17:ℤ)^(3*s)) :
+    ∃ g : Solution₁ d, IsFundamental g ∧ (g : ℤ√d) = z^2 := by
+  obtain ⟨g,w,k,hg,hw,u,v,hk,hsq,e⟩ := generator hd hz hx hy
+  subst z
+  have ke := no_power (by omega) hw u v hk hs div hz short
+  rw [ke,pow_one] at *
+  exact ⟨g,hg,hsq.symm⟩
+
+theorem short_enough {x n : ℕ} (hn : 8 ≤ n) (hx : x < 5^n) :
+    16*(x:ℤ)^2 < (17:ℤ)^(3*(n/2)) := by
+  have hh (s : ℕ) (hs : 4 ≤ s) : 16*((5:ℤ)^(2*s+1))^2 < 17^(3*s) := by
+    induction s,hs using Nat.le_induction with
+    | base => decide
+    | succ s _ ih =>
+      rw [show 2*(s+1)+1=2*s+1+2 by omega, pow_add, mul_pow,
+        show 3*(s+1)=3*s+3 by omega,pow_add (17:ℤ)]
+      nlinarith [show 0 < (17:ℤ)^(3*s) by positivity]
+  apply lt_of_le_of_lt _ (hh (n/2) (by omega))
+  have he : (x:ℤ) ≤ 5^n := by exact_mod_cast hx.le
+  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity)
+    (he.trans (pow_le_pow_right₀ (by decide) (by omega))) 2) (by decide)
+
+
+open Weight Finset Real
+
+theorem gcd_small {D g : ℕ} (hd : Squarefree D) (h : g^2 ∣ 2^2*D) : g ≤ 2 := by
+  let c := g.gcd 2
+  have cp : 0 < c := Nat.gcd_pos_of_pos_right _ (by decide)
+  have p : (g/c).Coprime (2/c) := Nat.coprime_div_gcd_div_gcd cp
+  have d1 : c*(g/c) = g := Nat.mul_div_cancel' (Nat.gcd_dvd_left _ _)
+  have d2 : c*(2/c) = 2 := Nat.mul_div_cancel' (Nat.gcd_dvd_right _ _)
+  have e : (g/c)^2 ∣ (2/c)^2*D := by
+    rw [← Nat.mul_dvd_mul_iff_left (pow_pos cp 2), ← mul_assoc,← mul_pow,← mul_pow,d1,d2]
+    exact h
+  have l := (Nat.Coprime.pow_right 2 (p.pow_left 2)).dvd_of_dvd_mul_left e
+  have t := Nat.isUnit_iff.mp (hd (g/c) (by rwa [← sq]))
+  have le := Nat.le_of_dvd (by decide : 0 < 2) (show c ∣ 2 from Nat.gcd_dvd_right _ _)
+  rw [t,mul_one] at d1
+  omega
+
+theorem first_coord {D : ℕ} {a : ℤ} (hd : Squarefree D) (s : Reduced (D:ℤ) a) :
+    (triple s).1 ≤ 2 := by
+  obtain ⟨f,r,h⟩ : ∃ f r, Encodes s (triple s) f r := (enc s).choose_spec
+  let g := (triple s).1
+  have l : g ∣ (triple s).1*(triple s).2.1 := dvd_mul_right _ _
+  have b : g ∣ f := by unfold g; rw [← h.gcd]; exact Nat.gcd_dvd_right _ _
+  have q : g^2 ∣ s.q.toNat := by rw [← h.eq,sq]; exact mul_dvd_mul l b
+  have qi : (g:ℤ)^2 ∣ s.q := by
+    have u := Int.natCast_dvd_natCast.mpr q
+    rwa [Nat.cast_pow,Int.toNat_of_nonneg s.pos.le] at u
+  have hi : (g:ℤ) ∣ 2*s.p := by
+    have l' := (Int.natCast_dvd_natCast.mpr l).trans h.left
+    have b' := (Int.natCast_dvd_natCast.mpr b).trans h.right
+    simpa only [sub_add_add_cancel,← two_mul] using dvd_add l' b'
+  have v : (g:ℤ)^2 ∣ (2:ℤ)^2 * (D:ℤ) := by
+    have h1 := dvd_mul_of_dvd_right (qi.trans s.factor) ((2:ℤ)^2)
+    have h2 := pow_dvd_pow_of_dvd hi 2
+    rw [show (2:ℤ)^2 * (D:ℤ) = 2^2 * ((D:ℤ)-s.p^2)+(2*s.p)^2 by ring]
+    exact dvd_add h1 h2
+  apply gcd_small hd
+  exact_mod_cast v
+
+
+def small_box (B : ℕ) := Icc 1 2 ×ˢ (Icc 1 B ×ˢ Icc 1 B)
+
+theorem smaller_fee (B : ℕ) (h : 0 < B) :
+    ∑ c ∈ small_box B, fee B c ≤ B*(1+log B)*(3/2) := by
+  have b : 0 < (B:ℝ) := by positivity
+  have harm : ∑ i ∈ Icc 1 B, (i:ℝ)⁻¹ ≤ 1+log B := by
+    simpa only [harmonic_eq_sum_Icc,Rat.cast_sum,Rat.cast_inv,Rat.cast_natCast]
+      using harmonic_le_one_add_log B
+  unfold small_box
+  simp only [sum_product]
+  calc
+    _ ≤ ∑ i ∈ Icc (1:ℕ) 2, ∑ j ∈ Icc 1 B, (B:ℝ)*(i:ℝ)⁻¹*(j:ℝ)⁻¹ := by
+      apply sum_le_sum
+      intro i hi
+      apply sum_le_sum
+      intro j hj
+      have ip : 0 < i := (mem_Icc.mp hi).1
+      have jp : 0 < j := (mem_Icc.mp hj).1
+      have ss := (sum_cost_aux (B/(i:ℝ)/j) (by positivity) B).1
+      simpa only [fee,cost,mass,Nat.cast_mul,div_eq_mul_inv,
+        mul_inv_rev,mul_assoc,mul_comm,mul_left_comm] using ss
+    _ = (B:ℝ)*(∑ i ∈ Icc 1 B, (i:ℝ)⁻¹)*(3/2) := by
+      rw [show Icc (1:ℕ) 2 = {1,2} by decide]
+      simp [← Finset.mul_sum]; ring
+    _ ≤ _ := by gcongr
+
+theorem small_unit {D : ℕ} {a : ℤ} (ha : 0 < a) (hl : a^2 < (D:ℤ))
+    (hu : (D:ℤ) < (a+1)^2) (hd : Squarefree D) :
+    let B := 2*a.toNat+1
+    ∃ w : ℤ√(D:ℤ), 0 < w.re ∧ 0 < w.im ∧ w.norm^2=1 ∧ log (size a w) ≤ B*(1+log B)*(3/2) := by
+  let B := 2*a.toNat+1
+  obtain ⟨n,pn,e,hi⟩ := first_period hl hu (start ha D)
+  obtain ⟨w,hw,hy,l⟩ := orbit_cost ha hl hu n
+  rw [e] at hw
+  refine ⟨w,hw.re,hy pn,by simpa [start] using hw.norm,l.trans ?_⟩
+  let f := fun i => triple ((step hl hu)^[i] (start ha D))
+  have sub : (range n).image f ⊆ small_box B := by
+    intro t ht
+    obtain ⟨i,_,rfl⟩ := mem_image.mp ht
+    let s := (step hl hu)^[i] (start ha D)
+    obtain ⟨m,k⟩ := mem_product.mp (in_box s).1
+    exact mem_product.mpr ⟨mem_Icc.mpr ⟨(mem_Icc.mp m).1,first_coord hd s⟩,k⟩
+  apply le_trans _ (smaller_fee B (by unfold B; omega))
+  rw [← sum_image (f:=fee B) (g:=f) hi]
+  exact sum_le_sum_of_subset_of_nonneg sub (by intros; exact le_max_left _ _)
+
+
+theorem squarefree_height {x D n y : ℕ} (hp : 0 < x) (hn : 8 ≤ n)
+    (hx : x < 5^n) (hD : Squarefree D) (hy : 17^(n/2) ∣ y)
+    (eq : x^2+1 = D*y^2) :
+    let B := 2*D.sqrt+1
+    (↑(n/2:ℕ):ℝ)*log 17 ≤ B*(1+log B)*(3/2) := by
+  let z : ℤ√(D:ℤ) := ⟨x,y⟩
+  have hx' : 0 < z.re := Int.natCast_pos.mpr hp
+  have he : (x:ℤ)^2+1 = (D:ℤ)*(y:ℤ)^2 := by exact_mod_cast eq
+  have hz : z.norm = -1 := by
+    simp only [z,norm_def]; nlinarith
+  have yp : 0 < y := by
+    by_contra! h
+    rw [show y=0 by omega] at eq
+    simp at eq
+  have hd : 1 < (D:ℤ) := by
+    by_contra! h
+    have hn : D ≤ 1 := by omega
+    interval_cases D
+    · simp at eq
+    · rw [one_mul] at eq
+      have : x < y := by nlinarith
+      nlinarith
+  obtain ⟨g,hg,eg⟩ := minimal hd hz hx' (Int.natCast_pos.mpr yp)
+    (show 2 ≤ n/2 by omega) (show (17:ℤ)^(n/2) ∣ (y:ℤ) by exact_mod_cast hy)
+    (short_enough hn hx)
+
+  let a : ℤ := D.sqrt
+  have h₁ : a^2 < (D:ℤ) := by
+    have h : a*a ≤ (D:ℤ) := by unfold a; exact_mod_cast Nat.sqrt_le D
+    rw [sq]
+    exact lt_of_le_of_ne h (fun e => hg.d_nonsquare ⟨a,e.symm⟩)
+  have h₂ : (D:ℤ) < (a+1)^2 := by
+    unfold a; rw [sq]; exact_mod_cast Nat.lt_succ_sqrt D
+  have ha : 0 < a := by
+    have an : 0 ≤ a := by unfold a; positivity
+    by_contra! h
+    rw [show a=0 by omega] at h₂
+    norm_num at h₂; omega
+  have lo : ((17:ℤ)^(n/2))^2 ≤ g.x := by
+    change _ ≤ (g:ℤ√(D:ℤ)).re
+    rw [eg,sq z,re_mul]
+    simp only [z]
+    have low : (17:ℤ)^(n/2) ≤ (y:ℤ) := by exact_mod_cast Nat.le_of_dvd yp hy
+    nlinarith [mul_le_mul_of_nonneg_right hd.le (sq_nonneg (y:ℤ)),
+      pow_le_pow_left₀ (by positivity) low 2]
+  obtain ⟨w,wx,wy,wn,l⟩ := small_unit ha h₁ h₂ hD
+  let u : Solution₁ (D:ℤ) := ⟨w^2,norm_eq_one_iff_mem_unitary.mp (by
+    rw [sq,norm_mul,← sq,wn])⟩
+  have ux : u.x = w.re*w.re + (D:ℤ)*w.im*w.im := by
+    change (w^2).re = _; rw [sq,re_mul]
+  have hux : 1 < u.x := by
+    rw [ux]
+    have h : 0 < (D:ℤ)*w.im*w.im := by have := hg.d_pos; positivity
+    nlinarith
+  have hi : u.x ≤ size a w ^ 2 := by
+    rw [ux]; unfold size
+    nlinarith [mul_le_mul_of_nonneg_right h₂.le (sq_nonneg w.im),
+      show 0 < (a+1)*w.re*w.im by positivity]
+  have v := le_of_sq_le_sq (lo.trans ((hg.x_le_x hux).trans hi)) (by unfold size; positivity)
+  rw [← Real.log_pow]
+  simp only [a,Int.toNat_natCast] at l
+  exact (log_le_log (by positivity) (by exact_mod_cast v)).trans l
+
+
+theorem squarefree_large {x D n y : ℕ} (hp : 0 < x) (hn : 105000000 < n)
+    (hx : x < 5^n) (hD : Squarefree D) (hy : 17^(n/2) ∣ y)
+    (eq : x^2+1 = D*y^2) : 6250000000000 < D := by
+  let B := 2*D.sqrt+1
+  have h : ((n/2:ℕ):ℝ)*log 17 ≤ B*(1+log B)*(3/2) :=
+    squarefree_height hp (by omega) hx hD hy eq
+  by_contra! hle
+  have ht : D.sqrt ≤ 2500000 :=
+    (Nat.sqrt_le_sqrt hle).trans (Nat.le_of_lt_succ (Nat.sqrt_lt.mpr (by decide)))
+  have bl : (1:ℝ) ≤ B := by exact_mod_cast (show 1 ≤ B by unfold B; omega)
+  have bu : (B:ℝ) ≤ 5000001 := by exact_mod_cast (show B ≤ 5000001 by unfold B; omega)
+  have lo := Real.log_nonneg bl
+  have hi : log B ≤ 16 := by
+    apply le_trans (log_le_log (by linarith) bu)
+    have e : 2.7 < exp 1 := by linarith [Real.exp_one_gt_d9]
+    apply le_of_lt
+    rw [Real.log_lt_iff_lt_exp (by norm_num)]
+    rw [show (16:ℝ) = (↑(16:ℕ):ℝ)*1 by norm_num,Real.exp_nat_mul]
+    exact lt_trans (by norm_num : (5000001:ℝ)<2.7^16)
+      (pow_lt_pow_left₀ e (by norm_num) (by decide))
+  have hu : (B:ℝ)*(1+log B)*(3/2) ≤ 5000001*(1+16:ℝ)*(3/2) := by gcongr
+  have ns : (52500000:ℝ) ≤ (↑(n/2:ℕ):ℝ) :=
+    by exact_mod_cast (show 52500000 ≤ n/2 by omega)
+  nlinarith [log17,h.trans hu]
+
+end OMA.A274721.KernelBound
+
+
+namespace OMA.A274721
+open OMA.S_oeis_a274721
+
+theorem exceptional_squarefree {n : ℕ} (e : Exception n) :
+    ∃ D b : ℕ, Squarefree D ∧ 6250000000000 < D ∧
+      (a n)^2+1 = D * (17^(n/2)*b)^2 ∧
+      (D*(17^(n/2)*b)^2 ≤ (limit5 n)^2) ∧
+      let B := 2*D.sqrt+1
+      (↑(n/2:ℕ):ℝ) * Real.log 17 ≤ B * (1 + Real.log B) * (3/2) := by
+  obtain ⟨M,eq,_,_,bd,_⟩ := exceptional_cofactor e
+  obtain ⟨D,b,db,sf⟩ := Nat.sq_mul_squarefree (17^(n%2)*M)
+  have l := exception_large e
+  have hx : 0 < a n := by
+    by_contra! h
+    have h1 := Nat.le_of_dvd (show 0 < (a n)^2+1 by positivity) (show 17^n ∣ _ from ⟨M,eq⟩)
+    rw [show a n = 0 by omega] at h1
+    have h2 : 1 < (17:ℕ)^n := one_lt_pow₀ (by decide) (by omega)
+    norm_num at h1
+    omega
+  have he : (a n)^2+1 = D * (17^(n/2)*b)^2 := by
+    rw [eq,mul_pow,← pow_mul,mul_comm D, mul_assoc,db,← mul_assoc,← pow_add,
+      show n/2*2+n%2 = n by omega]
+  have ha := (exception17 e).2.1
+  exact ⟨D,b,sf,KernelBound.squarefree_large hx l ha sf (dvd_mul_right _ _) he,
+    he,by rwa [← he, eq],KernelBound.squarefree_height hx (by omega) ha sf (dvd_mul_right _ _) he⟩
+
+end OMA.A274721
+
+
+namespace OMA.A274721.Quality
+open UniqueFactorizationMonoid
+
+theorem block_power {a b : ℕ} (h : 17*a^1000 < b^1000) :
+    17^121*a^121000 < b^121000 := by
+  have e : 17^121*a^(1000*121) < b^(1000*121) := by
+    rw [pow_mul a,pow_mul b,← mul_pow]
+    exact Nat.pow_lt_pow_left h (by decide)
+  rw [show 1000*121 = (121000:ℕ) by decide] at e
+  exact e
+
+theorem quality_base {n : ℕ} (hn : 121000 ≤ n) :
+    17^121 * (5^213)^n < ((17:ℕ)^121)^n := by
+  induction n, hn using Nat.le_induction with
+  | base => exact block_power (by decide +kernel)
+  | succ n _ ih =>
+    rw [pow_succ (5^213), pow_succ (17^121), ← mul_assoc]
+    exact Nat.mul_lt_mul_of_lt_of_le ih (by decide) (by positivity)
+
+theorem rad_bound {n x M : ℕ} (eq : x^2+1 = 17^n*M) :
+    radical (x^2 * (x^2+1)) ∣ x * (17*M) := by
+  rw [eq]
+  exact radical_mul_dvd.trans (mul_dvd_mul (radical_pow_dvd.trans radical_dvd_self)
+    (radical_mul_dvd.trans (mul_dvd_mul (radical_pow_dvd.trans radical_dvd_self)
+      radical_dvd_self)))
+
+theorem high {n x : ℕ} (hn : 121000 ≤ n) (hx : x < 5^n) (dx : 17^n ∣ x^2+1) :
+    radical (x^2 * (x^2+1)) ^ 121 < (x^2+1)^75 := by
+  obtain ⟨M,eq⟩ := dx
+  have xp : 0 < x := by
+    by_contra! h
+    have le := Nat.le_of_dvd (by positivity : 0 < x^2+1) (show 17^n ∣ _ from ⟨M,eq⟩)
+    rw [show x=0 by omega] at le
+    exact (one_lt_pow₀ (by decide : 1 < (17:ℕ)) (by omega : n≠0)).not_ge (by simpa using le)
+  have mp : 0 < M := Nat.pos_of_mul_pos_left (by rw [← eq]; positivity)
+  let C := x^2+1
+  let R := radical (x^2*C)
+  have cl : C ≤ (5^n)^2 := Nat.pow_lt_pow_left hx (by decide)
+  have bd : 17^n * R ≤ 17*x*C := by
+    apply le_trans (Nat.mul_le_mul_left _ (Nat.le_of_dvd (by positivity) (rad_bound eq)))
+    unfold C; rw [eq]; exact le_of_eq (by ring)
+  apply Nat.lt_of_mul_lt_mul_left (a:=(17^n)^121)
+  calc
+    (17^n)^121 * R^121 = (17^n*R)^121 := (mul_pow _ _ _).symm
+    _ ≤ (17*x*C)^121 := Nat.pow_le_pow_left bd _
+    _ = 17^121*(x^121*C^46)*C^75 := by ring
+    _ ≤ 17^121*((5^n)^121*((5^n)^2)^46)*C^75 := by gcongr
+    _ = 17^121*(5^213)^n*C^75 := by
+      rw [← pow_mul (5^n), ← pow_add, ← pow_mul, ← pow_mul, Nat.mul_comm n]
+    _ < (17^121)^n*C^75 := Nat.mul_lt_mul_of_pos_right (quality_base hn)
+      (by unfold C; positivity)
+    _ = (17^n)^121*C^75 := by rw [← pow_mul,← pow_mul, Nat.mul_comm 121 n]
+
+
+
+end OMA.A274721.Quality
+
+namespace OMA.A274721
+open OMA.S_oeis_a274721 UniqueFactorizationMonoid
+
+theorem exceptional_quality {n : ℕ} (e : Exception n) :
+    radical ((a n)^2*((a n)^2+1))^121 < ((a n)^2+1)^75 := by
+  have hn := exception_large e
+  obtain ⟨_,lt,d,_⟩ := exception17 e
+  exact Quality.high (by omega) lt d
+
+theorem from_quality (h : ∀ x k : ℕ, 105000000 < k → 17^k ∣ x^2+1 →
+    (x^2+1)^75 ≤ radical (x^2*(x^2+1))^121) :
+    ∀ n : ℕ, 1 < n → a n = A034939 n ∨ a n = 5^n - A034939 n := by
+  intro n hn
+  by_contra bad
+  have e : Exception n := ⟨hn,bad⟩
+  exact (exceptional_quality e).not_ge (h _ n (exception_large e) (exception17 e).2.2.1)
+
+def PellObstruction (n D : ℕ) (g : Pell.Solution₁ (D:ℤ)) : Prop :=
+  Squarefree D ∧ 6250000000000 < D ∧ Pell.IsFundamental g ∧
+    (∃ x : ℕ, g.x = 2*(x:ℤ)^2+1) ∧
+    (17:ℤ)^n ∣ g.x+1 ∧ ¬(17:ℤ)^(n+1) ∣ g.x+1 ∧
+    g.x+1 ≤ 2*(limit5 n:ℤ)^2
+
+theorem cancel_two {j x : ℕ} :
+    (17:ℤ)^j ∣ 2*((x:ℤ)^2+1) ↔ 17^j ∣ x^2+1 := by
+  have e : (17:ℕ)^j ∣ 2*(x^2+1) ↔ 17^j ∣ x^2+1 :=
+    ⟨fun d => (Nat.Coprime.pow_left j (by decide : Nat.Coprime 17 2)).dvd_of_dvd_mul_left d,
+      fun d => dvd_mul_of_dvd_right d _⟩
+  exact_mod_cast e
+
+theorem pell_criterion {n : ℕ} (hn : 1 < n) :
+    Exception n ↔ 105000000 < n ∧
+      ∃ (D : ℕ) (g : Pell.Solution₁ (D:ℤ)), PellObstruction n D g := by
+  constructor
+  · intro e
+    have l := exception_large e
+    obtain ⟨_,lt,dx,dn⟩ := exception17 e
+    obtain ⟨D,b,sf,bd,eq,h,_⟩ := exceptional_squarefree e
+    let y := 17^(n/2)*b
+    let z : ℤ√(D:ℤ) := ⟨a n,y⟩
+    have hx : 0 < a n := by
+      have t := Nat.le_of_dvd (by positivity) dx
+      have g : 1 < (17:ℕ)^n := one_lt_pow₀ (by decide) (by omega)
+      by_contra! h
+      rw [show a n=0 by omega] at t
+      norm_num at t; omega
+    have hy : 0 < y := by
+      change (a n)^2+1 = D*y^2 at eq
+      by_contra! h
+      rw [show y=0 by omega] at eq
+      simp at eq
+    have he : (a n:ℤ)^2+1 = (D:ℤ)*(y:ℤ)^2 := by exact_mod_cast eq
+    have hz : z.norm = -1 := by simp only [z,Zsqrtd.norm_def]; nlinarith
+    obtain ⟨g,hg,eg⟩ := KernelBound.minimal (by omega : 1 < (D:ℤ)) hz
+      (Int.natCast_pos.mpr hx) (Int.natCast_pos.mpr hy) (show 2 ≤ n/2 by omega)
+      (show (17:ℤ)^(n/2) ∣ (y:ℤ) by unfold y; push_cast; exact dvd_mul_right _ _)
+      (KernelBound.short_enough (by omega) lt)
+    have xg : g.x = 2*(a n:ℤ)^2+1 := by
+      change (g:ℤ√(D:ℤ)).re = _
+      rw [eg,sq,Zsqrtd.re_mul]; simp only [z]; nlinarith
+    refine ⟨l,D,g,sf,bd,hg,⟨_,xg⟩,?_⟩
+    rw [show g.x+1 = 2*((a n:ℤ)^2+1) by linarith,cancel_two,cancel_two]
+    rw [← eq] at h
+    exact ⟨dx,dn,mul_le_mul_of_nonneg_left (by exact_mod_cast h) (by decide)⟩
+  · rintro ⟨_,D,g,_,_,_,⟨x,hx⟩,dx,dn,le⟩
+    have he : g.x+1 = 2*((x:ℤ)^2+1) := by linarith
+    rw [he,cancel_two] at dx dn
+    rw [he] at le
+    have h : x^2+1 ≤ (limit5 n)^2 := by
+      exact_mod_cast le_of_mul_le_mul_left le (by decide : (0:ℤ) < 2)
+    apply (exception_iff_short hn).mpr
+    exact ⟨x,lt_of_not_ge (fun he => by have := Nat.pow_le_pow_left he 2; omega),dx,dn⟩
+
+end OMA.A274721
+
+
+
+namespace OMA.A274721.Interpolation
+open Polynomial
+noncomputable section
+
+def theta (P : ℂ[X]) := X * derivative P
+
+theorem theta_coeff (P : ℂ[X]) (j : ℕ) : (theta P).coeff j = P.coeff j * j := by
+  cases j with
+  | zero => simp [theta]
+  | succ n => simp [theta,coeff_derivative]
+
+theorem theta_le (P : ℂ[X]) : (theta P).natDegree ≤ P.natDegree := by
+  apply natDegree_le_iff_coeff_eq_zero.mpr
+  intro j hj
+  rw [theta_coeff,coeff_eq_zero_of_natDegree_lt hj,zero_mul]
+
+def wr (n : ℕ) (F G : ℂ[X]) := C (n:ℂ)*(F*G) + F*theta G - theta F*G
+
+theorem wr_le (n : ℕ) (F G : ℂ[X]) :
+    (wr n F G).natDegree ≤ F.natDegree + G.natDegree := by
+  unfold wr
+  refine (natDegree_sub_le _ _).trans (max_le ?_ ?_)
+  · refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
+    · exact (natDegree_C_mul_le _ _).trans (natDegree_mul_le)
+    · exact natDegree_mul_le.trans (Nat.add_le_add_left (theta_le _) _)
+  · exact natDegree_mul_le.trans (Nat.add_le_add_right (theta_le _) _)
+
+
+
+theorem wr_ne {n : ℕ} {F G : ℂ[X]} (hf : F ≠ 0) (hg : G ≠ 0)
+    (hn : F.natDegree < n) : wr n F G ≠ 0 := by
+  have e : (wr n F G).coeff (F.natDegree + G.natDegree) =
+      ((n:ℂ) + G.natDegree - F.natDegree) * F.leadingCoeff * G.leadingCoeff := by
+    rw [wr,coeff_sub,coeff_add,coeff_C_mul,coeff_mul_degree_add_degree,
+      coeff_mul_add_eq_of_natDegree_le le_rfl (theta_le G),
+      coeff_mul_add_eq_of_natDegree_le (theta_le F) le_rfl,theta_coeff,theta_coeff,
+      coeff_natDegree,coeff_natDegree]
+    ring
+  have h : (n:ℂ) + G.natDegree - F.natDegree ≠ 0 := by
+    apply sub_ne_zero.mpr
+    exact_mod_cast (show n + G.natDegree ≠ F.natDegree by omega)
+  intro he
+  rw [he,coeff_zero] at e
+  exact mul_ne_zero (mul_ne_zero h (leadingCoeff_ne_zero.mpr hf))
+    (leadingCoeff_ne_zero.mpr hg) e.symm
+
+theorem theta_shift (n : ℕ) (c : ℂ) (F G : ℂ[X]) :
+    theta (F + C c * X^n * G) =
+      theta F + C c * X^n * (C (n:ℂ) * G + theta G) := by
+  cases n with
+  | zero => simp [theta]; ring
+  | succ m =>
+    simp only [theta,map_add,derivative_mul,derivative_C,derivative_X_pow,
+      Nat.add_sub_cancel]
+    rw [pow_succ]
+    ring
+
+theorem wr_id (n : ℕ) (c : ℂ) (F G : ℂ[X]) :
+    wr n F G = (F + C c * X^n * G) * (C (n:ℂ) * G + theta G) -
+      theta (F + C c * X^n * G) * G := by
+  rw [theta_shift,wr]
+  ring
+
+
+theorem theta_dvd {P R : ℂ[X]} {k : ℕ} (h : R^(k+1) ∣ P) :
+    R^k ∣ theta P := by
+  obtain ⟨Q,rfl⟩ := h
+  unfold theta
+  apply dvd_mul_of_dvd_right
+  rw [derivative_mul,derivative_pow,Nat.add_sub_cancel]
+  exact dvd_add (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_left _ _) _) _)
+    (dvd_mul_of_dvd_left (pow_dvd_pow R (by omega)) _)
+
+theorem wr_dvd {n k : ℕ} {F G R : ℂ[X]} {c : ℂ}
+    (h : R^(k+1) ∣ F + C c * X^n * G) : R^k ∣ wr n F G := by
+  rw [wr_id n c]
+  exact dvd_sub (dvd_mul_of_dvd_left ((pow_dvd_pow R (by omega : k ≤ k+1)).trans h) _)
+    (dvd_mul_of_dvd_left (theta_dvd h) _)
+
+theorem three_roots {P : ℂ[X]} {u v w : ℂ} {a b d : ℕ}
+    (huv : u ≠ v) (huw : u ≠ w) (hvw : v ≠ w)
+    (hu : (X-C u)^a ∣ P) (hv : (X-C v)^b ∣ P) (hw : (X-C w)^d ∣ P)
+    (h : P.natDegree < a+b+d) : P = 0 := by
+  by_contra ne
+  have cop : ∀ {s t : ℂ} {k j : ℕ}, s ≠ t → IsCoprime ((X-C s)^k) ((X-C t)^j) :=
+    fun e => (isCoprime_X_sub_C_of_isUnit_sub (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr e))).pow
+  have dv := ((cop huw).mul_left (cop hvw)).mul_dvd ((cop huv).mul_dvd hu hv) hw
+  have bd := natDegree_le_of_dvd dv ne
+  have nn : ∀ (t : ℂ) (j : ℕ), (X-C t)^j ≠ 0 := fun t j => pow_ne_zero j (X_sub_C_ne_zero t)
+  rw [natDegree_mul (mul_ne_zero (nn _ _) (nn _ _)) (nn _ _),
+    natDegree_mul (nn _ _) (nn _ _)] at bd
+  simp only [natDegree_pow,natDegree_X_sub_C,mul_one] at bd
+  exact h.not_ge bd
+
+
+theorem strip_shift {r c : ℂ} {k n : ℕ} {G : ℂ[X]} (hr : r ≠ 0) (hc : c ≠ 0)
+    (h : (X-C r)^k ∣ 0 + C c * X^n * G) : (X-C r)^k ∣ G := by
+  have cp : IsCoprime (X-C r) X := by
+    simpa using isCoprime_X_sub_C_of_isUnit_sub (isUnit_iff_ne_zero.mpr
+      (sub_ne_zero.mpr hr))
+  apply (show IsCoprime ((X-C r)^k) (X^n) from cp.pow).dvd_of_dvd_mul_left
+  have d := dvd_mul_of_dvd_right h (C c⁻¹)
+  rwa [zero_add,mul_assoc (C c),← mul_assoc,← map_mul,inv_mul_cancel₀ hc,map_one,one_mul] at d
+
+/-- Injectivity of the two-block interpolation system with three distinct centres. -/
+theorem interpolation {n l k j : ℕ} {u v w c : ℂ} {F G : ℂ[X]}
+    (huv : u ≠ v) (huw : u ≠ w) (hvw : v ≠ w)
+    (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hw0 : w ≠ 0) (hc : c ≠ 0)
+    (hl : l ≤ n) (hf : F.natDegree < l) (hg : G.natDegree < l)
+    (hcount : 2*l ≤ 2*k+j+1)
+    (hu : (X-C u)^(k+1) ∣ F + C 1 * X^n * G)
+    (hv : (X-C v)^(k+1) ∣ F + C 1 * X^n * G)
+    (hw : (X-C w)^(j+1) ∣ F + C c * X^n * G) :
+    F = 0 ∧ G = 0 := by
+  by_cases ef : F = 0
+  · subst F
+    exact ⟨rfl,three_roots huv huw hvw (strip_shift hu0 one_ne_zero hu)
+      (strip_shift hv0 one_ne_zero hv) (strip_shift hw0 hc hw) (by omega)⟩
+  by_cases eg : G = 0
+  · simp only [eg,mul_zero,add_zero] at hu hv hw
+    exact ⟨three_roots huv huw hvw hu hv hw (by omega),eg⟩
+  have bd := wr_le n F G
+  exact False.elim (wr_ne ef eg (hf.trans_le hl)
+    (three_roots huv huw hvw (wr_dvd hu) (wr_dvd hv) (wr_dvd hw) (by omega)))
+
+end
+end OMA.A274721.Interpolation
+

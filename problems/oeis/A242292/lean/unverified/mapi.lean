@@ -1,0 +1,21 @@
+import Mathlib
+#check Nat.gcd_pow_left
+#check Nat.gcd_pow
+#check Nat.gcd_pow_distrib
+#check Nat.coprime_of_dvd'
+#check Nat.coprime_of_dvd
+#check Nat.coprime_iff_gcd_eq_one
+#check Nat.not_coprime_iff_exists_prime_dvd
+#check Nat.dvd_gcd
+#check Nat.Prime.dvd_of_dvd_pow
+#check Nat.dvd_iff_prime_pow_dvd_dvd
+#check Nat.Prime.pow_dvd_iff_le_factorization
+#check Nat.Prime.dvd_iff_one_le_factorization
+#check Nat.factorization_pow
+#check Nat.factorization_gcd
+#check Nat.gcd_dvd_gcd
+#check Nat.factorization_prod_apply
+#check Nat.dvd_of_primeFactors_subset
+#check Nat.prod_primeFactors_pow_factorization
+#check Nat.pow_dvd_pow_iff_le_right
+

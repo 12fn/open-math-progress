@@ -1,0 +1,23 @@
+import salvage
+open A262954 A262954.DivSum
+#check square_cases
+#check split_union
+#check split_inter
+#check sigma_rec
+#check common_size
+#check inert_rec
+#check Set.ncard_diff_of_subset
+#check Set.ncard_diff_add_ncard_of_subset
+#check Nat.factorization_mul
+#check Nat.factorization_pow
+#check Nat.primeFactors_mul
+#check Nat.factorization_prod_pow_eq_self
+#check Nat.ordProj_mul_ordCompl_eq_self
+#check Nat.factorization_ordCompl
+#check Nat.not_dvd_ordCompl
+#check Nat.ordCompl_dvd
+#check Nat.Prime.coprime_ordCompl
+#check Nat.Prime.factorization_self
+#check rows_formula
+#check Finset.prod_subset
+#check Nat.divisors_prime_pow

@@ -1,0 +1,10 @@
+import Mathlib
+#check Rat.num_divInt
+#check Rat.div_def'
+#check Int.gcd_mul_right_right
+#check Int.gcd_eq_natAbs
+#check Rat.reduced
+#check Nat.Coprime.gcd_mul_right_cancel
+#check Int.natAbs_ediv
+#check Polynomial.coeff_eq_zero_of_natDegree_lt
+#check Finset.sum_range_succ

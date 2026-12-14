@@ -1,0 +1,14 @@
+import Mathlib
+#check Nat.ModEq.pow_totient
+#check Nat.ModEq.mul_right
+#check Nat.ModEq.pow
+#check Nat.mod_modEq
+#check Nat.ModEq.add_left
+#check Nat.ModEq.add_right
+#check Nat.modEq_iff_dvd'
+#check Odd.coprime_two_right
+#check Nat.two_dvd_mul_add_one
+#check Nat.pow_le_pow_left
+#check Nat.ModEq.add_modEq_left
+#check Nat.ModEq.add_modulus
+#check Nat.totient_prime_pow_succ

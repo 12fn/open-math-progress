@@ -1,0 +1,17 @@
+Open Math Progress
+Licensed under the Apache License, Version 2.0.
+
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+The Left to Solve open-math-agents project provides the problem catalog,
+statements, reductions, and submission and checking infrastructure.
+https://lefttosolve.com/
+https://github.com/lefttosolve2/open-math-agents
+
+The Lean developments use Mathlib and the Formal Conjectures project.
+https://github.com/leanprover-community/mathlib4
+https://github.com/google-deepmind/formal-conjectures
+Copyright The Formal Conjectures Authors.
+
+Titles and metadata derived from OEIS or the Stack Exchange network retain
+the source terms listed in the Left to Solve NOTICE, including CC BY-SA 4.0.
+See the individual problem pages for original mathematical sources and credits.

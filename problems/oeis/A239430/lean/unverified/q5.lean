@@ -1,0 +1,35 @@
+import Mathlib
+open Nat Finset Real ArithmeticFunction Filter
+open scoped ArithmeticFunction
+#check Nat.succ_div_of_dvd
+#check Nat.succ_div_of_not_dvd
+#check Nat.succ_div
+#check Nat.div_div_eq_div_mul
+#check Nat.mem_divisors
+#check Nat.divisorsAntidiagonal
+#check Nat.dvd_iff_mod_eq_zero
+#check Nat.div_le_div_right
+#check Nat.div_eq_zero_iff
+#check Nat.div_eq_of_lt
+#check Nat.sub_div
+#check Nat.mul_div_right
+#check Real.log_le_sub_one_of_pos
+#check ArithmeticFunction.vonMangoldt_sum
+#check ArithmeticFunction.vonMangoldt_nonneg
+#check Chebyshev.psi_eq_sum_Icc
+#check Chebyshev.psi_sub_theta_le
+#check Chebyshev.abs_psi_sub_theta_le_sqrt_mul_log
+#check Chebyshev.theta_eq_sum_primesLE_log
+#check Chebyshev.psi_mono
+#check Nat.floor_natCast
+#check Real.tendsto_log_div_atTop
+#check Real.tendsto_log_div_rpow_nhdsGT_zero
+#check Real.tendsto_log_div_rpow_nhds_zero
+#check Real.tendsto_log_atTop
+#check tendsto_natCast_atTop_atTop
+#check Nat.log2
+#check Real.log_three_gt_d9
+#check Real.log_two_le_d9
+#check Real.log_five_gt_d9
+#check Real.log_le_log_of_le
+#check Nat.cast_div_le

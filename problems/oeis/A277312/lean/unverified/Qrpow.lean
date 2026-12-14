@@ -1,0 +1,20 @@
+import Bexpand
+open Filter Finset
+#check antitoneOn_of_deriv_nonpos
+#check antitoneOn_of_hasDerivWithinAt_nonpos
+#check antitoneOn_of_hasDerivAt_nonpos
+#check Real.hasDerivAt_rpow_const
+#check Real.rpow_sub
+#check Real.rpow_add
+#check Real.one_le_exp_iff
+#check Summable.sum_add_tsum_nat_add
+#check Summable.tsum_eq_sum_add_tsum_nat_add
+#check Summable.tsum_eq_zero_add
+#check Summable.tsum_of_norm_bounded
+#check Summable.hasSum
+#check HasSum.tendsto_sum_nat
+#check Summable.tsum_le_of_sum_range_le
+#check norm_le_of_tendsto
+#check le_of_tendsto
+#check tendsto_add_atTop_nat
+#check Real.log_le_sub_one_of_pos

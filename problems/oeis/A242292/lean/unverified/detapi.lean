@@ -1,0 +1,24 @@
+import Mathlib
+open Polynomial Matrix
+#check det_vandermonde_ne_zero_iff
+#check det_vandermonde_ne_zero_iff_injective
+#check vandermonde_apply
+#check det_mul_column
+#check det_mul_row
+#check det_mul_column'
+#check coeff_prod_of_natDegree_le
+#check coeff_prod_eq_prod_coeff_of_natDegree_le
+#check coeff_mul_of_natDegree_le
+#check coeff_mul_C
+#check natDegree_prod
+#check natDegree_C_mul_le
+#check leadingCoeff_prod
+#check natDegree_C_mul
+#check Polynomial.coeff_smul
+#check Matrix.mulVec_eq_zero_iff
+#check Matrix.eq_zero_of_mulVec_eq_zero
+#check Matrix.mulVec_injective_iff_isUnit
+#check Matrix.eq_zero_of_mulVec_eq_zero'
+#check Matrix.det_eq_zero_of_mulVec_eq_zero
+#check RingHom.map_det
+#check Finset.sum_range

@@ -1,0 +1,16 @@
+import Mathlib
+#check Nat.gcd_dvd_right
+#check Nat.dvd_gcd
+#check Nat.mod_add_mod
+#check Nat.mod_eq_zero_of_dvd
+#check Nat.minFac_le_sqrt
+#check Nat.minFac_prime
+#check Nat.le_induction
+#check Nat.strong_induction_on
+#check Nat.findGreatest_spec
+#check Nat.findGreatest_is_greatest
+#check Nat.le_findGreatest
+#check Nat.findGreatest_le
+#check Nat.succ_mod
+#check Nat.mod_add_div
+#check Nat.add_mod

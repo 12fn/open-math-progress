@@ -1,0 +1,21 @@
+import Unstable
+open Filter Set MeasureTheory
+#check contDiffOn_one_iff_derivWithin
+#check contDiffOn_succ_iff_deriv_of_isOpen
+#check ContDiffOn.exists_lipschitzOnWith
+#check IsCompact.exists_bound_of_continuousOn
+#check LipschitzOnWith.dist_le_mul
+#check Real.volume_Icc
+#check Real.volume_Ioo
+#check measure_biUnion_finset_le
+#check ENNReal.ofReal_natCast
+#check ENNReal.ofReal_mul
+#check ENNReal.tsum_ofReal_ne_top
+#check Real.summable_one_div_nat_pow
+#check MeasureTheory.ae_all_iff
+#check ENNReal.tsum_lt_top_of_le
+#check ENNReal.tsum_le_tsum
+#check tendsto_atTop_mono
+#check tendsto_natCast_atTop_atTop
+#check MeasureTheory.measure_mono
+#check Set.iUnion_congr_Prop

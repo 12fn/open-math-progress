@@ -1,0 +1,26 @@
+import Criterion
+open HeightSwitch OMA.S_oeis_a259899 Filter Topology
+#check AddCircle.coe_nsmul
+#check AddCircle.coe_intCast
+#check AddCircle.coe_natCast
+#check AddCircle.norm_eq
+#check AddCircle.coe_sub
+#check AddCircle.denseRange_nsmul_iff
+#check AddCircle.coe_eq_zero_iff
+#check AddCircle.continuous_mk'
+#check AddCircle.continuous_mk
+#check AddCircle.eq_iff_sub_mem
+#check Metric.mem_closure_iff
+#check mem_closure_iff_seq_limit
+#check tendsto_iff_dist_tendsto_zero
+#check add_nsmul
+#check Prod.dist_eq
+#check exists_nat_one_div_lt
+#check Filter.Tendsto.prodMk_nhds
+#check Irrational.natCast_mul
+#check circle_return
+#check HeightSwitch.Discrete.cross_region
+#check mode_straddles
+#check switch_estimates
+#check before_boundary
+#print SwitchRow

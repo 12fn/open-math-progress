@@ -1,0 +1,14 @@
+import Mathlib
+#check Nat.pow_dvd_pow_iff
+#check Nat.pow_dvd_pow_iff_left
+#check pow_dvd_pow_iff
+#check Nat.dvd_of_pow_dvd_pow
+#check dvd_of_pow_dvd_pow
+#check Nat.dvd_of_dvd_add_right
+#check dvd_of_dvd_add_right
+#check Nat.gcd_mul_left
+#check Nat.gcd_pos_of_pos_left
+#check Nat.le_of_mul_le_mul_left
+#check Nat.mul_le_mul_left
+#check Nat.dvd_add_iff_left
+#check Nat.dvd_add_iff_right

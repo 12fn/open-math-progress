@@ -1,0 +1,24 @@
+import Mathlib
+open ArithmeticFunction Finset
+#check IsMultiplicative.prod_primeFactors
+#check IsMultiplicative.multiplicative_factorization
+#check IsMultiplicative.multiplicative_factorization'
+#check IsMultiplicative.map_prod_of_subset
+#check IsMultiplicative.map_prod
+#check IsMultiplicative.map_prod_of_subset
+#check Finset.prod_eq_zero_iff
+#check Finset.mul_prod_erase
+#check Nat.divisors
+#check Nat.exists_sq_mul_squarefree
+#check Nat.factorization_prod_pow_eq_self
+#check Nat.Prime.factorization_pos_of_dvd
+#check Finset.card_biUnion_le_card_mul
+#check Finset.card_le_mul_card_image_of_maps_to
+#check Finset.card_le_mul_card_image
+#check Finset.sum_card_fiberwise_eq_card_filter
+#check Finset.card_biUnion_le
+#check Nat.Prime.dvd_of_dvd_pow
+#check Nat.card_primeFactors_le
+#check List.toFinset_card_le
+#check Nat.toFinset_factors
+#check Nat.toFinset_primeFactorsList

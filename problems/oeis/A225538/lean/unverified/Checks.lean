@@ -1,0 +1,12 @@
+import Mathlib
+#check Nat.find_eq_iff
+#check Nat.find_min'
+#check Nat.find_min
+#check Nat.find_spec
+#check Nat.find_eq_zero
+#check Nat.iterate_injective
+#check Function.iterate_succ_apply
+#check Nat.ofDigits_mod
+#check Nat.ofDigits_one
+#check List.sum_reverse
+#print Nat.find_eq_iff

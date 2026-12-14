@@ -1,0 +1,144 @@
+import R5g
+open OMA.S_oeis_a262954
+namespace A262954
+namespace Linear
+open Finset Sift SplitSieve
+open scoped Classical
+noncomputable section
+variable {n H i j K p q k m r a b X Y Z M N : ℕ} {A S T d e : Finset ℕ}
+variable {x y z u v w t c W : ℝ} {h : Bool}
+
+def start (h : Bool) : ℕ := if h then 25 else 50
+
+def packed (h : Bool) : ℕ := if h then
+  1221299758612400007306250877617417853204809781074124240416729883101027919837116304700904089421875381271683424395349971470104646452354351165611481600725428379695447529826056890826231978681498542262589133617775900083872484261399136216885397079743101797397923993631637410084191700957121311856041103990197212737099530564639713254004058675897205363027160744372613431662550761867709004103855035460813627265142958776363571175291608951018274082802525671160330981700493672448275931485529537871732447144791145934046381026440850142614528120163352143643426894276478271130410785481460550627964876565260937774259729568796407020118759971494930962810419876054420232134949704108473000839064160452338248662293159789431466260540161991820241573591585128586963905247443864428691394609063238224680843684433867406983835652150032660299506433051952430513146110793320185842863750732449250872657145307713937939654722334143648043930267712203452772341328020988431158399669605428772081132934567638136004297615924747605646367040222113799164636955782753364565473495343515968950228792728595252718208816136649316601389647444936818406518017529506950092247163953012896931488948038376516525118920154895678240953726164790946489858509134332567881093063081980064620455908147529188054758657236254018882724689223251656238675326387844868530143334973020527853294820115293226340341650786113033400891016209075258716362367024785923675930645417846316861173781841757342590795053998968886237916113468904299626368138862690502404610427194814801844205699360906364897805658361901409863599748467639112041911616383810277066200842802732512598078323336402229644898260591301823562499201506847689784597851055360232407738556646500553315516780125817804552705279534937293604548492763757709923371617865202264398884456631085334967873441390719641976420560341807886070169141231220496228130565269053502736685762697055989425027091972295644696959361170916466012114758673655759018429250069728740937465408
+  else
+  1221299758612400007306250877617417803876905365146920573958131912351572166078700941464765784327442798664943071585169406566338252518579307584562820335560490680400488835179990171790379479689336621325257281990025381863286789119590204697449513371855865068347434801415876500959675536909029641762410036696681744942689011050349352006244490722963043533967155871103657077144336197546065306106178235763225910063756782960504609087693511951514468188478824868234947993947327187239386375353495132757244763868734804091319991819749681847190002775373392088008418536979251758422633898435168050794141522732689691344224084508224277361439602952259097813788361693489298277938428223377513797382797665079906589191630573314619754886513614701187069924688431704521233762416614377407210813974158992314759023725699441411325964922915547992158594669559772589972105100637901125258232357221141674280101575250015875934717079166954385592475558259606756280530262954491120435654863694517539298509390776922854371779460905136115564081838955653498447856025276895430770275533053021954206903194144774583177493486101882080155272204862082819528615882063008771427205594343193144114066251256438796427096507008158925884604626058556225359890744247554606792488269147144081599541377146695914691256933248711213374659245344030889062759255680925578909596373233457729960540765752569048548668190994064439072234917345819786576012229088033039043361026865405535410825324224565117032901778247018541695414268417886283613575580345768538698826652379427870407801420574121755837262199467456934126660898831631692593769457703122306158665634698064089363890471741422369585596206246129921689109270863937741658481259301241282366959439674344553104253468151616198089855746956417327335863062313508448962070079556771505488834850268443074447050900136188465747960571588000290176538523103872598650410667971732020618778815356776712130436918690049732567519257030829025800585656280081816997116923387713590510223360
+
+def val (h : Bool) (j : ℕ) : ℕ := ((packed h >>> (32*j)) % 4294967296)
+
+def correct (h : Bool) (j : ℕ) : Prop :=
+  val h (j+1) ≤ val h j ∧
+  (if start (!h)+25 ≤ j then
+    val (!h) (j-25) ≤ (val h j-val h (j+1))*(j-25)
+   else 4000000 ≤ val h j-val h (j+1)) ∧
+  (175 ≤ j → val h j*(j+1)^2 ≤ 14000000000)
+
+instance (h : Bool) (j : ℕ) : Decidable (correct h j) := by unfold correct; infer_instance
+
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 2000000 in
+theorem certified :
+    ∀ j ∈ List.range 200, (25 ≤ j → correct true j) ∧ (50 ≤ j → correct false j) := by
+  decide +kernel
+
+theorem knot_ok (hj : start h ≤ j) (hu : j < 200) : correct h j := by
+  have he := certified j (List.mem_range.mpr hu)
+  cases h
+  · exact he.2 hj
+  · exact he.1 hj
+
+theorem val_end (h : Bool) : val h 200 = 312500 := by cases h <;> decide +kernel
+
+theorem val_target : val false 52 ≤ 202000000 := by decide +kernel
+
+def node (h : Bool) (j : ℕ) : ℝ := (val h j:ℝ) / 100000000
+
+def drop (h : Bool) (j : ℕ) := node h j - node h (j+1)
+
+theorem node_nn (h : Bool) (j : ℕ) : 0 ≤ node h j := by unfold node; positivity
+
+theorem node_end (h : Bool) : node h 200 = 1/320 := by norm_num [node,val_end]
+
+theorem drop_nn (hj : start h ≤ j) (hu : j < 200) : 0 ≤ drop h j := by
+  rw [drop,sub_nonneg,node,node]
+  exact div_le_div_of_nonneg_right (by exact_mod_cast (knot_ok hj hu).1) (by positivity)
+
+theorem drop_triv (hj : start h ≤ j) (hu : j < 200) (he : j < start (!h)+25) :
+    1/25 ≤ drop h j := by
+  have hl := (knot_ok hj hu).2.1
+  rw [if_neg (not_le.mpr he)] at hl
+  have hv : (val h (j+1):ℝ) + 4000000 ≤ val h j := by
+    exact_mod_cast (show val h (j+1) + 4000000 ≤ val h j by omega)
+  unfold drop node
+  linarith only [hv]
+
+theorem drop_big (hj : start h ≤ j) (hu : j < 200) (he : start (!h)+25 ≤ j) :
+    node (!h) (j-25) ≤ drop h j * (j-25:ℝ) := by
+  have hl := (knot_ok hj hu).2.1
+  rw [if_pos he] at hl
+  have ha : (val (!h) (j-25):ℝ) ≤ ↑(val h j - val h (j+1)) * ↑(j-25) := by
+    exact_mod_cast hl
+  rw [Nat.cast_sub (knot_ok hj hu).1,Nat.cast_sub (by omega : 25 ≤ j)] at ha
+  unfold drop node
+  push_cast at ha
+  linarith only [ha]
+
+theorem node_tail (hj : 175 ≤ j) (hu : j < 200) (h : Bool) :
+    node h j * (j+1:ℝ)^2 ≤ 140 := by
+  have ht : start h ≤ j := by unfold start; split <;> omega
+  have he : (val h j:ℝ)*(j+1:ℝ)^2 ≤ 14000000000 := by
+    exact_mod_cast (knot_ok ht hu).2.2 hj
+  unfold node
+  linarith only [he]
+
+theorem node_target : node false 52 ≤ 2.02 := by
+  have hl : (val false 52:ℝ) ≤ 202000000 := by exact_mod_cast val_target
+  unfold node
+  linarith only [hl]
+
+theorem start_small (h : Bool) : start h ≤ 50 := by cases h <;> decide
+
+theorem start_big (h : Bool) : 25 ≤ start h := by cases h <;> decide
+
+
+def profile (h : Bool) (x : ℝ) : ℝ :=
+  if x < 200 then node h ⌊x⌋₊ - (x-⌊x⌋₊)*drop h ⌊x⌋₊ else 125/x^2
+
+theorem profile_nat (h : Bool) (hj : j ≤ 200) : profile h j = node h j := by
+  rcases hj.eq_or_lt with rfl|hl
+  · rw [node_end]
+    norm_num [profile]
+  rw [profile,if_pos (by exact_mod_cast hl : (j:ℝ) < 200),Nat.floor_natCast,sub_self,zero_mul,sub_zero]
+
+theorem profile_tail (h : Bool) (hx : 200 ≤ x) : profile h x = 125/x^2 :=
+  if_neg (not_lt.mpr hx)
+
+theorem profile_line (h : Bool) (hj : j < 200) (hx : j ≤ x) (hy : x ≤ (j:ℝ)+1) :
+    profile h x = node h j - (x-j)*drop h j := by
+  rcases hy.eq_or_lt with rfl|hl
+  · have he := profile_nat h (show j+1 ≤ 200 from hj)
+    rw [Nat.cast_add,Nat.cast_one] at he
+    rw [he,drop]
+    ring
+  have ha : (j:ℝ)+1 ≤ 200 := by exact_mod_cast hj
+  rw [profile,if_pos (hl.trans_le ha),(Nat.floor_eq_iff (le_trans (Nat.cast_nonneg _) hx)).mpr ⟨hx,hl⟩]
+
+theorem low_step (hx : start h ≤ x) (hv : x ≤ v) (hy : v ≤ (k:ℝ)) (hk : k ≤ 200)
+    (hs : ∀ j : ℕ, start h ≤ j → j < 200 → (j:ℝ) ≤ v → t ≤ drop h j) :
+    (v-x)*t ≤ profile h x - profile h v := by
+  induction k generalizing v with
+  | zero => simp at hy; linarith [show (25:ℝ) ≤ start h by exact_mod_cast start_big h]
+  | succ k ih =>
+    rw [Nat.cast_add,Nat.cast_one] at hy
+    rcases le_total v (k:ℝ) with he|he
+    · exact ih hv he (by omega) hs
+    have step {y : ℝ} (hl : (k:ℝ) ≤ y) (hu : y ≤ v) (ht : start h ≤ k) :
+        (v-y)*t ≤ profile h y - profile h v := by
+      rw [profile_line h hk hl (hu.trans hy),profile_line h hk he hy]
+      linarith only [mul_le_mul_of_nonneg_left (hs k ht hk he) (sub_nonneg.mpr hu)]
+    rcases le_total x (k:ℝ) with hu|hu
+    · have ht : start h ≤ k := by exact_mod_cast hx.trans hu
+      have hh := ih hu le_rfl (by omega) (fun j hj hl hr => hs j hj hl (hr.trans he))
+      linarith only [hh,step le_rfl he ht]
+    by_cases ht : start h ≤ k
+    · exact step hu hv ht
+    have hz : (k:ℝ)+1 ≤ start h := by exact_mod_cast (show k+1 ≤ start h by omega)
+    rw [show x = v by linarith,sub_self,sub_self,zero_mul]
+
+end
+end Linear
+
+
+
+end A262954

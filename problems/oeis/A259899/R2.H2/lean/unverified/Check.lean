@@ -1,0 +1,24 @@
+import FinalBig
+open Complex Real Finset
+#check Complex.exp_neg
+#check Complex.exp_nat_mul
+#check Complex.exp_int_mul
+#check Complex.exp_two_pi_mul_I
+#check Complex.exp_eq_one_iff
+#check Complex.norm_exp_ofReal_mul_I
+#check Complex.norm_exp_sub_one_eq
+#check Complex.norm_exp_sub_exp
+#check Complex.conj_exp
+#check Complex.mul_conj
+#check Complex.sq_norm
+#check Real.mul_le_sin
+#check Real.two_div_pi_mul_le_sin
+#check Finset.sum_mul_sq_le_sq_mul_sq
+#check Finset.sum_sq_le_card_mul_sum_sq
+#check Finset.sum_range_add
+#check geom_sum_mul
+#check abs_sub_round
+#check Complex.ofReal_sum
+#check Complex.re_sum
+#check Complex.abs_re_le_norm
+#check Complex.normSq_eq_norm_sq

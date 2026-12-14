@@ -1,0 +1,20 @@
+import Affine
+import Complementary
+import Restricted
+import Discriminant
+import FamilyObstruction
+import QuadraticAxis
+import MoreFamilies
+import SixthPowers
+import RootBounds
+
+#print axioms FourPositiveCubes.no_primitive_affine_family
+#print axioms FourPositiveCubes.no_integer_plane_101
+#print axioms FourPositiveCubes.integer_plane_discriminant
+#print axioms FourPositiveCubes.seven_coverage_counterexample
+#print axioms FourPositiveCubes.quadratic_primary_rigidity
+#print axioms FourPositiveCubes.norm_three_sector
+#print axioms FourPositiveCubes.sixth_powers
+#print axioms FourPositiveCubes.nonterm_sixth_power_free
+#print axioms FourPositiveCubes.roots_total_bounds
+#print axioms FourPositiveCubes.no_double_total_for_prime

@@ -1,0 +1,26 @@
+import FullR3
+open Finset Real
+#check Nat.succ_div
+#check Nat.add_one_div
+#check Nat.divisors
+#check Nat.divisors_eq_filter
+#check Finset.sum_Icc_succ_top
+#check Finset.sum_Icc_succ_bot
+#check Finset.sum_Ico_succ_top
+#check Chebyshev.psi_le_const_mul_self
+#check Chebyshev.psi
+#check Chebyshev.psi_eq_sum_Icc
+#check Real.log_le_sub_one_of_pos
+#check Real.log_pos
+#check Real.log_two_gt_d9
+#check Real.log_two_lt_d9
+#check Real.log_le_iff_le_exp
+#check Real.log_div
+#check Real.log_le_sub_one_of_pos
+#check Real.log_div_le_sub
+#check ZMod.χ₄_nat_mod_four
+#check Real.log_le_log
+#check Finset.sum_Icc_sub_sum_Icc
+#check Finset.sum_Ico_sub_sum_Ico
+#check Finset.sum_Ico_add
+#check Finset.sum_Icc_add_sum_Ioc

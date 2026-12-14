@@ -1,0 +1,17 @@
+import Mathlib
+#check Nat.find_min
+#check Nat.find_spec
+#check Nat.primeSeven
+#check Nat.prime_seven
+#check Nat.Prime.dvd_mul
+#check Nat.coprime_primes
+#check Nat.Coprime.mul_dvd_of_dvd_of_dvd
+#check Nat.le_of_dvd
+#check Nat.minFac_le
+#check Nat.Prime.eq_one_or_self_of_dvd
+#check Nat.prime_dvd_prime_iff_eq
+#check Set.Finite.bddAbove
+#check Finset.exists_le_of_forall_mem_exists
+#check Set.Finite.exists_le
+#check Set.Finite.bddAbove_image
+#check Finset.le_sup

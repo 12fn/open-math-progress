@@ -1,0 +1,26 @@
+import FullR4
+open Polynomial Finset
+#check derivative_rootMultiplicity_of_root_of_mem_nonZeroDivisors
+#check derivative_ne_zero_of_rootMultiplicity_ne_zero
+#check eval_iterate_derivative_rootMultiplicity
+#check rootMultiplicity_mul
+#check rootMultiplicity_pos
+#check count_roots
+#check Multiset.sum_count_le_card
+#check Multiset.toFinset_sum_count_eq
+#check Multiset.toFinset_sum_count_eq_card
+#check natDegree_derivative_le
+#check natDegree_sum_le_of_forall_le
+#check natDegree_pow
+#check natDegree_X_pow
+#check derivative_pow
+#check derivative_pow_succ
+#check derivative_sum
+#check FiniteField.pow_card
+#check FiniteField.pow_card_sub_one_eq_one
+#check Fintype.exists_ne_map_eq_of_card_lt
+#check CharP.cast_eq_zero
+#check CharP.cast_eq_zero_iff
+#check mem_nonZeroDivisors_iff_ne_zero
+#check coeff_X_pow_mul
+#check coeff_X_pow_mul'

@@ -1,0 +1,17 @@
+import Mathlib
+#check Finset.sum_powerset_insert
+#check Finset.Icc_succ_right
+#check Finset.Icc_add_one_right
+#check Finset.Icc_eq_insert_Ico
+#check Nat.Icc_succ_right
+#check Multiset.toFinset_val
+#check Multiset.toFinset_val_eq
+#check Multiset.toFinset_sum
+#check Finset.card_bij
+#check Finset.sum_ite_irrel
+#check Finset.sum_boole
+#check Finset.sum_ite_eq
+#check Set.ncard_union_eq
+#check Set.ncard_congr
+#check Set.ncard_coe_Finset
+#check strictMono_nat_of_lt_succ

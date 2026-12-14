@@ -1,0 +1,23 @@
+import Atrim
+open Finset Nat ArithmeticFunction
+#check Nat.Prime.dvd_finset_prod_iff
+#check Finset.dvd_lcm
+#check Finset.lcm_dvd_prod
+#check Finset.exists_max_image
+#check Finset.sum_biUnion
+#check Finset.sum_image
+#check Finset.prod_one_add
+#check Finset.disjoint_left
+#check Finset.union_sdiff_of_subset
+#check Nat.Coprime.disjoint_primeFactors
+#check Nat.coprime_of_dvd
+#check Nat.primeFactors_prod
+#check Nat.prod_primeFactors_of_squarefree
+#check Nat.squarefree_prod_of_pairwise_coprime
+#check Nat.factorization_prod
+#check Nat.squarefree_prod_primes
+#check Nat.squarefree_iff_primeFactors_prod
+#check Nat.prod_primeFactors_dvd
+#check Nat.Coprime.of_dvd
+#check Finset.prod_sdiff
+#check Nat.Prime.coprime_iff_not_dvd

@@ -1,0 +1,17 @@
+import Mathlib
+#check Int.isSquare_iff_exists_sq
+#check Rat.isSquare_intCast_iff
+#check Rat.isSquare_natCast_iff
+#check Int.isSquare_natCast_iff
+#check Int.natAbs_mul
+#check Int.natAbs_sq
+#check Int.natAbs_dvd
+#check Int.natCast_natAbs
+#check Int.ModEq.pow
+#check Int.ModEq.mul_left
+#check Int.emod_add_mul_ediv
+#check Nat.Prime.dvd_mul
+#check ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_three
+#check ZMod.exists_sq_eq_neg_two_iff
+#check Nat.prime_iff
+#check ZMod.natCast_eq_zero_iff

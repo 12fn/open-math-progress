@@ -1,0 +1,15 @@
+import Mathlib
+#check Nat.Prime.coprime_iff_not_dvd
+#check Nat.Coprime.symm
+#check Nat.gcd_rec
+#check Nat.gcd_add_mul_right_right
+#check Nat.gcd_add_mul_right_left
+#check Nat.gcd_le_left
+#check Nat.gcd_pos_of_pos_left
+#check Int.natAbs_sub_of_nonneg
+#check Int.natAbs_natCast_sub_natCast_of_ge
+#check Nat.not_dvd_of_pos_of_lt
+#check Set.infinite_of_forall_exists_gt
+#check Set.infinite_of_not_bddAbove
+#check Set.infinite_of_forall_exists_ge
+#check Nat.le_induction

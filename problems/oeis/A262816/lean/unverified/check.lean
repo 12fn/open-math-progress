@@ -1,0 +1,12 @@
+import Mathlib
+#check Set.nonempty_of_ncard_ne_zero
+#check Set.nonempty_of_ncard_pos
+#check Set.ncard_pos
+#check Int.natAbs_of_nonneg
+#check Int.natAbs_sq
+#check Int.natCast_natAbs
+#check Int.sq_abs
+#check ZMod.intCast_eq_zero_iff_dvd
+#check Int.emod_add_mul_ediv
+#check Int.ediv_mul_cancel
+#check Int.mul_ediv_cancel'

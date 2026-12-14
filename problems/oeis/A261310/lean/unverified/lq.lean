@@ -1,0 +1,10 @@
+import Mathlib
+#check Nat.log_mono_right
+#check Nat.log_le_iff_le_pow
+#check Nat.pow_log_le_self
+#check Nat.lt_pow_succ_log_self
+#check Nat.le_log_iff_pow_le
+#check Nat.pow_le_of_le_log
+#check Nat.pow_le_pow_iff_right
+#check Nat.pow_le_pow_iff_left
+#check Nat.log2_eq_log_two

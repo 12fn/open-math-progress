@@ -1,0 +1,256 @@
+import Mathlib
+namespace OMA.S_oeis_a261310
+
+/-- The sequence A261310: `a 1 = 1` and `a (n + 1) = |a n - gcd (a n) (10 * n + 9)|` for `n ≥ 1`. -/
+def a : ℕ → ℕ
+  | 0 => 1
+  | n + 1 => if n = 0 then 1 else Int.natAbs ((a n : ℤ) - (Nat.gcd (a n) (10 * n + 9) : ℤ))
+end OMA.S_oeis_a261310
+open OMA.S_oeis_a261310
+
+namespace ZeroSpacing
+
+def X (t : ℕ) := 10 * t + 9
+def C (t : ℕ) := X t + 10 * a t
+def r (c : ℕ) := if 3 ∣ c then 4 else 0
+
+theorem step {t : ℕ} (ht : 1 ≤ t) (hv : 0 < a t) :
+    a (t+1) + Nat.gcd (a t) (X t) = a t := by
+  have h := Nat.gcd_le_left (X t) hv
+  unfold X at *
+  rw [a.eq_2, if_neg (by omega), ← Int.natCast_sub h]
+  simpa using Nat.sub_add_cancel h
+
+theorem reset {t : ℕ} (ht : 1 ≤ t) (hv : a t = 0) : a (t+1) = X t := by
+  rw [a.eq_2, if_neg (by omega), hv]
+  simp only [Nat.gcd_zero_left, Nat.cast_zero, zero_sub, Int.natAbs_neg, Int.natAbs_natCast]
+  rfl
+
+theorem charge {t g c : ℕ} (h : 1 < g) (hd : g ∣ X t)
+    (he : c + 10*g = C t + 10) (hc : g ∣ C t) :
+    7 + r c ≤ g + r (C t) := by
+  have h2 : g ≠ 2 := by rintro rfl; unfold X at hd; omega
+  have h4 : g ≠ 4 := by rintro rfl; unfold X at hd; omega
+  have h5 : g ≠ 5 := by rintro rfl; unfold X at hd; omega
+  have h6 : g ≠ 6 := by rintro rfl; unfold X at hd; omega
+  have h8 : g ≠ 8 := by rintro rfl; unfold X at hd; omega
+  have h10 : g ≠ 10 := by rintro rfl; unfold X at hd; omega
+  have h3 : g = 3 ∨ g = 9 → 3 ∣ C t := by
+    rintro (rfl | rfl) <;> omega
+  unfold r
+  split_ifs <;> omega
+
+theorem dec_mod {u q : ℕ} (hq : 1 < q) (h : ¬ q ∣ (u+1)) :
+    (u+1) % q = u % q + 1 := by
+  rw [← Nat.mod_add_mod]
+  have hlt := Nat.mod_lt u (show 0 < q by omega)
+  apply Nat.mod_eq_of_lt
+  by_contra hge
+  apply h
+  apply Nat.dvd_of_mod_eq_zero
+  rw [← Nat.mod_add_mod, show u % q + 1 = q by omega, Nat.mod_self]
+
+theorem budget {b : ℕ} (hb : 1 ≤ b) (hz : a b = 0)
+    {t : ℕ} (ht : b + 1 ≤ t) (hn : ∀ i, b < i → i < t → a i ≠ 0) :
+    ∀ q, 1 < q → q ∣ C t →
+    13*(t-(b+1)) + 7*a t + r (C t) + 6*(a t % q) ≤ 7*X b + 4 + 6*(q-1) := by
+  induction t, ht using Nat.le_induction with
+  | base =>
+    intro q hq _
+    rw [reset hb hz]
+    have := Nat.mod_lt (X b) (show 0 < q by omega)
+    unfold r
+    split <;> omega
+  | succ t ht ih =>
+    specialize ih (fun i hi hit => hn i hi (by omega))
+    let g := Nat.gcd (a t) (X t)
+    have hp : 0 < a t := Nat.pos_of_ne_zero (hn t ht (by omega))
+    have hg : 0 < g := Nat.gcd_pos_of_pos_left _ hp
+    have hs : a (t+1) + g = a t := step (by omega) hp
+    have he : C (t+1) + 10*g = C t + 10 := by unfold C X; omega
+    have hx : g ∣ X t := Nat.gcd_dvd_right _ _
+    have hv : g ∣ a t := Nat.gcd_dvd_left _ _
+    have hc : g ∣ C t := dvd_add hx (dvd_mul_of_dvd_right hv 10)
+    intro q hq hd
+    by_cases hu : g = 1
+    · have eq : C (t+1) = C t := by omega
+      rw [eq] at hd ⊢
+      have hnd : ¬ q ∣ a t := by
+        intro h
+        have hX := (Nat.dvd_add_iff_left (dvd_mul_of_dvd_right h 10)).mpr hd
+        have hh : q ∣ g := Nat.dvd_gcd h hX
+        rw [hu] at hh
+        have := Nat.eq_one_of_dvd_one hh
+        omega
+      rw [hu] at hs
+      have hmod := dec_mod (u := a (t+1)) hq (hs.symm ▸ hnd)
+      rw [hs] at hmod
+      specialize ih q hq hd
+      omega
+    · have hgt : 1 < g := by omega
+      have hr := charge hgt hx he hc
+      specialize ih g hgt hc
+      rw [Nat.mod_eq_zero_of_dvd hv] at ih
+      have := Nat.mod_lt (a (t+1)) (show 0 < q by omega)
+      omega
+
+theorem small_gap {b n : ℕ} (hb : 1 ≤ b) (hz : a b = 0)
+    (ht : b < n) (hn : ∀ i, b < i → i < n → a i ≠ 0)
+    (hzero : a n = 0) (hcomp : ¬ (X n).Prime) :
+    13*(n-(b+1)) + 2 + r (X n) ≤ 7*X b + 6*(X n).sqrt := by
+  have hs := Nat.le_sqrt'.mpr (Nat.minFac_sq_le_self (show 0 < X n by unfold X; omega) hcomp)
+  have hp := (Nat.minFac_prime (show X n ≠ 1 by unfold X; omega)).one_lt
+  have hc : C n = X n := by simp [C, hzero]
+  have h := budget hb hz ht hn (X n).minFac hp (hc.symm ▸ Nat.minFac_dvd (X n) : (X n).minFac ∣ C n)
+  rw [hc, hzero] at h
+  omega
+
+
+theorem smaller {t : ℕ} (ht : 1 ≤ t) : a t < X t := by
+  induction t, ht using Nat.le_induction with
+  | base => decide
+  | succ t ht ih =>
+    by_cases hz : a t = 0
+    · rw [reset ht hz]; unfold X; omega
+    · have := step ht (Nat.pos_of_ne_zero hz)
+      unfold X at *
+      omega
+
+theorem terminal_big {n p : ℕ} (hn : 6 ≤ n) (hp : 1 < p) (hl : 2*p ≤ n)
+    (hd : p ∣ X n) (hrough : ∀ d, 1 < d → d < p → ¬ d ∣ X (n-1))
+    (hz : a n = 0) : 1 < a (n-1) := by
+  by_contra! hsmall
+  have back (j : ℕ) (hj : 1 ≤ j) (hjp : j ≤ p) : a (n-j) = j := by
+    induction j, hj using Nat.le_induction with
+    | base =>
+      by_contra hne
+      have h0 : a (n-1) = 0 := by omega
+      have := reset (by omega) h0
+      rw [show n-1+1=n by omega, hz] at this
+      unfold X at this
+      omega
+    | succ j hj ih =>
+      specialize ih (by omega)
+      let t := n-(j+1)
+      have ht : 1 ≤ t := by unfold t; omega
+      have hnext : a (t+1) = j := by rw [show t+1=n-j by unfold t; omega, ih]
+      have hv : 0 < a t := by
+        by_contra! he
+        have := reset ht (by omega)
+        unfold X t at *
+        omega
+      let z := (a t).gcd (X t)
+      have he : a (t+1) + z = a t := step ht hv
+      rw [hnext] at he
+      have hpz : 0 < z := Nat.gcd_pos_of_pos_left _ hv
+      have hjz : z ∣ j := (Nat.dvd_add_iff_left (dvd_refl z)).mpr
+        (by rw [he]; exact Nat.gcd_dvd_left _ _)
+      have hzj := Nat.le_of_dvd hj hjz
+      have hdz : z ∣ X (n-1) := by
+        rw [show X (n-1) = X t + 10*j by unfold X t; omega]
+        exact dvd_add (Nat.gcd_dvd_right _ _) (dvd_mul_of_dvd_right hjz 10)
+      have heq : z = 1 := by
+        by_contra hneq
+        exact hrough z (by omega) (by omega) hdz
+      change a t = _
+      omega
+  have hb := back p (by omega) le_rfl
+  have h1 := back (p-1) (by omega) (by omega)
+  have hh := step (t := n-p) (by omega) (by omega)
+  rw [show n-p+1=n-(p-1) by omega, hb, h1] at hh
+  have hd' : p ∣ X (n-p) := by
+    rw [show X (n-p) = X n - 10*p by unfold X; omega]
+    exact Nat.dvd_sub hd (dvd_mul_left _ _)
+  rw [Nat.gcd_eq_left hd'] at hh
+  omega
+
+theorem terminal_condition {n p : ℕ} (hn : 6 ≤ n) (hp : 1 < p) (hl : 2*p ≤ n)
+    (hd : p ∣ X n) (hrough : ∀ d, 1 < d → d < p → ¬ d ∣ X (n-1))
+    (hz : a n = 0) :
+    ∃ d, 1 < d ∧ d < X (n-1) ∧ d ∣ X (n-1) ∧ (d+1).Coprime (X (n-2)) := by
+  have hd1 := terminal_big hn hp hl hd hrough hz
+  have hs := step (t := n-1) (by omega) (by omega)
+  rw [show n-1+1=n by omega, hz, zero_add] at hs
+  have hdd : a (n-1) ∣ X (n-1) := by rw [← hs]; exact Nat.gcd_dvd_right _ _
+  refine ⟨a (n-1), hd1, smaller (by omega), hdd, ?_⟩
+  have hv : 0 < a (n-2) := by
+    by_contra! hneg
+    have hh := reset (t := n-2) (by omega) (by omega)
+    rw [show n-2+1=n-1 by omega] at hh
+    rw [hh] at hdd
+    have h10 : X (n-2) ∣ 10 := by
+      rw [show X (n-1) = X (n-2) + 10 by unfold X; omega] at hdd
+      exact (Nat.dvd_add_iff_right (dvd_refl _)).mpr hdd
+    have := Nat.le_of_dvd (by decide : 0 < 10) h10
+    unfold X at this
+    omega
+  let z := (a (n-2)).gcd (X (n-2))
+  have he : a (n-2+1) + z = a (n-2) := step (by omega) hv
+  rw [show n-2+1=n-1 by omega] at he
+  have hd' : z ∣ a (n-1) := (Nat.dvd_add_iff_left (dvd_refl z)).mpr
+    (by rw [he]; exact Nat.gcd_dvd_left _ _)
+  have hx := hd'.trans hdd
+  have hz' : z ∣ X (n-2) := Nat.gcd_dvd_right _ _
+  have h10 : z ∣ 10 := by
+    have := Nat.dvd_sub hx hz'
+    rwa [show X (n-1)-X (n-2)=10 by unfold X; omega] at this
+  have h9 := (Nat.dvd_add_iff_right (dvd_mul_of_dvd_left h10 (n-2))).mpr hz'
+  have h1 : z = 1 := Nat.eq_one_of_dvd_one (Nat.dvd_sub h10 h9)
+  rw [h1] at he
+  rw [he]
+  exact h1
+
+theorem exclude_residue (m : ℕ) (hp : (9660*m+1103).Prime) :
+    a (12558*m+1434) ≠ 0 := by
+  let n := 12558*m+1434
+  let q := 9660*m+1103
+  have hn : 6 ≤ n := by unfold n; omega
+  have h3 : 3 ∣ X n := by unfold X n; omega
+  have h13 : Nat.Prime 13 := by decide
+  have hq : Nat.Prime q := hp
+  have hx : X (n-1) = 13*q := by unfold X n q; omega
+  have h7 : 7 ∣ X (n-2) := by unfold X n; omega
+  have h23 : 23 ∣ X (n-2) := by unfold X n; omega
+  intro hz
+  have hrough : ∀ d, 1 < d → d < 3 → ¬ d ∣ X (n-1) := by
+    intro d h h'
+    rw [show d=2 by omega]
+    unfold X
+    omega
+  obtain ⟨d, hd, hd', hdvd, hc⟩ := terminal_condition hn (by decide : 1 < 3) hn h3 hrough hz
+  rw [hx] at hdvd hd'
+  obtain ⟨x,y,hdx,hdy,hxy⟩ := Nat.dvd_mul.mp hdvd
+  have hcases : d = 13 ∨ d = q := by
+    rcases (Nat.dvd_prime h13).mp hdx with rfl|rfl <;>
+      rcases (Nat.dvd_prime hq).mp hdy with rfl|rfl <;> omega
+  rcases hcases with rfl | rfl
+  · have := Nat.dvd_gcd (show 7 ∣ 13+1 by decide) h7
+    rw [hc.gcd_eq_one] at this
+    omega
+  · have := Nat.dvd_gcd (show 23 ∣ q+1 by unfold q; omega) h23
+    rw [hc.gcd_eq_one] at this
+    omega
+
+
+theorem arbitrarily_large_exclusions (N : ℕ) :
+    ∃ n > N, n % 2 = 0 ∧ ¬ (X n).Prime ∧ ¬ (X (n-1)).Prime ∧ a n ≠ 0 := by
+  obtain ⟨q,hq,hp,he⟩ := Nat.forall_exists_prime_gt_and_modEq N
+    (by decide : 9660 ≠ 0) (by decide : Nat.Coprime 1103 9660)
+  unfold Nat.ModEq at he
+  let m := q / 9660
+  have hm : q = 9660*m+1103 := by unfold m; omega
+  refine ⟨12558*m+1434, by omega, by omega, ?_, ?_, exclude_residue m (hm ▸ hp)⟩
+  · intro h
+    have h3 : 3 ∣ X (12558*m+1434) := by unfold X; omega
+    have := (Nat.dvd_prime h).mp h3
+    unfold X at *
+    omega
+  · intro h
+    have h13 : 13 ∣ X (12558*m+1434-1) := by unfold X; omega
+    have := ((Nat.dvd_prime h).mp h13).resolve_left (by decide)
+    clear * - this
+    change 13 = 10 * (12558 * m + 1434 - 1) + 9 at this
+    omega
+
+
+#print axioms ZeroSpacing.arbitrarily_large_exclusions
