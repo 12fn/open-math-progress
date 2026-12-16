@@ -40,6 +40,9 @@ The target requires a prime in every unbounded digit-addition orbit starting at 
 
 First error
 
-> unknown module prefix 'Plausible'
+> 'change' tactic failed, pattern
+>   (n + (Nat.digits 10 n).sum) % 3 = 0 ↔ n % 3 = 0
+> is not definitionally equal to target
+>   3 ∣ f n ↔ 3 ∣ n
 
 No named theorems or lemmas found.

@@ -42,3 +42,7 @@ DEAD END: Sun's Conjecture 1.2(ii) (JNT) plus an exact a(n) = 1 list. 24n + 4 = 
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a254668.lean`](unfiled/oeis-a254668.lean) · unfiled · Proof attempt for A254668: Number of ways to write n as the sum of a square, a second pentagonal number, and a hexagonal number. · `type_of% @OMA.S_oeis_a254668.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

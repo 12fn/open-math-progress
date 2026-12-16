@@ -34,4 +34,8 @@ No surviving summary.
 
 ## Lemma index
 
-No Lean declarations published.
+No separate attempt declarations.
+
+## Beaten and unfiled work
+
+- [`oeis-a271824.lean`](unfiled/oeis-a271824.lean) · unfiled · Proof attempt for A271824: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with (x+2*y)^2 + 8*z^2 + 40*w^2 a square, where x is a positive integer · `type_of% @OMA.S_oeis_a271824.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

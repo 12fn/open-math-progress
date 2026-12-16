@@ -116,3 +116,7 @@ OMA.S_oeis_a005843.target_implies_prime_pairs (h : OMA.S_oeis_a005843.Target) (n
 OMA.S_oeis_a005843.target_implies_binary_goldbach (h : OMA.S_oeis_a005843.Target) (m : ℕ) :
   2 < m → Even m → ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ m = p + q
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a005843.lean`](unfiled/oeis-a005843.lean) · unfiled · Proof attempt for A005843: The nonnegative even numbers: a(n) = 2n. · `type_of% @OMA.S_oeis_a005843.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

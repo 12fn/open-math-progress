@@ -26,7 +26,7 @@ Status · **abandoned**
 
 No surviving summary.
 
-**Lean files.** [`2026-12-14-01-check.lean`](lean/unverified/2026-12-14-01-check.lean), [`2026-12-14-01-more.lean`](lean/unverified/2026-12-14-01-more.lean), [`2026-12-14-01-Salvage.lean`](lean/2026-12-14-01-Salvage.lean)
+**Lean files.** [`2026-12-14-01-check.lean`](lean/2026-12-14-01-check.lean), [`2026-12-14-01-more.lean`](lean/unverified/2026-12-14-01-more.lean), [`2026-12-14-01-Salvage.lean`](lean/2026-12-14-01-Salvage.lean)
 
 ### Attempt 2
 
@@ -58,17 +58,13 @@ The equivalence is proved in `A270390.conjectureB_iff`. The missing step is infi
 
 - 2026-12-14T10:37:58Z · released · 3m
 
-**Lean files.** [`2026-12-14-02-Salvage.lean`](lean/2026-12-14-02-Salvage.lean), [`2026-12-14-02-test.lean`](lean/unverified/2026-12-14-02-test.lean)
+**Lean files.** [`2026-12-14-02-Salvage.lean`](lean/2026-12-14-02-Salvage.lean), [`2026-12-14-02-test.lean`](lean/2026-12-14-02-test.lean)
 
 ## Lemma index
 
-### [`2026-12-14-01-check.lean`](lean/unverified/2026-12-14-01-check.lean)
+### [`2026-12-14-01-check.lean`](lean/2026-12-14-01-check.lean)
 
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.
 
@@ -78,7 +74,7 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Matrix.pow_apply`
 
 No named theorems or lemmas found.
 
@@ -194,61 +190,54 @@ A270390.conjectureB_iff :
   {n | 0 < n ∧ A270390.PrimitivePower n}.Infinite ↔ {n | 0 < n ∧ (2 ^ n - 1).gcd (5 ^ n - 1) = 1}.Infinite
 ```
 
-### [`2026-12-14-02-test.lean`](lean/unverified/2026-12-14-02-test.lean)
+### [`2026-12-14-02-test.lean`](lean/2026-12-14-02-test.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `power_entries` · line 14 · unverified · axioms unavailable
+- `A270390.power_entries` · line 14 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_entries (n : ℕ) :
-    ∃ x y : ℤ, A ^ n = !![x, y; y, x] ∧ x + y = 10 ^ n ∧ x - y = 2 ^ n
+A270390.power_entries (n : ℕ) : ∃ x y, A270390.A ^ n = !![x, y; y, x] ∧ x + y = 10 ^ n ∧ x - y = 2 ^ n
 ```
 
-- `cast_pow_sub_one` · line 34 · unverified · axioms unavailable
+- `A270390.cast_pow_sub_one` · line 34 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cast_pow_sub_one (d b n : ℕ) (hb : 0 < b) :
-    d ∣ b ^ n - 1 ↔ (d : ℤ) ∣ (b : ℤ) ^ n - 1
+A270390.cast_pow_sub_one (d b n : ℕ) (hb : 0 < b) : d ∣ b ^ n - 1 ↔ ↑d ∣ ↑b ^ n - 1
 ```
 
-- `entries_dvd_gcd` · line 39 · unverified · axioms unavailable
+- `A270390.entries_dvd_gcd` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem entries_dvd_gcd (n d : ℕ) (h : ∀ i j, (d : ℤ) ∣ (A ^ n - 1) i j) :
-    d ∣ Nat.gcd (2 ^ n - 1) (5 ^ n - 1)
+A270390.entries_dvd_gcd (n d : ℕ) (h : ∀ (i j : Fin 2), ↑d ∣ (A270390.A ^ n - 1) i j) : d ∣ (2 ^ n - 1).gcd (5 ^ n - 1)
 ```
 
-- `cancel_two` · line 63 · unverified · axioms unavailable
+- `A270390.cancel_two` · line 63 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cancel_two {n : ℕ} (hn : 0 < n) {d z : ℤ}
-    (hd : d ∣ 2 ^ n - 1) (hz : d ∣ 2 * z) : d ∣ z
+A270390.cancel_two {n : ℕ} (hn : 0 < n) {d z : ℤ} (hd : d ∣ 2 ^ n - 1) (hz : d ∣ 2 * z) : d ∣ z
 ```
 
-- `gcd_dvd_entries` · line 71 · unverified · axioms unavailable
+- `A270390.gcd_dvd_entries` · line 71 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem gcd_dvd_entries {n d : ℕ} (hn : 0 < n)
-    (h : d ∣ Nat.gcd (2 ^ n - 1) (5 ^ n - 1)) :
-    ∀ i j, (d : ℤ) ∣ (A ^ n - 1) i j
+A270390.gcd_dvd_entries {n d : ℕ} (hn : 0 < n) (h : d ∣ (2 ^ n - 1).gcd (5 ^ n - 1)) (i j : Fin 2) :
+  ↑d ∣ (A270390.A ^ n - 1) i j
 ```
 
-- `primitive_iff` · line 95 · unverified · axioms unavailable
+- `A270390.primitive_iff` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem primitive_iff {n : ℕ} (hn : 0 < n) :
-    PrimitivePower n ↔ Nat.gcd (2 ^ n - 1) (5 ^ n - 1) = 1
+A270390.primitive_iff {n : ℕ} (hn : 0 < n) : A270390.PrimitivePower n ↔ (2 ^ n - 1).gcd (5 ^ n - 1) = 1
 ```
 
-- `conjectureB_iff` · line 103 · unverified · axioms unavailable
+- `A270390.conjectureB_iff` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem conjectureB_iff :
-    Set.Infinite {n : ℕ | 0 < n ∧ PrimitivePower n} ↔
-    Set.Infinite {n : ℕ | 0 < n ∧ Nat.gcd (2 ^ n - 1) (5 ^ n - 1) = 1}
+A270390.conjectureB_iff :
+  {n | 0 < n ∧ A270390.PrimitivePower n}.Infinite ↔ {n | 0 < n ∧ (2 ^ n - 1).gcd (5 ^ n - 1) = 1}.Infinite
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a270390.lean`](unfiled/oeis-a270390.lean) · unfiled · Proof attempt for A270390: Greatest common divisor of 2^n-1 and 5^n-1. · `type_of% @OMA.S_oeis_a270390.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

@@ -1578,3 +1578,7 @@ ShiftedEKG.via_counts
           ∃ X ≥ 19, ∀ q ≤ X, Nat.Prime q → 2 < q → (ShiftedEKG.smaller p).card < (ShiftedEKG.connectors p q X).card) :
   ShiftedEKG.Target
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a257314.lean`](unfiled/oeis-a257314.lean) · unfiled · Proof attempt for A257314: a(1) = 18; a(2) = 19; for n > 2, a(n) is the smallest number of the form prime + 16 not already used which shares a factor with a( · `type_of% @OMA.S_oeis_a257314.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

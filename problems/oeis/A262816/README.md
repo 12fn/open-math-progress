@@ -90,7 +90,7 @@ For the first B let N be any sufficiently large integer. By the prime number the
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Set.nonempty_of_ncard_pos`
 
 No named theorems or lemmas found.
 
@@ -148,3 +148,7 @@ OMA.S_oeis_a262816.two_decompositions {n : ℕ} {r c : ℤ} (hr : 0 < r) (hc : 0
                     c ^ 3 + 2 * (64 ^ 3 + 96 ^ 3) * (r ^ 6) ^ 3 + 576 * r ^ 6 * (24 * ↑n + 1) =
                       c ^ 3 + b ^ 3 + d ^ 3 + e ^ 3 + g ^ 3 + j ^ 3
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a262816.lean`](unfiled/oeis-a262816.lean) · unfiled · Proof attempt for A262816: Number of ordered ways to write n as x^3 + y^2 + z*(3*z-1)/2, where x and y are nonnegative integers, and z is a nonzero integer. · `type_of% @OMA.S_oeis_a262816.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

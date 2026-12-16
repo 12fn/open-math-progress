@@ -77,3 +77,7 @@ A365339Barrier.upper_oppermann_at_primes_of_formula
 A365339Barrier.legendre_at_primes_of_formula (h : ∀ (n : ℕ), 31957 ≤ n → OMA.S_oeis_a365339.g n = n.primeCounting + 64)
   {p : ℕ} (hp : Nat.Prime p) : ∃ q, Nat.Prime q ∧ (p - 1) ^ 2 < q ∧ q < p ^ 2
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a365339.lean`](unfiled/oeis-a365339.lean) · unfiled · Proof attempt for A365339: Length of the longest subsequence of 1,...,n on which the Euler totient function phi A000010 is nondecreasing. · `type_of% @OMA.S_oeis_a365339.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

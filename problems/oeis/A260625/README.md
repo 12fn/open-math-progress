@@ -4863,3 +4863,7 @@ FourSquares13.residual_iff_sun :
   (∀ (m : ℕ), 65536 < m → Squarefree m → m % 8 = 7 → ¬FourSquares13.EasyNorm m → FourSquares13.DivisorCover m) ↔
     FourSquares13.Sun413ii
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a260625.lean`](unfiled/oeis-a260625.lean) · unfiled · Proof attempt for A260625: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with (x+3*y+13*z)*x*y*z a square, where x is a positive integer, and y, · `type_of% @OMA.S_oeis_a260625.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

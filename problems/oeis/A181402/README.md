@@ -71,3 +71,7 @@ OMA.A181402Barrier.six_cubes_of_target_and_seven_cube_bound
   (seven : ∀ (m : ℕ), 454 < m → ∃ k ≤ 7, ∃ f, (∀ (i : Fin k), 0 < f i) ∧ ∑ i, f i ^ 3 = m) (m : ℕ) :
   10000 ≤ m → ∃ k ≤ 6, ∃ f, (∀ (i : Fin k), 0 < f i) ∧ ∑ i, f i ^ 3 = m
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a181402.lean`](unfiled/oeis-a181402.lean) · unfiled · Proof attempt for A181402: Total number of positive integers below 10^n requiring 7 positive cubes in their representation as sum of cubes. · `type_of% @OMA.S_oeis_a181402.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

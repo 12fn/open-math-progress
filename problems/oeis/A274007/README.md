@@ -34,4 +34,8 @@ No surviving summary.
 
 ## Lemma index
 
-No Lean declarations published.
+No separate attempt declarations.
+
+## Beaten and unfiled work
+
+- [`oeis-a274007.lean`](unfiled/oeis-a274007.lean) · unfiled · Proof attempt for A274007: Number of ordered ways to write n as x^5 + 2*y^5 + z*(3*z-1)/2 + w*(3*w+1)/2, where x,y,z,w are nonnegative integers. · `type_of% @OMA.S_oeis_a274007.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

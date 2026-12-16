@@ -36,6 +36,6 @@ No surviving summary.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.gcd_pow_sub_one`
 
 No named theorems or lemmas found.

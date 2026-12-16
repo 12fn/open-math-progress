@@ -1,0 +1,11 @@
+import TestA
+open Polynomial
+#check Finset.sum_le_sum_of_inj
+#check Finset.sum_Ico_eq_sum_range
+#check taylor_taylor
+#check taylor_eval
+#check hasseDeriv_one
+#check X_pow_dvd_iff
+#check map_derivative
+#check hasseDeriv_zero
+#check isCoprime_self

@@ -124,3 +124,7 @@ A292764Salvage.quadratic_discriminant_neg (z : ℝ) (hz : 1 < z) : (z - 1) ^ 2 -
 ```lean
 A292764Salvage.conjugate_modulus_lt (z : ℝ) (hz : 1 < z) : √(z * (z - 1)) < z
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a292764.lean`](beaten/oeis-a292764.lean) · beaten · Proof attempt for A292764: Minimal number of moves for the cyclic variant of Hanoi's tower for 4 pegs and n disks, with the final peg two steps away. · `type_of% @OMA.S_oeis_a292764.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Different file merged first · e5f75d2d747 gabriellignelli Sat Dec 12 00:27:12 2026 -0300 · Site reports solved by perturbedmuffin on 2026-12-09

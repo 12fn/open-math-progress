@@ -42,3 +42,7 @@ DEAD END: Yellowstone prime-order barrier. If m = a(n) is the first index with p
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a251541.lean`](unfiled/oeis-a251541.lean) · unfiled · Proof attempt for A251541: Index of first term in A098550 that is divisible by the n-th prime. · `type_of% @OMA.S_oeis_a251541.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

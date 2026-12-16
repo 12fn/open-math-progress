@@ -54,3 +54,7 @@ OMA.R_oeis_a260120_R1.h2_square_shift (h : OMA.R_oeis_a260120_R1.H2) (n : ℕ) (
 ```lean
 OMA.R_oeis_a260120_R1.h2_implies_landau (h : OMA.R_oeis_a260120_R1.H2) : {q | Nat.Prime q ∧ ∃ t, q = t ^ 2 + 1}.Infinite
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a260120.R1.H2.lean`](unfiled/oeis-a260120.R1.H2.lean) · unfiled · Proof attempt for oeis-a260120.R1.H2 · `OMA.R_oeis_a260120_R1.H2` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

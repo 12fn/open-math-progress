@@ -44,3 +44,7 @@ On R1.H1 (n <= 50): not open, but expensive. One needs kernel primality of q = P
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a248714.lean`](unfiled/oeis-a248714.lean) · unfiled · Proof attempt for A248714: a(n) = p - prime(n)#^2, where prime(n)# is the product of the first n primes and p is the smallest prime > prime(n)#^2 + 1. · `type_of% @OMA.S_oeis_a248714.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

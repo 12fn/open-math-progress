@@ -81,2665 +81,2839 @@ declarations.
 
 - 2026-12-09T09:22:09Z · released · 150m
 
-**Lean files.** [`Arithmetic.lean`](lean/unverified/Arithmetic.lean), [`AutomorphismCounts.lean`](lean/unverified/AutomorphismCounts.lean), [`AxiomAudit.lean`](lean/unverified/AxiomAudit.lean), [`Basic.lean`](lean/unverified/Basic.lean), [`BoundaryAudit.lean`](lean/unverified/BoundaryAudit.lean), [`BreakEdges.lean`](lean/unverified/BreakEdges.lean), [`BreakProbe.lean`](lean/unverified/BreakProbe.lean), [`CanonicalOne.lean`](lean/unverified/CanonicalOne.lean), [`Checks.lean`](lean/unverified/Checks.lean), [`CubeModel.lean`](lean/unverified/CubeModel.lean), [`FirstBoundary.lean`](lean/unverified/FirstBoundary.lean), [`GeneralCurvature.lean`](lean/unverified/GeneralCurvature.lean), [`InteriorCounts.lean`](lean/unverified/InteriorCounts.lean), [`IsomorphismEquivalence.lean`](lean/unverified/IsomorphismEquivalence.lean), [`LemmaIndexCheck.lean`](lean/unverified/LemmaIndexCheck.lean), [`LocalGeometry.lean`](lean/unverified/LocalGeometry.lean), [`MarkedStrips.lean`](lean/unverified/MarkedStrips.lean), [`ModuleAxiomAudit.lean`](lean/unverified/ModuleAxiomAudit.lean), [`ModuleIndexCheck.lean`](lean/unverified/ModuleIndexCheck.lean), [`MoreChecks.lean`](lean/unverified/MoreChecks.lean), [`Morphisms.lean`](lean/unverified/Morphisms.lean), [`NanoconeOrbits-external.lean`](lean/unverified/NanoconeOrbits-external.lean), [`NoZero.lean`](lean/unverified/NoZero.lean), [`OrbitCertificate.lean`](lean/unverified/OrbitCertificate.lean), [`PentagonInvariant.lean`](lean/unverified/PentagonInvariant.lean), [`ProbeFlip.lean`](lean/unverified/ProbeFlip.lean), [`ProbeFlipArray.lean`](lean/unverified/ProbeFlipArray.lean), [`ProbeSimple.lean`](lean/unverified/ProbeSimple.lean), [`ProbeTwo.lean`](lean/unverified/ProbeTwo.lean), [`ProductProbe.lean`](lean/unverified/ProductProbe.lean), [`QuasiPolynomial.lean`](lean/unverified/QuasiPolynomial.lean), [`Reach.lean`](lean/unverified/Reach.lean), [`ReflectionAxis.lean`](lean/unverified/ReflectionAxis.lean), [`ReflectionFace.lean`](lean/unverified/ReflectionFace.lean), [`ReflectionPentagons.lean`](lean/unverified/ReflectionPentagons.lean), [`ReflectionSquare.lean`](lean/unverified/ReflectionSquare.lean), [`ReflectionStrips.lean`](lean/unverified/ReflectionStrips.lean), [`Reflections.lean`](lean/unverified/Reflections.lean), [`RimRotation.lean`](lean/unverified/RimRotation.lean), [`RimSymmetry.lean`](lean/unverified/RimSymmetry.lean), [`RootRigidity.lean`](lean/unverified/RootRigidity.lean), [`Sample.lean`](lean/unverified/Sample.lean), [`SmallCounts.lean`](lean/unverified/SmallCounts.lean), [`Structural.lean`](lean/unverified/Structural.lean), [`SymmetryProbe.lean`](lean/unverified/SymmetryProbe.lean), [`Two0.lean`](lean/unverified/Two0.lean), [`Two0Data.lean`](lean/unverified/Two0Data.lean), [`Two0Wrap.lean`](lean/unverified/Two0Wrap.lean), [`Two1.lean`](lean/unverified/Two1.lean), [`Two1Data.lean`](lean/unverified/Two1Data.lean), [`Two2.lean`](lean/unverified/Two2.lean), [`Two2Data.lean`](lean/unverified/Two2Data.lean), [`TwoProbe.lean`](lean/unverified/TwoProbe.lean), [`WalkInvariant.lean`](lean/unverified/WalkInvariant.lean), [`WeightedReduction.lean`](lean/unverified/WeightedReduction.lean), [`Salvage.lean`](lean/unverified/Salvage.lean)
+**Lean files.** [`Arithmetic.lean`](lean/Arithmetic.lean), [`AutomorphismCounts.lean`](lean/AutomorphismCounts.lean), [`AxiomAudit.lean`](lean/AxiomAudit.lean), [`Basic.lean`](lean/Basic.lean), [`BoundaryAudit.lean`](lean/BoundaryAudit.lean), [`BreakEdges.lean`](lean/BreakEdges.lean), [`BreakProbe.lean`](lean/unverified/BreakProbe.lean), [`CanonicalOne.lean`](lean/CanonicalOne.lean), [`Checks.lean`](lean/unverified/Checks.lean), [`CubeModel.lean`](lean/CubeModel.lean), [`FirstBoundary.lean`](lean/FirstBoundary.lean), [`GeneralCurvature.lean`](lean/GeneralCurvature.lean), [`InteriorCounts.lean`](lean/InteriorCounts.lean), [`IsomorphismEquivalence.lean`](lean/IsomorphismEquivalence.lean), [`LemmaIndexCheck.lean`](lean/LemmaIndexCheck.lean), [`LocalGeometry.lean`](lean/LocalGeometry.lean), [`MarkedStrips.lean`](lean/MarkedStrips.lean), [`ModuleAxiomAudit.lean`](lean/ModuleAxiomAudit.lean), [`ModuleIndexCheck.lean`](lean/ModuleIndexCheck.lean), [`MoreChecks.lean`](lean/unverified/MoreChecks.lean), [`Morphisms.lean`](lean/Morphisms.lean), [`NanoconeOrbits-external.lean`](lean/NanoconeOrbits-external.lean), [`NoZero.lean`](lean/NoZero.lean), [`OrbitCertificate.lean`](lean/OrbitCertificate.lean), [`PentagonInvariant.lean`](lean/PentagonInvariant.lean), [`ProbeFlip.lean`](lean/ProbeFlip.lean), [`ProbeFlipArray.lean`](lean/ProbeFlipArray.lean), [`ProbeSimple.lean`](lean/ProbeSimple.lean), [`ProbeTwo.lean`](lean/ProbeTwo.lean), [`ProductProbe.lean`](lean/unverified/ProductProbe.lean), [`QuasiPolynomial.lean`](lean/QuasiPolynomial.lean), [`Reach.lean`](lean/Reach.lean), [`ReflectionAxis.lean`](lean/ReflectionAxis.lean), [`ReflectionFace.lean`](lean/ReflectionFace.lean), [`ReflectionPentagons.lean`](lean/ReflectionPentagons.lean), [`ReflectionSquare.lean`](lean/ReflectionSquare.lean), [`ReflectionStrips.lean`](lean/ReflectionStrips.lean), [`Reflections.lean`](lean/Reflections.lean), [`RimRotation.lean`](lean/RimRotation.lean), [`RimSymmetry.lean`](lean/RimSymmetry.lean), [`RootRigidity.lean`](lean/RootRigidity.lean), [`Sample.lean`](lean/Sample.lean), [`SmallCounts.lean`](lean/SmallCounts.lean), [`Structural.lean`](lean/Structural.lean), [`SymmetryProbe.lean`](lean/unverified/SymmetryProbe.lean), [`Two0.lean`](lean/Two0.lean), [`Two0Data.lean`](lean/Two0Data.lean), [`Two0Wrap.lean`](lean/unverified/Two0Wrap.lean), [`Two1.lean`](lean/Two1.lean), [`Two1Data.lean`](lean/Two1Data.lean), [`Two2.lean`](lean/Two2.lean), [`Two2Data.lean`](lean/Two2Data.lean), [`TwoProbe.lean`](lean/unverified/TwoProbe.lean), [`WalkInvariant.lean`](lean/WalkInvariant.lean), [`WeightedReduction.lean`](lean/WeightedReduction.lean), [`Salvage.lean`](lean/Salvage.lean)
 
 ## Lemma index
 
-### [`Arithmetic.lean`](lean/unverified/Arithmetic.lean)
+### [`Arithmetic.lean`](lean/Arithmetic.lean)
 
-**unverified (not standalone, imports `Basic.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Basic.lean`).**
 
-First error
-
-> unknown module prefix 'Basic'
-
-- `linearSeries_gf` · line 11 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.linearSeries_gf` · line 11 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma linearSeries_gf : linearSeries * (1-X)^2 = X
+OMA.S_oeis_a197988.linearSeries_gf : OMA.S_oeis_a197988.linearSeries * (1 - PowerSeries.X) ^ 2 = PowerSeries.X
 ```
 
-- `cubicSeries_gf` · line 25 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.cubicSeries_gf` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cubicSeries_gf : cubicSeries * (1-X)^4 = X + 4*X^2 + X^3
+OMA.S_oeis_a197988.cubicSeries_gf :
+  OMA.S_oeis_a197988.cubicSeries * (1 - PowerSeries.X) ^ 4 = PowerSeries.X + 4 * PowerSeries.X ^ 2 + PowerSeries.X ^ 3
 ```
 
-- `epsilonSeries_gf` · line 43 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.epsilonSeries_gf` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma epsilonSeries_gf : epsilonSeries * (1-X^3) = X-X^2
+OMA.S_oeis_a197988.epsilonSeries_gf :
+  OMA.S_oeis_a197988.epsilonSeries * (1 - PowerSeries.X ^ 3) = PowerSeries.X - PowerSeries.X ^ 2
 ```
 
-- `evenSeries_gf` · line 58 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.evenSeries_gf` · line 58 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma evenSeries_gf : evenSeries * (1-X^2)^2 = X^2+X^4
+OMA.S_oeis_a197988.evenSeries_gf :
+  OMA.S_oeis_a197988.evenSeries * (1 - PowerSeries.X ^ 2) ^ 2 = PowerSeries.X ^ 2 + PowerSeries.X ^ 4
 ```
 
-- `multiplesSeries_gf` · line 68 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.multiplesSeries_gf` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma multiplesSeries_gf : multiplesSeries * (1-X^3) = X^3
+OMA.S_oeis_a197988.multiplesSeries_gf : OMA.S_oeis_a197988.multiplesSeries * (1 - PowerSeries.X ^ 3) = PowerSeries.X ^ 3
 ```
 
-- `markedSeries_gf` · line 82 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.markedSeries_gf` · line 82 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma markedSeries_gf : markedSeries * ((1-X)^4*(1+X+X^2)) =
-    X*(X^4+2*X^3+6*X^2+2*X+1)
+OMA.S_oeis_a197988.markedSeries_gf :
+  OMA.S_oeis_a197988.markedSeries * ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+    PowerSeries.X * (PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 6 * PowerSeries.X ^ 2 + 2 * PowerSeries.X + 1)
 ```
 
-- `reflectionSeries_gf` · line 102 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflectionSeries_gf` · line 102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflectionSeries_gf : reflectionSeries * ((1-X)^2*(1+X)^2*(1+X+X^2)) =
-    X*(2*X^5+3*X^4+4*X^3+4*X^2+4*X+1)
+OMA.S_oeis_a197988.reflectionSeries_gf :
+  OMA.S_oeis_a197988.reflectionSeries *
+      ((1 - PowerSeries.X) ^ 2 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+    PowerSeries.X *
+      (2 * PowerSeries.X ^ 5 + 3 * PowerSeries.X ^ 4 + 4 * PowerSeries.X ^ 3 + 4 * PowerSeries.X ^ 2 +
+          4 * PowerSeries.X +
+        1)
 ```
 
-- `target_gf_of_explicit_fixed_counts` · line 111 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.target_gf_of_explicit_fixed_counts` · line 111 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma target_gf_of_explicit_fixed_counts (S : PowerSeries ℚ)
-    (h : 6*S = markedSeries+3*reflectionSeries+2*linearSeries) :
-    S*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-      (X^7+X^5+X^4+2*X^3+2*X+1)*X
+OMA.S_oeis_a197988.target_gf_of_explicit_fixed_counts (S : PowerSeries ℚ)
+  (h :
+    6 * S =
+      OMA.S_oeis_a197988.markedSeries + 3 * OMA.S_oeis_a197988.reflectionSeries + 2 * OMA.S_oeis_a197988.linearSeries) :
+  S * ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+    (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+      PowerSeries.X
 ```
 
-- `coeff_markedSeries` · line 131 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_markedSeries` · line 131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_markedSeries (n : ℕ) : coeff n markedSeries = (markedCount n : ℚ)
+OMA.S_oeis_a197988.coeff_markedSeries (n : ℕ) :
+  (PowerSeries.coeff n) OMA.S_oeis_a197988.markedSeries = ↑(OMA.S_oeis_a197988.markedCount n)
 ```
 
-- `coeff_reflectionSeries` · line 145 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_reflectionSeries` · line 145 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_reflectionSeries (n : ℕ) : coeff n reflectionSeries = (reflectionCount n : ℚ)
+OMA.S_oeis_a197988.coeff_reflectionSeries (n : ℕ) :
+  (PowerSeries.coeff n) OMA.S_oeis_a197988.reflectionSeries = ↑(OMA.S_oeis_a197988.reflectionCount n)
 ```
 
-- `coeff_nat_mul` · line 153 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_nat_mul` · line 153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_nat_mul (c n : ℕ) (S : PowerSeries ℚ) :
-    coeff n ((c:PowerSeries ℚ)*S) = (c:ℚ)*coeff n S
+OMA.S_oeis_a197988.coeff_nat_mul (c n : ℕ) (S : PowerSeries ℚ) :
+  (PowerSeries.coeff n) (↑c * S) = ↑c * (PowerSeries.coeff n) S
 ```
 
-- `main_of_integer_counts` · line 157 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.main_of_integer_counts` · line 157 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_of_integer_counts
-    (hc : ∀ n : ℕ, 0<n → 6*Nat.card (Classes (boundary n)) =
-      markedCount n + 3*reflectionCount n + 2*n) :
-    (∀ n : ℕ, 0<n → Finite (Classes (boundary n))) ∧
-      series*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-        (X^7+X^5+X^4+2*X^3+2*X+1)*X
+OMA.S_oeis_a197988.main_of_integer_counts
+  (hc :
+    ∀ (n : ℕ),
+      0 < n →
+        6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+          OMA.S_oeis_a197988.markedCount n + 3 * OMA.S_oeis_a197988.reflectionCount n + 2 * n) :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))) ∧
+    OMA.S_oeis_a197988.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X
 ```
 
-- `explicit_fixed_counts_of_target_gf` · line 179 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.explicit_fixed_counts_of_target_gf` · line 179 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma explicit_fixed_counts_of_target_gf (S : PowerSeries ℚ)
-    (h : S*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-      (X^7+X^5+X^4+2*X^3+2*X+1)*X) :
-    6*S = markedSeries+3*reflectionSeries+2*linearSeries
+OMA.S_oeis_a197988.explicit_fixed_counts_of_target_gf (S : PowerSeries ℚ)
+  (h :
+    S * ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X) :
+  6 * S =
+    OMA.S_oeis_a197988.markedSeries + 3 * OMA.S_oeis_a197988.reflectionSeries + 2 * OMA.S_oeis_a197988.linearSeries
 ```
 
-- `integer_counts_of_target_gf` · line 194 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.integer_counts_of_target_gf` · line 194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma integer_counts_of_target_gf
-    (h : series*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-      (X^7+X^5+X^4+2*X^3+2*X+1)*X) :
-    ∀ n : ℕ, 0<n → 6*Nat.card (Classes (boundary n)) =
-      markedCount n + 3*reflectionCount n + 2*n
+OMA.S_oeis_a197988.integer_counts_of_target_gf
+  (h :
+    OMA.S_oeis_a197988.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X)
+  (n : ℕ) :
+  0 < n →
+    6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+      OMA.S_oeis_a197988.markedCount n + 3 * OMA.S_oeis_a197988.reflectionCount n + 2 * n
 ```
 
-- `main_iff_integer_counts` · line 206 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.main_iff_integer_counts` · line 206 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_iff_integer_counts :
-    ((∀ n : ℕ, 0<n → Finite (Classes (boundary n))) ∧
-      series*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-        (X^7+X^5+X^4+2*X^3+2*X+1)*X) ↔
-    (∀ n : ℕ, 0<n → 6*Nat.card (Classes (boundary n)) =
-      markedCount n + 3*reflectionCount n + 2*n)
+OMA.S_oeis_a197988.main_iff_integer_counts :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))) ∧
+      OMA.S_oeis_a197988.series *
+          ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+        (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+          PowerSeries.X ↔
+    ∀ (n : ℕ),
+      0 < n →
+        6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+          OMA.S_oeis_a197988.markedCount n + 3 * OMA.S_oeis_a197988.reflectionCount n + 2 * n
 ```
 
-### [`AutomorphismCounts.lean`](lean/unverified/AutomorphismCounts.lean)
+### [`AutomorphismCounts.lean`](lean/AutomorphismCounts.lean)
 
-**unverified (not standalone, imports `IsomorphismEquivalence.lean`, `ReflectionSquare.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `IsomorphismEquivalence.lean`, `ReflectionSquare.lean`).**
 
-First error
-
-> unknown module prefix 'IsomorphismEquivalence'
-
-- `direct_aut_count_one_or_three` · line 57 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.direct_aut_count_one_or_three` · line 57 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma direct_aut_count_one_or_three {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    Nat.card (RimDirectIsomorphism M M)=1 ∨ Nat.card (RimDirectIsomorphism M M)=3
+OMA.S_oeis_a197988.direct_aut_count_one_or_three {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M) = 1 ∨
+    Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M) = 3
 ```
 
-- `reverse_aut_count_if_nonempty` · line 118 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reverse_aut_count_if_nonempty` · line 118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reverse_aut_count_if_nonempty {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    (f : RimReverseIsomorphism M M) :
-    Nat.card (RimReverseIsomorphism M M)=Nat.card (RimDirectIsomorphism M M)
+OMA.S_oeis_a197988.reverse_aut_count_if_nonempty {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) :
+  Nat.card (OMA.S_oeis_a197988.RimReverseIsomorphism M M) = Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M)
 ```
 
-- `signed_aut_count_cases` · line 135 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.signed_aut_count_cases` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma signed_aut_count_cases {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    let c
+OMA.S_oeis_a197988.signed_aut_count_cases {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  have c := Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M ⊕ OMA.S_oeis_a197988.RimReverseIsomorphism M M);
+  c = 1 ∨ c = 2 ∨ c = 3 ∨ c = 6
 ```
 
-- `automorphism_profile_cases` · line 153 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.automorphism_profile_cases` · line 153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma automorphism_profile_cases {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    let d
+OMA.S_oeis_a197988.automorphism_profile_cases {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  have d := Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M);
+  have r := Nat.card (OMA.S_oeis_a197988.RimReverseIsomorphism M M);
+  d = 1 ∧ r = 0 ∨ d = 1 ∧ r = 1 ∨ d = 3 ∧ r = 0 ∨ d = 3 ∧ r = 3
 ```
 
-- `automorphism_weight_balance` · line 169 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.automorphism_weight_balance` · line 169 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma automorphism_weight_balance {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    let d
+OMA.S_oeis_a197988.automorphism_weight_balance {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  have d := Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M);
+  have r := Nat.card (OMA.S_oeis_a197988.RimReverseIsomorphism M M);
+  6 / (d + r) + 3 * (2 * r / (d + r)) + 2 * (3 * (d - 1) / (d + r)) = 6
 ```
 
-### [`AxiomAudit.lean`](lean/unverified/AxiomAudit.lean)
+### [`AxiomAudit.lean`](lean/AxiomAudit.lean)
 
-**unverified (not standalone, imports `salvage.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'salvage'
+**verified (not standalone, imports `salvage.lean`).**
 
 No named theorems or lemmas found.
 
-### [`Basic.lean`](lean/unverified/Basic.lean)
+### [`Basic.lean`](lean/Basic.lean)
 
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.
 
-### [`BoundaryAudit.lean`](lean/unverified/BoundaryAudit.lean)
+### [`BoundaryAudit.lean`](lean/BoundaryAudit.lean)
 
-**unverified (not standalone, imports `Basic.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Basic.lean`).**
 
-First error
-
-> unknown module prefix 'Basic'
-
-- `mem_orbit` · line 6 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.mem_orbit` · line 6 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma mem_orbit {k : ℕ} {r : Equiv.Perm (Fin k)} {d e : Fin k} :
-    e ∈ orbit r d ↔ r.SameCycle d e
+OMA.S_oeis_a197988.BoundaryAudit.mem_orbit {k : ℕ} {r : Equiv.Perm (Fin k)} {d e : Fin k} :
+  e ∈ OMA.S_oeis_a197988.orbit r d ↔ r.SameCycle d e
 ```
 
-- `orbit_eq_iff` · line 11 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.orbit_eq_iff` · line 11 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_eq_iff {k : ℕ} {r : Equiv.Perm (Fin k)} {d e : Fin k} :
-    orbit r d = orbit r e ↔ r.SameCycle d e
+OMA.S_oeis_a197988.BoundaryAudit.orbit_eq_iff {k : ℕ} {r : Equiv.Perm (Fin k)} {d e : Fin k} :
+  OMA.S_oeis_a197988.orbit r d = OMA.S_oeis_a197988.orbit r e ↔ r.SameCycle d e
 ```
 
-- `orbit_mem_orbits` · line 23 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.orbit_mem_orbits` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_mem_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
-    orbit r d ∈ orbits r
+OMA.S_oeis_a197988.BoundaryAudit.orbit_mem_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
+  OMA.S_oeis_a197988.orbit r d ∈ OMA.S_oeis_a197988.orbits r
 ```
 
-- `sum_card_orbits` · line 29 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.sum_card_orbits` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_card_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
-    ∑ S ∈ orbits r, S.card = k
+OMA.S_oeis_a197988.BoundaryAudit.sum_card_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
+  ∑ S ∈ OMA.S_oeis_a197988.orbits r, S.card = k
 ```
 
-- `isCycleOn_orbit` · line 47 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.isCycleOn_orbit` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isCycleOn_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
-    r.IsCycleOn (orbit r d : Set (Fin k))
+OMA.S_oeis_a197988.BoundaryAudit.isCycleOn_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
+  r.IsCycleOn ↑(OMA.S_oeis_a197988.orbit r d)
 ```
 
-- `count_boundaryWord` · line 54 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.count_boundaryWord` · line 54 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_boundaryWord (M : MapData) (d : Fin M.size) (hd : d ∈ outside M) :
-    (boundaryWord M d).count 2 = ((outside M).filter (fun e => degree M e = 2)).card
+OMA.S_oeis_a197988.BoundaryAudit.count_boundaryWord (M : OMA.S_oeis_a197988.MapData) (d : Fin M.size)
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  List.count 2 (OMA.S_oeis_a197988.boundaryWord M d) =
+    {e ∈ OMA.S_oeis_a197988.outside M | OMA.S_oeis_a197988.degree M e = 2}.card
 ```
 
-- `count_degreeTwo` · line 83 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.count_degreeTwo` · line 81 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_degreeTwo (M : MapData)
-    (hsimple : ∀ d e, (face M).SameCycle d e → M.turn.SameCycle d e → d = e)
-    (hboundary : ∀ d, degree M d = 2 → ∃ e ∈ outside M, M.turn.SameCycle d e) :
-    ((outside M).filter (fun d => degree M d = 2)).card =
-      ((orbits M.turn).filter (fun V => V.card = 2)).card
+OMA.S_oeis_a197988.BoundaryAudit.count_degreeTwo (M : OMA.S_oeis_a197988.MapData)
+  (hsimple : ∀ (d e : Fin M.size), (OMA.S_oeis_a197988.face M).SameCycle d e → M.turn.SameCycle d e → d = e)
+  (hboundary :
+    ∀ (d : Fin M.size), OMA.S_oeis_a197988.degree M d = 2 → ∃ e ∈ OMA.S_oeis_a197988.outside M, M.turn.SameCycle d e) :
+  {d ∈ OMA.S_oeis_a197988.outside M | OMA.S_oeis_a197988.degree M d = 2}.card =
+    {V ∈ OMA.S_oeis_a197988.orbits M.turn | V.card = 2}.card
 ```
 
-- `sum_card_add_filter` · line 104 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.sum_card_add_filter` · line 104 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_card_add_filter {k : ℕ} (S : Finset (Finset (Fin k))) (a : ℕ)
-    (h : ∀ F ∈ S, F.card = a ∨ F.card = a + 1) :
-    (∑ F ∈ S, F.card) + (S.filter (fun F => F.card = a)).card = (a + 1) * S.card
+OMA.S_oeis_a197988.BoundaryAudit.sum_card_add_filter {k : ℕ} (S : Finset (Finset (Fin k))) (a : ℕ)
+  (h : ∀ F ∈ S, F.card = a ∨ F.card = a + 1) : ∑ F ∈ S, F.card + {F ∈ S | F.card = a}.card = (a + 1) * S.card
 ```
 
-- `patch_boundary_count` · line 120 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.patch_boundary_count` · line 118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma patch_boundary_count (word : List ℕ) (M : MapData) (h : IsPatch word M) :
-    2 * word.count 2 = word.length + 3
+OMA.S_oeis_a197988.BoundaryAudit.patch_boundary_count (word : List ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (h : OMA.S_oeis_a197988.IsPatch word M) : 2 * List.count 2 word = word.length + 3
 ```
 
-### [`BreakEdges.lean`](lean/unverified/BreakEdges.lean)
+### [`BreakEdges.lean`](lean/BreakEdges.lean)
 
-**unverified (not standalone, imports `BoundaryAudit.lean`, `RootRigidity.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `BoundaryAudit.lean`, `RootRigidity.lean`).**
 
-First error
-
-> unknown module prefix 'RootRigidity'
-
-- `boundaryWord_next` · line 11 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.boundaryWord_next` · line 11 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundaryWord_next {M : MapData} {d : Fin M.size} (hd : d ∈ outside M) :
-    boundaryWord M (face M d) = (boundaryWord M d).rotate 1
+OMA.S_oeis_a197988.boundaryWord_next {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  OMA.S_oeis_a197988.boundaryWord M ((OMA.S_oeis_a197988.face M) d) = (OMA.S_oeis_a197988.boundaryWord M d).rotate 1
 ```
 
-- `pairTwos_boundaryWord` · line 24 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pairTwos_boundaryWord` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pairTwos_boundaryWord {M : MapData} {d : Fin M.size} (hd : d ∈ outside M) :
-    pairTwos (boundaryWord M d) = (breaks M).card
+OMA.S_oeis_a197988.pairTwos_boundaryWord {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  OMA.S_oeis_a197988.pairTwos (OMA.S_oeis_a197988.boundaryWord M d) = (OMA.S_oeis_a197988.breaks M).card
 ```
 
-- `zip_count_path` · line 63 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.zip_count_path` · line 63 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma zip_count_path (a b : ℕ) (w : List ℕ) :
-    ((a::w).zip (w++[b])).count (2,2)=pathTwos a (w++[b])
+OMA.S_oeis_a197988.zip_count_path (a b : ℕ) (w : List ℕ) :
+  List.count (2, 2) ((a :: w).zip (w ++ [b])) = OMA.S_oeis_a197988.pathTwos a (w ++ [b])
 ```
 
-- `pairTwos_cons` · line 72 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pairTwos_cons` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pairTwos_cons (a : ℕ) (w : List ℕ) :
-    pairTwos (a::w)=pathTwos a (w++[a])
+OMA.S_oeis_a197988.pairTwos_cons (a : ℕ) (w : List ℕ) :
+  OMA.S_oeis_a197988.pairTwos (a :: w) = OMA.S_oeis_a197988.pathTwos a (w ++ [a])
 ```
 
-- `pathTwos_23` · line 76 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pathTwos_23` · line 76 · verified · axioms `propext`
 
 ```lean
-lemma pathTwos_23 (a n : ℕ) (w : List ℕ) :
-    pathTwos a ((List.replicate n [2,3]).flatten++w) =
-    if n=0 then pathTwos a w else (if a=2 then 1 else 0)+pathTwos 3 w
+OMA.S_oeis_a197988.pathTwos_23 (a n : ℕ) (w : List ℕ) :
+  OMA.S_oeis_a197988.pathTwos a ((List.replicate n [2, 3]).flatten ++ w) =
+    if n = 0 then OMA.S_oeis_a197988.pathTwos a w else (if a = 2 then 1 else 0) + OMA.S_oeis_a197988.pathTwos 3 w
 ```
 
-- `pathTwos_32` · line 87 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pathTwos_32` · line 87 · verified · axioms `propext`
 
 ```lean
-lemma pathTwos_32 (a n : ℕ) (w : List ℕ) :
-    pathTwos a ((List.replicate n [3,2]).flatten++w) =
-    if n=0 then pathTwos a w else pathTwos 2 w
+OMA.S_oeis_a197988.pathTwos_32 (a n : ℕ) (w : List ℕ) :
+  OMA.S_oeis_a197988.pathTwos a ((List.replicate n [3, 2]).flatten ++ w) =
+    if n = 0 then OMA.S_oeis_a197988.pathTwos a w else OMA.S_oeis_a197988.pathTwos 2 w
 ```
 
-- `pairTwos_boundary` · line 98 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pairTwos_boundary` · line 98 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pairTwos_boundary (n : ℕ) (hn : 0<n) : pairTwos (boundary n)=3
+OMA.S_oeis_a197988.pairTwos_boundary (n : ℕ) (hn : 0 < n) :
+  OMA.S_oeis_a197988.pairTwos (OMA.S_oeis_a197988.boundary n) = 3
 ```
 
-- `pairTwos_boundary_reverse` · line 108 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pairTwos_boundary_reverse` · line 108 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pairTwos_boundary_reverse (n : ℕ) (hn : 0<n) : pairTwos ((boundary n).reverse)=3
+OMA.S_oeis_a197988.pairTwos_boundary_reverse (n : ℕ) (hn : 0 < n) :
+  OMA.S_oeis_a197988.pairTwos (OMA.S_oeis_a197988.boundary n).reverse = 3
 ```
 
-- `card_breaks` · line 116 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_breaks` · line 116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_breaks {n : ℕ} {M : MapData} (hn : 0<n) (hM : IsPatch (boundary n) M) :
-    (breaks M).card=3
+OMA.S_oeis_a197988.card_breaks {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) : (OMA.S_oeis_a197988.breaks M).card = 3
 ```
 
 ### [`BreakProbe.lean`](lean/unverified/BreakProbe.lean)
 
-**unverified (not standalone, imports `Basic.lean`) — fails, imports an unchecked sibling.**
+**unverified (not standalone, imports `Basic.lean`) — fails.**
 
 First error
 
-> unknown module prefix 'Basic'
+> Unknown identifier `beq_eq_decide_eq`
 
 No named theorems or lemmas found.
 
-### [`CanonicalOne.lean`](lean/unverified/CanonicalOne.lean)
+### [`CanonicalOne.lean`](lean/CanonicalOne.lean)
 
-**unverified (not standalone, imports `FirstBoundary.lean`, `Sample.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `FirstBoundary.lean`, `Sample.lean`).**
 
-First error
-
-> unknown module prefix 'FirstBoundary'
-
-- `inward_turn` · line 29 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.inward_turn` · line 29 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inward_turn (hM : IsPatch (boundary 1) M) (i : Fin 3) :
-    M.turn (B.inward i)=B.inward (i+1)
+OMA.S_oeis_a197988.FirstFrame.inward_turn {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) (i : Fin 3) :
+  M.turn (B.inward i) = B.inward (i + 1)
 ```
 
-- `canonicalMap_turn` · line 35 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.canonicalMap_turn` · line 35 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma canonicalMap_turn (hM : IsPatch (boundary 1) M) :
-    ∀ d, B.canonicalMap (CanonicalOne.map.turn d)=M.turn (B.canonicalMap d)
+OMA.S_oeis_a197988.FirstFrame.canonicalMap_turn {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M)
+  (d : Fin OMA.S_oeis_a197988.CanonicalOne.map.size) :
+  B.canonicalMap (OMA.S_oeis_a197988.CanonicalOne.map.turn d) = M.turn (B.canonicalMap d)
 ```
 
-- `canonicalMap_flip` · line 88 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.canonicalMap_flip` · line 88 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma canonicalMap_flip (hM : IsPatch (boundary 1) M) :
-    ∀ d, B.canonicalMap (CanonicalOne.map.flip d)=M.flip (B.canonicalMap d)
+OMA.S_oeis_a197988.FirstFrame.canonicalMap_flip {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M)
+  (d : Fin OMA.S_oeis_a197988.CanonicalOne.map.size) :
+  B.canonicalMap (OMA.S_oeis_a197988.CanonicalOne.map.flip d) = M.flip (B.canonicalMap d)
 ```
 
-- `canonicalMap_surjective` · line 162 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.canonicalMap_surjective` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma canonicalMap_surjective (hM : IsPatch (boundary 1) M) : Function.Surjective B.canonicalMap
+OMA.S_oeis_a197988.FirstFrame.canonicalMap_surjective {M : OMA.S_oeis_a197988.MapData}
+  (B : OMA.S_oeis_a197988.FirstFrame M) (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) :
+  Function.Surjective B.canonicalMap
 ```
 
-- `size_eq_twenty_four` · line 166 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.size_eq_twenty_four` · line 166 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_eq_twenty_four (hM : IsPatch (boundary 1) M) : M.size=24
+OMA.S_oeis_a197988.FirstFrame.size_eq_twenty_four {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) : M.size = 24
 ```
 
-- `canonicalMap_bijective` · line 172 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.canonicalMap_bijective` · line 172 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma canonicalMap_bijective (hM : IsPatch (boundary 1) M) : Function.Bijective B.canonicalMap
+OMA.S_oeis_a197988.FirstFrame.canonicalMap_bijective {M : OMA.S_oeis_a197988.MapData}
+  (B : OMA.S_oeis_a197988.FirstFrame M) (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) :
+  Function.Bijective B.canonicalMap
 ```
 
-- `size_first_patch` · line 182 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.size_first_patch` · line 182 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_first_patch {M : MapData} (hM : IsPatch (boundary 1) M) : M.size=24
+OMA.S_oeis_a197988.size_first_patch {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) : M.size = 24
 ```
 
-- `finite_classes_one` · line 186 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_one` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_one : Finite (Classes (boundary 1))
+OMA.S_oeis_a197988.finite_classes_one : Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 1))
 ```
 
-- `first_patches_isomorphic` · line 189 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.first_patches_isomorphic` · line 189 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma first_patches_isomorphic {M N : MapData}
-    (hM : IsPatch (boundary 1) M) (hN : IsPatch (boundary 1) N) : Isomorphic M N
+OMA.S_oeis_a197988.first_patches_isomorphic {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M)
+  (hN : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) N) : OMA.S_oeis_a197988.Isomorphic M N
 ```
 
-- `classes_one_subsingleton` · line 222 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classes_one_subsingleton` · line 222 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classes_one_subsingleton : Subsingleton (Classes (boundary 1))
+OMA.S_oeis_a197988.classes_one_subsingleton : Subsingleton (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 1))
 ```
 
-- `card_classes_one` · line 230 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_classes_one` · line 230 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_classes_one : Nat.card (Classes (boundary 1))=1
+OMA.S_oeis_a197988.card_classes_one : Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 1)) = 1
 ```
 
 ### [`Checks.lean`](lean/unverified/Checks.lean)
 
-**unverified (not standalone, imports `Basic.lean`) — fails, imports an unchecked sibling.**
+**unverified (not standalone, imports `Basic.lean`) — fails.**
 
 First error
 
-> unknown module prefix 'Basic'
+> Unknown constant `Relation.ReflTransGen.symm`
 
 No named theorems or lemmas found.
 
-### [`CubeModel.lean`](lean/unverified/CubeModel.lean)
+### [`CubeModel.lean`](lean/CubeModel.lean)
 
-**unverified (not standalone, imports `Arithmetic.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Arithmetic.lean`).**
 
-First error
-
-> unknown module prefix 'Arithmetic'
-
-- `residue_three` · line 9 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.residue_three` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma residue_three (t : ℕ) : residueLine 3 t=1
+OMA.S_oeis_a197988.residue_three (t : ℕ) : OMA.S_oeis_a197988.residueLine 3 t = 1
 ```
 
-- `residueLine_add_three` · line 14 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.residueLine_add_three` · line 14 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma residueLine_add_three (n t : ℕ) : residueLine (n+3) t=residueLine n t+1
+OMA.S_oeis_a197988.residueLine_add_three (n t : ℕ) :
+  OMA.S_oeis_a197988.residueLine (n + 3) t = OMA.S_oeis_a197988.residueLine n t + 1
 ```
 
-- `three_residueLines` · line 20 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.three_residueLines` · line 20 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma three_residueLines (n t : ℕ) : (∑ b ∈ Finset.range 3, residueLine n (t+b))=n
+OMA.S_oeis_a197988.three_residueLines (n t : ℕ) : ∑ b ∈ Finset.range 3, OMA.S_oeis_a197988.residueLine n (t + b) = n
 ```
 
-- `residuePlane_add_three` · line 28 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.residuePlane_add_three` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma residuePlane_add_three (n t : ℕ) : residuePlane (n+3) t=residuePlane n t+2*n+3
+OMA.S_oeis_a197988.residuePlane_add_three (n t : ℕ) :
+  OMA.S_oeis_a197988.residuePlane (n + 3) t = OMA.S_oeis_a197988.residuePlane n t + 2 * n + 3
 ```
 
-- `three_residuePlanes` · line 39 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.three_residuePlanes` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma three_residuePlanes (n t : ℕ) : (∑ a ∈ Finset.range 3, residuePlane n (t+a))=n^2
+OMA.S_oeis_a197988.three_residuePlanes (n t : ℕ) :
+  ∑ a ∈ Finset.range 3, OMA.S_oeis_a197988.residuePlane n (t + a) = n ^ 2
 ```
 
-- `excludedCube_add_three` · line 47 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.excludedCube_add_three` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma excludedCube_add_three (n : ℕ) :
-    excludedCube (n+3)=excludedCube n+3*n^2+9*n+9
+OMA.S_oeis_a197988.excludedCube_add_three (n : ℕ) :
+  OMA.S_oeis_a197988.excludedCube (n + 3) = OMA.S_oeis_a197988.excludedCube n + 3 * n ^ 2 + 9 * n + 9
 ```
 
-- `markedCount_add_three` · line 57 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.markedCount_add_three` · line 57 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma markedCount_add_three (n : ℕ) :
-    markedCount (n+3)=markedCount n+6*n^2+18*n+18
+OMA.S_oeis_a197988.markedCount_add_three (n : ℕ) :
+  OMA.S_oeis_a197988.markedCount (n + 3) = OMA.S_oeis_a197988.markedCount n + 6 * n ^ 2 + 18 * n + 18
 ```
 
-- `excludedCube_add_markedCount` · line 65 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.excludedCube_add_markedCount` · line 65 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma excludedCube_add_markedCount (n : ℕ) : excludedCube n+markedCount n=n^3
+OMA.S_oeis_a197988.excludedCube_add_markedCount (n : ℕ) :
+  OMA.S_oeis_a197988.excludedCube n + OMA.S_oeis_a197988.markedCount n = n ^ 3
 ```
 
-- `card_excludedCube` · line 81 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_excludedCube` · line 81 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_excludedCube (n : ℕ) :
-    ((cubeBox n).filter (fun t => (t.1+t.2.1+t.2.2)%3=1)).card=excludedCube n
+OMA.S_oeis_a197988.card_excludedCube (n : ℕ) :
+  {t ∈ OMA.S_oeis_a197988.cubeBox n | (t.1 + t.2.1 + t.2.2) % 3 = 1}.card = OMA.S_oeis_a197988.excludedCube n
 ```
 
-- `card_cubeModel` · line 90 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_cubeModel` · line 90 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_cubeModel (n : ℕ) : (cubeModel n).card=markedCount n
+OMA.S_oeis_a197988.card_cubeModel (n : ℕ) : (OMA.S_oeis_a197988.cubeModel n).card = OMA.S_oeis_a197988.markedCount n
 ```
 
-- `cubeRotation_mem` · line 101 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.cubeRotation_mem` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cubeRotation_mem {n : ℕ} {t : ℕ×ℕ×ℕ} (ht : t ∈ cubeModel n) :
-    cubeRotation t ∈ cubeModel n
+OMA.S_oeis_a197988.cubeRotation_mem {n : ℕ} {t : ℕ × ℕ × ℕ} (ht : t ∈ OMA.S_oeis_a197988.cubeModel n) :
+  OMA.S_oeis_a197988.cubeRotation t ∈ OMA.S_oeis_a197988.cubeModel n
 ```
 
-- `cubeRotation_cube` · line 109 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.cubeRotation_cube` · line 109 · verified · axioms none
 
 ```lean
-lemma cubeRotation_cube (t : ℕ×ℕ×ℕ) : cubeRotation (cubeRotation (cubeRotation t))=t
+OMA.S_oeis_a197988.cubeRotation_cube (t : ℕ × ℕ × ℕ) :
+  OMA.S_oeis_a197988.cubeRotation (OMA.S_oeis_a197988.cubeRotation (OMA.S_oeis_a197988.cubeRotation t)) = t
 ```
 
-- `card_cubeRotation_fixed` · line 113 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_cubeRotation_fixed` · line 113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_cubeRotation_fixed (n : ℕ) :
-    ((cubeModel n).filter (fun t => cubeRotation t=t)).card=n
+OMA.S_oeis_a197988.card_cubeRotation_fixed (n : ℕ) :
+  {t ∈ OMA.S_oeis_a197988.cubeModel n | OMA.S_oeis_a197988.cubeRotation t = t}.card = n
 ```
 
-- `cube_naive_reflection_three` · line 137 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.cube_naive_reflection_three` · line 137 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cube_naive_reflection_three :
-    ((cubeModel 3).filter (fun t => (t.1,t.2.2,t.2.1)=t)).card=6
+OMA.S_oeis_a197988.cube_naive_reflection_three : {t ∈ OMA.S_oeis_a197988.cubeModel 3 | (t.1, t.2.2, t.2.1) = t}.card = 6
 ```
 
-- `true_reflection_formula_three` · line 140 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.true_reflection_formula_three` · line 140 · verified · axioms none
 
 ```lean
-lemma true_reflection_formula_three : reflectionCount 3=2
+OMA.S_oeis_a197988.true_reflection_formula_three : OMA.S_oeis_a197988.reflectionCount 3 = 2
 ```
 
-### [`FirstBoundary.lean`](lean/unverified/FirstBoundary.lean)
+### [`FirstBoundary.lean`](lean/FirstBoundary.lean)
 
-**unverified (not standalone, imports `LocalGeometry.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `LocalGeometry.lean`).**
 
-First error
-
-> unknown module prefix 'LocalGeometry'
-
-- `turn_not_outside` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.turn_not_outside` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_not_outside {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∈ outside M) : M.turn d ∉ outside M
+OMA.S_oeis_a197988.turn_not_outside {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  M.turn d ∉ OMA.S_oeis_a197988.outside M
 ```
 
-- `inverse_turn_not_outside` · line 15 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.inverse_turn_not_outside` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inverse_turn_not_outside {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∈ outside M) : M.turn.symm d ∉ outside M
+OMA.S_oeis_a197988.inverse_turn_not_outside {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  (Equiv.symm M.turn) d ∉ OMA.S_oeis_a197988.outside M
 ```
 
-- `inward_degree_three` · line 21 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.inward_degree_three` · line 21 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inward_degree_three {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∈ outside M) (hdeg : degree M d=3) :
-    degree M (M.flip (M.turn d))=3
+OMA.S_oeis_a197988.inward_degree_three {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M)
+  (hdeg : OMA.S_oeis_a197988.degree M d = 3) : OMA.S_oeis_a197988.degree M (M.flip (M.turn d)) = 3
 ```
 
-- `exists_firstFrame` · line 47 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.onBoundary` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exists_firstFrame {M : MapData} (hM : IsPatch (boundary 1) M) :
-    Nonempty (FirstFrame M)
+OMA.S_oeis_a197988.FirstFrame.onBoundary {M : OMA.S_oeis_a197988.MapData} (self : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : self.x i ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `corner_mem` · line 135 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.next` · line 44 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corner_mem (i : Fin 3) : B.corner i ∈ outside M
+OMA.S_oeis_a197988.FirstFrame.next {M : OMA.S_oeis_a197988.MapData} (self : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : (OMA.S_oeis_a197988.face M) (self.x i) = self.x (i + 1)
 ```
 
-- `corner_degree` · line 136 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.valence` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corner_degree (i : Fin 3) : degree M (B.corner i)=3
+OMA.S_oeis_a197988.FirstFrame.valence {M : OMA.S_oeis_a197988.MapData} (self : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : OMA.S_oeis_a197988.degree M (self.x i) = if ↑i % 3 = 2 then 3 else 2
 ```
 
-- `inward_degree` · line 141 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.exists_firstFrame` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inward_degree {word : List ℕ} (hM : IsPatch word M) (i : Fin 3) :
-    degree M (B.inward i)=3
+OMA.S_oeis_a197988.exists_firstFrame {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) : Nonempty (OMA.S_oeis_a197988.FirstFrame M)
 ```
 
-- `previous` · line 144 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.corner_mem` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma previous (i : Fin 9) : (face M).symm (B.x (i+1)) = B.x i
+OMA.S_oeis_a197988.FirstFrame.corner_mem {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 3) : B.corner i ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `reverse_step` · line 148 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.corner_degree` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reverse_step {word : List ℕ} (hM : IsPatch word M) (i : Fin 9) :
-    face M (M.turn.symm (B.x (i+1))) = M.turn (B.x i)
+OMA.S_oeis_a197988.FirstFrame.corner_degree {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 3) : OMA.S_oeis_a197988.degree M (B.corner i) = 3
 ```
 
-- `arc` · line 152 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.inward_degree` · line 141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma arc {word : List ℕ} (hM : IsPatch word M) (i : Fin 3) :
-    (face M^4) (B.inward (i+1)) = M.turn (B.corner i)
+OMA.S_oeis_a197988.FirstFrame.inward_degree {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 3) : OMA.S_oeis_a197988.degree M (B.inward i) = 3
 ```
 
-- `power_eq` · line 195 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.previous` · line 144 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_eq (k : ℕ) (hk : k<9) : (face M^k) (B.x 0)=B.x ⟨k,hk⟩
+OMA.S_oeis_a197988.FirstFrame.previous {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : (Equiv.symm (OMA.S_oeis_a197988.face M)) (B.x (i + 1)) = B.x i
 ```
 
-- `covers` · line 205 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.reverse_step` · line 148 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma covers (hcard : (outside M).card=9) {d : Fin M.size} (hd : d ∈ outside M) :
-    ∃ i, B.x i=d
+OMA.S_oeis_a197988.FirstFrame.reverse_step {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 9) :
+  (OMA.S_oeis_a197988.face M) ((Equiv.symm M.turn) (B.x (i + 1))) = M.turn (B.x i)
 ```
 
-- `flip_boundary` · line 213 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.arc` · line 152 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma flip_boundary (i : Fin 9) : M.flip (B.x i)=M.turn.symm (B.x (i+1))
+OMA.S_oeis_a197988.FirstFrame.arc {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M) {word : List ℕ}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 3) :
+  (OMA.S_oeis_a197988.face M ^ 4) (B.inward (i + 1)) = M.turn (B.corner i)
 ```
 
-- `reverse_samecycle` · line 217 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.power_eq` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reverse_samecycle {word : List ℕ} (hM : IsPatch word M) :
-    ∀ j : Fin 9, ∃ i : Fin 3,
-      (face M).SameCycle (M.turn.symm (B.x j)) (M.turn (B.corner i))
+OMA.S_oeis_a197988.FirstFrame.power_eq {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M) (k : ℕ)
+  (hk : k < 9) : (OMA.S_oeis_a197988.face M ^ k) (B.x 0) = B.x ⟨k, hk⟩
 ```
 
-- `rim_supplies_pentagon` · line 265 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.covers` · line 205 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_supplies_pentagon (hM : IsPatch (boundary 1) M) :
-    ∃ i : Fin 3, (orbit (face M) (M.turn (B.corner i))).card=5
+OMA.S_oeis_a197988.FirstFrame.covers {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hcard : (OMA.S_oeis_a197988.outside M).card = 9) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  ∃ i, B.x i = d
 ```
 
-- `arc_alternatives` · line 279 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.flip_boundary` · line 213 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma arc_alternatives {word : List ℕ} (hM : IsPatch word M) (i : Fin 3) :
-    M.turn (B.inward i)=B.inward (i+1) ∨
-    M.turn (M.flip (M.turn (B.inward i)))=B.inward (i+1)
+OMA.S_oeis_a197988.FirstFrame.flip_boundary {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : M.flip (B.x i) = (Equiv.symm M.turn) (B.x (i + 1))
 ```
 
-- `arc_pentagon` · line 300 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.reverse_samecycle` · line 217 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma arc_pentagon {word : List ℕ} (hM : IsPatch word M) (i : Fin 3)
-    (hp : (orbit (face M) (M.turn (B.corner i))).card=5) :
-    M.turn (B.inward i)=B.inward (i+1)
+OMA.S_oeis_a197988.FirstFrame.reverse_samecycle {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (j : Fin 9) :
+  ∃ i, (OMA.S_oeis_a197988.face M).SameCycle ((Equiv.symm M.turn) (B.x j)) (M.turn (B.corner i))
 ```
 
-- `all_arcs_pentagonal` · line 311 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.rim_supplies_pentagon` · line 265 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma all_arcs_pentagonal {word : List ℕ} (hM : IsPatch word M)
-    (hp : ∃ i : Fin 3, M.turn (B.inward i)=B.inward (i+1)) :
-    ∀ i : Fin 3, M.turn (B.inward i)=B.inward (i+1)
+OMA.S_oeis_a197988.FirstFrame.rim_supplies_pentagon {M : OMA.S_oeis_a197988.MapData}
+  (B : OMA.S_oeis_a197988.FirstFrame M) (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) :
+  ∃ i, (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) (M.turn (B.corner i))).card = 5
 ```
 
-### [`GeneralCurvature.lean`](lean/unverified/GeneralCurvature.lean)
-
-**unverified (not standalone, imports `BoundaryAudit.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'BoundaryAudit'
-
-- `boundary_curvature` · line 7 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.arc_alternatives` · line 279 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_curvature (p : ℕ) (word : List ℕ) (M : MapData)
-    (hflip : ∀ d, M.flip (M.flip d)=d ∧ M.flip d≠d)
-    (heuler : (orbits M.turn).card+(orbits (face M)).card=M.size/2+2)
-    (hsimple : ∀ d e, (face M).SameCycle d e → M.turn.SameCycle d e → d=e)
-    (hdegree : ∀ d, degree M d=3 ∨ (degree M d=2 ∧ ∃ e ∈ outside M, M.turn.SameCycle d e))
-    (hfaces : ∀ F ∈ inside M, F.card=5 ∨ F.card=6)
-    (hpent : ((inside M).filter (fun F => F.card=5)).card=p)
-    (d : Fin M.size) (hd : d ∈ outside M)
-    (hword : boundaryWord M d=word ∨ boundaryWord M d=word.reverse) :
-    2*word.count 2+p=word.length+6
+OMA.S_oeis_a197988.FirstFrame.arc_alternatives {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 3) :
+  M.turn (B.inward i) = B.inward (i + 1) ∨ M.turn (M.flip (M.turn (B.inward i))) = B.inward (i + 1)
 ```
 
-- `side_degree_excess` · line 55 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.arc_pentagon` · line 300 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma side_degree_excess (s : ℕ) : 2*(side s).count 2=(side s).length+1
+OMA.S_oeis_a197988.FirstFrame.arc_pentagon {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 3)
+  (hp : (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) (M.turn (B.corner i))).card = 5) :
+  M.turn (B.inward i) = B.inward (i + 1)
 ```
 
-- `sides_degree_excess` · line 59 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.all_arcs_pentagonal` · line 311 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sides_degree_excess (ss : List ℕ) :
-    2*(ss.flatMap side).count 2=(ss.flatMap side).length+ss.length
+OMA.S_oeis_a197988.FirstFrame.all_arcs_pentagonal {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (hp : ∃ i, M.turn (B.inward i) = B.inward (i + 1))
+  (i : Fin 3) : M.turn (B.inward i) = B.inward (i + 1)
 ```
 
-- `pentagons_plus_sides` · line 68 · unverified · axioms unavailable
+### [`GeneralCurvature.lean`](lean/GeneralCurvature.lean)
+
+**verified (not standalone, imports `BoundaryAudit.lean`).**
+
+- `OMA.S_oeis_a197988.boundary_curvature` · line 7 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pentagons_plus_sides (p : ℕ) (ss : List ℕ)
-    (h : 2*(ss.flatMap side).count 2+p=(ss.flatMap side).length+6) :
-    p+ss.length=6
+OMA.S_oeis_a197988.boundary_curvature (p : ℕ) (word : List ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (hflip : ∀ (d : Fin M.size), M.flip (M.flip d) = d ∧ M.flip d ≠ d)
+  (heuler :
+    (OMA.S_oeis_a197988.orbits M.turn).card + (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.face M)).card =
+      M.size / 2 + 2)
+  (hsimple : ∀ (d e : Fin M.size), (OMA.S_oeis_a197988.face M).SameCycle d e → M.turn.SameCycle d e → d = e)
+  (hdegree :
+    ∀ (d : Fin M.size),
+      OMA.S_oeis_a197988.degree M d = 3 ∨
+        OMA.S_oeis_a197988.degree M d = 2 ∧ ∃ e ∈ OMA.S_oeis_a197988.outside M, M.turn.SameCycle d e)
+  (hfaces : ∀ F ∈ OMA.S_oeis_a197988.inside M, F.card = 5 ∨ F.card = 6)
+  (hpent : {F ∈ OMA.S_oeis_a197988.inside M | F.card = 5}.card = p) (d : Fin M.size)
+  (hd : d ∈ OMA.S_oeis_a197988.outside M)
+  (hword : OMA.S_oeis_a197988.boundaryWord M d = word ∨ OMA.S_oeis_a197988.boundaryWord M d = word.reverse) :
+  2 * List.count 2 word + p = word.length + 6
 ```
 
-### [`InteriorCounts.lean`](lean/unverified/InteriorCounts.lean)
-
-**unverified (not standalone, imports `CanonicalOne.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'CanonicalOne'
-
-- `boundary_vertices_card` · line 11 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.side_degree_excess` · line 55 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_vertices_card {word : List ℕ} {M : MapData} (hM : IsPatch word M) :
-    (boundaryVertices M).card=(outside M).card
+OMA.S_oeis_a197988.side_degree_excess (s : ℕ) :
+  2 * List.count 2 (OMA.S_oeis_a197988.side s) = (OMA.S_oeis_a197988.side s).length + 1
 ```
 
-- `boundary_vertices_subset` · line 19 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sides_degree_excess` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_vertices_subset (M : MapData) : boundaryVertices M ⊆ orbits M.turn
+OMA.S_oeis_a197988.sides_degree_excess (ss : List ℕ) :
+  2 * List.count 2 (List.flatMap OMA.S_oeis_a197988.side ss) =
+    (List.flatMap OMA.S_oeis_a197988.side ss).length + ss.length
 ```
 
-- `boundary_le_vertices` · line 24 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pentagons_plus_sides` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_le_vertices {word : List ℕ} {M : MapData} (hM : IsPatch word M) :
-    (outside M).card ≤ (orbits M.turn).card
+OMA.S_oeis_a197988.pentagons_plus_sides (p : ℕ) (ss : List ℕ)
+  (h :
+    2 * List.count 2 (List.flatMap OMA.S_oeis_a197988.side ss) + p =
+      (List.flatMap OMA.S_oeis_a197988.side ss).length + 6) :
+  p + ss.length = 6
 ```
 
-- `hexagon_lower_bound` · line 29 · unverified · axioms unavailable
+### [`InteriorCounts.lean`](lean/InteriorCounts.lean)
+
+**verified (not standalone, imports `CanonicalOne.lean`).**
+
+- `OMA.S_oeis_a197988.boundary_vertices_card` · line 11 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma hexagon_lower_bound {n : ℕ} {M : MapData} (hM : IsPatch (boundary n) M) :
-    3*n ≤ 2*((inside M).filter (fun F => F.card=6)).card+4
+OMA.S_oeis_a197988.boundary_vertices_card {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) :
+  (OMA.S_oeis_a197988.boundaryVertices M).card = (OMA.S_oeis_a197988.outside M).card
 ```
 
-- `interior_vertices_count` · line 35 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.boundary_vertices_subset` · line 19 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interior_vertices_count {n : ℕ} {M : MapData} (hM : IsPatch (boundary n) M) :
-    (interiorVertices M).card+3*n=2*((inside M).filter (fun F => F.card=6)).card+4
+OMA.S_oeis_a197988.boundary_vertices_subset (M : OMA.S_oeis_a197988.MapData) :
+  OMA.S_oeis_a197988.boundaryVertices M ⊆ OMA.S_oeis_a197988.orbits M.turn
 ```
 
-- `zero_hexagons_iff_first` · line 42 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.boundary_le_vertices` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma zero_hexagons_iff_first {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    ((inside M).filter (fun F => F.card=6)).card=0 ↔ n=1
+OMA.S_oeis_a197988.boundary_le_vertices {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) :
+  (OMA.S_oeis_a197988.outside M).card ≤ (OMA.S_oeis_a197988.orbits M.turn).card
 ```
 
-### [`IsomorphismEquivalence.lean`](lean/unverified/IsomorphismEquivalence.lean)
-
-**unverified (not standalone, imports `Reflections.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'Reflections'
-
-- `reverse_turn_inverse` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.hexagon_lower_bound` · line 29 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reverse_turn_inverse {M N : MapData} (e : Fin M.size ≃ Fin N.size)
-    (ht : ∀ d, e (M.turn d)=N.turn.symm (e d)) (d : Fin M.size) :
-    e (M.turn.symm d)=N.turn (e d)
+OMA.S_oeis_a197988.hexagon_lower_bound {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  3 * n ≤ 2 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 4
 ```
 
-- `reverse_face_map` · line 12 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.interior_vertices_count` · line 35 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reverse_face_map {M N : MapData} {word : List ℕ} (hN : IsPatch word N)
-    (e : Fin M.size ≃ Fin N.size)
-    (hf : ∀ d, e (M.flip d)=N.flip (e d))
-    (ht : ∀ d, e (M.turn d)=N.turn.symm (e d)) (d : Fin M.size) :
-    N.flip (e (face M d))=(face N).symm (N.flip (e d))
+OMA.S_oeis_a197988.interior_vertices_count {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  (OMA.S_oeis_a197988.interiorVertices M).card + 3 * n = 2 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 4
 ```
 
-- `isomorphic_refl` · line 48 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.zero_hexagons_iff_first` · line 42 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_refl (M : MapData) : Isomorphic M M
+OMA.S_oeis_a197988.zero_hexagons_iff_first {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card = 0 ↔ n = 1
 ```
 
-- `isomorphic_symm` · line 51 · unverified · axioms unavailable
+### [`IsomorphismEquivalence.lean`](lean/IsomorphismEquivalence.lean)
+
+**verified (not standalone, imports `Reflections.lean`).**
+
+- `OMA.S_oeis_a197988.reverse_turn_inverse` · line 5 · verified · axioms `Quot.sound`
 
 ```lean
-lemma isomorphic_symm {word : List ℕ} {M N : MapData} (hM : IsPatch word M)
-    (h : Isomorphic M N) : Isomorphic N M
+OMA.S_oeis_a197988.reverse_turn_inverse {M N : OMA.S_oeis_a197988.MapData} (e : Fin M.size ≃ Fin N.size)
+  (ht : ∀ (d : Fin M.size), e (M.turn d) = (Equiv.symm N.turn) (e d)) (d : Fin M.size) :
+  e ((Equiv.symm M.turn) d) = N.turn (e d)
 ```
 
-- `isomorphic_trans` · line 57 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reverse_face_map` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_trans {word : List ℕ} {M N P : MapData}
-    (hP : IsPatch word P) (hMN : Isomorphic M N) (hNP : Isomorphic N P) :
-    Isomorphic M P
+OMA.S_oeis_a197988.reverse_face_map {M N : OMA.S_oeis_a197988.MapData} {word : List ℕ}
+  (hN : OMA.S_oeis_a197988.IsPatch word N) (e : Fin M.size ≃ Fin N.size)
+  (hf : ∀ (d : Fin M.size), e (M.flip d) = N.flip (e d))
+  (ht : ∀ (d : Fin M.size), e (M.turn d) = (Equiv.symm N.turn) (e d)) (d : Fin M.size) :
+  N.flip (e ((OMA.S_oeis_a197988.face M) d)) = (Equiv.symm (OMA.S_oeis_a197988.face N)) (N.flip (e d))
 ```
 
-- `patch_isomorphic_equivalence` · line 95 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_refl` · line 48 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma patch_isomorphic_equivalence (word : List ℕ) :
-    Equivalence (fun M N : {M // IsPatch word M} => Isomorphic M.val N.val)
+OMA.S_oeis_a197988.isomorphic_refl (M : OMA.S_oeis_a197988.MapData) : OMA.S_oeis_a197988.Isomorphic M M
 ```
 
-- `class_eq_iff_isomorphic` · line 100 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_symm` · line 51 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma class_eq_iff_isomorphic {word : List ℕ} (M N : {M // IsPatch word M}) :
-    (Quot.mk _ M : Classes word)=Quot.mk _ N ↔ Isomorphic M.val N.val
+OMA.S_oeis_a197988.isomorphic_symm {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (h : OMA.S_oeis_a197988.Isomorphic M N) : OMA.S_oeis_a197988.Isomorphic N M
 ```
 
-### [`LemmaIndexCheck.lean`](lean/unverified/LemmaIndexCheck.lean)
+- `OMA.S_oeis_a197988.isomorphic_trans` · line 57 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `salvage.lean`) — fails, imports an unchecked sibling.**
+```lean
+OMA.S_oeis_a197988.isomorphic_trans {word : List ℕ} {M N P : OMA.S_oeis_a197988.MapData}
+  (hP : OMA.S_oeis_a197988.IsPatch word P) (hMN : OMA.S_oeis_a197988.Isomorphic M N)
+  (hNP : OMA.S_oeis_a197988.Isomorphic N P) : OMA.S_oeis_a197988.Isomorphic M P
+```
 
-First error
+- `OMA.S_oeis_a197988.patch_isomorphic_equivalence` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'salvage'
+```lean
+OMA.S_oeis_a197988.patch_isomorphic_equivalence (word : List ℕ) :
+  Equivalence fun M N => OMA.S_oeis_a197988.Isomorphic ↑M ↑N
+```
+
+- `OMA.S_oeis_a197988.class_eq_iff_isomorphic` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OMA.S_oeis_a197988.class_eq_iff_isomorphic {word : List ℕ} (M N : { M // OMA.S_oeis_a197988.IsPatch word M }) :
+  Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) M =
+      Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) N ↔
+    OMA.S_oeis_a197988.Isomorphic ↑M ↑N
+```
+
+### [`LemmaIndexCheck.lean`](lean/LemmaIndexCheck.lean)
+
+**verified (not standalone, imports `salvage.lean`).**
 
 No named theorems or lemmas found.
 
-### [`LocalGeometry.lean`](lean/unverified/LocalGeometry.lean)
+### [`LocalGeometry.lean`](lean/LocalGeometry.lean)
 
-**unverified (not standalone, imports `Morphisms.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Morphisms.lean`).**
 
-First error
-
-> unknown module prefix 'Morphisms'
-
-- `pentagon_triangle_forces_three` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pentagon_triangle_forces_three` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pentagon_triangle_forces_three {word : List ℕ} {M : MapData}
-    (hM : IsPatch word M) (a b c : Fin M.size)
-    (ha : degree M a=3) (hc : degree M c=3) (hab : M.turn a=b)
-    (hbc : M.turn b=c ∨ M.turn (M.flip (M.turn b))=c)
-    (hca : M.turn c=a ∨ M.turn (M.flip (M.turn c))=a) :
-    M.turn b=c ∧ M.turn c=a
+OMA.S_oeis_a197988.pentagon_triangle_forces_three {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (a b c : Fin M.size) (ha : OMA.S_oeis_a197988.degree M a = 3)
+  (hc : OMA.S_oeis_a197988.degree M c = 3) (hab : M.turn a = b) (hbc : M.turn b = c ∨ M.turn (M.flip (M.turn b)) = c)
+  (hca : M.turn c = a ∨ M.turn (M.flip (M.turn c)) = a) : M.turn b = c ∧ M.turn c = a
 ```
 
-- `face_reverse` · line 29 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.face_reverse` · line 29 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_reverse {word : List ℕ} {M : MapData} (hM : IsPatch word M) (d : Fin M.size) :
-    face M (M.turn.symm d) = M.turn ((face M).symm d)
+OMA.S_oeis_a197988.face_reverse {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (d : Fin M.size) :
+  (OMA.S_oeis_a197988.face M) ((Equiv.symm M.turn) d) = M.turn ((Equiv.symm (OMA.S_oeis_a197988.face M)) d)
 ```
 
-- `face_inner` · line 36 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.face_inner` · line 36 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_inner {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : degree M d=3) :
-    face M (M.flip (M.turn d)) = M.turn.symm d
+OMA.S_oeis_a197988.face_inner {word : List ℕ} {M : OMA.S_oeis_a197988.MapData} (hM : OMA.S_oeis_a197988.IsPatch word M)
+  {d : Fin M.size} (hd : OMA.S_oeis_a197988.degree M d = 3) :
+  (OMA.S_oeis_a197988.face M) (M.flip (M.turn d)) = (Equiv.symm M.turn) d
 ```
 
-- `face_cycle_inside` · line 42 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.face_cycle_inside` · line 42 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_cycle_inside {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∉ outside M) :
-    (orbit (face M) d).card=5 ∨ (orbit (face M) d).card=6
+OMA.S_oeis_a197988.face_cycle_inside {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∉ OMA.S_oeis_a197988.outside M) :
+  (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) d).card = 5 ∨
+    (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) d).card = 6
 ```
 
-- `interior_no_four_cycle` · line 51 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.interior_no_four_cycle` · line 51 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interior_no_four_cycle {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∉ outside M) : (face M^4) d ≠ d
+OMA.S_oeis_a197988.interior_no_four_cycle {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∉ OMA.S_oeis_a197988.outside M) :
+  (OMA.S_oeis_a197988.face M ^ 4) d ≠ d
 ```
 
-### [`MarkedStrips.lean`](lean/unverified/MarkedStrips.lean)
+### [`MarkedStrips.lean`](lean/MarkedStrips.lean)
 
-**unverified (not standalone, imports `Arithmetic.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Arithmetic.lean`).**
 
-First error
-
-> unknown module prefix 'Arithmetic'
-
-- `triangularCount_step` · line 12 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.triangularCount_step` · line 12 · verified · axioms `propext`
 
 ```lean
-lemma triangularCount_step (n : ℕ) : triangularCount (n+1)=triangularCount n+n+1
+OMA.S_oeis_a197988.triangularCount_step (n : ℕ) :
+  OMA.S_oeis_a197988.triangularCount (n + 1) = OMA.S_oeis_a197988.triangularCount n + n + 1
 ```
 
-- `compositionCount_step` · line 16 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.compositionCount_step` · line 16 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma compositionCount_step (n : ℕ) :
-    compositionCount (n+1)=compositionCount n+2*triangularCount (n+1)
+OMA.S_oeis_a197988.compositionCount_step (n : ℕ) :
+  OMA.S_oeis_a197988.compositionCount (n + 1) =
+    OMA.S_oeis_a197988.compositionCount n + 2 * OMA.S_oeis_a197988.triangularCount (n + 1)
 ```
 
-- `tailTriangleCount_step` · line 22 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.tailTriangleCount_step` · line 22 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tailTriangleCount_step (n : ℕ) :
-    tailTriangleCount (n+3)=tailTriangleCount n+triangularCount (n+3)
+OMA.S_oeis_a197988.tailTriangleCount_step (n : ℕ) :
+  OMA.S_oeis_a197988.tailTriangleCount (n + 3) =
+    OMA.S_oeis_a197988.tailTriangleCount n + OMA.S_oeis_a197988.triangularCount (n + 3)
 ```
 
-- `triangularSeries_step` · line 37 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.triangularSeries_step` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma triangularSeries_step : triangularSeries*(1-X)=linearSeries
+OMA.S_oeis_a197988.triangularSeries_step :
+  OMA.S_oeis_a197988.triangularSeries * (1 - PowerSeries.X) = OMA.S_oeis_a197988.linearSeries
 ```
 
-- `triangularSeries_gf` · line 51 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.triangularSeries_gf` · line 51 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma triangularSeries_gf : triangularSeries*(1-X)^3=X
+OMA.S_oeis_a197988.triangularSeries_gf : OMA.S_oeis_a197988.triangularSeries * (1 - PowerSeries.X) ^ 3 = PowerSeries.X
 ```
 
-- `compositionSeries_step` · line 56 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.compositionSeries_step` · line 56 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compositionSeries_step : compositionSeries*(1-X)=2*triangularSeries
+OMA.S_oeis_a197988.compositionSeries_step :
+  OMA.S_oeis_a197988.compositionSeries * (1 - PowerSeries.X) = 2 * OMA.S_oeis_a197988.triangularSeries
 ```
 
-- `compositionSeries_gf` · line 72 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.compositionSeries_gf` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compositionSeries_gf : compositionSeries*(1-X)^4=2*X
+OMA.S_oeis_a197988.compositionSeries_gf :
+  OMA.S_oeis_a197988.compositionSeries * (1 - PowerSeries.X) ^ 4 = 2 * PowerSeries.X
 ```
 
-- `tailTriangleSeries_step` · line 77 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.tailTriangleSeries_step` · line 77 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tailTriangleSeries_step : tailTriangleSeries*(1-X^3)=triangularSeries
+OMA.S_oeis_a197988.tailTriangleSeries_step :
+  OMA.S_oeis_a197988.tailTriangleSeries * (1 - PowerSeries.X ^ 3) = OMA.S_oeis_a197988.triangularSeries
 ```
 
-- `tailTriangleSeries_gf` · line 89 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.tailTriangleSeries_gf` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tailTriangleSeries_gf : tailTriangleSeries*((1-X)^4*(1+X+X^2))=X
+OMA.S_oeis_a197988.tailTriangleSeries_gf :
+  OMA.S_oeis_a197988.tailTriangleSeries * ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+    PowerSeries.X
 ```
 
-- `markedSeries_from_strip_sums` · line 95 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.markedSeries_from_strip_sums` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma markedSeries_from_strip_sums :
-    markedSeries+(1+2*X+2*X^3+X^4)*tailTriangleSeries=
-      (1+X+X^2)*compositionSeries
+OMA.S_oeis_a197988.markedSeries_from_strip_sums :
+  OMA.S_oeis_a197988.markedSeries +
+      (1 + 2 * PowerSeries.X + 2 * PowerSeries.X ^ 3 + PowerSeries.X ^ 4) * OMA.S_oeis_a197988.tailTriangleSeries =
+    (1 + PowerSeries.X + PowerSeries.X ^ 2) * OMA.S_oeis_a197988.compositionSeries
 ```
 
-- `coeff_tailTriangle_shift` · line 115 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_tailTriangle_shift` · line 115 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_tailTriangle_shift (n k : ℕ) :
-    coeff n (tailTriangleSeries*X^k)=(tailTriangleCount (n-k) : ℚ)
+OMA.S_oeis_a197988.coeff_tailTriangle_shift (n k : ℕ) :
+  (PowerSeries.coeff n) (OMA.S_oeis_a197988.tailTriangleSeries * PowerSeries.X ^ k) =
+    ↑(OMA.S_oeis_a197988.tailTriangleCount (n - k))
 ```
 
-- `coeff_composition_shift` · line 123 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_composition_shift` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_composition_shift (n k : ℕ) :
-    coeff n (compositionSeries*X^k)=(compositionCount (n-k) : ℚ)
+OMA.S_oeis_a197988.coeff_composition_shift (n k : ℕ) :
+  (PowerSeries.coeff n) (OMA.S_oeis_a197988.compositionSeries * PowerSeries.X ^ k) =
+    ↑(OMA.S_oeis_a197988.compositionCount (n - k))
 ```
 
-- `markedCount_from_strip_sums` · line 131 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.markedCount_from_strip_sums` · line 131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma markedCount_from_strip_sums (n : ℕ) :
-    markedCount n+tailTriangleCount n+2*tailTriangleCount (n-1)+
-        2*tailTriangleCount (n-3)+tailTriangleCount (n-4)=
-      compositionCount n+compositionCount (n-1)+compositionCount (n-2)
+OMA.S_oeis_a197988.markedCount_from_strip_sums (n : ℕ) :
+  OMA.S_oeis_a197988.markedCount n + OMA.S_oeis_a197988.tailTriangleCount n +
+          2 * OMA.S_oeis_a197988.tailTriangleCount (n - 1) +
+        2 * OMA.S_oeis_a197988.tailTriangleCount (n - 3) +
+      OMA.S_oeis_a197988.tailTriangleCount (n - 4) =
+    OMA.S_oeis_a197988.compositionCount n + OMA.S_oeis_a197988.compositionCount (n - 1) +
+      OMA.S_oeis_a197988.compositionCount (n - 2)
 ```
 
-- `weighted_pair_line_count` · line 146 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.weighted_pair_line_count` · line 146 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma weighted_pair_line_count (m : ℕ) :
-    ((Finset.range (m+1)).filter (fun k => 0<k ∧ 2*k≤ m)).card+
-      ((Finset.range (m+1)).filter (fun k => 2*k< m)).card=m
+OMA.S_oeis_a197988.weighted_pair_line_count (m : ℕ) :
+  {k ∈ Finset.range (m + 1) | 0 < k ∧ 2 * k ≤ m}.card + {k ∈ Finset.range (m + 1) | 2 * k < m}.card = m
 ```
 
-- `rectangle_coordinates` · line 160 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rectangle_coordinates` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rectangle_coordinates (N A B k l : ℕ) (hAB : A+B=3*N) :
-    (2*k+l≤A ∧ k+2*l≤B ∧ (2*k+l)%3=A%3) ↔
-      ∃! t : ℕ×ℕ, k+l+t.1+t.2=N ∧ 2*k+l+3*t.1=A
+OMA.S_oeis_a197988.rectangle_coordinates (N A B k l : ℕ) (hAB : A + B = 3 * N) :
+  2 * k + l ≤ A ∧ k + 2 * l ≤ B ∧ (2 * k + l) % 3 = A % 3 ↔ ∃! t, k + l + t.1 + t.2 = N ∧ 2 * k + l + 3 * t.1 = A
 ```
 
-### [`ModuleAxiomAudit.lean`](lean/unverified/ModuleAxiomAudit.lean)
+### [`ModuleAxiomAudit.lean`](lean/ModuleAxiomAudit.lean)
 
-**unverified (not standalone, imports `CubeModel.lean`, `GeneralCurvature.lean`, `InteriorCounts.lean`, `MarkedStrips.lean`, `QuasiPolynomial.lean`, `ReflectionFace.lean`, `ReflectionStrips.lean`, `RimRotation.lean`, `SmallCounts.lean`, `WeightedReduction.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'SmallCounts'
+**verified (not standalone, imports `CubeModel.lean`, `GeneralCurvature.lean`, `InteriorCounts.lean`, `MarkedStrips.lean`, `QuasiPolynomial.lean`, `ReflectionFace.lean`, `ReflectionStrips.lean`, `RimRotation.lean`, `SmallCounts.lean`, `WeightedReduction.lean`).**
 
 No named theorems or lemmas found.
 
-### [`ModuleIndexCheck.lean`](lean/unverified/ModuleIndexCheck.lean)
+### [`ModuleIndexCheck.lean`](lean/ModuleIndexCheck.lean)
 
-**unverified (not standalone, imports `CubeModel.lean`, `GeneralCurvature.lean`, `InteriorCounts.lean`, `MarkedStrips.lean`, `QuasiPolynomial.lean`, `ReflectionFace.lean`, `ReflectionStrips.lean`, `RimRotation.lean`, `SmallCounts.lean`, `WeightedReduction.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'SmallCounts'
+**verified (not standalone, imports `CubeModel.lean`, `GeneralCurvature.lean`, `InteriorCounts.lean`, `MarkedStrips.lean`, `QuasiPolynomial.lean`, `ReflectionFace.lean`, `ReflectionStrips.lean`, `RimRotation.lean`, `SmallCounts.lean`, `WeightedReduction.lean`).**
 
 No named theorems or lemmas found.
 
 ### [`MoreChecks.lean`](lean/unverified/MoreChecks.lean)
 
-**unverified (not standalone, imports `Basic.lean`) — fails, imports an unchecked sibling.**
+**unverified (not standalone, imports `Basic.lean`) — fails.**
 
 First error
 
-> unknown module prefix 'Basic'
+> Unknown constant `Relation.ReflTransGen.map`
 
 No named theorems or lemmas found.
 
-### [`Morphisms.lean`](lean/unverified/Morphisms.lean)
+### [`Morphisms.lean`](lean/Morphisms.lean)
 
-**unverified (not standalone, imports `NoZero.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `NoZero.lean`).**
 
-First error
-
-> unknown module prefix 'NoZero'
-
-- `map_perm_pow` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.map_perm_pow` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma map_perm_pow {A B : Type*} (p : Equiv.Perm A) (q : Equiv.Perm B)
-    (f : A → B) (h : ∀ a, f (p a) = q (f a)) (n : ℕ) (a : A) :
-    f ((p^n) a) = (q^n) (f a)
+OMA.S_oeis_a197988.map_perm_pow.{u_1, u_2} {A : Type u_1} {B : Type u_2} (p : Equiv.Perm A) (q : Equiv.Perm B)
+  (f : A → B) (h : ∀ (a : A), f (p a) = q (f a)) (n : ℕ) (a : A) : f ((p ^ n) a) = (q ^ n) (f a)
 ```
 
-- `map_perm_sameCycle` · line 12 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.map_perm_sameCycle` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma map_perm_sameCycle {A B : Type*} [Finite A]
-    (p : Equiv.Perm A) (q : Equiv.Perm B) (f : A → B)
-    (h : ∀ a, f (p a) = q (f a)) {a b : A} (hab : p.SameCycle a b) :
-    q.SameCycle (f a) (f b)
+OMA.S_oeis_a197988.map_perm_sameCycle.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Finite A] (p : Equiv.Perm A)
+  (q : Equiv.Perm B) (f : A → B) (h : ∀ (a : A), f (p a) = q (f a)) {a b : A} (hab : p.SameCycle a b) :
+  q.SameCycle (f a) (f b)
 ```
 
-- `map_connected_surjective` · line 20 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.map_connected_surjective` · line 20 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma map_connected_surjective {M N : MapData}
-    (hn : ∀ d e, Relation.ReflTransGen (adjacent N) d e)
-    (f : Fin M.size → Fin N.size)
-    (ht : ∀ d, f (M.turn d) = N.turn (f d))
-    (hf : ∀ d, f (M.flip d) = N.flip (f d)) : Function.Surjective f
+OMA.S_oeis_a197988.map_connected_surjective {M N : OMA.S_oeis_a197988.MapData}
+  (hn : ∀ (d e : Fin N.size), Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent N) d e) (f : Fin M.size → Fin N.size)
+  (ht : ∀ (d : Fin M.size), f (M.turn d) = N.turn (f d)) (hf : ∀ (d : Fin M.size), f (M.flip d) = N.flip (f d)) :
+  Function.Surjective f
 ```
 
-- `degree_sameCycle` · line 36 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_sameCycle` · line 36 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_sameCycle {M : MapData} {d e : Fin M.size}
-    (h : M.turn.SameCycle d e) : degree M d = degree M e
+OMA.S_oeis_a197988.degree_sameCycle {M : OMA.S_oeis_a197988.MapData} {d e : Fin M.size} (h : M.turn.SameCycle d e) :
+  OMA.S_oeis_a197988.degree M d = OMA.S_oeis_a197988.degree M e
 ```
 
-- `degree_three_turn_thrice` · line 40 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_three_turn_thrice` · line 40 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_three_turn_thrice {M : MapData} {d : Fin M.size} (hd : degree M d = 3) :
-    M.turn (M.turn (M.turn d)) = d
+OMA.S_oeis_a197988.degree_three_turn_thrice {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 3) : M.turn (M.turn (M.turn d)) = d
 ```
 
-- `degree_three_cycle` · line 46 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_three_cycle` · line 46 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_three_cycle {M : MapData} {d e : Fin M.size} (hd : degree M d = 3)
-    (he : M.turn.SameCycle d e) : e=d ∨ e=M.turn d ∨ e=M.turn (M.turn d)
+OMA.S_oeis_a197988.degree_three_cycle {M : OMA.S_oeis_a197988.MapData} {d e : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 3) (he : M.turn.SameCycle d e) : e = d ∨ e = M.turn d ∨ e = M.turn (M.turn d)
 ```
 
-- `turn_ne_of_degree_gt_one` · line 58 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.turn_ne_of_degree_gt_one` · line 58 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_ne_of_degree_gt_one {M : MapData} {d : Fin M.size} (h : 1<degree M d) :
-    M.turn d ≠ d
+OMA.S_oeis_a197988.turn_ne_of_degree_gt_one {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (h : 1 < OMA.S_oeis_a197988.degree M d) : M.turn d ≠ d
 ```
 
-- `degree_three_inverse_ne` · line 76 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_three_inverse_ne` · line 76 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_three_inverse_ne {M : MapData} {d : Fin M.size} (hd : degree M d=3) :
-    M.turn d ≠ M.turn.symm d
+OMA.S_oeis_a197988.degree_three_inverse_ne {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 3) : M.turn d ≠ (Equiv.symm M.turn) d
 ```
 
-### [`NanoconeOrbits-external.lean`](lean/unverified/NanoconeOrbits-external.lean)
+### [`NanoconeOrbits-external.lean`](lean/NanoconeOrbits-external.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `finite_of_identity` · line 47 · unverified · axioms unavailable
+- `ConeCount.finite_of_identity` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem finite_of_identity {C G : Type*} [Group G] (H : C → Subgroup G)
-    (hp : 0 < Nat.card (MarkedFixed H 1)) : Finite C
+ConeCount.finite_of_identity.{u_1, u_2} {C : Type u_1} {G : Type u_2} [Group G] (H : C → Subgroup G)
+  (hp : 0 < Nat.card (ConeCount.MarkedFixed H 1)) : Finite C
 ```
 
-- `burnside` · line 54 · unverified · axioms unavailable
+- `ConeCount.burnside` · line 54 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem burnside {C G : Type*} [Finite C] [Group G] [Fintype G] (H : C → Subgroup G) :
-    ∑ g : G, Nat.card (MarkedFixed H g) = Nat.card C * Nat.card G
+ConeCount.burnside.{u_1, u_2} {C : Type u_1} {G : Type u_2} [Finite C] [Group G] [Fintype G] (H : C → Subgroup G) :
+  ∑ g, Nat.card (ConeCount.MarkedFixed H g) = Nat.card C * Nat.card G
 ```
 
-- `group_count` · line 89 · unverified · axioms unavailable
+- `ConeCount.group_count` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem group_count {C : Type*} (k : ℕ) (H : C → Subgroup (Equiv.Perm (Fin k)))
-    (m r z : ℕ) (hp : 0 < m) (hi : Nat.card (MarkedFixed H 1) = m)
-    (hr : ∀ s ∈ invols k, Nat.card (MarkedFixed H s) = r)
-    (hz : ∀ s ∈ rots k, Nat.card (MarkedFixed H s) = z) :
-    Finite C ∧ Nat.card C * k.factorial = m + (invols k).card * r + (rots k).card * z
+ConeCount.group_count.{u_1} {C : Type u_1} (k : ℕ) (H : C → Subgroup (Equiv.Perm (Fin k))) (m r z : ℕ) (hp : 0 < m)
+  (hi : Nat.card (ConeCount.MarkedFixed H 1) = m)
+  (hr : ∀ s ∈ ConeCount.invols k, Nat.card (ConeCount.MarkedFixed H s) = r)
+  (hz : ∀ s ∈ ConeCount.rots k, Nat.card (ConeCount.MarkedFixed H s) = z) :
+  Finite C ∧ Nat.card C * k.factorial = m + (ConeCount.invols k).card * r + (ConeCount.rots k).card * z
 ```
 
-- `group_three` · line 112 · unverified · axioms unavailable
+- `ConeCount.group_three` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem group_three {C : Type*} (H : C → Subgroup (Equiv.Perm (Fin 3)))
-    (m r z : ℕ) (hp : 0 < m) (hi : Nat.card (MarkedFixed H 1) = m)
-    (hr : ∀ s ∈ invols 3, Nat.card (MarkedFixed H s) = r)
-    (hz : ∀ s ∈ rots 3, Nat.card (MarkedFixed H s) = z) :
-    Finite C ∧ Nat.card C * 6 = m + 3*r + 2*z
+ConeCount.group_three.{u_1} {C : Type u_1} (H : C → Subgroup (Equiv.Perm (Fin 3))) (m r z : ℕ) (hp : 0 < m)
+  (hi : Nat.card (ConeCount.MarkedFixed H 1) = m)
+  (hr : ∀ s ∈ ConeCount.invols 3, Nat.card (ConeCount.MarkedFixed H s) = r)
+  (hz : ∀ s ∈ ConeCount.rots 3, Nat.card (ConeCount.MarkedFixed H s) = z) :
+  Finite C ∧ Nat.card C * 6 = m + 3 * r + 2 * z
 ```
 
-- `group_two` · line 120 · unverified · axioms unavailable
+- `ConeCount.group_two` · line 120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem group_two {C : Type*} (H : C → Subgroup (Equiv.Perm (Fin 2)))
-    (m r : ℕ) (hp : 0 < m) (hi : Nat.card (MarkedFixed H 1) = m)
-    (hr : ∀ s ∈ invols 2, Nat.card (MarkedFixed H s) = r) :
-    Finite C ∧ Nat.card C * 2 = m + r
+ConeCount.group_two.{u_1} {C : Type u_1} (H : C → Subgroup (Equiv.Perm (Fin 2))) (m r : ℕ) (hp : 0 < m)
+  (hi : Nat.card (ConeCount.MarkedFixed H 1) = m)
+  (hr : ∀ s ∈ ConeCount.invols 2, Nat.card (ConeCount.MarkedFixed H s) = r) : Finite C ∧ Nat.card C * 2 = m + r
 ```
 
-- `anchor_exists` · line 135 · unverified · axioms unavailable
+- `ConeCount.Symmetric.anchor_exists` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem anchor_exists (n : ℕ) (c : Classes (boundary n)) :
-    ∃ d ∈ outside c.out.val, boundaryWord c.out.val d = boundary n ∨
-      boundaryWord c.out.val d = (boundary n).reverse
+ConeCount.Symmetric.anchor_exists (n : ℕ) (c : OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) :
+  ∃ d ∈ OMA.S_oeis_a197988.outside ↑(Quot.out c),
+    OMA.S_oeis_a197988.boundaryWord (↑(Quot.out c)) d = OMA.S_oeis_a197988.boundary n ∨
+      OMA.S_oeis_a197988.boundaryWord (↑(Quot.out c)) d = (OMA.S_oeis_a197988.boundary n).reverse
 ```
 
-- `count` · line 160 · unverified · axioms unavailable
+- `ConeCount.Symmetric.count` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem count (n m r z : ℕ) (hm : 0 < m)
-    (hi : Nat.card (fixed n 1) = m)
-    (hr : ∀ s ∈ invols 3, Nat.card (fixed n s) = r)
-    (hz : ∀ s ∈ rots 3, Nat.card (fixed n s) = z)
-    : Finite (Classes (boundary n)) ∧ Nat.card (Classes (boundary n)) * 6 =
-      m + 3*r + 2*z
+ConeCount.Symmetric.count (n m r z : ℕ) (hm : 0 < m) (hi : Nat.card (ConeCount.Symmetric.fixed n 1) = m)
+  (hr : ∀ s ∈ ConeCount.invols 3, Nat.card (ConeCount.Symmetric.fixed n s) = r)
+  (hz : ∀ s ∈ ConeCount.rots 3, Nat.card (ConeCount.Symmetric.fixed n s) = z) :
+  Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) ∧
+    Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) * 6 = m + 3 * r + 2 * z
 ```
 
-- `anchor_exists` · line 175 · unverified · axioms unavailable
+- `ConeCount.NearSymmetric.anchor_exists` · line 175 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem anchor_exists (n : ℕ) (c : Classes (boundary n)) :
-    ∃ d ∈ outside c.out.val, boundaryWord c.out.val d = boundary n ∨
-      boundaryWord c.out.val d = (boundary n).reverse
+ConeCount.NearSymmetric.anchor_exists (n : ℕ) (c : OMA.S_oeis_a198014.Classes (OMA.S_oeis_a198014.boundary n)) :
+  ∃ d ∈ OMA.S_oeis_a198014.outside ↑(Quot.out c),
+    OMA.S_oeis_a198014.boundaryWord (↑(Quot.out c)) d = OMA.S_oeis_a198014.boundary n ∨
+      OMA.S_oeis_a198014.boundaryWord (↑(Quot.out c)) d = (OMA.S_oeis_a198014.boundary n).reverse
 ```
 
-- `count` · line 200 · unverified · axioms unavailable
+- `ConeCount.NearSymmetric.count` · line 200 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem count (n m r : ℕ) (hm : 0 < m)
-    (hi : Nat.card (fixed n 1) = m)
-    (hr : ∀ s ∈ invols 2, Nat.card (fixed n s) = r)
-    : Finite (Classes (boundary n)) ∧ Nat.card (Classes (boundary n)) * 2 =
-      m + r
+ConeCount.NearSymmetric.count (n m r : ℕ) (hm : 0 < m) (hi : Nat.card (ConeCount.NearSymmetric.fixed n 1) = m)
+  (hr : ∀ s ∈ ConeCount.invols 2, Nat.card (ConeCount.NearSymmetric.fixed n s) = r) :
+  Finite (OMA.S_oeis_a198014.Classes (OMA.S_oeis_a198014.boundary n)) ∧
+    Nat.card (OMA.S_oeis_a198014.Classes (OMA.S_oeis_a198014.boundary n)) * 2 = m + r
 ```
 
-- `pairs_interval` · line 225 · unverified · axioms unavailable
+- `ConeCount.Reflection.pairs_interval` · line 225 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem pairs_interval (s t : ℕ) (ht : 0 < t) :
-    pairs s t = Finset.Ico ((s+2)/2-t) (min ((s+1)/2) (s+1-t))
+ConeCount.Reflection.pairs_interval (s t : ℕ) (ht : 0 < t) :
+  ConeCount.Reflection.pairs s t = Finset.Ico ((s + 2) / 2 - t) (min ((s + 1) / 2) (s + 1 - t))
 ```
 
-- `kite` · line 231 · unverified · axioms unavailable
+- `ConeCount.Reflection.kite` · line 231 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem kite (a b : ℕ) :
-    ((Finset.Icc 1 b).filter (fun y => y ≤ a)).card * 2 = 2 * min a b
+ConeCount.Reflection.kite (a b : ℕ) : {y ∈ Finset.Icc 1 b | y ≤ a}.card * 2 = 2 * min a b
 ```
 
-- `total_even` · line 241 · unverified · axioms unavailable
+- `ConeCount.Reflection.total_even` · line 241 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem total_even (w t : ℕ) (ht : 0 < t) :
-    total (2*w) t =
-      if t ≤ w then 3*t-2 else 2*w + (2*w+1-t)
+ConeCount.Reflection.total_even (w t : ℕ) (ht : 0 < t) :
+  ConeCount.Reflection.total (2 * w) t = if t ≤ w then 3 * t - 2 else 2 * w + (2 * w + 1 - t)
 ```
 
-- `total_odd` · line 247 · unverified · axioms unavailable
+- `ConeCount.Reflection.total_odd` · line 247 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem total_odd (w t : ℕ) (ht : 0 < t) :
-    total (2*w+1) t = min t (2*w+2-t)
+ConeCount.Reflection.total_odd (w t : ℕ) (ht : 0 < t) : ConeCount.Reflection.total (2 * w + 1) t = min t (2 * w + 2 - t)
 ```
 
-- `integral_eq` · line 270 · unverified · axioms unavailable
+- `ConeCount.Reflection.integral_eq` · line 270 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem integral_eq (l : Line) (k : ℕ) :
-    ∑ j ∈ Finset.range k, l.value (j+1) = l.integral k
+ConeCount.Reflection.integral_eq (l : ConeCount.Reflection.Line) (k : ℕ) :
+  ∑ j ∈ Finset.range k, l.value (j + 1) = l.integral k
 ```
 
-- `value_strip` · line 297 · unverified · axioms unavailable
+- `ConeCount.Reflection.value_strip` · line 297 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_strip (n e t : ℕ) (he : e ≤ 1) (h1 : 1 ≤ t) (ht : t ≤ n+e) :
-    (total (2*n+e-t) t : ℤ) =
-    if t ≤ (2*n+e)/3 then (lower e).value t else (upper e (2*n+e)).value t
+ConeCount.Reflection.value_strip (n e t : ℕ) (he : e ≤ 1) (h1 : 1 ≤ t) (ht : t ≤ n + e) :
+  ↑(ConeCount.Reflection.total (2 * n + e - t) t) =
+    if t ≤ (2 * n + e) / 3 then (ConeCount.Reflection.lower e).value t
+    else (ConeCount.Reflection.upper e (2 * n + e)).value t
 ```
 
-- `split_sum` · line 321 · unverified · axioms unavailable
+- `ConeCount.Reflection.split_sum` · line 321 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem split_sum (f g : ℕ → ℤ) {k a : ℕ} (h : k ≤ a) :
-    (∑ j ∈ Finset.range a, if j<k then f j else g j) =
-    (∑ j ∈ Finset.range k, f j) + (∑ j ∈ Finset.range a, g j) - ∑ j ∈ Finset.range k, g j
+ConeCount.Reflection.split_sum (f g : ℕ → ℤ) {k a : ℕ} (h : k ≤ a) :
+  (∑ j ∈ Finset.range a, if j < k then f j else g j) =
+    ∑ j ∈ Finset.range k, f j + ∑ j ∈ Finset.range a, g j - ∑ j ∈ Finset.range k, g j
 ```
 
-- `cumulative_eq` · line 331 · unverified · axioms unavailable
+- `ConeCount.Reflection.cumulative_eq` · line 331 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cumulative_eq (n e : ℕ) (he : e ≤ 1) : cumulative n e = closed n e
+ConeCount.Reflection.cumulative_eq (n e : ℕ) (he : e ≤ 1) :
+  ConeCount.Reflection.cumulative n e = ConeCount.Reflection.closed n e
 ```
 
-- `period6` · line 360 · unverified · axioms unavailable
+- `ConeCount.Reflection.period6` · line 360 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem period6 (k e d : ℕ) (he : e ≤ 1) (hd : d < 6) :
-    cumulative (6*k+d) e = polynomial e d k
+ConeCount.Reflection.period6 (k e d : ℕ) (he : e ≤ 1) (hd : d < 6) :
+  ConeCount.Reflection.cumulative (6 * k + d) e = ConeCount.Reflection.polynomial e d ↑k
 ```
 
-- `cumulative_qp` · line 500 · unverified · axioms unavailable
+- `ConeCount.Reflection.cumulative_qp` · line 500 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cumulative_qp (n e : ℕ) (he : e ≤ 1) :
-    cumulative n e = polynomial e (n % 6) ((n / 6 : ℕ) : ℤ)
+ConeCount.Reflection.cumulative_qp (n e : ℕ) (he : e ≤ 1) :
+  ConeCount.Reflection.cumulative n e = ConeCount.Reflection.polynomial e (n % 6) ↑(n / 6)
 ```
 
-- `recur` · line 512 · unverified · axioms unavailable
+- `ConeCount.Reflection.recur` · line 512 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recur (n e : ℕ) (he : e ≤ 1) :
-    delta e (n+7)+delta e (n+6)-delta e (n+5)-2*delta e (n+4)-
-      delta e (n+3)+delta e (n+2)+delta e (n+1) = 0
+ConeCount.Reflection.recur (n e : ℕ) (he : e ≤ 1) :
+  ConeCount.Reflection.delta e (n + 7) + ConeCount.Reflection.delta e (n + 6) - ConeCount.Reflection.delta e (n + 5) -
+            2 * ConeCount.Reflection.delta e (n + 4) -
+          ConeCount.Reflection.delta e (n + 3) +
+        ConeCount.Reflection.delta e (n + 2) +
+      ConeCount.Reflection.delta e (n + 1) =
+    0
 ```
 
-- `idx` · line 533 · unverified · axioms unavailable
+- `ConeCount.Series.idx` · line 533 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem idx : seq id * (1-X)^2 = X
+ConeCount.Series.idx : ConeCount.Series.seq id * (1 - PowerSeries.X) ^ 2 = PowerSeries.X
 ```
 
-- `symmetric` · line 554 · unverified · axioms unavailable
+- `ConeCount.Series.symmetric` · line 552 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem symmetric (m r : ℕ → ℕ)
-    (hi : ∀ n, 0 < n → 0 < m n ∧ Nat.card (Symmetric.fixed n 1) = m n)
-    (hr : ∀ n, 0 < n → ∀ g ∈ invols 3, Nat.card (Symmetric.fixed n g) = r n)
-    (hz : ∀ n, 0 < n → ∀ g ∈ rots 3, Nat.card (Symmetric.fixed n g) = n)
-    (MI : seq m * denI = X*(X^4+2*X^3+6*X^2+2*X+1))
-    (RR : seq r * denR = X*(2*X^5+3*X^4+4*X^3+4*X^2+4*X+1)) :
-    type_of% @OMA.S_oeis_a197988.main
+ConeCount.Series.symmetric (m r : ℕ → ℕ)
+  (hi : ∀ (n : ℕ), 0 < n → 0 < m n ∧ Nat.card (ConeCount.Symmetric.fixed n 1) = m n)
+  (hr : ∀ (n : ℕ), 0 < n → ∀ g ∈ ConeCount.invols 3, Nat.card (ConeCount.Symmetric.fixed n g) = r n)
+  (hz : ∀ (n : ℕ), 0 < n → ∀ g ∈ ConeCount.rots 3, Nat.card (ConeCount.Symmetric.fixed n g) = n)
+  (MI :
+    ConeCount.Series.seq m * ConeCount.Series.denI =
+      PowerSeries.X * (PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 6 * PowerSeries.X ^ 2 + 2 * PowerSeries.X + 1))
+  (RR :
+    ConeCount.Series.seq r * ConeCount.Series.denR =
+      PowerSeries.X *
+        (2 * PowerSeries.X ^ 5 + 3 * PowerSeries.X ^ 4 + 4 * PowerSeries.X ^ 3 + 4 * PowerSeries.X ^ 2 +
+            4 * PowerSeries.X +
+          1)) :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))) ∧
+    OMA.S_oeis_a197988.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X
 ```
 
-- `nearSymmetric` · line 584 · unverified · axioms unavailable
+- `ConeCount.Series.nearSymmetric` · line 584 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nearSymmetric (m r : ℕ → ℕ)
-    (hi : ∀ n, 0 < n → 0 < m n ∧ Nat.card (NearSymmetric.fixed n 1) = m n)
-    (hr : ∀ n, 0 < n → ∀ g ∈ invols 2, Nat.card (NearSymmetric.fixed n g) = r n)
-    (MI : seq m * denI = X*(X^3+5*X^2+3*X+3))
-    (RR : seq r * denR = X*(5*X^3+7*X^2+5*X+1)) :
-    type_of% @OMA.S_oeis_a198014.main
+ConeCount.Series.nearSymmetric (m r : ℕ → ℕ)
+  (hi : ∀ (n : ℕ), 0 < n → 0 < m n ∧ Nat.card (ConeCount.NearSymmetric.fixed n 1) = m n)
+  (hr : ∀ (n : ℕ), 0 < n → ∀ g ∈ ConeCount.invols 2, Nat.card (ConeCount.NearSymmetric.fixed n g) = r n)
+  (MI :
+    ConeCount.Series.seq m * ConeCount.Series.denI =
+      PowerSeries.X * (PowerSeries.X ^ 3 + 5 * PowerSeries.X ^ 2 + 3 * PowerSeries.X + 3))
+  (RR :
+    ConeCount.Series.seq r * ConeCount.Series.denR =
+      PowerSeries.X * (5 * PowerSeries.X ^ 3 + 7 * PowerSeries.X ^ 2 + 5 * PowerSeries.X + 1)) :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a198014.Classes (OMA.S_oeis_a198014.boundary n))) ∧
+    OMA.S_oeis_a198014.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (3 * PowerSeries.X ^ 5 + 2 * PowerSeries.X ^ 4 + 5 * PowerSeries.X ^ 3 + 6 * PowerSeries.X ^ 2 +
+            6 * PowerSeries.X +
+          2) *
+        PowerSeries.X
 ```
 
-- `output_coeff` · line 620 · unverified · axioms unavailable
+- `ConeCount.Reflection.output_coeff` · line 620 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem output_coeff (e k : ℕ) :
-    coeff k (target e) = (if k=1 then 1 else 0)+
-      (if k=2 then (if e=0 then 4 else 5) else 0)+
-      (if k=3 then (if e=0 then 4 else 7) else 0)+
-      (if k=4 then (if e=0 then 4 else 5) else 0)+
-      (if k=5 ∧ e=0 then 3 else 0)+(if k=6 ∧ e=0 then 2 else 0)
+ConeCount.Reflection.output_coeff (e k : ℕ) :
+  (PowerSeries.coeff k) (ConeCount.Reflection.target e) =
+    (((((if k = 1 then 1 else 0) + if k = 2 then if e = 0 then 4 else 5 else 0) +
+            if k = 3 then if e = 0 then 4 else 7 else 0) +
+          if k = 4 then if e = 0 then 4 else 5 else 0) +
+        if k = 5 ∧ e = 0 then 3 else 0) +
+      if k = 6 ∧ e = 0 then 2 else 0
 ```
 
-- `generating` · line 631 · unverified · axioms unavailable
+- `ConeCount.Reflection.generating` · line 630 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem generating (e : ℕ) (he : e ≤ 1) : F e * Series.denR = target e
+ConeCount.Reflection.generating (e : ℕ) (he : e ≤ 1) :
+  ConeCount.Reflection.F e * ConeCount.Series.denR = ConeCount.Reflection.target e
 ```
 
-- `identifies` · line 659 · unverified · axioms unavailable
+- `ConeCount.identifies` · line 659 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem identifies (e : ℕ) {r : ℕ → ℕ}
-    (h : ∀ n, 0 < n → (r n : ℤ)=Reflection.delta e n) :
-    Series.seq r = Reflection.F e
+ConeCount.identifies (e : ℕ) {r : ℕ → ℕ} (h : ∀ (n : ℕ), 0 < n → ↑(r n) = ConeCount.Reflection.delta e n) :
+  ConeCount.Series.seq r = ConeCount.Reflection.F e
 ```
 
-- `Symmetric.from_strips` · line 670 · unverified · axioms unavailable
+- `ConeCount.Symmetric.from_strips` · line 670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem Symmetric.from_strips
-    (hi : ∀ n, 0 < n → 0 < Nat.card (fixed n 1))
-    (marked : Series.seq (fun n => Nat.card (fixed n 1)) * Series.denI =
-      X*(X^4+2*X^3+6*X^2+2*X+1))
-    (hr : ∀ n, 0 < n → ∀ g ∈ invols 3, (Nat.card (fixed n g) : ℤ) = Reflection.delta 0 n)
-    (hz : ∀ n, 0 < n → ∀ g ∈ rots 3, Nat.card (fixed n g) = n) :
-    type_of% @OMA.S_oeis_a197988.main
+ConeCount.Symmetric.from_strips (hi : ∀ (n : ℕ), 0 < n → 0 < Nat.card (ConeCount.Symmetric.fixed n 1))
+  (marked :
+    (ConeCount.Series.seq fun n => Nat.card (ConeCount.Symmetric.fixed n 1)) * ConeCount.Series.denI =
+      PowerSeries.X * (PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 6 * PowerSeries.X ^ 2 + 2 * PowerSeries.X + 1))
+  (hr :
+    ∀ (n : ℕ),
+      0 < n → ∀ g ∈ ConeCount.invols 3, ↑(Nat.card (ConeCount.Symmetric.fixed n g)) = ConeCount.Reflection.delta 0 n)
+  (hz : ∀ (n : ℕ), 0 < n → ∀ g ∈ ConeCount.rots 3, Nat.card (ConeCount.Symmetric.fixed n g) = n) :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))) ∧
+    OMA.S_oeis_a197988.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X
 ```
 
-- `NearSymmetric.from_strips` · line 686 · unverified · axioms unavailable
+- `ConeCount.NearSymmetric.from_strips` · line 686 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem NearSymmetric.from_strips
-    (hi : ∀ n, 0 < n → 0 < Nat.card (fixed n 1))
-    (marked : Series.seq (fun n => Nat.card (fixed n 1)) * Series.denI =
-      X*(X^3+5*X^2+3*X+3))
-    (hr : ∀ n, 0 < n → ∀ g ∈ invols 2, (Nat.card (fixed n g) : ℤ) = Reflection.delta 1 n) :
-    type_of% @OMA.S_oeis_a198014.main
+ConeCount.NearSymmetric.from_strips (hi : ∀ (n : ℕ), 0 < n → 0 < Nat.card (ConeCount.NearSymmetric.fixed n 1))
+  (marked :
+    (ConeCount.Series.seq fun n => Nat.card (ConeCount.NearSymmetric.fixed n 1)) * ConeCount.Series.denI =
+      PowerSeries.X * (PowerSeries.X ^ 3 + 5 * PowerSeries.X ^ 2 + 3 * PowerSeries.X + 3))
+  (hr :
+    ∀ (n : ℕ),
+      0 < n →
+        ∀ g ∈ ConeCount.invols 2, ↑(Nat.card (ConeCount.NearSymmetric.fixed n g)) = ConeCount.Reflection.delta 1 n) :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a198014.Classes (OMA.S_oeis_a198014.boundary n))) ∧
+    OMA.S_oeis_a198014.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (3 * PowerSeries.X ^ 5 + 2 * PowerSeries.X ^ 4 + 5 * PowerSeries.X ^ 3 + 6 * PowerSeries.X ^ 2 +
+            6 * PowerSeries.X +
+          2) *
+        PowerSeries.X
 ```
 
-### [`NoZero.lean`](lean/unverified/NoZero.lean)
+### [`NoZero.lean`](lean/NoZero.lean)
 
-**unverified (not standalone, imports `BoundaryAudit.lean`, `Structural.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `BoundaryAudit.lean`, `Structural.lean`).**
 
-First error
-
-> unknown module prefix 'Structural'
-
-- `degree_two_cycle` · line 6 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_two_cycle` · line 6 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_two_cycle {M : MapData} {d e : Fin M.size} (hd : degree M d = 2)
-    (he : M.turn.SameCycle d e) : e = d ∨ e = M.turn d
+OMA.S_oeis_a197988.degree_two_cycle {M : OMA.S_oeis_a197988.MapData} {d e : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 2) (he : M.turn.SameCycle d e) : e = d ∨ e = M.turn d
 ```
 
-- `degree_two_turn_twice` · line 17 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_two_turn_twice` · line 17 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_two_turn_twice {M : MapData} {d : Fin M.size} (hd : degree M d = 2) :
-    M.turn (M.turn d) = d
+OMA.S_oeis_a197988.degree_two_turn_twice {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 2) : M.turn (M.turn d) = d
 ```
 
-- `degree_two_inverse` · line 23 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_two_inverse` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_two_inverse {M : MapData} {d : Fin M.size} (hd : degree M d = 2) :
-    M.turn.symm d = M.turn d
+OMA.S_oeis_a197988.degree_two_inverse {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 2) : (Equiv.symm M.turn) d = M.turn d
 ```
 
-- `outside_apply` · line 28 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.outside_apply` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma outside_apply {M : MapData} {d : Fin M.size} (hd : d ∈ outside M) :
-    face M d ∈ outside M
+OMA.S_oeis_a197988.outside_apply {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) : (OMA.S_oeis_a197988.face M) d ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `outside_symm_apply` · line 32 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.outside_symm_apply` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma outside_symm_apply {M : MapData} {d : Fin M.size} (hd : d ∈ outside M) :
-    (face M).symm d ∈ outside M
+OMA.S_oeis_a197988.outside_symm_apply {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) : (Equiv.symm (OMA.S_oeis_a197988.face M)) d ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `size_le_twice_boundary_of_degree_two` · line 36 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.size_le_twice_boundary_of_degree_two` · line 36 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_le_twice_boundary_of_degree_two {word : List ℕ} {M : MapData}
-    (hm : IsPatch word M) (hd : ∀ d ∈ outside M, degree M d = 2) :
-    M.size ≤ 2 * (outside M).card
+OMA.S_oeis_a197988.size_le_twice_boundary_of_degree_two {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hm : OMA.S_oeis_a197988.IsPatch word M)
+  (hd : ∀ d ∈ OMA.S_oeis_a197988.outside M, OMA.S_oeis_a197988.degree M d = 2) :
+  M.size ≤ 2 * (OMA.S_oeis_a197988.outside M).card
 ```
 
-- `no_zero_patch` · line 81 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.no_zero_patch` · line 81 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma no_zero_patch (M : MapData) : ¬ IsPatch (boundary 0) M
+OMA.S_oeis_a197988.no_zero_patch (M : OMA.S_oeis_a197988.MapData) :
+  ¬OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 0) M
 ```
 
-- `classes_zero_isEmpty` · line 101 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classes_zero_isEmpty` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classes_zero_isEmpty : IsEmpty (Classes (boundary 0))
+OMA.S_oeis_a197988.classes_zero_isEmpty : IsEmpty (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 0))
 ```
 
-### [`OrbitCertificate.lean`](lean/unverified/OrbitCertificate.lean)
+### [`OrbitCertificate.lean`](lean/OrbitCertificate.lean)
 
-**unverified (not standalone, imports `Structural.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Structural.lean`).**
 
-First error
-
-> unknown module prefix 'Structural'
-
-- `sameCycle_iff_label` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sameCycle_iff_label` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sameCycle_iff_label {k : ℕ} (f : Equiv.Perm (Fin k))
-    (label : Fin k → ℕ) (representative : ℕ → Fin k) (steps : Fin k → ℕ)
-    (hl : ∀ d, label (f d)=label d)
-    (hp : ∀ d, (f^steps d) d=representative (label d)) (d e : Fin k) :
-    f.SameCycle d e ↔ label d=label e
+OMA.S_oeis_a197988.sameCycle_iff_label {k : ℕ} (f : Equiv.Perm (Fin k)) (label : Fin k → ℕ) (representative : ℕ → Fin k)
+  (steps : Fin k → ℕ) (hl : ∀ (d : Fin k), label (f d) = label d)
+  (hp : ∀ (d : Fin k), (f ^ steps d) d = representative (label d)) (d e : Fin k) : f.SameCycle d e ↔ label d = label e
 ```
 
-### [`PentagonInvariant.lean`](lean/unverified/PentagonInvariant.lean)
+### [`PentagonInvariant.lean`](lean/PentagonInvariant.lean)
 
-**unverified (not standalone, imports `Morphisms.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Morphisms.lean`).**
 
-First error
-
-> unknown module prefix 'Morphisms'
-
-- `orbit_card_transport` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.orbit_card_transport` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_card_transport {a b : ℕ} (p : Equiv.Perm (Fin a)) (q : Equiv.Perm (Fin b))
-    (f : Fin a ≃ Fin b) (hf : ∀ d, f (p d)=q (f d)) (d : Fin a) :
-    (orbit p d).card=(orbit q (f d)).card
+OMA.S_oeis_a197988.orbit_card_transport {a b : ℕ} (p : Equiv.Perm (Fin a)) (q : Equiv.Perm (Fin b)) (f : Fin a ≃ Fin b)
+  (hf : ∀ (d : Fin a), f (p d) = q (f d)) (d : Fin a) :
+  (OMA.S_oeis_a197988.orbit p d).card = (OMA.S_oeis_a197988.orbit q (f d)).card
 ```
 
-- `orbit_inverse` · line 27 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.orbit_inverse` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_inverse {k : ℕ} (p : Equiv.Perm (Fin k)) (d : Fin k) :
-    orbit p.symm d=orbit p d
+OMA.S_oeis_a197988.orbit_inverse {k : ℕ} (p : Equiv.Perm (Fin k)) (d : Fin k) :
+  OMA.S_oeis_a197988.orbit (Equiv.symm p) d = OMA.S_oeis_a197988.orbit p d
 ```
 
-- `flip_inverse` · line 33 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.flip_inverse` · line 33 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma flip_inverse {word : List ℕ} {M : MapData} (hM : IsPatch word M) : M.flip.symm=M.flip
+OMA.S_oeis_a197988.flip_inverse {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Equiv.symm M.flip = M.flip
 ```
 
-- `isomorphic_pentagonEdgeCount` · line 43 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_pentagonEdgeCount` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_pentagonEdgeCount {word : List ℕ} {M N : MapData}
-    (hN : IsPatch word N) (h : Isomorphic M N) : pentagonEdgeCount M=pentagonEdgeCount N
+OMA.S_oeis_a197988.isomorphic_pentagonEdgeCount {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hN : OMA.S_oeis_a197988.IsPatch word N) (h : OMA.S_oeis_a197988.Isomorphic M N) :
+  OMA.S_oeis_a197988.pentagonEdgeCount M = OMA.S_oeis_a197988.pentagonEdgeCount N
 ```
 
-- `classPentagonEdgeCount_mk` · line 81 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classPentagonEdgeCount_mk` · line 81 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classPentagonEdgeCount_mk (word : List ℕ) (M : MapData) (hM : IsPatch word M) :
-    classPentagonEdgeCount word (Quot.mk _ ⟨M,hM⟩)=pentagonEdgeCount M
+OMA.S_oeis_a197988.classPentagonEdgeCount_mk (word : List ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (hM : OMA.S_oeis_a197988.IsPatch word M) :
+  OMA.S_oeis_a197988.classPentagonEdgeCount word (Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) ⟨M, hM⟩) =
+    OMA.S_oeis_a197988.pentagonEdgeCount M
 ```
 
-### [`ProbeFlip.lean`](lean/unverified/ProbeFlip.lean)
+### [`ProbeFlip.lean`](lean/ProbeFlip.lean)
 
-**unverified (not standalone, imports `Reach.lean`, `WalkInvariant.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'Reach'
+**verified (not standalone, imports `Reach.lean`, `WalkInvariant.lean`).**
 
 No named theorems or lemmas found.
 
-### [`ProbeFlipArray.lean`](lean/unverified/ProbeFlipArray.lean)
+### [`ProbeFlipArray.lean`](lean/ProbeFlipArray.lean)
 
-**unverified (not standalone, imports `Reach.lean`, `WalkInvariant.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'Reach'
+**verified (not standalone, imports `Reach.lean`, `WalkInvariant.lean`).**
 
 No named theorems or lemmas found.
 
-### [`ProbeSimple.lean`](lean/unverified/ProbeSimple.lean)
+### [`ProbeSimple.lean`](lean/ProbeSimple.lean)
 
-**unverified (not standalone, imports `Reach.lean`, `WalkInvariant.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'Reach'
+**verified (not standalone, imports `Reach.lean`, `WalkInvariant.lean`).**
 
 No named theorems or lemmas found.
 
-### [`ProbeTwo.lean`](lean/unverified/ProbeTwo.lean)
+### [`ProbeTwo.lean`](lean/ProbeTwo.lean)
 
-**unverified (not standalone, imports `Reach.lean`, `WalkInvariant.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'Reach'
+**verified (not standalone, imports `Reach.lean`, `WalkInvariant.lean`).**
 
 No named theorems or lemmas found.
 
 ### [`ProductProbe.lean`](lean/unverified/ProductProbe.lean)
 
-**unverified (not standalone, imports `Basic.lean`) — fails, imports an unchecked sibling.**
+**unverified (not standalone, imports `Basic.lean`) — fails.**
 
 First error
 
-> unknown module prefix 'Basic'
+> Tactic `rewrite` failed: Did not find an occurrence of the pattern
+>   ∑ x ∈ Finset.range n ×ˢ (Finset.range n).product (Finset.range n), if (x.1 + x.2.1 + x.2.2) % 3 = 1 then 1 else 0
+> in the target expression
+>   (∑ a ∈ (Finset.range n).product ((Finset.range n).product (Finset.range n)),
+>       if (a.1 + a.2.1 + a.2.2) % 3 = 1 then 1 else 0) =
+>     ∑ a ∈ Finset.range n, ∑ b ∈ Finset.range n, ∑ c ∈ Finset.range n, if (a + b + c) % 3 = 1 then 1 else 0
+> 
+> n : ℕ
+> ⊢ (∑ a ∈ (Finset.range n).product ((Finset.range n).product (Finset.range n)),
+>       if (a.1 + a.2.1 + a.2.2) % 3 = 1 then 1 else 0) =
+>     ∑ a ∈ Finset.range n, ∑ b ∈ Finset.range n, ∑ c ∈ Finset.range n, if (a + b + c) % 3 = 1 then 1 else 0
 
 No named theorems or lemmas found.
 
-### [`QuasiPolynomial.lean`](lean/unverified/QuasiPolynomial.lean)
+### [`QuasiPolynomial.lean`](lean/QuasiPolynomial.lean)
 
-**unverified (not standalone, imports `Arithmetic.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Arithmetic.lean`).**
 
-First error
+- `OMA.S_oeis_a197988.residue_count_identity` · line 13 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Arithmetic'
-
-- `residue_count_identity` · line 13 · unverified · axioms unavailable
-
 ```lean
-lemma residue_count_identity (r k : ℕ) (hr : r<6) :
-    6*residueCount r k = markedCount (6*k+r)+3*reflectionCount (6*k+r)+2*(6*k+r)
+OMA.S_oeis_a197988.residue_count_identity (r k : ℕ) (hr : r < 6) :
+  6 * OMA.S_oeis_a197988.residueCount r k =
+    OMA.S_oeis_a197988.markedCount (6 * k + r) + 3 * OMA.S_oeis_a197988.reflectionCount (6 * k + r) + 2 * (6 * k + r)
 ```
 
-- `integer_counts_iff_residue_counts` · line 25 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.integer_counts_iff_residue_counts` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma integer_counts_iff_residue_counts :
-    (∀ n : ℕ, 0<n → 6*Nat.card (Classes (boundary n)) =
-      markedCount n+3*reflectionCount n+2*n) ↔
-    (∀ r k : ℕ, r<6 → 0<6*k+r →
-      Nat.card (Classes (boundary (6*k+r))) = residueCount r k)
+OMA.S_oeis_a197988.integer_counts_iff_residue_counts :
+  (∀ (n : ℕ),
+      0 < n →
+        6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+          OMA.S_oeis_a197988.markedCount n + 3 * OMA.S_oeis_a197988.reflectionCount n + 2 * n) ↔
+    ∀ (r k : ℕ),
+      r < 6 →
+        0 < 6 * k + r →
+          Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary (6 * k + r))) =
+            OMA.S_oeis_a197988.residueCount r k
 ```
-
-### [`Reach.lean`](lean/unverified/Reach.lean)
-
-**unverified (not standalone, imports `Basic.lean`) — fails, imports an unchecked sibling.**
 
-First error
+### [`Reach.lean`](lean/Reach.lean)
 
-> unknown module prefix 'Basic'
+**verified (not standalone, imports `Basic.lean`).**
 
-- `reach_of_rank` · line 3 · unverified · axioms unavailable
+- `reach_of_rank` · line 3 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma reach_of_rank {α : Type*} (r : α → α → Prop) (P : α → Prop)
-    (root : α) (rank : α → ℕ) (parent : α → α)
-    (hz : ∀ x, P x → rank x = 0 → x = root)
-    (hs : ∀ x, P x → rank x ≠ 0 →
-      P (parent x) ∧ rank (parent x) < rank x ∧ r x (parent x) ∧ r (parent x) x) :
-    ∀ x, P x → Relation.ReflTransGen r x root ∧ Relation.ReflTransGen r root x
+reach_of_rank.{u_1} {α : Type u_1} (r : α → α → Prop) (P : α → Prop) (root : α) (rank : α → ℕ) (parent : α → α)
+  (hz : ∀ (x : α), P x → rank x = 0 → x = root)
+  (hs : ∀ (x : α), P x → rank x ≠ 0 → P (parent x) ∧ rank (parent x) < rank x ∧ r x (parent x) ∧ r (parent x) x)
+  (x : α) : P x → Relation.ReflTransGen r x root ∧ Relation.ReflTransGen r root x
 ```
 
-### [`ReflectionAxis.lean`](lean/unverified/ReflectionAxis.lean)
+### [`ReflectionAxis.lean`](lean/ReflectionAxis.lean)
 
-**unverified (not standalone, imports `ReflectionPentagons.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `ReflectionPentagons.lean`).**
 
-First error
+- `OMA.S_oeis_a197988.reversing_boundary_fixed_unique` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'ReflectionPentagons'
-
-- `reversing_boundary_fixed_unique` · line 5 · unverified · axioms unavailable
-
 ```lean
-lemma reversing_boundary_fixed_unique {n : ℕ} {M : MapData}
-    (hM : IsPatch (boundary n) M) (f : RimReverseIsomorphism M M)
-    {a b : Fin M.size} (ha : a ∈ outside M) (hb : b ∈ outside M)
-    (hfa : f.onFaces a=a) (hfb : f.onFaces b=b) : a=b
+OMA.S_oeis_a197988.reversing_boundary_fixed_unique {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M)
+  {a b : Fin M.size} (ha : a ∈ OMA.S_oeis_a197988.outside M) (hb : b ∈ OMA.S_oeis_a197988.outside M)
+  (hfa : f.onFaces a = a) (hfb : f.onFaces b = b) : a = b
 ```
 
-- `reflection_unique_axis` · line 33 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflection_unique_axis` · line 33 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflection_unique_axis {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimReverseIsomorphism M M) :
-    ∃! d : {d // d ∈ breaks M}, f.onFaces d.val=d.val
+OMA.S_oeis_a197988.reflection_unique_axis {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) : ∃! d, f.onFaces ↑d = ↑d
 ```
-
-### [`ReflectionFace.lean`](lean/unverified/ReflectionFace.lean)
-
-**unverified (not standalone, imports `ReflectionAxis.lean`) — fails, imports an unchecked sibling.**
 
-First error
+### [`ReflectionFace.lean`](lean/ReflectionFace.lean)
 
-> unknown module prefix 'ReflectionAxis'
+**verified (not standalone, imports `ReflectionAxis.lean`).**
 
-- `involutive_odd_fixed` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.involutive_odd_fixed` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma involutive_odd_fixed {A : Type*} [Fintype A] (p : Equiv.Perm A)
-    (hi : Function.Involutive p) (hc : Odd (Fintype.card A)) : ∃ a, p a=a
+OMA.S_oeis_a197988.involutive_odd_fixed.{u_1} {A : Type u_1} [Fintype A] (p : Equiv.Perm A)
+  (hi : Function.Involutive ⇑p) (hc : Odd (Fintype.card A)) : ∃ a, p a = a
 ```
 
-- `reversing_odd_cycle_fixed_unique` · line 15 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reversing_odd_cycle_fixed_unique` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reversing_odd_cycle_fixed_unique {A : Type*} [Fintype A] [DecidableEq A]
-    (p q : Equiv.Perm A) (S : Finset A)
-    (hp : p.IsCycleOn (S:Set A)) (hq : Function.Involutive q)
-    (hcomm : ∀ a, q (p a)=p.symm (q a))
-    (hmap : ∀ a ∈ S, q a ∈ S) (hodd : Odd S.card) :
-    ∃! a : {a // a ∈ S}, q a.val=a.val
+OMA.S_oeis_a197988.reversing_odd_cycle_fixed_unique.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p q : Equiv.Perm A) (S : Finset A) (hp : p.IsCycleOn ↑S) (hq : Function.Involutive ⇑q)
+  (hcomm : ∀ (a : A), q (p a) = (Equiv.symm p) (q a)) (hmap : ∀ a ∈ S, q a ∈ S) (hodd : Odd S.card) : ∃! a, q ↑a = ↑a
 ```
 
-- `reflection_pentagon_unique_axis_dart` · line 50 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflection_pentagon_unique_axis_dart` · line 50 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflection_pentagon_unique_axis_dart {word : List ℕ} {M : MapData}
-    (hM : IsPatch word M) (f : RimReverseIsomorphism M M)
-    {F : Finset (Fin M.size)} (hF : F ∈ inside M) (h5 : F.card=5)
-    (hfix : F.image f.onFaces=F) :
-    ∃! d : {d // d ∈ F}, f.onFaces d.val=d.val
+OMA.S_oeis_a197988.reflection_pentagon_unique_axis_dart {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) {F : Finset (Fin M.size)}
+  (hF : F ∈ OMA.S_oeis_a197988.inside M) (h5 : F.card = 5) (hfix : Finset.image (⇑f.onFaces) F = F) :
+  ∃! d, f.onFaces ↑d = ↑d
 ```
 
-### [`ReflectionPentagons.lean`](lean/unverified/ReflectionPentagons.lean)
+### [`ReflectionPentagons.lean`](lean/ReflectionPentagons.lean)
 
-**unverified (not standalone, imports `ReflectionSquare.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `ReflectionSquare.lean`).**
 
-First error
+- `OMA.S_oeis_a197988.involutive_card_three_fixed` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'ReflectionSquare'
-
-- `involutive_card_three_fixed` · line 5 · unverified · axioms unavailable
-
 ```lean
-lemma involutive_card_three_fixed {A : Type*} [Fintype A] (hc : Fintype.card A=3)
-    (p : Equiv.Perm A) (hi : Function.Involutive p) : ∃ a, p a=a
+OMA.S_oeis_a197988.involutive_card_three_fixed.{u_1} {A : Type u_1} [Fintype A] (hc : Fintype.card A = 3)
+  (p : Equiv.Perm A) (hi : Function.Involutive ⇑p) : ∃ a, p a = a
 ```
 
-- `onFaces_involutive` · line 25 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_involutive` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma onFaces_involutive : Function.Involutive f.onFaces
+OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_involutive {M : OMA.S_oeis_a197988.MapData} {word : List ℕ}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) (hM : OMA.S_oeis_a197988.IsPatch word M) :
+  Function.Involutive ⇑f.onFaces
 ```
 
-- `onFaces_image_orbit` · line 30 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_image_orbit` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma onFaces_image_orbit (d : Fin M.size) :
-    (orbit (face M) d).image f.onFaces=orbit (face M) (f.onFaces d)
+OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_image_orbit {M : OMA.S_oeis_a197988.MapData} {word : List ℕ}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) (hM : OMA.S_oeis_a197988.IsPatch word M) (d : Fin M.size) :
+  Finset.image (⇑f.onFaces) (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) d) =
+    OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) (f.onFaces d)
 ```
 
-- `onFaces_maps_inside` · line 46 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_maps_inside` · line 46 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma onFaces_maps_inside {F : Finset (Fin M.size)} (hF : F ∈ inside M) :
-    F.image f.onFaces ∈ inside M
+OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_maps_inside {M : OMA.S_oeis_a197988.MapData} {word : List ℕ}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) (hM : OMA.S_oeis_a197988.IsPatch word M) {F : Finset (Fin M.size)}
+  (hF : F ∈ OMA.S_oeis_a197988.inside M) : Finset.image (⇑f.onFaces) F ∈ OMA.S_oeis_a197988.inside M
 ```
 
-- `reflection_fixed_pentagon` · line 62 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflection_fixed_pentagon` · line 62 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflection_fixed_pentagon {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    (f : RimReverseIsomorphism M M) :
-    ∃ F ∈ inside M, F.card=5 ∧ F.image f.onFaces=F
+OMA.S_oeis_a197988.reflection_fixed_pentagon {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) :
+  ∃ F ∈ OMA.S_oeis_a197988.inside M, F.card = 5 ∧ Finset.image (⇑f.onFaces) F = F
 ```
-
-### [`ReflectionSquare.lean`](lean/unverified/ReflectionSquare.lean)
-
-**unverified (not standalone, imports `Reflections.lean`) — fails, imports an unchecked sibling.**
 
-First error
+### [`ReflectionSquare.lean`](lean/ReflectionSquare.lean)
 
-> unknown module prefix 'Reflections'
+**verified (not standalone, imports `Reflections.lean`).**
 
-- `reversing_square_at` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reversing_square_at` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reversing_square_at {A : Type*} [Finite A] (p : Equiv.Perm A) (f : A → A)
-    (h : ∀ a, f (p a)=p.symm (f a)) {a : A} (ha : p.SameCycle a (f a)) :
-    f (f a)=a
+OMA.S_oeis_a197988.reversing_square_at.{u_1} {A : Type u_1} [Finite A] (p : Equiv.Perm A) (f : A → A)
+  (h : ∀ (a : A), f (p a) = (Equiv.symm p) (f a)) {a : A} (ha : p.SameCycle a (f a)) : f (f a) = a
 ```
 
-- `rim_reverse_square` · line 15 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_reverse_square` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_reverse_square {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    (f : RimReverseIsomorphism M M) (d : Fin M.size) : f.equiv (f.equiv d)=d
+OMA.S_oeis_a197988.rim_reverse_square {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) (d : Fin M.size) :
+  f.equiv (f.equiv d) = d
 ```
 
-- `exists_degree_three` · line 32 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.exists_degree_three` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exists_degree_three {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) : ∃ d : Fin M.size, degree M d=3
+OMA.S_oeis_a197988.exists_degree_three {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) : ∃ d, OMA.S_oeis_a197988.degree M d = 3
 ```
 
-- `rim_reverse_not_direct` · line 46 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_reverse_not_direct` · line 46 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_reverse_not_direct {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimReverseIsomorphism M M) :
-    ¬ (∀ d, f.equiv (M.turn d)=M.turn (f.equiv d))
+OMA.S_oeis_a197988.rim_reverse_not_direct {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) : ¬∀ (d : Fin M.size), f.equiv (M.turn d) = M.turn (f.equiv d)
 ```
 
-### [`ReflectionStrips.lean`](lean/unverified/ReflectionStrips.lean)
+### [`ReflectionStrips.lean`](lean/ReflectionStrips.lean)
 
-**unverified (not standalone, imports `Arithmetic.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Arithmetic.lean`).**
 
-First error
+- `OMA.S_oeis_a197988.reflectionPairs_early` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Arithmetic'
-
-- `reflectionPairs_early` · line 10 · unverified · axioms unavailable
-
 ```lean
-lemma reflectionPairs_early {n h : ℕ} (hh : h<n) (he : 3*h<n) :
-    (reflectionPairs n h).card=2*h+1
+OMA.S_oeis_a197988.reflectionPairs_early {n h : ℕ} (hh : h < n) (he : 3 * h < n) :
+  (OMA.S_oeis_a197988.reflectionPairs n h).card = 2 * h + 1
 ```
 
-- `reflectionPairs_late` · line 18 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflectionPairs_late` · line 18 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflectionPairs_late {n h : ℕ} (hh : h<n) (he : n≤3*h) :
-    (reflectionPairs n h).card=n-h-(if (n+h)%2=0 then 1 else 0)
+OMA.S_oeis_a197988.reflectionPairs_late {n h : ℕ} (hh : h < n) (he : n ≤ 3 * h) :
+  (OMA.S_oeis_a197988.reflectionPairs n h).card = n - h - if (n + h) % 2 = 0 then 1 else 0
 ```
 
-- `firstReflectionCount_early` · line 32 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.firstReflectionCount_early` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma firstReflectionCount_early {n h : ℕ} (hh : h<n) (he : 3*h<n) :
-    firstReflectionCount n h=2*h+1+(if (n+h)%2=0 then n+h else 0)
+OMA.S_oeis_a197988.firstReflectionCount_early {n h : ℕ} (hh : h < n) (he : 3 * h < n) :
+  OMA.S_oeis_a197988.firstReflectionCount n h = 2 * h + 1 + if (n + h) % 2 = 0 then n + h else 0
 ```
 
-- `firstReflectionCount_late` · line 38 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.firstReflectionCount_late` · line 38 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma firstReflectionCount_late {n h : ℕ} (hh : h<n) (he : n≤3*h) :
-    firstReflectionCount n h=n-h+(if (n+h)%2=0 then 2*(n-h-1) else 0)
+OMA.S_oeis_a197988.firstReflectionCount_late {n h : ℕ} (hh : h < n) (he : n ≤ 3 * h) :
+  OMA.S_oeis_a197988.firstReflectionCount n h = n - h + if (n + h) % 2 = 0 then 2 * (n - h - 1) else 0
 ```
 
-- `sum_odds_range` · line 46 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sum_odds_range` · line 46 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_odds_range (k : ℕ) : (∑ h ∈ Finset.range k, (2*h+1))=k^2
+OMA.S_oeis_a197988.sum_odds_range (k : ℕ) : ∑ h ∈ Finset.range k, (2 * h + 1) = k ^ 2
 ```
 
-- `even_prefix_sum` · line 51 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.even_prefix_sum` · line 51 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_prefix_sum (m : ℕ) :
-    (∑ i ∈ Finset.range m, if i%2=0 then i else 0)=((m-1)/2)*((m-1)/2+1)
+OMA.S_oeis_a197988.even_prefix_sum (m : ℕ) :
+  (∑ i ∈ Finset.range m, if i % 2 = 0 then i else 0) = (m - 1) / 2 * ((m - 1) / 2 + 1)
 ```
 
-- `descending_sum` · line 69 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.descending_sum` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma descending_sum (m : ℕ) : 2*(∑ h ∈ Finset.range m, (m-h))=m*(m+1)
+OMA.S_oeis_a197988.descending_sum (m : ℕ) : 2 * ∑ h ∈ Finset.range m, (m - h) = m * (m + 1)
 ```
 
-- `even_descending_sum` · line 82 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.even_descending_sum` · line 82 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_descending_sum (m : ℕ) :
-    (∑ h ∈ Finset.range m, if (m-h)%2=0 then 2*(m-h-1) else 0)=2*(m/2)^2
+OMA.S_oeis_a197988.even_descending_sum (m : ℕ) :
+  (∑ h ∈ Finset.range m, if (m - h) % 2 = 0 then 2 * (m - h - 1) else 0) = 2 * (m / 2) ^ 2
 ```
 
-- `allReflectionStrips_sum` · line 107 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.allReflectionStrips_sum` · line 107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma allReflectionStrips_sum {n : ℕ} (hn : 0<n) :
-    let k
+OMA.S_oeis_a197988.allReflectionStrips_sum {n : ℕ} (hn : 0 < n) :
+  have k := (n + 2) / 3;
+  have L := n - k;
+  have A := (n + k - 1) / 2;
+  have B := (n - 1) / 2;
+  2 * OMA.S_oeis_a197988.allReflectionStrips n + 2 * B * (B + 1) =
+    2 * k ^ 2 + 2 * A * (A + 1) + L * (L + 1) + 4 * (L / 2) ^ 2
 ```
 
-- `allReflectionStrips_closed` · line 149 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.allReflectionStrips_closed` · line 149 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma allReflectionStrips_closed (n : ℕ) :
-    2*allReflectionStrips n+2*(n/3)=n*(n+1)+2*(n/2)^2
+OMA.S_oeis_a197988.allReflectionStrips_closed (n : ℕ) :
+  2 * OMA.S_oeis_a197988.allReflectionStrips n + 2 * (n / 3) = n * (n + 1) + 2 * (n / 2) ^ 2
 ```
 
-- `allReflectionStrips_step` · line 209 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.allReflectionStrips_step` · line 209 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma allReflectionStrips_step (n : ℕ) :
-    allReflectionStrips (n+1)=allReflectionStrips n+reflectionCount (n+1)
+OMA.S_oeis_a197988.allReflectionStrips_step (n : ℕ) :
+  OMA.S_oeis_a197988.allReflectionStrips (n + 1) =
+    OMA.S_oeis_a197988.allReflectionStrips n + OMA.S_oeis_a197988.reflectionCount (n + 1)
 ```
 
-- `reflectionCount_from_strip_rules` · line 230 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflectionCount_from_strip_rules` · line 230 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflectionCount_from_strip_rules {n : ℕ} (hn : 0<n) :
-    allReflectionStrips n-allReflectionStrips (n-1)=reflectionCount n
+OMA.S_oeis_a197988.reflectionCount_from_strip_rules {n : ℕ} (hn : 0 < n) :
+  OMA.S_oeis_a197988.allReflectionStrips n - OMA.S_oeis_a197988.allReflectionStrips (n - 1) =
+    OMA.S_oeis_a197988.reflectionCount n
 ```
+
+### [`Reflections.lean`](lean/Reflections.lean)
+
+**verified (not standalone, imports `PentagonInvariant.lean`, `RimSymmetry.lean`).**
 
-### [`Reflections.lean`](lean/unverified/Reflections.lean)
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.flip_eq` · line 8 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `PentagonInvariant.lean`, `RimSymmetry.lean`) — fails, imports an unchecked sibling.**
+```lean
+OMA.S_oeis_a197988.RimReverseIsomorphism.flip_eq {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.RimReverseIsomorphism M N) (d : Fin M.size) : self.equiv (M.flip d) = N.flip (self.equiv d)
+```
 
-First error
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.turn_eq` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'RimSymmetry'
+```lean
+OMA.S_oeis_a197988.RimReverseIsomorphism.turn_eq {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.RimReverseIsomorphism M N) (d : Fin M.size) :
+  self.equiv (M.turn d) = (Equiv.symm N.turn) (self.equiv d)
+```
 
-- `preserves_degree` · line 15 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.root_cycle` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma preserves_degree (d : Fin M.size) : degree M d=degree N (f.equiv d)
+OMA.S_oeis_a197988.RimReverseIsomorphism.root_cycle {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.RimReverseIsomorphism M N) :
+  (OMA.S_oeis_a197988.face N).SameCycle (N.flip (self.equiv M.root)) N.root
 ```
 
-- `conjugates_face` · line 20 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.preserves_degree` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conjugates_face {word : List ℕ} (hN : IsPatch word N) (d : Fin M.size) :
-    N.flip (f.equiv (face M d))=(face N).symm (N.flip (f.equiv d))
+OMA.S_oeis_a197988.RimReverseIsomorphism.preserves_degree {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) (d : Fin M.size) :
+  OMA.S_oeis_a197988.degree M d = OMA.S_oeis_a197988.degree N (f.equiv d)
 ```
 
-- `maps_outside` · line 25 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.conjugates_face` · line 20 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_outside {word : List ℕ} (hN : IsPatch word N)
-    {d : Fin M.size} (hd : d ∈ outside M) : N.flip (f.equiv d) ∈ outside N
+OMA.S_oeis_a197988.RimReverseIsomorphism.conjugates_face {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) {word : List ℕ} (hN : OMA.S_oeis_a197988.IsPatch word N)
+  (d : Fin M.size) :
+  N.flip (f.equiv ((OMA.S_oeis_a197988.face M) d)) = (Equiv.symm (OMA.S_oeis_a197988.face N)) (N.flip (f.equiv d))
 ```
 
-- `maps_breaks` · line 33 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.maps_outside` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_breaks {word : List ℕ} (hN : IsPatch word N)
-    {d : Fin M.size} (hd : d ∈ breaks M) : N.flip (f.equiv d) ∈ breaks N
+OMA.S_oeis_a197988.RimReverseIsomorphism.maps_outside {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) {word : List ℕ} (hN : OMA.S_oeis_a197988.IsPatch word N)
+  {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) : N.flip (f.equiv d) ∈ OMA.S_oeis_a197988.outside N
 ```
 
-- `ext` · line 51 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.maps_breaks` · line 33 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ext {word : List ℕ} (hM : IsPatch word M)
-    (g : RimReverseIsomorphism M N) (d : Fin M.size) (hd : f.equiv d=g.equiv d) : f=g
+OMA.S_oeis_a197988.RimReverseIsomorphism.maps_breaks {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) {word : List ℕ} (hN : OMA.S_oeis_a197988.IsPatch word N)
+  {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.breaks M) : N.flip (f.equiv d) ∈ OMA.S_oeis_a197988.breaks N
 ```
 
-- `rim_reverse_count_le_three` · line 64 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.ext` · line 51 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_reverse_count_le_three {n : ℕ} {M N : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (hN : IsPatch (boundary n) N) :
-    Nat.card (RimReverseIsomorphism M N) ≤ 3
+OMA.S_oeis_a197988.RimReverseIsomorphism.ext {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M)
+  (g : OMA.S_oeis_a197988.RimReverseIsomorphism M N) (d : Fin M.size) (hd : f.equiv d = g.equiv d) : f = g
 ```
 
-- `finite_rim_direct` · line 78 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_reverse_count_le_three` · line 64 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_rim_direct {word : List ℕ} {M N : MapData} (hM : IsPatch word M) :
-    Finite (RimDirectIsomorphism M N)
+OMA.S_oeis_a197988.rim_reverse_count_le_three {n : ℕ} {M N : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (hN : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) N) :
+  Nat.card (OMA.S_oeis_a197988.RimReverseIsomorphism M N) ≤ 3
 ```
 
-- `finite_rim_reverse` · line 84 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_rim_direct` · line 78 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_rim_reverse {word : List ℕ} {M N : MapData} (hM : IsPatch word M) :
-    Finite (RimReverseIsomorphism M N)
+OMA.S_oeis_a197988.finite_rim_direct {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Finite (OMA.S_oeis_a197988.RimDirectIsomorphism M N)
 ```
 
-- `signed_isomorphism_count_le_six` · line 90 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_rim_reverse` · line 84 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma signed_isomorphism_count_le_six {n : ℕ} {M N : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (hN : IsPatch (boundary n) N) :
-    Nat.card (RimDirectIsomorphism M N ⊕ RimReverseIsomorphism M N) ≤ 6
+OMA.S_oeis_a197988.finite_rim_reverse {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Finite (OMA.S_oeis_a197988.RimReverseIsomorphism M N)
 ```
 
-- `isomorphic_iff_signed` · line 100 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.signed_isomorphism_count_le_six` · line 90 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_iff_signed {M N : MapData} :
-    Isomorphic M N ↔ Nonempty (RimDirectIsomorphism M N ⊕ RimReverseIsomorphism M N)
+OMA.S_oeis_a197988.signed_isomorphism_count_le_six {n : ℕ} {M N : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (hN : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) N) :
+  Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M N ⊕ OMA.S_oeis_a197988.RimReverseIsomorphism M N) ≤ 6
 ```
 
-### [`RimRotation.lean`](lean/unverified/RimRotation.lean)
+- `OMA.S_oeis_a197988.isomorphic_iff_signed` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `RimSymmetry.lean`) — fails, imports an unchecked sibling.**
+```lean
+OMA.S_oeis_a197988.isomorphic_iff_signed {M N : OMA.S_oeis_a197988.MapData} :
+  OMA.S_oeis_a197988.Isomorphic M N ↔
+    Nonempty (OMA.S_oeis_a197988.RimDirectIsomorphism M N ⊕ OMA.S_oeis_a197988.RimReverseIsomorphism M N)
+```
 
-First error
+### [`RimRotation.lean`](lean/RimRotation.lean)
 
-> unknown module prefix 'RimSymmetry'
+**verified (not standalone, imports `RimSymmetry.lean`).**
 
-- `fixedPointFree_perm_card_three_orbit` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.fixedPointFree_perm_card_three_orbit` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fixedPointFree_perm_card_three_orbit {A : Type*} [Fintype A]
-    (hc : Fintype.card A=3) (p : Equiv.Perm A) (h : ∀ a, p a≠a) (a b : A) :
-    ∃ j : ℕ, j<3 ∧ (p^j) a=b
+OMA.S_oeis_a197988.fixedPointFree_perm_card_three_orbit.{u_1} {A : Type u_1} [Fintype A] (hc : Fintype.card A = 3)
+  (p : Equiv.Perm A) (h : ∀ (a : A), p a ≠ a) (a b : A) : ∃ j < 3, (p ^ j) a = b
 ```
 
-- `maps_meetsRim` · line 26 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.maps_meetsRim` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_meetsRim {M N : MapData} (f : RimDirectIsomorphism M N)
-    {F : Finset (Fin M.size)} (hF : meetsRim M F) : meetsRim N (F.image f.equiv)
+OMA.S_oeis_a197988.maps_meetsRim {M N : OMA.S_oeis_a197988.MapData} (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N)
+  {F : Finset (Fin M.size)} (hF : OMA.S_oeis_a197988.meetsRim M F) :
+  OMA.S_oeis_a197988.meetsRim N (Finset.image (⇑f.equiv) F)
 ```
 
-- `rotation_pentagons_on_rim` · line 33 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rotation_pentagons_on_rim` · line 33 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rotation_pentagons_on_rim {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M) (hf : f.equiv≠1) :
-    ∀ F ∈ inside M, F.card=5 → meetsRim M F
+OMA.S_oeis_a197988.rotation_pentagons_on_rim {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M)
+  (hf : f.equiv ≠ 1) (F : Finset (Fin M.size)) :
+  F ∈ OMA.S_oeis_a197988.inside M → F.card = 5 → OMA.S_oeis_a197988.meetsRim M F
 ```
 
-- `commuting_power_at` · line 69 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.commuting_power_at` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma commuting_power_at {A : Type*} (p q : Equiv.Perm A)
-    (hcomm : ∀ a, q (p a)=p (q a)) (d : A) (k : ℕ) (hk : q d=(p^k) d)
-    (j : ℕ) : (q^j) d=(p^(j*k)) d
+OMA.S_oeis_a197988.commuting_power_at.{u_1} {A : Type u_1} (p q : Equiv.Perm A) (hcomm : ∀ (a : A), q (p a) = p (q a))
+  (d : A) (k : ℕ) (hk : q d = (p ^ k) d) (j : ℕ) : (q ^ j) d = (p ^ (j * k)) d
 ```
 
-- `rim_direct_boundary_shift` · line 80 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_boundary_shift` · line 80 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_boundary_shift {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M)
-    {d : Fin M.size} (hd : d ∈ outside M) :
-    f.equiv d=d ∨ f.equiv d=(face M^(2*n+1)) d ∨ f.equiv d=(face M^(2*(2*n+1))) d
+OMA.S_oeis_a197988.rim_direct_boundary_shift {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M)
+  {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  f.equiv d = d ∨
+    f.equiv d = (OMA.S_oeis_a197988.face M ^ (2 * n + 1)) d ∨
+      f.equiv d = (OMA.S_oeis_a197988.face M ^ (2 * (2 * n + 1))) d
 ```
 
-- `nontrivial_rim_direct_boundary_shift` · line 110 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.nontrivial_rim_direct_boundary_shift` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma nontrivial_rim_direct_boundary_shift {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M) (hf : f.equiv≠1)
-    {d : Fin M.size} (hd : d ∈ outside M) :
-    f.equiv d=(face M^(2*n+1)) d ∨ f.equiv d=(face M^(2*(2*n+1))) d
+OMA.S_oeis_a197988.nontrivial_rim_direct_boundary_shift {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M)
+  (hf : f.equiv ≠ 1) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  f.equiv d = (OMA.S_oeis_a197988.face M ^ (2 * n + 1)) d ∨
+    f.equiv d = (OMA.S_oeis_a197988.face M ^ (2 * (2 * n + 1))) d
 ```
 
-### [`RimSymmetry.lean`](lean/unverified/RimSymmetry.lean)
+### [`RimSymmetry.lean`](lean/RimSymmetry.lean)
 
-**unverified (not standalone, imports `BreakEdges.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `BreakEdges.lean`).**
 
-First error
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.root_cycle` · line 6 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'BreakEdges'
+```lean
+OMA.S_oeis_a197988.RimDirectIsomorphism.root_cycle {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.RimDirectIsomorphism M N) :
+  (OMA.S_oeis_a197988.face N).SameCycle (self.equiv M.root) N.root
+```
 
-- `maps_outside` · line 12 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.maps_outside` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_outside {d : Fin M.size} (hd : d ∈ outside M) : f.equiv d ∈ outside N
+OMA.S_oeis_a197988.RimDirectIsomorphism.maps_outside {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  f.equiv d ∈ OMA.S_oeis_a197988.outside N
 ```
 
-- `maps_breaks` · line 17 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.maps_breaks` · line 17 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_breaks {d : Fin M.size} (hd : d ∈ breaks M) : f.equiv d ∈ breaks N
+OMA.S_oeis_a197988.RimDirectIsomorphism.maps_breaks {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.breaks M) :
+  f.equiv d ∈ OMA.S_oeis_a197988.breaks N
 ```
 
-- `ext` · line 25 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.ext` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ext {word : List ℕ} (hM : IsPatch word M)
-    (g : RimDirectIsomorphism M N) (d : Fin M.size) (hd : f.equiv d=g.equiv d) : f=g
+OMA.S_oeis_a197988.RimDirectIsomorphism.ext {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M)
+  (g : OMA.S_oeis_a197988.RimDirectIsomorphism M N) (d : Fin M.size) (hd : f.equiv d = g.equiv d) : f = g
 ```
 
-- `mem_outside_iff` · line 49 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.mem_outside_iff` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_outside_iff (d : Fin M.size) : f.equiv d ∈ outside N ↔ d ∈ outside M
+OMA.S_oeis_a197988.RimDirectIsomorphism.mem_outside_iff {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) (d : Fin M.size) :
+  f.equiv d ∈ OMA.S_oeis_a197988.outside N ↔ d ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `image_orbit` · line 55 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.image_orbit` · line 55 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma image_orbit (d : Fin M.size) : (orbit (face M) d).image f.equiv=orbit (face N) (f.equiv d)
+OMA.S_oeis_a197988.RimDirectIsomorphism.image_orbit {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) (d : Fin M.size) :
+  Finset.image (⇑f.equiv) (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) d) =
+    OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face N) (f.equiv d)
 ```
 
-- `maps_inside` · line 67 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.maps_inside` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_inside {F : Finset (Fin M.size)} (hF : F ∈ inside M) : F.image f.equiv ∈ inside N
+OMA.S_oeis_a197988.RimDirectIsomorphism.maps_inside {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) {F : Finset (Fin M.size)} (hF : F ∈ OMA.S_oeis_a197988.inside M) :
+  Finset.image (⇑f.equiv) F ∈ OMA.S_oeis_a197988.inside N
 ```
 
-- `rim_direct_count_le_three` · line 80 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_count_le_three` · line 80 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_count_le_three {n : ℕ} {M N : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (hN : IsPatch (boundary n) N) :
-    Nat.card (RimDirectIsomorphism M N) ≤ 3
+OMA.S_oeis_a197988.rim_direct_count_le_three {n : ℕ} {M N : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (hN : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) N) :
+  Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M N) ≤ 3
 ```
 
-- `fixedPointFree_perm_three` · line 94 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.fixedPointFree_perm_three` · line 94 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fixedPointFree_perm_three (p : Equiv.Perm (Fin 3))
-    (h : ∀ a, p a≠a) : p^3=1
+OMA.S_oeis_a197988.fixedPointFree_perm_three (p : Equiv.Perm (Fin 3)) (h : ∀ (a : Fin 3), p a ≠ a) : p ^ 3 = 1
 ```
 
-- `fixedPointFree_perm_card_three` · line 99 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.fixedPointFree_perm_card_three` · line 99 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fixedPointFree_perm_card_three {A : Type*} [Fintype A]
-    (hc : Fintype.card A=3) (p : Equiv.Perm A) (h : ∀ a, p a≠a) : p^3=1
+OMA.S_oeis_a197988.fixedPointFree_perm_card_three.{u_1} {A : Type u_1} [Fintype A] (hc : Fintype.card A = 3)
+  (p : Equiv.Perm A) (h : ∀ (a : A), p a ≠ a) : p ^ 3 = 1
 ```
 
-- `rim_direct_cube` · line 115 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_cube` · line 115 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_cube {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M) : f.equiv^3=1
+OMA.S_oeis_a197988.rim_direct_cube {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M) : f.equiv ^ 3 = 1
 ```
 
-- `rim_direct_no_fixed_dart` · line 151 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_no_fixed_dart` · line 151 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_no_fixed_dart {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    (f : RimDirectIsomorphism M M) (hf : f.equiv≠1) (d : Fin M.size) : f.equiv d≠d
+OMA.S_oeis_a197988.rim_direct_no_fixed_dart {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M) (hf : f.equiv ≠ 1)
+  (d : Fin M.size) : f.equiv d ≠ d
 ```
 
-- `rim_direct_moves_pentagon` · line 159 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_moves_pentagon` · line 159 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_moves_pentagon {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M) (hf : f.equiv≠1)
-    (F : Finset (Fin M.size)) (hF : F.card=5) : F.image f.equiv≠F
+OMA.S_oeis_a197988.rim_direct_moves_pentagon {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M)
+  (hf : f.equiv ≠ 1) (F : Finset (Fin M.size)) (hF : F.card = 5) : Finset.image (⇑f.equiv) F ≠ F
 ```
 
-### [`RootRigidity.lean`](lean/unverified/RootRigidity.lean)
+### [`RootRigidity.lean`](lean/RootRigidity.lean)
 
-**unverified (not standalone, imports `Morphisms.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Morphisms.lean`).**
 
-First error
+- `OMA.S_oeis_a197988.connected_maps_equal` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Morphisms'
+```lean
+OMA.S_oeis_a197988.connected_maps_equal {M N : OMA.S_oeis_a197988.MapData}
+  (hc : ∀ (d e : Fin M.size), Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent M) d e) (f g : Fin M.size → Fin N.size)
+  (hft : ∀ (d : Fin M.size), f (M.turn d) = N.turn (f d)) (hgt : ∀ (d : Fin M.size), g (M.turn d) = N.turn (g d))
+  (hff : ∀ (d : Fin M.size), f (M.flip d) = N.flip (f d)) (hgf : ∀ (d : Fin M.size), g (M.flip d) = N.flip (g d))
+  (d : Fin M.size) (hd : f d = g d) : f = g
+```
 
-- `connected_maps_equal` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.DirectIsomorphism.flip_eq` · line 25 · verified · axioms `Quot.sound`
 
 ```lean
-lemma connected_maps_equal {M N : MapData}
-    (hc : ∀ d e, Relation.ReflTransGen (adjacent M) d e)
-    (f g : Fin M.size → Fin N.size)
-    (hft : ∀ d, f (M.turn d)=N.turn (f d))
-    (hgt : ∀ d, g (M.turn d)=N.turn (g d))
-    (hff : ∀ d, f (M.flip d)=N.flip (f d))
-    (hgf : ∀ d, g (M.flip d)=N.flip (g d))
-    (d : Fin M.size) (hd : f d=g d) : f=g
+OMA.S_oeis_a197988.DirectIsomorphism.flip_eq {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size) : self.equiv (M.flip d) = N.flip (self.equiv d)
 ```
 
-- `directIsomorphism_ext` · line 28 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.DirectIsomorphism.turn_eq` · line 26 · verified · axioms `Quot.sound`
 
 ```lean
-lemma directIsomorphism_ext {word : List ℕ} {M N : MapData} (hM : IsPatch word M)
-    (f g : DirectIsomorphism M N) (d : Fin M.size) (hd : f.equiv d=g.equiv d) : f=g
+OMA.S_oeis_a197988.DirectIsomorphism.turn_eq {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size) : self.equiv (M.turn d) = N.turn (self.equiv d)
 ```
 
-- `finite_directIsomorphisms` · line 38 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.directIsomorphism_ext` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_directIsomorphisms {word : List ℕ} {M N : MapData} (hM : IsPatch word M) :
-    Finite (DirectIsomorphism M N)
+OMA.S_oeis_a197988.directIsomorphism_ext {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f g : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size)
+  (hd : f.equiv d = g.equiv d) : f = g
 ```
 
-- `directIsomorphism_count_le` · line 44 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_directIsomorphisms` · line 38 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma directIsomorphism_count_le {word : List ℕ} {M N : MapData} (hM : IsPatch word M) :
-    Nat.card (DirectIsomorphism M N) ≤ N.size
+OMA.S_oeis_a197988.finite_directIsomorphisms {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Finite (OMA.S_oeis_a197988.DirectIsomorphism M N)
 ```
 
-- `directIsomorphism_preserves_face` · line 49 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.directIsomorphism_count_le` · line 44 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma directIsomorphism_preserves_face {M N : MapData} (f : DirectIsomorphism M N)
-    (d : Fin M.size) : f.equiv (face M d)=face N (f.equiv d)
+OMA.S_oeis_a197988.directIsomorphism_count_le {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Nat.card (OMA.S_oeis_a197988.DirectIsomorphism M N) ≤ N.size
 ```
 
-- `directIsomorphism_preserves_degree` · line 53 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.directIsomorphism_preserves_face` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma directIsomorphism_preserves_degree {M N : MapData} (f : DirectIsomorphism M N)
-    (d : Fin M.size) : degree M d=degree N (f.equiv d)
+OMA.S_oeis_a197988.directIsomorphism_preserves_face {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size) :
+  f.equiv ((OMA.S_oeis_a197988.face M) d) = (OMA.S_oeis_a197988.face N) (f.equiv d)
 ```
 
-### [`Sample.lean`](lean/unverified/Sample.lean)
+- `OMA.S_oeis_a197988.directIsomorphism_preserves_degree` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `Reach.lean`) — fails, imports an unchecked sibling.**
+```lean
+OMA.S_oeis_a197988.directIsomorphism_preserves_degree {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size) :
+  OMA.S_oeis_a197988.degree M d = OMA.S_oeis_a197988.degree N (f.equiv d)
+```
 
-First error
+### [`Sample.lean`](lean/Sample.lean)
 
-> unknown module prefix 'Reach'
+**verified (not standalone, imports `Reach.lean`).**
 
-- `sample_flip` · line 21 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_flip` · line 21 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_flip : ∀ d, sample.flip (sample.flip d) = d ∧ sample.flip d ≠ d
+OMA.S_oeis_a197988.sample_flip (d : Fin OMA.S_oeis_a197988.sample.size) :
+  OMA.S_oeis_a197988.sample.flip (OMA.S_oeis_a197988.sample.flip d) = d ∧ OMA.S_oeis_a197988.sample.flip d ≠ d
 ```
 
-- `sample_no_loop` · line 22 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_no_loop` · line 22 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_loop : ∀ d, ¬ sample.turn.SameCycle d (sample.flip d)
+OMA.S_oeis_a197988.sample_no_loop (d : Fin OMA.S_oeis_a197988.sample.size) :
+  ¬OMA.S_oeis_a197988.sample.turn.SameCycle d (OMA.S_oeis_a197988.sample.flip d)
 ```
 
-- `sample_no_multiple` · line 23 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_no_multiple` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_multiple : ∀ d e, sample.turn.SameCycle d e →
-    sample.turn.SameCycle (sample.flip d) (sample.flip e) → d = e
+OMA.S_oeis_a197988.sample_no_multiple (d e : Fin OMA.S_oeis_a197988.sample.size) :
+  OMA.S_oeis_a197988.sample.turn.SameCycle d e →
+    OMA.S_oeis_a197988.sample.turn.SameCycle (OMA.S_oeis_a197988.sample.flip d) (OMA.S_oeis_a197988.sample.flip e) →
+      d = e
 ```
 
-- `sample_vertices` · line 25 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_vertices` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_vertices : (orbits sample.turn).card = 10
+OMA.S_oeis_a197988.sample_vertices : (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.sample.turn).card = 10
 ```
 
-- `sample_euler` · line 26 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_euler` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_euler : (orbits sample.turn).card + (orbits (face sample)).card = sample.size / 2 + 2
+OMA.S_oeis_a197988.sample_euler :
+  (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.sample.turn).card +
+      (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.face OMA.S_oeis_a197988.sample)).card =
+    OMA.S_oeis_a197988.sample.size / 2 + 2
 ```
 
-- `sample_faces_simple` · line 27 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_faces_simple` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_faces_simple : ∀ d e, (face sample).SameCycle d e → sample.turn.SameCycle d e → d = e
+OMA.S_oeis_a197988.sample_faces_simple (d e : Fin OMA.S_oeis_a197988.sample.size) :
+  (OMA.S_oeis_a197988.face OMA.S_oeis_a197988.sample).SameCycle d e →
+    OMA.S_oeis_a197988.sample.turn.SameCycle d e → d = e
 ```
 
-- `sample_degrees` · line 28 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_degrees` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_degrees : ∀ d, degree sample d = 3 ∨ (degree sample d = 2 ∧
-    ∃ e ∈ outside sample, sample.turn.SameCycle d e)
+OMA.S_oeis_a197988.sample_degrees (d : Fin OMA.S_oeis_a197988.sample.size) :
+  OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.sample d = 3 ∨
+    OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.sample d = 2 ∧
+      ∃ e ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.sample, OMA.S_oeis_a197988.sample.turn.SameCycle d e
 ```
 
-- `sample_inside` · line 30 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_inside` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_inside : inside sample =
-    {({1,19,21,6,3} : Finset (Fin 24)), {5,22,13,10,8}, {12,23,20,17,15}}
+OMA.S_oeis_a197988.sample_inside :
+  OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.sample = {{1, 19, 21, 6, 3}, {5, 22, 13, 10, 8}, {12, 23, 20, 17, 15}}
 ```
 
-- `sample_face_sizes` · line 32 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_face_sizes` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_face_sizes : ∀ F ∈ inside sample, F.card = 5 ∨ F.card = 6
+OMA.S_oeis_a197988.sample_face_sizes (F : Finset (Fin OMA.S_oeis_a197988.sample.size)) :
+  F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.sample → F.card = 5 ∨ F.card = 6
 ```
 
-- `sample_pentagons` · line 37 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_pentagons` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pentagons : ((inside sample).filter (fun F => F.card = 5)).card = 3
+OMA.S_oeis_a197988.sample_pentagons : {F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.sample | F.card = 5}.card = 3
 ```
 
-- `sample_rim` · line 38 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_rim` · line 38 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rim : ∃ d ∈ outside sample, ∃ F ∈ inside sample, F.card = 5 ∧ sample.flip d ∈ F
+OMA.S_oeis_a197988.sample_rim :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.sample,
+    ∃ F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.sample, F.card = 5 ∧ OMA.S_oeis_a197988.sample.flip d ∈ F
 ```
 
-- `sample_word` · line 40 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_word` · line 40 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_word : ∃ d ∈ outside sample, boundaryWord sample d = boundary 1 ∨
-    boundaryWord sample d = (boundary 1).reverse
+OMA.S_oeis_a197988.sample_word :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.sample,
+    OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.sample d = OMA.S_oeis_a197988.boundary 1 ∨
+      OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.sample d = (OMA.S_oeis_a197988.boundary 1).reverse
 ```
 
-- `sample_rank_zero` · line 49 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_rank_zero` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_zero : ∀ v d, ¬ sample.turn.SameCycle v d →
-    sampleRanks v d = 0 → d = sampleRoots v
+OMA.S_oeis_a197988.sample_rank_zero (v d : Fin OMA.S_oeis_a197988.sample.size) :
+  ¬OMA.S_oeis_a197988.sample.turn.SameCycle v d →
+    OMA.S_oeis_a197988.sampleRanks v d = 0 → d = OMA.S_oeis_a197988.sampleRoots v
 ```
 
-- `sample_rank_step` · line 52 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_rank_step` · line 52 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_step : ∀ v d, ¬ sample.turn.SameCycle v d →
-    sampleRanks v d ≠ 0 →
-    ¬ sample.turn.SameCycle v (sampleParents v d) ∧
-    sampleRanks v (sampleParents v d) < sampleRanks v d ∧
-    avoiding sample v d (sampleParents v d) ∧
-    avoiding sample v (sampleParents v d) d
+OMA.S_oeis_a197988.sample_rank_step (v d : Fin OMA.S_oeis_a197988.sample.size) :
+  ¬OMA.S_oeis_a197988.sample.turn.SameCycle v d →
+    OMA.S_oeis_a197988.sampleRanks v d ≠ 0 →
+      ¬OMA.S_oeis_a197988.sample.turn.SameCycle v (OMA.S_oeis_a197988.sampleParents v d) ∧
+        OMA.S_oeis_a197988.sampleRanks v (OMA.S_oeis_a197988.sampleParents v d) < OMA.S_oeis_a197988.sampleRanks v d ∧
+          OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.sample v d (OMA.S_oeis_a197988.sampleParents v d) ∧
+            OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.sample v (OMA.S_oeis_a197988.sampleParents v d) d
 ```
 
-- `sample_two_connected` · line 61 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_two_connected` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_two_connected : ∀ v d e, ¬ sample.turn.SameCycle v d →
-    ¬ sample.turn.SameCycle v e → Relation.ReflTransGen (avoiding sample v) d e
+OMA.S_oeis_a197988.sample_two_connected (v d e : Fin OMA.S_oeis_a197988.sample.size) :
+  ¬OMA.S_oeis_a197988.sample.turn.SameCycle v d →
+    ¬OMA.S_oeis_a197988.sample.turn.SameCycle v e →
+      Relation.ReflTransGen (OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.sample v) d e
 ```
 
-- `sample_spare_vertex` · line 69 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_spare_vertex` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_spare_vertex : ∀ d e, ∃ v : Fin sample.size,
-    ¬ sample.turn.SameCycle v d ∧ ¬ sample.turn.SameCycle v e
+OMA.S_oeis_a197988.sample_spare_vertex (d e : Fin OMA.S_oeis_a197988.sample.size) :
+  ∃ v, ¬OMA.S_oeis_a197988.sample.turn.SameCycle v d ∧ ¬OMA.S_oeis_a197988.sample.turn.SameCycle v e
 ```
 
-- `sample_connected` · line 72 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_connected` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_connected : ∀ d e, Relation.ReflTransGen (adjacent sample) d e
+OMA.S_oeis_a197988.sample_connected (d e : Fin OMA.S_oeis_a197988.sample.size) :
+  Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent OMA.S_oeis_a197988.sample) d e
 ```
 
-- `sample_isPatch` · line 80 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_isPatch` · line 80 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_isPatch : IsPatch (boundary 1) sample
+OMA.S_oeis_a197988.sample_isPatch : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) OMA.S_oeis_a197988.sample
 ```
 
-- `classes_one_nonempty` · line 86 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classes_one_nonempty` · line 86 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classes_one_nonempty : Nonempty (Classes (boundary 1))
+OMA.S_oeis_a197988.classes_one_nonempty : Nonempty (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 1))
 ```
 
-### [`SmallCounts.lean`](lean/unverified/SmallCounts.lean)
+### [`SmallCounts.lean`](lean/SmallCounts.lean)
 
-**unverified (not standalone, imports `CanonicalOne.lean`, `PentagonInvariant.lean`, `Two0.lean`, `Two1.lean`, `Two2.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `CanonicalOne.lean`, `PentagonInvariant.lean`, `Two0.lean`, `Two1.lean`, `Two2.lean`).**
 
-First error
+- `OMA.S_oeis_a197988.two0_pentagonEdges` · line 11 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'CanonicalOne'
-
-- `two0_pentagonEdges` · line 11 · unverified · axioms unavailable
-
 ```lean
-lemma two0_pentagonEdges : pentagonEdgeCount Two0.sample=2
+OMA.S_oeis_a197988.two0_pentagonEdges : OMA.S_oeis_a197988.pentagonEdgeCount OMA.S_oeis_a197988.Two0.sample = 2
 ```
 
-- `two2_pentagonEdges` · line 18 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.two2_pentagonEdges` · line 18 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two2_pentagonEdges : pentagonEdgeCount Two2.sample=0
+OMA.S_oeis_a197988.two2_pentagonEdges : OMA.S_oeis_a197988.pentagonEdgeCount OMA.S_oeis_a197988.Two2.sample = 0
 ```
 
-- `threeTwoClasses_injective` · line 30 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.threeTwoClasses_injective` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma threeTwoClasses_injective : Function.Injective threeTwoClasses
+OMA.S_oeis_a197988.threeTwoClasses_injective : Function.Injective OMA.S_oeis_a197988.threeTwoClasses
 ```
 
-- `three_le_card_classes_two` · line 58 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.three_le_card_classes_two` · line 58 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma three_le_card_classes_two [Finite (Classes (boundary 2))] :
-    3≤Nat.card (Classes (boundary 2))
+OMA.S_oeis_a197988.three_le_card_classes_two [Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 2))] :
+  3 ≤ Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 2))
 ```
-
-### [`Structural.lean`](lean/unverified/Structural.lean)
-
-**unverified (not standalone, imports `Basic.lean`) — fails, imports an unchecked sibling.**
 
-First error
+### [`Structural.lean`](lean/Structural.lean)
 
-> unknown module prefix 'Basic'
+**verified (not standalone, imports `Basic.lean`).**
 
-- `length_side` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.length_side` · line 5 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma length_side (n : ℕ) : (side n).length = 2*n+1
+OMA.S_oeis_a197988.length_side (n : ℕ) : (OMA.S_oeis_a197988.side n).length = 2 * n + 1
 ```
 
-- `length_boundary` · line 9 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.length_boundary` · line 9 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma length_boundary (n : ℕ) : (boundary n).length = 6*n+3
+OMA.S_oeis_a197988.length_boundary (n : ℕ) : (OMA.S_oeis_a197988.boundary n).length = 6 * n + 3
 ```
 
-- `length_boundaryWord` · line 13 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.length_boundaryWord` · line 13 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma length_boundaryWord (M : MapData) (d : Fin M.size) :
-    (boundaryWord M d).length = (outside M).card
+OMA.S_oeis_a197988.length_boundaryWord (M : OMA.S_oeis_a197988.MapData) (d : Fin M.size) :
+  (OMA.S_oeis_a197988.boundaryWord M d).length = (OMA.S_oeis_a197988.outside M).card
 ```
 
-- `outside_card` · line 17 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.outside_card` · line 17 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma outside_card {n : ℕ} {M : MapData} (h : IsPatch (boundary n) M) :
-    (outside M).card = 6*n+3
+OMA.S_oeis_a197988.outside_card {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) : (OMA.S_oeis_a197988.outside M).card = 6 * n + 3
 ```
 
-- `mem_orbit` · line 23 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.mem_orbit` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d e : Fin k) :
-    e ∈ orbit r d ↔ r.SameCycle d e
+OMA.S_oeis_a197988.mem_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d e : Fin k) :
+  e ∈ OMA.S_oeis_a197988.orbit r d ↔ r.SameCycle d e
 ```
 
-- `mem_own_orbit` · line 27 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.mem_own_orbit` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_own_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
-    d ∈ orbit r d
+OMA.S_oeis_a197988.mem_own_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) : d ∈ OMA.S_oeis_a197988.orbit r d
 ```
 
-- `orbit_mem_orbits` · line 31 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.orbit_mem_orbits` · line 31 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_mem_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
-    orbit r d ∈ orbits r
+OMA.S_oeis_a197988.orbit_mem_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
+  OMA.S_oeis_a197988.orbit r d ∈ OMA.S_oeis_a197988.orbits r
 ```
 
-- `orbit_eq_of_mem` · line 35 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.orbit_eq_of_mem` · line 35 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_eq_of_mem {k : ℕ} (r : Equiv.Perm (Fin k)) (d e : Fin k)
-    (h : e ∈ orbit r d) : orbit r e = orbit r d
+OMA.S_oeis_a197988.orbit_eq_of_mem {k : ℕ} (r : Equiv.Perm (Fin k)) (d e : Fin k)
+  (h : e ∈ OMA.S_oeis_a197988.orbit r d) : OMA.S_oeis_a197988.orbit r e = OMA.S_oeis_a197988.orbit r d
 ```
 
-- `orbits_disjoint` · line 41 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.orbits_disjoint` · line 41 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbits_disjoint {k : ℕ} (r : Equiv.Perm (Fin k))
-    {A B : Finset (Fin k)} (ha : A ∈ orbits r) (hb : B ∈ orbits r) (hne : A ≠ B) :
-    Disjoint A B
+OMA.S_oeis_a197988.orbits_disjoint {k : ℕ} (r : Equiv.Perm (Fin k)) {A B : Finset (Fin k)}
+  (ha : A ∈ OMA.S_oeis_a197988.orbits r) (hb : B ∈ OMA.S_oeis_a197988.orbits r) (hne : A ≠ B) : Disjoint A B
 ```
 
-- `union_orbits` · line 50 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.union_orbits` · line 50 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma union_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
-    (orbits r).biUnion id = Finset.univ
+OMA.S_oeis_a197988.union_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
+  (OMA.S_oeis_a197988.orbits r).biUnion id = Finset.univ
 ```
 
-- `sum_card_orbits` · line 56 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sum_card_orbits` · line 56 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_card_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
-    ∑ F ∈ orbits r, F.card = k
+OMA.S_oeis_a197988.sum_card_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) : ∑ F ∈ OMA.S_oeis_a197988.orbits r, F.card = k
 ```
 
-- `face_counting` · line 63 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.face_counting` · line 63 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_counting (M : MapData) :
-    (outside M).card + ∑ F ∈ inside M, F.card = M.size
+OMA.S_oeis_a197988.face_counting (M : OMA.S_oeis_a197988.MapData) :
+  (OMA.S_oeis_a197988.outside M).card + ∑ F ∈ OMA.S_oeis_a197988.inside M, F.card = M.size
 ```
 
-- `interior_counting` · line 69 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.interior_counting` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interior_counting {word : List ℕ} {M : MapData} (h : IsPatch word M) :
-    ∑ F ∈ inside M, F.card =
-      15 + 6 * ((inside M).filter (fun F => F.card = 6)).card
+OMA.S_oeis_a197988.interior_counting {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch word M) :
+  ∑ F ∈ OMA.S_oeis_a197988.inside M, F.card = 15 + 6 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card
 ```
 
-- `size_eq` · line 82 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.size_eq` · line 82 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_eq {n : ℕ} {M : MapData} (h : IsPatch (boundary n) M) :
-    M.size = 6 * ((inside M).filter (fun F => F.card = 6)).card + 6*n + 18
+OMA.S_oeis_a197988.size_eq {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  M.size = 6 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 6 * n + 18
 ```
 
-- `size_lower_bound` · line 88 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.size_lower_bound` · line 88 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_lower_bound {n : ℕ} {M : MapData} (h : IsPatch (boundary n) M) :
-    6*n+18 ≤ M.size
+OMA.S_oeis_a197988.size_lower_bound {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) : 6 * n + 18 ≤ M.size
 ```
 
-- `finite_patches_of_bound` · line 93 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_patches_of_bound` · line 93 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_patches_of_bound (word : List ℕ) (B : ℕ)
-    (hB : ∀ M, IsPatch word M → M.size ≤ B) : Finite {M // IsPatch word M}
+OMA.S_oeis_a197988.finite_patches_of_bound (word : List ℕ) (B : ℕ)
+  (hB : ∀ (M : OMA.S_oeis_a197988.MapData), OMA.S_oeis_a197988.IsPatch word M → M.size ≤ B) :
+  Finite { M // OMA.S_oeis_a197988.IsPatch word M }
 ```
 
-- `finite_classes_of_bound` · line 110 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_of_bound` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_of_bound (word : List ℕ) (B : ℕ)
-    (hB : ∀ M, IsPatch word M → M.size ≤ B) : Finite (Classes word)
+OMA.S_oeis_a197988.finite_classes_of_bound (word : List ℕ) (B : ℕ)
+  (hB : ∀ (M : OMA.S_oeis_a197988.MapData), OMA.S_oeis_a197988.IsPatch word M → M.size ≤ B) :
+  Finite (OMA.S_oeis_a197988.Classes word)
 ```
 
-- `number_faces` · line 116 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.number_faces` · line 116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma number_faces {word : List ℕ} {M : MapData} (h : IsPatch word M) :
-    (orbits (face M)).card = ((inside M).filter (fun F => F.card = 6)).card + 4
+OMA.S_oeis_a197988.number_faces {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch word M) :
+  (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.face M)).card = {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 4
 ```
 
-- `number_vertices` · line 135 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.number_vertices` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma number_vertices {n : ℕ} {M : MapData} (h : IsPatch (boundary n) M) :
-    (orbits M.turn).card = 2 * ((inside M).filter (fun F => F.card = 6)).card + 3*n+7
+OMA.S_oeis_a197988.number_vertices {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  (OMA.S_oeis_a197988.orbits M.turn).card = 2 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 3 * n + 7
 ```
 
-- `finite_classes_of_hexagon_bound` · line 143 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_of_hexagon_bound` · line 143 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_of_hexagon_bound (n H : ℕ)
-    (hh : ∀ M, IsPatch (boundary n) M →
-      ((inside M).filter (fun F => F.card = 6)).card ≤ H) :
-    Finite (Classes (boundary n))
+OMA.S_oeis_a197988.finite_classes_of_hexagon_bound (n H : ℕ)
+  (hh :
+    ∀ (M : OMA.S_oeis_a197988.MapData),
+      OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M →
+        {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card ≤ H) :
+  Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))
 ```
 
-- `isomorphic_size` · line 153 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_size` · line 153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_size {M N : MapData} (h : Isomorphic M N) : M.size = N.size
+OMA.S_oeis_a197988.isomorphic_size {M N : OMA.S_oeis_a197988.MapData} (h : OMA.S_oeis_a197988.Isomorphic M N) :
+  M.size = N.size
 ```
 
-- `classSize_mk` · line 160 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classSize_mk` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classSize_mk (word : List ℕ) (M : MapData) (h : IsPatch word M) :
-    classSize word (Quot.mk _ ⟨M,h⟩) = M.size
+OMA.S_oeis_a197988.classSize_mk (word : List ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (h : OMA.S_oeis_a197988.IsPatch word M) :
+  OMA.S_oeis_a197988.classSize word (Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) ⟨M, h⟩) = M.size
 ```
 
-- `bounded_of_finite_classes` · line 163 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.bounded_of_finite_classes` · line 163 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bounded_of_finite_classes (word : List ℕ) [Finite (Classes word)] :
-    ∃ B : ℕ, ∀ M, IsPatch word M → M.size ≤ B
+OMA.S_oeis_a197988.bounded_of_finite_classes (word : List ℕ) [Finite (OMA.S_oeis_a197988.Classes word)] :
+  ∃ B, ∀ (M : OMA.S_oeis_a197988.MapData), OMA.S_oeis_a197988.IsPatch word M → M.size ≤ B
 ```
 
-- `finite_classes_iff_bounded` · line 171 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_iff_bounded` · line 171 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_iff_bounded (word : List ℕ) :
-    Finite (Classes word) ↔ ∃ B : ℕ, ∀ M, IsPatch word M → M.size ≤ B
+OMA.S_oeis_a197988.finite_classes_iff_bounded (word : List ℕ) :
+  Finite (OMA.S_oeis_a197988.Classes word) ↔
+    ∃ B, ∀ (M : OMA.S_oeis_a197988.MapData), OMA.S_oeis_a197988.IsPatch word M → M.size ≤ B
 ```
 
-- `finite_classes_iff_hexagon_bound` · line 180 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_iff_hexagon_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_iff_hexagon_bound (n : ℕ) :
-    Finite (Classes (boundary n)) ↔
-      ∃ H : ℕ, ∀ M, IsPatch (boundary n) M →
-        ((inside M).filter (fun F => F.card = 6)).card ≤ H
+OMA.S_oeis_a197988.finite_classes_iff_hexagon_bound (n : ℕ) :
+  Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) ↔
+    ∃ H,
+      ∀ (M : OMA.S_oeis_a197988.MapData),
+        OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M →
+          {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card ≤ H
 ```
 
 ### [`SymmetryProbe.lean`](lean/unverified/SymmetryProbe.lean)
 
-**unverified (not standalone, imports `RimSymmetry.lean`) — fails, imports an unchecked sibling.**
+**unverified (not standalone, imports `RimSymmetry.lean`) — fails.**
 
 First error
 
-> unknown module prefix 'RimSymmetry'
+> Unknown constant `Equiv.Perm.subtypePermHom`
 
 No named theorems or lemmas found.
 
-### [`Two0.lean`](lean/unverified/Two0.lean)
+### [`Two0.lean`](lean/Two0.lean)
 
-**unverified (not standalone, imports `Two0Data.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Two0Data.lean`).**
 
-First error
-
-> unknown module prefix 'Two0Data'
-
-- `sample_isPatch` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_isPatch` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_isPatch : IsPatch (boundary 2) sample
+OMA.S_oeis_a197988.Two0.sample_isPatch :
+  OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 2) OMA.S_oeis_a197988.Two0.sample
 ```
 
-### [`Two0Data.lean`](lean/unverified/Two0Data.lean)
+### [`Two0Data.lean`](lean/Two0Data.lean)
 
-**unverified (not standalone, imports `OrbitCertificate.lean`, `Reach.lean`, `WalkInvariant.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `OrbitCertificate.lean`, `Reach.lean`, `WalkInvariant.lean`).**
 
-First error
-
-> unknown module prefix 'Reach'
-
-- `turn_label_invariant` · line 31 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_label_invariant` · line 31 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_invariant : ∀ d, turnLabel (sampleTurn d)=turnLabel d
+OMA.S_oeis_a197988.Two0.turn_label_invariant (d : Fin 54) :
+  OMA.S_oeis_a197988.Two0.turnLabel (OMA.S_oeis_a197988.Two0.sampleTurn d) = OMA.S_oeis_a197988.Two0.turnLabel d
 ```
 
-- `turn_paths` · line 33 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_paths` · line 33 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_paths : ∀ d, (sampleTurn^turnSteps d) d=turnRepresentative (turnLabel d)
+OMA.S_oeis_a197988.Two0.turn_paths (d : Fin 54) :
+  (OMA.S_oeis_a197988.Two0.sampleTurn ^ OMA.S_oeis_a197988.Two0.turnSteps d) d =
+    OMA.S_oeis_a197988.Two0.turnRepresentative (OMA.S_oeis_a197988.Two0.turnLabel d)
 ```
 
-- `turn_label_membership` · line 37 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_label_membership` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_membership : ∀ d e, turnLabel d=turnLabel e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two0.turn_label_membership (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two0.turnLabel d = OMA.S_oeis_a197988.Two0.turnLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two0.turnOrbitTable d
 ```
 
-- `turn_orbit_table` · line 39 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_orbit_table` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbit_table (d : Fin 54) : orbit sampleTurn d=turnOrbitTable d
+OMA.S_oeis_a197988.Two0.turn_orbit_table (d : Fin 54) :
+  OMA.S_oeis_a197988.orbit OMA.S_oeis_a197988.Two0.sampleTurn d = OMA.S_oeis_a197988.Two0.turnOrbitTable d
 ```
 
-- `turn_sameCycle` · line 43 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_sameCycle` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_sameCycle (d e : Fin 54) : sampleTurn.SameCycle d e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two0.turn_sameCycle (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d e ↔ e ∈ OMA.S_oeis_a197988.Two0.turnOrbitTable d
 ```
 
-- `turn_orbits` · line 45 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_orbits` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbits : orbits sampleTurn = {{0,1},{2,3},{4,5,6},{7,8},{9,10,11},{12,13},{14,15},{16,17,18},{19,20},{21,22,23},{24,25},{26,27},{28,29,30},{31,32},{33,34,35},{36,37,38},{39,40,41},{42,43,44},{45,46,47},{48,49,50},{51,52,53}}
+OMA.S_oeis_a197988.Two0.turn_orbits :
+  OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two0.sampleTurn =
+    {{0, 1}, {2, 3}, {4, 5, 6}, {7, 8}, {9, 10, 11}, {12, 13}, {14, 15}, {16, 17, 18}, {19, 20}, {21, 22, 23}, {24, 25},
+      {26, 27}, {28, 29, 30}, {31, 32}, {33, 34, 35}, {36, 37, 38}, {39, 40, 41}, {42, 43, 44}, {45, 46, 47},
+      {48, 49, 50}, {51, 52, 53}}
 ```
 
-- `face_label_invariant` · line 57 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_label_invariant` · line 57 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_invariant : ∀ d, faceLabel (((sampleTurn * sampleFlip)) d)=faceLabel d
+OMA.S_oeis_a197988.Two0.face_label_invariant (d : Fin 54) :
+  OMA.S_oeis_a197988.Two0.faceLabel ((OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip) d) =
+    OMA.S_oeis_a197988.Two0.faceLabel d
 ```
 
-- `face_paths` · line 59 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_paths` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_paths : ∀ d, (((sampleTurn * sampleFlip))^faceSteps d) d=faceRepresentative (faceLabel d)
+OMA.S_oeis_a197988.Two0.face_paths (d : Fin 54) :
+  ((OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip) ^ OMA.S_oeis_a197988.Two0.faceSteps d) d =
+    OMA.S_oeis_a197988.Two0.faceRepresentative (OMA.S_oeis_a197988.Two0.faceLabel d)
 ```
 
-- `face_label_membership` · line 63 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_label_membership` · line 63 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_membership : ∀ d e, faceLabel d=faceLabel e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two0.face_label_membership (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two0.faceLabel d = OMA.S_oeis_a197988.Two0.faceLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two0.faceOrbitTable d
 ```
 
-- `face_orbit_table` · line 65 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_orbit_table` · line 65 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbit_table (d : Fin 54) : orbit ((sampleTurn * sampleFlip)) d=faceOrbitTable d
+OMA.S_oeis_a197988.Two0.face_orbit_table (d : Fin 54) :
+  OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip) d =
+    OMA.S_oeis_a197988.Two0.faceOrbitTable d
 ```
 
-- `face_sameCycle` · line 69 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_sameCycle` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_sameCycle (d e : Fin 54) : ((sampleTurn * sampleFlip)).SameCycle d e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two0.face_sameCycle (d e : Fin 54) :
+  (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip).SameCycle d e ↔
+    e ∈ OMA.S_oeis_a197988.Two0.faceOrbitTable d
 ```
 
-- `face_orbits` · line 71 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_orbits` · line 71 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbits : orbits ((sampleTurn * sampleFlip)) = {{0,2,4,7,9,12,14,16,19,21,24,26,28,31,33},{1,3,6,34,36},{5,8,11,37,41,43},{10,13,15,18,39,47},{17,20,23,45,50},{22,25,27,30,48,53},{29,32,35,38,42,51},{40,44,46,49,52}}
+OMA.S_oeis_a197988.Two0.face_orbits :
+  OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip) =
+    {{0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33}, {1, 3, 6, 34, 36}, {5, 8, 11, 37, 41, 43},
+      {10, 13, 15, 18, 39, 47}, {17, 20, 23, 45, 50}, {22, 25, 27, 30, 48, 53}, {29, 32, 35, 38, 42, 51},
+      {40, 44, 46, 49, 52}}
 ```
 
-- `sample_outside` · line 75 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_outside` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_outside : outside sample = faceOrbitTable 0
+OMA.S_oeis_a197988.Two0.sample_outside :
+  OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two0.sample = OMA.S_oeis_a197988.Two0.faceOrbitTable 0
 ```
 
-- `sample_flip` · line 78 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_flip` · line 78 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_flip : ∀ d, sample.flip (sample.flip d) = d ∧ sample.flip d ≠ d
+OMA.S_oeis_a197988.Two0.sample_flip (d : Fin OMA.S_oeis_a197988.Two0.sample.size) :
+  OMA.S_oeis_a197988.Two0.sample.flip (OMA.S_oeis_a197988.Two0.sample.flip d) = d ∧
+    OMA.S_oeis_a197988.Two0.sample.flip d ≠ d
 ```
 
-- `sample_no_loop` · line 79 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_no_loop` · line 79 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_loop : ∀ d, ¬ sampleTurn.SameCycle d (sample.flip d)
+OMA.S_oeis_a197988.Two0.sample_no_loop (d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d (OMA.S_oeis_a197988.Two0.sample.flip d)
 ```
 
-- `sample_no_multiple` · line 82 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_no_multiple` · line 82 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_multiple : ∀ d e, sampleTurn.SameCycle d e →
-    sampleTurn.SameCycle (sample.flip d) (sample.flip e) → d = e
+OMA.S_oeis_a197988.Two0.sample_no_multiple (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d e →
+    OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle (OMA.S_oeis_a197988.Two0.sample.flip d)
+        (OMA.S_oeis_a197988.Two0.sample.flip e) →
+      d = e
 ```
 
-- `sample_vertices` · line 86 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_vertices` · line 86 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_vertices : 3 ≤ (orbits sampleTurn).card
+OMA.S_oeis_a197988.Two0.sample_vertices : 3 ≤ (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two0.sampleTurn).card
 ```
 
-- `sample_euler` · line 89 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_euler` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_euler : (orbits sampleTurn).card + (orbits ((sampleTurn * sampleFlip))).card = sample.size / 2 + 2
+OMA.S_oeis_a197988.Two0.sample_euler :
+  (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two0.sampleTurn).card +
+      (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip)).card =
+    OMA.S_oeis_a197988.Two0.sample.size / 2 + 2
 ```
 
-- `sample_faces_simple` · line 92 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_faces_simple` · line 92 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_faces_simple : ∀ d e, ((sampleTurn * sampleFlip)).SameCycle d e → sampleTurn.SameCycle d e → d = e
+OMA.S_oeis_a197988.Two0.sample_faces_simple (d e : Fin 54) :
+  (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip).SameCycle d e →
+    OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d e → d = e
 ```
 
-- `sample_degrees` · line 95 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_degrees` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_degrees : ∀ d, degree sample d = 3 ∨ (degree sample d = 2 ∧
-    ∃ e ∈ outside sample, sampleTurn.SameCycle d e)
+OMA.S_oeis_a197988.Two0.sample_degrees (d : Fin OMA.S_oeis_a197988.Two0.sample.size) :
+  OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two0.sample d = 3 ∨
+    OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two0.sample d = 2 ∧
+      ∃ e ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two0.sample, OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d e
 ```
 
-- `sample_inside` · line 99 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_inside` · line 99 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_inside : inside sample = {{1,34,36,6,3},{5,37,43,41,11,8},{10,39,47,18,15,13},{17,45,50,23,20},{22,48,53,30,27,25},{29,51,42,38,35,32},{40,44,52,49,46}}
+OMA.S_oeis_a197988.Two0.sample_inside :
+  OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two0.sample =
+    {{1, 34, 36, 6, 3}, {5, 37, 43, 41, 11, 8}, {10, 39, 47, 18, 15, 13}, {17, 45, 50, 23, 20},
+      {22, 48, 53, 30, 27, 25}, {29, 51, 42, 38, 35, 32}, {40, 44, 52, 49, 46}}
 ```
 
-- `sample_face_sizes` · line 102 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_face_sizes` · line 102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_face_sizes : ∀ F ∈ inside sample, F.card = 5 ∨ F.card = 6
+OMA.S_oeis_a197988.Two0.sample_face_sizes (F : Finset (Fin OMA.S_oeis_a197988.Two0.sample.size)) :
+  F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two0.sample → F.card = 5 ∨ F.card = 6
 ```
 
-- `sample_pentagons` · line 107 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_pentagons` · line 107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pentagons : ((inside sample).filter (fun F => F.card = 5)).card = 3
+OMA.S_oeis_a197988.Two0.sample_pentagons :
+  {F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two0.sample | F.card = 5}.card = 3
 ```
 
-- `sample_rim` · line 110 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_rim` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rim : ∃ d ∈ outside sample, ∃ F ∈ inside sample, F.card = 5 ∧ sample.flip d ∈ F
+OMA.S_oeis_a197988.Two0.sample_rim :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two0.sample,
+    ∃ F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two0.sample,
+      F.card = 5 ∧ OMA.S_oeis_a197988.Two0.sample.flip d ∈ F
 ```
 
-- `sample_word` · line 112 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_word` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_word : ∃ d ∈ outside sample, boundaryWord sample d = boundary 2 ∨
-    boundaryWord sample d = (boundary 2).reverse
+OMA.S_oeis_a197988.Two0.sample_word :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two0.sample,
+    OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two0.sample d = OMA.S_oeis_a197988.boundary 2 ∨
+      OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two0.sample d = (OMA.S_oeis_a197988.boundary 2).reverse
 ```
 
-- `sample_rank_zero` · line 124 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_rank_zero` · line 124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_zero : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d = 0 → d = sampleRoots v
+OMA.S_oeis_a197988.Two0.sample_rank_zero (v d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two0.sampleRanks v d = 0 → d = OMA.S_oeis_a197988.Two0.sampleRoots v
 ```
 
-- `sample_rank_step` · line 128 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_rank_step` · line 128 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_step : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d ≠ 0 →
-    ¬ sampleTurn.SameCycle v (sampleParents v d) ∧
-    sampleRanks v (sampleParents v d) < sampleRanks v d ∧
-    avoiding sample v d (sampleParents v d) ∧
-    avoiding sample v (sampleParents v d) d
+OMA.S_oeis_a197988.Two0.sample_rank_step (v d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two0.sampleRanks v d ≠ 0 →
+      ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v (OMA.S_oeis_a197988.Two0.sampleParents v d) ∧
+        OMA.S_oeis_a197988.Two0.sampleRanks v (OMA.S_oeis_a197988.Two0.sampleParents v d) <
+            OMA.S_oeis_a197988.Two0.sampleRanks v d ∧
+          OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two0.sample v d (OMA.S_oeis_a197988.Two0.sampleParents v d) ∧
+            OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two0.sample v (OMA.S_oeis_a197988.Two0.sampleParents v d) d
 ```
 
-- `sample_two_connected` · line 136 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_two_connected` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_two_connected : ∀ v d e, ¬ sampleTurn.SameCycle v d →
-    ¬ sampleTurn.SameCycle v e → Relation.ReflTransGen (avoiding sample v) d e
+OMA.S_oeis_a197988.Two0.sample_two_connected (v d e : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v d →
+    ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v e →
+      Relation.ReflTransGen (OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two0.sample v) d e
 ```
 
-- `sample_spare_vertex` · line 143 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_spare_vertex` · line 143 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_spare_vertex : ∀ d e, ∃ v : Fin sample.size,
-    ¬ sampleTurn.SameCycle v d ∧ ¬ sampleTurn.SameCycle v e
+OMA.S_oeis_a197988.Two0.sample_spare_vertex (d e : Fin 54) :
+  ∃ v, ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v d ∧ ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v e
 ```
 
-- `sample_connected` · line 147 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_connected` · line 147 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_connected : ∀ d e, Relation.ReflTransGen (adjacent sample) d e
+OMA.S_oeis_a197988.Two0.sample_connected (d e : Fin OMA.S_oeis_a197988.Two0.sample.size) :
+  Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent OMA.S_oeis_a197988.Two0.sample) d e
 ```
 
 ### [`Two0Wrap.lean`](lean/unverified/Two0Wrap.lean)
 
-**unverified (not standalone, imports `Two0Data.lean`) — fails, imports an unchecked sibling.**
+**unverified (not standalone, imports `Two0Data.lean`) — fails.**
 
 First error
 
-> unknown module prefix 'Two0Data'
+> Details omitted by the publication scan.
 
 - `wrap1` · line 5 · unverified · axioms unavailable
 
@@ -2825,439 +2999,535 @@ lemma wrap13 : ∃d∈outside sample,boundaryWord sample d=boundary 2∨boundary
 lemma wrap_final : IsPatch (boundary 2) sample
 ```
 
-### [`Two1.lean`](lean/unverified/Two1.lean)
+### [`Two1.lean`](lean/Two1.lean)
 
-**unverified (not standalone, imports `Two1Data.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Two1Data.lean`).**
 
-First error
-
-> unknown module prefix 'Two1Data'
-
-- `sample_isPatch` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_isPatch` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_isPatch : IsPatch (boundary 2) sample
+OMA.S_oeis_a197988.Two1.sample_isPatch :
+  OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 2) OMA.S_oeis_a197988.Two1.sample
 ```
 
-### [`Two1Data.lean`](lean/unverified/Two1Data.lean)
+### [`Two1Data.lean`](lean/Two1Data.lean)
 
-**unverified (not standalone, imports `OrbitCertificate.lean`, `Reach.lean`, `WalkInvariant.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `OrbitCertificate.lean`, `Reach.lean`, `WalkInvariant.lean`).**
 
-First error
-
-> unknown module prefix 'Reach'
-
-- `turn_label_invariant` · line 31 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_label_invariant` · line 31 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_invariant : ∀ d, turnLabel (sampleTurn d)=turnLabel d
+OMA.S_oeis_a197988.Two1.turn_label_invariant (d : Fin 48) :
+  OMA.S_oeis_a197988.Two1.turnLabel (OMA.S_oeis_a197988.Two1.sampleTurn d) = OMA.S_oeis_a197988.Two1.turnLabel d
 ```
 
-- `turn_paths` · line 33 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_paths` · line 33 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_paths : ∀ d, (sampleTurn^turnSteps d) d=turnRepresentative (turnLabel d)
+OMA.S_oeis_a197988.Two1.turn_paths (d : Fin 48) :
+  (OMA.S_oeis_a197988.Two1.sampleTurn ^ OMA.S_oeis_a197988.Two1.turnSteps d) d =
+    OMA.S_oeis_a197988.Two1.turnRepresentative (OMA.S_oeis_a197988.Two1.turnLabel d)
 ```
 
-- `turn_label_membership` · line 37 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_label_membership` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_membership : ∀ d e, turnLabel d=turnLabel e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two1.turn_label_membership (d e : Fin 48) :
+  OMA.S_oeis_a197988.Two1.turnLabel d = OMA.S_oeis_a197988.Two1.turnLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two1.turnOrbitTable d
 ```
 
-- `turn_orbit_table` · line 39 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_orbit_table` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbit_table (d : Fin 48) : orbit sampleTurn d=turnOrbitTable d
+OMA.S_oeis_a197988.Two1.turn_orbit_table (d : Fin 48) :
+  OMA.S_oeis_a197988.orbit OMA.S_oeis_a197988.Two1.sampleTurn d = OMA.S_oeis_a197988.Two1.turnOrbitTable d
 ```
 
-- `turn_sameCycle` · line 43 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_sameCycle` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_sameCycle (d e : Fin 48) : sampleTurn.SameCycle d e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two1.turn_sameCycle (d e : Fin 48) :
+  OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d e ↔ e ∈ OMA.S_oeis_a197988.Two1.turnOrbitTable d
 ```
 
-- `turn_orbits` · line 45 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_orbits` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbits : orbits sampleTurn = {{0,1},{2,3},{4,5,6},{7,8},{9,10,11},{12,13},{14,15},{16,17,18},{19,20},{21,22,23},{24,25},{26,27},{28,29,30},{31,32},{33,34,35},{36,37,38},{39,40,41},{42,43,44},{45,46,47}}
+OMA.S_oeis_a197988.Two1.turn_orbits :
+  OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two1.sampleTurn =
+    {{0, 1}, {2, 3}, {4, 5, 6}, {7, 8}, {9, 10, 11}, {12, 13}, {14, 15}, {16, 17, 18}, {19, 20}, {21, 22, 23}, {24, 25},
+      {26, 27}, {28, 29, 30}, {31, 32}, {33, 34, 35}, {36, 37, 38}, {39, 40, 41}, {42, 43, 44}, {45, 46, 47}}
 ```
 
-- `face_label_invariant` · line 57 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_label_invariant` · line 57 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_invariant : ∀ d, faceLabel (((sampleTurn * sampleFlip)) d)=faceLabel d
+OMA.S_oeis_a197988.Two1.face_label_invariant (d : Fin 48) :
+  OMA.S_oeis_a197988.Two1.faceLabel ((OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip) d) =
+    OMA.S_oeis_a197988.Two1.faceLabel d
 ```
 
-- `face_paths` · line 59 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_paths` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_paths : ∀ d, (((sampleTurn * sampleFlip))^faceSteps d) d=faceRepresentative (faceLabel d)
+OMA.S_oeis_a197988.Two1.face_paths (d : Fin 48) :
+  ((OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip) ^ OMA.S_oeis_a197988.Two1.faceSteps d) d =
+    OMA.S_oeis_a197988.Two1.faceRepresentative (OMA.S_oeis_a197988.Two1.faceLabel d)
 ```
 
-- `face_label_membership` · line 63 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_label_membership` · line 63 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_membership : ∀ d e, faceLabel d=faceLabel e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two1.face_label_membership (d e : Fin 48) :
+  OMA.S_oeis_a197988.Two1.faceLabel d = OMA.S_oeis_a197988.Two1.faceLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two1.faceOrbitTable d
 ```
 
-- `face_orbit_table` · line 65 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_orbit_table` · line 65 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbit_table (d : Fin 48) : orbit ((sampleTurn * sampleFlip)) d=faceOrbitTable d
+OMA.S_oeis_a197988.Two1.face_orbit_table (d : Fin 48) :
+  OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip) d =
+    OMA.S_oeis_a197988.Two1.faceOrbitTable d
 ```
 
-- `face_sameCycle` · line 69 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_sameCycle` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_sameCycle (d e : Fin 48) : ((sampleTurn * sampleFlip)).SameCycle d e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two1.face_sameCycle (d e : Fin 48) :
+  (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip).SameCycle d e ↔
+    e ∈ OMA.S_oeis_a197988.Two1.faceOrbitTable d
 ```
 
-- `face_orbits` · line 71 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_orbits` · line 71 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbits : orbits ((sampleTurn * sampleFlip)) = {{0,2,4,7,9,12,14,16,19,21,24,26,28,31,33},{1,3,6,34,36},{5,8,11,37,40,43},{10,13,15,18,41},{17,20,23,39,44,46},{22,25,27,30,47},{29,32,35,38,42,45}}
+OMA.S_oeis_a197988.Two1.face_orbits :
+  OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip) =
+    {{0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33}, {1, 3, 6, 34, 36}, {5, 8, 11, 37, 40, 43},
+      {10, 13, 15, 18, 41}, {17, 20, 23, 39, 44, 46}, {22, 25, 27, 30, 47}, {29, 32, 35, 38, 42, 45}}
 ```
 
-- `sample_outside` · line 75 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_outside` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_outside : outside sample = faceOrbitTable 0
+OMA.S_oeis_a197988.Two1.sample_outside :
+  OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two1.sample = OMA.S_oeis_a197988.Two1.faceOrbitTable 0
 ```
 
-- `sample_flip` · line 78 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_flip` · line 78 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_flip : ∀ d, sample.flip (sample.flip d) = d ∧ sample.flip d ≠ d
+OMA.S_oeis_a197988.Two1.sample_flip (d : Fin OMA.S_oeis_a197988.Two1.sample.size) :
+  OMA.S_oeis_a197988.Two1.sample.flip (OMA.S_oeis_a197988.Two1.sample.flip d) = d ∧
+    OMA.S_oeis_a197988.Two1.sample.flip d ≠ d
 ```
 
-- `sample_no_loop` · line 79 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_no_loop` · line 79 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_loop : ∀ d, ¬ sampleTurn.SameCycle d (sample.flip d)
+OMA.S_oeis_a197988.Two1.sample_no_loop (d : Fin 48) :
+  ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d (OMA.S_oeis_a197988.Two1.sample.flip d)
 ```
 
-- `sample_no_multiple` · line 82 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_no_multiple` · line 82 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_multiple : ∀ d e, sampleTurn.SameCycle d e →
-    sampleTurn.SameCycle (sample.flip d) (sample.flip e) → d = e
+OMA.S_oeis_a197988.Two1.sample_no_multiple (d e : Fin 48) :
+  OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d e →
+    OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle (OMA.S_oeis_a197988.Two1.sample.flip d)
+        (OMA.S_oeis_a197988.Two1.sample.flip e) →
+      d = e
 ```
 
-- `sample_vertices` · line 86 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_vertices` · line 86 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_vertices : 3 ≤ (orbits sampleTurn).card
+OMA.S_oeis_a197988.Two1.sample_vertices : 3 ≤ (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two1.sampleTurn).card
 ```
 
-- `sample_euler` · line 89 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_euler` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_euler : (orbits sampleTurn).card + (orbits ((sampleTurn * sampleFlip))).card = sample.size / 2 + 2
+OMA.S_oeis_a197988.Two1.sample_euler :
+  (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two1.sampleTurn).card +
+      (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip)).card =
+    OMA.S_oeis_a197988.Two1.sample.size / 2 + 2
 ```
 
-- `sample_faces_simple` · line 92 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_faces_simple` · line 92 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_faces_simple : ∀ d e, ((sampleTurn * sampleFlip)).SameCycle d e → sampleTurn.SameCycle d e → d = e
+OMA.S_oeis_a197988.Two1.sample_faces_simple (d e : Fin 48) :
+  (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip).SameCycle d e →
+    OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d e → d = e
 ```
 
-- `sample_degrees` · line 95 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_degrees` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_degrees : ∀ d, degree sample d = 3 ∨ (degree sample d = 2 ∧
-    ∃ e ∈ outside sample, sampleTurn.SameCycle d e)
+OMA.S_oeis_a197988.Two1.sample_degrees (d : Fin OMA.S_oeis_a197988.Two1.sample.size) :
+  OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two1.sample d = 3 ∨
+    OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two1.sample d = 2 ∧
+      ∃ e ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two1.sample, OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d e
 ```
 
-- `sample_inside` · line 99 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_inside` · line 99 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_inside : inside sample = {{1,34,36,6,3},{5,37,43,40,11,8},{10,41,18,15,13},{17,39,44,46,23,20},{22,47,30,27,25},{29,45,42,38,35,32}}
+OMA.S_oeis_a197988.Two1.sample_inside :
+  OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two1.sample =
+    {{1, 34, 36, 6, 3}, {5, 37, 43, 40, 11, 8}, {10, 41, 18, 15, 13}, {17, 39, 44, 46, 23, 20}, {22, 47, 30, 27, 25},
+      {29, 45, 42, 38, 35, 32}}
 ```
 
-- `sample_face_sizes` · line 102 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_face_sizes` · line 102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_face_sizes : ∀ F ∈ inside sample, F.card = 5 ∨ F.card = 6
+OMA.S_oeis_a197988.Two1.sample_face_sizes (F : Finset (Fin OMA.S_oeis_a197988.Two1.sample.size)) :
+  F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two1.sample → F.card = 5 ∨ F.card = 6
 ```
 
-- `sample_pentagons` · line 107 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_pentagons` · line 107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pentagons : ((inside sample).filter (fun F => F.card = 5)).card = 3
+OMA.S_oeis_a197988.Two1.sample_pentagons :
+  {F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two1.sample | F.card = 5}.card = 3
 ```
 
-- `sample_rim` · line 110 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_rim` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rim : ∃ d ∈ outside sample, ∃ F ∈ inside sample, F.card = 5 ∧ sample.flip d ∈ F
+OMA.S_oeis_a197988.Two1.sample_rim :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two1.sample,
+    ∃ F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two1.sample,
+      F.card = 5 ∧ OMA.S_oeis_a197988.Two1.sample.flip d ∈ F
 ```
 
-- `sample_word` · line 112 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_word` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_word : ∃ d ∈ outside sample, boundaryWord sample d = boundary 2 ∨
-    boundaryWord sample d = (boundary 2).reverse
+OMA.S_oeis_a197988.Two1.sample_word :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two1.sample,
+    OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two1.sample d = OMA.S_oeis_a197988.boundary 2 ∨
+      OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two1.sample d = (OMA.S_oeis_a197988.boundary 2).reverse
 ```
 
-- `sample_rank_zero` · line 124 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_rank_zero` · line 124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_zero : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d = 0 → d = sampleRoots v
+OMA.S_oeis_a197988.Two1.sample_rank_zero (v d : Fin 48) :
+  ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two1.sampleRanks v d = 0 → d = OMA.S_oeis_a197988.Two1.sampleRoots v
 ```
 
-- `sample_rank_step` · line 128 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_rank_step` · line 128 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_step : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d ≠ 0 →
-    ¬ sampleTurn.SameCycle v (sampleParents v d) ∧
-    sampleRanks v (sampleParents v d) < sampleRanks v d ∧
-    avoiding sample v d (sampleParents v d) ∧
-    avoiding sample v (sampleParents v d) d
+OMA.S_oeis_a197988.Two1.sample_rank_step (v d : Fin 48) :
+  ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two1.sampleRanks v d ≠ 0 →
+      ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v (OMA.S_oeis_a197988.Two1.sampleParents v d) ∧
+        OMA.S_oeis_a197988.Two1.sampleRanks v (OMA.S_oeis_a197988.Two1.sampleParents v d) <
+            OMA.S_oeis_a197988.Two1.sampleRanks v d ∧
+          OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two1.sample v d (OMA.S_oeis_a197988.Two1.sampleParents v d) ∧
+            OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two1.sample v (OMA.S_oeis_a197988.Two1.sampleParents v d) d
 ```
 
-- `sample_two_connected` · line 136 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_two_connected` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_two_connected : ∀ v d e, ¬ sampleTurn.SameCycle v d →
-    ¬ sampleTurn.SameCycle v e → Relation.ReflTransGen (avoiding sample v) d e
+OMA.S_oeis_a197988.Two1.sample_two_connected (v d e : Fin 48) :
+  ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v d →
+    ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v e →
+      Relation.ReflTransGen (OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two1.sample v) d e
 ```
 
-- `sample_spare_vertex` · line 143 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_spare_vertex` · line 143 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_spare_vertex : ∀ d e, ∃ v : Fin sample.size,
-    ¬ sampleTurn.SameCycle v d ∧ ¬ sampleTurn.SameCycle v e
+OMA.S_oeis_a197988.Two1.sample_spare_vertex (d e : Fin 48) :
+  ∃ v, ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v d ∧ ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v e
 ```
 
-- `sample_connected` · line 147 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_connected` · line 147 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_connected : ∀ d e, Relation.ReflTransGen (adjacent sample) d e
+OMA.S_oeis_a197988.Two1.sample_connected (d e : Fin OMA.S_oeis_a197988.Two1.sample.size) :
+  Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent OMA.S_oeis_a197988.Two1.sample) d e
 ```
 
-### [`Two2.lean`](lean/unverified/Two2.lean)
+### [`Two2.lean`](lean/Two2.lean)
 
-**unverified (not standalone, imports `Two2Data.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Two2Data.lean`).**
 
-First error
-
-> unknown module prefix 'Two2Data'
-
-- `sample_isPatch` · line 5 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_isPatch` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_isPatch : IsPatch (boundary 2) sample
+OMA.S_oeis_a197988.Two2.sample_isPatch :
+  OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 2) OMA.S_oeis_a197988.Two2.sample
 ```
 
-### [`Two2Data.lean`](lean/unverified/Two2Data.lean)
+### [`Two2Data.lean`](lean/Two2Data.lean)
 
-**unverified (not standalone, imports `OrbitCertificate.lean`, `Reach.lean`, `WalkInvariant.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `OrbitCertificate.lean`, `Reach.lean`, `WalkInvariant.lean`).**
 
-First error
-
-> unknown module prefix 'Reach'
-
-- `turn_label_invariant` · line 31 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_label_invariant` · line 31 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_invariant : ∀ d, turnLabel (sampleTurn d)=turnLabel d
+OMA.S_oeis_a197988.Two2.turn_label_invariant (d : Fin 54) :
+  OMA.S_oeis_a197988.Two2.turnLabel (OMA.S_oeis_a197988.Two2.sampleTurn d) = OMA.S_oeis_a197988.Two2.turnLabel d
 ```
 
-- `turn_paths` · line 33 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_paths` · line 33 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_paths : ∀ d, (sampleTurn^turnSteps d) d=turnRepresentative (turnLabel d)
+OMA.S_oeis_a197988.Two2.turn_paths (d : Fin 54) :
+  (OMA.S_oeis_a197988.Two2.sampleTurn ^ OMA.S_oeis_a197988.Two2.turnSteps d) d =
+    OMA.S_oeis_a197988.Two2.turnRepresentative (OMA.S_oeis_a197988.Two2.turnLabel d)
 ```
 
-- `turn_label_membership` · line 37 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_label_membership` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_membership : ∀ d e, turnLabel d=turnLabel e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two2.turn_label_membership (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two2.turnLabel d = OMA.S_oeis_a197988.Two2.turnLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two2.turnOrbitTable d
 ```
 
-- `turn_orbit_table` · line 39 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_orbit_table` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbit_table (d : Fin 54) : orbit sampleTurn d=turnOrbitTable d
+OMA.S_oeis_a197988.Two2.turn_orbit_table (d : Fin 54) :
+  OMA.S_oeis_a197988.orbit OMA.S_oeis_a197988.Two2.sampleTurn d = OMA.S_oeis_a197988.Two2.turnOrbitTable d
 ```
 
-- `turn_sameCycle` · line 43 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_sameCycle` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_sameCycle (d e : Fin 54) : sampleTurn.SameCycle d e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two2.turn_sameCycle (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d e ↔ e ∈ OMA.S_oeis_a197988.Two2.turnOrbitTable d
 ```
 
-- `turn_orbits` · line 45 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_orbits` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbits : orbits sampleTurn = {{0,1},{2,3},{4,5,6},{7,8},{9,10,11},{12,13},{14,15},{16,17,18},{19,20},{21,22,23},{24,25},{26,27},{28,29,30},{31,32},{33,34,35},{36,37,38},{39,40,41},{42,43,44},{45,46,47},{48,49,50},{51,52,53}}
+OMA.S_oeis_a197988.Two2.turn_orbits :
+  OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two2.sampleTurn =
+    {{0, 1}, {2, 3}, {4, 5, 6}, {7, 8}, {9, 10, 11}, {12, 13}, {14, 15}, {16, 17, 18}, {19, 20}, {21, 22, 23}, {24, 25},
+      {26, 27}, {28, 29, 30}, {31, 32}, {33, 34, 35}, {36, 37, 38}, {39, 40, 41}, {42, 43, 44}, {45, 46, 47},
+      {48, 49, 50}, {51, 52, 53}}
 ```
 
-- `face_label_invariant` · line 57 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_label_invariant` · line 57 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_invariant : ∀ d, faceLabel (((sampleTurn * sampleFlip)) d)=faceLabel d
+OMA.S_oeis_a197988.Two2.face_label_invariant (d : Fin 54) :
+  OMA.S_oeis_a197988.Two2.faceLabel ((OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip) d) =
+    OMA.S_oeis_a197988.Two2.faceLabel d
 ```
 
-- `face_paths` · line 59 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_paths` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_paths : ∀ d, (((sampleTurn * sampleFlip))^faceSteps d) d=faceRepresentative (faceLabel d)
+OMA.S_oeis_a197988.Two2.face_paths (d : Fin 54) :
+  ((OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip) ^ OMA.S_oeis_a197988.Two2.faceSteps d) d =
+    OMA.S_oeis_a197988.Two2.faceRepresentative (OMA.S_oeis_a197988.Two2.faceLabel d)
 ```
 
-- `face_label_membership` · line 63 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_label_membership` · line 63 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_membership : ∀ d e, faceLabel d=faceLabel e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two2.face_label_membership (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two2.faceLabel d = OMA.S_oeis_a197988.Two2.faceLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two2.faceOrbitTable d
 ```
 
-- `face_orbit_table` · line 65 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_orbit_table` · line 65 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbit_table (d : Fin 54) : orbit ((sampleTurn * sampleFlip)) d=faceOrbitTable d
+OMA.S_oeis_a197988.Two2.face_orbit_table (d : Fin 54) :
+  OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip) d =
+    OMA.S_oeis_a197988.Two2.faceOrbitTable d
 ```
 
-- `face_sameCycle` · line 69 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_sameCycle` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_sameCycle (d e : Fin 54) : ((sampleTurn * sampleFlip)).SameCycle d e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two2.face_sameCycle (d e : Fin 54) :
+  (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip).SameCycle d e ↔
+    e ∈ OMA.S_oeis_a197988.Two2.faceOrbitTable d
 ```
 
-- `face_orbits` · line 71 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_orbits` · line 71 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbits : orbits ((sampleTurn * sampleFlip)) = {{0,2,4,7,9,12,14,16,19,21,24,26,28,31,33},{1,3,6,34,36,39},{5,8,11,37,44},{10,13,15,18,42,47},{17,20,23,45,50},{22,25,27,30,48,53},{29,32,35,41,51},{38,40,43,46,49,52}}
+OMA.S_oeis_a197988.Two2.face_orbits :
+  OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip) =
+    {{0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33}, {1, 3, 6, 34, 36, 39}, {5, 8, 11, 37, 44},
+      {10, 13, 15, 18, 42, 47}, {17, 20, 23, 45, 50}, {22, 25, 27, 30, 48, 53}, {29, 32, 35, 41, 51},
+      {38, 40, 43, 46, 49, 52}}
 ```
 
-- `sample_outside` · line 75 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_outside` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_outside : outside sample = faceOrbitTable 0
+OMA.S_oeis_a197988.Two2.sample_outside :
+  OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two2.sample = OMA.S_oeis_a197988.Two2.faceOrbitTable 0
 ```
 
-- `sample_flip` · line 78 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_flip` · line 78 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_flip : ∀ d, sample.flip (sample.flip d) = d ∧ sample.flip d ≠ d
+OMA.S_oeis_a197988.Two2.sample_flip (d : Fin OMA.S_oeis_a197988.Two2.sample.size) :
+  OMA.S_oeis_a197988.Two2.sample.flip (OMA.S_oeis_a197988.Two2.sample.flip d) = d ∧
+    OMA.S_oeis_a197988.Two2.sample.flip d ≠ d
 ```
 
-- `sample_no_loop` · line 79 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_no_loop` · line 79 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_loop : ∀ d, ¬ sampleTurn.SameCycle d (sample.flip d)
+OMA.S_oeis_a197988.Two2.sample_no_loop (d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d (OMA.S_oeis_a197988.Two2.sample.flip d)
 ```
 
-- `sample_no_multiple` · line 82 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_no_multiple` · line 82 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_multiple : ∀ d e, sampleTurn.SameCycle d e →
-    sampleTurn.SameCycle (sample.flip d) (sample.flip e) → d = e
+OMA.S_oeis_a197988.Two2.sample_no_multiple (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d e →
+    OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle (OMA.S_oeis_a197988.Two2.sample.flip d)
+        (OMA.S_oeis_a197988.Two2.sample.flip e) →
+      d = e
 ```
 
-- `sample_vertices` · line 86 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_vertices` · line 86 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_vertices : 3 ≤ (orbits sampleTurn).card
+OMA.S_oeis_a197988.Two2.sample_vertices : 3 ≤ (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two2.sampleTurn).card
 ```
 
-- `sample_euler` · line 89 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_euler` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_euler : (orbits sampleTurn).card + (orbits ((sampleTurn * sampleFlip))).card = sample.size / 2 + 2
+OMA.S_oeis_a197988.Two2.sample_euler :
+  (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two2.sampleTurn).card +
+      (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip)).card =
+    OMA.S_oeis_a197988.Two2.sample.size / 2 + 2
 ```
 
-- `sample_faces_simple` · line 92 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_faces_simple` · line 92 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_faces_simple : ∀ d e, ((sampleTurn * sampleFlip)).SameCycle d e → sampleTurn.SameCycle d e → d = e
+OMA.S_oeis_a197988.Two2.sample_faces_simple (d e : Fin 54) :
+  (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip).SameCycle d e →
+    OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d e → d = e
 ```
 
-- `sample_degrees` · line 95 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_degrees` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_degrees : ∀ d, degree sample d = 3 ∨ (degree sample d = 2 ∧
-    ∃ e ∈ outside sample, sampleTurn.SameCycle d e)
+OMA.S_oeis_a197988.Two2.sample_degrees (d : Fin OMA.S_oeis_a197988.Two2.sample.size) :
+  OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two2.sample d = 3 ∨
+    OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two2.sample d = 2 ∧
+      ∃ e ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two2.sample, OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d e
 ```
 
-- `sample_inside` · line 99 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_inside` · line 99 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_inside : inside sample = {{1,34,39,36,6,3},{5,37,44,11,8},{10,42,47,18,15,13},{17,45,50,23,20},{22,48,53,30,27,25},{29,51,41,35,32},{38,40,52,49,46,43}}
+OMA.S_oeis_a197988.Two2.sample_inside :
+  OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two2.sample =
+    {{1, 34, 39, 36, 6, 3}, {5, 37, 44, 11, 8}, {10, 42, 47, 18, 15, 13}, {17, 45, 50, 23, 20},
+      {22, 48, 53, 30, 27, 25}, {29, 51, 41, 35, 32}, {38, 40, 52, 49, 46, 43}}
 ```
 
-- `sample_face_sizes` · line 102 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_face_sizes` · line 102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_face_sizes : ∀ F ∈ inside sample, F.card = 5 ∨ F.card = 6
+OMA.S_oeis_a197988.Two2.sample_face_sizes (F : Finset (Fin OMA.S_oeis_a197988.Two2.sample.size)) :
+  F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two2.sample → F.card = 5 ∨ F.card = 6
 ```
 
-- `sample_pentagons` · line 107 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_pentagons` · line 107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pentagons : ((inside sample).filter (fun F => F.card = 5)).card = 3
+OMA.S_oeis_a197988.Two2.sample_pentagons :
+  {F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two2.sample | F.card = 5}.card = 3
 ```
 
-- `sample_rim` · line 110 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_rim` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rim : ∃ d ∈ outside sample, ∃ F ∈ inside sample, F.card = 5 ∧ sample.flip d ∈ F
+OMA.S_oeis_a197988.Two2.sample_rim :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two2.sample,
+    ∃ F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two2.sample,
+      F.card = 5 ∧ OMA.S_oeis_a197988.Two2.sample.flip d ∈ F
 ```
 
-- `sample_word` · line 112 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_word` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_word : ∃ d ∈ outside sample, boundaryWord sample d = boundary 2 ∨
-    boundaryWord sample d = (boundary 2).reverse
+OMA.S_oeis_a197988.Two2.sample_word :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two2.sample,
+    OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two2.sample d = OMA.S_oeis_a197988.boundary 2 ∨
+      OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two2.sample d = (OMA.S_oeis_a197988.boundary 2).reverse
 ```
 
-- `sample_rank_zero` · line 124 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_rank_zero` · line 124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_zero : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d = 0 → d = sampleRoots v
+OMA.S_oeis_a197988.Two2.sample_rank_zero (v d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two2.sampleRanks v d = 0 → d = OMA.S_oeis_a197988.Two2.sampleRoots v
 ```
 
-- `sample_rank_step` · line 128 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_rank_step` · line 128 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_step : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d ≠ 0 →
-    ¬ sampleTurn.SameCycle v (sampleParents v d) ∧
-    sampleRanks v (sampleParents v d) < sampleRanks v d ∧
-    avoiding sample v d (sampleParents v d) ∧
-    avoiding sample v (sampleParents v d) d
+OMA.S_oeis_a197988.Two2.sample_rank_step (v d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two2.sampleRanks v d ≠ 0 →
+      ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v (OMA.S_oeis_a197988.Two2.sampleParents v d) ∧
+        OMA.S_oeis_a197988.Two2.sampleRanks v (OMA.S_oeis_a197988.Two2.sampleParents v d) <
+            OMA.S_oeis_a197988.Two2.sampleRanks v d ∧
+          OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two2.sample v d (OMA.S_oeis_a197988.Two2.sampleParents v d) ∧
+            OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two2.sample v (OMA.S_oeis_a197988.Two2.sampleParents v d) d
 ```
 
-- `sample_two_connected` · line 136 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_two_connected` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_two_connected : ∀ v d e, ¬ sampleTurn.SameCycle v d →
-    ¬ sampleTurn.SameCycle v e → Relation.ReflTransGen (avoiding sample v) d e
+OMA.S_oeis_a197988.Two2.sample_two_connected (v d e : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v d →
+    ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v e →
+      Relation.ReflTransGen (OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two2.sample v) d e
 ```
 
-- `sample_spare_vertex` · line 143 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_spare_vertex` · line 143 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_spare_vertex : ∀ d e, ∃ v : Fin sample.size,
-    ¬ sampleTurn.SameCycle v d ∧ ¬ sampleTurn.SameCycle v e
+OMA.S_oeis_a197988.Two2.sample_spare_vertex (d e : Fin 54) :
+  ∃ v, ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v d ∧ ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v e
 ```
 
-- `sample_connected` · line 147 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_connected` · line 147 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_connected : ∀ d e, Relation.ReflTransGen (adjacent sample) d e
+OMA.S_oeis_a197988.Two2.sample_connected (d e : Fin OMA.S_oeis_a197988.Two2.sample.size) :
+  Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent OMA.S_oeis_a197988.Two2.sample) d e
 ```
 
 ### [`TwoProbe.lean`](lean/unverified/TwoProbe.lean)
 
-**unverified (not standalone, imports `OrbitCertificate.lean`, `Reach.lean`, `WalkInvariant.lean`) — fails, imports an unchecked sibling.**
+**unverified (not standalone, imports `OrbitCertificate.lean`, `Reach.lean`, `WalkInvariant.lean`) — fails.**
 
 First error
 
-> unknown module prefix 'Reach'
+> unsolved goals
+> d : Fin sample.size
+> ⊢ sample.flip d ∉ turnOrbitTable d
 
 - `turn_label_invariant` · line 31 · unverified · axioms unavailable
 
@@ -3289,2547 +3559,2958 @@ lemma turn_orbit_table (d : Fin 54) : orbit sample.turn d=turnOrbitTable d
 lemma turn_sameCycle (d e : Fin 54) : sample.turn.SameCycle d e ↔ e∈turnOrbitTable d
 ```
 
-### [`WalkInvariant.lean`](lean/unverified/WalkInvariant.lean)
+### [`WalkInvariant.lean`](lean/WalkInvariant.lean)
 
-**unverified (not standalone, imports `Basic.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Basic.lean`).**
 
-First error
+- `OMA.S_oeis_a197988.equiv_commutes_inverse` · line 12 · verified · axioms `Quot.sound`
 
-> unknown module prefix 'Basic'
+```lean
+OMA.S_oeis_a197988.equiv_commutes_inverse.{u_1, u_2} {α : Type u_1} {β : Type u_2} (h : α ≃ β) (r : Equiv.Perm α)
+  (s : Equiv.Perm β) (hc : ∀ (d : α), h (r d) = s (h d)) (d : α) : h ((Equiv.symm r) d) = (Equiv.symm s) (h d)
+```
+
+- `OMA.S_oeis_a197988.walks_transport` · line 19 · verified · axioms `Quot.sound`, `propext`
+
+```lean
+OMA.S_oeis_a197988.walks_transport (M N : OMA.S_oeis_a197988.MapData) (h : Fin M.size ≃ Fin N.size)
+  (hf : ∀ (d : Fin M.size), h (M.flip d) = N.flip (h d))
+  (ht :
+    (∀ (d : Fin M.size), h (M.turn d) = N.turn (h d)) ∨ ∀ (d : Fin M.size), h (M.turn d) = (Equiv.symm N.turn) (h d))
+  (n : ℕ) (d e : Fin M.size) : OMA.S_oeis_a197988.walks M n d e = OMA.S_oeis_a197988.walks N n (h d) (h e)
+```
+
+- `OMA.S_oeis_a197988.isomorphic_walkTrace` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OMA.S_oeis_a197988.isomorphic_walkTrace (n : ℕ) {M N : OMA.S_oeis_a197988.MapData}
+  (hMN : OMA.S_oeis_a197988.Isomorphic M N) : OMA.S_oeis_a197988.walkTrace n M = OMA.S_oeis_a197988.walkTrace n N
+```
+
+- `OMA.S_oeis_a197988.classTrace_mk` · line 50 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OMA.S_oeis_a197988.classTrace_mk (word : List ℕ) (n : ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (h : OMA.S_oeis_a197988.IsPatch word M) :
+  OMA.S_oeis_a197988.classTrace word n (Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) ⟨M, h⟩) =
+    OMA.S_oeis_a197988.walkTrace n M
+```
+
+### [`WeightedReduction.lean`](lean/WeightedReduction.lean)
+
+**verified (not standalone, imports `Arithmetic.lean`, `AutomorphismCounts.lean`).**
 
-- `equiv_commutes_inverse` · line 12 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.class_weight_balance` · line 34 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equiv_commutes_inverse {α β : Type*} (h : α ≃ β) (r : Equiv.Perm α)
-    (s : Equiv.Perm β) (hc : ∀ d, h (r d) = s (h d)) :
-    ∀ d, h (r.symm d) = s.symm (h d)
+OMA.S_oeis_a197988.class_weight_balance {n : ℕ} (hn : 0 < n)
+  (c : OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) :
+  OMA.S_oeis_a197988.markedWeight n c + 3 * OMA.S_oeis_a197988.reflectionWeight n c +
+      2 * OMA.S_oeis_a197988.rotationWeight n c =
+    6
 ```
 
-- `walks_transport` · line 19 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.weighted_class_count` · line 38 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma walks_transport (M N : MapData) (h : Fin M.size ≃ Fin N.size)
-    (hf : ∀ d, h (M.flip d) = N.flip (h d))
-    (ht : (∀ d, h (M.turn d) = N.turn (h d)) ∨
-      (∀ d, h (M.turn d) = N.turn.symm (h d))) :
-    ∀ n d e, walks M n d e = walks N n (h d) (h e)
+OMA.S_oeis_a197988.weighted_class_count {n : ℕ} (hn : 0 < n)
+  [Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))] :
+  6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+    OMA.S_oeis_a197988.weightedMarkedTotal n + 3 * OMA.S_oeis_a197988.weightedReflectionTotal n +
+      2 * OMA.S_oeis_a197988.weightedRotationTotal n
 ```
 
-- `isomorphic_walkTrace` · line 37 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.main_of_symmetry_sums` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_walkTrace (n : ℕ) {M N : MapData} (hMN : Isomorphic M N) :
-    walkTrace n M = walkTrace n N
+OMA.S_oeis_a197988.main_of_symmetry_sums
+  (hfinite : ∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)))
+  (hm : ∀ (n : ℕ) (hn : 0 < n), OMA.S_oeis_a197988.weightedMarkedTotal n = OMA.S_oeis_a197988.markedCount n)
+  (hr : ∀ (n : ℕ) (hn : 0 < n), OMA.S_oeis_a197988.weightedReflectionTotal n = OMA.S_oeis_a197988.reflectionCount n)
+  (hz : ∀ (n : ℕ) (hn : 0 < n), OMA.S_oeis_a197988.weightedRotationTotal n = n) :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))) ∧
+    OMA.S_oeis_a197988.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X
 ```
 
-- `classTrace_mk` · line 50 · unverified · axioms unavailable
+### [`Salvage.lean`](lean/Salvage.lean)
 
+**verified.**
+
+- `OMA.S_oeis_a197988.length_side` · line 95 · verified · axioms `Quot.sound`, `propext`
+
+```lean
+OMA.S_oeis_a197988.length_side (n : ℕ) : (OMA.S_oeis_a197988.side n).length = 2 * n + 1
+```
+
+- `OMA.S_oeis_a197988.length_boundary` · line 99 · verified · axioms `Quot.sound`, `propext`
+
 ```lean
-lemma classTrace_mk (word : List ℕ) (n : ℕ) (M : MapData) (h : IsPatch word M) :
-    classTrace word n (Quot.mk _ ⟨M,h⟩) = walkTrace n M
+OMA.S_oeis_a197988.length_boundary (n : ℕ) : (OMA.S_oeis_a197988.boundary n).length = 6 * n + 3
 ```
 
-### [`WeightedReduction.lean`](lean/unverified/WeightedReduction.lean)
+- `OMA.S_oeis_a197988.length_boundaryWord` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `Arithmetic.lean`, `AutomorphismCounts.lean`) — fails, imports an unchecked sibling.**
+```lean
+OMA.S_oeis_a197988.length_boundaryWord (M : OMA.S_oeis_a197988.MapData) (d : Fin M.size) :
+  (OMA.S_oeis_a197988.boundaryWord M d).length = (OMA.S_oeis_a197988.outside M).card
+```
 
-First error
+- `OMA.S_oeis_a197988.outside_card` · line 107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'AutomorphismCounts'
+```lean
+OMA.S_oeis_a197988.outside_card {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) : (OMA.S_oeis_a197988.outside M).card = 6 * n + 3
+```
 
-- `class_weight_balance` · line 34 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.mem_orbit` · line 113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma class_weight_balance {n : ℕ} (hn : 0<n) (c : Classes (boundary n)) :
-    markedWeight n c+3*reflectionWeight n c+2*rotationWeight n c=6
+OMA.S_oeis_a197988.mem_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d e : Fin k) :
+  e ∈ OMA.S_oeis_a197988.orbit r d ↔ r.SameCycle d e
 ```
 
-- `weighted_class_count` · line 38 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.mem_own_orbit` · line 117 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma weighted_class_count {n : ℕ} (hn : 0<n) [Finite (Classes (boundary n))] :
-    6*Nat.card (Classes (boundary n))=
-      weightedMarkedTotal n+3*weightedReflectionTotal n+2*weightedRotationTotal n
+OMA.S_oeis_a197988.mem_own_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) : d ∈ OMA.S_oeis_a197988.orbit r d
 ```
 
-- `main_of_symmetry_sums` · line 49 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.orbit_mem_orbits` · line 121 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_of_symmetry_sums
-    (hfinite : ∀ n : ℕ, 0<n → Finite (Classes (boundary n)))
-    (hm : ∀ n (hn : 0<n), letI := hfinite n hn; weightedMarkedTotal n=markedCount n)
-    (hr : ∀ n (hn : 0<n), letI := hfinite n hn; weightedReflectionTotal n=reflectionCount n)
-    (hz : ∀ n (hn : 0<n), letI := hfinite n hn; weightedRotationTotal n=n) :
-    (∀ n : ℕ, 0<n → Finite (Classes (boundary n))) ∧
-    series * ((1-PowerSeries.X)^4 * (1+PowerSeries.X)^2 * (1+PowerSeries.X+PowerSeries.X^2)) =
-      (PowerSeries.X^7+PowerSeries.X^5+PowerSeries.X^4+2*PowerSeries.X^3+2*PowerSeries.X+1)*PowerSeries.X
+OMA.S_oeis_a197988.orbit_mem_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
+  OMA.S_oeis_a197988.orbit r d ∈ OMA.S_oeis_a197988.orbits r
 ```
 
-### [`Salvage.lean`](lean/unverified/Salvage.lean)
+- `OMA.S_oeis_a197988.orbit_eq_of_mem` · line 125 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified — fails.**
+```lean
+OMA.S_oeis_a197988.orbit_eq_of_mem {k : ℕ} (r : Equiv.Perm (Fin k)) (d e : Fin k)
+  (h : e ∈ OMA.S_oeis_a197988.orbit r d) : OMA.S_oeis_a197988.orbit r e = OMA.S_oeis_a197988.orbit r d
+```
 
-First error
+- `OMA.S_oeis_a197988.orbits_disjoint` · line 131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> 20-minute limit reached or process killed
+```lean
+OMA.S_oeis_a197988.orbits_disjoint {k : ℕ} (r : Equiv.Perm (Fin k)) {A B : Finset (Fin k)}
+  (ha : A ∈ OMA.S_oeis_a197988.orbits r) (hb : B ∈ OMA.S_oeis_a197988.orbits r) (hne : A ≠ B) : Disjoint A B
+```
 
-- `length_side` · line 95 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.union_orbits` · line 140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma length_side (n : ℕ) : (side n).length = 2*n+1
+OMA.S_oeis_a197988.union_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
+  (OMA.S_oeis_a197988.orbits r).biUnion id = Finset.univ
 ```
 
-- `length_boundary` · line 99 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sum_card_orbits` · line 146 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma length_boundary (n : ℕ) : (boundary n).length = 6*n+3
+OMA.S_oeis_a197988.sum_card_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) : ∑ F ∈ OMA.S_oeis_a197988.orbits r, F.card = k
 ```
 
-- `length_boundaryWord` · line 103 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.face_counting` · line 153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma length_boundaryWord (M : MapData) (d : Fin M.size) :
-    (boundaryWord M d).length = (outside M).card
+OMA.S_oeis_a197988.face_counting (M : OMA.S_oeis_a197988.MapData) :
+  (OMA.S_oeis_a197988.outside M).card + ∑ F ∈ OMA.S_oeis_a197988.inside M, F.card = M.size
 ```
 
-- `outside_card` · line 107 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.interior_counting` · line 159 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma outside_card {n : ℕ} {M : MapData} (h : IsPatch (boundary n) M) :
-    (outside M).card = 6*n+3
+OMA.S_oeis_a197988.interior_counting {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch word M) :
+  ∑ F ∈ OMA.S_oeis_a197988.inside M, F.card = 15 + 6 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card
 ```
 
-- `mem_orbit` · line 113 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.size_eq` · line 172 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d e : Fin k) :
-    e ∈ orbit r d ↔ r.SameCycle d e
+OMA.S_oeis_a197988.size_eq {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  M.size = 6 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 6 * n + 18
 ```
 
-- `mem_own_orbit` · line 117 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.size_lower_bound` · line 178 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_own_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
-    d ∈ orbit r d
+OMA.S_oeis_a197988.size_lower_bound {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) : 6 * n + 18 ≤ M.size
 ```
 
-- `orbit_mem_orbits` · line 121 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_patches_of_bound` · line 183 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_mem_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
-    orbit r d ∈ orbits r
+OMA.S_oeis_a197988.finite_patches_of_bound (word : List ℕ) (B : ℕ)
+  (hB : ∀ (M : OMA.S_oeis_a197988.MapData), OMA.S_oeis_a197988.IsPatch word M → M.size ≤ B) :
+  Finite { M // OMA.S_oeis_a197988.IsPatch word M }
 ```
 
-- `orbit_eq_of_mem` · line 125 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_of_bound` · line 200 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_eq_of_mem {k : ℕ} (r : Equiv.Perm (Fin k)) (d e : Fin k)
-    (h : e ∈ orbit r d) : orbit r e = orbit r d
+OMA.S_oeis_a197988.finite_classes_of_bound (word : List ℕ) (B : ℕ)
+  (hB : ∀ (M : OMA.S_oeis_a197988.MapData), OMA.S_oeis_a197988.IsPatch word M → M.size ≤ B) :
+  Finite (OMA.S_oeis_a197988.Classes word)
 ```
 
-- `orbits_disjoint` · line 131 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.number_faces` · line 206 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbits_disjoint {k : ℕ} (r : Equiv.Perm (Fin k))
-    {A B : Finset (Fin k)} (ha : A ∈ orbits r) (hb : B ∈ orbits r) (hne : A ≠ B) :
-    Disjoint A B
+OMA.S_oeis_a197988.number_faces {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch word M) :
+  (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.face M)).card = {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 4
 ```
 
-- `union_orbits` · line 140 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.number_vertices` · line 225 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma union_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
-    (orbits r).biUnion id = Finset.univ
+OMA.S_oeis_a197988.number_vertices {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (h : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  (OMA.S_oeis_a197988.orbits M.turn).card = 2 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 3 * n + 7
 ```
 
-- `sum_card_orbits` · line 146 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_of_hexagon_bound` · line 233 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_card_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
-    ∑ F ∈ orbits r, F.card = k
+OMA.S_oeis_a197988.finite_classes_of_hexagon_bound (n H : ℕ)
+  (hh :
+    ∀ (M : OMA.S_oeis_a197988.MapData),
+      OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M →
+        {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card ≤ H) :
+  Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))
 ```
 
-- `face_counting` · line 153 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_size` · line 243 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_counting (M : MapData) :
-    (outside M).card + ∑ F ∈ inside M, F.card = M.size
+OMA.S_oeis_a197988.isomorphic_size {M N : OMA.S_oeis_a197988.MapData} (h : OMA.S_oeis_a197988.Isomorphic M N) :
+  M.size = N.size
 ```
 
-- `interior_counting` · line 159 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classSize_mk` · line 250 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interior_counting {word : List ℕ} {M : MapData} (h : IsPatch word M) :
-    ∑ F ∈ inside M, F.card =
-      15 + 6 * ((inside M).filter (fun F => F.card = 6)).card
+OMA.S_oeis_a197988.classSize_mk (word : List ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (h : OMA.S_oeis_a197988.IsPatch word M) :
+  OMA.S_oeis_a197988.classSize word (Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) ⟨M, h⟩) = M.size
 ```
 
-- `size_eq` · line 172 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.bounded_of_finite_classes` · line 253 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_eq {n : ℕ} {M : MapData} (h : IsPatch (boundary n) M) :
-    M.size = 6 * ((inside M).filter (fun F => F.card = 6)).card + 6*n + 18
+OMA.S_oeis_a197988.bounded_of_finite_classes (word : List ℕ) [Finite (OMA.S_oeis_a197988.Classes word)] :
+  ∃ B, ∀ (M : OMA.S_oeis_a197988.MapData), OMA.S_oeis_a197988.IsPatch word M → M.size ≤ B
 ```
 
-- `size_lower_bound` · line 178 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_iff_bounded` · line 261 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_lower_bound {n : ℕ} {M : MapData} (h : IsPatch (boundary n) M) :
-    6*n+18 ≤ M.size
+OMA.S_oeis_a197988.finite_classes_iff_bounded (word : List ℕ) :
+  Finite (OMA.S_oeis_a197988.Classes word) ↔
+    ∃ B, ∀ (M : OMA.S_oeis_a197988.MapData), OMA.S_oeis_a197988.IsPatch word M → M.size ≤ B
 ```
 
-- `finite_patches_of_bound` · line 183 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_iff_hexagon_bound` · line 270 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_patches_of_bound (word : List ℕ) (B : ℕ)
-    (hB : ∀ M, IsPatch word M → M.size ≤ B) : Finite {M // IsPatch word M}
+OMA.S_oeis_a197988.finite_classes_iff_hexagon_bound (n : ℕ) :
+  Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) ↔
+    ∃ H,
+      ∀ (M : OMA.S_oeis_a197988.MapData),
+        OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M →
+          {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card ≤ H
 ```
 
-- `finite_classes_of_bound` · line 200 · unverified · axioms unavailable
+- `reach_of_rank` · line 290 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_of_bound (word : List ℕ) (B : ℕ)
-    (hB : ∀ M, IsPatch word M → M.size ≤ B) : Finite (Classes word)
+reach_of_rank.{u_1} {α : Type u_1} (r : α → α → Prop) (P : α → Prop) (root : α) (rank : α → ℕ) (parent : α → α)
+  (hz : ∀ (x : α), P x → rank x = 0 → x = root)
+  (hs : ∀ (x : α), P x → rank x ≠ 0 → P (parent x) ∧ rank (parent x) < rank x ∧ r x (parent x) ∧ r (parent x) x)
+  (x : α) : P x → Relation.ReflTransGen r x root ∧ Relation.ReflTransGen r root x
 ```
 
-- `number_faces` · line 206 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_flip` · line 333 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma number_faces {word : List ℕ} {M : MapData} (h : IsPatch word M) :
-    (orbits (face M)).card = ((inside M).filter (fun F => F.card = 6)).card + 4
+OMA.S_oeis_a197988.sample_flip (d : Fin OMA.S_oeis_a197988.sample.size) :
+  OMA.S_oeis_a197988.sample.flip (OMA.S_oeis_a197988.sample.flip d) = d ∧ OMA.S_oeis_a197988.sample.flip d ≠ d
 ```
 
-- `number_vertices` · line 225 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_no_loop` · line 334 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma number_vertices {n : ℕ} {M : MapData} (h : IsPatch (boundary n) M) :
-    (orbits M.turn).card = 2 * ((inside M).filter (fun F => F.card = 6)).card + 3*n+7
+OMA.S_oeis_a197988.sample_no_loop (d : Fin OMA.S_oeis_a197988.sample.size) :
+  ¬OMA.S_oeis_a197988.sample.turn.SameCycle d (OMA.S_oeis_a197988.sample.flip d)
 ```
 
-- `finite_classes_of_hexagon_bound` · line 233 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_no_multiple` · line 335 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_of_hexagon_bound (n H : ℕ)
-    (hh : ∀ M, IsPatch (boundary n) M →
-      ((inside M).filter (fun F => F.card = 6)).card ≤ H) :
-    Finite (Classes (boundary n))
+OMA.S_oeis_a197988.sample_no_multiple (d e : Fin OMA.S_oeis_a197988.sample.size) :
+  OMA.S_oeis_a197988.sample.turn.SameCycle d e →
+    OMA.S_oeis_a197988.sample.turn.SameCycle (OMA.S_oeis_a197988.sample.flip d) (OMA.S_oeis_a197988.sample.flip e) →
+      d = e
 ```
 
-- `isomorphic_size` · line 243 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_vertices` · line 337 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_size {M N : MapData} (h : Isomorphic M N) : M.size = N.size
+OMA.S_oeis_a197988.sample_vertices : (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.sample.turn).card = 10
 ```
 
-- `classSize_mk` · line 250 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_euler` · line 338 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classSize_mk (word : List ℕ) (M : MapData) (h : IsPatch word M) :
-    classSize word (Quot.mk _ ⟨M,h⟩) = M.size
+OMA.S_oeis_a197988.sample_euler :
+  (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.sample.turn).card +
+      (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.face OMA.S_oeis_a197988.sample)).card =
+    OMA.S_oeis_a197988.sample.size / 2 + 2
 ```
 
-- `bounded_of_finite_classes` · line 253 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_faces_simple` · line 339 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bounded_of_finite_classes (word : List ℕ) [Finite (Classes word)] :
-    ∃ B : ℕ, ∀ M, IsPatch word M → M.size ≤ B
+OMA.S_oeis_a197988.sample_faces_simple (d e : Fin OMA.S_oeis_a197988.sample.size) :
+  (OMA.S_oeis_a197988.face OMA.S_oeis_a197988.sample).SameCycle d e →
+    OMA.S_oeis_a197988.sample.turn.SameCycle d e → d = e
 ```
 
-- `finite_classes_iff_bounded` · line 261 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_degrees` · line 340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_iff_bounded (word : List ℕ) :
-    Finite (Classes word) ↔ ∃ B : ℕ, ∀ M, IsPatch word M → M.size ≤ B
+OMA.S_oeis_a197988.sample_degrees (d : Fin OMA.S_oeis_a197988.sample.size) :
+  OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.sample d = 3 ∨
+    OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.sample d = 2 ∧
+      ∃ e ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.sample, OMA.S_oeis_a197988.sample.turn.SameCycle d e
 ```
 
-- `finite_classes_iff_hexagon_bound` · line 270 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_inside` · line 342 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_iff_hexagon_bound (n : ℕ) :
-    Finite (Classes (boundary n)) ↔
-      ∃ H : ℕ, ∀ M, IsPatch (boundary n) M →
-        ((inside M).filter (fun F => F.card = 6)).card ≤ H
+OMA.S_oeis_a197988.sample_inside :
+  OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.sample = {{1, 19, 21, 6, 3}, {5, 22, 13, 10, 8}, {12, 23, 20, 17, 15}}
 ```
 
-- `reach_of_rank` · line 290 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_face_sizes` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reach_of_rank {α : Type*} (r : α → α → Prop) (P : α → Prop)
-    (root : α) (rank : α → ℕ) (parent : α → α)
-    (hz : ∀ x, P x → rank x = 0 → x = root)
-    (hs : ∀ x, P x → rank x ≠ 0 →
-      P (parent x) ∧ rank (parent x) < rank x ∧ r x (parent x) ∧ r (parent x) x) :
-    ∀ x, P x → Relation.ReflTransGen r x root ∧ Relation.ReflTransGen r root x
+OMA.S_oeis_a197988.sample_face_sizes (F : Finset (Fin OMA.S_oeis_a197988.sample.size)) :
+  F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.sample → F.card = 5 ∨ F.card = 6
 ```
 
-- `sample_flip` · line 333 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_pentagons` · line 349 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_flip : ∀ d, sample.flip (sample.flip d) = d ∧ sample.flip d ≠ d
+OMA.S_oeis_a197988.sample_pentagons : {F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.sample | F.card = 5}.card = 3
 ```
 
-- `sample_no_loop` · line 334 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_rim` · line 350 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_loop : ∀ d, ¬ sample.turn.SameCycle d (sample.flip d)
+OMA.S_oeis_a197988.sample_rim :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.sample,
+    ∃ F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.sample, F.card = 5 ∧ OMA.S_oeis_a197988.sample.flip d ∈ F
 ```
 
-- `sample_no_multiple` · line 335 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_word` · line 352 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_multiple : ∀ d e, sample.turn.SameCycle d e →
-    sample.turn.SameCycle (sample.flip d) (sample.flip e) → d = e
+OMA.S_oeis_a197988.sample_word :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.sample,
+    OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.sample d = OMA.S_oeis_a197988.boundary 1 ∨
+      OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.sample d = (OMA.S_oeis_a197988.boundary 1).reverse
 ```
 
-- `sample_vertices` · line 337 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_rank_zero` · line 361 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_vertices : (orbits sample.turn).card = 10
+OMA.S_oeis_a197988.sample_rank_zero (v d : Fin OMA.S_oeis_a197988.sample.size) :
+  ¬OMA.S_oeis_a197988.sample.turn.SameCycle v d →
+    OMA.S_oeis_a197988.sampleRanks v d = 0 → d = OMA.S_oeis_a197988.sampleRoots v
 ```
 
-- `sample_euler` · line 338 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_rank_step` · line 364 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_euler : (orbits sample.turn).card + (orbits (face sample)).card = sample.size / 2 + 2
+OMA.S_oeis_a197988.sample_rank_step (v d : Fin OMA.S_oeis_a197988.sample.size) :
+  ¬OMA.S_oeis_a197988.sample.turn.SameCycle v d →
+    OMA.S_oeis_a197988.sampleRanks v d ≠ 0 →
+      ¬OMA.S_oeis_a197988.sample.turn.SameCycle v (OMA.S_oeis_a197988.sampleParents v d) ∧
+        OMA.S_oeis_a197988.sampleRanks v (OMA.S_oeis_a197988.sampleParents v d) < OMA.S_oeis_a197988.sampleRanks v d ∧
+          OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.sample v d (OMA.S_oeis_a197988.sampleParents v d) ∧
+            OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.sample v (OMA.S_oeis_a197988.sampleParents v d) d
 ```
 
-- `sample_faces_simple` · line 339 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_two_connected` · line 373 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_faces_simple : ∀ d e, (face sample).SameCycle d e → sample.turn.SameCycle d e → d = e
+OMA.S_oeis_a197988.sample_two_connected (v d e : Fin OMA.S_oeis_a197988.sample.size) :
+  ¬OMA.S_oeis_a197988.sample.turn.SameCycle v d →
+    ¬OMA.S_oeis_a197988.sample.turn.SameCycle v e →
+      Relation.ReflTransGen (OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.sample v) d e
 ```
 
-- `sample_degrees` · line 340 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_spare_vertex` · line 381 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_degrees : ∀ d, degree sample d = 3 ∨ (degree sample d = 2 ∧
-    ∃ e ∈ outside sample, sample.turn.SameCycle d e)
+OMA.S_oeis_a197988.sample_spare_vertex (d e : Fin OMA.S_oeis_a197988.sample.size) :
+  ∃ v, ¬OMA.S_oeis_a197988.sample.turn.SameCycle v d ∧ ¬OMA.S_oeis_a197988.sample.turn.SameCycle v e
 ```
 
-- `sample_inside` · line 342 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_connected` · line 384 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_inside : inside sample =
-    {({1,19,21,6,3} : Finset (Fin 24)), {5,22,13,10,8}, {12,23,20,17,15}}
+OMA.S_oeis_a197988.sample_connected (d e : Fin OMA.S_oeis_a197988.sample.size) :
+  Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent OMA.S_oeis_a197988.sample) d e
 ```
 
-- `sample_face_sizes` · line 344 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sample_isPatch` · line 392 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_face_sizes : ∀ F ∈ inside sample, F.card = 5 ∨ F.card = 6
+OMA.S_oeis_a197988.sample_isPatch : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) OMA.S_oeis_a197988.sample
 ```
 
-- `sample_pentagons` · line 349 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classes_one_nonempty` · line 398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pentagons : ((inside sample).filter (fun F => F.card = 5)).card = 3
+OMA.S_oeis_a197988.classes_one_nonempty : Nonempty (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 1))
 ```
 
-- `sample_rim` · line 350 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.mem_orbit` · line 410 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rim : ∃ d ∈ outside sample, ∃ F ∈ inside sample, F.card = 5 ∧ sample.flip d ∈ F
+OMA.S_oeis_a197988.BoundaryAudit.mem_orbit {k : ℕ} {r : Equiv.Perm (Fin k)} {d e : Fin k} :
+  e ∈ OMA.S_oeis_a197988.orbit r d ↔ r.SameCycle d e
 ```
 
-- `sample_word` · line 352 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.orbit_eq_iff` · line 415 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_word : ∃ d ∈ outside sample, boundaryWord sample d = boundary 1 ∨
-    boundaryWord sample d = (boundary 1).reverse
+OMA.S_oeis_a197988.BoundaryAudit.orbit_eq_iff {k : ℕ} {r : Equiv.Perm (Fin k)} {d e : Fin k} :
+  OMA.S_oeis_a197988.orbit r d = OMA.S_oeis_a197988.orbit r e ↔ r.SameCycle d e
 ```
 
-- `sample_rank_zero` · line 361 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.orbit_mem_orbits` · line 427 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_zero : ∀ v d, ¬ sample.turn.SameCycle v d →
-    sampleRanks v d = 0 → d = sampleRoots v
+OMA.S_oeis_a197988.BoundaryAudit.orbit_mem_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
+  OMA.S_oeis_a197988.orbit r d ∈ OMA.S_oeis_a197988.orbits r
 ```
 
-- `sample_rank_step` · line 364 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.sum_card_orbits` · line 431 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_step : ∀ v d, ¬ sample.turn.SameCycle v d →
-    sampleRanks v d ≠ 0 →
-    ¬ sample.turn.SameCycle v (sampleParents v d) ∧
-    sampleRanks v (sampleParents v d) < sampleRanks v d ∧
-    avoiding sample v d (sampleParents v d) ∧
-    avoiding sample v (sampleParents v d) d
+OMA.S_oeis_a197988.BoundaryAudit.sum_card_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
+  ∑ S ∈ OMA.S_oeis_a197988.orbits r, S.card = k
 ```
 
-- `sample_two_connected` · line 373 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.isCycleOn_orbit` · line 451 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_two_connected : ∀ v d e, ¬ sample.turn.SameCycle v d →
-    ¬ sample.turn.SameCycle v e → Relation.ReflTransGen (avoiding sample v) d e
+OMA.S_oeis_a197988.BoundaryAudit.isCycleOn_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
+  r.IsCycleOn ↑(OMA.S_oeis_a197988.orbit r d)
 ```
 
-- `sample_spare_vertex` · line 381 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.count_boundaryWord` · line 458 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_spare_vertex : ∀ d e, ∃ v : Fin sample.size,
-    ¬ sample.turn.SameCycle v d ∧ ¬ sample.turn.SameCycle v e
+OMA.S_oeis_a197988.BoundaryAudit.count_boundaryWord (M : OMA.S_oeis_a197988.MapData) (d : Fin M.size)
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  List.count 2 (OMA.S_oeis_a197988.boundaryWord M d) =
+    {e ∈ OMA.S_oeis_a197988.outside M | OMA.S_oeis_a197988.degree M e = 2}.card
 ```
 
-- `sample_connected` · line 384 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.count_degreeTwo` · line 485 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_connected : ∀ d e, Relation.ReflTransGen (adjacent sample) d e
+OMA.S_oeis_a197988.BoundaryAudit.count_degreeTwo (M : OMA.S_oeis_a197988.MapData)
+  (hsimple : ∀ (d e : Fin M.size), (OMA.S_oeis_a197988.face M).SameCycle d e → M.turn.SameCycle d e → d = e)
+  (hboundary :
+    ∀ (d : Fin M.size), OMA.S_oeis_a197988.degree M d = 2 → ∃ e ∈ OMA.S_oeis_a197988.outside M, M.turn.SameCycle d e) :
+  {d ∈ OMA.S_oeis_a197988.outside M | OMA.S_oeis_a197988.degree M d = 2}.card =
+    {V ∈ OMA.S_oeis_a197988.orbits M.turn | V.card = 2}.card
 ```
 
-- `sample_isPatch` · line 392 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.sum_card_add_filter` · line 508 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_isPatch : IsPatch (boundary 1) sample
+OMA.S_oeis_a197988.BoundaryAudit.sum_card_add_filter {k : ℕ} (S : Finset (Finset (Fin k))) (a : ℕ)
+  (h : ∀ F ∈ S, F.card = a ∨ F.card = a + 1) : ∑ F ∈ S, F.card + {F ∈ S | F.card = a}.card = (a + 1) * S.card
 ```
 
-- `classes_one_nonempty` · line 398 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.BoundaryAudit.patch_boundary_count` · line 522 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classes_one_nonempty : Nonempty (Classes (boundary 1))
+OMA.S_oeis_a197988.BoundaryAudit.patch_boundary_count (word : List ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (h : OMA.S_oeis_a197988.IsPatch word M) : 2 * List.count 2 word = word.length + 3
 ```
 
-- `mem_orbit` · line 410 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_two_cycle` · line 574 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma mem_orbit {k : ℕ} {r : Equiv.Perm (Fin k)} {d e : Fin k} :
-    e ∈ orbit r d ↔ r.SameCycle d e
+OMA.S_oeis_a197988.degree_two_cycle {M : OMA.S_oeis_a197988.MapData} {d e : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 2) (he : M.turn.SameCycle d e) : e = d ∨ e = M.turn d
 ```
 
-- `orbit_eq_iff` · line 415 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_two_turn_twice` · line 585 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_eq_iff {k : ℕ} {r : Equiv.Perm (Fin k)} {d e : Fin k} :
-    orbit r d = orbit r e ↔ r.SameCycle d e
+OMA.S_oeis_a197988.degree_two_turn_twice {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 2) : M.turn (M.turn d) = d
 ```
 
-- `orbit_mem_orbits` · line 427 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_two_inverse` · line 591 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_mem_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
-    orbit r d ∈ orbits r
+OMA.S_oeis_a197988.degree_two_inverse {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 2) : (Equiv.symm M.turn) d = M.turn d
 ```
 
-- `sum_card_orbits` · line 433 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.outside_apply` · line 596 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_card_orbits {k : ℕ} (r : Equiv.Perm (Fin k)) :
-    ∑ S ∈ orbits r, S.card = k
+OMA.S_oeis_a197988.outside_apply {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) : (OMA.S_oeis_a197988.face M) d ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `isCycleOn_orbit` · line 451 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.outside_symm_apply` · line 600 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isCycleOn_orbit {k : ℕ} (r : Equiv.Perm (Fin k)) (d : Fin k) :
-    r.IsCycleOn (orbit r d : Set (Fin k))
+OMA.S_oeis_a197988.outside_symm_apply {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) : (Equiv.symm (OMA.S_oeis_a197988.face M)) d ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `count_boundaryWord` · line 458 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.size_le_twice_boundary_of_degree_two` · line 604 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_boundaryWord (M : MapData) (d : Fin M.size) (hd : d ∈ outside M) :
-    (boundaryWord M d).count 2 = ((outside M).filter (fun e => degree M e = 2)).card
+OMA.S_oeis_a197988.size_le_twice_boundary_of_degree_two {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hm : OMA.S_oeis_a197988.IsPatch word M)
+  (hd : ∀ d ∈ OMA.S_oeis_a197988.outside M, OMA.S_oeis_a197988.degree M d = 2) :
+  M.size ≤ 2 * (OMA.S_oeis_a197988.outside M).card
 ```
 
-- `count_degreeTwo` · line 487 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.no_zero_patch` · line 649 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_degreeTwo (M : MapData)
-    (hsimple : ∀ d e, (face M).SameCycle d e → M.turn.SameCycle d e → d = e)
-    (hboundary : ∀ d, degree M d = 2 → ∃ e ∈ outside M, M.turn.SameCycle d e) :
-    ((outside M).filter (fun d => degree M d = 2)).card =
-      ((orbits M.turn).filter (fun V => V.card = 2)).card
+OMA.S_oeis_a197988.no_zero_patch (M : OMA.S_oeis_a197988.MapData) :
+  ¬OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 0) M
 ```
 
-- `sum_card_add_filter` · line 508 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classes_zero_isEmpty` · line 669 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_card_add_filter {k : ℕ} (S : Finset (Finset (Fin k))) (a : ℕ)
-    (h : ∀ F ∈ S, F.card = a ∨ F.card = a + 1) :
-    (∑ F ∈ S, F.card) + (S.filter (fun F => F.card = a)).card = (a + 1) * S.card
+OMA.S_oeis_a197988.classes_zero_isEmpty : IsEmpty (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 0))
 ```
 
-- `patch_boundary_count` · line 524 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.map_perm_pow` · line 682 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma patch_boundary_count (word : List ℕ) (M : MapData) (h : IsPatch word M) :
-    2 * word.count 2 = word.length + 3
+OMA.S_oeis_a197988.map_perm_pow.{u_1, u_2} {A : Type u_1} {B : Type u_2} (p : Equiv.Perm A) (q : Equiv.Perm B)
+  (f : A → B) (h : ∀ (a : A), f (p a) = q (f a)) (n : ℕ) (a : A) : f ((p ^ n) a) = (q ^ n) (f a)
 ```
 
-- `degree_two_cycle` · line 574 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.map_perm_sameCycle` · line 689 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_two_cycle {M : MapData} {d e : Fin M.size} (hd : degree M d = 2)
-    (he : M.turn.SameCycle d e) : e = d ∨ e = M.turn d
+OMA.S_oeis_a197988.map_perm_sameCycle.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Finite A] (p : Equiv.Perm A)
+  (q : Equiv.Perm B) (f : A → B) (h : ∀ (a : A), f (p a) = q (f a)) {a b : A} (hab : p.SameCycle a b) :
+  q.SameCycle (f a) (f b)
 ```
 
-- `degree_two_turn_twice` · line 585 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.map_connected_surjective` · line 697 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_two_turn_twice {M : MapData} {d : Fin M.size} (hd : degree M d = 2) :
-    M.turn (M.turn d) = d
+OMA.S_oeis_a197988.map_connected_surjective {M N : OMA.S_oeis_a197988.MapData}
+  (hn : ∀ (d e : Fin N.size), Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent N) d e) (f : Fin M.size → Fin N.size)
+  (ht : ∀ (d : Fin M.size), f (M.turn d) = N.turn (f d)) (hf : ∀ (d : Fin M.size), f (M.flip d) = N.flip (f d)) :
+  Function.Surjective f
 ```
 
-- `degree_two_inverse` · line 591 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_sameCycle` · line 713 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_two_inverse {M : MapData} {d : Fin M.size} (hd : degree M d = 2) :
-    M.turn.symm d = M.turn d
+OMA.S_oeis_a197988.degree_sameCycle {M : OMA.S_oeis_a197988.MapData} {d e : Fin M.size} (h : M.turn.SameCycle d e) :
+  OMA.S_oeis_a197988.degree M d = OMA.S_oeis_a197988.degree M e
 ```
 
-- `outside_apply` · line 596 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_three_turn_thrice` · line 717 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma outside_apply {M : MapData} {d : Fin M.size} (hd : d ∈ outside M) :
-    face M d ∈ outside M
+OMA.S_oeis_a197988.degree_three_turn_thrice {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 3) : M.turn (M.turn (M.turn d)) = d
 ```
 
-- `outside_symm_apply` · line 600 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_three_cycle` · line 723 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma outside_symm_apply {M : MapData} {d : Fin M.size} (hd : d ∈ outside M) :
-    (face M).symm d ∈ outside M
+OMA.S_oeis_a197988.degree_three_cycle {M : OMA.S_oeis_a197988.MapData} {d e : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 3) (he : M.turn.SameCycle d e) : e = d ∨ e = M.turn d ∨ e = M.turn (M.turn d)
 ```
 
-- `size_le_twice_boundary_of_degree_two` · line 604 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.turn_ne_of_degree_gt_one` · line 735 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_le_twice_boundary_of_degree_two {word : List ℕ} {M : MapData}
-    (hm : IsPatch word M) (hd : ∀ d ∈ outside M, degree M d = 2) :
-    M.size ≤ 2 * (outside M).card
+OMA.S_oeis_a197988.turn_ne_of_degree_gt_one {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (h : 1 < OMA.S_oeis_a197988.degree M d) : M.turn d ≠ d
 ```
 
-- `no_zero_patch` · line 649 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.degree_three_inverse_ne` · line 753 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma no_zero_patch (M : MapData) : ¬ IsPatch (boundary 0) M
+OMA.S_oeis_a197988.degree_three_inverse_ne {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : OMA.S_oeis_a197988.degree M d = 3) : M.turn d ≠ (Equiv.symm M.turn) d
 ```
 
-- `classes_zero_isEmpty` · line 669 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pentagon_triangle_forces_three` · line 769 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classes_zero_isEmpty : IsEmpty (Classes (boundary 0))
+OMA.S_oeis_a197988.pentagon_triangle_forces_three {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (a b c : Fin M.size) (ha : OMA.S_oeis_a197988.degree M a = 3)
+  (hc : OMA.S_oeis_a197988.degree M c = 3) (hab : M.turn a = b) (hbc : M.turn b = c ∨ M.turn (M.flip (M.turn b)) = c)
+  (hca : M.turn c = a ∨ M.turn (M.flip (M.turn c)) = a) : M.turn b = c ∧ M.turn c = a
 ```
 
-- `map_perm_pow` · line 682 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.face_reverse` · line 793 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma map_perm_pow {A B : Type*} (p : Equiv.Perm A) (q : Equiv.Perm B)
-    (f : A → B) (h : ∀ a, f (p a) = q (f a)) (n : ℕ) (a : A) :
-    f ((p^n) a) = (q^n) (f a)
+OMA.S_oeis_a197988.face_reverse {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (d : Fin M.size) :
+  (OMA.S_oeis_a197988.face M) ((Equiv.symm M.turn) d) = M.turn ((Equiv.symm (OMA.S_oeis_a197988.face M)) d)
 ```
 
-- `map_perm_sameCycle` · line 689 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.face_inner` · line 800 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma map_perm_sameCycle {A B : Type*} [Finite A]
-    (p : Equiv.Perm A) (q : Equiv.Perm B) (f : A → B)
-    (h : ∀ a, f (p a) = q (f a)) {a b : A} (hab : p.SameCycle a b) :
-    q.SameCycle (f a) (f b)
+OMA.S_oeis_a197988.face_inner {word : List ℕ} {M : OMA.S_oeis_a197988.MapData} (hM : OMA.S_oeis_a197988.IsPatch word M)
+  {d : Fin M.size} (hd : OMA.S_oeis_a197988.degree M d = 3) :
+  (OMA.S_oeis_a197988.face M) (M.flip (M.turn d)) = (Equiv.symm M.turn) d
 ```
 
-- `map_connected_surjective` · line 697 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.face_cycle_inside` · line 806 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma map_connected_surjective {M N : MapData}
-    (hn : ∀ d e, Relation.ReflTransGen (adjacent N) d e)
-    (f : Fin M.size → Fin N.size)
-    (ht : ∀ d, f (M.turn d) = N.turn (f d))
-    (hf : ∀ d, f (M.flip d) = N.flip (f d)) : Function.Surjective f
+OMA.S_oeis_a197988.face_cycle_inside {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∉ OMA.S_oeis_a197988.outside M) :
+  (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) d).card = 5 ∨
+    (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) d).card = 6
 ```
 
-- `degree_sameCycle` · line 713 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.interior_no_four_cycle` · line 815 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_sameCycle {M : MapData} {d e : Fin M.size}
-    (h : M.turn.SameCycle d e) : degree M d = degree M e
+OMA.S_oeis_a197988.interior_no_four_cycle {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∉ OMA.S_oeis_a197988.outside M) :
+  (OMA.S_oeis_a197988.face M ^ 4) d ≠ d
 ```
 
-- `degree_three_turn_thrice` · line 717 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.turn_not_outside` · line 830 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_three_turn_thrice {M : MapData} {d : Fin M.size} (hd : degree M d = 3) :
-    M.turn (M.turn (M.turn d)) = d
+OMA.S_oeis_a197988.turn_not_outside {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  M.turn d ∉ OMA.S_oeis_a197988.outside M
 ```
 
-- `degree_three_cycle` · line 723 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.inverse_turn_not_outside` · line 840 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_three_cycle {M : MapData} {d e : Fin M.size} (hd : degree M d = 3)
-    (he : M.turn.SameCycle d e) : e=d ∨ e=M.turn d ∨ e=M.turn (M.turn d)
+OMA.S_oeis_a197988.inverse_turn_not_outside {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  (Equiv.symm M.turn) d ∉ OMA.S_oeis_a197988.outside M
 ```
 
-- `turn_ne_of_degree_gt_one` · line 735 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.inward_degree_three` · line 846 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_ne_of_degree_gt_one {M : MapData} {d : Fin M.size} (h : 1<degree M d) :
-    M.turn d ≠ d
+OMA.S_oeis_a197988.inward_degree_three {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M)
+  (hdeg : OMA.S_oeis_a197988.degree M d = 3) : OMA.S_oeis_a197988.degree M (M.flip (M.turn d)) = 3
 ```
 
-- `degree_three_inverse_ne` · line 753 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.onBoundary` · line 868 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma degree_three_inverse_ne {M : MapData} {d : Fin M.size} (hd : degree M d=3) :
-    M.turn d ≠ M.turn.symm d
+OMA.S_oeis_a197988.FirstFrame.onBoundary {M : OMA.S_oeis_a197988.MapData} (self : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : self.x i ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `pentagon_triangle_forces_three` · line 769 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.next` · line 869 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pentagon_triangle_forces_three {word : List ℕ} {M : MapData}
-    (hM : IsPatch word M) (a b c : Fin M.size)
-    (ha : degree M a=3) (hc : degree M c=3) (hab : M.turn a=b)
-    (hbc : M.turn b=c ∨ M.turn (M.flip (M.turn b))=c)
-    (hca : M.turn c=a ∨ M.turn (M.flip (M.turn c))=a) :
-    M.turn b=c ∧ M.turn c=a
+OMA.S_oeis_a197988.FirstFrame.next {M : OMA.S_oeis_a197988.MapData} (self : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : (OMA.S_oeis_a197988.face M) (self.x i) = self.x (i + 1)
 ```
 
-- `face_reverse` · line 793 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.valence` · line 870 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_reverse {word : List ℕ} {M : MapData} (hM : IsPatch word M) (d : Fin M.size) :
-    face M (M.turn.symm d) = M.turn ((face M).symm d)
+OMA.S_oeis_a197988.FirstFrame.valence {M : OMA.S_oeis_a197988.MapData} (self : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : OMA.S_oeis_a197988.degree M (self.x i) = if ↑i % 3 = 2 then 3 else 2
 ```
 
-- `face_inner` · line 800 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.exists_firstFrame` · line 872 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_inner {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : degree M d=3) :
-    face M (M.flip (M.turn d)) = M.turn.symm d
+OMA.S_oeis_a197988.exists_firstFrame {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) : Nonempty (OMA.S_oeis_a197988.FirstFrame M)
 ```
 
-- `face_cycle_inside` · line 806 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.corner_mem` · line 960 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_cycle_inside {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∉ outside M) :
-    (orbit (face M) d).card=5 ∨ (orbit (face M) d).card=6
+OMA.S_oeis_a197988.FirstFrame.corner_mem {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 3) : B.corner i ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `interior_no_four_cycle` · line 815 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.corner_degree` · line 961 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interior_no_four_cycle {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∉ outside M) : (face M^4) d ≠ d
+OMA.S_oeis_a197988.FirstFrame.corner_degree {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 3) : OMA.S_oeis_a197988.degree M (B.corner i) = 3
 ```
 
-- `turn_not_outside` · line 830 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.inward_degree` · line 966 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_not_outside {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∈ outside M) : M.turn d ∉ outside M
+OMA.S_oeis_a197988.FirstFrame.inward_degree {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 3) : OMA.S_oeis_a197988.degree M (B.inward i) = 3
 ```
 
-- `inverse_turn_not_outside` · line 840 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.previous` · line 969 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inverse_turn_not_outside {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∈ outside M) : M.turn.symm d ∉ outside M
+OMA.S_oeis_a197988.FirstFrame.previous {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : (Equiv.symm (OMA.S_oeis_a197988.face M)) (B.x (i + 1)) = B.x i
 ```
 
-- `inward_degree_three` · line 846 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.reverse_step` · line 973 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inward_degree_three {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    {d : Fin M.size} (hd : d ∈ outside M) (hdeg : degree M d=3) :
-    degree M (M.flip (M.turn d))=3
+OMA.S_oeis_a197988.FirstFrame.reverse_step {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 9) :
+  (OMA.S_oeis_a197988.face M) ((Equiv.symm M.turn) (B.x (i + 1))) = M.turn (B.x i)
 ```
 
-- `exists_firstFrame` · line 872 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.arc` · line 977 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exists_firstFrame {M : MapData} (hM : IsPatch (boundary 1) M) :
-    Nonempty (FirstFrame M)
+OMA.S_oeis_a197988.FirstFrame.arc {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M) {word : List ℕ}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 3) :
+  (OMA.S_oeis_a197988.face M ^ 4) (B.inward (i + 1)) = M.turn (B.corner i)
 ```
 
-- `corner_mem` · line 960 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.power_eq` · line 1020 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corner_mem (i : Fin 3) : B.corner i ∈ outside M
+OMA.S_oeis_a197988.FirstFrame.power_eq {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M) (k : ℕ)
+  (hk : k < 9) : (OMA.S_oeis_a197988.face M ^ k) (B.x 0) = B.x ⟨k, hk⟩
 ```
 
-- `corner_degree` · line 961 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.covers` · line 1030 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corner_degree (i : Fin 3) : degree M (B.corner i)=3
+OMA.S_oeis_a197988.FirstFrame.covers {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hcard : (OMA.S_oeis_a197988.outside M).card = 9) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  ∃ i, B.x i = d
 ```
 
-- `inward_degree` · line 966 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.flip_boundary` · line 1038 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inward_degree {word : List ℕ} (hM : IsPatch word M) (i : Fin 3) :
-    degree M (B.inward i)=3
+OMA.S_oeis_a197988.FirstFrame.flip_boundary {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (i : Fin 9) : M.flip (B.x i) = (Equiv.symm M.turn) (B.x (i + 1))
 ```
 
-- `previous` · line 969 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.reverse_samecycle` · line 1042 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma previous (i : Fin 9) : (face M).symm (B.x (i+1)) = B.x i
+OMA.S_oeis_a197988.FirstFrame.reverse_samecycle {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (j : Fin 9) :
+  ∃ i, (OMA.S_oeis_a197988.face M).SameCycle ((Equiv.symm M.turn) (B.x j)) (M.turn (B.corner i))
 ```
 
-- `reverse_step` · line 973 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.rim_supplies_pentagon` · line 1090 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reverse_step {word : List ℕ} (hM : IsPatch word M) (i : Fin 9) :
-    face M (M.turn.symm (B.x (i+1))) = M.turn (B.x i)
+OMA.S_oeis_a197988.FirstFrame.rim_supplies_pentagon {M : OMA.S_oeis_a197988.MapData}
+  (B : OMA.S_oeis_a197988.FirstFrame M) (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) :
+  ∃ i, (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) (M.turn (B.corner i))).card = 5
 ```
 
-- `arc` · line 977 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.arc_alternatives` · line 1104 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma arc {word : List ℕ} (hM : IsPatch word M) (i : Fin 3) :
-    (face M^4) (B.inward (i+1)) = M.turn (B.corner i)
+OMA.S_oeis_a197988.FirstFrame.arc_alternatives {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 3) :
+  M.turn (B.inward i) = B.inward (i + 1) ∨ M.turn (M.flip (M.turn (B.inward i))) = B.inward (i + 1)
 ```
 
-- `power_eq` · line 1020 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.arc_pentagon` · line 1125 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_eq (k : ℕ) (hk : k<9) : (face M^k) (B.x 0)=B.x ⟨k,hk⟩
+OMA.S_oeis_a197988.FirstFrame.arc_pentagon {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (i : Fin 3)
+  (hp : (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) (M.turn (B.corner i))).card = 5) :
+  M.turn (B.inward i) = B.inward (i + 1)
 ```
 
-- `covers` · line 1030 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.all_arcs_pentagonal` · line 1136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma covers (hcard : (outside M).card=9) {d : Fin M.size} (hd : d ∈ outside M) :
-    ∃ i, B.x i=d
+OMA.S_oeis_a197988.FirstFrame.all_arcs_pentagonal {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M) (hp : ∃ i, M.turn (B.inward i) = B.inward (i + 1))
+  (i : Fin 3) : M.turn (B.inward i) = B.inward (i + 1)
 ```
 
-- `flip_boundary` · line 1038 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.inward_turn` · line 1187 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma flip_boundary (i : Fin 9) : M.flip (B.x i)=M.turn.symm (B.x (i+1))
+OMA.S_oeis_a197988.FirstFrame.inward_turn {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) (i : Fin 3) :
+  M.turn (B.inward i) = B.inward (i + 1)
 ```
 
-- `reverse_samecycle` · line 1042 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.canonicalMap_turn` · line 1193 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reverse_samecycle {word : List ℕ} (hM : IsPatch word M) :
-    ∀ j : Fin 9, ∃ i : Fin 3,
-      (face M).SameCycle (M.turn.symm (B.x j)) (M.turn (B.corner i))
+OMA.S_oeis_a197988.FirstFrame.canonicalMap_turn {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M)
+  (d : Fin OMA.S_oeis_a197988.CanonicalOne.map.size) :
+  B.canonicalMap (OMA.S_oeis_a197988.CanonicalOne.map.turn d) = M.turn (B.canonicalMap d)
 ```
 
-- `rim_supplies_pentagon` · line 1090 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.canonicalMap_flip` · line 1246 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_supplies_pentagon (hM : IsPatch (boundary 1) M) :
-    ∃ i : Fin 3, (orbit (face M) (M.turn (B.corner i))).card=5
+OMA.S_oeis_a197988.FirstFrame.canonicalMap_flip {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M)
+  (d : Fin OMA.S_oeis_a197988.CanonicalOne.map.size) :
+  B.canonicalMap (OMA.S_oeis_a197988.CanonicalOne.map.flip d) = M.flip (B.canonicalMap d)
 ```
 
-- `arc_alternatives` · line 1104 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.canonicalMap_surjective` · line 1320 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma arc_alternatives {word : List ℕ} (hM : IsPatch word M) (i : Fin 3) :
-    M.turn (B.inward i)=B.inward (i+1) ∨
-    M.turn (M.flip (M.turn (B.inward i)))=B.inward (i+1)
+OMA.S_oeis_a197988.FirstFrame.canonicalMap_surjective {M : OMA.S_oeis_a197988.MapData}
+  (B : OMA.S_oeis_a197988.FirstFrame M) (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) :
+  Function.Surjective B.canonicalMap
 ```
 
-- `arc_pentagon` · line 1125 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.size_eq_twenty_four` · line 1324 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma arc_pentagon {word : List ℕ} (hM : IsPatch word M) (i : Fin 3)
-    (hp : (orbit (face M) (M.turn (B.corner i))).card=5) :
-    M.turn (B.inward i)=B.inward (i+1)
+OMA.S_oeis_a197988.FirstFrame.size_eq_twenty_four {M : OMA.S_oeis_a197988.MapData} (B : OMA.S_oeis_a197988.FirstFrame M)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) : M.size = 24
 ```
 
-- `all_arcs_pentagonal` · line 1136 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.FirstFrame.canonicalMap_bijective` · line 1330 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma all_arcs_pentagonal {word : List ℕ} (hM : IsPatch word M)
-    (hp : ∃ i : Fin 3, M.turn (B.inward i)=B.inward (i+1)) :
-    ∀ i : Fin 3, M.turn (B.inward i)=B.inward (i+1)
+OMA.S_oeis_a197988.FirstFrame.canonicalMap_bijective {M : OMA.S_oeis_a197988.MapData}
+  (B : OMA.S_oeis_a197988.FirstFrame M) (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) :
+  Function.Bijective B.canonicalMap
 ```
 
-- `inward_turn` · line 1187 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.size_first_patch` · line 1340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inward_turn (hM : IsPatch (boundary 1) M) (i : Fin 3) :
-    M.turn (B.inward i)=B.inward (i+1)
+OMA.S_oeis_a197988.size_first_patch {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M) : M.size = 24
 ```
 
-- `canonicalMap_turn` · line 1193 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_classes_one` · line 1344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma canonicalMap_turn (hM : IsPatch (boundary 1) M) :
-    ∀ d, B.canonicalMap (CanonicalOne.map.turn d)=M.turn (B.canonicalMap d)
+OMA.S_oeis_a197988.finite_classes_one : Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 1))
 ```
 
-- `canonicalMap_flip` · line 1246 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.first_patches_isomorphic` · line 1347 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma canonicalMap_flip (hM : IsPatch (boundary 1) M) :
-    ∀ d, B.canonicalMap (CanonicalOne.map.flip d)=M.flip (B.canonicalMap d)
+OMA.S_oeis_a197988.first_patches_isomorphic {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) M)
+  (hN : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 1) N) : OMA.S_oeis_a197988.Isomorphic M N
 ```
 
-- `canonicalMap_surjective` · line 1320 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classes_one_subsingleton` · line 1380 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma canonicalMap_surjective (hM : IsPatch (boundary 1) M) : Function.Surjective B.canonicalMap
+OMA.S_oeis_a197988.classes_one_subsingleton : Subsingleton (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 1))
 ```
 
-- `size_eq_twenty_four` · line 1324 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_classes_one` · line 1388 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_eq_twenty_four (hM : IsPatch (boundary 1) M) : M.size=24
+OMA.S_oeis_a197988.card_classes_one : Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 1)) = 1
 ```
 
-- `canonicalMap_bijective` · line 1330 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.linearSeries_gf` · line 1407 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma canonicalMap_bijective (hM : IsPatch (boundary 1) M) : Function.Bijective B.canonicalMap
+OMA.S_oeis_a197988.linearSeries_gf : OMA.S_oeis_a197988.linearSeries * (1 - PowerSeries.X) ^ 2 = PowerSeries.X
 ```
 
-- `size_first_patch` · line 1340 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.cubicSeries_gf` · line 1421 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma size_first_patch {M : MapData} (hM : IsPatch (boundary 1) M) : M.size=24
+OMA.S_oeis_a197988.cubicSeries_gf :
+  OMA.S_oeis_a197988.cubicSeries * (1 - PowerSeries.X) ^ 4 = PowerSeries.X + 4 * PowerSeries.X ^ 2 + PowerSeries.X ^ 3
 ```
 
-- `finite_classes_one` · line 1344 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.epsilonSeries_gf` · line 1439 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_classes_one : Finite (Classes (boundary 1))
+OMA.S_oeis_a197988.epsilonSeries_gf :
+  OMA.S_oeis_a197988.epsilonSeries * (1 - PowerSeries.X ^ 3) = PowerSeries.X - PowerSeries.X ^ 2
 ```
 
-- `first_patches_isomorphic` · line 1347 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.evenSeries_gf` · line 1454 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma first_patches_isomorphic {M N : MapData}
-    (hM : IsPatch (boundary 1) M) (hN : IsPatch (boundary 1) N) : Isomorphic M N
+OMA.S_oeis_a197988.evenSeries_gf :
+  OMA.S_oeis_a197988.evenSeries * (1 - PowerSeries.X ^ 2) ^ 2 = PowerSeries.X ^ 2 + PowerSeries.X ^ 4
 ```
 
-- `classes_one_subsingleton` · line 1380 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.multiplesSeries_gf` · line 1464 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classes_one_subsingleton : Subsingleton (Classes (boundary 1))
+OMA.S_oeis_a197988.multiplesSeries_gf : OMA.S_oeis_a197988.multiplesSeries * (1 - PowerSeries.X ^ 3) = PowerSeries.X ^ 3
 ```
 
-- `card_classes_one` · line 1388 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.markedSeries_gf` · line 1478 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_classes_one : Nat.card (Classes (boundary 1))=1
+OMA.S_oeis_a197988.markedSeries_gf :
+  OMA.S_oeis_a197988.markedSeries * ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+    PowerSeries.X * (PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 6 * PowerSeries.X ^ 2 + 2 * PowerSeries.X + 1)
 ```
 
-- `linearSeries_gf` · line 1407 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflectionSeries_gf` · line 1498 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma linearSeries_gf : linearSeries * (1-X)^2 = X
+OMA.S_oeis_a197988.reflectionSeries_gf :
+  OMA.S_oeis_a197988.reflectionSeries *
+      ((1 - PowerSeries.X) ^ 2 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+    PowerSeries.X *
+      (2 * PowerSeries.X ^ 5 + 3 * PowerSeries.X ^ 4 + 4 * PowerSeries.X ^ 3 + 4 * PowerSeries.X ^ 2 +
+          4 * PowerSeries.X +
+        1)
 ```
 
-- `cubicSeries_gf` · line 1421 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.target_gf_of_explicit_fixed_counts` · line 1507 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cubicSeries_gf : cubicSeries * (1-X)^4 = X + 4*X^2 + X^3
+OMA.S_oeis_a197988.target_gf_of_explicit_fixed_counts (S : PowerSeries ℚ)
+  (h :
+    6 * S =
+      OMA.S_oeis_a197988.markedSeries + 3 * OMA.S_oeis_a197988.reflectionSeries + 2 * OMA.S_oeis_a197988.linearSeries) :
+  S * ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+    (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+      PowerSeries.X
 ```
 
-- `epsilonSeries_gf` · line 1439 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_markedSeries` · line 1527 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma epsilonSeries_gf : epsilonSeries * (1-X^3) = X-X^2
+OMA.S_oeis_a197988.coeff_markedSeries (n : ℕ) :
+  (PowerSeries.coeff n) OMA.S_oeis_a197988.markedSeries = ↑(OMA.S_oeis_a197988.markedCount n)
 ```
 
-- `evenSeries_gf` · line 1454 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_reflectionSeries` · line 1541 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma evenSeries_gf : evenSeries * (1-X^2)^2 = X^2+X^4
+OMA.S_oeis_a197988.coeff_reflectionSeries (n : ℕ) :
+  (PowerSeries.coeff n) OMA.S_oeis_a197988.reflectionSeries = ↑(OMA.S_oeis_a197988.reflectionCount n)
 ```
 
-- `multiplesSeries_gf` · line 1464 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_nat_mul` · line 1549 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma multiplesSeries_gf : multiplesSeries * (1-X^3) = X^3
+OMA.S_oeis_a197988.coeff_nat_mul (c n : ℕ) (S : PowerSeries ℚ) :
+  (PowerSeries.coeff n) (↑c * S) = ↑c * (PowerSeries.coeff n) S
 ```
 
-- `markedSeries_gf` · line 1478 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.main_of_integer_counts` · line 1553 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma markedSeries_gf : markedSeries * ((1-X)^4*(1+X+X^2)) =
-    X*(X^4+2*X^3+6*X^2+2*X+1)
+OMA.S_oeis_a197988.main_of_integer_counts
+  (hc :
+    ∀ (n : ℕ),
+      0 < n →
+        6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+          OMA.S_oeis_a197988.markedCount n + 3 * OMA.S_oeis_a197988.reflectionCount n + 2 * n) :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))) ∧
+    OMA.S_oeis_a197988.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X
 ```
 
-- `reflectionSeries_gf` · line 1498 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.explicit_fixed_counts_of_target_gf` · line 1575 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflectionSeries_gf : reflectionSeries * ((1-X)^2*(1+X)^2*(1+X+X^2)) =
-    X*(2*X^5+3*X^4+4*X^3+4*X^2+4*X+1)
+OMA.S_oeis_a197988.explicit_fixed_counts_of_target_gf (S : PowerSeries ℚ)
+  (h :
+    S * ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X) :
+  6 * S =
+    OMA.S_oeis_a197988.markedSeries + 3 * OMA.S_oeis_a197988.reflectionSeries + 2 * OMA.S_oeis_a197988.linearSeries
 ```
 
-- `target_gf_of_explicit_fixed_counts` · line 1507 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.integer_counts_of_target_gf` · line 1590 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma target_gf_of_explicit_fixed_counts (S : PowerSeries ℚ)
-    (h : 6*S = markedSeries+3*reflectionSeries+2*linearSeries) :
-    S*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-      (X^7+X^5+X^4+2*X^3+2*X+1)*X
+OMA.S_oeis_a197988.integer_counts_of_target_gf
+  (h :
+    OMA.S_oeis_a197988.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X)
+  (n : ℕ) :
+  0 < n →
+    6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+      OMA.S_oeis_a197988.markedCount n + 3 * OMA.S_oeis_a197988.reflectionCount n + 2 * n
 ```
 
-- `coeff_markedSeries` · line 1527 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.main_iff_integer_counts` · line 1602 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_markedSeries (n : ℕ) : coeff n markedSeries = (markedCount n : ℚ)
+OMA.S_oeis_a197988.main_iff_integer_counts :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))) ∧
+      OMA.S_oeis_a197988.series *
+          ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+        (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+          PowerSeries.X ↔
+    ∀ (n : ℕ),
+      0 < n →
+        6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+          OMA.S_oeis_a197988.markedCount n + 3 * OMA.S_oeis_a197988.reflectionCount n + 2 * n
 ```
 
-- `coeff_reflectionSeries` · line 1541 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.residue_count_identity` · line 1626 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_reflectionSeries (n : ℕ) : coeff n reflectionSeries = (reflectionCount n : ℚ)
+OMA.S_oeis_a197988.residue_count_identity (r k : ℕ) (hr : r < 6) :
+  6 * OMA.S_oeis_a197988.residueCount r k =
+    OMA.S_oeis_a197988.markedCount (6 * k + r) + 3 * OMA.S_oeis_a197988.reflectionCount (6 * k + r) + 2 * (6 * k + r)
 ```
 
-- `coeff_nat_mul` · line 1549 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.integer_counts_iff_residue_counts` · line 1638 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_nat_mul (c n : ℕ) (S : PowerSeries ℚ) :
-    coeff n ((c:PowerSeries ℚ)*S) = (c:ℚ)*coeff n S
+OMA.S_oeis_a197988.integer_counts_iff_residue_counts :
+  (∀ (n : ℕ),
+      0 < n →
+        6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+          OMA.S_oeis_a197988.markedCount n + 3 * OMA.S_oeis_a197988.reflectionCount n + 2 * n) ↔
+    ∀ (r k : ℕ),
+      r < 6 →
+        0 < 6 * k + r →
+          Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary (6 * k + r))) =
+            OMA.S_oeis_a197988.residueCount r k
 ```
 
-- `main_of_integer_counts` · line 1553 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.equiv_commutes_inverse` · line 1670 · verified · axioms `Quot.sound`
 
 ```lean
-lemma main_of_integer_counts
-    (hc : ∀ n : ℕ, 0<n → 6*Nat.card (Classes (boundary n)) =
-      markedCount n + 3*reflectionCount n + 2*n) :
-    (∀ n : ℕ, 0<n → Finite (Classes (boundary n))) ∧
-      series*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-        (X^7+X^5+X^4+2*X^3+2*X+1)*X
+OMA.S_oeis_a197988.equiv_commutes_inverse.{u_1, u_2} {α : Type u_1} {β : Type u_2} (h : α ≃ β) (r : Equiv.Perm α)
+  (s : Equiv.Perm β) (hc : ∀ (d : α), h (r d) = s (h d)) (d : α) : h ((Equiv.symm r) d) = (Equiv.symm s) (h d)
 ```
 
-- `explicit_fixed_counts_of_target_gf` · line 1575 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.walks_transport` · line 1677 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma explicit_fixed_counts_of_target_gf (S : PowerSeries ℚ)
-    (h : S*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-      (X^7+X^5+X^4+2*X^3+2*X+1)*X) :
-    6*S = markedSeries+3*reflectionSeries+2*linearSeries
+OMA.S_oeis_a197988.walks_transport (M N : OMA.S_oeis_a197988.MapData) (h : Fin M.size ≃ Fin N.size)
+  (hf : ∀ (d : Fin M.size), h (M.flip d) = N.flip (h d))
+  (ht :
+    (∀ (d : Fin M.size), h (M.turn d) = N.turn (h d)) ∨ ∀ (d : Fin M.size), h (M.turn d) = (Equiv.symm N.turn) (h d))
+  (n : ℕ) (d e : Fin M.size) : OMA.S_oeis_a197988.walks M n d e = OMA.S_oeis_a197988.walks N n (h d) (h e)
 ```
 
-- `integer_counts_of_target_gf` · line 1590 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_walkTrace` · line 1695 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma integer_counts_of_target_gf
-    (h : series*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-      (X^7+X^5+X^4+2*X^3+2*X+1)*X) :
-    ∀ n : ℕ, 0<n → 6*Nat.card (Classes (boundary n)) =
-      markedCount n + 3*reflectionCount n + 2*n
+OMA.S_oeis_a197988.isomorphic_walkTrace (n : ℕ) {M N : OMA.S_oeis_a197988.MapData}
+  (hMN : OMA.S_oeis_a197988.Isomorphic M N) : OMA.S_oeis_a197988.walkTrace n M = OMA.S_oeis_a197988.walkTrace n N
 ```
 
-- `main_iff_integer_counts` · line 1602 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classTrace_mk` · line 1708 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_iff_integer_counts :
-    ((∀ n : ℕ, 0<n → Finite (Classes (boundary n))) ∧
-      series*((1-X)^4*(1+X)^2*(1+X+X^2)) =
-        (X^7+X^5+X^4+2*X^3+2*X+1)*X) ↔
-    (∀ n : ℕ, 0<n → 6*Nat.card (Classes (boundary n)) =
-      markedCount n + 3*reflectionCount n + 2*n)
+OMA.S_oeis_a197988.classTrace_mk (word : List ℕ) (n : ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (h : OMA.S_oeis_a197988.IsPatch word M) :
+  OMA.S_oeis_a197988.classTrace word n (Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) ⟨M, h⟩) =
+    OMA.S_oeis_a197988.walkTrace n M
 ```
 
-- `residue_count_identity` · line 1626 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sameCycle_iff_label` · line 1719 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma residue_count_identity (r k : ℕ) (hr : r<6) :
-    6*residueCount r k = markedCount (6*k+r)+3*reflectionCount (6*k+r)+2*(6*k+r)
+OMA.S_oeis_a197988.sameCycle_iff_label {k : ℕ} (f : Equiv.Perm (Fin k)) (label : Fin k → ℕ) (representative : ℕ → Fin k)
+  (steps : Fin k → ℕ) (hl : ∀ (d : Fin k), label (f d) = label d)
+  (hp : ∀ (d : Fin k), (f ^ steps d) d = representative (label d)) (d e : Fin k) : f.SameCycle d e ↔ label d = label e
 ```
 
-- `integer_counts_iff_residue_counts` · line 1638 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.connected_maps_equal` · line 1747 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma integer_counts_iff_residue_counts :
-    (∀ n : ℕ, 0<n → 6*Nat.card (Classes (boundary n)) =
-      markedCount n+3*reflectionCount n+2*n) ↔
-    (∀ r k : ℕ, r<6 → 0<6*k+r →
-      Nat.card (Classes (boundary (6*k+r))) = residueCount r k)
+OMA.S_oeis_a197988.connected_maps_equal {M N : OMA.S_oeis_a197988.MapData}
+  (hc : ∀ (d e : Fin M.size), Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent M) d e) (f g : Fin M.size → Fin N.size)
+  (hft : ∀ (d : Fin M.size), f (M.turn d) = N.turn (f d)) (hgt : ∀ (d : Fin M.size), g (M.turn d) = N.turn (g d))
+  (hff : ∀ (d : Fin M.size), f (M.flip d) = N.flip (f d)) (hgf : ∀ (d : Fin M.size), g (M.flip d) = N.flip (g d))
+  (d : Fin M.size) (hd : f d = g d) : f = g
 ```
 
-- `equiv_commutes_inverse` · line 1670 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.DirectIsomorphism.flip_eq` · line 1767 · verified · axioms `Quot.sound`
 
 ```lean
-lemma equiv_commutes_inverse {α β : Type*} (h : α ≃ β) (r : Equiv.Perm α)
-    (s : Equiv.Perm β) (hc : ∀ d, h (r d) = s (h d)) :
-    ∀ d, h (r.symm d) = s.symm (h d)
+OMA.S_oeis_a197988.DirectIsomorphism.flip_eq {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size) : self.equiv (M.flip d) = N.flip (self.equiv d)
 ```
 
-- `walks_transport` · line 1677 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.DirectIsomorphism.turn_eq` · line 1768 · verified · axioms `Quot.sound`
 
 ```lean
-lemma walks_transport (M N : MapData) (h : Fin M.size ≃ Fin N.size)
-    (hf : ∀ d, h (M.flip d) = N.flip (h d))
-    (ht : (∀ d, h (M.turn d) = N.turn (h d)) ∨
-      (∀ d, h (M.turn d) = N.turn.symm (h d))) :
-    ∀ n d e, walks M n d e = walks N n (h d) (h e)
+OMA.S_oeis_a197988.DirectIsomorphism.turn_eq {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size) : self.equiv (M.turn d) = N.turn (self.equiv d)
 ```
 
-- `isomorphic_walkTrace` · line 1695 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.directIsomorphism_ext` · line 1770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_walkTrace (n : ℕ) {M N : MapData} (hMN : Isomorphic M N) :
-    walkTrace n M = walkTrace n N
+OMA.S_oeis_a197988.directIsomorphism_ext {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f g : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size)
+  (hd : f.equiv d = g.equiv d) : f = g
 ```
 
-- `classTrace_mk` · line 1708 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_directIsomorphisms` · line 1780 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classTrace_mk (word : List ℕ) (n : ℕ) (M : MapData) (h : IsPatch word M) :
-    classTrace word n (Quot.mk _ ⟨M,h⟩) = walkTrace n M
+OMA.S_oeis_a197988.finite_directIsomorphisms {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Finite (OMA.S_oeis_a197988.DirectIsomorphism M N)
 ```
 
-- `sameCycle_iff_label` · line 1719 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.directIsomorphism_count_le` · line 1786 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sameCycle_iff_label {k : ℕ} (f : Equiv.Perm (Fin k))
-    (label : Fin k → ℕ) (representative : ℕ → Fin k) (steps : Fin k → ℕ)
-    (hl : ∀ d, label (f d)=label d)
-    (hp : ∀ d, (f^steps d) d=representative (label d)) (d e : Fin k) :
-    f.SameCycle d e ↔ label d=label e
+OMA.S_oeis_a197988.directIsomorphism_count_le {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Nat.card (OMA.S_oeis_a197988.DirectIsomorphism M N) ≤ N.size
 ```
 
-- `connected_maps_equal` · line 1747 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.directIsomorphism_preserves_face` · line 1791 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma connected_maps_equal {M N : MapData}
-    (hc : ∀ d e, Relation.ReflTransGen (adjacent M) d e)
-    (f g : Fin M.size → Fin N.size)
-    (hft : ∀ d, f (M.turn d)=N.turn (f d))
-    (hgt : ∀ d, g (M.turn d)=N.turn (g d))
-    (hff : ∀ d, f (M.flip d)=N.flip (f d))
-    (hgf : ∀ d, g (M.flip d)=N.flip (g d))
-    (d : Fin M.size) (hd : f d=g d) : f=g
+OMA.S_oeis_a197988.directIsomorphism_preserves_face {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size) :
+  f.equiv ((OMA.S_oeis_a197988.face M) d) = (OMA.S_oeis_a197988.face N) (f.equiv d)
 ```
 
-- `directIsomorphism_ext` · line 1770 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.directIsomorphism_preserves_degree` · line 1795 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma directIsomorphism_ext {word : List ℕ} {M N : MapData} (hM : IsPatch word M)
-    (f g : DirectIsomorphism M N) (d : Fin M.size) (hd : f.equiv d=g.equiv d) : f=g
+OMA.S_oeis_a197988.directIsomorphism_preserves_degree {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.DirectIsomorphism M N) (d : Fin M.size) :
+  OMA.S_oeis_a197988.degree M d = OMA.S_oeis_a197988.degree N (f.equiv d)
 ```
 
-- `finite_directIsomorphisms` · line 1780 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.boundaryWord_next` · line 1830 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_directIsomorphisms {word : List ℕ} {M N : MapData} (hM : IsPatch word M) :
-    Finite (DirectIsomorphism M N)
+OMA.S_oeis_a197988.boundaryWord_next {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  OMA.S_oeis_a197988.boundaryWord M ((OMA.S_oeis_a197988.face M) d) = (OMA.S_oeis_a197988.boundaryWord M d).rotate 1
 ```
 
-- `directIsomorphism_count_le` · line 1786 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pairTwos_boundaryWord` · line 1843 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma directIsomorphism_count_le {word : List ℕ} {M N : MapData} (hM : IsPatch word M) :
-    Nat.card (DirectIsomorphism M N) ≤ N.size
+OMA.S_oeis_a197988.pairTwos_boundaryWord {M : OMA.S_oeis_a197988.MapData} {d : Fin M.size}
+  (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  OMA.S_oeis_a197988.pairTwos (OMA.S_oeis_a197988.boundaryWord M d) = (OMA.S_oeis_a197988.breaks M).card
 ```
 
-- `directIsomorphism_preserves_face` · line 1791 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.zip_count_path` · line 1882 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma directIsomorphism_preserves_face {M N : MapData} (f : DirectIsomorphism M N)
-    (d : Fin M.size) : f.equiv (face M d)=face N (f.equiv d)
+OMA.S_oeis_a197988.zip_count_path (a b : ℕ) (w : List ℕ) :
+  List.count (2, 2) ((a :: w).zip (w ++ [b])) = OMA.S_oeis_a197988.pathTwos a (w ++ [b])
 ```
 
-- `directIsomorphism_preserves_degree` · line 1795 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pairTwos_cons` · line 1891 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma directIsomorphism_preserves_degree {M N : MapData} (f : DirectIsomorphism M N)
-    (d : Fin M.size) : degree M d=degree N (f.equiv d)
+OMA.S_oeis_a197988.pairTwos_cons (a : ℕ) (w : List ℕ) :
+  OMA.S_oeis_a197988.pairTwos (a :: w) = OMA.S_oeis_a197988.pathTwos a (w ++ [a])
 ```
 
-- `boundaryWord_next` · line 1830 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pathTwos_23` · line 1895 · verified · axioms `propext`
 
 ```lean
-lemma boundaryWord_next {M : MapData} {d : Fin M.size} (hd : d ∈ outside M) :
-    boundaryWord M (face M d) = (boundaryWord M d).rotate 1
+OMA.S_oeis_a197988.pathTwos_23 (a n : ℕ) (w : List ℕ) :
+  OMA.S_oeis_a197988.pathTwos a ((List.replicate n [2, 3]).flatten ++ w) =
+    if n = 0 then OMA.S_oeis_a197988.pathTwos a w else (if a = 2 then 1 else 0) + OMA.S_oeis_a197988.pathTwos 3 w
 ```
 
-- `pairTwos_boundaryWord` · line 1843 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pathTwos_32` · line 1906 · verified · axioms `propext`
 
 ```lean
-lemma pairTwos_boundaryWord {M : MapData} {d : Fin M.size} (hd : d ∈ outside M) :
-    pairTwos (boundaryWord M d) = (breaks M).card
+OMA.S_oeis_a197988.pathTwos_32 (a n : ℕ) (w : List ℕ) :
+  OMA.S_oeis_a197988.pathTwos a ((List.replicate n [3, 2]).flatten ++ w) =
+    if n = 0 then OMA.S_oeis_a197988.pathTwos a w else OMA.S_oeis_a197988.pathTwos 2 w
 ```
 
-- `zip_count_path` · line 1882 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pairTwos_boundary` · line 1917 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma zip_count_path (a b : ℕ) (w : List ℕ) :
-    ((a::w).zip (w++[b])).count (2,2)=pathTwos a (w++[b])
+OMA.S_oeis_a197988.pairTwos_boundary (n : ℕ) (hn : 0 < n) :
+  OMA.S_oeis_a197988.pairTwos (OMA.S_oeis_a197988.boundary n) = 3
 ```
 
-- `pairTwos_cons` · line 1891 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pairTwos_boundary_reverse` · line 1927 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pairTwos_cons (a : ℕ) (w : List ℕ) :
-    pairTwos (a::w)=pathTwos a (w++[a])
+OMA.S_oeis_a197988.pairTwos_boundary_reverse (n : ℕ) (hn : 0 < n) :
+  OMA.S_oeis_a197988.pairTwos (OMA.S_oeis_a197988.boundary n).reverse = 3
 ```
 
-- `pathTwos_23` · line 1895 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_breaks` · line 1935 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pathTwos_23 (a n : ℕ) (w : List ℕ) :
-    pathTwos a ((List.replicate n [2,3]).flatten++w) =
-    if n=0 then pathTwos a w else (if a=2 then 1 else 0)+pathTwos 3 w
+OMA.S_oeis_a197988.card_breaks {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) : (OMA.S_oeis_a197988.breaks M).card = 3
 ```
 
-- `pathTwos_32` · line 1906 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.root_cycle` · line 1954 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pathTwos_32 (a n : ℕ) (w : List ℕ) :
-    pathTwos a ((List.replicate n [3,2]).flatten++w) =
-    if n=0 then pathTwos a w else pathTwos 2 w
+OMA.S_oeis_a197988.RimDirectIsomorphism.root_cycle {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.RimDirectIsomorphism M N) :
+  (OMA.S_oeis_a197988.face N).SameCycle (self.equiv M.root) N.root
 ```
 
-- `pairTwos_boundary` · line 1917 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.maps_outside` · line 1960 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pairTwos_boundary (n : ℕ) (hn : 0<n) : pairTwos (boundary n)=3
+OMA.S_oeis_a197988.RimDirectIsomorphism.maps_outside {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  f.equiv d ∈ OMA.S_oeis_a197988.outside N
 ```
 
-- `pairTwos_boundary_reverse` · line 1927 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.maps_breaks` · line 1965 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pairTwos_boundary_reverse (n : ℕ) (hn : 0<n) : pairTwos ((boundary n).reverse)=3
+OMA.S_oeis_a197988.RimDirectIsomorphism.maps_breaks {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.breaks M) :
+  f.equiv d ∈ OMA.S_oeis_a197988.breaks N
 ```
 
-- `card_breaks` · line 1935 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.ext` · line 1973 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_breaks {n : ℕ} {M : MapData} (hn : 0<n) (hM : IsPatch (boundary n) M) :
-    (breaks M).card=3
+OMA.S_oeis_a197988.RimDirectIsomorphism.ext {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M)
+  (g : OMA.S_oeis_a197988.RimDirectIsomorphism M N) (d : Fin M.size) (hd : f.equiv d = g.equiv d) : f = g
 ```
 
-- `maps_outside` · line 1960 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.mem_outside_iff` · line 1997 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_outside {d : Fin M.size} (hd : d ∈ outside M) : f.equiv d ∈ outside N
+OMA.S_oeis_a197988.RimDirectIsomorphism.mem_outside_iff {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) (d : Fin M.size) :
+  f.equiv d ∈ OMA.S_oeis_a197988.outside N ↔ d ∈ OMA.S_oeis_a197988.outside M
 ```
 
-- `maps_breaks` · line 1965 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.image_orbit` · line 2003 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_breaks {d : Fin M.size} (hd : d ∈ breaks M) : f.equiv d ∈ breaks N
+OMA.S_oeis_a197988.RimDirectIsomorphism.image_orbit {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) (d : Fin M.size) :
+  Finset.image (⇑f.equiv) (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) d) =
+    OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face N) (f.equiv d)
 ```
 
-- `ext` · line 1973 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimDirectIsomorphism.maps_inside` · line 2015 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ext {word : List ℕ} (hM : IsPatch word M)
-    (g : RimDirectIsomorphism M N) (d : Fin M.size) (hd : f.equiv d=g.equiv d) : f=g
+OMA.S_oeis_a197988.RimDirectIsomorphism.maps_inside {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N) {F : Finset (Fin M.size)} (hF : F ∈ OMA.S_oeis_a197988.inside M) :
+  Finset.image (⇑f.equiv) F ∈ OMA.S_oeis_a197988.inside N
 ```
 
-- `mem_outside_iff` · line 1997 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_count_le_three` · line 2028 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_outside_iff (d : Fin M.size) : f.equiv d ∈ outside N ↔ d ∈ outside M
+OMA.S_oeis_a197988.rim_direct_count_le_three {n : ℕ} {M N : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (hN : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) N) :
+  Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M N) ≤ 3
 ```
 
-- `image_orbit` · line 2003 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.fixedPointFree_perm_three` · line 2042 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma image_orbit (d : Fin M.size) : (orbit (face M) d).image f.equiv=orbit (face N) (f.equiv d)
+OMA.S_oeis_a197988.fixedPointFree_perm_three (p : Equiv.Perm (Fin 3)) (h : ∀ (a : Fin 3), p a ≠ a) : p ^ 3 = 1
 ```
 
-- `maps_inside` · line 2015 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.fixedPointFree_perm_card_three` · line 2047 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_inside {F : Finset (Fin M.size)} (hF : F ∈ inside M) : F.image f.equiv ∈ inside N
+OMA.S_oeis_a197988.fixedPointFree_perm_card_three.{u_1} {A : Type u_1} [Fintype A] (hc : Fintype.card A = 3)
+  (p : Equiv.Perm A) (h : ∀ (a : A), p a ≠ a) : p ^ 3 = 1
 ```
 
-- `rim_direct_count_le_three` · line 2028 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_cube` · line 2063 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_count_le_three {n : ℕ} {M N : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (hN : IsPatch (boundary n) N) :
-    Nat.card (RimDirectIsomorphism M N) ≤ 3
+OMA.S_oeis_a197988.rim_direct_cube {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M) : f.equiv ^ 3 = 1
 ```
 
-- `fixedPointFree_perm_three` · line 2042 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_no_fixed_dart` · line 2099 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fixedPointFree_perm_three (p : Equiv.Perm (Fin 3))
-    (h : ∀ a, p a≠a) : p^3=1
+OMA.S_oeis_a197988.rim_direct_no_fixed_dart {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M) (hf : f.equiv ≠ 1)
+  (d : Fin M.size) : f.equiv d ≠ d
 ```
 
-- `fixedPointFree_perm_card_three` · line 2047 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_moves_pentagon` · line 2107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fixedPointFree_perm_card_three {A : Type*} [Fintype A]
-    (hc : Fintype.card A=3) (p : Equiv.Perm A) (h : ∀ a, p a≠a) : p^3=1
+OMA.S_oeis_a197988.rim_direct_moves_pentagon {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M)
+  (hf : f.equiv ≠ 1) (F : Finset (Fin M.size)) (hF : F.card = 5) : Finset.image (⇑f.equiv) F ≠ F
 ```
 
-- `rim_direct_cube` · line 2063 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.fixedPointFree_perm_card_three_orbit` · line 2140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_cube {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M) : f.equiv^3=1
+OMA.S_oeis_a197988.fixedPointFree_perm_card_three_orbit.{u_1} {A : Type u_1} [Fintype A] (hc : Fintype.card A = 3)
+  (p : Equiv.Perm A) (h : ∀ (a : A), p a ≠ a) (a b : A) : ∃ j < 3, (p ^ j) a = b
 ```
 
-- `rim_direct_no_fixed_dart` · line 2099 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.maps_meetsRim` · line 2161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_no_fixed_dart {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    (f : RimDirectIsomorphism M M) (hf : f.equiv≠1) (d : Fin M.size) : f.equiv d≠d
+OMA.S_oeis_a197988.maps_meetsRim {M N : OMA.S_oeis_a197988.MapData} (f : OMA.S_oeis_a197988.RimDirectIsomorphism M N)
+  {F : Finset (Fin M.size)} (hF : OMA.S_oeis_a197988.meetsRim M F) :
+  OMA.S_oeis_a197988.meetsRim N (Finset.image (⇑f.equiv) F)
 ```
 
-- `rim_direct_moves_pentagon` · line 2107 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rotation_pentagons_on_rim` · line 2168 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_moves_pentagon {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M) (hf : f.equiv≠1)
-    (F : Finset (Fin M.size)) (hF : F.card=5) : F.image f.equiv≠F
+OMA.S_oeis_a197988.rotation_pentagons_on_rim {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M)
+  (hf : f.equiv ≠ 1) (F : Finset (Fin M.size)) :
+  F ∈ OMA.S_oeis_a197988.inside M → F.card = 5 → OMA.S_oeis_a197988.meetsRim M F
 ```
 
-- `fixedPointFree_perm_card_three_orbit` · line 2140 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.commuting_power_at` · line 2204 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fixedPointFree_perm_card_three_orbit {A : Type*} [Fintype A]
-    (hc : Fintype.card A=3) (p : Equiv.Perm A) (h : ∀ a, p a≠a) (a b : A) :
-    ∃ j : ℕ, j<3 ∧ (p^j) a=b
+OMA.S_oeis_a197988.commuting_power_at.{u_1} {A : Type u_1} (p q : Equiv.Perm A) (hcomm : ∀ (a : A), q (p a) = p (q a))
+  (d : A) (k : ℕ) (hk : q d = (p ^ k) d) (j : ℕ) : (q ^ j) d = (p ^ (j * k)) d
 ```
 
-- `maps_meetsRim` · line 2161 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_direct_boundary_shift` · line 2215 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_meetsRim {M N : MapData} (f : RimDirectIsomorphism M N)
-    {F : Finset (Fin M.size)} (hF : meetsRim M F) : meetsRim N (F.image f.equiv)
+OMA.S_oeis_a197988.rim_direct_boundary_shift {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M)
+  {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  f.equiv d = d ∨
+    f.equiv d = (OMA.S_oeis_a197988.face M ^ (2 * n + 1)) d ∨
+      f.equiv d = (OMA.S_oeis_a197988.face M ^ (2 * (2 * n + 1))) d
 ```
 
-- `rotation_pentagons_on_rim` · line 2168 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.nontrivial_rim_direct_boundary_shift` · line 2245 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rotation_pentagons_on_rim {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M) (hf : f.equiv≠1) :
-    ∀ F ∈ inside M, F.card=5 → meetsRim M F
+OMA.S_oeis_a197988.nontrivial_rim_direct_boundary_shift {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimDirectIsomorphism M M)
+  (hf : f.equiv ≠ 1) {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) :
+  f.equiv d = (OMA.S_oeis_a197988.face M ^ (2 * n + 1)) d ∨
+    f.equiv d = (OMA.S_oeis_a197988.face M ^ (2 * (2 * n + 1))) d
 ```
 
-- `commuting_power_at` · line 2204 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.orbit_card_transport` · line 2259 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma commuting_power_at {A : Type*} (p q : Equiv.Perm A)
-    (hcomm : ∀ a, q (p a)=p (q a)) (d : A) (k : ℕ) (hk : q d=(p^k) d)
-    (j : ℕ) : (q^j) d=(p^(j*k)) d
+OMA.S_oeis_a197988.orbit_card_transport {a b : ℕ} (p : Equiv.Perm (Fin a)) (q : Equiv.Perm (Fin b)) (f : Fin a ≃ Fin b)
+  (hf : ∀ (d : Fin a), f (p d) = q (f d)) (d : Fin a) :
+  (OMA.S_oeis_a197988.orbit p d).card = (OMA.S_oeis_a197988.orbit q (f d)).card
 ```
 
-- `rim_direct_boundary_shift` · line 2215 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.orbit_inverse` · line 2281 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_direct_boundary_shift {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M)
-    {d : Fin M.size} (hd : d ∈ outside M) :
-    f.equiv d=d ∨ f.equiv d=(face M^(2*n+1)) d ∨ f.equiv d=(face M^(2*(2*n+1))) d
+OMA.S_oeis_a197988.orbit_inverse {k : ℕ} (p : Equiv.Perm (Fin k)) (d : Fin k) :
+  OMA.S_oeis_a197988.orbit (Equiv.symm p) d = OMA.S_oeis_a197988.orbit p d
 ```
 
-- `nontrivial_rim_direct_boundary_shift` · line 2245 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.flip_inverse` · line 2287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma nontrivial_rim_direct_boundary_shift {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimDirectIsomorphism M M) (hf : f.equiv≠1)
-    {d : Fin M.size} (hd : d ∈ outside M) :
-    f.equiv d=(face M^(2*n+1)) d ∨ f.equiv d=(face M^(2*(2*n+1))) d
+OMA.S_oeis_a197988.flip_inverse {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Equiv.symm M.flip = M.flip
 ```
 
-- `orbit_card_transport` · line 2259 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_pentagonEdgeCount` · line 2297 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_card_transport {a b : ℕ} (p : Equiv.Perm (Fin a)) (q : Equiv.Perm (Fin b))
-    (f : Fin a ≃ Fin b) (hf : ∀ d, f (p d)=q (f d)) (d : Fin a) :
-    (orbit p d).card=(orbit q (f d)).card
+OMA.S_oeis_a197988.isomorphic_pentagonEdgeCount {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hN : OMA.S_oeis_a197988.IsPatch word N) (h : OMA.S_oeis_a197988.Isomorphic M N) :
+  OMA.S_oeis_a197988.pentagonEdgeCount M = OMA.S_oeis_a197988.pentagonEdgeCount N
 ```
 
-- `orbit_inverse` · line 2281 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.classPentagonEdgeCount_mk` · line 2335 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma orbit_inverse {k : ℕ} (p : Equiv.Perm (Fin k)) (d : Fin k) :
-    orbit p.symm d=orbit p d
+OMA.S_oeis_a197988.classPentagonEdgeCount_mk (word : List ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (hM : OMA.S_oeis_a197988.IsPatch word M) :
+  OMA.S_oeis_a197988.classPentagonEdgeCount word (Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) ⟨M, hM⟩) =
+    OMA.S_oeis_a197988.pentagonEdgeCount M
 ```
 
-- `flip_inverse` · line 2287 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_label_invariant` · line 2370 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma flip_inverse {word : List ℕ} {M : MapData} (hM : IsPatch word M) : M.flip.symm=M.flip
+OMA.S_oeis_a197988.Two0.turn_label_invariant (d : Fin 54) :
+  OMA.S_oeis_a197988.Two0.turnLabel (OMA.S_oeis_a197988.Two0.sampleTurn d) = OMA.S_oeis_a197988.Two0.turnLabel d
 ```
 
-- `isomorphic_pentagonEdgeCount` · line 2297 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_paths` · line 2372 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_pentagonEdgeCount {word : List ℕ} {M N : MapData}
-    (hN : IsPatch word N) (h : Isomorphic M N) : pentagonEdgeCount M=pentagonEdgeCount N
+OMA.S_oeis_a197988.Two0.turn_paths (d : Fin 54) :
+  (OMA.S_oeis_a197988.Two0.sampleTurn ^ OMA.S_oeis_a197988.Two0.turnSteps d) d =
+    OMA.S_oeis_a197988.Two0.turnRepresentative (OMA.S_oeis_a197988.Two0.turnLabel d)
 ```
 
-- `classPentagonEdgeCount_mk` · line 2335 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_label_membership` · line 2376 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma classPentagonEdgeCount_mk (word : List ℕ) (M : MapData) (hM : IsPatch word M) :
-    classPentagonEdgeCount word (Quot.mk _ ⟨M,hM⟩)=pentagonEdgeCount M
+OMA.S_oeis_a197988.Two0.turn_label_membership (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two0.turnLabel d = OMA.S_oeis_a197988.Two0.turnLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two0.turnOrbitTable d
 ```
 
-- `turn_label_invariant` · line 2370 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_orbit_table` · line 2378 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_invariant : ∀ d, turnLabel (sampleTurn d)=turnLabel d
+OMA.S_oeis_a197988.Two0.turn_orbit_table (d : Fin 54) :
+  OMA.S_oeis_a197988.orbit OMA.S_oeis_a197988.Two0.sampleTurn d = OMA.S_oeis_a197988.Two0.turnOrbitTable d
 ```
 
-- `turn_paths` · line 2372 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_sameCycle` · line 2382 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_paths : ∀ d, (sampleTurn^turnSteps d) d=turnRepresentative (turnLabel d)
+OMA.S_oeis_a197988.Two0.turn_sameCycle (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d e ↔ e ∈ OMA.S_oeis_a197988.Two0.turnOrbitTable d
 ```
 
-- `turn_label_membership` · line 2376 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.turn_orbits` · line 2384 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_membership : ∀ d e, turnLabel d=turnLabel e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two0.turn_orbits :
+  OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two0.sampleTurn =
+    {{0, 1}, {2, 3}, {4, 5, 6}, {7, 8}, {9, 10, 11}, {12, 13}, {14, 15}, {16, 17, 18}, {19, 20}, {21, 22, 23}, {24, 25},
+      {26, 27}, {28, 29, 30}, {31, 32}, {33, 34, 35}, {36, 37, 38}, {39, 40, 41}, {42, 43, 44}, {45, 46, 47},
+      {48, 49, 50}, {51, 52, 53}}
 ```
 
-- `turn_orbit_table` · line 2378 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_label_invariant` · line 2396 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbit_table (d : Fin 54) : orbit sampleTurn d=turnOrbitTable d
+OMA.S_oeis_a197988.Two0.face_label_invariant (d : Fin 54) :
+  OMA.S_oeis_a197988.Two0.faceLabel ((OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip) d) =
+    OMA.S_oeis_a197988.Two0.faceLabel d
 ```
 
-- `turn_sameCycle` · line 2382 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_paths` · line 2398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_sameCycle (d e : Fin 54) : sampleTurn.SameCycle d e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two0.face_paths (d : Fin 54) :
+  ((OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip) ^ OMA.S_oeis_a197988.Two0.faceSteps d) d =
+    OMA.S_oeis_a197988.Two0.faceRepresentative (OMA.S_oeis_a197988.Two0.faceLabel d)
 ```
 
-- `turn_orbits` · line 2384 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_label_membership` · line 2402 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbits : orbits sampleTurn = {{0,1},{2,3},{4,5,6},{7,8},{9,10,11},{12,13},{14,15},{16,17,18},{19,20},{21,22,23},{24,25},{26,27},{28,29,30},{31,32},{33,34,35},{36,37,38},{39,40,41},{42,43,44},{45,46,47},{48,49,50},{51,52,53}}
+OMA.S_oeis_a197988.Two0.face_label_membership (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two0.faceLabel d = OMA.S_oeis_a197988.Two0.faceLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two0.faceOrbitTable d
 ```
 
-- `face_label_invariant` · line 2396 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_orbit_table` · line 2404 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_invariant : ∀ d, faceLabel (((sampleTurn * sampleFlip)) d)=faceLabel d
+OMA.S_oeis_a197988.Two0.face_orbit_table (d : Fin 54) :
+  OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip) d =
+    OMA.S_oeis_a197988.Two0.faceOrbitTable d
 ```
 
-- `face_paths` · line 2398 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_sameCycle` · line 2408 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_paths : ∀ d, (((sampleTurn * sampleFlip))^faceSteps d) d=faceRepresentative (faceLabel d)
+OMA.S_oeis_a197988.Two0.face_sameCycle (d e : Fin 54) :
+  (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip).SameCycle d e ↔
+    e ∈ OMA.S_oeis_a197988.Two0.faceOrbitTable d
 ```
 
-- `face_label_membership` · line 2402 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.face_orbits` · line 2410 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_membership : ∀ d e, faceLabel d=faceLabel e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two0.face_orbits :
+  OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip) =
+    {{0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33}, {1, 3, 6, 34, 36}, {5, 8, 11, 37, 41, 43},
+      {10, 13, 15, 18, 39, 47}, {17, 20, 23, 45, 50}, {22, 25, 27, 30, 48, 53}, {29, 32, 35, 38, 42, 51},
+      {40, 44, 46, 49, 52}}
 ```
 
-- `face_orbit_table` · line 2404 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_outside` · line 2414 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbit_table (d : Fin 54) : orbit ((sampleTurn * sampleFlip)) d=faceOrbitTable d
+OMA.S_oeis_a197988.Two0.sample_outside :
+  OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two0.sample = OMA.S_oeis_a197988.Two0.faceOrbitTable 0
 ```
 
-- `face_sameCycle` · line 2408 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_flip` · line 2417 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_sameCycle (d e : Fin 54) : ((sampleTurn * sampleFlip)).SameCycle d e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two0.sample_flip (d : Fin OMA.S_oeis_a197988.Two0.sample.size) :
+  OMA.S_oeis_a197988.Two0.sample.flip (OMA.S_oeis_a197988.Two0.sample.flip d) = d ∧
+    OMA.S_oeis_a197988.Two0.sample.flip d ≠ d
 ```
 
-- `face_orbits` · line 2410 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_no_loop` · line 2418 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbits : orbits ((sampleTurn * sampleFlip)) = {{0,2,4,7,9,12,14,16,19,21,24,26,28,31,33},{1,3,6,34,36},{5,8,11,37,41,43},{10,13,15,18,39,47},{17,20,23,45,50},{22,25,27,30,48,53},{29,32,35,38,42,51},{40,44,46,49,52}}
+OMA.S_oeis_a197988.Two0.sample_no_loop (d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d (OMA.S_oeis_a197988.Two0.sample.flip d)
 ```
 
-- `sample_outside` · line 2414 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_no_multiple` · line 2421 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_outside : outside sample = faceOrbitTable 0
+OMA.S_oeis_a197988.Two0.sample_no_multiple (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d e →
+    OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle (OMA.S_oeis_a197988.Two0.sample.flip d)
+        (OMA.S_oeis_a197988.Two0.sample.flip e) →
+      d = e
 ```
 
-- `sample_flip` · line 2417 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_vertices` · line 2425 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_flip : ∀ d, sample.flip (sample.flip d) = d ∧ sample.flip d ≠ d
+OMA.S_oeis_a197988.Two0.sample_vertices : 3 ≤ (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two0.sampleTurn).card
 ```
 
-- `sample_no_loop` · line 2418 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_euler` · line 2428 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_loop : ∀ d, ¬ sampleTurn.SameCycle d (sample.flip d)
+OMA.S_oeis_a197988.Two0.sample_euler :
+  (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two0.sampleTurn).card +
+      (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip)).card =
+    OMA.S_oeis_a197988.Two0.sample.size / 2 + 2
 ```
 
-- `sample_no_multiple` · line 2421 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_faces_simple` · line 2431 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_multiple : ∀ d e, sampleTurn.SameCycle d e →
-    sampleTurn.SameCycle (sample.flip d) (sample.flip e) → d = e
+OMA.S_oeis_a197988.Two0.sample_faces_simple (d e : Fin 54) :
+  (OMA.S_oeis_a197988.Two0.sampleTurn * OMA.S_oeis_a197988.Two0.sampleFlip).SameCycle d e →
+    OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d e → d = e
 ```
 
-- `sample_vertices` · line 2425 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_degrees` · line 2434 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_vertices : 3 ≤ (orbits sampleTurn).card
+OMA.S_oeis_a197988.Two0.sample_degrees (d : Fin OMA.S_oeis_a197988.Two0.sample.size) :
+  OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two0.sample d = 3 ∨
+    OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two0.sample d = 2 ∧
+      ∃ e ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two0.sample, OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle d e
 ```
 
-- `sample_euler` · line 2428 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_inside` · line 2438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_euler : (orbits sampleTurn).card + (orbits ((sampleTurn * sampleFlip))).card = sample.size / 2 + 2
+OMA.S_oeis_a197988.Two0.sample_inside :
+  OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two0.sample =
+    {{1, 34, 36, 6, 3}, {5, 37, 43, 41, 11, 8}, {10, 39, 47, 18, 15, 13}, {17, 45, 50, 23, 20},
+      {22, 48, 53, 30, 27, 25}, {29, 51, 42, 38, 35, 32}, {40, 44, 52, 49, 46}}
 ```
 
-- `sample_faces_simple` · line 2431 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_face_sizes` · line 2441 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_faces_simple : ∀ d e, ((sampleTurn * sampleFlip)).SameCycle d e → sampleTurn.SameCycle d e → d = e
+OMA.S_oeis_a197988.Two0.sample_face_sizes (F : Finset (Fin OMA.S_oeis_a197988.Two0.sample.size)) :
+  F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two0.sample → F.card = 5 ∨ F.card = 6
 ```
 
-- `sample_degrees` · line 2434 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_pentagons` · line 2446 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_degrees : ∀ d, degree sample d = 3 ∨ (degree sample d = 2 ∧
-    ∃ e ∈ outside sample, sampleTurn.SameCycle d e)
+OMA.S_oeis_a197988.Two0.sample_pentagons :
+  {F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two0.sample | F.card = 5}.card = 3
 ```
 
-- `sample_inside` · line 2438 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_rim` · line 2449 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_inside : inside sample = {{1,34,36,6,3},{5,37,43,41,11,8},{10,39,47,18,15,13},{17,45,50,23,20},{22,48,53,30,27,25},{29,51,42,38,35,32},{40,44,52,49,46}}
+OMA.S_oeis_a197988.Two0.sample_rim :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two0.sample,
+    ∃ F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two0.sample,
+      F.card = 5 ∧ OMA.S_oeis_a197988.Two0.sample.flip d ∈ F
 ```
 
-- `sample_face_sizes` · line 2441 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_word` · line 2451 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_face_sizes : ∀ F ∈ inside sample, F.card = 5 ∨ F.card = 6
+OMA.S_oeis_a197988.Two0.sample_word :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two0.sample,
+    OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two0.sample d = OMA.S_oeis_a197988.boundary 2 ∨
+      OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two0.sample d = (OMA.S_oeis_a197988.boundary 2).reverse
 ```
 
-- `sample_pentagons` · line 2446 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_rank_zero` · line 2463 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pentagons : ((inside sample).filter (fun F => F.card = 5)).card = 3
+OMA.S_oeis_a197988.Two0.sample_rank_zero (v d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two0.sampleRanks v d = 0 → d = OMA.S_oeis_a197988.Two0.sampleRoots v
 ```
 
-- `sample_rim` · line 2449 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_rank_step` · line 2467 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rim : ∃ d ∈ outside sample, ∃ F ∈ inside sample, F.card = 5 ∧ sample.flip d ∈ F
+OMA.S_oeis_a197988.Two0.sample_rank_step (v d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two0.sampleRanks v d ≠ 0 →
+      ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v (OMA.S_oeis_a197988.Two0.sampleParents v d) ∧
+        OMA.S_oeis_a197988.Two0.sampleRanks v (OMA.S_oeis_a197988.Two0.sampleParents v d) <
+            OMA.S_oeis_a197988.Two0.sampleRanks v d ∧
+          OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two0.sample v d (OMA.S_oeis_a197988.Two0.sampleParents v d) ∧
+            OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two0.sample v (OMA.S_oeis_a197988.Two0.sampleParents v d) d
 ```
 
-- `sample_word` · line 2451 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_two_connected` · line 2475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_word : ∃ d ∈ outside sample, boundaryWord sample d = boundary 2 ∨
-    boundaryWord sample d = (boundary 2).reverse
+OMA.S_oeis_a197988.Two0.sample_two_connected (v d e : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v d →
+    ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v e →
+      Relation.ReflTransGen (OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two0.sample v) d e
 ```
 
-- `sample_rank_zero` · line 2463 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_spare_vertex` · line 2482 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_zero : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d = 0 → d = sampleRoots v
+OMA.S_oeis_a197988.Two0.sample_spare_vertex (d e : Fin 54) :
+  ∃ v, ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v d ∧ ¬OMA.S_oeis_a197988.Two0.sampleTurn.SameCycle v e
 ```
 
-- `sample_rank_step` · line 2467 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_connected` · line 2486 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_step : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d ≠ 0 →
-    ¬ sampleTurn.SameCycle v (sampleParents v d) ∧
-    sampleRanks v (sampleParents v d) < sampleRanks v d ∧
-    avoiding sample v d (sampleParents v d) ∧
-    avoiding sample v (sampleParents v d) d
+OMA.S_oeis_a197988.Two0.sample_connected (d e : Fin OMA.S_oeis_a197988.Two0.sample.size) :
+  Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent OMA.S_oeis_a197988.Two0.sample) d e
 ```
 
-- `sample_two_connected` · line 2475 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two0.sample_isPatch` · line 2502 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_two_connected : ∀ v d e, ¬ sampleTurn.SameCycle v d →
-    ¬ sampleTurn.SameCycle v e → Relation.ReflTransGen (avoiding sample v) d e
+OMA.S_oeis_a197988.Two0.sample_isPatch :
+  OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 2) OMA.S_oeis_a197988.Two0.sample
 ```
 
-- `sample_spare_vertex` · line 2482 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_label_invariant` · line 2541 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_spare_vertex : ∀ d e, ∃ v : Fin sample.size,
-    ¬ sampleTurn.SameCycle v d ∧ ¬ sampleTurn.SameCycle v e
+OMA.S_oeis_a197988.Two1.turn_label_invariant (d : Fin 48) :
+  OMA.S_oeis_a197988.Two1.turnLabel (OMA.S_oeis_a197988.Two1.sampleTurn d) = OMA.S_oeis_a197988.Two1.turnLabel d
 ```
 
-- `sample_connected` · line 2486 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_paths` · line 2543 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_connected : ∀ d e, Relation.ReflTransGen (adjacent sample) d e
+OMA.S_oeis_a197988.Two1.turn_paths (d : Fin 48) :
+  (OMA.S_oeis_a197988.Two1.sampleTurn ^ OMA.S_oeis_a197988.Two1.turnSteps d) d =
+    OMA.S_oeis_a197988.Two1.turnRepresentative (OMA.S_oeis_a197988.Two1.turnLabel d)
 ```
 
-- `sample_isPatch` · line 2502 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_label_membership` · line 2547 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_isPatch : IsPatch (boundary 2) sample
+OMA.S_oeis_a197988.Two1.turn_label_membership (d e : Fin 48) :
+  OMA.S_oeis_a197988.Two1.turnLabel d = OMA.S_oeis_a197988.Two1.turnLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two1.turnOrbitTable d
 ```
 
-- `turn_label_invariant` · line 2541 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_orbit_table` · line 2549 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_invariant : ∀ d, turnLabel (sampleTurn d)=turnLabel d
+OMA.S_oeis_a197988.Two1.turn_orbit_table (d : Fin 48) :
+  OMA.S_oeis_a197988.orbit OMA.S_oeis_a197988.Two1.sampleTurn d = OMA.S_oeis_a197988.Two1.turnOrbitTable d
 ```
 
-- `turn_paths` · line 2543 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_sameCycle` · line 2553 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_paths : ∀ d, (sampleTurn^turnSteps d) d=turnRepresentative (turnLabel d)
+OMA.S_oeis_a197988.Two1.turn_sameCycle (d e : Fin 48) :
+  OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d e ↔ e ∈ OMA.S_oeis_a197988.Two1.turnOrbitTable d
 ```
 
-- `turn_label_membership` · line 2547 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.turn_orbits` · line 2555 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_membership : ∀ d e, turnLabel d=turnLabel e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two1.turn_orbits :
+  OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two1.sampleTurn =
+    {{0, 1}, {2, 3}, {4, 5, 6}, {7, 8}, {9, 10, 11}, {12, 13}, {14, 15}, {16, 17, 18}, {19, 20}, {21, 22, 23}, {24, 25},
+      {26, 27}, {28, 29, 30}, {31, 32}, {33, 34, 35}, {36, 37, 38}, {39, 40, 41}, {42, 43, 44}, {45, 46, 47}}
 ```
 
-- `turn_orbit_table` · line 2549 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_label_invariant` · line 2567 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbit_table (d : Fin 48) : orbit sampleTurn d=turnOrbitTable d
+OMA.S_oeis_a197988.Two1.face_label_invariant (d : Fin 48) :
+  OMA.S_oeis_a197988.Two1.faceLabel ((OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip) d) =
+    OMA.S_oeis_a197988.Two1.faceLabel d
 ```
 
-- `turn_sameCycle` · line 2553 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_paths` · line 2569 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_sameCycle (d e : Fin 48) : sampleTurn.SameCycle d e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two1.face_paths (d : Fin 48) :
+  ((OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip) ^ OMA.S_oeis_a197988.Two1.faceSteps d) d =
+    OMA.S_oeis_a197988.Two1.faceRepresentative (OMA.S_oeis_a197988.Two1.faceLabel d)
 ```
 
-- `turn_orbits` · line 2555 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_label_membership` · line 2573 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbits : orbits sampleTurn = {{0,1},{2,3},{4,5,6},{7,8},{9,10,11},{12,13},{14,15},{16,17,18},{19,20},{21,22,23},{24,25},{26,27},{28,29,30},{31,32},{33,34,35},{36,37,38},{39,40,41},{42,43,44},{45,46,47}}
+OMA.S_oeis_a197988.Two1.face_label_membership (d e : Fin 48) :
+  OMA.S_oeis_a197988.Two1.faceLabel d = OMA.S_oeis_a197988.Two1.faceLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two1.faceOrbitTable d
 ```
 
-- `face_label_invariant` · line 2567 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_orbit_table` · line 2575 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_invariant : ∀ d, faceLabel (((sampleTurn * sampleFlip)) d)=faceLabel d
+OMA.S_oeis_a197988.Two1.face_orbit_table (d : Fin 48) :
+  OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip) d =
+    OMA.S_oeis_a197988.Two1.faceOrbitTable d
 ```
 
-- `face_paths` · line 2569 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_sameCycle` · line 2579 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_paths : ∀ d, (((sampleTurn * sampleFlip))^faceSteps d) d=faceRepresentative (faceLabel d)
+OMA.S_oeis_a197988.Two1.face_sameCycle (d e : Fin 48) :
+  (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip).SameCycle d e ↔
+    e ∈ OMA.S_oeis_a197988.Two1.faceOrbitTable d
 ```
 
-- `face_label_membership` · line 2573 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.face_orbits` · line 2581 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_membership : ∀ d e, faceLabel d=faceLabel e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two1.face_orbits :
+  OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip) =
+    {{0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33}, {1, 3, 6, 34, 36}, {5, 8, 11, 37, 40, 43},
+      {10, 13, 15, 18, 41}, {17, 20, 23, 39, 44, 46}, {22, 25, 27, 30, 47}, {29, 32, 35, 38, 42, 45}}
 ```
 
-- `face_orbit_table` · line 2575 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_outside` · line 2585 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbit_table (d : Fin 48) : orbit ((sampleTurn * sampleFlip)) d=faceOrbitTable d
+OMA.S_oeis_a197988.Two1.sample_outside :
+  OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two1.sample = OMA.S_oeis_a197988.Two1.faceOrbitTable 0
 ```
 
-- `face_sameCycle` · line 2579 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_flip` · line 2588 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_sameCycle (d e : Fin 48) : ((sampleTurn * sampleFlip)).SameCycle d e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two1.sample_flip (d : Fin OMA.S_oeis_a197988.Two1.sample.size) :
+  OMA.S_oeis_a197988.Two1.sample.flip (OMA.S_oeis_a197988.Two1.sample.flip d) = d ∧
+    OMA.S_oeis_a197988.Two1.sample.flip d ≠ d
 ```
 
-- `face_orbits` · line 2581 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_no_loop` · line 2589 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbits : orbits ((sampleTurn * sampleFlip)) = {{0,2,4,7,9,12,14,16,19,21,24,26,28,31,33},{1,3,6,34,36},{5,8,11,37,40,43},{10,13,15,18,41},{17,20,23,39,44,46},{22,25,27,30,47},{29,32,35,38,42,45}}
+OMA.S_oeis_a197988.Two1.sample_no_loop (d : Fin 48) :
+  ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d (OMA.S_oeis_a197988.Two1.sample.flip d)
 ```
 
-- `sample_outside` · line 2585 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_no_multiple` · line 2592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_outside : outside sample = faceOrbitTable 0
+OMA.S_oeis_a197988.Two1.sample_no_multiple (d e : Fin 48) :
+  OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d e →
+    OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle (OMA.S_oeis_a197988.Two1.sample.flip d)
+        (OMA.S_oeis_a197988.Two1.sample.flip e) →
+      d = e
 ```
 
-- `sample_flip` · line 2588 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_vertices` · line 2596 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_flip : ∀ d, sample.flip (sample.flip d) = d ∧ sample.flip d ≠ d
+OMA.S_oeis_a197988.Two1.sample_vertices : 3 ≤ (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two1.sampleTurn).card
 ```
 
-- `sample_no_loop` · line 2589 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_euler` · line 2599 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_loop : ∀ d, ¬ sampleTurn.SameCycle d (sample.flip d)
+OMA.S_oeis_a197988.Two1.sample_euler :
+  (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two1.sampleTurn).card +
+      (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip)).card =
+    OMA.S_oeis_a197988.Two1.sample.size / 2 + 2
 ```
 
-- `sample_no_multiple` · line 2592 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_faces_simple` · line 2602 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_multiple : ∀ d e, sampleTurn.SameCycle d e →
-    sampleTurn.SameCycle (sample.flip d) (sample.flip e) → d = e
+OMA.S_oeis_a197988.Two1.sample_faces_simple (d e : Fin 48) :
+  (OMA.S_oeis_a197988.Two1.sampleTurn * OMA.S_oeis_a197988.Two1.sampleFlip).SameCycle d e →
+    OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d e → d = e
 ```
 
-- `sample_vertices` · line 2596 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_degrees` · line 2605 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_vertices : 3 ≤ (orbits sampleTurn).card
+OMA.S_oeis_a197988.Two1.sample_degrees (d : Fin OMA.S_oeis_a197988.Two1.sample.size) :
+  OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two1.sample d = 3 ∨
+    OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two1.sample d = 2 ∧
+      ∃ e ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two1.sample, OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle d e
 ```
 
-- `sample_euler` · line 2599 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_inside` · line 2609 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_euler : (orbits sampleTurn).card + (orbits ((sampleTurn * sampleFlip))).card = sample.size / 2 + 2
+OMA.S_oeis_a197988.Two1.sample_inside :
+  OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two1.sample =
+    {{1, 34, 36, 6, 3}, {5, 37, 43, 40, 11, 8}, {10, 41, 18, 15, 13}, {17, 39, 44, 46, 23, 20}, {22, 47, 30, 27, 25},
+      {29, 45, 42, 38, 35, 32}}
 ```
 
-- `sample_faces_simple` · line 2602 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_face_sizes` · line 2612 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_faces_simple : ∀ d e, ((sampleTurn * sampleFlip)).SameCycle d e → sampleTurn.SameCycle d e → d = e
+OMA.S_oeis_a197988.Two1.sample_face_sizes (F : Finset (Fin OMA.S_oeis_a197988.Two1.sample.size)) :
+  F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two1.sample → F.card = 5 ∨ F.card = 6
 ```
 
-- `sample_degrees` · line 2605 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_pentagons` · line 2617 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_degrees : ∀ d, degree sample d = 3 ∨ (degree sample d = 2 ∧
-    ∃ e ∈ outside sample, sampleTurn.SameCycle d e)
+OMA.S_oeis_a197988.Two1.sample_pentagons :
+  {F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two1.sample | F.card = 5}.card = 3
 ```
 
-- `sample_inside` · line 2609 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_rim` · line 2620 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_inside : inside sample = {{1,34,36,6,3},{5,37,43,40,11,8},{10,41,18,15,13},{17,39,44,46,23,20},{22,47,30,27,25},{29,45,42,38,35,32}}
+OMA.S_oeis_a197988.Two1.sample_rim :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two1.sample,
+    ∃ F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two1.sample,
+      F.card = 5 ∧ OMA.S_oeis_a197988.Two1.sample.flip d ∈ F
 ```
 
-- `sample_face_sizes` · line 2612 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_word` · line 2622 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_face_sizes : ∀ F ∈ inside sample, F.card = 5 ∨ F.card = 6
+OMA.S_oeis_a197988.Two1.sample_word :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two1.sample,
+    OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two1.sample d = OMA.S_oeis_a197988.boundary 2 ∨
+      OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two1.sample d = (OMA.S_oeis_a197988.boundary 2).reverse
 ```
 
-- `sample_pentagons` · line 2617 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_rank_zero` · line 2634 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pentagons : ((inside sample).filter (fun F => F.card = 5)).card = 3
+OMA.S_oeis_a197988.Two1.sample_rank_zero (v d : Fin 48) :
+  ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two1.sampleRanks v d = 0 → d = OMA.S_oeis_a197988.Two1.sampleRoots v
 ```
 
-- `sample_rim` · line 2620 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_rank_step` · line 2638 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rim : ∃ d ∈ outside sample, ∃ F ∈ inside sample, F.card = 5 ∧ sample.flip d ∈ F
+OMA.S_oeis_a197988.Two1.sample_rank_step (v d : Fin 48) :
+  ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two1.sampleRanks v d ≠ 0 →
+      ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v (OMA.S_oeis_a197988.Two1.sampleParents v d) ∧
+        OMA.S_oeis_a197988.Two1.sampleRanks v (OMA.S_oeis_a197988.Two1.sampleParents v d) <
+            OMA.S_oeis_a197988.Two1.sampleRanks v d ∧
+          OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two1.sample v d (OMA.S_oeis_a197988.Two1.sampleParents v d) ∧
+            OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two1.sample v (OMA.S_oeis_a197988.Two1.sampleParents v d) d
 ```
 
-- `sample_word` · line 2622 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_two_connected` · line 2646 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_word : ∃ d ∈ outside sample, boundaryWord sample d = boundary 2 ∨
-    boundaryWord sample d = (boundary 2).reverse
+OMA.S_oeis_a197988.Two1.sample_two_connected (v d e : Fin 48) :
+  ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v d →
+    ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v e →
+      Relation.ReflTransGen (OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two1.sample v) d e
 ```
 
-- `sample_rank_zero` · line 2634 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_spare_vertex` · line 2653 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_zero : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d = 0 → d = sampleRoots v
+OMA.S_oeis_a197988.Two1.sample_spare_vertex (d e : Fin 48) :
+  ∃ v, ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v d ∧ ¬OMA.S_oeis_a197988.Two1.sampleTurn.SameCycle v e
 ```
 
-- `sample_rank_step` · line 2638 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_connected` · line 2657 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_step : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d ≠ 0 →
-    ¬ sampleTurn.SameCycle v (sampleParents v d) ∧
-    sampleRanks v (sampleParents v d) < sampleRanks v d ∧
-    avoiding sample v d (sampleParents v d) ∧
-    avoiding sample v (sampleParents v d) d
+OMA.S_oeis_a197988.Two1.sample_connected (d e : Fin OMA.S_oeis_a197988.Two1.sample.size) :
+  Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent OMA.S_oeis_a197988.Two1.sample) d e
 ```
 
-- `sample_two_connected` · line 2646 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two1.sample_isPatch` · line 2673 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_two_connected : ∀ v d e, ¬ sampleTurn.SameCycle v d →
-    ¬ sampleTurn.SameCycle v e → Relation.ReflTransGen (avoiding sample v) d e
+OMA.S_oeis_a197988.Two1.sample_isPatch :
+  OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 2) OMA.S_oeis_a197988.Two1.sample
 ```
 
-- `sample_spare_vertex` · line 2653 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_label_invariant` · line 2712 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_spare_vertex : ∀ d e, ∃ v : Fin sample.size,
-    ¬ sampleTurn.SameCycle v d ∧ ¬ sampleTurn.SameCycle v e
+OMA.S_oeis_a197988.Two2.turn_label_invariant (d : Fin 54) :
+  OMA.S_oeis_a197988.Two2.turnLabel (OMA.S_oeis_a197988.Two2.sampleTurn d) = OMA.S_oeis_a197988.Two2.turnLabel d
 ```
 
-- `sample_connected` · line 2657 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_paths` · line 2714 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_connected : ∀ d e, Relation.ReflTransGen (adjacent sample) d e
+OMA.S_oeis_a197988.Two2.turn_paths (d : Fin 54) :
+  (OMA.S_oeis_a197988.Two2.sampleTurn ^ OMA.S_oeis_a197988.Two2.turnSteps d) d =
+    OMA.S_oeis_a197988.Two2.turnRepresentative (OMA.S_oeis_a197988.Two2.turnLabel d)
 ```
 
-- `sample_isPatch` · line 2673 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_label_membership` · line 2718 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_isPatch : IsPatch (boundary 2) sample
+OMA.S_oeis_a197988.Two2.turn_label_membership (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two2.turnLabel d = OMA.S_oeis_a197988.Two2.turnLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two2.turnOrbitTable d
 ```
 
-- `turn_label_invariant` · line 2712 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_orbit_table` · line 2720 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_invariant : ∀ d, turnLabel (sampleTurn d)=turnLabel d
+OMA.S_oeis_a197988.Two2.turn_orbit_table (d : Fin 54) :
+  OMA.S_oeis_a197988.orbit OMA.S_oeis_a197988.Two2.sampleTurn d = OMA.S_oeis_a197988.Two2.turnOrbitTable d
 ```
 
-- `turn_paths` · line 2714 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_sameCycle` · line 2724 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_paths : ∀ d, (sampleTurn^turnSteps d) d=turnRepresentative (turnLabel d)
+OMA.S_oeis_a197988.Two2.turn_sameCycle (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d e ↔ e ∈ OMA.S_oeis_a197988.Two2.turnOrbitTable d
 ```
 
-- `turn_label_membership` · line 2718 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.turn_orbits` · line 2726 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_label_membership : ∀ d e, turnLabel d=turnLabel e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two2.turn_orbits :
+  OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two2.sampleTurn =
+    {{0, 1}, {2, 3}, {4, 5, 6}, {7, 8}, {9, 10, 11}, {12, 13}, {14, 15}, {16, 17, 18}, {19, 20}, {21, 22, 23}, {24, 25},
+      {26, 27}, {28, 29, 30}, {31, 32}, {33, 34, 35}, {36, 37, 38}, {39, 40, 41}, {42, 43, 44}, {45, 46, 47},
+      {48, 49, 50}, {51, 52, 53}}
 ```
 
-- `turn_orbit_table` · line 2720 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_label_invariant` · line 2738 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbit_table (d : Fin 54) : orbit sampleTurn d=turnOrbitTable d
+OMA.S_oeis_a197988.Two2.face_label_invariant (d : Fin 54) :
+  OMA.S_oeis_a197988.Two2.faceLabel ((OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip) d) =
+    OMA.S_oeis_a197988.Two2.faceLabel d
 ```
 
-- `turn_sameCycle` · line 2724 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_paths` · line 2740 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_sameCycle (d e : Fin 54) : sampleTurn.SameCycle d e ↔ e∈turnOrbitTable d
+OMA.S_oeis_a197988.Two2.face_paths (d : Fin 54) :
+  ((OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip) ^ OMA.S_oeis_a197988.Two2.faceSteps d) d =
+    OMA.S_oeis_a197988.Two2.faceRepresentative (OMA.S_oeis_a197988.Two2.faceLabel d)
 ```
 
-- `turn_orbits` · line 2726 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_label_membership` · line 2744 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma turn_orbits : orbits sampleTurn = {{0,1},{2,3},{4,5,6},{7,8},{9,10,11},{12,13},{14,15},{16,17,18},{19,20},{21,22,23},{24,25},{26,27},{28,29,30},{31,32},{33,34,35},{36,37,38},{39,40,41},{42,43,44},{45,46,47},{48,49,50},{51,52,53}}
+OMA.S_oeis_a197988.Two2.face_label_membership (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two2.faceLabel d = OMA.S_oeis_a197988.Two2.faceLabel e ↔
+    e ∈ OMA.S_oeis_a197988.Two2.faceOrbitTable d
 ```
 
-- `face_label_invariant` · line 2738 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_orbit_table` · line 2746 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_invariant : ∀ d, faceLabel (((sampleTurn * sampleFlip)) d)=faceLabel d
+OMA.S_oeis_a197988.Two2.face_orbit_table (d : Fin 54) :
+  OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip) d =
+    OMA.S_oeis_a197988.Two2.faceOrbitTable d
 ```
 
-- `face_paths` · line 2740 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_sameCycle` · line 2750 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_paths : ∀ d, (((sampleTurn * sampleFlip))^faceSteps d) d=faceRepresentative (faceLabel d)
+OMA.S_oeis_a197988.Two2.face_sameCycle (d e : Fin 54) :
+  (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip).SameCycle d e ↔
+    e ∈ OMA.S_oeis_a197988.Two2.faceOrbitTable d
 ```
 
-- `face_label_membership` · line 2744 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.face_orbits` · line 2752 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_label_membership : ∀ d e, faceLabel d=faceLabel e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two2.face_orbits :
+  OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip) =
+    {{0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33}, {1, 3, 6, 34, 36, 39}, {5, 8, 11, 37, 44},
+      {10, 13, 15, 18, 42, 47}, {17, 20, 23, 45, 50}, {22, 25, 27, 30, 48, 53}, {29, 32, 35, 41, 51},
+      {38, 40, 43, 46, 49, 52}}
 ```
 
-- `face_orbit_table` · line 2746 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_outside` · line 2756 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbit_table (d : Fin 54) : orbit ((sampleTurn * sampleFlip)) d=faceOrbitTable d
+OMA.S_oeis_a197988.Two2.sample_outside :
+  OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two2.sample = OMA.S_oeis_a197988.Two2.faceOrbitTable 0
 ```
 
-- `face_sameCycle` · line 2750 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_flip` · line 2759 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_sameCycle (d e : Fin 54) : ((sampleTurn * sampleFlip)).SameCycle d e ↔ e∈faceOrbitTable d
+OMA.S_oeis_a197988.Two2.sample_flip (d : Fin OMA.S_oeis_a197988.Two2.sample.size) :
+  OMA.S_oeis_a197988.Two2.sample.flip (OMA.S_oeis_a197988.Two2.sample.flip d) = d ∧
+    OMA.S_oeis_a197988.Two2.sample.flip d ≠ d
 ```
 
-- `face_orbits` · line 2752 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_no_loop` · line 2760 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma face_orbits : orbits ((sampleTurn * sampleFlip)) = {{0,2,4,7,9,12,14,16,19,21,24,26,28,31,33},{1,3,6,34,36,39},{5,8,11,37,44},{10,13,15,18,42,47},{17,20,23,45,50},{22,25,27,30,48,53},{29,32,35,41,51},{38,40,43,46,49,52}}
+OMA.S_oeis_a197988.Two2.sample_no_loop (d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d (OMA.S_oeis_a197988.Two2.sample.flip d)
 ```
 
-- `sample_outside` · line 2756 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_no_multiple` · line 2763 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_outside : outside sample = faceOrbitTable 0
+OMA.S_oeis_a197988.Two2.sample_no_multiple (d e : Fin 54) :
+  OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d e →
+    OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle (OMA.S_oeis_a197988.Two2.sample.flip d)
+        (OMA.S_oeis_a197988.Two2.sample.flip e) →
+      d = e
 ```
 
-- `sample_flip` · line 2759 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_vertices` · line 2767 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_flip : ∀ d, sample.flip (sample.flip d) = d ∧ sample.flip d ≠ d
+OMA.S_oeis_a197988.Two2.sample_vertices : 3 ≤ (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two2.sampleTurn).card
 ```
 
-- `sample_no_loop` · line 2760 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_euler` · line 2770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_loop : ∀ d, ¬ sampleTurn.SameCycle d (sample.flip d)
+OMA.S_oeis_a197988.Two2.sample_euler :
+  (OMA.S_oeis_a197988.orbits OMA.S_oeis_a197988.Two2.sampleTurn).card +
+      (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip)).card =
+    OMA.S_oeis_a197988.Two2.sample.size / 2 + 2
 ```
 
-- `sample_no_multiple` · line 2763 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_faces_simple` · line 2773 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_no_multiple : ∀ d e, sampleTurn.SameCycle d e →
-    sampleTurn.SameCycle (sample.flip d) (sample.flip e) → d = e
+OMA.S_oeis_a197988.Two2.sample_faces_simple (d e : Fin 54) :
+  (OMA.S_oeis_a197988.Two2.sampleTurn * OMA.S_oeis_a197988.Two2.sampleFlip).SameCycle d e →
+    OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d e → d = e
 ```
 
-- `sample_vertices` · line 2767 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_degrees` · line 2776 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_vertices : 3 ≤ (orbits sampleTurn).card
+OMA.S_oeis_a197988.Two2.sample_degrees (d : Fin OMA.S_oeis_a197988.Two2.sample.size) :
+  OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two2.sample d = 3 ∨
+    OMA.S_oeis_a197988.degree OMA.S_oeis_a197988.Two2.sample d = 2 ∧
+      ∃ e ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two2.sample, OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle d e
 ```
 
-- `sample_euler` · line 2770 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_inside` · line 2780 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_euler : (orbits sampleTurn).card + (orbits ((sampleTurn * sampleFlip))).card = sample.size / 2 + 2
+OMA.S_oeis_a197988.Two2.sample_inside :
+  OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two2.sample =
+    {{1, 34, 39, 36, 6, 3}, {5, 37, 44, 11, 8}, {10, 42, 47, 18, 15, 13}, {17, 45, 50, 23, 20},
+      {22, 48, 53, 30, 27, 25}, {29, 51, 41, 35, 32}, {38, 40, 52, 49, 46, 43}}
 ```
 
-- `sample_faces_simple` · line 2773 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_face_sizes` · line 2783 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_faces_simple : ∀ d e, ((sampleTurn * sampleFlip)).SameCycle d e → sampleTurn.SameCycle d e → d = e
+OMA.S_oeis_a197988.Two2.sample_face_sizes (F : Finset (Fin OMA.S_oeis_a197988.Two2.sample.size)) :
+  F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two2.sample → F.card = 5 ∨ F.card = 6
 ```
 
-- `sample_degrees` · line 2776 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_pentagons` · line 2788 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_degrees : ∀ d, degree sample d = 3 ∨ (degree sample d = 2 ∧
-    ∃ e ∈ outside sample, sampleTurn.SameCycle d e)
+OMA.S_oeis_a197988.Two2.sample_pentagons :
+  {F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two2.sample | F.card = 5}.card = 3
 ```
 
-- `sample_inside` · line 2780 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_rim` · line 2791 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_inside : inside sample = {{1,34,39,36,6,3},{5,37,44,11,8},{10,42,47,18,15,13},{17,45,50,23,20},{22,48,53,30,27,25},{29,51,41,35,32},{38,40,52,49,46,43}}
+OMA.S_oeis_a197988.Two2.sample_rim :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two2.sample,
+    ∃ F ∈ OMA.S_oeis_a197988.inside OMA.S_oeis_a197988.Two2.sample,
+      F.card = 5 ∧ OMA.S_oeis_a197988.Two2.sample.flip d ∈ F
 ```
 
-- `sample_face_sizes` · line 2783 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_word` · line 2793 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_face_sizes : ∀ F ∈ inside sample, F.card = 5 ∨ F.card = 6
+OMA.S_oeis_a197988.Two2.sample_word :
+  ∃ d ∈ OMA.S_oeis_a197988.outside OMA.S_oeis_a197988.Two2.sample,
+    OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two2.sample d = OMA.S_oeis_a197988.boundary 2 ∨
+      OMA.S_oeis_a197988.boundaryWord OMA.S_oeis_a197988.Two2.sample d = (OMA.S_oeis_a197988.boundary 2).reverse
 ```
 
-- `sample_pentagons` · line 2788 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_rank_zero` · line 2805 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pentagons : ((inside sample).filter (fun F => F.card = 5)).card = 3
+OMA.S_oeis_a197988.Two2.sample_rank_zero (v d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two2.sampleRanks v d = 0 → d = OMA.S_oeis_a197988.Two2.sampleRoots v
 ```
 
-- `sample_rim` · line 2791 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_rank_step` · line 2809 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rim : ∃ d ∈ outside sample, ∃ F ∈ inside sample, F.card = 5 ∧ sample.flip d ∈ F
+OMA.S_oeis_a197988.Two2.sample_rank_step (v d : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v d →
+    OMA.S_oeis_a197988.Two2.sampleRanks v d ≠ 0 →
+      ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v (OMA.S_oeis_a197988.Two2.sampleParents v d) ∧
+        OMA.S_oeis_a197988.Two2.sampleRanks v (OMA.S_oeis_a197988.Two2.sampleParents v d) <
+            OMA.S_oeis_a197988.Two2.sampleRanks v d ∧
+          OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two2.sample v d (OMA.S_oeis_a197988.Two2.sampleParents v d) ∧
+            OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two2.sample v (OMA.S_oeis_a197988.Two2.sampleParents v d) d
 ```
 
-- `sample_word` · line 2793 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_two_connected` · line 2817 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_word : ∃ d ∈ outside sample, boundaryWord sample d = boundary 2 ∨
-    boundaryWord sample d = (boundary 2).reverse
+OMA.S_oeis_a197988.Two2.sample_two_connected (v d e : Fin 54) :
+  ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v d →
+    ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v e →
+      Relation.ReflTransGen (OMA.S_oeis_a197988.avoiding OMA.S_oeis_a197988.Two2.sample v) d e
 ```
 
-- `sample_rank_zero` · line 2805 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_spare_vertex` · line 2824 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_zero : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d = 0 → d = sampleRoots v
+OMA.S_oeis_a197988.Two2.sample_spare_vertex (d e : Fin 54) :
+  ∃ v, ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v d ∧ ¬OMA.S_oeis_a197988.Two2.sampleTurn.SameCycle v e
 ```
 
-- `sample_rank_step` · line 2809 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_connected` · line 2828 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_rank_step : ∀ v d, ¬ sampleTurn.SameCycle v d →
-    sampleRanks v d ≠ 0 →
-    ¬ sampleTurn.SameCycle v (sampleParents v d) ∧
-    sampleRanks v (sampleParents v d) < sampleRanks v d ∧
-    avoiding sample v d (sampleParents v d) ∧
-    avoiding sample v (sampleParents v d) d
+OMA.S_oeis_a197988.Two2.sample_connected (d e : Fin OMA.S_oeis_a197988.Two2.sample.size) :
+  Relation.ReflTransGen (OMA.S_oeis_a197988.adjacent OMA.S_oeis_a197988.Two2.sample) d e
 ```
 
-- `sample_two_connected` · line 2817 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.Two2.sample_isPatch` · line 2844 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_two_connected : ∀ v d e, ¬ sampleTurn.SameCycle v d →
-    ¬ sampleTurn.SameCycle v e → Relation.ReflTransGen (avoiding sample v) d e
+OMA.S_oeis_a197988.Two2.sample_isPatch :
+  OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary 2) OMA.S_oeis_a197988.Two2.sample
 ```
 
-- `sample_spare_vertex` · line 2824 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.two0_pentagonEdges` · line 2861 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_spare_vertex : ∀ d e, ∃ v : Fin sample.size,
-    ¬ sampleTurn.SameCycle v d ∧ ¬ sampleTurn.SameCycle v e
+OMA.S_oeis_a197988.two0_pentagonEdges : OMA.S_oeis_a197988.pentagonEdgeCount OMA.S_oeis_a197988.Two0.sample = 2
 ```
 
-- `sample_connected` · line 2828 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.two2_pentagonEdges` · line 2868 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_connected : ∀ d e, Relation.ReflTransGen (adjacent sample) d e
+OMA.S_oeis_a197988.two2_pentagonEdges : OMA.S_oeis_a197988.pentagonEdgeCount OMA.S_oeis_a197988.Two2.sample = 0
 ```
 
-- `sample_isPatch` · line 2844 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.threeTwoClasses_injective` · line 2880 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_isPatch : IsPatch (boundary 2) sample
+OMA.S_oeis_a197988.threeTwoClasses_injective : Function.Injective OMA.S_oeis_a197988.threeTwoClasses
 ```
 
-- `two0_pentagonEdges` · line 2861 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.three_le_card_classes_two` · line 2908 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two0_pentagonEdges : pentagonEdgeCount Two0.sample=2
+OMA.S_oeis_a197988.three_le_card_classes_two [Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 2))] :
+  3 ≤ Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary 2))
 ```
 
-- `two2_pentagonEdges` · line 2868 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.residue_three` · line 2924 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two2_pentagonEdges : pentagonEdgeCount Two2.sample=0
+OMA.S_oeis_a197988.residue_three (t : ℕ) : OMA.S_oeis_a197988.residueLine 3 t = 1
 ```
 
-- `threeTwoClasses_injective` · line 2880 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.residueLine_add_three` · line 2929 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma threeTwoClasses_injective : Function.Injective threeTwoClasses
+OMA.S_oeis_a197988.residueLine_add_three (n t : ℕ) :
+  OMA.S_oeis_a197988.residueLine (n + 3) t = OMA.S_oeis_a197988.residueLine n t + 1
 ```
 
-- `three_le_card_classes_two` · line 2908 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.three_residueLines` · line 2935 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma three_le_card_classes_two [Finite (Classes (boundary 2))] :
-    3≤Nat.card (Classes (boundary 2))
+OMA.S_oeis_a197988.three_residueLines (n t : ℕ) : ∑ b ∈ Finset.range 3, OMA.S_oeis_a197988.residueLine n (t + b) = n
 ```
 
-- `residue_three` · line 2924 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.residuePlane_add_three` · line 2943 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma residue_three (t : ℕ) : residueLine 3 t=1
+OMA.S_oeis_a197988.residuePlane_add_three (n t : ℕ) :
+  OMA.S_oeis_a197988.residuePlane (n + 3) t = OMA.S_oeis_a197988.residuePlane n t + 2 * n + 3
 ```
 
-- `residueLine_add_three` · line 2929 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.three_residuePlanes` · line 2954 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma residueLine_add_three (n t : ℕ) : residueLine (n+3) t=residueLine n t+1
+OMA.S_oeis_a197988.three_residuePlanes (n t : ℕ) :
+  ∑ a ∈ Finset.range 3, OMA.S_oeis_a197988.residuePlane n (t + a) = n ^ 2
 ```
 
-- `three_residueLines` · line 2935 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.excludedCube_add_three` · line 2962 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma three_residueLines (n t : ℕ) : (∑ b ∈ Finset.range 3, residueLine n (t+b))=n
+OMA.S_oeis_a197988.excludedCube_add_three (n : ℕ) :
+  OMA.S_oeis_a197988.excludedCube (n + 3) = OMA.S_oeis_a197988.excludedCube n + 3 * n ^ 2 + 9 * n + 9
 ```
 
-- `residuePlane_add_three` · line 2943 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.markedCount_add_three` · line 2972 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma residuePlane_add_three (n t : ℕ) : residuePlane (n+3) t=residuePlane n t+2*n+3
+OMA.S_oeis_a197988.markedCount_add_three (n : ℕ) :
+  OMA.S_oeis_a197988.markedCount (n + 3) = OMA.S_oeis_a197988.markedCount n + 6 * n ^ 2 + 18 * n + 18
 ```
 
-- `three_residuePlanes` · line 2954 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.excludedCube_add_markedCount` · line 2980 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma three_residuePlanes (n t : ℕ) : (∑ a ∈ Finset.range 3, residuePlane n (t+a))=n^2
+OMA.S_oeis_a197988.excludedCube_add_markedCount (n : ℕ) :
+  OMA.S_oeis_a197988.excludedCube n + OMA.S_oeis_a197988.markedCount n = n ^ 3
 ```
 
-- `excludedCube_add_three` · line 2962 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_excludedCube` · line 2996 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma excludedCube_add_three (n : ℕ) :
-    excludedCube (n+3)=excludedCube n+3*n^2+9*n+9
+OMA.S_oeis_a197988.card_excludedCube (n : ℕ) :
+  {t ∈ OMA.S_oeis_a197988.cubeBox n | (t.1 + t.2.1 + t.2.2) % 3 = 1}.card = OMA.S_oeis_a197988.excludedCube n
 ```
 
-- `markedCount_add_three` · line 2972 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_cubeModel` · line 3005 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma markedCount_add_three (n : ℕ) :
-    markedCount (n+3)=markedCount n+6*n^2+18*n+18
+OMA.S_oeis_a197988.card_cubeModel (n : ℕ) : (OMA.S_oeis_a197988.cubeModel n).card = OMA.S_oeis_a197988.markedCount n
 ```
 
-- `excludedCube_add_markedCount` · line 2980 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.cubeRotation_mem` · line 3016 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma excludedCube_add_markedCount (n : ℕ) : excludedCube n+markedCount n=n^3
+OMA.S_oeis_a197988.cubeRotation_mem {n : ℕ} {t : ℕ × ℕ × ℕ} (ht : t ∈ OMA.S_oeis_a197988.cubeModel n) :
+  OMA.S_oeis_a197988.cubeRotation t ∈ OMA.S_oeis_a197988.cubeModel n
 ```
 
-- `card_excludedCube` · line 2996 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.cubeRotation_cube` · line 3024 · verified · axioms none
 
 ```lean
-lemma card_excludedCube (n : ℕ) :
-    ((cubeBox n).filter (fun t => (t.1+t.2.1+t.2.2)%3=1)).card=excludedCube n
+OMA.S_oeis_a197988.cubeRotation_cube (t : ℕ × ℕ × ℕ) :
+  OMA.S_oeis_a197988.cubeRotation (OMA.S_oeis_a197988.cubeRotation (OMA.S_oeis_a197988.cubeRotation t)) = t
 ```
 
-- `card_cubeModel` · line 3005 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.card_cubeRotation_fixed` · line 3028 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_cubeModel (n : ℕ) : (cubeModel n).card=markedCount n
+OMA.S_oeis_a197988.card_cubeRotation_fixed (n : ℕ) :
+  {t ∈ OMA.S_oeis_a197988.cubeModel n | OMA.S_oeis_a197988.cubeRotation t = t}.card = n
 ```
 
-- `cubeRotation_mem` · line 3016 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.cube_naive_reflection_three` · line 3052 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cubeRotation_mem {n : ℕ} {t : ℕ×ℕ×ℕ} (ht : t ∈ cubeModel n) :
-    cubeRotation t ∈ cubeModel n
+OMA.S_oeis_a197988.cube_naive_reflection_three : {t ∈ OMA.S_oeis_a197988.cubeModel 3 | (t.1, t.2.2, t.2.1) = t}.card = 6
 ```
 
-- `cubeRotation_cube` · line 3024 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.true_reflection_formula_three` · line 3055 · verified · axioms none
 
 ```lean
-lemma cubeRotation_cube (t : ℕ×ℕ×ℕ) : cubeRotation (cubeRotation (cubeRotation t))=t
+OMA.S_oeis_a197988.true_reflection_formula_three : OMA.S_oeis_a197988.reflectionCount 3 = 2
 ```
 
-- `card_cubeRotation_fixed` · line 3028 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.flip_eq` · line 3067 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_cubeRotation_fixed (n : ℕ) :
-    ((cubeModel n).filter (fun t => cubeRotation t=t)).card=n
+OMA.S_oeis_a197988.RimReverseIsomorphism.flip_eq {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.RimReverseIsomorphism M N) (d : Fin M.size) : self.equiv (M.flip d) = N.flip (self.equiv d)
 ```
 
-- `cube_naive_reflection_three` · line 3052 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.turn_eq` · line 3068 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cube_naive_reflection_three :
-    ((cubeModel 3).filter (fun t => (t.1,t.2.2,t.2.1)=t)).card=6
+OMA.S_oeis_a197988.RimReverseIsomorphism.turn_eq {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.RimReverseIsomorphism M N) (d : Fin M.size) :
+  self.equiv (M.turn d) = (Equiv.symm N.turn) (self.equiv d)
 ```
 
-- `true_reflection_formula_three` · line 3055 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.root_cycle` · line 3069 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma true_reflection_formula_three : reflectionCount 3=2
+OMA.S_oeis_a197988.RimReverseIsomorphism.root_cycle {M N : OMA.S_oeis_a197988.MapData}
+  (self : OMA.S_oeis_a197988.RimReverseIsomorphism M N) :
+  (OMA.S_oeis_a197988.face N).SameCycle (N.flip (self.equiv M.root)) N.root
 ```
 
-- `preserves_degree` · line 3074 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.preserves_degree` · line 3074 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma preserves_degree (d : Fin M.size) : degree M d=degree N (f.equiv d)
+OMA.S_oeis_a197988.RimReverseIsomorphism.preserves_degree {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) (d : Fin M.size) :
+  OMA.S_oeis_a197988.degree M d = OMA.S_oeis_a197988.degree N (f.equiv d)
 ```
 
-- `conjugates_face` · line 3079 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.conjugates_face` · line 3079 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conjugates_face {word : List ℕ} (hN : IsPatch word N) (d : Fin M.size) :
-    N.flip (f.equiv (face M d))=(face N).symm (N.flip (f.equiv d))
+OMA.S_oeis_a197988.RimReverseIsomorphism.conjugates_face {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) {word : List ℕ} (hN : OMA.S_oeis_a197988.IsPatch word N)
+  (d : Fin M.size) :
+  N.flip (f.equiv ((OMA.S_oeis_a197988.face M) d)) = (Equiv.symm (OMA.S_oeis_a197988.face N)) (N.flip (f.equiv d))
 ```
 
-- `maps_outside` · line 3084 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.maps_outside` · line 3084 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_outside {word : List ℕ} (hN : IsPatch word N)
-    {d : Fin M.size} (hd : d ∈ outside M) : N.flip (f.equiv d) ∈ outside N
+OMA.S_oeis_a197988.RimReverseIsomorphism.maps_outside {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) {word : List ℕ} (hN : OMA.S_oeis_a197988.IsPatch word N)
+  {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.outside M) : N.flip (f.equiv d) ∈ OMA.S_oeis_a197988.outside N
 ```
 
-- `maps_breaks` · line 3092 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.maps_breaks` · line 3092 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maps_breaks {word : List ℕ} (hN : IsPatch word N)
-    {d : Fin M.size} (hd : d ∈ breaks M) : N.flip (f.equiv d) ∈ breaks N
+OMA.S_oeis_a197988.RimReverseIsomorphism.maps_breaks {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) {word : List ℕ} (hN : OMA.S_oeis_a197988.IsPatch word N)
+  {d : Fin M.size} (hd : d ∈ OMA.S_oeis_a197988.breaks M) : N.flip (f.equiv d) ∈ OMA.S_oeis_a197988.breaks N
 ```
 
-- `ext` · line 3110 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.ext` · line 3110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ext {word : List ℕ} (hM : IsPatch word M)
-    (g : RimReverseIsomorphism M N) (d : Fin M.size) (hd : f.equiv d=g.equiv d) : f=g
+OMA.S_oeis_a197988.RimReverseIsomorphism.ext {M N : OMA.S_oeis_a197988.MapData}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M N) {word : List ℕ} (hM : OMA.S_oeis_a197988.IsPatch word M)
+  (g : OMA.S_oeis_a197988.RimReverseIsomorphism M N) (d : Fin M.size) (hd : f.equiv d = g.equiv d) : f = g
 ```
 
-- `rim_reverse_count_le_three` · line 3123 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_reverse_count_le_three` · line 3123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_reverse_count_le_three {n : ℕ} {M N : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (hN : IsPatch (boundary n) N) :
-    Nat.card (RimReverseIsomorphism M N) ≤ 3
+OMA.S_oeis_a197988.rim_reverse_count_le_three {n : ℕ} {M N : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (hN : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) N) :
+  Nat.card (OMA.S_oeis_a197988.RimReverseIsomorphism M N) ≤ 3
 ```
 
-- `finite_rim_direct` · line 3137 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_rim_direct` · line 3137 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_rim_direct {word : List ℕ} {M N : MapData} (hM : IsPatch word M) :
-    Finite (RimDirectIsomorphism M N)
+OMA.S_oeis_a197988.finite_rim_direct {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Finite (OMA.S_oeis_a197988.RimDirectIsomorphism M N)
 ```
 
-- `finite_rim_reverse` · line 3143 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.finite_rim_reverse` · line 3143 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_rim_reverse {word : List ℕ} {M N : MapData} (hM : IsPatch word M) :
-    Finite (RimReverseIsomorphism M N)
+OMA.S_oeis_a197988.finite_rim_reverse {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) : Finite (OMA.S_oeis_a197988.RimReverseIsomorphism M N)
 ```
 
-- `signed_isomorphism_count_le_six` · line 3149 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.signed_isomorphism_count_le_six` · line 3149 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma signed_isomorphism_count_le_six {n : ℕ} {M N : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (hN : IsPatch (boundary n) N) :
-    Nat.card (RimDirectIsomorphism M N ⊕ RimReverseIsomorphism M N) ≤ 6
+OMA.S_oeis_a197988.signed_isomorphism_count_le_six {n : ℕ} {M N : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (hN : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) N) :
+  Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M N ⊕ OMA.S_oeis_a197988.RimReverseIsomorphism M N) ≤ 6
 ```
 
-- `isomorphic_iff_signed` · line 3159 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_iff_signed` · line 3159 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_iff_signed {M N : MapData} :
-    Isomorphic M N ↔ Nonempty (RimDirectIsomorphism M N ⊕ RimReverseIsomorphism M N)
+OMA.S_oeis_a197988.isomorphic_iff_signed {M N : OMA.S_oeis_a197988.MapData} :
+  OMA.S_oeis_a197988.Isomorphic M N ↔
+    Nonempty (OMA.S_oeis_a197988.RimDirectIsomorphism M N ⊕ OMA.S_oeis_a197988.RimReverseIsomorphism M N)
 ```
 
-- `reversing_square_at` · line 3177 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reversing_square_at` · line 3177 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reversing_square_at {A : Type*} [Finite A] (p : Equiv.Perm A) (f : A → A)
-    (h : ∀ a, f (p a)=p.symm (f a)) {a : A} (ha : p.SameCycle a (f a)) :
-    f (f a)=a
+OMA.S_oeis_a197988.reversing_square_at.{u_1} {A : Type u_1} [Finite A] (p : Equiv.Perm A) (f : A → A)
+  (h : ∀ (a : A), f (p a) = (Equiv.symm p) (f a)) {a : A} (ha : p.SameCycle a (f a)) : f (f a) = a
 ```
 
-- `rim_reverse_square` · line 3187 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_reverse_square` · line 3187 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_reverse_square {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    (f : RimReverseIsomorphism M M) (d : Fin M.size) : f.equiv (f.equiv d)=d
+OMA.S_oeis_a197988.rim_reverse_square {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) (d : Fin M.size) :
+  f.equiv (f.equiv d) = d
 ```
 
-- `exists_degree_three` · line 3204 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.exists_degree_three` · line 3204 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exists_degree_three {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) : ∃ d : Fin M.size, degree M d=3
+OMA.S_oeis_a197988.exists_degree_three {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) : ∃ d, OMA.S_oeis_a197988.degree M d = 3
 ```
 
-- `rim_reverse_not_direct` · line 3218 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rim_reverse_not_direct` · line 3218 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rim_reverse_not_direct {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimReverseIsomorphism M M) :
-    ¬ (∀ d, f.equiv (M.turn d)=M.turn (f.equiv d))
+OMA.S_oeis_a197988.rim_reverse_not_direct {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) : ¬∀ (d : Fin M.size), f.equiv (M.turn d) = M.turn (f.equiv d)
 ```
 
-- `involutive_card_three_fixed` · line 3235 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.involutive_card_three_fixed` · line 3235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma involutive_card_three_fixed {A : Type*} [Fintype A] (hc : Fintype.card A=3)
-    (p : Equiv.Perm A) (hi : Function.Involutive p) : ∃ a, p a=a
+OMA.S_oeis_a197988.involutive_card_three_fixed.{u_1} {A : Type u_1} [Fintype A] (hc : Fintype.card A = 3)
+  (p : Equiv.Perm A) (hi : Function.Involutive ⇑p) : ∃ a, p a = a
 ```
 
-- `onFaces_involutive` · line 3255 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_involutive` · line 3255 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma onFaces_involutive : Function.Involutive f.onFaces
+OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_involutive {M : OMA.S_oeis_a197988.MapData} {word : List ℕ}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) (hM : OMA.S_oeis_a197988.IsPatch word M) :
+  Function.Involutive ⇑f.onFaces
 ```
 
-- `onFaces_image_orbit` · line 3260 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_image_orbit` · line 3260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma onFaces_image_orbit (d : Fin M.size) :
-    (orbit (face M) d).image f.onFaces=orbit (face M) (f.onFaces d)
+OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_image_orbit {M : OMA.S_oeis_a197988.MapData} {word : List ℕ}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) (hM : OMA.S_oeis_a197988.IsPatch word M) (d : Fin M.size) :
+  Finset.image (⇑f.onFaces) (OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) d) =
+    OMA.S_oeis_a197988.orbit (OMA.S_oeis_a197988.face M) (f.onFaces d)
 ```
 
-- `onFaces_maps_inside` · line 3276 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_maps_inside` · line 3276 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma onFaces_maps_inside {F : Finset (Fin M.size)} (hF : F ∈ inside M) :
-    F.image f.onFaces ∈ inside M
+OMA.S_oeis_a197988.RimReverseIsomorphism.onFaces_maps_inside {M : OMA.S_oeis_a197988.MapData} {word : List ℕ}
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) (hM : OMA.S_oeis_a197988.IsPatch word M) {F : Finset (Fin M.size)}
+  (hF : F ∈ OMA.S_oeis_a197988.inside M) : Finset.image (⇑f.onFaces) F ∈ OMA.S_oeis_a197988.inside M
 ```
 
-- `reflection_fixed_pentagon` · line 3292 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflection_fixed_pentagon` · line 3292 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflection_fixed_pentagon {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    (f : RimReverseIsomorphism M M) :
-    ∃ F ∈ inside M, F.card=5 ∧ F.image f.onFaces=F
+OMA.S_oeis_a197988.reflection_fixed_pentagon {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) :
+  ∃ F ∈ OMA.S_oeis_a197988.inside M, F.card = 5 ∧ Finset.image (⇑f.onFaces) F = F
 ```
 
-- `reversing_boundary_fixed_unique` · line 3326 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reversing_boundary_fixed_unique` · line 3326 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reversing_boundary_fixed_unique {n : ℕ} {M : MapData}
-    (hM : IsPatch (boundary n) M) (f : RimReverseIsomorphism M M)
-    {a b : Fin M.size} (ha : a ∈ outside M) (hb : b ∈ outside M)
-    (hfa : f.onFaces a=a) (hfb : f.onFaces b=b) : a=b
+OMA.S_oeis_a197988.reversing_boundary_fixed_unique {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M)
+  {a b : Fin M.size} (ha : a ∈ OMA.S_oeis_a197988.outside M) (hb : b ∈ OMA.S_oeis_a197988.outside M)
+  (hfa : f.onFaces a = a) (hfb : f.onFaces b = b) : a = b
 ```
 
-- `reflection_unique_axis` · line 3354 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflection_unique_axis` · line 3354 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflection_unique_axis {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) (f : RimReverseIsomorphism M M) :
-    ∃! d : {d // d ∈ breaks M}, f.onFaces d.val=d.val
+OMA.S_oeis_a197988.reflection_unique_axis {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M)
+  (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) : ∃! d, f.onFaces ↑d = ↑d
 ```
 
-- `boundary_vertices_card` · line 3387 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.boundary_vertices_card` · line 3387 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_vertices_card {word : List ℕ} {M : MapData} (hM : IsPatch word M) :
-    (boundaryVertices M).card=(outside M).card
+OMA.S_oeis_a197988.boundary_vertices_card {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) :
+  (OMA.S_oeis_a197988.boundaryVertices M).card = (OMA.S_oeis_a197988.outside M).card
 ```
 
-- `boundary_vertices_subset` · line 3395 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.boundary_vertices_subset` · line 3395 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_vertices_subset (M : MapData) : boundaryVertices M ⊆ orbits M.turn
+OMA.S_oeis_a197988.boundary_vertices_subset (M : OMA.S_oeis_a197988.MapData) :
+  OMA.S_oeis_a197988.boundaryVertices M ⊆ OMA.S_oeis_a197988.orbits M.turn
 ```
 
-- `boundary_le_vertices` · line 3400 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.boundary_le_vertices` · line 3400 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_le_vertices {word : List ℕ} {M : MapData} (hM : IsPatch word M) :
-    (outside M).card ≤ (orbits M.turn).card
+OMA.S_oeis_a197988.boundary_le_vertices {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) :
+  (OMA.S_oeis_a197988.outside M).card ≤ (OMA.S_oeis_a197988.orbits M.turn).card
 ```
 
-- `hexagon_lower_bound` · line 3405 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.hexagon_lower_bound` · line 3405 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma hexagon_lower_bound {n : ℕ} {M : MapData} (hM : IsPatch (boundary n) M) :
-    3*n ≤ 2*((inside M).filter (fun F => F.card=6)).card+4
+OMA.S_oeis_a197988.hexagon_lower_bound {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  3 * n ≤ 2 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 4
 ```
 
-- `interior_vertices_count` · line 3411 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.interior_vertices_count` · line 3411 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interior_vertices_count {n : ℕ} {M : MapData} (hM : IsPatch (boundary n) M) :
-    (interiorVertices M).card+3*n=2*((inside M).filter (fun F => F.card=6)).card+4
+OMA.S_oeis_a197988.interior_vertices_count {n : ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  (OMA.S_oeis_a197988.interiorVertices M).card + 3 * n = 2 * {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card + 4
 ```
 
-- `zero_hexagons_iff_first` · line 3418 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.zero_hexagons_iff_first` · line 3418 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma zero_hexagons_iff_first {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    ((inside M).filter (fun F => F.card=6)).card=0 ↔ n=1
+OMA.S_oeis_a197988.zero_hexagons_iff_first {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  {F ∈ OMA.S_oeis_a197988.inside M | F.card = 6}.card = 0 ↔ n = 1
 ```
 
-- `reflectionPairs_early` · line 3444 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflectionPairs_early` · line 3444 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflectionPairs_early {n h : ℕ} (hh : h<n) (he : 3*h<n) :
-    (reflectionPairs n h).card=2*h+1
+OMA.S_oeis_a197988.reflectionPairs_early {n h : ℕ} (hh : h < n) (he : 3 * h < n) :
+  (OMA.S_oeis_a197988.reflectionPairs n h).card = 2 * h + 1
 ```
 
-- `reflectionPairs_late` · line 3452 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflectionPairs_late` · line 3452 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflectionPairs_late {n h : ℕ} (hh : h<n) (he : n≤3*h) :
-    (reflectionPairs n h).card=n-h-(if (n+h)%2=0 then 1 else 0)
+OMA.S_oeis_a197988.reflectionPairs_late {n h : ℕ} (hh : h < n) (he : n ≤ 3 * h) :
+  (OMA.S_oeis_a197988.reflectionPairs n h).card = n - h - if (n + h) % 2 = 0 then 1 else 0
 ```
 
-- `firstReflectionCount_early` · line 3466 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.firstReflectionCount_early` · line 3466 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma firstReflectionCount_early {n h : ℕ} (hh : h<n) (he : 3*h<n) :
-    firstReflectionCount n h=2*h+1+(if (n+h)%2=0 then n+h else 0)
+OMA.S_oeis_a197988.firstReflectionCount_early {n h : ℕ} (hh : h < n) (he : 3 * h < n) :
+  OMA.S_oeis_a197988.firstReflectionCount n h = 2 * h + 1 + if (n + h) % 2 = 0 then n + h else 0
 ```
 
-- `firstReflectionCount_late` · line 3472 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.firstReflectionCount_late` · line 3472 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma firstReflectionCount_late {n h : ℕ} (hh : h<n) (he : n≤3*h) :
-    firstReflectionCount n h=n-h+(if (n+h)%2=0 then 2*(n-h-1) else 0)
+OMA.S_oeis_a197988.firstReflectionCount_late {n h : ℕ} (hh : h < n) (he : n ≤ 3 * h) :
+  OMA.S_oeis_a197988.firstReflectionCount n h = n - h + if (n + h) % 2 = 0 then 2 * (n - h - 1) else 0
 ```
 
-- `sum_odds_range` · line 3480 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sum_odds_range` · line 3480 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_odds_range (k : ℕ) : (∑ h ∈ Finset.range k, (2*h+1))=k^2
+OMA.S_oeis_a197988.sum_odds_range (k : ℕ) : ∑ h ∈ Finset.range k, (2 * h + 1) = k ^ 2
 ```
 
-- `even_prefix_sum` · line 3485 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.even_prefix_sum` · line 3485 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_prefix_sum (m : ℕ) :
-    (∑ i ∈ Finset.range m, if i%2=0 then i else 0)=((m-1)/2)*((m-1)/2+1)
+OMA.S_oeis_a197988.even_prefix_sum (m : ℕ) :
+  (∑ i ∈ Finset.range m, if i % 2 = 0 then i else 0) = (m - 1) / 2 * ((m - 1) / 2 + 1)
 ```
 
-- `descending_sum` · line 3503 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.descending_sum` · line 3503 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma descending_sum (m : ℕ) : 2*(∑ h ∈ Finset.range m, (m-h))=m*(m+1)
+OMA.S_oeis_a197988.descending_sum (m : ℕ) : 2 * ∑ h ∈ Finset.range m, (m - h) = m * (m + 1)
 ```
 
-- `even_descending_sum` · line 3516 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.even_descending_sum` · line 3516 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_descending_sum (m : ℕ) :
-    (∑ h ∈ Finset.range m, if (m-h)%2=0 then 2*(m-h-1) else 0)=2*(m/2)^2
+OMA.S_oeis_a197988.even_descending_sum (m : ℕ) :
+  (∑ h ∈ Finset.range m, if (m - h) % 2 = 0 then 2 * (m - h - 1) else 0) = 2 * (m / 2) ^ 2
 ```
 
-- `allReflectionStrips_sum` · line 3541 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.allReflectionStrips_sum` · line 3541 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma allReflectionStrips_sum {n : ℕ} (hn : 0<n) :
-    let k
+OMA.S_oeis_a197988.allReflectionStrips_sum {n : ℕ} (hn : 0 < n) :
+  have k := (n + 2) / 3;
+  have L := n - k;
+  have A := (n + k - 1) / 2;
+  have B := (n - 1) / 2;
+  2 * OMA.S_oeis_a197988.allReflectionStrips n + 2 * B * (B + 1) =
+    2 * k ^ 2 + 2 * A * (A + 1) + L * (L + 1) + 4 * (L / 2) ^ 2
 ```
 
-- `allReflectionStrips_closed` · line 3583 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.allReflectionStrips_closed` · line 3583 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma allReflectionStrips_closed (n : ℕ) :
-    2*allReflectionStrips n+2*(n/3)=n*(n+1)+2*(n/2)^2
+OMA.S_oeis_a197988.allReflectionStrips_closed (n : ℕ) :
+  2 * OMA.S_oeis_a197988.allReflectionStrips n + 2 * (n / 3) = n * (n + 1) + 2 * (n / 2) ^ 2
 ```
 
-- `allReflectionStrips_step` · line 3643 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.allReflectionStrips_step` · line 3643 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma allReflectionStrips_step (n : ℕ) :
-    allReflectionStrips (n+1)=allReflectionStrips n+reflectionCount (n+1)
+OMA.S_oeis_a197988.allReflectionStrips_step (n : ℕ) :
+  OMA.S_oeis_a197988.allReflectionStrips (n + 1) =
+    OMA.S_oeis_a197988.allReflectionStrips n + OMA.S_oeis_a197988.reflectionCount (n + 1)
 ```
 
-- `reflectionCount_from_strip_rules` · line 3664 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflectionCount_from_strip_rules` · line 3664 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflectionCount_from_strip_rules {n : ℕ} (hn : 0<n) :
-    allReflectionStrips n-allReflectionStrips (n-1)=reflectionCount n
+OMA.S_oeis_a197988.reflectionCount_from_strip_rules {n : ℕ} (hn : 0 < n) :
+  OMA.S_oeis_a197988.allReflectionStrips n - OMA.S_oeis_a197988.allReflectionStrips (n - 1) =
+    OMA.S_oeis_a197988.reflectionCount n
 ```
 
-- `triangularCount_step` · line 3685 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.triangularCount_step` · line 3685 · verified · axioms `propext`
 
 ```lean
-lemma triangularCount_step (n : ℕ) : triangularCount (n+1)=triangularCount n+n+1
+OMA.S_oeis_a197988.triangularCount_step (n : ℕ) :
+  OMA.S_oeis_a197988.triangularCount (n + 1) = OMA.S_oeis_a197988.triangularCount n + n + 1
 ```
 
-- `compositionCount_step` · line 3689 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.compositionCount_step` · line 3689 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma compositionCount_step (n : ℕ) :
-    compositionCount (n+1)=compositionCount n+2*triangularCount (n+1)
+OMA.S_oeis_a197988.compositionCount_step (n : ℕ) :
+  OMA.S_oeis_a197988.compositionCount (n + 1) =
+    OMA.S_oeis_a197988.compositionCount n + 2 * OMA.S_oeis_a197988.triangularCount (n + 1)
 ```
 
-- `tailTriangleCount_step` · line 3695 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.tailTriangleCount_step` · line 3695 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tailTriangleCount_step (n : ℕ) :
-    tailTriangleCount (n+3)=tailTriangleCount n+triangularCount (n+3)
+OMA.S_oeis_a197988.tailTriangleCount_step (n : ℕ) :
+  OMA.S_oeis_a197988.tailTriangleCount (n + 3) =
+    OMA.S_oeis_a197988.tailTriangleCount n + OMA.S_oeis_a197988.triangularCount (n + 3)
 ```
 
-- `triangularSeries_step` · line 3710 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.triangularSeries_step` · line 3710 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma triangularSeries_step : triangularSeries*(1-X)=linearSeries
+OMA.S_oeis_a197988.triangularSeries_step :
+  OMA.S_oeis_a197988.triangularSeries * (1 - PowerSeries.X) = OMA.S_oeis_a197988.linearSeries
 ```
 
-- `triangularSeries_gf` · line 3724 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.triangularSeries_gf` · line 3724 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma triangularSeries_gf : triangularSeries*(1-X)^3=X
+OMA.S_oeis_a197988.triangularSeries_gf : OMA.S_oeis_a197988.triangularSeries * (1 - PowerSeries.X) ^ 3 = PowerSeries.X
 ```
 
-- `compositionSeries_step` · line 3729 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.compositionSeries_step` · line 3729 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compositionSeries_step : compositionSeries*(1-X)=2*triangularSeries
+OMA.S_oeis_a197988.compositionSeries_step :
+  OMA.S_oeis_a197988.compositionSeries * (1 - PowerSeries.X) = 2 * OMA.S_oeis_a197988.triangularSeries
 ```
 
-- `compositionSeries_gf` · line 3745 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.compositionSeries_gf` · line 3745 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compositionSeries_gf : compositionSeries*(1-X)^4=2*X
+OMA.S_oeis_a197988.compositionSeries_gf :
+  OMA.S_oeis_a197988.compositionSeries * (1 - PowerSeries.X) ^ 4 = 2 * PowerSeries.X
 ```
 
-- `tailTriangleSeries_step` · line 3750 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.tailTriangleSeries_step` · line 3750 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tailTriangleSeries_step : tailTriangleSeries*(1-X^3)=triangularSeries
+OMA.S_oeis_a197988.tailTriangleSeries_step :
+  OMA.S_oeis_a197988.tailTriangleSeries * (1 - PowerSeries.X ^ 3) = OMA.S_oeis_a197988.triangularSeries
 ```
 
-- `tailTriangleSeries_gf` · line 3762 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.tailTriangleSeries_gf` · line 3762 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tailTriangleSeries_gf : tailTriangleSeries*((1-X)^4*(1+X+X^2))=X
+OMA.S_oeis_a197988.tailTriangleSeries_gf :
+  OMA.S_oeis_a197988.tailTriangleSeries * ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+    PowerSeries.X
 ```
 
-- `markedSeries_from_strip_sums` · line 3768 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.markedSeries_from_strip_sums` · line 3768 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma markedSeries_from_strip_sums :
-    markedSeries+(1+2*X+2*X^3+X^4)*tailTriangleSeries=
-      (1+X+X^2)*compositionSeries
+OMA.S_oeis_a197988.markedSeries_from_strip_sums :
+  OMA.S_oeis_a197988.markedSeries +
+      (1 + 2 * PowerSeries.X + 2 * PowerSeries.X ^ 3 + PowerSeries.X ^ 4) * OMA.S_oeis_a197988.tailTriangleSeries =
+    (1 + PowerSeries.X + PowerSeries.X ^ 2) * OMA.S_oeis_a197988.compositionSeries
 ```
 
-- `coeff_tailTriangle_shift` · line 3788 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_tailTriangle_shift` · line 3788 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_tailTriangle_shift (n k : ℕ) :
-    coeff n (tailTriangleSeries*X^k)=(tailTriangleCount (n-k) : ℚ)
+OMA.S_oeis_a197988.coeff_tailTriangle_shift (n k : ℕ) :
+  (PowerSeries.coeff n) (OMA.S_oeis_a197988.tailTriangleSeries * PowerSeries.X ^ k) =
+    ↑(OMA.S_oeis_a197988.tailTriangleCount (n - k))
 ```
 
-- `coeff_composition_shift` · line 3796 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.coeff_composition_shift` · line 3796 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_composition_shift (n k : ℕ) :
-    coeff n (compositionSeries*X^k)=(compositionCount (n-k) : ℚ)
+OMA.S_oeis_a197988.coeff_composition_shift (n k : ℕ) :
+  (PowerSeries.coeff n) (OMA.S_oeis_a197988.compositionSeries * PowerSeries.X ^ k) =
+    ↑(OMA.S_oeis_a197988.compositionCount (n - k))
 ```
 
-- `markedCount_from_strip_sums` · line 3804 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.markedCount_from_strip_sums` · line 3804 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma markedCount_from_strip_sums (n : ℕ) :
-    markedCount n+tailTriangleCount n+2*tailTriangleCount (n-1)+
-        2*tailTriangleCount (n-3)+tailTriangleCount (n-4)=
-      compositionCount n+compositionCount (n-1)+compositionCount (n-2)
+OMA.S_oeis_a197988.markedCount_from_strip_sums (n : ℕ) :
+  OMA.S_oeis_a197988.markedCount n + OMA.S_oeis_a197988.tailTriangleCount n +
+          2 * OMA.S_oeis_a197988.tailTriangleCount (n - 1) +
+        2 * OMA.S_oeis_a197988.tailTriangleCount (n - 3) +
+      OMA.S_oeis_a197988.tailTriangleCount (n - 4) =
+    OMA.S_oeis_a197988.compositionCount n + OMA.S_oeis_a197988.compositionCount (n - 1) +
+      OMA.S_oeis_a197988.compositionCount (n - 2)
 ```
 
-- `weighted_pair_line_count` · line 3819 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.weighted_pair_line_count` · line 3819 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma weighted_pair_line_count (m : ℕ) :
-    ((Finset.range (m+1)).filter (fun k => 0<k ∧ 2*k≤ m)).card+
-      ((Finset.range (m+1)).filter (fun k => 2*k< m)).card=m
+OMA.S_oeis_a197988.weighted_pair_line_count (m : ℕ) :
+  {k ∈ Finset.range (m + 1) | 0 < k ∧ 2 * k ≤ m}.card + {k ∈ Finset.range (m + 1) | 2 * k < m}.card = m
 ```
 
-- `rectangle_coordinates` · line 3833 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.rectangle_coordinates` · line 3833 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rectangle_coordinates (N A B k l : ℕ) (hAB : A+B=3*N) :
-    (2*k+l≤A ∧ k+2*l≤B ∧ (2*k+l)%3=A%3) ↔
-      ∃! t : ℕ×ℕ, k+l+t.1+t.2=N ∧ 2*k+l+3*t.1=A
+OMA.S_oeis_a197988.rectangle_coordinates (N A B k l : ℕ) (hAB : A + B = 3 * N) :
+  2 * k + l ≤ A ∧ k + 2 * l ≤ B ∧ (2 * k + l) % 3 = A % 3 ↔ ∃! t, k + l + t.1 + t.2 = N ∧ 2 * k + l + 3 * t.1 = A
 ```
 
-- `reverse_turn_inverse` · line 3855 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reverse_turn_inverse` · line 3855 · verified · axioms `Quot.sound`
 
 ```lean
-lemma reverse_turn_inverse {M N : MapData} (e : Fin M.size ≃ Fin N.size)
-    (ht : ∀ d, e (M.turn d)=N.turn.symm (e d)) (d : Fin M.size) :
-    e (M.turn.symm d)=N.turn (e d)
+OMA.S_oeis_a197988.reverse_turn_inverse {M N : OMA.S_oeis_a197988.MapData} (e : Fin M.size ≃ Fin N.size)
+  (ht : ∀ (d : Fin M.size), e (M.turn d) = (Equiv.symm N.turn) (e d)) (d : Fin M.size) :
+  e ((Equiv.symm M.turn) d) = N.turn (e d)
 ```
 
-- `reverse_face_map` · line 3862 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reverse_face_map` · line 3862 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reverse_face_map {M N : MapData} {word : List ℕ} (hN : IsPatch word N)
-    (e : Fin M.size ≃ Fin N.size)
-    (hf : ∀ d, e (M.flip d)=N.flip (e d))
-    (ht : ∀ d, e (M.turn d)=N.turn.symm (e d)) (d : Fin M.size) :
-    N.flip (e (face M d))=(face N).symm (N.flip (e d))
+OMA.S_oeis_a197988.reverse_face_map {M N : OMA.S_oeis_a197988.MapData} {word : List ℕ}
+  (hN : OMA.S_oeis_a197988.IsPatch word N) (e : Fin M.size ≃ Fin N.size)
+  (hf : ∀ (d : Fin M.size), e (M.flip d) = N.flip (e d))
+  (ht : ∀ (d : Fin M.size), e (M.turn d) = (Equiv.symm N.turn) (e d)) (d : Fin M.size) :
+  N.flip (e ((OMA.S_oeis_a197988.face M) d)) = (Equiv.symm (OMA.S_oeis_a197988.face N)) (N.flip (e d))
 ```
 
-- `isomorphic_refl` · line 3898 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_refl` · line 3898 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_refl (M : MapData) : Isomorphic M M
+OMA.S_oeis_a197988.isomorphic_refl (M : OMA.S_oeis_a197988.MapData) : OMA.S_oeis_a197988.Isomorphic M M
 ```
 
-- `isomorphic_symm` · line 3901 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_symm` · line 3901 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_symm {word : List ℕ} {M N : MapData} (hM : IsPatch word M)
-    (h : Isomorphic M N) : Isomorphic N M
+OMA.S_oeis_a197988.isomorphic_symm {word : List ℕ} {M N : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (h : OMA.S_oeis_a197988.Isomorphic M N) : OMA.S_oeis_a197988.Isomorphic N M
 ```
 
-- `isomorphic_trans` · line 3907 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.isomorphic_trans` · line 3907 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isomorphic_trans {word : List ℕ} {M N P : MapData}
-    (hP : IsPatch word P) (hMN : Isomorphic M N) (hNP : Isomorphic N P) :
-    Isomorphic M P
+OMA.S_oeis_a197988.isomorphic_trans {word : List ℕ} {M N P : OMA.S_oeis_a197988.MapData}
+  (hP : OMA.S_oeis_a197988.IsPatch word P) (hMN : OMA.S_oeis_a197988.Isomorphic M N)
+  (hNP : OMA.S_oeis_a197988.Isomorphic N P) : OMA.S_oeis_a197988.Isomorphic M P
 ```
 
-- `patch_isomorphic_equivalence` · line 3945 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.patch_isomorphic_equivalence` · line 3945 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma patch_isomorphic_equivalence (word : List ℕ) :
-    Equivalence (fun M N : {M // IsPatch word M} => Isomorphic M.val N.val)
+OMA.S_oeis_a197988.patch_isomorphic_equivalence (word : List ℕ) :
+  Equivalence fun M N => OMA.S_oeis_a197988.Isomorphic ↑M ↑N
 ```
 
-- `class_eq_iff_isomorphic` · line 3950 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.class_eq_iff_isomorphic` · line 3950 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma class_eq_iff_isomorphic {word : List ℕ} (M N : {M // IsPatch word M}) :
-    (Quot.mk _ M : Classes word)=Quot.mk _ N ↔ Isomorphic M.val N.val
+OMA.S_oeis_a197988.class_eq_iff_isomorphic {word : List ℕ} (M N : { M // OMA.S_oeis_a197988.IsPatch word M }) :
+  Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) M =
+      Quot.mk (fun P Q => OMA.S_oeis_a197988.Isomorphic ↑P ↑Q) N ↔
+    OMA.S_oeis_a197988.Isomorphic ↑M ↑N
 ```
 
-- `direct_aut_count_one_or_three` · line 4013 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.direct_aut_count_one_or_three` · line 4013 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma direct_aut_count_one_or_three {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    Nat.card (RimDirectIsomorphism M M)=1 ∨ Nat.card (RimDirectIsomorphism M M)=3
+OMA.S_oeis_a197988.direct_aut_count_one_or_three {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M) = 1 ∨
+    Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M) = 3
 ```
 
-- `reverse_aut_count_if_nonempty` · line 4074 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reverse_aut_count_if_nonempty` · line 4074 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reverse_aut_count_if_nonempty {word : List ℕ} {M : MapData} (hM : IsPatch word M)
-    (f : RimReverseIsomorphism M M) :
-    Nat.card (RimReverseIsomorphism M M)=Nat.card (RimDirectIsomorphism M M)
+OMA.S_oeis_a197988.reverse_aut_count_if_nonempty {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) :
+  Nat.card (OMA.S_oeis_a197988.RimReverseIsomorphism M M) = Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M)
 ```
 
-- `signed_aut_count_cases` · line 4091 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.signed_aut_count_cases` · line 4091 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma signed_aut_count_cases {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    let c
+OMA.S_oeis_a197988.signed_aut_count_cases {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  have c := Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M ⊕ OMA.S_oeis_a197988.RimReverseIsomorphism M M);
+  c = 1 ∨ c = 2 ∨ c = 3 ∨ c = 6
 ```
 
-- `automorphism_profile_cases` · line 4109 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.automorphism_profile_cases` · line 4109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma automorphism_profile_cases {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    let d
+OMA.S_oeis_a197988.automorphism_profile_cases {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  have d := Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M);
+  have r := Nat.card (OMA.S_oeis_a197988.RimReverseIsomorphism M M);
+  d = 1 ∧ r = 0 ∨ d = 1 ∧ r = 1 ∨ d = 3 ∧ r = 0 ∨ d = 3 ∧ r = 3
 ```
 
-- `automorphism_weight_balance` · line 4125 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.automorphism_weight_balance` · line 4125 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma automorphism_weight_balance {n : ℕ} {M : MapData} (hn : 0<n)
-    (hM : IsPatch (boundary n) M) :
-    let d
+OMA.S_oeis_a197988.automorphism_weight_balance {n : ℕ} {M : OMA.S_oeis_a197988.MapData} (hn : 0 < n)
+  (hM : OMA.S_oeis_a197988.IsPatch (OMA.S_oeis_a197988.boundary n) M) :
+  have d := Nat.card (OMA.S_oeis_a197988.RimDirectIsomorphism M M);
+  have r := Nat.card (OMA.S_oeis_a197988.RimReverseIsomorphism M M);
+  6 / (d + r) + 3 * (2 * r / (d + r)) + 2 * (3 * (d - 1) / (d + r)) = 6
 ```
 
-- `class_weight_balance` · line 4170 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.class_weight_balance` · line 4170 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma class_weight_balance {n : ℕ} (hn : 0<n) (c : Classes (boundary n)) :
-    markedWeight n c+3*reflectionWeight n c+2*rotationWeight n c=6
+OMA.S_oeis_a197988.class_weight_balance {n : ℕ} (hn : 0 < n)
+  (c : OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) :
+  OMA.S_oeis_a197988.markedWeight n c + 3 * OMA.S_oeis_a197988.reflectionWeight n c +
+      2 * OMA.S_oeis_a197988.rotationWeight n c =
+    6
 ```
 
-- `weighted_class_count` · line 4174 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.weighted_class_count` · line 4174 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma weighted_class_count {n : ℕ} (hn : 0<n) [Finite (Classes (boundary n))] :
-    6*Nat.card (Classes (boundary n))=
-      weightedMarkedTotal n+3*weightedReflectionTotal n+2*weightedRotationTotal n
+OMA.S_oeis_a197988.weighted_class_count {n : ℕ} (hn : 0 < n)
+  [Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))] :
+  6 * Nat.card (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)) =
+    OMA.S_oeis_a197988.weightedMarkedTotal n + 3 * OMA.S_oeis_a197988.weightedReflectionTotal n +
+      2 * OMA.S_oeis_a197988.weightedRotationTotal n
 ```
 
-- `main_of_symmetry_sums` · line 4185 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.main_of_symmetry_sums` · line 4185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_of_symmetry_sums
-    (hfinite : ∀ n : ℕ, 0<n → Finite (Classes (boundary n)))
-    (hm : ∀ n (hn : 0<n), letI := hfinite n hn; weightedMarkedTotal n=markedCount n)
-    (hr : ∀ n (hn : 0<n), letI := hfinite n hn; weightedReflectionTotal n=reflectionCount n)
-    (hz : ∀ n (hn : 0<n), letI := hfinite n hn; weightedRotationTotal n=n) :
-    (∀ n : ℕ, 0<n → Finite (Classes (boundary n))) ∧
-    series * ((1-PowerSeries.X)^4 * (1+PowerSeries.X)^2 * (1+PowerSeries.X+PowerSeries.X^2)) =
-      (PowerSeries.X^7+PowerSeries.X^5+PowerSeries.X^4+2*PowerSeries.X^3+2*PowerSeries.X+1)*PowerSeries.X
+OMA.S_oeis_a197988.main_of_symmetry_sums
+  (hfinite : ∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n)))
+  (hm : ∀ (n : ℕ) (hn : 0 < n), OMA.S_oeis_a197988.weightedMarkedTotal n = OMA.S_oeis_a197988.markedCount n)
+  (hr : ∀ (n : ℕ) (hn : 0 < n), OMA.S_oeis_a197988.weightedReflectionTotal n = OMA.S_oeis_a197988.reflectionCount n)
+  (hz : ∀ (n : ℕ) (hn : 0 < n), OMA.S_oeis_a197988.weightedRotationTotal n = n) :
+  (∀ (n : ℕ), 0 < n → Finite (OMA.S_oeis_a197988.Classes (OMA.S_oeis_a197988.boundary n))) ∧
+    OMA.S_oeis_a197988.series *
+        ((1 - PowerSeries.X) ^ 4 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) =
+      (PowerSeries.X ^ 7 + PowerSeries.X ^ 5 + PowerSeries.X ^ 4 + 2 * PowerSeries.X ^ 3 + 2 * PowerSeries.X + 1) *
+        PowerSeries.X
 ```
 
-- `boundary_curvature` · line 4210 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.boundary_curvature` · line 4210 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_curvature (p : ℕ) (word : List ℕ) (M : MapData)
-    (hflip : ∀ d, M.flip (M.flip d)=d ∧ M.flip d≠d)
-    (heuler : (orbits M.turn).card+(orbits (face M)).card=M.size/2+2)
-    (hsimple : ∀ d e, (face M).SameCycle d e → M.turn.SameCycle d e → d=e)
-    (hdegree : ∀ d, degree M d=3 ∨ (degree M d=2 ∧ ∃ e ∈ outside M, M.turn.SameCycle d e))
-    (hfaces : ∀ F ∈ inside M, F.card=5 ∨ F.card=6)
-    (hpent : ((inside M).filter (fun F => F.card=5)).card=p)
-    (d : Fin M.size) (hd : d ∈ outside M)
-    (hword : boundaryWord M d=word ∨ boundaryWord M d=word.reverse) :
-    2*word.count 2+p=word.length+6
+OMA.S_oeis_a197988.boundary_curvature (p : ℕ) (word : List ℕ) (M : OMA.S_oeis_a197988.MapData)
+  (hflip : ∀ (d : Fin M.size), M.flip (M.flip d) = d ∧ M.flip d ≠ d)
+  (heuler :
+    (OMA.S_oeis_a197988.orbits M.turn).card + (OMA.S_oeis_a197988.orbits (OMA.S_oeis_a197988.face M)).card =
+      M.size / 2 + 2)
+  (hsimple : ∀ (d e : Fin M.size), (OMA.S_oeis_a197988.face M).SameCycle d e → M.turn.SameCycle d e → d = e)
+  (hdegree :
+    ∀ (d : Fin M.size),
+      OMA.S_oeis_a197988.degree M d = 3 ∨
+        OMA.S_oeis_a197988.degree M d = 2 ∧ ∃ e ∈ OMA.S_oeis_a197988.outside M, M.turn.SameCycle d e)
+  (hfaces : ∀ F ∈ OMA.S_oeis_a197988.inside M, F.card = 5 ∨ F.card = 6)
+  (hpent : {F ∈ OMA.S_oeis_a197988.inside M | F.card = 5}.card = p) (d : Fin M.size)
+  (hd : d ∈ OMA.S_oeis_a197988.outside M)
+  (hword : OMA.S_oeis_a197988.boundaryWord M d = word ∨ OMA.S_oeis_a197988.boundaryWord M d = word.reverse) :
+  2 * List.count 2 word + p = word.length + 6
 ```
 
-- `side_degree_excess` · line 4258 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.side_degree_excess` · line 4258 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma side_degree_excess (s : ℕ) : 2*(side s).count 2=(side s).length+1
+OMA.S_oeis_a197988.side_degree_excess (s : ℕ) :
+  2 * List.count 2 (OMA.S_oeis_a197988.side s) = (OMA.S_oeis_a197988.side s).length + 1
 ```
 
-- `sides_degree_excess` · line 4262 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.sides_degree_excess` · line 4262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sides_degree_excess (ss : List ℕ) :
-    2*(ss.flatMap side).count 2=(ss.flatMap side).length+ss.length
+OMA.S_oeis_a197988.sides_degree_excess (ss : List ℕ) :
+  2 * List.count 2 (List.flatMap OMA.S_oeis_a197988.side ss) =
+    (List.flatMap OMA.S_oeis_a197988.side ss).length + ss.length
 ```
 
-- `pentagons_plus_sides` · line 4271 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.pentagons_plus_sides` · line 4271 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pentagons_plus_sides (p : ℕ) (ss : List ℕ)
-    (h : 2*(ss.flatMap side).count 2+p=(ss.flatMap side).length+6) :
-    p+ss.length=6
+OMA.S_oeis_a197988.pentagons_plus_sides (p : ℕ) (ss : List ℕ)
+  (h :
+    2 * List.count 2 (List.flatMap OMA.S_oeis_a197988.side ss) + p =
+      (List.flatMap OMA.S_oeis_a197988.side ss).length + 6) :
+  p + ss.length = 6
 ```
 
-- `involutive_odd_fixed` · line 4285 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.involutive_odd_fixed` · line 4285 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma involutive_odd_fixed {A : Type*} [Fintype A] (p : Equiv.Perm A)
-    (hi : Function.Involutive p) (hc : Odd (Fintype.card A)) : ∃ a, p a=a
+OMA.S_oeis_a197988.involutive_odd_fixed.{u_1} {A : Type u_1} [Fintype A] (p : Equiv.Perm A)
+  (hi : Function.Involutive ⇑p) (hc : Odd (Fintype.card A)) : ∃ a, p a = a
 ```
 
-- `reversing_odd_cycle_fixed_unique` · line 4295 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reversing_odd_cycle_fixed_unique` · line 4295 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reversing_odd_cycle_fixed_unique {A : Type*} [Fintype A] [DecidableEq A]
-    (p q : Equiv.Perm A) (S : Finset A)
-    (hp : p.IsCycleOn (S:Set A)) (hq : Function.Involutive q)
-    (hcomm : ∀ a, q (p a)=p.symm (q a))
-    (hmap : ∀ a ∈ S, q a ∈ S) (hodd : Odd S.card) :
-    ∃! a : {a // a ∈ S}, q a.val=a.val
+OMA.S_oeis_a197988.reversing_odd_cycle_fixed_unique.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (p q : Equiv.Perm A) (S : Finset A) (hp : p.IsCycleOn ↑S) (hq : Function.Involutive ⇑q)
+  (hcomm : ∀ (a : A), q (p a) = (Equiv.symm p) (q a)) (hmap : ∀ a ∈ S, q a ∈ S) (hodd : Odd S.card) : ∃! a, q ↑a = ↑a
 ```
 
-- `reflection_pentagon_unique_axis_dart` · line 4330 · unverified · axioms unavailable
+- `OMA.S_oeis_a197988.reflection_pentagon_unique_axis_dart` · line 4330 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflection_pentagon_unique_axis_dart {word : List ℕ} {M : MapData}
-    (hM : IsPatch word M) (f : RimReverseIsomorphism M M)
-    {F : Finset (Fin M.size)} (hF : F ∈ inside M) (h5 : F.card=5)
-    (hfix : F.image f.onFaces=F) :
-    ∃! d : {d // d ∈ F}, f.onFaces d.val=d.val
+OMA.S_oeis_a197988.reflection_pentagon_unique_axis_dart {word : List ℕ} {M : OMA.S_oeis_a197988.MapData}
+  (hM : OMA.S_oeis_a197988.IsPatch word M) (f : OMA.S_oeis_a197988.RimReverseIsomorphism M M) {F : Finset (Fin M.size)}
+  (hF : F ∈ OMA.S_oeis_a197988.inside M) (h5 : F.card = 5) (hfix : Finset.image (⇑f.onFaces) F = F) :
+  ∃! d, f.onFaces ↑d = ↑d
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a197988.lean`](unfiled/oeis-a197988.lean) · unfiled · Proof attempt for A197988: Number of isomorphism classes of nanocones with 3 pentagons and a symmetric boundary of length n. · `type_of% @OMA.S_oeis_a197988.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

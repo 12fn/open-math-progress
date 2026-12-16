@@ -1,0 +1,24 @@
+import Btail
+open Finset Filter Real ArithmeticFunction
+#check Finset.sum_insert
+#check Finset.sum_sq_le_sq_sum_of_nonneg
+#check Finset.single_le_sum
+#check Finset.sum_le_card_nsmul
+#check Finset.sum_le_card_nsmul_of_le
+#check Finset.sum_add_distrib
+#check Finset.sum_union_inter
+#check Finset.insert_inter_of_mem
+#check Finset.insert_inter_of_notMem
+#check Finset.inter_insert_of_mem
+#check Finset.inter_insert_of_notMem
+#check Finset.inter_subset_inter
+#check Finset.inter_subset_left
+#check Finset.inter_subset_right
+#check Finset.sum_product
+#check Finset.induction_on
+#check Finset.sum_fiberwise
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.exists_le_of_sum_le
+#check Finset.card_biUnion_le
+#check Nat.sqrt_le
+#check Nat.lt_sqrt

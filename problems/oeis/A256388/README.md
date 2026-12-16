@@ -42,3 +42,7 @@ DEAD END: the even-n core is a prime-pattern existence problem. For each even n 
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a256388.lean`](unfiled/oeis-a256388.lean) · unfiled · Proof attempt for A256388: Numbers n such that a single prime is the arithmetic mean of 2 semiprimes whose difference is 2*n. · `type_of% @OMA.S_oeis_a256388.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

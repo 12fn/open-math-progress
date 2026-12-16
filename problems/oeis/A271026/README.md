@@ -34,4 +34,8 @@ No surviving summary.
 
 ## Lemma index
 
-No Lean declarations published.
+No separate attempt declarations.
+
+## Beaten and unfiled work
+
+- [`oeis-a271026.lean`](unfiled/oeis-a271026.lean) · unfiled · Proof attempt for A271026: Number of ordered ways to write n as x^7 + y^4 + z^3 + w*(3w+1)/2, where x, y, z are nonnegative integers, and w is an integer. · `type_of% @OMA.S_oeis_a271026.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

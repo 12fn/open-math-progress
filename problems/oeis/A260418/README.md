@@ -106,3 +106,7 @@ OMA.S_oeis_a260418.odd_mixed_waring (h : ∀ (n : ℕ), 0 < OMA.S_oeis_a260418.a
   (hN : 20 + 2 * 4704 ^ 4 + 4704 ^ k ≤ N) :
   ∃ A B C U V W, 0 < A ∧ 0 < B ∧ 0 < C ∧ 0 < U ∧ 0 < V ∧ 0 < W ∧ N = A ^ 2 + B ^ 2 + C ^ 4 + U ^ 4 + V ^ 4 + W ^ k
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a260418.lean`](unfiled/oeis-a260418.lean) · unfiled · Proof attempt for A260418: Number of ways to write 12*n+5 as 4*x^4 + 4*y^2 + z^2, where x is a nonnegative integer, and y and z are positive integers. · `type_of% @OMA.S_oeis_a260418.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

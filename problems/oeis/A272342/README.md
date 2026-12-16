@@ -88,3 +88,7 @@ FourBitCubes.BBM_implies_classification : FourBitCubes.BBMCubicConjecture → Fo
 ```lean
 FourBitCubes.classification_iff_BBM : FourBitCubes.Classification ↔ FourBitCubes.BBMCubicConjecture
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a272342.lean`](unfiled/oeis-a272342.lean) · unfiled · Proof attempt for A272342: a(n) = 27*8^n. · `type_of% @OMA.S_oeis_a272342.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

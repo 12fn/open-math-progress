@@ -41,75 +41,72 @@ MixedWaring.waring_of_a266968 proves the implication in Lean. It gives no conver
 
 - 2026-12-13T18:43:57Z · released · 7m
 
-**Lean files.** [`base.lean`](lean/unverified/base.lean), [`check.lean`](lean/unverified/check.lean), [`Salvage.lean`](lean/Salvage.lean)
+**Lean files.** [`base.lean`](lean/base.lean), [`check.lean`](lean/unverified/check.lean), [`Salvage.lean`](lean/Salvage.lean)
 
 ## Lemma index
 
-### [`base.lean`](lean/unverified/base.lean)
+### [`base.lean`](lean/base.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `rep_of_pos` · line 39 · unverified · axioms unavailable
+- `MixedWaring.rep_of_pos` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rep_of_pos {n : ℕ} (h : 0 < a n) : ∃ x y z w, P n x y z w
+MixedWaring.rep_of_pos {n : ℕ} (h : 0 < OMA.S_oeis_a266968.a n) : ∃ x y z w, OMA.S_oeis_a266968.P n x y z w
 ```
 
-- `scale` · line 47 · unverified · axioms unavailable
+- `MixedWaring.scale` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scale {n x y z w : ℕ} (h : P n x y z w) :
-    ∃ s c y' x' : ℕ, 0 < s ∧ 0 < c ∧
-      s^2 + c^3 + (y'^4 + y'^4 + x'^5) = M * n + R
+MixedWaring.scale {n x y z w : ℕ} (h : OMA.S_oeis_a266968.P n x y z w) :
+  ∃ s c y' x', 0 < s ∧ 0 < c ∧ s ^ 2 + c ^ 3 + (y' ^ 4 + y' ^ 4 + x' ^ 5) = MixedWaring.M * n + MixedWaring.R
 ```
 
-- `eleventh_root` · line 56 · unverified · axioms unavailable
+- `MixedWaring.eleventh_root` · line 56 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem eleventh_root {m : ℕ} (ho : Odd m) :
-    ∃ u : ℕ, 0 < u ∧ u ≤ 2*M ∧ u^11 ≡ m [MOD M]
+MixedWaring.eleventh_root {m : ℕ} (ho : Odd m) : ∃ u, 0 < u ∧ u ≤ 2 * MixedWaring.M ∧ u ^ 11 ≡ m [MOD MixedWaring.M]
 ```
 
-- `fourth_terms` · line 76 · unverified · axioms unavailable
+- `MixedWaring.fourth_terms` · line 76 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fourth_terms (t y : ℕ) (ht : 0 < t) :
-    ∃ p b : ℕ, 0 < p ∧ 0 < b ∧
-      y^4 + y^4 + (D*t^20)^11 = p^4 + p^4 + ((3*A)^4*b^5*t^20)^11
+MixedWaring.fourth_terms (t y : ℕ) (ht : 0 < t) :
+  ∃ p b,
+    0 < p ∧
+      0 < b ∧
+        y ^ 4 + y ^ 4 + (MixedWaring.D * t ^ 20) ^ 11 = p ^ 4 + p ^ 4 + ((3 * MixedWaring.A) ^ 4 * b ^ 5 * t ^ 20) ^ 11
 ```
 
-- `fifth_term` · line 90 · unverified · axioms unavailable
+- `MixedWaring.fifth_term` · line 90 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fifth_term (t b x : ℕ) (ht : 0 < t) (hb : 0 < b) :
-    ∃ q v : ℕ, 0 < q ∧ 0 < v ∧
-      x^5 + ((3*A)^4*b^5*t^20)^11 = q^5 + v^11
+MixedWaring.fifth_term (t b x : ℕ) (ht : 0 < t) (hb : 0 < b) :
+  ∃ q v, 0 < q ∧ 0 < v ∧ x ^ 5 + ((3 * MixedWaring.A) ^ 4 * b ^ 5 * t ^ 20) ^ 11 = q ^ 5 + v ^ 11
 ```
 
-- `split_large` · line 104 · unverified · axioms unavailable
+- `MixedWaring.split_large` · line 104 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem split_large (N : ℕ) (hN : threshold ≤ N) :
-    ∃ t u n : ℕ, 0 < t ∧ 0 < u ∧ 1 < n ∧
-      M*n + R + (D*t^20)^11 + u^11 = N
+MixedWaring.split_large (N : ℕ) (hN : MixedWaring.threshold ≤ N) :
+  ∃ t u n, 0 < t ∧ 0 < u ∧ 1 < n ∧ MixedWaring.M * n + MixedWaring.R + (MixedWaring.D * t ^ 20) ^ 11 + u ^ 11 = N
 ```
 
-- `waring_of_positivity` · line 135 · unverified · axioms unavailable
+- `MixedWaring.waring_of_positivity` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem waring_of_positivity (h : ∀ n : ℕ, 1 < n → 0 < a n) : Waring234451111
+MixedWaring.waring_of_positivity (h : ∀ (n : ℕ), 1 < n → 0 < OMA.S_oeis_a266968.a n) : MixedWaring.Waring234451111
 ```
 
-- `waring_of_a266968` · line 146 · unverified · axioms unavailable
+- `MixedWaring.waring_of_a266968` · line 146 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem waring_of_a266968 (h : ∀ n : ℕ, (1 < n → 0 < a n) ∧ (a n = 1 →
-      n ∈ ({2, 6, 7, 14, 21, 22, 26, 41, 51, 184, 189, 206, 225, 229, 526, 708} : Finset ℕ))) :
-    Waring234451111
+MixedWaring.waring_of_a266968
+  (h :
+    ∀ (n : ℕ),
+      (1 < n → 0 < OMA.S_oeis_a266968.a n) ∧
+        (OMA.S_oeis_a266968.a n = 1 → n ∈ {2, 6, 7, 14, 21, 22, 26, 41, 51, 184, 189, 206, 225, 229, 526, 708})) :
+  MixedWaring.Waring234451111
 ```
 
 ### [`check.lean`](lean/unverified/check.lean)
@@ -118,7 +115,7 @@ theorem waring_of_a266968 (h : ∀ n : ℕ, (1 < n → 0 < a n) ∧ (a n = 1 →
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.ModEq.add_modEq_left`
 
 No named theorems or lemmas found.
 
@@ -186,3 +183,7 @@ MixedWaring.waring_of_a266968
         (OMA.S_oeis_a266968.a n = 1 → n ∈ {2, 6, 7, 14, 21, 22, 26, 41, 51, 184, 189, 206, 225, 229, 526, 708})) :
   MixedWaring.Waring_2_3_4_4_5_11_11
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a266968.lean`](unfiled/oeis-a266968.lean) · unfiled · Proof attempt for A266968: Number of ordered ways to write n as x^5+y^4+z^3+w*(w+1)/2, where x, y, z and w are nonnegative integers with z > 0 and w > 0. · `type_of% @OMA.S_oeis_a266968.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

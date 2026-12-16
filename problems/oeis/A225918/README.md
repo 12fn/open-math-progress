@@ -40,95 +40,89 @@ No new lemmas or proof are submitted.
 - 2026-12-09T07:40:02Z · dropped-by-review · verbatim copy of another contributor's fork proof (JinhyeokYun); not ours to send
 - 2026-12-09T07:42:09Z · released · 0m
 
-**Lean files.** [`Bridge.lean`](lean/unverified/Bridge.lean), [`Salvage.lean`](lean/Salvage.lean)
+**Lean files.** [`Bridge.lean`](lean/Bridge.lean), [`Salvage.lean`](lean/Salvage.lean)
 
 ## Lemma index
 
-### [`Bridge.lean`](lean/unverified/Bridge.lean)
+### [`Bridge.lean`](lean/Bridge.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `harmonic_mono` · line 46 · unverified · axioms unavailable
+- `HarmonicShift.harmonic_mono` · line 46 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem harmonic_mono : Monotone harmonic
+HarmonicShift.harmonic_mono : Monotone harmonic
 ```
 
-- `mass_exists` · line 51 · unverified · axioms unavailable
+- `HarmonicShift.mass_exists` · line 51 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem mass_exists (x : ℕ) (v : ℚ) : ∃ k, v < mass 6 x k
+HarmonicShift.mass_exists (x : ℕ) (v : ℚ) : ∃ k, v < OMA.S_oeis_a225918.mass 6 x k
 ```
 
-- `next_spec` · line 68 · unverified · axioms unavailable
+- `HarmonicShift.next_spec` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem next_spec (x : ℕ) (v : ℚ) : v < mass 6 x (next x v)
+HarmonicShift.next_spec (x : ℕ) (v : ℚ) : v < OMA.S_oeis_a225918.mass 6 x (HarmonicShift.next x v)
 ```
 
-- `blocks_step` · line 71 · unverified · axioms unavailable
+- `HarmonicShift.blocks_step` · line 71 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem blocks_step (n : ℕ) :
-    blocks 6 (n+1) =
-    (next (blocks 6 n).1 (blocks 6 n).2,
-      mass 6 (blocks 6 n).1 (next (blocks 6 n).1 (blocks 6 n).2))
+HarmonicShift.blocks_step (n : ℕ) :
+  OMA.S_oeis_a225918.blocks 6 (n + 1) =
+    (HarmonicShift.next (OMA.S_oeis_a225918.blocks 6 n).1 (OMA.S_oeis_a225918.blocks 6 n).2,
+      OMA.S_oeis_a225918.mass 6 (OMA.S_oeis_a225918.blocks 6 n).1
+        (HarmonicShift.next (OMA.S_oeis_a225918.blocks 6 n).1 (OMA.S_oeis_a225918.blocks 6 n).2))
 ```
 
-- `positive` · line 78 · unverified · axioms unavailable
+- `HarmonicShift.positive` · line 78 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem positive (n : ℕ) : 0 < (blocks 6 n).2
+HarmonicShift.positive (n : ℕ) : 0 < (OMA.S_oeis_a225918.blocks 6 n).2
 ```
 
-- `increase` · line 83 · unverified · axioms unavailable
+- `HarmonicShift.increase` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem increase (n : ℕ) : (blocks 6 n).1 ≤ (blocks 6 (n+1)).1
+HarmonicShift.increase (n : ℕ) : (OMA.S_oeis_a225918.blocks 6 n).1 ≤ (OMA.S_oeis_a225918.blocks 6 (n + 1)).1
 ```
 
-- `telescope` · line 93 · unverified · axioms unavailable
+- `HarmonicShift.telescope` · line 93 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem telescope (x y : ℕ) (h : x ≤ y) : mass 6 x y = weight x y
+HarmonicShift.telescope (x y : ℕ) (h : x ≤ y) : OMA.S_oeis_a225918.mass 6 x y = HarmonicShift.weight x y
 ```
 
-- `above` · line 108 · unverified · axioms unavailable
+- `HarmonicShift.above` · line 108 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem above (x y : ℕ) (v : ℚ) (hv : 0 ≤ v) :
-    (v < mass 6 x y) ↔ (v < weight x y)
+HarmonicShift.above (x y : ℕ) (v : ℚ) (hv : 0 ≤ v) : v < OMA.S_oeis_a225918.mass 6 x y ↔ v < HarmonicShift.weight x y
 ```
 
-- `initial` · line 120 · unverified · axioms unavailable
+- `HarmonicShift.initial` · line 120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem initial : next 1 1 = 14
+HarmonicShift.initial : HarmonicShift.next 1 1 = 14
 ```
 
-- `pairs` · line 132 · unverified · axioms unavailable
+- `HarmonicShift.pairs` · line 132 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem pairs (n : ℕ) : OMA.S_oeis_a225921.pairSeq n =
-    ((blocks 6 n).1, (blocks 6 (n+1)).1)
+HarmonicShift.pairs (n : ℕ) :
+  OMA.S_oeis_a225921.pairSeq n = ((OMA.S_oeis_a225918.blocks 6 n).1, (OMA.S_oeis_a225918.blocks 6 (n + 1)).1)
 ```
 
-- `endpoints` · line 152 · unverified · axioms unavailable
+- `HarmonicShift.endpoints` · line 152 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem endpoints (n : ℕ) :
-    OMA.S_oeis_a225921.a (n+1) = (blocks 6 n).1
+HarmonicShift.endpoints (n : ℕ) : OMA.S_oeis_a225921.a (n + 1) = (OMA.S_oeis_a225918.blocks 6 n).1
 ```
 
-- `recurrence` · line 156 · unverified · axioms unavailable
+- `HarmonicShift.recurrence` · line 156 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence (h : linearlyRecurrent 6) :
-    OMA.S_oeis_a225921.RecurrenceStatement
+HarmonicShift.recurrence (h : OMA.S_oeis_a225918.linearlyRecurrent 6) : OMA.S_oeis_a225921.RecurrenceStatement
 ```
 
 ### [`Salvage.lean`](lean/Salvage.lean)

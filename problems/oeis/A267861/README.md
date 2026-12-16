@@ -139,3 +139,7 @@ QuarticRank.small_units {k n : ℕ} (hr : QuarticRank.Rep (List.replicate k 1) n
 QuarticRank.sun_four_of_target (h : QuarticRank.Target) :
   IsLeast QuarticRank.unitRanks 19 ∧ IsLeast QuarticRank.ranks 7 ∧ IsLeast (QuarticRank.ranksWithSum 19) 7
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a267861.lean`](unfiled/oeis-a267861.lean) · unfiled · Proof attempt for A267861: Number of ways to write n as 2*t + u^4 + v^4 + 2*w^4 + 3*x^4 + 4*y^4 + 6*z^4, where t is 0 or 1, and u, v, w, x, y, z are nonnegat · `type_of% @OMA.S_oeis_a267861.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

@@ -101,3 +101,7 @@ A189760Salvage.tail_one {n m : ℕ} (h : A189760Salvage.D^[n] m = 5) : A189760Sa
 ```lean
 A189760Salvage.tail_zero {n m : ℕ} (h : A189760Salvage.D^[n] m = 5) : A189760Salvage.D^[n + 2] m = 0
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a189760.lean`](unfiled/oeis-a189760.lean) · unfiled · Proof attempt for A189760: Least nonnegative number whose n-th arithmetic derivative (A003415) is zero and lower derivatives are nonzero. · `type_of% @OMA.S_oeis_a189760.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

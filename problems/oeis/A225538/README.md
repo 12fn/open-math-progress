@@ -89,144 +89,211 @@ propext, Classical.choice, and Quot.sound.
 
 - 2026-12-09T12:00:51Z · released · 143m
 
-**Lean files.** [`AutomatonCertificate.lean`](lean/unverified/AutomatonCertificate.lean), [`Checks.lean`](lean/unverified/Checks.lean), [`FiniteAutomaton.lean`](lean/unverified/FiniteAutomaton.lean), [`Histogram.lean`](lean/unverified/Histogram.lean), [`Length.lean`](lean/unverified/Length.lean), [`Modular.lean`](lean/unverified/Modular.lean), [`ModularChecks.lean`](lean/unverified/ModularChecks.lean), [`SalvageAudit.lean`](lean/unverified/SalvageAudit.lean), [`Scratch.lean`](lean/unverified/Scratch.lean), [`Segments.lean`](lean/unverified/Segments.lean), [`TenThousand.lean`](lean/unverified/TenThousand.lean), [`Salvage.lean`](lean/Salvage.lean)
+**Lean files.** [`AutomatonCertificate.lean`](lean/AutomatonCertificate.lean), [`Checks.lean`](lean/unverified/Checks.lean), [`FiniteAutomaton.lean`](lean/FiniteAutomaton.lean), [`Histogram.lean`](lean/Histogram.lean), [`Length.lean`](lean/Length.lean), [`Modular.lean`](lean/Modular.lean), [`ModularChecks.lean`](lean/unverified/ModularChecks.lean), [`SalvageAudit.lean`](lean/SalvageAudit.lean), [`Scratch.lean`](lean/Scratch.lean), [`Segments.lean`](lean/Segments.lean), [`TenThousand.lean`](lean/unverified/TenThousand.lean), [`Salvage.lean`](lean/Salvage.lean)
 
 ## Lemma index
 
-### [`AutomatonCertificate.lean`](lean/unverified/AutomatonCertificate.lean)
+### [`AutomatonCertificate.lean`](lean/AutomatonCertificate.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `cols_wrap` · line 47 · unverified · axioms unavailable
+- `AutomatonCertificate.cols_wrap` · line 47 · verified · axioms `propext`
 
 ```lean
-theorem cols_wrap (a b : Nat) (w : Word) :
-    cols (wrap a w b) = wrap (a+b) (cols w) (a+b)
+AutomatonCertificate.cols_wrap (a b : ℕ) (w : AutomatonCertificate.Word) :
+  AutomatonCertificate.cols (AutomatonCertificate.wrap a w b) =
+    AutomatonCertificate.wrap (a + b) (AutomatonCertificate.cols w) (a + b)
 ```
 
-- `cols_bound` · line 52 · unverified · axioms unavailable
+- `AutomatonCertificate.cols_bound` · line 52 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cols_bound {w : Word} (hw : small w) : ∀ s ∈ cols w, s ≤ 18
+AutomatonCertificate.cols_bound {w : AutomatonCertificate.Word} (hw : AutomatonCertificate.small w) (s : ℕ) :
+  s ∈ AutomatonCertificate.cols w → s ≤ 18
 ```
 
-- `add_length` · line 71 · unverified · axioms unavailable
+- `AutomatonCertificate.add_length` · line 71 · verified · axioms `propext`
 
 ```lean
-theorem add_length (p : Nat) (ss : Word) :
-    (addCols p ss).1.length = ss.length
+AutomatonCertificate.add_length (p : ℕ) (ss : AutomatonCertificate.Word) :
+  List.length (AutomatonCertificate.addCols p ss).1 = List.length ss
 ```
 
-- `add_small` · line 78 · unverified · axioms unavailable
+- `AutomatonCertificate.add_small` · line 78 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem add_small (p : Nat) (ss : Word) : small (addCols p ss).1
+AutomatonCertificate.add_small (p : ℕ) (ss : AutomatonCertificate.Word) :
+  AutomatonCertificate.small (AutomatonCertificate.addCols p ss).1
 ```
 
-- `carry_bound` · line 88 · unverified · axioms unavailable
+- `AutomatonCertificate.carry_bound` · line 88 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem carry_bound {p : Nat} (hp : p ≤ 1) (ss : Word)
-    (hs : ∀ s ∈ ss, s ≤ 18) : (addCols p ss).2 ≤ 1
+AutomatonCertificate.carry_bound {p : ℕ} (hp : p ≤ 1) (ss : AutomatonCertificate.Word) (hs : ∀ s ∈ ss, s ≤ 18) :
+  (AutomatonCertificate.addCols p ss).2 ≤ 1
 ```
 
-- `add_append` · line 97 · unverified · axioms unavailable
+- `AutomatonCertificate.add_append` · line 97 · verified · axioms `propext`
 
 ```lean
-theorem add_append (p : Nat) (ss ts : Word) :
-    addCols p (ss ++ ts) =
-      let z
+AutomatonCertificate.add_append (p : ℕ) (ss ts : AutomatonCertificate.Word) :
+  AutomatonCertificate.addCols p (ss ++ ts) =
+    have z := AutomatonCertificate.addCols p ss;
+    have u := AutomatonCertificate.addCols z.2 ts;
+    (z.1 ++ u.1, u.2)
 ```
 
-- `add_value` · line 107 · unverified · axioms unavailable
+- `AutomatonCertificate.add_value` · line 107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem add_value (p : Nat) (ss : Word) :
-    Nat.ofDigits 10 (addCols p ss).1 + 10 ^ ss.length * (addCols p ss).2 =
-      Nat.ofDigits 10 ss + p
+AutomatonCertificate.add_value (p : ℕ) (ss : AutomatonCertificate.Word) :
+  Nat.ofDigits 10 (AutomatonCertificate.addCols p ss).1 + 10 ^ List.length ss * (AutomatonCertificate.addCols p ss).2 =
+    Nat.ofDigits 10 ss + p
 ```
 
-- `decimal_jump` · line 132 · unverified · axioms unavailable
+- `AutomatonCertificate.decimal_jump` · line 132 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decimal_jump (u : Nat) :
-    let w
+AutomatonCertificate.decimal_jump (u : ℕ) :
+  have w := Nat.digits 10 u;
+  have z := AutomatonCertificate.addCols 1 (AutomatonCertificate.cols w);
+  z.2 ≤ 1 ∧ Nat.digits 10 (AutomatonCertificate.jump u) = z.1 ++ (AutomatonCertificate.initial z.2).extra.toList
 ```
 
-- `recognizes_nil` · line 186 · unverified · axioms unavailable
+- `AutomatonCertificate.recognizes_nil` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem recognizes_nil {Q : Type*} (M : Machine Q) (q : Q) :
-    recognizes M q [] = M.even q
+AutomatonCertificate.recognizes_nil.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) :
+  AutomatonCertificate.recognizes M q [] = M.even q
 ```
 
-- `recognizes_singleton` · line 189 · unverified · axioms unavailable
+- `AutomatonCertificate.recognizes_singleton` · line 189 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem recognizes_singleton {Q : Type*} (M : Machine Q) (q : Q) (d : Nat) :
-    recognizes M q [d] = M.odd q d
+AutomatonCertificate.recognizes_singleton.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) (d : ℕ) :
+  AutomatonCertificate.recognizes M q [d] = M.odd q d
 ```
 
-- `recognizes_wrap` · line 192 · unverified · axioms unavailable
+- `AutomatonCertificate.recognizes_wrap` · line 192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem recognizes_wrap {Q : Type*} (M : Machine Q) (q : Q)
-    (a b : Nat) (w : Word) :
-    recognizes M q (wrap a w b) = recognizes M (M.next q (a+b)) w
+AutomatonCertificate.recognizes_wrap.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) (a b : ℕ)
+  (w : AutomatonCertificate.Word) :
+  AutomatonCertificate.recognizes M q (AutomatonCertificate.wrap a w b) =
+    AutomatonCertificate.recognizes M (M.next q (a + b)) w
 ```
 
-- `product_sound` · line 214 · unverified · axioms unavailable
+- `AutomatonCertificate.ProductCertificate.empty` · line 206 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem product_sound {Q : Type*} (M : Machine Q) (R : Q → Frame → Q → Prop)
-    (H : ProductCertificate M R) (w : Word) (hw : small w)
-    (qi qo : Q) (f : Frame) (hf : f.lo ≤ 1) (hr : R qi f qo)
-    (hc : (addCols f.lo (cols w)).2 = f.hi) (ha : recognizes M qi w) :
-    recognizes M qo ((addCols f.lo (cols w)).1 ++ f.extra.toList)
+AutomatonCertificate.ProductCertificate.empty.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q}
+  {R : Q → AutomatonCertificate.Frame → Q → Prop} (self : AutomatonCertificate.ProductCertificate M R) (qi : Q)
+  (f : AutomatonCertificate.Frame) (qo : Q) :
+  R qi f qo → f.lo = f.hi → M.even qi → AutomatonCertificate.recognizes M qo f.extra.toList
 ```
 
-- `jump_recognizes` · line 263 · unverified · axioms unavailable
+- `AutomatonCertificate.ProductCertificate.center` · line 208 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem jump_recognizes {Q : Type*} (M : Machine Q) (R : Q → Frame → Q → Prop)
-    (H : ProductCertificate M R) (start : Q)
-    (hi : ∀ q ≤ 1, R start (initial q) start) (u : Nat)
-    (ha : recognizes M start (Nat.digits 10 u)) :
-    recognizes M start (Nat.digits 10 (jump u))
+AutomatonCertificate.ProductCertificate.center.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q}
+  {R : Q → AutomatonCertificate.Frame → Q → Prop} (self : AutomatonCertificate.ProductCertificate M R) (qi : Q)
+  (f : AutomatonCertificate.Frame) (qo : Q) (d : ℕ) :
+  R qi f qo →
+    d < 10 →
+      (2 * d + f.lo) / 10 = f.hi →
+        M.odd qi d → AutomatonCertificate.recognizes M qo ([(2 * d + f.lo) % 10] ++ f.extra.toList)
 ```
 
-- `safety_sound` · line 278 · unverified · axioms unavailable
+- `AutomatonCertificate.ProductCertificate.edge` · line 210 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem safety_sound {Q : Type*} (M : Machine Q) (S : Q → Prop)
-    (H : SafetyCertificate M S) (w : Word)
-    (hw : ∀ s ∈ cols w, s < 10) (q : Q) (hq : S q) : ¬ recognizes M q w
+AutomatonCertificate.ProductCertificate.edge.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q}
+  {R : Q → AutomatonCertificate.Frame → Q → Prop} (self : AutomatonCertificate.ProductCertificate M R) (qi : Q)
+  (f : AutomatonCertificate.Frame) (qo : Q) (s r : ℕ) :
+  R qi f qo →
+    s ≤ 18 →
+      r ≤ 1 →
+        (s + r) / 10 = f.hi →
+          R (M.next qi s) (AutomatonCertificate.innerFrame f s r) (M.next qo (AutomatonCertificate.outerSum f s r))
 ```
 
-- `all_iterates_have_large_pair` · line 295 · unverified · axioms unavailable
+- `AutomatonCertificate.product_sound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_iterates_have_large_pair {Q : Type*} (M : Machine Q)
-    (R : Q → Frame → Q → Prop) (S : Q → Prop)
-    (H : ProductCertificate M R) (HS : SafetyCertificate M S)
-    (start : Q) (hstart : S start) (hi : ∀ q ≤ 1, R start (initial q) start)
-    (u : Nat) (hu : recognizes M start (Nat.digits 10 u)) :
-    ∀ k, ∃ s ∈ cols (Nat.digits 10 (jump^[k] u)), 10 ≤ s
+AutomatonCertificate.product_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (R : Q → AutomatonCertificate.Frame → Q → Prop) (H : AutomatonCertificate.ProductCertificate M R)
+  (w : AutomatonCertificate.Word) (hw : AutomatonCertificate.small w) (qi qo : Q) (f : AutomatonCertificate.Frame)
+  (hf : f.lo ≤ 1) (hr : R qi f qo) (hc : (AutomatonCertificate.addCols f.lo (AutomatonCertificate.cols w)).2 = f.hi)
+  (ha : AutomatonCertificate.recognizes M qi w) :
+  AutomatonCertificate.recognizes M qo
+    ((AutomatonCertificate.addCols f.lo (AutomatonCertificate.cols w)).1 ++ f.extra.toList)
 ```
 
-- `local_weighted_law_vanishes` · line 314 · unverified · axioms unavailable
+- `AutomatonCertificate.jump_recognizes` · line 263 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem local_weighted_law_vanishes {K : Type*} [CommRing K]
-    (w : Nat → K) (lam : Frame → K) (zeta : K) (phi : Frame → K)
-    (hlow : ∀ s < 10, w s = 0)
-    (H : ∀ f s r, f.lo ≤ 1 → f.hi ≤ 1 → s ≤ 18 → r ≤ 1 → (s+r)/10 = f.hi →
-      w (outerSum f s r) - lam f * w s = phi f - zeta * phi (innerFrame f s r)) :
-    w 15 = 0 ∧ w 16 = 0
+AutomatonCertificate.jump_recognizes.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (R : Q → AutomatonCertificate.Frame → Q → Prop) (H : AutomatonCertificate.ProductCertificate M R) (start : Q)
+  (hi : ∀ q ≤ 1, R start (AutomatonCertificate.initial q) start) (u : ℕ)
+  (ha : AutomatonCertificate.recognizes M start (Nat.digits 10 u)) :
+  AutomatonCertificate.recognizes M start (Nat.digits 10 (AutomatonCertificate.jump u))
+```
+
+- `AutomatonCertificate.SafetyCertificate.next` · line 274 · verified · axioms none
+
+```lean
+AutomatonCertificate.SafetyCertificate.next.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q} {S : Q → Prop}
+  (self : AutomatonCertificate.SafetyCertificate M S) (q : Q) (s : ℕ) : S q → s < 10 → S (M.next q s)
+```
+
+- `AutomatonCertificate.SafetyCertificate.even` · line 275 · verified · axioms none
+
+```lean
+AutomatonCertificate.SafetyCertificate.even.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q} {S : Q → Prop}
+  (self : AutomatonCertificate.SafetyCertificate M S) (q : Q) : S q → ¬M.even q
+```
+
+- `AutomatonCertificate.SafetyCertificate.odd` · line 276 · verified · axioms none
+
+```lean
+AutomatonCertificate.SafetyCertificate.odd.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q} {S : Q → Prop}
+  (self : AutomatonCertificate.SafetyCertificate M S) (q : Q) (d : ℕ) : S q → d < 5 → ¬M.odd q d
+```
+
+- `AutomatonCertificate.safety_sound` · line 278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+AutomatonCertificate.safety_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (S : Q → Prop)
+  (H : AutomatonCertificate.SafetyCertificate M S) (w : AutomatonCertificate.Word)
+  (hw : ∀ s ∈ AutomatonCertificate.cols w, s < 10) (q : Q) (hq : S q) : ¬AutomatonCertificate.recognizes M q w
+```
+
+- `AutomatonCertificate.all_iterates_have_large_pair` · line 295 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+AutomatonCertificate.all_iterates_have_large_pair.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (R : Q → AutomatonCertificate.Frame → Q → Prop) (S : Q → Prop) (H : AutomatonCertificate.ProductCertificate M R)
+  (HS : AutomatonCertificate.SafetyCertificate M S) (start : Q) (hstart : S start)
+  (hi : ∀ q ≤ 1, R start (AutomatonCertificate.initial q) start) (u : ℕ)
+  (hu : AutomatonCertificate.recognizes M start (Nat.digits 10 u)) (k : ℕ) :
+  ∃ s ∈ AutomatonCertificate.cols (Nat.digits 10 (AutomatonCertificate.jump^[k] u)), 10 ≤ s
+```
+
+- `AutomatonCertificate.local_weighted_law_vanishes` · line 314 · verified · axioms `Quot.sound`, `propext`
+
+```lean
+AutomatonCertificate.local_weighted_law_vanishes.{u_1} {K : Type u_1} [CommRing K] (w : ℕ → K)
+  (lam : AutomatonCertificate.Frame → K) (zeta : K) (phi : AutomatonCertificate.Frame → K) (hlow : ∀ s < 10, w s = 0)
+  (H :
+    ∀ (f : AutomatonCertificate.Frame) (s r : ℕ),
+      f.lo ≤ 1 →
+        f.hi ≤ 1 →
+          s ≤ 18 →
+            r ≤ 1 →
+              (s + r) / 10 = f.hi →
+                w (AutomatonCertificate.outerSum f s r) - lam f * w s =
+                  phi f - zeta * phi (AutomatonCertificate.innerFrame f s r)) :
+  w 15 = 0 ∧ w 16 = 0
 ```
 
 ### [`Checks.lean`](lean/unverified/Checks.lean)
@@ -235,392 +302,446 @@ theorem local_weighted_law_vanishes {K : Type*} [CommRing K]
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.iterate_injective`
 
 No named theorems or lemmas found.
 
-### [`FiniteAutomaton.lean`](lean/unverified/FiniteAutomaton.lean)
+### [`FiniteAutomaton.lean`](lean/FiniteAutomaton.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `cols_wrap` · line 47 · unverified · axioms unavailable
+- `AutomatonCertificate.cols_wrap` · line 47 · verified · axioms `propext`
 
 ```lean
-theorem cols_wrap (a b : Nat) (w : Word) :
-    cols (wrap a w b) = wrap (a+b) (cols w) (a+b)
+AutomatonCertificate.cols_wrap (a b : ℕ) (w : AutomatonCertificate.Word) :
+  AutomatonCertificate.cols (AutomatonCertificate.wrap a w b) =
+    AutomatonCertificate.wrap (a + b) (AutomatonCertificate.cols w) (a + b)
 ```
 
-- `cols_bound` · line 52 · unverified · axioms unavailable
+- `AutomatonCertificate.cols_bound` · line 52 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cols_bound {w : Word} (hw : small w) : ∀ s ∈ cols w, s ≤ 18
+AutomatonCertificate.cols_bound {w : AutomatonCertificate.Word} (hw : AutomatonCertificate.small w) (s : ℕ) :
+  s ∈ AutomatonCertificate.cols w → s ≤ 18
 ```
 
-- `add_length` · line 71 · unverified · axioms unavailable
+- `AutomatonCertificate.add_length` · line 71 · verified · axioms `propext`
 
 ```lean
-theorem add_length (p : Nat) (ss : Word) :
-    (addCols p ss).1.length = ss.length
+AutomatonCertificate.add_length (p : ℕ) (ss : AutomatonCertificate.Word) :
+  List.length (AutomatonCertificate.addCols p ss).1 = List.length ss
 ```
 
-- `add_small` · line 78 · unverified · axioms unavailable
+- `AutomatonCertificate.add_small` · line 78 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem add_small (p : Nat) (ss : Word) : small (addCols p ss).1
+AutomatonCertificate.add_small (p : ℕ) (ss : AutomatonCertificate.Word) :
+  AutomatonCertificate.small (AutomatonCertificate.addCols p ss).1
 ```
 
-- `carry_bound` · line 88 · unverified · axioms unavailable
+- `AutomatonCertificate.carry_bound` · line 88 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem carry_bound {p : Nat} (hp : p ≤ 1) (ss : Word)
-    (hs : ∀ s ∈ ss, s ≤ 18) : (addCols p ss).2 ≤ 1
+AutomatonCertificate.carry_bound {p : ℕ} (hp : p ≤ 1) (ss : AutomatonCertificate.Word) (hs : ∀ s ∈ ss, s ≤ 18) :
+  (AutomatonCertificate.addCols p ss).2 ≤ 1
 ```
 
-- `add_append` · line 97 · unverified · axioms unavailable
+- `AutomatonCertificate.add_append` · line 97 · verified · axioms `propext`
 
 ```lean
-theorem add_append (p : Nat) (ss ts : Word) :
-    addCols p (ss ++ ts) =
-      let z
+AutomatonCertificate.add_append (p : ℕ) (ss ts : AutomatonCertificate.Word) :
+  AutomatonCertificate.addCols p (ss ++ ts) =
+    have z := AutomatonCertificate.addCols p ss;
+    have u := AutomatonCertificate.addCols z.2 ts;
+    (z.1 ++ u.1, u.2)
 ```
 
-- `add_value` · line 107 · unverified · axioms unavailable
+- `AutomatonCertificate.add_value` · line 107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem add_value (p : Nat) (ss : Word) :
-    Nat.ofDigits 10 (addCols p ss).1 + 10 ^ ss.length * (addCols p ss).2 =
-      Nat.ofDigits 10 ss + p
+AutomatonCertificate.add_value (p : ℕ) (ss : AutomatonCertificate.Word) :
+  Nat.ofDigits 10 (AutomatonCertificate.addCols p ss).1 + 10 ^ List.length ss * (AutomatonCertificate.addCols p ss).2 =
+    Nat.ofDigits 10 ss + p
 ```
 
-- `decimal_jump` · line 132 · unverified · axioms unavailable
+- `AutomatonCertificate.decimal_jump` · line 132 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decimal_jump (u : Nat) :
-    let w
+AutomatonCertificate.decimal_jump (u : ℕ) :
+  have w := Nat.digits 10 u;
+  have z := AutomatonCertificate.addCols 1 (AutomatonCertificate.cols w);
+  z.2 ≤ 1 ∧ Nat.digits 10 (AutomatonCertificate.jump u) = z.1 ++ (AutomatonCertificate.initial z.2).extra.toList
 ```
 
-- `recognizes_nil` · line 186 · unverified · axioms unavailable
+- `AutomatonCertificate.recognizes_nil` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem recognizes_nil {Q : Type*} (M : Machine Q) (q : Q) :
-    recognizes M q [] = M.even q
+AutomatonCertificate.recognizes_nil.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) :
+  AutomatonCertificate.recognizes M q [] = M.even q
 ```
 
-- `recognizes_singleton` · line 189 · unverified · axioms unavailable
+- `AutomatonCertificate.recognizes_singleton` · line 189 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem recognizes_singleton {Q : Type*} (M : Machine Q) (q : Q) (d : Nat) :
-    recognizes M q [d] = M.odd q d
+AutomatonCertificate.recognizes_singleton.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) (d : ℕ) :
+  AutomatonCertificate.recognizes M q [d] = M.odd q d
 ```
 
-- `recognizes_wrap` · line 192 · unverified · axioms unavailable
+- `AutomatonCertificate.recognizes_wrap` · line 192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem recognizes_wrap {Q : Type*} (M : Machine Q) (q : Q)
-    (a b : Nat) (w : Word) :
-    recognizes M q (wrap a w b) = recognizes M (M.next q (a+b)) w
+AutomatonCertificate.recognizes_wrap.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) (a b : ℕ)
+  (w : AutomatonCertificate.Word) :
+  AutomatonCertificate.recognizes M q (AutomatonCertificate.wrap a w b) =
+    AutomatonCertificate.recognizes M (M.next q (a + b)) w
 ```
 
-- `product_sound` · line 214 · unverified · axioms unavailable
+- `AutomatonCertificate.ProductCertificate.empty` · line 206 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem product_sound {Q : Type*} (M : Machine Q) (R : Q → Frame → Q → Prop)
-    (H : ProductCertificate M R) (w : Word) (hw : small w)
-    (qi qo : Q) (f : Frame) (hf : f.lo ≤ 1) (hr : R qi f qo)
-    (hc : (addCols f.lo (cols w)).2 = f.hi) (ha : recognizes M qi w) :
-    recognizes M qo ((addCols f.lo (cols w)).1 ++ f.extra.toList)
+AutomatonCertificate.ProductCertificate.empty.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q}
+  {R : Q → AutomatonCertificate.Frame → Q → Prop} (self : AutomatonCertificate.ProductCertificate M R) (qi : Q)
+  (f : AutomatonCertificate.Frame) (qo : Q) :
+  R qi f qo → f.lo = f.hi → M.even qi → AutomatonCertificate.recognizes M qo f.extra.toList
 ```
 
-- `jump_recognizes` · line 263 · unverified · axioms unavailable
+- `AutomatonCertificate.ProductCertificate.center` · line 208 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem jump_recognizes {Q : Type*} (M : Machine Q) (R : Q → Frame → Q → Prop)
-    (H : ProductCertificate M R) (start : Q)
-    (hi : ∀ q ≤ 1, R start (initial q) start) (u : Nat)
-    (ha : recognizes M start (Nat.digits 10 u)) :
-    recognizes M start (Nat.digits 10 (jump u))
+AutomatonCertificate.ProductCertificate.center.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q}
+  {R : Q → AutomatonCertificate.Frame → Q → Prop} (self : AutomatonCertificate.ProductCertificate M R) (qi : Q)
+  (f : AutomatonCertificate.Frame) (qo : Q) (d : ℕ) :
+  R qi f qo →
+    d < 10 →
+      (2 * d + f.lo) / 10 = f.hi →
+        M.odd qi d → AutomatonCertificate.recognizes M qo ([(2 * d + f.lo) % 10] ++ f.extra.toList)
 ```
 
-- `safety_sound` · line 278 · unverified · axioms unavailable
+- `AutomatonCertificate.ProductCertificate.edge` · line 210 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem safety_sound {Q : Type*} (M : Machine Q) (S : Q → Prop)
-    (H : SafetyCertificate M S) (w : Word)
-    (hw : ∀ s ∈ cols w, s < 10) (q : Q) (hq : S q) : ¬ recognizes M q w
+AutomatonCertificate.ProductCertificate.edge.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q}
+  {R : Q → AutomatonCertificate.Frame → Q → Prop} (self : AutomatonCertificate.ProductCertificate M R) (qi : Q)
+  (f : AutomatonCertificate.Frame) (qo : Q) (s r : ℕ) :
+  R qi f qo →
+    s ≤ 18 →
+      r ≤ 1 →
+        (s + r) / 10 = f.hi →
+          R (M.next qi s) (AutomatonCertificate.innerFrame f s r) (M.next qo (AutomatonCertificate.outerSum f s r))
 ```
 
-- `all_iterates_have_large_pair` · line 295 · unverified · axioms unavailable
+- `AutomatonCertificate.product_sound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_iterates_have_large_pair {Q : Type*} (M : Machine Q)
-    (R : Q → Frame → Q → Prop) (S : Q → Prop)
-    (H : ProductCertificate M R) (HS : SafetyCertificate M S)
-    (start : Q) (hstart : S start) (hi : ∀ q ≤ 1, R start (initial q) start)
-    (u : Nat) (hu : recognizes M start (Nat.digits 10 u)) :
-    ∀ k, ∃ s ∈ cols (Nat.digits 10 (jump^[k] u)), 10 ≤ s
+AutomatonCertificate.product_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (R : Q → AutomatonCertificate.Frame → Q → Prop) (H : AutomatonCertificate.ProductCertificate M R)
+  (w : AutomatonCertificate.Word) (hw : AutomatonCertificate.small w) (qi qo : Q) (f : AutomatonCertificate.Frame)
+  (hf : f.lo ≤ 1) (hr : R qi f qo) (hc : (AutomatonCertificate.addCols f.lo (AutomatonCertificate.cols w)).2 = f.hi)
+  (ha : AutomatonCertificate.recognizes M qi w) :
+  AutomatonCertificate.recognizes M qo
+    ((AutomatonCertificate.addCols f.lo (AutomatonCertificate.cols w)).1 ++ f.extra.toList)
 ```
 
-- `local_weighted_law_vanishes` · line 314 · unverified · axioms unavailable
+- `AutomatonCertificate.jump_recognizes` · line 263 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem local_weighted_law_vanishes {K : Type*} [CommRing K]
-    (w : Nat → K) (lam : Frame → K) (zeta : K) (phi : Frame → K)
-    (hlow : ∀ s < 10, w s = 0)
-    (H : ∀ f s r, f.lo ≤ 1 → f.hi ≤ 1 → s ≤ 18 → r ≤ 1 → (s+r)/10 = f.hi →
-      w (outerSum f s r) - lam f * w s = phi f - zeta * phi (innerFrame f s r)) :
-    w 15 = 0 ∧ w 16 = 0
+AutomatonCertificate.jump_recognizes.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (R : Q → AutomatonCertificate.Frame → Q → Prop) (H : AutomatonCertificate.ProductCertificate M R) (start : Q)
+  (hi : ∀ q ≤ 1, R start (AutomatonCertificate.initial q) start) (u : ℕ)
+  (ha : AutomatonCertificate.recognizes M start (Nat.digits 10 u)) :
+  AutomatonCertificate.recognizes M start (Nat.digits 10 (AutomatonCertificate.jump u))
 ```
 
-- `end0_sound` · line 371 · unverified · axioms unavailable
+- `AutomatonCertificate.SafetyCertificate.next` · line 274 · verified · axioms none
 
 ```lean
-theorem end0_sound {Q : Type*} (M : Machine Q) (q : Q) (e : Option Nat) :
-    end0 M q e ↔ recognizes M q e.toList
+AutomatonCertificate.SafetyCertificate.next.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q} {S : Q → Prop}
+  (self : AutomatonCertificate.SafetyCertificate M S) (q : Q) (s : ℕ) : S q → s < 10 → S (M.next q s)
 ```
 
-- `end1_sound` · line 374 · unverified · axioms unavailable
+- `AutomatonCertificate.SafetyCertificate.even` · line 275 · verified · axioms none
 
 ```lean
-theorem end1_sound {Q : Type*} (M : Machine Q) (q : Q) (v : Nat) (e : Option Nat) :
-    end1 M q v e ↔ recognizes M q ([v] ++ e.toList)
+AutomatonCertificate.SafetyCertificate.even.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q} {S : Q → Prop}
+  (self : AutomatonCertificate.SafetyCertificate M S) (q : Q) : S q → ¬M.even q
 ```
 
-- `conditions_sound` · line 393 · unverified · axioms unavailable
+- `AutomatonCertificate.SafetyCertificate.odd` · line 276 · verified · axioms none
 
 ```lean
-theorem conditions_sound {Q : Type*} (M : Machine Q) (allowed : Q → Fin 44 → Q → Prop)
-    (H : Conditions M allowed) : ProductCertificate M (relation allowed)
+AutomatonCertificate.SafetyCertificate.odd.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q} {S : Q → Prop}
+  (self : AutomatonCertificate.SafetyCertificate M S) (q : Q) (d : ℕ) : S q → d < 5 → ¬M.odd q d
 ```
 
-- `trivial_conditions` · line 414 · unverified · axioms unavailable
+- `AutomatonCertificate.safety_sound` · line 278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem trivial_conditions : Conditions trivialMachine trivialAllowed
+AutomatonCertificate.safety_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (S : Q → Prop)
+  (H : AutomatonCertificate.SafetyCertificate M S) (w : AutomatonCertificate.Word)
+  (hw : ∀ s ∈ AutomatonCertificate.cols w, s < 10) (q : Q) (hq : S q) : ¬AutomatonCertificate.recognizes M q w
 ```
 
-### [`Histogram.lean`](lean/unverified/Histogram.lean)
-
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
-
-- `same_pair_histogram` · line 41 · unverified · axioms unavailable
+- `AutomatonCertificate.all_iterates_have_large_pair` · line 295 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem same_pair_histogram : pairHistogram 8878 = pairHistogram 7798
+AutomatonCertificate.all_iterates_have_large_pair.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (R : Q → AutomatonCertificate.Frame → Q → Prop) (S : Q → Prop) (H : AutomatonCertificate.ProductCertificate M R)
+  (HS : AutomatonCertificate.SafetyCertificate M S) (start : Q) (hstart : S start)
+  (hi : ∀ q ≤ 1, R start (AutomatonCertificate.initial q) start) (u : ℕ)
+  (hu : AutomatonCertificate.recognizes M start (Nat.digits 10 u)) (k : ℕ) :
+  ∃ s ∈ AutomatonCertificate.cols (Nat.digits 10 (AutomatonCertificate.jump^[k] u)), 10 ≤ s
 ```
 
-- `swapped_first_pal` · line 46 · unverified · axioms unavailable
+- `AutomatonCertificate.local_weighted_law_vanishes` · line 314 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem swapped_first_pal : IsPal (step^[15] 7797)
+AutomatonCertificate.local_weighted_law_vanishes.{u_1} {K : Type u_1} [CommRing K] (w : ℕ → K)
+  (lam : AutomatonCertificate.Frame → K) (zeta : K) (phi : AutomatonCertificate.Frame → K) (hlow : ∀ s < 10, w s = 0)
+  (H :
+    ∀ (f : AutomatonCertificate.Frame) (s r : ℕ),
+      f.lo ≤ 1 →
+        f.hi ≤ 1 →
+          s ≤ 18 →
+            r ≤ 1 →
+              (s + r) / 10 = f.hi →
+                w (AutomatonCertificate.outerSum f s r) - lam f * w s =
+                  phi f - zeta * phi (AutomatonCertificate.innerFrame f s r)) :
+  w 15 = 0 ∧ w 16 = 0
 ```
 
-- `swapped_no_earlier` · line 52 · unverified · axioms unavailable
+- `AutomatonCertificate.Finite.end0_sound` · line 371 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem swapped_no_earlier : ∀ k : Fin 14, ¬ IsPal (step^[k.val+1] 7797)
+AutomatonCertificate.Finite.end0_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q)
+  (e : Option ℕ) : AutomatonCertificate.Finite.end0 M q e ↔ AutomatonCertificate.recognizes M q e.toList
 ```
 
-- `swapped_value` · line 56 · unverified · axioms unavailable
+- `AutomatonCertificate.Finite.end1_sound` · line 374 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem swapped_value : a 7797 = 15
+AutomatonCertificate.Finite.end1_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) (v : ℕ)
+  (e : Option ℕ) : AutomatonCertificate.Finite.end1 M q v e ↔ AutomatonCertificate.recognizes M q ([v] ++ e.toList)
 ```
 
-- `no_pair_histogram_certificate` · line 67 · unverified · axioms unavailable
+- `AutomatonCertificate.Finite.conditions_sound` · line 393 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem no_pair_histogram_certificate :
-    ¬ ∃ P : Multiset Nat → Prop, P (pairHistogram 8878) ∧
-      ∀ n, P (pairHistogram (n+1)) → a n = 0
+AutomatonCertificate.Finite.conditions_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (allowed : Q → Fin 44 → Q → Prop) (H : AutomatonCertificate.Finite.Conditions M allowed) :
+  AutomatonCertificate.ProductCertificate M (AutomatonCertificate.Finite.relation allowed)
 ```
 
-### [`Length.lean`](lean/unverified/Length.lean)
-
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
-
-- `separated_digits` · line 44 · unverified · axioms unavailable
+- `AutomatonCertificate.Finite.trivial_conditions` · line 414 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem separated_digits (d : ℕ) (t : List ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    Nat.digits 10 (Nat.ofDigits 10 (separatedWord d t)) = separatedWord d t
+AutomatonCertificate.Finite.trivial_conditions :
+  AutomatonCertificate.Finite.Conditions AutomatonCertificate.Finite.trivialMachine
+    AutomatonCertificate.Finite.trivialAllowed
 ```
 
-- `separated_value` · line 59 · unverified · axioms unavailable
+### [`Histogram.lean`](lean/Histogram.lean)
+
+**verified.**
+
+- `HistogramInvestigation.same_pair_histogram` · line 41 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem separated_value (d : ℕ) (t : List ℕ) :
-    Nat.ofDigits 10 (separatedWord d t) =
-      10^(2*(t.length+1)) + d + 10*Nat.ofDigits 10 t
+HistogramInvestigation.same_pair_histogram :
+  HistogramInvestigation.pairHistogram 8878 = HistogramInvestigation.pairHistogram 7798
 ```
 
-- `separated_palindrome` · line 66 · unverified · axioms unavailable
+- `HistogramInvestigation.swapped_first_pal` · line 46 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem separated_palindrome (d : ℕ) (t : List ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    IsPal (Nat.ofDigits 10 (separatedWord d t) + rev (Nat.ofDigits 10 (separatedWord d t)))
+HistogramInvestigation.swapped_first_pal : IsPal (step^[15] 7797)
 ```
 
-- `separated_numeric` · line 95 · unverified · axioms unavailable
+- `HistogramInvestigation.swapped_no_earlier` · line 52 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem separated_numeric (k a : ℕ) (ha : a < 10^(k+1)) (hd : a % 10 < 9) :
-    IsPal ((10^(2*(k+1)) + a) + rev (10^(2*(k+1)) + a))
+HistogramInvestigation.swapped_no_earlier (k : Fin 14) : ¬IsPal (step^[↑k + 1] 7797)
 ```
 
-- `residue_adjustment` · line 112 · unverified · axioms unavailable
+- `HistogramInvestigation.swapped_value` · line 56 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem residue_adjustment (m B : ℕ) (hm : 0 < m) (hB : B % 10 = 0) :
-    ∃ a, a < 2*m ∧ a % 10 < 9 ∧ (B+a) % m = 8878 % m
+HistogramInvestigation.swapped_value : a 7797 = 15
 ```
 
-- `first_pal_value` · line 142 · unverified · axioms unavailable
+- `HistogramInvestigation.no_pair_histogram_certificate` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_pal_value (n : ℕ) (hp : IsPal (step n)) : a n = 1
+HistogramInvestigation.no_pair_histogram_certificate :
+  ¬∃ P,
+      P (HistogramInvestigation.pairHistogram 8878) ∧
+        ∀ (n : ℕ), P (HistogramInvestigation.pairHistogram (n + 1)) → OMA.S_oeis_a225538.a n = 0
 ```
 
-- `arbitrarily_large_first_pal_in_residue` · line 150 · unverified · axioms unavailable
+### [`Length.lean`](lean/Length.lean)
+
+**verified.**
+
+- `ModularInvestigation.separated_digits` · line 44 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem arbitrarily_large_first_pal_in_residue (m N : ℕ) (hm : 0 < m) :
-    ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1
+ModularInvestigation.separated_digits (d : ℕ) (t : List ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  Nat.digits 10 (Nat.ofDigits 10 (ModularInvestigation.separatedWord d t)) = ModularInvestigation.separatedWord d t
 ```
 
-- `every_modulus_has_first_pal` · line 181 · unverified · axioms unavailable
+- `ModularInvestigation.separated_value` · line 59 · verified · axioms `propext`
 
 ```lean
-theorem every_modulus_has_first_pal (m : ℕ) (hm : 0 < m) :
-    ∃ n, n % m = 8877 % m ∧ a n = 1
+ModularInvestigation.separated_value (d : ℕ) (t : List ℕ) :
+  Nat.ofDigits 10 (ModularInvestigation.separatedWord d t) = 10 ^ (2 * (t.length + 1)) + d + 10 * Nat.ofDigits 10 t
 ```
 
-- `padded_digits` · line 198 · unverified · axioms unavailable
+- `ModularInvestigation.separated_palindrome` · line 66 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem padded_digits (d : ℕ) (t : List ℕ) (r : ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    Nat.digits 10 (Nat.ofDigits 10 (paddedWord d t r)) = paddedWord d t r
+ModularInvestigation.separated_palindrome (d : ℕ) (t : List ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  IsPal
+    (Nat.ofDigits 10 (ModularInvestigation.separatedWord d t) +
+      rev (Nat.ofDigits 10 (ModularInvestigation.separatedWord d t)))
 ```
 
-- `padded_value` · line 213 · unverified · axioms unavailable
+- `ModularInvestigation.separated_numeric` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem padded_value (d : ℕ) (t : List ℕ) (r : ℕ) :
-    Nat.ofDigits 10 (paddedWord d t r) =
-      10^(2*(t.length+1)+r) + d + 10*Nat.ofDigits 10 t
+ModularInvestigation.separated_numeric (k a : ℕ) (ha : a < 10 ^ (k + 1)) (hd : a % 10 < 9) :
+  IsPal (10 ^ (2 * (k + 1)) + a + rev (10 ^ (2 * (k + 1)) + a))
 ```
 
-- `padded_palindrome` · line 220 · unverified · axioms unavailable
+- `ModularInvestigation.residue_adjustment` · line 112 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem padded_palindrome (d : ℕ) (t : List ℕ) (r : ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    IsPal (Nat.ofDigits 10 (paddedWord d t r) + rev (Nat.ofDigits 10 (paddedWord d t r)))
+ModularInvestigation.residue_adjustment (m B : ℕ) (hm : 0 < m) (hB : B % 10 = 0) :
+  ∃ a < 2 * m, a % 10 < 9 ∧ (B + a) % m = 8878 % m
 ```
 
-- `padded_numeric` · line 248 · unverified · axioms unavailable
+- `ModularInvestigation.first_pal_value` · line 142 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem padded_numeric (k a r : ℕ) (ha : a < 10^(k+1)) (hd : a % 10 < 9) :
-    IsPal ((10^(2*(k+1)+r) + a) + rev (10^(2*(k+1)+r) + a)) ∧
-      (Nat.digits 10 (10^(2*(k+1)+r)+a)).length = 2*(k+1)+r+1
+ModularInvestigation.first_pal_value (n : ℕ) (hp : IsPal (step n)) : a n = 1
 ```
 
-- `arbitrarily_large_first_pal_in_residue_and_length` · line 271 · unverified · axioms unavailable
+- `ModularInvestigation.arbitrarily_large_first_pal_in_residue` · line 150 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem arbitrarily_large_first_pal_in_residue_and_length
-    (m N q s : ℕ) (hm : 0 < m) (hq : 0 < q) :
-    ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1 ∧
-      (Nat.digits 10 (n+1)).length % q = s % q
+ModularInvestigation.arbitrarily_large_first_pal_in_residue (m N : ℕ) (hm : 0 < m) :
+  ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1
 ```
 
-- `no_eventual_residue_length_certificate` · line 321 · unverified · axioms unavailable
+- `ModularInvestigation.every_modulus_has_first_pal` · line 181 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem no_eventual_residue_length_certificate (m q N : ℕ) (hm : 0 < m) (hq : 0 < q) :
-    ¬ ∃ P : ℕ → ℕ → Prop, P (8877%m) (4%q) ∧
-      ∀ n, N ≤ n → P (n%m) ((Nat.digits 10 (n+1)).length%q) → a n = 0
+ModularInvestigation.every_modulus_has_first_pal (m : ℕ) (hm : 0 < m) : ∃ n, n % m = 8877 % m ∧ a n = 1
 ```
 
-### [`Modular.lean`](lean/unverified/Modular.lean)
-
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
-
-- `separated_digits` · line 44 · unverified · axioms unavailable
+- `LengthInvestigation.padded_digits` · line 198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem separated_digits (d : ℕ) (t : List ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    Nat.digits 10 (Nat.ofDigits 10 (separatedWord d t)) = separatedWord d t
+LengthInvestigation.padded_digits (d : ℕ) (t : List ℕ) (r : ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  Nat.digits 10 (Nat.ofDigits 10 (LengthInvestigation.paddedWord d t r)) = LengthInvestigation.paddedWord d t r
 ```
 
-- `separated_value` · line 59 · unverified · axioms unavailable
+- `LengthInvestigation.padded_value` · line 213 · verified · axioms `propext`
 
 ```lean
-theorem separated_value (d : ℕ) (t : List ℕ) :
-    Nat.ofDigits 10 (separatedWord d t) =
-      10^(2*(t.length+1)) + d + 10*Nat.ofDigits 10 t
+LengthInvestigation.padded_value (d : ℕ) (t : List ℕ) (r : ℕ) :
+  Nat.ofDigits 10 (LengthInvestigation.paddedWord d t r) = 10 ^ (2 * (t.length + 1) + r) + d + 10 * Nat.ofDigits 10 t
 ```
 
-- `separated_palindrome` · line 66 · unverified · axioms unavailable
+- `LengthInvestigation.padded_palindrome` · line 220 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem separated_palindrome (d : ℕ) (t : List ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    IsPal (Nat.ofDigits 10 (separatedWord d t) + rev (Nat.ofDigits 10 (separatedWord d t)))
+LengthInvestigation.padded_palindrome (d : ℕ) (t : List ℕ) (r : ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  IsPal
+    (Nat.ofDigits 10 (LengthInvestigation.paddedWord d t r) +
+      rev (Nat.ofDigits 10 (LengthInvestigation.paddedWord d t r)))
 ```
 
-- `separated_numeric` · line 96 · unverified · axioms unavailable
+- `LengthInvestigation.padded_numeric` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem separated_numeric (k a : ℕ) (ha : a < 10^(k+1)) (hd : a % 10 < 9) :
-    IsPal ((10^(2*(k+1)) + a) + rev (10^(2*(k+1)) + a))
+LengthInvestigation.padded_numeric (k a r : ℕ) (ha : a < 10 ^ (k + 1)) (hd : a % 10 < 9) :
+  IsPal (10 ^ (2 * (k + 1) + r) + a + rev (10 ^ (2 * (k + 1) + r) + a)) ∧
+    (Nat.digits 10 (10 ^ (2 * (k + 1) + r) + a)).length = 2 * (k + 1) + r + 1
 ```
 
-- `residue_adjustment` · line 113 · unverified · axioms unavailable
+- `LengthInvestigation.arbitrarily_large_first_pal_in_residue_and_length` · line 271 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem residue_adjustment (m B : ℕ) (hm : 0 < m) (hB : B % 10 = 0) :
-    ∃ a, a < 2*m ∧ a % 10 < 9 ∧ (B+a) % m = 8878 % m
+LengthInvestigation.arbitrarily_large_first_pal_in_residue_and_length (m N q s : ℕ) (hm : 0 < m) (hq : 0 < q) :
+  ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1 ∧ (Nat.digits 10 (n + 1)).length % q = s % q
 ```
 
-- `first_pal_value` · line 145 · unverified · axioms unavailable
+- `LengthInvestigation.no_eventual_residue_length_certificate` · line 321 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_pal_value (n : ℕ) (hp : IsPal (step n)) : a n = 1
+LengthInvestigation.no_eventual_residue_length_certificate (m q N : ℕ) (hm : 0 < m) (hq : 0 < q) :
+  ¬∃ P,
+      P (8877 % m) (4 % q) ∧
+        ∀ (n : ℕ), N ≤ n → P (n % m) ((Nat.digits 10 (n + 1)).length % q) → OMA.S_oeis_a225538.a n = 0
 ```
 
-- `arbitrarily_large_first_pal_in_residue` · line 153 · unverified · axioms unavailable
+### [`Modular.lean`](lean/Modular.lean)
+
+**verified.**
+
+- `ModularInvestigation.separated_digits` · line 44 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem arbitrarily_large_first_pal_in_residue (m N : ℕ) (hm : 0 < m) :
-    ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1
+ModularInvestigation.separated_digits (d : ℕ) (t : List ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  Nat.digits 10 (Nat.ofDigits 10 (ModularInvestigation.separatedWord d t)) = ModularInvestigation.separatedWord d t
 ```
 
-- `every_modulus_has_first_pal` · line 184 · unverified · axioms unavailable
+- `ModularInvestigation.separated_value` · line 59 · verified · axioms `propext`
 
 ```lean
-theorem every_modulus_has_first_pal (m : ℕ) (hm : 0 < m) :
-    ∃ n, n % m = 8877 % m ∧ a n = 1
+ModularInvestigation.separated_value (d : ℕ) (t : List ℕ) :
+  Nat.ofDigits 10 (ModularInvestigation.separatedWord d t) = 10 ^ (2 * (t.length + 1)) + d + 10 * Nat.ofDigits 10 t
+```
+
+- `ModularInvestigation.separated_palindrome` · line 66 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+ModularInvestigation.separated_palindrome (d : ℕ) (t : List ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  IsPal
+    (Nat.ofDigits 10 (ModularInvestigation.separatedWord d t) +
+      rev (Nat.ofDigits 10 (ModularInvestigation.separatedWord d t)))
+```
+
+- `ModularInvestigation.separated_numeric` · line 96 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+ModularInvestigation.separated_numeric (k a : ℕ) (ha : a < 10 ^ (k + 1)) (hd : a % 10 < 9) :
+  IsPal (10 ^ (2 * (k + 1)) + a + rev (10 ^ (2 * (k + 1)) + a))
+```
+
+- `ModularInvestigation.residue_adjustment` · line 113 · verified · axioms `Quot.sound`, `propext`
+
+```lean
+ModularInvestigation.residue_adjustment (m B : ℕ) (hm : 0 < m) (hB : B % 10 = 0) :
+  ∃ a < 2 * m, a % 10 < 9 ∧ (B + a) % m = 8878 % m
+```
+
+- `ModularInvestigation.first_pal_value` · line 145 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+ModularInvestigation.first_pal_value (n : ℕ) (hp : IsPal (step n)) : a n = 1
+```
+
+- `ModularInvestigation.arbitrarily_large_first_pal_in_residue` · line 153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+ModularInvestigation.arbitrarily_large_first_pal_in_residue (m N : ℕ) (hm : 0 < m) :
+  ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1
+```
+
+- `ModularInvestigation.every_modulus_has_first_pal` · line 184 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+ModularInvestigation.every_modulus_has_first_pal (m : ℕ) (hm : 0 < m) : ∃ n, n % m = 8877 % m ∧ a n = 1
 ```
 
 ### [`ModularChecks.lean`](lean/unverified/ModularChecks.lean)
@@ -629,798 +750,852 @@ theorem every_modulus_has_first_pal (m : ℕ) (hm : 0 < m) :
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.ofDigits_replicate`
 
 No named theorems or lemmas found.
 
-### [`SalvageAudit.lean`](lean/unverified/SalvageAudit.lean)
+### [`SalvageAudit.lean`](lean/SalvageAudit.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `Investigation.first_image` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
+```lean
+Investigation.first_image : step 1895 = 8877
+```
+
+- `Investigation.zero_iff_no_pal` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+Investigation.zero_iff_no_pal (n : ℕ) : a n = 0 ↔ ∀ (m : ℕ), 0 < m → ¬IsPal (step^[m] n)
+```
+
+- `Investigation.conjecture_requires_infinite_orbit` · line 54 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+Investigation.conjecture_requires_infinite_orbit
+  (h : ∀ n ≤ 3983, OMA.S_oeis_a225538.a n = 0 ↔ n = 1895 ∨ n = 1985 ∨ n = 2894 ∨ n = 2984 ∨ n = 3893 ∨ n = 3983)
+  (k : ℕ) : ¬IsPal (step^[k] 8877)
+```
 
-- `first_image` · line 37 · unverified · axioms unavailable
+- `Investigation.shifted_step` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_image : step 1895 = 8877
+Investigation.shifted_step (n : ℕ) : step n + 1 = Investigation.jump (n + 1)
 ```
 
-- `zero_iff_no_pal` · line 39 · unverified · axioms unavailable
+- `Investigation.shifted_iterate` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem zero_iff_no_pal (n : ℕ) :
-    a n = 0 ↔ ∀ m, 0 < m → ¬ IsPal (step^[m] n)
+Investigation.shifted_iterate (k n : ℕ) : step^[k] n + 1 = Investigation.jump^[k] (n + 1)
 ```
 
-- `conjecture_requires_infinite_orbit` · line 54 · unverified · axioms unavailable
+- `Investigation.step_gt` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem conjecture_requires_infinite_orbit
-    (h : ∀ n : ℕ, n ≤ 3983 →
-      (a n = 0 ↔ n = 1895 ∨ n = 1985 ∨ n = 2894 ∨ n = 2984 ∨ n = 3893 ∨ n = 3983)) :
-    ∀ k : ℕ, ¬ IsPal (step^[k] 8877)
+Investigation.step_gt (n : ℕ) : n < step n
 ```
 
-- `shifted_step` · line 67 · unverified · axioms unavailable
+- `Investigation.orbit_lower_bound` · line 79 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shifted_step (n : ℕ) : step n + 1 = jump (n+1)
+Investigation.orbit_lower_bound (k n : ℕ) : n + k ≤ step^[k] n
 ```
 
-- `shifted_iterate` · line 69 · unverified · axioms unavailable
+- `Investigation.carry_can_disappear` · line 92 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shifted_iterate (k n : ℕ) : step^[k] n + 1 = jump^[k] (n+1)
+Investigation.carry_can_disappear : ¬Investigation.CarryFree 10501 ∧ Investigation.CarryFree (Investigation.jump 10501)
 ```
 
-- `step_gt` · line 75 · unverified · axioms unavailable
+- `Investigation.delayed_palindrome` · line 99 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem step_gt (n : ℕ) : n < step n
+Investigation.delayed_palindrome : IsPal (step^[84] 74999299)
 ```
 
-- `orbit_lower_bound` · line 79 · unverified · axioms unavailable
+- `Investigation.delayed_no_earlier` · line 106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem orbit_lower_bound (k n : ℕ) : n+k ≤ step^[k] n
+Investigation.delayed_no_earlier (k : Fin 83) : ¬IsPal (step^[↑k + 1] 74999299)
 ```
 
-- `carry_can_disappear` · line 92 · unverified · axioms unavailable
+- `Investigation.delayed_value` · line 111 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem carry_can_disappear : ¬ CarryFree 10501 ∧ CarryFree (jump 10501)
+Investigation.delayed_value : a 74999299 = 84
 ```
 
-- `delayed_palindrome` · line 99 · unverified · axioms unavailable
+- `Investigation.rev_mod_nine` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem delayed_palindrome : IsPal (step^[84] 74999299)
+Investigation.rev_mod_nine (n : ℕ) : rev n % 9 = n % 9
 ```
 
-- `delayed_no_earlier` · line 106 · unverified · axioms unavailable
+- `Investigation.step_mod_nine` · line 129 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem delayed_no_earlier : ∀ k : Fin 83, ¬ IsPal (step^[k.val+1] 74999299)
+Investigation.step_mod_nine (n : ℕ) : (step n + 2) % 9 = 2 * (n + 2) % 9
 ```
 
-- `delayed_value` · line 111 · unverified · axioms unavailable
+- `Investigation.orbit_mod_nine` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem delayed_value : a 74999299 = 84
+Investigation.orbit_mod_nine (k n : ℕ) : (step^[k] n + 2) % 9 = 2 ^ k * (n + 2) % 9
 ```
 
-- `rev_mod_nine` · line 122 · unverified · axioms unavailable
+- `Investigation.boundaryInitial_eq` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rev_mod_nine (n : ℕ) : rev n % 9 = n % 9
+Investigation.boundaryInitial_eq :
+  Investigation.boundaryInitial =
+    List.take 24
+      (List.zipWith (fun x1 x2 => x1 + x2) (Nat.digits 10 (Investigation.jump^[101] 8878))
+        (Nat.digits 10 (Investigation.jump^[101] 8878)).reverse)
 ```
 
-- `step_mod_nine` · line 129 · unverified · axioms unavailable
+- `Investigation.boundaryPath_bits` · line 167 · verified · axioms none
 
 ```lean
-theorem step_mod_nine (n : ℕ) : (step n + 2) % 9 = (2 * (n+2)) % 9
+Investigation.boundaryPath_bits (r : ℕ) : r ∈ Investigation.boundaryPath → r = 0 ∨ r = 1
 ```
 
-- `orbit_mod_nine` · line 134 · unverified · axioms unavailable
+- `Investigation.boundaryPath_small` · line 171 · verified · axioms none
 
 ```lean
-theorem orbit_mod_nine (k n : ℕ) :
-    (step^[k] n + 2) % 9 = (2^k * (n+2)) % 9
+Investigation.boundaryPath_small (s : ℕ) :
+  s ∈ List.foldl Investigation.boundaryNext Investigation.boundaryInitial Investigation.boundaryPath → s < 10
 ```
 
-- `boundaryInitial_eq` · line 162 · unverified · axioms unavailable
+- `Investigation.no_closed_boundary_invariant` · line 174 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem boundaryInitial_eq : boundaryInitial =
-    ((Nat.digits 10 (jump^[101] 8878)).zipWith (· + ·)
-      (Nat.digits 10 (jump^[101] 8878)).reverse).take 24
+Investigation.no_closed_boundary_invariant :
+  ¬∃ I,
+      Investigation.boundaryInitial ∈ I ∧
+        (∀ s ∈ I, ∀ (r : ℕ), r = 0 ∨ r = 1 → Investigation.boundaryNext s r ∈ I) ∧ ∀ s ∈ I, ∃ d ∈ s, 10 ≤ d
 ```
 
-- `boundaryPath_bits` · line 167 · unverified · axioms unavailable
+- `Investigation.long_delayed_palindrome` · line 196 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem boundaryPath_bits : ∀ r ∈ boundaryPath, r = 0 ∨ r = 1
+Investigation.long_delayed_palindrome : IsPal (step^[119] 9444467000005)
 ```
 
-- `boundaryPath_small` · line 171 · unverified · axioms unavailable
+- `Investigation.long_delayed_no_earlier` · line 202 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem boundaryPath_small :
-    ∀ s ∈ boundaryPath.foldl boundaryNext boundaryInitial, s < 10
+Investigation.long_delayed_no_earlier (k : Fin 118) : ¬IsPal (step^[↑k + 1] 9444467000005)
 ```
 
-- `no_closed_boundary_invariant` · line 174 · unverified · axioms unavailable
+- `Investigation.long_delayed_value` · line 206 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem no_closed_boundary_invariant :
-    ¬ ∃ I : Set (List ℕ), boundaryInitial ∈ I ∧
-      (∀ s ∈ I, ∀ r, (r = 0 ∨ r = 1) → boundaryNext s r ∈ I) ∧
-      (∀ s ∈ I, ∃ d ∈ s, 10 ≤ d)
+Investigation.long_delayed_value : a 9444467000005 = 119
 ```
 
-- `long_delayed_palindrome` · line 196 · unverified · axioms unavailable
+- `Investigation.decimalDigits_eq` · line 225 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem long_delayed_palindrome : IsPal (step^[119] 9444467000005)
+Investigation.decimalDigits_eq (k n : ℕ) : Investigation.decimalDigits k n = Nat.digits 10 n
 ```
 
-- `long_delayed_no_earlier` · line 202 · unverified · axioms unavailable
+- `Investigation.prefixNonpal_sound` · line 240 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem long_delayed_no_earlier : ∀ k : Fin 118, ¬ IsPal (step^[k.val+1] 9444467000005)
+Investigation.prefixNonpal_sound (k n : ℕ) (h : Investigation.prefixNonpal k n = true) (j : ℕ) :
+  j < k → ¬IsPal (step^[j] n)
 ```
 
-- `long_delayed_value` · line 206 · unverified · axioms unavailable
+- `Segments.segment_sound` · line 267 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem long_delayed_value : a 9444467000005 = 119
+Segments.segment_sound (k n t : ℕ) (h : Segments.segment k n = (t, true)) :
+  step^[k] n = t ∧ ∀ j < k, ¬IsPal (step^[j] n)
 ```
 
-- `decimalDigits_eq` · line 225 · unverified · axioms unavailable
+- `Segments.chain` · line 288 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decimalDigits_eq (k n : ℕ) : decimalDigits k n = Nat.digits 10 n
+Segments.chain {k l n t u : ℕ} (h : Segments.Segment k n t) (g : Segments.Segment l t u) : Segments.Segment (k + l) n u
 ```
 
-- `prefixNonpal_sound` · line 240 · unverified · axioms unavailable
+- `Segments.part0` · line 313 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prefixNonpal_sound (k n : ℕ) (h : prefixNonpal k n = true) :
-    ∀ j < k, ¬ IsPal (step^[j] n)
+Segments.part0 : Segments.Segment 100 Segments.state0 Segments.state1
 ```
 
-- `segment_sound` · line 267 · unverified · axioms unavailable
+- `Segments.part1` · line 314 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem segment_sound (k n t : ℕ) (h : segment k n = (t, true)) :
-    step^[k] n = t ∧ ∀ j < k, ¬ IsPal (step^[j] n)
+Segments.part1 : Segments.Segment 100 Segments.state1 Segments.state2
 ```
 
-- `chain` · line 288 · unverified · axioms unavailable
+- `Segments.part2` · line 315 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem chain {k l n t u : ℕ} (h : Segment k n t) (g : Segment l t u) :
-    Segment (k+l) n u
+Segments.part2 : Segments.Segment 100 Segments.state2 Segments.state3
 ```
 
-- `part0` · line 313 · unverified · axioms unavailable
+- `Segments.part3` · line 316 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part0 : Segment 100 state0 state1
+Segments.part3 : Segments.Segment 100 Segments.state3 Segments.state4
 ```
 
-- `part1` · line 314 · unverified · axioms unavailable
+- `Segments.part4` · line 317 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part1 : Segment 100 state1 state2
+Segments.part4 : Segments.Segment 100 Segments.state4 Segments.state5
 ```
 
-- `part2` · line 315 · unverified · axioms unavailable
+- `Segments.part5` · line 318 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part2 : Segment 100 state2 state3
+Segments.part5 : Segments.Segment 100 Segments.state5 Segments.state6
 ```
 
-- `part3` · line 316 · unverified · axioms unavailable
+- `Segments.part6` · line 319 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part3 : Segment 100 state3 state4
+Segments.part6 : Segments.Segment 100 Segments.state6 Segments.state7
 ```
 
-- `part4` · line 317 · unverified · axioms unavailable
+- `Segments.part7` · line 320 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part4 : Segment 100 state4 state5
+Segments.part7 : Segments.Segment 100 Segments.state7 Segments.state8
 ```
 
-- `part5` · line 318 · unverified · axioms unavailable
+- `Segments.part8` · line 321 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part5 : Segment 100 state5 state6
+Segments.part8 : Segments.Segment 100 Segments.state8 Segments.state9
 ```
 
-- `part6` · line 319 · unverified · axioms unavailable
+- `Segments.part9` · line 322 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part6 : Segment 100 state6 state7
+Segments.part9 : Segments.Segment 100 Segments.state9 Segments.state10
 ```
 
-- `part7` · line 320 · unverified · axioms unavailable
+- `Segments.orbit_first_thousand` · line 323 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part7 : Segment 100 state7 state8
+Segments.orbit_first_thousand (k : ℕ) : k < 1000 → ¬IsPal (step^[k] 8877)
 ```
 
-- `part8` · line 321 · unverified · axioms unavailable
+- `Investigation.orbit_first_thousand` · line 329 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part8 : Segment 100 state8 state9
+Investigation.orbit_first_thousand (k : ℕ) : k < 1000 → ¬IsPal (step^[k] 8877)
 ```
 
-- `part9` · line 322 · unverified · axioms unavailable
+- `ModularInvestigation.separated_digits` · line 340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part9 : Segment 100 state9 state10
+ModularInvestigation.separated_digits (d : ℕ) (t : List ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  Nat.digits 10 (Nat.ofDigits 10 (ModularInvestigation.separatedWord d t)) = ModularInvestigation.separatedWord d t
 ```
 
-- `orbit_first_thousand` · line 323 · unverified · axioms unavailable
+- `ModularInvestigation.separated_value` · line 355 · verified · axioms `propext`
 
 ```lean
-theorem orbit_first_thousand : ∀ k < 1000, ¬ IsPal (step^[k] 8877)
+ModularInvestigation.separated_value (d : ℕ) (t : List ℕ) :
+  Nat.ofDigits 10 (ModularInvestigation.separatedWord d t) = 10 ^ (2 * (t.length + 1)) + d + 10 * Nat.ofDigits 10 t
 ```
 
-- `orbit_first_thousand` · line 329 · unverified · axioms unavailable
+- `ModularInvestigation.separated_palindrome` · line 362 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem orbit_first_thousand : ∀ k < 1000, ¬ IsPal (step^[k] 8877)
+ModularInvestigation.separated_palindrome (d : ℕ) (t : List ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  IsPal
+    (Nat.ofDigits 10 (ModularInvestigation.separatedWord d t) +
+      rev (Nat.ofDigits 10 (ModularInvestigation.separatedWord d t)))
 ```
 
-- `separated_digits` · line 340 · unverified · axioms unavailable
+- `ModularInvestigation.separated_numeric` · line 391 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem separated_digits (d : ℕ) (t : List ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    Nat.digits 10 (Nat.ofDigits 10 (separatedWord d t)) = separatedWord d t
+ModularInvestigation.separated_numeric (k a : ℕ) (ha : a < 10 ^ (k + 1)) (hd : a % 10 < 9) :
+  IsPal (10 ^ (2 * (k + 1)) + a + rev (10 ^ (2 * (k + 1)) + a))
 ```
 
-- `separated_value` · line 355 · unverified · axioms unavailable
+- `ModularInvestigation.residue_adjustment` · line 408 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem separated_value (d : ℕ) (t : List ℕ) :
-    Nat.ofDigits 10 (separatedWord d t) =
-      10^(2*(t.length+1)) + d + 10*Nat.ofDigits 10 t
+ModularInvestigation.residue_adjustment (m B : ℕ) (hm : 0 < m) (hB : B % 10 = 0) :
+  ∃ a < 2 * m, a % 10 < 9 ∧ (B + a) % m = 8878 % m
 ```
 
-- `separated_palindrome` · line 362 · unverified · axioms unavailable
+- `ModularInvestigation.first_pal_value` · line 438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem separated_palindrome (d : ℕ) (t : List ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    IsPal (Nat.ofDigits 10 (separatedWord d t) + rev (Nat.ofDigits 10 (separatedWord d t)))
+ModularInvestigation.first_pal_value (n : ℕ) (hp : IsPal (step n)) : a n = 1
 ```
 
-- `separated_numeric` · line 391 · unverified · axioms unavailable
+- `ModularInvestigation.arbitrarily_large_first_pal_in_residue` · line 446 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem separated_numeric (k a : ℕ) (ha : a < 10^(k+1)) (hd : a % 10 < 9) :
-    IsPal ((10^(2*(k+1)) + a) + rev (10^(2*(k+1)) + a))
+ModularInvestigation.arbitrarily_large_first_pal_in_residue (m N : ℕ) (hm : 0 < m) :
+  ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1
 ```
 
-- `residue_adjustment` · line 408 · unverified · axioms unavailable
+- `ModularInvestigation.every_modulus_has_first_pal` · line 477 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem residue_adjustment (m B : ℕ) (hm : 0 < m) (hB : B % 10 = 0) :
-    ∃ a, a < 2*m ∧ a % 10 < 9 ∧ (B+a) % m = 8878 % m
+ModularInvestigation.every_modulus_has_first_pal (m : ℕ) (hm : 0 < m) : ∃ n, n % m = 8877 % m ∧ a n = 1
 ```
 
-- `first_pal_value` · line 438 · unverified · axioms unavailable
+- `LengthInvestigation.padded_digits` · line 494 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_pal_value (n : ℕ) (hp : IsPal (step n)) : a n = 1
+LengthInvestigation.padded_digits (d : ℕ) (t : List ℕ) (r : ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  Nat.digits 10 (Nat.ofDigits 10 (LengthInvestigation.paddedWord d t r)) = LengthInvestigation.paddedWord d t r
 ```
 
-- `arbitrarily_large_first_pal_in_residue` · line 446 · unverified · axioms unavailable
+- `LengthInvestigation.padded_value` · line 509 · verified · axioms `propext`
 
 ```lean
-theorem arbitrarily_large_first_pal_in_residue (m N : ℕ) (hm : 0 < m) :
-    ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1
+LengthInvestigation.padded_value (d : ℕ) (t : List ℕ) (r : ℕ) :
+  Nat.ofDigits 10 (LengthInvestigation.paddedWord d t r) = 10 ^ (2 * (t.length + 1) + r) + d + 10 * Nat.ofDigits 10 t
 ```
 
-- `every_modulus_has_first_pal` · line 477 · unverified · axioms unavailable
+- `LengthInvestigation.padded_palindrome` · line 516 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem every_modulus_has_first_pal (m : ℕ) (hm : 0 < m) :
-    ∃ n, n % m = 8877 % m ∧ a n = 1
+LengthInvestigation.padded_palindrome (d : ℕ) (t : List ℕ) (r : ℕ) (hd : d < 9) (ht : ∀ x ∈ t, x < 10) :
+  IsPal
+    (Nat.ofDigits 10 (LengthInvestigation.paddedWord d t r) +
+      rev (Nat.ofDigits 10 (LengthInvestigation.paddedWord d t r)))
 ```
 
-- `padded_digits` · line 494 · unverified · axioms unavailable
+- `LengthInvestigation.padded_numeric` · line 544 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem padded_digits (d : ℕ) (t : List ℕ) (r : ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    Nat.digits 10 (Nat.ofDigits 10 (paddedWord d t r)) = paddedWord d t r
+LengthInvestigation.padded_numeric (k a r : ℕ) (ha : a < 10 ^ (k + 1)) (hd : a % 10 < 9) :
+  IsPal (10 ^ (2 * (k + 1) + r) + a + rev (10 ^ (2 * (k + 1) + r) + a)) ∧
+    (Nat.digits 10 (10 ^ (2 * (k + 1) + r) + a)).length = 2 * (k + 1) + r + 1
 ```
 
-- `padded_value` · line 509 · unverified · axioms unavailable
+- `LengthInvestigation.arbitrarily_large_first_pal_in_residue_and_length` · line 567 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem padded_value (d : ℕ) (t : List ℕ) (r : ℕ) :
-    Nat.ofDigits 10 (paddedWord d t r) =
-      10^(2*(t.length+1)+r) + d + 10*Nat.ofDigits 10 t
+LengthInvestigation.arbitrarily_large_first_pal_in_residue_and_length (m N q s : ℕ) (hm : 0 < m) (hq : 0 < q) :
+  ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1 ∧ (Nat.digits 10 (n + 1)).length % q = s % q
 ```
 
-- `padded_palindrome` · line 516 · unverified · axioms unavailable
+- `LengthInvestigation.no_eventual_residue_length_certificate` · line 615 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem padded_palindrome (d : ℕ) (t : List ℕ) (r : ℕ) (hd : d < 9)
-    (ht : ∀ x ∈ t, x < 10) :
-    IsPal (Nat.ofDigits 10 (paddedWord d t r) + rev (Nat.ofDigits 10 (paddedWord d t r)))
+LengthInvestigation.no_eventual_residue_length_certificate (m q N : ℕ) (hm : 0 < m) (hq : 0 < q) :
+  ¬∃ P,
+      P (8877 % m) (4 % q) ∧
+        ∀ (n : ℕ), N ≤ n → P (n % m) ((Nat.digits 10 (n + 1)).length % q) → OMA.S_oeis_a225538.a n = 0
 ```
 
-- `padded_numeric` · line 544 · unverified · axioms unavailable
+- `AutomatonCertificate.cols_wrap` · line 639 · verified · axioms `propext`
 
 ```lean
-theorem padded_numeric (k a r : ℕ) (ha : a < 10^(k+1)) (hd : a % 10 < 9) :
-    IsPal ((10^(2*(k+1)+r) + a) + rev (10^(2*(k+1)+r) + a)) ∧
-      (Nat.digits 10 (10^(2*(k+1)+r)+a)).length = 2*(k+1)+r+1
+AutomatonCertificate.cols_wrap (a b : ℕ) (w : AutomatonCertificate.Word) :
+  AutomatonCertificate.cols (AutomatonCertificate.wrap a w b) =
+    AutomatonCertificate.wrap (a + b) (AutomatonCertificate.cols w) (a + b)
 ```
 
-- `arbitrarily_large_first_pal_in_residue_and_length` · line 567 · unverified · axioms unavailable
+- `AutomatonCertificate.cols_bound` · line 644 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem arbitrarily_large_first_pal_in_residue_and_length
-    (m N q s : ℕ) (hm : 0 < m) (hq : 0 < q) :
-    ∃ n, N ≤ n ∧ n % m = 8877 % m ∧ a n = 1 ∧
-      (Nat.digits 10 (n+1)).length % q = s % q
+AutomatonCertificate.cols_bound {w : AutomatonCertificate.Word} (hw : AutomatonCertificate.small w) (s : ℕ) :
+  s ∈ AutomatonCertificate.cols w → s ≤ 18
 ```
 
-- `no_eventual_residue_length_certificate` · line 615 · unverified · axioms unavailable
+- `AutomatonCertificate.add_length` · line 663 · verified · axioms `propext`
 
 ```lean
-theorem no_eventual_residue_length_certificate (m q N : ℕ) (hm : 0 < m) (hq : 0 < q) :
-    ¬ ∃ P : ℕ → ℕ → Prop, P (8877%m) (4%q) ∧
-      ∀ n, N ≤ n → P (n%m) ((Nat.digits 10 (n+1)).length%q) → a n = 0
+AutomatonCertificate.add_length (p : ℕ) (ss : AutomatonCertificate.Word) :
+  List.length (AutomatonCertificate.addCols p ss).1 = List.length ss
 ```
 
-- `cols_wrap` · line 639 · unverified · axioms unavailable
+- `AutomatonCertificate.add_small` · line 670 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cols_wrap (a b : Nat) (w : Word) :
-    cols (wrap a w b) = wrap (a+b) (cols w) (a+b)
+AutomatonCertificate.add_small (p : ℕ) (ss : AutomatonCertificate.Word) :
+  AutomatonCertificate.small (AutomatonCertificate.addCols p ss).1
 ```
 
-- `cols_bound` · line 644 · unverified · axioms unavailable
+- `AutomatonCertificate.carry_bound` · line 680 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cols_bound {w : Word} (hw : small w) : ∀ s ∈ cols w, s ≤ 18
+AutomatonCertificate.carry_bound {p : ℕ} (hp : p ≤ 1) (ss : AutomatonCertificate.Word) (hs : ∀ s ∈ ss, s ≤ 18) :
+  (AutomatonCertificate.addCols p ss).2 ≤ 1
 ```
 
-- `add_length` · line 663 · unverified · axioms unavailable
+- `AutomatonCertificate.add_append` · line 689 · verified · axioms `propext`
 
 ```lean
-theorem add_length (p : Nat) (ss : Word) :
-    (addCols p ss).1.length = ss.length
+AutomatonCertificate.add_append (p : ℕ) (ss ts : AutomatonCertificate.Word) :
+  AutomatonCertificate.addCols p (ss ++ ts) =
+    have z := AutomatonCertificate.addCols p ss;
+    have u := AutomatonCertificate.addCols z.2 ts;
+    (z.1 ++ u.1, u.2)
 ```
 
-- `add_small` · line 670 · unverified · axioms unavailable
+- `AutomatonCertificate.add_value` · line 699 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem add_small (p : Nat) (ss : Word) : small (addCols p ss).1
+AutomatonCertificate.add_value (p : ℕ) (ss : AutomatonCertificate.Word) :
+  Nat.ofDigits 10 (AutomatonCertificate.addCols p ss).1 + 10 ^ List.length ss * (AutomatonCertificate.addCols p ss).2 =
+    Nat.ofDigits 10 ss + p
 ```
 
-- `carry_bound` · line 680 · unverified · axioms unavailable
+- `AutomatonCertificate.decimal_jump` · line 724 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem carry_bound {p : Nat} (hp : p ≤ 1) (ss : Word)
-    (hs : ∀ s ∈ ss, s ≤ 18) : (addCols p ss).2 ≤ 1
+AutomatonCertificate.decimal_jump (u : ℕ) :
+  have w := Nat.digits 10 u;
+  have z := AutomatonCertificate.addCols 1 (AutomatonCertificate.cols w);
+  z.2 ≤ 1 ∧ Nat.digits 10 (AutomatonCertificate.jump u) = z.1 ++ (AutomatonCertificate.initial z.2).extra.toList
 ```
 
-- `add_append` · line 689 · unverified · axioms unavailable
+- `AutomatonCertificate.recognizes_nil` · line 778 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem add_append (p : Nat) (ss ts : Word) :
-    addCols p (ss ++ ts) =
-      let z
+AutomatonCertificate.recognizes_nil.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) :
+  AutomatonCertificate.recognizes M q [] = M.even q
 ```
 
-- `add_value` · line 699 · unverified · axioms unavailable
+- `AutomatonCertificate.recognizes_singleton` · line 781 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem add_value (p : Nat) (ss : Word) :
-    Nat.ofDigits 10 (addCols p ss).1 + 10 ^ ss.length * (addCols p ss).2 =
-      Nat.ofDigits 10 ss + p
+AutomatonCertificate.recognizes_singleton.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) (d : ℕ) :
+  AutomatonCertificate.recognizes M q [d] = M.odd q d
 ```
 
-- `decimal_jump` · line 724 · unverified · axioms unavailable
+- `AutomatonCertificate.recognizes_wrap` · line 784 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decimal_jump (u : Nat) :
-    let w
+AutomatonCertificate.recognizes_wrap.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) (a b : ℕ)
+  (w : AutomatonCertificate.Word) :
+  AutomatonCertificate.recognizes M q (AutomatonCertificate.wrap a w b) =
+    AutomatonCertificate.recognizes M (M.next q (a + b)) w
 ```
 
-- `recognizes_nil` · line 778 · unverified · axioms unavailable
+- `AutomatonCertificate.ProductCertificate.empty` · line 798 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem recognizes_nil {Q : Type*} (M : Machine Q) (q : Q) :
-    recognizes M q [] = M.even q
+AutomatonCertificate.ProductCertificate.empty.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q}
+  {R : Q → AutomatonCertificate.Frame → Q → Prop} (self : AutomatonCertificate.ProductCertificate M R) (qi : Q)
+  (f : AutomatonCertificate.Frame) (qo : Q) :
+  R qi f qo → f.lo = f.hi → M.even qi → AutomatonCertificate.recognizes M qo f.extra.toList
 ```
 
-- `recognizes_singleton` · line 781 · unverified · axioms unavailable
+- `AutomatonCertificate.ProductCertificate.center` · line 800 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem recognizes_singleton {Q : Type*} (M : Machine Q) (q : Q) (d : Nat) :
-    recognizes M q [d] = M.odd q d
+AutomatonCertificate.ProductCertificate.center.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q}
+  {R : Q → AutomatonCertificate.Frame → Q → Prop} (self : AutomatonCertificate.ProductCertificate M R) (qi : Q)
+  (f : AutomatonCertificate.Frame) (qo : Q) (d : ℕ) :
+  R qi f qo →
+    d < 10 →
+      (2 * d + f.lo) / 10 = f.hi →
+        M.odd qi d → AutomatonCertificate.recognizes M qo ([(2 * d + f.lo) % 10] ++ f.extra.toList)
 ```
 
-- `recognizes_wrap` · line 784 · unverified · axioms unavailable
+- `AutomatonCertificate.ProductCertificate.edge` · line 802 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem recognizes_wrap {Q : Type*} (M : Machine Q) (q : Q)
-    (a b : Nat) (w : Word) :
-    recognizes M q (wrap a w b) = recognizes M (M.next q (a+b)) w
+AutomatonCertificate.ProductCertificate.edge.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q}
+  {R : Q → AutomatonCertificate.Frame → Q → Prop} (self : AutomatonCertificate.ProductCertificate M R) (qi : Q)
+  (f : AutomatonCertificate.Frame) (qo : Q) (s r : ℕ) :
+  R qi f qo →
+    s ≤ 18 →
+      r ≤ 1 →
+        (s + r) / 10 = f.hi →
+          R (M.next qi s) (AutomatonCertificate.innerFrame f s r) (M.next qo (AutomatonCertificate.outerSum f s r))
 ```
 
-- `product_sound` · line 806 · unverified · axioms unavailable
+- `AutomatonCertificate.product_sound` · line 806 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem product_sound {Q : Type*} (M : Machine Q) (R : Q → Frame → Q → Prop)
-    (H : ProductCertificate M R) (w : Word) (hw : small w)
-    (qi qo : Q) (f : Frame) (hf : f.lo ≤ 1) (hr : R qi f qo)
-    (hc : (addCols f.lo (cols w)).2 = f.hi) (ha : recognizes M qi w) :
-    recognizes M qo ((addCols f.lo (cols w)).1 ++ f.extra.toList)
+AutomatonCertificate.product_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (R : Q → AutomatonCertificate.Frame → Q → Prop) (H : AutomatonCertificate.ProductCertificate M R)
+  (w : AutomatonCertificate.Word) (hw : AutomatonCertificate.small w) (qi qo : Q) (f : AutomatonCertificate.Frame)
+  (hf : f.lo ≤ 1) (hr : R qi f qo) (hc : (AutomatonCertificate.addCols f.lo (AutomatonCertificate.cols w)).2 = f.hi)
+  (ha : AutomatonCertificate.recognizes M qi w) :
+  AutomatonCertificate.recognizes M qo
+    ((AutomatonCertificate.addCols f.lo (AutomatonCertificate.cols w)).1 ++ f.extra.toList)
 ```
 
-- `jump_recognizes` · line 855 · unverified · axioms unavailable
+- `AutomatonCertificate.jump_recognizes` · line 855 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem jump_recognizes {Q : Type*} (M : Machine Q) (R : Q → Frame → Q → Prop)
-    (H : ProductCertificate M R) (start : Q)
-    (hi : ∀ q ≤ 1, R start (initial q) start) (u : Nat)
-    (ha : recognizes M start (Nat.digits 10 u)) :
-    recognizes M start (Nat.digits 10 (jump u))
+AutomatonCertificate.jump_recognizes.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (R : Q → AutomatonCertificate.Frame → Q → Prop) (H : AutomatonCertificate.ProductCertificate M R) (start : Q)
+  (hi : ∀ q ≤ 1, R start (AutomatonCertificate.initial q) start) (u : ℕ)
+  (ha : AutomatonCertificate.recognizes M start (Nat.digits 10 u)) :
+  AutomatonCertificate.recognizes M start (Nat.digits 10 (AutomatonCertificate.jump u))
 ```
 
-- `safety_sound` · line 870 · unverified · axioms unavailable
+- `AutomatonCertificate.SafetyCertificate.next` · line 866 · verified · axioms none
 
 ```lean
-theorem safety_sound {Q : Type*} (M : Machine Q) (S : Q → Prop)
-    (H : SafetyCertificate M S) (w : Word)
-    (hw : ∀ s ∈ cols w, s < 10) (q : Q) (hq : S q) : ¬ recognizes M q w
+AutomatonCertificate.SafetyCertificate.next.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q} {S : Q → Prop}
+  (self : AutomatonCertificate.SafetyCertificate M S) (q : Q) (s : ℕ) : S q → s < 10 → S (M.next q s)
 ```
 
-- `all_iterates_have_large_pair` · line 887 · unverified · axioms unavailable
+- `AutomatonCertificate.SafetyCertificate.even` · line 867 · verified · axioms none
 
 ```lean
-theorem all_iterates_have_large_pair {Q : Type*} (M : Machine Q)
-    (R : Q → Frame → Q → Prop) (S : Q → Prop)
-    (H : ProductCertificate M R) (HS : SafetyCertificate M S)
-    (start : Q) (hstart : S start) (hi : ∀ q ≤ 1, R start (initial q) start)
-    (u : Nat) (hu : recognizes M start (Nat.digits 10 u)) :
-    ∀ k, ∃ s ∈ cols (Nat.digits 10 (jump^[k] u)), 10 ≤ s
+AutomatonCertificate.SafetyCertificate.even.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q} {S : Q → Prop}
+  (self : AutomatonCertificate.SafetyCertificate M S) (q : Q) : S q → ¬M.even q
 ```
 
-- `local_weighted_law_vanishes` · line 906 · unverified · axioms unavailable
+- `AutomatonCertificate.SafetyCertificate.odd` · line 868 · verified · axioms none
 
 ```lean
-theorem local_weighted_law_vanishes {K : Type*} [CommRing K]
-    (w : Nat → K) (lam : Frame → K) (zeta : K) (phi : Frame → K)
-    (hlow : ∀ s < 10, w s = 0)
-    (H : ∀ f s r, f.lo ≤ 1 → f.hi ≤ 1 → s ≤ 18 → r ≤ 1 → (s+r)/10 = f.hi →
-      w (outerSum f s r) - lam f * w s = phi f - zeta * phi (innerFrame f s r)) :
-    w 15 = 0 ∧ w 16 = 0
+AutomatonCertificate.SafetyCertificate.odd.{u_1} {Q : Type u_1} {M : AutomatonCertificate.Machine Q} {S : Q → Prop}
+  (self : AutomatonCertificate.SafetyCertificate M S) (q : Q) (d : ℕ) : S q → d < 5 → ¬M.odd q d
 ```
 
-- `same_pair_histogram` · line 929 · unverified · axioms unavailable
+- `AutomatonCertificate.safety_sound` · line 870 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem same_pair_histogram : pairHistogram 8878 = pairHistogram 7798
+AutomatonCertificate.safety_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (S : Q → Prop)
+  (H : AutomatonCertificate.SafetyCertificate M S) (w : AutomatonCertificate.Word)
+  (hw : ∀ s ∈ AutomatonCertificate.cols w, s < 10) (q : Q) (hq : S q) : ¬AutomatonCertificate.recognizes M q w
 ```
 
-- `swapped_first_pal` · line 934 · unverified · axioms unavailable
+- `AutomatonCertificate.all_iterates_have_large_pair` · line 887 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem swapped_first_pal : IsPal (step^[15] 7797)
+AutomatonCertificate.all_iterates_have_large_pair.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (R : Q → AutomatonCertificate.Frame → Q → Prop) (S : Q → Prop) (H : AutomatonCertificate.ProductCertificate M R)
+  (HS : AutomatonCertificate.SafetyCertificate M S) (start : Q) (hstart : S start)
+  (hi : ∀ q ≤ 1, R start (AutomatonCertificate.initial q) start) (u : ℕ)
+  (hu : AutomatonCertificate.recognizes M start (Nat.digits 10 u)) (k : ℕ) :
+  ∃ s ∈ AutomatonCertificate.cols (Nat.digits 10 (AutomatonCertificate.jump^[k] u)), 10 ≤ s
 ```
 
-- `swapped_no_earlier` · line 940 · unverified · axioms unavailable
+- `AutomatonCertificate.local_weighted_law_vanishes` · line 906 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem swapped_no_earlier : ∀ k : Fin 14, ¬ IsPal (step^[k.val+1] 7797)
+AutomatonCertificate.local_weighted_law_vanishes.{u_1} {K : Type u_1} [CommRing K] (w : ℕ → K)
+  (lam : AutomatonCertificate.Frame → K) (zeta : K) (phi : AutomatonCertificate.Frame → K) (hlow : ∀ s < 10, w s = 0)
+  (H :
+    ∀ (f : AutomatonCertificate.Frame) (s r : ℕ),
+      f.lo ≤ 1 →
+        f.hi ≤ 1 →
+          s ≤ 18 →
+            r ≤ 1 →
+              (s + r) / 10 = f.hi →
+                w (AutomatonCertificate.outerSum f s r) - lam f * w s =
+                  phi f - zeta * phi (AutomatonCertificate.innerFrame f s r)) :
+  w 15 = 0 ∧ w 16 = 0
 ```
 
-- `swapped_value` · line 944 · unverified · axioms unavailable
+- `HistogramInvestigation.same_pair_histogram` · line 929 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem swapped_value : a 7797 = 15
+HistogramInvestigation.same_pair_histogram :
+  HistogramInvestigation.pairHistogram 8878 = HistogramInvestigation.pairHistogram 7798
 ```
 
-- `no_pair_histogram_certificate` · line 955 · unverified · axioms unavailable
+- `HistogramInvestigation.swapped_first_pal` · line 934 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem no_pair_histogram_certificate :
-    ¬ ∃ P : Multiset Nat → Prop, P (pairHistogram 8878) ∧
-      ∀ n, P (pairHistogram (n+1)) → a n = 0
+HistogramInvestigation.swapped_first_pal : IsPal (step^[15] 7797)
 ```
 
-- `end0_sound` · line 1005 · unverified · axioms unavailable
+- `HistogramInvestigation.swapped_no_earlier` · line 940 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem end0_sound {Q : Type*} (M : Machine Q) (q : Q) (e : Option Nat) :
-    end0 M q e ↔ recognizes M q e.toList
+HistogramInvestigation.swapped_no_earlier (k : Fin 14) : ¬IsPal (step^[↑k + 1] 7797)
 ```
 
-- `end1_sound` · line 1008 · unverified · axioms unavailable
+- `HistogramInvestigation.swapped_value` · line 944 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem end1_sound {Q : Type*} (M : Machine Q) (q : Q) (v : Nat) (e : Option Nat) :
-    end1 M q v e ↔ recognizes M q ([v] ++ e.toList)
+HistogramInvestigation.swapped_value : a 7797 = 15
 ```
 
-- `conditions_sound` · line 1027 · unverified · axioms unavailable
+- `HistogramInvestigation.no_pair_histogram_certificate` · line 955 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem conditions_sound {Q : Type*} (M : Machine Q) (allowed : Q → Fin 44 → Q → Prop)
-    (H : Conditions M allowed) : ProductCertificate M (relation allowed)
+HistogramInvestigation.no_pair_histogram_certificate :
+  ¬∃ P,
+      P (HistogramInvestigation.pairHistogram 8878) ∧
+        ∀ (n : ℕ), P (HistogramInvestigation.pairHistogram (n + 1)) → OMA.S_oeis_a225538.a n = 0
 ```
 
-### [`Scratch.lean`](lean/unverified/Scratch.lean)
+- `AutomatonCertificate.Finite.end0_sound` · line 1005 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified — fails.**
+```lean
+AutomatonCertificate.Finite.end0_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q)
+  (e : Option ℕ) : AutomatonCertificate.Finite.end0 M q e ↔ AutomatonCertificate.recognizes M q e.toList
+```
 
-First error
+- `AutomatonCertificate.Finite.end1_sound` · line 1008 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
+```lean
+AutomatonCertificate.Finite.end1_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q) (q : Q) (v : ℕ)
+  (e : Option ℕ) : AutomatonCertificate.Finite.end1 M q v e ↔ AutomatonCertificate.recognizes M q ([v] ++ e.toList)
+```
 
-- `first_image` · line 37 · unverified · axioms unavailable
+- `AutomatonCertificate.Finite.conditions_sound` · line 1027 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_image : step 1895 = 8877
+AutomatonCertificate.Finite.conditions_sound.{u_1} {Q : Type u_1} (M : AutomatonCertificate.Machine Q)
+  (allowed : Q → Fin 44 → Q → Prop) (H : AutomatonCertificate.Finite.Conditions M allowed) :
+  AutomatonCertificate.ProductCertificate M (AutomatonCertificate.Finite.relation allowed)
 ```
+
+### [`Scratch.lean`](lean/Scratch.lean)
 
-- `zero_iff_no_pal` · line 39 · unverified · axioms unavailable
+**verified.**
 
+- `Investigation.first_image` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
 ```lean
-theorem zero_iff_no_pal (n : ℕ) :
-    a n = 0 ↔ ∀ m, 0 < m → ¬ IsPal (step^[m] n)
+Investigation.first_image : step 1895 = 8877
 ```
 
-- `conjecture_requires_infinite_orbit` · line 54 · unverified · axioms unavailable
+- `Investigation.zero_iff_no_pal` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem conjecture_requires_infinite_orbit
-    (h : ∀ n : ℕ, n ≤ 3983 →
-      (a n = 0 ↔ n = 1895 ∨ n = 1985 ∨ n = 2894 ∨ n = 2984 ∨ n = 3893 ∨ n = 3983)) :
-    ∀ k : ℕ, ¬ IsPal (step^[k] 8877)
+Investigation.zero_iff_no_pal (n : ℕ) : a n = 0 ↔ ∀ (m : ℕ), 0 < m → ¬IsPal (step^[m] n)
 ```
 
-- `shifted_step` · line 67 · unverified · axioms unavailable
+- `Investigation.conjecture_requires_infinite_orbit` · line 54 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shifted_step (n : ℕ) : step n + 1 = jump (n+1)
+Investigation.conjecture_requires_infinite_orbit
+  (h : ∀ n ≤ 3983, OMA.S_oeis_a225538.a n = 0 ↔ n = 1895 ∨ n = 1985 ∨ n = 2894 ∨ n = 2984 ∨ n = 3893 ∨ n = 3983)
+  (k : ℕ) : ¬IsPal (step^[k] 8877)
 ```
 
-- `shifted_iterate` · line 69 · unverified · axioms unavailable
+- `Investigation.shifted_step` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shifted_iterate (k n : ℕ) : step^[k] n + 1 = jump^[k] (n+1)
+Investigation.shifted_step (n : ℕ) : step n + 1 = Investigation.jump (n + 1)
 ```
 
-- `step_gt` · line 75 · unverified · axioms unavailable
+- `Investigation.shifted_iterate` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem step_gt (n : ℕ) : n < step n
+Investigation.shifted_iterate (k n : ℕ) : step^[k] n + 1 = Investigation.jump^[k] (n + 1)
 ```
 
-- `orbit_lower_bound` · line 79 · unverified · axioms unavailable
+- `Investigation.step_gt` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem orbit_lower_bound (k n : ℕ) : n+k ≤ step^[k] n
+Investigation.step_gt (n : ℕ) : n < step n
 ```
 
-- `carry_can_disappear` · line 95 · unverified · axioms unavailable
+- `Investigation.orbit_lower_bound` · line 79 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem carry_can_disappear : ¬ CarryFree 10501 ∧ CarryFree (jump 10501)
+Investigation.orbit_lower_bound (k n : ℕ) : n + k ≤ step^[k] n
 ```
 
-- `delayed_palindrome` · line 102 · unverified · axioms unavailable
+- `Investigation.carry_can_disappear` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem delayed_palindrome : IsPal (step^[84] 74999299)
+Investigation.carry_can_disappear : ¬Investigation.CarryFree 10501 ∧ Investigation.CarryFree (Investigation.jump 10501)
 ```
 
-- `delayed_no_earlier` · line 109 · unverified · axioms unavailable
+- `Investigation.delayed_palindrome` · line 102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem delayed_no_earlier : ∀ k : Fin 83, ¬ IsPal (step^[k.val+1] 74999299)
+Investigation.delayed_palindrome : IsPal (step^[84] 74999299)
 ```
 
-- `delayed_value` · line 116 · unverified · axioms unavailable
+- `Investigation.delayed_no_earlier` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem delayed_value : a 74999299 = 84
+Investigation.delayed_no_earlier (k : Fin 83) : ¬IsPal (step^[↑k + 1] 74999299)
 ```
 
-- `rev_mod_nine` · line 127 · unverified · axioms unavailable
+- `Investigation.delayed_value` · line 116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rev_mod_nine (n : ℕ) : rev n % 9 = n % 9
+Investigation.delayed_value : a 74999299 = 84
 ```
 
-- `step_mod_nine` · line 134 · unverified · axioms unavailable
+- `Investigation.rev_mod_nine` · line 127 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem step_mod_nine (n : ℕ) : (step n + 2) % 9 = (2 * (n+2)) % 9
+Investigation.rev_mod_nine (n : ℕ) : rev n % 9 = n % 9
 ```
 
-- `orbit_mod_nine` · line 139 · unverified · axioms unavailable
+- `Investigation.step_mod_nine` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem orbit_mod_nine (k n : ℕ) :
-    (step^[k] n + 2) % 9 = (2^k * (n+2)) % 9
+Investigation.step_mod_nine (n : ℕ) : (step n + 2) % 9 = 2 * (n + 2) % 9
 ```
 
-- `boundaryInitial_eq` · line 169 · unverified · axioms unavailable
+- `Investigation.orbit_mod_nine` · line 139 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem boundaryInitial_eq : boundaryInitial =
-    ((Nat.digits 10 (jump^[101] 8878)).zipWith (· + ·)
-      (Nat.digits 10 (jump^[101] 8878)).reverse).take 24
+Investigation.orbit_mod_nine (k n : ℕ) : (step^[k] n + 2) % 9 = 2 ^ k * (n + 2) % 9
 ```
 
-- `boundaryPath_bits` · line 174 · unverified · axioms unavailable
+- `Investigation.boundaryInitial_eq` · line 169 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem boundaryPath_bits : ∀ r ∈ boundaryPath, r = 0 ∨ r = 1
+Investigation.boundaryInitial_eq :
+  Investigation.boundaryInitial =
+    List.take 24
+      (List.zipWith (fun x1 x2 => x1 + x2) (Nat.digits 10 (Investigation.jump^[101] 8878))
+        (Nat.digits 10 (Investigation.jump^[101] 8878)).reverse)
 ```
 
-- `boundaryPath_small` · line 178 · unverified · axioms unavailable
+- `Investigation.boundaryPath_bits` · line 174 · verified · axioms none
 
 ```lean
-theorem boundaryPath_small :
-    ∀ s ∈ boundaryPath.foldl boundaryNext boundaryInitial, s < 10
+Investigation.boundaryPath_bits (r : ℕ) : r ∈ Investigation.boundaryPath → r = 0 ∨ r = 1
 ```
 
-- `no_closed_boundary_invariant` · line 181 · unverified · axioms unavailable
+- `Investigation.boundaryPath_small` · line 178 · verified · axioms none
 
 ```lean
-theorem no_closed_boundary_invariant :
-    ¬ ∃ I : Set (List ℕ), boundaryInitial ∈ I ∧
-      (∀ s ∈ I, ∀ r, (r = 0 ∨ r = 1) → boundaryNext s r ∈ I) ∧
-      (∀ s ∈ I, ∃ d ∈ s, 10 ≤ d)
+Investigation.boundaryPath_small (s : ℕ) :
+  s ∈ List.foldl Investigation.boundaryNext Investigation.boundaryInitial Investigation.boundaryPath → s < 10
 ```
 
-- `long_delayed_palindrome` · line 205 · unverified · axioms unavailable
+- `Investigation.no_closed_boundary_invariant` · line 181 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem long_delayed_palindrome : IsPal (step^[119] 9444467000005)
+Investigation.no_closed_boundary_invariant :
+  ¬∃ I,
+      Investigation.boundaryInitial ∈ I ∧
+        (∀ s ∈ I, ∀ (r : ℕ), r = 0 ∨ r = 1 → Investigation.boundaryNext s r ∈ I) ∧ ∀ s ∈ I, ∃ d ∈ s, 10 ≤ d
 ```
 
-- `long_delayed_no_earlier` · line 211 · unverified · axioms unavailable
+- `Investigation.long_delayed_palindrome` · line 205 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem long_delayed_no_earlier : ∀ k : Fin 118, ¬ IsPal (step^[k.val+1] 9444467000005)
+Investigation.long_delayed_palindrome : IsPal (step^[119] 9444467000005)
 ```
 
-- `long_delayed_value` · line 215 · unverified · axioms unavailable
+- `Investigation.long_delayed_no_earlier` · line 211 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem long_delayed_value : a 9444467000005 = 119
+Investigation.long_delayed_no_earlier (k : Fin 118) : ¬IsPal (step^[↑k + 1] 9444467000005)
 ```
 
-- `decimalDigits_eq` · line 235 · unverified · axioms unavailable
+- `Investigation.long_delayed_value` · line 215 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decimalDigits_eq (k n : ℕ) : decimalDigits k n = Nat.digits 10 n
+Investigation.long_delayed_value : a 9444467000005 = 119
 ```
 
-- `prefixNonpal_sound` · line 250 · unverified · axioms unavailable
+- `Investigation.decimalDigits_eq` · line 235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prefixNonpal_sound (k n : ℕ) (h : prefixNonpal k n = true) :
-    ∀ j < k, ¬ IsPal (step^[j] n)
+Investigation.decimalDigits_eq (k n : ℕ) : Investigation.decimalDigits k n = Nat.digits 10 n
 ```
 
-- `orbit_first_thousand` · line 267 · unverified · axioms unavailable
+- `Investigation.prefixNonpal_sound` · line 250 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem orbit_first_thousand : ∀ k < 1000, ¬ IsPal (step^[k] 8877)
+Investigation.prefixNonpal_sound (k n : ℕ) (h : Investigation.prefixNonpal k n = true) (j : ℕ) :
+  j < k → ¬IsPal (step^[j] n)
 ```
 
-### [`Segments.lean`](lean/unverified/Segments.lean)
+- `Investigation.orbit_first_thousand` · line 267 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified — fails.**
+```lean
+Investigation.orbit_first_thousand (k : ℕ) : k < 1000 → ¬IsPal (step^[k] 8877)
+```
 
-First error
+### [`Segments.lean`](lean/Segments.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
-- `decimalDigits_eq` · line 42 · unverified · axioms unavailable
+- `Segments.decimalDigits_eq` · line 42 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decimalDigits_eq (k n : ℕ) : decimalDigits k n = Nat.digits 10 n
+Segments.decimalDigits_eq (k n : ℕ) : Segments.decimalDigits k n = Nat.digits 10 n
 ```
 
-- `segment_sound` · line 59 · unverified · axioms unavailable
+- `Segments.segment_sound` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem segment_sound (k n t : ℕ) (h : segment k n = (t, true)) :
-    step^[k] n = t ∧ ∀ j < k, ¬ IsPal (step^[j] n)
+Segments.segment_sound (k n t : ℕ) (h : Segments.segment k n = (t, true)) :
+  step^[k] n = t ∧ ∀ j < k, ¬IsPal (step^[j] n)
 ```
 
-- `chain` · line 80 · unverified · axioms unavailable
+- `Segments.chain` · line 80 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem chain {k l n t u : ℕ} (h : Segment k n t) (g : Segment l t u) :
-    Segment (k+l) n u
+Segments.chain {k l n t u : ℕ} (h : Segments.Segment k n t) (g : Segments.Segment l t u) : Segments.Segment (k + l) n u
 ```
 
-- `part0` · line 105 · unverified · axioms unavailable
+- `Segments.part0` · line 105 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part0 : Segment 100 state0 state1
+Segments.part0 : Segments.Segment 100 Segments.state0 Segments.state1
 ```
 
-- `part1` · line 106 · unverified · axioms unavailable
+- `Segments.part1` · line 106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part1 : Segment 100 state1 state2
+Segments.part1 : Segments.Segment 100 Segments.state1 Segments.state2
 ```
 
-- `part2` · line 107 · unverified · axioms unavailable
+- `Segments.part2` · line 107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part2 : Segment 100 state2 state3
+Segments.part2 : Segments.Segment 100 Segments.state2 Segments.state3
 ```
 
-- `part3` · line 108 · unverified · axioms unavailable
+- `Segments.part3` · line 108 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part3 : Segment 100 state3 state4
+Segments.part3 : Segments.Segment 100 Segments.state3 Segments.state4
 ```
 
-- `part4` · line 109 · unverified · axioms unavailable
+- `Segments.part4` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part4 : Segment 100 state4 state5
+Segments.part4 : Segments.Segment 100 Segments.state4 Segments.state5
 ```
 
-- `part5` · line 110 · unverified · axioms unavailable
+- `Segments.part5` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part5 : Segment 100 state5 state6
+Segments.part5 : Segments.Segment 100 Segments.state5 Segments.state6
 ```
 
-- `part6` · line 111 · unverified · axioms unavailable
+- `Segments.part6` · line 111 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part6 : Segment 100 state6 state7
+Segments.part6 : Segments.Segment 100 Segments.state6 Segments.state7
 ```
 
-- `part7` · line 112 · unverified · axioms unavailable
+- `Segments.part7` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part7 : Segment 100 state7 state8
+Segments.part7 : Segments.Segment 100 Segments.state7 Segments.state8
 ```
 
-- `part8` · line 113 · unverified · axioms unavailable
+- `Segments.part8` · line 113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part8 : Segment 100 state8 state9
+Segments.part8 : Segments.Segment 100 Segments.state8 Segments.state9
 ```
 
-- `part9` · line 114 · unverified · axioms unavailable
+- `Segments.part9` · line 114 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem part9 : Segment 100 state9 state10
+Segments.part9 : Segments.Segment 100 Segments.state9 Segments.state10
 ```
 
-- `orbit_first_thousand` · line 115 · unverified · axioms unavailable
+- `Segments.orbit_first_thousand` · line 115 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem orbit_first_thousand : ∀ k < 1000, ¬ IsPal (step^[k] 8877)
+Segments.orbit_first_thousand (k : ℕ) : k < 1000 → ¬IsPal (step^[k] 8877)
 ```
 
 ### [`TenThousand.lean`](lean/unverified/TenThousand.lean)
@@ -1429,7 +1604,7 @@ theorem orbit_first_thousand : ∀ k < 1000, ¬ IsPal (step^[k] 8877)
 
 First error
 
-> unknown module prefix 'Plausible'
+> Lean exited with status -9
 
 - `first_image` · line 37 · unverified · axioms unavailable
 
@@ -2188,3 +2363,7 @@ AutomatonCertificate.Finite.conditions_sound.{u_1} {Q : Type u_1} (M : Automaton
   (allowed : Q → Fin 44 → Q → Prop) (H : AutomatonCertificate.Finite.Conditions M allowed) :
   AutomatonCertificate.ProductCertificate M (AutomatonCertificate.Finite.relation allowed)
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a225538.lean`](unfiled/oeis-a225538.lean) · unfiled · Proof attempt for A225538: Let r(n) denote the reverse of n. For every n, consider the sequence n1 = n + 1 + r(n+1), and for m >= 2, nm = n(m-1) + 1 + r(n(m- · `type_of% @OMA.S_oeis_a225538.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

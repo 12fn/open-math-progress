@@ -15,8 +15,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
-from check_lean import AXIOM, IMPORT, ALLOWED, CHECK_VERSION, SUPPLEMENTAL_COMMIT, digest, verify
-from site_titles import titles
+from check_lean import AXIOM, IMPORT, ALLOWED, CHECK_VERSION, SUPPLEMENTAL_COMMIT, LATER_COMMIT, digest, verify
+from site_titles import lookup
+from completed import collect_extra, dependencies, history, evidence, oid
 
 ROOT = Path(__file__).resolve().parents[1]
 SENSITIVE = re.compile("|".join((
@@ -396,7 +397,7 @@ def collect(oma, problems, filed):
         for row in rows:
             path = row["filename"]
             item, reason = make_item(row["blob"], path.name, "pr-" + row["oid"][:12], path,
-                                     strict=path.parent.name == "reductions")
+                                     strict=path.parent.name in {"reductions", "statements"})
             if reason:
                 rejected.append((Path("filed", path), reason))
             else:
@@ -433,7 +434,7 @@ def lemma_key(row):
 
 def checked(item, row):
     axioms = row[3]
-    return item["result"]["compiled"] and axioms is not None and set(axioms) <= ALLOWED
+    return not item["result"]["issues"] and item["result"]["compiled"] and axioms is not None and set(axioms) <= ALLOWED
 
 
 def display_lemma(item, row):
@@ -646,18 +647,22 @@ def publish(out, oma, fc, problems, items, rejected, filed, site_titles, state, 
                        for problem, child in children)
         write_text(readme, "\n".join(section))
 
+    return index
+
+
+def write_index(out, index, rejected, oma, fc, pins):
     table = ["# Problem index", "",
-             "Times sum recorded durations. A  marks an incomplete total. "
-             "Verification indicates that at least one published file with a theorem or lemma passed. "
+             "Times sum recorded durations. A + marks an incomplete total. "
+             "Verified and checked lemma counts cover attempts and filed work. See [additional results](BEATEN.md) for separate verdicts. "
              "Closeness is a self-estimate out of 100.", "",
-             "| ID | Source | Title | Status | Attempts | Attempt time | Checked lemmas | Verified | Closeness | Folder | Site |",
-             "|---|---|---|---|---:|---:|---:|---|---:|---|---|"]
+             "| ID | Source | Title | Status | Beaten | Unfiled | Attempts | Attempt time | Checked lemmas | Verified | Closeness | Folder | Site |",
+             "|---|---|---|---|---:|---:|---:|---:|---:|---|---:|---|---|"]
     for row in index:
         seconds = row["total_attempt_seconds"]
         duration_label = display_duration(seconds) + (" +" if seconds is not None and row["attempts_without_duration"] else "")
         best = row["best_closeness_self_estimate"]
         table.append("| " + " | ".join(map(markdown_cell, [
-            row["id"], row["source"], row["title"] or "—", row["status"], row["attempts"],
+            row["id"], row["source"], row["title"] or "—", row["status"], row["beaten"], row["unfiled"], row["attempts"],
             duration_label, row["checked_lemmas"], "yes" if row["verified"] else "no",
             f"{best:g}" if best is not None else "—",
             f"[Folder]({safe_link(Path(row['folder']) / 'README.md')})", f"[Site]({row['site']})",
@@ -669,6 +674,8 @@ def publish(out, oma, fc, problems, items, rejected, filed, site_titles, state, 
                   "Paths are relative to the attempt collection or the filed archive. "
                   "A Unicode escape preserves the position of an omitted character in a restricted filename.", "",
                   "| Input file | Reason |", "|---|---|"]
+    if (out / "REJECTED.md").exists():
+        exclusions = (out / "REJECTED.md").read_text().splitlines()
     exclusions.extend(f"| `{markdown_cell(escaped_path(path))}` | {reason} |"
                       for path, reason in sorted(rejected))
     write_text(out / "REJECTED.md", "\n".join(exclusions))
@@ -701,7 +708,10 @@ Find your problem in [INDEX.md](INDEX.md) or [index.json](index.json). Each
 folder lists the attempts, the approaches tried, where they broke, and the
 checked lemmas with their signatures and axioms. [Filed work](filed/README.md)
 links to the pull requests and supplies their local source. [REJECTED.md](REJECTED.md)
-records exclusions.
+records exclusions. [Beaten and unfiled work](BEATEN.md) lists additional
+proofs, reductions, formalizations, and rejected drafts. Distinct versions
+of the same submission have separate verdicts. A status of accepted concerns
+Lean compilation and the axiom audit only. It does not imply site acceptance.
 
 AI agents found the lemmas. The Lean kernel checked the lemmas marked verified
 under the displayed axiom sets. The allowed axioms are `propext`,
@@ -714,7 +724,8 @@ Partial results do not establish solutions to the indexed problems.
 - Lean toolchain `{(fc / 'lean-toolchain').read_text().strip()}`
 - Formal Conjectures commit `{pins[1]}`
 - open-math-agents commit `{pins[0]}`
-- Supplemental open-math-agents commit `{SUPPLEMENTAL_COMMIT}` for the A259899 reductions R1 and R2
+- Supplemental open-math-agents commit `{SUPPLEMENTAL_COMMIT}` for imports missing from the base checkout
+- Later fallback commit `{LATER_COMMIT}` for remaining imports
 
 Use Bash, Python 3.9 or newer, elan, and GNU timeout. The pinned checkouts
 need the Formal Conjectures Mathlib cache and the supplemental Git commit.
@@ -745,10 +756,170 @@ For attempts with no logged time, the date may come from the surviving files.
 A rebuild keeps the title cache and check artifacts outside this checkout. Set
 `JOBS` to control compilation concurrency. The script refreshes the
 publication files and leaves Git staging and commits to the maintainer.
+Package imports are tested before checking. Missing package artifacts and
+thread failures stop the rebuild if they persist after three retries.
+
+By default the rebuild collects both attempts and additional results.
+Use `--extend-from DIR` to keep a previously checked first-pass publication
+fixed while adding the separate inventory. The directory must contain that
+publication before the additional columns were added. Both modes compare
+local untracked and queued files, archived submissions, and further proof,
+reduction and statement sources with the local upstream tree. They use
+the public problem API at most once every three seconds. Use
+`--cached-titles` to reuse cached site evidence without network access.
 
 [Apache-2.0](LICENSE) · [Credits](NOTICE)
 """)
     return index
+
+
+def describe(item, title):
+    kind = item["path"].parent.name
+    code = item["code"]
+    if kind == "statements":
+        return "formalization, not reviewed for faithfulness · " + (title or item["problem"])
+    if kind == "reductions":
+        goal = re.search(r"theorem\s+main\s*:\s*(.*?)\s*:=", code, re.S)
+        detail = " ".join(goal[1].split()) if goal else ""
+        if detail and len(detail) < 240:
+            return f"Reduces {item['problem']} via `{detail}`"
+        return "Reduction of " + (title or item["problem"])
+    if not code.strip():
+        return "Empty proof file for " + item["problem"]
+    target = re.search(r"(?:theorem|lemma)\s+OMA\.(solution|disproof)\s*:\s*(.*?)\s*:=", code, re.S)
+    detail = " ".join(target[2].split()) if target else ""
+    if not target:
+        names = [row[0].split(".")[-1] for row in item["result"]["lemmas"]]
+        examples = ", ".join(f"`{name}`" for name in names[-2:])
+        return "Partial work on " + (title or item["problem"]) + (" · " + examples if examples else "")
+    action = "Disproof" if target[1] == "disproof" else "Proof"
+    if item["result"]["issues"]:
+        action += " attempt"
+    return f"{action} for {title or item['problem']}" + (f" · `{detail}`" if detail and len(detail) < 150 else "")
+
+
+def reason_for(item, logs, site_data, commits):
+    problem, path = item["problem"], item["path"]
+    why = []
+    if path in commits:
+        why.append("Different file merged first · " + (prose(commits[path]) or "attribution omitted"))
+    status = site_data.get("status")
+    if status in {"solved", "pending"}:
+        note = "Site reports " + status
+        if handle := prose(site_data.get("handle")):
+            note += " by " + handle
+        if date := site_data.get("date"):
+            note += " on " + date[:10]
+        why.append(note)
+    beaten = bool(why)
+    for date, event in sorted(set(logs.get(problem, []) + logs.get(path.stem, []))):
+        why.append(f"{date} · {event}")
+        if event in ("dup", "beaten", "solved-elsewhere", "proof_pending"):
+            beaten = True
+        if event == "dropped-by-review" and problem in ("oeis-a264946", "oeis-a299896"):
+            why.append("Review flagged reliance on another contributor’s work")
+    return ("beaten" if beaten else "unfiled"), " · ".join(why) or "Unknown (no submission recorded)"
+
+
+def publish_extra(out, index, extra, logs, filings, commits, titles, state, revision):
+    rows = {row["id"]: row for row in index}
+    for row in index:
+        row.update(beaten=0, unfiled=0, additional_files=[])
+    table = ["# Beaten and unfiled work", "",
+             "This inventory includes unfinished templates and empty sources. "
+             "Accepted means the source passed the compilation and axiom checks. "
+             "A site status describes the problem at lookup time. It cannot establish when a file was written.",
+             "", f"Local upstream comparison at `{revision}`.", "",
+             "| Problem | Filing | File | Result | Checker | Axioms | Evidence |",
+             "|---|---|---|---|---|---|---|"]
+    counts = collections.Counter()
+    groups = collections.defaultdict(list)
+    for item in sorted(extra, key=lambda x: (x["problem"], x["path"], x["blob"])):
+        problem = item["problem"]
+        folder = directory(problem)
+        if problem not in rows:
+            row = dict(id=problem, source=location(problem)[0], title=prose(titles.get(problem)) or None,
+                       attempts=0, total_attempt_seconds=None, attempts_without_duration=0,
+                       checked_lemmas=0, verified=False, best_closeness_self_estimate=None,
+                       folder=folder.as_posix(), site=site(problem), beaten=0, unfiled=0, additional_files=[])
+            rows[problem] = row
+            index.append(row)
+        row = rows[problem]
+        category, why = reason_for(item, logs, filings.get(problem, {}), commits)
+        row[category] += 1
+        counts[category] += 1
+        result = item["result"]
+        issues = list(result["issues"])
+        if not item["code"].strip():
+            issues.append("empty file")
+        elif not result["lemmas"]:
+            issues.append("no theorem or lemma")
+        error = clean_error(result["first"], state).splitlines()
+        detail = error[0][:240] if error else ", ".join(issues)
+        status = "rejected" if issues else "accepted"
+        counts[status] += 1
+        verdict = status + (" · " + detail if detail else "")
+        axioms = sorted({ax for *_, names in result["lemmas"] for ax in names or []})
+        known = result["compiled"] and result["lemmas"] and all(r[3] is not None for r in result["lemmas"])
+        ax = ", ".join(axioms) or ("none" if known else "unavailable")
+        description = describe(item, row["title"])
+        if result.get("siblings"):
+            description += " · requires " + ", ".join(f"`{n}`" for n in result["siblings"])
+        path = folder / category / item["name"]
+        if result.get("siblings") or (out / path).exists():
+            path = path.with_name(item["blob"][:12] + "-" + path.name)
+        write_source(out / path, item["text"])
+        row["additional_files"].append(dict(path=path.as_posix(), category=category, description=description,
+                                             checker=status, first_error=detail or None,
+                                             axioms=axioms if known else None, evidence=why))
+        link = f"[`{path.name}`]({safe_link(path)})"
+        table.append("| " + " | ".join(map(markdown_cell, [
+            f"[{problem}]({safe_link(folder / 'README.md')})", category, link, description, verdict, ax, why
+        ])) + " |")
+        groups[problem].append(f"- [`{path.name}`]({safe_link(path.relative_to(folder))}) · {category} · "
+                               f"{description} · **{verdict}** · axioms {ax} · {why}")
+    for problem, lines in groups.items():
+        row = rows[problem]
+        path = out / row["folder"] / "README.md"
+        if "status" not in row:
+            row["status"] = "beaten" if row["beaten"] else "unfiled"
+        body = read_text(path).strip() or f"# {problem}\n\n[Left to Solve]({site(problem)})"
+        if "No Lean declarations published." in body:
+            body = body.replace("No Lean declarations published.", "No separate attempt declarations.")
+        write_text(path, body + "\n\n## Beaten and unfiled work\n\n" + "\n".join(lines))
+    table.extend(["", "## Log entries without an additional source", "",
+                  "These decisions alone do not establish that a proof was completed.", ""])
+    for problem in sorted(logs.keys() - groups.keys() - {i["path"].stem for i in extra}):
+        if SAFE_ID.fullmatch(problem) and not SENSITIVE.search(problem):
+            entries = ", ".join(f"{day} · {event}" for day, event in sorted(set(logs[problem])))
+            table.append(f"- [{problem}]({site(problem)}) · {entries}")
+    write_text(out / "BEATEN.md", "\n".join(table))
+    index.sort(key=lambda row: (row["folder"], row["id"]))
+    print("Additional results", dict(counts), flush=True)
+
+
+def publish_dependencies(out, extra, helpers):
+    by_group = collections.defaultdict(list)
+    for helper in helpers:
+        by_group[helper["group"]].append(helper)
+    for entry in extra:
+        if entry["group"] not in by_group:
+            continue
+        folder = directory(entry["problem"])
+        base = Path("dependencies", entry["blob"][:12])
+        links = ["# Local imports", "",
+                 "These modules support the accompanying source and are excluded from submission counts.", ""]
+        for helper in sorted(by_group[entry["group"]], key=lambda x: x["name"]):
+            name = helper["name"]
+            write_source(out / folder / base / name, helper["text"])
+            status = "not checked after dependency failure"
+            if "result" in helper:
+                status = "unverified" if helper["result"]["issues"] else "verified"
+            links.append(f"- [`{name}`]({safe_link(name)}) · {status}")
+        write_text(out / folder / base / "README.md", "\n".join(links))
+        readme = out / folder / "README.md"
+        ref = safe_link(base / "README.md")
+        write_text(readme, readme.read_text() + f"\n[Local imports for {entry['blob'][:12]}]({ref})")
 
 
 def scan(out):
@@ -766,10 +937,14 @@ def rebuild(args, source, oma, fc, state):
         name = path.name
         if path.is_relative_to(ROOT / "problems"):
             name = re.sub(r"^(?:\d{4}-\d{2}-\d{2}|undated)-\d+-", "", name)
+            if path.parent.name in {"unfiled", "beaten"}:
+                name = re.sub(r"^[a-f0-9]{12}-", "", name)
             if name == "Salvage.lean":
                 name = "salvage.lean"
         item, reason = make_item(path.read_bytes(), name, "manual-" + digest(os.fsencode(path))[:12],
-                                 path, strict=path.parent.name == "reductions")
+                                 path, strict=path.parent.name in {"reductions", "statements"} or (
+                                     path.parent.name in {"beaten", "unfiled"} and
+                                     bool(re.search(r"\.R\d+\.lean$", name))))
         if item is None:
             print(reason)
             return 1
@@ -782,23 +957,48 @@ def rebuild(args, source, oma, fc, state):
 
     if not (source / "work").is_dir() or not (source / "results.tsv").is_file():
         raise RuntimeError("The adjacent work collection and its attempt log are required.")
-    problems = attempt_data(source)
     filed = filed_data(oma)
-    ids = set(problems) | filed_by_problem(filed).keys()
-    with ThreadPoolExecutor(1) as pool:
-        if not args.cached_titles:
-            pending = pool.submit(titles, ids, state / "titles.json")
+    base = args.extend_from
+    if base:
+        index = read_json(base / "index.json")
+        if not index or (base / "BEATEN.md").exists():
+            raise ValueError("Expected a first-pass publication in --extend-from")
+        items, rejected = [], []
+        known = {oid(f.read_bytes()) for f in (base / "problems").rglob("*.lean")}
+        ids = {row["id"] for row in index}
+    else:
+        problems = attempt_data(source)
+        ids = set(problems) | filed_by_problem(filed).keys()
         items, rejected = collect(oma, problems, filed)
+        known = {oid(item["text"].encode()) for item in items}
         items.sort(key=lambda item: (
             0 if item["group"].startswith("pr-") else 1 if item["name"].lower() == "salvage.lean" else 2,
             str(item["path"])
         ))
-        print(f"Prepared {len(items)} Lean inputs across {len(ids)} problems.", flush=True)
-        verify(oma, fc, state, items, revision, args.jobs)
-        site_titles = read_json(state / "titles.json") if args.cached_titles else pending.result()
+    root = oma / ".oma" / INPUT
+    extra, upstream = collect_extra(root, source, git, known, filed, make_item, rejected, SENSITIVE)
+    logs = evidence(source)
+    candidates = {item["problem"] for item in extra}
+    helpers = dependencies(extra, make_item)
+    checks = items + extra + helpers
+    with ThreadPoolExecutor(2) as pool:
+        pending = pool.submit(lookup, ids | candidates, candidates, state, args.cached_titles)
+        commits = pool.submit(history, root, upstream, extra, git)
+        print(f"Prepared {len(checks)} Lean checks across {len(ids | candidates)} problems.", flush=True)
+        verify(oma, fc, state, checks, revision, args.jobs)
+        site_titles, filings = pending.result()
+        history_rows = commits.result()
     with tempfile.TemporaryDirectory(dir=state, prefix="publication-") as temp:
         out = Path(temp)
-        index = publish(out, oma, fc, problems, items, rejected, filed, site_titles, state, pins)
+        if base:
+            for name in ("problems", "filed"):
+                shutil.copytree(base / name, out / name)
+            shutil.copyfile(base / "REJECTED.md", out / "REJECTED.md")
+        else:
+            index = publish(out, oma, fc, problems, items, rejected, filed, site_titles, state, pins)
+        publish_extra(out, index, extra, logs, filings, history_rows, site_titles, state, upstream)
+        publish_dependencies(out, extra, helpers)
+        write_index(out, index, rejected, oma, fc, pins)
         scan(out)
         scan(ROOT / "scripts")
         for path in sorted(out.iterdir()):
@@ -806,6 +1006,8 @@ def rebuild(args, source, oma, fc, state):
             if dest.is_dir():
                 shutil.rmtree(dest)
             shutil.move(path, dest)
+    if base:
+        return 0
     verified = sum(not item["result"]["issues"] for item in items)
     rejected_lean = sum(path.suffix.lower() == ".lean" for path, _ in rejected)
     print(f"Problems {len(index)} | attempts {sum(row['attempts'] for row in index)} | "
@@ -815,6 +1017,7 @@ def rebuild(args, source, oma, fc, state):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--extend-from", type=Path, help="extend a checked first-pass publication")
     cli.add_argument("--check", metavar="FILE", help="check one archived Lean file")
     cli.add_argument("--jobs", type=int, default=int(os.environ.get("JOBS", min(20, os.cpu_count() or 1))))
     cli.add_argument("--cached-titles", action="store_true", help="use cached titles without network requests")

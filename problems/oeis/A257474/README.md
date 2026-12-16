@@ -36,7 +36,7 @@ The Lean lemmas A257474Barrier.larger_summand, A257474Barrier.twin_in_interval a
 
 - 2026-12-13T06:43:11Z · released · 2m
 
-**Lean files.** [`Salvage.lean`](lean/Salvage.lean), [`standalone.lean`](lean/unverified/standalone.lean)
+**Lean files.** [`Salvage.lean`](lean/Salvage.lean), [`standalone.lean`](lean/standalone.lean)
 
 ## Lemma index
 
@@ -72,34 +72,38 @@ A257474Barrier.twin_primes_of_main
   {p | Nat.Prime p ∧ Nat.Prime (p + 2)}.Infinite
 ```
 
-### [`standalone.lean`](lean/unverified/standalone.lean)
+### [`standalone.lean`](lean/standalone.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `larger_summand` · line 49 · unverified · axioms unavailable
+- `A257474Barrier.larger_summand` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem larger_summand {k u v : ℕ} (h : P (4 * k) u v) :
-    2 * k + 2 ≤ v ∧ v ≤ 4 * k ∧ Even v
+A257474Barrier.larger_summand {k u v : ℕ} (h : OMA.S_oeis_a257474.P (4 * k) u v) : 2 * k + 2 ≤ v ∧ v ≤ 4 * k ∧ Even v
 ```
 
-- `twin_in_interval` · line 61 · unverified · axioms unavailable
+- `A257474Barrier.twin_in_interval` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem twin_in_interval {k : ℕ} (ha : 0 < a (4 * k)) :
-    ∃ p : ℕ, p.Prime ∧ (p + 2).Prime ∧ 18 * k + 17 ≤ p ∧
-      p ≤ 36 * k + 5 ∧ (p % 18 = 5 ∨ p % 18 = 17)
+A257474Barrier.twin_in_interval {k : ℕ} (ha : 0 < OMA.S_oeis_a257474.a (4 * k)) :
+  ∃ p, Nat.Prime p ∧ Nat.Prime (p + 2) ∧ 18 * k + 17 ≤ p ∧ p ≤ 36 * k + 5 ∧ (p % 18 = 5 ∨ p % 18 = 17)
 ```
 
-- `twin_primes_of_main` · line 80 · unverified · axioms unavailable
+- `A257474Barrier.twin_primes_of_main` · line 80 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem twin_primes_of_main (h : ∀ n : ℕ, 0 < n → ((0 < n → 0 < a n) ∧ (a n = 1 →
-      n ∈ ({1, 2, 4, 39, 44, 65, 76, 82, 86, 108, 110, 123, 154, 175, 178, 196, 205, 221, 284,
-        308, 621, 735, 4655} : Finset ℕ)))) :
-    {p : ℕ | Nat.Prime p ∧ Nat.Prime (p + 2)}.Infinite
+A257474Barrier.twin_primes_of_main
+  (h :
+    ∀ (n : ℕ),
+      0 < n →
+        (0 < n → 0 < OMA.S_oeis_a257474.a n) ∧
+          (OMA.S_oeis_a257474.a n = 1 →
+            n ∈
+              {1, 2, 4, 39, 44, 65, 76, 82, 86, 108, 110, 123, 154, 175, 178, 196, 205, 221, 284, 308, 621, 735,
+                4655})) :
+  {p | Nat.Prime p ∧ Nat.Prime (p + 2)}.Infinite
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a257474.lean`](unfiled/oeis-a257474.lean) · unfiled · Proof attempt for A257474: Number of unordered ways to write n = a + b, where a and b are distinct elements of the set {floor(x/3): 3*x-1 and 3*x+1 are twin · `type_of% @OMA.S_oeis_a257474.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

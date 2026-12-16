@@ -119,3 +119,7 @@ GreedyCubeConverse.no_congruence_obstruction (M : ℕ) (hM : 0 < M) :
 ```lean
 GreedyCubeConverse.parity (j k : ℕ) (h : 7 * j ^ 3 + 12 * j ^ 2 + 8 * j + 2 = k ^ 3) : j % 2 = 1 ∧ k % 2 = 1
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a245621.lean`](unfiled/oeis-a245621.lean) · unfiled · Proof attempt for A245621: Sequence of distinct least nonnegative numbers such that the average of the first n terms is a cube. · `type_of% @OMA.S_oeis_a245621.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

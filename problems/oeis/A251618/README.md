@@ -42,3 +42,7 @@ DEAD END: Yellowstone structure barrier. The claim that the first multiple of p 
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a251618.lean`](unfiled/oeis-a251618.lean) · unfiled · Proof attempt for A251618: Smallest term in A098550 having prime(n) as a factor. · `type_of% @OMA.S_oeis_a251618.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

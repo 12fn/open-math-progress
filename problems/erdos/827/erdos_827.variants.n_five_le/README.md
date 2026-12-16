@@ -61,834 +61,803 @@ The published argument in Section 3 of https://arxiv.org/abs/1402.6276 treats th
 
 - 2026-12-09T03:59:55Z · released · 34m
 
-**Lean files.** [`Barrier.lean`](lean/unverified/Barrier.lean), [`Counterexample.lean`](lean/unverified/Counterexample.lean), [`CountingAssembly.lean`](lean/unverified/CountingAssembly.lean), [`Hyperbola.lean`](lean/unverified/Hyperbola.lean), [`HyperbolaBadB.lean`](lean/unverified/HyperbolaBadB.lean), [`HyperbolaCount.lean`](lean/unverified/HyperbolaCount.lean), [`HyperbolaFive.lean`](lean/unverified/HyperbolaFive.lean), [`IntegerCollision.lean`](lean/unverified/IntegerCollision.lean), [`PositiveFive.lean`](lean/unverified/PositiveFive.lean), [`UniqueWitnessCore.lean`](lean/unverified/UniqueWitnessCore.lean)
+**Lean files.** [`Barrier.lean`](lean/Barrier.lean), [`Counterexample.lean`](lean/Counterexample.lean), [`CountingAssembly.lean`](lean/CountingAssembly.lean), [`Hyperbola.lean`](lean/Hyperbola.lean), [`HyperbolaBadB.lean`](lean/HyperbolaBadB.lean), [`HyperbolaCount.lean`](lean/HyperbolaCount.lean), [`HyperbolaFive.lean`](lean/HyperbolaFive.lean), [`IntegerCollision.lean`](lean/IntegerCollision.lean), [`PositiveFive.lean`](lean/PositiveFive.lean), [`UniqueWitnessCore.lean`](lean/UniqueWitnessCore.lean)
 
 ## Lemma index
 
-### [`Barrier.lean`](lean/unverified/Barrier.lean)
+### [`Barrier.lean`](lean/Barrier.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `CircumradiusBarrier.dist_sq` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `dist_sq` · line 16 · unverified · axioms unavailable
-
 ```lean
-lemma dist_sq (a b : ℝ²) :
-    dist a b ^ 2 = (a 0 - b 0) ^ 2 + (a 1 - b 1) ^ 2
+CircumradiusBarrier.dist_sq (a b : ℝ²) : dist a b ^ 2 = (a.ofLp 0 - b.ofLp 0) ^ 2 + (a.ofLp 1 - b.ofLp 1) ^ 2
 ```
 
-- `radius_abc` · line 26 · unverified · axioms unavailable
+- `CircumradiusBarrier.radius_abc` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radius_abc : OnCircleOfRadius {a,b,c} (Real.sqrt (25 / 2))
+CircumradiusBarrier.radius_abc :
+  CircumradiusBarrier.OnCircleOfRadius {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.c} √(25 / 2)
 ```
 
-- `radius_abd` · line 34 · unverified · axioms unavailable
+- `CircumradiusBarrier.radius_abd` · line 34 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radius_abd : OnCircleOfRadius {a,b,d} (Real.sqrt (25 / 2))
+CircumradiusBarrier.radius_abd :
+  CircumradiusBarrier.OnCircleOfRadius {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.d} √(25 / 2)
 ```
 
-- `not_equidistant` · line 42 · unverified · axioms unavailable
+- `CircumradiusBarrier.not_equidistant` · line 42 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma not_equidistant : dist a c ≠ dist a d
+CircumradiusBarrier.not_equidistant :
+  dist CircumradiusBarrier.a CircumradiusBarrier.c ≠ dist CircumradiusBarrier.a CircumradiusBarrier.d
 ```
 
-- `collinear_det_zero` · line 47 · unverified · axioms unavailable
+- `CircumradiusBarrier.collinear_det_zero` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collinear_det_zero {u v w : ℝ²} (h : Collinear ℝ ({u,v,w} : Set ℝ²)) :
-    (v 0-u 0)*(w 1-u 1) - (v 1-u 1)*(w 0-u 0) = 0
+CircumradiusBarrier.collinear_det_zero {u v w : ℝ²} (h : Collinear ℝ {u, v, w}) :
+  (v.ofLp 0 - u.ofLp 0) * (w.ofLp 1 - u.ofLp 1) - (v.ofLp 1 - u.ofLp 1) * (w.ofLp 0 - u.ofLp 0) = 0
 ```
 
-- `four_not_cospherical` · line 57 · unverified · axioms unavailable
+- `CircumradiusBarrier.four_not_cospherical` · line 57 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma four_not_cospherical : ¬ Cospherical ({a,b,c,d} : Set ℝ²)
+CircumradiusBarrier.four_not_cospherical :
+  ¬Cospherical {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.c, CircumradiusBarrier.d}
 ```
 
-- `four_nontrilinear` · line 67 · unverified · axioms unavailable
+- `CircumradiusBarrier.four_nontrilinear` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma four_nontrilinear :
-    ∀ u ∈ ({a,b,c,d} : Finset ℝ²), ∀ v ∈ ({a,b,c,d} : Finset ℝ²),
-      ∀ w ∈ ({a,b,c,d} : Finset ℝ²),
-      u ≠ v → v ≠ w → u ≠ w → ¬ Collinear ℝ ({u,v,w} : Set ℝ²)
+CircumradiusBarrier.four_nontrilinear (u : ℝ²) :
+  u ∈ {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.c, CircumradiusBarrier.d} →
+    ∀ v ∈ {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.c, CircumradiusBarrier.d},
+      ∀ w ∈ {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.c, CircumradiusBarrier.d},
+        u ≠ v → v ≠ w → u ≠ w → ¬Collinear ℝ {u, v, w}
 ```
 
-- `cospherical_circDet_zero` · line 89 · unverified · axioms unavailable
+- `CircumradiusBarrier.cospherical_circDet_zero` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cospherical_circDet_zero {u v w z : ℝ²}
-    (h : Cospherical ({u,v,w,z} : Set ℝ²)) : circDet u v w z = 0
+CircumradiusBarrier.cospherical_circDet_zero {u v w z : ℝ²} (h : Cospherical {u, v, w, z}) :
+  CircumradiusBarrier.circDet u v w z = 0
 ```
 
-- `points_injective` · line 105 · unverified · axioms unavailable
+- `CircumradiusBarrier.points_injective` · line 105 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma points_injective : Function.Injective points
+CircumradiusBarrier.points_injective : Function.Injective CircumradiusBarrier.points
 ```
 
-- `points_det` · line 112 · unverified · axioms unavailable
+- `CircumradiusBarrier.points_det` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma points_det {i j k : Fin 6} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
-    det (points i) (points j) (points k) ≠ 0
+CircumradiusBarrier.points_det {i j k : Fin 6} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+  CircumradiusBarrier.det (CircumradiusBarrier.points i) (CircumradiusBarrier.points j) (CircumradiusBarrier.points k) ≠
+    0
 ```
 
-- `points_circDetZ` · line 130 · unverified · axioms unavailable
+- `CircumradiusBarrier.points_circDetZ` · line 130 · verified · axioms `propext`
 
 ```lean
-lemma points_circDetZ : ∀ i j k l : Fin 6,
-    i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l →
-    circDetZ (pointsZ i) (pointsZ j) (pointsZ k) (pointsZ l) ≠ 0
+CircumradiusBarrier.points_circDetZ (i j k l : Fin 6) :
+  i ≠ j →
+    i ≠ k →
+      i ≠ l →
+        j ≠ k →
+          j ≠ l →
+            k ≠ l →
+              CircumradiusBarrier.circDetZ (CircumradiusBarrier.pointsZ i) (CircumradiusBarrier.pointsZ j)
+                  (CircumradiusBarrier.pointsZ k) (CircumradiusBarrier.pointsZ l) ≠
+                0
 ```
 
-- `points_cast` · line 135 · unverified · axioms unavailable
+- `CircumradiusBarrier.points_cast` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma points_cast (i : Fin 6) :
-    points i = pt (pointsZ i).1 (pointsZ i).2
+CircumradiusBarrier.points_cast (i : Fin 6) :
+  CircumradiusBarrier.points i =
+    CircumradiusBarrier.pt ↑(CircumradiusBarrier.pointsZ i).1 ↑(CircumradiusBarrier.pointsZ i).2
 ```
 
-- `points_circDet` · line 139 · unverified · axioms unavailable
+- `CircumradiusBarrier.points_circDet` · line 139 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma points_circDet {i j k l : Fin 6}
-    (hij : i ≠ j) (hik : i ≠ k) (hil : i ≠ l)
-    (hjk : j ≠ k) (hjl : j ≠ l) (hkl : k ≠ l) :
-    circDet (points i) (points j) (points k) (points l) ≠ 0
+CircumradiusBarrier.points_circDet {i j k l : Fin 6} (hij : i ≠ j) (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k)
+  (hjl : j ≠ l) (hkl : k ≠ l) :
+  CircumradiusBarrier.circDet (CircumradiusBarrier.points i) (CircumradiusBarrier.points j)
+      (CircumradiusBarrier.points k) (CircumradiusBarrier.points l) ≠
+    0
 ```
 
-- `X_card` · line 150 · unverified · axioms unavailable
+- `CircumradiusBarrier.X_card` · line 150 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma X_card : X.card = 6
+CircumradiusBarrier.X_card : #CircumradiusBarrier.X = 6
 ```
 
-- `X_nontrilinear` · line 154 · unverified · axioms unavailable
+- `CircumradiusBarrier.X_nontrilinear` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma X_nontrilinear :
-    ∀ u ∈ X, ∀ v ∈ X, ∀ w ∈ X,
-      u ≠ v → v ≠ w → u ≠ w → ¬ Collinear ℝ ({u,v,w} : Set ℝ²)
+CircumradiusBarrier.X_nontrilinear (u : ℝ²) :
+  u ∈ CircumradiusBarrier.X →
+    ∀ v ∈ CircumradiusBarrier.X, ∀ w ∈ CircumradiusBarrier.X, u ≠ v → v ≠ w → u ≠ w → ¬Collinear ℝ {u, v, w}
 ```
 
-- `X_no_four_concyclic` · line 166 · unverified · axioms unavailable
+- `CircumradiusBarrier.X_no_four_concyclic` · line 166 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma X_no_four_concyclic :
-    ∀ T ⊆ (X : Set ℝ²), T.ncard = 4 → ¬ Cospherical T
+CircumradiusBarrier.X_no_four_concyclic (T : Set ℝ²) : T ⊆ ↑CircumradiusBarrier.X → T.ncard = 4 → ¬Cospherical T
 ```
 
-- `thirty_three_completions` · line 198 · unverified · axioms unavailable
+- `CircumradiusBarrier.thirty_three_completions` · line 198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma thirty_three_completions {α : Type*} [DecidableEq α] {D S : Finset α}
-    (hS : S.card = 37) (hD : D.card = 4) (hDS : D ⊆ S) :
-    ((S.powersetCard 5).filter (D ⊆ ·)).card = 33
+CircumradiusBarrier.thirty_three_completions.{u_1} {α : Type u_1} [DecidableEq α] {D S : Finset α} (hS : #S = 37)
+  (hD : #D = 4) (hDS : D ⊆ S) : #({x ∈ powersetCard 5 S | D ⊆ x}) = 33
 ```
 
-- `D_card` · line 208 · unverified · axioms unavailable
+- `CircumradiusBarrier.D_card` · line 208 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma D_card : D.card = 4
+CircumradiusBarrier.D_card : #CircumradiusBarrier.D = 4
 ```
 
-- `D_subset_X` · line 210 · unverified · axioms unavailable
+- `CircumradiusBarrier.D_subset_X` · line 210 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma D_subset_X : D ⊆ X
+CircumradiusBarrier.D_subset_X : CircumradiusBarrier.D ⊆ CircumradiusBarrier.X
 ```
 
-- `completions_card` · line 219 · unverified · axioms unavailable
+- `CircumradiusBarrier.completions_card` · line 219 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma completions_card : completions.card = 2
+CircumradiusBarrier.completions_card : #CircumradiusBarrier.completions = 2
 ```
 
-- `completion_witness` · line 224 · unverified · axioms unavailable
+- `CircumradiusBarrier.completion_witness` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma completion_witness (G : Finset ℝ²) (hG : G ∈ completions) :
-    {a,b,c} ⊆ G ∧ {a,b,d} ⊆ G ∧
-      OnCircleOfRadius {a,b,c} (Real.sqrt (25/2)) ∧
-      OnCircleOfRadius {a,b,d} (Real.sqrt (25/2))
+CircumradiusBarrier.completion_witness (G : Finset ℝ²) (hG : G ∈ CircumradiusBarrier.completions) :
+  {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.c} ⊆ G ∧
+    {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.d} ⊆ G ∧
+      CircumradiusBarrier.OnCircleOfRadius {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.c}
+          √(25 / 2) ∧
+        CircumradiusBarrier.OnCircleOfRadius {CircumradiusBarrier.a, CircumradiusBarrier.b, CircumradiusBarrier.d}
+          √(25 / 2)
 ```
 
-- `partner_map_not_injective` · line 233 · unverified · axioms unavailable
+- `CircumradiusBarrier.partner_map_not_injective` · line 233 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma partner_map_not_injective :
-    ¬ Set.InjOn (fun _ : Finset ℝ² => ({b,d} : Finset ℝ²)) (completions : Set (Finset ℝ²))
+CircumradiusBarrier.partner_map_not_injective :
+  ¬Set.InjOn (fun x => {CircumradiusBarrier.b, CircumradiusBarrier.d}) ↑CircumradiusBarrier.completions
 ```
 
-### [`Counterexample.lean`](lean/unverified/Counterexample.lean)
+### [`Counterexample.lean`](lean/Counterexample.lean)
 
-**unverified (not standalone, imports `HyperbolaBadB.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `HyperbolaBadB.lean`).**
 
-First error
+- `SharedEdgeObstruction.general_position` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `general_position` · line 10 · unverified · axioms unavailable
-
 ```lean
-lemma general_position : InGeneralPosition (HyperbolaFive.X : Set ℝ²)
+SharedEdgeObstruction.general_position : InGeneralPosition ↑HyperbolaFive.X
 ```
 
-- `shared_edge_budget_is_false` · line 16 · unverified · axioms unavailable
+- `SharedEdgeObstruction.shared_edge_budget_is_false` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shared_edge_budget_is_false :
-    ¬ (∀ X : Finset ℝ², X.card = 37 → InGeneralPosition (X : Set ℝ²) →
-      ((X.powersetCard 5).filter (fun Y =>
-        ∃ T ∈ Y.powersetCard 3, ∃ U ∈ Y.powersetCard 3,
-          T ≠ U ∧ (T ∩ U).card = 2 ∧ ∃ r : ℝ,
-            OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card ≤ 27972)
+SharedEdgeObstruction.shared_edge_budget_is_false :
+  ¬∀ (X : Finset ℝ²),
+      #X = 37 →
+        InGeneralPosition ↑X →
+          #({Y ∈ powersetCard 5 X |
+                ∃ T ∈ powersetCard 3 Y,
+                  ∃ U ∈ powersetCard 3 Y, T ≠ U ∧ #(T ∩ U) = 2 ∧ ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r}) ≤
+            27972
 ```
 
-- `four_point_budget_is_false` · line 29 · unverified · axioms unavailable
+- `SharedEdgeObstruction.four_point_budget_is_false` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem four_point_budget_is_false :
-    ¬ (∀ X : Finset ℝ², X.card = 37 → InGeneralPosition (X : Set ℝ²) →
-      ((X.powersetCard 4).filter (fun D =>
-        ∃ T ∈ D.powersetCard 3, ∃ U ∈ D.powersetCard 3,
-          T ≠ U ∧ ∃ r : ℝ, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card ≤ 847)
+SharedEdgeObstruction.four_point_budget_is_false :
+  ¬∀ (X : Finset ℝ²),
+      #X = 37 →
+        InGeneralPosition ↑X →
+          #({D ∈ powersetCard 4 X |
+                ∃ T ∈ powersetCard 3 D,
+                  ∃ U ∈ powersetCard 3 D, T ≠ U ∧ ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r}) ≤
+            847
 ```
-
-### [`CountingAssembly.lean`](lean/unverified/CountingAssembly.lean)
 
-**unverified — fails.**
+### [`CountingAssembly.lean`](lean/CountingAssembly.lean)
 
-First error
+**verified.**
 
-> unknown module prefix 'Plausible'
+- `CircumradiusCount.shadow_le` · line 21 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-- `shadow_le` · line 21 · unverified · axioms unavailable
-
 ```lean
-lemma shadow_le (X : Finset α) (hX : X.card = 37) (R : Finset α → Finset α → Prop) :
-    (shadow X R).card ≤ 33 * (bad4 X R).card
+CircumradiusCount.shadow_le.{u_1} {α : Type u_1} [DecidableEq α] (X : Finset α) (hX : #X = 37)
+  (R : Finset α → Finset α → Prop) : #(CircumradiusCount.shadow X R) ≤ 33 * #(CircumradiusCount.bad4 X R)
 ```
 
-- `intersection_cases` · line 34 · unverified · axioms unavailable
+- `CircumradiusCount.intersection_cases` · line 34 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma intersection_cases {Y T U : Finset α} (hY : Y.card = 5)
-    (hTY : T ⊆ Y) (hUY : U ⊆ Y) (hT : T.card = 3) (hU : U.card = 3)
-    (hne : T ≠ U) : (T ∩ U).card = 1 ∨ (T ∩ U).card = 2
+CircumradiusCount.intersection_cases.{u_1} {α : Type u_1} [DecidableEq α] {Y T U : Finset α} (hY : #Y = 5) (hTY : T ⊆ Y)
+  (hUY : U ⊆ Y) (hT : #T = 3) (hU : #U = 3) (hne : T ≠ U) : #(T ∩ U) = 1 ∨ #(T ∩ U) = 2
 ```
 
-- `bad_cover` · line 49 · unverified · axioms unavailable
+- `CircumradiusCount.bad_cover` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bad_cover {X Y : Finset α} {R : Finset α → Finset α → Prop}
-    (hY : Y ∈ X.powersetCard 5)
-    (hbad : ∃ T ∈ Y.powersetCard 3, ∃ U ∈ Y.powersetCard 3, T ≠ U ∧ R T U) :
-    Y ∈ badA X R ∪ shadow X R
+CircumradiusCount.bad_cover.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {R : Finset α → Finset α → Prop}
+  (hY : Y ∈ powersetCard 5 X) (hbad : ∃ T ∈ powersetCard 3 Y, ∃ U ∈ powersetCard 3 Y, T ≠ U ∧ R T U) :
+  Y ∈ CircumradiusCount.badA X R ∪ CircumradiusCount.shadow X R
 ```
 
-- `rainbow_of_bounds` · line 70 · unverified · axioms unavailable
+- `CircumradiusCount.rainbow_of_bounds` · line 70 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rainbow_of_bounds (X : Finset α) (hX : X.card = 37)
-    (R : Finset α → Finset α → Prop)
-    (hA : (badA X R).card ≤ 407925) (h4 : (bad4 X R).card ≤ 847) :
-    ∃ Y ⊆ X, Y.card = 5 ∧
-      ∀ T ∈ Y.powersetCard 3, ∀ U ∈ Y.powersetCard 3, T ≠ U → ¬ R T U
+CircumradiusCount.rainbow_of_bounds.{u_1} {α : Type u_1} [DecidableEq α] (X : Finset α) (hX : #X = 37)
+  (R : Finset α → Finset α → Prop) (hA : #(CircumradiusCount.badA X R) ≤ 407925)
+  (h4 : #(CircumradiusCount.bad4 X R) ≤ 847) :
+  ∃ Y ⊆ X, #Y = 5 ∧ ∀ T ∈ powersetCard 3 Y, ∀ U ∈ powersetCard 3 Y, T ≠ U → ¬R T U
 ```
-
-### [`Hyperbola.lean`](lean/unverified/Hyperbola.lean)
 
-**unverified (not standalone, imports `Barrier.lean`) — fails, imports an unchecked sibling.**
+### [`Hyperbola.lean`](lean/Hyperbola.lean)
 
-First error
+**verified (not standalone, imports `Barrier.lean`).**
 
-> unknown module prefix 'Barrier'
+- `HyperbolaBarrier.distance_sq_center` · line 17 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-- `distance_sq_center` · line 17 · unverified · axioms unavailable
-
 ```lean
-lemma distance_sq_center (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
-    dist (point a) (center a b c)^2 = radiusSq a b c
+HyperbolaBarrier.distance_sq_center (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
+  dist (HyperbolaBarrier.point a) (HyperbolaBarrier.center a b c) ^ 2 = HyperbolaBarrier.radiusSq a b c
 ```
 
-- `center_swap` · line 24 · unverified · axioms unavailable
+- `HyperbolaBarrier.center_swap` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma center_swap (a b c : ℝ) : center a b c = center b a c
+HyperbolaBarrier.center_swap (a b c : ℝ) : HyperbolaBarrier.center a b c = HyperbolaBarrier.center b a c
 ```
 
-- `center_rotate` · line 28 · unverified · axioms unavailable
+- `HyperbolaBarrier.center_rotate` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma center_rotate (a b c : ℝ) : center a b c = center b c a
+HyperbolaBarrier.center_rotate (a b c : ℝ) : HyperbolaBarrier.center a b c = HyperbolaBarrier.center b c a
 ```
 
-- `radiusSq_swap` · line 32 · unverified · axioms unavailable
+- `HyperbolaBarrier.radiusSq_swap` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radiusSq_swap (a b c : ℝ) : radiusSq a b c = radiusSq b a c
+HyperbolaBarrier.radiusSq_swap (a b c : ℝ) : HyperbolaBarrier.radiusSq a b c = HyperbolaBarrier.radiusSq b a c
 ```
 
-- `radiusSq_rotate` · line 35 · unverified · axioms unavailable
+- `HyperbolaBarrier.radiusSq_rotate` · line 35 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radiusSq_rotate (a b c : ℝ) : radiusSq a b c = radiusSq b c a
+HyperbolaBarrier.radiusSq_rotate (a b c : ℝ) : HyperbolaBarrier.radiusSq a b c = HyperbolaBarrier.radiusSq b c a
 ```
 
-- `radiusSq_neg` · line 38 · unverified · axioms unavailable
+- `HyperbolaBarrier.radiusSq_neg` · line 38 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radiusSq_neg (a b c : ℝ) : radiusSq a b (-c) = radiusSq a b c
+HyperbolaBarrier.radiusSq_neg (a b c : ℝ) : HyperbolaBarrier.radiusSq a b (-c) = HyperbolaBarrier.radiusSq a b c
 ```
 
-- `radiusSq_nonneg` · line 41 · unverified · axioms unavailable
+- `HyperbolaBarrier.radiusSq_nonneg` · line 41 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radiusSq_nonneg (a b c : ℝ) : 0 ≤ radiusSq a b c
+HyperbolaBarrier.radiusSq_nonneg (a b c : ℝ) : 0 ≤ HyperbolaBarrier.radiusSq a b c
 ```
 
-- `on_circle` · line 45 · unverified · axioms unavailable
+- `HyperbolaBarrier.on_circle` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma on_circle (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
-    OnCircleOfRadius {point a,point b,point c} (Real.sqrt (radiusSq a b c))
+HyperbolaBarrier.on_circle (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
+  OnCircleOfRadius {HyperbolaBarrier.point a, HyperbolaBarrier.point b, HyperbolaBarrier.point c}
+    √(HyperbolaBarrier.radiusSq a b c)
 ```
 
-- `opposite_triples` · line 62 · unverified · axioms unavailable
+- `HyperbolaBarrier.opposite_triples` · line 62 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma opposite_triples (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
-    ∃ r, OnCircleOfRadius {point a,point b,point c} r ∧
-      OnCircleOfRadius {point a,point b,point (-c)} r
+HyperbolaBarrier.opposite_triples (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
+  ∃ r,
+    OnCircleOfRadius {HyperbolaBarrier.point a, HyperbolaBarrier.point b, HyperbolaBarrier.point c} r ∧
+      OnCircleOfRadius {HyperbolaBarrier.point a, HyperbolaBarrier.point b, HyperbolaBarrier.point (-c)} r
 ```
 
-- `det_formula` · line 68 · unverified · axioms unavailable
+- `HyperbolaBarrier.det_formula` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma det_formula (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
-    det (point a) (point b) (point c) * (a*b*c) = (b-a)*(c-a)*(c-b)
+HyperbolaBarrier.det_formula (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
+  det (HyperbolaBarrier.point a) (HyperbolaBarrier.point b) (HyperbolaBarrier.point c) * (a * b * c) =
+    (b - a) * (c - a) * (c - b)
 ```
 
-- `circDet_formula` · line 75 · unverified · axioms unavailable
+- `HyperbolaBarrier.circDet_formula` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma circDet_formula (a b c d : ℝ)
-    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) :
-    circDet (point a) (point b) (point c) (point d) * (a*b*c*d)^2 =
-      (a*b*c*d-1)*(b-a)*(c-a)*(d-a)*(c-b)*(d-b)*(d-c)
+HyperbolaBarrier.circDet_formula (a b c d : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) :
+  circDet (HyperbolaBarrier.point a) (HyperbolaBarrier.point b) (HyperbolaBarrier.point c) (HyperbolaBarrier.point d) *
+      (a * b * c * d) ^ 2 =
+    (a * b * c * d - 1) * (b - a) * (c - a) * (d - a) * (c - b) * (d - b) * (d - c)
 ```
 
-- `point_injective` · line 83 · unverified · axioms unavailable
+- `HyperbolaBarrier.point_injective` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma point_injective : Function.Injective point
+HyperbolaBarrier.point_injective : Function.Injective HyperbolaBarrier.point
 ```
 
-- `not_collinear` · line 87 · unverified · axioms unavailable
+- `HyperbolaBarrier.not_collinear` · line 87 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma not_collinear (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
-    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
-    ¬ Collinear ℝ ({point a,point b,point c} : Set ℝ²)
+HyperbolaBarrier.not_collinear (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hab : a ≠ b) (hac : a ≠ c)
+  (hbc : b ≠ c) : ¬Collinear ℝ {HyperbolaBarrier.point a, HyperbolaBarrier.point b, HyperbolaBarrier.point c}
 ```
 
-- `not_cospherical` · line 98 · unverified · axioms unavailable
+- `HyperbolaBarrier.not_cospherical` · line 98 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma not_cospherical (a b c d : ℝ)
-    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0)
-    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
-    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
-    (hp : a*b*c*d ≠ 1) :
-    ¬ Cospherical ({point a,point b,point c,point d} : Set ℝ²)
+HyperbolaBarrier.not_cospherical (a b c d : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) (hab : a ≠ b)
+  (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) (hp : a * b * c * d ≠ 1) :
+  ¬Cospherical {HyperbolaBarrier.point a, HyperbolaBarrier.point b, HyperbolaBarrier.point c, HyperbolaBarrier.point d}
 ```
-
-### [`HyperbolaBadB.lean`](lean/unverified/HyperbolaBadB.lean)
-
-**unverified (not standalone, imports `HyperbolaFive.lean`) — fails, imports an unchecked sibling.**
 
-First error
+### [`HyperbolaBadB.lean`](lean/HyperbolaBadB.lean)
 
-> unknown module prefix 'HyperbolaFive'
+**verified (not standalone, imports `HyperbolaFive.lean`).**
 
-- `pair_card` · line 12 · unverified · axioms unavailable
+- `HyperbolaBadB.pair_card` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pair_card (i : Fin 5) : (pair i).card = 2
+HyperbolaBadB.pair_card (i : Fin 5) : #(HyperbolaBadB.pair i) = 2
 ```
 
-- `pair_union_card` · line 15 · unverified · axioms unavailable
+- `HyperbolaBadB.pair_union_card` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pair_union_card {i j : Fin 5} (hne : i ≠ j) : (pair i ∪ pair j).card = 4
+HyperbolaBadB.pair_union_card {i j : Fin 5} (hne : i ≠ j) : #(HyperbolaBadB.pair i ∪ HyperbolaBadB.pair j) = 4
 ```
 
-- `pair_subset` · line 19 · unverified · axioms unavailable
+- `HyperbolaBadB.pair_subset` · line 19 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pair_subset (i : Fin 5) : pair i ⊆ X
+HyperbolaBadB.pair_subset (i : Fin 5) : HyperbolaBadB.pair i ⊆ X
 ```
 
-- `extensions_card` · line 38 · unverified · axioms unavailable
+- `HyperbolaBadB.extensions_card` · line 38 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_card (i : Fin 5) : (extensions i).card = 6545
+HyperbolaBadB.extensions_card (i : Fin 5) : #(HyperbolaBadB.extensions i) = 6545
 ```
 
-- `extensions_inter_card` · line 43 · unverified · axioms unavailable
+- `HyperbolaBadB.extensions_inter_card` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_inter_card {i j : Fin 5} (hne : i ≠ j) :
-    (extensions i ∩ extensions j).card = 33
+HyperbolaBadB.extensions_inter_card {i j : Fin 5} (hne : i ≠ j) :
+  #(HyperbolaBadB.extensions i ∩ HyperbolaBadB.extensions j) = 33
 ```
 
-- `inter_union_le` · line 55 · unverified · axioms unavailable
+- `HyperbolaBadB.inter_union_le` · line 55 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inter_union_le {β : Type*} [DecidableEq β] (A B C : Finset β) :
-    ((A ∪ B) ∩ C).card ≤ (A ∩ C).card + (B ∩ C).card
+HyperbolaBadB.inter_union_le.{u_1} {β : Type u_1} [DecidableEq β] (A B C : Finset β) :
+  #((A ∪ B) ∩ C) ≤ #(A ∩ C) + #(B ∩ C)
 ```
 
-- `five_union_lower` · line 60 · unverified · axioms unavailable
+- `HyperbolaBadB.five_union_lower` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma five_union_lower {β : Type*} [DecidableEq β] (A : Fin 5 → Finset β)
-    (hc : ∀ i, (A i).card = 6545)
-    (hi : ∀ i j, i ≠ j → (A i ∩ A j).card ≤ 33) :
-    32395 ≤ ((((A 0 ∪ A 1) ∪ A 2) ∪ A 3) ∪ A 4).card
+HyperbolaBadB.five_union_lower.{u_1} {β : Type u_1} [DecidableEq β] (A : Fin 5 → Finset β)
+  (hc : ∀ (i : Fin 5), #(A i) = 6545) (hi : ∀ (i j : Fin 5), i ≠ j → #(A i ∩ A j) ≤ 33) :
+  32395 ≤ #(A 0 ∪ A 1 ∪ A 2 ∪ A 3 ∪ A 4)
 ```
 
-- `inter_two` · line 95 · unverified · axioms unavailable
+- `HyperbolaBadB.inter_two` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inter_two {D T U : Finset ℝ²} (hD : D.card = 4)
-    (hT : T ⊆ D) (hU : U ⊆ D) (hcT : T.card = 3) (hcU : U.card = 3)
-    (hne : T ≠ U) : (T ∩ U).card = 2
+HyperbolaBadB.inter_two {D T U : Finset ℝ²} (hD : #D = 4) (hT : T ⊆ D) (hU : U ⊆ D) (hcT : #T = 3) (hcU : #U = 3)
+  (hne : T ≠ U) : #(T ∩ U) = 2
 ```
 
-- `extensions_subset_badB` · line 109 · unverified · axioms unavailable
+- `HyperbolaBadB.extensions_subset_badB` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_subset_badB (i : Fin 5) : extensions i ⊆ badB
+HyperbolaBadB.extensions_subset_badB (i : Fin 5) : HyperbolaBadB.extensions i ⊆ HyperbolaBadB.badB
 ```
 
-- `badB_lower` · line 125 · unverified · axioms unavailable
+- `HyperbolaBadB.badB_lower` · line 125 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma badB_lower : 32395 ≤ badB.card
+HyperbolaBadB.badB_lower : 32395 ≤ #HyperbolaBadB.badB
 ```
 
-### [`HyperbolaCount.lean`](lean/unverified/HyperbolaCount.lean)
+### [`HyperbolaCount.lean`](lean/HyperbolaCount.lean)
 
-**unverified (not standalone, imports `Hyperbola.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Hyperbola.lean`).**
 
-First error
+- `HyperbolaCount.paramZ_inj` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Hyperbola'
-
-- `paramZ_inj` · line 9 · unverified · axioms unavailable
-
 ```lean
-lemma paramZ_inj : Function.Injective paramZ
+HyperbolaCount.paramZ_inj : Function.Injective HyperbolaCount.paramZ
 ```
 
-- `paramZ_abs` · line 10 · unverified · axioms unavailable
+- `HyperbolaCount.paramZ_abs` · line 10 · verified · axioms `propext`
 
 ```lean
-lemma paramZ_abs : ∀ i : Fin 37, 1 < |paramZ i|
+HyperbolaCount.paramZ_abs (i : Fin 37) : 1 < |HyperbolaCount.paramZ i|
 ```
 
-- `param_inj` · line 15 · unverified · axioms unavailable
+- `HyperbolaCount.param_inj` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma param_inj : Function.Injective param
+HyperbolaCount.param_inj : Function.Injective HyperbolaCount.param
 ```
 
-- `param_abs` · line 21 · unverified · axioms unavailable
+- `HyperbolaCount.param_abs` · line 21 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma param_abs (i : Fin 37) : 1 < |param i|
+HyperbolaCount.param_abs (i : Fin 37) : 1 < |HyperbolaCount.param i|
 ```
 
-- `param_ne_zero` · line 26 · unverified · axioms unavailable
+- `HyperbolaCount.param_ne_zero` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma param_ne_zero (i : Fin 37) : param i ≠ 0
+HyperbolaCount.param_ne_zero (i : Fin 37) : HyperbolaCount.param i ≠ 0
 ```
 
-- `X_card` · line 34 · unverified · axioms unavailable
+- `HyperbolaCount.X_card` · line 34 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma X_card : X.card = 37
+HyperbolaCount.X_card : #HyperbolaCount.X = 37
 ```
 
-- `X_nontrilinear` · line 42 · unverified · axioms unavailable
+- `HyperbolaCount.X_nontrilinear` · line 42 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma X_nontrilinear :
-    ∀ u ∈ X, ∀ v ∈ X, ∀ w ∈ X,
-      u ≠ v → v ≠ w → u ≠ w → ¬ Collinear ℝ ({u,v,w} : Set ℝ²)
+HyperbolaCount.X_nontrilinear (u : ℝ²) :
+  u ∈ HyperbolaCount.X → ∀ v ∈ HyperbolaCount.X, ∀ w ∈ HyperbolaCount.X, u ≠ v → v ≠ w → u ≠ w → ¬Collinear ℝ {u, v, w}
 ```
 
-- `product_ne_one` · line 54 · unverified · axioms unavailable
+- `HyperbolaCount.product_ne_one` · line 54 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma product_ne_one (i j k l : Fin 37) : param i * param j * param k * param l ≠ 1
+HyperbolaCount.product_ne_one (i j k l : Fin 37) :
+  HyperbolaCount.param i * HyperbolaCount.param j * HyperbolaCount.param k * HyperbolaCount.param l ≠ 1
 ```
 
-- `X_no_four_concyclic` · line 66 · unverified · axioms unavailable
+- `HyperbolaCount.X_no_four_concyclic` · line 66 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma X_no_four_concyclic :
-    ∀ T ⊆ (X : Set ℝ²), T.ncard = 4 → ¬ Cospherical T
+HyperbolaCount.X_no_four_concyclic (T : Set ℝ²) : T ⊆ ↑HyperbolaCount.X → T.ncard = 4 → ¬Cospherical T
 ```
 
-- `pair_forces_bad4` · line 101 · unverified · axioms unavailable
+- `HyperbolaCount.pair_forces_bad4` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pair_forces_bad4 {D : Finset ℝ²} {a : ℝ}
-    (ha : a ≠ 0) (hD : D ∈ X.powersetCard 4)
-    (hpair : {point a,point (-a)} ⊆ D) : D ∈ bad4
+HyperbolaCount.pair_forces_bad4 {D : Finset ℝ²} {a : ℝ} (ha : a ≠ 0) (hD : D ∈ powersetCard 4 HyperbolaCount.X)
+  (hpair : {point a, point (-a)} ⊆ D) : D ∈ HyperbolaCount.bad4
 ```
 
-- `P_card` · line 151 · unverified · axioms unavailable
+- `HyperbolaCount.P_card` · line 151 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_card : P.card = 2
+HyperbolaCount.P_card : #HyperbolaCount.P = 2
 ```
 
-- `Q_card` · line 152 · unverified · axioms unavailable
+- `HyperbolaCount.Q_card` · line 152 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Q_card : Q.card = 2
+HyperbolaCount.Q_card : #HyperbolaCount.Q = 2
 ```
 
-- `PQ_card` · line 153 · unverified · axioms unavailable
+- `HyperbolaCount.PQ_card` · line 153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma PQ_card : (P ∪ Q).card = 4
+HyperbolaCount.PQ_card : #(HyperbolaCount.P ∪ HyperbolaCount.Q) = 4
 ```
 
-- `P_subset` · line 155 · unverified · axioms unavailable
+- `HyperbolaCount.P_subset` · line 155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_subset : P ⊆ X
+HyperbolaCount.P_subset : HyperbolaCount.P ⊆ HyperbolaCount.X
 ```
 
-- `Q_subset` · line 162 · unverified · axioms unavailable
+- `HyperbolaCount.Q_subset` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Q_subset : Q ⊆ X
+HyperbolaCount.Q_subset : HyperbolaCount.Q ⊆ HyperbolaCount.X
 ```
 
-- `extensions_card` · line 169 · unverified · axioms unavailable
+- `HyperbolaCount.extensions_card` · line 169 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_card {E : Finset ℝ²} (hE : E ⊆ X) (h2 : E.card = 2) :
-    (extensions E).card = 595
+HyperbolaCount.extensions_card {E : Finset ℝ²} (hE : E ⊆ HyperbolaCount.X) (h2 : #E = 2) :
+  #(HyperbolaCount.extensions E) = 595
 ```
 
-- `extensions_inter` · line 174 · unverified · axioms unavailable
+- `HyperbolaCount.extensions_inter` · line 174 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_inter : extensions P ∩ extensions Q = extensions (P ∪ Q)
+HyperbolaCount.extensions_inter :
+  HyperbolaCount.extensions HyperbolaCount.P ∩ HyperbolaCount.extensions HyperbolaCount.Q =
+    HyperbolaCount.extensions (HyperbolaCount.P ∪ HyperbolaCount.Q)
 ```
 
-- `extensions_inter_card` · line 179 · unverified · axioms unavailable
+- `HyperbolaCount.extensions_inter_card` · line 179 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_inter_card : (extensions P ∩ extensions Q).card = 1
+HyperbolaCount.extensions_inter_card :
+  #(HyperbolaCount.extensions HyperbolaCount.P ∩ HyperbolaCount.extensions HyperbolaCount.Q) = 1
 ```
 
-- `extensions_union_card` · line 185 · unverified · axioms unavailable
+- `HyperbolaCount.extensions_union_card` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_union_card : (extensions P ∪ extensions Q).card = 1189
+HyperbolaCount.extensions_union_card :
+  #(HyperbolaCount.extensions HyperbolaCount.P ∪ HyperbolaCount.extensions HyperbolaCount.Q) = 1189
 ```
 
-- `bad4_lower` · line 190 · unverified · axioms unavailable
+- `HyperbolaCount.bad4_lower` · line 190 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bad4_lower : 1189 ≤ bad4.card
+HyperbolaCount.bad4_lower : 1189 ≤ #HyperbolaCount.bad4
 ```
 
-### [`HyperbolaFive.lean`](lean/unverified/HyperbolaFive.lean)
+### [`HyperbolaFive.lean`](lean/HyperbolaFive.lean)
 
-**unverified (not standalone, imports `Hyperbola.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Hyperbola.lean`).**
 
-First error
+- `HyperbolaFive.paramZ_inj` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Hyperbola'
-
-- `paramZ_inj` · line 9 · unverified · axioms unavailable
-
 ```lean
-lemma paramZ_inj : Function.Injective paramZ
+HyperbolaFive.paramZ_inj : Function.Injective HyperbolaFive.paramZ
 ```
 
-- `paramZ_abs` · line 10 · unverified · axioms unavailable
+- `HyperbolaFive.paramZ_abs` · line 10 · verified · axioms `propext`
 
 ```lean
-lemma paramZ_abs : ∀ i : Fin 37, 1 < |paramZ i|
+HyperbolaFive.paramZ_abs (i : Fin 37) : 1 < |HyperbolaFive.paramZ i|
 ```
 
-- `param_inj` · line 15 · unverified · axioms unavailable
+- `HyperbolaFive.param_inj` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma param_inj : Function.Injective param
+HyperbolaFive.param_inj : Function.Injective HyperbolaFive.param
 ```
 
-- `param_abs` · line 21 · unverified · axioms unavailable
+- `HyperbolaFive.param_abs` · line 21 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma param_abs (i : Fin 37) : 1 < |param i|
+HyperbolaFive.param_abs (i : Fin 37) : 1 < |HyperbolaFive.param i|
 ```
 
-- `param_ne_zero` · line 26 · unverified · axioms unavailable
+- `HyperbolaFive.param_ne_zero` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma param_ne_zero (i : Fin 37) : param i ≠ 0
+HyperbolaFive.param_ne_zero (i : Fin 37) : HyperbolaFive.param i ≠ 0
 ```
 
-- `X_card` · line 34 · unverified · axioms unavailable
+- `HyperbolaFive.X_card` · line 34 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma X_card : X.card = 37
+HyperbolaFive.X_card : #HyperbolaFive.X = 37
 ```
 
-- `X_nontrilinear` · line 42 · unverified · axioms unavailable
+- `HyperbolaFive.X_nontrilinear` · line 42 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma X_nontrilinear :
-    ∀ u ∈ X, ∀ v ∈ X, ∀ w ∈ X,
-      u ≠ v → v ≠ w → u ≠ w → ¬ Collinear ℝ ({u,v,w} : Set ℝ²)
+HyperbolaFive.X_nontrilinear (u : ℝ²) :
+  u ∈ HyperbolaFive.X → ∀ v ∈ HyperbolaFive.X, ∀ w ∈ HyperbolaFive.X, u ≠ v → v ≠ w → u ≠ w → ¬Collinear ℝ {u, v, w}
 ```
 
-- `product_ne_one` · line 54 · unverified · axioms unavailable
+- `HyperbolaFive.product_ne_one` · line 54 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma product_ne_one (i j k l : Fin 37) : param i * param j * param k * param l ≠ 1
+HyperbolaFive.product_ne_one (i j k l : Fin 37) :
+  HyperbolaFive.param i * HyperbolaFive.param j * HyperbolaFive.param k * HyperbolaFive.param l ≠ 1
 ```
 
-- `X_no_four_concyclic` · line 66 · unverified · axioms unavailable
+- `HyperbolaFive.X_no_four_concyclic` · line 66 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma X_no_four_concyclic :
-    ∀ T ⊆ (X : Set ℝ²), T.ncard = 4 → ¬ Cospherical T
+HyperbolaFive.X_no_four_concyclic (T : Set ℝ²) : T ⊆ ↑HyperbolaFive.X → T.ncard = 4 → ¬Cospherical T
 ```
 
-- `pair_forces_bad4` · line 101 · unverified · axioms unavailable
+- `HyperbolaFive.pair_forces_bad4` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pair_forces_bad4 {D : Finset ℝ²} {a : ℝ}
-    (ha : a ≠ 0) (hD : D ∈ X.powersetCard 4)
-    (hpair : {point a,point (-a)} ⊆ D) : D ∈ bad4
+HyperbolaFive.pair_forces_bad4 {D : Finset ℝ²} {a : ℝ} (ha : a ≠ 0) (hD : D ∈ powersetCard 4 HyperbolaFive.X)
+  (hpair : {point a, point (-a)} ⊆ D) : D ∈ HyperbolaFive.bad4
 ```
 
-- `P_card` · line 151 · unverified · axioms unavailable
+- `HyperbolaFive.P_card` · line 151 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_card : P.card = 2
+HyperbolaFive.P_card : #HyperbolaFive.P = 2
 ```
 
-- `Q_card` · line 152 · unverified · axioms unavailable
+- `HyperbolaFive.Q_card` · line 152 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Q_card : Q.card = 2
+HyperbolaFive.Q_card : #HyperbolaFive.Q = 2
 ```
 
-- `PQ_card` · line 153 · unverified · axioms unavailable
+- `HyperbolaFive.PQ_card` · line 153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma PQ_card : (P ∪ Q).card = 4
+HyperbolaFive.PQ_card : #(HyperbolaFive.P ∪ HyperbolaFive.Q) = 4
 ```
 
-- `P_subset` · line 155 · unverified · axioms unavailable
+- `HyperbolaFive.P_subset` · line 155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_subset : P ⊆ X
+HyperbolaFive.P_subset : HyperbolaFive.P ⊆ HyperbolaFive.X
 ```
 
-- `Q_subset` · line 162 · unverified · axioms unavailable
+- `HyperbolaFive.Q_subset` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Q_subset : Q ⊆ X
+HyperbolaFive.Q_subset : HyperbolaFive.Q ⊆ HyperbolaFive.X
 ```
 
-- `extensions_card` · line 169 · unverified · axioms unavailable
+- `HyperbolaFive.extensions_card` · line 169 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_card {E : Finset ℝ²} (hE : E ⊆ X) (h2 : E.card = 2) :
-    (extensions E).card = 595
+HyperbolaFive.extensions_card {E : Finset ℝ²} (hE : E ⊆ HyperbolaFive.X) (h2 : #E = 2) :
+  #(HyperbolaFive.extensions E) = 595
 ```
 
-- `extensions_inter` · line 174 · unverified · axioms unavailable
+- `HyperbolaFive.extensions_inter` · line 174 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_inter : extensions P ∩ extensions Q = extensions (P ∪ Q)
+HyperbolaFive.extensions_inter :
+  HyperbolaFive.extensions HyperbolaFive.P ∩ HyperbolaFive.extensions HyperbolaFive.Q =
+    HyperbolaFive.extensions (HyperbolaFive.P ∪ HyperbolaFive.Q)
 ```
 
-- `extensions_inter_card` · line 179 · unverified · axioms unavailable
+- `HyperbolaFive.extensions_inter_card` · line 179 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_inter_card : (extensions P ∩ extensions Q).card = 1
+HyperbolaFive.extensions_inter_card :
+  #(HyperbolaFive.extensions HyperbolaFive.P ∩ HyperbolaFive.extensions HyperbolaFive.Q) = 1
 ```
 
-- `extensions_union_card` · line 185 · unverified · axioms unavailable
+- `HyperbolaFive.extensions_union_card` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extensions_union_card : (extensions P ∪ extensions Q).card = 1189
+HyperbolaFive.extensions_union_card :
+  #(HyperbolaFive.extensions HyperbolaFive.P ∪ HyperbolaFive.extensions HyperbolaFive.Q) = 1189
 ```
 
-- `bad4_lower` · line 190 · unverified · axioms unavailable
+- `HyperbolaFive.bad4_lower` · line 190 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bad4_lower : 1189 ≤ bad4.card
+HyperbolaFive.bad4_lower : 1189 ≤ #HyperbolaFive.bad4
 ```
-
-### [`IntegerCollision.lean`](lean/unverified/IntegerCollision.lean)
 
-**unverified (not standalone, imports `UniqueWitnessCore.lean`) — fails, imports an unchecked sibling.**
+### [`IntegerCollision.lean`](lean/IntegerCollision.lean)
 
-First error
+**verified (not standalone, imports `UniqueWitnessCore.lean`).**
 
-> unknown module prefix 'UniqueWitnessCore'
+- `UniqueWitness.integer_collision` · line 15 · verified · axioms `propext`
 
-- `integer_collision` · line 15 · unverified · axioms unavailable
-
 ```lean
-lemma integer_collision : ∀ i j k l m n : Fin 6,
-    i < j → j < k → l < m → m < n →
-    rn i j k * rd l m n = rn l m n * rd i j k →
-      (i = l ∧ j = m ∧ k = n) ∨
-      (i = 0 ∧ j = 1 ∧ k = 2 ∧ l = 0 ∧ m = 1 ∧ n = 3) ∨
-      (i = 0 ∧ j = 1 ∧ k = 3 ∧ l = 0 ∧ m = 1 ∧ n = 2)
+UniqueWitness.integer_collision (i j k l m n : Fin 6) :
+  i < j →
+    j < k →
+      l < m →
+        m < n →
+          rn i j k * rd l m n = rn l m n * rd i j k →
+            i = l ∧ j = m ∧ k = n ∨
+              i = 0 ∧ j = 1 ∧ k = 2 ∧ l = 0 ∧ m = 1 ∧ n = 3 ∨ i = 0 ∧ j = 1 ∧ k = 3 ∧ l = 0 ∧ m = 1 ∧ n = 2
 ```
 
-- `rational_relation` · line 23 · unverified · axioms unavailable
+- `UniqueWitness.rational_relation` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_relation {i j k : Fin 6} (hij : i < j) (hjk : j < k) :
-    rsq i j k * (rd i j k : ℚ) = (rn i j k : ℚ)
+UniqueWitness.rational_relation {i j k : Fin 6} (hij : i < j) (hjk : j < k) : rsq i j k * ↑(rd i j k) = ↑(rn i j k)
 ```
 
-- `equal_rsq` · line 29 · unverified · axioms unavailable
+- `UniqueWitness.equal_rsq` · line 29 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_rsq {i j k l m n : Fin 6}
-    (hij : i < j) (hjk : j < k) (hlm : l < m) (hmn : m < n)
-    (heq : rsq i j k = rsq l m n) :
-      (i = l ∧ j = m ∧ k = n) ∨
-      (i = 0 ∧ j = 1 ∧ k = 2 ∧ l = 0 ∧ m = 1 ∧ n = 3) ∨
-      (i = 0 ∧ j = 1 ∧ k = 3 ∧ l = 0 ∧ m = 1 ∧ n = 2)
+UniqueWitness.equal_rsq {i j k l m n : Fin 6} (hij : i < j) (hjk : j < k) (hlm : l < m) (hmn : m < n)
+  (heq : rsq i j k = rsq l m n) :
+  i = l ∧ j = m ∧ k = n ∨ i = 0 ∧ j = 1 ∧ k = 2 ∧ l = 0 ∧ m = 1 ∧ n = 3 ∨ i = 0 ∧ j = 1 ∧ k = 3 ∧ l = 0 ∧ m = 1 ∧ n = 2
 ```
 
-- `only_coincidence` · line 43 · unverified · axioms unavailable
+- `UniqueWitness.only_coincidence` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma only_coincidence {i j k l m n : Fin 6}
-    (hij : i < j) (hjk : j < k) (hlm : l < m) (hmn : m < n)
-    {r : ℝ}
-    (h1 : OnCircleOfRadius {points i,points j,points k} r)
-    (h2 : OnCircleOfRadius {points l,points m,points n} r) :
-      (i = l ∧ j = m ∧ k = n) ∨
-      (i = 0 ∧ j = 1 ∧ k = 2 ∧ l = 0 ∧ m = 1 ∧ n = 3) ∨
-      (i = 0 ∧ j = 1 ∧ k = 3 ∧ l = 0 ∧ m = 1 ∧ n = 2)
+UniqueWitness.only_coincidence {i j k l m n : Fin 6} (hij : i < j) (hjk : j < k) (hlm : l < m) (hmn : m < n) {r : ℝ}
+  (h1 : OnCircleOfRadius {points i, points j, points k} r) (h2 : OnCircleOfRadius {points l, points m, points n} r) :
+  i = l ∧ j = m ∧ k = n ∨ i = 0 ∧ j = 1 ∧ k = 2 ∧ l = 0 ∧ m = 1 ∧ n = 3 ∨ i = 0 ∧ j = 1 ∧ k = 3 ∧ l = 0 ∧ m = 1 ∧ n = 2
 ```
-
-### [`PositiveFive.lean`](lean/unverified/PositiveFive.lean)
 
-**unverified (not standalone, imports `Hyperbola.lean`) — fails, imports an unchecked sibling.**
+### [`PositiveFive.lean`](lean/PositiveFive.lean)
 
-First error
+**verified (not standalone, imports `Hyperbola.lean`).**
 
-> unknown module prefix 'Hyperbola'
+- `PositiveFive.integer_separation` · line 17 · verified · axioms `propext`
 
-- `integer_separation` · line 17 · unverified · axioms unavailable
-
 ```lean
-lemma integer_separation : ∀ i j k l m n : Fin 5,
-    i<j → j<k → l<m → m<n → num i j k * den l m n = num l m n * den i j k →
-      i=l ∧ j=m ∧ k=n
+PositiveFive.integer_separation (i j k l m n : Fin 5) :
+  i < j →
+    j < k →
+      l < m →
+        m < n →
+          PositiveFive.num i j k * PositiveFive.den l m n = PositiveFive.num l m n * PositiveFive.den i j k →
+            i = l ∧ j = m ∧ k = n
 ```
 
-- `radius_unique_three` · line 23 · unverified · axioms unavailable
+- `PositiveFive.radius_unique_three` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radius_unique_three {a b c : ℝ²} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
-    {r s : ℝ} (hr : OnCircleOfRadius {a,b,c} r) (hs : OnCircleOfRadius {a,b,c} s) : r = s
+PositiveFive.radius_unique_three {a b c : ℝ²} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) {r s : ℝ}
+  (hr : OnCircleOfRadius {a, b, c} r) (hs : OnCircleOfRadius {a, b, c} s) : r = s
 ```
 
-- `radius_formula` · line 37 · unverified · axioms unavailable
+- `PositiveFive.radius_formula` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radius_formula {a b c r : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
-    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
-    (h : OnCircleOfRadius {point a,point b,point c} r) :
-    r^2*(4*(a*b*c)^2) = ((a*b)^2+1)*((b*c)^2+1)*((c*a)^2+1)
+PositiveFive.radius_formula {a b c r : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hab : a ≠ b) (hac : a ≠ c)
+  (hbc : b ≠ c) (h : OnCircleOfRadius {point a, point b, point c} r) :
+  r ^ 2 * (4 * (a * b * c) ^ 2) = ((a * b) ^ 2 + 1) * ((b * c) ^ 2 + 1) * ((c * a) ^ 2 + 1)
 ```
 
-- `t_ne_zero` · line 49 · unverified · axioms unavailable
+- `PositiveFive.t_ne_zero` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma t_ne_zero (i : Fin 5) : (t i : ℝ) ≠ 0
+PositiveFive.t_ne_zero (i : Fin 5) : ↑(PositiveFive.t i) ≠ 0
 ```
 
-- `t_inj` · line 53 · unverified · axioms unavailable
+- `PositiveFive.t_inj` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma t_inj : Function.Injective (fun i : Fin 5 => (t i : ℝ))
+PositiveFive.t_inj : Function.Injective fun i => ↑(PositiveFive.t i)
 ```
 
-- `radius_relation` · line 61 · unverified · axioms unavailable
+- `PositiveFive.radius_relation` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radius_relation {i j k : Fin 5} (hij : i<j) (hjk : j<k) {r : ℝ}
-    (hr : OnCircleOfRadius {point (t i),point (t j),point (t k)} r) :
-    r^2*(den i j k : ℝ) = (num i j k : ℝ)
+PositiveFive.radius_relation {i j k : Fin 5} (hij : i < j) (hjk : j < k) {r : ℝ}
+  (hr : OnCircleOfRadius {point ↑(PositiveFive.t i), point ↑(PositiveFive.t j), point ↑(PositiveFive.t k)} r) :
+  r ^ 2 * ↑(PositiveFive.den i j k) = ↑(PositiveFive.num i j k)
 ```
 
-- `positive_five_separation` · line 71 · unverified · axioms unavailable
+- `PositiveFive.positive_five_separation` · line 71 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma positive_five_separation {i j k l m n : Fin 5}
-    (hij : i<j) (hjk : j<k) (hlm : l<m) (hmn : m<n)
-    {r : ℝ}
-    (h1 : OnCircleOfRadius {point (t i),point (t j),point (t k)} r)
-    (h2 : OnCircleOfRadius {point (t l),point (t m),point (t n)} r) :
-    i=l ∧ j=m ∧ k=n
+PositiveFive.positive_five_separation {i j k l m n : Fin 5} (hij : i < j) (hjk : j < k) (hlm : l < m) (hmn : m < n)
+  {r : ℝ} (h1 : OnCircleOfRadius {point ↑(PositiveFive.t i), point ↑(PositiveFive.t j), point ↑(PositiveFive.t k)} r)
+  (h2 : OnCircleOfRadius {point ↑(PositiveFive.t l), point ↑(PositiveFive.t m), point ↑(PositiveFive.t n)} r) :
+  i = l ∧ j = m ∧ k = n
 ```
-
-### [`UniqueWitnessCore.lean`](lean/unverified/UniqueWitnessCore.lean)
-
-**unverified (not standalone, imports `Barrier.lean`) — fails, imports an unchecked sibling.**
 
-First error
+### [`UniqueWitnessCore.lean`](lean/UniqueWitnessCore.lean)
 
-> unknown module prefix 'Barrier'
+**verified (not standalone, imports `Barrier.lean`).**
 
-- `center_eq` · line 26 · unverified · axioms unavailable
+- `UniqueWitness.center_eq` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma center_eq {i j k : Fin 6} (hij : i < j) (hjk : j < k)
-    {o : ℝ²} {r : ℝ}
-    (hi : dist (points i) o = r) (hj : dist (points j) o = r)
-    (hk : dist (points k) o = r) :
-    o 0 = (cx i j k : ℝ) ∧ o 1 = (cy i j k : ℝ)
+UniqueWitness.center_eq {i j k : Fin 6} (hij : i < j) (hjk : j < k) {o : ℝ²} {r : ℝ} (hi : dist (points i) o = r)
+  (hj : dist (points j) o = r) (hk : dist (points k) o = r) :
+  o.ofLp 0 = ↑(UniqueWitness.cx i j k) ∧ o.ofLp 1 = ↑(UniqueWitness.cy i j k)
 ```
 
-- `radius_sq` · line 41 · unverified · axioms unavailable
+- `UniqueWitness.radius_sq` · line 41 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radius_sq {i j k : Fin 6} (hij : i < j) (hjk : j < k)
-    {r : ℝ} (h : OnCircleOfRadius {points i,points j,points k} r) :
-    r^2 = (rsq i j k : ℝ)
+UniqueWitness.radius_sq {i j k : Fin 6} (hij : i < j) (hjk : j < k) {r : ℝ}
+  (h : OnCircleOfRadius {points i, points j, points k} r) : r ^ 2 = ↑(UniqueWitness.rsq i j k)
 ```

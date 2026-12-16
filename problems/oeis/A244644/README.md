@@ -30,7 +30,7 @@ No surviving summary.
 
 - 2026-12-09T13:13:16Z · released · 106m
 
-**Lean files.** [`Algebraic.lean`](lean/unverified/Algebraic.lean), [`BakerApplication.lean`](lean/unverified/BakerApplication.lean), [`BakerSource.lean`](lean/unverified/BakerSource.lean), [`BinaryLog.lean`](lean/unverified/BinaryLog.lean), [`Block.lean`](lean/unverified/Block.lean), [`Convergents.lean`](lean/unverified/Convergents.lean), [`Core.lean`](lean/unverified/Core.lean), [`Cube.lean`](lean/unverified/Cube.lean), [`Digits.lean`](lean/unverified/Digits.lean), [`Dyadic.lean`](lean/unverified/Dyadic.lean), [`Estimates.lean`](lean/unverified/Estimates.lean), [`Exact.lean`](lean/unverified/Exact.lean), [`Finite8.lean`](lean/unverified/Finite8.lean), [`Finite900.lean`](lean/unverified/Finite900.lean), [`Increments.lean`](lean/unverified/Increments.lean), [`Large10000.lean`](lean/unverified/Large10000.lean), [`LocalBalance.lean`](lean/unverified/LocalBalance.lean), [`Machin.lean`](lean/unverified/Machin.lean), [`Names.lean`](lean/unverified/Names.lean), [`Perturb.lean`](lean/unverified/Perturb.lean), [`PiSource.lean`](lean/unverified/PiSource.lean), [`Prefix.lean`](lean/unverified/Prefix.lean), [`Probe.lean`](lean/unverified/Probe.lean), [`Radical.lean`](lean/unverified/Radical.lean), [`RationalBlock.lean`](lean/unverified/RationalBlock.lean), [`RationalWitness.lean`](lean/unverified/RationalWitness.lean), [`Recurrent.lean`](lean/unverified/Recurrent.lean), [`Rotation.lean`](lean/unverified/Rotation.lean), [`Smooth.lean`](lean/unverified/Smooth.lean), [`Spacing.lean`](lean/unverified/Spacing.lean), [`Tail10000.lean`](lean/unverified/Tail10000.lean), [`Unique.lean`](lean/unverified/Unique.lean), [`Salvage.lean`](lean/Salvage.lean), [`starter.lean`](lean/unverified/starter.lean)
+**Lean files.** [`Algebraic.lean`](lean/unverified/Algebraic.lean), [`BakerApplication.lean`](lean/unverified/BakerApplication.lean), [`BakerSource.lean`](lean/BakerSource.lean), [`BinaryLog.lean`](lean/BinaryLog.lean), [`Block.lean`](lean/unverified/Block.lean), [`Convergents.lean`](lean/unverified/Convergents.lean), [`Core.lean`](lean/unverified/Core.lean), [`Cube.lean`](lean/unverified/Cube.lean), [`Digits.lean`](lean/unverified/Digits.lean), [`Dyadic.lean`](lean/unverified/Dyadic.lean), [`Estimates.lean`](lean/unverified/Estimates.lean), [`Exact.lean`](lean/unverified/Exact.lean), [`Finite8.lean`](lean/unverified/Finite8.lean), [`Finite900.lean`](lean/unverified/Finite900.lean), [`Increments.lean`](lean/unverified/Increments.lean), [`Large10000.lean`](lean/unverified/Large10000.lean), [`LocalBalance.lean`](lean/unverified/LocalBalance.lean), [`Machin.lean`](lean/Machin.lean), [`Names.lean`](lean/unverified/Names.lean), [`Perturb.lean`](lean/unverified/Perturb.lean), [`PiSource.lean`](lean/PiSource.lean), [`Prefix.lean`](lean/unverified/Prefix.lean), [`Probe.lean`](lean/unverified/Probe.lean), [`Radical.lean`](lean/unverified/Radical.lean), [`RationalBlock.lean`](lean/unverified/RationalBlock.lean), [`RationalWitness.lean`](lean/unverified/RationalWitness.lean), [`Recurrent.lean`](lean/unverified/Recurrent.lean), [`Rotation.lean`](lean/unverified/Rotation.lean), [`Smooth.lean`](lean/unverified/Smooth.lean), [`Spacing.lean`](lean/unverified/Spacing.lean), [`Tail10000.lean`](lean/unverified/Tail10000.lean), [`Unique.lean`](lean/unverified/Unique.lean), [`Salvage.lean`](lean/Salvage.lean), [`starter.lean`](lean/unverified/starter.lean)
 
 ## Lemma index
 
@@ -40,7 +40,7 @@ No surviving summary.
 
 First error
 
-> unknown module prefix 'PiSource'
+> unknown module prefix 'Increments'
 
 - `pi_not_algebraic` · line 7 · unverified · axioms unavailable
 
@@ -85,7 +85,7 @@ theorem false_iff_polygon_witness : (¬ (type_of% @OMA.S_oeis_a244644.main)) ↔
 
 First error
 
-> unknown module prefix 'BakerSource'
+> unknown module prefix 'LocalBalance'
 
 - `alpha_lt_two` · line 7 · unverified · axioms unavailable
 
@@ -109,803 +109,746 @@ theorem exponential_exclusion : ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ n d : ℕ
     c*10^n < (5*((d:ℝ)+1))^C
 ```
 
-### [`BakerSource.lean`](lean/unverified/BakerSource.lean)
+### [`BakerSource.lean`](lean/BakerSource.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `BakerFeldman.hasse_map_aux.{u_1,` · line 8 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `hasse_map_aux` · line 8 · unverified · axioms unavailable
-
 ```lean
-private theorem hasse_map_aux {R S : Type*} [CommRing R] [CommRing S] {f : R →+* S}
-    {k : ℕ} {p : R[X]} : hasseDeriv k (p.map f) = (hasseDeriv k p).map f
+BakerFeldman.hasse_map_aux.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S] {f : R →+* S} {k : ℕ}
+  {p : Polynomial R} : (Polynomial.hasseDeriv k) (Polynomial.map f p) = Polynomial.map f ((Polynomial.hasseDeriv k) p)
 ```
 
-- `pow_le_two_pow_eventually` · line 15 · unverified · axioms unavailable
+- `BakerFeldman.pow_le_two_pow_eventually` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pow_le_two_pow_eventually (d C : ℕ) :
-    ∃ m : ℕ, 1 ≤ m ∧ C * m ^ d ≤ 2 ^ m
+BakerFeldman.pow_le_two_pow_eventually (d C : ℕ) : ∃ m, 1 ≤ m ∧ C * m ^ d ≤ 2 ^ m
 ```
 
-- `sum_int_mul_log_ne_zero` · line 47 · unverified · axioms unavailable
+- `BakerFeldman.sum_int_mul_log_ne_zero` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_int_mul_log_ne_zero {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime)
-    {b : ℕ → ℤ} (hne : ∃ p ∈ S, b p ≠ 0) :
-    ∑ p ∈ S, (b p : ℝ) * Real.log (p : ℝ) ≠ 0
+BakerFeldman.sum_int_mul_log_ne_zero {S : Finset ℕ} (hS : ∀ p ∈ S, Nat.Prime p) {b : ℕ → ℤ} (hne : ∃ p ∈ S, b p ≠ 0) :
+  ∑ p ∈ S, ↑(b p) * Real.log ↑p ≠ 0
 ```
 
-- `siegel_lemma` · line 140 · unverified · axioms unavailable
+- `BakerFeldman.siegel_lemma` · line 140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma siegel_lemma {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (A : κ → ι → ℤ) (H : ℕ) (hH : ∀ j i, (A j i).natAbs ≤ H)
-    (hcard : 0 < Fintype.card ι) (h2 : 2 * Fintype.card κ ≤ Fintype.card ι) :
-    ∃ x : ι → ℤ, (∃ i, x i ≠ 0) ∧
-      (∀ i, (x i).natAbs ≤ 2 * Fintype.card ι * H + 1) ∧
-      (∀ j, ∑ i, A j i * x i = 0)
+BakerFeldman.siegel_lemma.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (A : κ → ι → ℤ) (H : ℕ)
+  (hH : ∀ (j : κ) (i : ι), (A j i).natAbs ≤ H) (hcard : 0 < Fintype.card ι) (h2 : 2 * Fintype.card κ ≤ Fintype.card ι) :
+  ∃ x, (∃ i, x i ≠ 0) ∧ (∀ (i : ι), (x i).natAbs ≤ 2 * Fintype.card ι * H + 1) ∧ ∀ (j : κ), ∑ i, A j i * x i = 0
 ```
 
-- `deltaPoly_zero` · line 248 · unverified · axioms unavailable
+- `BakerFeldman.deltaPoly_zero` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma deltaPoly_zero : deltaPoly 0 = 1
+BakerFeldman.deltaPoly_zero : BakerFeldman.deltaPoly 0 = 1
 ```
 
-- `binomPoly_zero` · line 251 · unverified · axioms unavailable
+- `BakerFeldman.binomPoly_zero` · line 251 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma binomPoly_zero : binomPoly 0 = 1
+BakerFeldman.binomPoly_zero : BakerFeldman.binomPoly 0 = 1
 ```
 
-- `natDegree_deltaPoly` · line 254 · unverified · axioms unavailable
+- `BakerFeldman.natDegree_deltaPoly` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma natDegree_deltaPoly (a : ℕ) : (deltaPoly a).natDegree = a
+BakerFeldman.natDegree_deltaPoly (a : ℕ) : (BakerFeldman.deltaPoly a).natDegree = a
 ```
 
-- `deltaPoly_ne_zero` · line 261 · unverified · axioms unavailable
+- `BakerFeldman.deltaPoly_ne_zero` · line 261 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma deltaPoly_ne_zero (a : ℕ) : deltaPoly a ≠ 0
+BakerFeldman.deltaPoly_ne_zero (a : ℕ) : BakerFeldman.deltaPoly a ≠ 0
 ```
 
-- `natDegree_feldmanPoly` · line 268 · unverified · axioms unavailable
+- `BakerFeldman.natDegree_feldmanPoly` · line 268 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma natDegree_feldmanPoly {k : ℕ} (_hk : 0 < k) (l₀ : ℕ) :
-    (feldmanPoly k l₀).natDegree = l₀
+BakerFeldman.natDegree_feldmanPoly {k : ℕ} (_hk : 0 < k) (l₀ : ℕ) : (BakerFeldman.feldmanPoly k l₀).natDegree = l₀
 ```
 
-- `feldmanPoly_ne_zero` · line 276 · unverified · axioms unavailable
+- `BakerFeldman.feldmanPoly_ne_zero` · line 276 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma feldmanPoly_ne_zero (k l₀ : ℕ) : feldmanPoly k l₀ ≠ 0
+BakerFeldman.feldmanPoly_ne_zero (k l₀ : ℕ) : BakerFeldman.feldmanPoly k l₀ ≠ 0
 ```
 
-- `sum_feldmanPoly_ne_zero` · line 279 · unverified · axioms unavailable
+- `BakerFeldman.sum_feldmanPoly_ne_zero` · line 279 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_feldmanPoly_ne_zero {k L₀ : ℕ} (hk : 0 < k) (c : Fin (L₀ + 1) → ℚ)
-    (hne : ∃ i, c i ≠ 0) :
-    ∑ i : Fin (L₀ + 1), C (c i) * feldmanPoly k i.val ≠ 0
+BakerFeldman.sum_feldmanPoly_ne_zero {k L₀ : ℕ} (hk : 0 < k) (c : Fin (L₀ + 1) → ℚ) (hne : ∃ i, c i ≠ 0) :
+  ∑ i, Polynomial.C (c i) * BakerFeldman.feldmanPoly k ↑i ≠ 0
 ```
 
-- `eval_binomPoly_nat` · line 342 · unverified · axioms unavailable
+- `BakerFeldman.eval_binomPoly_nat` · line 342 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eval_binomPoly_nat (j n : ℕ) : (binomPoly j).eval (n : ℚ) = (n.choose j : ℚ)
+BakerFeldman.eval_binomPoly_nat (j n : ℕ) : Polynomial.eval (↑n) (BakerFeldman.binomPoly j) = ↑(n.choose j)
 ```
 
-- `eval_deltaPoly_nat` · line 358 · unverified · axioms unavailable
+- `BakerFeldman.eval_deltaPoly_nat` · line 358 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eval_deltaPoly_nat (a n : ℕ) : (deltaPoly a).eval (n : ℚ) = ((n + a).choose a : ℚ)
+BakerFeldman.eval_deltaPoly_nat (a n : ℕ) : Polynomial.eval (↑n) (BakerFeldman.deltaPoly a) = ↑((n + a).choose a)
 ```
 
-- `taylor_deltaPoly_eq` · line 377 · unverified · axioms unavailable
+- `BakerFeldman.taylor_deltaPoly_eq` · line 377 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma taylor_deltaPoly_eq (a s : ℕ) :
-    Polynomial.taylor (s : ℚ) (deltaPoly a) =
-      ∑ j ∈ Finset.range (a + 1), C (((s + a).choose (a - j) : ℕ) : ℚ) * binomPoly j
+BakerFeldman.taylor_deltaPoly_eq (a s : ℕ) :
+  (Polynomial.taylor ↑s) (BakerFeldman.deltaPoly a) =
+    ∑ j ∈ Finset.range (a + 1), Polynomial.C ↑((s + a).choose (a - j)) * BakerFeldman.binomPoly j
 ```
 
-- `dvd_lcmUpto` · line 405 · unverified · axioms unavailable
+- `BakerFeldman.dvd_lcmUpto` · line 405 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dvd_lcmUpto {r k : ℕ} (hr1 : 1 ≤ r) (hrk : r ≤ k) : r ∣ Nat.lcmUpto k
+BakerFeldman.dvd_lcmUpto {r k : ℕ} (hr1 : 1 ≤ r) (hrk : r ≤ k) : r ∣ k.lcmUpto
 ```
 
-- `lcmUpto_pow_mul_coeff_binomPoly_int` · line 409 · unverified · axioms unavailable
+- `BakerFeldman.lcmUpto_pow_mul_coeff_binomPoly_int` · line 409 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lcmUpto_pow_mul_coeff_binomPoly_int {k j m : ℕ} (hjk : j ≤ k) :
-    ∃ z : ℤ, (z : ℚ) = ((Nat.lcmUpto k : ℚ) ^ m) * (binomPoly j).coeff m
+BakerFeldman.lcmUpto_pow_mul_coeff_binomPoly_int {k j m : ℕ} (hjk : j ≤ k) :
+  ∃ z, ↑z = ↑k.lcmUpto ^ m * (BakerFeldman.binomPoly j).coeff m
 ```
 
-- `lcmUpto_pow_mul_hasseDeriv_deltaPoly_int` · line 488 · unverified · axioms unavailable
+- `BakerFeldman.lcmUpto_pow_mul_hasseDeriv_deltaPoly_int` · line 488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lcmUpto_pow_mul_hasseDeriv_deltaPoly_int {k a m s : ℕ} (hak : a ≤ k) :
-    ∃ z : ℤ, (z : ℚ) = ((Nat.lcmUpto k : ℚ) ^ m) * (Polynomial.hasseDeriv m (deltaPoly a)).eval (s : ℚ)
+BakerFeldman.lcmUpto_pow_mul_hasseDeriv_deltaPoly_int {k a m s : ℕ} (hak : a ≤ k) :
+  ∃ z, ↑z = ↑k.lcmUpto ^ m * Polynomial.eval (↑s) ((Polynomial.hasseDeriv m) (BakerFeldman.deltaPoly a))
 ```
 
-- `lcmUpto_pow_mul_hasseDeriv_mul_int` · line 506 · unverified · axioms unavailable
+- `BakerFeldman.lcmUpto_pow_mul_hasseDeriv_mul_int` · line 506 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lcmUpto_pow_mul_hasseDeriv_mul_int {k s : ℕ} {P Q : Polynomial ℚ}
-    (hP : ∀ m, ∃ z : ℤ, (z : ℚ) = ((Nat.lcmUpto k : ℚ) ^ m) * (Polynomial.hasseDeriv m P).eval (s : ℚ))
-    (hQ : ∀ m, ∃ z : ℤ, (z : ℚ) = ((Nat.lcmUpto k : ℚ) ^ m) * (Polynomial.hasseDeriv m Q).eval (s : ℚ))
-    (m : ℕ) :
-    ∃ z : ℤ, (z : ℚ) = ((Nat.lcmUpto k : ℚ) ^ m) * (Polynomial.hasseDeriv m (P * Q)).eval (s : ℚ)
+BakerFeldman.lcmUpto_pow_mul_hasseDeriv_mul_int {k s : ℕ} {P Q : Polynomial ℚ}
+  (hP : ∀ (m : ℕ), ∃ z, ↑z = ↑k.lcmUpto ^ m * Polynomial.eval (↑s) ((Polynomial.hasseDeriv m) P))
+  (hQ : ∀ (m : ℕ), ∃ z, ↑z = ↑k.lcmUpto ^ m * Polynomial.eval (↑s) ((Polynomial.hasseDeriv m) Q)) (m : ℕ) :
+  ∃ z, ↑z = ↑k.lcmUpto ^ m * Polynomial.eval (↑s) ((Polynomial.hasseDeriv m) (P * Q))
 ```
 
-- `lcmUpto_pow_mul_hasseDeriv_pow_int` · line 530 · unverified · axioms unavailable
+- `BakerFeldman.lcmUpto_pow_mul_hasseDeriv_pow_int` · line 530 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lcmUpto_pow_mul_hasseDeriv_pow_int {k s : ℕ} {P : Polynomial ℚ}
-    (hP : ∀ m, ∃ z : ℤ, (z : ℚ) = ((Nat.lcmUpto k : ℚ) ^ m) * (Polynomial.hasseDeriv m P).eval (s : ℚ))
-    (q m : ℕ) :
-    ∃ z : ℤ, (z : ℚ) = ((Nat.lcmUpto k : ℚ) ^ m) * (Polynomial.hasseDeriv m (P ^ q)).eval (s : ℚ)
+BakerFeldman.lcmUpto_pow_mul_hasseDeriv_pow_int {k s : ℕ} {P : Polynomial ℚ}
+  (hP : ∀ (m : ℕ), ∃ z, ↑z = ↑k.lcmUpto ^ m * Polynomial.eval (↑s) ((Polynomial.hasseDeriv m) P)) (q m : ℕ) :
+  ∃ z, ↑z = ↑k.lcmUpto ^ m * Polynomial.eval (↑s) ((Polynomial.hasseDeriv m) (P ^ q))
 ```
 
-- `lcmUpto_pow_mul_hasseDeriv_feldmanPoly_int` · line 551 · unverified · axioms unavailable
+- `BakerFeldman.lcmUpto_pow_mul_hasseDeriv_feldmanPoly_int` · line 551 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lcmUpto_pow_mul_hasseDeriv_feldmanPoly_int {k : ℕ} (hk : 0 < k) (l₀ m s : ℕ) :
-    ∃ z : ℤ, (z : ℚ) = ((Nat.lcmUpto k : ℚ) ^ m) *
-      (Polynomial.hasseDeriv m (feldmanPoly k l₀)).eval (s : ℚ)
+BakerFeldman.lcmUpto_pow_mul_hasseDeriv_feldmanPoly_int {k : ℕ} (hk : 0 < k) (l₀ m s : ℕ) :
+  ∃ z, ↑z = ↑k.lcmUpto ^ m * Polynomial.eval (↑s) ((Polynomial.hasseDeriv m) (BakerFeldman.feldmanPoly k l₀))
 ```
 
-- `log_lcmUpto_le` · line 560 · unverified · axioms unavailable
+- `BakerFeldman.log_lcmUpto_le` · line 560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_lcmUpto_le (k : ℕ) : Real.log (Nat.lcmUpto k : ℝ) ≤ 6 * (k : ℝ)
+BakerFeldman.log_lcmUpto_le (k : ℕ) : Real.log ↑k.lcmUpto ≤ 6 * ↑k
 ```
 
-- `lcmUpto_le_exp` · line 572 · unverified · axioms unavailable
+- `BakerFeldman.lcmUpto_le_exp` · line 572 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lcmUpto_le_exp (k : ℕ) : (Nat.lcmUpto k : ℝ) ≤ Real.exp (6 * (k : ℝ))
+BakerFeldman.lcmUpto_le_exp (k : ℕ) : ↑k.lcmUpto ≤ Real.exp (6 * ↑k)
 ```
 
-- `normSum_nonneg` · line 582 · unverified · axioms unavailable
+- `BakerFeldman.normSum_nonneg` · line 582 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSum_nonneg (P : Polynomial ℂ) : 0 ≤ normSum P
+BakerFeldman.normSum_nonneg (P : Polynomial ℂ) : 0 ≤ BakerFeldman.normSum P
 ```
 
-- `normSum_eq_sum_of_natDegree_le` · line 585 · unverified · axioms unavailable
+- `BakerFeldman.normSum_eq_sum_of_natDegree_le` · line 585 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSum_eq_sum_of_natDegree_le {P : Polynomial ℂ} {N : ℕ} (hN : P.natDegree ≤ N) :
-    normSum P = ∑ m ∈ Finset.range (N + 1), ‖P.coeff m‖
+BakerFeldman.normSum_eq_sum_of_natDegree_le {P : Polynomial ℂ} {N : ℕ} (hN : P.natDegree ≤ N) :
+  BakerFeldman.normSum P = ∑ m ∈ Finset.range (N + 1), ‖P.coeff m‖
 ```
 
-- `norm_coeff_le_normSum` · line 593 · unverified · axioms unavailable
+- `BakerFeldman.norm_coeff_le_normSum` · line 593 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma norm_coeff_le_normSum (P : Polynomial ℂ) (m : ℕ) : ‖P.coeff m‖ ≤ normSum P
+BakerFeldman.norm_coeff_le_normSum (P : Polynomial ℂ) (m : ℕ) : ‖P.coeff m‖ ≤ BakerFeldman.normSum P
 ```
 
-- `normSum_smul` · line 600 · unverified · axioms unavailable
+- `BakerFeldman.normSum_smul` · line 600 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSum_smul (c : ℂ) (P : Polynomial ℂ) : normSum (c • P) = ‖c‖ * normSum P
+BakerFeldman.normSum_smul (c : ℂ) (P : Polynomial ℂ) : BakerFeldman.normSum (c • P) = ‖c‖ * BakerFeldman.normSum P
 ```
 
-- `normSum_X_add_C` · line 610 · unverified · axioms unavailable
+- `BakerFeldman.normSum_X_add_C` · line 610 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSum_X_add_C (a : ℂ) : normSum (X + C a) ≤ 1 + ‖a‖
+BakerFeldman.normSum_X_add_C (a : ℂ) : BakerFeldman.normSum (Polynomial.X + Polynomial.C a) ≤ 1 + ‖a‖
 ```
 
-- `normSum_mul_le` · line 618 · unverified · axioms unavailable
+- `BakerFeldman.normSum_mul_le` · line 618 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSum_mul_le (P Q : Polynomial ℂ) : normSum (P * Q) ≤ normSum P * normSum Q
+BakerFeldman.normSum_mul_le (P Q : Polynomial ℂ) :
+  BakerFeldman.normSum (P * Q) ≤ BakerFeldman.normSum P * BakerFeldman.normSum Q
 ```
 
-- `normSum_one` · line 673 · unverified · axioms unavailable
+- `BakerFeldman.normSum_one` · line 673 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSum_one : normSum 1 = 1
+BakerFeldman.normSum_one : BakerFeldman.normSum 1 = 1
 ```
 
-- `normSum_prod_le` · line 676 · unverified · axioms unavailable
+- `BakerFeldman.normSum_prod_le` · line 676 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSum_prod_le {ι : Type*} (s : Finset ι) (f : ι → Polynomial ℂ) :
-    normSum (∏ i ∈ s, f i) ≤ ∏ i ∈ s, normSum (f i)
+BakerFeldman.normSum_prod_le.{u_1} {ι : Type u_1} (s : Finset ι) (f : ι → Polynomial ℂ) :
+  BakerFeldman.normSum (∏ i ∈ s, f i) ≤ ∏ i ∈ s, BakerFeldman.normSum (f i)
 ```
 
-- `normSum_pow_le` · line 686 · unverified · axioms unavailable
+- `BakerFeldman.normSum_pow_le` · line 686 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSum_pow_le (P : Polynomial ℂ) (q : ℕ) : normSum (P ^ q) ≤ (normSum P) ^ q
+BakerFeldman.normSum_pow_le (P : Polynomial ℂ) (q : ℕ) : BakerFeldman.normSum (P ^ q) ≤ BakerFeldman.normSum P ^ q
 ```
 
-- `pow_div_factorial_mono` · line 693 · unverified · axioms unavailable
+- `BakerFeldman.pow_div_factorial_mono` · line 693 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pow_div_factorial_mono {X : ℝ} (hX : 0 ≤ X) {a k : ℕ} (hak : a ≤ k) :
-    (X + (a : ℝ)) ^ a / (a.factorial : ℝ) ≤ (X + (k : ℝ)) ^ k / (k.factorial : ℝ)
+BakerFeldman.pow_div_factorial_mono {X : ℝ} (hX : 0 ≤ X) {a k : ℕ} (hak : a ≤ k) :
+  (X + ↑a) ^ a / ↑a.factorial ≤ (X + ↑k) ^ k / ↑k.factorial
 ```
 
-- `pow_div_factorial_le_exp_pow` · line 716 · unverified · axioms unavailable
+- `BakerFeldman.pow_div_factorial_le_exp_pow` · line 716 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pow_div_factorial_le_exp_pow {X : ℝ} (hX : 0 ≤ X) {k : ℕ} (hk : 0 < k) :
-    (X + (k : ℝ)) ^ k / (k.factorial : ℝ) ≤ (Real.exp 1 * (X + (k : ℝ)) / (k : ℝ)) ^ k
+BakerFeldman.pow_div_factorial_le_exp_pow {X : ℝ} (hX : 0 ≤ X) {k : ℕ} (hk : 0 < k) :
+  (X + ↑k) ^ k / ↑k.factorial ≤ (Real.exp 1 * (X + ↑k) / ↑k) ^ k
 ```
 
-- `normSum_taylor_deltaPoly_le` · line 736 · unverified · axioms unavailable
+- `BakerFeldman.normSum_taylor_deltaPoly_le` · line 736 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSum_taylor_deltaPoly_le {a k : ℕ} (hk : 0 < k) (hak : a ≤ k) (z : ℂ) {R : ℝ}
-    (hR : ‖z‖ ≤ R) :
-    normSum (Polynomial.taylor z ((deltaPoly a).map (algebraMap ℚ ℂ))) ≤
-      (Real.exp 1 * (R + 1 + (k : ℝ)) / (k : ℝ)) ^ k
+BakerFeldman.normSum_taylor_deltaPoly_le {a k : ℕ} (hk : 0 < k) (hak : a ≤ k) (z : ℂ) {R : ℝ} (hR : ‖z‖ ≤ R) :
+  BakerFeldman.normSum ((Polynomial.taylor z) (Polynomial.map (algebraMap ℚ ℂ) (BakerFeldman.deltaPoly a))) ≤
+    (Real.exp 1 * (R + 1 + ↑k) / ↑k) ^ k
 ```
 
-- `norm_eval_hasseDeriv_feldmanPoly_le` · line 786 · unverified · axioms unavailable
+- `BakerFeldman.norm_eval_hasseDeriv_feldmanPoly_le` · line 786 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma norm_eval_hasseDeriv_feldmanPoly_le {k L₀ l₀ m : ℕ} (hk : 0 < k) (hl : l₀ ≤ L₀)
-    (z : ℂ) {R : ℝ} (hR : ‖z‖ ≤ R) :
-    ‖((Polynomial.hasseDeriv m (feldmanPoly k l₀)).map (algebraMap ℚ ℂ)).eval z‖ ≤
-      (Real.exp 1 * (R + 1 + (k : ℝ)) / (k : ℝ)) ^ (L₀ + k)
+BakerFeldman.norm_eval_hasseDeriv_feldmanPoly_le {k L₀ l₀ m : ℕ} (hk : 0 < k) (hl : l₀ ≤ L₀) (z : ℂ) {R : ℝ}
+  (hR : ‖z‖ ≤ R) :
+  ‖Polynomial.eval z (Polynomial.map (algebraMap ℚ ℂ) ((Polynomial.hasseDeriv m) (BakerFeldman.feldmanPoly k l₀)))‖ ≤
+    (Real.exp 1 * (R + 1 + ↑k) / ↑k) ^ (L₀ + k)
 ```
 
-- `normSumHalf_nonneg` · line 829 · unverified · axioms unavailable
+- `BakerFeldman.normSumHalf_nonneg` · line 829 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSumHalf_nonneg (P : Polynomial ℂ) : 0 ≤ normSumHalf P
+BakerFeldman.normSumHalf_nonneg (P : Polynomial ℂ) : 0 ≤ BakerFeldman.normSumHalf P
 ```
 
-- `normSumHalf_eq_sum_of_natDegree_le` · line 832 · unverified · axioms unavailable
+- `BakerFeldman.normSumHalf_eq_sum_of_natDegree_le` · line 832 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSumHalf_eq_sum_of_natDegree_le {P : Polynomial ℂ} {N : ℕ} (hN : P.natDegree ≤ N) :
-    normSumHalf P = ∑ m ∈ Finset.range (N + 1), ‖P.coeff m‖ * ((1 / 2 : ℝ) ^ m)
+BakerFeldman.normSumHalf_eq_sum_of_natDegree_le {P : Polynomial ℂ} {N : ℕ} (hN : P.natDegree ≤ N) :
+  BakerFeldman.normSumHalf P = ∑ m ∈ Finset.range (N + 1), ‖P.coeff m‖ * (1 / 2) ^ m
 ```
 
-- `norm_coeff_le_two_pow_mul_normSumHalf` · line 840 · unverified · axioms unavailable
+- `BakerFeldman.norm_coeff_le_two_pow_mul_normSumHalf` · line 840 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma norm_coeff_le_two_pow_mul_normSumHalf (P : Polynomial ℂ) (m : ℕ) :
-    ‖P.coeff m‖ ≤ (2 : ℝ) ^ m * normSumHalf P
+BakerFeldman.norm_coeff_le_two_pow_mul_normSumHalf (P : Polynomial ℂ) (m : ℕ) :
+  ‖P.coeff m‖ ≤ 2 ^ m * BakerFeldman.normSumHalf P
 ```
 
-- `normSumHalf_one` · line 854 · unverified · axioms unavailable
+- `BakerFeldman.normSumHalf_one` · line 854 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSumHalf_one : normSumHalf 1 = 1
+BakerFeldman.normSumHalf_one : BakerFeldman.normSumHalf 1 = 1
 ```
 
-- `normSumHalf_mul_le` · line 857 · unverified · axioms unavailable
+- `BakerFeldman.normSumHalf_mul_le` · line 857 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSumHalf_mul_le (P Q : Polynomial ℂ) :
-    normSumHalf (P * Q) ≤ normSumHalf P * normSumHalf Q
+BakerFeldman.normSumHalf_mul_le (P Q : Polynomial ℂ) :
+  BakerFeldman.normSumHalf (P * Q) ≤ BakerFeldman.normSumHalf P * BakerFeldman.normSumHalf Q
 ```
 
-- `normSumHalf_prod_le` · line 921 · unverified · axioms unavailable
+- `BakerFeldman.normSumHalf_prod_le` · line 921 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSumHalf_prod_le {ι : Type*} (s : Finset ι) (f : ι → Polynomial ℂ) :
-    normSumHalf (∏ i ∈ s, f i) ≤ ∏ i ∈ s, normSumHalf (f i)
+BakerFeldman.normSumHalf_prod_le.{u_1} {ι : Type u_1} (s : Finset ι) (f : ι → Polynomial ℂ) :
+  BakerFeldman.normSumHalf (∏ i ∈ s, f i) ≤ ∏ i ∈ s, BakerFeldman.normSumHalf (f i)
 ```
 
-- `normSumHalf_pow_le` · line 931 · unverified · axioms unavailable
+- `BakerFeldman.normSumHalf_pow_le` · line 931 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSumHalf_pow_le (P : Polynomial ℂ) (q : ℕ) :
-    normSumHalf (P ^ q) ≤ (normSumHalf P) ^ q
+BakerFeldman.normSumHalf_pow_le (P : Polynomial ℂ) (q : ℕ) :
+  BakerFeldman.normSumHalf (P ^ q) ≤ BakerFeldman.normSumHalf P ^ q
 ```
 
-- `coeff_truncPoly` · line 942 · unverified · axioms unavailable
+- `BakerFeldman.coeff_truncPoly` · line 942 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_truncPoly (S : ℕ) (P : Polynomial ℂ) (m : ℕ) :
-    (truncPoly S P).coeff m = if m < S then P.coeff m else 0
+BakerFeldman.coeff_truncPoly (S : ℕ) (P : Polynomial ℂ) (m : ℕ) :
+  (BakerFeldman.truncPoly S P).coeff m = if m < S then P.coeff m else 0
 ```
 
-- `natDegree_truncPoly_le` · line 958 · unverified · axioms unavailable
+- `BakerFeldman.natDegree_truncPoly_le` · line 958 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma natDegree_truncPoly_le (S : ℕ) (P : Polynomial ℂ) :
-    (truncPoly S P).natDegree ≤ S
+BakerFeldman.natDegree_truncPoly_le (S : ℕ) (P : Polynomial ℂ) : (BakerFeldman.truncPoly S P).natDegree ≤ S
 ```
 
-- `normSumHalf_truncPoly_le` · line 964 · unverified · axioms unavailable
+- `BakerFeldman.normSumHalf_truncPoly_le` · line 964 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSumHalf_truncPoly_le (S : ℕ) (P : Polynomial ℂ) :
-    normSumHalf (truncPoly S P) ≤ normSumHalf P
+BakerFeldman.normSumHalf_truncPoly_le (S : ℕ) (P : Polynomial ℂ) :
+  BakerFeldman.normSumHalf (BakerFeldman.truncPoly S P) ≤ BakerFeldman.normSumHalf P
 ```
 
-- `coeff_mul_eq_of_coeff_eq_lt` · line 977 · unverified · axioms unavailable
+- `BakerFeldman.coeff_mul_eq_of_coeff_eq_lt` · line 977 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_mul_eq_of_coeff_eq_lt {S : ℕ} {A B B' : Polynomial ℂ}
-    (hB : ∀ m < S, B.coeff m = B'.coeff m) {m : ℕ} (hm : m < S) :
-    (A * B).coeff m = (A * B').coeff m
+BakerFeldman.coeff_mul_eq_of_coeff_eq_lt {S : ℕ} {A B B' : Polynomial ℂ} (hB : ∀ m < S, B.coeff m = B'.coeff m) {m : ℕ}
+  (hm : m < S) : (A * B).coeff m = (A * B').coeff m
 ```
 
-- `coeff_mul_eq_of_coeff_eq_lt_left` · line 986 · unverified · axioms unavailable
+- `BakerFeldman.coeff_mul_eq_of_coeff_eq_lt_left` · line 986 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_mul_eq_of_coeff_eq_lt_left {S : ℕ} {A A' B : Polynomial ℂ}
-    (hA : ∀ m < S, A.coeff m = A'.coeff m) {m : ℕ} (hm : m < S) :
-    (A * B).coeff m = (A' * B).coeff m
+BakerFeldman.coeff_mul_eq_of_coeff_eq_lt_left {S : ℕ} {A A' B : Polynomial ℂ} (hA : ∀ m < S, A.coeff m = A'.coeff m)
+  {m : ℕ} (hm : m < S) : (A * B).coeff m = (A' * B).coeff m
 ```
 
-- `coeff_pow_eq_one_of_coeff_eq_one` · line 992 · unverified · axioms unavailable
+- `BakerFeldman.coeff_pow_eq_one_of_coeff_eq_one` · line 992 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_pow_eq_one_of_coeff_eq_one {S : ℕ} {P : Polynomial ℂ}
-    (hP : ∀ m < S, P.coeff m = (1 : Polynomial ℂ).coeff m) (q : ℕ) :
-    ∀ m < S, (P ^ q).coeff m = (1 : Polynomial ℂ).coeff m
+BakerFeldman.coeff_pow_eq_one_of_coeff_eq_one {S : ℕ} {P : Polynomial ℂ}
+  (hP : ∀ m < S, P.coeff m = Polynomial.coeff 1 m) (q m : ℕ) : m < S → (P ^ q).coeff m = Polynomial.coeff 1 m
 ```
 
-- `coeff_prod_eq_one_of_coeff_eq_one` · line 1005 · unverified · axioms unavailable
+- `BakerFeldman.coeff_prod_eq_one_of_coeff_eq_one` · line 1005 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_prod_eq_one_of_coeff_eq_one {ι : Type*} (s : Finset ι) (S : ℕ) (f : ι → Polynomial ℂ)
-    (hf : ∀ i ∈ s, ∀ m < S, (f i).coeff m = (1 : Polynomial ℂ).coeff m) :
-    ∀ m < S, (∏ i ∈ s, f i).coeff m = (1 : Polynomial ℂ).coeff m
+BakerFeldman.coeff_prod_eq_one_of_coeff_eq_one.{u_1} {ι : Type u_1} (s : Finset ι) (S : ℕ) (f : ι → Polynomial ℂ)
+  (hf : ∀ i ∈ s, ∀ m < S, (f i).coeff m = Polynomial.coeff 1 m) (m : ℕ) :
+  m < S → (∏ i ∈ s, f i).coeff m = Polynomial.coeff 1 m
 ```
 
-- `coeff_invTrunc` · line 1024 · unverified · axioms unavailable
+- `BakerFeldman.coeff_invTrunc` · line 1024 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_invTrunc (S : ℕ) (c : ℂ) (m : ℕ) :
-    (invTrunc S c).coeff m = if m < S then c⁻¹ * (-c⁻¹) ^ m else 0
+BakerFeldman.coeff_invTrunc (S : ℕ) (c : ℂ) (m : ℕ) :
+  (BakerFeldman.invTrunc S c).coeff m = if m < S then c⁻¹ * (-c⁻¹) ^ m else 0
 ```
 
-- `mul_invTrunc_coeff` · line 1040 · unverified · axioms unavailable
+- `BakerFeldman.mul_invTrunc_coeff` · line 1040 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mul_invTrunc_coeff {S : ℕ} {c : ℂ} (hc : c ≠ 0) {m : ℕ} (hm : m < S) :
-    ((C c + X) * invTrunc S c).coeff m = (1 : Polynomial ℂ).coeff m
+BakerFeldman.mul_invTrunc_coeff {S : ℕ} {c : ℂ} (hc : c ≠ 0) {m : ℕ} (hm : m < S) :
+  ((Polynomial.C c + Polynomial.X) * BakerFeldman.invTrunc S c).coeff m = Polynomial.coeff 1 m
 ```
 
-- `normSumHalf_invTrunc_le` · line 1055 · unverified · axioms unavailable
+- `BakerFeldman.normSumHalf_invTrunc_le` · line 1055 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normSumHalf_invTrunc_le {S : ℕ} {c : ℂ} (hc : 1 ≤ ‖c‖) :
-    normSumHalf (invTrunc S c) ≤ 2 / ‖c‖
+BakerFeldman.normSumHalf_invTrunc_le {S : ℕ} {c : ℂ} (hc : 1 ≤ ‖c‖) :
+  BakerFeldman.normSumHalf (BakerFeldman.invTrunc S c) ≤ 2 / ‖c‖
 ```
 
-- `derivative_hasseDeriv_eq` · line 1087 · unverified · axioms unavailable
+- `BakerFeldman.derivative_hasseDeriv_eq` · line 1087 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma derivative_hasseDeriv_eq (m : ℕ) (P : Polynomial ℂ) :
-    Polynomial.derivative (Polynomial.hasseDeriv m P) =
-      ((m + 1 : ℕ) : ℂ) • Polynomial.hasseDeriv (m + 1) P
+BakerFeldman.derivative_hasseDeriv_eq (m : ℕ) (P : Polynomial ℂ) :
+  Polynomial.derivative ((Polynomial.hasseDeriv m) P) = ↑(m + 1) • (Polynomial.hasseDeriv (m + 1)) P
 ```
 
-- `hasDerivAt_eval_poly` · line 1095 · unverified · axioms unavailable
+- `BakerFeldman.hasDerivAt_eval_poly` · line 1095 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma hasDerivAt_eval_poly (P : Polynomial ℂ) (z : ℂ) :
-    HasDerivAt (fun w : ℂ => P.eval w) (P.derivative.eval z) z
+BakerFeldman.hasDerivAt_eval_poly (P : Polynomial ℂ) (z : ℂ) :
+  HasDerivAt (fun w => Polynomial.eval w P) (Polynomial.eval z (Polynomial.derivative P)) z
 ```
 
-- `iteratedDeriv_eval_poly` · line 1100 · unverified · axioms unavailable
+- `BakerFeldman.iteratedDeriv_eval_poly` · line 1100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma iteratedDeriv_eval_poly (s : ℕ) (P : Polynomial ℂ) (z : ℂ) :
-    iteratedDeriv s (fun w : ℂ => P.eval w) z =
-      (s.factorial : ℂ) * (Polynomial.hasseDeriv s P).eval z
+BakerFeldman.iteratedDeriv_eval_poly (s : ℕ) (P : Polynomial ℂ) (z : ℂ) :
+  iteratedDeriv s (fun w => Polynomial.eval w P) z = ↑s.factorial * Polynomial.eval z ((Polynomial.hasseDeriv s) P)
 ```
 
-- `iteratedDeriv_eval_poly_eq_factorial_mul_taylor_coeff` · line 1116 · unverified · axioms unavailable
+- `BakerFeldman.iteratedDeriv_eval_poly_eq_factorial_mul_taylor_coeff` · line 1116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma iteratedDeriv_eval_poly_eq_factorial_mul_taylor_coeff (s : ℕ) (P : Polynomial ℂ) (a : ℂ) :
-    iteratedDeriv s (fun w : ℂ => P.eval w) a =
-      (s.factorial : ℂ) * (Polynomial.taylor a P).coeff s
+BakerFeldman.iteratedDeriv_eval_poly_eq_factorial_mul_taylor_coeff (s : ℕ) (P : Polynomial ℂ) (a : ℂ) :
+  iteratedDeriv s (fun w => Polynomial.eval w P) a = ↑s.factorial * ((Polynomial.taylor a) P).coeff s
 ```
 
-- `iteratedDeriv_mul_linear` · line 1123 · unverified · axioms unavailable
+- `BakerFeldman.iteratedDeriv_mul_linear` · line 1123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma iteratedDeriv_mul_linear (a : ℂ) {q : ℂ → ℂ} (hq : Differentiable ℂ q) (s : ℕ) :
-    iteratedDeriv (s + 1) (fun z => (z - a) * q z) a =
-      ((s + 1 : ℕ) : ℂ) * iteratedDeriv s q a
+BakerFeldman.iteratedDeriv_mul_linear (a : ℂ) {q : ℂ → ℂ} (hq : Differentiable ℂ q) (s : ℕ) :
+  iteratedDeriv (s + 1) (fun z => (z - a) * q z) a = ↑(s + 1) * iteratedDeriv s q a
 ```
 
-- `exists_entire_mul_sub_pow_eq` · line 1154 · unverified · axioms unavailable
+- `BakerFeldman.exists_entire_mul_sub_pow_eq` · line 1154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exists_entire_mul_sub_pow_eq (a : ℂ) (S : ℕ) {g : ℂ → ℂ} (hg : Differentiable ℂ g)
-    (hvan : ∀ s < S, iteratedDeriv s g a = 0) :
-    ∃ q : ℂ → ℂ, Differentiable ℂ q ∧ ∀ z, g z = (z - a) ^ S * q z
+BakerFeldman.exists_entire_mul_sub_pow_eq (a : ℂ) (S : ℕ) {g : ℂ → ℂ} (hg : Differentiable ℂ g)
+  (hvan : ∀ s < S, iteratedDeriv s g a = 0) : ∃ q, Differentiable ℂ q ∧ ∀ (z : ℂ), g z = (z - a) ^ S * q z
 ```
 
-- `iteratedDeriv_mul_eq_zero_of_left_ne_zero` · line 1180 · unverified · axioms unavailable
+- `BakerFeldman.iteratedDeriv_mul_eq_zero_of_left_ne_zero` · line 1180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma iteratedDeriv_mul_eq_zero_of_left_ne_zero {a : ℂ} {S : ℕ} {u v : ℂ → ℂ}
-    (hu : Differentiable ℂ u) (hv : Differentiable ℂ v) (hua : u a ≠ 0)
-    (hvan : ∀ s < S, iteratedDeriv s (fun z => u z * v z) a = 0) :
-    ∀ s < S, iteratedDeriv s v a = 0
+BakerFeldman.iteratedDeriv_mul_eq_zero_of_left_ne_zero {a : ℂ} {S : ℕ} {u v : ℂ → ℂ} (hu : Differentiable ℂ u)
+  (hv : Differentiable ℂ v) (hua : u a ≠ 0) (hvan : ∀ s < S, iteratedDeriv s (fun z => u z * v z) a = 0) (s : ℕ) :
+  s < S → iteratedDeriv s v a = 0
 ```
 
-- `exists_entire_mul_prod_pow_eq` · line 1198 · unverified · axioms unavailable
+- `BakerFeldman.exists_entire_mul_prod_pow_eq` · line 1198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exists_entire_mul_prod_pow_eq (I : Finset ℂ) (S : ℕ) {g : ℂ → ℂ} (hg : Differentiable ℂ g)
-    (hvan : ∀ a ∈ I, ∀ s < S, iteratedDeriv s g a = 0) :
-    ∃ q : ℂ → ℂ, Differentiable ℂ q ∧ ∀ z, g z = (∏ a ∈ I, (z - a) ^ S) * q z
+BakerFeldman.exists_entire_mul_prod_pow_eq (I : Finset ℂ) (S : ℕ) {g : ℂ → ℂ} (hg : Differentiable ℂ g)
+  (hvan : ∀ a ∈ I, ∀ s < S, iteratedDeriv s g a = 0) :
+  ∃ q, Differentiable ℂ q ∧ ∀ (z : ℂ), g z = (∏ a ∈ I, (z - a) ^ S) * q z
 ```
 
-- `prod_Icc_sub_eq_descFactorial` · line 1224 · unverified · axioms unavailable
+- `BakerFeldman.prod_Icc_sub_eq_descFactorial` · line 1224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prod_Icc_sub_eq_descFactorial {h l' : ℕ} (hl' : h < l') :
-    ∏ u ∈ Finset.Icc 1 h, (l' - u) = (l' - 1).descFactorial h
+BakerFeldman.prod_Icc_sub_eq_descFactorial {h l' : ℕ} (hl' : h < l') :
+  ∏ u ∈ Finset.Icc 1 h, (l' - u) = (l' - 1).descFactorial h
 ```
 
-- `prod_Icc_erase_abs_sub_eq` · line 1235 · unverified · axioms unavailable
+- `BakerFeldman.prod_Icc_erase_abs_sub_eq` · line 1235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prod_Icc_erase_abs_sub_eq {h l : ℕ} (hl1 : 1 ≤ l) (hlh : l ≤ h) :
-    (∏ u ∈ (Finset.Icc 1 h).erase l, |(l : ℤ) - (u : ℤ)|) =
-      (((l - 1).factorial * (h - l).factorial : ℕ) : ℤ)
+BakerFeldman.prod_Icc_erase_abs_sub_eq {h l : ℕ} (hl1 : 1 ≤ l) (hlh : l ≤ h) :
+  ∏ u ∈ (Finset.Icc 1 h).erase l, |↑l - ↑u| = ↑((l - 1).factorial * (h - l).factorial)
 ```
 
-- `factorial_ratio_le` · line 1302 · unverified · axioms unavailable
+- `BakerFeldman.factorial_ratio_le` · line 1302 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma factorial_ratio_le {h l l' : ℕ} (hl1 : 1 ≤ l) (hlh : l ≤ h) (hl'lo : h < l')
-    (hl'hi : l' ≤ 2 * h) :
-    ((l' - 1).descFactorial h : ℝ) / (((l - 1).factorial * (h - l).factorial : ℕ) : ℝ) ≤
-      (h : ℝ) * (2 : ℝ) ^ (3 * h)
+BakerFeldman.factorial_ratio_le {h l l' : ℕ} (hl1 : 1 ≤ l) (hlh : l ≤ h) (hl'lo : h < l') (hl'hi : l' ≤ 2 * h) :
+  ↑((l' - 1).descFactorial h) / ↑((l - 1).factorial * (h - l).factorial) ≤ ↑h * 2 ^ (3 * h)
 ```
 
-- `hermite_schwarz_bound` · line 1339 · unverified · axioms unavailable
+- `BakerFeldman.hermite_schwarz_bound` · line 1339 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem hermite_schwarz_bound {f : ℂ → ℂ} (hf : Differentiable ℂ f)
-    {h S l' : ℕ} (hh : 1 ≤ h) (hS : 1 ≤ S) (hl'lo : h < l') (hl'hi : l' ≤ 2 * h)
-    {Mf eps : ℝ} (_hMf : 0 ≤ Mf) (heps : 0 ≤ eps)
-    (hcircle : ∀ w : ℂ, ‖w‖ = 32 * (h : ℝ) → ‖f w‖ ≤ Mf)
-    (hderiv : ∀ l ∈ Finset.Icc 1 h, ∀ s < S,
-      ‖iteratedDeriv s f (l : ℂ) / (s.factorial : ℂ)‖ ≤ eps) :
-    ‖f (l' : ℂ)‖ ≤
-      ((2 / 31 : ℝ) ^ (h * S)) * Mf +
-      4 * (h : ℝ) * (S : ℝ) * ((2 * (h : ℝ) ^ 2) ^ S) * ((16 : ℝ) ^ (h * S)) * eps
+BakerFeldman.hermite_schwarz_bound {f : ℂ → ℂ} (hf : Differentiable ℂ f) {h S l' : ℕ} (hh : 1 ≤ h) (hS : 1 ≤ S)
+  (hl'lo : h < l') (hl'hi : l' ≤ 2 * h) {Mf eps : ℝ} (_hMf : 0 ≤ Mf) (heps : 0 ≤ eps)
+  (hcircle : ∀ (w : ℂ), ‖w‖ = 32 * ↑h → ‖f w‖ ≤ Mf)
+  (hderiv : ∀ l ∈ Finset.Icc 1 h, ∀ s < S, ‖iteratedDeriv s f ↑l / ↑s.factorial‖ ≤ eps) :
+  ‖f ↑l'‖ ≤ (2 / 31) ^ (h * S) * Mf + 4 * ↑h * ↑S * (2 * ↑h ^ 2) ^ S * 16 ^ (h * S) * eps
 ```
 
-- `shiftAction_eq_sum_of_natDegree_le` · line 1897 · unverified · axioms unavailable
+- `BakerFeldman.shiftAction_eq_sum_of_natDegree_le` · line 1897 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shiftAction_eq_sum_of_natDegree_le {P : Polynomial ℚ} {N : ℕ} (hN : P.natDegree ≤ N)
-    (u : ℕ → ℚ) (s : ℕ) :
-    shiftAction P u s = ∑ j ∈ Finset.range (N + 1), P.coeff j * u (s + j)
+BakerFeldman.shiftAction_eq_sum_of_natDegree_le {P : Polynomial ℚ} {N : ℕ} (hN : P.natDegree ≤ N) (u : ℕ → ℚ) (s : ℕ) :
+  BakerFeldman.shiftAction P u s = ∑ j ∈ Finset.range (N + 1), P.coeff j * u (s + j)
 ```
 
-- `shiftAction_zero_seq` · line 1906 · unverified · axioms unavailable
+- `BakerFeldman.shiftAction_zero_seq` · line 1906 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shiftAction_zero_seq (P : Polynomial ℚ) : shiftAction P (fun _ => 0) = fun _ => 0
+BakerFeldman.shiftAction_zero_seq (P : Polynomial ℚ) : (BakerFeldman.shiftAction P fun x => 0) = fun x => 0
 ```
 
-- `shiftAction_sum` · line 1909 · unverified · axioms unavailable
+- `BakerFeldman.shiftAction_sum` · line 1909 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shiftAction_sum {ι : Type*} (I : Finset ι) (P : Polynomial ℚ) (f : ι → ℕ → ℚ) (s : ℕ) :
-    shiftAction P (fun t => ∑ i ∈ I, f i t) s = ∑ i ∈ I, shiftAction P (f i) s
+BakerFeldman.shiftAction_sum.{u_1} {ι : Type u_1} (I : Finset ι) (P : Polynomial ℚ) (f : ι → ℕ → ℚ) (s : ℕ) :
+  BakerFeldman.shiftAction P (fun t => ∑ i ∈ I, f i t) s = ∑ i ∈ I, BakerFeldman.shiftAction P (f i) s
 ```
 
-- `shiftAction_X_sub_C` · line 1915 · unverified · axioms unavailable
+- `BakerFeldman.shiftAction_X_sub_C` · line 1915 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shiftAction_X_sub_C (a : ℚ) (u : ℕ → ℚ) (s : ℕ) :
-    shiftAction (X - C a) u s = u (s + 1) - a * u s
+BakerFeldman.shiftAction_X_sub_C (a : ℚ) (u : ℕ → ℚ) (s : ℕ) :
+  BakerFeldman.shiftAction (Polynomial.X - Polynomial.C a) u s = u (s + 1) - a * u s
 ```
 
-- `shiftAction_mul_X_sub_C` · line 1924 · unverified · axioms unavailable
+- `BakerFeldman.shiftAction_mul_X_sub_C` · line 1924 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shiftAction_mul_X_sub_C (P : Polynomial ℚ) (a : ℚ) (u : ℕ → ℚ) (s : ℕ) :
-    shiftAction (P * (X - C a)) u s = shiftAction P (shiftAction (X - C a) u) s
+BakerFeldman.shiftAction_mul_X_sub_C (P : Polynomial ℚ) (a : ℚ) (u : ℕ → ℚ) (s : ℕ) :
+  BakerFeldman.shiftAction (P * (Polynomial.X - Polynomial.C a)) u s =
+    BakerFeldman.shiftAction P (BakerFeldman.shiftAction (Polynomial.X - Polynomial.C a) u) s
 ```
 
-- `shiftAction_mul` · line 1953 · unverified · axioms unavailable
+- `BakerFeldman.shiftAction_mul` · line 1953 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shiftAction_mul (P R : Polynomial ℚ) (u : ℕ → ℚ) :
-    shiftAction (P * R) u = shiftAction P (shiftAction R u)
+BakerFeldman.shiftAction_mul (P R : Polynomial ℚ) (u : ℕ → ℚ) :
+  BakerFeldman.shiftAction (P * R) u = BakerFeldman.shiftAction P (BakerFeldman.shiftAction R u)
 ```
 
-- `natDegree_comp_X_add_one_sub_lt` · line 2020 · unverified · axioms unavailable
+- `BakerFeldman.natDegree_comp_X_add_one_sub_lt` · line 2020 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma natDegree_comp_X_add_one_sub_lt {Q : Polynomial ℚ} (hQ : 0 < Q.natDegree) :
-    (Q.comp (X + 1) - Q).natDegree < Q.natDegree
+BakerFeldman.natDegree_comp_X_add_one_sub_lt {Q : Polynomial ℚ} (hQ : 0 < Q.natDegree) :
+  (Q.comp (Polynomial.X + 1) - Q).natDegree < Q.natDegree
 ```
 
-- `shiftAction_pow_X_sub_C_eval_mul_pow` · line 2047 · unverified · axioms unavailable
+- `BakerFeldman.shiftAction_pow_X_sub_C_eval_mul_pow` · line 2047 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shiftAction_pow_X_sub_C_eval_mul_pow (ω : ℚ) (d : ℕ) :
-    ∀ Q : Polynomial ℚ, Q.natDegree ≤ d →
-      shiftAction ((X - C ω) ^ (d + 1)) (fun s : ℕ => Q.eval (s : ℚ) * ω ^ s) = fun _ => 0
+BakerFeldman.shiftAction_pow_X_sub_C_eval_mul_pow (ω : ℚ) (d : ℕ) (Q : Polynomial ℚ) :
+  Q.natDegree ≤ d →
+    (BakerFeldman.shiftAction ((Polynomial.X - Polynomial.C ω) ^ (d + 1)) fun s => Polynomial.eval (↑s) Q * ω ^ s) =
+      fun x => 0
 ```
 
-- `exp_poly_zero_of_zero_on_Icc` · line 2081 · unverified · axioms unavailable
+- `BakerFeldman.exp_poly_zero_of_zero_on_Icc` · line 2081 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_poly_zero_of_zero_on_Icc {ι : Type*} [Fintype ι]
-    (ω : ι → ℕ) (hω_inj : Function.Injective ω) (hω_pos : ∀ i, 0 < ω i)
-    (L₀ : ℕ) (Q : ι → Polynomial ℚ) (hdeg : ∀ i, (Q i).natDegree ≤ L₀)
-    (hvan : ∀ s ∈ Finset.Icc 1 ((L₀ + 1) * Fintype.card ι),
-      ∑ i : ι, (Q i).eval (s : ℚ) * (ω i : ℚ) ^ s = 0) :
-    ∀ i, Q i = 0
+BakerFeldman.exp_poly_zero_of_zero_on_Icc.{u_1} {ι : Type u_1} [Fintype ι] (ω : ι → ℕ) (hω_inj : Function.Injective ω)
+  (hω_pos : ∀ (i : ι), 0 < ω i) (L₀ : ℕ) (Q : ι → Polynomial ℚ) (hdeg : ∀ (i : ι), (Q i).natDegree ≤ L₀)
+  (hvan : ∀ s ∈ Finset.Icc 1 ((L₀ + 1) * Fintype.card ι), ∑ i, Polynomial.eval (↑s) (Q i) * ↑(ω i) ^ s = 0) (i : ι) :
+  Q i = 0
 ```
 
-- `bn_mul_gammaRat` · line 2295 · unverified · axioms unavailable
+- `BakerFeldman.bn_mul_gammaRat` · line 2295 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bn_mul_gammaRat {L₀ L m : ℕ} {b : Fin (m + 1) → ℤ} (hbn : b (Fin.last m) ≠ 0)
-    (idx : Idx L₀ L m) (r : Fin m) :
-    (b (Fin.last m) : ℚ) * gammaRat b idx r = (gammaInt b idx r : ℚ)
+BakerFeldman.bn_mul_gammaRat {L₀ L m : ℕ} {b : Fin (m + 1) → ℤ} (hbn : b (Fin.last m) ≠ 0)
+  (idx : BakerFeldman.Idx L₀ L m) (r : Fin m) :
+  ↑(b (Fin.last m)) * BakerFeldman.gammaRat b idx r = ↑(BakerFeldman.gammaInt b idx r)
 ```
 
-- `abs_betaRat_le_one` · line 2304 · unverified · axioms unavailable
+- `BakerFeldman.abs_betaRat_le_one` · line 2304 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma abs_betaRat_le_one {m : ℕ} {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m))
-    (hble : ∀ i, |b i| ≤ b (Fin.last m)) (r : Fin m) :
-    |(betaRat b r : ℝ)| ≤ 1
+BakerFeldman.abs_betaRat_le_one {m : ℕ} {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m))
+  (hble : ∀ (i : Fin (m + 1)), |b i| ≤ b (Fin.last m)) (r : Fin m) : |↑(BakerFeldman.betaRat b r)| ≤ 1
 ```
 
-- `abs_gammaRat_le` · line 2314 · unverified · axioms unavailable
+- `BakerFeldman.abs_gammaRat_le` · line 2314 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma abs_gammaRat_le {L₀ L m : ℕ} {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m))
-    (hble : ∀ i, |b i| ≤ b (Fin.last m)) (idx : Idx L₀ L m) (r : Fin m) :
-    |(gammaRat b idx r : ℝ)| ≤ 2 * (L : ℝ)
+BakerFeldman.abs_gammaRat_le {L₀ L m : ℕ} {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m))
+  (hble : ∀ (i : Fin (m + 1)), |b i| ≤ b (Fin.last m)) (idx : BakerFeldman.Idx L₀ L m) (r : Fin m) :
+  |↑(BakerFeldman.gammaRat b idx r)| ≤ 2 * ↑L
 ```
 
-- `abs_gammaInt_le` · line 2335 · unverified · axioms unavailable
+- `BakerFeldman.abs_gammaInt_le` · line 2335 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma abs_gammaInt_le {L₀ L m : ℕ} {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m))
-    (hble : ∀ i, |b i| ≤ b (Fin.last m)) (idx : Idx L₀ L m) (r : Fin m) :
-    |(gammaInt b idx r : ℝ)| ≤ 2 * (b (Fin.last m) : ℝ) * (L : ℝ)
+BakerFeldman.abs_gammaInt_le {L₀ L m : ℕ} {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m))
+  (hble : ∀ (i : Fin (m + 1)), |b i| ≤ b (Fin.last m)) (idx : BakerFeldman.Idx L₀ L m) (r : Fin m) :
+  |↑(BakerFeldman.gammaInt b idx r)| ≤ 2 * ↑(b (Fin.last m)) * ↑L
 ```
 
-- `Psi_cleared_int` · line 2361 · unverified · axioms unavailable
+- `BakerFeldman.Psi_cleared_int` · line 2361 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Psi_cleared_int {L₀ L m : ℕ} {k : ℕ} (hk : 0 < k)
-    (p : Fin (m + 1) → ℕ) {b : Fin (m + 1) → ℤ} (hbn : b (Fin.last m) ≠ 0)
-    (c : Idx L₀ L m → ℤ) (t : Fin (m + 1) → ℕ) (s : ℕ) :
-    ∃ z : ℤ, (z : ℚ) =
-      ((Nat.lcmUpto k : ℚ) ^ (t 0)) *
-      ((b (Fin.last m) : ℚ) ^ (∑ r : Fin m, t (Fin.succ r))) *
-      Psi k p b c t s
+BakerFeldman.Psi_cleared_int {L₀ L m k : ℕ} (hk : 0 < k) (p : Fin (m + 1) → ℕ) {b : Fin (m + 1) → ℤ}
+  (hbn : b (Fin.last m) ≠ 0) (c : BakerFeldman.Idx L₀ L m → ℤ) (t : Fin (m + 1) → ℕ) (s : ℕ) :
+  ∃ z, ↑z = (↑k.lcmUpto ^ t 0 * ↑(b (Fin.last m)) ^ ∑ r, t r.succ) * BakerFeldman.Psi k p b c t s
 ```
 
-- `Psi_lower_of_ne_zero` · line 2398 · unverified · axioms unavailable
+- `BakerFeldman.Psi_lower_of_ne_zero` · line 2398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Psi_lower_of_ne_zero {L₀ L m : ℕ} {k : ℕ} (hk : 0 < k)
-    (p : Fin (m + 1) → ℕ) {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m))
-    (c : Idx L₀ L m → ℤ) (t : Fin (m + 1) → ℕ) (s : ℕ)
-    (hne : Psi k p b c t s ≠ 0) :
-    (((Nat.lcmUpto k : ℝ) ^ (t 0)) * ((b (Fin.last m) : ℝ) ^ (∑ r : Fin m, t (Fin.succ r))))⁻¹ ≤
-      |(Psi k p b c t s : ℝ)|
+BakerFeldman.Psi_lower_of_ne_zero {L₀ L m k : ℕ} (hk : 0 < k) (p : Fin (m + 1) → ℕ) {b : Fin (m + 1) → ℤ}
+  (hbn : 0 < b (Fin.last m)) (c : BakerFeldman.Idx L₀ L m → ℤ) (t : Fin (m + 1) → ℕ) (s : ℕ)
+  (hne : BakerFeldman.Psi k p b c t s ≠ 0) :
+  (↑k.lcmUpto ^ t 0 * ↑(b (Fin.last m)) ^ ∑ r, t r.succ)⁻¹ ≤ |↑(BakerFeldman.Psi k p b c t s)|
 ```
 
-- `G_differentiable` · line 2431 · unverified · axioms unavailable
+- `BakerFeldman.G_differentiable` · line 2431 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_differentiable {L₀ L m : ℕ} (k : ℕ) (p : Fin (m + 1) → ℕ) (b : Fin (m + 1) → ℤ)
-    (c : Idx L₀ L m → ℤ) (t : Fin (m + 1) → ℕ) :
-    Differentiable ℂ (G k p b c t)
+BakerFeldman.G_differentiable {L₀ L m : ℕ} (k : ℕ) (p : Fin (m + 1) → ℕ) (b : Fin (m + 1) → ℤ)
+  (c : BakerFeldman.Idx L₀ L m → ℤ) (t : Fin (m + 1) → ℕ) : Differentiable ℂ (BakerFeldman.G k p b c t)
 ```
 
-- `hasDerivAt_G` · line 2444 · unverified · axioms unavailable
+- `BakerFeldman.hasDerivAt_G` · line 2444 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma hasDerivAt_G {L₀ L m : ℕ} (k : ℕ) (p : Fin (m + 1) → ℕ) (b : Fin (m + 1) → ℤ)
-    (c : Idx L₀ L m → ℤ) (t : Fin (m + 1) → ℕ) (z : ℂ) :
-    HasDerivAt (G k p b c t)
-      (((t 0 + 1 : ℕ) : ℂ) * G k p b c (Function.update t 0 (t 0 + 1)) z +
-        ∑ r : Fin m, (Real.log (p (Fin.castSucc r) : ℝ) : ℂ) *
-          G k p b c (Function.update t (Fin.succ r) (t (Fin.succ r) + 1)) z) z
+BakerFeldman.hasDerivAt_G {L₀ L m : ℕ} (k : ℕ) (p : Fin (m + 1) → ℕ) (b : Fin (m + 1) → ℤ)
+  (c : BakerFeldman.Idx L₀ L m → ℤ) (t : Fin (m + 1) → ℕ) (z : ℂ) :
+  HasDerivAt (BakerFeldman.G k p b c t)
+    (↑(t 0 + 1) * BakerFeldman.G k p b c (Function.update t 0 (t 0 + 1)) z +
+      ∑ r, ↑(Real.log ↑(p r.castSucc)) * BakerFeldman.G k p b c (Function.update t r.succ (t r.succ + 1)) z)
+    z
 ```
 
-- `norm_iteratedDeriv_G_le` · line 2534 · unverified · axioms unavailable
+- `BakerFeldman.norm_iteratedDeriv_G_le` · line 2534 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma norm_iteratedDeriv_G_le {L₀ L m : ℕ} (k : ℕ) (p : Fin (m + 1) → ℕ)
-    (hp : ∀ i, (p i).Prime) (b : Fin (m + 1) → ℤ) (c : Idx L₀ L m → ℤ)
-    (s : ℕ) (t : Fin (m + 1) → ℕ) (z : ℂ) {Emax : ℝ} (hEmax : 0 ≤ Emax)
-    (hG : ∀ u : Fin (m + 1) → ℕ, (∑ i, u i) = (∑ i, t i) + s → ‖G k p b c u z‖ ≤ Emax) :
-    ‖iteratedDeriv s (G k p b c t) z‖ ≤
-      (((∑ i, t i) + s + 1 : ℕ) + ∑ r : Fin m, Real.log (p (Fin.castSucc r) : ℝ)) ^ s * Emax
+BakerFeldman.norm_iteratedDeriv_G_le {L₀ L m : ℕ} (k : ℕ) (p : Fin (m + 1) → ℕ)
+  (hp : ∀ (i : Fin (m + 1)), Nat.Prime (p i)) (b : Fin (m + 1) → ℤ) (c : BakerFeldman.Idx L₀ L m → ℤ) (s : ℕ)
+  (t : Fin (m + 1) → ℕ) (z : ℂ) {Emax : ℝ} (hEmax : 0 ≤ Emax)
+  (hG : ∀ (u : Fin (m + 1) → ℕ), ∑ i, u i = ∑ i, t i + s → ‖BakerFeldman.G k p b c u z‖ ≤ Emax) :
+  ‖iteratedDeriv s (BakerFeldman.G k p b c t) z‖ ≤ (↑(∑ i, t i + s + 1) + ∑ r, Real.log ↑(p r.castSucc)) ^ s * Emax
 ```
 
-- `norm_G_le` · line 2617 · unverified · axioms unavailable
+- `BakerFeldman.norm_G_le` · line 2617 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma norm_G_le {L₀ L m k T₀ : ℕ} (hk : 0 < k)
-    (p : Fin (m + 1) → ℕ) (hp : ∀ i, (p i).Prime)
-    {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m)) (hble : ∀ i, |b i| ≤ b (Fin.last m))
-    (c : Idx L₀ L m → ℤ) {Cmax : ℝ} (hCmax : ∀ idx, |(c idx : ℝ)| ≤ Cmax) (hC0 : 0 ≤ Cmax)
-    {t : Fin (m + 1) → ℕ} (ht : ∑ i, t i ≤ T₀)
-    {z : ℂ} {R : ℝ} (hR : ‖z‖ ≤ R) :
-    ‖G k p b c t z‖ ≤
-      (Fintype.card (Idx L₀ L m) : ℝ) * Cmax *
-      ((Real.exp 1 * (R + 1 + (k : ℝ)) / (k : ℝ)) ^ (L₀ + k)) *
-      ((2 * (L : ℝ) + 1) ^ T₀) *
-      Real.exp (2 * (L : ℝ) * (∑ r : Fin m, Real.log (p (Fin.castSucc r) : ℝ)) * R)
+BakerFeldman.norm_G_le {L₀ L m k T₀ : ℕ} (hk : 0 < k) (p : Fin (m + 1) → ℕ) (hp : ∀ (i : Fin (m + 1)), Nat.Prime (p i))
+  {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m)) (hble : ∀ (i : Fin (m + 1)), |b i| ≤ b (Fin.last m))
+  (c : BakerFeldman.Idx L₀ L m → ℤ) {Cmax : ℝ} (hCmax : ∀ (idx : BakerFeldman.Idx L₀ L m), |↑(c idx)| ≤ Cmax)
+  (hC0 : 0 ≤ Cmax) {t : Fin (m + 1) → ℕ} (ht : ∑ i, t i ≤ T₀) {z : ℂ} {R : ℝ} (hR : ‖z‖ ≤ R) :
+  ‖BakerFeldman.G k p b c t z‖ ≤
+    ↑(Fintype.card (BakerFeldman.Idx L₀ L m)) * Cmax * (Real.exp 1 * (R + 1 + ↑k) / ↑k) ^ (L₀ + k) * (2 * ↑L + 1) ^ T₀ *
+      Real.exp ((2 * ↑L * ∑ r, Real.log ↑(p r.castSucc)) * R)
 ```
 
-- `norm_G_sub_Psi_le` · line 2694 · unverified · axioms unavailable
+- `BakerFeldman.norm_G_sub_Psi_le` · line 2694 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma norm_G_sub_Psi_le {L₀ L m k T₀ : ℕ} (hk : 0 < k)
-    (p : Fin (m + 1) → ℕ) (hp : ∀ i, (p i).Prime)
-    {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m)) (hble : ∀ i, |b i| ≤ b (Fin.last m))
-    (c : Idx L₀ L m → ℤ) {Cmax : ℝ} (hCmax : ∀ idx, |(c idx : ℝ)| ≤ Cmax) (hC0 : 0 ≤ Cmax)
-    {t : Fin (m + 1) → ℕ} (ht : ∑ i, t i ≤ T₀) (s : ℕ)
-    (hsmall : (s : ℝ) * (L : ℝ) *
-      (|∑ i : Fin (m + 1), (b i : ℝ) * Real.log (p i : ℝ)| / (b (Fin.last m) : ℝ)) ≤ 1) :
-    ‖G k p b c t (s : ℂ) - ((Psi k p b c t s : ℚ) : ℂ)‖ ≤
-      2 * (s : ℝ) * (L : ℝ) *
-      (|∑ i : Fin (m + 1), (b i : ℝ) * Real.log (p i : ℝ)| / (b (Fin.last m) : ℝ)) *
-      (Fintype.card (Idx L₀ L m) : ℝ) * Cmax *
-      ((Real.exp 1 * ((s : ℝ) + 1 + (k : ℝ)) / (k : ℝ)) ^ (L₀ + k)) *
-      ((2 * (L : ℝ) + 1) ^ T₀) *
-      Real.exp ((L : ℝ) * (∑ i : Fin (m + 1), Real.log (p i : ℝ)) * (s : ℝ))
+BakerFeldman.norm_G_sub_Psi_le {L₀ L m k T₀ : ℕ} (hk : 0 < k) (p : Fin (m + 1) → ℕ)
+  (hp : ∀ (i : Fin (m + 1)), Nat.Prime (p i)) {b : Fin (m + 1) → ℤ} (hbn : 0 < b (Fin.last m))
+  (hble : ∀ (i : Fin (m + 1)), |b i| ≤ b (Fin.last m)) (c : BakerFeldman.Idx L₀ L m → ℤ) {Cmax : ℝ}
+  (hCmax : ∀ (idx : BakerFeldman.Idx L₀ L m), |↑(c idx)| ≤ Cmax) (hC0 : 0 ≤ Cmax) {t : Fin (m + 1) → ℕ}
+  (ht : ∑ i, t i ≤ T₀) (s : ℕ) (hsmall : ↑s * ↑L * (|∑ i, ↑(b i) * Real.log ↑(p i)| / ↑(b (Fin.last m))) ≤ 1) :
+  ‖BakerFeldman.G k p b c t ↑s - ↑(BakerFeldman.Psi k p b c t s)‖ ≤
+    2 * ↑s * ↑L * (|∑ i, ↑(b i) * Real.log ↑(p i)| / ↑(b (Fin.last m))) * ↑(Fintype.card (BakerFeldman.Idx L₀ L m)) *
+            Cmax *
+          (Real.exp 1 * (↑s + 1 + ↑k) / ↑k) ^ (L₀ + k) *
+        (2 * ↑L + 1) ^ T₀ *
+      Real.exp ((↑L * ∑ i, Real.log ↑(p i)) * ↑s)
 ```
 
-- `prime_pow_prod_injective` · line 2886 · unverified · axioms unavailable
+- `BakerFeldman.prime_pow_prod_injective` · line 2886 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_pow_prod_injective {n L : ℕ} {p : Fin n → ℕ} (hp_pr : ∀ i, (p i).Prime)
-    (hp_inj : Function.Injective p) :
-    Function.Injective (fun μ : Fin n → Fin (L + 1) => ∏ i : Fin n, p i ^ (μ i).val)
+BakerFeldman.prime_pow_prod_injective {n L : ℕ} {p : Fin n → ℕ} (hp_pr : ∀ (i : Fin n), Nat.Prime (p i))
+  (hp_inj : Function.Injective p) : Function.Injective fun μ => ∏ i, p i ^ ↑(μ i)
 ```
 
-- `real_log_thirty_one_div_two_ge_two` · line 2910 · unverified · axioms unavailable
+- `BakerFeldman.real_log_thirty_one_div_two_ge_two` · line 2910 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma real_log_thirty_one_div_two_ge_two : (2 : ℝ) ≤ Real.log (31 / 2 : ℝ)
+BakerFeldman.real_log_thirty_one_div_two_ge_two : 2 ≤ Real.log (31 / 2)
 ```
 
-- `real_log_le_self_of_pos` · line 2919 · unverified · axioms unavailable
+- `BakerFeldman.real_log_le_self_of_pos` · line 2919 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma real_log_le_self_of_pos {x : ℝ} (hx : 0 < x) : Real.log x ≤ x
+BakerFeldman.real_log_le_self_of_pos {x : ℝ} (hx : 0 < x) : Real.log x ≤ x
 ```
 
-- `real_log_le_two_sqrt` · line 2923 · unverified · axioms unavailable
+- `BakerFeldman.real_log_le_two_sqrt` · line 2923 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma real_log_le_two_sqrt {x : ℝ} (hx : 0 < x) : Real.log x ≤ 2 * Real.sqrt x
+BakerFeldman.real_log_le_two_sqrt {x : ℝ} (hx : 0 < x) : Real.log x ≤ 2 * √x
 ```
 
-- `baker_matrix_entry_bound` · line 2933 · unverified · axioms unavailable
+- `BakerFeldman.baker_matrix_entry_bound` · line 2933 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma baker_matrix_entry_bound {m L₀ L k T₀ c_h c₀ : ℕ}
-    (hk_pos : 0 < k) (hL₀_eq : L₀ = c₀ * k)
-    (p : Fin (m + 1) → ℕ) (hp_pr : ∀ i, (p i).Prime)
-    {b : Fin (m + 1) → ℤ} (hbn_pos : 0 < b (Fin.last m)) (hb_le : ∀ i, |b i| ≤ b (Fin.last m))
-    {α : ℝ} (hα_ge : ∑ i : Fin (m + 1), Real.log (p i : ℝ) ≤ α)
-    (hlog2L : Real.log (2 * (L : ℝ) + 1) + 1 ≤ (0.5 : ℝ) * (k : ℝ))
-    (hD_lt_k1 : Real.log (b (Fin.last m) : ℝ) < (k : ℝ) + 1)
-    {s : ℕ} (hs_le : s ≤ c_h * k)
-    {t : Fin (m + 1) → ℕ} (ht_sum : ∑ i : Fin (m + 1), t i ≤ T₀)
-    (idx : Idx L₀ L m) (z : ℤ)
-    (hz : (z : ℚ) =
-      ((Nat.lcmUpto k : ℚ) ^ (t 0)) *
-      ((b (Fin.last m) : ℚ) ^ (∑ r : Fin m, t (Fin.succ r))) *
-      ((Polynomial.hasseDeriv (t 0) (feldmanPoly k idx.1.val)).eval (s : ℚ) *
-        (∏ r : Fin m, (gammaRat b idx r) ^ (t (Fin.succ r))) *
-        (∏ i : Fin (m + 1), ((p i : ℚ) ^ (idx.2 i).val) ^ s))) :
-    |(z : ℝ)| ≤ Real.exp ((7.5 * (T₀ : ℝ) +
-      ((c₀ : ℝ) + 1) * Real.log (Real.exp 1 * ((c_h : ℝ) + 2)) +
-      α * (L : ℝ) * (c_h : ℝ)) * (k : ℝ))
+BakerFeldman.baker_matrix_entry_bound {m L₀ L k T₀ c_h c₀ : ℕ} (hk_pos : 0 < k) (hL₀_eq : L₀ = c₀ * k)
+  (p : Fin (m + 1) → ℕ) (hp_pr : ∀ (i : Fin (m + 1)), Nat.Prime (p i)) {b : Fin (m + 1) → ℤ}
+  (hbn_pos : 0 < b (Fin.last m)) (hb_le : ∀ (i : Fin (m + 1)), |b i| ≤ b (Fin.last m)) {α : ℝ}
+  (hα_ge : ∑ i, Real.log ↑(p i) ≤ α) (hlog2L : Real.log (2 * ↑L + 1) + 1 ≤ 0.5 * ↑k)
+  (hD_lt_k1 : Real.log ↑(b (Fin.last m)) < ↑k + 1) {s : ℕ} (hs_le : s ≤ c_h * k) {t : Fin (m + 1) → ℕ}
+  (ht_sum : ∑ i, t i ≤ T₀) (idx : BakerFeldman.Idx L₀ L m) (z : ℤ)
+  (hz :
+    ↑z =
+      (↑k.lcmUpto ^ t 0 * ↑(b (Fin.last m)) ^ ∑ r, t r.succ) *
+        ((Polynomial.eval (↑s) ((Polynomial.hasseDeriv (t 0)) (BakerFeldman.feldmanPoly k ↑idx.1)) *
+            ∏ r, BakerFeldman.gammaRat b idx r ^ t r.succ) *
+          ∏ i, (↑(p i) ^ ↑(idx.2 i)) ^ s)) :
+  |↑z| ≤ Real.exp ((7.5 * ↑T₀ + (↑c₀ + 1) * Real.log (Real.exp 1 * (↑c_h + 2)) + α * ↑L * ↑c_h) * ↑k)
 ```
 
-- `baker_extrap_step` · line 3077 · unverified · axioms unavailable
+- `BakerFeldman.baker_extrap_step` · line 3077 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma baker_extrap_step {m L₀ L k K S T₀ c_h c₀ j : ℕ}
-    (hk_pos : 0 < k) (hL1 : 1 ≤ L) (hS1 : 1 ≤ S) (hc_h1 : 1 ≤ c_h) (hjK : j + 1 ≤ K)
-    (hL₀_eq : L₀ = c₀ * k) (hT₀_eq : T₀ = K * S) (hc_h_eq : c_h = 32 * K)
-    (p : Fin (m + 1) → ℕ) (hp_pr : ∀ i, (p i).Prime)
-    {b : Fin (m + 1) → ℤ} (hbn_pos : 0 < b (Fin.last m)) (hb_le : ∀ i, |b i| ≤ b (Fin.last m))
-    (hD_le_15k : Real.log (b (Fin.last m) : ℝ) ≤ (1.5 : ℝ) * (k : ℝ))
-    {α M₀ C_tot Cmax : ℝ} (hα_ge1 : 1 ≤ α)
-    (hα_sum : ∑ i : Fin (m + 1), Real.log (p i : ℝ) ≤ α)
-    (hαm_le : ∑ r : Fin m, Real.log (p (Fin.castSucc r) : ℝ) ≤ α)
-    (h65α : 65 * α * (L : ℝ) ≤ (0.55 : ℝ) * (S : ℝ))
-    (hM₀_eq : M₀ = 7.5 * (T₀ : ℝ) + ((c₀ : ℝ) + 1) * Real.log (Real.exp 1 * ((c_h : ℝ) + 2)) +
-        α * (L : ℝ) * (c_h : ℝ))
-    (hC_tot_eq : C_tot = M₀ + 10 * (T₀ : ℝ) +
-        2 * ((c₀ : ℝ) + 1) * Real.log (Real.exp 1 * (32 * (2 : ℝ) ^ K * (c_h : ℝ) + 2)) +
-        α * (L : ℝ) * (2 : ℝ) ^ K * (c_h : ℝ) + 3 * (2 : ℝ) ^ K * (c_h : ℝ) * (S : ℝ) + 20)
-    (hCtot_pos : 0 < C_tot)
-    (hpoly_S_dom :
-      2 * ((c₀ : ℝ) + 1) * Real.log (Real.exp 1 * (32 * (2 : ℝ) ^ K * (c_h : ℝ) + 2)) + 10 * (c_h : ℝ) ≤
-        (0.8 : ℝ) * (c_h : ℝ) * (S : ℝ))
-    (hT0log2L : (T₀ : ℝ) * Real.log (2 * (L : ℝ) + 1) ≤ (0.5 : ℝ) * (T₀ : ℝ) * (k : ℝ))
-    (hlogErr :
-      Real.log (32 * (2 : ℝ) ^ K * (c_h : ℝ) * (k : ℝ) * (S : ℝ) *
-        ((2 * ((2 : ℝ) ^ K * (c_h : ℝ) * (k : ℝ)) ^ 2) ^ S) *
-        (((T₀ : ℝ) + α + 1) ^ S) * (2 * (2 : ℝ) ^ K * (c_h : ℝ) * (k : ℝ) * (L : ℝ))) ≤ 2 * (k : ℝ))
-    (hΛ'_lt : |∑ i : Fin (m + 1), (b i : ℝ) * Real.log (p i : ℝ)| / (b (Fin.last m) : ℝ) <
-        Real.exp (-(C_tot + 2) * (k : ℝ)))
-    (c : Idx L₀ L m → ℤ) (hCmax_nn : 0 ≤ Cmax) (hc_abs : ∀ idx, |(c idx : ℝ)| ≤ Cmax)
-    (hUCmax : (Fintype.card (Idx L₀ L m) : ℝ) * Cmax ≤ Real.exp ((M₀ + 1) * (k : ℝ)))
-    (hIH : ∀ s ∈ Finset.Icc 1 (2 ^ j * (c_h * k)), ∀ t : Fin (m + 1) → ℕ,
-        (∑ i, t i) ≤ (K - j) * S → Psi k p b c t s = 0) :
-    ∀ s ∈ Finset.Icc 1 (2 ^ (j + 1) * (c_h * k)), ∀ t : Fin (m + 1) → ℕ,
-      (∑ i, t i) ≤ (K - (j + 1)) * S → Psi k p b c t s = 0
+BakerFeldman.baker_extrap_step {m L₀ L k K S T₀ c_h c₀ j : ℕ} (hk_pos : 0 < k) (hL1 : 1 ≤ L) (hS1 : 1 ≤ S)
+  (hc_h1 : 1 ≤ c_h) (hjK : j + 1 ≤ K) (hL₀_eq : L₀ = c₀ * k) (hT₀_eq : T₀ = K * S) (hc_h_eq : c_h = 32 * K)
+  (p : Fin (m + 1) → ℕ) (hp_pr : ∀ (i : Fin (m + 1)), Nat.Prime (p i)) {b : Fin (m + 1) → ℤ}
+  (hbn_pos : 0 < b (Fin.last m)) (hb_le : ∀ (i : Fin (m + 1)), |b i| ≤ b (Fin.last m))
+  (hD_le_15k : Real.log ↑(b (Fin.last m)) ≤ 1.5 * ↑k) {α M₀ C_tot Cmax : ℝ} (hα_ge1 : 1 ≤ α)
+  (hα_sum : ∑ i, Real.log ↑(p i) ≤ α) (hαm_le : ∑ r, Real.log ↑(p r.castSucc) ≤ α) (h65α : 65 * α * ↑L ≤ 0.55 * ↑S)
+  (hM₀_eq : M₀ = 7.5 * ↑T₀ + (↑c₀ + 1) * Real.log (Real.exp 1 * (↑c_h + 2)) + α * ↑L * ↑c_h)
+  (hC_tot_eq :
+    C_tot =
+      M₀ + 10 * ↑T₀ + 2 * (↑c₀ + 1) * Real.log (Real.exp 1 * (32 * 2 ^ K * ↑c_h + 2)) + α * ↑L * 2 ^ K * ↑c_h +
+          3 * 2 ^ K * ↑c_h * ↑S +
+        20)
+  (hCtot_pos : 0 < C_tot)
+  (hpoly_S_dom : 2 * (↑c₀ + 1) * Real.log (Real.exp 1 * (32 * 2 ^ K * ↑c_h + 2)) + 10 * ↑c_h ≤ 0.8 * ↑c_h * ↑S)
+  (hT0log2L : ↑T₀ * Real.log (2 * ↑L + 1) ≤ 0.5 * ↑T₀ * ↑k)
+  (hlogErr :
+    Real.log
+        (32 * 2 ^ K * ↑c_h * ↑k * ↑S * (2 * (2 ^ K * ↑c_h * ↑k) ^ 2) ^ S * (↑T₀ + α + 1) ^ S *
+          (2 * 2 ^ K * ↑c_h * ↑k * ↑L)) ≤
+      2 * ↑k)
+  (hΛ'_lt : |∑ i, ↑(b i) * Real.log ↑(p i)| / ↑(b (Fin.last m)) < Real.exp (-(C_tot + 2) * ↑k))
+  (c : BakerFeldman.Idx L₀ L m → ℤ) (hCmax_nn : 0 ≤ Cmax)
+  (hc_abs : ∀ (idx : BakerFeldman.Idx L₀ L m), |↑(c idx)| ≤ Cmax)
+  (hUCmax : ↑(Fintype.card (BakerFeldman.Idx L₀ L m)) * Cmax ≤ Real.exp ((M₀ + 1) * ↑k))
+  (hIH :
+    ∀ s ∈ Finset.Icc 1 (2 ^ j * (c_h * k)),
+      ∀ (t : Fin (m + 1) → ℕ), ∑ i, t i ≤ (K - j) * S → BakerFeldman.Psi k p b c t s = 0)
+  (s : ℕ) :
+  s ∈ Finset.Icc 1 (2 ^ (j + 1) * (c_h * k)) →
+    ∀ (t : Fin (m + 1) → ℕ), ∑ i, t i ≤ (K - (j + 1)) * S → BakerFeldman.Psi k p b c t s = 0
 ```
 
-- `baker_feldman_core` · line 3567 · unverified · axioms unavailable
+- `BakerFeldman.baker_feldman_core` · line 3567 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem baker_feldman_core {m : ℕ} (hm : 1 ≤ m)
-    (p : Fin (m + 1) → ℕ) (hp_pr : ∀ i, (p i).Prime) (hp_inj : Function.Injective p) :
-    ∃ C B₀ : ℝ, 0 < C ∧ 2 ≤ B₀ ∧
-      ∀ b : Fin (m + 1) → ℤ,
-        B₀ ≤ (b (Fin.last m) : ℝ) →
-        (∀ i, |b i| ≤ b (Fin.last m)) →
-        ((b (Fin.last m) : ℝ)) ^ (-C) ≤ |∑ i : Fin (m + 1), (b i : ℝ) * Real.log (p i : ℝ)|
+BakerFeldman.baker_feldman_core {m : ℕ} (hm : 1 ≤ m) (p : Fin (m + 1) → ℕ)
+  (hp_pr : ∀ (i : Fin (m + 1)), Nat.Prime (p i)) (hp_inj : Function.Injective p) :
+  ∃ C B₀,
+    0 < C ∧
+      2 ≤ B₀ ∧
+        ∀ (b : Fin (m + 1) → ℤ),
+          B₀ ≤ ↑(b (Fin.last m)) →
+            (∀ (i : Fin (m + 1)), |b i| ≤ b (Fin.last m)) → ↑(b (Fin.last m)) ^ (-C) ≤ |∑ i, ↑(b i) * Real.log ↑(p i)|
 ```
 
-- `baker_feldman_H1` · line 4120 · unverified · axioms unavailable
+- `BakerFeldman.baker_feldman_H1` · line 4120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem baker_feldman_H1 :
-    ∀ S : Finset ℕ, (∀ p ∈ S, p.Prime) → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
-      ∀ (b : ℕ → ℤ) (B : ℝ), 2 ≤ B → (∀ p ∈ S, |(b p : ℝ)| ≤ B) → (∃ p ∈ S, b p ≠ 0) →
-        c * B ^ (-C) ≤ |∑ p ∈ S, (b p : ℝ) * Real.log (p : ℝ)|
+BakerFeldman.baker_feldman_H1 (S : Finset ℕ) :
+  (∀ p ∈ S, Nat.Prime p) →
+    ∃ C c,
+      0 < C ∧
+        0 < c ∧
+          ∀ (b : ℕ → ℤ) (B : ℝ),
+            2 ≤ B → (∀ p ∈ S, |↑(b p)| ≤ B) → (∃ p ∈ S, b p ≠ 0) → c * B ^ (-C) ≤ |∑ p ∈ S, ↑(b p) * Real.log ↑p|
 ```
-
-### [`BinaryLog.lean`](lean/unverified/BinaryLog.lean)
-
-**unverified — fails.**
 
-First error
+### [`BinaryLog.lean`](lean/BinaryLog.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
-- `log_invariant` · line 19 · unverified · axioms unavailable
+- `ArchimedesCount.log_invariant` · line 19 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem log_invariant {M L U : ℕ} (hM : 0 < M) {x : ℝ} (hx : 0 < x)
-    (hL : L ≤ (M:ℝ)*x) (hU : (M:ℝ)*x ≤ U) (k : ℕ) :
-    let s
+ArchimedesCount.log_invariant {M L U : ℕ} (hM : 0 < M) {x : ℝ} (hx : 0 < x) (hL : ↑L ≤ ↑M * x) (hU : ↑M * x ≤ ↑U)
+  (k : ℕ) :
+  have s := ArchimedesCount.logRun M L U k;
+  ∃ y, 0 < y ∧ ↑s.lower ≤ ↑M * y ∧ ↑M * y ≤ ↑s.upper ∧ 2 ^ k * Real.log x = ↑s.bits * Real.log 2 + Real.log y
 ```
 
-- `logRun_bounds` · line 60 · unverified · axioms unavailable
+- `ArchimedesCount.logRun_bounds` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem logRun_bounds {M L U k v : ℕ} {x : ℝ} (hM : 0 < M) (hx : 0 < x)
-    (hL : L ≤ (M:ℝ)*x) (hU : (M:ℝ)*x ≤ U)
-    (check : let s := logRun M L U k
-             s.bits = v ∧ M ≤ s.lower ∧ s.upper ≤ 2*M) :
-    (v:ℝ)*Real.log 2 ≤ (2:ℝ)^k*Real.log x ∧
-    (2:ℝ)^k*Real.log x ≤ (v+1:ℝ)*Real.log 2
+ArchimedesCount.logRun_bounds {M L U k v : ℕ} {x : ℝ} (hM : 0 < M) (hx : 0 < x) (hL : ↑L ≤ ↑M * x) (hU : ↑M * x ≤ ↑U)
+  (check :
+    have s := ArchimedesCount.logRun M L U k;
+    s.bits = v ∧ M ≤ s.lower ∧ s.upper ≤ 2 * M) :
+  ↑v * Real.log 2 ≤ 2 ^ k * Real.log x ∧ 2 ^ k * Real.log x ≤ (↑v + 1) * Real.log 2
 ```
 
 ### [`Block.lean`](lean/unverified/Block.lean)
@@ -1513,39 +1456,40 @@ theorem balanced_short_blocks (n d : ℕ) (hd : d ≤ 10^10000) :
     a n+⌊(d:ℝ)*α⌋₊ ≤ a (n+d) ∧ a (n+d) ≤ a n+⌈(d:ℝ)*α⌉₊
 ```
 
-### [`Machin.lean`](lean/unverified/Machin.lean)
+### [`Machin.lean`](lean/Machin.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `atan_rounding` · line 11 · unverified · axioms unavailable
+- `ArchimedesCount.atan_rounding` · line 11 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem atan_rounding (S m : ℕ) (hm : 0 < m) (n : ℕ) :
-    |(S:ℝ)*(∑ i ∈ Finset.range n, (-1:ℝ)^i * (1/(termDen m i:ℝ))) -
-      (scaledAtan S m n:ℝ)| ≤ n
+ArchimedesCount.atan_rounding (S m : ℕ) (hm : 0 < m) (n : ℕ) :
+  |↑S * ∑ i ∈ Finset.range n, (-1) ^ i * (1 / ↑(ArchimedesCount.termDen m i)) - ↑(ArchimedesCount.scaledAtan S m n)| ≤
+    ↑n
 ```
 
-- `scaled_atan_bounds` · line 37 · unverified · axioms unavailable
+- `ArchimedesCount.scaled_atan_bounds` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scaled_atan_bounds (S m k : ℕ) (hm : 1 < m)
-    (tail : S ≤ termDen m (2*k)) :
-    (scaledAtan S m (2*k):ℝ) - (2*k:ℕ) ≤ S*Real.arctan (m:ℝ)⁻¹ ∧
-    (S:ℝ)*Real.arctan (m:ℝ)⁻¹ ≤ (scaledAtan S m (2*k):ℝ) + (2*k:ℕ)+1
+ArchimedesCount.scaled_atan_bounds (S m k : ℕ) (hm : 1 < m) (tail : S ≤ ArchimedesCount.termDen m (2 * k)) :
+  ↑(ArchimedesCount.scaledAtan S m (2 * k)) - ↑(2 * k) ≤ ↑S * Real.arctan (↑m)⁻¹ ∧
+    ↑S * Real.arctan (↑m)⁻¹ ≤ ↑(ArchimedesCount.scaledAtan S m (2 * k)) + ↑(2 * k) + 1
 ```
 
-- `machin_bounds` · line 67 · unverified · axioms unavailable
+- `ArchimedesCount.machin_bounds` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem machin_bounds (s k l : ℕ) (L U : ℤ)
-    (check : s ≤ termDen 5 (2*k) ∧ s ≤ termDen 239 (2*l) ∧
-      L ≤ 16*(scaledAtan s 5 (2*k)-2*k)-4*(scaledAtan s 239 (2*l)+2*l+1) ∧
-      16*(scaledAtan s 5 (2*k)+2*k+1)-4*(scaledAtan s 239 (2*l)-2*l) ≤ U) :
-    (L:ℝ) ≤ s*Real.pi ∧ (s:ℝ)*Real.pi ≤ U
+ArchimedesCount.machin_bounds (s k l : ℕ) (L U : ℤ)
+  (check :
+    s ≤ ArchimedesCount.termDen 5 (2 * k) ∧
+      s ≤ ArchimedesCount.termDen 239 (2 * l) ∧
+        L ≤
+            16 * (ArchimedesCount.scaledAtan s 5 (2 * k) - 2 * ↑k) -
+              4 * (ArchimedesCount.scaledAtan s 239 (2 * l) + 2 * ↑l + 1) ∧
+          16 * (ArchimedesCount.scaledAtan s 5 (2 * k) + 2 * ↑k + 1) -
+              4 * (ArchimedesCount.scaledAtan s 239 (2 * l) - 2 * ↑l) ≤
+            U) :
+  ↑L ≤ ↑s * Real.pi ∧ ↑s * Real.pi ≤ ↑U
 ```
 
 ### [`Names.lean`](lean/unverified/Names.lean)
@@ -1554,7 +1498,7 @@ theorem machin_bounds (s k l : ℕ) (L U : ℤ)
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.lt_div_add_one_mul_self`
 
 No named theorems or lemmas found.
 
@@ -1588,84 +1532,80 @@ theorem rational_perturbation {ε : ℝ} (hε : 0 < ε) (N : ℕ) :
       0 < (4:ℝ)^k-(r:ℝ)^3/108*10^n ∧ (4:ℝ)^k-(r:ℝ)^3/108*10^n < (r:ℝ)^2/90
 ```
 
-### [`PiSource.lean`](lean/unverified/PiSource.lean)
+### [`PiSource.lean`](lean/PiSource.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `rat_of_fixed` · line 12 · unverified · axioms unavailable
+- `PiTr.rat_of_fixed` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rat_of_fixed (x : K) (h : ∀ σ : K ≃ₐ[ℚ] K, σ x = x) : ∃ q : ℚ, (x : ℂ) = q
+PiTr.rat_of_fixed (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ ↥K] [IsGalois ℚ ↥K] (x : ↥K)
+  (h : ∀ (σ : Gal(↥K/ℚ)), σ x = x) : ∃ q, ↑x = ↑q
 ```
 
-- `image_eq` · line 22 · unverified · axioms unavailable
+- `PiTr.image_eq` · line 22 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma image_eq (σ : K ≃ₐ[ℚ] K) : R.image σ = R
+PiTr.image_eq (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ ↥K] [IsGalois ℚ ↥K] (R : Finset ↥K)
+  (hR : ∀ (σ : Gal(↥K/ℚ)), ∀ x ∈ R, σ x ∈ R) (σ : Gal(↥K/ℚ)) : Finset.image (⇑σ) R = R
 ```
 
-- `MK_inv` · line 34 · unverified · axioms unavailable
+- `PiTr.MK_inv` · line 34 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma MK_inv (σ : K ≃ₐ[ℚ] K) : (MK K R).map σ = MK K R
+PiTr.MK_inv (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ ↥K] [IsGalois ℚ ↥K] (R : Finset ↥K)
+  (hR : ∀ (σ : Gal(↥K/ℚ)), ∀ x ∈ R, σ x ∈ R) (σ : Gal(↥K/ℚ)) : Multiset.map (⇑σ) (PiTr.MK K R) = PiTr.MK K R
 ```
 
-- `coeff_rat` · line 62 · unverified · axioms unavailable
+- `PiTr.coeff_rat` · line 62 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_rat (n : ℕ) :
-    ∃ q : ℚ, (((MK K R).map (fun s => X - C s)).prod.coeff n : ℂ) = q
+PiTr.coeff_rat (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ ↥K] [IsGalois ℚ ↥K] (R : Finset ↥K)
+  (hR : ∀ (σ : Gal(↥K/ℚ)), ∀ x ∈ R, σ x ∈ R) (n : ℕ) :
+  ∃ q, ↑((Multiset.map (fun s => X - C s) (PiTr.MK K R)).prod.coeff n) = ↑q
 ```
 
-- `sum_rat` · line 77 · unverified · axioms unavailable
+- `PiTr.sum_rat` · line 77 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_rat (h : ℤ[X]) :
-    ∃ q : ℚ, (((MK K R).map (fun s => aeval s h)).sum : ℂ) = q
+PiTr.sum_rat (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ ↥K] [IsGalois ℚ ↥K] (R : Finset ↥K)
+  (hR : ∀ (σ : Gal(↥K/ℚ)), ∀ x ∈ R, σ x ∈ R) (h : ℤ[X]) :
+  ∃ q, ↑(Multiset.map (fun s => (aeval s) h) (PiTr.MK K R)).sum = ↑q
 ```
 
-- `int_of_rat_integral` · line 91 · unverified · axioms unavailable
+- `PiTr.int_of_rat_integral` · line 91 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma int_of_rat_integral (c : ℂ) (q : ℚ) (hq : c = q) (hi : IsIntegral ℤ c) :
-    ∃ z : ℤ, c = z
+PiTr.int_of_rat_integral (c : ℂ) (q : ℚ) (hq : c = ↑q) (hi : IsIntegral ℤ c) : ∃ z, c = ↑z
 ```
 
-- `norm_sum_le` · line 101 · unverified · axioms unavailable
+- `PiTr.norm_sum_le` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma norm_sum_le (M : Multiset ℂ) (g : ℂ → ℂ) (b : ℝ) (h : ∀ r ∈ M, ‖g r‖ ≤ b) :
-    ‖(M.map g).sum‖ ≤ M.card * b
+PiTr.norm_sum_le (M : Multiset ℂ) (g : ℂ → ℂ) (b : ℝ) (h : ∀ r ∈ M, ‖g r‖ ≤ b) : ‖(Multiset.map g M).sum‖ ≤ ↑M.card * b
 ```
 
-- `prod_integral` · line 113 · unverified · axioms unavailable
+- `PiTr.prod_integral` · line 113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prod_integral (N : ℂ) (hN : IsIntegral ℤ N) (M : Multiset ℂ)
-    (h : ∀ r ∈ M, IsIntegral ℤ (N * r)) :
-    (M.map (fun r => C N * X - C (N * r))).prod ∈
-      Polynomial.liftsRing (algebraMap (integralClosure ℤ ℂ) ℂ)
+PiTr.prod_integral (N : ℂ) (hN : IsIntegral ℤ N) (M : Multiset ℂ) (h : ∀ r ∈ M, IsIntegral ℤ (N * r)) :
+  (Multiset.map (fun r => C N * X - C (N * r)) M).prod ∈ liftsRing (algebraMap ↥(integralClosure ℤ ℂ) ℂ)
 ```
 
-- `key` · line 137 · unverified · axioms unavailable
+- `PiTr.key` · line 137 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem key (M : Multiset ℂ) (k : ℕ) (hk : 0 < k) (N : ℤ) (hN : N ≠ 0)
-    (hM0 : ∀ r ∈ M, r ≠ 0)
-    (hint : ∀ r ∈ M, IsIntegral ℤ ((N : ℂ) * r))
-    (hcoeff : ∀ n, ∃ q : ℚ, ((M.map (fun r => X - C r)).prod.coeff n) = (q : ℂ))
-    (hsum : ∀ h : ℤ[X], ∃ q : ℚ, (M.map (fun r => aeval r h)).sum = q)
-    (hexp : (M.map Complex.exp).sum = -k) : False
+PiTr.key (M : Multiset ℂ) (k : ℕ) (hk : 0 < k) (N : ℤ) (hN : N ≠ 0) (hM0 : ∀ r ∈ M, r ≠ 0)
+  (hint : ∀ r ∈ M, IsIntegral ℤ (↑N * r))
+  (hcoeff : ∀ (n : ℕ), ∃ q, (Multiset.map (fun r => X - C r) M).prod.coeff n = ↑q)
+  (hsum : ∀ (h : ℤ[X]), ∃ q, (Multiset.map (fun r => (aeval r) h) M).sum = ↑q)
+  (hexp : (Multiset.map Complex.exp M).sum = -↑k) : False
 ```
 
-- `pi_transcendental` · line 297 · unverified · axioms unavailable
+- `PiTr.pi_transcendental` · line 297 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem pi_transcendental : Transcendental ℚ ((Real.pi : ℝ) : ℂ)
+PiTr.pi_transcendental : Transcendental ℚ ↑Real.pi
 ```
 
 ### [`Prefix.lean`](lean/unverified/Prefix.lean)
@@ -1688,7 +1628,7 @@ theorem small_prefix (n : ℕ) (hn : n < 1001) : a n = K n
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown identifier `QuotientAddGroup.isOpenMap_mk`
 
 No named theorems or lemmas found.
 
@@ -2632,14 +2572,14 @@ ArchimedesCount.main_iff_tail_cutoffs :
 
 ### [`starter.lean`](lean/unverified/starter.lean)
 
-**unverified — fails, contains sorry/admit.**
+**unverified — contains sorry/admit, axioms outside the allowed set.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `OMA.solution` · line 8 · unverified · axioms unavailable
+- `OMA.solution` · line 8 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`, `sorryAx`
 
 ```lean
-theorem OMA.solution : type_of% @OMA.S_oeis_a244644.main
+OMA.solution : ∃ c, 8554e-5 ≤ c ∧ c ≤ 0.10264 ∧ ∀ (n : ℕ), OMA.S_oeis_a244644.a n = ⌊↑n * Real.log 10 / Real.log 4 + c⌋₊
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a244644.lean`](unfiled/oeis-a244644.lean) · unfiled · Proof attempt for A244644: Consider the method used by Archimedes to determine the value of Pi (A000796). This sequence denotes the number of iterations of h · `type_of% @OMA.S_oeis_a244644.main` · **rejected · unsolved goals** · axioms unavailable · Unknown (no submission recorded)

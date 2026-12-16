@@ -401,3 +401,7 @@ A186188Work.iterate_ratio_bounds (hc : A186188Work.Claim) (k : ℕ) :
 A186188Work.claim_forces_frequency_value (hc : A186188Work.Claim) {d : ℝ}
   (hd : Filter.Tendsto (fun n => ↑(A156077 n) / ↑n) Filter.atTop (nhds d)) : d = 1 / 2
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a186188.lean`](unfiled/oeis-a186188.lean) · unfiled · Proof attempt for A186188: Least k such that A156077^(k)(n)=1 where a^(k)=a(a^(k-1)). · `type_of% @OMA.S_oeis_a186188.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

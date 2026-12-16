@@ -42,3 +42,7 @@ DEAD END: the range contains n = 1296 = 6^4 (and 7776 = 6^5, 46656 = 6^6), and 1
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a250204.lean`](unfiled/oeis-a250204.lean) · unfiled · Proof attempt for A250204: Sierpiński problem in base 6: Least k > 0 such that n*6^k+1 is prime, or 0 if no such k exists. · `type_of% @OMA.S_oeis_a250204.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

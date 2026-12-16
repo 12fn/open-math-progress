@@ -42,3 +42,7 @@ DEAD END: R1.H1 (some odd prime divides infinitely many terms) is the open core.
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a257312.lean`](unfiled/oeis-a257312.lean) · unfiled · Proof attempt for A257312: a(1) = 6; a(2) = 7; for n > 2, a(n) is the smallest number of the form prime + 4 not already used which shares a factor with a(n-1 · `type_of% @OMA.S_oeis_a257312.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

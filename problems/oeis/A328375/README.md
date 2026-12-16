@@ -96,3 +96,7 @@ A328375Barrier.furstenberg_777_of_target (h : ∀ (n : ℕ), 30536 < n → Nat.n
 A328375Barrier.finite_exceptions_of_target
   (h : ∀ (n : ℕ), 30536 < n → Nat.nth A328375Barrier.Has777 (n - 1) = n + 3623) : {k | ¬A328375Barrier.Has777 k}.Finite
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a328375.lean`](unfiled/oeis-a328375.lean) · unfiled · Proof attempt for A328375: Numbers k such that the decimal expansion of 2^k contains the substring 777. · `type_of% @OMA.S_oeis_a328375.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

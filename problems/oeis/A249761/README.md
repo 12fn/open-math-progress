@@ -42,3 +42,7 @@ DEAD END: finiteness here is a Fermat-prime question. The set is {3} union {M_(F
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a249761.lean`](unfiled/oeis-a249761.lean) · unfiled · Proof attempt for A249761: Primes p such that there is prime q with sigma(q-1) = p. · `type_of% @OMA.S_oeis_a249761.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

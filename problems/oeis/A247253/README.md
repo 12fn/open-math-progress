@@ -76,3 +76,7 @@ YellowstoneFactors.all_primes_occur_of_main
       1 ≤ n → OMA.S_oeis_a247253.idx (Nat.nth Nat.Prime (n - 1)) < OMA.S_oeis_a247253.idx (Nat.nth Nat.Prime n))
   (n : ℕ) (hn : 1 ≤ n) : ∃ i, 1 ≤ i ∧ OMA.S_oeis_a247253.yellowstone i = Nat.nth Nat.Prime n
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a247253.lean`](unfiled/oeis-a247253.lean) · unfiled · Proof attempt for A247253: First differences of A251239. · `type_of% @OMA.S_oeis_a247253.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

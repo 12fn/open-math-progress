@@ -203,3 +203,7 @@ A261304.zeroIndex_strictMono : StrictMono A261304.zeroIndex
 A261304.cloitre_two_primality_of_target (H : ∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a261304.a n = 0 → Nat.Prime (4 * n + 3))
   (k : ℕ) : Nat.Prime (4 * A261304.zeroIndex k + 3)
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a261304.lean`](unfiled/oeis-a261304.lean) · unfiled · Proof attempt for A261304: a(n+1) = abs(a(n) - gcd(a(n), 4n+3)), a(1) = 1. · `type_of% @OMA.S_oeis_a261304.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

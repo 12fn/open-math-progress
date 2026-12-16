@@ -80,3 +80,7 @@ CubeClasses.prime_between_of_main (main1 : ∀ (p : ℕ), Nat.Prime p → (OMA.S
   {p q : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q) (hpq : p < q) (h3 : p ≠ 3) :
   ∃ r, Nat.Prime r ∧ p ^ 3 < r ^ 2 ∧ r ^ 2 ≤ p ^ 2 * q
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a247834.lean`](unfiled/oeis-a247834.lean) · unfiled · Proof attempt for A247834: Maximal non-semiprime number which is a "preprime" of the n-th kind (defined in comment in A247395). · `type_of% @OMA.S_oeis_a247834.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

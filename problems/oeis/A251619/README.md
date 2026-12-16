@@ -42,3 +42,7 @@ DEAD END: same barrier as oeis-a251618. The parity of the cofactor of the first 
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a251619.lean`](unfiled/oeis-a251619.lean) · unfiled · Proof attempt for A251619: Smallest prime factor of smallest multiple of prime(n) in A098550. · `type_of% @OMA.S_oeis_a251619.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

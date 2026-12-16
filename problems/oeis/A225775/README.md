@@ -48,385 +48,369 @@ All salvage declarations passed the axiom audit with only propext, Classical.cho
 
 - 2026-12-09T12:44:56Z · released · 148m
 
-**Lean files.** [`abundance.lean`](lean/unverified/abundance.lean), [`bounds.lean`](lean/unverified/bounds.lean), [`check_names.lean`](lean/unverified/check_names.lean), [`checks.lean`](lean/unverified/checks.lean), [`helpers.lean`](lean/unverified/helpers.lean), [`helpers_extended.lean`](lean/unverified/helpers_extended.lean), [`modfour.lean`](lean/unverified/modfour.lean), [`nonmonotonic.lean`](lean/unverified/nonmonotonic.lean), [`parity.lean`](lean/unverified/parity.lean), [`prime_case.lean`](lean/unverified/prime_case.lean), [`prime_checks.lean`](lean/unverified/prime_checks.lean), [`prime_gap_cases.lean`](lean/unverified/prime_gap_cases.lean), [`Salvage.lean`](lean/Salvage.lean), [`salvage_mod8.lean`](lean/unverified/salvage_mod8.lean), [`sigma_mod8.lean`](lean/unverified/sigma_mod8.lean), [`small_values.lean`](lean/unverified/small_values.lean), [`triperfect.lean`](lean/unverified/triperfect.lean), [`valuation.lean`](lean/unverified/valuation.lean)
+**Lean files.** [`abundance.lean`](lean/abundance.lean), [`bounds.lean`](lean/bounds.lean), [`check_names.lean`](lean/check_names.lean), [`checks.lean`](lean/unverified/checks.lean), [`helpers.lean`](lean/helpers.lean), [`helpers_extended.lean`](lean/helpers_extended.lean), [`modfour.lean`](lean/modfour.lean), [`nonmonotonic.lean`](lean/unverified/nonmonotonic.lean), [`parity.lean`](lean/parity.lean), [`prime_case.lean`](lean/prime_case.lean), [`prime_checks.lean`](lean/unverified/prime_checks.lean), [`prime_gap_cases.lean`](lean/prime_gap_cases.lean), [`Salvage.lean`](lean/Salvage.lean), [`salvage_mod8.lean`](lean/salvage_mod8.lean), [`sigma_mod8.lean`](lean/sigma_mod8.lean), [`small_values.lean`](lean/small_values.lean), [`triperfect.lean`](lean/triperfect.lean), [`valuation.lean`](lean/valuation.lean)
 
 ## Lemma index
 
-### [`abundance.lean`](lean/unverified/abundance.lean)
+### [`abundance.lean`](lean/abundance.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `consecutive_implies_repeat` · line 10 · unverified · axioms unavailable
+- `OMA.A225775.consecutive_implies_repeat` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma consecutive_implies_repeat (k : ℕ)
-    (h : ∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) :
-    ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k
+OMA.A225775.consecutive_implies_repeat (k : ℕ)
+  (h : ∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) :
+  ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_le_tri` · line 16 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_tri` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_tri (n : ℕ) : sigma 1 n ≤ n * (n + 1) / 2
+OMA.A225775.sigma_le_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n * (n + 1) / 2
 ```
 
-- `antisigma_add_sigma` · line 24 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_add_sigma` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_add_sigma (n : ℕ) : antisigma n + sigma 1 n = n * (n + 1) / 2
+OMA.A225775.antisigma_add_sigma (n : ℕ) :
+  OMA.S_oeis_a225775.antisigma n + (ArithmeticFunction.sigma 1) n = n * (n + 1) / 2
 ```
 
-- `two_mul_tri` · line 27 · unverified · axioms unavailable
+- `OMA.A225775.two_mul_tri` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
+OMA.A225775.two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
 ```
 
-- `equal_iff_sigma_equation` · line 30 · unverified · axioms unavailable
+- `OMA.A225775.equal_iff_sigma_equation` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_iff_sigma_equation (n m : ℕ) :
-    antisigma n = antisigma m ↔
-      n * (n + 1) + 2 * sigma 1 m = m * (m + 1) + 2 * sigma 1 n
+OMA.A225775.equal_iff_sigma_equation (n m : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m ↔
+    n * (n + 1) + 2 * (ArithmeticFunction.sigma 1) m = m * (m + 1) + 2 * (ArithmeticFunction.sigma 1) n
 ```
 
-- `equal_gap_iff` · line 39 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_iff` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_iff (n d : ℕ) :
-    antisigma n = antisigma (n + d) ↔
-      2 * sigma 1 (n + d) = 2 * sigma 1 n + d * (2 * n + d + 1)
+OMA.A225775.equal_gap_iff (n d : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d) ↔
+    2 * (ArithmeticFunction.sigma 1) (n + d) = 2 * (ArithmeticFunction.sigma 1) n + d * (2 * n + d + 1)
 ```
 
-- `sigma_ge_self` · line 45 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_self` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_self (n : ℕ) : n ≤ sigma 1 n
+OMA.A225775.sigma_ge_self (n : ℕ) : n ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `sigma_ge_succ` · line 49 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_succ` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ sigma 1 n
+OMA.A225775.sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `collision_gap_bound` · line 60 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_bound` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) :
-    3 * (n + d) ≤ sigma 1 (n + d) + 3
+OMA.A225775.collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  3 * (n + d) ≤ (ArithmeticFunction.sigma 1) (n + d) + 3
 ```
 
-- `sigma_le_self_add_half_tri` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_self_add_half_tri` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_self_add_half_tri (n : ℕ) :
-    sigma 1 n ≤ n + (n / 2) * (n / 2 + 1) / 2
+OMA.A225775.sigma_le_self_add_half_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n + n / 2 * (n / 2 + 1) / 2
 ```
 
-- `antisigma_grows_past_double` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_grows_past_double` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
-    antisigma n < antisigma m
+OMA.A225775.antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
+  OMA.S_oeis_a225775.antisigma n < OMA.S_oeis_a225775.antisigma m
 ```
 
-- `equal_input_le_double` · line 103 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_le_double` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
-    (h : antisigma n = antisigma m) : m ≤ 2 * n
+OMA.A225775.equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) : m ≤ 2 * n
 ```
 
-- `odd_sigma_prime_pow_exponent` · line 110 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 123 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 136 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-- `gap_two_forces_square` · line 154 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_forces_square` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_forces_square {n : ℕ} (h : antisigma n = antisigma (n + 2)) :
-    (∃ a : ℕ, n = a * a ∨ n = 2 * a * a) ∨
-    (∃ a : ℕ, n + 2 = a * a ∨ n + 2 = 2 * a * a)
+OMA.A225775.gap_two_forces_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (∃ a, n = a * a ∨ n = 2 * a * a) ∨ ∃ a, n + 2 = a * a ∨ n + 2 = 2 * a * a
 ```
 
-- `input_le_antisigma_add_one` · line 165 · unverified · axioms unavailable
+- `OMA.A225775.input_le_antisigma_add_one` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) :
-    n ≤ antisigma n + 1
+OMA.A225775.input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) : n ≤ OMA.S_oeis_a225775.antisigma n + 1
 ```
 
-- `fiber_bound` · line 180 · unverified · axioms unavailable
+- `OMA.A225775.fiber_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fiber_bound {n k : ℕ} (h : antisigma n = k) : n ≤ k + 2
+OMA.A225775.fiber_bound {n k : ℕ} (h : OMA.S_oeis_a225775.antisigma n = k) : n ≤ k + 2
 ```
 
-- `antisigma_eq_zero_iff` · line 186 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_eq_zero_iff` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_eq_zero_iff (n : ℕ) : antisigma n = 0 ↔ n ≤ 2
+OMA.A225775.antisigma_eq_zero_iff (n : ℕ) : OMA.S_oeis_a225775.antisigma n = 0 ↔ n ≤ 2
 ```
 
-- `dyadic_reciprocal_sum_bound` · line 195 · unverified · axioms unavailable
+- `OMA.A225775.dyadic_reciprocal_sum_bound` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dyadic_reciprocal_sum_bound (n L : ℕ) :
-    ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
+OMA.A225775.dyadic_reciprocal_sum_bound (n L : ℕ) : ∑ d ∈ Finset.Ico 1 (2 ^ L), n / d ≤ L * n
 ```
 
-- `sigma_le_dyadic_bound` · line 214 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_dyadic_bound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) :
-    ArithmeticFunction.sigma 1 n ≤ L * n
+OMA.A225775.sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) : (ArithmeticFunction.sigma 1) n ≤ L * n
 ```
 
-- `collision_gap_lt_two_mul` · line 224 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_lt_two_mul` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hs : sigma 1 (n + d) ≤ L * (n + d)) :
-    d < 2 * L
+OMA.A225775.collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d))
+  (hs : (ArithmeticFunction.sigma 1) (n + d) ≤ L * (n + d)) : d < 2 * L
 ```
 
-- `equal_gap_lt_dyadic` · line 234 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_lt_dyadic` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hL : n + d < 2 ^ L) :
-    d < 2 * L
+OMA.A225775.equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) (hL : n + d < 2 ^ L) : d < 2 * L
 ```
 
-- `mod_four_mul_two` · line 240 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_mul_two` · line 240 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_mul_two (a b : ℕ) (h : (a * b) % 4 = 2) :
-    (a % 4 = 2 ∧ Odd b) ∨ (Odd a ∧ b % 4 = 2)
+OMA.A225775.mod_four_mul_two (a b : ℕ) (h : a * b % 4 = 2) : a % 4 = 2 ∧ Odd b ∨ Odd a ∧ b % 4 = 2
 ```
 
-- `sigma_prime_pow_mod_two` · line 248 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_pow_mod_two` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_pow_mod_two {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (p ^ e) % 2 = (e + 1) % 2
+OMA.A225775.sigma_prime_pow_mod_two {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (p ^ e) % 2 = (e + 1) % 2
 ```
 
-- `sigma_two_pow_odd` · line 254 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_odd` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_odd (e : ℕ) : Odd (sigma 1 (2 ^ e))
+OMA.A225775.sigma_two_pow_odd (e : ℕ) : Odd ((ArithmeticFunction.sigma 1) (2 ^ e))
 ```
 
-- `mod_four_sigma_prime_pow` · line 262 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_sigma_prime_pow` · line 262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_sigma_prime_pow {p e : ℕ} (hp : p.Prime) (h : sigma 1 (p ^ e) % 4 = 2) :
-    ∃ a : ℕ, p ^ e = p * a * a
+OMA.A225775.mod_four_sigma_prime_pow {p e : ℕ} (hp : Nat.Prime p) (h : (ArithmeticFunction.sigma 1) (p ^ e) % 4 = 2) :
+  ∃ a, p ^ e = p * a * a
 ```
 
-- `prime_square_mul_square` · line 277 · unverified · axioms unavailable
+- `OMA.A225775.prime_square_mul_square` · line 277 · verified · axioms `propext`
 
 ```lean
-lemma prime_square_mul_square {n m : ℕ}
-    (hn : ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a))
-    (hm : ∃ a : ℕ, m = a * a ∨ m = 2 * a * a) :
-    ∃ p a : ℕ, p.Prime ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
+OMA.A225775.prime_square_mul_square {n m : ℕ} (hn : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a))
+  (hm : ∃ a, m = a * a ∨ m = 2 * a * a) : ∃ p a, Nat.Prime p ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
 ```
 
-- `sigma_mod_four_two_prime_square` · line 287 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_four_two_prime_square` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_four_two_prime_square (n : ℕ) (h : sigma 1 n % 4 = 2) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.sigma_mod_four_two_prime_square (n : ℕ) (h : (ArithmeticFunction.sigma 1) n % 4 = 2) :
+  ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `gap_four_prime_square` · line 301 · unverified · axioms unavailable
+- `OMA.A225775.gap_four_prime_square` · line 301 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_four_prime_square {n : ℕ} (h : antisigma n = antisigma (n + 4))
-    (hσ : sigma 1 (n + 4) % 4 = 0) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.gap_four_prime_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 4))
+  (hσ : (ArithmeticFunction.sigma 1) (n + 4) % 4 = 0) : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `equal_input_near` · line 308 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_near` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (h : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L) :
-    n < m + 2 * L ∧ m < n + 2 * L
+OMA.A225775.equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L) :
+  n < m + 2 * L ∧ m < n + 2 * L
 ```
 
-- `disproof_of_finite_window` · line 328 · unverified · axioms unavailable
+- `OMA.A225775.disproof_of_finite_window` · line 328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (hne : n ≠ m) (heq : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L)
-    (hcheck : ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
-      antisigma x ≠ antisigma n ∨ antisigma (x + 1) ≠ antisigma n) :
-    ¬ (∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k))
+OMA.A225775.disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m) (hne : n ≠ m)
+  (heq : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L)
+  (hcheck :
+    ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
+      OMA.S_oeis_a225775.antisigma x ≠ OMA.S_oeis_a225775.antisigma n ∨
+        OMA.S_oeis_a225775.antisigma (x + 1) ≠ OMA.S_oeis_a225775.antisigma n) :
+  ¬∀ (k : ℕ),
+      (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+        ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_two_pow_add_one` · line 344 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_add_one` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_add_one (e : ℕ) : sigma 1 (2 ^ e) + 1 = 2 * 2 ^ e
+OMA.A225775.sigma_two_pow_add_one (e : ℕ) : (ArithmeticFunction.sigma 1) (2 ^ e) + 1 = 2 * 2 ^ e
 ```
 
-- `prime_consecutive_only_five` · line 353 · unverified · axioms unavailable
+- `OMA.A225775.prime_consecutive_only_five` · line 353 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_consecutive_only_five {p : ℕ} (hp : p.Prime)
-    (h : antisigma p = antisigma (p + 1)) : p = 5
+OMA.A225775.prime_consecutive_only_five {p : ℕ} (hp : Nat.Prime p)
+  (h : OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 1)) : p = 5
 ```
 
-- `small_collisions_fin` · line 428 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions_fin` · line 428 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions_fin : ∀ n m : Fin 103,
-    1 ≤ (n : ℕ) → 1 ≤ (m : ℕ) → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions_fin (n m : Fin 103) :
+  1 ≤ ↑n →
+    1 ≤ ↑m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma ↑n = OMA.S_oeis_a225775.antisigma ↑m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `small_collisions` · line 433 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions` · line 433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
-    1 ≤ n → 1 ≤ m → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
+  1 ≤ n →
+    1 ≤ m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `main_small_values` · line 438 · unverified · axioms unavailable
+- `OMA.A225775.main_small_values` · line 438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_small_values (k : ℕ) (hk : k ≤ 100) :
-    (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_small_values (k : ℕ) (hk : k ≤ 100) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `main_of_no_far_collisions` · line 454 · unverified · axioms unavailable
+- `OMA.A225775.main_of_no_far_collisions` · line 454 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_of_no_far_collisions
-    (hfar : ∀ n d : ℕ, 1 ≤ n → 2 ≤ d → antisigma n ≠ antisigma (n + d)) :
-    ∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_of_no_far_collisions
+  (hfar : ∀ (n d : ℕ), 1 ≤ n → 2 ≤ d → OMA.S_oeis_a225775.antisigma n ≠ OMA.S_oeis_a225775.antisigma (n + d)) (k : ℕ) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_four_mul_prime` · line 475 · unverified · axioms unavailable
+- `OMA.A225775.sigma_four_mul_prime` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_four_mul_prime {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (4 * p) = 7 * (p + 1)
+OMA.A225775.sigma_four_mul_prime {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (4 * p) = 7 * (p + 1)
 ```
 
-- `four_prime_gap_four_iff` · line 487 · unverified · axioms unavailable
+- `OMA.A225775.four_prime_gap_four_iff` · line 487 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma four_prime_gap_four_iff {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    antisigma (4 * p) = antisigma (4 * p + 4) ↔
-      4 * sigma 1 (4 * p + 4) + 24 = 23 * (4 * p + 4)
+OMA.A225775.four_prime_gap_four_iff {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  OMA.S_oeis_a225775.antisigma (4 * p) = OMA.S_oeis_a225775.antisigma (4 * p + 4) ↔
+    4 * (ArithmeticFunction.sigma 1) (4 * p + 4) + 24 = 23 * (4 * p + 4)
 ```
 
-- `prime_gap_two_iff` · line 493 · unverified · axioms unavailable
+- `OMA.A225775.prime_gap_two_iff` · line 493 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_gap_two_iff {p : ℕ} (hp : p.Prime) :
-    antisigma p = antisigma (p + 2) ↔ sigma 1 (p + 2) + 2 = 3 * (p + 2)
+OMA.A225775.prime_gap_two_iff {p : ℕ} (hp : Nat.Prime p) :
+  OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 2) ↔
+    (ArithmeticFunction.sigma 1) (p + 2) + 2 = 3 * (p + 2)
 ```
 
-- `even_gap_power_two_divisibility` · line 500 · unverified · axioms unavailable
+- `OMA.A225775.even_gap_power_two_divisibility` · line 500 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_gap_power_two_divisibility {n d r : ℕ} (hd : Even d)
-    (hnσ : 2 ^ r ∣ sigma 1 n) (hmσ : 2 ^ r ∣ sigma 1 (n + d))
-    (h : antisigma n = antisigma (n + d)) : 2 ^ (r + 1) ∣ d
+OMA.A225775.even_gap_power_two_divisibility {n d r : ℕ} (hd : Even d) (hnσ : 2 ^ r ∣ (ArithmeticFunction.sigma 1) n)
+  (hmσ : 2 ^ r ∣ (ArithmeticFunction.sigma 1) (n + d))
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) : 2 ^ (r + 1) ∣ d
 ```
 
-- `even_gap_sigma_obstruction` · line 516 · unverified · axioms unavailable
+- `OMA.A225775.even_gap_sigma_obstruction` · line 516 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_gap_sigma_obstruction {n d r : ℕ} (hd : Even d)
-    (hnot : ¬ 2 ^ (r + 1) ∣ d) (h : antisigma n = antisigma (n + d)) :
-    ¬ 2 ^ r ∣ sigma 1 n ∨ ¬ 2 ^ r ∣ sigma 1 (n + d)
+OMA.A225775.even_gap_sigma_obstruction {n d r : ℕ} (hd : Even d) (hnot : ¬2 ^ (r + 1) ∣ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  ¬2 ^ r ∣ (ArithmeticFunction.sigma 1) n ∨ ¬2 ^ r ∣ (ArithmeticFunction.sigma 1) (n + d)
 ```
 
-- `collision_larger_not_abundant` · line 524 · unverified · axioms unavailable
+- `OMA.A225775.collision_larger_not_abundant` · line 524 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_larger_not_abundant {n m : ℕ} (hn : 1 ≤ n) (hnm : n < m)
-    (h : antisigma n = antisigma m) (hmσ : sigma 1 m ≤ 2 * m) :
-    (n = 1 ∧ m = 2) ∨ (n = 5 ∧ m = 6)
+OMA.A225775.collision_larger_not_abundant {n m : ℕ} (hn : 1 ≤ n) (hnm : n < m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hmσ : (ArithmeticFunction.sigma 1) m ≤ 2 * m) :
+  n = 1 ∧ m = 2 ∨ n = 5 ∧ m = 6
 ```
 
-- `sigma_prime_power_le` · line 557 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_power_le` · line 557 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_power_le {p e : ℕ} (hp : p.Prime) :
-    sigma 1 (p ^ e) + 1 ≤ 2 * p ^ e
+OMA.A225775.sigma_prime_power_le {p e : ℕ} (hp : Nat.Prime p) : (ArithmeticFunction.sigma 1) (p ^ e) + 1 ≤ 2 * p ^ e
 ```
 
-- `prime_power_collision` · line 569 · unverified · axioms unavailable
+- `OMA.A225775.prime_power_collision` · line 569 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_power_collision {n p e : ℕ} (hn : 1 ≤ n) (hp : p.Prime)
-    (hnm : n < p ^ e) (h : antisigma n = antisigma (p ^ e)) :
-    n = 1 ∧ p ^ e = 2
+OMA.A225775.prime_power_collision {n p e : ℕ} (hn : 1 ≤ n) (hp : Nat.Prime p) (hnm : n < p ^ e)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (p ^ e)) : n = 1 ∧ p ^ e = 2
 ```
 
-### [`bounds.lean`](lean/unverified/bounds.lean)
+### [`bounds.lean`](lean/bounds.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `dyadic_reciprocal_sum_bound` · line 4 · unverified · axioms unavailable
+- `dyadic_reciprocal_sum_bound` · line 4 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dyadic_reciprocal_sum_bound (n L : ℕ) :
-    ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
+dyadic_reciprocal_sum_bound (n L : ℕ) : ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
 ```
 
-- `sigma_le_dyadic_bound` · line 23 · unverified · axioms unavailable
+- `sigma_le_dyadic_bound` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) :
-    ArithmeticFunction.sigma 1 n ≤ L * n
+sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) : (ArithmeticFunction.sigma 1) n ≤ L * n
 ```
 
-### [`check_names.lean`](lean/unverified/check_names.lean)
+### [`check_names.lean`](lean/check_names.lean)
 
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.
 
@@ -436,451 +420,423 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.div_add_div_same`
 
 No named theorems or lemmas found.
 
-### [`helpers.lean`](lean/unverified/helpers.lean)
+### [`helpers.lean`](lean/helpers.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `consecutive_implies_repeat` · line 10 · unverified · axioms unavailable
+- `OMA.A225775.consecutive_implies_repeat` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma consecutive_implies_repeat (k : ℕ)
-    (h : ∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) :
-    ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k
+OMA.A225775.consecutive_implies_repeat (k : ℕ)
+  (h : ∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) :
+  ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_le_tri` · line 16 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_tri` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_tri (n : ℕ) : sigma 1 n ≤ n * (n + 1) / 2
+OMA.A225775.sigma_le_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n * (n + 1) / 2
 ```
 
-- `antisigma_add_sigma` · line 24 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_add_sigma` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_add_sigma (n : ℕ) : antisigma n + sigma 1 n = n * (n + 1) / 2
+OMA.A225775.antisigma_add_sigma (n : ℕ) :
+  OMA.S_oeis_a225775.antisigma n + (ArithmeticFunction.sigma 1) n = n * (n + 1) / 2
 ```
 
-- `two_mul_tri` · line 27 · unverified · axioms unavailable
+- `OMA.A225775.two_mul_tri` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
+OMA.A225775.two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
 ```
 
-- `equal_iff_sigma_equation` · line 30 · unverified · axioms unavailable
+- `OMA.A225775.equal_iff_sigma_equation` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_iff_sigma_equation (n m : ℕ) :
-    antisigma n = antisigma m ↔
-      n * (n + 1) + 2 * sigma 1 m = m * (m + 1) + 2 * sigma 1 n
+OMA.A225775.equal_iff_sigma_equation (n m : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m ↔
+    n * (n + 1) + 2 * (ArithmeticFunction.sigma 1) m = m * (m + 1) + 2 * (ArithmeticFunction.sigma 1) n
 ```
 
-- `equal_gap_iff` · line 39 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_iff` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_iff (n d : ℕ) :
-    antisigma n = antisigma (n + d) ↔
-      2 * sigma 1 (n + d) = 2 * sigma 1 n + d * (2 * n + d + 1)
+OMA.A225775.equal_gap_iff (n d : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d) ↔
+    2 * (ArithmeticFunction.sigma 1) (n + d) = 2 * (ArithmeticFunction.sigma 1) n + d * (2 * n + d + 1)
 ```
 
-- `sigma_ge_self` · line 45 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_self` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_self (n : ℕ) : n ≤ sigma 1 n
+OMA.A225775.sigma_ge_self (n : ℕ) : n ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `sigma_ge_succ` · line 49 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_succ` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ sigma 1 n
+OMA.A225775.sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `collision_gap_bound` · line 60 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_bound` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) :
-    3 * (n + d) ≤ sigma 1 (n + d) + 3
+OMA.A225775.collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  3 * (n + d) ≤ (ArithmeticFunction.sigma 1) (n + d) + 3
 ```
 
-- `sigma_le_self_add_half_tri` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_self_add_half_tri` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_self_add_half_tri (n : ℕ) :
-    sigma 1 n ≤ n + (n / 2) * (n / 2 + 1) / 2
+OMA.A225775.sigma_le_self_add_half_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n + n / 2 * (n / 2 + 1) / 2
 ```
 
-- `antisigma_grows_past_double` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_grows_past_double` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
-    antisigma n < antisigma m
+OMA.A225775.antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
+  OMA.S_oeis_a225775.antisigma n < OMA.S_oeis_a225775.antisigma m
 ```
 
-- `equal_input_le_double` · line 103 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_le_double` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
-    (h : antisigma n = antisigma m) : m ≤ 2 * n
+OMA.A225775.equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) : m ≤ 2 * n
 ```
 
-- `odd_sigma_prime_pow_exponent` · line 110 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 123 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 136 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-- `gap_two_forces_square` · line 154 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_forces_square` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_forces_square {n : ℕ} (h : antisigma n = antisigma (n + 2)) :
-    (∃ a : ℕ, n = a * a ∨ n = 2 * a * a) ∨
-    (∃ a : ℕ, n + 2 = a * a ∨ n + 2 = 2 * a * a)
+OMA.A225775.gap_two_forces_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (∃ a, n = a * a ∨ n = 2 * a * a) ∨ ∃ a, n + 2 = a * a ∨ n + 2 = 2 * a * a
 ```
 
-- `input_le_antisigma_add_one` · line 165 · unverified · axioms unavailable
+- `OMA.A225775.input_le_antisigma_add_one` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) :
-    n ≤ antisigma n + 1
+OMA.A225775.input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) : n ≤ OMA.S_oeis_a225775.antisigma n + 1
 ```
 
-- `fiber_bound` · line 180 · unverified · axioms unavailable
+- `OMA.A225775.fiber_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fiber_bound {n k : ℕ} (h : antisigma n = k) : n ≤ k + 2
+OMA.A225775.fiber_bound {n k : ℕ} (h : OMA.S_oeis_a225775.antisigma n = k) : n ≤ k + 2
 ```
 
-- `antisigma_eq_zero_iff` · line 186 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_eq_zero_iff` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_eq_zero_iff (n : ℕ) : antisigma n = 0 ↔ n ≤ 2
+OMA.A225775.antisigma_eq_zero_iff (n : ℕ) : OMA.S_oeis_a225775.antisigma n = 0 ↔ n ≤ 2
 ```
 
-- `dyadic_reciprocal_sum_bound` · line 195 · unverified · axioms unavailable
+- `OMA.A225775.dyadic_reciprocal_sum_bound` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dyadic_reciprocal_sum_bound (n L : ℕ) :
-    ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
+OMA.A225775.dyadic_reciprocal_sum_bound (n L : ℕ) : ∑ d ∈ Finset.Ico 1 (2 ^ L), n / d ≤ L * n
 ```
 
-- `sigma_le_dyadic_bound` · line 214 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_dyadic_bound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) :
-    ArithmeticFunction.sigma 1 n ≤ L * n
+OMA.A225775.sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) : (ArithmeticFunction.sigma 1) n ≤ L * n
 ```
 
-- `collision_gap_lt_two_mul` · line 224 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_lt_two_mul` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hs : sigma 1 (n + d) ≤ L * (n + d)) :
-    d < 2 * L
+OMA.A225775.collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d))
+  (hs : (ArithmeticFunction.sigma 1) (n + d) ≤ L * (n + d)) : d < 2 * L
 ```
 
-- `equal_gap_lt_dyadic` · line 234 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_lt_dyadic` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hL : n + d < 2 ^ L) :
-    d < 2 * L
+OMA.A225775.equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) (hL : n + d < 2 ^ L) : d < 2 * L
 ```
 
-### [`helpers_extended.lean`](lean/unverified/helpers_extended.lean)
+### [`helpers_extended.lean`](lean/helpers_extended.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `consecutive_implies_repeat` · line 10 · unverified · axioms unavailable
+- `OMA.A225775.consecutive_implies_repeat` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma consecutive_implies_repeat (k : ℕ)
-    (h : ∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) :
-    ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k
+OMA.A225775.consecutive_implies_repeat (k : ℕ)
+  (h : ∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) :
+  ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_le_tri` · line 16 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_tri` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_tri (n : ℕ) : sigma 1 n ≤ n * (n + 1) / 2
+OMA.A225775.sigma_le_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n * (n + 1) / 2
 ```
 
-- `antisigma_add_sigma` · line 24 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_add_sigma` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_add_sigma (n : ℕ) : antisigma n + sigma 1 n = n * (n + 1) / 2
+OMA.A225775.antisigma_add_sigma (n : ℕ) :
+  OMA.S_oeis_a225775.antisigma n + (ArithmeticFunction.sigma 1) n = n * (n + 1) / 2
 ```
 
-- `two_mul_tri` · line 27 · unverified · axioms unavailable
+- `OMA.A225775.two_mul_tri` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
+OMA.A225775.two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
 ```
 
-- `equal_iff_sigma_equation` · line 30 · unverified · axioms unavailable
+- `OMA.A225775.equal_iff_sigma_equation` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_iff_sigma_equation (n m : ℕ) :
-    antisigma n = antisigma m ↔
-      n * (n + 1) + 2 * sigma 1 m = m * (m + 1) + 2 * sigma 1 n
+OMA.A225775.equal_iff_sigma_equation (n m : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m ↔
+    n * (n + 1) + 2 * (ArithmeticFunction.sigma 1) m = m * (m + 1) + 2 * (ArithmeticFunction.sigma 1) n
 ```
 
-- `equal_gap_iff` · line 39 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_iff` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_iff (n d : ℕ) :
-    antisigma n = antisigma (n + d) ↔
-      2 * sigma 1 (n + d) = 2 * sigma 1 n + d * (2 * n + d + 1)
+OMA.A225775.equal_gap_iff (n d : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d) ↔
+    2 * (ArithmeticFunction.sigma 1) (n + d) = 2 * (ArithmeticFunction.sigma 1) n + d * (2 * n + d + 1)
 ```
 
-- `sigma_ge_self` · line 45 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_self` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_self (n : ℕ) : n ≤ sigma 1 n
+OMA.A225775.sigma_ge_self (n : ℕ) : n ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `sigma_ge_succ` · line 49 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_succ` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ sigma 1 n
+OMA.A225775.sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `collision_gap_bound` · line 60 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_bound` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) :
-    3 * (n + d) ≤ sigma 1 (n + d) + 3
+OMA.A225775.collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  3 * (n + d) ≤ (ArithmeticFunction.sigma 1) (n + d) + 3
 ```
 
-- `sigma_le_self_add_half_tri` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_self_add_half_tri` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_self_add_half_tri (n : ℕ) :
-    sigma 1 n ≤ n + (n / 2) * (n / 2 + 1) / 2
+OMA.A225775.sigma_le_self_add_half_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n + n / 2 * (n / 2 + 1) / 2
 ```
 
-- `antisigma_grows_past_double` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_grows_past_double` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
-    antisigma n < antisigma m
+OMA.A225775.antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
+  OMA.S_oeis_a225775.antisigma n < OMA.S_oeis_a225775.antisigma m
 ```
 
-- `equal_input_le_double` · line 103 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_le_double` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
-    (h : antisigma n = antisigma m) : m ≤ 2 * n
+OMA.A225775.equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) : m ≤ 2 * n
 ```
 
-- `odd_sigma_prime_pow_exponent` · line 110 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 123 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 136 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-- `gap_two_forces_square` · line 154 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_forces_square` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_forces_square {n : ℕ} (h : antisigma n = antisigma (n + 2)) :
-    (∃ a : ℕ, n = a * a ∨ n = 2 * a * a) ∨
-    (∃ a : ℕ, n + 2 = a * a ∨ n + 2 = 2 * a * a)
+OMA.A225775.gap_two_forces_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (∃ a, n = a * a ∨ n = 2 * a * a) ∨ ∃ a, n + 2 = a * a ∨ n + 2 = 2 * a * a
 ```
 
-- `input_le_antisigma_add_one` · line 165 · unverified · axioms unavailable
+- `OMA.A225775.input_le_antisigma_add_one` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) :
-    n ≤ antisigma n + 1
+OMA.A225775.input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) : n ≤ OMA.S_oeis_a225775.antisigma n + 1
 ```
 
-- `fiber_bound` · line 180 · unverified · axioms unavailable
+- `OMA.A225775.fiber_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fiber_bound {n k : ℕ} (h : antisigma n = k) : n ≤ k + 2
+OMA.A225775.fiber_bound {n k : ℕ} (h : OMA.S_oeis_a225775.antisigma n = k) : n ≤ k + 2
 ```
 
-- `antisigma_eq_zero_iff` · line 186 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_eq_zero_iff` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_eq_zero_iff (n : ℕ) : antisigma n = 0 ↔ n ≤ 2
+OMA.A225775.antisigma_eq_zero_iff (n : ℕ) : OMA.S_oeis_a225775.antisigma n = 0 ↔ n ≤ 2
 ```
 
-- `dyadic_reciprocal_sum_bound` · line 195 · unverified · axioms unavailable
+- `OMA.A225775.dyadic_reciprocal_sum_bound` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dyadic_reciprocal_sum_bound (n L : ℕ) :
-    ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
+OMA.A225775.dyadic_reciprocal_sum_bound (n L : ℕ) : ∑ d ∈ Finset.Ico 1 (2 ^ L), n / d ≤ L * n
 ```
 
-- `sigma_le_dyadic_bound` · line 214 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_dyadic_bound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) :
-    ArithmeticFunction.sigma 1 n ≤ L * n
+OMA.A225775.sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) : (ArithmeticFunction.sigma 1) n ≤ L * n
 ```
 
-- `collision_gap_lt_two_mul` · line 224 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_lt_two_mul` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hs : sigma 1 (n + d) ≤ L * (n + d)) :
-    d < 2 * L
+OMA.A225775.collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d))
+  (hs : (ArithmeticFunction.sigma 1) (n + d) ≤ L * (n + d)) : d < 2 * L
 ```
 
-- `equal_gap_lt_dyadic` · line 234 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_lt_dyadic` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hL : n + d < 2 ^ L) :
-    d < 2 * L
+OMA.A225775.equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) (hL : n + d < 2 ^ L) : d < 2 * L
 ```
 
-- `mod_four_mul_two` · line 240 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_mul_two` · line 240 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_mul_two (a b : ℕ) (h : (a * b) % 4 = 2) :
-    (a % 4 = 2 ∧ Odd b) ∨ (Odd a ∧ b % 4 = 2)
+OMA.A225775.mod_four_mul_two (a b : ℕ) (h : a * b % 4 = 2) : a % 4 = 2 ∧ Odd b ∨ Odd a ∧ b % 4 = 2
 ```
 
-- `sigma_prime_pow_mod_two` · line 248 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_pow_mod_two` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_pow_mod_two {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (p ^ e) % 2 = (e + 1) % 2
+OMA.A225775.sigma_prime_pow_mod_two {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (p ^ e) % 2 = (e + 1) % 2
 ```
 
-- `sigma_two_pow_odd` · line 254 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_odd` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_odd (e : ℕ) : Odd (sigma 1 (2 ^ e))
+OMA.A225775.sigma_two_pow_odd (e : ℕ) : Odd ((ArithmeticFunction.sigma 1) (2 ^ e))
 ```
 
-- `mod_four_sigma_prime_pow` · line 262 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_sigma_prime_pow` · line 262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_sigma_prime_pow {p e : ℕ} (hp : p.Prime) (h : sigma 1 (p ^ e) % 4 = 2) :
-    ∃ a : ℕ, p ^ e = p * a * a
+OMA.A225775.mod_four_sigma_prime_pow {p e : ℕ} (hp : Nat.Prime p) (h : (ArithmeticFunction.sigma 1) (p ^ e) % 4 = 2) :
+  ∃ a, p ^ e = p * a * a
 ```
 
-- `prime_square_mul_square` · line 277 · unverified · axioms unavailable
+- `OMA.A225775.prime_square_mul_square` · line 277 · verified · axioms `propext`
 
 ```lean
-lemma prime_square_mul_square {n m : ℕ}
-    (hn : ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a))
-    (hm : ∃ a : ℕ, m = a * a ∨ m = 2 * a * a) :
-    ∃ p a : ℕ, p.Prime ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
+OMA.A225775.prime_square_mul_square {n m : ℕ} (hn : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a))
+  (hm : ∃ a, m = a * a ∨ m = 2 * a * a) : ∃ p a, Nat.Prime p ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
 ```
 
-- `sigma_mod_four_two_prime_square` · line 287 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_four_two_prime_square` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_four_two_prime_square (n : ℕ) (h : sigma 1 n % 4 = 2) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.sigma_mod_four_two_prime_square (n : ℕ) (h : (ArithmeticFunction.sigma 1) n % 4 = 2) :
+  ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `gap_four_prime_square` · line 301 · unverified · axioms unavailable
+- `OMA.A225775.gap_four_prime_square` · line 301 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_four_prime_square {n : ℕ} (h : antisigma n = antisigma (n + 4))
-    (hσ : sigma 1 (n + 4) % 4 = 0) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.gap_four_prime_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 4))
+  (hσ : (ArithmeticFunction.sigma 1) (n + 4) % 4 = 0) : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `equal_input_near` · line 308 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_near` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (h : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L) :
-    n < m + 2 * L ∧ m < n + 2 * L
+OMA.A225775.equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L) :
+  n < m + 2 * L ∧ m < n + 2 * L
 ```
 
-- `disproof_of_finite_window` · line 328 · unverified · axioms unavailable
+- `OMA.A225775.disproof_of_finite_window` · line 328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (hne : n ≠ m) (heq : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L)
-    (hcheck : ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
-      antisigma x ≠ antisigma n ∨ antisigma (x + 1) ≠ antisigma n) :
-    ¬ (∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k))
+OMA.A225775.disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m) (hne : n ≠ m)
+  (heq : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L)
+  (hcheck :
+    ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
+      OMA.S_oeis_a225775.antisigma x ≠ OMA.S_oeis_a225775.antisigma n ∨
+        OMA.S_oeis_a225775.antisigma (x + 1) ≠ OMA.S_oeis_a225775.antisigma n) :
+  ¬∀ (k : ℕ),
+      (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+        ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-### [`modfour.lean`](lean/unverified/modfour.lean)
+### [`modfour.lean`](lean/modfour.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `mod_four_mul_two` · line 4 · unverified · axioms unavailable
+- `mod_four_mul_two` · line 4 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_mul_two (a b : ℕ) (h : (a * b) % 4 = 2) :
-    (a % 4 = 2 ∧ Odd b) ∨ (Odd a ∧ b % 4 = 2)
+mod_four_mul_two (a b : ℕ) (h : a * b % 4 = 2) : a % 4 = 2 ∧ Odd b ∨ Odd a ∧ b % 4 = 2
 ```
 
-- `sigma_prime_pow_mod_two` · line 12 · unverified · axioms unavailable
+- `sigma_prime_pow_mod_two` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_pow_mod_two {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (p ^ e) % 2 = (e + 1) % 2
+sigma_prime_pow_mod_two {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) : (sigma 1) (p ^ e) % 2 = (e + 1) % 2
 ```
 
-- `sigma_two_pow_odd` · line 18 · unverified · axioms unavailable
+- `sigma_two_pow_odd` · line 18 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_odd (e : ℕ) : Odd (sigma 1 (2 ^ e))
+sigma_two_pow_odd (e : ℕ) : Odd ((sigma 1) (2 ^ e))
 ```
 
-- `mod_four_sigma_prime_pow` · line 26 · unverified · axioms unavailable
+- `mod_four_sigma_prime_pow` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_sigma_prime_pow {p e : ℕ} (hp : p.Prime) (h : sigma 1 (p ^ e) % 4 = 2) :
-    ∃ a : ℕ, p ^ e = p * a * a
+mod_four_sigma_prime_pow {p e : ℕ} (hp : Nat.Prime p) (h : (sigma 1) (p ^ e) % 4 = 2) : ∃ a, p ^ e = p * a * a
 ```
 
 ### [`nonmonotonic.lean`](lean/unverified/nonmonotonic.lean)
@@ -889,7 +845,7 @@ lemma mod_four_sigma_prime_pow {p e : ℕ} (hp : p.Prime) (h : sigma 1 (p ^ e) %
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `sigma_prime_eval` · line 7 · unverified · axioms unavailable
 
@@ -933,285 +889,269 @@ lemma nonmonotone_gap_two : antisigma 1680 < antisigma 1678
 lemma nonmonotone_gap_three : antisigma 332640 < antisigma 332637
 ```
 
-### [`parity.lean`](lean/unverified/parity.lean)
+### [`parity.lean`](lean/parity.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `odd_sigma_prime_pow_exponent` · line 6 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 6 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 19 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 19 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 32 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-### [`prime_case.lean`](lean/unverified/prime_case.lean)
+### [`prime_case.lean`](lean/prime_case.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `consecutive_implies_repeat` · line 10 · unverified · axioms unavailable
+- `OMA.A225775.consecutive_implies_repeat` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma consecutive_implies_repeat (k : ℕ)
-    (h : ∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) :
-    ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k
+OMA.A225775.consecutive_implies_repeat (k : ℕ)
+  (h : ∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) :
+  ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_le_tri` · line 16 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_tri` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_tri (n : ℕ) : sigma 1 n ≤ n * (n + 1) / 2
+OMA.A225775.sigma_le_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n * (n + 1) / 2
 ```
 
-- `antisigma_add_sigma` · line 24 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_add_sigma` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_add_sigma (n : ℕ) : antisigma n + sigma 1 n = n * (n + 1) / 2
+OMA.A225775.antisigma_add_sigma (n : ℕ) :
+  OMA.S_oeis_a225775.antisigma n + (ArithmeticFunction.sigma 1) n = n * (n + 1) / 2
 ```
 
-- `two_mul_tri` · line 27 · unverified · axioms unavailable
+- `OMA.A225775.two_mul_tri` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
+OMA.A225775.two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
 ```
 
-- `equal_iff_sigma_equation` · line 30 · unverified · axioms unavailable
+- `OMA.A225775.equal_iff_sigma_equation` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_iff_sigma_equation (n m : ℕ) :
-    antisigma n = antisigma m ↔
-      n * (n + 1) + 2 * sigma 1 m = m * (m + 1) + 2 * sigma 1 n
+OMA.A225775.equal_iff_sigma_equation (n m : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m ↔
+    n * (n + 1) + 2 * (ArithmeticFunction.sigma 1) m = m * (m + 1) + 2 * (ArithmeticFunction.sigma 1) n
 ```
 
-- `equal_gap_iff` · line 39 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_iff` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_iff (n d : ℕ) :
-    antisigma n = antisigma (n + d) ↔
-      2 * sigma 1 (n + d) = 2 * sigma 1 n + d * (2 * n + d + 1)
+OMA.A225775.equal_gap_iff (n d : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d) ↔
+    2 * (ArithmeticFunction.sigma 1) (n + d) = 2 * (ArithmeticFunction.sigma 1) n + d * (2 * n + d + 1)
 ```
 
-- `sigma_ge_self` · line 45 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_self` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_self (n : ℕ) : n ≤ sigma 1 n
+OMA.A225775.sigma_ge_self (n : ℕ) : n ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `sigma_ge_succ` · line 49 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_succ` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ sigma 1 n
+OMA.A225775.sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `collision_gap_bound` · line 60 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_bound` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) :
-    3 * (n + d) ≤ sigma 1 (n + d) + 3
+OMA.A225775.collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  3 * (n + d) ≤ (ArithmeticFunction.sigma 1) (n + d) + 3
 ```
 
-- `sigma_le_self_add_half_tri` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_self_add_half_tri` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_self_add_half_tri (n : ℕ) :
-    sigma 1 n ≤ n + (n / 2) * (n / 2 + 1) / 2
+OMA.A225775.sigma_le_self_add_half_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n + n / 2 * (n / 2 + 1) / 2
 ```
 
-- `antisigma_grows_past_double` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_grows_past_double` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
-    antisigma n < antisigma m
+OMA.A225775.antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
+  OMA.S_oeis_a225775.antisigma n < OMA.S_oeis_a225775.antisigma m
 ```
 
-- `equal_input_le_double` · line 103 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_le_double` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
-    (h : antisigma n = antisigma m) : m ≤ 2 * n
+OMA.A225775.equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) : m ≤ 2 * n
 ```
 
-- `odd_sigma_prime_pow_exponent` · line 110 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 123 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 136 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-- `gap_two_forces_square` · line 154 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_forces_square` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_forces_square {n : ℕ} (h : antisigma n = antisigma (n + 2)) :
-    (∃ a : ℕ, n = a * a ∨ n = 2 * a * a) ∨
-    (∃ a : ℕ, n + 2 = a * a ∨ n + 2 = 2 * a * a)
+OMA.A225775.gap_two_forces_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (∃ a, n = a * a ∨ n = 2 * a * a) ∨ ∃ a, n + 2 = a * a ∨ n + 2 = 2 * a * a
 ```
 
-- `input_le_antisigma_add_one` · line 165 · unverified · axioms unavailable
+- `OMA.A225775.input_le_antisigma_add_one` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) :
-    n ≤ antisigma n + 1
+OMA.A225775.input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) : n ≤ OMA.S_oeis_a225775.antisigma n + 1
 ```
 
-- `fiber_bound` · line 180 · unverified · axioms unavailable
+- `OMA.A225775.fiber_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fiber_bound {n k : ℕ} (h : antisigma n = k) : n ≤ k + 2
+OMA.A225775.fiber_bound {n k : ℕ} (h : OMA.S_oeis_a225775.antisigma n = k) : n ≤ k + 2
 ```
 
-- `antisigma_eq_zero_iff` · line 186 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_eq_zero_iff` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_eq_zero_iff (n : ℕ) : antisigma n = 0 ↔ n ≤ 2
+OMA.A225775.antisigma_eq_zero_iff (n : ℕ) : OMA.S_oeis_a225775.antisigma n = 0 ↔ n ≤ 2
 ```
 
-- `dyadic_reciprocal_sum_bound` · line 195 · unverified · axioms unavailable
+- `OMA.A225775.dyadic_reciprocal_sum_bound` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dyadic_reciprocal_sum_bound (n L : ℕ) :
-    ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
+OMA.A225775.dyadic_reciprocal_sum_bound (n L : ℕ) : ∑ d ∈ Finset.Ico 1 (2 ^ L), n / d ≤ L * n
 ```
 
-- `sigma_le_dyadic_bound` · line 214 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_dyadic_bound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) :
-    ArithmeticFunction.sigma 1 n ≤ L * n
+OMA.A225775.sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) : (ArithmeticFunction.sigma 1) n ≤ L * n
 ```
 
-- `collision_gap_lt_two_mul` · line 224 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_lt_two_mul` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hs : sigma 1 (n + d) ≤ L * (n + d)) :
-    d < 2 * L
+OMA.A225775.collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d))
+  (hs : (ArithmeticFunction.sigma 1) (n + d) ≤ L * (n + d)) : d < 2 * L
 ```
 
-- `equal_gap_lt_dyadic` · line 234 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_lt_dyadic` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hL : n + d < 2 ^ L) :
-    d < 2 * L
+OMA.A225775.equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) (hL : n + d < 2 ^ L) : d < 2 * L
 ```
 
-- `mod_four_mul_two` · line 240 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_mul_two` · line 240 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_mul_two (a b : ℕ) (h : (a * b) % 4 = 2) :
-    (a % 4 = 2 ∧ Odd b) ∨ (Odd a ∧ b % 4 = 2)
+OMA.A225775.mod_four_mul_two (a b : ℕ) (h : a * b % 4 = 2) : a % 4 = 2 ∧ Odd b ∨ Odd a ∧ b % 4 = 2
 ```
 
-- `sigma_prime_pow_mod_two` · line 248 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_pow_mod_two` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_pow_mod_two {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (p ^ e) % 2 = (e + 1) % 2
+OMA.A225775.sigma_prime_pow_mod_two {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (p ^ e) % 2 = (e + 1) % 2
 ```
 
-- `sigma_two_pow_odd` · line 254 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_odd` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_odd (e : ℕ) : Odd (sigma 1 (2 ^ e))
+OMA.A225775.sigma_two_pow_odd (e : ℕ) : Odd ((ArithmeticFunction.sigma 1) (2 ^ e))
 ```
 
-- `mod_four_sigma_prime_pow` · line 262 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_sigma_prime_pow` · line 262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_sigma_prime_pow {p e : ℕ} (hp : p.Prime) (h : sigma 1 (p ^ e) % 4 = 2) :
-    ∃ a : ℕ, p ^ e = p * a * a
+OMA.A225775.mod_four_sigma_prime_pow {p e : ℕ} (hp : Nat.Prime p) (h : (ArithmeticFunction.sigma 1) (p ^ e) % 4 = 2) :
+  ∃ a, p ^ e = p * a * a
 ```
 
-- `prime_square_mul_square` · line 277 · unverified · axioms unavailable
+- `OMA.A225775.prime_square_mul_square` · line 277 · verified · axioms `propext`
 
 ```lean
-lemma prime_square_mul_square {n m : ℕ}
-    (hn : ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a))
-    (hm : ∃ a : ℕ, m = a * a ∨ m = 2 * a * a) :
-    ∃ p a : ℕ, p.Prime ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
+OMA.A225775.prime_square_mul_square {n m : ℕ} (hn : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a))
+  (hm : ∃ a, m = a * a ∨ m = 2 * a * a) : ∃ p a, Nat.Prime p ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
 ```
 
-- `sigma_mod_four_two_prime_square` · line 287 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_four_two_prime_square` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_four_two_prime_square (n : ℕ) (h : sigma 1 n % 4 = 2) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.sigma_mod_four_two_prime_square (n : ℕ) (h : (ArithmeticFunction.sigma 1) n % 4 = 2) :
+  ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `gap_four_prime_square` · line 301 · unverified · axioms unavailable
+- `OMA.A225775.gap_four_prime_square` · line 301 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_four_prime_square {n : ℕ} (h : antisigma n = antisigma (n + 4))
-    (hσ : sigma 1 (n + 4) % 4 = 0) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.gap_four_prime_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 4))
+  (hσ : (ArithmeticFunction.sigma 1) (n + 4) % 4 = 0) : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `equal_input_near` · line 308 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_near` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (h : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L) :
-    n < m + 2 * L ∧ m < n + 2 * L
+OMA.A225775.equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L) :
+  n < m + 2 * L ∧ m < n + 2 * L
 ```
 
-- `disproof_of_finite_window` · line 328 · unverified · axioms unavailable
+- `OMA.A225775.disproof_of_finite_window` · line 328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (hne : n ≠ m) (heq : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L)
-    (hcheck : ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
-      antisigma x ≠ antisigma n ∨ antisigma (x + 1) ≠ antisigma n) :
-    ¬ (∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k))
+OMA.A225775.disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m) (hne : n ≠ m)
+  (heq : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L)
+  (hcheck :
+    ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
+      OMA.S_oeis_a225775.antisigma x ≠ OMA.S_oeis_a225775.antisigma n ∨
+        OMA.S_oeis_a225775.antisigma (x + 1) ≠ OMA.S_oeis_a225775.antisigma n) :
+  ¬∀ (k : ℕ),
+      (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+        ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_two_pow_add_one` · line 344 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_add_one` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_add_one (e : ℕ) : sigma 1 (2 ^ e) + 1 = 2 * 2 ^ e
+OMA.A225775.sigma_two_pow_add_one (e : ℕ) : (ArithmeticFunction.sigma 1) (2 ^ e) + 1 = 2 * 2 ^ e
 ```
 
-- `prime_consecutive_only_five` · line 353 · unverified · axioms unavailable
+- `OMA.A225775.prime_consecutive_only_five` · line 353 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_consecutive_only_five {p : ℕ} (hp : p.Prime)
-    (h : antisigma p = antisigma (p + 1)) : p = 5
+OMA.A225775.prime_consecutive_only_five {p : ℕ} (hp : Nat.Prime p)
+  (h : OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 1)) : p = 5
 ```
 
 ### [`prime_checks.lean`](lean/unverified/prime_checks.lean)
@@ -1220,315 +1160,311 @@ lemma prime_consecutive_only_five {p : ℕ} (hp : p.Prime)
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.coprime_self_succ`
 
 No named theorems or lemmas found.
 
-### [`prime_gap_cases.lean`](lean/unverified/prime_gap_cases.lean)
+### [`prime_gap_cases.lean`](lean/prime_gap_cases.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `consecutive_implies_repeat` · line 10 · unverified · axioms unavailable
+- `OMA.A225775.consecutive_implies_repeat` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma consecutive_implies_repeat (k : ℕ)
-    (h : ∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) :
-    ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k
+OMA.A225775.consecutive_implies_repeat (k : ℕ)
+  (h : ∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) :
+  ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_le_tri` · line 16 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_tri` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_tri (n : ℕ) : sigma 1 n ≤ n * (n + 1) / 2
+OMA.A225775.sigma_le_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n * (n + 1) / 2
 ```
 
-- `antisigma_add_sigma` · line 24 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_add_sigma` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_add_sigma (n : ℕ) : antisigma n + sigma 1 n = n * (n + 1) / 2
+OMA.A225775.antisigma_add_sigma (n : ℕ) :
+  OMA.S_oeis_a225775.antisigma n + (ArithmeticFunction.sigma 1) n = n * (n + 1) / 2
 ```
 
-- `two_mul_tri` · line 27 · unverified · axioms unavailable
+- `OMA.A225775.two_mul_tri` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
+OMA.A225775.two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
 ```
 
-- `equal_iff_sigma_equation` · line 30 · unverified · axioms unavailable
+- `OMA.A225775.equal_iff_sigma_equation` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_iff_sigma_equation (n m : ℕ) :
-    antisigma n = antisigma m ↔
-      n * (n + 1) + 2 * sigma 1 m = m * (m + 1) + 2 * sigma 1 n
+OMA.A225775.equal_iff_sigma_equation (n m : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m ↔
+    n * (n + 1) + 2 * (ArithmeticFunction.sigma 1) m = m * (m + 1) + 2 * (ArithmeticFunction.sigma 1) n
 ```
 
-- `equal_gap_iff` · line 39 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_iff` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_iff (n d : ℕ) :
-    antisigma n = antisigma (n + d) ↔
-      2 * sigma 1 (n + d) = 2 * sigma 1 n + d * (2 * n + d + 1)
+OMA.A225775.equal_gap_iff (n d : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d) ↔
+    2 * (ArithmeticFunction.sigma 1) (n + d) = 2 * (ArithmeticFunction.sigma 1) n + d * (2 * n + d + 1)
 ```
 
-- `sigma_ge_self` · line 45 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_self` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_self (n : ℕ) : n ≤ sigma 1 n
+OMA.A225775.sigma_ge_self (n : ℕ) : n ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `sigma_ge_succ` · line 49 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_succ` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ sigma 1 n
+OMA.A225775.sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `collision_gap_bound` · line 60 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_bound` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) :
-    3 * (n + d) ≤ sigma 1 (n + d) + 3
+OMA.A225775.collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  3 * (n + d) ≤ (ArithmeticFunction.sigma 1) (n + d) + 3
 ```
 
-- `sigma_le_self_add_half_tri` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_self_add_half_tri` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_self_add_half_tri (n : ℕ) :
-    sigma 1 n ≤ n + (n / 2) * (n / 2 + 1) / 2
+OMA.A225775.sigma_le_self_add_half_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n + n / 2 * (n / 2 + 1) / 2
 ```
 
-- `antisigma_grows_past_double` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_grows_past_double` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
-    antisigma n < antisigma m
+OMA.A225775.antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
+  OMA.S_oeis_a225775.antisigma n < OMA.S_oeis_a225775.antisigma m
 ```
 
-- `equal_input_le_double` · line 103 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_le_double` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
-    (h : antisigma n = antisigma m) : m ≤ 2 * n
+OMA.A225775.equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) : m ≤ 2 * n
 ```
 
-- `odd_sigma_prime_pow_exponent` · line 110 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 123 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 136 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-- `gap_two_forces_square` · line 154 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_forces_square` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_forces_square {n : ℕ} (h : antisigma n = antisigma (n + 2)) :
-    (∃ a : ℕ, n = a * a ∨ n = 2 * a * a) ∨
-    (∃ a : ℕ, n + 2 = a * a ∨ n + 2 = 2 * a * a)
+OMA.A225775.gap_two_forces_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (∃ a, n = a * a ∨ n = 2 * a * a) ∨ ∃ a, n + 2 = a * a ∨ n + 2 = 2 * a * a
 ```
 
-- `input_le_antisigma_add_one` · line 165 · unverified · axioms unavailable
+- `OMA.A225775.input_le_antisigma_add_one` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) :
-    n ≤ antisigma n + 1
+OMA.A225775.input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) : n ≤ OMA.S_oeis_a225775.antisigma n + 1
 ```
 
-- `fiber_bound` · line 180 · unverified · axioms unavailable
+- `OMA.A225775.fiber_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fiber_bound {n k : ℕ} (h : antisigma n = k) : n ≤ k + 2
+OMA.A225775.fiber_bound {n k : ℕ} (h : OMA.S_oeis_a225775.antisigma n = k) : n ≤ k + 2
 ```
 
-- `antisigma_eq_zero_iff` · line 186 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_eq_zero_iff` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_eq_zero_iff (n : ℕ) : antisigma n = 0 ↔ n ≤ 2
+OMA.A225775.antisigma_eq_zero_iff (n : ℕ) : OMA.S_oeis_a225775.antisigma n = 0 ↔ n ≤ 2
 ```
 
-- `dyadic_reciprocal_sum_bound` · line 195 · unverified · axioms unavailable
+- `OMA.A225775.dyadic_reciprocal_sum_bound` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dyadic_reciprocal_sum_bound (n L : ℕ) :
-    ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
+OMA.A225775.dyadic_reciprocal_sum_bound (n L : ℕ) : ∑ d ∈ Finset.Ico 1 (2 ^ L), n / d ≤ L * n
 ```
 
-- `sigma_le_dyadic_bound` · line 214 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_dyadic_bound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) :
-    ArithmeticFunction.sigma 1 n ≤ L * n
+OMA.A225775.sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) : (ArithmeticFunction.sigma 1) n ≤ L * n
 ```
 
-- `collision_gap_lt_two_mul` · line 224 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_lt_two_mul` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hs : sigma 1 (n + d) ≤ L * (n + d)) :
-    d < 2 * L
+OMA.A225775.collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d))
+  (hs : (ArithmeticFunction.sigma 1) (n + d) ≤ L * (n + d)) : d < 2 * L
 ```
 
-- `equal_gap_lt_dyadic` · line 234 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_lt_dyadic` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hL : n + d < 2 ^ L) :
-    d < 2 * L
+OMA.A225775.equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) (hL : n + d < 2 ^ L) : d < 2 * L
 ```
 
-- `mod_four_mul_two` · line 240 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_mul_two` · line 240 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_mul_two (a b : ℕ) (h : (a * b) % 4 = 2) :
-    (a % 4 = 2 ∧ Odd b) ∨ (Odd a ∧ b % 4 = 2)
+OMA.A225775.mod_four_mul_two (a b : ℕ) (h : a * b % 4 = 2) : a % 4 = 2 ∧ Odd b ∨ Odd a ∧ b % 4 = 2
 ```
 
-- `sigma_prime_pow_mod_two` · line 248 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_pow_mod_two` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_pow_mod_two {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (p ^ e) % 2 = (e + 1) % 2
+OMA.A225775.sigma_prime_pow_mod_two {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (p ^ e) % 2 = (e + 1) % 2
 ```
 
-- `sigma_two_pow_odd` · line 254 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_odd` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_odd (e : ℕ) : Odd (sigma 1 (2 ^ e))
+OMA.A225775.sigma_two_pow_odd (e : ℕ) : Odd ((ArithmeticFunction.sigma 1) (2 ^ e))
 ```
 
-- `mod_four_sigma_prime_pow` · line 262 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_sigma_prime_pow` · line 262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_sigma_prime_pow {p e : ℕ} (hp : p.Prime) (h : sigma 1 (p ^ e) % 4 = 2) :
-    ∃ a : ℕ, p ^ e = p * a * a
+OMA.A225775.mod_four_sigma_prime_pow {p e : ℕ} (hp : Nat.Prime p) (h : (ArithmeticFunction.sigma 1) (p ^ e) % 4 = 2) :
+  ∃ a, p ^ e = p * a * a
 ```
 
-- `prime_square_mul_square` · line 277 · unverified · axioms unavailable
+- `OMA.A225775.prime_square_mul_square` · line 277 · verified · axioms `propext`
 
 ```lean
-lemma prime_square_mul_square {n m : ℕ}
-    (hn : ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a))
-    (hm : ∃ a : ℕ, m = a * a ∨ m = 2 * a * a) :
-    ∃ p a : ℕ, p.Prime ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
+OMA.A225775.prime_square_mul_square {n m : ℕ} (hn : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a))
+  (hm : ∃ a, m = a * a ∨ m = 2 * a * a) : ∃ p a, Nat.Prime p ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
 ```
 
-- `sigma_mod_four_two_prime_square` · line 287 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_four_two_prime_square` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_four_two_prime_square (n : ℕ) (h : sigma 1 n % 4 = 2) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.sigma_mod_four_two_prime_square (n : ℕ) (h : (ArithmeticFunction.sigma 1) n % 4 = 2) :
+  ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `gap_four_prime_square` · line 301 · unverified · axioms unavailable
+- `OMA.A225775.gap_four_prime_square` · line 301 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_four_prime_square {n : ℕ} (h : antisigma n = antisigma (n + 4))
-    (hσ : sigma 1 (n + 4) % 4 = 0) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.gap_four_prime_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 4))
+  (hσ : (ArithmeticFunction.sigma 1) (n + 4) % 4 = 0) : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `equal_input_near` · line 308 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_near` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (h : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L) :
-    n < m + 2 * L ∧ m < n + 2 * L
+OMA.A225775.equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L) :
+  n < m + 2 * L ∧ m < n + 2 * L
 ```
 
-- `disproof_of_finite_window` · line 328 · unverified · axioms unavailable
+- `OMA.A225775.disproof_of_finite_window` · line 328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (hne : n ≠ m) (heq : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L)
-    (hcheck : ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
-      antisigma x ≠ antisigma n ∨ antisigma (x + 1) ≠ antisigma n) :
-    ¬ (∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k))
+OMA.A225775.disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m) (hne : n ≠ m)
+  (heq : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L)
+  (hcheck :
+    ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
+      OMA.S_oeis_a225775.antisigma x ≠ OMA.S_oeis_a225775.antisigma n ∨
+        OMA.S_oeis_a225775.antisigma (x + 1) ≠ OMA.S_oeis_a225775.antisigma n) :
+  ¬∀ (k : ℕ),
+      (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+        ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_two_pow_add_one` · line 344 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_add_one` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_add_one (e : ℕ) : sigma 1 (2 ^ e) + 1 = 2 * 2 ^ e
+OMA.A225775.sigma_two_pow_add_one (e : ℕ) : (ArithmeticFunction.sigma 1) (2 ^ e) + 1 = 2 * 2 ^ e
 ```
 
-- `prime_consecutive_only_five` · line 353 · unverified · axioms unavailable
+- `OMA.A225775.prime_consecutive_only_five` · line 353 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_consecutive_only_five {p : ℕ} (hp : p.Prime)
-    (h : antisigma p = antisigma (p + 1)) : p = 5
+OMA.A225775.prime_consecutive_only_five {p : ℕ} (hp : Nat.Prime p)
+  (h : OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 1)) : p = 5
 ```
 
-- `small_collisions_fin` · line 428 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions_fin` · line 428 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions_fin : ∀ n m : Fin 103,
-    1 ≤ (n : ℕ) → 1 ≤ (m : ℕ) → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions_fin (n m : Fin 103) :
+  1 ≤ ↑n →
+    1 ≤ ↑m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma ↑n = OMA.S_oeis_a225775.antisigma ↑m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `small_collisions` · line 433 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions` · line 433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
-    1 ≤ n → 1 ≤ m → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
+  1 ≤ n →
+    1 ≤ m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `main_small_values` · line 438 · unverified · axioms unavailable
+- `OMA.A225775.main_small_values` · line 438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_small_values (k : ℕ) (hk : k ≤ 100) :
-    (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_small_values (k : ℕ) (hk : k ≤ 100) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `main_of_no_far_collisions` · line 454 · unverified · axioms unavailable
+- `OMA.A225775.main_of_no_far_collisions` · line 454 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_of_no_far_collisions
-    (hfar : ∀ n d : ℕ, 1 ≤ n → 2 ≤ d → antisigma n ≠ antisigma (n + d)) :
-    ∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_of_no_far_collisions
+  (hfar : ∀ (n d : ℕ), 1 ≤ n → 2 ≤ d → OMA.S_oeis_a225775.antisigma n ≠ OMA.S_oeis_a225775.antisigma (n + d)) (k : ℕ) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_four_mul_prime` · line 475 · unverified · axioms unavailable
+- `OMA.A225775.sigma_four_mul_prime` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_four_mul_prime {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (4 * p) = 7 * (p + 1)
+OMA.A225775.sigma_four_mul_prime {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (4 * p) = 7 * (p + 1)
 ```
 
-- `four_prime_gap_four_iff` · line 487 · unverified · axioms unavailable
+- `OMA.A225775.four_prime_gap_four_iff` · line 487 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma four_prime_gap_four_iff {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    antisigma (4 * p) = antisigma (4 * p + 4) ↔
-      4 * sigma 1 (4 * p + 4) + 24 = 23 * (4 * p + 4)
+OMA.A225775.four_prime_gap_four_iff {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  OMA.S_oeis_a225775.antisigma (4 * p) = OMA.S_oeis_a225775.antisigma (4 * p + 4) ↔
+    4 * (ArithmeticFunction.sigma 1) (4 * p + 4) + 24 = 23 * (4 * p + 4)
 ```
 
-- `prime_gap_two_iff` · line 493 · unverified · axioms unavailable
+- `OMA.A225775.prime_gap_two_iff` · line 493 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_gap_two_iff {p : ℕ} (hp : p.Prime) :
-    antisigma p = antisigma (p + 2) ↔ sigma 1 (p + 2) + 2 = 3 * (p + 2)
+OMA.A225775.prime_gap_two_iff {p : ℕ} (hp : Nat.Prime p) :
+  OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 2) ↔
+    (ArithmeticFunction.sigma 1) (p + 2) + 2 = 3 * (p + 2)
 ```
 
 ### [`Salvage.lean`](lean/Salvage.lean)
@@ -1961,1407 +1897,1387 @@ OMA.A225775.triperfect_no_far_collision {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d
   OMA.S_oeis_a225775.antisigma n ≠ OMA.S_oeis_a225775.antisigma (n + d)
 ```
 
-### [`salvage_mod8.lean`](lean/unverified/salvage_mod8.lean)
+### [`salvage_mod8.lean`](lean/salvage_mod8.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `OMA.A225775.consecutive_implies_repeat` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `consecutive_implies_repeat` · line 10 · unverified · axioms unavailable
-
 ```lean
-lemma consecutive_implies_repeat (k : ℕ)
-    (h : ∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) :
-    ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k
+OMA.A225775.consecutive_implies_repeat (k : ℕ)
+  (h : ∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) :
+  ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_le_tri` · line 16 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_tri` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_tri (n : ℕ) : sigma 1 n ≤ n * (n + 1) / 2
+OMA.A225775.sigma_le_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n * (n + 1) / 2
 ```
 
-- `antisigma_add_sigma` · line 24 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_add_sigma` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_add_sigma (n : ℕ) : antisigma n + sigma 1 n = n * (n + 1) / 2
+OMA.A225775.antisigma_add_sigma (n : ℕ) :
+  OMA.S_oeis_a225775.antisigma n + (ArithmeticFunction.sigma 1) n = n * (n + 1) / 2
 ```
 
-- `two_mul_tri` · line 27 · unverified · axioms unavailable
+- `OMA.A225775.two_mul_tri` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
+OMA.A225775.two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
 ```
 
-- `equal_iff_sigma_equation` · line 30 · unverified · axioms unavailable
+- `OMA.A225775.equal_iff_sigma_equation` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_iff_sigma_equation (n m : ℕ) :
-    antisigma n = antisigma m ↔
-      n * (n + 1) + 2 * sigma 1 m = m * (m + 1) + 2 * sigma 1 n
+OMA.A225775.equal_iff_sigma_equation (n m : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m ↔
+    n * (n + 1) + 2 * (ArithmeticFunction.sigma 1) m = m * (m + 1) + 2 * (ArithmeticFunction.sigma 1) n
 ```
 
-- `equal_gap_iff` · line 39 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_iff` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_iff (n d : ℕ) :
-    antisigma n = antisigma (n + d) ↔
-      2 * sigma 1 (n + d) = 2 * sigma 1 n + d * (2 * n + d + 1)
+OMA.A225775.equal_gap_iff (n d : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d) ↔
+    2 * (ArithmeticFunction.sigma 1) (n + d) = 2 * (ArithmeticFunction.sigma 1) n + d * (2 * n + d + 1)
 ```
 
-- `sigma_ge_self` · line 45 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_self` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_self (n : ℕ) : n ≤ sigma 1 n
+OMA.A225775.sigma_ge_self (n : ℕ) : n ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `sigma_ge_succ` · line 49 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_succ` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ sigma 1 n
+OMA.A225775.sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `collision_gap_bound` · line 60 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_bound` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) :
-    3 * (n + d) ≤ sigma 1 (n + d) + 3
+OMA.A225775.collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  3 * (n + d) ≤ (ArithmeticFunction.sigma 1) (n + d) + 3
 ```
 
-- `sigma_le_self_add_half_tri` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_self_add_half_tri` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_self_add_half_tri (n : ℕ) :
-    sigma 1 n ≤ n + (n / 2) * (n / 2 + 1) / 2
+OMA.A225775.sigma_le_self_add_half_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n + n / 2 * (n / 2 + 1) / 2
 ```
 
-- `antisigma_grows_past_double` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_grows_past_double` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
-    antisigma n < antisigma m
+OMA.A225775.antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
+  OMA.S_oeis_a225775.antisigma n < OMA.S_oeis_a225775.antisigma m
 ```
 
-- `equal_input_le_double` · line 103 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_le_double` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
-    (h : antisigma n = antisigma m) : m ≤ 2 * n
+OMA.A225775.equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) : m ≤ 2 * n
 ```
 
-- `odd_sigma_prime_pow_exponent` · line 110 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 123 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 136 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-- `gap_two_forces_square` · line 154 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_forces_square` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_forces_square {n : ℕ} (h : antisigma n = antisigma (n + 2)) :
-    (∃ a : ℕ, n = a * a ∨ n = 2 * a * a) ∨
-    (∃ a : ℕ, n + 2 = a * a ∨ n + 2 = 2 * a * a)
+OMA.A225775.gap_two_forces_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (∃ a, n = a * a ∨ n = 2 * a * a) ∨ ∃ a, n + 2 = a * a ∨ n + 2 = 2 * a * a
 ```
 
-- `input_le_antisigma_add_one` · line 165 · unverified · axioms unavailable
+- `OMA.A225775.input_le_antisigma_add_one` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) :
-    n ≤ antisigma n + 1
+OMA.A225775.input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) : n ≤ OMA.S_oeis_a225775.antisigma n + 1
 ```
 
-- `fiber_bound` · line 180 · unverified · axioms unavailable
+- `OMA.A225775.fiber_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fiber_bound {n k : ℕ} (h : antisigma n = k) : n ≤ k + 2
+OMA.A225775.fiber_bound {n k : ℕ} (h : OMA.S_oeis_a225775.antisigma n = k) : n ≤ k + 2
 ```
 
-- `antisigma_eq_zero_iff` · line 186 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_eq_zero_iff` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_eq_zero_iff (n : ℕ) : antisigma n = 0 ↔ n ≤ 2
+OMA.A225775.antisigma_eq_zero_iff (n : ℕ) : OMA.S_oeis_a225775.antisigma n = 0 ↔ n ≤ 2
 ```
 
-- `dyadic_reciprocal_sum_bound` · line 195 · unverified · axioms unavailable
+- `OMA.A225775.dyadic_reciprocal_sum_bound` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dyadic_reciprocal_sum_bound (n L : ℕ) :
-    ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
+OMA.A225775.dyadic_reciprocal_sum_bound (n L : ℕ) : ∑ d ∈ Finset.Ico 1 (2 ^ L), n / d ≤ L * n
 ```
 
-- `sigma_le_dyadic_bound` · line 214 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_dyadic_bound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) :
-    ArithmeticFunction.sigma 1 n ≤ L * n
+OMA.A225775.sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) : (ArithmeticFunction.sigma 1) n ≤ L * n
 ```
 
-- `collision_gap_lt_two_mul` · line 224 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_lt_two_mul` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hs : sigma 1 (n + d) ≤ L * (n + d)) :
-    d < 2 * L
+OMA.A225775.collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d))
+  (hs : (ArithmeticFunction.sigma 1) (n + d) ≤ L * (n + d)) : d < 2 * L
 ```
 
-- `equal_gap_lt_dyadic` · line 234 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_lt_dyadic` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hL : n + d < 2 ^ L) :
-    d < 2 * L
+OMA.A225775.equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) (hL : n + d < 2 ^ L) : d < 2 * L
 ```
 
-- `mod_four_mul_two` · line 240 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_mul_two` · line 240 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_mul_two (a b : ℕ) (h : (a * b) % 4 = 2) :
-    (a % 4 = 2 ∧ Odd b) ∨ (Odd a ∧ b % 4 = 2)
+OMA.A225775.mod_four_mul_two (a b : ℕ) (h : a * b % 4 = 2) : a % 4 = 2 ∧ Odd b ∨ Odd a ∧ b % 4 = 2
 ```
 
-- `sigma_prime_pow_mod_two` · line 248 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_pow_mod_two` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_pow_mod_two {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (p ^ e) % 2 = (e + 1) % 2
+OMA.A225775.sigma_prime_pow_mod_two {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (p ^ e) % 2 = (e + 1) % 2
 ```
 
-- `sigma_two_pow_odd` · line 254 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_odd` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_odd (e : ℕ) : Odd (sigma 1 (2 ^ e))
+OMA.A225775.sigma_two_pow_odd (e : ℕ) : Odd ((ArithmeticFunction.sigma 1) (2 ^ e))
 ```
 
-- `mod_four_sigma_prime_pow` · line 262 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_sigma_prime_pow` · line 262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_sigma_prime_pow {p e : ℕ} (hp : p.Prime) (h : sigma 1 (p ^ e) % 4 = 2) :
-    ∃ a : ℕ, p ^ e = p * a * a
+OMA.A225775.mod_four_sigma_prime_pow {p e : ℕ} (hp : Nat.Prime p) (h : (ArithmeticFunction.sigma 1) (p ^ e) % 4 = 2) :
+  ∃ a, p ^ e = p * a * a
 ```
 
-- `prime_square_mul_square` · line 277 · unverified · axioms unavailable
+- `OMA.A225775.prime_square_mul_square` · line 277 · verified · axioms `propext`
 
 ```lean
-lemma prime_square_mul_square {n m : ℕ}
-    (hn : ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a))
-    (hm : ∃ a : ℕ, m = a * a ∨ m = 2 * a * a) :
-    ∃ p a : ℕ, p.Prime ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
+OMA.A225775.prime_square_mul_square {n m : ℕ} (hn : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a))
+  (hm : ∃ a, m = a * a ∨ m = 2 * a * a) : ∃ p a, Nat.Prime p ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
 ```
 
-- `sigma_mod_four_two_prime_square` · line 287 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_four_two_prime_square` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_four_two_prime_square (n : ℕ) (h : sigma 1 n % 4 = 2) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.sigma_mod_four_two_prime_square (n : ℕ) (h : (ArithmeticFunction.sigma 1) n % 4 = 2) :
+  ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `gap_four_prime_square` · line 301 · unverified · axioms unavailable
+- `OMA.A225775.gap_four_prime_square` · line 301 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_four_prime_square {n : ℕ} (h : antisigma n = antisigma (n + 4))
-    (hσ : sigma 1 (n + 4) % 4 = 0) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.gap_four_prime_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 4))
+  (hσ : (ArithmeticFunction.sigma 1) (n + 4) % 4 = 0) : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `equal_input_near` · line 308 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_near` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (h : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L) :
-    n < m + 2 * L ∧ m < n + 2 * L
+OMA.A225775.equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L) :
+  n < m + 2 * L ∧ m < n + 2 * L
 ```
 
-- `disproof_of_finite_window` · line 328 · unverified · axioms unavailable
+- `OMA.A225775.disproof_of_finite_window` · line 328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (hne : n ≠ m) (heq : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L)
-    (hcheck : ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
-      antisigma x ≠ antisigma n ∨ antisigma (x + 1) ≠ antisigma n) :
-    ¬ (∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k))
+OMA.A225775.disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m) (hne : n ≠ m)
+  (heq : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L)
+  (hcheck :
+    ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
+      OMA.S_oeis_a225775.antisigma x ≠ OMA.S_oeis_a225775.antisigma n ∨
+        OMA.S_oeis_a225775.antisigma (x + 1) ≠ OMA.S_oeis_a225775.antisigma n) :
+  ¬∀ (k : ℕ),
+      (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+        ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_two_pow_add_one` · line 344 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_add_one` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_add_one (e : ℕ) : sigma 1 (2 ^ e) + 1 = 2 * 2 ^ e
+OMA.A225775.sigma_two_pow_add_one (e : ℕ) : (ArithmeticFunction.sigma 1) (2 ^ e) + 1 = 2 * 2 ^ e
 ```
 
-- `prime_consecutive_only_five` · line 353 · unverified · axioms unavailable
+- `OMA.A225775.prime_consecutive_only_five` · line 353 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_consecutive_only_five {p : ℕ} (hp : p.Prime)
-    (h : antisigma p = antisigma (p + 1)) : p = 5
+OMA.A225775.prime_consecutive_only_five {p : ℕ} (hp : Nat.Prime p)
+  (h : OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 1)) : p = 5
 ```
 
-- `small_collisions_fin` · line 428 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions_fin` · line 428 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions_fin : ∀ n m : Fin 103,
-    1 ≤ (n : ℕ) → 1 ≤ (m : ℕ) → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions_fin (n m : Fin 103) :
+  1 ≤ ↑n →
+    1 ≤ ↑m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma ↑n = OMA.S_oeis_a225775.antisigma ↑m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `small_collisions` · line 433 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions` · line 433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
-    1 ≤ n → 1 ≤ m → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
+  1 ≤ n →
+    1 ≤ m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `main_small_values` · line 438 · unverified · axioms unavailable
+- `OMA.A225775.main_small_values` · line 438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_small_values (k : ℕ) (hk : k ≤ 100) :
-    (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_small_values (k : ℕ) (hk : k ≤ 100) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `main_of_no_far_collisions` · line 454 · unverified · axioms unavailable
+- `OMA.A225775.main_of_no_far_collisions` · line 454 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_of_no_far_collisions
-    (hfar : ∀ n d : ℕ, 1 ≤ n → 2 ≤ d → antisigma n ≠ antisigma (n + d)) :
-    ∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_of_no_far_collisions
+  (hfar : ∀ (n d : ℕ), 1 ≤ n → 2 ≤ d → OMA.S_oeis_a225775.antisigma n ≠ OMA.S_oeis_a225775.antisigma (n + d)) (k : ℕ) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_four_mul_prime` · line 475 · unverified · axioms unavailable
+- `OMA.A225775.sigma_four_mul_prime` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_four_mul_prime {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (4 * p) = 7 * (p + 1)
+OMA.A225775.sigma_four_mul_prime {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (4 * p) = 7 * (p + 1)
 ```
 
-- `four_prime_gap_four_iff` · line 487 · unverified · axioms unavailable
+- `OMA.A225775.four_prime_gap_four_iff` · line 487 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma four_prime_gap_four_iff {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    antisigma (4 * p) = antisigma (4 * p + 4) ↔
-      4 * sigma 1 (4 * p + 4) + 24 = 23 * (4 * p + 4)
+OMA.A225775.four_prime_gap_four_iff {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  OMA.S_oeis_a225775.antisigma (4 * p) = OMA.S_oeis_a225775.antisigma (4 * p + 4) ↔
+    4 * (ArithmeticFunction.sigma 1) (4 * p + 4) + 24 = 23 * (4 * p + 4)
 ```
 
-- `prime_gap_two_iff` · line 493 · unverified · axioms unavailable
+- `OMA.A225775.prime_gap_two_iff` · line 493 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_gap_two_iff {p : ℕ} (hp : p.Prime) :
-    antisigma p = antisigma (p + 2) ↔ sigma 1 (p + 2) + 2 = 3 * (p + 2)
+OMA.A225775.prime_gap_two_iff {p : ℕ} (hp : Nat.Prime p) :
+  OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 2) ↔
+    (ArithmeticFunction.sigma 1) (p + 2) + 2 = 3 * (p + 2)
 ```
 
-- `even_gap_power_two_divisibility` · line 500 · unverified · axioms unavailable
+- `OMA.A225775.even_gap_power_two_divisibility` · line 500 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_gap_power_two_divisibility {n d r : ℕ} (hd : Even d)
-    (hnσ : 2 ^ r ∣ sigma 1 n) (hmσ : 2 ^ r ∣ sigma 1 (n + d))
-    (h : antisigma n = antisigma (n + d)) : 2 ^ (r + 1) ∣ d
+OMA.A225775.even_gap_power_two_divisibility {n d r : ℕ} (hd : Even d) (hnσ : 2 ^ r ∣ (ArithmeticFunction.sigma 1) n)
+  (hmσ : 2 ^ r ∣ (ArithmeticFunction.sigma 1) (n + d))
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) : 2 ^ (r + 1) ∣ d
 ```
 
-- `even_gap_sigma_obstruction` · line 516 · unverified · axioms unavailable
+- `OMA.A225775.even_gap_sigma_obstruction` · line 516 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_gap_sigma_obstruction {n d r : ℕ} (hd : Even d)
-    (hnot : ¬ 2 ^ (r + 1) ∣ d) (h : antisigma n = antisigma (n + d)) :
-    ¬ 2 ^ r ∣ sigma 1 n ∨ ¬ 2 ^ r ∣ sigma 1 (n + d)
+OMA.A225775.even_gap_sigma_obstruction {n d r : ℕ} (hd : Even d) (hnot : ¬2 ^ (r + 1) ∣ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  ¬2 ^ r ∣ (ArithmeticFunction.sigma 1) n ∨ ¬2 ^ r ∣ (ArithmeticFunction.sigma 1) (n + d)
 ```
 
-- `collision_larger_not_abundant` · line 524 · unverified · axioms unavailable
+- `OMA.A225775.collision_larger_not_abundant` · line 524 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_larger_not_abundant {n m : ℕ} (hn : 1 ≤ n) (hnm : n < m)
-    (h : antisigma n = antisigma m) (hmσ : sigma 1 m ≤ 2 * m) :
-    (n = 1 ∧ m = 2) ∨ (n = 5 ∧ m = 6)
+OMA.A225775.collision_larger_not_abundant {n m : ℕ} (hn : 1 ≤ n) (hnm : n < m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hmσ : (ArithmeticFunction.sigma 1) m ≤ 2 * m) :
+  n = 1 ∧ m = 2 ∨ n = 5 ∧ m = 6
 ```
 
-- `sigma_prime_power_le` · line 557 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_power_le` · line 557 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_power_le {p e : ℕ} (hp : p.Prime) :
-    sigma 1 (p ^ e) + 1 ≤ 2 * p ^ e
+OMA.A225775.sigma_prime_power_le {p e : ℕ} (hp : Nat.Prime p) : (ArithmeticFunction.sigma 1) (p ^ e) + 1 ≤ 2 * p ^ e
 ```
 
-- `prime_power_collision` · line 569 · unverified · axioms unavailable
+- `OMA.A225775.prime_power_collision` · line 569 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_power_collision {n p e : ℕ} (hn : 1 ≤ n) (hp : p.Prime)
-    (hnm : n < p ^ e) (h : antisigma n = antisigma (p ^ e)) :
-    n = 1 ∧ p ^ e = 2
+OMA.A225775.prime_power_collision {n p e : ℕ} (hn : 1 ≤ n) (hp : Nat.Prime p) (hnm : n < p ^ e)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (p ^ e)) : n = 1 ∧ p ^ e = 2
 ```
 
-- `prime_add_one_dvd_odd_sigma` · line 584 · unverified · axioms unavailable
+- `OMA.A225775.prime_add_one_dvd_odd_sigma` · line 584 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_add_one_dvd_odd_sigma (p k : ℕ) :
-    p + 1 ∣ ∑ i ∈ Finset.range (2 * k + 2), p ^ i
+OMA.A225775.prime_add_one_dvd_odd_sigma (p k : ℕ) : p + 1 ∣ ∑ i ∈ Finset.range (2 * k + 2), p ^ i
 ```
 
-- `odd_square_mod_eight` · line 597 · unverified · axioms unavailable
+- `OMA.A225775.odd_square_mod_eight` · line 597 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_square_mod_eight {p : ℕ} (hp : Odd p) : p ^ 2 % 8 = 1
+OMA.A225775.odd_square_mod_eight {p : ℕ} (hp : Odd p) : p ^ 2 % 8 = 1
 ```
 
-- `odd_power_mod_eight` · line 603 · unverified · axioms unavailable
+- `OMA.A225775.odd_power_mod_eight` · line 603 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_power_mod_eight {p k : ℕ} (hp : Odd p) :
-    p ^ (2 * k + 1) % 8 = p % 8
+OMA.A225775.odd_power_mod_eight {p k : ℕ} (hp : Odd p) : p ^ (2 * k + 1) % 8 = p % 8
 ```
 
-- `sigma_odd_prime_power_residue` · line 609 · unverified · axioms unavailable
+- `OMA.A225775.sigma_odd_prime_power_residue` · line 609 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_odd_prime_power_residue {p e : ℕ} (hp : p.Prime) (hodd : Odd (p ^ e)) :
-    SigmaOddResidue (p ^ e) (sigma 1 (p ^ e))
+OMA.A225775.sigma_odd_prime_power_residue {p e : ℕ} (hp : Nat.Prime p) (hodd : Odd (p ^ e)) :
+  OMA.A225775.SigmaOddResidue (p ^ e) ((ArithmeticFunction.sigma 1) (p ^ e))
 ```
 
-- `sigmaOddResidue_mod` · line 644 · unverified · axioms unavailable
+- `OMA.A225775.sigmaOddResidue_mod` · line 644 · verified · axioms `propext`
 
 ```lean
-lemma sigmaOddResidue_mod (n s : ℕ) :
-    SigmaOddResidue n s ↔ SigmaOddResidue (n % 8) (s % 8)
+OMA.A225775.sigmaOddResidue_mod (n s : ℕ) :
+  OMA.A225775.SigmaOddResidue n s ↔ OMA.A225775.SigmaOddResidue (n % 8) (s % 8)
 ```
 
-- `sigmaOddResidue_mul_fin` · line 652 · unverified · axioms unavailable
+- `OMA.A225775.sigmaOddResidue_mul_fin` · line 652 · verified · axioms none
 
 ```lean
-lemma sigmaOddResidue_mul_fin : ∀ a b s t : Fin 8,
-    SigmaOddResidue a s → SigmaOddResidue b t →
-      SigmaOddResidue ((a : ℕ) * b) ((s : ℕ) * t)
+OMA.A225775.sigmaOddResidue_mul_fin (a b s t : Fin 8) :
+  OMA.A225775.SigmaOddResidue ↑a ↑s →
+    OMA.A225775.SigmaOddResidue ↑b ↑t → OMA.A225775.SigmaOddResidue (↑a * ↑b) (↑s * ↑t)
 ```
 
-- `sigmaOddResidue_mul` · line 658 · unverified · axioms unavailable
+- `OMA.A225775.sigmaOddResidue_mul` · line 658 · verified · axioms `propext`
 
 ```lean
-lemma sigmaOddResidue_mul {a b s t : ℕ} (ha : SigmaOddResidue a s)
-    (hb : SigmaOddResidue b t) : SigmaOddResidue (a * b) (s * t)
+OMA.A225775.sigmaOddResidue_mul {a b s t : ℕ} (ha : OMA.A225775.SigmaOddResidue a s)
+  (hb : OMA.A225775.SigmaOddResidue b t) : OMA.A225775.SigmaOddResidue (a * b) (s * t)
 ```
 
-- `sigma_odd_residue` · line 668 · unverified · axioms unavailable
+- `OMA.A225775.sigma_odd_residue` · line 668 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_odd_residue (n : ℕ) (hn : Odd n) : SigmaOddResidue n (sigma 1 n)
+OMA.A225775.sigma_odd_residue (n : ℕ) (hn : Odd n) : OMA.A225775.SigmaOddResidue n ((ArithmeticFunction.sigma 1) n)
 ```
 
-- `sigma_mod_eight_of_seven` · line 677 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_eight_of_seven` · line 677 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_eight_of_seven {n : ℕ} (hn : n % 8 = 7) : sigma 1 n % 8 = 0
+OMA.A225775.sigma_mod_eight_of_seven {n : ℕ} (hn : n % 8 = 7) : (ArithmeticFunction.sigma 1) n % 8 = 0
 ```
 
-- `gap_two_mod_eight` · line 684 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_mod_eight` · line 684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_mod_eight {n : ℕ} (hn : (n + 2) % 8 = 1)
-    (h : antisigma n = antisigma (n + 2)) : sigma 1 (n + 2) % 8 = 1
+OMA.A225775.gap_two_mod_eight {n : ℕ} (hn : (n + 2) % 8 = 1)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (ArithmeticFunction.sigma 1) (n + 2) % 8 = 1
 ```
-
-### [`sigma_mod8.lean`](lean/unverified/sigma_mod8.lean)
 
-**unverified — fails.**
+### [`sigma_mod8.lean`](lean/sigma_mod8.lean)
 
-First error
+**verified.**
 
-> unknown module prefix 'Plausible'
+- `OMA.A225775.prime_add_one_dvd_odd_sigma` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-- `prime_add_one_dvd_odd_sigma` · line 9 · unverified · axioms unavailable
-
 ```lean
-lemma prime_add_one_dvd_odd_sigma (p k : ℕ) :
-    p + 1 ∣ ∑ i ∈ Finset.range (2 * k + 2), p ^ i
+OMA.A225775.prime_add_one_dvd_odd_sigma (p k : ℕ) : p + 1 ∣ ∑ i ∈ Finset.range (2 * k + 2), p ^ i
 ```
 
-- `odd_square_mod_eight` · line 22 · unverified · axioms unavailable
+- `OMA.A225775.odd_square_mod_eight` · line 22 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_square_mod_eight {p : ℕ} (hp : Odd p) : p ^ 2 % 8 = 1
+OMA.A225775.odd_square_mod_eight {p : ℕ} (hp : Odd p) : p ^ 2 % 8 = 1
 ```
 
-- `odd_power_mod_eight` · line 28 · unverified · axioms unavailable
+- `OMA.A225775.odd_power_mod_eight` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_power_mod_eight {p k : ℕ} (hp : Odd p) :
-    p ^ (2 * k + 1) % 8 = p % 8
+OMA.A225775.odd_power_mod_eight {p k : ℕ} (hp : Odd p) : p ^ (2 * k + 1) % 8 = p % 8
 ```
 
-- `sigma_odd_prime_power_residue` · line 34 · unverified · axioms unavailable
+- `OMA.A225775.sigma_odd_prime_power_residue` · line 34 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_odd_prime_power_residue {p e : ℕ} (hp : p.Prime) (hodd : Odd (p ^ e)) :
-    SigmaOddResidue (p ^ e) (sigma 1 (p ^ e))
+OMA.A225775.sigma_odd_prime_power_residue {p e : ℕ} (hp : Nat.Prime p) (hodd : Odd (p ^ e)) :
+  OMA.A225775.SigmaOddResidue (p ^ e) ((ArithmeticFunction.sigma 1) (p ^ e))
 ```
 
-- `sigmaOddResidue_mod` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigmaOddResidue_mod` · line 69 · verified · axioms `propext`
 
 ```lean
-lemma sigmaOddResidue_mod (n s : ℕ) :
-    SigmaOddResidue n s ↔ SigmaOddResidue (n % 8) (s % 8)
+OMA.A225775.sigmaOddResidue_mod (n s : ℕ) :
+  OMA.A225775.SigmaOddResidue n s ↔ OMA.A225775.SigmaOddResidue (n % 8) (s % 8)
 ```
 
-- `sigmaOddResidue_mul_fin` · line 77 · unverified · axioms unavailable
+- `OMA.A225775.sigmaOddResidue_mul_fin` · line 77 · verified · axioms none
 
 ```lean
-lemma sigmaOddResidue_mul_fin : ∀ a b s t : Fin 8,
-    SigmaOddResidue a s → SigmaOddResidue b t →
-      SigmaOddResidue ((a : ℕ) * b) ((s : ℕ) * t)
+OMA.A225775.sigmaOddResidue_mul_fin (a b s t : Fin 8) :
+  OMA.A225775.SigmaOddResidue ↑a ↑s →
+    OMA.A225775.SigmaOddResidue ↑b ↑t → OMA.A225775.SigmaOddResidue (↑a * ↑b) (↑s * ↑t)
 ```
 
-- `sigmaOddResidue_mul` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.sigmaOddResidue_mul` · line 83 · verified · axioms `propext`
 
 ```lean
-lemma sigmaOddResidue_mul {a b s t : ℕ} (ha : SigmaOddResidue a s)
-    (hb : SigmaOddResidue b t) : SigmaOddResidue (a * b) (s * t)
+OMA.A225775.sigmaOddResidue_mul {a b s t : ℕ} (ha : OMA.A225775.SigmaOddResidue a s)
+  (hb : OMA.A225775.SigmaOddResidue b t) : OMA.A225775.SigmaOddResidue (a * b) (s * t)
 ```
 
-- `sigma_odd_residue` · line 93 · unverified · axioms unavailable
+- `OMA.A225775.sigma_odd_residue` · line 93 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_odd_residue (n : ℕ) (hn : Odd n) : SigmaOddResidue n (sigma 1 n)
+OMA.A225775.sigma_odd_residue (n : ℕ) (hn : Odd n) : OMA.A225775.SigmaOddResidue n ((ArithmeticFunction.sigma 1) n)
 ```
 
-- `sigma_mod_eight_of_seven` · line 102 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_eight_of_seven` · line 102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_eight_of_seven {n : ℕ} (hn : n % 8 = 7) : sigma 1 n % 8 = 0
+OMA.A225775.sigma_mod_eight_of_seven {n : ℕ} (hn : n % 8 = 7) : (ArithmeticFunction.sigma 1) n % 8 = 0
 ```
-
-### [`small_values.lean`](lean/unverified/small_values.lean)
-
-**unverified — fails.**
 
-First error
+### [`small_values.lean`](lean/small_values.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
-- `consecutive_implies_repeat` · line 10 · unverified · axioms unavailable
+- `OMA.A225775.consecutive_implies_repeat` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma consecutive_implies_repeat (k : ℕ)
-    (h : ∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) :
-    ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k
+OMA.A225775.consecutive_implies_repeat (k : ℕ)
+  (h : ∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) :
+  ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_le_tri` · line 16 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_tri` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_tri (n : ℕ) : sigma 1 n ≤ n * (n + 1) / 2
+OMA.A225775.sigma_le_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n * (n + 1) / 2
 ```
 
-- `antisigma_add_sigma` · line 24 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_add_sigma` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_add_sigma (n : ℕ) : antisigma n + sigma 1 n = n * (n + 1) / 2
+OMA.A225775.antisigma_add_sigma (n : ℕ) :
+  OMA.S_oeis_a225775.antisigma n + (ArithmeticFunction.sigma 1) n = n * (n + 1) / 2
 ```
 
-- `two_mul_tri` · line 27 · unverified · axioms unavailable
+- `OMA.A225775.two_mul_tri` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
+OMA.A225775.two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
 ```
 
-- `equal_iff_sigma_equation` · line 30 · unverified · axioms unavailable
+- `OMA.A225775.equal_iff_sigma_equation` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_iff_sigma_equation (n m : ℕ) :
-    antisigma n = antisigma m ↔
-      n * (n + 1) + 2 * sigma 1 m = m * (m + 1) + 2 * sigma 1 n
+OMA.A225775.equal_iff_sigma_equation (n m : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m ↔
+    n * (n + 1) + 2 * (ArithmeticFunction.sigma 1) m = m * (m + 1) + 2 * (ArithmeticFunction.sigma 1) n
 ```
 
-- `equal_gap_iff` · line 39 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_iff` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_iff (n d : ℕ) :
-    antisigma n = antisigma (n + d) ↔
-      2 * sigma 1 (n + d) = 2 * sigma 1 n + d * (2 * n + d + 1)
+OMA.A225775.equal_gap_iff (n d : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d) ↔
+    2 * (ArithmeticFunction.sigma 1) (n + d) = 2 * (ArithmeticFunction.sigma 1) n + d * (2 * n + d + 1)
 ```
 
-- `sigma_ge_self` · line 45 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_self` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_self (n : ℕ) : n ≤ sigma 1 n
+OMA.A225775.sigma_ge_self (n : ℕ) : n ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `sigma_ge_succ` · line 49 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_succ` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ sigma 1 n
+OMA.A225775.sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `collision_gap_bound` · line 60 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_bound` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) :
-    3 * (n + d) ≤ sigma 1 (n + d) + 3
+OMA.A225775.collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  3 * (n + d) ≤ (ArithmeticFunction.sigma 1) (n + d) + 3
 ```
 
-- `sigma_le_self_add_half_tri` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_self_add_half_tri` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_self_add_half_tri (n : ℕ) :
-    sigma 1 n ≤ n + (n / 2) * (n / 2 + 1) / 2
+OMA.A225775.sigma_le_self_add_half_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n + n / 2 * (n / 2 + 1) / 2
 ```
 
-- `antisigma_grows_past_double` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_grows_past_double` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
-    antisigma n < antisigma m
+OMA.A225775.antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
+  OMA.S_oeis_a225775.antisigma n < OMA.S_oeis_a225775.antisigma m
 ```
 
-- `equal_input_le_double` · line 103 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_le_double` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
-    (h : antisigma n = antisigma m) : m ≤ 2 * n
+OMA.A225775.equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) : m ≤ 2 * n
 ```
 
-- `odd_sigma_prime_pow_exponent` · line 110 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 123 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 136 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-- `gap_two_forces_square` · line 154 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_forces_square` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_forces_square {n : ℕ} (h : antisigma n = antisigma (n + 2)) :
-    (∃ a : ℕ, n = a * a ∨ n = 2 * a * a) ∨
-    (∃ a : ℕ, n + 2 = a * a ∨ n + 2 = 2 * a * a)
+OMA.A225775.gap_two_forces_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (∃ a, n = a * a ∨ n = 2 * a * a) ∨ ∃ a, n + 2 = a * a ∨ n + 2 = 2 * a * a
 ```
 
-- `input_le_antisigma_add_one` · line 165 · unverified · axioms unavailable
+- `OMA.A225775.input_le_antisigma_add_one` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) :
-    n ≤ antisigma n + 1
+OMA.A225775.input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) : n ≤ OMA.S_oeis_a225775.antisigma n + 1
 ```
 
-- `fiber_bound` · line 180 · unverified · axioms unavailable
+- `OMA.A225775.fiber_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fiber_bound {n k : ℕ} (h : antisigma n = k) : n ≤ k + 2
+OMA.A225775.fiber_bound {n k : ℕ} (h : OMA.S_oeis_a225775.antisigma n = k) : n ≤ k + 2
 ```
 
-- `antisigma_eq_zero_iff` · line 186 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_eq_zero_iff` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_eq_zero_iff (n : ℕ) : antisigma n = 0 ↔ n ≤ 2
+OMA.A225775.antisigma_eq_zero_iff (n : ℕ) : OMA.S_oeis_a225775.antisigma n = 0 ↔ n ≤ 2
 ```
 
-- `small_collisions_fin` · line 195 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions_fin` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions_fin : ∀ n m : Fin 103,
-    1 ≤ (n : ℕ) → 1 ≤ (m : ℕ) → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions_fin (n m : Fin 103) :
+  1 ≤ ↑n →
+    1 ≤ ↑m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma ↑n = OMA.S_oeis_a225775.antisigma ↑m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `small_collisions` · line 200 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions` · line 200 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
-    1 ≤ n → 1 ≤ m → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
+  1 ≤ n →
+    1 ≤ m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `main_small_values` · line 205 · unverified · axioms unavailable
+- `OMA.A225775.main_small_values` · line 205 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_small_values (k : ℕ) (hk : k ≤ 100) :
-    (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_small_values (k : ℕ) (hk : k ≤ 100) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-### [`triperfect.lean`](lean/unverified/triperfect.lean)
+### [`triperfect.lean`](lean/triperfect.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `OMA.A225775.consecutive_implies_repeat` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `consecutive_implies_repeat` · line 10 · unverified · axioms unavailable
-
 ```lean
-lemma consecutive_implies_repeat (k : ℕ)
-    (h : ∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) :
-    ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k
+OMA.A225775.consecutive_implies_repeat (k : ℕ)
+  (h : ∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) :
+  ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_le_tri` · line 16 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_tri` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_tri (n : ℕ) : sigma 1 n ≤ n * (n + 1) / 2
+OMA.A225775.sigma_le_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n * (n + 1) / 2
 ```
 
-- `antisigma_add_sigma` · line 24 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_add_sigma` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_add_sigma (n : ℕ) : antisigma n + sigma 1 n = n * (n + 1) / 2
+OMA.A225775.antisigma_add_sigma (n : ℕ) :
+  OMA.S_oeis_a225775.antisigma n + (ArithmeticFunction.sigma 1) n = n * (n + 1) / 2
 ```
 
-- `two_mul_tri` · line 27 · unverified · axioms unavailable
+- `OMA.A225775.two_mul_tri` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
+OMA.A225775.two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
 ```
 
-- `equal_iff_sigma_equation` · line 30 · unverified · axioms unavailable
+- `OMA.A225775.equal_iff_sigma_equation` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_iff_sigma_equation (n m : ℕ) :
-    antisigma n = antisigma m ↔
-      n * (n + 1) + 2 * sigma 1 m = m * (m + 1) + 2 * sigma 1 n
+OMA.A225775.equal_iff_sigma_equation (n m : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m ↔
+    n * (n + 1) + 2 * (ArithmeticFunction.sigma 1) m = m * (m + 1) + 2 * (ArithmeticFunction.sigma 1) n
 ```
 
-- `equal_gap_iff` · line 39 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_iff` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_iff (n d : ℕ) :
-    antisigma n = antisigma (n + d) ↔
-      2 * sigma 1 (n + d) = 2 * sigma 1 n + d * (2 * n + d + 1)
+OMA.A225775.equal_gap_iff (n d : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d) ↔
+    2 * (ArithmeticFunction.sigma 1) (n + d) = 2 * (ArithmeticFunction.sigma 1) n + d * (2 * n + d + 1)
 ```
 
-- `sigma_ge_self` · line 45 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_self` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_self (n : ℕ) : n ≤ sigma 1 n
+OMA.A225775.sigma_ge_self (n : ℕ) : n ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `sigma_ge_succ` · line 49 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_succ` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ sigma 1 n
+OMA.A225775.sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `collision_gap_bound` · line 60 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_bound` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) :
-    3 * (n + d) ≤ sigma 1 (n + d) + 3
+OMA.A225775.collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  3 * (n + d) ≤ (ArithmeticFunction.sigma 1) (n + d) + 3
 ```
 
-- `sigma_le_self_add_half_tri` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_self_add_half_tri` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_self_add_half_tri (n : ℕ) :
-    sigma 1 n ≤ n + (n / 2) * (n / 2 + 1) / 2
+OMA.A225775.sigma_le_self_add_half_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n + n / 2 * (n / 2 + 1) / 2
 ```
 
-- `antisigma_grows_past_double` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_grows_past_double` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
-    antisigma n < antisigma m
+OMA.A225775.antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
+  OMA.S_oeis_a225775.antisigma n < OMA.S_oeis_a225775.antisigma m
 ```
 
-- `equal_input_le_double` · line 103 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_le_double` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
-    (h : antisigma n = antisigma m) : m ≤ 2 * n
+OMA.A225775.equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) : m ≤ 2 * n
 ```
 
-- `odd_sigma_prime_pow_exponent` · line 110 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 123 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 136 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-- `gap_two_forces_square` · line 154 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_forces_square` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_forces_square {n : ℕ} (h : antisigma n = antisigma (n + 2)) :
-    (∃ a : ℕ, n = a * a ∨ n = 2 * a * a) ∨
-    (∃ a : ℕ, n + 2 = a * a ∨ n + 2 = 2 * a * a)
+OMA.A225775.gap_two_forces_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (∃ a, n = a * a ∨ n = 2 * a * a) ∨ ∃ a, n + 2 = a * a ∨ n + 2 = 2 * a * a
 ```
 
-- `input_le_antisigma_add_one` · line 165 · unverified · axioms unavailable
+- `OMA.A225775.input_le_antisigma_add_one` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) :
-    n ≤ antisigma n + 1
+OMA.A225775.input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) : n ≤ OMA.S_oeis_a225775.antisigma n + 1
 ```
 
-- `fiber_bound` · line 180 · unverified · axioms unavailable
+- `OMA.A225775.fiber_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fiber_bound {n k : ℕ} (h : antisigma n = k) : n ≤ k + 2
+OMA.A225775.fiber_bound {n k : ℕ} (h : OMA.S_oeis_a225775.antisigma n = k) : n ≤ k + 2
 ```
 
-- `antisigma_eq_zero_iff` · line 186 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_eq_zero_iff` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_eq_zero_iff (n : ℕ) : antisigma n = 0 ↔ n ≤ 2
+OMA.A225775.antisigma_eq_zero_iff (n : ℕ) : OMA.S_oeis_a225775.antisigma n = 0 ↔ n ≤ 2
 ```
 
-- `dyadic_reciprocal_sum_bound` · line 195 · unverified · axioms unavailable
+- `OMA.A225775.dyadic_reciprocal_sum_bound` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dyadic_reciprocal_sum_bound (n L : ℕ) :
-    ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
+OMA.A225775.dyadic_reciprocal_sum_bound (n L : ℕ) : ∑ d ∈ Finset.Ico 1 (2 ^ L), n / d ≤ L * n
 ```
 
-- `sigma_le_dyadic_bound` · line 214 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_dyadic_bound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) :
-    ArithmeticFunction.sigma 1 n ≤ L * n
+OMA.A225775.sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) : (ArithmeticFunction.sigma 1) n ≤ L * n
 ```
 
-- `collision_gap_lt_two_mul` · line 224 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_lt_two_mul` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hs : sigma 1 (n + d) ≤ L * (n + d)) :
-    d < 2 * L
+OMA.A225775.collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d))
+  (hs : (ArithmeticFunction.sigma 1) (n + d) ≤ L * (n + d)) : d < 2 * L
 ```
 
-- `equal_gap_lt_dyadic` · line 234 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_lt_dyadic` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hL : n + d < 2 ^ L) :
-    d < 2 * L
+OMA.A225775.equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) (hL : n + d < 2 ^ L) : d < 2 * L
 ```
 
-- `mod_four_mul_two` · line 240 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_mul_two` · line 240 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_mul_two (a b : ℕ) (h : (a * b) % 4 = 2) :
-    (a % 4 = 2 ∧ Odd b) ∨ (Odd a ∧ b % 4 = 2)
+OMA.A225775.mod_four_mul_two (a b : ℕ) (h : a * b % 4 = 2) : a % 4 = 2 ∧ Odd b ∨ Odd a ∧ b % 4 = 2
 ```
 
-- `sigma_prime_pow_mod_two` · line 248 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_pow_mod_two` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_pow_mod_two {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (p ^ e) % 2 = (e + 1) % 2
+OMA.A225775.sigma_prime_pow_mod_two {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (p ^ e) % 2 = (e + 1) % 2
 ```
 
-- `sigma_two_pow_odd` · line 254 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_odd` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_odd (e : ℕ) : Odd (sigma 1 (2 ^ e))
+OMA.A225775.sigma_two_pow_odd (e : ℕ) : Odd ((ArithmeticFunction.sigma 1) (2 ^ e))
 ```
 
-- `mod_four_sigma_prime_pow` · line 262 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_sigma_prime_pow` · line 262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_sigma_prime_pow {p e : ℕ} (hp : p.Prime) (h : sigma 1 (p ^ e) % 4 = 2) :
-    ∃ a : ℕ, p ^ e = p * a * a
+OMA.A225775.mod_four_sigma_prime_pow {p e : ℕ} (hp : Nat.Prime p) (h : (ArithmeticFunction.sigma 1) (p ^ e) % 4 = 2) :
+  ∃ a, p ^ e = p * a * a
 ```
 
-- `prime_square_mul_square` · line 277 · unverified · axioms unavailable
+- `OMA.A225775.prime_square_mul_square` · line 277 · verified · axioms `propext`
 
 ```lean
-lemma prime_square_mul_square {n m : ℕ}
-    (hn : ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a))
-    (hm : ∃ a : ℕ, m = a * a ∨ m = 2 * a * a) :
-    ∃ p a : ℕ, p.Prime ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
+OMA.A225775.prime_square_mul_square {n m : ℕ} (hn : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a))
+  (hm : ∃ a, m = a * a ∨ m = 2 * a * a) : ∃ p a, Nat.Prime p ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
 ```
 
-- `sigma_mod_four_two_prime_square` · line 287 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_four_two_prime_square` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_four_two_prime_square (n : ℕ) (h : sigma 1 n % 4 = 2) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.sigma_mod_four_two_prime_square (n : ℕ) (h : (ArithmeticFunction.sigma 1) n % 4 = 2) :
+  ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `gap_four_prime_square` · line 301 · unverified · axioms unavailable
+- `OMA.A225775.gap_four_prime_square` · line 301 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_four_prime_square {n : ℕ} (h : antisigma n = antisigma (n + 4))
-    (hσ : sigma 1 (n + 4) % 4 = 0) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.gap_four_prime_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 4))
+  (hσ : (ArithmeticFunction.sigma 1) (n + 4) % 4 = 0) : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `equal_input_near` · line 308 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_near` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (h : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L) :
-    n < m + 2 * L ∧ m < n + 2 * L
+OMA.A225775.equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L) :
+  n < m + 2 * L ∧ m < n + 2 * L
 ```
 
-- `disproof_of_finite_window` · line 328 · unverified · axioms unavailable
+- `OMA.A225775.disproof_of_finite_window` · line 328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (hne : n ≠ m) (heq : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L)
-    (hcheck : ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
-      antisigma x ≠ antisigma n ∨ antisigma (x + 1) ≠ antisigma n) :
-    ¬ (∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k))
+OMA.A225775.disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m) (hne : n ≠ m)
+  (heq : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L)
+  (hcheck :
+    ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
+      OMA.S_oeis_a225775.antisigma x ≠ OMA.S_oeis_a225775.antisigma n ∨
+        OMA.S_oeis_a225775.antisigma (x + 1) ≠ OMA.S_oeis_a225775.antisigma n) :
+  ¬∀ (k : ℕ),
+      (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+        ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_two_pow_add_one` · line 344 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_add_one` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_add_one (e : ℕ) : sigma 1 (2 ^ e) + 1 = 2 * 2 ^ e
+OMA.A225775.sigma_two_pow_add_one (e : ℕ) : (ArithmeticFunction.sigma 1) (2 ^ e) + 1 = 2 * 2 ^ e
 ```
 
-- `prime_consecutive_only_five` · line 353 · unverified · axioms unavailable
+- `OMA.A225775.prime_consecutive_only_five` · line 353 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_consecutive_only_five {p : ℕ} (hp : p.Prime)
-    (h : antisigma p = antisigma (p + 1)) : p = 5
+OMA.A225775.prime_consecutive_only_five {p : ℕ} (hp : Nat.Prime p)
+  (h : OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 1)) : p = 5
 ```
 
-- `small_collisions_fin` · line 428 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions_fin` · line 428 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions_fin : ∀ n m : Fin 103,
-    1 ≤ (n : ℕ) → 1 ≤ (m : ℕ) → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions_fin (n m : Fin 103) :
+  1 ≤ ↑n →
+    1 ≤ ↑m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma ↑n = OMA.S_oeis_a225775.antisigma ↑m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `small_collisions` · line 433 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions` · line 433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
-    1 ≤ n → 1 ≤ m → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
+  1 ≤ n →
+    1 ≤ m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `main_small_values` · line 438 · unverified · axioms unavailable
+- `OMA.A225775.main_small_values` · line 438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_small_values (k : ℕ) (hk : k ≤ 100) :
-    (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_small_values (k : ℕ) (hk : k ≤ 100) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `main_of_no_far_collisions` · line 454 · unverified · axioms unavailable
+- `OMA.A225775.main_of_no_far_collisions` · line 454 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_of_no_far_collisions
-    (hfar : ∀ n d : ℕ, 1 ≤ n → 2 ≤ d → antisigma n ≠ antisigma (n + d)) :
-    ∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_of_no_far_collisions
+  (hfar : ∀ (n d : ℕ), 1 ≤ n → 2 ≤ d → OMA.S_oeis_a225775.antisigma n ≠ OMA.S_oeis_a225775.antisigma (n + d)) (k : ℕ) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_four_mul_prime` · line 475 · unverified · axioms unavailable
+- `OMA.A225775.sigma_four_mul_prime` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_four_mul_prime {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (4 * p) = 7 * (p + 1)
+OMA.A225775.sigma_four_mul_prime {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (4 * p) = 7 * (p + 1)
 ```
 
-- `four_prime_gap_four_iff` · line 487 · unverified · axioms unavailable
+- `OMA.A225775.four_prime_gap_four_iff` · line 487 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma four_prime_gap_four_iff {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    antisigma (4 * p) = antisigma (4 * p + 4) ↔
-      4 * sigma 1 (4 * p + 4) + 24 = 23 * (4 * p + 4)
+OMA.A225775.four_prime_gap_four_iff {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  OMA.S_oeis_a225775.antisigma (4 * p) = OMA.S_oeis_a225775.antisigma (4 * p + 4) ↔
+    4 * (ArithmeticFunction.sigma 1) (4 * p + 4) + 24 = 23 * (4 * p + 4)
 ```
 
-- `prime_gap_two_iff` · line 493 · unverified · axioms unavailable
+- `OMA.A225775.prime_gap_two_iff` · line 493 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_gap_two_iff {p : ℕ} (hp : p.Prime) :
-    antisigma p = antisigma (p + 2) ↔ sigma 1 (p + 2) + 2 = 3 * (p + 2)
+OMA.A225775.prime_gap_two_iff {p : ℕ} (hp : Nat.Prime p) :
+  OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 2) ↔
+    (ArithmeticFunction.sigma 1) (p + 2) + 2 = 3 * (p + 2)
 ```
 
-- `even_gap_power_two_divisibility` · line 500 · unverified · axioms unavailable
+- `OMA.A225775.even_gap_power_two_divisibility` · line 500 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_gap_power_two_divisibility {n d r : ℕ} (hd : Even d)
-    (hnσ : 2 ^ r ∣ sigma 1 n) (hmσ : 2 ^ r ∣ sigma 1 (n + d))
-    (h : antisigma n = antisigma (n + d)) : 2 ^ (r + 1) ∣ d
+OMA.A225775.even_gap_power_two_divisibility {n d r : ℕ} (hd : Even d) (hnσ : 2 ^ r ∣ (ArithmeticFunction.sigma 1) n)
+  (hmσ : 2 ^ r ∣ (ArithmeticFunction.sigma 1) (n + d))
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) : 2 ^ (r + 1) ∣ d
 ```
 
-- `even_gap_sigma_obstruction` · line 516 · unverified · axioms unavailable
+- `OMA.A225775.even_gap_sigma_obstruction` · line 516 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_gap_sigma_obstruction {n d r : ℕ} (hd : Even d)
-    (hnot : ¬ 2 ^ (r + 1) ∣ d) (h : antisigma n = antisigma (n + d)) :
-    ¬ 2 ^ r ∣ sigma 1 n ∨ ¬ 2 ^ r ∣ sigma 1 (n + d)
+OMA.A225775.even_gap_sigma_obstruction {n d r : ℕ} (hd : Even d) (hnot : ¬2 ^ (r + 1) ∣ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  ¬2 ^ r ∣ (ArithmeticFunction.sigma 1) n ∨ ¬2 ^ r ∣ (ArithmeticFunction.sigma 1) (n + d)
 ```
 
-- `collision_larger_not_abundant` · line 524 · unverified · axioms unavailable
+- `OMA.A225775.collision_larger_not_abundant` · line 524 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_larger_not_abundant {n m : ℕ} (hn : 1 ≤ n) (hnm : n < m)
-    (h : antisigma n = antisigma m) (hmσ : sigma 1 m ≤ 2 * m) :
-    (n = 1 ∧ m = 2) ∨ (n = 5 ∧ m = 6)
+OMA.A225775.collision_larger_not_abundant {n m : ℕ} (hn : 1 ≤ n) (hnm : n < m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hmσ : (ArithmeticFunction.sigma 1) m ≤ 2 * m) :
+  n = 1 ∧ m = 2 ∨ n = 5 ∧ m = 6
 ```
 
-- `sigma_prime_power_le` · line 557 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_power_le` · line 557 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_power_le {p e : ℕ} (hp : p.Prime) :
-    sigma 1 (p ^ e) + 1 ≤ 2 * p ^ e
+OMA.A225775.sigma_prime_power_le {p e : ℕ} (hp : Nat.Prime p) : (ArithmeticFunction.sigma 1) (p ^ e) + 1 ≤ 2 * p ^ e
 ```
 
-- `prime_power_collision` · line 569 · unverified · axioms unavailable
+- `OMA.A225775.prime_power_collision` · line 569 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_power_collision {n p e : ℕ} (hn : 1 ≤ n) (hp : p.Prime)
-    (hnm : n < p ^ e) (h : antisigma n = antisigma (p ^ e)) :
-    n = 1 ∧ p ^ e = 2
+OMA.A225775.prime_power_collision {n p e : ℕ} (hn : 1 ≤ n) (hp : Nat.Prime p) (hnm : n < p ^ e)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (p ^ e)) : n = 1 ∧ p ^ e = 2
 ```
 
-- `prime_add_one_dvd_odd_sigma` · line 584 · unverified · axioms unavailable
+- `OMA.A225775.prime_add_one_dvd_odd_sigma` · line 584 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_add_one_dvd_odd_sigma (p k : ℕ) :
-    p + 1 ∣ ∑ i ∈ Finset.range (2 * k + 2), p ^ i
+OMA.A225775.prime_add_one_dvd_odd_sigma (p k : ℕ) : p + 1 ∣ ∑ i ∈ Finset.range (2 * k + 2), p ^ i
 ```
 
-- `odd_square_mod_eight` · line 597 · unverified · axioms unavailable
+- `OMA.A225775.odd_square_mod_eight` · line 597 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_square_mod_eight {p : ℕ} (hp : Odd p) : p ^ 2 % 8 = 1
+OMA.A225775.odd_square_mod_eight {p : ℕ} (hp : Odd p) : p ^ 2 % 8 = 1
 ```
 
-- `odd_power_mod_eight` · line 603 · unverified · axioms unavailable
+- `OMA.A225775.odd_power_mod_eight` · line 603 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_power_mod_eight {p k : ℕ} (hp : Odd p) :
-    p ^ (2 * k + 1) % 8 = p % 8
+OMA.A225775.odd_power_mod_eight {p k : ℕ} (hp : Odd p) : p ^ (2 * k + 1) % 8 = p % 8
 ```
 
-- `sigma_odd_prime_power_residue` · line 609 · unverified · axioms unavailable
+- `OMA.A225775.sigma_odd_prime_power_residue` · line 609 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_odd_prime_power_residue {p e : ℕ} (hp : p.Prime) (hodd : Odd (p ^ e)) :
-    SigmaOddResidue (p ^ e) (sigma 1 (p ^ e))
+OMA.A225775.sigma_odd_prime_power_residue {p e : ℕ} (hp : Nat.Prime p) (hodd : Odd (p ^ e)) :
+  OMA.A225775.SigmaOddResidue (p ^ e) ((ArithmeticFunction.sigma 1) (p ^ e))
 ```
 
-- `sigmaOddResidue_mod` · line 644 · unverified · axioms unavailable
+- `OMA.A225775.sigmaOddResidue_mod` · line 644 · verified · axioms `propext`
 
 ```lean
-lemma sigmaOddResidue_mod (n s : ℕ) :
-    SigmaOddResidue n s ↔ SigmaOddResidue (n % 8) (s % 8)
+OMA.A225775.sigmaOddResidue_mod (n s : ℕ) :
+  OMA.A225775.SigmaOddResidue n s ↔ OMA.A225775.SigmaOddResidue (n % 8) (s % 8)
 ```
 
-- `sigmaOddResidue_mul_fin` · line 652 · unverified · axioms unavailable
+- `OMA.A225775.sigmaOddResidue_mul_fin` · line 652 · verified · axioms none
 
 ```lean
-lemma sigmaOddResidue_mul_fin : ∀ a b s t : Fin 8,
-    SigmaOddResidue a s → SigmaOddResidue b t →
-      SigmaOddResidue ((a : ℕ) * b) ((s : ℕ) * t)
+OMA.A225775.sigmaOddResidue_mul_fin (a b s t : Fin 8) :
+  OMA.A225775.SigmaOddResidue ↑a ↑s →
+    OMA.A225775.SigmaOddResidue ↑b ↑t → OMA.A225775.SigmaOddResidue (↑a * ↑b) (↑s * ↑t)
 ```
 
-- `sigmaOddResidue_mul` · line 658 · unverified · axioms unavailable
+- `OMA.A225775.sigmaOddResidue_mul` · line 658 · verified · axioms `propext`
 
 ```lean
-lemma sigmaOddResidue_mul {a b s t : ℕ} (ha : SigmaOddResidue a s)
-    (hb : SigmaOddResidue b t) : SigmaOddResidue (a * b) (s * t)
+OMA.A225775.sigmaOddResidue_mul {a b s t : ℕ} (ha : OMA.A225775.SigmaOddResidue a s)
+  (hb : OMA.A225775.SigmaOddResidue b t) : OMA.A225775.SigmaOddResidue (a * b) (s * t)
 ```
 
-- `sigma_odd_residue` · line 668 · unverified · axioms unavailable
+- `OMA.A225775.sigma_odd_residue` · line 668 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_odd_residue (n : ℕ) (hn : Odd n) : SigmaOddResidue n (sigma 1 n)
+OMA.A225775.sigma_odd_residue (n : ℕ) (hn : Odd n) : OMA.A225775.SigmaOddResidue n ((ArithmeticFunction.sigma 1) n)
 ```
 
-- `sigma_mod_eight_of_seven` · line 677 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_eight_of_seven` · line 677 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_eight_of_seven {n : ℕ} (hn : n % 8 = 7) : sigma 1 n % 8 = 0
+OMA.A225775.sigma_mod_eight_of_seven {n : ℕ} (hn : n % 8 = 7) : (ArithmeticFunction.sigma 1) n % 8 = 0
 ```
 
-- `gap_two_mod_eight` · line 684 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_mod_eight` · line 684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_mod_eight {n : ℕ} (hn : (n + 2) % 8 = 1)
-    (h : antisigma n = antisigma (n + 2)) : sigma 1 (n + 2) % 8 = 1
+OMA.A225775.gap_two_mod_eight {n : ℕ} (hn : (n + 2) % 8 = 1)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (ArithmeticFunction.sigma 1) (n + 2) % 8 = 1
 ```
 
-- `sigma_le_add_three_prime` · line 692 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_add_three_prime` · line 692 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_add_three_prime {n : ℕ} (hn : 5 ≤ n)
-    (hs : sigma 1 n ≤ n + 3) : n.Prime
+OMA.A225775.sigma_le_add_three_prime {n : ℕ} (hn : 5 ≤ n) (hs : (ArithmeticFunction.sigma 1) n ≤ n + 3) : Nat.Prime n
 ```
 
-- `low_abundance_far_collision` · line 722 · unverified · axioms unavailable
+- `OMA.A225775.low_abundance_far_collision` · line 722 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma low_abundance_far_collision {n d : ℕ} (hn : 5 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hs : sigma 1 (n + d) ≤ 3 * (n + d)) :
-    d = 2 ∧ n.Prime ∧ sigma 1 (n + d) + 2 = 3 * (n + d)
+OMA.A225775.low_abundance_far_collision {n d : ℕ} (hn : 5 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d))
+  (hs : (ArithmeticFunction.sigma 1) (n + d) ≤ 3 * (n + d)) :
+  d = 2 ∧ Nat.Prime n ∧ (ArithmeticFunction.sigma 1) (n + d) + 2 = 3 * (n + d)
 ```
 
-- `triperfect_no_far_collision` · line 739 · unverified · axioms unavailable
+- `OMA.A225775.triperfect_no_far_collision` · line 739 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma triperfect_no_far_collision {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (hs : sigma 1 (n + d) = 3 * (n + d)) : antisigma n ≠ antisigma (n + d)
+OMA.A225775.triperfect_no_far_collision {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (hs : (ArithmeticFunction.sigma 1) (n + d) = 3 * (n + d)) :
+  OMA.S_oeis_a225775.antisigma n ≠ OMA.S_oeis_a225775.antisigma (n + d)
 ```
-
-### [`valuation.lean`](lean/unverified/valuation.lean)
 
-**unverified — fails.**
+### [`valuation.lean`](lean/valuation.lean)
 
-First error
+**verified.**
 
-> unknown module prefix 'Plausible'
+- `OMA.A225775.consecutive_implies_repeat` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-- `consecutive_implies_repeat` · line 10 · unverified · axioms unavailable
-
 ```lean
-lemma consecutive_implies_repeat (k : ℕ)
-    (h : ∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) :
-    ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k
+OMA.A225775.consecutive_implies_repeat (k : ℕ)
+  (h : ∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) :
+  ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_le_tri` · line 16 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_tri` · line 16 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_tri (n : ℕ) : sigma 1 n ≤ n * (n + 1) / 2
+OMA.A225775.sigma_le_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n * (n + 1) / 2
 ```
 
-- `antisigma_add_sigma` · line 24 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_add_sigma` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_add_sigma (n : ℕ) : antisigma n + sigma 1 n = n * (n + 1) / 2
+OMA.A225775.antisigma_add_sigma (n : ℕ) :
+  OMA.S_oeis_a225775.antisigma n + (ArithmeticFunction.sigma 1) n = n * (n + 1) / 2
 ```
 
-- `two_mul_tri` · line 27 · unverified · axioms unavailable
+- `OMA.A225775.two_mul_tri` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
+OMA.A225775.two_mul_tri (n : ℕ) : 2 * (n * (n + 1) / 2) = n * (n + 1)
 ```
 
-- `equal_iff_sigma_equation` · line 30 · unverified · axioms unavailable
+- `OMA.A225775.equal_iff_sigma_equation` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_iff_sigma_equation (n m : ℕ) :
-    antisigma n = antisigma m ↔
-      n * (n + 1) + 2 * sigma 1 m = m * (m + 1) + 2 * sigma 1 n
+OMA.A225775.equal_iff_sigma_equation (n m : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m ↔
+    n * (n + 1) + 2 * (ArithmeticFunction.sigma 1) m = m * (m + 1) + 2 * (ArithmeticFunction.sigma 1) n
 ```
 
-- `equal_gap_iff` · line 39 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_iff` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_iff (n d : ℕ) :
-    antisigma n = antisigma (n + d) ↔
-      2 * sigma 1 (n + d) = 2 * sigma 1 n + d * (2 * n + d + 1)
+OMA.A225775.equal_gap_iff (n d : ℕ) :
+  OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d) ↔
+    2 * (ArithmeticFunction.sigma 1) (n + d) = 2 * (ArithmeticFunction.sigma 1) n + d * (2 * n + d + 1)
 ```
 
-- `sigma_ge_self` · line 45 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_self` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_self (n : ℕ) : n ≤ sigma 1 n
+OMA.A225775.sigma_ge_self (n : ℕ) : n ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `sigma_ge_succ` · line 49 · unverified · axioms unavailable
+- `OMA.A225775.sigma_ge_succ` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ sigma 1 n
+OMA.A225775.sigma_ge_succ {n : ℕ} (hn : 2 ≤ n) : n + 1 ≤ (ArithmeticFunction.sigma 1) n
 ```
 
-- `collision_gap_bound` · line 60 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_bound` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
-    (h : antisigma n = antisigma (n + d)) :
-    3 * (n + d) ≤ sigma 1 (n + d) + 3
+OMA.A225775.collision_gap_bound {n d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  3 * (n + d) ≤ (ArithmeticFunction.sigma 1) (n + d) + 3
 ```
 
-- `sigma_le_self_add_half_tri` · line 69 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_self_add_half_tri` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_self_add_half_tri (n : ℕ) :
-    sigma 1 n ≤ n + (n / 2) * (n / 2 + 1) / 2
+OMA.A225775.sigma_le_self_add_half_tri (n : ℕ) : (ArithmeticFunction.sigma 1) n ≤ n + n / 2 * (n / 2 + 1) / 2
 ```
 
-- `antisigma_grows_past_double` · line 83 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_grows_past_double` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
-    antisigma n < antisigma m
+OMA.A225775.antisigma_grows_past_double {n m : ℕ} (hn : 1 ≤ n) (hm : 2 * n < m) :
+  OMA.S_oeis_a225775.antisigma n < OMA.S_oeis_a225775.antisigma m
 ```
 
-- `equal_input_le_double` · line 103 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_le_double` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
-    (h : antisigma n = antisigma m) : m ≤ 2 * n
+OMA.A225775.equal_input_le_double {n m : ℕ} (hn : 1 ≤ n)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) : m ≤ 2 * n
 ```
 
-- `odd_sigma_prime_pow_exponent` · line 110 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_prime_pow_exponent` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_prime_pow_exponent {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2)
-    (h : Odd (sigma 1 (p ^ e))) : Even e
+OMA.A225775.odd_sigma_prime_pow_exponent {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2)
+  (h : Odd ((ArithmeticFunction.sigma 1) (p ^ e))) : Even e
 ```
 
-- `power_square_or_twice` · line 123 · unverified · axioms unavailable
+- `OMA.A225775.power_square_or_twice` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) :
-    ∃ a : ℕ, p ^ e = a * a ∨ p ^ e = 2 * a * a
+OMA.A225775.power_square_or_twice (p e : ℕ) (h : p = 2 ∨ Even e) : ∃ a, p ^ e = a * a ∨ p ^ e = 2 * a * a
 ```
 
-- `odd_sigma_square_or_twice` · line 136 · unverified · axioms unavailable
+- `OMA.A225775.odd_sigma_square_or_twice` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_sigma_square_or_twice (n : ℕ) (h : Odd (sigma 1 n)) :
-    ∃ a : ℕ, n = a * a ∨ n = 2 * a * a
+OMA.A225775.odd_sigma_square_or_twice (n : ℕ) (h : Odd ((ArithmeticFunction.sigma 1) n)) :
+  ∃ a, n = a * a ∨ n = 2 * a * a
 ```
 
-- `gap_two_forces_square` · line 154 · unverified · axioms unavailable
+- `OMA.A225775.gap_two_forces_square` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_two_forces_square {n : ℕ} (h : antisigma n = antisigma (n + 2)) :
-    (∃ a : ℕ, n = a * a ∨ n = 2 * a * a) ∨
-    (∃ a : ℕ, n + 2 = a * a ∨ n + 2 = 2 * a * a)
+OMA.A225775.gap_two_forces_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 2)) :
+  (∃ a, n = a * a ∨ n = 2 * a * a) ∨ ∃ a, n + 2 = a * a ∨ n + 2 = 2 * a * a
 ```
 
-- `input_le_antisigma_add_one` · line 165 · unverified · axioms unavailable
+- `OMA.A225775.input_le_antisigma_add_one` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) :
-    n ≤ antisigma n + 1
+OMA.A225775.input_le_antisigma_add_one {n : ℕ} (hn : 3 ≤ n) : n ≤ OMA.S_oeis_a225775.antisigma n + 1
 ```
 
-- `fiber_bound` · line 180 · unverified · axioms unavailable
+- `OMA.A225775.fiber_bound` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fiber_bound {n k : ℕ} (h : antisigma n = k) : n ≤ k + 2
+OMA.A225775.fiber_bound {n k : ℕ} (h : OMA.S_oeis_a225775.antisigma n = k) : n ≤ k + 2
 ```
 
-- `antisigma_eq_zero_iff` · line 186 · unverified · axioms unavailable
+- `OMA.A225775.antisigma_eq_zero_iff` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma antisigma_eq_zero_iff (n : ℕ) : antisigma n = 0 ↔ n ≤ 2
+OMA.A225775.antisigma_eq_zero_iff (n : ℕ) : OMA.S_oeis_a225775.antisigma n = 0 ↔ n ≤ 2
 ```
 
-- `dyadic_reciprocal_sum_bound` · line 195 · unverified · axioms unavailable
+- `OMA.A225775.dyadic_reciprocal_sum_bound` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dyadic_reciprocal_sum_bound (n L : ℕ) :
-    ∑ d ∈ Ico 1 (2 ^ L), n / d ≤ L * n
+OMA.A225775.dyadic_reciprocal_sum_bound (n L : ℕ) : ∑ d ∈ Finset.Ico 1 (2 ^ L), n / d ≤ L * n
 ```
 
-- `sigma_le_dyadic_bound` · line 214 · unverified · axioms unavailable
+- `OMA.A225775.sigma_le_dyadic_bound` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) :
-    ArithmeticFunction.sigma 1 n ≤ L * n
+OMA.A225775.sigma_le_dyadic_bound {n L : ℕ} (hn : n < 2 ^ L) : (ArithmeticFunction.sigma 1) n ≤ L * n
 ```
 
-- `collision_gap_lt_two_mul` · line 224 · unverified · axioms unavailable
+- `OMA.A225775.collision_gap_lt_two_mul` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hs : sigma 1 (n + d) ≤ L * (n + d)) :
-    d < 2 * L
+OMA.A225775.collision_gap_lt_two_mul {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d))
+  (hs : (ArithmeticFunction.sigma 1) (n + d) ≤ L * (n + d)) : d < 2 * L
 ```
 
-- `equal_gap_lt_dyadic` · line 234 · unverified · axioms unavailable
+- `OMA.A225775.equal_gap_lt_dyadic` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
-    (h : antisigma n = antisigma (n + d)) (hL : n + d < 2 ^ L) :
-    d < 2 * L
+OMA.A225775.equal_gap_lt_dyadic {n d L : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) (hL : n + d < 2 ^ L) : d < 2 * L
 ```
 
-- `mod_four_mul_two` · line 240 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_mul_two` · line 240 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_mul_two (a b : ℕ) (h : (a * b) % 4 = 2) :
-    (a % 4 = 2 ∧ Odd b) ∨ (Odd a ∧ b % 4 = 2)
+OMA.A225775.mod_four_mul_two (a b : ℕ) (h : a * b % 4 = 2) : a % 4 = 2 ∧ Odd b ∨ Odd a ∧ b % 4 = 2
 ```
 
-- `sigma_prime_pow_mod_two` · line 248 · unverified · axioms unavailable
+- `OMA.A225775.sigma_prime_pow_mod_two` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_prime_pow_mod_two {p e : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (p ^ e) % 2 = (e + 1) % 2
+OMA.A225775.sigma_prime_pow_mod_two {p e : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (p ^ e) % 2 = (e + 1) % 2
 ```
 
-- `sigma_two_pow_odd` · line 254 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_odd` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_odd (e : ℕ) : Odd (sigma 1 (2 ^ e))
+OMA.A225775.sigma_two_pow_odd (e : ℕ) : Odd ((ArithmeticFunction.sigma 1) (2 ^ e))
 ```
 
-- `mod_four_sigma_prime_pow` · line 262 · unverified · axioms unavailable
+- `OMA.A225775.mod_four_sigma_prime_pow` · line 262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mod_four_sigma_prime_pow {p e : ℕ} (hp : p.Prime) (h : sigma 1 (p ^ e) % 4 = 2) :
-    ∃ a : ℕ, p ^ e = p * a * a
+OMA.A225775.mod_four_sigma_prime_pow {p e : ℕ} (hp : Nat.Prime p) (h : (ArithmeticFunction.sigma 1) (p ^ e) % 4 = 2) :
+  ∃ a, p ^ e = p * a * a
 ```
 
-- `prime_square_mul_square` · line 277 · unverified · axioms unavailable
+- `OMA.A225775.prime_square_mul_square` · line 277 · verified · axioms `propext`
 
 ```lean
-lemma prime_square_mul_square {n m : ℕ}
-    (hn : ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a))
-    (hm : ∃ a : ℕ, m = a * a ∨ m = 2 * a * a) :
-    ∃ p a : ℕ, p.Prime ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
+OMA.A225775.prime_square_mul_square {n m : ℕ} (hn : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a))
+  (hm : ∃ a, m = a * a ∨ m = 2 * a * a) : ∃ p a, Nat.Prime p ∧ (n * m = p * a * a ∨ n * m = 2 * p * a * a)
 ```
 
-- `sigma_mod_four_two_prime_square` · line 287 · unverified · axioms unavailable
+- `OMA.A225775.sigma_mod_four_two_prime_square` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_mod_four_two_prime_square (n : ℕ) (h : sigma 1 n % 4 = 2) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.sigma_mod_four_two_prime_square (n : ℕ) (h : (ArithmeticFunction.sigma 1) n % 4 = 2) :
+  ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `gap_four_prime_square` · line 301 · unverified · axioms unavailable
+- `OMA.A225775.gap_four_prime_square` · line 301 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma gap_four_prime_square {n : ℕ} (h : antisigma n = antisigma (n + 4))
-    (hσ : sigma 1 (n + 4) % 4 = 0) :
-    ∃ p a : ℕ, p.Prime ∧ (n = p * a * a ∨ n = 2 * p * a * a)
+OMA.A225775.gap_four_prime_square {n : ℕ} (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + 4))
+  (hσ : (ArithmeticFunction.sigma 1) (n + 4) % 4 = 0) : ∃ p a, Nat.Prime p ∧ (n = p * a * a ∨ n = 2 * p * a * a)
 ```
 
-- `equal_input_near` · line 308 · unverified · axioms unavailable
+- `OMA.A225775.equal_input_near` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (h : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L) :
-    n < m + 2 * L ∧ m < n + 2 * L
+OMA.A225775.equal_input_near {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L) :
+  n < m + 2 * L ∧ m < n + 2 * L
 ```
 
-- `disproof_of_finite_window` · line 328 · unverified · axioms unavailable
+- `OMA.A225775.disproof_of_finite_window` · line 328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
-    (hne : n ≠ m) (heq : antisigma n = antisigma m) (hL : 2 * n < 2 ^ L)
-    (hcheck : ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
-      antisigma x ≠ antisigma n ∨ antisigma (x + 1) ≠ antisigma n) :
-    ¬ (∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k))
+OMA.A225775.disproof_of_finite_window {n m L : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m) (hne : n ≠ m)
+  (heq : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m) (hL : 2 * n < 2 ^ L)
+  (hcheck :
+    ∀ x ∈ Finset.Ico (n - 2 * L + 1) (n + 2 * L),
+      OMA.S_oeis_a225775.antisigma x ≠ OMA.S_oeis_a225775.antisigma n ∨
+        OMA.S_oeis_a225775.antisigma (x + 1) ≠ OMA.S_oeis_a225775.antisigma n) :
+  ¬∀ (k : ℕ),
+      (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+        ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_two_pow_add_one` · line 344 · unverified · axioms unavailable
+- `OMA.A225775.sigma_two_pow_add_one` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_two_pow_add_one (e : ℕ) : sigma 1 (2 ^ e) + 1 = 2 * 2 ^ e
+OMA.A225775.sigma_two_pow_add_one (e : ℕ) : (ArithmeticFunction.sigma 1) (2 ^ e) + 1 = 2 * 2 ^ e
 ```
 
-- `prime_consecutive_only_five` · line 353 · unverified · axioms unavailable
+- `OMA.A225775.prime_consecutive_only_five` · line 353 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_consecutive_only_five {p : ℕ} (hp : p.Prime)
-    (h : antisigma p = antisigma (p + 1)) : p = 5
+OMA.A225775.prime_consecutive_only_five {p : ℕ} (hp : Nat.Prime p)
+  (h : OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 1)) : p = 5
 ```
 
-- `small_collisions_fin` · line 428 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions_fin` · line 428 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions_fin : ∀ n m : Fin 103,
-    1 ≤ (n : ℕ) → 1 ≤ (m : ℕ) → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions_fin (n m : Fin 103) :
+  1 ≤ ↑n →
+    1 ≤ ↑m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma ↑n = OMA.S_oeis_a225775.antisigma ↑m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `small_collisions` · line 433 · unverified · axioms unavailable
+- `OMA.A225775.small_collisions` · line 433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
-    1 ≤ n → 1 ≤ m → n ≠ m → antisigma n = antisigma m →
-    (n = 1 ∧ m = 2) ∨ (n = 2 ∧ m = 1) ∨ (n = 5 ∧ m = 6) ∨ (n = 6 ∧ m = 5)
+OMA.A225775.small_collisions (n m : ℕ) (hn : n ≤ 102) (hm : m ≤ 102) :
+  1 ≤ n →
+    1 ≤ m →
+      n ≠ m →
+        OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma m →
+          n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 5 ∧ m = 6 ∨ n = 6 ∧ m = 5
 ```
 
-- `main_small_values` · line 438 · unverified · axioms unavailable
+- `OMA.A225775.main_small_values` · line 438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_small_values (k : ℕ) (hk : k ≤ 100) :
-    (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_small_values (k : ℕ) (hk : k ≤ 100) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `main_of_no_far_collisions` · line 454 · unverified · axioms unavailable
+- `OMA.A225775.main_of_no_far_collisions` · line 454 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma main_of_no_far_collisions
-    (hfar : ∀ n d : ℕ, 1 ≤ n → 2 ≤ d → antisigma n ≠ antisigma (n + d)) :
-    ∀ k : ℕ, (∃ x : ℕ, 1 ≤ x ∧ antisigma x = k ∧ antisigma (x + 1) = k) ↔
-      (∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ antisigma n = k ∧ antisigma m = k)
+OMA.A225775.main_of_no_far_collisions
+  (hfar : ∀ (n d : ℕ), 1 ≤ n → 2 ≤ d → OMA.S_oeis_a225775.antisigma n ≠ OMA.S_oeis_a225775.antisigma (n + d)) (k : ℕ) :
+  (∃ x, 1 ≤ x ∧ OMA.S_oeis_a225775.antisigma x = k ∧ OMA.S_oeis_a225775.antisigma (x + 1) = k) ↔
+    ∃ n m, 1 ≤ n ∧ 1 ≤ m ∧ n ≠ m ∧ OMA.S_oeis_a225775.antisigma n = k ∧ OMA.S_oeis_a225775.antisigma m = k
 ```
 
-- `sigma_four_mul_prime` · line 475 · unverified · axioms unavailable
+- `OMA.A225775.sigma_four_mul_prime` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sigma_four_mul_prime {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    sigma 1 (4 * p) = 7 * (p + 1)
+OMA.A225775.sigma_four_mul_prime {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  (ArithmeticFunction.sigma 1) (4 * p) = 7 * (p + 1)
 ```
 
-- `four_prime_gap_four_iff` · line 487 · unverified · axioms unavailable
+- `OMA.A225775.four_prime_gap_four_iff` · line 487 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma four_prime_gap_four_iff {p : ℕ} (hp : p.Prime) (hp₂ : p ≠ 2) :
-    antisigma (4 * p) = antisigma (4 * p + 4) ↔
-      4 * sigma 1 (4 * p + 4) + 24 = 23 * (4 * p + 4)
+OMA.A225775.four_prime_gap_four_iff {p : ℕ} (hp : Nat.Prime p) (hp₂ : p ≠ 2) :
+  OMA.S_oeis_a225775.antisigma (4 * p) = OMA.S_oeis_a225775.antisigma (4 * p + 4) ↔
+    4 * (ArithmeticFunction.sigma 1) (4 * p + 4) + 24 = 23 * (4 * p + 4)
 ```
 
-- `prime_gap_two_iff` · line 493 · unverified · axioms unavailable
+- `OMA.A225775.prime_gap_two_iff` · line 493 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_gap_two_iff {p : ℕ} (hp : p.Prime) :
-    antisigma p = antisigma (p + 2) ↔ sigma 1 (p + 2) + 2 = 3 * (p + 2)
+OMA.A225775.prime_gap_two_iff {p : ℕ} (hp : Nat.Prime p) :
+  OMA.S_oeis_a225775.antisigma p = OMA.S_oeis_a225775.antisigma (p + 2) ↔
+    (ArithmeticFunction.sigma 1) (p + 2) + 2 = 3 * (p + 2)
 ```
 
-- `even_gap_power_two_divisibility` · line 500 · unverified · axioms unavailable
+- `OMA.A225775.even_gap_power_two_divisibility` · line 500 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_gap_power_two_divisibility {n d r : ℕ} (hd : Even d)
-    (hnσ : 2 ^ r ∣ sigma 1 n) (hmσ : 2 ^ r ∣ sigma 1 (n + d))
-    (h : antisigma n = antisigma (n + d)) : 2 ^ (r + 1) ∣ d
+OMA.A225775.even_gap_power_two_divisibility {n d r : ℕ} (hd : Even d) (hnσ : 2 ^ r ∣ (ArithmeticFunction.sigma 1) n)
+  (hmσ : 2 ^ r ∣ (ArithmeticFunction.sigma 1) (n + d))
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) : 2 ^ (r + 1) ∣ d
 ```
 
-- `even_gap_sigma_obstruction` · line 516 · unverified · axioms unavailable
+- `OMA.A225775.even_gap_sigma_obstruction` · line 516 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma even_gap_sigma_obstruction {n d r : ℕ} (hd : Even d)
-    (hnot : ¬ 2 ^ (r + 1) ∣ d) (h : antisigma n = antisigma (n + d)) :
-    ¬ 2 ^ r ∣ sigma 1 n ∨ ¬ 2 ^ r ∣ sigma 1 (n + d)
+OMA.A225775.even_gap_sigma_obstruction {n d r : ℕ} (hd : Even d) (hnot : ¬2 ^ (r + 1) ∣ d)
+  (h : OMA.S_oeis_a225775.antisigma n = OMA.S_oeis_a225775.antisigma (n + d)) :
+  ¬2 ^ r ∣ (ArithmeticFunction.sigma 1) n ∨ ¬2 ^ r ∣ (ArithmeticFunction.sigma 1) (n + d)
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a225775.lean`](unfiled/oeis-a225775.lean) · unfiled · Proof attempt for A225775: Numbers k such that antisigma(x) = antisigma(x+1) = k has solution. · `type_of% @OMA.S_oeis_a225775.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

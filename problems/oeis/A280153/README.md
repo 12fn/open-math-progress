@@ -64,3 +64,7 @@ A280153.sunA262857_case_1211 (h : A280153.Target) (n : ℕ) : ∃ w x y z, n = w
 A280153.sunConjecture6_2_ii_base4 (h : A280153.Target) (n : ℕ) :
   0 < n → ∃ x y z k, n = x ^ 3 + 2 * y ^ 3 + z ^ 2 + 4 ^ k
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a280153.lean`](unfiled/oeis-a280153.lean) · unfiled · Proof attempt for A280153: Number of ways to write n as x^3 + 2*y^3 + z^2 + 4^k, where x is a positive integer and y,z,k are nonnegative integers. · `type_of% @OMA.S_oeis_a280153.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

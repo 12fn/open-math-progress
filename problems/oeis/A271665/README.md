@@ -34,4 +34,8 @@ No surviving summary.
 
 ## Lemma index
 
-No Lean declarations published.
+No separate attempt declarations.
+
+## Beaten and unfiled work
+
+- [`oeis-a271665.lean`](unfiled/oeis-a271665.lean) · unfiled · Proof attempt for A271665: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w^2 + 4*x*y + 8*y*z + 32*z*x is a square, where w is a positi · `type_of% @OMA.S_oeis_a271665.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

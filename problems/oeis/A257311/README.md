@@ -42,3 +42,7 @@ DEAD END: the EKG proof transfers except for its starting step. With S = {p + 2}
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a257311.lean`](unfiled/oeis-a257311.lean) · unfiled · Proof attempt for A257311: a(1) = 4; a(2) = 5; for n > 2, a(n) is the smallest number of the form prime + 2 not already used which shares a factor with a(n-1 · `type_of% @OMA.S_oeis_a257311.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

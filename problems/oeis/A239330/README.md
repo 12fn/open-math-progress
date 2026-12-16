@@ -48,7 +48,7 @@ The order of quantifiers is the obstruction. The resulting n depends on j and q.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.exists_le_of_le_pow`
 
 No named theorems or lemmas found.
 
@@ -168,3 +168,7 @@ A239330.parity_or_gap (h : A239330.Claim) {n : ℕ} (hn : 17 < n) :
 ```lean
 A239330.hits_15 : A239330.hits 15 = {7, 11, 13}
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a239330.lean`](unfiled/oeis-a239330.lean) · unfiled · Proof attempt for A239330: Number of odd primes p <= n with pi(n*(p+1)/2) - pi(n*(p-1)/2) prime, where pi(x) denotes the number of primes not exceeding x. · `type_of% @OMA.S_oeis_a239330.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

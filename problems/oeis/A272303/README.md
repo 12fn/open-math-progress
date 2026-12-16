@@ -34,4 +34,8 @@ No surviving summary.
 
 ## Lemma index
 
-No Lean declarations published.
+No separate attempt declarations.
+
+## Beaten and unfiled work
+
+- [`oeis-a272303.lean`](unfiled/oeis-a272303.lean) · unfiled · Proof attempt for A272303: Magic sums of 4 X 4 semimagic squares composed of primes. · `type_of% @OMA.S_oeis_a272303.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

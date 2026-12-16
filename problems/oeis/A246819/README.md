@@ -71,3 +71,7 @@ RoughPairs.A242719_lower (n : ℕ)
   (hne : {k | Even k ∧ (k - 3).minFac > (k - 1).minFac ∧ (k - 1).minFac ≥ OMA.S_oeis_a246819.p n}.Nonempty) :
   OMA.S_oeis_a246819.p n ^ 2 + 1 ≤ OMA.S_oeis_a246819.A242719 n
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a246819.lean`](unfiled/oeis-a246819.lean) · unfiled · Proof attempt for A246819: Max_{2<=k<=n} floor(A242719(k)/prime(k)) - prime(n). · `type_of% @OMA.S_oeis_a246819.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

@@ -31,323 +31,272 @@ No surviving summary.
 - 2026-12-09T10:15:44Z · queued · 148m · proof
 - 2026-12-09T10:16:32Z · dropped-by-review · built on another contributor's fork proof of the same problem (brief said do not duplicate); not ours to send
 
-**Lean files.** [`AssembledNormalized.lean`](lean/unverified/AssembledNormalized.lean), [`Bellman.lean`](lean/unverified/Bellman.lean), [`BenchBlockRfl.lean`](lean/unverified/BenchBlockRfl.lean), [`BenchCachedCone.lean`](lean/unverified/BenchCachedCone.lean), [`BenchCbv.lean`](lean/unverified/BenchCbv.lean), [`BenchDoubleNormalized127.lean`](lean/unverified/BenchDoubleNormalized127.lean), [`BenchFast127.lean`](lean/unverified/BenchFast127.lean), [`BenchFoldNormalized127.lean`](lean/unverified/BenchFoldNormalized127.lean), [`BenchForced0.lean`](lean/unverified/BenchForced0.lean), [`BenchGroup.lean`](lean/unverified/BenchGroup.lean), [`BenchLiteralPoints.lean`](lean/unverified/BenchLiteralPoints.lean), [`BenchLocal0.lean`](lean/unverified/BenchLocal0.lean), [`BenchLocal127.lean`](lean/unverified/BenchLocal127.lean), [`BenchNormNum.lean`](lean/unverified/BenchNormNum.lean), [`BenchNormalized127.lean`](lean/unverified/BenchNormalized127.lean), [`BenchPackedPoints.lean`](lean/unverified/BenchPackedPoints.lean), [`BenchRaw127.lean`](lean/unverified/BenchRaw127.lean), [`BenchSparse0.lean`](lean/unverified/BenchSparse0.lean), [`BenchSparseAll127.lean`](lean/unverified/BenchSparseAll127.lean), [`BenchUngroup.lean`](lean/unverified/BenchUngroup.lean), [`Cached.lean`](lean/unverified/Cached.lean), [`Compute.lean`](lean/unverified/Compute.lean), [`ConditionalCompact.lean`](lean/unverified/ConditionalCompact.lean), [`DoubleStrict.lean`](lean/unverified/DoubleStrict.lean), [`FastLedger.lean`](lean/unverified/FastLedger.lean), [`FoldNormalized.lean`](lean/unverified/FoldNormalized.lean), [`Forced.lean`](lean/unverified/Forced.lean), [`GeneratingFunction.lean`](lean/unverified/GeneratingFunction.lean), [`LongestList.lean`](lean/unverified/LongestList.lean), [`Normalized.lean`](lean/unverified/Normalized.lean), [`NormalizedStrict.lean`](lean/unverified/NormalizedStrict.lean), [`Prefix.lean`](lean/unverified/Prefix.lean), [`SparseAllLedger.lean`](lean/unverified/SparseAllLedger.lean), [`SparseLedger.lean`](lean/unverified/SparseLedger.lean), [`Tail.lean`](lean/unverified/Tail.lean), [`VerifiedConditional.lean`](lean/unverified/VerifiedConditional.lean), [`cached-fixed.lean`](lean/unverified/cached-fixed.lean), [`cached-proof.lean`](lean/unverified/cached-proof.lean), [`double-normalized-full.lean`](lean/unverified/double-normalized-full.lean), [`normalized-full.lean`](lean/unverified/normalized-full.lean), [`parallel.lean`](lean/unverified/parallel.lean), [`reference.lean`](lean/unverified/reference.lean), [`reflexive.lean`](lean/unverified/reflexive.lean), [`sequential.lean`](lean/unverified/sequential.lean), [`sparse-corrected.lean`](lean/unverified/sparse-corrected.lean), [`sparse-full.lean`](lean/unverified/sparse-full.lean)
+**Lean files.** [`AssembledNormalized.lean`](lean/AssembledNormalized.lean), [`Bellman.lean`](lean/Bellman.lean), [`BenchBlockRfl.lean`](lean/BenchBlockRfl.lean), [`BenchCachedCone.lean`](lean/BenchCachedCone.lean), [`BenchCbv.lean`](lean/BenchCbv.lean), [`BenchDoubleNormalized127.lean`](lean/BenchDoubleNormalized127.lean), [`BenchFast127.lean`](lean/BenchFast127.lean), [`BenchFoldNormalized127.lean`](lean/BenchFoldNormalized127.lean), [`BenchForced0.lean`](lean/BenchForced0.lean), [`BenchGroup.lean`](lean/BenchGroup.lean), [`BenchLiteralPoints.lean`](lean/BenchLiteralPoints.lean), [`BenchLocal0.lean`](lean/BenchLocal0.lean), [`BenchLocal127.lean`](lean/BenchLocal127.lean), [`BenchNormNum.lean`](lean/unverified/BenchNormNum.lean), [`BenchNormalized127.lean`](lean/BenchNormalized127.lean), [`BenchPackedPoints.lean`](lean/BenchPackedPoints.lean), [`BenchRaw127.lean`](lean/BenchRaw127.lean), [`BenchSparse0.lean`](lean/BenchSparse0.lean), [`BenchSparseAll127.lean`](lean/BenchSparseAll127.lean), [`BenchUngroup.lean`](lean/BenchUngroup.lean), [`Cached.lean`](lean/Cached.lean), [`Compute.lean`](lean/Compute.lean), [`ConditionalCompact.lean`](lean/ConditionalCompact.lean), [`DoubleStrict.lean`](lean/DoubleStrict.lean), [`FastLedger.lean`](lean/FastLedger.lean), [`FoldNormalized.lean`](lean/FoldNormalized.lean), [`Forced.lean`](lean/Forced.lean), [`GeneratingFunction.lean`](lean/GeneratingFunction.lean), [`LongestList.lean`](lean/LongestList.lean), [`Normalized.lean`](lean/Normalized.lean), [`NormalizedStrict.lean`](lean/NormalizedStrict.lean), [`Prefix.lean`](lean/Prefix.lean), [`SparseAllLedger.lean`](lean/SparseAllLedger.lean), [`SparseLedger.lean`](lean/SparseLedger.lean), [`Tail.lean`](lean/Tail.lean), [`VerifiedConditional.lean`](lean/VerifiedConditional.lean), [`cached-fixed.lean`](lean/unverified/cached-fixed.lean), [`cached-proof.lean`](lean/unverified/cached-proof.lean), [`double-normalized-full.lean`](lean/unverified/double-normalized-full.lean), [`normalized-full.lean`](lean/unverified/normalized-full.lean), [`parallel.lean`](lean/unverified/parallel.lean), [`reference.lean`](lean/unverified/reference.lean), [`reflexive.lean`](lean/unverified/reflexive.lean), [`sequential.lean`](lean/unverified/sequential.lean), [`sparse-corrected.lean`](lean/sparse-corrected.lean), [`sparse-full.lean`](lean/unverified/sparse-full.lean)
 
 ## Lemma index
 
-### [`AssembledNormalized.lean`](lean/unverified/AssembledNormalized.lean)
+### [`AssembledNormalized.lean`](lean/AssembledNormalized.lean)
 
-**unverified (not standalone, imports `Normalized.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Normalized.lean`).**
 
-First error
-
-> unknown module prefix 'Normalized'
-
-- `all_eq` · line 4 · unverified · axioms unavailable
+- `Normalized.all_eq` · line 4 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem all_eq (ps : List OpenMath.A299896.BarData.Vec) : ps.all check = ps.all OpenMath.A299896.Quick.check
+Normalized.all_eq (ps : List Vec) : ps.all Normalized.check = ps.all Quick.check
 ```
 
-- `e0` · line 15 · unverified · axioms unavailable
+- `e0` · line 15 · verified · axioms `propext`
 
 ```lean
-private theorem e0:Cached.points 2 0=p0
+e0 : Cached.points 2 0 = p0
 ```
 
-- `v0` · line 18 · unverified · axioms unavailable
+- `v0` · line 18 · verified · axioms `propext`
 
 ```lean
-private theorem v0:p0.all _root_.Normalized.check=true
+v0 : p0.all Normalized.check = true
 ```
 
-- `c0` · line 20 · unverified · axioms unavailable
+- `c0` · line 20 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem c0:CoreScan.checkConeAt 2 Quick.check (0:Fin 128)=true
+c0 : CoreScan.checkConeAt 2 Quick.check 0 = true
 ```
 
-### [`Bellman.lean`](lean/unverified/Bellman.lean)
+### [`Bellman.lean`](lean/Bellman.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `le_walk_length_add` · line 13 · unverified · axioms unavailable
+- `OpenMath.A299896.le_walk_length_add.{u_1}` · line 13 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem le_walk_length_add (edge : ∀ {u v}, G.Adj u v → D u ≤ D v + 1)
-    {x y : V} (p : G.Walk x y) : D x ≤ p.length + D y
+OpenMath.A299896.le_walk_length_add.{u_1} {V : Type u_1} {G : SimpleGraph V} {D : V → ℕ}
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) {x y : V} (p : G.Walk x y) : D x ≤ p.length + D y
 ```
 
-- `exists_walk_to_root_of_descent` · line 24 · unverified · axioms unavailable
+- `OpenMath.A299896.exists_walk_to_root_of_descent` · line 24 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_walk_to_root_of_descent (zero : D root = 0)
-    (predecessor : ∀ x, x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) :
-    ∃ p : G.Walk x root, p.length = D x
+OpenMath.A299896.exists_walk_to_root_of_descent.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (zero : D root = 0) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) : ∃ p, p.length = D x
 ```
 
-- `edist_eq_of_bellman` · line 47 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_of_bellman (zero : D root = 0)
-    (edge : ∀ {u v}, G.Adj u v → D u ≤ D v + 1)
-    (predecessor : ∀ x, x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) :
-    G.edist root x = D x
+OpenMath.A299896.edist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-- `dist_eq_of_bellman` · line 60 · unverified · axioms unavailable
+- `OpenMath.A299896.dist_eq_of_bellman` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dist_eq_of_bellman (zero : D root = 0)
-    (edge : ∀ {u v}, G.Adj u v → D u ≤ D v + 1)
-    (predecessor : ∀ x, x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) :
-    G.dist root x = D x
+OpenMath.A299896.dist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.dist root x = D x
 ```
 
-- `edist_eq_of_bellman_core` · line 75 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman_core` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_of_bellman_core (core : V → Prop) (rank : V → ℕ)
-    (zero : D root = 0) (checked : ∀ x, core x → BellmanAt G root D x)
-    (reduce : ∀ x, ¬ core x → ∃ (shift : V ≃ V) (k : ℕ),
-      rank (shift x) < rank x ∧ shift x ≠ root ∧
-      D x = D (shift x) + k ∧
-      (∀ y, G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧
-      (∀ y, G.Adj x y → D y = D (shift y) + k)) (x : V) :
-    G.edist root x = D x
+OpenMath.A299896.edist_eq_of_bellman_core.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (core : V → Prop) (rank : V → ℕ) (zero : D root = 0)
+  (checked : ∀ (x : V), core x → OpenMath.A299896.BellmanAt G root D x)
+  (reduce :
+    ∀ (x : V),
+      ¬core x →
+        ∃ shift k,
+          rank (shift x) < rank x ∧
+            shift x ≠ root ∧
+              D x = D (shift x) + k ∧
+                (∀ (y : V), G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧ ∀ (y : V), G.Adj x y → D y = D (shift y) + k)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-### [`BenchBlockRfl.lean`](lean/unverified/BenchBlockRfl.lean)
+### [`BenchBlockRfl.lean`](lean/BenchBlockRfl.lean)
 
-**unverified (not standalone, imports `Prefix.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Prefix.lean`).**
 
-First error
-
-> unknown module prefix 'Prefix'
-
-- `check0` · line 7 · unverified · axioms unavailable
+- `check0` · line 7 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem check0 : block 0
+check0 : block 0
 ```
 
-### [`BenchCachedCone.lean`](lean/unverified/BenchCachedCone.lean)
+### [`BenchCachedCone.lean`](lean/BenchCachedCone.lean)
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Cached.lean`).**
 
-First error
-
-> unknown module prefix 'Cached'
-
-- `e0` · line 12 · unverified · axioms unavailable
+- `Test.e0` · line 12 · verified · axioms `propext`
 
 ```lean
-private theorem e0 : Cached.points 2 0 = p0
+Test.e0 : Cached.points 2 0 = Test.p0
 ```
 
-- `v0` · line 13 · unverified · axioms unavailable
+- `Test.v0` · line 13 · verified · axioms `propext`
 
 ```lean
-private theorem v0 : p0.all Quick.check = true
+Test.v0 : Test.p0.all Quick.check = true
 ```
 
-- `c0` · line 14 · unverified · axioms unavailable
+- `Test.c0` · line 14 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem c0 : CoreScan.checkConeAt 2 Quick.check (0 : Fin 128) = true
+Test.c0 : CoreScan.checkConeAt 2 Quick.check 0 = true
 ```
 
-### [`BenchCbv.lean`](lean/unverified/BenchCbv.lean)
+### [`BenchCbv.lean`](lean/BenchCbv.lean)
 
-**unverified (not standalone, imports `Prefix.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Prefix.lean`).**
 
-First error
-
-> unknown module prefix 'Prefix'
-
-- `check0` · line 5 · unverified · axioms unavailable
+- `check0` · line 5 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem check0 : ledger 0 = ledgerRows[0]!
+check0 : ledger 0 = ledgerRows[0]!
 ```
 
-### [`BenchDoubleNormalized127.lean`](lean/unverified/BenchDoubleNormalized127.lean)
+### [`BenchDoubleNormalized127.lean`](lean/BenchDoubleNormalized127.lean)
 
-**unverified (not standalone, imports `Normalized.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Normalized.lean`).**
 
-First error
-
-> unknown module prefix 'Normalized'
-
-- `normalizedCheck_eq` · line 6 · unverified · axioms unavailable
+- `normalizedCheck_eq` · line 6 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem normalizedCheck_eq (p : OpenMath.A299896.BarData.Vec) : normalizedCheck p = OpenMath.A299896.Quick.check p
+normalizedCheck_eq (p : BarData.Vec) : normalizedCheck p = Quick.check p
 ```
 
-- `e` · line 12 · unverified · axioms unavailable
+- `e` · line 12 · verified · axioms `propext`
 
 ```lean
-theorem e : Cached.points 2 127 = p127
+e : Cached.points 2 127 = p127
 ```
 
-- `v` · line 13 · unverified · axioms unavailable
+- `v` · line 13 · verified · axioms `propext`
 
 ```lean
-theorem v : p127.all normalizedCheck = true
+v : p127.all normalizedCheck = true
 ```
 
-### [`BenchFast127.lean`](lean/unverified/BenchFast127.lean)
+### [`BenchFast127.lean`](lean/BenchFast127.lean)
 
-**unverified (not standalone, imports `FastLedger.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `FastLedger.lean`).**
 
-First error
-
-> unknown module prefix 'FastLedger'
-
-- `checked` · line 5 · unverified · axioms unavailable
+- `checked` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem checked : ledger 127 = ledgerRows[127]!
+checked : ledger 127 = ledgerRows[127]!
 ```
 
-### [`BenchFoldNormalized127.lean`](lean/unverified/BenchFoldNormalized127.lean)
+### [`BenchFoldNormalized127.lean`](lean/BenchFoldNormalized127.lean)
 
-**unverified (not standalone, imports `FoldNormalized.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `FoldNormalized.lean`).**
 
-First error
-
-> unknown module prefix 'FoldNormalized'
-
-- `normalizedCheck_eq` · line 6 · unverified · axioms unavailable
+- `normalizedCheck_eq` · line 6 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem normalizedCheck_eq (p : OpenMath.A299896.BarData.Vec) : normalizedCheck p = OpenMath.A299896.Quick.check p
+normalizedCheck_eq (p : BarData.Vec) : normalizedCheck p = Quick.check p
 ```
 
-- `e` · line 12 · unverified · axioms unavailable
+- `e` · line 12 · verified · axioms `propext`
 
 ```lean
-theorem e : Cached.points 2 127 = p127
+e : Cached.points 2 127 = p127
 ```
 
-- `v` · line 13 · unverified · axioms unavailable
+- `v` · line 13 · verified · axioms `propext`
 
 ```lean
-theorem v : p127.all normalizedCheck = true
+v : p127.all normalizedCheck = true
 ```
 
-### [`BenchForced0.lean`](lean/unverified/BenchForced0.lean)
+### [`BenchForced0.lean`](lean/BenchForced0.lean)
 
-**unverified (not standalone, imports `Forced.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Forced.lean`).**
 
-First error
-
-> unknown module prefix 'Forced'
-
-- `e` · line 9 · unverified · axioms unavailable
+- `e` · line 9 · verified · axioms `propext`
 
 ```lean
-theorem e : Cached.points 2 0 = p0
+e : Cached.points 2 0 = p0
 ```
 
-- `v` · line 10 · unverified · axioms unavailable
+- `v` · line 10 · verified · axioms `propext`
 
 ```lean
-theorem v : p0.all Forced.check = true
+v : p0.all Forced.check = true
 ```
 
-### [`BenchGroup.lean`](lean/unverified/BenchGroup.lean)
+### [`BenchGroup.lean`](lean/BenchGroup.lean)
 
-**unverified (not standalone, imports `Normalized.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Normalized.lean`).**
 
-First error
-
-> unknown module prefix 'Normalized'
-
-- `normalizedCheck_eq` · line 6 · unverified · axioms unavailable
+- `normalizedCheck_eq` · line 6 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem normalizedCheck_eq (p : OpenMath.A299896.BarData.Vec) : normalizedCheck p = OpenMath.A299896.Quick.check p
+normalizedCheck_eq (p : BarData.Vec) : normalizedCheck p = Quick.check p
 ```
 
-- `v` · line 19 · unverified · axioms unavailable
+- `v` · line 19 · verified · axioms `propext`
 
 ```lean
-theorem v : (p0 ++ p1 ++ p2 ++ p3 ++ p4 ++ p5 ++ p6 ++ p7).all normalizedCheck = true
+v : (p0 ++ p1 ++ p2 ++ p3 ++ p4 ++ p5 ++ p6 ++ p7).all normalizedCheck = true
 ```
 
-### [`BenchLiteralPoints.lean`](lean/unverified/BenchLiteralPoints.lean)
+### [`BenchLiteralPoints.lean`](lean/BenchLiteralPoints.lean)
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Cached.lean`).**
 
-First error
-
-> unknown module prefix 'Cached'
-
-- `equality` · line 7 · unverified · axioms unavailable
+- `equality` · line 7 · verified · axioms `propext`
 
 ```lean
-theorem equality : Cached.points 2 0 = cells
+equality : Cached.points 2 0 = cells
 ```
 
-- `valid` · line 8 · unverified · axioms unavailable
+- `valid` · line 8 · verified · axioms `propext`
 
 ```lean
-theorem valid : cells.all Quick.check = true
+valid : cells.all Quick.check = true
 ```
 
-### [`BenchLocal0.lean`](lean/unverified/BenchLocal0.lean)
+### [`BenchLocal0.lean`](lean/BenchLocal0.lean)
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Cached.lean`).**
 
-First error
-
-> unknown module prefix 'Cached'
-
-- `e` · line 9 · unverified · axioms unavailable
+- `e` · line 9 · verified · axioms `propext`
 
 ```lean
-theorem e : Cached.points 2 0 = p0
+e : Cached.points 2 0 = p0
 ```
 
-- `v` · line 10 · unverified · axioms unavailable
+- `v` · line 10 · verified · axioms `propext`
 
 ```lean
-theorem v : p0.all Quick.check = true
+v : p0.all Quick.check = true
 ```
 
-### [`BenchLocal127.lean`](lean/unverified/BenchLocal127.lean)
+### [`BenchLocal127.lean`](lean/BenchLocal127.lean)
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Cached.lean`).**
 
-First error
-
-> unknown module prefix 'Cached'
-
-- `e` · line 9 · unverified · axioms unavailable
+- `e` · line 9 · verified · axioms `propext`
 
 ```lean
-theorem e : Cached.points 2 127 = p127
+e : Cached.points 2 127 = p127
 ```
 
-- `v` · line 10 · unverified · axioms unavailable
+- `v` · line 10 · verified · axioms `propext`
 
 ```lean
-theorem v : p127.all Quick.check = true
+v : p127.all Quick.check = true
 ```
 
 ### [`BenchNormNum.lean`](lean/unverified/BenchNormNum.lean)
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+**unverified (not standalone, imports `Cached.lean`) — fails.**
 
 First error
 
-> unknown module prefix 'Cached'
+> 20-minute limit reached
 
 - `e` · line 9 · unverified · axioms unavailable
 
@@ -361,5106 +310,5885 @@ theorem e : Cached.points 2 0 = p0
 theorem v : p0.all Quick.check = true
 ```
 
-### [`BenchNormalized127.lean`](lean/unverified/BenchNormalized127.lean)
+### [`BenchNormalized127.lean`](lean/BenchNormalized127.lean)
 
-**unverified (not standalone, imports `Normalized.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Normalized.lean`).**
 
-First error
-
-> unknown module prefix 'Normalized'
-
-- `e` · line 9 · unverified · axioms unavailable
+- `e` · line 9 · verified · axioms `propext`
 
 ```lean
-theorem e : Cached.points 2 127 = p127
+e : Cached.points 2 127 = p127
 ```
 
-- `v` · line 10 · unverified · axioms unavailable
+- `v` · line 10 · verified · axioms `propext`
 
 ```lean
-theorem v : p127.all Normalized.check = true
+v : p127.all Normalized.check = true
 ```
 
-### [`BenchPackedPoints.lean`](lean/unverified/BenchPackedPoints.lean)
+### [`BenchPackedPoints.lean`](lean/BenchPackedPoints.lean)
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Cached.lean`).**
 
-First error
-
-> unknown module prefix 'Cached'
-
-- `equality` · line 10 · unverified · axioms unavailable
+- `equality` · line 10 · verified · axioms `propext`
 
 ```lean
-theorem equality : Cached.points 2 0 = cells
+equality : Cached.points 2 0 = cells
 ```
 
-- `valid` · line 11 · unverified · axioms unavailable
+- `valid` · line 11 · verified · axioms `propext`
 
 ```lean
-theorem valid : cells.all Quick.check = true
+valid : cells.all Quick.check = true
 ```
 
-### [`BenchRaw127.lean`](lean/unverified/BenchRaw127.lean)
+### [`BenchRaw127.lean`](lean/BenchRaw127.lean)
 
-**unverified (not standalone, imports `FastLedger.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `FastLedger.lean`).**
 
-First error
-
-> unknown module prefix 'FastLedger'
-
-- `checked` · line 5 · unverified · axioms unavailable
+- `checked` · line 5 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem checked : ledger 127 = ledgerRows[127]!
+checked : ledger 127 = ledgerRows[127]!
 ```
 
-### [`BenchSparse0.lean`](lean/unverified/BenchSparse0.lean)
+### [`BenchSparse0.lean`](lean/BenchSparse0.lean)
 
-**unverified (not standalone, imports `SparseLedger.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `SparseLedger.lean`).**
 
-First error
-
-> unknown module prefix 'SparseLedger'
-
-- `test` · line 5 · unverified · axioms unavailable
+- `test` · line 5 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem test : sparseLedger 0 = ledgerRows[0]!
+test : sparseLedger 0 = ledgerRows[0]!
 ```
 
-### [`BenchSparseAll127.lean`](lean/unverified/BenchSparseAll127.lean)
+### [`BenchSparseAll127.lean`](lean/BenchSparseAll127.lean)
 
-**unverified (not standalone, imports `SparseAllLedger.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `SparseAllLedger.lean`).**
 
-First error
-
-> unknown module prefix 'SparseAllLedger'
-
-- `test` · line 5 · unverified · axioms unavailable
+- `test` · line 5 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem test : sparseLedger 127 = ledgerRows[127]!
+test : sparseLedger 127 = ledgerRows[127]!
 ```
 
-### [`BenchUngroup.lean`](lean/unverified/BenchUngroup.lean)
+### [`BenchUngroup.lean`](lean/BenchUngroup.lean)
 
-**unverified (not standalone, imports `Normalized.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Normalized.lean`).**
 
-First error
-
-> unknown module prefix 'Normalized'
-
-- `normalizedCheck_eq` · line 6 · unverified · axioms unavailable
+- `normalizedCheck_eq` · line 6 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem normalizedCheck_eq (p : OpenMath.A299896.BarData.Vec) : normalizedCheck p = OpenMath.A299896.Quick.check p
+normalizedCheck_eq (p : BarData.Vec) : normalizedCheck p = Quick.check p
 ```
 
-- `v0` · line 19 · unverified · axioms unavailable
+- `v0` · line 19 · verified · axioms `propext`
 
 ```lean
-theorem v0 : p0.all normalizedCheck = true
+v0 : p0.all normalizedCheck = true
 ```
 
-- `v1` · line 20 · unverified · axioms unavailable
+- `v1` · line 20 · verified · axioms `propext`
 
 ```lean
-theorem v1 : p1.all normalizedCheck = true
+v1 : p1.all normalizedCheck = true
 ```
 
-- `v2` · line 21 · unverified · axioms unavailable
+- `v2` · line 21 · verified · axioms `propext`
 
 ```lean
-theorem v2 : p2.all normalizedCheck = true
+v2 : p2.all normalizedCheck = true
 ```
 
-- `v3` · line 22 · unverified · axioms unavailable
+- `v3` · line 22 · verified · axioms `propext`
 
 ```lean
-theorem v3 : p3.all normalizedCheck = true
+v3 : p3.all normalizedCheck = true
 ```
 
-- `v4` · line 23 · unverified · axioms unavailable
+- `v4` · line 23 · verified · axioms `propext`
 
 ```lean
-theorem v4 : p4.all normalizedCheck = true
+v4 : p4.all normalizedCheck = true
 ```
 
-- `v5` · line 24 · unverified · axioms unavailable
+- `v5` · line 24 · verified · axioms `propext`
 
 ```lean
-theorem v5 : p5.all normalizedCheck = true
+v5 : p5.all normalizedCheck = true
 ```
 
-- `v6` · line 25 · unverified · axioms unavailable
+- `v6` · line 25 · verified · axioms `propext`
 
 ```lean
-theorem v6 : p6.all normalizedCheck = true
+v6 : p6.all normalizedCheck = true
 ```
 
-- `v7` · line 26 · unverified · axioms unavailable
+- `v7` · line 26 · verified · axioms `propext`
 
 ```lean
-theorem v7 : p7.all normalizedCheck = true
+v7 : p7.all normalizedCheck = true
 ```
 
-### [`Cached.lean`](lean/unverified/Cached.lean)
+### [`Cached.lean`](lean/Cached.lean)
 
-**unverified (not standalone, imports `Compute.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Compute.lean`).**
 
-First error
-
-> unknown module prefix 'Compute'
-
-- `all_points` · line 19 · unverified · axioms unavailable
+- `Cached.all_points` · line 19 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_points (bound : ℕ) (ok : Vec → Bool) (c : Fin 128) :
-    (points bound c).all ok = checkConeAt bound ok c
+Cached.all_points (bound : ℕ) (ok : BarData.Vec → Bool) (c : Fin 128) :
+  (Cached.points bound c).all ok = CoreScan.checkConeAt bound ok c
 ```
 
-### [`Compute.lean`](lean/unverified/Compute.lean)
+### [`Compute.lean`](lean/Compute.lean)
 
-**unverified (not standalone, imports `Prefix.lean`) — fails, imports an unchecked sibling.**
-
-First error
-
-> unknown module prefix 'Prefix'
+**verified (not standalone, imports `Prefix.lean`).**
 
 No named theorems or lemmas found.
 
-### [`ConditionalCompact.lean`](lean/unverified/ConditionalCompact.lean)
+### [`ConditionalCompact.lean`](lean/ConditionalCompact.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `OpenMath.A299896.ChartCount.finiteShell` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
+```lean
+OpenMath.A299896.ChartCount.finiteShell (ds : List ℕ) (base n : ℕ) (hpos : ∀ d ∈ ds, 0 < d) :
+  Finite { k // base + ChartCount.weight ds k = n }
+```
 
-- `finiteShell` · line 10 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.ncard_sphere` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem finiteShell (ds:List ℕ) (base n:ℕ) (hpos:∀ d ∈ ds,0 < d) :
-    Finite {k:Fin ds.length → ℕ // base+weight ds k=n}
+OpenMath.A299896.ChartCount.ncard_sphere.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (e : V ≃ (a : A) × (Fin (ds a).length → ℕ)) (distance : V → ℕ) (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), distance x = base (e x).fst + ChartCount.weight (ds (e x).fst) (e x).snd) (n : ℕ) :
+  {x | distance x = n}.ncard = ∑ a, ChartCount.shell (ds a) (base a) n
 ```
 
-- `ncard_sphere` · line 39 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.ncard_edist` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ncard_sphere [Fintype A] (e:V ≃ Σ a,(Fin (ds a).length → ℕ))
-    (distance:V → ℕ) (hpos:∀ a d,d ∈ ds a → 0 < d)
-    (h:∀ x,distance x=base (e x).1+weight (ds (e x).1) (e x).2) (n:ℕ) :
-    {x:V | distance x=n}.ncard=∑ a,shell (ds a) (base a) n
+OpenMath.A299896.ChartCount.ncard_edist.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (G : SimpleGraph V) (root : V) (e : V ≃ (a : A) × (Fin (ds a).length → ℕ))
+  (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), G.edist root x = ↑(base (e x).fst + ChartCount.weight (ds (e x).fst) (e x).snd)) (n : ℕ) :
+  {x | G.edist root x = ↑n}.ncard = ∑ a, ChartCount.shell (ds a) (base a) n
 ```
 
-- `ncard_edist` · line 47 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.sum_by_class` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ncard_edist [Fintype A] (G:SimpleGraph V) (root:V)
-    (e:V ≃ Σ a,(Fin (ds a).length → ℕ))
-    (hpos:∀ a d,d ∈ ds a → 0 < d)
-    (h:∀ x,G.edist root x=↑(base (e x).1+weight (ds (e x).1) (e x).2)) (n:ℕ) :
-    {x:V | G.edist root x=↑n}.ncard=∑ a,shell (ds a) (base a) n
+OpenMath.A299896.ChartCount.sum_by_class.{u_1, u_3} {A : Type u_1} {B : Type u_3} [Fintype A] [Fintype B]
+  [DecidableEq B] (label : A → B) (f : B → ℕ) : ∑ a, f (label a) = ∑ b, {a | label a = b}.card * f b
 ```
 
-- `sum_by_class` · line 59 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.coeff_poly` · line 79 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_class {B:Type*} [Fintype A] [Fintype B] [DecidableEq B]
-    (label:A → B) (f:B → ℕ) :
-    ∑ a,f (label a) =
-      ∑ b,(Finset.univ.filter (fun a=>label a=b)).card*f b
+OpenMath.A299896.GeneratingFunction.coeff_poly (p : List ℤ) (n : ℕ) :
+  (PowerSeries.coeff n) (GeneratingFunction.poly p) = p.getD n 0
 ```
 
-- `coeff_poly` · line 79 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_add` · line 94 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_poly (p:List ℤ) (n:ℕ) :
-    PowerSeries.coeff n (poly p)=p.getD n 0
+OpenMath.A299896.GeneratingFunction.poly_add (p q : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.add p q) = GeneratingFunction.poly p + GeneratingFunction.poly q
 ```
 
-- `poly_add` · line 94 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_scale` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_add (p q:List ℤ):poly (add p q)=poly p+poly q
+OpenMath.A299896.GeneratingFunction.poly_scale (c : ℤ) (p : List ℤ) :
+  GeneratingFunction.poly (List.map (fun x => c * x) p) = PowerSeries.C c * GeneratingFunction.poly p
 ```
 
-- `poly_scale` · line 101 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_mul` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_scale (c:ℤ) (p:List ℤ) :
-    poly (p.map (c*·))=PowerSeries.C c*poly p
+OpenMath.A299896.GeneratingFunction.poly_mul (p q : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.mul p q) = GeneratingFunction.poly p * GeneratingFunction.poly q
 ```
 
-- `poly_mul` · line 109 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_shift` · line 113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_mul (p q:List ℤ):poly (mul p q)=poly p*poly q
+OpenMath.A299896.GeneratingFunction.poly_shift (d : ℕ) (p : List ℤ) :
+  GeneratingFunction.poly (List.replicate d 0 ++ p) = PowerSeries.X ^ d * GeneratingFunction.poly p
 ```
 
-- `poly_shift` · line 113 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_difference` · line 120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_shift (d:ℕ) (p:List ℤ) :
-    poly (List.replicate d 0 ++ p)=PowerSeries.X ^ d*poly p
+OpenMath.A299896.GeneratingFunction.poly_difference (d : ℕ) (p : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.difference d p) = (1 - PowerSeries.X ^ d) * GeneratingFunction.poly p
 ```
 
-- `poly_difference` · line 120 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_factors` · line 126 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_difference (d:ℕ) (p:List ℤ) :
-    poly (difference d p)=(1-PowerSeries.X^d)*poly p
+OpenMath.A299896.GeneratingFunction.poly_factors (ds : List ℕ) (p : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.applyFactors ds p) =
+    GeneratingFunction.factors ds * GeneratingFunction.poly p
 ```
 
-- `poly_factors` · line 126 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_trim` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_factors (ds:List ℕ) (p:List ℤ) :
-    poly (applyFactors ds p)=factors ds*poly p
+OpenMath.A299896.GeneratingFunction.poly_trim (p : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.trim p) = GeneratingFunction.poly p
 ```
 
-- `poly_trim` · line 136 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.coefficients_of_series` · line 145 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_trim (p:List ℤ):poly (trim p)=poly p
+OpenMath.A299896.GeneratingFunction.coefficients_of_series (p q : List ℤ) (a : ℕ → ℤ)
+  (h : GeneratingFunction.poly q * PowerSeries.mk a = GeneratingFunction.poly p) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), q.getD j 0 * a (n - j) = p.getD n 0
 ```
 
-- `coefficients_of_series` · line 145 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.geometric_identity` · line 155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coefficients_of_series (p q:List ℤ) (a:ℕ → ℤ)
-    (h:poly q*PowerSeries.mk a=poly p) (n:ℕ) :
-    (∑ j ∈ Finset.range (n+1),q.getD j 0*a (n-j))=p.getD n 0
+OpenMath.A299896.GeneratingFunction.geometric_identity (d : ℕ) (hd : 0 < d) :
+  (1 - PowerSeries.X ^ d) * GeneratingFunction.geometric d = 1
 ```
 
-- `geometric_identity` · line 155 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.cancel_geometric` · line 168 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem geometric_identity (d:ℕ) (hd:0 < d) :
-    (1 - PowerSeries.X^d)*geometric d=1
+OpenMath.A299896.GeneratingFunction.cancel_geometric (ds : List ℕ) (h : ∀ d ∈ ds, 0 < d) :
+  GeneratingFunction.factors ds * GeneratingFunction.geometricProduct ds = 1
 ```
 
-- `cancel_geometric` · line 168 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.clear_groups` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cancel_geometric (ds:List ℕ) (h:∀ d ∈ ds,0 < d) :
-    factors ds*geometricProduct ds=1
+OpenMath.A299896.GeneratingFunction.clear_groups (gs : List GeneratingFunction.Group)
+  (hs : ∀ g ∈ gs, (g.1 ++ GeneratingFunction.complement g.1).Perm GeneratingFunction.allLengths ∧ ∀ d ∈ g.1, 0 < d) :
+  GeneratingFunction.factors GeneratingFunction.allLengths * GeneratingFunction.series gs =
+    GeneratingFunction.poly (GeneratingFunction.cleared gs)
 ```
 
-- `clear_groups` · line 186 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.lengths_valid` · line 256 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem clear_groups (gs:List Group) (hs:∀ g ∈ gs,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1,0 < d) :
-    factors allLengths*series gs=poly (cleared gs)
+OpenMath.A299896.GeneratingFunction.lengths_valid (g : GeneratingFunction.Group) :
+  g ∈ GeneratingFunction.histogramGroups →
+    (g.1 ++ GeneratingFunction.complement g.1).Perm GeneratingFunction.allLengths ∧ ∀ d ∈ g.1, 0 < d
 ```
 
-- `lengths_valid` · line 256 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_denominator` · line 259 · verified · axioms none
 
 ```lean
-private theorem lengths_valid:∀ g ∈ histogramGroups,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1,0 < d
+OpenMath.A299896.GeneratingFunction.check_denominator :
+  GeneratingFunction.trim (GeneratingFunction.mul GeneratingFunction.multiplier denominator) =
+    GeneratingFunction.trim (GeneratingFunction.applyFactors GeneratingFunction.allLengths [1])
 ```
 
-- `check_denominator` · line 259 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_numerator` · line 262 · verified · axioms none
 
 ```lean
-private theorem check_denominator :
-    trim (mul multiplier denominator)=trim (applyFactors allLengths [1])
+OpenMath.A299896.GeneratingFunction.check_numerator :
+  GeneratingFunction.trim (GeneratingFunction.cleared GeneratingFunction.histogramGroups) =
+    GeneratingFunction.trim (GeneratingFunction.mul GeneratingFunction.multiplier numerator)
 ```
 
-- `check_numerator` · line 262 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.histogram_identity` · line 265 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_numerator :
-    trim (cleared histogramGroups)=trim (mul multiplier numerator)
+OpenMath.A299896.GeneratingFunction.histogram_identity :
+  GeneratingFunction.poly denominator * GeneratingFunction.series GeneratingFunction.histogramGroups =
+    GeneratingFunction.poly numerator
 ```
 
-- `histogram_identity` · line 265 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram` · line 278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem histogram_identity:poly denominator*series histogramGroups=poly numerator
+OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram
+  (h : (PowerSeries.mk fun n => ↑(coordination n)) = GeneratingFunction.series GeneratingFunction.histogramGroups)
+  (n : ℕ) : ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `shell_recurrence_of_histogram` · line 278 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient` · line 327 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shell_recurrence_of_histogram
-    (h:PowerSeries.mk (fun n=>(coordination n:ℤ))=series histogramGroups) :
-    ∀ n:ℕ,(∑ j ∈ Finset.range (n+1),denominator.getD j 0*(coordination (n-j):ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient (ds : List ℕ) (base n : ℕ) (hds : ∀ d ∈ ds, 0 < d) :
+  ↑(ChartCount.shell ds base n) = (PowerSeries.coeff n) (PowerSeries.X ^ base * GeneratingFunction.geometricProduct ds)
 ```
 
-- `weighted_shell_coefficient` · line 327 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.base_polynomial` · line 355 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem weighted_shell_coefficient (ds:List ℕ) (base n:ℕ)
-    (hds:∀ d ∈ ds,0 < d) :
-    (shell ds base n:ℤ)=PowerSeries.coeff n (PowerSeries.X^base*geometricProduct ds)
+OpenMath.A299896.ChartAssembly.base_polynomial.{u_1} {A : Type u_1} [Fintype A] (gs : List GeneratingFunction.Group)
+  (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (j : Fin gs.length) : GeneratingFunction.poly (gs.get j).2 = ∑ a with label a = j, PowerSeries.X ^ base a
 ```
 
-- `base_polynomial` · line 355 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sum_by_histogram` · line 363 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem base_polynomial (gs:List Group) (label:A → Fin gs.length) (base:A → ℕ)
-    (h:∀ j d,(gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a=>label a=j ∧ base a=d)).card) (j:Fin gs.length) :
-    poly (gs.get j).2 =
-      ∑ a ∈ Finset.univ.filter (fun a=>label a=j),(PowerSeries.X:Series) ^ base a
+OpenMath.A299896.ChartAssembly.sum_by_histogram.{u_1} {A : Type u_1} [Fintype A] (gs : List GeneratingFunction.Group)
+  (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  ∑ a, PowerSeries.X ^ base a * GeneratingFunction.geometricProduct (gs.get (label a)).1 = GeneratingFunction.series gs
 ```
 
-- `sum_by_histogram` · line 363 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sphere_series_of_histogram` · line 380 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_histogram (gs:List Group) (label:A → Fin gs.length) (base:A → ℕ)
-    (h:∀ j d,(gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a=>label a=j ∧ base a=d)).card) :
-    (∑ a,(PowerSeries.X:Series) ^ base a*geometricProduct (gs.get (label a)).1) =
-      series gs
+OpenMath.A299896.ChartAssembly.sphere_series_of_histogram.{u_1, u_2} {A : Type u_1} {V : Type u_2} [Fintype A]
+  (G : SimpleGraph V) (root : V) (gs : List GeneratingFunction.Group) (label : A → Fin gs.length) (base : A → ℕ)
+  (e : V ≃ (a : A) × (Fin (gs.get (label a)).1.length → ℕ)) (hpos : ∀ (a : A), ∀ d ∈ (gs.get (label a)).1, 0 < d)
+  (hdist : ∀ (x : V), G.edist root x = ↑(base (e x).fst + ChartCount.weight (gs.get (label (e x).fst)).1 (e x).snd))
+  (hcount : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  (PowerSeries.mk fun n => ↑{x | G.edist root x = ↑n}.ncard) = GeneratingFunction.series gs
 ```
 
-- `sphere_series_of_histogram` · line 380 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.histogram_weights_positive` · line 394 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem sphere_series_of_histogram (G:SimpleGraph V) (root:V)
-    (gs:List Group) (label:A → Fin gs.length) (base:A → ℕ)
-    (e:V ≃ Σ a,(Fin (gs.get (label a)).1.length → ℕ))
-    (hpos:∀ a d,d ∈ (gs.get (label a)).1 → 0 < d)
-    (hdist:∀ x,G.edist root x =
-      ↑(base (e x).1+weight (gs.get (label (e x).1)).1 (e x).2))
-    (hcount:∀ j d,(gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a=>label a=j ∧ base a=d)).card) :
-    PowerSeries.mk (fun n=>({x:V | G.edist root x=↑n}.ncard:ℤ))=series gs
+OpenMath.A299896.ChartAssembly.histogram_weights_positive (j : Fin GeneratingFunction.histogramGroups.length) (d : ℕ)
+  (hd : d ∈ (GeneratingFunction.histogramGroups.get j).1) : 0 < d
 ```
 
-- `histogram_weights_positive` · line 394 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts` · line 399 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem histogram_weights_positive (j:Fin histogramGroups.length)
-    (d:ℕ) (hd:d ∈ (histogramGroups.get j).1):0 < d
+OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts.{u_1} {A : Type u_1} [Fintype A]
+  (label : A → Fin GeneratingFunction.histogramGroups.length) (base : A → ℕ)
+  (e : Vertex ≃ (a : A) × (Fin (GeneratingFunction.histogramGroups.get (label a)).1.length → ℕ))
+  (hdist :
+    ∀ (v : Vertex),
+      bar.edist OMA.S_oeis_a299896.origin v =
+        ↑(base (e v).fst + ChartCount.weight (GeneratingFunction.histogramGroups.get (label (e v).fst)).1 (e v).snd))
+  (hcount :
+    ∀ (j : Fin GeneratingFunction.histogramGroups.length) (d : ℕ),
+      (GeneratingFunction.histogramGroups.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (n : ℕ) : ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `recurrence_of_distance_charts` · line 399 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.inactive` · line 417 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence_of_distance_charts (label:A → Fin histogramGroups.length) (base:A → ℕ)
-    (e:Vertex ≃ Σ a,(Fin (histogramGroups.get (label a)).1.length → ℕ))
-    (hdist:∀ v,bar.edist origin v =
-      ↑(base (e v).1+weight (histogramGroups.get (label (e v).1)).1 (e v).2))
-    (hcount:∀ j d,(histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a=>label a=j ∧ base a=d)).card) :
-    ∀ n:ℕ,(∑ j ∈ Finset.range (n+1),denominator.getD j 0*(coordination (n-j):ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.ConeRows.inactive.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : ConeRows I C P) (c : C) (i : I) : i ∉ self.active c → self.row c i = 0
 ```
 
-- `lattice3_ext` · line 431 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.dual` · line 418 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem lattice3_ext {f g:Lattice3 →+ ℚ}
-    (h:∀ j,f (axis j)=g (axis j)) (p:Lattice3):f p=g p
+OpenMath.A299896.ConeRows.dual.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I] [DecidableEq I]
+  [AddCommGroup P] (self : ConeRows I C P) (c : C) (i : I) :
+  i ∈ self.active c → ∀ (j : I), (self.row c j) (self.ray i) = if i = j then 1 else 0
 ```
 
-- `rowExpansion_of_axes` · line 438 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.covers` · line 420 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowExpansion_of_axes (F:ConeRows I C Lattice3)
-    (check:∀ c d i a,F.row d i (axis a) =
-      ∑ j ∈ F.active c,F.row c j (axis a)*F.row d i (F.ray j)) :
-    F.RowExpansion
+OpenMath.A299896.ConeRows.covers.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : ConeRows I C P) (p : P) (i : I) : 0 ≤ (self.row (self.chart p) i) p
 ```
 
-- `eval_on_axes` · line 449 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.agree` · line 423 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem eval_on_axes (f:Lattice3 →+ ℚ) (p:Lattice3) :
-    f p=∑ k,entry k p*f (axis k)
+OpenMath.A299896.RationalFan.agree.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : RationalFan I C P) (c d : C) (p : P) :
+  (∀ (i : I), 0 ≤ (self.row c i) p) → (∀ (i : I), 0 ≤ (self.row d i) p) → ∀ (i : I), (self.row c i) p = (self.row d i) p
 ```
 
-- `rowExpansion_of_inverse` · line 457 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.lattice3_ext` · line 431 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowExpansion_of_inverse (F:ConeRows I C Lattice3)
-    (check:∀ c a k,entry k (axis a) =
-      ∑ j ∈ F.active c,F.row c j (axis a)*entry k (F.ray j)) :
-    F.RowExpansion
+OpenMath.A299896.ConeRows.lattice3_ext {f g : ConeRows.Lattice3 →+ ℚ}
+  (h : ∀ (j : Fin 3), f (ConeRows.axis j) = g (ConeRows.axis j)) (p : ConeRows.Lattice3) : f p = g p
 ```
 
-- `sandwiches_of_active` · line 476 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.rowExpansion_of_axes` · line 438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwiches_of_active
-    (check:∀ c i,i ∈ F.active c → ∀ d,∃ k:C,
-      (∀ j ∈ F.active c,(if j=i then (1:ℚ) else 0) ≤ F.row k i (F.ray j)) ∧
-      (∀ j ∈ F.active d,F.row k i (F.ray j) ≤ (if j=i then (1:ℚ) else 0))) :
-    F.Sandwiches
+OpenMath.A299896.ConeRows.rowExpansion_of_axes.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq I]
+  (F : ConeRows I C ConeRows.Lattice3)
+  (check :
+    ∀ (c d : C) (i : I) (a : Fin 3),
+      (F.row d i) (ConeRows.axis a) = ∑ j ∈ F.active c, (F.row c j) (ConeRows.axis a) * (F.row d i) (F.ray j)) :
+  F.RowExpansion
 ```
 
-- `compare_on_cone` · line 490 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.eval_on_axes` · line 449 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_on_cone (expand:F.RowExpansion) {c d k:C} {i:I} {p:P}
-    (hp:∀ j,0 ≤ F.row c j p)
-    (hr:∀ j ∈ F.active c,F.row d i (F.ray j) ≤ F.row k i (F.ray j)) :
-    F.row d i p ≤ F.row k i p
+OpenMath.A299896.ConeRows.eval_on_axes (f : ConeRows.Lattice3 →+ ℚ) (p : ConeRows.Lattice3) :
+  f p = ∑ k, ConeRows.entry k p * f (ConeRows.axis k)
 ```
 
-- `sandwich_endpoints` · line 496 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.rowExpansion_of_inverse` · line 457 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwich_endpoints (expand:F.RowExpansion) (sand:F.Sandwiches)
-    {c d:C} {p q:P} (hp:∀ j,0 ≤ F.row c j p) (hq:∀ j,0 ≤ F.row d j q)
-    (i:I):∃ k:C,F.row c i p ≤ F.row k i p ∧ F.row k i q ≤ F.row d i q
+OpenMath.A299896.ConeRows.rowExpansion_of_inverse.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq I]
+  (F : ConeRows I C ConeRows.Lattice3)
+  (check :
+    ∀ (c : C) (a k : Fin 3),
+      ConeRows.entry k (ConeRows.axis a) =
+        ∑ j ∈ F.active c, (F.row c j) (ConeRows.axis a) * ConeRows.entry k (F.ray j)) :
+  F.RowExpansion
 ```
 
-- `edge_drop_le` · line 507 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.sandwiches_of_active` · line 476 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_drop_le (expand:F.RowExpansion) (sand:F.Sandwiches)
-    (p q:P) (i:I) (δ:ℚ) (grad:∀ k,F.row k i (p - q) ≤ δ) :
-    F.row (F.chart p) i p - F.row (F.chart q) i q ≤ δ
+OpenMath.A299896.ConeRows.sandwiches_of_active.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P)
+  (check :
+    ∀ (c : C),
+      ∀ i ∈ F.active c,
+        ∀ (d : C),
+          ∃ k,
+            (∀ j ∈ F.active c, (if j = i then 1 else 0) ≤ (F.row k i) (F.ray j)) ∧
+              ∀ j ∈ F.active d, (F.row k i) (F.ray j) ≤ if j = i then 1 else 0) :
+  F.Sandwiches
 ```
 
-- `coord_eq_row` · line 518 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.compare_on_cone` · line 490 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_eq_row {c:C} {p:P} (hin:∀ j,0 ≤ F.row c j p) (i:I) :
-    F.coord p i=F.row c i p
+OpenMath.A299896.ConeRows.compare_on_cone.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P) (expand : F.RowExpansion) {c d k : C} {i : I} {p : P}
+  (hp : ∀ (j : I), 0 ≤ (F.row c j) p) (hr : ∀ j ∈ F.active c, (F.row d i) (F.ray j) ≤ (F.row k i) (F.ray j)) :
+  (F.row d i) p ≤ (F.row k i) p
 ```
 
-- `coord_zero` · line 520 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.sandwich_endpoints` · line 496 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem coord_zero (i:I):F.coord 0 i=0
+OpenMath.A299896.ConeRows.sandwich_endpoints.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P) (expand : F.RowExpansion) (sand : F.Sandwiches) {c d : C}
+  {p q : P} (hp : ∀ (j : I), 0 ≤ (F.row c j) p) (hq : ∀ (j : I), 0 ≤ (F.row d j) q) (i : I) :
+  ∃ k, (F.row c i) p ≤ (F.row k i) p ∧ (F.row k i) q ≤ (F.row d i) q
 ```
 
-- `coord_sub_ray` · line 521 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.edge_drop_le` · line 507 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_sub_ray {p:P} {i:I} (h:1 ≤ F.coord p i) (j:I) :
-    F.coord (p - F.ray i) j=F.coord p j - (if i=j then 1 else 0)
+OpenMath.A299896.ConeRows.edge_drop_le.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P) (expand : F.RowExpansion) (sand : F.Sandwiches) (p q : P)
+  (i : I) (δ : ℚ) (grad : ∀ (k : C), (F.row k i) (p - q) ≤ δ) : (F.row (F.chart p) i) p - (F.row (F.chart q) i) q ≤ δ
 ```
 
-- `succ_ceil` · line 543 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_eq_row` · line 518 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem succ_ceil {p:P} {i:I} (h:1 ≤ F.coord p i)
-    (j:I):⌈F.coord p j⌉₊=⌈F.coord (p - F.ray i) j⌉₊+(if i=j then 1 else 0)
+OpenMath.A299896.RationalFan.coord_eq_row.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {c : C} {p : P} (hin : ∀ (j : I), 0 ≤ (F.row c j) p)
+  (i : I) : F.coord p i = (F.row c i) p
 ```
 
-- `excess_sub_ray` · line 551 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_zero` · line 520 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_sub_ray {K:ℕ} {p:P} {i:I} (h₁:1 ≤ F.coord p i) (h:(K:ℚ) < F.coord p i)
-    (j:I):F.excess K p j=F.excess K (p - F.ray i) j+(if i=j then 1 else 0)
+OpenMath.A299896.RationalFan.coord_zero.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (i : I) : F.coord 0 i = 0
 ```
 
-- `anchor_sub_ray` · line 560 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_sub_ray` · line 521 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_sub_ray {K:ℕ} {p:P} {i:I} (h₁:1 ≤ F.coord p i) (h:(K:ℚ) < F.coord p i) :
-    F.anchor K (p - F.ray i)=F.anchor K p
+OpenMath.A299896.RationalFan.coord_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (h : 1 ≤ F.coord p i) (j : I) :
+  F.coord (p - F.ray i) j = F.coord p j - if i = j then 1 else 0
 ```
 
-- `value_sub_ray` · line 567 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.succ_ceil.{u_1,` · line 543 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_sub_ray {K:ℕ} (cost:I → ℕ) (base:S → P → ℕ) (s:S)
-    {p:P} {i:I} (h₁:1 ≤ F.coord p i) (h:(K:ℚ) < F.coord p i) :
-    F.value K cost base s p=F.value K cost base s (p - F.ray i)+cost i
+OpenMath.A299896.RationalFan.succ_ceil.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (h : 1 ≤ F.coord p i) (j : I) :
+  ⌈F.coord p j⌉₊ = ⌈F.coord (p - F.ray i) j⌉₊ + if i = j then 1 else 0
 ```
 
-- `rank_sub_ray` · line 575 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_sub_ray` · line 551 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rank_sub_ray {p:P} {i:I} (h₁:1 ≤ F.coord p i) :
-    F.rank (p - F.ray i) < F.rank p
+OpenMath.A299896.RationalFan.excess_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i)
+  (h : ↑K < F.coord p i) (j : I) : F.excess K p j = F.excess K (p - F.ray i) j + if i = j then 1 else 0
 ```
 
-- `periodic_fromRel` · line 590 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.anchor_sub_ray` · line 560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem periodic_fromRel (R:S → S → P → Prop) (x y:S × P) (v:P) :
-    (SimpleGraph.fromRel fun a b:S × P=>R a.1 b.1 (b.2 - a.2)).Adj x y ↔
-    (SimpleGraph.fromRel fun a b:S × P=>R a.1 b.1 (b.2 - a.2)).Adj
-      (shift v x) (shift v y)
+OpenMath.A299896.RationalFan.anchor_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i)
+  (h : ↑K < F.coord p i) : F.anchor K (p - F.ray i) = F.anchor K p
 ```
 
-- `reduce_outside_coreAt` · line 599 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.value_sub_ray` · line 567 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_outside_coreAt (G:SimpleGraph (S × P)) (s₀:S) (K L:ℕ) (hK:K ≤ L) (hL:1 ≤ L)
-    (δ:I → ℚ) (hδ:∀ i,0 ≤ δ i) (cost:I → ℕ) (base:S → P → ℕ)
-    (periodic:∀ x y:S × P,∀ v:P,G.Adj x y ↔ G.Adj (shift v x) (shift v y))
-    (variation:∀ x y:S × P,G.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ δ i)
-    (x:S × P) (outside:¬ F.coreAt L δ x.2) :
-    ∃ (T:S × P ≃ S × P) (k:ℕ),
-      F.rank (T x).2 < F.rank x.2 ∧ T x ≠ (s₀,0) ∧
-      F.value K cost base x.1 x.2=F.value K cost base (T x).1 (T x).2+k ∧
-      (∀ y,G.Adj x y ↔ G.Adj (T x) (T y)) ∧
-      (∀ y,G.Adj x y →
-        F.value K cost base y.1 y.2=F.value K cost base (T y).1 (T y).2+k)
+OpenMath.A299896.RationalFan.value_sub_ray.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {K : ℕ} (cost : I → ℕ)
+  (base : S → P → ℕ) (s : S) {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : ↑K < F.coord p i) :
+  F.value K cost base s p = F.value K cost base s (p - F.ray i) + cost i
 ```
 
-- `reduce_outside_core` · line 629 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.rank_sub_ray` · line 575 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_outside_core (G:SimpleGraph (S × P)) (s₀:S) (K:ℕ)
-    (δ:I → ℚ) (hδ:∀ i,0 ≤ δ i) (cost:I → ℕ) (base:S → P → ℕ)
-    (periodic:∀ x y:S × P,∀ v:P,G.Adj x y ↔ G.Adj (shift v x) (shift v y))
-    (variation:∀ x y:S × P,G.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ δ i)
-    (x:S × P) (outside:¬ F.core K δ x.2) :
-    ∃ (T:S × P ≃ S × P) (k:ℕ),
-      F.rank (T x).2 < F.rank x.2 ∧ T x ≠ (s₀,0) ∧
-      F.value K cost base x.1 x.2=F.value K cost base (T x).1 (T x).2+k ∧
-      (∀ y,G.Adj x y ↔ G.Adj (T x) (T y)) ∧
-      (∀ y,G.Adj x y →
-        F.value K cost base y.1 y.2=F.value K cost base (T y).1 (T y).2+k)
+OpenMath.A299896.RationalFan.rank_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) :
+  F.rank (p - F.ray i) < F.rank p
 ```
 
-- `clip` · line 650 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.periodic_fromRel` · line 590 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem clip (x:ℚ) (hn:0 ≤ x) :
-    0 ≤ x - (↑(⌈x⌉₊ - 2):ℚ) ∧ x - (↑(⌈x⌉₊ - 2):ℚ) ≤ 2 ∧
-      (0 < ⌈x⌉₊ - 2 → 1 < x - (↑(⌈x⌉₊ - 2):ℚ))
+OpenMath.A299896.RationalFan.periodic_fromRel.{u_3, u_4} {P : Type u_3} {S : Type u_4} [AddCommGroup P]
+  (R : S → S → P → Prop) (x y : S × P) (v : P) :
+  (SimpleGraph.fromRel fun a b => R a.1 b.1 (b.2 - a.2)).Adj x y ↔
+    (SimpleGraph.fromRel fun a b => R a.1 b.1 (b.2 - a.2)).Adj ((RationalFan.shift v) x) ((RationalFan.shift v) y)
 ```
 
-- `active_of_pos` · line 666 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.reduce_outside_coreAt` · line 599 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem active_of_pos {p:P} {i:I} (hp:0 < F.coord p i):i ∈ F.active (F.chart p)
+OpenMath.A299896.RationalFan.reduce_outside_coreAt.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (G : SimpleGraph (S × P)) (s₀ : S)
+  (K L : ℕ) (hK : K ≤ L) (hL : 1 ≤ L) (δ : I → ℚ) (hδ : ∀ (i : I), 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
+  (periodic : ∀ (x y : S × P) (v : P), G.Adj x y ↔ G.Adj ((RationalFan.shift v) x) ((RationalFan.shift v) y))
+  (variation : ∀ (x y : S × P), G.Adj x y → ∀ (i : I), F.coord x.2 i - F.coord y.2 i ≤ δ i) (x : S × P)
+  (outside : ¬F.coreAt L δ x.2) :
+  ∃ T k,
+    F.rank (T x).2 < F.rank x.2 ∧
+      T x ≠ (s₀, 0) ∧
+        F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
+          (∀ (y : S × P), G.Adj x y ↔ G.Adj (T x) (T y)) ∧
+            ∀ (y : S × P), G.Adj x y → F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k
 ```
 
-- `row_steps` · line 670 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.reduce_outside_core` · line 629 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem row_steps (c:C) (steps:I → ℕ) (valid:∀ i,steps i ≠ 0 → i ∈ F.active c)
-    (j:I):F.row c j (∑ i,steps i • F.ray i)=(steps j:ℚ)
+OpenMath.A299896.RationalFan.reduce_outside_core.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (G : SimpleGraph (S × P)) (s₀ : S)
+  (K : ℕ) (δ : I → ℚ) (hδ : ∀ (i : I), 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
+  (periodic : ∀ (x y : S × P) (v : P), G.Adj x y ↔ G.Adj ((RationalFan.shift v) x) ((RationalFan.shift v) y))
+  (variation : ∀ (x y : S × P), G.Adj x y → ∀ (i : I), F.coord x.2 i - F.coord y.2 i ≤ δ i) (x : S × P)
+  (outside : ¬F.core K δ x.2) :
+  ∃ T k,
+    F.rank (T x).2 < F.rank x.2 ∧
+      T x ≠ (s₀, 0) ∧
+        F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
+          (∀ (y : S × P), G.Adj x y ↔ G.Adj (T x) (T y)) ∧
+            ∀ (y : S × P), G.Adj x y → F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k
 ```
 
-- `coord_anchor_two` · line 680 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.clip` · line 650 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_anchor_two (p:P) (i:I) :
-    F.coord (F.anchor 2 p) i=F.coord p i - ↑(F.excess 2 p i)
+OpenMath.A299896.RationalFan.clip (x : ℚ) (hn : 0 ≤ x) :
+  0 ≤ x - ↑(⌈x⌉₊ - 2) ∧ x - ↑(⌈x⌉₊ - 2) ≤ 2 ∧ (0 < ⌈x⌉₊ - 2 → 1 < x - ↑(⌈x⌉₊ - 2))
 ```
 
-- `excess_free` · line 695 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.active_of_pos.{u_1,` · line 666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_free {p:P} {i:I} (hi:F.excess 2 p i ≠ 0):1 < F.coord (F.cell p).val i
+OpenMath.A299896.RationalFan.active_of_pos.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (hp : 0 < F.coord p i) :
+  i ∈ F.active (F.chart p)
 ```
 
-- `coord_lift` · line 703 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.row_steps.{u_1,` · line 670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_lift (a:F.AnchorCell) (k:F.Free a → ℕ) (i:I) :
-    F.coord (F.lift a k) i=F.coord a.val i+↑(F.spread a k i)
+OpenMath.A299896.RationalFan.row_steps.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (c : C) (steps : I → ℕ)
+  (valid : ∀ (i : I), steps i ≠ 0 → i ∈ F.active c) (j : I) : (F.row c j) (∑ i, steps i • F.ray i) = ↑(steps j)
 ```
 
-- `excess_lift` · line 717 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_anchor_two` · line 680 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_lift (a:F.AnchorCell) (k:F.Free a → ℕ) (i:I) :
-    F.excess 2 (F.lift a k) i=F.spread a k i
+OpenMath.A299896.RationalFan.coord_anchor_two.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (p : P) (i : I) :
+  F.coord (F.anchor 2 p) i = F.coord p i - ↑(F.excess 2 p i)
 ```
 
-- `cell_lift` · line 726 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_free` · line 695 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cell_lift (a:F.AnchorCell) (k:F.Free a → ℕ):F.cell (F.lift a k)=a
+OpenMath.A299896.RationalFan.excess_free.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (hi : F.excess 2 p i ≠ 0) :
+  1 < F.coord (↑(F.cell p)) i
 ```
 
-- `congr_free_val` · line 731 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_lift` · line 703 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem congr_free_val {a b:F.AnchorCell} (e:a=b) {i:F.Free a} {j:F.Free b}
-    (h:HEq i j):i.val=j.val
+OpenMath.A299896.RationalFan.coord_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
+  F.coord (F.lift a k) i = F.coord (↑a) i + ↑(F.spread a k i)
 ```
 
-- `value_eq_weight` · line 771 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_lift` · line 717 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_eq_weight (cost:I → ℕ) (base:S → P → ℕ)
-    (ds:S × F.AnchorCell → List ℕ) (axes:∀ a,Fin (ds a).length ≃ F.Free a.2)
-    (hcost:∀ a j,cost (axes a j).val=(ds a).get j) (x:S × P) :
-    F.value 2 cost base x.1 x.2 =
-      base (F.labeled ds axes x).1.1 (F.labeled ds axes x).1.2.val +
-      ChartCount.weight (ds (F.labeled ds axes x).1) (F.labeled ds axes x).2
+OpenMath.A299896.RationalFan.excess_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
+  F.excess 2 (F.lift a k) i = F.spread a k i
 ```
 
-- `shiftCount_eq_excess` · line 2809 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.cell_lift` · line 726 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shiftCount_eq_excess (u:ℤ):shiftCount u=⌈(u:ℚ) / 4⌉₊ - 2
+OpenMath.A299896.RationalFan.cell_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) :
+  F.cell (F.lift a k) = a
 ```
 
-- `shiftVector_eq_smul` · line 2818 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.congr_free_val.{u_1,` · line 731 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shiftVector_eq_smul (p:Vec) (n:ℕ):shiftVector p n=n • p
+OpenMath.A299896.RationalFan.congr_free_val.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {a b : F.AnchorCell} (e : a = b) {i : F.Free a}
+  {j : F.Free b} (h : i ≍ j) : ↑i = ↑j
 ```
 
-- `sum_on_chart` · line 2820 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.value_eq_weight` · line 771 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem sum_on_chart {A:Type*} [AddCommMonoid A]
-    (c:Fin 128) (f:Fin 66 → A) (inj:Function.Injective (activeRay c))
-    (off:∀ i,(∀ j,activeRay c j ≠ i) → f i=0) :
-    ∑ i,f i=f (activeRay c 0)+f (activeRay c 1)+f (activeRay c 2)
+OpenMath.A299896.RationalFan.value_eq_weight.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (cost : I → ℕ) (base : S → P → ℕ)
+  (ds : S × F.AnchorCell → List ℕ) (axes : (a : S × F.AnchorCell) → Fin (ds a).length ≃ F.Free a.2)
+  (hcost : ∀ (a : S × F.AnchorCell) (j : Fin (ds a).length), cost ↑((axes a) j) = (ds a).get j) (x : S × P) :
+  F.value 2 cost base x.1 x.2 =
+    base ((F.labeled ds axes) x).fst.1 ↑((F.labeled ds axes) x).fst.2 +
+      ChartCount.weight (ds ((F.labeled ds axes) x).fst) ((F.labeled ds axes) x).snd
 ```
 
-- `on_excess` · line 2846 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.shiftCount_eq_excess` · line 2809 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem on_excess {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) (j:Fin 3) :
-    F.excess 2 p (activeRay c j)=shiftCount (dot (row4 c j) p)
+OpenMath.A299896.BarData.shiftCount_eq_excess (u : ℤ) : BarData.shiftCount u = ⌈↑u / 4⌉₊ - 2
 ```
 
-- `off_excess` · line 2849 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.shiftVector_eq_smul` · line 2818 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem off_excess {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) (i:Fin 66)
-    (hi:∀ j,activeRay c j ≠ i):F.excess 2 p i=0
+OpenMath.A299896.BarData.shiftVector_eq_smul (p : BarData.Vec) (n : ℕ) : BarData.shiftVector p n = n • p
 ```
 
-- `anchor_eq_foldIn` · line 2852 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sum_on_chart.{u_1}` · line 2820 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_eq_foldIn {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    F.anchor 2 p=(foldIn c p).1
+OpenMath.A299896.BarData.sum_on_chart.{u_1} {A : Type u_1} [AddCommMonoid A] (c : Fin 128) (f : Fin 66 → A)
+  (inj : Function.Injective (BarData.activeRay c))
+  (off : ∀ (i : Fin 66), (∀ (j : Fin 3), BarData.activeRay c j ≠ i) → f i = 0) :
+  ∑ i, f i = f (BarData.activeRay c 0) + f (BarData.activeRay c 1) + f (BarData.activeRay c 2)
 ```
 
-- `cost_eq_foldIn` · line 2858 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.ray_eq` · line 2836 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cost_eq_foldIn {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    (∑ i,F.excess 2 p i*length i)=(foldIn c p).2.1
+OpenMath.A299896.BarData.ChartModel.ray_eq {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (i : Fin 66) : F.ray i = BarData.ray i
 ```
 
-- `core_iff_foldIn` · line 2863 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.inj` · line 2837 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_iff_foldIn {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    F.core 2 (fun i=>variation i) p ↔ (foldIn c p).2.2=true
+OpenMath.A299896.BarData.ChartModel.inj {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (self : BarData.ChartModel F)
+  (c : Fin 128) : Function.Injective (BarData.activeRay c)
 ```
 
-- `anchor_eq_fold` · line 2882 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.chosen` · line 2838 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_eq_fold (p:Vec):F.anchor 2 p=(fold p).1
+OpenMath.A299896.BarData.ChartModel.chosen {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (p : BarData.Vec) : BarData.hasPoint (BarData.chart p) p = true
 ```
 
-- `cost_eq_fold` · line 2884 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.on_row` · line 2839 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cost_eq_fold (p:Vec):(∑ i,F.excess 2 p i*length i)=(fold p).2.1
+OpenMath.A299896.BarData.ChartModel.on_row {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (c : Fin 128) (p : BarData.Vec) :
+  BarData.hasPoint c p = true →
+    ∀ (j : Fin 3), F.coord p (BarData.activeRay c j) = ↑(BarData.dot (BarData.row4 c j) p) / 4
 ```
 
-- `core_iff_fold` · line 2886 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.off_row` · line 2841 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_iff_fold (p:Vec):F.core 2 (fun i=>variation i) p ↔ (fold p).2.2=true
+OpenMath.A299896.BarData.ChartModel.off_row {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (c : Fin 128) (p : BarData.Vec) :
+  BarData.hasPoint c p = true → ∀ (i : Fin 66), (∀ (j : Fin 3), BarData.activeRay c j ≠ i) → F.coord p i = 0
 ```
 
-- `fold_eq_foldIn` · line 2888 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.on_excess` · line 2846 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fold_eq_foldIn {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    fold p=foldIn c p
+OpenMath.A299896.BarData.ChartModel.on_excess {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) (j : Fin 3) :
+  F.excess 2 p (BarData.activeRay c j) = BarData.shiftCount (BarData.dot (BarData.row4 c j) p)
 ```
 
-- `value_eq_distance` · line 2895 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.off_excess` · line 2849 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_eq_distance (p:Vec) (s:Fin 48) :
-    F.value 2 length (fun t q=>BarTable.anchorDist q t) s p=BarTable.distance p s
+OpenMath.A299896.BarData.ChartModel.off_excess {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) (i : Fin 66)
+  (hi : ∀ (j : Fin 3), BarData.activeRay c j ≠ i) : F.excess 2 p i = 0
 ```
 
-- `freeRays_nodup` · line 2910 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.anchor_eq_foldIn` · line 2852 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem freeRays_nodup (c:Fin 128) (p:Vec):(freeRays c p).Nodup
+OpenMath.A299896.BarData.ChartModel.anchor_eq_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  F.anchor 2 p = (BarData.foldIn c p).1
 ```
 
-- `mem_freeRays` · line 2913 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.cost_eq_foldIn` · line 2858 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mem_freeRays (c:Fin 128) (p:Vec) (hc:hasPoint c p=true) (i:Fin 66) :
-    i ∈ freeRays c p ↔ 1 < F.coord p i
+OpenMath.A299896.BarData.ChartModel.cost_eq_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  ∑ i, F.excess 2 p i * BarData.length i = (BarData.foldIn c p).2.1
 ```
 
-- `axes_cost` · line 2939 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.core_iff_foldIn` · line 2863 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem axes_cost (a:F.AnchorCell) (c:Fin 128) (hc:hasPoint c a.val=true)
-    (ds:List ℕ) (h:(freeRays c a.val).map BarData.length=ds) (j:Fin ds.length) :
-    BarData.length (axes M a c hc ds h j).val=ds.get j
+OpenMath.A299896.BarData.ChartModel.core_iff_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  F.core 2 (fun i => ↑(BarData.variation i)) p ↔ (BarData.foldIn c p).2.2 = true
 ```
 
-- `recurrence` · line 2946 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.anchor_eq_fold` · line 2882 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence [Fintype F.AnchorCell] (cone:F.AnchorCell → Fin 128)
-    (valid:∀ a,hasPoint (cone a) a.val=true)
-    (label:F.AnchorCell → Fin histogramGroups.length)
-    (hweights:∀ a,(freeRays (cone a) a.val).map BarData.length =
-      (histogramGroups.get (label a)).1)
-    (counts:∀ j d,(histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter fun a:Fin 48 × F.AnchorCell=>
-        label a.2=j ∧ BarTable.anchorDist a.2.val a.1=d).card)
-    (dist:∀ x:Vertex,bar.edist origin x=↑(BarTable.distance x.2 x.1)) :
-    ∀ n:ℕ,(∑ j ∈ Finset.range (n+1),denominator.getD j 0*(coordination (n-j):ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.BarData.ChartModel.anchor_eq_fold {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) : F.anchor 2 p = (BarData.fold p).1
 ```
 
-- `row_bounds` · line 2995 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.cost_eq_fold` · line 2884 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem row_bounds (a:F.AnchorCell) (j:Fin 3) :
-    0 ≤ dot (row4 (select a.val) j) a.val ∧ dot (row4 (select a.val) j) a.val < 9
+OpenMath.A299896.BarData.ChartModel.cost_eq_fold {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) : ∑ i, F.excess 2 p i * BarData.length i = (BarData.fold p).2.1
 ```
 
-- `digit_int` · line 3013 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.core_iff_fold` · line 2886 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem digit_int (a:F.AnchorCell) (j:Fin 3) :
-    ((digit M select covers a j).val:ℤ)=dot (row4 (select a.val) j) a.val
+OpenMath.A299896.BarData.ChartModel.core_iff_fold {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) :
+  F.core 2 (fun i => ↑(BarData.variation i)) p ↔ (BarData.fold p).2.2 = true
 ```
 
-- `decode_encode` · line 3021 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.fold_eq_foldIn` · line 2888 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decode_encode (a:F.AnchorCell):decode (encode M select covers a)=a.val
+OpenMath.A299896.BarData.ChartModel.fold_eq_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  BarData.fold p = BarData.foldIn c p
 ```
 
-- `correct_encode` · line 3031 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.value_eq_distance` · line 2895 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correct_encode (a:F.AnchorCell):correct select (encode M select covers a)=true
+OpenMath.A299896.BarData.ChartModel.value_eq_distance {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) (s : Fin 48) :
+  F.value 2 BarData.length (fun t q => BarTable.anchorDist q t) s p = BarTable.distance p s
 ```
 
-- `correct_iff` · line 3036 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.freeRays_nodup` · line 2910 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correct_iff (u:Code):correct select u=true ↔
-    dot (row4 u.1 0) (decode u)=u.2.1.val ∧
-    dot (row4 u.1 1) (decode u)=u.2.2.1.val ∧
-    dot (row4 u.1 2) (decode u)=u.2.2.2.val ∧ select (decode u)=u.1
+OpenMath.A299896.BarHistogram.freeRays_nodup {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (c : Fin 128) (p : BarData.Vec) : (BarHistogram.freeRays c p).Nodup
 ```
 
-- `decode_bounds` · line 3042 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mem_freeRays` · line 2913 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decode_bounds (u:Valid select):∀ i,F.coord (decode u.val) i ≤ 2
+OpenMath.A299896.BarHistogram.mem_freeRays {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (c : Fin 128) (p : BarData.Vec) (hc : BarData.hasPoint c p = true) (i : Fin 66) :
+  i ∈ BarHistogram.freeRays c p ↔ 1 < F.coord p i
 ```
 
-- `facet_data` · line 3082 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.axes_cost` · line 2939 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem facet_data:∀ (c:Fin 128) (j:Fin 3),
-    let w
+OpenMath.A299896.BarHistogram.axes_cost {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (a : F.AnchorCell) (c : Fin 128) (hc : BarData.hasPoint c ↑a = true) (ds : List ℕ)
+  (h : List.map BarData.length (BarHistogram.freeRays c ↑a) = ds) (j : Fin ds.length) :
+  BarData.length ↑((BarHistogram.axes M a c hc ds h) j) = ds.get j
 ```
 
-- `dot_shift` · line 3087 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.recurrence` · line 2946 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dot_shift (a p:Vec) (n:ℕ) :
-    dot (shiftVector a n) p=(n:ℤ)*dot a p
+OpenMath.A299896.BarHistogram.recurrence {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  [Fintype F.AnchorCell] (cone : F.AnchorCell → Fin 128)
+  (valid : ∀ (a : F.AnchorCell), BarData.hasPoint (cone a) ↑a = true)
+  (label : F.AnchorCell → Fin GeneratingFunction.histogramGroups.length)
+  (hweights :
+    ∀ (a : F.AnchorCell),
+      List.map BarData.length (BarHistogram.freeRays (cone a) ↑a) =
+        (GeneratingFunction.histogramGroups.get (label a)).1)
+  (counts :
+    ∀ (j : Fin GeneratingFunction.histogramGroups.length) (d : ℕ),
+      (GeneratingFunction.histogramGroups.get j).2.getD d 0 =
+        ↑{a | label a.2 = j ∧ BarTable.anchorDist (↑a.2) a.1 = d}.card)
+  (dist : ∀ (x : Vertex), bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `dot_subtract` · line 3091 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.row_bounds` · line 2995 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dot_subtract (a b p:Vec):dot (a-b) p=dot a p - dot b p
+OpenMath.A299896.BarHistogram.row_bounds {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (a : F.AnchorCell) (j : Fin 3) :
+  0 ≤ BarData.dot (BarData.row4 (select ↑a) j) ↑a ∧ BarData.dot (BarData.row4 (select ↑a) j) ↑a < 9
 ```
 
-- `exists_cone` · line 3096 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.digit_int` · line 3013 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_cone (p:Vec):∃ c:Fin 128,∀ j:Fin 3,0 ≤ dot (row4 c j) p
+OpenMath.A299896.BarHistogram.digit_int {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (a : F.AnchorCell) (j : Fin 3) :
+  ↑↑(BarHistogram.digit M select covers a j) = BarData.dot (BarData.row4 (select ↑a) j) ↑a
 ```
 
-- `hasPoint_iff` · line 3110 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.decode_encode` · line 3021 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem hasPoint_iff (c:Fin 128) (p:Vec) :
-    hasPoint c p=true ↔ ∀ j:Fin 3,0 ≤ dot (row4 c j) p
+OpenMath.A299896.BarHistogram.decode_encode {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (recon :
+    ∀ (c : Fin 128) (p : BarData.Vec),
+      4 • p =
+        BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+            BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+          BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2))
+  (a : F.AnchorCell) : BarHistogram.decode (BarHistogram.encode M select covers a) = ↑a
 ```
 
-- `chart_covers` · line 3119 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_encode` · line 3031 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem chart_covers (p:Vec) (j:Fin 3):0 ≤ dot (row4 (chart p) j) p
+OpenMath.A299896.BarHistogram.correct_encode {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (recon :
+    ∀ (c : Fin 128) (p : BarData.Vec),
+      4 • p =
+        BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+            BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+          BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2))
+  (a : F.AnchorCell) : BarHistogram.correct select (BarHistogram.encode M select covers a) = true
 ```
 
-- `incidence_data` · line 3144 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_iff` · line 3036 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem incidence_data:∀ (c:Fin 128) (a b:Fin 3),
-    (activeRay c a=activeRay c b ↔ a=b) ∧
-    extRow4 c (activeRay c a)=row4 c a ∧
-    dot (row4 c a) (ray (activeRay c b))=(if a=b then 4 else 0)
+OpenMath.A299896.BarHistogram.correct_iff (select : BarData.Vec → Fin 128) (u : BarHistogram.Code) :
+  BarHistogram.correct select u = true ↔
+    BarData.dot (BarData.row4 u.1 0) (BarHistogram.decode u) = ↑↑u.2.1 ∧
+      BarData.dot (BarData.row4 u.1 1) (BarHistogram.decode u) = ↑↑u.2.2.1 ∧
+        BarData.dot (BarData.row4 u.1 2) (BarHistogram.decode u) = ↑↑u.2.2.2 ∧ select (BarHistogram.decode u) = u.1
 ```
 
-- `ext_on` · line 3148 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.decode_bounds` · line 3042 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ext_on (c:Fin 128) (j:Fin 3):extRow4 c (activeRay c j)=row4 c j
+OpenMath.A299896.BarHistogram.decode_bounds {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (u : BarHistogram.Valid select) (i : Fin 66) : F.coord (BarHistogram.decode ↑u) i ≤ 2
 ```
 
-- `activeRay_injective` · line 3150 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.facet_data` · line 3082 · verified · axioms `propext`
 
 ```lean
-theorem activeRay_injective (c:Fin 128):Function.Injective (activeRay c)
+OpenMath.A299896.BarData.facet_data (c : Fin 128) (j : Fin 3) :
+  have w := BarData.facet c j;
+  0 < w.2.1 ∧
+    0 < w.2.2 ∧
+      BarData.shiftVector (BarData.support c - BarData.support w.1) w.2.2 = BarData.shiftVector (BarData.row4 c j) w.2.1
 ```
 
-- `mem_raySet` · line 3154 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.dot_shift` · line 3087 · verified · axioms `propext`
 
 ```lean
-theorem mem_raySet {c:Fin 128} {i:Fin 66}:i ∈ raySet c ↔ ∃ j,activeRay c j=i
+OpenMath.A299896.BarData.dot_shift (a p : BarData.Vec) (n : ℕ) :
+  BarData.dot (BarData.shiftVector a n) p = ↑n * BarData.dot a p
 ```
 
-- `ext_off` · line 3156 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.dot_subtract` · line 3091 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem ext_off (c:Fin 128) (i:Fin 66) (h:∀ j,activeRay c j ≠ i):extRow4 c i=0
+OpenMath.A299896.BarData.dot_subtract (a b p : BarData.Vec) : BarData.dot (a - b) p = BarData.dot a p - BarData.dot b p
 ```
 
-- `rows_nonneg` · line 3158 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.exists_cone` · line 3096 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rows_nonneg {c:Fin 128} {p:Vec} (hh:hasPoint c p=true) (i:Fin 66) :
-    0 ≤ linearRow (extRow4 c i) p
+OpenMath.A299896.BarData.exists_cone (p : BarData.Vec) : ∃ c, ∀ (j : Fin 3), 0 ≤ BarData.dot (BarData.row4 c j) p
 ```
 
-- `entry_cast` · line 3192 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.hasPoint_iff` · line 3110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem entry_cast (k:Fin 3) (p:Vec):(entryZ k p:ℚ)=ConeRows.entry k p
+OpenMath.A299896.BarData.hasPoint_iff (c : Fin 128) (p : BarData.Vec) :
+  BarData.hasPoint c p = true ↔ ∀ (j : Fin 3), 0 ≤ BarData.dot (BarData.row4 c j) p
 ```
 
-- `inverse_integral` · line 3195 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.chart_covers` · line 3119 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem inverse_integral:∀ (c:Fin 128) (a k:Fin 3),
-    let term
+OpenMath.A299896.BarData.chart_covers (p : BarData.Vec) (j : Fin 3) :
+  0 ≤ BarData.dot (BarData.row4 (BarData.chart p) j) p
 ```
 
-- `expands` · line 3198 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.incidence_data` · line 3144 · verified · axioms `propext`
 
 ```lean
-theorem expands:rows.RowExpansion
+OpenMath.A299896.BarData.incidence_data (c : Fin 128) (a b : Fin 3) :
+  (BarData.activeRay c a = BarData.activeRay c b ↔ a = b) ∧
+    BarData.extRow4 c (BarData.activeRay c a) = BarData.row4 c a ∧
+      BarData.dot (BarData.row4 c a) (BarData.ray (BarData.activeRay c b)) = if a = b then 4 else 0
 ```
 
-- `reconstruct_axis` · line 3210 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ext_on` · line 3148 · verified · axioms `propext`
 
 ```lean
-private theorem reconstruct_axis:∀ (c:Fin 128) (j:Fin 3),
-    let p
+OpenMath.A299896.BarData.ext_on (c : Fin 128) (j : Fin 3) : BarData.extRow4 c (BarData.activeRay c j) = BarData.row4 c j
 ```
 
-- `reconstruct_of_axes` · line 3215 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.activeRay_injective` · line 3150 · verified · axioms `propext`
 
 ```lean
-private theorem reconstruct_of_axes (u v w a b d:Vec)
-    (basis:∀ j,let p:=ConeRows.axis j
-      (4:ℤ) • p=dot u p • a+dot v p • b+dot w p • d) (p:Vec) :
-    (4:ℤ) • p=dot u p • a+dot v p • b+dot w p • d
+OpenMath.A299896.BarData.activeRay_injective (c : Fin 128) : Function.Injective (BarData.activeRay c)
 ```
 
-- `reconstruct` · line 3238 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.mem_raySet` · line 3154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reconstruct (c:Fin 128) (p:Vec) :
-    (4:ℤ) • p=(dot (row4 c 0) p) • ray (activeRay c 0) +
-      (dot (row4 c 1) p) • ray (activeRay c 1) +
-      (dot (row4 c 2) p) • ray (activeRay c 2)
+OpenMath.A299896.BarData.mem_raySet {c : Fin 128} {i : Fin 66} : i ∈ BarData.raySet c ↔ ∃ j, BarData.activeRay c j = i
 ```
 
-- `locates` · line 3250 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ext_off` · line 3156 · verified · axioms `propext`
 
 ```lean
-theorem locates (p:Vec):hasPoint (locate p) p=true
+OpenMath.A299896.BarData.ext_off (c : Fin 128) (i : Fin 66) (h : ∀ (j : Fin 3), BarData.activeRay c j ≠ i) :
+  BarData.extRow4 c i = 0
 ```
 
-- `reduce_linear` · line 4045 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.rows_nonneg` · line 3158 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem reduce_linear (a b c:ℤ) (x y z:ℕ) :
-    (((x%4:ℕ):ℤ)*a+((y%4:ℕ):ℤ)*b+((z%4:ℕ):ℤ)*c) % 4 =
-    ((x:ℤ)*a+(y:ℤ)*b+(z:ℤ)*c) % 4
+OpenMath.A299896.BarData.rows_nonneg {c : Fin 128} {p : BarData.Vec} (hh : BarData.hasPoint c p = true) (i : Fin 66) :
+  0 ≤ (BarData.linearRow (BarData.extRow4 c i)) p
 ```
 
-- `reduce_vector` · line 4051 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.entry_cast` · line 3192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem reduce_vector (c:Fin 128) (x y z:ℕ) :
-    congruentVector (combine c (x%4) (y%4) (z%4))=congruentVector (combine c x y z)
+OpenMath.A299896.BarData.entry_cast (k : Fin 3) (p : BarData.Vec) : ↑(BarData.entryZ k p) = ConeRows.entry k p
 ```
 
-- `mask_table` · line 4058 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.inverse_integral` · line 3195 · verified · axioms `propext`
 
 ```lean
-private theorem mask_table:∀ (c:Fin 128) (x y z:Fin 4),
-    residue c x.val y.val z.val=congruentVector (combine c x.val y.val z.val)
+OpenMath.A299896.BarData.inverse_integral (c : Fin 128) (a k : Fin 3) :
+  have term := fun j =>
+    BarData.dot (BarData.row4 c j) (ConeRows.axis a) * BarData.entryZ k (BarData.ray (BarData.activeRay c j));
+  4 * BarData.entryZ k (ConeRows.axis a) = term 0 + term 1 + term 2
 ```
 
-- `residue_eq` · line 4061 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.expands` · line 3198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem residue_eq (c:Fin 128) (x y z:ℕ) :
-    residue c x y z=congruentVector (combine c x y z)
+OpenMath.A299896.BarData.expands : BarData.rows.RowExpansion
 ```
 
-- `correct_residue` · line 4067 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct_axis` · line 3210 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem correct_residue (u:Code) (h:correct FastChart.locate u=true) :
-    residue u.1 u.2.1.val u.2.2.1.val u.2.2.2.val=true
+OpenMath.A299896.BarData.reconstruct_axis (c : Fin 128) (j : Fin 3) :
+  have p := ConeRows.axis j;
+  4 • p =
+    BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+        BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+      BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2)
 ```
 
-- `integralCheck_eq` · line 4080 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct_of_axes` · line 3215 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem integralCheck_eq (u:Code):integralCheck u=correct FastChart.locate u
+OpenMath.A299896.BarData.reconstruct_of_axes (u v w a b d : BarData.Vec)
+  (basis :
+    ∀ (j : Fin 3),
+      have p := ConeRows.axis j;
+      4 • p = BarData.dot u p • a + BarData.dot v p • b + BarData.dot w p • d)
+  (p : BarData.Vec) : 4 • p = BarData.dot u p • a + BarData.dot v p • b + BarData.dot w p • d
 ```
 
-- `freeRays_eq` · line 4113 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct` · line 3238 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem freeRays_eq (c:Fin 128) (p:Vec):freeRays c p =
-    raysFor c (decide (4 < dot (row4 c 0) p)) (decide (4 < dot (row4 c 1) p))
-      (decide (4 < dot (row4 c 2) p))
+OpenMath.A299896.BarData.reconstruct (c : Fin 128) (p : BarData.Vec) :
+  4 • p =
+    BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+        BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+      BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2)
 ```
 
-- `groups_complete` · line 4123 · unverified · axioms unavailable
+- `OpenMath.A299896.FastChart.locates` · line 3250 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem groups_complete:∀ (c:Fin 128) (b₀ b₁ b₂:Bool),
-    let ws
+OpenMath.A299896.FastChart.locates (p : BarData.Vec) : BarData.hasPoint (FastChart.locate p) p = true
 ```
 
-- `labelAt_weights` · line 4130 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.reduce_linear` · line 4045 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem labelAt_weights (c:Fin 128) (p:Vec) :
-    (freeRays c p).map BarData.length=(histogramGroups.get (labelAt c p)).1
+OpenMath.A299896.BarHistogram.reduce_linear (a b c : ℤ) (x y z : ℕ) :
+  (↑(x % 4) * a + ↑(y % 4) * b + ↑(z % 4) * c) % 4 = (↑x * a + ↑y * b + ↑z * c) % 4
 ```
 
-- `kind_valid` · line 4140 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.reduce_vector` · line 4051 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem kind_valid (u:Valid FastChart.locate) :
-    kind u.val=labelAt u.val.1 (decode u.val)
+OpenMath.A299896.BarHistogram.reduce_vector (c : Fin 128) (x y z : ℕ) :
+  BarHistogram.congruentVector (BarHistogram.combine c (x % 4) (y % 4) (z % 4)) =
+    BarHistogram.congruentVector (BarHistogram.combine c x y z)
 ```
 
-- `ledger_sum` · line 4153 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask_table` · line 4058 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_sum (c:Fin 128) (f:ℕ → ℕ) :
-    ((ledger c).map f).sum=∑ d:Digits,
-      if correct FastChart.locate (c,d) then f (tag (c,d)) else 0
+OpenMath.A299896.BarHistogram.mask_table (c : Fin 128) (x y z : Fin 4) :
+  BarHistogram.residue c ↑x ↑y ↑z = BarHistogram.congruentVector (BarHistogram.combine c ↑x ↑y ↑z)
 ```
 
-- `sum_ledger` · line 4166 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.residue_eq` · line 4061 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_ledger (f:ℕ → ℕ) :
-    ∑ u:Valid FastChart.locate,f (tag u.val)=∑ c:Fin 128,((ledger c).map f).sum
+OpenMath.A299896.BarHistogram.residue_eq (c : Fin 128) (x y z : ℕ) :
+  BarHistogram.residue c x y z = BarHistogram.congruentVector (BarHistogram.combine c x y z)
 ```
 
-- `ofDigits_ofFn` · line 4178 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_residue` · line 4067 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem ofDigits_ofFn {n:ℕ} (B:ℕ) (f:Fin n → ℕ) :
-    Nat.ofDigits B (List.ofFn f)=∑ i:Fin n,f i*B ^ i.val
+OpenMath.A299896.BarHistogram.correct_residue (u : BarHistogram.Code)
+  (h : BarHistogram.correct FastChart.locate u = true) : BarHistogram.residue u.1 ↑u.2.1 ↑u.2.2.1 ↑u.2.2.2 = true
 ```
 
-- `counts_on_of_packed` · line 4189 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.integralCheck_eq` · line 4080 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem counts_on_of_packed {A:Type*} {N:ℕ} (s:Finset A)
-    (key:A → Fin N) (expected:Fin N → ℕ) (B:ℕ)
-    (hb:1 < B) (hsize:s.card < B) (hsmall:∀ k,expected k < B)
-    (heval:∑ a ∈ s,B ^ (key a).val=∑ k:Fin N,expected k*B ^ k.val) (k:Fin N) :
-    (s.filter fun a=>key a=k).card=expected k
+OpenMath.A299896.BarHistogram.integralCheck_eq (u : BarHistogram.Code) :
+  BarHistogram.integralCheck u = BarHistogram.correct FastChart.locate u
 ```
 
-- `counts_of_packed` · line 4214 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.freeRays_eq` · line 4113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem counts_of_packed {A:Type*} [Fintype A] {N:ℕ}
-    (key:A → Fin N) (expected:Fin N → ℕ) (B:ℕ)
-    (hb:1 < B) (hsize:Fintype.card A < B) (hsmall:∀ k,expected k < B)
-    (heval:∑ a,B ^ (key a).val=∑ k:Fin N,expected k*B ^ k.val) (k:Fin N) :
-    (Finset.univ.filter fun a=>key a=k).card=expected k
+OpenMath.A299896.BarHistogram.freeRays_eq (c : Fin 128) (p : BarData.Vec) :
+  BarHistogram.freeRays c p =
+    BarHistogram.raysFor c (decide (4 < BarData.dot (BarData.row4 c 0) p))
+      (decide (4 < BarData.dot (BarData.row4 c 1) p)) (decide (4 < BarData.dot (BarData.row4 c 2) p))
 ```
 
-- `binned_counts_of_packed` · line 4220 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.groups_complete` · line 4123 · verified · axioms `propext`
 
 ```lean
-theorem binned_counts_of_packed {A:Type*} [Fintype A] {G N:ℕ}
-    (g:A → Fin G) (d:A → Fin N) (expected:Fin G → Fin N → ℕ) (B:ℕ)
-    (hb:1 < B) (hsize:Fintype.card A < B) (hsmall:∀ j k,expected j k < B)
-    (heval:∀ j,∑ a ∈ Finset.univ.filter (fun a=>g a=j),B ^ (d a).val =
-      ∑ k:Fin N,expected j k*B ^ k.val) (j:Fin G) (k:Fin N) :
-    (Finset.univ.filter fun a=>g a=j ∧ d a=k).card=expected j k
+OpenMath.A299896.BarHistogram.groups_complete (c : Fin 128) (b₀ b₁ b₂ : Bool) :
+  have ws := List.map BarData.length (BarHistogram.raysFor c b₀ b₁ b₂);
+  (GeneratingFunction.histogramGroups.get (BarHistogram.groupOf ws)).1 = ws
 ```
 
-- `anchorDist_eq` · line 4235 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.labelAt_weights` · line 4130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchorDist_eq (p:BarData.Vec) (s:Fin 48) :
-    anchorDist p s=distFromCode (anchorCode p) s
+OpenMath.A299896.BarHistogram.labelAt_weights (c : Fin 128) (p : BarData.Vec) :
+  List.map BarData.length (BarHistogram.freeRays c p) =
+    (GeneratingFunction.histogramGroups.get (BarHistogram.labelAt c p)).1
 ```
 
-- `checkMasses` · line 4332 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.kind_valid` · line 4140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem checkMasses:∀ i:Fin 512,
-    masses[i.val]?.getD 48 =
-      ∑ s:Fin 48,(2 ^ 23:ℕ) ^ (((offsets[i.val]?.getD 0) >>> (4*s.val)) % 16)
+OpenMath.A299896.BarHistogram.kind_valid (u : BarHistogram.Valid FastChart.locate) :
+  BarHistogram.kind ↑u = BarHistogram.labelAt (↑u).1 (BarHistogram.decode ↑u)
 ```
 
-- `rowMass_eq` · line 4340 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_sum` · line 4153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowMass_eq (code:ℕ) :
-    rowMass code=∑ s:Fin 48,(2 ^ 23:ℕ) ^ distFromCode code s
+OpenMath.A299896.BarHistogram.ledger_sum (c : Fin 128) (f : ℕ → ℕ) :
+  (List.map f (BarHistogram.ledger c)).sum =
+    ∑ d, if BarHistogram.correct FastChart.locate (c, d) = true then f (BarHistogram.tag (c, d)) else 0
 ```
 
-- `ledger_mass_eq` · line 4485 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sum_ledger` · line 4166 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_mass_eq:∀ j:Fin 18,
-    (∑ c:Fin 128,((ledgerRows[c.val]!).map
-      (fun x=>if x / 131072=j.val then rowMass (x % 131072) else 0)).sum) =
-    ∑ k:Fin 272,((histogramGroups.get j).2.getD k.val 0).toNat*(2 ^ 23:ℕ) ^ k.val
+OpenMath.A299896.BarHistogram.sum_ledger (f : ℕ → ℕ) :
+  ∑ u, f (BarHistogram.tag ↑u) = ∑ c, (List.map f (BarHistogram.ledger c)).sum
 ```
 
-- `degrees_bounded` · line 4492 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.ofDigits_ofFn` · line 4178 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem degrees_bounded:∀ j:Fin 18,(histogramGroups.get j).2.length ≤ 272
+OpenMath.A299896.PackedHistogram.ofDigits_ofFn {n : ℕ} (B : ℕ) (f : Fin n → ℕ) :
+  Nat.ofDigits B (List.ofFn f) = ∑ i, f i * B ^ ↑i
 ```
 
-- `coeff_eq_zero` · line 4496 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.counts_on_of_packed.{u_1}` · line 4189 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_eq_zero (j:Fin 18) (d:ℕ) (hd:272 ≤ d) :
-    (histogramGroups.get j).2.getD d 0=0
+OpenMath.A299896.PackedHistogram.counts_on_of_packed.{u_1} {A : Type u_1} {N : ℕ} (s : Finset A) (key : A → Fin N)
+  (expected : Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : s.card < B) (hsmall : ∀ (k : Fin N), expected k < B)
+  (heval : ∑ a ∈ s, B ^ ↑(key a) = ∑ k, expected k * B ^ ↑k) (k : Fin N) : {a ∈ s | key a = k}.card = expected k
 ```
 
-- `coeff_bounds_finite` · line 4501 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.counts_of_packed` · line 4214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem coeff_bounds_finite:∀ (j:Fin 18) (k:Fin 272),
-    0 ≤ (histogramGroups.get j).2.getD k.val 0 ∧
-    ((histogramGroups.get j).2.getD k.val 0).toNat < 2 ^ 23
+OpenMath.A299896.PackedHistogram.counts_of_packed.{u_1} {A : Type u_1} [Fintype A] {N : ℕ} (key : A → Fin N)
+  (expected : Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : Fintype.card A < B) (hsmall : ∀ (k : Fin N), expected k < B)
+  (heval : ∑ a, B ^ ↑(key a) = ∑ k, expected k * B ^ ↑k) (k : Fin N) : {a | key a = k}.card = expected k
 ```
 
-- `coeff_bounds` · line 4507 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.binned_counts_of_packed` · line 4220 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_bounds (j:Fin 18) (d:ℕ) :
-    0 ≤ (histogramGroups.get j).2.getD d 0 ∧
-    ((histogramGroups.get j).2.getD d 0).toNat < 2 ^ 23
+OpenMath.A299896.PackedHistogram.binned_counts_of_packed.{u_1} {A : Type u_1} [Fintype A] {G N : ℕ} (g : A → Fin G)
+  (d : A → Fin N) (expected : Fin G → Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : Fintype.card A < B)
+  (hsmall : ∀ (j : Fin G) (k : Fin N), expected j k < B)
+  (heval : ∀ (j : Fin G), ∑ a with g a = j, B ^ ↑(d a) = ∑ k, expected j k * B ^ ↑k) (j : Fin G) (k : Fin N) :
+  {a | g a = j ∧ d a = k}.card = expected j k
 ```
 
-- `code_lt` · line 4518 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.anchorDist_eq` · line 4235 · verified · axioms none
 
 ```lean
-private theorem code_lt (p:Vec):BarTable.anchorCode p < 131072
+OpenMath.A299896.BarHistogramWeights.anchorDist_eq (p : BarData.Vec) (s : Fin 48) :
+  BarTable.anchorDist p s = BarHistogramWeights.distFromCode (BarTable.anchorCode p) s
 ```
 
-- `dist_lt` · line 4521 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.checkMasses` · line 4332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dist_lt (p:Vec) (s:Fin 48):BarTable.anchorDist p s < 272
+OpenMath.A299896.BarHistogramWeights.checkMasses (i : Fin 512) :
+  BarHistogramWeights.masses[↑i]?.getD 48 = ∑ s, (2 ^ 23) ^ (BarTable.offsets[↑i]?.getD 0 >>> (4 * ↑s) % 16)
 ```
 
-- `tag_spec` · line 4528 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.rowMass_eq` · line 4340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem tag_spec (u:Valid FastChart.locate) :
-    tag u.val / 131072=(labelAt (FastChart.locate (decode u.val)) (decode u.val)).val ∧
-    tag u.val % 131072=BarTable.anchorCode (decode u.val)
+OpenMath.A299896.BarHistogramWeights.rowMass_eq (code : ℕ) :
+  BarHistogramWeights.rowMass code = ∑ s, (2 ^ 23) ^ BarHistogramWeights.distFromCode code s
 ```
 
-- `sum_at_tag` · line 4539 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_mass_eq` · line 4485 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem sum_at_tag (u:Valid FastChart.locate) (j:Fin 18) :
-    (∑ s:Fin 48,if labelAt (FastChart.locate (decode u.val)) (decode u.val)=j then
-      (2^23:ℕ) ^ BarTable.anchorDist (decode u.val) s else 0)=packed j (tag u.val)
+OpenMath.A299896.BarHistogram.ledger_mass_eq (j : Fin 18) :
+  ∑ c,
+      (List.map (fun x => if x / 131072 = ↑j then BarHistogramWeights.rowMass (x % 131072) else 0)
+          BarHistogram.ledgerRows[↑c]!).sum =
+    ∑ k, ((GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0).toNat * (2 ^ 23) ^ ↑k
 ```
 
-- `size_bound` · line 4560 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.degrees_bounded` · line 4492 · verified · axioms none
 
 ```lean
-private theorem size_bound [Fintype F.AnchorCell]:Fintype.card (Address (F:=F)) < 2^23
+OpenMath.A299896.BarHistogram.degrees_bounded (j : Fin 18) : (GeneratingFunction.histogramGroups.get j).2.length ≤ 272
 ```
 
-- `masses_on_ledger` · line 4569 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_eq_zero` · line 4496 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem masses_on_ledger [Fintype F.AnchorCell] (j:Fin 18) :
-    (∑ a ∈ Finset.univ.filter (fun a:Address (F:=F)=>classOf a=j),
-      (2^23:ℕ)^(degree a).val) =
-      ∑ c:Fin 128,((ledger c).map (packed j)).sum
+OpenMath.A299896.BarHistogram.coeff_eq_zero (j : Fin 18) (d : ℕ) (hd : 272 ≤ d) :
+  (GeneratingFunction.histogramGroups.get j).2.getD d 0 = 0
 ```
 
-- `counts_from_ledger` · line 4585 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_bounds_finite` · line 4501 · verified · axioms `propext`
 
 ```lean
-theorem counts_from_ledger [Fintype F.AnchorCell] (checked:∀ c:Fin 128,ledger c=ledgerRows[c.val]!)
-    (j:Fin 18) (d:ℕ):(histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a:Address (F:=F)=>
-        classOf a=j ∧ BarTable.anchorDist a.2.val a.1=d)).card
+OpenMath.A299896.BarHistogram.coeff_bounds_finite (j : Fin 18) (k : Fin 272) :
+  0 ≤ (GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0 ∧
+    ((GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0).toNat < 2 ^ 23
 ```
 
-- `root_of_ledger` · line 4620 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_bounds` · line 4507 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem root_of_ledger (checked:∀ c:Fin 128,ledger c=ledgerRows[c.val]!)
-    (dist:∀ x:Vertex,bar.edist origin x=↑(BarTable.distance x.2 x.1)) :
-    ∀ n:ℕ,(∑ j ∈ Finset.range (n+1),denominator.getD j 0*(coordination (n-j):ℤ)) =
-      OMA.S_oeis_a299896.numerator.getD n 0
+OpenMath.A299896.BarHistogram.coeff_bounds (j : Fin 18) (d : ℕ) :
+  0 ≤ (GeneratingFunction.histogramGroups.get j).2.getD d 0 ∧
+    ((GeneratingFunction.histogramGroups.get j).2.getD d 0).toNat < 2 ^ 23
 ```
 
-- `ledger_eq_mask` · line 4640 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.code_lt` · line 4518 · verified · axioms none
 
 ```lean
-theorem ledger_eq_mask (c:Fin 128):ledger c = maskLedger residueMasks[c.val]! c
+OpenMath.A299896.BarHistogram.code_lt (p : BarData.Vec) : BarTable.anchorCode p < 131072
 ```
 
-- `mask0` · line 4648 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.dist_lt` · line 4521 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask0 (c:Fin 128):maskLedger 1 c = fromCodes c codes0
+OpenMath.A299896.BarHistogram.dist_lt (p : BarData.Vec) (s : Fin 48) : BarTable.anchorDist p s < 272
 ```
 
-- `mask1` · line 4654 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.tag_spec` · line 4528 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mask1 (c:Fin 128):maskLedger 4398046511105 c = fromCodes c codes1
+OpenMath.A299896.BarHistogram.tag_spec (u : BarHistogram.Valid FastChart.locate) :
+  BarHistogram.tag ↑u / 131072 =
+      ↑(BarHistogram.labelAt (FastChart.locate (BarHistogram.decode ↑u)) (BarHistogram.decode ↑u)) ∧
+    BarHistogram.tag ↑u % 131072 = BarTable.anchorCode (BarHistogram.decode ↑u)
 ```
 
-- `mask2` · line 4660 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sum_at_tag` · line 4539 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mask2 (c:Fin 128):maskLedger 1116691497985 c = fromCodes c codes2
+OpenMath.A299896.BarHistogram.sum_at_tag (u : BarHistogram.Valid FastChart.locate) (j : Fin 18) :
+  (∑ s,
+      if BarHistogram.labelAt (FastChart.locate (BarHistogram.decode ↑u)) (BarHistogram.decode ↑u) = j then
+        (2 ^ 23) ^ BarTable.anchorDist (BarHistogram.decode ↑u) s
+      else 0) =
+    BarHistogram.packed j (BarHistogram.tag ↑u)
 ```
 
-- `mask3` · line 4666 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.size_bound` · line 4560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mask3 (c:Fin 128):maskLedger 144115205389942785 c = fromCodes c codes3
+OpenMath.A299896.BarHistogram.size_bound {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  [Fintype F.AnchorCell] : Fintype.card BarHistogram.Address < 2 ^ 23
 ```
 
-- `mask4` · line 4672 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.masses_on_ledger` · line 4569 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mask4 (c:Fin 128):maskLedger 18015499094851585 c = fromCodes c codes4
+OpenMath.A299896.BarHistogram.masses_on_ledger {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) [Fintype F.AnchorCell] (j : Fin 18) :
+  ∑ a with BarHistogram.classOf a = j, (2 ^ 23) ^ ↑(BarHistogram.degree a) =
+    ∑ c, (List.map (BarHistogram.packed j) (BarHistogram.ledger c)).sum
 ```
 
-- `mask5` · line 4678 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.counts_from_ledger` · line 4585 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mask5 (c:Fin 128):maskLedger 17179869185 c = fromCodes c codes5
+OpenMath.A299896.BarHistogram.counts_from_ledger {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) [Fintype F.AnchorCell]
+  (checked : ∀ (c : Fin 128), BarHistogram.ledger c = BarHistogram.ledgerRows[↑c]!) (j : Fin 18) (d : ℕ) :
+  (GeneratingFunction.histogramGroups.get j).2.getD d 0 =
+    ↑{a | BarHistogram.classOf a = j ∧ BarTable.anchorDist (↑a.2) a.1 = d}.card
 ```
 
-- `mask6` · line 4684 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.root_of_ledger` · line 4620 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mask6 (c:Fin 128):maskLedger 1099511627777 c = fromCodes c codes6
+OpenMath.A299896.BarHistogram.root_of_ledger {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (checked : ∀ (c : Fin 128), BarHistogram.ledger c = BarHistogram.ledgerRows[↑c]!)
+  (dist : ∀ (x : Vertex), bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `sparseLedger_eq` · line 4698 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_eq_mask` · line 4640 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem sparseLedger_eq (c:Fin 128):sparseLedger c = ledger c
+OpenMath.A299896.BarHistogram.ledger_eq_mask (c : Fin 128) :
+  BarHistogram.ledger c = BarHistogram.maskLedger BarHistogram.residueMasks[↑c]! c
 ```
 
-- `checkConeAt_point` · line 4731 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask0` · line 4648 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem checkConeAt_point {bound:ℕ} {ok:Vec → Bool} {c:Fin 128} (h:checkConeAt bound ok c=true)
-    {r₀ r₁ r₂ m₀ m₁ m₂:ℕ} (h₀:r₀ < 4) (h₁:r₁ < 4) (h₂:r₂ < 4)
-    (hd:divisible4 (coeffPoint c r₀ r₁ r₂)=true)
-    (hm₀:m₀ < widthAt bound c 0 r₀) (hm₁:m₁ < widthAt bound c 1 r₁) (hm₂:m₂ < widthAt bound c 2 r₂)
-    (hc:FastChart.locate (point c r₀ r₁ r₂ m₀ m₁ m₂)=c) :
-    ok (point c r₀ r₁ r₂ m₀ m₁ m₂)=true
+OpenMath.A299896.BarHistogram.mask0 (c : Fin 128) :
+  BarHistogram.maskLedger 1 c = BarHistogram.fromCodes c BarHistogram.codes0
 ```
 
-- `checkCone_point` · line 4744 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask1` · line 4654 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem checkCone_point {ok:Vec → Bool} {c:Fin 128} (h:checkCone ok c=true)
-    {r₀ r₁ r₂ m₀ m₁ m₂:ℕ} (h₀:r₀ < 4) (h₁:r₁ < 4) (h₂:r₂ < 4)
-    (hd:divisible4 (coeffPoint c r₀ r₁ r₂)=true)
-    (hm₀:m₀ < width c 0 r₀) (hm₁:m₁ < width c 1 r₁) (hm₂:m₂ < width c 2 r₂)
-    (hc:FastChart.locate (point c r₀ r₁ r₂ m₀ m₁ m₂)=c) :
-    ok (point c r₀ r₁ r₂ m₀ m₁ m₂)=true
+OpenMath.A299896.BarHistogram.mask1 (c : Fin 128) :
+  BarHistogram.maskLedger 4398046511105 c = BarHistogram.fromCodes c BarHistogram.codes1
 ```
 
-- `split_ray` · line 4755 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask2` · line 4660 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem split_ray (v:Vec) {z:ℤ} (hz:0 ≤ z) :
-    z • v=shiftVector v (z.toNat % 4)+(4:ℤ) • shiftVector v (z.toNat / 4)
+OpenMath.A299896.BarHistogram.mask2 (c : Fin 128) :
+  BarHistogram.maskLedger 1116691497985 c = BarHistogram.fromCodes c BarHistogram.codes2
 ```
 
-- `split_width` · line 4762 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask3` · line 4666 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem split_width {z:ℤ} {d B:ℕ} (ub:z ≤ 4*((B:ℤ)+d)) :
-    z.toNat / 4 < B+1+d - (if z.toNat % 4=0 then 0 else 1)
+OpenMath.A299896.BarHistogram.mask3 (c : Fin 128) :
+  BarHistogram.maskLedger 144115205389942785 c = BarHistogram.fromCodes c BarHistogram.codes3
 ```
 
-- `divide_remainder` · line 4766 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask4` · line 4672 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem divide_remainder {p a b:Vec} (h:(4:ℤ) • p=a+(4:ℤ) • b) :
-    divisible4 a=true ∧ divide4 a+b=p
+OpenMath.A299896.BarHistogram.mask4 (c : Fin 128) :
+  BarHistogram.maskLedger 18015499094851585 c = BarHistogram.fromCodes c BarHistogram.codes4
 ```
 
-- `core_indicesAt` · line 4778 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask5` · line 4678 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem core_indicesAt (B:ℕ) {p:Vec} {c:Fin 128} (hc:hasPoint c p=true)
-    (bound:∀ j,dot (row4 c j) p ≤ 4*((B:ℤ)+variation (activeRay c j))) :
-    ∃ r₀ r₁ r₂ m₀ m₁ m₂,
-      r₀ < 4 ∧ r₁ < 4 ∧ r₂ < 4 ∧ divisible4 (coeffPoint c r₀ r₁ r₂)=true ∧
-      m₀ < widthAt B c 0 r₀ ∧ m₁ < widthAt B c 1 r₁ ∧ m₂ < widthAt B c 2 r₂ ∧
-      point c r₀ r₁ r₂ m₀ m₁ m₂=p
+OpenMath.A299896.BarHistogram.mask5 (c : Fin 128) :
+  BarHistogram.maskLedger 17179869185 c = BarHistogram.fromCodes c BarHistogram.codes5
 ```
 
-- `core_indices` · line 4800 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask6` · line 4684 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem core_indices {p:Vec} {c:Fin 128} (hc:hasPoint c p=true)
-    (inside:(foldIn c p).2.2=true) :
-    ∃ r₀ r₁ r₂ m₀ m₁ m₂,
-      r₀ < 4 ∧ r₁ < 4 ∧ r₂ < 4 ∧ divisible4 (coeffPoint c r₀ r₁ r₂)=true ∧
-      m₀ < width c 0 r₀ ∧ m₁ < width c 1 r₁ ∧ m₂ < width c 2 r₂ ∧
-      point c r₀ r₁ r₂ m₀ m₁ m₂=p
+OpenMath.A299896.BarHistogram.mask6 (c : Fin 128) :
+  BarHistogram.maskLedger 1099511627777 c = BarHistogram.fromCodes c BarHistogram.codes6
 ```
 
-- `core_checked_of_cones` · line 4814 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sparseLedger_eq` · line 4698 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem core_checked_of_cones {F:RationalFan (Fin 66) (Fin 128) Vec}
-    (M:ChartModel F) (ok:Vec → Bool) (scan:∀ c,checkCone ok c=true)
-    (p:Vec) (inside:(fold p).2.2=true):ok p=true
+OpenMath.A299896.BarHistogram.sparseLedger_eq (c : Fin 128) : BarHistogram.sparseLedger c = BarHistogram.ledger c
 ```
 
-- `core_checked_of_conesAt` · line 4825 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.checkConeAt_point` · line 4731 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_checked_of_conesAt {F:RationalFan (Fin 66) (Fin 128) Vec}
-    (M:ChartModel F) (B:ℕ) (ok:Vec → Bool) (scan:∀ c,checkConeAt B ok c=true)
-    (p:Vec) (inside:F.coreAt B (fun i=>variation i) p):ok p=true
+OpenMath.A299896.CoreScan.checkConeAt_point {bound : ℕ} {ok : BarData.Vec → Bool} {c : Fin 128}
+  (h : CoreScan.checkConeAt bound ok c = true) {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
+  (hd : CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true) (hm₀ : m₀ < CoreScan.widthAt bound c 0 r₀)
+  (hm₁ : m₁ < CoreScan.widthAt bound c 1 r₁) (hm₂ : m₂ < CoreScan.widthAt bound c 2 r₂)
+  (hc : FastChart.locate (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = c) : ok (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = true
 ```
 
-- `incident_checked` · line 5085 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.checkCone_point` · line 4744 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem incident_checked:∀ (c:Fin 128) (t:Fin 3),
-    (incident (activeRay c t)).testBit c.val=true
+OpenMath.A299896.CoreScan.checkCone_point {ok : BarData.Vec → Bool} {c : Fin 128} (h : CoreScan.checkCone ok c = true)
+  {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
+  (hd : CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true) (hm₀ : m₀ < CoreScan.width c 0 r₀)
+  (hm₁ : m₁ < CoreScan.width c 1 r₁) (hm₂ : m₂ < CoreScan.width c 2 r₂)
+  (hc : FastChart.locate (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = c) : ok (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = true
 ```
 
-- `cover_checked` · line 5088 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.split_ray` · line 4755 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cover_checked:∀ (c:Fin 128) (j:Fin 3),
-    coverUnion (candidates c j)=2^128-1
+OpenMath.A299896.CoreScan.split_ray (v : BarData.Vec) {z : ℤ} (hz : 0 ≤ z) :
+  z • v = BarData.shiftVector v (z.toNat % 4) + 4 • BarData.shiftVector v (z.toNat / 4)
 ```
 
-- `sources_checked` · line 5096 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.split_width` · line 4762 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem sources_checked:∀ (c:Fin 128) (j:Fin 3),
-    (candidates c j).all (fun g=>decide (majorizes c j g))=true
+OpenMath.A299896.CoreScan.split_width {z : ℤ} {d B : ℕ} (ub : z ≤ 4 * (↑B + ↑d)) :
+  z.toNat / 4 < B + 1 + d - if z.toNat % 4 = 0 then 0 else 1
 ```
 
-- `targets_checked` · line 5100 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.divide_remainder` · line 4766 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem targets_checked:∀ (g:Form) (b:Fin 66),
-    (cover g &&& incident b)=0 ∨
-    dot (extRow4 (owner g) (formRay g)) (ray b) ≤ low4 b (formRay g)
+OpenMath.A299896.CoreScan.divide_remainder {p a b : BarData.Vec} (h : 4 • p = a + 4 • b) :
+  CoreScan.divisible4 a = true ∧ CoreScan.divide4 a + b = p
 ```
 
-- `choose_cover` · line 5103 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_indicesAt` · line 4778 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem choose_cover (forms:List Form) (d:Fin 128)
-    (h:(coverUnion forms).testBit d.val=true) :
-    ∃ g ∈ forms,(cover g).testBit d.val=true
+OpenMath.A299896.CoreScan.core_indicesAt (B : ℕ) {p : BarData.Vec} {c : Fin 128} (hc : BarData.hasPoint c p = true)
+  (bound : ∀ (j : Fin 3), BarData.dot (BarData.row4 c j) p ≤ 4 * (↑B + ↑(BarData.variation (BarData.activeRay c j)))) :
+  ∃ r₀ r₁ r₂ m₀ m₁ m₂,
+    r₀ < 4 ∧
+      r₁ < 4 ∧
+        r₂ < 4 ∧
+          CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true ∧
+            m₀ < CoreScan.widthAt B c 0 r₀ ∧
+              m₁ < CoreScan.widthAt B c 1 r₁ ∧ m₂ < CoreScan.widthAt B c 2 r₂ ∧ CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂ = p
 ```
 
-- `integral_sandwich` · line 5114 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_indices` · line 4800 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem integral_sandwich (c:Fin 128) (j:Fin 3) (d:Fin 128) :
-    ∃ k:Fin 128,(∀ t,low4 (activeRay c t) (activeRay c j) ≤
-       dot (extRow4 k (activeRay c j)) (ray (activeRay c t))) ∧
-       ∀ t,dot (extRow4 k (activeRay c j)) (ray (activeRay d t)) ≤ low4 (activeRay d t) (activeRay c j)
+OpenMath.A299896.CoreScan.core_indices {p : BarData.Vec} {c : Fin 128} (hc : BarData.hasPoint c p = true)
+  (inside : (BarData.foldIn c p).2.2 = true) :
+  ∃ r₀ r₁ r₂ m₀ m₁ m₂,
+    r₀ < 4 ∧
+      r₁ < 4 ∧
+        r₂ < 4 ∧
+          CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true ∧
+            m₀ < CoreScan.width c 0 r₀ ∧
+              m₁ < CoreScan.width c 1 r₁ ∧ m₂ < CoreScan.width c 2 r₂ ∧ CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂ = p
 ```
 
-- `sandwiches` · line 5130 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_checked_of_cones` · line 4814 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwiches:rows.Sandwiches
+OpenMath.A299896.CoreScan.core_checked_of_cones {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (ok : BarData.Vec → Bool) (scan : ∀ (c : Fin 128), CoreScan.checkCone ok c = true)
+  (p : BarData.Vec) (inside : (BarData.fold p).2.2 = true) : ok p = true
 ```
 
-- `model` · line 5155 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_checked_of_conesAt` · line 4825 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem model:ChartModel fan
+OpenMath.A299896.CoreScan.core_checked_of_conesAt {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (B : ℕ) (ok : BarData.Vec → Bool)
+  (scan : ∀ (c : Fin 128), CoreScan.checkConeAt B ok c = true) (p : BarData.Vec)
+  (inside : F.coreAt B (fun i => ↑(BarData.variation i)) p) : ok p = true
 ```
 
-- `fold_eq_of_hasPoint` · line 5167 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.incident_checked` · line 5085 · verified · axioms `propext`
 
 ```lean
-theorem fold_eq_of_hasPoint {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    fold p=foldIn c p
+OpenMath.A299896.BarData.incident_checked (c : Fin 128) (t : Fin 3) :
+  (BarData.incident (BarData.activeRay c t)).testBit ↑c = true
 ```
 
-- `reverse_twice` · line 5243 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.cover_checked` · line 5088 · verified · axioms `propext`
 
 ```lean
-private theorem reverse_twice (e:Triple):reverse (reverse e)=e
+OpenMath.A299896.BarData.cover_checked (c : Fin 128) (j : Fin 3) :
+  BarData.coverUnion (BarData.candidates c j) = 2 ^ 128 - 1
 ```
 
-- `mem_reversed` · line 5245 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sources_checked` · line 5096 · verified · axioms `propext`
 
 ```lean
-private theorem mem_reversed (l:List Triple) (e:Triple) :
-    e ∈ l.map reverse ↔ reverse e ∈ l
+OpenMath.A299896.BarData.sources_checked (c : Fin 128) (j : Fin 3) :
+  ((BarData.candidates c j).all fun g => decide (BarData.majorizes c j g)) = true
 ```
 
-- `checked_directions` · line 5257 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.targets_checked` · line 5100 · verified · axioms `propext`
 
 ```lean
-private theorem checked_directions:packed.toFinset =
-    (edgeOrbits ++ edgeOrbits.map reverse).toFinset
+OpenMath.A299896.BarData.targets_checked (g : BarData.Form) (b : Fin 66) :
+  BarData.cover g &&& BarData.incident b = 0 ∨
+    BarData.dot (BarData.extRow4 (BarData.owner g) (BarData.formRay g)) (BarData.ray b) ≤
+      BarData.low4 b (BarData.formRay g)
 ```
 
-- `checked_nonloops` · line 5261 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.choose_cover` · line 5103 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem checked_nonloops:∀ s:Fin 48,∀ e ∈ directions s,e.1 ≠ s
+OpenMath.A299896.BarData.choose_cover (forms : List BarData.Form) (d : Fin 128)
+  (h : (BarData.coverUnion forms).testBit ↑d = true) : ∃ g ∈ forms, (BarData.cover g).testBit ↑d = true
 ```
 
-- `mem_packed` · line 5263 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.integral_sandwich` · line 5114 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem mem_packed (s t:Fin 48) (v:Vec) :
-    (s.val+1,t.val+1,v) ∈ packed ↔ (t,v) ∈ directions s
+OpenMath.A299896.BarData.integral_sandwich (c : Fin 128) (j : Fin 3) (d : Fin 128) :
+  ∃ k,
+    (∀ (t : Fin 3),
+        BarData.low4 (BarData.activeRay c t) (BarData.activeRay c j) ≤
+          BarData.dot (BarData.extRow4 k (BarData.activeRay c j)) (BarData.ray (BarData.activeRay c t))) ∧
+      ∀ (t : Fin 3),
+        BarData.dot (BarData.extRow4 k (BarData.activeRay c j)) (BarData.ray (BarData.activeRay d t)) ≤
+          BarData.low4 (BarData.activeRay d t) (BarData.activeRay c j)
 ```
 
-- `adj_iff_direction` · line 5275 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sandwiches` · line 5130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem adj_iff_direction (x y:Vertex):bar.Adj x y ↔ (y.1,y.2 - x.2) ∈ directions x.1
+OpenMath.A299896.BarData.sandwiches : BarData.rows.Sandwiches
 ```
 
-- `adj_iff_target` · line 5292 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.model` · line 5155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem adj_iff_target (x y:Vertex) :
-    bar.Adj x y ↔ y ∈ (directions x.1).map (target x.2)
+OpenMath.A299896.BarData.model : BarData.ChartModel BarData.fan
 ```
 
-- `shifts_checked` · line 5309 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.fold_eq_of_hasPoint` · line 5167 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem shifts_checked:∀ s:Fin 48,∀ e ∈ directions s,e.2 ∈ edgeShifts
+OpenMath.A299896.BarData.fold_eq_of_hasPoint {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  BarData.fold p = BarData.foldIn c p
 ```
 
-- `gradient_table` · line 5313 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.reverse_twice` · line 5243 · verified · axioms `propext`
 
 ```lean
-theorem gradient_table:∀ (c:Fin 128) (j:Fin 3),∀ e ∈ edgeShifts,
-    dot (row4 c j) e ≤ 4*(variation (activeRay c j):ℤ)
+OpenMath.A299896.BarTable.reverse_twice (e : BarTable.Triple) : BarTable.reverse (BarTable.reverse e) = e
 ```
 
-- `edge_displacement` · line 5316 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.mem_reversed` · line 5245 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem edge_displacement {x y:Vertex} (h:bar.Adj x y):x.2 - y.2 ∈ edgeShifts
+OpenMath.A299896.BarTable.mem_reversed (l : List BarTable.Triple) (e : BarTable.Triple) :
+  e ∈ List.map BarTable.reverse l ↔ BarTable.reverse e ∈ l
 ```
 
-- `le_walk_length_add` · line 5321 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.checked_directions` · line 5257 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem le_walk_length_add (edge:∀ {u v},G.Adj u v → D u ≤ D v+1)
-    {x y:V} (p:G.Walk x y):D x ≤ p.length+D y
+OpenMath.A299896.BarTable.checked_directions :
+  BarTable.packed.toFinset = (edgeOrbits ++ List.map BarTable.reverse edgeOrbits).toFinset
 ```
 
-- `exists_walk_to_root_of_descent` · line 5329 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.checked_nonloops` · line 5261 · verified · axioms `propext`
 
 ```lean
-theorem exists_walk_to_root_of_descent (zero:D root=0)
-    (predecessor:∀ x,x ≠ root → ∃ y,G.Adj x y ∧ D x=D y+1) (x:V) :
-    ∃ p:G.Walk x root,p.length=D x
+OpenMath.A299896.BarTable.checked_nonloops (s : Fin 48) (e : BarTable.Neighbor) : e ∈ BarTable.directions s → e.1 ≠ s
 ```
 
-- `edist_eq_of_bellman` · line 5349 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.mem_packed` · line 5263 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_of_bellman (zero:D root=0)
-    (edge:∀ {u v},G.Adj u v → D u ≤ D v+1)
-    (predecessor:∀ x,x ≠ root → ∃ y,G.Adj x y ∧ D x=D y+1) (x:V) :
-    G.edist root x=D x
+OpenMath.A299896.BarTable.mem_packed (s t : Fin 48) (v : BarData.Vec) :
+  (↑s + 1, ↑t + 1, v) ∈ BarTable.packed ↔ (t, v) ∈ BarTable.directions s
 ```
 
-- `dist_eq_of_bellman` · line 5360 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.adj_iff_direction` · line 5275 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dist_eq_of_bellman (zero:D root=0)
-    (edge:∀ {u v},G.Adj u v → D u ≤ D v+1)
-    (predecessor:∀ x,x ≠ root → ∃ y,G.Adj x y ∧ D x=D y+1) (x:V) :
-    G.dist root x=D x
+OpenMath.A299896.BarTable.adj_iff_direction (x y : Vertex) : bar.Adj x y ↔ (y.1, y.2 - x.2) ∈ BarTable.directions x.1
 ```
 
-- `edist_eq_of_bellman_core` · line 5368 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.adj_iff_target` · line 5292 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_of_bellman_core (core:V → Prop) (rank:V → ℕ)
-    (zero:D root=0) (checked:∀ x,core x → BellmanAt G root D x)
-    (reduce:∀ x,¬ core x → ∃ (shift:V ≃ V) (k:ℕ),
-      rank (shift x) < rank x ∧ shift x ≠ root ∧
-      D x=D (shift x)+k ∧
-      (∀ y,G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧
-      (∀ y,G.Adj x y → D y=D (shift y)+k)) (x:V) :
-    G.edist root x=D x
+OpenMath.A299896.BarTable.adj_iff_target (x y : Vertex) :
+  bar.Adj x y ↔ y ∈ List.map (BarTable.target x.2) (BarTable.directions x.1)
 ```
 
-- `zero_of_local` · line 5405 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.shifts_checked` · line 5309 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem zero_of_local {x:Vertex} (he:x=origin)
-    (h:localOK x.2 x.1=true):vertexValue x=0
+OpenMath.A299896.BarTable.shifts_checked (s : Fin 48) (e : BarTable.Neighbor) :
+  e ∈ BarTable.directions s → e.2 ∈ BarTable.edgeShifts
 ```
 
-- `bellmanAt_of_localOK` · line 5410 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.gradient_table` · line 5313 · verified · axioms `propext`
 
 ```lean
-theorem bellmanAt_of_localOK (x:Vertex) (h:localOK x.2 x.1=true) :
-    BellmanAt bar origin vertexValue x
+OpenMath.A299896.BarTable.gradient_table (c : Fin 128) (j : Fin 3) (e : BarData.Vec) :
+  e ∈ BarTable.edgeShifts → BarData.dot (BarData.row4 c j) e ≤ 4 * ↑(BarData.variation (BarData.activeRay c j))
 ```
 
-- `edist_eq_distance_of_coreAt` · line 5442 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edge_displacement` · line 5316 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_distance_of_coreAt
-    (F:RationalFan (Fin 66) (Fin 128) Vec) (M:ChartModel F) (L:ℕ) (hL:2 ≤ L)
-    (variation_bound:∀ x y:Vertex,bar.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ variation i)
-    (checked:∀ p,F.coreAt L (fun i=>variation i) p → cellOK p=true) (x:Vertex) :
-    bar.edist origin x=distance x.2 x.1
+OpenMath.A299896.BarTable.edge_displacement {x y : Vertex} (h : bar.Adj x y) : x.2 - y.2 ∈ BarTable.edgeShifts
 ```
 
-- `edist_eq_distance_of_core` · line 5470 · unverified · axioms unavailable
+- `OpenMath.A299896.le_walk_length_add.{u_1}` · line 5321 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_distance_of_core
-    (F:RationalFan (Fin 66) (Fin 128) Vec) (M:ChartModel F)
-    (variation_bound:∀ x y:Vertex,bar.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ variation i)
-    (checked:∀ p,(fold p).2.2=true → cellOK p=true) (x:Vertex) :
-    bar.edist origin x=distance x.2 x.1
+OpenMath.A299896.le_walk_length_add.{u_1} {V : Type u_1} {G : SimpleGraph V} {D : V → ℕ}
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) {x y : V} (p : G.Walk x y) : D x ≤ p.length + D y
 ```
 
-- `edge_coordinate_drop` · line 5483 · unverified · axioms unavailable
+- `OpenMath.A299896.exists_walk_to_root_of_descent` · line 5329 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_coordinate_drop (x y:Vertex) (h:bar.Adj x y) (i:Fin 66) :
-    fan.coord x.2 i - fan.coord y.2 i ≤ variation i
+OpenMath.A299896.exists_walk_to_root_of_descent.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (zero : D root = 0) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) : ∃ p, p.length = D x
 ```
 
-- `edist_eq_distance` · line 5495 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman` · line 5349 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_distance
-    (checked:∀ p,(fold p).2.2=true → cellOK p=true) (x:Vertex) :
-    bar.edist origin x=distance x.2 x.1
+OpenMath.A299896.edist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-- `shifted_eq` · line 5764 · unverified · axioms unavailable
+- `OpenMath.A299896.dist_eq_of_bellman` · line 5360 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem shifted_eq (p e:Vec):shifted p e=p+e
+OpenMath.A299896.dist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.dist root x = D x
 ```
 
-- `quickAt_eq` · line 5776 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman_core` · line 5368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem quickAt_eq (hval:∀ p (s:Fin 48),val s.val (row p)=distance p s)
-    (p:Vec) (s:Fin 48):quickAt p s=localOK p s
+OpenMath.A299896.edist_eq_of_bellman_core.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (core : V → Prop) (rank : V → ℕ) (zero : D root = 0) (checked : ∀ (x : V), core x → BellmanAt G root D x)
+  (reduce :
+    ∀ (x : V),
+      ¬core x →
+        ∃ shift k,
+          rank (shift x) < rank x ∧
+            shift x ≠ root ∧
+              D x = D (shift x) + k ∧
+                (∀ (y : V), G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧ ∀ (y : V), G.Adj x y → D y = D (shift y) + k)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-- `all_labels` · line 5785 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.zero_of_local` · line 5405 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem all_labels:List.finRange 48=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]
+OpenMath.A299896.BarTable.zero_of_local {x : Vertex} (he : x = OMA.S_oeis_a299896.origin)
+  (h : BarTable.localOK x.2 x.1 = true) : BarTable.vertexValue x = 0
 ```
 
-- `fold_checks` · line 5788 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.bellmanAt_of_localOK` · line 5410 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem fold_checks {α:Type*} (f:α → Bool) (l:List α) (start:Bool) :
-    l.foldl (fun b x=>b && f x) start=(start && l.all f)
+OpenMath.A299896.BarTable.bellmanAt_of_localOK (x : Vertex) (h : BarTable.localOK x.2 x.1 = true) :
+  BellmanAt bar OMA.S_oeis_a299896.origin BarTable.vertexValue x
 ```
 
-- `check_eq_all` · line 5795 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance_of_coreAt` · line 5442 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_eq_all (p:Vec):check p=(List.finRange 48).all (quickAt p)
+OpenMath.A299896.BarTable.edist_eq_distance_of_coreAt (F : RationalFan (Fin 66) (Fin 128) BarData.Vec)
+  (M : BarData.ChartModel F) (L : ℕ) (hL : 2 ≤ L)
+  (variation_bound :
+    ∀ (x y : Vertex), bar.Adj x y → ∀ (i : Fin 66), F.coord x.2 i - F.coord y.2 i ≤ ↑(BarData.variation i))
+  (checked : ∀ (p : BarData.Vec), F.coreAt L (fun i => ↑(BarData.variation i)) p → BarTable.cellOK p = true)
+  (x : Vertex) : bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `check_eq_cellOK` · line 5800 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance_of_core` · line 5470 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq_cellOK (hval:∀ p (s:Fin 48),val s.val (row p)=distance p s)
-    (p:Vec):check p=cellOK p
+OpenMath.A299896.BarTable.edist_eq_distance_of_core (F : RationalFan (Fin 66) (Fin 128) BarData.Vec)
+  (M : BarData.ChartModel F)
+  (variation_bound :
+    ∀ (x y : Vertex), bar.Adj x y → ∀ (i : Fin 66), F.coord x.2 i - F.coord y.2 i ≤ ↑(BarData.variation i))
+  (checked : ∀ (p : BarData.Vec), (BarData.fold p).2.2 = true → BarTable.cellOK p = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `model_eq` · line 5817 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edge_coordinate_drop` · line 5483 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem model_eq :
-    ∀ c:Fin 128,model c.val=(canonicalAxis c 0,canonicalAxis c 1,canonicalAxis c 2)
+OpenMath.A299896.BarTable.edge_coordinate_drop (x y : Vertex) (h : bar.Adj x y) (i : Fin 66) :
+  BarData.fan.coord x.2 i - BarData.fan.coord y.2 i ≤ ↑(BarData.variation i)
 ```
 
-- `offset_eq` · line 5822 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance` · line 5495 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem offset_eq:∀ i:Fin 512,
-    FastBarTable.offsets i=BarTable.offsets[i.val]?.getD 0
+OpenMath.A299896.BarTable.edist_eq_distance
+  (checked : ∀ (p : BarData.Vec), (BarData.fold p).2.2 = true → BarTable.cellOK p = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `localFold_eq_foldIn` · line 5827 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.shifted_eq` · line 5764 · verified · axioms `propext`
 
 ```lean
-theorem localFold_eq_foldIn (p:Vec) :
-    localFold p=foldIn (FastChart.locate p) p
+OpenMath.A299896.Quick.shifted_eq (p e : BarData.Vec) : Quick.shifted p e = p + e
 ```
 
-- `row_value` · line 5835 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.quickAt_eq
+` · line 5776 · verified · axioms `propext`
 
 ```lean
-theorem row_value {F:RationalFan (Fin 66) (Fin 128) Vec} (M:ChartModel F)
-    (p:Vec) (s:Fin 48):val s.val (row p)=BarTable.distance p s
+OpenMath.A299896.Quick.quickAt_eq
+  (hval : ∀ (p : BarData.Vec) (s : Fin 48), Quick.val (↑s) (Quick.row p) = BarTable.distance p s) (p : BarData.Vec)
+  (s : Fin 48) : Quick.quickAt p s = BarTable.localOK p s
 ```
 
-- `metric_of_scan` · line 5850 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.all_labels` · line 5785 · verified · axioms `propext`
 
 ```lean
-theorem metric_of_scan
-    (scan:∀ c,CoreScan.checkCone Quick.check c=true) (x:Vertex) :
-    bar.edist origin x=BarTable.distance x.2 x.1
+OpenMath.A299896.Quick.all_labels :
+  List.finRange 48 =
+    have y :=
+      have y :=
+        have y := [42, 43, 44, 45, 46, 47];
+        36 :: 37 :: 38 :: 39 :: 40 :: 41 :: y;
+      have y := 30 :: 31 :: 32 :: 33 :: 34 :: 35 :: y;
+      24 :: 25 :: 26 :: 27 :: 28 :: 29 :: y;
+    have y :=
+      have y := 18 :: 19 :: 20 :: 21 :: 22 :: 23 :: y;
+      12 :: 13 :: 14 :: 15 :: 16 :: 17 :: y;
+    have y := 6 :: 7 :: 8 :: 9 :: 10 :: 11 :: y;
+    0 :: 1 :: 2 :: 3 :: 4 :: 5 :: y
 ```
 
-- `metric_of_tight_scan` · line 5857 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.fold_checks.{u_1}` · line 5788 · verified · axioms `propext`
 
 ```lean
-theorem metric_of_tight_scan
-    (scan:∀ c,CoreScan.checkConeAt 2 Quick.check c=true) (x:Vertex) :
-    bar.edist origin x=BarTable.distance x.2 x.1
+OpenMath.A299896.Quick.fold_checks.{u_1} {α : Type u_1} (f : α → Bool) (l : List α) (start : Bool) :
+  List.foldl (fun b x => b && f x) start l = (start && l.all f)
 ```
 
-- `all_points` · line 5881 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.check_eq_all` · line 5795 · verified · axioms `propext`
 
 ```lean
-theorem all_points (bound:ℕ) (ok:Vec → Bool) (c:Fin 128) :
-    (points bound c).all ok=checkConeAt bound ok c
+OpenMath.A299896.Quick.check_eq_all (p : BarData.Vec) : Quick.check p = (List.finRange 48).all (Quick.quickAt p)
 ```
 
-- `withNat_eq` · line 5911 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.check_eq_cellOK` · line 5800 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem withNat_eq {α:Type} (n:ℕ) (f:ℕ → α):withNat n f = f n
+OpenMath.A299896.Quick.check_eq_cellOK
+  (hval : ∀ (p : BarData.Vec) (s : Fin 48), Quick.val (↑s) (Quick.row p) = BarTable.distance p s) (p : BarData.Vec) :
+  Quick.check p = BarTable.cellOK p
 ```
 
-- `withInt_eq` · line 5912 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.model_eq` · line 5817 · verified · axioms `propext`
 
 ```lean
-theorem withInt_eq {α:Type} (n:ℤ) (f:ℤ → α):withInt n f = f n
+OpenMath.A299896.Quick.model_eq (c : Fin 128) :
+  Quick.model ↑c = (Quick.canonicalAxis c 0, Quick.canonicalAxis c 1, Quick.canonicalAxis c 2)
 ```
 
-- `withVec_eq` · line 5913 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.offset_eq` · line 5822 · verified · axioms none
 
 ```lean
-theorem withVec_eq {α:Type} (p:Vec) (f:Vec → α):withVec p f = f p
+OpenMath.A299896.Quick.offset_eq (i : Fin 512) : FastBarTable.offsets ↑i = BarTable.offsets[↑i]?.getD 0
 ```
 
-- `check_eq` · line 5968 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.localFold_eq_foldIn` · line 5827 · verified · axioms `propext`
 
 ```lean
-theorem check_eq (p:Vec):check p = Quick.check p
+OpenMath.A299896.Quick.localFold_eq_foldIn (p : BarData.Vec) : Quick.localFold p = BarData.foldIn (FastChart.locate p) p
 ```
 
-- `all_eq` · line 5970 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.row_value` · line 5835 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_eq (ps:List Vec):ps.all check = ps.all Quick.check
+OpenMath.A299896.Quick.row_value {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (p : BarData.Vec) (s : Fin 48) : Quick.val (↑s) (Quick.row p) = BarTable.distance p s
 ```
 
-- `conditional_solution` · line 5976 · unverified · axioms unavailable
+- `OpenMath.A299896.metric_of_scan` · line 5850 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem conditional_solution
- (hl : ∀ c : Fin 128, OpenMath.A299896.BarHistogram.ledger c = OpenMath.A299896.BarHistogram.ledgerRows[c.val]!)
- (hc : ∀ c : Fin 128, OpenMath.A299896.CoreScan.checkConeAt 2 OpenMath.A299896.Quick.check c = true) :
- type_of% @OMA.S_oeis_a299896.main
+OpenMath.A299896.metric_of_scan (scan : ∀ (c : Fin 128), CoreScan.checkCone Quick.check c = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-### [`DoubleStrict.lean`](lean/unverified/DoubleStrict.lean)
+- `OpenMath.A299896.metric_of_tight_scan` · line 5857 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+```lean
+OpenMath.A299896.metric_of_tight_scan (scan : ∀ (c : Fin 128), CoreScan.checkConeAt 2 Quick.check c = true)
+  (x : Vertex) : bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
+```
 
-First error
+- `OpenMath.A299896.Cached.all_points` · line 5881 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Cached'
+```lean
+OpenMath.A299896.Cached.all_points (bound : ℕ) (ok : BarData.Vec → Bool) (c : Fin 128) :
+  (Cached.points bound c).all ok = CoreScan.checkConeAt bound ok c
+```
 
-- `withNat_eq` · line 14 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.withNat_eq` · line 5911 · verified · axioms none
 
 ```lean
-theorem withNat_eq {α:Type} (n:ℕ) (f:ℕ → α):withNat n f = f n
+OpenMath.A299896.Norm.withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : Norm.withNat n f = f n
 ```
 
-- `withInt_eq` · line 15 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.withInt_eq` · line 5912 · verified · axioms `propext`
 
 ```lean
-theorem withInt_eq {α:Type} (n:ℤ) (f:ℤ → α):withInt n f = f n
+OpenMath.A299896.Norm.withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : Norm.withInt n f = f n
 ```
 
-- `withVec_eq` · line 16 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.withVec_eq` · line 5913 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem withVec_eq {α:Type} (p:Vec) (f:Vec → α):withVec p f = f p
+OpenMath.A299896.Norm.withVec_eq {α : Type} (p : BarData.Vec) (f : BarData.Vec → α) : Norm.withVec p f = f p
 ```
 
-- `check_eq` · line 71 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.check_eq` · line 5968 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq (p:Vec):check p = Quick.check p
+OpenMath.A299896.Norm.check_eq (p : BarData.Vec) : Norm.check p = Quick.check p
 ```
 
-- `all_eq` · line 73 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.all_eq` · line 5970 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem all_eq (ps:List Vec):ps.all check = ps.all Quick.check
+OpenMath.A299896.Norm.all_eq (ps : List BarData.Vec) : ps.all Norm.check = ps.all Quick.check
 ```
 
-### [`FastLedger.lean`](lean/unverified/FastLedger.lean)
+- `conditional_solution` · line 5976 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `Prefix.lean`) — fails, imports an unchecked sibling.**
+```lean
+conditional_solution (hl : ∀ (c : Fin 128), BarHistogram.ledger c = BarHistogram.ledgerRows[↑c]!)
+  (hc : ∀ (c : Fin 128), CoreScan.checkConeAt 2 Quick.check c = true) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
+```
 
-First error
+### [`DoubleStrict.lean`](lean/DoubleStrict.lean)
 
-> unknown module prefix 'Prefix'
+**verified (not standalone, imports `Cached.lean`).**
 
-- `dot_ray` · line 7 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.withNat_eq` · line 14 · verified · axioms none
 
 ```lean
-private theorem dot_ray (c : Fin 128) (a b : Fin 3) :
-    dot (row4 c a) (ray (activeRay c b)) = if a = b then 4 else 0
+OpenMath.A299896.Normalized.withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : OpenMath.A299896.Normalized.withNat n f = f n
 ```
 
-- `dot_add'` · line 13 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.withInt_eq` · line 15 · verified · axioms `propext`
 
 ```lean
-private theorem dot_add' (v p q : Vec) : dot v (p+q) = dot v p + dot v q
+OpenMath.A299896.Normalized.withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : OpenMath.A299896.Normalized.withInt n f = f n
 ```
 
-- `dot_smul'` · line 16 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.withVec_eq` · line 16 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem dot_smul' (v p : Vec) (n : ℤ) : dot v (n • p) = n * dot v p
+OpenMath.A299896.Normalized.withVec_eq {α : Type} (p : OpenMath.A299896.BarData.Vec)
+  (f : OpenMath.A299896.BarData.Vec → α) : OpenMath.A299896.Normalized.withVec p f = f p
 ```
 
-- `scaled_decode` · line 20 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.check_eq` · line 71 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem scaled_decode (u : Code)
-    (hr : residue u.1 u.2.1.val u.2.2.1.val u.2.2.2.val = true) :
-    (4 : ℤ) • decode u = numerator u.1 u.2
+OpenMath.A299896.Normalized.check_eq (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.Normalized.check p = OpenMath.A299896.Quick.check p
 ```
 
-- `decoded_rows` · line 33 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.all_eq` · line 73 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem decoded_rows (u : Code)
-    (hr : residue u.1 u.2.1.val u.2.2.1.val u.2.2.2.val = true) (j : Fin 3) :
-    dot (row4 u.1 j) (decode u) = ((pick u.2 j).val : ℤ)
+OpenMath.A299896.Normalized.all_eq (ps : List OpenMath.A299896.BarData.Vec) :
+  ps.all OpenMath.A299896.Normalized.check = ps.all OpenMath.A299896.Quick.check
 ```
 
-- `fastIntegralCheck_eq` · line 44 · unverified · axioms unavailable
+### [`FastLedger.lean`](lean/FastLedger.lean)
 
-```lean
-theorem fastIntegralCheck_eq (u : Code) : fastIntegralCheck u = integralCheck u
-```
+**verified (not standalone, imports `Prefix.lean`).**
 
-- `fastLedger_eq` · line 60 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.dot_ray` · line 7 · verified · axioms `propext`
 
 ```lean
-theorem fastLedger_eq (c : Fin 128) : fastLedger c = ledger c
+OpenMath.A299896.BarHistogram.dot_ray (c : Fin 128) (a b : Fin 3) :
+  OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c a)
+      (OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c b)) =
+    if a = b then 4 else 0
 ```
 
-### [`FoldNormalized.lean`](lean/unverified/FoldNormalized.lean)
+- `OpenMath.A299896.BarHistogram.dot_add'` · line 13 · verified · axioms `propext`
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+```lean
+OpenMath.A299896.BarHistogram.dot_add' (v p q : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.BarData.dot v (p + q) = OpenMath.A299896.BarData.dot v p + OpenMath.A299896.BarData.dot v q
+```
 
-First error
+- `OpenMath.A299896.BarHistogram.dot_smul'` · line 16 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Cached'
+```lean
+OpenMath.A299896.BarHistogram.dot_smul' (v p : OpenMath.A299896.BarData.Vec) (n : ℤ) :
+  OpenMath.A299896.BarData.dot v (n • p) = n * OpenMath.A299896.BarData.dot v p
+```
 
-- `withNat_eq` · line 16 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.scaled_decode` · line 20 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : withNat n f = f n
+OpenMath.A299896.BarHistogram.scaled_decode (u : OpenMath.A299896.BarHistogram.Code)
+  (hr : OpenMath.A299896.BarHistogram.residue u.1 ↑u.2.1 ↑u.2.2.1 ↑u.2.2.2 = true) :
+  4 • OpenMath.A299896.BarHistogram.decode u = OpenMath.A299896.BarHistogram.numerator u.1 u.2
 ```
 
-- `withInt_eq` · line 17 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.decoded_rows` · line 33 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : withInt n f = f n
+OpenMath.A299896.BarHistogram.decoded_rows (u : OpenMath.A299896.BarHistogram.Code)
+  (hr : OpenMath.A299896.BarHistogram.residue u.1 ↑u.2.1 ↑u.2.2.1 ↑u.2.2.2 = true) (j : Fin 3) :
+  OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 u.1 j) (OpenMath.A299896.BarHistogram.decode u) =
+    ↑↑(OpenMath.A299896.BarData.pick u.2 j)
 ```
 
-- `withVec_eq` · line 18 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.fastIntegralCheck_eq` · line 44 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem withVec_eq {α : Type} (p : Vec) (f : Vec → α) : withVec p f = f p
+OpenMath.A299896.BarHistogram.fastIntegralCheck_eq (u : OpenMath.A299896.BarHistogram.Code) :
+  OpenMath.A299896.BarHistogram.fastIntegralCheck u = OpenMath.A299896.BarHistogram.integralCheck u
 ```
 
-- `rowFast_eq` · line 24 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.fastLedger_eq` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowFast_eq (p : Vec) : rowFast p = row p
+OpenMath.A299896.BarHistogram.fastLedger_eq (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.fastLedger c = OpenMath.A299896.BarHistogram.ledger c
 ```
+
+### [`FoldNormalized.lean`](lean/FoldNormalized.lean)
+
+**verified (not standalone, imports `Cached.lean`).**
 
-- `check_eq` · line 80 · unverified · axioms unavailable
+- `FoldNormalized.withNat_eq` · line 16 · verified · axioms none
 
 ```lean
-theorem check_eq (p : Vec) : check p = Quick.check p
+FoldNormalized.withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : FoldNormalized.withNat n f = f n
 ```
 
-### [`Forced.lean`](lean/unverified/Forced.lean)
+- `FoldNormalized.withInt_eq` · line 17 · verified · axioms `propext`
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+```lean
+FoldNormalized.withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : FoldNormalized.withInt n f = f n
+```
 
-First error
+- `FoldNormalized.withVec_eq` · line 18 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Cached'
+```lean
+FoldNormalized.withVec_eq {α : Type} (p : Vec) (f : Vec → α) : FoldNormalized.withVec p f = f p
+```
 
-- `force_eq` · line 12 · unverified · axioms unavailable
+- `FoldNormalized.rowFast_eq` · line 24 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem force_eq (r : ℕ × ℕ) : force r = r
+FoldNormalized.rowFast_eq (p : Vec) : FoldNormalized.rowFast p = row p
 ```
 
-- `check_eq` · line 69 · unverified · axioms unavailable
+- `FoldNormalized.check_eq` · line 80 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq (p : Vec) : check p = Quick.check p
+FoldNormalized.check_eq (p : Vec) : FoldNormalized.check p = check p
 ```
 
-### [`GeneratingFunction.lean`](lean/unverified/GeneratingFunction.lean)
+### [`Forced.lean`](lean/Forced.lean)
 
-**unverified — fails.**
+**verified (not standalone, imports `Cached.lean`).**
 
-First error
+- `Forced.force_eq` · line 12 · verified · axioms none
 
-> unknown module prefix 'Plausible'
+```lean
+Forced.force_eq (r : ℕ × ℕ) : Forced.force r = r
+```
 
-- `finiteShell` · line 23 · unverified · axioms unavailable
+- `Forced.check_eq` · line 69 · verified · axioms `propext`
 
 ```lean
-theorem finiteShell (ds : List ℕ) (base n : ℕ) (hpos : ∀ d ∈ ds, 0 < d) :
-    Finite {k : Fin ds.length → ℕ // base + weight ds k = n}
+Forced.check_eq (p : Vec) : Forced.check p = check p
 ```
 
-- `ncard_sphere` · line 60 · unverified · axioms unavailable
+### [`GeneratingFunction.lean`](lean/GeneratingFunction.lean)
 
+**verified.**
+
+- `OpenMath.A299896.ChartCount.finiteShell` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
 ```lean
-theorem ncard_sphere [Fintype A] (e : V ≃ Σ a, (Fin (ds a).length → ℕ))
-    (distance : V → ℕ) (hpos : ∀ a d, d ∈ ds a → 0 < d)
-    (h : ∀ x, distance x = base (e x).1 + weight (ds (e x).1) (e x).2) (n : ℕ) :
-    {x : V | distance x = n}.ncard = ∑ a, shell (ds a) (base a) n
+OpenMath.A299896.ChartCount.finiteShell (ds : List ℕ) (base n : ℕ) (hpos : ∀ d ∈ ds, 0 < d) :
+  Finite { k // base + OpenMath.A299896.ChartCount.weight ds k = n }
 ```
 
-- `ncard_edist` · line 70 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.ncard_sphere` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ncard_edist [Fintype A] (G : SimpleGraph V) (root : V)
-    (e : V ≃ Σ a, (Fin (ds a).length → ℕ))
-    (hpos : ∀ a d, d ∈ ds a → 0 < d)
-    (h : ∀ x, G.edist root x = ↑(base (e x).1 + weight (ds (e x).1) (e x).2)) (n : ℕ) :
-    {x : V | G.edist root x = ↑n}.ncard = ∑ a, shell (ds a) (base a) n
+OpenMath.A299896.ChartCount.ncard_sphere.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (e : V ≃ (a : A) × (Fin (ds a).length → ℕ)) (distance : V → ℕ) (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), distance x = base (e x).fst + OpenMath.A299896.ChartCount.weight (ds (e x).fst) (e x).snd) (n : ℕ) :
+  {x | distance x = n}.ncard = ∑ a, OpenMath.A299896.ChartCount.shell (ds a) (base a) n
 ```
 
-- `sum_by_class` · line 85 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.ncard_edist` · line 70 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_class {B : Type*} [Fintype A] [Fintype B] [DecidableEq B]
-    (label : A → B) (f : B → ℕ) :
-    ∑ a, f (label a) =
-      ∑ b, (Finset.univ.filter (fun a => label a = b)).card * f b
+OpenMath.A299896.ChartCount.ncard_edist.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (G : SimpleGraph V) (root : V) (e : V ≃ (a : A) × (Fin (ds a).length → ℕ))
+  (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), G.edist root x = ↑(base (e x).fst + OpenMath.A299896.ChartCount.weight (ds (e x).fst) (e x).snd))
+  (n : ℕ) : {x | G.edist root x = ↑n}.ncard = ∑ a, OpenMath.A299896.ChartCount.shell (ds a) (base a) n
 ```
 
-- `coeff_poly` · line 111 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.sum_by_class` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_poly (p : List ℤ) (n : ℕ) :
-    PowerSeries.coeff n (poly p) = p.getD n 0
+OpenMath.A299896.ChartCount.sum_by_class.{u_1, u_3} {A : Type u_1} {B : Type u_3} [Fintype A] [Fintype B]
+  [DecidableEq B] (label : A → B) (f : B → ℕ) : ∑ a, f (label a) = ∑ b, {a | label a = b}.card * f b
 ```
 
-- `poly_add` · line 128 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.coeff_poly` · line 111 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_add (p q : List ℤ) : poly (add p q) = poly p + poly q
+OpenMath.A299896.GeneratingFunction.coeff_poly (p : List ℤ) (n : ℕ) :
+  (PowerSeries.coeff n) (OpenMath.A299896.GeneratingFunction.poly p) = p.getD n 0
 ```
 
-- `poly_scale` · line 136 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_add` · line 128 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_scale (c : ℤ) (p : List ℤ) :
-    poly (p.map (c * ·)) = PowerSeries.C c * poly p
+OpenMath.A299896.GeneratingFunction.poly_add (p q : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.add p q) =
+    OpenMath.A299896.GeneratingFunction.poly p + OpenMath.A299896.GeneratingFunction.poly q
 ```
 
-- `poly_mul` · line 146 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_scale` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_mul (p q : List ℤ) : poly (mul p q) = poly p * poly q
+OpenMath.A299896.GeneratingFunction.poly_scale (c : ℤ) (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (List.map (fun x => c * x) p) =
+    PowerSeries.C c * OpenMath.A299896.GeneratingFunction.poly p
 ```
 
-- `poly_shift` · line 151 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_mul` · line 146 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_shift (d : ℕ) (p : List ℤ) :
-    poly (List.replicate d 0 ++ p) = PowerSeries.X ^ d * poly p
+OpenMath.A299896.GeneratingFunction.poly_mul (p q : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.mul p q) =
+    OpenMath.A299896.GeneratingFunction.poly p * OpenMath.A299896.GeneratingFunction.poly q
 ```
 
-- `poly_difference` · line 161 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_shift` · line 151 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_difference (d : ℕ) (p : List ℤ) :
-    poly (difference d p) = (1-PowerSeries.X^d) * poly p
+OpenMath.A299896.GeneratingFunction.poly_shift (d : ℕ) (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (List.replicate d 0 ++ p) =
+    PowerSeries.X ^ d * OpenMath.A299896.GeneratingFunction.poly p
 ```
 
-- `poly_factors` · line 170 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_difference` · line 161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_factors (ds : List ℕ) (p : List ℤ) :
-    poly (applyFactors ds p) = factors ds * poly p
+OpenMath.A299896.GeneratingFunction.poly_difference (d : ℕ) (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.difference d p) =
+    (1 - PowerSeries.X ^ d) * OpenMath.A299896.GeneratingFunction.poly p
 ```
 
-- `poly_trim` · line 182 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_factors` · line 170 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_trim (p : List ℤ) : poly (trim p) = poly p
+OpenMath.A299896.GeneratingFunction.poly_factors (ds : List ℕ) (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.applyFactors ds p) =
+    OpenMath.A299896.GeneratingFunction.factors ds * OpenMath.A299896.GeneratingFunction.poly p
 ```
 
-- `coefficients_of_series` · line 193 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_trim` · line 182 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coefficients_of_series (p q : List ℤ) (a : ℕ → ℤ)
-    (h : poly q * PowerSeries.mk a = poly p) (n : ℕ) :
-    (∑ j ∈ Finset.range (n+1), q.getD j 0 * a (n-j)) = p.getD n 0
+OpenMath.A299896.GeneratingFunction.poly_trim (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.trim p) =
+    OpenMath.A299896.GeneratingFunction.poly p
 ```
 
-- `geometric_identity` · line 207 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.coefficients_of_series` · line 193 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem geometric_identity (d : ℕ) (hd : 0 < d) :
-    (1 - PowerSeries.X^d) * geometric d = 1
+OpenMath.A299896.GeneratingFunction.coefficients_of_series (p q : List ℤ) (a : ℕ → ℤ)
+  (h : OpenMath.A299896.GeneratingFunction.poly q * PowerSeries.mk a = OpenMath.A299896.GeneratingFunction.poly p)
+  (n : ℕ) : ∑ j ∈ Finset.range (n + 1), q.getD j 0 * a (n - j) = p.getD n 0
 ```
 
-- `cancel_geometric` · line 222 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.geometric_identity` · line 207 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cancel_geometric (ds : List ℕ) (h : ∀ d ∈ ds, 0 < d) :
-    factors ds * geometricProduct ds = 1
+OpenMath.A299896.GeneratingFunction.geometric_identity (d : ℕ) (hd : 0 < d) :
+  (1 - PowerSeries.X ^ d) * OpenMath.A299896.GeneratingFunction.geometric d = 1
 ```
 
-- `clear_groups` · line 248 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.cancel_geometric` · line 222 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem clear_groups (gs : List Group) (hs : ∀ g ∈ gs,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1, 0 < d) :
-    factors allLengths * series gs = poly (cleared gs)
+OpenMath.A299896.GeneratingFunction.cancel_geometric (ds : List ℕ) (h : ∀ d ∈ ds, 0 < d) :
+  OpenMath.A299896.GeneratingFunction.factors ds * OpenMath.A299896.GeneratingFunction.geometricProduct ds = 1
 ```
 
-- `lengths_valid` · line 325 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.clear_groups` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem lengths_valid : ∀ g ∈ histogramGroups,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1, 0 < d
+OpenMath.A299896.GeneratingFunction.clear_groups (gs : List OpenMath.A299896.GeneratingFunction.Group)
+  (hs :
+    ∀ g ∈ gs,
+      (g.1 ++ OpenMath.A299896.GeneratingFunction.complement g.1).Perm OpenMath.A299896.GeneratingFunction.allLengths ∧
+        ∀ d ∈ g.1, 0 < d) :
+  OpenMath.A299896.GeneratingFunction.factors OpenMath.A299896.GeneratingFunction.allLengths *
+      OpenMath.A299896.GeneratingFunction.series gs =
+    OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.cleared gs)
 ```
 
-- `check_denominator` · line 329 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.lengths_valid` · line 325 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_denominator :
-    trim (mul multiplier denominator) = trim (applyFactors allLengths [1])
+OpenMath.A299896.GeneratingFunction.lengths_valid (g : OpenMath.A299896.GeneratingFunction.Group) :
+  g ∈ OpenMath.A299896.GeneratingFunction.histogramGroups →
+    (g.1 ++ OpenMath.A299896.GeneratingFunction.complement g.1).Perm OpenMath.A299896.GeneratingFunction.allLengths ∧
+      ∀ d ∈ g.1, 0 < d
 ```
 
-- `check_numerator` · line 333 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_denominator` · line 329 · verified · axioms none
 
 ```lean
-private theorem check_numerator :
-    trim (cleared histogramGroups) = trim (mul multiplier numerator)
+OpenMath.A299896.GeneratingFunction.check_denominator :
+  OpenMath.A299896.GeneratingFunction.trim
+      (OpenMath.A299896.GeneratingFunction.mul OpenMath.A299896.GeneratingFunction.multiplier
+        OMA.S_oeis_a299896.denominator) =
+    OpenMath.A299896.GeneratingFunction.trim
+      (OpenMath.A299896.GeneratingFunction.applyFactors OpenMath.A299896.GeneratingFunction.allLengths [1])
 ```
 
-- `histogram_identity` · line 338 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_numerator` · line 333 · verified · axioms none
 
 ```lean
-theorem histogram_identity : poly denominator * series histogramGroups = poly numerator
+OpenMath.A299896.GeneratingFunction.check_numerator :
+  OpenMath.A299896.GeneratingFunction.trim
+      (OpenMath.A299896.GeneratingFunction.cleared OpenMath.A299896.GeneratingFunction.histogramGroups) =
+    OpenMath.A299896.GeneratingFunction.trim
+      (OpenMath.A299896.GeneratingFunction.mul OpenMath.A299896.GeneratingFunction.multiplier
+        OMA.S_oeis_a299896.numerator)
 ```
 
-- `shell_recurrence_of_histogram` · line 354 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.histogram_identity` · line 338 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shell_recurrence_of_histogram
-    (h : PowerSeries.mk (fun n => (coordination n : ℤ)) = series histogramGroups) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.GeneratingFunction.histogram_identity :
+  OpenMath.A299896.GeneratingFunction.poly OMA.S_oeis_a299896.denominator *
+      OpenMath.A299896.GeneratingFunction.series OpenMath.A299896.GeneratingFunction.histogramGroups =
+    OpenMath.A299896.GeneratingFunction.poly OMA.S_oeis_a299896.numerator
 ```
 
-- `weighted_shell_coefficient` · line 410 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram` · line 354 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem weighted_shell_coefficient (ds : List ℕ) (base n : ℕ)
-    (hds : ∀ d ∈ ds, 0 < d) :
-    (shell ds base n : ℤ) = PowerSeries.coeff n (PowerSeries.X^base * geometricProduct ds)
+OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram
+  (h :
+    (PowerSeries.mk fun n => ↑(OMA.S_oeis_a299896.coordination n)) =
+      OpenMath.A299896.GeneratingFunction.series OpenMath.A299896.GeneratingFunction.histogramGroups)
+  (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), OMA.S_oeis_a299896.denominator.getD j 0 * ↑(OMA.S_oeis_a299896.coordination (n - j)) =
+    OMA.S_oeis_a299896.numerator.getD n 0
 ```
 
-- `base_polynomial` · line 446 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient` · line 410 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem base_polynomial (gs : List Group) (label : A → Fin gs.length) (base : A → ℕ)
-    (h : ∀ j d, (gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) (j : Fin gs.length) :
-    poly (gs.get j).2 =
-      ∑ a ∈ Finset.univ.filter (fun a => label a = j), (PowerSeries.X : Series) ^ base a
+OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient (ds : List ℕ) (base n : ℕ) (hds : ∀ d ∈ ds, 0 < d) :
+  ↑(OpenMath.A299896.ChartCount.shell ds base n) =
+    (PowerSeries.coeff n) (PowerSeries.X ^ base * OpenMath.A299896.GeneratingFunction.geometricProduct ds)
 ```
 
-- `sum_by_histogram` · line 457 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.base_polynomial` · line 446 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_histogram (gs : List Group) (label : A → Fin gs.length) (base : A → ℕ)
-    (h : ∀ j d, (gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) :
-    (∑ a, (PowerSeries.X : Series) ^ base a * geometricProduct (gs.get (label a)).1) =
-      series gs
+OpenMath.A299896.ChartAssembly.base_polynomial.{u_1} {A : Type u_1} [Fintype A]
+  (gs : List OpenMath.A299896.GeneratingFunction.Group) (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (j : Fin gs.length) :
+  OpenMath.A299896.GeneratingFunction.poly (gs.get j).2 = ∑ a with label a = j, PowerSeries.X ^ base a
 ```
 
-- `sphere_series_of_histogram` · line 477 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sum_by_histogram` · line 457 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sphere_series_of_histogram (G : SimpleGraph V) (root : V)
-    (gs : List Group) (label : A → Fin gs.length) (base : A → ℕ)
-    (e : V ≃ Σ a, (Fin (gs.get (label a)).1.length → ℕ))
-    (hpos : ∀ a d, d ∈ (gs.get (label a)).1 → 0 < d)
-    (hdist : ∀ x, G.edist root x =
-      ↑(base (e x).1 + weight (gs.get (label (e x).1)).1 (e x).2))
-    (hcount : ∀ j d, (gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) :
-    PowerSeries.mk (fun n => ({x : V | G.edist root x = ↑n}.ncard : ℤ)) = series gs
+OpenMath.A299896.ChartAssembly.sum_by_histogram.{u_1} {A : Type u_1} [Fintype A]
+  (gs : List OpenMath.A299896.GeneratingFunction.Group) (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  ∑ a, PowerSeries.X ^ base a * OpenMath.A299896.GeneratingFunction.geometricProduct (gs.get (label a)).1 =
+    OpenMath.A299896.GeneratingFunction.series gs
 ```
 
-- `histogram_weights_positive` · line 493 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sphere_series_of_histogram` · line 477 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem histogram_weights_positive (j : Fin histogramGroups.length)
-    (d : ℕ) (hd : d ∈ (histogramGroups.get j).1) : 0 < d
+OpenMath.A299896.ChartAssembly.sphere_series_of_histogram.{u_1, u_2} {A : Type u_1} {V : Type u_2} [Fintype A]
+  (G : SimpleGraph V) (root : V) (gs : List OpenMath.A299896.GeneratingFunction.Group) (label : A → Fin gs.length)
+  (base : A → ℕ) (e : V ≃ (a : A) × (Fin (gs.get (label a)).1.length → ℕ))
+  (hpos : ∀ (a : A), ∀ d ∈ (gs.get (label a)).1, 0 < d)
+  (hdist :
+    ∀ (x : V),
+      G.edist root x = ↑(base (e x).fst + OpenMath.A299896.ChartCount.weight (gs.get (label (e x).fst)).1 (e x).snd))
+  (hcount : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  (PowerSeries.mk fun n => ↑{x | G.edist root x = ↑n}.ncard) = OpenMath.A299896.GeneratingFunction.series gs
 ```
 
-- `recurrence_of_distance_charts` · line 502 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.histogram_weights_positive
+` · line 493 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence_of_distance_charts (label : A → Fin histogramGroups.length) (base : A → ℕ)
-    (e : Vertex ≃ Σ a, (Fin (histogramGroups.get (label a)).1.length → ℕ))
-    (hdist : ∀ v, bar.edist origin v =
-      ↑(base (e v).1 + weight (histogramGroups.get (label (e v).1)).1 (e v).2))
-    (hcount : ∀ j d, (histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.ChartAssembly.histogram_weights_positive
+  (j : Fin OpenMath.A299896.GeneratingFunction.histogramGroups.length) (d : ℕ)
+  (hd : d ∈ (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).1) : 0 < d
 ```
 
-### [`LongestList.lean`](lean/unverified/LongestList.lean)
+- `OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts` · line 502 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+```lean
+OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts.{u_1} {A : Type u_1} [Fintype A]
+  (label : A → Fin OpenMath.A299896.GeneratingFunction.histogramGroups.length) (base : A → ℕ)
+  (e :
+    OMA.S_oeis_a299896.Vertex ≃
+      (a : A) × (Fin (OpenMath.A299896.GeneratingFunction.histogramGroups.get (label a)).1.length → ℕ))
+  (hdist :
+    ∀ (v : OMA.S_oeis_a299896.Vertex),
+      OMA.S_oeis_a299896.bar.edist OMA.S_oeis_a299896.origin v =
+        ↑(base (e v).fst +
+            OpenMath.A299896.ChartCount.weight
+              (OpenMath.A299896.GeneratingFunction.histogramGroups.get (label (e v).fst)).1 (e v).snd))
+  (hcount :
+    ∀ (j : Fin OpenMath.A299896.GeneratingFunction.histogramGroups.length) (d : ℕ),
+      (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), OMA.S_oeis_a299896.denominator.getD j 0 * ↑(OMA.S_oeis_a299896.coordination (n - j)) =
+    OMA.S_oeis_a299896.numerator.getD n 0
+```
 
-First error
+### [`LongestList.lean`](lean/LongestList.lean)
 
-> unknown module prefix 'Cached'
+**verified (not standalone, imports `Cached.lean`).**
 
 No named theorems or lemmas found.
 
-### [`Normalized.lean`](lean/unverified/Normalized.lean)
+### [`Normalized.lean`](lean/Normalized.lean)
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Cached.lean`).**
 
-First error
+- `Normalized.withNat_eq` · line 16 · verified · axioms none
 
-> unknown module prefix 'Cached'
+```lean
+Normalized.withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : Normalized.withNat n f = f n
+```
+
+- `Normalized.withInt_eq` · line 17 · verified · axioms `propext`
+
+```lean
+Normalized.withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : Normalized.withInt n f = f n
+```
+
+- `Normalized.withVec_eq` · line 18 · verified · axioms `Quot.sound`, `propext`
+
+```lean
+Normalized.withVec_eq {α : Type} (p : Vec) (f : Vec → α) : Normalized.withVec p f = f p
+```
+
+- `Normalized.check_eq` · line 73 · verified · axioms `Quot.sound`, `propext`
+
+```lean
+Normalized.check_eq (p : Vec) : Normalized.check p = check p
+```
 
-- `withNat_eq` · line 16 · unverified · axioms unavailable
+### [`NormalizedStrict.lean`](lean/NormalizedStrict.lean)
 
+**verified (not standalone, imports `Cached.lean`).**
+
+- `Normalized.withNat_eq` · line 14 · verified · axioms none
+
+```lean
+Normalized.withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : Normalized.withNat n f = f n
+```
+
+- `Normalized.withInt_eq` · line 15 · verified · axioms `propext`
+
+```lean
+Normalized.withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : Normalized.withInt n f = f n
+```
+
+- `Normalized.withVec_eq` · line 16 · verified · axioms `Quot.sound`, `propext`
+
 ```lean
-theorem withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : withNat n f = f n
+Normalized.withVec_eq {α : Type} (p : Vec) (f : Vec → α) : Normalized.withVec p f = f p
 ```
 
-- `withInt_eq` · line 17 · unverified · axioms unavailable
+- `Normalized.check_eq` · line 71 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : withInt n f = f n
+Normalized.check_eq (p : Vec) : Normalized.check p = check p
 ```
+
+### [`Prefix.lean`](lean/Prefix.lean)
 
-- `withVec_eq` · line 18 · unverified · axioms unavailable
+**verified.**
 
+- `OpenMath.A299896.ChartCount.finiteShell` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
 ```lean
-theorem withVec_eq {α : Type} (p : Vec) (f : Vec → α) : withVec p f = f p
+OpenMath.A299896.ChartCount.finiteShell (ds : List ℕ) (base n : ℕ) (hpos : ∀ d ∈ ds, 0 < d) :
+  Finite { k // base + OpenMath.A299896.ChartCount.weight ds k = n }
 ```
 
-- `check_eq` · line 73 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.ncard_sphere` · line 63 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq (p : Vec) : check p = Quick.check p
+OpenMath.A299896.ChartCount.ncard_sphere.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (e : V ≃ (a : A) × (Fin (ds a).length → ℕ)) (distance : V → ℕ) (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), distance x = base (e x).fst + OpenMath.A299896.ChartCount.weight (ds (e x).fst) (e x).snd) (n : ℕ) :
+  {x | distance x = n}.ncard = ∑ a, OpenMath.A299896.ChartCount.shell (ds a) (base a) n
 ```
 
-### [`NormalizedStrict.lean`](lean/unverified/NormalizedStrict.lean)
+- `OpenMath.A299896.ChartCount.ncard_edist` · line 73 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `Cached.lean`) — fails, imports an unchecked sibling.**
+```lean
+OpenMath.A299896.ChartCount.ncard_edist.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (G : SimpleGraph V) (root : V) (e : V ≃ (a : A) × (Fin (ds a).length → ℕ))
+  (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), G.edist root x = ↑(base (e x).fst + OpenMath.A299896.ChartCount.weight (ds (e x).fst) (e x).snd))
+  (n : ℕ) : {x | G.edist root x = ↑n}.ncard = ∑ a, OpenMath.A299896.ChartCount.shell (ds a) (base a) n
+```
 
-First error
+- `OpenMath.A299896.ChartCount.sum_by_class` · line 88 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Cached'
+```lean
+OpenMath.A299896.ChartCount.sum_by_class.{u_1, u_3} {A : Type u_1} {B : Type u_3} [Fintype A] [Fintype B]
+  [DecidableEq B] (label : A → B) (f : B → ℕ) : ∑ a, f (label a) = ∑ b, {a | label a = b}.card * f b
+```
 
-- `withNat_eq` · line 14 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.coeff_poly` · line 114 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : withNat n f = f n
+OpenMath.A299896.GeneratingFunction.coeff_poly (p : List ℤ) (n : ℕ) :
+  (PowerSeries.coeff n) (OpenMath.A299896.GeneratingFunction.poly p) = p.getD n 0
 ```
 
-- `withInt_eq` · line 15 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_add` · line 131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : withInt n f = f n
+OpenMath.A299896.GeneratingFunction.poly_add (p q : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.add p q) =
+    OpenMath.A299896.GeneratingFunction.poly p + OpenMath.A299896.GeneratingFunction.poly q
 ```
 
-- `withVec_eq` · line 16 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_scale` · line 139 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem withVec_eq {α : Type} (p : Vec) (f : Vec → α) : withVec p f = f p
+OpenMath.A299896.GeneratingFunction.poly_scale (c : ℤ) (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (List.map (fun x => c * x) p) =
+    PowerSeries.C c * OpenMath.A299896.GeneratingFunction.poly p
 ```
 
-- `check_eq` · line 71 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_mul` · line 149 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq (p : Vec) : check p = Quick.check p
+OpenMath.A299896.GeneratingFunction.poly_mul (p q : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.mul p q) =
+    OpenMath.A299896.GeneratingFunction.poly p * OpenMath.A299896.GeneratingFunction.poly q
 ```
 
-### [`Prefix.lean`](lean/unverified/Prefix.lean)
+- `OpenMath.A299896.GeneratingFunction.poly_shift` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified — fails.**
+```lean
+OpenMath.A299896.GeneratingFunction.poly_shift (d : ℕ) (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (List.replicate d 0 ++ p) =
+    PowerSeries.X ^ d * OpenMath.A299896.GeneratingFunction.poly p
+```
 
-First error
+- `OpenMath.A299896.GeneratingFunction.poly_difference` · line 164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
+```lean
+OpenMath.A299896.GeneratingFunction.poly_difference (d : ℕ) (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.difference d p) =
+    (1 - PowerSeries.X ^ d) * OpenMath.A299896.GeneratingFunction.poly p
+```
 
-- `finiteShell` · line 26 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_factors` · line 173 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem finiteShell (ds : List ℕ) (base n : ℕ) (hpos : ∀ d ∈ ds, 0 < d) :
-    Finite {k : Fin ds.length → ℕ // base + weight ds k = n}
+OpenMath.A299896.GeneratingFunction.poly_factors (ds : List ℕ) (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.applyFactors ds p) =
+    OpenMath.A299896.GeneratingFunction.factors ds * OpenMath.A299896.GeneratingFunction.poly p
 ```
 
-- `ncard_sphere` · line 63 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_trim` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ncard_sphere [Fintype A] (e : V ≃ Σ a, (Fin (ds a).length → ℕ))
-    (distance : V → ℕ) (hpos : ∀ a d, d ∈ ds a → 0 < d)
-    (h : ∀ x, distance x = base (e x).1 + weight (ds (e x).1) (e x).2) (n : ℕ) :
-    {x : V | distance x = n}.ncard = ∑ a, shell (ds a) (base a) n
+OpenMath.A299896.GeneratingFunction.poly_trim (p : List ℤ) :
+  OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.trim p) =
+    OpenMath.A299896.GeneratingFunction.poly p
 ```
 
-- `ncard_edist` · line 73 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.coefficients_of_series` · line 196 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ncard_edist [Fintype A] (G : SimpleGraph V) (root : V)
-    (e : V ≃ Σ a, (Fin (ds a).length → ℕ))
-    (hpos : ∀ a d, d ∈ ds a → 0 < d)
-    (h : ∀ x, G.edist root x = ↑(base (e x).1 + weight (ds (e x).1) (e x).2)) (n : ℕ) :
-    {x : V | G.edist root x = ↑n}.ncard = ∑ a, shell (ds a) (base a) n
+OpenMath.A299896.GeneratingFunction.coefficients_of_series (p q : List ℤ) (a : ℕ → ℤ)
+  (h : OpenMath.A299896.GeneratingFunction.poly q * PowerSeries.mk a = OpenMath.A299896.GeneratingFunction.poly p)
+  (n : ℕ) : ∑ j ∈ Finset.range (n + 1), q.getD j 0 * a (n - j) = p.getD n 0
 ```
 
-- `sum_by_class` · line 88 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.geometric_identity` · line 210 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_class {B : Type*} [Fintype A] [Fintype B] [DecidableEq B]
-    (label : A → B) (f : B → ℕ) :
-    ∑ a, f (label a) =
-      ∑ b, (Finset.univ.filter (fun a => label a = b)).card * f b
+OpenMath.A299896.GeneratingFunction.geometric_identity (d : ℕ) (hd : 0 < d) :
+  (1 - PowerSeries.X ^ d) * OpenMath.A299896.GeneratingFunction.geometric d = 1
 ```
 
-- `coeff_poly` · line 114 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.cancel_geometric` · line 225 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_poly (p : List ℤ) (n : ℕ) :
-    PowerSeries.coeff n (poly p) = p.getD n 0
+OpenMath.A299896.GeneratingFunction.cancel_geometric (ds : List ℕ) (h : ∀ d ∈ ds, 0 < d) :
+  OpenMath.A299896.GeneratingFunction.factors ds * OpenMath.A299896.GeneratingFunction.geometricProduct ds = 1
 ```
 
-- `poly_add` · line 131 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.clear_groups` · line 251 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_add (p q : List ℤ) : poly (add p q) = poly p + poly q
+OpenMath.A299896.GeneratingFunction.clear_groups (gs : List OpenMath.A299896.GeneratingFunction.Group)
+  (hs :
+    ∀ g ∈ gs,
+      (g.1 ++ OpenMath.A299896.GeneratingFunction.complement g.1).Perm OpenMath.A299896.GeneratingFunction.allLengths ∧
+        ∀ d ∈ g.1, 0 < d) :
+  OpenMath.A299896.GeneratingFunction.factors OpenMath.A299896.GeneratingFunction.allLengths *
+      OpenMath.A299896.GeneratingFunction.series gs =
+    OpenMath.A299896.GeneratingFunction.poly (OpenMath.A299896.GeneratingFunction.cleared gs)
 ```
 
-- `poly_scale` · line 139 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.lengths_valid` · line 328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_scale (c : ℤ) (p : List ℤ) :
-    poly (p.map (c * ·)) = PowerSeries.C c * poly p
+OpenMath.A299896.GeneratingFunction.lengths_valid (g : OpenMath.A299896.GeneratingFunction.Group) :
+  g ∈ OpenMath.A299896.GeneratingFunction.histogramGroups →
+    (g.1 ++ OpenMath.A299896.GeneratingFunction.complement g.1).Perm OpenMath.A299896.GeneratingFunction.allLengths ∧
+      ∀ d ∈ g.1, 0 < d
 ```
 
-- `poly_mul` · line 149 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_denominator` · line 332 · verified · axioms none
 
 ```lean
-theorem poly_mul (p q : List ℤ) : poly (mul p q) = poly p * poly q
+OpenMath.A299896.GeneratingFunction.check_denominator :
+  OpenMath.A299896.GeneratingFunction.trim
+      (OpenMath.A299896.GeneratingFunction.mul OpenMath.A299896.GeneratingFunction.multiplier
+        OMA.S_oeis_a299896.denominator) =
+    OpenMath.A299896.GeneratingFunction.trim
+      (OpenMath.A299896.GeneratingFunction.applyFactors OpenMath.A299896.GeneratingFunction.allLengths [1])
 ```
 
-- `poly_shift` · line 154 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_numerator` · line 336 · verified · axioms none
 
 ```lean
-theorem poly_shift (d : ℕ) (p : List ℤ) :
-    poly (List.replicate d 0 ++ p) = PowerSeries.X ^ d * poly p
+OpenMath.A299896.GeneratingFunction.check_numerator :
+  OpenMath.A299896.GeneratingFunction.trim
+      (OpenMath.A299896.GeneratingFunction.cleared OpenMath.A299896.GeneratingFunction.histogramGroups) =
+    OpenMath.A299896.GeneratingFunction.trim
+      (OpenMath.A299896.GeneratingFunction.mul OpenMath.A299896.GeneratingFunction.multiplier
+        OMA.S_oeis_a299896.numerator)
 ```
 
-- `poly_difference` · line 164 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.histogram_identity` · line 341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_difference (d : ℕ) (p : List ℤ) :
-    poly (difference d p) = (1-PowerSeries.X^d) * poly p
+OpenMath.A299896.GeneratingFunction.histogram_identity :
+  OpenMath.A299896.GeneratingFunction.poly OMA.S_oeis_a299896.denominator *
+      OpenMath.A299896.GeneratingFunction.series OpenMath.A299896.GeneratingFunction.histogramGroups =
+    OpenMath.A299896.GeneratingFunction.poly OMA.S_oeis_a299896.numerator
 ```
 
-- `poly_factors` · line 173 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram` · line 357 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_factors (ds : List ℕ) (p : List ℤ) :
-    poly (applyFactors ds p) = factors ds * poly p
+OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram
+  (h :
+    (PowerSeries.mk fun n => ↑(OMA.S_oeis_a299896.coordination n)) =
+      OpenMath.A299896.GeneratingFunction.series OpenMath.A299896.GeneratingFunction.histogramGroups)
+  (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), OMA.S_oeis_a299896.denominator.getD j 0 * ↑(OMA.S_oeis_a299896.coordination (n - j)) =
+    OMA.S_oeis_a299896.numerator.getD n 0
 ```
 
-- `poly_trim` · line 185 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient` · line 413 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_trim (p : List ℤ) : poly (trim p) = poly p
+OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient (ds : List ℕ) (base n : ℕ) (hds : ∀ d ∈ ds, 0 < d) :
+  ↑(OpenMath.A299896.ChartCount.shell ds base n) =
+    (PowerSeries.coeff n) (PowerSeries.X ^ base * OpenMath.A299896.GeneratingFunction.geometricProduct ds)
 ```
 
-- `coefficients_of_series` · line 196 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.base_polynomial` · line 449 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coefficients_of_series (p q : List ℤ) (a : ℕ → ℤ)
-    (h : poly q * PowerSeries.mk a = poly p) (n : ℕ) :
-    (∑ j ∈ Finset.range (n+1), q.getD j 0 * a (n-j)) = p.getD n 0
+OpenMath.A299896.ChartAssembly.base_polynomial.{u_1} {A : Type u_1} [Fintype A]
+  (gs : List OpenMath.A299896.GeneratingFunction.Group) (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (j : Fin gs.length) :
+  OpenMath.A299896.GeneratingFunction.poly (gs.get j).2 = ∑ a with label a = j, PowerSeries.X ^ base a
 ```
 
-- `geometric_identity` · line 210 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sum_by_histogram` · line 460 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem geometric_identity (d : ℕ) (hd : 0 < d) :
-    (1 - PowerSeries.X^d) * geometric d = 1
+OpenMath.A299896.ChartAssembly.sum_by_histogram.{u_1} {A : Type u_1} [Fintype A]
+  (gs : List OpenMath.A299896.GeneratingFunction.Group) (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  ∑ a, PowerSeries.X ^ base a * OpenMath.A299896.GeneratingFunction.geometricProduct (gs.get (label a)).1 =
+    OpenMath.A299896.GeneratingFunction.series gs
 ```
 
-- `cancel_geometric` · line 225 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sphere_series_of_histogram` · line 480 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cancel_geometric (ds : List ℕ) (h : ∀ d ∈ ds, 0 < d) :
-    factors ds * geometricProduct ds = 1
+OpenMath.A299896.ChartAssembly.sphere_series_of_histogram.{u_1, u_2} {A : Type u_1} {V : Type u_2} [Fintype A]
+  (G : SimpleGraph V) (root : V) (gs : List OpenMath.A299896.GeneratingFunction.Group) (label : A → Fin gs.length)
+  (base : A → ℕ) (e : V ≃ (a : A) × (Fin (gs.get (label a)).1.length → ℕ))
+  (hpos : ∀ (a : A), ∀ d ∈ (gs.get (label a)).1, 0 < d)
+  (hdist :
+    ∀ (x : V),
+      G.edist root x = ↑(base (e x).fst + OpenMath.A299896.ChartCount.weight (gs.get (label (e x).fst)).1 (e x).snd))
+  (hcount : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  (PowerSeries.mk fun n => ↑{x | G.edist root x = ↑n}.ncard) = OpenMath.A299896.GeneratingFunction.series gs
 ```
 
-- `clear_groups` · line 251 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.histogram_weights_positive
+` · line 496 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem clear_groups (gs : List Group) (hs : ∀ g ∈ gs,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1, 0 < d) :
-    factors allLengths * series gs = poly (cleared gs)
+OpenMath.A299896.ChartAssembly.histogram_weights_positive
+  (j : Fin OpenMath.A299896.GeneratingFunction.histogramGroups.length) (d : ℕ)
+  (hd : d ∈ (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).1) : 0 < d
 ```
 
-- `lengths_valid` · line 328 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts` · line 505 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem lengths_valid : ∀ g ∈ histogramGroups,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1, 0 < d
+OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts.{u_1} {A : Type u_1} [Fintype A]
+  (label : A → Fin OpenMath.A299896.GeneratingFunction.histogramGroups.length) (base : A → ℕ)
+  (e :
+    OMA.S_oeis_a299896.Vertex ≃
+      (a : A) × (Fin (OpenMath.A299896.GeneratingFunction.histogramGroups.get (label a)).1.length → ℕ))
+  (hdist :
+    ∀ (v : OMA.S_oeis_a299896.Vertex),
+      OMA.S_oeis_a299896.bar.edist OMA.S_oeis_a299896.origin v =
+        ↑(base (e v).fst +
+            OpenMath.A299896.ChartCount.weight
+              (OpenMath.A299896.GeneratingFunction.histogramGroups.get (label (e v).fst)).1 (e v).snd))
+  (hcount :
+    ∀ (j : Fin OpenMath.A299896.GeneratingFunction.histogramGroups.length) (d : ℕ),
+      (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), OMA.S_oeis_a299896.denominator.getD j 0 * ↑(OMA.S_oeis_a299896.coordination (n - j)) =
+    OMA.S_oeis_a299896.numerator.getD n 0
 ```
 
-- `check_denominator` · line 332 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.inactive` · line 532 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_denominator :
-    trim (mul multiplier denominator) = trim (applyFactors allLengths [1])
+OpenMath.A299896.ConeRows.inactive.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : OpenMath.A299896.ConeRows I C P) (c : C) (i : I) :
+  i ∉ self.active c → self.row c i = 0
 ```
 
-- `check_numerator` · line 336 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.dual` · line 533 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_numerator :
-    trim (cleared histogramGroups) = trim (mul multiplier numerator)
+OpenMath.A299896.ConeRows.dual.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I] [DecidableEq I]
+  [AddCommGroup P] (self : OpenMath.A299896.ConeRows I C P) (c : C) (i : I) :
+  i ∈ self.active c → ∀ (j : I), (self.row c j) (self.ray i) = if i = j then 1 else 0
 ```
 
-- `histogram_identity` · line 341 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.covers` · line 535 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem histogram_identity : poly denominator * series histogramGroups = poly numerator
+OpenMath.A299896.ConeRows.covers.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : OpenMath.A299896.ConeRows I C P) (p : P) (i : I) :
+  0 ≤ (self.row (self.chart p) i) p
 ```
 
-- `shell_recurrence_of_histogram` · line 357 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.agree` · line 539 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shell_recurrence_of_histogram
-    (h : PowerSeries.mk (fun n => (coordination n : ℤ)) = series histogramGroups) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.RationalFan.agree.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : OpenMath.A299896.RationalFan I C P) (c d : C) (p : P) :
+  (∀ (i : I), 0 ≤ (self.row c i) p) → (∀ (i : I), 0 ≤ (self.row d i) p) → ∀ (i : I), (self.row c i) p = (self.row d i) p
 ```
 
-- `weighted_shell_coefficient` · line 413 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.lattice3_ext` · line 556 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem weighted_shell_coefficient (ds : List ℕ) (base n : ℕ)
-    (hds : ∀ d ∈ ds, 0 < d) :
-    (shell ds base n : ℤ) = PowerSeries.coeff n (PowerSeries.X^base * geometricProduct ds)
+OpenMath.A299896.ConeRows.lattice3_ext {f g : OpenMath.A299896.ConeRows.Lattice3 →+ ℚ}
+  (h : ∀ (j : Fin 3), f (OpenMath.A299896.ConeRows.axis j) = g (OpenMath.A299896.ConeRows.axis j))
+  (p : OpenMath.A299896.ConeRows.Lattice3) : f p = g p
 ```
 
-- `base_polynomial` · line 449 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.rowExpansion_of_axes` · line 566 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem base_polynomial (gs : List Group) (label : A → Fin gs.length) (base : A → ℕ)
-    (h : ∀ j d, (gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) (j : Fin gs.length) :
-    poly (gs.get j).2 =
-      ∑ a ∈ Finset.univ.filter (fun a => label a = j), (PowerSeries.X : Series) ^ base a
+OpenMath.A299896.ConeRows.rowExpansion_of_axes.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq I]
+  (F : OpenMath.A299896.ConeRows I C OpenMath.A299896.ConeRows.Lattice3)
+  (check :
+    ∀ (c d : C) (i : I) (a : Fin 3),
+      (F.row d i) (OpenMath.A299896.ConeRows.axis a) =
+        ∑ j ∈ F.active c, (F.row c j) (OpenMath.A299896.ConeRows.axis a) * (F.row d i) (F.ray j)) :
+  F.RowExpansion
 ```
 
-- `sum_by_histogram` · line 460 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.eval_on_axes` · line 580 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_histogram (gs : List Group) (label : A → Fin gs.length) (base : A → ℕ)
-    (h : ∀ j d, (gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) :
-    (∑ a, (PowerSeries.X : Series) ^ base a * geometricProduct (gs.get (label a)).1) =
-      series gs
+OpenMath.A299896.ConeRows.eval_on_axes (f : OpenMath.A299896.ConeRows.Lattice3 →+ ℚ)
+  (p : OpenMath.A299896.ConeRows.Lattice3) :
+  f p = ∑ k, OpenMath.A299896.ConeRows.entry k p * f (OpenMath.A299896.ConeRows.axis k)
 ```
 
-- `sphere_series_of_histogram` · line 480 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.rowExpansion_of_inverse` · line 592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sphere_series_of_histogram (G : SimpleGraph V) (root : V)
-    (gs : List Group) (label : A → Fin gs.length) (base : A → ℕ)
-    (e : V ≃ Σ a, (Fin (gs.get (label a)).1.length → ℕ))
-    (hpos : ∀ a d, d ∈ (gs.get (label a)).1 → 0 < d)
-    (hdist : ∀ x, G.edist root x =
-      ↑(base (e x).1 + weight (gs.get (label (e x).1)).1 (e x).2))
-    (hcount : ∀ j d, (gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) :
-    PowerSeries.mk (fun n => ({x : V | G.edist root x = ↑n}.ncard : ℤ)) = series gs
+OpenMath.A299896.ConeRows.rowExpansion_of_inverse.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq I]
+  (F : OpenMath.A299896.ConeRows I C OpenMath.A299896.ConeRows.Lattice3)
+  (check :
+    ∀ (c : C) (a k : Fin 3),
+      OpenMath.A299896.ConeRows.entry k (OpenMath.A299896.ConeRows.axis a) =
+        ∑ j ∈ F.active c,
+          (F.row c j) (OpenMath.A299896.ConeRows.axis a) * OpenMath.A299896.ConeRows.entry k (F.ray j)) :
+  F.RowExpansion
 ```
 
-- `histogram_weights_positive` · line 496 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.sandwiches_of_active` · line 618 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem histogram_weights_positive (j : Fin histogramGroups.length)
-    (d : ℕ) (hd : d ∈ (histogramGroups.get j).1) : 0 < d
+OpenMath.A299896.ConeRows.sandwiches_of_active.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.ConeRows I C P)
+  (check :
+    ∀ (c : C),
+      ∀ i ∈ F.active c,
+        ∀ (d : C),
+          ∃ k,
+            (∀ j ∈ F.active c, (if j = i then 1 else 0) ≤ (F.row k i) (F.ray j)) ∧
+              ∀ j ∈ F.active d, (F.row k i) (F.ray j) ≤ if j = i then 1 else 0) :
+  F.Sandwiches
 ```
 
-- `recurrence_of_distance_charts` · line 505 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.compare_on_cone` · line 633 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence_of_distance_charts (label : A → Fin histogramGroups.length) (base : A → ℕ)
-    (e : Vertex ≃ Σ a, (Fin (histogramGroups.get (label a)).1.length → ℕ))
-    (hdist : ∀ v, bar.edist origin v =
-      ↑(base (e v).1 + weight (histogramGroups.get (label (e v).1)).1 (e v).2))
-    (hcount : ∀ j d, (histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.ConeRows.compare_on_cone.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.ConeRows I C P) (expand : F.RowExpansion) {c d k : C} {i : I}
+  {p : P} (hp : ∀ (j : I), 0 ≤ (F.row c j) p) (hr : ∀ j ∈ F.active c, (F.row d i) (F.ray j) ≤ (F.row k i) (F.ray j)) :
+  (F.row d i) p ≤ (F.row k i) p
 ```
 
-- `lattice3_ext` · line 556 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.sandwich_endpoints` · line 643 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem lattice3_ext {f g : Lattice3 →+ ℚ}
-    (h : ∀ j, f (axis j) = g (axis j)) (p : Lattice3) : f p = g p
+OpenMath.A299896.ConeRows.sandwich_endpoints.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.ConeRows I C P) (expand : F.RowExpansion) (sand : F.Sandwiches)
+  {c d : C} {p q : P} (hp : ∀ (j : I), 0 ≤ (F.row c j) p) (hq : ∀ (j : I), 0 ≤ (F.row d j) q) (i : I) :
+  ∃ k, (F.row c i) p ≤ (F.row k i) p ∧ (F.row k i) q ≤ (F.row d i) q
 ```
 
-- `rowExpansion_of_axes` · line 566 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.edge_drop_le` · line 660 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowExpansion_of_axes (F : ConeRows I C Lattice3)
-    (check : ∀ c d i a, F.row d i (axis a) =
-      ∑ j ∈ F.active c, F.row c j (axis a) * F.row d i (F.ray j)) :
-    F.RowExpansion
+OpenMath.A299896.ConeRows.edge_drop_le.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.ConeRows I C P) (expand : F.RowExpansion) (sand : F.Sandwiches)
+  (p q : P) (i : I) (δ : ℚ) (grad : ∀ (k : C), (F.row k i) (p - q) ≤ δ) :
+  (F.row (F.chart p) i) p - (F.row (F.chart q) i) q ≤ δ
 ```
 
-- `eval_on_axes` · line 580 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_eq_row` · line 676 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem eval_on_axes (f : Lattice3 →+ ℚ) (p : Lattice3) :
-    f p = ∑ k, entry k p * f (axis k)
+OpenMath.A299896.RationalFan.coord_eq_row.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {c : C} {p : P}
+  (hin : ∀ (j : I), 0 ≤ (F.row c j) p) (i : I) : F.coord p i = (F.row c i) p
 ```
 
-- `rowExpansion_of_inverse` · line 592 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_zero` · line 679 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowExpansion_of_inverse (F : ConeRows I C Lattice3)
-    (check : ∀ c a k, entry k (axis a) =
-      ∑ j ∈ F.active c, F.row c j (axis a) * entry k (F.ray j)) :
-    F.RowExpansion
+OpenMath.A299896.RationalFan.coord_zero.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) (i : I) : F.coord 0 i = 0
 ```
 
-- `sandwiches_of_active` · line 618 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_sub_ray` · line 684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwiches_of_active
-    (check : ∀ c i, i ∈ F.active c → ∀ d, ∃ k : C,
-      (∀ j ∈ F.active c, (if j = i then (1 : ℚ) else 0) ≤ F.row k i (F.ray j)) ∧
-      (∀ j ∈ F.active d, F.row k i (F.ray j) ≤ (if j = i then (1 : ℚ) else 0))) :
-    F.Sandwiches
+OpenMath.A299896.RationalFan.coord_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {p : P} {i : I} (h : 1 ≤ F.coord p i)
+  (j : I) : F.coord (p - F.ray i) j = F.coord p j - if i = j then 1 else 0
 ```
 
-- `compare_on_cone` · line 633 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.succ_ceil.{u_1,` · line 712 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_on_cone (expand : F.RowExpansion) {c d k : C} {i : I} {p : P}
-    (hp : ∀ j, 0 ≤ F.row c j p)
-    (hr : ∀ j ∈ F.active c, F.row d i (F.ray j) ≤ F.row k i (F.ray j)) :
-    F.row d i p ≤ F.row k i p
+OpenMath.A299896.RationalFan.succ_ceil.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {p : P} {i : I} (h : 1 ≤ F.coord p i)
+  (j : I) : ⌈F.coord p j⌉₊ = ⌈F.coord (p - F.ray i) j⌉₊ + if i = j then 1 else 0
 ```
 
-- `sandwich_endpoints` · line 643 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_sub_ray` · line 721 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwich_endpoints (expand : F.RowExpansion) (sand : F.Sandwiches)
-    {c d : C} {p q : P} (hp : ∀ j, 0 ≤ F.row c j p) (hq : ∀ j, 0 ≤ F.row d j q)
-    (i : I) : ∃ k : C, F.row c i p ≤ F.row k i p ∧ F.row k i q ≤ F.row d i q
+OpenMath.A299896.RationalFan.excess_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {K : ℕ} {p : P} {i : I}
+  (h₁ : 1 ≤ F.coord p i) (h : ↑K < F.coord p i) (j : I) :
+  F.excess K p j = F.excess K (p - F.ray i) j + if i = j then 1 else 0
 ```
 
-- `edge_drop_le` · line 660 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.anchor_sub_ray` · line 731 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_drop_le (expand : F.RowExpansion) (sand : F.Sandwiches)
-    (p q : P) (i : I) (δ : ℚ) (grad : ∀ k, F.row k i (p - q) ≤ δ) :
-    F.row (F.chart p) i p - F.row (F.chart q) i q ≤ δ
+OpenMath.A299896.RationalFan.anchor_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {K : ℕ} {p : P} {i : I}
+  (h₁ : 1 ≤ F.coord p i) (h : ↑K < F.coord p i) : F.anchor K (p - F.ray i) = F.anchor K p
 ```
 
-- `coord_eq_row` · line 676 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.value_sub_ray` · line 739 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_eq_row {c : C} {p : P} (hin : ∀ j, 0 ≤ F.row c j p) (i : I) :
-    F.coord p i = F.row c i p
+OpenMath.A299896.RationalFan.value_sub_ray.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {K : ℕ}
+  (cost : I → ℕ) (base : S → P → ℕ) (s : S) {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : ↑K < F.coord p i) :
+  F.value K cost base s p = F.value K cost base s (p - F.ray i) + cost i
 ```
 
-- `coord_zero` · line 679 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.rank_sub_ray` · line 748 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem coord_zero (i : I) : F.coord 0 i = 0
+OpenMath.A299896.RationalFan.rank_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) :
+  F.rank (p - F.ray i) < F.rank p
 ```
 
-- `coord_sub_ray` · line 684 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.periodic_fromRel` · line 774 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem coord_sub_ray {p : P} {i : I} (h : 1 ≤ F.coord p i) (j : I) :
-    F.coord (p - F.ray i) j = F.coord p j - (if i = j then 1 else 0)
+OpenMath.A299896.RationalFan.periodic_fromRel.{u_3, u_4} {P : Type u_3} {S : Type u_4} [AddCommGroup P]
+  (R : S → S → P → Prop) (x y : S × P) (v : P) :
+  (SimpleGraph.fromRel fun a b => R a.1 b.1 (b.2 - a.2)).Adj x y ↔
+    (SimpleGraph.fromRel fun a b => R a.1 b.1 (b.2 - a.2)).Adj ((OpenMath.A299896.RationalFan.shift v) x)
+      ((OpenMath.A299896.RationalFan.shift v) y)
 ```
 
-- `succ_ceil` · line 712 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.reduce_outside_coreAt` · line 789 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem succ_ceil {p : P} {i : I} (h : 1 ≤ F.coord p i)
-    (j : I) : ⌈F.coord p j⌉₊ = ⌈F.coord (p - F.ray i) j⌉₊ + (if i = j then 1 else 0)
+OpenMath.A299896.RationalFan.reduce_outside_coreAt.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P)
+  (G : SimpleGraph (S × P)) (s₀ : S) (K L : ℕ) (hK : K ≤ L) (hL : 1 ≤ L) (δ : I → ℚ) (hδ : ∀ (i : I), 0 ≤ δ i)
+  (cost : I → ℕ) (base : S → P → ℕ)
+  (periodic :
+    ∀ (x y : S × P) (v : P),
+      G.Adj x y ↔ G.Adj ((OpenMath.A299896.RationalFan.shift v) x) ((OpenMath.A299896.RationalFan.shift v) y))
+  (variation : ∀ (x y : S × P), G.Adj x y → ∀ (i : I), F.coord x.2 i - F.coord y.2 i ≤ δ i) (x : S × P)
+  (outside : ¬F.coreAt L δ x.2) :
+  ∃ T k,
+    F.rank (T x).2 < F.rank x.2 ∧
+      T x ≠ (s₀, 0) ∧
+        F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
+          (∀ (y : S × P), G.Adj x y ↔ G.Adj (T x) (T y)) ∧
+            ∀ (y : S × P), G.Adj x y → F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k
 ```
 
-- `excess_sub_ray` · line 721 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.reduce_outside_core` · line 820 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_sub_ray {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : (K : ℚ) < F.coord p i)
-    (j : I) : F.excess K p j = F.excess K (p - F.ray i) j + (if i = j then 1 else 0)
+OpenMath.A299896.RationalFan.reduce_outside_core.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P)
+  (G : SimpleGraph (S × P)) (s₀ : S) (K : ℕ) (δ : I → ℚ) (hδ : ∀ (i : I), 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
+  (periodic :
+    ∀ (x y : S × P) (v : P),
+      G.Adj x y ↔ G.Adj ((OpenMath.A299896.RationalFan.shift v) x) ((OpenMath.A299896.RationalFan.shift v) y))
+  (variation : ∀ (x y : S × P), G.Adj x y → ∀ (i : I), F.coord x.2 i - F.coord y.2 i ≤ δ i) (x : S × P)
+  (outside : ¬F.core K δ x.2) :
+  ∃ T k,
+    F.rank (T x).2 < F.rank x.2 ∧
+      T x ≠ (s₀, 0) ∧
+        F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
+          (∀ (y : S × P), G.Adj x y ↔ G.Adj (T x) (T y)) ∧
+            ∀ (y : S × P), G.Adj x y → F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k
 ```
 
-- `anchor_sub_ray` · line 731 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.clip` · line 850 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_sub_ray {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : (K : ℚ) < F.coord p i) :
-    F.anchor K (p - F.ray i) = F.anchor K p
+OpenMath.A299896.RationalFan.clip (x : ℚ) (hn : 0 ≤ x) :
+  0 ≤ x - ↑(⌈x⌉₊ - 2) ∧ x - ↑(⌈x⌉₊ - 2) ≤ 2 ∧ (0 < ⌈x⌉₊ - 2 → 1 < x - ↑(⌈x⌉₊ - 2))
 ```
 
-- `value_sub_ray` · line 739 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.active_of_pos.{u_1,` · line 867 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_sub_ray {K : ℕ} (cost : I → ℕ) (base : S → P → ℕ) (s : S)
-    {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : (K : ℚ) < F.coord p i) :
-    F.value K cost base s p = F.value K cost base s (p - F.ray i) + cost i
+OpenMath.A299896.RationalFan.active_of_pos.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {p : P} {i : I} (hp : 0 < F.coord p i) :
+  i ∈ F.active (F.chart p)
 ```
 
-- `rank_sub_ray` · line 748 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.row_steps.{u_1,` · line 872 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rank_sub_ray {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) :
-    F.rank (p - F.ray i) < F.rank p
+OpenMath.A299896.RationalFan.row_steps.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) (c : C) (steps : I → ℕ)
+  (valid : ∀ (i : I), steps i ≠ 0 → i ∈ F.active c) (j : I) : (F.row c j) (∑ i, steps i • F.ray i) = ↑(steps j)
 ```
 
-- `periodic_fromRel` · line 774 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_anchor_two` · line 883 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem periodic_fromRel (R : S → S → P → Prop) (x y : S × P) (v : P) :
-    (SimpleGraph.fromRel fun a b : S × P => R a.1 b.1 (b.2 - a.2)).Adj x y ↔
-    (SimpleGraph.fromRel fun a b : S × P => R a.1 b.1 (b.2 - a.2)).Adj
-      (shift v x) (shift v y)
+OpenMath.A299896.RationalFan.coord_anchor_two.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) (p : P) (i : I) :
+  F.coord (F.anchor 2 p) i = F.coord p i - ↑(F.excess 2 p i)
 ```
 
-- `reduce_outside_coreAt` · line 789 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_free` · line 900 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_outside_coreAt (G : SimpleGraph (S × P)) (s₀ : S) (K L : ℕ) (hK : K ≤ L) (hL : 1 ≤ L)
-    (δ : I → ℚ) (hδ : ∀ i, 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
-    (periodic : ∀ x y : S × P, ∀ v : P, G.Adj x y ↔ G.Adj (shift v x) (shift v y))
-    (variation : ∀ x y : S × P, G.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ δ i)
-    (x : S × P) (outside : ¬ F.coreAt L δ x.2) :
-    ∃ (T : S × P ≃ S × P) (k : ℕ),
-      F.rank (T x).2 < F.rank x.2 ∧ T x ≠ (s₀, 0) ∧
-      F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
-      (∀ y, G.Adj x y ↔ G.Adj (T x) (T y)) ∧
-      (∀ y, G.Adj x y →
-        F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k)
+OpenMath.A299896.RationalFan.excess_free.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {p : P} {i : I} (hi : F.excess 2 p i ≠ 0) :
+  1 < F.coord (↑(F.cell p)) i
 ```
 
-- `reduce_outside_core` · line 820 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_lift` · line 911 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_outside_core (G : SimpleGraph (S × P)) (s₀ : S) (K : ℕ)
-    (δ : I → ℚ) (hδ : ∀ i, 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
-    (periodic : ∀ x y : S × P, ∀ v : P, G.Adj x y ↔ G.Adj (shift v x) (shift v y))
-    (variation : ∀ x y : S × P, G.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ δ i)
-    (x : S × P) (outside : ¬ F.core K δ x.2) :
-    ∃ (T : S × P ≃ S × P) (k : ℕ),
-      F.rank (T x).2 < F.rank x.2 ∧ T x ≠ (s₀, 0) ∧
-      F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
-      (∀ y, G.Adj x y ↔ G.Adj (T x) (T y)) ∧
-      (∀ y, G.Adj x y →
-        F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k)
+OpenMath.A299896.RationalFan.coord_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ)
+  (i : I) : F.coord (F.lift a k) i = F.coord (↑a) i + ↑(F.spread a k i)
 ```
 
-- `clip` · line 850 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_lift` · line 926 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem clip (x : ℚ) (hn : 0 ≤ x) :
-    0 ≤ x - (↑(⌈x⌉₊ - 2) : ℚ) ∧ x - (↑(⌈x⌉₊ - 2) : ℚ) ≤ 2 ∧
-      (0 < ⌈x⌉₊ - 2 → 1 < x - (↑(⌈x⌉₊ - 2) : ℚ))
+OpenMath.A299896.RationalFan.excess_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ)
+  (i : I) : F.excess 2 (F.lift a k) i = F.spread a k i
 ```
 
-- `active_of_pos` · line 867 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.cell_lift` · line 936 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem active_of_pos {p : P} {i : I} (hp : 0 < F.coord p i) : i ∈ F.active (F.chart p)
+OpenMath.A299896.RationalFan.cell_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) :
+  F.cell (F.lift a k) = a
 ```
 
-- `row_steps` · line 872 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.congr_free_val.{u_1,` · line 942 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem row_steps (c : C) (steps : I → ℕ) (valid : ∀ i, steps i ≠ 0 → i ∈ F.active c)
-    (j : I) : F.row c j (∑ i, steps i • F.ray i) = (steps j : ℚ)
+OpenMath.A299896.RationalFan.congr_free_val.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) {a b : F.AnchorCell} (e : a = b)
+  {i : F.Free a} {j : F.Free b} (h : i ≍ j) : ↑i = ↑j
 ```
 
-- `coord_anchor_two` · line 883 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.value_eq_weight` · line 986 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_anchor_two (p : P) (i : I) :
-    F.coord (F.anchor 2 p) i = F.coord p i - ↑(F.excess 2 p i)
+OpenMath.A299896.RationalFan.value_eq_weight.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : OpenMath.A299896.RationalFan I C P) (cost : I → ℕ)
+  (base : S → P → ℕ) (ds : S × F.AnchorCell → List ℕ) (axes : (a : S × F.AnchorCell) → Fin (ds a).length ≃ F.Free a.2)
+  (hcost : ∀ (a : S × F.AnchorCell) (j : Fin (ds a).length), cost ↑((axes a) j) = (ds a).get j) (x : S × P) :
+  F.value 2 cost base x.1 x.2 =
+    base ((F.labeled ds axes) x).fst.1 ↑((F.labeled ds axes) x).fst.2 +
+      OpenMath.A299896.ChartCount.weight (ds ((F.labeled ds axes) x).fst) ((F.labeled ds axes) x).snd
 ```
 
-- `excess_free` · line 900 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.shiftCount_eq_excess` · line 3244 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_free {p : P} {i : I} (hi : F.excess 2 p i ≠ 0) : 1 < F.coord (F.cell p).val i
+OpenMath.A299896.BarData.shiftCount_eq_excess (u : ℤ) : OpenMath.A299896.BarData.shiftCount u = ⌈↑u / 4⌉₊ - 2
 ```
 
-- `coord_lift` · line 911 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.shiftVector_eq_smul` · line 3254 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem coord_lift (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
-    F.coord (F.lift a k) i = F.coord a.val i + ↑(F.spread a k i)
+OpenMath.A299896.BarData.shiftVector_eq_smul (p : OpenMath.A299896.BarData.Vec) (n : ℕ) :
+  OpenMath.A299896.BarData.shiftVector p n = n • p
 ```
 
-- `excess_lift` · line 926 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sum_on_chart.{u_1}` · line 3257 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_lift (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
-    F.excess 2 (F.lift a k) i = F.spread a k i
+OpenMath.A299896.BarData.sum_on_chart.{u_1} {A : Type u_1} [AddCommMonoid A] (c : Fin 128) (f : Fin 66 → A)
+  (inj : Function.Injective (OpenMath.A299896.BarData.activeRay c))
+  (off : ∀ (i : Fin 66), (∀ (j : Fin 3), OpenMath.A299896.BarData.activeRay c j ≠ i) → f i = 0) :
+  ∑ i, f i =
+    f (OpenMath.A299896.BarData.activeRay c 0) + f (OpenMath.A299896.BarData.activeRay c 1) +
+      f (OpenMath.A299896.BarData.activeRay c 2)
 ```
 
-- `cell_lift` · line 936 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.ray_eq` · line 3276 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cell_lift (a : F.AnchorCell) (k : F.Free a → ℕ) : F.cell (F.lift a k) = a
+OpenMath.A299896.BarData.ChartModel.ray_eq
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (self : OpenMath.A299896.BarData.ChartModel F) (i : Fin 66) : F.ray i = OpenMath.A299896.BarData.ray i
 ```
 
-- `congr_free_val` · line 942 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.inj` · line 3277 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem congr_free_val {a b : F.AnchorCell} (e : a = b) {i : F.Free a} {j : F.Free b}
-    (h : HEq i j) : i.val = j.val
+OpenMath.A299896.BarData.ChartModel.inj
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (self : OpenMath.A299896.BarData.ChartModel F) (c : Fin 128) :
+  Function.Injective (OpenMath.A299896.BarData.activeRay c)
 ```
 
-- `value_eq_weight` · line 986 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.chosen` · line 3278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_eq_weight (cost : I → ℕ) (base : S → P → ℕ)
-    (ds : S × F.AnchorCell → List ℕ) (axes : ∀ a, Fin (ds a).length ≃ F.Free a.2)
-    (hcost : ∀ a j, cost (axes a j).val = (ds a).get j) (x : S × P) :
-    F.value 2 cost base x.1 x.2 =
-      base (F.labeled ds axes x).1.1 (F.labeled ds axes x).1.2.val +
-      ChartCount.weight (ds (F.labeled ds axes x).1) (F.labeled ds axes x).2
+OpenMath.A299896.BarData.ChartModel.chosen
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (self : OpenMath.A299896.BarData.ChartModel F) (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.BarData.hasPoint (OpenMath.A299896.BarData.chart p) p = true
 ```
 
-- `shiftCount_eq_excess` · line 3244 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.on_row` · line 3279 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shiftCount_eq_excess (u : ℤ) : shiftCount u = ⌈(u : ℚ) / 4⌉₊ - 2
+OpenMath.A299896.BarData.ChartModel.on_row
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (self : OpenMath.A299896.BarData.ChartModel F) (c : Fin 128) (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.BarData.hasPoint c p = true →
+    ∀ (j : Fin 3),
+      F.coord p (OpenMath.A299896.BarData.activeRay c j) =
+        ↑(OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c j) p) / 4
 ```
 
-- `shiftVector_eq_smul` · line 3254 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.off_row` · line 3281 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shiftVector_eq_smul (p : Vec) (n : ℕ) : shiftVector p n = n • p
+OpenMath.A299896.BarData.ChartModel.off_row
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (self : OpenMath.A299896.BarData.ChartModel F) (c : Fin 128) (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.BarData.hasPoint c p = true →
+    ∀ (i : Fin 66), (∀ (j : Fin 3), OpenMath.A299896.BarData.activeRay c j ≠ i) → F.coord p i = 0
 ```
 
-- `sum_on_chart` · line 3257 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.on_excess` · line 3289 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem sum_on_chart {A : Type*} [AddCommMonoid A]
-    (c : Fin 128) (f : Fin 66 → A) (inj : Function.Injective (activeRay c))
-    (off : ∀ i, (∀ j, activeRay c j ≠ i) → f i = 0) :
-    ∑ i, f i = f (activeRay c 0) + f (activeRay c 1) + f (activeRay c 2)
+OpenMath.A299896.BarData.ChartModel.on_excess
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) {c : Fin 128} {p : OpenMath.A299896.BarData.Vec}
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true) (j : Fin 3) :
+  F.excess 2 p (OpenMath.A299896.BarData.activeRay c j) =
+    OpenMath.A299896.BarData.shiftCount (OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c j) p)
 ```
 
-- `on_excess` · line 3289 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.off_excess` · line 3293 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem on_excess {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) (j : Fin 3) :
-    F.excess 2 p (activeRay c j) = shiftCount (dot (row4 c j) p)
+OpenMath.A299896.BarData.ChartModel.off_excess
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) {c : Fin 128} {p : OpenMath.A299896.BarData.Vec}
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true) (i : Fin 66)
+  (hi : ∀ (j : Fin 3), OpenMath.A299896.BarData.activeRay c j ≠ i) : F.excess 2 p i = 0
 ```
 
-- `off_excess` · line 3293 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.anchor_eq_foldIn` · line 3297 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem off_excess {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) (i : Fin 66)
-    (hi : ∀ j, activeRay c j ≠ i) : F.excess 2 p i = 0
+OpenMath.A299896.BarData.ChartModel.anchor_eq_foldIn
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) {c : Fin 128} {p : OpenMath.A299896.BarData.Vec}
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true) : F.anchor 2 p = (OpenMath.A299896.BarData.foldIn c p).1
 ```
 
-- `anchor_eq_foldIn` · line 3297 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.cost_eq_foldIn` · line 3304 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_eq_foldIn {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    F.anchor 2 p = (foldIn c p).1
+OpenMath.A299896.BarData.ChartModel.cost_eq_foldIn
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) {c : Fin 128} {p : OpenMath.A299896.BarData.Vec}
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true) :
+  ∑ i, F.excess 2 p i * OpenMath.A299896.BarData.length i = (OpenMath.A299896.BarData.foldIn c p).2.1
 ```
 
-- `cost_eq_foldIn` · line 3304 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.core_iff_foldIn` · line 3310 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cost_eq_foldIn {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    (∑ i, F.excess 2 p i * length i) = (foldIn c p).2.1
+OpenMath.A299896.BarData.ChartModel.core_iff_foldIn
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) {c : Fin 128} {p : OpenMath.A299896.BarData.Vec}
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true) :
+  F.core 2 (fun i => ↑(OpenMath.A299896.BarData.variation i)) p ↔ (OpenMath.A299896.BarData.foldIn c p).2.2 = true
 ```
 
-- `core_iff_foldIn` · line 3310 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.anchor_eq_fold` · line 3330 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_iff_foldIn {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    F.core 2 (fun i => variation i) p ↔ (foldIn c p).2.2 = true
+OpenMath.A299896.BarData.ChartModel.anchor_eq_fold
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (p : OpenMath.A299896.BarData.Vec) :
+  F.anchor 2 p = (OpenMath.A299896.BarData.fold p).1
 ```
 
-- `anchor_eq_fold` · line 3330 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.cost_eq_fold` · line 3333 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_eq_fold (p : Vec) : F.anchor 2 p = (fold p).1
+OpenMath.A299896.BarData.ChartModel.cost_eq_fold
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (p : OpenMath.A299896.BarData.Vec) :
+  ∑ i, F.excess 2 p i * OpenMath.A299896.BarData.length i = (OpenMath.A299896.BarData.fold p).2.1
 ```
 
-- `cost_eq_fold` · line 3333 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.core_iff_fold` · line 3336 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cost_eq_fold (p : Vec) : (∑ i, F.excess 2 p i * length i) = (fold p).2.1
+OpenMath.A299896.BarData.ChartModel.core_iff_fold
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (p : OpenMath.A299896.BarData.Vec) :
+  F.core 2 (fun i => ↑(OpenMath.A299896.BarData.variation i)) p ↔ (OpenMath.A299896.BarData.fold p).2.2 = true
 ```
 
-- `core_iff_fold` · line 3336 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.fold_eq_foldIn` · line 3341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_iff_fold (p : Vec) : F.core 2 (fun i => variation i) p ↔ (fold p).2.2 = true
+OpenMath.A299896.BarData.ChartModel.fold_eq_foldIn
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) {c : Fin 128} {p : OpenMath.A299896.BarData.Vec}
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true) :
+  OpenMath.A299896.BarData.fold p = OpenMath.A299896.BarData.foldIn c p
 ```
 
-- `fold_eq_foldIn` · line 3341 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.value_eq_distance` · line 3349 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fold_eq_foldIn {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    fold p = foldIn c p
+OpenMath.A299896.BarData.ChartModel.value_eq_distance
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (p : OpenMath.A299896.BarData.Vec) (s : Fin 48) :
+  F.value 2 OpenMath.A299896.BarData.length (fun t q => OpenMath.A299896.BarTable.anchorDist q t) s p =
+    OpenMath.A299896.BarTable.distance p s
 ```
 
-- `value_eq_distance` · line 3349 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.freeRays_nodup` · line 3375 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_eq_distance (p : Vec) (s : Fin 48) :
-    F.value 2 length (fun t q => BarTable.anchorDist q t) s p = BarTable.distance p s
+OpenMath.A299896.BarHistogram.freeRays_nodup
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (c : Fin 128) (p : OpenMath.A299896.BarData.Vec) :
+  (OpenMath.A299896.BarHistogram.freeRays c p).Nodup
 ```
 
-- `freeRays_nodup` · line 3375 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mem_freeRays` · line 3379 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem freeRays_nodup (c : Fin 128) (p : Vec) : (freeRays c p).Nodup
+OpenMath.A299896.BarHistogram.mem_freeRays
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (c : Fin 128) (p : OpenMath.A299896.BarData.Vec)
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true) (i : Fin 66) :
+  i ∈ OpenMath.A299896.BarHistogram.freeRays c p ↔ 1 < F.coord p i
 ```
 
-- `mem_freeRays` · line 3379 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.axes_cost` · line 3407 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mem_freeRays (c : Fin 128) (p : Vec) (hc : hasPoint c p = true) (i : Fin 66) :
-    i ∈ freeRays c p ↔ 1 < F.coord p i
+OpenMath.A299896.BarHistogram.axes_cost
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (a : F.AnchorCell) (c : Fin 128)
+  (hc : OpenMath.A299896.BarData.hasPoint c ↑a = true) (ds : List ℕ)
+  (h : List.map OpenMath.A299896.BarData.length (OpenMath.A299896.BarHistogram.freeRays c ↑a) = ds)
+  (j : Fin ds.length) :
+  OpenMath.A299896.BarData.length ↑((OpenMath.A299896.BarHistogram.axes M a c hc ds h) j) = ds.get j
 ```
 
-- `axes_cost` · line 3407 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.recurrence` · line 3417 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem axes_cost (a : F.AnchorCell) (c : Fin 128) (hc : hasPoint c a.val = true)
-    (ds : List ℕ) (h : (freeRays c a.val).map BarData.length = ds) (j : Fin ds.length) :
-    BarData.length (axes M a c hc ds h j).val = ds.get j
+OpenMath.A299896.BarHistogram.recurrence
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) [Fintype F.AnchorCell] (cone : F.AnchorCell → Fin 128)
+  (valid : ∀ (a : F.AnchorCell), OpenMath.A299896.BarData.hasPoint (cone a) ↑a = true)
+  (label : F.AnchorCell → Fin OpenMath.A299896.GeneratingFunction.histogramGroups.length)
+  (hweights :
+    ∀ (a : F.AnchorCell),
+      List.map OpenMath.A299896.BarData.length (OpenMath.A299896.BarHistogram.freeRays (cone a) ↑a) =
+        (OpenMath.A299896.GeneratingFunction.histogramGroups.get (label a)).1)
+  (counts :
+    ∀ (j : Fin OpenMath.A299896.GeneratingFunction.histogramGroups.length) (d : ℕ),
+      (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD d 0 =
+        ↑{a | label a.2 = j ∧ OpenMath.A299896.BarTable.anchorDist (↑a.2) a.1 = d}.card)
+  (dist :
+    ∀ (x : OMA.S_oeis_a299896.Vertex),
+      OMA.S_oeis_a299896.bar.edist OMA.S_oeis_a299896.origin x = ↑(OpenMath.A299896.BarTable.distance x.2 x.1))
+  (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), OMA.S_oeis_a299896.denominator.getD j 0 * ↑(OMA.S_oeis_a299896.coordination (n - j)) =
+    OMA.S_oeis_a299896.numerator.getD n 0
 ```
 
-- `recurrence` · line 3417 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.row_bounds` · line 3479 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence [Fintype F.AnchorCell] (cone : F.AnchorCell → Fin 128)
-    (valid : ∀ a, hasPoint (cone a) a.val = true)
-    (label : F.AnchorCell → Fin histogramGroups.length)
-    (hweights : ∀ a, (freeRays (cone a) a.val).map BarData.length =
-      (histogramGroups.get (label a)).1)
-    (counts : ∀ j d, (histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter fun a : Fin 48 × F.AnchorCell =>
-        label a.2 = j ∧ BarTable.anchorDist a.2.val a.1 = d).card)
-    (dist : ∀ x : Vertex, bar.edist origin x = ↑(BarTable.distance x.2 x.1)) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.BarHistogram.row_bounds
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (select : OpenMath.A299896.BarData.Vec → Fin 128)
+  (covers : ∀ (p : OpenMath.A299896.BarData.Vec), OpenMath.A299896.BarData.hasPoint (select p) p = true)
+  (a : F.AnchorCell) (j : Fin 3) :
+  0 ≤ OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 (select ↑a) j) ↑a ∧
+    OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 (select ↑a) j) ↑a < 9
 ```
 
-- `row_bounds` · line 3479 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.digit_int` · line 3499 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem row_bounds (a : F.AnchorCell) (j : Fin 3) :
-    0 ≤ dot (row4 (select a.val) j) a.val ∧ dot (row4 (select a.val) j) a.val < 9
+OpenMath.A299896.BarHistogram.digit_int
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (select : OpenMath.A299896.BarData.Vec → Fin 128)
+  (covers : ∀ (p : OpenMath.A299896.BarData.Vec), OpenMath.A299896.BarData.hasPoint (select p) p = true)
+  (a : F.AnchorCell) (j : Fin 3) :
+  ↑↑(OpenMath.A299896.BarHistogram.digit M select covers a j) =
+    OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 (select ↑a) j) ↑a
 ```
 
-- `digit_int` · line 3499 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.decode_encode` · line 3509 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem digit_int (a : F.AnchorCell) (j : Fin 3) :
-    ((digit M select covers a j).val : ℤ) = dot (row4 (select a.val) j) a.val
+OpenMath.A299896.BarHistogram.decode_encode
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (select : OpenMath.A299896.BarData.Vec → Fin 128)
+  (covers : ∀ (p : OpenMath.A299896.BarData.Vec), OpenMath.A299896.BarData.hasPoint (select p) p = true)
+  (recon :
+    ∀ (c : Fin 128) (p : OpenMath.A299896.BarData.Vec),
+      4 • p =
+        OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 0) p •
+              OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 0) +
+            OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 1) p •
+              OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 1) +
+          OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 2) p •
+            OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 2))
+  (a : F.AnchorCell) :
+  OpenMath.A299896.BarHistogram.decode (OpenMath.A299896.BarHistogram.encode M select covers a) = ↑a
 ```
 
-- `decode_encode` · line 3509 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_encode` · line 3520 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decode_encode (a : F.AnchorCell) : decode (encode M select covers a) = a.val
+OpenMath.A299896.BarHistogram.correct_encode
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (select : OpenMath.A299896.BarData.Vec → Fin 128)
+  (covers : ∀ (p : OpenMath.A299896.BarData.Vec), OpenMath.A299896.BarData.hasPoint (select p) p = true)
+  (recon :
+    ∀ (c : Fin 128) (p : OpenMath.A299896.BarData.Vec),
+      4 • p =
+        OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 0) p •
+              OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 0) +
+            OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 1) p •
+              OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 1) +
+          OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 2) p •
+            OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 2))
+  (a : F.AnchorCell) :
+  OpenMath.A299896.BarHistogram.correct select (OpenMath.A299896.BarHistogram.encode M select covers a) = true
 ```
 
-- `correct_encode` · line 3520 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_iff` · line 3526 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem correct_encode (a : F.AnchorCell) : correct select (encode M select covers a) = true
+OpenMath.A299896.BarHistogram.correct_iff (select : OpenMath.A299896.BarData.Vec → Fin 128)
+  (u : OpenMath.A299896.BarHistogram.Code) :
+  OpenMath.A299896.BarHistogram.correct select u = true ↔
+    OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 u.1 0) (OpenMath.A299896.BarHistogram.decode u) =
+        ↑↑u.2.1 ∧
+      OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 u.1 1) (OpenMath.A299896.BarHistogram.decode u) =
+          ↑↑u.2.2.1 ∧
+        OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 u.1 2) (OpenMath.A299896.BarHistogram.decode u) =
+            ↑↑u.2.2.2 ∧
+          select (OpenMath.A299896.BarHistogram.decode u) = u.1
 ```
 
-- `correct_iff` · line 3526 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.decode_bounds` · line 3533 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correct_iff (u : Code) : correct select u = true ↔
-    dot (row4 u.1 0) (decode u) = u.2.1.val ∧
-    dot (row4 u.1 1) (decode u) = u.2.2.1.val ∧
-    dot (row4 u.1 2) (decode u) = u.2.2.2.val ∧ select (decode u) = u.1
+OpenMath.A299896.BarHistogram.decode_bounds
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (select : OpenMath.A299896.BarData.Vec → Fin 128)
+  (covers : ∀ (p : OpenMath.A299896.BarData.Vec), OpenMath.A299896.BarData.hasPoint (select p) p = true)
+  (u : OpenMath.A299896.BarHistogram.Valid select) (i : Fin 66) :
+  F.coord (OpenMath.A299896.BarHistogram.decode ↑u) i ≤ 2
 ```
 
-- `decode_bounds` · line 3533 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.facet_data` · line 3580 · verified · axioms `propext`
 
 ```lean
-theorem decode_bounds (u : Valid select) : ∀ i, F.coord (decode u.val) i ≤ 2
+OpenMath.A299896.BarData.facet_data (c : Fin 128) (j : Fin 3) :
+  have w := OpenMath.A299896.BarData.facet c j;
+  0 < w.2.1 ∧
+    0 < w.2.2 ∧
+      OpenMath.A299896.BarData.shiftVector (OpenMath.A299896.BarData.support c - OpenMath.A299896.BarData.support w.1)
+          w.2.2 =
+        OpenMath.A299896.BarData.shiftVector (OpenMath.A299896.BarData.row4 c j) w.2.1
 ```
 
-- `facet_data` · line 3580 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.dot_shift` · line 3586 · verified · axioms `propext`
 
 ```lean
-theorem facet_data : ∀ (c : Fin 128) (j : Fin 3),
-    let w
+OpenMath.A299896.BarData.dot_shift (a p : OpenMath.A299896.BarData.Vec) (n : ℕ) :
+  OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.shiftVector a n) p = ↑n * OpenMath.A299896.BarData.dot a p
 ```
 
-- `dot_shift` · line 3586 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.dot_subtract` · line 3591 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem dot_shift (a p : Vec) (n : ℕ) :
-    dot (shiftVector a n) p = (n : ℤ) * dot a p
+OpenMath.A299896.BarData.dot_subtract (a b p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.BarData.dot (a - b) p = OpenMath.A299896.BarData.dot a p - OpenMath.A299896.BarData.dot b p
 ```
 
-- `dot_subtract` · line 3591 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.exists_cone` · line 3597 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dot_subtract (a b p : Vec) : dot (a-b) p = dot a p - dot b p
+OpenMath.A299896.BarData.exists_cone (p : OpenMath.A299896.BarData.Vec) :
+  ∃ c, ∀ (j : Fin 3), 0 ≤ OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c j) p
 ```
 
-- `exists_cone` · line 3597 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.hasPoint_iff` · line 3612 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_cone (p : Vec) : ∃ c : Fin 128, ∀ j : Fin 3, 0 ≤ dot (row4 c j) p
+OpenMath.A299896.BarData.hasPoint_iff (c : Fin 128) (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.BarData.hasPoint c p = true ↔
+    ∀ (j : Fin 3), 0 ≤ OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c j) p
 ```
 
-- `hasPoint_iff` · line 3612 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.chart_covers` · line 3622 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem hasPoint_iff (c : Fin 128) (p : Vec) :
-    hasPoint c p = true ↔ ∀ j : Fin 3, 0 ≤ dot (row4 c j) p
+OpenMath.A299896.BarData.chart_covers (p : OpenMath.A299896.BarData.Vec) (j : Fin 3) :
+  0 ≤ OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 (OpenMath.A299896.BarData.chart p) j) p
 ```
 
-- `chart_covers` · line 3622 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.incidence_data` · line 3655 · verified · axioms `propext`
 
 ```lean
-theorem chart_covers (p : Vec) (j : Fin 3) : 0 ≤ dot (row4 (chart p) j) p
+OpenMath.A299896.BarData.incidence_data (c : Fin 128) (a b : Fin 3) :
+  (OpenMath.A299896.BarData.activeRay c a = OpenMath.A299896.BarData.activeRay c b ↔ a = b) ∧
+    OpenMath.A299896.BarData.extRow4 c (OpenMath.A299896.BarData.activeRay c a) = OpenMath.A299896.BarData.row4 c a ∧
+      OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c a)
+          (OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c b)) =
+        if a = b then 4 else 0
 ```
 
-- `incidence_data` · line 3655 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ext_on` · line 3660 · verified · axioms `propext`
 
 ```lean
-private theorem incidence_data : ∀ (c : Fin 128) (a b : Fin 3),
-    (activeRay c a = activeRay c b ↔ a = b) ∧
-    extRow4 c (activeRay c a) = row4 c a ∧
-    dot (row4 c a) (ray (activeRay c b)) = (if a=b then 4 else 0)
+OpenMath.A299896.BarData.ext_on (c : Fin 128) (j : Fin 3) :
+  OpenMath.A299896.BarData.extRow4 c (OpenMath.A299896.BarData.activeRay c j) = OpenMath.A299896.BarData.row4 c j
 ```
 
-- `ext_on` · line 3660 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.activeRay_injective` · line 3663 · verified · axioms `propext`
 
 ```lean
-theorem ext_on (c : Fin 128) (j : Fin 3) : extRow4 c (activeRay c j) = row4 c j
+OpenMath.A299896.BarData.activeRay_injective (c : Fin 128) : Function.Injective (OpenMath.A299896.BarData.activeRay c)
 ```
 
-- `activeRay_injective` · line 3663 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.mem_raySet` · line 3670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem activeRay_injective (c : Fin 128) : Function.Injective (activeRay c)
+OpenMath.A299896.BarData.mem_raySet {c : Fin 128} {i : Fin 66} :
+  i ∈ OpenMath.A299896.BarData.raySet c ↔ ∃ j, OpenMath.A299896.BarData.activeRay c j = i
 ```
 
-- `mem_raySet` · line 3670 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ext_off` · line 3673 · verified · axioms `propext`
 
 ```lean
-theorem mem_raySet {c : Fin 128} {i : Fin 66} : i ∈ raySet c ↔ ∃ j, activeRay c j = i
+OpenMath.A299896.BarData.ext_off (c : Fin 128) (i : Fin 66)
+  (h : ∀ (j : Fin 3), OpenMath.A299896.BarData.activeRay c j ≠ i) : OpenMath.A299896.BarData.extRow4 c i = 0
 ```
 
-- `ext_off` · line 3673 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.rows_nonneg` · line 3676 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ext_off (c : Fin 128) (i : Fin 66) (h : ∀ j, activeRay c j ≠ i) : extRow4 c i = 0
+OpenMath.A299896.BarData.rows_nonneg {c : Fin 128} {p : OpenMath.A299896.BarData.Vec}
+  (hh : OpenMath.A299896.BarData.hasPoint c p = true) (i : Fin 66) :
+  0 ≤ (OpenMath.A299896.BarData.linearRow (OpenMath.A299896.BarData.extRow4 c i)) p
 ```
 
-- `rows_nonneg` · line 3676 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.entry_cast` · line 3713 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rows_nonneg {c : Fin 128} {p : Vec} (hh : hasPoint c p = true) (i : Fin 66) :
-    0 ≤ linearRow (extRow4 c i) p
+OpenMath.A299896.BarData.entry_cast (k : Fin 3) (p : OpenMath.A299896.BarData.Vec) :
+  ↑(OpenMath.A299896.BarData.entryZ k p) = OpenMath.A299896.ConeRows.entry k p
 ```
 
-- `entry_cast` · line 3713 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.inverse_integral` · line 3717 · verified · axioms `propext`
 
 ```lean
-private theorem entry_cast (k : Fin 3) (p : Vec) : (entryZ k p : ℚ) = ConeRows.entry k p
+OpenMath.A299896.BarData.inverse_integral (c : Fin 128) (a k : Fin 3) :
+  have term := fun j =>
+    OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c j) (OpenMath.A299896.ConeRows.axis a) *
+      OpenMath.A299896.BarData.entryZ k (OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c j));
+  4 * OpenMath.A299896.BarData.entryZ k (OpenMath.A299896.ConeRows.axis a) = term 0 + term 1 + term 2
 ```
 
-- `inverse_integral` · line 3717 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.expands` · line 3721 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem inverse_integral : ∀ (c : Fin 128) (a k : Fin 3),
-    let term
+OpenMath.A299896.BarData.expands : OpenMath.A299896.BarData.rows.RowExpansion
 ```
 
-- `expands` · line 3721 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct_axis` · line 3734 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem expands : rows.RowExpansion
+OpenMath.A299896.BarData.reconstruct_axis (c : Fin 128) (j : Fin 3) :
+  have p := OpenMath.A299896.ConeRows.axis j;
+  4 • p =
+    OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 0) p •
+          OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 0) +
+        OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 1) p •
+          OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 1) +
+      OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 2) p •
+        OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 2)
 ```
 
-- `reconstruct_axis` · line 3734 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct_of_axes` · line 3740 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem reconstruct_axis : ∀ (c : Fin 128) (j : Fin 3),
-    let p
+OpenMath.A299896.BarData.reconstruct_of_axes (u v w a b d : OpenMath.A299896.BarData.Vec)
+  (basis :
+    ∀ (j : Fin 3),
+      have p := OpenMath.A299896.ConeRows.axis j;
+      4 • p =
+        OpenMath.A299896.BarData.dot u p • a + OpenMath.A299896.BarData.dot v p • b +
+          OpenMath.A299896.BarData.dot w p • d)
+  (p : OpenMath.A299896.BarData.Vec) :
+  4 • p =
+    OpenMath.A299896.BarData.dot u p • a + OpenMath.A299896.BarData.dot v p • b + OpenMath.A299896.BarData.dot w p • d
 ```
 
-- `reconstruct_of_axes` · line 3740 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct` · line 3764 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem reconstruct_of_axes (u v w a b d : Vec)
-    (basis : ∀ j, let p := ConeRows.axis j
-      (4:ℤ) • p = dot u p • a + dot v p • b + dot w p • d) (p : Vec) :
-    (4:ℤ) • p = dot u p • a + dot v p • b + dot w p • d
+OpenMath.A299896.BarData.reconstruct (c : Fin 128) (p : OpenMath.A299896.BarData.Vec) :
+  4 • p =
+    OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 0) p •
+          OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 0) +
+        OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 1) p •
+          OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 1) +
+      OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 2) p •
+        OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c 2)
 ```
 
-- `reconstruct` · line 3764 · unverified · axioms unavailable
+- `OpenMath.A299896.FastChart.locates` · line 3786 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reconstruct (c : Fin 128) (p : Vec) :
-    (4:ℤ) • p = (dot (row4 c 0) p) • ray (activeRay c 0) +
-      (dot (row4 c 1) p) • ray (activeRay c 1) +
-      (dot (row4 c 2) p) • ray (activeRay c 2)
+OpenMath.A299896.FastChart.locates (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.BarData.hasPoint (OpenMath.A299896.FastChart.locate p) p = true
 ```
 
-- `locates` · line 3786 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.reduce_linear` · line 4590 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem locates (p : Vec) : hasPoint (locate p) p = true
+OpenMath.A299896.BarHistogram.reduce_linear (a b c : ℤ) (x y z : ℕ) :
+  (↑(x % 4) * a + ↑(y % 4) * b + ↑(z % 4) * c) % 4 = (↑x * a + ↑y * b + ↑z * c) % 4
 ```
 
-- `reduce_linear` · line 4590 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.reduce_vector` · line 4597 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem reduce_linear (a b c : ℤ) (x y z : ℕ) :
-    (((x%4:ℕ) : ℤ)*a + ((y%4:ℕ) : ℤ)*b + ((z%4:ℕ) : ℤ)*c) % 4 =
-    ((x : ℤ)*a + (y : ℤ)*b + (z : ℤ)*c) % 4
+OpenMath.A299896.BarHistogram.reduce_vector (c : Fin 128) (x y z : ℕ) :
+  OpenMath.A299896.BarHistogram.congruentVector (OpenMath.A299896.BarHistogram.combine c (x % 4) (y % 4) (z % 4)) =
+    OpenMath.A299896.BarHistogram.congruentVector (OpenMath.A299896.BarHistogram.combine c x y z)
 ```
 
-- `reduce_vector` · line 4597 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask_table` · line 4605 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem reduce_vector (c : Fin 128) (x y z : ℕ) :
-    congruentVector (combine c (x%4) (y%4) (z%4)) = congruentVector (combine c x y z)
+OpenMath.A299896.BarHistogram.mask_table (c : Fin 128) (x y z : Fin 4) :
+  OpenMath.A299896.BarHistogram.residue c ↑x ↑y ↑z =
+    OpenMath.A299896.BarHistogram.congruentVector (OpenMath.A299896.BarHistogram.combine c ↑x ↑y ↑z)
 ```
 
-- `mask_table` · line 4605 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.residue_eq` · line 4609 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem mask_table : ∀ (c : Fin 128) (x y z : Fin 4),
-    residue c x.val y.val z.val = congruentVector (combine c x.val y.val z.val)
+OpenMath.A299896.BarHistogram.residue_eq (c : Fin 128) (x y z : ℕ) :
+  OpenMath.A299896.BarHistogram.residue c x y z =
+    OpenMath.A299896.BarHistogram.congruentVector (OpenMath.A299896.BarHistogram.combine c x y z)
 ```
 
-- `residue_eq` · line 4609 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_residue` · line 4616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem residue_eq (c : Fin 128) (x y z : ℕ) :
-    residue c x y z = congruentVector (combine c x y z)
+OpenMath.A299896.BarHistogram.correct_residue (u : OpenMath.A299896.BarHistogram.Code)
+  (h : OpenMath.A299896.BarHistogram.correct OpenMath.A299896.FastChart.locate u = true) :
+  OpenMath.A299896.BarHistogram.residue u.1 ↑u.2.1 ↑u.2.2.1 ↑u.2.2.2 = true
 ```
 
-- `correct_residue` · line 4616 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.integralCheck_eq` · line 4631 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correct_residue (u : Code) (h : correct FastChart.locate u = true) :
-    residue u.1 u.2.1.val u.2.2.1.val u.2.2.2.val = true
+OpenMath.A299896.BarHistogram.integralCheck_eq (u : OpenMath.A299896.BarHistogram.Code) :
+  OpenMath.A299896.BarHistogram.integralCheck u =
+    OpenMath.A299896.BarHistogram.correct OpenMath.A299896.FastChart.locate u
 ```
 
-- `integralCheck_eq` · line 4631 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.freeRays_eq` · line 4672 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem integralCheck_eq (u : Code) : integralCheck u = correct FastChart.locate u
+OpenMath.A299896.BarHistogram.freeRays_eq (c : Fin 128) (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.BarHistogram.freeRays c p =
+    OpenMath.A299896.BarHistogram.raysFor c
+      (decide (4 < OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 0) p))
+      (decide (4 < OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 1) p))
+      (decide (4 < OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c 2) p))
 ```
 
-- `freeRays_eq` · line 4672 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.groups_complete` · line 4683 · verified · axioms `propext`
 
 ```lean
-theorem freeRays_eq (c : Fin 128) (p : Vec) : freeRays c p =
-    raysFor c (decide (4 < dot (row4 c 0) p)) (decide (4 < dot (row4 c 1) p))
-      (decide (4 < dot (row4 c 2) p))
+OpenMath.A299896.BarHistogram.groups_complete (c : Fin 128) (b₀ b₁ b₂ : Bool) :
+  have ws := List.map OpenMath.A299896.BarData.length (OpenMath.A299896.BarHistogram.raysFor c b₀ b₁ b₂);
+  (OpenMath.A299896.GeneratingFunction.histogramGroups.get (OpenMath.A299896.BarHistogram.groupOf ws)).1 = ws
 ```
 
-- `groups_complete` · line 4683 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.labelAt_weights` · line 4692 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem groups_complete : ∀ (c : Fin 128) (b₀ b₁ b₂ : Bool),
-    let ws
+OpenMath.A299896.BarHistogram.labelAt_weights (c : Fin 128) (p : OpenMath.A299896.BarData.Vec) :
+  List.map OpenMath.A299896.BarData.length (OpenMath.A299896.BarHistogram.freeRays c p) =
+    (OpenMath.A299896.GeneratingFunction.histogramGroups.get (OpenMath.A299896.BarHistogram.labelAt c p)).1
 ```
 
-- `labelAt_weights` · line 4692 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.kind_valid` · line 4704 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem labelAt_weights (c : Fin 128) (p : Vec) :
-    (freeRays c p).map BarData.length = (histogramGroups.get (labelAt c p)).1
+OpenMath.A299896.BarHistogram.kind_valid (u : OpenMath.A299896.BarHistogram.Valid OpenMath.A299896.FastChart.locate) :
+  OpenMath.A299896.BarHistogram.kind ↑u =
+    OpenMath.A299896.BarHistogram.labelAt (↑u).1 (OpenMath.A299896.BarHistogram.decode ↑u)
 ```
 
-- `kind_valid` · line 4704 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_sum` · line 4722 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem kind_valid (u : Valid FastChart.locate) :
-    kind u.val = labelAt u.val.1 (decode u.val)
+OpenMath.A299896.BarHistogram.ledger_sum (c : Fin 128) (f : ℕ → ℕ) :
+  (List.map f (OpenMath.A299896.BarHistogram.ledger c)).sum =
+    ∑ d,
+      if OpenMath.A299896.BarHistogram.correct OpenMath.A299896.FastChart.locate (c, d) = true then
+        f (OpenMath.A299896.BarHistogram.tag (c, d))
+      else 0
 ```
 
-- `ledger_sum` · line 4722 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sum_ledger` · line 4736 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_sum (c : Fin 128) (f : ℕ → ℕ) :
-    ((ledger c).map f).sum = ∑ d : Digits,
-      if correct FastChart.locate (c,d) then f (tag (c,d)) else 0
+OpenMath.A299896.BarHistogram.sum_ledger (f : ℕ → ℕ) :
+  ∑ u, f (OpenMath.A299896.BarHistogram.tag ↑u) = ∑ c, (List.map f (OpenMath.A299896.BarHistogram.ledger c)).sum
 ```
 
-- `sum_ledger` · line 4736 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.ofDigits_ofFn` · line 4753 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_ledger (f : ℕ → ℕ) :
-    ∑ u : Valid FastChart.locate, f (tag u.val) = ∑ c : Fin 128, ((ledger c).map f).sum
+OpenMath.A299896.PackedHistogram.ofDigits_ofFn {n : ℕ} (B : ℕ) (f : Fin n → ℕ) :
+  Nat.ofDigits B (List.ofFn f) = ∑ i, f i * B ^ ↑i
 ```
 
-- `ofDigits_ofFn` · line 4753 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.counts_on_of_packed.{u_1}` · line 4765 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem ofDigits_ofFn {n : ℕ} (B : ℕ) (f : Fin n → ℕ) :
-    Nat.ofDigits B (List.ofFn f) = ∑ i : Fin n, f i * B ^ i.val
+OpenMath.A299896.PackedHistogram.counts_on_of_packed.{u_1} {A : Type u_1} {N : ℕ} (s : Finset A) (key : A → Fin N)
+  (expected : Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : s.card < B) (hsmall : ∀ (k : Fin N), expected k < B)
+  (heval : ∑ a ∈ s, B ^ ↑(key a) = ∑ k, expected k * B ^ ↑k) (k : Fin N) : {a ∈ s | key a = k}.card = expected k
 ```
 
-- `counts_on_of_packed` · line 4765 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.counts_of_packed` · line 4793 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem counts_on_of_packed {A : Type*} {N : ℕ} (s : Finset A)
-    (key : A → Fin N) (expected : Fin N → ℕ) (B : ℕ)
-    (hb : 1 < B) (hsize : s.card < B) (hsmall : ∀ k, expected k < B)
-    (heval : ∑ a ∈ s, B ^ (key a).val = ∑ k : Fin N, expected k * B ^ k.val) (k : Fin N) :
-    (s.filter fun a => key a = k).card = expected k
+OpenMath.A299896.PackedHistogram.counts_of_packed.{u_1} {A : Type u_1} [Fintype A] {N : ℕ} (key : A → Fin N)
+  (expected : Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : Fintype.card A < B) (hsmall : ∀ (k : Fin N), expected k < B)
+  (heval : ∑ a, B ^ ↑(key a) = ∑ k, expected k * B ^ ↑k) (k : Fin N) : {a | key a = k}.card = expected k
 ```
 
-- `counts_of_packed` · line 4793 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.binned_counts_of_packed` · line 4801 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem counts_of_packed {A : Type*} [Fintype A] {N : ℕ}
-    (key : A → Fin N) (expected : Fin N → ℕ) (B : ℕ)
-    (hb : 1 < B) (hsize : Fintype.card A < B) (hsmall : ∀ k, expected k < B)
-    (heval : ∑ a, B ^ (key a).val = ∑ k : Fin N, expected k * B ^ k.val) (k : Fin N) :
-    (Finset.univ.filter fun a => key a = k).card = expected k
+OpenMath.A299896.PackedHistogram.binned_counts_of_packed.{u_1} {A : Type u_1} [Fintype A] {G N : ℕ} (g : A → Fin G)
+  (d : A → Fin N) (expected : Fin G → Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : Fintype.card A < B)
+  (hsmall : ∀ (j : Fin G) (k : Fin N), expected j k < B)
+  (heval : ∀ (j : Fin G), ∑ a with g a = j, B ^ ↑(d a) = ∑ k, expected j k * B ^ ↑k) (j : Fin G) (k : Fin N) :
+  {a | g a = j ∧ d a = k}.card = expected j k
 ```
 
-- `binned_counts_of_packed` · line 4801 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.anchorDist_eq` · line 4822 · verified · axioms none
 
 ```lean
-theorem binned_counts_of_packed {A : Type*} [Fintype A] {G N : ℕ}
-    (g : A → Fin G) (d : A → Fin N) (expected : Fin G → Fin N → ℕ) (B : ℕ)
-    (hb : 1 < B) (hsize : Fintype.card A < B) (hsmall : ∀ j k, expected j k < B)
-    (heval : ∀ j, ∑ a ∈ Finset.univ.filter (fun a => g a = j), B ^ (d a).val =
-      ∑ k : Fin N, expected j k * B ^ k.val) (j : Fin G) (k : Fin N) :
-    (Finset.univ.filter fun a => g a = j ∧ d a = k).card = expected j k
+OpenMath.A299896.BarHistogramWeights.anchorDist_eq (p : OpenMath.A299896.BarData.Vec) (s : Fin 48) :
+  OpenMath.A299896.BarTable.anchorDist p s =
+    OpenMath.A299896.BarHistogramWeights.distFromCode (OpenMath.A299896.BarTable.anchorCode p) s
 ```
 
-- `anchorDist_eq` · line 4822 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.checkMasses` · line 4923 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchorDist_eq (p : BarData.Vec) (s : Fin 48) :
-    anchorDist p s = distFromCode (anchorCode p) s
+OpenMath.A299896.BarHistogramWeights.checkMasses (i : Fin 512) :
+  OpenMath.A299896.BarHistogramWeights.masses[↑i]?.getD 48 =
+    ∑ s, (2 ^ 23) ^ (OpenMath.A299896.BarTable.offsets[↑i]?.getD 0 >>> (4 * ↑s) % 16)
 ```
 
-- `checkMasses` · line 4923 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.rowMass_eq` · line 4934 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem checkMasses : ∀ i : Fin 512,
-    masses[i.val]?.getD 48 =
-      ∑ s : Fin 48, (2 ^ 23 : ℕ) ^ (((offsets[i.val]?.getD 0) >>> (4 * s.val)) % 16)
+OpenMath.A299896.BarHistogramWeights.rowMass_eq (code : ℕ) :
+  OpenMath.A299896.BarHistogramWeights.rowMass code =
+    ∑ s, (2 ^ 23) ^ OpenMath.A299896.BarHistogramWeights.distFromCode code s
 ```
 
-- `rowMass_eq` · line 4934 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_mass_eq` · line 5092 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowMass_eq (code : ℕ) :
-    rowMass code = ∑ s : Fin 48, (2 ^ 23 : ℕ) ^ distFromCode code s
+OpenMath.A299896.BarHistogram.ledger_mass_eq (j : Fin 18) :
+  ∑ c,
+      (List.map (fun x => if x / 131072 = ↑j then OpenMath.A299896.BarHistogramWeights.rowMass (x % 131072) else 0)
+          OpenMath.A299896.BarHistogram.ledgerRows[↑c]!).sum =
+    ∑ k, ((OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0).toNat * (2 ^ 23) ^ ↑k
 ```
 
-- `ledger_mass_eq` · line 5092 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.degrees_bounded` · line 5100 · verified · axioms none
 
 ```lean
-theorem ledger_mass_eq : ∀ j : Fin 18,
-    (∑ c : Fin 128, ((ledgerRows[c.val]!).map
-      (fun x => if x / 131072 = j.val then rowMass (x % 131072) else 0)).sum) =
-    ∑ k : Fin 272, ((histogramGroups.get j).2.getD k.val 0).toNat * (2 ^ 23 : ℕ) ^ k.val
+OpenMath.A299896.BarHistogram.degrees_bounded (j : Fin 18) :
+  (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.length ≤ 272
 ```
 
-- `degrees_bounded` · line 5100 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_eq_zero` · line 5106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem degrees_bounded : ∀ j : Fin 18, (histogramGroups.get j).2.length ≤ 272
+OpenMath.A299896.BarHistogram.coeff_eq_zero (j : Fin 18) (d : ℕ) (hd : 272 ≤ d) :
+  (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD d 0 = 0
 ```
 
-- `coeff_eq_zero` · line 5106 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_bounds_finite` · line 5112 · verified · axioms `propext`
 
 ```lean
-theorem coeff_eq_zero (j : Fin 18) (d : ℕ) (hd : 272 ≤ d) :
-    (histogramGroups.get j).2.getD d 0 = 0
+OpenMath.A299896.BarHistogram.coeff_bounds_finite (j : Fin 18) (k : Fin 272) :
+  0 ≤ (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0 ∧
+    ((OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0).toNat < 2 ^ 23
 ```
 
-- `coeff_bounds_finite` · line 5112 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_bounds` · line 5120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem coeff_bounds_finite : ∀ (j : Fin 18) (k : Fin 272),
-    0 ≤ (histogramGroups.get j).2.getD k.val 0 ∧
-    ((histogramGroups.get j).2.getD k.val 0).toNat < 2 ^ 23
+OpenMath.A299896.BarHistogram.coeff_bounds (j : Fin 18) (d : ℕ) :
+  0 ≤ (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD d 0 ∧
+    ((OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD d 0).toNat < 2 ^ 23
 ```
 
-- `coeff_bounds` · line 5120 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.code_lt` · line 5136 · verified · axioms none
 
 ```lean
-theorem coeff_bounds (j : Fin 18) (d : ℕ) :
-    0 ≤ (histogramGroups.get j).2.getD d 0 ∧
-    ((histogramGroups.get j).2.getD d 0).toNat < 2 ^ 23
+OpenMath.A299896.BarHistogram.code_lt (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.BarTable.anchorCode p < 131072
 ```
 
-- `code_lt` · line 5136 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.dist_lt` · line 5140 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem code_lt (p : Vec) : BarTable.anchorCode p < 131072
+OpenMath.A299896.BarHistogram.dist_lt (p : OpenMath.A299896.BarData.Vec) (s : Fin 48) :
+  OpenMath.A299896.BarTable.anchorDist p s < 272
 ```
 
-- `dist_lt` · line 5140 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.tag_spec` · line 5148 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dist_lt (p : Vec) (s : Fin 48) : BarTable.anchorDist p s < 272
+OpenMath.A299896.BarHistogram.tag_spec (u : OpenMath.A299896.BarHistogram.Valid OpenMath.A299896.FastChart.locate) :
+  OpenMath.A299896.BarHistogram.tag ↑u / 131072 =
+      ↑(OpenMath.A299896.BarHistogram.labelAt
+          (OpenMath.A299896.FastChart.locate (OpenMath.A299896.BarHistogram.decode ↑u))
+          (OpenMath.A299896.BarHistogram.decode ↑u)) ∧
+    OpenMath.A299896.BarHistogram.tag ↑u % 131072 =
+      OpenMath.A299896.BarTable.anchorCode (OpenMath.A299896.BarHistogram.decode ↑u)
 ```
 
-- `tag_spec` · line 5148 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sum_at_tag` · line 5161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem tag_spec (u : Valid FastChart.locate) :
-    tag u.val / 131072 = (labelAt (FastChart.locate (decode u.val)) (decode u.val)).val ∧
-    tag u.val % 131072 = BarTable.anchorCode (decode u.val)
+OpenMath.A299896.BarHistogram.sum_at_tag (u : OpenMath.A299896.BarHistogram.Valid OpenMath.A299896.FastChart.locate)
+  (j : Fin 18) :
+  (∑ s,
+      if
+          OpenMath.A299896.BarHistogram.labelAt
+              (OpenMath.A299896.FastChart.locate (OpenMath.A299896.BarHistogram.decode ↑u))
+              (OpenMath.A299896.BarHistogram.decode ↑u) =
+            j then
+        (2 ^ 23) ^ OpenMath.A299896.BarTable.anchorDist (OpenMath.A299896.BarHistogram.decode ↑u) s
+      else 0) =
+    OpenMath.A299896.BarHistogram.packed j (OpenMath.A299896.BarHistogram.tag ↑u)
 ```
 
-- `sum_at_tag` · line 5161 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.size_bound
+` · line 5189 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem sum_at_tag (u : Valid FastChart.locate) (j : Fin 18) :
-    (∑ s : Fin 48, if labelAt (FastChart.locate (decode u.val)) (decode u.val) = j then
-      (2^23 : ℕ) ^ BarTable.anchorDist (decode u.val) s else 0) = packed j (tag u.val)
+OpenMath.A299896.BarHistogram.size_bound
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) [Fintype F.AnchorCell] :
+  Fintype.card OpenMath.A299896.BarHistogram.Address < 2 ^ 23
 ```
 
-- `size_bound` · line 5189 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.masses_on_ledger` · line 5199 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem size_bound [Fintype F.AnchorCell] : Fintype.card (Address (F:=F)) < 2^23
+OpenMath.A299896.BarHistogram.masses_on_ledger
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) [Fintype F.AnchorCell] (j : Fin 18) :
+  ∑ a with OpenMath.A299896.BarHistogram.classOf a = j, (2 ^ 23) ^ ↑(OpenMath.A299896.BarHistogram.degree a) =
+    ∑ c, (List.map (OpenMath.A299896.BarHistogram.packed j) (OpenMath.A299896.BarHistogram.ledger c)).sum
 ```
 
-- `masses_on_ledger` · line 5199 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.counts_from_ledger` · line 5216 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem masses_on_ledger [Fintype F.AnchorCell] (j : Fin 18) :
-    (∑ a ∈ Finset.univ.filter (fun a : Address (F:=F) => classOf a = j),
-      (2^23 : ℕ)^(degree a).val) =
-      ∑ c : Fin 128, ((ledger c).map (packed j)).sum
+OpenMath.A299896.BarHistogram.counts_from_ledger
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) [Fintype F.AnchorCell]
+  (checked : ∀ (c : Fin 128), OpenMath.A299896.BarHistogram.ledger c = OpenMath.A299896.BarHistogram.ledgerRows[↑c]!)
+  (j : Fin 18) (d : ℕ) :
+  (OpenMath.A299896.GeneratingFunction.histogramGroups.get j).2.getD d 0 =
+    ↑{a | OpenMath.A299896.BarHistogram.classOf a = j ∧ OpenMath.A299896.BarTable.anchorDist (↑a.2) a.1 = d}.card
 ```
 
-- `counts_from_ledger` · line 5216 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.root_of_ledger` · line 5254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem counts_from_ledger [Fintype F.AnchorCell] (checked : ∀ c : Fin 128, ledger c = ledgerRows[c.val]!)
-    (j : Fin 18) (d : ℕ) : (histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a : Address (F:=F) =>
-        classOf a = j ∧ BarTable.anchorDist a.2.val a.1 = d)).card
+OpenMath.A299896.BarHistogram.root_of_ledger
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F)
+  (checked : ∀ (c : Fin 128), OpenMath.A299896.BarHistogram.ledger c = OpenMath.A299896.BarHistogram.ledgerRows[↑c]!)
+  (dist :
+    ∀ (x : OMA.S_oeis_a299896.Vertex),
+      OMA.S_oeis_a299896.bar.edist OMA.S_oeis_a299896.origin x = ↑(OpenMath.A299896.BarTable.distance x.2 x.1))
+  (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), OMA.S_oeis_a299896.denominator.getD j 0 * ↑(OMA.S_oeis_a299896.coordination (n - j)) =
+    OMA.S_oeis_a299896.numerator.getD n 0
 ```
+
+### [`SparseAllLedger.lean`](lean/SparseAllLedger.lean)
+
+**verified (not standalone, imports `Prefix.lean`).**
 
-- `root_of_ledger` · line 5254 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_eq_mask` · line 13 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem root_of_ledger (checked : ∀ c : Fin 128, ledger c = ledgerRows[c.val]!)
-    (dist : ∀ x : Vertex, bar.edist origin x = ↑(BarTable.distance x.2 x.1)) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      OMA.S_oeis_a299896.numerator.getD n 0
+OpenMath.A299896.BarHistogram.ledger_eq_mask (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.ledger c =
+    OpenMath.A299896.BarHistogram.maskLedger OpenMath.A299896.BarHistogram.residueMasks[↑c]! c
 ```
 
-### [`SparseAllLedger.lean`](lean/unverified/SparseAllLedger.lean)
+- `OpenMath.A299896.BarHistogram.mask0` · line 19 · verified · axioms `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `Prefix.lean`) — fails, imports an unchecked sibling.**
+```lean
+OpenMath.A299896.BarHistogram.mask0 (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.maskLedger 1 c =
+    OpenMath.A299896.BarHistogram.fromCodes c OpenMath.A299896.BarHistogram.codes0
+```
 
-First error
+- `OpenMath.A299896.BarHistogram.mask1` · line 22 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Prefix'
+```lean
+OpenMath.A299896.BarHistogram.mask1 (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.maskLedger 4398046511105 c =
+    OpenMath.A299896.BarHistogram.fromCodes c OpenMath.A299896.BarHistogram.codes1
+```
 
-- `ledger_eq_mask` · line 13 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask2` · line 25 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_eq_mask (c : Fin 128) : ledger c = maskLedger residueMasks[c.val]! c
+OpenMath.A299896.BarHistogram.mask2 (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.maskLedger 1116691497985 c =
+    OpenMath.A299896.BarHistogram.fromCodes c OpenMath.A299896.BarHistogram.codes2
 ```
 
-- `mask0` · line 19 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask3` · line 28 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask0 (c : Fin 128) : maskLedger 1 c = fromCodes c codes0
+OpenMath.A299896.BarHistogram.mask3 (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.maskLedger 144115205389942785 c =
+    OpenMath.A299896.BarHistogram.fromCodes c OpenMath.A299896.BarHistogram.codes3
 ```
 
-- `mask1` · line 22 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask4` · line 31 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask1 (c : Fin 128) : maskLedger 4398046511105 c = fromCodes c codes1
+OpenMath.A299896.BarHistogram.mask4 (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.maskLedger 18015499094851585 c =
+    OpenMath.A299896.BarHistogram.fromCodes c OpenMath.A299896.BarHistogram.codes4
 ```
 
-- `mask2` · line 25 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask5` · line 34 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask2 (c : Fin 128) : maskLedger 1116691497985 c = fromCodes c codes2
+OpenMath.A299896.BarHistogram.mask5 (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.maskLedger 17179869185 c =
+    OpenMath.A299896.BarHistogram.fromCodes c OpenMath.A299896.BarHistogram.codes5
 ```
 
-- `mask3` · line 28 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask6` · line 37 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask3 (c : Fin 128) : maskLedger 144115205389942785 c = fromCodes c codes3
+OpenMath.A299896.BarHistogram.mask6 (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.maskLedger 1099511627777 c =
+    OpenMath.A299896.BarHistogram.fromCodes c OpenMath.A299896.BarHistogram.codes6
 ```
 
-- `mask4` · line 31 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sparseLedger_eq` · line 48 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask4 (c : Fin 128) : maskLedger 18015499094851585 c = fromCodes c codes4
+OpenMath.A299896.BarHistogram.sparseLedger_eq (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.sparseLedger c = OpenMath.A299896.BarHistogram.ledger c
 ```
+
+### [`SparseLedger.lean`](lean/SparseLedger.lean)
 
-- `mask5` · line 34 · unverified · axioms unavailable
+**verified (not standalone, imports `Prefix.lean`).**
 
+- `OpenMath.A299896.BarHistogram.ledger_eq_mask` · line 13 · verified · axioms `Quot.sound`, `propext`
+
 ```lean
-theorem mask5 (c : Fin 128) : maskLedger 17179869185 c = fromCodes c codes5
+OpenMath.A299896.BarHistogram.ledger_eq_mask (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.ledger c =
+    OpenMath.A299896.BarHistogram.maskLedger OpenMath.A299896.BarHistogram.residueMasks[↑c]! c
 ```
 
-- `mask6` · line 37 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask_one` · line 18 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask6 (c : Fin 128) : maskLedger 1099511627777 c = fromCodes c codes6
+OpenMath.A299896.BarHistogram.mask_one (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.maskLedger 1 c = OpenMath.A299896.BarHistogram.smallLedger c
 ```
 
-- `sparseLedger_eq` · line 48 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sparseLedger_eq` · line 21 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem sparseLedger_eq (c : Fin 128) : sparseLedger c = ledger c
+OpenMath.A299896.BarHistogram.sparseLedger_eq (c : Fin 128) :
+  OpenMath.A299896.BarHistogram.sparseLedger c = OpenMath.A299896.BarHistogram.ledger c
 ```
+
+### [`Tail.lean`](lean/Tail.lean)
 
-### [`SparseLedger.lean`](lean/unverified/SparseLedger.lean)
+**verified (not standalone, imports `Prefix.lean`).**
 
-**unverified (not standalone, imports `Prefix.lean`) — fails, imports an unchecked sibling.**
+- `OpenMath.A299896.CoreScan.checkConeAt_point` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-First error
+```lean
+OpenMath.A299896.CoreScan.checkConeAt_point {bound : ℕ} {ok : OpenMath.A299896.BarData.Vec → Bool} {c : Fin 128}
+  (h : OpenMath.A299896.CoreScan.checkConeAt bound ok c = true) {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4)
+  (h₂ : r₂ < 4) (hd : OpenMath.A299896.CoreScan.divisible4 (OpenMath.A299896.CoreScan.coeffPoint c r₀ r₁ r₂) = true)
+  (hm₀ : m₀ < OpenMath.A299896.CoreScan.widthAt bound c 0 r₀)
+  (hm₁ : m₁ < OpenMath.A299896.CoreScan.widthAt bound c 1 r₁)
+  (hm₂ : m₂ < OpenMath.A299896.CoreScan.widthAt bound c 2 r₂)
+  (hc : OpenMath.A299896.FastChart.locate (OpenMath.A299896.CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = c) :
+  ok (OpenMath.A299896.CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = true
+```
+
+- `OpenMath.A299896.CoreScan.checkCone_point` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Prefix'
+```lean
+OpenMath.A299896.CoreScan.checkCone_point {ok : OpenMath.A299896.BarData.Vec → Bool} {c : Fin 128}
+  (h : OpenMath.A299896.CoreScan.checkCone ok c = true) {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4)
+  (h₂ : r₂ < 4) (hd : OpenMath.A299896.CoreScan.divisible4 (OpenMath.A299896.CoreScan.coeffPoint c r₀ r₁ r₂) = true)
+  (hm₀ : m₀ < OpenMath.A299896.CoreScan.width c 0 r₀) (hm₁ : m₁ < OpenMath.A299896.CoreScan.width c 1 r₁)
+  (hm₂ : m₂ < OpenMath.A299896.CoreScan.width c 2 r₂)
+  (hc : OpenMath.A299896.FastChart.locate (OpenMath.A299896.CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = c) :
+  ok (OpenMath.A299896.CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = true
+```
 
-- `ledger_eq_mask` · line 13 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.split_ray` · line 70 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_eq_mask (c : Fin 128) : ledger c = maskLedger residueMasks[c.val]! c
+OpenMath.A299896.CoreScan.split_ray (v : OpenMath.A299896.BarData.Vec) {z : ℤ} (hz : 0 ≤ z) :
+  z • v =
+    OpenMath.A299896.BarData.shiftVector v (z.toNat % 4) + 4 • OpenMath.A299896.BarData.shiftVector v (z.toNat / 4)
 ```
 
-- `mask_one` · line 18 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.split_width` · line 78 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask_one (c : Fin 128) : maskLedger 1 c = smallLedger c
+OpenMath.A299896.CoreScan.split_width {z : ℤ} {d B : ℕ} (ub : z ≤ 4 * (↑B + ↑d)) :
+  z.toNat / 4 < B + 1 + d - if z.toNat % 4 = 0 then 0 else 1
 ```
 
-- `sparseLedger_eq` · line 21 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.divide_remainder` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sparseLedger_eq (c : Fin 128) : sparseLedger c = ledger c
+OpenMath.A299896.CoreScan.divide_remainder {p a b : OpenMath.A299896.BarData.Vec} (h : 4 • p = a + 4 • b) :
+  OpenMath.A299896.CoreScan.divisible4 a = true ∧ OpenMath.A299896.CoreScan.divide4 a + b = p
 ```
 
-### [`Tail.lean`](lean/unverified/Tail.lean)
+- `OpenMath.A299896.CoreScan.core_indicesAt` · line 99 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified (not standalone, imports `Prefix.lean`) — fails, imports an unchecked sibling.**
+```lean
+OpenMath.A299896.CoreScan.core_indicesAt (B : ℕ) {p : OpenMath.A299896.BarData.Vec} {c : Fin 128}
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true)
+  (bound :
+    ∀ (j : Fin 3),
+      OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c j) p ≤
+        4 * (↑B + ↑(OpenMath.A299896.BarData.variation (OpenMath.A299896.BarData.activeRay c j)))) :
+  ∃ r₀ r₁ r₂ m₀ m₁ m₂,
+    r₀ < 4 ∧
+      r₁ < 4 ∧
+        r₂ < 4 ∧
+          OpenMath.A299896.CoreScan.divisible4 (OpenMath.A299896.CoreScan.coeffPoint c r₀ r₁ r₂) = true ∧
+            m₀ < OpenMath.A299896.CoreScan.widthAt B c 0 r₀ ∧
+              m₁ < OpenMath.A299896.CoreScan.widthAt B c 1 r₁ ∧
+                m₂ < OpenMath.A299896.CoreScan.widthAt B c 2 r₂ ∧
+                  OpenMath.A299896.CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂ = p
+```
 
-First error
+- `OpenMath.A299896.CoreScan.core_indices` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Prefix'
+```lean
+OpenMath.A299896.CoreScan.core_indices {p : OpenMath.A299896.BarData.Vec} {c : Fin 128}
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true) (inside : (OpenMath.A299896.BarData.foldIn c p).2.2 = true) :
+  ∃ r₀ r₁ r₂ m₀ m₁ m₂,
+    r₀ < 4 ∧
+      r₁ < 4 ∧
+        r₂ < 4 ∧
+          OpenMath.A299896.CoreScan.divisible4 (OpenMath.A299896.CoreScan.coeffPoint c r₀ r₁ r₂) = true ∧
+            m₀ < OpenMath.A299896.CoreScan.width c 0 r₀ ∧
+              m₁ < OpenMath.A299896.CoreScan.width c 1 r₁ ∧
+                m₂ < OpenMath.A299896.CoreScan.width c 2 r₂ ∧ OpenMath.A299896.CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂ = p
+```
 
-- `checkConeAt_point` · line 32 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_checked_of_cones` · line 139 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem checkConeAt_point {bound : ℕ} {ok : Vec → Bool} {c : Fin 128} (h : checkConeAt bound ok c = true)
-    {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
-    (hd : divisible4 (coeffPoint c r₀ r₁ r₂) = true)
-    (hm₀ : m₀ < widthAt bound c 0 r₀) (hm₁ : m₁ < widthAt bound c 1 r₁) (hm₂ : m₂ < widthAt bound c 2 r₂)
-    (hc : FastChart.locate (point c r₀ r₁ r₂ m₀ m₁ m₂) = c) :
-    ok (point c r₀ r₁ r₂ m₀ m₁ m₂) = true
+OpenMath.A299896.CoreScan.core_checked_of_cones
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (ok : OpenMath.A299896.BarData.Vec → Bool)
+  (scan : ∀ (c : Fin 128), OpenMath.A299896.CoreScan.checkCone ok c = true) (p : OpenMath.A299896.BarData.Vec)
+  (inside : (OpenMath.A299896.BarData.fold p).2.2 = true) : ok p = true
 ```
 
-- `checkCone_point` · line 49 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_checked_of_conesAt` · line 153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem checkCone_point {ok : Vec → Bool} {c : Fin 128} (h : checkCone ok c = true)
-    {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
-    (hd : divisible4 (coeffPoint c r₀ r₁ r₂) = true)
-    (hm₀ : m₀ < width c 0 r₀) (hm₁ : m₁ < width c 1 r₁) (hm₂ : m₂ < width c 2 r₂)
-    (hc : FastChart.locate (point c r₀ r₁ r₂ m₀ m₁ m₂) = c) :
-    ok (point c r₀ r₁ r₂ m₀ m₁ m₂) = true
+OpenMath.A299896.CoreScan.core_checked_of_conesAt
+  {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (B : ℕ) (ok : OpenMath.A299896.BarData.Vec → Bool)
+  (scan : ∀ (c : Fin 128), OpenMath.A299896.CoreScan.checkConeAt B ok c = true) (p : OpenMath.A299896.BarData.Vec)
+  (inside : F.coreAt B (fun i => ↑(OpenMath.A299896.BarData.variation i)) p) : ok p = true
 ```
 
-- `split_ray` · line 70 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.incident_checked` · line 425 · verified · axioms `propext`
 
 ```lean
-private theorem split_ray (v : Vec) {z : ℤ} (hz : 0 ≤ z) :
-    z • v = shiftVector v (z.toNat % 4) + (4 : ℤ) • shiftVector v (z.toNat / 4)
+OpenMath.A299896.BarData.incident_checked (c : Fin 128) (t : Fin 3) :
+  (OpenMath.A299896.BarData.incident (OpenMath.A299896.BarData.activeRay c t)).testBit ↑c = true
 ```
 
-- `split_width` · line 78 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.cover_checked` · line 429 · verified · axioms `propext`
 
 ```lean
-private theorem split_width {z : ℤ} {d B : ℕ} (ub : z ≤ 4 * ((B : ℤ) + d)) :
-    z.toNat / 4 < B + 1 + d - (if z.toNat % 4 = 0 then 0 else 1)
+OpenMath.A299896.BarData.cover_checked (c : Fin 128) (j : Fin 3) :
+  OpenMath.A299896.BarData.coverUnion (OpenMath.A299896.BarData.candidates c j) = 2 ^ 128 - 1
 ```
 
-- `divide_remainder` · line 83 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sources_checked` · line 440 · verified · axioms `propext`
 
 ```lean
-private theorem divide_remainder {p a b : Vec} (h : (4:ℤ) • p = a + (4:ℤ) • b) :
-    divisible4 a = true ∧ divide4 a + b = p
+OpenMath.A299896.BarData.sources_checked (c : Fin 128) (j : Fin 3) :
+  ((OpenMath.A299896.BarData.candidates c j).all fun g => decide (OpenMath.A299896.BarData.majorizes c j g)) = true
 ```
 
-- `core_indicesAt` · line 99 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.targets_checked` · line 445 · verified · axioms `propext`
 
 ```lean
-theorem core_indicesAt (B : ℕ) {p : Vec} {c : Fin 128} (hc : hasPoint c p = true)
-    (bound : ∀ j, dot (row4 c j) p ≤ 4 * ((B : ℤ) + variation (activeRay c j))) :
-    ∃ r₀ r₁ r₂ m₀ m₁ m₂,
-      r₀ < 4 ∧ r₁ < 4 ∧ r₂ < 4 ∧ divisible4 (coeffPoint c r₀ r₁ r₂) = true ∧
-      m₀ < widthAt B c 0 r₀ ∧ m₁ < widthAt B c 1 r₁ ∧ m₂ < widthAt B c 2 r₂ ∧
-      point c r₀ r₁ r₂ m₀ m₁ m₂ = p
+OpenMath.A299896.BarData.targets_checked (g : OpenMath.A299896.BarData.Form) (b : Fin 66) :
+  OpenMath.A299896.BarData.cover g &&& OpenMath.A299896.BarData.incident b = 0 ∨
+    OpenMath.A299896.BarData.dot
+        (OpenMath.A299896.BarData.extRow4 (OpenMath.A299896.BarData.owner g) (OpenMath.A299896.BarData.formRay g))
+        (OpenMath.A299896.BarData.ray b) ≤
+      OpenMath.A299896.BarData.low4 b (OpenMath.A299896.BarData.formRay g)
 ```
 
-- `core_indices` · line 122 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.choose_cover` · line 449 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem core_indices {p : Vec} {c : Fin 128} (hc : hasPoint c p = true)
-    (inside : (foldIn c p).2.2 = true) :
-    ∃ r₀ r₁ r₂ m₀ m₁ m₂,
-      r₀ < 4 ∧ r₁ < 4 ∧ r₂ < 4 ∧ divisible4 (coeffPoint c r₀ r₁ r₂) = true ∧
-      m₀ < width c 0 r₀ ∧ m₁ < width c 1 r₁ ∧ m₂ < width c 2 r₂ ∧
-      point c r₀ r₁ r₂ m₀ m₁ m₂ = p
+OpenMath.A299896.BarData.choose_cover (forms : List OpenMath.A299896.BarData.Form) (d : Fin 128)
+  (h : (OpenMath.A299896.BarData.coverUnion forms).testBit ↑d = true) :
+  ∃ g ∈ forms, (OpenMath.A299896.BarData.cover g).testBit ↑d = true
 ```
 
-- `core_checked_of_cones` · line 139 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.integral_sandwich` · line 461 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_checked_of_cones {F : RationalFan (Fin 66) (Fin 128) Vec}
-    (M : ChartModel F) (ok : Vec → Bool) (scan : ∀ c, checkCone ok c = true)
-    (p : Vec) (inside : (fold p).2.2 = true) : ok p = true
+OpenMath.A299896.BarData.integral_sandwich (c : Fin 128) (j : Fin 3) (d : Fin 128) :
+  ∃ k,
+    (∀ (t : Fin 3),
+        OpenMath.A299896.BarData.low4 (OpenMath.A299896.BarData.activeRay c t)
+            (OpenMath.A299896.BarData.activeRay c j) ≤
+          OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.extRow4 k (OpenMath.A299896.BarData.activeRay c j))
+            (OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay c t))) ∧
+      ∀ (t : Fin 3),
+        OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.extRow4 k (OpenMath.A299896.BarData.activeRay c j))
+            (OpenMath.A299896.BarData.ray (OpenMath.A299896.BarData.activeRay d t)) ≤
+          OpenMath.A299896.BarData.low4 (OpenMath.A299896.BarData.activeRay d t)
+            (OpenMath.A299896.BarData.activeRay c j)
 ```
 
-- `core_checked_of_conesAt` · line 153 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sandwiches` · line 478 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_checked_of_conesAt {F : RationalFan (Fin 66) (Fin 128) Vec}
-    (M : ChartModel F) (B : ℕ) (ok : Vec → Bool) (scan : ∀ c, checkConeAt B ok c = true)
-    (p : Vec) (inside : F.coreAt B (fun i => variation i) p) : ok p = true
+OpenMath.A299896.BarData.sandwiches : OpenMath.A299896.BarData.rows.Sandwiches
 ```
 
-- `incident_checked` · line 425 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.model` · line 507 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem incident_checked : ∀ (c : Fin 128) (t : Fin 3),
-    (incident (activeRay c t)).testBit c.val = true
+OpenMath.A299896.BarData.model : OpenMath.A299896.BarData.ChartModel OpenMath.A299896.BarData.fan
 ```
 
-- `cover_checked` · line 429 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.fold_eq_of_hasPoint` · line 520 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cover_checked : ∀ (c : Fin 128) (j : Fin 3),
-    coverUnion (candidates c j) = 2^128-1
+OpenMath.A299896.BarData.fold_eq_of_hasPoint {c : Fin 128} {p : OpenMath.A299896.BarData.Vec}
+  (hc : OpenMath.A299896.BarData.hasPoint c p = true) :
+  OpenMath.A299896.BarData.fold p = OpenMath.A299896.BarData.foldIn c p
 ```
 
-- `sources_checked` · line 440 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.reverse_twice` · line 615 · verified · axioms `propext`
 
 ```lean
-theorem sources_checked : ∀ (c : Fin 128) (j : Fin 3),
-    (candidates c j).all (fun g => decide (majorizes c j g)) = true
+OpenMath.A299896.BarTable.reverse_twice (e : OpenMath.A299896.BarTable.Triple) :
+  OpenMath.A299896.BarTable.reverse (OpenMath.A299896.BarTable.reverse e) = e
 ```
 
-- `targets_checked` · line 445 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.mem_reversed` · line 618 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem targets_checked : ∀ (g : Form) (b : Fin 66),
-    (cover g &&& incident b) = 0 ∨
-    dot (extRow4 (owner g) (formRay g)) (ray b) ≤ low4 b (formRay g)
+OpenMath.A299896.BarTable.mem_reversed (l : List OpenMath.A299896.BarTable.Triple)
+  (e : OpenMath.A299896.BarTable.Triple) :
+  e ∈ List.map OpenMath.A299896.BarTable.reverse l ↔ OpenMath.A299896.BarTable.reverse e ∈ l
 ```
 
-- `choose_cover` · line 449 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.checked_directions` · line 632 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem choose_cover (forms : List Form) (d : Fin 128)
-    (h : (coverUnion forms).testBit d.val = true) :
-    ∃ g ∈ forms, (cover g).testBit d.val = true
+OpenMath.A299896.BarTable.checked_directions :
+  OpenMath.A299896.BarTable.packed.toFinset =
+    (edgeOrbits ++ List.map OpenMath.A299896.BarTable.reverse edgeOrbits).toFinset
 ```
 
-- `integral_sandwich` · line 461 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.checked_nonloops` · line 637 · verified · axioms `propext`
 
 ```lean
-theorem integral_sandwich (c : Fin 128) (j : Fin 3) (d : Fin 128) :
-    ∃ k : Fin 128, (∀ t, low4 (activeRay c t) (activeRay c j) ≤
-       dot (extRow4 k (activeRay c j)) (ray (activeRay c t))) ∧
-       ∀ t, dot (extRow4 k (activeRay c j)) (ray (activeRay d t)) ≤ low4 (activeRay d t) (activeRay c j)
+OpenMath.A299896.BarTable.checked_nonloops (s : Fin 48) (e : OpenMath.A299896.BarTable.Neighbor) :
+  e ∈ OpenMath.A299896.BarTable.directions s → e.1 ≠ s
 ```
 
-- `sandwiches` · line 478 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.mem_packed` · line 640 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem sandwiches : rows.Sandwiches
+OpenMath.A299896.BarTable.mem_packed (s t : Fin 48) (v : OpenMath.A299896.BarData.Vec) :
+  (↑s + 1, ↑t + 1, v) ∈ OpenMath.A299896.BarTable.packed ↔ (t, v) ∈ OpenMath.A299896.BarTable.directions s
 ```
 
-- `model` · line 507 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.adj_iff_direction` · line 654 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem model : ChartModel fan
+OpenMath.A299896.BarTable.adj_iff_direction (x y : Vertex) :
+  bar.Adj x y ↔ (y.1, y.2 - x.2) ∈ OpenMath.A299896.BarTable.directions x.1
 ```
 
-- `fold_eq_of_hasPoint` · line 520 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.adj_iff_target` · line 673 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fold_eq_of_hasPoint {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    fold p = foldIn c p
+OpenMath.A299896.BarTable.adj_iff_target (x y : Vertex) :
+  bar.Adj x y ↔ y ∈ List.map (OpenMath.A299896.BarTable.target x.2) (OpenMath.A299896.BarTable.directions x.1)
 ```
 
-- `reverse_twice` · line 615 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.shifts_checked` · line 693 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem reverse_twice (e : Triple) : reverse (reverse e) = e
+OpenMath.A299896.BarTable.shifts_checked (s : Fin 48) (e : OpenMath.A299896.BarTable.Neighbor) :
+  e ∈ OpenMath.A299896.BarTable.directions s → e.2 ∈ OpenMath.A299896.BarTable.edgeShifts
 ```
 
-- `mem_reversed` · line 618 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.gradient_table` · line 700 · verified · axioms `propext`
 
 ```lean
-private theorem mem_reversed (l : List Triple) (e : Triple) :
-    e ∈ l.map reverse ↔ reverse e ∈ l
+OpenMath.A299896.BarTable.gradient_table (c : Fin 128) (j : Fin 3) (e : OpenMath.A299896.BarData.Vec) :
+  e ∈ OpenMath.A299896.BarTable.edgeShifts →
+    OpenMath.A299896.BarData.dot (OpenMath.A299896.BarData.row4 c j) e ≤
+      4 * ↑(OpenMath.A299896.BarData.variation (OpenMath.A299896.BarData.activeRay c j))
 ```
 
-- `checked_directions` · line 632 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edge_displacement` · line 704 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem checked_directions : packed.toFinset =
-    (edgeOrbits ++ edgeOrbits.map reverse).toFinset
+OpenMath.A299896.BarTable.edge_displacement {x y : Vertex} (h : bar.Adj x y) :
+  x.2 - y.2 ∈ OpenMath.A299896.BarTable.edgeShifts
 ```
 
-- `checked_nonloops` · line 637 · unverified · axioms unavailable
+- `OpenMath.A299896.le_walk_length_add.{u_1}` · line 717 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem checked_nonloops : ∀ s : Fin 48, ∀ e ∈ directions s, e.1 ≠ s
+OpenMath.A299896.le_walk_length_add.{u_1} {V : Type u_1} {G : SimpleGraph V} {D : V → ℕ}
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) {x y : V} (p : G.Walk x y) : D x ≤ p.length + D y
 ```
 
-- `mem_packed` · line 640 · unverified · axioms unavailable
+- `OpenMath.A299896.exists_walk_to_root_of_descent` · line 728 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem mem_packed (s t : Fin 48) (v : Vec) :
-    (s.val+1,t.val+1,v) ∈ packed ↔ (t,v) ∈ directions s
+OpenMath.A299896.exists_walk_to_root_of_descent.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (zero : D root = 0) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) : ∃ p, p.length = D x
 ```
 
-- `adj_iff_direction` · line 654 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman` · line 751 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem adj_iff_direction (x y : Vertex) : bar.Adj x y ↔ (y.1, y.2 - x.2) ∈ directions x.1
+OpenMath.A299896.edist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-- `adj_iff_target` · line 673 · unverified · axioms unavailable
+- `OpenMath.A299896.dist_eq_of_bellman` · line 764 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem adj_iff_target (x y : Vertex) :
-    bar.Adj x y ↔ y ∈ (directions x.1).map (target x.2)
+OpenMath.A299896.dist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.dist root x = D x
 ```
 
-- `shifts_checked` · line 693 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman_core` · line 779 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem shifts_checked : ∀ s : Fin 48, ∀ e ∈ directions s, e.2 ∈ edgeShifts
+OpenMath.A299896.edist_eq_of_bellman_core.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (core : V → Prop) (rank : V → ℕ) (zero : D root = 0)
+  (checked : ∀ (x : V), core x → OpenMath.A299896.BellmanAt G root D x)
+  (reduce :
+    ∀ (x : V),
+      ¬core x →
+        ∃ shift k,
+          rank (shift x) < rank x ∧
+            shift x ≠ root ∧
+              D x = D (shift x) + k ∧
+                (∀ (y : V), G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧ ∀ (y : V), G.Adj x y → D y = D (shift y) + k)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-- `gradient_table` · line 700 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.zero_of_local` · line 826 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gradient_table : ∀ (c : Fin 128) (j : Fin 3), ∀ e ∈ edgeShifts,
-    dot (row4 c j) e ≤ 4 * (variation (activeRay c j) : ℤ)
+OpenMath.A299896.BarTable.zero_of_local {x : Vertex} (he : x = OMA.S_oeis_a299896.origin)
+  (h : OpenMath.A299896.BarTable.localOK x.2 x.1 = true) : OpenMath.A299896.BarTable.vertexValue x = 0
 ```
 
-- `edge_displacement` · line 704 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.bellmanAt_of_localOK` · line 834 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_displacement {x y : Vertex} (h : bar.Adj x y) : x.2 - y.2 ∈ edgeShifts
+OpenMath.A299896.BarTable.bellmanAt_of_localOK (x : Vertex) (h : OpenMath.A299896.BarTable.localOK x.2 x.1 = true) :
+  OpenMath.A299896.BellmanAt bar OMA.S_oeis_a299896.origin OpenMath.A299896.BarTable.vertexValue x
 ```
 
-- `le_walk_length_add` · line 717 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance_of_coreAt` · line 870 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem le_walk_length_add (edge : ∀ {u v}, G.Adj u v → D u ≤ D v + 1)
-    {x y : V} (p : G.Walk x y) : D x ≤ p.length + D y
+OpenMath.A299896.BarTable.edist_eq_distance_of_coreAt
+  (F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec)
+  (M : OpenMath.A299896.BarData.ChartModel F) (L : ℕ) (hL : 2 ≤ L)
+  (variation_bound :
+    ∀ (x y : Vertex),
+      bar.Adj x y → ∀ (i : Fin 66), F.coord x.2 i - F.coord y.2 i ≤ ↑(OpenMath.A299896.BarData.variation i))
+  (checked :
+    ∀ (p : OpenMath.A299896.BarData.Vec),
+      F.coreAt L (fun i => ↑(OpenMath.A299896.BarData.variation i)) p → OpenMath.A299896.BarTable.cellOK p = true)
+  (x : Vertex) : bar.edist OMA.S_oeis_a299896.origin x = ↑(OpenMath.A299896.BarTable.distance x.2 x.1)
 ```
 
-- `exists_walk_to_root_of_descent` · line 728 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance_of_core` · line 899 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_walk_to_root_of_descent (zero : D root = 0)
-    (predecessor : ∀ x, x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) :
-    ∃ p : G.Walk x root, p.length = D x
+OpenMath.A299896.BarTable.edist_eq_distance_of_core
+  (F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec)
+  (M : OpenMath.A299896.BarData.ChartModel F)
+  (variation_bound :
+    ∀ (x y : Vertex),
+      bar.Adj x y → ∀ (i : Fin 66), F.coord x.2 i - F.coord y.2 i ≤ ↑(OpenMath.A299896.BarData.variation i))
+  (checked :
+    ∀ (p : OpenMath.A299896.BarData.Vec),
+      (OpenMath.A299896.BarData.fold p).2.2 = true → OpenMath.A299896.BarTable.cellOK p = true)
+  (x : Vertex) : bar.edist OMA.S_oeis_a299896.origin x = ↑(OpenMath.A299896.BarTable.distance x.2 x.1)
 ```
 
-- `edist_eq_of_bellman` · line 751 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edge_coordinate_drop` · line 913 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_of_bellman (zero : D root = 0)
-    (edge : ∀ {u v}, G.Adj u v → D u ≤ D v + 1)
-    (predecessor : ∀ x, x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) :
-    G.edist root x = D x
+OpenMath.A299896.BarTable.edge_coordinate_drop (x y : Vertex) (h : bar.Adj x y) (i : Fin 66) :
+  OpenMath.A299896.BarData.fan.coord x.2 i - OpenMath.A299896.BarData.fan.coord y.2 i ≤
+    ↑(OpenMath.A299896.BarData.variation i)
 ```
 
-- `dist_eq_of_bellman` · line 764 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance` · line 928 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dist_eq_of_bellman (zero : D root = 0)
-    (edge : ∀ {u v}, G.Adj u v → D u ≤ D v + 1)
-    (predecessor : ∀ x, x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) :
-    G.dist root x = D x
+OpenMath.A299896.BarTable.edist_eq_distance
+  (checked :
+    ∀ (p : OpenMath.A299896.BarData.Vec),
+      (OpenMath.A299896.BarData.fold p).2.2 = true → OpenMath.A299896.BarTable.cellOK p = true)
+  (x : Vertex) : bar.edist OMA.S_oeis_a299896.origin x = ↑(OpenMath.A299896.BarTable.distance x.2 x.1)
 ```
 
-- `edist_eq_of_bellman_core` · line 779 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.shifted_eq` · line 1235 · verified · axioms `propext`
 
 ```lean
-theorem edist_eq_of_bellman_core (core : V → Prop) (rank : V → ℕ)
-    (zero : D root = 0) (checked : ∀ x, core x → BellmanAt G root D x)
-    (reduce : ∀ x, ¬ core x → ∃ (shift : V ≃ V) (k : ℕ),
-      rank (shift x) < rank x ∧ shift x ≠ root ∧
-      D x = D (shift x) + k ∧
-      (∀ y, G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧
-      (∀ y, G.Adj x y → D y = D (shift y) + k)) (x : V) :
-    G.edist root x = D x
+OpenMath.A299896.Quick.shifted_eq (p e : OpenMath.A299896.BarData.Vec) : OpenMath.A299896.Quick.shifted p e = p + e
 ```
 
-- `zero_of_local` · line 826 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.quickAt_eq
+` · line 1249 · verified · axioms `propext`
 
 ```lean
-private theorem zero_of_local {x : Vertex} (he : x = origin)
-    (h : localOK x.2 x.1 = true) : vertexValue x = 0
+OpenMath.A299896.Quick.quickAt_eq
+  (hval :
+    ∀ (p : OpenMath.A299896.BarData.Vec) (s : Fin 48),
+      OpenMath.A299896.Quick.val (↑s) (OpenMath.A299896.Quick.row p) = OpenMath.A299896.BarTable.distance p s)
+  (p : OpenMath.A299896.BarData.Vec) (s : Fin 48) :
+  OpenMath.A299896.Quick.quickAt p s = OpenMath.A299896.BarTable.localOK p s
 ```
 
-- `bellmanAt_of_localOK` · line 834 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.all_labels` · line 1259 · verified · axioms `propext`
 
 ```lean
-theorem bellmanAt_of_localOK (x : Vertex) (h : localOK x.2 x.1 = true) :
-    BellmanAt bar origin vertexValue x
+OpenMath.A299896.Quick.all_labels :
+  List.finRange 48 =
+    have y :=
+      have y :=
+        have y := [42, 43, 44, 45, 46, 47];
+        36 :: 37 :: 38 :: 39 :: 40 :: 41 :: y;
+      have y := 30 :: 31 :: 32 :: 33 :: 34 :: 35 :: y;
+      24 :: 25 :: 26 :: 27 :: 28 :: 29 :: y;
+    have y :=
+      have y := 18 :: 19 :: 20 :: 21 :: 22 :: 23 :: y;
+      12 :: 13 :: 14 :: 15 :: 16 :: 17 :: y;
+    have y := 6 :: 7 :: 8 :: 9 :: 10 :: 11 :: y;
+    0 :: 1 :: 2 :: 3 :: 4 :: 5 :: y
 ```
 
-- `edist_eq_distance_of_coreAt` · line 870 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.fold_checks.{u_1}` · line 1263 · verified · axioms `propext`
 
 ```lean
-theorem edist_eq_distance_of_coreAt
-    (F : RationalFan (Fin 66) (Fin 128) Vec) (M : ChartModel F) (L : ℕ) (hL : 2 ≤ L)
-    (variation_bound : ∀ x y : Vertex, bar.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ variation i)
-    (checked : ∀ p, F.coreAt L (fun i => variation i) p → cellOK p = true) (x : Vertex) :
-    bar.edist origin x = distance x.2 x.1
+OpenMath.A299896.Quick.fold_checks.{u_1} {α : Type u_1} (f : α → Bool) (l : List α) (start : Bool) :
+  List.foldl (fun b x => b && f x) start l = (start && l.all f)
 ```
 
-- `edist_eq_distance_of_core` · line 899 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.check_eq_all` · line 1273 · verified · axioms `propext`
 
 ```lean
-theorem edist_eq_distance_of_core
-    (F : RationalFan (Fin 66) (Fin 128) Vec) (M : ChartModel F)
-    (variation_bound : ∀ x y : Vertex, bar.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ variation i)
-    (checked : ∀ p, (fold p).2.2 = true → cellOK p = true) (x : Vertex) :
-    bar.edist origin x = distance x.2 x.1
+OpenMath.A299896.Quick.check_eq_all (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.Quick.check p = (List.finRange 48).all (OpenMath.A299896.Quick.quickAt p)
 ```
 
-- `edge_coordinate_drop` · line 913 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.check_eq_cellOK` · line 1281 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem edge_coordinate_drop (x y : Vertex) (h : bar.Adj x y) (i : Fin 66) :
-    fan.coord x.2 i - fan.coord y.2 i ≤ variation i
+OpenMath.A299896.Quick.check_eq_cellOK
+  (hval :
+    ∀ (p : OpenMath.A299896.BarData.Vec) (s : Fin 48),
+      OpenMath.A299896.Quick.val (↑s) (OpenMath.A299896.Quick.row p) = OpenMath.A299896.BarTable.distance p s)
+  (p : OpenMath.A299896.BarData.Vec) : OpenMath.A299896.Quick.check p = OpenMath.A299896.BarTable.cellOK p
 ```
 
-- `edist_eq_distance` · line 928 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.model_eq` · line 1308 · verified · axioms `propext`
 
 ```lean
-theorem edist_eq_distance
-    (checked : ∀ p, (fold p).2.2 = true → cellOK p = true) (x : Vertex) :
-    bar.edist origin x = distance x.2 x.1
+OpenMath.A299896.Quick.model_eq (c : Fin 128) :
+  OpenMath.A299896.Quick.model ↑c =
+    (OpenMath.A299896.Quick.canonicalAxis c 0, OpenMath.A299896.Quick.canonicalAxis c 1,
+      OpenMath.A299896.Quick.canonicalAxis c 2)
 ```
 
-- `shifted_eq` · line 1235 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.offset_eq` · line 1314 · verified · axioms none
 
 ```lean
-private theorem shifted_eq (p e : Vec) : shifted p e = p + e
+OpenMath.A299896.Quick.offset_eq (i : Fin 512) :
+  OpenMath.A299896.FastBarTable.offsets ↑i = OpenMath.A299896.BarTable.offsets[↑i]?.getD 0
 ```
 
-- `quickAt_eq` · line 1249 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.localFold_eq_foldIn` · line 1320 · verified · axioms `propext`
 
 ```lean
-private theorem quickAt_eq (hval : ∀ p (s : Fin 48), val s.val (row p) = distance p s)
-    (p : Vec) (s : Fin 48) : quickAt p s = localOK p s
+OpenMath.A299896.Quick.localFold_eq_foldIn (p : OpenMath.A299896.BarData.Vec) :
+  OpenMath.A299896.Quick.localFold p = OpenMath.A299896.BarData.foldIn (OpenMath.A299896.FastChart.locate p) p
 ```
 
-- `all_labels` · line 1259 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.row_value` · line 1329 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem all_labels : List.finRange 48 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]
+OpenMath.A299896.Quick.row_value {F : OpenMath.A299896.RationalFan (Fin 66) (Fin 128) OpenMath.A299896.BarData.Vec}
+  (M : OpenMath.A299896.BarData.ChartModel F) (p : OpenMath.A299896.BarData.Vec) (s : Fin 48) :
+  OpenMath.A299896.Quick.val (↑s) (OpenMath.A299896.Quick.row p) = OpenMath.A299896.BarTable.distance p s
 ```
 
-- `fold_checks` · line 1263 · unverified · axioms unavailable
+- `OpenMath.A299896.metric_of_scan` · line 1353 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem fold_checks {α : Type*} (f : α → Bool) (l : List α) (start : Bool) :
-    l.foldl (fun b x => b && f x) start = (start && l.all f)
+OpenMath.A299896.metric_of_scan
+  (scan : ∀ (c : Fin 128), OpenMath.A299896.CoreScan.checkCone OpenMath.A299896.Quick.check c = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(OpenMath.A299896.BarTable.distance x.2 x.1)
 ```
 
-- `check_eq_all` · line 1273 · unverified · axioms unavailable
+- `OpenMath.A299896.metric_of_tight_scan` · line 1363 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_eq_all (p : Vec) : check p = (List.finRange 48).all (quickAt p)
+OpenMath.A299896.metric_of_tight_scan
+  (scan : ∀ (c : Fin 128), OpenMath.A299896.CoreScan.checkConeAt 2 OpenMath.A299896.Quick.check c = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(OpenMath.A299896.BarTable.distance x.2 x.1)
 ```
 
-- `check_eq_cellOK` · line 1281 · unverified · axioms unavailable
+- `conditional_solution` · line 1379 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq_cellOK (hval : ∀ p (s : Fin 48), val s.val (row p) = distance p s)
-    (p : Vec) : check p = cellOK p
+conditional_solution
+  (hl : ∀ (c : Fin 128), OpenMath.A299896.BarHistogram.ledger c = OpenMath.A299896.BarHistogram.ledgerRows[↑c]!)
+  (hc : ∀ (c : Fin 128), OpenMath.A299896.CoreScan.checkConeAt 2 OpenMath.A299896.Quick.check c = true) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
+
+### [`VerifiedConditional.lean`](lean/VerifiedConditional.lean)
+
+**verified.**
 
-- `model_eq` · line 1308 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.finiteShell` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem model_eq :
-    ∀ c : Fin 128, model c.val = (canonicalAxis c 0, canonicalAxis c 1, canonicalAxis c 2)
+OpenMath.A299896.ChartCount.finiteShell (ds : List ℕ) (base n : ℕ) (hpos : ∀ d ∈ ds, 0 < d) :
+  Finite { k // base + ChartCount.weight ds k = n }
 ```
 
-- `offset_eq` · line 1314 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.ncard_sphere` · line 63 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem offset_eq : ∀ i : Fin 512,
-    FastBarTable.offsets i = BarTable.offsets[i.val]?.getD 0
+OpenMath.A299896.ChartCount.ncard_sphere.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (e : V ≃ (a : A) × (Fin (ds a).length → ℕ)) (distance : V → ℕ) (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), distance x = base (e x).fst + ChartCount.weight (ds (e x).fst) (e x).snd) (n : ℕ) :
+  {x | distance x = n}.ncard = ∑ a, ChartCount.shell (ds a) (base a) n
 ```
 
-- `localFold_eq_foldIn` · line 1320 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.ncard_edist` · line 73 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem localFold_eq_foldIn (p : Vec) :
-    localFold p = foldIn (FastChart.locate p) p
+OpenMath.A299896.ChartCount.ncard_edist.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (G : SimpleGraph V) (root : V) (e : V ≃ (a : A) × (Fin (ds a).length → ℕ))
+  (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), G.edist root x = ↑(base (e x).fst + ChartCount.weight (ds (e x).fst) (e x).snd)) (n : ℕ) :
+  {x | G.edist root x = ↑n}.ncard = ∑ a, ChartCount.shell (ds a) (base a) n
 ```
 
-- `row_value` · line 1329 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartCount.sum_by_class` · line 88 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem row_value {F : RationalFan (Fin 66) (Fin 128) Vec} (M : ChartModel F)
-    (p : Vec) (s : Fin 48) : val s.val (row p) = BarTable.distance p s
+OpenMath.A299896.ChartCount.sum_by_class.{u_1, u_3} {A : Type u_1} {B : Type u_3} [Fintype A] [Fintype B]
+  [DecidableEq B] (label : A → B) (f : B → ℕ) : ∑ a, f (label a) = ∑ b, {a | label a = b}.card * f b
 ```
 
-- `metric_of_scan` · line 1353 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.coeff_poly` · line 114 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem metric_of_scan
-    (scan : ∀ c, CoreScan.checkCone Quick.check c = true) (x : Vertex) :
-    bar.edist origin x = BarTable.distance x.2 x.1
+OpenMath.A299896.GeneratingFunction.coeff_poly (p : List ℤ) (n : ℕ) :
+  (PowerSeries.coeff n) (GeneratingFunction.poly p) = p.getD n 0
 ```
 
-- `metric_of_tight_scan` · line 1363 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_add` · line 131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem metric_of_tight_scan
-    (scan : ∀ c, CoreScan.checkConeAt 2 Quick.check c = true) (x : Vertex) :
-    bar.edist origin x = BarTable.distance x.2 x.1
+OpenMath.A299896.GeneratingFunction.poly_add (p q : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.add p q) = GeneratingFunction.poly p + GeneratingFunction.poly q
 ```
 
-- `conditional_solution` · line 1379 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_scale` · line 139 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem conditional_solution
- (hl : ∀ c : Fin 128, OpenMath.A299896.BarHistogram.ledger c = OpenMath.A299896.BarHistogram.ledgerRows[c.val]!)
- (hc : ∀ c : Fin 128, OpenMath.A299896.CoreScan.checkConeAt 2 OpenMath.A299896.Quick.check c = true) :
- type_of% @OMA.S_oeis_a299896.main
+OpenMath.A299896.GeneratingFunction.poly_scale (c : ℤ) (p : List ℤ) :
+  GeneratingFunction.poly (List.map (fun x => c * x) p) = PowerSeries.C c * GeneratingFunction.poly p
 ```
 
-### [`VerifiedConditional.lean`](lean/unverified/VerifiedConditional.lean)
+- `OpenMath.A299896.GeneratingFunction.poly_mul` · line 149 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified — fails.**
+```lean
+OpenMath.A299896.GeneratingFunction.poly_mul (p q : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.mul p q) = GeneratingFunction.poly p * GeneratingFunction.poly q
+```
 
-First error
+- `OpenMath.A299896.GeneratingFunction.poly_shift` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
+```lean
+OpenMath.A299896.GeneratingFunction.poly_shift (d : ℕ) (p : List ℤ) :
+  GeneratingFunction.poly (List.replicate d 0 ++ p) = PowerSeries.X ^ d * GeneratingFunction.poly p
+```
 
-- `finiteShell` · line 26 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_difference` · line 164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem finiteShell (ds : List ℕ) (base n : ℕ) (hpos : ∀ d ∈ ds, 0 < d) :
-    Finite {k : Fin ds.length → ℕ // base + weight ds k = n}
+OpenMath.A299896.GeneratingFunction.poly_difference (d : ℕ) (p : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.difference d p) = (1 - PowerSeries.X ^ d) * GeneratingFunction.poly p
 ```
 
-- `ncard_sphere` · line 63 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_factors` · line 173 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ncard_sphere [Fintype A] (e : V ≃ Σ a, (Fin (ds a).length → ℕ))
-    (distance : V → ℕ) (hpos : ∀ a d, d ∈ ds a → 0 < d)
-    (h : ∀ x, distance x = base (e x).1 + weight (ds (e x).1) (e x).2) (n : ℕ) :
-    {x : V | distance x = n}.ncard = ∑ a, shell (ds a) (base a) n
+OpenMath.A299896.GeneratingFunction.poly_factors (ds : List ℕ) (p : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.applyFactors ds p) =
+    GeneratingFunction.factors ds * GeneratingFunction.poly p
 ```
 
-- `ncard_edist` · line 73 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_trim` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ncard_edist [Fintype A] (G : SimpleGraph V) (root : V)
-    (e : V ≃ Σ a, (Fin (ds a).length → ℕ))
-    (hpos : ∀ a d, d ∈ ds a → 0 < d)
-    (h : ∀ x, G.edist root x = ↑(base (e x).1 + weight (ds (e x).1) (e x).2)) (n : ℕ) :
-    {x : V | G.edist root x = ↑n}.ncard = ∑ a, shell (ds a) (base a) n
+OpenMath.A299896.GeneratingFunction.poly_trim (p : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.trim p) = GeneratingFunction.poly p
 ```
 
-- `sum_by_class` · line 88 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.coefficients_of_series` · line 196 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_class {B : Type*} [Fintype A] [Fintype B] [DecidableEq B]
-    (label : A → B) (f : B → ℕ) :
-    ∑ a, f (label a) =
-      ∑ b, (Finset.univ.filter (fun a => label a = b)).card * f b
+OpenMath.A299896.GeneratingFunction.coefficients_of_series (p q : List ℤ) (a : ℕ → ℤ)
+  (h : GeneratingFunction.poly q * PowerSeries.mk a = GeneratingFunction.poly p) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), q.getD j 0 * a (n - j) = p.getD n 0
 ```
 
-- `coeff_poly` · line 114 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.geometric_identity` · line 210 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_poly (p : List ℤ) (n : ℕ) :
-    PowerSeries.coeff n (poly p) = p.getD n 0
+OpenMath.A299896.GeneratingFunction.geometric_identity (d : ℕ) (hd : 0 < d) :
+  (1 - PowerSeries.X ^ d) * GeneratingFunction.geometric d = 1
 ```
 
-- `poly_add` · line 131 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.cancel_geometric` · line 225 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_add (p q : List ℤ) : poly (add p q) = poly p + poly q
+OpenMath.A299896.GeneratingFunction.cancel_geometric (ds : List ℕ) (h : ∀ d ∈ ds, 0 < d) :
+  GeneratingFunction.factors ds * GeneratingFunction.geometricProduct ds = 1
 ```
 
-- `poly_scale` · line 139 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.clear_groups` · line 251 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_scale (c : ℤ) (p : List ℤ) :
-    poly (p.map (c * ·)) = PowerSeries.C c * poly p
+OpenMath.A299896.GeneratingFunction.clear_groups (gs : List GeneratingFunction.Group)
+  (hs : ∀ g ∈ gs, (g.1 ++ GeneratingFunction.complement g.1).Perm GeneratingFunction.allLengths ∧ ∀ d ∈ g.1, 0 < d) :
+  GeneratingFunction.factors GeneratingFunction.allLengths * GeneratingFunction.series gs =
+    GeneratingFunction.poly (GeneratingFunction.cleared gs)
 ```
 
-- `poly_mul` · line 149 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.lengths_valid` · line 328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_mul (p q : List ℤ) : poly (mul p q) = poly p * poly q
+OpenMath.A299896.GeneratingFunction.lengths_valid (g : GeneratingFunction.Group) :
+  g ∈ GeneratingFunction.histogramGroups →
+    (g.1 ++ GeneratingFunction.complement g.1).Perm GeneratingFunction.allLengths ∧ ∀ d ∈ g.1, 0 < d
 ```
 
-- `poly_shift` · line 154 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_denominator` · line 332 · verified · axioms none
 
 ```lean
-theorem poly_shift (d : ℕ) (p : List ℤ) :
-    poly (List.replicate d 0 ++ p) = PowerSeries.X ^ d * poly p
+OpenMath.A299896.GeneratingFunction.check_denominator :
+  GeneratingFunction.trim (GeneratingFunction.mul GeneratingFunction.multiplier denominator) =
+    GeneratingFunction.trim (GeneratingFunction.applyFactors GeneratingFunction.allLengths [1])
 ```
 
-- `poly_difference` · line 164 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_numerator` · line 336 · verified · axioms none
 
 ```lean
-theorem poly_difference (d : ℕ) (p : List ℤ) :
-    poly (difference d p) = (1-PowerSeries.X^d) * poly p
+OpenMath.A299896.GeneratingFunction.check_numerator :
+  GeneratingFunction.trim (GeneratingFunction.cleared GeneratingFunction.histogramGroups) =
+    GeneratingFunction.trim (GeneratingFunction.mul GeneratingFunction.multiplier numerator)
 ```
 
-- `poly_factors` · line 173 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.histogram_identity` · line 341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_factors (ds : List ℕ) (p : List ℤ) :
-    poly (applyFactors ds p) = factors ds * poly p
+OpenMath.A299896.GeneratingFunction.histogram_identity :
+  GeneratingFunction.poly denominator * GeneratingFunction.series GeneratingFunction.histogramGroups =
+    GeneratingFunction.poly numerator
 ```
 
-- `poly_trim` · line 185 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram` · line 357 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_trim (p : List ℤ) : poly (trim p) = poly p
+OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram
+  (h : (PowerSeries.mk fun n => ↑(coordination n)) = GeneratingFunction.series GeneratingFunction.histogramGroups)
+  (n : ℕ) : ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `coefficients_of_series` · line 196 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient` · line 413 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coefficients_of_series (p q : List ℤ) (a : ℕ → ℤ)
-    (h : poly q * PowerSeries.mk a = poly p) (n : ℕ) :
-    (∑ j ∈ Finset.range (n+1), q.getD j 0 * a (n-j)) = p.getD n 0
+OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient (ds : List ℕ) (base n : ℕ) (hds : ∀ d ∈ ds, 0 < d) :
+  ↑(ChartCount.shell ds base n) = (PowerSeries.coeff n) (PowerSeries.X ^ base * GeneratingFunction.geometricProduct ds)
 ```
 
-- `geometric_identity` · line 210 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.base_polynomial` · line 449 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem geometric_identity (d : ℕ) (hd : 0 < d) :
-    (1 - PowerSeries.X^d) * geometric d = 1
+OpenMath.A299896.ChartAssembly.base_polynomial.{u_1} {A : Type u_1} [Fintype A] (gs : List GeneratingFunction.Group)
+  (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (j : Fin gs.length) : GeneratingFunction.poly (gs.get j).2 = ∑ a with label a = j, PowerSeries.X ^ base a
 ```
 
-- `cancel_geometric` · line 225 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sum_by_histogram` · line 460 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cancel_geometric (ds : List ℕ) (h : ∀ d ∈ ds, 0 < d) :
-    factors ds * geometricProduct ds = 1
+OpenMath.A299896.ChartAssembly.sum_by_histogram.{u_1} {A : Type u_1} [Fintype A] (gs : List GeneratingFunction.Group)
+  (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  ∑ a, PowerSeries.X ^ base a * GeneratingFunction.geometricProduct (gs.get (label a)).1 = GeneratingFunction.series gs
 ```
 
-- `clear_groups` · line 251 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sphere_series_of_histogram` · line 480 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem clear_groups (gs : List Group) (hs : ∀ g ∈ gs,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1, 0 < d) :
-    factors allLengths * series gs = poly (cleared gs)
+OpenMath.A299896.ChartAssembly.sphere_series_of_histogram.{u_1, u_2} {A : Type u_1} {V : Type u_2} [Fintype A]
+  (G : SimpleGraph V) (root : V) (gs : List GeneratingFunction.Group) (label : A → Fin gs.length) (base : A → ℕ)
+  (e : V ≃ (a : A) × (Fin (gs.get (label a)).1.length → ℕ)) (hpos : ∀ (a : A), ∀ d ∈ (gs.get (label a)).1, 0 < d)
+  (hdist : ∀ (x : V), G.edist root x = ↑(base (e x).fst + ChartCount.weight (gs.get (label (e x).fst)).1 (e x).snd))
+  (hcount : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  (PowerSeries.mk fun n => ↑{x | G.edist root x = ↑n}.ncard) = GeneratingFunction.series gs
 ```
 
-- `lengths_valid` · line 328 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.histogram_weights_positive` · line 496 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem lengths_valid : ∀ g ∈ histogramGroups,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1, 0 < d
+OpenMath.A299896.ChartAssembly.histogram_weights_positive (j : Fin GeneratingFunction.histogramGroups.length) (d : ℕ)
+  (hd : d ∈ (GeneratingFunction.histogramGroups.get j).1) : 0 < d
 ```
 
-- `check_denominator` · line 332 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts` · line 505 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_denominator :
-    trim (mul multiplier denominator) = trim (applyFactors allLengths [1])
+OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts.{u_1} {A : Type u_1} [Fintype A]
+  (label : A → Fin GeneratingFunction.histogramGroups.length) (base : A → ℕ)
+  (e : Vertex ≃ (a : A) × (Fin (GeneratingFunction.histogramGroups.get (label a)).1.length → ℕ))
+  (hdist :
+    ∀ (v : Vertex),
+      bar.edist OMA.S_oeis_a299896.origin v =
+        ↑(base (e v).fst + ChartCount.weight (GeneratingFunction.histogramGroups.get (label (e v).fst)).1 (e v).snd))
+  (hcount :
+    ∀ (j : Fin GeneratingFunction.histogramGroups.length) (d : ℕ),
+      (GeneratingFunction.histogramGroups.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (n : ℕ) : ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `check_numerator` · line 336 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.inactive` · line 532 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_numerator :
-    trim (cleared histogramGroups) = trim (mul multiplier numerator)
+OpenMath.A299896.ConeRows.inactive.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : ConeRows I C P) (c : C) (i : I) : i ∉ self.active c → self.row c i = 0
 ```
 
-- `histogram_identity` · line 341 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.dual` · line 533 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem histogram_identity : poly denominator * series histogramGroups = poly numerator
+OpenMath.A299896.ConeRows.dual.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I] [DecidableEq I]
+  [AddCommGroup P] (self : ConeRows I C P) (c : C) (i : I) :
+  i ∈ self.active c → ∀ (j : I), (self.row c j) (self.ray i) = if i = j then 1 else 0
 ```
 
-- `shell_recurrence_of_histogram` · line 357 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.covers` · line 535 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shell_recurrence_of_histogram
-    (h : PowerSeries.mk (fun n => (coordination n : ℤ)) = series histogramGroups) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.ConeRows.covers.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : ConeRows I C P) (p : P) (i : I) : 0 ≤ (self.row (self.chart p) i) p
 ```
 
-- `weighted_shell_coefficient` · line 413 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.agree` · line 539 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem weighted_shell_coefficient (ds : List ℕ) (base n : ℕ)
-    (hds : ∀ d ∈ ds, 0 < d) :
-    (shell ds base n : ℤ) = PowerSeries.coeff n (PowerSeries.X^base * geometricProduct ds)
+OpenMath.A299896.RationalFan.agree.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : RationalFan I C P) (c d : C) (p : P) :
+  (∀ (i : I), 0 ≤ (self.row c i) p) → (∀ (i : I), 0 ≤ (self.row d i) p) → ∀ (i : I), (self.row c i) p = (self.row d i) p
 ```
 
-- `base_polynomial` · line 449 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.lattice3_ext` · line 556 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem base_polynomial (gs : List Group) (label : A → Fin gs.length) (base : A → ℕ)
-    (h : ∀ j d, (gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) (j : Fin gs.length) :
-    poly (gs.get j).2 =
-      ∑ a ∈ Finset.univ.filter (fun a => label a = j), (PowerSeries.X : Series) ^ base a
+OpenMath.A299896.ConeRows.lattice3_ext {f g : ConeRows.Lattice3 →+ ℚ}
+  (h : ∀ (j : Fin 3), f (ConeRows.axis j) = g (ConeRows.axis j)) (p : ConeRows.Lattice3) : f p = g p
 ```
 
-- `sum_by_histogram` · line 460 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.rowExpansion_of_axes` · line 566 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_histogram (gs : List Group) (label : A → Fin gs.length) (base : A → ℕ)
-    (h : ∀ j d, (gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) :
-    (∑ a, (PowerSeries.X : Series) ^ base a * geometricProduct (gs.get (label a)).1) =
-      series gs
+OpenMath.A299896.ConeRows.rowExpansion_of_axes.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq I]
+  (F : ConeRows I C ConeRows.Lattice3)
+  (check :
+    ∀ (c d : C) (i : I) (a : Fin 3),
+      (F.row d i) (ConeRows.axis a) = ∑ j ∈ F.active c, (F.row c j) (ConeRows.axis a) * (F.row d i) (F.ray j)) :
+  F.RowExpansion
 ```
 
-- `sphere_series_of_histogram` · line 480 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.eval_on_axes` · line 580 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sphere_series_of_histogram (G : SimpleGraph V) (root : V)
-    (gs : List Group) (label : A → Fin gs.length) (base : A → ℕ)
-    (e : V ≃ Σ a, (Fin (gs.get (label a)).1.length → ℕ))
-    (hpos : ∀ a d, d ∈ (gs.get (label a)).1 → 0 < d)
-    (hdist : ∀ x, G.edist root x =
-      ↑(base (e x).1 + weight (gs.get (label (e x).1)).1 (e x).2))
-    (hcount : ∀ j d, (gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) :
-    PowerSeries.mk (fun n => ({x : V | G.edist root x = ↑n}.ncard : ℤ)) = series gs
+OpenMath.A299896.ConeRows.eval_on_axes (f : ConeRows.Lattice3 →+ ℚ) (p : ConeRows.Lattice3) :
+  f p = ∑ k, ConeRows.entry k p * f (ConeRows.axis k)
 ```
 
-- `histogram_weights_positive` · line 496 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.rowExpansion_of_inverse` · line 592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem histogram_weights_positive (j : Fin histogramGroups.length)
-    (d : ℕ) (hd : d ∈ (histogramGroups.get j).1) : 0 < d
+OpenMath.A299896.ConeRows.rowExpansion_of_inverse.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq I]
+  (F : ConeRows I C ConeRows.Lattice3)
+  (check :
+    ∀ (c : C) (a k : Fin 3),
+      ConeRows.entry k (ConeRows.axis a) =
+        ∑ j ∈ F.active c, (F.row c j) (ConeRows.axis a) * ConeRows.entry k (F.ray j)) :
+  F.RowExpansion
 ```
 
-- `recurrence_of_distance_charts` · line 505 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.sandwiches_of_active` · line 618 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence_of_distance_charts (label : A → Fin histogramGroups.length) (base : A → ℕ)
-    (e : Vertex ≃ Σ a, (Fin (histogramGroups.get (label a)).1.length → ℕ))
-    (hdist : ∀ v, bar.edist origin v =
-      ↑(base (e v).1 + weight (histogramGroups.get (label (e v).1)).1 (e v).2))
-    (hcount : ∀ j d, (histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a => label a = j ∧ base a = d)).card) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.ConeRows.sandwiches_of_active.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P)
+  (check :
+    ∀ (c : C),
+      ∀ i ∈ F.active c,
+        ∀ (d : C),
+          ∃ k,
+            (∀ j ∈ F.active c, (if j = i then 1 else 0) ≤ (F.row k i) (F.ray j)) ∧
+              ∀ j ∈ F.active d, (F.row k i) (F.ray j) ≤ if j = i then 1 else 0) :
+  F.Sandwiches
 ```
 
-- `lattice3_ext` · line 556 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.compare_on_cone` · line 633 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem lattice3_ext {f g : Lattice3 →+ ℚ}
-    (h : ∀ j, f (axis j) = g (axis j)) (p : Lattice3) : f p = g p
+OpenMath.A299896.ConeRows.compare_on_cone.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P) (expand : F.RowExpansion) {c d k : C} {i : I} {p : P}
+  (hp : ∀ (j : I), 0 ≤ (F.row c j) p) (hr : ∀ j ∈ F.active c, (F.row d i) (F.ray j) ≤ (F.row k i) (F.ray j)) :
+  (F.row d i) p ≤ (F.row k i) p
 ```
 
-- `rowExpansion_of_axes` · line 566 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.sandwich_endpoints` · line 643 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowExpansion_of_axes (F : ConeRows I C Lattice3)
-    (check : ∀ c d i a, F.row d i (axis a) =
-      ∑ j ∈ F.active c, F.row c j (axis a) * F.row d i (F.ray j)) :
-    F.RowExpansion
+OpenMath.A299896.ConeRows.sandwich_endpoints.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P) (expand : F.RowExpansion) (sand : F.Sandwiches) {c d : C}
+  {p q : P} (hp : ∀ (j : I), 0 ≤ (F.row c j) p) (hq : ∀ (j : I), 0 ≤ (F.row d j) q) (i : I) :
+  ∃ k, (F.row c i) p ≤ (F.row k i) p ∧ (F.row k i) q ≤ (F.row d i) q
 ```
 
-- `eval_on_axes` · line 580 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.edge_drop_le` · line 660 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem eval_on_axes (f : Lattice3 →+ ℚ) (p : Lattice3) :
-    f p = ∑ k, entry k p * f (axis k)
+OpenMath.A299896.ConeRows.edge_drop_le.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P) (expand : F.RowExpansion) (sand : F.Sandwiches) (p q : P)
+  (i : I) (δ : ℚ) (grad : ∀ (k : C), (F.row k i) (p - q) ≤ δ) : (F.row (F.chart p) i) p - (F.row (F.chart q) i) q ≤ δ
 ```
 
-- `rowExpansion_of_inverse` · line 592 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_eq_row` · line 676 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowExpansion_of_inverse (F : ConeRows I C Lattice3)
-    (check : ∀ c a k, entry k (axis a) =
-      ∑ j ∈ F.active c, F.row c j (axis a) * entry k (F.ray j)) :
-    F.RowExpansion
+OpenMath.A299896.RationalFan.coord_eq_row.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {c : C} {p : P} (hin : ∀ (j : I), 0 ≤ (F.row c j) p)
+  (i : I) : F.coord p i = (F.row c i) p
 ```
 
-- `sandwiches_of_active` · line 618 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_zero` · line 679 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwiches_of_active
-    (check : ∀ c i, i ∈ F.active c → ∀ d, ∃ k : C,
-      (∀ j ∈ F.active c, (if j = i then (1 : ℚ) else 0) ≤ F.row k i (F.ray j)) ∧
-      (∀ j ∈ F.active d, F.row k i (F.ray j) ≤ (if j = i then (1 : ℚ) else 0))) :
-    F.Sandwiches
+OpenMath.A299896.RationalFan.coord_zero.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (i : I) : F.coord 0 i = 0
 ```
 
-- `compare_on_cone` · line 633 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_sub_ray` · line 684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_on_cone (expand : F.RowExpansion) {c d k : C} {i : I} {p : P}
-    (hp : ∀ j, 0 ≤ F.row c j p)
-    (hr : ∀ j ∈ F.active c, F.row d i (F.ray j) ≤ F.row k i (F.ray j)) :
-    F.row d i p ≤ F.row k i p
+OpenMath.A299896.RationalFan.coord_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (h : 1 ≤ F.coord p i) (j : I) :
+  F.coord (p - F.ray i) j = F.coord p j - if i = j then 1 else 0
 ```
 
-- `sandwich_endpoints` · line 643 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.succ_ceil.{u_1,` · line 712 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwich_endpoints (expand : F.RowExpansion) (sand : F.Sandwiches)
-    {c d : C} {p q : P} (hp : ∀ j, 0 ≤ F.row c j p) (hq : ∀ j, 0 ≤ F.row d j q)
-    (i : I) : ∃ k : C, F.row c i p ≤ F.row k i p ∧ F.row k i q ≤ F.row d i q
+OpenMath.A299896.RationalFan.succ_ceil.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (h : 1 ≤ F.coord p i) (j : I) :
+  ⌈F.coord p j⌉₊ = ⌈F.coord (p - F.ray i) j⌉₊ + if i = j then 1 else 0
 ```
 
-- `edge_drop_le` · line 660 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_sub_ray` · line 721 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_drop_le (expand : F.RowExpansion) (sand : F.Sandwiches)
-    (p q : P) (i : I) (δ : ℚ) (grad : ∀ k, F.row k i (p - q) ≤ δ) :
-    F.row (F.chart p) i p - F.row (F.chart q) i q ≤ δ
+OpenMath.A299896.RationalFan.excess_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i)
+  (h : ↑K < F.coord p i) (j : I) : F.excess K p j = F.excess K (p - F.ray i) j + if i = j then 1 else 0
 ```
 
-- `coord_eq_row` · line 676 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.anchor_sub_ray` · line 731 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_eq_row {c : C} {p : P} (hin : ∀ j, 0 ≤ F.row c j p) (i : I) :
-    F.coord p i = F.row c i p
+OpenMath.A299896.RationalFan.anchor_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i)
+  (h : ↑K < F.coord p i) : F.anchor K (p - F.ray i) = F.anchor K p
 ```
 
-- `coord_zero` · line 679 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.value_sub_ray` · line 739 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem coord_zero (i : I) : F.coord 0 i = 0
+OpenMath.A299896.RationalFan.value_sub_ray.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {K : ℕ} (cost : I → ℕ)
+  (base : S → P → ℕ) (s : S) {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : ↑K < F.coord p i) :
+  F.value K cost base s p = F.value K cost base s (p - F.ray i) + cost i
 ```
 
-- `coord_sub_ray` · line 684 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.rank_sub_ray` · line 748 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_sub_ray {p : P} {i : I} (h : 1 ≤ F.coord p i) (j : I) :
-    F.coord (p - F.ray i) j = F.coord p j - (if i = j then 1 else 0)
+OpenMath.A299896.RationalFan.rank_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) :
+  F.rank (p - F.ray i) < F.rank p
 ```
 
-- `succ_ceil` · line 712 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.periodic_fromRel` · line 774 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem succ_ceil {p : P} {i : I} (h : 1 ≤ F.coord p i)
-    (j : I) : ⌈F.coord p j⌉₊ = ⌈F.coord (p - F.ray i) j⌉₊ + (if i = j then 1 else 0)
+OpenMath.A299896.RationalFan.periodic_fromRel.{u_3, u_4} {P : Type u_3} {S : Type u_4} [AddCommGroup P]
+  (R : S → S → P → Prop) (x y : S × P) (v : P) :
+  (SimpleGraph.fromRel fun a b => R a.1 b.1 (b.2 - a.2)).Adj x y ↔
+    (SimpleGraph.fromRel fun a b => R a.1 b.1 (b.2 - a.2)).Adj ((RationalFan.shift v) x) ((RationalFan.shift v) y)
 ```
 
-- `excess_sub_ray` · line 721 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.reduce_outside_coreAt` · line 789 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_sub_ray {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : (K : ℚ) < F.coord p i)
-    (j : I) : F.excess K p j = F.excess K (p - F.ray i) j + (if i = j then 1 else 0)
+OpenMath.A299896.RationalFan.reduce_outside_coreAt.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (G : SimpleGraph (S × P)) (s₀ : S)
+  (K L : ℕ) (hK : K ≤ L) (hL : 1 ≤ L) (δ : I → ℚ) (hδ : ∀ (i : I), 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
+  (periodic : ∀ (x y : S × P) (v : P), G.Adj x y ↔ G.Adj ((RationalFan.shift v) x) ((RationalFan.shift v) y))
+  (variation : ∀ (x y : S × P), G.Adj x y → ∀ (i : I), F.coord x.2 i - F.coord y.2 i ≤ δ i) (x : S × P)
+  (outside : ¬F.coreAt L δ x.2) :
+  ∃ T k,
+    F.rank (T x).2 < F.rank x.2 ∧
+      T x ≠ (s₀, 0) ∧
+        F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
+          (∀ (y : S × P), G.Adj x y ↔ G.Adj (T x) (T y)) ∧
+            ∀ (y : S × P), G.Adj x y → F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k
 ```
 
-- `anchor_sub_ray` · line 731 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.reduce_outside_core` · line 820 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_sub_ray {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : (K : ℚ) < F.coord p i) :
-    F.anchor K (p - F.ray i) = F.anchor K p
+OpenMath.A299896.RationalFan.reduce_outside_core.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (G : SimpleGraph (S × P)) (s₀ : S)
+  (K : ℕ) (δ : I → ℚ) (hδ : ∀ (i : I), 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
+  (periodic : ∀ (x y : S × P) (v : P), G.Adj x y ↔ G.Adj ((RationalFan.shift v) x) ((RationalFan.shift v) y))
+  (variation : ∀ (x y : S × P), G.Adj x y → ∀ (i : I), F.coord x.2 i - F.coord y.2 i ≤ δ i) (x : S × P)
+  (outside : ¬F.core K δ x.2) :
+  ∃ T k,
+    F.rank (T x).2 < F.rank x.2 ∧
+      T x ≠ (s₀, 0) ∧
+        F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
+          (∀ (y : S × P), G.Adj x y ↔ G.Adj (T x) (T y)) ∧
+            ∀ (y : S × P), G.Adj x y → F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k
 ```
 
-- `value_sub_ray` · line 739 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.clip` · line 850 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_sub_ray {K : ℕ} (cost : I → ℕ) (base : S → P → ℕ) (s : S)
-    {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : (K : ℚ) < F.coord p i) :
-    F.value K cost base s p = F.value K cost base s (p - F.ray i) + cost i
+OpenMath.A299896.RationalFan.clip (x : ℚ) (hn : 0 ≤ x) :
+  0 ≤ x - ↑(⌈x⌉₊ - 2) ∧ x - ↑(⌈x⌉₊ - 2) ≤ 2 ∧ (0 < ⌈x⌉₊ - 2 → 1 < x - ↑(⌈x⌉₊ - 2))
 ```
 
-- `rank_sub_ray` · line 748 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.active_of_pos.{u_1,` · line 867 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rank_sub_ray {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) :
-    F.rank (p - F.ray i) < F.rank p
+OpenMath.A299896.RationalFan.active_of_pos.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (hp : 0 < F.coord p i) :
+  i ∈ F.active (F.chart p)
 ```
 
-- `periodic_fromRel` · line 774 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.row_steps.{u_1,` · line 872 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem periodic_fromRel (R : S → S → P → Prop) (x y : S × P) (v : P) :
-    (SimpleGraph.fromRel fun a b : S × P => R a.1 b.1 (b.2 - a.2)).Adj x y ↔
-    (SimpleGraph.fromRel fun a b : S × P => R a.1 b.1 (b.2 - a.2)).Adj
-      (shift v x) (shift v y)
+OpenMath.A299896.RationalFan.row_steps.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (c : C) (steps : I → ℕ)
+  (valid : ∀ (i : I), steps i ≠ 0 → i ∈ F.active c) (j : I) : (F.row c j) (∑ i, steps i • F.ray i) = ↑(steps j)
 ```
 
-- `reduce_outside_coreAt` · line 789 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_anchor_two` · line 883 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_outside_coreAt (G : SimpleGraph (S × P)) (s₀ : S) (K L : ℕ) (hK : K ≤ L) (hL : 1 ≤ L)
-    (δ : I → ℚ) (hδ : ∀ i, 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
-    (periodic : ∀ x y : S × P, ∀ v : P, G.Adj x y ↔ G.Adj (shift v x) (shift v y))
-    (variation : ∀ x y : S × P, G.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ δ i)
-    (x : S × P) (outside : ¬ F.coreAt L δ x.2) :
-    ∃ (T : S × P ≃ S × P) (k : ℕ),
-      F.rank (T x).2 < F.rank x.2 ∧ T x ≠ (s₀, 0) ∧
-      F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
-      (∀ y, G.Adj x y ↔ G.Adj (T x) (T y)) ∧
-      (∀ y, G.Adj x y →
-        F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k)
+OpenMath.A299896.RationalFan.coord_anchor_two.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (p : P) (i : I) :
+  F.coord (F.anchor 2 p) i = F.coord p i - ↑(F.excess 2 p i)
 ```
 
-- `reduce_outside_core` · line 820 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_free` · line 900 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_outside_core (G : SimpleGraph (S × P)) (s₀ : S) (K : ℕ)
-    (δ : I → ℚ) (hδ : ∀ i, 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
-    (periodic : ∀ x y : S × P, ∀ v : P, G.Adj x y ↔ G.Adj (shift v x) (shift v y))
-    (variation : ∀ x y : S × P, G.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ δ i)
-    (x : S × P) (outside : ¬ F.core K δ x.2) :
-    ∃ (T : S × P ≃ S × P) (k : ℕ),
-      F.rank (T x).2 < F.rank x.2 ∧ T x ≠ (s₀, 0) ∧
-      F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
-      (∀ y, G.Adj x y ↔ G.Adj (T x) (T y)) ∧
-      (∀ y, G.Adj x y →
-        F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k)
+OpenMath.A299896.RationalFan.excess_free.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (hi : F.excess 2 p i ≠ 0) :
+  1 < F.coord (↑(F.cell p)) i
 ```
 
-- `clip` · line 850 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_lift` · line 911 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem clip (x : ℚ) (hn : 0 ≤ x) :
-    0 ≤ x - (↑(⌈x⌉₊ - 2) : ℚ) ∧ x - (↑(⌈x⌉₊ - 2) : ℚ) ≤ 2 ∧
-      (0 < ⌈x⌉₊ - 2 → 1 < x - (↑(⌈x⌉₊ - 2) : ℚ))
+OpenMath.A299896.RationalFan.coord_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
+  F.coord (F.lift a k) i = F.coord (↑a) i + ↑(F.spread a k i)
 ```
 
-- `active_of_pos` · line 867 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_lift` · line 926 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem active_of_pos {p : P} {i : I} (hp : 0 < F.coord p i) : i ∈ F.active (F.chart p)
+OpenMath.A299896.RationalFan.excess_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
+  F.excess 2 (F.lift a k) i = F.spread a k i
 ```
 
-- `row_steps` · line 872 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.cell_lift` · line 936 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem row_steps (c : C) (steps : I → ℕ) (valid : ∀ i, steps i ≠ 0 → i ∈ F.active c)
-    (j : I) : F.row c j (∑ i, steps i • F.ray i) = (steps j : ℚ)
+OpenMath.A299896.RationalFan.cell_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) :
+  F.cell (F.lift a k) = a
 ```
 
-- `coord_anchor_two` · line 883 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.congr_free_val.{u_1,` · line 942 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_anchor_two (p : P) (i : I) :
-    F.coord (F.anchor 2 p) i = F.coord p i - ↑(F.excess 2 p i)
+OpenMath.A299896.RationalFan.congr_free_val.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {a b : F.AnchorCell} (e : a = b) {i : F.Free a}
+  {j : F.Free b} (h : i ≍ j) : ↑i = ↑j
 ```
 
-- `excess_free` · line 900 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.value_eq_weight` · line 986 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_free {p : P} {i : I} (hi : F.excess 2 p i ≠ 0) : 1 < F.coord (F.cell p).val i
+OpenMath.A299896.RationalFan.value_eq_weight.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (cost : I → ℕ) (base : S → P → ℕ)
+  (ds : S × F.AnchorCell → List ℕ) (axes : (a : S × F.AnchorCell) → Fin (ds a).length ≃ F.Free a.2)
+  (hcost : ∀ (a : S × F.AnchorCell) (j : Fin (ds a).length), cost ↑((axes a) j) = (ds a).get j) (x : S × P) :
+  F.value 2 cost base x.1 x.2 =
+    base ((F.labeled ds axes) x).fst.1 ↑((F.labeled ds axes) x).fst.2 +
+      ChartCount.weight (ds ((F.labeled ds axes) x).fst) ((F.labeled ds axes) x).snd
 ```
 
-- `coord_lift` · line 911 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.shiftCount_eq_excess` · line 3244 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_lift (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
-    F.coord (F.lift a k) i = F.coord a.val i + ↑(F.spread a k i)
+OpenMath.A299896.BarData.shiftCount_eq_excess (u : ℤ) : BarData.shiftCount u = ⌈↑u / 4⌉₊ - 2
 ```
 
-- `excess_lift` · line 926 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.shiftVector_eq_smul` · line 3254 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem excess_lift (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
-    F.excess 2 (F.lift a k) i = F.spread a k i
+OpenMath.A299896.BarData.shiftVector_eq_smul (p : BarData.Vec) (n : ℕ) : BarData.shiftVector p n = n • p
 ```
 
-- `cell_lift` · line 936 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sum_on_chart.{u_1}` · line 3257 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cell_lift (a : F.AnchorCell) (k : F.Free a → ℕ) : F.cell (F.lift a k) = a
+OpenMath.A299896.BarData.sum_on_chart.{u_1} {A : Type u_1} [AddCommMonoid A] (c : Fin 128) (f : Fin 66 → A)
+  (inj : Function.Injective (BarData.activeRay c))
+  (off : ∀ (i : Fin 66), (∀ (j : Fin 3), BarData.activeRay c j ≠ i) → f i = 0) :
+  ∑ i, f i = f (BarData.activeRay c 0) + f (BarData.activeRay c 1) + f (BarData.activeRay c 2)
 ```
 
-- `congr_free_val` · line 942 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.ray_eq` · line 3276 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem congr_free_val {a b : F.AnchorCell} (e : a = b) {i : F.Free a} {j : F.Free b}
-    (h : HEq i j) : i.val = j.val
+OpenMath.A299896.BarData.ChartModel.ray_eq {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (i : Fin 66) : F.ray i = BarData.ray i
 ```
 
-- `value_eq_weight` · line 986 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.inj` · line 3277 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_eq_weight (cost : I → ℕ) (base : S → P → ℕ)
-    (ds : S × F.AnchorCell → List ℕ) (axes : ∀ a, Fin (ds a).length ≃ F.Free a.2)
-    (hcost : ∀ a j, cost (axes a j).val = (ds a).get j) (x : S × P) :
-    F.value 2 cost base x.1 x.2 =
-      base (F.labeled ds axes x).1.1 (F.labeled ds axes x).1.2.val +
-      ChartCount.weight (ds (F.labeled ds axes x).1) (F.labeled ds axes x).2
+OpenMath.A299896.BarData.ChartModel.inj {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (self : BarData.ChartModel F)
+  (c : Fin 128) : Function.Injective (BarData.activeRay c)
 ```
 
-- `shiftCount_eq_excess` · line 3244 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.chosen` · line 3278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shiftCount_eq_excess (u : ℤ) : shiftCount u = ⌈(u : ℚ) / 4⌉₊ - 2
+OpenMath.A299896.BarData.ChartModel.chosen {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (p : BarData.Vec) : BarData.hasPoint (BarData.chart p) p = true
 ```
 
-- `shiftVector_eq_smul` · line 3254 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.on_row` · line 3279 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shiftVector_eq_smul (p : Vec) (n : ℕ) : shiftVector p n = n • p
+OpenMath.A299896.BarData.ChartModel.on_row {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (c : Fin 128) (p : BarData.Vec) :
+  BarData.hasPoint c p = true →
+    ∀ (j : Fin 3), F.coord p (BarData.activeRay c j) = ↑(BarData.dot (BarData.row4 c j) p) / 4
 ```
 
-- `sum_on_chart` · line 3257 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.off_row` · line 3281 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem sum_on_chart {A : Type*} [AddCommMonoid A]
-    (c : Fin 128) (f : Fin 66 → A) (inj : Function.Injective (activeRay c))
-    (off : ∀ i, (∀ j, activeRay c j ≠ i) → f i = 0) :
-    ∑ i, f i = f (activeRay c 0) + f (activeRay c 1) + f (activeRay c 2)
+OpenMath.A299896.BarData.ChartModel.off_row {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (c : Fin 128) (p : BarData.Vec) :
+  BarData.hasPoint c p = true → ∀ (i : Fin 66), (∀ (j : Fin 3), BarData.activeRay c j ≠ i) → F.coord p i = 0
 ```
 
-- `on_excess` · line 3289 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.on_excess` · line 3289 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem on_excess {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) (j : Fin 3) :
-    F.excess 2 p (activeRay c j) = shiftCount (dot (row4 c j) p)
+OpenMath.A299896.BarData.ChartModel.on_excess {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) (j : Fin 3) :
+  F.excess 2 p (BarData.activeRay c j) = BarData.shiftCount (BarData.dot (BarData.row4 c j) p)
 ```
 
-- `off_excess` · line 3293 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.off_excess` · line 3293 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem off_excess {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) (i : Fin 66)
-    (hi : ∀ j, activeRay c j ≠ i) : F.excess 2 p i = 0
+OpenMath.A299896.BarData.ChartModel.off_excess {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) (i : Fin 66)
+  (hi : ∀ (j : Fin 3), BarData.activeRay c j ≠ i) : F.excess 2 p i = 0
 ```
 
-- `anchor_eq_foldIn` · line 3297 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.anchor_eq_foldIn` · line 3297 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_eq_foldIn {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    F.anchor 2 p = (foldIn c p).1
+OpenMath.A299896.BarData.ChartModel.anchor_eq_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  F.anchor 2 p = (BarData.foldIn c p).1
 ```
 
-- `cost_eq_foldIn` · line 3304 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.cost_eq_foldIn` · line 3304 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cost_eq_foldIn {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    (∑ i, F.excess 2 p i * length i) = (foldIn c p).2.1
+OpenMath.A299896.BarData.ChartModel.cost_eq_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  ∑ i, F.excess 2 p i * BarData.length i = (BarData.foldIn c p).2.1
 ```
 
-- `core_iff_foldIn` · line 3310 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.core_iff_foldIn` · line 3310 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_iff_foldIn {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    F.core 2 (fun i => variation i) p ↔ (foldIn c p).2.2 = true
+OpenMath.A299896.BarData.ChartModel.core_iff_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  F.core 2 (fun i => ↑(BarData.variation i)) p ↔ (BarData.foldIn c p).2.2 = true
 ```
 
-- `anchor_eq_fold` · line 3330 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.anchor_eq_fold` · line 3330 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_eq_fold (p : Vec) : F.anchor 2 p = (fold p).1
+OpenMath.A299896.BarData.ChartModel.anchor_eq_fold {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) : F.anchor 2 p = (BarData.fold p).1
 ```
 
-- `cost_eq_fold` · line 3333 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.cost_eq_fold` · line 3333 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cost_eq_fold (p : Vec) : (∑ i, F.excess 2 p i * length i) = (fold p).2.1
+OpenMath.A299896.BarData.ChartModel.cost_eq_fold {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) : ∑ i, F.excess 2 p i * BarData.length i = (BarData.fold p).2.1
 ```
 
-- `core_iff_fold` · line 3336 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.core_iff_fold` · line 3336 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_iff_fold (p : Vec) : F.core 2 (fun i => variation i) p ↔ (fold p).2.2 = true
+OpenMath.A299896.BarData.ChartModel.core_iff_fold {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) :
+  F.core 2 (fun i => ↑(BarData.variation i)) p ↔ (BarData.fold p).2.2 = true
 ```
 
-- `fold_eq_foldIn` · line 3341 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.fold_eq_foldIn` · line 3341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fold_eq_foldIn {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    fold p = foldIn c p
+OpenMath.A299896.BarData.ChartModel.fold_eq_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  BarData.fold p = BarData.foldIn c p
 ```
 
-- `value_eq_distance` · line 3349 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.value_eq_distance` · line 3349 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_eq_distance (p : Vec) (s : Fin 48) :
-    F.value 2 length (fun t q => BarTable.anchorDist q t) s p = BarTable.distance p s
+OpenMath.A299896.BarData.ChartModel.value_eq_distance {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) (s : Fin 48) :
+  F.value 2 BarData.length (fun t q => BarTable.anchorDist q t) s p = BarTable.distance p s
 ```
 
-- `freeRays_nodup` · line 3375 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.freeRays_nodup` · line 3375 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem freeRays_nodup (c : Fin 128) (p : Vec) : (freeRays c p).Nodup
+OpenMath.A299896.BarHistogram.freeRays_nodup {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (c : Fin 128) (p : BarData.Vec) : (BarHistogram.freeRays c p).Nodup
 ```
 
-- `mem_freeRays` · line 3379 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mem_freeRays` · line 3379 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mem_freeRays (c : Fin 128) (p : Vec) (hc : hasPoint c p = true) (i : Fin 66) :
-    i ∈ freeRays c p ↔ 1 < F.coord p i
+OpenMath.A299896.BarHistogram.mem_freeRays {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (c : Fin 128) (p : BarData.Vec) (hc : BarData.hasPoint c p = true) (i : Fin 66) :
+  i ∈ BarHistogram.freeRays c p ↔ 1 < F.coord p i
 ```
 
-- `axes_cost` · line 3407 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.axes_cost` · line 3407 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem axes_cost (a : F.AnchorCell) (c : Fin 128) (hc : hasPoint c a.val = true)
-    (ds : List ℕ) (h : (freeRays c a.val).map BarData.length = ds) (j : Fin ds.length) :
-    BarData.length (axes M a c hc ds h j).val = ds.get j
+OpenMath.A299896.BarHistogram.axes_cost {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (a : F.AnchorCell) (c : Fin 128) (hc : BarData.hasPoint c ↑a = true) (ds : List ℕ)
+  (h : List.map BarData.length (BarHistogram.freeRays c ↑a) = ds) (j : Fin ds.length) :
+  BarData.length ↑((BarHistogram.axes M a c hc ds h) j) = ds.get j
 ```
 
-- `recurrence` · line 3417 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.recurrence` · line 3417 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence [Fintype F.AnchorCell] (cone : F.AnchorCell → Fin 128)
-    (valid : ∀ a, hasPoint (cone a) a.val = true)
-    (label : F.AnchorCell → Fin histogramGroups.length)
-    (hweights : ∀ a, (freeRays (cone a) a.val).map BarData.length =
-      (histogramGroups.get (label a)).1)
-    (counts : ∀ j d, (histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter fun a : Fin 48 × F.AnchorCell =>
-        label a.2 = j ∧ BarTable.anchorDist a.2.val a.1 = d).card)
-    (dist : ∀ x : Vertex, bar.edist origin x = ↑(BarTable.distance x.2 x.1)) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.BarHistogram.recurrence {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  [Fintype F.AnchorCell] (cone : F.AnchorCell → Fin 128)
+  (valid : ∀ (a : F.AnchorCell), BarData.hasPoint (cone a) ↑a = true)
+  (label : F.AnchorCell → Fin GeneratingFunction.histogramGroups.length)
+  (hweights :
+    ∀ (a : F.AnchorCell),
+      List.map BarData.length (BarHistogram.freeRays (cone a) ↑a) =
+        (GeneratingFunction.histogramGroups.get (label a)).1)
+  (counts :
+    ∀ (j : Fin GeneratingFunction.histogramGroups.length) (d : ℕ),
+      (GeneratingFunction.histogramGroups.get j).2.getD d 0 =
+        ↑{a | label a.2 = j ∧ BarTable.anchorDist (↑a.2) a.1 = d}.card)
+  (dist : ∀ (x : Vertex), bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `row_bounds` · line 3479 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.row_bounds` · line 3479 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem row_bounds (a : F.AnchorCell) (j : Fin 3) :
-    0 ≤ dot (row4 (select a.val) j) a.val ∧ dot (row4 (select a.val) j) a.val < 9
+OpenMath.A299896.BarHistogram.row_bounds {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (a : F.AnchorCell) (j : Fin 3) :
+  0 ≤ BarData.dot (BarData.row4 (select ↑a) j) ↑a ∧ BarData.dot (BarData.row4 (select ↑a) j) ↑a < 9
 ```
 
-- `digit_int` · line 3499 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.digit_int` · line 3499 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem digit_int (a : F.AnchorCell) (j : Fin 3) :
-    ((digit M select covers a j).val : ℤ) = dot (row4 (select a.val) j) a.val
+OpenMath.A299896.BarHistogram.digit_int {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (a : F.AnchorCell) (j : Fin 3) :
+  ↑↑(BarHistogram.digit M select covers a j) = BarData.dot (BarData.row4 (select ↑a) j) ↑a
 ```
 
-- `decode_encode` · line 3509 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.decode_encode` · line 3509 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decode_encode (a : F.AnchorCell) : decode (encode M select covers a) = a.val
+OpenMath.A299896.BarHistogram.decode_encode {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (recon :
+    ∀ (c : Fin 128) (p : BarData.Vec),
+      4 • p =
+        BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+            BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+          BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2))
+  (a : F.AnchorCell) : BarHistogram.decode (BarHistogram.encode M select covers a) = ↑a
 ```
 
-- `correct_encode` · line 3520 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_encode` · line 3520 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correct_encode (a : F.AnchorCell) : correct select (encode M select covers a) = true
+OpenMath.A299896.BarHistogram.correct_encode {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (recon :
+    ∀ (c : Fin 128) (p : BarData.Vec),
+      4 • p =
+        BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+            BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+          BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2))
+  (a : F.AnchorCell) : BarHistogram.correct select (BarHistogram.encode M select covers a) = true
 ```
 
-- `correct_iff` · line 3526 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_iff` · line 3526 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem correct_iff (u : Code) : correct select u = true ↔
-    dot (row4 u.1 0) (decode u) = u.2.1.val ∧
-    dot (row4 u.1 1) (decode u) = u.2.2.1.val ∧
-    dot (row4 u.1 2) (decode u) = u.2.2.2.val ∧ select (decode u) = u.1
+OpenMath.A299896.BarHistogram.correct_iff (select : BarData.Vec → Fin 128) (u : BarHistogram.Code) :
+  BarHistogram.correct select u = true ↔
+    BarData.dot (BarData.row4 u.1 0) (BarHistogram.decode u) = ↑↑u.2.1 ∧
+      BarData.dot (BarData.row4 u.1 1) (BarHistogram.decode u) = ↑↑u.2.2.1 ∧
+        BarData.dot (BarData.row4 u.1 2) (BarHistogram.decode u) = ↑↑u.2.2.2 ∧ select (BarHistogram.decode u) = u.1
 ```
 
-- `decode_bounds` · line 3533 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.decode_bounds` · line 3533 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decode_bounds (u : Valid select) : ∀ i, F.coord (decode u.val) i ≤ 2
+OpenMath.A299896.BarHistogram.decode_bounds {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (u : BarHistogram.Valid select) (i : Fin 66) : F.coord (BarHistogram.decode ↑u) i ≤ 2
 ```
 
-- `facet_data` · line 3580 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.facet_data` · line 3580 · verified · axioms `propext`
 
 ```lean
-theorem facet_data : ∀ (c : Fin 128) (j : Fin 3),
-    let w
+OpenMath.A299896.BarData.facet_data (c : Fin 128) (j : Fin 3) :
+  have w := BarData.facet c j;
+  0 < w.2.1 ∧
+    0 < w.2.2 ∧
+      BarData.shiftVector (BarData.support c - BarData.support w.1) w.2.2 = BarData.shiftVector (BarData.row4 c j) w.2.1
 ```
 
-- `dot_shift` · line 3586 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.dot_shift` · line 3586 · verified · axioms `propext`
 
 ```lean
-theorem dot_shift (a p : Vec) (n : ℕ) :
-    dot (shiftVector a n) p = (n : ℤ) * dot a p
+OpenMath.A299896.BarData.dot_shift (a p : BarData.Vec) (n : ℕ) :
+  BarData.dot (BarData.shiftVector a n) p = ↑n * BarData.dot a p
 ```
 
-- `dot_subtract` · line 3591 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.dot_subtract` · line 3591 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem dot_subtract (a b p : Vec) : dot (a-b) p = dot a p - dot b p
+OpenMath.A299896.BarData.dot_subtract (a b p : BarData.Vec) : BarData.dot (a - b) p = BarData.dot a p - BarData.dot b p
 ```
 
-- `exists_cone` · line 3597 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.exists_cone` · line 3597 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_cone (p : Vec) : ∃ c : Fin 128, ∀ j : Fin 3, 0 ≤ dot (row4 c j) p
+OpenMath.A299896.BarData.exists_cone (p : BarData.Vec) : ∃ c, ∀ (j : Fin 3), 0 ≤ BarData.dot (BarData.row4 c j) p
 ```
 
-- `hasPoint_iff` · line 3612 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.hasPoint_iff` · line 3612 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem hasPoint_iff (c : Fin 128) (p : Vec) :
-    hasPoint c p = true ↔ ∀ j : Fin 3, 0 ≤ dot (row4 c j) p
+OpenMath.A299896.BarData.hasPoint_iff (c : Fin 128) (p : BarData.Vec) :
+  BarData.hasPoint c p = true ↔ ∀ (j : Fin 3), 0 ≤ BarData.dot (BarData.row4 c j) p
 ```
 
-- `chart_covers` · line 3622 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.chart_covers` · line 3622 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem chart_covers (p : Vec) (j : Fin 3) : 0 ≤ dot (row4 (chart p) j) p
+OpenMath.A299896.BarData.chart_covers (p : BarData.Vec) (j : Fin 3) :
+  0 ≤ BarData.dot (BarData.row4 (BarData.chart p) j) p
 ```
 
-- `incidence_data` · line 3655 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.incidence_data` · line 3655 · verified · axioms `propext`
 
 ```lean
-private theorem incidence_data : ∀ (c : Fin 128) (a b : Fin 3),
-    (activeRay c a = activeRay c b ↔ a = b) ∧
-    extRow4 c (activeRay c a) = row4 c a ∧
-    dot (row4 c a) (ray (activeRay c b)) = (if a=b then 4 else 0)
+OpenMath.A299896.BarData.incidence_data (c : Fin 128) (a b : Fin 3) :
+  (BarData.activeRay c a = BarData.activeRay c b ↔ a = b) ∧
+    BarData.extRow4 c (BarData.activeRay c a) = BarData.row4 c a ∧
+      BarData.dot (BarData.row4 c a) (BarData.ray (BarData.activeRay c b)) = if a = b then 4 else 0
 ```
 
-- `ext_on` · line 3660 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ext_on` · line 3660 · verified · axioms `propext`
 
 ```lean
-theorem ext_on (c : Fin 128) (j : Fin 3) : extRow4 c (activeRay c j) = row4 c j
+OpenMath.A299896.BarData.ext_on (c : Fin 128) (j : Fin 3) : BarData.extRow4 c (BarData.activeRay c j) = BarData.row4 c j
 ```
 
-- `activeRay_injective` · line 3663 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.activeRay_injective` · line 3663 · verified · axioms `propext`
 
 ```lean
-theorem activeRay_injective (c : Fin 128) : Function.Injective (activeRay c)
+OpenMath.A299896.BarData.activeRay_injective (c : Fin 128) : Function.Injective (BarData.activeRay c)
 ```
 
-- `mem_raySet` · line 3670 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.mem_raySet` · line 3670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mem_raySet {c : Fin 128} {i : Fin 66} : i ∈ raySet c ↔ ∃ j, activeRay c j = i
+OpenMath.A299896.BarData.mem_raySet {c : Fin 128} {i : Fin 66} : i ∈ BarData.raySet c ↔ ∃ j, BarData.activeRay c j = i
 ```
 
-- `ext_off` · line 3673 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ext_off` · line 3673 · verified · axioms `propext`
 
 ```lean
-theorem ext_off (c : Fin 128) (i : Fin 66) (h : ∀ j, activeRay c j ≠ i) : extRow4 c i = 0
+OpenMath.A299896.BarData.ext_off (c : Fin 128) (i : Fin 66) (h : ∀ (j : Fin 3), BarData.activeRay c j ≠ i) :
+  BarData.extRow4 c i = 0
 ```
 
-- `rows_nonneg` · line 3676 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.rows_nonneg` · line 3676 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rows_nonneg {c : Fin 128} {p : Vec} (hh : hasPoint c p = true) (i : Fin 66) :
-    0 ≤ linearRow (extRow4 c i) p
+OpenMath.A299896.BarData.rows_nonneg {c : Fin 128} {p : BarData.Vec} (hh : BarData.hasPoint c p = true) (i : Fin 66) :
+  0 ≤ (BarData.linearRow (BarData.extRow4 c i)) p
 ```
 
-- `entry_cast` · line 3713 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.entry_cast` · line 3713 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem entry_cast (k : Fin 3) (p : Vec) : (entryZ k p : ℚ) = ConeRows.entry k p
+OpenMath.A299896.BarData.entry_cast (k : Fin 3) (p : BarData.Vec) : ↑(BarData.entryZ k p) = ConeRows.entry k p
 ```
 
-- `inverse_integral` · line 3717 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.inverse_integral` · line 3717 · verified · axioms `propext`
 
 ```lean
-private theorem inverse_integral : ∀ (c : Fin 128) (a k : Fin 3),
-    let term
+OpenMath.A299896.BarData.inverse_integral (c : Fin 128) (a k : Fin 3) :
+  have term := fun j =>
+    BarData.dot (BarData.row4 c j) (ConeRows.axis a) * BarData.entryZ k (BarData.ray (BarData.activeRay c j));
+  4 * BarData.entryZ k (ConeRows.axis a) = term 0 + term 1 + term 2
 ```
 
-- `expands` · line 3721 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.expands` · line 3721 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem expands : rows.RowExpansion
+OpenMath.A299896.BarData.expands : BarData.rows.RowExpansion
 ```
 
-- `reconstruct_axis` · line 3734 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct_axis` · line 3734 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem reconstruct_axis : ∀ (c : Fin 128) (j : Fin 3),
-    let p
+OpenMath.A299896.BarData.reconstruct_axis (c : Fin 128) (j : Fin 3) :
+  have p := ConeRows.axis j;
+  4 • p =
+    BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+        BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+      BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2)
 ```
 
-- `reconstruct_of_axes` · line 3740 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct_of_axes` · line 3740 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem reconstruct_of_axes (u v w a b d : Vec)
-    (basis : ∀ j, let p := ConeRows.axis j
-      (4:ℤ) • p = dot u p • a + dot v p • b + dot w p • d) (p : Vec) :
-    (4:ℤ) • p = dot u p • a + dot v p • b + dot w p • d
+OpenMath.A299896.BarData.reconstruct_of_axes (u v w a b d : BarData.Vec)
+  (basis :
+    ∀ (j : Fin 3),
+      have p := ConeRows.axis j;
+      4 • p = BarData.dot u p • a + BarData.dot v p • b + BarData.dot w p • d)
+  (p : BarData.Vec) : 4 • p = BarData.dot u p • a + BarData.dot v p • b + BarData.dot w p • d
 ```
 
-- `reconstruct` · line 3764 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct` · line 3764 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem reconstruct (c : Fin 128) (p : Vec) :
-    (4:ℤ) • p = (dot (row4 c 0) p) • ray (activeRay c 0) +
-      (dot (row4 c 1) p) • ray (activeRay c 1) +
-      (dot (row4 c 2) p) • ray (activeRay c 2)
+OpenMath.A299896.BarData.reconstruct (c : Fin 128) (p : BarData.Vec) :
+  4 • p =
+    BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+        BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+      BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2)
 ```
 
-- `locates` · line 3786 · unverified · axioms unavailable
+- `OpenMath.A299896.FastChart.locates` · line 3786 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem locates (p : Vec) : hasPoint (locate p) p = true
+OpenMath.A299896.FastChart.locates (p : BarData.Vec) : BarData.hasPoint (FastChart.locate p) p = true
 ```
 
-- `reduce_linear` · line 4590 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.reduce_linear` · line 4590 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem reduce_linear (a b c : ℤ) (x y z : ℕ) :
-    (((x%4:ℕ) : ℤ)*a + ((y%4:ℕ) : ℤ)*b + ((z%4:ℕ) : ℤ)*c) % 4 =
-    ((x : ℤ)*a + (y : ℤ)*b + (z : ℤ)*c) % 4
+OpenMath.A299896.BarHistogram.reduce_linear (a b c : ℤ) (x y z : ℕ) :
+  (↑(x % 4) * a + ↑(y % 4) * b + ↑(z % 4) * c) % 4 = (↑x * a + ↑y * b + ↑z * c) % 4
 ```
 
-- `reduce_vector` · line 4597 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.reduce_vector` · line 4597 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem reduce_vector (c : Fin 128) (x y z : ℕ) :
-    congruentVector (combine c (x%4) (y%4) (z%4)) = congruentVector (combine c x y z)
+OpenMath.A299896.BarHistogram.reduce_vector (c : Fin 128) (x y z : ℕ) :
+  BarHistogram.congruentVector (BarHistogram.combine c (x % 4) (y % 4) (z % 4)) =
+    BarHistogram.congruentVector (BarHistogram.combine c x y z)
 ```
 
-- `mask_table` · line 4605 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask_table` · line 4605 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem mask_table : ∀ (c : Fin 128) (x y z : Fin 4),
-    residue c x.val y.val z.val = congruentVector (combine c x.val y.val z.val)
+OpenMath.A299896.BarHistogram.mask_table (c : Fin 128) (x y z : Fin 4) :
+  BarHistogram.residue c ↑x ↑y ↑z = BarHistogram.congruentVector (BarHistogram.combine c ↑x ↑y ↑z)
 ```
 
-- `residue_eq` · line 4609 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.residue_eq` · line 4609 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem residue_eq (c : Fin 128) (x y z : ℕ) :
-    residue c x y z = congruentVector (combine c x y z)
+OpenMath.A299896.BarHistogram.residue_eq (c : Fin 128) (x y z : ℕ) :
+  BarHistogram.residue c x y z = BarHistogram.congruentVector (BarHistogram.combine c x y z)
 ```
 
-- `correct_residue` · line 4616 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_residue` · line 4616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correct_residue (u : Code) (h : correct FastChart.locate u = true) :
-    residue u.1 u.2.1.val u.2.2.1.val u.2.2.2.val = true
+OpenMath.A299896.BarHistogram.correct_residue (u : BarHistogram.Code)
+  (h : BarHistogram.correct FastChart.locate u = true) : BarHistogram.residue u.1 ↑u.2.1 ↑u.2.2.1 ↑u.2.2.2 = true
 ```
 
-- `integralCheck_eq` · line 4631 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.integralCheck_eq` · line 4631 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem integralCheck_eq (u : Code) : integralCheck u = correct FastChart.locate u
+OpenMath.A299896.BarHistogram.integralCheck_eq (u : BarHistogram.Code) :
+  BarHistogram.integralCheck u = BarHistogram.correct FastChart.locate u
 ```
 
-- `freeRays_eq` · line 4672 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.freeRays_eq` · line 4672 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem freeRays_eq (c : Fin 128) (p : Vec) : freeRays c p =
-    raysFor c (decide (4 < dot (row4 c 0) p)) (decide (4 < dot (row4 c 1) p))
-      (decide (4 < dot (row4 c 2) p))
+OpenMath.A299896.BarHistogram.freeRays_eq (c : Fin 128) (p : BarData.Vec) :
+  BarHistogram.freeRays c p =
+    BarHistogram.raysFor c (decide (4 < BarData.dot (BarData.row4 c 0) p))
+      (decide (4 < BarData.dot (BarData.row4 c 1) p)) (decide (4 < BarData.dot (BarData.row4 c 2) p))
 ```
 
-- `groups_complete` · line 4683 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.groups_complete` · line 4683 · verified · axioms `propext`
 
 ```lean
-theorem groups_complete : ∀ (c : Fin 128) (b₀ b₁ b₂ : Bool),
-    let ws
+OpenMath.A299896.BarHistogram.groups_complete (c : Fin 128) (b₀ b₁ b₂ : Bool) :
+  have ws := List.map BarData.length (BarHistogram.raysFor c b₀ b₁ b₂);
+  (GeneratingFunction.histogramGroups.get (BarHistogram.groupOf ws)).1 = ws
 ```
 
-- `labelAt_weights` · line 4692 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.labelAt_weights` · line 4692 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem labelAt_weights (c : Fin 128) (p : Vec) :
-    (freeRays c p).map BarData.length = (histogramGroups.get (labelAt c p)).1
+OpenMath.A299896.BarHistogram.labelAt_weights (c : Fin 128) (p : BarData.Vec) :
+  List.map BarData.length (BarHistogram.freeRays c p) =
+    (GeneratingFunction.histogramGroups.get (BarHistogram.labelAt c p)).1
 ```
 
-- `kind_valid` · line 4704 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.kind_valid` · line 4704 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem kind_valid (u : Valid FastChart.locate) :
-    kind u.val = labelAt u.val.1 (decode u.val)
+OpenMath.A299896.BarHistogram.kind_valid (u : BarHistogram.Valid FastChart.locate) :
+  BarHistogram.kind ↑u = BarHistogram.labelAt (↑u).1 (BarHistogram.decode ↑u)
 ```
 
-- `ledger_sum` · line 4722 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_sum` · line 4722 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_sum (c : Fin 128) (f : ℕ → ℕ) :
-    ((ledger c).map f).sum = ∑ d : Digits,
-      if correct FastChart.locate (c,d) then f (tag (c,d)) else 0
+OpenMath.A299896.BarHistogram.ledger_sum (c : Fin 128) (f : ℕ → ℕ) :
+  (List.map f (BarHistogram.ledger c)).sum =
+    ∑ d, if BarHistogram.correct FastChart.locate (c, d) = true then f (BarHistogram.tag (c, d)) else 0
 ```
 
-- `sum_ledger` · line 4736 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sum_ledger` · line 4736 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_ledger (f : ℕ → ℕ) :
-    ∑ u : Valid FastChart.locate, f (tag u.val) = ∑ c : Fin 128, ((ledger c).map f).sum
+OpenMath.A299896.BarHistogram.sum_ledger (f : ℕ → ℕ) :
+  ∑ u, f (BarHistogram.tag ↑u) = ∑ c, (List.map f (BarHistogram.ledger c)).sum
 ```
 
-- `ofDigits_ofFn` · line 4753 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.ofDigits_ofFn` · line 4753 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem ofDigits_ofFn {n : ℕ} (B : ℕ) (f : Fin n → ℕ) :
-    Nat.ofDigits B (List.ofFn f) = ∑ i : Fin n, f i * B ^ i.val
+OpenMath.A299896.PackedHistogram.ofDigits_ofFn {n : ℕ} (B : ℕ) (f : Fin n → ℕ) :
+  Nat.ofDigits B (List.ofFn f) = ∑ i, f i * B ^ ↑i
 ```
 
-- `counts_on_of_packed` · line 4765 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.counts_on_of_packed.{u_1}` · line 4765 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem counts_on_of_packed {A : Type*} {N : ℕ} (s : Finset A)
-    (key : A → Fin N) (expected : Fin N → ℕ) (B : ℕ)
-    (hb : 1 < B) (hsize : s.card < B) (hsmall : ∀ k, expected k < B)
-    (heval : ∑ a ∈ s, B ^ (key a).val = ∑ k : Fin N, expected k * B ^ k.val) (k : Fin N) :
-    (s.filter fun a => key a = k).card = expected k
+OpenMath.A299896.PackedHistogram.counts_on_of_packed.{u_1} {A : Type u_1} {N : ℕ} (s : Finset A) (key : A → Fin N)
+  (expected : Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : s.card < B) (hsmall : ∀ (k : Fin N), expected k < B)
+  (heval : ∑ a ∈ s, B ^ ↑(key a) = ∑ k, expected k * B ^ ↑k) (k : Fin N) : {a ∈ s | key a = k}.card = expected k
 ```
 
-- `counts_of_packed` · line 4793 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.counts_of_packed` · line 4793 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem counts_of_packed {A : Type*} [Fintype A] {N : ℕ}
-    (key : A → Fin N) (expected : Fin N → ℕ) (B : ℕ)
-    (hb : 1 < B) (hsize : Fintype.card A < B) (hsmall : ∀ k, expected k < B)
-    (heval : ∑ a, B ^ (key a).val = ∑ k : Fin N, expected k * B ^ k.val) (k : Fin N) :
-    (Finset.univ.filter fun a => key a = k).card = expected k
+OpenMath.A299896.PackedHistogram.counts_of_packed.{u_1} {A : Type u_1} [Fintype A] {N : ℕ} (key : A → Fin N)
+  (expected : Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : Fintype.card A < B) (hsmall : ∀ (k : Fin N), expected k < B)
+  (heval : ∑ a, B ^ ↑(key a) = ∑ k, expected k * B ^ ↑k) (k : Fin N) : {a | key a = k}.card = expected k
 ```
 
-- `binned_counts_of_packed` · line 4801 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.binned_counts_of_packed` · line 4801 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem binned_counts_of_packed {A : Type*} [Fintype A] {G N : ℕ}
-    (g : A → Fin G) (d : A → Fin N) (expected : Fin G → Fin N → ℕ) (B : ℕ)
-    (hb : 1 < B) (hsize : Fintype.card A < B) (hsmall : ∀ j k, expected j k < B)
-    (heval : ∀ j, ∑ a ∈ Finset.univ.filter (fun a => g a = j), B ^ (d a).val =
-      ∑ k : Fin N, expected j k * B ^ k.val) (j : Fin G) (k : Fin N) :
-    (Finset.univ.filter fun a => g a = j ∧ d a = k).card = expected j k
+OpenMath.A299896.PackedHistogram.binned_counts_of_packed.{u_1} {A : Type u_1} [Fintype A] {G N : ℕ} (g : A → Fin G)
+  (d : A → Fin N) (expected : Fin G → Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : Fintype.card A < B)
+  (hsmall : ∀ (j : Fin G) (k : Fin N), expected j k < B)
+  (heval : ∀ (j : Fin G), ∑ a with g a = j, B ^ ↑(d a) = ∑ k, expected j k * B ^ ↑k) (j : Fin G) (k : Fin N) :
+  {a | g a = j ∧ d a = k}.card = expected j k
 ```
 
-- `anchorDist_eq` · line 4822 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.anchorDist_eq` · line 4822 · verified · axioms none
 
 ```lean
-theorem anchorDist_eq (p : BarData.Vec) (s : Fin 48) :
-    anchorDist p s = distFromCode (anchorCode p) s
+OpenMath.A299896.BarHistogramWeights.anchorDist_eq (p : BarData.Vec) (s : Fin 48) :
+  BarTable.anchorDist p s = BarHistogramWeights.distFromCode (BarTable.anchorCode p) s
 ```
 
-- `checkMasses` · line 4923 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.checkMasses` · line 4923 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem checkMasses : ∀ i : Fin 512,
-    masses[i.val]?.getD 48 =
-      ∑ s : Fin 48, (2 ^ 23 : ℕ) ^ (((offsets[i.val]?.getD 0) >>> (4 * s.val)) % 16)
+OpenMath.A299896.BarHistogramWeights.checkMasses (i : Fin 512) :
+  BarHistogramWeights.masses[↑i]?.getD 48 = ∑ s, (2 ^ 23) ^ (BarTable.offsets[↑i]?.getD 0 >>> (4 * ↑s) % 16)
 ```
 
-- `rowMass_eq` · line 4934 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.rowMass_eq` · line 4934 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowMass_eq (code : ℕ) :
-    rowMass code = ∑ s : Fin 48, (2 ^ 23 : ℕ) ^ distFromCode code s
+OpenMath.A299896.BarHistogramWeights.rowMass_eq (code : ℕ) :
+  BarHistogramWeights.rowMass code = ∑ s, (2 ^ 23) ^ BarHistogramWeights.distFromCode code s
 ```
 
-- `ledger_mass_eq` · line 5092 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_mass_eq` · line 5092 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_mass_eq : ∀ j : Fin 18,
-    (∑ c : Fin 128, ((ledgerRows[c.val]!).map
-      (fun x => if x / 131072 = j.val then rowMass (x % 131072) else 0)).sum) =
-    ∑ k : Fin 272, ((histogramGroups.get j).2.getD k.val 0).toNat * (2 ^ 23 : ℕ) ^ k.val
+OpenMath.A299896.BarHistogram.ledger_mass_eq (j : Fin 18) :
+  ∑ c,
+      (List.map (fun x => if x / 131072 = ↑j then BarHistogramWeights.rowMass (x % 131072) else 0)
+          BarHistogram.ledgerRows[↑c]!).sum =
+    ∑ k, ((GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0).toNat * (2 ^ 23) ^ ↑k
 ```
 
-- `degrees_bounded` · line 5100 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.degrees_bounded` · line 5100 · verified · axioms none
 
 ```lean
-private theorem degrees_bounded : ∀ j : Fin 18, (histogramGroups.get j).2.length ≤ 272
+OpenMath.A299896.BarHistogram.degrees_bounded (j : Fin 18) : (GeneratingFunction.histogramGroups.get j).2.length ≤ 272
 ```
 
-- `coeff_eq_zero` · line 5106 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_eq_zero` · line 5106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_eq_zero (j : Fin 18) (d : ℕ) (hd : 272 ≤ d) :
-    (histogramGroups.get j).2.getD d 0 = 0
+OpenMath.A299896.BarHistogram.coeff_eq_zero (j : Fin 18) (d : ℕ) (hd : 272 ≤ d) :
+  (GeneratingFunction.histogramGroups.get j).2.getD d 0 = 0
 ```
 
-- `coeff_bounds_finite` · line 5112 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_bounds_finite` · line 5112 · verified · axioms `propext`
 
 ```lean
-private theorem coeff_bounds_finite : ∀ (j : Fin 18) (k : Fin 272),
-    0 ≤ (histogramGroups.get j).2.getD k.val 0 ∧
-    ((histogramGroups.get j).2.getD k.val 0).toNat < 2 ^ 23
+OpenMath.A299896.BarHistogram.coeff_bounds_finite (j : Fin 18) (k : Fin 272) :
+  0 ≤ (GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0 ∧
+    ((GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0).toNat < 2 ^ 23
 ```
 
-- `coeff_bounds` · line 5120 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_bounds` · line 5120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_bounds (j : Fin 18) (d : ℕ) :
-    0 ≤ (histogramGroups.get j).2.getD d 0 ∧
-    ((histogramGroups.get j).2.getD d 0).toNat < 2 ^ 23
+OpenMath.A299896.BarHistogram.coeff_bounds (j : Fin 18) (d : ℕ) :
+  0 ≤ (GeneratingFunction.histogramGroups.get j).2.getD d 0 ∧
+    ((GeneratingFunction.histogramGroups.get j).2.getD d 0).toNat < 2 ^ 23
 ```
 
-- `code_lt` · line 5136 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.code_lt` · line 5136 · verified · axioms none
 
 ```lean
-private theorem code_lt (p : Vec) : BarTable.anchorCode p < 131072
+OpenMath.A299896.BarHistogram.code_lt (p : BarData.Vec) : BarTable.anchorCode p < 131072
 ```
 
-- `dist_lt` · line 5140 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.dist_lt` · line 5140 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem dist_lt (p : Vec) (s : Fin 48) : BarTable.anchorDist p s < 272
+OpenMath.A299896.BarHistogram.dist_lt (p : BarData.Vec) (s : Fin 48) : BarTable.anchorDist p s < 272
 ```
 
-- `tag_spec` · line 5148 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.tag_spec` · line 5148 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem tag_spec (u : Valid FastChart.locate) :
-    tag u.val / 131072 = (labelAt (FastChart.locate (decode u.val)) (decode u.val)).val ∧
-    tag u.val % 131072 = BarTable.anchorCode (decode u.val)
+OpenMath.A299896.BarHistogram.tag_spec (u : BarHistogram.Valid FastChart.locate) :
+  BarHistogram.tag ↑u / 131072 =
+      ↑(BarHistogram.labelAt (FastChart.locate (BarHistogram.decode ↑u)) (BarHistogram.decode ↑u)) ∧
+    BarHistogram.tag ↑u % 131072 = BarTable.anchorCode (BarHistogram.decode ↑u)
 ```
 
-- `sum_at_tag` · line 5161 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sum_at_tag` · line 5161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem sum_at_tag (u : Valid FastChart.locate) (j : Fin 18) :
-    (∑ s : Fin 48, if labelAt (FastChart.locate (decode u.val)) (decode u.val) = j then
-      (2^23 : ℕ) ^ BarTable.anchorDist (decode u.val) s else 0) = packed j (tag u.val)
+OpenMath.A299896.BarHistogram.sum_at_tag (u : BarHistogram.Valid FastChart.locate) (j : Fin 18) :
+  (∑ s,
+      if BarHistogram.labelAt (FastChart.locate (BarHistogram.decode ↑u)) (BarHistogram.decode ↑u) = j then
+        (2 ^ 23) ^ BarTable.anchorDist (BarHistogram.decode ↑u) s
+      else 0) =
+    BarHistogram.packed j (BarHistogram.tag ↑u)
 ```
 
-- `size_bound` · line 5189 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.size_bound` · line 5189 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem size_bound [Fintype F.AnchorCell] : Fintype.card (Address (F:=F)) < 2^23
+OpenMath.A299896.BarHistogram.size_bound {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  [Fintype F.AnchorCell] : Fintype.card BarHistogram.Address < 2 ^ 23
 ```
 
-- `masses_on_ledger` · line 5199 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.masses_on_ledger` · line 5199 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem masses_on_ledger [Fintype F.AnchorCell] (j : Fin 18) :
-    (∑ a ∈ Finset.univ.filter (fun a : Address (F:=F) => classOf a = j),
-      (2^23 : ℕ)^(degree a).val) =
-      ∑ c : Fin 128, ((ledger c).map (packed j)).sum
+OpenMath.A299896.BarHistogram.masses_on_ledger {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) [Fintype F.AnchorCell] (j : Fin 18) :
+  ∑ a with BarHistogram.classOf a = j, (2 ^ 23) ^ ↑(BarHistogram.degree a) =
+    ∑ c, (List.map (BarHistogram.packed j) (BarHistogram.ledger c)).sum
 ```
 
-- `counts_from_ledger` · line 5216 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.counts_from_ledger` · line 5216 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem counts_from_ledger [Fintype F.AnchorCell] (checked : ∀ c : Fin 128, ledger c = ledgerRows[c.val]!)
-    (j : Fin 18) (d : ℕ) : (histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a : Address (F:=F) =>
-        classOf a = j ∧ BarTable.anchorDist a.2.val a.1 = d)).card
+OpenMath.A299896.BarHistogram.counts_from_ledger {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) [Fintype F.AnchorCell]
+  (checked : ∀ (c : Fin 128), BarHistogram.ledger c = BarHistogram.ledgerRows[↑c]!) (j : Fin 18) (d : ℕ) :
+  (GeneratingFunction.histogramGroups.get j).2.getD d 0 =
+    ↑{a | BarHistogram.classOf a = j ∧ BarTable.anchorDist (↑a.2) a.1 = d}.card
 ```
 
-- `root_of_ledger` · line 5254 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.root_of_ledger` · line 5254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem root_of_ledger (checked : ∀ c : Fin 128, ledger c = ledgerRows[c.val]!)
-    (dist : ∀ x : Vertex, bar.edist origin x = ↑(BarTable.distance x.2 x.1)) :
-    ∀ n : ℕ, (∑ j ∈ Finset.range (n+1), denominator.getD j 0 * (coordination (n-j) : ℤ)) =
-      OMA.S_oeis_a299896.numerator.getD n 0
+OpenMath.A299896.BarHistogram.root_of_ledger {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (checked : ∀ (c : Fin 128), BarHistogram.ledger c = BarHistogram.ledgerRows[↑c]!)
+  (dist : ∀ (x : Vertex), bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `checkConeAt_point` · line 5295 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.checkConeAt_point` · line 5295 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem checkConeAt_point {bound : ℕ} {ok : Vec → Bool} {c : Fin 128} (h : checkConeAt bound ok c = true)
-    {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
-    (hd : divisible4 (coeffPoint c r₀ r₁ r₂) = true)
-    (hm₀ : m₀ < widthAt bound c 0 r₀) (hm₁ : m₁ < widthAt bound c 1 r₁) (hm₂ : m₂ < widthAt bound c 2 r₂)
-    (hc : FastChart.locate (point c r₀ r₁ r₂ m₀ m₁ m₂) = c) :
-    ok (point c r₀ r₁ r₂ m₀ m₁ m₂) = true
+OpenMath.A299896.CoreScan.checkConeAt_point {bound : ℕ} {ok : BarData.Vec → Bool} {c : Fin 128}
+  (h : CoreScan.checkConeAt bound ok c = true) {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
+  (hd : CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true) (hm₀ : m₀ < CoreScan.widthAt bound c 0 r₀)
+  (hm₁ : m₁ < CoreScan.widthAt bound c 1 r₁) (hm₂ : m₂ < CoreScan.widthAt bound c 2 r₂)
+  (hc : FastChart.locate (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = c) : ok (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = true
 ```
 
-- `checkCone_point` · line 5312 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.checkCone_point` · line 5312 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem checkCone_point {ok : Vec → Bool} {c : Fin 128} (h : checkCone ok c = true)
-    {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
-    (hd : divisible4 (coeffPoint c r₀ r₁ r₂) = true)
-    (hm₀ : m₀ < width c 0 r₀) (hm₁ : m₁ < width c 1 r₁) (hm₂ : m₂ < width c 2 r₂)
-    (hc : FastChart.locate (point c r₀ r₁ r₂ m₀ m₁ m₂) = c) :
-    ok (point c r₀ r₁ r₂ m₀ m₁ m₂) = true
+OpenMath.A299896.CoreScan.checkCone_point {ok : BarData.Vec → Bool} {c : Fin 128} (h : CoreScan.checkCone ok c = true)
+  {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
+  (hd : CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true) (hm₀ : m₀ < CoreScan.width c 0 r₀)
+  (hm₁ : m₁ < CoreScan.width c 1 r₁) (hm₂ : m₂ < CoreScan.width c 2 r₂)
+  (hc : FastChart.locate (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = c) : ok (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = true
 ```
 
-- `split_ray` · line 5333 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.split_ray` · line 5333 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem split_ray (v : Vec) {z : ℤ} (hz : 0 ≤ z) :
-    z • v = shiftVector v (z.toNat % 4) + (4 : ℤ) • shiftVector v (z.toNat / 4)
+OpenMath.A299896.CoreScan.split_ray (v : BarData.Vec) {z : ℤ} (hz : 0 ≤ z) :
+  z • v = BarData.shiftVector v (z.toNat % 4) + 4 • BarData.shiftVector v (z.toNat / 4)
 ```
 
-- `split_width` · line 5341 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.split_width` · line 5341 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem split_width {z : ℤ} {d B : ℕ} (ub : z ≤ 4 * ((B : ℤ) + d)) :
-    z.toNat / 4 < B + 1 + d - (if z.toNat % 4 = 0 then 0 else 1)
+OpenMath.A299896.CoreScan.split_width {z : ℤ} {d B : ℕ} (ub : z ≤ 4 * (↑B + ↑d)) :
+  z.toNat / 4 < B + 1 + d - if z.toNat % 4 = 0 then 0 else 1
 ```
 
-- `divide_remainder` · line 5346 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.divide_remainder` · line 5346 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem divide_remainder {p a b : Vec} (h : (4:ℤ) • p = a + (4:ℤ) • b) :
-    divisible4 a = true ∧ divide4 a + b = p
+OpenMath.A299896.CoreScan.divide_remainder {p a b : BarData.Vec} (h : 4 • p = a + 4 • b) :
+  CoreScan.divisible4 a = true ∧ CoreScan.divide4 a + b = p
 ```
 
-- `core_indicesAt` · line 5362 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_indicesAt` · line 5362 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_indicesAt (B : ℕ) {p : Vec} {c : Fin 128} (hc : hasPoint c p = true)
-    (bound : ∀ j, dot (row4 c j) p ≤ 4 * ((B : ℤ) + variation (activeRay c j))) :
-    ∃ r₀ r₁ r₂ m₀ m₁ m₂,
-      r₀ < 4 ∧ r₁ < 4 ∧ r₂ < 4 ∧ divisible4 (coeffPoint c r₀ r₁ r₂) = true ∧
-      m₀ < widthAt B c 0 r₀ ∧ m₁ < widthAt B c 1 r₁ ∧ m₂ < widthAt B c 2 r₂ ∧
-      point c r₀ r₁ r₂ m₀ m₁ m₂ = p
+OpenMath.A299896.CoreScan.core_indicesAt (B : ℕ) {p : BarData.Vec} {c : Fin 128} (hc : BarData.hasPoint c p = true)
+  (bound : ∀ (j : Fin 3), BarData.dot (BarData.row4 c j) p ≤ 4 * (↑B + ↑(BarData.variation (BarData.activeRay c j)))) :
+  ∃ r₀ r₁ r₂ m₀ m₁ m₂,
+    r₀ < 4 ∧
+      r₁ < 4 ∧
+        r₂ < 4 ∧
+          CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true ∧
+            m₀ < CoreScan.widthAt B c 0 r₀ ∧
+              m₁ < CoreScan.widthAt B c 1 r₁ ∧ m₂ < CoreScan.widthAt B c 2 r₂ ∧ CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂ = p
 ```
 
-- `core_indices` · line 5385 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_indices` · line 5385 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_indices {p : Vec} {c : Fin 128} (hc : hasPoint c p = true)
-    (inside : (foldIn c p).2.2 = true) :
-    ∃ r₀ r₁ r₂ m₀ m₁ m₂,
-      r₀ < 4 ∧ r₁ < 4 ∧ r₂ < 4 ∧ divisible4 (coeffPoint c r₀ r₁ r₂) = true ∧
-      m₀ < width c 0 r₀ ∧ m₁ < width c 1 r₁ ∧ m₂ < width c 2 r₂ ∧
-      point c r₀ r₁ r₂ m₀ m₁ m₂ = p
+OpenMath.A299896.CoreScan.core_indices {p : BarData.Vec} {c : Fin 128} (hc : BarData.hasPoint c p = true)
+  (inside : (BarData.foldIn c p).2.2 = true) :
+  ∃ r₀ r₁ r₂ m₀ m₁ m₂,
+    r₀ < 4 ∧
+      r₁ < 4 ∧
+        r₂ < 4 ∧
+          CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true ∧
+            m₀ < CoreScan.width c 0 r₀ ∧
+              m₁ < CoreScan.width c 1 r₁ ∧ m₂ < CoreScan.width c 2 r₂ ∧ CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂ = p
 ```
 
-- `core_checked_of_cones` · line 5402 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_checked_of_cones` · line 5402 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_checked_of_cones {F : RationalFan (Fin 66) (Fin 128) Vec}
-    (M : ChartModel F) (ok : Vec → Bool) (scan : ∀ c, checkCone ok c = true)
-    (p : Vec) (inside : (fold p).2.2 = true) : ok p = true
+OpenMath.A299896.CoreScan.core_checked_of_cones {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (ok : BarData.Vec → Bool) (scan : ∀ (c : Fin 128), CoreScan.checkCone ok c = true)
+  (p : BarData.Vec) (inside : (BarData.fold p).2.2 = true) : ok p = true
 ```
 
-- `core_checked_of_conesAt` · line 5416 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_checked_of_conesAt` · line 5416 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_checked_of_conesAt {F : RationalFan (Fin 66) (Fin 128) Vec}
-    (M : ChartModel F) (B : ℕ) (ok : Vec → Bool) (scan : ∀ c, checkConeAt B ok c = true)
-    (p : Vec) (inside : F.coreAt B (fun i => variation i) p) : ok p = true
+OpenMath.A299896.CoreScan.core_checked_of_conesAt {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (B : ℕ) (ok : BarData.Vec → Bool)
+  (scan : ∀ (c : Fin 128), CoreScan.checkConeAt B ok c = true) (p : BarData.Vec)
+  (inside : F.coreAt B (fun i => ↑(BarData.variation i)) p) : ok p = true
 ```
 
-- `incident_checked` · line 5688 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.incident_checked` · line 5688 · verified · axioms `propext`
 
 ```lean
-theorem incident_checked : ∀ (c : Fin 128) (t : Fin 3),
-    (incident (activeRay c t)).testBit c.val = true
+OpenMath.A299896.BarData.incident_checked (c : Fin 128) (t : Fin 3) :
+  (BarData.incident (BarData.activeRay c t)).testBit ↑c = true
 ```
 
-- `cover_checked` · line 5692 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.cover_checked` · line 5692 · verified · axioms `propext`
 
 ```lean
-theorem cover_checked : ∀ (c : Fin 128) (j : Fin 3),
-    coverUnion (candidates c j) = 2^128-1
+OpenMath.A299896.BarData.cover_checked (c : Fin 128) (j : Fin 3) :
+  BarData.coverUnion (BarData.candidates c j) = 2 ^ 128 - 1
 ```
 
-- `sources_checked` · line 5703 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sources_checked` · line 5703 · verified · axioms `propext`
 
 ```lean
-theorem sources_checked : ∀ (c : Fin 128) (j : Fin 3),
-    (candidates c j).all (fun g => decide (majorizes c j g)) = true
+OpenMath.A299896.BarData.sources_checked (c : Fin 128) (j : Fin 3) :
+  ((BarData.candidates c j).all fun g => decide (BarData.majorizes c j g)) = true
 ```
 
-- `targets_checked` · line 5708 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.targets_checked` · line 5708 · verified · axioms `propext`
 
 ```lean
-theorem targets_checked : ∀ (g : Form) (b : Fin 66),
-    (cover g &&& incident b) = 0 ∨
-    dot (extRow4 (owner g) (formRay g)) (ray b) ≤ low4 b (formRay g)
+OpenMath.A299896.BarData.targets_checked (g : BarData.Form) (b : Fin 66) :
+  BarData.cover g &&& BarData.incident b = 0 ∨
+    BarData.dot (BarData.extRow4 (BarData.owner g) (BarData.formRay g)) (BarData.ray b) ≤
+      BarData.low4 b (BarData.formRay g)
 ```
 
-- `choose_cover` · line 5712 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.choose_cover` · line 5712 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem choose_cover (forms : List Form) (d : Fin 128)
-    (h : (coverUnion forms).testBit d.val = true) :
-    ∃ g ∈ forms, (cover g).testBit d.val = true
+OpenMath.A299896.BarData.choose_cover (forms : List BarData.Form) (d : Fin 128)
+  (h : (BarData.coverUnion forms).testBit ↑d = true) : ∃ g ∈ forms, (BarData.cover g).testBit ↑d = true
 ```
 
-- `integral_sandwich` · line 5724 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.integral_sandwich` · line 5724 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem integral_sandwich (c : Fin 128) (j : Fin 3) (d : Fin 128) :
-    ∃ k : Fin 128, (∀ t, low4 (activeRay c t) (activeRay c j) ≤
-       dot (extRow4 k (activeRay c j)) (ray (activeRay c t))) ∧
-       ∀ t, dot (extRow4 k (activeRay c j)) (ray (activeRay d t)) ≤ low4 (activeRay d t) (activeRay c j)
+OpenMath.A299896.BarData.integral_sandwich (c : Fin 128) (j : Fin 3) (d : Fin 128) :
+  ∃ k,
+    (∀ (t : Fin 3),
+        BarData.low4 (BarData.activeRay c t) (BarData.activeRay c j) ≤
+          BarData.dot (BarData.extRow4 k (BarData.activeRay c j)) (BarData.ray (BarData.activeRay c t))) ∧
+      ∀ (t : Fin 3),
+        BarData.dot (BarData.extRow4 k (BarData.activeRay c j)) (BarData.ray (BarData.activeRay d t)) ≤
+          BarData.low4 (BarData.activeRay d t) (BarData.activeRay c j)
 ```
 
-- `sandwiches` · line 5741 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sandwiches` · line 5741 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwiches : rows.Sandwiches
+OpenMath.A299896.BarData.sandwiches : BarData.rows.Sandwiches
 ```
 
-- `model` · line 5770 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.model` · line 5770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem model : ChartModel fan
+OpenMath.A299896.BarData.model : BarData.ChartModel BarData.fan
 ```
 
-- `fold_eq_of_hasPoint` · line 5783 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.fold_eq_of_hasPoint` · line 5783 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fold_eq_of_hasPoint {c : Fin 128} {p : Vec} (hc : hasPoint c p = true) :
-    fold p = foldIn c p
+OpenMath.A299896.BarData.fold_eq_of_hasPoint {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  BarData.fold p = BarData.foldIn c p
 ```
 
-- `reverse_twice` · line 5878 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.reverse_twice` · line 5878 · verified · axioms `propext`
 
 ```lean
-private theorem reverse_twice (e : Triple) : reverse (reverse e) = e
+OpenMath.A299896.BarTable.reverse_twice (e : BarTable.Triple) : BarTable.reverse (BarTable.reverse e) = e
 ```
 
-- `mem_reversed` · line 5881 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.mem_reversed` · line 5881 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem mem_reversed (l : List Triple) (e : Triple) :
-    e ∈ l.map reverse ↔ reverse e ∈ l
+OpenMath.A299896.BarTable.mem_reversed (l : List BarTable.Triple) (e : BarTable.Triple) :
+  e ∈ List.map BarTable.reverse l ↔ BarTable.reverse e ∈ l
 ```
 
-- `checked_directions` · line 5895 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.checked_directions` · line 5895 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem checked_directions : packed.toFinset =
-    (edgeOrbits ++ edgeOrbits.map reverse).toFinset
+OpenMath.A299896.BarTable.checked_directions :
+  BarTable.packed.toFinset = (edgeOrbits ++ List.map BarTable.reverse edgeOrbits).toFinset
 ```
 
-- `checked_nonloops` · line 5900 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.checked_nonloops` · line 5900 · verified · axioms `propext`
 
 ```lean
-private theorem checked_nonloops : ∀ s : Fin 48, ∀ e ∈ directions s, e.1 ≠ s
+OpenMath.A299896.BarTable.checked_nonloops (s : Fin 48) (e : BarTable.Neighbor) : e ∈ BarTable.directions s → e.1 ≠ s
 ```
 
-- `mem_packed` · line 5903 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.mem_packed` · line 5903 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem mem_packed (s t : Fin 48) (v : Vec) :
-    (s.val+1,t.val+1,v) ∈ packed ↔ (t,v) ∈ directions s
+OpenMath.A299896.BarTable.mem_packed (s t : Fin 48) (v : BarData.Vec) :
+  (↑s + 1, ↑t + 1, v) ∈ BarTable.packed ↔ (t, v) ∈ BarTable.directions s
 ```
 
-- `adj_iff_direction` · line 5917 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.adj_iff_direction` · line 5917 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem adj_iff_direction (x y : Vertex) : bar.Adj x y ↔ (y.1, y.2 - x.2) ∈ directions x.1
+OpenMath.A299896.BarTable.adj_iff_direction (x y : Vertex) : bar.Adj x y ↔ (y.1, y.2 - x.2) ∈ BarTable.directions x.1
 ```
 
-- `adj_iff_target` · line 5936 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.adj_iff_target` · line 5936 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem adj_iff_target (x y : Vertex) :
-    bar.Adj x y ↔ y ∈ (directions x.1).map (target x.2)
+OpenMath.A299896.BarTable.adj_iff_target (x y : Vertex) :
+  bar.Adj x y ↔ y ∈ List.map (BarTable.target x.2) (BarTable.directions x.1)
 ```
 
-- `shifts_checked` · line 5956 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.shifts_checked` · line 5956 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem shifts_checked : ∀ s : Fin 48, ∀ e ∈ directions s, e.2 ∈ edgeShifts
+OpenMath.A299896.BarTable.shifts_checked (s : Fin 48) (e : BarTable.Neighbor) :
+  e ∈ BarTable.directions s → e.2 ∈ BarTable.edgeShifts
 ```
 
-- `gradient_table` · line 5963 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.gradient_table` · line 5963 · verified · axioms `propext`
 
 ```lean
-theorem gradient_table : ∀ (c : Fin 128) (j : Fin 3), ∀ e ∈ edgeShifts,
-    dot (row4 c j) e ≤ 4 * (variation (activeRay c j) : ℤ)
+OpenMath.A299896.BarTable.gradient_table (c : Fin 128) (j : Fin 3) (e : BarData.Vec) :
+  e ∈ BarTable.edgeShifts → BarData.dot (BarData.row4 c j) e ≤ 4 * ↑(BarData.variation (BarData.activeRay c j))
 ```
 
-- `edge_displacement` · line 5967 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edge_displacement` · line 5967 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_displacement {x y : Vertex} (h : bar.Adj x y) : x.2 - y.2 ∈ edgeShifts
+OpenMath.A299896.BarTable.edge_displacement {x y : Vertex} (h : bar.Adj x y) : x.2 - y.2 ∈ BarTable.edgeShifts
 ```
 
-- `le_walk_length_add` · line 5980 · unverified · axioms unavailable
+- `OpenMath.A299896.le_walk_length_add.{u_1}` · line 5980 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem le_walk_length_add (edge : ∀ {u v}, G.Adj u v → D u ≤ D v + 1)
-    {x y : V} (p : G.Walk x y) : D x ≤ p.length + D y
+OpenMath.A299896.le_walk_length_add.{u_1} {V : Type u_1} {G : SimpleGraph V} {D : V → ℕ}
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) {x y : V} (p : G.Walk x y) : D x ≤ p.length + D y
 ```
 
-- `exists_walk_to_root_of_descent` · line 5991 · unverified · axioms unavailable
+- `OpenMath.A299896.exists_walk_to_root_of_descent` · line 5991 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_walk_to_root_of_descent (zero : D root = 0)
-    (predecessor : ∀ x, x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) :
-    ∃ p : G.Walk x root, p.length = D x
+OpenMath.A299896.exists_walk_to_root_of_descent.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (zero : D root = 0) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) : ∃ p, p.length = D x
 ```
 
-- `edist_eq_of_bellman` · line 6014 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman` · line 6014 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_of_bellman (zero : D root = 0)
-    (edge : ∀ {u v}, G.Adj u v → D u ≤ D v + 1)
-    (predecessor : ∀ x, x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) :
-    G.edist root x = D x
+OpenMath.A299896.edist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-- `dist_eq_of_bellman` · line 6027 · unverified · axioms unavailable
+- `OpenMath.A299896.dist_eq_of_bellman` · line 6027 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dist_eq_of_bellman (zero : D root = 0)
-    (edge : ∀ {u v}, G.Adj u v → D u ≤ D v + 1)
-    (predecessor : ∀ x, x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) :
-    G.dist root x = D x
+OpenMath.A299896.dist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.dist root x = D x
 ```
 
-- `edist_eq_of_bellman_core` · line 6042 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman_core` · line 6042 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_of_bellman_core (core : V → Prop) (rank : V → ℕ)
-    (zero : D root = 0) (checked : ∀ x, core x → BellmanAt G root D x)
-    (reduce : ∀ x, ¬ core x → ∃ (shift : V ≃ V) (k : ℕ),
-      rank (shift x) < rank x ∧ shift x ≠ root ∧
-      D x = D (shift x) + k ∧
-      (∀ y, G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧
-      (∀ y, G.Adj x y → D y = D (shift y) + k)) (x : V) :
-    G.edist root x = D x
+OpenMath.A299896.edist_eq_of_bellman_core.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (core : V → Prop) (rank : V → ℕ) (zero : D root = 0) (checked : ∀ (x : V), core x → BellmanAt G root D x)
+  (reduce :
+    ∀ (x : V),
+      ¬core x →
+        ∃ shift k,
+          rank (shift x) < rank x ∧
+            shift x ≠ root ∧
+              D x = D (shift x) + k ∧
+                (∀ (y : V), G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧ ∀ (y : V), G.Adj x y → D y = D (shift y) + k)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-- `zero_of_local` · line 6089 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.zero_of_local` · line 6089 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem zero_of_local {x : Vertex} (he : x = origin)
-    (h : localOK x.2 x.1 = true) : vertexValue x = 0
+OpenMath.A299896.BarTable.zero_of_local {x : Vertex} (he : x = OMA.S_oeis_a299896.origin)
+  (h : BarTable.localOK x.2 x.1 = true) : BarTable.vertexValue x = 0
 ```
 
-- `bellmanAt_of_localOK` · line 6097 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.bellmanAt_of_localOK` · line 6097 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem bellmanAt_of_localOK (x : Vertex) (h : localOK x.2 x.1 = true) :
-    BellmanAt bar origin vertexValue x
+OpenMath.A299896.BarTable.bellmanAt_of_localOK (x : Vertex) (h : BarTable.localOK x.2 x.1 = true) :
+  BellmanAt bar OMA.S_oeis_a299896.origin BarTable.vertexValue x
 ```
 
-- `edist_eq_distance_of_coreAt` · line 6133 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance_of_coreAt` · line 6133 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_distance_of_coreAt
-    (F : RationalFan (Fin 66) (Fin 128) Vec) (M : ChartModel F) (L : ℕ) (hL : 2 ≤ L)
-    (variation_bound : ∀ x y : Vertex, bar.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ variation i)
-    (checked : ∀ p, F.coreAt L (fun i => variation i) p → cellOK p = true) (x : Vertex) :
-    bar.edist origin x = distance x.2 x.1
+OpenMath.A299896.BarTable.edist_eq_distance_of_coreAt (F : RationalFan (Fin 66) (Fin 128) BarData.Vec)
+  (M : BarData.ChartModel F) (L : ℕ) (hL : 2 ≤ L)
+  (variation_bound :
+    ∀ (x y : Vertex), bar.Adj x y → ∀ (i : Fin 66), F.coord x.2 i - F.coord y.2 i ≤ ↑(BarData.variation i))
+  (checked : ∀ (p : BarData.Vec), F.coreAt L (fun i => ↑(BarData.variation i)) p → BarTable.cellOK p = true)
+  (x : Vertex) : bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `edist_eq_distance_of_core` · line 6162 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance_of_core` · line 6162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_distance_of_core
-    (F : RationalFan (Fin 66) (Fin 128) Vec) (M : ChartModel F)
-    (variation_bound : ∀ x y : Vertex, bar.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ variation i)
-    (checked : ∀ p, (fold p).2.2 = true → cellOK p = true) (x : Vertex) :
-    bar.edist origin x = distance x.2 x.1
+OpenMath.A299896.BarTable.edist_eq_distance_of_core (F : RationalFan (Fin 66) (Fin 128) BarData.Vec)
+  (M : BarData.ChartModel F)
+  (variation_bound :
+    ∀ (x y : Vertex), bar.Adj x y → ∀ (i : Fin 66), F.coord x.2 i - F.coord y.2 i ≤ ↑(BarData.variation i))
+  (checked : ∀ (p : BarData.Vec), (BarData.fold p).2.2 = true → BarTable.cellOK p = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `edge_coordinate_drop` · line 6176 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edge_coordinate_drop` · line 6176 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_coordinate_drop (x y : Vertex) (h : bar.Adj x y) (i : Fin 66) :
-    fan.coord x.2 i - fan.coord y.2 i ≤ variation i
+OpenMath.A299896.BarTable.edge_coordinate_drop (x y : Vertex) (h : bar.Adj x y) (i : Fin 66) :
+  BarData.fan.coord x.2 i - BarData.fan.coord y.2 i ≤ ↑(BarData.variation i)
 ```
 
-- `edist_eq_distance` · line 6191 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance` · line 6191 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_distance
-    (checked : ∀ p, (fold p).2.2 = true → cellOK p = true) (x : Vertex) :
-    bar.edist origin x = distance x.2 x.1
+OpenMath.A299896.BarTable.edist_eq_distance
+  (checked : ∀ (p : BarData.Vec), (BarData.fold p).2.2 = true → BarTable.cellOK p = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `shifted_eq` · line 6498 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.shifted_eq` · line 6498 · verified · axioms `propext`
 
 ```lean
-private theorem shifted_eq (p e : Vec) : shifted p e = p + e
+OpenMath.A299896.Quick.shifted_eq (p e : BarData.Vec) : Quick.shifted p e = p + e
 ```
 
-- `quickAt_eq` · line 6512 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.quickAt_eq
+` · line 6512 · verified · axioms `propext`
 
 ```lean
-private theorem quickAt_eq (hval : ∀ p (s : Fin 48), val s.val (row p) = distance p s)
-    (p : Vec) (s : Fin 48) : quickAt p s = localOK p s
+OpenMath.A299896.Quick.quickAt_eq
+  (hval : ∀ (p : BarData.Vec) (s : Fin 48), Quick.val (↑s) (Quick.row p) = BarTable.distance p s) (p : BarData.Vec)
+  (s : Fin 48) : Quick.quickAt p s = BarTable.localOK p s
 ```
 
-- `all_labels` · line 6522 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.all_labels` · line 6522 · verified · axioms `propext`
 
 ```lean
-private theorem all_labels : List.finRange 48 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]
+OpenMath.A299896.Quick.all_labels :
+  List.finRange 48 =
+    have y :=
+      have y :=
+        have y := [42, 43, 44, 45, 46, 47];
+        36 :: 37 :: 38 :: 39 :: 40 :: 41 :: y;
+      have y := 30 :: 31 :: 32 :: 33 :: 34 :: 35 :: y;
+      24 :: 25 :: 26 :: 27 :: 28 :: 29 :: y;
+    have y :=
+      have y := 18 :: 19 :: 20 :: 21 :: 22 :: 23 :: y;
+      12 :: 13 :: 14 :: 15 :: 16 :: 17 :: y;
+    have y := 6 :: 7 :: 8 :: 9 :: 10 :: 11 :: y;
+    0 :: 1 :: 2 :: 3 :: 4 :: 5 :: y
 ```
 
-- `fold_checks` · line 6526 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.fold_checks.{u_1}` · line 6526 · verified · axioms `propext`
 
 ```lean
-private theorem fold_checks {α : Type*} (f : α → Bool) (l : List α) (start : Bool) :
-    l.foldl (fun b x => b && f x) start = (start && l.all f)
+OpenMath.A299896.Quick.fold_checks.{u_1} {α : Type u_1} (f : α → Bool) (l : List α) (start : Bool) :
+  List.foldl (fun b x => b && f x) start l = (start && l.all f)
 ```
 
-- `check_eq_all` · line 6536 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.check_eq_all` · line 6536 · verified · axioms `propext`
 
 ```lean
-private theorem check_eq_all (p : Vec) : check p = (List.finRange 48).all (quickAt p)
+OpenMath.A299896.Quick.check_eq_all (p : BarData.Vec) : Quick.check p = (List.finRange 48).all (Quick.quickAt p)
 ```
 
-- `check_eq_cellOK` · line 6544 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.check_eq_cellOK` · line 6544 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq_cellOK (hval : ∀ p (s : Fin 48), val s.val (row p) = distance p s)
-    (p : Vec) : check p = cellOK p
+OpenMath.A299896.Quick.check_eq_cellOK
+  (hval : ∀ (p : BarData.Vec) (s : Fin 48), Quick.val (↑s) (Quick.row p) = BarTable.distance p s) (p : BarData.Vec) :
+  Quick.check p = BarTable.cellOK p
 ```
 
-- `model_eq` · line 6571 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.model_eq` · line 6571 · verified · axioms `propext`
 
 ```lean
-private theorem model_eq :
-    ∀ c : Fin 128, model c.val = (canonicalAxis c 0, canonicalAxis c 1, canonicalAxis c 2)
+OpenMath.A299896.Quick.model_eq (c : Fin 128) :
+  Quick.model ↑c = (Quick.canonicalAxis c 0, Quick.canonicalAxis c 1, Quick.canonicalAxis c 2)
 ```
 
-- `offset_eq` · line 6577 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.offset_eq` · line 6577 · verified · axioms none
 
 ```lean
-private theorem offset_eq : ∀ i : Fin 512,
-    FastBarTable.offsets i = BarTable.offsets[i.val]?.getD 0
+OpenMath.A299896.Quick.offset_eq (i : Fin 512) : FastBarTable.offsets ↑i = BarTable.offsets[↑i]?.getD 0
 ```
 
-- `localFold_eq_foldIn` · line 6583 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.localFold_eq_foldIn` · line 6583 · verified · axioms `propext`
 
 ```lean
-theorem localFold_eq_foldIn (p : Vec) :
-    localFold p = foldIn (FastChart.locate p) p
+OpenMath.A299896.Quick.localFold_eq_foldIn (p : BarData.Vec) : Quick.localFold p = BarData.foldIn (FastChart.locate p) p
 ```
 
-- `row_value` · line 6592 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.row_value` · line 6592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem row_value {F : RationalFan (Fin 66) (Fin 128) Vec} (M : ChartModel F)
-    (p : Vec) (s : Fin 48) : val s.val (row p) = BarTable.distance p s
+OpenMath.A299896.Quick.row_value {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (p : BarData.Vec) (s : Fin 48) : Quick.val (↑s) (Quick.row p) = BarTable.distance p s
 ```
 
-- `metric_of_scan` · line 6616 · unverified · axioms unavailable
+- `OpenMath.A299896.metric_of_scan` · line 6616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem metric_of_scan
-    (scan : ∀ c, CoreScan.checkCone Quick.check c = true) (x : Vertex) :
-    bar.edist origin x = BarTable.distance x.2 x.1
+OpenMath.A299896.metric_of_scan (scan : ∀ (c : Fin 128), CoreScan.checkCone Quick.check c = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `metric_of_tight_scan` · line 6626 · unverified · axioms unavailable
+- `OpenMath.A299896.metric_of_tight_scan` · line 6626 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem metric_of_tight_scan
-    (scan : ∀ c, CoreScan.checkConeAt 2 Quick.check c = true) (x : Vertex) :
-    bar.edist origin x = BarTable.distance x.2 x.1
+OpenMath.A299896.metric_of_tight_scan (scan : ∀ (c : Fin 128), CoreScan.checkConeAt 2 Quick.check c = true)
+  (x : Vertex) : bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `conditional_solution` · line 6642 · unverified · axioms unavailable
+- `conditional_solution` · line 6642 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem conditional_solution
- (hl : ∀ c : Fin 128, OpenMath.A299896.BarHistogram.ledger c = OpenMath.A299896.BarHistogram.ledgerRows[c.val]!)
- (hc : ∀ c : Fin 128, OpenMath.A299896.CoreScan.checkConeAt 2 OpenMath.A299896.Quick.check c = true) :
- type_of% @OMA.S_oeis_a299896.main
+conditional_solution (hl : ∀ (c : Fin 128), BarHistogram.ledger c = BarHistogram.ledgerRows[↑c]!)
+  (hc : ∀ (c : Fin 128), CoreScan.checkConeAt 2 Quick.check c = true) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `all_points` · line 6666 · unverified · axioms unavailable
+- `Cached.all_points` · line 6666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_points (bound : ℕ) (ok : Vec → Bool) (c : Fin 128) :
-    (points bound c).all ok = checkConeAt bound ok c
+Cached.all_points (bound : ℕ) (ok : BarData.Vec → Bool) (c : Fin 128) :
+  (Cached.points bound c).all ok = CoreScan.checkConeAt bound ok c
 ```
 
-- `withNat_eq` · line 6697 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.withNat_eq` · line 6697 · verified · axioms none
 
 ```lean
-theorem withNat_eq {α:Type} (n:ℕ) (f:ℕ → α):withNat n f = f n
+OpenMath.A299896.Normalized.withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : Normalized.withNat n f = f n
 ```
 
-- `withInt_eq` · line 6698 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.withInt_eq` · line 6698 · verified · axioms `propext`
 
 ```lean
-theorem withInt_eq {α:Type} (n:ℤ) (f:ℤ → α):withInt n f = f n
+OpenMath.A299896.Normalized.withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : Normalized.withInt n f = f n
 ```
 
-- `withVec_eq` · line 6699 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.withVec_eq` · line 6699 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem withVec_eq {α:Type} (p:Vec) (f:Vec → α):withVec p f = f p
+OpenMath.A299896.Normalized.withVec_eq {α : Type} (p : BarData.Vec) (f : BarData.Vec → α) : Normalized.withVec p f = f p
 ```
 
-- `check_eq` · line 6754 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.check_eq` · line 6754 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq (p:Vec):check p = Quick.check p
+OpenMath.A299896.Normalized.check_eq (p : BarData.Vec) : Normalized.check p = Quick.check p
 ```
 
-- `all_eq` · line 6756 · unverified · axioms unavailable
+- `OpenMath.A299896.Normalized.all_eq` · line 6756 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem all_eq (ps:List Vec):ps.all check = ps.all Quick.check
+OpenMath.A299896.Normalized.all_eq (ps : List BarData.Vec) : ps.all Normalized.check = ps.all Quick.check
 ```
 
-- `ledger_eq_mask` · line 6773 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_eq_mask` · line 6773 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_eq_mask (c : Fin 128) : ledger c = maskLedger residueMasks[c.val]! c
+OpenMath.A299896.BarHistogram.ledger_eq_mask (c : Fin 128) :
+  BarHistogram.ledger c = BarHistogram.maskLedger BarHistogram.residueMasks[↑c]! c
 ```
 
-- `mask0` · line 6779 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask0` · line 6779 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask0 (c : Fin 128) : maskLedger 1 c = fromCodes c codes0
+OpenMath.A299896.BarHistogram.mask0 (c : Fin 128) :
+  BarHistogram.maskLedger 1 c = BarHistogram.fromCodes c BarHistogram.codes0
 ```
 
-- `mask1` · line 6782 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask1` · line 6782 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask1 (c : Fin 128) : maskLedger 4398046511105 c = fromCodes c codes1
+OpenMath.A299896.BarHistogram.mask1 (c : Fin 128) :
+  BarHistogram.maskLedger 4398046511105 c = BarHistogram.fromCodes c BarHistogram.codes1
 ```
 
-- `mask2` · line 6785 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask2` · line 6785 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask2 (c : Fin 128) : maskLedger 1116691497985 c = fromCodes c codes2
+OpenMath.A299896.BarHistogram.mask2 (c : Fin 128) :
+  BarHistogram.maskLedger 1116691497985 c = BarHistogram.fromCodes c BarHistogram.codes2
 ```
 
-- `mask3` · line 6788 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask3` · line 6788 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask3 (c : Fin 128) : maskLedger 144115205389942785 c = fromCodes c codes3
+OpenMath.A299896.BarHistogram.mask3 (c : Fin 128) :
+  BarHistogram.maskLedger 144115205389942785 c = BarHistogram.fromCodes c BarHistogram.codes3
 ```
 
-- `mask4` · line 6791 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask4` · line 6791 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask4 (c : Fin 128) : maskLedger 18015499094851585 c = fromCodes c codes4
+OpenMath.A299896.BarHistogram.mask4 (c : Fin 128) :
+  BarHistogram.maskLedger 18015499094851585 c = BarHistogram.fromCodes c BarHistogram.codes4
 ```
 
-- `mask5` · line 6794 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask5` · line 6794 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask5 (c : Fin 128) : maskLedger 17179869185 c = fromCodes c codes5
+OpenMath.A299896.BarHistogram.mask5 (c : Fin 128) :
+  BarHistogram.maskLedger 17179869185 c = BarHistogram.fromCodes c BarHistogram.codes5
 ```
 
-- `mask6` · line 6797 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask6` · line 6797 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask6 (c : Fin 128) : maskLedger 1099511627777 c = fromCodes c codes6
+OpenMath.A299896.BarHistogram.mask6 (c : Fin 128) :
+  BarHistogram.maskLedger 1099511627777 c = BarHistogram.fromCodes c BarHistogram.codes6
 ```
 
-- `sparseLedger_eq` · line 6808 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sparseLedger_eq` · line 6808 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem sparseLedger_eq (c : Fin 128) : sparseLedger c = ledger c
+OpenMath.A299896.BarHistogram.sparseLedger_eq (c : Fin 128) : BarHistogram.sparseLedger c = BarHistogram.ledger c
 ```
 
 ### [`cached-fixed.lean`](lean/unverified/cached-fixed.lean)
@@ -5469,7 +6197,7 @@ theorem sparseLedger_eq (c : Fin 128) : sparseLedger c = ledger c
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `finiteShell` · line 10 · unverified · axioms unavailable
 
@@ -9959,7 +10687,7 @@ theorem OMA.solution:type_of% @OMA.S_oeis_a299896.main
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `finiteShell` · line 15 · unverified · axioms unavailable
 
@@ -14449,7 +15177,7 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a299896.main
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `finiteShell` · line 10 · unverified · axioms unavailable
 
@@ -18969,7 +19697,7 @@ theorem OMA.solution:type_of% @OMA.S_oeis_a299896.main
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `finiteShell` · line 10 · unverified · axioms unavailable
 
@@ -23489,7 +24217,7 @@ theorem OMA.solution:type_of% @OMA.S_oeis_a299896.main
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `finiteShell` · line 26 · unverified · axioms unavailable
 
@@ -25866,7 +26594,7 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a299896.main
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `finiteShell` · line 23 · unverified · axioms unavailable
 
@@ -27283,7 +28011,7 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a299896.main
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `finiteShell` · line 26 · unverified · axioms unavailable
 
@@ -29660,7 +30388,7 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a299896.main
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `finiteShell` · line 26 · unverified · axioms unavailable
 
@@ -31071,4578 +31799,4764 @@ theorem tight_scan (c : Fin 128) : CoreScan.checkConeAt 2 Quick.check c = true
 theorem OMA.solution : type_of% @OMA.S_oeis_a299896.main
 ```
 
-### [`sparse-corrected.lean`](lean/unverified/sparse-corrected.lean)
+### [`sparse-corrected.lean`](lean/sparse-corrected.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `OpenMath.A299896.ChartCount.finiteShell` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
+```lean
+OpenMath.A299896.ChartCount.finiteShell (ds : List ℕ) (base n : ℕ) (hpos : ∀ d ∈ ds, 0 < d) :
+  Finite { k // base + ChartCount.weight ds k = n }
+```
+
+- `OpenMath.A299896.ChartCount.ncard_sphere` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OpenMath.A299896.ChartCount.ncard_sphere.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (e : V ≃ (a : A) × (Fin (ds a).length → ℕ)) (distance : V → ℕ) (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), distance x = base (e x).fst + ChartCount.weight (ds (e x).fst) (e x).snd) (n : ℕ) :
+  {x | distance x = n}.ncard = ∑ a, ChartCount.shell (ds a) (base a) n
+```
+
+- `OpenMath.A299896.ChartCount.ncard_edist` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OpenMath.A299896.ChartCount.ncard_edist.{u_1, u_2} {A : Type u_1} {V : Type u_2} (ds : A → List ℕ) (base : A → ℕ)
+  [Fintype A] (G : SimpleGraph V) (root : V) (e : V ≃ (a : A) × (Fin (ds a).length → ℕ))
+  (hpos : ∀ (a : A), ∀ d ∈ ds a, 0 < d)
+  (h : ∀ (x : V), G.edist root x = ↑(base (e x).fst + ChartCount.weight (ds (e x).fst) (e x).snd)) (n : ℕ) :
+  {x | G.edist root x = ↑n}.ncard = ∑ a, ChartCount.shell (ds a) (base a) n
+```
+
+- `OpenMath.A299896.ChartCount.sum_by_class` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OpenMath.A299896.ChartCount.sum_by_class.{u_1, u_3} {A : Type u_1} {B : Type u_3} [Fintype A] [Fintype B]
+  [DecidableEq B] (label : A → B) (f : B → ℕ) : ∑ a, f (label a) = ∑ b, {a | label a = b}.card * f b
+```
+
+- `OpenMath.A299896.GeneratingFunction.coeff_poly` · line 79 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OpenMath.A299896.GeneratingFunction.coeff_poly (p : List ℤ) (n : ℕ) :
+  (PowerSeries.coeff n) (GeneratingFunction.poly p) = p.getD n 0
+```
+
+- `OpenMath.A299896.GeneratingFunction.poly_add` · line 94 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OpenMath.A299896.GeneratingFunction.poly_add (p q : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.add p q) = GeneratingFunction.poly p + GeneratingFunction.poly q
+```
+
+- `OpenMath.A299896.GeneratingFunction.poly_scale` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OpenMath.A299896.GeneratingFunction.poly_scale (c : ℤ) (p : List ℤ) :
+  GeneratingFunction.poly (List.map (fun x => c * x) p) = PowerSeries.C c * GeneratingFunction.poly p
+```
+
+- `OpenMath.A299896.GeneratingFunction.poly_mul` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OpenMath.A299896.GeneratingFunction.poly_mul (p q : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.mul p q) = GeneratingFunction.poly p * GeneratingFunction.poly q
+```
+
+- `OpenMath.A299896.GeneratingFunction.poly_shift` · line 113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+OpenMath.A299896.GeneratingFunction.poly_shift (d : ℕ) (p : List ℤ) :
+  GeneratingFunction.poly (List.replicate d 0 ++ p) = PowerSeries.X ^ d * GeneratingFunction.poly p
+```
 
-- `finiteShell` · line 10 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_difference` · line 120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem finiteShell (ds:List ℕ) (base n:ℕ) (hpos:∀ d ∈ ds,0 < d) :
-    Finite {k:Fin ds.length → ℕ // base+weight ds k=n}
+OpenMath.A299896.GeneratingFunction.poly_difference (d : ℕ) (p : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.difference d p) = (1 - PowerSeries.X ^ d) * GeneratingFunction.poly p
 ```
 
-- `ncard_sphere` · line 39 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_factors` · line 126 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ncard_sphere [Fintype A] (e:V ≃ Σ a,(Fin (ds a).length → ℕ))
-    (distance:V → ℕ) (hpos:∀ a d,d ∈ ds a → 0 < d)
-    (h:∀ x,distance x=base (e x).1+weight (ds (e x).1) (e x).2) (n:ℕ) :
-    {x:V | distance x=n}.ncard=∑ a,shell (ds a) (base a) n
+OpenMath.A299896.GeneratingFunction.poly_factors (ds : List ℕ) (p : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.applyFactors ds p) =
+    GeneratingFunction.factors ds * GeneratingFunction.poly p
 ```
 
-- `ncard_edist` · line 47 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.poly_trim` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ncard_edist [Fintype A] (G:SimpleGraph V) (root:V)
-    (e:V ≃ Σ a,(Fin (ds a).length → ℕ))
-    (hpos:∀ a d,d ∈ ds a → 0 < d)
-    (h:∀ x,G.edist root x=↑(base (e x).1+weight (ds (e x).1) (e x).2)) (n:ℕ) :
-    {x:V | G.edist root x=↑n}.ncard=∑ a,shell (ds a) (base a) n
+OpenMath.A299896.GeneratingFunction.poly_trim (p : List ℤ) :
+  GeneratingFunction.poly (GeneratingFunction.trim p) = GeneratingFunction.poly p
 ```
 
-- `sum_by_class` · line 59 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.coefficients_of_series` · line 145 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_class {B:Type*} [Fintype A] [Fintype B] [DecidableEq B]
-    (label:A → B) (f:B → ℕ) :
-    ∑ a,f (label a) =
-      ∑ b,(Finset.univ.filter (fun a=>label a=b)).card*f b
+OpenMath.A299896.GeneratingFunction.coefficients_of_series (p q : List ℤ) (a : ℕ → ℤ)
+  (h : GeneratingFunction.poly q * PowerSeries.mk a = GeneratingFunction.poly p) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), q.getD j 0 * a (n - j) = p.getD n 0
 ```
 
-- `coeff_poly` · line 79 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.geometric_identity` · line 155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_poly (p:List ℤ) (n:ℕ) :
-    PowerSeries.coeff n (poly p)=p.getD n 0
+OpenMath.A299896.GeneratingFunction.geometric_identity (d : ℕ) (hd : 0 < d) :
+  (1 - PowerSeries.X ^ d) * GeneratingFunction.geometric d = 1
 ```
 
-- `poly_add` · line 94 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.cancel_geometric` · line 168 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_add (p q:List ℤ):poly (add p q)=poly p+poly q
+OpenMath.A299896.GeneratingFunction.cancel_geometric (ds : List ℕ) (h : ∀ d ∈ ds, 0 < d) :
+  GeneratingFunction.factors ds * GeneratingFunction.geometricProduct ds = 1
 ```
 
-- `poly_scale` · line 101 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.clear_groups` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_scale (c:ℤ) (p:List ℤ) :
-    poly (p.map (c*·))=PowerSeries.C c*poly p
+OpenMath.A299896.GeneratingFunction.clear_groups (gs : List GeneratingFunction.Group)
+  (hs : ∀ g ∈ gs, (g.1 ++ GeneratingFunction.complement g.1).Perm GeneratingFunction.allLengths ∧ ∀ d ∈ g.1, 0 < d) :
+  GeneratingFunction.factors GeneratingFunction.allLengths * GeneratingFunction.series gs =
+    GeneratingFunction.poly (GeneratingFunction.cleared gs)
 ```
 
-- `poly_mul` · line 109 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.lengths_valid` · line 256 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_mul (p q:List ℤ):poly (mul p q)=poly p*poly q
+OpenMath.A299896.GeneratingFunction.lengths_valid (g : GeneratingFunction.Group) :
+  g ∈ GeneratingFunction.histogramGroups →
+    (g.1 ++ GeneratingFunction.complement g.1).Perm GeneratingFunction.allLengths ∧ ∀ d ∈ g.1, 0 < d
 ```
 
-- `poly_shift` · line 113 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_denominator` · line 259 · verified · axioms none
 
 ```lean
-theorem poly_shift (d:ℕ) (p:List ℤ) :
-    poly (List.replicate d 0 ++ p)=PowerSeries.X ^ d*poly p
+OpenMath.A299896.GeneratingFunction.check_denominator :
+  GeneratingFunction.trim (GeneratingFunction.mul GeneratingFunction.multiplier denominator) =
+    GeneratingFunction.trim (GeneratingFunction.applyFactors GeneratingFunction.allLengths [1])
 ```
 
-- `poly_difference` · line 120 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.check_numerator` · line 262 · verified · axioms none
 
 ```lean
-theorem poly_difference (d:ℕ) (p:List ℤ) :
-    poly (difference d p)=(1-PowerSeries.X^d)*poly p
+OpenMath.A299896.GeneratingFunction.check_numerator :
+  GeneratingFunction.trim (GeneratingFunction.cleared GeneratingFunction.histogramGroups) =
+    GeneratingFunction.trim (GeneratingFunction.mul GeneratingFunction.multiplier numerator)
 ```
 
-- `poly_factors` · line 126 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.histogram_identity` · line 265 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_factors (ds:List ℕ) (p:List ℤ) :
-    poly (applyFactors ds p)=factors ds*poly p
+OpenMath.A299896.GeneratingFunction.histogram_identity :
+  GeneratingFunction.poly denominator * GeneratingFunction.series GeneratingFunction.histogramGroups =
+    GeneratingFunction.poly numerator
 ```
 
-- `poly_trim` · line 136 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram` · line 278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem poly_trim (p:List ℤ):poly (trim p)=poly p
+OpenMath.A299896.GeneratingFunction.shell_recurrence_of_histogram
+  (h : (PowerSeries.mk fun n => ↑(coordination n)) = GeneratingFunction.series GeneratingFunction.histogramGroups)
+  (n : ℕ) : ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `coefficients_of_series` · line 145 · unverified · axioms unavailable
+- `OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient` · line 327 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coefficients_of_series (p q:List ℤ) (a:ℕ → ℤ)
-    (h:poly q*PowerSeries.mk a=poly p) (n:ℕ) :
-    (∑ j ∈ Finset.range (n+1),q.getD j 0*a (n-j))=p.getD n 0
+OpenMath.A299896.GeneratingFunction.weighted_shell_coefficient (ds : List ℕ) (base n : ℕ) (hds : ∀ d ∈ ds, 0 < d) :
+  ↑(ChartCount.shell ds base n) = (PowerSeries.coeff n) (PowerSeries.X ^ base * GeneratingFunction.geometricProduct ds)
 ```
 
-- `geometric_identity` · line 155 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.base_polynomial` · line 355 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem geometric_identity (d:ℕ) (hd:0 < d) :
-    (1 - PowerSeries.X^d)*geometric d=1
+OpenMath.A299896.ChartAssembly.base_polynomial.{u_1} {A : Type u_1} [Fintype A] (gs : List GeneratingFunction.Group)
+  (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (j : Fin gs.length) : GeneratingFunction.poly (gs.get j).2 = ∑ a with label a = j, PowerSeries.X ^ base a
 ```
 
-- `cancel_geometric` · line 168 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sum_by_histogram` · line 363 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cancel_geometric (ds:List ℕ) (h:∀ d ∈ ds,0 < d) :
-    factors ds*geometricProduct ds=1
+OpenMath.A299896.ChartAssembly.sum_by_histogram.{u_1} {A : Type u_1} [Fintype A] (gs : List GeneratingFunction.Group)
+  (label : A → Fin gs.length) (base : A → ℕ)
+  (h : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  ∑ a, PowerSeries.X ^ base a * GeneratingFunction.geometricProduct (gs.get (label a)).1 = GeneratingFunction.series gs
 ```
 
-- `clear_groups` · line 186 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.sphere_series_of_histogram` · line 380 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem clear_groups (gs:List Group) (hs:∀ g ∈ gs,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1,0 < d) :
-    factors allLengths*series gs=poly (cleared gs)
+OpenMath.A299896.ChartAssembly.sphere_series_of_histogram.{u_1, u_2} {A : Type u_1} {V : Type u_2} [Fintype A]
+  (G : SimpleGraph V) (root : V) (gs : List GeneratingFunction.Group) (label : A → Fin gs.length) (base : A → ℕ)
+  (e : V ≃ (a : A) × (Fin (gs.get (label a)).1.length → ℕ)) (hpos : ∀ (a : A), ∀ d ∈ (gs.get (label a)).1, 0 < d)
+  (hdist : ∀ (x : V), G.edist root x = ↑(base (e x).fst + ChartCount.weight (gs.get (label (e x).fst)).1 (e x).snd))
+  (hcount : ∀ (j : Fin gs.length) (d : ℕ), (gs.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card) :
+  (PowerSeries.mk fun n => ↑{x | G.edist root x = ↑n}.ncard) = GeneratingFunction.series gs
 ```
 
-- `lengths_valid` · line 256 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.histogram_weights_positive` · line 394 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem lengths_valid:∀ g ∈ histogramGroups,
-    (g.1 ++ complement g.1).Perm allLengths ∧ ∀ d ∈ g.1,0 < d
+OpenMath.A299896.ChartAssembly.histogram_weights_positive (j : Fin GeneratingFunction.histogramGroups.length) (d : ℕ)
+  (hd : d ∈ (GeneratingFunction.histogramGroups.get j).1) : 0 < d
 ```
 
-- `check_denominator` · line 259 · unverified · axioms unavailable
+- `OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts` · line 399 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_denominator :
-    trim (mul multiplier denominator)=trim (applyFactors allLengths [1])
+OpenMath.A299896.ChartAssembly.recurrence_of_distance_charts.{u_1} {A : Type u_1} [Fintype A]
+  (label : A → Fin GeneratingFunction.histogramGroups.length) (base : A → ℕ)
+  (e : Vertex ≃ (a : A) × (Fin (GeneratingFunction.histogramGroups.get (label a)).1.length → ℕ))
+  (hdist :
+    ∀ (v : Vertex),
+      bar.edist OMA.S_oeis_a299896.origin v =
+        ↑(base (e v).fst + ChartCount.weight (GeneratingFunction.histogramGroups.get (label (e v).fst)).1 (e v).snd))
+  (hcount :
+    ∀ (j : Fin GeneratingFunction.histogramGroups.length) (d : ℕ),
+      (GeneratingFunction.histogramGroups.get j).2.getD d 0 = ↑{a | label a = j ∧ base a = d}.card)
+  (n : ℕ) : ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `check_numerator` · line 262 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.inactive` · line 417 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem check_numerator :
-    trim (cleared histogramGroups)=trim (mul multiplier numerator)
+OpenMath.A299896.ConeRows.inactive.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : ConeRows I C P) (c : C) (i : I) : i ∉ self.active c → self.row c i = 0
 ```
 
-- `histogram_identity` · line 265 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.dual` · line 418 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem histogram_identity:poly denominator*series histogramGroups=poly numerator
+OpenMath.A299896.ConeRows.dual.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I] [DecidableEq I]
+  [AddCommGroup P] (self : ConeRows I C P) (c : C) (i : I) :
+  i ∈ self.active c → ∀ (j : I), (self.row c j) (self.ray i) = if i = j then 1 else 0
 ```
 
-- `shell_recurrence_of_histogram` · line 278 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.covers` · line 420 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shell_recurrence_of_histogram
-    (h:PowerSeries.mk (fun n=>(coordination n:ℤ))=series histogramGroups) :
-    ∀ n:ℕ,(∑ j ∈ Finset.range (n+1),denominator.getD j 0*(coordination (n-j):ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.ConeRows.covers.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : ConeRows I C P) (p : P) (i : I) : 0 ≤ (self.row (self.chart p) i) p
 ```
 
-- `weighted_shell_coefficient` · line 327 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.agree` · line 423 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem weighted_shell_coefficient (ds:List ℕ) (base n:ℕ)
-    (hds:∀ d ∈ ds,0 < d) :
-    (shell ds base n:ℤ)=PowerSeries.coeff n (PowerSeries.X^base*geometricProduct ds)
+OpenMath.A299896.RationalFan.agree.{u_5, u_6, u_7} {I : Type u_5} {C : Type u_6} {P : Type u_7} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (self : RationalFan I C P) (c d : C) (p : P) :
+  (∀ (i : I), 0 ≤ (self.row c i) p) → (∀ (i : I), 0 ≤ (self.row d i) p) → ∀ (i : I), (self.row c i) p = (self.row d i) p
 ```
 
-- `base_polynomial` · line 355 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.lattice3_ext` · line 431 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem base_polynomial (gs:List Group) (label:A → Fin gs.length) (base:A → ℕ)
-    (h:∀ j d,(gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a=>label a=j ∧ base a=d)).card) (j:Fin gs.length) :
-    poly (gs.get j).2 =
-      ∑ a ∈ Finset.univ.filter (fun a=>label a=j),(PowerSeries.X:Series) ^ base a
+OpenMath.A299896.ConeRows.lattice3_ext {f g : ConeRows.Lattice3 →+ ℚ}
+  (h : ∀ (j : Fin 3), f (ConeRows.axis j) = g (ConeRows.axis j)) (p : ConeRows.Lattice3) : f p = g p
 ```
 
-- `sum_by_histogram` · line 363 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.rowExpansion_of_axes` · line 438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_by_histogram (gs:List Group) (label:A → Fin gs.length) (base:A → ℕ)
-    (h:∀ j d,(gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a=>label a=j ∧ base a=d)).card) :
-    (∑ a,(PowerSeries.X:Series) ^ base a*geometricProduct (gs.get (label a)).1) =
-      series gs
+OpenMath.A299896.ConeRows.rowExpansion_of_axes.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq I]
+  (F : ConeRows I C ConeRows.Lattice3)
+  (check :
+    ∀ (c d : C) (i : I) (a : Fin 3),
+      (F.row d i) (ConeRows.axis a) = ∑ j ∈ F.active c, (F.row c j) (ConeRows.axis a) * (F.row d i) (F.ray j)) :
+  F.RowExpansion
 ```
 
-- `sphere_series_of_histogram` · line 380 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.eval_on_axes` · line 449 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sphere_series_of_histogram (G:SimpleGraph V) (root:V)
-    (gs:List Group) (label:A → Fin gs.length) (base:A → ℕ)
-    (e:V ≃ Σ a,(Fin (gs.get (label a)).1.length → ℕ))
-    (hpos:∀ a d,d ∈ (gs.get (label a)).1 → 0 < d)
-    (hdist:∀ x,G.edist root x =
-      ↑(base (e x).1+weight (gs.get (label (e x).1)).1 (e x).2))
-    (hcount:∀ j d,(gs.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a=>label a=j ∧ base a=d)).card) :
-    PowerSeries.mk (fun n=>({x:V | G.edist root x=↑n}.ncard:ℤ))=series gs
+OpenMath.A299896.ConeRows.eval_on_axes (f : ConeRows.Lattice3 →+ ℚ) (p : ConeRows.Lattice3) :
+  f p = ∑ k, ConeRows.entry k p * f (ConeRows.axis k)
 ```
 
-- `histogram_weights_positive` · line 394 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.rowExpansion_of_inverse` · line 457 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem histogram_weights_positive (j:Fin histogramGroups.length)
-    (d:ℕ) (hd:d ∈ (histogramGroups.get j).1):0 < d
+OpenMath.A299896.ConeRows.rowExpansion_of_inverse.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [DecidableEq I]
+  (F : ConeRows I C ConeRows.Lattice3)
+  (check :
+    ∀ (c : C) (a k : Fin 3),
+      ConeRows.entry k (ConeRows.axis a) =
+        ∑ j ∈ F.active c, (F.row c j) (ConeRows.axis a) * ConeRows.entry k (F.ray j)) :
+  F.RowExpansion
 ```
 
-- `recurrence_of_distance_charts` · line 399 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.sandwiches_of_active` · line 476 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence_of_distance_charts (label:A → Fin histogramGroups.length) (base:A → ℕ)
-    (e:Vertex ≃ Σ a,(Fin (histogramGroups.get (label a)).1.length → ℕ))
-    (hdist:∀ v,bar.edist origin v =
-      ↑(base (e v).1+weight (histogramGroups.get (label (e v).1)).1 (e v).2))
-    (hcount:∀ j d,(histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a=>label a=j ∧ base a=d)).card) :
-    ∀ n:ℕ,(∑ j ∈ Finset.range (n+1),denominator.getD j 0*(coordination (n-j):ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.ConeRows.sandwiches_of_active.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P)
+  (check :
+    ∀ (c : C),
+      ∀ i ∈ F.active c,
+        ∀ (d : C),
+          ∃ k,
+            (∀ j ∈ F.active c, (if j = i then 1 else 0) ≤ (F.row k i) (F.ray j)) ∧
+              ∀ j ∈ F.active d, (F.row k i) (F.ray j) ≤ if j = i then 1 else 0) :
+  F.Sandwiches
 ```
 
-- `lattice3_ext` · line 431 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.compare_on_cone` · line 490 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem lattice3_ext {f g:Lattice3 →+ ℚ}
-    (h:∀ j,f (axis j)=g (axis j)) (p:Lattice3):f p=g p
+OpenMath.A299896.ConeRows.compare_on_cone.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P) (expand : F.RowExpansion) {c d k : C} {i : I} {p : P}
+  (hp : ∀ (j : I), 0 ≤ (F.row c j) p) (hr : ∀ j ∈ F.active c, (F.row d i) (F.ray j) ≤ (F.row k i) (F.ray j)) :
+  (F.row d i) p ≤ (F.row k i) p
 ```
 
-- `rowExpansion_of_axes` · line 438 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.sandwich_endpoints` · line 496 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowExpansion_of_axes (F:ConeRows I C Lattice3)
-    (check:∀ c d i a,F.row d i (axis a) =
-      ∑ j ∈ F.active c,F.row c j (axis a)*F.row d i (F.ray j)) :
-    F.RowExpansion
+OpenMath.A299896.ConeRows.sandwich_endpoints.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P) (expand : F.RowExpansion) (sand : F.Sandwiches) {c d : C}
+  {p q : P} (hp : ∀ (j : I), 0 ≤ (F.row c j) p) (hq : ∀ (j : I), 0 ≤ (F.row d j) q) (i : I) :
+  ∃ k, (F.row c i) p ≤ (F.row k i) p ∧ (F.row k i) q ≤ (F.row d i) q
 ```
 
-- `eval_on_axes` · line 449 · unverified · axioms unavailable
+- `OpenMath.A299896.ConeRows.edge_drop_le` · line 507 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem eval_on_axes (f:Lattice3 →+ ℚ) (p:Lattice3) :
-    f p=∑ k,entry k p*f (axis k)
+OpenMath.A299896.ConeRows.edge_drop_le.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : ConeRows I C P) (expand : F.RowExpansion) (sand : F.Sandwiches) (p q : P)
+  (i : I) (δ : ℚ) (grad : ∀ (k : C), (F.row k i) (p - q) ≤ δ) : (F.row (F.chart p) i) p - (F.row (F.chart q) i) q ≤ δ
 ```
 
-- `rowExpansion_of_inverse` · line 457 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_eq_row` · line 518 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowExpansion_of_inverse (F:ConeRows I C Lattice3)
-    (check:∀ c a k,entry k (axis a) =
-      ∑ j ∈ F.active c,F.row c j (axis a)*entry k (F.ray j)) :
-    F.RowExpansion
+OpenMath.A299896.RationalFan.coord_eq_row.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {c : C} {p : P} (hin : ∀ (j : I), 0 ≤ (F.row c j) p)
+  (i : I) : F.coord p i = (F.row c i) p
 ```
 
-- `sandwiches_of_active` · line 476 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_zero` · line 520 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwiches_of_active
-    (check:∀ c i,i ∈ F.active c → ∀ d,∃ k:C,
-      (∀ j ∈ F.active c,(if j=i then (1:ℚ) else 0) ≤ F.row k i (F.ray j)) ∧
-      (∀ j ∈ F.active d,F.row k i (F.ray j) ≤ (if j=i then (1:ℚ) else 0))) :
-    F.Sandwiches
+OpenMath.A299896.RationalFan.coord_zero.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (i : I) : F.coord 0 i = 0
 ```
 
-- `compare_on_cone` · line 490 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_sub_ray` · line 521 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_on_cone (expand:F.RowExpansion) {c d k:C} {i:I} {p:P}
-    (hp:∀ j,0 ≤ F.row c j p)
-    (hr:∀ j ∈ F.active c,F.row d i (F.ray j) ≤ F.row k i (F.ray j)) :
-    F.row d i p ≤ F.row k i p
+OpenMath.A299896.RationalFan.coord_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (h : 1 ≤ F.coord p i) (j : I) :
+  F.coord (p - F.ray i) j = F.coord p j - if i = j then 1 else 0
 ```
 
-- `sandwich_endpoints` · line 496 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.succ_ceil.{u_1,` · line 543 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwich_endpoints (expand:F.RowExpansion) (sand:F.Sandwiches)
-    {c d:C} {p q:P} (hp:∀ j,0 ≤ F.row c j p) (hq:∀ j,0 ≤ F.row d j q)
-    (i:I):∃ k:C,F.row c i p ≤ F.row k i p ∧ F.row k i q ≤ F.row d i q
+OpenMath.A299896.RationalFan.succ_ceil.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (h : 1 ≤ F.coord p i) (j : I) :
+  ⌈F.coord p j⌉₊ = ⌈F.coord (p - F.ray i) j⌉₊ + if i = j then 1 else 0
 ```
 
-- `edge_drop_le` · line 507 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_sub_ray` · line 551 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_drop_le (expand:F.RowExpansion) (sand:F.Sandwiches)
-    (p q:P) (i:I) (δ:ℚ) (grad:∀ k,F.row k i (p - q) ≤ δ) :
-    F.row (F.chart p) i p - F.row (F.chart q) i q ≤ δ
+OpenMath.A299896.RationalFan.excess_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i)
+  (h : ↑K < F.coord p i) (j : I) : F.excess K p j = F.excess K (p - F.ray i) j + if i = j then 1 else 0
 ```
 
-- `coord_eq_row` · line 518 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.anchor_sub_ray` · line 560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_eq_row {c:C} {p:P} (hin:∀ j,0 ≤ F.row c j p) (i:I) :
-    F.coord p i=F.row c i p
+OpenMath.A299896.RationalFan.anchor_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {K : ℕ} {p : P} {i : I} (h₁ : 1 ≤ F.coord p i)
+  (h : ↑K < F.coord p i) : F.anchor K (p - F.ray i) = F.anchor K p
 ```
 
-- `coord_zero` · line 520 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.value_sub_ray` · line 567 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem coord_zero (i:I):F.coord 0 i=0
+OpenMath.A299896.RationalFan.value_sub_ray.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {K : ℕ} (cost : I → ℕ)
+  (base : S → P → ℕ) (s : S) {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) (h : ↑K < F.coord p i) :
+  F.value K cost base s p = F.value K cost base s (p - F.ray i) + cost i
 ```
 
-- `coord_sub_ray` · line 521 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.rank_sub_ray` · line 575 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_sub_ray {p:P} {i:I} (h:1 ≤ F.coord p i) (j:I) :
-    F.coord (p - F.ray i) j=F.coord p j - (if i=j then 1 else 0)
+OpenMath.A299896.RationalFan.rank_sub_ray.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (h₁ : 1 ≤ F.coord p i) :
+  F.rank (p - F.ray i) < F.rank p
 ```
 
-- `succ_ceil` · line 543 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.periodic_fromRel` · line 590 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem succ_ceil {p:P} {i:I} (h:1 ≤ F.coord p i)
-    (j:I):⌈F.coord p j⌉₊=⌈F.coord (p - F.ray i) j⌉₊+(if i=j then 1 else 0)
+OpenMath.A299896.RationalFan.periodic_fromRel.{u_3, u_4} {P : Type u_3} {S : Type u_4} [AddCommGroup P]
+  (R : S → S → P → Prop) (x y : S × P) (v : P) :
+  (SimpleGraph.fromRel fun a b => R a.1 b.1 (b.2 - a.2)).Adj x y ↔
+    (SimpleGraph.fromRel fun a b => R a.1 b.1 (b.2 - a.2)).Adj ((RationalFan.shift v) x) ((RationalFan.shift v) y)
 ```
 
-- `excess_sub_ray` · line 551 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.reduce_outside_coreAt` · line 599 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_sub_ray {K:ℕ} {p:P} {i:I} (h₁:1 ≤ F.coord p i) (h:(K:ℚ) < F.coord p i)
-    (j:I):F.excess K p j=F.excess K (p - F.ray i) j+(if i=j then 1 else 0)
+OpenMath.A299896.RationalFan.reduce_outside_coreAt.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (G : SimpleGraph (S × P)) (s₀ : S)
+  (K L : ℕ) (hK : K ≤ L) (hL : 1 ≤ L) (δ : I → ℚ) (hδ : ∀ (i : I), 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
+  (periodic : ∀ (x y : S × P) (v : P), G.Adj x y ↔ G.Adj ((RationalFan.shift v) x) ((RationalFan.shift v) y))
+  (variation : ∀ (x y : S × P), G.Adj x y → ∀ (i : I), F.coord x.2 i - F.coord y.2 i ≤ δ i) (x : S × P)
+  (outside : ¬F.coreAt L δ x.2) :
+  ∃ T k,
+    F.rank (T x).2 < F.rank x.2 ∧
+      T x ≠ (s₀, 0) ∧
+        F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
+          (∀ (y : S × P), G.Adj x y ↔ G.Adj (T x) (T y)) ∧
+            ∀ (y : S × P), G.Adj x y → F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k
 ```
 
-- `anchor_sub_ray` · line 560 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.reduce_outside_core` · line 629 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_sub_ray {K:ℕ} {p:P} {i:I} (h₁:1 ≤ F.coord p i) (h:(K:ℚ) < F.coord p i) :
-    F.anchor K (p - F.ray i)=F.anchor K p
+OpenMath.A299896.RationalFan.reduce_outside_core.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (G : SimpleGraph (S × P)) (s₀ : S)
+  (K : ℕ) (δ : I → ℚ) (hδ : ∀ (i : I), 0 ≤ δ i) (cost : I → ℕ) (base : S → P → ℕ)
+  (periodic : ∀ (x y : S × P) (v : P), G.Adj x y ↔ G.Adj ((RationalFan.shift v) x) ((RationalFan.shift v) y))
+  (variation : ∀ (x y : S × P), G.Adj x y → ∀ (i : I), F.coord x.2 i - F.coord y.2 i ≤ δ i) (x : S × P)
+  (outside : ¬F.core K δ x.2) :
+  ∃ T k,
+    F.rank (T x).2 < F.rank x.2 ∧
+      T x ≠ (s₀, 0) ∧
+        F.value K cost base x.1 x.2 = F.value K cost base (T x).1 (T x).2 + k ∧
+          (∀ (y : S × P), G.Adj x y ↔ G.Adj (T x) (T y)) ∧
+            ∀ (y : S × P), G.Adj x y → F.value K cost base y.1 y.2 = F.value K cost base (T y).1 (T y).2 + k
 ```
 
-- `value_sub_ray` · line 567 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.clip` · line 650 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_sub_ray {K:ℕ} (cost:I → ℕ) (base:S → P → ℕ) (s:S)
-    {p:P} {i:I} (h₁:1 ≤ F.coord p i) (h:(K:ℚ) < F.coord p i) :
-    F.value K cost base s p=F.value K cost base s (p - F.ray i)+cost i
+OpenMath.A299896.RationalFan.clip (x : ℚ) (hn : 0 ≤ x) :
+  0 ≤ x - ↑(⌈x⌉₊ - 2) ∧ x - ↑(⌈x⌉₊ - 2) ≤ 2 ∧ (0 < ⌈x⌉₊ - 2 → 1 < x - ↑(⌈x⌉₊ - 2))
 ```
 
-- `rank_sub_ray` · line 575 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.active_of_pos.{u_1,` · line 666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rank_sub_ray {p:P} {i:I} (h₁:1 ≤ F.coord p i) :
-    F.rank (p - F.ray i) < F.rank p
+OpenMath.A299896.RationalFan.active_of_pos.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (hp : 0 < F.coord p i) :
+  i ∈ F.active (F.chart p)
 ```
 
-- `periodic_fromRel` · line 590 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.row_steps.{u_1,` · line 670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem periodic_fromRel (R:S → S → P → Prop) (x y:S × P) (v:P) :
-    (SimpleGraph.fromRel fun a b:S × P=>R a.1 b.1 (b.2 - a.2)).Adj x y ↔
-    (SimpleGraph.fromRel fun a b:S × P=>R a.1 b.1 (b.2 - a.2)).Adj
-      (shift v x) (shift v y)
+OpenMath.A299896.RationalFan.row_steps.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (c : C) (steps : I → ℕ)
+  (valid : ∀ (i : I), steps i ≠ 0 → i ∈ F.active c) (j : I) : (F.row c j) (∑ i, steps i • F.ray i) = ↑(steps j)
 ```
 
-- `reduce_outside_coreAt` · line 599 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_anchor_two` · line 680 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_outside_coreAt (G:SimpleGraph (S × P)) (s₀:S) (K L:ℕ) (hK:K ≤ L) (hL:1 ≤ L)
-    (δ:I → ℚ) (hδ:∀ i,0 ≤ δ i) (cost:I → ℕ) (base:S → P → ℕ)
-    (periodic:∀ x y:S × P,∀ v:P,G.Adj x y ↔ G.Adj (shift v x) (shift v y))
-    (variation:∀ x y:S × P,G.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ δ i)
-    (x:S × P) (outside:¬ F.coreAt L δ x.2) :
-    ∃ (T:S × P ≃ S × P) (k:ℕ),
-      F.rank (T x).2 < F.rank x.2 ∧ T x ≠ (s₀,0) ∧
-      F.value K cost base x.1 x.2=F.value K cost base (T x).1 (T x).2+k ∧
-      (∀ y,G.Adj x y ↔ G.Adj (T x) (T y)) ∧
-      (∀ y,G.Adj x y →
-        F.value K cost base y.1 y.2=F.value K cost base (T y).1 (T y).2+k)
+OpenMath.A299896.RationalFan.coord_anchor_two.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (p : P) (i : I) :
+  F.coord (F.anchor 2 p) i = F.coord p i - ↑(F.excess 2 p i)
 ```
 
-- `reduce_outside_core` · line 629 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_free` · line 695 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_outside_core (G:SimpleGraph (S × P)) (s₀:S) (K:ℕ)
-    (δ:I → ℚ) (hδ:∀ i,0 ≤ δ i) (cost:I → ℕ) (base:S → P → ℕ)
-    (periodic:∀ x y:S × P,∀ v:P,G.Adj x y ↔ G.Adj (shift v x) (shift v y))
-    (variation:∀ x y:S × P,G.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ δ i)
-    (x:S × P) (outside:¬ F.core K δ x.2) :
-    ∃ (T:S × P ≃ S × P) (k:ℕ),
-      F.rank (T x).2 < F.rank x.2 ∧ T x ≠ (s₀,0) ∧
-      F.value K cost base x.1 x.2=F.value K cost base (T x).1 (T x).2+k ∧
-      (∀ y,G.Adj x y ↔ G.Adj (T x) (T y)) ∧
-      (∀ y,G.Adj x y →
-        F.value K cost base y.1 y.2=F.value K cost base (T y).1 (T y).2+k)
+OpenMath.A299896.RationalFan.excess_free.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {p : P} {i : I} (hi : F.excess 2 p i ≠ 0) :
+  1 < F.coord (↑(F.cell p)) i
 ```
 
-- `clip` · line 650 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.coord_lift` · line 703 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem clip (x:ℚ) (hn:0 ≤ x) :
-    0 ≤ x - (↑(⌈x⌉₊ - 2):ℚ) ∧ x - (↑(⌈x⌉₊ - 2):ℚ) ≤ 2 ∧
-      (0 < ⌈x⌉₊ - 2 → 1 < x - (↑(⌈x⌉₊ - 2):ℚ))
+OpenMath.A299896.RationalFan.coord_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
+  F.coord (F.lift a k) i = F.coord (↑a) i + ↑(F.spread a k i)
 ```
 
-- `active_of_pos` · line 666 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.excess_lift` · line 717 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem active_of_pos {p:P} {i:I} (hp:0 < F.coord p i):i ∈ F.active (F.chart p)
+OpenMath.A299896.RationalFan.excess_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) (i : I) :
+  F.excess 2 (F.lift a k) i = F.spread a k i
 ```
 
-- `row_steps` · line 670 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.cell_lift` · line 726 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem row_steps (c:C) (steps:I → ℕ) (valid:∀ i,steps i ≠ 0 → i ∈ F.active c)
-    (j:I):F.row c j (∑ i,steps i • F.ray i)=(steps j:ℚ)
+OpenMath.A299896.RationalFan.cell_lift.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (a : F.AnchorCell) (k : F.Free a → ℕ) :
+  F.cell (F.lift a k) = a
 ```
 
-- `coord_anchor_two` · line 680 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.congr_free_val.{u_1,` · line 731 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_anchor_two (p:P) (i:I) :
-    F.coord (F.anchor 2 p) i=F.coord p i - ↑(F.excess 2 p i)
+OpenMath.A299896.RationalFan.congr_free_val.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {P : Type u_3} [Fintype I]
+  [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) {a b : F.AnchorCell} (e : a = b) {i : F.Free a}
+  {j : F.Free b} (h : i ≍ j) : ↑i = ↑j
 ```
 
-- `excess_free` · line 695 · unverified · axioms unavailable
+- `OpenMath.A299896.RationalFan.value_eq_weight` · line 771 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem excess_free {p:P} {i:I} (hi:F.excess 2 p i ≠ 0):1 < F.coord (F.cell p).val i
+OpenMath.A299896.RationalFan.value_eq_weight.{u_1, u_2, u_3, u_4} {I : Type u_1} {C : Type u_2} {P : Type u_3}
+  {S : Type u_4} [Fintype I] [DecidableEq I] [AddCommGroup P] (F : RationalFan I C P) (cost : I → ℕ) (base : S → P → ℕ)
+  (ds : S × F.AnchorCell → List ℕ) (axes : (a : S × F.AnchorCell) → Fin (ds a).length ≃ F.Free a.2)
+  (hcost : ∀ (a : S × F.AnchorCell) (j : Fin (ds a).length), cost ↑((axes a) j) = (ds a).get j) (x : S × P) :
+  F.value 2 cost base x.1 x.2 =
+    base ((F.labeled ds axes) x).fst.1 ↑((F.labeled ds axes) x).fst.2 +
+      ChartCount.weight (ds ((F.labeled ds axes) x).fst) ((F.labeled ds axes) x).snd
 ```
 
-- `coord_lift` · line 703 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.shiftCount_eq_excess` · line 2809 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coord_lift (a:F.AnchorCell) (k:F.Free a → ℕ) (i:I) :
-    F.coord (F.lift a k) i=F.coord a.val i+↑(F.spread a k i)
+OpenMath.A299896.BarData.shiftCount_eq_excess (u : ℤ) : BarData.shiftCount u = ⌈↑u / 4⌉₊ - 2
 ```
 
-- `excess_lift` · line 717 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.shiftVector_eq_smul` · line 2818 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem excess_lift (a:F.AnchorCell) (k:F.Free a → ℕ) (i:I) :
-    F.excess 2 (F.lift a k) i=F.spread a k i
+OpenMath.A299896.BarData.shiftVector_eq_smul (p : BarData.Vec) (n : ℕ) : BarData.shiftVector p n = n • p
 ```
 
-- `cell_lift` · line 726 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sum_on_chart.{u_1}` · line 2820 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cell_lift (a:F.AnchorCell) (k:F.Free a → ℕ):F.cell (F.lift a k)=a
+OpenMath.A299896.BarData.sum_on_chart.{u_1} {A : Type u_1} [AddCommMonoid A] (c : Fin 128) (f : Fin 66 → A)
+  (inj : Function.Injective (BarData.activeRay c))
+  (off : ∀ (i : Fin 66), (∀ (j : Fin 3), BarData.activeRay c j ≠ i) → f i = 0) :
+  ∑ i, f i = f (BarData.activeRay c 0) + f (BarData.activeRay c 1) + f (BarData.activeRay c 2)
 ```
 
-- `congr_free_val` · line 731 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.ray_eq` · line 2836 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem congr_free_val {a b:F.AnchorCell} (e:a=b) {i:F.Free a} {j:F.Free b}
-    (h:HEq i j):i.val=j.val
+OpenMath.A299896.BarData.ChartModel.ray_eq {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (i : Fin 66) : F.ray i = BarData.ray i
 ```
 
-- `value_eq_weight` · line 771 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.inj` · line 2837 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_eq_weight (cost:I → ℕ) (base:S → P → ℕ)
-    (ds:S × F.AnchorCell → List ℕ) (axes:∀ a,Fin (ds a).length ≃ F.Free a.2)
-    (hcost:∀ a j,cost (axes a j).val=(ds a).get j) (x:S × P) :
-    F.value 2 cost base x.1 x.2 =
-      base (F.labeled ds axes x).1.1 (F.labeled ds axes x).1.2.val +
-      ChartCount.weight (ds (F.labeled ds axes x).1) (F.labeled ds axes x).2
+OpenMath.A299896.BarData.ChartModel.inj {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (self : BarData.ChartModel F)
+  (c : Fin 128) : Function.Injective (BarData.activeRay c)
 ```
 
-- `shiftCount_eq_excess` · line 2809 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.chosen` · line 2838 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shiftCount_eq_excess (u:ℤ):shiftCount u=⌈(u:ℚ) / 4⌉₊ - 2
+OpenMath.A299896.BarData.ChartModel.chosen {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (p : BarData.Vec) : BarData.hasPoint (BarData.chart p) p = true
 ```
 
-- `shiftVector_eq_smul` · line 2818 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.on_row` · line 2839 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shiftVector_eq_smul (p:Vec) (n:ℕ):shiftVector p n=n • p
+OpenMath.A299896.BarData.ChartModel.on_row {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (c : Fin 128) (p : BarData.Vec) :
+  BarData.hasPoint c p = true →
+    ∀ (j : Fin 3), F.coord p (BarData.activeRay c j) = ↑(BarData.dot (BarData.row4 c j) p) / 4
 ```
 
-- `sum_on_chart` · line 2820 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.off_row` · line 2841 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem sum_on_chart {A:Type*} [AddCommMonoid A]
-    (c:Fin 128) (f:Fin 66 → A) (inj:Function.Injective (activeRay c))
-    (off:∀ i,(∀ j,activeRay c j ≠ i) → f i=0) :
-    ∑ i,f i=f (activeRay c 0)+f (activeRay c 1)+f (activeRay c 2)
+OpenMath.A299896.BarData.ChartModel.off_row {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (self : BarData.ChartModel F) (c : Fin 128) (p : BarData.Vec) :
+  BarData.hasPoint c p = true → ∀ (i : Fin 66), (∀ (j : Fin 3), BarData.activeRay c j ≠ i) → F.coord p i = 0
 ```
 
-- `on_excess` · line 2846 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.on_excess` · line 2846 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem on_excess {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) (j:Fin 3) :
-    F.excess 2 p (activeRay c j)=shiftCount (dot (row4 c j) p)
+OpenMath.A299896.BarData.ChartModel.on_excess {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) (j : Fin 3) :
+  F.excess 2 p (BarData.activeRay c j) = BarData.shiftCount (BarData.dot (BarData.row4 c j) p)
 ```
 
-- `off_excess` · line 2849 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.off_excess` · line 2849 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem off_excess {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) (i:Fin 66)
-    (hi:∀ j,activeRay c j ≠ i):F.excess 2 p i=0
+OpenMath.A299896.BarData.ChartModel.off_excess {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) (i : Fin 66)
+  (hi : ∀ (j : Fin 3), BarData.activeRay c j ≠ i) : F.excess 2 p i = 0
 ```
 
-- `anchor_eq_foldIn` · line 2852 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.anchor_eq_foldIn` · line 2852 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_eq_foldIn {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    F.anchor 2 p=(foldIn c p).1
+OpenMath.A299896.BarData.ChartModel.anchor_eq_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  F.anchor 2 p = (BarData.foldIn c p).1
 ```
 
-- `cost_eq_foldIn` · line 2858 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.cost_eq_foldIn` · line 2858 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cost_eq_foldIn {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    (∑ i,F.excess 2 p i*length i)=(foldIn c p).2.1
+OpenMath.A299896.BarData.ChartModel.cost_eq_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  ∑ i, F.excess 2 p i * BarData.length i = (BarData.foldIn c p).2.1
 ```
 
-- `core_iff_foldIn` · line 2863 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.core_iff_foldIn` · line 2863 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_iff_foldIn {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    F.core 2 (fun i=>variation i) p ↔ (foldIn c p).2.2=true
+OpenMath.A299896.BarData.ChartModel.core_iff_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  F.core 2 (fun i => ↑(BarData.variation i)) p ↔ (BarData.foldIn c p).2.2 = true
 ```
 
-- `anchor_eq_fold` · line 2882 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.anchor_eq_fold` · line 2882 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem anchor_eq_fold (p:Vec):F.anchor 2 p=(fold p).1
+OpenMath.A299896.BarData.ChartModel.anchor_eq_fold {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) : F.anchor 2 p = (BarData.fold p).1
 ```
 
-- `cost_eq_fold` · line 2884 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.cost_eq_fold` · line 2884 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cost_eq_fold (p:Vec):(∑ i,F.excess 2 p i*length i)=(fold p).2.1
+OpenMath.A299896.BarData.ChartModel.cost_eq_fold {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) : ∑ i, F.excess 2 p i * BarData.length i = (BarData.fold p).2.1
 ```
 
-- `core_iff_fold` · line 2886 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.core_iff_fold` · line 2886 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_iff_fold (p:Vec):F.core 2 (fun i=>variation i) p ↔ (fold p).2.2=true
+OpenMath.A299896.BarData.ChartModel.core_iff_fold {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) :
+  F.core 2 (fun i => ↑(BarData.variation i)) p ↔ (BarData.fold p).2.2 = true
 ```
 
-- `fold_eq_foldIn` · line 2888 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.fold_eq_foldIn` · line 2888 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fold_eq_foldIn {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    fold p=foldIn c p
+OpenMath.A299896.BarData.ChartModel.fold_eq_foldIn {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  BarData.fold p = BarData.foldIn c p
 ```
 
-- `value_eq_distance` · line 2895 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ChartModel.value_eq_distance` · line 2895 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value_eq_distance (p:Vec) (s:Fin 48) :
-    F.value 2 length (fun t q=>BarTable.anchorDist q t) s p=BarTable.distance p s
+OpenMath.A299896.BarData.ChartModel.value_eq_distance {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (p : BarData.Vec) (s : Fin 48) :
+  F.value 2 BarData.length (fun t q => BarTable.anchorDist q t) s p = BarTable.distance p s
 ```
 
-- `freeRays_nodup` · line 2910 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.freeRays_nodup` · line 2910 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem freeRays_nodup (c:Fin 128) (p:Vec):(freeRays c p).Nodup
+OpenMath.A299896.BarHistogram.freeRays_nodup {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (c : Fin 128) (p : BarData.Vec) : (BarHistogram.freeRays c p).Nodup
 ```
 
-- `mem_freeRays` · line 2913 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mem_freeRays` · line 2913 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mem_freeRays (c:Fin 128) (p:Vec) (hc:hasPoint c p=true) (i:Fin 66) :
-    i ∈ freeRays c p ↔ 1 < F.coord p i
+OpenMath.A299896.BarHistogram.mem_freeRays {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (c : Fin 128) (p : BarData.Vec) (hc : BarData.hasPoint c p = true) (i : Fin 66) :
+  i ∈ BarHistogram.freeRays c p ↔ 1 < F.coord p i
 ```
 
-- `axes_cost` · line 2939 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.axes_cost` · line 2939 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem axes_cost (a:F.AnchorCell) (c:Fin 128) (hc:hasPoint c a.val=true)
-    (ds:List ℕ) (h:(freeRays c a.val).map BarData.length=ds) (j:Fin ds.length) :
-    BarData.length (axes M a c hc ds h j).val=ds.get j
+OpenMath.A299896.BarHistogram.axes_cost {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (a : F.AnchorCell) (c : Fin 128) (hc : BarData.hasPoint c ↑a = true) (ds : List ℕ)
+  (h : List.map BarData.length (BarHistogram.freeRays c ↑a) = ds) (j : Fin ds.length) :
+  BarData.length ↑((BarHistogram.axes M a c hc ds h) j) = ds.get j
 ```
 
-- `recurrence` · line 2946 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.recurrence` · line 2946 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence [Fintype F.AnchorCell] (cone:F.AnchorCell → Fin 128)
-    (valid:∀ a,hasPoint (cone a) a.val=true)
-    (label:F.AnchorCell → Fin histogramGroups.length)
-    (hweights:∀ a,(freeRays (cone a) a.val).map BarData.length =
-      (histogramGroups.get (label a)).1)
-    (counts:∀ j d,(histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter fun a:Fin 48 × F.AnchorCell=>
-        label a.2=j ∧ BarTable.anchorDist a.2.val a.1=d).card)
-    (dist:∀ x:Vertex,bar.edist origin x=↑(BarTable.distance x.2 x.1)) :
-    ∀ n:ℕ,(∑ j ∈ Finset.range (n+1),denominator.getD j 0*(coordination (n-j):ℤ)) =
-      numerator.getD n 0
+OpenMath.A299896.BarHistogram.recurrence {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  [Fintype F.AnchorCell] (cone : F.AnchorCell → Fin 128)
+  (valid : ∀ (a : F.AnchorCell), BarData.hasPoint (cone a) ↑a = true)
+  (label : F.AnchorCell → Fin GeneratingFunction.histogramGroups.length)
+  (hweights :
+    ∀ (a : F.AnchorCell),
+      List.map BarData.length (BarHistogram.freeRays (cone a) ↑a) =
+        (GeneratingFunction.histogramGroups.get (label a)).1)
+  (counts :
+    ∀ (j : Fin GeneratingFunction.histogramGroups.length) (d : ℕ),
+      (GeneratingFunction.histogramGroups.get j).2.getD d 0 =
+        ↑{a | label a.2 = j ∧ BarTable.anchorDist (↑a.2) a.1 = d}.card)
+  (dist : ∀ (x : Vertex), bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `row_bounds` · line 2995 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.row_bounds` · line 2995 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem row_bounds (a:F.AnchorCell) (j:Fin 3) :
-    0 ≤ dot (row4 (select a.val) j) a.val ∧ dot (row4 (select a.val) j) a.val < 9
+OpenMath.A299896.BarHistogram.row_bounds {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (a : F.AnchorCell) (j : Fin 3) :
+  0 ≤ BarData.dot (BarData.row4 (select ↑a) j) ↑a ∧ BarData.dot (BarData.row4 (select ↑a) j) ↑a < 9
 ```
 
-- `digit_int` · line 3013 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.digit_int` · line 3013 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] theorem digit_int (a:F.AnchorCell) (j:Fin 3) :
-    ((digit M select covers a j).val:ℤ)=dot (row4 (select a.val) j) a.val
+OpenMath.A299896.BarHistogram.digit_int {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (a : F.AnchorCell) (j : Fin 3) :
+  ↑↑(BarHistogram.digit M select covers a j) = BarData.dot (BarData.row4 (select ↑a) j) ↑a
 ```
 
-- `decode_encode` · line 3021 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.decode_encode` · line 3021 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decode_encode (a:F.AnchorCell):decode (encode M select covers a)=a.val
+OpenMath.A299896.BarHistogram.decode_encode {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (recon :
+    ∀ (c : Fin 128) (p : BarData.Vec),
+      4 • p =
+        BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+            BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+          BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2))
+  (a : F.AnchorCell) : BarHistogram.decode (BarHistogram.encode M select covers a) = ↑a
 ```
 
-- `correct_encode` · line 3031 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_encode` · line 3031 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correct_encode (a:F.AnchorCell):correct select (encode M select covers a)=true
+OpenMath.A299896.BarHistogram.correct_encode {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (recon :
+    ∀ (c : Fin 128) (p : BarData.Vec),
+      4 • p =
+        BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+            BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+          BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2))
+  (a : F.AnchorCell) : BarHistogram.correct select (BarHistogram.encode M select covers a) = true
 ```
 
-- `correct_iff` · line 3036 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_iff` · line 3036 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem correct_iff (u:Code):correct select u=true ↔
-    dot (row4 u.1 0) (decode u)=u.2.1.val ∧
-    dot (row4 u.1 1) (decode u)=u.2.2.1.val ∧
-    dot (row4 u.1 2) (decode u)=u.2.2.2.val ∧ select (decode u)=u.1
+OpenMath.A299896.BarHistogram.correct_iff (select : BarData.Vec → Fin 128) (u : BarHistogram.Code) :
+  BarHistogram.correct select u = true ↔
+    BarData.dot (BarData.row4 u.1 0) (BarHistogram.decode u) = ↑↑u.2.1 ∧
+      BarData.dot (BarData.row4 u.1 1) (BarHistogram.decode u) = ↑↑u.2.2.1 ∧
+        BarData.dot (BarData.row4 u.1 2) (BarHistogram.decode u) = ↑↑u.2.2.2 ∧ select (BarHistogram.decode u) = u.1
 ```
 
-- `decode_bounds` · line 3042 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.decode_bounds` · line 3042 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem decode_bounds (u:Valid select):∀ i,F.coord (decode u.val) i ≤ 2
+OpenMath.A299896.BarHistogram.decode_bounds {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (select : BarData.Vec → Fin 128) (covers : ∀ (p : BarData.Vec), BarData.hasPoint (select p) p = true)
+  (u : BarHistogram.Valid select) (i : Fin 66) : F.coord (BarHistogram.decode ↑u) i ≤ 2
 ```
 
-- `facet_data` · line 3082 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.facet_data` · line 3082 · verified · axioms `propext`
 
 ```lean
-theorem facet_data:∀ (c:Fin 128) (j:Fin 3),
-    let w
+OpenMath.A299896.BarData.facet_data (c : Fin 128) (j : Fin 3) :
+  have w := BarData.facet c j;
+  0 < w.2.1 ∧
+    0 < w.2.2 ∧
+      BarData.shiftVector (BarData.support c - BarData.support w.1) w.2.2 = BarData.shiftVector (BarData.row4 c j) w.2.1
 ```
 
-- `dot_shift` · line 3087 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.dot_shift` · line 3087 · verified · axioms `propext`
 
 ```lean
-theorem dot_shift (a p:Vec) (n:ℕ) :
-    dot (shiftVector a n) p=(n:ℤ)*dot a p
+OpenMath.A299896.BarData.dot_shift (a p : BarData.Vec) (n : ℕ) :
+  BarData.dot (BarData.shiftVector a n) p = ↑n * BarData.dot a p
 ```
 
-- `dot_subtract` · line 3091 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.dot_subtract` · line 3091 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem dot_subtract (a b p:Vec):dot (a-b) p=dot a p - dot b p
+OpenMath.A299896.BarData.dot_subtract (a b p : BarData.Vec) : BarData.dot (a - b) p = BarData.dot a p - BarData.dot b p
 ```
 
-- `exists_cone` · line 3096 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.exists_cone` · line 3096 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_cone (p:Vec):∃ c:Fin 128,∀ j:Fin 3,0 ≤ dot (row4 c j) p
+OpenMath.A299896.BarData.exists_cone (p : BarData.Vec) : ∃ c, ∀ (j : Fin 3), 0 ≤ BarData.dot (BarData.row4 c j) p
 ```
 
-- `hasPoint_iff` · line 3110 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.hasPoint_iff` · line 3110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem hasPoint_iff (c:Fin 128) (p:Vec) :
-    hasPoint c p=true ↔ ∀ j:Fin 3,0 ≤ dot (row4 c j) p
+OpenMath.A299896.BarData.hasPoint_iff (c : Fin 128) (p : BarData.Vec) :
+  BarData.hasPoint c p = true ↔ ∀ (j : Fin 3), 0 ≤ BarData.dot (BarData.row4 c j) p
 ```
 
-- `chart_covers` · line 3119 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.chart_covers` · line 3119 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem chart_covers (p:Vec) (j:Fin 3):0 ≤ dot (row4 (chart p) j) p
+OpenMath.A299896.BarData.chart_covers (p : BarData.Vec) (j : Fin 3) :
+  0 ≤ BarData.dot (BarData.row4 (BarData.chart p) j) p
 ```
 
-- `incidence_data` · line 3144 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.incidence_data` · line 3144 · verified · axioms `propext`
 
 ```lean
-private theorem incidence_data:∀ (c:Fin 128) (a b:Fin 3),
-    (activeRay c a=activeRay c b ↔ a=b) ∧
-    extRow4 c (activeRay c a)=row4 c a ∧
-    dot (row4 c a) (ray (activeRay c b))=(if a=b then 4 else 0)
+OpenMath.A299896.BarData.incidence_data (c : Fin 128) (a b : Fin 3) :
+  (BarData.activeRay c a = BarData.activeRay c b ↔ a = b) ∧
+    BarData.extRow4 c (BarData.activeRay c a) = BarData.row4 c a ∧
+      BarData.dot (BarData.row4 c a) (BarData.ray (BarData.activeRay c b)) = if a = b then 4 else 0
 ```
 
-- `ext_on` · line 3148 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ext_on` · line 3148 · verified · axioms `propext`
 
 ```lean
-theorem ext_on (c:Fin 128) (j:Fin 3):extRow4 c (activeRay c j)=row4 c j
+OpenMath.A299896.BarData.ext_on (c : Fin 128) (j : Fin 3) : BarData.extRow4 c (BarData.activeRay c j) = BarData.row4 c j
 ```
 
-- `activeRay_injective` · line 3150 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.activeRay_injective` · line 3150 · verified · axioms `propext`
 
 ```lean
-theorem activeRay_injective (c:Fin 128):Function.Injective (activeRay c)
+OpenMath.A299896.BarData.activeRay_injective (c : Fin 128) : Function.Injective (BarData.activeRay c)
 ```
 
-- `mem_raySet` · line 3154 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.mem_raySet` · line 3154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mem_raySet {c:Fin 128} {i:Fin 66}:i ∈ raySet c ↔ ∃ j,activeRay c j=i
+OpenMath.A299896.BarData.mem_raySet {c : Fin 128} {i : Fin 66} : i ∈ BarData.raySet c ↔ ∃ j, BarData.activeRay c j = i
 ```
 
-- `ext_off` · line 3156 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.ext_off` · line 3156 · verified · axioms `propext`
 
 ```lean
-theorem ext_off (c:Fin 128) (i:Fin 66) (h:∀ j,activeRay c j ≠ i):extRow4 c i=0
+OpenMath.A299896.BarData.ext_off (c : Fin 128) (i : Fin 66) (h : ∀ (j : Fin 3), BarData.activeRay c j ≠ i) :
+  BarData.extRow4 c i = 0
 ```
 
-- `rows_nonneg` · line 3158 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.rows_nonneg` · line 3158 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rows_nonneg {c:Fin 128} {p:Vec} (hh:hasPoint c p=true) (i:Fin 66) :
-    0 ≤ linearRow (extRow4 c i) p
+OpenMath.A299896.BarData.rows_nonneg {c : Fin 128} {p : BarData.Vec} (hh : BarData.hasPoint c p = true) (i : Fin 66) :
+  0 ≤ (BarData.linearRow (BarData.extRow4 c i)) p
 ```
 
-- `entry_cast` · line 3192 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.entry_cast` · line 3192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem entry_cast (k:Fin 3) (p:Vec):(entryZ k p:ℚ)=ConeRows.entry k p
+OpenMath.A299896.BarData.entry_cast (k : Fin 3) (p : BarData.Vec) : ↑(BarData.entryZ k p) = ConeRows.entry k p
 ```
 
-- `inverse_integral` · line 3195 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.inverse_integral` · line 3195 · verified · axioms `propext`
 
 ```lean
-private theorem inverse_integral:∀ (c:Fin 128) (a k:Fin 3),
-    let term
+OpenMath.A299896.BarData.inverse_integral (c : Fin 128) (a k : Fin 3) :
+  have term := fun j =>
+    BarData.dot (BarData.row4 c j) (ConeRows.axis a) * BarData.entryZ k (BarData.ray (BarData.activeRay c j));
+  4 * BarData.entryZ k (ConeRows.axis a) = term 0 + term 1 + term 2
 ```
 
-- `expands` · line 3198 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.expands` · line 3198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem expands:rows.RowExpansion
+OpenMath.A299896.BarData.expands : BarData.rows.RowExpansion
 ```
 
-- `reconstruct_axis` · line 3210 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct_axis` · line 3210 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem reconstruct_axis:∀ (c:Fin 128) (j:Fin 3),
-    let p
+OpenMath.A299896.BarData.reconstruct_axis (c : Fin 128) (j : Fin 3) :
+  have p := ConeRows.axis j;
+  4 • p =
+    BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+        BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+      BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2)
 ```
 
-- `reconstruct_of_axes` · line 3215 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct_of_axes` · line 3215 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem reconstruct_of_axes (u v w a b d:Vec)
-    (basis:∀ j,let p:=ConeRows.axis j
-      (4:ℤ) • p=dot u p • a+dot v p • b+dot w p • d) (p:Vec) :
-    (4:ℤ) • p=dot u p • a+dot v p • b+dot w p • d
+OpenMath.A299896.BarData.reconstruct_of_axes (u v w a b d : BarData.Vec)
+  (basis :
+    ∀ (j : Fin 3),
+      have p := ConeRows.axis j;
+      4 • p = BarData.dot u p • a + BarData.dot v p • b + BarData.dot w p • d)
+  (p : BarData.Vec) : 4 • p = BarData.dot u p • a + BarData.dot v p • b + BarData.dot w p • d
 ```
 
-- `reconstruct` · line 3238 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.reconstruct` · line 3238 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem reconstruct (c:Fin 128) (p:Vec) :
-    (4:ℤ) • p=(dot (row4 c 0) p) • ray (activeRay c 0) +
-      (dot (row4 c 1) p) • ray (activeRay c 1) +
-      (dot (row4 c 2) p) • ray (activeRay c 2)
+OpenMath.A299896.BarData.reconstruct (c : Fin 128) (p : BarData.Vec) :
+  4 • p =
+    BarData.dot (BarData.row4 c 0) p • BarData.ray (BarData.activeRay c 0) +
+        BarData.dot (BarData.row4 c 1) p • BarData.ray (BarData.activeRay c 1) +
+      BarData.dot (BarData.row4 c 2) p • BarData.ray (BarData.activeRay c 2)
 ```
 
-- `locates` · line 3250 · unverified · axioms unavailable
+- `OpenMath.A299896.FastChart.locates` · line 3250 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem locates (p:Vec):hasPoint (locate p) p=true
+OpenMath.A299896.FastChart.locates (p : BarData.Vec) : BarData.hasPoint (FastChart.locate p) p = true
 ```
 
-- `reduce_linear` · line 4045 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.reduce_linear` · line 4045 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem reduce_linear (a b c:ℤ) (x y z:ℕ) :
-    (((x%4:ℕ):ℤ)*a+((y%4:ℕ):ℤ)*b+((z%4:ℕ):ℤ)*c) % 4 =
-    ((x:ℤ)*a+(y:ℤ)*b+(z:ℤ)*c) % 4
+OpenMath.A299896.BarHistogram.reduce_linear (a b c : ℤ) (x y z : ℕ) :
+  (↑(x % 4) * a + ↑(y % 4) * b + ↑(z % 4) * c) % 4 = (↑x * a + ↑y * b + ↑z * c) % 4
 ```
 
-- `reduce_vector` · line 4051 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.reduce_vector` · line 4051 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem reduce_vector (c:Fin 128) (x y z:ℕ) :
-    congruentVector (combine c (x%4) (y%4) (z%4))=congruentVector (combine c x y z)
+OpenMath.A299896.BarHistogram.reduce_vector (c : Fin 128) (x y z : ℕ) :
+  BarHistogram.congruentVector (BarHistogram.combine c (x % 4) (y % 4) (z % 4)) =
+    BarHistogram.congruentVector (BarHistogram.combine c x y z)
 ```
 
-- `mask_table` · line 4058 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask_table` · line 4058 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem mask_table:∀ (c:Fin 128) (x y z:Fin 4),
-    residue c x.val y.val z.val=congruentVector (combine c x.val y.val z.val)
+OpenMath.A299896.BarHistogram.mask_table (c : Fin 128) (x y z : Fin 4) :
+  BarHistogram.residue c ↑x ↑y ↑z = BarHistogram.congruentVector (BarHistogram.combine c ↑x ↑y ↑z)
 ```
 
-- `residue_eq` · line 4061 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.residue_eq` · line 4061 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem residue_eq (c:Fin 128) (x y z:ℕ) :
-    residue c x y z=congruentVector (combine c x y z)
+OpenMath.A299896.BarHistogram.residue_eq (c : Fin 128) (x y z : ℕ) :
+  BarHistogram.residue c x y z = BarHistogram.congruentVector (BarHistogram.combine c x y z)
 ```
 
-- `correct_residue` · line 4067 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.correct_residue` · line 4067 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correct_residue (u:Code) (h:correct FastChart.locate u=true) :
-    residue u.1 u.2.1.val u.2.2.1.val u.2.2.2.val=true
+OpenMath.A299896.BarHistogram.correct_residue (u : BarHistogram.Code)
+  (h : BarHistogram.correct FastChart.locate u = true) : BarHistogram.residue u.1 ↑u.2.1 ↑u.2.2.1 ↑u.2.2.2 = true
 ```
 
-- `integralCheck_eq` · line 4080 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.integralCheck_eq` · line 4080 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem integralCheck_eq (u:Code):integralCheck u=correct FastChart.locate u
+OpenMath.A299896.BarHistogram.integralCheck_eq (u : BarHistogram.Code) :
+  BarHistogram.integralCheck u = BarHistogram.correct FastChart.locate u
 ```
 
-- `freeRays_eq` · line 4113 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.freeRays_eq` · line 4113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem freeRays_eq (c:Fin 128) (p:Vec):freeRays c p =
-    raysFor c (decide (4 < dot (row4 c 0) p)) (decide (4 < dot (row4 c 1) p))
-      (decide (4 < dot (row4 c 2) p))
+OpenMath.A299896.BarHistogram.freeRays_eq (c : Fin 128) (p : BarData.Vec) :
+  BarHistogram.freeRays c p =
+    BarHistogram.raysFor c (decide (4 < BarData.dot (BarData.row4 c 0) p))
+      (decide (4 < BarData.dot (BarData.row4 c 1) p)) (decide (4 < BarData.dot (BarData.row4 c 2) p))
 ```
 
-- `groups_complete` · line 4123 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.groups_complete` · line 4123 · verified · axioms `propext`
 
 ```lean
-theorem groups_complete:∀ (c:Fin 128) (b₀ b₁ b₂:Bool),
-    let ws
+OpenMath.A299896.BarHistogram.groups_complete (c : Fin 128) (b₀ b₁ b₂ : Bool) :
+  have ws := List.map BarData.length (BarHistogram.raysFor c b₀ b₁ b₂);
+  (GeneratingFunction.histogramGroups.get (BarHistogram.groupOf ws)).1 = ws
 ```
 
-- `labelAt_weights` · line 4130 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.labelAt_weights` · line 4130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem labelAt_weights (c:Fin 128) (p:Vec) :
-    (freeRays c p).map BarData.length=(histogramGroups.get (labelAt c p)).1
+OpenMath.A299896.BarHistogram.labelAt_weights (c : Fin 128) (p : BarData.Vec) :
+  List.map BarData.length (BarHistogram.freeRays c p) =
+    (GeneratingFunction.histogramGroups.get (BarHistogram.labelAt c p)).1
 ```
 
-- `kind_valid` · line 4140 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.kind_valid` · line 4140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem kind_valid (u:Valid FastChart.locate) :
-    kind u.val=labelAt u.val.1 (decode u.val)
+OpenMath.A299896.BarHistogram.kind_valid (u : BarHistogram.Valid FastChart.locate) :
+  BarHistogram.kind ↑u = BarHistogram.labelAt (↑u).1 (BarHistogram.decode ↑u)
 ```
 
-- `ledger_sum` · line 4153 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_sum` · line 4153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_sum (c:Fin 128) (f:ℕ → ℕ) :
-    ((ledger c).map f).sum=∑ d:Digits,
-      if correct FastChart.locate (c,d) then f (tag (c,d)) else 0
+OpenMath.A299896.BarHistogram.ledger_sum (c : Fin 128) (f : ℕ → ℕ) :
+  (List.map f (BarHistogram.ledger c)).sum =
+    ∑ d, if BarHistogram.correct FastChart.locate (c, d) = true then f (BarHistogram.tag (c, d)) else 0
 ```
 
-- `sum_ledger` · line 4166 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sum_ledger` · line 4166 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_ledger (f:ℕ → ℕ) :
-    ∑ u:Valid FastChart.locate,f (tag u.val)=∑ c:Fin 128,((ledger c).map f).sum
+OpenMath.A299896.BarHistogram.sum_ledger (f : ℕ → ℕ) :
+  ∑ u, f (BarHistogram.tag ↑u) = ∑ c, (List.map f (BarHistogram.ledger c)).sum
 ```
 
-- `ofDigits_ofFn` · line 4178 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.ofDigits_ofFn` · line 4178 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem ofDigits_ofFn {n:ℕ} (B:ℕ) (f:Fin n → ℕ) :
-    Nat.ofDigits B (List.ofFn f)=∑ i:Fin n,f i*B ^ i.val
+OpenMath.A299896.PackedHistogram.ofDigits_ofFn {n : ℕ} (B : ℕ) (f : Fin n → ℕ) :
+  Nat.ofDigits B (List.ofFn f) = ∑ i, f i * B ^ ↑i
 ```
 
-- `counts_on_of_packed` · line 4189 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.counts_on_of_packed.{u_1}` · line 4189 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem counts_on_of_packed {A:Type*} {N:ℕ} (s:Finset A)
-    (key:A → Fin N) (expected:Fin N → ℕ) (B:ℕ)
-    (hb:1 < B) (hsize:s.card < B) (hsmall:∀ k,expected k < B)
-    (heval:∑ a ∈ s,B ^ (key a).val=∑ k:Fin N,expected k*B ^ k.val) (k:Fin N) :
-    (s.filter fun a=>key a=k).card=expected k
+OpenMath.A299896.PackedHistogram.counts_on_of_packed.{u_1} {A : Type u_1} {N : ℕ} (s : Finset A) (key : A → Fin N)
+  (expected : Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : s.card < B) (hsmall : ∀ (k : Fin N), expected k < B)
+  (heval : ∑ a ∈ s, B ^ ↑(key a) = ∑ k, expected k * B ^ ↑k) (k : Fin N) : {a ∈ s | key a = k}.card = expected k
 ```
 
-- `counts_of_packed` · line 4214 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.counts_of_packed` · line 4214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem counts_of_packed {A:Type*} [Fintype A] {N:ℕ}
-    (key:A → Fin N) (expected:Fin N → ℕ) (B:ℕ)
-    (hb:1 < B) (hsize:Fintype.card A < B) (hsmall:∀ k,expected k < B)
-    (heval:∑ a,B ^ (key a).val=∑ k:Fin N,expected k*B ^ k.val) (k:Fin N) :
-    (Finset.univ.filter fun a=>key a=k).card=expected k
+OpenMath.A299896.PackedHistogram.counts_of_packed.{u_1} {A : Type u_1} [Fintype A] {N : ℕ} (key : A → Fin N)
+  (expected : Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : Fintype.card A < B) (hsmall : ∀ (k : Fin N), expected k < B)
+  (heval : ∑ a, B ^ ↑(key a) = ∑ k, expected k * B ^ ↑k) (k : Fin N) : {a | key a = k}.card = expected k
 ```
 
-- `binned_counts_of_packed` · line 4220 · unverified · axioms unavailable
+- `OpenMath.A299896.PackedHistogram.binned_counts_of_packed` · line 4220 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem binned_counts_of_packed {A:Type*} [Fintype A] {G N:ℕ}
-    (g:A → Fin G) (d:A → Fin N) (expected:Fin G → Fin N → ℕ) (B:ℕ)
-    (hb:1 < B) (hsize:Fintype.card A < B) (hsmall:∀ j k,expected j k < B)
-    (heval:∀ j,∑ a ∈ Finset.univ.filter (fun a=>g a=j),B ^ (d a).val =
-      ∑ k:Fin N,expected j k*B ^ k.val) (j:Fin G) (k:Fin N) :
-    (Finset.univ.filter fun a=>g a=j ∧ d a=k).card=expected j k
+OpenMath.A299896.PackedHistogram.binned_counts_of_packed.{u_1} {A : Type u_1} [Fintype A] {G N : ℕ} (g : A → Fin G)
+  (d : A → Fin N) (expected : Fin G → Fin N → ℕ) (B : ℕ) (hb : 1 < B) (hsize : Fintype.card A < B)
+  (hsmall : ∀ (j : Fin G) (k : Fin N), expected j k < B)
+  (heval : ∀ (j : Fin G), ∑ a with g a = j, B ^ ↑(d a) = ∑ k, expected j k * B ^ ↑k) (j : Fin G) (k : Fin N) :
+  {a | g a = j ∧ d a = k}.card = expected j k
 ```
 
-- `anchorDist_eq` · line 4235 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.anchorDist_eq` · line 4235 · verified · axioms none
 
 ```lean
-theorem anchorDist_eq (p:BarData.Vec) (s:Fin 48) :
-    anchorDist p s=distFromCode (anchorCode p) s
+OpenMath.A299896.BarHistogramWeights.anchorDist_eq (p : BarData.Vec) (s : Fin 48) :
+  BarTable.anchorDist p s = BarHistogramWeights.distFromCode (BarTable.anchorCode p) s
 ```
 
-- `checkMasses` · line 4332 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.checkMasses` · line 4332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem checkMasses:∀ i:Fin 512,
-    masses[i.val]?.getD 48 =
-      ∑ s:Fin 48,(2 ^ 23:ℕ) ^ (((offsets[i.val]?.getD 0) >>> (4*s.val)) % 16)
+OpenMath.A299896.BarHistogramWeights.checkMasses (i : Fin 512) :
+  BarHistogramWeights.masses[↑i]?.getD 48 = ∑ s, (2 ^ 23) ^ (BarTable.offsets[↑i]?.getD 0 >>> (4 * ↑s) % 16)
 ```
 
-- `rowMass_eq` · line 4340 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogramWeights.rowMass_eq` · line 4340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rowMass_eq (code:ℕ) :
-    rowMass code=∑ s:Fin 48,(2 ^ 23:ℕ) ^ distFromCode code s
+OpenMath.A299896.BarHistogramWeights.rowMass_eq (code : ℕ) :
+  BarHistogramWeights.rowMass code = ∑ s, (2 ^ 23) ^ BarHistogramWeights.distFromCode code s
 ```
 
-- `ledger_mass_eq` · line 4485 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_mass_eq` · line 4485 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_mass_eq:∀ j:Fin 18,
-    (∑ c:Fin 128,((ledgerRows[c.val]!).map
-      (fun x=>if x / 131072=j.val then rowMass (x % 131072) else 0)).sum) =
-    ∑ k:Fin 272,((histogramGroups.get j).2.getD k.val 0).toNat*(2 ^ 23:ℕ) ^ k.val
+OpenMath.A299896.BarHistogram.ledger_mass_eq (j : Fin 18) :
+  ∑ c,
+      (List.map (fun x => if x / 131072 = ↑j then BarHistogramWeights.rowMass (x % 131072) else 0)
+          BarHistogram.ledgerRows[↑c]!).sum =
+    ∑ k, ((GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0).toNat * (2 ^ 23) ^ ↑k
 ```
 
-- `degrees_bounded` · line 4492 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.degrees_bounded` · line 4492 · verified · axioms none
 
 ```lean
-private theorem degrees_bounded:∀ j:Fin 18,(histogramGroups.get j).2.length ≤ 272
+OpenMath.A299896.BarHistogram.degrees_bounded (j : Fin 18) : (GeneratingFunction.histogramGroups.get j).2.length ≤ 272
 ```
 
-- `coeff_eq_zero` · line 4496 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_eq_zero` · line 4496 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_eq_zero (j:Fin 18) (d:ℕ) (hd:272 ≤ d) :
-    (histogramGroups.get j).2.getD d 0=0
+OpenMath.A299896.BarHistogram.coeff_eq_zero (j : Fin 18) (d : ℕ) (hd : 272 ≤ d) :
+  (GeneratingFunction.histogramGroups.get j).2.getD d 0 = 0
 ```
 
-- `coeff_bounds_finite` · line 4501 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_bounds_finite` · line 4501 · verified · axioms `propext`
 
 ```lean
-private theorem coeff_bounds_finite:∀ (j:Fin 18) (k:Fin 272),
-    0 ≤ (histogramGroups.get j).2.getD k.val 0 ∧
-    ((histogramGroups.get j).2.getD k.val 0).toNat < 2 ^ 23
+OpenMath.A299896.BarHistogram.coeff_bounds_finite (j : Fin 18) (k : Fin 272) :
+  0 ≤ (GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0 ∧
+    ((GeneratingFunction.histogramGroups.get j).2.getD (↑k) 0).toNat < 2 ^ 23
 ```
 
-- `coeff_bounds` · line 4507 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.coeff_bounds` · line 4507 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coeff_bounds (j:Fin 18) (d:ℕ) :
-    0 ≤ (histogramGroups.get j).2.getD d 0 ∧
-    ((histogramGroups.get j).2.getD d 0).toNat < 2 ^ 23
+OpenMath.A299896.BarHistogram.coeff_bounds (j : Fin 18) (d : ℕ) :
+  0 ≤ (GeneratingFunction.histogramGroups.get j).2.getD d 0 ∧
+    ((GeneratingFunction.histogramGroups.get j).2.getD d 0).toNat < 2 ^ 23
 ```
 
-- `code_lt` · line 4518 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.code_lt` · line 4518 · verified · axioms none
 
 ```lean
-private theorem code_lt (p:Vec):BarTable.anchorCode p < 131072
+OpenMath.A299896.BarHistogram.code_lt (p : BarData.Vec) : BarTable.anchorCode p < 131072
 ```
 
-- `dist_lt` · line 4521 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.dist_lt` · line 4521 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem dist_lt (p:Vec) (s:Fin 48):BarTable.anchorDist p s < 272
+OpenMath.A299896.BarHistogram.dist_lt (p : BarData.Vec) (s : Fin 48) : BarTable.anchorDist p s < 272
 ```
 
-- `tag_spec` · line 4528 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.tag_spec` · line 4528 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem tag_spec (u:Valid FastChart.locate) :
-    tag u.val / 131072=(labelAt (FastChart.locate (decode u.val)) (decode u.val)).val ∧
-    tag u.val % 131072=BarTable.anchorCode (decode u.val)
+OpenMath.A299896.BarHistogram.tag_spec (u : BarHistogram.Valid FastChart.locate) :
+  BarHistogram.tag ↑u / 131072 =
+      ↑(BarHistogram.labelAt (FastChart.locate (BarHistogram.decode ↑u)) (BarHistogram.decode ↑u)) ∧
+    BarHistogram.tag ↑u % 131072 = BarTable.anchorCode (BarHistogram.decode ↑u)
 ```
 
-- `sum_at_tag` · line 4539 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sum_at_tag` · line 4539 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem sum_at_tag (u:Valid FastChart.locate) (j:Fin 18) :
-    (∑ s:Fin 48,if labelAt (FastChart.locate (decode u.val)) (decode u.val)=j then
-      (2^23:ℕ) ^ BarTable.anchorDist (decode u.val) s else 0)=packed j (tag u.val)
+OpenMath.A299896.BarHistogram.sum_at_tag (u : BarHistogram.Valid FastChart.locate) (j : Fin 18) :
+  (∑ s,
+      if BarHistogram.labelAt (FastChart.locate (BarHistogram.decode ↑u)) (BarHistogram.decode ↑u) = j then
+        (2 ^ 23) ^ BarTable.anchorDist (BarHistogram.decode ↑u) s
+      else 0) =
+    BarHistogram.packed j (BarHistogram.tag ↑u)
 ```
 
-- `size_bound` · line 4560 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.size_bound` · line 4560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem size_bound [Fintype F.AnchorCell]:Fintype.card (Address (F:=F)) < 2^23
+OpenMath.A299896.BarHistogram.size_bound {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  [Fintype F.AnchorCell] : Fintype.card BarHistogram.Address < 2 ^ 23
 ```
 
-- `masses_on_ledger` · line 4569 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.masses_on_ledger` · line 4569 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem masses_on_ledger [Fintype F.AnchorCell] (j:Fin 18) :
-    (∑ a ∈ Finset.univ.filter (fun a:Address (F:=F)=>classOf a=j),
-      (2^23:ℕ)^(degree a).val) =
-      ∑ c:Fin 128,((ledger c).map (packed j)).sum
+OpenMath.A299896.BarHistogram.masses_on_ledger {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) [Fintype F.AnchorCell] (j : Fin 18) :
+  ∑ a with BarHistogram.classOf a = j, (2 ^ 23) ^ ↑(BarHistogram.degree a) =
+    ∑ c, (List.map (BarHistogram.packed j) (BarHistogram.ledger c)).sum
 ```
 
-- `counts_from_ledger` · line 4585 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.counts_from_ledger` · line 4585 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem counts_from_ledger [Fintype F.AnchorCell] (checked:∀ c:Fin 128,ledger c=ledgerRows[c.val]!)
-    (j:Fin 18) (d:ℕ):(histogramGroups.get j).2.getD d 0 =
-      ↑(Finset.univ.filter (fun a:Address (F:=F)=>
-        classOf a=j ∧ BarTable.anchorDist a.2.val a.1=d)).card
+OpenMath.A299896.BarHistogram.counts_from_ledger {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) [Fintype F.AnchorCell]
+  (checked : ∀ (c : Fin 128), BarHistogram.ledger c = BarHistogram.ledgerRows[↑c]!) (j : Fin 18) (d : ℕ) :
+  (GeneratingFunction.histogramGroups.get j).2.getD d 0 =
+    ↑{a | BarHistogram.classOf a = j ∧ BarTable.anchorDist (↑a.2) a.1 = d}.card
 ```
 
-- `root_of_ledger` · line 4620 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.root_of_ledger` · line 4620 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem root_of_ledger (checked:∀ c:Fin 128,ledger c=ledgerRows[c.val]!)
-    (dist:∀ x:Vertex,bar.edist origin x=↑(BarTable.distance x.2 x.1)) :
-    ∀ n:ℕ,(∑ j ∈ Finset.range (n+1),denominator.getD j 0*(coordination (n-j):ℤ)) =
-      OMA.S_oeis_a299896.numerator.getD n 0
+OpenMath.A299896.BarHistogram.root_of_ledger {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (checked : ∀ (c : Fin 128), BarHistogram.ledger c = BarHistogram.ledgerRows[↑c]!)
+  (dist : ∀ (x : Vertex), bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)) (n : ℕ) :
+  ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
-- `ledger_eq_mask` · line 4640 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_eq_mask` · line 4640 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_eq_mask (c:Fin 128):ledger c = maskLedger residueMasks[c.val]! c
+OpenMath.A299896.BarHistogram.ledger_eq_mask (c : Fin 128) :
+  BarHistogram.ledger c = BarHistogram.maskLedger BarHistogram.residueMasks[↑c]! c
 ```
 
-- `mask0` · line 4648 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask0` · line 4648 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask0 (c:Fin 128):maskLedger 1 c = fromCodes c codes0
+OpenMath.A299896.BarHistogram.mask0 (c : Fin 128) :
+  BarHistogram.maskLedger 1 c = BarHistogram.fromCodes c BarHistogram.codes0
 ```
 
-- `mask1` · line 4654 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask1` · line 4654 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask1 (c:Fin 128):maskLedger 4398046511105 c = fromCodes c codes1
+OpenMath.A299896.BarHistogram.mask1 (c : Fin 128) :
+  BarHistogram.maskLedger 4398046511105 c = BarHistogram.fromCodes c BarHistogram.codes1
 ```
 
-- `mask2` · line 4660 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask2` · line 4660 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask2 (c:Fin 128):maskLedger 1116691497985 c = fromCodes c codes2
+OpenMath.A299896.BarHistogram.mask2 (c : Fin 128) :
+  BarHistogram.maskLedger 1116691497985 c = BarHistogram.fromCodes c BarHistogram.codes2
 ```
 
-- `mask3` · line 4666 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask3` · line 4666 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask3 (c:Fin 128):maskLedger 144115205389942785 c = fromCodes c codes3
+OpenMath.A299896.BarHistogram.mask3 (c : Fin 128) :
+  BarHistogram.maskLedger 144115205389942785 c = BarHistogram.fromCodes c BarHistogram.codes3
 ```
 
-- `mask4` · line 4672 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask4` · line 4672 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask4 (c:Fin 128):maskLedger 18015499094851585 c = fromCodes c codes4
+OpenMath.A299896.BarHistogram.mask4 (c : Fin 128) :
+  BarHistogram.maskLedger 18015499094851585 c = BarHistogram.fromCodes c BarHistogram.codes4
 ```
 
-- `mask5` · line 4678 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask5` · line 4678 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask5 (c:Fin 128):maskLedger 17179869185 c = fromCodes c codes5
+OpenMath.A299896.BarHistogram.mask5 (c : Fin 128) :
+  BarHistogram.maskLedger 17179869185 c = BarHistogram.fromCodes c BarHistogram.codes5
 ```
 
-- `mask6` · line 4684 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.mask6` · line 4684 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mask6 (c:Fin 128):maskLedger 1099511627777 c = fromCodes c codes6
+OpenMath.A299896.BarHistogram.mask6 (c : Fin 128) :
+  BarHistogram.maskLedger 1099511627777 c = BarHistogram.fromCodes c BarHistogram.codes6
 ```
 
-- `sparseLedger_eq` · line 4698 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.sparseLedger_eq` · line 4698 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem sparseLedger_eq (c:Fin 128):sparseLedger c = ledger c
+OpenMath.A299896.BarHistogram.sparseLedger_eq (c : Fin 128) : BarHistogram.sparseLedger c = BarHistogram.ledger c
 ```
 
-- `l0` · line 4711 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l0` · line 4711 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l0:sparseLedger 0=ledgerRows[0]!
+OpenMath.A299896.BarHistogram.l0 : BarHistogram.sparseLedger 0 = BarHistogram.ledgerRows[0]!
 ```
 
-- `l1` · line 4714 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l1` · line 4714 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l1:sparseLedger 1=ledgerRows[1]!
+OpenMath.A299896.BarHistogram.l1 : BarHistogram.sparseLedger 1 = BarHistogram.ledgerRows[1]!
 ```
 
-- `l2` · line 4717 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l2` · line 4717 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l2:sparseLedger 2=ledgerRows[2]!
+OpenMath.A299896.BarHistogram.l2 : BarHistogram.sparseLedger 2 = BarHistogram.ledgerRows[2]!
 ```
 
-- `l3` · line 4720 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l3` · line 4720 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l3:sparseLedger 3=ledgerRows[3]!
+OpenMath.A299896.BarHistogram.l3 : BarHistogram.sparseLedger 3 = BarHistogram.ledgerRows[3]!
 ```
 
-- `l4` · line 4723 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l4` · line 4723 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l4:sparseLedger 4=ledgerRows[4]!
+OpenMath.A299896.BarHistogram.l4 : BarHistogram.sparseLedger 4 = BarHistogram.ledgerRows[4]!
 ```
 
-- `l5` · line 4726 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l5` · line 4726 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l5:sparseLedger 5=ledgerRows[5]!
+OpenMath.A299896.BarHistogram.l5 : BarHistogram.sparseLedger 5 = BarHistogram.ledgerRows[5]!
 ```
 
-- `l6` · line 4729 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l6` · line 4729 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l6:sparseLedger 6=ledgerRows[6]!
+OpenMath.A299896.BarHistogram.l6 : BarHistogram.sparseLedger 6 = BarHistogram.ledgerRows[6]!
 ```
 
-- `l7` · line 4732 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l7` · line 4732 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l7:sparseLedger 7=ledgerRows[7]!
+OpenMath.A299896.BarHistogram.l7 : BarHistogram.sparseLedger 7 = BarHistogram.ledgerRows[7]!
 ```
 
-- `l8` · line 4735 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l8` · line 4735 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l8:sparseLedger 8=ledgerRows[8]!
+OpenMath.A299896.BarHistogram.l8 : BarHistogram.sparseLedger 8 = BarHistogram.ledgerRows[8]!
 ```
 
-- `l9` · line 4738 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l9` · line 4738 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l9:sparseLedger 9=ledgerRows[9]!
+OpenMath.A299896.BarHistogram.l9 : BarHistogram.sparseLedger 9 = BarHistogram.ledgerRows[9]!
 ```
 
-- `l10` · line 4741 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l10` · line 4741 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l10:sparseLedger 10=ledgerRows[10]!
+OpenMath.A299896.BarHistogram.l10 : BarHistogram.sparseLedger 10 = BarHistogram.ledgerRows[10]!
 ```
 
-- `l11` · line 4744 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l11` · line 4744 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l11:sparseLedger 11=ledgerRows[11]!
+OpenMath.A299896.BarHistogram.l11 : BarHistogram.sparseLedger 11 = BarHistogram.ledgerRows[11]!
 ```
 
-- `l12` · line 4747 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l12` · line 4747 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l12:sparseLedger 12=ledgerRows[12]!
+OpenMath.A299896.BarHistogram.l12 : BarHistogram.sparseLedger 12 = BarHistogram.ledgerRows[12]!
 ```
 
-- `l13` · line 4750 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l13` · line 4750 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l13:sparseLedger 13=ledgerRows[13]!
+OpenMath.A299896.BarHistogram.l13 : BarHistogram.sparseLedger 13 = BarHistogram.ledgerRows[13]!
 ```
 
-- `l14` · line 4753 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l14` · line 4753 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l14:sparseLedger 14=ledgerRows[14]!
+OpenMath.A299896.BarHistogram.l14 : BarHistogram.sparseLedger 14 = BarHistogram.ledgerRows[14]!
 ```
 
-- `l15` · line 4756 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l15` · line 4756 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l15:sparseLedger 15=ledgerRows[15]!
+OpenMath.A299896.BarHistogram.l15 : BarHistogram.sparseLedger 15 = BarHistogram.ledgerRows[15]!
 ```
 
-- `l16` · line 4759 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l16` · line 4759 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l16:sparseLedger 16=ledgerRows[16]!
+OpenMath.A299896.BarHistogram.l16 : BarHistogram.sparseLedger 16 = BarHistogram.ledgerRows[16]!
 ```
 
-- `l17` · line 4762 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l17` · line 4762 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l17:sparseLedger 17=ledgerRows[17]!
+OpenMath.A299896.BarHistogram.l17 : BarHistogram.sparseLedger 17 = BarHistogram.ledgerRows[17]!
 ```
 
-- `l18` · line 4765 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l18` · line 4765 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l18:sparseLedger 18=ledgerRows[18]!
+OpenMath.A299896.BarHistogram.l18 : BarHistogram.sparseLedger 18 = BarHistogram.ledgerRows[18]!
 ```
 
-- `l19` · line 4768 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l19` · line 4768 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l19:sparseLedger 19=ledgerRows[19]!
+OpenMath.A299896.BarHistogram.l19 : BarHistogram.sparseLedger 19 = BarHistogram.ledgerRows[19]!
 ```
 
-- `l20` · line 4771 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l20` · line 4771 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l20:sparseLedger 20=ledgerRows[20]!
+OpenMath.A299896.BarHistogram.l20 : BarHistogram.sparseLedger 20 = BarHistogram.ledgerRows[20]!
 ```
 
-- `l21` · line 4774 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l21` · line 4774 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l21:sparseLedger 21=ledgerRows[21]!
+OpenMath.A299896.BarHistogram.l21 : BarHistogram.sparseLedger 21 = BarHistogram.ledgerRows[21]!
 ```
 
-- `l22` · line 4777 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l22` · line 4777 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l22:sparseLedger 22=ledgerRows[22]!
+OpenMath.A299896.BarHistogram.l22 : BarHistogram.sparseLedger 22 = BarHistogram.ledgerRows[22]!
 ```
 
-- `l23` · line 4780 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l23` · line 4780 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l23:sparseLedger 23=ledgerRows[23]!
+OpenMath.A299896.BarHistogram.l23 : BarHistogram.sparseLedger 23 = BarHistogram.ledgerRows[23]!
 ```
 
-- `l24` · line 4783 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l24` · line 4783 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l24:sparseLedger 24=ledgerRows[24]!
+OpenMath.A299896.BarHistogram.l24 : BarHistogram.sparseLedger 24 = BarHistogram.ledgerRows[24]!
 ```
 
-- `l25` · line 4786 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l25` · line 4786 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l25:sparseLedger 25=ledgerRows[25]!
+OpenMath.A299896.BarHistogram.l25 : BarHistogram.sparseLedger 25 = BarHistogram.ledgerRows[25]!
 ```
 
-- `l26` · line 4789 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l26` · line 4789 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l26:sparseLedger 26=ledgerRows[26]!
+OpenMath.A299896.BarHistogram.l26 : BarHistogram.sparseLedger 26 = BarHistogram.ledgerRows[26]!
 ```
 
-- `l27` · line 4792 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l27` · line 4792 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l27:sparseLedger 27=ledgerRows[27]!
+OpenMath.A299896.BarHistogram.l27 : BarHistogram.sparseLedger 27 = BarHistogram.ledgerRows[27]!
 ```
 
-- `l28` · line 4795 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l28` · line 4795 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l28:sparseLedger 28=ledgerRows[28]!
+OpenMath.A299896.BarHistogram.l28 : BarHistogram.sparseLedger 28 = BarHistogram.ledgerRows[28]!
 ```
 
-- `l29` · line 4798 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l29` · line 4798 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l29:sparseLedger 29=ledgerRows[29]!
+OpenMath.A299896.BarHistogram.l29 : BarHistogram.sparseLedger 29 = BarHistogram.ledgerRows[29]!
 ```
 
-- `l30` · line 4801 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l30` · line 4801 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l30:sparseLedger 30=ledgerRows[30]!
+OpenMath.A299896.BarHistogram.l30 : BarHistogram.sparseLedger 30 = BarHistogram.ledgerRows[30]!
 ```
 
-- `l31` · line 4804 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l31` · line 4804 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l31:sparseLedger 31=ledgerRows[31]!
+OpenMath.A299896.BarHistogram.l31 : BarHistogram.sparseLedger 31 = BarHistogram.ledgerRows[31]!
 ```
 
-- `l32` · line 4807 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l32` · line 4807 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l32:sparseLedger 32=ledgerRows[32]!
+OpenMath.A299896.BarHistogram.l32 : BarHistogram.sparseLedger 32 = BarHistogram.ledgerRows[32]!
 ```
 
-- `l33` · line 4810 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l33` · line 4810 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l33:sparseLedger 33=ledgerRows[33]!
+OpenMath.A299896.BarHistogram.l33 : BarHistogram.sparseLedger 33 = BarHistogram.ledgerRows[33]!
 ```
 
-- `l34` · line 4813 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l34` · line 4813 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l34:sparseLedger 34=ledgerRows[34]!
+OpenMath.A299896.BarHistogram.l34 : BarHistogram.sparseLedger 34 = BarHistogram.ledgerRows[34]!
 ```
 
-- `l35` · line 4816 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l35` · line 4816 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l35:sparseLedger 35=ledgerRows[35]!
+OpenMath.A299896.BarHistogram.l35 : BarHistogram.sparseLedger 35 = BarHistogram.ledgerRows[35]!
 ```
 
-- `l36` · line 4819 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l36` · line 4819 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l36:sparseLedger 36=ledgerRows[36]!
+OpenMath.A299896.BarHistogram.l36 : BarHistogram.sparseLedger 36 = BarHistogram.ledgerRows[36]!
 ```
 
-- `l37` · line 4822 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l37` · line 4822 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l37:sparseLedger 37=ledgerRows[37]!
+OpenMath.A299896.BarHistogram.l37 : BarHistogram.sparseLedger 37 = BarHistogram.ledgerRows[37]!
 ```
 
-- `l38` · line 4825 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l38` · line 4825 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l38:sparseLedger 38=ledgerRows[38]!
+OpenMath.A299896.BarHistogram.l38 : BarHistogram.sparseLedger 38 = BarHistogram.ledgerRows[38]!
 ```
 
-- `l39` · line 4828 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l39` · line 4828 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l39:sparseLedger 39=ledgerRows[39]!
+OpenMath.A299896.BarHistogram.l39 : BarHistogram.sparseLedger 39 = BarHistogram.ledgerRows[39]!
 ```
 
-- `l40` · line 4831 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l40` · line 4831 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l40:sparseLedger 40=ledgerRows[40]!
+OpenMath.A299896.BarHistogram.l40 : BarHistogram.sparseLedger 40 = BarHistogram.ledgerRows[40]!
 ```
 
-- `l41` · line 4834 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l41` · line 4834 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l41:sparseLedger 41=ledgerRows[41]!
+OpenMath.A299896.BarHistogram.l41 : BarHistogram.sparseLedger 41 = BarHistogram.ledgerRows[41]!
 ```
 
-- `l42` · line 4837 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l42` · line 4837 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l42:sparseLedger 42=ledgerRows[42]!
+OpenMath.A299896.BarHistogram.l42 : BarHistogram.sparseLedger 42 = BarHistogram.ledgerRows[42]!
 ```
 
-- `l43` · line 4840 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l43` · line 4840 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l43:sparseLedger 43=ledgerRows[43]!
+OpenMath.A299896.BarHistogram.l43 : BarHistogram.sparseLedger 43 = BarHistogram.ledgerRows[43]!
 ```
 
-- `l44` · line 4843 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l44` · line 4843 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l44:sparseLedger 44=ledgerRows[44]!
+OpenMath.A299896.BarHistogram.l44 : BarHistogram.sparseLedger 44 = BarHistogram.ledgerRows[44]!
 ```
 
-- `l45` · line 4846 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l45` · line 4846 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l45:sparseLedger 45=ledgerRows[45]!
+OpenMath.A299896.BarHistogram.l45 : BarHistogram.sparseLedger 45 = BarHistogram.ledgerRows[45]!
 ```
 
-- `l46` · line 4849 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l46` · line 4849 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l46:sparseLedger 46=ledgerRows[46]!
+OpenMath.A299896.BarHistogram.l46 : BarHistogram.sparseLedger 46 = BarHistogram.ledgerRows[46]!
 ```
 
-- `l47` · line 4852 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l47` · line 4852 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l47:sparseLedger 47=ledgerRows[47]!
+OpenMath.A299896.BarHistogram.l47 : BarHistogram.sparseLedger 47 = BarHistogram.ledgerRows[47]!
 ```
 
-- `l48` · line 4855 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l48` · line 4855 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l48:sparseLedger 48=ledgerRows[48]!
+OpenMath.A299896.BarHistogram.l48 : BarHistogram.sparseLedger 48 = BarHistogram.ledgerRows[48]!
 ```
 
-- `l49` · line 4858 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l49` · line 4858 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l49:sparseLedger 49=ledgerRows[49]!
+OpenMath.A299896.BarHistogram.l49 : BarHistogram.sparseLedger 49 = BarHistogram.ledgerRows[49]!
 ```
 
-- `l50` · line 4861 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l50` · line 4861 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l50:sparseLedger 50=ledgerRows[50]!
+OpenMath.A299896.BarHistogram.l50 : BarHistogram.sparseLedger 50 = BarHistogram.ledgerRows[50]!
 ```
 
-- `l51` · line 4864 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l51` · line 4864 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l51:sparseLedger 51=ledgerRows[51]!
+OpenMath.A299896.BarHistogram.l51 : BarHistogram.sparseLedger 51 = BarHistogram.ledgerRows[51]!
 ```
 
-- `l52` · line 4867 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l52` · line 4867 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l52:sparseLedger 52=ledgerRows[52]!
+OpenMath.A299896.BarHistogram.l52 : BarHistogram.sparseLedger 52 = BarHistogram.ledgerRows[52]!
 ```
 
-- `l53` · line 4870 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l53` · line 4870 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l53:sparseLedger 53=ledgerRows[53]!
+OpenMath.A299896.BarHistogram.l53 : BarHistogram.sparseLedger 53 = BarHistogram.ledgerRows[53]!
 ```
 
-- `l54` · line 4873 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l54` · line 4873 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l54:sparseLedger 54=ledgerRows[54]!
+OpenMath.A299896.BarHistogram.l54 : BarHistogram.sparseLedger 54 = BarHistogram.ledgerRows[54]!
 ```
 
-- `l55` · line 4876 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l55` · line 4876 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l55:sparseLedger 55=ledgerRows[55]!
+OpenMath.A299896.BarHistogram.l55 : BarHistogram.sparseLedger 55 = BarHistogram.ledgerRows[55]!
 ```
 
-- `l56` · line 4879 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l56` · line 4879 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l56:sparseLedger 56=ledgerRows[56]!
+OpenMath.A299896.BarHistogram.l56 : BarHistogram.sparseLedger 56 = BarHistogram.ledgerRows[56]!
 ```
 
-- `l57` · line 4882 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l57` · line 4882 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l57:sparseLedger 57=ledgerRows[57]!
+OpenMath.A299896.BarHistogram.l57 : BarHistogram.sparseLedger 57 = BarHistogram.ledgerRows[57]!
 ```
 
-- `l58` · line 4885 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l58` · line 4885 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l58:sparseLedger 58=ledgerRows[58]!
+OpenMath.A299896.BarHistogram.l58 : BarHistogram.sparseLedger 58 = BarHistogram.ledgerRows[58]!
 ```
 
-- `l59` · line 4888 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l59` · line 4888 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l59:sparseLedger 59=ledgerRows[59]!
+OpenMath.A299896.BarHistogram.l59 : BarHistogram.sparseLedger 59 = BarHistogram.ledgerRows[59]!
 ```
 
-- `l60` · line 4891 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l60` · line 4891 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l60:sparseLedger 60=ledgerRows[60]!
+OpenMath.A299896.BarHistogram.l60 : BarHistogram.sparseLedger 60 = BarHistogram.ledgerRows[60]!
 ```
 
-- `l61` · line 4894 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l61` · line 4894 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l61:sparseLedger 61=ledgerRows[61]!
+OpenMath.A299896.BarHistogram.l61 : BarHistogram.sparseLedger 61 = BarHistogram.ledgerRows[61]!
 ```
 
-- `l62` · line 4897 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l62` · line 4897 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l62:sparseLedger 62=ledgerRows[62]!
+OpenMath.A299896.BarHistogram.l62 : BarHistogram.sparseLedger 62 = BarHistogram.ledgerRows[62]!
 ```
 
-- `l63` · line 4900 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l63` · line 4900 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l63:sparseLedger 63=ledgerRows[63]!
+OpenMath.A299896.BarHistogram.l63 : BarHistogram.sparseLedger 63 = BarHistogram.ledgerRows[63]!
 ```
 
-- `l64` · line 4903 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l64` · line 4903 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l64:sparseLedger 64=ledgerRows[64]!
+OpenMath.A299896.BarHistogram.l64 : BarHistogram.sparseLedger 64 = BarHistogram.ledgerRows[64]!
 ```
 
-- `l65` · line 4906 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l65` · line 4906 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l65:sparseLedger 65=ledgerRows[65]!
+OpenMath.A299896.BarHistogram.l65 : BarHistogram.sparseLedger 65 = BarHistogram.ledgerRows[65]!
 ```
 
-- `l66` · line 4909 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l66` · line 4909 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l66:sparseLedger 66=ledgerRows[66]!
+OpenMath.A299896.BarHistogram.l66 : BarHistogram.sparseLedger 66 = BarHistogram.ledgerRows[66]!
 ```
 
-- `l67` · line 4912 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l67` · line 4912 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l67:sparseLedger 67=ledgerRows[67]!
+OpenMath.A299896.BarHistogram.l67 : BarHistogram.sparseLedger 67 = BarHistogram.ledgerRows[67]!
 ```
 
-- `l68` · line 4915 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l68` · line 4915 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l68:sparseLedger 68=ledgerRows[68]!
+OpenMath.A299896.BarHistogram.l68 : BarHistogram.sparseLedger 68 = BarHistogram.ledgerRows[68]!
 ```
 
-- `l69` · line 4918 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l69` · line 4918 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l69:sparseLedger 69=ledgerRows[69]!
+OpenMath.A299896.BarHistogram.l69 : BarHistogram.sparseLedger 69 = BarHistogram.ledgerRows[69]!
 ```
 
-- `l70` · line 4921 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l70` · line 4921 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l70:sparseLedger 70=ledgerRows[70]!
+OpenMath.A299896.BarHistogram.l70 : BarHistogram.sparseLedger 70 = BarHistogram.ledgerRows[70]!
 ```
 
-- `l71` · line 4924 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l71` · line 4924 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l71:sparseLedger 71=ledgerRows[71]!
+OpenMath.A299896.BarHistogram.l71 : BarHistogram.sparseLedger 71 = BarHistogram.ledgerRows[71]!
 ```
 
-- `l72` · line 4927 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l72` · line 4927 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l72:sparseLedger 72=ledgerRows[72]!
+OpenMath.A299896.BarHistogram.l72 : BarHistogram.sparseLedger 72 = BarHistogram.ledgerRows[72]!
 ```
 
-- `l73` · line 4930 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l73` · line 4930 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l73:sparseLedger 73=ledgerRows[73]!
+OpenMath.A299896.BarHistogram.l73 : BarHistogram.sparseLedger 73 = BarHistogram.ledgerRows[73]!
 ```
 
-- `l74` · line 4933 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l74` · line 4933 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l74:sparseLedger 74=ledgerRows[74]!
+OpenMath.A299896.BarHistogram.l74 : BarHistogram.sparseLedger 74 = BarHistogram.ledgerRows[74]!
 ```
 
-- `l75` · line 4936 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l75` · line 4936 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l75:sparseLedger 75=ledgerRows[75]!
+OpenMath.A299896.BarHistogram.l75 : BarHistogram.sparseLedger 75 = BarHistogram.ledgerRows[75]!
 ```
 
-- `l76` · line 4939 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l76` · line 4939 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l76:sparseLedger 76=ledgerRows[76]!
+OpenMath.A299896.BarHistogram.l76 : BarHistogram.sparseLedger 76 = BarHistogram.ledgerRows[76]!
 ```
 
-- `l77` · line 4942 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l77` · line 4942 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l77:sparseLedger 77=ledgerRows[77]!
+OpenMath.A299896.BarHistogram.l77 : BarHistogram.sparseLedger 77 = BarHistogram.ledgerRows[77]!
 ```
 
-- `l78` · line 4945 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l78` · line 4945 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l78:sparseLedger 78=ledgerRows[78]!
+OpenMath.A299896.BarHistogram.l78 : BarHistogram.sparseLedger 78 = BarHistogram.ledgerRows[78]!
 ```
 
-- `l79` · line 4948 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l79` · line 4948 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l79:sparseLedger 79=ledgerRows[79]!
+OpenMath.A299896.BarHistogram.l79 : BarHistogram.sparseLedger 79 = BarHistogram.ledgerRows[79]!
 ```
 
-- `l80` · line 4951 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l80` · line 4951 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l80:sparseLedger 80=ledgerRows[80]!
+OpenMath.A299896.BarHistogram.l80 : BarHistogram.sparseLedger 80 = BarHistogram.ledgerRows[80]!
 ```
 
-- `l81` · line 4954 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l81` · line 4954 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l81:sparseLedger 81=ledgerRows[81]!
+OpenMath.A299896.BarHistogram.l81 : BarHistogram.sparseLedger 81 = BarHistogram.ledgerRows[81]!
 ```
 
-- `l82` · line 4957 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l82` · line 4957 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l82:sparseLedger 82=ledgerRows[82]!
+OpenMath.A299896.BarHistogram.l82 : BarHistogram.sparseLedger 82 = BarHistogram.ledgerRows[82]!
 ```
 
-- `l83` · line 4960 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l83` · line 4960 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l83:sparseLedger 83=ledgerRows[83]!
+OpenMath.A299896.BarHistogram.l83 : BarHistogram.sparseLedger 83 = BarHistogram.ledgerRows[83]!
 ```
 
-- `l84` · line 4963 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l84` · line 4963 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l84:sparseLedger 84=ledgerRows[84]!
+OpenMath.A299896.BarHistogram.l84 : BarHistogram.sparseLedger 84 = BarHistogram.ledgerRows[84]!
 ```
 
-- `l85` · line 4966 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l85` · line 4966 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l85:sparseLedger 85=ledgerRows[85]!
+OpenMath.A299896.BarHistogram.l85 : BarHistogram.sparseLedger 85 = BarHistogram.ledgerRows[85]!
 ```
 
-- `l86` · line 4969 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l86` · line 4969 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l86:sparseLedger 86=ledgerRows[86]!
+OpenMath.A299896.BarHistogram.l86 : BarHistogram.sparseLedger 86 = BarHistogram.ledgerRows[86]!
 ```
 
-- `l87` · line 4972 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l87` · line 4972 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l87:sparseLedger 87=ledgerRows[87]!
+OpenMath.A299896.BarHistogram.l87 : BarHistogram.sparseLedger 87 = BarHistogram.ledgerRows[87]!
 ```
 
-- `l88` · line 4975 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l88` · line 4975 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l88:sparseLedger 88=ledgerRows[88]!
+OpenMath.A299896.BarHistogram.l88 : BarHistogram.sparseLedger 88 = BarHistogram.ledgerRows[88]!
 ```
 
-- `l89` · line 4978 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l89` · line 4978 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l89:sparseLedger 89=ledgerRows[89]!
+OpenMath.A299896.BarHistogram.l89 : BarHistogram.sparseLedger 89 = BarHistogram.ledgerRows[89]!
 ```
 
-- `l90` · line 4981 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l90` · line 4981 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l90:sparseLedger 90=ledgerRows[90]!
+OpenMath.A299896.BarHistogram.l90 : BarHistogram.sparseLedger 90 = BarHistogram.ledgerRows[90]!
 ```
 
-- `l91` · line 4984 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l91` · line 4984 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l91:sparseLedger 91=ledgerRows[91]!
+OpenMath.A299896.BarHistogram.l91 : BarHistogram.sparseLedger 91 = BarHistogram.ledgerRows[91]!
 ```
 
-- `l92` · line 4987 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l92` · line 4987 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l92:sparseLedger 92=ledgerRows[92]!
+OpenMath.A299896.BarHistogram.l92 : BarHistogram.sparseLedger 92 = BarHistogram.ledgerRows[92]!
 ```
 
-- `l93` · line 4990 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l93` · line 4990 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l93:sparseLedger 93=ledgerRows[93]!
+OpenMath.A299896.BarHistogram.l93 : BarHistogram.sparseLedger 93 = BarHistogram.ledgerRows[93]!
 ```
 
-- `l94` · line 4993 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l94` · line 4993 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l94:sparseLedger 94=ledgerRows[94]!
+OpenMath.A299896.BarHistogram.l94 : BarHistogram.sparseLedger 94 = BarHistogram.ledgerRows[94]!
 ```
 
-- `l95` · line 4996 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l95` · line 4996 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l95:sparseLedger 95=ledgerRows[95]!
+OpenMath.A299896.BarHistogram.l95 : BarHistogram.sparseLedger 95 = BarHistogram.ledgerRows[95]!
 ```
 
-- `l96` · line 4999 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l96` · line 4999 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l96:sparseLedger 96=ledgerRows[96]!
+OpenMath.A299896.BarHistogram.l96 : BarHistogram.sparseLedger 96 = BarHistogram.ledgerRows[96]!
 ```
 
-- `l97` · line 5002 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l97` · line 5002 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l97:sparseLedger 97=ledgerRows[97]!
+OpenMath.A299896.BarHistogram.l97 : BarHistogram.sparseLedger 97 = BarHistogram.ledgerRows[97]!
 ```
 
-- `l98` · line 5005 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l98` · line 5005 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l98:sparseLedger 98=ledgerRows[98]!
+OpenMath.A299896.BarHistogram.l98 : BarHistogram.sparseLedger 98 = BarHistogram.ledgerRows[98]!
 ```
 
-- `l99` · line 5008 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l99` · line 5008 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l99:sparseLedger 99=ledgerRows[99]!
+OpenMath.A299896.BarHistogram.l99 : BarHistogram.sparseLedger 99 = BarHistogram.ledgerRows[99]!
 ```
 
-- `l100` · line 5011 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l100` · line 5011 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l100:sparseLedger 100=ledgerRows[100]!
+OpenMath.A299896.BarHistogram.l100 : BarHistogram.sparseLedger 100 = BarHistogram.ledgerRows[100]!
 ```
 
-- `l101` · line 5014 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l101` · line 5014 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l101:sparseLedger 101=ledgerRows[101]!
+OpenMath.A299896.BarHistogram.l101 : BarHistogram.sparseLedger 101 = BarHistogram.ledgerRows[101]!
 ```
 
-- `l102` · line 5017 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l102` · line 5017 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l102:sparseLedger 102=ledgerRows[102]!
+OpenMath.A299896.BarHistogram.l102 : BarHistogram.sparseLedger 102 = BarHistogram.ledgerRows[102]!
 ```
 
-- `l103` · line 5020 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l103` · line 5020 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l103:sparseLedger 103=ledgerRows[103]!
+OpenMath.A299896.BarHistogram.l103 : BarHistogram.sparseLedger 103 = BarHistogram.ledgerRows[103]!
 ```
 
-- `l104` · line 5023 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l104` · line 5023 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l104:sparseLedger 104=ledgerRows[104]!
+OpenMath.A299896.BarHistogram.l104 : BarHistogram.sparseLedger 104 = BarHistogram.ledgerRows[104]!
 ```
 
-- `l105` · line 5026 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l105` · line 5026 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l105:sparseLedger 105=ledgerRows[105]!
+OpenMath.A299896.BarHistogram.l105 : BarHistogram.sparseLedger 105 = BarHistogram.ledgerRows[105]!
 ```
 
-- `l106` · line 5029 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l106` · line 5029 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l106:sparseLedger 106=ledgerRows[106]!
+OpenMath.A299896.BarHistogram.l106 : BarHistogram.sparseLedger 106 = BarHistogram.ledgerRows[106]!
 ```
 
-- `l107` · line 5032 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l107` · line 5032 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l107:sparseLedger 107=ledgerRows[107]!
+OpenMath.A299896.BarHistogram.l107 : BarHistogram.sparseLedger 107 = BarHistogram.ledgerRows[107]!
 ```
 
-- `l108` · line 5035 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l108` · line 5035 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l108:sparseLedger 108=ledgerRows[108]!
+OpenMath.A299896.BarHistogram.l108 : BarHistogram.sparseLedger 108 = BarHistogram.ledgerRows[108]!
 ```
 
-- `l109` · line 5038 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l109` · line 5038 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l109:sparseLedger 109=ledgerRows[109]!
+OpenMath.A299896.BarHistogram.l109 : BarHistogram.sparseLedger 109 = BarHistogram.ledgerRows[109]!
 ```
 
-- `l110` · line 5041 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l110` · line 5041 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l110:sparseLedger 110=ledgerRows[110]!
+OpenMath.A299896.BarHistogram.l110 : BarHistogram.sparseLedger 110 = BarHistogram.ledgerRows[110]!
 ```
 
-- `l111` · line 5044 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l111` · line 5044 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l111:sparseLedger 111=ledgerRows[111]!
+OpenMath.A299896.BarHistogram.l111 : BarHistogram.sparseLedger 111 = BarHistogram.ledgerRows[111]!
 ```
 
-- `l112` · line 5047 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l112` · line 5047 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l112:sparseLedger 112=ledgerRows[112]!
+OpenMath.A299896.BarHistogram.l112 : BarHistogram.sparseLedger 112 = BarHistogram.ledgerRows[112]!
 ```
 
-- `l113` · line 5050 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l113` · line 5050 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l113:sparseLedger 113=ledgerRows[113]!
+OpenMath.A299896.BarHistogram.l113 : BarHistogram.sparseLedger 113 = BarHistogram.ledgerRows[113]!
 ```
 
-- `l114` · line 5053 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l114` · line 5053 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l114:sparseLedger 114=ledgerRows[114]!
+OpenMath.A299896.BarHistogram.l114 : BarHistogram.sparseLedger 114 = BarHistogram.ledgerRows[114]!
 ```
 
-- `l115` · line 5056 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l115` · line 5056 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l115:sparseLedger 115=ledgerRows[115]!
+OpenMath.A299896.BarHistogram.l115 : BarHistogram.sparseLedger 115 = BarHistogram.ledgerRows[115]!
 ```
 
-- `l116` · line 5059 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l116` · line 5059 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l116:sparseLedger 116=ledgerRows[116]!
+OpenMath.A299896.BarHistogram.l116 : BarHistogram.sparseLedger 116 = BarHistogram.ledgerRows[116]!
 ```
 
-- `l117` · line 5062 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l117` · line 5062 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l117:sparseLedger 117=ledgerRows[117]!
+OpenMath.A299896.BarHistogram.l117 : BarHistogram.sparseLedger 117 = BarHistogram.ledgerRows[117]!
 ```
 
-- `l118` · line 5065 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l118` · line 5065 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l118:sparseLedger 118=ledgerRows[118]!
+OpenMath.A299896.BarHistogram.l118 : BarHistogram.sparseLedger 118 = BarHistogram.ledgerRows[118]!
 ```
 
-- `l119` · line 5068 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l119` · line 5068 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l119:sparseLedger 119=ledgerRows[119]!
+OpenMath.A299896.BarHistogram.l119 : BarHistogram.sparseLedger 119 = BarHistogram.ledgerRows[119]!
 ```
 
-- `l120` · line 5071 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l120` · line 5071 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l120:sparseLedger 120=ledgerRows[120]!
+OpenMath.A299896.BarHistogram.l120 : BarHistogram.sparseLedger 120 = BarHistogram.ledgerRows[120]!
 ```
 
-- `l121` · line 5074 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l121` · line 5074 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l121:sparseLedger 121=ledgerRows[121]!
+OpenMath.A299896.BarHistogram.l121 : BarHistogram.sparseLedger 121 = BarHistogram.ledgerRows[121]!
 ```
 
-- `l122` · line 5077 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l122` · line 5077 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l122:sparseLedger 122=ledgerRows[122]!
+OpenMath.A299896.BarHistogram.l122 : BarHistogram.sparseLedger 122 = BarHistogram.ledgerRows[122]!
 ```
 
-- `l123` · line 5080 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l123` · line 5080 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l123:sparseLedger 123=ledgerRows[123]!
+OpenMath.A299896.BarHistogram.l123 : BarHistogram.sparseLedger 123 = BarHistogram.ledgerRows[123]!
 ```
 
-- `l124` · line 5083 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l124` · line 5083 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l124:sparseLedger 124=ledgerRows[124]!
+OpenMath.A299896.BarHistogram.l124 : BarHistogram.sparseLedger 124 = BarHistogram.ledgerRows[124]!
 ```
 
-- `l125` · line 5086 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l125` · line 5086 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l125:sparseLedger 125=ledgerRows[125]!
+OpenMath.A299896.BarHistogram.l125 : BarHistogram.sparseLedger 125 = BarHistogram.ledgerRows[125]!
 ```
 
-- `l126` · line 5089 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l126` · line 5089 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l126:sparseLedger 126=ledgerRows[126]!
+OpenMath.A299896.BarHistogram.l126 : BarHistogram.sparseLedger 126 = BarHistogram.ledgerRows[126]!
 ```
 
-- `l127` · line 5092 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.l127` · line 5092 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem l127:sparseLedger 127=ledgerRows[127]!
+OpenMath.A299896.BarHistogram.l127 : BarHistogram.sparseLedger 127 = BarHistogram.ledgerRows[127]!
 ```
 
-- `ledger_checked` · line 5095 · unverified · axioms unavailable
+- `OpenMath.A299896.BarHistogram.ledger_checked` · line 5095 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem ledger_checked (c:Fin 128):ledger c=ledgerRows[c.val]!
+OpenMath.A299896.BarHistogram.ledger_checked (c : Fin 128) : BarHistogram.ledger c = BarHistogram.ledgerRows[↑c]!
 ```
 
-- `checkConeAt_point` · line 5248 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.checkConeAt_point` · line 5248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem checkConeAt_point {bound:ℕ} {ok:Vec → Bool} {c:Fin 128} (h:checkConeAt bound ok c=true)
-    {r₀ r₁ r₂ m₀ m₁ m₂:ℕ} (h₀:r₀ < 4) (h₁:r₁ < 4) (h₂:r₂ < 4)
-    (hd:divisible4 (coeffPoint c r₀ r₁ r₂)=true)
-    (hm₀:m₀ < widthAt bound c 0 r₀) (hm₁:m₁ < widthAt bound c 1 r₁) (hm₂:m₂ < widthAt bound c 2 r₂)
-    (hc:FastChart.locate (point c r₀ r₁ r₂ m₀ m₁ m₂)=c) :
-    ok (point c r₀ r₁ r₂ m₀ m₁ m₂)=true
+OpenMath.A299896.CoreScan.checkConeAt_point {bound : ℕ} {ok : BarData.Vec → Bool} {c : Fin 128}
+  (h : CoreScan.checkConeAt bound ok c = true) {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
+  (hd : CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true) (hm₀ : m₀ < CoreScan.widthAt bound c 0 r₀)
+  (hm₁ : m₁ < CoreScan.widthAt bound c 1 r₁) (hm₂ : m₂ < CoreScan.widthAt bound c 2 r₂)
+  (hc : FastChart.locate (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = c) : ok (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = true
 ```
 
-- `checkCone_point` · line 5261 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.checkCone_point` · line 5261 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem checkCone_point {ok:Vec → Bool} {c:Fin 128} (h:checkCone ok c=true)
-    {r₀ r₁ r₂ m₀ m₁ m₂:ℕ} (h₀:r₀ < 4) (h₁:r₁ < 4) (h₂:r₂ < 4)
-    (hd:divisible4 (coeffPoint c r₀ r₁ r₂)=true)
-    (hm₀:m₀ < width c 0 r₀) (hm₁:m₁ < width c 1 r₁) (hm₂:m₂ < width c 2 r₂)
-    (hc:FastChart.locate (point c r₀ r₁ r₂ m₀ m₁ m₂)=c) :
-    ok (point c r₀ r₁ r₂ m₀ m₁ m₂)=true
+OpenMath.A299896.CoreScan.checkCone_point {ok : BarData.Vec → Bool} {c : Fin 128} (h : CoreScan.checkCone ok c = true)
+  {r₀ r₁ r₂ m₀ m₁ m₂ : ℕ} (h₀ : r₀ < 4) (h₁ : r₁ < 4) (h₂ : r₂ < 4)
+  (hd : CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true) (hm₀ : m₀ < CoreScan.width c 0 r₀)
+  (hm₁ : m₁ < CoreScan.width c 1 r₁) (hm₂ : m₂ < CoreScan.width c 2 r₂)
+  (hc : FastChart.locate (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = c) : ok (CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂) = true
 ```
 
-- `split_ray` · line 5272 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.split_ray` · line 5272 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem split_ray (v:Vec) {z:ℤ} (hz:0 ≤ z) :
-    z • v=shiftVector v (z.toNat % 4)+(4:ℤ) • shiftVector v (z.toNat / 4)
+OpenMath.A299896.CoreScan.split_ray (v : BarData.Vec) {z : ℤ} (hz : 0 ≤ z) :
+  z • v = BarData.shiftVector v (z.toNat % 4) + 4 • BarData.shiftVector v (z.toNat / 4)
 ```
 
-- `split_width` · line 5279 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.split_width` · line 5279 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem split_width {z:ℤ} {d B:ℕ} (ub:z ≤ 4*((B:ℤ)+d)) :
-    z.toNat / 4 < B+1+d - (if z.toNat % 4=0 then 0 else 1)
+OpenMath.A299896.CoreScan.split_width {z : ℤ} {d B : ℕ} (ub : z ≤ 4 * (↑B + ↑d)) :
+  z.toNat / 4 < B + 1 + d - if z.toNat % 4 = 0 then 0 else 1
 ```
 
-- `divide_remainder` · line 5283 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.divide_remainder` · line 5283 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem divide_remainder {p a b:Vec} (h:(4:ℤ) • p=a+(4:ℤ) • b) :
-    divisible4 a=true ∧ divide4 a+b=p
+OpenMath.A299896.CoreScan.divide_remainder {p a b : BarData.Vec} (h : 4 • p = a + 4 • b) :
+  CoreScan.divisible4 a = true ∧ CoreScan.divide4 a + b = p
 ```
 
-- `core_indicesAt` · line 5295 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_indicesAt` · line 5295 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_indicesAt (B:ℕ) {p:Vec} {c:Fin 128} (hc:hasPoint c p=true)
-    (bound:∀ j,dot (row4 c j) p ≤ 4*((B:ℤ)+variation (activeRay c j))) :
-    ∃ r₀ r₁ r₂ m₀ m₁ m₂,
-      r₀ < 4 ∧ r₁ < 4 ∧ r₂ < 4 ∧ divisible4 (coeffPoint c r₀ r₁ r₂)=true ∧
-      m₀ < widthAt B c 0 r₀ ∧ m₁ < widthAt B c 1 r₁ ∧ m₂ < widthAt B c 2 r₂ ∧
-      point c r₀ r₁ r₂ m₀ m₁ m₂=p
+OpenMath.A299896.CoreScan.core_indicesAt (B : ℕ) {p : BarData.Vec} {c : Fin 128} (hc : BarData.hasPoint c p = true)
+  (bound : ∀ (j : Fin 3), BarData.dot (BarData.row4 c j) p ≤ 4 * (↑B + ↑(BarData.variation (BarData.activeRay c j)))) :
+  ∃ r₀ r₁ r₂ m₀ m₁ m₂,
+    r₀ < 4 ∧
+      r₁ < 4 ∧
+        r₂ < 4 ∧
+          CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true ∧
+            m₀ < CoreScan.widthAt B c 0 r₀ ∧
+              m₁ < CoreScan.widthAt B c 1 r₁ ∧ m₂ < CoreScan.widthAt B c 2 r₂ ∧ CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂ = p
 ```
 
-- `core_indices` · line 5317 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_indices` · line 5317 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_indices {p:Vec} {c:Fin 128} (hc:hasPoint c p=true)
-    (inside:(foldIn c p).2.2=true) :
-    ∃ r₀ r₁ r₂ m₀ m₁ m₂,
-      r₀ < 4 ∧ r₁ < 4 ∧ r₂ < 4 ∧ divisible4 (coeffPoint c r₀ r₁ r₂)=true ∧
-      m₀ < width c 0 r₀ ∧ m₁ < width c 1 r₁ ∧ m₂ < width c 2 r₂ ∧
-      point c r₀ r₁ r₂ m₀ m₁ m₂=p
+OpenMath.A299896.CoreScan.core_indices {p : BarData.Vec} {c : Fin 128} (hc : BarData.hasPoint c p = true)
+  (inside : (BarData.foldIn c p).2.2 = true) :
+  ∃ r₀ r₁ r₂ m₀ m₁ m₂,
+    r₀ < 4 ∧
+      r₁ < 4 ∧
+        r₂ < 4 ∧
+          CoreScan.divisible4 (CoreScan.coeffPoint c r₀ r₁ r₂) = true ∧
+            m₀ < CoreScan.width c 0 r₀ ∧
+              m₁ < CoreScan.width c 1 r₁ ∧ m₂ < CoreScan.width c 2 r₂ ∧ CoreScan.point c r₀ r₁ r₂ m₀ m₁ m₂ = p
 ```
 
-- `core_checked_of_cones` · line 5331 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_checked_of_cones` · line 5331 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_checked_of_cones {F:RationalFan (Fin 66) (Fin 128) Vec}
-    (M:ChartModel F) (ok:Vec → Bool) (scan:∀ c,checkCone ok c=true)
-    (p:Vec) (inside:(fold p).2.2=true):ok p=true
+OpenMath.A299896.CoreScan.core_checked_of_cones {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (ok : BarData.Vec → Bool) (scan : ∀ (c : Fin 128), CoreScan.checkCone ok c = true)
+  (p : BarData.Vec) (inside : (BarData.fold p).2.2 = true) : ok p = true
 ```
 
-- `core_checked_of_conesAt` · line 5342 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreScan.core_checked_of_conesAt` · line 5342 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_checked_of_conesAt {F:RationalFan (Fin 66) (Fin 128) Vec}
-    (M:ChartModel F) (B:ℕ) (ok:Vec → Bool) (scan:∀ c,checkConeAt B ok c=true)
-    (p:Vec) (inside:F.coreAt B (fun i=>variation i) p):ok p=true
+OpenMath.A299896.CoreScan.core_checked_of_conesAt {F : RationalFan (Fin 66) (Fin 128) BarData.Vec}
+  (M : BarData.ChartModel F) (B : ℕ) (ok : BarData.Vec → Bool)
+  (scan : ∀ (c : Fin 128), CoreScan.checkConeAt B ok c = true) (p : BarData.Vec)
+  (inside : F.coreAt B (fun i => ↑(BarData.variation i)) p) : ok p = true
 ```
 
-- `incident_checked` · line 5602 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.incident_checked` · line 5602 · verified · axioms `propext`
 
 ```lean
-theorem incident_checked:∀ (c:Fin 128) (t:Fin 3),
-    (incident (activeRay c t)).testBit c.val=true
+OpenMath.A299896.BarData.incident_checked (c : Fin 128) (t : Fin 3) :
+  (BarData.incident (BarData.activeRay c t)).testBit ↑c = true
 ```
 
-- `cover_checked` · line 5605 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.cover_checked` · line 5605 · verified · axioms `propext`
 
 ```lean
-theorem cover_checked:∀ (c:Fin 128) (j:Fin 3),
-    coverUnion (candidates c j)=2^128-1
+OpenMath.A299896.BarData.cover_checked (c : Fin 128) (j : Fin 3) :
+  BarData.coverUnion (BarData.candidates c j) = 2 ^ 128 - 1
 ```
 
-- `sources_checked` · line 5613 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sources_checked` · line 5613 · verified · axioms `propext`
 
 ```lean
-theorem sources_checked:∀ (c:Fin 128) (j:Fin 3),
-    (candidates c j).all (fun g=>decide (majorizes c j g))=true
+OpenMath.A299896.BarData.sources_checked (c : Fin 128) (j : Fin 3) :
+  ((BarData.candidates c j).all fun g => decide (BarData.majorizes c j g)) = true
 ```
 
-- `targets_checked` · line 5617 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.targets_checked` · line 5617 · verified · axioms `propext`
 
 ```lean
-theorem targets_checked:∀ (g:Form) (b:Fin 66),
-    (cover g &&& incident b)=0 ∨
-    dot (extRow4 (owner g) (formRay g)) (ray b) ≤ low4 b (formRay g)
+OpenMath.A299896.BarData.targets_checked (g : BarData.Form) (b : Fin 66) :
+  BarData.cover g &&& BarData.incident b = 0 ∨
+    BarData.dot (BarData.extRow4 (BarData.owner g) (BarData.formRay g)) (BarData.ray b) ≤
+      BarData.low4 b (BarData.formRay g)
 ```
 
-- `choose_cover` · line 5620 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.choose_cover` · line 5620 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem choose_cover (forms:List Form) (d:Fin 128)
-    (h:(coverUnion forms).testBit d.val=true) :
-    ∃ g ∈ forms,(cover g).testBit d.val=true
+OpenMath.A299896.BarData.choose_cover (forms : List BarData.Form) (d : Fin 128)
+  (h : (BarData.coverUnion forms).testBit ↑d = true) : ∃ g ∈ forms, (BarData.cover g).testBit ↑d = true
 ```
 
-- `integral_sandwich` · line 5631 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.integral_sandwich` · line 5631 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem integral_sandwich (c:Fin 128) (j:Fin 3) (d:Fin 128) :
-    ∃ k:Fin 128,(∀ t,low4 (activeRay c t) (activeRay c j) ≤
-       dot (extRow4 k (activeRay c j)) (ray (activeRay c t))) ∧
-       ∀ t,dot (extRow4 k (activeRay c j)) (ray (activeRay d t)) ≤ low4 (activeRay d t) (activeRay c j)
+OpenMath.A299896.BarData.integral_sandwich (c : Fin 128) (j : Fin 3) (d : Fin 128) :
+  ∃ k,
+    (∀ (t : Fin 3),
+        BarData.low4 (BarData.activeRay c t) (BarData.activeRay c j) ≤
+          BarData.dot (BarData.extRow4 k (BarData.activeRay c j)) (BarData.ray (BarData.activeRay c t))) ∧
+      ∀ (t : Fin 3),
+        BarData.dot (BarData.extRow4 k (BarData.activeRay c j)) (BarData.ray (BarData.activeRay d t)) ≤
+          BarData.low4 (BarData.activeRay d t) (BarData.activeRay c j)
 ```
 
-- `sandwiches` · line 5647 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.sandwiches` · line 5647 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sandwiches:rows.Sandwiches
+OpenMath.A299896.BarData.sandwiches : BarData.rows.Sandwiches
 ```
 
-- `model` · line 5672 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.model` · line 5672 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem model:ChartModel fan
+OpenMath.A299896.BarData.model : BarData.ChartModel BarData.fan
 ```
 
-- `fold_eq_of_hasPoint` · line 5684 · unverified · axioms unavailable
+- `OpenMath.A299896.BarData.fold_eq_of_hasPoint` · line 5684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fold_eq_of_hasPoint {c:Fin 128} {p:Vec} (hc:hasPoint c p=true) :
-    fold p=foldIn c p
+OpenMath.A299896.BarData.fold_eq_of_hasPoint {c : Fin 128} {p : BarData.Vec} (hc : BarData.hasPoint c p = true) :
+  BarData.fold p = BarData.foldIn c p
 ```
 
-- `reverse_twice` · line 5760 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.reverse_twice` · line 5760 · verified · axioms `propext`
 
 ```lean
-private theorem reverse_twice (e:Triple):reverse (reverse e)=e
+OpenMath.A299896.BarTable.reverse_twice (e : BarTable.Triple) : BarTable.reverse (BarTable.reverse e) = e
 ```
 
-- `mem_reversed` · line 5762 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.mem_reversed` · line 5762 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem mem_reversed (l:List Triple) (e:Triple) :
-    e ∈ l.map reverse ↔ reverse e ∈ l
+OpenMath.A299896.BarTable.mem_reversed (l : List BarTable.Triple) (e : BarTable.Triple) :
+  e ∈ List.map BarTable.reverse l ↔ BarTable.reverse e ∈ l
 ```
 
-- `checked_directions` · line 5774 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.checked_directions` · line 5774 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-private theorem checked_directions:packed.toFinset =
-    (edgeOrbits ++ edgeOrbits.map reverse).toFinset
+OpenMath.A299896.BarTable.checked_directions :
+  BarTable.packed.toFinset = (edgeOrbits ++ List.map BarTable.reverse edgeOrbits).toFinset
 ```
 
-- `checked_nonloops` · line 5778 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.checked_nonloops` · line 5778 · verified · axioms `propext`
 
 ```lean
-private theorem checked_nonloops:∀ s:Fin 48,∀ e ∈ directions s,e.1 ≠ s
+OpenMath.A299896.BarTable.checked_nonloops (s : Fin 48) (e : BarTable.Neighbor) : e ∈ BarTable.directions s → e.1 ≠ s
 ```
 
-- `mem_packed` · line 5780 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.mem_packed` · line 5780 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem mem_packed (s t:Fin 48) (v:Vec) :
-    (s.val+1,t.val+1,v) ∈ packed ↔ (t,v) ∈ directions s
+OpenMath.A299896.BarTable.mem_packed (s t : Fin 48) (v : BarData.Vec) :
+  (↑s + 1, ↑t + 1, v) ∈ BarTable.packed ↔ (t, v) ∈ BarTable.directions s
 ```
 
-- `adj_iff_direction` · line 5792 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.adj_iff_direction` · line 5792 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem adj_iff_direction (x y:Vertex):bar.Adj x y ↔ (y.1,y.2 - x.2) ∈ directions x.1
+OpenMath.A299896.BarTable.adj_iff_direction (x y : Vertex) : bar.Adj x y ↔ (y.1, y.2 - x.2) ∈ BarTable.directions x.1
 ```
 
-- `adj_iff_target` · line 5809 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.adj_iff_target` · line 5809 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem adj_iff_target (x y:Vertex) :
-    bar.Adj x y ↔ y ∈ (directions x.1).map (target x.2)
+OpenMath.A299896.BarTable.adj_iff_target (x y : Vertex) :
+  bar.Adj x y ↔ y ∈ List.map (BarTable.target x.2) (BarTable.directions x.1)
 ```
 
-- `shifts_checked` · line 5826 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.shifts_checked` · line 5826 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem shifts_checked:∀ s:Fin 48,∀ e ∈ directions s,e.2 ∈ edgeShifts
+OpenMath.A299896.BarTable.shifts_checked (s : Fin 48) (e : BarTable.Neighbor) :
+  e ∈ BarTable.directions s → e.2 ∈ BarTable.edgeShifts
 ```
 
-- `gradient_table` · line 5830 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.gradient_table` · line 5830 · verified · axioms `propext`
 
 ```lean
-theorem gradient_table:∀ (c:Fin 128) (j:Fin 3),∀ e ∈ edgeShifts,
-    dot (row4 c j) e ≤ 4*(variation (activeRay c j):ℤ)
+OpenMath.A299896.BarTable.gradient_table (c : Fin 128) (j : Fin 3) (e : BarData.Vec) :
+  e ∈ BarTable.edgeShifts → BarData.dot (BarData.row4 c j) e ≤ 4 * ↑(BarData.variation (BarData.activeRay c j))
 ```
 
-- `edge_displacement` · line 5833 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edge_displacement` · line 5833 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_displacement {x y:Vertex} (h:bar.Adj x y):x.2 - y.2 ∈ edgeShifts
+OpenMath.A299896.BarTable.edge_displacement {x y : Vertex} (h : bar.Adj x y) : x.2 - y.2 ∈ BarTable.edgeShifts
 ```
 
-- `le_walk_length_add` · line 5838 · unverified · axioms unavailable
+- `OpenMath.A299896.le_walk_length_add.{u_1}` · line 5838 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem le_walk_length_add (edge:∀ {u v},G.Adj u v → D u ≤ D v+1)
-    {x y:V} (p:G.Walk x y):D x ≤ p.length+D y
+OpenMath.A299896.le_walk_length_add.{u_1} {V : Type u_1} {G : SimpleGraph V} {D : V → ℕ}
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) {x y : V} (p : G.Walk x y) : D x ≤ p.length + D y
 ```
 
-- `exists_walk_to_root_of_descent` · line 5846 · unverified · axioms unavailable
+- `OpenMath.A299896.exists_walk_to_root_of_descent` · line 5846 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_walk_to_root_of_descent (zero:D root=0)
-    (predecessor:∀ x,x ≠ root → ∃ y,G.Adj x y ∧ D x=D y+1) (x:V) :
-    ∃ p:G.Walk x root,p.length=D x
+OpenMath.A299896.exists_walk_to_root_of_descent.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (zero : D root = 0) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1) (x : V) : ∃ p, p.length = D x
 ```
 
-- `edist_eq_of_bellman` · line 5866 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman` · line 5866 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_of_bellman (zero:D root=0)
-    (edge:∀ {u v},G.Adj u v → D u ≤ D v+1)
-    (predecessor:∀ x,x ≠ root → ∃ y,G.Adj x y ∧ D x=D y+1) (x:V) :
-    G.edist root x=D x
+OpenMath.A299896.edist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-- `dist_eq_of_bellman` · line 5877 · unverified · axioms unavailable
+- `OpenMath.A299896.dist_eq_of_bellman` · line 5877 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dist_eq_of_bellman (zero:D root=0)
-    (edge:∀ {u v},G.Adj u v → D u ≤ D v+1)
-    (predecessor:∀ x,x ≠ root → ∃ y,G.Adj x y ∧ D x=D y+1) (x:V) :
-    G.dist root x=D x
+OpenMath.A299896.dist_eq_of_bellman.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ} (zero : D root = 0)
+  (edge : ∀ {u v : V}, G.Adj u v → D u ≤ D v + 1) (predecessor : ∀ (x : V), x ≠ root → ∃ y, G.Adj x y ∧ D x = D y + 1)
+  (x : V) : G.dist root x = D x
 ```
 
-- `edist_eq_of_bellman_core` · line 5885 · unverified · axioms unavailable
+- `OpenMath.A299896.edist_eq_of_bellman_core` · line 5885 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_of_bellman_core (core:V → Prop) (rank:V → ℕ)
-    (zero:D root=0) (checked:∀ x,core x → BellmanAt G root D x)
-    (reduce:∀ x,¬ core x → ∃ (shift:V ≃ V) (k:ℕ),
-      rank (shift x) < rank x ∧ shift x ≠ root ∧
-      D x=D (shift x)+k ∧
-      (∀ y,G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧
-      (∀ y,G.Adj x y → D y=D (shift y)+k)) (x:V) :
-    G.edist root x=D x
+OpenMath.A299896.edist_eq_of_bellman_core.{u_1} {V : Type u_1} {G : SimpleGraph V} {root : V} {D : V → ℕ}
+  (core : V → Prop) (rank : V → ℕ) (zero : D root = 0) (checked : ∀ (x : V), core x → BellmanAt G root D x)
+  (reduce :
+    ∀ (x : V),
+      ¬core x →
+        ∃ shift k,
+          rank (shift x) < rank x ∧
+            shift x ≠ root ∧
+              D x = D (shift x) + k ∧
+                (∀ (y : V), G.Adj x y ↔ G.Adj (shift x) (shift y)) ∧ ∀ (y : V), G.Adj x y → D y = D (shift y) + k)
+  (x : V) : G.edist root x = ↑(D x)
 ```
 
-- `zero_of_local` · line 5922 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.zero_of_local` · line 5922 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-private theorem zero_of_local {x:Vertex} (he:x=origin)
-    (h:localOK x.2 x.1=true):vertexValue x=0
+OpenMath.A299896.BarTable.zero_of_local {x : Vertex} (he : x = OMA.S_oeis_a299896.origin)
+  (h : BarTable.localOK x.2 x.1 = true) : BarTable.vertexValue x = 0
 ```
 
-- `bellmanAt_of_localOK` · line 5927 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.bellmanAt_of_localOK` · line 5927 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem bellmanAt_of_localOK (x:Vertex) (h:localOK x.2 x.1=true) :
-    BellmanAt bar origin vertexValue x
+OpenMath.A299896.BarTable.bellmanAt_of_localOK (x : Vertex) (h : BarTable.localOK x.2 x.1 = true) :
+  BellmanAt bar OMA.S_oeis_a299896.origin BarTable.vertexValue x
 ```
 
-- `edist_eq_distance_of_coreAt` · line 5959 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance_of_coreAt` · line 5959 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_distance_of_coreAt
-    (F:RationalFan (Fin 66) (Fin 128) Vec) (M:ChartModel F) (L:ℕ) (hL:2 ≤ L)
-    (variation_bound:∀ x y:Vertex,bar.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ variation i)
-    (checked:∀ p,F.coreAt L (fun i=>variation i) p → cellOK p=true) (x:Vertex) :
-    bar.edist origin x=distance x.2 x.1
+OpenMath.A299896.BarTable.edist_eq_distance_of_coreAt (F : RationalFan (Fin 66) (Fin 128) BarData.Vec)
+  (M : BarData.ChartModel F) (L : ℕ) (hL : 2 ≤ L)
+  (variation_bound :
+    ∀ (x y : Vertex), bar.Adj x y → ∀ (i : Fin 66), F.coord x.2 i - F.coord y.2 i ≤ ↑(BarData.variation i))
+  (checked : ∀ (p : BarData.Vec), F.coreAt L (fun i => ↑(BarData.variation i)) p → BarTable.cellOK p = true)
+  (x : Vertex) : bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `edist_eq_distance_of_core` · line 5987 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance_of_core` · line 5987 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_distance_of_core
-    (F:RationalFan (Fin 66) (Fin 128) Vec) (M:ChartModel F)
-    (variation_bound:∀ x y:Vertex,bar.Adj x y → ∀ i,
-      F.coord x.2 i - F.coord y.2 i ≤ variation i)
-    (checked:∀ p,(fold p).2.2=true → cellOK p=true) (x:Vertex) :
-    bar.edist origin x=distance x.2 x.1
+OpenMath.A299896.BarTable.edist_eq_distance_of_core (F : RationalFan (Fin 66) (Fin 128) BarData.Vec)
+  (M : BarData.ChartModel F)
+  (variation_bound :
+    ∀ (x y : Vertex), bar.Adj x y → ∀ (i : Fin 66), F.coord x.2 i - F.coord y.2 i ≤ ↑(BarData.variation i))
+  (checked : ∀ (p : BarData.Vec), (BarData.fold p).2.2 = true → BarTable.cellOK p = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `edge_coordinate_drop` · line 6000 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edge_coordinate_drop` · line 6000 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_coordinate_drop (x y:Vertex) (h:bar.Adj x y) (i:Fin 66) :
-    fan.coord x.2 i - fan.coord y.2 i ≤ variation i
+OpenMath.A299896.BarTable.edge_coordinate_drop (x y : Vertex) (h : bar.Adj x y) (i : Fin 66) :
+  BarData.fan.coord x.2 i - BarData.fan.coord y.2 i ≤ ↑(BarData.variation i)
 ```
 
-- `edist_eq_distance` · line 6012 · unverified · axioms unavailable
+- `OpenMath.A299896.BarTable.edist_eq_distance` · line 6012 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edist_eq_distance
-    (checked:∀ p,(fold p).2.2=true → cellOK p=true) (x:Vertex) :
-    bar.edist origin x=distance x.2 x.1
+OpenMath.A299896.BarTable.edist_eq_distance
+  (checked : ∀ (p : BarData.Vec), (BarData.fold p).2.2 = true → BarTable.cellOK p = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `shifted_eq` · line 6281 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.shifted_eq` · line 6281 · verified · axioms `propext`
 
 ```lean
-private theorem shifted_eq (p e:Vec):shifted p e=p+e
+OpenMath.A299896.Quick.shifted_eq (p e : BarData.Vec) : Quick.shifted p e = p + e
 ```
 
-- `quickAt_eq` · line 6293 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.quickAt_eq
+` · line 6293 · verified · axioms `propext`
 
 ```lean
-private theorem quickAt_eq (hval:∀ p (s:Fin 48),val s.val (row p)=distance p s)
-    (p:Vec) (s:Fin 48):quickAt p s=localOK p s
+OpenMath.A299896.Quick.quickAt_eq
+  (hval : ∀ (p : BarData.Vec) (s : Fin 48), Quick.val (↑s) (Quick.row p) = BarTable.distance p s) (p : BarData.Vec)
+  (s : Fin 48) : Quick.quickAt p s = BarTable.localOK p s
 ```
 
-- `all_labels` · line 6302 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.all_labels` · line 6302 · verified · axioms `propext`
 
 ```lean
-private theorem all_labels:List.finRange 48=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]
+OpenMath.A299896.Quick.all_labels :
+  List.finRange 48 =
+    have y :=
+      have y :=
+        have y := [42, 43, 44, 45, 46, 47];
+        36 :: 37 :: 38 :: 39 :: 40 :: 41 :: y;
+      have y := 30 :: 31 :: 32 :: 33 :: 34 :: 35 :: y;
+      24 :: 25 :: 26 :: 27 :: 28 :: 29 :: y;
+    have y :=
+      have y := 18 :: 19 :: 20 :: 21 :: 22 :: 23 :: y;
+      12 :: 13 :: 14 :: 15 :: 16 :: 17 :: y;
+    have y := 6 :: 7 :: 8 :: 9 :: 10 :: 11 :: y;
+    0 :: 1 :: 2 :: 3 :: 4 :: 5 :: y
 ```
 
-- `fold_checks` · line 6305 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.fold_checks.{u_1}` · line 6305 · verified · axioms `propext`
 
 ```lean
-private theorem fold_checks {α:Type*} (f:α → Bool) (l:List α) (start:Bool) :
-    l.foldl (fun b x=>b && f x) start=(start && l.all f)
+OpenMath.A299896.Quick.fold_checks.{u_1} {α : Type u_1} (f : α → Bool) (l : List α) (start : Bool) :
+  List.foldl (fun b x => b && f x) start l = (start && l.all f)
 ```
 
-- `check_eq_all` · line 6312 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.check_eq_all` · line 6312 · verified · axioms `propext`
 
 ```lean
-private theorem check_eq_all (p:Vec):check p=(List.finRange 48).all (quickAt p)
+OpenMath.A299896.Quick.check_eq_all (p : BarData.Vec) : Quick.check p = (List.finRange 48).all (Quick.quickAt p)
 ```
 
-- `check_eq_cellOK` · line 6317 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.check_eq_cellOK` · line 6317 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq_cellOK (hval:∀ p (s:Fin 48),val s.val (row p)=distance p s)
-    (p:Vec):check p=cellOK p
+OpenMath.A299896.Quick.check_eq_cellOK
+  (hval : ∀ (p : BarData.Vec) (s : Fin 48), Quick.val (↑s) (Quick.row p) = BarTable.distance p s) (p : BarData.Vec) :
+  Quick.check p = BarTable.cellOK p
 ```
 
-- `model_eq` · line 6334 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.model_eq` · line 6334 · verified · axioms `propext`
 
 ```lean
-private theorem model_eq :
-    ∀ c:Fin 128,model c.val=(canonicalAxis c 0,canonicalAxis c 1,canonicalAxis c 2)
+OpenMath.A299896.Quick.model_eq (c : Fin 128) :
+  Quick.model ↑c = (Quick.canonicalAxis c 0, Quick.canonicalAxis c 1, Quick.canonicalAxis c 2)
 ```
 
-- `offset_eq` · line 6339 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.offset_eq` · line 6339 · verified · axioms none
 
 ```lean
-private theorem offset_eq:∀ i:Fin 512,
-    FastBarTable.offsets i=BarTable.offsets[i.val]?.getD 0
+OpenMath.A299896.Quick.offset_eq (i : Fin 512) : FastBarTable.offsets ↑i = BarTable.offsets[↑i]?.getD 0
 ```
 
-- `localFold_eq_foldIn` · line 6344 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.localFold_eq_foldIn` · line 6344 · verified · axioms `propext`
 
 ```lean
-theorem localFold_eq_foldIn (p:Vec) :
-    localFold p=foldIn (FastChart.locate p) p
+OpenMath.A299896.Quick.localFold_eq_foldIn (p : BarData.Vec) : Quick.localFold p = BarData.foldIn (FastChart.locate p) p
 ```
 
-- `row_value` · line 6352 · unverified · axioms unavailable
+- `OpenMath.A299896.Quick.row_value` · line 6352 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem row_value {F:RationalFan (Fin 66) (Fin 128) Vec} (M:ChartModel F)
-    (p:Vec) (s:Fin 48):val s.val (row p)=BarTable.distance p s
+OpenMath.A299896.Quick.row_value {F : RationalFan (Fin 66) (Fin 128) BarData.Vec} (M : BarData.ChartModel F)
+  (p : BarData.Vec) (s : Fin 48) : Quick.val (↑s) (Quick.row p) = BarTable.distance p s
 ```
 
-- `metric_of_scan` · line 6367 · unverified · axioms unavailable
+- `OpenMath.A299896.metric_of_scan` · line 6367 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem metric_of_scan
-    (scan:∀ c,CoreScan.checkCone Quick.check c=true) (x:Vertex) :
-    bar.edist origin x=BarTable.distance x.2 x.1
+OpenMath.A299896.metric_of_scan (scan : ∀ (c : Fin 128), CoreScan.checkCone Quick.check c = true) (x : Vertex) :
+  bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `metric_of_tight_scan` · line 6374 · unverified · axioms unavailable
+- `OpenMath.A299896.metric_of_tight_scan` · line 6374 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem metric_of_tight_scan
-    (scan:∀ c,CoreScan.checkConeAt 2 Quick.check c=true) (x:Vertex) :
-    bar.edist origin x=BarTable.distance x.2 x.1
+OpenMath.A299896.metric_of_tight_scan (scan : ∀ (c : Fin 128), CoreScan.checkConeAt 2 Quick.check c = true)
+  (x : Vertex) : bar.edist OMA.S_oeis_a299896.origin x = ↑(BarTable.distance x.2 x.1)
 ```
 
-- `all_points` · line 6398 · unverified · axioms unavailable
+- `OpenMath.A299896.Cached.all_points` · line 6398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_points (bound:ℕ) (ok:Vec → Bool) (c:Fin 128) :
-    (points bound c).all ok=checkConeAt bound ok c
+OpenMath.A299896.Cached.all_points (bound : ℕ) (ok : BarData.Vec → Bool) (c : Fin 128) :
+  (Cached.points bound c).all ok = CoreScan.checkConeAt bound ok c
 ```
 
-- `withNat_eq` · line 6428 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.withNat_eq` · line 6428 · verified · axioms none
 
 ```lean
-theorem withNat_eq {α:Type} (n:ℕ) (f:ℕ → α):withNat n f = f n
+OpenMath.A299896.Norm.withNat_eq {α : Type} (n : ℕ) (f : ℕ → α) : Norm.withNat n f = f n
 ```
 
-- `withInt_eq` · line 6429 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.withInt_eq` · line 6429 · verified · axioms `propext`
 
 ```lean
-theorem withInt_eq {α:Type} (n:ℤ) (f:ℤ → α):withInt n f = f n
+OpenMath.A299896.Norm.withInt_eq {α : Type} (n : ℤ) (f : ℤ → α) : Norm.withInt n f = f n
 ```
 
-- `withVec_eq` · line 6430 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.withVec_eq` · line 6430 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem withVec_eq {α:Type} (p:Vec) (f:Vec → α):withVec p f = f p
+OpenMath.A299896.Norm.withVec_eq {α : Type} (p : BarData.Vec) (f : BarData.Vec → α) : Norm.withVec p f = f p
 ```
 
-- `check_eq` · line 6485 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.check_eq` · line 6485 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem check_eq (p:Vec):check p = Quick.check p
+OpenMath.A299896.Norm.check_eq (p : BarData.Vec) : Norm.check p = Quick.check p
 ```
 
-- `all_eq` · line 6487 · unverified · axioms unavailable
+- `OpenMath.A299896.Norm.all_eq` · line 6487 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem all_eq (ps:List Vec):ps.all check = ps.all Quick.check
+OpenMath.A299896.Norm.all_eq (ps : List BarData.Vec) : ps.all Norm.check = ps.all Quick.check
 ```
 
-- `e0` · line 6500 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e0` · line 6500 · verified · axioms `propext`
 
 ```lean
-theorem e0:Cached.points 2 0=p0
+OpenMath.A299896.CoreCertificate.e0 : Cached.points 2 0 = CoreCertificate.p0
 ```
 
-- `v0` · line 6503 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v0` · line 6503 · verified · axioms `propext`
 
 ```lean
-theorem v0:p0.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v0 : CoreCertificate.p0.all Norm.check = true
 ```
 
-- `c0` · line 6505 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c0` · line 6505 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c0:CoreScan.checkConeAt 2 Quick.check (0:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c0 : CoreScan.checkConeAt 2 Quick.check 0 = true
 ```
 
-- `e1` · line 6511 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e1` · line 6511 · verified · axioms `propext`
 
 ```lean
-theorem e1:Cached.points 2 1=p1
+OpenMath.A299896.CoreCertificate.e1 : Cached.points 2 1 = CoreCertificate.p1
 ```
 
-- `v1` · line 6514 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v1` · line 6514 · verified · axioms `propext`
 
 ```lean
-theorem v1:p1.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v1 : CoreCertificate.p1.all Norm.check = true
 ```
 
-- `c1` · line 6516 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c1` · line 6516 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c1:CoreScan.checkConeAt 2 Quick.check (1:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c1 : CoreScan.checkConeAt 2 Quick.check 1 = true
 ```
 
-- `e2` · line 6522 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e2` · line 6522 · verified · axioms `propext`
 
 ```lean
-theorem e2:Cached.points 2 2=p2
+OpenMath.A299896.CoreCertificate.e2 : Cached.points 2 2 = CoreCertificate.p2
 ```
 
-- `v2` · line 6525 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v2` · line 6525 · verified · axioms `propext`
 
 ```lean
-theorem v2:p2.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v2 : CoreCertificate.p2.all Norm.check = true
 ```
 
-- `c2` · line 6527 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c2` · line 6527 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c2:CoreScan.checkConeAt 2 Quick.check (2:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c2 : CoreScan.checkConeAt 2 Quick.check 2 = true
 ```
 
-- `e3` · line 6533 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e3` · line 6533 · verified · axioms `propext`
 
 ```lean
-theorem e3:Cached.points 2 3=p3
+OpenMath.A299896.CoreCertificate.e3 : Cached.points 2 3 = CoreCertificate.p3
 ```
 
-- `v3` · line 6536 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v3` · line 6536 · verified · axioms `propext`
 
 ```lean
-theorem v3:p3.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v3 : CoreCertificate.p3.all Norm.check = true
 ```
 
-- `c3` · line 6538 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c3` · line 6538 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c3:CoreScan.checkConeAt 2 Quick.check (3:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c3 : CoreScan.checkConeAt 2 Quick.check 3 = true
 ```
 
-- `e4` · line 6544 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e4` · line 6544 · verified · axioms `propext`
 
 ```lean
-theorem e4:Cached.points 2 4=p4
+OpenMath.A299896.CoreCertificate.e4 : Cached.points 2 4 = CoreCertificate.p4
 ```
 
-- `v4` · line 6547 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v4` · line 6547 · verified · axioms `propext`
 
 ```lean
-theorem v4:p4.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v4 : CoreCertificate.p4.all Norm.check = true
 ```
 
-- `c4` · line 6549 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c4` · line 6549 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c4:CoreScan.checkConeAt 2 Quick.check (4:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c4 : CoreScan.checkConeAt 2 Quick.check 4 = true
 ```
 
-- `e5` · line 6555 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e5` · line 6555 · verified · axioms `propext`
 
 ```lean
-theorem e5:Cached.points 2 5=p5
+OpenMath.A299896.CoreCertificate.e5 : Cached.points 2 5 = CoreCertificate.p5
 ```
 
-- `v5` · line 6558 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v5` · line 6558 · verified · axioms `propext`
 
 ```lean
-theorem v5:p5.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v5 : CoreCertificate.p5.all Norm.check = true
 ```
 
-- `c5` · line 6560 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c5` · line 6560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c5:CoreScan.checkConeAt 2 Quick.check (5:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c5 : CoreScan.checkConeAt 2 Quick.check 5 = true
 ```
 
-- `e6` · line 6566 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e6` · line 6566 · verified · axioms `propext`
 
 ```lean
-theorem e6:Cached.points 2 6=p6
+OpenMath.A299896.CoreCertificate.e6 : Cached.points 2 6 = CoreCertificate.p6
 ```
 
-- `v6` · line 6569 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v6` · line 6569 · verified · axioms `propext`
 
 ```lean
-theorem v6:p6.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v6 : CoreCertificate.p6.all Norm.check = true
 ```
 
-- `c6` · line 6571 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c6` · line 6571 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c6:CoreScan.checkConeAt 2 Quick.check (6:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c6 : CoreScan.checkConeAt 2 Quick.check 6 = true
 ```
 
-- `e7` · line 6577 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e7` · line 6577 · verified · axioms `propext`
 
 ```lean
-theorem e7:Cached.points 2 7=p7
+OpenMath.A299896.CoreCertificate.e7 : Cached.points 2 7 = CoreCertificate.p7
 ```
 
-- `v7` · line 6580 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v7` · line 6580 · verified · axioms `propext`
 
 ```lean
-theorem v7:p7.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v7 : CoreCertificate.p7.all Norm.check = true
 ```
 
-- `c7` · line 6582 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c7` · line 6582 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c7:CoreScan.checkConeAt 2 Quick.check (7:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c7 : CoreScan.checkConeAt 2 Quick.check 7 = true
 ```
 
-- `e8` · line 6588 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e8` · line 6588 · verified · axioms `propext`
 
 ```lean
-theorem e8:Cached.points 2 8=p8
+OpenMath.A299896.CoreCertificate.e8 : Cached.points 2 8 = CoreCertificate.p8
 ```
 
-- `v8` · line 6591 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v8` · line 6591 · verified · axioms `propext`
 
 ```lean
-theorem v8:p8.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v8 : CoreCertificate.p8.all Norm.check = true
 ```
 
-- `c8` · line 6593 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c8` · line 6593 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c8:CoreScan.checkConeAt 2 Quick.check (8:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c8 : CoreScan.checkConeAt 2 Quick.check 8 = true
 ```
 
-- `e9` · line 6599 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e9` · line 6599 · verified · axioms `propext`
 
 ```lean
-theorem e9:Cached.points 2 9=p9
+OpenMath.A299896.CoreCertificate.e9 : Cached.points 2 9 = CoreCertificate.p9
 ```
 
-- `v9` · line 6602 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v9` · line 6602 · verified · axioms `propext`
 
 ```lean
-theorem v9:p9.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v9 : CoreCertificate.p9.all Norm.check = true
 ```
 
-- `c9` · line 6604 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c9` · line 6604 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c9:CoreScan.checkConeAt 2 Quick.check (9:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c9 : CoreScan.checkConeAt 2 Quick.check 9 = true
 ```
 
-- `e10` · line 6610 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e10` · line 6610 · verified · axioms `propext`
 
 ```lean
-theorem e10:Cached.points 2 10=p10
+OpenMath.A299896.CoreCertificate.e10 : Cached.points 2 10 = CoreCertificate.p10
 ```
 
-- `v10` · line 6613 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v10` · line 6613 · verified · axioms `propext`
 
 ```lean
-theorem v10:p10.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v10 : CoreCertificate.p10.all Norm.check = true
 ```
 
-- `c10` · line 6615 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c10` · line 6615 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c10:CoreScan.checkConeAt 2 Quick.check (10:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c10 : CoreScan.checkConeAt 2 Quick.check 10 = true
 ```
 
-- `e11` · line 6621 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e11` · line 6621 · verified · axioms `propext`
 
 ```lean
-theorem e11:Cached.points 2 11=p11
+OpenMath.A299896.CoreCertificate.e11 : Cached.points 2 11 = CoreCertificate.p11
 ```
 
-- `v11` · line 6624 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v11` · line 6624 · verified · axioms `propext`
 
 ```lean
-theorem v11:p11.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v11 : CoreCertificate.p11.all Norm.check = true
 ```
 
-- `c11` · line 6626 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c11` · line 6626 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c11:CoreScan.checkConeAt 2 Quick.check (11:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c11 : CoreScan.checkConeAt 2 Quick.check 11 = true
 ```
 
-- `e12` · line 6632 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e12` · line 6632 · verified · axioms `propext`
 
 ```lean
-theorem e12:Cached.points 2 12=p12
+OpenMath.A299896.CoreCertificate.e12 : Cached.points 2 12 = CoreCertificate.p12
 ```
 
-- `v12` · line 6635 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v12` · line 6635 · verified · axioms `propext`
 
 ```lean
-theorem v12:p12.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v12 : CoreCertificate.p12.all Norm.check = true
 ```
 
-- `c12` · line 6637 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c12` · line 6637 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c12:CoreScan.checkConeAt 2 Quick.check (12:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c12 : CoreScan.checkConeAt 2 Quick.check 12 = true
 ```
 
-- `e13` · line 6643 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e13` · line 6643 · verified · axioms `propext`
 
 ```lean
-theorem e13:Cached.points 2 13=p13
+OpenMath.A299896.CoreCertificate.e13 : Cached.points 2 13 = CoreCertificate.p13
 ```
 
-- `v13` · line 6646 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v13` · line 6646 · verified · axioms `propext`
 
 ```lean
-theorem v13:p13.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v13 : CoreCertificate.p13.all Norm.check = true
 ```
 
-- `c13` · line 6648 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c13` · line 6648 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c13:CoreScan.checkConeAt 2 Quick.check (13:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c13 : CoreScan.checkConeAt 2 Quick.check 13 = true
 ```
 
-- `e14` · line 6654 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e14` · line 6654 · verified · axioms `propext`
 
 ```lean
-theorem e14:Cached.points 2 14=p14
+OpenMath.A299896.CoreCertificate.e14 : Cached.points 2 14 = CoreCertificate.p14
 ```
 
-- `v14` · line 6657 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v14` · line 6657 · verified · axioms `propext`
 
 ```lean
-theorem v14:p14.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v14 : CoreCertificate.p14.all Norm.check = true
 ```
 
-- `c14` · line 6659 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c14` · line 6659 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c14:CoreScan.checkConeAt 2 Quick.check (14:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c14 : CoreScan.checkConeAt 2 Quick.check 14 = true
 ```
 
-- `e15` · line 6665 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e15` · line 6665 · verified · axioms `propext`
 
 ```lean
-theorem e15:Cached.points 2 15=p15
+OpenMath.A299896.CoreCertificate.e15 : Cached.points 2 15 = CoreCertificate.p15
 ```
 
-- `v15` · line 6668 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v15` · line 6668 · verified · axioms `propext`
 
 ```lean
-theorem v15:p15.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v15 : CoreCertificate.p15.all Norm.check = true
 ```
 
-- `c15` · line 6670 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c15` · line 6670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c15:CoreScan.checkConeAt 2 Quick.check (15:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c15 : CoreScan.checkConeAt 2 Quick.check 15 = true
 ```
 
-- `e16` · line 6676 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e16` · line 6676 · verified · axioms `propext`
 
 ```lean
-theorem e16:Cached.points 2 16=p16
+OpenMath.A299896.CoreCertificate.e16 : Cached.points 2 16 = CoreCertificate.p16
 ```
 
-- `v16` · line 6679 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v16` · line 6679 · verified · axioms `propext`
 
 ```lean
-theorem v16:p16.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v16 : CoreCertificate.p16.all Norm.check = true
 ```
 
-- `c16` · line 6681 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c16` · line 6681 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c16:CoreScan.checkConeAt 2 Quick.check (16:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c16 : CoreScan.checkConeAt 2 Quick.check 16 = true
 ```
 
-- `e17` · line 6687 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e17` · line 6687 · verified · axioms `propext`
 
 ```lean
-theorem e17:Cached.points 2 17=p17
+OpenMath.A299896.CoreCertificate.e17 : Cached.points 2 17 = CoreCertificate.p17
 ```
 
-- `v17` · line 6690 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v17` · line 6690 · verified · axioms `propext`
 
 ```lean
-theorem v17:p17.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v17 : CoreCertificate.p17.all Norm.check = true
 ```
 
-- `c17` · line 6692 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c17` · line 6692 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c17:CoreScan.checkConeAt 2 Quick.check (17:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c17 : CoreScan.checkConeAt 2 Quick.check 17 = true
 ```
 
-- `e18` · line 6698 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e18` · line 6698 · verified · axioms `propext`
 
 ```lean
-theorem e18:Cached.points 2 18=p18
+OpenMath.A299896.CoreCertificate.e18 : Cached.points 2 18 = CoreCertificate.p18
 ```
 
-- `v18` · line 6701 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v18` · line 6701 · verified · axioms `propext`
 
 ```lean
-theorem v18:p18.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v18 : CoreCertificate.p18.all Norm.check = true
 ```
 
-- `c18` · line 6703 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c18` · line 6703 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c18:CoreScan.checkConeAt 2 Quick.check (18:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c18 : CoreScan.checkConeAt 2 Quick.check 18 = true
 ```
 
-- `e19` · line 6709 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e19` · line 6709 · verified · axioms `propext`
 
 ```lean
-theorem e19:Cached.points 2 19=p19
+OpenMath.A299896.CoreCertificate.e19 : Cached.points 2 19 = CoreCertificate.p19
 ```
 
-- `v19` · line 6712 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v19` · line 6712 · verified · axioms `propext`
 
 ```lean
-theorem v19:p19.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v19 : CoreCertificate.p19.all Norm.check = true
 ```
 
-- `c19` · line 6714 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c19` · line 6714 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c19:CoreScan.checkConeAt 2 Quick.check (19:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c19 : CoreScan.checkConeAt 2 Quick.check 19 = true
 ```
 
-- `e20` · line 6720 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e20` · line 6720 · verified · axioms `propext`
 
 ```lean
-theorem e20:Cached.points 2 20=p20
+OpenMath.A299896.CoreCertificate.e20 : Cached.points 2 20 = CoreCertificate.p20
 ```
 
-- `v20` · line 6723 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v20` · line 6723 · verified · axioms `propext`
 
 ```lean
-theorem v20:p20.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v20 : CoreCertificate.p20.all Norm.check = true
 ```
 
-- `c20` · line 6725 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c20` · line 6725 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c20:CoreScan.checkConeAt 2 Quick.check (20:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c20 : CoreScan.checkConeAt 2 Quick.check 20 = true
 ```
 
-- `e21` · line 6731 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e21` · line 6731 · verified · axioms `propext`
 
 ```lean
-theorem e21:Cached.points 2 21=p21
+OpenMath.A299896.CoreCertificate.e21 : Cached.points 2 21 = CoreCertificate.p21
 ```
 
-- `v21` · line 6734 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v21` · line 6734 · verified · axioms `propext`
 
 ```lean
-theorem v21:p21.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v21 : CoreCertificate.p21.all Norm.check = true
 ```
 
-- `c21` · line 6736 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c21` · line 6736 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c21:CoreScan.checkConeAt 2 Quick.check (21:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c21 : CoreScan.checkConeAt 2 Quick.check 21 = true
 ```
 
-- `e22` · line 6742 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e22` · line 6742 · verified · axioms `propext`
 
 ```lean
-theorem e22:Cached.points 2 22=p22
+OpenMath.A299896.CoreCertificate.e22 : Cached.points 2 22 = CoreCertificate.p22
 ```
 
-- `v22` · line 6745 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v22` · line 6745 · verified · axioms `propext`
 
 ```lean
-theorem v22:p22.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v22 : CoreCertificate.p22.all Norm.check = true
 ```
 
-- `c22` · line 6747 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c22` · line 6747 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c22:CoreScan.checkConeAt 2 Quick.check (22:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c22 : CoreScan.checkConeAt 2 Quick.check 22 = true
 ```
 
-- `e23` · line 6753 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e23` · line 6753 · verified · axioms `propext`
 
 ```lean
-theorem e23:Cached.points 2 23=p23
+OpenMath.A299896.CoreCertificate.e23 : Cached.points 2 23 = CoreCertificate.p23
 ```
 
-- `v23` · line 6756 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v23` · line 6756 · verified · axioms `propext`
 
 ```lean
-theorem v23:p23.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v23 : CoreCertificate.p23.all Norm.check = true
 ```
 
-- `c23` · line 6758 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c23` · line 6758 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c23:CoreScan.checkConeAt 2 Quick.check (23:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c23 : CoreScan.checkConeAt 2 Quick.check 23 = true
 ```
 
-- `e24` · line 6764 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e24` · line 6764 · verified · axioms `propext`
 
 ```lean
-theorem e24:Cached.points 2 24=p24
+OpenMath.A299896.CoreCertificate.e24 : Cached.points 2 24 = CoreCertificate.p24
 ```
 
-- `v24` · line 6767 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v24` · line 6767 · verified · axioms `propext`
 
 ```lean
-theorem v24:p24.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v24 : CoreCertificate.p24.all Norm.check = true
 ```
 
-- `c24` · line 6769 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c24` · line 6769 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c24:CoreScan.checkConeAt 2 Quick.check (24:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c24 : CoreScan.checkConeAt 2 Quick.check 24 = true
 ```
 
-- `e25` · line 6775 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e25` · line 6775 · verified · axioms `propext`
 
 ```lean
-theorem e25:Cached.points 2 25=p25
+OpenMath.A299896.CoreCertificate.e25 : Cached.points 2 25 = CoreCertificate.p25
 ```
 
-- `v25` · line 6778 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v25` · line 6778 · verified · axioms `propext`
 
 ```lean
-theorem v25:p25.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v25 : CoreCertificate.p25.all Norm.check = true
 ```
 
-- `c25` · line 6780 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c25` · line 6780 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c25:CoreScan.checkConeAt 2 Quick.check (25:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c25 : CoreScan.checkConeAt 2 Quick.check 25 = true
 ```
 
-- `e26` · line 6786 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e26` · line 6786 · verified · axioms `propext`
 
 ```lean
-theorem e26:Cached.points 2 26=p26
+OpenMath.A299896.CoreCertificate.e26 : Cached.points 2 26 = CoreCertificate.p26
 ```
 
-- `v26` · line 6789 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v26` · line 6789 · verified · axioms `propext`
 
 ```lean
-theorem v26:p26.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v26 : CoreCertificate.p26.all Norm.check = true
 ```
 
-- `c26` · line 6791 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c26` · line 6791 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c26:CoreScan.checkConeAt 2 Quick.check (26:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c26 : CoreScan.checkConeAt 2 Quick.check 26 = true
 ```
 
-- `e27` · line 6797 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e27` · line 6797 · verified · axioms `propext`
 
 ```lean
-theorem e27:Cached.points 2 27=p27
+OpenMath.A299896.CoreCertificate.e27 : Cached.points 2 27 = CoreCertificate.p27
 ```
 
-- `v27` · line 6800 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v27` · line 6800 · verified · axioms `propext`
 
 ```lean
-theorem v27:p27.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v27 : CoreCertificate.p27.all Norm.check = true
 ```
 
-- `c27` · line 6802 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c27` · line 6802 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c27:CoreScan.checkConeAt 2 Quick.check (27:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c27 : CoreScan.checkConeAt 2 Quick.check 27 = true
 ```
 
-- `e28` · line 6808 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e28` · line 6808 · verified · axioms `propext`
 
 ```lean
-theorem e28:Cached.points 2 28=p28
+OpenMath.A299896.CoreCertificate.e28 : Cached.points 2 28 = CoreCertificate.p28
 ```
 
-- `v28` · line 6811 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v28` · line 6811 · verified · axioms `propext`
 
 ```lean
-theorem v28:p28.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v28 : CoreCertificate.p28.all Norm.check = true
 ```
 
-- `c28` · line 6813 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c28` · line 6813 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c28:CoreScan.checkConeAt 2 Quick.check (28:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c28 : CoreScan.checkConeAt 2 Quick.check 28 = true
 ```
 
-- `e29` · line 6819 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e29` · line 6819 · verified · axioms `propext`
 
 ```lean
-theorem e29:Cached.points 2 29=p29
+OpenMath.A299896.CoreCertificate.e29 : Cached.points 2 29 = CoreCertificate.p29
 ```
 
-- `v29` · line 6822 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v29` · line 6822 · verified · axioms `propext`
 
 ```lean
-theorem v29:p29.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v29 : CoreCertificate.p29.all Norm.check = true
 ```
 
-- `c29` · line 6824 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c29` · line 6824 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c29:CoreScan.checkConeAt 2 Quick.check (29:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c29 : CoreScan.checkConeAt 2 Quick.check 29 = true
 ```
 
-- `e30` · line 6830 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e30` · line 6830 · verified · axioms `propext`
 
 ```lean
-theorem e30:Cached.points 2 30=p30
+OpenMath.A299896.CoreCertificate.e30 : Cached.points 2 30 = CoreCertificate.p30
 ```
 
-- `v30` · line 6833 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v30` · line 6833 · verified · axioms `propext`
 
 ```lean
-theorem v30:p30.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v30 : CoreCertificate.p30.all Norm.check = true
 ```
 
-- `c30` · line 6835 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c30` · line 6835 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c30:CoreScan.checkConeAt 2 Quick.check (30:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c30 : CoreScan.checkConeAt 2 Quick.check 30 = true
 ```
 
-- `e31` · line 6841 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e31` · line 6841 · verified · axioms `propext`
 
 ```lean
-theorem e31:Cached.points 2 31=p31
+OpenMath.A299896.CoreCertificate.e31 : Cached.points 2 31 = CoreCertificate.p31
 ```
 
-- `v31` · line 6844 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v31` · line 6844 · verified · axioms `propext`
 
 ```lean
-theorem v31:p31.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v31 : CoreCertificate.p31.all Norm.check = true
 ```
 
-- `c31` · line 6846 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c31` · line 6846 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c31:CoreScan.checkConeAt 2 Quick.check (31:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c31 : CoreScan.checkConeAt 2 Quick.check 31 = true
 ```
 
-- `e32` · line 6852 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e32` · line 6852 · verified · axioms `propext`
 
 ```lean
-theorem e32:Cached.points 2 32=p32
+OpenMath.A299896.CoreCertificate.e32 : Cached.points 2 32 = CoreCertificate.p32
 ```
 
-- `v32` · line 6855 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v32` · line 6855 · verified · axioms `propext`
 
 ```lean
-theorem v32:p32.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v32 : CoreCertificate.p32.all Norm.check = true
 ```
 
-- `c32` · line 6857 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c32` · line 6857 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c32:CoreScan.checkConeAt 2 Quick.check (32:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c32 : CoreScan.checkConeAt 2 Quick.check 32 = true
 ```
 
-- `e33` · line 6863 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e33` · line 6863 · verified · axioms `propext`
 
 ```lean
-theorem e33:Cached.points 2 33=p33
+OpenMath.A299896.CoreCertificate.e33 : Cached.points 2 33 = CoreCertificate.p33
 ```
 
-- `v33` · line 6866 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v33` · line 6866 · verified · axioms `propext`
 
 ```lean
-theorem v33:p33.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v33 : CoreCertificate.p33.all Norm.check = true
 ```
 
-- `c33` · line 6868 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c33` · line 6868 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c33:CoreScan.checkConeAt 2 Quick.check (33:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c33 : CoreScan.checkConeAt 2 Quick.check 33 = true
 ```
 
-- `e34` · line 6874 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e34` · line 6874 · verified · axioms `propext`
 
 ```lean
-theorem e34:Cached.points 2 34=p34
+OpenMath.A299896.CoreCertificate.e34 : Cached.points 2 34 = CoreCertificate.p34
 ```
 
-- `v34` · line 6877 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v34` · line 6877 · verified · axioms `propext`
 
 ```lean
-theorem v34:p34.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v34 : CoreCertificate.p34.all Norm.check = true
 ```
 
-- `c34` · line 6879 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c34` · line 6879 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c34:CoreScan.checkConeAt 2 Quick.check (34:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c34 : CoreScan.checkConeAt 2 Quick.check 34 = true
 ```
 
-- `e35` · line 6885 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e35` · line 6885 · verified · axioms `propext`
 
 ```lean
-theorem e35:Cached.points 2 35=p35
+OpenMath.A299896.CoreCertificate.e35 : Cached.points 2 35 = CoreCertificate.p35
 ```
 
-- `v35` · line 6888 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v35` · line 6888 · verified · axioms `propext`
 
 ```lean
-theorem v35:p35.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v35 : CoreCertificate.p35.all Norm.check = true
 ```
 
-- `c35` · line 6890 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c35` · line 6890 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c35:CoreScan.checkConeAt 2 Quick.check (35:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c35 : CoreScan.checkConeAt 2 Quick.check 35 = true
 ```
 
-- `e36` · line 6896 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e36` · line 6896 · verified · axioms `propext`
 
 ```lean
-theorem e36:Cached.points 2 36=p36
+OpenMath.A299896.CoreCertificate.e36 : Cached.points 2 36 = CoreCertificate.p36
 ```
 
-- `v36` · line 6899 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v36` · line 6899 · verified · axioms `propext`
 
 ```lean
-theorem v36:p36.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v36 : CoreCertificate.p36.all Norm.check = true
 ```
 
-- `c36` · line 6901 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c36` · line 6901 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c36:CoreScan.checkConeAt 2 Quick.check (36:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c36 : CoreScan.checkConeAt 2 Quick.check 36 = true
 ```
 
-- `e37` · line 6907 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e37` · line 6907 · verified · axioms `propext`
 
 ```lean
-theorem e37:Cached.points 2 37=p37
+OpenMath.A299896.CoreCertificate.e37 : Cached.points 2 37 = CoreCertificate.p37
 ```
 
-- `v37` · line 6910 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v37` · line 6910 · verified · axioms `propext`
 
 ```lean
-theorem v37:p37.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v37 : CoreCertificate.p37.all Norm.check = true
 ```
 
-- `c37` · line 6912 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c37` · line 6912 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c37:CoreScan.checkConeAt 2 Quick.check (37:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c37 : CoreScan.checkConeAt 2 Quick.check 37 = true
 ```
 
-- `e38` · line 6918 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e38` · line 6918 · verified · axioms `propext`
 
 ```lean
-theorem e38:Cached.points 2 38=p38
+OpenMath.A299896.CoreCertificate.e38 : Cached.points 2 38 = CoreCertificate.p38
 ```
 
-- `v38` · line 6921 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v38` · line 6921 · verified · axioms `propext`
 
 ```lean
-theorem v38:p38.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v38 : CoreCertificate.p38.all Norm.check = true
 ```
 
-- `c38` · line 6923 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c38` · line 6923 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c38:CoreScan.checkConeAt 2 Quick.check (38:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c38 : CoreScan.checkConeAt 2 Quick.check 38 = true
 ```
 
-- `e39` · line 6929 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e39` · line 6929 · verified · axioms `propext`
 
 ```lean
-theorem e39:Cached.points 2 39=p39
+OpenMath.A299896.CoreCertificate.e39 : Cached.points 2 39 = CoreCertificate.p39
 ```
 
-- `v39` · line 6932 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v39` · line 6932 · verified · axioms `propext`
 
 ```lean
-theorem v39:p39.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v39 : CoreCertificate.p39.all Norm.check = true
 ```
 
-- `c39` · line 6934 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c39` · line 6934 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c39:CoreScan.checkConeAt 2 Quick.check (39:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c39 : CoreScan.checkConeAt 2 Quick.check 39 = true
 ```
 
-- `e40` · line 6940 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e40` · line 6940 · verified · axioms `propext`
 
 ```lean
-theorem e40:Cached.points 2 40=p40
+OpenMath.A299896.CoreCertificate.e40 : Cached.points 2 40 = CoreCertificate.p40
 ```
 
-- `v40` · line 6943 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v40` · line 6943 · verified · axioms `propext`
 
 ```lean
-theorem v40:p40.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v40 : CoreCertificate.p40.all Norm.check = true
 ```
 
-- `c40` · line 6945 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c40` · line 6945 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c40:CoreScan.checkConeAt 2 Quick.check (40:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c40 : CoreScan.checkConeAt 2 Quick.check 40 = true
 ```
 
-- `e41` · line 6951 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e41` · line 6951 · verified · axioms `propext`
 
 ```lean
-theorem e41:Cached.points 2 41=p41
+OpenMath.A299896.CoreCertificate.e41 : Cached.points 2 41 = CoreCertificate.p41
 ```
 
-- `v41` · line 6954 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v41` · line 6954 · verified · axioms `propext`
 
 ```lean
-theorem v41:p41.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v41 : CoreCertificate.p41.all Norm.check = true
 ```
 
-- `c41` · line 6956 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c41` · line 6956 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c41:CoreScan.checkConeAt 2 Quick.check (41:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c41 : CoreScan.checkConeAt 2 Quick.check 41 = true
 ```
 
-- `e42` · line 6962 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e42` · line 6962 · verified · axioms `propext`
 
 ```lean
-theorem e42:Cached.points 2 42=p42
+OpenMath.A299896.CoreCertificate.e42 : Cached.points 2 42 = CoreCertificate.p42
 ```
 
-- `v42` · line 6965 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v42` · line 6965 · verified · axioms `propext`
 
 ```lean
-theorem v42:p42.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v42 : CoreCertificate.p42.all Norm.check = true
 ```
 
-- `c42` · line 6967 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c42` · line 6967 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c42:CoreScan.checkConeAt 2 Quick.check (42:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c42 : CoreScan.checkConeAt 2 Quick.check 42 = true
 ```
 
-- `e43` · line 6973 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e43` · line 6973 · verified · axioms `propext`
 
 ```lean
-theorem e43:Cached.points 2 43=p43
+OpenMath.A299896.CoreCertificate.e43 : Cached.points 2 43 = CoreCertificate.p43
 ```
 
-- `v43` · line 6976 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v43` · line 6976 · verified · axioms `propext`
 
 ```lean
-theorem v43:p43.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v43 : CoreCertificate.p43.all Norm.check = true
 ```
 
-- `c43` · line 6978 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c43` · line 6978 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c43:CoreScan.checkConeAt 2 Quick.check (43:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c43 : CoreScan.checkConeAt 2 Quick.check 43 = true
 ```
 
-- `e44` · line 6984 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e44` · line 6984 · verified · axioms `propext`
 
 ```lean
-theorem e44:Cached.points 2 44=p44
+OpenMath.A299896.CoreCertificate.e44 : Cached.points 2 44 = CoreCertificate.p44
 ```
 
-- `v44` · line 6987 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v44` · line 6987 · verified · axioms `propext`
 
 ```lean
-theorem v44:p44.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v44 : CoreCertificate.p44.all Norm.check = true
 ```
 
-- `c44` · line 6989 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c44` · line 6989 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c44:CoreScan.checkConeAt 2 Quick.check (44:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c44 : CoreScan.checkConeAt 2 Quick.check 44 = true
 ```
 
-- `e45` · line 6995 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e45` · line 6995 · verified · axioms `propext`
 
 ```lean
-theorem e45:Cached.points 2 45=p45
+OpenMath.A299896.CoreCertificate.e45 : Cached.points 2 45 = CoreCertificate.p45
 ```
 
-- `v45` · line 6998 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v45` · line 6998 · verified · axioms `propext`
 
 ```lean
-theorem v45:p45.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v45 : CoreCertificate.p45.all Norm.check = true
 ```
 
-- `c45` · line 7000 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c45` · line 7000 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c45:CoreScan.checkConeAt 2 Quick.check (45:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c45 : CoreScan.checkConeAt 2 Quick.check 45 = true
 ```
 
-- `e46` · line 7006 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e46` · line 7006 · verified · axioms `propext`
 
 ```lean
-theorem e46:Cached.points 2 46=p46
+OpenMath.A299896.CoreCertificate.e46 : Cached.points 2 46 = CoreCertificate.p46
 ```
 
-- `v46` · line 7009 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v46` · line 7009 · verified · axioms `propext`
 
 ```lean
-theorem v46:p46.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v46 : CoreCertificate.p46.all Norm.check = true
 ```
 
-- `c46` · line 7011 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c46` · line 7011 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c46:CoreScan.checkConeAt 2 Quick.check (46:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c46 : CoreScan.checkConeAt 2 Quick.check 46 = true
 ```
 
-- `e47` · line 7017 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e47` · line 7017 · verified · axioms `propext`
 
 ```lean
-theorem e47:Cached.points 2 47=p47
+OpenMath.A299896.CoreCertificate.e47 : Cached.points 2 47 = CoreCertificate.p47
 ```
 
-- `v47` · line 7020 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v47` · line 7020 · verified · axioms `propext`
 
 ```lean
-theorem v47:p47.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v47 : CoreCertificate.p47.all Norm.check = true
 ```
 
-- `c47` · line 7022 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c47` · line 7022 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c47:CoreScan.checkConeAt 2 Quick.check (47:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c47 : CoreScan.checkConeAt 2 Quick.check 47 = true
 ```
 
-- `e48` · line 7028 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e48` · line 7028 · verified · axioms `propext`
 
 ```lean
-theorem e48:Cached.points 2 48=p48
+OpenMath.A299896.CoreCertificate.e48 : Cached.points 2 48 = CoreCertificate.p48
 ```
 
-- `v48` · line 7031 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v48` · line 7031 · verified · axioms `propext`
 
 ```lean
-theorem v48:p48.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v48 : CoreCertificate.p48.all Norm.check = true
 ```
 
-- `c48` · line 7033 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c48` · line 7033 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c48:CoreScan.checkConeAt 2 Quick.check (48:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c48 : CoreScan.checkConeAt 2 Quick.check 48 = true
 ```
 
-- `e49` · line 7039 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e49` · line 7039 · verified · axioms `propext`
 
 ```lean
-theorem e49:Cached.points 2 49=p49
+OpenMath.A299896.CoreCertificate.e49 : Cached.points 2 49 = CoreCertificate.p49
 ```
 
-- `v49` · line 7042 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v49` · line 7042 · verified · axioms `propext`
 
 ```lean
-theorem v49:p49.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v49 : CoreCertificate.p49.all Norm.check = true
 ```
 
-- `c49` · line 7044 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c49` · line 7044 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c49:CoreScan.checkConeAt 2 Quick.check (49:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c49 : CoreScan.checkConeAt 2 Quick.check 49 = true
 ```
 
-- `e50` · line 7050 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e50` · line 7050 · verified · axioms `propext`
 
 ```lean
-theorem e50:Cached.points 2 50=p50
+OpenMath.A299896.CoreCertificate.e50 : Cached.points 2 50 = CoreCertificate.p50
 ```
 
-- `v50` · line 7053 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v50` · line 7053 · verified · axioms `propext`
 
 ```lean
-theorem v50:p50.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v50 : CoreCertificate.p50.all Norm.check = true
 ```
 
-- `c50` · line 7055 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c50` · line 7055 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c50:CoreScan.checkConeAt 2 Quick.check (50:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c50 : CoreScan.checkConeAt 2 Quick.check 50 = true
 ```
 
-- `e51` · line 7061 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e51` · line 7061 · verified · axioms `propext`
 
 ```lean
-theorem e51:Cached.points 2 51=p51
+OpenMath.A299896.CoreCertificate.e51 : Cached.points 2 51 = CoreCertificate.p51
 ```
 
-- `v51` · line 7064 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v51` · line 7064 · verified · axioms `propext`
 
 ```lean
-theorem v51:p51.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v51 : CoreCertificate.p51.all Norm.check = true
 ```
 
-- `c51` · line 7066 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c51` · line 7066 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c51:CoreScan.checkConeAt 2 Quick.check (51:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c51 : CoreScan.checkConeAt 2 Quick.check 51 = true
 ```
 
-- `e52` · line 7072 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e52` · line 7072 · verified · axioms `propext`
 
 ```lean
-theorem e52:Cached.points 2 52=p52
+OpenMath.A299896.CoreCertificate.e52 : Cached.points 2 52 = CoreCertificate.p52
 ```
 
-- `v52` · line 7075 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v52` · line 7075 · verified · axioms `propext`
 
 ```lean
-theorem v52:p52.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v52 : CoreCertificate.p52.all Norm.check = true
 ```
 
-- `c52` · line 7077 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c52` · line 7077 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c52:CoreScan.checkConeAt 2 Quick.check (52:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c52 : CoreScan.checkConeAt 2 Quick.check 52 = true
 ```
 
-- `e53` · line 7083 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e53` · line 7083 · verified · axioms `propext`
 
 ```lean
-theorem e53:Cached.points 2 53=p53
+OpenMath.A299896.CoreCertificate.e53 : Cached.points 2 53 = CoreCertificate.p53
 ```
 
-- `v53` · line 7086 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v53` · line 7086 · verified · axioms `propext`
 
 ```lean
-theorem v53:p53.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v53 : CoreCertificate.p53.all Norm.check = true
 ```
 
-- `c53` · line 7088 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c53` · line 7088 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c53:CoreScan.checkConeAt 2 Quick.check (53:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c53 : CoreScan.checkConeAt 2 Quick.check 53 = true
 ```
 
-- `e54` · line 7094 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e54` · line 7094 · verified · axioms `propext`
 
 ```lean
-theorem e54:Cached.points 2 54=p54
+OpenMath.A299896.CoreCertificate.e54 : Cached.points 2 54 = CoreCertificate.p54
 ```
 
-- `v54` · line 7097 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v54` · line 7097 · verified · axioms `propext`
 
 ```lean
-theorem v54:p54.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v54 : CoreCertificate.p54.all Norm.check = true
 ```
 
-- `c54` · line 7099 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c54` · line 7099 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c54:CoreScan.checkConeAt 2 Quick.check (54:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c54 : CoreScan.checkConeAt 2 Quick.check 54 = true
 ```
 
-- `e55` · line 7105 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e55` · line 7105 · verified · axioms `propext`
 
 ```lean
-theorem e55:Cached.points 2 55=p55
+OpenMath.A299896.CoreCertificate.e55 : Cached.points 2 55 = CoreCertificate.p55
 ```
 
-- `v55` · line 7108 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v55` · line 7108 · verified · axioms `propext`
 
 ```lean
-theorem v55:p55.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v55 : CoreCertificate.p55.all Norm.check = true
 ```
 
-- `c55` · line 7110 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c55` · line 7110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c55:CoreScan.checkConeAt 2 Quick.check (55:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c55 : CoreScan.checkConeAt 2 Quick.check 55 = true
 ```
 
-- `e56` · line 7116 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e56` · line 7116 · verified · axioms `propext`
 
 ```lean
-theorem e56:Cached.points 2 56=p56
+OpenMath.A299896.CoreCertificate.e56 : Cached.points 2 56 = CoreCertificate.p56
 ```
 
-- `v56` · line 7119 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v56` · line 7119 · verified · axioms `propext`
 
 ```lean
-theorem v56:p56.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v56 : CoreCertificate.p56.all Norm.check = true
 ```
 
-- `c56` · line 7121 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c56` · line 7121 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c56:CoreScan.checkConeAt 2 Quick.check (56:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c56 : CoreScan.checkConeAt 2 Quick.check 56 = true
 ```
 
-- `e57` · line 7127 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e57` · line 7127 · verified · axioms `propext`
 
 ```lean
-theorem e57:Cached.points 2 57=p57
+OpenMath.A299896.CoreCertificate.e57 : Cached.points 2 57 = CoreCertificate.p57
 ```
 
-- `v57` · line 7130 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v57` · line 7130 · verified · axioms `propext`
 
 ```lean
-theorem v57:p57.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v57 : CoreCertificate.p57.all Norm.check = true
 ```
 
-- `c57` · line 7132 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c57` · line 7132 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c57:CoreScan.checkConeAt 2 Quick.check (57:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c57 : CoreScan.checkConeAt 2 Quick.check 57 = true
 ```
 
-- `e58` · line 7138 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e58` · line 7138 · verified · axioms `propext`
 
 ```lean
-theorem e58:Cached.points 2 58=p58
+OpenMath.A299896.CoreCertificate.e58 : Cached.points 2 58 = CoreCertificate.p58
 ```
 
-- `v58` · line 7141 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v58` · line 7141 · verified · axioms `propext`
 
 ```lean
-theorem v58:p58.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v58 : CoreCertificate.p58.all Norm.check = true
 ```
 
-- `c58` · line 7143 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c58` · line 7143 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c58:CoreScan.checkConeAt 2 Quick.check (58:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c58 : CoreScan.checkConeAt 2 Quick.check 58 = true
 ```
 
-- `e59` · line 7149 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e59` · line 7149 · verified · axioms `propext`
 
 ```lean
-theorem e59:Cached.points 2 59=p59
+OpenMath.A299896.CoreCertificate.e59 : Cached.points 2 59 = CoreCertificate.p59
 ```
 
-- `v59` · line 7152 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v59` · line 7152 · verified · axioms `propext`
 
 ```lean
-theorem v59:p59.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v59 : CoreCertificate.p59.all Norm.check = true
 ```
 
-- `c59` · line 7154 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c59` · line 7154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c59:CoreScan.checkConeAt 2 Quick.check (59:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c59 : CoreScan.checkConeAt 2 Quick.check 59 = true
 ```
 
-- `e60` · line 7160 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e60` · line 7160 · verified · axioms `propext`
 
 ```lean
-theorem e60:Cached.points 2 60=p60
+OpenMath.A299896.CoreCertificate.e60 : Cached.points 2 60 = CoreCertificate.p60
 ```
 
-- `v60` · line 7163 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v60` · line 7163 · verified · axioms `propext`
 
 ```lean
-theorem v60:p60.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v60 : CoreCertificate.p60.all Norm.check = true
 ```
 
-- `c60` · line 7165 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c60` · line 7165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c60:CoreScan.checkConeAt 2 Quick.check (60:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c60 : CoreScan.checkConeAt 2 Quick.check 60 = true
 ```
 
-- `e61` · line 7171 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e61` · line 7171 · verified · axioms `propext`
 
 ```lean
-theorem e61:Cached.points 2 61=p61
+OpenMath.A299896.CoreCertificate.e61 : Cached.points 2 61 = CoreCertificate.p61
 ```
 
-- `v61` · line 7174 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v61` · line 7174 · verified · axioms `propext`
 
 ```lean
-theorem v61:p61.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v61 : CoreCertificate.p61.all Norm.check = true
 ```
 
-- `c61` · line 7176 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c61` · line 7176 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c61:CoreScan.checkConeAt 2 Quick.check (61:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c61 : CoreScan.checkConeAt 2 Quick.check 61 = true
 ```
 
-- `e62` · line 7182 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e62` · line 7182 · verified · axioms `propext`
 
 ```lean
-theorem e62:Cached.points 2 62=p62
+OpenMath.A299896.CoreCertificate.e62 : Cached.points 2 62 = CoreCertificate.p62
 ```
 
-- `v62` · line 7185 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v62` · line 7185 · verified · axioms `propext`
 
 ```lean
-theorem v62:p62.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v62 : CoreCertificate.p62.all Norm.check = true
 ```
 
-- `c62` · line 7187 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c62` · line 7187 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c62:CoreScan.checkConeAt 2 Quick.check (62:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c62 : CoreScan.checkConeAt 2 Quick.check 62 = true
 ```
 
-- `e63` · line 7193 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e63` · line 7193 · verified · axioms `propext`
 
 ```lean
-theorem e63:Cached.points 2 63=p63
+OpenMath.A299896.CoreCertificate.e63 : Cached.points 2 63 = CoreCertificate.p63
 ```
 
-- `v63` · line 7196 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v63` · line 7196 · verified · axioms `propext`
 
 ```lean
-theorem v63:p63.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v63 : CoreCertificate.p63.all Norm.check = true
 ```
 
-- `c63` · line 7198 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c63` · line 7198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c63:CoreScan.checkConeAt 2 Quick.check (63:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c63 : CoreScan.checkConeAt 2 Quick.check 63 = true
 ```
 
-- `e64` · line 7204 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e64` · line 7204 · verified · axioms `propext`
 
 ```lean
-theorem e64:Cached.points 2 64=p64
+OpenMath.A299896.CoreCertificate.e64 : Cached.points 2 64 = CoreCertificate.p64
 ```
 
-- `v64` · line 7207 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v64` · line 7207 · verified · axioms `propext`
 
 ```lean
-theorem v64:p64.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v64 : CoreCertificate.p64.all Norm.check = true
 ```
 
-- `c64` · line 7209 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c64` · line 7209 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c64:CoreScan.checkConeAt 2 Quick.check (64:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c64 : CoreScan.checkConeAt 2 Quick.check 64 = true
 ```
 
-- `e65` · line 7215 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e65` · line 7215 · verified · axioms `propext`
 
 ```lean
-theorem e65:Cached.points 2 65=p65
+OpenMath.A299896.CoreCertificate.e65 : Cached.points 2 65 = CoreCertificate.p65
 ```
 
-- `v65` · line 7218 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v65` · line 7218 · verified · axioms `propext`
 
 ```lean
-theorem v65:p65.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v65 : CoreCertificate.p65.all Norm.check = true
 ```
 
-- `c65` · line 7220 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c65` · line 7220 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c65:CoreScan.checkConeAt 2 Quick.check (65:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c65 : CoreScan.checkConeAt 2 Quick.check 65 = true
 ```
 
-- `e66` · line 7226 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e66` · line 7226 · verified · axioms `propext`
 
 ```lean
-theorem e66:Cached.points 2 66=p66
+OpenMath.A299896.CoreCertificate.e66 : Cached.points 2 66 = CoreCertificate.p66
 ```
 
-- `v66` · line 7229 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v66` · line 7229 · verified · axioms `propext`
 
 ```lean
-theorem v66:p66.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v66 : CoreCertificate.p66.all Norm.check = true
 ```
 
-- `c66` · line 7231 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c66` · line 7231 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c66:CoreScan.checkConeAt 2 Quick.check (66:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c66 : CoreScan.checkConeAt 2 Quick.check 66 = true
 ```
 
-- `e67` · line 7237 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e67` · line 7237 · verified · axioms `propext`
 
 ```lean
-theorem e67:Cached.points 2 67=p67
+OpenMath.A299896.CoreCertificate.e67 : Cached.points 2 67 = CoreCertificate.p67
 ```
 
-- `v67` · line 7240 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v67` · line 7240 · verified · axioms `propext`
 
 ```lean
-theorem v67:p67.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v67 : CoreCertificate.p67.all Norm.check = true
 ```
 
-- `c67` · line 7242 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c67` · line 7242 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c67:CoreScan.checkConeAt 2 Quick.check (67:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c67 : CoreScan.checkConeAt 2 Quick.check 67 = true
 ```
 
-- `e68` · line 7248 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e68` · line 7248 · verified · axioms `propext`
 
 ```lean
-theorem e68:Cached.points 2 68=p68
+OpenMath.A299896.CoreCertificate.e68 : Cached.points 2 68 = CoreCertificate.p68
 ```
 
-- `v68` · line 7251 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v68` · line 7251 · verified · axioms `propext`
 
 ```lean
-theorem v68:p68.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v68 : CoreCertificate.p68.all Norm.check = true
 ```
 
-- `c68` · line 7253 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c68` · line 7253 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c68:CoreScan.checkConeAt 2 Quick.check (68:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c68 : CoreScan.checkConeAt 2 Quick.check 68 = true
 ```
 
-- `e69` · line 7259 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e69` · line 7259 · verified · axioms `propext`
 
 ```lean
-theorem e69:Cached.points 2 69=p69
+OpenMath.A299896.CoreCertificate.e69 : Cached.points 2 69 = CoreCertificate.p69
 ```
 
-- `v69` · line 7262 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v69` · line 7262 · verified · axioms `propext`
 
 ```lean
-theorem v69:p69.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v69 : CoreCertificate.p69.all Norm.check = true
 ```
 
-- `c69` · line 7264 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c69` · line 7264 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c69:CoreScan.checkConeAt 2 Quick.check (69:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c69 : CoreScan.checkConeAt 2 Quick.check 69 = true
 ```
 
-- `e70` · line 7270 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e70` · line 7270 · verified · axioms `propext`
 
 ```lean
-theorem e70:Cached.points 2 70=p70
+OpenMath.A299896.CoreCertificate.e70 : Cached.points 2 70 = CoreCertificate.p70
 ```
 
-- `v70` · line 7273 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v70` · line 7273 · verified · axioms `propext`
 
 ```lean
-theorem v70:p70.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v70 : CoreCertificate.p70.all Norm.check = true
 ```
 
-- `c70` · line 7275 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c70` · line 7275 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c70:CoreScan.checkConeAt 2 Quick.check (70:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c70 : CoreScan.checkConeAt 2 Quick.check 70 = true
 ```
 
-- `e71` · line 7281 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e71` · line 7281 · verified · axioms `propext`
 
 ```lean
-theorem e71:Cached.points 2 71=p71
+OpenMath.A299896.CoreCertificate.e71 : Cached.points 2 71 = CoreCertificate.p71
 ```
 
-- `v71` · line 7284 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v71` · line 7284 · verified · axioms `propext`
 
 ```lean
-theorem v71:p71.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v71 : CoreCertificate.p71.all Norm.check = true
 ```
 
-- `c71` · line 7286 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c71` · line 7286 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c71:CoreScan.checkConeAt 2 Quick.check (71:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c71 : CoreScan.checkConeAt 2 Quick.check 71 = true
 ```
 
-- `e72` · line 7292 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e72` · line 7292 · verified · axioms `propext`
 
 ```lean
-theorem e72:Cached.points 2 72=p72
+OpenMath.A299896.CoreCertificate.e72 : Cached.points 2 72 = CoreCertificate.p72
 ```
 
-- `v72` · line 7295 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v72` · line 7295 · verified · axioms `propext`
 
 ```lean
-theorem v72:p72.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v72 : CoreCertificate.p72.all Norm.check = true
 ```
 
-- `c72` · line 7297 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c72` · line 7297 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c72:CoreScan.checkConeAt 2 Quick.check (72:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c72 : CoreScan.checkConeAt 2 Quick.check 72 = true
 ```
 
-- `e73` · line 7303 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e73` · line 7303 · verified · axioms `propext`
 
 ```lean
-theorem e73:Cached.points 2 73=p73
+OpenMath.A299896.CoreCertificate.e73 : Cached.points 2 73 = CoreCertificate.p73
 ```
 
-- `v73` · line 7306 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v73` · line 7306 · verified · axioms `propext`
 
 ```lean
-theorem v73:p73.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v73 : CoreCertificate.p73.all Norm.check = true
 ```
 
-- `c73` · line 7308 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c73` · line 7308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c73:CoreScan.checkConeAt 2 Quick.check (73:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c73 : CoreScan.checkConeAt 2 Quick.check 73 = true
 ```
 
-- `e74` · line 7314 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e74` · line 7314 · verified · axioms `propext`
 
 ```lean
-theorem e74:Cached.points 2 74=p74
+OpenMath.A299896.CoreCertificate.e74 : Cached.points 2 74 = CoreCertificate.p74
 ```
 
-- `v74` · line 7317 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v74` · line 7317 · verified · axioms `propext`
 
 ```lean
-theorem v74:p74.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v74 : CoreCertificate.p74.all Norm.check = true
 ```
 
-- `c74` · line 7319 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c74` · line 7319 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c74:CoreScan.checkConeAt 2 Quick.check (74:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c74 : CoreScan.checkConeAt 2 Quick.check 74 = true
 ```
 
-- `e75` · line 7325 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e75` · line 7325 · verified · axioms `propext`
 
 ```lean
-theorem e75:Cached.points 2 75=p75
+OpenMath.A299896.CoreCertificate.e75 : Cached.points 2 75 = CoreCertificate.p75
 ```
 
-- `v75` · line 7328 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v75` · line 7328 · verified · axioms `propext`
 
 ```lean
-theorem v75:p75.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v75 : CoreCertificate.p75.all Norm.check = true
 ```
 
-- `c75` · line 7330 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c75` · line 7330 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c75:CoreScan.checkConeAt 2 Quick.check (75:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c75 : CoreScan.checkConeAt 2 Quick.check 75 = true
 ```
 
-- `e76` · line 7336 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e76` · line 7336 · verified · axioms `propext`
 
 ```lean
-theorem e76:Cached.points 2 76=p76
+OpenMath.A299896.CoreCertificate.e76 : Cached.points 2 76 = CoreCertificate.p76
 ```
 
-- `v76` · line 7339 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v76` · line 7339 · verified · axioms `propext`
 
 ```lean
-theorem v76:p76.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v76 : CoreCertificate.p76.all Norm.check = true
 ```
 
-- `c76` · line 7341 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c76` · line 7341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c76:CoreScan.checkConeAt 2 Quick.check (76:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c76 : CoreScan.checkConeAt 2 Quick.check 76 = true
 ```
 
-- `e77` · line 7347 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e77` · line 7347 · verified · axioms `propext`
 
 ```lean
-theorem e77:Cached.points 2 77=p77
+OpenMath.A299896.CoreCertificate.e77 : Cached.points 2 77 = CoreCertificate.p77
 ```
 
-- `v77` · line 7350 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v77` · line 7350 · verified · axioms `propext`
 
 ```lean
-theorem v77:p77.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v77 : CoreCertificate.p77.all Norm.check = true
 ```
 
-- `c77` · line 7352 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c77` · line 7352 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c77:CoreScan.checkConeAt 2 Quick.check (77:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c77 : CoreScan.checkConeAt 2 Quick.check 77 = true
 ```
 
-- `e78` · line 7358 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e78` · line 7358 · verified · axioms `propext`
 
 ```lean
-theorem e78:Cached.points 2 78=p78
+OpenMath.A299896.CoreCertificate.e78 : Cached.points 2 78 = CoreCertificate.p78
 ```
 
-- `v78` · line 7361 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v78` · line 7361 · verified · axioms `propext`
 
 ```lean
-theorem v78:p78.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v78 : CoreCertificate.p78.all Norm.check = true
 ```
 
-- `c78` · line 7363 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c78` · line 7363 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c78:CoreScan.checkConeAt 2 Quick.check (78:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c78 : CoreScan.checkConeAt 2 Quick.check 78 = true
 ```
 
-- `e79` · line 7369 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e79` · line 7369 · verified · axioms `propext`
 
 ```lean
-theorem e79:Cached.points 2 79=p79
+OpenMath.A299896.CoreCertificate.e79 : Cached.points 2 79 = CoreCertificate.p79
 ```
 
-- `v79` · line 7372 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v79` · line 7372 · verified · axioms `propext`
 
 ```lean
-theorem v79:p79.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v79 : CoreCertificate.p79.all Norm.check = true
 ```
 
-- `c79` · line 7374 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c79` · line 7374 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c79:CoreScan.checkConeAt 2 Quick.check (79:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c79 : CoreScan.checkConeAt 2 Quick.check 79 = true
 ```
 
-- `e80` · line 7380 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e80` · line 7380 · verified · axioms `propext`
 
 ```lean
-theorem e80:Cached.points 2 80=p80
+OpenMath.A299896.CoreCertificate.e80 : Cached.points 2 80 = CoreCertificate.p80
 ```
 
-- `v80` · line 7383 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v80` · line 7383 · verified · axioms `propext`
 
 ```lean
-theorem v80:p80.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v80 : CoreCertificate.p80.all Norm.check = true
 ```
 
-- `c80` · line 7385 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c80` · line 7385 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c80:CoreScan.checkConeAt 2 Quick.check (80:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c80 : CoreScan.checkConeAt 2 Quick.check 80 = true
 ```
 
-- `e81` · line 7391 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e81` · line 7391 · verified · axioms `propext`
 
 ```lean
-theorem e81:Cached.points 2 81=p81
+OpenMath.A299896.CoreCertificate.e81 : Cached.points 2 81 = CoreCertificate.p81
 ```
 
-- `v81` · line 7394 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v81` · line 7394 · verified · axioms `propext`
 
 ```lean
-theorem v81:p81.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v81 : CoreCertificate.p81.all Norm.check = true
 ```
 
-- `c81` · line 7396 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c81` · line 7396 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c81:CoreScan.checkConeAt 2 Quick.check (81:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c81 : CoreScan.checkConeAt 2 Quick.check 81 = true
 ```
 
-- `e82` · line 7402 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e82` · line 7402 · verified · axioms `propext`
 
 ```lean
-theorem e82:Cached.points 2 82=p82
+OpenMath.A299896.CoreCertificate.e82 : Cached.points 2 82 = CoreCertificate.p82
 ```
 
-- `v82` · line 7405 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v82` · line 7405 · verified · axioms `propext`
 
 ```lean
-theorem v82:p82.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v82 : CoreCertificate.p82.all Norm.check = true
 ```
 
-- `c82` · line 7407 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c82` · line 7407 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c82:CoreScan.checkConeAt 2 Quick.check (82:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c82 : CoreScan.checkConeAt 2 Quick.check 82 = true
 ```
 
-- `e83` · line 7413 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e83` · line 7413 · verified · axioms `propext`
 
 ```lean
-theorem e83:Cached.points 2 83=p83
+OpenMath.A299896.CoreCertificate.e83 : Cached.points 2 83 = CoreCertificate.p83
 ```
 
-- `v83` · line 7416 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v83` · line 7416 · verified · axioms `propext`
 
 ```lean
-theorem v83:p83.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v83 : CoreCertificate.p83.all Norm.check = true
 ```
 
-- `c83` · line 7418 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c83` · line 7418 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c83:CoreScan.checkConeAt 2 Quick.check (83:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c83 : CoreScan.checkConeAt 2 Quick.check 83 = true
 ```
 
-- `e84` · line 7424 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e84` · line 7424 · verified · axioms `propext`
 
 ```lean
-theorem e84:Cached.points 2 84=p84
+OpenMath.A299896.CoreCertificate.e84 : Cached.points 2 84 = CoreCertificate.p84
 ```
 
-- `v84` · line 7427 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v84` · line 7427 · verified · axioms `propext`
 
 ```lean
-theorem v84:p84.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v84 : CoreCertificate.p84.all Norm.check = true
 ```
 
-- `c84` · line 7429 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c84` · line 7429 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c84:CoreScan.checkConeAt 2 Quick.check (84:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c84 : CoreScan.checkConeAt 2 Quick.check 84 = true
 ```
 
-- `e85` · line 7435 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e85` · line 7435 · verified · axioms `propext`
 
 ```lean
-theorem e85:Cached.points 2 85=p85
+OpenMath.A299896.CoreCertificate.e85 : Cached.points 2 85 = CoreCertificate.p85
 ```
 
-- `v85` · line 7438 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v85` · line 7438 · verified · axioms `propext`
 
 ```lean
-theorem v85:p85.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v85 : CoreCertificate.p85.all Norm.check = true
 ```
 
-- `c85` · line 7440 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c85` · line 7440 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c85:CoreScan.checkConeAt 2 Quick.check (85:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c85 : CoreScan.checkConeAt 2 Quick.check 85 = true
 ```
 
-- `e86` · line 7446 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e86` · line 7446 · verified · axioms `propext`
 
 ```lean
-theorem e86:Cached.points 2 86=p86
+OpenMath.A299896.CoreCertificate.e86 : Cached.points 2 86 = CoreCertificate.p86
 ```
 
-- `v86` · line 7449 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v86` · line 7449 · verified · axioms `propext`
 
 ```lean
-theorem v86:p86.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v86 : CoreCertificate.p86.all Norm.check = true
 ```
 
-- `c86` · line 7451 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c86` · line 7451 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c86:CoreScan.checkConeAt 2 Quick.check (86:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c86 : CoreScan.checkConeAt 2 Quick.check 86 = true
 ```
 
-- `e87` · line 7457 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e87` · line 7457 · verified · axioms `propext`
 
 ```lean
-theorem e87:Cached.points 2 87=p87
+OpenMath.A299896.CoreCertificate.e87 : Cached.points 2 87 = CoreCertificate.p87
 ```
 
-- `v87` · line 7460 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v87` · line 7460 · verified · axioms `propext`
 
 ```lean
-theorem v87:p87.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v87 : CoreCertificate.p87.all Norm.check = true
 ```
 
-- `c87` · line 7462 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c87` · line 7462 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c87:CoreScan.checkConeAt 2 Quick.check (87:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c87 : CoreScan.checkConeAt 2 Quick.check 87 = true
 ```
 
-- `e88` · line 7468 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e88` · line 7468 · verified · axioms `propext`
 
 ```lean
-theorem e88:Cached.points 2 88=p88
+OpenMath.A299896.CoreCertificate.e88 : Cached.points 2 88 = CoreCertificate.p88
 ```
 
-- `v88` · line 7471 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v88` · line 7471 · verified · axioms `propext`
 
 ```lean
-theorem v88:p88.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v88 : CoreCertificate.p88.all Norm.check = true
 ```
 
-- `c88` · line 7473 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c88` · line 7473 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c88:CoreScan.checkConeAt 2 Quick.check (88:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c88 : CoreScan.checkConeAt 2 Quick.check 88 = true
 ```
 
-- `e89` · line 7479 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e89` · line 7479 · verified · axioms `propext`
 
 ```lean
-theorem e89:Cached.points 2 89=p89
+OpenMath.A299896.CoreCertificate.e89 : Cached.points 2 89 = CoreCertificate.p89
 ```
 
-- `v89` · line 7482 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v89` · line 7482 · verified · axioms `propext`
 
 ```lean
-theorem v89:p89.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v89 : CoreCertificate.p89.all Norm.check = true
 ```
 
-- `c89` · line 7484 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c89` · line 7484 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c89:CoreScan.checkConeAt 2 Quick.check (89:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c89 : CoreScan.checkConeAt 2 Quick.check 89 = true
 ```
 
-- `e90` · line 7490 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e90` · line 7490 · verified · axioms `propext`
 
 ```lean
-theorem e90:Cached.points 2 90=p90
+OpenMath.A299896.CoreCertificate.e90 : Cached.points 2 90 = CoreCertificate.p90
 ```
 
-- `v90` · line 7493 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v90` · line 7493 · verified · axioms `propext`
 
 ```lean
-theorem v90:p90.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v90 : CoreCertificate.p90.all Norm.check = true
 ```
 
-- `c90` · line 7495 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c90` · line 7495 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c90:CoreScan.checkConeAt 2 Quick.check (90:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c90 : CoreScan.checkConeAt 2 Quick.check 90 = true
 ```
 
-- `e91` · line 7501 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e91` · line 7501 · verified · axioms `propext`
 
 ```lean
-theorem e91:Cached.points 2 91=p91
+OpenMath.A299896.CoreCertificate.e91 : Cached.points 2 91 = CoreCertificate.p91
 ```
 
-- `v91` · line 7504 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v91` · line 7504 · verified · axioms `propext`
 
 ```lean
-theorem v91:p91.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v91 : CoreCertificate.p91.all Norm.check = true
 ```
 
-- `c91` · line 7506 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c91` · line 7506 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c91:CoreScan.checkConeAt 2 Quick.check (91:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c91 : CoreScan.checkConeAt 2 Quick.check 91 = true
 ```
 
-- `e92` · line 7512 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e92` · line 7512 · verified · axioms `propext`
 
 ```lean
-theorem e92:Cached.points 2 92=p92
+OpenMath.A299896.CoreCertificate.e92 : Cached.points 2 92 = CoreCertificate.p92
 ```
 
-- `v92` · line 7515 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v92` · line 7515 · verified · axioms `propext`
 
 ```lean
-theorem v92:p92.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v92 : CoreCertificate.p92.all Norm.check = true
 ```
 
-- `c92` · line 7517 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c92` · line 7517 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c92:CoreScan.checkConeAt 2 Quick.check (92:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c92 : CoreScan.checkConeAt 2 Quick.check 92 = true
 ```
 
-- `e93` · line 7523 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e93` · line 7523 · verified · axioms `propext`
 
 ```lean
-theorem e93:Cached.points 2 93=p93
+OpenMath.A299896.CoreCertificate.e93 : Cached.points 2 93 = CoreCertificate.p93
 ```
 
-- `v93` · line 7526 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v93` · line 7526 · verified · axioms `propext`
 
 ```lean
-theorem v93:p93.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v93 : CoreCertificate.p93.all Norm.check = true
 ```
 
-- `c93` · line 7528 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c93` · line 7528 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c93:CoreScan.checkConeAt 2 Quick.check (93:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c93 : CoreScan.checkConeAt 2 Quick.check 93 = true
 ```
 
-- `e94` · line 7534 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e94` · line 7534 · verified · axioms `propext`
 
 ```lean
-theorem e94:Cached.points 2 94=p94
+OpenMath.A299896.CoreCertificate.e94 : Cached.points 2 94 = CoreCertificate.p94
 ```
 
-- `v94` · line 7537 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v94` · line 7537 · verified · axioms `propext`
 
 ```lean
-theorem v94:p94.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v94 : CoreCertificate.p94.all Norm.check = true
 ```
 
-- `c94` · line 7539 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c94` · line 7539 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c94:CoreScan.checkConeAt 2 Quick.check (94:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c94 : CoreScan.checkConeAt 2 Quick.check 94 = true
 ```
 
-- `e95` · line 7545 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e95` · line 7545 · verified · axioms `propext`
 
 ```lean
-theorem e95:Cached.points 2 95=p95
+OpenMath.A299896.CoreCertificate.e95 : Cached.points 2 95 = CoreCertificate.p95
 ```
 
-- `v95` · line 7548 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v95` · line 7548 · verified · axioms `propext`
 
 ```lean
-theorem v95:p95.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v95 : CoreCertificate.p95.all Norm.check = true
 ```
 
-- `c95` · line 7550 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c95` · line 7550 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c95:CoreScan.checkConeAt 2 Quick.check (95:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c95 : CoreScan.checkConeAt 2 Quick.check 95 = true
 ```
 
-- `e96` · line 7556 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e96` · line 7556 · verified · axioms `propext`
 
 ```lean
-theorem e96:Cached.points 2 96=p96
+OpenMath.A299896.CoreCertificate.e96 : Cached.points 2 96 = CoreCertificate.p96
 ```
 
-- `v96` · line 7559 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v96` · line 7559 · verified · axioms `propext`
 
 ```lean
-theorem v96:p96.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v96 : CoreCertificate.p96.all Norm.check = true
 ```
 
-- `c96` · line 7561 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c96` · line 7561 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c96:CoreScan.checkConeAt 2 Quick.check (96:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c96 : CoreScan.checkConeAt 2 Quick.check 96 = true
 ```
 
-- `e97` · line 7567 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e97` · line 7567 · verified · axioms `propext`
 
 ```lean
-theorem e97:Cached.points 2 97=p97
+OpenMath.A299896.CoreCertificate.e97 : Cached.points 2 97 = CoreCertificate.p97
 ```
 
-- `v97` · line 7570 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v97` · line 7570 · verified · axioms `propext`
 
 ```lean
-theorem v97:p97.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v97 : CoreCertificate.p97.all Norm.check = true
 ```
 
-- `c97` · line 7572 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c97` · line 7572 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c97:CoreScan.checkConeAt 2 Quick.check (97:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c97 : CoreScan.checkConeAt 2 Quick.check 97 = true
 ```
 
-- `e98` · line 7578 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e98` · line 7578 · verified · axioms `propext`
 
 ```lean
-theorem e98:Cached.points 2 98=p98
+OpenMath.A299896.CoreCertificate.e98 : Cached.points 2 98 = CoreCertificate.p98
 ```
 
-- `v98` · line 7581 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v98` · line 7581 · verified · axioms `propext`
 
 ```lean
-theorem v98:p98.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v98 : CoreCertificate.p98.all Norm.check = true
 ```
 
-- `c98` · line 7583 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c98` · line 7583 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c98:CoreScan.checkConeAt 2 Quick.check (98:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c98 : CoreScan.checkConeAt 2 Quick.check 98 = true
 ```
 
-- `e99` · line 7589 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e99` · line 7589 · verified · axioms `propext`
 
 ```lean
-theorem e99:Cached.points 2 99=p99
+OpenMath.A299896.CoreCertificate.e99 : Cached.points 2 99 = CoreCertificate.p99
 ```
 
-- `v99` · line 7592 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v99` · line 7592 · verified · axioms `propext`
 
 ```lean
-theorem v99:p99.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v99 : CoreCertificate.p99.all Norm.check = true
 ```
 
-- `c99` · line 7594 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c99` · line 7594 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c99:CoreScan.checkConeAt 2 Quick.check (99:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c99 : CoreScan.checkConeAt 2 Quick.check 99 = true
 ```
 
-- `e100` · line 7600 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e100` · line 7600 · verified · axioms `propext`
 
 ```lean
-theorem e100:Cached.points 2 100=p100
+OpenMath.A299896.CoreCertificate.e100 : Cached.points 2 100 = CoreCertificate.p100
 ```
 
-- `v100` · line 7603 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v100` · line 7603 · verified · axioms `propext`
 
 ```lean
-theorem v100:p100.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v100 : CoreCertificate.p100.all Norm.check = true
 ```
 
-- `c100` · line 7605 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c100` · line 7605 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c100:CoreScan.checkConeAt 2 Quick.check (100:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c100 : CoreScan.checkConeAt 2 Quick.check 100 = true
 ```
 
-- `e101` · line 7611 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e101` · line 7611 · verified · axioms `propext`
 
 ```lean
-theorem e101:Cached.points 2 101=p101
+OpenMath.A299896.CoreCertificate.e101 : Cached.points 2 101 = CoreCertificate.p101
 ```
 
-- `v101` · line 7614 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v101` · line 7614 · verified · axioms `propext`
 
 ```lean
-theorem v101:p101.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v101 : CoreCertificate.p101.all Norm.check = true
 ```
 
-- `c101` · line 7616 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c101` · line 7616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c101:CoreScan.checkConeAt 2 Quick.check (101:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c101 : CoreScan.checkConeAt 2 Quick.check 101 = true
 ```
 
-- `e102` · line 7622 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e102` · line 7622 · verified · axioms `propext`
 
 ```lean
-theorem e102:Cached.points 2 102=p102
+OpenMath.A299896.CoreCertificate.e102 : Cached.points 2 102 = CoreCertificate.p102
 ```
 
-- `v102` · line 7625 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v102` · line 7625 · verified · axioms `propext`
 
 ```lean
-theorem v102:p102.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v102 : CoreCertificate.p102.all Norm.check = true
 ```
 
-- `c102` · line 7627 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c102` · line 7627 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c102:CoreScan.checkConeAt 2 Quick.check (102:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c102 : CoreScan.checkConeAt 2 Quick.check 102 = true
 ```
 
-- `e103` · line 7633 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e103` · line 7633 · verified · axioms `propext`
 
 ```lean
-theorem e103:Cached.points 2 103=p103
+OpenMath.A299896.CoreCertificate.e103 : Cached.points 2 103 = CoreCertificate.p103
 ```
 
-- `v103` · line 7636 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v103` · line 7636 · verified · axioms `propext`
 
 ```lean
-theorem v103:p103.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v103 : CoreCertificate.p103.all Norm.check = true
 ```
 
-- `c103` · line 7638 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c103` · line 7638 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c103:CoreScan.checkConeAt 2 Quick.check (103:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c103 : CoreScan.checkConeAt 2 Quick.check 103 = true
 ```
 
-- `e104` · line 7644 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e104` · line 7644 · verified · axioms `propext`
 
 ```lean
-theorem e104:Cached.points 2 104=p104
+OpenMath.A299896.CoreCertificate.e104 : Cached.points 2 104 = CoreCertificate.p104
 ```
 
-- `v104` · line 7647 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v104` · line 7647 · verified · axioms `propext`
 
 ```lean
-theorem v104:p104.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v104 : CoreCertificate.p104.all Norm.check = true
 ```
 
-- `c104` · line 7649 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c104` · line 7649 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c104:CoreScan.checkConeAt 2 Quick.check (104:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c104 : CoreScan.checkConeAt 2 Quick.check 104 = true
 ```
 
-- `e105` · line 7655 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e105` · line 7655 · verified · axioms `propext`
 
 ```lean
-theorem e105:Cached.points 2 105=p105
+OpenMath.A299896.CoreCertificate.e105 : Cached.points 2 105 = CoreCertificate.p105
 ```
 
-- `v105` · line 7658 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v105` · line 7658 · verified · axioms `propext`
 
 ```lean
-theorem v105:p105.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v105 : CoreCertificate.p105.all Norm.check = true
 ```
 
-- `c105` · line 7660 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c105` · line 7660 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c105:CoreScan.checkConeAt 2 Quick.check (105:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c105 : CoreScan.checkConeAt 2 Quick.check 105 = true
 ```
 
-- `e106` · line 7666 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e106` · line 7666 · verified · axioms `propext`
 
 ```lean
-theorem e106:Cached.points 2 106=p106
+OpenMath.A299896.CoreCertificate.e106 : Cached.points 2 106 = CoreCertificate.p106
 ```
 
-- `v106` · line 7669 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v106` · line 7669 · verified · axioms `propext`
 
 ```lean
-theorem v106:p106.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v106 : CoreCertificate.p106.all Norm.check = true
 ```
 
-- `c106` · line 7671 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c106` · line 7671 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c106:CoreScan.checkConeAt 2 Quick.check (106:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c106 : CoreScan.checkConeAt 2 Quick.check 106 = true
 ```
 
-- `e107` · line 7677 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e107` · line 7677 · verified · axioms `propext`
 
 ```lean
-theorem e107:Cached.points 2 107=p107
+OpenMath.A299896.CoreCertificate.e107 : Cached.points 2 107 = CoreCertificate.p107
 ```
 
-- `v107` · line 7680 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v107` · line 7680 · verified · axioms `propext`
 
 ```lean
-theorem v107:p107.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v107 : CoreCertificate.p107.all Norm.check = true
 ```
 
-- `c107` · line 7682 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c107` · line 7682 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c107:CoreScan.checkConeAt 2 Quick.check (107:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c107 : CoreScan.checkConeAt 2 Quick.check 107 = true
 ```
 
-- `e108` · line 7688 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e108` · line 7688 · verified · axioms `propext`
 
 ```lean
-theorem e108:Cached.points 2 108=p108
+OpenMath.A299896.CoreCertificate.e108 : Cached.points 2 108 = CoreCertificate.p108
 ```
 
-- `v108` · line 7691 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v108` · line 7691 · verified · axioms `propext`
 
 ```lean
-theorem v108:p108.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v108 : CoreCertificate.p108.all Norm.check = true
 ```
 
-- `c108` · line 7693 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c108` · line 7693 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c108:CoreScan.checkConeAt 2 Quick.check (108:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c108 : CoreScan.checkConeAt 2 Quick.check 108 = true
 ```
 
-- `e109` · line 7699 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e109` · line 7699 · verified · axioms `propext`
 
 ```lean
-theorem e109:Cached.points 2 109=p109
+OpenMath.A299896.CoreCertificate.e109 : Cached.points 2 109 = CoreCertificate.p109
 ```
 
-- `v109` · line 7702 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v109` · line 7702 · verified · axioms `propext`
 
 ```lean
-theorem v109:p109.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v109 : CoreCertificate.p109.all Norm.check = true
 ```
 
-- `c109` · line 7704 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c109` · line 7704 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c109:CoreScan.checkConeAt 2 Quick.check (109:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c109 : CoreScan.checkConeAt 2 Quick.check 109 = true
 ```
 
-- `e110` · line 7710 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e110` · line 7710 · verified · axioms `propext`
 
 ```lean
-theorem e110:Cached.points 2 110=p110
+OpenMath.A299896.CoreCertificate.e110 : Cached.points 2 110 = CoreCertificate.p110
 ```
 
-- `v110` · line 7713 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v110` · line 7713 · verified · axioms `propext`
 
 ```lean
-theorem v110:p110.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v110 : CoreCertificate.p110.all Norm.check = true
 ```
 
-- `c110` · line 7715 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c110` · line 7715 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c110:CoreScan.checkConeAt 2 Quick.check (110:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c110 : CoreScan.checkConeAt 2 Quick.check 110 = true
 ```
 
-- `e111` · line 7721 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e111` · line 7721 · verified · axioms `propext`
 
 ```lean
-theorem e111:Cached.points 2 111=p111
+OpenMath.A299896.CoreCertificate.e111 : Cached.points 2 111 = CoreCertificate.p111
 ```
 
-- `v111` · line 7724 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v111` · line 7724 · verified · axioms `propext`
 
 ```lean
-theorem v111:p111.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v111 : CoreCertificate.p111.all Norm.check = true
 ```
 
-- `c111` · line 7726 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c111` · line 7726 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c111:CoreScan.checkConeAt 2 Quick.check (111:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c111 : CoreScan.checkConeAt 2 Quick.check 111 = true
 ```
 
-- `e112` · line 7732 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e112` · line 7732 · verified · axioms `propext`
 
 ```lean
-theorem e112:Cached.points 2 112=p112
+OpenMath.A299896.CoreCertificate.e112 : Cached.points 2 112 = CoreCertificate.p112
 ```
 
-- `v112` · line 7735 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v112` · line 7735 · verified · axioms `propext`
 
 ```lean
-theorem v112:p112.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v112 : CoreCertificate.p112.all Norm.check = true
 ```
 
-- `c112` · line 7737 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c112` · line 7737 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c112:CoreScan.checkConeAt 2 Quick.check (112:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c112 : CoreScan.checkConeAt 2 Quick.check 112 = true
 ```
 
-- `e113` · line 7743 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e113` · line 7743 · verified · axioms `propext`
 
 ```lean
-theorem e113:Cached.points 2 113=p113
+OpenMath.A299896.CoreCertificate.e113 : Cached.points 2 113 = CoreCertificate.p113
 ```
 
-- `v113` · line 7746 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v113` · line 7746 · verified · axioms `propext`
 
 ```lean
-theorem v113:p113.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v113 : CoreCertificate.p113.all Norm.check = true
 ```
 
-- `c113` · line 7748 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c113` · line 7748 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c113:CoreScan.checkConeAt 2 Quick.check (113:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c113 : CoreScan.checkConeAt 2 Quick.check 113 = true
 ```
 
-- `e114` · line 7754 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e114` · line 7754 · verified · axioms `propext`
 
 ```lean
-theorem e114:Cached.points 2 114=p114
+OpenMath.A299896.CoreCertificate.e114 : Cached.points 2 114 = CoreCertificate.p114
 ```
 
-- `v114` · line 7757 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v114` · line 7757 · verified · axioms `propext`
 
 ```lean
-theorem v114:p114.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v114 : CoreCertificate.p114.all Norm.check = true
 ```
 
-- `c114` · line 7759 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c114` · line 7759 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c114:CoreScan.checkConeAt 2 Quick.check (114:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c114 : CoreScan.checkConeAt 2 Quick.check 114 = true
 ```
 
-- `e115` · line 7765 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e115` · line 7765 · verified · axioms `propext`
 
 ```lean
-theorem e115:Cached.points 2 115=p115
+OpenMath.A299896.CoreCertificate.e115 : Cached.points 2 115 = CoreCertificate.p115
 ```
 
-- `v115` · line 7768 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v115` · line 7768 · verified · axioms `propext`
 
 ```lean
-theorem v115:p115.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v115 : CoreCertificate.p115.all Norm.check = true
 ```
 
-- `c115` · line 7770 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c115` · line 7770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c115:CoreScan.checkConeAt 2 Quick.check (115:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c115 : CoreScan.checkConeAt 2 Quick.check 115 = true
 ```
 
-- `e116` · line 7776 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e116` · line 7776 · verified · axioms `propext`
 
 ```lean
-theorem e116:Cached.points 2 116=p116
+OpenMath.A299896.CoreCertificate.e116 : Cached.points 2 116 = CoreCertificate.p116
 ```
 
-- `v116` · line 7779 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v116` · line 7779 · verified · axioms `propext`
 
 ```lean
-theorem v116:p116.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v116 : CoreCertificate.p116.all Norm.check = true
 ```
 
-- `c116` · line 7781 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c116` · line 7781 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c116:CoreScan.checkConeAt 2 Quick.check (116:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c116 : CoreScan.checkConeAt 2 Quick.check 116 = true
 ```
 
-- `e117` · line 7787 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e117` · line 7787 · verified · axioms `propext`
 
 ```lean
-theorem e117:Cached.points 2 117=p117
+OpenMath.A299896.CoreCertificate.e117 : Cached.points 2 117 = CoreCertificate.p117
 ```
 
-- `v117` · line 7790 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v117` · line 7790 · verified · axioms `propext`
 
 ```lean
-theorem v117:p117.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v117 : CoreCertificate.p117.all Norm.check = true
 ```
 
-- `c117` · line 7792 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c117` · line 7792 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c117:CoreScan.checkConeAt 2 Quick.check (117:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c117 : CoreScan.checkConeAt 2 Quick.check 117 = true
 ```
 
-- `e118` · line 7798 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e118` · line 7798 · verified · axioms `propext`
 
 ```lean
-theorem e118:Cached.points 2 118=p118
+OpenMath.A299896.CoreCertificate.e118 : Cached.points 2 118 = CoreCertificate.p118
 ```
 
-- `v118` · line 7801 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v118` · line 7801 · verified · axioms `propext`
 
 ```lean
-theorem v118:p118.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v118 : CoreCertificate.p118.all Norm.check = true
 ```
 
-- `c118` · line 7803 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c118` · line 7803 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c118:CoreScan.checkConeAt 2 Quick.check (118:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c118 : CoreScan.checkConeAt 2 Quick.check 118 = true
 ```
 
-- `e119` · line 7809 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e119` · line 7809 · verified · axioms `propext`
 
 ```lean
-theorem e119:Cached.points 2 119=p119
+OpenMath.A299896.CoreCertificate.e119 : Cached.points 2 119 = CoreCertificate.p119
 ```
 
-- `v119` · line 7812 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v119` · line 7812 · verified · axioms `propext`
 
 ```lean
-theorem v119:p119.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v119 : CoreCertificate.p119.all Norm.check = true
 ```
 
-- `c119` · line 7814 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c119` · line 7814 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c119:CoreScan.checkConeAt 2 Quick.check (119:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c119 : CoreScan.checkConeAt 2 Quick.check 119 = true
 ```
 
-- `e120` · line 7820 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e120` · line 7820 · verified · axioms `propext`
 
 ```lean
-theorem e120:Cached.points 2 120=p120
+OpenMath.A299896.CoreCertificate.e120 : Cached.points 2 120 = CoreCertificate.p120
 ```
 
-- `v120` · line 7823 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v120` · line 7823 · verified · axioms `propext`
 
 ```lean
-theorem v120:p120.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v120 : CoreCertificate.p120.all Norm.check = true
 ```
 
-- `c120` · line 7825 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c120` · line 7825 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c120:CoreScan.checkConeAt 2 Quick.check (120:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c120 : CoreScan.checkConeAt 2 Quick.check 120 = true
 ```
 
-- `e121` · line 7831 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e121` · line 7831 · verified · axioms `propext`
 
 ```lean
-theorem e121:Cached.points 2 121=p121
+OpenMath.A299896.CoreCertificate.e121 : Cached.points 2 121 = CoreCertificate.p121
 ```
 
-- `v121` · line 7834 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v121` · line 7834 · verified · axioms `propext`
 
 ```lean
-theorem v121:p121.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v121 : CoreCertificate.p121.all Norm.check = true
 ```
 
-- `c121` · line 7836 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c121` · line 7836 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c121:CoreScan.checkConeAt 2 Quick.check (121:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c121 : CoreScan.checkConeAt 2 Quick.check 121 = true
 ```
 
-- `e122` · line 7842 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e122` · line 7842 · verified · axioms `propext`
 
 ```lean
-theorem e122:Cached.points 2 122=p122
+OpenMath.A299896.CoreCertificate.e122 : Cached.points 2 122 = CoreCertificate.p122
 ```
 
-- `v122` · line 7845 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v122` · line 7845 · verified · axioms `propext`
 
 ```lean
-theorem v122:p122.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v122 : CoreCertificate.p122.all Norm.check = true
 ```
 
-- `c122` · line 7847 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c122` · line 7847 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c122:CoreScan.checkConeAt 2 Quick.check (122:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c122 : CoreScan.checkConeAt 2 Quick.check 122 = true
 ```
 
-- `e123` · line 7853 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e123` · line 7853 · verified · axioms `propext`
 
 ```lean
-theorem e123:Cached.points 2 123=p123
+OpenMath.A299896.CoreCertificate.e123 : Cached.points 2 123 = CoreCertificate.p123
 ```
 
-- `v123` · line 7856 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v123` · line 7856 · verified · axioms `propext`
 
 ```lean
-theorem v123:p123.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v123 : CoreCertificate.p123.all Norm.check = true
 ```
 
-- `c123` · line 7858 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c123` · line 7858 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c123:CoreScan.checkConeAt 2 Quick.check (123:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c123 : CoreScan.checkConeAt 2 Quick.check 123 = true
 ```
 
-- `e124` · line 7864 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e124` · line 7864 · verified · axioms `propext`
 
 ```lean
-theorem e124:Cached.points 2 124=p124
+OpenMath.A299896.CoreCertificate.e124 : Cached.points 2 124 = CoreCertificate.p124
 ```
 
-- `v124` · line 7867 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v124` · line 7867 · verified · axioms `propext`
 
 ```lean
-theorem v124:p124.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v124 : CoreCertificate.p124.all Norm.check = true
 ```
 
-- `c124` · line 7869 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c124` · line 7869 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c124:CoreScan.checkConeAt 2 Quick.check (124:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c124 : CoreScan.checkConeAt 2 Quick.check 124 = true
 ```
 
-- `e125` · line 7875 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e125` · line 7875 · verified · axioms `propext`
 
 ```lean
-theorem e125:Cached.points 2 125=p125
+OpenMath.A299896.CoreCertificate.e125 : Cached.points 2 125 = CoreCertificate.p125
 ```
 
-- `v125` · line 7878 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v125` · line 7878 · verified · axioms `propext`
 
 ```lean
-theorem v125:p125.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v125 : CoreCertificate.p125.all Norm.check = true
 ```
 
-- `c125` · line 7880 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c125` · line 7880 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c125:CoreScan.checkConeAt 2 Quick.check (125:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c125 : CoreScan.checkConeAt 2 Quick.check 125 = true
 ```
 
-- `e126` · line 7886 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e126` · line 7886 · verified · axioms `propext`
 
 ```lean
-theorem e126:Cached.points 2 126=p126
+OpenMath.A299896.CoreCertificate.e126 : Cached.points 2 126 = CoreCertificate.p126
 ```
 
-- `v126` · line 7889 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v126` · line 7889 · verified · axioms `propext`
 
 ```lean
-theorem v126:p126.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v126 : CoreCertificate.p126.all Norm.check = true
 ```
 
-- `c126` · line 7891 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c126` · line 7891 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c126:CoreScan.checkConeAt 2 Quick.check (126:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c126 : CoreScan.checkConeAt 2 Quick.check 126 = true
 ```
 
-- `e127` · line 7897 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.e127` · line 7897 · verified · axioms `propext`
 
 ```lean
-theorem e127:Cached.points 2 127=p127
+OpenMath.A299896.CoreCertificate.e127 : Cached.points 2 127 = CoreCertificate.p127
 ```
 
-- `v127` · line 7900 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.v127` · line 7900 · verified · axioms `propext`
 
 ```lean
-theorem v127:p127.all Norm.check=true
+OpenMath.A299896.CoreCertificate.v127 : CoreCertificate.p127.all Norm.check = true
 ```
 
-- `c127` · line 7902 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.c127` · line 7902 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem c127:CoreScan.checkConeAt 2 Quick.check (127:Fin 128)=true
+OpenMath.A299896.CoreCertificate.c127 : CoreScan.checkConeAt 2 Quick.check 127 = true
 ```
 
-- `tight_scan` · line 7907 · unverified · axioms unavailable
+- `OpenMath.A299896.CoreCertificate.tight_scan` · line 7907 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tight_scan (c:Fin 128):CoreScan.checkConeAt 2 Quick.check c=true
+OpenMath.A299896.CoreCertificate.tight_scan (c : Fin 128) : CoreScan.checkConeAt 2 Quick.check c = true
 ```
 
-- `OMA.solution` · line 8038 · unverified · axioms unavailable
+- `OMA.solution` · line 8038 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem OMA.solution:type_of% @OMA.S_oeis_a299896.main
+OMA.solution (n : ℕ) : ∑ j ∈ Finset.range (n + 1), denominator.getD j 0 * ↑(coordination (n - j)) = numerator.getD n 0
 ```
 
 ### [`sparse-full.lean`](lean/unverified/sparse-full.lean)
@@ -35651,7 +36565,7 @@ theorem OMA.solution:type_of% @OMA.S_oeis_a299896.main
 
 First error
 
-> unknown module prefix 'Plausible'
+> Details omitted by the publication scan.
 
 - `finiteShell` · line 10 · unverified · axioms unavailable
 
@@ -40218,3 +41132,7 @@ theorem tight_scan (c:Fin 128):CoreScan.checkConeAt 2 Quick.check c=true
 ```lean
 theorem OMA.solution:type_of% @OMA.S_oeis_a299896.main
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a299896.lean`](beaten/oeis-a299896.lean) · beaten · Proof attempt for A299896: Coordination sequence for "bar" 3D tiling with respect to second type of node. · `type_of% @OMA.S_oeis_a299896.main` · **rejected · 20-minute limit reached** · axioms unavailable · Different file merged first · 09ff726c578 cdev9 Wed Dec 9 16:13:26 2026 -0500 · Site reports solved by cdev9 on 2026-12-10 · 2026-12-09 · dropped-by-review · Review flagged reliance on another contributor’s work

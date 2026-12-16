@@ -1,0 +1,12 @@
+import OffDiag
+#check Nat.lcm_pos
+#check Nat.lcm_eq_mul_div
+#check Nat.gcd_mul_lcm
+#check Nat.div_mul_cancel
+#check Nat.mod_lcm
+#check Nat.chineseRemainder'
+#check Nat.Coprime.of_dvd_left
+#check Nat.Coprime.of_dvd_right
+#check Finset.sum_sdiff
+#check Finset.card_bij
+#check Nat.coprime_of_dvd

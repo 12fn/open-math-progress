@@ -30,16 +30,12 @@ This unbounded Mersenne-compositeness conjecture requires a uniform proper-facto
 
 - 2026-12-09T04:14:10Z · skip · 2m · This unbounded Mersenne-compositeness conjecture requires a uniform proper-factor or nonzero Lucas-Lehmer-residue argument for p = 2*n^2 + 54*n + 25; no such ar
 
-**Lean files.** [`Triage.lean`](lean/unverified/Triage.lean)
+**Lean files.** [`Triage.lean`](lean/Triage.lean)
 
 ## Lemma index
 
-### [`Triage.lean`](lean/unverified/Triage.lean)
+### [`Triage.lean`](lean/Triage.lean)
 
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.

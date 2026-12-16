@@ -70,105 +70,93 @@ target_implies_eventual_prime_midpoints. All lie in OMA.S_oeis_a305875.
 
 - 2026-12-09T04:29:02Z · released · 6m
 
-**Lean files.** [`Inspect.lean`](lean/unverified/Inspect.lean), [`SalvageWork.lean`](lean/unverified/SalvageWork.lean), [`Salvage.lean`](lean/Salvage.lean)
+**Lean files.** [`Inspect.lean`](lean/Inspect.lean), [`SalvageWork.lean`](lean/SalvageWork.lean), [`Salvage.lean`](lean/Salvage.lean)
 
 ## Lemma index
 
-### [`Inspect.lean`](lean/unverified/Inspect.lean)
+### [`Inspect.lean`](lean/Inspect.lean)
 
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.
 
-### [`SalvageWork.lean`](lean/unverified/SalvageWork.lean)
+### [`SalvageWork.lean`](lean/SalvageWork.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `hasRun_downward` · line 15 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.hasRun_downward` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma hasRun_downward {n m l : ℕ} (h : HasRun n m) (hl : l ≤ m) : HasRun n l
+OMA.S_oeis_a305875.hasRun_downward {n m l : ℕ} (h : OMA.S_oeis_a305875.HasRun n m) (hl : l ≤ m) :
+  OMA.S_oeis_a305875.HasRun n l
 ```
 
-- `a_eq_one_iff` · line 19 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.a_eq_one_iff` · line 19 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma a_eq_one_iff {n : ℕ} (hn : 2 ≤ n) :
-    a n = 1 ↔ HasRun n 1 ∧ ¬ HasRun n 2
+OMA.S_oeis_a305875.a_eq_one_iff {n : ℕ} (hn : 2 ≤ n) :
+  OMA.S_oeis_a305875.a n = 1 ↔ OMA.S_oeis_a305875.HasRun n 1 ∧ ¬OMA.S_oeis_a305875.HasRun n 2
 ```
 
-- `hasRun_one_of_prime` · line 32 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.hasRun_one_of_prime` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma hasRun_one_of_prime {p : ℕ} (hp : p.Prime) : HasRun p 1
+OMA.S_oeis_a305875.hasRun_one_of_prime {p : ℕ} (hp : Nat.Prime p) : OMA.S_oeis_a305875.HasRun p 1
 ```
 
-- `hasRun_two_distinct` · line 40 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.hasRun_two_distinct` · line 40 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma hasRun_two_distinct {n : ℕ} (h : HasRun n 2) :
-    ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ q ≠ r ∧ q + r = 2 * n
+OMA.S_oeis_a305875.hasRun_two_distinct {n : ℕ} (h : OMA.S_oeis_a305875.HasRun n 2) :
+  ∃ q r, Nat.Prime q ∧ Nat.Prime r ∧ q ≠ r ∧ q + r = 2 * n
 ```
 
-- `finite_singletons_implies_eventual_distinct_goldbach_at_primes` · line 58 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.finite_singletons_implies_eventual_distinct_goldbach_at_primes` · line 58 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_singletons_implies_eventual_distinct_goldbach_at_primes
-    (hfinite : {n : ℕ | a n = 1}.Finite) :
-    ∃ B : ℕ, ∀ p : ℕ, B < p → p.Prime →
-      ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ q ≠ r ∧ q + r = 2 * p
+OMA.S_oeis_a305875.finite_singletons_implies_eventual_distinct_goldbach_at_primes
+  (hfinite : {n | OMA.S_oeis_a305875.a n = 1}.Finite) :
+  ∃ B, ∀ (p : ℕ), B < p → Nat.Prime p → ∃ q r, Nat.Prime q ∧ Nat.Prime r ∧ q ≠ r ∧ q + r = 2 * p
 ```
 
-- `target_implies_eventual_distinct_goldbach_at_primes` · line 71 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.target_implies_eventual_distinct_goldbach_at_primes` · line 71 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma target_implies_eventual_distinct_goldbach_at_primes
-    (hcount : {n : ℕ | a n = 1}.ncard = 392) :
-    ∃ B : ℕ, ∀ p : ℕ, B < p → p.Prime →
-      ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ q ≠ r ∧ q + r = 2 * p
+OMA.S_oeis_a305875.target_implies_eventual_distinct_goldbach_at_primes
+  (hcount : {n | OMA.S_oeis_a305875.a n = 1}.ncard = 392) :
+  ∃ B, ∀ (p : ℕ), B < p → Nat.Prime p → ∃ q r, Nat.Prime q ∧ Nat.Prime r ∧ q ≠ r ∧ q + r = 2 * p
 ```
 
-- `hasRun_four_two` · line 78 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.hasRun_four_two` · line 78 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma hasRun_four_two : HasRun 4 2
+OMA.S_oeis_a305875.hasRun_four_two : OMA.S_oeis_a305875.HasRun 4 2
 ```
 
-- `not_hasRun_four_three` · line 83 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.not_hasRun_four_three` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma not_hasRun_four_three : ¬ HasRun 4 3
+OMA.S_oeis_a305875.not_hasRun_four_three : ¬OMA.S_oeis_a305875.HasRun 4 3
 ```
 
-- `a_four_eq_two` · line 106 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.a_four_eq_two` · line 106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma a_four_eq_two : a 4 = 2
+OMA.S_oeis_a305875.a_four_eq_two : OMA.S_oeis_a305875.a 4 = 2
 ```
 
-- `midpoint_of_distinct_goldbach` · line 114 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.midpoint_of_distinct_goldbach` · line 114 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma midpoint_of_distinct_goldbach {p q r : ℕ}
-    (hq : q.Prime) (hr : r.Prime) (hne : q ≠ r) (hsum : q+r = 2*p) :
-    ∃ k : ℕ, 0 < k ∧ k < p ∧ (p-k).Prime ∧ (p+k).Prime
+OMA.S_oeis_a305875.midpoint_of_distinct_goldbach {p q r : ℕ} (hq : Nat.Prime q) (hr : Nat.Prime r) (hne : q ≠ r)
+  (hsum : q + r = 2 * p) : ∃ k, 0 < k ∧ k < p ∧ Nat.Prime (p - k) ∧ Nat.Prime (p + k)
 ```
 
-- `target_implies_eventual_prime_midpoints` · line 131 · unverified · axioms unavailable
+- `OMA.S_oeis_a305875.target_implies_eventual_prime_midpoints` · line 131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma target_implies_eventual_prime_midpoints
-    (hcount : {n : ℕ | a n = 1}.ncard = 392) :
-    ∃ B : ℕ, ∀ p : ℕ, B < p → p.Prime →
-      ∃ k : ℕ, 0 < k ∧ k < p ∧ (p-k).Prime ∧ (p+k).Prime
+OMA.S_oeis_a305875.target_implies_eventual_prime_midpoints (hcount : {n | OMA.S_oeis_a305875.a n = 1}.ncard = 392) :
+  ∃ B, ∀ (p : ℕ), B < p → Nat.Prime p → ∃ k, 0 < k ∧ k < p ∧ Nat.Prime (p - k) ∧ Nat.Prime (p + k)
 ```
 
 ### [`Salvage.lean`](lean/Salvage.lean)
@@ -249,3 +237,7 @@ OMA.S_oeis_a305875.midpoint_of_distinct_goldbach {p q r : ℕ} (hq : Nat.Prime q
 OMA.S_oeis_a305875.target_implies_eventual_prime_midpoints (hcount : {n | OMA.S_oeis_a305875.a n = 1}.ncard = 392) :
   ∃ B, ∀ (p : ℕ), B < p → Nat.Prime p → ∃ k, 0 < k ∧ k < p ∧ Nat.Prime (p - k) ∧ Nat.Prime (p + k)
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a305875.lean`](unfiled/oeis-a305875.lean) · unfiled · Proof attempt for A305875: a(n) is the maximum number m such that 2n = prime(i+k) + prime(j-k), k=1,2,...,m, where i and j are a pair of numbers such that 2n · `type_of% @OMA.S_oeis_a305875.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

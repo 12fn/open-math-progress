@@ -1,0 +1,20 @@
+import Mathlib
+open Polynomial Polynomial.Chebyshev
+#check Chebyshev.C_mul_C
+#check Chebyshev.C_mul
+#check Chebyshev.C_add_two
+#check Chebyshev.C_two
+#check Polynomial.eval_comp
+#check ZMod.card
+#check ZMod.natCast_mod
+#check Nat.cast_sub
+#check Nat.minFac_sq_le_self
+#check Nat.dvd_factorial
+#check Nat.mod_mod_of_dvd
+#check Nat.testBit
+#check Nat.testBit_add
+#check Nat.testBit_mul_pow_two_add
+#check Nat.testBit_div_two_pow
+#check Nat.testBit_or
+#check Nat.testBit_eq_decide_div_mod_eq
+#check Nat.gcd

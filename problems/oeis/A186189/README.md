@@ -42,7 +42,7 @@ The target theorem remains unproved.
 
 - 2026-12-09T09:33:35Z · released · 4m
 
-**Lean files.** [`Salvage.lean`](lean/Salvage.lean), [`scratch.lean`](lean/unverified/scratch.lean)
+**Lean files.** [`Salvage.lean`](lean/Salvage.lean), [`scratch.lean`](lean/scratch.lean)
 
 ## Lemma index
 
@@ -112,74 +112,72 @@ OMA.S_oeis_a186189.target_implies_dyadic_bounds
   OMA.S_oeis_a186189.countTwos^[j] (2 ^ j - 1) ≤ 1 ∧ 1 < OMA.S_oeis_a186189.countTwos^[j] (2 ^ (j + 1))
 ```
 
-### [`scratch.lean`](lean/unverified/scratch.lean)
+### [`scratch.lean`](lean/scratch.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `prefix_starts_one` · line 15 · unverified · axioms unavailable
+- `OMA.S_oeis_a186189.prefix_starts_one` · line 15 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma prefix_starts_one (n : ℕ) : ∃ xs, kolakoskiPrefix n = 1 :: xs
+OMA.S_oeis_a186189.prefix_starts_one (n : ℕ) : ∃ xs, OMA.S_oeis_a186189.kolakoskiPrefix n = 1 :: xs
 ```
 
-- `countTwos_lt_self` · line 23 · unverified · axioms unavailable
+- `OMA.S_oeis_a186189.countTwos_lt_self` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma countTwos_lt_self {n : ℕ} (hn : 0 < n) : countTwos n < n
+OMA.S_oeis_a186189.countTwos_lt_self {n : ℕ} (hn : 0 < n) : OMA.S_oeis_a186189.countTwos n < n
 ```
 
-- `countTwos_zero` · line 32 · unverified · axioms unavailable
+- `OMA.S_oeis_a186189.countTwos_zero` · line 32 · verified · axioms `propext`
 
 ```lean
-lemma countTwos_zero : countTwos 0 = 0
+OMA.S_oeis_a186189.countTwos_zero : OMA.S_oeis_a186189.countTwos 0 = 0
 ```
 
-- `countTwos_one` · line 33 · unverified · axioms unavailable
+- `OMA.S_oeis_a186189.countTwos_one` · line 33 · verified · axioms `propext`
 
 ```lean
-lemma countTwos_one : countTwos 1 = 0
+OMA.S_oeis_a186189.countTwos_one : OMA.S_oeis_a186189.countTwos 1 = 0
 ```
 
-- `iterate_eventually_le_one` · line 35 · unverified · axioms unavailable
+- `OMA.S_oeis_a186189.iterate_eventually_le_one` · line 35 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma iterate_eventually_le_one (n : ℕ) :
-    ∃ j : ℕ, 0 < j ∧ (countTwos^[j]) n ≤ 1
+OMA.S_oeis_a186189.iterate_eventually_le_one (n : ℕ) : ∃ j, 0 < j ∧ OMA.S_oeis_a186189.countTwos^[j] n ≤ 1
 ```
 
-- `exists_least_hitting_time` · line 45 · unverified · axioms unavailable
+- `OMA.S_oeis_a186189.exists_least_hitting_time` · line 45 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exists_least_hitting_time (n : ℕ) :
-    ∃ k, IsLeast {j : ℕ | 0 < j ∧ (countTwos^[j]) n ≤ 1} k
+OMA.S_oeis_a186189.exists_least_hitting_time (n : ℕ) :
+  ∃ k, IsLeast {j | 0 < j ∧ OMA.S_oeis_a186189.countTwos^[j] n ≤ 1} k
 ```
 
-- `iterate_stays_le_one` · line 50 · unverified · axioms unavailable
+- `OMA.S_oeis_a186189.iterate_stays_le_one` · line 50 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma iterate_stays_le_one {n : ℕ} (hn : n ≤ 1) (j : ℕ) :
-    (countTwos^[j]) n ≤ 1
+OMA.S_oeis_a186189.iterate_stays_le_one {n : ℕ} (hn : n ≤ 1) (j : ℕ) : OMA.S_oeis_a186189.countTwos^[j] n ≤ 1
 ```
 
-- `iterate_stays_after_hit` · line 59 · unverified · axioms unavailable
+- `OMA.S_oeis_a186189.iterate_stays_after_hit` · line 59 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma iterate_stays_after_hit {n k j : ℕ} (h : (countTwos^[k]) n ≤ 1)
-    (hkj : k ≤ j) : (countTwos^[j]) n ≤ 1
+OMA.S_oeis_a186189.iterate_stays_after_hit {n k j : ℕ} (h : OMA.S_oeis_a186189.countTwos^[k] n ≤ 1) (hkj : k ≤ j) :
+  OMA.S_oeis_a186189.countTwos^[j] n ≤ 1
 ```
 
-- `target_implies_dyadic_bounds` · line 65 · unverified · axioms unavailable
+- `OMA.S_oeis_a186189.target_implies_dyadic_bounds` · line 65 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma target_implies_dyadic_bounds
-    (hmain : ∀ n : ℕ, 0 < n →
-      ∃ k : ℕ, IsLeast {j : ℕ | 0 < j ∧ (countTwos^[j]) n ≤ 1} k ∧
-        (k = Nat.log 2 n ∨ k = Nat.log 2 n + 1))
-    {j : ℕ} (hj : 0 < j) :
-    (countTwos^[j]) (2 ^ j - 1) ≤ 1 ∧
-      1 < (countTwos^[j]) (2 ^ (j + 1))
+OMA.S_oeis_a186189.target_implies_dyadic_bounds
+  (hmain :
+    ∀ (n : ℕ),
+      0 < n →
+        ∃ k, IsLeast {j | 0 < j ∧ OMA.S_oeis_a186189.countTwos^[j] n ≤ 1} k ∧ (k = Nat.log 2 n ∨ k = Nat.log 2 n + 1))
+  {j : ℕ} (hj : 0 < j) :
+  OMA.S_oeis_a186189.countTwos^[j] (2 ^ j - 1) ≤ 1 ∧ 1 < OMA.S_oeis_a186189.countTwos^[j] (2 ^ (j + 1))
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a186189.lean`](unfiled/oeis-a186189.lean) · unfiled · Proof attempt for A186189: Least k such that A074286^(k)(n) = 1 where a^(k) = a(a^(k-1)). · `type_of% @OMA.S_oeis_a186189.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

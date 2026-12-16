@@ -73,3 +73,7 @@ A254688Barrier.claim_implies_goldbach_doubles (h : A254688Barrier.Claim) (n : �
 A254688Barrier.claim_implies_strong_goldbach (h : A254688Barrier.Claim) (m : ℕ) :
   Even m → 2 < m → ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p + q = m
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a254688.lean`](unfiled/oeis-a254688.lean) · unfiled · Proof attempt for A254688: Number of decompositions of 2n into sums of two primes p1 < p2 such that p2-p1+1 is also a prime. · `type_of% @OMA.S_oeis_a254688.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

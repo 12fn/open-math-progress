@@ -52,7 +52,7 @@ All 79 named salvage results passed the axiom audit, and the constituent Lean fi
 
 - 2026-12-09T06:45:03Z · released · 145m
 
-**Lean files.** [`Advanced.lean`](lean/unverified/Advanced.lean), [`AllAxioms.lean`](lean/unverified/AllAxioms.lean), [`CertTest.lean`](lean/unverified/CertTest.lean), [`CertifiedPrefix.lean`](lean/unverified/CertifiedPrefix.lean), [`CertifiedPrefix109.lean`](lean/unverified/CertifiedPrefix109.lean), [`CertifiedPrefix8.lean`](lean/unverified/CertifiedPrefix8.lean), [`CertifiedPrefix80.lean`](lean/unverified/CertifiedPrefix80.lean), [`Check.lean`](lean/unverified/Check.lean), [`Continuation117.lean`](lean/unverified/Continuation117.lean), [`CoprimeJumps.lean`](lean/unverified/CoprimeJumps.lean), [`DirectTest.lean`](lean/unverified/DirectTest.lean), [`Extension120.lean`](lean/unverified/Extension120.lean), [`Final91.lean`](lean/unverified/Final91.lean), [`FinalTail.lean`](lean/unverified/FinalTail.lean), [`Neighbor.lean`](lean/unverified/Neighbor.lean), [`Scratch.lean`](lean/unverified/Scratch.lean), [`Sharp.lean`](lean/unverified/Sharp.lean), [`StrongerCounterexample.lean`](lean/unverified/StrongerCounterexample.lean), [`Tail117.lean`](lean/unverified/Tail117.lean), [`Salvage.lean`](lean/unverified/Salvage.lean)
+**Lean files.** [`Advanced.lean`](lean/unverified/Advanced.lean), [`AllAxioms.lean`](lean/unverified/AllAxioms.lean), [`CertTest.lean`](lean/unverified/CertTest.lean), [`CertifiedPrefix.lean`](lean/CertifiedPrefix.lean), [`CertifiedPrefix109.lean`](lean/unverified/CertifiedPrefix109.lean), [`CertifiedPrefix8.lean`](lean/CertifiedPrefix8.lean), [`CertifiedPrefix80.lean`](lean/unverified/CertifiedPrefix80.lean), [`Check.lean`](lean/unverified/Check.lean), [`Continuation117.lean`](lean/unverified/Continuation117.lean), [`CoprimeJumps.lean`](lean/unverified/CoprimeJumps.lean), [`DirectTest.lean`](lean/DirectTest.lean), [`Extension120.lean`](lean/unverified/Extension120.lean), [`Final91.lean`](lean/unverified/Final91.lean), [`FinalTail.lean`](lean/unverified/FinalTail.lean), [`Neighbor.lean`](lean/unverified/Neighbor.lean), [`Scratch.lean`](lean/Scratch.lean), [`Sharp.lean`](lean/unverified/Sharp.lean), [`StrongerCounterexample.lean`](lean/unverified/StrongerCounterexample.lean), [`Tail117.lean`](lean/unverified/Tail117.lean), [`Salvage.lean`](lean/unverified/Salvage.lean)
 
 ## Lemma index
 
@@ -679,3743 +679,3738 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> unsolved goals
+> case hd.inl
+> he : 101 - 1 = 2 ^ 2 * 5 ^ 2
+> hq : Nat.Prime 2
+> hd : 2 ∣ 2 ^ 2
+> ⊢ 100 ≠ 1
 
 No named theorems or lemmas found.
 
-### [`CertifiedPrefix.lean`](lean/unverified/CertifiedPrefix.lean)
+### [`CertifiedPrefix.lean`](lean/CertifiedPrefix.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `Investigation.recurrence` · line 34 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `recurrence` · line 34 · unverified · axioms unavailable
-
 ```lean
-theorem recurrence (n : ℕ) (hn : 1 ≤ n) :
-    a (n + 1) = Int.natAbs ((a n : ℤ) - (Nat.gcd (a n) (2*n+1) : ℤ))
+Investigation.recurrence (n : ℕ) (hn : 1 ≤ n) : a (n + 1) = (↑(a n) - ↑((a n).gcd (2 * n + 1))).natAbs
 ```
 
-- `step` · line 40 · unverified · axioms unavailable
+- `Investigation.step` · line 40 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n) :
-    a (n+1) = a n - Nat.gcd (a n) (2*n+1)
+Investigation.step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n) : a (n + 1) = a n - (a n).gcd (2 * n + 1)
 ```
 
-- `restart` · line 45 · unverified · axioms unavailable
+- `Investigation.restart` · line 45 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem restart (n : ℕ) (hn : 1 ≤ n) (ha : a n = 0) :
-    a (n+1) = 2*n+1
+Investigation.restart (n : ℕ) (hn : 1 ≤ n) (ha : a n = 0) : a (n + 1) = 2 * n + 1
 ```
 
-- `gcd_odd` · line 50 · unverified · axioms unavailable
+- `Investigation.gcd_odd` · line 50 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem gcd_odd (n : ℕ) : Odd (Nat.gcd (a n) (2*n+1))
+Investigation.gcd_odd (n : ℕ) : Odd ((a n).gcd (2 * n + 1))
 ```
 
-- `parity` · line 53 · unverified · axioms unavailable
+- `Investigation.parity` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem parity (n : ℕ) : a n % 2 = n % 2
+Investigation.parity (n : ℕ) : a n % 2 = n % 2
 ```
 
-- `zero_even` · line 68 · unverified · axioms unavailable
+- `Investigation.zero_even` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem zero_even (n : ℕ) (hz : a n = 0) : n % 2 = 0
+Investigation.zero_even (n : ℕ) (hz : a n = 0) : n % 2 = 0
 ```
 
-- `zero_candidate_mod_four` · line 72 · unverified · axioms unavailable
+- `Investigation.zero_candidate_mod_four` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem zero_candidate_mod_four (n : ℕ) (hz : a n = 0) :
-    (2*n+1) % 4 = 1
+Investigation.zero_candidate_mod_four (n : ℕ) (hz : a n = 0) : (2 * n + 1) % 4 = 1
 ```
 
-- `block_terminates` · line 78 · unverified · axioms unavailable
+- `Investigation.block_terminates` · line 78 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block_terminates (k n : ℕ) (hn : 1 ≤ n) (hk : a n ≤ k) :
-    ∃ t : ℕ, n ≤ t ∧ t ≤ n + k ∧ a t = 0
+Investigation.block_terminates (k n : ℕ) (hn : 1 ≤ n) (hk : a n ≤ k) : ∃ t, n ≤ t ∧ t ≤ n + k ∧ a t = 0
 ```
 
-- `zeros_unbounded` · line 91 · unverified · axioms unavailable
+- `Investigation.zeros_unbounded` · line 91 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem zeros_unbounded (N : ℕ) : ∃ n, N < n ∧ a n = 0
+Investigation.zeros_unbounded (N : ℕ) : ∃ n, N < n ∧ a n = 0
 ```
 
-- `remainder_bound` · line 95 · unverified · axioms unavailable
+- `Investigation.remainder_bound` · line 95 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem remainder_bound (n : ℕ) (hn : 1 ≤ n) : a n ≤ 2*n-1
+Investigation.remainder_bound (n : ℕ) (hn : 1 ≤ n) : a n ≤ 2 * n - 1
 ```
 
-- `zero_predecessor` · line 108 · unverified · axioms unavailable
+- `Investigation.zero_predecessor` · line 108 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem zero_predecessor (n : ℕ) (hn : 1 ≤ n) (hz : a (n+1) = 0) :
-    0 < a n ∧ a n ∣ 2*n+1
+Investigation.zero_predecessor (n : ℕ) (hn : 1 ≤ n) (hz : a (n + 1) = 0) : 0 < a n ∧ a n ∣ 2 * n + 1
 ```
 
-- `local_invariant_counterexample` · line 119 · unverified · axioms unavailable
+- `Investigation.local_invariant_counterexample` · line 119 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem local_invariant_counterexample :
-    let n
+Investigation.local_invariant_counterexample :
+  have n := 28;
+  have x := 6;
+  have g := x.gcd (2 * n + 1);
+  have y := x - g;
+  x % 2 = n % 2 ∧
+    x ≤ 2 * n - 1 ∧
+      1 < g ∧
+        0 < y ∧
+          (2 * x + 2 * n + 1).minFac ≤ x ∧ ¬Nat.Prime (2 * y + 2 * (n + 1) + 1) ∧ y < (2 * y + 2 * (n + 1) + 1).minFac
 ```
 
-- `gcd_candidate` · line 129 · unverified · axioms unavailable
+- `Investigation.gcd_candidate` · line 129 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gcd_candidate (x n : ℕ) :
-    Nat.gcd x (2*x+2*n+1) = Nat.gcd x (2*n+1)
+Investigation.gcd_candidate (x n : ℕ) : x.gcd (2 * x + 2 * n + 1) = x.gcd (2 * n + 1)
 ```
 
-- `prime_unit_step` · line 134 · unverified · axioms unavailable
+- `Investigation.prime_unit_step` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_unit_step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n)
-    (hp : (2*a n+2*n+1).Prime) :
-    a (n+1) = a n-1
+Investigation.prime_unit_step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n) (hp : Nat.Prime (2 * a n + 2 * n + 1)) :
+  a (n + 1) = a n - 1
 ```
 
-- `prime_stretch` · line 144 · unverified · axioms unavailable
+- `Investigation.prime_stretch` · line 144 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_stretch (n k : ℕ) (hn : 1 ≤ n)
-    (hp : (2*a n+2*n+1).Prime) (hk : k ≤ a n) :
-    a (n+k) = a n-k
+Investigation.prime_stretch (n k : ℕ) (hn : 1 ≤ n) (hp : Nat.Prime (2 * a n + 2 * n + 1)) (hk : k ≤ a n) :
+  a (n + k) = a n - k
 ```
 
-- `prime_stretch_zero` · line 157 · unverified · axioms unavailable
+- `Investigation.prime_stretch_zero` · line 157 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_stretch_zero (n : ℕ) (hn : 1 ≤ n)
-    (hp : (2*a n+2*n+1).Prime) :
-    a (n+a n) = 0 ∧ (2*(n+a n)+1).Prime
+Investigation.prime_stretch_zero (n : ℕ) (hn : 1 ≤ n) (hp : Nat.Prime (2 * a n + 2 * n + 1)) :
+  a (n + a n) = 0 ∧ Nat.Prime (2 * (n + a n) + 1)
 ```
 
-- `unit_stretch` · line 164 · unverified · axioms unavailable
+- `Investigation.unit_stretch` · line 164 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem unit_stretch (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
-    (hu : ∀ j < k, Nat.gcd (a n-j) (2*a n+2*n+1) = 1) :
-    a (n+k) = a n-k
+Investigation.unit_stretch (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
+  (hu : ∀ j < k, (OMA.S_oeis_a261302.a n - j).gcd (2 * OMA.S_oeis_a261302.a n + 2 * n + 1) = 1) : a (n + k) = a n - k
 ```
 
-- `small_remainder_zero` · line 179 · unverified · axioms unavailable
+- `Investigation.small_remainder_zero` · line 179 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem small_remainder_zero (n : ℕ) (hn : 1 ≤ n)
-    (hm : a n < (2*a n+2*n+1).minFac) : a (n+a n) = 0
+Investigation.small_remainder_zero (n : ℕ) (hn : 1 ≤ n) (hm : a n < (2 * a n + 2 * n + 1).minFac) : a (n + a n) = 0
 ```
 
-- `main_iff_factor_bound` · line 185 · unverified · axioms unavailable
+- `Investigation.main_iff_factor_bound` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem main_iff_factor_bound :
-    (∀ n : ℕ, 1 ≤ n → a n = 0 → (2*n+1).Prime) ↔
-    (∀ n : ℕ, 1 ≤ n → ¬ (2*a n+2*n+1).Prime →
-      (2*a n+2*n+1).minFac ≤ a n)
+Investigation.main_iff_factor_bound :
+  (∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a261302.a n = 0 → Nat.Prime (2 * n + 1)) ↔
+    ∀ (n : ℕ),
+      1 ≤ n →
+        ¬Nat.Prime (2 * OMA.S_oeis_a261302.a n + 2 * n + 1) →
+          (2 * OMA.S_oeis_a261302.a n + 2 * n + 1).minFac ≤ OMA.S_oeis_a261302.a n
 ```
 
-- `unit_stretch_of_remainders` · line 203 · unverified · axioms unavailable
+- `Investigation.unit_stretch_of_remainders` · line 203 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem unit_stretch_of_remainders (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
-    (hm : ∀ q : ℕ, q.Prime → q ∣ 2*a n+2*n+1 → k ≤ a n % q) :
-    ∀ j ≤ k, a (n+j) = a n-j
+Investigation.unit_stretch_of_remainders (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
+  (hm : ∀ (q : ℕ), Nat.Prime q → q ∣ 2 * OMA.S_oeis_a261302.a n + 2 * n + 1 → k ≤ OMA.S_oeis_a261302.a n % q) (j : ℕ) :
+  j ≤ k → OMA.S_oeis_a261302.a (n + j) = OMA.S_oeis_a261302.a n - j
 ```
 
-- `prefix_step` · line 223 · unverified · axioms unavailable
+- `Investigation.prefix_step` · line 223 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_step (n : ℕ) (h : Prefix n)
-    (hs : a (n+1) = 0 → (2*(n+1)+1).Prime) : Prefix (n+1)
+Investigation.prefix_step (n : ℕ) (h : Investigation.Prefix n) (hs : a (n + 1) = 0 → Nat.Prime (2 * (n + 1) + 1)) :
+  Investigation.Prefix (n + 1)
 ```
 
-- `advance_stretch` · line 230 · unverified · axioms unavailable
+- `Investigation.advance_stretch` · line 230 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem advance_stretch (n x k : ℕ) (hn : 1 ≤ n) (ha : a n = x)
-    (hprefix : Prefix n) (hk : k ≤ x)
-    (hm : ∀ q : ℕ, q.Prime → q ∣ 2*x+2*n+1 → k ≤ x % q)
-    (hp : x = k → (2*x+2*n+1).Prime) :
-    a (n+k) = x-k ∧ Prefix (n+k)
+Investigation.advance_stretch (n x k : ℕ) (hn : 1 ≤ n) (ha : a n = x) (hprefix : Investigation.Prefix n) (hk : k ≤ x)
+  (hm : ∀ (q : ℕ), Nat.Prime q → q ∣ 2 * x + 2 * n + 1 → k ≤ x % q) (hp : x = k → Nat.Prime (2 * x + 2 * n + 1)) :
+  a (n + k) = x - k ∧ Investigation.Prefix (n + k)
 ```
 
-- `advance_once` · line 249 · unverified · axioms unavailable
+- `Investigation.advance_once` · line 249 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem advance_once (n x y : ℕ) (hn : 1 ≤ n) (ha : a n = x)
-    (hprefix : Prefix n)
-    (hy : Int.natAbs ((x : ℤ)-(Nat.gcd x (2*n+1) : ℤ)) = y)
-    (hp : y = 0 → (2*(n+1)+1).Prime) :
-    a (n+1) = y ∧ Prefix (n+1)
+Investigation.advance_once (n x y : ℕ) (hn : 1 ≤ n) (ha : a n = x) (hprefix : Investigation.Prefix n)
+  (hy : (↑x - ↑(x.gcd (2 * n + 1))).natAbs = y) (hp : y = 0 → Nat.Prime (2 * (n + 1) + 1)) :
+  a (n + 1) = y ∧ Investigation.Prefix (n + 1)
 ```
 
-- `prime_2` · line 264 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2` · line 264 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2 : Nat.Prime 2
+CertifiedPrefix.prime_2 : Nat.Prime 2
 ```
 
-- `prime_3` · line 266 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3` · line 266 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3 : Nat.Prime 3
+CertifiedPrefix.prime_3 : Nat.Prime 3
 ```
 
-- `prime_5` · line 268 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5` · line 268 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5 : Nat.Prime 5
+CertifiedPrefix.prime_5 : Nat.Prime 5
 ```
 
-- `prime_7` · line 270 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_7` · line 270 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_7 : Nat.Prime 7
+CertifiedPrefix.prime_7 : Nat.Prime 7
 ```
 
-- `prime_11` · line 272 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_11` · line 272 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_11 : Nat.Prime 11
+CertifiedPrefix.prime_11 : Nat.Prime 11
 ```
 
-- `prime_13` · line 274 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_13` · line 274 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_13 : Nat.Prime 13
+CertifiedPrefix.prime_13 : Nat.Prime 13
 ```
 
-- `prime_17` · line 276 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_17` · line 276 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_17 : Nat.Prime 17
+CertifiedPrefix.prime_17 : Nat.Prime 17
 ```
 
-- `prime_19` · line 278 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_19` · line 278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_19 : Nat.Prime 19
+CertifiedPrefix.prime_19 : Nat.Prime 19
 ```
 
-- `prime_23` · line 280 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_23` · line 280 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_23 : Nat.Prime 23
+CertifiedPrefix.prime_23 : Nat.Prime 23
 ```
 
-- `prime_29` · line 282 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_29` · line 282 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_29 : Nat.Prime 29
+CertifiedPrefix.prime_29 : Nat.Prime 29
 ```
 
-- `prime_31` · line 284 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_31` · line 284 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_31 : Nat.Prime 31
+CertifiedPrefix.prime_31 : Nat.Prime 31
 ```
 
-- `prime_37` · line 286 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_37` · line 286 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_37 : Nat.Prime 37
+CertifiedPrefix.prime_37 : Nat.Prime 37
 ```
 
-- `prime_41` · line 288 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_41` · line 288 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_41 : Nat.Prime 41
+CertifiedPrefix.prime_41 : Nat.Prime 41
 ```
 
-- `prime_43` · line 290 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_43` · line 290 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_43 : Nat.Prime 43
+CertifiedPrefix.prime_43 : Nat.Prime 43
 ```
 
-- `prime_47` · line 292 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_47` · line 292 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_47 : Nat.Prime 47
+CertifiedPrefix.prime_47 : Nat.Prime 47
 ```
 
-- `prime_53` · line 294 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_53` · line 294 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_53 : Nat.Prime 53
+CertifiedPrefix.prime_53 : Nat.Prime 53
 ```
 
-- `prime_59` · line 296 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_59` · line 296 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_59 : Nat.Prime 59
+CertifiedPrefix.prime_59 : Nat.Prime 59
 ```
 
-- `prime_61` · line 298 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_61` · line 298 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_61 : Nat.Prime 61
+CertifiedPrefix.prime_61 : Nat.Prime 61
 ```
 
-- `prime_67` · line 300 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_67` · line 300 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_67 : Nat.Prime 67
+CertifiedPrefix.prime_67 : Nat.Prime 67
 ```
 
-- `prime_71` · line 302 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_71` · line 302 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_71 : Nat.Prime 71
+CertifiedPrefix.prime_71 : Nat.Prime 71
 ```
 
-- `prime_73` · line 304 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_73` · line 304 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_73 : Nat.Prime 73
+CertifiedPrefix.prime_73 : Nat.Prime 73
 ```
 
-- `prime_79` · line 306 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_79` · line 306 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_79 : Nat.Prime 79
+CertifiedPrefix.prime_79 : Nat.Prime 79
 ```
 
-- `prime_83` · line 308 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_83` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_83 : Nat.Prime 83
+CertifiedPrefix.prime_83 : Nat.Prime 83
 ```
 
-- `prime_89` · line 310 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_89` · line 310 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_89 : Nat.Prime 89
+CertifiedPrefix.prime_89 : Nat.Prime 89
 ```
 
-- `prime_97` · line 312 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_97` · line 312 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_97 : Nat.Prime 97
+CertifiedPrefix.prime_97 : Nat.Prime 97
 ```
 
-- `prime_101` · line 314 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_101` · line 314 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_101 : Nat.Prime 101
+CertifiedPrefix.prime_101 : Nat.Prime 101
 ```
 
-- `prime_103` · line 332 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_103` · line 332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_103 : Nat.Prime 103
+CertifiedPrefix.prime_103 : Nat.Prime 103
 ```
 
-- `prime_107` · line 354 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_107` · line 354 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_107 : Nat.Prime 107
+CertifiedPrefix.prime_107 : Nat.Prime 107
 ```
 
-- `prime_109` · line 372 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_109` · line 372 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_109 : Nat.Prime 109
+CertifiedPrefix.prime_109 : Nat.Prime 109
 ```
 
-- `prime_113` · line 390 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_113` · line 390 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_113 : Nat.Prime 113
+CertifiedPrefix.prime_113 : Nat.Prime 113
 ```
 
-- `prime_127` · line 408 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_127` · line 408 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_127 : Nat.Prime 127
+CertifiedPrefix.prime_127 : Nat.Prime 127
 ```
 
-- `prime_131` · line 430 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_131` · line 430 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_131 : Nat.Prime 131
+CertifiedPrefix.prime_131 : Nat.Prime 131
 ```
 
-- `prime_137` · line 452 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_137` · line 452 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_137 : Nat.Prime 137
+CertifiedPrefix.prime_137 : Nat.Prime 137
 ```
 
-- `prime_139` · line 470 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_139` · line 470 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_139 : Nat.Prime 139
+CertifiedPrefix.prime_139 : Nat.Prime 139
 ```
 
-- `prime_149` · line 492 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_149` · line 492 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_149 : Nat.Prime 149
+CertifiedPrefix.prime_149 : Nat.Prime 149
 ```
 
-- `prime_151` · line 510 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_151` · line 510 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_151 : Nat.Prime 151
+CertifiedPrefix.prime_151 : Nat.Prime 151
 ```
 
-- `prime_157` · line 532 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_157` · line 532 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_157 : Nat.Prime 157
+CertifiedPrefix.prime_157 : Nat.Prime 157
 ```
 
-- `prime_163` · line 554 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_163` · line 554 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_163 : Nat.Prime 163
+CertifiedPrefix.prime_163 : Nat.Prime 163
 ```
 
-- `prime_167` · line 572 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_167` · line 572 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_167 : Nat.Prime 167
+CertifiedPrefix.prime_167 : Nat.Prime 167
 ```
 
-- `prime_173` · line 590 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_173` · line 590 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_173 : Nat.Prime 173
+CertifiedPrefix.prime_173 : Nat.Prime 173
 ```
 
-- `prime_179` · line 608 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_179` · line 608 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_179 : Nat.Prime 179
+CertifiedPrefix.prime_179 : Nat.Prime 179
 ```
 
-- `prime_191` · line 626 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_191` · line 626 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_191 : Nat.Prime 191
+CertifiedPrefix.prime_191 : Nat.Prime 191
 ```
 
-- `prime_193` · line 648 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_193` · line 648 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_193 : Nat.Prime 193
+CertifiedPrefix.prime_193 : Nat.Prime 193
 ```
 
-- `prime_197` · line 666 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_197` · line 666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_197 : Nat.Prime 197
+CertifiedPrefix.prime_197 : Nat.Prime 197
 ```
 
-- `prime_199` · line 684 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_199` · line 684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_199 : Nat.Prime 199
+CertifiedPrefix.prime_199 : Nat.Prime 199
 ```
 
-- `prime_211` · line 706 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_211` · line 706 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_211 : Nat.Prime 211
+CertifiedPrefix.prime_211 : Nat.Prime 211
 ```
 
-- `prime_223` · line 732 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_223` · line 732 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_223 : Nat.Prime 223
+CertifiedPrefix.prime_223 : Nat.Prime 223
 ```
 
-- `prime_227` · line 754 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_227` · line 754 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_227 : Nat.Prime 227
+CertifiedPrefix.prime_227 : Nat.Prime 227
 ```
 
-- `prime_229` · line 772 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_229` · line 772 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_229 : Nat.Prime 229
+CertifiedPrefix.prime_229 : Nat.Prime 229
 ```
 
-- `prime_233` · line 794 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_233` · line 794 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_233 : Nat.Prime 233
+CertifiedPrefix.prime_233 : Nat.Prime 233
 ```
 
-- `prime_239` · line 812 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_239` · line 812 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_239 : Nat.Prime 239
+CertifiedPrefix.prime_239 : Nat.Prime 239
 ```
 
-- `prime_241` · line 834 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_241` · line 834 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_241 : Nat.Prime 241
+CertifiedPrefix.prime_241 : Nat.Prime 241
 ```
 
-- `prime_251` · line 856 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_251` · line 856 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_251 : Nat.Prime 251
+CertifiedPrefix.prime_251 : Nat.Prime 251
 ```
 
-- `prime_263` · line 874 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_263` · line 874 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_263 : Nat.Prime 263
+CertifiedPrefix.prime_263 : Nat.Prime 263
 ```
 
-- `prime_271` · line 892 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_271` · line 892 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_271 : Nat.Prime 271
+CertifiedPrefix.prime_271 : Nat.Prime 271
 ```
 
-- `prime_277` · line 914 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_277` · line 914 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_277 : Nat.Prime 277
+CertifiedPrefix.prime_277 : Nat.Prime 277
 ```
 
-- `prime_281` · line 936 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_281` · line 936 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_281 : Nat.Prime 281
+CertifiedPrefix.prime_281 : Nat.Prime 281
 ```
 
-- `prime_307` · line 958 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_307` · line 958 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_307 : Nat.Prime 307
+CertifiedPrefix.prime_307 : Nat.Prime 307
 ```
 
-- `prime_313` · line 980 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_313` · line 980 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_313 : Nat.Prime 313
+CertifiedPrefix.prime_313 : Nat.Prime 313
 ```
 
-- `prime_331` · line 1002 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_331` · line 1002 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_331 : Nat.Prime 331
+CertifiedPrefix.prime_331 : Nat.Prime 331
 ```
 
-- `prime_337` · line 1028 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_337` · line 1028 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_337 : Nat.Prime 337
+CertifiedPrefix.prime_337 : Nat.Prime 337
 ```
 
-- `prime_359` · line 1050 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_359` · line 1050 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_359 : Nat.Prime 359
+CertifiedPrefix.prime_359 : Nat.Prime 359
 ```
 
-- `prime_367` · line 1068 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_367` · line 1068 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_367 : Nat.Prime 367
+CertifiedPrefix.prime_367 : Nat.Prime 367
 ```
 
-- `prime_373` · line 1090 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_373` · line 1090 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_373 : Nat.Prime 373
+CertifiedPrefix.prime_373 : Nat.Prime 373
 ```
 
-- `prime_379` · line 1112 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_379` · line 1112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_379 : Nat.Prime 379
+CertifiedPrefix.prime_379 : Nat.Prime 379
 ```
 
-- `prime_383` · line 1134 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_383` · line 1134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_383 : Nat.Prime 383
+CertifiedPrefix.prime_383 : Nat.Prime 383
 ```
 
-- `prime_389` · line 1152 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_389` · line 1152 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_389 : Nat.Prime 389
+CertifiedPrefix.prime_389 : Nat.Prime 389
 ```
 
-- `prime_397` · line 1170 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_397` · line 1170 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_397 : Nat.Prime 397
+CertifiedPrefix.prime_397 : Nat.Prime 397
 ```
 
-- `prime_401` · line 1192 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_401` · line 1192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_401 : Nat.Prime 401
+CertifiedPrefix.prime_401 : Nat.Prime 401
 ```
 
-- `prime_421` · line 1210 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_421` · line 1210 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_421 : Nat.Prime 421
+CertifiedPrefix.prime_421 : Nat.Prime 421
 ```
 
-- `prime_431` · line 1236 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_431` · line 1236 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_431 : Nat.Prime 431
+CertifiedPrefix.prime_431 : Nat.Prime 431
 ```
 
-- `prime_439` · line 1258 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_439` · line 1258 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_439 : Nat.Prime 439
+CertifiedPrefix.prime_439 : Nat.Prime 439
 ```
 
-- `prime_443` · line 1280 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_443` · line 1280 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_443 : Nat.Prime 443
+CertifiedPrefix.prime_443 : Nat.Prime 443
 ```
 
-- `prime_449` · line 1302 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_449` · line 1302 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_449 : Nat.Prime 449
+CertifiedPrefix.prime_449 : Nat.Prime 449
 ```
 
-- `prime_487` · line 1320 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_487` · line 1320 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_487 : Nat.Prime 487
+CertifiedPrefix.prime_487 : Nat.Prime 487
 ```
 
-- `prime_491` · line 1338 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_491` · line 1338 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_491 : Nat.Prime 491
+CertifiedPrefix.prime_491 : Nat.Prime 491
 ```
 
-- `prime_499` · line 1360 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_499` · line 1360 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_499 : Nat.Prime 499
+CertifiedPrefix.prime_499 : Nat.Prime 499
 ```
 
-- `prime_503` · line 1382 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_503` · line 1382 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_503 : Nat.Prime 503
+CertifiedPrefix.prime_503 : Nat.Prime 503
 ```
 
-- `prime_521` · line 1400 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_521` · line 1400 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_521 : Nat.Prime 521
+CertifiedPrefix.prime_521 : Nat.Prime 521
 ```
 
-- `prime_523` · line 1422 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_523` · line 1422 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_523 : Nat.Prime 523
+CertifiedPrefix.prime_523 : Nat.Prime 523
 ```
 
-- `prime_557` · line 1444 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_557` · line 1444 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_557 : Nat.Prime 557
+CertifiedPrefix.prime_557 : Nat.Prime 557
 ```
 
-- `prime_563` · line 1462 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_563` · line 1462 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_563 : Nat.Prime 563
+CertifiedPrefix.prime_563 : Nat.Prime 563
 ```
 
-- `prime_569` · line 1480 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_569` · line 1480 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_569 : Nat.Prime 569
+CertifiedPrefix.prime_569 : Nat.Prime 569
 ```
 
-- `prime_571` · line 1498 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_571` · line 1498 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_571 : Nat.Prime 571
+CertifiedPrefix.prime_571 : Nat.Prime 571
 ```
 
-- `prime_577` · line 1524 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_577` · line 1524 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_577 : Nat.Prime 577
+CertifiedPrefix.prime_577 : Nat.Prime 577
 ```
 
-- `prime_659` · line 1542 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_659` · line 1542 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_659 : Nat.Prime 659
+CertifiedPrefix.prime_659 : Nat.Prime 659
 ```
 
-- `prime_683` · line 1564 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_683` · line 1564 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_683 : Nat.Prime 683
+CertifiedPrefix.prime_683 : Nat.Prime 683
 ```
 
-- `prime_701` · line 1586 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_701` · line 1586 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_701 : Nat.Prime 701
+CertifiedPrefix.prime_701 : Nat.Prime 701
 ```
 
-- `prime_709` · line 1608 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_709` · line 1608 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_709 : Nat.Prime 709
+CertifiedPrefix.prime_709 : Nat.Prime 709
 ```
 
-- `prime_743` · line 1630 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_743` · line 1630 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_743 : Nat.Prime 743
+CertifiedPrefix.prime_743 : Nat.Prime 743
 ```
 
-- `prime_761` · line 1652 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_761` · line 1652 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_761 : Nat.Prime 761
+CertifiedPrefix.prime_761 : Nat.Prime 761
 ```
 
-- `prime_811` · line 1674 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_811` · line 1674 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_811 : Nat.Prime 811
+CertifiedPrefix.prime_811 : Nat.Prime 811
 ```
 
-- `prime_821` · line 1696 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_821` · line 1696 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_821 : Nat.Prime 821
+CertifiedPrefix.prime_821 : Nat.Prime 821
 ```
 
-- `prime_829` · line 1718 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_829` · line 1718 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_829 : Nat.Prime 829
+CertifiedPrefix.prime_829 : Nat.Prime 829
 ```
 
-- `prime_863` · line 1740 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_863` · line 1740 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_863 : Nat.Prime 863
+CertifiedPrefix.prime_863 : Nat.Prime 863
 ```
 
-- `prime_887` · line 1758 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_887` · line 1758 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_887 : Nat.Prime 887
+CertifiedPrefix.prime_887 : Nat.Prime 887
 ```
 
-- `prime_907` · line 1776 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_907` · line 1776 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_907 : Nat.Prime 907
+CertifiedPrefix.prime_907 : Nat.Prime 907
 ```
 
-- `prime_947` · line 1798 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_947` · line 1798 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_947 : Nat.Prime 947
+CertifiedPrefix.prime_947 : Nat.Prime 947
 ```
 
-- `prime_953` · line 1820 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_953` · line 1820 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_953 : Nat.Prime 953
+CertifiedPrefix.prime_953 : Nat.Prime 953
 ```
 
-- `prime_983` · line 1842 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_983` · line 1842 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_983 : Nat.Prime 983
+CertifiedPrefix.prime_983 : Nat.Prime 983
 ```
 
-- `prime_991` · line 1860 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_991` · line 1860 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_991 : Nat.Prime 991
+CertifiedPrefix.prime_991 : Nat.Prime 991
 ```
 
-- `prime_997` · line 1886 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_997` · line 1886 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_997 : Nat.Prime 997
+CertifiedPrefix.prime_997 : Nat.Prime 997
 ```
 
-- `prime_1009` · line 1908 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1009` · line 1908 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1009 : Nat.Prime 1009
+CertifiedPrefix.prime_1009 : Nat.Prime 1009
 ```
 
-- `prime_1013` · line 1930 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1013` · line 1930 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1013 : Nat.Prime 1013
+CertifiedPrefix.prime_1013 : Nat.Prime 1013
 ```
 
-- `prime_1031` · line 1952 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1031` · line 1952 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1031 : Nat.Prime 1031
+CertifiedPrefix.prime_1031 : Nat.Prime 1031
 ```
 
-- `prime_1033` · line 1974 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1033` · line 1974 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1033 : Nat.Prime 1033
+CertifiedPrefix.prime_1033 : Nat.Prime 1033
 ```
 
-- `prime_1039` · line 1996 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1039` · line 1996 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1039 : Nat.Prime 1039
+CertifiedPrefix.prime_1039 : Nat.Prime 1039
 ```
 
-- `prime_1061` · line 2018 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1061` · line 2018 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1061 : Nat.Prime 1061
+CertifiedPrefix.prime_1061 : Nat.Prime 1061
 ```
 
-- `prime_1063` · line 2040 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1063` · line 2040 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1063 : Nat.Prime 1063
+CertifiedPrefix.prime_1063 : Nat.Prime 1063
 ```
 
-- `prime_1103` · line 2062 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1103` · line 2062 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1103 : Nat.Prime 1103
+CertifiedPrefix.prime_1103 : Nat.Prime 1103
 ```
 
-- `prime_1109` · line 2084 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1109` · line 2084 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1109 : Nat.Prime 1109
+CertifiedPrefix.prime_1109 : Nat.Prime 1109
 ```
 
-- `prime_1123` · line 2102 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1123` · line 2102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1123 : Nat.Prime 1123
+CertifiedPrefix.prime_1123 : Nat.Prime 1123
 ```
 
-- `prime_1223` · line 2128 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1223` · line 2128 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1223 : Nat.Prime 1223
+CertifiedPrefix.prime_1223 : Nat.Prime 1223
 ```
 
-- `prime_1249` · line 2150 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1249` · line 2150 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1249 : Nat.Prime 1249
+CertifiedPrefix.prime_1249 : Nat.Prime 1249
 ```
 
-- `prime_1289` · line 2172 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1289` · line 2172 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1289 : Nat.Prime 1289
+CertifiedPrefix.prime_1289 : Nat.Prime 1289
 ```
 
-- `prime_1301` · line 2194 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1301` · line 2194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1301 : Nat.Prime 1301
+CertifiedPrefix.prime_1301 : Nat.Prime 1301
 ```
 
-- `prime_1319` · line 2216 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1319` · line 2216 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1319 : Nat.Prime 1319
+CertifiedPrefix.prime_1319 : Nat.Prime 1319
 ```
 
-- `prime_1367` · line 2234 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1367` · line 2234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1367 : Nat.Prime 1367
+CertifiedPrefix.prime_1367 : Nat.Prime 1367
 ```
 
-- `prime_1409` · line 2252 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1409` · line 2252 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1409 : Nat.Prime 1409
+CertifiedPrefix.prime_1409 : Nat.Prime 1409
 ```
 
-- `prime_1487` · line 2270 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1487` · line 2270 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1487 : Nat.Prime 1487
+CertifiedPrefix.prime_1487 : Nat.Prime 1487
 ```
 
-- `prime_1489` · line 2288 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1489` · line 2288 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1489 : Nat.Prime 1489
+CertifiedPrefix.prime_1489 : Nat.Prime 1489
 ```
 
-- `prime_1523` · line 2310 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1523` · line 2310 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1523 : Nat.Prime 1523
+CertifiedPrefix.prime_1523 : Nat.Prime 1523
 ```
 
-- `prime_1579` · line 2328 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1579` · line 2328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1579 : Nat.Prime 1579
+CertifiedPrefix.prime_1579 : Nat.Prime 1579
 ```
 
-- `prime_1583` · line 2350 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1583` · line 2350 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1583 : Nat.Prime 1583
+CertifiedPrefix.prime_1583 : Nat.Prime 1583
 ```
 
-- `prime_1597` · line 2372 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1597` · line 2372 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1597 : Nat.Prime 1597
+CertifiedPrefix.prime_1597 : Nat.Prime 1597
 ```
 
-- `prime_1601` · line 2398 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1601` · line 2398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1601 : Nat.Prime 1601
+CertifiedPrefix.prime_1601 : Nat.Prime 1601
 ```
 
-- `prime_1607` · line 2416 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1607` · line 2416 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1607 : Nat.Prime 1607
+CertifiedPrefix.prime_1607 : Nat.Prime 1607
 ```
 
-- `prime_1609` · line 2438 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1609` · line 2438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1609 : Nat.Prime 1609
+CertifiedPrefix.prime_1609 : Nat.Prime 1609
 ```
 
-- `prime_1627` · line 2460 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1627` · line 2460 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1627 : Nat.Prime 1627
+CertifiedPrefix.prime_1627 : Nat.Prime 1627
 ```
 
-- `prime_1663` · line 2482 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1663` · line 2482 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1663 : Nat.Prime 1663
+CertifiedPrefix.prime_1663 : Nat.Prime 1663
 ```
 
-- `prime_1721` · line 2504 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1721` · line 2504 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1721 : Nat.Prime 1721
+CertifiedPrefix.prime_1721 : Nat.Prime 1721
 ```
 
-- `prime_1723` · line 2526 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1723` · line 2526 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1723 : Nat.Prime 1723
+CertifiedPrefix.prime_1723 : Nat.Prime 1723
 ```
 
-- `prime_1913` · line 2552 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1913` · line 2552 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1913 : Nat.Prime 1913
+CertifiedPrefix.prime_1913 : Nat.Prime 1913
 ```
 
-- `prime_1993` · line 2570 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1993` · line 2570 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1993 : Nat.Prime 1993
+CertifiedPrefix.prime_1993 : Nat.Prime 1993
 ```
 
-- `prime_1999` · line 2592 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1999` · line 2592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1999 : Nat.Prime 1999
+CertifiedPrefix.prime_1999 : Nat.Prime 1999
 ```
 
-- `prime_2017` · line 2614 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2017` · line 2614 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2017 : Nat.Prime 2017
+CertifiedPrefix.prime_2017 : Nat.Prime 2017
 ```
 
-- `prime_2027` · line 2636 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2027` · line 2636 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2027 : Nat.Prime 2027
+CertifiedPrefix.prime_2027 : Nat.Prime 2027
 ```
 
-- `prime_2129` · line 2654 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2129` · line 2654 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2129 : Nat.Prime 2129
+CertifiedPrefix.prime_2129 : Nat.Prime 2129
 ```
 
-- `prime_2131` · line 2676 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2131` · line 2676 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2131 : Nat.Prime 2131
+CertifiedPrefix.prime_2131 : Nat.Prime 2131
 ```
 
-- `prime_2161` · line 2702 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2161` · line 2702 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2161 : Nat.Prime 2161
+CertifiedPrefix.prime_2161 : Nat.Prime 2161
 ```
 
-- `prime_2309` · line 2724 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2309` · line 2724 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2309 : Nat.Prime 2309
+CertifiedPrefix.prime_2309 : Nat.Prime 2309
 ```
 
-- `prime_2333` · line 2742 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2333` · line 2742 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2333 : Nat.Prime 2333
+CertifiedPrefix.prime_2333 : Nat.Prime 2333
 ```
 
-- `prime_2339` · line 2764 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2339` · line 2764 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2339 : Nat.Prime 2339
+CertifiedPrefix.prime_2339 : Nat.Prime 2339
 ```
 
-- `prime_2341` · line 2786 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2341` · line 2786 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2341 : Nat.Prime 2341
+CertifiedPrefix.prime_2341 : Nat.Prime 2341
 ```
 
-- `prime_2609` · line 2812 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2609` · line 2812 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2609 : Nat.Prime 2609
+CertifiedPrefix.prime_2609 : Nat.Prime 2609
 ```
 
-- `prime_2741` · line 2830 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2741` · line 2830 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2741 : Nat.Prime 2741
+CertifiedPrefix.prime_2741 : Nat.Prime 2741
 ```
 
-- `prime_2789` · line 2852 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2789` · line 2852 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2789 : Nat.Prime 2789
+CertifiedPrefix.prime_2789 : Nat.Prime 2789
 ```
 
-- `prime_2791` · line 2874 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2791` · line 2874 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2791 : Nat.Prime 2791
+CertifiedPrefix.prime_2791 : Nat.Prime 2791
 ```
 
-- `prime_2819` · line 2900 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2819` · line 2900 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2819 : Nat.Prime 2819
+CertifiedPrefix.prime_2819 : Nat.Prime 2819
 ```
 
-- `prime_3109` · line 2918 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3109` · line 2918 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3109 : Nat.Prime 3109
+CertifiedPrefix.prime_3109 : Nat.Prime 3109
 ```
 
-- `prime_3167` · line 2944 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3167` · line 2944 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3167 : Nat.Prime 3167
+CertifiedPrefix.prime_3167 : Nat.Prime 3167
 ```
 
-- `prime_3299` · line 2962 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3299` · line 2962 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3299 : Nat.Prime 3299
+CertifiedPrefix.prime_3299 : Nat.Prime 3299
 ```
 
-- `prime_3389` · line 2984 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3389` · line 2984 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3389 : Nat.Prime 3389
+CertifiedPrefix.prime_3389 : Nat.Prime 3389
 ```
 
-- `prime_3697` · line 3006 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3697` · line 3006 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3697 : Nat.Prime 3697
+CertifiedPrefix.prime_3697 : Nat.Prime 3697
 ```
 
-- `prime_3761` · line 3032 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3761` · line 3032 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3761 : Nat.Prime 3761
+CertifiedPrefix.prime_3761 : Nat.Prime 3761
 ```
 
-- `prime_3943` · line 3054 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3943` · line 3054 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3943 : Nat.Prime 3943
+CertifiedPrefix.prime_3943 : Nat.Prime 3943
 ```
 
-- `prime_4153` · line 3076 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4153` · line 3076 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4153 : Nat.Prime 4153
+CertifiedPrefix.prime_4153 : Nat.Prime 4153
 ```
 
-- `prime_4243` · line 3098 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4243` · line 3098 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4243 : Nat.Prime 4243
+CertifiedPrefix.prime_4243 : Nat.Prime 4243
 ```
 
-- `prime_4253` · line 3124 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4253` · line 3124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4253 : Nat.Prime 4253
+CertifiedPrefix.prime_4253 : Nat.Prime 4253
 ```
 
-- `prime_4451` · line 3142 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4451` · line 3142 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4451 : Nat.Prime 4451
+CertifiedPrefix.prime_4451 : Nat.Prime 4451
 ```
 
-- `prime_4493` · line 3164 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4493` · line 3164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4493 : Nat.Prime 4493
+CertifiedPrefix.prime_4493 : Nat.Prime 4493
 ```
 
-- `prime_4549` · line 3182 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4549` · line 3182 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4549 : Nat.Prime 4549
+CertifiedPrefix.prime_4549 : Nat.Prime 4549
 ```
 
-- `prime_4679` · line 3204 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4679` · line 3204 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4679 : Nat.Prime 4679
+CertifiedPrefix.prime_4679 : Nat.Prime 4679
 ```
 
-- `prime_4817` · line 3222 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4817` · line 3222 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4817 : Nat.Prime 4817
+CertifiedPrefix.prime_4817 : Nat.Prime 4817
 ```
 
-- `prime_4957` · line 3244 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4957` · line 3244 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4957 : Nat.Prime 4957
+CertifiedPrefix.prime_4957 : Nat.Prime 4957
 ```
 
-- `prime_4973` · line 3270 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4973` · line 3270 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4973 : Nat.Prime 4973
+CertifiedPrefix.prime_4973 : Nat.Prime 4973
 ```
 
-- `prime_5323` · line 3292 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5323` · line 3292 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5323 : Nat.Prime 5323
+CertifiedPrefix.prime_5323 : Nat.Prime 5323
 ```
 
-- `prime_5711` · line 3314 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5711` · line 3314 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5711 : Nat.Prime 5711
+CertifiedPrefix.prime_5711 : Nat.Prime 5711
 ```
 
-- `prime_5897` · line 3336 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5897` · line 3336 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5897 : Nat.Prime 5897
+CertifiedPrefix.prime_5897 : Nat.Prime 5897
 ```
 
-- `prime_5953` · line 3358 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5953` · line 3358 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5953 : Nat.Prime 5953
+CertifiedPrefix.prime_5953 : Nat.Prime 5953
 ```
 
-- `prime_6067` · line 3380 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6067` · line 3380 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6067 : Nat.Prime 6067
+CertifiedPrefix.prime_6067 : Nat.Prime 6067
 ```
 
-- `prime_6113` · line 3402 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6113` · line 3402 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6113 : Nat.Prime 6113
+CertifiedPrefix.prime_6113 : Nat.Prime 6113
 ```
 
-- `prime_6257` · line 3420 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6257` · line 3420 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6257 : Nat.Prime 6257
+CertifiedPrefix.prime_6257 : Nat.Prime 6257
 ```
 
-- `prime_6317` · line 3442 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6317` · line 3442 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6317 : Nat.Prime 6317
+CertifiedPrefix.prime_6317 : Nat.Prime 6317
 ```
 
-- `prime_6323` · line 3460 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6323` · line 3460 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6323 : Nat.Prime 6323
+CertifiedPrefix.prime_6323 : Nat.Prime 6323
 ```
 
-- `prime_6619` · line 3482 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6619` · line 3482 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6619 : Nat.Prime 6619
+CertifiedPrefix.prime_6619 : Nat.Prime 6619
 ```
 
-- `prime_6949` · line 3504 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6949` · line 3504 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6949 : Nat.Prime 6949
+CertifiedPrefix.prime_6949 : Nat.Prime 6949
 ```
 
-- `prime_6971` · line 3526 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6971` · line 3526 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6971 : Nat.Prime 6971
+CertifiedPrefix.prime_6971 : Nat.Prime 6971
 ```
 
-- `prime_7043` · line 3552 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_7043` · line 3552 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_7043 : Nat.Prime 7043
+CertifiedPrefix.prime_7043 : Nat.Prime 7043
 ```
 
-- `prime_7193` · line 3574 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_7193` · line 3574 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_7193 : Nat.Prime 7193
+CertifiedPrefix.prime_7193 : Nat.Prime 7193
 ```
 
-- `prime_7481` · line 3596 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_7481` · line 3596 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_7481 : Nat.Prime 7481
+CertifiedPrefix.prime_7481 : Nat.Prime 7481
 ```
 
-- `prime_7793` · line 3622 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_7793` · line 3622 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_7793 : Nat.Prime 7793
+CertifiedPrefix.prime_7793 : Nat.Prime 7793
 ```
 
-- `prime_8111` · line 3640 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_8111` · line 3640 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_8111 : Nat.Prime 8111
+CertifiedPrefix.prime_8111 : Nat.Prime 8111
 ```
 
-- `prime_8161` · line 3662 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_8161` · line 3662 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_8161 : Nat.Prime 8161
+CertifiedPrefix.prime_8161 : Nat.Prime 8161
 ```
 
-- `prime_8443` · line 3688 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_8443` · line 3688 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_8443 : Nat.Prime 8443
+CertifiedPrefix.prime_8443 : Nat.Prime 8443
 ```
 
-- `prime_8663` · line 3714 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_8663` · line 3714 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_8663 : Nat.Prime 8663
+CertifiedPrefix.prime_8663 : Nat.Prime 8663
 ```
 
-- `prime_9109` · line 3736 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_9109` · line 3736 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_9109 : Nat.Prime 9109
+CertifiedPrefix.prime_9109 : Nat.Prime 9109
 ```
 
-- `prime_9199` · line 3762 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_9199` · line 3762 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_9199 : Nat.Prime 9199
+CertifiedPrefix.prime_9199 : Nat.Prime 9199
 ```
 
-- `prime_9433` · line 3788 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_9433` · line 3788 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_9433 : Nat.Prime 9433
+CertifiedPrefix.prime_9433 : Nat.Prime 9433
 ```
 
-- `prime_9949` · line 3810 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_9949` · line 3810 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_9949 : Nat.Prime 9949
+CertifiedPrefix.prime_9949 : Nat.Prime 9949
 ```
 
-- `prime_10453` · line 3832 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_10453` · line 3832 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_10453 : Nat.Prime 10453
+CertifiedPrefix.prime_10453 : Nat.Prime 10453
 ```
 
-- `prime_11261` · line 3858 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_11261` · line 3858 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_11261 : Nat.Prime 11261
+CertifiedPrefix.prime_11261 : Nat.Prime 11261
 ```
 
-- `prime_11383` · line 3880 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_11383` · line 3880 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_11383 : Nat.Prime 11383
+CertifiedPrefix.prime_11383 : Nat.Prime 11383
 ```
 
-- `prime_12433` · line 3906 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_12433` · line 3906 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_12433 : Nat.Prime 12433
+CertifiedPrefix.prime_12433 : Nat.Prime 12433
 ```
 
-- `prime_12437` · line 3932 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_12437` · line 3932 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_12437 : Nat.Prime 12437
+CertifiedPrefix.prime_12437 : Nat.Prime 12437
 ```
 
-- `prime_12619` · line 3950 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_12619` · line 3950 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_12619 : Nat.Prime 12619
+CertifiedPrefix.prime_12619 : Nat.Prime 12619
 ```
 
-- `prime_12967` · line 3972 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_12967` · line 3972 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_12967 : Nat.Prime 12967
+CertifiedPrefix.prime_12967 : Nat.Prime 12967
 ```
 
-- `prime_14009` · line 3994 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_14009` · line 3994 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_14009 : Nat.Prime 14009
+CertifiedPrefix.prime_14009 : Nat.Prime 14009
 ```
 
-- `prime_14029` · line 4016 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_14029` · line 4016 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_14029 : Nat.Prime 14029
+CertifiedPrefix.prime_14029 : Nat.Prime 14029
 ```
 
-- `prime_14437` · line 4042 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_14437` · line 4042 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_14437 : Nat.Prime 14437
+CertifiedPrefix.prime_14437 : Nat.Prime 14437
 ```
 
-- `prime_14741` · line 4064 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_14741` · line 4064 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_14741 : Nat.Prime 14741
+CertifiedPrefix.prime_14741 : Nat.Prime 14741
 ```
 
-- `prime_15527` · line 4090 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_15527` · line 4090 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_15527 : Nat.Prime 15527
+CertifiedPrefix.prime_15527 : Nat.Prime 15527
 ```
 
-- `prime_15907` · line 4112 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_15907` · line 4112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_15907 : Nat.Prime 15907
+CertifiedPrefix.prime_15907 : Nat.Prime 15907
 ```
 
-- `prime_15959` · line 4138 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_15959` · line 4138 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_15959 : Nat.Prime 15959
+CertifiedPrefix.prime_15959 : Nat.Prime 15959
 ```
 
-- `prime_16091` · line 4160 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_16091` · line 4160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_16091 : Nat.Prime 16091
+CertifiedPrefix.prime_16091 : Nat.Prime 16091
 ```
 
-- `prime_16747` · line 4182 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_16747` · line 4182 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_16747 : Nat.Prime 16747
+CertifiedPrefix.prime_16747 : Nat.Prime 16747
 ```
 
-- `prime_16883` · line 4204 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_16883` · line 4204 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_16883 : Nat.Prime 16883
+CertifiedPrefix.prime_16883 : Nat.Prime 16883
 ```
 
-- `prime_17137` · line 4226 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_17137` · line 4226 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_17137 : Nat.Prime 17137
+CertifiedPrefix.prime_17137 : Nat.Prime 17137
 ```
 
-- `prime_17623` · line 4252 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_17623` · line 4252 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_17623 : Nat.Prime 17623
+CertifiedPrefix.prime_17623 : Nat.Prime 17623
 ```
 
-- `prime_18691` · line 4278 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_18691` · line 4278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_18691 : Nat.Prime 18691
+CertifiedPrefix.prime_18691 : Nat.Prime 18691
 ```
 
-- `prime_18803` · line 4308 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_18803` · line 4308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_18803 : Nat.Prime 18803
+CertifiedPrefix.prime_18803 : Nat.Prime 18803
 ```
 
-- `prime_19993` · line 4334 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_19993` · line 4334 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_19993 : Nat.Prime 19993
+CertifiedPrefix.prime_19993 : Nat.Prime 19993
 ```
 
-- `prime_20233` · line 4360 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_20233` · line 4360 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_20233 : Nat.Prime 20233
+CertifiedPrefix.prime_20233 : Nat.Prime 20233
 ```
 
-- `prime_23321` · line 4382 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_23321` · line 4382 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_23321 : Nat.Prime 23321
+CertifiedPrefix.prime_23321 : Nat.Prime 23321
 ```
 
-- `prime_23743` · line 4408 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_23743` · line 4408 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_23743 : Nat.Prime 23743
+CertifiedPrefix.prime_23743 : Nat.Prime 23743
 ```
 
-- `prime_30181` · line 4430 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_30181` · line 4430 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_30181 : Nat.Prime 30181
+CertifiedPrefix.prime_30181 : Nat.Prime 30181
 ```
 
-- `prime_31477` · line 4456 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_31477` · line 4456 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_31477 : Nat.Prime 31477
+CertifiedPrefix.prime_31477 : Nat.Prime 31477
 ```
 
-- `prime_32993` · line 4482 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_32993` · line 4482 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_32993 : Nat.Prime 32993
+CertifiedPrefix.prime_32993 : Nat.Prime 32993
 ```
 
-- `prime_33767` · line 4500 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_33767` · line 4500 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_33767 : Nat.Prime 33767
+CertifiedPrefix.prime_33767 : Nat.Prime 33767
 ```
 
-- `prime_33773` · line 4518 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_33773` · line 4518 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_33773 : Nat.Prime 33773
+CertifiedPrefix.prime_33773 : Nat.Prime 33773
 ```
 
-- `prime_36527` · line 4536 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_36527` · line 4536 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_36527 : Nat.Prime 36527
+CertifiedPrefix.prime_36527 : Nat.Prime 36527
 ```
 
-- `prime_43319` · line 4558 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_43319` · line 4558 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_43319 : Nat.Prime 43319
+CertifiedPrefix.prime_43319 : Nat.Prime 43319
 ```
 
-- `prime_45533` · line 4580 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_45533` · line 4580 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_45533 : Nat.Prime 45533
+CertifiedPrefix.prime_45533 : Nat.Prime 45533
 ```
 
-- `prime_49739` · line 4598 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_49739` · line 4598 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_49739 : Nat.Prime 49739
+CertifiedPrefix.prime_49739 : Nat.Prime 49739
 ```
 
-- `prime_50513` · line 4620 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_50513` · line 4620 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_50513 : Nat.Prime 50513
+CertifiedPrefix.prime_50513 : Nat.Prime 50513
 ```
 
-- `prime_52127` · line 4646 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_52127` · line 4646 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_52127 : Nat.Prime 52127
+CertifiedPrefix.prime_52127 : Nat.Prime 52127
 ```
 
-- `prime_52541` · line 4668 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_52541` · line 4668 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_52541 : Nat.Prime 52541
+CertifiedPrefix.prime_52541 : Nat.Prime 52541
 ```
 
-- `prime_53047` · line 4694 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_53047` · line 4694 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_53047 : Nat.Prime 53047
+CertifiedPrefix.prime_53047 : Nat.Prime 53047
 ```
 
-- `prime_60527` · line 4720 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_60527` · line 4720 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_60527 : Nat.Prime 60527
+CertifiedPrefix.prime_60527 : Nat.Prime 60527
 ```
 
-- `prime_60637` · line 4742 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_60637` · line 4742 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_60637 : Nat.Prime 60637
+CertifiedPrefix.prime_60637 : Nat.Prime 60637
 ```
 
-- `prime_65449` · line 4768 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_65449` · line 4768 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_65449 : Nat.Prime 65449
+CertifiedPrefix.prime_65449 : Nat.Prime 65449
 ```
 
-- `prime_77521` · line 4790 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_77521` · line 4790 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_77521 : Nat.Prime 77521
+CertifiedPrefix.prime_77521 : Nat.Prime 77521
 ```
 
-- `prime_78509` · line 4820 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_78509` · line 4820 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_78509 : Nat.Prime 78509
+CertifiedPrefix.prime_78509 : Nat.Prime 78509
 ```
 
-- `prime_80849` · line 4842 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_80849` · line 4842 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_80849 : Nat.Prime 80849
+CertifiedPrefix.prime_80849 : Nat.Prime 80849
 ```
 
-- `prime_83653` · line 4864 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_83653` · line 4864 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_83653 : Nat.Prime 83653
+CertifiedPrefix.prime_83653 : Nat.Prime 83653
 ```
 
-- `prime_93901` · line 4886 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_93901` · line 4886 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_93901 : Nat.Prime 93901
+CertifiedPrefix.prime_93901 : Nat.Prime 93901
 ```
 
-- `prime_101027` · line 4912 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_101027` · line 4912 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_101027 : Nat.Prime 101027
+CertifiedPrefix.prime_101027 : Nat.Prime 101027
 ```
 
-- `prime_101117` · line 4930 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_101117` · line 4930 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_101117 : Nat.Prime 101117
+CertifiedPrefix.prime_101117 : Nat.Prime 101117
 ```
 
-- `prime_118399` · line 4952 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_118399` · line 4952 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_118399 : Nat.Prime 118399
+CertifiedPrefix.prime_118399 : Nat.Prime 118399
 ```
 
-- `prime_119737` · line 4978 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_119737` · line 4978 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_119737 : Nat.Prime 119737
+CertifiedPrefix.prime_119737 : Nat.Prime 119737
 ```
 
-- `prime_124181` · line 5000 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_124181` · line 5000 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_124181 : Nat.Prime 124181
+CertifiedPrefix.prime_124181 : Nat.Prime 124181
 ```
 
-- `prime_128311` · line 5026 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_128311` · line 5026 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_128311 : Nat.Prime 128311
+CertifiedPrefix.prime_128311 : Nat.Prime 128311
 ```
 
-- `prime_129719` · line 5060 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_129719` · line 5060 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_129719 : Nat.Prime 129719
+CertifiedPrefix.prime_129719 : Nat.Prime 129719
 ```
 
-- `prime_141697` · line 5082 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_141697` · line 5082 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_141697 : Nat.Prime 141697
+CertifiedPrefix.prime_141697 : Nat.Prime 141697
 ```
 
-- `prime_145723` · line 5104 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_145723` · line 5104 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_145723 : Nat.Prime 145723
+CertifiedPrefix.prime_145723 : Nat.Prime 145723
 ```
 
-- `prime_157019` · line 5130 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_157019` · line 5130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_157019 : Nat.Prime 157019
+CertifiedPrefix.prime_157019 : Nat.Prime 157019
 ```
 
-- `prime_161569` · line 5148 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_161569` · line 5148 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_161569 : Nat.Prime 161569
+CertifiedPrefix.prime_161569 : Nat.Prime 161569
 ```
 
-- `prime_167471` · line 5174 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_167471` · line 5174 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_167471 : Nat.Prime 167471
+CertifiedPrefix.prime_167471 : Nat.Prime 167471
 ```
 
-- `prime_181537` · line 5196 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_181537` · line 5196 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_181537 : Nat.Prime 181537
+CertifiedPrefix.prime_181537 : Nat.Prime 181537
 ```
 
-- `prime_181609` · line 5222 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_181609` · line 5222 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_181609 : Nat.Prime 181609
+CertifiedPrefix.prime_181609 : Nat.Prime 181609
 ```
 
-- `prime_186283` · line 5252 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_186283` · line 5252 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_186283 : Nat.Prime 186283
+CertifiedPrefix.prime_186283 : Nat.Prime 186283
 ```
 
-- `prime_210809` · line 5278 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_210809` · line 5278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_210809 : Nat.Prime 210809
+CertifiedPrefix.prime_210809 : Nat.Prime 210809
 ```
 
-- `prime_256589` · line 5300 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_256589` · line 5300 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_256589 : Nat.Prime 256589
+CertifiedPrefix.prime_256589 : Nat.Prime 256589
 ```
 
-- `prime_265339` · line 5322 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_265339` · line 5322 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_265339 : Nat.Prime 265339
+CertifiedPrefix.prime_265339 : Nat.Prime 265339
 ```
 
-- `prime_275963` · line 5344 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_275963` · line 5344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_275963 : Nat.Prime 275963
+CertifiedPrefix.prime_275963 : Nat.Prime 275963
 ```
 
-- `prime_302681` · line 5366 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_302681` · line 5366 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_302681 : Nat.Prime 302681
+CertifiedPrefix.prime_302681 : Nat.Prime 302681
 ```
 
-- `prime_330839` · line 5396 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_330839` · line 5396 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_330839 : Nat.Prime 330839
+CertifiedPrefix.prime_330839 : Nat.Prime 330839
 ```
 
-- `prime_387631` · line 5418 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_387631` · line 5418 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_387631 : Nat.Prime 387631
+CertifiedPrefix.prime_387631 : Nat.Prime 387631
 ```
 
-- `prime_417017` · line 5448 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_417017` · line 5448 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_417017 : Nat.Prime 417017
+CertifiedPrefix.prime_417017 : Nat.Prime 417017
 ```
 
-- `prime_496747` · line 5466 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_496747` · line 5466 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_496747 : Nat.Prime 496747
+CertifiedPrefix.prime_496747 : Nat.Prime 496747
 ```
 
-- `prime_625489` · line 5488 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_625489` · line 5488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_625489 : Nat.Prime 625489
+CertifiedPrefix.prime_625489 : Nat.Prime 625489
 ```
 
-- `prime_633791` · line 5514 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_633791` · line 5514 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_633791 : Nat.Prime 633791
+CertifiedPrefix.prime_633791 : Nat.Prime 633791
 ```
 
-- `prime_662477` · line 5540 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_662477` · line 5540 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_662477 : Nat.Prime 662477
+CertifiedPrefix.prime_662477 : Nat.Prime 662477
 ```
 
-- `prime_680767` · line 5562 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_680767` · line 5562 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_680767 : Nat.Prime 680767
+CertifiedPrefix.prime_680767 : Nat.Prime 680767
 ```
 
-- `prime_718423` · line 5588 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_718423` · line 5588 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_718423 : Nat.Prime 718423
+CertifiedPrefix.prime_718423 : Nat.Prime 718423
 ```
 
-- `prime_745133` · line 5610 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_745133` · line 5610 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_745133 : Nat.Prime 745133
+CertifiedPrefix.prime_745133 : Nat.Prime 745133
 ```
 
-- `prime_790021` · line 5628 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_790021` · line 5628 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_790021 : Nat.Prime 790021
+CertifiedPrefix.prime_790021 : Nat.Prime 790021
 ```
 
-- `prime_823981` · line 5662 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_823981` · line 5662 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_823981 : Nat.Prime 823981
+CertifiedPrefix.prime_823981 : Nat.Prime 823981
 ```
 
-- `prime_907691` · line 5692 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_907691` · line 5692 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_907691 : Nat.Prime 907691
+CertifiedPrefix.prime_907691 : Nat.Prime 907691
 ```
 
-- `prime_907727` · line 5718 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_907727` · line 5718 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_907727 : Nat.Prime 907727
+CertifiedPrefix.prime_907727 : Nat.Prime 907727
 ```
 
-- `prime_907757` · line 5740 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_907757` · line 5740 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_907757 : Nat.Prime 907757
+CertifiedPrefix.prime_907757 : Nat.Prime 907757
 ```
 
-- `prime_1046369` · line 5762 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1046369` · line 5762 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1046369 : Nat.Prime 1046369
+CertifiedPrefix.prime_1046369 : Nat.Prime 1046369
 ```
 
-- `prime_1065677` · line 5784 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1065677` · line 5784 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1065677 : Nat.Prime 1065677
+CertifiedPrefix.prime_1065677 : Nat.Prime 1065677
 ```
 
-- `prime_1095811` · line 5806 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1095811` · line 5806 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1095811 : Nat.Prime 1095811
+CertifiedPrefix.prime_1095811 : Nat.Prime 1095811
 ```
 
-- `prime_1098709` · line 5832 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1098709` · line 5832 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1098709 : Nat.Prime 1098709
+CertifiedPrefix.prime_1098709 : Nat.Prime 1098709
 ```
 
-- `prime_1476203` · line 5858 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1476203` · line 5858 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1476203 : Nat.Prime 1476203
+CertifiedPrefix.prime_1476203 : Nat.Prime 1476203
 ```
 
-- `prime_2493721` · line 5884 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2493721` · line 5884 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2493721 : Nat.Prime 2493721
+CertifiedPrefix.prime_2493721 : Nat.Prime 2493721
 ```
 
-- `prime_2602711` · line 5910 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2602711` · line 5910 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2602711 : Nat.Prime 2602711
+CertifiedPrefix.prime_2602711 : Nat.Prime 2602711
 ```
 
-- `prime_2723069` · line 5940 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2723069` · line 5940 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2723069 : Nat.Prime 2723069
+CertifiedPrefix.prime_2723069 : Nat.Prime 2723069
 ```
 
-- `prime_3196511` · line 5958 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3196511` · line 5958 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3196511 : Nat.Prime 3196511
+CertifiedPrefix.prime_3196511 : Nat.Prime 3196511
 ```
 
-- `prime_3502943` · line 5984 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3502943` · line 5984 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3502943 : Nat.Prime 3502943
+CertifiedPrefix.prime_3502943 : Nat.Prime 3502943
 ```
 
-- `prime_3599639` · line 6006 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3599639` · line 6006 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3599639 : Nat.Prime 3599639
+CertifiedPrefix.prime_3599639 : Nat.Prime 3599639
 ```
 
-- `prime_5176763` · line 6032 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5176763` · line 6032 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5176763 : Nat.Prime 5176763
+CertifiedPrefix.prime_5176763 : Nat.Prime 5176763
 ```
 
-- `prime_5821129` · line 6054 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5821129` · line 6054 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5821129 : Nat.Prime 5821129
+CertifiedPrefix.prime_5821129 : Nat.Prime 5821129
 ```
 
-- `prime_6057991` · line 6076 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6057991` · line 6076 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6057991 : Nat.Prime 6057991
+CertifiedPrefix.prime_6057991 : Nat.Prime 6057991
 ```
 
-- `prime_6126649` · line 6102 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_6126649` · line 6102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_6126649 : Nat.Prime 6126649
+CertifiedPrefix.prime_6126649 : Nat.Prime 6126649
 ```
 
-- `prime_8169137` · line 6132 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_8169137` · line 6132 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_8169137 : Nat.Prime 8169137
+CertifiedPrefix.prime_8169137 : Nat.Prime 8169137
 ```
 
-- `prime_14280611` · line 6154 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_14280611` · line 6154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_14280611 : Nat.Prime 14280611
+CertifiedPrefix.prime_14280611 : Nat.Prime 14280611
 ```
 
-- `prime_15387863` · line 6180 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_15387863` · line 6180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_15387863 : Nat.Prime 15387863
+CertifiedPrefix.prime_15387863 : Nat.Prime 15387863
 ```
 
-- `prime_17793833` · line 6202 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_17793833` · line 6202 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_17793833 : Nat.Prime 17793833
+CertifiedPrefix.prime_17793833 : Nat.Prime 17793833
 ```
 
-- `prime_21327109` · line 6228 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_21327109` · line 6228 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_21327109 : Nat.Prime 21327109
+CertifiedPrefix.prime_21327109 : Nat.Prime 21327109
 ```
 
-- `prime_21576097` · line 6254 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_21576097` · line 6254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_21576097 : Nat.Prime 21576097
+CertifiedPrefix.prime_21576097 : Nat.Prime 21576097
 ```
 
-- `prime_22894073` · line 6280 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_22894073` · line 6280 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_22894073 : Nat.Prime 22894073
+CertifiedPrefix.prime_22894073 : Nat.Prime 22894073
 ```
 
-- `prime_24506597` · line 6306 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_24506597` · line 6306 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_24506597 : Nat.Prime 24506597
+CertifiedPrefix.prime_24506597 : Nat.Prime 24506597
 ```
 
-- `prime_26467121` · line 6324 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_26467121` · line 6324 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_26467121 : Nat.Prime 26467121
+CertifiedPrefix.prime_26467121 : Nat.Prime 26467121
 ```
 
-- `prime_36090959` · line 6346 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_36090959` · line 6346 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_36090959 : Nat.Prime 36090959
+CertifiedPrefix.prime_36090959 : Nat.Prime 36090959
 ```
 
-- `prime_42234151` · line 6368 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_42234151` · line 6368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_42234151 : Nat.Prime 42234151
+CertifiedPrefix.prime_42234151 : Nat.Prime 42234151
 ```
 
-- `prime_50898293` · line 6406 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_50898293` · line 6406 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_50898293 : Nat.Prime 50898293
+CertifiedPrefix.prime_50898293 : Nat.Prime 50898293
 ```
 
-- `prime_70058861` · line 6432 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_70058861` · line 6432 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_70058861 : Nat.Prime 70058861
+CertifiedPrefix.prime_70058861 : Nat.Prime 70058861
 ```
 
-- `prime_73519751` · line 6454 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_73519751` · line 6454 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_73519751 : Nat.Prime 73519751
+CertifiedPrefix.prime_73519751 : Nat.Prime 73519751
 ```
 
-- `prime_73519757` · line 6480 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_73519757` · line 6480 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_73519757 : Nat.Prime 73519757
+CertifiedPrefix.prime_73519757 : Nat.Prime 73519757
 ```
 
-- `prime_73519793` · line 6502 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_73519793` · line 6502 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_73519793 : Nat.Prime 73519793
+CertifiedPrefix.prime_73519793 : Nat.Prime 73519793
 ```
 
-- `prime_110278061` · line 6528 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_110278061` · line 6528 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_110278061 : Nat.Prime 110278061
+CertifiedPrefix.prime_110278061 : Nat.Prime 110278061
 ```
 
-- `prime_162902797` · line 6554 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_162902797` · line 6554 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_162902797 : Nat.Prime 162902797
+CertifiedPrefix.prime_162902797 : Nat.Prime 162902797
 ```
 
-- `prime_202245377` · line 6584 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_202245377` · line 6584 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_202245377 : Nat.Prime 202245377
+CertifiedPrefix.prime_202245377 : Nat.Prime 202245377
 ```
 
-- `prime_220559369` · line 6602 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_220559369` · line 6602 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_220559369 : Nat.Prime 220559369
+CertifiedPrefix.prime_220559369 : Nat.Prime 220559369
 ```
 
-- `prime_283571819` · line 6624 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_283571819` · line 6624 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_283571819 : Nat.Prime 283571819
+CertifiedPrefix.prime_283571819 : Nat.Prime 283571819
 ```
 
-- `prime_415465331` · line 6650 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_415465331` · line 6650 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_415465331 : Nat.Prime 415465331
+CertifiedPrefix.prime_415465331 : Nat.Prime 415465331
 ```
 
-- `prime_425357341` · line 6684 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_425357341` · line 6684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_425357341 : Nat.Prime 425357341
+CertifiedPrefix.prime_425357341 : Nat.Prime 425357341
 ```
 
-- `prime_661667021` · line 6714 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_661667021` · line 6714 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_661667021 : Nat.Prime 661667021
+CertifiedPrefix.prime_661667021 : Nat.Prime 661667021
 ```
 
-- `prime_661667579` · line 6748 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_661667579` · line 6748 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_661667579 : Nat.Prime 661667579
+CertifiedPrefix.prime_661667579 : Nat.Prime 661667579
 ```
 
-- `prime_661668367` · line 6778 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_661668367` · line 6778 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_661668367 : Nat.Prime 661668367
+CertifiedPrefix.prime_661668367 : Nat.Prime 661668367
 ```
 
-- `prime_661677761` · line 6800 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_661677761` · line 6800 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_661677761 : Nat.Prime 661677761
+CertifiedPrefix.prime_661677761 : Nat.Prime 661677761
 ```
 
-- `prime_812045833` · line 6826 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_812045833` · line 6826 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_812045833 : Nat.Prime 812045833
+CertifiedPrefix.prime_812045833 : Nat.Prime 812045833
 ```
 
-- `prime_1339875503` · line 6852 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1339875503` · line 6852 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1339875503 : Nat.Prime 1339875503
+CertifiedPrefix.prime_1339875503 : Nat.Prime 1339875503
 ```
 
-- `prime_1591931293` · line 6882 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1591931293` · line 6882 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1591931293 : Nat.Prime 1591931293
+CertifiedPrefix.prime_1591931293 : Nat.Prime 1591931293
 ```
 
-- `prime_1985000929` · line 6912 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1985000929` · line 6912 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1985000929 : Nat.Prime 1985000929
+CertifiedPrefix.prime_1985000929 : Nat.Prime 1985000929
 ```
 
-- `prime_1985001013` · line 6942 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1985001013` · line 6942 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1985001013 : Nat.Prime 1985001013
+CertifiedPrefix.prime_1985001013 : Nat.Prime 1985001013
 ```
 
-- `prime_1985001917` · line 6968 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1985001917` · line 6968 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1985001917 : Nat.Prime 1985001917
+CertifiedPrefix.prime_1985001917 : Nat.Prime 1985001917
 ```
 
-- `prime_2473616317` · line 6990 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2473616317` · line 6990 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2473616317 : Nat.Prime 2473616317
+CertifiedPrefix.prime_2473616317 : Nat.Prime 2473616317
 ```
 
-- `prime_3573001669` · line 7016 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3573001669` · line 7016 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3573001669 : Nat.Prime 3573001669
+CertifiedPrefix.prime_3573001669 : Nat.Prime 3573001669
 ```
 
-- `prime_4872274999` · line 7042 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_4872274999` · line 7042 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_4872274999 : Nat.Prime 4872274999
+CertifiedPrefix.prime_4872274999 : Nat.Prime 4872274999
 ```
 
-- `prime_5955002773` · line 7064 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5955002773` · line 7064 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5955002773 : Nat.Prime 5955002773
+CertifiedPrefix.prime_5955002773 : Nat.Prime 5955002773
 ```
 
-- `prime_5955002903` · line 7090 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5955002903` · line 7090 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5955002903 : Nat.Prime 5955002903
+CertifiedPrefix.prime_5955002903 : Nat.Prime 5955002903
 ```
 
-- `prime_5955003077` · line 7112 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5955003077` · line 7112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5955003077 : Nat.Prime 5955003077
+CertifiedPrefix.prime_5955003077 : Nat.Prime 5955003077
 ```
 
-- `prime_17865008323` · line 7138 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_17865008323` · line 7138 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_17865008323 : Nat.Prime 17865008323
+CertifiedPrefix.prime_17865008323 : Nat.Prime 17865008323
 ```
 
-- `prime_17865008333` · line 7164 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_17865008333` · line 7164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_17865008333 : Nat.Prime 17865008333
+CertifiedPrefix.prime_17865008333 : Nat.Prime 17865008333
 ```
 
-- `prime_53595020201` · line 7186 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_53595020201` · line 7186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_53595020201 : Nat.Prime 53595020201
+CertifiedPrefix.prime_53595020201 : Nat.Prime 53595020201
 ```
 
-- `prime_160785060361` · line 7216 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_160785060361` · line 7216 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_160785060361 : Nat.Prime 160785060361
+CertifiedPrefix.prime_160785060361 : Nat.Prime 160785060361
 ```
 
-- `state_0` · line 7242 · unverified · axioms unavailable
+- `CertifiedPrefix.state_0` · line 7242 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem state_0 : a 1 = 1 ∧ Prefix 1
+CertifiedPrefix.state_0 : a 1 = 1 ∧ Investigation.Prefix 1
 ```
 
-- `state_1` · line 7249 · unverified · axioms unavailable
+- `CertifiedPrefix.state_1` · line 7249 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_1 : a 2 = 0 ∧ Prefix 2
+CertifiedPrefix.state_1 : a 2 = 0 ∧ Investigation.Prefix 2
 ```
 
-- `state_2` · line 7259 · unverified · axioms unavailable
+- `CertifiedPrefix.state_2` · line 7259 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_2 : a 3 = 5 ∧ Prefix 3
+CertifiedPrefix.state_2 : a 3 = 5 ∧ Investigation.Prefix 3
 ```
 
-- `state_3` · line 7263 · unverified · axioms unavailable
+- `CertifiedPrefix.state_3` · line 7263 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_3 : a 8 = 0 ∧ Prefix 8
+CertifiedPrefix.state_3 : a 8 = 0 ∧ Investigation.Prefix 8
 ```
 
-- `state_4` · line 7273 · unverified · axioms unavailable
+- `CertifiedPrefix.state_4` · line 7273 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_4 : a 9 = 17 ∧ Prefix 9
+CertifiedPrefix.state_4 : a 9 = 17 ∧ Investigation.Prefix 9
 ```
 
-- `state_5` · line 7277 · unverified · axioms unavailable
+- `CertifiedPrefix.state_5` · line 7277 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_5 : a 26 = 0 ∧ Prefix 26
+CertifiedPrefix.state_5 : a 26 = 0 ∧ Investigation.Prefix 26
 ```
 
-- `state_6` · line 7287 · unverified · axioms unavailable
+- `CertifiedPrefix.state_6` · line 7287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_6 : a 27 = 53 ∧ Prefix 27
+CertifiedPrefix.state_6 : a 27 = 53 ∧ Investigation.Prefix 27
 ```
 
-- `state_7` · line 7291 · unverified · axioms unavailable
+- `CertifiedPrefix.state_7` · line 7291 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_7 : a 31 = 49 ∧ Prefix 31
+CertifiedPrefix.state_7 : a 31 = 49 ∧ Investigation.Prefix 31
 ```
 
-- `state_8` · line 7308 · unverified · axioms unavailable
+- `CertifiedPrefix.state_8` · line 7308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_8 : a 32 = 42 ∧ Prefix 32
+CertifiedPrefix.state_8 : a 32 = 42 ∧ Investigation.Prefix 32
 ```
 
-- `state_9` · line 7312 · unverified · axioms unavailable
+- `CertifiedPrefix.state_9` · line 7312 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_9 : a 74 = 0 ∧ Prefix 74
+CertifiedPrefix.state_9 : a 74 = 0 ∧ Investigation.Prefix 74
 ```
 
-- `state_10` · line 7322 · unverified · axioms unavailable
+- `CertifiedPrefix.state_10` · line 7322 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_10 : a 75 = 149 ∧ Prefix 75
+CertifiedPrefix.state_10 : a 75 = 149 ∧ Investigation.Prefix 75
 ```
 
-- `state_11` · line 7326 · unverified · axioms unavailable
+- `CertifiedPrefix.state_11` · line 7326 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_11 : a 224 = 0 ∧ Prefix 224
+CertifiedPrefix.state_11 : a 224 = 0 ∧ Investigation.Prefix 224
 ```
 
-- `state_12` · line 7336 · unverified · axioms unavailable
+- `CertifiedPrefix.state_12` · line 7336 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_12 : a 225 = 449 ∧ Prefix 225
+CertifiedPrefix.state_12 : a 225 = 449 ∧ Investigation.Prefix 225
 ```
 
-- `state_13` · line 7340 · unverified · axioms unavailable
+- `CertifiedPrefix.state_13` · line 7340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_13 : a 237 = 437 ∧ Prefix 237
+CertifiedPrefix.state_13 : a 237 = 437 ∧ Investigation.Prefix 237
 ```
 
-- `state_14` · line 7357 · unverified · axioms unavailable
+- `CertifiedPrefix.state_14` · line 7357 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_14 : a 238 = 418 ∧ Prefix 238
+CertifiedPrefix.state_14 : a 238 = 418 ∧ Investigation.Prefix 238
 ```
 
-- `state_15` · line 7361 · unverified · axioms unavailable
+- `CertifiedPrefix.state_15` · line 7361 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_15 : a 240 = 416 ∧ Prefix 240
+CertifiedPrefix.state_15 : a 240 = 416 ∧ Investigation.Prefix 240
 ```
 
-- `state_16` · line 7378 · unverified · axioms unavailable
+- `CertifiedPrefix.state_16` · line 7378 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_16 : a 241 = 403 ∧ Prefix 241
+CertifiedPrefix.state_16 : a 241 = 403 ∧ Investigation.Prefix 241
 ```
 
-- `state_17` · line 7382 · unverified · axioms unavailable
+- `CertifiedPrefix.state_17` · line 7382 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_17 : a 644 = 0 ∧ Prefix 644
+CertifiedPrefix.state_17 : a 644 = 0 ∧ Investigation.Prefix 644
 ```
 
-- `state_18` · line 7392 · unverified · axioms unavailable
+- `CertifiedPrefix.state_18` · line 7392 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_18 : a 645 = 1289 ∧ Prefix 645
+CertifiedPrefix.state_18 : a 645 = 1289 ∧ Investigation.Prefix 645
 ```
 
-- `state_19` · line 7396 · unverified · axioms unavailable
+- `CertifiedPrefix.state_19` · line 7396 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_19 : a 662 = 1272 ∧ Prefix 662
+CertifiedPrefix.state_19 : a 662 = 1272 ∧ Investigation.Prefix 662
 ```
 
-- `state_20` · line 7413 · unverified · axioms unavailable
+- `CertifiedPrefix.state_20` · line 7413 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_20 : a 663 = 1219 ∧ Prefix 663
+CertifiedPrefix.state_20 : a 663 = 1219 ∧ Investigation.Prefix 663
 ```
 
-- `state_21` · line 7417 · unverified · axioms unavailable
+- `CertifiedPrefix.state_21` · line 7417 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_21 : a 664 = 1218 ∧ Prefix 664
+CertifiedPrefix.state_21 : a 664 = 1218 ∧ Investigation.Prefix 664
 ```
 
-- `state_22` · line 7437 · unverified · axioms unavailable
+- `CertifiedPrefix.state_22` · line 7437 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_22 : a 665 = 1215 ∧ Prefix 665
+CertifiedPrefix.state_22 : a 665 = 1215 ∧ Investigation.Prefix 665
 ```
 
-- `state_23` · line 7441 · unverified · axioms unavailable
+- `CertifiedPrefix.state_23` · line 7441 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_23 : a 1880 = 0 ∧ Prefix 1880
+CertifiedPrefix.state_23 : a 1880 = 0 ∧ Investigation.Prefix 1880
 ```
 
-- `state_24` · line 7451 · unverified · axioms unavailable
+- `CertifiedPrefix.state_24` · line 7451 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_24 : a 1881 = 3761 ∧ Prefix 1881
+CertifiedPrefix.state_24 : a 1881 = 3761 ∧ Investigation.Prefix 1881
 ```
 
-- `state_25` · line 7455 · unverified · axioms unavailable
+- `CertifiedPrefix.state_25` · line 7455 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_25 : a 1882 = 3760 ∧ Prefix 1882
+CertifiedPrefix.state_25 : a 1882 = 3760 ∧ Investigation.Prefix 1882
 ```
 
-- `state_26` · line 7475 · unverified · axioms unavailable
+- `CertifiedPrefix.state_26` · line 7475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_26 : a 1883 = 3755 ∧ Prefix 1883
+CertifiedPrefix.state_26 : a 1883 = 3755 ∧ Investigation.Prefix 1883
 ```
 
-- `state_27` · line 7479 · unverified · axioms unavailable
+- `CertifiedPrefix.state_27` · line 7479 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_27 : a 1885 = 3753 ∧ Prefix 1885
+CertifiedPrefix.state_27 : a 1885 = 3753 ∧ Investigation.Prefix 1885
 ```
 
-- `state_28` · line 7499 · unverified · axioms unavailable
+- `CertifiedPrefix.state_28` · line 7499 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_28 : a 1886 = 3744 ∧ Prefix 1886
+CertifiedPrefix.state_28 : a 1886 = 3744 ∧ Investigation.Prefix 1886
 ```
 
-- `state_29` · line 7503 · unverified · axioms unavailable
+- `CertifiedPrefix.state_29` · line 7503 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_29 : a 5630 = 0 ∧ Prefix 5630
+CertifiedPrefix.state_29 : a 5630 = 0 ∧ Investigation.Prefix 5630
 ```
 
-- `state_30` · line 7513 · unverified · axioms unavailable
+- `CertifiedPrefix.state_30` · line 7513 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_30 : a 5631 = 11261 ∧ Prefix 5631
+CertifiedPrefix.state_30 : a 5631 = 11261 ∧ Investigation.Prefix 5631
 ```
 
-- `state_31` · line 7517 · unverified · axioms unavailable
+- `CertifiedPrefix.state_31` · line 7517 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_31 : a 5632 = 11260 ∧ Prefix 5632
+CertifiedPrefix.state_31 : a 5632 = 11260 ∧ Investigation.Prefix 5632
 ```
 
-- `state_32` · line 7537 · unverified · axioms unavailable
+- `CertifiedPrefix.state_32` · line 7537 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_32 : a 5633 = 11255 ∧ Prefix 5633
+CertifiedPrefix.state_32 : a 5633 = 11255 ∧ Investigation.Prefix 5633
 ```
 
-- `state_33` · line 7541 · unverified · axioms unavailable
+- `CertifiedPrefix.state_33` · line 7541 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_33 : a 5635 = 11253 ∧ Prefix 5635
+CertifiedPrefix.state_33 : a 5635 = 11253 ∧ Investigation.Prefix 5635
 ```
 
-- `state_34` · line 7558 · unverified · axioms unavailable
+- `CertifiedPrefix.state_34` · line 7558 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_34 : a 5636 = 11250 ∧ Prefix 5636
+CertifiedPrefix.state_34 : a 5636 = 11250 ∧ Investigation.Prefix 5636
 ```
 
-- `state_35` · line 7562 · unverified · axioms unavailable
+- `CertifiedPrefix.state_35` · line 7562 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_35 : a 16886 = 0 ∧ Prefix 16886
+CertifiedPrefix.state_35 : a 16886 = 0 ∧ Investigation.Prefix 16886
 ```
 
-- `state_36` · line 7572 · unverified · axioms unavailable
+- `CertifiedPrefix.state_36` · line 7572 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_36 : a 16887 = 33773 ∧ Prefix 16887
+CertifiedPrefix.state_36 : a 16887 = 33773 ∧ Investigation.Prefix 16887
 ```
 
-- `state_37` · line 7576 · unverified · axioms unavailable
+- `CertifiedPrefix.state_37` · line 7576 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_37 : a 16890 = 33770 ∧ Prefix 16890
+CertifiedPrefix.state_37 : a 16890 = 33770 ∧ Investigation.Prefix 16890
 ```
 
-- `state_38` · line 7596 · unverified · axioms unavailable
+- `CertifiedPrefix.state_38` · line 7596 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_38 : a 16891 = 33759 ∧ Prefix 16891
+CertifiedPrefix.state_38 : a 16891 = 33759 ∧ Investigation.Prefix 16891
 ```
 
-- `state_39` · line 7600 · unverified · axioms unavailable
+- `CertifiedPrefix.state_39` · line 7600 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_39 : a 16892 = 33756 ∧ Prefix 16892
+CertifiedPrefix.state_39 : a 16892 = 33756 ∧ Investigation.Prefix 16892
 ```
 
-- `state_40` · line 7604 · unverified · axioms unavailable
+- `CertifiedPrefix.state_40` · line 7604 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_40 : a 16893 = 33727 ∧ Prefix 16893
+CertifiedPrefix.state_40 : a 16893 = 33727 ∧ Investigation.Prefix 16893
 ```
 
-- `state_41` · line 7608 · unverified · axioms unavailable
+- `CertifiedPrefix.state_41` · line 7608 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_41 : a 16894 = 33726 ∧ Prefix 16894
+CertifiedPrefix.state_41 : a 16894 = 33726 ∧ Investigation.Prefix 16894
 ```
 
-- `state_42` · line 7628 · unverified · axioms unavailable
+- `CertifiedPrefix.state_42` · line 7628 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_42 : a 16895 = 33705 ∧ Prefix 16895
+CertifiedPrefix.state_42 : a 16895 = 33705 ∧ Investigation.Prefix 16895
 ```
 
-- `state_43` · line 7632 · unverified · axioms unavailable
+- `CertifiedPrefix.state_43` · line 7632 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_43 : a 16906 = 33694 ∧ Prefix 16906
+CertifiedPrefix.state_43 : a 16906 = 33694 ∧ Investigation.Prefix 16906
 ```
 
-- `state_44` · line 7649 · unverified · axioms unavailable
+- `CertifiedPrefix.state_44` · line 7649 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_44 : a 16907 = 33677 ∧ Prefix 16907
+CertifiedPrefix.state_44 : a 16907 = 33677 ∧ Investigation.Prefix 16907
 ```
 
-- `state_45` · line 7653 · unverified · axioms unavailable
+- `CertifiedPrefix.state_45` · line 7653 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_45 : a 16909 = 33675 ∧ Prefix 16909
+CertifiedPrefix.state_45 : a 16909 = 33675 ∧ Investigation.Prefix 16909
 ```
 
-- `state_46` · line 7670 · unverified · axioms unavailable
+- `CertifiedPrefix.state_46` · line 7670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_46 : a 16910 = 33672 ∧ Prefix 16910
+CertifiedPrefix.state_46 : a 16910 = 33672 ∧ Investigation.Prefix 16910
 ```
 
-- `state_47` · line 7674 · unverified · axioms unavailable
+- `CertifiedPrefix.state_47` · line 7674 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_47 : a 16912 = 33670 ∧ Prefix 16912
+CertifiedPrefix.state_47 : a 16912 = 33670 ∧ Investigation.Prefix 16912
 ```
 
-- `state_48` · line 7691 · unverified · axioms unavailable
+- `CertifiedPrefix.state_48` · line 7691 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_48 : a 16913 = 33665 ∧ Prefix 16913
+CertifiedPrefix.state_48 : a 16913 = 33665 ∧ Investigation.Prefix 16913
 ```
 
-- `state_49` · line 7695 · unverified · axioms unavailable
+- `CertifiedPrefix.state_49` · line 7695 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_49 : a 16915 = 33663 ∧ Prefix 16915
+CertifiedPrefix.state_49 : a 16915 = 33663 ∧ Investigation.Prefix 16915
 ```
 
-- `state_50` · line 7715 · unverified · axioms unavailable
+- `CertifiedPrefix.state_50` · line 7715 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_50 : a 16916 = 33642 ∧ Prefix 16916
+CertifiedPrefix.state_50 : a 16916 = 33642 ∧ Investigation.Prefix 16916
 ```
 
-- `state_51` · line 7719 · unverified · axioms unavailable
+- `CertifiedPrefix.state_51` · line 7719 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_51 : a 50558 = 0 ∧ Prefix 50558
+CertifiedPrefix.state_51 : a 50558 = 0 ∧ Investigation.Prefix 50558
 ```
 
-- `state_52` · line 7729 · unverified · axioms unavailable
+- `CertifiedPrefix.state_52` · line 7729 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_52 : a 50559 = 101117 ∧ Prefix 50559
+CertifiedPrefix.state_52 : a 50559 = 101117 ∧ Investigation.Prefix 50559
 ```
 
-- `state_53` · line 7733 · unverified · axioms unavailable
+- `CertifiedPrefix.state_53` · line 7733 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_53 : a 50599 = 101077 ∧ Prefix 50599
+CertifiedPrefix.state_53 : a 50599 = 101077 ∧ Investigation.Prefix 50599
 ```
 
-- `state_54` · line 7750 · unverified · axioms unavailable
+- `CertifiedPrefix.state_54` · line 7750 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_54 : a 50600 = 101016 ∧ Prefix 50600
+CertifiedPrefix.state_54 : a 50600 = 101016 ∧ Investigation.Prefix 50600
 ```
 
-- `state_55` · line 7754 · unverified · axioms unavailable
+- `CertifiedPrefix.state_55` · line 7754 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_55 : a 50606 = 101010 ∧ Prefix 50606
+CertifiedPrefix.state_55 : a 50606 = 101010 ∧ Investigation.Prefix 50606
 ```
 
-- `state_56` · line 7771 · unverified · axioms unavailable
+- `CertifiedPrefix.state_56` · line 7771 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_56 : a 50607 = 101003 ∧ Prefix 50607
+CertifiedPrefix.state_56 : a 50607 = 101003 ∧ Investigation.Prefix 50607
 ```
 
-- `state_57` · line 7775 · unverified · axioms unavailable
+- `CertifiedPrefix.state_57` · line 7775 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_57 : a 50625 = 100985 ∧ Prefix 50625
+CertifiedPrefix.state_57 : a 50625 = 100985 ∧ Investigation.Prefix 50625
 ```
 
-- `state_58` · line 7792 · unverified · axioms unavailable
+- `CertifiedPrefix.state_58` · line 7792 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_58 : a 50626 = 100966 ∧ Prefix 50626
+CertifiedPrefix.state_58 : a 50626 = 100966 ∧ Investigation.Prefix 50626
 ```
 
-- `state_59` · line 7796 · unverified · axioms unavailable
+- `CertifiedPrefix.state_59` · line 7796 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_59 : a 50627 = 100965 ∧ Prefix 50627
+CertifiedPrefix.state_59 : a 50627 = 100965 ∧ Investigation.Prefix 50627
 ```
 
-- `state_60` · line 7813 · unverified · axioms unavailable
+- `CertifiedPrefix.state_60` · line 7813 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_60 : a 50628 = 100960 ∧ Prefix 50628
+CertifiedPrefix.state_60 : a 50628 = 100960 ∧ Investigation.Prefix 50628
 ```
 
-- `state_61` · line 7817 · unverified · axioms unavailable
+- `CertifiedPrefix.state_61` · line 7817 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_61 : a 50629 = 100959 ∧ Prefix 50629
+CertifiedPrefix.state_61 : a 50629 = 100959 ∧ Investigation.Prefix 50629
 ```
 
-- `state_62` · line 7837 · unverified · axioms unavailable
+- `CertifiedPrefix.state_62` · line 7837 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_62 : a 50630 = 100956 ∧ Prefix 50630
+CertifiedPrefix.state_62 : a 50630 = 100956 ∧ Investigation.Prefix 50630
 ```
 
-- `state_63` · line 7841 · unverified · axioms unavailable
+- `CertifiedPrefix.state_63` · line 7841 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_63 : a 50641 = 100945 ∧ Prefix 50641
+CertifiedPrefix.state_63 : a 50641 = 100945 ∧ Investigation.Prefix 50641
 ```
 
-- `state_64` · line 7858 · unverified · axioms unavailable
+- `CertifiedPrefix.state_64` · line 7858 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_64 : a 50642 = 100932 ∧ Prefix 50642
+CertifiedPrefix.state_64 : a 50642 = 100932 ∧ Investigation.Prefix 50642
 ```
 
-- `state_65` · line 7862 · unverified · axioms unavailable
+- `CertifiedPrefix.state_65` · line 7862 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_65 : a 50648 = 100926 ∧ Prefix 50648
+CertifiedPrefix.state_65 : a 50648 = 100926 ∧ Investigation.Prefix 50648
 ```
 
-- `state_66` · line 7885 · unverified · axioms unavailable
+- `CertifiedPrefix.state_66` · line 7885 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_66 : a 50649 = 100919 ∧ Prefix 50649
+CertifiedPrefix.state_66 : a 50649 = 100919 ∧ Investigation.Prefix 50649
 ```
 
-- `state_67` · line 7889 · unverified · axioms unavailable
+- `CertifiedPrefix.state_67` · line 7889 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_67 : a 50677 = 100891 ∧ Prefix 50677
+CertifiedPrefix.state_67 : a 50677 = 100891 ∧ Investigation.Prefix 50677
 ```
 
-- `state_68` · line 7906 · unverified · axioms unavailable
+- `CertifiedPrefix.state_68` · line 7906 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_68 : a 50678 = 100862 ∧ Prefix 50678
+CertifiedPrefix.state_68 : a 50678 = 100862 ∧ Investigation.Prefix 50678
 ```
 
-- `state_69` · line 7910 · unverified · axioms unavailable
+- `CertifiedPrefix.state_69` · line 7910 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_69 : a 50680 = 100860 ∧ Prefix 50680
+CertifiedPrefix.state_69 : a 50680 = 100860 ∧ Investigation.Prefix 50680
 ```
 
-- `state_70` · line 7927 · unverified · axioms unavailable
+- `CertifiedPrefix.state_70` · line 7927 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_70 : a 50681 = 100857 ∧ Prefix 50681
+CertifiedPrefix.state_70 : a 50681 = 100857 ∧ Investigation.Prefix 50681
 ```
 
-- `state_71` · line 7931 · unverified · axioms unavailable
+- `CertifiedPrefix.state_71` · line 7931 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_71 : a 50844 = 100694 ∧ Prefix 50844
+CertifiedPrefix.state_71 : a 50844 = 100694 ∧ Investigation.Prefix 50844
 ```
 
-- `state_72` · line 7948 · unverified · axioms unavailable
+- `CertifiedPrefix.state_72` · line 7948 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_72 : a 50845 = 100495 ∧ Prefix 50845
+CertifiedPrefix.state_72 : a 50845 = 100495 ∧ Investigation.Prefix 50845
 ```
 
-- `state_73` · line 7952 · unverified · axioms unavailable
+- `CertifiedPrefix.state_73` · line 7952 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_73 : a 151340 = 0 ∧ Prefix 151340
+CertifiedPrefix.state_73 : a 151340 = 0 ∧ Investigation.Prefix 151340
 ```
 
-- `state_74` · line 7962 · unverified · axioms unavailable
+- `CertifiedPrefix.state_74` · line 7962 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_74 : a 151341 = 302681 ∧ Prefix 151341
+CertifiedPrefix.state_74 : a 151341 = 302681 ∧ Investigation.Prefix 151341
 ```
 
-- `state_75` · line 7966 · unverified · axioms unavailable
+- `CertifiedPrefix.state_75` · line 7966 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_75 : a 151342 = 302680 ∧ Prefix 151342
+CertifiedPrefix.state_75 : a 151342 = 302680 ∧ Investigation.Prefix 151342
 ```
 
-- `state_76` · line 7983 · unverified · axioms unavailable
+- `CertifiedPrefix.state_76` · line 7983 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_76 : a 151343 = 302675 ∧ Prefix 151343
+CertifiedPrefix.state_76 : a 151343 = 302675 ∧ Investigation.Prefix 151343
 ```
 
-- `state_77` · line 7987 · unverified · axioms unavailable
+- `CertifiedPrefix.state_77` · line 7987 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_77 : a 151345 = 302673 ∧ Prefix 151345
+CertifiedPrefix.state_77 : a 151345 = 302673 ∧ Investigation.Prefix 151345
 ```
 
-- `state_78` · line 8007 · unverified · axioms unavailable
+- `CertifiedPrefix.state_78` · line 8007 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_78 : a 151346 = 302670 ∧ Prefix 151346
+CertifiedPrefix.state_78 : a 151346 = 302670 ∧ Investigation.Prefix 151346
 ```
 
-- `state_79` · line 8011 · unverified · axioms unavailable
+- `CertifiedPrefix.state_79` · line 8011 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_79 : a 151350 = 302666 ∧ Prefix 151350
+CertifiedPrefix.state_79 : a 151350 = 302666 ∧ Investigation.Prefix 151350
 ```
 
-- `state_80` · line 8028 · unverified · axioms unavailable
+- `CertifiedPrefix.state_80` · line 8028 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_80 : a 151351 = 302659 ∧ Prefix 151351
+CertifiedPrefix.state_80 : a 151351 = 302659 ∧ Investigation.Prefix 151351
 ```
 
-- `state_81` · line 8032 · unverified · axioms unavailable
+- `CertifiedPrefix.state_81` · line 8032 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_81 : a 151357 = 302653 ∧ Prefix 151357
+CertifiedPrefix.state_81 : a 151357 = 302653 ∧ Investigation.Prefix 151357
 ```
 
-- `state_82` · line 8052 · unverified · axioms unavailable
+- `CertifiedPrefix.state_82` · line 8052 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_82 : a 151358 = 302622 ∧ Prefix 151358
+CertifiedPrefix.state_82 : a 151358 = 302622 ∧ Investigation.Prefix 151358
 ```
 
-- `state_83` · line 8056 · unverified · axioms unavailable
+- `CertifiedPrefix.state_83` · line 8056 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_83 : a 151365 = 302615 ∧ Prefix 151365
+CertifiedPrefix.state_83 : a 151365 = 302615 ∧ Investigation.Prefix 151365
 ```
 
-- `state_84` · line 8076 · unverified · axioms unavailable
+- `CertifiedPrefix.state_84` · line 8076 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_84 : a 151366 = 302586 ∧ Prefix 151366
+CertifiedPrefix.state_84 : a 151366 = 302586 ∧ Investigation.Prefix 151366
 ```
 
-- `state_85` · line 8080 · unverified · axioms unavailable
+- `CertifiedPrefix.state_85` · line 8080 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_85 : a 151367 = 302583 ∧ Prefix 151367
+CertifiedPrefix.state_85 : a 151367 = 302583 ∧ Investigation.Prefix 151367
 ```
 
-- `state_86` · line 8084 · unverified · axioms unavailable
+- `CertifiedPrefix.state_86` · line 8084 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_86 : a 151438 = 302512 ∧ Prefix 151438
+CertifiedPrefix.state_86 : a 151438 = 302512 ∧ Investigation.Prefix 151438
 ```
 
-- `state_87` · line 8101 · unverified · axioms unavailable
+- `CertifiedPrefix.state_87` · line 8101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_87 : a 151439 = 302439 ∧ Prefix 151439
+CertifiedPrefix.state_87 : a 151439 = 302439 ∧ Investigation.Prefix 151439
 ```
 
-- `state_88` · line 8105 · unverified · axioms unavailable
+- `CertifiedPrefix.state_88` · line 8105 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_88 : a 453878 = 0 ∧ Prefix 453878
+CertifiedPrefix.state_88 : a 453878 = 0 ∧ Investigation.Prefix 453878
 ```
 
-- `state_89` · line 8115 · unverified · axioms unavailable
+- `CertifiedPrefix.state_89` · line 8115 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_89 : a 453879 = 907757 ∧ Prefix 453879
+CertifiedPrefix.state_89 : a 453879 = 907757 ∧ Investigation.Prefix 453879
 ```
 
-- `state_90` · line 8119 · unverified · axioms unavailable
+- `CertifiedPrefix.state_90` · line 8119 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_90 : a 453883 = 907753 ∧ Prefix 453883
+CertifiedPrefix.state_90 : a 453883 = 907753 ∧ Investigation.Prefix 453883
 ```
 
-- `state_91` · line 8139 · unverified · axioms unavailable
+- `CertifiedPrefix.state_91` · line 8139 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_91 : a 453884 = 907746 ∧ Prefix 453884
+CertifiedPrefix.state_91 : a 453884 = 907746 ∧ Investigation.Prefix 453884
 ```
 
-- `state_92` · line 8143 · unverified · axioms unavailable
+- `CertifiedPrefix.state_92` · line 8143 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_92 : a 453890 = 907740 ∧ Prefix 453890
+CertifiedPrefix.state_92 : a 453890 = 907740 ∧ Investigation.Prefix 453890
 ```
 
-- `state_93` · line 8163 · unverified · axioms unavailable
+- `CertifiedPrefix.state_93` · line 8163 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_93 : a 453891 = 907699 ∧ Prefix 453891
+CertifiedPrefix.state_93 : a 453891 = 907699 ∧ Investigation.Prefix 453891
 ```
 
-- `state_94` · line 8167 · unverified · axioms unavailable
+- `CertifiedPrefix.state_94` · line 8167 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_94 : a 453892 = 907698 ∧ Prefix 453892
+CertifiedPrefix.state_94 : a 453892 = 907698 ∧ Investigation.Prefix 453892
 ```
 
-- `state_95` · line 8184 · unverified · axioms unavailable
+- `CertifiedPrefix.state_95` · line 8184 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_95 : a 453893 = 907695 ∧ Prefix 453893
+CertifiedPrefix.state_95 : a 453893 = 907695 ∧ Investigation.Prefix 453893
 ```
 
-- `state_96` · line 8188 · unverified · axioms unavailable
+- `CertifiedPrefix.state_96` · line 8188 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_96 : a 453894 = 907672 ∧ Prefix 453894
+CertifiedPrefix.state_96 : a 453894 = 907672 ∧ Investigation.Prefix 453894
 ```
 
-- `state_97` · line 8192 · unverified · axioms unavailable
+- `CertifiedPrefix.state_97` · line 8192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_97 : a 453895 = 907671 ∧ Prefix 453895
+CertifiedPrefix.state_97 : a 453895 = 907671 ∧ Investigation.Prefix 453895
 ```
 
-- `state_98` · line 8218 · unverified · axioms unavailable
+- `CertifiedPrefix.state_98` · line 8218 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_98 : a 453896 = 907668 ∧ Prefix 453896
+CertifiedPrefix.state_98 : a 453896 = 907668 ∧ Investigation.Prefix 453896
 ```
 
-- `state_99` · line 8222 · unverified · axioms unavailable
+- `CertifiedPrefix.state_99` · line 8222 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_99 : a 453922 = 907642 ∧ Prefix 453922
+CertifiedPrefix.state_99 : a 453922 = 907642 ∧ Investigation.Prefix 453922
 ```
 
-- `state_100` · line 8239 · unverified · axioms unavailable
+- `CertifiedPrefix.state_100` · line 8239 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_100 : a 453923 = 907613 ∧ Prefix 453923
+CertifiedPrefix.state_100 : a 453923 = 907613 ∧ Investigation.Prefix 453923
 ```
 
-- `state_101` · line 8243 · unverified · axioms unavailable
+- `CertifiedPrefix.state_101` · line 8243 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_101 : a 453925 = 907611 ∧ Prefix 453925
+CertifiedPrefix.state_101 : a 453925 = 907611 ∧ Investigation.Prefix 453925
 ```
 
-- `state_102` · line 8260 · unverified · axioms unavailable
+- `CertifiedPrefix.state_102` · line 8260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_102 : a 453926 = 907608 ∧ Prefix 453926
+CertifiedPrefix.state_102 : a 453926 = 907608 ∧ Investigation.Prefix 453926
 ```
 
-- `state_103` · line 8264 · unverified · axioms unavailable
+- `CertifiedPrefix.state_103` · line 8264 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_103 : a 1361534 = 0 ∧ Prefix 1361534
+CertifiedPrefix.state_103 : a 1361534 = 0 ∧ Investigation.Prefix 1361534
 ```
 
-- `state_104` · line 8274 · unverified · axioms unavailable
+- `CertifiedPrefix.state_104` · line 8274 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_104 : a 1361535 = 2723069 ∧ Prefix 1361535
+CertifiedPrefix.state_104 : a 1361535 = 2723069 ∧ Investigation.Prefix 1361535
 ```
 
-- `state_105` · line 8278 · unverified · axioms unavailable
+- `CertifiedPrefix.state_105` · line 8278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_105 : a 1361542 = 2723062 ∧ Prefix 1361542
+CertifiedPrefix.state_105 : a 1361542 = 2723062 ∧ Investigation.Prefix 1361542
 ```
 
-- `state_106` · line 8298 · unverified · axioms unavailable
+- `CertifiedPrefix.state_106` · line 8298 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_106 : a 1361543 = 2723039 ∧ Prefix 1361543
+CertifiedPrefix.state_106 : a 1361543 = 2723039 ∧ Investigation.Prefix 1361543
 ```
 
-- `state_107` · line 8302 · unverified · axioms unavailable
+- `CertifiedPrefix.state_107` · line 8302 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_107 : a 1361545 = 2723037 ∧ Prefix 1361545
+CertifiedPrefix.state_107 : a 1361545 = 2723037 ∧ Investigation.Prefix 1361545
 ```
 
-- `state_108` · line 8322 · unverified · axioms unavailable
+- `CertifiedPrefix.state_108` · line 8322 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_108 : a 1361546 = 2723034 ∧ Prefix 1361546
+CertifiedPrefix.state_108 : a 1361546 = 2723034 ∧ Investigation.Prefix 1361546
 ```
 
-- `state_109` · line 8326 · unverified · axioms unavailable
+- `CertifiedPrefix.state_109` · line 8326 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_109 : a 1361548 = 2723032 ∧ Prefix 1361548
+CertifiedPrefix.state_109 : a 1361548 = 2723032 ∧ Investigation.Prefix 1361548
 ```
 
-- `state_110` · line 8349 · unverified · axioms unavailable
+- `CertifiedPrefix.state_110` · line 8349 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_110 : a 1361549 = 2723019 ∧ Prefix 1361549
+CertifiedPrefix.state_110 : a 1361549 = 2723019 ∧ Investigation.Prefix 1361549
 ```
 
-- `state_111` · line 8353 · unverified · axioms unavailable
+- `CertifiedPrefix.state_111` · line 8353 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_111 : a 4084568 = 0 ∧ Prefix 4084568
+CertifiedPrefix.state_111 : a 4084568 = 0 ∧ Investigation.Prefix 4084568
 ```
 
-- `state_112` · line 8363 · unverified · axioms unavailable
+- `CertifiedPrefix.state_112` · line 8363 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_112 : a 4084569 = 8169137 ∧ Prefix 4084569
+CertifiedPrefix.state_112 : a 4084569 = 8169137 ∧ Investigation.Prefix 4084569
 ```
 
-- `state_113` · line 8367 · unverified · axioms unavailable
+- `CertifiedPrefix.state_113` · line 8367 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_113 : a 4084573 = 8169133 ∧ Prefix 4084573
+CertifiedPrefix.state_113 : a 4084573 = 8169133 ∧ Investigation.Prefix 4084573
 ```
 
-- `state_114` · line 8387 · unverified · axioms unavailable
+- `CertifiedPrefix.state_114` · line 8387 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_114 : a 4084574 = 8169126 ∧ Prefix 4084574
+CertifiedPrefix.state_114 : a 4084574 = 8169126 ∧ Investigation.Prefix 4084574
 ```
 
-- `state_115` · line 8391 · unverified · axioms unavailable
+- `CertifiedPrefix.state_115` · line 8391 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_115 : a 4084630 = 8169070 ∧ Prefix 4084630
+CertifiedPrefix.state_115 : a 4084630 = 8169070 ∧ Investigation.Prefix 4084630
 ```
 
-- `state_116` · line 8408 · unverified · axioms unavailable
+- `CertifiedPrefix.state_116` · line 8408 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_116 : a 4084631 = 8168879 ∧ Prefix 4084631
+CertifiedPrefix.state_116 : a 4084631 = 8168879 ∧ Investigation.Prefix 4084631
 ```
 
-- `state_117` · line 8412 · unverified · axioms unavailable
+- `CertifiedPrefix.state_117` · line 8412 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_117 : a 4084633 = 8168877 ∧ Prefix 4084633
+CertifiedPrefix.state_117 : a 4084633 = 8168877 ∧ Investigation.Prefix 4084633
 ```
 
-- `state_118` · line 8438 · unverified · axioms unavailable
+- `CertifiedPrefix.state_118` · line 8438 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_118 : a 4084634 = 8168874 ∧ Prefix 4084634
+CertifiedPrefix.state_118 : a 4084634 = 8168874 ∧ Investigation.Prefix 4084634
 ```
 
-- `state_119` · line 8442 · unverified · axioms unavailable
+- `CertifiedPrefix.state_119` · line 8442 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_119 : a 4084643 = 8168865 ∧ Prefix 4084643
+CertifiedPrefix.state_119 : a 4084643 = 8168865 ∧ Investigation.Prefix 4084643
 ```
 
-- `state_120` · line 8462 · unverified · axioms unavailable
+- `CertifiedPrefix.state_120` · line 8462 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_120 : a 4084644 = 8168654 ∧ Prefix 4084644
+CertifiedPrefix.state_120 : a 4084644 = 8168654 ∧ Investigation.Prefix 4084644
 ```
 
-- `state_121` · line 8466 · unverified · axioms unavailable
+- `CertifiedPrefix.state_121` · line 8466 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_121 : a 12253298 = 0 ∧ Prefix 12253298
+CertifiedPrefix.state_121 : a 12253298 = 0 ∧ Investigation.Prefix 12253298
 ```
 
-- `state_122` · line 8476 · unverified · axioms unavailable
+- `CertifiedPrefix.state_122` · line 8476 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_122 : a 12253299 = 24506597 ∧ Prefix 12253299
+CertifiedPrefix.state_122 : a 12253299 = 24506597 ∧ Investigation.Prefix 12253299
 ```
 
-- `state_123` · line 8480 · unverified · axioms unavailable
+- `CertifiedPrefix.state_123` · line 8480 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_123 : a 36759896 = 0 ∧ Prefix 36759896
+CertifiedPrefix.state_123 : a 36759896 = 0 ∧ Investigation.Prefix 36759896
 ```
 
-- `state_124` · line 8490 · unverified · axioms unavailable
+- `CertifiedPrefix.state_124` · line 8490 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_124 : a 36759897 = 73519793 ∧ Prefix 36759897
+CertifiedPrefix.state_124 : a 36759897 = 73519793 ∧ Investigation.Prefix 36759897
 ```
 
-- `state_125` · line 8494 · unverified · axioms unavailable
+- `CertifiedPrefix.state_125` · line 8494 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_125 : a 36759901 = 73519789 ∧ Prefix 36759901
+CertifiedPrefix.state_125 : a 36759901 = 73519789 ∧ Investigation.Prefix 36759901
 ```
 
-- `state_126` · line 8514 · unverified · axioms unavailable
+- `CertifiedPrefix.state_126` · line 8514 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_126 : a 36759902 = 73519782 ∧ Prefix 36759902
+CertifiedPrefix.state_126 : a 36759902 = 73519782 ∧ Investigation.Prefix 36759902
 ```
 
-- `state_127` · line 8518 · unverified · axioms unavailable
+- `CertifiedPrefix.state_127` · line 8518 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_127 : a 110279684 = 0 ∧ Prefix 110279684
+CertifiedPrefix.state_127 : a 110279684 = 0 ∧ Investigation.Prefix 110279684
 ```
 
-- `state_128` · line 8528 · unverified · axioms unavailable
+- `CertifiedPrefix.state_128` · line 8528 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_128 : a 110279685 = 220559369 ∧ Prefix 110279685
+CertifiedPrefix.state_128 : a 110279685 = 220559369 ∧ Investigation.Prefix 110279685
 ```
 
-- `state_129` · line 8532 · unverified · axioms unavailable
+- `CertifiedPrefix.state_129` · line 8532 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_129 : a 110279713 = 220559341 ∧ Prefix 110279713
+CertifiedPrefix.state_129 : a 110279713 = 220559341 ∧ Investigation.Prefix 110279713
 ```
 
-- `state_130` · line 8549 · unverified · axioms unavailable
+- `CertifiedPrefix.state_130` · line 8549 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_130 : a 110279714 = 220559298 ∧ Prefix 110279714
+CertifiedPrefix.state_130 : a 110279714 = 220559298 ∧ Investigation.Prefix 110279714
 ```
 
-- `state_131` · line 8553 · unverified · axioms unavailable
+- `CertifiedPrefix.state_131` · line 8553 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_131 : a 110279717 = 220559295 ∧ Prefix 110279717
+CertifiedPrefix.state_131 : a 110279717 = 220559295 ∧ Investigation.Prefix 110279717
 ```
 
-- `state_132` · line 8570 · unverified · axioms unavailable
+- `CertifiedPrefix.state_132` · line 8570 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_132 : a 110279718 = 220559290 ∧ Prefix 110279718
+CertifiedPrefix.state_132 : a 110279718 = 220559290 ∧ Investigation.Prefix 110279718
 ```
 
-- `state_133` · line 8574 · unverified · axioms unavailable
+- `CertifiedPrefix.state_133` · line 8574 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_133 : a 110279719 = 220559241 ∧ Prefix 110279719
+CertifiedPrefix.state_133 : a 110279719 = 220559241 ∧ Investigation.Prefix 110279719
 ```
 
-- `state_134` · line 8578 · unverified · axioms unavailable
+- `CertifiedPrefix.state_134` · line 8578 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_134 : a 110279720 = 220559238 ∧ Prefix 110279720
+CertifiedPrefix.state_134 : a 110279720 = 220559238 ∧ Investigation.Prefix 110279720
 ```
 
-- `state_135` · line 8582 · unverified · axioms unavailable
+- `CertifiedPrefix.state_135` · line 8582 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_135 : a 110279723 = 220559235 ∧ Prefix 110279723
+CertifiedPrefix.state_135 : a 110279723 = 220559235 ∧ Investigation.Prefix 110279723
 ```
 
-- `state_136` · line 8602 · unverified · axioms unavailable
+- `CertifiedPrefix.state_136` · line 8602 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_136 : a 110279724 = 220559182 ∧ Prefix 110279724
+CertifiedPrefix.state_136 : a 110279724 = 220559182 ∧ Investigation.Prefix 110279724
 ```
 
-- `state_137` · line 8606 · unverified · axioms unavailable
+- `CertifiedPrefix.state_137` · line 8606 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_137 : a 110279725 = 220559181 ∧ Prefix 110279725
+CertifiedPrefix.state_137 : a 110279725 = 220559181 ∧ Investigation.Prefix 110279725
 ```
 
-- `state_138` · line 8623 · unverified · axioms unavailable
+- `CertifiedPrefix.state_138` · line 8623 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_138 : a 110279726 = 220559178 ∧ Prefix 110279726
+CertifiedPrefix.state_138 : a 110279726 = 220559178 ∧ Investigation.Prefix 110279726
 ```
 
-- `state_139` · line 8627 · unverified · axioms unavailable
+- `CertifiedPrefix.state_139` · line 8627 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_139 : a 110279734 = 220559170 ∧ Prefix 110279734
+CertifiedPrefix.state_139 : a 110279734 = 220559170 ∧ Investigation.Prefix 110279734
 ```
 
-- `state_140` · line 8644 · unverified · axioms unavailable
+- `CertifiedPrefix.state_140` · line 8644 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_140 : a 110279735 = 220559157 ∧ Prefix 110279735
+CertifiedPrefix.state_140 : a 110279735 = 220559157 ∧ Investigation.Prefix 110279735
 ```
 
-- `state_141` · line 8648 · unverified · axioms unavailable
+- `CertifiedPrefix.state_141` · line 8648 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_141 : a 110279737 = 220559155 ∧ Prefix 110279737
+CertifiedPrefix.state_141 : a 110279737 = 220559155 ∧ Investigation.Prefix 110279737
 ```
 
-- `state_142` · line 8668 · unverified · axioms unavailable
+- `CertifiedPrefix.state_142` · line 8668 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_142 : a 110279738 = 220559150 ∧ Prefix 110279738
+CertifiedPrefix.state_142 : a 110279738 = 220559150 ∧ Investigation.Prefix 110279738
 ```
 
-- `state_143` · line 8672 · unverified · axioms unavailable
+- `CertifiedPrefix.state_143` · line 8672 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_143 : a 110279740 = 220559148 ∧ Prefix 110279740
+CertifiedPrefix.state_143 : a 110279740 = 220559148 ∧ Investigation.Prefix 110279740
 ```
 
-- `state_144` · line 8692 · unverified · axioms unavailable
+- `CertifiedPrefix.state_144` · line 8692 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_144 : a 110279741 = 220559139 ∧ Prefix 110279741
+CertifiedPrefix.state_144 : a 110279741 = 220559139 ∧ Investigation.Prefix 110279741
 ```
 
-- `state_145` · line 8696 · unverified · axioms unavailable
+- `CertifiedPrefix.state_145` · line 8696 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_145 : a 330838880 = 0 ∧ Prefix 330838880
+CertifiedPrefix.state_145 : a 330838880 = 0 ∧ Investigation.Prefix 330838880
 ```
 
-- `state_146` · line 8706 · unverified · axioms unavailable
+- `CertifiedPrefix.state_146` · line 8706 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_146 : a 330838881 = 661677761 ∧ Prefix 330838881
+CertifiedPrefix.state_146 : a 330838881 = 661677761 ∧ Investigation.Prefix 330838881
 ```
 
-- `state_147` · line 8710 · unverified · axioms unavailable
+- `CertifiedPrefix.state_147` · line 8710 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_147 : a 330838882 = 661677760 ∧ Prefix 330838882
+CertifiedPrefix.state_147 : a 330838882 = 661677760 ∧ Investigation.Prefix 330838882
 ```
 
-- `state_148` · line 8733 · unverified · axioms unavailable
+- `CertifiedPrefix.state_148` · line 8733 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_148 : a 330838883 = 661677755 ∧ Prefix 330838883
+CertifiedPrefix.state_148 : a 330838883 = 661677755 ∧ Investigation.Prefix 330838883
 ```
 
-- `state_149` · line 8737 · unverified · axioms unavailable
+- `CertifiedPrefix.state_149` · line 8737 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_149 : a 330838885 = 661677753 ∧ Prefix 330838885
+CertifiedPrefix.state_149 : a 330838885 = 661677753 ∧ Investigation.Prefix 330838885
 ```
 
-- `state_150` · line 8754 · unverified · axioms unavailable
+- `CertifiedPrefix.state_150` · line 8754 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_150 : a 330838886 = 661677750 ∧ Prefix 330838886
+CertifiedPrefix.state_150 : a 330838886 = 661677750 ∧ Investigation.Prefix 330838886
 ```
 
-- `state_151` · line 8758 · unverified · axioms unavailable
+- `CertifiedPrefix.state_151` · line 8758 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_151 : a 330843548 = 661673088 ∧ Prefix 330843548
+CertifiedPrefix.state_151 : a 330843548 = 661673088 ∧ Investigation.Prefix 330843548
 ```
 
-- `state_152` · line 8775 · unverified · axioms unavailable
+- `CertifiedPrefix.state_152` · line 8775 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_152 : a 330843549 = 661659079 ∧ Prefix 330843549
+CertifiedPrefix.state_152 : a 330843549 = 661659079 ∧ Investigation.Prefix 330843549
 ```
 
-- `state_153` · line 8779 · unverified · axioms unavailable
+- `CertifiedPrefix.state_153` · line 8779 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_153 : a 330843550 = 661659078 ∧ Prefix 330843550
+CertifiedPrefix.state_153 : a 330843550 = 661659078 ∧ Investigation.Prefix 330843550
 ```
 
-- `state_154` · line 8802 · unverified · axioms unavailable
+- `CertifiedPrefix.state_154` · line 8802 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_154 : a 330843551 = 661659075 ∧ Prefix 330843551
+CertifiedPrefix.state_154 : a 330843551 = 661659075 ∧ Investigation.Prefix 330843551
 ```
 
-- `state_155` · line 8806 · unverified · axioms unavailable
+- `CertifiedPrefix.state_155` · line 8806 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_155 : a 330843552 = 661658998 ∧ Prefix 330843552
+CertifiedPrefix.state_155 : a 330843552 = 661658998 ∧ Investigation.Prefix 330843552
 ```
 
-- `state_156` · line 8810 · unverified · axioms unavailable
+- `CertifiedPrefix.state_156` · line 8810 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_156 : a 330843553 = 661658997 ∧ Prefix 330843553
+CertifiedPrefix.state_156 : a 330843553 = 661658997 ∧ Investigation.Prefix 330843553
 ```
 
-- `state_157` · line 8827 · unverified · axioms unavailable
+- `CertifiedPrefix.state_157` · line 8827 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_157 : a 330843554 = 661658994 ∧ Prefix 330843554
+CertifiedPrefix.state_157 : a 330843554 = 661658994 ∧ Investigation.Prefix 330843554
 ```
 
-- `state_158` · line 8831 · unverified · axioms unavailable
+- `CertifiedPrefix.state_158` · line 8831 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_158 : a 330843598 = 661658950 ∧ Prefix 330843598
+CertifiedPrefix.state_158 : a 330843598 = 661658950 ∧ Investigation.Prefix 330843598
 ```
 
-- `state_159` · line 8848 · unverified · axioms unavailable
+- `CertifiedPrefix.state_159` · line 8848 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_159 : a 330843599 = 661658903 ∧ Prefix 330843599
+CertifiedPrefix.state_159 : a 330843599 = 661658903 ∧ Investigation.Prefix 330843599
 ```
 
-- `state_160` · line 8852 · unverified · axioms unavailable
+- `CertifiedPrefix.state_160` · line 8852 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_160 : a 330843601 = 661658901 ∧ Prefix 330843601
+CertifiedPrefix.state_160 : a 330843601 = 661658901 ∧ Investigation.Prefix 330843601
 ```
 
-- `state_161` · line 8875 · unverified · axioms unavailable
+- `CertifiedPrefix.state_161` · line 8875 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_161 : a 330843602 = 661658898 ∧ Prefix 330843602
+CertifiedPrefix.state_161 : a 330843602 = 661658898 ∧ Investigation.Prefix 330843602
 ```
 
-- `state_162` · line 8879 · unverified · axioms unavailable
+- `CertifiedPrefix.state_162` · line 8879 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_162 : a 330843607 = 661658893 ∧ Prefix 330843607
+CertifiedPrefix.state_162 : a 330843607 = 661658893 ∧ Investigation.Prefix 330843607
 ```
 
-- `state_163` · line 8902 · unverified · axioms unavailable
+- `CertifiedPrefix.state_163` · line 8902 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_163 : a 330843608 = 661658886 ∧ Prefix 330843608
+CertifiedPrefix.state_163 : a 330843608 = 661658886 ∧ Investigation.Prefix 330843608
 ```
 
-- `state_164` · line 8906 · unverified · axioms unavailable
+- `CertifiedPrefix.state_164` · line 8906 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_164 : a 330843609 = 661658885 ∧ Prefix 330843609
+CertifiedPrefix.state_164 : a 330843609 = 661658885 ∧ Investigation.Prefix 330843609
 ```
 
-- `state_165` · line 8926 · unverified · axioms unavailable
+- `CertifiedPrefix.state_165` · line 8926 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_165 : a 330843610 = 661658854 ∧ Prefix 330843610
+CertifiedPrefix.state_165 : a 330843610 = 661658854 ∧ Investigation.Prefix 330843610
 ```
 
-- `state_166` · line 8930 · unverified · axioms unavailable
+- `CertifiedPrefix.state_166` · line 8930 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_166 : a 330843699 = 661658765 ∧ Prefix 330843699
+CertifiedPrefix.state_166 : a 330843699 = 661658765 ∧ Investigation.Prefix 330843699
 ```
 
-- `state_167` · line 8947 · unverified · axioms unavailable
+- `CertifiedPrefix.state_167` · line 8947 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_167 : a 330843700 = 661658626 ∧ Prefix 330843700
+CertifiedPrefix.state_167 : a 330843700 = 661658626 ∧ Investigation.Prefix 330843700
 ```
 
-- `state_168` · line 8951 · unverified · axioms unavailable
+- `CertifiedPrefix.state_168` · line 8951 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_168 : a 330843956 = 661658370 ∧ Prefix 330843956
+CertifiedPrefix.state_168 : a 330843956 = 661658370 ∧ Investigation.Prefix 330843956
 ```
 
-- `state_169` · line 8971 · unverified · axioms unavailable
+- `CertifiedPrefix.state_169` · line 8971 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_169 : a 330843957 = 661657417 ∧ Prefix 330843957
+CertifiedPrefix.state_169 : a 330843957 = 661657417 ∧ Investigation.Prefix 330843957
 ```
 
-- `state_170` · line 8975 · unverified · axioms unavailable
+- `CertifiedPrefix.state_170` · line 8975 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_170 : a 330843958 = 661657416 ∧ Prefix 330843958
+CertifiedPrefix.state_170 : a 330843958 = 661657416 ∧ Investigation.Prefix 330843958
 ```
 
-- `state_171` · line 8995 · unverified · axioms unavailable
+- `CertifiedPrefix.state_171` · line 8995 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_171 : a 330843959 = 661657413 ∧ Prefix 330843959
+CertifiedPrefix.state_171 : a 330843959 = 661657413 ∧ Investigation.Prefix 330843959
 ```
 
-- `state_172` · line 8999 · unverified · axioms unavailable
+- `CertifiedPrefix.state_172` · line 8999 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_172 : a 330843962 = 661657410 ∧ Prefix 330843962
+CertifiedPrefix.state_172 : a 330843962 = 661657410 ∧ Investigation.Prefix 330843962
 ```
 
-- `state_173` · line 9019 · unverified · axioms unavailable
+- `CertifiedPrefix.state_173` · line 9019 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_173 : a 330843963 = 661657405 ∧ Prefix 330843963
+CertifiedPrefix.state_173 : a 330843963 = 661657405 ∧ Investigation.Prefix 330843963
 ```
 
-- `state_174` · line 9023 · unverified · axioms unavailable
+- `CertifiedPrefix.state_174` · line 9023 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_174 : a 330843964 = 661657404 ∧ Prefix 330843964
+CertifiedPrefix.state_174 : a 330843964 = 661657404 ∧ Investigation.Prefix 330843964
 ```
 
-- `state_175` · line 9040 · unverified · axioms unavailable
+- `CertifiedPrefix.state_175` · line 9040 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_175 : a 330843965 = 661657401 ∧ Prefix 330843965
+CertifiedPrefix.state_175 : a 330843965 = 661657401 ∧ Investigation.Prefix 330843965
 ```
 
-- `state_176` · line 9044 · unverified · axioms unavailable
+- `CertifiedPrefix.state_176` · line 9044 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_176 : a 330843971 = 661657395 ∧ Prefix 330843971
+CertifiedPrefix.state_176 : a 330843971 = 661657395 ∧ Investigation.Prefix 330843971
 ```
 
-- `state_177` · line 9061 · unverified · axioms unavailable
+- `CertifiedPrefix.state_177` · line 9061 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_177 : a 330843972 = 661657388 ∧ Prefix 330843972
+CertifiedPrefix.state_177 : a 330843972 = 661657388 ∧ Investigation.Prefix 330843972
 ```
 
-- `state_178` · line 9065 · unverified · axioms unavailable
+- `CertifiedPrefix.state_178` · line 9065 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_178 : a 330843974 = 661657386 ∧ Prefix 330843974
+CertifiedPrefix.state_178 : a 330843974 = 661657386 ∧ Investigation.Prefix 330843974
 ```
 
-- `state_179` · line 9085 · unverified · axioms unavailable
+- `CertifiedPrefix.state_179` · line 9085 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_179 : a 330843975 = 661657373 ∧ Prefix 330843975
+CertifiedPrefix.state_179 : a 330843975 = 661657373 ∧ Investigation.Prefix 330843975
 ```
 
-- `state_180` · line 9089 · unverified · axioms unavailable
+- `CertifiedPrefix.state_180` · line 9089 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_180 : a 330844264 = 661657084 ∧ Prefix 330844264
+CertifiedPrefix.state_180 : a 330844264 = 661657084 ∧ Investigation.Prefix 330844264
 ```
 
-- `state_181` · line 9109 · unverified · axioms unavailable
+- `CertifiedPrefix.state_181` · line 9109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_181 : a 330844265 = 661656753 ∧ Prefix 330844265
+CertifiedPrefix.state_181 : a 330844265 = 661656753 ∧ Investigation.Prefix 330844265
 ```
 
-- `state_182` · line 9113 · unverified · axioms unavailable
+- `CertifiedPrefix.state_182` · line 9113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_182 : a 330844266 = 661656752 ∧ Prefix 330844266
+CertifiedPrefix.state_182 : a 330844266 = 661656752 ∧ Investigation.Prefix 330844266
 ```
 
-- `state_183` · line 9133 · unverified · axioms unavailable
+- `CertifiedPrefix.state_183` · line 9133 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_183 : a 330844267 = 661656691 ∧ Prefix 330844267
+CertifiedPrefix.state_183 : a 330844267 = 661656691 ∧ Investigation.Prefix 330844267
 ```
 
-- `state_184` · line 9137 · unverified · axioms unavailable
+- `CertifiedPrefix.state_184` · line 9137 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_184 : a 992500958 = 0 ∧ Prefix 992500958
+CertifiedPrefix.state_184 : a 992500958 = 0 ∧ Investigation.Prefix 992500958
 ```
 
-- `state_185` · line 9147 · unverified · axioms unavailable
+- `CertifiedPrefix.state_185` · line 9147 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_185 : a 992500959 = 1985001917 ∧ Prefix 992500959
+CertifiedPrefix.state_185 : a 992500959 = 1985001917 ∧ Investigation.Prefix 992500959
 ```
 
-- `state_186` · line 9151 · unverified · axioms unavailable
+- `CertifiedPrefix.state_186` · line 9151 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_186 : a 992500988 = 1985001888 ∧ Prefix 992500988
+CertifiedPrefix.state_186 : a 992500988 = 1985001888 ∧ Investigation.Prefix 992500988
 ```
 
-- `state_187` · line 9171 · unverified · axioms unavailable
+- `CertifiedPrefix.state_187` · line 9171 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_187 : a 992500989 = 1985001799 ∧ Prefix 992500989
+CertifiedPrefix.state_187 : a 992500989 = 1985001799 ∧ Investigation.Prefix 992500989
 ```
 
-- `state_188` · line 9175 · unverified · axioms unavailable
+- `CertifiedPrefix.state_188` · line 9175 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_188 : a 992500990 = 1985001798 ∧ Prefix 992500990
+CertifiedPrefix.state_188 : a 992500990 = 1985001798 ∧ Investigation.Prefix 992500990
 ```
 
-- `state_189` · line 9195 · unverified · axioms unavailable
+- `CertifiedPrefix.state_189` · line 9195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_189 : a 992500991 = 1985001795 ∧ Prefix 992500991
+CertifiedPrefix.state_189 : a 992500991 = 1985001795 ∧ Investigation.Prefix 992500991
 ```
 
-- `state_190` · line 9199 · unverified · axioms unavailable
+- `CertifiedPrefix.state_190` · line 9199 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_190 : a 992500998 = 1985001788 ∧ Prefix 992500998
+CertifiedPrefix.state_190 : a 992500998 = 1985001788 ∧ Investigation.Prefix 992500998
 ```
 
-- `state_191` · line 9219 · unverified · axioms unavailable
+- `CertifiedPrefix.state_191` · line 9219 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_191 : a 992500999 = 1985001777 ∧ Prefix 992500999
+CertifiedPrefix.state_191 : a 992500999 = 1985001777 ∧ Investigation.Prefix 992500999
 ```
 
-- `state_192` · line 9223 · unverified · axioms unavailable
+- `CertifiedPrefix.state_192` · line 9223 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_192 : a 992501000 = 1985001774 ∧ Prefix 992501000
+CertifiedPrefix.state_192 : a 992501000 = 1985001774 ∧ Investigation.Prefix 992501000
 ```
 
-- `state_193` · line 9227 · unverified · axioms unavailable
+- `CertifiedPrefix.state_193` · line 9227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_193 : a 992501057 = 1985001717 ∧ Prefix 992501057
+CertifiedPrefix.state_193 : a 992501057 = 1985001717 ∧ Investigation.Prefix 992501057
 ```
 
-- `state_194` · line 9247 · unverified · axioms unavailable
+- `CertifiedPrefix.state_194` · line 9247 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_194 : a 992501058 = 1985001518 ∧ Prefix 992501058
+CertifiedPrefix.state_194 : a 992501058 = 1985001518 ∧ Investigation.Prefix 992501058
 ```
 
-- `state_195` · line 9251 · unverified · axioms unavailable
+- `CertifiedPrefix.state_195` · line 9251 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_195 : a 992501186 = 1985001390 ∧ Prefix 992501186
+CertifiedPrefix.state_195 : a 992501186 = 1985001390 ∧ Investigation.Prefix 992501186
 ```
 
-- `state_196` · line 9268 · unverified · axioms unavailable
+- `CertifiedPrefix.state_196` · line 9268 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_196 : a 992501187 = 1985000407 ∧ Prefix 992501187
+CertifiedPrefix.state_196 : a 992501187 = 1985000407 ∧ Investigation.Prefix 992501187
 ```
 
-- `state_197` · line 9272 · unverified · axioms unavailable
+- `CertifiedPrefix.state_197` · line 9272 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_197 : a 992501188 = 1985000406 ∧ Prefix 992501188
+CertifiedPrefix.state_197 : a 992501188 = 1985000406 ∧ Investigation.Prefix 992501188
 ```
 
-- `state_198` · line 9289 · unverified · axioms unavailable
+- `CertifiedPrefix.state_198` · line 9289 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_198 : a 992501189 = 1985000403 ∧ Prefix 992501189
+CertifiedPrefix.state_198 : a 992501189 = 1985000403 ∧ Investigation.Prefix 992501189
 ```
 
-- `state_199` · line 9293 · unverified · axioms unavailable
+- `CertifiedPrefix.state_199` · line 9293 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_199 : a 992501192 = 1985000400 ∧ Prefix 992501192
+CertifiedPrefix.state_199 : a 992501192 = 1985000400 ∧ Investigation.Prefix 992501192
 ```
 
-- `state_200` · line 9313 · unverified · axioms unavailable
+- `CertifiedPrefix.state_200` · line 9313 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_200 : a 992501193 = 1985000395 ∧ Prefix 992501193
+CertifiedPrefix.state_200 : a 992501193 = 1985000395 ∧ Investigation.Prefix 992501193
 ```
 
-- `state_201` · line 9317 · unverified · axioms unavailable
+- `CertifiedPrefix.state_201` · line 9317 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_201 : a 992501194 = 1985000394 ∧ Prefix 992501194
+CertifiedPrefix.state_201 : a 992501194 = 1985000394 ∧ Investigation.Prefix 992501194
 ```
 
-- `state_202` · line 9337 · unverified · axioms unavailable
+- `CertifiedPrefix.state_202` · line 9337 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_202 : a 992501195 = 1985000391 ∧ Prefix 992501195
+CertifiedPrefix.state_202 : a 992501195 = 1985000391 ∧ Investigation.Prefix 992501195
 ```
 
-- `state_203` · line 9341 · unverified · axioms unavailable
+- `CertifiedPrefix.state_203` · line 9341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_203 : a 992501198 = 1985000388 ∧ Prefix 992501198
+CertifiedPrefix.state_203 : a 992501198 = 1985000388 ∧ Investigation.Prefix 992501198
 ```
 
-- `state_204` · line 9364 · unverified · axioms unavailable
+- `CertifiedPrefix.state_204` · line 9364 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_204 : a 992501199 = 1985000339 ∧ Prefix 992501199
+CertifiedPrefix.state_204 : a 992501199 = 1985000339 ∧ Investigation.Prefix 992501199
 ```
 
-- `state_205` · line 9368 · unverified · axioms unavailable
+- `CertifiedPrefix.state_205` · line 9368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_205 : a 2977501538 = 0 ∧ Prefix 2977501538
+CertifiedPrefix.state_205 : a 2977501538 = 0 ∧ Investigation.Prefix 2977501538
 ```
 
-- `state_206` · line 9378 · unverified · axioms unavailable
+- `CertifiedPrefix.state_206` · line 9378 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_206 : a 2977501539 = 5955003077 ∧ Prefix 2977501539
+CertifiedPrefix.state_206 : a 2977501539 = 5955003077 ∧ Investigation.Prefix 2977501539
 ```
 
-- `state_207` · line 9382 · unverified · axioms unavailable
+- `CertifiedPrefix.state_207` · line 9382 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_207 : a 2977501567 = 5955003049 ∧ Prefix 2977501567
+CertifiedPrefix.state_207 : a 2977501567 = 5955003049 ∧ Investigation.Prefix 2977501567
 ```
 
-- `state_208` · line 9399 · unverified · axioms unavailable
+- `CertifiedPrefix.state_208` · line 9399 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_208 : a 2977501568 = 5955003006 ∧ Prefix 2977501568
+CertifiedPrefix.state_208 : a 2977501568 = 5955003006 ∧ Investigation.Prefix 2977501568
 ```
 
-- `state_209` · line 9403 · unverified · axioms unavailable
+- `CertifiedPrefix.state_209` · line 9403 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_209 : a 2977501572 = 5955003002 ∧ Prefix 2977501572
+CertifiedPrefix.state_209 : a 2977501572 = 5955003002 ∧ Investigation.Prefix 2977501572
 ```
 
-- `state_210` · line 9423 · unverified · axioms unavailable
+- `CertifiedPrefix.state_210` · line 9423 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_210 : a 2977501573 = 5955002989 ∧ Prefix 2977501573
+CertifiedPrefix.state_210 : a 2977501573 = 5955002989 ∧ Investigation.Prefix 2977501573
 ```
 
-- `state_211` · line 9427 · unverified · axioms unavailable
+- `CertifiedPrefix.state_211` · line 9427 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_211 : a 2977501577 = 5955002985 ∧ Prefix 2977501577
+CertifiedPrefix.state_211 : a 2977501577 = 5955002985 ∧ Investigation.Prefix 2977501577
 ```
 
-- `state_212` · line 9447 · unverified · axioms unavailable
+- `CertifiedPrefix.state_212` · line 9447 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_212 : a 2977501578 = 5955002980 ∧ Prefix 2977501578
+CertifiedPrefix.state_212 : a 2977501578 = 5955002980 ∧ Investigation.Prefix 2977501578
 ```
 
-- `state_213` · line 9451 · unverified · axioms unavailable
+- `CertifiedPrefix.state_213` · line 9451 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_213 : a 2977501579 = 5955002979 ∧ Prefix 2977501579
+CertifiedPrefix.state_213 : a 2977501579 = 5955002979 ∧ Investigation.Prefix 2977501579
 ```
 
-- `state_214` · line 9468 · unverified · axioms unavailable
+- `CertifiedPrefix.state_214` · line 9468 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_214 : a 2977501580 = 5955002976 ∧ Prefix 2977501580
+CertifiedPrefix.state_214 : a 2977501580 = 5955002976 ∧ Investigation.Prefix 2977501580
 ```
 
-- `state_215` · line 9472 · unverified · axioms unavailable
+- `CertifiedPrefix.state_215` · line 9472 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_215 : a 2977501586 = 5955002970 ∧ Prefix 2977501586
+CertifiedPrefix.state_215 : a 2977501586 = 5955002970 ∧ Investigation.Prefix 2977501586
 ```
 
-- `state_216` · line 9495 · unverified · axioms unavailable
+- `CertifiedPrefix.state_216` · line 9495 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_216 : a 2977501587 = 5955002767 ∧ Prefix 2977501587
+CertifiedPrefix.state_216 : a 2977501587 = 5955002767 ∧ Investigation.Prefix 2977501587
 ```
 
-- `state_217` · line 9499 · unverified · axioms unavailable
+- `CertifiedPrefix.state_217` · line 9499 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_217 : a 2977501588 = 5955002766 ∧ Prefix 2977501588
+CertifiedPrefix.state_217 : a 2977501588 = 5955002766 ∧ Investigation.Prefix 2977501588
 ```
 
-- `state_218` · line 9516 · unverified · axioms unavailable
+- `CertifiedPrefix.state_218` · line 9516 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_218 : a 2977501589 = 5955002763 ∧ Prefix 2977501589
+CertifiedPrefix.state_218 : a 2977501589 = 5955002763 ∧ Investigation.Prefix 2977501589
 ```
 
-- `state_219` · line 9520 · unverified · axioms unavailable
+- `CertifiedPrefix.state_219` · line 9520 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_219 : a 2977501592 = 5955002760 ∧ Prefix 2977501592
+CertifiedPrefix.state_219 : a 2977501592 = 5955002760 ∧ Investigation.Prefix 2977501592
 ```
 
-- `state_220` · line 9543 · unverified · axioms unavailable
+- `CertifiedPrefix.state_220` · line 9543 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_220 : a 2977501593 = 5955002675 ∧ Prefix 2977501593
+CertifiedPrefix.state_220 : a 2977501593 = 5955002675 ∧ Investigation.Prefix 2977501593
 ```
 
-- `state_221` · line 9547 · unverified · axioms unavailable
+- `CertifiedPrefix.state_221` · line 9547 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_221 : a 2977501630 = 5955002638 ∧ Prefix 2977501630
+CertifiedPrefix.state_221 : a 2977501630 = 5955002638 ∧ Investigation.Prefix 2977501630
 ```
 
-- `state_222` · line 9567 · unverified · axioms unavailable
+- `CertifiedPrefix.state_222` · line 9567 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_222 : a 2977501631 = 5955002549 ∧ Prefix 2977501631
+CertifiedPrefix.state_222 : a 2977501631 = 5955002549 ∧ Investigation.Prefix 2977501631
 ```
 
-- `state_223` · line 9571 · unverified · axioms unavailable
+- `CertifiedPrefix.state_223` · line 9571 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_223 : a 2977501633 = 5955002547 ∧ Prefix 2977501633
+CertifiedPrefix.state_223 : a 2977501633 = 5955002547 ∧ Investigation.Prefix 2977501633
 ```
 
-- `state_224` · line 9588 · unverified · axioms unavailable
+- `CertifiedPrefix.state_224` · line 9588 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_224 : a 2977501634 = 5955002544 ∧ Prefix 2977501634
+CertifiedPrefix.state_224 : a 2977501634 = 5955002544 ∧ Investigation.Prefix 2977501634
 ```
 
-- `state_225` · line 9592 · unverified · axioms unavailable
+- `CertifiedPrefix.state_225` · line 9592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_225 : a 2977501635 = 5955002543 ∧ Prefix 2977501635
+CertifiedPrefix.state_225 : a 2977501635 = 5955002543 ∧ Investigation.Prefix 2977501635
 ```
 
-- `state_226` · line 9612 · unverified · axioms unavailable
+- `CertifiedPrefix.state_226` · line 9612 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_226 : a 2977501636 = 5955002536 ∧ Prefix 2977501636
+CertifiedPrefix.state_226 : a 2977501636 = 5955002536 ∧ Investigation.Prefix 2977501636
 ```
 
-- `state_227` · line 9616 · unverified · axioms unavailable
+- `CertifiedPrefix.state_227` · line 9616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_227 : a 2977501637 = 5955002535 ∧ Prefix 2977501637
+CertifiedPrefix.state_227 : a 2977501637 = 5955002535 ∧ Investigation.Prefix 2977501637
 ```
 
-- `state_228` · line 9633 · unverified · axioms unavailable
+- `CertifiedPrefix.state_228` · line 9633 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_228 : a 2977501638 = 5955002530 ∧ Prefix 2977501638
+CertifiedPrefix.state_228 : a 2977501638 = 5955002530 ∧ Investigation.Prefix 2977501638
 ```
 
-- `state_229` · line 9637 · unverified · axioms unavailable
+- `CertifiedPrefix.state_229` · line 9637 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_229 : a 2977501639 = 5955002529 ∧ Prefix 2977501639
+CertifiedPrefix.state_229 : a 2977501639 = 5955002529 ∧ Investigation.Prefix 2977501639
 ```
 
-- `state_230` · line 9663 · unverified · axioms unavailable
+- `CertifiedPrefix.state_230` · line 9663 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_230 : a 2977501640 = 5955002526 ∧ Prefix 2977501640
+CertifiedPrefix.state_230 : a 2977501640 = 5955002526 ∧ Investigation.Prefix 2977501640
 ```
 
-- `state_231` · line 9667 · unverified · axioms unavailable
+- `CertifiedPrefix.state_231` · line 9667 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_231 : a 8932504166 = 0 ∧ Prefix 8932504166
+CertifiedPrefix.state_231 : a 8932504166 = 0 ∧ Investigation.Prefix 8932504166
 ```
 
-- `state_232` · line 9677 · unverified · axioms unavailable
+- `CertifiedPrefix.state_232` · line 9677 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_232 : a 8932504167 = 17865008333 ∧ Prefix 8932504167
+CertifiedPrefix.state_232 : a 8932504167 = 17865008333 ∧ Investigation.Prefix 8932504167
 ```
 
-- `state_233` · line 9681 · unverified · axioms unavailable
+- `CertifiedPrefix.state_233` · line 9681 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_233 : a 8932504171 = 17865008329 ∧ Prefix 8932504171
+CertifiedPrefix.state_233 : a 8932504171 = 17865008329 ∧ Investigation.Prefix 8932504171
 ```
 
-- `state_234` · line 9701 · unverified · axioms unavailable
+- `CertifiedPrefix.state_234` · line 9701 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_234 : a 8932504172 = 17865008322 ∧ Prefix 8932504172
+CertifiedPrefix.state_234 : a 8932504172 = 17865008322 ∧ Investigation.Prefix 8932504172
 ```
 
-- `state_235` · line 9705 · unverified · axioms unavailable
+- `CertifiedPrefix.state_235` · line 9705 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_235 : a 8932504179 = 17865008315 ∧ Prefix 8932504179
+CertifiedPrefix.state_235 : a 8932504179 = 17865008315 ∧ Investigation.Prefix 8932504179
 ```
 
-- `state_236` · line 9722 · unverified · axioms unavailable
+- `CertifiedPrefix.state_236` · line 9722 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_236 : a 8932504180 = 17865008304 ∧ Prefix 8932504180
+CertifiedPrefix.state_236 : a 8932504180 = 17865008304 ∧ Investigation.Prefix 8932504180
 ```
 
-- `state_237` · line 9726 · unverified · axioms unavailable
+- `CertifiedPrefix.state_237` · line 9726 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_237 : a 8932504181 = 17865008301 ∧ Prefix 8932504181
+CertifiedPrefix.state_237 : a 8932504181 = 17865008301 ∧ Investigation.Prefix 8932504181
 ```
 
-- `state_238` · line 9730 · unverified · axioms unavailable
+- `CertifiedPrefix.state_238` · line 9730 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_238 : a 8932504182 = 17865008300 ∧ Prefix 8932504182
+CertifiedPrefix.state_238 : a 8932504182 = 17865008300 ∧ Investigation.Prefix 8932504182
 ```
 
-- `state_239` · line 9750 · unverified · axioms unavailable
+- `CertifiedPrefix.state_239` · line 9750 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_239 : a 8932504183 = 17865008295 ∧ Prefix 8932504183
+CertifiedPrefix.state_239 : a 8932504183 = 17865008295 ∧ Investigation.Prefix 8932504183
 ```
 
-- `state_240` · line 9754 · unverified · axioms unavailable
+- `CertifiedPrefix.state_240` · line 9754 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_240 : a 8932504184 = 17865008292 ∧ Prefix 8932504184
+CertifiedPrefix.state_240 : a 8932504184 = 17865008292 ∧ Investigation.Prefix 8932504184
 ```
 
-- `state_241` · line 9758 · unverified · axioms unavailable
+- `CertifiedPrefix.state_241` · line 9758 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_241 : a 8932504190 = 17865008286 ∧ Prefix 8932504190
+CertifiedPrefix.state_241 : a 8932504190 = 17865008286 ∧ Investigation.Prefix 8932504190
 ```
 
-- `state_242` · line 9778 · unverified · axioms unavailable
+- `CertifiedPrefix.state_242` · line 9778 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_242 : a 8932504191 = 17865008267 ∧ Prefix 8932504191
+CertifiedPrefix.state_242 : a 8932504191 = 17865008267 ∧ Investigation.Prefix 8932504191
 ```
 
-- `state_243` · line 9782 · unverified · axioms unavailable
+- `CertifiedPrefix.state_243` · line 9782 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_243 : a 8932504192 = 17865008266 ∧ Prefix 8932504192
+CertifiedPrefix.state_243 : a 8932504192 = 17865008266 ∧ Investigation.Prefix 8932504192
 ```
 
-- `state_244` · line 9802 · unverified · axioms unavailable
+- `CertifiedPrefix.state_244` · line 9802 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_244 : a 8932504193 = 17865008259 ∧ Prefix 8932504193
+CertifiedPrefix.state_244 : a 8932504193 = 17865008259 ∧ Investigation.Prefix 8932504193
 ```
 
-- `state_245` · line 9806 · unverified · axioms unavailable
+- `CertifiedPrefix.state_245` · line 9806 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_245 : a 8932504197 = 17865008255 ∧ Prefix 8932504197
+CertifiedPrefix.state_245 : a 8932504197 = 17865008255 ∧ Investigation.Prefix 8932504197
 ```
 
-- `state_246` · line 9826 · unverified · axioms unavailable
+- `CertifiedPrefix.state_246` · line 9826 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_246 : a 8932504198 = 17865008250 ∧ Prefix 8932504198
+CertifiedPrefix.state_246 : a 8932504198 = 17865008250 ∧ Investigation.Prefix 8932504198
 ```
 
-- `state_247` · line 9830 · unverified · axioms unavailable
+- `CertifiedPrefix.state_247` · line 9830 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_247 : a 8932504199 = 17865008247 ∧ Prefix 8932504199
+CertifiedPrefix.state_247 : a 8932504199 = 17865008247 ∧ Investigation.Prefix 8932504199
 ```
 
-- `state_248` · line 9834 · unverified · axioms unavailable
+- `CertifiedPrefix.state_248` · line 9834 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_248 : a 8932505709 = 17865006737 ∧ Prefix 8932505709
+CertifiedPrefix.state_248 : a 8932505709 = 17865006737 ∧ Investigation.Prefix 8932505709
 ```
 
-- `state_249` · line 9851 · unverified · axioms unavailable
+- `CertifiedPrefix.state_249` · line 9851 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_249 : a 8932505710 = 17865004396 ∧ Prefix 8932505710
+CertifiedPrefix.state_249 : a 8932505710 = 17865004396 ∧ Investigation.Prefix 8932505710
 ```
 
-- `state_250` · line 9855 · unverified · axioms unavailable
+- `CertifiedPrefix.state_250` · line 9855 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_250 : a 8932505711 = 17865004395 ∧ Prefix 8932505711
+CertifiedPrefix.state_250 : a 8932505711 = 17865004395 ∧ Investigation.Prefix 8932505711
 ```
 
-- `state_251` · line 9875 · unverified · axioms unavailable
+- `CertifiedPrefix.state_251` · line 9875 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_251 : a 8932505712 = 17865004388 ∧ Prefix 8932505712
+CertifiedPrefix.state_251 : a 8932505712 = 17865004388 ∧ Investigation.Prefix 8932505712
 ```
 
-- `state_252` · line 9879 · unverified · axioms unavailable
+- `CertifiedPrefix.state_252` · line 9879 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_252 : a 26797510100 = 0 ∧ Prefix 26797510100
+CertifiedPrefix.state_252 : a 26797510100 = 0 ∧ Investigation.Prefix 26797510100
 ```
 
-- `state_253` · line 9889 · unverified · axioms unavailable
+- `CertifiedPrefix.state_253` · line 9889 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_253 : a 26797510101 = 53595020201 ∧ Prefix 26797510101
+CertifiedPrefix.state_253 : a 26797510101 = 53595020201 ∧ Investigation.Prefix 26797510101
 ```
 
-- `state_254` · line 9893 · unverified · axioms unavailable
+- `CertifiedPrefix.state_254` · line 9893 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_254 : a 26797510102 = 53595020200 ∧ Prefix 26797510102
+CertifiedPrefix.state_254 : a 26797510102 = 53595020200 ∧ Investigation.Prefix 26797510102
 ```
 
-- `state_255` · line 9913 · unverified · axioms unavailable
+- `CertifiedPrefix.state_255` · line 9913 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_255 : a 26797510103 = 53595020195 ∧ Prefix 26797510103
+CertifiedPrefix.state_255 : a 26797510103 = 53595020195 ∧ Investigation.Prefix 26797510103
 ```
 
-- `state_256` · line 9917 · unverified · axioms unavailable
+- `CertifiedPrefix.state_256` · line 9917 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_256 : a 26797510105 = 53595020193 ∧ Prefix 26797510105
+CertifiedPrefix.state_256 : a 26797510105 = 53595020193 ∧ Investigation.Prefix 26797510105
 ```
 
-- `state_257` · line 9943 · unverified · axioms unavailable
+- `CertifiedPrefix.state_257` · line 9943 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_257 : a 26797510106 = 53595020190 ∧ Prefix 26797510106
+CertifiedPrefix.state_257 : a 26797510106 = 53595020190 ∧ Investigation.Prefix 26797510106
 ```
 
-- `state_258` · line 9947 · unverified · axioms unavailable
+- `CertifiedPrefix.state_258` · line 9947 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_258 : a 26797510132 = 53595020164 ∧ Prefix 26797510132
+CertifiedPrefix.state_258 : a 26797510132 = 53595020164 ∧ Investigation.Prefix 26797510132
 ```
 
-- `state_259` · line 9964 · unverified · axioms unavailable
+- `CertifiedPrefix.state_259` · line 9964 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_259 : a 26797510133 = 53595020063 ∧ Prefix 26797510133
+CertifiedPrefix.state_259 : a 26797510133 = 53595020063 ∧ Investigation.Prefix 26797510133
 ```
 
-- `state_260` · line 9968 · unverified · axioms unavailable
+- `CertifiedPrefix.state_260` · line 9968 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_260 : a 26797510134 = 53595020046 ∧ Prefix 26797510134
+CertifiedPrefix.state_260 : a 26797510134 = 53595020046 ∧ Investigation.Prefix 26797510134
 ```
 
-- `state_261` · line 9972 · unverified · axioms unavailable
+- `CertifiedPrefix.state_261` · line 9972 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_261 : a 80392530180 = 0 ∧ Prefix 80392530180
+CertifiedPrefix.state_261 : a 80392530180 = 0 ∧ Investigation.Prefix 80392530180
 ```
 
-- `verified_prefix` · line 9982 · unverified · axioms unavailable
+- `CertifiedPrefix.verified_prefix` · line 9982 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem verified_prefix : ∀ n : ℕ, 1 ≤ n → n ≤ 80392530180 → a n = 0 → (2*n+1).Prime
+CertifiedPrefix.verified_prefix (n : ℕ) : 1 ≤ n → n ≤ 80392530180 → OMA.S_oeis_a261302.a n = 0 → Nat.Prime (2 * n + 1)
 ```
 
-- `final_zero` · line 9984 · unverified · axioms unavailable
+- `CertifiedPrefix.final_zero` · line 9984 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem final_zero : a 80392530180 = 0
+CertifiedPrefix.final_zero : a 80392530180 = 0
 ```
 
 ### [`CertifiedPrefix109.lean`](lean/unverified/CertifiedPrefix109.lean)
@@ -4424,7 +4419,7 @@ theorem final_zero : a 80392530180 = 0
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `recurrence` · line 34 · unverified · axioms unavailable
 
@@ -165850,666 +165845,652 @@ theorem verified_prefix : ∀ n : ℕ, 1 ≤ n → n ≤ 86625069920129239696295
 theorem final_zero : a 8662506992012923969629592682679619091427267810957728 = 0
 ```
 
-### [`CertifiedPrefix8.lean`](lean/unverified/CertifiedPrefix8.lean)
+### [`CertifiedPrefix8.lean`](lean/CertifiedPrefix8.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `Investigation.recurrence` · line 34 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `recurrence` · line 34 · unverified · axioms unavailable
-
 ```lean
-theorem recurrence (n : ℕ) (hn : 1 ≤ n) :
-    a (n + 1) = Int.natAbs ((a n : ℤ) - (Nat.gcd (a n) (2*n+1) : ℤ))
+Investigation.recurrence (n : ℕ) (hn : 1 ≤ n) : a (n + 1) = (↑(a n) - ↑((a n).gcd (2 * n + 1))).natAbs
 ```
 
-- `step` · line 40 · unverified · axioms unavailable
+- `Investigation.step` · line 40 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n) :
-    a (n+1) = a n - Nat.gcd (a n) (2*n+1)
+Investigation.step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n) : a (n + 1) = a n - (a n).gcd (2 * n + 1)
 ```
 
-- `restart` · line 45 · unverified · axioms unavailable
+- `Investigation.restart` · line 45 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem restart (n : ℕ) (hn : 1 ≤ n) (ha : a n = 0) :
-    a (n+1) = 2*n+1
+Investigation.restart (n : ℕ) (hn : 1 ≤ n) (ha : a n = 0) : a (n + 1) = 2 * n + 1
 ```
 
-- `gcd_odd` · line 50 · unverified · axioms unavailable
+- `Investigation.gcd_odd` · line 50 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem gcd_odd (n : ℕ) : Odd (Nat.gcd (a n) (2*n+1))
+Investigation.gcd_odd (n : ℕ) : Odd ((a n).gcd (2 * n + 1))
 ```
 
-- `parity` · line 53 · unverified · axioms unavailable
+- `Investigation.parity` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem parity (n : ℕ) : a n % 2 = n % 2
+Investigation.parity (n : ℕ) : a n % 2 = n % 2
 ```
 
-- `zero_even` · line 68 · unverified · axioms unavailable
+- `Investigation.zero_even` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem zero_even (n : ℕ) (hz : a n = 0) : n % 2 = 0
+Investigation.zero_even (n : ℕ) (hz : a n = 0) : n % 2 = 0
 ```
 
-- `zero_candidate_mod_four` · line 72 · unverified · axioms unavailable
+- `Investigation.zero_candidate_mod_four` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem zero_candidate_mod_four (n : ℕ) (hz : a n = 0) :
-    (2*n+1) % 4 = 1
+Investigation.zero_candidate_mod_four (n : ℕ) (hz : a n = 0) : (2 * n + 1) % 4 = 1
 ```
 
-- `block_terminates` · line 78 · unverified · axioms unavailable
+- `Investigation.block_terminates` · line 78 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block_terminates (k n : ℕ) (hn : 1 ≤ n) (hk : a n ≤ k) :
-    ∃ t : ℕ, n ≤ t ∧ t ≤ n + k ∧ a t = 0
+Investigation.block_terminates (k n : ℕ) (hn : 1 ≤ n) (hk : a n ≤ k) : ∃ t, n ≤ t ∧ t ≤ n + k ∧ a t = 0
 ```
 
-- `zeros_unbounded` · line 91 · unverified · axioms unavailable
+- `Investigation.zeros_unbounded` · line 91 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem zeros_unbounded (N : ℕ) : ∃ n, N < n ∧ a n = 0
+Investigation.zeros_unbounded (N : ℕ) : ∃ n, N < n ∧ a n = 0
 ```
 
-- `remainder_bound` · line 95 · unverified · axioms unavailable
+- `Investigation.remainder_bound` · line 95 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem remainder_bound (n : ℕ) (hn : 1 ≤ n) : a n ≤ 2*n-1
+Investigation.remainder_bound (n : ℕ) (hn : 1 ≤ n) : a n ≤ 2 * n - 1
 ```
 
-- `zero_predecessor` · line 108 · unverified · axioms unavailable
+- `Investigation.zero_predecessor` · line 108 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem zero_predecessor (n : ℕ) (hn : 1 ≤ n) (hz : a (n+1) = 0) :
-    0 < a n ∧ a n ∣ 2*n+1
+Investigation.zero_predecessor (n : ℕ) (hn : 1 ≤ n) (hz : a (n + 1) = 0) : 0 < a n ∧ a n ∣ 2 * n + 1
 ```
 
-- `local_invariant_counterexample` · line 119 · unverified · axioms unavailable
+- `Investigation.local_invariant_counterexample` · line 119 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem local_invariant_counterexample :
-    let n
+Investigation.local_invariant_counterexample :
+  have n := 28;
+  have x := 6;
+  have g := x.gcd (2 * n + 1);
+  have y := x - g;
+  x % 2 = n % 2 ∧
+    x ≤ 2 * n - 1 ∧
+      1 < g ∧
+        0 < y ∧
+          (2 * x + 2 * n + 1).minFac ≤ x ∧ ¬Nat.Prime (2 * y + 2 * (n + 1) + 1) ∧ y < (2 * y + 2 * (n + 1) + 1).minFac
 ```
 
-- `gcd_candidate` · line 129 · unverified · axioms unavailable
+- `Investigation.gcd_candidate` · line 129 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gcd_candidate (x n : ℕ) :
-    Nat.gcd x (2*x+2*n+1) = Nat.gcd x (2*n+1)
+Investigation.gcd_candidate (x n : ℕ) : x.gcd (2 * x + 2 * n + 1) = x.gcd (2 * n + 1)
 ```
 
-- `prime_unit_step` · line 134 · unverified · axioms unavailable
+- `Investigation.prime_unit_step` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_unit_step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n)
-    (hp : (2*a n+2*n+1).Prime) :
-    a (n+1) = a n-1
+Investigation.prime_unit_step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n) (hp : Nat.Prime (2 * a n + 2 * n + 1)) :
+  a (n + 1) = a n - 1
 ```
 
-- `prime_stretch` · line 144 · unverified · axioms unavailable
+- `Investigation.prime_stretch` · line 144 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_stretch (n k : ℕ) (hn : 1 ≤ n)
-    (hp : (2*a n+2*n+1).Prime) (hk : k ≤ a n) :
-    a (n+k) = a n-k
+Investigation.prime_stretch (n k : ℕ) (hn : 1 ≤ n) (hp : Nat.Prime (2 * a n + 2 * n + 1)) (hk : k ≤ a n) :
+  a (n + k) = a n - k
 ```
 
-- `prime_stretch_zero` · line 157 · unverified · axioms unavailable
+- `Investigation.prime_stretch_zero` · line 157 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_stretch_zero (n : ℕ) (hn : 1 ≤ n)
-    (hp : (2*a n+2*n+1).Prime) :
-    a (n+a n) = 0 ∧ (2*(n+a n)+1).Prime
+Investigation.prime_stretch_zero (n : ℕ) (hn : 1 ≤ n) (hp : Nat.Prime (2 * a n + 2 * n + 1)) :
+  a (n + a n) = 0 ∧ Nat.Prime (2 * (n + a n) + 1)
 ```
 
-- `unit_stretch` · line 164 · unverified · axioms unavailable
+- `Investigation.unit_stretch` · line 164 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem unit_stretch (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
-    (hu : ∀ j < k, Nat.gcd (a n-j) (2*a n+2*n+1) = 1) :
-    a (n+k) = a n-k
+Investigation.unit_stretch (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
+  (hu : ∀ j < k, (OMA.S_oeis_a261302.a n - j).gcd (2 * OMA.S_oeis_a261302.a n + 2 * n + 1) = 1) : a (n + k) = a n - k
 ```
 
-- `small_remainder_zero` · line 179 · unverified · axioms unavailable
+- `Investigation.small_remainder_zero` · line 179 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem small_remainder_zero (n : ℕ) (hn : 1 ≤ n)
-    (hm : a n < (2*a n+2*n+1).minFac) : a (n+a n) = 0
+Investigation.small_remainder_zero (n : ℕ) (hn : 1 ≤ n) (hm : a n < (2 * a n + 2 * n + 1).minFac) : a (n + a n) = 0
 ```
 
-- `main_iff_factor_bound` · line 185 · unverified · axioms unavailable
+- `Investigation.main_iff_factor_bound` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem main_iff_factor_bound :
-    (∀ n : ℕ, 1 ≤ n → a n = 0 → (2*n+1).Prime) ↔
-    (∀ n : ℕ, 1 ≤ n → ¬ (2*a n+2*n+1).Prime →
-      (2*a n+2*n+1).minFac ≤ a n)
+Investigation.main_iff_factor_bound :
+  (∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a261302.a n = 0 → Nat.Prime (2 * n + 1)) ↔
+    ∀ (n : ℕ),
+      1 ≤ n →
+        ¬Nat.Prime (2 * OMA.S_oeis_a261302.a n + 2 * n + 1) →
+          (2 * OMA.S_oeis_a261302.a n + 2 * n + 1).minFac ≤ OMA.S_oeis_a261302.a n
 ```
 
-- `unit_stretch_of_remainders` · line 203 · unverified · axioms unavailable
+- `Investigation.unit_stretch_of_remainders` · line 203 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem unit_stretch_of_remainders (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
-    (hm : ∀ q : ℕ, q.Prime → q ∣ 2*a n+2*n+1 → k ≤ a n % q) :
-    ∀ j ≤ k, a (n+j) = a n-j
+Investigation.unit_stretch_of_remainders (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
+  (hm : ∀ (q : ℕ), Nat.Prime q → q ∣ 2 * OMA.S_oeis_a261302.a n + 2 * n + 1 → k ≤ OMA.S_oeis_a261302.a n % q) (j : ℕ) :
+  j ≤ k → OMA.S_oeis_a261302.a (n + j) = OMA.S_oeis_a261302.a n - j
 ```
 
-- `prefix_step` · line 223 · unverified · axioms unavailable
+- `Investigation.prefix_step` · line 223 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_step (n : ℕ) (h : Prefix n)
-    (hs : a (n+1) = 0 → (2*(n+1)+1).Prime) : Prefix (n+1)
+Investigation.prefix_step (n : ℕ) (h : Investigation.Prefix n) (hs : a (n + 1) = 0 → Nat.Prime (2 * (n + 1) + 1)) :
+  Investigation.Prefix (n + 1)
 ```
 
-- `advance_stretch` · line 230 · unverified · axioms unavailable
+- `Investigation.advance_stretch` · line 230 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem advance_stretch (n x k : ℕ) (hn : 1 ≤ n) (ha : a n = x)
-    (hprefix : Prefix n) (hk : k ≤ x)
-    (hm : ∀ q : ℕ, q.Prime → q ∣ 2*x+2*n+1 → k ≤ x % q)
-    (hp : x = k → (2*x+2*n+1).Prime) :
-    a (n+k) = x-k ∧ Prefix (n+k)
+Investigation.advance_stretch (n x k : ℕ) (hn : 1 ≤ n) (ha : a n = x) (hprefix : Investigation.Prefix n) (hk : k ≤ x)
+  (hm : ∀ (q : ℕ), Nat.Prime q → q ∣ 2 * x + 2 * n + 1 → k ≤ x % q) (hp : x = k → Nat.Prime (2 * x + 2 * n + 1)) :
+  a (n + k) = x - k ∧ Investigation.Prefix (n + k)
 ```
 
-- `advance_once` · line 249 · unverified · axioms unavailable
+- `Investigation.advance_once` · line 249 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem advance_once (n x y : ℕ) (hn : 1 ≤ n) (ha : a n = x)
-    (hprefix : Prefix n)
-    (hy : Int.natAbs ((x : ℤ)-(Nat.gcd x (2*n+1) : ℤ)) = y)
-    (hp : y = 0 → (2*(n+1)+1).Prime) :
-    a (n+1) = y ∧ Prefix (n+1)
+Investigation.advance_once (n x y : ℕ) (hn : 1 ≤ n) (ha : a n = x) (hprefix : Investigation.Prefix n)
+  (hy : (↑x - ↑(x.gcd (2 * n + 1))).natAbs = y) (hp : y = 0 → Nat.Prime (2 * (n + 1) + 1)) :
+  a (n + 1) = y ∧ Investigation.Prefix (n + 1)
 ```
 
-- `first_jump_prime` · line 257 · unverified · axioms unavailable
+- `Investigation.first_jump_prime` · line 257 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_prime (p d : ℕ) (hp : Odd p) (hd : d ≤ p)
-    (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1)
-    (hg : 1 < Nat.gcd (p-d) (3*p+2)) : (Nat.gcd (p-d) (3*p+2)).Prime
+Investigation.first_jump_prime (p d : ℕ) (hp : Odd p) (hd : d ≤ p) (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1)
+  (hg : 1 < (p - d).gcd (3 * p + 2)) : Nat.Prime ((p - d).gcd (3 * p + 2))
 ```
 
-- `first_jump_before_factor` · line 296 · unverified · axioms unavailable
+- `Investigation.first_jump_before_factor` · line 296 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_before_factor (p d q : ℕ) (hq : q.Prime)
-    (hqD : q ∣ 3*p+2) (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1) :
-    d ≤ p % q
+Investigation.first_jump_before_factor (p d q : ℕ) (hq : Nat.Prime q) (hqD : q ∣ 3 * p + 2)
+  (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1) : d ≤ p % q
 ```
 
-- `first_jump_positive` · line 309 · unverified · axioms unavailable
+- `Investigation.first_jump_positive` · line 309 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_positive (p d : ℕ) (hp : Odd p) (hd : d < p)
-    (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1)
-    (hg : 1 < Nat.gcd (p-d) (3*p+2)) :
-    0 < p-d-Nat.gcd (p-d) (3*p+2)
+Investigation.first_jump_positive (p d : ℕ) (hp : Odd p) (hd : d < p) (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1)
+  (hg : 1 < (p - d).gcd (3 * p + 2)) : 0 < p - d - (p - d).gcd (3 * p + 2)
 ```
 
-- `first_jump_factor_bound` · line 349 · unverified · axioms unavailable
+- `Investigation.first_jump_factor_bound` · line 349 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_factor_bound (p d : ℕ) (hp : Odd p) (hd : d < p)
-    (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1)
-    (hg : 1 < Nat.gcd (p-d) (3*p+2)) :
-    let g
+Investigation.first_jump_factor_bound (p d : ℕ) (hp : Odd p) (hd : d < p) (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1)
+  (hg : 1 < (p - d).gcd (3 * p + 2)) :
+  have g := (p - d).gcd (3 * p + 2);
+  have A := p - d - g;
+  have D := 3 * p + 4 - 2 * g;
+  ¬Nat.Prime D → D.minFac ≤ A
 ```
 
-- `square_bound_not_inductive` · line 399 · unverified · axioms unavailable
+- `Investigation.square_bound_not_inductive` · line 399 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_bound_not_inductive :
-    let n
+Investigation.square_bound_not_inductive :
+  have n := 32;
+  have x := 10;
+  have g := x.gcd (2 * n + 1);
+  have y := x - g;
+  x % 2 = n % 2 ∧
+    x ≤ 2 * n - 1 ∧
+      1 < g ∧
+        Nat.Prime g ∧
+          0 < y ∧
+            2 * x + 2 * n + 1 ≤ x ^ 2 ∧ ¬Nat.Prime (2 * y + 2 * (n + 1) + 1) ∧ y < (2 * y + 2 * (n + 1) + 1).minFac
 ```
 
-- `first_jump_bound_after_zero` · line 409 · unverified · axioms unavailable
+- `Investigation.first_jump_bound_after_zero` · line 409 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_bound_after_zero (s d : ℕ) (hs : 1 ≤ s) (hz : a s = 0)
-    (hd : d < 2*s+1)
-    (hprev : ∀ j < d, Nat.gcd (2*s+1-j) (3*(2*s+1)+2) = 1)
-    (hg : 1 < Nat.gcd (2*s+1-d) (3*(2*s+1)+2)) :
-    ¬ (2*a (s+1+d+1)+2*(s+1+d+1)+1).Prime →
-    (2*a (s+1+d+1)+2*(s+1+d+1)+1).minFac ≤ a (s+1+d+1)
+Investigation.first_jump_bound_after_zero (s d : ℕ) (hs : 1 ≤ s) (hz : a s = 0) (hd : d < 2 * s + 1)
+  (hprev : ∀ j < d, (2 * s + 1 - j).gcd (3 * (2 * s + 1) + 2) = 1)
+  (hg : 1 < (2 * s + 1 - d).gcd (3 * (2 * s + 1) + 2)) :
+  ¬Nat.Prime (2 * a (s + 1 + d + 1) + 2 * (s + 1 + d + 1) + 1) →
+    (2 * OMA.S_oeis_a261302.a (s + 1 + d + 1) + 2 * (s + 1 + d + 1) + 1).minFac ≤ OMA.S_oeis_a261302.a (s + 1 + d + 1)
 ```
 
-- `first_hit_before_factor` · line 438 · unverified · axioms unavailable
+- `Investigation.first_hit_before_factor` · line 438 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_hit_before_factor (x D d q : ℕ) (hq : q.Prime)
-    (hqD : q ∣ D) (hprev : ∀ j < d, Nat.gcd (x-j) D = 1) :
-    d ≤ x % q
+Investigation.first_hit_before_factor (x D d q : ℕ) (hq : Nat.Prime q) (hqD : q ∣ D)
+  (hprev : ∀ j < d, (x - j).gcd D = 1) : d ≤ x % q
 ```
 
-- `first_hit_offset_lt_gcd` · line 451 · unverified · axioms unavailable
+- `Investigation.first_hit_offset_lt_gcd` · line 451 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_hit_offset_lt_gcd (x D d : ℕ)
-    (hprev : ∀ j < d, Nat.gcd (x-j) D = 1)
-    (hg : 1 < Nat.gcd (x-d) D) : d < Nat.gcd (x-d) D
+Investigation.first_hit_offset_lt_gcd (x D d : ℕ) (hprev : ∀ j < d, (x - j).gcd D = 1) (hg : 1 < (x - d).gcd D) :
+  d < (x - d).gcd D
 ```
 
-- `positive_second_jump_small_if_bad` · line 463 · unverified · axioms unavailable
+- `Investigation.positive_second_jump_small_if_bad` · line 463 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem positive_second_jump_small_if_bad (x C d : ℕ)
-    (hC : C ≤ 3*x+2) (hCpos : 0 < C) (hd : d < x)
-    (hprev : ∀ j < d, Nat.gcd (x-j) (3*x+C) = 1)
-    (hg : 1 < Nat.gcd (x-d) (3*x+C))
-    (ha : 0 < x-d-Nat.gcd (x-d) (3*x+C))
-    (hc : ¬ (3*(x-d-Nat.gcd (x-d) (3*x+C))+C+3*d+
-      Nat.gcd (x-d) (3*x+C)+2).Prime)
-    (hb : x-d-Nat.gcd (x-d) (3*x+C) <
-      (3*(x-d-Nat.gcd (x-d) (3*x+C))+C+3*d+
-      Nat.gcd (x-d) (3*x+C)+2).minFac) : x < 42
+Investigation.positive_second_jump_small_if_bad (x C d : ℕ) (hC : C ≤ 3 * x + 2) (hCpos : 0 < C) (hd : d < x)
+  (hprev : ∀ j < d, (x - j).gcd (3 * x + C) = 1) (hg : 1 < (x - d).gcd (3 * x + C))
+  (ha : 0 < x - d - (x - d).gcd (3 * x + C))
+  (hc : ¬Nat.Prime (3 * (x - d - (x - d).gcd (3 * x + C)) + C + 3 * d + (x - d).gcd (3 * x + C) + 2))
+  (hb :
+    x - d - (x - d).gcd (3 * x + C) <
+      (3 * (x - d - (x - d).gcd (3 * x + C)) + C + 3 * d + (x - d).gcd (3 * x + C) + 2).minFac) :
+  x < 42
 ```
 
-- `full_second_jump_small` · line 489 · unverified · axioms unavailable
+- `Investigation.full_second_jump_small` · line 489 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem full_second_jump_small (x h t d : ℕ)
-    (hh : 0 < h) (hhx : h ∣ x) (ht : t ≤ 3)
-    (hd : d < x)
-    (hprev : ∀ j < d, Nat.gcd (x-j) (3*x+t*h+2) = 1)
-    (hg : 1 < Nat.gcd (x-d) (3*x+t*h+2))
-    (hz : x-d = Nat.gcd (x-d) (3*x+t*h+2)) : x ≤ 536
+Investigation.full_second_jump_small (x h t d : ℕ) (hh : 0 < h) (hhx : h ∣ x) (ht : t ≤ 3) (hd : d < x)
+  (hprev : ∀ j < d, (x - j).gcd (3 * x + t * h + 2) = 1) (hg : 1 < (x - d).gcd (3 * x + t * h + 2))
+  (hz : x - d = (x - d).gcd (3 * x + t * h + 2)) : x ≤ 536
 ```
 
-- `first_jump_geometry` · line 525 · unverified · axioms unavailable
+- `Investigation.first_jump_geometry` · line 525 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_geometry (p d : ℕ) (hp : Odd p) (hd : d < p)
-    (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1)
-    (hg : 1 < Nat.gcd (p-d) (3*p+2)) :
-    let h
+Investigation.first_jump_geometry (p d : ℕ) (hp : Odd p) (hd : d < p) (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1)
+  (hg : 1 < (p - d).gcd (3 * p + 2)) :
+  have h := (p - d).gcd (3 * p + 2);
+  have x := p - d - h;
+  0 < x ∧ 0 < h ∧ h ∣ x ∧ p < 3 * x ∧ ∃ t ≤ 3, 3 * d + h + 4 = t * h + 2
 ```
 
-- `factor_bound_of_prefix` · line 552 · unverified · axioms unavailable
+- `Investigation.factor_bound_of_prefix` · line 552 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem factor_bound_of_prefix (n N : ℕ) (hn : 1 ≤ n)
-    (hN : n+a n ≤ N) (hprefix : Prefix N) :
-    ¬ (2*a n+2*n+1).Prime → (2*a n+2*n+1).minFac ≤ a n
+Investigation.factor_bound_of_prefix (n N : ℕ) (hn : 1 ≤ n) (hN : n + a n ≤ N) (hprefix : Investigation.Prefix N) :
+  ¬Nat.Prime (2 * a n + 2 * n + 1) → (2 * OMA.S_oeis_a261302.a n + 2 * n + 1).minFac ≤ OMA.S_oeis_a261302.a n
 ```
 
-- `safe_jump_from_first_geometry` · line 562 · unverified · axioms unavailable
+- `Investigation.safe_jump_from_first_geometry` · line 562 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem safe_jump_from_first_geometry (n h t d : ℕ) (hn : 1 ≤ n)
-    (hh : 0 < h) (hhx : h ∣ a n) (ht : t ≤ 3)
-    (hC : 2*n+1 = a n+t*h+2) (hsize : n+a n ≤ 6*a n+3)
-    (hd : d < a n)
-    (hprev : ∀ j < d, Nat.gcd (a n-j) (2*a n+2*n+1) = 1)
-    (hg : 1 < Nat.gcd (a n-d) (2*a n+2*n+1))
-    (hsmall : Prefix 4000) :
-    ¬ (2*a (n+d+1)+2*(n+d+1)+1).Prime →
-      (2*a (n+d+1)+2*(n+d+1)+1).minFac ≤ a (n+d+1)
+Investigation.safe_jump_from_first_geometry (n h t d : ℕ) (hn : 1 ≤ n) (hh : 0 < h) (hhx : h ∣ a n) (ht : t ≤ 3)
+  (hC : 2 * n + 1 = a n + t * h + 2) (hsize : n + a n ≤ 6 * a n + 3) (hd : d < a n)
+  (hprev : ∀ j < d, (OMA.S_oeis_a261302.a n - j).gcd (2 * OMA.S_oeis_a261302.a n + 2 * n + 1) = 1)
+  (hg : 1 < (a n - d).gcd (2 * a n + 2 * n + 1)) (hsmall : Investigation.Prefix 4000) :
+  ¬Nat.Prime (2 * a (n + d + 1) + 2 * (n + d + 1) + 1) →
+    (2 * OMA.S_oeis_a261302.a (n + d + 1) + 2 * (n + d + 1) + 1).minFac ≤ OMA.S_oeis_a261302.a (n + d + 1)
 ```
 
-- `geometry_after_first_jump` · line 616 · unverified · axioms unavailable
+- `Investigation.geometry_after_first_jump` · line 616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem geometry_after_first_jump (s d : ℕ) (hs : 1 ≤ s) (hz : a s = 0)
-    (hd : d < 2*s+1)
-    (hprev : ∀ j < d, Nat.gcd (2*s+1-j) (3*(2*s+1)+2) = 1)
-    (hg : 1 < Nat.gcd (2*s+1-d) (3*(2*s+1)+2)) :
-    ∃ h t : ℕ, 0 < h ∧ h ∣ a (s+d+2) ∧ t ≤ 3 ∧
-      2*(s+d+2)+1 = a (s+d+2)+t*h+2 ∧
-      s+d+2+a (s+d+2) ≤ 6*a (s+d+2)+3
+Investigation.geometry_after_first_jump (s d : ℕ) (hs : 1 ≤ s) (hz : a s = 0) (hd : d < 2 * s + 1)
+  (hprev : ∀ j < d, (2 * s + 1 - j).gcd (3 * (2 * s + 1) + 2) = 1)
+  (hg : 1 < (2 * s + 1 - d).gcd (3 * (2 * s + 1) + 2)) :
+  ∃ h t,
+    0 < h ∧
+      h ∣ a (s + d + 2) ∧
+        t ≤ 3 ∧ 2 * (s + d + 2) + 1 = a (s + d + 2) + t * h + 2 ∧ s + d + 2 + a (s + d + 2) ≤ 6 * a (s + d + 2) + 3
 ```
 
-- `prime_2` · line 666 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_2` · line 666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2 : Nat.Prime 2
+CertifiedPrefix.prime_2 : Nat.Prime 2
 ```
 
-- `prime_3` · line 668 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3` · line 668 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3 : Nat.Prime 3
+CertifiedPrefix.prime_3 : Nat.Prime 3
 ```
 
-- `prime_5` · line 670 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_5` · line 670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5 : Nat.Prime 5
+CertifiedPrefix.prime_5 : Nat.Prime 5
 ```
 
-- `prime_7` · line 672 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_7` · line 672 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_7 : Nat.Prime 7
+CertifiedPrefix.prime_7 : Nat.Prime 7
 ```
 
-- `prime_11` · line 674 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_11` · line 674 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_11 : Nat.Prime 11
+CertifiedPrefix.prime_11 : Nat.Prime 11
 ```
 
-- `prime_13` · line 676 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_13` · line 676 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_13 : Nat.Prime 13
+CertifiedPrefix.prime_13 : Nat.Prime 13
 ```
 
-- `prime_17` · line 678 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_17` · line 678 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_17 : Nat.Prime 17
+CertifiedPrefix.prime_17 : Nat.Prime 17
 ```
 
-- `prime_19` · line 680 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_19` · line 680 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_19 : Nat.Prime 19
+CertifiedPrefix.prime_19 : Nat.Prime 19
 ```
 
-- `prime_23` · line 682 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_23` · line 682 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_23 : Nat.Prime 23
+CertifiedPrefix.prime_23 : Nat.Prime 23
 ```
 
-- `prime_37` · line 684 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_37` · line 684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_37 : Nat.Prime 37
+CertifiedPrefix.prime_37 : Nat.Prime 37
 ```
 
-- `prime_47` · line 686 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_47` · line 686 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_47 : Nat.Prime 47
+CertifiedPrefix.prime_47 : Nat.Prime 47
 ```
 
-- `prime_53` · line 688 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_53` · line 688 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_53 : Nat.Prime 53
+CertifiedPrefix.prime_53 : Nat.Prime 53
 ```
 
-- `prime_61` · line 690 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_61` · line 690 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_61 : Nat.Prime 61
+CertifiedPrefix.prime_61 : Nat.Prime 61
 ```
 
-- `prime_71` · line 692 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_71` · line 692 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_71 : Nat.Prime 71
+CertifiedPrefix.prime_71 : Nat.Prime 71
 ```
 
-- `prime_73` · line 694 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_73` · line 694 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_73 : Nat.Prime 73
+CertifiedPrefix.prime_73 : Nat.Prime 73
 ```
 
-- `prime_89` · line 696 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_89` · line 696 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_89 : Nat.Prime 89
+CertifiedPrefix.prime_89 : Nat.Prime 89
 ```
 
-- `prime_101` · line 698 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_101` · line 698 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_101 : Nat.Prime 101
+CertifiedPrefix.prime_101 : Nat.Prime 101
 ```
 
-- `prime_149` · line 716 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_149` · line 716 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_149 : Nat.Prime 149
+CertifiedPrefix.prime_149 : Nat.Prime 149
 ```
 
-- `prime_179` · line 734 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_179` · line 734 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_179 : Nat.Prime 179
+CertifiedPrefix.prime_179 : Nat.Prime 179
 ```
 
-- `prime_251` · line 752 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_251` · line 752 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_251 : Nat.Prime 251
+CertifiedPrefix.prime_251 : Nat.Prime 251
 ```
 
-- `prime_281` · line 770 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_281` · line 770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_281 : Nat.Prime 281
+CertifiedPrefix.prime_281 : Nat.Prime 281
 ```
 
-- `prime_449` · line 792 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_449` · line 792 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_449 : Nat.Prime 449
+CertifiedPrefix.prime_449 : Nat.Prime 449
 ```
 
-- `prime_563` · line 810 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_563` · line 810 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_563 : Nat.Prime 563
+CertifiedPrefix.prime_563 : Nat.Prime 563
 ```
 
-- `prime_1289` · line 828 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_1289` · line 828 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1289 : Nat.Prime 1289
+CertifiedPrefix.prime_1289 : Nat.Prime 1289
 ```
 
-- `prime_3761` · line 850 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_3761` · line 850 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3761 : Nat.Prime 3761
+CertifiedPrefix.prime_3761 : Nat.Prime 3761
 ```
 
-- `prime_11261` · line 872 · unverified · axioms unavailable
+- `CertifiedPrefix.prime_11261` · line 872 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_11261 : Nat.Prime 11261
+CertifiedPrefix.prime_11261 : Nat.Prime 11261
 ```
 
-- `state_0` · line 894 · unverified · axioms unavailable
+- `CertifiedPrefix.state_0` · line 894 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem state_0 : a 1 = 1 ∧ Prefix 1
+CertifiedPrefix.state_0 : a 1 = 1 ∧ Investigation.Prefix 1
 ```
 
-- `state_1` · line 901 · unverified · axioms unavailable
+- `CertifiedPrefix.state_1` · line 901 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_1 : a 2 = 0 ∧ Prefix 2
+CertifiedPrefix.state_1 : a 2 = 0 ∧ Investigation.Prefix 2
 ```
 
-- `state_2` · line 911 · unverified · axioms unavailable
+- `CertifiedPrefix.state_2` · line 911 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_2 : a 3 = 5 ∧ Prefix 3
+CertifiedPrefix.state_2 : a 3 = 5 ∧ Investigation.Prefix 3
 ```
 
-- `state_3` · line 915 · unverified · axioms unavailable
+- `CertifiedPrefix.state_3` · line 915 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_3 : a 8 = 0 ∧ Prefix 8
+CertifiedPrefix.state_3 : a 8 = 0 ∧ Investigation.Prefix 8
 ```
 
-- `state_4` · line 925 · unverified · axioms unavailable
+- `CertifiedPrefix.state_4` · line 925 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_4 : a 9 = 17 ∧ Prefix 9
+CertifiedPrefix.state_4 : a 9 = 17 ∧ Investigation.Prefix 9
 ```
 
-- `state_5` · line 929 · unverified · axioms unavailable
+- `CertifiedPrefix.state_5` · line 929 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_5 : a 26 = 0 ∧ Prefix 26
+CertifiedPrefix.state_5 : a 26 = 0 ∧ Investigation.Prefix 26
 ```
 
-- `state_6` · line 939 · unverified · axioms unavailable
+- `CertifiedPrefix.state_6` · line 939 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_6 : a 27 = 53 ∧ Prefix 27
+CertifiedPrefix.state_6 : a 27 = 53 ∧ Investigation.Prefix 27
 ```
 
-- `state_7` · line 943 · unverified · axioms unavailable
+- `CertifiedPrefix.state_7` · line 943 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_7 : a 31 = 49 ∧ Prefix 31
+CertifiedPrefix.state_7 : a 31 = 49 ∧ Investigation.Prefix 31
 ```
 
-- `state_8` · line 960 · unverified · axioms unavailable
+- `CertifiedPrefix.state_8` · line 960 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_8 : a 32 = 42 ∧ Prefix 32
+CertifiedPrefix.state_8 : a 32 = 42 ∧ Investigation.Prefix 32
 ```
 
-- `state_9` · line 964 · unverified · axioms unavailable
+- `CertifiedPrefix.state_9` · line 964 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_9 : a 74 = 0 ∧ Prefix 74
+CertifiedPrefix.state_9 : a 74 = 0 ∧ Investigation.Prefix 74
 ```
 
-- `state_10` · line 974 · unverified · axioms unavailable
+- `CertifiedPrefix.state_10` · line 974 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_10 : a 75 = 149 ∧ Prefix 75
+CertifiedPrefix.state_10 : a 75 = 149 ∧ Investigation.Prefix 75
 ```
 
-- `state_11` · line 978 · unverified · axioms unavailable
+- `CertifiedPrefix.state_11` · line 978 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_11 : a 224 = 0 ∧ Prefix 224
+CertifiedPrefix.state_11 : a 224 = 0 ∧ Investigation.Prefix 224
 ```
 
-- `state_12` · line 988 · unverified · axioms unavailable
+- `CertifiedPrefix.state_12` · line 988 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_12 : a 225 = 449 ∧ Prefix 225
+CertifiedPrefix.state_12 : a 225 = 449 ∧ Investigation.Prefix 225
 ```
 
-- `state_13` · line 992 · unverified · axioms unavailable
+- `CertifiedPrefix.state_13` · line 992 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_13 : a 237 = 437 ∧ Prefix 237
+CertifiedPrefix.state_13 : a 237 = 437 ∧ Investigation.Prefix 237
 ```
 
-- `state_14` · line 1009 · unverified · axioms unavailable
+- `CertifiedPrefix.state_14` · line 1009 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_14 : a 238 = 418 ∧ Prefix 238
+CertifiedPrefix.state_14 : a 238 = 418 ∧ Investigation.Prefix 238
 ```
 
-- `state_15` · line 1013 · unverified · axioms unavailable
+- `CertifiedPrefix.state_15` · line 1013 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_15 : a 240 = 416 ∧ Prefix 240
+CertifiedPrefix.state_15 : a 240 = 416 ∧ Investigation.Prefix 240
 ```
 
-- `state_16` · line 1030 · unverified · axioms unavailable
+- `CertifiedPrefix.state_16` · line 1030 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_16 : a 241 = 403 ∧ Prefix 241
+CertifiedPrefix.state_16 : a 241 = 403 ∧ Investigation.Prefix 241
 ```
 
-- `state_17` · line 1034 · unverified · axioms unavailable
+- `CertifiedPrefix.state_17` · line 1034 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_17 : a 644 = 0 ∧ Prefix 644
+CertifiedPrefix.state_17 : a 644 = 0 ∧ Investigation.Prefix 644
 ```
 
-- `state_18` · line 1044 · unverified · axioms unavailable
+- `CertifiedPrefix.state_18` · line 1044 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_18 : a 645 = 1289 ∧ Prefix 645
+CertifiedPrefix.state_18 : a 645 = 1289 ∧ Investigation.Prefix 645
 ```
 
-- `state_19` · line 1048 · unverified · axioms unavailable
+- `CertifiedPrefix.state_19` · line 1048 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_19 : a 662 = 1272 ∧ Prefix 662
+CertifiedPrefix.state_19 : a 662 = 1272 ∧ Investigation.Prefix 662
 ```
 
-- `state_20` · line 1065 · unverified · axioms unavailable
+- `CertifiedPrefix.state_20` · line 1065 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_20 : a 663 = 1219 ∧ Prefix 663
+CertifiedPrefix.state_20 : a 663 = 1219 ∧ Investigation.Prefix 663
 ```
 
-- `state_21` · line 1069 · unverified · axioms unavailable
+- `CertifiedPrefix.state_21` · line 1069 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_21 : a 664 = 1218 ∧ Prefix 664
+CertifiedPrefix.state_21 : a 664 = 1218 ∧ Investigation.Prefix 664
 ```
 
-- `state_22` · line 1089 · unverified · axioms unavailable
+- `CertifiedPrefix.state_22` · line 1089 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_22 : a 665 = 1215 ∧ Prefix 665
+CertifiedPrefix.state_22 : a 665 = 1215 ∧ Investigation.Prefix 665
 ```
 
-- `state_23` · line 1093 · unverified · axioms unavailable
+- `CertifiedPrefix.state_23` · line 1093 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_23 : a 1880 = 0 ∧ Prefix 1880
+CertifiedPrefix.state_23 : a 1880 = 0 ∧ Investigation.Prefix 1880
 ```
 
-- `state_24` · line 1103 · unverified · axioms unavailable
+- `CertifiedPrefix.state_24` · line 1103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_24 : a 1881 = 3761 ∧ Prefix 1881
+CertifiedPrefix.state_24 : a 1881 = 3761 ∧ Investigation.Prefix 1881
 ```
 
-- `state_25` · line 1107 · unverified · axioms unavailable
+- `CertifiedPrefix.state_25` · line 1107 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_25 : a 1882 = 3760 ∧ Prefix 1882
+CertifiedPrefix.state_25 : a 1882 = 3760 ∧ Investigation.Prefix 1882
 ```
 
-- `state_26` · line 1127 · unverified · axioms unavailable
+- `CertifiedPrefix.state_26` · line 1127 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_26 : a 1883 = 3755 ∧ Prefix 1883
+CertifiedPrefix.state_26 : a 1883 = 3755 ∧ Investigation.Prefix 1883
 ```
 
-- `state_27` · line 1131 · unverified · axioms unavailable
+- `CertifiedPrefix.state_27` · line 1131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_27 : a 1885 = 3753 ∧ Prefix 1885
+CertifiedPrefix.state_27 : a 1885 = 3753 ∧ Investigation.Prefix 1885
 ```
 
-- `state_28` · line 1151 · unverified · axioms unavailable
+- `CertifiedPrefix.state_28` · line 1151 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_28 : a 1886 = 3744 ∧ Prefix 1886
+CertifiedPrefix.state_28 : a 1886 = 3744 ∧ Investigation.Prefix 1886
 ```
 
-- `state_29` · line 1155 · unverified · axioms unavailable
+- `CertifiedPrefix.state_29` · line 1155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_29 : a 5630 = 0 ∧ Prefix 5630
+CertifiedPrefix.state_29 : a 5630 = 0 ∧ Investigation.Prefix 5630
 ```
 
-- `verified_prefix` · line 1165 · unverified · axioms unavailable
+- `CertifiedPrefix.verified_prefix` · line 1165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem verified_prefix : ∀ n : ℕ, 1 ≤ n → n ≤ 5630 → a n = 0 → (2*n+1).Prime
+CertifiedPrefix.verified_prefix (n : ℕ) : 1 ≤ n → n ≤ 5630 → OMA.S_oeis_a261302.a n = 0 → Nat.Prime (2 * n + 1)
 ```
 
-- `final_zero` · line 1167 · unverified · axioms unavailable
+- `CertifiedPrefix.final_zero` · line 1167 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem final_zero : a 5630 = 0
+CertifiedPrefix.final_zero : a 5630 = 0
 ```
 
 ### [`CertifiedPrefix80.lean`](lean/unverified/CertifiedPrefix80.lean)
@@ -166518,7 +166499,7 @@ theorem final_zero : a 5630 = 0
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `recurrence` · line 34 · unverified · axioms unavailable
 
@@ -242589,7 +242570,7 @@ theorem final_zero : a 126219719672492750497403889999490546544 = 0
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `ZMod.natCast_zmod_eq_zero_iff_dvd`
 
 No named theorems or lemmas found.
 
@@ -263913,18 +263894,17 @@ theorem consecutive_jump_gcds_coprime (x C d e : ℕ) (hd : d < x)
     let g
 ```
 
-### [`DirectTest.lean`](lean/unverified/DirectTest.lean)
+### [`DirectTest.lean`](lean/DirectTest.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `test_direct` · line 4 · unverified · axioms unavailable
+- `test_direct` · line 4 · verified · axioms none
 
 ```lean
-theorem test_direct : ∀ z : Fin 1013, Nat.gcd (37889805583064529443159838393986217177491626570553400442-(z:ℕ)) 113669416749193588329479515181958651532475298573295603301 = 1
+test_direct (z : Fin 1013) :
+  (37889805583064529443159838393986217177491626570553400442 - ↑z).gcd
+      113669416749193588329479515181958651532475298573295603301 =
+    1
 ```
 
 ### [`Extension120.lean`](lean/unverified/Extension120.lean)
@@ -271076,804 +271056,779 @@ theorem zero_lower_neighbor_composite (n : ℕ) (hn : 3 ≤ n) (hz : a n = 0) :
     ¬ (2*n-1).Prime
 ```
 
-### [`Scratch.lean`](lean/unverified/Scratch.lean)
+### [`Scratch.lean`](lean/Scratch.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `Investigation.recurrence` · line 34 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `recurrence` · line 34 · unverified · axioms unavailable
-
 ```lean
-theorem recurrence (n : ℕ) (hn : 1 ≤ n) :
-    a (n + 1) = Int.natAbs ((a n : ℤ) - (Nat.gcd (a n) (2*n+1) : ℤ))
+Investigation.recurrence (n : ℕ) (hn : 1 ≤ n) : a (n + 1) = (↑(a n) - ↑((a n).gcd (2 * n + 1))).natAbs
 ```
 
-- `step` · line 40 · unverified · axioms unavailable
+- `Investigation.step` · line 40 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n) :
-    a (n+1) = a n - Nat.gcd (a n) (2*n+1)
+Investigation.step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n) : a (n + 1) = a n - (a n).gcd (2 * n + 1)
 ```
 
-- `restart` · line 45 · unverified · axioms unavailable
+- `Investigation.restart` · line 45 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem restart (n : ℕ) (hn : 1 ≤ n) (ha : a n = 0) :
-    a (n+1) = 2*n+1
+Investigation.restart (n : ℕ) (hn : 1 ≤ n) (ha : a n = 0) : a (n + 1) = 2 * n + 1
 ```
 
-- `gcd_odd` · line 50 · unverified · axioms unavailable
+- `Investigation.gcd_odd` · line 50 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem gcd_odd (n : ℕ) : Odd (Nat.gcd (a n) (2*n+1))
+Investigation.gcd_odd (n : ℕ) : Odd ((a n).gcd (2 * n + 1))
 ```
 
-- `parity` · line 53 · unverified · axioms unavailable
+- `Investigation.parity` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem parity (n : ℕ) : a n % 2 = n % 2
+Investigation.parity (n : ℕ) : a n % 2 = n % 2
 ```
 
-- `zero_even` · line 68 · unverified · axioms unavailable
+- `Investigation.zero_even` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem zero_even (n : ℕ) (hz : a n = 0) : n % 2 = 0
+Investigation.zero_even (n : ℕ) (hz : a n = 0) : n % 2 = 0
 ```
 
-- `zero_candidate_mod_four` · line 72 · unverified · axioms unavailable
+- `Investigation.zero_candidate_mod_four` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem zero_candidate_mod_four (n : ℕ) (hz : a n = 0) :
-    (2*n+1) % 4 = 1
+Investigation.zero_candidate_mod_four (n : ℕ) (hz : a n = 0) : (2 * n + 1) % 4 = 1
 ```
 
-- `block_terminates` · line 78 · unverified · axioms unavailable
+- `Investigation.block_terminates` · line 78 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block_terminates (k n : ℕ) (hn : 1 ≤ n) (hk : a n ≤ k) :
-    ∃ t : ℕ, n ≤ t ∧ t ≤ n + k ∧ a t = 0
+Investigation.block_terminates (k n : ℕ) (hn : 1 ≤ n) (hk : a n ≤ k) : ∃ t, n ≤ t ∧ t ≤ n + k ∧ a t = 0
 ```
 
-- `zeros_unbounded` · line 91 · unverified · axioms unavailable
+- `Investigation.zeros_unbounded` · line 91 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem zeros_unbounded (N : ℕ) : ∃ n, N < n ∧ a n = 0
+Investigation.zeros_unbounded (N : ℕ) : ∃ n, N < n ∧ a n = 0
 ```
 
-- `remainder_bound` · line 95 · unverified · axioms unavailable
+- `Investigation.remainder_bound` · line 95 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem remainder_bound (n : ℕ) (hn : 1 ≤ n) : a n ≤ 2*n-1
+Investigation.remainder_bound (n : ℕ) (hn : 1 ≤ n) : a n ≤ 2 * n - 1
 ```
 
-- `zero_predecessor` · line 108 · unverified · axioms unavailable
+- `Investigation.zero_predecessor` · line 108 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem zero_predecessor (n : ℕ) (hn : 1 ≤ n) (hz : a (n+1) = 0) :
-    0 < a n ∧ a n ∣ 2*n+1
+Investigation.zero_predecessor (n : ℕ) (hn : 1 ≤ n) (hz : a (n + 1) = 0) : 0 < a n ∧ a n ∣ 2 * n + 1
 ```
 
-- `local_invariant_counterexample` · line 119 · unverified · axioms unavailable
+- `Investigation.local_invariant_counterexample` · line 119 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem local_invariant_counterexample :
-    let n
+Investigation.local_invariant_counterexample :
+  have n := 28;
+  have x := 6;
+  have g := x.gcd (2 * n + 1);
+  have y := x - g;
+  x % 2 = n % 2 ∧
+    x ≤ 2 * n - 1 ∧
+      1 < g ∧
+        0 < y ∧
+          (2 * x + 2 * n + 1).minFac ≤ x ∧ ¬Nat.Prime (2 * y + 2 * (n + 1) + 1) ∧ y < (2 * y + 2 * (n + 1) + 1).minFac
 ```
 
-- `gcd_candidate` · line 129 · unverified · axioms unavailable
+- `Investigation.gcd_candidate` · line 129 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gcd_candidate (x n : ℕ) :
-    Nat.gcd x (2*x+2*n+1) = Nat.gcd x (2*n+1)
+Investigation.gcd_candidate (x n : ℕ) : x.gcd (2 * x + 2 * n + 1) = x.gcd (2 * n + 1)
 ```
 
-- `prime_unit_step` · line 134 · unverified · axioms unavailable
+- `Investigation.prime_unit_step` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_unit_step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n)
-    (hp : (2*a n+2*n+1).Prime) :
-    a (n+1) = a n-1
+Investigation.prime_unit_step (n : ℕ) (hn : 1 ≤ n) (ha : 0 < a n) (hp : Nat.Prime (2 * a n + 2 * n + 1)) :
+  a (n + 1) = a n - 1
 ```
 
-- `prime_stretch` · line 144 · unverified · axioms unavailable
+- `Investigation.prime_stretch` · line 144 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_stretch (n k : ℕ) (hn : 1 ≤ n)
-    (hp : (2*a n+2*n+1).Prime) (hk : k ≤ a n) :
-    a (n+k) = a n-k
+Investigation.prime_stretch (n k : ℕ) (hn : 1 ≤ n) (hp : Nat.Prime (2 * a n + 2 * n + 1)) (hk : k ≤ a n) :
+  a (n + k) = a n - k
 ```
 
-- `prime_stretch_zero` · line 157 · unverified · axioms unavailable
+- `Investigation.prime_stretch_zero` · line 157 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_stretch_zero (n : ℕ) (hn : 1 ≤ n)
-    (hp : (2*a n+2*n+1).Prime) :
-    a (n+a n) = 0 ∧ (2*(n+a n)+1).Prime
+Investigation.prime_stretch_zero (n : ℕ) (hn : 1 ≤ n) (hp : Nat.Prime (2 * a n + 2 * n + 1)) :
+  a (n + a n) = 0 ∧ Nat.Prime (2 * (n + a n) + 1)
 ```
 
-- `unit_stretch` · line 164 · unverified · axioms unavailable
+- `Investigation.unit_stretch` · line 164 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem unit_stretch (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
-    (hu : ∀ j < k, Nat.gcd (a n-j) (2*a n+2*n+1) = 1) :
-    a (n+k) = a n-k
+Investigation.unit_stretch (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
+  (hu : ∀ j < k, (OMA.S_oeis_a261302.a n - j).gcd (2 * OMA.S_oeis_a261302.a n + 2 * n + 1) = 1) : a (n + k) = a n - k
 ```
 
-- `small_remainder_zero` · line 179 · unverified · axioms unavailable
+- `Investigation.small_remainder_zero` · line 179 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem small_remainder_zero (n : ℕ) (hn : 1 ≤ n)
-    (hm : a n < (2*a n+2*n+1).minFac) : a (n+a n) = 0
+Investigation.small_remainder_zero (n : ℕ) (hn : 1 ≤ n) (hm : a n < (2 * a n + 2 * n + 1).minFac) : a (n + a n) = 0
 ```
 
-- `main_iff_factor_bound` · line 185 · unverified · axioms unavailable
+- `Investigation.main_iff_factor_bound` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem main_iff_factor_bound :
-    (∀ n : ℕ, 1 ≤ n → a n = 0 → (2*n+1).Prime) ↔
-    (∀ n : ℕ, 1 ≤ n → ¬ (2*a n+2*n+1).Prime →
-      (2*a n+2*n+1).minFac ≤ a n)
+Investigation.main_iff_factor_bound :
+  (∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a261302.a n = 0 → Nat.Prime (2 * n + 1)) ↔
+    ∀ (n : ℕ),
+      1 ≤ n →
+        ¬Nat.Prime (2 * OMA.S_oeis_a261302.a n + 2 * n + 1) →
+          (2 * OMA.S_oeis_a261302.a n + 2 * n + 1).minFac ≤ OMA.S_oeis_a261302.a n
 ```
 
-- `unit_stretch_of_remainders` · line 203 · unverified · axioms unavailable
+- `Investigation.unit_stretch_of_remainders` · line 203 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem unit_stretch_of_remainders (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
-    (hm : ∀ q : ℕ, q.Prime → q ∣ 2*a n+2*n+1 → k ≤ a n % q) :
-    ∀ j ≤ k, a (n+j) = a n-j
+Investigation.unit_stretch_of_remainders (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ a n)
+  (hm : ∀ (q : ℕ), Nat.Prime q → q ∣ 2 * OMA.S_oeis_a261302.a n + 2 * n + 1 → k ≤ OMA.S_oeis_a261302.a n % q) (j : ℕ) :
+  j ≤ k → OMA.S_oeis_a261302.a (n + j) = OMA.S_oeis_a261302.a n - j
 ```
 
-- `prefix_step` · line 223 · unverified · axioms unavailable
+- `Investigation.prefix_step` · line 223 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_step (n : ℕ) (h : Prefix n)
-    (hs : a (n+1) = 0 → (2*(n+1)+1).Prime) : Prefix (n+1)
+Investigation.prefix_step (n : ℕ) (h : Investigation.Prefix n) (hs : a (n + 1) = 0 → Nat.Prime (2 * (n + 1) + 1)) :
+  Investigation.Prefix (n + 1)
 ```
 
-- `advance_stretch` · line 230 · unverified · axioms unavailable
+- `Investigation.advance_stretch` · line 230 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem advance_stretch (n x k : ℕ) (hn : 1 ≤ n) (ha : a n = x)
-    (hprefix : Prefix n) (hk : k ≤ x)
-    (hm : ∀ q : ℕ, q.Prime → q ∣ 2*x+2*n+1 → k ≤ x % q)
-    (hp : x = k → (2*x+2*n+1).Prime) :
-    a (n+k) = x-k ∧ Prefix (n+k)
+Investigation.advance_stretch (n x k : ℕ) (hn : 1 ≤ n) (ha : a n = x) (hprefix : Investigation.Prefix n) (hk : k ≤ x)
+  (hm : ∀ (q : ℕ), Nat.Prime q → q ∣ 2 * x + 2 * n + 1 → k ≤ x % q) (hp : x = k → Nat.Prime (2 * x + 2 * n + 1)) :
+  a (n + k) = x - k ∧ Investigation.Prefix (n + k)
 ```
 
-- `advance_once` · line 249 · unverified · axioms unavailable
+- `Investigation.advance_once` · line 249 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem advance_once (n x y : ℕ) (hn : 1 ≤ n) (ha : a n = x)
-    (hprefix : Prefix n)
-    (hy : Int.natAbs ((x : ℤ)-(Nat.gcd x (2*n+1) : ℤ)) = y)
-    (hp : y = 0 → (2*(n+1)+1).Prime) :
-    a (n+1) = y ∧ Prefix (n+1)
+Investigation.advance_once (n x y : ℕ) (hn : 1 ≤ n) (ha : a n = x) (hprefix : Investigation.Prefix n)
+  (hy : (↑x - ↑(x.gcd (2 * n + 1))).natAbs = y) (hp : y = 0 → Nat.Prime (2 * (n + 1) + 1)) :
+  a (n + 1) = y ∧ Investigation.Prefix (n + 1)
 ```
 
-- `first_jump_prime` · line 257 · unverified · axioms unavailable
+- `Investigation.first_jump_prime` · line 257 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_prime (p d : ℕ) (hp : Odd p) (hd : d ≤ p)
-    (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1)
-    (hg : 1 < Nat.gcd (p-d) (3*p+2)) : (Nat.gcd (p-d) (3*p+2)).Prime
+Investigation.first_jump_prime (p d : ℕ) (hp : Odd p) (hd : d ≤ p) (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1)
+  (hg : 1 < (p - d).gcd (3 * p + 2)) : Nat.Prime ((p - d).gcd (3 * p + 2))
 ```
 
-- `first_jump_before_factor` · line 296 · unverified · axioms unavailable
+- `Investigation.first_jump_before_factor` · line 296 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_before_factor (p d q : ℕ) (hq : q.Prime)
-    (hqD : q ∣ 3*p+2) (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1) :
-    d ≤ p % q
+Investigation.first_jump_before_factor (p d q : ℕ) (hq : Nat.Prime q) (hqD : q ∣ 3 * p + 2)
+  (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1) : d ≤ p % q
 ```
 
-- `first_jump_positive` · line 309 · unverified · axioms unavailable
+- `Investigation.first_jump_positive` · line 309 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_positive (p d : ℕ) (hp : Odd p) (hd : d < p)
-    (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1)
-    (hg : 1 < Nat.gcd (p-d) (3*p+2)) :
-    0 < p-d-Nat.gcd (p-d) (3*p+2)
+Investigation.first_jump_positive (p d : ℕ) (hp : Odd p) (hd : d < p) (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1)
+  (hg : 1 < (p - d).gcd (3 * p + 2)) : 0 < p - d - (p - d).gcd (3 * p + 2)
 ```
 
-- `first_jump_factor_bound` · line 349 · unverified · axioms unavailable
+- `Investigation.first_jump_factor_bound` · line 349 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_factor_bound (p d : ℕ) (hp : Odd p) (hd : d < p)
-    (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1)
-    (hg : 1 < Nat.gcd (p-d) (3*p+2)) :
-    let g
+Investigation.first_jump_factor_bound (p d : ℕ) (hp : Odd p) (hd : d < p) (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1)
+  (hg : 1 < (p - d).gcd (3 * p + 2)) :
+  have g := (p - d).gcd (3 * p + 2);
+  have A := p - d - g;
+  have D := 3 * p + 4 - 2 * g;
+  ¬Nat.Prime D → D.minFac ≤ A
 ```
 
-- `square_bound_not_inductive` · line 399 · unverified · axioms unavailable
+- `Investigation.square_bound_not_inductive` · line 399 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_bound_not_inductive :
-    let n
+Investigation.square_bound_not_inductive :
+  have n := 32;
+  have x := 10;
+  have g := x.gcd (2 * n + 1);
+  have y := x - g;
+  x % 2 = n % 2 ∧
+    x ≤ 2 * n - 1 ∧
+      1 < g ∧
+        Nat.Prime g ∧
+          0 < y ∧
+            2 * x + 2 * n + 1 ≤ x ^ 2 ∧ ¬Nat.Prime (2 * y + 2 * (n + 1) + 1) ∧ y < (2 * y + 2 * (n + 1) + 1).minFac
 ```
 
-- `first_jump_bound_after_zero` · line 409 · unverified · axioms unavailable
+- `Investigation.first_jump_bound_after_zero` · line 409 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_bound_after_zero (s d : ℕ) (hs : 1 ≤ s) (hz : a s = 0)
-    (hd : d < 2*s+1)
-    (hprev : ∀ j < d, Nat.gcd (2*s+1-j) (3*(2*s+1)+2) = 1)
-    (hg : 1 < Nat.gcd (2*s+1-d) (3*(2*s+1)+2)) :
-    ¬ (2*a (s+1+d+1)+2*(s+1+d+1)+1).Prime →
-    (2*a (s+1+d+1)+2*(s+1+d+1)+1).minFac ≤ a (s+1+d+1)
+Investigation.first_jump_bound_after_zero (s d : ℕ) (hs : 1 ≤ s) (hz : a s = 0) (hd : d < 2 * s + 1)
+  (hprev : ∀ j < d, (2 * s + 1 - j).gcd (3 * (2 * s + 1) + 2) = 1)
+  (hg : 1 < (2 * s + 1 - d).gcd (3 * (2 * s + 1) + 2)) :
+  ¬Nat.Prime (2 * a (s + 1 + d + 1) + 2 * (s + 1 + d + 1) + 1) →
+    (2 * OMA.S_oeis_a261302.a (s + 1 + d + 1) + 2 * (s + 1 + d + 1) + 1).minFac ≤ OMA.S_oeis_a261302.a (s + 1 + d + 1)
 ```
 
-- `first_hit_before_factor` · line 438 · unverified · axioms unavailable
+- `Investigation.first_hit_before_factor` · line 438 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_hit_before_factor (x D d q : ℕ) (hq : q.Prime)
-    (hqD : q ∣ D) (hprev : ∀ j < d, Nat.gcd (x-j) D = 1) :
-    d ≤ x % q
+Investigation.first_hit_before_factor (x D d q : ℕ) (hq : Nat.Prime q) (hqD : q ∣ D)
+  (hprev : ∀ j < d, (x - j).gcd D = 1) : d ≤ x % q
 ```
 
-- `first_hit_offset_lt_gcd` · line 451 · unverified · axioms unavailable
+- `Investigation.first_hit_offset_lt_gcd` · line 451 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_hit_offset_lt_gcd (x D d : ℕ)
-    (hprev : ∀ j < d, Nat.gcd (x-j) D = 1)
-    (hg : 1 < Nat.gcd (x-d) D) : d < Nat.gcd (x-d) D
+Investigation.first_hit_offset_lt_gcd (x D d : ℕ) (hprev : ∀ j < d, (x - j).gcd D = 1) (hg : 1 < (x - d).gcd D) :
+  d < (x - d).gcd D
 ```
 
-- `positive_second_jump_small_if_bad` · line 463 · unverified · axioms unavailable
+- `Investigation.positive_second_jump_small_if_bad` · line 463 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem positive_second_jump_small_if_bad (x C d : ℕ)
-    (hC : C ≤ 3*x+2) (hCpos : 0 < C) (hd : d < x)
-    (hprev : ∀ j < d, Nat.gcd (x-j) (3*x+C) = 1)
-    (hg : 1 < Nat.gcd (x-d) (3*x+C))
-    (ha : 0 < x-d-Nat.gcd (x-d) (3*x+C))
-    (hc : ¬ (3*(x-d-Nat.gcd (x-d) (3*x+C))+C+3*d+
-      Nat.gcd (x-d) (3*x+C)+2).Prime)
-    (hb : x-d-Nat.gcd (x-d) (3*x+C) <
-      (3*(x-d-Nat.gcd (x-d) (3*x+C))+C+3*d+
-      Nat.gcd (x-d) (3*x+C)+2).minFac) : x < 42
+Investigation.positive_second_jump_small_if_bad (x C d : ℕ) (hC : C ≤ 3 * x + 2) (hCpos : 0 < C) (hd : d < x)
+  (hprev : ∀ j < d, (x - j).gcd (3 * x + C) = 1) (hg : 1 < (x - d).gcd (3 * x + C))
+  (ha : 0 < x - d - (x - d).gcd (3 * x + C))
+  (hc : ¬Nat.Prime (3 * (x - d - (x - d).gcd (3 * x + C)) + C + 3 * d + (x - d).gcd (3 * x + C) + 2))
+  (hb :
+    x - d - (x - d).gcd (3 * x + C) <
+      (3 * (x - d - (x - d).gcd (3 * x + C)) + C + 3 * d + (x - d).gcd (3 * x + C) + 2).minFac) :
+  x < 42
 ```
 
-- `full_second_jump_small` · line 489 · unverified · axioms unavailable
+- `Investigation.full_second_jump_small` · line 489 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem full_second_jump_small (x h t d : ℕ)
-    (hh : 0 < h) (hhx : h ∣ x) (ht : t ≤ 3)
-    (hd : d < x)
-    (hprev : ∀ j < d, Nat.gcd (x-j) (3*x+t*h+2) = 1)
-    (hg : 1 < Nat.gcd (x-d) (3*x+t*h+2))
-    (hz : x-d = Nat.gcd (x-d) (3*x+t*h+2)) : x ≤ 536
+Investigation.full_second_jump_small (x h t d : ℕ) (hh : 0 < h) (hhx : h ∣ x) (ht : t ≤ 3) (hd : d < x)
+  (hprev : ∀ j < d, (x - j).gcd (3 * x + t * h + 2) = 1) (hg : 1 < (x - d).gcd (3 * x + t * h + 2))
+  (hz : x - d = (x - d).gcd (3 * x + t * h + 2)) : x ≤ 536
 ```
 
-- `first_jump_geometry` · line 525 · unverified · axioms unavailable
+- `Investigation.first_jump_geometry` · line 525 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_jump_geometry (p d : ℕ) (hp : Odd p) (hd : d < p)
-    (hprev : ∀ j < d, Nat.gcd (p-j) (3*p+2) = 1)
-    (hg : 1 < Nat.gcd (p-d) (3*p+2)) :
-    let h
+Investigation.first_jump_geometry (p d : ℕ) (hp : Odd p) (hd : d < p) (hprev : ∀ j < d, (p - j).gcd (3 * p + 2) = 1)
+  (hg : 1 < (p - d).gcd (3 * p + 2)) :
+  have h := (p - d).gcd (3 * p + 2);
+  have x := p - d - h;
+  0 < x ∧ 0 < h ∧ h ∣ x ∧ p < 3 * x ∧ ∃ t ≤ 3, 3 * d + h + 4 = t * h + 2
 ```
 
-- `factor_bound_of_prefix` · line 552 · unverified · axioms unavailable
+- `Investigation.factor_bound_of_prefix` · line 552 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem factor_bound_of_prefix (n N : ℕ) (hn : 1 ≤ n)
-    (hN : n+a n ≤ N) (hprefix : Prefix N) :
-    ¬ (2*a n+2*n+1).Prime → (2*a n+2*n+1).minFac ≤ a n
+Investigation.factor_bound_of_prefix (n N : ℕ) (hn : 1 ≤ n) (hN : n + a n ≤ N) (hprefix : Investigation.Prefix N) :
+  ¬Nat.Prime (2 * a n + 2 * n + 1) → (2 * OMA.S_oeis_a261302.a n + 2 * n + 1).minFac ≤ OMA.S_oeis_a261302.a n
 ```
 
-- `safe_jump_from_first_geometry` · line 562 · unverified · axioms unavailable
+- `Investigation.safe_jump_from_first_geometry` · line 562 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem safe_jump_from_first_geometry (n h t d : ℕ) (hn : 1 ≤ n)
-    (hh : 0 < h) (hhx : h ∣ a n) (ht : t ≤ 3)
-    (hC : 2*n+1 = a n+t*h+2) (hsize : n+a n ≤ 6*a n+3)
-    (hd : d < a n)
-    (hprev : ∀ j < d, Nat.gcd (a n-j) (2*a n+2*n+1) = 1)
-    (hg : 1 < Nat.gcd (a n-d) (2*a n+2*n+1))
-    (hsmall : Prefix 4000) :
-    ¬ (2*a (n+d+1)+2*(n+d+1)+1).Prime →
-      (2*a (n+d+1)+2*(n+d+1)+1).minFac ≤ a (n+d+1)
+Investigation.safe_jump_from_first_geometry (n h t d : ℕ) (hn : 1 ≤ n) (hh : 0 < h) (hhx : h ∣ a n) (ht : t ≤ 3)
+  (hC : 2 * n + 1 = a n + t * h + 2) (hsize : n + a n ≤ 6 * a n + 3) (hd : d < a n)
+  (hprev : ∀ j < d, (OMA.S_oeis_a261302.a n - j).gcd (2 * OMA.S_oeis_a261302.a n + 2 * n + 1) = 1)
+  (hg : 1 < (a n - d).gcd (2 * a n + 2 * n + 1)) (hsmall : Investigation.Prefix 4000) :
+  ¬Nat.Prime (2 * a (n + d + 1) + 2 * (n + d + 1) + 1) →
+    (2 * OMA.S_oeis_a261302.a (n + d + 1) + 2 * (n + d + 1) + 1).minFac ≤ OMA.S_oeis_a261302.a (n + d + 1)
 ```
 
-- `geometry_after_first_jump` · line 616 · unverified · axioms unavailable
+- `Investigation.geometry_after_first_jump` · line 616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem geometry_after_first_jump (s d : ℕ) (hs : 1 ≤ s) (hz : a s = 0)
-    (hd : d < 2*s+1)
-    (hprev : ∀ j < d, Nat.gcd (2*s+1-j) (3*(2*s+1)+2) = 1)
-    (hg : 1 < Nat.gcd (2*s+1-d) (3*(2*s+1)+2)) :
-    ∃ h t : ℕ, 0 < h ∧ h ∣ a (s+d+2) ∧ t ≤ 3 ∧
-      2*(s+d+2)+1 = a (s+d+2)+t*h+2 ∧
-      s+d+2+a (s+d+2) ≤ 6*a (s+d+2)+3
+Investigation.geometry_after_first_jump (s d : ℕ) (hs : 1 ≤ s) (hz : a s = 0) (hd : d < 2 * s + 1)
+  (hprev : ∀ j < d, (2 * s + 1 - j).gcd (3 * (2 * s + 1) + 2) = 1)
+  (hg : 1 < (2 * s + 1 - d).gcd (3 * (2 * s + 1) + 2)) :
+  ∃ h t,
+    0 < h ∧
+      h ∣ a (s + d + 2) ∧
+        t ≤ 3 ∧ 2 * (s + d + 2) + 1 = a (s + d + 2) + t * h + 2 ∧ s + d + 2 + a (s + d + 2) ≤ 6 * a (s + d + 2) + 3
 ```
 
-- `prime_2` · line 665 · unverified · axioms unavailable
+- `SmallPrefix.prime_2` · line 665 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_2 : Nat.Prime 2
+SmallPrefix.prime_2 : Nat.Prime 2
 ```
 
-- `prime_3` · line 667 · unverified · axioms unavailable
+- `SmallPrefix.prime_3` · line 667 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3 : Nat.Prime 3
+SmallPrefix.prime_3 : Nat.Prime 3
 ```
 
-- `prime_5` · line 669 · unverified · axioms unavailable
+- `SmallPrefix.prime_5` · line 669 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_5 : Nat.Prime 5
+SmallPrefix.prime_5 : Nat.Prime 5
 ```
 
-- `prime_7` · line 671 · unverified · axioms unavailable
+- `SmallPrefix.prime_7` · line 671 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_7 : Nat.Prime 7
+SmallPrefix.prime_7 : Nat.Prime 7
 ```
 
-- `prime_11` · line 673 · unverified · axioms unavailable
+- `SmallPrefix.prime_11` · line 673 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_11 : Nat.Prime 11
+SmallPrefix.prime_11 : Nat.Prime 11
 ```
 
-- `prime_13` · line 675 · unverified · axioms unavailable
+- `SmallPrefix.prime_13` · line 675 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_13 : Nat.Prime 13
+SmallPrefix.prime_13 : Nat.Prime 13
 ```
 
-- `prime_17` · line 677 · unverified · axioms unavailable
+- `SmallPrefix.prime_17` · line 677 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_17 : Nat.Prime 17
+SmallPrefix.prime_17 : Nat.Prime 17
 ```
 
-- `prime_19` · line 679 · unverified · axioms unavailable
+- `SmallPrefix.prime_19` · line 679 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_19 : Nat.Prime 19
+SmallPrefix.prime_19 : Nat.Prime 19
 ```
 
-- `prime_23` · line 681 · unverified · axioms unavailable
+- `SmallPrefix.prime_23` · line 681 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_23 : Nat.Prime 23
+SmallPrefix.prime_23 : Nat.Prime 23
 ```
 
-- `prime_37` · line 683 · unverified · axioms unavailable
+- `SmallPrefix.prime_37` · line 683 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_37 : Nat.Prime 37
+SmallPrefix.prime_37 : Nat.Prime 37
 ```
 
-- `prime_47` · line 685 · unverified · axioms unavailable
+- `SmallPrefix.prime_47` · line 685 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_47 : Nat.Prime 47
+SmallPrefix.prime_47 : Nat.Prime 47
 ```
 
-- `prime_53` · line 687 · unverified · axioms unavailable
+- `SmallPrefix.prime_53` · line 687 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_53 : Nat.Prime 53
+SmallPrefix.prime_53 : Nat.Prime 53
 ```
 
-- `prime_61` · line 689 · unverified · axioms unavailable
+- `SmallPrefix.prime_61` · line 689 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_61 : Nat.Prime 61
+SmallPrefix.prime_61 : Nat.Prime 61
 ```
 
-- `prime_71` · line 691 · unverified · axioms unavailable
+- `SmallPrefix.prime_71` · line 691 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_71 : Nat.Prime 71
+SmallPrefix.prime_71 : Nat.Prime 71
 ```
 
-- `prime_73` · line 693 · unverified · axioms unavailable
+- `SmallPrefix.prime_73` · line 693 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_73 : Nat.Prime 73
+SmallPrefix.prime_73 : Nat.Prime 73
 ```
 
-- `prime_89` · line 695 · unverified · axioms unavailable
+- `SmallPrefix.prime_89` · line 695 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_89 : Nat.Prime 89
+SmallPrefix.prime_89 : Nat.Prime 89
 ```
 
-- `prime_101` · line 697 · unverified · axioms unavailable
+- `SmallPrefix.prime_101` · line 697 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_101 : Nat.Prime 101
+SmallPrefix.prime_101 : Nat.Prime 101
 ```
 
-- `prime_149` · line 715 · unverified · axioms unavailable
+- `SmallPrefix.prime_149` · line 715 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_149 : Nat.Prime 149
+SmallPrefix.prime_149 : Nat.Prime 149
 ```
 
-- `prime_179` · line 733 · unverified · axioms unavailable
+- `SmallPrefix.prime_179` · line 733 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_179 : Nat.Prime 179
+SmallPrefix.prime_179 : Nat.Prime 179
 ```
 
-- `prime_251` · line 751 · unverified · axioms unavailable
+- `SmallPrefix.prime_251` · line 751 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_251 : Nat.Prime 251
+SmallPrefix.prime_251 : Nat.Prime 251
 ```
 
-- `prime_281` · line 769 · unverified · axioms unavailable
+- `SmallPrefix.prime_281` · line 769 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_281 : Nat.Prime 281
+SmallPrefix.prime_281 : Nat.Prime 281
 ```
 
-- `prime_449` · line 791 · unverified · axioms unavailable
+- `SmallPrefix.prime_449` · line 791 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_449 : Nat.Prime 449
+SmallPrefix.prime_449 : Nat.Prime 449
 ```
 
-- `prime_563` · line 809 · unverified · axioms unavailable
+- `SmallPrefix.prime_563` · line 809 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_563 : Nat.Prime 563
+SmallPrefix.prime_563 : Nat.Prime 563
 ```
 
-- `prime_1289` · line 827 · unverified · axioms unavailable
+- `SmallPrefix.prime_1289` · line 827 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_1289 : Nat.Prime 1289
+SmallPrefix.prime_1289 : Nat.Prime 1289
 ```
 
-- `prime_3761` · line 849 · unverified · axioms unavailable
+- `SmallPrefix.prime_3761` · line 849 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_3761 : Nat.Prime 3761
+SmallPrefix.prime_3761 : Nat.Prime 3761
 ```
 
-- `prime_11261` · line 871 · unverified · axioms unavailable
+- `SmallPrefix.prime_11261` · line 871 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_11261 : Nat.Prime 11261
+SmallPrefix.prime_11261 : Nat.Prime 11261
 ```
 
-- `state_0` · line 893 · unverified · axioms unavailable
+- `SmallPrefix.state_0` · line 893 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem state_0 : a 1 = 1 ∧ Prefix 1
+SmallPrefix.state_0 : a 1 = 1 ∧ Investigation.Prefix 1
 ```
 
-- `state_1` · line 900 · unverified · axioms unavailable
+- `SmallPrefix.state_1` · line 900 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_1 : a 2 = 0 ∧ Prefix 2
+SmallPrefix.state_1 : a 2 = 0 ∧ Investigation.Prefix 2
 ```
 
-- `state_2` · line 910 · unverified · axioms unavailable
+- `SmallPrefix.state_2` · line 910 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_2 : a 3 = 5 ∧ Prefix 3
+SmallPrefix.state_2 : a 3 = 5 ∧ Investigation.Prefix 3
 ```
 
-- `state_3` · line 914 · unverified · axioms unavailable
+- `SmallPrefix.state_3` · line 914 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_3 : a 8 = 0 ∧ Prefix 8
+SmallPrefix.state_3 : a 8 = 0 ∧ Investigation.Prefix 8
 ```
 
-- `state_4` · line 924 · unverified · axioms unavailable
+- `SmallPrefix.state_4` · line 924 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_4 : a 9 = 17 ∧ Prefix 9
+SmallPrefix.state_4 : a 9 = 17 ∧ Investigation.Prefix 9
 ```
 
-- `state_5` · line 928 · unverified · axioms unavailable
+- `SmallPrefix.state_5` · line 928 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_5 : a 26 = 0 ∧ Prefix 26
+SmallPrefix.state_5 : a 26 = 0 ∧ Investigation.Prefix 26
 ```
 
-- `state_6` · line 938 · unverified · axioms unavailable
+- `SmallPrefix.state_6` · line 938 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_6 : a 27 = 53 ∧ Prefix 27
+SmallPrefix.state_6 : a 27 = 53 ∧ Investigation.Prefix 27
 ```
 
-- `state_7` · line 942 · unverified · axioms unavailable
+- `SmallPrefix.state_7` · line 942 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_7 : a 31 = 49 ∧ Prefix 31
+SmallPrefix.state_7 : a 31 = 49 ∧ Investigation.Prefix 31
 ```
 
-- `state_8` · line 959 · unverified · axioms unavailable
+- `SmallPrefix.state_8` · line 959 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_8 : a 32 = 42 ∧ Prefix 32
+SmallPrefix.state_8 : a 32 = 42 ∧ Investigation.Prefix 32
 ```
 
-- `state_9` · line 963 · unverified · axioms unavailable
+- `SmallPrefix.state_9` · line 963 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_9 : a 74 = 0 ∧ Prefix 74
+SmallPrefix.state_9 : a 74 = 0 ∧ Investigation.Prefix 74
 ```
 
-- `state_10` · line 973 · unverified · axioms unavailable
+- `SmallPrefix.state_10` · line 973 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_10 : a 75 = 149 ∧ Prefix 75
+SmallPrefix.state_10 : a 75 = 149 ∧ Investigation.Prefix 75
 ```
 
-- `state_11` · line 977 · unverified · axioms unavailable
+- `SmallPrefix.state_11` · line 977 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_11 : a 224 = 0 ∧ Prefix 224
+SmallPrefix.state_11 : a 224 = 0 ∧ Investigation.Prefix 224
 ```
 
-- `state_12` · line 987 · unverified · axioms unavailable
+- `SmallPrefix.state_12` · line 987 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_12 : a 225 = 449 ∧ Prefix 225
+SmallPrefix.state_12 : a 225 = 449 ∧ Investigation.Prefix 225
 ```
 
-- `state_13` · line 991 · unverified · axioms unavailable
+- `SmallPrefix.state_13` · line 991 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_13 : a 237 = 437 ∧ Prefix 237
+SmallPrefix.state_13 : a 237 = 437 ∧ Investigation.Prefix 237
 ```
 
-- `state_14` · line 1008 · unverified · axioms unavailable
+- `SmallPrefix.state_14` · line 1008 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_14 : a 238 = 418 ∧ Prefix 238
+SmallPrefix.state_14 : a 238 = 418 ∧ Investigation.Prefix 238
 ```
 
-- `state_15` · line 1012 · unverified · axioms unavailable
+- `SmallPrefix.state_15` · line 1012 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_15 : a 240 = 416 ∧ Prefix 240
+SmallPrefix.state_15 : a 240 = 416 ∧ Investigation.Prefix 240
 ```
 
-- `state_16` · line 1029 · unverified · axioms unavailable
+- `SmallPrefix.state_16` · line 1029 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_16 : a 241 = 403 ∧ Prefix 241
+SmallPrefix.state_16 : a 241 = 403 ∧ Investigation.Prefix 241
 ```
 
-- `state_17` · line 1033 · unverified · axioms unavailable
+- `SmallPrefix.state_17` · line 1033 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_17 : a 644 = 0 ∧ Prefix 644
+SmallPrefix.state_17 : a 644 = 0 ∧ Investigation.Prefix 644
 ```
 
-- `state_18` · line 1043 · unverified · axioms unavailable
+- `SmallPrefix.state_18` · line 1043 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_18 : a 645 = 1289 ∧ Prefix 645
+SmallPrefix.state_18 : a 645 = 1289 ∧ Investigation.Prefix 645
 ```
 
-- `state_19` · line 1047 · unverified · axioms unavailable
+- `SmallPrefix.state_19` · line 1047 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_19 : a 662 = 1272 ∧ Prefix 662
+SmallPrefix.state_19 : a 662 = 1272 ∧ Investigation.Prefix 662
 ```
 
-- `state_20` · line 1064 · unverified · axioms unavailable
+- `SmallPrefix.state_20` · line 1064 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_20 : a 663 = 1219 ∧ Prefix 663
+SmallPrefix.state_20 : a 663 = 1219 ∧ Investigation.Prefix 663
 ```
 
-- `state_21` · line 1068 · unverified · axioms unavailable
+- `SmallPrefix.state_21` · line 1068 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_21 : a 664 = 1218 ∧ Prefix 664
+SmallPrefix.state_21 : a 664 = 1218 ∧ Investigation.Prefix 664
 ```
 
-- `state_22` · line 1088 · unverified · axioms unavailable
+- `SmallPrefix.state_22` · line 1088 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_22 : a 665 = 1215 ∧ Prefix 665
+SmallPrefix.state_22 : a 665 = 1215 ∧ Investigation.Prefix 665
 ```
 
-- `state_23` · line 1092 · unverified · axioms unavailable
+- `SmallPrefix.state_23` · line 1092 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_23 : a 1880 = 0 ∧ Prefix 1880
+SmallPrefix.state_23 : a 1880 = 0 ∧ Investigation.Prefix 1880
 ```
 
-- `state_24` · line 1102 · unverified · axioms unavailable
+- `SmallPrefix.state_24` · line 1102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_24 : a 1881 = 3761 ∧ Prefix 1881
+SmallPrefix.state_24 : a 1881 = 3761 ∧ Investigation.Prefix 1881
 ```
 
-- `state_25` · line 1106 · unverified · axioms unavailable
+- `SmallPrefix.state_25` · line 1106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_25 : a 1882 = 3760 ∧ Prefix 1882
+SmallPrefix.state_25 : a 1882 = 3760 ∧ Investigation.Prefix 1882
 ```
 
-- `state_26` · line 1126 · unverified · axioms unavailable
+- `SmallPrefix.state_26` · line 1126 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_26 : a 1883 = 3755 ∧ Prefix 1883
+SmallPrefix.state_26 : a 1883 = 3755 ∧ Investigation.Prefix 1883
 ```
 
-- `state_27` · line 1130 · unverified · axioms unavailable
+- `SmallPrefix.state_27` · line 1130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_27 : a 1885 = 3753 ∧ Prefix 1885
+SmallPrefix.state_27 : a 1885 = 3753 ∧ Investigation.Prefix 1885
 ```
 
-- `state_28` · line 1150 · unverified · axioms unavailable
+- `SmallPrefix.state_28` · line 1150 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_28 : a 1886 = 3744 ∧ Prefix 1886
+SmallPrefix.state_28 : a 1886 = 3744 ∧ Investigation.Prefix 1886
 ```
 
-- `state_29` · line 1154 · unverified · axioms unavailable
+- `SmallPrefix.state_29` · line 1154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem state_29 : a 5630 = 0 ∧ Prefix 5630
+SmallPrefix.state_29 : a 5630 = 0 ∧ Investigation.Prefix 5630
 ```
 
-- `verified_prefix` · line 1164 · unverified · axioms unavailable
+- `SmallPrefix.verified_prefix` · line 1164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem verified_prefix : ∀ n : ℕ, 1 ≤ n → n ≤ 5630 → a n = 0 → (2*n+1).Prime
+SmallPrefix.verified_prefix (n : ℕ) : 1 ≤ n → n ≤ 5630 → OMA.S_oeis_a261302.a n = 0 → Nat.Prime (2 * n + 1)
 ```
 
-- `final_zero` · line 1166 · unverified · axioms unavailable
+- `SmallPrefix.final_zero` · line 1166 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem final_zero : a 5630 = 0
+SmallPrefix.final_zero : a 5630 = 0
 ```
 
-- `prefix_4000` · line 1171 · unverified · axioms unavailable
+- `Investigation.prefix_4000` · line 1171 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_4000 : Prefix 4000
+Investigation.prefix_4000 : Investigation.Prefix 4000
 ```
 
-- `second_jump_bound_after_zero` · line 1175 · unverified · axioms unavailable
+- `Investigation.second_jump_bound_after_zero` · line 1175 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem second_jump_bound_after_zero (s d e : ℕ) (hs : 1 ≤ s) (hz : a s = 0)
-    (hd : d < 2*s+1)
-    (hprev : ∀ j < d, Nat.gcd (2*s+1-j) (3*(2*s+1)+2) = 1)
-    (hg : 1 < Nat.gcd (2*s+1-d) (3*(2*s+1)+2))
-    (he : e < a (s+d+2))
-    (hprev2 : ∀ j < e, Nat.gcd (a (s+d+2)-j)
-      (2*a (s+d+2)+2*(s+d+2)+1) = 1)
-    (hg2 : 1 < Nat.gcd (a (s+d+2)-e)
-      (2*a (s+d+2)+2*(s+d+2)+1)) :
-    ¬ (2*a (s+d+2+e+1)+2*(s+d+2+e+1)+1).Prime →
-      (2*a (s+d+2+e+1)+2*(s+d+2+e+1)+1).minFac ≤ a (s+d+2+e+1)
+Investigation.second_jump_bound_after_zero (s d e : ℕ) (hs : 1 ≤ s) (hz : a s = 0) (hd : d < 2 * s + 1)
+  (hprev : ∀ j < d, (2 * s + 1 - j).gcd (3 * (2 * s + 1) + 2) = 1) (hg : 1 < (2 * s + 1 - d).gcd (3 * (2 * s + 1) + 2))
+  (he : e < a (s + d + 2))
+  (hprev2 :
+    ∀ j < e,
+      (OMA.S_oeis_a261302.a (s + d + 2) - j).gcd (2 * OMA.S_oeis_a261302.a (s + d + 2) + 2 * (s + d + 2) + 1) = 1)
+  (hg2 : 1 < (a (s + d + 2) - e).gcd (2 * a (s + d + 2) + 2 * (s + d + 2) + 1)) :
+  ¬Nat.Prime (2 * a (s + d + 2 + e + 1) + 2 * (s + d + 2 + e + 1) + 1) →
+    (2 * OMA.S_oeis_a261302.a (s + d + 2 + e + 1) + 2 * (s + d + 2 + e + 1) + 1).minFac ≤
+      OMA.S_oeis_a261302.a (s + d + 2 + e + 1)
 ```
 
-- `jump_chain_basic` · line 1201 · unverified · axioms unavailable
+- `Investigation.jump_chain_basic` · line 1201 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem jump_chain_basic {p j x C : ℕ} (hc : JumpChain p j x C) :
-    0 < C ∧ 3*x+C ≤ 3*p+2 ∧ p+2 ≤ x+C
+Investigation.jump_chain_basic {p j x C : ℕ} (hc : Investigation.JumpChain p j x C) :
+  0 < C ∧ 3 * x + C ≤ 3 * p + 2 ∧ p + 2 ≤ x + C
 ```
 
-- `jump_size_bound` · line 1209 · unverified · axioms unavailable
+- `Investigation.jump_size_bound` · line 1209 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem jump_size_bound (x C d R : ℕ) (hC : 0 < C) (hd : d < x)
-    (hprev : ∀ i < d, Nat.gcd (x-i) (3*x+C) = 1)
-    (hg : 1 < Nat.gcd (x-d) (3*x+C)) (hD : 3*x+C ≤ R^2) :
-    d ≤ R ∧ Nat.gcd (x-d) (3*x+C) ≤ C+3*R
+Investigation.jump_size_bound (x C d R : ℕ) (hC : 0 < C) (hd : d < x) (hprev : ∀ i < d, (x - i).gcd (3 * x + C) = 1)
+  (hg : 1 < (x - d).gcd (3 * x + C)) (hD : 3 * x + C ≤ R ^ 2) : d ≤ R ∧ (x - d).gcd (3 * x + C) ≤ C + 3 * R
 ```
 
-- `jump_chain_C_bound` · line 1243 · unverified · axioms unavailable
+- `Investigation.jump_chain_C_bound` · line 1243 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem jump_chain_C_bound {p j x C : ℕ} (hc : JumpChain p j x C)
-    (R : ℕ) (hD : 3*p+2 ≤ R^2) : C+6*R+2 ≤ 2^j*(6*R+4)
+Investigation.jump_chain_C_bound {p j x C : ℕ} (hc : Investigation.JumpChain p j x C) (R : ℕ) (hD : 3 * p + 2 ≤ R ^ 2) :
+  C + 6 * R + 2 ≤ 2 ^ j * (6 * R + 4)
 ```
 
-- `jump_chain_bad_seed_bound` · line 1253 · unverified · axioms unavailable
+- `Investigation.jump_chain_bad_seed_bound` · line 1253 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem jump_chain_bad_seed_bound {p j x C : ℕ} (hc : JumpChain p j x C)
-    (hp : 1 ≤ p) (hcomp : ¬ (3*x+C).Prime) (hbad : x < (3*x+C).minFac) :
-    p ≤ 2000*(2^j)^2
+Investigation.jump_chain_bad_seed_bound {p j x C : ℕ} (hc : Investigation.JumpChain p j x C) (hp : 1 ≤ p)
+  (hcomp : ¬Nat.Prime (3 * x + C)) (hbad : x < (3 * x + C).minFac) : p ≤ 2000 * (2 ^ j) ^ 2
 ```
 
-- `jump_chain_follows_sequence` · line 1278 · unverified · axioms unavailable
+- `Investigation.jump_chain_follows_sequence` · line 1278 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem jump_chain_follows_sequence (s j x C : ℕ) (hs : 1 ≤ s) (hz : a s = 0)
-    (hc : JumpChain (2*s+1) j x C) :
-    ∃ n : ℕ, 1 ≤ n ∧ a n = x ∧ 2*n+1 = x+C
+Investigation.jump_chain_follows_sequence (s j x C : ℕ) (hs : 1 ≤ s) (hz : a s = 0)
+  (hc : Investigation.JumpChain (2 * s + 1) j x C) : ∃ n, 1 ≤ n ∧ a n = x ∧ 2 * n + 1 = x + C
 ```
 
-- `jump_chain_safe_of_prefix` · line 1301 · unverified · axioms unavailable
+- `Investigation.jump_chain_safe_of_prefix` · line 1301 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem jump_chain_safe_of_prefix (s j x C N : ℕ) (hs : 1 ≤ s) (hz : a s = 0)
-    (hc : JumpChain (2*s+1) j x C)
-    (hN : 3000*(2^j)^2 ≤ N) (hprefix : Prefix N) :
-    ¬ (3*x+C).Prime → (3*x+C).minFac ≤ x
+Investigation.jump_chain_safe_of_prefix (s j x C N : ℕ) (hs : 1 ≤ s) (hz : a s = 0)
+  (hc : Investigation.JumpChain (2 * s + 1) j x C) (hN : 3000 * (2 ^ j) ^ 2 ≤ N) (hprefix : Investigation.Prefix N) :
+  ¬Nat.Prime (3 * x + C) → (3 * x + C).minFac ≤ x
 ```
 
-- `gcd_complement` · line 1319 · unverified · axioms unavailable
+- `Investigation.gcd_complement` · line 1319 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gcd_complement (A B c k : ℕ) (he : B+c = k*A) :
-    Nat.gcd A B = Nat.gcd A c
+Investigation.gcd_complement (A B c k : ℕ) (he : B + c = k * A) : A.gcd B = A.gcd c
 ```
 
-- `hypothetical_composite_family` · line 1331 · unverified · axioms unavailable
+- `Investigation.hypothetical_composite_family` · line 1331 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem hypothetical_composite_family (r : ℕ) :
-    Nat.gcd (30+420*r) (69+1260*r) = 3 ∧
-    Nat.gcd (27+420*r) (71+1260*r) = 1 ∧
-    Nat.gcd (26+420*r) (73+1260*r) = 1 ∧
-    Nat.gcd (25+420*r) (75+1260*r) = 25+420*r ∧
-    ¬ (77+1260*r).Prime
+Investigation.hypothetical_composite_family (r : ℕ) :
+  (30 + 420 * r).gcd (69 + 1260 * r) = 3 ∧
+    (27 + 420 * r).gcd (71 + 1260 * r) = 1 ∧
+      (26 + 420 * r).gcd (73 + 1260 * r) = 1 ∧
+        (25 + 420 * r).gcd (75 + 1260 * r) = 25 + 420 * r ∧ ¬Nat.Prime (77 + 1260 * r)
 ```
 
-- `phase_decomposition` · line 1362 · unverified · axioms unavailable
+- `Investigation.phase_decomposition` · line 1362 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem phase_decomposition (n : ℕ) (hn : 3 ≤ n) : PhaseData n
+Investigation.phase_decomposition (n : ℕ) (hn : 3 ≤ n) : Investigation.PhaseData n
 ```
 
-- `main_iff_jump_chains` · line 1398 · unverified · axioms unavailable
+- `Investigation.main_iff_jump_chains` · line 1398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem main_iff_jump_chains :
-    (∀ n : ℕ, 1 ≤ n → a n = 0 → (2*n+1).Prime) ↔
-    (∀ s j x C : ℕ, 1 ≤ s → a s = 0 → JumpChain (2*s+1) j x C →
-      ¬ (3*x+C).Prime → (3*x+C).minFac ≤ x)
+Investigation.main_iff_jump_chains :
+  (∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a261302.a n = 0 → Nat.Prime (2 * n + 1)) ↔
+    ∀ (s j x C : ℕ),
+      1 ≤ s →
+        OMA.S_oeis_a261302.a s = 0 →
+          Investigation.JumpChain (2 * s + 1) j x C → ¬Nat.Prime (3 * x + C) → (3 * x + C).minFac ≤ x
 ```
 
-- `advance_unit_stretch` · line 1427 · unverified · axioms unavailable
+- `Investigation.advance_unit_stretch` · line 1427 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem advance_unit_stretch (n x k : ℕ) (hn : 1 ≤ n) (ha : a n = x)
-    (hprefix : Prefix n) (hk : k ≤ x)
-    (hm : ∀ j < k, Nat.gcd (x-j) (2*x+2*n+1) = 1)
-    (hp : x = k → (2*x+2*n+1).Prime) :
-    a (n+k) = x-k ∧ Prefix (n+k)
+Investigation.advance_unit_stretch (n x k : ℕ) (hn : 1 ≤ n) (ha : a n = x) (hprefix : Investigation.Prefix n)
+  (hk : k ≤ x) (hm : ∀ j < k, (x - j).gcd (2 * x + 2 * n + 1) = 1) (hp : x = k → Nat.Prime (2 * x + 2 * n + 1)) :
+  a (n + k) = x - k ∧ Investigation.Prefix (n + k)
 ```
 
-- `unit_tail_stretch` · line 1451 · unverified · axioms unavailable
+- `Investigation.unit_tail_stretch` · line 1451 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem unit_tail_stretch (N n k : ℕ)
-    (hunit : ∀ m, N ≤ m → 0 < a m → Nat.gcd (a m) (2*m+1) = 1)
-    (hn : 1 ≤ n) (hN : N ≤ n) (hk : k ≤ a n) :
-    a (n+k) = a n-k
+Investigation.unit_tail_stretch (N n k : ℕ)
+  (hunit : ∀ (m : ℕ), N ≤ m → 0 < OMA.S_oeis_a261302.a m → (OMA.S_oeis_a261302.a m).gcd (2 * m + 1) = 1) (hn : 1 ≤ n)
+  (hN : N ≤ n) (hk : k ≤ a n) : a (n + k) = a n - k
 ```
 
-- `zeros_of_unit_tail` · line 1464 · unverified · axioms unavailable
+- `Investigation.zeros_of_unit_tail` · line 1464 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem zeros_of_unit_tail (N s k : ℕ)
-    (hunit : ∀ m, N ≤ m → 0 < a m → Nat.gcd (a m) (2*m+1) = 1)
-    (hs : 1 ≤ s) (hNs : N ≤ s) (hz : a s = 0) :
-    a ((s+1)*3^k-1) = 0
+Investigation.zeros_of_unit_tail (N s k : ℕ)
+  (hunit : ∀ (m : ℕ), N ≤ m → 0 < OMA.S_oeis_a261302.a m → (OMA.S_oeis_a261302.a m).gcd (2 * m + 1) = 1) (hs : 1 ≤ s)
+  (hNs : N ≤ s) (hz : a s = 0) : a ((s + 1) * 3 ^ k - 1) = 0
 ```
 
-- `positive_jumps_unbounded` · line 1488 · unverified · axioms unavailable
+- `Investigation.positive_jumps_unbounded` · line 1488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem positive_jumps_unbounded (N : ℕ) :
-    ∃ n : ℕ, N ≤ n ∧ 0 < a n ∧ 1 < Nat.gcd (a n) (2*n+1)
+Investigation.positive_jumps_unbounded (N : ℕ) : ∃ n, N ≤ n ∧ 0 < a n ∧ 1 < (a n).gcd (2 * n + 1)
 ```
 
 ### [`Sharp.lean`](lean/unverified/Sharp.lean)
@@ -272019,7 +271974,7 @@ theorem stronger_hypothetical_composite_family (t : ℕ) :
 
 First error
 
-> 20-minute limit reached or process killed
+> 20-minute limit reached
 
 - `recurrence` · line 34 · unverified · axioms unavailable
 

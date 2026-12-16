@@ -63,3 +63,7 @@ RecordSurjective.seq_is_value (k : ℕ) : ∃ m, OMA.S_oeis_a246780.seq k = OMA.
 RecordSurjective.every_value_attained (main : ∀ (n : ℕ), 15 < n → OMA.S_oeis_a246780.a n = n + 5) (v : ℕ)
   (hv : 21 ≤ v) : ∃ m, OMA.S_oeis_a246780.b m = v
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a246780.lean`](unfiled/oeis-a246780.lean) · unfiled · Proof attempt for A246780: Strictly increasing terms of the sequence A246778: a(1)= A246778(1) and for n>0 a(n+1) is next term greater than a(n) after that a · `type_of% @OMA.S_oeis_a246780.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

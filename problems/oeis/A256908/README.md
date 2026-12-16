@@ -42,3 +42,7 @@ DEAD END: the root is a one-class-per-prime sieve at sifting level x. m is a fix
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a256908.lean`](unfiled/oeis-a256908.lean) · unfiled · Proof attempt for A256908: Initialization a(n)=0 for all n; if a(n)=0, a(n+kp)=n where p=prime(n) and k=0,1,2,... · `type_of% @OMA.S_oeis_a256908.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

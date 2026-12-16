@@ -62,7 +62,7 @@ Exact enumeration of all factorial products with indices at most 300 found maxim
 
 - 2026-12-09T06:54:24Z · released · 4m
 
-**Lean files.** [`2026-12-09-02-Check.lean`](lean/unverified/2026-12-09-02-Check.lean), [`2026-12-09-02-SalvageWork.lean`](lean/unverified/2026-12-09-02-SalvageWork.lean), [`2026-12-09-02-Salvage.lean`](lean/2026-12-09-02-Salvage.lean)
+**Lean files.** [`2026-12-09-02-Check.lean`](lean/unverified/2026-12-09-02-Check.lean), [`2026-12-09-02-SalvageWork.lean`](lean/2026-12-09-02-SalvageWork.lean), [`2026-12-09-02-Salvage.lean`](lean/2026-12-09-02-Salvage.lean)
 
 ## Lemma index
 
@@ -72,158 +72,145 @@ Exact enumeration of all factorial products with indices at most 300 found maxim
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.factorial_pred`
 
 No named theorems or lemmas found.
 
-### [`2026-12-09-02-SalvageWork.lean`](lean/unverified/2026-12-09-02-SalvageWork.lean)
+### [`2026-12-09-02-SalvageWork.lean`](lean/2026-12-09-02-SalvageWork.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `index_le_of_product` · line 13 · unverified · axioms unavailable
+- `OMA.A108068Partial.index_le_of_product` · line 13 · verified · axioms none
 
 ```lean
-lemma index_le_of_product {i j n : ℕ}
-    (h : i.factorial * j.factorial = n) : i ≤ n
+OMA.A108068Partial.index_le_of_product {i j n : ℕ} (h : i.factorial * j.factorial = n) : i ≤ n
 ```
 
-- `mem_solutions` · line 20 · unverified · axioms unavailable
+- `OMA.A108068Partial.mem_solutions` · line 20 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_solutions {i j n : ℕ} :
-    (i,j) ∈ ((range (n+1) ×ˢ range (n+1)).filter
-      (fun p => p.1.factorial * p.2.factorial = n)) ↔
+OMA.A108068Partial.mem_solutions {i j n : ℕ} :
+  (i, j) ∈ {p ∈ Finset.range (n + 1) ×ˢ Finset.range (n + 1) | p.1.factorial * p.2.factorial = n} ↔
     i.factorial * j.factorial = n
 ```
 
-- `zero_value` · line 31 · unverified · axioms unavailable
+- `OMA.A108068Partial.zero_value` · line 31 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma zero_value : a 0 = 0
+OMA.A108068Partial.zero_value : OMA.S_oeis_a108068.a 0 = 0
 ```
 
-- `one_value` · line 32 · unverified · axioms unavailable
+- `OMA.A108068Partial.one_value` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma one_value : a 1 = 4
+OMA.A108068Partial.one_value : OMA.S_oeis_a108068.a 1 = 4
 ```
 
-- `lt_seven_of_mul_fac_eq` · line 35 · unverified · axioms unavailable
+- `OMA.A108068Partial.lt_seven_of_mul_fac_eq` · line 35 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma lt_seven_of_mul_fac_eq {i j : ℕ}
-    (h : Nat.factorial i * Nat.factorial j = 720) : i < 7
+OMA.A108068Partial.lt_seven_of_mul_fac_eq {i j : ℕ} (h : i.factorial * j.factorial = 720) : i < 7
 ```
 
-- `six_at_720` · line 46 · unverified · axioms unavailable
+- `OMA.A108068Partial.six_at_720` · line 46 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma six_at_720 : a 720 = 6
+OMA.A108068Partial.six_at_720 : OMA.S_oeis_a108068.a 720 = 6
 ```
 
-- `six_mem_range` · line 60 · unverified · axioms unavailable
+- `OMA.A108068Partial.six_mem_range` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma six_mem_range : 6 ∈ Set.range a
+OMA.A108068Partial.six_mem_range : 6 ∈ Set.range OMA.S_oeis_a108068.a
 ```
 
-- `add_two_le_factorial` · line 62 · unverified · axioms unavailable
+- `OMA.A108068Partial.add_two_le_factorial` · line 62 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma add_two_le_factorial {k : ℕ} (hk : 3 ≤ k) : k + 2 ≤ k.factorial
+OMA.A108068Partial.add_two_le_factorial {k : ℕ} (hk : 3 ≤ k) : k + 2 ≤ k.factorial
 ```
 
-- `sixPairs_card` · line 73 · unverified · axioms unavailable
+- `OMA.A108068Partial.sixPairs_card` · line 73 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sixPairs_card {k : ℕ} (hk : 3 ≤ k) : (sixPairs k).card = 6
+OMA.A108068Partial.sixPairs_card {k : ℕ} (hk : 3 ≤ k) : (OMA.A108068Partial.sixPairs k).card = 6
 ```
 
-- `sixPairs_subset` · line 89 · unverified · axioms unavailable
+- `OMA.A108068Partial.sixPairs_subset` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sixPairs_subset {k : ℕ} :
-    sixPairs k ⊆ ((range (k.factorial.factorial+1) ×ˢ
-      range (k.factorial.factorial+1)).filter
-      (fun p => p.1.factorial * p.2.factorial = k.factorial.factorial))
+OMA.A108068Partial.sixPairs_subset {k : ℕ} :
+  OMA.A108068Partial.sixPairs k ⊆
+    {p ∈ Finset.range (k.factorial.factorial + 1) ×ˢ Finset.range (k.factorial.factorial + 1) |
+      p.1.factorial * p.2.factorial = k.factorial.factorial}
 ```
 
-- `six_le_iterated_factorial` · line 101 · unverified · axioms unavailable
+- `OMA.A108068Partial.six_le_iterated_factorial` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma six_le_iterated_factorial {k : ℕ} (hk : 3 ≤ k) :
-    6 ≤ a k.factorial.factorial
+OMA.A108068Partial.six_le_iterated_factorial {k : ℕ} (hk : 3 ≤ k) : 6 ≤ OMA.S_oeis_a108068.a k.factorial.factorial
 ```
 
-- `solutions_eq_sixPairs_of_bound` · line 106 · unverified · axioms unavailable
+- `OMA.A108068Partial.solutions_eq_sixPairs_of_bound` · line 106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma solutions_eq_sixPairs_of_bound {k : ℕ} (hk : 3 ≤ k)
-    (hbound : a k.factorial.factorial ≤ 6) :
-    ((range (k.factorial.factorial+1) ×ˢ range (k.factorial.factorial+1)).filter
-      (fun p => p.1.factorial * p.2.factorial = k.factorial.factorial)) = sixPairs k
+OMA.A108068Partial.solutions_eq_sixPairs_of_bound {k : ℕ} (hk : 3 ≤ k)
+  (hbound : OMA.S_oeis_a108068.a k.factorial.factorial ≤ 6) :
+  {p ∈ Finset.range (k.factorial.factorial + 1) ×ˢ Finset.range (k.factorial.factorial + 1) |
+      p.1.factorial * p.2.factorial = k.factorial.factorial} =
+    OMA.A108068Partial.sixPairs k
 ```
 
-- `factorial_index_suranyi_of_bound` · line 114 · unverified · axioms unavailable
+- `OMA.A108068Partial.factorial_index_suranyi_of_bound` · line 114 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma factorial_index_suranyi_of_bound (hbound : ∀ n, a n ≤ 6)
-    {k u v : ℕ} (hk : 3 ≤ k) (hu : 2 ≤ u) (huv : u ≤ v)
-    (heq : u.factorial * v.factorial = k.factorial.factorial) :
-    u = k ∧ v = k.factorial - 1
+OMA.A108068Partial.factorial_index_suranyi_of_bound (hbound : ∀ (n : ℕ), OMA.S_oeis_a108068.a n ≤ 6) {k u v : ℕ}
+  (hk : 3 ≤ k) (hu : 2 ≤ u) (huv : u ≤ v) (heq : u.factorial * v.factorial = k.factorial.factorial) :
+  u = k ∧ v = k.factorial - 1
 ```
 
-- `greatest_implies_factorial_index_suranyi` · line 124 · unverified · axioms unavailable
+- `OMA.A108068Partial.greatest_implies_factorial_index_suranyi` · line 124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma greatest_implies_factorial_index_suranyi
-    (hmain : IsGreatest (Set.range a) 6)
-    {k u v : ℕ} (hk : 3 ≤ k) (hu : 2 ≤ u) (huv : u ≤ v)
-    (heq : u.factorial * v.factorial = k.factorial.factorial) :
-    u = k ∧ v = k.factorial - 1
+OMA.A108068Partial.greatest_implies_factorial_index_suranyi (hmain : IsGreatest (Set.range OMA.S_oeis_a108068.a) 6)
+  {k u v : ℕ} (hk : 3 ≤ k) (hu : 2 ≤ u) (huv : u ≤ v) (heq : u.factorial * v.factorial = k.factorial.factorial) :
+  u = k ∧ v = k.factorial - 1
 ```
 
-- `greatest_excludes_nontrivial_factorial_index` · line 131 · unverified · axioms unavailable
+- `OMA.A108068Partial.greatest_excludes_nontrivial_factorial_index` · line 131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma greatest_excludes_nontrivial_factorial_index
-    (hmain : IsGreatest (Set.range a) 6)
-    {k u v : ℕ} (hk : 3 ≤ k) (hu : 2 ≤ u) (huv : u ≤ v)
-    (hv : v + 2 ≤ k.factorial) :
-    u.factorial * v.factorial ≠ k.factorial.factorial
+OMA.A108068Partial.greatest_excludes_nontrivial_factorial_index (hmain : IsGreatest (Set.range OMA.S_oeis_a108068.a) 6)
+  {k u v : ℕ} (hk : 3 ≤ k) (hu : 2 ≤ u) (huv : u ≤ v) (hv : v + 2 ≤ k.factorial) :
+  u.factorial * v.factorial ≠ k.factorial.factorial
 ```
 
-- `solutions_as_set` · line 142 · unverified · axioms unavailable
+- `OMA.A108068Partial.solutions_as_set` · line 141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma solutions_as_set (n : ℕ) :
-    (↑((range (n+1) ×ˢ range (n+1)).filter
-      (fun p => p.1.factorial * p.2.factorial = n)) : Set (ℕ × ℕ)) =
+OMA.A108068Partial.solutions_as_set (n : ℕ) :
+  ↑({p ∈ Finset.range (n + 1) ×ˢ Finset.range (n + 1) | p.1.factorial * p.2.factorial = n}) =
     {p | p.1.factorial * p.2.factorial = n}
 ```
 
-- `representations_finite` · line 149 · unverified · axioms unavailable
+- `OMA.A108068Partial.representations_finite` · line 149 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma representations_finite (n : ℕ) :
-    Set.Finite {p : ℕ × ℕ | p.1.factorial * p.2.factorial = n}
+OMA.A108068Partial.representations_finite (n : ℕ) : {p | p.1.factorial * p.2.factorial = n}.Finite
 ```
 
-- `representations_ncard` · line 154 · unverified · axioms unavailable
+- `OMA.A108068Partial.representations_ncard` · line 154 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma representations_ncard (n : ℕ) :
-    Set.ncard {p : ℕ × ℕ | p.1.factorial * p.2.factorial = n} = a n
+OMA.A108068Partial.representations_ncard (n : ℕ) :
+  {p | p.1.factorial * p.2.factorial = n}.ncard = OMA.S_oeis_a108068.a n
 ```
 
-- `greatest_iff_kane_global` · line 164 · unverified · axioms unavailable
+- `OMA.A108068Partial.greatest_iff_kane_global` · line 164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma greatest_iff_kane_global : IsGreatest (Set.range a) 6 ↔ kaneGlobalBound
+OMA.A108068Partial.greatest_iff_kane_global :
+  IsGreatest (Set.range OMA.S_oeis_a108068.a) 6 ↔ OMA.A108068Partial.kaneGlobalBound
 ```
 
 ### [`2026-12-09-02-Salvage.lean`](lean/2026-12-09-02-Salvage.lean)

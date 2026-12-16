@@ -1,0 +1,438 @@
+import Mathlib
+
+namespace Nonprimitive262802
+
+theorem split_common {x z : ℕ} (hx : 0 < x) (hxz : x < z) (hn : ¬x.Coprime z)
+    (hv : ∀ p : ℕ, p.Prime → p ∣ x → p ∣ z → padicValNat p x = padicValNat p z) :
+    ∃ g X Z : ℕ, 1 < g ∧ 0 < X ∧ X < Z ∧ x = g * X ∧ z = g * Z ∧
+      X.Coprime Z ∧ g.Coprime X ∧ g.Coprime Z := by
+  let g := x.gcd z
+  let X := x / g
+  let Z := z / g
+  have hg : 0 < g := Nat.gcd_pos_of_pos_left z hx
+  have hge : 1 < g := by
+    have hne : g ≠ 1 := hn
+    omega
+  have ex : x = g * X := (Nat.mul_div_cancel' (Nat.gcd_dvd_left x z)).symm
+  have ez : z = g * Z := (Nat.mul_div_cancel' (Nat.gcd_dvd_right x z)).symm
+  have hX : 0 < X := Nat.pos_of_ne_zero (fun h => by rw [h, mul_zero] at ex; omega)
+  have hXZ : X < Z := Nat.lt_of_mul_lt_mul_left (by rwa [← ex, ← ez] : g * X < g * Z)
+  have hZ := hX.trans hXZ
+  have hcop : X.Coprime Z := Nat.coprime_div_gcd_div_gcd hg
+  have both (p : ℕ) (hp : p.Prime) (hpg : p ∣ g) : p ∣ X ↔ p ∣ Z := by
+    let : Fact p.Prime := ⟨hp⟩
+    have h := hv p hp (hpg.trans (Nat.gcd_dvd_left x z)) (hpg.trans (Nat.gcd_dvd_right x z))
+    rw [ex, ez, padicValNat.mul hg.ne' hX.ne', padicValNat.mul hg.ne' hZ.ne'] at h
+    rw [dvd_iff_padicValNat_ne_zero hX.ne', dvd_iff_padicValNat_ne_zero hZ.ne',
+      Nat.add_left_cancel h]
+  refine ⟨g, X, Z, hge, hX, hXZ, ex, ez, hcop, Nat.coprime_of_dvd ?_, Nat.coprime_of_dvd ?_⟩
+  · intro p hp hpg hpx
+    exact hp.ne_one (Nat.eq_one_of_dvd_coprimes hcop hpx ((both p hp hpg).mp hpx))
+  · intro p hp hpg hpz
+    exact hp.ne_one (Nat.eq_one_of_dvd_coprimes hcop ((both p hp hpg).mpr hpz) hpz)
+
+theorem cancel_common {x z g X Z b c : ℕ} (hg : 1 < g) (ex : x = g * X)
+    (ez : z = g * Z) (cg : g.Coprime Z) (hb : 0 < b)
+    (eqn : x^(b+c) + (x+z)^b = z^c) :
+    ∃ H D : ℕ, g^c = H^b ∧ x+z = H*D ∧ x^b * X^c + D^b = Z^c ∧ g.Coprime D := by
+  have gc : 0 < g^c := Nat.pow_pos (by omega)
+  have ea : x^(b+c) = g^c * (x^b * X^c) := by rw [pow_add, ex, mul_pow g X c]; ring
+  have eb : z^c = g^c * Z^c := by rw [ez, mul_pow]
+  rw [ea, eb] at eqn
+  have div : g^c ∣ (x+z)^b := (Nat.dvd_add_iff_right (dvd_mul_right _ _)).mpr
+    (by rw [eqn]; exact dvd_mul_right _ _)
+  obtain ⟨K, hk⟩ := div
+  rw [hk, ← mul_add] at eqn
+  have ek := Nat.eq_of_mul_eq_mul_left gc eqn
+  have ck : g.Coprime K := by
+    apply Nat.coprime_of_dvd
+    intro p hp hpg hpk
+    have hpx : p ∣ x := hpg.trans ⟨X, ex⟩
+    have hpz : p ∣ Z^c := by
+      rw [← ek]
+      exact dvd_add (dvd_mul_of_dvd_left (hpx.trans (dvd_pow_self _ hb.ne')) _) hpk
+    exact hp.ne_one (Nat.eq_one_of_dvd_coprimes cg hpg (hp.dvd_of_dvd_pow hpz))
+  have hu : IsUnit (gcd (g^c) K) := Nat.isUnit_iff.mpr (ck.pow_left c).gcd_eq_one
+  obtain ⟨H, eh⟩ := exists_eq_pow_of_mul_eq_pow hu hk.symm
+  have hh : H^b ∣ (x+z)^b := by rw [← eh, hk]; exact dvd_mul_right _ _
+  obtain ⟨D, ed⟩ := (Nat.pow_dvd_pow_iff hb.ne').mp hh
+  have eD : K = D^b := by
+    apply Nat.eq_of_mul_eq_mul_left gc
+    rw [← hk, ed, mul_pow, eh]
+  rw [eD] at ek ck
+  exact ⟨H, D, eh, ed, ek, ck.of_dvd_right (dvd_pow_self D hb.ne')⟩
+
+theorem reduce_bases {g H x z X Z D b c : ℕ}
+    (hg : 1 < g) (ex : x = g * X) (ez : z = g * Z)
+    (hXZ : X < Z) (hb : 0 < b) (hbc : b < c)
+    (eh : g^c = H^b) (ed : x+z = H * D) :
+    ∃ w : ℕ, 1 < w ∧ g = w^(b / b.gcd c) ∧
+      X + Z = w^(c / b.gcd c - b / b.gcd c) * D ∧ D < Z := by
+  obtain ⟨w, ew, ehw⟩ := Nat.exists_eq_pow_of_pow_eq_pow (Or.inr hb.ne') eh
+  rw [Nat.gcd_comm c b] at ew ehw
+  have hw : 1 < w := by
+    by_contra! h
+    have hle := Nat.pow_le_pow_left h (b / b.gcd c)
+    rw [one_pow, ← ew] at hle
+    omega
+  have hrs : b / b.gcd c < c / b.gcd c := by
+    apply Nat.lt_of_mul_lt_mul_left (a := b.gcd c)
+    rwa [Nat.mul_div_cancel' (Nat.gcd_dvd_left ..), Nat.mul_div_cancel' (Nat.gcd_dvd_right ..)]
+  have ehg : H = g * w^(c / b.gcd c - b / b.gcd c) := by
+    rw [ew, ehw, ← pow_add, Nat.add_sub_of_le hrs.le]
+  rw [ex, ez, ← mul_add, ehg, mul_assoc] at ed
+  have er := Nat.eq_of_mul_eq_mul_left (show 0 < g by omega) ed
+  have hh := Nat.one_lt_pow (Nat.sub_pos_of_lt hrs).ne' hw
+  have low := Nat.mul_le_mul_right D (show 2 ≤ w^(c / b.gcd c - b / b.gcd c) by omega)
+  exact ⟨w, hw, ew, er, by omega⟩
+
+theorem power_gap {A B n : ℕ} (hab : A < B) (hn : 0 < n) :
+    A^n + B^(n-1) ≤ B^n := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
+  rw [Nat.succ_sub_one, pow_succ, pow_succ]
+  calc
+    _ ≤ B^k * A + B^k := Nat.add_le_add_right (Nat.mul_le_mul_right A
+      (Nat.pow_le_pow_left hab.le k)) _
+    _ = B^k * (A+1) := by ring
+    _ ≤ _ := Nat.mul_le_mul_left _ hab
+
+theorem root_gap {A Z D b c d s : ℕ} (hb : 0 < b) (hbc : b < c) (hd : 0 < d)
+    (hD : 0 < D) (hDZ : D < Z) (ec : c = s*d) (eqn : A^d + D^b = Z^c) :
+    c-b < s := by
+  have z1 : 1 < Z := by omega
+  have dd := Nat.pow_pos hD (n := b)
+  have hp : A^d < (Z^s)^d := by rw [← pow_mul, ← ec]; omega
+  have hab := (Nat.pow_lt_pow_iff_left hd.ne').mp hp
+  have gap := power_gap hab hd
+  have sub : s * (d-1) = c-s := by rw [Nat.mul_sub, ← ec, mul_one]
+  rw [← pow_mul, sub, ← pow_mul, ← ec] at gap
+  have small := Nat.pow_lt_pow_left hDZ hb.ne'
+  have hsub := (Nat.pow_lt_pow_iff_right z1).mp (show Z^(c-s) < Z^b by omega)
+  omega
+
+theorem exponent_gap {x X Z D b c : ℕ} (hb : 0 < b) (hbc : b < c)
+    (hD : 0 < D) (hDZ : D < Z) (eqn : x^b * X^c + D^b = Z^c) :
+    c-b < c / b.gcd c := by
+  apply root_gap (A := x^(b / b.gcd c) * X^(c / b.gcd c)) hb hbc
+    (Nat.gcd_pos_of_pos_left c hb) hD hDZ (Nat.div_mul_cancel (Nat.gcd_dvd_right b c)).symm
+  rwa [mul_pow, ← pow_mul, ← pow_mul, Nat.div_mul_cancel (Nat.gcd_dvd_left ..),
+    Nat.div_mul_cancel (Nat.gcd_dvd_right ..)]
+
+theorem root_interval {x X Z D b c : ℕ} (hb : 0 < b) (hbc : b < c)
+    (hD : 0 < D) (hDZ : D < Z) (eqn : x^b * X^c + D^b = Z^c) :
+    (Z-1)^c < x^b * X^c ∧ x^b * X^c < Z^c := by
+  have hZ : 0 < Z := hD.trans hDZ
+  have hg := power_gap (show Z-1 < Z by omega) (hb.trans hbc)
+  have sm := (Nat.pow_lt_pow_left hDZ hb.ne').trans_le
+    (Nat.pow_le_pow_right hZ (show b ≤ c-1 by omega))
+  have pos := Nat.pow_pos hD (n := b)
+  omega
+
+theorem exponent_divisor_bound {b c : ℕ} (hb : 0 < b) (hbc : b < c)
+    (gap : c-b < c / b.gcd c) : b.gcd c ≤ b / b.gcd c := by
+  let d := b.gcd c
+  let r := b / d
+  let s := c / d
+  have hd : 0 < d := Nat.gcd_pos_of_pos_left c hb
+  have er : d*r = b := Nat.mul_div_cancel' (Nat.gcd_dvd_left b c)
+  have es : d*s = c := Nat.mul_div_cancel' (Nat.gcd_dvd_right b c)
+  have hrs : r < s := Nat.lt_of_mul_lt_mul_left (a := d) (by omega)
+  have h := Nat.mul_le_mul_left (d-1) (show r+1 ≤ s from hrs)
+  rw [Nat.sub_mul, Nat.sub_mul, one_mul, one_mul, add_comm r, mul_add, mul_one, er, es] at h
+  change c-b < s at gap
+  change d ≤ r
+  omega
+
+theorem far_coprime {b c : ℕ} (hb : 0 < b) (hfar : 2*b ≤ c)
+    (gap : c-b < c / b.gcd c) : b.Coprime c := by
+  have hd := Nat.gcd_pos_of_pos_left c hb
+  by_contra hn
+  have h2 : 2 ≤ b.gcd c := by rw [Nat.coprime_iff_gcd_eq_one] at hn; omega
+  have ha := Nat.mul_le_mul_right (c / b.gcd c) h2
+  rw [Nat.mul_div_cancel' (Nat.gcd_dvd_right ..)] at ha
+  omega
+
+theorem base_bound {x X Z D b c : ℕ} (hx : 1 < x) (hb : 0 < b) (hbc : b < c)
+    (hD : 0 < D) (hDZ : D < Z) (eqn : x^b * X^c + D^b = Z^c) : Z ≤ x * X := by
+  have h := (root_interval hb hbc hD hDZ eqn).1
+  have he := Nat.mul_le_mul_right (X^c) (Nat.pow_lt_pow_right hx hbc).le
+  rw [← mul_pow] at he
+  have := (Nat.pow_lt_pow_iff_left (hb.trans hbc).ne').mp (h.trans_le he)
+  omega
+
+structure Reduced (x z b c : ℕ) where
+  g : ℕ
+  X : ℕ
+  Z : ℕ
+  w : ℕ
+  D : ℕ
+  hg : 1 < g
+  hX : 0 < X
+  hXZ : X < Z
+  hw : 1 < w
+  hD : 0 < D
+  hDZ : D < Z
+  ex : x = g * X
+  ez : z = g * Z
+  cop : X.Coprime Z
+  cgx : g.Coprime X
+  cgz : g.Coprime Z
+  cgd : g.Coprime D
+  eg : g = w^(b / b.gcd c)
+  sum : X+Z = w^(c / b.gcd c - b / b.gcd c) * D
+  eqn : x^b * X^c + D^b = Z^c
+  hb : 0 < b
+  hbc : b < c
+
+theorem normalize_solution {x z b c : ℕ} (hx : 0 < x) (hxz : x < z)
+    (hb : 0 < b) (hbc : b < c) (hn : ¬x.Coprime z)
+    (hv : ∀ p : ℕ, p.Prime → p ∣ x → p ∣ z → padicValNat p x = padicValNat p z)
+    (eqn : x^(b+c) + (x+z)^b = z^c) : Nonempty (Reduced x z b c) := by
+  obtain ⟨g, X, Z, hg, hX, hXZ, ex, ez, cop, cgx, cgz⟩ := split_common hx hxz hn hv
+  obtain ⟨H, D, eh, ed, e, cgd⟩ := cancel_common hg ex ez cgz hb eqn
+  obtain ⟨w, hw, eg, es, hDZ⟩ := reduce_bases hg ex ez hXZ hb hbc eh ed
+  have hD : 0 < D := Nat.pos_of_ne_zero (by intro h; rw [h, mul_zero] at ed; omega)
+  exact ⟨⟨g, X, Z, w, D, hg, hX, hXZ, hw, hD, hDZ, ex, ez, cop, cgx, cgz, cgd,
+    eg, es, e, hb, hbc⟩⟩
+
+namespace Reduced
+
+variable {x z b c : ℕ} (R : Reduced x z b c)
+
+include R in
+theorem gap : c-b < c / b.gcd c :=
+  exponent_gap R.hb R.hbc R.hD R.hDZ R.eqn
+
+include R in
+theorem x_large : 1 < x :=
+  R.hg.trans_le (Nat.le_of_dvd (by rw [R.ex]; exact Nat.mul_pos (by have := R.hg; omega) R.hX)
+    ⟨R.X, R.ex⟩)
+
+include R in
+theorem z_bound : z ≤ x^2 := by
+  have h := Nat.mul_le_mul_left R.g (base_bound R.x_large R.hb R.hbc R.hD R.hDZ R.eqn)
+  rwa [← R.ez, mul_left_comm, ← R.ex, ← sq] at h
+
+theorem sum_power : x+z = R.w^(c / b.gcd c) * R.D := by
+  have hrs : b / b.gcd c < c / b.gcd c := by
+    apply Nat.lt_of_mul_lt_mul_left (a := b.gcd c)
+    rw [Nat.mul_div_cancel' (Nat.gcd_dvd_left ..), Nat.mul_div_cancel' (Nat.gcd_dvd_right ..)]
+    exact R.hbc
+  refine (congrArg₂ (· + ·) R.ex R.ez).trans ?_
+  rw [← mul_add, R.sum, R.eg, ← mul_assoc, ← pow_add, Nat.add_sub_of_le hrs.le]
+
+include R in
+theorem exponent_sizes :
+    2^(b / b.gcd c) ≤ x ∧ 2^(c / b.gcd c) ≤ x + x^2 ∧ b.gcd c ≤ b / b.gcd c := by
+  have h1 := Nat.pow_le_pow_left (show 2 ≤ R.w from R.hw) (b / b.gcd c)
+  rw [← R.eg] at h1
+  have h2 := Nat.pow_le_pow_left (show 2 ≤ R.w from R.hw) (c / b.gcd c)
+  have h3 := Nat.le_mul_of_pos_right (R.w^(c / b.gcd c)) R.hD
+  rw [← R.sum_power] at h3
+  exact ⟨h1.trans ((Nat.le_mul_of_pos_right R.g R.hX).trans R.ex.ge),
+    (h2.trans h3).trans (Nat.add_le_add_left R.z_bound _),
+    exponent_divisor_bound R.hb R.hbc R.gap⟩
+
+theorem wide_sizes (hfar : 2*b ≤ c) :
+    R.g = R.w^b ∧ R.g ≤ R.X + R.Z ∧ (R.Z-1)^2 < R.g * R.X^3 := by
+  have hd := (far_coprime R.hb hfar R.gap).gcd_eq_one
+  have he := R.eg
+  have es := R.sum
+  rw [hd, Nat.div_one] at he
+  rw [hd, Nat.div_one, Nat.div_one] at es
+  refine ⟨he, ?_, ?_⟩
+  · rw [he, es]
+    exact (Nat.pow_le_pow_right (by have := R.hw; omega) (show b ≤ c-b by omega)).trans
+      (Nat.le_mul_of_pos_right _ R.hD)
+  have hr := (root_interval R.hb R.hbc R.hD R.hDZ R.eqn).1
+  have h2 := Nat.pow_lt_pow_left hr (by decide : 2 ≠ 0)
+  rw [← pow_mul, mul_pow, ← pow_mul, ← pow_mul, mul_comm b 2] at h2
+  have le := Nat.pow_le_pow_right (show 0 < x by have := R.x_large; omega) hfar
+  have h := h2.trans_le (Nat.mul_le_mul_right _ le)
+  rw [mul_comm c 2, pow_mul, pow_mul R.X, ← mul_pow] at h
+  have hp := (Nat.pow_lt_pow_iff_left (R.hb.trans R.hbc).ne').mp h
+  exact hp.trans_eq (by rw [congrArg (· * R.X^2) R.ex]; ring)
+
+theorem wide_bound (hfar : 2*b ≤ c) : R.g < R.X^3 + 2*R.X + 2 := by
+  obtain ⟨_, hsum, hsq⟩ := R.wide_sizes hfar
+  by_contra! h
+  have hz := R.hXZ
+  have low := Nat.pow_le_pow_left (show R.g - (R.X+1) ≤ R.Z-1 by omega) 2
+  have hg : R.g = R.g - (R.X+1) + (R.X+1) := by omega
+  have hh := Nat.mul_le_mul_left R.g h
+  have hsq' := low.trans_lt hsq
+  generalize R.g - (R.X+1) = u at hg hsq'
+  rw [hg] at hh hsq'
+  nlinarith only [hh, hsq', sq_nonneg (R.X+1)]
+
+theorem wide_nonproportional (hfar : 2*b ≤ c) (h1 : b = 1 → ¬ x ∣ z) :
+    1 < R.X := by
+  by_contra! h
+  have hx := R.hX
+  have e : R.X = 1 := by omega
+  obtain ⟨he, hsum, hsq⟩ := R.wide_sizes hfar
+  rw [e] at hsum hsq
+  simp only [one_pow, mul_one] at hsq
+  have h3 : R.g ≤ 3 := by
+    by_contra! h4
+    have hz : 2 ≤ R.Z-1 := by omega
+    have le := Nat.mul_le_mul_left (R.Z-1) hz
+    rw [← sq] at le
+    omega
+  have hb := R.hb
+  have b1 : b = 1 := by
+    by_contra hn
+    have h4 := (Nat.pow_le_pow_left (show 2 ≤ R.w from R.hw) 2).trans
+      (Nat.pow_le_pow_right (show 0 < R.w by have := R.hw; omega) (show 2 ≤ b by omega))
+    rw [← he] at h4
+    omega
+  apply h1 b1
+  have ex := R.ex
+  rw [e, mul_one] at ex
+  exact ⟨R.Z, R.ez.trans (congrArg (· * R.Z) ex.symm)⟩
+
+end Reduced
+
+theorem quadratic_truncation {A : Type*} [CommRing A] {t : A} (ht : t^3 = 0) (b : ℕ) :
+    (1+t)^b = 1 + b*t + (b.choose 2 : A)*t^2 := by
+  induction b with
+  | zero => simp
+  | succ b ih =>
+    rw [pow_succ, ih, Nat.choose_succ_succ b 1, Nat.choose_one_right]
+    push_cast
+    linear_combination (b.choose 2 : A) * ht
+
+theorem triangle_square (b : ℕ) : b.choose 2 + (b+1).choose 2 = b^2 := by
+  induction b with
+  | zero => decide
+  | succ b ih =>
+    rw [Nat.choose_succ_succ (b+1) 1, Nat.choose_one_right]
+    rw [Nat.choose_succ_succ b 1, Nat.choose_one_right] at ih ⊢
+    nlinarith only [ih]
+
+theorem consecutive_identity {A : Type*} [CommRing A] {x z : A} {b : ℕ}
+    (hb : 0 < b) (hu : IsUnit z) (hx : x^3 = 0)
+    (eqn : x^(b+(b+1)) + (x+z)^b = z^(b+1)) :
+    z + ((b+1).choose 2 : A)*x^2 = 1 + b*x := by
+  obtain ⟨v, hv⟩ := hu.exists_right_inv
+  let t := x*v
+  have xt : x = z*t := by dsimp [t]; rw [mul_left_comm, hv, mul_one]
+  have ht : t^3 = 0 := by dsimp [t]; rw [mul_pow, hx, zero_mul]
+  have high : x^(b+(b+1)) = 0 := by
+    obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (show 3 ≤ b+(b+1) by omega)
+    rw [hk, pow_add, hx, zero_mul]
+  have ze : z = 1 + b*t + (b.choose 2 : A)*t^2 := by
+    rw [← quadratic_truncation ht b]
+    apply (hu.pow b).mul_left_cancel
+    rw [← pow_succ, ← mul_pow, mul_add, mul_one, ← xt, add_comm z]
+    simpa only [high, zero_add] using eqn.symm
+  have xe : x = t + b*t^2 := by
+    rw [xt, ze]
+    linear_combination (b.choose 2 : A) * ht
+  have xx : x^2 = t^2 := by
+    rw [xe]
+    linear_combination (2*(b:A) + (b:A)^2*t) * ht
+  have cc : (b.choose 2 : A) + ((b+1).choose 2 : A) = (b:A)^2 := by
+    rw [← Nat.cast_add, triangle_square, Nat.cast_pow]
+  rw [xx, xe, ze]
+  linear_combination t^2 * cc
+
+theorem consecutive_mod {x z X b : ℕ} (hb : 0 < b) (div : X ∣ x)
+    (cop : z.Coprime X) (eqn : x^(b+(b+1)) + (x+z)^b = z^(b+1)) :
+    z + (b+1).choose 2 * x^2 ≡ 1 + b*x [MOD X^3] := by
+  have hu := (ZMod.isUnit_iff_coprime z (X^3)).mpr (cop.pow_right 3)
+  have hx : (x : ZMod (X^3))^3 = 0 := by
+    rw [← Nat.cast_pow, ZMod.natCast_eq_zero_iff]
+    exact pow_dvd_pow_of_dvd div 3
+  apply (ZMod.natCast_eq_natCast_iff ..).mp
+  push_cast
+  apply consecutive_identity hb hu hx
+  exact_mod_cast congrArg (fun k : ℕ => (k : ZMod (X^3))) eqn
+
+theorem consecutive_size {x z X g b : ℕ} (hx : 1 < x) (hxz : x < z)
+    (hz : z ≤ x^2) (ex : x = g*X)
+    (hm : z + (b+1).choose 2 * x^2 ≡ 1 + b*x [MOD X^3]) :
+    X < ((b+1).choose 2 + 1) * g^2 := by
+  have bc : b ≤ (b+1).choose 2 := by
+    rw [Nat.choose_succ_succ b 1, Nat.choose_one_right]
+    omega
+  have hsm := Nat.mul_le_mul bc (show x ≤ x^2 by nlinarith)
+  have pos : 1 + b*x < z + (b+1).choose 2 * x^2 := by omega
+  have div := (Nat.modEq_iff_dvd' pos.le).mp hm.symm
+  have le := Nat.le_of_dvd (Nat.sub_pos_of_lt pos) div
+  have h : X^3 < x^2 + (b+1).choose 2 * x^2 := by omega
+  apply Nat.lt_of_mul_lt_mul_right (a := X^2)
+  calc
+    _ = X^3 := by ring
+    _ < _ := h
+    _ = _ := by rw [ex]; ring
+
+theorem Reduced.consecutive_bound {x z b : ℕ} (R : Reduced x z b (b+1))
+    (eqn : x^(b+(b+1)) + (x+z)^b = z^(b+1)) :
+    R.X < ((b+1).choose 2 + 1) * R.g^2 := by
+  have cop : z.Coprime R.X :=
+    (congrArg (fun m => Nat.Coprime m R.X) R.ez).mpr (R.cgx.mul_left R.cop.symm)
+  have div : R.X ∣ x := ⟨R.g, R.ex.trans (mul_comm ..)⟩
+  have hlt := Nat.mul_lt_mul_of_pos_left R.hXZ (show 0 < R.g from Nat.lt_trans Nat.zero_lt_one R.hg)
+  exact consecutive_size R.x_large (R.ex.trans_lt (hlt.trans_eq R.ez.symm))
+    R.z_bound R.ex (consecutive_mod R.hb div cop eqn)
+
+theorem cube_sum_divisor {w X Z D : ℕ} (sum : X+Z = w*D)
+    (eqn : w^4 * X^5 + D^2 = Z^3) : w ∣ D^2 + X^3 := by
+  have div : w ∣ Z^3 + X^3 := by
+    refine dvd_trans (show w ∣ X+Z from ⟨D, sum⟩) ?_
+    have h : (X:ℤ)+Z ∣ (Z:ℤ)^3 + X^3 := ⟨(Z:ℤ)^2 - Z*X + X^2, by ring⟩
+    exact_mod_cast h
+  rw [← eqn, add_assoc] at div
+  exact (Nat.dvd_add_iff_right (dvd_mul_of_dvd_left (dvd_pow_self w
+    (by decide : 4 ≠ 0)) _)).mpr div
+
+theorem small_cube_exclusion {w Z D : ℕ} (hw : 1 < w) (hd : 0 < D)
+    (sum : 1+Z = w*D) (eqn : w^4 + D^2 = Z^3)
+    (est : (Z-1)^3 < w^4) : False := by
+  have div := cube_sum_divisor (X := 1) sum (by simpa using eqn)
+  simp only [one_pow] at div
+  have le := Nat.le_of_dvd (by omega) div
+  have h : (D-1)^3 < w := by
+    apply Nat.lt_of_mul_lt_mul_left (a := w^3)
+    rw [← mul_pow, ← pow_succ]
+    have low : w * (D-1) ≤ Z-1 := by rw [Nat.mul_sub, mul_one]; omega
+    exact (Nat.pow_le_pow_left low 3).trans_lt est
+  have d3 : D ≤ 3 := by
+    by_contra! h4
+    obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (show 4 ≤ D from h4)
+    rw [hk, show 4+k-1 = 3+k by omega] at h
+    rw [hk] at le
+    nlinarith only [h, le, Nat.zero_le k, Nat.zero_le (k^2), Nat.zero_le (k^3)]
+  have w10 : w ≤ 10 := by have := Nat.pow_le_pow_left d3 2; omega
+  have table : ∀ i : Fin 11, ∀ j : Fin 4, 1 < i.val → 0 < j.val →
+      i.val^4 + j.val^2 ≠ (i.val*j.val-1)^3 := by decide +kernel
+  apply table ⟨w, by omega⟩ ⟨D, by omega⟩ hw hd
+  change w^4 + D^2 = (w*D-1)^3
+  rwa [← sum, Nat.add_sub_cancel_left]
+
+theorem Reduced.two_three {x z : ℕ} (R : Reduced x z 2 3) : 1 < R.X := by
+  by_contra! h
+  have hx := R.hX
+  have he : R.X = 1 := by omega
+  have eg : R.g = R.w^2 := R.eg
+  have es : R.X + R.Z = R.w^1 * R.D := R.sum
+  have eqn := R.eqn
+  have est := (root_interval R.hb R.hbc R.hD R.hDZ R.eqn).1
+  have ex := R.ex
+  rw [he, eg, mul_one] at ex
+  rw [he, pow_one] at es
+  have hpow : x^2 * R.X^3 = R.w^4 := by
+    rw [he, one_pow, mul_one]
+    exact (congrArg (· ^ 2) ex).trans (by ring)
+  rw [hpow] at eqn est
+  exact small_cube_exclusion R.hw R.hD es eqn est
+
+theorem Reduced.not_proportional_two {x z c : ℕ} (R : Reduced x z 2 c) :
+    1 < R.X := by
+  have hc := R.hbc
+  by_cases h : c = 3
+  · subst c
+    exact R.two_three
+  exact R.wide_nonproportional (by omega) (by intro h; omega)
+

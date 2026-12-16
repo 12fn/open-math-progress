@@ -34,4 +34,8 @@ No surviving summary.
 
 ## Lemma index
 
-No Lean declarations published.
+No separate attempt declarations.
+
+## Beaten and unfiled work
+
+- [`oeis-a271578.lean`](unfiled/oeis-a271578.lean) · unfiled · Proof attempt for A271578: Magic sums of 4 X 4 magic squares composed of primes. · `type_of% @OMA.S_oeis_a271578.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

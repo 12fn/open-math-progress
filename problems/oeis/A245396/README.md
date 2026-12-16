@@ -62,3 +62,7 @@ inequality `p_{n+1}^n < p_n^(n+1)`.
 ```lean
 firoozbakht_iff_nat (a b n : ℕ) (ha : 0 < a) (hn : 1 ≤ n) : ↑b < ↑a ^ (1 + 1 / ↑n) ↔ b ^ n < a ^ (n + 1)
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a245396.lean`](unfiled/oeis-a245396.lean) · unfiled · Proof attempt for A245396: Largest prime not exceeding prime(n)^(1 + 1/n). · `type_of% @OMA.S_oeis_a245396.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

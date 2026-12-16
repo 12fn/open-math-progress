@@ -42,3 +42,7 @@ DEAD END: Sun's conjecture as stated; no step is finite. 24n + 4 = 3(2x+1)^2 + 9
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a254661.lean`](unfiled/oeis-a254661.lean) · unfiled · Proof attempt for A254661: Number of ways to write n as the sum of a triangular number, an even square and a second pentagonal number. · `type_of% @OMA.S_oeis_a254661.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

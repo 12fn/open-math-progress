@@ -64,3 +64,7 @@ WolstenholmeConverse.centralBinom_succ_eq (m : ℕ) : (m + 1).centralBinom = 2 *
 WolstenholmeConverse.converse_of_main (main : ∀ (n : ℕ), 3 < n → (OMA.S_oeis_a246133.a n = 0 ↔ Nat.Prime n)) (n : ℕ)
   (hn : 1 < n) (h : (2 * n - 1).choose (n - 1) ≡ 1 [MOD n ^ 3]) : Nat.Prime n
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a246133.lean`](unfiled/oeis-a246133.lean) · unfiled · Proof attempt for A246133: a(n) = (binomial(2n, n) - 2) mod n^3. · `type_of% @OMA.S_oeis_a246133.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

@@ -1,0 +1,17 @@
+import Mathlib
+open Polynomial
+#check Complex.mul_conj
+#check Polynomial.coeff_C_mul
+#check Polynomial.coeff_sum_range_X_pow
+#check Polynomial.coeff_sum_C_mul_X_pow
+#check Polynomial.as_sum_range_C_mul_X_pow'
+#check Finset.sum_le_sum_of_subset_of_nonneg
+#check Finset.sum_antidiagonal_le_sum_range_succ
+#check Finset.sum_antidiagonal_eq_sum_range_succ
+#check Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+#check Finset.sum_le_sum_of_inj
+#check Finset.single_le_sum
+#check Polynomial.gaussNorm
+#check Polynomial.coeff_le_gaussNorm
+#check Polynomial.gaussNorm_mul_le
+#check Polynomial.coeff_mul_X_pow'

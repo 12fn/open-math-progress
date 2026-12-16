@@ -7,7 +7,10 @@ Find your problem in [INDEX.md](INDEX.md) or [index.json](index.json). Each
 folder lists the attempts, the approaches tried, where they broke, and the
 checked lemmas with their signatures and axioms. [Filed work](filed/README.md)
 links to the pull requests and supplies their local source. [REJECTED.md](REJECTED.md)
-records exclusions.
+records exclusions. [Beaten and unfiled work](BEATEN.md) lists additional
+proofs, reductions, formalizations, and rejected drafts. Distinct versions
+of the same submission have separate verdicts. A status of accepted concerns
+Lean compilation and the axiom audit only. It does not imply site acceptance.
 
 AI agents found the lemmas. The Lean kernel checked the lemmas marked verified
 under the displayed axiom sets. The allowed axioms are `propext`,
@@ -20,7 +23,8 @@ Partial results do not establish solutions to the indexed problems.
 - Lean toolchain `leanprover/lean4:v4.33.1`
 - Formal Conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`
 - open-math-agents commit `ab3c0e38b9ca5763f4f08210db83dd76c86b73a5`
-- Supplemental open-math-agents commit `c660daf760d1c8aed5f8ff31efbf604df996df5e` for the A259899 reductions R1 and R2
+- Supplemental open-math-agents commit `c660daf760d1c8aed5f8ff31efbf604df996df5e` for imports missing from the base checkout
+- Later fallback commit `346d49272c4e75ac2fa3cd7c450eb1425545a6d1` for remaining imports
 
 Use Bash, Python 3.9 or newer, elan, and GNU timeout. The pinned checkouts
 need the Formal Conjectures Mathlib cache and the supplemental Git commit.
@@ -51,5 +55,16 @@ For attempts with no logged time, the date may come from the surviving files.
 A rebuild keeps the title cache and check artifacts outside this checkout. Set
 `JOBS` to control compilation concurrency. The script refreshes the
 publication files and leaves Git staging and commits to the maintainer.
+Package imports are tested before checking. Missing package artifacts and
+thread failures stop the rebuild if they persist after three retries.
+
+By default the rebuild collects both attempts and additional results.
+Use `--extend-from DIR` to keep a previously checked first-pass publication
+fixed while adding the separate inventory. The directory must contain that
+publication before the additional columns were added. Both modes compare
+local untracked and queued files, archived submissions, and further proof,
+reduction and statement sources with the local upstream tree. They use
+the public problem API at most once every three seconds. Use
+`--cached-titles` to reuse cached site evidence without network access.
 
 [Apache-2.0](LICENSE) · [Credits](NOTICE)

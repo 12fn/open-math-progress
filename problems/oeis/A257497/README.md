@@ -81,3 +81,7 @@ OMA.S_oeis_a257497.infinite_twin_primes_of_a257497
           (OMA.S_oeis_a257497.a n = 1 → n ∈ {1, 54, 84, 87, 109, 174, 252, 344, 1234, 1439, 2924})) :
   {p | Nat.Prime p ∧ Nat.Prime (p + 2)}.Infinite
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a257497.lean`](unfiled/oeis-a257497.lean) · unfiled · Proof attempt for A257497: Number of ordered ways to write n as the sum of a term of A257121 and a positive generalized pentagonal number. · `type_of% @OMA.S_oeis_a257497.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

@@ -1467,3 +1467,7 @@ Wannerer.Data.conjecture_of_h3.{u_1} {n : ℕ} {A : Type u_1} [CommRing A] [Alge
       x * D.part (n - 1, ↑C₀) * D.word (List.ofFn C) = 0 →
         0 ≤ D.χ (D.σ x * x * D.word (List.ofFn C)) ∧ (D.χ (D.σ x * x * D.word (List.ofFn C)) = 0 ↔ x = 0)
 ```
+
+## Beaten and unfiled work
+
+- [`arxiv-2504.16678.R1.H3.lean`](unfiled/arxiv-2504.16678.R1.H3.lean) · unfiled · Proof attempt for arxiv-2504.16678.R1.H3 · `OMA.R_arxiv_2504_16678_R1.H3` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

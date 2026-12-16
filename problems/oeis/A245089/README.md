@@ -38,62 +38,55 @@ The Lean lemmas verify the reduction to a zero in the residue field and the canc
 
 - 2026-12-09T12:51:25Z · released · 5m
 
-**Lean files.** [`lookup.lean`](lean/unverified/lookup.lean), [`Salvage.lean`](lean/Salvage.lean)
+**Lean files.** [`lookup.lean`](lean/lookup.lean), [`Salvage.lean`](lean/Salvage.lean)
 
 ## Lemma index
 
-### [`lookup.lean`](lean/unverified/lookup.lean)
+### [`lookup.lean`](lean/lookup.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `denominator_coprime_of_dvd_num` · line 5 · unverified · axioms unavailable
+- `A245089.denominator_coprime_of_dvd_num` · line 5 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem denominator_coprime_of_dvd_num {p : ℕ} {b : ℚ}
-    (h : (p : ℤ) ∣ b.num) : p.Coprime b.den
+A245089.denominator_coprime_of_dvd_num {p : ℕ} {b : ℚ} (h : ↑p ∣ b.num) : p.Coprime b.den
 ```
 
-- `dvd_num_iff_zero_residue` · line 9 · unverified · axioms unavailable
+- `A245089.dvd_num_iff_zero_residue` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dvd_num_iff_zero_residue {p : ℕ} [hp : Fact p.Prime] (b : ℚ) :
-    (p : ℤ) ∣ b.num ↔ (b.den : ZMod p) ≠ 0 ∧
-      (b.num : ZMod p) / (b.den : ZMod p) = 0
+A245089.dvd_num_iff_zero_residue {p : ℕ} [hp : Fact (Nat.Prime p)] (b : ℚ) :
+  ↑p ∣ b.num ↔ ↑b.den ≠ 0 ∧ ↑b.num / ↑b.den = 0
 ```
 
-- `cube_dvd_sub_one_of_congruence` · line 21 · unverified · axioms unavailable
+- `A245089.cube_dvd_sub_one_of_congruence` · line 20 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cube_dvd_sub_one_of_congruence {p : ℕ} (hp : p.Prime) (h3 : 3 < p)
-    (b : ℚ) (t ε : ℤ) (hb : (p : ℤ) ∣ b.num)
-    (h : 6 * (b.den : ℤ) * (t - 1) ≡ (p : ℤ)^2 * ε * b.num [ZMOD (p : ℤ)^3]) :
-    (p : ℤ)^3 ∣ t - 1
+A245089.cube_dvd_sub_one_of_congruence {p : ℕ} (hp : Nat.Prime p) (h3 : 3 < p) (b : ℚ) (t ε : ℤ) (hb : ↑p ∣ b.num)
+  (h : 6 * ↑b.den * (t - 1) ≡ ↑p ^ 2 * ε * b.num [ZMOD ↑p ^ 3]) : ↑p ^ 3 ∣ t - 1
 ```
 
-- `unbounded_zero_residues` · line 40 · unverified · axioms unavailable
+- `A245089.unbounded_zero_residues` · line 40 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem unbounded_zero_residues
-    (h : Set.Infinite {p : ℕ | p.Prime ∧ 3 < p ∧ (p : ℤ) ∣ (bernAtThird p).num})
-    (N : ℕ) : ∃ p > N, ∃ _hp : Fact p.Prime, 3 < p ∧
-      ((bernAtThird p).den : ZMod p) ≠ 0 ∧
-      ((bernAtThird p).num : ZMod p) / ((bernAtThird p).den : ZMod p) = 0
+A245089.unbounded_zero_residues (h : {p | Nat.Prime p ∧ 3 < p ∧ ↑p ∣ (A245089.bernAtThird p).num}.Infinite) (N : ℕ) :
+  ∃ p > N,
+    ∃ (_hp : Fact (Nat.Prime p)),
+      3 < p ∧ ↑(A245089.bernAtThird p).den ≠ 0 ∧ ↑(A245089.bernAtThird p).num / ↑(A245089.bernAtThird p).den = 0
 ```
 
-- `infinitely_many_cubic_of_congruence` · line 53 · unverified · axioms unavailable
+- `A245089.infinitely_many_cubic_of_congruence` · line 52 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem infinitely_many_cubic_of_congruence
-    (hSun : ∀ p : ℕ, p.Prime → 3 < p →
-      6 * ((bernAtThird p).den : ℤ) * (centralTrinomial p - 1) ≡
-        (p : ℤ)^2 * (if p % 3 = 1 then 1 else -1) * (bernAtThird p).num
-          [ZMOD (p : ℤ)^3])
-    (h : Set.Infinite {p : ℕ | p.Prime ∧ 3 < p ∧ (p : ℤ) ∣ (bernAtThird p).num}) :
-    Set.Infinite {p : ℕ | p.Prime ∧ 3 < p ∧ (p : ℤ)^3 ∣ centralTrinomial p - 1}
+A245089.infinitely_many_cubic_of_congruence
+  (hSun :
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        3 < p →
+          6 * ↑(A245089.bernAtThird p).den * (A245089.centralTrinomial p - 1) ≡
+            (↑p ^ 2 * if p % 3 = 1 then 1 else -1) * (A245089.bernAtThird p).num [ZMOD ↑p ^ 3])
+  (h : {p | Nat.Prime p ∧ 3 < p ∧ ↑p ∣ (A245089.bernAtThird p).num}.Infinite) :
+  {p | Nat.Prime p ∧ 3 < p ∧ ↑p ^ 3 ∣ A245089.centralTrinomial p - 1}.Infinite
 ```
 
 ### [`Salvage.lean`](lean/Salvage.lean)
@@ -142,3 +135,7 @@ A245089.infinitely_many_cubic_of_congruence
   (h : {p | Nat.Prime p ∧ 3 < p ∧ ↑p ∣ (A245089.bernAtThird p).num}.Infinite) :
   {p | Nat.Prime p ∧ 3 < p ∧ ↑p ^ 3 ∣ A245089.centralTrinomial p - 1}.Infinite
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a245089.lean`](unfiled/oeis-a245089.lean) · unfiled · Proof attempt for A245089: The unique integer r with |r| < prime(n)/2 such that B{prime(n)-2}(1/3) == r (mod prime(n)), where Bm(x) denotes the Bernoulli pol · `type_of% @OMA.S_oeis_a245089.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

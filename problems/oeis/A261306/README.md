@@ -664,3 +664,7 @@ theorem prime_of_large_reset {z e : ℕ} (hz : 1 ≤ z) (ha : a z = 0) (he : z <
     (hx : ∀ i, z < i → i < e → 0 < a i) (h0 : a e = 0)
     (h : 1352 * 4^(jumps (z+1) (e-(z+1))) ≤ Y z) : (6*e+5).Prime
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a261306.lean`](unfiled/oeis-a261306.lean) · unfiled · Proof attempt for A261306: a(n+1) = abs((n) - gcd(a(n), 6*n+5)), a(1) = 1. · `type_of% @OMA.S_oeis_a261306.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

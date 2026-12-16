@@ -55,7 +55,7 @@ further collision, including exact equality between disjoint intervals.
 
 - 2026-12-13T09:18:58Z · released · 6m
 
-**Lean files.** [`check.lean`](lean/unverified/check.lean), [`Salvage.lean`](lean/Salvage.lean), [`verify.lean`](lean/unverified/verify.lean)
+**Lean files.** [`check.lean`](lean/unverified/check.lean), [`Salvage.lean`](lean/Salvage.lean), [`verify.lean`](lean/verify.lean)
 
 ## Lemma index
 
@@ -65,7 +65,7 @@ further collision, including exact equality between disjoint intervals.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Finset.sum_Icc_eq_sum_range`
 
 No named theorems or lemmas found.
 
@@ -236,173 +236,173 @@ A261993.count_iff_classification :
   (∀ (n : ℕ), 18 < n → OMA.S_oeis_a261993.a n = n * (n - 1) / 2 - 2) ↔ A261993.Classification
 ```
 
-### [`verify.lean`](lean/unverified/verify.lean)
+### [`verify.lean`](lean/verify.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `mem_dom` · line 33 · unverified · axioms unavailable
+- `A261993.mem_dom` · line 33 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_dom {m n j k : ℕ} : (j,k) ∈ dom m n ↔ m ≤ j ∧ j ≤ k ∧ k ≤ n
+A261993.mem_dom {m n j k : ℕ} : (j, k) ∈ A261993.dom m n ↔ m ≤ j ∧ j ≤ k ∧ k ≤ n
 ```
 
-- `ico` · line 37 · unverified · axioms unavailable
+- `A261993.ico` · line 37 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ico (j k : ℕ) : Icc j k = Ico j (k + 1)
+A261993.ico (j k : ℕ) : Finset.Icc j k = Finset.Ico j (k + 1)
 ```
 
-- `card_dom` · line 42 · unverified · axioms unavailable
+- `A261993.card_dom` · line 42 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_dom (n : ℕ) (h : 18 < n) : (dom 2 n).card = n * (n-1) / 2
+A261993.card_dom (n : ℕ) (h : 18 < n) : (A261993.dom 2 n).card = n * (n - 1) / 2
 ```
 
-- `card_reps` · line 68 · unverified · axioms unavailable
+- `A261993.card_reps` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma card_reps (n : ℕ) (h : 18 < n) : (reps n).card = n * (n-1) / 2 - 2
+A261993.card_reps (n : ℕ) (h : 18 < n) : (A261993.reps n).card = n * (n - 1) / 2 - 2
 ```
 
-- `term1` · line 80 · unverified · axioms unavailable
+- `A261993.term1` · line 80 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma term1 : term 1 = 1
+A261993.term1 : A261993.term 1 = 1
 ```
 
-- `term18` · line 83 · unverified · axioms unavailable
+- `A261993.term18` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma term18 : term 18 = 1/60
+A261993.term18 : A261993.term 18 = 1 / 60
 ```
 
-- `sum25` · line 90 · unverified · axioms unavailable
+- `A261993.sum25` · line 90 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum25 : S (2,5) = 61/60
+A261993.sum25 : A261993.S (2, 5) = 61 / 60
 ```
 
-- `sum55` · line 96 · unverified · axioms unavailable
+- `A261993.sum55` · line 96 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum55 : S (5,5) = S (2,6) - 1
+A261993.sum55 : A261993.S (5, 5) = A261993.S (2, 6) - 1
 ```
 
-- `sum1818` · line 108 · unverified · axioms unavailable
+- `A261993.sum1818` · line 108 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum1818 : S (18,18) = S (2,5) - 1
+A261993.sum1818 : A261993.S (18, 18) = A261993.S (2, 5) - 1
 ```
 
-- `sum618` · line 112 · unverified · axioms unavailable
+- `A261993.sum618` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum618 : S (6,18) = S (2,17) - 1
+A261993.sum618 : A261993.S (6, 18) = A261993.S (2, 17) - 1
 ```
 
-- `sum1k` · line 122 · unverified · axioms unavailable
+- `A261993.sum1k` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum1k (k : ℕ) (hk : 2 ≤ k) : S (1,k) = S (2,k) + 1
+A261993.sum1k (k : ℕ) (hk : 2 ≤ k) : A261993.S (1, k) = A261993.S (2, k) + 1
 ```
 
-- `two_mem` · line 134 · unverified · axioms unavailable
+- `A261993.two_mem` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_mem {n k : ℕ} (hk : 2 ≤ k) (hkn : k ≤ n) : (2,k) ∈ reps n
+A261993.two_mem {n k : ℕ} (hk : 2 ≤ k) (hkn : k ≤ n) : (2, k) ∈ A261993.reps n
 ```
 
-- `represent` · line 137 · unverified · axioms unavailable
+- `A261993.represent` · line 137 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma represent {n : ℕ} (hn : 18 < n) {p : Pair} (hp : p ∈ dom 1 n) :
-    ∃ r ∈ reps n, ∃ b : ℤ, S p = S r + b ∧ recover r b = p
+A261993.represent {n : ℕ} (hn : 18 < n) {p : A261993.Pair} (hp : p ∈ A261993.dom 1 n) :
+  ∃ r ∈ A261993.reps n, ∃ b, A261993.S p = A261993.S r + ↑b ∧ A261993.recover r b = p
 ```
 
-- `image_eq` · line 160 · unverified · axioms unavailable
+- `A261993.image_eq` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma image_eq {n : ℕ} (hn : 18 < n) :
-    (dom 1 n).image F = (reps n).image F
+A261993.image_eq {n : ℕ} (hn : 18 < n) :
+  Finset.image A261993.F (A261993.dom 1 n) = Finset.image A261993.F (A261993.reps n)
 ```
 
-- `count_eq` · line 174 · unverified · axioms unavailable
+- `A261993.count_eq` · line 174 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_eq {n : ℕ} (hn : 18 < n) : a n = ((reps n).image F).card
+A261993.count_eq {n : ℕ} (hn : 18 < n) : OMA.S_oeis_a261993.a n = (Finset.image A261993.F (A261993.reps n)).card
 ```
 
-- `upper_bound` · line 178 · unverified · axioms unavailable
+- `A261993.upper_bound` · line 178 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem upper_bound {n : ℕ} (hn : 18 < n) : a n ≤ n * (n - 1) / 2 - 2
+A261993.upper_bound {n : ℕ} (hn : 18 < n) : OMA.S_oeis_a261993.a n ≤ n * (n - 1) / 2 - 2
 ```
 
-- `count_iff` · line 182 · unverified · axioms unavailable
+- `A261993.count_iff` · line 182 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem count_iff {n : ℕ} (hn : 18 < n) :
-    a n = n * (n - 1) / 2 - 2 ↔ Set.InjOn F ↑(reps n)
+A261993.count_iff {n : ℕ} (hn : 18 < n) :
+  OMA.S_oeis_a261993.a n = n * (n - 1) / 2 - 2 ↔ Set.InjOn A261993.F ↑(A261993.reps n)
 ```
 
-- `segments_injective` · line 186 · unverified · axioms unavailable
+- `A261993.segments_injective` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma segments_injective {n : ℕ} (hn : 18 < n)
-    (h : a n = n * (n - 1) / 2 - 2) : Set.InjOn S ↑(dom 1 n)
+A261993.segments_injective {n : ℕ} (hn : 18 < n) (h : OMA.S_oeis_a261993.a n = n * (n - 1) / 2 - 2) :
+  Set.InjOn A261993.S ↑(A261993.dom 1 n)
 ```
 
-- `sun_segments_of_count` · line 204 · unverified · axioms unavailable
+- `A261993.sun_segments_of_count` · line 202 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sun_segments_of_count
-    (h : ∀ n : ℕ, 18 < n → a n = n * (n - 1) / 2 - 2)
-    {j k s t : ℕ} (hj : 1 ≤ j) (hjk : j ≤ k) (hs : 1 ≤ s) (hst : s ≤ t)
-    (e : (∑ i ∈ Icc j k, (1 : ℚ) / ((prime i : ℚ) - 1)) =
-         (∑ i ∈ Icc s t, (1 : ℚ) / ((prime i : ℚ) - 1))) :
-    j = s ∧ k = t
+A261993.sun_segments_of_count (h : ∀ (n : ℕ), 18 < n → OMA.S_oeis_a261993.a n = n * (n - 1) / 2 - 2) {j k s t : ℕ}
+  (hj : 1 ≤ j) (hjk : j ≤ k) (hs : 1 ≤ s) (hst : s ≤ t)
+  (e :
+    ∑ i ∈ Finset.Icc j k, 1 / (↑(OMA.S_oeis_a261993.prime i) - 1) =
+      ∑ i ∈ Finset.Icc s t, 1 / (↑(OMA.S_oeis_a261993.prime i) - 1)) :
+  j = s ∧ k = t
 ```
 
-- `listed_sum` · line 227 · unverified · axioms unavailable
+- `A261993.listed_sum` · line 227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma listed_sum {p q : Pair} (e : Listed p q) : S p = 1 + S q
+A261993.listed_sum {p q : A261993.Pair} (e : A261993.Listed p q) : A261993.S p = 1 + A261993.S q
 ```
 
-- `normal_rep` · line 233 · unverified · axioms unavailable
+- `A261993.normal_rep` · line 233 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normal_rep {n : ℕ} (hn : 18 < n) {p : Pair} (hp : Normal p) (hk : p.2 ≤ n) :
-    ∃ r ∈ reps n, F r = F p ∧ (r = p ∨ Listed r p)
+A261993.normal_rep {n : ℕ} (hn : 18 < n) {p : A261993.Pair} (hp : A261993.Normal p) (hk : p.2 ≤ n) :
+  ∃ r ∈ A261993.reps n, A261993.F r = A261993.F p ∧ (r = p ∨ A261993.Listed r p)
 ```
 
-- `same_rep` · line 257 · unverified · axioms unavailable
+- `A261993.same_rep` · line 257 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma same_rep {p q r : Pair} (hp : r = p ∨ Listed r p)
-    (hq : r = q ∨ Listed r q) (hle : p.1 ≤ q.1) (hne : p ≠ q) : Listed p q
+A261993.same_rep {p q r : A261993.Pair} (hp : r = p ∨ A261993.Listed r p) (hq : r = q ∨ A261993.Listed r q)
+  (hle : p.1 ≤ q.1) (hne : p ≠ q) : A261993.Listed p q
 ```
 
-- `classification_of_count` · line 265 · unverified · axioms unavailable
+- `A261993.classification_of_count` · line 265 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem classification_of_count (h : ∀ n : ℕ, 18 < n → a n = n * (n - 1) / 2 - 2) :
-    Classification
+A261993.classification_of_count (h : ∀ (n : ℕ), 18 < n → OMA.S_oeis_a261993.a n = n * (n - 1) / 2 - 2) :
+  A261993.Classification
 ```
 
-- `rep_normal` · line 277 · unverified · axioms unavailable
+- `A261993.rep_normal` · line 277 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rep_normal {n : ℕ} {p : Pair} (hp : p ∈ reps n) : Normal p ∧ p ∉ exc
+A261993.rep_normal {n : ℕ} {p : A261993.Pair} (hp : p ∈ A261993.reps n) : A261993.Normal p ∧ p ∉ A261993.exc
 ```
 
-- `count_iff_classification` · line 287 · unverified · axioms unavailable
+- `A261993.count_iff_classification` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem count_iff_classification :
-    (∀ n : ℕ, 18 < n → a n = n * (n - 1) / 2 - 2) ↔ Classification
+A261993.count_iff_classification :
+  (∀ (n : ℕ), 18 < n → OMA.S_oeis_a261993.a n = n * (n - 1) / 2 - 2) ↔ A261993.Classification
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a261993.lean`](unfiled/oeis-a261993.lean) · unfiled · Proof attempt for A261993: Number of distinct fractional parts of the numbers 1/(prime(j)-1)+...+1/(prime(k)-1) with 1 <= j <= k <= n, where the fractional p · `type_of% @OMA.S_oeis_a261993.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

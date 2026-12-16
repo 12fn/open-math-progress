@@ -93,3 +93,7 @@ RecordLevels.b_eq_level_iff (k : ℕ) (hk : 2 ≤ k) :
   OMA.S_oeis_a246779.b k = ⌊↑(OMA.S_oeis_a246779.prime k) ^ (1 + 1 / ↑k)⌋ - ↑(OMA.S_oeis_a246779.prime k) - 2 ↔
     OMA.S_oeis_a246779.prime (k + 1) = OMA.S_oeis_a246779.prime k + 2
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a246779.lean`](unfiled/oeis-a246779.lean) · unfiled · Proof attempt for A246779: Strictly increasing terms of the sequence A246776: a(1)= A246776(1) and for n>0 a(n+1) is the next term greater than a(n) after th · `type_of% @OMA.S_oeis_a246779.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

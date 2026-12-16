@@ -160,3 +160,7 @@ HeightDensityMax.left_tail {x : ℝ} (hx : 0 < x) (hl : x < √2) : heightDensit
 ```lean
 OMA.solution : OMA.R_oeis_a259899_R2.H1
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a259899.R2.H1.lean`](unfiled/oeis-a259899.R2.H1.lean) · unfiled · Proof for oeis-a259899.R2.H1 · `OMA.R_oeis_a259899_R2.H1` · **accepted** · axioms Classical.choice, Quot.sound, propext · Unknown (no submission recorded)

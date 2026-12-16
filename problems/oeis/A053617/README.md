@@ -116,3 +116,7 @@ OMA.S_oeis_a053617.a_eq_complement_count (n : ℕ) :
   OMA.S_oeis_a053617.a n =
     {σ | OMA.S_oeis_a053617.occ σ ![4, 3, 2, 1] = 0 ∧ OMA.S_oeis_a053617.occ σ ![4, 2, 3, 1] = 0}.card
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a053617.lean`](unfiled/oeis-a053617.lean) · unfiled · Proof attempt for A053617: Number of permutations of length n which avoid the patterns 1234 and 1324. · `type_of% @OMA.S_oeis_a053617.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

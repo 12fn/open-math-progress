@@ -47,7 +47,7 @@ A possible failure requires a convergent p/m of α = 1/s with m > 10^198, m ≤ 
 
 - 2026-12-13T09:12:19Z · released · 119m
 
-**Lean files.** [`CF.lean`](lean/unverified/CF.lean), [`CheckAll.lean`](lean/unverified/CheckAll.lean), [`Emp.lean`](lean/unverified/Emp.lean), [`Example.lean`](lean/unverified/Example.lean), [`Full.lean`](lean/unverified/Full.lean), [`Partial.lean`](lean/unverified/Partial.lean), [`Rd.lean`](lean/unverified/Rd.lean), [`Test.lean`](lean/unverified/Test.lean), [`TestBase.lean`](lean/unverified/TestBase.lean), [`coretest.lean`](lean/unverified/coretest.lean), [`defs.lean`](lean/unverified/defs.lean), [`probe2.lean`](lean/unverified/probe2.lean), [`probes.lean`](lean/unverified/probes.lean), [`Salvage.lean`](lean/Salvage.lean)
+**Lean files.** [`CF.lean`](lean/unverified/CF.lean), [`CheckAll.lean`](lean/unverified/CheckAll.lean), [`Emp.lean`](lean/unverified/Emp.lean), [`Example.lean`](lean/unverified/Example.lean), [`Full.lean`](lean/Full.lean), [`Partial.lean`](lean/unverified/Partial.lean), [`Rd.lean`](lean/unverified/Rd.lean), [`Test.lean`](lean/Test.lean), [`TestBase.lean`](lean/TestBase.lean), [`coretest.lean`](lean/coretest.lean), [`defs.lean`](lean/defs.lean), [`probe2.lean`](lean/unverified/probe2.lean), [`probes.lean`](lean/unverified/probes.lean), [`Salvage.lean`](lean/Salvage.lean)
 
 ## Lemma index
 
@@ -179,3708 +179,3901 @@ theorem empirical_example {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Se
     modalHeight 277257 = 860 ∧ ⌊√(K^2*277257+3.6)-1⌋ = 861
 ```
 
-### [`Full.lean`](lean/unverified/Full.lean)
+### [`Full.lean`](lean/Full.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `HeightSwitch.left` · line 48 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
+```lean
+HeightSwitch.left (a b t : ℕ) : HeightSwitch.J a b t 0 = 0
+```
+
+- `HeightSwitch.right` · line 51 · verified · axioms `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.right (a b t i : ℕ) (hi : a + b + 2 < i) : HeightSwitch.J a b t i = 0
+```
+
+- `HeightSwitch.step` · line 54 · verified · axioms none
+
+```lean
+HeightSwitch.step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ a + b + 2) :
+  HeightSwitch.J a b (t + 1) i = HeightSwitch.J a b t (i - 1) + if i = a + 1 then 0 else HeightSwitch.J a b t (i + 1)
+```
+
+- `HeightSwitch.terminal` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.terminal (a b t : ℕ) :
+  HeightSwitch.E a b (t + 2) = HeightSwitch.J a b t (a + b) + if b = 0 then 0 else HeightSwitch.E a b t
+```
+
+- `HeightSwitch.diagonal` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.diagonal (a b i : ℕ) (hi : i < a + b + 2) : 0 < HeightSwitch.J a b i (i + 1)
+```
+
+- `HeightSwitch.terminal_pos` · line 74 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.terminal_pos (a b k : ℕ) (hb : 0 < b) : 0 < HeightSwitch.E a b (a + b + 1 + 2 * k)
+```
+
+- `HeightSwitch.cross` · line 81 · verified · axioms `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.cross {x y u v p q r s : ℕ} (A B : Prop) [Decidable A] [Decidable B] (h₁ : x * v ≤ y * u)
+  (h₂ : x * s ≤ y * r) (h₃ : p * v ≤ q * u) (h₄ : p * s ≤ q * r) :
+  (x + if A then 0 else p) * (v + if B then 0 else s) ≤ (y + if A then 0 else q) * (u + if B then 0 else r)
+```
+
+- `HeightSwitch.compare_space` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.compare_space (a b x y : ℕ) (hx : y ≤ 1) (hy : x = 0 ∨ y = 0) (t i j : ℕ) (hij : i ≤ j)
+  (hp : i % 2 = j % 2) :
+  HeightSwitch.J a b (x + t) i * HeightSwitch.J (a + 1) b (y + t) (j + 1) ≤
+    HeightSwitch.J (a + 1) b (y + t) (i + 1) * HeightSwitch.J a b (x + t) j
+```
+
+- `HeightSwitch.compare_time` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.compare_time (a b x y : ℕ) (hy : y ≤ 1) (hz : x = 0 ∨ y = 0) (t : ℕ) :
+  HeightSwitch.E a b (x + t + 2) * HeightSwitch.E (a + 1) b (y + t) ≤
+    HeightSwitch.E (a + 1) b (y + t + 2) * HeightSwitch.E a b (x + t)
+```
+
+- `HeightSwitch.W_zero` · line 132 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.W_zero (a t : ℕ) : HeightSwitch.W a t 0 = 0
+```
 
-- `left` · line 48 · unverified · axioms unavailable
+- `HeightSwitch.W_out` · line 134 · verified · axioms `propext`
 
 ```lean
-@[simp] lemma left (a b t : ℕ) : J a b t 0 = 0
+HeightSwitch.W_out (a t i : ℕ) (hi : a + 1 < i) : HeightSwitch.W a t i = 0
 ```
 
-- `right` · line 51 · unverified · axioms unavailable
+- `HeightSwitch.W_init` · line 137 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma right (a b t i : ℕ) (hi : a+b+2 < i) : J a b t i = 0
+HeightSwitch.W_init (a i : ℕ) : HeightSwitch.W a 0 i = if i = 1 then 1 else 0
 ```
 
-- `step` · line 54 · unverified · axioms unavailable
+- `HeightSwitch.W_step` · line 141 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ a+b+2) :
-    J a b (t+1) i = J a b t (i-1) + if i = a+1 then 0 else J a b t (i+1)
+HeightSwitch.W_step (a t i : ℕ) (hi : 0 < i) (hi' : i ≤ a + 1) :
+  HeightSwitch.W a (t + 1) i = HeightSwitch.W a t (i - 1) + HeightSwitch.W a t (i + 1)
 ```
 
-- `terminal` · line 60 · unverified · axioms unavailable
+- `HeightSwitch.J_first` · line 147 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma terminal (a b t : ℕ) :
-    E a b (t+2) = J a b t (a+b) + if b = 0 then 0 else E a b t
+HeightSwitch.J_first (a b t i : ℕ) (hi : i ≤ a + 1) : HeightSwitch.J a b t i = HeightSwitch.W a t i
 ```
 
-- `diagonal` · line 67 · unverified · axioms unavailable
+- `HeightSwitch.C_zero` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma diagonal (a b i : ℕ) (hi : i < a+b+2) : 0 < J a b i (i+1)
+HeightSwitch.C_zero (a b t : ℕ) : HeightSwitch.C a b t 0 = 0
 ```
 
-- `terminal_pos` · line 74 · unverified · axioms unavailable
+- `HeightSwitch.C_step` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma terminal_pos (a b k : ℕ) (hb : 0 < b) : 0 < E a b (a+b+1+2*k)
+HeightSwitch.C_step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ b + 1) :
+  HeightSwitch.C a b (t + 1) i =
+    HeightSwitch.C a b t (i - 1) + HeightSwitch.C a b t (i + 1) + if i = 1 then HeightSwitch.W a t (a + 1) else 0
 ```
 
-- `cross` · line 81 · unverified · axioms unavailable
+- `HeightSwitch.J_second` · line 173 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cross {x y u v p q r s : ℕ} (A B : Prop) [Decidable A] [Decidable B]
-    (h₁ : x * v ≤ y * u) (h₂ : x * s ≤ y * r)
-    (h₃ : p * v ≤ q * u) (h₄ : p * s ≤ q * r) :
-    (x + if A then 0 else p) * (v + if B then 0 else s) ≤
-    (y + if A then 0 else q) * (u + if B then 0 else r)
+HeightSwitch.J_second (a b t i : ℕ) (hi : 0 < i) : HeightSwitch.J a b t (a + 1 + i) = HeightSwitch.C a b t i
 ```
 
-- `compare_space` · line 89 · unverified · axioms unavailable
+- `HeightSwitch.E_swap` · line 190 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_space (a b x y : ℕ) (hx : y ≤ 1) (hy : x = 0 ∨ y = 0)
-    (t i j : ℕ) (hij : i ≤ j) (hp : i % 2 = j % 2) :
-    J a b (x+t) i * J (a+1) b (y+t) (j+1) ≤
-    J (a+1) b (y+t) (i+1) * J a b (x+t) j
+HeightSwitch.E_swap (a b t : ℕ) : HeightSwitch.E a b t = HeightSwitch.E b a t
 ```
 
-- `compare_time` · line 122 · unverified · axioms unavailable
+- `HeightSwitch.unfold_walk` · line 201 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_time (a b x y : ℕ) (hy : y ≤ 1) (hz : x = 0 ∨ y = 0) (t : ℕ) :
-    E a b (x+t+2) * E (a+1) b (y+t) ≤ E (a+1) b (y+t+2) * E a b (x+t)
+HeightSwitch.unfold_walk (h t i : ℕ) (hi : i ≤ h + 2) :
+  HeightSwitch.W (h + 1) t i = HeightSwitch.W h t i + HeightSwitch.C h (h + 1) t (h + 3 - i)
 ```
 
-- `W_zero` · line 132 · unverified · axioms unavailable
+- `HeightSwitch.W_return` · line 221 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma W_zero (a t : ℕ) : W a t 0 = 0
+HeightSwitch.W_return (h t : ℕ) : HeightSwitch.W (h + 1) t 1 = HeightSwitch.W h t 1 + HeightSwitch.E h (h + 1) t
 ```
 
-- `W_out` · line 134 · unverified · axioms unavailable
+- `HeightSwitch.mem_P` · line 233 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_out (a t i : ℕ) (hi : a+1 < i) : W a t i = 0
+HeightSwitch.mem_P {n h t i : ℕ} {p : Fin (t + 1) → Fin (n + 1)} :
+  p ∈ HeightSwitch.P n h t i ↔
+    ↑(p 0) = 0 ∧
+      ↑(p (Fin.last t)) + 1 = i ∧
+        (∀ (k : Fin t), ↑(p k.castSucc) + 1 = ↑(p k.succ) ∨ ↑(p k.succ) + 1 = ↑(p k.castSucc)) ∧
+          ∀ (k : Fin (t + 1)), ↑(p k) ≤ h
 ```
 
-- `W_init` · line 137 · unverified · axioms unavailable
+- `HeightSwitch.trim` · line 239 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma W_init (a i : ℕ) : W a 0 i = if i = 1 then 1 else 0
+HeightSwitch.trim {n h t i : ℕ} (p : Fin (t + 1) → Fin (n + 1)) (q : Fin (t + 2) → Fin (n + 1))
+  (hq : ∀ (k : Fin (t + 1)), q k.castSucc = p k) (he : ↑(q (Fin.last (t + 1))) + 1 = i) (hi : i ≤ h + 1) :
+  q ∈ HeightSwitch.P n h (t + 1) i ↔ p ∈ HeightSwitch.P n h t (i - 1) ∪ HeightSwitch.P n h t (i + 1)
 ```
 
-- `W_step` · line 141 · unverified · axioms unavailable
+- `HeightSwitch.P_step` · line 271 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_step (a t i : ℕ) (hi : 0 < i) (hi' : i ≤ a+1) :
-    W a (t+1) i = W a t (i-1) + W a t (i+1)
+HeightSwitch.P_step (n h t i : ℕ) (hn : h ≤ n) (hi : 0 < i) (hi' : i ≤ h + 1) :
+  #(HeightSwitch.P n h (t + 1) i) = #(HeightSwitch.P n h t (i - 1)) + #(HeightSwitch.P n h t (i + 1))
 ```
 
-- `J_first` · line 147 · unverified · axioms unavailable
+- `HeightSwitch.P_card` · line 303 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma J_first (a b t i : ℕ) (hi : i ≤ a+1) : J a b t i = W a t i
+HeightSwitch.P_card (n h t i : ℕ) (hn : h ≤ n) : #(HeightSwitch.P n h t i) = HeightSwitch.W h t i
 ```
 
-- `C_zero` · line 160 · unverified · axioms unavailable
+- `HeightSwitch.count_E` · line 341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma C_zero (a b t : ℕ) : C a b t 0 = 0
+HeightSwitch.count_E (n h : ℕ) (hn : h + 1 ≤ n) : dyckHeightCount n (h + 1) = HeightSwitch.E h (h + 1) (2 * n)
 ```
 
-- `C_step` · line 162 · unverified · axioms unavailable
+- `HeightSwitch.count_pos` · line 369 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma C_step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ b+1) :
-    C a b (t+1) i = C a b t (i-1) + C a b t (i+1) +
-      if i = 1 then W a t (a+1) else 0
+HeightSwitch.count_pos (n h : ℕ) (hh : 1 ≤ h) (hn : h ≤ n) : 0 < dyckHeightCount n h
 ```
 
-- `J_second` · line 173 · unverified · axioms unavailable
+- `HeightSwitch.middle_pos` · line 375 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma J_second (a b t i : ℕ) (hi : 0 < i) :
-    J a b t (a+1+i) = C a b t i
+HeightSwitch.middle_pos (n h : ℕ) (hn : h + 2 ≤ n) : 0 < HeightSwitch.E (h + 1) (h + 1) (2 * n - 1)
 ```
 
-- `E_swap` · line 190 · unverified · axioms unavailable
+- `HeightSwitch.chain_ratio` · line 379 · verified · axioms `propext`
 
 ```lean
-lemma E_swap (a b t : ℕ) : E a b t = E b a t
+HeightSwitch.chain_ratio {x y u v p q : ℕ} (h₁ : x * v ≤ y * u) (h₂ : u * q ≤ v * p) (hu : 0 < u) (hv : 0 < v) :
+  x * q ≤ y * p
 ```
 
-- `unfold_walk` · line 201 · unverified · axioms unavailable
+- `HeightSwitch.compare_next` · line 387 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma unfold_walk (h t i : ℕ) (hi : i ≤ h+2) :
-    W (h+1) t i = W h t i + C h (h+1) t (h+3-i)
+HeightSwitch.compare_next (n h : ℕ) (hh : 1 ≤ h) (hn : h + 1 ≤ n) :
+  dyckHeightCount (n + 1) h * dyckHeightCount n (h + 1) ≤ dyckHeightCount n h * dyckHeightCount (n + 1) (h + 1)
 ```
 
-- `W_return` · line 221 · unverified · axioms unavailable
+- `HeightSwitch.compare_rows` · line 404 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_return (h t : ℕ) :
-    W (h+1) t 1 = W h t 1 + E h (h+1) t
+HeightSwitch.compare_rows (n m h : ℕ) (hh : 1 ≤ h) (hn : h + 1 ≤ n) (hm : n ≤ m) :
+  dyckHeightCount m h * dyckHeightCount n (h + 1) ≤ dyckHeightCount n h * dyckHeightCount m (h + 1)
 ```
 
-- `mem_P` · line 233 · unverified · axioms unavailable
+- `HeightSwitch.higher_later` · line 417 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_P {n h t i : ℕ} {p : Fin (t+1) → Fin (n+1)} :
-    p ∈ P n h t i ↔ (p 0).val = 0 ∧ (p (Fin.last t)).val + 1 = i ∧
-    (∀ k : Fin t, (p k.castSucc).val + 1 = (p k.succ).val ∨
-      (p k.succ).val + 1 = (p k.castSucc).val) ∧ (∀ k, (p k).val ≤ h)
+HeightSwitch.higher_later (n m h : ℕ) (hh : 1 ≤ h) (hn : h + 1 ≤ n) (hm : n ≤ m)
+  (hwin : dyckHeightCount n h < dyckHeightCount n (h + 1)) : dyckHeightCount m h < dyckHeightCount m (h + 1)
 ```
 
-- `trim` · line 239 · unverified · axioms unavailable
+- `HeightSwitch.compare_columns` · line 427 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma trim {n h t i : ℕ} (p : Fin (t+1) → Fin (n+1))
-    (q : Fin (t+2) → Fin (n+1)) (hq : ∀ k, q k.castSucc = p k)
-    (he : (q (Fin.last (t+1))).val + 1 = i) (hi : i ≤ h+1) :
-    q ∈ P n h (t+1) i ↔ p ∈ P n h t (i-1) ∪ P n h t (i+1)
+HeightSwitch.compare_columns (n m i j : ℕ) (hi : 1 ≤ i) (hij : i ≤ j) (hj : j ≤ n) (hm : n ≤ m) :
+  dyckHeightCount m i * dyckHeightCount n j ≤ dyckHeightCount n i * dyckHeightCount m j
 ```
 
-- `P_step` · line 271 · unverified · axioms unavailable
+- `HeightSwitch.mode_spec` · line 436 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_step (n h t i : ℕ) (hn : h ≤ n) (hi : 0 < i) (hi' : i ≤ h+1) :
-    #(P n h (t+1) i) = #(P n h t (i-1)) + #(P n h t (i+1))
+HeightSwitch.mode_spec (n : ℕ) (hn : 1 ≤ n) :
+  1 ≤ modalHeight n ∧
+    modalHeight n ≤ n ∧ ∀ (k : ℕ), 1 ≤ k → k ≤ n → dyckHeightCount n k ≤ dyckHeightCount n (modalHeight n)
 ```
 
-- `P_card` · line 303 · unverified · axioms unavailable
+- `HeightSwitch.mode_strict` · line 446 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_card (n h t i : ℕ) (hn : h ≤ n) : #(P n h t i) = W h t i
+HeightSwitch.mode_strict (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) (hkn : k < modalHeight n) :
+  dyckHeightCount n k < dyckHeightCount n (modalHeight n)
 ```
 
-- `count_E` · line 341 · unverified · axioms unavailable
+- `HeightSwitch.mode_mono` · line 455 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_E (n h : ℕ) (hn : h+1 ≤ n) :
-    dyckHeightCount n (h+1) = E h (h+1) (2*n)
+HeightSwitch.mode_mono (n m : ℕ) (hn : 1 ≤ n) (hm : n ≤ m) : modalHeight n ≤ modalHeight m
 ```
 
-- `count_pos` · line 369 · unverified · axioms unavailable
+- `HeightSwitch.peak` · line 469 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_pos (n h : ℕ) (hh : 1 ≤ h) (hn : h ≤ n) : 0 < dyckHeightCount n h
+HeightSwitch.peak (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
+  (hl : ∀ (i : ℕ), 1 ≤ i → i < k → dyckHeightCount n i < dyckHeightCount n (i + 1))
+  (hr : ∀ (i : ℕ), k ≤ i → i < n → dyckHeightCount n (i + 1) ≤ dyckHeightCount n i) : modalHeight n = k
 ```
 
-- `middle_pos` · line 375 · unverified · axioms unavailable
+- `HeightSwitch.win_iff` · line 489 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma middle_pos (n h : ℕ) (hn : h+2 ≤ n) : 0 < E (h+1) (h+1) (2*n-1)
+HeightSwitch.win_iff {f : ℕ → ℕ} (hs : HeightSwitch.Switches f) (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ f h ≤ n
 ```
 
-- `chain_ratio` · line 379 · unverified · axioms unavailable
+- `HeightSwitch.mode_of_switches` · line 498 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma chain_ratio {x y u v p q : ℕ} (h₁ : x * v ≤ y * u) (h₂ : u * q ≤ v * p)
-    (hu : 0 < u) (hv : 0 < v) : x * q ≤ y * p
+HeightSwitch.mode_of_switches {f : ℕ → ℕ} (hs : HeightSwitch.Switches f) (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
+  (hf : ∀ (i : ℕ), 1 ≤ i → i < n → (f i ≤ n ↔ i < k)) : modalHeight n = k
 ```
 
-- `compare_next` · line 387 · unverified · axioms unavailable
+- `HeightSwitch.boundary_le` · line 512 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_next (n h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) :
-    dyckHeightCount (n+1) h * dyckHeightCount n (h+1) ≤
-    dyckHeightCount n h * dyckHeightCount (n+1) (h+1)
+HeightSwitch.boundary_le {s q : ℝ} (hs : 0 < s) (n h : ℕ) : HeightSwitch.boundary s q h ≤ n ↔ (↑h + 2) ^ 2 ≤ s * ↑n + q
 ```
 
-- `compare_rows` · line 404 · unverified · axioms unavailable
+- `HeightSwitch.floor_boundary` · line 517 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_rows (n m h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) (hm : n ≤ m) :
-    dyckHeightCount m h * dyckHeightCount n (h+1) ≤
-    dyckHeightCount n h * dyckHeightCount m (h+1)
+HeightSwitch.floor_boundary {s q : ℝ} (hs : 0 < s) (n h : ℕ) (hp : 0 ≤ s * ↑n + q) :
+  HeightSwitch.boundary s q h ≤ n ↔ ↑h < ⌊√(s * ↑n + q) - 1⌋
 ```
 
-- `higher_later` · line 417 · unverified · axioms unavailable
+- `HeightSwitch.boundary_above` · line 523 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem higher_later (n m h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) (hm : n ≤ m)
-    (hwin : dyckHeightCount n h < dyckHeightCount n (h+1)) :
-    dyckHeightCount m h < dyckHeightCount m (h+1)
+HeightSwitch.boundary_above {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) (hh : 1 ≤ h) :
+  h < HeightSwitch.boundary s q h
 ```
 
-- `compare_columns` · line 427 · unverified · axioms unavailable
+- `HeightSwitch.boundary_incr` · line 529 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_columns (n m i j : ℕ) (hi : 1 ≤ i) (hij : i ≤ j) (hj : j ≤ n) (hm : n ≤ m) :
-    dyckHeightCount m i * dyckHeightCount n j ≤
-    dyckHeightCount n i * dyckHeightCount m j
+HeightSwitch.boundary_incr {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) :
+  HeightSwitch.boundary s q h < HeightSwitch.boundary s q (h + 1)
 ```
 
-- `mode_spec` · line 436 · unverified · axioms unavailable
+- `HeightSwitch.formula_of_switches` · line 541 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_spec (n : ℕ) (hn : 1 ≤ n) :
-    1 ≤ modalHeight n ∧ modalHeight n ≤ n ∧
-    ∀ k : ℕ, 1 ≤ k → k ≤ n → dyckHeightCount n k ≤ dyckHeightCount n (modalHeight n)
+HeightSwitch.formula_of_switches {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
+  (ht : HeightSwitch.Switches (HeightSwitch.boundary s q)) (n : ℕ) (hn : 1 ≤ n) :
+  0 ≤ s * ↑n + q ∧ ↑(modalHeight n) = ⌊√(s * ↑n + q) - 1⌋
 ```
 
-- `mode_strict` · line 446 · unverified · axioms unavailable
+- `HeightSwitch.switches_of_formula` · line 563 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_strict (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) (hkn : k < modalHeight n) :
-    dyckHeightCount n k < dyckHeightCount n (modalHeight n)
+HeightSwitch.switches_of_formula {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq' : q ≤ 4)
+  (hf : ∀ (n : ℕ), 1 ≤ n → 0 ≤ s * ↑n + q ∧ ↑(modalHeight n) = ⌊√(s * ↑n + q) - 1⌋) :
+  HeightSwitch.Switches (HeightSwitch.boundary s q)
 ```
 
-- `mode_mono` · line 455 · unverified · axioms unavailable
+- `HeightSwitch.floor_criterion` · line 587 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mode_mono (n m : ℕ) (hn : 1 ≤ n) (hm : n ≤ m) :
-    modalHeight n ≤ modalHeight m
+HeightSwitch.floor_criterion {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+  (∀ (n : ℕ), 1 ≤ n → 0 ≤ s * ↑n + q ∧ ↑(modalHeight n) = ⌊√(s * ↑n + q) - 1⌋) ↔
+    HeightSwitch.Switches (HeightSwitch.boundary s q)
 ```
 
-- `peak` · line 469 · unverified · axioms unavailable
+- `HeightSwitch.sufficient` · line 592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
-    (hl : ∀ i, 1 ≤ i → i < k → dyckHeightCount n i < dyckHeightCount n (i+1))
-    (hr : ∀ i, k ≤ i → i < n → dyckHeightCount n (i+1) ≤ dyckHeightCount n i) :
-    modalHeight n = k
+HeightSwitch.sufficient (K q : ℝ) (hK : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hs : 2 ≤ K ^ 2)
+  (hs' : K ^ 2 ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) (ht : HeightSwitch.Switches (HeightSwitch.boundary (K ^ 2) q)) :
+  ∃ K q r,
+    K ∈ Set.Ioi 0 ∧
+      IsMaxOn heightDensity (Set.Ioi 0) K ∧
+        ∀ (n : ℕ), 1 ≤ n → 0 ≤ K ^ 2 * ↑n + q ∧ ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + q) + r⌋
 ```
 
-- `win_iff` · line 489 · unverified · axioms unavailable
+- `HeightSwitch.term_sum` · line 610 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma win_iff {f : ℕ → ℕ} (hs : Switches f) (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ f h ≤ n
+HeightSwitch.term_sum (k : ℕ) {u : ℝ} (hu : 0 < u) : Summable fun n => HeightSwitch.term k n u
 ```
 
-- `mode_of_switches` · line 498 · unverified · axioms unavailable
+- `HeightSwitch.term_deriv` · line 622 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_of_switches {f : ℕ → ℕ} (hs : Switches f)
-    (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
-    (hf : ∀ i : ℕ, 1 ≤ i → i < n → (f i ≤ n ↔ i < k)) :
-    modalHeight n = k
+HeightSwitch.term_deriv (k n : ℕ) (u : ℝ) : HasDerivAt (HeightSwitch.term k n) (-HeightSwitch.term (k + 1) n u) u
 ```
 
-- `boundary_le` · line 512 · unverified · axioms unavailable
+- `HeightSwitch.G_deriv` · line 631 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_le {s q : ℝ} (hs : 0 < s) (n h : ℕ) :
-    boundary s q h ≤ n ↔ ((h : ℝ)+2)^2 ≤ s*n+q
+HeightSwitch.G_deriv (k : ℕ) {u : ℝ} (hu : 0 < u) : HasDerivAt (HeightSwitch.G k) (-HeightSwitch.G (k + 1) u) u
 ```
 
-- `floor_boundary` · line 517 · unverified · axioms unavailable
+- `HeightSwitch.theta_int` · line 647 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma floor_boundary {s q : ℝ} (hs : 0 < s) (n h : ℕ) (hp : 0 ≤ s*n+q) :
-    boundary s q h ≤ n ↔ (h : ℤ) < ⌊Real.sqrt (s*n+q)-1⌋
+HeightSwitch.theta_int {u : ℝ} (hu : 0 < u) : ∑' (n : ℤ), Real.exp (-u * ↑n ^ 2) = 1 + 2 * HeightSwitch.G 0 u
 ```
 
-- `boundary_above` · line 523 · unverified · axioms unavailable
+- `HeightSwitch.inversion` · line 661 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_above {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4)
-    (h : ℕ) (hh : 1 ≤ h) : h < boundary s q h
+HeightSwitch.inversion {x : ℝ} (hx : 0 < x) :
+  x * (1 + 2 * HeightSwitch.G 0 (x ^ 2)) = √Real.pi * (1 + 2 * HeightSwitch.G 0 ((Real.pi / x) ^ 2))
 ```
 
-- `boundary_incr` · line 529 · unverified · axioms unavailable
+- `HeightSwitch.density_eq` · line 671 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_incr {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) :
-    boundary s q h < boundary s q (h+1)
+HeightSwitch.density_eq {x : ℝ} (hx : 0 < x) :
+  heightDensity x = 2 * x ^ 3 * HeightSwitch.G 2 (x ^ 2) - 3 * x * HeightSwitch.G 1 (x ^ 2)
 ```
 
-- `formula_of_switches` · line 541 · unverified · axioms unavailable
+- `HeightSwitch.G_sq` · line 683 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma formula_of_switches {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
-    (ht : Switches (boundary s q)) (n : ℕ) (hn : 1 ≤ n) :
-    0 ≤ s*n+q ∧ (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋
+HeightSwitch.G_sq (k : ℕ) {x : ℝ} (hx : 0 < x) :
+  HasDerivAt (fun z => HeightSwitch.G k (z ^ 2)) (-2 * x * HeightSwitch.G (k + 1) (x ^ 2)) x
 ```
 
-- `switches_of_formula` · line 563 · unverified · axioms unavailable
+- `HeightSwitch.G_inv` · line 689 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma switches_of_formula {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq' : q ≤ 4)
-    (hf : ∀ n : ℕ, 1 ≤ n → 0 ≤ s*n+q ∧
-      (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋) :
-    Switches (boundary s q)
+HeightSwitch.G_inv (k : ℕ) {x : ℝ} (hx : 0 < x) :
+  HasDerivAt (fun z => HeightSwitch.G k ((Real.pi / z) ^ 2))
+    (2 * Real.pi ^ 2 / x ^ 3 * HeightSwitch.G (k + 1) ((Real.pi / x) ^ 2)) x
 ```
 
-- `floor_criterion` · line 587 · unverified · axioms unavailable
+- `HeightSwitch.inversion_one` · line 698 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem floor_criterion {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) :
-    (∀ n : ℕ, 1 ≤ n → 0 ≤ s*n+q ∧
-      (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋) ↔ Switches (boundary s q)
+HeightSwitch.inversion_one {x : ℝ} (hx : 0 < x) :
+  1 + 2 * HeightSwitch.G 0 (x ^ 2) - 4 * x ^ 2 * HeightSwitch.G 1 (x ^ 2) =
+    4 * √Real.pi * Real.pi ^ 2 / x ^ 3 * HeightSwitch.G 1 ((Real.pi / x) ^ 2)
 ```
 
-- `sufficient` · line 592 · unverified · axioms unavailable
+- `HeightSwitch.density_dual` · line 709 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sufficient (K q : ℝ) (hK : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hs : 2 ≤ K^2) (hs' : K^2 ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
-    (ht : Switches (boundary (K^2) q)) :
-    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
-      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
-        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋
+HeightSwitch.density_dual {x : ℝ} (hx : 0 < x) :
+  heightDensity x = √Real.pi / Real.pi ^ 2 * ((Real.pi / x) ^ 3 * heightDensity (Real.pi / x))
 ```
 
-- `term_sum` · line 610 · unverified · axioms unavailable
+- `HeightSwitch.G_positive` · line 722 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma term_sum (k : ℕ) {u : ℝ} (hu : 0 < u) : Summable (fun n => term k n u)
+HeightSwitch.G_positive (k : ℕ) {u : ℝ} (hu : 0 < u) : 0 < HeightSwitch.G k u
 ```
 
-- `term_deriv` · line 622 · unverified · axioms unavailable
+- `HeightSwitch.G_grows` · line 727 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma term_deriv (k n : ℕ) (u : ℝ) :
-    HasDerivAt (term k n) (-term (k+1) n u) u
+HeightSwitch.G_grows (k : ℕ) {u : ℝ} (hu : 0 < u) : HeightSwitch.G k u ≤ HeightSwitch.G (k + 1) u
 ```
 
-- `G_deriv` · line 631 · unverified · axioms unavailable
+- `HeightSwitch.density_deriv` · line 734 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_deriv (k : ℕ) {u : ℝ} (hu : 0 < u) :
-    HasDerivAt (G k) (-G (k+1) u) u
+HeightSwitch.density_deriv {x : ℝ} (hx : 0 < x) :
+  HasDerivAt heightDensity
+    (12 * x ^ 2 * HeightSwitch.G 2 (x ^ 2) - 4 * x ^ 4 * HeightSwitch.G 3 (x ^ 2) - 3 * HeightSwitch.G 1 (x ^ 2)) x
 ```
 
-- `theta_int` · line 647 · unverified · axioms unavailable
+- `HeightSwitch.weighted_deriv` · line 745 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma theta_int {u : ℝ} (hu : 0 < u) :
-    ∑' n : ℤ, exp (-u*(n : ℝ)^2) = 1 + 2 * G 0 u
+HeightSwitch.weighted_deriv {x : ℝ} (hx : 0 < x) :
+  HasDerivAt (fun t => t ^ 3 * heightDensity t)
+    (x ^ 3 *
+      (18 * x ^ 2 * HeightSwitch.G 2 (x ^ 2) - 4 * x ^ 4 * HeightSwitch.G 3 (x ^ 2) - 12 * HeightSwitch.G 1 (x ^ 2)))
+    x
 ```
 
-- `inversion` · line 661 · unverified · axioms unavailable
+- `HeightSwitch.tail_negative` · line 752 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inversion {x : ℝ} (hx : 0 < x) :
-    x * (1 + 2 * G 0 (x^2)) = √π * (1 + 2 * G 0 ((π/x)^2))
+HeightSwitch.tail_negative {x a c : ℝ} (hx : 0 < x) (hc : 0 < c) (h : a ≤ 4 * x ^ 2) :
+  a * x ^ 2 * HeightSwitch.G 2 (x ^ 2) - 4 * x ^ 4 * HeightSwitch.G 3 (x ^ 2) - c * HeightSwitch.G 1 (x ^ 2) < 0
 ```
 
-- `density_eq` · line 671 · unverified · axioms unavailable
+- `HeightSwitch.right_tail` · line 760 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma density_eq {x : ℝ} (hx : 0 < x) :
-    heightDensity x = 2*x^3 * G 2 (x^2) - 3*x * G 1 (x^2)
+HeightSwitch.right_tail : StrictAntiOn heightDensity (Set.Ici √3)
 ```
 
-- `G_sq` · line 683 · unverified · axioms unavailable
+- `HeightSwitch.dual_tail` · line 770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_sq (k : ℕ) {x : ℝ} (hx : 0 < x) :
-    HasDerivAt (fun z => G k (z^2)) (-2*x * G (k+1) (x^2)) x
+HeightSwitch.dual_tail : StrictAntiOn (fun y => y ^ 3 * heightDensity y) (Set.Ici (Real.pi / √2))
 ```
 
-- `G_inv` · line 689 · unverified · axioms unavailable
+- `HeightSwitch.left_tail` · line 784 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_inv (k : ℕ) {x : ℝ} (hx : 0 < x) :
-    HasDerivAt (fun z => G k ((π/z)^2)) (2*π^2/x^3 * G (k+1) ((π/x)^2)) x
+HeightSwitch.left_tail {x : ℝ} (hx : 0 < x) (hl : x < √2) : heightDensity x < heightDensity √2
 ```
 
-- `inversion_one` · line 698 · unverified · axioms unavailable
+- `HeightSwitch.scale_exists` · line 790 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inversion_one {x : ℝ} (hx : 0 < x) :
-    1 + 2 * G 0 (x^2) - 4*x^2 * G 1 (x^2) =
-    4 * √π * π^2 / x^3 * G 1 ((π/x)^2)
+HeightSwitch.scale_exists : ∃ K, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧ 2 ≤ K ^ 2 ∧ K ^ 2 ≤ 3
 ```
 
-- `density_dual` · line 709 · unverified · axioms unavailable
+- `HeightSwitch.major_start` · line 812 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma density_dual {x : ℝ} (hx : 0 < x) :
-    heightDensity x = √π / π^2 * ((π/x)^3 * heightDensity (π/x))
+HeightSwitch.major_start {u : ℝ} (hu : 2 ≤ u) : HeightSwitch.major 2 u ≤ 6 * Real.exp (-u)
 ```
 
-- `G_positive` · line 722 · unverified · axioms unavailable
+- `HeightSwitch.major_step` · line 833 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_positive (k : ℕ) {u : ℝ} (hu : 0 < u) : 0 < G k u
+HeightSwitch.major_step {a u : ℝ} (ha : 2 ≤ a) (hu : 2 ≤ u) :
+  HeightSwitch.major (a + 1) u ≤ HeightSwitch.major a u * (1 / 8)
 ```
 
-- `G_grows` · line 727 · unverified · axioms unavailable
+- `HeightSwitch.major_bound` · line 860 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_grows (k : ℕ) {u : ℝ} (hu : 0 < u) : G k u ≤ G (k+1) u
+HeightSwitch.major_bound {u : ℝ} (hu : 2 ≤ u) (n : ℕ) : HeightSwitch.major (↑n + 2) u ≤ 6 * Real.exp (-u) * (1 / 8) ^ n
 ```
 
-- `density_deriv` · line 734 · unverified · axioms unavailable
+- `HeightSwitch.summand_major` · line 872 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma density_deriv {x : ℝ} (hx : 0 < x) : HasDerivAt heightDensity
-    (12*x^2 * G 2 (x^2) - 4*x^4 * G 3 (x^2) - 3 * G 1 (x^2)) x
+HeightSwitch.summand_major {u : ℝ} (hu : 2 ≤ u) (n : ℕ) : HeightSwitch.summand u (n + 1) ≤ HeightSwitch.major (↑n + 2) u
 ```
 
-- `weighted_deriv` · line 745 · unverified · axioms unavailable
+- `HeightSwitch.curvature_neg` · line 883 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma weighted_deriv {x : ℝ} (hx : 0 < x) :
-    HasDerivAt (fun t => t^3 * heightDensity t)
-      (x^3 * (18*x^2 * G 2 (x^2) - 4*x^4 * G 3 (x^2) - 12 * G 1 (x^2))) x
+HeightSwitch.curvature_neg {u : ℝ} (hu : 2 ≤ u) (hu' : u ≤ 3) : HeightSwitch.curvature u < 0
 ```
 
-- `tail_negative` · line 752 · unverified · axioms unavailable
+- `HeightSwitch.density_second` · line 900 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tail_negative {x a c : ℝ} (hx : 0 < x) (hc : 0 < c) (h : a ≤ 4*x^2) :
-    a*x^2 * G 2 (x^2) - 4*x^4 * G 3 (x^2) - c * G 1 (x^2) < 0
+HeightSwitch.density_second {x : ℝ} (hx : 0 < x) :
+  HasDerivAt (deriv heightDensity) (2 * x * HeightSwitch.curvature (x ^ 2)) x
 ```
 
-- `right_tail` · line 760 · unverified · axioms unavailable
+- `HeightSwitch.slope_strict` · line 911 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma right_tail : StrictAntiOn heightDensity (Set.Ici (√3))
+HeightSwitch.slope_strict : StrictAntiOn (deriv heightDensity) (Set.Icc √2 √3)
 ```
 
-- `dual_tail` · line 770 · unverified · axioms unavailable
+- `HeightSwitch.scale_range` · line 923 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dual_tail : StrictAntiOn (fun y : ℝ => y^3 * heightDensity y) (Set.Ici (π/√2))
+HeightSwitch.scale_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) : K ∈ Set.Icc √2 √3
 ```
 
-- `left_tail` · line 784 · unverified · axioms unavailable
+- `HeightSwitch.scale_unique` · line 932 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma left_tail {x : ℝ} (hx : 0 < x) (hl : x < √2) : heightDensity x < heightDensity (√2)
+HeightSwitch.scale_unique : ∃! K, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K
 ```
 
-- `scale_exists` · line 792 · unverified · axioms unavailable
+- `HeightSwitch.bin_vanish` · line 942 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scale_exists : ∃ K : ℝ, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
-    2 ≤ K^2 ∧ K^2 ≤ 3
+HeightSwitch.bin_vanish (t : ℕ) (z : ℤ) (h : z < 0 ∨ ↑t < z) : HeightSwitch.bin t z = 0
 ```
 
-- `major_start` · line 812 · unverified · axioms unavailable
+- `HeightSwitch.bin_reflect` · line 949 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma major_start {u : ℝ} (hu : 2 ≤ u) : major 2 u ≤ 6 * exp (-u)
+HeightSwitch.bin_reflect (t : ℕ) (z : ℤ) : HeightSwitch.bin t (↑t - z) = HeightSwitch.bin t z
 ```
 
-- `major_step` · line 833 · unverified · axioms unavailable
+- `HeightSwitch.bin_pascal` · line 955 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma major_step {a u : ℝ} (ha : 2 ≤ a) (hu : 2 ≤ u) :
-    major (a+1) u ≤ major a u * (1/8)
+HeightSwitch.bin_pascal (t : ℕ) (z : ℤ) : HeightSwitch.bin (t + 1) z = HeightSwitch.bin t (z - 1) + HeightSwitch.bin t z
 ```
 
-- `major_bound` · line 860 · unverified · axioms unavailable
+- `HeightSwitch.per_sum` · line 965 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma major_bound {u : ℝ} (hu : 2 ≤ u) (n : ℕ) :
-    major ((n : ℝ)+2) u ≤ 6 * exp (-u) * (1/8)^n
+HeightSwitch.per_sum (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) : Summable fun j => HeightSwitch.bin t (z + j * L)
 ```
 
-- `summand_major` · line 872 · unverified · axioms unavailable
+- `HeightSwitch.per_step` · line 977 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma summand_major {u : ℝ} (hu : 2 ≤ u) (n : ℕ) :
-    summand u (n+1) ≤ major ((n : ℝ)+2) u
+HeightSwitch.per_step (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) :
+  HeightSwitch.per (t + 1) L z = HeightSwitch.per t L (z - 1) + HeightSwitch.per t L z
 ```
 
-- `curvature_neg` · line 883 · unverified · axioms unavailable
+- `HeightSwitch.per_symm` · line 985 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma curvature_neg {u : ℝ} (hu : 2 ≤ u) (hu' : u ≤ 3) : curvature u < 0
+HeightSwitch.per_symm (t : ℕ) (L z : ℤ) : HeightSwitch.per t L (↑t - z) = HeightSwitch.per t L z
 ```
 
-- `density_second` · line 900 · unverified · axioms unavailable
+- `HeightSwitch.per_shift` · line 993 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma density_second {x : ℝ} (hx : 0 < x) :
-    HasDerivAt (deriv heightDensity) (2*x*curvature (x^2)) x
+HeightSwitch.per_shift (t : ℕ) (L z : ℤ) : HeightSwitch.per t L (z + L) = HeightSwitch.per t L z
 ```
 
-- `slope_strict` · line 911 · unverified · axioms unavailable
+- `HeightSwitch.per_init` · line 1001 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_strict : StrictAntiOn (deriv heightDensity) (Set.Icc (√2) (√3))
+HeightSwitch.per_init {L z : ℤ} (hz : 0 ≤ z) (hz' : z < L) : HeightSwitch.per 0 L z = if z = 0 then 1 else 0
 ```
 
-- `scale_range` · line 923 · unverified · axioms unavailable
+- `HeightSwitch.images` · line 1017 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    K ∈ Set.Icc (√2) (√3)
+HeightSwitch.images (a t i : ℕ) (z : ℤ) (hi : i ≤ a + 2) (hz : 2 * z = ↑t + ↑i - 1) :
+  ↑(HeightSwitch.W a t i) = HeightSwitch.per t (↑a + 2) z - HeightSwitch.per t (↑a + 2) (z + 1)
 ```
 
-- `scale_unique` · line 932 · unverified · axioms unavailable
+- `HeightSwitch.B_symm` · line 1041 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scale_unique : ∃! K : ℝ, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K
+HeightSwitch.B_symm (n : ℕ) (k : ℤ) : HeightSwitch.B n (-k) = HeightSwitch.B n k
 ```
 
-- `bin_vanish` · line 942 · unverified · axioms unavailable
+- `HeightSwitch.paired` · line 1045 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_vanish (t : ℕ) (z : ℤ) (h : z < 0 ∨ (t : ℤ) < z) : bin t z = 0
+HeightSwitch.paired {f : ℤ → ℝ} (hf : Summable f) : HasSum (fun j => f (↑j + 1) + f (-(↑j + 1))) (∑' (k : ℤ), f k - f 0)
 ```
 
-- `bin_reflect` · line 949 · unverified · axioms unavailable
+- `HeightSwitch.reflection` · line 1055 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_reflect (t : ℕ) (z : ℤ) : bin t (t-z) = bin t z
+HeightSwitch.reflection (a n : ℕ) :
+  HasSum (fun j => HeightSwitch.diff (HeightSwitch.B n) ((↑j + 1) * (↑a + 2)))
+    (HeightSwitch.B n 0 - HeightSwitch.B n 1 - ↑(HeightSwitch.W a (2 * n) 1))
 ```
 
-- `bin_pascal` · line 955 · unverified · axioms unavailable
+- `HeightSwitch.telescope_down` · line 1075 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_pascal (t : ℕ) (z : ℤ) : bin (t+1) z = bin t (z-1) + bin t z
+HeightSwitch.telescope_down (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
+  ∑ v ∈ range m, HeightSwitch.diff f (k - ↑v) = f (k + 1) - f k - (f (k - ↑m + 1) - f (k - ↑m))
 ```
 
-- `per_sum` · line 965 · unverified · axioms unavailable
+- `HeightSwitch.telescope_up` · line 1084 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_sum (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) :
-    Summable (fun j : ℤ => bin t (z+j*L))
+HeightSwitch.telescope_up (f : ℤ → ℝ) (k : ℤ) (m : ℕ) : ∑ u ∈ range m, (f (k + ↑u + 1) - f (k + ↑u)) = f (k + ↑m) - f k
 ```
 
-- `per_step` · line 977 · unverified · axioms unavailable
+- `HeightSwitch.triangle` · line 1092 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_step (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) :
-    per (t+1) L z = per t L (z-1) + per t L z
+HeightSwitch.triangle (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
+  ∑ u ∈ range m, ∑ v ∈ range m, HeightSwitch.diff f (k + ↑u - ↑v) = f (k + ↑m) - 2 * f k + f (k - ↑m)
 ```
 
-- `per_symm` · line 985 · unverified · axioms unavailable
+- `HeightSwitch.compare_sum` · line 1105 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_symm (t : ℕ) (L z : ℤ) : per t L (t-z) = per t L z
+HeightSwitch.compare_sum (n h : ℕ) (hn : h + 2 ≤ n) :
+  HasSum (HeightSwitch.triangleTerm n (h + 1)) (↑(dyckHeightCount n (h + 1)) - ↑(dyckHeightCount n (h + 2)))
 ```
 
-- `per_shift` · line 993 · unverified · axioms unavailable
+- `HeightSwitch.bin_raise` · line 1119 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_shift (t : ℕ) (L z : ℤ) : per t L (z+L) = per t L z
+HeightSwitch.bin_raise (t : ℕ) (z : ℤ) : HeightSwitch.bin t z * (↑t + 1) = HeightSwitch.bin (t + 1) z * (↑t + 1 - ↑z)
 ```
 
-- `per_init` · line 1001 · unverified · axioms unavailable
+- `HeightSwitch.bin_raise'` · line 1129 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_init {L z : ℤ} (hz : 0 ≤ z) (hz' : z < L) :
-    per 0 L z = if z = 0 then 1 else 0
+HeightSwitch.bin_raise' (t : ℕ) (z : ℤ) : HeightSwitch.bin t (z - 1) * (↑t + 1) = HeightSwitch.bin (t + 1) z * ↑z
 ```
 
-- `images` · line 1017 · unverified · axioms unavailable
+- `HeightSwitch.delta_step` · line 1141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma images (a t i : ℕ) (z : ℤ) (hi : i ≤ a+2) (hz : 2*z = (t:ℤ)+i-1) :
-    (W a t i : ℝ) = per t (a+2) z - per t (a+2) (z+1)
+HeightSwitch.delta_step {t k : ℕ} (p : ℝ → ℝ → ℝ)
+  (h : ∀ (z : ℤ), HeightSwitch.delta t k z = HeightSwitch.bin (t + k) z * p (↑t + ↑k) (2 * ↑z - (↑t + ↑k))) (z : ℤ) :
+  HeightSwitch.delta t (k + 1) z =
+    HeightSwitch.bin (t + k + 1) z *
+      ((↑t + ↑k + 1 - ↑z) * p (↑t + ↑k) (2 * ↑z - (↑t + ↑k)) - ↑z * p (↑t + ↑k) (2 * (↑z - 1) - (↑t + ↑k)))
 ```
 
-- `B_symm` · line 1041 · unverified · axioms unavailable
+- `HeightSwitch.delta_one` · line 1150 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma B_symm (n : ℕ) (k : ℤ) : B n (-k) = B n k
+HeightSwitch.delta_one (t : ℕ) (z : ℤ) : HeightSwitch.delta t 1 z = HeightSwitch.bin (t + 1) z * -(2 * ↑z - (↑t + 1))
 ```
 
-- `paired` · line 1045 · unverified · axioms unavailable
+- `HeightSwitch.delta_two` · line 1155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma paired {f : ℤ → ℝ} (hf : Summable f) :
-    HasSum (fun j : ℕ => f (↑j+1) + f (-(↑j+1))) ((∑' k, f k) - f 0)
+HeightSwitch.delta_two (t : ℕ) (z : ℤ) :
+  HeightSwitch.delta t 2 z = HeightSwitch.bin (t + 2) z * ((2 * ↑z - (↑t + 2)) ^ 2 - (↑t + 2))
 ```
 
-- `reflection` · line 1055 · unverified · axioms unavailable
+- `HeightSwitch.delta_three` · line 1161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflection (a n : ℕ) :
-    HasSum (fun j : ℕ => diff (B n) ((j+1 : ℤ)*(a+2)))
-      (B n 0 - B n 1 - (W a (2*n) 1 : ℝ))
+HeightSwitch.delta_three (t : ℕ) (z : ℤ) :
+  HeightSwitch.delta t 3 z =
+    HeightSwitch.bin (t + 3) z * (-(2 * ↑z - (↑t + 3)) ^ 3 + (3 * (↑t + 3) - 2) * (2 * ↑z - (↑t + 3)))
 ```
 
-- `telescope_down` · line 1075 · unverified · axioms unavailable
+- `HeightSwitch.delta_four` · line 1168 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma telescope_down (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
-    ∑ v ∈ range m, diff f (k-v) = (f (k+1) - f k) - (f (k-m+1) - f (k-m))
+HeightSwitch.delta_four (t : ℕ) (z : ℤ) :
+  HeightSwitch.delta t 4 z =
+    HeightSwitch.bin (t + 4) z *
+      ((2 * ↑z - (↑t + 4)) ^ 4 - (6 * (↑t + 4) - 8) * (2 * ↑z - (↑t + 4)) ^ 2 + 3 * (↑t + 4) * (↑t + 2))
 ```
 
-- `telescope_up` · line 1084 · unverified · axioms unavailable
+- `HeightSwitch.delta_diff` · line 1180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma telescope_up (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
-    ∑ u ∈ range m, (f (k+u+1) - f (k+u)) = f (k+m) - f k
+HeightSwitch.delta_diff (n : ℕ) (k : ℤ) :
+  HeightSwitch.delta (2 * n) 4 (↑n + k + 2) =
+    HeightSwitch.normFactor n * HeightSwitch.diff (HeightSwitch.diff (HeightSwitch.B n)) k
 ```
 
-- `triangle` · line 1092 · unverified · axioms unavailable
+- `HeightSwitch.fourth` · line 1186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma triangle (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
-    ∑ u ∈ range m, ∑ v ∈ range m, diff f (k+u-v) =
-      f (k+m) - 2*f k + f (k-m)
+HeightSwitch.fourth (n : ℕ) (k : ℤ) :
+  HeightSwitch.normFactor n * HeightSwitch.diff (HeightSwitch.diff (HeightSwitch.B n)) k =
+    HeightSwitch.B (n + 2) k * HeightSwitch.quartic n k
 ```
 
-- `compare_sum` · line 1105 · unverified · axioms unavailable
+- `HeightSwitch.compare_weighted` · line 1198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_sum (n h : ℕ) (hn : h+2 ≤ n) :
-    HasSum (triangleTerm n (h+1))
-      ((dyckHeightCount n (h+1) : ℝ) - dyckHeightCount n (h+2))
+HeightSwitch.compare_weighted (n h : ℕ) (hn : h + 2 ≤ n) :
+  HasSum (HeightSwitch.weighted n (h + 1))
+    (HeightSwitch.normFactor n * (↑(dyckHeightCount n (h + 1)) - ↑(dyckHeightCount n (h + 2))))
 ```
 
-- `bin_raise` · line 1119 · unverified · axioms unavailable
+- `HeightSwitch.width_pos` · line 1211 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_raise (t : ℕ) (z : ℤ) :
-    bin t z * ((t:ℝ)+1) = bin (t+1) z * (t+1-(z:ℝ))
+HeightSwitch.width_pos (n : ℕ) : 0 < HeightSwitch.width n
 ```
 
-- `bin_raise'` · line 1129 · unverified · axioms unavailable
+- `HeightSwitch.B_nonneg` · line 1213 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_raise' (t : ℕ) (z : ℤ) :
-    bin t (z-1) * ((t:ℝ)+1) = bin (t+1) z * (z:ℝ)
+HeightSwitch.B_nonneg (n : ℕ) (k : ℤ) : 0 ≤ HeightSwitch.B n k
 ```
 
-- `delta_step` · line 1141 · unverified · axioms unavailable
+- `HeightSwitch.B_pos` · line 1217 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_step {t k : ℕ} (p : ℝ → ℝ → ℝ)
-    (h : ∀ z : ℤ, delta t k z = bin (t+k) z * p (t+k) (2*z-(t+k) : ℝ)) (z : ℤ) :
-    delta t (k+1) z = bin (t+k+1) z *
-      (((t+k:ℝ)+1-z) * p (t+k) (2*z-(t+k)) - z * p (t+k) (2*(z-1)-(t+k)))
+HeightSwitch.B_pos (n : ℕ) : 0 < HeightSwitch.B n 0
 ```
 
-- `delta_one` · line 1150 · unverified · axioms unavailable
+- `HeightSwitch.ratio_nonneg` · line 1221 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_one (t : ℕ) (z : ℤ) :
-    delta t 1 z = bin (t+1) z * (-(2*(z:ℝ)-(t+1)))
+HeightSwitch.ratio_nonneg (n k : ℕ) : 0 ≤ HeightSwitch.ratio n k
 ```
 
-- `delta_two` · line 1155 · unverified · axioms unavailable
+- `HeightSwitch.ratio_zero` · line 1224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_two (t : ℕ) (z : ℤ) :
-    delta t 2 z = bin (t+2) z * ((2*(z:ℝ)-(t+2))^2-(t+2))
+HeightSwitch.ratio_zero (n : ℕ) : HeightSwitch.ratio n 0 = 1
 ```
 
-- `delta_three` · line 1161 · unverified · axioms unavailable
+- `HeightSwitch.B_next` · line 1227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_three (t : ℕ) (z : ℤ) :
-    delta t 3 z = bin (t+3) z *
-      (-(2*(z:ℝ)-(t+3))^3+(3*(t+3)-2)*(2*z-(t+3)))
+HeightSwitch.B_next (n k : ℕ) : HeightSwitch.B n (↑k + 1) * (↑n + 1 + ↑k) = HeightSwitch.B n ↑k * (↑n - ↑k)
 ```
 
-- `delta_four` · line 1168 · unverified · axioms unavailable
+- `HeightSwitch.ratio_step` · line 1237 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_four (t : ℕ) (z : ℤ) :
-    delta t 4 z = bin (t+4) z * ((2*(z:ℝ)-(t+4))^4 -
-      (6*(t+4)-8)*(2*z-(t+4))^2 + 3*(t+4)*(t+2))
+HeightSwitch.ratio_step (n k : ℕ) :
+  HeightSwitch.ratio n (k + 1) =
+    HeightSwitch.ratio n k *
+      ((1 - HeightSwitch.gap (HeightSwitch.width n) ↑k) / (1 + HeightSwitch.gap (HeightSwitch.width n) ↑k))
 ```
 
-- `delta_diff` · line 1180 · unverified · axioms unavailable
+- `HeightSwitch.loss_step` · line 1246 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_diff (n : ℕ) (k : ℤ) :
-    delta (2*n) 4 (n+k+2) = normFactor n * diff (diff (B n)) k
+HeightSwitch.loss_step (m k : ℝ) (hm : 0 < m) :
+  HeightSwitch.loss m (k + 1) = HeightSwitch.loss m k + (2 * HeightSwitch.gap m k + 2 * HeightSwitch.gap m k ^ 3 / 3)
 ```
 
-- `fourth` · line 1186 · unverified · axioms unavailable
+- `HeightSwitch.ratio_exp` · line 1252 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fourth (n : ℕ) (k : ℤ) :
-    normFactor n * diff (diff (B n)) k = B (n+2) k * quartic n k
+HeightSwitch.ratio_exp {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) : (1 - v) / (1 + v) = Real.exp (-Real.log ((1 + v) / (1 - v)))
 ```
 
-- `compare_weighted` · line 1198 · unverified · axioms unavailable
+- `HeightSwitch.step_upper` · line 1256 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_weighted (n h : ℕ) (hn : h+2 ≤ n) :
-    HasSum (weighted n (h+1))
-      (normFactor n * ((dyckHeightCount n (h+1) : ℝ) - dyckHeightCount n (h+2)))
+HeightSwitch.step_upper {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) : (1 - v) / (1 + v) ≤ Real.exp (-(2 * v + 2 * v ^ 3 / 3))
 ```
 
-- `width_pos` · line 1211 · unverified · axioms unavailable
+- `HeightSwitch.step_lower` · line 1263 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma width_pos (n : ℕ) : 0 < width n
+HeightSwitch.step_lower {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1 / 2) :
+  Real.exp (-(2 * v + 2 * v ^ 3 / 3) - 3 * v ^ 5) ≤ (1 - v) / (1 + v)
 ```
 
-- `B_nonneg` · line 1213 · unverified · axioms unavailable
+- `HeightSwitch.ratio_upper` · line 1274 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma B_nonneg (n : ℕ) (k : ℤ) : 0 ≤ B n k
+HeightSwitch.ratio_upper (n k : ℕ) : HeightSwitch.ratio n k ≤ Real.exp (-HeightSwitch.loss (HeightSwitch.width n) ↑k)
 ```
 
-- `B_pos` · line 1217 · unverified · axioms unavailable
+- `HeightSwitch.fifth` · line 1287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma B_pos (n : ℕ) : 0 < B n 0
+HeightSwitch.fifth (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
+  3 * k ^ 6 / m ^ 5 + 3 * HeightSwitch.gap m k ^ 5 ≤ 3 * (k + 1) ^ 6 / m ^ 5
 ```
 
-- `ratio_nonneg` · line 1221 · unverified · axioms unavailable
+- `HeightSwitch.ratio_lower` · line 1296 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_nonneg (n k : ℕ) : 0 ≤ ratio n k
+HeightSwitch.ratio_lower (n k : ℕ) (hk : 2 * ↑k ≤ HeightSwitch.width n) :
+  Real.exp (-HeightSwitch.loss (HeightSwitch.width n) ↑k - 3 * ↑k ^ 6 / HeightSwitch.width n ^ 5) ≤
+    HeightSwitch.ratio n k
 ```
 
-- `ratio_zero` · line 1224 · unverified · axioms unavailable
+- `HeightSwitch.exp_upper` · line 1312 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma ratio_zero (n : ℕ) : ratio n 0 = 1
+HeightSwitch.exp_upper {d : ℝ} (hd : 0 ≤ d) : Real.exp (-d) ≤ 1 - d + d ^ 2
 ```
 
-- `B_next` · line 1227 · unverified · axioms unavailable
+- `HeightSwitch.loss_bounds` · line 1319 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma B_next (n k : ℕ) :
-    B n (k+1) * (n+1+(k:ℝ)) = B n k * (n-(k:ℝ))
+HeightSwitch.loss_bounds (m : ℝ) (hm : 0 < m) (k : ℕ) :
+  0 ≤ HeightSwitch.loss m ↑k - HeightSwitch.qarg m ↑k ∧
+    HeightSwitch.loss m ↑k - HeightSwitch.qarg m ↑k ≤ HeightSwitch.qarg m ↑k ^ 2 / (6 * m)
 ```
 
-- `ratio_step` · line 1237 · unverified · axioms unavailable
+- `HeightSwitch.bin_error_hi` · line 1335 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_step (n k : ℕ) :
-    ratio n (k+1) = ratio n k * ((1 - gap (width n) k)/(1 + gap (width n) k))
+HeightSwitch.bin_error_hi (n k : ℕ) (m p : ℝ) (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  HeightSwitch.ratio n k ≤ Real.exp (-p) * (1 - p ^ 2 / (6 * m) + HeightSwitch.errorPoly p / m ^ 2)
 ```
 
-- `loss_step` · line 1246 · unverified · axioms unavailable
+- `HeightSwitch.bin_error_lo` · line 1351 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma loss_step (m k : ℝ) (hm : 0 < m) :
-    loss m (k+1) = loss m k + (2 * gap m k + 2 * (gap m k)^3/3)
+HeightSwitch.bin_error_lo (n k : ℕ) (m p : ℝ) (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  Real.exp (-p) * (1 - p ^ 2 / (6 * m) - HeightSwitch.errorPoly p / m ^ 2) ≤ HeightSwitch.ratio n k
 ```
 
-- `ratio_exp` · line 1252 · unverified · axioms unavailable
+- `HeightSwitch.bin_error` · line 1373 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_exp {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) :
-    (1-v)/(1+v) = exp (-log ((1+v)/(1-v)))
+HeightSwitch.bin_error (n k : ℕ) (m p : ℝ) (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  |HeightSwitch.ratio n k - Real.exp (-p) * (1 - p ^ 2 / (6 * m))| ≤ Real.exp (-p) * (HeightSwitch.errorPoly p / m ^ 2)
 ```
 
-- `step_upper` · line 1256 · unverified · axioms unavailable
+- `HeightSwitch.kernel_eq` · line 1384 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step_upper {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) :
-    (1-v)/(1+v) ≤ exp (-(2*v+2*v^3/3))
+HeightSwitch.kernel_eq (n k : ℕ) (m p : ℝ) (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  HeightSwitch.kernel n k = HeightSwitch.ratio n k * (HeightSwitch.pol p + HeightSwitch.lin p / m + 9 / (4 * m ^ 2))
 ```
 
-- `step_lower` · line 1263 · unverified · axioms unavailable
+- `HeightSwitch.pol_bound` · line 1393 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step_lower {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1/2) :
-    exp (-(2*v+2*v^3/3)-3*v^5) ≤ (1-v)/(1+v)
+HeightSwitch.pol_bound {p A : ℝ} (hA : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A) :
+  |HeightSwitch.pol p| ≤ 20 * A ^ 2 ∧ |HeightSwitch.lin p| ≤ 20 * A ∧ HeightSwitch.errorPoly p ≤ 20 * A ^ 4
 ```
 
-- `ratio_upper` · line 1274 · unverified · axioms unavailable
+- `HeightSwitch.ratio_le` · line 1404 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_upper (n k : ℕ) : ratio n k ≤ exp (-loss (width n) k)
+HeightSwitch.ratio_le (n k : ℕ) {m p : ℝ} (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  HeightSwitch.ratio n k ≤ Real.exp (-p)
 ```
 
-- `fifth` · line 1287 · unverified · axioms unavailable
+- `HeightSwitch.ratio_scaled` · line 1410 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fifth (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
-    3*k^6/m^5 + 3*(gap m k)^5 ≤ 3*(k+1)^6/m^5
+HeightSwitch.ratio_scaled (n k : ℕ) {m p A : ℝ} (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k)
+  (hA : 1 ≤ A) (hp' : p ≤ A) :
+  |m ^ 2 * (HeightSwitch.ratio n k - Real.exp (-p) * (1 - p ^ 2 / (6 * m)))| ≤ Real.exp (-p) * (20 * A ^ 4) ∧
+    |m * (HeightSwitch.ratio n k - Real.exp (-p))| ≤ Real.exp (-p) * (21 * A ^ 4)
 ```
 
-- `ratio_lower` · line 1296 · unverified · axioms unavailable
+- `HeightSwitch.kernel_bound` · line 1433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_lower (n k : ℕ) (hk : 2*(k:ℝ) ≤ width n) :
-    exp (-loss (width n) k - 3*(k:ℝ)^6/(width n)^5) ≤ ratio n k
+HeightSwitch.kernel_bound (n k : ℕ) {m p A M : ℝ} (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k)
+  (hA : 1 ≤ A) (hp' : p ≤ A) (hM : Real.exp (-p) ≤ M) :
+  |HeightSwitch.kernel n k - (HeightSwitch.leading p + HeightSwitch.corr p / m)| ≤ 1000 * A ^ 6 * M / m ^ 2
 ```
 
-- `exp_upper` · line 1312 · unverified · axioms unavailable
+- `HeightSwitch.quad_der` · line 1470 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_upper {d : ℝ} (hd : 0 ≤ d) : exp (-d) ≤ 1-d+d^2
+HeightSwitch.quad_der (a b c p : ℝ) :
+  HasDerivAt (fun x => Real.exp (-x) * (a * x ^ 2 + b * x + c))
+    (Real.exp (-p) * (-a * p ^ 2 + (2 * a - b) * p + (b - c))) p
 ```
 
-- `loss_bounds` · line 1319 · unverified · axioms unavailable
+- `HeightSwitch.lead_der1` · line 1479 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma loss_bounds (m : ℝ) (hm : 0 < m) (k : ℕ) :
-    0 ≤ loss m k - qarg m k ∧ loss m k - qarg m k ≤ (qarg m k)^2/(6*m)
+HeightSwitch.lead_der1 (p : ℝ) : HasDerivAt HeightSwitch.leading (HeightSwitch.lead1 p) p
 ```
 
-- `bin_error_hi` · line 1335 · unverified · axioms unavailable
+- `HeightSwitch.lead_der2` · line 1484 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_error_hi (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
-    ratio n k ≤ exp (-p) * (1-p^2/(6*m) + errorPoly p/m^2)
+HeightSwitch.lead_der2 (p : ℝ) : HasDerivAt HeightSwitch.lead1 (HeightSwitch.lead2 p) p
 ```
 
-- `bin_error_lo` · line 1351 · unverified · axioms unavailable
+- `HeightSwitch.lead_der3` · line 1488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_error_lo (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
-    exp (-p) * (1-p^2/(6*m) - errorPoly p/m^2) ≤ ratio n k
+HeightSwitch.lead_der3 (p : ℝ) : HasDerivAt HeightSwitch.lead2 (HeightSwitch.lead3 p) p
 ```
 
-- `bin_error` · line 1373 · unverified · axioms unavailable
+- `HeightSwitch.lead_der4` · line 1493 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_error (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
-    |ratio n k - exp (-p)*(1-p^2/(6*m))| ≤ exp (-p) * (errorPoly p/m^2)
+HeightSwitch.lead_der4 (p : ℝ) : HasDerivAt HeightSwitch.lead3 (HeightSwitch.lead4 p) p
 ```
 
-- `kernel_eq` · line 1384 · unverified · axioms unavailable
+- `HeightSwitch.corr_der1` · line 1497 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_eq (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
-    kernel n k = ratio n k * (pol p + lin p/m + 9/(4*m^2))
+HeightSwitch.corr_der1 (p : ℝ) : HasDerivAt HeightSwitch.corr (HeightSwitch.corr1 p) p
 ```
 
-- `pol_bound` · line 1393 · unverified · axioms unavailable
+- `HeightSwitch.corr_der2` · line 1505 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pol_bound {p A : ℝ} (hA : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A) :
-    |pol p| ≤ 20*A^2 ∧ |lin p| ≤ 20*A ∧ errorPoly p ≤ 20*A^4
+HeightSwitch.corr_der2 (p : ℝ) : HasDerivAt HeightSwitch.corr1 (HeightSwitch.corr2 p) p
 ```
 
-- `ratio_le` · line 1404 · unverified · axioms unavailable
+- `HeightSwitch.lead_bounds` · line 1513 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_le (n k : ℕ) {m p : ℝ} (hm : m = width n) (hp : p = qarg m k) :
-    ratio n k ≤ exp (-p)
+HeightSwitch.lead_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A) (he : Real.exp (-p) ≤ M) :
+  |HeightSwitch.lead2 p| ≤ 200 * A ^ 2 * M ∧
+    |HeightSwitch.lead3 p| ≤ 200 * A ^ 2 * M ∧ |HeightSwitch.lead4 p| ≤ 200 * A ^ 2 * M
 ```
 
-- `ratio_scaled` · line 1410 · unverified · axioms unavailable
+- `HeightSwitch.corr_bounds` · line 1526 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_scaled (n k : ℕ) {m p A : ℝ} (hm : m = width n) (hp : p = qarg m k)
-    (hA : 1 ≤ A) (hp' : p ≤ A) :
-    |m^2 * (ratio n k - exp (-p)*(1-p^2/(6*m)))| ≤ exp (-p) * (20*A^4) ∧
-    |m * (ratio n k - exp (-p))| ≤ exp (-p) * (21*A^4)
+HeightSwitch.corr_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A) (he : Real.exp (-p) ≤ M) :
+  |HeightSwitch.corr1 p| ≤ 100 * A ^ 4 * M ∧ |HeightSwitch.corr2 p| ≤ 100 * A ^ 4 * M
 ```
 
-- `kernel_bound` · line 1433 · unverified · axioms unavailable
+- `HeightSwitch.center_bound` · line 1540 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_bound (n k : ℕ) {m p A M : ℝ} (hm : m = width n) (hp : p = qarg m k)
-    (hA : 1 ≤ A) (hp' : p ≤ A) (hM : exp (-p) ≤ M) :
-    |kernel n k - (leading p + corr p/m)| ≤ 1000*A^6*M/m^2
+HeightSwitch.center_bound {p z x : ℝ} (hx : x ∈ Set.uIcc z p) : |p - x| ≤ |p - z|
 ```
 
-- `quad_der` · line 1470 · unverified · axioms unavailable
+- `HeightSwitch.cubic_der` · line 1551 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma quad_der (a b c p : ℝ) :
-    HasDerivAt (fun x => exp (-x) * (a*x^2+b*x+c))
-      (exp (-p) * (-a*p^2+(2*a-b)*p+(b-c))) p
+HeightSwitch.cubic_der (p t : ℝ) :
+  HasDerivAt (fun x => HeightSwitch.cubic x (p - x)) (HeightSwitch.lead4 t * (p - t) ^ 3 / 6) t
 ```
 
-- `lead_der1` · line 1479 · unverified · axioms unavailable
+- `HeightSwitch.taylor_lead` · line 1561 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_der1 (p : ℝ) : HasDerivAt leading (lead1 p) p
+HeightSwitch.taylor_lead {p z F : ℝ} (hF : 0 ≤ F) (hb : ∀ x ∈ Set.uIcc z p, |HeightSwitch.lead4 x| ≤ F) :
+  |HeightSwitch.leading p - HeightSwitch.cubic z (p - z)| ≤ F * (p - z) ^ 4
 ```
 
-- `lead_der2` · line 1484 · unverified · axioms unavailable
+- `HeightSwitch.linear_der` · line 1576 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_der2 (p : ℝ) : HasDerivAt lead1 (lead2 p) p
+HeightSwitch.linear_der (p t : ℝ) :
+  HasDerivAt (fun x => HeightSwitch.corr x + HeightSwitch.corr1 x * (p - x)) (HeightSwitch.corr2 t * (p - t)) t
 ```
 
-- `lead_der3` · line 1488 · unverified · axioms unavailable
+- `HeightSwitch.taylor_corr` · line 1581 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_der3 (p : ℝ) : HasDerivAt lead2 (lead3 p) p
+HeightSwitch.taylor_corr {p z F : ℝ} (hF : 0 ≤ F) (hb : ∀ x ∈ Set.uIcc z p, |HeightSwitch.corr2 x| ≤ F) :
+  |HeightSwitch.corr p - (HeightSwitch.corr z + HeightSwitch.corr1 z * (p - z))| ≤ F * (p - z) ^ 2
 ```
 
-- `lead_der4` · line 1493 · unverified · axioms unavailable
+- `HeightSwitch.kernel_taylor` · line 1592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_der4 (p : ℝ) : HasDerivAt lead3 (lead4 p) p
+HeightSwitch.kernel_taylor (n k : ℕ) {m p z A M : ℝ} (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k)
+  (hA : 1 ≤ A) (hp' : p ≤ A) (hz : 0 ≤ z) (hz' : z ≤ A) (hM : Real.exp (-p) ≤ M) (hzM : Real.exp (-z) ≤ M)
+  (hd : (p - z) ^ 2 ≤ 4 * A ^ 2 / m) :
+  |HeightSwitch.kernel n k -
+        (HeightSwitch.cubic z (p - z) + (HeightSwitch.corr z + HeightSwitch.corr1 z * (p - z)) / m)| ≤
+    5000 * A ^ 6 * M / m ^ 2
 ```
 
-- `corr_der1` · line 1497 · unverified · axioms unavailable
+- `HeightSwitch.avg_eq` · line 1629 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corr_der1 (p : ℝ) : HasDerivAt corr (corr1 p) p
+HeightSwitch.avg_eq {z m b c r t : ℝ} (hm : 0 < m) (he : m ^ 2 * c ^ 2 = m * r + t) :
+  (HeightSwitch.approx z m (b / m + c) + HeightSwitch.approx z m (b / m - c)) / 2 - HeightSwitch.localTerm z m b r =
+    (HeightSwitch.lead2 z * (b ^ 2 + t) / 2 + HeightSwitch.lead3 z * b * (b ^ 2 / m + 3 * m * c ^ 2) / 6 +
+        HeightSwitch.corr1 z * b) /
+      m ^ 2
 ```
 
-- `corr_der2` · line 1505 · unverified · axioms unavailable
+- `HeightSwitch.avg_bound` · line 1636 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corr_der2 (p : ℝ) : HasDerivAt corr1 (corr2 p) p
+HeightSwitch.avg_bound {z m b c r t A M : ℝ} (hm : 1 ≤ m) (he : m ^ 2 * c ^ 2 = m * r + t) (ha : 1 ≤ A) (hz : 0 ≤ z)
+  (hz' : z ≤ A) (hM : Real.exp (-z) ≤ M) (hb : |b| ≤ A) (hc : m * c ^ 2 ≤ A ^ 2) (ht : |t| ≤ A ^ 2) :
+  |(HeightSwitch.approx z m (b / m + c) + HeightSwitch.approx z m (b / m - c)) / 2 - HeightSwitch.localTerm z m b r| ≤
+    1000 * A ^ 6 * M / m ^ 2
 ```
 
-- `lead_bounds` · line 1513 · unverified · axioms unavailable
+- `HeightSwitch.Window.sl` · line 1666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A)
-    (he : exp (-p) ≤ M) :
-    |lead2 p| ≤ 200*A^2*M ∧ |lead3 p| ≤ 200*A^2*M ∧ |lead4 p| ≤ 200*A^2*M
+HeightSwitch.Window.sl {s m L : ℝ} (self : HeightSwitch.Window s m L) : 2 ≤ s
 ```
 
-- `corr_bounds` · line 1526 · unverified · axioms unavailable
+- `HeightSwitch.Window.sr` · line 1667 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corr_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A)
-    (he : exp (-p) ≤ M) :
-    |corr1 p| ≤ 100*A^4*M ∧ |corr2 p| ≤ 100*A^4*M
+HeightSwitch.Window.sr {s m L : ℝ} (self : HeightSwitch.Window s m L) : s ≤ 3
 ```
 
-- `center_bound` · line 1540 · unverified · axioms unavailable
+- `HeightSwitch.Window.ml` · line 1668 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma center_bound {p z x : ℝ} (hx : x ∈ Set.uIcc z p) : |p-x| ≤ |p-z|
+HeightSwitch.Window.ml {s m L : ℝ} (self : HeightSwitch.Window s m L) : 25 ≤ m
 ```
 
-- `cubic_der` · line 1551 · unverified · axioms unavailable
+- `HeightSwitch.Window.ll` · line 1669 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cubic_der (p t : ℝ) :
-    HasDerivAt (fun x => cubic x (p-x)) (lead4 t*(p-t)^3/6) t
+HeightSwitch.Window.ll {s m L : ℝ} (self : HeightSwitch.Window s m L) : 0 ≤ L
 ```
 
-- `taylor_lead` · line 1561 · unverified · axioms unavailable
+- `HeightSwitch.Window.near` · line 1670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma taylor_lead {p z F : ℝ} (hF : 0 ≤ F)
-    (hb : ∀ x ∈ Set.uIcc z p, |lead4 x| ≤ F) :
-    |leading p - cubic z (p-z)| ≤ F*(p-z)^4
+HeightSwitch.Window.near {s m L : ℝ} (self : HeightSwitch.Window s m L) : |L ^ 2 - s * m| ≤ 8
 ```
 
-- `linear_der` · line 1576 · unverified · axioms unavailable
+- `HeightSwitch.Window.square` · line 1679 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma linear_der (p t : ℝ) :
-    HasDerivAt (fun x => corr x + corr1 x*(p-x)) (corr2 t*(p-t)) t
+HeightSwitch.Window.square {s m L : ℝ} (h : HeightSwitch.Window s m L) : 2 * m - 8 ≤ L ^ 2 ∧ L ^ 2 ≤ 4 * m ∧ 1 ≤ L
 ```
 
-- `taylor_corr` · line 1581 · unverified · axioms unavailable
+- `HeightSwitch.radius_ge` · line 1685 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma taylor_corr {p z F : ℝ} (hF : 0 ≤ F) (hb : ∀ x ∈ Set.uIcc z p, |corr2 x| ≤ F) :
-    |corr p - (corr z + corr1 z*(p-z))| ≤ F*(p-z)^2
+HeightSwitch.radius_ge {a : ℝ} (ha : 1 ≤ a) : 1 ≤ HeightSwitch.radius a
 ```
 
-- `kernel_taylor` · line 1592 · unverified · axioms unavailable
+- `HeightSwitch.center_range` · line 1687 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_taylor (n k : ℕ) {m p z A M : ℝ} (hm : m = width n) (hp : p = qarg m k)
-    (hA : 1 ≤ A) (hp' : p ≤ A) (hz : 0 ≤ z) (hz' : z ≤ A)
-    (hM : exp (-p) ≤ M) (hzM : exp (-z) ≤ M) (hd : (p-z)^2 ≤ 4*A^2/m) :
-    |kernel n k - (cubic z (p-z) + (corr z + corr1 z*(p-z))/m)| ≤ 5000*A^6*M/m^2
+HeightSwitch.center_range {s m L a : ℝ} (h : HeightSwitch.Window s m L) (_ha : 1 ≤ a) :
+  0 ≤ a ^ 2 * s ∧ a ^ 2 * s ≤ HeightSwitch.radius a ∧ Real.exp (-(a ^ 2 * s)) ≤ HeightSwitch.weight a
 ```
 
-- `avg_eq` · line 1629 · unverified · axioms unavailable
+- `HeightSwitch.arg_range` · line 1695 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma avg_eq {z m b c r t : ℝ} (hm : 0 < m) (he : m^2*c^2 = m*r + t) :
-    (approx z m (b/m+c) + approx z m (b/m-c))/2 - localTerm z m b r =
-    (lead2 z * (b^2+t)/2 + lead3 z * b * (b^2/m + 3*m*c^2)/6 + corr1 z*b)/m^2
+HeightSwitch.arg_range {s m L a r : ℝ} (h : HeightSwitch.Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  a ^ 2 ≤ HeightSwitch.qarg m (a * L + r) ∧ HeightSwitch.qarg m (a * L + r) ≤ HeightSwitch.radius a
 ```
 
-- `avg_bound` · line 1636 · unverified · axioms unavailable
+- `HeightSwitch.geom_bounds` · line 1713 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma avg_bound {z m b c r t A M : ℝ} (hm : 1 ≤ m) (he : m^2*c^2 = m*r+t)
-    (ha : 1 ≤ A) (hz : 0 ≤ z) (hz' : z ≤ A) (hM : exp (-z) ≤ M)
-    (hb : |b| ≤ A) (hc : m*c^2 ≤ A^2) (ht : |t| ≤ A^2) :
-    |(approx z m (b/m+c) + approx z m (b/m-c))/2 - localTerm z m b r| ≤
-      1000*A^6*M/m^2
+HeightSwitch.geom_bounds {s m L a r : ℝ} (h : HeightSwitch.Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  |HeightSwitch.drift s m L a r| ≤ HeightSwitch.radius a ∧
+    m * HeightSwitch.tilt m L a r ^ 2 ≤ HeightSwitch.radius a ^ 2 ∧
+      |4 * a ^ 2 * (L ^ 2 - s * m) * r ^ 2| ≤ HeightSwitch.radius a ^ 2
 ```
 
-- `Window.square` · line 1679 · unverified · axioms unavailable
+- `HeightSwitch.deviation` · line 1733 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Window.square (h : Window s m L) :
-    2*m-8 ≤ L^2 ∧ L^2 ≤ 4*m ∧ 1 ≤ L
+HeightSwitch.deviation {s m L a r : ℝ} (h : HeightSwitch.Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  (HeightSwitch.drift s m L a r / m + HeightSwitch.tilt m L a r) ^ 2 ≤ 4 * HeightSwitch.radius a ^ 2 / m
 ```
 
-- `radius_ge` · line 1685 · unverified · axioms unavailable
+- `HeightSwitch.kernel_window` · line 1746 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radius_ge (ha : 1 ≤ a) : 1 ≤ radius a
+HeightSwitch.kernel_window {s m L a r : ℝ} {n k : ℕ} (hm : m = HeightSwitch.width n) (h : HeightSwitch.Window s m L)
+  (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : ↑k = a * L + r) :
+  |HeightSwitch.kernel n k -
+        HeightSwitch.approx (a ^ 2 * s) m (HeightSwitch.drift s m L a r / m + HeightSwitch.tilt m L a r)| ≤
+    5000 * HeightSwitch.radius a ^ 6 * HeightSwitch.weight a / m ^ 2
 ```
 
-- `center_range` · line 1687 · unverified · axioms unavailable
+- `HeightSwitch.pair_estimate` · line 1763 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma center_range (h : Window s m L) (_ha : 1 ≤ a) :
-    0 ≤ a^2*s ∧ a^2*s ≤ radius a ∧ exp (-(a^2*s)) ≤ weight a
+HeightSwitch.pair_estimate {s m L a r : ℝ} {n k l : ℕ} (hm : m = HeightSwitch.width n) (h : HeightSwitch.Window s m L)
+  (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : ↑k = a * L + r) (hl : ↑l = a * L - r) :
+  |(HeightSwitch.kernel n k + HeightSwitch.kernel n l) / 2 - HeightSwitch.localApprox s m L a r| ≤
+    6000 * HeightSwitch.radius a ^ 6 * HeightSwitch.weight a / m ^ 2
 ```
 
-- `arg_range` · line 1695 · unverified · axioms unavailable
+- `HeightSwitch.offset_ge` · line 1786 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma arg_range (h : Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
-    a^2 ≤ qarg m (a*L+r) ∧ qarg m (a*L+r) ≤ radius a
+HeightSwitch.offset_ge (h j u v : ℕ) (hv : v ∈ range (j + 1)) : v ≤ (j + 1) * (h + 2) + u
 ```
 
-- `geom_bounds` · line 1713 · unverified · axioms unavailable
+- `HeightSwitch.offset_cast` · line 1792 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma geom_bounds (h : Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
-    |drift s m L a r| ≤ radius a ∧ m*(tilt m L a r)^2 ≤ (radius a)^2 ∧
-    |4*a^2*(L^2-s*m)*r^2| ≤ (radius a)^2
+HeightSwitch.offset_cast (h j u v : ℕ) (hv : v ∈ range (j + 1)) :
+  ↑(HeightSwitch.offset h j u v) = (↑j + 1) * (↑h + 2) + (↑u - ↑v)
 ```
 
-- `deviation` · line 1733 · unverified · axioms unavailable
+- `HeightSwitch.block_sum` · line 1805 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma deviation (h : Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
-    (drift s m L a r/m + tilt m L a r)^2 ≤ 4*(radius a)^2/m
+HeightSwitch.block_sum (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+  HasSum (HeightSwitch.block n h) (HeightSwitch.comparison n h)
 ```
 
-- `kernel_window` · line 1746 · unverified · axioms unavailable
+- `HeightSwitch.block_avg` · line 1822 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_window {n k : ℕ} (hm : m = width n) (h : Window s m L)
-    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) :
-    |kernel n k - approx (a^2*s) m (drift s m L a r/m + tilt m L a r)| ≤
-      5000*(radius a)^6*weight a/m^2
+HeightSwitch.block_avg (n h j : ℕ) :
+  HeightSwitch.block n h j =
+    ∑ u ∈ range (j + 1),
+      ∑ v ∈ range (j + 1),
+        (HeightSwitch.kernel n (HeightSwitch.offset h j u v) + HeightSwitch.kernel n (HeightSwitch.offset h j v u)) / 2
 ```
 
-- `pair_estimate` · line 1763 · unverified · axioms unavailable
+- `HeightSwitch.sum_first` · line 1831 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pair_estimate {n k l : ℕ} (hm : m = width n) (h : Window s m L)
-    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
-    |(kernel n k + kernel n l)/2 - localApprox s m L a r| ≤
-      6000*(radius a)^6*weight a/m^2
+HeightSwitch.sum_first (n : ℕ) : ∑ i ∈ range n, ↑i = ↑n * (↑n - 1) / 2
 ```
 
-- `offset_ge` · line 1786 · unverified · axioms unavailable
+- `HeightSwitch.sum_square` · line 1836 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma offset_ge (h j u v : ℕ) (hv : v ∈ range (j+1)) :
-    v ≤ (j+1)*(h+2)+u
+HeightSwitch.sum_square (n : ℕ) : ∑ i ∈ range n, ↑i ^ 2 = ↑n * (↑n - 1) * (2 * ↑n - 1) / 6
 ```
 
-- `offset_cast` · line 1792 · unverified · axioms unavailable
+- `HeightSwitch.moment` · line 1842 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma offset_cast (h j u v : ℕ) (hv : v ∈ range (j+1)) :
-    (offset h j u v : ℝ) = ((j:ℝ)+1)*(h+2)+((u:ℝ)-v)
+HeightSwitch.moment (n : ℕ) : ∑ u ∈ range n, ∑ v ∈ range n, (↑u - ↑v) ^ 2 = ↑n ^ 2 * (↑n ^ 2 - 1) / 6
 ```
 
-- `block_sum` · line 1805 · unverified · axioms unavailable
+- `HeightSwitch.sum_local` · line 1855 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_sum (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
-    HasSum (block n h) (comparison n h)
+HeightSwitch.sum_local (s m L : ℝ) (j : ℕ) :
+  ∑ u ∈ range j, ∑ v ∈ range j, HeightSwitch.localApprox s m L (↑j) (↑u - ↑v) = HeightSwitch.model s m L ↑j
 ```
 
-- `block_avg` · line 1822 · unverified · axioms unavailable
+- `HeightSwitch.block_estimate` · line 1870 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_avg (n h j : ℕ) :
-    block n h j =
-    ∑ u ∈ range (j+1), ∑ v ∈ range (j+1),
-      (kernel n (offset h j u v) + kernel n (offset h j v u))/2
+HeightSwitch.block_estimate {s : ℝ} {n h j : ℕ} (hw : HeightSwitch.Window s (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.block n h j - HeightSwitch.model s (HeightSwitch.width n) (↑h + 2) (↑j + 1)| ≤
+    HeightSwitch.cost (↑j + 1) / HeightSwitch.width n ^ 2
 ```
 
-- `sum_first` · line 1831 · unverified · axioms unavailable
+- `HeightSwitch.error_pos` · line 1904 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_first (n : ℕ) : ∑ i ∈ range n, (i : ℝ) = n*(n-1 : ℝ)/2
+HeightSwitch.error_pos : 0 < HeightSwitch.errorConstant
 ```
 
-- `sum_square` · line 1836 · unverified · axioms unavailable
+- `HeightSwitch.cost_sum` · line 1909 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_square (n : ℕ) :
-    ∑ i ∈ range n, (i : ℝ)^2 = n*(n-1 : ℝ)*(2*n-1)/6
+HeightSwitch.cost_sum : HasSum (fun j => HeightSwitch.cost (↑j + 1)) HeightSwitch.errorConstant
 ```
 
-- `moment` · line 1842 · unverified · axioms unavailable
+- `HeightSwitch.bias_sum` · line 1916 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma moment (n : ℕ) :
-    ∑ u ∈ range n, ∑ v ∈ range n, ((u:ℝ)-v)^2 = (n:ℝ)^2*((n:ℝ)^2-1)/6
+HeightSwitch.bias_sum {s : ℝ} (hs : 0 < s) :
+  HasSum (fun j => HeightSwitch.constantTerm s (↑j + 1)) (HeightSwitch.bias s)
 ```
 
-- `sum_local` · line 1855 · unverified · axioms unavailable
+- `HeightSwitch.slope_sum` · line 1926 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_local (s m L : ℝ) (j : ℕ) :
-    ∑ u ∈ range j, ∑ v ∈ range j, localApprox s m L j ((u:ℝ)-v) =
-      model s m L j
+HeightSwitch.slope_sum {s : ℝ} (hs : 0 < s) :
+  HasSum (fun j => HeightSwitch.slopeTerm s (↑j + 1)) (-HeightSwitch.curvature s)
 ```
 
-- `block_estimate` · line 1870 · unverified · axioms unavailable
+- `HeightSwitch.base_sum` · line 1935 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_estimate {n h j : ℕ} (hw : Window s (width n) (h+2)) :
-    |block n h j - model s (width n) (h+2) (j+1)| ≤ cost (j+1)/(width n)^2
+HeightSwitch.base_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HasSum (fun j => HeightSwitch.baseTerm (K ^ 2) (↑j + 1)) 0
 ```
 
-- `error_pos` · line 1904 · unverified · axioms unavailable
+- `HeightSwitch.model_sum` · line 1949 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma error_pos : 0 < errorConstant
+HeightSwitch.model_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (m L : ℝ) :
+  HasSum (fun j => HeightSwitch.model (K ^ 2) m L (↑j + 1))
+    ((-HeightSwitch.curvature (K ^ 2) * (L ^ 2 - K ^ 2 * m) + HeightSwitch.bias (K ^ 2)) / m)
 ```
 
-- `cost_sum` · line 1909 · unverified · axioms unavailable
+- `HeightSwitch.scale_bounds` · line 1959 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cost_sum :
-    HasSum (fun j : ℕ => cost ((j:ℝ)+1)) errorConstant
+HeightSwitch.scale_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) : 2 ≤ K ^ 2 ∧ K ^ 2 ≤ 3
 ```
 
-- `bias_sum` · line 1916 · unverified · axioms unavailable
+- `HeightSwitch.scale_curv` · line 1964 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bias_sum (hs : 0 < s) : HasSum (fun j : ℕ => constantTerm s ((j:ℝ)+1)) (bias s)
+HeightSwitch.scale_curv {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.curvature (K ^ 2) < 0
 ```
 
-- `slope_sum` · line 1926 · unverified · axioms unavailable
+- `HeightSwitch.shift_formula` · line 1968 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_sum (hs : 0 < s) :
-    HasSum (fun j : ℕ => slopeTerm s ((j:ℝ)+1)) (-curvature s)
+HeightSwitch.shift_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) :
+  -HeightSwitch.curvature (K ^ 2) * HeightSwitch.residual (K ^ 2) n h =
+    -HeightSwitch.curvature (K ^ 2) * ((↑h + 2) ^ 2 - K ^ 2 * HeightSwitch.width n) + HeightSwitch.bias (K ^ 2)
 ```
 
-- `base_sum` · line 1935 · unverified · axioms unavailable
+- `HeightSwitch.comparison_expansion` · line 1977 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    HasSum (fun j : ℕ => baseTerm (K^2) ((j:ℝ)+1)) 0
+HeightSwitch.comparison_expansion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Window (K ^ 2) (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.comparison n h -
+        -HeightSwitch.curvature (K ^ 2) * HeightSwitch.residual (K ^ 2) n h / HeightSwitch.width n| ≤
+    HeightSwitch.errorConstant / HeightSwitch.width n ^ 2
 ```
 
-- `model_sum` · line 1949 · unverified · axioms unavailable
+- `HeightSwitch.comparison_sign` · line 1991 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma model_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (m L : ℝ) :
-    HasSum (fun j : ℕ => model (K^2) m L ((j:ℝ)+1))
-      ((-curvature (K^2)*(L^2-K^2*m) + bias (K^2))/m)
+HeightSwitch.comparison_sign (n h : ℕ) :
+  HeightSwitch.comparison n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `scale_bounds` · line 1959 · unverified · axioms unavailable
+- `HeightSwitch.outside_error` · line 2001 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    2 ≤ K^2 ∧ K^2 ≤ 3
+HeightSwitch.outside_error {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Window (K ^ 2) (HeightSwitch.width n) (↑h + 2))
+  (hsep :
+    HeightSwitch.errorConstant <
+      -HeightSwitch.curvature (K ^ 2) * |HeightSwitch.residual (K ^ 2) n h| * HeightSwitch.width n) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `scale_curv` · line 1964 · unverified · axioms unavailable
+- `HeightSwitch.exp_eight` · line 2018 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_curv {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    curvature (K^2) < 0
+HeightSwitch.exp_eight : 2900 ≤ Real.exp 8
 ```
 
-- `shift_formula` · line 1968 · unverified · axioms unavailable
+- `HeightSwitch.exp_large` · line 2024 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) :
-    -curvature (K^2) * residual (K^2) n h =
-    -curvature (K^2) * (((h:ℝ)+2)^2 - K^2*width n) + bias (K^2)
+HeightSwitch.exp_large : 1200000000 ≤ Real.exp 21
 ```
 
-- `comparison_expansion` · line 1977 · unverified · axioms unavailable
+- `HeightSwitch.two_bound` · line 2030 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem comparison_expansion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Window (K^2) (width n) (h+2)) :
-    |comparison n h - (-curvature (K^2) * residual (K^2) n h)/width n| ≤
-      errorConstant/(width n)^2
+HeightSwitch.two_bound {s : ℝ} (hs : 8 / 3 ≤ s) : Real.exp (-(2 ^ 2 * s)) ≤ Real.exp (-s) / 2900
 ```
 
-- `comparison_sign` · line 1991 · unverified · axioms unavailable
+- `HeightSwitch.tail_power` · line 2036 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma comparison_sign (n h : ℕ) : comparison n h < 0 ↔
-    dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.tail_power {s : ℝ} (hs : 8 / 3 ≤ s) (j : ℕ) :
+  (↑j + 3) ^ 10 * Real.exp (-((↑j + 3) ^ 2 * s)) ≤ Real.exp (-s) / 20000 * (1 / 2) ^ j
 ```
 
-- `outside_error` · line 2001 · unverified · axioms unavailable
+- `HeightSwitch.three_tail` · line 2064 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem outside_error {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Window (K^2) (width n) (h+2))
-    (hsep : errorConstant < -curvature (K^2) * |residual (K^2) n h| * width n) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.three_tail {s c S : ℝ} (hs : 8 / 3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ) (hf : HasSum (fun j => f (↑j + 1)) S)
+  (hb : ∀ (a : ℝ), 3 ≤ a → |f a| ≤ c * (a ^ 10 * Real.exp (-(a ^ 2 * s)))) :
+  |S - (f 1 + f 2)| ≤ c * Real.exp (-s) / 10000
 ```
 
-- `exp_eight` · line 2018 · unverified · axioms unavailable
+- `HeightSwitch.base_general` · line 2088 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_eight : 2900 ≤ exp 8
+HeightSwitch.base_general {x : ℝ} (hx : 0 < x) :
+  HasSum (fun j => HeightSwitch.baseTerm (x ^ 2) (↑j + 1)) (-deriv heightDensity x)
 ```
 
-- `exp_large` · line 2024 · unverified · axioms unavailable
+- `HeightSwitch.base_small` · line 2099 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_large : 1200000000 ≤ exp 21
+HeightSwitch.base_small : 0 < deriv heightDensity √(8 / 3)
 ```
 
-- `two_bound` · line 2030 · unverified · axioms unavailable
+- `HeightSwitch.scale_refined` · line 2117 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_bound {s : ℝ} (hs : 8/3 ≤ s) :
-    exp (-(2^2*s)) ≤ exp (-s)/2900
+HeightSwitch.scale_refined {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  8 / 3 ≤ K ^ 2 ∧ K ^ 2 ≤ 11 / 4
 ```
 
-- `tail_power` · line 2036 · unverified · axioms unavailable
+- `HeightSwitch.test_eq` · line 2146 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tail_power {s : ℝ} (hs : 8/3 ≤ s) (j : ℕ) :
-    ((j:ℝ)+3)^10 * exp (-(((j:ℝ)+3)^2*s)) ≤ exp (-s)/20000 * (1/2)^j
+HeightSwitch.test_eq (s q a : ℝ) :
+  HeightSwitch.correctionTest s q a = HeightSwitch.polyTest s q a * Real.exp (-(a ^ 2 * s))
 ```
 
-- `three_tail` · line 2064 · unverified · axioms unavailable
+- `HeightSwitch.poly_bound` · line 2151 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma three_tail {s c S : ℝ} (hs : 8/3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ)
-    (hf : HasSum (fun j : ℕ => f (j+1)) S)
-    (hb : ∀ a : ℝ, 3 ≤ a → |f a| ≤ c*(a^10 * exp (-(a^2*s)))) :
-    |S - (f 1 + f 2)| ≤ c * exp (-s)/10000
+HeightSwitch.poly_bound {s q a : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) (ha : 3 ≤ a) :
+  |HeightSwitch.polyTest s q a| ≤ 1000 * a ^ 10
 ```
 
-- `base_general` · line 2088 · unverified · axioms unavailable
+- `HeightSwitch.test_bounds` · line 2187 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_general {x : ℝ} (hx : 0 < x) :
-    HasSum (fun j : ℕ => baseTerm (x^2) ((j:ℝ)+1)) (-deriv heightDensity x)
+HeightSwitch.test_bounds {s : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) :
+  4 ≤ HeightSwitch.polyTest s 3 1 ∧
+    0 ≤ HeightSwitch.polyTest s 3 2 ∧ HeightSwitch.polyTest s 4 1 ≤ -4 ∧ HeightSwitch.polyTest s 4 2 ≤ 7000
 ```
 
-- `base_small` · line 2099 · unverified · axioms unavailable
+- `HeightSwitch.test_tail` · line 2201 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_small : 0 < deriv heightDensity (√(8/3))
+HeightSwitch.test_tail {s q : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+  |-HeightSwitch.curvature s * (HeightSwitch.shiftQ s - q) -
+        (HeightSwitch.polyTest s q 1 * Real.exp (-s) + HeightSwitch.polyTest s q 2 * Real.exp (-(2 ^ 2 * s)))| ≤
+    1000 * Real.exp (-s) / 10000
 ```
 
-- `scale_refined` · line 2117 · unverified · axioms unavailable
+- `HeightSwitch.shift_range` · line 2217 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scale_refined {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    8/3 ≤ K^2 ∧ K^2 ≤ 11/4
+HeightSwitch.shift_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  3 ≤ HeightSwitch.shiftQ (K ^ 2) ∧ HeightSwitch.shiftQ (K ^ 2) ≤ 4
 ```
 
-- `test_eq` · line 2146 · unverified · axioms unavailable
+- `HeightSwitch.boundary_window` · line 2244 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_eq (s q a : ℝ) :
-    correctionTest s q a = polyTest s q a * exp (-(a^2*s))
+HeightSwitch.boundary_window {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn :
+    n = HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ∨
+      n + 1 = HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h)
+  (hn' : 25 ≤ HeightSwitch.width n) : HeightSwitch.Window (K ^ 2) (HeightSwitch.width n) (↑h + 2)
 ```
 
-- `poly_bound` · line 2151 · unverified · axioms unavailable
+- `HeightSwitch.near_iff` · line 2260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma poly_bound {s q a : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4)
-    (hq : 3 ≤ q) (hq' : q ≤ 4) (ha : 3 ≤ a) :
-    |polyTest s q a| ≤ 1000*a^10
+HeightSwitch.near_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.CloseChecks (K ^ 2) ↔ HeightSwitch.Switches (HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)))
 ```
 
-- `test_bounds` · line 2187 · unverified · axioms unavailable
+- `HeightSwitch.reduction` · line 2281 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_bounds {s : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
-    4 ≤ polyTest s 3 1 ∧ 0 ≤ polyTest s 3 2 ∧
-    polyTest s 4 1 ≤ -4 ∧ polyTest s 4 2 ≤ 7000
+HeightSwitch.reduction {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.CloseChecks (K ^ 2) ↔
+    ∀ (n : ℕ),
+      1 ≤ n →
+        0 ≤ K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) ∧
+          ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2)) - 1⌋
 ```
 
-- `test_tail` · line 2201 · unverified · axioms unavailable
+- `HeightSwitch.from_close` · line 2289 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_tail {s q : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4)
-    (hq : 3 ≤ q) (hq' : q ≤ 4) :
-    |(-curvature s)*(shiftQ s - q) -
-      (polyTest s q 1 * exp (-s) + polyTest s q 2 * exp (-(2^2*s)))| ≤
-      1000 * exp (-s)/10000
+HeightSwitch.from_close
+  (ht : ∀ (K : ℝ), 0 < K → IsMaxOn heightDensity (Set.Ioi 0) K → HeightSwitch.CloseChecks (K ^ 2)) :
+  ∃ K q r,
+    K ∈ Set.Ioi 0 ∧
+      IsMaxOn heightDensity (Set.Ioi 0) K ∧
+        ∀ (n : ℕ), 1 ≤ n → 0 ≤ K ^ 2 * ↑n + q ∧ ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + q) + r⌋
 ```
 
-- `shift_range` · line 2217 · unverified · axioms unavailable
+- `HeightSwitch.wave_positive` · line 2302 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shift_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    3 ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ 4
+HeightSwitch.wave_positive (h i : ℕ) (hi : 0 < i) (hi' : i ≤ h + 1) : 0 < HeightSwitch.wave h i
 ```
 
-- `boundary_window` · line 2244 · unverified · axioms unavailable
+- `HeightSwitch.wave_zero` · line 2308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_window {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h)
-    (hn : n = boundary (K^2) (shiftQ (K^2)) h ∨ n+1 = boundary (K^2) (shiftQ (K^2)) h)
-    (hn' : 25 ≤ width n) : Window (K^2) (width n) (h+2)
+HeightSwitch.wave_zero (h : ℕ) : HeightSwitch.wave h 0 = 0
 ```
 
-- `near_iff` · line 2260 · unverified · axioms unavailable
+- `HeightSwitch.wave_end` · line 2310 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma near_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    CloseChecks (K^2) ↔ Switches (boundary (K^2) (shiftQ (K^2)))
+HeightSwitch.wave_end (h : ℕ) : HeightSwitch.wave h (h + 2) = 0
 ```
 
-- `reduction` · line 2281 · unverified · axioms unavailable
+- `HeightSwitch.rate_pos` · line 2316 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduction {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    CloseChecks (K^2) ↔
-    ∀ n : ℕ, 1 ≤ n → 0 ≤ K^2*n + shiftQ (K^2) ∧
-      (modalHeight n : ℤ) = ⌊Real.sqrt (K^2*n + shiftQ (K^2)) - 1⌋
+HeightSwitch.rate_pos (h : ℕ) (hh : 1 ≤ h) : 0 < HeightSwitch.rate h
 ```
 
-- `from_close` · line 2289 · unverified · axioms unavailable
+- `HeightSwitch.rate_lt` · line 2324 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem from_close (ht : ∀ K : ℝ, 0 < K → IsMaxOn heightDensity (Set.Ioi 0) K →
-    CloseChecks (K^2)) :
-    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
-      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
-        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋
+HeightSwitch.rate_lt (h : ℕ) : HeightSwitch.rate h < HeightSwitch.rate (h + 1)
 ```
 
-- `wave_positive` · line 2302 · unverified · axioms unavailable
+- `HeightSwitch.wave_step` · line 2332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma wave_positive (h i : ℕ) (hi : 0 < i) (hi' : i ≤ h+1) : 0 < wave h i
+HeightSwitch.wave_step (h i : ℕ) (hi : 0 < i) :
+  HeightSwitch.wave h (i - 1) + HeightSwitch.wave h (i + 1) = HeightSwitch.rate h * HeightSwitch.wave h i
 ```
 
-- `wave_zero` · line 2308 · unverified · axioms unavailable
+- `HeightSwitch.W_reach` · line 2340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma wave_zero (h : ℕ) : wave h 0 = 0
+HeightSwitch.W_reach (h t i : ℕ) (hh : 1 ≤ h) (hi : 0 < i) (hi' : i ≤ h + 1) (ht : i ≤ t + 1)
+  (hp : i % 2 = (t + 1) % 2) : 0 < HeightSwitch.W h t i
 ```
 
-- `wave_end` · line 2310 · unverified · axioms unavailable
+- `HeightSwitch.W_upper` · line 2350 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma wave_end (h : ℕ) : wave h (h+2) = 0
+HeightSwitch.W_upper (h t i : ℕ) (hi : i ≤ h + 2) :
+  ↑(HeightSwitch.W h t i) * HeightSwitch.wave h 1 ≤ HeightSwitch.rate h ^ t * HeightSwitch.wave h i
 ```
 
-- `rate_pos` · line 2316 · unverified · axioms unavailable
+- `HeightSwitch.W_lower` · line 2370 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rate_pos (h : ℕ) (hh : 1 ≤ h) : 0 < rate h
+HeightSwitch.W_lower (h t i : ℕ) (hh : 1 ≤ h) (hi : i ≤ h + 2) (hp : i % 2 = (t + 1) % 2) :
+  HeightSwitch.rate h ^ t * HeightSwitch.wave h i ≤ ↑(HeightSwitch.W h (2 * h + t) i)
 ```
 
-- `rate_lt` · line 2324 · unverified · axioms unavailable
+- `HeightSwitch.W_return_upper` · line 2386 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rate_lt (h : ℕ) : rate h < rate (h+1)
+HeightSwitch.W_return_upper (h t : ℕ) : ↑(HeightSwitch.W h t 1) ≤ HeightSwitch.rate h ^ t
 ```
 
-- `wave_step` · line 2332 · unverified · axioms unavailable
+- `HeightSwitch.W_growth` · line 2389 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma wave_step (h i : ℕ) (hi : 0 < i) :
-    wave h (i-1) + wave h (i+1) = rate h * wave h i
+HeightSwitch.W_growth (h : ℕ) (hh : 1 ≤ h) :
+  ∃ n, h < n ∧ HeightSwitch.W h (2 * n) 1 * 2 < HeightSwitch.W (h + 1) (2 * n) 1
 ```
 
-- `W_reach` · line 2340 · unverified · axioms unavailable
+- `HeightSwitch.eventually_win` · line 2405 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_reach (h t i : ℕ) (hh : 1 ≤ h) (hi : 0 < i) (hi' : i ≤ h+1)
-    (ht : i ≤ t+1) (hp : i%2 = (t+1)%2) : 0 < W h t i
+HeightSwitch.eventually_win (h : ℕ) (hh : 1 ≤ h) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `W_upper` · line 2350 · unverified · axioms unavailable
+- `HeightSwitch.mode_unbounded` · line 2416 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_upper (h t i : ℕ) (hi : i ≤ h+2) :
-    (W h t i : ℝ)*wave h 1 ≤ rate h ^ t * wave h i
+HeightSwitch.mode_unbounded : Filter.Tendsto modalHeight Filter.atTop Filter.atTop
 ```
 
-- `W_lower` · line 2370 · unverified · axioms unavailable
+- `HeightSwitch.stable_sign` · line 2427 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_lower (h t i : ℕ) (hh : 1 ≤ h) (hi : i ≤ h+2) (hp : i%2 = (t+1)%2) :
-    rate h ^ t * wave h i ≤ (W h (2*h+t) i : ℝ)
+HeightSwitch.stable_sign {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    ∀ (n : ℕ),
+      h < n →
+        ε ≤ |HeightSwitch.residual (K ^ 2) n h| →
+          |HeightSwitch.residual (K ^ 2) n h| ≤ 3 →
+            (dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.residual (K ^ 2) n h ≤ 0)
 ```
 
-- `W_return_upper` · line 2386 · unverified · axioms unavailable
+- `HeightSwitch.wide_boundary` · line 2458 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_return_upper (h t : ℕ) : (W h t 1 : ℝ) ≤ rate h ^ t
+HeightSwitch.wide_boundary {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq : q ≤ 5) {h : ℕ} (hh : 2 ≤ h) :
+  h + 1 < HeightSwitch.boundary s q h
 ```
 
-- `W_growth` · line 2389 · unverified · axioms unavailable
+- `HeightSwitch.straddle` · line 2464 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_growth (h : ℕ) (hh : 1 ≤ h) : ∃ n : ℕ, h < n ∧ W h (2*n) 1 * 2 < W (h+1) (2*n) 1
+HeightSwitch.straddle {s q : ℝ} (hs : 0 < s) (h : ℕ) (hf : 1 ≤ HeightSwitch.boundary s q h) :
+  s * (↑(HeightSwitch.boundary s q h) - 1) + q < (↑h + 2) ^ 2 ∧ (↑h + 2) ^ 2 ≤ s * ↑(HeightSwitch.boundary s q h) + q
 ```
 
-- `eventually_win` · line 2405 · unverified · axioms unavailable
+- `HeightSwitch.stable_comparisons` · line 2471 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eventually_win (h : ℕ) (hh : 1 ≤ h) :
-    ∀ᶠ n : ℕ in atTop, dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.stable_comparisons {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε)
+  (hε' : ε ≤ 1 / 4) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    ∀ (n : ℕ),
+      h < n →
+        (HeightSwitch.residual (K ^ 2) n h ≤ -ε → dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+          (ε < HeightSwitch.residual (K ^ 2) n h → dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `mode_unbounded` · line 2416 · unverified · axioms unavailable
+- `HeightSwitch.mode_straddles` · line 2521 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_unbounded : Tendsto modalHeight atTop atTop
+HeightSwitch.mode_straddles {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    (↑(modalHeight n) + 1) ^ 2 ≤ K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) + ε ∧
+      K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) - ε < (↑(modalHeight n) + 2) ^ 2
 ```
 
-- `stable_sign` · line 2428 · unverified · axioms unavailable
+- `HeightSwitch.eventual_floor_bounds` · line 2550 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma stable_sign {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hε : 0 < ε) :
-    ∀ᶠ h : ℕ in atTop, ∀ n : ℕ, h < n →
-      ε ≤ |residual (K^2) n h| → |residual (K^2) n h| ≤ 3 →
-      (dyckHeightCount n h < dyckHeightCount n (h+1) ↔ residual (K^2) n h ≤ 0)
+HeightSwitch.eventual_floor_bounds {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ⌊√(K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) - ε) - 1⌋ ≤ ↑(modalHeight n) ∧
+      ↑(modalHeight n) ≤ ⌊√(K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) + ε) - 1⌋
 ```
 
-- `wide_boundary` · line 2458 · unverified · axioms unavailable
+- `HeightSwitch.formula_cross` · line 2569 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma wide_boundary {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq : q ≤ 5)
-    {h : ℕ} (hh : 2 ≤ h) : h+1 < boundary s q h
+HeightSwitch.formula_cross {s q r : ℝ} (hf : HeightSwitch.Formula s q r) {n h : ℕ} (hn : 1 ≤ n) (hh : r ≤ ↑h + 1) :
+  h < modalHeight n ↔ (↑h + 1 - r) ^ 2 ≤ s * ↑n + q
 ```
 
-- `straddle` · line 2464 · unverified · axioms unavailable
+- `HeightSwitch.mode_cross` · line 2577 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma straddle {s q : ℝ} (hs : 0 < s) (h : ℕ) (hf : 1 ≤ boundary s q h) :
-    s*((boundary s q h : ℝ)-1)+q < ((h:ℝ)+2)^2 ∧
-      ((h:ℝ)+2)^2 ≤ s*boundary s q h+q
+HeightSwitch.mode_cross {s q : ℝ} {n h : ℕ} (h₁ : (↑(modalHeight n) + 1) ^ 2 ≤ s * ↑n + q + 1)
+  (h₂ : s * ↑n + q - 1 < (↑(modalHeight n) + 2) ^ 2) :
+  ((↑h + 2) ^ 2 ≤ s * ↑n + q - 1 → h < modalHeight n) ∧ (h < modalHeight n → (↑h + 2) ^ 2 ≤ s * ↑n + q + 1)
 ```
 
-- `stable_comparisons` · line 2471 · unverified · axioms unavailable
+- `HeightSwitch.formula_dist` · line 2592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem stable_comparisons {K ε : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) (hε' : ε ≤ 1/4) :
-    ∀ᶠ h : ℕ in atTop, ∀ n : ℕ, h < n →
-      (residual (K^2) n h ≤ -ε → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-      (ε < residual (K^2) n h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.formula_dist {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : HeightSwitch.Formula (K ^ 2) q r) :
+  ∀ᶠ (h : ℕ) in Filter.atTop, |(↑h + 1 - r) ^ 2 - (↑h + 2) ^ 2 - (q - HeightSwitch.shiftQ (K ^ 2))| ≤ 4
 ```
 
-- `mode_straddles` · line 2521 · unverified · axioms unavailable
+- `HeightSwitch.forced_r` · line 2625 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mode_straddles {K ε : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop,
-      ((modalHeight n : ℝ)+1)^2 ≤ K^2*n+shiftQ (K^2)+ε ∧
-      K^2*n+shiftQ (K^2)-ε < ((modalHeight n : ℝ)+2)^2
+HeightSwitch.forced_r {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : HeightSwitch.Formula (K ^ 2) q r) : r = -1
 ```
 
-- `eventual_floor_bounds` · line 2550 · unverified · axioms unavailable
+- `HeightSwitch.circle_return` · line 2643 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem eventual_floor_bounds {K ε : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop,
-      ⌊√(K^2*n+shiftQ (K^2)-ε)-1⌋ ≤ (modalHeight n : ℤ) ∧
-      (modalHeight n : ℤ) ≤ ⌊√(K^2*n+shiftQ (K^2)+ε)-1⌋
+HeightSwitch.circle_return (x : HeightSwitch.Circle) :
+  ∃ f, Filter.Tendsto f Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun i => f i • x) Filter.atTop (nhds 0)
 ```
 
-- `formula_cross` · line 2569 · unverified · axioms unavailable
+- `HeightSwitch.square_return` · line 2666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma formula_cross {s q r : ℝ} (hf : Formula s q r) {n h : ℕ} (hn : 1 ≤ n)
-    (hh : r ≤ (h:ℝ)+1) :
-    h < modalHeight n ↔ ((h:ℝ)+1-r)^2 ≤ s*n+q
+HeightSwitch.square_return (x : HeightSwitch.Circle) (N : ℕ) : 0 ∈ closure {y | ∃ m, N ≤ m ∧ m ^ 2 • x = y}
 ```
 
-- `mode_cross` · line 2577 · unverified · axioms unavailable
+- `HeightSwitch.tiny_square` · line 2697 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_cross {s q : ℝ} {n h : ℕ}
-    (h₁ : ((modalHeight n : ℝ)+1)^2 ≤ s*n+q+1)
-    (h₂ : s*n+q-1 < ((modalHeight n : ℝ)+2)^2) :
-    (((h:ℝ)+2)^2 ≤ s*n+q-1 → h < modalHeight n) ∧
-    (h < modalHeight n → ((h:ℝ)+2)^2 ≤ s*n+q+1)
+HeightSwitch.tiny_square (α : ℝ) (N : ℕ) {δ : ℝ} (hd : 0 < δ) : ∃ m, N ≤ m ∧ ∃ z, |↑m ^ 2 * α - ↑z| < δ
 ```
 
-- `formula_dist` · line 2592 · unverified · axioms unavailable
+- `HeightSwitch.square_grid` · line 2706 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma formula_dist {K q r : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hf : Formula (K^2) q r) :
-    ∀ᶠ h : ℕ in atTop, |(((h:ℝ)+1-r)^2-((h:ℝ)+2)^2) - (q-shiftQ (K^2))| ≤ 4
+HeightSwitch.square_grid {δ d t : ℝ} (hδ : 0 < δ) (hd : 0 < d) (hs : d < 1) (hs' : d < δ ^ 2 / 8) (ht : 1 ≤ t)
+  (ht' : t < 2) : ∃ k, 1 ≤ k ∧ |↑k ^ 2 * d - t| < δ
 ```
 
-- `forced_r` · line 2625 · unverified · axioms unavailable
+- `HeightSwitch.signed_grid` · line 2734 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem forced_r {K q r : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hf : Formula (K^2) q r) : r = -1
+HeightSwitch.signed_grid {δ d : ℝ} (β : ℝ) (hδ : 0 < δ) (hd : d ≠ 0) (hs : |d| < 1) (hs' : |d| < δ ^ 2 / 8) :
+  ∃ k, 1 ≤ k ∧ ∃ j, |↑k ^ 2 * d - ↑j - β| < δ
 ```
 
-- `circle_return` · line 2643 · unverified · axioms unavailable
+- `HeightSwitch.irrational_squares` · line 2755 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma circle_return (x : Circle) :
-    ∃ f : ℕ → ℕ, Tendsto f atTop atTop ∧ Tendsto (fun i => f i • x) atTop (𝓝 0)
+HeightSwitch.irrational_squares {α : ℝ} (hα : Irrational α) (β : ℝ) (N : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ L, N ≤ L ∧ ∃ n, |↑L ^ 2 * α - ↑n - β| < δ
 ```
 
-- `square_return` · line 2666 · unverified · axioms unavailable
+- `HeightSwitch.gap_hits` · line 2771 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma square_return (x : Circle) (N : ℕ) :
-    (0 : Circle) ∈ closure {y : Circle | ∃ m : ℕ, N ≤ m ∧ m^2 • x = y}
+HeightSwitch.gap_hits {s u v : ℝ} (hs : 0 < s) (hi : Irrational s) (huv : u < v) (N : ℕ) :
+  ∃ n h, N ≤ n ∧ u < (↑h + 2) ^ 2 - s * ↑n ∧ (↑h + 2) ^ 2 - s * ↑n < v
 ```
 
-- `tiny_square` · line 2697 · unverified · axioms unavailable
+- `HeightSwitch.forced_q` · line 2791 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tiny_square (α : ℝ) (N : ℕ) {δ : ℝ} (hd : 0 < δ) :
-    ∃ m : ℕ, N ≤ m ∧ ∃ z : ℤ, |(m:ℝ)^2*α-z| < δ
+HeightSwitch.forced_q {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hi : Irrational (K ^ 2))
+  (hf : HeightSwitch.Formula (K ^ 2) q r) : q = HeightSwitch.shiftQ (K ^ 2)
 ```
 
-- `square_grid` · line 2706 · unverified · axioms unavailable
+- `HeightSwitch.exact_criterion` · line 2817 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma square_grid {δ d t : ℝ} (hδ : 0 < δ) (hd : 0 < d) (hs : d < 1)
-    (hs' : d < δ^2/8) (ht : 1 ≤ t) (ht' : t < 2) :
-    ∃ k : ℕ, 1 ≤ k ∧ |(k:ℝ)^2*d-t| < δ
+HeightSwitch.exact_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hi : Irrational (K ^ 2)) :
+  (∃ J q r, J ∈ Set.Ioi 0 ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧ HeightSwitch.Formula (J ^ 2) q r) ↔
+    HeightSwitch.CloseChecks (K ^ 2)
 ```
 
-- `signed_grid` · line 2734 · unverified · axioms unavailable
+- `HeightSwitch.loss2_step` · line 2836 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma signed_grid {δ d : ℝ} (β : ℝ) (hδ : 0 < δ) (hd : d ≠ 0)
-    (hs : |d| < 1) (hs' : |d| < δ^2/8) :
-    ∃ k : ℕ, 1 ≤ k ∧ ∃ j : ℤ, |(k:ℝ)^2*d - j - β| < δ
+HeightSwitch.loss2_step (m k : ℝ) (hm : 0 < m) :
+  HeightSwitch.loss2 m (k + 1) =
+    HeightSwitch.loss2 m k +
+      (2 * HeightSwitch.gap m k + 2 * HeightSwitch.gap m k ^ 3 / 3 + 2 * HeightSwitch.gap m k ^ 5 / 5)
 ```
 
-- `irrational_squares` · line 2755 · unverified · axioms unavailable
+- `HeightSwitch.log_step2` · line 2844 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma irrational_squares {α : ℝ} (hα : Irrational α) (β : ℝ) (N : ℕ)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ∃ L : ℕ, N ≤ L ∧ ∃ n : ℤ, |(L:ℝ)^2*α - n - β| < δ
+HeightSwitch.log_step2 {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1 / 2) :
+  Real.exp (-(2 * v + 2 * v ^ 3 / 3 + 2 * v ^ 5 / 5) - 3 * v ^ 7) ≤ (1 - v) / (1 + v) ∧
+    (1 - v) / (1 + v) ≤ Real.exp (-(2 * v + 2 * v ^ 3 / 3 + 2 * v ^ 5 / 5))
 ```
 
-- `gap_hits` · line 2771 · unverified · axioms unavailable
+- `HeightSwitch.seventh` · line 2857 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem gap_hits {s u v : ℝ} (hs : 0 < s) (hi : Irrational s)
-    (huv : u < v) (N : ℕ) :
-    ∃ n h : ℕ, N ≤ n ∧ u < ((h:ℝ)+2)^2-s*n ∧ ((h:ℝ)+2)^2-s*n < v
+HeightSwitch.seventh (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
+  3 * k ^ 8 / m ^ 7 + 3 * HeightSwitch.gap m k ^ 7 ≤ 3 * (k + 1) ^ 8 / m ^ 7
 ```
 
-- `forced_q` · line 2791 · unverified · axioms unavailable
+- `HeightSwitch.ratio_sandwich` · line 2866 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem forced_q {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hi : Irrational (K^2)) (hf : Formula (K^2) q r) : q = shiftQ (K^2)
+HeightSwitch.ratio_sandwich (n k : ℕ) (hk : 2 * ↑k ≤ HeightSwitch.width n) :
+  Real.exp (-HeightSwitch.loss2 (HeightSwitch.width n) ↑k - 3 * ↑k ^ 8 / HeightSwitch.width n ^ 7) ≤
+      HeightSwitch.ratio n k ∧
+    HeightSwitch.ratio n k ≤ Real.exp (-HeightSwitch.loss2 (HeightSwitch.width n) ↑k)
 ```
 
-- `exact_criterion` · line 2817 · unverified · axioms unavailable
+- `HeightSwitch.loss2_cast` · line 2888 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exact_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hi : Irrational (K^2)) :
-    (∃ J q r : ℝ, J ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧
-      Formula (J^2) q r) ↔ CloseChecks (K^2)
+HeightSwitch.loss2_cast (m k c : ℝ) (hm : 0 < m) :
+  -HeightSwitch.loss2 m k - c * k ^ 8 / m ^ 7 =
+    -HeightSwitch.qarg m k +
+      (-HeightSwitch.qarg m k ^ 2 / 6 / m + HeightSwitch.logFix (HeightSwitch.qarg m k) m⁻¹ c / m ^ 2)
 ```
 
-- `loss2_step` · line 2836 · unverified · axioms unavailable
+- `HeightSwitch.exp_small_limit` · line 2899 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma loss2_step (m k : ℝ) (hm : 0 < m) :
-    loss2 m (k+1) = loss2 m k +
-      (2*gap m k + 2*(gap m k)^3/3 + 2*(gap m k)^5/5)
+HeightSwitch.exp_small_limit {ι : Type} {l : Filter ι} {m u v : ι → ℝ} {U V : ℝ} (hm : Filter.Tendsto m l Filter.atTop)
+  (hu : Filter.Tendsto u l (nhds U)) (hv : Filter.Tendsto v l (nhds V)) :
+  Filter.Tendsto (fun i => m i ^ 2 * (Real.exp (u i / m i + v i / m i ^ 2) - (1 + u i / m i))) l (nhds (V + U ^ 2 / 2))
 ```
 
-- `log_step2` · line 2844 · unverified · axioms unavailable
+- `HeightSwitch.exp_ratio_limit` · line 2936 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_step2 {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1/2) :
-    exp (-(2*v+2*v^3/3+2*v^5/5)-3*v^7) ≤ (1-v)/(1+v) ∧
-      (1-v)/(1+v) ≤ exp (-(2*v+2*v^3/3+2*v^5/5))
+HeightSwitch.exp_ratio_limit {ι : Type} {l : Filter ι} {m p : ι → ℝ} {z : ℝ} (hm : Filter.Tendsto m l Filter.atTop)
+  (hp : Filter.Tendsto p l (nhds z)) (c : ℝ) :
+  Filter.Tendsto
+    (fun i =>
+      m i ^ 2 *
+        (Real.exp (-p i + (-p i ^ 2 / 6 / m i + HeightSwitch.logFix (p i) (m i)⁻¹ c / m i ^ 2)) -
+          Real.exp (-p i) * (1 - p i ^ 2 / (6 * m i))))
+    l (nhds (Real.exp (-z) * HeightSwitch.bSecond z))
 ```
 
-- `seventh` · line 2857 · unverified · axioms unavailable
+- `HeightSwitch.bin_second` · line 2957 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma seventh (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
-    3*k^8/m^7 + 3*(gap m k)^7 ≤ 3*(k+1)^8/m^7
+HeightSwitch.bin_second {ι : Type} {l : Filter ι} {z : ℝ} {n k : ι → ℕ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hp : Filter.Tendsto (fun i => HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i)) l (nhds z)) :
+  Filter.Tendsto
+    (fun i =>
+      have w := HeightSwitch.width (n i);
+      have t := HeightSwitch.qarg w ↑(k i);
+      w ^ 2 * (HeightSwitch.ratio (n i) (k i) - Real.exp (-t) * (1 - t ^ 2 / (6 * w))))
+    l (nhds (Real.exp (-z) * HeightSwitch.bSecond z))
 ```
 
-- `ratio_sandwich` · line 2866 · unverified · axioms unavailable
+- `HeightSwitch.kernel_second` · line 2981 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_sandwich (n k : ℕ) (hk : 2*(k:ℝ) ≤ width n) :
-    exp (-loss2 (width n) k - 3*(k:ℝ)^8/(width n)^7) ≤ ratio n k ∧
-      ratio n k ≤ exp (-loss2 (width n) k)
+HeightSwitch.kernel_second {ι : Type} {l : Filter ι} {z : ℝ} {n k : ι → ℕ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hp : Filter.Tendsto (fun i => HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i)) l (nhds z)) :
+  Filter.Tendsto
+    (fun i =>
+      have w := HeightSwitch.width (n i);
+      have t := HeightSwitch.qarg w ↑(k i);
+      w ^ 2 * (HeightSwitch.kernel (n i) (k i) - (HeightSwitch.leading t + HeightSwitch.corr t / w)))
+    l (nhds (HeightSwitch.kernel2 z))
 ```
 
-- `loss2_cast` · line 2888 · unverified · axioms unavailable
+- `HeightSwitch.remainder_point` · line 3020 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma loss2_cast (m k c : ℝ) (hm : 0 < m) :
-    -loss2 m k - c*k^8/m^7 =
-      -qarg m k + (-(qarg m k)^2/6 / m + logFix (qarg m k) m⁻¹ c / m^2)
+HeightSwitch.remainder_point (f g ψ G : ℝ → ℝ) (p z : ℝ) (hf : ∀ (x : ℝ), HasDerivAt f (ψ x * G x) x)
+  (hg : ∀ (x : ℝ), HasDerivAt g (G x) x) (hn : ∀ (x : ℝ), p ≠ x → G x ≠ 0) :
+  ∃ c ∈ Set.uIcc z p, f p - f z = ψ c * (g p - g z)
 ```
 
-- `exp_small_limit` · line 2899 · unverified · axioms unavailable
+- `HeightSwitch.fourth_remainder` · line 3043 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_small_limit (hm : Tendsto m l atTop) (hu : Tendsto u l (𝓝 U))
-    (hv : Tendsto v l (𝓝 V)) :
-    Tendsto (fun i => m i ^ 2 * (exp (u i/m i+v i/m i^2) - (1+u i/m i))) l
-      (𝓝 (V + U^2/2))
+HeightSwitch.fourth_remainder (p z : ℝ) :
+  ∃ c ∈ Set.uIcc z p, HeightSwitch.leading p - HeightSwitch.cubic z (p - z) = HeightSwitch.lead4 c * ((p - z) ^ 4 / 24)
 ```
 
-- `exp_ratio_limit` · line 2936 · unverified · axioms unavailable
+- `HeightSwitch.second_remainder` · line 3059 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_ratio_limit (hm : Tendsto m l atTop) (hp : Tendsto p l (𝓝 z)) (c : ℝ) :
-    Tendsto (fun i => m i ^ 2 * (exp (-p i+(-(p i)^2/6/m i + logFix (p i) (m i)⁻¹ c/m i^2)) -
-      exp (-p i)*(1-(p i)^2/(6*m i)))) l (𝓝 (exp (-z)*bSecond z))
+HeightSwitch.second_remainder (p z : ℝ) :
+  ∃ c ∈ Set.uIcc z p,
+    HeightSwitch.corr p - (HeightSwitch.corr z + HeightSwitch.corr1 z * (p - z)) =
+      HeightSwitch.corr2 c * ((p - z) ^ 2 / 2)
 ```
 
-- `bin_second` · line 2957 · unverified · axioms unavailable
+- `HeightSwitch.tendsto_mid` · line 3068 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_second (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hp : Tendsto (fun i => qarg (width (n i)) (k i)) l (𝓝 z)) :
-    Tendsto (fun i =>
-      let w := width (n i)
-      let t := qarg w (k i)
-      w^2 * (ratio (n i) (k i) - exp (-t)*(1-t^2/(6*w)))) l (𝓝 (exp (-z)*bSecond z))
+HeightSwitch.tendsto_mid {ι : Type} {l : Filter ι} {p : ι → ℝ} {z : ℝ} {c : ι → ℝ} (hp : Filter.Tendsto p l (nhds z))
+  (hc : ∀ (i : ι), c i ∈ Set.uIcc z (p i)) : Filter.Tendsto c l (nhds z)
 ```
 
-- `kernel_second` · line 2981 · unverified · axioms unavailable
+- `HeightSwitch.point_limit` · line 3078 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_second (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hp : Tendsto (fun i => qarg (width (n i)) (k i)) l (𝓝 z)) :
-    Tendsto (fun i =>
-      let w := width (n i)
-      let t := qarg w (k i)
-      w^2 * (kernel (n i) (k i) - (leading t + corr t/w))) l (𝓝 (kernel2 z))
+HeightSwitch.point_limit {ι : Type} {l : Filter ι} {z : ℝ} {n k : ι → ℕ} {D : ℝ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hp : Filter.Tendsto (fun i => HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i)) l (nhds z))
+  (hd :
+    Filter.Tendsto (fun i => HeightSwitch.width (n i) * (HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i) - z) ^ 2) l
+      (nhds D)) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        (HeightSwitch.kernel (n i) (k i) -
+          HeightSwitch.approx z (HeightSwitch.width (n i)) (HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i) - z)))
+    l (nhds (HeightSwitch.pointCorrection z D))
 ```
 
-- `remainder_point` · line 3020 · unverified · axioms unavailable
+- `HeightSwitch.tilt_square_limit` · line 3100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma remainder_point (f g ψ G : ℝ → ℝ) (p z : ℝ)
-    (hf : ∀ x, HasDerivAt f (ψ x * G x) x)
-    (hg : ∀ x, HasDerivAt g (G x) x)
-    (hn : ∀ x, p ≠ x → G x ≠ 0) :
-    ∃ c ∈ Set.uIcc z p, f p - f z = ψ c * (g p - g z)
+HeightSwitch.tilt_square_limit {ι : Type} {l : Filter ι} {m L : ι → ℝ} {s w : ℝ} (hm : Filter.Tendsto m l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * m i) l (nhds w)) (a r : ℝ) :
+  Filter.Tendsto (fun i => m i * HeightSwitch.tilt (m i) (L i) a r ^ 2) l (nhds (4 * (a ^ 2 * s) * r ^ 2))
 ```
 
-- `fourth_remainder` · line 3043 · unverified · axioms unavailable
+- `HeightSwitch.tendsto_zero_sq` · line 3111 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fourth_remainder (p z : ℝ) :
-    ∃ c ∈ Set.uIcc z p, leading p - cubic z (p-z) = lead4 c * ((p-z)^4/24)
+HeightSwitch.tendsto_zero_sq {ι : Type} {l : Filter ι} {u : ι → ℝ} (hu : Filter.Tendsto (fun i => u i ^ 2) l (nhds 0)) :
+  Filter.Tendsto u l (nhds 0)
 ```
 
-- `second_remainder` · line 3059 · unverified · axioms unavailable
+- `HeightSwitch.tilt_limit` · line 3118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma second_remainder (p z : ℝ) :
-    ∃ c ∈ Set.uIcc z p, corr p - (corr z + corr1 z*(p-z)) = corr2 c * ((p-z)^2/2)
+HeightSwitch.tilt_limit {ι : Type} {l : Filter ι} {m L : ι → ℝ} {s w : ℝ} (hm : Filter.Tendsto m l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * m i) l (nhds w)) (a r : ℝ) :
+  Filter.Tendsto (fun i => HeightSwitch.tilt (m i) (L i) a r) l (nhds 0)
 ```
 
-- `tendsto_mid` · line 3068 · unverified · axioms unavailable
+- `HeightSwitch.drift_limit` · line 3126 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tendsto_mid {c : ι → ℝ} (hp : Tendsto p l (𝓝 z))
-    (hc : ∀ i, c i ∈ Set.uIcc z (p i)) : Tendsto c l (𝓝 z)
+HeightSwitch.drift_limit {ι : Type} {l : Filter ι} {m L : ι → ℝ} {s w : ℝ}
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * m i) l (nhds w)) (a r : ℝ) :
+  Filter.Tendsto (fun i => HeightSwitch.drift s (m i) (L i) a r) l (nhds (a ^ 2 * w + r ^ 2))
 ```
 
-- `point_limit` · line 3078 · unverified · axioms unavailable
+- `HeightSwitch.offset_limit` · line 3130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma point_limit {D : ℝ} (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hp : Tendsto (fun i => qarg (width (n i)) (k i)) l (𝓝 z))
-    (hd : Tendsto (fun i => width (n i) * (qarg (width (n i)) (k i) - z)^2) l (𝓝 D)) :
-    Tendsto (fun i => (width (n i))^2 * (kernel (n i) (k i) -
-      approx z (width (n i)) (qarg (width (n i)) (k i)-z))) l (𝓝 (pointCorrection z D))
+HeightSwitch.offset_limit {ι : Type} {l : Filter ι} {n k : ι → ℕ} {L : ι → ℝ} {s w a r : ℝ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * HeightSwitch.width (n i)) l (nhds w))
+  (hk : ∀ (i : ι), ↑(k i) = a * L i + r) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        (HeightSwitch.kernel (n i) (k i) -
+          HeightSwitch.approx (a ^ 2 * s) (HeightSwitch.width (n i))
+            (HeightSwitch.drift s (HeightSwitch.width (n i)) (L i) a r / HeightSwitch.width (n i) +
+              HeightSwitch.tilt (HeightSwitch.width (n i)) (L i) a r)))
+    l (nhds (HeightSwitch.pointCorrection (a ^ 2 * s) (4 * (a ^ 2 * s) * r ^ 2)))
 ```
 
-- `tilt_square_limit` · line 3100 · unverified · axioms unavailable
+- `HeightSwitch.extra_limit` · line 3173 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tilt_square_limit (hm : Tendsto m l atTop)
-    (hw : Tendsto (fun i => (L i)^2-s*m i) l (𝓝 w)) (a r : ℝ) :
-    Tendsto (fun i => m i * (tilt (m i) (L i) a r)^2) l (𝓝 (4*(a^2*s)*r^2))
+HeightSwitch.extra_limit {ι : Type} {l : Filter ι} {m L : ι → ℝ} {s w : ℝ} (hpos : ∀ (i : ι), 0 < m i)
+  (hm : Filter.Tendsto m l Filter.atTop) (hw : Filter.Tendsto (fun i => L i ^ 2 - s * m i) l (nhds w)) (a r : ℝ) :
+  Filter.Tendsto
+    (fun i =>
+      have b := HeightSwitch.drift s (m i) (L i) a r;
+      have c := HeightSwitch.tilt (m i) (L i) a r;
+      m i ^ 2 *
+        ((HeightSwitch.approx (a ^ 2 * s) (m i) (b / m i + c) + HeightSwitch.approx (a ^ 2 * s) (m i) (b / m i - c)) /
+            2 -
+          HeightSwitch.localApprox s (m i) (L i) a r))
+    l (nhds (HeightSwitch.extra (a ^ 2 * s) (a ^ 2 * w + r ^ 2) (4 * (a ^ 2 * s) * r ^ 2) (4 * a ^ 2 * w * r ^ 2)))
 ```
 
-- `tendsto_zero_sq` · line 3111 · unverified · axioms unavailable
+- `HeightSwitch.pair_limit` · line 3204 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tendsto_zero_sq {u : ι → ℝ} (hu : Tendsto (fun i => u i ^ 2) l (𝓝 0)) :
-    Tendsto u l (𝓝 0)
+HeightSwitch.pair_limit {ι : Type} {l : Filter ι} {n k : ι → ℕ} {L : ι → ℝ} {s w a r : ℝ} {k' : ι → ℕ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * HeightSwitch.width (n i)) l (nhds w))
+  (hk : ∀ (i : ι), ↑(k i) = a * L i + r) (hk' : ∀ (i : ι), ↑(k' i) = a * L i - r) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        ((HeightSwitch.kernel (n i) (k i) + HeightSwitch.kernel (n i) (k' i)) / 2 -
+          HeightSwitch.localApprox s (HeightSwitch.width (n i)) (L i) a r))
+    l (nhds (HeightSwitch.coefficient s w a r))
 ```
 
-- `tilt_limit` · line 3118 · unverified · axioms unavailable
+- `HeightSwitch.block_limit` · line 3232 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tilt_limit (hm : Tendsto m l atTop)
-    (hw : Tendsto (fun i => (L i)^2-s*m i) l (𝓝 w)) (a r : ℝ) :
-    Tendsto (fun i => tilt (m i) (L i) a r) l (𝓝 0)
+HeightSwitch.block_limit {ι : Type} {l : Filter ι} {n : ι → ℕ} {s w : ℝ} {h : ι → ℕ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => (↑(h i) + 2) ^ 2 - s * HeightSwitch.width (n i)) l (nhds w)) (j : ℕ) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        (HeightSwitch.block (n i) (h i) j - HeightSwitch.model s (HeightSwitch.width (n i)) (↑(h i) + 2) (↑j + 1)))
+    l (nhds (HeightSwitch.blockCorrection s w j))
 ```
 
-- `drift_limit` · line 3126 · unverified · axioms unavailable
+- `HeightSwitch.second_expansion` · line 3250 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma drift_limit (hw : Tendsto (fun i => (L i)^2-s*m i) l (𝓝 w)) (a r : ℝ) :
-    Tendsto (fun i => drift s (m i) (L i) a r) l (𝓝 (a^2*w+r^2))
+HeightSwitch.second_expansion {ι : Type} {l : Filter ι} {n : ι → ℕ} {w : ℝ} {h : ι → ℕ} {K : ℝ} (hk : 0 < K)
+  (hK : IsMaxOn heightDensity (Set.Ioi 0) K) (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => (↑(h i) + 2) ^ 2 - K ^ 2 * HeightSwitch.width (n i)) l (nhds w))
+  (hh : ∀ᶠ (i : ι) in l, 1 ≤ h i ∧ h i < n i ∧ HeightSwitch.Window (K ^ 2) (HeightSwitch.width (n i)) (↑(h i) + 2)) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        (HeightSwitch.comparison (n i) (h i) -
+          -HeightSwitch.curvature (K ^ 2) * HeightSwitch.residual (K ^ 2) (n i) (h i) / HeightSwitch.width (n i)))
+    l (nhds (HeightSwitch.nextCoeff (K ^ 2) w))
 ```
 
-- `offset_limit` · line 3130 · unverified · axioms unavailable
+- `HeightSwitch.exp_eight_up` · line 3273 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma offset_limit (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hw : Tendsto (fun i => L i ^ 2-s*width (n i)) l (𝓝 w))
-    (hk : ∀ i, (k i : ℝ) = a*L i+r) :
-    Tendsto (fun i => width (n i)^2 * (kernel (n i) (k i) -
-      approx (a^2*s) (width (n i)) (drift s (width (n i)) (L i) a r/width (n i) +
-        tilt (width (n i)) (L i) a r))) l (𝓝 (pointCorrection (a^2*s) (4*(a^2*s)*r^2)))
+HeightSwitch.exp_eight_up : Real.exp (8 + 7 / 100) ≤ 3400
 ```
 
-- `extra_limit` · line 3173 · unverified · axioms unavailable
+- `HeightSwitch.two_lower` · line 3282 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extra_limit (hpos : ∀ i, 0 < m i) (hm : Tendsto m l atTop) (hw : Tendsto (fun i => L i ^ 2-s*m i) l (𝓝 w))
-    (a r : ℝ) :
-    Tendsto (fun i =>
-      let b := drift s (m i) (L i) a r
-      let c := tilt (m i) (L i) a r
-      (m i)^2 * ((approx (a^2*s) (m i) (b/m i+c) + approx (a^2*s) (m i) (b/m i-c))/2 -
-        localApprox s (m i) (L i) a r)) l
-      (𝓝 (extra (a^2*s) (a^2*w+r^2) (4*(a^2*s)*r^2) (4*a^2*w*r^2)))
+HeightSwitch.two_lower {s : ℝ} (hs : s ≤ 269 / 100) : Real.exp (-s) / 3400 ≤ Real.exp (-(2 ^ 2 * s))
 ```
 
-- `pair_limit` · line 3204 · unverified · axioms unavailable
+- `HeightSwitch.base_tail` · line 3288 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pair_limit {k' : ι → ℕ} (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hw : Tendsto (fun i => L i ^ 2-s*width (n i)) l (𝓝 w))
-    (hk : ∀ i, (k i : ℝ) = a*L i+r) (hk' : ∀ i, (k' i : ℝ) = a*L i-r) :
-    Tendsto (fun i => width (n i)^2 *
-      ((kernel (n i) (k i)+kernel (n i) (k' i))/2-localApprox s (width (n i)) (L i) a r))
-      l (𝓝 (coefficient s w a r))
+HeightSwitch.base_tail {s : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) :
+  |-deriv heightDensity √s -
+        (HeightSwitch.pol s * Real.exp (-s) + 4 * HeightSwitch.pol (2 ^ 2 * s) * Real.exp (-(2 ^ 2 * s)))| ≤
+    100 * Real.exp (-s) / 10000
 ```
 
-- `block_limit` · line 3232 · unverified · axioms unavailable
+- `HeightSwitch.sharp_scale` · line 3313 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_limit (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hw : Tendsto (fun i => ((h i:ℝ)+2)^2-s*width (n i)) l (𝓝 w)) (j : ℕ) :
-    Tendsto (fun i => width (n i)^2 * (block (n i) (h i) j -
-      model s (width (n i)) (h i+2) (j+1))) l (𝓝 (blockCorrection s w j))
+HeightSwitch.sharp_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  267 / 100 ≤ K ^ 2 ∧ K ^ 2 ≤ 269 / 100
 ```
 
-- `second_expansion` · line 3250 · unverified · axioms unavailable
+- `HeightSwitch.sharp_tests` · line 3336 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma second_expansion {K : ℝ} (hk : 0 < K) (hK : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hw : Tendsto (fun i => ((h i:ℝ)+2)^2-K^2*width (n i)) l (𝓝 w))
-    (hh : ∀ᶠ i in l, 1 ≤ h i ∧ h i < n i ∧ Window (K^2) (width (n i)) (h i+2)) :
-    Tendsto (fun i => width (n i)^2 * (comparison (n i) (h i) -
-      (-curvature (K^2)*residual (K^2) (n i) (h i))/width (n i))) l
-        (𝓝 (nextCoeff (K^2) w))
+HeightSwitch.sharp_tests {s : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) :
+  -102 / 100 ≤ HeightSwitch.polyTest s (354 / 100) 1 ∧
+    3900 ≤ HeightSwitch.polyTest s (354 / 100) 2 ∧
+      HeightSwitch.polyTest s (365 / 100) 1 ≤ -174 / 100 ∧ HeightSwitch.polyTest s (365 / 100) 2 ≤ 4600
 ```
 
-- `exp_eight_up` · line 3273 · unverified · axioms unavailable
+- `HeightSwitch.sharp_shift` · line 3350 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_eight_up : exp (8+7/100) ≤ 3400
+HeightSwitch.sharp_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  354 / 100 ≤ HeightSwitch.shiftQ (K ^ 2) ∧ HeightSwitch.shiftQ (K ^ 2) ≤ 365 / 100
 ```
 
-- `two_lower` · line 3282 · unverified · axioms unavailable
+- `HeightSwitch.coeff_plain` · line 3381 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_lower {s : ℝ} (hs : s ≤ 269/100) :
-    exp (-s)/3400 ≤ exp (-(2^2*s))
+HeightSwitch.coeff_plain (s w a r : ℝ) :
+  HeightSwitch.coefficient s w a r = HeightSwitch.plain s w a r * Real.exp (-(a ^ 2 * s))
 ```
 
-- `base_tail` · line 3288 · unverified · axioms unavailable
+- `HeightSwitch.abs_monomial` · line 3386 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_tail {s : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
-    |-deriv heightDensity (√s) -
-      (pol s * exp (-s) + 4 * pol (2^2*s) * exp (-(2^2*s)))| ≤ 100*exp (-s)/10000
+HeightSwitch.abs_monomial {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a) (hr : |r| ≤ a) (i j k l : ℕ)
+  (hk : k + l ≤ 12) :
+  -(3 ^ i * 4 ^ j * a ^ 12) ≤ s ^ i * w ^ j * a ^ k * r ^ l ∧ s ^ i * w ^ j * a ^ k * r ^ l ≤ 3 ^ i * 4 ^ j * a ^ 12
 ```
 
-- `sharp_scale` · line 3313 · unverified · axioms unavailable
+- `HeightSwitch.plain_bound` · line 3398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    267/100 ≤ K^2 ∧ K^2 ≤ 269/100
+HeightSwitch.plain_bound {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  |HeightSwitch.plain s w a r| ≤ 20000 * a ^ 12
 ```
 
-- `sharp_tests` · line 3336 · unverified · axioms unavailable
+- `HeightSwitch.block_plain` · line 3437 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_tests {s : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100) :
-    -102/100 ≤ polyTest s (354/100) 1 ∧ 3900 ≤ polyTest s (354/100) 2 ∧
-    polyTest s (365/100) 1 ≤ -174/100 ∧ polyTest s (365/100) 2 ≤ 4600
+HeightSwitch.block_plain (s q : ℝ) (j : ℕ) :
+  HeightSwitch.blockCorrection s (q - 5 * s / 2) j = HeightSwitch.plainBlock s q j * Real.exp (-((↑j + 1) ^ 2 * s))
 ```
 
-- `sharp_shift` · line 3350 · unverified · axioms unavailable
+- `HeightSwitch.shifted_bound` · line 3441 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    354/100 ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ 365/100
+HeightSwitch.shifted_bound {s q : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) (hq : 354 / 100 ≤ q)
+  (hq' : q ≤ 365 / 100) (i j : ℕ) :
+  -((1 / 100) ^ i * (6 / 100) ^ j) ≤ (s - 268 / 100) ^ i * (q - 36 / 10) ^ j ∧
+    (s - 268 / 100) ^ i * (q - 36 / 10) ^ j ≤ (1 / 100) ^ i * (6 / 100) ^ j
 ```
 
-- `coeff_plain` · line 3381 · unverified · axioms unavailable
+- `HeightSwitch.eval_block_0` · line 3450 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_plain (s w a r : ℝ) :
-    coefficient s w a r = plain s w a r * exp (-(a^2*s))
+HeightSwitch.eval_block_0 (s q : ℝ) :
+  HeightSwitch.plainBlock s q 0 =
+    2 * s ^ 2 * q ^ 2 + -44 / 3 * s ^ 3 * q + 3001 / 120 * s ^ 4 + -14 * s * q ^ 2 + 153 / 2 * s ^ 2 * q +
+                        -2119 / 20 * s ^ 3 +
+                      35 / 2 * q ^ 2 +
+                    -205 / 2 * s * q +
+                  1175 / 8 * s ^ 2 +
+                2 / 3 * s ^ 4 * q +
+              -21 / 10 * s ^ 5 +
+            20 * q +
+          -199 / 4 * s +
+        9 / 4 +
+      1 / 18 * s ^ 6
 ```
 
-- `abs_monomial` · line 3386 · unverified · axioms unavailable
+- `HeightSwitch.bound_block_0` · line 3470 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma abs_monomial {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a)
-    (hr : |r| ≤ a) (i j k l : ℕ) (hk : k+l ≤ 12) :
-    -(3^i*4^j*a^12) ≤ s^i*w^j*a^k*r^l ∧ s^i*w^j*a^k*r^l ≤ 3^i*4^j*a^12
+HeightSwitch.bound_block_0 {s q : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) (hq : 354 / 100 ≤ q)
+  (hq' : q ≤ 365 / 100) : HeightSwitch.plainBlock s q 0 ≤ 51 / 100
 ```
 
-- `plain_bound` · line 3398 · unverified · axioms unavailable
+- `HeightSwitch.eval_block_1` · line 3477 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma plain_bound {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a)
-    (hr : |r| ≤ a) : |plain s w a r| ≤ 20000*a^12
+HeightSwitch.eval_block_1 (s q : ℝ) :
+  HeightSwitch.plainBlock s q 1 =
+    2048 * s ^ 2 * q ^ 2 + -57344 / 3 * s ^ 3 * q + 30336 * s ^ 2 * q + 675968 / 15 * s ^ 4 + -323136 / 5 * s ^ 3 +
+                        32680 * s ^ 2 +
+                      -3584 * s * q ^ 2 +
+                    -13280 * s * q +
+                  -4696 * s +
+                1120 * q ^ 2 +
+              1160 * q +
+            84 +
+          8192 / 3 * s ^ 4 * q +
+        -169984 / 15 * s ^ 5 +
+      8192 / 9 * s ^ 6
 ```
 
-- `block_plain` · line 3437 · unverified · axioms unavailable
+- `HeightSwitch.bound_block_1` · line 3497 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_plain (s q : ℝ) (j : ℕ) :
-    blockCorrection s (q-5*s/2) j = plainBlock s q j * exp (-(((j:ℝ)+1)^2*s))
+HeightSwitch.bound_block_1 {s q : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) (hq : 354 / 100 ≤ q)
+  (hq' : q ≤ 365 / 100) : HeightSwitch.plainBlock s q 1 ≤ -2600
 ```
 
-- `shifted_bound` · line 3441 · unverified · axioms unavailable
+- `HeightSwitch.eval_block_2` · line 3504 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shifted_bound {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
-    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) (i j : ℕ) :
-    -((1/100)^i*(6/100)^j) ≤ (s-268/100)^i * (q-36/10)^j ∧
-      (s-268/100)^i * (q-36/10)^j ≤ (1/100)^i*(6/100)^j
+HeightSwitch.eval_block_2 (s q : ℝ) :
+  HeightSwitch.plainBlock s q 2 =
+    118098 * s ^ 2 * q ^ 2 + -1495908 * s ^ 3 * q + 2473497 / 2 * s ^ 2 * q + 195537483 / 40 * s ^ 4 +
+                          -78229719 / 20 * s ^ 3 +
+                        8690895 / 8 * s ^ 2 +
+                      -91854 * s * q ^ 2 +
+                    -557685 / 2 * s * q +
+                  -347679 / 4 * s +
+                25515 / 2 * q ^ 2 +
+              12960 * q +
+            3561 / 4 +
+          354294 * s ^ 4 * q +
+        -20608101 / 10 * s ^ 5 +
+      531441 / 2 * s ^ 6
 ```
 
-- `eval_block_0` · line 3450 · unverified · axioms unavailable
+- `HeightSwitch.bound_block_2` · line 3524 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eval_block_0 (s q : ℝ) :
-    plainBlock s q 0 = (2)*s^2*q^2 +
-    (-44/3)*s^3*q +
-    (3001/120)*s^4 +
-    (-14)*s*q^2 +
-    (153/2)*s^2*q +
-    (-2119/20)*s^3 +
-    (35/2)*q^2 +
-    (-205/2)*s*q +
-    (1175/8)*s^2 +
-    (2/3)*s^4*q +
-    (-21/10)*s^5 +
-    (20)*q +
-    (-199/4)*s +
-    (9/4) +
-    (1/18)*s^6
+HeightSwitch.bound_block_2 {s q : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) (hq : 354 / 100 ≤ q)
+  (hq' : q ≤ 365 / 100) : HeightSwitch.plainBlock s q 2 ≤ 0
 ```
 
-- `bound_block_0` · line 3470 · unverified · axioms unavailable
+- `HeightSwitch.correction_tail` · line 3531 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bound_block_0 {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
-    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) :
-    plainBlock s q 0 ≤ 51/100
+HeightSwitch.correction_tail {s : ℝ} (hs : 8 / 3 ≤ s) (j : ℕ) :
+  20000 * (↑j + 4) ^ 14 * Real.exp (-((↑j + 4) ^ 2 * s)) ≤ Real.exp (-s) / 1000 * (1 / 2) ^ j
 ```
 
-- `eval_block_1` · line 3477 · unverified · axioms unavailable
+- `HeightSwitch.tail_actual` · line 3560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eval_block_1 (s q : ℝ) :
-    plainBlock s q 1 = (2048)*s^2*q^2 +
-    (-57344/3)*s^3*q +
-    (30336)*s^2*q +
-    (675968/15)*s^4 +
-    (-323136/5)*s^3 +
-    (32680)*s^2 +
-    (-3584)*s*q^2 +
-    (-13280)*s*q +
-    (-4696)*s +
-    (1120)*q^2 +
-    (1160)*q +
-    (84) +
-    (8192/3)*s^4*q +
-    (-169984/15)*s^5 +
-    (8192/9)*s^6
+HeightSwitch.tail_actual {s q : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) (j : ℕ) :
+  |HeightSwitch.blockCorrection s (q - 5 * s / 2) (j + 3)| ≤ Real.exp (-s) / 1000 * (1 / 2) ^ j
 ```
 
-- `bound_block_1` · line 3497 · unverified · axioms unavailable
+- `HeightSwitch.correction_neg` · line 3588 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bound_block_1 {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
-    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) :
-    plainBlock s q 1 ≤ -2600
+HeightSwitch.correction_neg {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.nextCoeff (K ^ 2) (HeightSwitch.shiftQ (K ^ 2) - 5 * K ^ 2 / 2) < 0
 ```
 
-- `eval_block_2` · line 3504 · unverified · axioms unavailable
+- `HeightSwitch.tau_pos` · line 3624 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eval_block_2 (s q : ℝ) :
-    plainBlock s q 2 = (118098)*s^2*q^2 +
-    (-1495908)*s^3*q +
-    (2473497/2)*s^2*q +
-    (195537483/40)*s^4 +
-    (-78229719/20)*s^3 +
-    (8690895/8)*s^2 +
-    (-91854)*s*q^2 +
-    (-557685/2)*s*q +
-    (-347679/4)*s +
-    (25515/2)*q^2 +
-    (12960)*q +
-    (3561/4) +
-    (354294)*s^4*q +
-    (-20608101/10)*s^5 +
-    (531441/2)*s^6
+HeightSwitch.tau_pos {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) : 0 < HeightSwitch.tau (K ^ 2)
 ```
 
-- `bound_block_2` · line 3524 · unverified · axioms unavailable
+- `HeightSwitch.focus_rows` · line 3636 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bound_block_2 {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
-    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) :
-    plainBlock s q 2 ≤ 0
+HeightSwitch.focus_rows (s : ℝ) : Filter.Tendsto Prod.fst (HeightSwitch.focus s) Filter.atTop
 ```
 
-- `correction_tail` · line 3531 · unverified · axioms unavailable
+- `HeightSwitch.width_top` · line 3639 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma correction_tail {s : ℝ} (hs : 8/3 ≤ s) (j : ℕ) :
-    20000*((j:ℝ)+4)^14 * exp (-(((j:ℝ)+4)^2*s)) ≤ exp (-s)/1000 * (1/2)^j
+HeightSwitch.width_top : Filter.Tendsto HeightSwitch.width Filter.atTop Filter.atTop
 ```
 
-- `tail_actual` · line 3560 · unverified · axioms unavailable
+- `HeightSwitch.focus_mem` · line 3645 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tail_actual {s q : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) (hq : 3 ≤ q) (hq' : q ≤ 4)
-    (j : ℕ) : |blockCorrection s (q-5*s/2) (j+3)| ≤ exp (-s)/1000*(1/2)^j
+HeightSwitch.focus_mem (s : ℝ) : ∀ᶠ (p : ℕ × ℕ) in HeightSwitch.focus s, p ∈ HeightSwitch.closeSet s
 ```
 
-- `correction_neg` · line 3588 · unverified · axioms unavailable
+- `HeightSwitch.focus_zero` · line 3649 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correction_neg {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    nextCoeff (K^2) (shiftQ (K^2)-5*K^2/2) < 0
+HeightSwitch.focus_zero {K : ℝ} (_hk : 0 < K) (_hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Filter.Tendsto (fun p => HeightSwitch.residual (K ^ 2) p.1 p.2) (HeightSwitch.focus (K ^ 2)) (nhds 0)
 ```
 
-- `tau_pos` · line 3624 · unverified · axioms unavailable
+- `HeightSwitch.focus_limit` · line 3663 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tau_pos {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    0 < tau (K^2)
+HeightSwitch.focus_limit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Filter.Tendsto (fun p => HeightSwitch.normalized (K ^ 2) p.1 p.2 - HeightSwitch.scaled (K ^ 2) p.1 p.2)
+    (HeightSwitch.focus (K ^ 2)) (nhds (-HeightSwitch.tau (K ^ 2)))
 ```
 
-- `focus_rows` · line 3636 · unverified · axioms unavailable
+- `HeightSwitch.normalized_sign` · line 3684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma focus_rows (s : ℝ) : Tendsto Prod.fst (focus s) (atTop : Filter ℕ)
+HeightSwitch.normalized_sign {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) :
+  HeightSwitch.normalized (K ^ 2) n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `width_top` · line 3639 · unverified · axioms unavailable
+- `HeightSwitch.close_estimate` · line 3690 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma width_top : Tendsto width atTop atTop
+HeightSwitch.close_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (h : ℕ),
+      (n, h) ∈ HeightSwitch.closeSet (K ^ 2) →
+        (HeightSwitch.scaled (K ^ 2) n h < HeightSwitch.tau (K ^ 2) - ε →
+            dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+          (HeightSwitch.tau (K ^ 2) + ε < HeightSwitch.scaled (K ^ 2) n h →
+            dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `focus_mem` · line 3645 · unverified · axioms unavailable
+- `HeightSwitch.near_close` · line 3706 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma focus_mem (s : ℝ) : ∀ᶠ p in focus s, p ∈ closeSet s
+HeightSwitch.near_close {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Window (K ^ 2) (HeightSwitch.width n) (↑h + 2)) (he : HeightSwitch.Near (K ^ 2) n h) :
+  (n, h) ∈ HeightSwitch.closeSet (K ^ 2)
 ```
 
-- `focus_zero` · line 3649 · unverified · axioms unavailable
+- `HeightSwitch.timely` · line 3717 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma focus_zero {K : ℝ} (_hk : 0 < K) (_hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Tendsto (fun p : ℕ × ℕ => residual (K^2) p.1 p.2) (focus (K^2)) (𝓝 0)
+HeightSwitch.timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    have n := HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h;
+    dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `focus_limit` · line 3663 · unverified · axioms unavailable
+- `HeightSwitch.grid_facts` · line 3743 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma focus_limit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Tendsto (fun p : ℕ × ℕ => normalized (K^2) p.1 p.2 - scaled (K^2) p.1 p.2)
-      (focus (K^2)) (𝓝 (-tau (K^2)))
+HeightSwitch.grid_facts {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (h : ℕ) (hh : 2 ≤ h) :
+  h < HeightSwitch.previous (K ^ 2) h ∧
+    0 < HeightSwitch.remainder (K ^ 2) h ∧
+      HeightSwitch.remainder (K ^ 2) h ≤ 1 ∧
+        HeightSwitch.residual (K ^ 2) (HeightSwitch.previous (K ^ 2) h) h = K ^ 2 * HeightSwitch.remainder (K ^ 2) h ∧
+          HeightSwitch.grid (K ^ 2) h ≤ HeightSwitch.scaled (K ^ 2) (HeightSwitch.previous (K ^ 2) h) h ∧
+            HeightSwitch.scaled (K ^ 2) (HeightSwitch.previous (K ^ 2) h) h ≤
+              HeightSwitch.grid (K ^ 2) h + 8 * HeightSwitch.remainder (K ^ 2) h
 ```
 
-- `normalized_sign` · line 3684 · unverified · axioms unavailable
+- `HeightSwitch.previous_estimate` · line 3770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normalized_sign {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) :
-    normalized (K^2) n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.previous_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    have n := HeightSwitch.previous (K ^ 2) h;
+    (HeightSwitch.grid (K ^ 2) h < HeightSwitch.tau (K ^ 2) - ε → dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+      (HeightSwitch.tau (K ^ 2) + ε < HeightSwitch.grid (K ^ 2) h → dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `close_estimate` · line 3690 · unverified · axioms unavailable
+- `HeightSwitch.rational_spacing` · line 3813 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma close_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hε : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop, ∀ h : ℕ, (n,h) ∈ closeSet (K^2) →
-      (scaled (K^2) n h < tau (K^2)-ε → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-      (tau (K^2)+ε < scaled (K^2) n h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.rational_spacing {s : ℝ} (hr : ¬Irrational s) :
+  ∃ d, 0 < d ∧ ∀ (n h : ℕ), 0 < HeightSwitch.residual s n h → d ≤ HeightSwitch.residual s n h
 ```
 
-- `near_close` · line 3706 · unverified · axioms unavailable
+- `HeightSwitch.rational_grid` · line 3834 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma near_close {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Window (K^2) (width n) (h+2))
-    (he : Near (K^2) n h) : (n,h) ∈ closeSet (K^2)
+HeightSwitch.rational_grid {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hr : ¬Irrational (K ^ 2)) :
+  Filter.Tendsto (HeightSwitch.grid (K ^ 2)) Filter.atTop Filter.atTop
 ```
 
-- `timely` · line 3717 · unverified · axioms unavailable
+- `HeightSwitch.required_grid_gap` · line 3853 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∀ᶠ h : ℕ in atTop,
-      let n
+HeightSwitch.required_grid_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : ∃ J q r, J ∈ Set.Ioi 0 ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧ HeightSwitch.Formula (J ^ 2) q r) (ε : ℝ) :
+  0 < ε → ∀ᶠ (h : ℕ) in Filter.atTop, HeightSwitch.tau (K ^ 2) - ε ≤ HeightSwitch.grid (K ^ 2) h
 ```
 
-- `grid_facts` · line 3743 · unverified · axioms unavailable
+- `HeightSwitch.eventual_switches` · line 3867 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma grid_facts {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (h : ℕ) (hh : 2 ≤ h) :
-    h < previous (K^2) h ∧ 0 < remainder (K^2) h ∧ remainder (K^2) h ≤ 1 ∧
-    residual (K^2) (previous (K^2) h) h = K^2 * remainder (K^2) h ∧
-    grid (K^2) h ≤ scaled (K^2) (previous (K^2) h) h ∧
-    scaled (K^2) (previous (K^2) h) h ≤ grid (K^2) h + 8 * remainder (K^2) h
+HeightSwitch.eventual_switches {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε)
+  (hg : ∀ᶠ (h : ℕ) in Filter.atTop, HeightSwitch.tau (K ^ 2) + ε < HeightSwitch.grid (K ^ 2) h) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    have n := HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h;
+    dyckHeightCount n h < dyckHeightCount n (h + 1) ∧ dyckHeightCount (n - 1) (h + 1) ≤ dyckHeightCount (n - 1) h
 ```
 
-- `previous_estimate` · line 3770 · unverified · axioms unavailable
+- `HeightSwitch.all_large_columns` · line 3876 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma previous_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hε : 0 < ε) :
-    ∀ᶠ h : ℕ in atTop,
-      let n
+HeightSwitch.all_large_columns {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (h : ℕ),
+      1 ≤ h →
+        h < n →
+          (HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n →
+              dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+            (n + 1 < HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h →
+              dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `rational_spacing` · line 3813 · unverified · axioms unavailable
+- `HeightSwitch.eventually_unimodal` · line 3901 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_spacing {s : ℝ} (hr : ¬ Irrational s) :
-    ∃ d : ℝ, 0 < d ∧ ∀ n h : ℕ, 0 < residual s n h → d ≤ residual s n h
+HeightSwitch.eventually_unimodal {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (i j : ℕ),
+      1 ≤ i →
+        i < j →
+          j < n → dyckHeightCount n (i + 1) ≤ dyckHeightCount n i → dyckHeightCount n (j + 1) ≤ dyckHeightCount n j
 ```
 
-- `rational_grid` · line 3834 · unverified · axioms unavailable
+- `HeightSwitch.between_rows` · line 3915 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_grid {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hr : ¬ Irrational (K^2)) :
-    Tendsto (grid (K^2)) atTop atTop
+HeightSwitch.between_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    HeightSwitch.guess (K ^ 2) n ≤ ↑(modalHeight n) ∧ ↑(modalHeight n) ≤ HeightSwitch.guess (K ^ 2) (n + 1)
 ```
 
-- `required_grid_gap` · line 3853 · unverified · axioms unavailable
+- `HeightSwitch.guess_step` · line 3939 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem required_grid_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hf : ∃ J q r : ℝ, J ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧
-      Formula (J^2) q r) :
-    ∀ ε : ℝ, 0 < ε → ∀ᶠ h : ℕ in atTop, tau (K^2)-ε ≤ grid (K^2) h
+HeightSwitch.guess_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) :
+  HeightSwitch.guess (K ^ 2) (n + 1) ≤ HeightSwitch.guess (K ^ 2) n + 1
 ```
 
-- `eventual_switches` · line 3867 · unverified · axioms unavailable
+- `HeightSwitch.guess_mono` · line 3958 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem eventual_switches {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hε : 0 < ε) (hg : ∀ᶠ h : ℕ in atTop, tau (K^2)+ε < grid (K^2) h) :
-    ∀ᶠ h : ℕ in atTop,
-      let n
+HeightSwitch.guess_mono (s : ℝ) (hs : 0 ≤ s) : Monotone (HeightSwitch.guess s)
 ```
 
-- `all_large_columns` · line 3876 · unverified · axioms unavailable
+- `HeightSwitch.exceptions` · line 3965 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma all_large_columns {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∀ᶠ n : ℕ in atTop, ∀ h : ℕ, 1 ≤ h → h < n →
-      (boundary (K^2) (shiftQ (K^2)) h ≤ n → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-      (n+1 < boundary (K^2) (shiftQ (K^2)) h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∃ H, ∀ (N : ℕ), ↑(HeightSwitch.misses (K ^ 2) N) ≤ ↑H + √(K ^ 2 * ↑N + HeightSwitch.shiftQ (K ^ 2))
 ```
 
-- `eventually_unimodal` · line 3901 · unverified · axioms unavailable
+- `HeightSwitch.density_one` · line 3995 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem eventually_unimodal {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∀ᶠ n : ℕ in atTop, ∀ i j : ℕ, 1 ≤ i → i < j → j < n →
-      dyckHeightCount n (i+1) ≤ dyckHeightCount n i →
-      dyckHeightCount n (j+1) ≤ dyckHeightCount n j
+HeightSwitch.density_one {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Filter.Tendsto (fun N => ↑(HeightSwitch.misses (K ^ 2) N) / ↑N) Filter.atTop (nhds 0)
 ```
 
-- `between_rows` · line 3915 · unverified · axioms unavailable
+- `HeightSwitch.fastB_cast` · line 4027 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem between_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∀ᶠ n : ℕ in atTop, guess (K^2) n ≤ (modalHeight n : ℤ) ∧
-      (modalHeight n : ℤ) ≤ guess (K^2) (n+1)
+HeightSwitch.fastB_cast (n k : ℕ) : ↑(HeightSwitch.fastB n k) = HeightSwitch.B n ↑k
 ```
 
-- `guess_step` · line 3939 · unverified · axioms unavailable
+- `HeightSwitch.double_diff` · line 4033 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma guess_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) : guess (K^2) (n+1) ≤ guess (K^2) n + 1
+HeightSwitch.double_diff (n : ℕ) (k : ℤ) :
+  (2 * ↑n + 1) * (2 * ↑n + 2) * HeightSwitch.diff (HeightSwitch.B n) k =
+    (4 * ↑k ^ 2 - (2 * ↑n + 2)) * HeightSwitch.B (n + 1) k
 ```
 
-- `guess_mono` · line 3958 · unverified · axioms unavailable
+- `HeightSwitch.unit_cast` · line 4044 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma guess_mono (s : ℝ) (hs : 0 ≤ s) : Monotone (guess s)
+HeightSwitch.unit_cast (n a j : ℕ) :
+  ↑(HeightSwitch.unitTerm n (a + 2) (j + 1)) =
+    (2 * ↑n + 1) * (2 * ↑n + 2) * HeightSwitch.diff (HeightSwitch.B n) ((↑j + 1) * (↑a + 2))
 ```
 
-- `exceptions` · line 3965 · unverified · axioms unavailable
+- `HeightSwitch.fastSum_eq` · line 4052 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∃ H : ℕ, ∀ N : ℕ, (misses (K^2) N : ℝ) ≤ H + √(K^2*N+shiftQ (K^2))
+HeightSwitch.fastSum_eq (n L u : ℕ) :
+  ↑(HeightSwitch.fastSum n L u) = ∑ j ∈ range u, ↑(HeightSwitch.unitTerm n L (j + 1))
 ```
 
-- `density_one` · line 3995 · unverified · axioms unavailable
+- `HeightSwitch.strip_eq` · line 4058 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem density_one {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Tendsto (fun N : ℕ => (misses (K^2) N : ℝ)/N) atTop (𝓝 0)
+HeightSwitch.strip_eq (n a : ℕ) :
+  ↑(HeightSwitch.strip n a) =
+    (2 * ↑n + 1) * (2 * ↑n + 2) * (HeightSwitch.B n 0 - HeightSwitch.B n 1 - ↑(HeightSwitch.W a (2 * n) 1))
 ```
 
-- `fastB_cast` · line 4027 · unverified · axioms unavailable
+- `HeightSwitch.sign_exact` · line 4069 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fastB_cast (n k : ℕ) : (fastB n k : ℝ) = B n k
+HeightSwitch.sign_exact (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+  HeightSwitch.signTest n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `double_diff` · line 4033 · unverified · axioms unavailable
+- `HeightSwitch.exp_interval` · line 4081 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma double_diff (n : ℕ) (k : ℤ) :
-    (2*n+1:ℝ)*(2*n+2)*diff (B n) k =
-      (4*(k:ℝ)^2-(2*n+2))*B (n+1) k
+HeightSwitch.exp_interval {x : ℝ} (hx : |x| ≤ 1) :
+  have S := 1 + x + x ^ 2 / 2 + x ^ 3 / 6 + x ^ 4 / 24 + x ^ 5 / 120 + x ^ 6 / 720 + x ^ 7 / 5040;
+  S - x ^ 8 / 30000 ≤ Real.exp x ∧ Real.exp x ≤ S + x ^ 8 / 30000
 ```
 
-- `unit_cast` · line 4044 · unverified · axioms unavailable
+- `HeightSwitch.exp_close_bounds` · line 4095 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma unit_cast (n a j : ℕ) :
-    (unitTerm n (a+2) (j+1) : ℝ) = ((2*n+1:ℝ)*(2*n+2))*diff (B n) ((j+1:ℤ)*(a+2))
+HeightSwitch.exp_close_bounds {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  (31023325 / 10000 ≤ Real.exp (3 * s) ∧ Real.exp (3 * s) ≤ 31023328 / 10000) ∧
+    2047000000 ≤ Real.exp (8 * s) ∧ Real.exp (8 * s) ≤ 2048000000
 ```
 
-- `fastSum_eq` · line 4052 · unverified · axioms unavailable
+- `HeightSwitch.four_tail` · line 4128 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fastSum_eq (n L u : ℕ) :
-    (fastSum n L u : ℝ) = ∑ j ∈ range u, (unitTerm n L (j+1) : ℝ)
+HeightSwitch.four_tail {s c S : ℝ} (hs : 8 / 3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ) (hf : HasSum (fun j => f (↑j + 1)) S)
+  (hb : ∀ (a : ℝ), 4 ≤ a → |f a| ≤ c * (a ^ 10 * Real.exp (-(a ^ 2 * s)))) :
+  |S - (f 1 + f 2 + f 3)| ≤ c * Real.exp (-s) / 2500000000
 ```
 
-- `strip_eq` · line 4058 · unverified · axioms unavailable
+- `HeightSwitch.rel_exp` · line 4159 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma strip_eq (n a : ℕ) :
-    (strip n a : ℝ) = ((2*n+1:ℝ)*(2*n+2))*
-      (B n 0-B n 1-(W a (2*n) 1 : ℝ))
+HeightSwitch.rel_exp {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  Real.exp (-s) / 3102.3328 ≤ Real.exp (-(2 ^ 2 * s)) ∧
+    Real.exp (-(2 ^ 2 * s)) ≤ Real.exp (-s) / 3102.3325 ∧
+      Real.exp (-s) / 2048000000 ≤ Real.exp (-(3 ^ 2 * s)) ∧ Real.exp (-(3 ^ 2 * s)) ≤ Real.exp (-s) / 2047000000
 ```
 
-- `sign_exact` · line 4069 · unverified · axioms unavailable
+- `HeightSwitch.base_tail3` · line 4167 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sign_exact (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
-    signTest n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.base_tail3 {s : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) :
+  |-deriv heightDensity √s -
+        (HeightSwitch.pol s * Real.exp (-s) + 4 * HeightSwitch.pol (2 ^ 2 * s) * Real.exp (-(2 ^ 2 * s)) +
+          9 * HeightSwitch.pol (3 ^ 2 * s) * Real.exp (-(3 ^ 2 * s)))| ≤
+    100 * Real.exp (-s) / 2500000000
 ```
 
-- `exp_interval` · line 4081 · unverified · axioms unavailable
+- `HeightSwitch.precise_scale` · line 4194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_interval {x : ℝ} (hx : |x| ≤ 1) :
-    let S
+HeightSwitch.precise_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.sLo ≤ K ^ 2 ∧ K ^ 2 ≤ HeightSwitch.sHi
 ```
 
-- `exp_close_bounds` · line 4095 · unverified · axioms unavailable
+- `HeightSwitch.tight_tests` · line 4226 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_close_bounds {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) :
-    (31023325/10000 ≤ exp (3*s) ∧ exp (3*s) ≤ 31023328/10000) ∧
-    (2047000000 ≤ exp (8*s) ∧ exp (8*s) ≤ 2048000000)
+HeightSwitch.tight_tests {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  -1.37235 ≤ HeightSwitch.polyTest s HeightSwitch.qLo 1 ∧
+    4257.33 ≤ HeightSwitch.polyTest s HeightSwitch.qLo 2 ∧
+      355700 ≤ HeightSwitch.polyTest s HeightSwitch.qLo 3 ∧
+        HeightSwitch.polyTest s HeightSwitch.qHi 1 ≤ -1.37264 ∧
+          HeightSwitch.polyTest s HeightSwitch.qHi 2 ≤ 4257.46 ∧ HeightSwitch.polyTest s HeightSwitch.qHi 3 ≤ 355800
 ```
 
-- `four_tail` · line 4128 · unverified · axioms unavailable
+- `HeightSwitch.test_tail3` · line 4242 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma four_tail {s c S : ℝ} (hs : 8/3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ)
-    (hf : HasSum (fun j : ℕ => f (j+1)) S)
-    (hb : ∀ a : ℝ, 4 ≤ a → |f a| ≤ c*(a^10 * exp (-(a^2*s)))) :
-    |S - (f 1 + f 2 + f 3)| ≤ c * exp (-s)/2500000000
+HeightSwitch.test_tail3 {s q : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+  |-HeightSwitch.curvature s * (HeightSwitch.shiftQ s - q) -
+        (HeightSwitch.polyTest s q 1 * Real.exp (-s) + HeightSwitch.polyTest s q 2 * Real.exp (-(2 ^ 2 * s)) +
+          HeightSwitch.polyTest s q 3 * Real.exp (-(3 ^ 2 * s)))| ≤
+    1000 * Real.exp (-s) / 2500000000
 ```
 
-- `rel_exp` · line 4159 · unverified · axioms unavailable
+- `HeightSwitch.precise_shift` · line 4260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rel_exp {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) :
-    exp (-s)/3102.3328 ≤ exp (-(2^2*s)) ∧ exp (-(2^2*s)) ≤ exp (-s)/3102.3325 ∧
-    exp (-s)/2048000000 ≤ exp (-(3^2*s)) ∧ exp (-(3^2*s)) ≤ exp (-s)/2047000000
+HeightSwitch.precise_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.qLo ≤ HeightSwitch.shiftQ (K ^ 2) ∧ HeightSwitch.shiftQ (K ^ 2) ≤ HeightSwitch.qHi
 ```
 
-- `base_tail3` · line 4167 · unverified · axioms unavailable
+- `HeightSwitch.segment_spec` · line 4298 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_tail3 {s : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
-    |-deriv heightDensity (√s) -
-      (pol s * exp (-s) + 4 * pol (2^2*s) * exp (-(2^2*s)) + 9 * pol (3^2*s) * exp (-(3^2*s)))| ≤ 100*exp (-s)/2500000000
+HeightSwitch.segment_spec (a j : ℕ) (hs : HeightSwitch.segment a j = true) (h : ℕ) (hl : a ≤ h) (hr : h < a + j) :
+  HeightSwitch.verify h = true
 ```
 
-- `precise_scale` · line 4194 · unverified · axioms unavailable
+- `HeightSwitch.checked_row` · line 4308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma precise_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    sLo ≤ K^2 ∧ K^2 ≤ sHi
+HeightSwitch.checked_row {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 1 ≤ h)
+  (hv : HeightSwitch.verify h = true) :
+  HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h = HeightSwitch.firstRow h ∧
+    h + 1 < HeightSwitch.firstRow h ∧
+      dyckHeightCount (HeightSwitch.firstRow h) h < dyckHeightCount (HeightSwitch.firstRow h) (h + 1) ∧
+        dyckHeightCount (HeightSwitch.firstRow h - 1) (h + 1) ≤ dyckHeightCount (HeightSwitch.firstRow h - 1) h
 ```
 
-- `tight_tests` · line 4226 · unverified · axioms unavailable
+- `HeightSwitch.quartic_pos` · line 4340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tight_tests {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) :
-    -1.37235 ≤ polyTest s qLo 1 ∧ 4257.33 ≤ polyTest s qLo 2 ∧ 355700 ≤ polyTest s qLo 3 ∧
-    polyTest s qHi 1 ≤ -1.37264 ∧ polyTest s qHi 2 ≤ 4257.46 ∧ polyTest s qHi 3 ≤ 355800
+HeightSwitch.quartic_pos {n : ℕ} {k : ℤ} (hk : 11 * (↑n + 2) ≤ 4 * ↑k ^ 2) : 0 < HeightSwitch.quartic n k
 ```
 
-- `test_tail3` · line 4242 · unverified · axioms unavailable
+- `HeightSwitch.descending_tail` · line 4351 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_tail3 {s q : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4)
-    (hq : 3 ≤ q) (hq' : q ≤ 4) :
-    |(-curvature s)*(shiftQ s - q) -
-      (polyTest s q 1 * exp (-s) + polyTest s q 2 * exp (-(2^2*s)) + polyTest s q 3 * exp (-(3^2*s)))| ≤
-      1000 * exp (-s)/2500000000
+HeightSwitch.descending_tail (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (ht : 11 * (n + 2) ≤ 4 * (h + 2) ^ 2) :
+  dyckHeightCount n (h + 1) ≤ dyckHeightCount n h
 ```
 
-- `precise_shift` · line 4260 · unverified · axioms unavailable
+- `HeightSwitch.win_of_check` · line 4377 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem precise_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    qLo ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ qHi
+HeightSwitch.win_of_check {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) (hh : 1 ≤ h)
+  (hn : h < n) (hv : HeightSwitch.verify h = true) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `segment_spec` · line 4298 · unverified · axioms unavailable
+- `HeightSwitch.tail_agrees` · line 4388 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma segment_spec (a j : ℕ) (hs : segment a j = true) (h : ℕ) (hl : a ≤ h) (hr : h < a+j) :
-    verify h = true
+HeightSwitch.tail_agrees {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) (hh : 1 ≤ h)
+  (hn : h < n) (ht : 11 * (n + 2) ≤ 4 * (h + 2) ^ 2) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `checked_row` · line 4308 · unverified · axioms unavailable
+- `HeightSwitch.first_segment` · line 4398 · verified · axioms `propext`
 
 ```lean
-lemma checked_row {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 1 ≤ h) (hv : verify h = true) :
-    boundary (K^2) (shiftQ (K^2)) h = firstRow h ∧
-    h+1 < firstRow h ∧
-    dyckHeightCount (firstRow h) h < dyckHeightCount (firstRow h) (h+1) ∧
-    dyckHeightCount (firstRow h-1) (h+1) ≤ dyckHeightCount (firstRow h-1) h
+HeightSwitch.first_segment : HeightSwitch.segment 1 64 = true
 ```
 
-- `quartic_pos` · line 4340 · unverified · axioms unavailable
+- `HeightSwitch.second_segment` · line 4400 · verified · axioms `propext`
 
 ```lean
-lemma quartic_pos {n : ℕ} {k : ℤ} (hk : 11*((n:ℝ)+2) ≤ 4*(k:ℝ)^2) :
-    0 < quartic n k
+HeightSwitch.second_segment : HeightSwitch.segment 65 36 = true
 ```
 
-- `descending_tail` · line 4351 · unverified · axioms unavailable
+- `HeightSwitch.verified_prefix` · line 4402 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem descending_tail (n h : ℕ) (hh : 1 ≤ h) (hn : h < n)
-    (ht : 11*(n+2) ≤ 4*(h+2)^2) : dyckHeightCount n (h+1) ≤ dyckHeightCount n h
+HeightSwitch.verified_prefix (h : ℕ) (hh : 1 ≤ h) (hu : h ≤ 100) : HeightSwitch.verify h = true
 ```
 
-- `win_of_check` · line 4377 · unverified · axioms unavailable
+- `HeightSwitch.prefix_comparison` · line 4407 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma win_of_check {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (hv : verify h = true) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.prefix_comparison {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) (hh : 1 ≤ h)
+  (hn : h < n) (hu : n ≤ 3855) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `tail_agrees` · line 4388 · unverified · axioms unavailable
+- `HeightSwitch.prefix_formula` · line 4416 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tail_agrees {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (ht : 11*(n+2) ≤ 4*(h+2)^2) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.prefix_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) (hn : 1 ≤ n)
+  (hu : n ≤ 3855) : 0 ≤ K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) ∧ ↑(modalHeight n) = HeightSwitch.guess (K ^ 2) n
 ```
 
-- `first_segment` · line 4398 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.S_pos` · line 4450 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma first_segment : segment 1 64 = true
+HeightSwitch.Bounds.S_pos : 0 < ↑HeightSwitch.Bounds.S
 ```
 
-- `second_segment` · line 4400 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.whole` · line 4461 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma second_segment : segment 65 36 = true
+HeightSwitch.Bounds.Fits.whole (a : ℕ) : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.whole a) ↑a
 ```
 
-- `verified_prefix` · line 4402 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.add` · line 4482 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem verified_prefix (h : ℕ) (hh : 1 ≤ h) (hu : h ≤ 100) : verify h = true
+HeightSwitch.Bounds.Fits.add {a b : HeightSwitch.Bounds.Box} {x y : ℝ} (ha : HeightSwitch.Bounds.Fits a x)
+  (hb : HeightSwitch.Bounds.Fits b y) : HeightSwitch.Bounds.Fits (a + b) (x + y)
 ```
 
-- `prefix_comparison` · line 4407 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.neg` · line 4487 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_comparison {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (hu : n ≤ 3855) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.Bounds.Fits.neg {a : HeightSwitch.Bounds.Box} {x : ℝ} (ha : HeightSwitch.Bounds.Fits a x) :
+  HeightSwitch.Bounds.Fits (-a) (-x)
 ```
 
-- `prefix_formula` · line 4416 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.sub` · line 4492 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 3855) :
-    0 ≤ K^2*n+shiftQ (K^2) ∧ (modalHeight n : ℤ) = guess (K^2) n
+HeightSwitch.Bounds.Fits.sub {a b : HeightSwitch.Bounds.Box} {x y : ℝ} (ha : HeightSwitch.Bounds.Fits a x)
+  (hb : HeightSwitch.Bounds.Fits b y) : HeightSwitch.Bounds.Fits (a - b) (x - y)
 ```
 
-- `S_pos` · line 4450 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.down_le` · line 4494 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma S_pos : (0:ℝ) < S
+HeightSwitch.Bounds.down_le (a b : ℤ) (hb : 0 < ↑b) : ↑(HeightSwitch.Bounds.down a b) * ↑b ≤ ↑a
 ```
 
-- `Fits.whole` · line 4461 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.le_up` · line 4498 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.whole (a : ℕ) : Fits (Bounds.whole a) a
+HeightSwitch.Bounds.le_up (a b : ℤ) (hb : 0 < ↑b) : ↑a ≤ ↑(HeightSwitch.Bounds.up a b) * ↑b
 ```
 
-- `Fits.add` · line 4482 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.div` · line 4505 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.add (ha : Fits a x) (hb : Fits b y) : Fits (a+b) (x+y)
+HeightSwitch.Bounds.Fits.div {a : HeightSwitch.Bounds.Box} {x : ℝ} (ha : HeightSwitch.Bounds.Fits a x) (n : ℕ)
+  (hn : 0 < n) : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.shrink a n) (x / ↑n)
 ```
 
-- `Fits.neg` · line 4487 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.mul_corners` · line 4514 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.neg (ha : Fits a x) : Fits (-a) (-x)
+HeightSwitch.Bounds.mul_corners {x y p q u v : ℝ} (hp : p ≤ x) (hq : x ≤ q) (hu : u ≤ y) (hv : y ≤ v) :
+  min (min (p * u) (p * v)) (min (q * u) (q * v)) ≤ x * y ∧ x * y ≤ max (max (p * u) (p * v)) (max (q * u) (q * v))
 ```
 
-- `Fits.sub` · line 4492 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.mul` · line 4529 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.sub (ha : Fits a x) (hb : Fits b y) : Fits (a-b) (x-y)
+HeightSwitch.Bounds.Fits.mul {a b : HeightSwitch.Bounds.Box} {x y : ℝ} (ha : HeightSwitch.Bounds.Fits a x)
+  (hb : HeightSwitch.Bounds.Fits b y) : HeightSwitch.Bounds.Fits (a * b) (x * y)
 ```
 
-- `down_le` · line 4494 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.compute_fits` · line 4575 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma down_le (a b : ℤ) (hb : (0:ℝ) < b) : (down a b:ℝ)*b ≤ a
+HeightSwitch.Bounds.compute_fits {z b D T x e i j k : ℝ} {z' b' D' T' x' e' i' j' k' : HeightSwitch.Bounds.Box}
+  (hz : HeightSwitch.Bounds.Fits z' z) (hb : HeightSwitch.Bounds.Fits b' b) (hD : HeightSwitch.Bounds.Fits D' D)
+  (hT : HeightSwitch.Bounds.Fits T' T) (hx : HeightSwitch.Bounds.Fits x' x) (he : HeightSwitch.Bounds.Fits e' e)
+  (hi : HeightSwitch.Bounds.Fits i' i) (hj : HeightSwitch.Bounds.Fits j' j) (hk : HeightSwitch.Bounds.Fits k' k) :
+  have c := HeightSwitch.Bounds.compute HeightSwitch.Bounds.whole HeightSwitch.Bounds.shrink z' b' D' T' x' e' i' j' k';
+  have t := HeightSwitch.Bounds.compute Nat.cast HeightSwitch.Bounds.fdiv z b D T x e i j k;
+  HeightSwitch.Bounds.Fits c.1 t.1 ∧ HeightSwitch.Bounds.Fits c.2.1 t.2.1 ∧ HeightSwitch.Bounds.Fits c.2.2 t.2.2
 ```
 
-- `le_up` · line 4498 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.valid_three` · line 4663 · verified · axioms `propext`
 
 ```lean
-lemma le_up (a b : ℤ) (hb : (0:ℝ) < b) : (a:ℝ) ≤ (up a b:ℝ)*b
+HeightSwitch.Bounds.valid_three :
+  HeightSwitch.Bounds.valid 10 ∧ HeightSwitch.Bounds.valid 1000 ∧ HeightSwitch.Bounds.valid 27000
 ```
 
-- `Fits.div` · line 4505 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.bounds_three` · line 4666 · verified · axioms `propext`
 
 ```lean
-lemma Fits.div (ha : Fits a x) (n : ℕ) (hn : 0 < n) : Fits (shrink a n) (x/n)
+HeightSwitch.Bounds.bounds_three :
+  -14 * HeightSwitch.Bounds.S ≤ 10 * (HeightSwitch.Bounds.headBox 10).lo ∧
+    10 * (HeightSwitch.Bounds.headBox 10).hi ≤ -4 * HeightSwitch.Bounds.S ∧
+      -12 * HeightSwitch.Bounds.S ≤ (HeightSwitch.Bounds.headBox 1000).lo ∧
+        (HeightSwitch.Bounds.headBox 1000).hi ≤ 12 * HeightSwitch.Bounds.S ∧
+          -400 * HeightSwitch.Bounds.S ≤ (HeightSwitch.Bounds.headBox 27000).lo ∧
+            (HeightSwitch.Bounds.headBox 27000).hi ≤ 400 * HeightSwitch.Bounds.S
 ```
 
-- `mul_corners` · line 4514 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.scale_fits` · line 4671 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mul_corners {p q u v : ℝ} (hp : p ≤ x) (hq : x ≤ q) (hu : u ≤ y) (hv : y ≤ v) :
-    min (min (p*u) (p*v)) (min (q*u) (q*v)) ≤ x*y ∧
-    x*y ≤ max (max (p*u) (p*v)) (max (q*u) (q*v))
+HeightSwitch.Bounds.scale_fits {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Bounds.scaleBox s
 ```
 
-- `Fits.mul` · line 4529 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.x_fits` · line 4675 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.mul (ha : Fits a x) (hb : Fits b y) : Fits (a*b) (x*y)
+HeightSwitch.Bounds.x_fits {x : ℝ} (hx : 0 < x) (hx' : x ≤ 1 / 3800) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Bounds.xBox x
 ```
 
-- `compute_fits` · line 4575 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.w_fits` · line 4679 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compute_fits {z b D T x e i j k : ℝ}
-    {z' b' D' T' x' e' i' j' k' : Box}
-    (hz : Fits z' z)
-    (hb : Fits b' b)
-    (hD : Fits D' D)
-    (hT : Fits T' T)
-    (hx : Fits x' x)
-    (he : Fits e' e)
-    (hi : Fits i' i)
-    (hj : Fits j' j)
-    (hk : Fits k' k)
-    :
-    let c
+HeightSwitch.Bounds.w_fits {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h t : ℕ)
+  (ht : |HeightSwitch.residual (K ^ 2) n h| ≤ ↑t / 10000) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.wBox t) ((↑h + 2) ^ 2 - K ^ 2 * HeightSwitch.width n)
 ```
 
-- `valid_three` · line 4663 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.rem_fits` · line 4692 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma valid_three : valid 10 ∧ valid 1000 ∧ valid 27000
+HeightSwitch.Bounds.rem_fits {y : ℝ} (hy : |y| ≤ 3) : HeightSwitch.Bounds.Fits HeightSwitch.Bounds.remBox y
 ```
 
-- `bounds_three` · line 4666 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.err_fits` · line 4697 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bounds_three :
-    (-14)*S ≤ 10*(headBox 10).lo ∧ 10*(headBox 10).hi ≤ -4*S ∧
-    (-12)*S ≤ (headBox 1000).lo ∧ (headBox 1000).hi ≤ 12*S ∧
-    (-400)*S ≤ (headBox 27000).lo ∧ (headBox 27000).hi ≤ 400*S
+HeightSwitch.Bounds.err_fits (a : ℕ) {e : ℝ} (he : -(3 * ↑a ^ 2) ^ 4 / 20 - 1 ≤ e) (he' : e ≤ (3 * ↑a ^ 2) ^ 2) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.errBox a) e
 ```
 
-- `scale_fits` · line 4671 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.mult_fits` · line 4702 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_fits {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) : Fits scaleBox s
+HeightSwitch.Bounds.mult_fits {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) {a : ℕ} (ha : 1 ≤ a)
+  (ha' : a ≤ 4) : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.multBox a) (Real.exp (-(↑a ^ 2 * s)) / Real.exp (-s))
 ```
 
-- `x_fits` · line 4675 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.valid.safe_at` · line 4721 · verified · axioms `propext`
 
 ```lean
-lemma x_fits {x : ℝ} (hx : 0 < x) (hx' : x ≤ 1/3800) : Fits xBox x
+HeightSwitch.Bounds.valid.safe_at {t : ℕ} (hv : HeightSwitch.Bounds.valid t) {a r : ℕ} (ha : a ≤ 4) (hr : r < a) :
+  HeightSwitch.Bounds.safe t a r
 ```
 
-- `w_fits` · line 4679 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.box_approx` · line 4741 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma w_fits {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h t : ℕ) (ht : |residual (K^2) n h| ≤ t/10000) :
-    Fits (wBox t) (((h:ℝ)+2)^2-K^2*width n)
+HeightSwitch.Bounds.box_approx {a r : ℕ} {sb wb xb : HeightSwitch.Bounds.Box}
+  (hsa : HeightSwitch.Bounds.passes (HeightSwitch.Bounds.boxes sb wb xb a r)) {s w x e : ℝ}
+  (hs : HeightSwitch.Bounds.Fits sb s) (hw : HeightSwitch.Bounds.Fits wb w) (hx : HeightSwitch.Bounds.Fits xb x)
+  (he : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.errBox a) e) :
+  HeightSwitch.Bounds.ApproxBox (HeightSwitch.Bounds.boxes sb wb xb a r).2.2 (↑a ^ 2 * s) (↑a ^ 2 * w + ↑r ^ 2)
+    (4 * (↑a ^ 2 * s) * ↑r ^ 2) (4 * (↑a ^ 2 * w) * ↑r ^ 2) x e
 ```
 
-- `rem_fits` · line 4692 · unverified · axioms unavailable
+- `HeightSwitch.jet_bound` · line 4770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rem_fits {y : ℝ} (hy : |y| ≤ 3) : Fits remBox y
+HeightSwitch.jet_bound {p c : ℝ} (hp : |p| ≤ 1) (hc : c ∈ Set.uIcc 0 p) : |Real.exp c| ≤ 3
 ```
 
-- `err_fits` · line 4697 · unverified · axioms unavailable
+- `HeightSwitch.exp_jet` · line 4781 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma err_fits (a : ℕ) {e : ℝ} (he : -(3*(a:ℝ)^2)^4/20-1 ≤ e) (he' : e ≤ (3*(a:ℝ)^2)^2) :
-    Fits (errBox a) e
+HeightSwitch.exp_jet (p : ℝ) (hp : |p| ≤ 1) : ∃ u, |u| ≤ 3 ∧ Real.exp p = 1 + p + p ^ 2 / 2 + p ^ 3 * u / 6
 ```
 
-- `mult_fits` · line 4702 · unverified · axioms unavailable
+- `HeightSwitch.cosh_jet` · line 4804 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mult_fits {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) {a : ℕ} (ha : 1 ≤ a) (ha' : a ≤ 4) :
-    Fits (multBox a) (exp (-((a:ℝ)^2*s))/exp (-s))
+HeightSwitch.cosh_jet (p : ℝ) (hp : |p| ≤ 1) : ∃ u, |u| ≤ 3 ∧ Real.cosh p = 1 + p ^ 2 / 2 + p ^ 4 / 24 + p ^ 6 * u / 720
 ```
 
-- `valid.safe_at` · line 4721 · unverified · axioms unavailable
+- `HeightSwitch.sinh_jet` · line 4838 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma valid.safe_at {t : ℕ} (hv : valid t) {a r : ℕ} (ha : a ≤ 4) (hr : r < a) :
-    safe t a r
+HeightSwitch.sinh_jet (p : ℝ) (hp : |p| ≤ 1) : ∃ u, |u| ≤ 3 ∧ Real.sinh p = p + p ^ 3 / 6 + p ^ 5 * u / 120
 ```
 
-- `box_approx` · line 4741 · unverified · axioms unavailable
+- `HeightSwitch.expo_split` · line 4873 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma box_approx {a r : ℕ} {sb wb xb : Box} (hsa : passes (boxes sb wb xb a r)) {s w x e : ℝ}
-    (hs : Fits sb s) (hw : Fits wb w) (hx : Fits xb x)
-    (he : Fits (errBox a) e) :
-    ApproxBox (boxes sb wb xb a r).2.2 ((a:ℝ)^2*s) ((a:ℝ)^2*w+(r:ℝ)^2)
-      (4*((a:ℝ)^2*s)*(r:ℝ)^2) (4*((a:ℝ)^2*w)*(r:ℝ)^2) x e
+HeightSwitch.expo_split (x e z b d c : ℝ) (hc : c ^ 2 = x * d) :
+  have v := z + b * x;
+  have A0 := -b - z * z / 6;
+  have A1 := -(b * (v + z) + d) / 6 + v / 12 - v * (v * v + 3 * x * d) / 15 + x * e;
+  have B1 := -v / 3 + x * (1 / 12 - (3 * (v * v) + x * d) / 15);
+  HeightSwitch.expo x e (v + c) = -z + x * (A0 + x * A1) + c * (-1 + x * B1)
 ```
 
-- `jet_bound` · line 4770 · unverified · axioms unavailable
+- `HeightSwitch.quart_split` · line 4883 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma jet_bound {p c : ℝ} (hp : |p| ≤ 1) (hc : c ∈ Set.uIcc 0 p) :
-    |exp c| ≤ 3
+HeightSwitch.quart_split (x z b D T c : ℝ) (hc : c ^ 2 = x * (D + x * T)) :
+  have P := 4 * (z * z) - 12 * z + 3;
+  have E0 := (8 * z - 12) * b + 4 * D + 14 * z - 6;
+  have E1 := 4 * (b * b) + 4 * T + 14 * b + 9 / 4;
+  HeightSwitch.quart x (z + b * x + c) = P + x * (E0 + x * E1) + c * (8 * z - 12 + x * (8 * b + 14))
 ```
 
-- `exp_jet` · line 4781 · unverified · axioms unavailable
+- `HeightSwitch.mean_exp` · line 4892 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_jet (p : ℝ) (hp : |p| ≤ 1) :
-    ∃ u : ℝ, |u| ≤ 3 ∧ exp p = 1 + p + p^2/2 + p^3*u/6
+HeightSwitch.mean_exp (z y u V W : ℝ) :
+  (Real.exp (-z + y + u) * (V + W) + Real.exp (-z + y + -u) * (V + -W)) / 2 =
+    Real.exp (-z) * Real.exp y * (V * Real.cosh u + W * Real.sinh u)
 ```
 
-- `cosh_jet` · line 4804 · unverified · axioms unavailable
+- `HeightSwitch.cosh_expand` · line 4898 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cosh_jet (p : ℝ) (hp : |p| ≤ 1) :
-    ∃ u : ℝ, |u| ≤ 3 ∧ cosh p = 1 + p^2/2 + p^4/24 + p^6*u/720
+HeightSwitch.cosh_expand (x d D T B B1 i c : ℝ) (hc : c ^ 2 = x * d) (hd : d = D + x * T) (hb : B = -1 + x * B1)
+  (hi : Real.cosh (c * B) = 1 + (c * B) ^ 2 / 2 + (c * B) ^ 4 / 24 + (c * B) ^ 6 * i / 720) :
+  Real.cosh (c * B) =
+    1 + x * D / 2 +
+      x ^ 2 * ((T + d * B1 * (B - 1)) / 2 + d * d * (B * B * (B * B)) / 24 * (1 + x * d * (B * B) * i / 30))
 ```
 
-- `sinh_jet` · line 4838 · unverified · axioms unavailable
+- `HeightSwitch.sinh_expand` · line 4907 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sinh_jet (p : ℝ) (hp : |p| ≤ 1) :
-    ∃ u : ℝ, |u| ≤ 3 ∧ sinh p = p + p^3/6 + p^5*u/120
+HeightSwitch.sinh_expand (x d B j c : ℝ) (hc : c ^ 2 = x * d)
+  (hj : Real.sinh (c * B) = c * B + (c * B) ^ 3 / 6 + (c * B) ^ 5 * j / 120) :
+  Real.sinh (c * B) = c * B * (1 + x * (d * (B * B) / 6 * (1 + x * d * (B * B) * j / 20)))
 ```
 
-- `expo_split` · line 4873 · unverified · axioms unavailable
+- `HeightSwitch.exp_expand` · line 4914 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma expo_split (x e z b d c : ℝ) (hc : c^2 = x*d) :
-    let v
+HeightSwitch.exp_expand (x A A0 A1 k : ℝ) (ha : A = A0 + x * A1)
+  (hk : Real.exp (x * A) = 1 + x * A + (x * A) ^ 2 / 2 + (x * A) ^ 3 * k / 6) :
+  Real.exp (x * A) = 1 + x * A0 + x ^ 2 * (A1 + A * A / 2 * (1 + x * A * k / 3))
 ```
 
-- `quart_split` · line 4883 · unverified · axioms unavailable
+- `HeightSwitch.inside_expand` · line 4920 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma quart_split (x z b D T c : ℝ) (hc : c^2 = x*(D+x*T)) :
-    let P
+HeightSwitch.inside_expand (x d D T B B1 c P E E0 E1 O O0 O1 F G : ℝ) (hc : c ^ 2 = x * d) (hd : d = D + x * T)
+  (hb : B = -1 + x * B1) (he : E = E0 + x * E1) (ho : O = O0 + x * O1) :
+  have M := E0 + P * D / 2 - D * O0;
+  have N := E1 + E * D / 2 + (P + x * E) * F - T * O0 + d * (B1 * O - O1 + B * O * G);
+  (P + x * E) * (1 + x * D / 2 + x ^ 2 * F) + c * O * (c * B * (1 + x * G)) = P + x * (M + x * N)
 ```
 
-- `mean_exp` · line 4892 · unverified · axioms unavailable
+- `HeightSwitch.outer_expand` · line 4929 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mean_exp (z y u V W : ℝ) :
-    (exp (-z+y+u)*(V+W)+exp (-z+y+(-u))*(V+(-W)))/2 =
-    exp (-z)*exp y*(V*cosh u+W*sinh u)
+HeightSwitch.outer_expand (x A0 H P M N : ℝ) :
+  (1 + x * A0 + x ^ 2 * H) * (P + x * (M + x * N)) =
+    P + x * (M + A0 * P) + x ^ 2 * (N + A0 * (M + x * N) + H * (P + x * (M + x * N)))
 ```
 
-- `cosh_expand` · line 4898 · unverified · axioms unavailable
+- `HeightSwitch.localX_eq` · line 4935 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cosh_expand (x d D T B B1 i c : ℝ) (hc : c^2 = x*d)
-    (hd : d = D+x*T) (hb : B = -1+x*B1)
-    (hi : cosh (c*B) = 1+(c*B)^2/2+(c*B)^4/24+(c*B)^6*i/720) :
-    cosh (c*B) = 1+x*D/2+x^2*((T+d*B1*(B-1))/2+
-      (d*d)*((B*B)*(B*B))/24*(1+x*d*(B*B)*i/30))
+HeightSwitch.localX_eq (z x b D : ℝ) :
+  have P := 4 * (z * z) - 12 * z + 3;
+  have M := (8 * z - 12) * b + 4 * D + 14 * z - 6 + P * D / 2 - D * (8 * z - 12);
+  Real.exp (-z) * (P + x * (M + (-b - z * z / 6) * P)) = HeightSwitch.localX z x b D
 ```
 
-- `sinh_expand` · line 4907 · unverified · axioms unavailable
+- `HeightSwitch.sample_pair` · line 4946 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sinh_expand (x d B j c : ℝ) (hc : c^2 = x*d)
-    (hj : sinh (c*B) = c*B+(c*B)^3/6+(c*B)^5*j/120) :
-    sinh (c*B) = c*B*(1+x*(d*(B*B)/6*(1+x*d*(B*B)*j/20)))
+HeightSwitch.sample_pair {bnd : HeightSwitch.Bounds.Box} {z b D T x e c : ℝ}
+  (h : HeightSwitch.Bounds.ApproxBox bnd z b D T x e) (hc : c ^ 2 = x * (D + x * T)) :
+  ∃ R,
+    HeightSwitch.Bounds.Fits bnd R ∧
+      (HeightSwitch.sample x e (z + b * x + c) + HeightSwitch.sample x e (z + b * x - c)) / 2 =
+        HeightSwitch.localX z x b D + Real.exp (-z) * x ^ 2 * R
 ```
 
-- `exp_expand` · line 4914 · unverified · axioms unavailable
+- `HeightSwitch.small_log` · line 5000 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_expand (x A A0 A1 k : ℝ) (ha : A = A0+x*A1)
-    (hk : exp (x*A) = 1+x*A+(x*A)^2/2+(x*A)^3*k/6) :
-    exp (x*A) = 1+x*A0+x^2*(A1+(A*A)/2*(1+x*A*k/3))
+HeightSwitch.small_log {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1 / 6) :
+  Real.exp (-(2 * v + 2 * v ^ 3 / 3 + 2 * v ^ 5 / 5) - 2 * v ^ 7 / 5) ≤ (1 - v) / (1 + v)
 ```
 
-- `inside_expand` · line 4920 · unverified · axioms unavailable
+- `HeightSwitch.seventh_tight` · line 5011 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inside_expand (x d D T B B1 c P E E0 E1 O O0 O1 F G : ℝ) (hc : c^2 = x*d)
-    (hd : d = D+x*T) (hb : B = -1+x*B1)
-    (he : E = E0+x*E1) (ho : O = O0+x*O1) :
-    let M
+HeightSwitch.seventh_tight (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
+  k ^ 8 / 20 / m ^ 7 + 2 * HeightSwitch.gap m k ^ 7 / 5 ≤ (k + 1) ^ 8 / 20 / m ^ 7
 ```
 
-- `outer_expand` · line 4929 · unverified · axioms unavailable
+- `HeightSwitch.ratio_refined` · line 5019 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma outer_expand (x A0 H P M N : ℝ) :
-    (1+x*A0+x^2*H)*(P+x*(M+x*N)) =
-    P+x*(M+A0*P)+x^2*(N+A0*(M+x*N)+H*(P+x*(M+x*N)))
+HeightSwitch.ratio_refined (n k : ℕ) (hk : 6 * ↑k ≤ HeightSwitch.width n) :
+  Real.exp (-HeightSwitch.loss2 (HeightSwitch.width n) ↑k - ↑k ^ 8 / 20 / HeightSwitch.width n ^ 7) ≤
+    HeightSwitch.ratio n k
 ```
 
-- `localX_eq` · line 4935 · unverified · axioms unavailable
+- `HeightSwitch.ratio_pair` · line 5034 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma localX_eq (z x b D : ℝ) :
-    let P
+HeightSwitch.ratio_pair (n k : ℕ) {p x U : ℝ} (hn : 3800 ≤ HeightSwitch.width n) (hx : x = (HeightSwitch.width n)⁻¹)
+  (hp : p = HeightSwitch.qarg (HeightSwitch.width n) ↑k) (hu : p ≤ U) (hu' : 36 * U ≤ HeightSwitch.width n) :
+  Real.exp (HeightSwitch.expo x (-U ^ 4 / 20 - 1) p) ≤ HeightSwitch.ratio n k ∧
+    HeightSwitch.ratio n k ≤ Real.exp (HeightSwitch.expo x (U ^ 2) p)
 ```
 
-- `sample_pair` · line 4946 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.toWindow` · line 5068 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pair {bnd : Box} {z b D T x e c : ℝ}
-    (h : ApproxBox bnd z b D T x e) (hc : c^2 = x*(D+x*T)) :
-    ∃ R : ℝ, Fits bnd R ∧
-      (sample x e (z+b*x+c)+sample x e (z+b*x-c))/2 =
-      localX z x b D + exp (-z)*x^2*R
+HeightSwitch.Sharp.toWindow {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : HeightSwitch.Window s m L
 ```
 
-- `small_log` · line 5000 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.smin` · line 5069 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_log {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1/6) :
-    exp (-(2*v+2*v^3/3+2*v^5/5)-2*v^7/5) ≤ (1-v)/(1+v)
+HeightSwitch.Sharp.smin {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : HeightSwitch.sLo ≤ s
 ```
 
-- `seventh_tight` · line 5011 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.smax` · line 5070 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma seventh_tight (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
-    k^8/20/m^7 + 2*(gap m k)^7/5 ≤ (k+1)^8/20/m^7
+HeightSwitch.Sharp.smax {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : s ≤ HeightSwitch.sHi
 ```
 
-- `ratio_refined` · line 5019 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.mmin` · line 5071 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_refined (n k : ℕ) (hk : 6*(k:ℝ) ≤ width n) :
-    exp (-loss2 (width n) k - (k:ℝ)^8/20/(width n)^7) ≤ ratio n k
+HeightSwitch.Sharp.mmin {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : 3800 ≤ m
 ```
 
-- `ratio_pair` · line 5034 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.Lmin` · line 5072 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_pair (n k : ℕ) {p x U : ℝ} (hn : 3800 ≤ width n)
-    (hx : x = (width n)⁻¹) (hp : p = qarg (width n) k)
-    (hu : p ≤ U) (hu' : 36*U ≤ width n) :
-    exp (expo x (-U^4/20-1) p) ≤ ratio n k ∧ ratio n k ≤ exp (expo x (U^2) p)
+HeightSwitch.Sharp.Lmin {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : 103 ≤ L
 ```
 
-- `Sharp.arg` · line 5074 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.arg` · line 5074 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Sharp.arg {s m L a r : ℝ} (h : Sharp s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
-    5/2*a^2 ≤ qarg m (a*L+r) ∧ qarg m (a*L+r) ≤ 3*a^2
+HeightSwitch.Sharp.arg {s m L a r : ℝ} (h : HeightSwitch.Sharp s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  5 / 2 * a ^ 2 ≤ HeightSwitch.qarg m (a * L + r) ∧ HeightSwitch.qarg m (a * L + r) ≤ 3 * a ^ 2
 ```
 
-- `quart_nonneg` · line 5098 · unverified · axioms unavailable
+- `HeightSwitch.quart_nonneg` · line 5098 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma quart_nonneg {x p : ℝ} (hx : 0 ≤ x) (hp : 3 ≤ p) : 0 ≤ quart x p
+HeightSwitch.quart_nonneg {x p : ℝ} (hx : 0 ≤ x) (hp : 3 ≤ p) : 0 ≤ HeightSwitch.quart x p
 ```
 
-- `ratio_weight` · line 5102 · unverified · axioms unavailable
+- `HeightSwitch.ratio_weight` · line 5102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_weight {n k : ℕ} {x p U : ℝ} (hn : 3800 ≤ width n)
-    (hx : x = (width n)⁻¹) (hp : p = qarg (width n) k)
-    (hu : p ≤ U) (hu' : 36*U ≤ width n) :
-    (0 ≤ quart x p →
-      sample x (-U^4/20-1) p ≤ kernel n k ∧ kernel n k ≤ sample x (U^2) p) ∧
-    (quart x p ≤ 0 →
-      sample x (U^2) p ≤ kernel n k ∧ kernel n k ≤ sample x (-U^4/20-1) p)
+HeightSwitch.ratio_weight {n k : ℕ} {x p U : ℝ} (hn : 3800 ≤ HeightSwitch.width n) (hx : x = (HeightSwitch.width n)⁻¹)
+  (hp : p = HeightSwitch.qarg (HeightSwitch.width n) ↑k) (hu : p ≤ U) (hu' : 36 * U ≤ HeightSwitch.width n) :
+  (0 ≤ HeightSwitch.quart x p →
+      HeightSwitch.sample x (-U ^ 4 / 20 - 1) p ≤ HeightSwitch.kernel n k ∧
+        HeightSwitch.kernel n k ≤ HeightSwitch.sample x (U ^ 2) p) ∧
+    (HeightSwitch.quart x p ≤ 0 →
+      HeightSwitch.sample x (U ^ 2) p ≤ HeightSwitch.kernel n k ∧
+        HeightSwitch.kernel n k ≤ HeightSwitch.sample x (-U ^ 4 / 20 - 1) p)
 ```
 
-- `real_pair_sandwich` · line 5117 · unverified · axioms unavailable
+- `HeightSwitch.real_pair_sandwich` · line 5117 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma real_pair_sandwich {s L a r x : ℝ} {n k l : ℕ}
-    (h : Sharp s (width n) L) (hx : x = (width n)⁻¹)
-    (ha : 1 ≤ a) (ha' : 36*(3*a^2) ≤ width n) (hr : |r| ≤ a) (hr' : 2 ≤ a ∨ r = 0)
-    (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
-    let U
+HeightSwitch.real_pair_sandwich {s L a r x : ℝ} {n k l : ℕ} (h : HeightSwitch.Sharp s (HeightSwitch.width n) L)
+  (hx : x = (HeightSwitch.width n)⁻¹) (ha : 1 ≤ a) (ha' : 36 * (3 * a ^ 2) ≤ HeightSwitch.width n) (hr : |r| ≤ a)
+  (hr' : 2 ≤ a ∨ r = 0) (hk : ↑k = a * L + r) (hl : ↑l = a * L - r) :
+  have U := 3 * a ^ 2;
+  have p := HeightSwitch.qarg (HeightSwitch.width n) ↑k;
+  have q := HeightSwitch.qarg (HeightSwitch.width n) ↑l;
+  have f := fun e => (HeightSwitch.sample x e p + HeightSwitch.sample x e q) / 2;
+  have y := (HeightSwitch.kernel n k + HeightSwitch.kernel n l) / 2;
+  f (-U ^ 4 / 20 - 1) ≤ y ∧ y ≤ f (U ^ 2) ∨ f (U ^ 2) ≤ y ∧ y ≤ f (-U ^ 4 / 20 - 1)
 ```
 
-- `fit_sandwich` · line 5152 · unverified · axioms unavailable
+- `HeightSwitch.fit_sandwich` · line 5152 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fit_sandwich {b : Box} {u v y : ℝ} (hu : Fits b u) (hv : Fits b v)
-    (h : u ≤ y ∧ y ≤ v) : Fits b y
+HeightSwitch.fit_sandwich {b : HeightSwitch.Bounds.Box} {u v y : ℝ} (hu : HeightSwitch.Bounds.Fits b u)
+  (hv : HeightSwitch.Bounds.Fits b v) (h : u ≤ y ∧ y ≤ v) : HeightSwitch.Bounds.Fits b y
 ```
 
-- `scaled_sample` · line 5159 · unverified · axioms unavailable
+- `HeightSwitch.scaled_sample` · line 5159 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scaled_sample {s m L : ℝ} {a r : ℕ} {sb wb xb mb : Box}
-    (h : Sharp s m L) (hs : Fits sb s) (hw : Fits wb (L^2-s*m)) (hx : Fits xb m⁻¹)
-    (hmul : Fits mb (exp (-((a:ℝ)^2*s))/exp (-s))) (hsa : passes (boxes sb wb xb a r))
-    {e : ℝ} (he : Fits (errBox a) e) :
-    Fits (mb*(boxes sb wb xb a r).2.2)
-      (normalizeAt s m*((sample m⁻¹ e (qarg m (a*L+r))+
-        sample m⁻¹ e (qarg m (a*L-r)))/2-localApprox s m L a r))
+HeightSwitch.scaled_sample {s m L : ℝ} {a r : ℕ} {sb wb xb mb : HeightSwitch.Bounds.Box} (h : HeightSwitch.Sharp s m L)
+  (hs : HeightSwitch.Bounds.Fits sb s) (hw : HeightSwitch.Bounds.Fits wb (L ^ 2 - s * m))
+  (hx : HeightSwitch.Bounds.Fits xb m⁻¹) (hmul : HeightSwitch.Bounds.Fits mb (Real.exp (-(↑a ^ 2 * s)) / Real.exp (-s)))
+  (hsa : HeightSwitch.Bounds.passes (HeightSwitch.Bounds.boxes sb wb xb a r)) {e : ℝ}
+  (he : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.errBox a) e) :
+  HeightSwitch.Bounds.Fits (mb * (HeightSwitch.Bounds.boxes sb wb xb a r).2.2)
+    (HeightSwitch.normalizeAt s m *
+      ((HeightSwitch.sample m⁻¹ e (HeightSwitch.qarg m (↑a * L + ↑r)) +
+            HeightSwitch.sample m⁻¹ e (HeightSwitch.qarg m (↑a * L - ↑r))) /
+          2 -
+        HeightSwitch.localApprox s m L ↑a ↑r))
 ```
 
-- `paired_box` · line 5196 · unverified · axioms unavailable
+- `HeightSwitch.paired_box` · line 5196 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma paired_box {s L : ℝ} {a r n k l : ℕ} {sb wb xb mb : Box}
-    (h : Sharp s (width n) L) (hsc : Fits sb s) (hw : Fits wb (L^2-s*width n))
-    (hx : Fits xb (width n)⁻¹) (hmul : Fits mb (exp (-((a:ℝ)^2*s))/exp (-s)))
-    (hsa : passes (boxes sb wb xb a r)) (ha : 36*(3*(a:ℝ)^2) ≤ width n) (hr : r < a)
-    (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
-    Fits (mb*(boxes sb wb xb a r).2.2)
-      (normalizeAt s (width n)*((kernel n k+kernel n l)/2-localApprox s (width n) L a r))
+HeightSwitch.paired_box {s L : ℝ} {a r n k l : ℕ} {sb wb xb mb : HeightSwitch.Bounds.Box}
+  (h : HeightSwitch.Sharp s (HeightSwitch.width n) L) (hsc : HeightSwitch.Bounds.Fits sb s)
+  (hw : HeightSwitch.Bounds.Fits wb (L ^ 2 - s * HeightSwitch.width n))
+  (hx : HeightSwitch.Bounds.Fits xb (HeightSwitch.width n)⁻¹)
+  (hmul : HeightSwitch.Bounds.Fits mb (Real.exp (-(↑a ^ 2 * s)) / Real.exp (-s)))
+  (hsa : HeightSwitch.Bounds.passes (HeightSwitch.Bounds.boxes sb wb xb a r))
+  (ha : 36 * (3 * ↑a ^ 2) ≤ HeightSwitch.width n) (hr : r < a) (hk : ↑k = ↑a * L + ↑r) (hl : ↑l = ↑a * L - ↑r) :
+  HeightSwitch.Bounds.Fits (mb * (HeightSwitch.Bounds.boxes sb wb xb a r).2.2)
+    (HeightSwitch.normalizeAt s (HeightSwitch.width n) *
+      ((HeightSwitch.kernel n k + HeightSwitch.kernel n l) / 2 -
+        HeightSwitch.localApprox s (HeightSwitch.width n) L ↑a ↑r))
 ```
 
-- `piece_fits` · line 5228 · unverified · axioms unavailable
+- `HeightSwitch.piece_fits` · line 5228 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma piece_fits {s : ℝ} {t n h : ℕ} (hw : Sharp s (width n) (h+2))
-    (hb : Fits (wBox t) (((h:ℝ)+2)^2-s*width n)) (hv : valid t)
-    (j r : ℕ) (hj : j ≤ 3) (hr : r ≤ j) :
-    Fits (unitBox t (j+1) r) (piece s n h j r)
+HeightSwitch.piece_fits {s : ℝ} {t n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (hb : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.wBox t) ((↑h + 2) ^ 2 - s * HeightSwitch.width n))
+  (hv : HeightSwitch.Bounds.valid t) (j r : ℕ) (hj : j ≤ 3) (hr : r ≤ j) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.unitBox t (j + 1) r) (HeightSwitch.piece s n h j r)
 ```
 
-- `measured_eq` · line 5246 · unverified · axioms unavailable
+- `HeightSwitch.measured_eq` · line 5246 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma measured_eq (s : ℝ) (n h j : ℕ) :
-    measured s n h j =
-    ∑ u ∈ range (j+1), ∑ v ∈ range (j+1), piece s n h j (u-v+(v-u))
+HeightSwitch.measured_eq (s : ℝ) (n h j : ℕ) :
+  HeightSwitch.measured s n h j = ∑ u ∈ range (j + 1), ∑ v ∈ range (j + 1), HeightSwitch.piece s n h j (u - v + (v - u))
 ```
 
-- `head_fits` · line 5275 · unverified · axioms unavailable
+- `HeightSwitch.head_fits` · line 5275 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma head_fits {s : ℝ} {t n h : ℕ} (hw : Sharp s (width n) (h+2))
-    (hb : Fits (wBox t) (((h:ℝ)+2)^2-s*width n)) (hv : valid t) :
-    Fits (headBox t) (∑ j ∈ range 4, measured s n h j)
+HeightSwitch.head_fits {s : ℝ} {t n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (hb : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.wBox t) ((↑h + 2) ^ 2 - s * HeightSwitch.width n))
+  (hv : HeightSwitch.Bounds.valid t) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.headBox t) (∑ j ∈ range 4, HeightSwitch.measured s n h j)
 ```
 
-- `Sharp.weight` · line 5304 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.weight` · line 5304 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Sharp.weight {s m L a : ℝ} (h : Sharp s m L) : exp (-(a^2*s)) ≤ sharpWeight a
+HeightSwitch.Sharp.weight {s m L a : ℝ} (h : HeightSwitch.Sharp s m L) :
+  Real.exp (-(a ^ 2 * s)) ≤ HeightSwitch.sharpWeight a
 ```
 
-- `sharp_kernel_window` · line 5313 · unverified · axioms unavailable
+- `HeightSwitch.sharp_kernel_window` · line 5313 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_kernel_window {n k : ℕ} (hm : m = width n) (h : Sharp s m L)
-    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) :
-    |kernel n k - approx (a^2*s) m (drift s m L a r/m + tilt m L a r)| ≤
-      5000*(radius a)^6*sharpWeight a/m^2
+HeightSwitch.sharp_kernel_window {s m L a r : ℝ} {n k : ℕ} (hm : m = HeightSwitch.width n)
+  (h : HeightSwitch.Sharp s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : ↑k = a * L + r) :
+  |HeightSwitch.kernel n k -
+        HeightSwitch.approx (a ^ 2 * s) m (HeightSwitch.drift s m L a r / m + HeightSwitch.tilt m L a r)| ≤
+    5000 * HeightSwitch.radius a ^ 6 * HeightSwitch.sharpWeight a / m ^ 2
 ```
 
-- `sharp_pair_estimate` · line 5328 · unverified · axioms unavailable
+- `HeightSwitch.sharp_pair_estimate` · line 5328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_pair_estimate {n k l : ℕ} (hm : m = width n) (h : Sharp s m L)
-    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
-    |(kernel n k + kernel n l)/2 - localApprox s m L a r| ≤
-      6000*(radius a)^6*sharpWeight a/m^2
+HeightSwitch.sharp_pair_estimate {s m L a r : ℝ} {n k l : ℕ} (hm : m = HeightSwitch.width n)
+  (h : HeightSwitch.Sharp s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : ↑k = a * L + r) (hl : ↑l = a * L - r) :
+  |(HeightSwitch.kernel n k + HeightSwitch.kernel n l) / 2 - HeightSwitch.localApprox s m L a r| ≤
+    6000 * HeightSwitch.radius a ^ 6 * HeightSwitch.sharpWeight a / m ^ 2
 ```
 
-- `sharp_block_estimate` · line 5350 · unverified · axioms unavailable
+- `HeightSwitch.sharp_block_estimate` · line 5350 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_block_estimate {n h j : ℕ} (hw : Sharp s (width n) (h+2)) :
-    |block n h j - model s (width n) (h+2) (j+1)| ≤ sharpCost (j+1)/(width n)^2
+HeightSwitch.sharp_block_estimate {s : ℝ} {n h j : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.block n h j - HeightSwitch.model s (HeightSwitch.width n) (↑h + 2) (↑j + 1)| ≤
+    HeightSwitch.sharpCost (↑j + 1) / HeightSwitch.width n ^ 2
 ```
 
-- `sharpCost_eq` · line 5380 · unverified · axioms unavailable
+- `HeightSwitch.sharpCost_eq` · line 5380 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharpCost_eq (a : ℝ) : sharpCost a = 6000000000*a^14*exp (-(5/2*a^2))
+HeightSwitch.sharpCost_eq (a : ℝ) : HeightSwitch.sharpCost a = 6000000000 * a ^ 14 * Real.exp (-(5 / 2 * a ^ 2))
 ```
 
-- `sharp_tail` · line 5384 · unverified · axioms unavailable
+- `HeightSwitch.sharp_tail` · line 5384 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_tail (hs : s ≤ 3) (j : ℕ) :
-    sharpCost (j+5) ≤ exp (-s)/1000 * (1/2)^j
+HeightSwitch.sharp_tail {s : ℝ} (hs : s ≤ 3) (j : ℕ) :
+  HeightSwitch.sharpCost (↑j + 5) ≤ Real.exp (-s) / 1000 * (1 / 2) ^ j
 ```
 
-- `measured_tail` · line 5415 · unverified · axioms unavailable
+- `HeightSwitch.measured_tail` · line 5415 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma measured_tail {n h : ℕ} (hw : Sharp s (width n) (h+2)) (j : ℕ) :
-    |measured s n h (j+4)| ≤ 1/1000*(1/2)^j
+HeightSwitch.measured_tail {s : ℝ} {n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2)) (j : ℕ) :
+  |HeightSwitch.measured s n h (j + 4)| ≤ 1 / 1000 * (1 / 2) ^ j
 ```
 
-- `measured_sum` · line 5432 · unverified · axioms unavailable
+- `HeightSwitch.measured_sum` · line 5432 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma measured_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) :
-    HasSum (measured (K^2) n h) (adjustment (K^2) n h)
+HeightSwitch.measured_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) : HasSum (HeightSwitch.measured (K ^ 2) n h) (HeightSwitch.adjustment (K ^ 2) n h)
 ```
 
-- `effective_tail` · line 5444 · unverified · axioms unavailable
+- `HeightSwitch.effective_tail` · line 5444 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma effective_tail {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Sharp (K^2) (width n) (h+2)) :
-    |adjustment (K^2) n h - ∑ j ∈ range 4, measured (K^2) n h j| ≤ 1/500
+HeightSwitch.effective_tail {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Sharp (K ^ 2) (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.adjustment (K ^ 2) n h - ∑ j ∈ range 4, HeightSwitch.measured (K ^ 2) n h j| ≤ 1 / 500
 ```
 
-- `slope_term_bound` · line 5459 · unverified · axioms unavailable
+- `HeightSwitch.slope_term_bound` · line 5459 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_term_bound (hs : 8/3 ≤ s) (hs' : s ≤ 3) (ha : 3 ≤ a) :
-    |slopeTerm s a| ≤ 200*(a^10 * exp (-(a^2*s)))
+HeightSwitch.slope_term_bound {s a : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 3) (ha : 3 ≤ a) :
+  |HeightSwitch.slopeTerm s a| ≤ 200 * (a ^ 10 * Real.exp (-(a ^ 2 * s)))
 ```
 
-- `slope_scale_bound` · line 5477 · unverified · axioms unavailable
+- `HeightSwitch.slope_scale_bound` · line 5477 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_scale_bound (hs : sLo ≤ s) (hs' : s ≤ sHi) :
-    8 ≤ slopeScale s ∧ slopeScale s ≤ 9
+HeightSwitch.slope_scale_bound {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  8 ≤ HeightSwitch.slopeScale s ∧ HeightSwitch.slopeScale s ≤ 9
 ```
 
-- `fit_bounds` · line 5499 · unverified · axioms unavailable
+- `HeightSwitch.fit_bounds` · line 5499 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fit_bounds {b : Box} {v : ℝ} {l u p : ℤ} (h : Fits b v) (hp : 0 < p)
-    (hl : l*S ≤ p*b.lo) (hu : p*b.hi ≤ u*S) :
-    l ≤ (p:ℝ)*v ∧ (p:ℝ)*v ≤ u
+HeightSwitch.fit_bounds {b : HeightSwitch.Bounds.Box} {v : ℝ} {l u p : ℤ} (h : HeightSwitch.Bounds.Fits b v)
+  (hp : 0 < p) (hl : l * HeightSwitch.Bounds.S ≤ p * b.lo) (hu : p * b.hi ≤ u * HeightSwitch.Bounds.S) :
+  ↑l ≤ ↑p * v ∧ ↑p * v ≤ ↑u
 ```
 
-- `adjustment_bounds` · line 5513 · unverified · axioms unavailable
+- `HeightSwitch.adjustment_bounds` · line 5513 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma adjustment_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Sharp (K^2) (width n) (h+2)) :
-    (|residual (K^2) n h| ≤ 0.001 →
-      -1.41 ≤ adjustment (K^2) n h ∧ adjustment (K^2) n h ≤ -0.39) ∧
-    (|residual (K^2) n h| ≤ 0.1 → |adjustment (K^2) n h| ≤ 13) ∧
-    (|residual (K^2) n h| ≤ 2.7 → |adjustment (K^2) n h| ≤ 401)
+HeightSwitch.adjustment_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Sharp (K ^ 2) (HeightSwitch.width n) (↑h + 2)) :
+  (|HeightSwitch.residual (K ^ 2) n h| ≤ 1e-3 →
+      -1.41 ≤ HeightSwitch.adjustment (K ^ 2) n h ∧ HeightSwitch.adjustment (K ^ 2) n h ≤ -0.39) ∧
+    (|HeightSwitch.residual (K ^ 2) n h| ≤ 0.1 → |HeightSwitch.adjustment (K ^ 2) n h| ≤ 13) ∧
+      (|HeightSwitch.residual (K ^ 2) n h| ≤ 2.7 → |HeightSwitch.adjustment (K ^ 2) n h| ≤ 401)
 ```
 
-- `switch_estimates` · line 5542 · unverified · axioms unavailable
+- `HeightSwitch.switch_estimates` · line 5542 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma switch_estimates {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 100 < h) (hb : SwitchRow (K^2) n h) :
-    Sharp (K^2) (width n) (h+2) ∧ |residual (K^2) n h| ≤ 2.7
+HeightSwitch.switch_estimates {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 100 < h)
+  (hb : HeightSwitch.SwitchRow (K ^ 2) n h) :
+  HeightSwitch.Sharp (K ^ 2) (HeightSwitch.width n) (↑h + 2) ∧ |HeightSwitch.residual (K ^ 2) n h| ≤ 2.7
 ```
 
-- `sign_arithmetic` · line 5563 · unverified · axioms unavailable
+- `HeightSwitch.sign_arithmetic` · line 5563 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sign_arithmetic {m C R V : ℝ} (hm : 3800 ≤ m) (hc : 8 ≤ C) (hc' : C ≤ 9)
-    (h₁ : |R| ≤ 0.001 → -1.41 ≤ V - C*(m*R) ∧ V - C*(m*R) ≤ -0.39)
-    (h₂ : |R| ≤ 0.1 → |V - C*(m*R)| ≤ 13) (h₃ : |V - C*(m*R)| ≤ 401) :
-    (m*R ≤ 0.04 → V < 0) ∧ (0.18 ≤ m*R → 0 < V)
+HeightSwitch.sign_arithmetic {m C R V : ℝ} (hm : 3800 ≤ m) (hc : 8 ≤ C) (hc' : C ≤ 9)
+  (h₁ : |R| ≤ 1e-3 → -1.41 ≤ V - C * (m * R) ∧ V - C * (m * R) ≤ -0.39) (h₂ : |R| ≤ 0.1 → |V - C * (m * R)| ≤ 13)
+  (h₃ : |V - C * (m * R)| ≤ 401) : (m * R ≤ 4e-2 → V < 0) ∧ (0.18 ≤ m * R → 0 < V)
 ```
 
-- `observed_sign` · line 5593 · unverified · axioms unavailable
+- `HeightSwitch.observed_sign` · line 5593 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma observed_sign (s : ℝ) (n h : ℕ) : observed s n h < 0 ↔
-    dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.observed_sign (s : ℝ) (n h : ℕ) :
+  HeightSwitch.observed s n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `switch_signs` · line 5598 · unverified · axioms unavailable
+- `HeightSwitch.switch_signs` · line 5598 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem switch_signs {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 100 < h) (hn : h < n) (hb : SwitchRow (K^2) n h) :
-    (scaled (K^2) n h ≤ 0.04 → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-    (0.18 ≤ scaled (K^2) n h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.switch_signs {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 100 < h)
+  (hn : h < n) (hb : HeightSwitch.SwitchRow (K ^ 2) n h) :
+  (HeightSwitch.scaled (K ^ 2) n h ≤ 4e-2 → dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+    (0.18 ≤ HeightSwitch.scaled (K ^ 2) n h → dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `all_timely` · line 5609 · unverified · axioms unavailable
+- `HeightSwitch.all_timely` · line 5609 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (h : ℕ) (hh : 1 ≤ h) :
-    let n
+HeightSwitch.all_timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (h : ℕ) (hh : 1 ≤ h) :
+  have n := HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h;
+  dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `extra_certificate` · line 5625 · unverified · axioms unavailable
+- `HeightSwitch.extra_certificate` · line 5625 · verified · axioms `propext`
 
 ```lean
-lemma extra_certificate : valid 54000 ∧ (-1100)*S ≤ (headBox 54000).lo ∧
-    (headBox 54000).hi ≤ 1100*S
+HeightSwitch.extra_certificate :
+  HeightSwitch.Bounds.valid 54000 ∧
+    -1100 * HeightSwitch.Bounds.S ≤ (HeightSwitch.Bounds.headBox 54000).lo ∧
+      (HeightSwitch.Bounds.headBox 54000).hi ≤ 1100 * HeightSwitch.Bounds.S
 ```
 
-- `two_before` · line 5628 · unverified · axioms unavailable
+- `HeightSwitch.two_before` · line 5628 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_before {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 100 < h) (hn : h < n) (hb : n+2 = boundary (K^2) (shiftQ (K^2)) h) :
-    dyckHeightCount n (h+1) ≤ dyckHeightCount n h
+HeightSwitch.two_before {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 100 < h)
+  (hn : h < n) (hb : n + 2 = HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h) :
+  dyckHeightCount n (h + 1) ≤ dyckHeightCount n h
 ```
 
-- `column_bounds` · line 5665 · unverified · axioms unavailable
+- `HeightSwitch.column_bounds` · line 5665 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem column_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
-    (boundary (K^2) (shiftQ (K^2)) h ≤ n → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-    (n+1 < boundary (K^2) (shiftQ (K^2)) h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.column_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) (hh : 1 ≤ h)
+  (hn : h < n) :
+  (HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n →
+      dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+    (n + 1 < HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h →
+      dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `unimodal` · line 5681 · unverified · axioms unavailable
+- `HeightSwitch.unimodal` · line 5681 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem unimodal (n i j : ℕ) (h₁ : 1 ≤ i) (h₂ : i < j) (h₃ : j < n)
-    (h₄ : dyckHeightCount n (i+1) ≤ dyckHeightCount n i) :
-    dyckHeightCount n (j+1) ≤ dyckHeightCount n j
+HeightSwitch.unimodal (n i j : ℕ) (h₁ : 1 ≤ i) (h₂ : i < j) (h₃ : j < n)
+  (h₄ : dyckHeightCount n (i + 1) ≤ dyckHeightCount n i) : dyckHeightCount n (j + 1) ≤ dyckHeightCount n j
 ```
 
-- `all_rows` · line 5691 · unverified · axioms unavailable
+- `HeightSwitch.all_rows` · line 5691 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) (hp : 1 ≤ n) :
-    guess (K^2) n ≤ (modalHeight n : ℤ) ∧ (modalHeight n : ℤ) ≤ guess (K^2) (n+1)
+HeightSwitch.all_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) (hp : 1 ≤ n) :
+  HeightSwitch.guess (K ^ 2) n ≤ ↑(modalHeight n) ∧ ↑(modalHeight n) ≤ HeightSwitch.guess (K ^ 2) (n + 1)
 ```
 
-- `rational_repeat` · line 5720 · unverified · axioms unavailable
+- `HeightSwitch.rational_repeat` · line 5720 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_repeat (hp : 0 < s) (hi : ¬ Irrational s) (n h N : ℕ) :
-    ∃ i j : ℕ, N < i ∧ ((j:ℝ)+2)^2-s*i = ((h:ℝ)+2)^2-s*n
+HeightSwitch.rational_repeat {s : ℝ} (hp : 0 < s) (hi : ¬Irrational s) (n h N : ℕ) :
+  ∃ i j, N < i ∧ (↑j + 2) ^ 2 - s * ↑i = (↑h + 2) ^ 2 - s * ↑n
 ```
 
-- `exact_residual` · line 5743 · unverified · axioms unavailable
+- `HeightSwitch.exact_residual` · line 5743 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exact_residual {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hf : Formula (K^2) q r) (n h : ℕ) (hn : 1 ≤ n) (hh : h < modalHeight n) :
-    residual (K^2) n h ≤ 0
+HeightSwitch.exact_residual {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : HeightSwitch.Formula (K ^ 2) q r) (n h : ℕ) (hn : 1 ≤ n) (hh : h < modalHeight n) :
+  HeightSwitch.residual (K ^ 2) n h ≤ 0
 ```
 
-- `forced_prediction` · line 5767 · unverified · axioms unavailable
+- `HeightSwitch.forced_prediction` · line 5767 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem forced_prediction {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hf : Formula (K^2) q r) (n : ℕ) (hn : 1 ≤ n) : (modalHeight n:ℤ) = guess (K^2) n
+HeightSwitch.forced_prediction {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : HeightSwitch.Formula (K ^ 2) q r) (n : ℕ) (hn : 1 ≤ n) : ↑(modalHeight n) = HeightSwitch.guess (K ^ 2) n
 ```
 
-- `law_iff_switches` · line 5782 · unverified · axioms unavailable
+- `HeightSwitch.law_iff_switches` · line 5782 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem law_iff_switches {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ Switches (boundary (K^2) (shiftQ (K^2)))
+HeightSwitch.law_iff_switches {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔ HeightSwitch.Switches (HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)))
 ```
 
-- `before_boundary` · line 5795 · unverified · axioms unavailable
+- `HeightSwitch.before_boundary` · line 5795 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma before_boundary {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 100 < h) :
-    h < previous (K^2) h ∧ previous (K^2) h + 1 = boundary (K^2) (shiftQ (K^2)) h
+HeightSwitch.before_boundary {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 100 < h) :
+  h < HeightSwitch.previous (K ^ 2) h ∧
+    HeightSwitch.previous (K ^ 2) h + 1 = HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h
 ```
 
-- `late_iff` · line 5804 · unverified · axioms unavailable
+- `HeightSwitch.late_iff` · line 5804 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma late_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 100 < h) :
-    lateTest (K^2) h ↔ dyckHeightCount (previous (K^2) h) (h+1) ≤
-      dyckHeightCount (previous (K^2) h) h
+HeightSwitch.late_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 100 < h) :
+  HeightSwitch.lateTest (K ^ 2) h ↔
+    dyckHeightCount (HeightSwitch.previous (K ^ 2) h) (h + 1) ≤ dyckHeightCount (HeightSwitch.previous (K ^ 2) h) h
 ```
 
-- `late_bounds` · line 5810 · unverified · axioms unavailable
+- `HeightSwitch.late_bounds` · line 5810 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem late_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 100 < h) :
-    (lateTest (K^2) h → 0.039 ≤ grid (K^2) h) ∧
-    (0.18 ≤ grid (K^2) h → lateTest (K^2) h)
+HeightSwitch.late_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 100 < h) :
+  (HeightSwitch.lateTest (K ^ 2) h → 39e-3 ≤ HeightSwitch.grid (K ^ 2) h) ∧
+    (0.18 ≤ HeightSwitch.grid (K ^ 2) h → HeightSwitch.lateTest (K ^ 2) h)
 ```
 
-- `law_iff_late` · line 5826 · unverified · axioms unavailable
+- `HeightSwitch.law_iff_late` · line 5826 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem law_iff_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ h : ℕ, 100 < h → lateTest (K^2) h
+HeightSwitch.law_iff_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔ ∀ (h : ℕ), 100 < h → HeightSwitch.lateTest (K ^ 2) h
 ```
 
-- `effective_reduction` · line 5845 · unverified · axioms unavailable
+- `HeightSwitch.effective_reduction` · line 5845 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem effective_reduction {K : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ h : ℕ, 100 < h → grid (K^2) h < 0.18 →
-      0.039 ≤ grid (K^2) h ∧ lateTest (K^2) h
+HeightSwitch.effective_reduction {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔
+    ∀ (h : ℕ),
+      100 < h →
+        HeightSwitch.grid (K ^ 2) h < 0.18 → 39e-3 ≤ HeightSwitch.grid (K ^ 2) h ∧ HeightSwitch.lateTest (K ^ 2) h
 ```
 
-- `of_grid_bound` · line 5857 · unverified · axioms unavailable
+- `HeightSwitch.of_grid_bound` · line 5857 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem of_grid_bound {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hg : ∀ h : ℕ, 100 < h → 0.18 ≤ grid (K^2) h) : Law
+HeightSwitch.of_grid_bound {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hg : ∀ (h : ℕ), 100 < h → 0.18 ≤ HeightSwitch.grid (K ^ 2) h) : HeightSwitch.Law
 ```
 
-- `powers_ok` · line 5869 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.powers_ok` · line 5869 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma powers_ok {x : Box} {v : ℝ} (hx : Fits x v) (n : ℕ) : Fits (powers x n) (v^n)
+HeightSwitch.Lattice.powers_ok {x : HeightSwitch.Bounds.Box} {v : ℝ} (hx : HeightSwitch.Bounds.Fits x v) (n : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.powers x n) (v ^ n)
 ```
 
-- `series_ok` · line 5880 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.series_ok` · line 5880 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma series_ok {x : Box} {v : ℝ} (hx : Fits x v) (n : ℕ) :
-    Fits (seriesBox x n).1 (∑ k ∈ range n, v^k/k.factorial) ∧
-    Fits (seriesBox x n).2 (v^n/n.factorial)
+HeightSwitch.Lattice.series_ok {x : HeightSwitch.Bounds.Box} {v : ℝ} (hx : HeightSwitch.Bounds.Fits x v) (n : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.seriesBox x n).1 (∑ k ∈ range n, v ^ k / ↑k.factorial) ∧
+    HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.seriesBox x n).2 (v ^ n / ↑n.factorial)
 ```
 
-- `series_accuracy` · line 5897 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.series_accuracy` · line 5897 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma series_accuracy {v : ℝ} (hv : |v| ≤ 1) :
-    Fits ⟨-1,1⟩ (exp v - ∑ k ∈ range 280, v^k/k.factorial)
+HeightSwitch.Lattice.series_accuracy {v : ℝ} (hv : |v| ≤ 1) :
+  HeightSwitch.Bounds.Fits { lo := -1, hi := 1 } (Real.exp v - ∑ k ∈ range 280, v ^ k / ↑k.factorial)
 ```
 
-- `ev_ok` · line 5912 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.ev_ok` · line 5912 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ev_ok {b : Box} {s : ℝ} (hb : Fits b s) (hs : 2 ≤ s) (hs' : s ≤ 3) :
-    Fits (evBox b) (exp (-s))
+HeightSwitch.Lattice.ev_ok {b : HeightSwitch.Bounds.Box} {s : ℝ} (hb : HeightSwitch.Bounds.Fits b s) (hs : 2 ≤ s)
+  (hs' : s ≤ 3) : HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.evBox b) (Real.exp (-s))
 ```
 
-- `ev_power` · line 5937 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.ev_power` · line 5937 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ev_power {b : Box} {s : ℝ} (hb : Fits b s) (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
-    Fits (powers (evBox b) (a^2)) (exp (-((a:ℝ)^2*s)))
+HeightSwitch.Lattice.ev_power {b : HeightSwitch.Bounds.Box} {s : ℝ} (hb : HeightSwitch.Bounds.Fits b s) (hs : 2 ≤ s)
+  (hs' : s ≤ 3) (a : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.powers (HeightSwitch.Lattice.evBox b) (a ^ 2))
+    (Real.exp (-(↑a ^ 2 * s)))
 ```
 
-- `baseB_ok` · line 5942 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.baseB_ok` · line 5942 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma baseB_ok {x : Box} {s : ℝ} (hx : Fits x s) (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
-    Fits (baseB x a) (baseTerm s a)
+HeightSwitch.Lattice.baseB_ok {x : HeightSwitch.Bounds.Box} {s : ℝ} (hx : HeightSwitch.Bounds.Fits x s) (hs : 2 ≤ s)
+  (hs' : s ≤ 3) (a : ℕ) : HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.baseB x a) (HeightSwitch.baseTerm s ↑a)
 ```
 
-- `testB_ok` · line 5952 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.testB_ok` · line 5952 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma testB_ok {x y : Box} {s q : ℝ} (hx : Fits x s) (hy : Fits y q)
-    (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
-    Fits (testB x y a) (correctionTest s q a)
+HeightSwitch.Lattice.testB_ok {x y : HeightSwitch.Bounds.Box} {s q : ℝ} (hx : HeightSwitch.Bounds.Fits x s)
+  (hy : HeightSwitch.Bounds.Fits y q) (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.testB x y a) (HeightSwitch.correctionTest s q ↑a)
 ```
 
-- `first_ok` · line 5976 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.first_ok` · line 5976 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma first_ok {f : ℕ → Box} {g : ℝ → ℝ} (hf : ∀ a : ℕ, Fits (f a) (g a)) (n : ℕ) :
-    Fits (firstBoxes f n) (∑ j ∈ range n, g ((j:ℝ)+1))
+HeightSwitch.Lattice.first_ok {f : ℕ → HeightSwitch.Bounds.Box} {g : ℝ → ℝ}
+  (hf : ∀ (a : ℕ), HeightSwitch.Bounds.Fits (f a) (g ↑a)) (n : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.firstBoxes f n) (∑ j ∈ range n, g (↑j + 1))
 ```
 
-- `sign_cert` · line 5992 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.sign_cert` · line 5992 · verified · axioms `propext`
 
 ```lean
-lemma sign_cert :
-    (firstBoxes (baseB leftS) 20).hi < -(10^15) ∧
-    10^15 < (firstBoxes (baseB rightS) 20).lo ∧
-    10^15 < (firstBoxes (testB betweenS leftQ) 20).lo ∧
-    (firstBoxes (testB betweenS rightQ) 20).hi < -(10^15)
+HeightSwitch.Lattice.sign_cert :
+  (HeightSwitch.Lattice.firstBoxes (HeightSwitch.Lattice.baseB HeightSwitch.Lattice.leftS) 20).hi < -10 ^ 15 ∧
+    10 ^ 15 < (HeightSwitch.Lattice.firstBoxes (HeightSwitch.Lattice.baseB HeightSwitch.Lattice.rightS) 20).lo ∧
+      10 ^ 15 <
+          (HeightSwitch.Lattice.firstBoxes
+              (HeightSwitch.Lattice.testB HeightSwitch.Lattice.betweenS HeightSwitch.Lattice.leftQ) 20).lo ∧
+        (HeightSwitch.Lattice.firstBoxes
+              (HeightSwitch.Lattice.testB HeightSwitch.Lattice.betweenS HeightSwitch.Lattice.rightQ) 20).hi <
+          -10 ^ 15
 ```
 
-- `far_terms` · line 5998 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.far_terms` · line 5998 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma far_terms {s : ℝ} (hs : 8/3 ≤ s) (j : ℕ) :
-    1000*(((j:ℝ)+21)^10*exp (-(((j:ℝ)+21)^2*s))) ≤ (1/(S:ℝ))*(1/2)^j
+HeightSwitch.Lattice.far_terms {s : ℝ} (hs : 8 / 3 ≤ s) (j : ℕ) :
+  1000 * ((↑j + 21) ^ 10 * Real.exp (-((↑j + 21) ^ 2 * s))) ≤ 1 / ↑HeightSwitch.Bounds.S * (1 / 2) ^ j
 ```
 
-- `far_fit` · line 6029 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.far_fit` · line 6029 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma far_fit {s v : ℝ} (hs : 8/3 ≤ s) (f : ℝ → ℝ) (g : ℕ → Box)
-    (hf : HasSum (fun j : ℕ => f (j+1)) v)
-    (hb : ∀ a : ℝ, 21 ≤ a → |f a| ≤ 1000*(a^10 * exp (-(a^2*s))))
-    (hg : ∀ a : ℕ, Fits (g a) (f a)) :
-    Fits (firstBoxes g 20 + ⟨-2,2⟩) v
+HeightSwitch.Lattice.far_fit {s v : ℝ} (hs : 8 / 3 ≤ s) (f : ℝ → ℝ) (g : ℕ → HeightSwitch.Bounds.Box)
+  (hf : HasSum (fun j => f (↑j + 1)) v) (hb : ∀ (a : ℝ), 21 ≤ a → |f a| ≤ 1000 * (a ^ 10 * Real.exp (-(a ^ 2 * s))))
+  (hg : ∀ (a : ℕ), HeightSwitch.Bounds.Fits (g a) (f ↑a)) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.firstBoxes g 20 + { lo := -2, hi := 2 }) v
 ```
 
-- `base_eval` · line 6061 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.base_eval` · line 6061 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_eval {x : Box} {s : ℝ} (hx : Fits x s) (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
-    Fits (firstBoxes (baseB x) 20 + ⟨-2,2⟩) (-deriv heightDensity (√s))
+HeightSwitch.Lattice.base_eval {x : HeightSwitch.Bounds.Box} {s : ℝ} (hx : HeightSwitch.Bounds.Fits x s)
+  (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.firstBoxes (HeightSwitch.Lattice.baseB x) 20 + { lo := -2, hi := 2 })
+    (-deriv heightDensity √s)
 ```
 
-- `test_eval` · line 6083 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.test_eval` · line 6083 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_eval {x y : Box} {s q : ℝ} (hx : Fits x s) (hy : Fits y q)
-    (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) (hq : 3 ≤ q) (hq' : q ≤ 4) :
-    Fits (firstBoxes (testB x y) 20 + ⟨-2,2⟩) ((-curvature s)*(shiftQ s-q))
+HeightSwitch.Lattice.test_eval {x y : HeightSwitch.Bounds.Box} {s q : ℝ} (hx : HeightSwitch.Bounds.Fits x s)
+  (hy : HeightSwitch.Bounds.Fits y q) (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.firstBoxes (HeightSwitch.Lattice.testB x y) 20 + { lo := -2, hi := 2 })
+    (-HeightSwitch.curvature s * (HeightSwitch.shiftQ s - q))
 ```
 
-- `neg_of_cert` · line 6097 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.neg_of_cert` · line 6097 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma neg_of_cert {x : Box} {s : ℝ} (h : Fits (x+⟨-2,2⟩) s)
-    (hu : x.hi < -(10^15)) : s < 0
+HeightSwitch.Lattice.neg_of_cert {x : HeightSwitch.Bounds.Box} {s : ℝ}
+  (h : HeightSwitch.Bounds.Fits (x + { lo := -2, hi := 2 }) s) (hu : x.hi < -10 ^ 15) : s < 0
 ```
 
-- `pos_of_cert` · line 6104 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.pos_of_cert` · line 6104 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pos_of_cert {x : Box} {s : ℝ} (h : Fits (x+⟨-2,2⟩) s)
-    (hu : 10^15 < x.lo) : 0 < s
+HeightSwitch.Lattice.pos_of_cert {x : HeightSwitch.Bounds.Box} {s : ℝ}
+  (h : HeightSwitch.Bounds.Fits (x + { lo := -2, hi := 2 }) s) (hu : 10 ^ 15 < x.lo) : 0 < s
 ```
 
-- `val_ok` · line 6113 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.val_ok` · line 6113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma val_ok (b : Box) (hb : b.lo = b.hi) : Fits b (val b.lo)
+HeightSwitch.Lattice.val_ok (b : HeightSwitch.Bounds.Box) (hb : b.lo = b.hi) :
+  HeightSwitch.Bounds.Fits b (HeightSwitch.Lattice.val b.lo)
 ```
 
-- `val_s` · line 6117 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.val_s` · line 6117 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma val_s {z : ℤ} (h : 8*S ≤ 3*z ∧ 4*z ≤ 11*S) :
-    8/3 ≤ val z ∧ val z ≤ 11/4
+HeightSwitch.Lattice.val_s {z : ℤ} (h : 8 * HeightSwitch.Bounds.S ≤ 3 * z ∧ 4 * z ≤ 11 * HeightSwitch.Bounds.S) :
+  8 / 3 ≤ HeightSwitch.Lattice.val z ∧ HeightSwitch.Lattice.val z ≤ 11 / 4
 ```
 
-- `val_q` · line 6124 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.val_q` · line 6124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma val_q {z : ℤ} (h : 3*S ≤ z ∧ z ≤ 4*S) :
-    3 ≤ val z ∧ val z ≤ 4
+HeightSwitch.Lattice.val_q {z : ℤ} (h : 3 * HeightSwitch.Bounds.S ≤ z ∧ z ≤ 4 * HeightSwitch.Bounds.S) :
+  3 ≤ HeightSwitch.Lattice.val z ∧ HeightSwitch.Lattice.val z ≤ 4
 ```
 
-- `fine_bounds` · line 6129 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.fine_bounds` · line 6129 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fine_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Fits betweenS (K^2) ∧ Fits ⟨leftQ.lo,rightQ.hi⟩ (shiftQ (K^2))
+HeightSwitch.Lattice.fine_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS (K ^ 2) ∧
+    HeightSwitch.Bounds.Fits { lo := HeightSwitch.Lattice.leftQ.lo, hi := HeightSwitch.Lattice.rightQ.hi }
+      (HeightSwitch.shiftQ (K ^ 2))
 ```
 
-- `clearRun_spec` · line 6225 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.clearRun_spec` · line 6225 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma clearRun_spec {A B M : ℕ} {v d : ℤ} {j : ℕ} (ht : clearRun A B M v d j = true)
-    (u : ℤ) (hl : d ≤ u) (hu : u < d+j) : clearAt A B M v u = true
+HeightSwitch.Lattice.clearRun_spec {A B M : ℕ} {v d : ℤ} {j : ℕ} (ht : HeightSwitch.Lattice.clearRun A B M v d j = true)
+  (u : ℤ) (hl : d ≤ u) (hu : u < d + ↑j) : HeightSwitch.Lattice.clearAt A B M v u = true
 ```
 
-- `excluded` · line 6235 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.excluded` · line 6235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma excluded {A B p M L n : ℕ} {v : ℤ} (hl : A ≤ L) (hr : L ≤ B) (hM : B^2 < M)
-    (hv : (v*p)%M = 1%M)
-    (he : clearAt A B M v (p*(L:ℤ)^2-M*n) = true) : False
+HeightSwitch.Lattice.excluded {A B p M L n : ℕ} {v : ℤ} (hl : A ≤ L) (hr : L ≤ B) (hM : B ^ 2 < M)
+  (hv : v * ↑p % ↑M = 1 % ↑M) (he : HeightSwitch.Lattice.clearAt A B M v (↑p * ↑L ^ 2 - ↑M * ↑n) = true) : False
 ```
 
-- `band_impossible` · line 6260 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.band_impossible` · line 6260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma band_impossible {A B p M L n : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B)
-    (ht : band A B p M v = true)
-    (h₁ : lower p M B ≤ ((p:ℤ)*L^2-M*n)*S)
-    (h₂ : (2*(A:ℤ)^2)*(((p:ℤ)*L^2-M*n)*S) ≤ (2*(A:ℤ)^2)*upper p M B+p*S) : False
+HeightSwitch.Lattice.band_impossible {A B p M L n : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B)
+  (ht : HeightSwitch.Lattice.band A B p M v = true)
+  (h₁ : HeightSwitch.Lattice.lower p M B ≤ (↑p * ↑L ^ 2 - ↑M * ↑n) * HeightSwitch.Bounds.S)
+  (h₂ :
+    2 * ↑A ^ 2 * ((↑p * ↑L ^ 2 - ↑M * ↑n) * HeightSwitch.Bounds.S) ≤
+      2 * ↑A ^ 2 * HeightSwitch.Lattice.upper p M B + ↑p * HeightSwitch.Bounds.S) :
+  False
 ```
 
-- `mul_interval` · line 6283 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.mul_interval` · line 6283 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mul_interval {a b x y N : ℝ} (ha : a ≤ x) (hb : x ≤ b) (hy : 0 ≤ y) (hn : y ≤ N) :
-    min a 0*N ≤ x*y ∧ x*y ≤ max b 0*N
+HeightSwitch.Lattice.mul_interval {a b x y N : ℝ} (ha : a ≤ x) (hb : x ≤ b) (hy : 0 ≤ y) (hn : y ≤ N) :
+  min a 0 * N ≤ x * y ∧ x * y ≤ max b 0 * N
 ```
 
-- `threat_impossible` · line 6291 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.threat_impossible` · line 6291 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma threat_impossible {s q : ℝ} (hs : Fits betweenS s) (hq : Fits ⟨leftQ.lo,rightQ.hi⟩ q)
-    {A B p M L : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B)
-    (ht : band A B p M v = true) (he : Threat s q L) : False
+HeightSwitch.Lattice.threat_impossible {s q : ℝ} (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s)
+  (hq : HeightSwitch.Bounds.Fits { lo := HeightSwitch.Lattice.leftQ.lo, hi := HeightSwitch.Lattice.rightQ.hi } q)
+  {A B p M L : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B) (ht : HeightSwitch.Lattice.band A B p M v = true)
+  (he : HeightSwitch.Lattice.Threat s q L) : False
 ```
 
-- `scan_safe` · line 6316 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.scan_safe` · line 6316 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scan_safe {s q : ℝ} (hs : Fits betweenS s) (hq : Fits ⟨leftQ.lo,rightQ.hi⟩ q)
-    (c : Step) (A fuel L : ℕ) (hA : 0 < A) (hl : A ≤ L) (hr : L < scan c A fuel) :
-    ¬ Threat s q L
+HeightSwitch.Lattice.scan_safe {s q : ℝ} (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s)
+  (hq : HeightSwitch.Bounds.Fits { lo := HeightSwitch.Lattice.leftQ.lo, hi := HeightSwitch.Lattice.rightQ.hi } q)
+  (c : HeightSwitch.Lattice.Step) (A fuel L : ℕ) (hA : 0 < A) (hl : A ≤ L)
+  (hr : L < HeightSwitch.Lattice.scan c A fuel) : ¬HeightSwitch.Lattice.Threat s q L
 ```
 
-- `threat_of_small` · line 6332 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.threat_of_small` · line 6332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma threat_of_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (h : ℕ) (hh : 100 < h) (hg : grid (K^2) h < 0.18) :
-    Threat (K^2) (shiftQ (K^2)) (h+2)
+HeightSwitch.Lattice.threat_of_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (h : ℕ)
+  (hh : 100 < h) (hg : HeightSwitch.grid (K ^ 2) h < 0.18) :
+  HeightSwitch.Lattice.Threat (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) (h + 2)
 ```
 
-- `grid_prefix` · line 6354 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.grid_prefix` · line 6354 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma grid_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (h : ℕ) (hh : 100 < h) (hu : h+2 < limit) : 0.18 ≤ grid (K^2) h
+HeightSwitch.Lattice.grid_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (h : ℕ) (hh : 100 < h)
+  (hu : h + 2 < HeightSwitch.Lattice.limit) : 0.18 ≤ HeightSwitch.grid (K ^ 2) h
 ```
 
-- `known_prefix` · line 6362 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.known_prefix` · line 6362 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma known_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 1 ≤ h) (hu : h+2 < limit) {n : ℕ} (hn : h < n)
-    (hwin : dyckHeightCount n h < dyckHeightCount n (h+1)) :
-    boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.Lattice.known_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 1 ≤ h)
+  (hu : h + 2 < HeightSwitch.Lattice.limit) {n : ℕ} (hn : h < n)
+  (hwin : dyckHeightCount n h < dyckHeightCount n (h + 1)) :
+  HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `long_prefix` · line 6374 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.long_prefix` · line 6374 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem long_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) (hn : 1 ≤ n) (hu : K^2*(n+1:ℕ)+shiftQ (K^2) < (limit:ℝ)^2) :
-    (modalHeight n:ℤ) = guess (K^2) n
+HeightSwitch.Lattice.long_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) (hn : 1 ≤ n)
+  (hu : K ^ 2 * ↑(n + 1) + HeightSwitch.shiftQ (K ^ 2) < ↑HeightSwitch.Lattice.limit ^ 2) :
+  ↑(modalHeight n) = HeightSwitch.guess (K ^ 2) n
 ```
 
-- `covered` · line 6407 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.covered` · line 6407 · verified · axioms `propext`
 
 ```lean
-lemma covered : 18*10^99 < limit
+HeightSwitch.Lattice.covered : 18 * 10 ^ 99 < HeightSwitch.Lattice.limit
 ```
 
-- `certified_200` · line 6409 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.certified_200` · line 6409 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem certified_200 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 10^200) :
-    0 ≤ K^2*n + shiftQ (K^2) ∧ (modalHeight n : ℤ) = ⌊√(K^2*n+shiftQ (K^2)) - 1⌋
+HeightSwitch.Lattice.certified_200 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) (hn : 1 ≤ n)
+  (hu : n ≤ 10 ^ 200) :
+  0 ≤ K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) ∧ ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2)) - 1⌋
 ```
 
-- `unbounded_test` · line 6425 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.unbounded_test` · line 6425 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem unbounded_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ h : ℕ, 18*10^99 < h+2 → grid (K^2) h < 0.18 →
-      0.039 ≤ grid (K^2) h ∧ lateTest (K^2) h
+HeightSwitch.Lattice.unbounded_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔
+    ∀ (h : ℕ),
+      18 * 10 ^ 99 < h + 2 →
+        HeightSwitch.grid (K ^ 2) h < 0.18 → 39e-3 ≤ HeightSwitch.grid (K ^ 2) h ∧ HeightSwitch.lateTest (K ^ 2) h
 ```
 
-- `tail13` · line 6476 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.tail13` · line 6476 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tail13 (hs : s ≤ 3) (j : ℕ) :
-    sharpCost (j+14) ≤ exp (-s)/(2*10^180) * (1/2)^j
+HeightSwitch.Threshold.tail13 {s : ℝ} (hs : s ≤ 3) (j : ℕ) :
+  HeightSwitch.sharpCost (↑j + 14) ≤ Real.exp (-s) / (2 * 10 ^ 180) * (1 / 2) ^ j
 ```
 
-- `measured13` · line 6507 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.measured13` · line 6507 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma measured13 {n h : ℕ} (hw : Sharp s (width n) (h+2)) (j : ℕ) :
-    |measured s n h (j+13)| ≤ 1/(2*10^180)*(1/2)^j
+HeightSwitch.Threshold.measured13 {s : ℝ} {n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (j : ℕ) : |HeightSwitch.measured s n h (j + 13)| ≤ 1 / (2 * 10 ^ 180) * (1 / 2) ^ j
 ```
 
-- `effective13` · line 6520 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.effective13` · line 6520 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma effective13 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Sharp (K^2) (width n) (h+2)) :
-    |adjustment (K^2) n h - ∑ j ∈ range 13, measured (K^2) n h j| ≤ 1/10^180
+HeightSwitch.Threshold.effective13 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ}
+  (hh : 1 ≤ h) (hn : h < n) (hw : HeightSwitch.Sharp (K ^ 2) (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.adjustment (K ^ 2) n h - ∑ j ∈ range 13, HeightSwitch.measured (K ^ 2) n h j| ≤ 1 / 10 ^ 180
 ```
 
-- `audit_ok` · line 6536 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.audit_ok` · line 6536 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma audit_ok (a b : ℕ) (h : audit a b = true) (r : ℕ) (hr : r < b) :
-    passes (boxes betweenS narrowW tinyX a r)
+HeightSwitch.Threshold.audit_ok (a b : ℕ) (h : HeightSwitch.Threshold.audit a b = true) (r : ℕ) (hr : r < b) :
+  HeightSwitch.Bounds.passes
+    (HeightSwitch.Bounds.boxes HeightSwitch.Lattice.betweenS HeightSwitch.Threshold.narrowW HeightSwitch.Threshold.tinyX
+      a r)
 ```
 
-- `tested_ok` · line 6546 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.tested_ok` · line 6546 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tested_ok (n : ℕ) (h : tested n = true) (j r : ℕ) (hj : j < n) (hr : r ≤ j) :
-    passes (boxes betweenS narrowW tinyX (j+1) r)
+HeightSwitch.Threshold.tested_ok (n : ℕ) (h : HeightSwitch.Threshold.tested n = true) (j r : ℕ) (hj : j < n)
+  (hr : r ≤ j) :
+  HeightSwitch.Bounds.passes
+    (HeightSwitch.Bounds.boxes HeightSwitch.Lattice.betweenS HeightSwitch.Threshold.narrowW HeightSwitch.Threshold.tinyX
+      (j + 1) r)
 ```
 
-- `sumB_ok` · line 6556 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.sumB_ok` · line 6556 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sumB_ok {f : ℕ → Box} {g : ℕ → ℝ} (n : ℕ)
-    (h : ∀ j, j < n → Fits (f j) (g j)) : Fits (sumB f n) (∑ j ∈ range n, g j)
+HeightSwitch.Threshold.sumB_ok {f : ℕ → HeightSwitch.Bounds.Box} {g : ℕ → ℝ} (n : ℕ)
+  (h : ∀ j < n, HeightSwitch.Bounds.Fits (f j) (g j)) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Threshold.sumB f n) (∑ j ∈ range n, g j)
 ```
 
-- `fine_power` · line 6564 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.fine_power` · line 6564 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fine_power (hs : Fits betweenS s) (hl : 2 ≤ s) (hu : s ≤ 3)
-    {a : ℕ} (ha : 1 ≤ a) :
-    Fits (powers (evBox betweenS) (a^2-1)) (exp (-((a:ℝ)^2*s))/exp (-s))
+HeightSwitch.Threshold.fine_power {s : ℝ} (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s) (hl : 2 ≤ s)
+  (hu : s ≤ 3) {a : ℕ} (ha : 1 ≤ a) :
+  HeightSwitch.Bounds.Fits
+    (HeightSwitch.Lattice.powers (HeightSwitch.Lattice.evBox HeightSwitch.Lattice.betweenS) (a ^ 2 - 1))
+    (Real.exp (-(↑a ^ 2 * s)) / Real.exp (-s))
 ```
 
-- `precise_piece` · line 6572 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.precise_piece` · line 6572 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma precise_piece {s : ℝ} {n h : ℕ} (hw : Sharp s (width n) (h+2))
-    (hs : Fits betweenS s) (hb : Fits narrowW (((h:ℝ)+2)^2-s*width n))
-    (hx : Fits tinyX (width n)⁻¹) (hm : 10^199 ≤ width n) (hv : tested 13 = true)
-    (j r : ℕ) (hj : j < 13) (hr : r ≤ j) :
-    Fits (fineUnit (j+1) r) (piece s n h j r)
+HeightSwitch.Threshold.precise_piece {s : ℝ} {n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s)
+  (hb : HeightSwitch.Bounds.Fits HeightSwitch.Threshold.narrowW ((↑h + 2) ^ 2 - s * HeightSwitch.width n))
+  (hx : HeightSwitch.Bounds.Fits HeightSwitch.Threshold.tinyX (HeightSwitch.width n)⁻¹)
+  (hm : 10 ^ 199 ≤ HeightSwitch.width n) (hv : HeightSwitch.Threshold.tested 13 = true) (j r : ℕ) (hj : j < 13)
+  (hr : r ≤ j) : HeightSwitch.Bounds.Fits (HeightSwitch.Threshold.fineUnit (j + 1) r) (HeightSwitch.piece s n h j r)
 ```
 
-- `double_eq` · line 6590 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.double_eq` · line 6590 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma double_eq (f : ℕ → ℝ) (n : ℕ) :
-    (∑ u ∈ range n, ∑ v ∈ range n, f (u-v+(v-u))) =
-    ∑ u ∈ range n, (f 0 + 2*∑ v ∈ range u, f (v+1))
+HeightSwitch.Threshold.double_eq (f : ℕ → ℝ) (n : ℕ) :
+  ∑ u ∈ range n, ∑ v ∈ range n, f (u - v + (v - u)) = ∑ u ∈ range n, (f 0 + 2 * ∑ v ∈ range u, f (v + 1))
 ```
 
-- `total_fit` · line 6607 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.total_fit` · line 6607 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma total_fit {s : ℝ} {n h : ℕ} (hw : Sharp s (width n) (h+2))
-    (hs : Fits betweenS s) (hb : Fits narrowW (((h:ℝ)+2)^2-s*width n))
-    (hx : Fits tinyX (width n)⁻¹) (hm : 10^199 ≤ width n) (hv : tested 13 = true) :
-    Fits total (∑ j ∈ range 13, measured s n h j)
+HeightSwitch.Threshold.total_fit {s : ℝ} {n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s)
+  (hb : HeightSwitch.Bounds.Fits HeightSwitch.Threshold.narrowW ((↑h + 2) ^ 2 - s * HeightSwitch.width n))
+  (hx : HeightSwitch.Bounds.Fits HeightSwitch.Threshold.tinyX (HeightSwitch.width n)⁻¹)
+  (hm : 10 ^ 199 ≤ HeightSwitch.width n) (hv : HeightSwitch.Threshold.tested 13 = true) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Threshold.total (∑ j ∈ range 13, HeightSwitch.measured s n h j)
 ```
 
-- `slope_fit` · line 6623 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.slope_fit` · line 6623 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Fits slopeBox (-curvature (K^2))
+HeightSwitch.Threshold.slope_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Threshold.slopeBox (-HeightSwitch.curvature (K ^ 2))
 ```
 
-- `close_input` · line 6633 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.close_input` · line 6633 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma close_input {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.18) :
-    let n
+HeightSwitch.Threshold.close_input {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hg : HeightSwitch.grid (K ^ 2) h < 0.18) :
+  have n := HeightSwitch.previous (K ^ 2) h;
+  10 ^ 199 ≤ HeightSwitch.width n ∧
+    HeightSwitch.Bounds.Fits HeightSwitch.Threshold.tinyX (HeightSwitch.width n)⁻¹ ∧
+      HeightSwitch.Bounds.Fits HeightSwitch.Threshold.narrowW ((↑h + 2) ^ 2 - K ^ 2 * HeightSwitch.width n) ∧
+        HeightSwitch.scaled (K ^ 2) n h ≤ HeightSwitch.grid (K ^ 2) h + 1 / 10 ^ 190
 ```
 
-- `cutoff_fit` · line 6681 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.cutoff_fit` · line 6681 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cutoff_fit (i : ℤ) : Fits (edge i) (cutoff i)
+HeightSwitch.Threshold.cutoff_fit (i : ℤ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Threshold.edge i) (HeightSwitch.Threshold.cutoff i)
 ```
 
-- `threshold_fit` · line 6685 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.threshold_fit` · line 6685 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma threshold_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.18)
-    (hv : tested 13 = true) (i : ℤ) :
-    let n
+HeightSwitch.Threshold.threshold_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hg : HeightSwitch.grid (K ^ 2) h < 0.18) (hv : HeightSwitch.Threshold.tested 13 = true)
+  (i : ℤ) :
+  have n := HeightSwitch.previous (K ^ 2) h;
+  HeightSwitch.Bounds.Fits (HeightSwitch.Threshold.thresholdBox i)
+    (-HeightSwitch.curvature (K ^ 2) * HeightSwitch.Threshold.cutoff i +
+      Real.exp (-K ^ 2) * HeightSwitch.adjustment (K ^ 2) n h)
 ```
 
-- `sign_cut` · line 6709 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.sign_cut` · line 6709 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sign_cut {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.18) (hc : Certificate) :
-    let n
+HeightSwitch.Threshold.sign_cut {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hg : HeightSwitch.grid (K ^ 2) h < 0.18) (hc : HeightSwitch.Threshold.Certificate) :
+  have n := HeightSwitch.previous (K ^ 2) h;
+  (HeightSwitch.scaled (K ^ 2) n h ≤ HeightSwitch.Threshold.cutoff (-1) → HeightSwitch.observed (K ^ 2) n h < 0) ∧
+    (HeightSwitch.Threshold.cutoff 2 ≤ HeightSwitch.scaled (K ^ 2) n h → 0 < HeightSwitch.observed (K ^ 2) n h)
 ```
 
-- `edge_bounds` · line 6737 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.edge_bounds` · line 6737 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma edge_bounds :
-    cutoff 2 < 0.18 ∧ cutoff (-2) + 1/10^190 ≤ cutoff (-1) ∧
-    0.10471295192345 < cutoff (-2) ∧ cutoff 2 < 0.10471295192346
+HeightSwitch.Threshold.edge_bounds :
+  HeightSwitch.Threshold.cutoff 2 < 0.18 ∧
+    HeightSwitch.Threshold.cutoff (-2) + 1 / 10 ^ 190 ≤ HeightSwitch.Threshold.cutoff (-1) ∧
+      0.10471295192345 < HeightSwitch.Threshold.cutoff (-2) ∧ HeightSwitch.Threshold.cutoff 2 < 0.10471295192346
 ```
 
-- `sharp_late` · line 6742 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.sharp_late` · line 6742 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hc : Certificate) :
-    (lateTest (K^2) h → cutoff (-2) < grid (K^2) h) ∧
-    (cutoff 2 ≤ grid (K^2) h → lateTest (K^2) h)
+HeightSwitch.Threshold.sharp_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hc : HeightSwitch.Threshold.Certificate) :
+  (HeightSwitch.lateTest (K ^ 2) h → HeightSwitch.Threshold.cutoff (-2) < HeightSwitch.grid (K ^ 2) h) ∧
+    (HeightSwitch.Threshold.cutoff 2 ≤ HeightSwitch.grid (K ^ 2) h → HeightSwitch.lateTest (K ^ 2) h)
 ```
 
-- `with_cutoff` · line 6758 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.with_cutoff` · line 6758 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma with_cutoff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hc : Certificate) :
-    Law ↔ ∀ h : ℕ, 18*10^99 < h+2 →
-      cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h)
+HeightSwitch.Threshold.with_cutoff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hc : HeightSwitch.Threshold.Certificate) :
+  HeightSwitch.Law ↔
+    ∀ (h : ℕ),
+      18 * 10 ^ 99 < h + 2 →
+        HeightSwitch.Threshold.cutoff (-2) < HeightSwitch.grid (K ^ 2) h ∧
+          (HeightSwitch.grid (K ^ 2) h < HeightSwitch.Threshold.cutoff 2 → HeightSwitch.lateTest (K ^ 2) h)
 ```
 
-- `width_cutoff` · line 6775 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.width_cutoff` · line 6775 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma width_cutoff : cutoff 2 - cutoff (-2) = 4/10^160
+HeightSwitch.Threshold.width_cutoff :
+  HeightSwitch.Threshold.cutoff 2 - HeightSwitch.Threshold.cutoff (-2) = 4 / 10 ^ 160
 ```
 
-- `tight_cert` · line 6781 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.tight_cert` · line 6781 · verified · axioms `propext`
 
 ```lean
-lemma tight_cert :
-    tested 13 = true ∧ (thresholdBox (-1)).hi < 0 ∧ 0 < (thresholdBox 2).lo
+HeightSwitch.Threshold.tight_cert :
+  HeightSwitch.Threshold.tested 13 = true ∧
+    (HeightSwitch.Threshold.thresholdBox (-1)).hi < 0 ∧ 0 < (HeightSwitch.Threshold.thresholdBox 2).lo
 ```
 
-- `exact_test` · line 6784 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.exact_test` · line 6784 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exact_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ h : ℕ, 18*10^99 < h+2 →
-      cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h)
+HeightSwitch.Threshold.exact_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔
+    ∀ (h : ℕ),
+      18 * 10 ^ 99 < h + 2 →
+        HeightSwitch.Threshold.cutoff (-2) < HeightSwitch.grid (K ^ 2) h ∧
+          (HeightSwitch.grid (K ^ 2) h < HeightSwitch.Threshold.cutoff 2 → HeightSwitch.lateTest (K ^ 2) h)
 ```
 
-- `sufficient_gap` · line 6789 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.sufficient_gap` · line 6789 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sufficient_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hg : ∀ h : ℕ, 18*10^99 < h+2 → cutoff 2 ≤ grid (K^2) h) : Law
+HeightSwitch.Threshold.sufficient_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hg : ∀ (h : ℕ), 18 * 10 ^ 99 < h + 2 → HeightSwitch.Threshold.cutoff 2 ≤ HeightSwitch.grid (K ^ 2) h) :
+  HeightSwitch.Law
 ```
 
-- `residual_small` · line 6804 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.residual_small` · line 6804 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma residual_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {i h : ℕ} (hl : i ≤ h) (he : possible (K^2) h) :
-    0 ≤ residual (K^2) (previous (K^2) h) h ∧
-      residual (K^2) (previous (K^2) h) h ≤ 1/((i:ℝ)+2)^2
+HeightSwitch.Isolation.residual_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {i h : ℕ}
+  (hl : i ≤ h) (he : HeightSwitch.Isolation.possible (K ^ 2) h) :
+  0 ≤ HeightSwitch.residual (K ^ 2) (HeightSwitch.previous (K ^ 2) h) h ∧
+    HeightSwitch.residual (K ^ 2) (HeightSwitch.previous (K ^ 2) h) h ≤ 1 / (↑i + 2) ^ 2
 ```
 
-- `triangle` · line 6827 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.triangle` · line 6827 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma triangle {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {i j k D : ℕ} (hij : i < j) (hjk : j < k) (hd : k-i ≤ D)
-    (hi : possible (K^2) i) (hj : possible (K^2) j) (hk' : possible (K^2) k) :
-    ∃ u : ℕ, 1 ≤ u ∧ u ≤ D^3 ∧ ∃ v : ℤ,
-      |(u:ℝ)-K^2*v| ≤ D*(1/((i:ℝ)+2)^2)
+HeightSwitch.Isolation.triangle {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {i j k D : ℕ}
+  (hij : i < j) (hjk : j < k) (hd : k - i ≤ D) (hi : HeightSwitch.Isolation.possible (K ^ 2) i)
+  (hj : HeightSwitch.Isolation.possible (K ^ 2) j) (hk' : HeightSwitch.Isolation.possible (K ^ 2) k) :
+  ∃ u, 1 ≤ u ∧ u ≤ D ^ 3 ∧ ∃ v, |↑u - K ^ 2 * ↑v| ≤ ↑D * (1 / (↑i + 2) ^ 2)
 ```
 
-- `rational_cert` · line 6871 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.rational_cert` · line 6871 · verified · axioms `propext`
 
 ```lean
-lemma rational_cert : 10^147 < P ∧ Q ≤ 2*10^149 ∧ P.Coprime Q ∧
-    -(S:ℤ) ≤ 10^149*((Q:ℤ)*betweenS.lo-P*S) ∧
-    10^149*((Q:ℤ)*betweenS.hi-P*S) ≤ S
+HeightSwitch.Isolation.rational_cert :
+  10 ^ 147 < HeightSwitch.Isolation.P ∧
+    HeightSwitch.Isolation.Q ≤ 2 * 10 ^ 149 ∧
+      HeightSwitch.Isolation.P.Coprime HeightSwitch.Isolation.Q ∧
+        -HeightSwitch.Bounds.S ≤
+            10 ^ 149 *
+              (↑HeightSwitch.Isolation.Q * HeightSwitch.Lattice.betweenS.lo -
+                ↑HeightSwitch.Isolation.P * HeightSwitch.Bounds.S) ∧
+          10 ^ 149 *
+              (↑HeightSwitch.Isolation.Q * HeightSwitch.Lattice.betweenS.hi -
+                ↑HeightSwitch.Isolation.P * HeightSwitch.Bounds.S) ≤
+            HeightSwitch.Bounds.S
 ```
 
-- `rational_est` · line 6875 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.rational_est` · line 6875 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    |(Q:ℝ)*K^2-P| ≤ 1/10^149
+HeightSwitch.Isolation.rational_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  |↑HeightSwitch.Isolation.Q * K ^ 2 - ↑HeightSwitch.Isolation.P| ≤ 1 / 10 ^ 149
 ```
 
-- `separated` · line 6889 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.separated` · line 6889 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma separated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Separation (K^2) (10^49) (1/10^150)
+HeightSwitch.Isolation.separated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Isolation.Separation (K ^ 2) (10 ^ 49) (1 / 10 ^ 150)
 ```
 
-- `isolated` · line 6921 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.isolated` · line 6921 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem isolated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Sparse (K^2) 0 (10^49)
+HeightSwitch.Isolation.isolated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Isolation.Sparse (K ^ 2) 0 (10 ^ 49)
 ```
 
-- `irr_sep` · line 6932 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.irr_sep` · line 6932 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma irr_sep {s : ℝ} (hs : 0 < s) (hi : Irrational s) (D : ℕ) :
-    ∃ δ : ℝ, 0 < δ ∧ Separation s D δ
+HeightSwitch.Isolation.irr_sep {s : ℝ} (hs : 0 < s) (hi : Irrational s) (D : ℕ) :
+  ∃ δ, 0 < δ ∧ HeightSwitch.Isolation.Separation s D δ
 ```
 
-- `sparse_all` · line 6958 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sparse_all` · line 6958 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sparse_all {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (D : ℕ) : ∃ N, Sparse (K^2) N D
+HeightSwitch.Isolation.sparse_all {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (D : ℕ) :
+  ∃ N, HeightSwitch.Isolation.Sparse (K ^ 2) N D
 ```
 
-- `miss_position` · line 6976 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.miss_position` · line 6976 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma miss_position {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n : ℕ} (hn : 1 ≤ n) (he : (modalHeight n:ℤ) ≠ guess (K^2) n) :
-    let h
+HeightSwitch.Isolation.miss_position {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n : ℕ}
+  (hn : 1 ≤ n) (he : ↑(modalHeight n) ≠ HeightSwitch.guess (K ^ 2) n) :
+  have h := modalHeight n - 1;
+  HeightSwitch.Isolation.possible (K ^ 2) h ∧ n = HeightSwitch.previous (K ^ 2) h
 ```
 
-- `sort_three` · line 7015 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sort_three` · line 7015 · verified · axioms none
 
 ```lean
-lemma sort_three (f : ℕ → Prop) (a b c : ℕ) (ha : f a) (hb : f b) (hc : f c)
-    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
-    ∃ i j k, i < j ∧ j < k ∧ f i ∧ f j ∧ f k
+HeightSwitch.Isolation.sort_three (f : ℕ → Prop) (a b c : ℕ) (ha : f a) (hb : f b) (hc : f c) (hab : a ≠ b)
+  (hac : a ≠ c) (hbc : b ≠ c) : ∃ i j k, i < j ∧ j < k ∧ f i ∧ f j ∧ f k
 ```
 
-- `sparse_card` · line 7030 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sparse_card` · line 7030 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sparse_card {s : ℝ} {N D : ℕ} (h : Sparse s N D) (hd : 0 < D)
-    (T : Finset ℕ) (H : ℕ) (ht : ∀ i ∈ T, i ≤ H ∧ N ≤ i ∧ possible s i) :
-    T.card ≤ 2*(H/D+1)
+HeightSwitch.Isolation.sparse_card {s : ℝ} {N D : ℕ} (h : HeightSwitch.Isolation.Sparse s N D) (hd : 0 < D)
+  (T : Finset ℕ) (H : ℕ) (ht : ∀ i ∈ T, i ≤ H ∧ N ≤ i ∧ HeightSwitch.Isolation.possible s i) : #T ≤ 2 * (H / D + 1)
 ```
 
-- `sparse_misses` · line 7049 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sparse_misses` · line 7049 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sparse_misses {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {B D : ℕ} (hb : Sparse (K^2) B D) (hd : 0 < D)
-    (N : ℕ) : misses (K^2) N ≤ 1+B+2*((guess (K^2) N).toNat/D+1)
+HeightSwitch.Isolation.sparse_misses {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {B D : ℕ}
+  (hb : HeightSwitch.Isolation.Sparse (K ^ 2) B D) (hd : 0 < D) (N : ℕ) :
+  HeightSwitch.misses (K ^ 2) N ≤ 1 + B + 2 * ((HeightSwitch.guess (K ^ 2) N).toNat / D + 1)
 ```
 
-- `sparse_estimate` · line 7086 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sparse_estimate` · line 7086 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sparse_estimate {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {B D : ℕ} (hb : Sparse (K^2) B D) (hd : 0 < D)
-    (N : ℕ) (hn : 1 ≤ N) :
-    (misses (K^2) N:ℝ)*D ≤ ((B:ℝ)+3)*D + 6*√(N:ℝ)
+HeightSwitch.Isolation.sparse_estimate {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {B D : ℕ}
+  (hb : HeightSwitch.Isolation.Sparse (K ^ 2) B D) (hd : 0 < D) (N : ℕ) (hn : 1 ≤ N) :
+  ↑(HeightSwitch.misses (K ^ 2) N) * ↑D ≤ (↑B + 3) * ↑D + 6 * √↑N
 ```
 
-- `uniform_exceptions` · line 7112 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.uniform_exceptions` · line 7112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem uniform_exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (N : ℕ) (hn : 1 ≤ N) : (misses (K^2) N:ℝ) ≤ 3 + 6*√(N:ℝ)/10^49
+HeightSwitch.Isolation.uniform_exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (N : ℕ)
+  (hn : 1 ≤ N) : ↑(HeightSwitch.misses (K ^ 2) N) ≤ 3 + 6 * √↑N / 10 ^ 49
 ```
 
-- `negligible` · line 7118 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.negligible` · line 7118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem negligible {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Tendsto (fun N : ℕ => (misses (K^2) N:ℝ)/√(N:ℝ)) atTop (𝓝 0)
+HeightSwitch.Isolation.negligible {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Filter.Tendsto (fun N => ↑(HeightSwitch.misses (K ^ 2) N) / √↑N) Filter.atTop (nhds 0)
 ```
 
-- `record_exists` · line 7149 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_exists` · line 7149 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma record_exists (α : ℝ) (N : ℕ) (hn : 0 < N) :
-    ∃ m : ℕ, Record α m ∧ m ≤ N ∧ err α m ≤ 1/((N:ℝ)+1)
+HeightSwitch.Records.record_exists (α : ℝ) (N : ℕ) (hn : 0 < N) :
+  ∃ m, HeightSwitch.Records.Record α m ∧ m ≤ N ∧ HeightSwitch.Records.err α m ≤ 1 / (↑N + 1)
 ```
 
-- `class_forced` · line 7171 · unverified · axioms unavailable
+- `HeightSwitch.Records.class_forced` · line 7171 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma class_forced {α β : ℝ} {m X n : ℕ} (hx : 0 < X)
-    (hm : m ≤ 3*X) (he : err α m ≤ 1/((3:ℝ)*X+1))
-    (hr : 0 < X*α-n-β) (hg : (X:ℝ)*(X*α-n-β) < 0.11) :
-    num α m * (X:ℤ) - m*n = ⌊(m:ℝ)*β+2/3⌋
+HeightSwitch.Records.class_forced {α β : ℝ} {m X n : ℕ} (hx : 0 < X) (hm : m ≤ 3 * X)
+  (he : HeightSwitch.Records.err α m ≤ 1 / (3 * ↑X + 1)) (hr : 0 < ↑X * α - ↑n - β)
+  (hg : ↑X * (↑X * α - ↑n - β) < 0.11) : HeightSwitch.Records.num α m * ↑X - ↑m * ↑n = ⌊↑m * β + 2 / 3⌋
 ```
 
-- `record_coprime` · line 7194 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_coprime` · line 7194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma record_coprime {α : ℝ} {m : ℕ} (h : Record α m) :
-    m.Coprime (num α m).natAbs
+HeightSwitch.Records.record_coprime {α : ℝ} {m : ℕ} (h : HeightSwitch.Records.Record α m) :
+  m.Coprime (HeightSwitch.Records.num α m).natAbs
 ```
 
-- `unique_class` · line 7212 · unverified · axioms unavailable
+- `HeightSwitch.Records.unique_class` · line 7212 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma unique_class {s : ℝ} {m : ℕ} (h : Record (1/s) m) {X Y : ℤ}
-    (hx : num (1/s) m * X ≡ classValue s m [ZMOD (m:ℤ)])
-    (hy : num (1/s) m * Y ≡ classValue s m [ZMOD (m:ℤ)]) :
-    X ≡ Y [ZMOD (m:ℤ)]
+HeightSwitch.Records.unique_class {s : ℝ} {m : ℕ} (h : HeightSwitch.Records.Record (1 / s) m) {X Y : ℤ}
+  (hx : HeightSwitch.Records.num (1 / s) m * X ≡ HeightSwitch.Records.classValue s m [ZMOD ↑m])
+  (hy : HeightSwitch.Records.num (1 / s) m * Y ≡ HeightSwitch.Records.classValue s m [ZMOD ↑m]) : X ≡ Y [ZMOD ↑m]
 ```
 
-- `check_star` · line 7223 · unverified · axioms unavailable
+- `HeightSwitch.Records.check_star` · line 7223 · verified · axioms `propext`
 
 ```lean
-lemma check_star : mStar.Coprime aStar ∧ 10^198 < mStar ∧ mStar ≤ 10^199 ∧
-    -(S:ℤ) ≤ 10^200*((aStar:ℤ)*betweenS.lo-mStar*S) ∧
-    10^200*((aStar:ℤ)*betweenS.hi-mStar*S) ≤ S
+HeightSwitch.Records.check_star :
+  HeightSwitch.Records.mStar.Coprime HeightSwitch.Records.aStar ∧
+    10 ^ 198 < HeightSwitch.Records.mStar ∧
+      HeightSwitch.Records.mStar ≤ 10 ^ 199 ∧
+        -HeightSwitch.Bounds.S ≤
+            10 ^ 200 *
+              (↑HeightSwitch.Records.aStar * HeightSwitch.Lattice.betweenS.lo -
+                ↑HeightSwitch.Records.mStar * HeightSwitch.Bounds.S) ∧
+          10 ^ 200 *
+              (↑HeightSwitch.Records.aStar * HeightSwitch.Lattice.betweenS.hi -
+                ↑HeightSwitch.Records.mStar * HeightSwitch.Bounds.S) ≤
+            HeightSwitch.Bounds.S
 ```
 
-- `star_est` · line 7227 · unverified · axioms unavailable
+- `HeightSwitch.Records.star_est` · line 7227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma star_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    |(aStar:ℝ)*K^2-mStar| ≤ 1/10^200
+HeightSwitch.Records.star_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  |↑HeightSwitch.Records.aStar * K ^ 2 - ↑HeightSwitch.Records.mStar| ≤ 1 / 10 ^ 200
 ```
 
-- `record_large` · line 7241 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_large` · line 7241 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma record_large {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {m : ℕ} (h : Record (1/K^2) m) (he : err (1/K^2) m ≤ 1/10^200) :
-    10^198 < m
+HeightSwitch.Records.record_large {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {m : ℕ}
+  (h : HeightSwitch.Records.Record (1 / K ^ 2) m) (he : HeightSwitch.Records.err (1 / K ^ 2) m ≤ 1 / 10 ^ 200) :
+  10 ^ 198 < m
 ```
 
-- `candidate_exists` · line 7271 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_exists` · line 7271 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma candidate_exists {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.11) :
-    ∃ m : ℕ, 10^198 < m ∧ Record (1/K^2) m ∧ Candidate (K^2) m ((h+2)^2)
+HeightSwitch.Records.candidate_exists {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hg : HeightSwitch.grid (K ^ 2) h < 0.11) :
+  ∃ m, 10 ^ 198 < m ∧ HeightSwitch.Records.Record (1 / K ^ 2) m ∧ HeightSwitch.Records.Candidate (K ^ 2) m ((h + 2) ^ 2)
 ```
 
-- `record_criterion` · line 7305 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_criterion` · line 7305 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem record_criterion {K : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ m : ℕ, 10^198 < m → Record (1/K^2) m →
-      ∀ h : ℕ, 18*10^99 < h+2 → Candidate (K^2) m ((h+2)^2) →
-        cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h)
+HeightSwitch.Records.record_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔
+    ∀ (m : ℕ),
+      10 ^ 198 < m →
+        HeightSwitch.Records.Record (1 / K ^ 2) m →
+          ∀ (h : ℕ),
+            18 * 10 ^ 99 < h + 2 →
+              HeightSwitch.Records.Candidate (K ^ 2) m ((h + 2) ^ 2) →
+                HeightSwitch.Threshold.cutoff (-2) < HeightSwitch.grid (K ^ 2) h ∧
+                  (HeightSwitch.grid (K ^ 2) h < HeightSwitch.Threshold.cutoff 2 → HeightSwitch.lateTest (K ^ 2) h)
 ```
 
-- `record_opposite` · line 7323 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_opposite` · line 7323 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma record_opposite {α : ℝ} {m n : ℕ} (hm : Record α m) (hn : Record α n) (h : m < n)
-    (hh : n < 2*m) : deviationAt α m * deviationAt α n < 0
+HeightSwitch.Records.record_opposite {α : ℝ} {m n : ℕ} (hm : HeightSwitch.Records.Record α m)
+  (hn : HeightSwitch.Records.Record α n) (h : m < n) (hh : n < 2 * m) :
+  HeightSwitch.Records.deviationAt α m * HeightSwitch.Records.deviationAt α n < 0
 ```
 
-- `records_double` · line 7350 · unverified · axioms unavailable
+- `HeightSwitch.Records.records_double` · line 7350 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem records_double {α : ℝ} {i j k : ℕ}
-    (hi : Record α i) (hj : Record α j) (hk : Record α k) (hij : i < j) (hjk : j < k) :
-    2*i ≤ k
+HeightSwitch.Records.records_double {α : ℝ} {i j k : ℕ} (hi : HeightSwitch.Records.Record α i)
+  (hj : HeightSwitch.Records.Record α j) (hk : HeightSwitch.Records.Record α k) (hij : i < j) (hjk : j < k) : 2 * i ≤ k
 ```
 
-- `determinant_ne` · line 7360 · unverified · axioms unavailable
+- `HeightSwitch.Records.determinant_ne` · line 7360 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma determinant_ne {α : ℝ} {m n : ℕ} (hm : Record α m) (hn : Record α n) (h : m < n) :
-    (m:ℤ)*num α n - n*num α m ≠ 0
+HeightSwitch.Records.determinant_ne {α : ℝ} {m n : ℕ} (hm : HeightSwitch.Records.Record α m)
+  (hn : HeightSwitch.Records.Record α n) (h : m < n) :
+  ↑m * HeightSwitch.Records.num α n - ↑n * HeightSwitch.Records.num α m ≠ 0
 ```
 
-- `candidate_span` · line 7378 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_span` · line 7378 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma candidate_span {s : ℝ} {m n X : ℕ} (hm : Record (1/s) m) (hn : Record (1/s) n)
-    (h : m < n) (hc : Candidate s m X) : 3*X+1 < m+n
+HeightSwitch.Records.candidate_span {s : ℝ} {m n X : ℕ} (hm : HeightSwitch.Records.Record (1 / s) m)
+  (hn : HeightSwitch.Records.Record (1 / s) n) (h : m < n) (hc : HeightSwitch.Records.Candidate s m X) :
+  3 * X + 1 < m + n
 ```
 
-- `candidate_unique` · line 7399 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_unique` · line 7399 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma candidate_unique {s : ℝ} {m n X Y : ℕ} (hm : Record (1/s) m) (hn : Record (1/s) n)
-    (h : m < n) (hd : n ≤ 3*m)
-    (hx : Candidate s m X) (hy : Candidate s m Y) : X = Y
+HeightSwitch.Records.candidate_unique {s : ℝ} {m n X Y : ℕ} (hm : HeightSwitch.Records.Record (1 / s) m)
+  (hn : HeightSwitch.Records.Record (1 / s) n) (h : m < n) (hd : n ≤ 3 * m) (hx : HeightSwitch.Records.Candidate s m X)
+  (hy : HeightSwitch.Records.Candidate s m Y) : X = Y
 ```
 
-- `later_record` · line 7415 · unverified · axioms unavailable
+- `HeightSwitch.Records.later_record` · line 7415 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma later_record {α : ℝ} (hi : Irrational α) (m : ℕ) (hm : Record α m) :
-    ∃ n : ℕ, Record α n ∧ m < n
+HeightSwitch.Records.later_record {α : ℝ} (hi : Irrational α) (m : ℕ) (hm : HeightSwitch.Records.Record α m) :
+  ∃ n, HeightSwitch.Records.Record α n ∧ m < n
 ```
 
-- `finite_step` · line 7434 · unverified · axioms unavailable
+- `HeightSwitch.Records.finite_step` · line 7434 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem finite_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (m : ℕ) (hr : Record (1/K^2) m) : {h : ℕ | Required (K^2) m h}.Finite
+HeightSwitch.Records.finite_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (m : ℕ)
+  (hr : HeightSwitch.Records.Record (1 / K ^ 2) m) : {h | HeightSwitch.Records.Required (K ^ 2) m h}.Finite
 ```
 
-- `sparse_criterion` · line 7449 · unverified · axioms unavailable
+- `HeightSwitch.Records.sparse_criterion` · line 7449 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sparse_criterion {K : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ m : ℕ, 10^198 < m → Record (1/K^2) m → ∀ h, Required (K^2) m h →
-      cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h)
+HeightSwitch.Records.sparse_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔
+    ∀ (m : ℕ),
+      10 ^ 198 < m →
+        HeightSwitch.Records.Record (1 / K ^ 2) m →
+          ∀ (h : ℕ),
+            HeightSwitch.Records.Required (K ^ 2) m h →
+              HeightSwitch.Threshold.cutoff (-2) < HeightSwitch.grid (K ^ 2) h ∧
+                (HeightSwitch.grid (K ^ 2) h < HeightSwitch.Threshold.cutoff 2 → HeightSwitch.lateTest (K ^ 2) h)
 ```
 
-- `rootClass_spec` · line 7466 · unverified · axioms unavailable
+- `HeightSwitch.Records.rootClass_spec` · line 7466 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rootClass_spec {s : ℝ} {m : ℕ} (hr : Record (1/s) m) :
-    rootClass s m < m ∧ num (1/s) m * (rootClass s m:ℤ) ≡ classValue s m [ZMOD (m:ℤ)]
+HeightSwitch.Records.rootClass_spec {s : ℝ} {m : ℕ} (hr : HeightSwitch.Records.Record (1 / s) m) :
+  HeightSwitch.Records.rootClass s m < m ∧
+    HeightSwitch.Records.num (1 / s) m * ↑(HeightSwitch.Records.rootClass s m) ≡
+      HeightSwitch.Records.classValue s m [ZMOD ↑m]
 ```
 
-- `candidate_mod` · line 7491 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_mod` · line 7491 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma candidate_mod {s : ℝ} {m X : ℕ} (hr : Record (1/s) m) (hc : Candidate s m X) :
-    X % m = rootClass s m
+HeightSwitch.Records.candidate_mod {s : ℝ} {m X : ℕ} (hr : HeightSwitch.Records.Record (1 / s) m)
+  (hc : HeightSwitch.Records.Candidate s m X) : X % m = HeightSwitch.Records.rootClass s m
 ```
 
-- `candidate_index` · line 7502 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_index` · line 7502 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma candidate_index {s : ℝ} {m h : ℕ} (hr : Record (1/s) m)
-    (hc : Candidate s m ((h+2)^2)) :
-    ∃ j : ℕ, indexSquare s m j = (h+2)^2 ∧
-      ∀ n, Record (1/s) n → m < n → 3*m*j < m+n
+HeightSwitch.Records.candidate_index {s : ℝ} {m h : ℕ} (hr : HeightSwitch.Records.Record (1 / s) m)
+  (hc : HeightSwitch.Records.Candidate s m ((h + 2) ^ 2)) :
+  ∃ j,
+    HeightSwitch.Records.indexSquare s m j = (h + 2) ^ 2 ∧
+      ∀ (n : ℕ), HeightSwitch.Records.Record (1 / s) n → m < n → 3 * m * j < m + n
 ```
 
-- `final_criterion` · line 7523 · unverified · axioms unavailable
+- `HeightSwitch.Records.final_criterion` · line 7523 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem final_criterion {K : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ m : ℕ, 10^198 < m → Record (1/K^2) m → ∀ j : ℕ,
-      (∀ n, Record (1/K^2) n → m < n → 3*m*j < m+n) → Check (K^2) m j
+HeightSwitch.Records.final_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔
+    ∀ (m : ℕ),
+      10 ^ 198 < m →
+        HeightSwitch.Records.Record (1 / K ^ 2) m →
+          ∀ (j : ℕ),
+            (∀ (n : ℕ), HeightSwitch.Records.Record (1 / K ^ 2) n → m < n → 3 * m * j < m + n) →
+              HeightSwitch.Records.Check (K ^ 2) m j
 ```
 
-- `by_records` · line 7538 · unverified · axioms unavailable
+- `HeightSwitch.Records.by_records` · line 7538 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem by_records
-    (H : ∀ K : ℝ, 0 < K → IsMaxOn heightDensity (Set.Ioi 0) K →
-      ∀ m : ℕ, 10^198 < m → Record (1/K^2) m → ∀ j : ℕ,
-        (∀ n, Record (1/K^2) n → m < n → 3*m*j < m+n) → Check (K^2) m j) :
-    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
-      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
-        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋
+HeightSwitch.Records.by_records
+  (H :
+    ∀ (K : ℝ),
+      0 < K →
+        IsMaxOn heightDensity (Set.Ioi 0) K →
+          ∀ (m : ℕ),
+            10 ^ 198 < m →
+              HeightSwitch.Records.Record (1 / K ^ 2) m →
+                ∀ (j : ℕ),
+                  (∀ (n : ℕ), HeightSwitch.Records.Record (1 / K ^ 2) n → m < n → 3 * m * j < m + n) →
+                    HeightSwitch.Records.Check (K ^ 2) m j) :
+  ∃ K q r,
+    K ∈ Set.Ioi 0 ∧
+      IsMaxOn heightDensity (Set.Ioi 0) K ∧
+        ∀ (n : ℕ), 1 ≤ n → 0 ≤ K ^ 2 * ↑n + q ∧ ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + q) + r⌋
 ```
 
 ### [`Partial.lean`](lean/unverified/Partial.lean)
@@ -3916,7 +4109,7 @@ theorem law_iff_test :
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown identifier `OMA.S_oeis_a259899.main`
 
 - `scale_exists` · line 43 · unverified · axioms unavailable
 
@@ -3981,4069 +4174,4198 @@ lemma recover {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q
 theorem main : H1 → H2 → type_of% @OMA.S_oeis_a259899.main
 ```
 
-### [`Test.lean`](lean/unverified/Test.lean)
+### [`Test.lean`](lean/Test.lean)
 
-**unverified (not standalone, imports `TestBase.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `TestBase.lean`).**
 
-First error
+- `HeightSwitch.Isolation.residual_small` · line 13 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'TestBase'
+```lean
+HeightSwitch.Isolation.residual_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {i h : ℕ}
+  (hl : i ≤ h) (he : Isolation.possible (K ^ 2) h) :
+  0 ≤ residual (K ^ 2) (previous (K ^ 2) h) h ∧ residual (K ^ 2) (previous (K ^ 2) h) h ≤ 1 / (↑i + 2) ^ 2
+```
+
+- `HeightSwitch.Isolation.triangle` · line 36 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.Isolation.triangle {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {i j k D : ℕ}
+  (hij : i < j) (hjk : j < k) (hd : k - i ≤ D) (hi : Isolation.possible (K ^ 2) i) (hj : Isolation.possible (K ^ 2) j)
+  (hk' : Isolation.possible (K ^ 2) k) : ∃ u, 1 ≤ u ∧ u ≤ D ^ 3 ∧ ∃ v, |↑u - K ^ 2 * ↑v| ≤ ↑D * (1 / (↑i + 2) ^ 2)
+```
+
+- `HeightSwitch.Isolation.rational_cert` · line 80 · verified · axioms `propext`
+
+```lean
+HeightSwitch.Isolation.rational_cert :
+  10 ^ 147 < Isolation.P ∧
+    Isolation.Q ≤ 2 * 10 ^ 149 ∧
+      Isolation.P.Coprime Isolation.Q ∧
+        -Bounds.S ≤ 10 ^ 149 * (↑Isolation.Q * Lattice.betweenS.lo - ↑Isolation.P * Bounds.S) ∧
+          10 ^ 149 * (↑Isolation.Q * Lattice.betweenS.hi - ↑Isolation.P * Bounds.S) ≤ Bounds.S
+```
+
+- `HeightSwitch.Isolation.rational_est` · line 84 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.Isolation.rational_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  |↑Isolation.Q * K ^ 2 - ↑Isolation.P| ≤ 1 / 10 ^ 149
+```
+
+- `HeightSwitch.Isolation.separated` · line 98 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
+```lean
+HeightSwitch.Isolation.separated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Isolation.Separation (K ^ 2) (10 ^ 49) (1 / 10 ^ 150)
+```
 
-- `residual_small` · line 13 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.isolated` · line 130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma residual_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {i h : ℕ} (hl : i ≤ h) (he : possible (K^2) h) :
-    0 ≤ residual (K^2) (previous (K^2) h) h ∧
-      residual (K^2) (previous (K^2) h) h ≤ 1/((i:ℝ)+2)^2
+HeightSwitch.Isolation.isolated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Isolation.Sparse (K ^ 2) 0 (10 ^ 49)
 ```
 
-- `triangle` · line 36 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.irr_sep` · line 141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma triangle {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {i j k D : ℕ} (hij : i < j) (hjk : j < k) (hd : k-i ≤ D)
-    (hi : possible (K^2) i) (hj : possible (K^2) j) (hk' : possible (K^2) k) :
-    ∃ u : ℕ, 1 ≤ u ∧ u ≤ D^3 ∧ ∃ v : ℤ,
-      |(u:ℝ)-K^2*v| ≤ D*(1/((i:ℝ)+2)^2)
+HeightSwitch.Isolation.irr_sep {s : ℝ} (hs : 0 < s) (hi : Irrational s) (D : ℕ) :
+  ∃ δ, 0 < δ ∧ Isolation.Separation s D δ
 ```
 
-- `rational_cert` · line 80 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sparse_all` · line 167 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_cert : 10^147 < P ∧ Q ≤ 2*10^149 ∧ P.Coprime Q ∧
-    -(S:ℤ) ≤ 10^149*((Q:ℤ)*betweenS.lo-P*S) ∧
-    10^149*((Q:ℤ)*betweenS.hi-P*S) ≤ S
+HeightSwitch.Isolation.sparse_all {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (D : ℕ) :
+  ∃ N, Isolation.Sparse (K ^ 2) N D
 ```
 
-- `rational_est` · line 84 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.miss_position` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    |(Q:ℝ)*K^2-P| ≤ 1/10^149
+HeightSwitch.Isolation.miss_position {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n : ℕ}
+  (hn : 1 ≤ n) (he : ↑(modalHeight n) ≠ guess (K ^ 2) n) :
+  have h := modalHeight n - 1;
+  Isolation.possible (K ^ 2) h ∧ n = previous (K ^ 2) h
 ```
 
-- `separated` · line 98 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sort_three` · line 224 · verified · axioms none
 
 ```lean
-lemma separated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Separation (K^2) (10^49) (1/10^150)
+HeightSwitch.Isolation.sort_three (f : ℕ → Prop) (a b c : ℕ) (ha : f a) (hb : f b) (hc : f c) (hab : a ≠ b)
+  (hac : a ≠ c) (hbc : b ≠ c) : ∃ i j k, i < j ∧ j < k ∧ f i ∧ f j ∧ f k
 ```
 
-- `isolated` · line 130 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sparse_card` · line 239 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem isolated {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Sparse (K^2) 0 (10^49)
+HeightSwitch.Isolation.sparse_card {s : ℝ} {N D : ℕ} (h : Isolation.Sparse s N D) (hd : 0 < D) (T : Finset ℕ) (H : ℕ)
+  (ht : ∀ i ∈ T, i ≤ H ∧ N ≤ i ∧ Isolation.possible s i) : #T ≤ 2 * (H / D + 1)
 ```
 
-- `irr_sep` · line 141 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sparse_misses` · line 258 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma irr_sep {s : ℝ} (hs : 0 < s) (hi : Irrational s) (D : ℕ) :
-    ∃ δ : ℝ, 0 < δ ∧ Separation s D δ
+HeightSwitch.Isolation.sparse_misses {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {B D : ℕ}
+  (hb : Isolation.Sparse (K ^ 2) B D) (hd : 0 < D) (N : ℕ) :
+  misses (K ^ 2) N ≤ 1 + B + 2 * ((guess (K ^ 2) N).toNat / D + 1)
 ```
 
-- `sparse_all` · line 167 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.sparse_estimate` · line 295 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sparse_all {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (D : ℕ) : ∃ N, Sparse (K^2) N D
+HeightSwitch.Isolation.sparse_estimate {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {B D : ℕ}
+  (hb : Isolation.Sparse (K ^ 2) B D) (hd : 0 < D) (N : ℕ) (hn : 1 ≤ N) :
+  ↑(misses (K ^ 2) N) * ↑D ≤ (↑B + 3) * ↑D + 6 * √↑N
 ```
 
-- `miss_position` · line 185 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.uniform_exceptions` · line 321 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma miss_position {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n : ℕ} (hn : 1 ≤ n) (he : (modalHeight n:ℤ) ≠ guess (K^2) n) :
-    let h
+HeightSwitch.Isolation.uniform_exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (N : ℕ)
+  (hn : 1 ≤ N) : ↑(misses (K ^ 2) N) ≤ 3 + 6 * √↑N / 10 ^ 49
 ```
 
-- `sort_three` · line 224 · unverified · axioms unavailable
+- `HeightSwitch.Isolation.negligible` · line 327 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sort_three (f : ℕ → Prop) (a b c : ℕ) (ha : f a) (hb : f b) (hc : f c)
-    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
-    ∃ i j k, i < j ∧ j < k ∧ f i ∧ f j ∧ f k
+HeightSwitch.Isolation.negligible {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Tendsto (fun N => ↑(misses (K ^ 2) N) / √↑N) atTop (𝓝 0)
 ```
 
-- `sparse_card` · line 239 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_exists` · line 358 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sparse_card {s : ℝ} {N D : ℕ} (h : Sparse s N D) (hd : 0 < D)
-    (T : Finset ℕ) (H : ℕ) (ht : ∀ i ∈ T, i ≤ H ∧ N ≤ i ∧ possible s i) :
-    T.card ≤ 2*(H/D+1)
+HeightSwitch.Records.record_exists (α : ℝ) (N : ℕ) (hn : 0 < N) :
+  ∃ m, Records.Record α m ∧ m ≤ N ∧ Records.err α m ≤ 1 / (↑N + 1)
 ```
 
-- `sparse_misses` · line 258 · unverified · axioms unavailable
+- `HeightSwitch.Records.class_forced` · line 380 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sparse_misses {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {B D : ℕ} (hb : Sparse (K^2) B D) (hd : 0 < D)
-    (N : ℕ) : misses (K^2) N ≤ 1+B+2*((guess (K^2) N).toNat/D+1)
+HeightSwitch.Records.class_forced {α β : ℝ} {m X n : ℕ} (hx : 0 < X) (hm : m ≤ 3 * X)
+  (he : Records.err α m ≤ 1 / (3 * ↑X + 1)) (hr : 0 < ↑X * α - ↑n - β) (hg : ↑X * (↑X * α - ↑n - β) < 0.11) :
+  Records.num α m * ↑X - ↑m * ↑n = ⌊↑m * β + 2 / 3⌋
 ```
 
-- `sparse_estimate` · line 295 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_coprime` · line 403 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sparse_estimate {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {B D : ℕ} (hb : Sparse (K^2) B D) (hd : 0 < D)
-    (N : ℕ) (hn : 1 ≤ N) :
-    (misses (K^2) N:ℝ)*D ≤ ((B:ℝ)+3)*D + 6*√(N:ℝ)
+HeightSwitch.Records.record_coprime {α : ℝ} {m : ℕ} (h : Records.Record α m) : m.Coprime (Records.num α m).natAbs
 ```
 
-- `uniform_exceptions` · line 321 · unverified · axioms unavailable
+- `HeightSwitch.Records.unique_class` · line 421 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem uniform_exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (N : ℕ) (hn : 1 ≤ N) : (misses (K^2) N:ℝ) ≤ 3 + 6*√(N:ℝ)/10^49
+HeightSwitch.Records.unique_class {s : ℝ} {m : ℕ} (h : Records.Record (1 / s) m) {X Y : ℤ}
+  (hx : Records.num (1 / s) m * X ≡ Records.classValue s m [ZMOD ↑m])
+  (hy : Records.num (1 / s) m * Y ≡ Records.classValue s m [ZMOD ↑m]) : X ≡ Y [ZMOD ↑m]
 ```
 
-- `negligible` · line 327 · unverified · axioms unavailable
+- `HeightSwitch.Records.check_star` · line 432 · verified · axioms `propext`
 
 ```lean
-theorem negligible {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Tendsto (fun N : ℕ => (misses (K^2) N:ℝ)/√(N:ℝ)) atTop (𝓝 0)
+HeightSwitch.Records.check_star :
+  Records.mStar.Coprime Records.aStar ∧
+    10 ^ 198 < Records.mStar ∧
+      Records.mStar ≤ 10 ^ 199 ∧
+        -Bounds.S ≤ 10 ^ 200 * (↑Records.aStar * Lattice.betweenS.lo - ↑Records.mStar * Bounds.S) ∧
+          10 ^ 200 * (↑Records.aStar * Lattice.betweenS.hi - ↑Records.mStar * Bounds.S) ≤ Bounds.S
 ```
 
-- `record_exists` · line 358 · unverified · axioms unavailable
+- `HeightSwitch.Records.star_est` · line 436 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma record_exists (α : ℝ) (N : ℕ) (hn : 0 < N) :
-    ∃ m : ℕ, Record α m ∧ m ≤ N ∧ err α m ≤ 1/((N:ℝ)+1)
+HeightSwitch.Records.star_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  |↑Records.aStar * K ^ 2 - ↑Records.mStar| ≤ 1 / 10 ^ 200
 ```
 
-- `class_forced` · line 380 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_large` · line 450 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma class_forced {α β : ℝ} {m X n : ℕ} (hx : 0 < X)
-    (hm : m ≤ 3*X) (he : err α m ≤ 1/((3:ℝ)*X+1))
-    (hr : 0 < X*α-n-β) (hg : (X:ℝ)*(X*α-n-β) < 0.11) :
-    num α m * (X:ℤ) - m*n = ⌊(m:ℝ)*β+2/3⌋
+HeightSwitch.Records.record_large {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {m : ℕ}
+  (h : Records.Record (1 / K ^ 2) m) (he : Records.err (1 / K ^ 2) m ≤ 1 / 10 ^ 200) : 10 ^ 198 < m
 ```
 
-- `record_coprime` · line 403 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_exists` · line 480 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma record_coprime {α : ℝ} {m : ℕ} (h : Record α m) :
-    m.Coprime (num α m).natAbs
+HeightSwitch.Records.candidate_exists {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hg : grid (K ^ 2) h < 0.11) :
+  ∃ m, 10 ^ 198 < m ∧ Records.Record (1 / K ^ 2) m ∧ Records.Candidate (K ^ 2) m ((h + 2) ^ 2)
 ```
 
-- `unique_class` · line 421 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_criterion` · line 514 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma unique_class {s : ℝ} {m : ℕ} (h : Record (1/s) m) {X Y : ℤ}
-    (hx : num (1/s) m * X ≡ classValue s m [ZMOD (m:ℤ)])
-    (hy : num (1/s) m * Y ≡ classValue s m [ZMOD (m:ℤ)]) :
-    X ≡ Y [ZMOD (m:ℤ)]
+HeightSwitch.Records.record_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Law ↔
+    ∀ (m : ℕ),
+      10 ^ 198 < m →
+        Records.Record (1 / K ^ 2) m →
+          ∀ (h : ℕ),
+            18 * 10 ^ 99 < h + 2 →
+              Records.Candidate (K ^ 2) m ((h + 2) ^ 2) →
+                Threshold.cutoff (-2) < grid (K ^ 2) h ∧ (grid (K ^ 2) h < Threshold.cutoff 2 → lateTest (K ^ 2) h)
 ```
 
-- `check_star` · line 432 · unverified · axioms unavailable
+- `HeightSwitch.Records.record_opposite` · line 532 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma check_star : mStar.Coprime aStar ∧ 10^198 < mStar ∧ mStar ≤ 10^199 ∧
-    -(S:ℤ) ≤ 10^200*((aStar:ℤ)*betweenS.lo-mStar*S) ∧
-    10^200*((aStar:ℤ)*betweenS.hi-mStar*S) ≤ S
+HeightSwitch.Records.record_opposite {α : ℝ} {m n : ℕ} (hm : Records.Record α m) (hn : Records.Record α n) (h : m < n)
+  (hh : n < 2 * m) : Records.deviationAt α m * Records.deviationAt α n < 0
 ```
 
-- `star_est` · line 436 · unverified · axioms unavailable
+- `HeightSwitch.Records.records_double` · line 559 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma star_est {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    |(aStar:ℝ)*K^2-mStar| ≤ 1/10^200
+HeightSwitch.Records.records_double {α : ℝ} {i j k : ℕ} (hi : Records.Record α i) (hj : Records.Record α j)
+  (hk : Records.Record α k) (hij : i < j) (hjk : j < k) : 2 * i ≤ k
 ```
 
-- `record_large` · line 450 · unverified · axioms unavailable
+- `HeightSwitch.Records.determinant_ne` · line 569 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma record_large {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {m : ℕ} (h : Record (1/K^2) m) (he : err (1/K^2) m ≤ 1/10^200) :
-    10^198 < m
+HeightSwitch.Records.determinant_ne {α : ℝ} {m n : ℕ} (hm : Records.Record α m) (hn : Records.Record α n) (h : m < n) :
+  ↑m * Records.num α n - ↑n * Records.num α m ≠ 0
 ```
 
-- `candidate_exists` · line 480 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_span` · line 587 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma candidate_exists {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.11) :
-    ∃ m : ℕ, 10^198 < m ∧ Record (1/K^2) m ∧ Candidate (K^2) m ((h+2)^2)
+HeightSwitch.Records.candidate_span {s : ℝ} {m n X : ℕ} (hm : Records.Record (1 / s) m) (hn : Records.Record (1 / s) n)
+  (h : m < n) (hc : Records.Candidate s m X) : 3 * X + 1 < m + n
 ```
 
-- `record_criterion` · line 514 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_unique` · line 608 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem record_criterion {K : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ m : ℕ, 10^198 < m → Record (1/K^2) m →
-      ∀ h : ℕ, 18*10^99 < h+2 → Candidate (K^2) m ((h+2)^2) →
-        cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h)
+HeightSwitch.Records.candidate_unique {s : ℝ} {m n X Y : ℕ} (hm : Records.Record (1 / s) m)
+  (hn : Records.Record (1 / s) n) (h : m < n) (hd : n ≤ 3 * m) (hx : Records.Candidate s m X)
+  (hy : Records.Candidate s m Y) : X = Y
 ```
 
-- `record_opposite` · line 532 · unverified · axioms unavailable
+- `HeightSwitch.Records.later_record` · line 624 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma record_opposite {α : ℝ} {m n : ℕ} (hm : Record α m) (hn : Record α n) (h : m < n)
-    (hh : n < 2*m) : deviationAt α m * deviationAt α n < 0
+HeightSwitch.Records.later_record {α : ℝ} (hi : Irrational α) (m : ℕ) (hm : Records.Record α m) :
+  ∃ n, Records.Record α n ∧ m < n
 ```
 
-- `records_double` · line 559 · unverified · axioms unavailable
+- `HeightSwitch.Records.finite_step` · line 643 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem records_double {α : ℝ} {i j k : ℕ}
-    (hi : Record α i) (hj : Record α j) (hk : Record α k) (hij : i < j) (hjk : j < k) :
-    2*i ≤ k
+HeightSwitch.Records.finite_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (m : ℕ)
+  (hr : Records.Record (1 / K ^ 2) m) : {h | Records.Required (K ^ 2) m h}.Finite
 ```
 
-- `determinant_ne` · line 569 · unverified · axioms unavailable
+- `HeightSwitch.Records.sparse_criterion` · line 658 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma determinant_ne {α : ℝ} {m n : ℕ} (hm : Record α m) (hn : Record α n) (h : m < n) :
-    (m:ℤ)*num α n - n*num α m ≠ 0
+HeightSwitch.Records.sparse_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Law ↔
+    ∀ (m : ℕ),
+      10 ^ 198 < m →
+        Records.Record (1 / K ^ 2) m →
+          ∀ (h : ℕ),
+            Records.Required (K ^ 2) m h →
+              Threshold.cutoff (-2) < grid (K ^ 2) h ∧ (grid (K ^ 2) h < Threshold.cutoff 2 → lateTest (K ^ 2) h)
 ```
 
-- `candidate_span` · line 587 · unverified · axioms unavailable
+- `HeightSwitch.Records.rootClass_spec` · line 675 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma candidate_span {s : ℝ} {m n X : ℕ} (hm : Record (1/s) m) (hn : Record (1/s) n)
-    (h : m < n) (hc : Candidate s m X) : 3*X+1 < m+n
+HeightSwitch.Records.rootClass_spec {s : ℝ} {m : ℕ} (hr : Records.Record (1 / s) m) :
+  Records.rootClass s m < m ∧ Records.num (1 / s) m * ↑(Records.rootClass s m) ≡ Records.classValue s m [ZMOD ↑m]
 ```
 
-- `candidate_unique` · line 608 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_mod` · line 700 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma candidate_unique {s : ℝ} {m n X Y : ℕ} (hm : Record (1/s) m) (hn : Record (1/s) n)
-    (h : m < n) (hd : n ≤ 3*m)
-    (hx : Candidate s m X) (hy : Candidate s m Y) : X = Y
+HeightSwitch.Records.candidate_mod {s : ℝ} {m X : ℕ} (hr : Records.Record (1 / s) m) (hc : Records.Candidate s m X) :
+  X % m = Records.rootClass s m
 ```
 
-- `later_record` · line 624 · unverified · axioms unavailable
+- `HeightSwitch.Records.candidate_index` · line 711 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma later_record {α : ℝ} (hi : Irrational α) (m : ℕ) (hm : Record α m) :
-    ∃ n : ℕ, Record α n ∧ m < n
+HeightSwitch.Records.candidate_index {s : ℝ} {m h : ℕ} (hr : Records.Record (1 / s) m)
+  (hc : Records.Candidate s m ((h + 2) ^ 2)) :
+  ∃ j, Records.indexSquare s m j = (h + 2) ^ 2 ∧ ∀ (n : ℕ), Records.Record (1 / s) n → m < n → 3 * m * j < m + n
 ```
 
-- `finite_step` · line 643 · unverified · axioms unavailable
+- `HeightSwitch.Records.final_criterion` · line 732 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem finite_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (m : ℕ) (hr : Record (1/K^2) m) : {h : ℕ | Required (K^2) m h}.Finite
+HeightSwitch.Records.final_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Law ↔
+    ∀ (m : ℕ),
+      10 ^ 198 < m →
+        Records.Record (1 / K ^ 2) m →
+          ∀ (j : ℕ), (∀ (n : ℕ), Records.Record (1 / K ^ 2) n → m < n → 3 * m * j < m + n) → Records.Check (K ^ 2) m j
 ```
 
-- `sparse_criterion` · line 658 · unverified · axioms unavailable
+- `HeightSwitch.Records.by_records` · line 747 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sparse_criterion {K : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ m : ℕ, 10^198 < m → Record (1/K^2) m → ∀ h, Required (K^2) m h →
-      cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h)
+HeightSwitch.Records.by_records
+  (H :
+    ∀ (K : ℝ),
+      0 < K →
+        IsMaxOn heightDensity (Set.Ioi 0) K →
+          ∀ (m : ℕ),
+            10 ^ 198 < m →
+              Records.Record (1 / K ^ 2) m →
+                ∀ (j : ℕ),
+                  (∀ (n : ℕ), Records.Record (1 / K ^ 2) n → m < n → 3 * m * j < m + n) → Records.Check (K ^ 2) m j) :
+  ∃ K q r,
+    K ∈ Set.Ioi 0 ∧
+      IsMaxOn heightDensity (Set.Ioi 0) K ∧
+        ∀ (n : ℕ), 1 ≤ n → 0 ≤ K ^ 2 * ↑n + q ∧ ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + q) + r⌋
 ```
+
+### [`TestBase.lean`](lean/TestBase.lean)
+
+**verified.**
 
-- `rootClass_spec` · line 675 · unverified · axioms unavailable
+- `HeightSwitch.left` · line 48 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rootClass_spec {s : ℝ} {m : ℕ} (hr : Record (1/s) m) :
-    rootClass s m < m ∧ num (1/s) m * (rootClass s m:ℤ) ≡ classValue s m [ZMOD (m:ℤ)]
+HeightSwitch.left (a b t : ℕ) : HeightSwitch.J a b t 0 = 0
 ```
 
-- `candidate_mod` · line 700 · unverified · axioms unavailable
+- `HeightSwitch.right` · line 51 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma candidate_mod {s : ℝ} {m X : ℕ} (hr : Record (1/s) m) (hc : Candidate s m X) :
-    X % m = rootClass s m
+HeightSwitch.right (a b t i : ℕ) (hi : a + b + 2 < i) : HeightSwitch.J a b t i = 0
 ```
 
-- `candidate_index` · line 711 · unverified · axioms unavailable
+- `HeightSwitch.step` · line 54 · verified · axioms none
 
 ```lean
-lemma candidate_index {s : ℝ} {m h : ℕ} (hr : Record (1/s) m)
-    (hc : Candidate s m ((h+2)^2)) :
-    ∃ j : ℕ, indexSquare s m j = (h+2)^2 ∧
-      ∀ n, Record (1/s) n → m < n → 3*m*j < m+n
+HeightSwitch.step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ a + b + 2) :
+  HeightSwitch.J a b (t + 1) i = HeightSwitch.J a b t (i - 1) + if i = a + 1 then 0 else HeightSwitch.J a b t (i + 1)
 ```
 
-- `final_criterion` · line 732 · unverified · axioms unavailable
+- `HeightSwitch.terminal` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem final_criterion {K : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ m : ℕ, 10^198 < m → Record (1/K^2) m → ∀ j : ℕ,
-      (∀ n, Record (1/K^2) n → m < n → 3*m*j < m+n) → Check (K^2) m j
+HeightSwitch.terminal (a b t : ℕ) :
+  HeightSwitch.E a b (t + 2) = HeightSwitch.J a b t (a + b) + if b = 0 then 0 else HeightSwitch.E a b t
 ```
 
-- `by_records` · line 747 · unverified · axioms unavailable
+- `HeightSwitch.diagonal` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem by_records
-    (H : ∀ K : ℝ, 0 < K → IsMaxOn heightDensity (Set.Ioi 0) K →
-      ∀ m : ℕ, 10^198 < m → Record (1/K^2) m → ∀ j : ℕ,
-        (∀ n, Record (1/K^2) n → m < n → 3*m*j < m+n) → Check (K^2) m j) :
-    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
-      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
-        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋
+HeightSwitch.diagonal (a b i : ℕ) (hi : i < a + b + 2) : 0 < HeightSwitch.J a b i (i + 1)
 ```
 
-### [`TestBase.lean`](lean/unverified/TestBase.lean)
+- `HeightSwitch.terminal_pos` · line 74 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified — fails.**
+```lean
+HeightSwitch.terminal_pos (a b k : ℕ) (hb : 0 < b) : 0 < HeightSwitch.E a b (a + b + 1 + 2 * k)
+```
 
-First error
+- `HeightSwitch.cross` · line 81 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
+```lean
+HeightSwitch.cross {x y u v p q r s : ℕ} (A B : Prop) [Decidable A] [Decidable B] (h₁ : x * v ≤ y * u)
+  (h₂ : x * s ≤ y * r) (h₃ : p * v ≤ q * u) (h₄ : p * s ≤ q * r) :
+  (x + if A then 0 else p) * (v + if B then 0 else s) ≤ (y + if A then 0 else q) * (u + if B then 0 else r)
+```
 
-- `left` · line 48 · unverified · axioms unavailable
+- `HeightSwitch.compare_space` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma left (a b t : ℕ) : J a b t 0 = 0
+HeightSwitch.compare_space (a b x y : ℕ) (hx : y ≤ 1) (hy : x = 0 ∨ y = 0) (t i j : ℕ) (hij : i ≤ j)
+  (hp : i % 2 = j % 2) :
+  HeightSwitch.J a b (x + t) i * HeightSwitch.J (a + 1) b (y + t) (j + 1) ≤
+    HeightSwitch.J (a + 1) b (y + t) (i + 1) * HeightSwitch.J a b (x + t) j
 ```
 
-- `right` · line 51 · unverified · axioms unavailable
+- `HeightSwitch.compare_time` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma right (a b t i : ℕ) (hi : a+b+2 < i) : J a b t i = 0
+HeightSwitch.compare_time (a b x y : ℕ) (hy : y ≤ 1) (hz : x = 0 ∨ y = 0) (t : ℕ) :
+  HeightSwitch.E a b (x + t + 2) * HeightSwitch.E (a + 1) b (y + t) ≤
+    HeightSwitch.E (a + 1) b (y + t + 2) * HeightSwitch.E a b (x + t)
 ```
 
-- `step` · line 54 · unverified · axioms unavailable
+- `HeightSwitch.W_zero` · line 132 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ a+b+2) :
-    J a b (t+1) i = J a b t (i-1) + if i = a+1 then 0 else J a b t (i+1)
+HeightSwitch.W_zero (a t : ℕ) : HeightSwitch.W a t 0 = 0
 ```
 
-- `terminal` · line 60 · unverified · axioms unavailable
+- `HeightSwitch.W_out` · line 134 · verified · axioms `propext`
 
 ```lean
-lemma terminal (a b t : ℕ) :
-    E a b (t+2) = J a b t (a+b) + if b = 0 then 0 else E a b t
+HeightSwitch.W_out (a t i : ℕ) (hi : a + 1 < i) : HeightSwitch.W a t i = 0
 ```
 
-- `diagonal` · line 67 · unverified · axioms unavailable
+- `HeightSwitch.W_init` · line 137 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma diagonal (a b i : ℕ) (hi : i < a+b+2) : 0 < J a b i (i+1)
+HeightSwitch.W_init (a i : ℕ) : HeightSwitch.W a 0 i = if i = 1 then 1 else 0
 ```
 
-- `terminal_pos` · line 74 · unverified · axioms unavailable
+- `HeightSwitch.W_step` · line 141 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma terminal_pos (a b k : ℕ) (hb : 0 < b) : 0 < E a b (a+b+1+2*k)
+HeightSwitch.W_step (a t i : ℕ) (hi : 0 < i) (hi' : i ≤ a + 1) :
+  HeightSwitch.W a (t + 1) i = HeightSwitch.W a t (i - 1) + HeightSwitch.W a t (i + 1)
 ```
 
-- `cross` · line 81 · unverified · axioms unavailable
+- `HeightSwitch.J_first` · line 147 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cross {x y u v p q r s : ℕ} (A B : Prop) [Decidable A] [Decidable B]
-    (h₁ : x * v ≤ y * u) (h₂ : x * s ≤ y * r)
-    (h₃ : p * v ≤ q * u) (h₄ : p * s ≤ q * r) :
-    (x + if A then 0 else p) * (v + if B then 0 else s) ≤
-    (y + if A then 0 else q) * (u + if B then 0 else r)
+HeightSwitch.J_first (a b t i : ℕ) (hi : i ≤ a + 1) : HeightSwitch.J a b t i = HeightSwitch.W a t i
 ```
 
-- `compare_space` · line 89 · unverified · axioms unavailable
+- `HeightSwitch.C_zero` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_space (a b x y : ℕ) (hx : y ≤ 1) (hy : x = 0 ∨ y = 0)
-    (t i j : ℕ) (hij : i ≤ j) (hp : i % 2 = j % 2) :
-    J a b (x+t) i * J (a+1) b (y+t) (j+1) ≤
-    J (a+1) b (y+t) (i+1) * J a b (x+t) j
+HeightSwitch.C_zero (a b t : ℕ) : HeightSwitch.C a b t 0 = 0
 ```
 
-- `compare_time` · line 122 · unverified · axioms unavailable
+- `HeightSwitch.C_step` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_time (a b x y : ℕ) (hy : y ≤ 1) (hz : x = 0 ∨ y = 0) (t : ℕ) :
-    E a b (x+t+2) * E (a+1) b (y+t) ≤ E (a+1) b (y+t+2) * E a b (x+t)
+HeightSwitch.C_step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ b + 1) :
+  HeightSwitch.C a b (t + 1) i =
+    HeightSwitch.C a b t (i - 1) + HeightSwitch.C a b t (i + 1) + if i = 1 then HeightSwitch.W a t (a + 1) else 0
 ```
 
-- `W_zero` · line 132 · unverified · axioms unavailable
+- `HeightSwitch.J_second` · line 173 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma W_zero (a t : ℕ) : W a t 0 = 0
+HeightSwitch.J_second (a b t i : ℕ) (hi : 0 < i) : HeightSwitch.J a b t (a + 1 + i) = HeightSwitch.C a b t i
 ```
 
-- `W_out` · line 134 · unverified · axioms unavailable
+- `HeightSwitch.E_swap` · line 190 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_out (a t i : ℕ) (hi : a+1 < i) : W a t i = 0
+HeightSwitch.E_swap (a b t : ℕ) : HeightSwitch.E a b t = HeightSwitch.E b a t
 ```
 
-- `W_init` · line 137 · unverified · axioms unavailable
+- `HeightSwitch.unfold_walk` · line 201 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma W_init (a i : ℕ) : W a 0 i = if i = 1 then 1 else 0
+HeightSwitch.unfold_walk (h t i : ℕ) (hi : i ≤ h + 2) :
+  HeightSwitch.W (h + 1) t i = HeightSwitch.W h t i + HeightSwitch.C h (h + 1) t (h + 3 - i)
 ```
 
-- `W_step` · line 141 · unverified · axioms unavailable
+- `HeightSwitch.W_return` · line 221 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_step (a t i : ℕ) (hi : 0 < i) (hi' : i ≤ a+1) :
-    W a (t+1) i = W a t (i-1) + W a t (i+1)
+HeightSwitch.W_return (h t : ℕ) : HeightSwitch.W (h + 1) t 1 = HeightSwitch.W h t 1 + HeightSwitch.E h (h + 1) t
 ```
 
-- `J_first` · line 147 · unverified · axioms unavailable
+- `HeightSwitch.mem_P` · line 233 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma J_first (a b t i : ℕ) (hi : i ≤ a+1) : J a b t i = W a t i
+HeightSwitch.mem_P {n h t i : ℕ} {p : Fin (t + 1) → Fin (n + 1)} :
+  p ∈ HeightSwitch.P n h t i ↔
+    ↑(p 0) = 0 ∧
+      ↑(p (Fin.last t)) + 1 = i ∧
+        (∀ (k : Fin t), ↑(p k.castSucc) + 1 = ↑(p k.succ) ∨ ↑(p k.succ) + 1 = ↑(p k.castSucc)) ∧
+          ∀ (k : Fin (t + 1)), ↑(p k) ≤ h
 ```
 
-- `C_zero` · line 160 · unverified · axioms unavailable
+- `HeightSwitch.trim` · line 239 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma C_zero (a b t : ℕ) : C a b t 0 = 0
+HeightSwitch.trim {n h t i : ℕ} (p : Fin (t + 1) → Fin (n + 1)) (q : Fin (t + 2) → Fin (n + 1))
+  (hq : ∀ (k : Fin (t + 1)), q k.castSucc = p k) (he : ↑(q (Fin.last (t + 1))) + 1 = i) (hi : i ≤ h + 1) :
+  q ∈ HeightSwitch.P n h (t + 1) i ↔ p ∈ HeightSwitch.P n h t (i - 1) ∪ HeightSwitch.P n h t (i + 1)
 ```
 
-- `C_step` · line 162 · unverified · axioms unavailable
+- `HeightSwitch.P_step` · line 271 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma C_step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ b+1) :
-    C a b (t+1) i = C a b t (i-1) + C a b t (i+1) +
-      if i = 1 then W a t (a+1) else 0
+HeightSwitch.P_step (n h t i : ℕ) (hn : h ≤ n) (hi : 0 < i) (hi' : i ≤ h + 1) :
+  #(HeightSwitch.P n h (t + 1) i) = #(HeightSwitch.P n h t (i - 1)) + #(HeightSwitch.P n h t (i + 1))
 ```
 
-- `J_second` · line 173 · unverified · axioms unavailable
+- `HeightSwitch.P_card` · line 303 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma J_second (a b t i : ℕ) (hi : 0 < i) :
-    J a b t (a+1+i) = C a b t i
+HeightSwitch.P_card (n h t i : ℕ) (hn : h ≤ n) : #(HeightSwitch.P n h t i) = HeightSwitch.W h t i
 ```
 
-- `E_swap` · line 190 · unverified · axioms unavailable
+- `HeightSwitch.count_E` · line 341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma E_swap (a b t : ℕ) : E a b t = E b a t
+HeightSwitch.count_E (n h : ℕ) (hn : h + 1 ≤ n) : dyckHeightCount n (h + 1) = HeightSwitch.E h (h + 1) (2 * n)
 ```
 
-- `unfold_walk` · line 201 · unverified · axioms unavailable
+- `HeightSwitch.count_pos` · line 369 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma unfold_walk (h t i : ℕ) (hi : i ≤ h+2) :
-    W (h+1) t i = W h t i + C h (h+1) t (h+3-i)
+HeightSwitch.count_pos (n h : ℕ) (hh : 1 ≤ h) (hn : h ≤ n) : 0 < dyckHeightCount n h
 ```
 
-- `W_return` · line 221 · unverified · axioms unavailable
+- `HeightSwitch.middle_pos` · line 375 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_return (h t : ℕ) :
-    W (h+1) t 1 = W h t 1 + E h (h+1) t
+HeightSwitch.middle_pos (n h : ℕ) (hn : h + 2 ≤ n) : 0 < HeightSwitch.E (h + 1) (h + 1) (2 * n - 1)
 ```
 
-- `mem_P` · line 233 · unverified · axioms unavailable
+- `HeightSwitch.chain_ratio` · line 379 · verified · axioms `propext`
 
 ```lean
-lemma mem_P {n h t i : ℕ} {p : Fin (t+1) → Fin (n+1)} :
-    p ∈ P n h t i ↔ (p 0).val = 0 ∧ (p (Fin.last t)).val + 1 = i ∧
-    (∀ k : Fin t, (p k.castSucc).val + 1 = (p k.succ).val ∨
-      (p k.succ).val + 1 = (p k.castSucc).val) ∧ (∀ k, (p k).val ≤ h)
+HeightSwitch.chain_ratio {x y u v p q : ℕ} (h₁ : x * v ≤ y * u) (h₂ : u * q ≤ v * p) (hu : 0 < u) (hv : 0 < v) :
+  x * q ≤ y * p
 ```
 
-- `trim` · line 239 · unverified · axioms unavailable
+- `HeightSwitch.compare_next` · line 387 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma trim {n h t i : ℕ} (p : Fin (t+1) → Fin (n+1))
-    (q : Fin (t+2) → Fin (n+1)) (hq : ∀ k, q k.castSucc = p k)
-    (he : (q (Fin.last (t+1))).val + 1 = i) (hi : i ≤ h+1) :
-    q ∈ P n h (t+1) i ↔ p ∈ P n h t (i-1) ∪ P n h t (i+1)
+HeightSwitch.compare_next (n h : ℕ) (hh : 1 ≤ h) (hn : h + 1 ≤ n) :
+  dyckHeightCount (n + 1) h * dyckHeightCount n (h + 1) ≤ dyckHeightCount n h * dyckHeightCount (n + 1) (h + 1)
 ```
 
-- `P_step` · line 271 · unverified · axioms unavailable
+- `HeightSwitch.compare_rows` · line 404 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_step (n h t i : ℕ) (hn : h ≤ n) (hi : 0 < i) (hi' : i ≤ h+1) :
-    #(P n h (t+1) i) = #(P n h t (i-1)) + #(P n h t (i+1))
+HeightSwitch.compare_rows (n m h : ℕ) (hh : 1 ≤ h) (hn : h + 1 ≤ n) (hm : n ≤ m) :
+  dyckHeightCount m h * dyckHeightCount n (h + 1) ≤ dyckHeightCount n h * dyckHeightCount m (h + 1)
 ```
 
-- `P_card` · line 303 · unverified · axioms unavailable
+- `HeightSwitch.higher_later` · line 417 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_card (n h t i : ℕ) (hn : h ≤ n) : #(P n h t i) = W h t i
+HeightSwitch.higher_later (n m h : ℕ) (hh : 1 ≤ h) (hn : h + 1 ≤ n) (hm : n ≤ m)
+  (hwin : dyckHeightCount n h < dyckHeightCount n (h + 1)) : dyckHeightCount m h < dyckHeightCount m (h + 1)
 ```
 
-- `count_E` · line 341 · unverified · axioms unavailable
+- `HeightSwitch.compare_columns` · line 427 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_E (n h : ℕ) (hn : h+1 ≤ n) :
-    dyckHeightCount n (h+1) = E h (h+1) (2*n)
+HeightSwitch.compare_columns (n m i j : ℕ) (hi : 1 ≤ i) (hij : i ≤ j) (hj : j ≤ n) (hm : n ≤ m) :
+  dyckHeightCount m i * dyckHeightCount n j ≤ dyckHeightCount n i * dyckHeightCount m j
 ```
 
-- `count_pos` · line 369 · unverified · axioms unavailable
+- `HeightSwitch.mode_spec` · line 436 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_pos (n h : ℕ) (hh : 1 ≤ h) (hn : h ≤ n) : 0 < dyckHeightCount n h
+HeightSwitch.mode_spec (n : ℕ) (hn : 1 ≤ n) :
+  1 ≤ modalHeight n ∧
+    modalHeight n ≤ n ∧ ∀ (k : ℕ), 1 ≤ k → k ≤ n → dyckHeightCount n k ≤ dyckHeightCount n (modalHeight n)
 ```
 
-- `middle_pos` · line 375 · unverified · axioms unavailable
+- `HeightSwitch.mode_strict` · line 446 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma middle_pos (n h : ℕ) (hn : h+2 ≤ n) : 0 < E (h+1) (h+1) (2*n-1)
+HeightSwitch.mode_strict (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) (hkn : k < modalHeight n) :
+  dyckHeightCount n k < dyckHeightCount n (modalHeight n)
 ```
 
-- `chain_ratio` · line 379 · unverified · axioms unavailable
+- `HeightSwitch.mode_mono` · line 455 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma chain_ratio {x y u v p q : ℕ} (h₁ : x * v ≤ y * u) (h₂ : u * q ≤ v * p)
-    (hu : 0 < u) (hv : 0 < v) : x * q ≤ y * p
+HeightSwitch.mode_mono (n m : ℕ) (hn : 1 ≤ n) (hm : n ≤ m) : modalHeight n ≤ modalHeight m
 ```
 
-- `compare_next` · line 387 · unverified · axioms unavailable
+- `HeightSwitch.peak` · line 469 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_next (n h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) :
-    dyckHeightCount (n+1) h * dyckHeightCount n (h+1) ≤
-    dyckHeightCount n h * dyckHeightCount (n+1) (h+1)
+HeightSwitch.peak (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
+  (hl : ∀ (i : ℕ), 1 ≤ i → i < k → dyckHeightCount n i < dyckHeightCount n (i + 1))
+  (hr : ∀ (i : ℕ), k ≤ i → i < n → dyckHeightCount n (i + 1) ≤ dyckHeightCount n i) : modalHeight n = k
 ```
 
-- `compare_rows` · line 404 · unverified · axioms unavailable
+- `HeightSwitch.win_iff` · line 489 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_rows (n m h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) (hm : n ≤ m) :
-    dyckHeightCount m h * dyckHeightCount n (h+1) ≤
-    dyckHeightCount n h * dyckHeightCount m (h+1)
+HeightSwitch.win_iff {f : ℕ → ℕ} (hs : HeightSwitch.Switches f) (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ f h ≤ n
 ```
 
-- `higher_later` · line 417 · unverified · axioms unavailable
+- `HeightSwitch.mode_of_switches` · line 498 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem higher_later (n m h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) (hm : n ≤ m)
-    (hwin : dyckHeightCount n h < dyckHeightCount n (h+1)) :
-    dyckHeightCount m h < dyckHeightCount m (h+1)
+HeightSwitch.mode_of_switches {f : ℕ → ℕ} (hs : HeightSwitch.Switches f) (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
+  (hf : ∀ (i : ℕ), 1 ≤ i → i < n → (f i ≤ n ↔ i < k)) : modalHeight n = k
 ```
 
-- `compare_columns` · line 427 · unverified · axioms unavailable
+- `HeightSwitch.boundary_le` · line 512 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_columns (n m i j : ℕ) (hi : 1 ≤ i) (hij : i ≤ j) (hj : j ≤ n) (hm : n ≤ m) :
-    dyckHeightCount m i * dyckHeightCount n j ≤
-    dyckHeightCount n i * dyckHeightCount m j
+HeightSwitch.boundary_le {s q : ℝ} (hs : 0 < s) (n h : ℕ) : HeightSwitch.boundary s q h ≤ n ↔ (↑h + 2) ^ 2 ≤ s * ↑n + q
 ```
 
-- `mode_spec` · line 436 · unverified · axioms unavailable
+- `HeightSwitch.floor_boundary` · line 517 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_spec (n : ℕ) (hn : 1 ≤ n) :
-    1 ≤ modalHeight n ∧ modalHeight n ≤ n ∧
-    ∀ k : ℕ, 1 ≤ k → k ≤ n → dyckHeightCount n k ≤ dyckHeightCount n (modalHeight n)
+HeightSwitch.floor_boundary {s q : ℝ} (hs : 0 < s) (n h : ℕ) (hp : 0 ≤ s * ↑n + q) :
+  HeightSwitch.boundary s q h ≤ n ↔ ↑h < ⌊√(s * ↑n + q) - 1⌋
 ```
 
-- `mode_strict` · line 446 · unverified · axioms unavailable
+- `HeightSwitch.boundary_above` · line 523 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_strict (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) (hkn : k < modalHeight n) :
-    dyckHeightCount n k < dyckHeightCount n (modalHeight n)
+HeightSwitch.boundary_above {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) (hh : 1 ≤ h) :
+  h < HeightSwitch.boundary s q h
 ```
 
-- `mode_mono` · line 455 · unverified · axioms unavailable
+- `HeightSwitch.boundary_incr` · line 529 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mode_mono (n m : ℕ) (hn : 1 ≤ n) (hm : n ≤ m) :
-    modalHeight n ≤ modalHeight m
+HeightSwitch.boundary_incr {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) :
+  HeightSwitch.boundary s q h < HeightSwitch.boundary s q (h + 1)
 ```
 
-- `peak` · line 469 · unverified · axioms unavailable
+- `HeightSwitch.formula_of_switches` · line 541 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
-    (hl : ∀ i, 1 ≤ i → i < k → dyckHeightCount n i < dyckHeightCount n (i+1))
-    (hr : ∀ i, k ≤ i → i < n → dyckHeightCount n (i+1) ≤ dyckHeightCount n i) :
-    modalHeight n = k
+HeightSwitch.formula_of_switches {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
+  (ht : HeightSwitch.Switches (HeightSwitch.boundary s q)) (n : ℕ) (hn : 1 ≤ n) :
+  0 ≤ s * ↑n + q ∧ ↑(modalHeight n) = ⌊√(s * ↑n + q) - 1⌋
 ```
 
-- `win_iff` · line 489 · unverified · axioms unavailable
+- `HeightSwitch.switches_of_formula` · line 563 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma win_iff {f : ℕ → ℕ} (hs : Switches f) (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ f h ≤ n
+HeightSwitch.switches_of_formula {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq' : q ≤ 4)
+  (hf : ∀ (n : ℕ), 1 ≤ n → 0 ≤ s * ↑n + q ∧ ↑(modalHeight n) = ⌊√(s * ↑n + q) - 1⌋) :
+  HeightSwitch.Switches (HeightSwitch.boundary s q)
 ```
 
-- `mode_of_switches` · line 498 · unverified · axioms unavailable
+- `HeightSwitch.floor_criterion` · line 587 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_of_switches {f : ℕ → ℕ} (hs : Switches f)
-    (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
-    (hf : ∀ i : ℕ, 1 ≤ i → i < n → (f i ≤ n ↔ i < k)) :
-    modalHeight n = k
+HeightSwitch.floor_criterion {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+  (∀ (n : ℕ), 1 ≤ n → 0 ≤ s * ↑n + q ∧ ↑(modalHeight n) = ⌊√(s * ↑n + q) - 1⌋) ↔
+    HeightSwitch.Switches (HeightSwitch.boundary s q)
 ```
 
-- `boundary_le` · line 512 · unverified · axioms unavailable
+- `HeightSwitch.sufficient` · line 592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_le {s q : ℝ} (hs : 0 < s) (n h : ℕ) :
-    boundary s q h ≤ n ↔ ((h : ℝ)+2)^2 ≤ s*n+q
+HeightSwitch.sufficient (K q : ℝ) (hK : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hs : 2 ≤ K ^ 2)
+  (hs' : K ^ 2 ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) (ht : HeightSwitch.Switches (HeightSwitch.boundary (K ^ 2) q)) :
+  ∃ K q r,
+    K ∈ Set.Ioi 0 ∧
+      IsMaxOn heightDensity (Set.Ioi 0) K ∧
+        ∀ (n : ℕ), 1 ≤ n → 0 ≤ K ^ 2 * ↑n + q ∧ ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + q) + r⌋
 ```
 
-- `floor_boundary` · line 517 · unverified · axioms unavailable
+- `HeightSwitch.term_sum` · line 610 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma floor_boundary {s q : ℝ} (hs : 0 < s) (n h : ℕ) (hp : 0 ≤ s*n+q) :
-    boundary s q h ≤ n ↔ (h : ℤ) < ⌊Real.sqrt (s*n+q)-1⌋
+HeightSwitch.term_sum (k : ℕ) {u : ℝ} (hu : 0 < u) : Summable fun n => HeightSwitch.term k n u
 ```
 
-- `boundary_above` · line 523 · unverified · axioms unavailable
+- `HeightSwitch.term_deriv` · line 622 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_above {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4)
-    (h : ℕ) (hh : 1 ≤ h) : h < boundary s q h
+HeightSwitch.term_deriv (k n : ℕ) (u : ℝ) : HasDerivAt (HeightSwitch.term k n) (-HeightSwitch.term (k + 1) n u) u
 ```
 
-- `boundary_incr` · line 529 · unverified · axioms unavailable
+- `HeightSwitch.G_deriv` · line 631 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_incr {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) :
-    boundary s q h < boundary s q (h+1)
+HeightSwitch.G_deriv (k : ℕ) {u : ℝ} (hu : 0 < u) : HasDerivAt (HeightSwitch.G k) (-HeightSwitch.G (k + 1) u) u
 ```
 
-- `formula_of_switches` · line 541 · unverified · axioms unavailable
+- `HeightSwitch.theta_int` · line 647 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma formula_of_switches {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
-    (ht : Switches (boundary s q)) (n : ℕ) (hn : 1 ≤ n) :
-    0 ≤ s*n+q ∧ (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋
+HeightSwitch.theta_int {u : ℝ} (hu : 0 < u) : ∑' (n : ℤ), Real.exp (-u * ↑n ^ 2) = 1 + 2 * HeightSwitch.G 0 u
 ```
 
-- `switches_of_formula` · line 563 · unverified · axioms unavailable
+- `HeightSwitch.inversion` · line 661 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma switches_of_formula {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq' : q ≤ 4)
-    (hf : ∀ n : ℕ, 1 ≤ n → 0 ≤ s*n+q ∧
-      (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋) :
-    Switches (boundary s q)
+HeightSwitch.inversion {x : ℝ} (hx : 0 < x) :
+  x * (1 + 2 * HeightSwitch.G 0 (x ^ 2)) = √Real.pi * (1 + 2 * HeightSwitch.G 0 ((Real.pi / x) ^ 2))
 ```
 
-- `floor_criterion` · line 587 · unverified · axioms unavailable
+- `HeightSwitch.density_eq` · line 671 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem floor_criterion {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) :
-    (∀ n : ℕ, 1 ≤ n → 0 ≤ s*n+q ∧
-      (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋) ↔ Switches (boundary s q)
+HeightSwitch.density_eq {x : ℝ} (hx : 0 < x) :
+  heightDensity x = 2 * x ^ 3 * HeightSwitch.G 2 (x ^ 2) - 3 * x * HeightSwitch.G 1 (x ^ 2)
 ```
 
-- `sufficient` · line 592 · unverified · axioms unavailable
+- `HeightSwitch.G_sq` · line 683 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sufficient (K q : ℝ) (hK : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hs : 2 ≤ K^2) (hs' : K^2 ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
-    (ht : Switches (boundary (K^2) q)) :
-    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
-      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
-        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋
+HeightSwitch.G_sq (k : ℕ) {x : ℝ} (hx : 0 < x) :
+  HasDerivAt (fun z => HeightSwitch.G k (z ^ 2)) (-2 * x * HeightSwitch.G (k + 1) (x ^ 2)) x
 ```
 
-- `term_sum` · line 610 · unverified · axioms unavailable
+- `HeightSwitch.G_inv` · line 689 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma term_sum (k : ℕ) {u : ℝ} (hu : 0 < u) : Summable (fun n => term k n u)
+HeightSwitch.G_inv (k : ℕ) {x : ℝ} (hx : 0 < x) :
+  HasDerivAt (fun z => HeightSwitch.G k ((Real.pi / z) ^ 2))
+    (2 * Real.pi ^ 2 / x ^ 3 * HeightSwitch.G (k + 1) ((Real.pi / x) ^ 2)) x
 ```
 
-- `term_deriv` · line 622 · unverified · axioms unavailable
+- `HeightSwitch.inversion_one` · line 698 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma term_deriv (k n : ℕ) (u : ℝ) :
-    HasDerivAt (term k n) (-term (k+1) n u) u
+HeightSwitch.inversion_one {x : ℝ} (hx : 0 < x) :
+  1 + 2 * HeightSwitch.G 0 (x ^ 2) - 4 * x ^ 2 * HeightSwitch.G 1 (x ^ 2) =
+    4 * √Real.pi * Real.pi ^ 2 / x ^ 3 * HeightSwitch.G 1 ((Real.pi / x) ^ 2)
 ```
 
-- `G_deriv` · line 631 · unverified · axioms unavailable
+- `HeightSwitch.density_dual` · line 709 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_deriv (k : ℕ) {u : ℝ} (hu : 0 < u) :
-    HasDerivAt (G k) (-G (k+1) u) u
+HeightSwitch.density_dual {x : ℝ} (hx : 0 < x) :
+  heightDensity x = √Real.pi / Real.pi ^ 2 * ((Real.pi / x) ^ 3 * heightDensity (Real.pi / x))
 ```
 
-- `theta_int` · line 647 · unverified · axioms unavailable
+- `HeightSwitch.G_positive` · line 722 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma theta_int {u : ℝ} (hu : 0 < u) :
-    ∑' n : ℤ, exp (-u*(n : ℝ)^2) = 1 + 2 * G 0 u
+HeightSwitch.G_positive (k : ℕ) {u : ℝ} (hu : 0 < u) : 0 < HeightSwitch.G k u
 ```
 
-- `inversion` · line 661 · unverified · axioms unavailable
+- `HeightSwitch.G_grows` · line 727 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inversion {x : ℝ} (hx : 0 < x) :
-    x * (1 + 2 * G 0 (x^2)) = √π * (1 + 2 * G 0 ((π/x)^2))
+HeightSwitch.G_grows (k : ℕ) {u : ℝ} (hu : 0 < u) : HeightSwitch.G k u ≤ HeightSwitch.G (k + 1) u
 ```
 
-- `density_eq` · line 671 · unverified · axioms unavailable
+- `HeightSwitch.density_deriv` · line 734 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma density_eq {x : ℝ} (hx : 0 < x) :
-    heightDensity x = 2*x^3 * G 2 (x^2) - 3*x * G 1 (x^2)
+HeightSwitch.density_deriv {x : ℝ} (hx : 0 < x) :
+  HasDerivAt heightDensity
+    (12 * x ^ 2 * HeightSwitch.G 2 (x ^ 2) - 4 * x ^ 4 * HeightSwitch.G 3 (x ^ 2) - 3 * HeightSwitch.G 1 (x ^ 2)) x
 ```
 
-- `G_sq` · line 683 · unverified · axioms unavailable
+- `HeightSwitch.weighted_deriv` · line 745 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_sq (k : ℕ) {x : ℝ} (hx : 0 < x) :
-    HasDerivAt (fun z => G k (z^2)) (-2*x * G (k+1) (x^2)) x
+HeightSwitch.weighted_deriv {x : ℝ} (hx : 0 < x) :
+  HasDerivAt (fun t => t ^ 3 * heightDensity t)
+    (x ^ 3 *
+      (18 * x ^ 2 * HeightSwitch.G 2 (x ^ 2) - 4 * x ^ 4 * HeightSwitch.G 3 (x ^ 2) - 12 * HeightSwitch.G 1 (x ^ 2)))
+    x
 ```
 
-- `G_inv` · line 689 · unverified · axioms unavailable
+- `HeightSwitch.tail_negative` · line 752 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_inv (k : ℕ) {x : ℝ} (hx : 0 < x) :
-    HasDerivAt (fun z => G k ((π/z)^2)) (2*π^2/x^3 * G (k+1) ((π/x)^2)) x
+HeightSwitch.tail_negative {x a c : ℝ} (hx : 0 < x) (hc : 0 < c) (h : a ≤ 4 * x ^ 2) :
+  a * x ^ 2 * HeightSwitch.G 2 (x ^ 2) - 4 * x ^ 4 * HeightSwitch.G 3 (x ^ 2) - c * HeightSwitch.G 1 (x ^ 2) < 0
 ```
 
-- `inversion_one` · line 698 · unverified · axioms unavailable
+- `HeightSwitch.right_tail` · line 760 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inversion_one {x : ℝ} (hx : 0 < x) :
-    1 + 2 * G 0 (x^2) - 4*x^2 * G 1 (x^2) =
-    4 * √π * π^2 / x^3 * G 1 ((π/x)^2)
+HeightSwitch.right_tail : StrictAntiOn heightDensity (Set.Ici √3)
 ```
 
-- `density_dual` · line 709 · unverified · axioms unavailable
+- `HeightSwitch.dual_tail` · line 770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma density_dual {x : ℝ} (hx : 0 < x) :
-    heightDensity x = √π / π^2 * ((π/x)^3 * heightDensity (π/x))
+HeightSwitch.dual_tail : StrictAntiOn (fun y => y ^ 3 * heightDensity y) (Set.Ici (Real.pi / √2))
 ```
 
-- `G_positive` · line 722 · unverified · axioms unavailable
+- `HeightSwitch.left_tail` · line 784 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_positive (k : ℕ) {u : ℝ} (hu : 0 < u) : 0 < G k u
+HeightSwitch.left_tail {x : ℝ} (hx : 0 < x) (hl : x < √2) : heightDensity x < heightDensity √2
 ```
 
-- `G_grows` · line 727 · unverified · axioms unavailable
+- `HeightSwitch.scale_exists` · line 790 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma G_grows (k : ℕ) {u : ℝ} (hu : 0 < u) : G k u ≤ G (k+1) u
+HeightSwitch.scale_exists : ∃ K, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧ 2 ≤ K ^ 2 ∧ K ^ 2 ≤ 3
 ```
 
-- `density_deriv` · line 734 · unverified · axioms unavailable
+- `HeightSwitch.major_start` · line 812 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma density_deriv {x : ℝ} (hx : 0 < x) : HasDerivAt heightDensity
-    (12*x^2 * G 2 (x^2) - 4*x^4 * G 3 (x^2) - 3 * G 1 (x^2)) x
+HeightSwitch.major_start {u : ℝ} (hu : 2 ≤ u) : HeightSwitch.major 2 u ≤ 6 * Real.exp (-u)
 ```
 
-- `weighted_deriv` · line 745 · unverified · axioms unavailable
+- `HeightSwitch.major_step` · line 833 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma weighted_deriv {x : ℝ} (hx : 0 < x) :
-    HasDerivAt (fun t => t^3 * heightDensity t)
-      (x^3 * (18*x^2 * G 2 (x^2) - 4*x^4 * G 3 (x^2) - 12 * G 1 (x^2))) x
+HeightSwitch.major_step {a u : ℝ} (ha : 2 ≤ a) (hu : 2 ≤ u) :
+  HeightSwitch.major (a + 1) u ≤ HeightSwitch.major a u * (1 / 8)
 ```
 
-- `tail_negative` · line 752 · unverified · axioms unavailable
+- `HeightSwitch.major_bound` · line 860 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tail_negative {x a c : ℝ} (hx : 0 < x) (hc : 0 < c) (h : a ≤ 4*x^2) :
-    a*x^2 * G 2 (x^2) - 4*x^4 * G 3 (x^2) - c * G 1 (x^2) < 0
+HeightSwitch.major_bound {u : ℝ} (hu : 2 ≤ u) (n : ℕ) : HeightSwitch.major (↑n + 2) u ≤ 6 * Real.exp (-u) * (1 / 8) ^ n
 ```
 
-- `right_tail` · line 760 · unverified · axioms unavailable
+- `HeightSwitch.summand_major` · line 872 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma right_tail : StrictAntiOn heightDensity (Set.Ici (√3))
+HeightSwitch.summand_major {u : ℝ} (hu : 2 ≤ u) (n : ℕ) : HeightSwitch.summand u (n + 1) ≤ HeightSwitch.major (↑n + 2) u
 ```
 
-- `dual_tail` · line 770 · unverified · axioms unavailable
+- `HeightSwitch.curvature_neg` · line 883 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma dual_tail : StrictAntiOn (fun y : ℝ => y^3 * heightDensity y) (Set.Ici (π/√2))
+HeightSwitch.curvature_neg {u : ℝ} (hu : 2 ≤ u) (hu' : u ≤ 3) : HeightSwitch.curvature u < 0
 ```
 
-- `left_tail` · line 784 · unverified · axioms unavailable
+- `HeightSwitch.density_second` · line 900 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma left_tail {x : ℝ} (hx : 0 < x) (hl : x < √2) : heightDensity x < heightDensity (√2)
+HeightSwitch.density_second {x : ℝ} (hx : 0 < x) :
+  HasDerivAt (deriv heightDensity) (2 * x * HeightSwitch.curvature (x ^ 2)) x
 ```
 
-- `scale_exists` · line 792 · unverified · axioms unavailable
+- `HeightSwitch.slope_strict` · line 911 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scale_exists : ∃ K : ℝ, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
-    2 ≤ K^2 ∧ K^2 ≤ 3
+HeightSwitch.slope_strict : StrictAntiOn (deriv heightDensity) (Set.Icc √2 √3)
 ```
 
-- `major_start` · line 812 · unverified · axioms unavailable
+- `HeightSwitch.scale_range` · line 923 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma major_start {u : ℝ} (hu : 2 ≤ u) : major 2 u ≤ 6 * exp (-u)
+HeightSwitch.scale_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) : K ∈ Set.Icc √2 √3
 ```
 
-- `major_step` · line 833 · unverified · axioms unavailable
+- `HeightSwitch.scale_unique` · line 932 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma major_step {a u : ℝ} (ha : 2 ≤ a) (hu : 2 ≤ u) :
-    major (a+1) u ≤ major a u * (1/8)
+HeightSwitch.scale_unique : ∃! K, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K
 ```
 
-- `major_bound` · line 860 · unverified · axioms unavailable
+- `HeightSwitch.bin_vanish` · line 942 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma major_bound {u : ℝ} (hu : 2 ≤ u) (n : ℕ) :
-    major ((n : ℝ)+2) u ≤ 6 * exp (-u) * (1/8)^n
+HeightSwitch.bin_vanish (t : ℕ) (z : ℤ) (h : z < 0 ∨ ↑t < z) : HeightSwitch.bin t z = 0
 ```
 
-- `summand_major` · line 872 · unverified · axioms unavailable
+- `HeightSwitch.bin_reflect` · line 949 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma summand_major {u : ℝ} (hu : 2 ≤ u) (n : ℕ) :
-    summand u (n+1) ≤ major ((n : ℝ)+2) u
+HeightSwitch.bin_reflect (t : ℕ) (z : ℤ) : HeightSwitch.bin t (↑t - z) = HeightSwitch.bin t z
 ```
 
-- `curvature_neg` · line 883 · unverified · axioms unavailable
+- `HeightSwitch.bin_pascal` · line 955 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma curvature_neg {u : ℝ} (hu : 2 ≤ u) (hu' : u ≤ 3) : curvature u < 0
+HeightSwitch.bin_pascal (t : ℕ) (z : ℤ) : HeightSwitch.bin (t + 1) z = HeightSwitch.bin t (z - 1) + HeightSwitch.bin t z
 ```
 
-- `density_second` · line 900 · unverified · axioms unavailable
+- `HeightSwitch.per_sum` · line 965 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma density_second {x : ℝ} (hx : 0 < x) :
-    HasDerivAt (deriv heightDensity) (2*x*curvature (x^2)) x
+HeightSwitch.per_sum (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) : Summable fun j => HeightSwitch.bin t (z + j * L)
 ```
 
-- `slope_strict` · line 911 · unverified · axioms unavailable
+- `HeightSwitch.per_step` · line 977 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_strict : StrictAntiOn (deriv heightDensity) (Set.Icc (√2) (√3))
+HeightSwitch.per_step (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) :
+  HeightSwitch.per (t + 1) L z = HeightSwitch.per t L (z - 1) + HeightSwitch.per t L z
 ```
 
-- `scale_range` · line 923 · unverified · axioms unavailable
+- `HeightSwitch.per_symm` · line 985 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    K ∈ Set.Icc (√2) (√3)
+HeightSwitch.per_symm (t : ℕ) (L z : ℤ) : HeightSwitch.per t L (↑t - z) = HeightSwitch.per t L z
 ```
 
-- `scale_unique` · line 932 · unverified · axioms unavailable
+- `HeightSwitch.per_shift` · line 993 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scale_unique : ∃! K : ℝ, 0 < K ∧ IsMaxOn heightDensity (Set.Ioi 0) K
+HeightSwitch.per_shift (t : ℕ) (L z : ℤ) : HeightSwitch.per t L (z + L) = HeightSwitch.per t L z
 ```
 
-- `bin_vanish` · line 942 · unverified · axioms unavailable
+- `HeightSwitch.per_init` · line 1001 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_vanish (t : ℕ) (z : ℤ) (h : z < 0 ∨ (t : ℤ) < z) : bin t z = 0
+HeightSwitch.per_init {L z : ℤ} (hz : 0 ≤ z) (hz' : z < L) : HeightSwitch.per 0 L z = if z = 0 then 1 else 0
 ```
 
-- `bin_reflect` · line 949 · unverified · axioms unavailable
+- `HeightSwitch.images` · line 1017 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_reflect (t : ℕ) (z : ℤ) : bin t (t-z) = bin t z
+HeightSwitch.images (a t i : ℕ) (z : ℤ) (hi : i ≤ a + 2) (hz : 2 * z = ↑t + ↑i - 1) :
+  ↑(HeightSwitch.W a t i) = HeightSwitch.per t (↑a + 2) z - HeightSwitch.per t (↑a + 2) (z + 1)
 ```
 
-- `bin_pascal` · line 955 · unverified · axioms unavailable
+- `HeightSwitch.B_symm` · line 1041 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_pascal (t : ℕ) (z : ℤ) : bin (t+1) z = bin t (z-1) + bin t z
+HeightSwitch.B_symm (n : ℕ) (k : ℤ) : HeightSwitch.B n (-k) = HeightSwitch.B n k
 ```
 
-- `per_sum` · line 965 · unverified · axioms unavailable
+- `HeightSwitch.paired` · line 1045 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_sum (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) :
-    Summable (fun j : ℤ => bin t (z+j*L))
+HeightSwitch.paired {f : ℤ → ℝ} (hf : Summable f) : HasSum (fun j => f (↑j + 1) + f (-(↑j + 1))) (∑' (k : ℤ), f k - f 0)
 ```
 
-- `per_step` · line 977 · unverified · axioms unavailable
+- `HeightSwitch.reflection` · line 1055 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_step (t : ℕ) {L : ℤ} (hL : 1 ≤ L) (z : ℤ) :
-    per (t+1) L z = per t L (z-1) + per t L z
+HeightSwitch.reflection (a n : ℕ) :
+  HasSum (fun j => HeightSwitch.diff (HeightSwitch.B n) ((↑j + 1) * (↑a + 2)))
+    (HeightSwitch.B n 0 - HeightSwitch.B n 1 - ↑(HeightSwitch.W a (2 * n) 1))
 ```
 
-- `per_symm` · line 985 · unverified · axioms unavailable
+- `HeightSwitch.telescope_down` · line 1075 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_symm (t : ℕ) (L z : ℤ) : per t L (t-z) = per t L z
+HeightSwitch.telescope_down (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
+  ∑ v ∈ range m, HeightSwitch.diff f (k - ↑v) = f (k + 1) - f k - (f (k - ↑m + 1) - f (k - ↑m))
 ```
 
-- `per_shift` · line 993 · unverified · axioms unavailable
+- `HeightSwitch.telescope_up` · line 1084 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_shift (t : ℕ) (L z : ℤ) : per t L (z+L) = per t L z
+HeightSwitch.telescope_up (f : ℤ → ℝ) (k : ℤ) (m : ℕ) : ∑ u ∈ range m, (f (k + ↑u + 1) - f (k + ↑u)) = f (k + ↑m) - f k
 ```
 
-- `per_init` · line 1001 · unverified · axioms unavailable
+- `HeightSwitch.triangle` · line 1092 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma per_init {L z : ℤ} (hz : 0 ≤ z) (hz' : z < L) :
-    per 0 L z = if z = 0 then 1 else 0
+HeightSwitch.triangle (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
+  ∑ u ∈ range m, ∑ v ∈ range m, HeightSwitch.diff f (k + ↑u - ↑v) = f (k + ↑m) - 2 * f k + f (k - ↑m)
 ```
 
-- `images` · line 1017 · unverified · axioms unavailable
+- `HeightSwitch.compare_sum` · line 1105 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma images (a t i : ℕ) (z : ℤ) (hi : i ≤ a+2) (hz : 2*z = (t:ℤ)+i-1) :
-    (W a t i : ℝ) = per t (a+2) z - per t (a+2) (z+1)
+HeightSwitch.compare_sum (n h : ℕ) (hn : h + 2 ≤ n) :
+  HasSum (HeightSwitch.triangleTerm n (h + 1)) (↑(dyckHeightCount n (h + 1)) - ↑(dyckHeightCount n (h + 2)))
 ```
 
-- `B_symm` · line 1041 · unverified · axioms unavailable
+- `HeightSwitch.bin_raise` · line 1119 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma B_symm (n : ℕ) (k : ℤ) : B n (-k) = B n k
+HeightSwitch.bin_raise (t : ℕ) (z : ℤ) : HeightSwitch.bin t z * (↑t + 1) = HeightSwitch.bin (t + 1) z * (↑t + 1 - ↑z)
 ```
 
-- `paired` · line 1045 · unverified · axioms unavailable
+- `HeightSwitch.bin_raise'` · line 1129 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma paired {f : ℤ → ℝ} (hf : Summable f) :
-    HasSum (fun j : ℕ => f (↑j+1) + f (-(↑j+1))) ((∑' k, f k) - f 0)
+HeightSwitch.bin_raise' (t : ℕ) (z : ℤ) : HeightSwitch.bin t (z - 1) * (↑t + 1) = HeightSwitch.bin (t + 1) z * ↑z
 ```
 
-- `reflection` · line 1055 · unverified · axioms unavailable
+- `HeightSwitch.delta_step` · line 1141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reflection (a n : ℕ) :
-    HasSum (fun j : ℕ => diff (B n) ((j+1 : ℤ)*(a+2)))
-      (B n 0 - B n 1 - (W a (2*n) 1 : ℝ))
+HeightSwitch.delta_step {t k : ℕ} (p : ℝ → ℝ → ℝ)
+  (h : ∀ (z : ℤ), HeightSwitch.delta t k z = HeightSwitch.bin (t + k) z * p (↑t + ↑k) (2 * ↑z - (↑t + ↑k))) (z : ℤ) :
+  HeightSwitch.delta t (k + 1) z =
+    HeightSwitch.bin (t + k + 1) z *
+      ((↑t + ↑k + 1 - ↑z) * p (↑t + ↑k) (2 * ↑z - (↑t + ↑k)) - ↑z * p (↑t + ↑k) (2 * (↑z - 1) - (↑t + ↑k)))
 ```
 
-- `telescope_down` · line 1075 · unverified · axioms unavailable
+- `HeightSwitch.delta_one` · line 1150 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma telescope_down (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
-    ∑ v ∈ range m, diff f (k-v) = (f (k+1) - f k) - (f (k-m+1) - f (k-m))
+HeightSwitch.delta_one (t : ℕ) (z : ℤ) : HeightSwitch.delta t 1 z = HeightSwitch.bin (t + 1) z * -(2 * ↑z - (↑t + 1))
 ```
 
-- `telescope_up` · line 1084 · unverified · axioms unavailable
+- `HeightSwitch.delta_two` · line 1155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma telescope_up (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
-    ∑ u ∈ range m, (f (k+u+1) - f (k+u)) = f (k+m) - f k
+HeightSwitch.delta_two (t : ℕ) (z : ℤ) :
+  HeightSwitch.delta t 2 z = HeightSwitch.bin (t + 2) z * ((2 * ↑z - (↑t + 2)) ^ 2 - (↑t + 2))
 ```
 
-- `triangle` · line 1092 · unverified · axioms unavailable
+- `HeightSwitch.delta_three` · line 1161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma triangle (f : ℤ → ℝ) (k : ℤ) (m : ℕ) :
-    ∑ u ∈ range m, ∑ v ∈ range m, diff f (k+u-v) =
-      f (k+m) - 2*f k + f (k-m)
+HeightSwitch.delta_three (t : ℕ) (z : ℤ) :
+  HeightSwitch.delta t 3 z =
+    HeightSwitch.bin (t + 3) z * (-(2 * ↑z - (↑t + 3)) ^ 3 + (3 * (↑t + 3) - 2) * (2 * ↑z - (↑t + 3)))
 ```
 
-- `compare_sum` · line 1105 · unverified · axioms unavailable
+- `HeightSwitch.delta_four` · line 1168 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_sum (n h : ℕ) (hn : h+2 ≤ n) :
-    HasSum (triangleTerm n (h+1))
-      ((dyckHeightCount n (h+1) : ℝ) - dyckHeightCount n (h+2))
+HeightSwitch.delta_four (t : ℕ) (z : ℤ) :
+  HeightSwitch.delta t 4 z =
+    HeightSwitch.bin (t + 4) z *
+      ((2 * ↑z - (↑t + 4)) ^ 4 - (6 * (↑t + 4) - 8) * (2 * ↑z - (↑t + 4)) ^ 2 + 3 * (↑t + 4) * (↑t + 2))
 ```
 
-- `bin_raise` · line 1119 · unverified · axioms unavailable
+- `HeightSwitch.delta_diff` · line 1180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_raise (t : ℕ) (z : ℤ) :
-    bin t z * ((t:ℝ)+1) = bin (t+1) z * (t+1-(z:ℝ))
+HeightSwitch.delta_diff (n : ℕ) (k : ℤ) :
+  HeightSwitch.delta (2 * n) 4 (↑n + k + 2) =
+    HeightSwitch.normFactor n * HeightSwitch.diff (HeightSwitch.diff (HeightSwitch.B n)) k
 ```
 
-- `bin_raise'` · line 1129 · unverified · axioms unavailable
+- `HeightSwitch.fourth` · line 1186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_raise' (t : ℕ) (z : ℤ) :
-    bin t (z-1) * ((t:ℝ)+1) = bin (t+1) z * (z:ℝ)
+HeightSwitch.fourth (n : ℕ) (k : ℤ) :
+  HeightSwitch.normFactor n * HeightSwitch.diff (HeightSwitch.diff (HeightSwitch.B n)) k =
+    HeightSwitch.B (n + 2) k * HeightSwitch.quartic n k
 ```
 
-- `delta_step` · line 1141 · unverified · axioms unavailable
+- `HeightSwitch.compare_weighted` · line 1198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_step {t k : ℕ} (p : ℝ → ℝ → ℝ)
-    (h : ∀ z : ℤ, delta t k z = bin (t+k) z * p (t+k) (2*z-(t+k) : ℝ)) (z : ℤ) :
-    delta t (k+1) z = bin (t+k+1) z *
-      (((t+k:ℝ)+1-z) * p (t+k) (2*z-(t+k)) - z * p (t+k) (2*(z-1)-(t+k)))
+HeightSwitch.compare_weighted (n h : ℕ) (hn : h + 2 ≤ n) :
+  HasSum (HeightSwitch.weighted n (h + 1))
+    (HeightSwitch.normFactor n * (↑(dyckHeightCount n (h + 1)) - ↑(dyckHeightCount n (h + 2))))
 ```
 
-- `delta_one` · line 1150 · unverified · axioms unavailable
+- `HeightSwitch.width_pos` · line 1211 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_one (t : ℕ) (z : ℤ) :
-    delta t 1 z = bin (t+1) z * (-(2*(z:ℝ)-(t+1)))
+HeightSwitch.width_pos (n : ℕ) : 0 < HeightSwitch.width n
 ```
 
-- `delta_two` · line 1155 · unverified · axioms unavailable
+- `HeightSwitch.B_nonneg` · line 1213 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_two (t : ℕ) (z : ℤ) :
-    delta t 2 z = bin (t+2) z * ((2*(z:ℝ)-(t+2))^2-(t+2))
+HeightSwitch.B_nonneg (n : ℕ) (k : ℤ) : 0 ≤ HeightSwitch.B n k
 ```
 
-- `delta_three` · line 1161 · unverified · axioms unavailable
+- `HeightSwitch.B_pos` · line 1217 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_three (t : ℕ) (z : ℤ) :
-    delta t 3 z = bin (t+3) z *
-      (-(2*(z:ℝ)-(t+3))^3+(3*(t+3)-2)*(2*z-(t+3)))
+HeightSwitch.B_pos (n : ℕ) : 0 < HeightSwitch.B n 0
 ```
 
-- `delta_four` · line 1168 · unverified · axioms unavailable
+- `HeightSwitch.ratio_nonneg` · line 1221 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_four (t : ℕ) (z : ℤ) :
-    delta t 4 z = bin (t+4) z * ((2*(z:ℝ)-(t+4))^4 -
-      (6*(t+4)-8)*(2*z-(t+4))^2 + 3*(t+4)*(t+2))
+HeightSwitch.ratio_nonneg (n k : ℕ) : 0 ≤ HeightSwitch.ratio n k
 ```
 
-- `delta_diff` · line 1180 · unverified · axioms unavailable
+- `HeightSwitch.ratio_zero` · line 1224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma delta_diff (n : ℕ) (k : ℤ) :
-    delta (2*n) 4 (n+k+2) = normFactor n * diff (diff (B n)) k
+HeightSwitch.ratio_zero (n : ℕ) : HeightSwitch.ratio n 0 = 1
 ```
 
-- `fourth` · line 1186 · unverified · axioms unavailable
+- `HeightSwitch.B_next` · line 1227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fourth (n : ℕ) (k : ℤ) :
-    normFactor n * diff (diff (B n)) k = B (n+2) k * quartic n k
+HeightSwitch.B_next (n k : ℕ) : HeightSwitch.B n (↑k + 1) * (↑n + 1 + ↑k) = HeightSwitch.B n ↑k * (↑n - ↑k)
 ```
 
-- `compare_weighted` · line 1198 · unverified · axioms unavailable
+- `HeightSwitch.ratio_step` · line 1237 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_weighted (n h : ℕ) (hn : h+2 ≤ n) :
-    HasSum (weighted n (h+1))
-      (normFactor n * ((dyckHeightCount n (h+1) : ℝ) - dyckHeightCount n (h+2)))
+HeightSwitch.ratio_step (n k : ℕ) :
+  HeightSwitch.ratio n (k + 1) =
+    HeightSwitch.ratio n k *
+      ((1 - HeightSwitch.gap (HeightSwitch.width n) ↑k) / (1 + HeightSwitch.gap (HeightSwitch.width n) ↑k))
 ```
 
-- `width_pos` · line 1211 · unverified · axioms unavailable
+- `HeightSwitch.loss_step` · line 1246 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma width_pos (n : ℕ) : 0 < width n
+HeightSwitch.loss_step (m k : ℝ) (hm : 0 < m) :
+  HeightSwitch.loss m (k + 1) = HeightSwitch.loss m k + (2 * HeightSwitch.gap m k + 2 * HeightSwitch.gap m k ^ 3 / 3)
 ```
 
-- `B_nonneg` · line 1213 · unverified · axioms unavailable
+- `HeightSwitch.ratio_exp` · line 1252 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma B_nonneg (n : ℕ) (k : ℤ) : 0 ≤ B n k
+HeightSwitch.ratio_exp {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) : (1 - v) / (1 + v) = Real.exp (-Real.log ((1 + v) / (1 - v)))
 ```
 
-- `B_pos` · line 1217 · unverified · axioms unavailable
+- `HeightSwitch.step_upper` · line 1256 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma B_pos (n : ℕ) : 0 < B n 0
+HeightSwitch.step_upper {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) : (1 - v) / (1 + v) ≤ Real.exp (-(2 * v + 2 * v ^ 3 / 3))
 ```
 
-- `ratio_nonneg` · line 1221 · unverified · axioms unavailable
+- `HeightSwitch.step_lower` · line 1263 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_nonneg (n k : ℕ) : 0 ≤ ratio n k
+HeightSwitch.step_lower {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1 / 2) :
+  Real.exp (-(2 * v + 2 * v ^ 3 / 3) - 3 * v ^ 5) ≤ (1 - v) / (1 + v)
 ```
 
-- `ratio_zero` · line 1224 · unverified · axioms unavailable
+- `HeightSwitch.ratio_upper` · line 1274 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma ratio_zero (n : ℕ) : ratio n 0 = 1
+HeightSwitch.ratio_upper (n k : ℕ) : HeightSwitch.ratio n k ≤ Real.exp (-HeightSwitch.loss (HeightSwitch.width n) ↑k)
 ```
 
-- `B_next` · line 1227 · unverified · axioms unavailable
+- `HeightSwitch.fifth` · line 1287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma B_next (n k : ℕ) :
-    B n (k+1) * (n+1+(k:ℝ)) = B n k * (n-(k:ℝ))
+HeightSwitch.fifth (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
+  3 * k ^ 6 / m ^ 5 + 3 * HeightSwitch.gap m k ^ 5 ≤ 3 * (k + 1) ^ 6 / m ^ 5
 ```
 
-- `ratio_step` · line 1237 · unverified · axioms unavailable
+- `HeightSwitch.ratio_lower` · line 1296 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_step (n k : ℕ) :
-    ratio n (k+1) = ratio n k * ((1 - gap (width n) k)/(1 + gap (width n) k))
+HeightSwitch.ratio_lower (n k : ℕ) (hk : 2 * ↑k ≤ HeightSwitch.width n) :
+  Real.exp (-HeightSwitch.loss (HeightSwitch.width n) ↑k - 3 * ↑k ^ 6 / HeightSwitch.width n ^ 5) ≤
+    HeightSwitch.ratio n k
 ```
 
-- `loss_step` · line 1246 · unverified · axioms unavailable
+- `HeightSwitch.exp_upper` · line 1312 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma loss_step (m k : ℝ) (hm : 0 < m) :
-    loss m (k+1) = loss m k + (2 * gap m k + 2 * (gap m k)^3/3)
+HeightSwitch.exp_upper {d : ℝ} (hd : 0 ≤ d) : Real.exp (-d) ≤ 1 - d + d ^ 2
 ```
 
-- `ratio_exp` · line 1252 · unverified · axioms unavailable
+- `HeightSwitch.loss_bounds` · line 1319 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_exp {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) :
-    (1-v)/(1+v) = exp (-log ((1+v)/(1-v)))
+HeightSwitch.loss_bounds (m : ℝ) (hm : 0 < m) (k : ℕ) :
+  0 ≤ HeightSwitch.loss m ↑k - HeightSwitch.qarg m ↑k ∧
+    HeightSwitch.loss m ↑k - HeightSwitch.qarg m ↑k ≤ HeightSwitch.qarg m ↑k ^ 2 / (6 * m)
 ```
 
-- `step_upper` · line 1256 · unverified · axioms unavailable
+- `HeightSwitch.bin_error_hi` · line 1335 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step_upper {v : ℝ} (hv : 0 ≤ v) (hv' : v < 1) :
-    (1-v)/(1+v) ≤ exp (-(2*v+2*v^3/3))
+HeightSwitch.bin_error_hi (n k : ℕ) (m p : ℝ) (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  HeightSwitch.ratio n k ≤ Real.exp (-p) * (1 - p ^ 2 / (6 * m) + HeightSwitch.errorPoly p / m ^ 2)
 ```
 
-- `step_lower` · line 1263 · unverified · axioms unavailable
+- `HeightSwitch.bin_error_lo` · line 1351 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step_lower {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1/2) :
-    exp (-(2*v+2*v^3/3)-3*v^5) ≤ (1-v)/(1+v)
+HeightSwitch.bin_error_lo (n k : ℕ) (m p : ℝ) (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  Real.exp (-p) * (1 - p ^ 2 / (6 * m) - HeightSwitch.errorPoly p / m ^ 2) ≤ HeightSwitch.ratio n k
 ```
 
-- `ratio_upper` · line 1274 · unverified · axioms unavailable
+- `HeightSwitch.bin_error` · line 1373 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_upper (n k : ℕ) : ratio n k ≤ exp (-loss (width n) k)
+HeightSwitch.bin_error (n k : ℕ) (m p : ℝ) (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  |HeightSwitch.ratio n k - Real.exp (-p) * (1 - p ^ 2 / (6 * m))| ≤ Real.exp (-p) * (HeightSwitch.errorPoly p / m ^ 2)
 ```
 
-- `fifth` · line 1287 · unverified · axioms unavailable
+- `HeightSwitch.kernel_eq` · line 1384 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fifth (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
-    3*k^6/m^5 + 3*(gap m k)^5 ≤ 3*(k+1)^6/m^5
+HeightSwitch.kernel_eq (n k : ℕ) (m p : ℝ) (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  HeightSwitch.kernel n k = HeightSwitch.ratio n k * (HeightSwitch.pol p + HeightSwitch.lin p / m + 9 / (4 * m ^ 2))
 ```
 
-- `ratio_lower` · line 1296 · unverified · axioms unavailable
+- `HeightSwitch.pol_bound` · line 1393 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_lower (n k : ℕ) (hk : 2*(k:ℝ) ≤ width n) :
-    exp (-loss (width n) k - 3*(k:ℝ)^6/(width n)^5) ≤ ratio n k
+HeightSwitch.pol_bound {p A : ℝ} (hA : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A) :
+  |HeightSwitch.pol p| ≤ 20 * A ^ 2 ∧ |HeightSwitch.lin p| ≤ 20 * A ∧ HeightSwitch.errorPoly p ≤ 20 * A ^ 4
 ```
 
-- `exp_upper` · line 1312 · unverified · axioms unavailable
+- `HeightSwitch.ratio_le` · line 1404 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_upper {d : ℝ} (hd : 0 ≤ d) : exp (-d) ≤ 1-d+d^2
+HeightSwitch.ratio_le (n k : ℕ) {m p : ℝ} (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k) :
+  HeightSwitch.ratio n k ≤ Real.exp (-p)
 ```
 
-- `loss_bounds` · line 1319 · unverified · axioms unavailable
+- `HeightSwitch.ratio_scaled` · line 1410 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma loss_bounds (m : ℝ) (hm : 0 < m) (k : ℕ) :
-    0 ≤ loss m k - qarg m k ∧ loss m k - qarg m k ≤ (qarg m k)^2/(6*m)
+HeightSwitch.ratio_scaled (n k : ℕ) {m p A : ℝ} (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k)
+  (hA : 1 ≤ A) (hp' : p ≤ A) :
+  |m ^ 2 * (HeightSwitch.ratio n k - Real.exp (-p) * (1 - p ^ 2 / (6 * m)))| ≤ Real.exp (-p) * (20 * A ^ 4) ∧
+    |m * (HeightSwitch.ratio n k - Real.exp (-p))| ≤ Real.exp (-p) * (21 * A ^ 4)
 ```
 
-- `bin_error_hi` · line 1335 · unverified · axioms unavailable
+- `HeightSwitch.kernel_bound` · line 1433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_error_hi (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
-    ratio n k ≤ exp (-p) * (1-p^2/(6*m) + errorPoly p/m^2)
+HeightSwitch.kernel_bound (n k : ℕ) {m p A M : ℝ} (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k)
+  (hA : 1 ≤ A) (hp' : p ≤ A) (hM : Real.exp (-p) ≤ M) :
+  |HeightSwitch.kernel n k - (HeightSwitch.leading p + HeightSwitch.corr p / m)| ≤ 1000 * A ^ 6 * M / m ^ 2
 ```
 
-- `bin_error_lo` · line 1351 · unverified · axioms unavailable
+- `HeightSwitch.quad_der` · line 1470 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_error_lo (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
-    exp (-p) * (1-p^2/(6*m) - errorPoly p/m^2) ≤ ratio n k
+HeightSwitch.quad_der (a b c p : ℝ) :
+  HasDerivAt (fun x => Real.exp (-x) * (a * x ^ 2 + b * x + c))
+    (Real.exp (-p) * (-a * p ^ 2 + (2 * a - b) * p + (b - c))) p
 ```
 
-- `bin_error` · line 1373 · unverified · axioms unavailable
+- `HeightSwitch.lead_der1` · line 1479 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_error (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
-    |ratio n k - exp (-p)*(1-p^2/(6*m))| ≤ exp (-p) * (errorPoly p/m^2)
+HeightSwitch.lead_der1 (p : ℝ) : HasDerivAt HeightSwitch.leading (HeightSwitch.lead1 p) p
 ```
 
-- `kernel_eq` · line 1384 · unverified · axioms unavailable
+- `HeightSwitch.lead_der2` · line 1484 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_eq (n k : ℕ) (m p : ℝ) (hm : m = width n) (hp : p = qarg m k) :
-    kernel n k = ratio n k * (pol p + lin p/m + 9/(4*m^2))
+HeightSwitch.lead_der2 (p : ℝ) : HasDerivAt HeightSwitch.lead1 (HeightSwitch.lead2 p) p
 ```
 
-- `pol_bound` · line 1393 · unverified · axioms unavailable
+- `HeightSwitch.lead_der3` · line 1488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pol_bound {p A : ℝ} (hA : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A) :
-    |pol p| ≤ 20*A^2 ∧ |lin p| ≤ 20*A ∧ errorPoly p ≤ 20*A^4
+HeightSwitch.lead_der3 (p : ℝ) : HasDerivAt HeightSwitch.lead2 (HeightSwitch.lead3 p) p
 ```
 
-- `ratio_le` · line 1404 · unverified · axioms unavailable
+- `HeightSwitch.lead_der4` · line 1493 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_le (n k : ℕ) {m p : ℝ} (hm : m = width n) (hp : p = qarg m k) :
-    ratio n k ≤ exp (-p)
+HeightSwitch.lead_der4 (p : ℝ) : HasDerivAt HeightSwitch.lead3 (HeightSwitch.lead4 p) p
 ```
 
-- `ratio_scaled` · line 1410 · unverified · axioms unavailable
+- `HeightSwitch.corr_der1` · line 1497 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_scaled (n k : ℕ) {m p A : ℝ} (hm : m = width n) (hp : p = qarg m k)
-    (hA : 1 ≤ A) (hp' : p ≤ A) :
-    |m^2 * (ratio n k - exp (-p)*(1-p^2/(6*m)))| ≤ exp (-p) * (20*A^4) ∧
-    |m * (ratio n k - exp (-p))| ≤ exp (-p) * (21*A^4)
+HeightSwitch.corr_der1 (p : ℝ) : HasDerivAt HeightSwitch.corr (HeightSwitch.corr1 p) p
 ```
 
-- `kernel_bound` · line 1433 · unverified · axioms unavailable
+- `HeightSwitch.corr_der2` · line 1505 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_bound (n k : ℕ) {m p A M : ℝ} (hm : m = width n) (hp : p = qarg m k)
-    (hA : 1 ≤ A) (hp' : p ≤ A) (hM : exp (-p) ≤ M) :
-    |kernel n k - (leading p + corr p/m)| ≤ 1000*A^6*M/m^2
+HeightSwitch.corr_der2 (p : ℝ) : HasDerivAt HeightSwitch.corr1 (HeightSwitch.corr2 p) p
 ```
 
-- `quad_der` · line 1470 · unverified · axioms unavailable
+- `HeightSwitch.lead_bounds` · line 1513 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma quad_der (a b c p : ℝ) :
-    HasDerivAt (fun x => exp (-x) * (a*x^2+b*x+c))
-      (exp (-p) * (-a*p^2+(2*a-b)*p+(b-c))) p
+HeightSwitch.lead_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A) (he : Real.exp (-p) ≤ M) :
+  |HeightSwitch.lead2 p| ≤ 200 * A ^ 2 * M ∧
+    |HeightSwitch.lead3 p| ≤ 200 * A ^ 2 * M ∧ |HeightSwitch.lead4 p| ≤ 200 * A ^ 2 * M
 ```
 
-- `lead_der1` · line 1479 · unverified · axioms unavailable
+- `HeightSwitch.corr_bounds` · line 1526 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_der1 (p : ℝ) : HasDerivAt leading (lead1 p) p
+HeightSwitch.corr_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A) (he : Real.exp (-p) ≤ M) :
+  |HeightSwitch.corr1 p| ≤ 100 * A ^ 4 * M ∧ |HeightSwitch.corr2 p| ≤ 100 * A ^ 4 * M
 ```
 
-- `lead_der2` · line 1484 · unverified · axioms unavailable
+- `HeightSwitch.center_bound` · line 1540 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_der2 (p : ℝ) : HasDerivAt lead1 (lead2 p) p
+HeightSwitch.center_bound {p z x : ℝ} (hx : x ∈ Set.uIcc z p) : |p - x| ≤ |p - z|
 ```
 
-- `lead_der3` · line 1488 · unverified · axioms unavailable
+- `HeightSwitch.cubic_der` · line 1551 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_der3 (p : ℝ) : HasDerivAt lead2 (lead3 p) p
+HeightSwitch.cubic_der (p t : ℝ) :
+  HasDerivAt (fun x => HeightSwitch.cubic x (p - x)) (HeightSwitch.lead4 t * (p - t) ^ 3 / 6) t
 ```
 
-- `lead_der4` · line 1493 · unverified · axioms unavailable
+- `HeightSwitch.taylor_lead` · line 1561 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_der4 (p : ℝ) : HasDerivAt lead3 (lead4 p) p
+HeightSwitch.taylor_lead {p z F : ℝ} (hF : 0 ≤ F) (hb : ∀ x ∈ Set.uIcc z p, |HeightSwitch.lead4 x| ≤ F) :
+  |HeightSwitch.leading p - HeightSwitch.cubic z (p - z)| ≤ F * (p - z) ^ 4
 ```
 
-- `corr_der1` · line 1497 · unverified · axioms unavailable
+- `HeightSwitch.linear_der` · line 1576 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corr_der1 (p : ℝ) : HasDerivAt corr (corr1 p) p
+HeightSwitch.linear_der (p t : ℝ) :
+  HasDerivAt (fun x => HeightSwitch.corr x + HeightSwitch.corr1 x * (p - x)) (HeightSwitch.corr2 t * (p - t)) t
 ```
 
-- `corr_der2` · line 1505 · unverified · axioms unavailable
+- `HeightSwitch.taylor_corr` · line 1581 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corr_der2 (p : ℝ) : HasDerivAt corr1 (corr2 p) p
+HeightSwitch.taylor_corr {p z F : ℝ} (hF : 0 ≤ F) (hb : ∀ x ∈ Set.uIcc z p, |HeightSwitch.corr2 x| ≤ F) :
+  |HeightSwitch.corr p - (HeightSwitch.corr z + HeightSwitch.corr1 z * (p - z))| ≤ F * (p - z) ^ 2
 ```
 
-- `lead_bounds` · line 1513 · unverified · axioms unavailable
+- `HeightSwitch.kernel_taylor` · line 1592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lead_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A)
-    (he : exp (-p) ≤ M) :
-    |lead2 p| ≤ 200*A^2*M ∧ |lead3 p| ≤ 200*A^2*M ∧ |lead4 p| ≤ 200*A^2*M
+HeightSwitch.kernel_taylor (n k : ℕ) {m p z A M : ℝ} (hm : m = HeightSwitch.width n) (hp : p = HeightSwitch.qarg m ↑k)
+  (hA : 1 ≤ A) (hp' : p ≤ A) (hz : 0 ≤ z) (hz' : z ≤ A) (hM : Real.exp (-p) ≤ M) (hzM : Real.exp (-z) ≤ M)
+  (hd : (p - z) ^ 2 ≤ 4 * A ^ 2 / m) :
+  |HeightSwitch.kernel n k -
+        (HeightSwitch.cubic z (p - z) + (HeightSwitch.corr z + HeightSwitch.corr1 z * (p - z)) / m)| ≤
+    5000 * A ^ 6 * M / m ^ 2
 ```
 
-- `corr_bounds` · line 1526 · unverified · axioms unavailable
+- `HeightSwitch.avg_eq` · line 1629 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma corr_bounds {A M p : ℝ} (ha : 1 ≤ A) (hp : 0 ≤ p) (hp' : p ≤ A)
-    (he : exp (-p) ≤ M) :
-    |corr1 p| ≤ 100*A^4*M ∧ |corr2 p| ≤ 100*A^4*M
+HeightSwitch.avg_eq {z m b c r t : ℝ} (hm : 0 < m) (he : m ^ 2 * c ^ 2 = m * r + t) :
+  (HeightSwitch.approx z m (b / m + c) + HeightSwitch.approx z m (b / m - c)) / 2 - HeightSwitch.localTerm z m b r =
+    (HeightSwitch.lead2 z * (b ^ 2 + t) / 2 + HeightSwitch.lead3 z * b * (b ^ 2 / m + 3 * m * c ^ 2) / 6 +
+        HeightSwitch.corr1 z * b) /
+      m ^ 2
 ```
 
-- `center_bound` · line 1540 · unverified · axioms unavailable
+- `HeightSwitch.avg_bound` · line 1636 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma center_bound {p z x : ℝ} (hx : x ∈ Set.uIcc z p) : |p-x| ≤ |p-z|
+HeightSwitch.avg_bound {z m b c r t A M : ℝ} (hm : 1 ≤ m) (he : m ^ 2 * c ^ 2 = m * r + t) (ha : 1 ≤ A) (hz : 0 ≤ z)
+  (hz' : z ≤ A) (hM : Real.exp (-z) ≤ M) (hb : |b| ≤ A) (hc : m * c ^ 2 ≤ A ^ 2) (ht : |t| ≤ A ^ 2) :
+  |(HeightSwitch.approx z m (b / m + c) + HeightSwitch.approx z m (b / m - c)) / 2 - HeightSwitch.localTerm z m b r| ≤
+    1000 * A ^ 6 * M / m ^ 2
 ```
 
-- `cubic_der` · line 1551 · unverified · axioms unavailable
+- `HeightSwitch.Window.sl` · line 1666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cubic_der (p t : ℝ) :
-    HasDerivAt (fun x => cubic x (p-x)) (lead4 t*(p-t)^3/6) t
+HeightSwitch.Window.sl {s m L : ℝ} (self : HeightSwitch.Window s m L) : 2 ≤ s
 ```
 
-- `taylor_lead` · line 1561 · unverified · axioms unavailable
+- `HeightSwitch.Window.sr` · line 1667 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma taylor_lead {p z F : ℝ} (hF : 0 ≤ F)
-    (hb : ∀ x ∈ Set.uIcc z p, |lead4 x| ≤ F) :
-    |leading p - cubic z (p-z)| ≤ F*(p-z)^4
+HeightSwitch.Window.sr {s m L : ℝ} (self : HeightSwitch.Window s m L) : s ≤ 3
 ```
 
-- `linear_der` · line 1576 · unverified · axioms unavailable
+- `HeightSwitch.Window.ml` · line 1668 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma linear_der (p t : ℝ) :
-    HasDerivAt (fun x => corr x + corr1 x*(p-x)) (corr2 t*(p-t)) t
+HeightSwitch.Window.ml {s m L : ℝ} (self : HeightSwitch.Window s m L) : 25 ≤ m
 ```
 
-- `taylor_corr` · line 1581 · unverified · axioms unavailable
+- `HeightSwitch.Window.ll` · line 1669 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma taylor_corr {p z F : ℝ} (hF : 0 ≤ F) (hb : ∀ x ∈ Set.uIcc z p, |corr2 x| ≤ F) :
-    |corr p - (corr z + corr1 z*(p-z))| ≤ F*(p-z)^2
+HeightSwitch.Window.ll {s m L : ℝ} (self : HeightSwitch.Window s m L) : 0 ≤ L
 ```
 
-- `kernel_taylor` · line 1592 · unverified · axioms unavailable
+- `HeightSwitch.Window.near` · line 1670 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_taylor (n k : ℕ) {m p z A M : ℝ} (hm : m = width n) (hp : p = qarg m k)
-    (hA : 1 ≤ A) (hp' : p ≤ A) (hz : 0 ≤ z) (hz' : z ≤ A)
-    (hM : exp (-p) ≤ M) (hzM : exp (-z) ≤ M) (hd : (p-z)^2 ≤ 4*A^2/m) :
-    |kernel n k - (cubic z (p-z) + (corr z + corr1 z*(p-z))/m)| ≤ 5000*A^6*M/m^2
+HeightSwitch.Window.near {s m L : ℝ} (self : HeightSwitch.Window s m L) : |L ^ 2 - s * m| ≤ 8
 ```
 
-- `avg_eq` · line 1629 · unverified · axioms unavailable
+- `HeightSwitch.Window.square` · line 1679 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma avg_eq {z m b c r t : ℝ} (hm : 0 < m) (he : m^2*c^2 = m*r + t) :
-    (approx z m (b/m+c) + approx z m (b/m-c))/2 - localTerm z m b r =
-    (lead2 z * (b^2+t)/2 + lead3 z * b * (b^2/m + 3*m*c^2)/6 + corr1 z*b)/m^2
+HeightSwitch.Window.square {s m L : ℝ} (h : HeightSwitch.Window s m L) : 2 * m - 8 ≤ L ^ 2 ∧ L ^ 2 ≤ 4 * m ∧ 1 ≤ L
 ```
 
-- `avg_bound` · line 1636 · unverified · axioms unavailable
+- `HeightSwitch.radius_ge` · line 1685 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma avg_bound {z m b c r t A M : ℝ} (hm : 1 ≤ m) (he : m^2*c^2 = m*r+t)
-    (ha : 1 ≤ A) (hz : 0 ≤ z) (hz' : z ≤ A) (hM : exp (-z) ≤ M)
-    (hb : |b| ≤ A) (hc : m*c^2 ≤ A^2) (ht : |t| ≤ A^2) :
-    |(approx z m (b/m+c) + approx z m (b/m-c))/2 - localTerm z m b r| ≤
-      1000*A^6*M/m^2
+HeightSwitch.radius_ge {a : ℝ} (ha : 1 ≤ a) : 1 ≤ HeightSwitch.radius a
 ```
 
-- `Window.square` · line 1679 · unverified · axioms unavailable
+- `HeightSwitch.center_range` · line 1687 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Window.square (h : Window s m L) :
-    2*m-8 ≤ L^2 ∧ L^2 ≤ 4*m ∧ 1 ≤ L
+HeightSwitch.center_range {s m L a : ℝ} (h : HeightSwitch.Window s m L) (_ha : 1 ≤ a) :
+  0 ≤ a ^ 2 * s ∧ a ^ 2 * s ≤ HeightSwitch.radius a ∧ Real.exp (-(a ^ 2 * s)) ≤ HeightSwitch.weight a
 ```
 
-- `radius_ge` · line 1685 · unverified · axioms unavailable
+- `HeightSwitch.arg_range` · line 1695 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma radius_ge (ha : 1 ≤ a) : 1 ≤ radius a
+HeightSwitch.arg_range {s m L a r : ℝ} (h : HeightSwitch.Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  a ^ 2 ≤ HeightSwitch.qarg m (a * L + r) ∧ HeightSwitch.qarg m (a * L + r) ≤ HeightSwitch.radius a
 ```
 
-- `center_range` · line 1687 · unverified · axioms unavailable
+- `HeightSwitch.geom_bounds` · line 1713 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma center_range (h : Window s m L) (_ha : 1 ≤ a) :
-    0 ≤ a^2*s ∧ a^2*s ≤ radius a ∧ exp (-(a^2*s)) ≤ weight a
+HeightSwitch.geom_bounds {s m L a r : ℝ} (h : HeightSwitch.Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  |HeightSwitch.drift s m L a r| ≤ HeightSwitch.radius a ∧
+    m * HeightSwitch.tilt m L a r ^ 2 ≤ HeightSwitch.radius a ^ 2 ∧
+      |4 * a ^ 2 * (L ^ 2 - s * m) * r ^ 2| ≤ HeightSwitch.radius a ^ 2
 ```
 
-- `arg_range` · line 1695 · unverified · axioms unavailable
+- `HeightSwitch.deviation` · line 1733 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma arg_range (h : Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
-    a^2 ≤ qarg m (a*L+r) ∧ qarg m (a*L+r) ≤ radius a
+HeightSwitch.deviation {s m L a r : ℝ} (h : HeightSwitch.Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  (HeightSwitch.drift s m L a r / m + HeightSwitch.tilt m L a r) ^ 2 ≤ 4 * HeightSwitch.radius a ^ 2 / m
 ```
 
-- `geom_bounds` · line 1713 · unverified · axioms unavailable
+- `HeightSwitch.kernel_window` · line 1746 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma geom_bounds (h : Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
-    |drift s m L a r| ≤ radius a ∧ m*(tilt m L a r)^2 ≤ (radius a)^2 ∧
-    |4*a^2*(L^2-s*m)*r^2| ≤ (radius a)^2
+HeightSwitch.kernel_window {s m L a r : ℝ} {n k : ℕ} (hm : m = HeightSwitch.width n) (h : HeightSwitch.Window s m L)
+  (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : ↑k = a * L + r) :
+  |HeightSwitch.kernel n k -
+        HeightSwitch.approx (a ^ 2 * s) m (HeightSwitch.drift s m L a r / m + HeightSwitch.tilt m L a r)| ≤
+    5000 * HeightSwitch.radius a ^ 6 * HeightSwitch.weight a / m ^ 2
 ```
 
-- `deviation` · line 1733 · unverified · axioms unavailable
+- `HeightSwitch.pair_estimate` · line 1763 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma deviation (h : Window s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
-    (drift s m L a r/m + tilt m L a r)^2 ≤ 4*(radius a)^2/m
+HeightSwitch.pair_estimate {s m L a r : ℝ} {n k l : ℕ} (hm : m = HeightSwitch.width n) (h : HeightSwitch.Window s m L)
+  (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : ↑k = a * L + r) (hl : ↑l = a * L - r) :
+  |(HeightSwitch.kernel n k + HeightSwitch.kernel n l) / 2 - HeightSwitch.localApprox s m L a r| ≤
+    6000 * HeightSwitch.radius a ^ 6 * HeightSwitch.weight a / m ^ 2
 ```
 
-- `kernel_window` · line 1746 · unverified · axioms unavailable
+- `HeightSwitch.offset_ge` · line 1786 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_window {n k : ℕ} (hm : m = width n) (h : Window s m L)
-    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) :
-    |kernel n k - approx (a^2*s) m (drift s m L a r/m + tilt m L a r)| ≤
-      5000*(radius a)^6*weight a/m^2
+HeightSwitch.offset_ge (h j u v : ℕ) (hv : v ∈ range (j + 1)) : v ≤ (j + 1) * (h + 2) + u
 ```
 
-- `pair_estimate` · line 1763 · unverified · axioms unavailable
+- `HeightSwitch.offset_cast` · line 1792 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pair_estimate {n k l : ℕ} (hm : m = width n) (h : Window s m L)
-    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
-    |(kernel n k + kernel n l)/2 - localApprox s m L a r| ≤
-      6000*(radius a)^6*weight a/m^2
+HeightSwitch.offset_cast (h j u v : ℕ) (hv : v ∈ range (j + 1)) :
+  ↑(HeightSwitch.offset h j u v) = (↑j + 1) * (↑h + 2) + (↑u - ↑v)
 ```
 
-- `offset_ge` · line 1786 · unverified · axioms unavailable
+- `HeightSwitch.block_sum` · line 1805 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma offset_ge (h j u v : ℕ) (hv : v ∈ range (j+1)) :
-    v ≤ (j+1)*(h+2)+u
+HeightSwitch.block_sum (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+  HasSum (HeightSwitch.block n h) (HeightSwitch.comparison n h)
 ```
 
-- `offset_cast` · line 1792 · unverified · axioms unavailable
+- `HeightSwitch.block_avg` · line 1822 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma offset_cast (h j u v : ℕ) (hv : v ∈ range (j+1)) :
-    (offset h j u v : ℝ) = ((j:ℝ)+1)*(h+2)+((u:ℝ)-v)
+HeightSwitch.block_avg (n h j : ℕ) :
+  HeightSwitch.block n h j =
+    ∑ u ∈ range (j + 1),
+      ∑ v ∈ range (j + 1),
+        (HeightSwitch.kernel n (HeightSwitch.offset h j u v) + HeightSwitch.kernel n (HeightSwitch.offset h j v u)) / 2
 ```
 
-- `block_sum` · line 1805 · unverified · axioms unavailable
+- `HeightSwitch.sum_first` · line 1831 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_sum (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
-    HasSum (block n h) (comparison n h)
+HeightSwitch.sum_first (n : ℕ) : ∑ i ∈ range n, ↑i = ↑n * (↑n - 1) / 2
 ```
 
-- `block_avg` · line 1822 · unverified · axioms unavailable
+- `HeightSwitch.sum_square` · line 1836 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_avg (n h j : ℕ) :
-    block n h j =
-    ∑ u ∈ range (j+1), ∑ v ∈ range (j+1),
-      (kernel n (offset h j u v) + kernel n (offset h j v u))/2
+HeightSwitch.sum_square (n : ℕ) : ∑ i ∈ range n, ↑i ^ 2 = ↑n * (↑n - 1) * (2 * ↑n - 1) / 6
 ```
 
-- `sum_first` · line 1831 · unverified · axioms unavailable
+- `HeightSwitch.moment` · line 1842 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_first (n : ℕ) : ∑ i ∈ range n, (i : ℝ) = n*(n-1 : ℝ)/2
+HeightSwitch.moment (n : ℕ) : ∑ u ∈ range n, ∑ v ∈ range n, (↑u - ↑v) ^ 2 = ↑n ^ 2 * (↑n ^ 2 - 1) / 6
 ```
 
-- `sum_square` · line 1836 · unverified · axioms unavailable
+- `HeightSwitch.sum_local` · line 1855 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_square (n : ℕ) :
-    ∑ i ∈ range n, (i : ℝ)^2 = n*(n-1 : ℝ)*(2*n-1)/6
+HeightSwitch.sum_local (s m L : ℝ) (j : ℕ) :
+  ∑ u ∈ range j, ∑ v ∈ range j, HeightSwitch.localApprox s m L (↑j) (↑u - ↑v) = HeightSwitch.model s m L ↑j
 ```
 
-- `moment` · line 1842 · unverified · axioms unavailable
+- `HeightSwitch.block_estimate` · line 1870 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma moment (n : ℕ) :
-    ∑ u ∈ range n, ∑ v ∈ range n, ((u:ℝ)-v)^2 = (n:ℝ)^2*((n:ℝ)^2-1)/6
+HeightSwitch.block_estimate {s : ℝ} {n h j : ℕ} (hw : HeightSwitch.Window s (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.block n h j - HeightSwitch.model s (HeightSwitch.width n) (↑h + 2) (↑j + 1)| ≤
+    HeightSwitch.cost (↑j + 1) / HeightSwitch.width n ^ 2
 ```
 
-- `sum_local` · line 1855 · unverified · axioms unavailable
+- `HeightSwitch.error_pos` · line 1904 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sum_local (s m L : ℝ) (j : ℕ) :
-    ∑ u ∈ range j, ∑ v ∈ range j, localApprox s m L j ((u:ℝ)-v) =
-      model s m L j
+HeightSwitch.error_pos : 0 < HeightSwitch.errorConstant
 ```
 
-- `block_estimate` · line 1870 · unverified · axioms unavailable
+- `HeightSwitch.cost_sum` · line 1909 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_estimate {n h j : ℕ} (hw : Window s (width n) (h+2)) :
-    |block n h j - model s (width n) (h+2) (j+1)| ≤ cost (j+1)/(width n)^2
+HeightSwitch.cost_sum : HasSum (fun j => HeightSwitch.cost (↑j + 1)) HeightSwitch.errorConstant
 ```
 
-- `error_pos` · line 1904 · unverified · axioms unavailable
+- `HeightSwitch.bias_sum` · line 1916 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma error_pos : 0 < errorConstant
+HeightSwitch.bias_sum {s : ℝ} (hs : 0 < s) :
+  HasSum (fun j => HeightSwitch.constantTerm s (↑j + 1)) (HeightSwitch.bias s)
 ```
 
-- `cost_sum` · line 1909 · unverified · axioms unavailable
+- `HeightSwitch.slope_sum` · line 1926 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cost_sum :
-    HasSum (fun j : ℕ => cost ((j:ℝ)+1)) errorConstant
+HeightSwitch.slope_sum {s : ℝ} (hs : 0 < s) :
+  HasSum (fun j => HeightSwitch.slopeTerm s (↑j + 1)) (-HeightSwitch.curvature s)
 ```
 
-- `bias_sum` · line 1916 · unverified · axioms unavailable
+- `HeightSwitch.base_sum` · line 1935 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bias_sum (hs : 0 < s) : HasSum (fun j : ℕ => constantTerm s ((j:ℝ)+1)) (bias s)
+HeightSwitch.base_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HasSum (fun j => HeightSwitch.baseTerm (K ^ 2) (↑j + 1)) 0
 ```
 
-- `slope_sum` · line 1926 · unverified · axioms unavailable
+- `HeightSwitch.model_sum` · line 1949 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_sum (hs : 0 < s) :
-    HasSum (fun j : ℕ => slopeTerm s ((j:ℝ)+1)) (-curvature s)
+HeightSwitch.model_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (m L : ℝ) :
+  HasSum (fun j => HeightSwitch.model (K ^ 2) m L (↑j + 1))
+    ((-HeightSwitch.curvature (K ^ 2) * (L ^ 2 - K ^ 2 * m) + HeightSwitch.bias (K ^ 2)) / m)
 ```
 
-- `base_sum` · line 1935 · unverified · axioms unavailable
+- `HeightSwitch.scale_bounds` · line 1959 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    HasSum (fun j : ℕ => baseTerm (K^2) ((j:ℝ)+1)) 0
+HeightSwitch.scale_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) : 2 ≤ K ^ 2 ∧ K ^ 2 ≤ 3
 ```
 
-- `model_sum` · line 1949 · unverified · axioms unavailable
+- `HeightSwitch.scale_curv` · line 1964 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma model_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (m L : ℝ) :
-    HasSum (fun j : ℕ => model (K^2) m L ((j:ℝ)+1))
-      ((-curvature (K^2)*(L^2-K^2*m) + bias (K^2))/m)
+HeightSwitch.scale_curv {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.curvature (K ^ 2) < 0
 ```
 
-- `scale_bounds` · line 1959 · unverified · axioms unavailable
+- `HeightSwitch.shift_formula` · line 1968 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    2 ≤ K^2 ∧ K^2 ≤ 3
+HeightSwitch.shift_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) :
+  -HeightSwitch.curvature (K ^ 2) * HeightSwitch.residual (K ^ 2) n h =
+    -HeightSwitch.curvature (K ^ 2) * ((↑h + 2) ^ 2 - K ^ 2 * HeightSwitch.width n) + HeightSwitch.bias (K ^ 2)
 ```
 
-- `scale_curv` · line 1964 · unverified · axioms unavailable
+- `HeightSwitch.comparison_expansion` · line 1977 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_curv {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    curvature (K^2) < 0
+HeightSwitch.comparison_expansion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Window (K ^ 2) (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.comparison n h -
+        -HeightSwitch.curvature (K ^ 2) * HeightSwitch.residual (K ^ 2) n h / HeightSwitch.width n| ≤
+    HeightSwitch.errorConstant / HeightSwitch.width n ^ 2
 ```
 
-- `shift_formula` · line 1968 · unverified · axioms unavailable
+- `HeightSwitch.comparison_sign` · line 1991 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) :
-    -curvature (K^2) * residual (K^2) n h =
-    -curvature (K^2) * (((h:ℝ)+2)^2 - K^2*width n) + bias (K^2)
+HeightSwitch.comparison_sign (n h : ℕ) :
+  HeightSwitch.comparison n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `comparison_expansion` · line 1977 · unverified · axioms unavailable
+- `HeightSwitch.outside_error` · line 2001 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem comparison_expansion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Window (K^2) (width n) (h+2)) :
-    |comparison n h - (-curvature (K^2) * residual (K^2) n h)/width n| ≤
-      errorConstant/(width n)^2
+HeightSwitch.outside_error {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Window (K ^ 2) (HeightSwitch.width n) (↑h + 2))
+  (hsep :
+    HeightSwitch.errorConstant <
+      -HeightSwitch.curvature (K ^ 2) * |HeightSwitch.residual (K ^ 2) n h| * HeightSwitch.width n) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `comparison_sign` · line 1991 · unverified · axioms unavailable
+- `HeightSwitch.exp_eight` · line 2018 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma comparison_sign (n h : ℕ) : comparison n h < 0 ↔
-    dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.exp_eight : 2900 ≤ Real.exp 8
 ```
 
-- `outside_error` · line 2001 · unverified · axioms unavailable
+- `HeightSwitch.exp_large` · line 2024 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem outside_error {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Window (K^2) (width n) (h+2))
-    (hsep : errorConstant < -curvature (K^2) * |residual (K^2) n h| * width n) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.exp_large : 1200000000 ≤ Real.exp 21
 ```
 
-- `exp_eight` · line 2018 · unverified · axioms unavailable
+- `HeightSwitch.two_bound` · line 2030 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_eight : 2900 ≤ exp 8
+HeightSwitch.two_bound {s : ℝ} (hs : 8 / 3 ≤ s) : Real.exp (-(2 ^ 2 * s)) ≤ Real.exp (-s) / 2900
 ```
 
-- `exp_large` · line 2024 · unverified · axioms unavailable
+- `HeightSwitch.tail_power` · line 2036 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_large : 1200000000 ≤ exp 21
+HeightSwitch.tail_power {s : ℝ} (hs : 8 / 3 ≤ s) (j : ℕ) :
+  (↑j + 3) ^ 10 * Real.exp (-((↑j + 3) ^ 2 * s)) ≤ Real.exp (-s) / 20000 * (1 / 2) ^ j
 ```
 
-- `two_bound` · line 2030 · unverified · axioms unavailable
+- `HeightSwitch.three_tail` · line 2064 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_bound {s : ℝ} (hs : 8/3 ≤ s) :
-    exp (-(2^2*s)) ≤ exp (-s)/2900
+HeightSwitch.three_tail {s c S : ℝ} (hs : 8 / 3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ) (hf : HasSum (fun j => f (↑j + 1)) S)
+  (hb : ∀ (a : ℝ), 3 ≤ a → |f a| ≤ c * (a ^ 10 * Real.exp (-(a ^ 2 * s)))) :
+  |S - (f 1 + f 2)| ≤ c * Real.exp (-s) / 10000
 ```
 
-- `tail_power` · line 2036 · unverified · axioms unavailable
+- `HeightSwitch.base_general` · line 2088 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tail_power {s : ℝ} (hs : 8/3 ≤ s) (j : ℕ) :
-    ((j:ℝ)+3)^10 * exp (-(((j:ℝ)+3)^2*s)) ≤ exp (-s)/20000 * (1/2)^j
+HeightSwitch.base_general {x : ℝ} (hx : 0 < x) :
+  HasSum (fun j => HeightSwitch.baseTerm (x ^ 2) (↑j + 1)) (-deriv heightDensity x)
 ```
 
-- `three_tail` · line 2064 · unverified · axioms unavailable
+- `HeightSwitch.base_small` · line 2099 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma three_tail {s c S : ℝ} (hs : 8/3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ)
-    (hf : HasSum (fun j : ℕ => f (j+1)) S)
-    (hb : ∀ a : ℝ, 3 ≤ a → |f a| ≤ c*(a^10 * exp (-(a^2*s)))) :
-    |S - (f 1 + f 2)| ≤ c * exp (-s)/10000
+HeightSwitch.base_small : 0 < deriv heightDensity √(8 / 3)
 ```
 
-- `base_general` · line 2088 · unverified · axioms unavailable
+- `HeightSwitch.scale_refined` · line 2117 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_general {x : ℝ} (hx : 0 < x) :
-    HasSum (fun j : ℕ => baseTerm (x^2) ((j:ℝ)+1)) (-deriv heightDensity x)
+HeightSwitch.scale_refined {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  8 / 3 ≤ K ^ 2 ∧ K ^ 2 ≤ 11 / 4
 ```
 
-- `base_small` · line 2099 · unverified · axioms unavailable
+- `HeightSwitch.test_eq` · line 2146 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_small : 0 < deriv heightDensity (√(8/3))
+HeightSwitch.test_eq (s q a : ℝ) :
+  HeightSwitch.correctionTest s q a = HeightSwitch.polyTest s q a * Real.exp (-(a ^ 2 * s))
 ```
 
-- `scale_refined` · line 2117 · unverified · axioms unavailable
+- `HeightSwitch.poly_bound` · line 2151 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scale_refined {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    8/3 ≤ K^2 ∧ K^2 ≤ 11/4
+HeightSwitch.poly_bound {s q a : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) (ha : 3 ≤ a) :
+  |HeightSwitch.polyTest s q a| ≤ 1000 * a ^ 10
 ```
 
-- `test_eq` · line 2146 · unverified · axioms unavailable
+- `HeightSwitch.test_bounds` · line 2187 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_eq (s q a : ℝ) :
-    correctionTest s q a = polyTest s q a * exp (-(a^2*s))
+HeightSwitch.test_bounds {s : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) :
+  4 ≤ HeightSwitch.polyTest s 3 1 ∧
+    0 ≤ HeightSwitch.polyTest s 3 2 ∧ HeightSwitch.polyTest s 4 1 ≤ -4 ∧ HeightSwitch.polyTest s 4 2 ≤ 7000
 ```
 
-- `poly_bound` · line 2151 · unverified · axioms unavailable
+- `HeightSwitch.test_tail` · line 2201 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma poly_bound {s q a : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4)
-    (hq : 3 ≤ q) (hq' : q ≤ 4) (ha : 3 ≤ a) :
-    |polyTest s q a| ≤ 1000*a^10
+HeightSwitch.test_tail {s q : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+  |-HeightSwitch.curvature s * (HeightSwitch.shiftQ s - q) -
+        (HeightSwitch.polyTest s q 1 * Real.exp (-s) + HeightSwitch.polyTest s q 2 * Real.exp (-(2 ^ 2 * s)))| ≤
+    1000 * Real.exp (-s) / 10000
 ```
 
-- `test_bounds` · line 2187 · unverified · axioms unavailable
+- `HeightSwitch.shift_range` · line 2217 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_bounds {s : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
-    4 ≤ polyTest s 3 1 ∧ 0 ≤ polyTest s 3 2 ∧
-    polyTest s 4 1 ≤ -4 ∧ polyTest s 4 2 ≤ 7000
+HeightSwitch.shift_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  3 ≤ HeightSwitch.shiftQ (K ^ 2) ∧ HeightSwitch.shiftQ (K ^ 2) ≤ 4
 ```
 
-- `test_tail` · line 2201 · unverified · axioms unavailable
+- `HeightSwitch.boundary_window` · line 2244 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_tail {s q : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4)
-    (hq : 3 ≤ q) (hq' : q ≤ 4) :
-    |(-curvature s)*(shiftQ s - q) -
-      (polyTest s q 1 * exp (-s) + polyTest s q 2 * exp (-(2^2*s)))| ≤
-      1000 * exp (-s)/10000
+HeightSwitch.boundary_window {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn :
+    n = HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ∨
+      n + 1 = HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h)
+  (hn' : 25 ≤ HeightSwitch.width n) : HeightSwitch.Window (K ^ 2) (HeightSwitch.width n) (↑h + 2)
 ```
 
-- `shift_range` · line 2217 · unverified · axioms unavailable
+- `HeightSwitch.near_iff` · line 2260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shift_range {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    3 ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ 4
+HeightSwitch.near_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.CloseChecks (K ^ 2) ↔ HeightSwitch.Switches (HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)))
 ```
 
-- `boundary_window` · line 2244 · unverified · axioms unavailable
+- `HeightSwitch.reduction` · line 2281 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_window {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h)
-    (hn : n = boundary (K^2) (shiftQ (K^2)) h ∨ n+1 = boundary (K^2) (shiftQ (K^2)) h)
-    (hn' : 25 ≤ width n) : Window (K^2) (width n) (h+2)
+HeightSwitch.reduction {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.CloseChecks (K ^ 2) ↔
+    ∀ (n : ℕ),
+      1 ≤ n →
+        0 ≤ K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) ∧
+          ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2)) - 1⌋
 ```
 
-- `near_iff` · line 2260 · unverified · axioms unavailable
+- `HeightSwitch.from_close` · line 2289 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma near_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    CloseChecks (K^2) ↔ Switches (boundary (K^2) (shiftQ (K^2)))
+HeightSwitch.from_close
+  (ht : ∀ (K : ℝ), 0 < K → IsMaxOn heightDensity (Set.Ioi 0) K → HeightSwitch.CloseChecks (K ^ 2)) :
+  ∃ K q r,
+    K ∈ Set.Ioi 0 ∧
+      IsMaxOn heightDensity (Set.Ioi 0) K ∧
+        ∀ (n : ℕ), 1 ≤ n → 0 ≤ K ^ 2 * ↑n + q ∧ ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + q) + r⌋
 ```
 
-- `reduction` · line 2281 · unverified · axioms unavailable
+- `HeightSwitch.wave_positive` · line 2302 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduction {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    CloseChecks (K^2) ↔
-    ∀ n : ℕ, 1 ≤ n → 0 ≤ K^2*n + shiftQ (K^2) ∧
-      (modalHeight n : ℤ) = ⌊Real.sqrt (K^2*n + shiftQ (K^2)) - 1⌋
+HeightSwitch.wave_positive (h i : ℕ) (hi : 0 < i) (hi' : i ≤ h + 1) : 0 < HeightSwitch.wave h i
 ```
 
-- `from_close` · line 2289 · unverified · axioms unavailable
+- `HeightSwitch.wave_zero` · line 2308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem from_close (ht : ∀ K : ℝ, 0 < K → IsMaxOn heightDensity (Set.Ioi 0) K →
-    CloseChecks (K^2)) :
-    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
-      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
-        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋
+HeightSwitch.wave_zero (h : ℕ) : HeightSwitch.wave h 0 = 0
 ```
 
-- `wave_positive` · line 2302 · unverified · axioms unavailable
+- `HeightSwitch.wave_end` · line 2310 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma wave_positive (h i : ℕ) (hi : 0 < i) (hi' : i ≤ h+1) : 0 < wave h i
+HeightSwitch.wave_end (h : ℕ) : HeightSwitch.wave h (h + 2) = 0
 ```
 
-- `wave_zero` · line 2308 · unverified · axioms unavailable
+- `HeightSwitch.rate_pos` · line 2316 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma wave_zero (h : ℕ) : wave h 0 = 0
+HeightSwitch.rate_pos (h : ℕ) (hh : 1 ≤ h) : 0 < HeightSwitch.rate h
 ```
 
-- `wave_end` · line 2310 · unverified · axioms unavailable
+- `HeightSwitch.rate_lt` · line 2324 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma wave_end (h : ℕ) : wave h (h+2) = 0
+HeightSwitch.rate_lt (h : ℕ) : HeightSwitch.rate h < HeightSwitch.rate (h + 1)
 ```
 
-- `rate_pos` · line 2316 · unverified · axioms unavailable
+- `HeightSwitch.wave_step` · line 2332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rate_pos (h : ℕ) (hh : 1 ≤ h) : 0 < rate h
+HeightSwitch.wave_step (h i : ℕ) (hi : 0 < i) :
+  HeightSwitch.wave h (i - 1) + HeightSwitch.wave h (i + 1) = HeightSwitch.rate h * HeightSwitch.wave h i
 ```
 
-- `rate_lt` · line 2324 · unverified · axioms unavailable
+- `HeightSwitch.W_reach` · line 2340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rate_lt (h : ℕ) : rate h < rate (h+1)
+HeightSwitch.W_reach (h t i : ℕ) (hh : 1 ≤ h) (hi : 0 < i) (hi' : i ≤ h + 1) (ht : i ≤ t + 1)
+  (hp : i % 2 = (t + 1) % 2) : 0 < HeightSwitch.W h t i
 ```
 
-- `wave_step` · line 2332 · unverified · axioms unavailable
+- `HeightSwitch.W_upper` · line 2350 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma wave_step (h i : ℕ) (hi : 0 < i) :
-    wave h (i-1) + wave h (i+1) = rate h * wave h i
+HeightSwitch.W_upper (h t i : ℕ) (hi : i ≤ h + 2) :
+  ↑(HeightSwitch.W h t i) * HeightSwitch.wave h 1 ≤ HeightSwitch.rate h ^ t * HeightSwitch.wave h i
 ```
 
-- `W_reach` · line 2340 · unverified · axioms unavailable
+- `HeightSwitch.W_lower` · line 2370 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_reach (h t i : ℕ) (hh : 1 ≤ h) (hi : 0 < i) (hi' : i ≤ h+1)
-    (ht : i ≤ t+1) (hp : i%2 = (t+1)%2) : 0 < W h t i
+HeightSwitch.W_lower (h t i : ℕ) (hh : 1 ≤ h) (hi : i ≤ h + 2) (hp : i % 2 = (t + 1) % 2) :
+  HeightSwitch.rate h ^ t * HeightSwitch.wave h i ≤ ↑(HeightSwitch.W h (2 * h + t) i)
 ```
 
-- `W_upper` · line 2350 · unverified · axioms unavailable
+- `HeightSwitch.W_return_upper` · line 2386 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_upper (h t i : ℕ) (hi : i ≤ h+2) :
-    (W h t i : ℝ)*wave h 1 ≤ rate h ^ t * wave h i
+HeightSwitch.W_return_upper (h t : ℕ) : ↑(HeightSwitch.W h t 1) ≤ HeightSwitch.rate h ^ t
 ```
 
-- `W_lower` · line 2370 · unverified · axioms unavailable
+- `HeightSwitch.W_growth` · line 2389 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_lower (h t i : ℕ) (hh : 1 ≤ h) (hi : i ≤ h+2) (hp : i%2 = (t+1)%2) :
-    rate h ^ t * wave h i ≤ (W h (2*h+t) i : ℝ)
+HeightSwitch.W_growth (h : ℕ) (hh : 1 ≤ h) :
+  ∃ n, h < n ∧ HeightSwitch.W h (2 * n) 1 * 2 < HeightSwitch.W (h + 1) (2 * n) 1
 ```
 
-- `W_return_upper` · line 2386 · unverified · axioms unavailable
+- `HeightSwitch.eventually_win` · line 2405 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_return_upper (h t : ℕ) : (W h t 1 : ℝ) ≤ rate h ^ t
+HeightSwitch.eventually_win (h : ℕ) (hh : 1 ≤ h) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `W_growth` · line 2389 · unverified · axioms unavailable
+- `HeightSwitch.mode_unbounded` · line 2416 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_growth (h : ℕ) (hh : 1 ≤ h) : ∃ n : ℕ, h < n ∧ W h (2*n) 1 * 2 < W (h+1) (2*n) 1
+HeightSwitch.mode_unbounded : Filter.Tendsto modalHeight Filter.atTop Filter.atTop
 ```
 
-- `eventually_win` · line 2405 · unverified · axioms unavailable
+- `HeightSwitch.stable_sign` · line 2427 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eventually_win (h : ℕ) (hh : 1 ≤ h) :
-    ∀ᶠ n : ℕ in atTop, dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.stable_sign {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    ∀ (n : ℕ),
+      h < n →
+        ε ≤ |HeightSwitch.residual (K ^ 2) n h| →
+          |HeightSwitch.residual (K ^ 2) n h| ≤ 3 →
+            (dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.residual (K ^ 2) n h ≤ 0)
 ```
 
-- `mode_unbounded` · line 2416 · unverified · axioms unavailable
+- `HeightSwitch.wide_boundary` · line 2458 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_unbounded : Tendsto modalHeight atTop atTop
+HeightSwitch.wide_boundary {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq : q ≤ 5) {h : ℕ} (hh : 2 ≤ h) :
+  h + 1 < HeightSwitch.boundary s q h
 ```
 
-- `stable_sign` · line 2428 · unverified · axioms unavailable
+- `HeightSwitch.straddle` · line 2464 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma stable_sign {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hε : 0 < ε) :
-    ∀ᶠ h : ℕ in atTop, ∀ n : ℕ, h < n →
-      ε ≤ |residual (K^2) n h| → |residual (K^2) n h| ≤ 3 →
-      (dyckHeightCount n h < dyckHeightCount n (h+1) ↔ residual (K^2) n h ≤ 0)
+HeightSwitch.straddle {s q : ℝ} (hs : 0 < s) (h : ℕ) (hf : 1 ≤ HeightSwitch.boundary s q h) :
+  s * (↑(HeightSwitch.boundary s q h) - 1) + q < (↑h + 2) ^ 2 ∧ (↑h + 2) ^ 2 ≤ s * ↑(HeightSwitch.boundary s q h) + q
 ```
 
-- `wide_boundary` · line 2458 · unverified · axioms unavailable
+- `HeightSwitch.stable_comparisons` · line 2471 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma wide_boundary {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq : q ≤ 5)
-    {h : ℕ} (hh : 2 ≤ h) : h+1 < boundary s q h
+HeightSwitch.stable_comparisons {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε)
+  (hε' : ε ≤ 1 / 4) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    ∀ (n : ℕ),
+      h < n →
+        (HeightSwitch.residual (K ^ 2) n h ≤ -ε → dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+          (ε < HeightSwitch.residual (K ^ 2) n h → dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `straddle` · line 2464 · unverified · axioms unavailable
+- `HeightSwitch.mode_straddles` · line 2521 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma straddle {s q : ℝ} (hs : 0 < s) (h : ℕ) (hf : 1 ≤ boundary s q h) :
-    s*((boundary s q h : ℝ)-1)+q < ((h:ℝ)+2)^2 ∧
-      ((h:ℝ)+2)^2 ≤ s*boundary s q h+q
+HeightSwitch.mode_straddles {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    (↑(modalHeight n) + 1) ^ 2 ≤ K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) + ε ∧
+      K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) - ε < (↑(modalHeight n) + 2) ^ 2
 ```
 
-- `stable_comparisons` · line 2471 · unverified · axioms unavailable
+- `HeightSwitch.eventual_floor_bounds` · line 2550 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem stable_comparisons {K ε : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) (hε' : ε ≤ 1/4) :
-    ∀ᶠ h : ℕ in atTop, ∀ n : ℕ, h < n →
-      (residual (K^2) n h ≤ -ε → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-      (ε < residual (K^2) n h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.eventual_floor_bounds {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ⌊√(K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) - ε) - 1⌋ ≤ ↑(modalHeight n) ∧
+      ↑(modalHeight n) ≤ ⌊√(K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) + ε) - 1⌋
 ```
 
-- `mode_straddles` · line 2521 · unverified · axioms unavailable
+- `HeightSwitch.formula_cross` · line 2569 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mode_straddles {K ε : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop,
-      ((modalHeight n : ℝ)+1)^2 ≤ K^2*n+shiftQ (K^2)+ε ∧
-      K^2*n+shiftQ (K^2)-ε < ((modalHeight n : ℝ)+2)^2
+HeightSwitch.formula_cross {s q r : ℝ} (hf : HeightSwitch.Formula s q r) {n h : ℕ} (hn : 1 ≤ n) (hh : r ≤ ↑h + 1) :
+  h < modalHeight n ↔ (↑h + 1 - r) ^ 2 ≤ s * ↑n + q
 ```
 
-- `eventual_floor_bounds` · line 2550 · unverified · axioms unavailable
+- `HeightSwitch.mode_cross` · line 2577 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem eventual_floor_bounds {K ε : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop,
-      ⌊√(K^2*n+shiftQ (K^2)-ε)-1⌋ ≤ (modalHeight n : ℤ) ∧
-      (modalHeight n : ℤ) ≤ ⌊√(K^2*n+shiftQ (K^2)+ε)-1⌋
+HeightSwitch.mode_cross {s q : ℝ} {n h : ℕ} (h₁ : (↑(modalHeight n) + 1) ^ 2 ≤ s * ↑n + q + 1)
+  (h₂ : s * ↑n + q - 1 < (↑(modalHeight n) + 2) ^ 2) :
+  ((↑h + 2) ^ 2 ≤ s * ↑n + q - 1 → h < modalHeight n) ∧ (h < modalHeight n → (↑h + 2) ^ 2 ≤ s * ↑n + q + 1)
 ```
 
-- `formula_cross` · line 2569 · unverified · axioms unavailable
+- `HeightSwitch.formula_dist` · line 2592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma formula_cross {s q r : ℝ} (hf : Formula s q r) {n h : ℕ} (hn : 1 ≤ n)
-    (hh : r ≤ (h:ℝ)+1) :
-    h < modalHeight n ↔ ((h:ℝ)+1-r)^2 ≤ s*n+q
+HeightSwitch.formula_dist {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : HeightSwitch.Formula (K ^ 2) q r) :
+  ∀ᶠ (h : ℕ) in Filter.atTop, |(↑h + 1 - r) ^ 2 - (↑h + 2) ^ 2 - (q - HeightSwitch.shiftQ (K ^ 2))| ≤ 4
 ```
 
-- `mode_cross` · line 2577 · unverified · axioms unavailable
+- `HeightSwitch.forced_r` · line 2625 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_cross {s q : ℝ} {n h : ℕ}
-    (h₁ : ((modalHeight n : ℝ)+1)^2 ≤ s*n+q+1)
-    (h₂ : s*n+q-1 < ((modalHeight n : ℝ)+2)^2) :
-    (((h:ℝ)+2)^2 ≤ s*n+q-1 → h < modalHeight n) ∧
-    (h < modalHeight n → ((h:ℝ)+2)^2 ≤ s*n+q+1)
+HeightSwitch.forced_r {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : HeightSwitch.Formula (K ^ 2) q r) : r = -1
 ```
 
-- `formula_dist` · line 2592 · unverified · axioms unavailable
+- `HeightSwitch.circle_return` · line 2643 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma formula_dist {K q r : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hf : Formula (K^2) q r) :
-    ∀ᶠ h : ℕ in atTop, |(((h:ℝ)+1-r)^2-((h:ℝ)+2)^2) - (q-shiftQ (K^2))| ≤ 4
+HeightSwitch.circle_return (x : HeightSwitch.Circle) :
+  ∃ f, Filter.Tendsto f Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun i => f i • x) Filter.atTop (nhds 0)
 ```
 
-- `forced_r` · line 2625 · unverified · axioms unavailable
+- `HeightSwitch.square_return` · line 2666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem forced_r {K q r : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hf : Formula (K^2) q r) : r = -1
+HeightSwitch.square_return (x : HeightSwitch.Circle) (N : ℕ) : 0 ∈ closure {y | ∃ m, N ≤ m ∧ m ^ 2 • x = y}
 ```
 
-- `circle_return` · line 2643 · unverified · axioms unavailable
+- `HeightSwitch.tiny_square` · line 2697 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma circle_return (x : Circle) :
-    ∃ f : ℕ → ℕ, Tendsto f atTop atTop ∧ Tendsto (fun i => f i • x) atTop (𝓝 0)
+HeightSwitch.tiny_square (α : ℝ) (N : ℕ) {δ : ℝ} (hd : 0 < δ) : ∃ m, N ≤ m ∧ ∃ z, |↑m ^ 2 * α - ↑z| < δ
 ```
 
-- `square_return` · line 2666 · unverified · axioms unavailable
+- `HeightSwitch.square_grid` · line 2706 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma square_return (x : Circle) (N : ℕ) :
-    (0 : Circle) ∈ closure {y : Circle | ∃ m : ℕ, N ≤ m ∧ m^2 • x = y}
+HeightSwitch.square_grid {δ d t : ℝ} (hδ : 0 < δ) (hd : 0 < d) (hs : d < 1) (hs' : d < δ ^ 2 / 8) (ht : 1 ≤ t)
+  (ht' : t < 2) : ∃ k, 1 ≤ k ∧ |↑k ^ 2 * d - t| < δ
 ```
 
-- `tiny_square` · line 2697 · unverified · axioms unavailable
+- `HeightSwitch.signed_grid` · line 2734 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tiny_square (α : ℝ) (N : ℕ) {δ : ℝ} (hd : 0 < δ) :
-    ∃ m : ℕ, N ≤ m ∧ ∃ z : ℤ, |(m:ℝ)^2*α-z| < δ
+HeightSwitch.signed_grid {δ d : ℝ} (β : ℝ) (hδ : 0 < δ) (hd : d ≠ 0) (hs : |d| < 1) (hs' : |d| < δ ^ 2 / 8) :
+  ∃ k, 1 ≤ k ∧ ∃ j, |↑k ^ 2 * d - ↑j - β| < δ
 ```
 
-- `square_grid` · line 2706 · unverified · axioms unavailable
+- `HeightSwitch.irrational_squares` · line 2755 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma square_grid {δ d t : ℝ} (hδ : 0 < δ) (hd : 0 < d) (hs : d < 1)
-    (hs' : d < δ^2/8) (ht : 1 ≤ t) (ht' : t < 2) :
-    ∃ k : ℕ, 1 ≤ k ∧ |(k:ℝ)^2*d-t| < δ
+HeightSwitch.irrational_squares {α : ℝ} (hα : Irrational α) (β : ℝ) (N : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ L, N ≤ L ∧ ∃ n, |↑L ^ 2 * α - ↑n - β| < δ
 ```
 
-- `signed_grid` · line 2734 · unverified · axioms unavailable
+- `HeightSwitch.gap_hits` · line 2771 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma signed_grid {δ d : ℝ} (β : ℝ) (hδ : 0 < δ) (hd : d ≠ 0)
-    (hs : |d| < 1) (hs' : |d| < δ^2/8) :
-    ∃ k : ℕ, 1 ≤ k ∧ ∃ j : ℤ, |(k:ℝ)^2*d - j - β| < δ
+HeightSwitch.gap_hits {s u v : ℝ} (hs : 0 < s) (hi : Irrational s) (huv : u < v) (N : ℕ) :
+  ∃ n h, N ≤ n ∧ u < (↑h + 2) ^ 2 - s * ↑n ∧ (↑h + 2) ^ 2 - s * ↑n < v
 ```
 
-- `irrational_squares` · line 2755 · unverified · axioms unavailable
+- `HeightSwitch.forced_q` · line 2791 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma irrational_squares {α : ℝ} (hα : Irrational α) (β : ℝ) (N : ℕ)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ∃ L : ℕ, N ≤ L ∧ ∃ n : ℤ, |(L:ℝ)^2*α - n - β| < δ
+HeightSwitch.forced_q {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hi : Irrational (K ^ 2))
+  (hf : HeightSwitch.Formula (K ^ 2) q r) : q = HeightSwitch.shiftQ (K ^ 2)
 ```
 
-- `gap_hits` · line 2771 · unverified · axioms unavailable
+- `HeightSwitch.exact_criterion` · line 2817 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem gap_hits {s u v : ℝ} (hs : 0 < s) (hi : Irrational s)
-    (huv : u < v) (N : ℕ) :
-    ∃ n h : ℕ, N ≤ n ∧ u < ((h:ℝ)+2)^2-s*n ∧ ((h:ℝ)+2)^2-s*n < v
+HeightSwitch.exact_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hi : Irrational (K ^ 2)) :
+  (∃ J q r, J ∈ Set.Ioi 0 ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧ HeightSwitch.Formula (J ^ 2) q r) ↔
+    HeightSwitch.CloseChecks (K ^ 2)
 ```
 
-- `forced_q` · line 2791 · unverified · axioms unavailable
+- `HeightSwitch.loss2_step` · line 2836 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem forced_q {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hi : Irrational (K^2)) (hf : Formula (K^2) q r) : q = shiftQ (K^2)
+HeightSwitch.loss2_step (m k : ℝ) (hm : 0 < m) :
+  HeightSwitch.loss2 m (k + 1) =
+    HeightSwitch.loss2 m k +
+      (2 * HeightSwitch.gap m k + 2 * HeightSwitch.gap m k ^ 3 / 3 + 2 * HeightSwitch.gap m k ^ 5 / 5)
 ```
 
-- `exact_criterion` · line 2817 · unverified · axioms unavailable
+- `HeightSwitch.log_step2` · line 2844 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exact_criterion {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hi : Irrational (K^2)) :
-    (∃ J q r : ℝ, J ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧
-      Formula (J^2) q r) ↔ CloseChecks (K^2)
+HeightSwitch.log_step2 {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1 / 2) :
+  Real.exp (-(2 * v + 2 * v ^ 3 / 3 + 2 * v ^ 5 / 5) - 3 * v ^ 7) ≤ (1 - v) / (1 + v) ∧
+    (1 - v) / (1 + v) ≤ Real.exp (-(2 * v + 2 * v ^ 3 / 3 + 2 * v ^ 5 / 5))
 ```
 
-- `loss2_step` · line 2836 · unverified · axioms unavailable
+- `HeightSwitch.seventh` · line 2857 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma loss2_step (m k : ℝ) (hm : 0 < m) :
-    loss2 m (k+1) = loss2 m k +
-      (2*gap m k + 2*(gap m k)^3/3 + 2*(gap m k)^5/5)
+HeightSwitch.seventh (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
+  3 * k ^ 8 / m ^ 7 + 3 * HeightSwitch.gap m k ^ 7 ≤ 3 * (k + 1) ^ 8 / m ^ 7
 ```
 
-- `log_step2` · line 2844 · unverified · axioms unavailable
+- `HeightSwitch.ratio_sandwich` · line 2866 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_step2 {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1/2) :
-    exp (-(2*v+2*v^3/3+2*v^5/5)-3*v^7) ≤ (1-v)/(1+v) ∧
-      (1-v)/(1+v) ≤ exp (-(2*v+2*v^3/3+2*v^5/5))
+HeightSwitch.ratio_sandwich (n k : ℕ) (hk : 2 * ↑k ≤ HeightSwitch.width n) :
+  Real.exp (-HeightSwitch.loss2 (HeightSwitch.width n) ↑k - 3 * ↑k ^ 8 / HeightSwitch.width n ^ 7) ≤
+      HeightSwitch.ratio n k ∧
+    HeightSwitch.ratio n k ≤ Real.exp (-HeightSwitch.loss2 (HeightSwitch.width n) ↑k)
 ```
 
-- `seventh` · line 2857 · unverified · axioms unavailable
+- `HeightSwitch.loss2_cast` · line 2888 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma seventh (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
-    3*k^8/m^7 + 3*(gap m k)^7 ≤ 3*(k+1)^8/m^7
+HeightSwitch.loss2_cast (m k c : ℝ) (hm : 0 < m) :
+  -HeightSwitch.loss2 m k - c * k ^ 8 / m ^ 7 =
+    -HeightSwitch.qarg m k +
+      (-HeightSwitch.qarg m k ^ 2 / 6 / m + HeightSwitch.logFix (HeightSwitch.qarg m k) m⁻¹ c / m ^ 2)
 ```
 
-- `ratio_sandwich` · line 2866 · unverified · axioms unavailable
+- `HeightSwitch.exp_small_limit` · line 2899 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_sandwich (n k : ℕ) (hk : 2*(k:ℝ) ≤ width n) :
-    exp (-loss2 (width n) k - 3*(k:ℝ)^8/(width n)^7) ≤ ratio n k ∧
-      ratio n k ≤ exp (-loss2 (width n) k)
+HeightSwitch.exp_small_limit {ι : Type} {l : Filter ι} {m u v : ι → ℝ} {U V : ℝ} (hm : Filter.Tendsto m l Filter.atTop)
+  (hu : Filter.Tendsto u l (nhds U)) (hv : Filter.Tendsto v l (nhds V)) :
+  Filter.Tendsto (fun i => m i ^ 2 * (Real.exp (u i / m i + v i / m i ^ 2) - (1 + u i / m i))) l (nhds (V + U ^ 2 / 2))
 ```
 
-- `loss2_cast` · line 2888 · unverified · axioms unavailable
+- `HeightSwitch.exp_ratio_limit` · line 2936 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma loss2_cast (m k c : ℝ) (hm : 0 < m) :
-    -loss2 m k - c*k^8/m^7 =
-      -qarg m k + (-(qarg m k)^2/6 / m + logFix (qarg m k) m⁻¹ c / m^2)
+HeightSwitch.exp_ratio_limit {ι : Type} {l : Filter ι} {m p : ι → ℝ} {z : ℝ} (hm : Filter.Tendsto m l Filter.atTop)
+  (hp : Filter.Tendsto p l (nhds z)) (c : ℝ) :
+  Filter.Tendsto
+    (fun i =>
+      m i ^ 2 *
+        (Real.exp (-p i + (-p i ^ 2 / 6 / m i + HeightSwitch.logFix (p i) (m i)⁻¹ c / m i ^ 2)) -
+          Real.exp (-p i) * (1 - p i ^ 2 / (6 * m i))))
+    l (nhds (Real.exp (-z) * HeightSwitch.bSecond z))
 ```
 
-- `exp_small_limit` · line 2899 · unverified · axioms unavailable
+- `HeightSwitch.bin_second` · line 2957 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_small_limit (hm : Tendsto m l atTop) (hu : Tendsto u l (𝓝 U))
-    (hv : Tendsto v l (𝓝 V)) :
-    Tendsto (fun i => m i ^ 2 * (exp (u i/m i+v i/m i^2) - (1+u i/m i))) l
-      (𝓝 (V + U^2/2))
+HeightSwitch.bin_second {ι : Type} {l : Filter ι} {z : ℝ} {n k : ι → ℕ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hp : Filter.Tendsto (fun i => HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i)) l (nhds z)) :
+  Filter.Tendsto
+    (fun i =>
+      have w := HeightSwitch.width (n i);
+      have t := HeightSwitch.qarg w ↑(k i);
+      w ^ 2 * (HeightSwitch.ratio (n i) (k i) - Real.exp (-t) * (1 - t ^ 2 / (6 * w))))
+    l (nhds (Real.exp (-z) * HeightSwitch.bSecond z))
 ```
 
-- `exp_ratio_limit` · line 2936 · unverified · axioms unavailable
+- `HeightSwitch.kernel_second` · line 2981 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_ratio_limit (hm : Tendsto m l atTop) (hp : Tendsto p l (𝓝 z)) (c : ℝ) :
-    Tendsto (fun i => m i ^ 2 * (exp (-p i+(-(p i)^2/6/m i + logFix (p i) (m i)⁻¹ c/m i^2)) -
-      exp (-p i)*(1-(p i)^2/(6*m i)))) l (𝓝 (exp (-z)*bSecond z))
+HeightSwitch.kernel_second {ι : Type} {l : Filter ι} {z : ℝ} {n k : ι → ℕ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hp : Filter.Tendsto (fun i => HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i)) l (nhds z)) :
+  Filter.Tendsto
+    (fun i =>
+      have w := HeightSwitch.width (n i);
+      have t := HeightSwitch.qarg w ↑(k i);
+      w ^ 2 * (HeightSwitch.kernel (n i) (k i) - (HeightSwitch.leading t + HeightSwitch.corr t / w)))
+    l (nhds (HeightSwitch.kernel2 z))
 ```
 
-- `bin_second` · line 2957 · unverified · axioms unavailable
+- `HeightSwitch.remainder_point` · line 3020 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bin_second (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hp : Tendsto (fun i => qarg (width (n i)) (k i)) l (𝓝 z)) :
-    Tendsto (fun i =>
-      let w := width (n i)
-      let t := qarg w (k i)
-      w^2 * (ratio (n i) (k i) - exp (-t)*(1-t^2/(6*w)))) l (𝓝 (exp (-z)*bSecond z))
+HeightSwitch.remainder_point (f g ψ G : ℝ → ℝ) (p z : ℝ) (hf : ∀ (x : ℝ), HasDerivAt f (ψ x * G x) x)
+  (hg : ∀ (x : ℝ), HasDerivAt g (G x) x) (hn : ∀ (x : ℝ), p ≠ x → G x ≠ 0) :
+  ∃ c ∈ Set.uIcc z p, f p - f z = ψ c * (g p - g z)
 ```
 
-- `kernel_second` · line 2981 · unverified · axioms unavailable
+- `HeightSwitch.fourth_remainder` · line 3043 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma kernel_second (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hp : Tendsto (fun i => qarg (width (n i)) (k i)) l (𝓝 z)) :
-    Tendsto (fun i =>
-      let w := width (n i)
-      let t := qarg w (k i)
-      w^2 * (kernel (n i) (k i) - (leading t + corr t/w))) l (𝓝 (kernel2 z))
+HeightSwitch.fourth_remainder (p z : ℝ) :
+  ∃ c ∈ Set.uIcc z p, HeightSwitch.leading p - HeightSwitch.cubic z (p - z) = HeightSwitch.lead4 c * ((p - z) ^ 4 / 24)
 ```
 
-- `remainder_point` · line 3020 · unverified · axioms unavailable
+- `HeightSwitch.second_remainder` · line 3059 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma remainder_point (f g ψ G : ℝ → ℝ) (p z : ℝ)
-    (hf : ∀ x, HasDerivAt f (ψ x * G x) x)
-    (hg : ∀ x, HasDerivAt g (G x) x)
-    (hn : ∀ x, p ≠ x → G x ≠ 0) :
-    ∃ c ∈ Set.uIcc z p, f p - f z = ψ c * (g p - g z)
+HeightSwitch.second_remainder (p z : ℝ) :
+  ∃ c ∈ Set.uIcc z p,
+    HeightSwitch.corr p - (HeightSwitch.corr z + HeightSwitch.corr1 z * (p - z)) =
+      HeightSwitch.corr2 c * ((p - z) ^ 2 / 2)
 ```
 
-- `fourth_remainder` · line 3043 · unverified · axioms unavailable
+- `HeightSwitch.tendsto_mid` · line 3068 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fourth_remainder (p z : ℝ) :
-    ∃ c ∈ Set.uIcc z p, leading p - cubic z (p-z) = lead4 c * ((p-z)^4/24)
+HeightSwitch.tendsto_mid {ι : Type} {l : Filter ι} {p : ι → ℝ} {z : ℝ} {c : ι → ℝ} (hp : Filter.Tendsto p l (nhds z))
+  (hc : ∀ (i : ι), c i ∈ Set.uIcc z (p i)) : Filter.Tendsto c l (nhds z)
 ```
 
-- `second_remainder` · line 3059 · unverified · axioms unavailable
+- `HeightSwitch.point_limit` · line 3078 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma second_remainder (p z : ℝ) :
-    ∃ c ∈ Set.uIcc z p, corr p - (corr z + corr1 z*(p-z)) = corr2 c * ((p-z)^2/2)
+HeightSwitch.point_limit {ι : Type} {l : Filter ι} {z : ℝ} {n k : ι → ℕ} {D : ℝ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hp : Filter.Tendsto (fun i => HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i)) l (nhds z))
+  (hd :
+    Filter.Tendsto (fun i => HeightSwitch.width (n i) * (HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i) - z) ^ 2) l
+      (nhds D)) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        (HeightSwitch.kernel (n i) (k i) -
+          HeightSwitch.approx z (HeightSwitch.width (n i)) (HeightSwitch.qarg (HeightSwitch.width (n i)) ↑(k i) - z)))
+    l (nhds (HeightSwitch.pointCorrection z D))
 ```
 
-- `tendsto_mid` · line 3068 · unverified · axioms unavailable
+- `HeightSwitch.tilt_square_limit` · line 3100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tendsto_mid {c : ι → ℝ} (hp : Tendsto p l (𝓝 z))
-    (hc : ∀ i, c i ∈ Set.uIcc z (p i)) : Tendsto c l (𝓝 z)
+HeightSwitch.tilt_square_limit {ι : Type} {l : Filter ι} {m L : ι → ℝ} {s w : ℝ} (hm : Filter.Tendsto m l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * m i) l (nhds w)) (a r : ℝ) :
+  Filter.Tendsto (fun i => m i * HeightSwitch.tilt (m i) (L i) a r ^ 2) l (nhds (4 * (a ^ 2 * s) * r ^ 2))
 ```
 
-- `point_limit` · line 3078 · unverified · axioms unavailable
+- `HeightSwitch.tendsto_zero_sq` · line 3111 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma point_limit {D : ℝ} (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hp : Tendsto (fun i => qarg (width (n i)) (k i)) l (𝓝 z))
-    (hd : Tendsto (fun i => width (n i) * (qarg (width (n i)) (k i) - z)^2) l (𝓝 D)) :
-    Tendsto (fun i => (width (n i))^2 * (kernel (n i) (k i) -
-      approx z (width (n i)) (qarg (width (n i)) (k i)-z))) l (𝓝 (pointCorrection z D))
+HeightSwitch.tendsto_zero_sq {ι : Type} {l : Filter ι} {u : ι → ℝ} (hu : Filter.Tendsto (fun i => u i ^ 2) l (nhds 0)) :
+  Filter.Tendsto u l (nhds 0)
 ```
 
-- `tilt_square_limit` · line 3100 · unverified · axioms unavailable
+- `HeightSwitch.tilt_limit` · line 3118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tilt_square_limit (hm : Tendsto m l atTop)
-    (hw : Tendsto (fun i => (L i)^2-s*m i) l (𝓝 w)) (a r : ℝ) :
-    Tendsto (fun i => m i * (tilt (m i) (L i) a r)^2) l (𝓝 (4*(a^2*s)*r^2))
+HeightSwitch.tilt_limit {ι : Type} {l : Filter ι} {m L : ι → ℝ} {s w : ℝ} (hm : Filter.Tendsto m l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * m i) l (nhds w)) (a r : ℝ) :
+  Filter.Tendsto (fun i => HeightSwitch.tilt (m i) (L i) a r) l (nhds 0)
 ```
 
-- `tendsto_zero_sq` · line 3111 · unverified · axioms unavailable
+- `HeightSwitch.drift_limit` · line 3126 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tendsto_zero_sq {u : ι → ℝ} (hu : Tendsto (fun i => u i ^ 2) l (𝓝 0)) :
-    Tendsto u l (𝓝 0)
+HeightSwitch.drift_limit {ι : Type} {l : Filter ι} {m L : ι → ℝ} {s w : ℝ}
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * m i) l (nhds w)) (a r : ℝ) :
+  Filter.Tendsto (fun i => HeightSwitch.drift s (m i) (L i) a r) l (nhds (a ^ 2 * w + r ^ 2))
 ```
 
-- `tilt_limit` · line 3118 · unverified · axioms unavailable
+- `HeightSwitch.offset_limit` · line 3130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tilt_limit (hm : Tendsto m l atTop)
-    (hw : Tendsto (fun i => (L i)^2-s*m i) l (𝓝 w)) (a r : ℝ) :
-    Tendsto (fun i => tilt (m i) (L i) a r) l (𝓝 0)
+HeightSwitch.offset_limit {ι : Type} {l : Filter ι} {n k : ι → ℕ} {L : ι → ℝ} {s w a r : ℝ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * HeightSwitch.width (n i)) l (nhds w))
+  (hk : ∀ (i : ι), ↑(k i) = a * L i + r) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        (HeightSwitch.kernel (n i) (k i) -
+          HeightSwitch.approx (a ^ 2 * s) (HeightSwitch.width (n i))
+            (HeightSwitch.drift s (HeightSwitch.width (n i)) (L i) a r / HeightSwitch.width (n i) +
+              HeightSwitch.tilt (HeightSwitch.width (n i)) (L i) a r)))
+    l (nhds (HeightSwitch.pointCorrection (a ^ 2 * s) (4 * (a ^ 2 * s) * r ^ 2)))
 ```
 
-- `drift_limit` · line 3126 · unverified · axioms unavailable
+- `HeightSwitch.extra_limit` · line 3173 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma drift_limit (hw : Tendsto (fun i => (L i)^2-s*m i) l (𝓝 w)) (a r : ℝ) :
-    Tendsto (fun i => drift s (m i) (L i) a r) l (𝓝 (a^2*w+r^2))
+HeightSwitch.extra_limit {ι : Type} {l : Filter ι} {m L : ι → ℝ} {s w : ℝ} (hpos : ∀ (i : ι), 0 < m i)
+  (hm : Filter.Tendsto m l Filter.atTop) (hw : Filter.Tendsto (fun i => L i ^ 2 - s * m i) l (nhds w)) (a r : ℝ) :
+  Filter.Tendsto
+    (fun i =>
+      have b := HeightSwitch.drift s (m i) (L i) a r;
+      have c := HeightSwitch.tilt (m i) (L i) a r;
+      m i ^ 2 *
+        ((HeightSwitch.approx (a ^ 2 * s) (m i) (b / m i + c) + HeightSwitch.approx (a ^ 2 * s) (m i) (b / m i - c)) /
+            2 -
+          HeightSwitch.localApprox s (m i) (L i) a r))
+    l (nhds (HeightSwitch.extra (a ^ 2 * s) (a ^ 2 * w + r ^ 2) (4 * (a ^ 2 * s) * r ^ 2) (4 * a ^ 2 * w * r ^ 2)))
 ```
 
-- `offset_limit` · line 3130 · unverified · axioms unavailable
+- `HeightSwitch.pair_limit` · line 3204 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma offset_limit (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hw : Tendsto (fun i => L i ^ 2-s*width (n i)) l (𝓝 w))
-    (hk : ∀ i, (k i : ℝ) = a*L i+r) :
-    Tendsto (fun i => width (n i)^2 * (kernel (n i) (k i) -
-      approx (a^2*s) (width (n i)) (drift s (width (n i)) (L i) a r/width (n i) +
-        tilt (width (n i)) (L i) a r))) l (𝓝 (pointCorrection (a^2*s) (4*(a^2*s)*r^2)))
+HeightSwitch.pair_limit {ι : Type} {l : Filter ι} {n k : ι → ℕ} {L : ι → ℝ} {s w a r : ℝ} {k' : ι → ℕ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => L i ^ 2 - s * HeightSwitch.width (n i)) l (nhds w))
+  (hk : ∀ (i : ι), ↑(k i) = a * L i + r) (hk' : ∀ (i : ι), ↑(k' i) = a * L i - r) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        ((HeightSwitch.kernel (n i) (k i) + HeightSwitch.kernel (n i) (k' i)) / 2 -
+          HeightSwitch.localApprox s (HeightSwitch.width (n i)) (L i) a r))
+    l (nhds (HeightSwitch.coefficient s w a r))
 ```
 
-- `extra_limit` · line 3173 · unverified · axioms unavailable
+- `HeightSwitch.block_limit` · line 3232 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extra_limit (hpos : ∀ i, 0 < m i) (hm : Tendsto m l atTop) (hw : Tendsto (fun i => L i ^ 2-s*m i) l (𝓝 w))
-    (a r : ℝ) :
-    Tendsto (fun i =>
-      let b := drift s (m i) (L i) a r
-      let c := tilt (m i) (L i) a r
-      (m i)^2 * ((approx (a^2*s) (m i) (b/m i+c) + approx (a^2*s) (m i) (b/m i-c))/2 -
-        localApprox s (m i) (L i) a r)) l
-      (𝓝 (extra (a^2*s) (a^2*w+r^2) (4*(a^2*s)*r^2) (4*a^2*w*r^2)))
+HeightSwitch.block_limit {ι : Type} {l : Filter ι} {n : ι → ℕ} {s w : ℝ} {h : ι → ℕ}
+  (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => (↑(h i) + 2) ^ 2 - s * HeightSwitch.width (n i)) l (nhds w)) (j : ℕ) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        (HeightSwitch.block (n i) (h i) j - HeightSwitch.model s (HeightSwitch.width (n i)) (↑(h i) + 2) (↑j + 1)))
+    l (nhds (HeightSwitch.blockCorrection s w j))
 ```
 
-- `pair_limit` · line 3204 · unverified · axioms unavailable
+- `HeightSwitch.second_expansion` · line 3250 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pair_limit {k' : ι → ℕ} (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hw : Tendsto (fun i => L i ^ 2-s*width (n i)) l (𝓝 w))
-    (hk : ∀ i, (k i : ℝ) = a*L i+r) (hk' : ∀ i, (k' i : ℝ) = a*L i-r) :
-    Tendsto (fun i => width (n i)^2 *
-      ((kernel (n i) (k i)+kernel (n i) (k' i))/2-localApprox s (width (n i)) (L i) a r))
-      l (𝓝 (coefficient s w a r))
+HeightSwitch.second_expansion {ι : Type} {l : Filter ι} {n : ι → ℕ} {w : ℝ} {h : ι → ℕ} {K : ℝ} (hk : 0 < K)
+  (hK : IsMaxOn heightDensity (Set.Ioi 0) K) (hm : Filter.Tendsto (fun i => HeightSwitch.width (n i)) l Filter.atTop)
+  (hw : Filter.Tendsto (fun i => (↑(h i) + 2) ^ 2 - K ^ 2 * HeightSwitch.width (n i)) l (nhds w))
+  (hh : ∀ᶠ (i : ι) in l, 1 ≤ h i ∧ h i < n i ∧ HeightSwitch.Window (K ^ 2) (HeightSwitch.width (n i)) (↑(h i) + 2)) :
+  Filter.Tendsto
+    (fun i =>
+      HeightSwitch.width (n i) ^ 2 *
+        (HeightSwitch.comparison (n i) (h i) -
+          -HeightSwitch.curvature (K ^ 2) * HeightSwitch.residual (K ^ 2) (n i) (h i) / HeightSwitch.width (n i)))
+    l (nhds (HeightSwitch.nextCoeff (K ^ 2) w))
 ```
 
-- `block_limit` · line 3232 · unverified · axioms unavailable
+- `HeightSwitch.exp_eight_up` · line 3273 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_limit (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hw : Tendsto (fun i => ((h i:ℝ)+2)^2-s*width (n i)) l (𝓝 w)) (j : ℕ) :
-    Tendsto (fun i => width (n i)^2 * (block (n i) (h i) j -
-      model s (width (n i)) (h i+2) (j+1))) l (𝓝 (blockCorrection s w j))
+HeightSwitch.exp_eight_up : Real.exp (8 + 7 / 100) ≤ 3400
 ```
 
-- `second_expansion` · line 3250 · unverified · axioms unavailable
+- `HeightSwitch.two_lower` · line 3282 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma second_expansion {K : ℝ} (hk : 0 < K) (hK : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hm : Tendsto (fun i => width (n i)) l atTop)
-    (hw : Tendsto (fun i => ((h i:ℝ)+2)^2-K^2*width (n i)) l (𝓝 w))
-    (hh : ∀ᶠ i in l, 1 ≤ h i ∧ h i < n i ∧ Window (K^2) (width (n i)) (h i+2)) :
-    Tendsto (fun i => width (n i)^2 * (comparison (n i) (h i) -
-      (-curvature (K^2)*residual (K^2) (n i) (h i))/width (n i))) l
-        (𝓝 (nextCoeff (K^2) w))
+HeightSwitch.two_lower {s : ℝ} (hs : s ≤ 269 / 100) : Real.exp (-s) / 3400 ≤ Real.exp (-(2 ^ 2 * s))
 ```
 
-- `exp_eight_up` · line 3273 · unverified · axioms unavailable
+- `HeightSwitch.base_tail` · line 3288 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_eight_up : exp (8+7/100) ≤ 3400
+HeightSwitch.base_tail {s : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) :
+  |-deriv heightDensity √s -
+        (HeightSwitch.pol s * Real.exp (-s) + 4 * HeightSwitch.pol (2 ^ 2 * s) * Real.exp (-(2 ^ 2 * s)))| ≤
+    100 * Real.exp (-s) / 10000
 ```
 
-- `two_lower` · line 3282 · unverified · axioms unavailable
+- `HeightSwitch.sharp_scale` · line 3313 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_lower {s : ℝ} (hs : s ≤ 269/100) :
-    exp (-s)/3400 ≤ exp (-(2^2*s))
+HeightSwitch.sharp_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  267 / 100 ≤ K ^ 2 ∧ K ^ 2 ≤ 269 / 100
 ```
 
-- `base_tail` · line 3288 · unverified · axioms unavailable
+- `HeightSwitch.sharp_tests` · line 3336 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_tail {s : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
-    |-deriv heightDensity (√s) -
-      (pol s * exp (-s) + 4 * pol (2^2*s) * exp (-(2^2*s)))| ≤ 100*exp (-s)/10000
+HeightSwitch.sharp_tests {s : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) :
+  -102 / 100 ≤ HeightSwitch.polyTest s (354 / 100) 1 ∧
+    3900 ≤ HeightSwitch.polyTest s (354 / 100) 2 ∧
+      HeightSwitch.polyTest s (365 / 100) 1 ≤ -174 / 100 ∧ HeightSwitch.polyTest s (365 / 100) 2 ≤ 4600
 ```
 
-- `sharp_scale` · line 3313 · unverified · axioms unavailable
+- `HeightSwitch.sharp_shift` · line 3350 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    267/100 ≤ K^2 ∧ K^2 ≤ 269/100
+HeightSwitch.sharp_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  354 / 100 ≤ HeightSwitch.shiftQ (K ^ 2) ∧ HeightSwitch.shiftQ (K ^ 2) ≤ 365 / 100
 ```
 
-- `sharp_tests` · line 3336 · unverified · axioms unavailable
+- `HeightSwitch.coeff_plain` · line 3381 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_tests {s : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100) :
-    -102/100 ≤ polyTest s (354/100) 1 ∧ 3900 ≤ polyTest s (354/100) 2 ∧
-    polyTest s (365/100) 1 ≤ -174/100 ∧ polyTest s (365/100) 2 ≤ 4600
+HeightSwitch.coeff_plain (s w a r : ℝ) :
+  HeightSwitch.coefficient s w a r = HeightSwitch.plain s w a r * Real.exp (-(a ^ 2 * s))
 ```
 
-- `sharp_shift` · line 3350 · unverified · axioms unavailable
+- `HeightSwitch.abs_monomial` · line 3386 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    354/100 ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ 365/100
+HeightSwitch.abs_monomial {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a) (hr : |r| ≤ a) (i j k l : ℕ)
+  (hk : k + l ≤ 12) :
+  -(3 ^ i * 4 ^ j * a ^ 12) ≤ s ^ i * w ^ j * a ^ k * r ^ l ∧ s ^ i * w ^ j * a ^ k * r ^ l ≤ 3 ^ i * 4 ^ j * a ^ 12
 ```
 
-- `coeff_plain` · line 3381 · unverified · axioms unavailable
+- `HeightSwitch.plain_bound` · line 3398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma coeff_plain (s w a r : ℝ) :
-    coefficient s w a r = plain s w a r * exp (-(a^2*s))
+HeightSwitch.plain_bound {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  |HeightSwitch.plain s w a r| ≤ 20000 * a ^ 12
 ```
 
-- `abs_monomial` · line 3386 · unverified · axioms unavailable
+- `HeightSwitch.block_plain` · line 3437 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma abs_monomial {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a)
-    (hr : |r| ≤ a) (i j k l : ℕ) (hk : k+l ≤ 12) :
-    -(3^i*4^j*a^12) ≤ s^i*w^j*a^k*r^l ∧ s^i*w^j*a^k*r^l ≤ 3^i*4^j*a^12
+HeightSwitch.block_plain (s q : ℝ) (j : ℕ) :
+  HeightSwitch.blockCorrection s (q - 5 * s / 2) j = HeightSwitch.plainBlock s q j * Real.exp (-((↑j + 1) ^ 2 * s))
 ```
 
-- `plain_bound` · line 3398 · unverified · axioms unavailable
+- `HeightSwitch.shifted_bound` · line 3441 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma plain_bound {s w a r : ℝ} (hs : |s| ≤ 3) (hw : |w| ≤ 4) (ha : 1 ≤ a)
-    (hr : |r| ≤ a) : |plain s w a r| ≤ 20000*a^12
+HeightSwitch.shifted_bound {s q : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) (hq : 354 / 100 ≤ q)
+  (hq' : q ≤ 365 / 100) (i j : ℕ) :
+  -((1 / 100) ^ i * (6 / 100) ^ j) ≤ (s - 268 / 100) ^ i * (q - 36 / 10) ^ j ∧
+    (s - 268 / 100) ^ i * (q - 36 / 10) ^ j ≤ (1 / 100) ^ i * (6 / 100) ^ j
 ```
 
-- `block_plain` · line 3437 · unverified · axioms unavailable
+- `HeightSwitch.eval_block_0` · line 3450 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma block_plain (s q : ℝ) (j : ℕ) :
-    blockCorrection s (q-5*s/2) j = plainBlock s q j * exp (-(((j:ℝ)+1)^2*s))
+HeightSwitch.eval_block_0 (s q : ℝ) :
+  HeightSwitch.plainBlock s q 0 =
+    2 * s ^ 2 * q ^ 2 + -44 / 3 * s ^ 3 * q + 3001 / 120 * s ^ 4 + -14 * s * q ^ 2 + 153 / 2 * s ^ 2 * q +
+                        -2119 / 20 * s ^ 3 +
+                      35 / 2 * q ^ 2 +
+                    -205 / 2 * s * q +
+                  1175 / 8 * s ^ 2 +
+                2 / 3 * s ^ 4 * q +
+              -21 / 10 * s ^ 5 +
+            20 * q +
+          -199 / 4 * s +
+        9 / 4 +
+      1 / 18 * s ^ 6
 ```
 
-- `shifted_bound` · line 3441 · unverified · axioms unavailable
+- `HeightSwitch.bound_block_0` · line 3470 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shifted_bound {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
-    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) (i j : ℕ) :
-    -((1/100)^i*(6/100)^j) ≤ (s-268/100)^i * (q-36/10)^j ∧
-      (s-268/100)^i * (q-36/10)^j ≤ (1/100)^i*(6/100)^j
+HeightSwitch.bound_block_0 {s q : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) (hq : 354 / 100 ≤ q)
+  (hq' : q ≤ 365 / 100) : HeightSwitch.plainBlock s q 0 ≤ 51 / 100
 ```
 
-- `eval_block_0` · line 3450 · unverified · axioms unavailable
+- `HeightSwitch.eval_block_1` · line 3477 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eval_block_0 (s q : ℝ) :
-    plainBlock s q 0 = (2)*s^2*q^2 +
-    (-44/3)*s^3*q +
-    (3001/120)*s^4 +
-    (-14)*s*q^2 +
-    (153/2)*s^2*q +
-    (-2119/20)*s^3 +
-    (35/2)*q^2 +
-    (-205/2)*s*q +
-    (1175/8)*s^2 +
-    (2/3)*s^4*q +
-    (-21/10)*s^5 +
-    (20)*q +
-    (-199/4)*s +
-    (9/4) +
-    (1/18)*s^6
+HeightSwitch.eval_block_1 (s q : ℝ) :
+  HeightSwitch.plainBlock s q 1 =
+    2048 * s ^ 2 * q ^ 2 + -57344 / 3 * s ^ 3 * q + 30336 * s ^ 2 * q + 675968 / 15 * s ^ 4 + -323136 / 5 * s ^ 3 +
+                        32680 * s ^ 2 +
+                      -3584 * s * q ^ 2 +
+                    -13280 * s * q +
+                  -4696 * s +
+                1120 * q ^ 2 +
+              1160 * q +
+            84 +
+          8192 / 3 * s ^ 4 * q +
+        -169984 / 15 * s ^ 5 +
+      8192 / 9 * s ^ 6
 ```
 
-- `bound_block_0` · line 3470 · unverified · axioms unavailable
+- `HeightSwitch.bound_block_1` · line 3497 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bound_block_0 {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
-    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) :
-    plainBlock s q 0 ≤ 51/100
+HeightSwitch.bound_block_1 {s q : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) (hq : 354 / 100 ≤ q)
+  (hq' : q ≤ 365 / 100) : HeightSwitch.plainBlock s q 1 ≤ -2600
 ```
 
-- `eval_block_1` · line 3477 · unverified · axioms unavailable
+- `HeightSwitch.eval_block_2` · line 3504 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eval_block_1 (s q : ℝ) :
-    plainBlock s q 1 = (2048)*s^2*q^2 +
-    (-57344/3)*s^3*q +
-    (30336)*s^2*q +
-    (675968/15)*s^4 +
-    (-323136/5)*s^3 +
-    (32680)*s^2 +
-    (-3584)*s*q^2 +
-    (-13280)*s*q +
-    (-4696)*s +
-    (1120)*q^2 +
-    (1160)*q +
-    (84) +
-    (8192/3)*s^4*q +
-    (-169984/15)*s^5 +
-    (8192/9)*s^6
+HeightSwitch.eval_block_2 (s q : ℝ) :
+  HeightSwitch.plainBlock s q 2 =
+    118098 * s ^ 2 * q ^ 2 + -1495908 * s ^ 3 * q + 2473497 / 2 * s ^ 2 * q + 195537483 / 40 * s ^ 4 +
+                          -78229719 / 20 * s ^ 3 +
+                        8690895 / 8 * s ^ 2 +
+                      -91854 * s * q ^ 2 +
+                    -557685 / 2 * s * q +
+                  -347679 / 4 * s +
+                25515 / 2 * q ^ 2 +
+              12960 * q +
+            3561 / 4 +
+          354294 * s ^ 4 * q +
+        -20608101 / 10 * s ^ 5 +
+      531441 / 2 * s ^ 6
 ```
 
-- `bound_block_1` · line 3497 · unverified · axioms unavailable
+- `HeightSwitch.bound_block_2` · line 3524 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bound_block_1 {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
-    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) :
-    plainBlock s q 1 ≤ -2600
+HeightSwitch.bound_block_2 {s q : ℝ} (hs : 267 / 100 ≤ s) (hs' : s ≤ 269 / 100) (hq : 354 / 100 ≤ q)
+  (hq' : q ≤ 365 / 100) : HeightSwitch.plainBlock s q 2 ≤ 0
 ```
 
-- `eval_block_2` · line 3504 · unverified · axioms unavailable
+- `HeightSwitch.correction_tail` · line 3531 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma eval_block_2 (s q : ℝ) :
-    plainBlock s q 2 = (118098)*s^2*q^2 +
-    (-1495908)*s^3*q +
-    (2473497/2)*s^2*q +
-    (195537483/40)*s^4 +
-    (-78229719/20)*s^3 +
-    (8690895/8)*s^2 +
-    (-91854)*s*q^2 +
-    (-557685/2)*s*q +
-    (-347679/4)*s +
-    (25515/2)*q^2 +
-    (12960)*q +
-    (3561/4) +
-    (354294)*s^4*q +
-    (-20608101/10)*s^5 +
-    (531441/2)*s^6
+HeightSwitch.correction_tail {s : ℝ} (hs : 8 / 3 ≤ s) (j : ℕ) :
+  20000 * (↑j + 4) ^ 14 * Real.exp (-((↑j + 4) ^ 2 * s)) ≤ Real.exp (-s) / 1000 * (1 / 2) ^ j
 ```
 
-- `bound_block_2` · line 3524 · unverified · axioms unavailable
+- `HeightSwitch.tail_actual` · line 3560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bound_block_2 {s q : ℝ} (hs : 267/100 ≤ s) (hs' : s ≤ 269/100)
-    (hq : 354/100 ≤ q) (hq' : q ≤ 365/100) :
-    plainBlock s q 2 ≤ 0
+HeightSwitch.tail_actual {s q : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) (j : ℕ) :
+  |HeightSwitch.blockCorrection s (q - 5 * s / 2) (j + 3)| ≤ Real.exp (-s) / 1000 * (1 / 2) ^ j
 ```
 
-- `correction_tail` · line 3531 · unverified · axioms unavailable
+- `HeightSwitch.correction_neg` · line 3588 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma correction_tail {s : ℝ} (hs : 8/3 ≤ s) (j : ℕ) :
-    20000*((j:ℝ)+4)^14 * exp (-(((j:ℝ)+4)^2*s)) ≤ exp (-s)/1000 * (1/2)^j
+HeightSwitch.correction_neg {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.nextCoeff (K ^ 2) (HeightSwitch.shiftQ (K ^ 2) - 5 * K ^ 2 / 2) < 0
 ```
 
-- `tail_actual` · line 3560 · unverified · axioms unavailable
+- `HeightSwitch.tau_pos` · line 3624 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tail_actual {s q : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) (hq : 3 ≤ q) (hq' : q ≤ 4)
-    (j : ℕ) : |blockCorrection s (q-5*s/2) (j+3)| ≤ exp (-s)/1000*(1/2)^j
+HeightSwitch.tau_pos {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) : 0 < HeightSwitch.tau (K ^ 2)
 ```
 
-- `correction_neg` · line 3588 · unverified · axioms unavailable
+- `HeightSwitch.focus_rows` · line 3636 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem correction_neg {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    nextCoeff (K^2) (shiftQ (K^2)-5*K^2/2) < 0
+HeightSwitch.focus_rows (s : ℝ) : Filter.Tendsto Prod.fst (HeightSwitch.focus s) Filter.atTop
 ```
 
-- `tau_pos` · line 3624 · unverified · axioms unavailable
+- `HeightSwitch.width_top` · line 3639 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tau_pos {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    0 < tau (K^2)
+HeightSwitch.width_top : Filter.Tendsto HeightSwitch.width Filter.atTop Filter.atTop
 ```
 
-- `focus_rows` · line 3636 · unverified · axioms unavailable
+- `HeightSwitch.focus_mem` · line 3645 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma focus_rows (s : ℝ) : Tendsto Prod.fst (focus s) (atTop : Filter ℕ)
+HeightSwitch.focus_mem (s : ℝ) : ∀ᶠ (p : ℕ × ℕ) in HeightSwitch.focus s, p ∈ HeightSwitch.closeSet s
 ```
 
-- `width_top` · line 3639 · unverified · axioms unavailable
+- `HeightSwitch.focus_zero` · line 3649 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma width_top : Tendsto width atTop atTop
+HeightSwitch.focus_zero {K : ℝ} (_hk : 0 < K) (_hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Filter.Tendsto (fun p => HeightSwitch.residual (K ^ 2) p.1 p.2) (HeightSwitch.focus (K ^ 2)) (nhds 0)
 ```
 
-- `focus_mem` · line 3645 · unverified · axioms unavailable
+- `HeightSwitch.focus_limit` · line 3663 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma focus_mem (s : ℝ) : ∀ᶠ p in focus s, p ∈ closeSet s
+HeightSwitch.focus_limit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Filter.Tendsto (fun p => HeightSwitch.normalized (K ^ 2) p.1 p.2 - HeightSwitch.scaled (K ^ 2) p.1 p.2)
+    (HeightSwitch.focus (K ^ 2)) (nhds (-HeightSwitch.tau (K ^ 2)))
 ```
 
-- `focus_zero` · line 3649 · unverified · axioms unavailable
+- `HeightSwitch.normalized_sign` · line 3684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma focus_zero {K : ℝ} (_hk : 0 < K) (_hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Tendsto (fun p : ℕ × ℕ => residual (K^2) p.1 p.2) (focus (K^2)) (𝓝 0)
+HeightSwitch.normalized_sign {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) :
+  HeightSwitch.normalized (K ^ 2) n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `focus_limit` · line 3663 · unverified · axioms unavailable
+- `HeightSwitch.close_estimate` · line 3690 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma focus_limit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Tendsto (fun p : ℕ × ℕ => normalized (K^2) p.1 p.2 - scaled (K^2) p.1 p.2)
-      (focus (K^2)) (𝓝 (-tau (K^2)))
+HeightSwitch.close_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (h : ℕ),
+      (n, h) ∈ HeightSwitch.closeSet (K ^ 2) →
+        (HeightSwitch.scaled (K ^ 2) n h < HeightSwitch.tau (K ^ 2) - ε →
+            dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+          (HeightSwitch.tau (K ^ 2) + ε < HeightSwitch.scaled (K ^ 2) n h →
+            dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `normalized_sign` · line 3684 · unverified · axioms unavailable
+- `HeightSwitch.near_close` · line 3706 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma normalized_sign {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) :
-    normalized (K^2) n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.near_close {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Window (K ^ 2) (HeightSwitch.width n) (↑h + 2)) (he : HeightSwitch.Near (K ^ 2) n h) :
+  (n, h) ∈ HeightSwitch.closeSet (K ^ 2)
 ```
 
-- `close_estimate` · line 3690 · unverified · axioms unavailable
+- `HeightSwitch.timely` · line 3717 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma close_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hε : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop, ∀ h : ℕ, (n,h) ∈ closeSet (K^2) →
-      (scaled (K^2) n h < tau (K^2)-ε → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-      (tau (K^2)+ε < scaled (K^2) n h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    have n := HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h;
+    dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `near_close` · line 3706 · unverified · axioms unavailable
+- `HeightSwitch.grid_facts` · line 3743 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma near_close {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Window (K^2) (width n) (h+2))
-    (he : Near (K^2) n h) : (n,h) ∈ closeSet (K^2)
+HeightSwitch.grid_facts {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (h : ℕ) (hh : 2 ≤ h) :
+  h < HeightSwitch.previous (K ^ 2) h ∧
+    0 < HeightSwitch.remainder (K ^ 2) h ∧
+      HeightSwitch.remainder (K ^ 2) h ≤ 1 ∧
+        HeightSwitch.residual (K ^ 2) (HeightSwitch.previous (K ^ 2) h) h = K ^ 2 * HeightSwitch.remainder (K ^ 2) h ∧
+          HeightSwitch.grid (K ^ 2) h ≤ HeightSwitch.scaled (K ^ 2) (HeightSwitch.previous (K ^ 2) h) h ∧
+            HeightSwitch.scaled (K ^ 2) (HeightSwitch.previous (K ^ 2) h) h ≤
+              HeightSwitch.grid (K ^ 2) h + 8 * HeightSwitch.remainder (K ^ 2) h
 ```
 
-- `timely` · line 3717 · unverified · axioms unavailable
+- `HeightSwitch.previous_estimate` · line 3770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∀ᶠ h : ℕ in atTop,
-      let n
+HeightSwitch.previous_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    have n := HeightSwitch.previous (K ^ 2) h;
+    (HeightSwitch.grid (K ^ 2) h < HeightSwitch.tau (K ^ 2) - ε → dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+      (HeightSwitch.tau (K ^ 2) + ε < HeightSwitch.grid (K ^ 2) h → dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `grid_facts` · line 3743 · unverified · axioms unavailable
+- `HeightSwitch.rational_spacing` · line 3813 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma grid_facts {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (h : ℕ) (hh : 2 ≤ h) :
-    h < previous (K^2) h ∧ 0 < remainder (K^2) h ∧ remainder (K^2) h ≤ 1 ∧
-    residual (K^2) (previous (K^2) h) h = K^2 * remainder (K^2) h ∧
-    grid (K^2) h ≤ scaled (K^2) (previous (K^2) h) h ∧
-    scaled (K^2) (previous (K^2) h) h ≤ grid (K^2) h + 8 * remainder (K^2) h
+HeightSwitch.rational_spacing {s : ℝ} (hr : ¬Irrational s) :
+  ∃ d, 0 < d ∧ ∀ (n h : ℕ), 0 < HeightSwitch.residual s n h → d ≤ HeightSwitch.residual s n h
 ```
 
-- `previous_estimate` · line 3770 · unverified · axioms unavailable
+- `HeightSwitch.rational_grid` · line 3834 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma previous_estimate {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hε : 0 < ε) :
-    ∀ᶠ h : ℕ in atTop,
-      let n
+HeightSwitch.rational_grid {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hr : ¬Irrational (K ^ 2)) :
+  Filter.Tendsto (HeightSwitch.grid (K ^ 2)) Filter.atTop Filter.atTop
 ```
 
-- `rational_spacing` · line 3813 · unverified · axioms unavailable
+- `HeightSwitch.required_grid_gap` · line 3853 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_spacing {s : ℝ} (hr : ¬ Irrational s) :
-    ∃ d : ℝ, 0 < d ∧ ∀ n h : ℕ, 0 < residual s n h → d ≤ residual s n h
+HeightSwitch.required_grid_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : ∃ J q r, J ∈ Set.Ioi 0 ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧ HeightSwitch.Formula (J ^ 2) q r) (ε : ℝ) :
+  0 < ε → ∀ᶠ (h : ℕ) in Filter.atTop, HeightSwitch.tau (K ^ 2) - ε ≤ HeightSwitch.grid (K ^ 2) h
 ```
 
-- `rational_grid` · line 3834 · unverified · axioms unavailable
+- `HeightSwitch.eventual_switches` · line 3867 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_grid {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hr : ¬ Irrational (K^2)) :
-    Tendsto (grid (K^2)) atTop atTop
+HeightSwitch.eventual_switches {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hε : 0 < ε)
+  (hg : ∀ᶠ (h : ℕ) in Filter.atTop, HeightSwitch.tau (K ^ 2) + ε < HeightSwitch.grid (K ^ 2) h) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    have n := HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h;
+    dyckHeightCount n h < dyckHeightCount n (h + 1) ∧ dyckHeightCount (n - 1) (h + 1) ≤ dyckHeightCount (n - 1) h
 ```
 
-- `required_grid_gap` · line 3853 · unverified · axioms unavailable
+- `HeightSwitch.all_large_columns` · line 3876 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem required_grid_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hf : ∃ J q r : ℝ, J ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) J ∧
-      Formula (J^2) q r) :
-    ∀ ε : ℝ, 0 < ε → ∀ᶠ h : ℕ in atTop, tau (K^2)-ε ≤ grid (K^2) h
+HeightSwitch.all_large_columns {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (h : ℕ),
+      1 ≤ h →
+        h < n →
+          (HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n →
+              dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+            (n + 1 < HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h →
+              dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `eventual_switches` · line 3867 · unverified · axioms unavailable
+- `HeightSwitch.eventually_unimodal` · line 3901 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem eventual_switches {K ε : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hε : 0 < ε) (hg : ∀ᶠ h : ℕ in atTop, tau (K^2)+ε < grid (K^2) h) :
-    ∀ᶠ h : ℕ in atTop,
-      let n
+HeightSwitch.eventually_unimodal {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (i j : ℕ),
+      1 ≤ i →
+        i < j →
+          j < n → dyckHeightCount n (i + 1) ≤ dyckHeightCount n i → dyckHeightCount n (j + 1) ≤ dyckHeightCount n j
 ```
 
-- `all_large_columns` · line 3876 · unverified · axioms unavailable
+- `HeightSwitch.between_rows` · line 3915 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma all_large_columns {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∀ᶠ n : ℕ in atTop, ∀ h : ℕ, 1 ≤ h → h < n →
-      (boundary (K^2) (shiftQ (K^2)) h ≤ n → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-      (n+1 < boundary (K^2) (shiftQ (K^2)) h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.between_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    HeightSwitch.guess (K ^ 2) n ≤ ↑(modalHeight n) ∧ ↑(modalHeight n) ≤ HeightSwitch.guess (K ^ 2) (n + 1)
 ```
 
-- `eventually_unimodal` · line 3901 · unverified · axioms unavailable
+- `HeightSwitch.guess_step` · line 3939 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem eventually_unimodal {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∀ᶠ n : ℕ in atTop, ∀ i j : ℕ, 1 ≤ i → i < j → j < n →
-      dyckHeightCount n (i+1) ≤ dyckHeightCount n i →
-      dyckHeightCount n (j+1) ≤ dyckHeightCount n j
+HeightSwitch.guess_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) :
+  HeightSwitch.guess (K ^ 2) (n + 1) ≤ HeightSwitch.guess (K ^ 2) n + 1
 ```
 
-- `between_rows` · line 3915 · unverified · axioms unavailable
+- `HeightSwitch.guess_mono` · line 3958 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem between_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∀ᶠ n : ℕ in atTop, guess (K^2) n ≤ (modalHeight n : ℤ) ∧
-      (modalHeight n : ℤ) ≤ guess (K^2) (n+1)
+HeightSwitch.guess_mono (s : ℝ) (hs : 0 ≤ s) : Monotone (HeightSwitch.guess s)
 ```
 
-- `guess_step` · line 3939 · unverified · axioms unavailable
+- `HeightSwitch.exceptions` · line 3965 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma guess_step {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) : guess (K^2) (n+1) ≤ guess (K^2) n + 1
+HeightSwitch.exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  ∃ H, ∀ (N : ℕ), ↑(HeightSwitch.misses (K ^ 2) N) ≤ ↑H + √(K ^ 2 * ↑N + HeightSwitch.shiftQ (K ^ 2))
 ```
 
-- `guess_mono` · line 3958 · unverified · axioms unavailable
+- `HeightSwitch.density_one` · line 3995 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma guess_mono (s : ℝ) (hs : 0 ≤ s) : Monotone (guess s)
+HeightSwitch.density_one {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  Filter.Tendsto (fun N => ↑(HeightSwitch.misses (K ^ 2) N) / ↑N) Filter.atTop (nhds 0)
 ```
 
-- `exceptions` · line 3965 · unverified · axioms unavailable
+- `HeightSwitch.fastB_cast` · line 4027 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exceptions {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    ∃ H : ℕ, ∀ N : ℕ, (misses (K^2) N : ℝ) ≤ H + √(K^2*N+shiftQ (K^2))
+HeightSwitch.fastB_cast (n k : ℕ) : ↑(HeightSwitch.fastB n k) = HeightSwitch.B n ↑k
 ```
 
-- `density_one` · line 3995 · unverified · axioms unavailable
+- `HeightSwitch.double_diff` · line 4033 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem density_one {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Tendsto (fun N : ℕ => (misses (K^2) N : ℝ)/N) atTop (𝓝 0)
+HeightSwitch.double_diff (n : ℕ) (k : ℤ) :
+  (2 * ↑n + 1) * (2 * ↑n + 2) * HeightSwitch.diff (HeightSwitch.B n) k =
+    (4 * ↑k ^ 2 - (2 * ↑n + 2)) * HeightSwitch.B (n + 1) k
 ```
 
-- `fastB_cast` · line 4027 · unverified · axioms unavailable
+- `HeightSwitch.unit_cast` · line 4044 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fastB_cast (n k : ℕ) : (fastB n k : ℝ) = B n k
+HeightSwitch.unit_cast (n a j : ℕ) :
+  ↑(HeightSwitch.unitTerm n (a + 2) (j + 1)) =
+    (2 * ↑n + 1) * (2 * ↑n + 2) * HeightSwitch.diff (HeightSwitch.B n) ((↑j + 1) * (↑a + 2))
 ```
 
-- `double_diff` · line 4033 · unverified · axioms unavailable
+- `HeightSwitch.fastSum_eq` · line 4052 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma double_diff (n : ℕ) (k : ℤ) :
-    (2*n+1:ℝ)*(2*n+2)*diff (B n) k =
-      (4*(k:ℝ)^2-(2*n+2))*B (n+1) k
+HeightSwitch.fastSum_eq (n L u : ℕ) :
+  ↑(HeightSwitch.fastSum n L u) = ∑ j ∈ range u, ↑(HeightSwitch.unitTerm n L (j + 1))
 ```
 
-- `unit_cast` · line 4044 · unverified · axioms unavailable
+- `HeightSwitch.strip_eq` · line 4058 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma unit_cast (n a j : ℕ) :
-    (unitTerm n (a+2) (j+1) : ℝ) = ((2*n+1:ℝ)*(2*n+2))*diff (B n) ((j+1:ℤ)*(a+2))
+HeightSwitch.strip_eq (n a : ℕ) :
+  ↑(HeightSwitch.strip n a) =
+    (2 * ↑n + 1) * (2 * ↑n + 2) * (HeightSwitch.B n 0 - HeightSwitch.B n 1 - ↑(HeightSwitch.W a (2 * n) 1))
 ```
 
-- `fastSum_eq` · line 4052 · unverified · axioms unavailable
+- `HeightSwitch.sign_exact` · line 4069 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fastSum_eq (n L u : ℕ) :
-    (fastSum n L u : ℝ) = ∑ j ∈ range u, (unitTerm n L (j+1) : ℝ)
+HeightSwitch.sign_exact (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+  HeightSwitch.signTest n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `strip_eq` · line 4058 · unverified · axioms unavailable
+- `HeightSwitch.exp_interval` · line 4081 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma strip_eq (n a : ℕ) :
-    (strip n a : ℝ) = ((2*n+1:ℝ)*(2*n+2))*
-      (B n 0-B n 1-(W a (2*n) 1 : ℝ))
+HeightSwitch.exp_interval {x : ℝ} (hx : |x| ≤ 1) :
+  have S := 1 + x + x ^ 2 / 2 + x ^ 3 / 6 + x ^ 4 / 24 + x ^ 5 / 120 + x ^ 6 / 720 + x ^ 7 / 5040;
+  S - x ^ 8 / 30000 ≤ Real.exp x ∧ Real.exp x ≤ S + x ^ 8 / 30000
 ```
 
-- `sign_exact` · line 4069 · unverified · axioms unavailable
+- `HeightSwitch.exp_close_bounds` · line 4095 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sign_exact (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
-    signTest n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.exp_close_bounds {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  (31023325 / 10000 ≤ Real.exp (3 * s) ∧ Real.exp (3 * s) ≤ 31023328 / 10000) ∧
+    2047000000 ≤ Real.exp (8 * s) ∧ Real.exp (8 * s) ≤ 2048000000
 ```
 
-- `exp_interval` · line 4081 · unverified · axioms unavailable
+- `HeightSwitch.four_tail` · line 4128 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_interval {x : ℝ} (hx : |x| ≤ 1) :
-    let S
+HeightSwitch.four_tail {s c S : ℝ} (hs : 8 / 3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ) (hf : HasSum (fun j => f (↑j + 1)) S)
+  (hb : ∀ (a : ℝ), 4 ≤ a → |f a| ≤ c * (a ^ 10 * Real.exp (-(a ^ 2 * s)))) :
+  |S - (f 1 + f 2 + f 3)| ≤ c * Real.exp (-s) / 2500000000
 ```
 
-- `exp_close_bounds` · line 4095 · unverified · axioms unavailable
+- `HeightSwitch.rel_exp` · line 4159 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_close_bounds {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) :
-    (31023325/10000 ≤ exp (3*s) ∧ exp (3*s) ≤ 31023328/10000) ∧
-    (2047000000 ≤ exp (8*s) ∧ exp (8*s) ≤ 2048000000)
+HeightSwitch.rel_exp {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  Real.exp (-s) / 3102.3328 ≤ Real.exp (-(2 ^ 2 * s)) ∧
+    Real.exp (-(2 ^ 2 * s)) ≤ Real.exp (-s) / 3102.3325 ∧
+      Real.exp (-s) / 2048000000 ≤ Real.exp (-(3 ^ 2 * s)) ∧ Real.exp (-(3 ^ 2 * s)) ≤ Real.exp (-s) / 2047000000
 ```
 
-- `four_tail` · line 4128 · unverified · axioms unavailable
+- `HeightSwitch.base_tail3` · line 4167 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma four_tail {s c S : ℝ} (hs : 8/3 ≤ s) (hc : 0 ≤ c) (f : ℝ → ℝ)
-    (hf : HasSum (fun j : ℕ => f (j+1)) S)
-    (hb : ∀ a : ℝ, 4 ≤ a → |f a| ≤ c*(a^10 * exp (-(a^2*s)))) :
-    |S - (f 1 + f 2 + f 3)| ≤ c * exp (-s)/2500000000
+HeightSwitch.base_tail3 {s : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) :
+  |-deriv heightDensity √s -
+        (HeightSwitch.pol s * Real.exp (-s) + 4 * HeightSwitch.pol (2 ^ 2 * s) * Real.exp (-(2 ^ 2 * s)) +
+          9 * HeightSwitch.pol (3 ^ 2 * s) * Real.exp (-(3 ^ 2 * s)))| ≤
+    100 * Real.exp (-s) / 2500000000
 ```
 
-- `rel_exp` · line 4159 · unverified · axioms unavailable
+- `HeightSwitch.precise_scale` · line 4194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rel_exp {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) :
-    exp (-s)/3102.3328 ≤ exp (-(2^2*s)) ∧ exp (-(2^2*s)) ≤ exp (-s)/3102.3325 ∧
-    exp (-s)/2048000000 ≤ exp (-(3^2*s)) ∧ exp (-(3^2*s)) ≤ exp (-s)/2047000000
+HeightSwitch.precise_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.sLo ≤ K ^ 2 ∧ K ^ 2 ≤ HeightSwitch.sHi
 ```
 
-- `base_tail3` · line 4167 · unverified · axioms unavailable
+- `HeightSwitch.tight_tests` · line 4226 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma base_tail3 {s : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
-    |-deriv heightDensity (√s) -
-      (pol s * exp (-s) + 4 * pol (2^2*s) * exp (-(2^2*s)) + 9 * pol (3^2*s) * exp (-(3^2*s)))| ≤ 100*exp (-s)/2500000000
+HeightSwitch.tight_tests {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  -1.37235 ≤ HeightSwitch.polyTest s HeightSwitch.qLo 1 ∧
+    4257.33 ≤ HeightSwitch.polyTest s HeightSwitch.qLo 2 ∧
+      355700 ≤ HeightSwitch.polyTest s HeightSwitch.qLo 3 ∧
+        HeightSwitch.polyTest s HeightSwitch.qHi 1 ≤ -1.37264 ∧
+          HeightSwitch.polyTest s HeightSwitch.qHi 2 ≤ 4257.46 ∧ HeightSwitch.polyTest s HeightSwitch.qHi 3 ≤ 355800
 ```
 
-- `precise_scale` · line 4194 · unverified · axioms unavailable
+- `HeightSwitch.test_tail3` · line 4242 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma precise_scale {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    sLo ≤ K^2 ∧ K^2 ≤ sHi
+HeightSwitch.test_tail3 {s q : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+  |-HeightSwitch.curvature s * (HeightSwitch.shiftQ s - q) -
+        (HeightSwitch.polyTest s q 1 * Real.exp (-s) + HeightSwitch.polyTest s q 2 * Real.exp (-(2 ^ 2 * s)) +
+          HeightSwitch.polyTest s q 3 * Real.exp (-(3 ^ 2 * s)))| ≤
+    1000 * Real.exp (-s) / 2500000000
 ```
 
-- `tight_tests` · line 4226 · unverified · axioms unavailable
+- `HeightSwitch.precise_shift` · line 4260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tight_tests {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) :
-    -1.37235 ≤ polyTest s qLo 1 ∧ 4257.33 ≤ polyTest s qLo 2 ∧ 355700 ≤ polyTest s qLo 3 ∧
-    polyTest s qHi 1 ≤ -1.37264 ∧ polyTest s qHi 2 ≤ 4257.46 ∧ polyTest s qHi 3 ≤ 355800
+HeightSwitch.precise_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.qLo ≤ HeightSwitch.shiftQ (K ^ 2) ∧ HeightSwitch.shiftQ (K ^ 2) ≤ HeightSwitch.qHi
 ```
 
-- `test_tail3` · line 4242 · unverified · axioms unavailable
+- `HeightSwitch.segment_spec` · line 4298 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_tail3 {s q : ℝ} (hs : 8/3 ≤ s) (hs' : s ≤ 11/4)
-    (hq : 3 ≤ q) (hq' : q ≤ 4) :
-    |(-curvature s)*(shiftQ s - q) -
-      (polyTest s q 1 * exp (-s) + polyTest s q 2 * exp (-(2^2*s)) + polyTest s q 3 * exp (-(3^2*s)))| ≤
-      1000 * exp (-s)/2500000000
+HeightSwitch.segment_spec (a j : ℕ) (hs : HeightSwitch.segment a j = true) (h : ℕ) (hl : a ≤ h) (hr : h < a + j) :
+  HeightSwitch.verify h = true
 ```
 
-- `precise_shift` · line 4260 · unverified · axioms unavailable
+- `HeightSwitch.checked_row` · line 4308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem precise_shift {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    qLo ≤ shiftQ (K^2) ∧ shiftQ (K^2) ≤ qHi
+HeightSwitch.checked_row {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 1 ≤ h)
+  (hv : HeightSwitch.verify h = true) :
+  HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h = HeightSwitch.firstRow h ∧
+    h + 1 < HeightSwitch.firstRow h ∧
+      dyckHeightCount (HeightSwitch.firstRow h) h < dyckHeightCount (HeightSwitch.firstRow h) (h + 1) ∧
+        dyckHeightCount (HeightSwitch.firstRow h - 1) (h + 1) ≤ dyckHeightCount (HeightSwitch.firstRow h - 1) h
 ```
 
-- `segment_spec` · line 4298 · unverified · axioms unavailable
+- `HeightSwitch.quartic_pos` · line 4340 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma segment_spec (a j : ℕ) (hs : segment a j = true) (h : ℕ) (hl : a ≤ h) (hr : h < a+j) :
-    verify h = true
+HeightSwitch.quartic_pos {n : ℕ} {k : ℤ} (hk : 11 * (↑n + 2) ≤ 4 * ↑k ^ 2) : 0 < HeightSwitch.quartic n k
 ```
 
-- `checked_row` · line 4308 · unverified · axioms unavailable
+- `HeightSwitch.descending_tail` · line 4351 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma checked_row {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 1 ≤ h) (hv : verify h = true) :
-    boundary (K^2) (shiftQ (K^2)) h = firstRow h ∧
-    h+1 < firstRow h ∧
-    dyckHeightCount (firstRow h) h < dyckHeightCount (firstRow h) (h+1) ∧
-    dyckHeightCount (firstRow h-1) (h+1) ≤ dyckHeightCount (firstRow h-1) h
+HeightSwitch.descending_tail (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (ht : 11 * (n + 2) ≤ 4 * (h + 2) ^ 2) :
+  dyckHeightCount n (h + 1) ≤ dyckHeightCount n h
 ```
 
-- `quartic_pos` · line 4340 · unverified · axioms unavailable
+- `HeightSwitch.win_of_check` · line 4377 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma quartic_pos {n : ℕ} {k : ℤ} (hk : 11*((n:ℝ)+2) ≤ 4*(k:ℝ)^2) :
-    0 < quartic n k
+HeightSwitch.win_of_check {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) (hh : 1 ≤ h)
+  (hn : h < n) (hv : HeightSwitch.verify h = true) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `descending_tail` · line 4351 · unverified · axioms unavailable
+- `HeightSwitch.tail_agrees` · line 4388 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem descending_tail (n h : ℕ) (hh : 1 ≤ h) (hn : h < n)
-    (ht : 11*(n+2) ≤ 4*(h+2)^2) : dyckHeightCount n (h+1) ≤ dyckHeightCount n h
+HeightSwitch.tail_agrees {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) (hh : 1 ≤ h)
+  (hn : h < n) (ht : 11 * (n + 2) ≤ 4 * (h + 2) ^ 2) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `win_of_check` · line 4377 · unverified · axioms unavailable
+- `HeightSwitch.first_segment` · line 4398 · verified · axioms `propext`
 
 ```lean
-lemma win_of_check {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (hv : verify h = true) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.first_segment : HeightSwitch.segment 1 64 = true
 ```
 
-- `tail_agrees` · line 4388 · unverified · axioms unavailable
+- `HeightSwitch.second_segment` · line 4400 · verified · axioms `propext`
 
 ```lean
-lemma tail_agrees {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (ht : 11*(n+2) ≤ 4*(h+2)^2) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.second_segment : HeightSwitch.segment 65 36 = true
 ```
 
-- `first_segment` · line 4398 · unverified · axioms unavailable
+- `HeightSwitch.verified_prefix` · line 4402 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma first_segment : segment 1 64 = true
+HeightSwitch.verified_prefix (h : ℕ) (hh : 1 ≤ h) (hu : h ≤ 100) : HeightSwitch.verify h = true
 ```
 
-- `second_segment` · line 4400 · unverified · axioms unavailable
+- `HeightSwitch.prefix_comparison` · line 4407 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma second_segment : segment 65 36 = true
+HeightSwitch.prefix_comparison {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) (hh : 1 ≤ h)
+  (hn : h < n) (hu : n ≤ 3855) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `verified_prefix` · line 4402 · unverified · axioms unavailable
+- `HeightSwitch.prefix_formula` · line 4416 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem verified_prefix (h : ℕ) (hh : 1 ≤ h) (hu : h ≤ 100) : verify h = true
+HeightSwitch.prefix_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) (hn : 1 ≤ n)
+  (hu : n ≤ 3855) : 0 ≤ K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) ∧ ↑(modalHeight n) = HeightSwitch.guess (K ^ 2) n
 ```
 
-- `prefix_comparison` · line 4407 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.S_pos` · line 4450 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_comparison {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) (hu : n ≤ 3855) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.Bounds.S_pos : 0 < ↑HeightSwitch.Bounds.S
 ```
 
-- `prefix_formula` · line 4416 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.whole` · line 4461 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_formula {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 3855) :
-    0 ≤ K^2*n+shiftQ (K^2) ∧ (modalHeight n : ℤ) = guess (K^2) n
+HeightSwitch.Bounds.Fits.whole (a : ℕ) : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.whole a) ↑a
 ```
 
-- `S_pos` · line 4450 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.add` · line 4482 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma S_pos : (0:ℝ) < S
+HeightSwitch.Bounds.Fits.add {a b : HeightSwitch.Bounds.Box} {x y : ℝ} (ha : HeightSwitch.Bounds.Fits a x)
+  (hb : HeightSwitch.Bounds.Fits b y) : HeightSwitch.Bounds.Fits (a + b) (x + y)
 ```
 
-- `Fits.whole` · line 4461 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.neg` · line 4487 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.whole (a : ℕ) : Fits (Bounds.whole a) a
+HeightSwitch.Bounds.Fits.neg {a : HeightSwitch.Bounds.Box} {x : ℝ} (ha : HeightSwitch.Bounds.Fits a x) :
+  HeightSwitch.Bounds.Fits (-a) (-x)
 ```
 
-- `Fits.add` · line 4482 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.sub` · line 4492 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.add (ha : Fits a x) (hb : Fits b y) : Fits (a+b) (x+y)
+HeightSwitch.Bounds.Fits.sub {a b : HeightSwitch.Bounds.Box} {x y : ℝ} (ha : HeightSwitch.Bounds.Fits a x)
+  (hb : HeightSwitch.Bounds.Fits b y) : HeightSwitch.Bounds.Fits (a - b) (x - y)
 ```
 
-- `Fits.neg` · line 4487 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.down_le` · line 4494 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.neg (ha : Fits a x) : Fits (-a) (-x)
+HeightSwitch.Bounds.down_le (a b : ℤ) (hb : 0 < ↑b) : ↑(HeightSwitch.Bounds.down a b) * ↑b ≤ ↑a
 ```
 
-- `Fits.sub` · line 4492 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.le_up` · line 4498 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.sub (ha : Fits a x) (hb : Fits b y) : Fits (a-b) (x-y)
+HeightSwitch.Bounds.le_up (a b : ℤ) (hb : 0 < ↑b) : ↑a ≤ ↑(HeightSwitch.Bounds.up a b) * ↑b
 ```
 
-- `down_le` · line 4494 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.div` · line 4505 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma down_le (a b : ℤ) (hb : (0:ℝ) < b) : (down a b:ℝ)*b ≤ a
+HeightSwitch.Bounds.Fits.div {a : HeightSwitch.Bounds.Box} {x : ℝ} (ha : HeightSwitch.Bounds.Fits a x) (n : ℕ)
+  (hn : 0 < n) : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.shrink a n) (x / ↑n)
 ```
 
-- `le_up` · line 4498 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.mul_corners` · line 4514 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma le_up (a b : ℤ) (hb : (0:ℝ) < b) : (a:ℝ) ≤ (up a b:ℝ)*b
+HeightSwitch.Bounds.mul_corners {x y p q u v : ℝ} (hp : p ≤ x) (hq : x ≤ q) (hu : u ≤ y) (hv : y ≤ v) :
+  min (min (p * u) (p * v)) (min (q * u) (q * v)) ≤ x * y ∧ x * y ≤ max (max (p * u) (p * v)) (max (q * u) (q * v))
 ```
 
-- `Fits.div` · line 4505 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.Fits.mul` · line 4529 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Fits.div (ha : Fits a x) (n : ℕ) (hn : 0 < n) : Fits (shrink a n) (x/n)
+HeightSwitch.Bounds.Fits.mul {a b : HeightSwitch.Bounds.Box} {x y : ℝ} (ha : HeightSwitch.Bounds.Fits a x)
+  (hb : HeightSwitch.Bounds.Fits b y) : HeightSwitch.Bounds.Fits (a * b) (x * y)
 ```
 
-- `mul_corners` · line 4514 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.compute_fits` · line 4575 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mul_corners {p q u v : ℝ} (hp : p ≤ x) (hq : x ≤ q) (hu : u ≤ y) (hv : y ≤ v) :
-    min (min (p*u) (p*v)) (min (q*u) (q*v)) ≤ x*y ∧
-    x*y ≤ max (max (p*u) (p*v)) (max (q*u) (q*v))
+HeightSwitch.Bounds.compute_fits {z b D T x e i j k : ℝ} {z' b' D' T' x' e' i' j' k' : HeightSwitch.Bounds.Box}
+  (hz : HeightSwitch.Bounds.Fits z' z) (hb : HeightSwitch.Bounds.Fits b' b) (hD : HeightSwitch.Bounds.Fits D' D)
+  (hT : HeightSwitch.Bounds.Fits T' T) (hx : HeightSwitch.Bounds.Fits x' x) (he : HeightSwitch.Bounds.Fits e' e)
+  (hi : HeightSwitch.Bounds.Fits i' i) (hj : HeightSwitch.Bounds.Fits j' j) (hk : HeightSwitch.Bounds.Fits k' k) :
+  have c := HeightSwitch.Bounds.compute HeightSwitch.Bounds.whole HeightSwitch.Bounds.shrink z' b' D' T' x' e' i' j' k';
+  have t := HeightSwitch.Bounds.compute Nat.cast HeightSwitch.Bounds.fdiv z b D T x e i j k;
+  HeightSwitch.Bounds.Fits c.1 t.1 ∧ HeightSwitch.Bounds.Fits c.2.1 t.2.1 ∧ HeightSwitch.Bounds.Fits c.2.2 t.2.2
 ```
 
-- `Fits.mul` · line 4529 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.valid_three` · line 4663 · verified · axioms `propext`
 
 ```lean
-lemma Fits.mul (ha : Fits a x) (hb : Fits b y) : Fits (a*b) (x*y)
+HeightSwitch.Bounds.valid_three :
+  HeightSwitch.Bounds.valid 10 ∧ HeightSwitch.Bounds.valid 1000 ∧ HeightSwitch.Bounds.valid 27000
 ```
 
-- `compute_fits` · line 4575 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.bounds_three` · line 4666 · verified · axioms `propext`
 
 ```lean
-lemma compute_fits {z b D T x e i j k : ℝ}
-    {z' b' D' T' x' e' i' j' k' : Box}
-    (hz : Fits z' z)
-    (hb : Fits b' b)
-    (hD : Fits D' D)
-    (hT : Fits T' T)
-    (hx : Fits x' x)
-    (he : Fits e' e)
-    (hi : Fits i' i)
-    (hj : Fits j' j)
-    (hk : Fits k' k)
-    :
-    let c
+HeightSwitch.Bounds.bounds_three :
+  -14 * HeightSwitch.Bounds.S ≤ 10 * (HeightSwitch.Bounds.headBox 10).lo ∧
+    10 * (HeightSwitch.Bounds.headBox 10).hi ≤ -4 * HeightSwitch.Bounds.S ∧
+      -12 * HeightSwitch.Bounds.S ≤ (HeightSwitch.Bounds.headBox 1000).lo ∧
+        (HeightSwitch.Bounds.headBox 1000).hi ≤ 12 * HeightSwitch.Bounds.S ∧
+          -400 * HeightSwitch.Bounds.S ≤ (HeightSwitch.Bounds.headBox 27000).lo ∧
+            (HeightSwitch.Bounds.headBox 27000).hi ≤ 400 * HeightSwitch.Bounds.S
 ```
 
-- `valid_three` · line 4663 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.scale_fits` · line 4671 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma valid_three : valid 10 ∧ valid 1000 ∧ valid 27000
+HeightSwitch.Bounds.scale_fits {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Bounds.scaleBox s
 ```
 
-- `bounds_three` · line 4666 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.x_fits` · line 4675 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bounds_three :
-    (-14)*S ≤ 10*(headBox 10).lo ∧ 10*(headBox 10).hi ≤ -4*S ∧
-    (-12)*S ≤ (headBox 1000).lo ∧ (headBox 1000).hi ≤ 12*S ∧
-    (-400)*S ≤ (headBox 27000).lo ∧ (headBox 27000).hi ≤ 400*S
+HeightSwitch.Bounds.x_fits {x : ℝ} (hx : 0 < x) (hx' : x ≤ 1 / 3800) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Bounds.xBox x
 ```
 
-- `scale_fits` · line 4671 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.w_fits` · line 4679 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_fits {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) : Fits scaleBox s
+HeightSwitch.Bounds.w_fits {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h t : ℕ)
+  (ht : |HeightSwitch.residual (K ^ 2) n h| ≤ ↑t / 10000) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.wBox t) ((↑h + 2) ^ 2 - K ^ 2 * HeightSwitch.width n)
 ```
 
-- `x_fits` · line 4675 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.rem_fits` · line 4692 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma x_fits {x : ℝ} (hx : 0 < x) (hx' : x ≤ 1/3800) : Fits xBox x
+HeightSwitch.Bounds.rem_fits {y : ℝ} (hy : |y| ≤ 3) : HeightSwitch.Bounds.Fits HeightSwitch.Bounds.remBox y
 ```
 
-- `w_fits` · line 4679 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.err_fits` · line 4697 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma w_fits {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h t : ℕ) (ht : |residual (K^2) n h| ≤ t/10000) :
-    Fits (wBox t) (((h:ℝ)+2)^2-K^2*width n)
+HeightSwitch.Bounds.err_fits (a : ℕ) {e : ℝ} (he : -(3 * ↑a ^ 2) ^ 4 / 20 - 1 ≤ e) (he' : e ≤ (3 * ↑a ^ 2) ^ 2) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.errBox a) e
 ```
 
-- `rem_fits` · line 4692 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.mult_fits` · line 4702 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rem_fits {y : ℝ} (hy : |y| ≤ 3) : Fits remBox y
+HeightSwitch.Bounds.mult_fits {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) {a : ℕ} (ha : 1 ≤ a)
+  (ha' : a ≤ 4) : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.multBox a) (Real.exp (-(↑a ^ 2 * s)) / Real.exp (-s))
 ```
 
-- `err_fits` · line 4697 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.valid.safe_at` · line 4721 · verified · axioms `propext`
 
 ```lean
-lemma err_fits (a : ℕ) {e : ℝ} (he : -(3*(a:ℝ)^2)^4/20-1 ≤ e) (he' : e ≤ (3*(a:ℝ)^2)^2) :
-    Fits (errBox a) e
+HeightSwitch.Bounds.valid.safe_at {t : ℕ} (hv : HeightSwitch.Bounds.valid t) {a r : ℕ} (ha : a ≤ 4) (hr : r < a) :
+  HeightSwitch.Bounds.safe t a r
 ```
 
-- `mult_fits` · line 4702 · unverified · axioms unavailable
+- `HeightSwitch.Bounds.box_approx` · line 4741 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mult_fits {s : ℝ} (hs : sLo ≤ s) (hs' : s ≤ sHi) {a : ℕ} (ha : 1 ≤ a) (ha' : a ≤ 4) :
-    Fits (multBox a) (exp (-((a:ℝ)^2*s))/exp (-s))
+HeightSwitch.Bounds.box_approx {a r : ℕ} {sb wb xb : HeightSwitch.Bounds.Box}
+  (hsa : HeightSwitch.Bounds.passes (HeightSwitch.Bounds.boxes sb wb xb a r)) {s w x e : ℝ}
+  (hs : HeightSwitch.Bounds.Fits sb s) (hw : HeightSwitch.Bounds.Fits wb w) (hx : HeightSwitch.Bounds.Fits xb x)
+  (he : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.errBox a) e) :
+  HeightSwitch.Bounds.ApproxBox (HeightSwitch.Bounds.boxes sb wb xb a r).2.2 (↑a ^ 2 * s) (↑a ^ 2 * w + ↑r ^ 2)
+    (4 * (↑a ^ 2 * s) * ↑r ^ 2) (4 * (↑a ^ 2 * w) * ↑r ^ 2) x e
 ```
 
-- `valid.safe_at` · line 4721 · unverified · axioms unavailable
+- `HeightSwitch.jet_bound` · line 4770 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma valid.safe_at {t : ℕ} (hv : valid t) {a r : ℕ} (ha : a ≤ 4) (hr : r < a) :
-    safe t a r
+HeightSwitch.jet_bound {p c : ℝ} (hp : |p| ≤ 1) (hc : c ∈ Set.uIcc 0 p) : |Real.exp c| ≤ 3
 ```
 
-- `box_approx` · line 4741 · unverified · axioms unavailable
+- `HeightSwitch.exp_jet` · line 4781 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma box_approx {a r : ℕ} {sb wb xb : Box} (hsa : passes (boxes sb wb xb a r)) {s w x e : ℝ}
-    (hs : Fits sb s) (hw : Fits wb w) (hx : Fits xb x)
-    (he : Fits (errBox a) e) :
-    ApproxBox (boxes sb wb xb a r).2.2 ((a:ℝ)^2*s) ((a:ℝ)^2*w+(r:ℝ)^2)
-      (4*((a:ℝ)^2*s)*(r:ℝ)^2) (4*((a:ℝ)^2*w)*(r:ℝ)^2) x e
+HeightSwitch.exp_jet (p : ℝ) (hp : |p| ≤ 1) : ∃ u, |u| ≤ 3 ∧ Real.exp p = 1 + p + p ^ 2 / 2 + p ^ 3 * u / 6
 ```
 
-- `jet_bound` · line 4770 · unverified · axioms unavailable
+- `HeightSwitch.cosh_jet` · line 4804 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma jet_bound {p c : ℝ} (hp : |p| ≤ 1) (hc : c ∈ Set.uIcc 0 p) :
-    |exp c| ≤ 3
+HeightSwitch.cosh_jet (p : ℝ) (hp : |p| ≤ 1) : ∃ u, |u| ≤ 3 ∧ Real.cosh p = 1 + p ^ 2 / 2 + p ^ 4 / 24 + p ^ 6 * u / 720
 ```
 
-- `exp_jet` · line 4781 · unverified · axioms unavailable
+- `HeightSwitch.sinh_jet` · line 4838 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_jet (p : ℝ) (hp : |p| ≤ 1) :
-    ∃ u : ℝ, |u| ≤ 3 ∧ exp p = 1 + p + p^2/2 + p^3*u/6
+HeightSwitch.sinh_jet (p : ℝ) (hp : |p| ≤ 1) : ∃ u, |u| ≤ 3 ∧ Real.sinh p = p + p ^ 3 / 6 + p ^ 5 * u / 120
 ```
 
-- `cosh_jet` · line 4804 · unverified · axioms unavailable
+- `HeightSwitch.expo_split` · line 4873 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cosh_jet (p : ℝ) (hp : |p| ≤ 1) :
-    ∃ u : ℝ, |u| ≤ 3 ∧ cosh p = 1 + p^2/2 + p^4/24 + p^6*u/720
+HeightSwitch.expo_split (x e z b d c : ℝ) (hc : c ^ 2 = x * d) :
+  have v := z + b * x;
+  have A0 := -b - z * z / 6;
+  have A1 := -(b * (v + z) + d) / 6 + v / 12 - v * (v * v + 3 * x * d) / 15 + x * e;
+  have B1 := -v / 3 + x * (1 / 12 - (3 * (v * v) + x * d) / 15);
+  HeightSwitch.expo x e (v + c) = -z + x * (A0 + x * A1) + c * (-1 + x * B1)
 ```
 
-- `sinh_jet` · line 4838 · unverified · axioms unavailable
+- `HeightSwitch.quart_split` · line 4883 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sinh_jet (p : ℝ) (hp : |p| ≤ 1) :
-    ∃ u : ℝ, |u| ≤ 3 ∧ sinh p = p + p^3/6 + p^5*u/120
+HeightSwitch.quart_split (x z b D T c : ℝ) (hc : c ^ 2 = x * (D + x * T)) :
+  have P := 4 * (z * z) - 12 * z + 3;
+  have E0 := (8 * z - 12) * b + 4 * D + 14 * z - 6;
+  have E1 := 4 * (b * b) + 4 * T + 14 * b + 9 / 4;
+  HeightSwitch.quart x (z + b * x + c) = P + x * (E0 + x * E1) + c * (8 * z - 12 + x * (8 * b + 14))
 ```
 
-- `expo_split` · line 4873 · unverified · axioms unavailable
+- `HeightSwitch.mean_exp` · line 4892 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma expo_split (x e z b d c : ℝ) (hc : c^2 = x*d) :
-    let v
+HeightSwitch.mean_exp (z y u V W : ℝ) :
+  (Real.exp (-z + y + u) * (V + W) + Real.exp (-z + y + -u) * (V + -W)) / 2 =
+    Real.exp (-z) * Real.exp y * (V * Real.cosh u + W * Real.sinh u)
 ```
 
-- `quart_split` · line 4883 · unverified · axioms unavailable
+- `HeightSwitch.cosh_expand` · line 4898 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma quart_split (x z b D T c : ℝ) (hc : c^2 = x*(D+x*T)) :
-    let P
+HeightSwitch.cosh_expand (x d D T B B1 i c : ℝ) (hc : c ^ 2 = x * d) (hd : d = D + x * T) (hb : B = -1 + x * B1)
+  (hi : Real.cosh (c * B) = 1 + (c * B) ^ 2 / 2 + (c * B) ^ 4 / 24 + (c * B) ^ 6 * i / 720) :
+  Real.cosh (c * B) =
+    1 + x * D / 2 +
+      x ^ 2 * ((T + d * B1 * (B - 1)) / 2 + d * d * (B * B * (B * B)) / 24 * (1 + x * d * (B * B) * i / 30))
 ```
 
-- `mean_exp` · line 4892 · unverified · axioms unavailable
+- `HeightSwitch.sinh_expand` · line 4907 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mean_exp (z y u V W : ℝ) :
-    (exp (-z+y+u)*(V+W)+exp (-z+y+(-u))*(V+(-W)))/2 =
-    exp (-z)*exp y*(V*cosh u+W*sinh u)
+HeightSwitch.sinh_expand (x d B j c : ℝ) (hc : c ^ 2 = x * d)
+  (hj : Real.sinh (c * B) = c * B + (c * B) ^ 3 / 6 + (c * B) ^ 5 * j / 120) :
+  Real.sinh (c * B) = c * B * (1 + x * (d * (B * B) / 6 * (1 + x * d * (B * B) * j / 20)))
 ```
 
-- `cosh_expand` · line 4898 · unverified · axioms unavailable
+- `HeightSwitch.exp_expand` · line 4914 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cosh_expand (x d D T B B1 i c : ℝ) (hc : c^2 = x*d)
-    (hd : d = D+x*T) (hb : B = -1+x*B1)
-    (hi : cosh (c*B) = 1+(c*B)^2/2+(c*B)^4/24+(c*B)^6*i/720) :
-    cosh (c*B) = 1+x*D/2+x^2*((T+d*B1*(B-1))/2+
-      (d*d)*((B*B)*(B*B))/24*(1+x*d*(B*B)*i/30))
+HeightSwitch.exp_expand (x A A0 A1 k : ℝ) (ha : A = A0 + x * A1)
+  (hk : Real.exp (x * A) = 1 + x * A + (x * A) ^ 2 / 2 + (x * A) ^ 3 * k / 6) :
+  Real.exp (x * A) = 1 + x * A0 + x ^ 2 * (A1 + A * A / 2 * (1 + x * A * k / 3))
 ```
 
-- `sinh_expand` · line 4907 · unverified · axioms unavailable
+- `HeightSwitch.inside_expand` · line 4920 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sinh_expand (x d B j c : ℝ) (hc : c^2 = x*d)
-    (hj : sinh (c*B) = c*B+(c*B)^3/6+(c*B)^5*j/120) :
-    sinh (c*B) = c*B*(1+x*(d*(B*B)/6*(1+x*d*(B*B)*j/20)))
+HeightSwitch.inside_expand (x d D T B B1 c P E E0 E1 O O0 O1 F G : ℝ) (hc : c ^ 2 = x * d) (hd : d = D + x * T)
+  (hb : B = -1 + x * B1) (he : E = E0 + x * E1) (ho : O = O0 + x * O1) :
+  have M := E0 + P * D / 2 - D * O0;
+  have N := E1 + E * D / 2 + (P + x * E) * F - T * O0 + d * (B1 * O - O1 + B * O * G);
+  (P + x * E) * (1 + x * D / 2 + x ^ 2 * F) + c * O * (c * B * (1 + x * G)) = P + x * (M + x * N)
 ```
 
-- `exp_expand` · line 4914 · unverified · axioms unavailable
+- `HeightSwitch.outer_expand` · line 4929 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exp_expand (x A A0 A1 k : ℝ) (ha : A = A0+x*A1)
-    (hk : exp (x*A) = 1+x*A+(x*A)^2/2+(x*A)^3*k/6) :
-    exp (x*A) = 1+x*A0+x^2*(A1+(A*A)/2*(1+x*A*k/3))
+HeightSwitch.outer_expand (x A0 H P M N : ℝ) :
+  (1 + x * A0 + x ^ 2 * H) * (P + x * (M + x * N)) =
+    P + x * (M + A0 * P) + x ^ 2 * (N + A0 * (M + x * N) + H * (P + x * (M + x * N)))
 ```
 
-- `inside_expand` · line 4920 · unverified · axioms unavailable
+- `HeightSwitch.localX_eq` · line 4935 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma inside_expand (x d D T B B1 c P E E0 E1 O O0 O1 F G : ℝ) (hc : c^2 = x*d)
-    (hd : d = D+x*T) (hb : B = -1+x*B1)
-    (he : E = E0+x*E1) (ho : O = O0+x*O1) :
-    let M
+HeightSwitch.localX_eq (z x b D : ℝ) :
+  have P := 4 * (z * z) - 12 * z + 3;
+  have M := (8 * z - 12) * b + 4 * D + 14 * z - 6 + P * D / 2 - D * (8 * z - 12);
+  Real.exp (-z) * (P + x * (M + (-b - z * z / 6) * P)) = HeightSwitch.localX z x b D
 ```
 
-- `outer_expand` · line 4929 · unverified · axioms unavailable
+- `HeightSwitch.sample_pair` · line 4946 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma outer_expand (x A0 H P M N : ℝ) :
-    (1+x*A0+x^2*H)*(P+x*(M+x*N)) =
-    P+x*(M+A0*P)+x^2*(N+A0*(M+x*N)+H*(P+x*(M+x*N)))
+HeightSwitch.sample_pair {bnd : HeightSwitch.Bounds.Box} {z b D T x e c : ℝ}
+  (h : HeightSwitch.Bounds.ApproxBox bnd z b D T x e) (hc : c ^ 2 = x * (D + x * T)) :
+  ∃ R,
+    HeightSwitch.Bounds.Fits bnd R ∧
+      (HeightSwitch.sample x e (z + b * x + c) + HeightSwitch.sample x e (z + b * x - c)) / 2 =
+        HeightSwitch.localX z x b D + Real.exp (-z) * x ^ 2 * R
 ```
 
-- `localX_eq` · line 4935 · unverified · axioms unavailable
+- `HeightSwitch.small_log` · line 5000 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma localX_eq (z x b D : ℝ) :
-    let P
+HeightSwitch.small_log {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1 / 6) :
+  Real.exp (-(2 * v + 2 * v ^ 3 / 3 + 2 * v ^ 5 / 5) - 2 * v ^ 7 / 5) ≤ (1 - v) / (1 + v)
 ```
 
-- `sample_pair` · line 4946 · unverified · axioms unavailable
+- `HeightSwitch.seventh_tight` · line 5011 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sample_pair {bnd : Box} {z b D T x e c : ℝ}
-    (h : ApproxBox bnd z b D T x e) (hc : c^2 = x*(D+x*T)) :
-    ∃ R : ℝ, Fits bnd R ∧
-      (sample x e (z+b*x+c)+sample x e (z+b*x-c))/2 =
-      localX z x b D + exp (-z)*x^2*R
+HeightSwitch.seventh_tight (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
+  k ^ 8 / 20 / m ^ 7 + 2 * HeightSwitch.gap m k ^ 7 / 5 ≤ (k + 1) ^ 8 / 20 / m ^ 7
 ```
 
-- `small_log` · line 5000 · unverified · axioms unavailable
+- `HeightSwitch.ratio_refined` · line 5019 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_log {v : ℝ} (hv : 0 ≤ v) (hv' : v ≤ 1/6) :
-    exp (-(2*v+2*v^3/3+2*v^5/5)-2*v^7/5) ≤ (1-v)/(1+v)
+HeightSwitch.ratio_refined (n k : ℕ) (hk : 6 * ↑k ≤ HeightSwitch.width n) :
+  Real.exp (-HeightSwitch.loss2 (HeightSwitch.width n) ↑k - ↑k ^ 8 / 20 / HeightSwitch.width n ^ 7) ≤
+    HeightSwitch.ratio n k
 ```
 
-- `seventh_tight` · line 5011 · unverified · axioms unavailable
+- `HeightSwitch.ratio_pair` · line 5034 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma seventh_tight (m k : ℝ) (hm : 0 < m) (hk : 0 ≤ k) :
-    k^8/20/m^7 + 2*(gap m k)^7/5 ≤ (k+1)^8/20/m^7
+HeightSwitch.ratio_pair (n k : ℕ) {p x U : ℝ} (hn : 3800 ≤ HeightSwitch.width n) (hx : x = (HeightSwitch.width n)⁻¹)
+  (hp : p = HeightSwitch.qarg (HeightSwitch.width n) ↑k) (hu : p ≤ U) (hu' : 36 * U ≤ HeightSwitch.width n) :
+  Real.exp (HeightSwitch.expo x (-U ^ 4 / 20 - 1) p) ≤ HeightSwitch.ratio n k ∧
+    HeightSwitch.ratio n k ≤ Real.exp (HeightSwitch.expo x (U ^ 2) p)
 ```
 
-- `ratio_refined` · line 5019 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.toWindow` · line 5068 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_refined (n k : ℕ) (hk : 6*(k:ℝ) ≤ width n) :
-    exp (-loss2 (width n) k - (k:ℝ)^8/20/(width n)^7) ≤ ratio n k
+HeightSwitch.Sharp.toWindow {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : HeightSwitch.Window s m L
 ```
 
-- `ratio_pair` · line 5034 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.smin` · line 5069 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_pair (n k : ℕ) {p x U : ℝ} (hn : 3800 ≤ width n)
-    (hx : x = (width n)⁻¹) (hp : p = qarg (width n) k)
-    (hu : p ≤ U) (hu' : 36*U ≤ width n) :
-    exp (expo x (-U^4/20-1) p) ≤ ratio n k ∧ ratio n k ≤ exp (expo x (U^2) p)
+HeightSwitch.Sharp.smin {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : HeightSwitch.sLo ≤ s
 ```
 
-- `Sharp.arg` · line 5074 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.smax` · line 5070 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Sharp.arg {s m L a r : ℝ} (h : Sharp s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
-    5/2*a^2 ≤ qarg m (a*L+r) ∧ qarg m (a*L+r) ≤ 3*a^2
+HeightSwitch.Sharp.smax {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : s ≤ HeightSwitch.sHi
 ```
 
-- `quart_nonneg` · line 5098 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.mmin` · line 5071 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma quart_nonneg {x p : ℝ} (hx : 0 ≤ x) (hp : 3 ≤ p) : 0 ≤ quart x p
+HeightSwitch.Sharp.mmin {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : 3800 ≤ m
 ```
 
-- `ratio_weight` · line 5102 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.Lmin` · line 5072 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ratio_weight {n k : ℕ} {x p U : ℝ} (hn : 3800 ≤ width n)
-    (hx : x = (width n)⁻¹) (hp : p = qarg (width n) k)
-    (hu : p ≤ U) (hu' : 36*U ≤ width n) :
-    (0 ≤ quart x p →
-      sample x (-U^4/20-1) p ≤ kernel n k ∧ kernel n k ≤ sample x (U^2) p) ∧
-    (quart x p ≤ 0 →
-      sample x (U^2) p ≤ kernel n k ∧ kernel n k ≤ sample x (-U^4/20-1) p)
+HeightSwitch.Sharp.Lmin {s m L : ℝ} (self : HeightSwitch.Sharp s m L) : 103 ≤ L
 ```
 
-- `real_pair_sandwich` · line 5117 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.arg` · line 5074 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma real_pair_sandwich {s L a r x : ℝ} {n k l : ℕ}
-    (h : Sharp s (width n) L) (hx : x = (width n)⁻¹)
-    (ha : 1 ≤ a) (ha' : 36*(3*a^2) ≤ width n) (hr : |r| ≤ a) (hr' : 2 ≤ a ∨ r = 0)
-    (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
-    let U
+HeightSwitch.Sharp.arg {s m L a r : ℝ} (h : HeightSwitch.Sharp s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) :
+  5 / 2 * a ^ 2 ≤ HeightSwitch.qarg m (a * L + r) ∧ HeightSwitch.qarg m (a * L + r) ≤ 3 * a ^ 2
 ```
 
-- `fit_sandwich` · line 5152 · unverified · axioms unavailable
+- `HeightSwitch.quart_nonneg` · line 5098 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fit_sandwich {b : Box} {u v y : ℝ} (hu : Fits b u) (hv : Fits b v)
-    (h : u ≤ y ∧ y ≤ v) : Fits b y
+HeightSwitch.quart_nonneg {x p : ℝ} (hx : 0 ≤ x) (hp : 3 ≤ p) : 0 ≤ HeightSwitch.quart x p
 ```
 
-- `scaled_sample` · line 5159 · unverified · axioms unavailable
+- `HeightSwitch.ratio_weight` · line 5102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scaled_sample {s m L : ℝ} {a r : ℕ} {sb wb xb mb : Box}
-    (h : Sharp s m L) (hs : Fits sb s) (hw : Fits wb (L^2-s*m)) (hx : Fits xb m⁻¹)
-    (hmul : Fits mb (exp (-((a:ℝ)^2*s))/exp (-s))) (hsa : passes (boxes sb wb xb a r))
-    {e : ℝ} (he : Fits (errBox a) e) :
-    Fits (mb*(boxes sb wb xb a r).2.2)
-      (normalizeAt s m*((sample m⁻¹ e (qarg m (a*L+r))+
-        sample m⁻¹ e (qarg m (a*L-r)))/2-localApprox s m L a r))
+HeightSwitch.ratio_weight {n k : ℕ} {x p U : ℝ} (hn : 3800 ≤ HeightSwitch.width n) (hx : x = (HeightSwitch.width n)⁻¹)
+  (hp : p = HeightSwitch.qarg (HeightSwitch.width n) ↑k) (hu : p ≤ U) (hu' : 36 * U ≤ HeightSwitch.width n) :
+  (0 ≤ HeightSwitch.quart x p →
+      HeightSwitch.sample x (-U ^ 4 / 20 - 1) p ≤ HeightSwitch.kernel n k ∧
+        HeightSwitch.kernel n k ≤ HeightSwitch.sample x (U ^ 2) p) ∧
+    (HeightSwitch.quart x p ≤ 0 →
+      HeightSwitch.sample x (U ^ 2) p ≤ HeightSwitch.kernel n k ∧
+        HeightSwitch.kernel n k ≤ HeightSwitch.sample x (-U ^ 4 / 20 - 1) p)
 ```
 
-- `paired_box` · line 5196 · unverified · axioms unavailable
+- `HeightSwitch.real_pair_sandwich` · line 5117 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma paired_box {s L : ℝ} {a r n k l : ℕ} {sb wb xb mb : Box}
-    (h : Sharp s (width n) L) (hsc : Fits sb s) (hw : Fits wb (L^2-s*width n))
-    (hx : Fits xb (width n)⁻¹) (hmul : Fits mb (exp (-((a:ℝ)^2*s))/exp (-s)))
-    (hsa : passes (boxes sb wb xb a r)) (ha : 36*(3*(a:ℝ)^2) ≤ width n) (hr : r < a)
-    (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
-    Fits (mb*(boxes sb wb xb a r).2.2)
-      (normalizeAt s (width n)*((kernel n k+kernel n l)/2-localApprox s (width n) L a r))
+HeightSwitch.real_pair_sandwich {s L a r x : ℝ} {n k l : ℕ} (h : HeightSwitch.Sharp s (HeightSwitch.width n) L)
+  (hx : x = (HeightSwitch.width n)⁻¹) (ha : 1 ≤ a) (ha' : 36 * (3 * a ^ 2) ≤ HeightSwitch.width n) (hr : |r| ≤ a)
+  (hr' : 2 ≤ a ∨ r = 0) (hk : ↑k = a * L + r) (hl : ↑l = a * L - r) :
+  have U := 3 * a ^ 2;
+  have p := HeightSwitch.qarg (HeightSwitch.width n) ↑k;
+  have q := HeightSwitch.qarg (HeightSwitch.width n) ↑l;
+  have f := fun e => (HeightSwitch.sample x e p + HeightSwitch.sample x e q) / 2;
+  have y := (HeightSwitch.kernel n k + HeightSwitch.kernel n l) / 2;
+  f (-U ^ 4 / 20 - 1) ≤ y ∧ y ≤ f (U ^ 2) ∨ f (U ^ 2) ≤ y ∧ y ≤ f (-U ^ 4 / 20 - 1)
 ```
 
-- `piece_fits` · line 5228 · unverified · axioms unavailable
+- `HeightSwitch.fit_sandwich` · line 5152 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma piece_fits {s : ℝ} {t n h : ℕ} (hw : Sharp s (width n) (h+2))
-    (hb : Fits (wBox t) (((h:ℝ)+2)^2-s*width n)) (hv : valid t)
-    (j r : ℕ) (hj : j ≤ 3) (hr : r ≤ j) :
-    Fits (unitBox t (j+1) r) (piece s n h j r)
+HeightSwitch.fit_sandwich {b : HeightSwitch.Bounds.Box} {u v y : ℝ} (hu : HeightSwitch.Bounds.Fits b u)
+  (hv : HeightSwitch.Bounds.Fits b v) (h : u ≤ y ∧ y ≤ v) : HeightSwitch.Bounds.Fits b y
 ```
 
-- `measured_eq` · line 5246 · unverified · axioms unavailable
+- `HeightSwitch.scaled_sample` · line 5159 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma measured_eq (s : ℝ) (n h j : ℕ) :
-    measured s n h j =
-    ∑ u ∈ range (j+1), ∑ v ∈ range (j+1), piece s n h j (u-v+(v-u))
+HeightSwitch.scaled_sample {s m L : ℝ} {a r : ℕ} {sb wb xb mb : HeightSwitch.Bounds.Box} (h : HeightSwitch.Sharp s m L)
+  (hs : HeightSwitch.Bounds.Fits sb s) (hw : HeightSwitch.Bounds.Fits wb (L ^ 2 - s * m))
+  (hx : HeightSwitch.Bounds.Fits xb m⁻¹) (hmul : HeightSwitch.Bounds.Fits mb (Real.exp (-(↑a ^ 2 * s)) / Real.exp (-s)))
+  (hsa : HeightSwitch.Bounds.passes (HeightSwitch.Bounds.boxes sb wb xb a r)) {e : ℝ}
+  (he : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.errBox a) e) :
+  HeightSwitch.Bounds.Fits (mb * (HeightSwitch.Bounds.boxes sb wb xb a r).2.2)
+    (HeightSwitch.normalizeAt s m *
+      ((HeightSwitch.sample m⁻¹ e (HeightSwitch.qarg m (↑a * L + ↑r)) +
+            HeightSwitch.sample m⁻¹ e (HeightSwitch.qarg m (↑a * L - ↑r))) /
+          2 -
+        HeightSwitch.localApprox s m L ↑a ↑r))
 ```
 
-- `head_fits` · line 5275 · unverified · axioms unavailable
+- `HeightSwitch.paired_box` · line 5196 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma head_fits {s : ℝ} {t n h : ℕ} (hw : Sharp s (width n) (h+2))
-    (hb : Fits (wBox t) (((h:ℝ)+2)^2-s*width n)) (hv : valid t) :
-    Fits (headBox t) (∑ j ∈ range 4, measured s n h j)
+HeightSwitch.paired_box {s L : ℝ} {a r n k l : ℕ} {sb wb xb mb : HeightSwitch.Bounds.Box}
+  (h : HeightSwitch.Sharp s (HeightSwitch.width n) L) (hsc : HeightSwitch.Bounds.Fits sb s)
+  (hw : HeightSwitch.Bounds.Fits wb (L ^ 2 - s * HeightSwitch.width n))
+  (hx : HeightSwitch.Bounds.Fits xb (HeightSwitch.width n)⁻¹)
+  (hmul : HeightSwitch.Bounds.Fits mb (Real.exp (-(↑a ^ 2 * s)) / Real.exp (-s)))
+  (hsa : HeightSwitch.Bounds.passes (HeightSwitch.Bounds.boxes sb wb xb a r))
+  (ha : 36 * (3 * ↑a ^ 2) ≤ HeightSwitch.width n) (hr : r < a) (hk : ↑k = ↑a * L + ↑r) (hl : ↑l = ↑a * L - ↑r) :
+  HeightSwitch.Bounds.Fits (mb * (HeightSwitch.Bounds.boxes sb wb xb a r).2.2)
+    (HeightSwitch.normalizeAt s (HeightSwitch.width n) *
+      ((HeightSwitch.kernel n k + HeightSwitch.kernel n l) / 2 -
+        HeightSwitch.localApprox s (HeightSwitch.width n) L ↑a ↑r))
 ```
 
-- `Sharp.weight` · line 5304 · unverified · axioms unavailable
+- `HeightSwitch.piece_fits` · line 5228 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma Sharp.weight {s m L a : ℝ} (h : Sharp s m L) : exp (-(a^2*s)) ≤ sharpWeight a
+HeightSwitch.piece_fits {s : ℝ} {t n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (hb : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.wBox t) ((↑h + 2) ^ 2 - s * HeightSwitch.width n))
+  (hv : HeightSwitch.Bounds.valid t) (j r : ℕ) (hj : j ≤ 3) (hr : r ≤ j) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.unitBox t (j + 1) r) (HeightSwitch.piece s n h j r)
 ```
 
-- `sharp_kernel_window` · line 5313 · unverified · axioms unavailable
+- `HeightSwitch.measured_eq` · line 5246 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_kernel_window {n k : ℕ} (hm : m = width n) (h : Sharp s m L)
-    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) :
-    |kernel n k - approx (a^2*s) m (drift s m L a r/m + tilt m L a r)| ≤
-      5000*(radius a)^6*sharpWeight a/m^2
+HeightSwitch.measured_eq (s : ℝ) (n h j : ℕ) :
+  HeightSwitch.measured s n h j = ∑ u ∈ range (j + 1), ∑ v ∈ range (j + 1), HeightSwitch.piece s n h j (u - v + (v - u))
 ```
 
-- `sharp_pair_estimate` · line 5328 · unverified · axioms unavailable
+- `HeightSwitch.head_fits` · line 5275 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_pair_estimate {n k l : ℕ} (hm : m = width n) (h : Sharp s m L)
-    (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : (k:ℝ) = a*L+r) (hl : (l:ℝ) = a*L-r) :
-    |(kernel n k + kernel n l)/2 - localApprox s m L a r| ≤
-      6000*(radius a)^6*sharpWeight a/m^2
+HeightSwitch.head_fits {s : ℝ} {t n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (hb : HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.wBox t) ((↑h + 2) ^ 2 - s * HeightSwitch.width n))
+  (hv : HeightSwitch.Bounds.valid t) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Bounds.headBox t) (∑ j ∈ range 4, HeightSwitch.measured s n h j)
 ```
 
-- `sharp_block_estimate` · line 5350 · unverified · axioms unavailable
+- `HeightSwitch.Sharp.weight` · line 5304 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_block_estimate {n h j : ℕ} (hw : Sharp s (width n) (h+2)) :
-    |block n h j - model s (width n) (h+2) (j+1)| ≤ sharpCost (j+1)/(width n)^2
+HeightSwitch.Sharp.weight {s m L a : ℝ} (h : HeightSwitch.Sharp s m L) :
+  Real.exp (-(a ^ 2 * s)) ≤ HeightSwitch.sharpWeight a
 ```
 
-- `sharpCost_eq` · line 5380 · unverified · axioms unavailable
+- `HeightSwitch.sharp_kernel_window` · line 5313 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharpCost_eq (a : ℝ) : sharpCost a = 6000000000*a^14*exp (-(5/2*a^2))
+HeightSwitch.sharp_kernel_window {s m L a r : ℝ} {n k : ℕ} (hm : m = HeightSwitch.width n)
+  (h : HeightSwitch.Sharp s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : ↑k = a * L + r) :
+  |HeightSwitch.kernel n k -
+        HeightSwitch.approx (a ^ 2 * s) m (HeightSwitch.drift s m L a r / m + HeightSwitch.tilt m L a r)| ≤
+    5000 * HeightSwitch.radius a ^ 6 * HeightSwitch.sharpWeight a / m ^ 2
 ```
 
-- `sharp_tail` · line 5384 · unverified · axioms unavailable
+- `HeightSwitch.sharp_pair_estimate` · line 5328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_tail (hs : s ≤ 3) (j : ℕ) :
-    sharpCost (j+5) ≤ exp (-s)/1000 * (1/2)^j
+HeightSwitch.sharp_pair_estimate {s m L a r : ℝ} {n k l : ℕ} (hm : m = HeightSwitch.width n)
+  (h : HeightSwitch.Sharp s m L) (ha : 1 ≤ a) (hr : |r| ≤ a) (hk : ↑k = a * L + r) (hl : ↑l = a * L - r) :
+  |(HeightSwitch.kernel n k + HeightSwitch.kernel n l) / 2 - HeightSwitch.localApprox s m L a r| ≤
+    6000 * HeightSwitch.radius a ^ 6 * HeightSwitch.sharpWeight a / m ^ 2
 ```
 
-- `measured_tail` · line 5415 · unverified · axioms unavailable
+- `HeightSwitch.sharp_block_estimate` · line 5350 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma measured_tail {n h : ℕ} (hw : Sharp s (width n) (h+2)) (j : ℕ) :
-    |measured s n h (j+4)| ≤ 1/1000*(1/2)^j
+HeightSwitch.sharp_block_estimate {s : ℝ} {n h j : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.block n h j - HeightSwitch.model s (HeightSwitch.width n) (↑h + 2) (↑j + 1)| ≤
+    HeightSwitch.sharpCost (↑j + 1) / HeightSwitch.width n ^ 2
 ```
 
-- `measured_sum` · line 5432 · unverified · axioms unavailable
+- `HeightSwitch.sharpCost_eq` · line 5380 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma measured_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) :
-    HasSum (measured (K^2) n h) (adjustment (K^2) n h)
+HeightSwitch.sharpCost_eq (a : ℝ) : HeightSwitch.sharpCost a = 6000000000 * a ^ 14 * Real.exp (-(5 / 2 * a ^ 2))
 ```
 
-- `effective_tail` · line 5444 · unverified · axioms unavailable
+- `HeightSwitch.sharp_tail` · line 5384 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma effective_tail {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Sharp (K^2) (width n) (h+2)) :
-    |adjustment (K^2) n h - ∑ j ∈ range 4, measured (K^2) n h j| ≤ 1/500
+HeightSwitch.sharp_tail {s : ℝ} (hs : s ≤ 3) (j : ℕ) :
+  HeightSwitch.sharpCost (↑j + 5) ≤ Real.exp (-s) / 1000 * (1 / 2) ^ j
 ```
 
-- `slope_term_bound` · line 5459 · unverified · axioms unavailable
+- `HeightSwitch.measured_tail` · line 5415 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_term_bound (hs : 8/3 ≤ s) (hs' : s ≤ 3) (ha : 3 ≤ a) :
-    |slopeTerm s a| ≤ 200*(a^10 * exp (-(a^2*s)))
+HeightSwitch.measured_tail {s : ℝ} {n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2)) (j : ℕ) :
+  |HeightSwitch.measured s n h (j + 4)| ≤ 1 / 1000 * (1 / 2) ^ j
 ```
 
-- `slope_scale_bound` · line 5477 · unverified · axioms unavailable
+- `HeightSwitch.measured_sum` · line 5432 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_scale_bound (hs : sLo ≤ s) (hs' : s ≤ sHi) :
-    8 ≤ slopeScale s ∧ slopeScale s ≤ 9
+HeightSwitch.measured_sum {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) : HasSum (HeightSwitch.measured (K ^ 2) n h) (HeightSwitch.adjustment (K ^ 2) n h)
 ```
 
-- `fit_bounds` · line 5499 · unverified · axioms unavailable
+- `HeightSwitch.effective_tail` · line 5444 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fit_bounds {b : Box} {v : ℝ} {l u p : ℤ} (h : Fits b v) (hp : 0 < p)
-    (hl : l*S ≤ p*b.lo) (hu : p*b.hi ≤ u*S) :
-    l ≤ (p:ℝ)*v ∧ (p:ℝ)*v ≤ u
+HeightSwitch.effective_tail {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Sharp (K ^ 2) (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.adjustment (K ^ 2) n h - ∑ j ∈ range 4, HeightSwitch.measured (K ^ 2) n h j| ≤ 1 / 500
 ```
 
-- `adjustment_bounds` · line 5513 · unverified · axioms unavailable
+- `HeightSwitch.slope_term_bound` · line 5459 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma adjustment_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Sharp (K^2) (width n) (h+2)) :
-    (|residual (K^2) n h| ≤ 0.001 →
-      -1.41 ≤ adjustment (K^2) n h ∧ adjustment (K^2) n h ≤ -0.39) ∧
-    (|residual (K^2) n h| ≤ 0.1 → |adjustment (K^2) n h| ≤ 13) ∧
-    (|residual (K^2) n h| ≤ 2.7 → |adjustment (K^2) n h| ≤ 401)
+HeightSwitch.slope_term_bound {s a : ℝ} (hs : 8 / 3 ≤ s) (hs' : s ≤ 3) (ha : 3 ≤ a) :
+  |HeightSwitch.slopeTerm s a| ≤ 200 * (a ^ 10 * Real.exp (-(a ^ 2 * s)))
 ```
 
-- `switch_estimates` · line 5542 · unverified · axioms unavailable
+- `HeightSwitch.slope_scale_bound` · line 5477 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma switch_estimates {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 100 < h) (hb : SwitchRow (K^2) n h) :
-    Sharp (K^2) (width n) (h+2) ∧ |residual (K^2) n h| ≤ 2.7
+HeightSwitch.slope_scale_bound {s : ℝ} (hs : HeightSwitch.sLo ≤ s) (hs' : s ≤ HeightSwitch.sHi) :
+  8 ≤ HeightSwitch.slopeScale s ∧ HeightSwitch.slopeScale s ≤ 9
 ```
 
-- `sign_arithmetic` · line 5563 · unverified · axioms unavailable
+- `HeightSwitch.fit_bounds` · line 5499 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sign_arithmetic {m C R V : ℝ} (hm : 3800 ≤ m) (hc : 8 ≤ C) (hc' : C ≤ 9)
-    (h₁ : |R| ≤ 0.001 → -1.41 ≤ V - C*(m*R) ∧ V - C*(m*R) ≤ -0.39)
-    (h₂ : |R| ≤ 0.1 → |V - C*(m*R)| ≤ 13) (h₃ : |V - C*(m*R)| ≤ 401) :
-    (m*R ≤ 0.04 → V < 0) ∧ (0.18 ≤ m*R → 0 < V)
+HeightSwitch.fit_bounds {b : HeightSwitch.Bounds.Box} {v : ℝ} {l u p : ℤ} (h : HeightSwitch.Bounds.Fits b v)
+  (hp : 0 < p) (hl : l * HeightSwitch.Bounds.S ≤ p * b.lo) (hu : p * b.hi ≤ u * HeightSwitch.Bounds.S) :
+  ↑l ≤ ↑p * v ∧ ↑p * v ≤ ↑u
 ```
 
-- `observed_sign` · line 5593 · unverified · axioms unavailable
+- `HeightSwitch.adjustment_bounds` · line 5513 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma observed_sign (s : ℝ) (n h : ℕ) : observed s n h < 0 ↔
-    dyckHeightCount n h < dyckHeightCount n (h+1)
+HeightSwitch.adjustment_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 1 ≤ h)
+  (hn : h < n) (hw : HeightSwitch.Sharp (K ^ 2) (HeightSwitch.width n) (↑h + 2)) :
+  (|HeightSwitch.residual (K ^ 2) n h| ≤ 1e-3 →
+      -1.41 ≤ HeightSwitch.adjustment (K ^ 2) n h ∧ HeightSwitch.adjustment (K ^ 2) n h ≤ -0.39) ∧
+    (|HeightSwitch.residual (K ^ 2) n h| ≤ 0.1 → |HeightSwitch.adjustment (K ^ 2) n h| ≤ 13) ∧
+      (|HeightSwitch.residual (K ^ 2) n h| ≤ 2.7 → |HeightSwitch.adjustment (K ^ 2) n h| ≤ 401)
 ```
 
-- `switch_signs` · line 5598 · unverified · axioms unavailable
+- `HeightSwitch.switch_estimates` · line 5542 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem switch_signs {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 100 < h) (hn : h < n) (hb : SwitchRow (K^2) n h) :
-    (scaled (K^2) n h ≤ 0.04 → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-    (0.18 ≤ scaled (K^2) n h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.switch_estimates {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 100 < h)
+  (hb : HeightSwitch.SwitchRow (K ^ 2) n h) :
+  HeightSwitch.Sharp (K ^ 2) (HeightSwitch.width n) (↑h + 2) ∧ |HeightSwitch.residual (K ^ 2) n h| ≤ 2.7
 ```
 
-- `all_timely` · line 5609 · unverified · axioms unavailable
+- `HeightSwitch.sign_arithmetic` · line 5563 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (h : ℕ) (hh : 1 ≤ h) :
-    let n
+HeightSwitch.sign_arithmetic {m C R V : ℝ} (hm : 3800 ≤ m) (hc : 8 ≤ C) (hc' : C ≤ 9)
+  (h₁ : |R| ≤ 1e-3 → -1.41 ≤ V - C * (m * R) ∧ V - C * (m * R) ≤ -0.39) (h₂ : |R| ≤ 0.1 → |V - C * (m * R)| ≤ 13)
+  (h₃ : |V - C * (m * R)| ≤ 401) : (m * R ≤ 4e-2 → V < 0) ∧ (0.18 ≤ m * R → 0 < V)
 ```
 
-- `extra_certificate` · line 5625 · unverified · axioms unavailable
+- `HeightSwitch.observed_sign` · line 5593 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma extra_certificate : valid 54000 ∧ (-1100)*S ≤ (headBox 54000).lo ∧
-    (headBox 54000).hi ≤ 1100*S
+HeightSwitch.observed_sign (s : ℝ) (n h : ℕ) :
+  HeightSwitch.observed s n h < 0 ↔ dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `two_before` · line 5628 · unverified · axioms unavailable
+- `HeightSwitch.switch_signs` · line 5598 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_before {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 100 < h) (hn : h < n) (hb : n+2 = boundary (K^2) (shiftQ (K^2)) h) :
-    dyckHeightCount n (h+1) ≤ dyckHeightCount n h
+HeightSwitch.switch_signs {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 100 < h)
+  (hn : h < n) (hb : HeightSwitch.SwitchRow (K ^ 2) n h) :
+  (HeightSwitch.scaled (K ^ 2) n h ≤ 4e-2 → dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+    (0.18 ≤ HeightSwitch.scaled (K ^ 2) n h → dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `column_bounds` · line 5665 · unverified · axioms unavailable
+- `HeightSwitch.all_timely` · line 5609 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem column_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
-    (boundary (K^2) (shiftQ (K^2)) h ≤ n → dyckHeightCount n h < dyckHeightCount n (h+1)) ∧
-    (n+1 < boundary (K^2) (shiftQ (K^2)) h → dyckHeightCount n (h+1) ≤ dyckHeightCount n h)
+HeightSwitch.all_timely {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (h : ℕ) (hh : 1 ≤ h) :
+  have n := HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h;
+  dyckHeightCount n h < dyckHeightCount n (h + 1)
 ```
 
-- `unimodal` · line 5681 · unverified · axioms unavailable
+- `HeightSwitch.extra_certificate` · line 5625 · verified · axioms `propext`
 
 ```lean
-theorem unimodal (n i j : ℕ) (h₁ : 1 ≤ i) (h₂ : i < j) (h₃ : j < n)
-    (h₄ : dyckHeightCount n (i+1) ≤ dyckHeightCount n i) :
-    dyckHeightCount n (j+1) ≤ dyckHeightCount n j
+HeightSwitch.extra_certificate :
+  HeightSwitch.Bounds.valid 54000 ∧
+    -1100 * HeightSwitch.Bounds.S ≤ (HeightSwitch.Bounds.headBox 54000).lo ∧
+      (HeightSwitch.Bounds.headBox 54000).hi ≤ 1100 * HeightSwitch.Bounds.S
 ```
 
-- `all_rows` · line 5691 · unverified · axioms unavailable
+- `HeightSwitch.two_before` · line 5628 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem all_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) (hp : 1 ≤ n) :
-    guess (K^2) n ≤ (modalHeight n : ℤ) ∧ (modalHeight n : ℤ) ≤ guess (K^2) (n+1)
+HeightSwitch.two_before {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ} (hh : 100 < h)
+  (hn : h < n) (hb : n + 2 = HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h) :
+  dyckHeightCount n (h + 1) ≤ dyckHeightCount n h
 ```
 
-- `rational_repeat` · line 5720 · unverified · axioms unavailable
+- `HeightSwitch.column_bounds` · line 5665 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rational_repeat (hp : 0 < s) (hi : ¬ Irrational s) (n h N : ℕ) :
-    ∃ i j : ℕ, N < i ∧ ((j:ℝ)+2)^2-s*i = ((h:ℝ)+2)^2-s*n
+HeightSwitch.column_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n h : ℕ) (hh : 1 ≤ h)
+  (hn : h < n) :
+  (HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n →
+      dyckHeightCount n h < dyckHeightCount n (h + 1)) ∧
+    (n + 1 < HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h →
+      dyckHeightCount n (h + 1) ≤ dyckHeightCount n h)
 ```
 
-- `exact_residual` · line 5743 · unverified · axioms unavailable
+- `HeightSwitch.unimodal` · line 5681 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exact_residual {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hf : Formula (K^2) q r) (n h : ℕ) (hn : 1 ≤ n) (hh : h < modalHeight n) :
-    residual (K^2) n h ≤ 0
+HeightSwitch.unimodal (n i j : ℕ) (h₁ : 1 ≤ i) (h₂ : i < j) (h₃ : j < n)
+  (h₄ : dyckHeightCount n (i + 1) ≤ dyckHeightCount n i) : dyckHeightCount n (j + 1) ≤ dyckHeightCount n j
 ```
 
-- `forced_prediction` · line 5767 · unverified · axioms unavailable
+- `HeightSwitch.all_rows` · line 5691 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem forced_prediction {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hf : Formula (K^2) q r) (n : ℕ) (hn : 1 ≤ n) : (modalHeight n:ℤ) = guess (K^2) n
+HeightSwitch.all_rows {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) (hp : 1 ≤ n) :
+  HeightSwitch.guess (K ^ 2) n ≤ ↑(modalHeight n) ∧ ↑(modalHeight n) ≤ HeightSwitch.guess (K ^ 2) (n + 1)
 ```
 
-- `law_iff_switches` · line 5782 · unverified · axioms unavailable
+- `HeightSwitch.rational_repeat` · line 5720 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem law_iff_switches {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ Switches (boundary (K^2) (shiftQ (K^2)))
+HeightSwitch.rational_repeat {s : ℝ} (hp : 0 < s) (hi : ¬Irrational s) (n h N : ℕ) :
+  ∃ i j, N < i ∧ (↑j + 2) ^ 2 - s * ↑i = (↑h + 2) ^ 2 - s * ↑n
 ```
 
-- `before_boundary` · line 5795 · unverified · axioms unavailable
+- `HeightSwitch.exact_residual` · line 5743 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma before_boundary {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 100 < h) :
-    h < previous (K^2) h ∧ previous (K^2) h + 1 = boundary (K^2) (shiftQ (K^2)) h
+HeightSwitch.exact_residual {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : HeightSwitch.Formula (K ^ 2) q r) (n h : ℕ) (hn : 1 ≤ n) (hh : h < modalHeight n) :
+  HeightSwitch.residual (K ^ 2) n h ≤ 0
 ```
 
-- `late_iff` · line 5804 · unverified · axioms unavailable
+- `HeightSwitch.forced_prediction` · line 5767 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma late_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 100 < h) :
-    lateTest (K^2) h ↔ dyckHeightCount (previous (K^2) h) (h+1) ≤
-      dyckHeightCount (previous (K^2) h) h
+HeightSwitch.forced_prediction {K q r : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hf : HeightSwitch.Formula (K ^ 2) q r) (n : ℕ) (hn : 1 ≤ n) : ↑(modalHeight n) = HeightSwitch.guess (K ^ 2) n
 ```
 
-- `late_bounds` · line 5810 · unverified · axioms unavailable
+- `HeightSwitch.law_iff_switches` · line 5782 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem late_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 100 < h) :
-    (lateTest (K^2) h → 0.039 ≤ grid (K^2) h) ∧
-    (0.18 ≤ grid (K^2) h → lateTest (K^2) h)
+HeightSwitch.law_iff_switches {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔ HeightSwitch.Switches (HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)))
 ```
 
-- `law_iff_late` · line 5826 · unverified · axioms unavailable
+- `HeightSwitch.before_boundary` · line 5795 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem law_iff_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ h : ℕ, 100 < h → lateTest (K^2) h
+HeightSwitch.before_boundary {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 100 < h) :
+  h < HeightSwitch.previous (K ^ 2) h ∧
+    HeightSwitch.previous (K ^ 2) h + 1 = HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h
 ```
 
-- `effective_reduction` · line 5845 · unverified · axioms unavailable
+- `HeightSwitch.late_iff` · line 5804 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem effective_reduction {K : ℝ} (hk : 0 < K)
-    (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ h : ℕ, 100 < h → grid (K^2) h < 0.18 →
-      0.039 ≤ grid (K^2) h ∧ lateTest (K^2) h
+HeightSwitch.late_iff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 100 < h) :
+  HeightSwitch.lateTest (K ^ 2) h ↔
+    dyckHeightCount (HeightSwitch.previous (K ^ 2) h) (h + 1) ≤ dyckHeightCount (HeightSwitch.previous (K ^ 2) h) h
 ```
 
-- `of_grid_bound` · line 5857 · unverified · axioms unavailable
+- `HeightSwitch.late_bounds` · line 5810 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem of_grid_bound {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hg : ∀ h : ℕ, 100 < h → 0.18 ≤ grid (K^2) h) : Law
+HeightSwitch.late_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 100 < h) :
+  (HeightSwitch.lateTest (K ^ 2) h → 39e-3 ≤ HeightSwitch.grid (K ^ 2) h) ∧
+    (0.18 ≤ HeightSwitch.grid (K ^ 2) h → HeightSwitch.lateTest (K ^ 2) h)
 ```
 
-- `powers_ok` · line 5869 · unverified · axioms unavailable
+- `HeightSwitch.law_iff_late` · line 5826 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma powers_ok {x : Box} {v : ℝ} (hx : Fits x v) (n : ℕ) : Fits (powers x n) (v^n)
+HeightSwitch.law_iff_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔ ∀ (h : ℕ), 100 < h → HeightSwitch.lateTest (K ^ 2) h
 ```
 
-- `series_ok` · line 5880 · unverified · axioms unavailable
+- `HeightSwitch.effective_reduction` · line 5845 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma series_ok {x : Box} {v : ℝ} (hx : Fits x v) (n : ℕ) :
-    Fits (seriesBox x n).1 (∑ k ∈ range n, v^k/k.factorial) ∧
-    Fits (seriesBox x n).2 (v^n/n.factorial)
+HeightSwitch.effective_reduction {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔
+    ∀ (h : ℕ),
+      100 < h →
+        HeightSwitch.grid (K ^ 2) h < 0.18 → 39e-3 ≤ HeightSwitch.grid (K ^ 2) h ∧ HeightSwitch.lateTest (K ^ 2) h
 ```
 
-- `series_accuracy` · line 5897 · unverified · axioms unavailable
+- `HeightSwitch.of_grid_bound` · line 5857 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma series_accuracy {v : ℝ} (hv : |v| ≤ 1) :
-    Fits ⟨-1,1⟩ (exp v - ∑ k ∈ range 280, v^k/k.factorial)
+HeightSwitch.of_grid_bound {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hg : ∀ (h : ℕ), 100 < h → 0.18 ≤ HeightSwitch.grid (K ^ 2) h) : HeightSwitch.Law
 ```
 
-- `ev_ok` · line 5912 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.powers_ok` · line 5869 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ev_ok {b : Box} {s : ℝ} (hb : Fits b s) (hs : 2 ≤ s) (hs' : s ≤ 3) :
-    Fits (evBox b) (exp (-s))
+HeightSwitch.Lattice.powers_ok {x : HeightSwitch.Bounds.Box} {v : ℝ} (hx : HeightSwitch.Bounds.Fits x v) (n : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.powers x n) (v ^ n)
 ```
 
-- `ev_power` · line 5937 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.series_ok` · line 5880 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ev_power {b : Box} {s : ℝ} (hb : Fits b s) (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
-    Fits (powers (evBox b) (a^2)) (exp (-((a:ℝ)^2*s)))
+HeightSwitch.Lattice.series_ok {x : HeightSwitch.Bounds.Box} {v : ℝ} (hx : HeightSwitch.Bounds.Fits x v) (n : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.seriesBox x n).1 (∑ k ∈ range n, v ^ k / ↑k.factorial) ∧
+    HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.seriesBox x n).2 (v ^ n / ↑n.factorial)
 ```
 
-- `baseB_ok` · line 5942 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.series_accuracy` · line 5897 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma baseB_ok {x : Box} {s : ℝ} (hx : Fits x s) (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
-    Fits (baseB x a) (baseTerm s a)
+HeightSwitch.Lattice.series_accuracy {v : ℝ} (hv : |v| ≤ 1) :
+  HeightSwitch.Bounds.Fits { lo := -1, hi := 1 } (Real.exp v - ∑ k ∈ range 280, v ^ k / ↑k.factorial)
 ```
 
-- `testB_ok` · line 5952 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.ev_ok` · line 5912 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma testB_ok {x y : Box} {s q : ℝ} (hx : Fits x s) (hy : Fits y q)
-    (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
-    Fits (testB x y a) (correctionTest s q a)
+HeightSwitch.Lattice.ev_ok {b : HeightSwitch.Bounds.Box} {s : ℝ} (hb : HeightSwitch.Bounds.Fits b s) (hs : 2 ≤ s)
+  (hs' : s ≤ 3) : HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.evBox b) (Real.exp (-s))
 ```
 
-- `first_ok` · line 5976 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.ev_power` · line 5937 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma first_ok {f : ℕ → Box} {g : ℝ → ℝ} (hf : ∀ a : ℕ, Fits (f a) (g a)) (n : ℕ) :
-    Fits (firstBoxes f n) (∑ j ∈ range n, g ((j:ℝ)+1))
+HeightSwitch.Lattice.ev_power {b : HeightSwitch.Bounds.Box} {s : ℝ} (hb : HeightSwitch.Bounds.Fits b s) (hs : 2 ≤ s)
+  (hs' : s ≤ 3) (a : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.powers (HeightSwitch.Lattice.evBox b) (a ^ 2))
+    (Real.exp (-(↑a ^ 2 * s)))
 ```
 
-- `sign_cert` · line 5992 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.baseB_ok` · line 5942 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sign_cert :
-    (firstBoxes (baseB leftS) 20).hi < -(10^15) ∧
-    10^15 < (firstBoxes (baseB rightS) 20).lo ∧
-    10^15 < (firstBoxes (testB betweenS leftQ) 20).lo ∧
-    (firstBoxes (testB betweenS rightQ) 20).hi < -(10^15)
+HeightSwitch.Lattice.baseB_ok {x : HeightSwitch.Bounds.Box} {s : ℝ} (hx : HeightSwitch.Bounds.Fits x s) (hs : 2 ≤ s)
+  (hs' : s ≤ 3) (a : ℕ) : HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.baseB x a) (HeightSwitch.baseTerm s ↑a)
 ```
 
-- `far_terms` · line 5998 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.testB_ok` · line 5952 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma far_terms {s : ℝ} (hs : 8/3 ≤ s) (j : ℕ) :
-    1000*(((j:ℝ)+21)^10*exp (-(((j:ℝ)+21)^2*s))) ≤ (1/(S:ℝ))*(1/2)^j
+HeightSwitch.Lattice.testB_ok {x y : HeightSwitch.Bounds.Box} {s q : ℝ} (hx : HeightSwitch.Bounds.Fits x s)
+  (hy : HeightSwitch.Bounds.Fits y q) (hs : 2 ≤ s) (hs' : s ≤ 3) (a : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.testB x y a) (HeightSwitch.correctionTest s q ↑a)
 ```
 
-- `far_fit` · line 6029 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.first_ok` · line 5976 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma far_fit {s v : ℝ} (hs : 8/3 ≤ s) (f : ℝ → ℝ) (g : ℕ → Box)
-    (hf : HasSum (fun j : ℕ => f (j+1)) v)
-    (hb : ∀ a : ℝ, 21 ≤ a → |f a| ≤ 1000*(a^10 * exp (-(a^2*s))))
-    (hg : ∀ a : ℕ, Fits (g a) (f a)) :
-    Fits (firstBoxes g 20 + ⟨-2,2⟩) v
+HeightSwitch.Lattice.first_ok {f : ℕ → HeightSwitch.Bounds.Box} {g : ℝ → ℝ}
+  (hf : ∀ (a : ℕ), HeightSwitch.Bounds.Fits (f a) (g ↑a)) (n : ℕ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.firstBoxes f n) (∑ j ∈ range n, g (↑j + 1))
 ```
 
-- `base_eval` · line 6061 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.sign_cert` · line 5992 · verified · axioms `propext`
 
 ```lean
-lemma base_eval {x : Box} {s : ℝ} (hx : Fits x s) (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) :
-    Fits (firstBoxes (baseB x) 20 + ⟨-2,2⟩) (-deriv heightDensity (√s))
+HeightSwitch.Lattice.sign_cert :
+  (HeightSwitch.Lattice.firstBoxes (HeightSwitch.Lattice.baseB HeightSwitch.Lattice.leftS) 20).hi < -10 ^ 15 ∧
+    10 ^ 15 < (HeightSwitch.Lattice.firstBoxes (HeightSwitch.Lattice.baseB HeightSwitch.Lattice.rightS) 20).lo ∧
+      10 ^ 15 <
+          (HeightSwitch.Lattice.firstBoxes
+              (HeightSwitch.Lattice.testB HeightSwitch.Lattice.betweenS HeightSwitch.Lattice.leftQ) 20).lo ∧
+        (HeightSwitch.Lattice.firstBoxes
+              (HeightSwitch.Lattice.testB HeightSwitch.Lattice.betweenS HeightSwitch.Lattice.rightQ) 20).hi <
+          -10 ^ 15
 ```
 
-- `test_eval` · line 6083 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.far_terms` · line 5998 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma test_eval {x y : Box} {s q : ℝ} (hx : Fits x s) (hy : Fits y q)
-    (hs : 8/3 ≤ s) (hs' : s ≤ 11/4) (hq : 3 ≤ q) (hq' : q ≤ 4) :
-    Fits (firstBoxes (testB x y) 20 + ⟨-2,2⟩) ((-curvature s)*(shiftQ s-q))
+HeightSwitch.Lattice.far_terms {s : ℝ} (hs : 8 / 3 ≤ s) (j : ℕ) :
+  1000 * ((↑j + 21) ^ 10 * Real.exp (-((↑j + 21) ^ 2 * s))) ≤ 1 / ↑HeightSwitch.Bounds.S * (1 / 2) ^ j
 ```
 
-- `neg_of_cert` · line 6097 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.far_fit` · line 6029 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma neg_of_cert {x : Box} {s : ℝ} (h : Fits (x+⟨-2,2⟩) s)
-    (hu : x.hi < -(10^15)) : s < 0
+HeightSwitch.Lattice.far_fit {s v : ℝ} (hs : 8 / 3 ≤ s) (f : ℝ → ℝ) (g : ℕ → HeightSwitch.Bounds.Box)
+  (hf : HasSum (fun j => f (↑j + 1)) v) (hb : ∀ (a : ℝ), 21 ≤ a → |f a| ≤ 1000 * (a ^ 10 * Real.exp (-(a ^ 2 * s))))
+  (hg : ∀ (a : ℕ), HeightSwitch.Bounds.Fits (g a) (f ↑a)) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.firstBoxes g 20 + { lo := -2, hi := 2 }) v
 ```
 
-- `pos_of_cert` · line 6104 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.base_eval` · line 6061 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pos_of_cert {x : Box} {s : ℝ} (h : Fits (x+⟨-2,2⟩) s)
-    (hu : 10^15 < x.lo) : 0 < s
+HeightSwitch.Lattice.base_eval {x : HeightSwitch.Bounds.Box} {s : ℝ} (hx : HeightSwitch.Bounds.Fits x s)
+  (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.firstBoxes (HeightSwitch.Lattice.baseB x) 20 + { lo := -2, hi := 2 })
+    (-deriv heightDensity √s)
 ```
 
-- `val_ok` · line 6113 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.test_eval` · line 6083 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma val_ok (b : Box) (hb : b.lo = b.hi) : Fits b (val b.lo)
+HeightSwitch.Lattice.test_eval {x y : HeightSwitch.Bounds.Box} {s q : ℝ} (hx : HeightSwitch.Bounds.Fits x s)
+  (hy : HeightSwitch.Bounds.Fits y q) (hs : 8 / 3 ≤ s) (hs' : s ≤ 11 / 4) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Lattice.firstBoxes (HeightSwitch.Lattice.testB x y) 20 + { lo := -2, hi := 2 })
+    (-HeightSwitch.curvature s * (HeightSwitch.shiftQ s - q))
 ```
 
-- `val_s` · line 6117 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.neg_of_cert` · line 6097 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma val_s {z : ℤ} (h : 8*S ≤ 3*z ∧ 4*z ≤ 11*S) :
-    8/3 ≤ val z ∧ val z ≤ 11/4
+HeightSwitch.Lattice.neg_of_cert {x : HeightSwitch.Bounds.Box} {s : ℝ}
+  (h : HeightSwitch.Bounds.Fits (x + { lo := -2, hi := 2 }) s) (hu : x.hi < -10 ^ 15) : s < 0
 ```
 
-- `val_q` · line 6124 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.pos_of_cert` · line 6104 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma val_q {z : ℤ} (h : 3*S ≤ z ∧ z ≤ 4*S) :
-    3 ≤ val z ∧ val z ≤ 4
+HeightSwitch.Lattice.pos_of_cert {x : HeightSwitch.Bounds.Box} {s : ℝ}
+  (h : HeightSwitch.Bounds.Fits (x + { lo := -2, hi := 2 }) s) (hu : 10 ^ 15 < x.lo) : 0 < s
 ```
 
-- `fine_bounds` · line 6129 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.val_ok` · line 6113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fine_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Fits betweenS (K^2) ∧ Fits ⟨leftQ.lo,rightQ.hi⟩ (shiftQ (K^2))
+HeightSwitch.Lattice.val_ok (b : HeightSwitch.Bounds.Box) (hb : b.lo = b.hi) :
+  HeightSwitch.Bounds.Fits b (HeightSwitch.Lattice.val b.lo)
 ```
 
-- `clearRun_spec` · line 6225 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.val_s` · line 6117 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma clearRun_spec {A B M : ℕ} {v d : ℤ} {j : ℕ} (ht : clearRun A B M v d j = true)
-    (u : ℤ) (hl : d ≤ u) (hu : u < d+j) : clearAt A B M v u = true
+HeightSwitch.Lattice.val_s {z : ℤ} (h : 8 * HeightSwitch.Bounds.S ≤ 3 * z ∧ 4 * z ≤ 11 * HeightSwitch.Bounds.S) :
+  8 / 3 ≤ HeightSwitch.Lattice.val z ∧ HeightSwitch.Lattice.val z ≤ 11 / 4
 ```
 
-- `excluded` · line 6235 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.val_q` · line 6124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma excluded {A B p M L n : ℕ} {v : ℤ} (hl : A ≤ L) (hr : L ≤ B) (hM : B^2 < M)
-    (hv : (v*p)%M = 1%M)
-    (he : clearAt A B M v (p*(L:ℤ)^2-M*n) = true) : False
+HeightSwitch.Lattice.val_q {z : ℤ} (h : 3 * HeightSwitch.Bounds.S ≤ z ∧ z ≤ 4 * HeightSwitch.Bounds.S) :
+  3 ≤ HeightSwitch.Lattice.val z ∧ HeightSwitch.Lattice.val z ≤ 4
 ```
 
-- `band_impossible` · line 6260 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.fine_bounds` · line 6129 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma band_impossible {A B p M L n : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B)
-    (ht : band A B p M v = true)
-    (h₁ : lower p M B ≤ ((p:ℤ)*L^2-M*n)*S)
-    (h₂ : (2*(A:ℤ)^2)*(((p:ℤ)*L^2-M*n)*S) ≤ (2*(A:ℤ)^2)*upper p M B+p*S) : False
+HeightSwitch.Lattice.fine_bounds {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS (K ^ 2) ∧
+    HeightSwitch.Bounds.Fits { lo := HeightSwitch.Lattice.leftQ.lo, hi := HeightSwitch.Lattice.rightQ.hi }
+      (HeightSwitch.shiftQ (K ^ 2))
 ```
 
-- `mul_interval` · line 6283 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.clearRun_spec` · line 6225 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mul_interval {a b x y N : ℝ} (ha : a ≤ x) (hb : x ≤ b) (hy : 0 ≤ y) (hn : y ≤ N) :
-    min a 0*N ≤ x*y ∧ x*y ≤ max b 0*N
+HeightSwitch.Lattice.clearRun_spec {A B M : ℕ} {v d : ℤ} {j : ℕ} (ht : HeightSwitch.Lattice.clearRun A B M v d j = true)
+  (u : ℤ) (hl : d ≤ u) (hu : u < d + ↑j) : HeightSwitch.Lattice.clearAt A B M v u = true
 ```
 
-- `threat_impossible` · line 6291 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.excluded` · line 6235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma threat_impossible {s q : ℝ} (hs : Fits betweenS s) (hq : Fits ⟨leftQ.lo,rightQ.hi⟩ q)
-    {A B p M L : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B)
-    (ht : band A B p M v = true) (he : Threat s q L) : False
+HeightSwitch.Lattice.excluded {A B p M L n : ℕ} {v : ℤ} (hl : A ≤ L) (hr : L ≤ B) (hM : B ^ 2 < M)
+  (hv : v * ↑p % ↑M = 1 % ↑M) (he : HeightSwitch.Lattice.clearAt A B M v (↑p * ↑L ^ 2 - ↑M * ↑n) = true) : False
 ```
 
-- `scan_safe` · line 6316 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.band_impossible` · line 6260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scan_safe {s q : ℝ} (hs : Fits betweenS s) (hq : Fits ⟨leftQ.lo,rightQ.hi⟩ q)
-    (c : Step) (A fuel L : ℕ) (hA : 0 < A) (hl : A ≤ L) (hr : L < scan c A fuel) :
-    ¬ Threat s q L
+HeightSwitch.Lattice.band_impossible {A B p M L n : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B)
+  (ht : HeightSwitch.Lattice.band A B p M v = true)
+  (h₁ : HeightSwitch.Lattice.lower p M B ≤ (↑p * ↑L ^ 2 - ↑M * ↑n) * HeightSwitch.Bounds.S)
+  (h₂ :
+    2 * ↑A ^ 2 * ((↑p * ↑L ^ 2 - ↑M * ↑n) * HeightSwitch.Bounds.S) ≤
+      2 * ↑A ^ 2 * HeightSwitch.Lattice.upper p M B + ↑p * HeightSwitch.Bounds.S) :
+  False
 ```
 
-- `threat_of_small` · line 6332 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.mul_interval` · line 6283 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma threat_of_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (h : ℕ) (hh : 100 < h) (hg : grid (K^2) h < 0.18) :
-    Threat (K^2) (shiftQ (K^2)) (h+2)
+HeightSwitch.Lattice.mul_interval {a b x y N : ℝ} (ha : a ≤ x) (hb : x ≤ b) (hy : 0 ≤ y) (hn : y ≤ N) :
+  min a 0 * N ≤ x * y ∧ x * y ≤ max b 0 * N
 ```
 
-- `grid_prefix` · line 6354 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.threat_impossible` · line 6291 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma grid_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (h : ℕ) (hh : 100 < h) (hu : h+2 < limit) : 0.18 ≤ grid (K^2) h
+HeightSwitch.Lattice.threat_impossible {s q : ℝ} (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s)
+  (hq : HeightSwitch.Bounds.Fits { lo := HeightSwitch.Lattice.leftQ.lo, hi := HeightSwitch.Lattice.rightQ.hi } q)
+  {A B p M L : ℕ} {v : ℤ} (hA : 0 < A) (hl : A ≤ L) (hr : L ≤ B) (ht : HeightSwitch.Lattice.band A B p M v = true)
+  (he : HeightSwitch.Lattice.Threat s q L) : False
 ```
 
-- `known_prefix` · line 6362 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.scan_safe` · line 6316 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma known_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 1 ≤ h) (hu : h+2 < limit) {n : ℕ} (hn : h < n)
-    (hwin : dyckHeightCount n h < dyckHeightCount n (h+1)) :
-    boundary (K^2) (shiftQ (K^2)) h ≤ n
+HeightSwitch.Lattice.scan_safe {s q : ℝ} (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s)
+  (hq : HeightSwitch.Bounds.Fits { lo := HeightSwitch.Lattice.leftQ.lo, hi := HeightSwitch.Lattice.rightQ.hi } q)
+  (c : HeightSwitch.Lattice.Step) (A fuel L : ℕ) (hA : 0 < A) (hl : A ≤ L)
+  (hr : L < HeightSwitch.Lattice.scan c A fuel) : ¬HeightSwitch.Lattice.Threat s q L
 ```
 
-- `long_prefix` · line 6374 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.threat_of_small` · line 6332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem long_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) (hn : 1 ≤ n) (hu : K^2*(n+1:ℕ)+shiftQ (K^2) < (limit:ℝ)^2) :
-    (modalHeight n:ℤ) = guess (K^2) n
+HeightSwitch.Lattice.threat_of_small {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (h : ℕ)
+  (hh : 100 < h) (hg : HeightSwitch.grid (K ^ 2) h < 0.18) :
+  HeightSwitch.Lattice.Threat (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) (h + 2)
 ```
 
-- `covered` · line 6407 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.grid_prefix` · line 6354 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma covered : 18*10^99 < limit
+HeightSwitch.Lattice.grid_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (h : ℕ) (hh : 100 < h)
+  (hu : h + 2 < HeightSwitch.Lattice.limit) : 0.18 ≤ HeightSwitch.grid (K ^ 2) h
 ```
 
-- `certified_200` · line 6409 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.known_prefix` · line 6362 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem certified_200 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (n : ℕ) (hn : 1 ≤ n) (hu : n ≤ 10^200) :
-    0 ≤ K^2*n + shiftQ (K^2) ∧ (modalHeight n : ℤ) = ⌊√(K^2*n+shiftQ (K^2)) - 1⌋
+HeightSwitch.Lattice.known_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ} (hh : 1 ≤ h)
+  (hu : h + 2 < HeightSwitch.Lattice.limit) {n : ℕ} (hn : h < n)
+  (hwin : dyckHeightCount n h < dyckHeightCount n (h + 1)) :
+  HeightSwitch.boundary (K ^ 2) (HeightSwitch.shiftQ (K ^ 2)) h ≤ n
 ```
 
-- `unbounded_test` · line 6425 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.long_prefix` · line 6374 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem unbounded_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ h : ℕ, 18*10^99 < h+2 → grid (K^2) h < 0.18 →
-      0.039 ≤ grid (K^2) h ∧ lateTest (K^2) h
+HeightSwitch.Lattice.long_prefix {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) (hn : 1 ≤ n)
+  (hu : K ^ 2 * ↑(n + 1) + HeightSwitch.shiftQ (K ^ 2) < ↑HeightSwitch.Lattice.limit ^ 2) :
+  ↑(modalHeight n) = HeightSwitch.guess (K ^ 2) n
 ```
 
-- `tail13` · line 6476 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.covered` · line 6407 · verified · axioms `propext`
 
 ```lean
-lemma tail13 (hs : s ≤ 3) (j : ℕ) :
-    sharpCost (j+14) ≤ exp (-s)/(2*10^180) * (1/2)^j
+HeightSwitch.Lattice.covered : 18 * 10 ^ 99 < HeightSwitch.Lattice.limit
 ```
 
-- `measured13` · line 6507 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.certified_200` · line 6409 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma measured13 {n h : ℕ} (hw : Sharp s (width n) (h+2)) (j : ℕ) :
-    |measured s n h (j+13)| ≤ 1/(2*10^180)*(1/2)^j
+HeightSwitch.Lattice.certified_200 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (n : ℕ) (hn : 1 ≤ n)
+  (hu : n ≤ 10 ^ 200) :
+  0 ≤ K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2) ∧ ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + HeightSwitch.shiftQ (K ^ 2)) - 1⌋
 ```
 
-- `effective13` · line 6520 · unverified · axioms unavailable
+- `HeightSwitch.Lattice.unbounded_test` · line 6425 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma effective13 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {n h : ℕ} (hh : 1 ≤ h) (hn : h < n) (hw : Sharp (K^2) (width n) (h+2)) :
-    |adjustment (K^2) n h - ∑ j ∈ range 13, measured (K^2) n h j| ≤ 1/10^180
+HeightSwitch.Lattice.unbounded_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔
+    ∀ (h : ℕ),
+      18 * 10 ^ 99 < h + 2 →
+        HeightSwitch.grid (K ^ 2) h < 0.18 → 39e-3 ≤ HeightSwitch.grid (K ^ 2) h ∧ HeightSwitch.lateTest (K ^ 2) h
 ```
 
-- `audit_ok` · line 6536 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.tail13` · line 6476 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma audit_ok (a b : ℕ) (h : audit a b = true) (r : ℕ) (hr : r < b) :
-    passes (boxes betweenS narrowW tinyX a r)
+HeightSwitch.Threshold.tail13 {s : ℝ} (hs : s ≤ 3) (j : ℕ) :
+  HeightSwitch.sharpCost (↑j + 14) ≤ Real.exp (-s) / (2 * 10 ^ 180) * (1 / 2) ^ j
 ```
 
-- `tested_ok` · line 6546 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.measured13` · line 6507 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tested_ok (n : ℕ) (h : tested n = true) (j r : ℕ) (hj : j < n) (hr : r ≤ j) :
-    passes (boxes betweenS narrowW tinyX (j+1) r)
+HeightSwitch.Threshold.measured13 {s : ℝ} {n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (j : ℕ) : |HeightSwitch.measured s n h (j + 13)| ≤ 1 / (2 * 10 ^ 180) * (1 / 2) ^ j
 ```
 
-- `sumB_ok` · line 6556 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.effective13` · line 6520 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sumB_ok {f : ℕ → Box} {g : ℕ → ℝ} (n : ℕ)
-    (h : ∀ j, j < n → Fits (f j) (g j)) : Fits (sumB f n) (∑ j ∈ range n, g j)
+HeightSwitch.Threshold.effective13 {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {n h : ℕ}
+  (hh : 1 ≤ h) (hn : h < n) (hw : HeightSwitch.Sharp (K ^ 2) (HeightSwitch.width n) (↑h + 2)) :
+  |HeightSwitch.adjustment (K ^ 2) n h - ∑ j ∈ range 13, HeightSwitch.measured (K ^ 2) n h j| ≤ 1 / 10 ^ 180
 ```
 
-- `fine_power` · line 6564 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.audit_ok` · line 6536 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma fine_power (hs : Fits betweenS s) (hl : 2 ≤ s) (hu : s ≤ 3)
-    {a : ℕ} (ha : 1 ≤ a) :
-    Fits (powers (evBox betweenS) (a^2-1)) (exp (-((a:ℝ)^2*s))/exp (-s))
+HeightSwitch.Threshold.audit_ok (a b : ℕ) (h : HeightSwitch.Threshold.audit a b = true) (r : ℕ) (hr : r < b) :
+  HeightSwitch.Bounds.passes
+    (HeightSwitch.Bounds.boxes HeightSwitch.Lattice.betweenS HeightSwitch.Threshold.narrowW HeightSwitch.Threshold.tinyX
+      a r)
 ```
 
-- `precise_piece` · line 6572 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.tested_ok` · line 6546 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma precise_piece {s : ℝ} {n h : ℕ} (hw : Sharp s (width n) (h+2))
-    (hs : Fits betweenS s) (hb : Fits narrowW (((h:ℝ)+2)^2-s*width n))
-    (hx : Fits tinyX (width n)⁻¹) (hm : 10^199 ≤ width n) (hv : tested 13 = true)
-    (j r : ℕ) (hj : j < 13) (hr : r ≤ j) :
-    Fits (fineUnit (j+1) r) (piece s n h j r)
+HeightSwitch.Threshold.tested_ok (n : ℕ) (h : HeightSwitch.Threshold.tested n = true) (j r : ℕ) (hj : j < n)
+  (hr : r ≤ j) :
+  HeightSwitch.Bounds.passes
+    (HeightSwitch.Bounds.boxes HeightSwitch.Lattice.betweenS HeightSwitch.Threshold.narrowW HeightSwitch.Threshold.tinyX
+      (j + 1) r)
 ```
 
-- `double_eq` · line 6590 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.sumB_ok` · line 6556 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma double_eq (f : ℕ → ℝ) (n : ℕ) :
-    (∑ u ∈ range n, ∑ v ∈ range n, f (u-v+(v-u))) =
-    ∑ u ∈ range n, (f 0 + 2*∑ v ∈ range u, f (v+1))
+HeightSwitch.Threshold.sumB_ok {f : ℕ → HeightSwitch.Bounds.Box} {g : ℕ → ℝ} (n : ℕ)
+  (h : ∀ j < n, HeightSwitch.Bounds.Fits (f j) (g j)) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Threshold.sumB f n) (∑ j ∈ range n, g j)
 ```
 
-- `total_fit` · line 6607 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.fine_power` · line 6564 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma total_fit {s : ℝ} {n h : ℕ} (hw : Sharp s (width n) (h+2))
-    (hs : Fits betweenS s) (hb : Fits narrowW (((h:ℝ)+2)^2-s*width n))
-    (hx : Fits tinyX (width n)⁻¹) (hm : 10^199 ≤ width n) (hv : tested 13 = true) :
-    Fits total (∑ j ∈ range 13, measured s n h j)
+HeightSwitch.Threshold.fine_power {s : ℝ} (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s) (hl : 2 ≤ s)
+  (hu : s ≤ 3) {a : ℕ} (ha : 1 ≤ a) :
+  HeightSwitch.Bounds.Fits
+    (HeightSwitch.Lattice.powers (HeightSwitch.Lattice.evBox HeightSwitch.Lattice.betweenS) (a ^ 2 - 1))
+    (Real.exp (-(↑a ^ 2 * s)) / Real.exp (-s))
 ```
 
-- `slope_fit` · line 6623 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.precise_piece` · line 6572 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma slope_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Fits slopeBox (-curvature (K^2))
+HeightSwitch.Threshold.precise_piece {s : ℝ} {n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s)
+  (hb : HeightSwitch.Bounds.Fits HeightSwitch.Threshold.narrowW ((↑h + 2) ^ 2 - s * HeightSwitch.width n))
+  (hx : HeightSwitch.Bounds.Fits HeightSwitch.Threshold.tinyX (HeightSwitch.width n)⁻¹)
+  (hm : 10 ^ 199 ≤ HeightSwitch.width n) (hv : HeightSwitch.Threshold.tested 13 = true) (j r : ℕ) (hj : j < 13)
+  (hr : r ≤ j) : HeightSwitch.Bounds.Fits (HeightSwitch.Threshold.fineUnit (j + 1) r) (HeightSwitch.piece s n h j r)
 ```
 
-- `close_input` · line 6633 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.double_eq` · line 6590 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma close_input {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.18) :
-    let n
+HeightSwitch.Threshold.double_eq (f : ℕ → ℝ) (n : ℕ) :
+  ∑ u ∈ range n, ∑ v ∈ range n, f (u - v + (v - u)) = ∑ u ∈ range n, (f 0 + 2 * ∑ v ∈ range u, f (v + 1))
 ```
 
-- `cutoff_fit` · line 6681 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.total_fit` · line 6607 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cutoff_fit (i : ℤ) : Fits (edge i) (cutoff i)
+HeightSwitch.Threshold.total_fit {s : ℝ} {n h : ℕ} (hw : HeightSwitch.Sharp s (HeightSwitch.width n) (↑h + 2))
+  (hs : HeightSwitch.Bounds.Fits HeightSwitch.Lattice.betweenS s)
+  (hb : HeightSwitch.Bounds.Fits HeightSwitch.Threshold.narrowW ((↑h + 2) ^ 2 - s * HeightSwitch.width n))
+  (hx : HeightSwitch.Bounds.Fits HeightSwitch.Threshold.tinyX (HeightSwitch.width n)⁻¹)
+  (hm : 10 ^ 199 ≤ HeightSwitch.width n) (hv : HeightSwitch.Threshold.tested 13 = true) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Threshold.total (∑ j ∈ range 13, HeightSwitch.measured s n h j)
 ```
 
-- `threshold_fit` · line 6685 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.slope_fit` · line 6623 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma threshold_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.18)
-    (hv : tested 13 = true) (i : ℤ) :
-    let n
+HeightSwitch.Threshold.slope_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Bounds.Fits HeightSwitch.Threshold.slopeBox (-HeightSwitch.curvature (K ^ 2))
 ```
 
-- `sign_cut` · line 6709 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.close_input` · line 6633 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sign_cut {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hg : grid (K^2) h < 0.18) (hc : Certificate) :
-    let n
+HeightSwitch.Threshold.close_input {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hg : HeightSwitch.grid (K ^ 2) h < 0.18) :
+  have n := HeightSwitch.previous (K ^ 2) h;
+  10 ^ 199 ≤ HeightSwitch.width n ∧
+    HeightSwitch.Bounds.Fits HeightSwitch.Threshold.tinyX (HeightSwitch.width n)⁻¹ ∧
+      HeightSwitch.Bounds.Fits HeightSwitch.Threshold.narrowW ((↑h + 2) ^ 2 - K ^ 2 * HeightSwitch.width n) ∧
+        HeightSwitch.scaled (K ^ 2) n h ≤ HeightSwitch.grid (K ^ 2) h + 1 / 10 ^ 190
 ```
 
-- `edge_bounds` · line 6737 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.cutoff_fit` · line 6681 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma edge_bounds :
-    cutoff 2 < 0.18 ∧ cutoff (-2) + 1/10^190 ≤ cutoff (-1) ∧
-    0.10471295192345 < cutoff (-2) ∧ cutoff 2 < 0.10471295192346
+HeightSwitch.Threshold.cutoff_fit (i : ℤ) :
+  HeightSwitch.Bounds.Fits (HeightSwitch.Threshold.edge i) (HeightSwitch.Threshold.cutoff i)
 ```
 
-- `sharp_late` · line 6742 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.threshold_fit` · line 6685 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sharp_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    {h : ℕ} (hh : 18*10^99 < h+2) (hc : Certificate) :
-    (lateTest (K^2) h → cutoff (-2) < grid (K^2) h) ∧
-    (cutoff 2 ≤ grid (K^2) h → lateTest (K^2) h)
+HeightSwitch.Threshold.threshold_fit {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hg : HeightSwitch.grid (K ^ 2) h < 0.18) (hv : HeightSwitch.Threshold.tested 13 = true)
+  (i : ℤ) :
+  have n := HeightSwitch.previous (K ^ 2) h;
+  HeightSwitch.Bounds.Fits (HeightSwitch.Threshold.thresholdBox i)
+    (-HeightSwitch.curvature (K ^ 2) * HeightSwitch.Threshold.cutoff i +
+      Real.exp (-K ^ 2) * HeightSwitch.adjustment (K ^ 2) n h)
 ```
 
-- `with_cutoff` · line 6758 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.sign_cut` · line 6709 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma with_cutoff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hc : Certificate) :
-    Law ↔ ∀ h : ℕ, 18*10^99 < h+2 →
-      cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h)
+HeightSwitch.Threshold.sign_cut {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hg : HeightSwitch.grid (K ^ 2) h < 0.18) (hc : HeightSwitch.Threshold.Certificate) :
+  have n := HeightSwitch.previous (K ^ 2) h;
+  (HeightSwitch.scaled (K ^ 2) n h ≤ HeightSwitch.Threshold.cutoff (-1) → HeightSwitch.observed (K ^ 2) n h < 0) ∧
+    (HeightSwitch.Threshold.cutoff 2 ≤ HeightSwitch.scaled (K ^ 2) n h → 0 < HeightSwitch.observed (K ^ 2) n h)
 ```
 
-- `width_cutoff` · line 6775 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.edge_bounds` · line 6737 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma width_cutoff : cutoff 2 - cutoff (-2) = 4/10^160
+HeightSwitch.Threshold.edge_bounds :
+  HeightSwitch.Threshold.cutoff 2 < 0.18 ∧
+    HeightSwitch.Threshold.cutoff (-2) + 1 / 10 ^ 190 ≤ HeightSwitch.Threshold.cutoff (-1) ∧
+      0.10471295192345 < HeightSwitch.Threshold.cutoff (-2) ∧ HeightSwitch.Threshold.cutoff 2 < 0.10471295192346
 ```
 
-- `tight_cert` · line 6781 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.sharp_late` · line 6742 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma tight_cert :
-    tested 13 = true ∧ (thresholdBox (-1)).hi < 0 ∧ 0 < (thresholdBox 2).lo
+HeightSwitch.Threshold.sharp_late {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) {h : ℕ}
+  (hh : 18 * 10 ^ 99 < h + 2) (hc : HeightSwitch.Threshold.Certificate) :
+  (HeightSwitch.lateTest (K ^ 2) h → HeightSwitch.Threshold.cutoff (-2) < HeightSwitch.grid (K ^ 2) h) ∧
+    (HeightSwitch.Threshold.cutoff 2 ≤ HeightSwitch.grid (K ^ 2) h → HeightSwitch.lateTest (K ^ 2) h)
 ```
 
-- `exact_test` · line 6784 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.with_cutoff` · line 6758 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exact_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
-    Law ↔ ∀ h : ℕ, 18*10^99 < h+2 →
-      cutoff (-2) < grid (K^2) h ∧ (grid (K^2) h < cutoff 2 → lateTest (K^2) h)
+HeightSwitch.Threshold.with_cutoff {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hc : HeightSwitch.Threshold.Certificate) :
+  HeightSwitch.Law ↔
+    ∀ (h : ℕ),
+      18 * 10 ^ 99 < h + 2 →
+        HeightSwitch.Threshold.cutoff (-2) < HeightSwitch.grid (K ^ 2) h ∧
+          (HeightSwitch.grid (K ^ 2) h < HeightSwitch.Threshold.cutoff 2 → HeightSwitch.lateTest (K ^ 2) h)
 ```
 
-- `sufficient_gap` · line 6789 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.width_cutoff` · line 6775 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sufficient_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hg : ∀ h : ℕ, 18*10^99 < h+2 → cutoff 2 ≤ grid (K^2) h) : Law
+HeightSwitch.Threshold.width_cutoff :
+  HeightSwitch.Threshold.cutoff 2 - HeightSwitch.Threshold.cutoff (-2) = 4 / 10 ^ 160
 ```
 
-### [`coretest.lean`](lean/unverified/coretest.lean)
+- `HeightSwitch.Threshold.tight_cert` · line 6781 · verified · axioms `propext`
 
-**unverified — fails.**
+```lean
+HeightSwitch.Threshold.tight_cert :
+  HeightSwitch.Threshold.tested 13 = true ∧
+    (HeightSwitch.Threshold.thresholdBox (-1)).hi < 0 ∧ 0 < (HeightSwitch.Threshold.thresholdBox 2).lo
+```
 
-First error
+- `HeightSwitch.Threshold.exact_test` · line 6784 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
+```lean
+HeightSwitch.Threshold.exact_test {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) :
+  HeightSwitch.Law ↔
+    ∀ (h : ℕ),
+      18 * 10 ^ 99 < h + 2 →
+        HeightSwitch.Threshold.cutoff (-2) < HeightSwitch.grid (K ^ 2) h ∧
+          (HeightSwitch.grid (K ^ 2) h < HeightSwitch.Threshold.cutoff 2 → HeightSwitch.lateTest (K ^ 2) h)
+```
 
-- `left` · line 48 · unverified · axioms unavailable
+- `HeightSwitch.Threshold.sufficient_gap` · line 6789 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma left (a b t : ℕ) : J a b t 0 = 0
+HeightSwitch.Threshold.sufficient_gap {K : ℝ} (hk : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
+  (hg : ∀ (h : ℕ), 18 * 10 ^ 99 < h + 2 → HeightSwitch.Threshold.cutoff 2 ≤ HeightSwitch.grid (K ^ 2) h) :
+  HeightSwitch.Law
 ```
 
-- `right` · line 51 · unverified · axioms unavailable
+### [`coretest.lean`](lean/coretest.lean)
 
+**verified.**
+
+- `HeightSwitch.left` · line 48 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
+
 ```lean
-lemma right (a b t i : ℕ) (hi : a+b+2 < i) : J a b t i = 0
+HeightSwitch.left (a b t : ℕ) : J a b t 0 = 0
 ```
 
-- `step` · line 54 · unverified · axioms unavailable
+- `HeightSwitch.right` · line 51 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ a+b+2) :
-    J a b (t+1) i = J a b t (i-1) + if i = a+1 then 0 else J a b t (i+1)
+HeightSwitch.right (a b t i : ℕ) (hi : a + b + 2 < i) : J a b t i = 0
 ```
 
-- `terminal` · line 60 · unverified · axioms unavailable
+- `HeightSwitch.step` · line 54 · verified · axioms none
 
 ```lean
-lemma terminal (a b t : ℕ) :
-    E a b (t+2) = J a b t (a+b) + if b = 0 then 0 else E a b t
+HeightSwitch.step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ a + b + 2) :
+  J a b (t + 1) i = J a b t (i - 1) + if i = a + 1 then 0 else J a b t (i + 1)
 ```
 
-- `diagonal` · line 67 · unverified · axioms unavailable
+- `HeightSwitch.terminal` · line 60 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma diagonal (a b i : ℕ) (hi : i < a+b+2) : 0 < J a b i (i+1)
+HeightSwitch.terminal (a b t : ℕ) : E a b (t + 2) = J a b t (a + b) + if b = 0 then 0 else E a b t
 ```
 
-- `terminal_pos` · line 74 · unverified · axioms unavailable
+- `HeightSwitch.diagonal` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma terminal_pos (a b k : ℕ) (hb : 0 < b) : 0 < E a b (a+b+1+2*k)
+HeightSwitch.diagonal (a b i : ℕ) (hi : i < a + b + 2) : 0 < J a b i (i + 1)
 ```
 
-- `cross` · line 81 · unverified · axioms unavailable
+- `HeightSwitch.terminal_pos` · line 74 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cross {x y u v p q r s : ℕ} (A B : Prop) [Decidable A] [Decidable B]
-    (h₁ : x * v ≤ y * u) (h₂ : x * s ≤ y * r)
-    (h₃ : p * v ≤ q * u) (h₄ : p * s ≤ q * r) :
-    (x + if A then 0 else p) * (v + if B then 0 else s) ≤
-    (y + if A then 0 else q) * (u + if B then 0 else r)
+HeightSwitch.terminal_pos (a b k : ℕ) (hb : 0 < b) : 0 < E a b (a + b + 1 + 2 * k)
 ```
 
-- `compare_space` · line 89 · unverified · axioms unavailable
+- `HeightSwitch.cross` · line 81 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma compare_space (a b x y : ℕ) (hx : y ≤ 1) (hy : x = 0 ∨ y = 0)
-    (t i j : ℕ) (hij : i ≤ j) (hp : i % 2 = j % 2) :
-    J a b (x+t) i * J (a+1) b (y+t) (j+1) ≤
-    J (a+1) b (y+t) (i+1) * J a b (x+t) j
+HeightSwitch.cross {x y u v p q r s : ℕ} (A B : Prop) [Decidable A] [Decidable B] (h₁ : x * v ≤ y * u)
+  (h₂ : x * s ≤ y * r) (h₃ : p * v ≤ q * u) (h₄ : p * s ≤ q * r) :
+  (x + if A then 0 else p) * (v + if B then 0 else s) ≤ (y + if A then 0 else q) * (u + if B then 0 else r)
 ```
 
-- `compare_time` · line 122 · unverified · axioms unavailable
+- `HeightSwitch.compare_space` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma compare_time (a b x y : ℕ) (hy : y ≤ 1) (hz : x = 0 ∨ y = 0) (t : ℕ) :
-    E a b (x+t+2) * E (a+1) b (y+t) ≤ E (a+1) b (y+t+2) * E a b (x+t)
+HeightSwitch.compare_space (a b x y : ℕ) (hx : y ≤ 1) (hy : x = 0 ∨ y = 0) (t i j : ℕ) (hij : i ≤ j)
+  (hp : i % 2 = j % 2) : J a b (x + t) i * J (a + 1) b (y + t) (j + 1) ≤ J (a + 1) b (y + t) (i + 1) * J a b (x + t) j
 ```
 
-- `W_zero` · line 132 · unverified · axioms unavailable
+- `HeightSwitch.compare_time` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma W_zero (a t : ℕ) : W a t 0 = 0
+HeightSwitch.compare_time (a b x y : ℕ) (hy : y ≤ 1) (hz : x = 0 ∨ y = 0) (t : ℕ) :
+  E a b (x + t + 2) * E (a + 1) b (y + t) ≤ E (a + 1) b (y + t + 2) * E a b (x + t)
 ```
 
-- `W_out` · line 134 · unverified · axioms unavailable
+- `HeightSwitch.W_zero` · line 132 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_out (a t i : ℕ) (hi : a+1 < i) : W a t i = 0
+HeightSwitch.W_zero (a t : ℕ) : W a t 0 = 0
 ```
 
-- `W_init` · line 137 · unverified · axioms unavailable
+- `HeightSwitch.W_out` · line 134 · verified · axioms `propext`
 
 ```lean
-@[simp] lemma W_init (a i : ℕ) : W a 0 i = if i = 1 then 1 else 0
+HeightSwitch.W_out (a t i : ℕ) (hi : a + 1 < i) : W a t i = 0
 ```
 
-- `W_step` · line 141 · unverified · axioms unavailable
+- `HeightSwitch.W_init` · line 137 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma W_step (a t i : ℕ) (hi : 0 < i) (hi' : i ≤ a+1) :
-    W a (t+1) i = W a t (i-1) + W a t (i+1)
+HeightSwitch.W_init (a i : ℕ) : W a 0 i = if i = 1 then 1 else 0
 ```
 
-- `J_first` · line 147 · unverified · axioms unavailable
+- `HeightSwitch.W_step` · line 141 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma J_first (a b t i : ℕ) (hi : i ≤ a+1) : J a b t i = W a t i
+HeightSwitch.W_step (a t i : ℕ) (hi : 0 < i) (hi' : i ≤ a + 1) : W a (t + 1) i = W a t (i - 1) + W a t (i + 1)
 ```
 
-- `C_zero` · line 160 · unverified · axioms unavailable
+- `HeightSwitch.J_first` · line 147 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-@[simp] lemma C_zero (a b t : ℕ) : C a b t 0 = 0
+HeightSwitch.J_first (a b t i : ℕ) (hi : i ≤ a + 1) : J a b t i = W a t i
 ```
 
-- `C_step` · line 162 · unverified · axioms unavailable
+- `HeightSwitch.C_zero` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma C_step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ b+1) :
-    C a b (t+1) i = C a b t (i-1) + C a b t (i+1) +
-      if i = 1 then W a t (a+1) else 0
+HeightSwitch.C_zero (a b t : ℕ) : C a b t 0 = 0
 ```
 
-- `J_second` · line 173 · unverified · axioms unavailable
+- `HeightSwitch.C_step` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma J_second (a b t i : ℕ) (hi : 0 < i) :
-    J a b t (a+1+i) = C a b t i
+HeightSwitch.C_step (a b t i : ℕ) (hi : 0 < i) (hi' : i ≤ b + 1) :
+  C a b (t + 1) i = C a b t (i - 1) + C a b t (i + 1) + if i = 1 then W a t (a + 1) else 0
 ```
 
-- `E_swap` · line 190 · unverified · axioms unavailable
+- `HeightSwitch.J_second` · line 173 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma E_swap (a b t : ℕ) : E a b t = E b a t
+HeightSwitch.J_second (a b t i : ℕ) (hi : 0 < i) : J a b t (a + 1 + i) = C a b t i
 ```
 
-- `unfold_walk` · line 201 · unverified · axioms unavailable
+- `HeightSwitch.E_swap` · line 190 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma unfold_walk (h t i : ℕ) (hi : i ≤ h+2) :
-    W (h+1) t i = W h t i + C h (h+1) t (h+3-i)
+HeightSwitch.E_swap (a b t : ℕ) : E a b t = E b a t
 ```
 
-- `W_return` · line 221 · unverified · axioms unavailable
+- `HeightSwitch.unfold_walk` · line 201 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma W_return (h t : ℕ) :
-    W (h+1) t 1 = W h t 1 + E h (h+1) t
+HeightSwitch.unfold_walk (h t i : ℕ) (hi : i ≤ h + 2) : W (h + 1) t i = W h t i + C h (h + 1) t (h + 3 - i)
 ```
 
-- `mem_P` · line 233 · unverified · axioms unavailable
+- `HeightSwitch.W_return` · line 221 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mem_P {n h t i : ℕ} {p : Fin (t+1) → Fin (n+1)} :
-    p ∈ P n h t i ↔ (p 0).val = 0 ∧ (p (Fin.last t)).val + 1 = i ∧
-    (∀ k : Fin t, (p k.castSucc).val + 1 = (p k.succ).val ∨
-      (p k.succ).val + 1 = (p k.castSucc).val) ∧ (∀ k, (p k).val ≤ h)
+HeightSwitch.W_return (h t : ℕ) : W (h + 1) t 1 = W h t 1 + E h (h + 1) t
 ```
 
-- `trim` · line 239 · unverified · axioms unavailable
+- `HeightSwitch.mem_P` · line 233 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma trim {n h t i : ℕ} (p : Fin (t+1) → Fin (n+1))
-    (q : Fin (t+2) → Fin (n+1)) (hq : ∀ k, q k.castSucc = p k)
-    (he : (q (Fin.last (t+1))).val + 1 = i) (hi : i ≤ h+1) :
-    q ∈ P n h (t+1) i ↔ p ∈ P n h t (i-1) ∪ P n h t (i+1)
+HeightSwitch.mem_P {n h t i : ℕ} {p : Fin (t + 1) → Fin (n + 1)} :
+  p ∈ P n h t i ↔
+    ↑(p 0) = 0 ∧
+      ↑(p (Fin.last t)) + 1 = i ∧
+        (∀ (k : Fin t), ↑(p k.castSucc) + 1 = ↑(p k.succ) ∨ ↑(p k.succ) + 1 = ↑(p k.castSucc)) ∧
+          ∀ (k : Fin (t + 1)), ↑(p k) ≤ h
 ```
 
-- `P_step` · line 271 · unverified · axioms unavailable
+- `HeightSwitch.trim` · line 239 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_step (n h t i : ℕ) (hn : h ≤ n) (hi : 0 < i) (hi' : i ≤ h+1) :
-    #(P n h (t+1) i) = #(P n h t (i-1)) + #(P n h t (i+1))
+HeightSwitch.trim {n h t i : ℕ} (p : Fin (t + 1) → Fin (n + 1)) (q : Fin (t + 2) → Fin (n + 1))
+  (hq : ∀ (k : Fin (t + 1)), q k.castSucc = p k) (he : ↑(q (Fin.last (t + 1))) + 1 = i) (hi : i ≤ h + 1) :
+  q ∈ P n h (t + 1) i ↔ p ∈ P n h t (i - 1) ∪ P n h t (i + 1)
 ```
 
-- `P_card` · line 303 · unverified · axioms unavailable
+- `HeightSwitch.P_step` · line 271 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma P_card (n h t i : ℕ) (hn : h ≤ n) : #(P n h t i) = W h t i
+HeightSwitch.P_step (n h t i : ℕ) (hn : h ≤ n) (hi : 0 < i) (hi' : i ≤ h + 1) :
+  #(P n h (t + 1) i) = #(P n h t (i - 1)) + #(P n h t (i + 1))
 ```
 
-- `count_E` · line 341 · unverified · axioms unavailable
+- `HeightSwitch.P_card` · line 303 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_E (n h : ℕ) (hn : h+1 ≤ n) :
-    dyckHeightCount n (h+1) = E h (h+1) (2*n)
+HeightSwitch.P_card (n h t i : ℕ) (hn : h ≤ n) : #(P n h t i) = W h t i
 ```
 
-- `count_pos` · line 369 · unverified · axioms unavailable
+- `HeightSwitch.count_E` · line 341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_pos (n h : ℕ) (hh : 1 ≤ h) (hn : h ≤ n) : 0 < dyckHeightCount n h
+HeightSwitch.count_E (n h : ℕ) (hn : h + 1 ≤ n) : dyckHeightCount n (h + 1) = E h (h + 1) (2 * n)
 ```
 
-- `middle_pos` · line 375 · unverified · axioms unavailable
+- `HeightSwitch.count_pos` · line 369 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma middle_pos (n h : ℕ) (hn : h+2 ≤ n) : 0 < E (h+1) (h+1) (2*n-1)
+HeightSwitch.count_pos (n h : ℕ) (hh : 1 ≤ h) (hn : h ≤ n) : 0 < dyckHeightCount n h
 ```
 
-- `chain_ratio` · line 379 · unverified · axioms unavailable
+- `HeightSwitch.middle_pos` · line 375 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma chain_ratio {x y u v p q : ℕ} (h₁ : x * v ≤ y * u) (h₂ : u * q ≤ v * p)
-    (hu : 0 < u) (hv : 0 < v) : x * q ≤ y * p
+HeightSwitch.middle_pos (n h : ℕ) (hn : h + 2 ≤ n) : 0 < E (h + 1) (h + 1) (2 * n - 1)
 ```
 
-- `compare_next` · line 387 · unverified · axioms unavailable
+- `HeightSwitch.chain_ratio` · line 379 · verified · axioms `propext`
 
 ```lean
-lemma compare_next (n h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) :
-    dyckHeightCount (n+1) h * dyckHeightCount n (h+1) ≤
-    dyckHeightCount n h * dyckHeightCount (n+1) (h+1)
+HeightSwitch.chain_ratio {x y u v p q : ℕ} (h₁ : x * v ≤ y * u) (h₂ : u * q ≤ v * p) (hu : 0 < u) (hv : 0 < v) :
+  x * q ≤ y * p
 ```
 
-- `compare_rows` · line 404 · unverified · axioms unavailable
+- `HeightSwitch.compare_next` · line 387 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_rows (n m h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) (hm : n ≤ m) :
-    dyckHeightCount m h * dyckHeightCount n (h+1) ≤
-    dyckHeightCount n h * dyckHeightCount m (h+1)
+HeightSwitch.compare_next (n h : ℕ) (hh : 1 ≤ h) (hn : h + 1 ≤ n) :
+  dyckHeightCount (n + 1) h * dyckHeightCount n (h + 1) ≤ dyckHeightCount n h * dyckHeightCount (n + 1) (h + 1)
 ```
 
-- `higher_later` · line 417 · unverified · axioms unavailable
+- `HeightSwitch.compare_rows` · line 404 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem higher_later (n m h : ℕ) (hh : 1 ≤ h) (hn : h+1 ≤ n) (hm : n ≤ m)
-    (hwin : dyckHeightCount n h < dyckHeightCount n (h+1)) :
-    dyckHeightCount m h < dyckHeightCount m (h+1)
+HeightSwitch.compare_rows (n m h : ℕ) (hh : 1 ≤ h) (hn : h + 1 ≤ n) (hm : n ≤ m) :
+  dyckHeightCount m h * dyckHeightCount n (h + 1) ≤ dyckHeightCount n h * dyckHeightCount m (h + 1)
 ```
 
-- `compare_columns` · line 427 · unverified · axioms unavailable
+- `HeightSwitch.higher_later` · line 417 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem compare_columns (n m i j : ℕ) (hi : 1 ≤ i) (hij : i ≤ j) (hj : j ≤ n) (hm : n ≤ m) :
-    dyckHeightCount m i * dyckHeightCount n j ≤
-    dyckHeightCount n i * dyckHeightCount m j
+HeightSwitch.higher_later (n m h : ℕ) (hh : 1 ≤ h) (hn : h + 1 ≤ n) (hm : n ≤ m)
+  (hwin : dyckHeightCount n h < dyckHeightCount n (h + 1)) : dyckHeightCount m h < dyckHeightCount m (h + 1)
 ```
 
-- `mode_spec` · line 436 · unverified · axioms unavailable
+- `HeightSwitch.compare_columns` · line 427 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_spec (n : ℕ) (hn : 1 ≤ n) :
-    1 ≤ modalHeight n ∧ modalHeight n ≤ n ∧
-    ∀ k : ℕ, 1 ≤ k → k ≤ n → dyckHeightCount n k ≤ dyckHeightCount n (modalHeight n)
+HeightSwitch.compare_columns (n m i j : ℕ) (hi : 1 ≤ i) (hij : i ≤ j) (hj : j ≤ n) (hm : n ≤ m) :
+  dyckHeightCount m i * dyckHeightCount n j ≤ dyckHeightCount n i * dyckHeightCount m j
 ```
 
-- `mode_strict` · line 446 · unverified · axioms unavailable
+- `HeightSwitch.mode_spec` · line 436 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_strict (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) (hkn : k < modalHeight n) :
-    dyckHeightCount n k < dyckHeightCount n (modalHeight n)
+HeightSwitch.mode_spec (n : ℕ) (hn : 1 ≤ n) :
+  1 ≤ modalHeight n ∧
+    modalHeight n ≤ n ∧ ∀ (k : ℕ), 1 ≤ k → k ≤ n → dyckHeightCount n k ≤ dyckHeightCount n (modalHeight n)
 ```
 
-- `mode_mono` · line 455 · unverified · axioms unavailable
+- `HeightSwitch.mode_strict` · line 446 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mode_mono (n m : ℕ) (hn : 1 ≤ n) (hm : n ≤ m) :
-    modalHeight n ≤ modalHeight m
+HeightSwitch.mode_strict (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) (hkn : k < modalHeight n) :
+  dyckHeightCount n k < dyckHeightCount n (modalHeight n)
 ```
 
-- `peak` · line 469 · unverified · axioms unavailable
+- `HeightSwitch.mode_mono` · line 455 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
-    (hl : ∀ i, 1 ≤ i → i < k → dyckHeightCount n i < dyckHeightCount n (i+1))
-    (hr : ∀ i, k ≤ i → i < n → dyckHeightCount n (i+1) ≤ dyckHeightCount n i) :
-    modalHeight n = k
+HeightSwitch.mode_mono (n m : ℕ) (hn : 1 ≤ n) (hm : n ≤ m) : modalHeight n ≤ modalHeight m
 ```
 
-- `win_iff` · line 489 · unverified · axioms unavailable
+- `HeightSwitch.peak` · line 469 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma win_iff {f : ℕ → ℕ} (hs : Switches f) (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
-    dyckHeightCount n h < dyckHeightCount n (h+1) ↔ f h ≤ n
+HeightSwitch.peak (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
+  (hl : ∀ (i : ℕ), 1 ≤ i → i < k → dyckHeightCount n i < dyckHeightCount n (i + 1))
+  (hr : ∀ (i : ℕ), k ≤ i → i < n → dyckHeightCount n (i + 1) ≤ dyckHeightCount n i) : modalHeight n = k
 ```
 
-- `mode_of_switches` · line 498 · unverified · axioms unavailable
+- `HeightSwitch.win_iff` · line 489 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mode_of_switches {f : ℕ → ℕ} (hs : Switches f)
-    (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
-    (hf : ∀ i : ℕ, 1 ≤ i → i < n → (f i ≤ n ↔ i < k)) :
-    modalHeight n = k
+HeightSwitch.win_iff {f : ℕ → ℕ} (hs : Switches f) (n h : ℕ) (hh : 1 ≤ h) (hn : h < n) :
+  dyckHeightCount n h < dyckHeightCount n (h + 1) ↔ f h ≤ n
 ```
 
-- `boundary_le` · line 512 · unverified · axioms unavailable
+- `HeightSwitch.mode_of_switches` · line 498 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_le {s q : ℝ} (hs : 0 < s) (n h : ℕ) :
-    boundary s q h ≤ n ↔ ((h : ℝ)+2)^2 ≤ s*n+q
+HeightSwitch.mode_of_switches {f : ℕ → ℕ} (hs : Switches f) (n k : ℕ) (hk : 1 ≤ k) (hk' : k ≤ n)
+  (hf : ∀ (i : ℕ), 1 ≤ i → i < n → (f i ≤ n ↔ i < k)) : modalHeight n = k
 ```
 
-- `floor_boundary` · line 517 · unverified · axioms unavailable
+- `HeightSwitch.boundary_le` · line 512 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma floor_boundary {s q : ℝ} (hs : 0 < s) (n h : ℕ) (hp : 0 ≤ s*n+q) :
-    boundary s q h ≤ n ↔ (h : ℤ) < ⌊Real.sqrt (s*n+q)-1⌋
+HeightSwitch.boundary_le {s q : ℝ} (hs : 0 < s) (n h : ℕ) : boundary s q h ≤ n ↔ (↑h + 2) ^ 2 ≤ s * ↑n + q
 ```
 
-- `boundary_above` · line 523 · unverified · axioms unavailable
+- `HeightSwitch.floor_boundary` · line 517 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_above {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4)
-    (h : ℕ) (hh : 1 ≤ h) : h < boundary s q h
+HeightSwitch.floor_boundary {s q : ℝ} (hs : 0 < s) (n h : ℕ) (hp : 0 ≤ s * ↑n + q) :
+  boundary s q h ≤ n ↔ ↑h < ⌊√(s * ↑n + q) - 1⌋
 ```
 
-- `boundary_incr` · line 529 · unverified · axioms unavailable
+- `HeightSwitch.boundary_above` · line 523 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary_incr {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) :
-    boundary s q h < boundary s q (h+1)
+HeightSwitch.boundary_above {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) (hh : 1 ≤ h) : h < boundary s q h
 ```
 
-- `formula_of_switches` · line 541 · unverified · axioms unavailable
+- `HeightSwitch.boundary_incr` · line 529 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma formula_of_switches {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
-    (ht : Switches (boundary s q)) (n : ℕ) (hn : 1 ≤ n) :
-    0 ≤ s*n+q ∧ (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋
+HeightSwitch.boundary_incr {s q : ℝ} (hs : 0 < s) (hs' : s ≤ 3) (hq' : q ≤ 4) (h : ℕ) :
+  boundary s q h < boundary s q (h + 1)
 ```
 
-- `switches_of_formula` · line 563 · unverified · axioms unavailable
+- `HeightSwitch.formula_of_switches` · line 541 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma switches_of_formula {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq' : q ≤ 4)
-    (hf : ∀ n : ℕ, 1 ≤ n → 0 ≤ s*n+q ∧
-      (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋) :
-    Switches (boundary s q)
+HeightSwitch.formula_of_switches {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
+  (ht : Switches (boundary s q)) (n : ℕ) (hn : 1 ≤ n) : 0 ≤ s * ↑n + q ∧ ↑(modalHeight n) = ⌊√(s * ↑n + q) - 1⌋
 ```
 
-- `floor_criterion` · line 587 · unverified · axioms unavailable
+- `HeightSwitch.switches_of_formula` · line 563 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem floor_criterion {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) :
-    (∀ n : ℕ, 1 ≤ n → 0 ≤ s*n+q ∧
-      (modalHeight n : ℤ) = ⌊Real.sqrt (s*n+q)-1⌋) ↔ Switches (boundary s q)
+HeightSwitch.switches_of_formula {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq' : q ≤ 4)
+  (hf : ∀ (n : ℕ), 1 ≤ n → 0 ≤ s * ↑n + q ∧ ↑(modalHeight n) = ⌊√(s * ↑n + q) - 1⌋) : Switches (boundary s q)
 ```
 
-- `sufficient` · line 592 · unverified · axioms unavailable
+- `HeightSwitch.floor_criterion` · line 587 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sufficient (K q : ℝ) (hK : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K)
-    (hs : 2 ≤ K^2) (hs' : K^2 ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4)
-    (ht : Switches (boundary (K^2) q)) :
-    ∃ K q r : ℝ, K ∈ Set.Ioi (0 : ℝ) ∧ IsMaxOn heightDensity (Set.Ioi 0) K ∧
-      ∀ n : ℕ, 1 ≤ n → 0 ≤ K ^ 2 * n + q ∧
-        (modalHeight n : ℤ) = ⌊Real.sqrt (K ^ 2 * n + q) + r⌋
+HeightSwitch.floor_criterion {s q : ℝ} (hs : 2 ≤ s) (hs' : s ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) :
+  (∀ (n : ℕ), 1 ≤ n → 0 ≤ s * ↑n + q ∧ ↑(modalHeight n) = ⌊√(s * ↑n + q) - 1⌋) ↔ Switches (boundary s q)
 ```
 
-### [`defs.lean`](lean/unverified/defs.lean)
+- `HeightSwitch.sufficient` · line 592 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-**unverified — fails.**
+```lean
+HeightSwitch.sufficient (K q : ℝ) (hK : 0 < K) (hm : IsMaxOn heightDensity (Set.Ioi 0) K) (hs : 2 ≤ K ^ 2)
+  (hs' : K ^ 2 ≤ 3) (hq : 3 ≤ q) (hq' : q ≤ 4) (ht : Switches (boundary (K ^ 2) q)) :
+  ∃ K q r,
+    K ∈ Set.Ioi 0 ∧
+      IsMaxOn heightDensity (Set.Ioi 0) K ∧
+        ∀ (n : ℕ), 1 ≤ n → 0 ≤ K ^ 2 * ↑n + q ∧ ↑(modalHeight n) = ⌊√(K ^ 2 * ↑n + q) + r⌋
+```
 
-First error
+### [`defs.lean`](lean/defs.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.
 
@@ -8053,7 +8375,7 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `AddCircle.coe_eq_coe_iff`
 
 No named theorems or lemmas found.
 
@@ -8063,7 +8385,7 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `HasSum.pos_add_zero_add_neg`
 
 No named theorems or lemmas found.
 
@@ -12067,3 +12389,8 @@ HeightSwitch.law_iff_test :
 - [oeis-a259899.R2.H1](R2.H1/README.md)
 - [oeis-a259899.R2.H2](R2.H2/README.md)
 - [oeis-a259899.R2.H2.R1](R2.H2.R1/README.md)
+
+## Beaten and unfiled work
+
+- [`oeis-a259899.lean`](unfiled/oeis-a259899.lean) · unfiled · Proof attempt for A259899: a(n) is the minimal position at which the maximal value of row n appears in row n of triangle A080936. · `type_of% @OMA.S_oeis_a259899.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)
+- [`oeis-a259899.R1.lean`](beaten/oeis-a259899.R1.lean) · beaten · Reduces oeis-a259899 via `H1 → H2 → type_of% @OMA.S_oeis_a259899.main` · **accepted** · axioms Classical.choice, Quot.sound, propext · Different file merged first · 7e8623cd100 github-actions[bot] Wed Dec 9 21:08:12 2026 +0000

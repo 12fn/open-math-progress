@@ -34,7 +34,7 @@ There is also an exact reduction of the full assertion. Set E = {1,3,7,15,23,31,
 
 - 2026-12-13T19:02:05Z · released · 6m
 
-**Lean files.** [`Q.lean`](lean/unverified/Q.lean), [`Run.lean`](lean/unverified/Run.lean), [`Verify.lean`](lean/unverified/Verify.lean), [`part.lean`](lean/unverified/part.lean), [`Salvage.lean`](lean/Salvage.lean)
+**Lean files.** [`Q.lean`](lean/unverified/Q.lean), [`Run.lean`](lean/Run.lean), [`Verify.lean`](lean/unverified/Verify.lean), [`part.lean`](lean/part.lean), [`Salvage.lean`](lean/Salvage.lean)
 
 ## Lemma index
 
@@ -44,277 +44,271 @@ There is also an exact reduction of the full assertion. Set E = {1,3,7,15,23,31,
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Set.ncard_le_ncard_of_injective`
 
 No named theorems or lemmas found.
 
-### [`Run.lean`](lean/unverified/Run.lean)
+### [`Run.lean`](lean/Run.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `finite_solutions` · line 43 · unverified · axioms unavailable
+- `A268197.finite_solutions` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_solutions (n : ℕ) : (solutions n).Finite
+A268197.finite_solutions (n : ℕ) : (A268197.solutions n).Finite
 ```
 
-- `positive_iff_sun124` · line 61 · unverified · axioms unavailable
+- `A268197.positive_iff_sun124` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma positive_iff_sun124 : (∀ n : ℕ, 0 < n → 0 < a n) ↔ Sun124
+A268197.positive_iff_sun124 : (∀ (n : ℕ), 0 < n → 0 < OMA.S_oeis_a268197.a n) ↔ A268197.Sun124
 ```
 
-- `claim_implies_sun124` · line 81 · unverified · axioms unavailable
+- `A268197.claim_implies_sun124` · line 81 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem claim_implies_sun124 (h : Claim) : Sun124
+A268197.claim_implies_sun124 (h : A268197.Claim) : A268197.Sun124
 ```
 
-- `scale_count` · line 84 · unverified · axioms unavailable
+- `A268197.scale_count` · line 84 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_count (m t : ℕ) (ht : 0 < t) : a m ≤ a (t^2*m)
+A268197.scale_count (m t : ℕ) (ht : 0 < t) : OMA.S_oeis_a268197.a m ≤ OMA.S_oeis_a268197.a (t ^ 2 * m)
 ```
 
-- `exceptional_pos` · line 101 · unverified · axioms unavailable
+- `A268197.exceptional_pos` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exceptional_pos {m : ℕ} (hm : m ∈ B ∪ C) : 0 < a m
+A268197.exceptional_pos {m : ℕ} (hm : m ∈ A268197.B ∪ A268197.C) : 0 < OMA.S_oeis_a268197.a m
 ```
 
-- `exceptional_four` · line 116 · unverified · axioms unavailable
+- `A268197.exceptional_four` · line 116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exceptional_four {m : ℕ} (hm : m ∈ B) : 1 < a (4*m)
+A268197.exceptional_four {m : ℕ} (hm : m ∈ A268197.B) : 1 < OMA.S_oeis_a268197.a (4 * m)
 ```
 
-- `exceptional_sqfree` · line 135 · unverified · axioms unavailable
+- `A268197.exceptional_sqfree` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exceptional_sqfree {m : ℕ} (hm : m ∈ B ∪ C) : Squarefree m
+A268197.exceptional_sqfree {m : ℕ} (hm : m ∈ A268197.B ∪ A268197.C) : Squarefree m
 ```
 
-- `scale_two` · line 142 · unverified · axioms unavailable
+- `A268197.scale_two` · line 142 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_two {m s d : ℕ} (hs : 0 < s) (hd : d ∣ s) (h : 1 < a (d^2*m)) :
-    1 < a (s^2*m)
+A268197.scale_two {m s d : ℕ} (hs : 0 < s) (hd : d ∣ s) (h : 1 < OMA.S_oeis_a268197.a (d ^ 2 * m)) :
+  1 < OMA.S_oeis_a268197.a (s ^ 2 * m)
 ```
 
-- `core_of_claim` · line 148 · unverified · axioms unavailable
+- `A268197.core_of_claim` · line 148 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma core_of_claim (h : Claim) : Core
+A268197.core_of_claim (h : A268197.Claim) : A268197.Core
 ```
 
-- `primeCases_of_claim` · line 162 · unverified · axioms unavailable
+- `A268197.primeCases_of_claim` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma primeCases_of_claim (h : Claim) : PrimeCases
+A268197.primeCases_of_claim (h : A268197.Claim) : A268197.PrimeCases
 ```
 
-- `claim_of_core_prime` · line 182 · unverified · axioms unavailable
+- `A268197.claim_of_core_prime` · line 182 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma claim_of_core_prime (hcore : Core) (hprime : PrimeCases) : Claim
+A268197.claim_of_core_prime (hcore : A268197.Core) (hprime : A268197.PrimeCases) : A268197.Claim
 ```
 
-- `claim_iff` · line 215 · unverified · axioms unavailable
+- `A268197.claim_iff` · line 215 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem claim_iff : Claim ↔ Core ∧ PrimeCases
+A268197.claim_iff : A268197.Claim ↔ A268197.Core ∧ A268197.PrimeCases
 ```
 
 ### [`Verify.lean`](lean/unverified/Verify.lean)
 
-**unverified — fails, contains sorry/admit.**
+**unverified — contains sorry/admit, axioms outside the allowed set.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `main` · line 35 · unverified · axioms unavailable
+- `OMA.S_oeis_a268197.main` · line 34 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`, `sorryAx`
 
 ```lean
-theorem main : ∀ n : ℕ, 0 < n → (0 < a n ∧ (a n = 1 →
-      n ∈ ({3, 7, 15, 23, 43, 55, 463} : Finset ℕ) ∨
-      (∃ k m : ℕ, m ∈ ({1, 31, 34} : Finset ℕ) ∧ n = 4 ^ k * m)))
+OMA.S_oeis_a268197.main (n : ℕ) :
+  0 < n →
+    0 < OMA.S_oeis_a268197.a n ∧
+      (OMA.S_oeis_a268197.a n = 1 → n ∈ {3, 7, 15, 23, 43, 55, 463} ∨ ∃ k, ∃ m ∈ {1, 31, 34}, n = 4 ^ k * m)
 ```
 
-- `finite_solutions` · line 49 · unverified · axioms unavailable
+- `A268197.finite_solutions` · line 49 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_solutions (n : ℕ) : (solutions n).Finite
+A268197.finite_solutions (n : ℕ) : (A268197.solutions n).Finite
 ```
 
-- `positive_iff_sun124` · line 67 · unverified · axioms unavailable
+- `A268197.positive_iff_sun124` · line 67 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma positive_iff_sun124 : (∀ n : ℕ, 0 < n → 0 < a n) ↔ Sun124
+A268197.positive_iff_sun124 : (∀ (n : ℕ), 0 < n → 0 < OMA.S_oeis_a268197.a n) ↔ A268197.Sun124
 ```
 
-- `claim_implies_sun124` · line 87 · unverified · axioms unavailable
+- `A268197.claim_implies_sun124` · line 87 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem claim_implies_sun124 (h : Claim) : Sun124
+A268197.claim_implies_sun124 (h : A268197.Claim) : A268197.Sun124
 ```
 
-- `scale_count` · line 90 · unverified · axioms unavailable
+- `A268197.scale_count` · line 90 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_count (m t : ℕ) (ht : 0 < t) : a m ≤ a (t^2*m)
+A268197.scale_count (m t : ℕ) (ht : 0 < t) : OMA.S_oeis_a268197.a m ≤ OMA.S_oeis_a268197.a (t ^ 2 * m)
 ```
 
-- `exceptional_pos` · line 107 · unverified · axioms unavailable
+- `A268197.exceptional_pos` · line 107 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exceptional_pos {m : ℕ} (hm : m ∈ B ∪ C) : 0 < a m
+A268197.exceptional_pos {m : ℕ} (hm : m ∈ A268197.B ∪ A268197.C) : 0 < OMA.S_oeis_a268197.a m
 ```
 
-- `exceptional_four` · line 122 · unverified · axioms unavailable
+- `A268197.exceptional_four` · line 122 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exceptional_four {m : ℕ} (hm : m ∈ B) : 1 < a (4*m)
+A268197.exceptional_four {m : ℕ} (hm : m ∈ A268197.B) : 1 < OMA.S_oeis_a268197.a (4 * m)
 ```
 
-- `exceptional_sqfree` · line 141 · unverified · axioms unavailable
+- `A268197.exceptional_sqfree` · line 141 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exceptional_sqfree {m : ℕ} (hm : m ∈ B ∪ C) : Squarefree m
+A268197.exceptional_sqfree {m : ℕ} (hm : m ∈ A268197.B ∪ A268197.C) : Squarefree m
 ```
 
-- `scale_two` · line 148 · unverified · axioms unavailable
+- `A268197.scale_two` · line 148 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_two {m s d : ℕ} (hs : 0 < s) (hd : d ∣ s) (h : 1 < a (d^2*m)) :
-    1 < a (s^2*m)
+A268197.scale_two {m s d : ℕ} (hs : 0 < s) (hd : d ∣ s) (h : 1 < OMA.S_oeis_a268197.a (d ^ 2 * m)) :
+  1 < OMA.S_oeis_a268197.a (s ^ 2 * m)
 ```
 
-- `core_of_claim` · line 154 · unverified · axioms unavailable
+- `A268197.core_of_claim` · line 154 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma core_of_claim (h : Claim) : Core
+A268197.core_of_claim (h : A268197.Claim) : A268197.Core
 ```
 
-- `primeCases_of_claim` · line 168 · unverified · axioms unavailable
+- `A268197.primeCases_of_claim` · line 168 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma primeCases_of_claim (h : Claim) : PrimeCases
+A268197.primeCases_of_claim (h : A268197.Claim) : A268197.PrimeCases
 ```
 
-- `claim_of_core_prime` · line 188 · unverified · axioms unavailable
+- `A268197.claim_of_core_prime` · line 188 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma claim_of_core_prime (hcore : Core) (hprime : PrimeCases) : Claim
+A268197.claim_of_core_prime (hcore : A268197.Core) (hprime : A268197.PrimeCases) : A268197.Claim
 ```
 
-- `claim_iff` · line 221 · unverified · axioms unavailable
+- `A268197.claim_iff` · line 221 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem claim_iff : Claim ↔ Core ∧ PrimeCases
+A268197.claim_iff : A268197.Claim ↔ A268197.Core ∧ A268197.PrimeCases
 ```
 
-- `core_implies_sun124` · line 224 · unverified · axioms unavailable
+- `A268197.core_implies_sun124` · line 224 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_implies_sun124 (hcore : Core) : Sun124
+A268197.core_implies_sun124 (hcore : A268197.Core) : A268197.Sun124
 ```
 
-- `implication` · line 239 · unverified · axioms unavailable
+- `implication` · line 239 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem implication : (type_of% @OMA.S_oeis_a268197.main) → A268197.Sun124
+implication :
+  (∀ (n : ℕ),
+      0 < n →
+        0 < OMA.S_oeis_a268197.a n ∧
+          (OMA.S_oeis_a268197.a n = 1 → n ∈ {3, 7, 15, 23, 43, 55, 463} ∨ ∃ k, ∃ m ∈ {1, 31, 34}, n = 4 ^ k * m)) →
+    A268197.Sun124
 ```
 
-### [`part.lean`](lean/unverified/part.lean)
+### [`part.lean`](lean/part.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `finite_solutions` · line 10 · unverified · axioms unavailable
+- `A268197.finite_solutions` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_solutions (n : ℕ) : (solutions n).Finite
+A268197.finite_solutions (n : ℕ) : (A268197.solutions n).Finite
 ```
 
-- `positive_iff_sun124` · line 28 · unverified · axioms unavailable
+- `A268197.positive_iff_sun124` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma positive_iff_sun124 : (∀ n : ℕ, 0 < n → 0 < a n) ↔ Sun124
+A268197.positive_iff_sun124 : (∀ (n : ℕ), 0 < n → 0 < OMA.S_oeis_a268197.a n) ↔ A268197.Sun124
 ```
 
-- `claim_implies_sun124` · line 48 · unverified · axioms unavailable
+- `A268197.claim_implies_sun124` · line 48 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem claim_implies_sun124 (h : Claim) : Sun124
+A268197.claim_implies_sun124 (h : A268197.Claim) : A268197.Sun124
 ```
 
-- `scale_count` · line 51 · unverified · axioms unavailable
+- `A268197.scale_count` · line 51 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_count (m t : ℕ) (ht : 0 < t) : a m ≤ a (t^2*m)
+A268197.scale_count (m t : ℕ) (ht : 0 < t) : OMA.S_oeis_a268197.a m ≤ OMA.S_oeis_a268197.a (t ^ 2 * m)
 ```
 
-- `exceptional_pos` · line 68 · unverified · axioms unavailable
+- `A268197.exceptional_pos` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exceptional_pos {m : ℕ} (hm : m ∈ B ∪ C) : 0 < a m
+A268197.exceptional_pos {m : ℕ} (hm : m ∈ A268197.B ∪ A268197.C) : 0 < OMA.S_oeis_a268197.a m
 ```
 
-- `exceptional_four` · line 83 · unverified · axioms unavailable
+- `A268197.exceptional_four` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exceptional_four {m : ℕ} (hm : m ∈ B) : 1 < a (4*m)
+A268197.exceptional_four {m : ℕ} (hm : m ∈ A268197.B) : 1 < OMA.S_oeis_a268197.a (4 * m)
 ```
 
-- `exceptional_sqfree` · line 102 · unverified · axioms unavailable
+- `A268197.exceptional_sqfree` · line 102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma exceptional_sqfree {m : ℕ} (hm : m ∈ B ∪ C) : Squarefree m
+A268197.exceptional_sqfree {m : ℕ} (hm : m ∈ A268197.B ∪ A268197.C) : Squarefree m
 ```
 
-- `scale_two` · line 109 · unverified · axioms unavailable
+- `A268197.scale_two` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scale_two {m s d : ℕ} (hs : 0 < s) (hd : d ∣ s) (h : 1 < a (d^2*m)) :
-    1 < a (s^2*m)
+A268197.scale_two {m s d : ℕ} (hs : 0 < s) (hd : d ∣ s) (h : 1 < OMA.S_oeis_a268197.a (d ^ 2 * m)) :
+  1 < OMA.S_oeis_a268197.a (s ^ 2 * m)
 ```
 
-- `core_of_claim` · line 115 · unverified · axioms unavailable
+- `A268197.core_of_claim` · line 115 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma core_of_claim (h : Claim) : Core
+A268197.core_of_claim (h : A268197.Claim) : A268197.Core
 ```
 
-- `primeCases_of_claim` · line 129 · unverified · axioms unavailable
+- `A268197.primeCases_of_claim` · line 129 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma primeCases_of_claim (h : Claim) : PrimeCases
+A268197.primeCases_of_claim (h : A268197.Claim) : A268197.PrimeCases
 ```
 
-- `claim_of_core_prime` · line 149 · unverified · axioms unavailable
+- `A268197.claim_of_core_prime` · line 149 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma claim_of_core_prime (hcore : Core) (hprime : PrimeCases) : Claim
+A268197.claim_of_core_prime (hcore : A268197.Core) (hprime : A268197.PrimeCases) : A268197.Claim
 ```
 
-- `claim_iff` · line 182 · unverified · axioms unavailable
+- `A268197.claim_iff` · line 182 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem claim_iff : Claim ↔ Core ∧ PrimeCases
+A268197.claim_iff : A268197.Claim ↔ A268197.Core ∧ A268197.PrimeCases
 ```
 
-- `core_implies_sun124` · line 185 · unverified · axioms unavailable
+- `A268197.core_implies_sun124` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem core_implies_sun124 (hcore : Core) : Sun124
+A268197.core_implies_sun124 (hcore : A268197.Core) : A268197.Sun124
 ```
 
 ### [`Salvage.lean`](lean/Salvage.lean)
@@ -399,3 +393,7 @@ A268197.claim_iff : A268197.Claim ↔ A268197.Core ∧ A268197.PrimeCases
 ```lean
 A268197.core_implies_sun124 (hcore : A268197.Core) : A268197.Sun124
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a268197.lean`](unfiled/oeis-a268197.lean) · unfiled · Proof attempt for A268197: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 with w*(25*w + 24*x + 48*y + 96*z) a square, where w is a positive inte · `type_of% @OMA.S_oeis_a268197.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

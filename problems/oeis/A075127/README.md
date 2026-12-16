@@ -93,3 +93,7 @@ A075127Salvage.pell_square_recurrence (n : ℕ) :
     35 * ↑(A075127Salvage.pell (n + 2)).1 ^ 2 - 35 * ↑(A075127Salvage.pell (n + 1)).1 ^ 2 +
       ↑(A075127Salvage.pell n).1 ^ 2
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a075127.lean`](unfiled/oeis-a075127.lean) · unfiled · Partial work on A075127: Safe perfect powers: perfect powers n such that (n-1)/2 is also a perfect power. · `pell_safe`, `pell_square_recurrence` · **accepted** · axioms Classical.choice, Quot.sound, propext · Unknown (no submission recorded)

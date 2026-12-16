@@ -68,3 +68,7 @@ OMA.S_oeis_a268081.a268081_set_eq_a086892 :
 OMA.S_oeis_a268081.a268081_iff_ailon_rudnick_two_three :
   {n | 1 ≤ n ∧ OMA.S_oeis_a268081.a n = 2}.Infinite ↔ {n | 1 ≤ n ∧ (2 ^ n - 1).gcd (3 ^ n - 1) = 1}.Infinite
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a268081.lean`](unfiled/oeis-a268081.lean) · unfiled · Proof attempt for A268081: Least positive integer k such that 3^n-1 and k^n-1 are relatively prime. · `type_of% @OMA.S_oeis_a268081.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

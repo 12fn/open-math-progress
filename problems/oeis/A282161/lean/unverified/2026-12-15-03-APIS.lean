@@ -1,0 +1,15 @@
+import Mathlib
+open Finset
+#check sum_Ico_consecutive
+#check sum_Ico_eq_add_neg
+#check sum_Ico_eq_zero_of_le
+#check sum_Ico_add
+#check Ico_eq_empty_of_le
+#check sum_mul
+#check Nat.le_of_mul_le_mul_right
+#check Nat.mul_le_mul_right
+#check Finset.sum_le_card_nsmul
+#check Nat.le_self_pow
+#check Finset.card_le_card_of_injOn
+#check Finset.card_product
+#check Finset.filter_product

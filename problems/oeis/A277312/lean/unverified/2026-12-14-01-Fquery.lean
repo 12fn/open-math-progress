@@ -1,0 +1,23 @@
+import Eorder
+open Finset Filter Real ArithmeticFunction Nat
+#check Stirling.le_log_factorial_stirling
+#check Nat.factorization_factorial_le_div_pred
+#check Nat.primeCounting_le
+#check Nat.card_primesLE
+#check Real.log_le_sub_one_of_pos
+#check Real.isLittleO_log_id_atTop
+#check Real.tendsto_pow_log_div_mul_add_atTop
+#check Nat.floor_le
+#check Nat.lt_floor_add_one
+#check Nat.le_floor
+#check Nat.floor_pos
+#check Nat.floor_div_natCast
+#check Real.log_pow
+#check Real.log_mul
+#check Finset.sum_erase_add
+#check Finset.sum_erase_eq_sub
+#check Finset.prod_sdiff
+#check Finset.card_erase_le
+#check OMA.A277312.small_drift
+#check OMA.A277312.Sound.logsum
+#check Erdos980Mertens.mertens_of_estimate

@@ -34,4 +34,8 @@ No surviving summary.
 
 ## Lemma index
 
-No Lean declarations published.
+No separate attempt declarations.
+
+## Beaten and unfiled work
+
+- [`oeis-a270920.lean`](unfiled/oeis-a270920.lean) · unfiled · Proof attempt for A270920: Number of ordered ways to write n as the sum of a positive triangular number, a positive square, and a fifth power whose absolute · `type_of% @OMA.S_oeis_a270920.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

@@ -1244,3 +1244,7 @@ A242719Salvage.wilson_witness (p : ℕ) (hp : Nat.Prime p) (h5 : 5 ≤ p) :
 A242719Salvage.exists_witness_unbounded (n : ℕ) (h2 : 2 ≤ n) :
   ∃ k, Even k ∧ (k - 1).minFac < (k - 3).minFac ∧ A242719Salvage.pr n ≤ (k - 1).minFac
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a242719.lean`](unfiled/oeis-a242719.lean) · unfiled · Proof attempt for A242719: Smallest even k such that lpf(k-3) > lpf(k-1) >= prime(n), where lpf=least prime factor (A020639). · `type_of% @OMA.S_oeis_a242719.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

@@ -36,7 +36,7 @@ Lean checks mixed_23_of_target with the exact target as hypothesis. Establishing
 
 - 2026-12-13T09:39:33Z · released · 7m
 
-**Lean files.** [`Salvage.lean`](lean/Salvage.lean), [`test.lean`](lean/unverified/test.lean), [`verify.lean`](lean/unverified/verify.lean)
+**Lean files.** [`Salvage.lean`](lean/Salvage.lean), [`test.lean`](lean/unverified/test.lean), [`verify.lean`](lean/verify.lean)
 
 ## Lemma index
 
@@ -108,64 +108,72 @@ OMA.S_oeis_a262827.mixed_23_of_target
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Set.ncard_pos'`
 
 No named theorems or lemmas found.
 
-### [`verify.lean`](lean/unverified/verify.lean)
+### [`verify.lean`](lean/verify.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `universal_of_pos` · line 8 · unverified · axioms unavailable
+- `OMA.S_oeis_a262827.universal_of_pos` · line 8 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem universal_of_pos (hp : ∀ n, 0 < a n) (n : ℕ) :
-    ∃ w x y z : ℕ, w^2 + x^3 + y^4 + 2*z^4 = n
+OMA.S_oeis_a262827.universal_of_pos (hp : ∀ (n : ℕ), 0 < OMA.S_oeis_a262827.a n) (n : ℕ) :
+  ∃ w x y z, w ^ 2 + x ^ 3 + y ^ 4 + 2 * z ^ 4 = n
 ```
 
-- `split_three` · line 19 · unverified · axioms unavailable
+- `OMA.S_oeis_a262827.split_three` · line 19 · verified · axioms `propext`
 
 ```lean
-theorem split_three (v : ℕ) :
-    2 * (7*v)^12 = (3*(7^2*v^3))^4 + (5*(7^2*v^3))^4 + (8*(7^2*v^3))^4
+OMA.S_oeis_a262827.split_three (v : ℕ) :
+  2 * (7 * v) ^ 12 = (3 * (7 ^ 2 * v ^ 3)) ^ 4 + (5 * (7 ^ 2 * v ^ 3)) ^ 4 + (8 * (7 ^ 2 * v ^ 3)) ^ 4
 ```
 
-- `offsets` · line 23 · unverified · axioms unavailable
+- `OMA.S_oeis_a262827.offsets` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem offsets (h : ℕ) :
-    ∃ a b t v : ℕ, 0 < a ∧ 0 < b ∧ 0 < t ∧ 0 < v ∧
-      (2*a)^(12*h+11) = a^(12*h+11) + t^12 ∧
-      (2*b)^(12*h+11) = b^(12*h+11) + 2*(7*v)^12
+OMA.S_oeis_a262827.offsets (h : ℕ) :
+  ∃ a b t v,
+    0 < a ∧
+      0 < b ∧
+        0 < t ∧
+          0 < v ∧
+            (2 * a) ^ (12 * h + 11) = a ^ (12 * h + 11) + t ^ 12 ∧
+              (2 * b) ^ (12 * h + 11) = b ^ (12 * h + 11) + 2 * (7 * v) ^ 12
 ```
 
-- `fill_missing` · line 40 · unverified · axioms unavailable
+- `OMA.S_oeis_a262827.fill_missing` · line 40 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem fill_missing {k a b t v : ℕ} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t) (hv : 0 < v)
-    (ea : (2*a)^k = a^k + t^12) (eb : (2*b)^k = b^k + 2*(7*v)^12)
-    (w x y z : ℕ) (hn : 0 < w^2 + x^3 + y^4 + 2*z^4) :
-    Mixed k (w^2 + x^3 + y^4 + 2*z^4 + (2*a)^k + (2*b)^k)
+OMA.S_oeis_a262827.fill_missing {k a b t v : ℕ} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t) (hv : 0 < v)
+  (ea : (2 * a) ^ k = a ^ k + t ^ 12) (eb : (2 * b) ^ k = b ^ k + 2 * (7 * v) ^ 12) (w x y z : ℕ)
+  (hn : 0 < w ^ 2 + x ^ 3 + y ^ 4 + 2 * z ^ 4) :
+  OMA.S_oeis_a262827.Mixed k (w ^ 2 + x ^ 3 + y ^ 4 + 2 * z ^ 4 + (2 * a) ^ k + (2 * b) ^ k)
 ```
 
-- `mixed_of_pos` · line 94 · unverified · axioms unavailable
+- `OMA.S_oeis_a262827.mixed_of_pos` · line 94 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mixed_of_pos (hp : ∀ n, 0 < a n) (h : ℕ) :
-    ∃ N : ℕ, ∀ n > N, Mixed (12*h+11) n
+OMA.S_oeis_a262827.mixed_of_pos (hp : ∀ (n : ℕ), 0 < OMA.S_oeis_a262827.a n) (h : ℕ) :
+  ∃ N, ∀ n > N, OMA.S_oeis_a262827.Mixed (12 * h + 11) n
 ```
 
-- `mixed_23_of_target` · line 106 · unverified · axioms unavailable
+- `OMA.S_oeis_a262827.mixed_23_of_target` · line 106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mixed_23_of_target (H : ∀ n : ℕ,
-    0 < a n ∧ (a n = 1 →
-      n ∈ ({0, 14, 15, 21, 22, 23, 62, 71, 78, 87, 136, 216, 405, 437, 448, 477, 535, 583, 591,
-      623, 671, 696, 885, 950, 1046, 1135, 1206, 1208, 1248, 1317, 2288, 2383, 2543, 3167,
-      3717, 3974, 6847, 7918, 8328, 9096, 21935} : Finset ℕ))) :
-    ∃ N : ℕ, ∀ n > N, Mixed 23 n
+OMA.S_oeis_a262827.mixed_23_of_target
+  (H :
+    ∀ (n : ℕ),
+      0 < OMA.S_oeis_a262827.a n ∧
+        (OMA.S_oeis_a262827.a n = 1 →
+          n ∈
+            {0, 14, 15, 21, 22, 23, 62, 71, 78, 87, 136, 216, 405, 437, 448, 477, 535, 583, 591, 623, 671, 696, 885,
+              950, 1046, 1135, 1206, 1208, 1248, 1317, 2288, 2383, 2543, 3167, 3717, 3974, 6847, 7918, 8328, 9096,
+              21935})) :
+  ∃ N, ∀ n > N, OMA.S_oeis_a262827.Mixed 23 n
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a262827.lean`](unfiled/oeis-a262827.lean) · unfiled · Proof attempt for A262827: Number of ordered ways to write n as w^2 + x^3 + y^4 + 2*z^4, where w, x, y and z are nonnegative integers. · `type_of% @OMA.S_oeis_a262827.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

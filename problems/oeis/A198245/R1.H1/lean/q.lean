@@ -1,0 +1,15 @@
+import Mathlib
+#check Finset.exists_min_image
+#check Finset.card_erase_lt_of_mem
+#check Finset.card_erase_of_mem
+#check Finset.nonempty_iff_ne_empty
+#check Nat.minFac
+#check Nat.minFac_prime
+#check Nat.Prime.dvd_factorial
+#check Nat.prime_def_lt
+#check Nat.prime_def_lt'
+#check Nat.prime_def_minFac
+#check Nat.prime_of_mem_primeFactors
+#check Nat.Prime.dvd_of_dvd_pow
+#check List.Pairwise
+#check Nat.dvd_of_mod_eq_zero

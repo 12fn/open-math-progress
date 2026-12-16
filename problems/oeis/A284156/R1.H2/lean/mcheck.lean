@@ -1,0 +1,12 @@
+import Mathlib
+#check Nat.ModEq.add_right_cancel
+#check Nat.ModEq.add_left_cancel
+#check Nat.modEq_zero_iff_dvd
+#check Nat.ModEq.add_right
+#check Nat.ModEq.add_left
+#check Nat.ModEq.of_dvd
+#check Nat.ModEq
+#check Nat.Coprime
+#check Nat.mod_eq_of_lt
+#check Finset.sum_filter
+#check Finset.sum_fiberwise_eq_sum_filter

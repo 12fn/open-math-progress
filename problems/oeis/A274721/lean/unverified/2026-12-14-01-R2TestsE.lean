@@ -1,0 +1,14 @@
+import TestD
+#check Zsqrtd.lift
+#check Zsqrtd.norm_eq_mul_conj
+#check Zsqrtd.norm_eq_mul_conj'
+#check Zsqrtd.norm_mul_self
+#check Zsqrtd.sq_sqrtd
+#check ZMod.intCast_eq_zero_iff_dvd
+#check Int.natAbs_dvd_natAbs
+#check OMA.A274721.I
+#check OMA.A274721.Interpolation.I
+#check Finset.sum_eq_single_of_mem
+#check Polynomial.monic_X_pow_sub_C
+#check Polynomial.X_pow_sub_C_dvd_X_pow_sub_C
+#check Polynomial.natDegree_X_pow_sub_C

@@ -202,3 +202,7 @@ A279612.fixed_power_obstruction :
   (∃ x y z w, x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 = 6 ∧ x + 2 * y - 2 * z = 1) ∧
     (¬∃ x y z w, x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 = 6 ∧ ↑x + 2 * ↑y - 2 * ↑z = 1) ∧ P 6 2 1 0 1
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a279612.lean`](unfiled/oeis-a279612.lean) · unfiled · Proof attempt for A279612: Number of ways to write n = x^2 + y^2 + z^2 + w^2 with x + 2*y - 2*z a power of 4 (including 4^0 = 1), where x,y,z,w are nonnegati · `type_of% @OMA.S_oeis_a279612.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

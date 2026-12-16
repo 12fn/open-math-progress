@@ -1,91 +1,53 @@
-import LineBound
-namespace A262954.LongLine
-open Finset Sift SplitSieve Bilinear Straight Joint Tight
+import VoteDerivative
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
 open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
 noncomputable section
-variable {P S B E : Finset ℕ} {k n X Z Y K L H D j m i p q r s d M R A : ℕ}
-variable {u v t h b δ z l w : ℝ} {a f : ℕ → ℝ} {c : ℕ}
-open MainWeight (root Fine)
-open Bands (leftEnd rightEnd modSet span' threshold)
-open Divide (Test fieldP inP log_root prime_or top)
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def peak (m : ℕ) := steep m (1/2)
 
-open Divide (works quotient survivorsP member qgap q_le qdiv measured Room observe masked
-    model_le obs_bound masked_bound mask_sum off on mainOff alg seen seen_eq skip skip_le
-    sumD as_terms term_small small_sumD interval Big large_H adjusted deep big_width scale_shift)
-open MainWeight (cap roughSet mem_rough)
-open DivSum (chi)
-open Refine (Flat)
-set_option exponentiation.threshold 2500
-set_option maxRecDepth 8000
-open Divide (Spec lower_power)
-def Peak (n c : ℕ) := ∃ H Z p m k D X,
-  (4*(Z*H))^4 ≤ n ∧ (8*n+1)^249 ≤ H^1000 ∧ 1 < Z ∧
-  branch c n Z p ∧ Refine.extendsBy Z (p^2) m ∧ k < m ∧
-  (∀ i ∈ line H m k, p^2 ∣ residual n i) ∧
-  m^1000 ≤ (8*n+1)^135 ∧ (8*n+1)^114 ≤ D^1000 ∧
-  D < X ∧ X ≤ 4*root n ∧ (∃ K, Fine K Z ∧ 8*n+1 ≤ Z^K ∧ cap K ≤ Nat.log 2 (8*n+1)+1) ∧ Big c n H Z p m k D X
+theorem peak_formula (m : ℕ) :
+    peak m = 2*((1/4:ℝ)^m*(m.centralBinom*(2*(m:ℝ)+1))) := by
+  unfold peak steep N Nat.centralBinom
+  push_cast
+  ring
 
-theorem roomP (h : Spec n H j K s) (f : branch c n (cutoff j) p) : Room n H p j K s :=
-  ⟨h.toBase,room_length f h.momentum.min (cutoff_le j) h.scale h.len_min,h.momentum,
-    by have := h.momentum.min;have := h.exactK;omega,h.valid⟩
-theorem induce (h : Spec n H j K s) (f : branch c n (cutoff j) p)
-    (hn : 2 ≤ n) (hc : c=1 ∨ c=2) (hp : Test c n (cutoff j) R (top n p) b)
-    (hh : tol s ≤ b) (hf : ¬ GoalAt n) : Peak n c := by
-  have hz := cutoff_le j
-  have ht := MainWeight.size_of_gap hz h.space
-  have hw : ∃ r, works n H p r := by
-    rcases f with rfl|⟨_,f⟩
-    · exact ⟨0,by decide,fun _ _ => by rw [one_pow];apply one_dvd⟩
-    exact f.lift ht
-  obtain ⟨r,g⟩ := hw
-  have h' := roomP h f
-  obtain ⟨X,hx,m,hm,he,k,hk,_,hs,hv⟩ := transfer h' f g hn hc hp hh hf
-  have hc : p^2 ∣ m := by obtain ⟨a,_,ha⟩ := he;exact ⟨a,ha⟩
-  have h₁ := hx.trans ((MainWeight.root_bound hn).trans h.roof)
-  have h₂ := hv.trans_le (approximate f h.valid h.roof h₁ h.space hc hk g hs)
-  have hp : 0 < m := Nat.zero_lt_of_lt hk
-  obtain ⟨hw,hw'⟩ := bound_start h' f h.late h.momentum.min h.scale h.len_min hp hm
-  have hz' : cutoff j ≤ 8*n+1 :=
-    (Nat.le_self_pow (by have := h.momentum.min; omega) _).trans h.scale
-  have hs₁ : 16^1000 ≤ 8*n+1 := by
-    have hu : 16 ≤ cutoff j ^ 4 := Nat.pow_le_pow_left hz 4
-    apply (Nat.pow_le_pow_left hu 1000).trans
-    rw [← pow_mul]
-    exact (Nat.pow_le_pow_right (by omega) (by have := h.momentum.min;omega)).trans h.scale
-  have hw₀ : 16*p^2 ≤ start H m K s j := by
-    apply (Nat.pow_le_pow_iff_left (by decide : 1000 ≠ 0)).mp
-    rw [mul_pow]
-    apply (Nat.mul_le_mul hs₁ f.le).trans
-    rw [← pow_succ']
-    exact (Nat.pow_le_pow_right (by omega) (by decide)).trans hw'
-  obtain ⟨hd,hv'⟩ := late_sum h.late h.valid h.roof hz' h₁ he hk hw₀ h₂
-  have he₁ : 2^j ≤ Nat.log 2 (8*n+1) := Nat.le_log_of_pow_le (by decide) hz'
-  have he₂ : cap K ≤ Nat.log 2 (8*n+1)+1 := by
-    have ht := h.late
-    unfold Flex.atLeast at ht
-    apply le_trans _ (he₁.trans (Nat.le_succ _))
-    exact Nat.pow_le_pow_right (by decide) (by omega : 8*(K+7)+1 ≤ j)
-  refine ⟨H,cutoff j,p,m,k,start H m K s j,X,h.space,h.len_min,hz,f,he,hk,
-    fun i hi => g.2 i (hs hi),?_,hw',hd,hx,⟨K,h.valid,h.roof,he₂⟩,hv'⟩
-  apply le_trans _ (total_step f h.momentum.min hz h.scale)
-  exact Nat.pow_le_pow_left (hm.trans (Nat.mul_le_mul_left _
-    (Nat.pow_le_pow_right (Nat.zero_lt_of_lt hz) (by omega)))) _
-theorem decide_peak (g : Setup n (cutoff j) (cutoff i) K L)
-    (ga : Spec n H j K s) (gb : Spec n H i L q)
-    (hv : 2*(50+2*surplus) ≤ width (cutoff j) L)
-    (hh : tol s ≤ gain K L / 2) (hf : ¬GoalAt n) : Peak n 1 ∨ Peak n 2 := by
-  have hl : 10 ≤ L := by have := gb.momentum.min;have := gb.exactK; omega
-  rcases first g hl hv with ⟨p,hp⟩|hR
-  · rcases second g hp with ⟨R,hR⟩|hR
-    · exact Or.inl (induce ga (Or.inr ⟨rfl,hp⟩) g.small (Or.inl rfl) hR hh hf)
-    have ht : tol q ≤ 0.008 := by
-      apply le_trans (one_div_le_one_div_of_le (by positivity : (0:ℝ)<2^7)
-        (pow_le_pow_right₀ (by norm_num) (by have := gb.momentum.min;omega : 7 ≤ q)))
-      norm_num
-    rw [← show top n 1 = 8*n+1 by simp [top]] at hR
-    exact Or.inr (induce gb (Or.inl rfl) g.small (Or.inr rfl) hR ht hf)
-  rw [← show top n 1 = 8*n+1 by simp [top]] at hR
-  exact Or.inl (induce ga (Or.inl rfl) g.small (Or.inl rfl) hR hh hf)
+theorem peak_rec (m : ℕ) :
+    (2*(m:ℝ)+2)*peak (m+1)=(2*(m:ℝ)+3)*peak m := by
+  have hc : (↑m+1:ℝ)*(m+1).centralBinom = 2*(2*(m:ℝ)+1)*m.centralBinom := by
+    exact_mod_cast Nat.succ_mul_centralBinom_succ m
+  rw [peak_formula,peak_formula,pow_succ,Nat.cast_add,Nat.cast_one]
+  linear_combination ((1/4:ℝ)^m*(2*(m:ℝ)+3)) * hc
+
+theorem peak_bound (m : ℕ) : 3*peak m^2 ≤ 12+16*(m:ℝ) := by
+  induction m with
+  | zero => norm_num [peak_formula,Nat.centralBinom]
+  | succ m ih =>
+    have hh := mul_le_mul_of_nonneg_left ih (sq_nonneg (2*(m:ℝ)+3))
+    rw [← mul_assoc,mul_right_comm _ 3,← mul_pow,← peak_rec] at hh
+    rw [Nat.cast_add,Nat.cast_one]
+    apply le_of_mul_le_mul_left _ (show (0:ℝ)<(2*(m:ℝ)+2)^2 by positivity)
+    linarith only [hh]
+
+theorem steep_nonneg (hu : 0≤u) (hu' : u≤1) (m : ℕ) : 0 ≤ steep m u := by
+  unfold steep
+  have : 0≤1-u := by linarith
+  positivity
+
+theorem steep_le (hu : 0≤u) (hu' : u≤1)
+    (h : u*(1-u) ≤ v*(1-v)) (m : ℕ) : steep m u ≤ steep m v := by
+  have : 0 ≤ u*(1-u) := mul_nonneg hu (by linarith)
+  unfold steep
+  gcongr
+
+theorem steep_peak (hu : 0≤u) (hu' : u≤1) (m : ℕ) : steep m u ≤ peak m :=
+  steep_le hu hu' (by nlinarith [sq_nonneg (u-1/2)]) m
+
+theorem peak_nn (m : ℕ) : 0 ≤ peak m := steep_nonneg (by norm_num) (by norm_num) m
 
 end
-end A262954.LongLine
+end A262954.Wide

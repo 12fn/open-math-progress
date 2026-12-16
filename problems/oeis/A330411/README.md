@@ -44,7 +44,7 @@ Finite computations: all 13275 triples with 2<=b<=10, 1<=n<=50, -3<=z0<=n termin
 
 - 2026-12-09T07:32:46Z · released · 4m
 
-**Lean files.** [`Salvage.lean`](lean/Salvage.lean), [`verify.lean`](lean/unverified/verify.lean)
+**Lean files.** [`Salvage.lean`](lean/Salvage.lean), [`verify.lean`](lean/verify.lean)
 
 ## Lemma index
 
@@ -144,110 +144,102 @@ OMA.A330411Barrier.target_implies_erdos261_part_ii
   0 < n → ∃ A, 2 ≤ A.card ∧ (∀ a ∈ A, 0 < a) ∧ ↑n / 2 ^ n = ∑ a ∈ A, ↑a / 2 ^ a
 ```
 
-### [`verify.lean`](lean/unverified/verify.lean)
+### [`verify.lean`](lean/verify.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `zero_persists` · line 15 · unverified · axioms unavailable
+- `OMA.A330411Barrier.zero_persists` · line 15 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma zero_persists (b n : ℕ) (a : ℤ) (K : ℕ) (h : z b n a K = 0) :
-    ∀ k, K ≤ k → z b n a k = 0
+OMA.A330411Barrier.zero_persists (b n : ℕ) (a : ℤ) (K : ℕ) (h : OMA.S_oeis_a330411.z b n a K = 0) (k : ℕ) :
+  K ≤ k → OMA.S_oeis_a330411.z b n a k = 0
 ```
 
-- `nonneg_succ` · line 25 · unverified · axioms unavailable
+- `OMA.A330411Barrier.nonneg_succ` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma nonneg_succ (b n k : ℕ) (a : ℤ) : 0 ≤ z b n a (k + 1)
+OMA.A330411Barrier.nonneg_succ (b n k : ℕ) (a : ℤ) : 0 ≤ OMA.S_oeis_a330411.z b n a (k + 1)
 ```
 
-- `lt_modulus_succ` · line 28 · unverified · axioms unavailable
+- `OMA.A330411Barrier.lt_modulus_succ` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lt_modulus_succ (b n k : ℕ) (a : ℤ) :
-    z b n a (k + 1) < (k + 1 + n : ℕ)
+OMA.A330411Barrier.lt_modulus_succ (b n k : ℕ) (a : ℤ) : OMA.S_oeis_a330411.z b n a (k + 1) < ↑(k + 1 + n)
 ```
 
-- `binary_bounds` · line 32 · unverified · axioms unavailable
+- `OMA.A330411Barrier.binary_bounds` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma binary_bounds (n j : ℕ) :
-    0 ≤ z 2 n (n : ℤ) j ∧ z 2 n (n : ℤ) j < (j + 1 + n : ℕ)
+OMA.A330411Barrier.binary_bounds (n j : ℕ) :
+  0 ≤ OMA.S_oeis_a330411.z 2 n (↑n) j ∧ OMA.S_oeis_a330411.z 2 n (↑n) j < ↑(j + 1 + n)
 ```
 
-- `digit_binary` · line 46 · unverified · axioms unavailable
+- `OMA.A330411Barrier.digit_binary` · line 46 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma digit_binary (n j : ℕ) : digit n j = 0 ∨ digit n j = 1
+OMA.A330411Barrier.digit_binary (n j : ℕ) : OMA.A330411Barrier.digit n j = 0 ∨ OMA.A330411Barrier.digit n j = 1
 ```
 
-- `digit_step` · line 53 · unverified · axioms unavailable
+- `OMA.A330411Barrier.digit_step` · line 53 · verified · axioms `propext`
 
 ```lean
-lemma digit_step (n j : ℕ) :
-    z 2 n (n : ℤ) (j+1) =
-      2 * z 2 n (n : ℤ) j - (j+1+n : ℕ) * digit n j
+OMA.A330411Barrier.digit_step (n j : ℕ) :
+  OMA.S_oeis_a330411.z 2 n (↑n) (j + 1) =
+    2 * OMA.S_oeis_a330411.z 2 n (↑n) j - ↑(j + 1 + n) * OMA.A330411Barrier.digit n j
 ```
 
-- `weighted_step` · line 59 · unverified · axioms unavailable
+- `OMA.A330411Barrier.weighted_step` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma weighted_step (n j : ℕ) :
-    (z 2 n (n : ℤ) j : ℚ) / 2^(n+j) =
-      (z 2 n (n : ℤ) (j+1) : ℚ) / 2^(n+j+1) +
-      (digit n j : ℚ) * (n+j+1 : ℕ) / 2^(n+j+1)
+OMA.A330411Barrier.weighted_step (n j : ℕ) :
+  ↑(OMA.S_oeis_a330411.z 2 n (↑n) j) / 2 ^ (n + j) =
+    ↑(OMA.S_oeis_a330411.z 2 n (↑n) (j + 1)) / 2 ^ (n + j + 1) +
+      ↑(OMA.A330411Barrier.digit n j) * ↑(n + j + 1) / 2 ^ (n + j + 1)
 ```
 
-- `telescoping` · line 69 · unverified · axioms unavailable
+- `OMA.A330411Barrier.telescoping` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma telescoping (n K : ℕ) :
-    (n : ℚ) / 2^n =
-      (z 2 n (n : ℤ) K : ℚ) / 2^(n+K) +
-      ∑ j ∈ Finset.range K, (digit n j : ℚ) * (n+j+1 : ℕ) / 2^(n+j+1)
+OMA.A330411Barrier.telescoping (n K : ℕ) :
+  ↑n / 2 ^ n =
+    ↑(OMA.S_oeis_a330411.z 2 n (↑n) K) / 2 ^ (n + K) +
+      ∑ j ∈ Finset.range K, ↑(OMA.A330411Barrier.digit n j) * ↑(n + j + 1) / 2 ^ (n + j + 1)
 ```
 
-- `representation_of_zero` · line 83 · unverified · axioms unavailable
+- `OMA.A330411Barrier.representation_of_zero` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma representation_of_zero (n K : ℕ) (h : z 2 n (n : ℤ) K = 0) :
-    (n : ℚ) / 2^n =
-      ∑ j ∈ Finset.range K, (digit n j : ℚ) * (n+j+1 : ℕ) / 2^(n+j+1)
+OMA.A330411Barrier.representation_of_zero (n K : ℕ) (h : OMA.S_oeis_a330411.z 2 n (↑n) K = 0) :
+  ↑n / 2 ^ n = ∑ j ∈ Finset.range K, ↑(OMA.A330411Barrier.digit n j) * ↑(n + j + 1) / 2 ^ (n + j + 1)
 ```
 
-- `digit_first` · line 88 · unverified · axioms unavailable
+- `OMA.A330411Barrier.digit_first` · line 88 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma digit_first (n : ℕ) (hn : 1 ≤ n) : digit n 0 = 1
+OMA.A330411Barrier.digit_first (n : ℕ) (hn : 1 ≤ n) : OMA.A330411Barrier.digit n 0 = 1
 ```
 
-- `finite_representation_of_zero` · line 99 · unverified · axioms unavailable
+- `OMA.A330411Barrier.finite_representation_of_zero` · line 99 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma finite_representation_of_zero (n K : ℕ) (hn : 2 ≤ n)
-    (hzero : z 2 n (n : ℤ) K = 0) :
-    ∃ A : Finset ℕ, 2 ≤ A.card ∧ (∀ a ∈ A, n < a) ∧
-      (n : ℚ) / 2^n = ∑ a ∈ A, (a : ℚ) / 2^a
+OMA.A330411Barrier.finite_representation_of_zero (n K : ℕ) (hn : 2 ≤ n) (hzero : OMA.S_oeis_a330411.z 2 n (↑n) K = 0) :
+  ∃ A, 2 ≤ A.card ∧ (∀ a ∈ A, n < a) ∧ ↑n / 2 ^ n = ∑ a ∈ A, ↑a / 2 ^ a
 ```
 
-- `one_representation` · line 145 · unverified · axioms unavailable
+- `OMA.A330411Barrier.one_representation` · line 145 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma one_representation :
-    (1 : ℚ) / 2 = 3 / 2^3 + 6 / 2^6 + 8 / 2^8
+OMA.A330411Barrier.one_representation : 1 / 2 = 3 / 2 ^ 3 + 6 / 2 ^ 6 + 8 / 2 ^ 8
 ```
 
-- `target_implies_erdos261_part_ii` · line 148 · unverified · axioms unavailable
+- `OMA.A330411Barrier.target_implies_erdos261_part_ii` · line 148 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem target_implies_erdos261_part_ii
-    (H : ∀ b n : ℕ, 1 < b → 0 < n → ∀ z0 : ℤ,
-      ∃ K : ℕ, ∀ k : ℕ, K ≤ k → z b n z0 k = 0) :
-    ∀ n : ℕ, 0 < n → ∃ A : Finset ℕ,
-      2 ≤ A.card ∧ (∀ a ∈ A, 0 < a) ∧
-      (n : ℚ) / 2^n = ∑ a ∈ A, (a : ℚ) / 2^a
+OMA.A330411Barrier.target_implies_erdos261_part_ii
+  (H : ∀ (b n : ℕ), 1 < b → 0 < n → ∀ (z0 : ℤ), ∃ K, ∀ (k : ℕ), K ≤ k → OMA.S_oeis_a330411.z b n z0 k = 0) (n : ℕ) :
+  0 < n → ∃ A, 2 ≤ A.card ∧ (∀ a ∈ A, 0 < a) ∧ ↑n / 2 ^ n = ∑ a ∈ A, ↑a / 2 ^ a
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a330411.lean`](unfiled/oeis-a330411.lean) · unfiled · Proof attempt for A330411: a(n) is the index of the first 0 term in the rumor sequence with initial 0th term 1 and parameters b = 3 and n. · `type_of% @OMA.S_oeis_a330411.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms sorryAx · Unknown (no submission recorded)

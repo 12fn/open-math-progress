@@ -30,16 +30,12 @@ The uniform Mersenne-compositeness conjecture needs a new argument for prime p =
 
 - 2026-12-09T04:13:08Z · skip · 1m · The uniform Mersenne-compositeness conjecture needs a new argument for prime p = 2*n^2+50*n+23 with 2*p+1 composite (already n=18, p=1571); the proved Euler sub
 
-**Lean files.** [`Triage.lean`](lean/unverified/Triage.lean)
+**Lean files.** [`Triage.lean`](lean/Triage.lean)
 
 ## Lemma index
 
-### [`Triage.lean`](lean/unverified/Triage.lean)
+### [`Triage.lean`](lean/Triage.lean)
 
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.

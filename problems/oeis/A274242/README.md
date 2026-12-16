@@ -34,4 +34,8 @@ No surviving summary.
 
 ## Lemma index
 
-No Lean declarations published.
+No separate attempt declarations.
+
+## Beaten and unfiled work
+
+- [`oeis-a274242.lean`](unfiled/oeis-a274242.lean) · unfiled · Proof attempt for A274242: Numbers whose factorization contains only the greater members of twin prime pairs. · `type_of% @OMA.S_oeis_a274242.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

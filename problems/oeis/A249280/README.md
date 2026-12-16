@@ -6092,3 +6092,7 @@ ReverseAddCertificates.first_hit_53_10 : (∀ k < 53, ¬IsPandigital (revAdd^[k]
 ReverseAddBoundary.cycle_cannot_extend_one_column (a b : Fin 10) :
   ReverseAddBoundary.followsCycle 5 0 (ReverseAddBoundary.extendedCycleState 0 ↑a ↑b) = false
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a249280.lean`](unfiled/oeis-a249280.lean) · unfiled · Proof attempt for A249280: Repeatedly apply 'Reverse and add' to n. a(n) gives the number of steps needed to reach a sum containing each digit from 0 to 9 at · `type_of% @OMA.S_oeis_a249280.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

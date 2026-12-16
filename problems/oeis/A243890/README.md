@@ -36,7 +36,11 @@ No surviving summary.
 
 First error
 
-> unknown module prefix 'Plausible'
+> omega could not prove the goal:
+> a possible counterexample may satisfy the constraints
+>   a ≥ 0
+> where
+>  a := ↑(f n) / 4
 
 - `square_identity` · line 7 · unverified · axioms unavailable
 

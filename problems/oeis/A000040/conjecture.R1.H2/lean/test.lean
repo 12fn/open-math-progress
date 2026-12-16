@@ -1,0 +1,13 @@
+import FormalConjecturesUtil
+#check primeGap
+#print primeGap
+#check Real.log_le_sub_one_of_pos
+#check Real.log_div
+#check Real.log_two_gt_d9
+#check Chebyshev.psi_ge
+#check Chebyshev.psi_le_primeCounting_mul_log
+#check Nat.primeCounting_sub_one
+#check Nat.primeCounting'_nth_eq
+#check Nat.nth_strictMono
+#check Nat.infinite_setOf_prime
+#check Asymptotics.IsBigO.of_bound

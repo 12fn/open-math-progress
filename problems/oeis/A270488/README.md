@@ -51,7 +51,7 @@ The Lean theorem A270488.waring_2233611 checks this implication. A270488.mixed_w
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.ModEq.coprime_iff`
 
 No named theorems or lemmas found.
 
@@ -124,3 +124,7 @@ A270488.waring_2233611 (h : ∀ (n : ℕ), 2 < n → ∃ x y z, 0 < x ∧ x ^ 2 
         ∃ a b c d s r,
           0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < s ∧ 0 < r ∧ a ^ 2 + b ^ 2 + c ^ 3 + d ^ 3 + s ^ 6 + r ^ 11 = N
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a270488.lean`](unfiled/oeis-a270488.lean) · unfiled · Proof attempt for A270488: Number of ordered ways to write n = x^2 + y*(y+1) + z*(z^2+1), where x, y and z are nonnegative integers. · `type_of% @OMA.S_oeis_a270488.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

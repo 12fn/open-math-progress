@@ -46,956 +46,980 @@ The checked partial lemmas are collected in salvage.lean, with their names in fa
 
 - 2026-12-09T11:51:48Z · released · 148m
 
-**Lean files.** [`Base16.lean`](lean/unverified/Base16.lean), [`Check.lean`](lean/unverified/Check.lean), [`ConnectionTest.lean`](lean/unverified/ConnectionTest.lean), [`CoreSalvage.lean`](lean/unverified/CoreSalvage.lean), [`Definitions.lean`](lean/unverified/Definitions.lean), [`Extras.lean`](lean/unverified/Extras.lean), [`ExtrasTest.lean`](lean/unverified/ExtrasTest.lean), [`Fast30.lean`](lean/unverified/Fast30.lean), [`Fast500.lean`](lean/unverified/Fast500.lean), [`Finite.lean`](lean/unverified/Finite.lean), [`Finite200Old.lean`](lean/unverified/Finite200Old.lean), [`GFTailTest.lean`](lean/unverified/GFTailTest.lean), [`GFTest.lean`](lean/unverified/GFTest.lean), [`GapPowerExample.lean`](lean/unverified/GapPowerExample.lean), [`GapProductExample.lean`](lean/unverified/GapProductExample.lean), [`GapProductTest.lean`](lean/unverified/GapProductTest.lean), [`GapUpdate.lean`](lean/unverified/GapUpdate.lean), [`Generated.lean`](lean/unverified/Generated.lean), [`GeneratingFunction.lean`](lean/unverified/GeneratingFunction.lean), [`Helpers.lean`](lean/unverified/Helpers.lean), [`IntegerSumset.lean`](lean/unverified/IntegerSumset.lean), [`IntegerSumsetTest.lean`](lean/unverified/IntegerSumsetTest.lean), [`Intervals.lean`](lean/unverified/Intervals.lean), [`PairedGap.lean`](lean/unverified/PairedGap.lean), [`PairedGapTest.lean`](lean/unverified/PairedGapTest.lean), [`Power11CertOnly.lean`](lean/unverified/Power11CertOnly.lean), [`Power11Certificate.lean`](lean/unverified/Power11Certificate.lean), [`Power11ConnectionTest.lean`](lean/unverified/Power11ConnectionTest.lean), [`Power11Generic.lean`](lean/unverified/Power11Generic.lean), [`Power11Test.lean`](lean/unverified/Power11Test.lean), [`PowerCertificate.lean`](lean/unverified/PowerCertificate.lean), [`PowerConnection.lean`](lean/unverified/PowerConnection.lean), [`PowerConnection11.lean`](lean/unverified/PowerConnection11.lean), [`PowerConnection7.lean`](lean/unverified/PowerConnection7.lean), [`PowerConnectionTest.lean`](lean/unverified/PowerConnectionTest.lean), [`PowerFinal.lean`](lean/unverified/PowerFinal.lean), [`PowerFinal35.lean`](lean/unverified/PowerFinal35.lean), [`PowerSummary.lean`](lean/unverified/PowerSummary.lean), [`PowerSummaryTest.lean`](lean/unverified/PowerSummaryTest.lean), [`PowerTest.lean`](lean/unverified/PowerTest.lean), [`Powers.lean`](lean/unverified/Powers.lean), [`Scratch.lean`](lean/unverified/Scratch.lean), [`SquareCertificate.lean`](lean/unverified/SquareCertificate.lean), [`SquareConnection.lean`](lean/unverified/SquareConnection.lean), [`SquareFinal.lean`](lean/unverified/SquareFinal.lean), [`Squares.lean`](lean/unverified/Squares.lean), [`TailIdentification.lean`](lean/unverified/TailIdentification.lean), [`Test.lean`](lean/unverified/Test.lean), [`WellDefined.lean`](lean/unverified/WellDefined.lean), [`WellDefinedTest.lean`](lean/unverified/WellDefinedTest.lean), [`salvage-base.lean`](lean/unverified/salvage-base.lean), [`Salvage.lean`](lean/unverified/Salvage.lean)
+**Lean files.** [`Base16.lean`](lean/Base16.lean), [`Check.lean`](lean/unverified/Check.lean), [`ConnectionTest.lean`](lean/ConnectionTest.lean), [`CoreSalvage.lean`](lean/CoreSalvage.lean), [`Definitions.lean`](lean/Definitions.lean), [`Extras.lean`](lean/unverified/Extras.lean), [`ExtrasTest.lean`](lean/unverified/ExtrasTest.lean), [`Fast30.lean`](lean/Fast30.lean), [`Fast500.lean`](lean/unverified/Fast500.lean), [`Finite.lean`](lean/unverified/Finite.lean), [`Finite200Old.lean`](lean/unverified/Finite200Old.lean), [`GFTailTest.lean`](lean/GFTailTest.lean), [`GFTest.lean`](lean/GFTest.lean), [`GapPowerExample.lean`](lean/unverified/GapPowerExample.lean), [`GapProductExample.lean`](lean/unverified/GapProductExample.lean), [`GapProductTest.lean`](lean/unverified/GapProductTest.lean), [`GapUpdate.lean`](lean/GapUpdate.lean), [`Generated.lean`](lean/unverified/Generated.lean), [`GeneratingFunction.lean`](lean/unverified/GeneratingFunction.lean), [`Helpers.lean`](lean/Helpers.lean), [`IntegerSumset.lean`](lean/unverified/IntegerSumset.lean), [`IntegerSumsetTest.lean`](lean/IntegerSumsetTest.lean), [`Intervals.lean`](lean/Intervals.lean), [`PairedGap.lean`](lean/unverified/PairedGap.lean), [`PairedGapTest.lean`](lean/PairedGapTest.lean), [`Power11CertOnly.lean`](lean/unverified/Power11CertOnly.lean), [`Power11Certificate.lean`](lean/unverified/Power11Certificate.lean), [`Power11ConnectionTest.lean`](lean/unverified/Power11ConnectionTest.lean), [`Power11Generic.lean`](lean/unverified/Power11Generic.lean), [`Power11Test.lean`](lean/unverified/Power11Test.lean), [`PowerCertificate.lean`](lean/PowerCertificate.lean), [`PowerConnection.lean`](lean/unverified/PowerConnection.lean), [`PowerConnection11.lean`](lean/unverified/PowerConnection11.lean), [`PowerConnection7.lean`](lean/unverified/PowerConnection7.lean), [`PowerConnectionTest.lean`](lean/unverified/PowerConnectionTest.lean), [`PowerFinal.lean`](lean/PowerFinal.lean), [`PowerFinal35.lean`](lean/PowerFinal35.lean), [`PowerSummary.lean`](lean/unverified/PowerSummary.lean), [`PowerSummaryTest.lean`](lean/unverified/PowerSummaryTest.lean), [`PowerTest.lean`](lean/PowerTest.lean), [`Powers.lean`](lean/unverified/Powers.lean), [`Scratch.lean`](lean/unverified/Scratch.lean), [`SquareCertificate.lean`](lean/SquareCertificate.lean), [`SquareConnection.lean`](lean/unverified/SquareConnection.lean), [`SquareFinal.lean`](lean/SquareFinal.lean), [`Squares.lean`](lean/Squares.lean), [`TailIdentification.lean`](lean/unverified/TailIdentification.lean), [`Test.lean`](lean/unverified/Test.lean), [`WellDefined.lean`](lean/unverified/WellDefined.lean), [`WellDefinedTest.lean`](lean/WellDefinedTest.lean), [`salvage-base.lean`](lean/unverified/salvage-base.lean), [`Salvage.lean`](lean/unverified/Salvage.lean)
 
 ## Lemma index
 
-### [`Base16.lean`](lean/unverified/Base16.lean)
+### [`Base16.lean`](lean/Base16.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `A126326Certificate.in_insertInterval` · line 65 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `in_insertInterval` · line 65 · unverified · axioms unavailable
-
 ```lean
-theorem in_insertInterval (a b n : ℕ) (xs : List (ℕ × ℕ)) :
-    InIntervals n (insertInterval a b xs) ↔ (a ≤ n ∧ n ≤ b) ∨ InIntervals n xs
+A126326Certificate.in_insertInterval (a b n : ℕ) (xs : List (ℕ × ℕ)) :
+  A126326Certificate.InIntervals n (A126326Certificate.insertInterval a b xs) ↔
+    a ≤ n ∧ n ≤ b ∨ A126326Certificate.InIntervals n xs
 ```
 
-- `in_unionIntervals` · line 83 · unverified · axioms unavailable
+- `A126326Certificate.in_unionIntervals` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_unionIntervals (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (unionIntervals xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_unionIntervals (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.unionIntervals xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_append` · line 100 · unverified · axioms unavailable
+- `A126326Certificate.in_append` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_append (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (xs++ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_append (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (xs ++ ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_mergeSorted` · line 109 · unverified · axioms unavailable
+- `A126326Certificate.in_mergeSorted` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_mergeSorted (fuel : ℕ) (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (mergeSorted fuel xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_mergeSorted (fuel : ℕ) (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.mergeSorted fuel xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_unionFast` · line 129 · unverified · axioms unavailable
+- `A126326Certificate.in_unionFast` · line 129 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_unionFast (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (unionFast xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_unionFast (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.unionFast xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_shiftIntervals` · line 135 · unverified · axioms unavailable
+- `A126326Certificate.in_shiftIntervals` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_shiftIntervals (x n : ℕ) (xs : List (ℕ × ℕ)) :
-    InIntervals n (shiftIntervals x xs) ↔ x ≤ n ∧ InIntervals (n-x) xs
+A126326Certificate.in_shiftIntervals (x n : ℕ) (xs : List (ℕ × ℕ)) :
+  A126326Certificate.InIntervals n (A126326Certificate.shiftIntervals x xs) ↔
+    x ≤ n ∧ A126326Certificate.InIntervals (n - x) xs
 ```
 
-- `sumReach_insert` · line 147 · unverified · axioms unavailable
+- `A126326Certificate.sumReach_insert` · line 147 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sumReach_insert (S : Finset ℕ) (x n : ℕ) (hx : x ∉ S) :
-    SumReach (insert x S) n ↔ SumReach S n ∨ (x ≤ n ∧ SumReach S (n-x))
+A126326Certificate.sumReach_insert (S : Finset ℕ) (x n : ℕ) (hx : x ∉ S) :
+  A126326Certificate.SumReach (insert x S) n ↔
+    A126326Certificate.SumReach S n ∨ x ≤ n ∧ A126326Certificate.SumReach S (n - x)
 ```
 
-- `interval_step` · line 163 · unverified · axioms unavailable
+- `A126326Certificate.interval_step` · line 163 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem interval_step (S : Finset ℕ) (xs : List (ℕ × ℕ))
-    (hS : ∀ n, SumReach S n ↔ InIntervals n xs) (x : ℕ) (hx : x ∉ S) :
-    ∀ n, SumReach (insert x S) n ↔
-      InIntervals n (unionFast xs (shiftIntervals x xs))
+A126326Certificate.interval_step (S : Finset ℕ) (xs : List (ℕ × ℕ))
+  (hS : ∀ (n : ℕ), A126326Certificate.SumReach S n ↔ A126326Certificate.InIntervals n xs) (x : ℕ) (hx : x ∉ S) (n : ℕ) :
+  A126326Certificate.SumReach (insert x S) n ↔
+    A126326Certificate.InIntervals n (A126326Certificate.unionFast xs (A126326Certificate.shiftIntervals x xs))
 ```
 
-- `product_ne_of_divisors_bound` · line 176 · unverified · axioms unavailable
+- `A126326Certificate.product_ne_of_divisors_bound` · line 176 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem product_ne_of_divisors_bound (L : List ℕ) (n : ℕ)
-    (hpos : ∀ x ∈ L, 0 < x) (hbound : ∏ x ∈ divisorsIn L n, x < n) :
-    ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n
+A126326Certificate.product_ne_of_divisors_bound (L : List ℕ) (n : ℕ) (hpos : ∀ x ∈ L, 0 < x)
+  (hbound : ∏ x ∈ A126326Certificate.divisorsIn L n, x < n) (S : Finset ℕ) : S ⊆ L.toFinset → ∏ x ∈ S, x ≠ n
 ```
 
-- `power_ne_of_divMaxPow` · line 192 · unverified · axioms unavailable
+- `A126326Certificate.power_ne_of_divMaxPow` · line 192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_ne_of_divMaxPow (L : List ℕ) (n : ℕ)
-    (hpos : ∀ x ∈ L, 0 < x) (hrem : ∀ x ∈ L, n.divMaxPow x ≠ 1) :
-    ∀ x ∈ L, ∀ k : ℕ, x ^ k ≠ n
+A126326Certificate.power_ne_of_divMaxPow (L : List ℕ) (n : ℕ) (hpos : ∀ x ∈ L, 0 < x)
+  (hrem : ∀ x ∈ L, n.divMaxPow x ≠ 1) (x : ℕ) : x ∈ L → ∀ (k : ℕ), x ^ k ≠ n
 ```
 
-- `cover_of_sumReach` · line 199 · unverified · axioms unavailable
+- `A126326Certificate.cover_of_sumReach` · line 199 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cover_of_sumReach (L : List ℕ) (n : ℕ) (hn : 0 < n)
-    (h : SumReach L.toFinset n) : Covered L n
+A126326Certificate.cover_of_sumReach (L : List ℕ) (n : ℕ) (hn : 0 < n) (h : A126326Certificate.SumReach L.toFinset n) :
+  OMA.S_oeis_a126326.Covered L n
 ```
 
-- `cover_product` · line 208 · unverified · axioms unavailable
+- `A126326Certificate.cover_product` · line 208 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cover_product (L : List ℕ) (S : Finset ℕ) (n : ℕ)
-    (hs : S ⊆ L.toFinset) (hne : S.Nonempty) (he : ∏ x ∈ S, x = n) :
-    Covered L n
+A126326Certificate.cover_product (L : List ℕ) (S : Finset ℕ) (n : ℕ) (hs : S ⊆ L.toFinset) (hne : S.Nonempty)
+  (he : ∏ x ∈ S, x = n) : OMA.S_oeis_a126326.Covered L n
 ```
 
-- `next_eq` · line 212 · unverified · axioms unavailable
+- `A126326Certificate.next_eq` · line 212 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_eq (L : List ℕ) (n : ℕ) (hn : 0 < n)
-    (hnot : ¬ Covered L n) (hbelow : ∀ m, 0 < m → m < n → Covered L m) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_eq (L : List ℕ) (n : ℕ) (hn : 0 < n) (hnot : ¬OMA.S_oeis_a126326.Covered L n)
+  (hbelow : ∀ (m : ℕ), 0 < m → m < n → OMA.S_oeis_a126326.Covered L m) : OMA.S_oeis_a126326.next L = n
 ```
 
-- `next_eq_of_intervals` · line 221 · unverified · axioms unavailable
+- `A126326Certificate.next_eq_of_intervals` · line 221 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_eq_of_intervals (L : List ℕ) (xs : List (ℕ × ℕ)) (n : ℕ)
-    (hS : ∀ m, SumReach L.toFinset m ↔ InIntervals m xs)
-    (hn : 0 < n) (hmiss : ¬InIntervals n xs)
-    (hprod : ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n)
-    (hpow : ∀ x ∈ L, ∀ k : ℕ, x^k ≠ n)
-    (hbelow : ∀ m, 0 < m → m < n → ¬ InIntervals m xs → Covered L m) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_eq_of_intervals (L : List ℕ) (xs : List (ℕ × ℕ)) (n : ℕ)
+  (hS : ∀ (m : ℕ), A126326Certificate.SumReach L.toFinset m ↔ A126326Certificate.InIntervals m xs) (hn : 0 < n)
+  (hmiss : ¬A126326Certificate.InIntervals n xs) (hprod : ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n)
+  (hpow : ∀ x ∈ L, ∀ (k : ℕ), x ^ k ≠ n)
+  (hbelow : ∀ (m : ℕ), 0 < m → m < n → ¬A126326Certificate.InIntervals m xs → OMA.S_oeis_a126326.Covered L m) :
+  OMA.S_oeis_a126326.next L = n
 ```
 
-- `in_singletonIntervals` · line 241 · unverified · axioms unavailable
+- `A126326Certificate.in_singletonIntervals` · line 241 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_singletonIntervals (G : List ℕ) (n : ℕ) :
-    InIntervals n (singletonIntervals G) ↔ n ∈ G
+A126326Certificate.in_singletonIntervals (G : List ℕ) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.singletonIntervals G) ↔ n ∈ G
 ```
 
-- `mem_gap_of_fillsBelow` · line 259 · unverified · axioms unavailable
+- `A126326Certificate.mem_gap_of_fillsBelow` · line 259 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mem_gap_of_fillsBelow (xs : List (ℕ × ℕ)) (G : List ℕ) (n m : ℕ)
-    (h : fillsBelow xs G n) (hm : m < n) (hnot : ¬InIntervals m xs) : m ∈ G
+A126326Certificate.mem_gap_of_fillsBelow (xs : List (ℕ × ℕ)) (G : List ℕ) (n m : ℕ)
+  (h : A126326Certificate.fillsBelow xs G n) (hm : m < n) (hnot : ¬A126326Certificate.InIntervals m xs) : m ∈ G
 ```
 
-- `simpleGap_covered` · line 281 · unverified · axioms unavailable
+- `A126326Certificate.simpleGap_covered` · line 281 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem simpleGap_covered (L : List ℕ) (n : ℕ) (h : simpleGap L n) : Covered L n
+A126326Certificate.simpleGap_covered (L : List ℕ) (n : ℕ) (h : A126326Certificate.simpleGap L n) :
+  OMA.S_oeis_a126326.Covered L n
 ```
 
-- `product_ne_of_subsets` · line 293 · unverified · axioms unavailable
+- `A126326Certificate.product_ne_of_subsets` · line 293 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem product_ne_of_subsets (L : List ℕ) (n : ℕ)
-    (h : ∀ S ∈ (divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n) :
-    ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n
+A126326Certificate.product_ne_of_subsets (L : List ℕ) (n : ℕ)
+  (h : ∀ S ∈ (A126326Certificate.divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n) (S : Finset ℕ) :
+  S ⊆ L.toFinset → ∏ x ∈ S, x ≠ n
 ```
 
-- `stripCheck_pow` · line 308 · unverified · axioms unavailable
+- `A126326Certificate.stripCheck_pow` · line 308 · verified · axioms `propext`
 
 ```lean
-theorem stripCheck_pow (fuel b k : ℕ) (hb : 0 < b) : stripCheck fuel b (b^k) = false
+A126326Certificate.stripCheck_pow (fuel b k : ℕ) (hb : 0 < b) : A126326Certificate.stripCheck fuel b (b ^ k) = false
 ```
 
-- `power_ne_of_stripCheck` · line 321 · unverified · axioms unavailable
+- `A126326Certificate.power_ne_of_stripCheck` · line 321 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem power_ne_of_stripCheck (L : List ℕ) (n fuel : ℕ) (hn : 1 < n)
-    (hpos : ∀ x ∈ L, 0 < x)
-    (hcheck : ∀ x ∈ L, x = 1 ∨ stripCheck fuel x n = true) :
-    ∀ x ∈ L, ∀ k : ℕ, x^k ≠ n
+A126326Certificate.power_ne_of_stripCheck (L : List ℕ) (n fuel : ℕ) (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x)
+  (hcheck : ∀ x ∈ L, x = 1 ∨ A126326Certificate.stripCheck fuel x n = true) (x : ℕ) : x ∈ L → ∀ (k : ℕ), x ^ k ≠ n
 ```
 
-- `next_cert` · line 332 · unverified · axioms unavailable
+- `A126326Certificate.next_cert` · line 332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_cert (L : List ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
-    (hS : ∀ m, SumReach L.toFinset m ↔ InIntervals m xs)
-    (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬InIntervals n xs)
-    (hprod : ∀ S ∈ (divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n)
-    (hpow : ∀ x ∈ L, x = 1 ∨ stripCheck (Nat.log2 n + 1) x n = true)
-    (hgaps : ∀ g ∈ G, simpleGap L g) (hfill : fillsBelow xs G n) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_cert (L : List ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
+  (hS : ∀ (m : ℕ), A126326Certificate.SumReach L.toFinset m ↔ A126326Certificate.InIntervals m xs) (hn : 1 < n)
+  (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬A126326Certificate.InIntervals n xs)
+  (hprod : ∀ S ∈ (A126326Certificate.divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n)
+  (hpow : ∀ x ∈ L, x = 1 ∨ A126326Certificate.stripCheck (n.log2 + 1) x n = true)
+  (hgaps : ∀ g ∈ G, A126326Certificate.simpleGap L g) (hfill : A126326Certificate.fillsBelow xs G n) :
+  OMA.S_oeis_a126326.next L = n
 ```
 
-- `intervals_initial` · line 344 · unverified · axioms unavailable
+- `A126326Certificate.intervals_initial` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem intervals_initial : ∀ m, SumReach ([1] : List ℕ).toFinset m ↔
-    InIntervals m [(0,1)]
+A126326Certificate.intervals_initial (m : ℕ) :
+  A126326Certificate.SumReach [1].toFinset m ↔ A126326Certificate.InIntervals m [(0, 1)]
 ```
 
-- `listSet_eq` · line 356 · unverified · axioms unavailable
+- `A126326Certificate.listSet_eq` · line 356 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem listSet_eq (L : List ℕ) (h : L.Nodup) : listSet L h = L.toFinset
+A126326Certificate.listSet_eq (L : List ℕ) (h : L.Nodup) : A126326Certificate.listSet L h = L.toFinset
 ```
 
-- `simpleGap_mono` · line 360 · unverified · axioms unavailable
+- `A126326Certificate.simpleGap_mono` · line 360 · verified · axioms none
 
 ```lean
-theorem simpleGap_mono (L M : List ℕ) (hsub : ∀ x ∈ L, x ∈ M) (n : ℕ)
-    (h : simpleGap L n) : simpleGap M n
+A126326Certificate.simpleGap_mono (L M : List ℕ) (hsub : ∀ x ∈ L, x ∈ M) (n : ℕ)
+  (h : A126326Certificate.simpleGap L n) : A126326Certificate.simpleGap M n
 ```
 
-- `next_cert_set` · line 367 · unverified · axioms unavailable
+- `A126326Certificate.next_cert_set` · line 367 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_cert_set (L : List ℕ) (S : Finset ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
-    (heq : S = L.toFinset) (hS : ∀ m, SumReach S m ↔ InIntervals m xs)
-    (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬InIntervals n xs)
-    (hprod : ∀ T ∈ (S.filter (fun x => x ∣ n)).powerset, ∏ x ∈ T, x ≠ n)
-    (hpow : ∀ x ∈ L, x = 1 ∨ stripCheck (Nat.log2 n + 1) x n = true)
-    (hgaps : ∀ g ∈ G, simpleGap L g) (hfill : fillsBelow xs G n) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_cert_set (L : List ℕ) (S : Finset ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
+  (heq : S = L.toFinset) (hS : ∀ (m : ℕ), A126326Certificate.SumReach S m ↔ A126326Certificate.InIntervals m xs)
+  (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬A126326Certificate.InIntervals n xs)
+  (hprod : ∀ T ∈ {x ∈ S | x ∣ n}.powerset, ∏ x ∈ T, x ≠ n)
+  (hpow : ∀ x ∈ L, x = 1 ∨ A126326Certificate.stripCheck (n.log2 + 1) x n = true)
+  (hgaps : ∀ g ∈ G, A126326Certificate.simpleGap L g) (hfill : A126326Certificate.fillsBelow xs G n) :
+  OMA.S_oeis_a126326.next L = n
 ```
 
-- `nd1` · line 385 · unverified · axioms unavailable
+- `A126326Certificate.nd1` · line 385 · verified · axioms none
 
 ```lean
-theorem nd1 : prefix1.Nodup
+A126326Certificate.nd1 : A126326Certificate.prefix1.Nodup
 ```
 
-- `set_eq1` · line 387 · unverified · axioms unavailable
+- `A126326Certificate.set_eq1` · line 387 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq1 : set1 = prefix1.toFinset
+A126326Certificate.set_eq1 : A126326Certificate.set1 = A126326Certificate.prefix1.toFinset
 ```
 
-- `sums1` · line 389 · unverified · axioms unavailable
+- `A126326Certificate.sums1` · line 389 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums1 : ∀ m, SumReach set1 m ↔ InIntervals m intervals1
+A126326Certificate.sums1 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set1 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals1
 ```
 
-- `terms1` · line 392 · unverified · axioms unavailable
+- `A126326Certificate.terms1` · line 392 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms1 : terms 0 = prefix1
+A126326Certificate.terms1 : OMA.S_oeis_a126326.terms 0 = A126326Certificate.prefix1
 ```
 
-- `value1` · line 393 · unverified · axioms unavailable
+- `A126326Certificate.value1` · line 393 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value1 : a 1 = 1
+A126326Certificate.value1 : OMA.S_oeis_a126326.a 1 = 1
 ```
 
-- `nd2` · line 396 · unverified · axioms unavailable
+- `A126326Certificate.nd2` · line 396 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd2 : prefix2.Nodup
+A126326Certificate.nd2 : A126326Certificate.prefix2.Nodup
 ```
 
-- `set_eq2` · line 399 · unverified · axioms unavailable
+- `A126326Certificate.set_eq2` · line 399 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq2 : set2 = prefix2.toFinset
+A126326Certificate.set_eq2 : A126326Certificate.set2 = A126326Certificate.prefix2.toFinset
 ```
 
-- `sub2` · line 400 · unverified · axioms unavailable
+- `A126326Certificate.sub2` · line 400 · verified · axioms none
 
 ```lean
-theorem sub2 : ∀ x ∈ prefix1, x ∈ prefix2
+A126326Certificate.sub2 (x : ℕ) : x ∈ A126326Certificate.prefix1 → x ∈ A126326Certificate.prefix2
 ```
 
-- `gaps2` · line 405 · unverified · axioms unavailable
+- `A126326Certificate.gaps2` · line 405 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps2 : ∀ g ∈ ([] : List ℕ), simpleGap prefix1 g
+A126326Certificate.gaps2 (g : ℕ) : g ∈ [] → A126326Certificate.simpleGap A126326Certificate.prefix1 g
 ```
 
-- `next2` · line 408 · unverified · axioms unavailable
+- `A126326Certificate.next2` · line 408 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next2 : OMA.S_oeis_a126326.next prefix1 = 2
+A126326Certificate.next2 : OMA.S_oeis_a126326.next A126326Certificate.prefix1 = 2
 ```
 
-- `terms2` · line 412 · unverified · axioms unavailable
+- `A126326Certificate.terms2` · line 412 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms2 : terms 1 = prefix2
+A126326Certificate.terms2 : OMA.S_oeis_a126326.terms 1 = A126326Certificate.prefix2
 ```
 
-- `value2` · line 416 · unverified · axioms unavailable
+- `A126326Certificate.value2` · line 416 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value2 : a 2 = 2
+A126326Certificate.value2 : OMA.S_oeis_a126326.a 2 = 2
 ```
 
-- `sums2` · line 420 · unverified · axioms unavailable
+- `A126326Certificate.sums2` · line 420 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums2 : ∀ m, SumReach set2 m ↔ InIntervals m intervals2
+A126326Certificate.sums2 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set2 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals2
 ```
 
-- `nd3` · line 431 · unverified · axioms unavailable
+- `A126326Certificate.nd3` · line 431 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd3 : prefix3.Nodup
+A126326Certificate.nd3 : A126326Certificate.prefix3.Nodup
 ```
 
-- `set_eq3` · line 434 · unverified · axioms unavailable
+- `A126326Certificate.set_eq3` · line 434 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq3 : set3 = prefix3.toFinset
+A126326Certificate.set_eq3 : A126326Certificate.set3 = A126326Certificate.prefix3.toFinset
 ```
 
-- `sub3` · line 435 · unverified · axioms unavailable
+- `A126326Certificate.sub3` · line 435 · verified · axioms none
 
 ```lean
-theorem sub3 : ∀ x ∈ prefix2, x ∈ prefix3
+A126326Certificate.sub3 (x : ℕ) : x ∈ A126326Certificate.prefix2 → x ∈ A126326Certificate.prefix3
 ```
 
-- `gaps3` · line 440 · unverified · axioms unavailable
+- `A126326Certificate.gaps3` · line 440 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps3 : ∀ g ∈ ([4] : List ℕ), simpleGap prefix2 g
+A126326Certificate.gaps3 (g : ℕ) : g ∈ [4] → A126326Certificate.simpleGap A126326Certificate.prefix2 g
 ```
 
-- `next3` · line 449 · unverified · axioms unavailable
+- `A126326Certificate.next3` · line 449 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next3 : OMA.S_oeis_a126326.next prefix2 = 5
+A126326Certificate.next3 : OMA.S_oeis_a126326.next A126326Certificate.prefix2 = 5
 ```
 
-- `terms3` · line 453 · unverified · axioms unavailable
+- `A126326Certificate.terms3` · line 453 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms3 : terms 2 = prefix3
+A126326Certificate.terms3 : OMA.S_oeis_a126326.terms 2 = A126326Certificate.prefix3
 ```
 
-- `value3` · line 457 · unverified · axioms unavailable
+- `A126326Certificate.value3` · line 457 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value3 : a 3 = 5
+A126326Certificate.value3 : OMA.S_oeis_a126326.a 3 = 5
 ```
 
-- `sums3` · line 461 · unverified · axioms unavailable
+- `A126326Certificate.sums3` · line 461 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums3 : ∀ m, SumReach set3 m ↔ InIntervals m intervals3
+A126326Certificate.sums3 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set3 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals3
 ```
 
-- `nd4` · line 472 · unverified · axioms unavailable
+- `A126326Certificate.nd4` · line 472 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd4 : prefix4.Nodup
+A126326Certificate.nd4 : A126326Certificate.prefix4.Nodup
 ```
 
-- `set_eq4` · line 475 · unverified · axioms unavailable
+- `A126326Certificate.set_eq4` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq4 : set4 = prefix4.toFinset
+A126326Certificate.set_eq4 : A126326Certificate.set4 = A126326Certificate.prefix4.toFinset
 ```
 
-- `sub4` · line 476 · unverified · axioms unavailable
+- `A126326Certificate.sub4` · line 476 · verified · axioms none
 
 ```lean
-theorem sub4 : ∀ x ∈ prefix3, x ∈ prefix4
+A126326Certificate.sub4 (x : ℕ) : x ∈ A126326Certificate.prefix3 → x ∈ A126326Certificate.prefix4
 ```
 
-- `gaps4` · line 481 · unverified · axioms unavailable
+- `A126326Certificate.gaps4` · line 481 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps4 : ∀ g ∈ ([4] : List ℕ), simpleGap prefix3 g
+A126326Certificate.gaps4 (g : ℕ) : g ∈ [4] → A126326Certificate.simpleGap A126326Certificate.prefix3 g
 ```
 
-- `next4` · line 484 · unverified · axioms unavailable
+- `A126326Certificate.next4` · line 484 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next4 : OMA.S_oeis_a126326.next prefix3 = 9
+A126326Certificate.next4 : OMA.S_oeis_a126326.next A126326Certificate.prefix3 = 9
 ```
 
-- `terms4` · line 488 · unverified · axioms unavailable
+- `A126326Certificate.terms4` · line 488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms4 : terms 3 = prefix4
+A126326Certificate.terms4 : OMA.S_oeis_a126326.terms 3 = A126326Certificate.prefix4
 ```
 
-- `value4` · line 492 · unverified · axioms unavailable
+- `A126326Certificate.value4` · line 492 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value4 : a 4 = 9
+A126326Certificate.value4 : OMA.S_oeis_a126326.a 4 = 9
 ```
 
-- `sums4` · line 496 · unverified · axioms unavailable
+- `A126326Certificate.sums4` · line 496 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums4 : ∀ m, SumReach set4 m ↔ InIntervals m intervals4
+A126326Certificate.sums4 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set4 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals4
 ```
 
-- `nd5` · line 507 · unverified · axioms unavailable
+- `A126326Certificate.nd5` · line 507 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd5 : prefix5.Nodup
+A126326Certificate.nd5 : A126326Certificate.prefix5.Nodup
 ```
 
-- `set_eq5` · line 510 · unverified · axioms unavailable
+- `A126326Certificate.set_eq5` · line 510 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq5 : set5 = prefix5.toFinset
+A126326Certificate.set_eq5 : A126326Certificate.set5 = A126326Certificate.prefix5.toFinset
 ```
 
-- `sub5` · line 511 · unverified · axioms unavailable
+- `A126326Certificate.sub5` · line 511 · verified · axioms none
 
 ```lean
-theorem sub5 : ∀ x ∈ prefix4, x ∈ prefix5
+A126326Certificate.sub5 (x : ℕ) : x ∈ A126326Certificate.prefix4 → x ∈ A126326Certificate.prefix5
 ```
 
-- `gaps5` · line 516 · unverified · axioms unavailable
+- `A126326Certificate.gaps5` · line 516 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps5 : ∀ g ∈ ([4] : List ℕ), simpleGap prefix4 g
+A126326Certificate.gaps5 (g : ℕ) : g ∈ [4] → A126326Certificate.simpleGap A126326Certificate.prefix4 g
 ```
 
-- `next5` · line 519 · unverified · axioms unavailable
+- `A126326Certificate.next5` · line 519 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next5 : OMA.S_oeis_a126326.next prefix4 = 13
+A126326Certificate.next5 : OMA.S_oeis_a126326.next A126326Certificate.prefix4 = 13
 ```
 
-- `terms5` · line 523 · unverified · axioms unavailable
+- `A126326Certificate.terms5` · line 523 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms5 : terms 4 = prefix5
+A126326Certificate.terms5 : OMA.S_oeis_a126326.terms 4 = A126326Certificate.prefix5
 ```
 
-- `value5` · line 527 · unverified · axioms unavailable
+- `A126326Certificate.value5` · line 527 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value5 : a 5 = 13
+A126326Certificate.value5 : OMA.S_oeis_a126326.a 5 = 13
 ```
 
-- `sums5` · line 531 · unverified · axioms unavailable
+- `A126326Certificate.sums5` · line 531 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums5 : ∀ m, SumReach set5 m ↔ InIntervals m intervals5
+A126326Certificate.sums5 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set5 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals5
 ```
 
-- `nd6` · line 542 · unverified · axioms unavailable
+- `A126326Certificate.nd6` · line 542 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd6 : prefix6.Nodup
+A126326Certificate.nd6 : A126326Certificate.prefix6.Nodup
 ```
 
-- `set_eq6` · line 545 · unverified · axioms unavailable
+- `A126326Certificate.set_eq6` · line 545 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq6 : set6 = prefix6.toFinset
+A126326Certificate.set_eq6 : A126326Certificate.set6 = A126326Certificate.prefix6.toFinset
 ```
 
-- `sub6` · line 546 · unverified · axioms unavailable
+- `A126326Certificate.sub6` · line 546 · verified · axioms none
 
 ```lean
-theorem sub6 : ∀ x ∈ prefix5, x ∈ prefix6
+A126326Certificate.sub6 (x : ℕ) : x ∈ A126326Certificate.prefix5 → x ∈ A126326Certificate.prefix6
 ```
 
-- `gaps6` · line 551 · unverified · axioms unavailable
+- `A126326Certificate.gaps6` · line 551 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps6 : ∀ g ∈ ([4,26] : List ℕ), simpleGap prefix5 g
+A126326Certificate.gaps6 (g : ℕ) : g ∈ [4, 26] → A126326Certificate.simpleGap A126326Certificate.prefix5 g
 ```
 
-- `next6` · line 560 · unverified · axioms unavailable
+- `A126326Certificate.next6` · line 560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next6 : OMA.S_oeis_a126326.next prefix5 = 31
+A126326Certificate.next6 : OMA.S_oeis_a126326.next A126326Certificate.prefix5 = 31
 ```
 
-- `terms6` · line 564 · unverified · axioms unavailable
+- `A126326Certificate.terms6` · line 564 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms6 : terms 5 = prefix6
+A126326Certificate.terms6 : OMA.S_oeis_a126326.terms 5 = A126326Certificate.prefix6
 ```
 
-- `value6` · line 568 · unverified · axioms unavailable
+- `A126326Certificate.value6` · line 568 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value6 : a 6 = 31
+A126326Certificate.value6 : OMA.S_oeis_a126326.a 6 = 31
 ```
 
-- `sums6` · line 572 · unverified · axioms unavailable
+- `A126326Certificate.sums6` · line 572 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums6 : ∀ m, SumReach set6 m ↔ InIntervals m intervals6
+A126326Certificate.sums6 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set6 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals6
 ```
 
-- `nd7` · line 583 · unverified · axioms unavailable
+- `A126326Certificate.nd7` · line 583 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd7 : prefix7.Nodup
+A126326Certificate.nd7 : A126326Certificate.prefix7.Nodup
 ```
 
-- `set_eq7` · line 586 · unverified · axioms unavailable
+- `A126326Certificate.set_eq7` · line 586 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq7 : set7 = prefix7.toFinset
+A126326Certificate.set_eq7 : A126326Certificate.set7 = A126326Certificate.prefix7.toFinset
 ```
 
-- `sub7` · line 587 · unverified · axioms unavailable
+- `A126326Certificate.sub7` · line 587 · verified · axioms none
 
 ```lean
-theorem sub7 : ∀ x ∈ prefix6, x ∈ prefix7
+A126326Certificate.sub7 (x : ℕ) : x ∈ A126326Certificate.prefix6 → x ∈ A126326Certificate.prefix7
 ```
 
-- `gaps7` · line 592 · unverified · axioms unavailable
+- `A126326Certificate.gaps7` · line 592 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps7 : ∀ g ∈ ([4,26] : List ℕ), simpleGap prefix6 g
+A126326Certificate.gaps7 (g : ℕ) : g ∈ [4, 26] → A126326Certificate.simpleGap A126326Certificate.prefix6 g
 ```
 
-- `next7` · line 595 · unverified · axioms unavailable
+- `A126326Certificate.next7` · line 595 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next7 : OMA.S_oeis_a126326.next prefix6 = 35
+A126326Certificate.next7 : OMA.S_oeis_a126326.next A126326Certificate.prefix6 = 35
 ```
 
-- `terms7` · line 599 · unverified · axioms unavailable
+- `A126326Certificate.terms7` · line 599 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms7 : terms 6 = prefix7
+A126326Certificate.terms7 : OMA.S_oeis_a126326.terms 6 = A126326Certificate.prefix7
 ```
 
-- `value7` · line 603 · unverified · axioms unavailable
+- `A126326Certificate.value7` · line 603 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value7 : a 7 = 35
+A126326Certificate.value7 : OMA.S_oeis_a126326.a 7 = 35
 ```
 
-- `sums7` · line 607 · unverified · axioms unavailable
+- `A126326Certificate.sums7` · line 607 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums7 : ∀ m, SumReach set7 m ↔ InIntervals m intervals7
+A126326Certificate.sums7 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set7 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals7
 ```
 
-- `nd8` · line 618 · unverified · axioms unavailable
+- `A126326Certificate.nd8` · line 618 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd8 : prefix8.Nodup
+A126326Certificate.nd8 : A126326Certificate.prefix8.Nodup
 ```
 
-- `set_eq8` · line 621 · unverified · axioms unavailable
+- `A126326Certificate.set_eq8` · line 621 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq8 : set8 = prefix8.toFinset
+A126326Certificate.set_eq8 : A126326Certificate.set8 = A126326Certificate.prefix8.toFinset
 ```
 
-- `sub8` · line 622 · unverified · axioms unavailable
+- `A126326Certificate.sub8` · line 622 · verified · axioms none
 
 ```lean
-theorem sub8 : ∀ x ∈ prefix7, x ∈ prefix8
+A126326Certificate.sub8 (x : ℕ) : x ∈ A126326Certificate.prefix7 → x ∈ A126326Certificate.prefix8
 ```
 
-- `gaps8` · line 627 · unverified · axioms unavailable
+- `A126326Certificate.gaps8` · line 627 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps8 : ∀ g ∈ ([4,26,70] : List ℕ), simpleGap prefix7 g
+A126326Certificate.gaps8 (g : ℕ) : g ∈ [4, 26, 70] → A126326Certificate.simpleGap A126326Certificate.prefix7 g
 ```
 
-- `next8` · line 636 · unverified · axioms unavailable
+- `A126326Certificate.next8` · line 636 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next8 : OMA.S_oeis_a126326.next prefix7 = 92
+A126326Certificate.next8 : OMA.S_oeis_a126326.next A126326Certificate.prefix7 = 92
 ```
 
-- `terms8` · line 640 · unverified · axioms unavailable
+- `A126326Certificate.terms8` · line 640 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms8 : terms 7 = prefix8
+A126326Certificate.terms8 : OMA.S_oeis_a126326.terms 7 = A126326Certificate.prefix8
 ```
 
-- `value8` · line 644 · unverified · axioms unavailable
+- `A126326Certificate.value8` · line 644 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value8 : a 8 = 92
+A126326Certificate.value8 : OMA.S_oeis_a126326.a 8 = 92
 ```
 
-- `sums8` · line 648 · unverified · axioms unavailable
+- `A126326Certificate.sums8` · line 648 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums8 : ∀ m, SumReach set8 m ↔ InIntervals m intervals8
+A126326Certificate.sums8 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set8 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals8
 ```
 
-- `nd9` · line 659 · unverified · axioms unavailable
+- `A126326Certificate.nd9` · line 659 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd9 : prefix9.Nodup
+A126326Certificate.nd9 : A126326Certificate.prefix9.Nodup
 ```
 
-- `set_eq9` · line 662 · unverified · axioms unavailable
+- `A126326Certificate.set_eq9` · line 662 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq9 : set9 = prefix9.toFinset
+A126326Certificate.set_eq9 : A126326Certificate.set9 = A126326Certificate.prefix9.toFinset
 ```
 
-- `sub9` · line 663 · unverified · axioms unavailable
+- `A126326Certificate.sub9` · line 663 · verified · axioms none
 
 ```lean
-theorem sub9 : ∀ x ∈ prefix8, x ∈ prefix9
+A126326Certificate.sub9 (x : ℕ) : x ∈ A126326Certificate.prefix8 → x ∈ A126326Certificate.prefix9
 ```
 
-- `gaps9` · line 668 · unverified · axioms unavailable
+- `A126326Certificate.gaps9` · line 668 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps9 : ∀ g ∈ ([4,26,70] : List ℕ), simpleGap prefix8 g
+A126326Certificate.gaps9 (g : ℕ) : g ∈ [4, 26, 70] → A126326Certificate.simpleGap A126326Certificate.prefix8 g
 ```
 
-- `next9` · line 671 · unverified · axioms unavailable
+- `A126326Certificate.next9` · line 671 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next9 : OMA.S_oeis_a126326.next prefix8 = 118
+A126326Certificate.next9 : OMA.S_oeis_a126326.next A126326Certificate.prefix8 = 118
 ```
 
-- `terms9` · line 675 · unverified · axioms unavailable
+- `A126326Certificate.terms9` · line 675 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms9 : terms 8 = prefix9
+A126326Certificate.terms9 : OMA.S_oeis_a126326.terms 8 = A126326Certificate.prefix9
 ```
 
-- `value9` · line 679 · unverified · axioms unavailable
+- `A126326Certificate.value9` · line 679 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value9 : a 9 = 118
+A126326Certificate.value9 : OMA.S_oeis_a126326.a 9 = 118
 ```
 
-- `sums9` · line 683 · unverified · axioms unavailable
+- `A126326Certificate.sums9` · line 683 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums9 : ∀ m, SumReach set9 m ↔ InIntervals m intervals9
+A126326Certificate.sums9 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set9 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals9
 ```
 
-- `nd10` · line 694 · unverified · axioms unavailable
+- `A126326Certificate.nd10` · line 694 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd10 : prefix10.Nodup
+A126326Certificate.nd10 : A126326Certificate.prefix10.Nodup
 ```
 
-- `set_eq10` · line 697 · unverified · axioms unavailable
+- `A126326Certificate.set_eq10` · line 697 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq10 : set10 = prefix10.toFinset
+A126326Certificate.set_eq10 : A126326Certificate.set10 = A126326Certificate.prefix10.toFinset
 ```
 
-- `sub10` · line 698 · unverified · axioms unavailable
+- `A126326Certificate.sub10` · line 698 · verified · axioms none
 
 ```lean
-theorem sub10 : ∀ x ∈ prefix9, x ∈ prefix10
+A126326Certificate.sub10 (x : ℕ) : x ∈ A126326Certificate.prefix9 → x ∈ A126326Certificate.prefix10
 ```
 
-- `gaps10` · line 703 · unverified · axioms unavailable
+- `A126326Certificate.gaps10` · line 703 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps10 : ∀ g ∈ ([4,26,70,236] : List ℕ), simpleGap prefix9 g
+A126326Certificate.gaps10 (g : ℕ) : g ∈ [4, 26, 70, 236] → A126326Certificate.simpleGap A126326Certificate.prefix9 g
 ```
 
-- `next10` · line 712 · unverified · axioms unavailable
+- `A126326Certificate.next10` · line 712 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next10 : OMA.S_oeis_a126326.next prefix9 = 280
+A126326Certificate.next10 : OMA.S_oeis_a126326.next A126326Certificate.prefix9 = 280
 ```
 
-- `terms10` · line 716 · unverified · axioms unavailable
+- `A126326Certificate.terms10` · line 716 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms10 : terms 9 = prefix10
+A126326Certificate.terms10 : OMA.S_oeis_a126326.terms 9 = A126326Certificate.prefix10
 ```
 
-- `value10` · line 720 · unverified · axioms unavailable
+- `A126326Certificate.value10` · line 720 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value10 : a 10 = 280
+A126326Certificate.value10 : OMA.S_oeis_a126326.a 10 = 280
 ```
 
-- `sums10` · line 724 · unverified · axioms unavailable
+- `A126326Certificate.sums10` · line 724 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums10 : ∀ m, SumReach set10 m ↔ InIntervals m intervals10
+A126326Certificate.sums10 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set10 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals10
 ```
 
-- `nd11` · line 735 · unverified · axioms unavailable
+- `A126326Certificate.nd11` · line 735 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd11 : prefix11.Nodup
+A126326Certificate.nd11 : A126326Certificate.prefix11.Nodup
 ```
 
-- `set_eq11` · line 738 · unverified · axioms unavailable
+- `A126326Certificate.set_eq11` · line 738 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq11 : set11 = prefix11.toFinset
+A126326Certificate.set_eq11 : A126326Certificate.set11 = A126326Certificate.prefix11.toFinset
 ```
 
-- `sub11` · line 739 · unverified · axioms unavailable
+- `A126326Certificate.sub11` · line 739 · verified · axioms none
 
 ```lean
-theorem sub11 : ∀ x ∈ prefix10, x ∈ prefix11
+A126326Certificate.sub11 (x : ℕ) : x ∈ A126326Certificate.prefix10 → x ∈ A126326Certificate.prefix11
 ```
 
-- `gaps11` · line 744 · unverified · axioms unavailable
+- `A126326Certificate.gaps11` · line 744 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps11 : ∀ g ∈ ([4,26,70,236,350] : List ℕ), simpleGap prefix10 g
+A126326Certificate.gaps11 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350] → A126326Certificate.simpleGap A126326Certificate.prefix10 g
 ```
 
-- `next11` · line 753 · unverified · axioms unavailable
+- `A126326Certificate.next11` · line 753 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next11 : OMA.S_oeis_a126326.next prefix10 = 516
+A126326Certificate.next11 : OMA.S_oeis_a126326.next A126326Certificate.prefix10 = 516
 ```
 
-- `terms11` · line 757 · unverified · axioms unavailable
+- `A126326Certificate.terms11` · line 757 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms11 : terms 10 = prefix11
+A126326Certificate.terms11 : OMA.S_oeis_a126326.terms 10 = A126326Certificate.prefix11
 ```
 
-- `value11` · line 761 · unverified · axioms unavailable
+- `A126326Certificate.value11` · line 761 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value11 : a 11 = 516
+A126326Certificate.value11 : OMA.S_oeis_a126326.a 11 = 516
 ```
 
-- `sums11` · line 765 · unverified · axioms unavailable
+- `A126326Certificate.sums11` · line 765 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums11 : ∀ m, SumReach set11 m ↔ InIntervals m intervals11
+A126326Certificate.sums11 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set11 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals11
 ```
 
-- `nd12` · line 776 · unverified · axioms unavailable
+- `A126326Certificate.nd12` · line 776 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd12 : prefix12.Nodup
+A126326Certificate.nd12 : A126326Certificate.prefix12.Nodup
 ```
 
-- `set_eq12` · line 779 · unverified · axioms unavailable
+- `A126326Certificate.set_eq12` · line 779 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq12 : set12 = prefix12.toFinset
+A126326Certificate.set_eq12 : A126326Certificate.set12 = A126326Certificate.prefix12.toFinset
 ```
 
-- `sub12` · line 780 · unverified · axioms unavailable
+- `A126326Certificate.sub12` · line 780 · verified · axioms none
 
 ```lean
-theorem sub12 : ∀ x ∈ prefix11, x ∈ prefix12
+A126326Certificate.sub12 (x : ℕ) : x ∈ A126326Certificate.prefix11 → x ∈ A126326Certificate.prefix12
 ```
 
-- `gaps12` · line 785 · unverified · axioms unavailable
+- `A126326Certificate.gaps12` · line 785 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps12 : ∀ g ∈ ([4,26,70,236,350] : List ℕ), simpleGap prefix11 g
+A126326Certificate.gaps12 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350] → A126326Certificate.simpleGap A126326Certificate.prefix11 g
 ```
 
-- `next12` · line 788 · unverified · axioms unavailable
+- `A126326Certificate.next12` · line 788 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next12 : OMA.S_oeis_a126326.next prefix11 = 752
+A126326Certificate.next12 : OMA.S_oeis_a126326.next A126326Certificate.prefix11 = 752
 ```
 
-- `terms12` · line 792 · unverified · axioms unavailable
+- `A126326Certificate.terms12` · line 792 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms12 : terms 11 = prefix12
+A126326Certificate.terms12 : OMA.S_oeis_a126326.terms 11 = A126326Certificate.prefix12
 ```
 
-- `value12` · line 796 · unverified · axioms unavailable
+- `A126326Certificate.value12` · line 796 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value12 : a 12 = 752
+A126326Certificate.value12 : OMA.S_oeis_a126326.a 12 = 752
 ```
 
-- `sums12` · line 800 · unverified · axioms unavailable
+- `A126326Certificate.sums12` · line 800 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums12 : ∀ m, SumReach set12 m ↔ InIntervals m intervals12
+A126326Certificate.sums12 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set12 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals12
 ```
 
-- `nd13` · line 811 · unverified · axioms unavailable
+- `A126326Certificate.nd13` · line 811 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd13 : prefix13.Nodup
+A126326Certificate.nd13 : A126326Certificate.prefix13.Nodup
 ```
 
-- `set_eq13` · line 814 · unverified · axioms unavailable
+- `A126326Certificate.set_eq13` · line 814 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq13 : set13 = prefix13.toFinset
+A126326Certificate.set_eq13 : A126326Certificate.set13 = A126326Certificate.prefix13.toFinset
 ```
 
-- `sub13` · line 815 · unverified · axioms unavailable
+- `A126326Certificate.sub13` · line 815 · verified · axioms none
 
 ```lean
-theorem sub13 : ∀ x ∈ prefix12, x ∈ prefix13
+A126326Certificate.sub13 (x : ℕ) : x ∈ A126326Certificate.prefix12 → x ∈ A126326Certificate.prefix13
 ```
 
-- `gaps13` · line 820 · unverified · axioms unavailable
+- `A126326Certificate.gaps13` · line 820 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps13 : ∀ g ∈ ([4,26,70,236,350,1504] : List ℕ), simpleGap prefix12 g
+A126326Certificate.gaps13 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504] → A126326Certificate.simpleGap A126326Certificate.prefix12 g
 ```
 
-- `next13` · line 829 · unverified · axioms unavailable
+- `A126326Certificate.next13` · line 829 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next13 : OMA.S_oeis_a126326.next prefix12 = 1618
+A126326Certificate.next13 : OMA.S_oeis_a126326.next A126326Certificate.prefix12 = 1618
 ```
 
-- `terms13` · line 833 · unverified · axioms unavailable
+- `A126326Certificate.terms13` · line 833 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms13 : terms 12 = prefix13
+A126326Certificate.terms13 : OMA.S_oeis_a126326.terms 12 = A126326Certificate.prefix13
 ```
 
-- `value13` · line 837 · unverified · axioms unavailable
+- `A126326Certificate.value13` · line 837 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value13 : a 13 = 1618
+A126326Certificate.value13 : OMA.S_oeis_a126326.a 13 = 1618
 ```
 
-- `sums13` · line 841 · unverified · axioms unavailable
+- `A126326Certificate.sums13` · line 841 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums13 : ∀ m, SumReach set13 m ↔ InIntervals m intervals13
+A126326Certificate.sums13 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set13 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals13
 ```
 
-- `nd14` · line 852 · unverified · axioms unavailable
+- `A126326Certificate.nd14` · line 852 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd14 : prefix14.Nodup
+A126326Certificate.nd14 : A126326Certificate.prefix14.Nodup
 ```
 
-- `set_eq14` · line 855 · unverified · axioms unavailable
+- `A126326Certificate.set_eq14` · line 855 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq14 : set14 = prefix14.toFinset
+A126326Certificate.set_eq14 : A126326Certificate.set14 = A126326Certificate.prefix14.toFinset
 ```
 
-- `sub14` · line 856 · unverified · axioms unavailable
+- `A126326Certificate.sub14` · line 856 · verified · axioms none
 
 ```lean
-theorem sub14 : ∀ x ∈ prefix13, x ∈ prefix14
+A126326Certificate.sub14 (x : ℕ) : x ∈ A126326Certificate.prefix13 → x ∈ A126326Certificate.prefix14
 ```
 
-- `gaps14` · line 861 · unverified · axioms unavailable
+- `A126326Certificate.gaps14` · line 861 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps14 : ∀ g ∈ ([4,26,70,236,350,1504] : List ℕ), simpleGap prefix13 g
+A126326Certificate.gaps14 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504] → A126326Certificate.simpleGap A126326Certificate.prefix13 g
 ```
 
-- `next14` · line 864 · unverified · axioms unavailable
+- `A126326Certificate.next14` · line 864 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next14 : OMA.S_oeis_a126326.next prefix13 = 1968
+A126326Certificate.next14 : OMA.S_oeis_a126326.next A126326Certificate.prefix13 = 1968
 ```
 
-- `terms14` · line 868 · unverified · axioms unavailable
+- `A126326Certificate.terms14` · line 868 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms14 : terms 13 = prefix14
+A126326Certificate.terms14 : OMA.S_oeis_a126326.terms 13 = A126326Certificate.prefix14
 ```
 
-- `value14` · line 872 · unverified · axioms unavailable
+- `A126326Certificate.value14` · line 872 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value14 : a 14 = 1968
+A126326Certificate.value14 : OMA.S_oeis_a126326.a 14 = 1968
 ```
 
-- `sums14` · line 876 · unverified · axioms unavailable
+- `A126326Certificate.sums14` · line 876 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums14 : ∀ m, SumReach set14 m ↔ InIntervals m intervals14
+A126326Certificate.sums14 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set14 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals14
 ```
 
-- `nd15` · line 887 · unverified · axioms unavailable
+- `A126326Certificate.nd15` · line 887 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd15 : prefix15.Nodup
+A126326Certificate.nd15 : A126326Certificate.prefix15.Nodup
 ```
 
-- `set_eq15` · line 890 · unverified · axioms unavailable
+- `A126326Certificate.set_eq15` · line 890 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq15 : set15 = prefix15.toFinset
+A126326Certificate.set_eq15 : A126326Certificate.set15 = A126326Certificate.prefix15.toFinset
 ```
 
-- `sub15` · line 891 · unverified · axioms unavailable
+- `A126326Certificate.sub15` · line 891 · verified · axioms none
 
 ```lean
-theorem sub15 : ∀ x ∈ prefix14, x ∈ prefix15
+A126326Certificate.sub15 (x : ℕ) : x ∈ A126326Certificate.prefix14 → x ∈ A126326Certificate.prefix15
 ```
 
-- `gaps15` · line 896 · unverified · axioms unavailable
+- `A126326Certificate.gaps15` · line 896 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps15 : ∀ g ∈ ([4,26,70,236,350,1504,3936] : List ℕ), simpleGap prefix14 g
+A126326Certificate.gaps15 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936] → A126326Certificate.simpleGap A126326Certificate.prefix14 g
 ```
 
-- `next15` · line 905 · unverified · axioms unavailable
+- `A126326Certificate.next15` · line 905 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next15 : OMA.S_oeis_a126326.next prefix14 = 5090
+A126326Certificate.next15 : OMA.S_oeis_a126326.next A126326Certificate.prefix14 = 5090
 ```
 
-- `terms15` · line 909 · unverified · axioms unavailable
+- `A126326Certificate.terms15` · line 909 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms15 : terms 14 = prefix15
+A126326Certificate.terms15 : OMA.S_oeis_a126326.terms 14 = A126326Certificate.prefix15
 ```
 
-- `value15` · line 913 · unverified · axioms unavailable
+- `A126326Certificate.value15` · line 913 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value15 : a 15 = 5090
+A126326Certificate.value15 : OMA.S_oeis_a126326.a 15 = 5090
 ```
 
-- `sums15` · line 917 · unverified · axioms unavailable
+- `A126326Certificate.sums15` · line 917 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums15 : ∀ m, SumReach set15 m ↔ InIntervals m intervals15
+A126326Certificate.sums15 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set15 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals15
 ```
 
-- `nd16` · line 928 · unverified · axioms unavailable
+- `A126326Certificate.nd16` · line 928 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd16 : prefix16.Nodup
+A126326Certificate.nd16 : A126326Certificate.prefix16.Nodup
 ```
 
-- `set_eq16` · line 931 · unverified · axioms unavailable
+- `A126326Certificate.set_eq16` · line 931 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq16 : set16 = prefix16.toFinset
+A126326Certificate.set_eq16 : A126326Certificate.set16 = A126326Certificate.prefix16.toFinset
 ```
 
-- `sub16` · line 932 · unverified · axioms unavailable
+- `A126326Certificate.sub16` · line 932 · verified · axioms none
 
 ```lean
-theorem sub16 : ∀ x ∈ prefix15, x ∈ prefix16
+A126326Certificate.sub16 (x : ℕ) : x ∈ A126326Certificate.prefix15 → x ∈ A126326Certificate.prefix16
 ```
 
-- `gaps16` · line 937 · unverified · axioms unavailable
+- `A126326Certificate.gaps16` · line 937 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps16 : ∀ g ∈ ([4,26,70,236,350,1504,3936] : List ℕ), simpleGap prefix15 g
+A126326Certificate.gaps16 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936] → A126326Certificate.simpleGap A126326Certificate.prefix15 g
 ```
 
-- `next16` · line 940 · unverified · axioms unavailable
+- `A126326Certificate.next16` · line 940 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next16 : OMA.S_oeis_a126326.next prefix15 = 6594
+A126326Certificate.next16 : OMA.S_oeis_a126326.next A126326Certificate.prefix15 = 6594
 ```
 
-- `terms16` · line 944 · unverified · axioms unavailable
+- `A126326Certificate.terms16` · line 944 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms16 : terms 15 = prefix16
+A126326Certificate.terms16 : OMA.S_oeis_a126326.terms 15 = A126326Certificate.prefix16
 ```
 
-- `value16` · line 948 · unverified · axioms unavailable
+- `A126326Certificate.value16` · line 948 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value16 : a 16 = 6594
+A126326Certificate.value16 : OMA.S_oeis_a126326.a 16 = 6594
 ```
 
 ### [`Check.lean`](lean/unverified/Check.lean)
@@ -1004,1155 +1028,1277 @@ theorem value16 : a 16 = 6594
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.Prime.dvd_finset_prod_iff`
 
 No named theorems or lemmas found.
 
-### [`ConnectionTest.lean`](lean/unverified/ConnectionTest.lean)
+### [`ConnectionTest.lean`](lean/ConnectionTest.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `A126326Squares.cast_step` · line 12 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `cast_step` · line 12 · unverified · axioms unavailable
-
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 25 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 30 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 49 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 61 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `base_six` · line 81 · unverified · axioms unavailable
+- `A126326Squares.base_six` · line 81 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_six (v : State ℤ) : baseStep^[6] v = scale 4 (blockStep v)
+A126326Squares.base_six (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6] v = A126326Squares.scale 4 (A126326Squares.blockStep v)
 ```
 
-- `block_scale` · line 87 · unverified · axioms unavailable
+- `A126326Squares.block_scale` · line 87 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block_scale (a : ℤ) (v : State ℤ) : blockStep (scale a v) = scale a (blockStep v)
+A126326Squares.block_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.blockStep (A126326Squares.scale a v) = A126326Squares.scale a (A126326Squares.blockStep v)
 ```
 
-- `scale_scale` · line 94 · unverified · axioms unavailable
+- `A126326Squares.scale_scale` · line 94 · verified · axioms `propext`
 
 ```lean
-theorem scale_scale (a b : ℤ) (v : State ℤ) : scale a (scale b v) = scale (a*b) v
+A126326Squares.scale_scale (a b : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.scale a (A126326Squares.scale b v) = A126326Squares.scale (a * b) v
 ```
 
-- `base_blocks` · line 98 · unverified · axioms unavailable
+- `A126326Squares.base_blocks` · line 98 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_blocks (k : ℕ) (v : State ℤ) :
-    baseStep^[6*k] v = scale (4^k) (blockStep^[k] v)
+A126326Squares.base_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6 * k] v = A126326Squares.scale (4 ^ k) (A126326Squares.blockStep^[k] v)
 ```
 
-- `observe_step` · line 108 · unverified · axioms unavailable
+- `A126326Squares.observe_step` · line 108 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe_step : Function.Semiconj observe blockStep step
+A126326Squares.observe_step : Function.Semiconj A126326Squares.observe A126326Squares.blockStep A126326Squares.step
 ```
 
-- `first_blocks` · line 115 · unverified · axioms unavailable
+- `A126326Squares.first_blocks` · line 115 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_blocks (k : ℕ) (v : State ℤ) :
-    (baseStep^[6*k] v).1 = 4^k * value (observe v) k
+A126326Squares.first_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  (A126326Squares.baseStep^[6 * k] v).1 = 4 ^ k * A126326Squares.value (A126326Squares.observe v) k
 ```
 
-- `nonsquare_scaled` · line 122 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_scaled` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬ IsSquare z) : ¬ IsSquare (4^k*z)
+A126326Squares.nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬IsSquare z) : ¬IsSquare (4 ^ k * z)
 ```
 
-- `tail_blocks` · line 141 · unverified · axioms unavailable
+- `A126326Squares.tail_blocks` · line 141 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks (r k : ℕ) : tail (r+12*k) = 4^k * value (observe (tailSeed r)) k
+A126326Squares.tail_blocks (r k : ℕ) :
+  A126326Squares.tail (r + 12 * k) = 4 ^ k * A126326Squares.value (A126326Squares.observe (A126326Squares.tailSeed r)) k
 ```
-
-### [`CoreSalvage.lean`](lean/unverified/CoreSalvage.lean)
 
-**unverified — fails.**
+### [`CoreSalvage.lean`](lean/CoreSalvage.lean)
 
-First error
+**verified.**
 
-> unknown module prefix 'Plausible'
+- `A126326WellDefined.covered_of_mem` · line 48 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-- `covered_of_mem` · line 48 · unverified · axioms unavailable
-
 ```lean
-theorem covered_of_mem (L : List ℕ) (x : ℕ) (hx : x ∈ L) : Covered L x
+A126326WellDefined.covered_of_mem (L : List ℕ) (x : ℕ) (hx : x ∈ L) : OMA.S_oeis_a126326.Covered L x
 ```
 
-- `covered_mono` · line 53 · unverified · axioms unavailable
+- `A126326WellDefined.covered_mono` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem covered_mono (L M : List ℕ) (hLM : ∀ x ∈ L, x ∈ M) (n : ℕ)
-    (h : Covered L n) : Covered M n
+A126326WellDefined.covered_mono (L M : List ℕ) (hLM : ∀ x ∈ L, x ∈ M) (n : ℕ) (h : OMA.S_oeis_a126326.Covered L n) :
+  OMA.S_oeis_a126326.Covered M n
 ```
 
-- `exists_uncovered` · line 61 · unverified · axioms unavailable
+- `A126326WellDefined.exists_uncovered` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_uncovered (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
-    ∃ n : ℕ, 0 < n ∧ ¬ Covered L n
+A126326WellDefined.exists_uncovered (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) : ∃ n, 0 < n ∧ ¬OMA.S_oeis_a126326.Covered L n
 ```
 
-- `next_spec` · line 85 · unverified · axioms unavailable
+- `A126326WellDefined.next_spec` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_spec (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
-    0 < OMA.S_oeis_a126326.next L ∧ ¬Covered L (OMA.S_oeis_a126326.next L)
+A126326WellDefined.next_spec (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
+  0 < OMA.S_oeis_a126326.next L ∧ ¬OMA.S_oeis_a126326.Covered L (OMA.S_oeis_a126326.next L)
 ```
 
-- `below_next` · line 89 · unverified · axioms unavailable
+- `A126326WellDefined.below_next` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem below_next (L : List ℕ) (m : ℕ) (hm : 0 < m)
-    (hml : m < OMA.S_oeis_a126326.next L) : Covered L m
+A126326WellDefined.below_next (L : List ℕ) (m : ℕ) (hm : 0 < m) (hml : m < OMA.S_oeis_a126326.next L) :
+  OMA.S_oeis_a126326.Covered L m
 ```
 
-- `next_lt_next_append` · line 95 · unverified · axioms unavailable
+- `A126326WellDefined.next_lt_next_append` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_lt_next_append (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
-    OMA.S_oeis_a126326.next L < OMA.S_oeis_a126326.next (L++[OMA.S_oeis_a126326.next L])
+A126326WellDefined.next_lt_next_append (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
+  OMA.S_oeis_a126326.next L < OMA.S_oeis_a126326.next (L ++ [OMA.S_oeis_a126326.next L])
 ```
 
-- `terms_positive` · line 114 · unverified · axioms unavailable
+- `A126326WellDefined.terms_positive` · line 114 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms_positive (n : ℕ) : ∀ x ∈ terms n, 0 < x
+A126326WellDefined.terms_positive (n x : ℕ) : x ∈ OMA.S_oeis_a126326.terms n → 0 < x
 ```
 
-- `terms_nodup` · line 126 · unverified · axioms unavailable
+- `A126326WellDefined.terms_nodup` · line 126 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms_nodup (n : ℕ) : (terms n).Nodup
+A126326WellDefined.terms_nodup (n : ℕ) : (OMA.S_oeis_a126326.terms n).Nodup
 ```
 
-- `next_terms_strict` · line 136 · unverified · axioms unavailable
+- `A126326WellDefined.next_terms_strict` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_terms_strict (n : ℕ) :
-    OMA.S_oeis_a126326.next (terms n) < OMA.S_oeis_a126326.next (terms (n+1))
+A126326WellDefined.next_terms_strict (n : ℕ) :
+  OMA.S_oeis_a126326.next (OMA.S_oeis_a126326.terms n) < OMA.S_oeis_a126326.next (OMA.S_oeis_a126326.terms (n + 1))
 ```
 
-- `a_next` · line 141 · unverified · axioms unavailable
+- `A126326WellDefined.a_next` · line 141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem a_next (n : ℕ) : a (n+2) = OMA.S_oeis_a126326.next (terms n)
+A126326WellDefined.a_next (n : ℕ) : OMA.S_oeis_a126326.a (n + 2) = OMA.S_oeis_a126326.next (OMA.S_oeis_a126326.terms n)
 ```
 
-- `a_strictMono` · line 144 · unverified · axioms unavailable
+- `A126326WellDefined.a_strictMono` · line 144 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem a_strictMono : StrictMono (fun n : ℕ => a (n+1))
+A126326WellDefined.a_strictMono : StrictMono fun n => OMA.S_oeis_a126326.a (n + 1)
 ```
 
-- `cast_step` · line 172 · unverified · axioms unavailable
+- `A126326Squares.cast_step` · line 172 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 185 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 190 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 190 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 209 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 209 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 221 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 221 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `nonsquare0` · line 239 · unverified · axioms unavailable
+- `A126326Squares.nonsquare0` · line 239 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare0 (k : ℕ) : ¬ IsSquare (value seed0 k)
+A126326Squares.nonsquare0 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed0 k)
 ```
 
-- `nonsquare1` · line 248 · unverified · axioms unavailable
+- `A126326Squares.nonsquare1` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare1 (k : ℕ) : ¬ IsSquare (value seed1 k)
+A126326Squares.nonsquare1 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed1 k)
 ```
 
-- `nonsquare2` · line 257 · unverified · axioms unavailable
+- `A126326Squares.nonsquare2` · line 257 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare2 (k : ℕ) : ¬ IsSquare (value seed2 k)
+A126326Squares.nonsquare2 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed2 k)
 ```
 
-- `nonsquare3` · line 266 · unverified · axioms unavailable
+- `A126326Squares.nonsquare3` · line 266 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare3 (k : ℕ) : ¬ IsSquare (value seed3 k)
+A126326Squares.nonsquare3 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed3 k)
 ```
 
-- `nonsquare4` · line 275 · unverified · axioms unavailable
+- `A126326Squares.nonsquare4` · line 275 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare4 (k : ℕ) : ¬ IsSquare (value seed4 k)
+A126326Squares.nonsquare4 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed4 k)
 ```
 
-- `nonsquare5` · line 284 · unverified · axioms unavailable
+- `A126326Squares.nonsquare5` · line 284 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare5 (k : ℕ) : ¬ IsSquare (value seed5 k)
+A126326Squares.nonsquare5 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed5 k)
 ```
 
-- `nonsquare6` · line 293 · unverified · axioms unavailable
+- `A126326Squares.nonsquare6` · line 293 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare6 (k : ℕ) : ¬ IsSquare (value seed6 k)
+A126326Squares.nonsquare6 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed6 k)
 ```
 
-- `nonsquare7` · line 302 · unverified · axioms unavailable
+- `A126326Squares.nonsquare7` · line 302 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare7 (k : ℕ) : ¬ IsSquare (value seed7 k)
+A126326Squares.nonsquare7 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed7 k)
 ```
 
-- `nonsquare8` · line 341 · unverified · axioms unavailable
+- `A126326Squares.nonsquare8` · line 341 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare8 (k : ℕ) : ¬ IsSquare (value seed8 k)
+A126326Squares.nonsquare8 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed8 k)
 ```
 
-- `nonsquare9` · line 371 · unverified · axioms unavailable
+- `A126326Squares.nonsquare9` · line 371 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare9 (k : ℕ) : ¬ IsSquare (value seed9 k)
+A126326Squares.nonsquare9 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed9 k)
 ```
 
-- `nonsquare10` · line 380 · unverified · axioms unavailable
+- `A126326Squares.nonsquare10` · line 380 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare10 (k : ℕ) : ¬ IsSquare (value seed10 k)
+A126326Squares.nonsquare10 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed10 k)
 ```
 
-- `nonsquare11` · line 389 · unverified · axioms unavailable
+- `A126326Squares.nonsquare11` · line 389 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare11 (k : ℕ) : ¬ IsSquare (value seed11 k)
+A126326Squares.nonsquare11 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed11 k)
 ```
 
-- `base_six` · line 406 · unverified · axioms unavailable
+- `A126326Squares.base_six` · line 406 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_six (v : State ℤ) : baseStep^[6] v = scale 4 (blockStep v)
+A126326Squares.base_six (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6] v = A126326Squares.scale 4 (A126326Squares.blockStep v)
 ```
 
-- `block_scale` · line 412 · unverified · axioms unavailable
+- `A126326Squares.block_scale` · line 412 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block_scale (a : ℤ) (v : State ℤ) : blockStep (scale a v) = scale a (blockStep v)
+A126326Squares.block_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.blockStep (A126326Squares.scale a v) = A126326Squares.scale a (A126326Squares.blockStep v)
 ```
 
-- `scale_scale` · line 419 · unverified · axioms unavailable
+- `A126326Squares.scale_scale` · line 419 · verified · axioms `propext`
 
 ```lean
-theorem scale_scale (a b : ℤ) (v : State ℤ) : scale a (scale b v) = scale (a*b) v
+A126326Squares.scale_scale (a b : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.scale a (A126326Squares.scale b v) = A126326Squares.scale (a * b) v
 ```
 
-- `base_blocks` · line 423 · unverified · axioms unavailable
+- `A126326Squares.base_blocks` · line 423 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_blocks (k : ℕ) (v : State ℤ) :
-    baseStep^[6*k] v = scale (4^k) (blockStep^[k] v)
+A126326Squares.base_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6 * k] v = A126326Squares.scale (4 ^ k) (A126326Squares.blockStep^[k] v)
 ```
 
-- `observe_step` · line 433 · unverified · axioms unavailable
+- `A126326Squares.observe_step` · line 433 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe_step : Function.Semiconj observe blockStep step
+A126326Squares.observe_step : Function.Semiconj A126326Squares.observe A126326Squares.blockStep A126326Squares.step
 ```
 
-- `first_blocks` · line 440 · unverified · axioms unavailable
+- `A126326Squares.first_blocks` · line 440 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_blocks (k : ℕ) (v : State ℤ) :
-    (baseStep^[6*k] v).1 = 4^k * value (observe v) k
+A126326Squares.first_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  (A126326Squares.baseStep^[6 * k] v).1 = 4 ^ k * A126326Squares.value (A126326Squares.observe v) k
 ```
 
-- `nonsquare_scaled` · line 447 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_scaled` · line 447 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬ IsSquare z) : ¬ IsSquare (4^k*z)
+A126326Squares.nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬IsSquare z) : ¬IsSquare (4 ^ k * z)
 ```
 
-- `tail_blocks` · line 466 · unverified · axioms unavailable
+- `A126326Squares.tail_blocks` · line 466 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks (r k : ℕ) : tail (r+12*k) = 4^k * value (observe (tailSeed r)) k
+A126326Squares.tail_blocks (r k : ℕ) :
+  A126326Squares.tail (r + 12 * k) = 4 ^ k * A126326Squares.value (A126326Squares.observe (A126326Squares.tailSeed r)) k
 ```
 
-- `tail_shift` · line 477 · unverified · axioms unavailable
+- `A126326Squares.tail_shift` · line 477 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_shift (n j : ℕ) : tail (n+2*j) =
-    (baseStep^[j] (baseStep^[n/2]
-      (if n%2=0 then (752,1968,6594) else (1618,5090,15620)))).1
+A126326Squares.tail_shift (n j : ℕ) :
+  A126326Squares.tail (n + 2 * j) =
+    (A126326Squares.baseStep^[j]
+        (A126326Squares.baseStep^[n / 2] (if n % 2 = 0 then (752, 1968, 6594) else (1618, 5090, 15620)))).1
 ```
 
-- `tail_recurrence` · line 484 · unverified · axioms unavailable
+- `A126326Squares.tail_recurrence` · line 484 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_recurrence (n : ℕ) :
-    tail (n+6) = 2*tail (n+4)+4*tail (n+2)-2*tail n
+A126326Squares.tail_recurrence (n : ℕ) :
+  A126326Squares.tail (n + 6) =
+    2 * A126326Squares.tail (n + 4) + 4 * A126326Squares.tail (n + 2) - 2 * A126326Squares.tail n
 ```
 
-- `nonsquare_tail_residue` · line 497 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_tail_residue` · line 497 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_tail_residue (r : Fin 12) (k : ℕ) : ¬ IsSquare (tail (r.val+12*k))
+A126326Squares.nonsquare_tail_residue (r : Fin 12) (k : ℕ) : ¬IsSquare (A126326Squares.tail (↑r + 12 * k))
 ```
 
-- `nonsquare_tail` · line 524 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_tail` · line 524 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_tail (n : ℕ) : ¬ IsSquare (tail n)
+A126326Squares.nonsquare_tail (n : ℕ) : ¬IsSquare (A126326Squares.tail n)
 ```
 
-- `tail_ne_even_power` · line 528 · unverified · axioms unavailable
+- `A126326Squares.tail_ne_even_power` · line 528 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_even_power (n k : ℕ) (x : ℤ) : tail n ≠ x^(2*k)
+A126326Squares.tail_ne_even_power (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (2 * k)
 ```
 
-- `cast_step` · line 543 · unverified · axioms unavailable
+- `A126326Powers.cast_step` · line 543 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) (c : State ℤ) :
-    Function.Semiconj (castState p) (step c) (step (castState p c))
+A126326Powers.cast_step (p : ℕ) (c : A126326Squares.State ℤ) :
+  Function.Semiconj (A126326Squares.castState p) (A126326Powers.step c)
+    (A126326Powers.step (A126326Squares.castState p c))
 ```
 
-- `power_constraint` · line 559 · unverified · axioms unavailable
+- `A126326Powers.power_constraint` · line 559 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_constraint (q p t : ℕ) [NeZero p] (c v : State ℤ)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsPower q (value c v k)) :
-    powerResidue q p (((step (castState p c))^[k%t] (castState p v)).1)
+A126326Powers.power_constraint (q p t : ℕ) [NeZero p] (c v : A126326Squares.State ℤ)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) :
+  A126326Powers.powerResidue q p
+    ((A126326Powers.step (A126326Squares.castState p c))^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `sieve_step` · line 573 · unverified · axioms unavailable
+- `A126326Powers.sieve_step` · line 573 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (q p t old factor : ℕ) [NeZero p] (c v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      powerResidue q p (((step (castState p c))^[j%t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsPower q (value c v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Powers.sieve_step (q p t old factor : ℕ) [NeZero p] (c v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Powers.powerResidue q p
+          ((A126326Powers.step (A126326Squares.castState p c))^[j % t] (A126326Squares.castState p v)).1 →
+        j ∈ B)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `nonpower_scaled` · line 584 · unverified · axioms unavailable
+- `A126326Powers.nonpower_scaled` · line 584 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0)
-    (hz : ¬ IsPower q z) : ¬ IsPower q (b^q*z)
+A126326Powers.nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0) (hz : ¬A126326Powers.IsPower q z) :
+  ¬A126326Powers.IsPower q (b ^ q * z)
 ```
 
-- `nonpower3_0` · line 603 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_0` · line 603 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_0 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_0 k)
+A126326Powers.nonpower3_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_0 k)
 ```
 
-- `nonpower3_1` · line 618 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_1` · line 618 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_1 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_1 k)
+A126326Powers.nonpower3_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_1 k)
 ```
 
-- `nonpower3_2` · line 627 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_2` · line 627 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_2 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_2 k)
+A126326Powers.nonpower3_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_2 k)
 ```
 
-- `nonpower3_3` · line 663 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_3` · line 663 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_3 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_3 k)
+A126326Powers.nonpower3_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_3 k)
 ```
 
-- `nonpower3_4` · line 672 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_4` · line 672 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_4 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_4 k)
+A126326Powers.nonpower3_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_4 k)
 ```
 
-- `nonpower3_5` · line 681 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_5` · line 681 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_5 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_5 k)
+A126326Powers.nonpower3_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_5 k)
 ```
 
-- `nonpower3_6` · line 690 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_6` · line 690 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_6 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_6 k)
+A126326Powers.nonpower3_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_6 k)
 ```
 
-- `nonpower3_7` · line 702 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_7` · line 702 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_7 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_7 k)
+A126326Powers.nonpower3_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_7 k)
 ```
 
-- `nonpower3_8` · line 711 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_8` · line 711 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_8 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_8 k)
+A126326Powers.nonpower3_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_8 k)
 ```
 
-- `nonpower3_9` · line 750 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_9` · line 750 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_9 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_9 k)
+A126326Powers.nonpower3_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_9 k)
 ```
 
-- `nonpower3_10` · line 759 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_10` · line 759 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_10 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_10 k)
+A126326Powers.nonpower3_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_10 k)
 ```
 
-- `nonpower3_11` · line 768 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_11` · line 768 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_11 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_11 k)
+A126326Powers.nonpower3_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_11 k)
 ```
 
-- `nonpower3_12` · line 777 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_12` · line 777 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_12 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_12 k)
+A126326Powers.nonpower3_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_12 k)
 ```
 
-- `nonpower3_13` · line 822 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_13` · line 822 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_13 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_13 k)
+A126326Powers.nonpower3_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_13 k)
 ```
 
-- `nonpower3_14` · line 831 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_14` · line 831 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_14 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_14 k)
+A126326Powers.nonpower3_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_14 k)
 ```
 
-- `nonpower3_15` · line 864 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_15` · line 864 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_15 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_15 k)
+A126326Powers.nonpower3_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_15 k)
 ```
 
-- `nonpower3_16` · line 876 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_16` · line 876 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_16 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_16 k)
+A126326Powers.nonpower3_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_16 k)
 ```
 
-- `nonpower3_17` · line 885 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_17` · line 885 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_17 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_17 k)
+A126326Powers.nonpower3_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_17 k)
 ```
 
-- `nonpower5_0` · line 896 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_0` · line 896 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_0 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_0 k)
+A126326Powers.nonpower5_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_0 k)
 ```
 
-- `nonpower5_1` · line 911 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_1` · line 911 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_1 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_1 k)
+A126326Powers.nonpower5_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_1 k)
 ```
 
-- `nonpower5_2` · line 923 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_2` · line 923 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_2 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_2 k)
+A126326Powers.nonpower5_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_2 k)
 ```
 
-- `nonpower5_3` · line 938 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_3` · line 938 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_3 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_3 k)
+A126326Powers.nonpower5_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_3 k)
 ```
 
-- `nonpower5_4` · line 953 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_4` · line 953 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_4 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_4 k)
+A126326Powers.nonpower5_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_4 k)
 ```
 
-- `nonpower5_5` · line 962 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_5` · line 962 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_5 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_5 k)
+A126326Powers.nonpower5_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_5 k)
 ```
 
-- `nonpower5_6` · line 974 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_6` · line 974 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_6 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_6 k)
+A126326Powers.nonpower5_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_6 k)
 ```
 
-- `nonpower5_7` · line 986 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_7` · line 986 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_7 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_7 k)
+A126326Powers.nonpower5_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_7 k)
 ```
 
-- `nonpower5_8` · line 1001 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_8` · line 1001 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_8 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_8 k)
+A126326Powers.nonpower5_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_8 k)
 ```
 
-- `nonpower5_9` · line 1013 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_9` · line 1013 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_9 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_9 k)
+A126326Powers.nonpower5_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_9 k)
 ```
 
-- `nonpower5_10` · line 1025 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_10` · line 1025 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_10 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_10 k)
+A126326Powers.nonpower5_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_10 k)
 ```
 
-- `nonpower5_11` · line 1037 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_11` · line 1037 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_11 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_11 k)
+A126326Powers.nonpower5_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_11 k)
 ```
 
-- `nonpower5_12` · line 1052 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_12` · line 1052 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_12 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_12 k)
+A126326Powers.nonpower5_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_12 k)
 ```
 
-- `nonpower5_13` · line 1064 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_13` · line 1064 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_13 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_13 k)
+A126326Powers.nonpower5_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_13 k)
 ```
 
-- `nonpower5_14` · line 1079 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_14` · line 1079 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_14 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_14 k)
+A126326Powers.nonpower5_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_14 k)
 ```
 
-- `nonpower5_15` · line 1088 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_15` · line 1088 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_15 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_15 k)
+A126326Powers.nonpower5_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_15 k)
 ```
 
-- `nonpower5_16` · line 1100 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_16` · line 1100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_16 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_16 k)
+A126326Powers.nonpower5_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_16 k)
 ```
 
-- `nonpower5_17` · line 1112 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_17` · line 1112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_17 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_17 k)
+A126326Powers.nonpower5_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_17 k)
 ```
 
-- `nonpower5_18` · line 1130 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_18` · line 1130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_18 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_18 k)
+A126326Powers.nonpower5_18 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_18 k)
 ```
 
-- `nonpower5_19` · line 1145 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_19` · line 1145 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_19 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_19 k)
+A126326Powers.nonpower5_19 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_19 k)
 ```
 
-- `nonpower5_20` · line 1157 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_20` · line 1157 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_20 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_20 k)
+A126326Powers.nonpower5_20 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_20 k)
 ```
 
-- `nonpower5_21` · line 1172 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_21` · line 1172 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_21 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_21 k)
+A126326Powers.nonpower5_21 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_21 k)
 ```
 
-- `nonpower5_22` · line 1181 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_22` · line 1181 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_22 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_22 k)
+A126326Powers.nonpower5_22 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_22 k)
 ```
 
-- `nonpower5_23` · line 1190 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_23` · line 1190 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_23 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_23 k)
+A126326Powers.nonpower5_23 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_23 k)
 ```
 
-- `nonpower5_24` · line 1205 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_24` · line 1205 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_24 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_24 k)
+A126326Powers.nonpower5_24 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_24 k)
 ```
 
-- `nonpower5_25` · line 1217 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_25` · line 1217 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_25 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_25 k)
+A126326Powers.nonpower5_25 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_25 k)
 ```
 
-- `nonpower5_26` · line 1232 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_26` · line 1232 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_26 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_26 k)
+A126326Powers.nonpower5_26 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_26 k)
 ```
 
-- `nonpower5_27` · line 1247 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_27` · line 1247 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_27 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_27 k)
+A126326Powers.nonpower5_27 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_27 k)
 ```
 
-- `nonpower5_28` · line 1262 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_28` · line 1262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_28 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_28 k)
+A126326Powers.nonpower5_28 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_28 k)
 ```
 
-- `nonpower5_29` · line 1277 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_29` · line 1277 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_29 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_29 k)
+A126326Powers.nonpower5_29 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_29 k)
 ```
 
-- `nonpower7_0` · line 1291 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_0` · line 1291 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_0 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_0 k)
+A126326Powers.nonpower7_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_0 k)
 ```
 
-- `nonpower7_1` · line 1303 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_1` · line 1303 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_1 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_1 k)
+A126326Powers.nonpower7_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_1 k)
 ```
 
-- `nonpower7_2` · line 1312 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_2` · line 1312 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_2 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_2 k)
+A126326Powers.nonpower7_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_2 k)
 ```
 
-- `nonpower7_3` · line 1324 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_3` · line 1324 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_3 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_3 k)
+A126326Powers.nonpower7_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_3 k)
 ```
 
-- `nonpower7_4` · line 1333 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_4` · line 1333 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_4 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_4 k)
+A126326Powers.nonpower7_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_4 k)
 ```
 
-- `nonpower7_5` · line 1342 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_5` · line 1342 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_5 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_5 k)
+A126326Powers.nonpower7_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_5 k)
 ```
 
-- `nonpower7_6` · line 1351 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_6` · line 1351 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_6 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_6 k)
+A126326Powers.nonpower7_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_6 k)
 ```
 
-- `nonpower7_7` · line 1363 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_7` · line 1363 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_7 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_7 k)
+A126326Powers.nonpower7_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_7 k)
 ```
 
-- `nonpower7_8` · line 1372 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_8` · line 1372 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_8 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_8 k)
+A126326Powers.nonpower7_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_8 k)
 ```
 
-- `nonpower7_9` · line 1384 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_9` · line 1384 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_9 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_9 k)
+A126326Powers.nonpower7_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_9 k)
 ```
 
-- `nonpower7_10` · line 1393 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_10` · line 1393 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_10 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_10 k)
+A126326Powers.nonpower7_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_10 k)
 ```
 
-- `nonpower7_11` · line 1402 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_11` · line 1402 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_11 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_11 k)
+A126326Powers.nonpower7_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_11 k)
 ```
 
-- `nonpower7_12` · line 1411 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_12` · line 1411 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_12 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_12 k)
+A126326Powers.nonpower7_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_12 k)
 ```
 
-- `nonpower7_13` · line 1423 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_13` · line 1423 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_13 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_13 k)
+A126326Powers.nonpower7_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_13 k)
 ```
 
-- `nonpower7_14` · line 1432 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_14` · line 1432 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_14 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_14 k)
+A126326Powers.nonpower7_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_14 k)
 ```
 
-- `nonpower7_15` · line 1444 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_15` · line 1444 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_15 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_15 k)
+A126326Powers.nonpower7_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_15 k)
 ```
 
-- `nonpower7_16` · line 1453 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_16` · line 1453 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_16 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_16 k)
+A126326Powers.nonpower7_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_16 k)
 ```
 
-- `nonpower7_17` · line 1462 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_17` · line 1462 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_17 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_17 k)
+A126326Powers.nonpower7_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_17 k)
 ```
 
-- `nonpower7_18` · line 1471 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_18` · line 1471 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_18 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_18 k)
+A126326Powers.nonpower7_18 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_18 k)
 ```
 
-- `nonpower7_19` · line 1486 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_19` · line 1486 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_19 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_19 k)
+A126326Powers.nonpower7_19 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_19 k)
 ```
 
-- `nonpower7_20` · line 1495 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_20` · line 1495 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_20 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_20 k)
+A126326Powers.nonpower7_20 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_20 k)
 ```
 
-- `nonpower7_21` · line 1513 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_21` · line 1513 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_21 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_21 k)
+A126326Powers.nonpower7_21 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_21 k)
 ```
 
-- `nonpower7_22` · line 1522 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_22` · line 1522 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_22 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_22 k)
+A126326Powers.nonpower7_22 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_22 k)
 ```
 
-- `nonpower7_23` · line 1531 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_23` · line 1531 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_23 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_23 k)
+A126326Powers.nonpower7_23 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_23 k)
 ```
 
-- `nonpower7_24` · line 1540 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_24` · line 1540 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_24 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_24 k)
+A126326Powers.nonpower7_24 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_24 k)
 ```
 
-- `nonpower7_25` · line 1552 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_25` · line 1552 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_25 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_25 k)
+A126326Powers.nonpower7_25 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_25 k)
 ```
 
-- `nonpower7_26` · line 1561 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_26` · line 1561 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_26 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_26 k)
+A126326Powers.nonpower7_26 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_26 k)
 ```
 
-- `nonpower7_27` · line 1579 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_27` · line 1579 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_27 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_27 k)
+A126326Powers.nonpower7_27 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_27 k)
 ```
 
-- `nonpower7_28` · line 1588 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_28` · line 1588 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_28 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_28 k)
+A126326Powers.nonpower7_28 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_28 k)
 ```
 
-- `nonpower7_29` · line 1597 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_29` · line 1597 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_29 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_29 k)
+A126326Powers.nonpower7_29 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_29 k)
 ```
 
-- `nonpower7_30` · line 1606 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_30` · line 1606 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_30 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_30 k)
+A126326Powers.nonpower7_30 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_30 k)
 ```
 
-- `nonpower7_31` · line 1624 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_31` · line 1624 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_31 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_31 k)
+A126326Powers.nonpower7_31 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_31 k)
 ```
 
-- `nonpower7_32` · line 1633 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_32` · line 1633 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_32 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_32 k)
+A126326Powers.nonpower7_32 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_32 k)
 ```
 
-- `nonpower7_33` · line 1648 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_33` · line 1648 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_33 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_33 k)
+A126326Powers.nonpower7_33 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_33 k)
 ```
 
-- `nonpower7_34` · line 1657 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_34` · line 1657 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_34 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_34 k)
+A126326Powers.nonpower7_34 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_34 k)
 ```
 
-- `nonpower7_35` · line 1666 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_35` · line 1666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_35 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_35 k)
+A126326Powers.nonpower7_35 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_35 k)
 ```
 
-- `nonpower7_36` · line 1678 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_36` · line 1678 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_36 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_36 k)
+A126326Powers.nonpower7_36 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_36 k)
 ```
 
-- `nonpower7_37` · line 1690 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_37` · line 1690 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_37 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_37 k)
+A126326Powers.nonpower7_37 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_37 k)
 ```
 
-- `nonpower7_38` · line 1699 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_38` · line 1699 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_38 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_38 k)
+A126326Powers.nonpower7_38 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_38 k)
 ```
 
-- `nonpower7_39` · line 1711 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_39` · line 1711 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_39 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_39 k)
+A126326Powers.nonpower7_39 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_39 k)
 ```
 
-- `nonpower7_40` · line 1723 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_40` · line 1723 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_40 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_40 k)
+A126326Powers.nonpower7_40 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_40 k)
 ```
 
-- `nonpower7_41` · line 1741 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_41` · line 1741 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_41 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_41 k)
+A126326Powers.nonpower7_41 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_41 k)
 ```
 
-- `base_three` · line 1775 · unverified · axioms unavailable
+- `A126326Powers.base_three` · line 1775 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_three (v : State ℤ) : baseStep^[3] v = scale 2 (dStep v)
+A126326Powers.base_three (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[3] v = A126326Squares.scale 2 (A126326Powers.dStep v)
 ```
 
-- `d_scale` · line 1781 · unverified · axioms unavailable
+- `A126326Powers.d_scale` · line 1781 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_scale (a : ℤ) (v : State ℤ) : dStep (scale a v) = scale a (dStep v)
+A126326Powers.d_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.dStep (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.dStep v)
 ```
 
-- `blocks` · line 1787 · unverified · axioms unavailable
+- `A126326Powers.blocks` · line 1787 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem blocks (f g : State ℤ → State ℤ) (s : ℕ) (c : ℤ)
-    (hbase : ∀ v, f^[s] v = scale c (g v))
-    (hscale : ∀ a v, g (scale a v) = scale a (g v)) (k : ℕ) (v : State ℤ) :
-    f^[s*k] v = scale (c^k) (g^[k] v)
+A126326Powers.blocks (f g : A126326Squares.State ℤ → A126326Squares.State ℤ) (s : ℕ) (c : ℤ)
+  (hbase : ∀ (v : A126326Squares.State ℤ), f^[s] v = A126326Squares.scale c (g v))
+  (hscale : ∀ (a : ℤ) (v : A126326Squares.State ℤ), g (A126326Squares.scale a v) = A126326Squares.scale a (g v)) (k : ℕ)
+  (v : A126326Squares.State ℤ) : f^[s * k] v = A126326Squares.scale (c ^ k) (g^[k] v)
 ```
 
-- `d_three` · line 1797 · unverified · axioms unavailable
+- `A126326Powers.d_three` · line 1797 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_three (v : State ℤ) : dStep^[3] v = block3 v
+A126326Powers.d_three (v : A126326Squares.State ℤ) : A126326Powers.dStep^[3] v = A126326Powers.block3 v
 ```
 
-- `d_five` · line 1803 · unverified · axioms unavailable
+- `A126326Powers.d_five` · line 1803 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_five (v : State ℤ) : dStep^[5] v = block5 v
+A126326Powers.d_five (v : A126326Squares.State ℤ) : A126326Powers.dStep^[5] v = A126326Powers.block5 v
 ```
 
-- `base_nine` · line 1809 · unverified · axioms unavailable
+- `A126326Powers.base_nine` · line 1809 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_nine (v : State ℤ) : baseStep^[9] v = scale 8 (block3 v)
+A126326Powers.base_nine (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[9] v = A126326Squares.scale 8 (A126326Powers.block3 v)
 ```
 
-- `base_fifteen` · line 1813 · unverified · axioms unavailable
+- `A126326Powers.base_fifteen` · line 1813 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_fifteen (v : State ℤ) : baseStep^[15] v = scale 32 (block5 v)
+A126326Powers.base_fifteen (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[15] v = A126326Squares.scale 32 (A126326Powers.block5 v)
 ```
 
-- `block3_scale` · line 1817 · unverified · axioms unavailable
+- `A126326Powers.block3_scale` · line 1817 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block3_scale (a : ℤ) (v : State ℤ) : block3 (scale a v) = scale a (block3 v)
+A126326Powers.block3_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.block3 (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.block3 v)
 ```
 
-- `block5_scale` · line 1823 · unverified · axioms unavailable
+- `A126326Powers.block5_scale` · line 1823 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block5_scale (a : ℤ) (v : State ℤ) : block5 (scale a v) = scale a (block5 v)
+A126326Powers.block5_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.block5 (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.block5 v)
 ```
 
-- `observe3` · line 1831 · unverified · axioms unavailable
+- `A126326Powers.observe3` · line 1831 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe3 : Function.Semiconj (observe block3) block3 (step coeff3)
+A126326Powers.observe3 :
+  Function.Semiconj (A126326Powers.observe A126326Powers.block3) A126326Powers.block3
+    (A126326Powers.step A126326Powers.coeff3)
 ```
 
-- `observe5` · line 1838 · unverified · axioms unavailable
+- `A126326Powers.observe5` · line 1838 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe5 : Function.Semiconj (observe block5) block5 (step coeff5)
+A126326Powers.observe5 :
+  Function.Semiconj (A126326Powers.observe A126326Powers.block5) A126326Powers.block5
+    (A126326Powers.step A126326Powers.coeff5)
 ```
 
-- `first_blocks` · line 1845 · unverified · axioms unavailable
+- `A126326Powers.first_blocks` · line 1845 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_blocks (b : State ℤ → State ℤ) (c : State ℤ) (s : ℕ) (a : ℤ)
-    (hbase : ∀ v, baseStep^[s] v = scale a (b v))
-    (hscale : ∀ a v, b (scale a v) = scale a (b v))
-    (hobs : Function.Semiconj (observe b) b (step c)) (k : ℕ) (v : State ℤ) :
-    (baseStep^[s*k] v).1 = a^k*value c (observe b v) k
+A126326Powers.first_blocks (b : A126326Squares.State ℤ → A126326Squares.State ℤ) (c : A126326Squares.State ℤ) (s : ℕ)
+  (a : ℤ) (hbase : ∀ (v : A126326Squares.State ℤ), A126326Squares.baseStep^[s] v = A126326Squares.scale a (b v))
+  (hscale : ∀ (a : ℤ) (v : A126326Squares.State ℤ), b (A126326Squares.scale a v) = A126326Squares.scale a (b v))
+  (hobs : Function.Semiconj (A126326Powers.observe b) b (A126326Powers.step c)) (k : ℕ) (v : A126326Squares.State ℤ) :
+  (A126326Squares.baseStep^[s * k] v).1 = a ^ k * A126326Powers.value c (A126326Powers.observe b v) k
 ```
 
-- `tail_blocks3` · line 1855 · unverified · axioms unavailable
+- `A126326Powers.tail_blocks3` · line 1855 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks3 (r k : ℕ) :
-    tail (r+18*k) = 8^k*value coeff3 (observe block3 (tailSeed r)) k
+A126326Powers.tail_blocks3 (r k : ℕ) :
+  A126326Squares.tail (r + 18 * k) =
+    8 ^ k *
+      A126326Powers.value A126326Powers.coeff3 (A126326Powers.observe A126326Powers.block3 (A126326Squares.tailSeed r))
+        k
 ```
 
-- `tail_blocks5` · line 1862 · unverified · axioms unavailable
+- `A126326Powers.tail_blocks5` · line 1862 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks5 (r k : ℕ) :
-    tail (r+30*k) = 32^k*value coeff5 (observe block5 (tailSeed r)) k
+A126326Powers.tail_blocks5 (r k : ℕ) :
+  A126326Squares.tail (r + 30 * k) =
+    32 ^ k *
+      A126326Powers.value A126326Powers.coeff5 (A126326Powers.observe A126326Powers.block5 (A126326Squares.tailSeed r))
+        k
 ```
 
-- `d_seven` · line 1875 · unverified · axioms unavailable
+- `A126326Powers.d_seven` · line 1875 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_seven (v : State ℤ) : dStep^[7] v = block7 v
+A126326Powers.d_seven (v : A126326Squares.State ℤ) : A126326Powers.dStep^[7] v = A126326Powers.block7 v
 ```
 
-- `base_twentyone` · line 1881 · unverified · axioms unavailable
+- `A126326Powers.base_twentyone` · line 1881 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_twentyone (v : State ℤ) : baseStep^[21] v = scale 128 (block7 v)
+A126326Powers.base_twentyone (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[21] v = A126326Squares.scale 128 (A126326Powers.block7 v)
 ```
 
-- `block7_scale` · line 1885 · unverified · axioms unavailable
+- `A126326Powers.block7_scale` · line 1885 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block7_scale (a : ℤ) (v : State ℤ) : block7 (scale a v) = scale a (block7 v)
+A126326Powers.block7_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.block7 (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.block7 v)
 ```
 
-- `observe7` · line 1891 · unverified · axioms unavailable
+- `A126326Powers.observe7` · line 1891 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe7 : Function.Semiconj (observe block7) block7 (step coeff7)
+A126326Powers.observe7 :
+  Function.Semiconj (A126326Powers.observe A126326Powers.block7) A126326Powers.block7
+    (A126326Powers.step A126326Powers.coeff7)
 ```
 
-- `tail_blocks7` · line 1898 · unverified · axioms unavailable
+- `A126326Powers.tail_blocks7` · line 1898 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks7 (r k : ℕ) :
-    tail (r+42*k) = 128^k*value coeff7 (observe block7 (tailSeed r)) k
+A126326Powers.tail_blocks7 (r k : ℕ) :
+  A126326Squares.tail (r + 42 * k) =
+    128 ^ k *
+      A126326Powers.value A126326Powers.coeff7 (A126326Powers.observe A126326Powers.block7 (A126326Squares.tailSeed r))
+        k
 ```
 
-- `pow_comm` · line 1909 · unverified · axioms unavailable
+- `A126326Powers.pow_comm` · line 1909 · verified · axioms `propext`
 
 ```lean
-theorem pow_comm (q k : ℕ) : ((2:ℤ)^q)^k = ((2:ℤ)^k)^q
+A126326Powers.pow_comm (q k : ℕ) : (2 ^ q) ^ k = (2 ^ k) ^ q
 ```
 
-- `nonpower_tail_residue3` · line 1912 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail_residue3` · line 1912 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail_residue3 (r : Fin 18) (k : ℕ) : ¬ IsPower 3 (tail (r.val+18*k))
+A126326Powers.nonpower_tail_residue3 (r : Fin 18) (k : ℕ) : ¬A126326Powers.IsPower 3 (A126326Squares.tail (↑r + 18 * k))
 ```
 
-- `nonpower_tail3` · line 1953 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail3` · line 1953 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail3 (n : ℕ) : ¬ IsPower 3 (tail n)
+A126326Powers.nonpower_tail3 (n : ℕ) : ¬A126326Powers.IsPower 3 (A126326Squares.tail n)
 ```
 
-- `tail_ne_power_multiple3` · line 1957 · unverified · axioms unavailable
+- `A126326Powers.tail_ne_power_multiple3` · line 1957 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_power_multiple3 (n k : ℕ) (x : ℤ) : tail n ≠ x^(3*k)
+A126326Powers.tail_ne_power_multiple3 (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (3 * k)
 ```
 
-- `nonpower_tail_residue5` · line 1963 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail_residue5` · line 1963 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail_residue5 (r : Fin 30) (k : ℕ) : ¬ IsPower 5 (tail (r.val+30*k))
+A126326Powers.nonpower_tail_residue5 (r : Fin 30) (k : ℕ) : ¬A126326Powers.IsPower 5 (A126326Squares.tail (↑r + 30 * k))
 ```
 
-- `nonpower_tail5` · line 2028 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail5` · line 2028 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail5 (n : ℕ) : ¬ IsPower 5 (tail n)
+A126326Powers.nonpower_tail5 (n : ℕ) : ¬A126326Powers.IsPower 5 (A126326Squares.tail n)
 ```
 
-- `tail_ne_power_multiple5` · line 2032 · unverified · axioms unavailable
+- `A126326Powers.tail_ne_power_multiple5` · line 2032 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_power_multiple5 (n k : ℕ) (x : ℤ) : tail n ≠ x^(5*k)
+A126326Powers.tail_ne_power_multiple5 (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (5 * k)
 ```
 
-- `nonpower_tail_residue7` · line 2038 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail_residue7` · line 2038 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail_residue7 (r : Fin 42) (k : ℕ) : ¬ IsPower 7 (tail (r.val+42*k))
+A126326Powers.nonpower_tail_residue7 (r : Fin 42) (k : ℕ) : ¬A126326Powers.IsPower 7 (A126326Squares.tail (↑r + 42 * k))
 ```
 
-- `nonpower_tail7` · line 2127 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail7` · line 2127 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail7 (n : ℕ) : ¬ IsPower 7 (tail n)
+A126326Powers.nonpower_tail7 (n : ℕ) : ¬A126326Powers.IsPower 7 (A126326Squares.tail n)
 ```
 
-- `tail_ne_power_multiple7` · line 2131 · unverified · axioms unavailable
+- `A126326Powers.tail_ne_power_multiple7` · line 2131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_power_multiple7 (n k : ℕ) (x : ℤ) : tail n ≠ x^(7*k)
+A126326Powers.tail_ne_power_multiple7 (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (7 * k)
 ```
 
-- `power_exponent_coprime` · line 2141 · unverified · axioms unavailable
+- `A126326Powers.power_exponent_coprime` · line 2141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_exponent_coprime (n k : ℕ) (x : ℤ)
-    (h : A126326Squares.tail n = x^k) : k.Coprime 210
+A126326Powers.power_exponent_coprime (n k : ℕ) (x : ℤ) (h : A126326Squares.tail n = x ^ k) : k.Coprime 210
 ```
-
-### [`Definitions.lean`](lean/unverified/Definitions.lean)
-
-**unverified — fails.**
 
-First error
+### [`Definitions.lean`](lean/Definitions.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.
 
@@ -2458,1636 +2604,1716 @@ theorem example_subset_sums (z : ℤ) : sumReach exampleSet z ↔ pattern 40 exa
 theorem example_candidate_is_power : OMA.S_oeis_a126326.Covered [1,2,5,6,11,15] 36
 ```
 
-### [`Fast30.lean`](lean/unverified/Fast30.lean)
+### [`Fast30.lean`](lean/Fast30.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `A126326Certificate.in_insertInterval` · line 65 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `in_insertInterval` · line 65 · unverified · axioms unavailable
-
 ```lean
-theorem in_insertInterval (a b n : ℕ) (xs : List (ℕ × ℕ)) :
-    InIntervals n (insertInterval a b xs) ↔ (a ≤ n ∧ n ≤ b) ∨ InIntervals n xs
+A126326Certificate.in_insertInterval (a b n : ℕ) (xs : List (ℕ × ℕ)) :
+  A126326Certificate.InIntervals n (A126326Certificate.insertInterval a b xs) ↔
+    a ≤ n ∧ n ≤ b ∨ A126326Certificate.InIntervals n xs
 ```
 
-- `in_unionIntervals` · line 83 · unverified · axioms unavailable
+- `A126326Certificate.in_unionIntervals` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_unionIntervals (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (unionIntervals xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_unionIntervals (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.unionIntervals xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_append` · line 100 · unverified · axioms unavailable
+- `A126326Certificate.in_append` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_append (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (xs++ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_append (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (xs ++ ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_mergeSorted` · line 109 · unverified · axioms unavailable
+- `A126326Certificate.in_mergeSorted` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_mergeSorted (fuel : ℕ) (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (mergeSorted fuel xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_mergeSorted (fuel : ℕ) (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.mergeSorted fuel xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_unionFast` · line 129 · unverified · axioms unavailable
+- `A126326Certificate.in_unionFast` · line 129 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_unionFast (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (unionFast xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_unionFast (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.unionFast xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_shiftIntervals` · line 135 · unverified · axioms unavailable
+- `A126326Certificate.in_shiftIntervals` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_shiftIntervals (x n : ℕ) (xs : List (ℕ × ℕ)) :
-    InIntervals n (shiftIntervals x xs) ↔ x ≤ n ∧ InIntervals (n-x) xs
+A126326Certificate.in_shiftIntervals (x n : ℕ) (xs : List (ℕ × ℕ)) :
+  A126326Certificate.InIntervals n (A126326Certificate.shiftIntervals x xs) ↔
+    x ≤ n ∧ A126326Certificate.InIntervals (n - x) xs
 ```
 
-- `sumReach_insert` · line 147 · unverified · axioms unavailable
+- `A126326Certificate.sumReach_insert` · line 147 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sumReach_insert (S : Finset ℕ) (x n : ℕ) (hx : x ∉ S) :
-    SumReach (insert x S) n ↔ SumReach S n ∨ (x ≤ n ∧ SumReach S (n-x))
+A126326Certificate.sumReach_insert (S : Finset ℕ) (x n : ℕ) (hx : x ∉ S) :
+  A126326Certificate.SumReach (insert x S) n ↔
+    A126326Certificate.SumReach S n ∨ x ≤ n ∧ A126326Certificate.SumReach S (n - x)
 ```
 
-- `interval_step` · line 163 · unverified · axioms unavailable
+- `A126326Certificate.interval_step` · line 163 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem interval_step (S : Finset ℕ) (xs : List (ℕ × ℕ))
-    (hS : ∀ n, SumReach S n ↔ InIntervals n xs) (x : ℕ) (hx : x ∉ S) :
-    ∀ n, SumReach (insert x S) n ↔
-      InIntervals n (unionFast xs (shiftIntervals x xs))
+A126326Certificate.interval_step (S : Finset ℕ) (xs : List (ℕ × ℕ))
+  (hS : ∀ (n : ℕ), A126326Certificate.SumReach S n ↔ A126326Certificate.InIntervals n xs) (x : ℕ) (hx : x ∉ S) (n : ℕ) :
+  A126326Certificate.SumReach (insert x S) n ↔
+    A126326Certificate.InIntervals n (A126326Certificate.unionFast xs (A126326Certificate.shiftIntervals x xs))
 ```
 
-- `product_ne_of_divisors_bound` · line 176 · unverified · axioms unavailable
+- `A126326Certificate.product_ne_of_divisors_bound` · line 176 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem product_ne_of_divisors_bound (L : List ℕ) (n : ℕ)
-    (hpos : ∀ x ∈ L, 0 < x) (hbound : ∏ x ∈ divisorsIn L n, x < n) :
-    ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n
+A126326Certificate.product_ne_of_divisors_bound (L : List ℕ) (n : ℕ) (hpos : ∀ x ∈ L, 0 < x)
+  (hbound : ∏ x ∈ A126326Certificate.divisorsIn L n, x < n) (S : Finset ℕ) : S ⊆ L.toFinset → ∏ x ∈ S, x ≠ n
 ```
 
-- `power_ne_of_divMaxPow` · line 192 · unverified · axioms unavailable
+- `A126326Certificate.power_ne_of_divMaxPow` · line 192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_ne_of_divMaxPow (L : List ℕ) (n : ℕ)
-    (hpos : ∀ x ∈ L, 0 < x) (hrem : ∀ x ∈ L, n.divMaxPow x ≠ 1) :
-    ∀ x ∈ L, ∀ k : ℕ, x ^ k ≠ n
+A126326Certificate.power_ne_of_divMaxPow (L : List ℕ) (n : ℕ) (hpos : ∀ x ∈ L, 0 < x)
+  (hrem : ∀ x ∈ L, n.divMaxPow x ≠ 1) (x : ℕ) : x ∈ L → ∀ (k : ℕ), x ^ k ≠ n
 ```
 
-- `cover_of_sumReach` · line 199 · unverified · axioms unavailable
+- `A126326Certificate.cover_of_sumReach` · line 199 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cover_of_sumReach (L : List ℕ) (n : ℕ) (hn : 0 < n)
-    (h : SumReach L.toFinset n) : Covered L n
+A126326Certificate.cover_of_sumReach (L : List ℕ) (n : ℕ) (hn : 0 < n) (h : A126326Certificate.SumReach L.toFinset n) :
+  OMA.S_oeis_a126326.Covered L n
 ```
 
-- `cover_product` · line 208 · unverified · axioms unavailable
+- `A126326Certificate.cover_product` · line 208 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cover_product (L : List ℕ) (S : Finset ℕ) (n : ℕ)
-    (hs : S ⊆ L.toFinset) (hne : S.Nonempty) (he : ∏ x ∈ S, x = n) :
-    Covered L n
+A126326Certificate.cover_product (L : List ℕ) (S : Finset ℕ) (n : ℕ) (hs : S ⊆ L.toFinset) (hne : S.Nonempty)
+  (he : ∏ x ∈ S, x = n) : OMA.S_oeis_a126326.Covered L n
 ```
 
-- `next_eq` · line 212 · unverified · axioms unavailable
+- `A126326Certificate.next_eq` · line 212 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_eq (L : List ℕ) (n : ℕ) (hn : 0 < n)
-    (hnot : ¬ Covered L n) (hbelow : ∀ m, 0 < m → m < n → Covered L m) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_eq (L : List ℕ) (n : ℕ) (hn : 0 < n) (hnot : ¬OMA.S_oeis_a126326.Covered L n)
+  (hbelow : ∀ (m : ℕ), 0 < m → m < n → OMA.S_oeis_a126326.Covered L m) : OMA.S_oeis_a126326.next L = n
 ```
 
-- `next_eq_of_intervals` · line 221 · unverified · axioms unavailable
+- `A126326Certificate.next_eq_of_intervals` · line 221 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_eq_of_intervals (L : List ℕ) (xs : List (ℕ × ℕ)) (n : ℕ)
-    (hS : ∀ m, SumReach L.toFinset m ↔ InIntervals m xs)
-    (hn : 0 < n) (hmiss : ¬InIntervals n xs)
-    (hprod : ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n)
-    (hpow : ∀ x ∈ L, ∀ k : ℕ, x^k ≠ n)
-    (hbelow : ∀ m, 0 < m → m < n → ¬ InIntervals m xs → Covered L m) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_eq_of_intervals (L : List ℕ) (xs : List (ℕ × ℕ)) (n : ℕ)
+  (hS : ∀ (m : ℕ), A126326Certificate.SumReach L.toFinset m ↔ A126326Certificate.InIntervals m xs) (hn : 0 < n)
+  (hmiss : ¬A126326Certificate.InIntervals n xs) (hprod : ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n)
+  (hpow : ∀ x ∈ L, ∀ (k : ℕ), x ^ k ≠ n)
+  (hbelow : ∀ (m : ℕ), 0 < m → m < n → ¬A126326Certificate.InIntervals m xs → OMA.S_oeis_a126326.Covered L m) :
+  OMA.S_oeis_a126326.next L = n
 ```
 
-- `in_singletonIntervals` · line 241 · unverified · axioms unavailable
+- `A126326Certificate.in_singletonIntervals` · line 241 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_singletonIntervals (G : List ℕ) (n : ℕ) :
-    InIntervals n (singletonIntervals G) ↔ n ∈ G
+A126326Certificate.in_singletonIntervals (G : List ℕ) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.singletonIntervals G) ↔ n ∈ G
 ```
 
-- `mem_gap_of_fillsBelow` · line 259 · unverified · axioms unavailable
+- `A126326Certificate.mem_gap_of_fillsBelow` · line 259 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mem_gap_of_fillsBelow (xs : List (ℕ × ℕ)) (G : List ℕ) (n m : ℕ)
-    (h : fillsBelow xs G n) (hm : m < n) (hnot : ¬InIntervals m xs) : m ∈ G
+A126326Certificate.mem_gap_of_fillsBelow (xs : List (ℕ × ℕ)) (G : List ℕ) (n m : ℕ)
+  (h : A126326Certificate.fillsBelow xs G n) (hm : m < n) (hnot : ¬A126326Certificate.InIntervals m xs) : m ∈ G
 ```
 
-- `simpleGap_covered` · line 281 · unverified · axioms unavailable
+- `A126326Certificate.simpleGap_covered` · line 281 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem simpleGap_covered (L : List ℕ) (n : ℕ) (h : simpleGap L n) : Covered L n
+A126326Certificate.simpleGap_covered (L : List ℕ) (n : ℕ) (h : A126326Certificate.simpleGap L n) :
+  OMA.S_oeis_a126326.Covered L n
 ```
 
-- `product_ne_of_subsets` · line 293 · unverified · axioms unavailable
+- `A126326Certificate.product_ne_of_subsets` · line 293 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem product_ne_of_subsets (L : List ℕ) (n : ℕ)
-    (h : ∀ S ∈ (divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n) :
-    ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n
+A126326Certificate.product_ne_of_subsets (L : List ℕ) (n : ℕ)
+  (h : ∀ S ∈ (A126326Certificate.divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n) (S : Finset ℕ) :
+  S ⊆ L.toFinset → ∏ x ∈ S, x ≠ n
 ```
 
-- `stripCheck_pow` · line 308 · unverified · axioms unavailable
+- `A126326Certificate.stripCheck_pow` · line 308 · verified · axioms `propext`
 
 ```lean
-theorem stripCheck_pow (fuel b k : ℕ) (hb : 0 < b) : stripCheck fuel b (b^k) = false
+A126326Certificate.stripCheck_pow (fuel b k : ℕ) (hb : 0 < b) : A126326Certificate.stripCheck fuel b (b ^ k) = false
 ```
 
-- `power_ne_of_stripCheck` · line 321 · unverified · axioms unavailable
+- `A126326Certificate.power_ne_of_stripCheck` · line 321 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem power_ne_of_stripCheck (L : List ℕ) (n fuel : ℕ) (hn : 1 < n)
-    (hpos : ∀ x ∈ L, 0 < x)
-    (hcheck : ∀ x ∈ L, x = 1 ∨ stripCheck fuel x n = true) :
-    ∀ x ∈ L, ∀ k : ℕ, x^k ≠ n
+A126326Certificate.power_ne_of_stripCheck (L : List ℕ) (n fuel : ℕ) (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x)
+  (hcheck : ∀ x ∈ L, x = 1 ∨ A126326Certificate.stripCheck fuel x n = true) (x : ℕ) : x ∈ L → ∀ (k : ℕ), x ^ k ≠ n
 ```
 
-- `next_cert` · line 332 · unverified · axioms unavailable
+- `A126326Certificate.next_cert` · line 332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_cert (L : List ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
-    (hS : ∀ m, SumReach L.toFinset m ↔ InIntervals m xs)
-    (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬InIntervals n xs)
-    (hprod : ∀ S ∈ (divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n)
-    (hpow : ∀ x ∈ L, x = 1 ∨ stripCheck (Nat.log2 n + 1) x n = true)
-    (hgaps : ∀ g ∈ G, simpleGap L g) (hfill : fillsBelow xs G n) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_cert (L : List ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
+  (hS : ∀ (m : ℕ), A126326Certificate.SumReach L.toFinset m ↔ A126326Certificate.InIntervals m xs) (hn : 1 < n)
+  (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬A126326Certificate.InIntervals n xs)
+  (hprod : ∀ S ∈ (A126326Certificate.divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n)
+  (hpow : ∀ x ∈ L, x = 1 ∨ A126326Certificate.stripCheck (n.log2 + 1) x n = true)
+  (hgaps : ∀ g ∈ G, A126326Certificate.simpleGap L g) (hfill : A126326Certificate.fillsBelow xs G n) :
+  OMA.S_oeis_a126326.next L = n
 ```
 
-- `intervals_initial` · line 344 · unverified · axioms unavailable
+- `A126326Certificate.intervals_initial` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem intervals_initial : ∀ m, SumReach ([1] : List ℕ).toFinset m ↔
-    InIntervals m [(0,1)]
+A126326Certificate.intervals_initial (m : ℕ) :
+  A126326Certificate.SumReach [1].toFinset m ↔ A126326Certificate.InIntervals m [(0, 1)]
 ```
 
-- `listSet_eq` · line 356 · unverified · axioms unavailable
+- `A126326Certificate.listSet_eq` · line 356 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem listSet_eq (L : List ℕ) (h : L.Nodup) : listSet L h = L.toFinset
+A126326Certificate.listSet_eq (L : List ℕ) (h : L.Nodup) : A126326Certificate.listSet L h = L.toFinset
 ```
 
-- `simpleGap_mono` · line 360 · unverified · axioms unavailable
+- `A126326Certificate.simpleGap_mono` · line 360 · verified · axioms none
 
 ```lean
-theorem simpleGap_mono (L M : List ℕ) (hsub : ∀ x ∈ L, x ∈ M) (n : ℕ)
-    (h : simpleGap L n) : simpleGap M n
+A126326Certificate.simpleGap_mono (L M : List ℕ) (hsub : ∀ x ∈ L, x ∈ M) (n : ℕ)
+  (h : A126326Certificate.simpleGap L n) : A126326Certificate.simpleGap M n
 ```
 
-- `next_cert_set` · line 367 · unverified · axioms unavailable
+- `A126326Certificate.next_cert_set` · line 367 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_cert_set (L : List ℕ) (S : Finset ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
-    (heq : S = L.toFinset) (hS : ∀ m, SumReach S m ↔ InIntervals m xs)
-    (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬InIntervals n xs)
-    (hprod : ∀ T ∈ (S.filter (fun x => x ∣ n)).powerset, ∏ x ∈ T, x ≠ n)
-    (hpow : ∀ x ∈ L, x = 1 ∨ stripCheck (Nat.log2 n + 1) x n = true)
-    (hgaps : ∀ g ∈ G, simpleGap L g) (hfill : fillsBelow xs G n) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_cert_set (L : List ℕ) (S : Finset ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
+  (heq : S = L.toFinset) (hS : ∀ (m : ℕ), A126326Certificate.SumReach S m ↔ A126326Certificate.InIntervals m xs)
+  (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬A126326Certificate.InIntervals n xs)
+  (hprod : ∀ T ∈ {x ∈ S | x ∣ n}.powerset, ∏ x ∈ T, x ≠ n)
+  (hpow : ∀ x ∈ L, x = 1 ∨ A126326Certificate.stripCheck (n.log2 + 1) x n = true)
+  (hgaps : ∀ g ∈ G, A126326Certificate.simpleGap L g) (hfill : A126326Certificate.fillsBelow xs G n) :
+  OMA.S_oeis_a126326.next L = n
 ```
 
-- `nd1` · line 385 · unverified · axioms unavailable
+- `A126326Certificate.nd1` · line 385 · verified · axioms none
 
 ```lean
-theorem nd1 : prefix1.Nodup
+A126326Certificate.nd1 : A126326Certificate.prefix1.Nodup
 ```
 
-- `set_eq1` · line 387 · unverified · axioms unavailable
+- `A126326Certificate.set_eq1` · line 387 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq1 : set1 = prefix1.toFinset
+A126326Certificate.set_eq1 : A126326Certificate.set1 = A126326Certificate.prefix1.toFinset
 ```
 
-- `sums1` · line 389 · unverified · axioms unavailable
+- `A126326Certificate.sums1` · line 389 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums1 : ∀ m, SumReach set1 m ↔ InIntervals m intervals1
+A126326Certificate.sums1 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set1 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals1
 ```
 
-- `terms1` · line 392 · unverified · axioms unavailable
+- `A126326Certificate.terms1` · line 392 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms1 : terms 0 = prefix1
+A126326Certificate.terms1 : OMA.S_oeis_a126326.terms 0 = A126326Certificate.prefix1
 ```
 
-- `value1` · line 393 · unverified · axioms unavailable
+- `A126326Certificate.value1` · line 393 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value1 : a 1 = 1
+A126326Certificate.value1 : OMA.S_oeis_a126326.a 1 = 1
 ```
 
-- `nd2` · line 396 · unverified · axioms unavailable
+- `A126326Certificate.nd2` · line 396 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd2 : prefix2.Nodup
+A126326Certificate.nd2 : A126326Certificate.prefix2.Nodup
 ```
 
-- `set_eq2` · line 399 · unverified · axioms unavailable
+- `A126326Certificate.set_eq2` · line 399 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq2 : set2 = prefix2.toFinset
+A126326Certificate.set_eq2 : A126326Certificate.set2 = A126326Certificate.prefix2.toFinset
 ```
 
-- `sub2` · line 400 · unverified · axioms unavailable
+- `A126326Certificate.sub2` · line 400 · verified · axioms none
 
 ```lean
-theorem sub2 : ∀ x ∈ prefix1, x ∈ prefix2
+A126326Certificate.sub2 (x : ℕ) : x ∈ A126326Certificate.prefix1 → x ∈ A126326Certificate.prefix2
 ```
 
-- `gaps2` · line 405 · unverified · axioms unavailable
+- `A126326Certificate.gaps2` · line 405 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps2 : ∀ g ∈ ([] : List ℕ), simpleGap prefix1 g
+A126326Certificate.gaps2 (g : ℕ) : g ∈ [] → A126326Certificate.simpleGap A126326Certificate.prefix1 g
 ```
 
-- `next2` · line 408 · unverified · axioms unavailable
+- `A126326Certificate.next2` · line 408 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next2 : OMA.S_oeis_a126326.next prefix1 = 2
+A126326Certificate.next2 : OMA.S_oeis_a126326.next A126326Certificate.prefix1 = 2
 ```
 
-- `terms2` · line 412 · unverified · axioms unavailable
+- `A126326Certificate.terms2` · line 412 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms2 : terms 1 = prefix2
+A126326Certificate.terms2 : OMA.S_oeis_a126326.terms 1 = A126326Certificate.prefix2
 ```
 
-- `value2` · line 416 · unverified · axioms unavailable
+- `A126326Certificate.value2` · line 416 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value2 : a 2 = 2
+A126326Certificate.value2 : OMA.S_oeis_a126326.a 2 = 2
 ```
 
-- `sums2` · line 420 · unverified · axioms unavailable
+- `A126326Certificate.sums2` · line 420 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums2 : ∀ m, SumReach set2 m ↔ InIntervals m intervals2
+A126326Certificate.sums2 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set2 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals2
 ```
 
-- `nd3` · line 431 · unverified · axioms unavailable
+- `A126326Certificate.nd3` · line 431 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd3 : prefix3.Nodup
+A126326Certificate.nd3 : A126326Certificate.prefix3.Nodup
 ```
 
-- `set_eq3` · line 434 · unverified · axioms unavailable
+- `A126326Certificate.set_eq3` · line 434 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq3 : set3 = prefix3.toFinset
+A126326Certificate.set_eq3 : A126326Certificate.set3 = A126326Certificate.prefix3.toFinset
 ```
 
-- `sub3` · line 435 · unverified · axioms unavailable
+- `A126326Certificate.sub3` · line 435 · verified · axioms none
 
 ```lean
-theorem sub3 : ∀ x ∈ prefix2, x ∈ prefix3
+A126326Certificate.sub3 (x : ℕ) : x ∈ A126326Certificate.prefix2 → x ∈ A126326Certificate.prefix3
 ```
 
-- `gaps3` · line 440 · unverified · axioms unavailable
+- `A126326Certificate.gaps3` · line 440 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps3 : ∀ g ∈ ([4] : List ℕ), simpleGap prefix2 g
+A126326Certificate.gaps3 (g : ℕ) : g ∈ [4] → A126326Certificate.simpleGap A126326Certificate.prefix2 g
 ```
 
-- `next3` · line 449 · unverified · axioms unavailable
+- `A126326Certificate.next3` · line 449 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next3 : OMA.S_oeis_a126326.next prefix2 = 5
+A126326Certificate.next3 : OMA.S_oeis_a126326.next A126326Certificate.prefix2 = 5
 ```
 
-- `terms3` · line 453 · unverified · axioms unavailable
+- `A126326Certificate.terms3` · line 453 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms3 : terms 2 = prefix3
+A126326Certificate.terms3 : OMA.S_oeis_a126326.terms 2 = A126326Certificate.prefix3
 ```
 
-- `value3` · line 457 · unverified · axioms unavailable
+- `A126326Certificate.value3` · line 457 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value3 : a 3 = 5
+A126326Certificate.value3 : OMA.S_oeis_a126326.a 3 = 5
 ```
 
-- `sums3` · line 461 · unverified · axioms unavailable
+- `A126326Certificate.sums3` · line 461 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums3 : ∀ m, SumReach set3 m ↔ InIntervals m intervals3
+A126326Certificate.sums3 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set3 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals3
 ```
 
-- `nd4` · line 472 · unverified · axioms unavailable
+- `A126326Certificate.nd4` · line 472 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd4 : prefix4.Nodup
+A126326Certificate.nd4 : A126326Certificate.prefix4.Nodup
 ```
 
-- `set_eq4` · line 475 · unverified · axioms unavailable
+- `A126326Certificate.set_eq4` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq4 : set4 = prefix4.toFinset
+A126326Certificate.set_eq4 : A126326Certificate.set4 = A126326Certificate.prefix4.toFinset
 ```
 
-- `sub4` · line 476 · unverified · axioms unavailable
+- `A126326Certificate.sub4` · line 476 · verified · axioms none
 
 ```lean
-theorem sub4 : ∀ x ∈ prefix3, x ∈ prefix4
+A126326Certificate.sub4 (x : ℕ) : x ∈ A126326Certificate.prefix3 → x ∈ A126326Certificate.prefix4
 ```
 
-- `gaps4` · line 481 · unverified · axioms unavailable
+- `A126326Certificate.gaps4` · line 481 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps4 : ∀ g ∈ ([4] : List ℕ), simpleGap prefix3 g
+A126326Certificate.gaps4 (g : ℕ) : g ∈ [4] → A126326Certificate.simpleGap A126326Certificate.prefix3 g
 ```
 
-- `next4` · line 484 · unverified · axioms unavailable
+- `A126326Certificate.next4` · line 484 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next4 : OMA.S_oeis_a126326.next prefix3 = 9
+A126326Certificate.next4 : OMA.S_oeis_a126326.next A126326Certificate.prefix3 = 9
 ```
 
-- `terms4` · line 488 · unverified · axioms unavailable
+- `A126326Certificate.terms4` · line 488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms4 : terms 3 = prefix4
+A126326Certificate.terms4 : OMA.S_oeis_a126326.terms 3 = A126326Certificate.prefix4
 ```
 
-- `value4` · line 492 · unverified · axioms unavailable
+- `A126326Certificate.value4` · line 492 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value4 : a 4 = 9
+A126326Certificate.value4 : OMA.S_oeis_a126326.a 4 = 9
 ```
 
-- `sums4` · line 496 · unverified · axioms unavailable
+- `A126326Certificate.sums4` · line 496 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums4 : ∀ m, SumReach set4 m ↔ InIntervals m intervals4
+A126326Certificate.sums4 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set4 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals4
 ```
 
-- `nd5` · line 507 · unverified · axioms unavailable
+- `A126326Certificate.nd5` · line 507 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd5 : prefix5.Nodup
+A126326Certificate.nd5 : A126326Certificate.prefix5.Nodup
 ```
 
-- `set_eq5` · line 510 · unverified · axioms unavailable
+- `A126326Certificate.set_eq5` · line 510 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq5 : set5 = prefix5.toFinset
+A126326Certificate.set_eq5 : A126326Certificate.set5 = A126326Certificate.prefix5.toFinset
 ```
 
-- `sub5` · line 511 · unverified · axioms unavailable
+- `A126326Certificate.sub5` · line 511 · verified · axioms none
 
 ```lean
-theorem sub5 : ∀ x ∈ prefix4, x ∈ prefix5
+A126326Certificate.sub5 (x : ℕ) : x ∈ A126326Certificate.prefix4 → x ∈ A126326Certificate.prefix5
 ```
 
-- `gaps5` · line 516 · unverified · axioms unavailable
+- `A126326Certificate.gaps5` · line 516 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps5 : ∀ g ∈ ([4] : List ℕ), simpleGap prefix4 g
+A126326Certificate.gaps5 (g : ℕ) : g ∈ [4] → A126326Certificate.simpleGap A126326Certificate.prefix4 g
 ```
 
-- `next5` · line 519 · unverified · axioms unavailable
+- `A126326Certificate.next5` · line 519 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next5 : OMA.S_oeis_a126326.next prefix4 = 13
+A126326Certificate.next5 : OMA.S_oeis_a126326.next A126326Certificate.prefix4 = 13
 ```
 
-- `terms5` · line 523 · unverified · axioms unavailable
+- `A126326Certificate.terms5` · line 523 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms5 : terms 4 = prefix5
+A126326Certificate.terms5 : OMA.S_oeis_a126326.terms 4 = A126326Certificate.prefix5
 ```
 
-- `value5` · line 527 · unverified · axioms unavailable
+- `A126326Certificate.value5` · line 527 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value5 : a 5 = 13
+A126326Certificate.value5 : OMA.S_oeis_a126326.a 5 = 13
 ```
 
-- `sums5` · line 531 · unverified · axioms unavailable
+- `A126326Certificate.sums5` · line 531 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums5 : ∀ m, SumReach set5 m ↔ InIntervals m intervals5
+A126326Certificate.sums5 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set5 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals5
 ```
 
-- `nd6` · line 542 · unverified · axioms unavailable
+- `A126326Certificate.nd6` · line 542 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd6 : prefix6.Nodup
+A126326Certificate.nd6 : A126326Certificate.prefix6.Nodup
 ```
 
-- `set_eq6` · line 545 · unverified · axioms unavailable
+- `A126326Certificate.set_eq6` · line 545 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq6 : set6 = prefix6.toFinset
+A126326Certificate.set_eq6 : A126326Certificate.set6 = A126326Certificate.prefix6.toFinset
 ```
 
-- `sub6` · line 546 · unverified · axioms unavailable
+- `A126326Certificate.sub6` · line 546 · verified · axioms none
 
 ```lean
-theorem sub6 : ∀ x ∈ prefix5, x ∈ prefix6
+A126326Certificate.sub6 (x : ℕ) : x ∈ A126326Certificate.prefix5 → x ∈ A126326Certificate.prefix6
 ```
 
-- `gaps6` · line 551 · unverified · axioms unavailable
+- `A126326Certificate.gaps6` · line 551 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps6 : ∀ g ∈ ([4,26] : List ℕ), simpleGap prefix5 g
+A126326Certificate.gaps6 (g : ℕ) : g ∈ [4, 26] → A126326Certificate.simpleGap A126326Certificate.prefix5 g
 ```
 
-- `next6` · line 560 · unverified · axioms unavailable
+- `A126326Certificate.next6` · line 560 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next6 : OMA.S_oeis_a126326.next prefix5 = 31
+A126326Certificate.next6 : OMA.S_oeis_a126326.next A126326Certificate.prefix5 = 31
 ```
 
-- `terms6` · line 564 · unverified · axioms unavailable
+- `A126326Certificate.terms6` · line 564 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms6 : terms 5 = prefix6
+A126326Certificate.terms6 : OMA.S_oeis_a126326.terms 5 = A126326Certificate.prefix6
 ```
 
-- `value6` · line 568 · unverified · axioms unavailable
+- `A126326Certificate.value6` · line 568 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value6 : a 6 = 31
+A126326Certificate.value6 : OMA.S_oeis_a126326.a 6 = 31
 ```
 
-- `sums6` · line 572 · unverified · axioms unavailable
+- `A126326Certificate.sums6` · line 572 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums6 : ∀ m, SumReach set6 m ↔ InIntervals m intervals6
+A126326Certificate.sums6 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set6 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals6
 ```
 
-- `nd7` · line 583 · unverified · axioms unavailable
+- `A126326Certificate.nd7` · line 583 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd7 : prefix7.Nodup
+A126326Certificate.nd7 : A126326Certificate.prefix7.Nodup
 ```
 
-- `set_eq7` · line 586 · unverified · axioms unavailable
+- `A126326Certificate.set_eq7` · line 586 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq7 : set7 = prefix7.toFinset
+A126326Certificate.set_eq7 : A126326Certificate.set7 = A126326Certificate.prefix7.toFinset
 ```
 
-- `sub7` · line 587 · unverified · axioms unavailable
+- `A126326Certificate.sub7` · line 587 · verified · axioms none
 
 ```lean
-theorem sub7 : ∀ x ∈ prefix6, x ∈ prefix7
+A126326Certificate.sub7 (x : ℕ) : x ∈ A126326Certificate.prefix6 → x ∈ A126326Certificate.prefix7
 ```
 
-- `gaps7` · line 592 · unverified · axioms unavailable
+- `A126326Certificate.gaps7` · line 592 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps7 : ∀ g ∈ ([4,26] : List ℕ), simpleGap prefix6 g
+A126326Certificate.gaps7 (g : ℕ) : g ∈ [4, 26] → A126326Certificate.simpleGap A126326Certificate.prefix6 g
 ```
 
-- `next7` · line 595 · unverified · axioms unavailable
+- `A126326Certificate.next7` · line 595 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next7 : OMA.S_oeis_a126326.next prefix6 = 35
+A126326Certificate.next7 : OMA.S_oeis_a126326.next A126326Certificate.prefix6 = 35
 ```
 
-- `terms7` · line 599 · unverified · axioms unavailable
+- `A126326Certificate.terms7` · line 599 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms7 : terms 6 = prefix7
+A126326Certificate.terms7 : OMA.S_oeis_a126326.terms 6 = A126326Certificate.prefix7
 ```
 
-- `value7` · line 603 · unverified · axioms unavailable
+- `A126326Certificate.value7` · line 603 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value7 : a 7 = 35
+A126326Certificate.value7 : OMA.S_oeis_a126326.a 7 = 35
 ```
 
-- `sums7` · line 607 · unverified · axioms unavailable
+- `A126326Certificate.sums7` · line 607 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums7 : ∀ m, SumReach set7 m ↔ InIntervals m intervals7
+A126326Certificate.sums7 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set7 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals7
 ```
 
-- `nd8` · line 618 · unverified · axioms unavailable
+- `A126326Certificate.nd8` · line 618 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd8 : prefix8.Nodup
+A126326Certificate.nd8 : A126326Certificate.prefix8.Nodup
 ```
 
-- `set_eq8` · line 621 · unverified · axioms unavailable
+- `A126326Certificate.set_eq8` · line 621 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq8 : set8 = prefix8.toFinset
+A126326Certificate.set_eq8 : A126326Certificate.set8 = A126326Certificate.prefix8.toFinset
 ```
 
-- `sub8` · line 622 · unverified · axioms unavailable
+- `A126326Certificate.sub8` · line 622 · verified · axioms none
 
 ```lean
-theorem sub8 : ∀ x ∈ prefix7, x ∈ prefix8
+A126326Certificate.sub8 (x : ℕ) : x ∈ A126326Certificate.prefix7 → x ∈ A126326Certificate.prefix8
 ```
 
-- `gaps8` · line 627 · unverified · axioms unavailable
+- `A126326Certificate.gaps8` · line 627 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps8 : ∀ g ∈ ([4,26,70] : List ℕ), simpleGap prefix7 g
+A126326Certificate.gaps8 (g : ℕ) : g ∈ [4, 26, 70] → A126326Certificate.simpleGap A126326Certificate.prefix7 g
 ```
 
-- `next8` · line 636 · unverified · axioms unavailable
+- `A126326Certificate.next8` · line 636 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next8 : OMA.S_oeis_a126326.next prefix7 = 92
+A126326Certificate.next8 : OMA.S_oeis_a126326.next A126326Certificate.prefix7 = 92
 ```
 
-- `terms8` · line 640 · unverified · axioms unavailable
+- `A126326Certificate.terms8` · line 640 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms8 : terms 7 = prefix8
+A126326Certificate.terms8 : OMA.S_oeis_a126326.terms 7 = A126326Certificate.prefix8
 ```
 
-- `value8` · line 644 · unverified · axioms unavailable
+- `A126326Certificate.value8` · line 644 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value8 : a 8 = 92
+A126326Certificate.value8 : OMA.S_oeis_a126326.a 8 = 92
 ```
 
-- `sums8` · line 648 · unverified · axioms unavailable
+- `A126326Certificate.sums8` · line 648 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums8 : ∀ m, SumReach set8 m ↔ InIntervals m intervals8
+A126326Certificate.sums8 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set8 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals8
 ```
 
-- `nd9` · line 659 · unverified · axioms unavailable
+- `A126326Certificate.nd9` · line 659 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd9 : prefix9.Nodup
+A126326Certificate.nd9 : A126326Certificate.prefix9.Nodup
 ```
 
-- `set_eq9` · line 662 · unverified · axioms unavailable
+- `A126326Certificate.set_eq9` · line 662 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq9 : set9 = prefix9.toFinset
+A126326Certificate.set_eq9 : A126326Certificate.set9 = A126326Certificate.prefix9.toFinset
 ```
 
-- `sub9` · line 663 · unverified · axioms unavailable
+- `A126326Certificate.sub9` · line 663 · verified · axioms none
 
 ```lean
-theorem sub9 : ∀ x ∈ prefix8, x ∈ prefix9
+A126326Certificate.sub9 (x : ℕ) : x ∈ A126326Certificate.prefix8 → x ∈ A126326Certificate.prefix9
 ```
 
-- `gaps9` · line 668 · unverified · axioms unavailable
+- `A126326Certificate.gaps9` · line 668 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps9 : ∀ g ∈ ([4,26,70] : List ℕ), simpleGap prefix8 g
+A126326Certificate.gaps9 (g : ℕ) : g ∈ [4, 26, 70] → A126326Certificate.simpleGap A126326Certificate.prefix8 g
 ```
 
-- `next9` · line 671 · unverified · axioms unavailable
+- `A126326Certificate.next9` · line 671 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next9 : OMA.S_oeis_a126326.next prefix8 = 118
+A126326Certificate.next9 : OMA.S_oeis_a126326.next A126326Certificate.prefix8 = 118
 ```
 
-- `terms9` · line 675 · unverified · axioms unavailable
+- `A126326Certificate.terms9` · line 675 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms9 : terms 8 = prefix9
+A126326Certificate.terms9 : OMA.S_oeis_a126326.terms 8 = A126326Certificate.prefix9
 ```
 
-- `value9` · line 679 · unverified · axioms unavailable
+- `A126326Certificate.value9` · line 679 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value9 : a 9 = 118
+A126326Certificate.value9 : OMA.S_oeis_a126326.a 9 = 118
 ```
 
-- `sums9` · line 683 · unverified · axioms unavailable
+- `A126326Certificate.sums9` · line 683 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums9 : ∀ m, SumReach set9 m ↔ InIntervals m intervals9
+A126326Certificate.sums9 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set9 m ↔ A126326Certificate.InIntervals m A126326Certificate.intervals9
 ```
 
-- `nd10` · line 694 · unverified · axioms unavailable
+- `A126326Certificate.nd10` · line 694 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd10 : prefix10.Nodup
+A126326Certificate.nd10 : A126326Certificate.prefix10.Nodup
 ```
 
-- `set_eq10` · line 697 · unverified · axioms unavailable
+- `A126326Certificate.set_eq10` · line 697 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq10 : set10 = prefix10.toFinset
+A126326Certificate.set_eq10 : A126326Certificate.set10 = A126326Certificate.prefix10.toFinset
 ```
 
-- `sub10` · line 698 · unverified · axioms unavailable
+- `A126326Certificate.sub10` · line 698 · verified · axioms none
 
 ```lean
-theorem sub10 : ∀ x ∈ prefix9, x ∈ prefix10
+A126326Certificate.sub10 (x : ℕ) : x ∈ A126326Certificate.prefix9 → x ∈ A126326Certificate.prefix10
 ```
 
-- `gaps10` · line 703 · unverified · axioms unavailable
+- `A126326Certificate.gaps10` · line 703 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps10 : ∀ g ∈ ([4,26,70,236] : List ℕ), simpleGap prefix9 g
+A126326Certificate.gaps10 (g : ℕ) : g ∈ [4, 26, 70, 236] → A126326Certificate.simpleGap A126326Certificate.prefix9 g
 ```
 
-- `next10` · line 712 · unverified · axioms unavailable
+- `A126326Certificate.next10` · line 712 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next10 : OMA.S_oeis_a126326.next prefix9 = 280
+A126326Certificate.next10 : OMA.S_oeis_a126326.next A126326Certificate.prefix9 = 280
 ```
 
-- `terms10` · line 716 · unverified · axioms unavailable
+- `A126326Certificate.terms10` · line 716 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms10 : terms 9 = prefix10
+A126326Certificate.terms10 : OMA.S_oeis_a126326.terms 9 = A126326Certificate.prefix10
 ```
 
-- `value10` · line 720 · unverified · axioms unavailable
+- `A126326Certificate.value10` · line 720 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value10 : a 10 = 280
+A126326Certificate.value10 : OMA.S_oeis_a126326.a 10 = 280
 ```
 
-- `sums10` · line 724 · unverified · axioms unavailable
+- `A126326Certificate.sums10` · line 724 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums10 : ∀ m, SumReach set10 m ↔ InIntervals m intervals10
+A126326Certificate.sums10 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set10 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals10
 ```
 
-- `nd11` · line 735 · unverified · axioms unavailable
+- `A126326Certificate.nd11` · line 735 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd11 : prefix11.Nodup
+A126326Certificate.nd11 : A126326Certificate.prefix11.Nodup
 ```
 
-- `set_eq11` · line 738 · unverified · axioms unavailable
+- `A126326Certificate.set_eq11` · line 738 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq11 : set11 = prefix11.toFinset
+A126326Certificate.set_eq11 : A126326Certificate.set11 = A126326Certificate.prefix11.toFinset
 ```
 
-- `sub11` · line 739 · unverified · axioms unavailable
+- `A126326Certificate.sub11` · line 739 · verified · axioms none
 
 ```lean
-theorem sub11 : ∀ x ∈ prefix10, x ∈ prefix11
+A126326Certificate.sub11 (x : ℕ) : x ∈ A126326Certificate.prefix10 → x ∈ A126326Certificate.prefix11
 ```
 
-- `gaps11` · line 744 · unverified · axioms unavailable
+- `A126326Certificate.gaps11` · line 744 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps11 : ∀ g ∈ ([4,26,70,236,350] : List ℕ), simpleGap prefix10 g
+A126326Certificate.gaps11 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350] → A126326Certificate.simpleGap A126326Certificate.prefix10 g
 ```
 
-- `next11` · line 753 · unverified · axioms unavailable
+- `A126326Certificate.next11` · line 753 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next11 : OMA.S_oeis_a126326.next prefix10 = 516
+A126326Certificate.next11 : OMA.S_oeis_a126326.next A126326Certificate.prefix10 = 516
 ```
 
-- `terms11` · line 757 · unverified · axioms unavailable
+- `A126326Certificate.terms11` · line 757 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms11 : terms 10 = prefix11
+A126326Certificate.terms11 : OMA.S_oeis_a126326.terms 10 = A126326Certificate.prefix11
 ```
 
-- `value11` · line 761 · unverified · axioms unavailable
+- `A126326Certificate.value11` · line 761 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value11 : a 11 = 516
+A126326Certificate.value11 : OMA.S_oeis_a126326.a 11 = 516
 ```
 
-- `sums11` · line 765 · unverified · axioms unavailable
+- `A126326Certificate.sums11` · line 765 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums11 : ∀ m, SumReach set11 m ↔ InIntervals m intervals11
+A126326Certificate.sums11 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set11 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals11
 ```
 
-- `nd12` · line 776 · unverified · axioms unavailable
+- `A126326Certificate.nd12` · line 776 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd12 : prefix12.Nodup
+A126326Certificate.nd12 : A126326Certificate.prefix12.Nodup
 ```
 
-- `set_eq12` · line 779 · unverified · axioms unavailable
+- `A126326Certificate.set_eq12` · line 779 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq12 : set12 = prefix12.toFinset
+A126326Certificate.set_eq12 : A126326Certificate.set12 = A126326Certificate.prefix12.toFinset
 ```
 
-- `sub12` · line 780 · unverified · axioms unavailable
+- `A126326Certificate.sub12` · line 780 · verified · axioms none
 
 ```lean
-theorem sub12 : ∀ x ∈ prefix11, x ∈ prefix12
+A126326Certificate.sub12 (x : ℕ) : x ∈ A126326Certificate.prefix11 → x ∈ A126326Certificate.prefix12
 ```
 
-- `gaps12` · line 785 · unverified · axioms unavailable
+- `A126326Certificate.gaps12` · line 785 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps12 : ∀ g ∈ ([4,26,70,236,350] : List ℕ), simpleGap prefix11 g
+A126326Certificate.gaps12 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350] → A126326Certificate.simpleGap A126326Certificate.prefix11 g
 ```
 
-- `next12` · line 788 · unverified · axioms unavailable
+- `A126326Certificate.next12` · line 788 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next12 : OMA.S_oeis_a126326.next prefix11 = 752
+A126326Certificate.next12 : OMA.S_oeis_a126326.next A126326Certificate.prefix11 = 752
 ```
 
-- `terms12` · line 792 · unverified · axioms unavailable
+- `A126326Certificate.terms12` · line 792 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms12 : terms 11 = prefix12
+A126326Certificate.terms12 : OMA.S_oeis_a126326.terms 11 = A126326Certificate.prefix12
 ```
 
-- `value12` · line 796 · unverified · axioms unavailable
+- `A126326Certificate.value12` · line 796 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value12 : a 12 = 752
+A126326Certificate.value12 : OMA.S_oeis_a126326.a 12 = 752
 ```
 
-- `sums12` · line 800 · unverified · axioms unavailable
+- `A126326Certificate.sums12` · line 800 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums12 : ∀ m, SumReach set12 m ↔ InIntervals m intervals12
+A126326Certificate.sums12 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set12 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals12
 ```
 
-- `nd13` · line 811 · unverified · axioms unavailable
+- `A126326Certificate.nd13` · line 811 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd13 : prefix13.Nodup
+A126326Certificate.nd13 : A126326Certificate.prefix13.Nodup
 ```
 
-- `set_eq13` · line 814 · unverified · axioms unavailable
+- `A126326Certificate.set_eq13` · line 814 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq13 : set13 = prefix13.toFinset
+A126326Certificate.set_eq13 : A126326Certificate.set13 = A126326Certificate.prefix13.toFinset
 ```
 
-- `sub13` · line 815 · unverified · axioms unavailable
+- `A126326Certificate.sub13` · line 815 · verified · axioms none
 
 ```lean
-theorem sub13 : ∀ x ∈ prefix12, x ∈ prefix13
+A126326Certificate.sub13 (x : ℕ) : x ∈ A126326Certificate.prefix12 → x ∈ A126326Certificate.prefix13
 ```
 
-- `gaps13` · line 820 · unverified · axioms unavailable
+- `A126326Certificate.gaps13` · line 820 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps13 : ∀ g ∈ ([4,26,70,236,350,1504] : List ℕ), simpleGap prefix12 g
+A126326Certificate.gaps13 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504] → A126326Certificate.simpleGap A126326Certificate.prefix12 g
 ```
 
-- `next13` · line 829 · unverified · axioms unavailable
+- `A126326Certificate.next13` · line 829 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next13 : OMA.S_oeis_a126326.next prefix12 = 1618
+A126326Certificate.next13 : OMA.S_oeis_a126326.next A126326Certificate.prefix12 = 1618
 ```
 
-- `terms13` · line 833 · unverified · axioms unavailable
+- `A126326Certificate.terms13` · line 833 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms13 : terms 12 = prefix13
+A126326Certificate.terms13 : OMA.S_oeis_a126326.terms 12 = A126326Certificate.prefix13
 ```
 
-- `value13` · line 837 · unverified · axioms unavailable
+- `A126326Certificate.value13` · line 837 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value13 : a 13 = 1618
+A126326Certificate.value13 : OMA.S_oeis_a126326.a 13 = 1618
 ```
 
-- `sums13` · line 841 · unverified · axioms unavailable
+- `A126326Certificate.sums13` · line 841 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums13 : ∀ m, SumReach set13 m ↔ InIntervals m intervals13
+A126326Certificate.sums13 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set13 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals13
 ```
 
-- `nd14` · line 852 · unverified · axioms unavailable
+- `A126326Certificate.nd14` · line 852 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd14 : prefix14.Nodup
+A126326Certificate.nd14 : A126326Certificate.prefix14.Nodup
 ```
 
-- `set_eq14` · line 855 · unverified · axioms unavailable
+- `A126326Certificate.set_eq14` · line 855 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq14 : set14 = prefix14.toFinset
+A126326Certificate.set_eq14 : A126326Certificate.set14 = A126326Certificate.prefix14.toFinset
 ```
 
-- `sub14` · line 856 · unverified · axioms unavailable
+- `A126326Certificate.sub14` · line 856 · verified · axioms none
 
 ```lean
-theorem sub14 : ∀ x ∈ prefix13, x ∈ prefix14
+A126326Certificate.sub14 (x : ℕ) : x ∈ A126326Certificate.prefix13 → x ∈ A126326Certificate.prefix14
 ```
 
-- `gaps14` · line 861 · unverified · axioms unavailable
+- `A126326Certificate.gaps14` · line 861 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps14 : ∀ g ∈ ([4,26,70,236,350,1504] : List ℕ), simpleGap prefix13 g
+A126326Certificate.gaps14 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504] → A126326Certificate.simpleGap A126326Certificate.prefix13 g
 ```
 
-- `next14` · line 864 · unverified · axioms unavailable
+- `A126326Certificate.next14` · line 864 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next14 : OMA.S_oeis_a126326.next prefix13 = 1968
+A126326Certificate.next14 : OMA.S_oeis_a126326.next A126326Certificate.prefix13 = 1968
 ```
 
-- `terms14` · line 868 · unverified · axioms unavailable
+- `A126326Certificate.terms14` · line 868 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms14 : terms 13 = prefix14
+A126326Certificate.terms14 : OMA.S_oeis_a126326.terms 13 = A126326Certificate.prefix14
 ```
 
-- `value14` · line 872 · unverified · axioms unavailable
+- `A126326Certificate.value14` · line 872 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value14 : a 14 = 1968
+A126326Certificate.value14 : OMA.S_oeis_a126326.a 14 = 1968
 ```
 
-- `sums14` · line 876 · unverified · axioms unavailable
+- `A126326Certificate.sums14` · line 876 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums14 : ∀ m, SumReach set14 m ↔ InIntervals m intervals14
+A126326Certificate.sums14 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set14 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals14
 ```
 
-- `nd15` · line 887 · unverified · axioms unavailable
+- `A126326Certificate.nd15` · line 887 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd15 : prefix15.Nodup
+A126326Certificate.nd15 : A126326Certificate.prefix15.Nodup
 ```
 
-- `set_eq15` · line 890 · unverified · axioms unavailable
+- `A126326Certificate.set_eq15` · line 890 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq15 : set15 = prefix15.toFinset
+A126326Certificate.set_eq15 : A126326Certificate.set15 = A126326Certificate.prefix15.toFinset
 ```
 
-- `sub15` · line 891 · unverified · axioms unavailable
+- `A126326Certificate.sub15` · line 891 · verified · axioms none
 
 ```lean
-theorem sub15 : ∀ x ∈ prefix14, x ∈ prefix15
+A126326Certificate.sub15 (x : ℕ) : x ∈ A126326Certificate.prefix14 → x ∈ A126326Certificate.prefix15
 ```
 
-- `gaps15` · line 896 · unverified · axioms unavailable
+- `A126326Certificate.gaps15` · line 896 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps15 : ∀ g ∈ ([4,26,70,236,350,1504,3936] : List ℕ), simpleGap prefix14 g
+A126326Certificate.gaps15 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936] → A126326Certificate.simpleGap A126326Certificate.prefix14 g
 ```
 
-- `next15` · line 905 · unverified · axioms unavailable
+- `A126326Certificate.next15` · line 905 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next15 : OMA.S_oeis_a126326.next prefix14 = 5090
+A126326Certificate.next15 : OMA.S_oeis_a126326.next A126326Certificate.prefix14 = 5090
 ```
 
-- `terms15` · line 909 · unverified · axioms unavailable
+- `A126326Certificate.terms15` · line 909 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms15 : terms 14 = prefix15
+A126326Certificate.terms15 : OMA.S_oeis_a126326.terms 14 = A126326Certificate.prefix15
 ```
 
-- `value15` · line 913 · unverified · axioms unavailable
+- `A126326Certificate.value15` · line 913 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value15 : a 15 = 5090
+A126326Certificate.value15 : OMA.S_oeis_a126326.a 15 = 5090
 ```
 
-- `sums15` · line 917 · unverified · axioms unavailable
+- `A126326Certificate.sums15` · line 917 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums15 : ∀ m, SumReach set15 m ↔ InIntervals m intervals15
+A126326Certificate.sums15 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set15 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals15
 ```
 
-- `nd16` · line 928 · unverified · axioms unavailable
+- `A126326Certificate.nd16` · line 928 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd16 : prefix16.Nodup
+A126326Certificate.nd16 : A126326Certificate.prefix16.Nodup
 ```
 
-- `set_eq16` · line 931 · unverified · axioms unavailable
+- `A126326Certificate.set_eq16` · line 931 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq16 : set16 = prefix16.toFinset
+A126326Certificate.set_eq16 : A126326Certificate.set16 = A126326Certificate.prefix16.toFinset
 ```
 
-- `sub16` · line 932 · unverified · axioms unavailable
+- `A126326Certificate.sub16` · line 932 · verified · axioms none
 
 ```lean
-theorem sub16 : ∀ x ∈ prefix15, x ∈ prefix16
+A126326Certificate.sub16 (x : ℕ) : x ∈ A126326Certificate.prefix15 → x ∈ A126326Certificate.prefix16
 ```
 
-- `gaps16` · line 937 · unverified · axioms unavailable
+- `A126326Certificate.gaps16` · line 937 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps16 : ∀ g ∈ ([4,26,70,236,350,1504,3936] : List ℕ), simpleGap prefix15 g
+A126326Certificate.gaps16 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936] → A126326Certificate.simpleGap A126326Certificate.prefix15 g
 ```
 
-- `next16` · line 940 · unverified · axioms unavailable
+- `A126326Certificate.next16` · line 940 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next16 : OMA.S_oeis_a126326.next prefix15 = 6594
+A126326Certificate.next16 : OMA.S_oeis_a126326.next A126326Certificate.prefix15 = 6594
 ```
 
-- `terms16` · line 944 · unverified · axioms unavailable
+- `A126326Certificate.terms16` · line 944 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms16 : terms 15 = prefix16
+A126326Certificate.terms16 : OMA.S_oeis_a126326.terms 15 = A126326Certificate.prefix16
 ```
 
-- `value16` · line 948 · unverified · axioms unavailable
+- `A126326Certificate.value16` · line 948 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value16 : a 16 = 6594
+A126326Certificate.value16 : OMA.S_oeis_a126326.a 16 = 6594
 ```
 
-- `sums16` · line 952 · unverified · axioms unavailable
+- `A126326Certificate.sums16` · line 952 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums16 : ∀ m, SumReach set16 m ↔ InIntervals m intervals16
+A126326Certificate.sums16 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set16 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals16
 ```
 
-- `nd17` · line 963 · unverified · axioms unavailable
+- `A126326Certificate.nd17` · line 963 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd17 : prefix17.Nodup
+A126326Certificate.nd17 : A126326Certificate.prefix17.Nodup
 ```
 
-- `set_eq17` · line 966 · unverified · axioms unavailable
+- `A126326Certificate.set_eq17` · line 966 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq17 : set17 = prefix17.toFinset
+A126326Certificate.set_eq17 : A126326Certificate.set17 = A126326Certificate.prefix17.toFinset
 ```
 
-- `sub17` · line 967 · unverified · axioms unavailable
+- `A126326Certificate.sub17` · line 967 · verified · axioms none
 
 ```lean
-theorem sub17 : ∀ x ∈ prefix16, x ∈ prefix17
+A126326Certificate.sub17 (x : ℕ) : x ∈ A126326Certificate.prefix16 → x ∈ A126326Certificate.prefix17
 ```
 
-- `gaps17` · line 972 · unverified · axioms unavailable
+- `A126326Certificate.gaps17` · line 972 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps17 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188] : List ℕ), simpleGap prefix16 g
+A126326Certificate.gaps17 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188] → A126326Certificate.simpleGap A126326Certificate.prefix16 g
 ```
 
-- `next17` · line 981 · unverified · axioms unavailable
+- `A126326Certificate.next17` · line 981 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next17 : OMA.S_oeis_a126326.next prefix16 = 15620
+A126326Certificate.next17 : OMA.S_oeis_a126326.next A126326Certificate.prefix16 = 15620
 ```
 
-- `terms17` · line 985 · unverified · axioms unavailable
+- `A126326Certificate.terms17` · line 985 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms17 : terms 16 = prefix17
+A126326Certificate.terms17 : OMA.S_oeis_a126326.terms 16 = A126326Certificate.prefix17
 ```
 
-- `value17` · line 989 · unverified · axioms unavailable
+- `A126326Certificate.value17` · line 989 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value17 : a 17 = 15620
+A126326Certificate.value17 : OMA.S_oeis_a126326.a 17 = 15620
 ```
 
-- `sums17` · line 993 · unverified · axioms unavailable
+- `A126326Certificate.sums17` · line 993 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums17 : ∀ m, SumReach set17 m ↔ InIntervals m intervals17
+A126326Certificate.sums17 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set17 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals17
 ```
 
-- `nd18` · line 1004 · unverified · axioms unavailable
+- `A126326Certificate.nd18` · line 1004 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd18 : prefix18.Nodup
+A126326Certificate.nd18 : A126326Certificate.prefix18.Nodup
 ```
 
-- `set_eq18` · line 1007 · unverified · axioms unavailable
+- `A126326Certificate.set_eq18` · line 1007 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq18 : set18 = prefix18.toFinset
+A126326Certificate.set_eq18 : A126326Certificate.set18 = A126326Certificate.prefix18.toFinset
 ```
 
-- `sub18` · line 1008 · unverified · axioms unavailable
+- `A126326Certificate.sub18` · line 1008 · verified · axioms none
 
 ```lean
-theorem sub18 : ∀ x ∈ prefix17, x ∈ prefix18
+A126326Certificate.sub18 (x : ℕ) : x ∈ A126326Certificate.prefix17 → x ∈ A126326Certificate.prefix18
 ```
 
-- `gaps18` · line 1013 · unverified · axioms unavailable
+- `A126326Certificate.gaps18` · line 1013 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps18 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188] : List ℕ), simpleGap prefix17 g
+A126326Certificate.gaps18 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188] → A126326Certificate.simpleGap A126326Certificate.prefix17 g
 ```
 
-- `next18` · line 1016 · unverified · axioms unavailable
+- `A126326Certificate.next18` · line 1016 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next18 : OMA.S_oeis_a126326.next prefix17 = 19556
+A126326Certificate.next18 : OMA.S_oeis_a126326.next A126326Certificate.prefix17 = 19556
 ```
 
-- `terms18` · line 1020 · unverified · axioms unavailable
+- `A126326Certificate.terms18` · line 1020 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms18 : terms 17 = prefix18
+A126326Certificate.terms18 : OMA.S_oeis_a126326.terms 17 = A126326Certificate.prefix18
 ```
 
-- `value18` · line 1024 · unverified · axioms unavailable
+- `A126326Certificate.value18` · line 1024 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value18 : a 18 = 19556
+A126326Certificate.value18 : OMA.S_oeis_a126326.a 18 = 19556
 ```
 
-- `sums18` · line 1028 · unverified · axioms unavailable
+- `A126326Certificate.sums18` · line 1028 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums18 : ∀ m, SumReach set18 m ↔ InIntervals m intervals18
+A126326Certificate.sums18 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set18 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals18
 ```
 
-- `nd19` · line 1039 · unverified · axioms unavailable
+- `A126326Certificate.nd19` · line 1039 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd19 : prefix19.Nodup
+A126326Certificate.nd19 : A126326Certificate.prefix19.Nodup
 ```
 
-- `set_eq19` · line 1042 · unverified · axioms unavailable
+- `A126326Certificate.set_eq19` · line 1042 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq19 : set19 = prefix19.toFinset
+A126326Certificate.set_eq19 : A126326Certificate.set19 = A126326Certificate.prefix19.toFinset
 ```
 
-- `sub19` · line 1043 · unverified · axioms unavailable
+- `A126326Certificate.sub19` · line 1043 · verified · axioms none
 
 ```lean
-theorem sub19 : ∀ x ∈ prefix18, x ∈ prefix19
+A126326Certificate.sub19 (x : ℕ) : x ∈ A126326Certificate.prefix18 → x ∈ A126326Certificate.prefix19
 ```
 
-- `gaps19` · line 1048 · unverified · axioms unavailable
+- `A126326Certificate.gaps19` · line 1048 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps19 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112] : List ℕ), simpleGap prefix18 g
+A126326Certificate.gaps19 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112] → A126326Certificate.simpleGap A126326Certificate.prefix18 g
 ```
 
-- `next19` · line 1057 · unverified · axioms unavailable
+- `A126326Certificate.next19` · line 1057 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next19 : OMA.S_oeis_a126326.next prefix18 = 48364
+A126326Certificate.next19 : OMA.S_oeis_a126326.next A126326Certificate.prefix18 = 48364
 ```
 
-- `terms19` · line 1061 · unverified · axioms unavailable
+- `A126326Certificate.terms19` · line 1061 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms19 : terms 18 = prefix19
+A126326Certificate.terms19 : OMA.S_oeis_a126326.terms 18 = A126326Certificate.prefix19
 ```
 
-- `value19` · line 1065 · unverified · axioms unavailable
+- `A126326Certificate.value19` · line 1065 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value19 : a 19 = 48364
+A126326Certificate.value19 : OMA.S_oeis_a126326.a 19 = 48364
 ```
 
-- `sums19` · line 1069 · unverified · axioms unavailable
+- `A126326Certificate.sums19` · line 1069 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums19 : ∀ m, SumReach set19 m ↔ InIntervals m intervals19
+A126326Certificate.sums19 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set19 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals19
 ```
 
-- `nd20` · line 1080 · unverified · axioms unavailable
+- `A126326Certificate.nd20` · line 1080 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd20 : prefix20.Nodup
+A126326Certificate.nd20 : A126326Certificate.prefix20.Nodup
 ```
 
-- `set_eq20` · line 1083 · unverified · axioms unavailable
+- `A126326Certificate.set_eq20` · line 1083 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq20 : set20 = prefix20.toFinset
+A126326Certificate.set_eq20 : A126326Certificate.set20 = A126326Certificate.prefix20.toFinset
 ```
 
-- `sub20` · line 1084 · unverified · axioms unavailable
+- `A126326Certificate.sub20` · line 1084 · verified · axioms none
 
 ```lean
-theorem sub20 : ∀ x ∈ prefix19, x ∈ prefix20
+A126326Certificate.sub20 (x : ℕ) : x ∈ A126326Certificate.prefix19 → x ∈ A126326Certificate.prefix20
 ```
 
-- `gaps20` · line 1089 · unverified · axioms unavailable
+- `A126326Certificate.gaps20` · line 1089 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps20 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112] : List ℕ), simpleGap prefix19 g
+A126326Certificate.gaps20 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112] → A126326Certificate.simpleGap A126326Certificate.prefix19 g
 ```
 
-- `next20` · line 1092 · unverified · axioms unavailable
+- `A126326Certificate.next20` · line 1092 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next20 : OMA.S_oeis_a126326.next prefix19 = 61552
+A126326Certificate.next20 : OMA.S_oeis_a126326.next A126326Certificate.prefix19 = 61552
 ```
 
-- `terms20` · line 1096 · unverified · axioms unavailable
+- `A126326Certificate.terms20` · line 1096 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms20 : terms 19 = prefix20
+A126326Certificate.terms20 : OMA.S_oeis_a126326.terms 19 = A126326Certificate.prefix20
 ```
 
-- `value20` · line 1100 · unverified · axioms unavailable
+- `A126326Certificate.value20` · line 1100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value20 : a 20 = 61552
+A126326Certificate.value20 : OMA.S_oeis_a126326.a 20 = 61552
 ```
 
-- `sums20` · line 1104 · unverified · axioms unavailable
+- `A126326Certificate.sums20` · line 1104 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums20 : ∀ m, SumReach set20 m ↔ InIntervals m intervals20
+A126326Certificate.sums20 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set20 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals20
 ```
 
-- `nd21` · line 1115 · unverified · axioms unavailable
+- `A126326Certificate.nd21` · line 1115 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd21 : prefix21.Nodup
+A126326Certificate.nd21 : A126326Certificate.prefix21.Nodup
 ```
 
-- `set_eq21` · line 1118 · unverified · axioms unavailable
+- `A126326Certificate.set_eq21` · line 1118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq21 : set21 = prefix21.toFinset
+A126326Certificate.set_eq21 : A126326Certificate.set21 = A126326Certificate.prefix21.toFinset
 ```
 
-- `sub21` · line 1119 · unverified · axioms unavailable
+- `A126326Certificate.sub21` · line 1119 · verified · axioms none
 
 ```lean
-theorem sub21 : ∀ x ∈ prefix20, x ∈ prefix21
+A126326Certificate.sub21 (x : ℕ) : x ∈ A126326Certificate.prefix20 → x ∈ A126326Certificate.prefix21
 ```
 
-- `gaps21` · line 1124 · unverified · axioms unavailable
+- `A126326Certificate.gaps21` · line 1124 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps21 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104] : List ℕ), simpleGap prefix20 g
+A126326Certificate.gaps21 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104] →
+    A126326Certificate.simpleGap A126326Certificate.prefix20 g
 ```
 
-- `next21` · line 1133 · unverified · axioms unavailable
+- `A126326Certificate.next21` · line 1133 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next21 : OMA.S_oeis_a126326.next prefix20 = 149028
+A126326Certificate.next21 : OMA.S_oeis_a126326.next A126326Certificate.prefix20 = 149028
 ```
 
-- `terms21` · line 1137 · unverified · axioms unavailable
+- `A126326Certificate.terms21` · line 1137 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms21 : terms 20 = prefix21
+A126326Certificate.terms21 : OMA.S_oeis_a126326.terms 20 = A126326Certificate.prefix21
 ```
 
-- `value21` · line 1141 · unverified · axioms unavailable
+- `A126326Certificate.value21` · line 1141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value21 : a 21 = 149028
+A126326Certificate.value21 : OMA.S_oeis_a126326.a 21 = 149028
 ```
 
-- `sums21` · line 1145 · unverified · axioms unavailable
+- `A126326Certificate.sums21` · line 1145 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums21 : ∀ m, SumReach set21 m ↔ InIntervals m intervals21
+A126326Certificate.sums21 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set21 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals21
 ```
 
-- `nd22` · line 1156 · unverified · axioms unavailable
+- `A126326Certificate.nd22` · line 1156 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd22 : prefix22.Nodup
+A126326Certificate.nd22 : A126326Certificate.prefix22.Nodup
 ```
 
-- `set_eq22` · line 1159 · unverified · axioms unavailable
+- `A126326Certificate.set_eq22` · line 1159 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq22 : set22 = prefix22.toFinset
+A126326Certificate.set_eq22 : A126326Certificate.set22 = A126326Certificate.prefix22.toFinset
 ```
 
-- `sub22` · line 1160 · unverified · axioms unavailable
+- `A126326Certificate.sub22` · line 1160 · verified · axioms none
 
 ```lean
-theorem sub22 : ∀ x ∈ prefix21, x ∈ prefix22
+A126326Certificate.sub22 (x : ℕ) : x ∈ A126326Certificate.prefix21 → x ∈ A126326Certificate.prefix22
 ```
 
-- `gaps22` · line 1165 · unverified · axioms unavailable
+- `A126326Certificate.gaps22` · line 1165 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps22 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104] : List ℕ), simpleGap prefix21 g
+A126326Certificate.gaps22 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104] →
+    A126326Certificate.simpleGap A126326Certificate.prefix21 g
 ```
 
-- `next22` · line 1168 · unverified · axioms unavailable
+- `A126326Certificate.next22` · line 1168 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next22 : OMA.S_oeis_a126326.next prefix21 = 188140
+A126326Certificate.next22 : OMA.S_oeis_a126326.next A126326Certificate.prefix21 = 188140
 ```
 
-- `terms22` · line 1172 · unverified · axioms unavailable
+- `A126326Certificate.terms22` · line 1172 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms22 : terms 21 = prefix22
+A126326Certificate.terms22 : OMA.S_oeis_a126326.terms 21 = A126326Certificate.prefix22
 ```
 
-- `value22` · line 1176 · unverified · axioms unavailable
+- `A126326Certificate.value22` · line 1176 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value22 : a 22 = 188140
+A126326Certificate.value22 : OMA.S_oeis_a126326.a 22 = 188140
 ```
 
-- `sums22` · line 1180 · unverified · axioms unavailable
+- `A126326Certificate.sums22` · line 1180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums22 : ∀ m, SumReach set22 m ↔ InIntervals m intervals22
+A126326Certificate.sums22 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set22 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals22
 ```
 
-- `nd23` · line 1191 · unverified · axioms unavailable
+- `A126326Certificate.nd23` · line 1191 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd23 : prefix23.Nodup
+A126326Certificate.nd23 : A126326Certificate.prefix23.Nodup
 ```
 
-- `set_eq23` · line 1194 · unverified · axioms unavailable
+- `A126326Certificate.set_eq23` · line 1194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq23 : set23 = prefix23.toFinset
+A126326Certificate.set_eq23 : A126326Certificate.set23 = A126326Certificate.prefix23.toFinset
 ```
 
-- `sub23` · line 1195 · unverified · axioms unavailable
+- `A126326Certificate.sub23` · line 1195 · verified · axioms none
 
 ```lean
-theorem sub23 : ∀ x ∈ prefix22, x ∈ prefix23
+A126326Certificate.sub23 (x : ℕ) : x ∈ A126326Certificate.prefix22 → x ∈ A126326Certificate.prefix23
 ```
 
-- `gaps23` · line 1200 · unverified · axioms unavailable
+- `A126326Certificate.gaps23` · line 1200 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps23 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104,376280] : List ℕ), simpleGap prefix22 g
+A126326Certificate.gaps23 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104, 376280] →
+    A126326Certificate.simpleGap A126326Certificate.prefix22 g
 ```
 
-- `next23` · line 1209 · unverified · axioms unavailable
+- `A126326Certificate.next23` · line 1209 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next23 : OMA.S_oeis_a126326.next prefix22 = 460272
+A126326Certificate.next23 : OMA.S_oeis_a126326.next A126326Certificate.prefix22 = 460272
 ```
 
-- `terms23` · line 1213 · unverified · axioms unavailable
+- `A126326Certificate.terms23` · line 1213 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms23 : terms 22 = prefix23
+A126326Certificate.terms23 : OMA.S_oeis_a126326.terms 22 = A126326Certificate.prefix23
 ```
 
-- `value23` · line 1217 · unverified · axioms unavailable
+- `A126326Certificate.value23` · line 1217 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value23 : a 23 = 460272
+A126326Certificate.value23 : OMA.S_oeis_a126326.a 23 = 460272
 ```
 
-- `sums23` · line 1221 · unverified · axioms unavailable
+- `A126326Certificate.sums23` · line 1221 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums23 : ∀ m, SumReach set23 m ↔ InIntervals m intervals23
+A126326Certificate.sums23 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set23 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals23
 ```
 
-- `nd24` · line 1232 · unverified · axioms unavailable
+- `A126326Certificate.nd24` · line 1232 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd24 : prefix24.Nodup
+A126326Certificate.nd24 : A126326Certificate.prefix24.Nodup
 ```
 
-- `set_eq24` · line 1235 · unverified · axioms unavailable
+- `A126326Certificate.set_eq24` · line 1235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq24 : set24 = prefix24.toFinset
+A126326Certificate.set_eq24 : A126326Certificate.set24 = A126326Certificate.prefix24.toFinset
 ```
 
-- `sub24` · line 1236 · unverified · axioms unavailable
+- `A126326Certificate.sub24` · line 1236 · verified · axioms none
 
 ```lean
-theorem sub24 : ∀ x ∈ prefix23, x ∈ prefix24
+A126326Certificate.sub24 (x : ℕ) : x ∈ A126326Certificate.prefix23 → x ∈ A126326Certificate.prefix24
 ```
 
-- `gaps24` · line 1241 · unverified · axioms unavailable
+- `A126326Certificate.gaps24` · line 1241 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps24 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104,376280] : List ℕ), simpleGap prefix23 g
+A126326Certificate.gaps24 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104, 376280] →
+    A126326Certificate.simpleGap A126326Certificate.prefix23 g
 ```
 
-- `next24` · line 1244 · unverified · axioms unavailable
+- `A126326Certificate.next24` · line 1244 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next24 : OMA.S_oeis_a126326.next prefix23 = 583376
+A126326Certificate.next24 : OMA.S_oeis_a126326.next A126326Certificate.prefix23 = 583376
 ```
 
-- `terms24` · line 1248 · unverified · axioms unavailable
+- `A126326Certificate.terms24` · line 1248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms24 : terms 23 = prefix24
+A126326Certificate.terms24 : OMA.S_oeis_a126326.terms 23 = A126326Certificate.prefix24
 ```
 
-- `value24` · line 1252 · unverified · axioms unavailable
+- `A126326Certificate.value24` · line 1252 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value24 : a 24 = 583376
+A126326Certificate.value24 : OMA.S_oeis_a126326.a 24 = 583376
 ```
 
-- `sums24` · line 1256 · unverified · axioms unavailable
+- `A126326Certificate.sums24` · line 1256 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums24 : ∀ m, SumReach set24 m ↔ InIntervals m intervals24
+A126326Certificate.sums24 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set24 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals24
 ```
 
-- `nd25` · line 1267 · unverified · axioms unavailable
+- `A126326Certificate.nd25` · line 1267 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd25 : prefix25.Nodup
+A126326Certificate.nd25 : A126326Certificate.prefix25.Nodup
 ```
 
-- `set_eq25` · line 1270 · unverified · axioms unavailable
+- `A126326Certificate.set_eq25` · line 1270 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq25 : set25 = prefix25.toFinset
+A126326Certificate.set_eq25 : A126326Certificate.set25 = A126326Certificate.prefix25.toFinset
 ```
 
-- `sub25` · line 1271 · unverified · axioms unavailable
+- `A126326Certificate.sub25` · line 1271 · verified · axioms none
 
 ```lean
-theorem sub25 : ∀ x ∈ prefix24, x ∈ prefix25
+A126326Certificate.sub25 (x : ℕ) : x ∈ A126326Certificate.prefix24 → x ∈ A126326Certificate.prefix25
 ```
 
-- `gaps25` · line 1276 · unverified · axioms unavailable
+- `A126326Certificate.gaps25` · line 1276 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps25 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104,376280,1166752] : List ℕ), simpleGap prefix24 g
+A126326Certificate.gaps25 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104, 376280, 1166752] →
+    A126326Certificate.simpleGap A126326Certificate.prefix24 g
 ```
 
-- `next25` · line 1285 · unverified · axioms unavailable
+- `A126326Certificate.next25` · line 1285 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next25 : OMA.S_oeis_a126326.next prefix24 = 1419928
+A126326Certificate.next25 : OMA.S_oeis_a126326.next A126326Certificate.prefix24 = 1419928
 ```
 
-- `terms25` · line 1289 · unverified · axioms unavailable
+- `A126326Certificate.terms25` · line 1289 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms25 : terms 24 = prefix25
+A126326Certificate.terms25 : OMA.S_oeis_a126326.terms 24 = A126326Certificate.prefix25
 ```
 
-- `value25` · line 1293 · unverified · axioms unavailable
+- `A126326Certificate.value25` · line 1293 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value25 : a 25 = 1419928
+A126326Certificate.value25 : OMA.S_oeis_a126326.a 25 = 1419928
 ```
 
-- `sums25` · line 1297 · unverified · axioms unavailable
+- `A126326Certificate.sums25` · line 1297 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums25 : ∀ m, SumReach set25 m ↔ InIntervals m intervals25
+A126326Certificate.sums25 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set25 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals25
 ```
 
-- `nd26` · line 1308 · unverified · axioms unavailable
+- `A126326Certificate.nd26` · line 1308 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd26 : prefix26.Nodup
+A126326Certificate.nd26 : A126326Certificate.prefix26.Nodup
 ```
 
-- `set_eq26` · line 1311 · unverified · axioms unavailable
+- `A126326Certificate.set_eq26` · line 1311 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq26 : set26 = prefix26.toFinset
+A126326Certificate.set_eq26 : A126326Certificate.set26 = A126326Certificate.prefix26.toFinset
 ```
 
-- `sub26` · line 1312 · unverified · axioms unavailable
+- `A126326Certificate.sub26` · line 1312 · verified · axioms none
 
 ```lean
-theorem sub26 : ∀ x ∈ prefix25, x ∈ prefix26
+A126326Certificate.sub26 (x : ℕ) : x ∈ A126326Certificate.prefix25 → x ∈ A126326Certificate.prefix26
 ```
 
-- `gaps26` · line 1317 · unverified · axioms unavailable
+- `A126326Certificate.gaps26` · line 1317 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps26 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104,376280,1166752] : List ℕ), simpleGap prefix25 g
+A126326Certificate.gaps26 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104, 376280, 1166752] →
+    A126326Certificate.simpleGap A126326Certificate.prefix25 g
 ```
 
-- `next26` · line 1320 · unverified · axioms unavailable
+- `A126326Certificate.next26` · line 1320 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next26 : OMA.S_oeis_a126326.next prefix25 = 1796208
+A126326Certificate.next26 : OMA.S_oeis_a126326.next A126326Certificate.prefix25 = 1796208
 ```
 
-- `terms26` · line 1324 · unverified · axioms unavailable
+- `A126326Certificate.terms26` · line 1324 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms26 : terms 25 = prefix26
+A126326Certificate.terms26 : OMA.S_oeis_a126326.terms 25 = A126326Certificate.prefix26
 ```
 
-- `value26` · line 1328 · unverified · axioms unavailable
+- `A126326Certificate.value26` · line 1328 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value26 : a 26 = 1796208
+A126326Certificate.value26 : OMA.S_oeis_a126326.a 26 = 1796208
 ```
 
-- `sums26` · line 1332 · unverified · axioms unavailable
+- `A126326Certificate.sums26` · line 1332 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums26 : ∀ m, SumReach set26 m ↔ InIntervals m intervals26
+A126326Certificate.sums26 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set26 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals26
 ```
 
-- `nd27` · line 1343 · unverified · axioms unavailable
+- `A126326Certificate.nd27` · line 1343 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd27 : prefix27.Nodup
+A126326Certificate.nd27 : A126326Certificate.prefix27.Nodup
 ```
 
-- `set_eq27` · line 1346 · unverified · axioms unavailable
+- `A126326Certificate.set_eq27` · line 1346 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq27 : set27 = prefix27.toFinset
+A126326Certificate.set_eq27 : A126326Certificate.set27 = A126326Certificate.prefix27.toFinset
 ```
 
-- `sub27` · line 1347 · unverified · axioms unavailable
+- `A126326Certificate.sub27` · line 1347 · verified · axioms none
 
 ```lean
-theorem sub27 : ∀ x ∈ prefix26, x ∈ prefix27
+A126326Certificate.sub27 (x : ℕ) : x ∈ A126326Certificate.prefix26 → x ∈ A126326Certificate.prefix27
 ```
 
-- `gaps27` · line 1352 · unverified · axioms unavailable
+- `A126326Certificate.gaps27` · line 1352 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps27 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104,376280,1166752,3592416] : List ℕ), simpleGap prefix26 g
+A126326Certificate.gaps27 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104, 376280, 1166752, 3592416] →
+    A126326Certificate.simpleGap A126326Certificate.prefix26 g
 ```
 
-- `next27` · line 1361 · unverified · axioms unavailable
+- `A126326Certificate.next27` · line 1361 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next27 : OMA.S_oeis_a126326.next prefix26 = 4382888
+A126326Certificate.next27 : OMA.S_oeis_a126326.next A126326Certificate.prefix26 = 4382888
 ```
 
-- `terms27` · line 1365 · unverified · axioms unavailable
+- `A126326Certificate.terms27` · line 1365 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms27 : terms 26 = prefix27
+A126326Certificate.terms27 : OMA.S_oeis_a126326.terms 26 = A126326Certificate.prefix27
 ```
 
-- `value27` · line 1369 · unverified · axioms unavailable
+- `A126326Certificate.value27` · line 1369 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value27 : a 27 = 4382888
+A126326Certificate.value27 : OMA.S_oeis_a126326.a 27 = 4382888
 ```
 
-- `sums27` · line 1373 · unverified · axioms unavailable
+- `A126326Certificate.sums27` · line 1373 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums27 : ∀ m, SumReach set27 m ↔ InIntervals m intervals27
+A126326Certificate.sums27 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set27 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals27
 ```
 
-- `nd28` · line 1384 · unverified · axioms unavailable
+- `A126326Certificate.nd28` · line 1384 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd28 : prefix28.Nodup
+A126326Certificate.nd28 : A126326Certificate.prefix28.Nodup
 ```
 
-- `set_eq28` · line 1387 · unverified · axioms unavailable
+- `A126326Certificate.set_eq28` · line 1387 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq28 : set28 = prefix28.toFinset
+A126326Certificate.set_eq28 : A126326Certificate.set28 = A126326Certificate.prefix28.toFinset
 ```
 
-- `sub28` · line 1388 · unverified · axioms unavailable
+- `A126326Certificate.sub28` · line 1388 · verified · axioms none
 
 ```lean
-theorem sub28 : ∀ x ∈ prefix27, x ∈ prefix28
+A126326Certificate.sub28 (x : ℕ) : x ∈ A126326Certificate.prefix27 → x ∈ A126326Certificate.prefix28
 ```
 
-- `gaps28` · line 1393 · unverified · axioms unavailable
+- `A126326Certificate.gaps28` · line 1393 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps28 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104,376280,1166752,3592416] : List ℕ), simpleGap prefix27 g
+A126326Certificate.gaps28 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104, 376280, 1166752, 3592416] →
+    A126326Certificate.simpleGap A126326Certificate.prefix27 g
 ```
 
-- `next28` · line 1396 · unverified · axioms unavailable
+- `A126326Certificate.next28` · line 1396 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next28 : OMA.S_oeis_a126326.next prefix27 = 5549640
+A126326Certificate.next28 : OMA.S_oeis_a126326.next A126326Certificate.prefix27 = 5549640
 ```
 
-- `terms28` · line 1400 · unverified · axioms unavailable
+- `A126326Certificate.terms28` · line 1400 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms28 : terms 27 = prefix28
+A126326Certificate.terms28 : OMA.S_oeis_a126326.terms 27 = A126326Certificate.prefix28
 ```
 
-- `value28` · line 1404 · unverified · axioms unavailable
+- `A126326Certificate.value28` · line 1404 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value28 : a 28 = 5549640
+A126326Certificate.value28 : OMA.S_oeis_a126326.a 28 = 5549640
 ```
 
-- `sums28` · line 1408 · unverified · axioms unavailable
+- `A126326Certificate.sums28` · line 1408 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums28 : ∀ m, SumReach set28 m ↔ InIntervals m intervals28
+A126326Certificate.sums28 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set28 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals28
 ```
 
-- `nd29` · line 1419 · unverified · axioms unavailable
+- `A126326Certificate.nd29` · line 1419 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd29 : prefix29.Nodup
+A126326Certificate.nd29 : A126326Certificate.prefix29.Nodup
 ```
 
-- `set_eq29` · line 1422 · unverified · axioms unavailable
+- `A126326Certificate.set_eq29` · line 1422 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq29 : set29 = prefix29.toFinset
+A126326Certificate.set_eq29 : A126326Certificate.set29 = A126326Certificate.prefix29.toFinset
 ```
 
-- `sub29` · line 1423 · unverified · axioms unavailable
+- `A126326Certificate.sub29` · line 1423 · verified · axioms none
 
 ```lean
-theorem sub29 : ∀ x ∈ prefix28, x ∈ prefix29
+A126326Certificate.sub29 (x : ℕ) : x ∈ A126326Certificate.prefix28 → x ∈ A126326Certificate.prefix29
 ```
 
-- `gaps29` · line 1428 · unverified · axioms unavailable
+- `A126326Certificate.gaps29` · line 1428 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps29 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104,376280,1166752,3592416,11099280] : List ℕ), simpleGap prefix28 g
+A126326Certificate.gaps29 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104, 376280, 1166752, 3592416, 11099280] →
+    A126326Certificate.simpleGap A126326Certificate.prefix28 g
 ```
 
-- `next29` · line 1437 · unverified · axioms unavailable
+- `A126326Certificate.next29` · line 1437 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next29 : OMA.S_oeis_a126326.next prefix28 = 13524944
+A126326Certificate.next29 : OMA.S_oeis_a126326.next A126326Certificate.prefix28 = 13524944
 ```
 
-- `terms29` · line 1441 · unverified · axioms unavailable
+- `A126326Certificate.terms29` · line 1441 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms29 : terms 28 = prefix29
+A126326Certificate.terms29 : OMA.S_oeis_a126326.terms 28 = A126326Certificate.prefix29
 ```
 
-- `value29` · line 1445 · unverified · axioms unavailable
+- `A126326Certificate.value29` · line 1445 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value29 : a 29 = 13524944
+A126326Certificate.value29 : OMA.S_oeis_a126326.a 29 = 13524944
 ```
 
-- `sums29` · line 1449 · unverified · axioms unavailable
+- `A126326Certificate.sums29` · line 1449 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums29 : ∀ m, SumReach set29 m ↔ InIntervals m intervals29
+A126326Certificate.sums29 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set29 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals29
 ```
 
-- `nd30` · line 1460 · unverified · axioms unavailable
+- `A126326Certificate.nd30` · line 1460 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem nd30 : prefix30.Nodup
+A126326Certificate.nd30 : A126326Certificate.prefix30.Nodup
 ```
 
-- `set_eq30` · line 1463 · unverified · axioms unavailable
+- `A126326Certificate.set_eq30` · line 1463 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem set_eq30 : set30 = prefix30.toFinset
+A126326Certificate.set_eq30 : A126326Certificate.set30 = A126326Certificate.prefix30.toFinset
 ```
 
-- `sub30` · line 1464 · unverified · axioms unavailable
+- `A126326Certificate.sub30` · line 1464 · verified · axioms none
 
 ```lean
-theorem sub30 : ∀ x ∈ prefix29, x ∈ prefix30
+A126326Certificate.sub30 (x : ℕ) : x ∈ A126326Certificate.prefix29 → x ∈ A126326Certificate.prefix30
 ```
 
-- `gaps30` · line 1469 · unverified · axioms unavailable
+- `A126326Certificate.gaps30` · line 1469 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem gaps30 : ∀ g ∈ ([4,26,70,236,350,1504,3936,13188,39112,123104,376280,1166752,3592416,11099280] : List ℕ), simpleGap prefix29 g
+A126326Certificate.gaps30 (g : ℕ) :
+  g ∈ [4, 26, 70, 236, 350, 1504, 3936, 13188, 39112, 123104, 376280, 1166752, 3592416, 11099280] →
+    A126326Certificate.simpleGap A126326Certificate.prefix29 g
 ```
 
-- `next30` · line 1472 · unverified · axioms unavailable
+- `A126326Certificate.next30` · line 1472 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next30 : OMA.S_oeis_a126326.next prefix29 = 17117360
+A126326Certificate.next30 : OMA.S_oeis_a126326.next A126326Certificate.prefix29 = 17117360
 ```
 
-- `terms30` · line 1476 · unverified · axioms unavailable
+- `A126326Certificate.terms30` · line 1476 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms30 : terms 29 = prefix30
+A126326Certificate.terms30 : OMA.S_oeis_a126326.terms 29 = A126326Certificate.prefix30
 ```
 
-- `value30` · line 1480 · unverified · axioms unavailable
+- `A126326Certificate.value30` · line 1480 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem value30 : a 30 = 17117360
+A126326Certificate.value30 : OMA.S_oeis_a126326.a 30 = 17117360
 ```
 
-- `sums30` · line 1484 · unverified · axioms unavailable
+- `A126326Certificate.sums30` · line 1484 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sums30 : ∀ m, SumReach set30 m ↔ InIntervals m intervals30
+A126326Certificate.sums30 (m : ℕ) :
+  A126326Certificate.SumReach A126326Certificate.set30 m ↔
+    A126326Certificate.InIntervals m A126326Certificate.intervals30
 ```
 
-- `finite_recurrence` · line 1494 · unverified · axioms unavailable
+- `A126326Certificate.finite_recurrence` · line 1494 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem finite_recurrence (n : ℕ) (hn : 17 ≤ n) (hnmax : n ≤ 30) : (a n : ℤ) = 2*a (n-2)+4*a (n-4)-2*a (n-6)
+A126326Certificate.finite_recurrence (n : ℕ) (hn : 17 ≤ n) (hnmax : n ≤ 30) :
+  ↑(OMA.S_oeis_a126326.a n) =
+    2 * ↑(OMA.S_oeis_a126326.a (n - 2)) + 4 * ↑(OMA.S_oeis_a126326.a (n - 4)) - 2 * ↑(OMA.S_oeis_a126326.a (n - 6))
 ```
 
 ### [`Fast500.lean`](lean/unverified/Fast500.lean)
@@ -4096,7 +4322,7 @@ theorem finite_recurrence (n : ℕ) (hn : 17 ≤ n) (hnmax : n ≤ 30) : (a n : 
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `in_insertInterval` · line 65 · unverified · axioms unavailable
 
@@ -28434,7 +28660,7 @@ theorem next_cert_set (L : List ℕ) (S : Finset ℕ) (xs : List (ℕ × ℕ)) (
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `in_insertInterval` · line 66 · unverified · axioms unavailable
 
@@ -33380,213 +33606,264 @@ theorem value200 : a 200 = 6819103649040523996613289603374677496124676243456
 theorem sums200 : ∀ m, SumReach prefix200.toFinset m ↔ InIntervals m intervals200
 ```
 
-### [`GFTailTest.lean`](lean/unverified/GFTailTest.lean)
+### [`GFTailTest.lean`](lean/GFTailTest.lean)
 
-**unverified (not standalone, imports `Base16.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Base16.lean`).**
 
-First error
-
-> unknown module prefix 'Base16'
-
-- `cast_step` · line 13 · unverified · axioms unavailable
+- `A126326Squares.cast_step` · line 13 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 26 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 31 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 31 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 50 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 50 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 62 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 62 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `base_six` · line 82 · unverified · axioms unavailable
+- `A126326Squares.base_six` · line 82 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_six (v : State ℤ) : baseStep^[6] v = scale 4 (blockStep v)
+A126326Squares.base_six (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6] v = A126326Squares.scale 4 (A126326Squares.blockStep v)
 ```
 
-- `block_scale` · line 88 · unverified · axioms unavailable
+- `A126326Squares.block_scale` · line 88 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block_scale (a : ℤ) (v : State ℤ) : blockStep (scale a v) = scale a (blockStep v)
+A126326Squares.block_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.blockStep (A126326Squares.scale a v) = A126326Squares.scale a (A126326Squares.blockStep v)
 ```
 
-- `scale_scale` · line 95 · unverified · axioms unavailable
+- `A126326Squares.scale_scale` · line 95 · verified · axioms `propext`
 
 ```lean
-theorem scale_scale (a b : ℤ) (v : State ℤ) : scale a (scale b v) = scale (a*b) v
+A126326Squares.scale_scale (a b : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.scale a (A126326Squares.scale b v) = A126326Squares.scale (a * b) v
 ```
 
-- `base_blocks` · line 99 · unverified · axioms unavailable
+- `A126326Squares.base_blocks` · line 99 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_blocks (k : ℕ) (v : State ℤ) :
-    baseStep^[6*k] v = scale (4^k) (blockStep^[k] v)
+A126326Squares.base_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6 * k] v = A126326Squares.scale (4 ^ k) (A126326Squares.blockStep^[k] v)
 ```
 
-- `observe_step` · line 109 · unverified · axioms unavailable
+- `A126326Squares.observe_step` · line 109 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe_step : Function.Semiconj observe blockStep step
+A126326Squares.observe_step : Function.Semiconj A126326Squares.observe A126326Squares.blockStep A126326Squares.step
 ```
 
-- `first_blocks` · line 116 · unverified · axioms unavailable
+- `A126326Squares.first_blocks` · line 116 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_blocks (k : ℕ) (v : State ℤ) :
-    (baseStep^[6*k] v).1 = 4^k * value (observe v) k
+A126326Squares.first_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  (A126326Squares.baseStep^[6 * k] v).1 = 4 ^ k * A126326Squares.value (A126326Squares.observe v) k
 ```
 
-- `nonsquare_scaled` · line 123 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_scaled` · line 123 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬ IsSquare z) : ¬ IsSquare (4^k*z)
+A126326Squares.nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬IsSquare z) : ¬IsSquare (4 ^ k * z)
 ```
 
-- `tail_blocks` · line 142 · unverified · axioms unavailable
+- `A126326Squares.tail_blocks` · line 142 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks (r k : ℕ) : tail (r+12*k) = 4^k * value (observe (tailSeed r)) k
+A126326Squares.tail_blocks (r k : ℕ) :
+  A126326Squares.tail (r + 12 * k) = 4 ^ k * A126326Squares.value (A126326Squares.observe (A126326Squares.tailSeed r)) k
 ```
 
-- `tail_shift` · line 153 · unverified · axioms unavailable
+- `A126326Squares.tail_shift` · line 153 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_shift (n j : ℕ) : tail (n+2*j) =
-    (baseStep^[j] (baseStep^[n/2]
-      (if n%2=0 then (752,1968,6594) else (1618,5090,15620)))).1
+A126326Squares.tail_shift (n j : ℕ) :
+  A126326Squares.tail (n + 2 * j) =
+    (A126326Squares.baseStep^[j]
+        (A126326Squares.baseStep^[n / 2] (if n % 2 = 0 then (752, 1968, 6594) else (1618, 5090, 15620)))).1
 ```
 
-- `tail_recurrence` · line 160 · unverified · axioms unavailable
+- `A126326Squares.tail_recurrence` · line 160 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_recurrence (n : ℕ) :
-    tail (n+6) = 2*tail (n+4)+4*tail (n+2)-2*tail n
+A126326Squares.tail_recurrence (n : ℕ) :
+  A126326Squares.tail (n + 6) =
+    2 * A126326Squares.tail (n + 4) + 4 * A126326Squares.tail (n + 2) - 2 * A126326Squares.tail n
 ```
 
-- `numerator_expanded` · line 179 · unverified · axioms unavailable
+- `A126326GeneratingFunction.numerator_expanded` · line 179 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem numerator_expanded : numerator =
-  X + C (2 : ℚ) * X^2 + C (3 : ℚ) * X^3 + C (5 : ℚ) * X^4 - X^5 + C (5 : ℚ) * X^6 - C (9 : ℚ) * X^7 -
-    C (2 : ℚ) * X^8 + C (6 : ℚ) * X^9 - C (10 : ℚ) * X^10 + C (166 : ℚ) * X^11 - C (114 : ℚ) * X^12 +
-    C (184 : ℚ) * X^13 - C (472 : ℚ) * X^14 + C (26 : ℚ) * X^15 + C (210 : ℚ) * X^16
+A126326GeneratingFunction.numerator_expanded :
+  A126326GeneratingFunction.numerator =
+    PowerSeries.X + PowerSeries.C 2 * PowerSeries.X ^ 2 + PowerSeries.C 3 * PowerSeries.X ^ 3 +
+                              PowerSeries.C 5 * PowerSeries.X ^ 4 -
+                            PowerSeries.X ^ 5 +
+                          PowerSeries.C 5 * PowerSeries.X ^ 6 -
+                        PowerSeries.C 9 * PowerSeries.X ^ 7 -
+                      PowerSeries.C 2 * PowerSeries.X ^ 8 +
+                    PowerSeries.C 6 * PowerSeries.X ^ 9 -
+                  PowerSeries.C 10 * PowerSeries.X ^ 10 +
+                PowerSeries.C 166 * PowerSeries.X ^ 11 -
+              PowerSeries.C 114 * PowerSeries.X ^ 12 +
+            PowerSeries.C 184 * PowerSeries.X ^ 13 -
+          PowerSeries.C 472 * PowerSeries.X ^ 14 +
+        PowerSeries.C 26 * PowerSeries.X ^ 15 +
+      PowerSeries.C 210 * PowerSeries.X ^ 16
 ```
 
-- `coefficient_product` · line 186 · unverified · axioms unavailable
+- `A126326GeneratingFunction.coefficient_product` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coefficient_product (n : ℕ) : coeff n (F*denominator) =
-    (if n=0 then 0 else (a n : ℚ)) -
-    2 * (if 2≤n then (if n-2=0 then 0 else (a (n-2):ℚ)) else 0) -
-    4 * (if 4≤n then (if n-4=0 then 0 else (a (n-4):ℚ)) else 0) +
-    2 * (if 6≤n then (if n-6=0 then 0 else (a (n-6):ℚ)) else 0)
+A126326GeneratingFunction.coefficient_product (n : ℕ) :
+  (PowerSeries.coeff n) (A126326GeneratingFunction.F * A126326GeneratingFunction.denominator) =
+    (((if n = 0 then 0 else ↑(OMA.S_oeis_a126326.a n)) -
+          2 * if 2 ≤ n then if n - 2 = 0 then 0 else ↑(OMA.S_oeis_a126326.a (n - 2)) else 0) -
+        4 * if 4 ≤ n then if n - 4 = 0 then 0 else ↑(OMA.S_oeis_a126326.a (n - 4)) else 0) +
+      2 * if 6 ≤ n then if n - 6 = 0 then 0 else ↑(OMA.S_oeis_a126326.a (n - 6)) else 0
 ```
 
-- `numerator_high` · line 197 · unverified · axioms unavailable
+- `A126326GeneratingFunction.numerator_high` · line 197 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem numerator_high (n : ℕ) (hn : 16<n) : coeff n numerator = 0
+A126326GeneratingFunction.numerator_high (n : ℕ) (hn : 16 < n) :
+  (PowerSeries.coeff n) A126326GeneratingFunction.numerator = 0
 ```
 
-- `gf_of_recurrence` · line 218 · unverified · axioms unavailable
+- `A126326GeneratingFunction.gf_of_recurrence` · line 218 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem gf_of_recurrence
-    (hr : ∀ n : ℕ, 16<n → (a n : ℤ)=2*a (n-2)+4*a (n-4)-2*a (n-6)) :
-    F*denominator = numerator
+A126326GeneratingFunction.gf_of_recurrence
+  (hr :
+    ∀ (n : ℕ),
+      16 < n →
+        ↑(OMA.S_oeis_a126326.a n) =
+          2 * ↑(OMA.S_oeis_a126326.a (n - 2)) + 4 * ↑(OMA.S_oeis_a126326.a (n - 4)) -
+            2 * ↑(OMA.S_oeis_a126326.a (n - 6))) :
+  A126326GeneratingFunction.F * A126326GeneratingFunction.denominator = A126326GeneratingFunction.numerator
 ```
 
-- `recurrence_of_gf` · line 251 · unverified · axioms unavailable
+- `A126326GeneratingFunction.recurrence_of_gf` · line 251 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem recurrence_of_gf (hf : F*denominator=numerator) (n : ℕ) (hn : 16<n) :
-    (a n : ℤ)=2*a (n-2)+4*a (n-4)-2*a (n-6)
+A126326GeneratingFunction.recurrence_of_gf
+  (hf : A126326GeneratingFunction.F * A126326GeneratingFunction.denominator = A126326GeneratingFunction.numerator)
+  (n : ℕ) (hn : 16 < n) :
+  ↑(OMA.S_oeis_a126326.a n) =
+    2 * ↑(OMA.S_oeis_a126326.a (n - 2)) + 4 * ↑(OMA.S_oeis_a126326.a (n - 4)) - 2 * ↑(OMA.S_oeis_a126326.a (n - 6))
 ```
 
-- `gf_iff_recurrence` · line 266 · unverified · axioms unavailable
+- `A126326GeneratingFunction.gf_iff_recurrence` · line 266 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem gf_iff_recurrence : F*denominator=numerator ↔
-    ∀ n : ℕ, 16<n → (a n : ℤ)=2*a (n-2)+4*a (n-4)-2*a (n-6)
+A126326GeneratingFunction.gf_iff_recurrence :
+  A126326GeneratingFunction.F * A126326GeneratingFunction.denominator = A126326GeneratingFunction.numerator ↔
+    ∀ (n : ℕ),
+      16 < n →
+        ↑(OMA.S_oeis_a126326.a n) =
+          2 * ↑(OMA.S_oeis_a126326.a (n - 2)) + 4 * ↑(OMA.S_oeis_a126326.a (n - 4)) -
+            2 * ↑(OMA.S_oeis_a126326.a (n - 6))
 ```
 
-- `tail_identification` · line 274 · unverified · axioms unavailable
+- `A126326GeneratingFunction.tail_identification` · line 274 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_identification
-    (hr : ∀ n : ℕ, 16<n → (a n : ℤ)=2*a (n-2)+4*a (n-4)-2*a (n-6))
-    (n : ℕ) : (a (n+12) : ℤ) = tail n
+A126326GeneratingFunction.tail_identification
+  (hr :
+    ∀ (n : ℕ),
+      16 < n →
+        ↑(OMA.S_oeis_a126326.a n) =
+          2 * ↑(OMA.S_oeis_a126326.a (n - 2)) + 4 * ↑(OMA.S_oeis_a126326.a (n - 4)) -
+            2 * ↑(OMA.S_oeis_a126326.a (n - 6)))
+  (n : ℕ) : ↑(OMA.S_oeis_a126326.a (n + 12)) = A126326Squares.tail n
 ```
 
-### [`GFTest.lean`](lean/unverified/GFTest.lean)
+### [`GFTest.lean`](lean/GFTest.lean)
 
-**unverified (not standalone, imports `Base16.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Base16.lean`).**
 
-First error
-
-> unknown module prefix 'Base16'
-
-- `numerator_expanded` · line 11 · unverified · axioms unavailable
+- `A126326GeneratingFunction.numerator_expanded` · line 11 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem numerator_expanded : numerator =
-  X + C (2 : ℚ) * X^2 + C (3 : ℚ) * X^3 + C (5 : ℚ) * X^4 - X^5 + C (5 : ℚ) * X^6 - C (9 : ℚ) * X^7 -
-    C (2 : ℚ) * X^8 + C (6 : ℚ) * X^9 - C (10 : ℚ) * X^10 + C (166 : ℚ) * X^11 - C (114 : ℚ) * X^12 +
-    C (184 : ℚ) * X^13 - C (472 : ℚ) * X^14 + C (26 : ℚ) * X^15 + C (210 : ℚ) * X^16
+A126326GeneratingFunction.numerator_expanded :
+  A126326GeneratingFunction.numerator =
+    PowerSeries.X + PowerSeries.C 2 * PowerSeries.X ^ 2 + PowerSeries.C 3 * PowerSeries.X ^ 3 +
+                              PowerSeries.C 5 * PowerSeries.X ^ 4 -
+                            PowerSeries.X ^ 5 +
+                          PowerSeries.C 5 * PowerSeries.X ^ 6 -
+                        PowerSeries.C 9 * PowerSeries.X ^ 7 -
+                      PowerSeries.C 2 * PowerSeries.X ^ 8 +
+                    PowerSeries.C 6 * PowerSeries.X ^ 9 -
+                  PowerSeries.C 10 * PowerSeries.X ^ 10 +
+                PowerSeries.C 166 * PowerSeries.X ^ 11 -
+              PowerSeries.C 114 * PowerSeries.X ^ 12 +
+            PowerSeries.C 184 * PowerSeries.X ^ 13 -
+          PowerSeries.C 472 * PowerSeries.X ^ 14 +
+        PowerSeries.C 26 * PowerSeries.X ^ 15 +
+      PowerSeries.C 210 * PowerSeries.X ^ 16
 ```
 
-- `coefficient_product` · line 18 · unverified · axioms unavailable
+- `A126326GeneratingFunction.coefficient_product` · line 18 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem coefficient_product (n : ℕ) : coeff n (F*denominator) =
-    (if n=0 then 0 else (a n : ℚ)) -
-    2 * (if 2≤n then (if n-2=0 then 0 else (a (n-2):ℚ)) else 0) -
-    4 * (if 4≤n then (if n-4=0 then 0 else (a (n-4):ℚ)) else 0) +
-    2 * (if 6≤n then (if n-6=0 then 0 else (a (n-6):ℚ)) else 0)
+A126326GeneratingFunction.coefficient_product (n : ℕ) :
+  (PowerSeries.coeff n) (A126326GeneratingFunction.F * A126326GeneratingFunction.denominator) =
+    (((if n = 0 then 0 else ↑(OMA.S_oeis_a126326.a n)) -
+          2 * if 2 ≤ n then if n - 2 = 0 then 0 else ↑(OMA.S_oeis_a126326.a (n - 2)) else 0) -
+        4 * if 4 ≤ n then if n - 4 = 0 then 0 else ↑(OMA.S_oeis_a126326.a (n - 4)) else 0) +
+      2 * if 6 ≤ n then if n - 6 = 0 then 0 else ↑(OMA.S_oeis_a126326.a (n - 6)) else 0
 ```
 
-- `numerator_high` · line 29 · unverified · axioms unavailable
+- `A126326GeneratingFunction.numerator_high` · line 29 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem numerator_high (n : ℕ) (hn : 16<n) : coeff n numerator = 0
+A126326GeneratingFunction.numerator_high (n : ℕ) (hn : 16 < n) :
+  (PowerSeries.coeff n) A126326GeneratingFunction.numerator = 0
 ```
 
-- `gf_of_recurrence` · line 50 · unverified · axioms unavailable
+- `A126326GeneratingFunction.gf_of_recurrence` · line 50 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem gf_of_recurrence
-    (hr : ∀ n : ℕ, 16<n → (a n : ℤ)=2*a (n-2)+4*a (n-4)-2*a (n-6)) :
-    F*denominator = numerator
+A126326GeneratingFunction.gf_of_recurrence
+  (hr :
+    ∀ (n : ℕ),
+      16 < n →
+        ↑(OMA.S_oeis_a126326.a n) =
+          2 * ↑(OMA.S_oeis_a126326.a (n - 2)) + 4 * ↑(OMA.S_oeis_a126326.a (n - 4)) -
+            2 * ↑(OMA.S_oeis_a126326.a (n - 6))) :
+  A126326GeneratingFunction.F * A126326GeneratingFunction.denominator = A126326GeneratingFunction.numerator
 ```
 
 ### [`GapPowerExample.lean`](lean/unverified/GapPowerExample.lean)
@@ -34279,46 +34556,39 @@ theorem sum_pattern (n : ℕ) : SumReach pref18.toFinset n ↔
 theorem candidate_product : ∃ S⊆pref18.toFinset,S.Nonempty ∧ (∏ x∈S,x)=19788
 ```
 
-### [`GapUpdate.lean`](lean/unverified/GapUpdate.lean)
+### [`GapUpdate.lean`](lean/GapUpdate.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `pattern_reflect` · line 9 · unverified · axioms unavailable
+- `A126326Gaps.pattern_reflect` · line 9 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem pattern_reflect (T : ℤ) (H : ℤ → Prop) (z : ℤ) :
-    pattern T H (T-z) ↔ pattern T H z
+A126326Gaps.pattern_reflect (T : ℤ) (H : ℤ → Prop) (z : ℤ) : A126326Gaps.pattern T H (T - z) ↔ A126326Gaps.pattern T H z
 ```
 
-- `advance_bound` · line 14 · unverified · axioms unavailable
+- `A126326Gaps.advance_bound` · line 14 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem advance_bound (T d : ℤ) (H : ℤ → Prop) (hd : 0≤d)
-    (hH : ∀ z, H z → 0<z ∧ z<T-d) (z : ℤ) (hz : advance T d H z) :
-    0<z ∧ z<T-d
+A126326Gaps.advance_bound (T d : ℤ) (H : ℤ → Prop) (hd : 0 ≤ d) (hH : ∀ (z : ℤ), H z → 0 < z ∧ z < T - d) (z : ℤ)
+  (hz : A126326Gaps.advance T d H z) : 0 < z ∧ z < T - d
 ```
 
-- `lower_update` · line 22 · unverified · axioms unavailable
+- `A126326Gaps.lower_update` · line 22 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem lower_update (T d : ℤ) (H : ℤ → Prop) (hd : 0≤d) (hdT : d<T)
-    (hH : ∀ z, H z → 0<z ∧ z<T-d) (z : ℤ) (hz : z<T-d) :
-    (pattern T H z ∨ pattern T H (z-(T-d))) ↔
-      pattern (T+(T-d)) (advance T d H) z
+A126326Gaps.lower_update (T d : ℤ) (H : ℤ → Prop) (hd : 0 ≤ d) (hdT : d < T) (hH : ∀ (z : ℤ), H z → 0 < z ∧ z < T - d)
+  (z : ℤ) (hz : z < T - d) :
+  A126326Gaps.pattern T H z ∨ A126326Gaps.pattern T H (z - (T - d)) ↔
+    A126326Gaps.pattern (T + (T - d)) (A126326Gaps.advance T d H) z
 ```
 
-- `pattern_step` · line 47 · unverified · axioms unavailable
+- `A126326Gaps.pattern_step` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem pattern_step (T d : ℤ) (H : ℤ → Prop) (hd : 0≤d) (hdT : d<T)
-    (hH : ∀ z, H z → 0<z ∧ z<T-d)
-    (hpairs : ∀ z, H z → ∀ w, H w → z+w≠d) (z : ℤ) :
-    (pattern T H z ∨ pattern T H (z-(T-d))) ↔
-      pattern (T+(T-d)) (advance T d H) z
+A126326Gaps.pattern_step (T d : ℤ) (H : ℤ → Prop) (hd : 0 ≤ d) (hdT : d < T) (hH : ∀ (z : ℤ), H z → 0 < z ∧ z < T - d)
+  (hpairs : ∀ (z : ℤ), H z → ∀ (w : ℤ), H w → z + w ≠ d) (z : ℤ) :
+  A126326Gaps.pattern T H z ∨ A126326Gaps.pattern T H (z - (T - d)) ↔
+    A126326Gaps.pattern (T + (T - d)) (A126326Gaps.advance T d H) z
 ```
 
 ### [`Generated.lean`](lean/unverified/Generated.lean)
@@ -39184,208 +39454,205 @@ theorem gf_iff_recurrence : F*denominator=numerator ↔
     ∀ n : ℕ, 16<n → (a n : ℤ)=2*a (n-2)+4*a (n-4)-2*a (n-6)
 ```
 
-### [`Helpers.lean`](lean/unverified/Helpers.lean)
+### [`Helpers.lean`](lean/Helpers.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `in_insertInterval` · line 66 · unverified · axioms unavailable
+- `A126326Certificate.in_insertInterval` · line 66 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_insertInterval (a b n : ℕ) (xs : List (ℕ × ℕ)) :
-    InIntervals n (insertInterval a b xs) ↔ (a ≤ n ∧ n ≤ b) ∨ InIntervals n xs
+A126326Certificate.in_insertInterval (a b n : ℕ) (xs : List (ℕ × ℕ)) :
+  A126326Certificate.InIntervals n (A126326Certificate.insertInterval a b xs) ↔
+    a ≤ n ∧ n ≤ b ∨ A126326Certificate.InIntervals n xs
 ```
 
-- `in_unionIntervals` · line 84 · unverified · axioms unavailable
+- `A126326Certificate.in_unionIntervals` · line 84 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_unionIntervals (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (unionIntervals xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_unionIntervals (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.unionIntervals xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_append` · line 101 · unverified · axioms unavailable
+- `A126326Certificate.in_append` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_append (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (xs++ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_append (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (xs ++ ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_mergeSorted` · line 110 · unverified · axioms unavailable
+- `A126326Certificate.in_mergeSorted` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_mergeSorted (fuel : ℕ) (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (mergeSorted fuel xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_mergeSorted (fuel : ℕ) (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.mergeSorted fuel xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_unionFast` · line 130 · unverified · axioms unavailable
+- `A126326Certificate.in_unionFast` · line 130 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_unionFast (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (unionFast xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_unionFast (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.unionFast xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_shiftIntervals` · line 136 · unverified · axioms unavailable
+- `A126326Certificate.in_shiftIntervals` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_shiftIntervals (x n : ℕ) (xs : List (ℕ × ℕ)) :
-    InIntervals n (shiftIntervals x xs) ↔ x ≤ n ∧ InIntervals (n-x) xs
+A126326Certificate.in_shiftIntervals (x n : ℕ) (xs : List (ℕ × ℕ)) :
+  A126326Certificate.InIntervals n (A126326Certificate.shiftIntervals x xs) ↔
+    x ≤ n ∧ A126326Certificate.InIntervals (n - x) xs
 ```
 
-- `sumReach_insert` · line 148 · unverified · axioms unavailable
+- `A126326Certificate.sumReach_insert` · line 148 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sumReach_insert (S : Finset ℕ) (x n : ℕ) (hx : x ∉ S) :
-    SumReach (insert x S) n ↔ SumReach S n ∨ (x ≤ n ∧ SumReach S (n-x))
+A126326Certificate.sumReach_insert (S : Finset ℕ) (x n : ℕ) (hx : x ∉ S) :
+  A126326Certificate.SumReach (insert x S) n ↔
+    A126326Certificate.SumReach S n ∨ x ≤ n ∧ A126326Certificate.SumReach S (n - x)
 ```
 
-- `interval_step` · line 164 · unverified · axioms unavailable
+- `A126326Certificate.interval_step` · line 164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem interval_step (S : Finset ℕ) (xs : List (ℕ × ℕ))
-    (hS : ∀ n, SumReach S n ↔ InIntervals n xs) (x : ℕ) (hx : x ∉ S) :
-    ∀ n, SumReach (insert x S) n ↔
-      InIntervals n (unionFast xs (shiftIntervals x xs))
+A126326Certificate.interval_step (S : Finset ℕ) (xs : List (ℕ × ℕ))
+  (hS : ∀ (n : ℕ), A126326Certificate.SumReach S n ↔ A126326Certificate.InIntervals n xs) (x : ℕ) (hx : x ∉ S) (n : ℕ) :
+  A126326Certificate.SumReach (insert x S) n ↔
+    A126326Certificate.InIntervals n (A126326Certificate.unionFast xs (A126326Certificate.shiftIntervals x xs))
 ```
 
-- `product_ne_of_divisors_bound` · line 178 · unverified · axioms unavailable
+- `A126326Certificate.product_ne_of_divisors_bound` · line 178 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem product_ne_of_divisors_bound (L : List ℕ) (n : ℕ)
-    (hpos : ∀ x ∈ L, 0 < x) (hbound : ∏ x ∈ divisorsIn L n, x < n) :
-    ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n
+A126326Certificate.product_ne_of_divisors_bound (L : List ℕ) (n : ℕ) (hpos : ∀ x ∈ L, 0 < x)
+  (hbound : ∏ x ∈ A126326Certificate.divisorsIn L n, x < n) (S : Finset ℕ) : S ⊆ L.toFinset → ∏ x ∈ S, x ≠ n
 ```
 
-- `power_ne_of_divMaxPow` · line 194 · unverified · axioms unavailable
+- `A126326Certificate.power_ne_of_divMaxPow` · line 194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_ne_of_divMaxPow (L : List ℕ) (n : ℕ)
-    (hpos : ∀ x ∈ L, 0 < x) (hrem : ∀ x ∈ L, n.divMaxPow x ≠ 1) :
-    ∀ x ∈ L, ∀ k : ℕ, x ^ k ≠ n
+A126326Certificate.power_ne_of_divMaxPow (L : List ℕ) (n : ℕ) (hpos : ∀ x ∈ L, 0 < x)
+  (hrem : ∀ x ∈ L, n.divMaxPow x ≠ 1) (x : ℕ) : x ∈ L → ∀ (k : ℕ), x ^ k ≠ n
 ```
 
-- `cover_of_sumReach` · line 201 · unverified · axioms unavailable
+- `A126326Certificate.cover_of_sumReach` · line 201 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cover_of_sumReach (L : List ℕ) (n : ℕ) (hn : 0 < n)
-    (h : SumReach L.toFinset n) : Covered L n
+A126326Certificate.cover_of_sumReach (L : List ℕ) (n : ℕ) (hn : 0 < n) (h : A126326Certificate.SumReach L.toFinset n) :
+  OMA.S_oeis_a126326.Covered L n
 ```
 
-- `cover_product` · line 210 · unverified · axioms unavailable
+- `A126326Certificate.cover_product` · line 210 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem cover_product (L : List ℕ) (S : Finset ℕ) (n : ℕ)
-    (hs : S ⊆ L.toFinset) (hne : S.Nonempty) (he : ∏ x ∈ S, x = n) :
-    Covered L n
+A126326Certificate.cover_product (L : List ℕ) (S : Finset ℕ) (n : ℕ) (hs : S ⊆ L.toFinset) (hne : S.Nonempty)
+  (he : ∏ x ∈ S, x = n) : OMA.S_oeis_a126326.Covered L n
 ```
 
-- `next_eq` · line 214 · unverified · axioms unavailable
+- `A126326Certificate.next_eq` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_eq (L : List ℕ) (n : ℕ) (hn : 0 < n)
-    (hnot : ¬ Covered L n) (hbelow : ∀ m, 0 < m → m < n → Covered L m) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_eq (L : List ℕ) (n : ℕ) (hn : 0 < n) (hnot : ¬OMA.S_oeis_a126326.Covered L n)
+  (hbelow : ∀ (m : ℕ), 0 < m → m < n → OMA.S_oeis_a126326.Covered L m) : OMA.S_oeis_a126326.next L = n
 ```
 
-- `next_eq_of_intervals` · line 223 · unverified · axioms unavailable
+- `A126326Certificate.next_eq_of_intervals` · line 223 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_eq_of_intervals (L : List ℕ) (xs : List (ℕ × ℕ)) (n : ℕ)
-    (hS : ∀ m, SumReach L.toFinset m ↔ InIntervals m xs)
-    (hn : 0 < n) (hmiss : ¬InIntervals n xs)
-    (hprod : ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n)
-    (hpow : ∀ x ∈ L, ∀ k : ℕ, x^k ≠ n)
-    (hbelow : ∀ m, 0 < m → m < n → ¬ InIntervals m xs → Covered L m) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_eq_of_intervals (L : List ℕ) (xs : List (ℕ × ℕ)) (n : ℕ)
+  (hS : ∀ (m : ℕ), A126326Certificate.SumReach L.toFinset m ↔ A126326Certificate.InIntervals m xs) (hn : 0 < n)
+  (hmiss : ¬A126326Certificate.InIntervals n xs) (hprod : ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n)
+  (hpow : ∀ x ∈ L, ∀ (k : ℕ), x ^ k ≠ n)
+  (hbelow : ∀ (m : ℕ), 0 < m → m < n → ¬A126326Certificate.InIntervals m xs → OMA.S_oeis_a126326.Covered L m) :
+  OMA.S_oeis_a126326.next L = n
 ```
 
-- `in_singletonIntervals` · line 243 · unverified · axioms unavailable
+- `A126326Certificate.in_singletonIntervals` · line 243 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_singletonIntervals (G : List ℕ) (n : ℕ) :
-    InIntervals n (singletonIntervals G) ↔ n ∈ G
+A126326Certificate.in_singletonIntervals (G : List ℕ) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.singletonIntervals G) ↔ n ∈ G
 ```
 
-- `mem_gap_of_fillsBelow` · line 261 · unverified · axioms unavailable
+- `A126326Certificate.mem_gap_of_fillsBelow` · line 261 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mem_gap_of_fillsBelow (xs : List (ℕ × ℕ)) (G : List ℕ) (n m : ℕ)
-    (h : fillsBelow xs G n) (hm : m < n) (hnot : ¬InIntervals m xs) : m ∈ G
+A126326Certificate.mem_gap_of_fillsBelow (xs : List (ℕ × ℕ)) (G : List ℕ) (n m : ℕ)
+  (h : A126326Certificate.fillsBelow xs G n) (hm : m < n) (hnot : ¬A126326Certificate.InIntervals m xs) : m ∈ G
 ```
 
-- `simpleGap_covered` · line 283 · unverified · axioms unavailable
+- `A126326Certificate.simpleGap_covered` · line 283 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem simpleGap_covered (L : List ℕ) (n : ℕ) (h : simpleGap L n) : Covered L n
+A126326Certificate.simpleGap_covered (L : List ℕ) (n : ℕ) (h : A126326Certificate.simpleGap L n) :
+  OMA.S_oeis_a126326.Covered L n
 ```
 
-- `product_ne_of_subsets` · line 295 · unverified · axioms unavailable
+- `A126326Certificate.product_ne_of_subsets` · line 295 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem product_ne_of_subsets (L : List ℕ) (n : ℕ)
-    (h : ∀ S ∈ (divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n) :
-    ∀ S ⊆ L.toFinset, ∏ x ∈ S, x ≠ n
+A126326Certificate.product_ne_of_subsets (L : List ℕ) (n : ℕ)
+  (h : ∀ S ∈ (A126326Certificate.divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n) (S : Finset ℕ) :
+  S ⊆ L.toFinset → ∏ x ∈ S, x ≠ n
 ```
 
-- `stripCheck_pow` · line 310 · unverified · axioms unavailable
+- `A126326Certificate.stripCheck_pow` · line 310 · verified · axioms `propext`
 
 ```lean
-theorem stripCheck_pow (fuel b k : ℕ) (hb : 0 < b) : stripCheck fuel b (b^k) = false
+A126326Certificate.stripCheck_pow (fuel b k : ℕ) (hb : 0 < b) : A126326Certificate.stripCheck fuel b (b ^ k) = false
 ```
 
-- `power_ne_of_stripCheck` · line 323 · unverified · axioms unavailable
+- `A126326Certificate.power_ne_of_stripCheck` · line 323 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem power_ne_of_stripCheck (L : List ℕ) (n fuel : ℕ) (hn : 1 < n)
-    (hpos : ∀ x ∈ L, 0 < x)
-    (hcheck : ∀ x ∈ L, x = 1 ∨ stripCheck fuel x n = true) :
-    ∀ x ∈ L, ∀ k : ℕ, x^k ≠ n
+A126326Certificate.power_ne_of_stripCheck (L : List ℕ) (n fuel : ℕ) (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x)
+  (hcheck : ∀ x ∈ L, x = 1 ∨ A126326Certificate.stripCheck fuel x n = true) (x : ℕ) : x ∈ L → ∀ (k : ℕ), x ^ k ≠ n
 ```
 
-- `next_cert` · line 334 · unverified · axioms unavailable
+- `A126326Certificate.next_cert` · line 334 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_cert (L : List ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
-    (hS : ∀ m, SumReach L.toFinset m ↔ InIntervals m xs)
-    (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬InIntervals n xs)
-    (hprod : ∀ S ∈ (divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n)
-    (hpow : ∀ x ∈ L, x = 1 ∨ stripCheck (Nat.log2 n + 1) x n = true)
-    (hgaps : ∀ g ∈ G, simpleGap L g) (hfill : fillsBelow xs G n) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_cert (L : List ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
+  (hS : ∀ (m : ℕ), A126326Certificate.SumReach L.toFinset m ↔ A126326Certificate.InIntervals m xs) (hn : 1 < n)
+  (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬A126326Certificate.InIntervals n xs)
+  (hprod : ∀ S ∈ (A126326Certificate.divisorsIn L n).powerset, ∏ x ∈ S, x ≠ n)
+  (hpow : ∀ x ∈ L, x = 1 ∨ A126326Certificate.stripCheck (n.log2 + 1) x n = true)
+  (hgaps : ∀ g ∈ G, A126326Certificate.simpleGap L g) (hfill : A126326Certificate.fillsBelow xs G n) :
+  OMA.S_oeis_a126326.next L = n
 ```
 
-- `intervals_initial` · line 346 · unverified · axioms unavailable
+- `A126326Certificate.intervals_initial` · line 346 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem intervals_initial : ∀ m, SumReach ([1] : List ℕ).toFinset m ↔
-    InIntervals m [(0,1)]
+A126326Certificate.intervals_initial (m : ℕ) :
+  A126326Certificate.SumReach [1].toFinset m ↔ A126326Certificate.InIntervals m [(0, 1)]
 ```
 
-- `listSet_eq` · line 358 · unverified · axioms unavailable
+- `A126326Certificate.listSet_eq` · line 358 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem listSet_eq (L : List ℕ) (h : L.Nodup) : listSet L h = L.toFinset
+A126326Certificate.listSet_eq (L : List ℕ) (h : L.Nodup) : A126326Certificate.listSet L h = L.toFinset
 ```
 
-- `simpleGap_mono` · line 362 · unverified · axioms unavailable
+- `A126326Certificate.simpleGap_mono` · line 362 · verified · axioms none
 
 ```lean
-theorem simpleGap_mono (L M : List ℕ) (hsub : ∀ x ∈ L, x ∈ M) (n : ℕ)
-    (h : simpleGap L n) : simpleGap M n
+A126326Certificate.simpleGap_mono (L M : List ℕ) (hsub : ∀ x ∈ L, x ∈ M) (n : ℕ)
+  (h : A126326Certificate.simpleGap L n) : A126326Certificate.simpleGap M n
 ```
 
-- `next_cert_set` · line 369 · unverified · axioms unavailable
+- `A126326Certificate.next_cert_set` · line 369 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_cert_set (L : List ℕ) (S : Finset ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
-    (heq : S = L.toFinset) (hS : ∀ m, SumReach S m ↔ InIntervals m xs)
-    (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬InIntervals n xs)
-    (hprod : ∀ T ∈ (S.filter (fun x => x ∣ n)).powerset, ∏ x ∈ T, x ≠ n)
-    (hpow : ∀ x ∈ L, x = 1 ∨ stripCheck (Nat.log2 n + 1) x n = true)
-    (hgaps : ∀ g ∈ G, simpleGap L g) (hfill : fillsBelow xs G n) :
-    OMA.S_oeis_a126326.next L = n
+A126326Certificate.next_cert_set (L : List ℕ) (S : Finset ℕ) (xs : List (ℕ × ℕ)) (G : List ℕ) (n : ℕ)
+  (heq : S = L.toFinset) (hS : ∀ (m : ℕ), A126326Certificate.SumReach S m ↔ A126326Certificate.InIntervals m xs)
+  (hn : 1 < n) (hpos : ∀ x ∈ L, 0 < x) (hmiss : ¬A126326Certificate.InIntervals n xs)
+  (hprod : ∀ T ∈ {x ∈ S | x ∣ n}.powerset, ∏ x ∈ T, x ≠ n)
+  (hpow : ∀ x ∈ L, x = 1 ∨ A126326Certificate.stripCheck (n.log2 + 1) x n = true)
+  (hgaps : ∀ g ∈ G, A126326Certificate.simpleGap L g) (hfill : A126326Certificate.fillsBelow xs G n) :
+  OMA.S_oeis_a126326.next L = n
 ```
 
 ### [`IntegerSumset.lean`](lean/unverified/IntegerSumset.lean)
@@ -39420,174 +39687,168 @@ theorem sumReach_pair {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H)
       pattern (2*(2*e+2*h-d)+2*e) (fun t => H t ∨ t=2*e) z
 ```
 
-### [`IntegerSumsetTest.lean`](lean/unverified/IntegerSumsetTest.lean)
+### [`IntegerSumsetTest.lean`](lean/IntegerSumsetTest.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `pattern_reflect` · line 9 · unverified · axioms unavailable
+- `A126326Gaps.pattern_reflect` · line 9 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem pattern_reflect (T : ℤ) (H : ℤ → Prop) (z : ℤ) :
-    pattern T H (T-z) ↔ pattern T H z
+A126326Gaps.pattern_reflect (T : ℤ) (H : ℤ → Prop) (z : ℤ) : A126326Gaps.pattern T H (T - z) ↔ A126326Gaps.pattern T H z
 ```
 
-- `advance_bound` · line 14 · unverified · axioms unavailable
+- `A126326Gaps.advance_bound` · line 14 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem advance_bound (T d : ℤ) (H : ℤ → Prop) (hd : 0≤d)
-    (hH : ∀ z, H z → 0<z ∧ z<T-d) (z : ℤ) (hz : advance T d H z) :
-    0<z ∧ z<T-d
+A126326Gaps.advance_bound (T d : ℤ) (H : ℤ → Prop) (hd : 0 ≤ d) (hH : ∀ (z : ℤ), H z → 0 < z ∧ z < T - d) (z : ℤ)
+  (hz : A126326Gaps.advance T d H z) : 0 < z ∧ z < T - d
 ```
 
-- `lower_update` · line 22 · unverified · axioms unavailable
+- `A126326Gaps.lower_update` · line 22 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem lower_update (T d : ℤ) (H : ℤ → Prop) (hd : 0≤d) (hdT : d<T)
-    (hH : ∀ z, H z → 0<z ∧ z<T-d) (z : ℤ) (hz : z<T-d) :
-    (pattern T H z ∨ pattern T H (z-(T-d))) ↔
-      pattern (T+(T-d)) (advance T d H) z
+A126326Gaps.lower_update (T d : ℤ) (H : ℤ → Prop) (hd : 0 ≤ d) (hdT : d < T) (hH : ∀ (z : ℤ), H z → 0 < z ∧ z < T - d)
+  (z : ℤ) (hz : z < T - d) :
+  A126326Gaps.pattern T H z ∨ A126326Gaps.pattern T H (z - (T - d)) ↔
+    A126326Gaps.pattern (T + (T - d)) (A126326Gaps.advance T d H) z
 ```
 
-- `pattern_step` · line 47 · unverified · axioms unavailable
+- `A126326Gaps.pattern_step` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem pattern_step (T d : ℤ) (H : ℤ → Prop) (hd : 0≤d) (hdT : d<T)
-    (hH : ∀ z, H z → 0<z ∧ z<T-d)
-    (hpairs : ∀ z, H z → ∀ w, H w → z+w≠d) (z : ℤ) :
-    (pattern T H z ∨ pattern T H (z-(T-d))) ↔
-      pattern (T+(T-d)) (advance T d H) z
+A126326Gaps.pattern_step (T d : ℤ) (H : ℤ → Prop) (hd : 0 ≤ d) (hdT : d < T) (hH : ∀ (z : ℤ), H z → 0 < z ∧ z < T - d)
+  (hpairs : ∀ (z : ℤ), H z → ∀ (w : ℤ), H w → z + w ≠ d) (z : ℤ) :
+  A126326Gaps.pattern T H z ∨ A126326Gaps.pattern T H (z - (T - d)) ↔
+    A126326Gaps.pattern (T + (T - d)) (A126326Gaps.advance T d H) z
 ```
 
-- `geometry_bound` · line 101 · unverified · axioms unavailable
+- `A126326Gaps.geometry_bound` · line 101 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem geometry_bound {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H)
-    {z : ℤ} (hz : H z) : 0<z ∧ z≤h
+A126326Gaps.geometry_bound {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) {z : ℤ} (hz : H z) :
+  0 < z ∧ z ≤ h
 ```
 
-- `geometry_no_pair` · line 106 · unverified · axioms unavailable
+- `A126326Gaps.geometry_no_pair` · line 106 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem geometry_no_pair {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H)
-    (z : ℤ) (hz : H z) (w : ℤ) (hw : H w) : z+w≠d
+A126326Gaps.geometry_no_pair {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) (z : ℤ) (hz : H z) (w : ℤ)
+  (hw : H w) : z + w ≠ d
 ```
 
-- `geometry_advance` · line 112 · unverified · axioms unavailable
+- `A126326Gaps.geometry_advance` · line 112 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem geometry_advance {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H) :
-    advance (2*e+h) d H = (fun z => H z ∨ z=2*e)
+A126326Gaps.geometry_advance {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) :
+  A126326Gaps.advance (2 * e + h) d H = fun z => H z ∨ z = 2 * e
 ```
 
-- `pair_geometry` · line 129 · unverified · axioms unavailable
+- `A126326Gaps.pair_geometry` · line 129 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem pair_geometry {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H) :
-    geometry (2*e+2*h-d) (2*e) h (fun z => H z ∨ z=2*e)
+A126326Gaps.pair_geometry {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) :
+  A126326Gaps.geometry (2 * e + 2 * h - d) (2 * e) h fun z => H z ∨ z = 2 * e
 ```
 
-- `pair_pattern` · line 141 · unverified · axioms unavailable
+- `A126326Gaps.pair_pattern` · line 141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem pair_pattern {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H) (z : ℤ) :
-    (pattern (2*e+h) H z ∨ pattern (2*e+h) H (z-(2*e+h-d))) ∨
-      (pattern (2*e+h) H (z-(2*e+2*h-d)) ∨
-        pattern (2*e+h) H (z-(2*e+2*h-d)-(2*e+h-d))) ↔
-    pattern (2*(2*e+2*h-d)+2*e) (fun t => H t ∨ t=2*e) z
+A126326Gaps.pair_pattern {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) (z : ℤ) :
+  (A126326Gaps.pattern (2 * e + h) H z ∨ A126326Gaps.pattern (2 * e + h) H (z - (2 * e + h - d))) ∨
+      A126326Gaps.pattern (2 * e + h) H (z - (2 * e + 2 * h - d)) ∨
+        A126326Gaps.pattern (2 * e + h) H (z - (2 * e + 2 * h - d) - (2 * e + h - d)) ↔
+    A126326Gaps.pattern (2 * (2 * e + 2 * h - d) + 2 * e) (fun t => H t ∨ t = 2 * e) z
 ```
 
-- `sumReach_insert` · line 196 · unverified · axioms unavailable
+- `A126326Gaps.sumReach_insert` · line 196 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sumReach_insert (S : Finset ℤ) (x z : ℤ) (hx : x∉S) :
-    sumReach (insert x S) z ↔ sumReach S z ∨ sumReach S (z-x)
+A126326Gaps.sumReach_insert (S : Finset ℤ) (x z : ℤ) (hx : x ∉ S) :
+  A126326Gaps.sumReach (insert x S) z ↔ A126326Gaps.sumReach S z ∨ A126326Gaps.sumReach S (z - x)
 ```
 
-- `sumReach_reflect` · line 212 · unverified · axioms unavailable
+- `A126326Gaps.sumReach_reflect` · line 212 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sumReach_reflect (S : Finset ℤ) (z : ℤ) :
-    sumReach S z ↔ sumReach S ((∑ u ∈ S,u)-z)
+A126326Gaps.sumReach_reflect (S : Finset ℤ) (z : ℤ) : A126326Gaps.sumReach S z ↔ A126326Gaps.sumReach S (∑ u ∈ S, u - z)
 ```
 
-- `sumReach_pair` · line 226 · unverified · axioms unavailable
+- `A126326Gaps.sumReach_pair` · line 226 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sumReach_pair {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H)
-    (S : Finset ℤ) (hbound : ∀ t∈S, t≤e)
-    (hs : ∀ z, sumReach S z ↔ pattern (2*e+h) H z) (z : ℤ) :
-    sumReach (insert (2*e+2*h-d) (insert (2*e+h-d) S)) z ↔
-      pattern (2*(2*e+2*h-d)+2*e) (fun t => H t ∨ t=2*e) z
+A126326Gaps.sumReach_pair {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) (S : Finset ℤ)
+  (hbound : ∀ t ∈ S, t ≤ e) (hs : ∀ (z : ℤ), A126326Gaps.sumReach S z ↔ A126326Gaps.pattern (2 * e + h) H z) (z : ℤ) :
+  A126326Gaps.sumReach (insert (2 * e + 2 * h - d) (insert (2 * e + h - d) S)) z ↔
+    A126326Gaps.pattern (2 * (2 * e + 2 * h - d) + 2 * e) (fun t => H t ∨ t = 2 * e) z
 ```
 
-### [`Intervals.lean`](lean/unverified/Intervals.lean)
+### [`Intervals.lean`](lean/Intervals.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `in_insertInterval` · line 21 · unverified · axioms unavailable
+- `A126326Certificate.in_insertInterval` · line 21 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_insertInterval (a b n : ℕ) (xs : List (ℕ × ℕ)) :
-    InIntervals n (insertInterval a b xs) ↔ (a ≤ n ∧ n ≤ b) ∨ InIntervals n xs
+A126326Certificate.in_insertInterval (a b n : ℕ) (xs : List (ℕ × ℕ)) :
+  A126326Certificate.InIntervals n (A126326Certificate.insertInterval a b xs) ↔
+    a ≤ n ∧ n ≤ b ∨ A126326Certificate.InIntervals n xs
 ```
 
-- `in_unionIntervals` · line 39 · unverified · axioms unavailable
+- `A126326Certificate.in_unionIntervals` · line 39 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_unionIntervals (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (unionIntervals xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_unionIntervals (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.unionIntervals xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_append` · line 56 · unverified · axioms unavailable
+- `A126326Certificate.in_append` · line 56 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_append (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (xs++ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_append (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (xs ++ ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_mergeSorted` · line 65 · unverified · axioms unavailable
+- `A126326Certificate.in_mergeSorted` · line 65 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_mergeSorted (fuel : ℕ) (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (mergeSorted fuel xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_mergeSorted (fuel : ℕ) (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.mergeSorted fuel xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_unionFast` · line 85 · unverified · axioms unavailable
+- `A126326Certificate.in_unionFast` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_unionFast (xs ys : List (ℕ × ℕ)) (n : ℕ) :
-    InIntervals n (unionFast xs ys) ↔ InIntervals n xs ∨ InIntervals n ys
+A126326Certificate.in_unionFast (xs ys : List (ℕ × ℕ)) (n : ℕ) :
+  A126326Certificate.InIntervals n (A126326Certificate.unionFast xs ys) ↔
+    A126326Certificate.InIntervals n xs ∨ A126326Certificate.InIntervals n ys
 ```
 
-- `in_shiftIntervals` · line 91 · unverified · axioms unavailable
+- `A126326Certificate.in_shiftIntervals` · line 91 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem in_shiftIntervals (x n : ℕ) (xs : List (ℕ × ℕ)) :
-    InIntervals n (shiftIntervals x xs) ↔ x ≤ n ∧ InIntervals (n-x) xs
+A126326Certificate.in_shiftIntervals (x n : ℕ) (xs : List (ℕ × ℕ)) :
+  A126326Certificate.InIntervals n (A126326Certificate.shiftIntervals x xs) ↔
+    x ≤ n ∧ A126326Certificate.InIntervals (n - x) xs
 ```
 
-- `sumReach_insert` · line 103 · unverified · axioms unavailable
+- `A126326Certificate.sumReach_insert` · line 103 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sumReach_insert (S : Finset ℕ) (x n : ℕ) (hx : x ∉ S) :
-    SumReach (insert x S) n ↔ SumReach S n ∨ (x ≤ n ∧ SumReach S (n-x))
+A126326Certificate.sumReach_insert (S : Finset ℕ) (x n : ℕ) (hx : x ∉ S) :
+  A126326Certificate.SumReach (insert x S) n ↔
+    A126326Certificate.SumReach S n ∨ x ≤ n ∧ A126326Certificate.SumReach S (n - x)
 ```
 
-- `interval_step` · line 119 · unverified · axioms unavailable
+- `A126326Certificate.interval_step` · line 119 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem interval_step (S : Finset ℕ) (xs : List (ℕ × ℕ))
-    (hS : ∀ n, SumReach S n ↔ InIntervals n xs) (x : ℕ) (hx : x ∉ S) :
-    ∀ n, SumReach (insert x S) n ↔
-      InIntervals n (unionFast xs (shiftIntervals x xs))
+A126326Certificate.interval_step (S : Finset ℕ) (xs : List (ℕ × ℕ))
+  (hS : ∀ (n : ℕ), A126326Certificate.SumReach S n ↔ A126326Certificate.InIntervals n xs) (x : ℕ) (hx : x ∉ S) (n : ℕ) :
+  A126326Certificate.SumReach (insert x S) n ↔
+    A126326Certificate.InIntervals n (A126326Certificate.unionFast xs (A126326Certificate.shiftIntervals x xs))
 ```
 
 ### [`PairedGap.lean`](lean/unverified/PairedGap.lean)
@@ -39639,84 +39900,77 @@ theorem pair_pattern {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H) (z
     pattern (2*(2*e+2*h-d)+2*e) (fun t => H t ∨ t=2*e) z
 ```
 
-### [`PairedGapTest.lean`](lean/unverified/PairedGapTest.lean)
+### [`PairedGapTest.lean`](lean/PairedGapTest.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `pattern_reflect` · line 9 · unverified · axioms unavailable
+- `A126326Gaps.pattern_reflect` · line 9 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem pattern_reflect (T : ℤ) (H : ℤ → Prop) (z : ℤ) :
-    pattern T H (T-z) ↔ pattern T H z
+A126326Gaps.pattern_reflect (T : ℤ) (H : ℤ → Prop) (z : ℤ) : A126326Gaps.pattern T H (T - z) ↔ A126326Gaps.pattern T H z
 ```
 
-- `advance_bound` · line 14 · unverified · axioms unavailable
+- `A126326Gaps.advance_bound` · line 14 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem advance_bound (T d : ℤ) (H : ℤ → Prop) (hd : 0≤d)
-    (hH : ∀ z, H z → 0<z ∧ z<T-d) (z : ℤ) (hz : advance T d H z) :
-    0<z ∧ z<T-d
+A126326Gaps.advance_bound (T d : ℤ) (H : ℤ → Prop) (hd : 0 ≤ d) (hH : ∀ (z : ℤ), H z → 0 < z ∧ z < T - d) (z : ℤ)
+  (hz : A126326Gaps.advance T d H z) : 0 < z ∧ z < T - d
 ```
 
-- `lower_update` · line 22 · unverified · axioms unavailable
+- `A126326Gaps.lower_update` · line 22 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem lower_update (T d : ℤ) (H : ℤ → Prop) (hd : 0≤d) (hdT : d<T)
-    (hH : ∀ z, H z → 0<z ∧ z<T-d) (z : ℤ) (hz : z<T-d) :
-    (pattern T H z ∨ pattern T H (z-(T-d))) ↔
-      pattern (T+(T-d)) (advance T d H) z
+A126326Gaps.lower_update (T d : ℤ) (H : ℤ → Prop) (hd : 0 ≤ d) (hdT : d < T) (hH : ∀ (z : ℤ), H z → 0 < z ∧ z < T - d)
+  (z : ℤ) (hz : z < T - d) :
+  A126326Gaps.pattern T H z ∨ A126326Gaps.pattern T H (z - (T - d)) ↔
+    A126326Gaps.pattern (T + (T - d)) (A126326Gaps.advance T d H) z
 ```
 
-- `pattern_step` · line 47 · unverified · axioms unavailable
+- `A126326Gaps.pattern_step` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem pattern_step (T d : ℤ) (H : ℤ → Prop) (hd : 0≤d) (hdT : d<T)
-    (hH : ∀ z, H z → 0<z ∧ z<T-d)
-    (hpairs : ∀ z, H z → ∀ w, H w → z+w≠d) (z : ℤ) :
-    (pattern T H z ∨ pattern T H (z-(T-d))) ↔
-      pattern (T+(T-d)) (advance T d H) z
+A126326Gaps.pattern_step (T d : ℤ) (H : ℤ → Prop) (hd : 0 ≤ d) (hdT : d < T) (hH : ∀ (z : ℤ), H z → 0 < z ∧ z < T - d)
+  (hpairs : ∀ (z : ℤ), H z → ∀ (w : ℤ), H w → z + w ≠ d) (z : ℤ) :
+  A126326Gaps.pattern T H z ∨ A126326Gaps.pattern T H (z - (T - d)) ↔
+    A126326Gaps.pattern (T + (T - d)) (A126326Gaps.advance T d H) z
 ```
 
-- `geometry_bound` · line 101 · unverified · axioms unavailable
+- `A126326Gaps.geometry_bound` · line 101 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem geometry_bound {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H)
-    {z : ℤ} (hz : H z) : 0<z ∧ z≤h
+A126326Gaps.geometry_bound {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) {z : ℤ} (hz : H z) :
+  0 < z ∧ z ≤ h
 ```
 
-- `geometry_no_pair` · line 106 · unverified · axioms unavailable
+- `A126326Gaps.geometry_no_pair` · line 106 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem geometry_no_pair {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H)
-    (z : ℤ) (hz : H z) (w : ℤ) (hw : H w) : z+w≠d
+A126326Gaps.geometry_no_pair {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) (z : ℤ) (hz : H z) (w : ℤ)
+  (hw : H w) : z + w ≠ d
 ```
 
-- `geometry_advance` · line 112 · unverified · axioms unavailable
+- `A126326Gaps.geometry_advance` · line 112 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem geometry_advance {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H) :
-    advance (2*e+h) d H = (fun z => H z ∨ z=2*e)
+A126326Gaps.geometry_advance {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) :
+  A126326Gaps.advance (2 * e + h) d H = fun z => H z ∨ z = 2 * e
 ```
 
-- `pair_geometry` · line 129 · unverified · axioms unavailable
+- `A126326Gaps.pair_geometry` · line 129 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem pair_geometry {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H) :
-    geometry (2*e+2*h-d) (2*e) h (fun z => H z ∨ z=2*e)
+A126326Gaps.pair_geometry {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) :
+  A126326Gaps.geometry (2 * e + 2 * h - d) (2 * e) h fun z => H z ∨ z = 2 * e
 ```
 
-- `pair_pattern` · line 141 · unverified · axioms unavailable
+- `A126326Gaps.pair_pattern` · line 141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem pair_pattern {e h d : ℤ} {H : ℤ → Prop} (hg : geometry e h d H) (z : ℤ) :
-    (pattern (2*e+h) H z ∨ pattern (2*e+h) H (z-(2*e+h-d))) ∨
-      (pattern (2*e+h) H (z-(2*e+2*h-d)) ∨
-        pattern (2*e+h) H (z-(2*e+2*h-d)-(2*e+h-d))) ↔
-    pattern (2*(2*e+2*h-d)+2*e) (fun t => H t ∨ t=2*e) z
+A126326Gaps.pair_pattern {e h d : ℤ} {H : ℤ → Prop} (hg : A126326Gaps.geometry e h d H) (z : ℤ) :
+  (A126326Gaps.pattern (2 * e + h) H z ∨ A126326Gaps.pattern (2 * e + h) H (z - (2 * e + h - d))) ∨
+      A126326Gaps.pattern (2 * e + h) H (z - (2 * e + 2 * h - d)) ∨
+        A126326Gaps.pattern (2 * e + h) H (z - (2 * e + 2 * h - d) - (2 * e + h - d)) ↔
+    A126326Gaps.pattern (2 * (2 * e + 2 * h - d) + 2 * e) (fun t => H t ∨ t = 2 * e) z
 ```
 
 ### [`Power11CertOnly.lean`](lean/unverified/Power11CertOnly.lean)
@@ -41043,7 +41297,15 @@ theorem pow_comm (q k : ℕ) : ((2:ℤ)^q)^k = ((2:ℤ)^k)^q
 
 First error
 
-> unknown module prefix 'Plausible'
+> Function expected at
+>   tailSeed
+> but this term has type
+>   ?m.1
+> 
+> Note: Expected a function because this term is being applied to the argument
+>   (r + 2)
+> 
+> Hint: The identifier `tailSeed` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
 
 - `cast_step` · line 12 · unverified · axioms unavailable
 
@@ -42074,626 +42336,723 @@ theorem nonpower_tail11 (n : ℕ) : ¬ IsPower 11 (tail n)
 theorem tail_ne_power_multiple11 (n k : ℕ) (x : ℤ) : tail n ≠ x^(11*k)
 ```
 
-### [`PowerCertificate.lean`](lean/unverified/PowerCertificate.lean)
+### [`PowerCertificate.lean`](lean/PowerCertificate.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `A126326Squares.cast_step` · line 12 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `cast_step` · line 12 · unverified · axioms unavailable
-
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 25 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 30 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 49 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 61 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `cast_step` · line 79 · unverified · axioms unavailable
+- `A126326Powers.cast_step` · line 79 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) (c : State ℤ) :
-    Function.Semiconj (castState p) (step c) (step (castState p c))
+A126326Powers.cast_step (p : ℕ) (c : A126326Squares.State ℤ) :
+  Function.Semiconj (A126326Squares.castState p) (A126326Powers.step c)
+    (A126326Powers.step (A126326Squares.castState p c))
 ```
 
-- `power_constraint` · line 95 · unverified · axioms unavailable
+- `A126326Powers.power_constraint` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_constraint (q p t : ℕ) [NeZero p] (c v : State ℤ)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsPower q (value c v k)) :
-    powerResidue q p (((step (castState p c))^[k%t] (castState p v)).1)
+A126326Powers.power_constraint (q p t : ℕ) [NeZero p] (c v : A126326Squares.State ℤ)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) :
+  A126326Powers.powerResidue q p
+    ((A126326Powers.step (A126326Squares.castState p c))^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `sieve_step` · line 109 · unverified · axioms unavailable
+- `A126326Powers.sieve_step` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (q p t old factor : ℕ) [NeZero p] (c v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      powerResidue q p (((step (castState p c))^[j%t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsPower q (value c v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Powers.sieve_step (q p t old factor : ℕ) [NeZero p] (c v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Powers.powerResidue q p
+          ((A126326Powers.step (A126326Squares.castState p c))^[j % t] (A126326Squares.castState p v)).1 →
+        j ∈ B)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `nonpower_scaled` · line 120 · unverified · axioms unavailable
+- `A126326Powers.nonpower_scaled` · line 120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0)
-    (hz : ¬ IsPower q z) : ¬ IsPower q (b^q*z)
+A126326Powers.nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0) (hz : ¬A126326Powers.IsPower q z) :
+  ¬A126326Powers.IsPower q (b ^ q * z)
 ```
 
-- `nonpower3_0` · line 140 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_0` · line 140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_0 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_0 k)
+A126326Powers.nonpower3_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_0 k)
 ```
 
-- `nonpower3_1` · line 155 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_1` · line 155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_1 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_1 k)
+A126326Powers.nonpower3_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_1 k)
 ```
 
-- `nonpower3_2` · line 164 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_2` · line 164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_2 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_2 k)
+A126326Powers.nonpower3_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_2 k)
 ```
 
-- `nonpower3_3` · line 200 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_3` · line 200 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_3 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_3 k)
+A126326Powers.nonpower3_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_3 k)
 ```
 
-- `nonpower3_4` · line 209 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_4` · line 209 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_4 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_4 k)
+A126326Powers.nonpower3_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_4 k)
 ```
 
-- `nonpower3_5` · line 218 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_5` · line 218 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_5 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_5 k)
+A126326Powers.nonpower3_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_5 k)
 ```
 
-- `nonpower3_6` · line 227 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_6` · line 227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_6 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_6 k)
+A126326Powers.nonpower3_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_6 k)
 ```
 
-- `nonpower3_7` · line 239 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_7` · line 239 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_7 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_7 k)
+A126326Powers.nonpower3_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_7 k)
 ```
 
-- `nonpower3_8` · line 248 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_8` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_8 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_8 k)
+A126326Powers.nonpower3_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_8 k)
 ```
 
-- `nonpower3_9` · line 287 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_9` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_9 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_9 k)
+A126326Powers.nonpower3_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_9 k)
 ```
 
-- `nonpower3_10` · line 296 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_10` · line 296 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_10 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_10 k)
+A126326Powers.nonpower3_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_10 k)
 ```
 
-- `nonpower3_11` · line 305 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_11` · line 305 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_11 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_11 k)
+A126326Powers.nonpower3_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_11 k)
 ```
 
-- `nonpower3_12` · line 314 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_12` · line 314 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_12 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_12 k)
+A126326Powers.nonpower3_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_12 k)
 ```
 
-- `nonpower3_13` · line 359 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_13` · line 359 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_13 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_13 k)
+A126326Powers.nonpower3_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_13 k)
 ```
 
-- `nonpower3_14` · line 368 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_14` · line 368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_14 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_14 k)
+A126326Powers.nonpower3_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_14 k)
 ```
 
-- `nonpower3_15` · line 401 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_15` · line 401 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_15 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_15 k)
+A126326Powers.nonpower3_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_15 k)
 ```
 
-- `nonpower3_16` · line 413 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_16` · line 413 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_16 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_16 k)
+A126326Powers.nonpower3_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_16 k)
 ```
 
-- `nonpower3_17` · line 422 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_17` · line 422 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_17 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_17 k)
+A126326Powers.nonpower3_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_17 k)
 ```
 
-- `nonpower5_0` · line 433 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_0` · line 433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_0 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_0 k)
+A126326Powers.nonpower5_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_0 k)
 ```
 
-- `nonpower5_1` · line 448 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_1` · line 448 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_1 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_1 k)
+A126326Powers.nonpower5_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_1 k)
 ```
 
-- `nonpower5_2` · line 460 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_2` · line 460 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_2 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_2 k)
+A126326Powers.nonpower5_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_2 k)
 ```
 
-- `nonpower5_3` · line 475 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_3` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_3 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_3 k)
+A126326Powers.nonpower5_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_3 k)
 ```
 
-- `nonpower5_4` · line 490 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_4` · line 490 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_4 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_4 k)
+A126326Powers.nonpower5_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_4 k)
 ```
 
-- `nonpower5_5` · line 499 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_5` · line 499 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_5 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_5 k)
+A126326Powers.nonpower5_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_5 k)
 ```
 
-- `nonpower5_6` · line 511 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_6` · line 511 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_6 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_6 k)
+A126326Powers.nonpower5_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_6 k)
 ```
 
-- `nonpower5_7` · line 523 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_7` · line 523 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_7 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_7 k)
+A126326Powers.nonpower5_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_7 k)
 ```
 
-- `nonpower5_8` · line 538 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_8` · line 538 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_8 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_8 k)
+A126326Powers.nonpower5_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_8 k)
 ```
 
-- `nonpower5_9` · line 550 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_9` · line 550 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_9 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_9 k)
+A126326Powers.nonpower5_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_9 k)
 ```
 
-- `nonpower5_10` · line 562 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_10` · line 562 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_10 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_10 k)
+A126326Powers.nonpower5_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_10 k)
 ```
 
-- `nonpower5_11` · line 574 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_11` · line 574 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_11 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_11 k)
+A126326Powers.nonpower5_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_11 k)
 ```
 
-- `nonpower5_12` · line 589 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_12` · line 589 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_12 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_12 k)
+A126326Powers.nonpower5_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_12 k)
 ```
 
-- `nonpower5_13` · line 601 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_13` · line 601 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_13 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_13 k)
+A126326Powers.nonpower5_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_13 k)
 ```
 
-- `nonpower5_14` · line 616 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_14` · line 616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_14 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_14 k)
+A126326Powers.nonpower5_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_14 k)
 ```
 
-- `nonpower5_15` · line 625 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_15` · line 625 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_15 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_15 k)
+A126326Powers.nonpower5_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_15 k)
 ```
 
-- `nonpower5_16` · line 637 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_16` · line 637 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_16 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_16 k)
+A126326Powers.nonpower5_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_16 k)
 ```
 
-- `nonpower5_17` · line 649 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_17` · line 649 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_17 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_17 k)
+A126326Powers.nonpower5_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_17 k)
 ```
 
-- `nonpower5_18` · line 667 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_18` · line 667 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_18 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_18 k)
+A126326Powers.nonpower5_18 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_18 k)
 ```
 
-- `nonpower5_19` · line 682 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_19` · line 682 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_19 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_19 k)
+A126326Powers.nonpower5_19 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_19 k)
 ```
 
-- `nonpower5_20` · line 694 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_20` · line 694 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_20 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_20 k)
+A126326Powers.nonpower5_20 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_20 k)
 ```
 
-- `nonpower5_21` · line 709 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_21` · line 709 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_21 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_21 k)
+A126326Powers.nonpower5_21 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_21 k)
 ```
 
-- `nonpower5_22` · line 718 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_22` · line 718 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_22 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_22 k)
+A126326Powers.nonpower5_22 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_22 k)
 ```
 
-- `nonpower5_23` · line 727 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_23` · line 727 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_23 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_23 k)
+A126326Powers.nonpower5_23 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_23 k)
 ```
 
-- `nonpower5_24` · line 742 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_24` · line 742 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_24 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_24 k)
+A126326Powers.nonpower5_24 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_24 k)
 ```
 
-- `nonpower5_25` · line 754 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_25` · line 754 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_25 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_25 k)
+A126326Powers.nonpower5_25 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_25 k)
 ```
 
-- `nonpower5_26` · line 769 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_26` · line 769 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_26 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_26 k)
+A126326Powers.nonpower5_26 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_26 k)
 ```
 
-- `nonpower5_27` · line 784 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_27` · line 784 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_27 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_27 k)
+A126326Powers.nonpower5_27 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_27 k)
 ```
 
-- `nonpower5_28` · line 799 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_28` · line 799 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_28 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_28 k)
+A126326Powers.nonpower5_28 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_28 k)
 ```
 
-- `nonpower5_29` · line 814 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_29` · line 814 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_29 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_29 k)
+A126326Powers.nonpower5_29 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_29 k)
 ```
 
-- `nonpower7_0` · line 828 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_0` · line 828 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_0 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_0 k)
+A126326Powers.nonpower7_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_0 k)
 ```
 
-- `nonpower7_1` · line 840 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_1` · line 840 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_1 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_1 k)
+A126326Powers.nonpower7_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_1 k)
 ```
 
-- `nonpower7_2` · line 849 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_2` · line 849 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_2 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_2 k)
+A126326Powers.nonpower7_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_2 k)
 ```
 
-- `nonpower7_3` · line 861 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_3` · line 861 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_3 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_3 k)
+A126326Powers.nonpower7_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_3 k)
 ```
 
-- `nonpower7_4` · line 870 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_4` · line 870 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_4 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_4 k)
+A126326Powers.nonpower7_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_4 k)
 ```
 
-- `nonpower7_5` · line 879 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_5` · line 879 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_5 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_5 k)
+A126326Powers.nonpower7_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_5 k)
 ```
 
-- `nonpower7_6` · line 888 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_6` · line 888 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_6 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_6 k)
+A126326Powers.nonpower7_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_6 k)
 ```
 
-- `nonpower7_7` · line 900 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_7` · line 900 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_7 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_7 k)
+A126326Powers.nonpower7_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_7 k)
 ```
 
-- `nonpower7_8` · line 909 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_8` · line 909 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_8 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_8 k)
+A126326Powers.nonpower7_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_8 k)
 ```
 
-- `nonpower7_9` · line 921 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_9` · line 921 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_9 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_9 k)
+A126326Powers.nonpower7_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_9 k)
 ```
 
-- `nonpower7_10` · line 930 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_10` · line 930 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_10 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_10 k)
+A126326Powers.nonpower7_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_10 k)
 ```
 
-- `nonpower7_11` · line 939 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_11` · line 939 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_11 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_11 k)
+A126326Powers.nonpower7_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_11 k)
 ```
 
-- `nonpower7_12` · line 948 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_12` · line 948 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_12 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_12 k)
+A126326Powers.nonpower7_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_12 k)
 ```
 
-- `nonpower7_13` · line 960 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_13` · line 960 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_13 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_13 k)
+A126326Powers.nonpower7_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_13 k)
 ```
 
-- `nonpower7_14` · line 969 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_14` · line 969 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_14 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_14 k)
+A126326Powers.nonpower7_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_14 k)
 ```
 
-- `nonpower7_15` · line 981 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_15` · line 981 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_15 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_15 k)
+A126326Powers.nonpower7_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_15 k)
 ```
 
-- `nonpower7_16` · line 990 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_16` · line 990 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_16 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_16 k)
+A126326Powers.nonpower7_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_16 k)
 ```
 
-- `nonpower7_17` · line 999 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_17` · line 999 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_17 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_17 k)
+A126326Powers.nonpower7_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_17 k)
 ```
 
-- `nonpower7_18` · line 1008 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_18` · line 1008 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_18 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_18 k)
+A126326Powers.nonpower7_18 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_18 k)
 ```
 
-- `nonpower7_19` · line 1023 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_19` · line 1023 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_19 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_19 k)
+A126326Powers.nonpower7_19 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_19 k)
 ```
 
-- `nonpower7_20` · line 1032 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_20` · line 1032 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_20 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_20 k)
+A126326Powers.nonpower7_20 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_20 k)
 ```
 
-- `nonpower7_21` · line 1050 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_21` · line 1050 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_21 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_21 k)
+A126326Powers.nonpower7_21 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_21 k)
 ```
 
-- `nonpower7_22` · line 1059 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_22` · line 1059 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_22 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_22 k)
+A126326Powers.nonpower7_22 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_22 k)
 ```
 
-- `nonpower7_23` · line 1068 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_23` · line 1068 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_23 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_23 k)
+A126326Powers.nonpower7_23 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_23 k)
 ```
 
-- `nonpower7_24` · line 1077 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_24` · line 1077 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_24 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_24 k)
+A126326Powers.nonpower7_24 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_24 k)
 ```
 
-- `nonpower7_25` · line 1089 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_25` · line 1089 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_25 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_25 k)
+A126326Powers.nonpower7_25 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_25 k)
 ```
 
-- `nonpower7_26` · line 1098 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_26` · line 1098 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_26 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_26 k)
+A126326Powers.nonpower7_26 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_26 k)
 ```
 
-- `nonpower7_27` · line 1116 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_27` · line 1116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_27 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_27 k)
+A126326Powers.nonpower7_27 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_27 k)
 ```
 
-- `nonpower7_28` · line 1125 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_28` · line 1125 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_28 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_28 k)
+A126326Powers.nonpower7_28 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_28 k)
 ```
 
-- `nonpower7_29` · line 1134 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_29` · line 1134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_29 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_29 k)
+A126326Powers.nonpower7_29 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_29 k)
 ```
 
-- `nonpower7_30` · line 1143 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_30` · line 1143 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_30 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_30 k)
+A126326Powers.nonpower7_30 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_30 k)
 ```
 
-- `nonpower7_31` · line 1161 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_31` · line 1161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_31 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_31 k)
+A126326Powers.nonpower7_31 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_31 k)
 ```
 
-- `nonpower7_32` · line 1170 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_32` · line 1170 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_32 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_32 k)
+A126326Powers.nonpower7_32 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_32 k)
 ```
 
-- `nonpower7_33` · line 1185 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_33` · line 1185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_33 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_33 k)
+A126326Powers.nonpower7_33 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_33 k)
 ```
 
-- `nonpower7_34` · line 1194 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_34` · line 1194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_34 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_34 k)
+A126326Powers.nonpower7_34 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_34 k)
 ```
 
-- `nonpower7_35` · line 1203 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_35` · line 1203 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_35 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_35 k)
+A126326Powers.nonpower7_35 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_35 k)
 ```
 
-- `nonpower7_36` · line 1215 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_36` · line 1215 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_36 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_36 k)
+A126326Powers.nonpower7_36 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_36 k)
 ```
 
-- `nonpower7_37` · line 1227 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_37` · line 1227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_37 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_37 k)
+A126326Powers.nonpower7_37 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_37 k)
 ```
 
-- `nonpower7_38` · line 1236 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_38` · line 1236 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_38 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_38 k)
+A126326Powers.nonpower7_38 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_38 k)
 ```
 
-- `nonpower7_39` · line 1248 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_39` · line 1248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_39 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_39 k)
+A126326Powers.nonpower7_39 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_39 k)
 ```
 
-- `nonpower7_40` · line 1260 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_40` · line 1260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_40 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_40 k)
+A126326Powers.nonpower7_40 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_40 k)
 ```
 
-- `nonpower7_41` · line 1278 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_41` · line 1278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_41 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_41 k)
+A126326Powers.nonpower7_41 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_41 k)
 ```
 
 ### [`PowerConnection.lean`](lean/unverified/PowerConnection.lean)
@@ -43301,7 +43660,16 @@ theorem tail_blocks7 (r k : ℕ) :
 
 First error
 
-> unknown module prefix 'Plausible'
+> omega could not prove the goal:
+> a possible counterexample may satisfy the constraints
+>   d ≥ 0
+>   b ≥ 0
+>   a ≥ 0
+>   a + b - d ≥ 1
+> where
+>  a := ↑s
+>  b := ↑s * ↑k
+>  d := ↑s * ↑(k + 1)
 
 - `cast_step` · line 12 · unverified · axioms unavailable
 
@@ -43823,1445 +44191,1648 @@ theorem tail_blocks5 (r k : ℕ) :
     tail (r+30*k) = 32^k*value coeff5 (observe block5 (tailSeed r)) k
 ```
 
-### [`PowerFinal.lean`](lean/unverified/PowerFinal.lean)
+### [`PowerFinal.lean`](lean/PowerFinal.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `A126326Squares.cast_step` · line 12 · verified · axioms `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `cast_step` · line 12 · unverified · axioms unavailable
-
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 25 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 30 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 49 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 61 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `cast_step` · line 79 · unverified · axioms unavailable
+- `A126326Powers.cast_step` · line 79 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) (c : State ℤ) :
-    Function.Semiconj (castState p) (step c) (step (castState p c))
+A126326Powers.cast_step (p : ℕ) (c : A126326Squares.State ℤ) :
+  Function.Semiconj (A126326Squares.castState p) (A126326Powers.step c)
+    (A126326Powers.step (A126326Squares.castState p c))
 ```
 
-- `power_constraint` · line 95 · unverified · axioms unavailable
+- `A126326Powers.power_constraint` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_constraint (q p t : ℕ) [NeZero p] (c v : State ℤ)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsPower q (value c v k)) :
-    powerResidue q p (((step (castState p c))^[k%t] (castState p v)).1)
+A126326Powers.power_constraint (q p t : ℕ) [NeZero p] (c v : A126326Squares.State ℤ)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) :
+  A126326Powers.powerResidue q p
+    ((A126326Powers.step (A126326Squares.castState p c))^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `sieve_step` · line 109 · unverified · axioms unavailable
+- `A126326Powers.sieve_step` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (q p t old factor : ℕ) [NeZero p] (c v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      powerResidue q p (((step (castState p c))^[j%t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsPower q (value c v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Powers.sieve_step (q p t old factor : ℕ) [NeZero p] (c v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Powers.powerResidue q p
+          ((A126326Powers.step (A126326Squares.castState p c))^[j % t] (A126326Squares.castState p v)).1 →
+        j ∈ B)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `nonpower_scaled` · line 120 · unverified · axioms unavailable
+- `A126326Powers.nonpower_scaled` · line 120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0)
-    (hz : ¬ IsPower q z) : ¬ IsPower q (b^q*z)
+A126326Powers.nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0) (hz : ¬A126326Powers.IsPower q z) :
+  ¬A126326Powers.IsPower q (b ^ q * z)
 ```
 
-- `nonpower3_0` · line 140 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_0` · line 140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_0 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_0 k)
+A126326Powers.nonpower3_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_0 k)
 ```
 
-- `nonpower3_1` · line 155 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_1` · line 155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_1 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_1 k)
+A126326Powers.nonpower3_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_1 k)
 ```
 
-- `nonpower3_2` · line 164 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_2` · line 164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_2 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_2 k)
+A126326Powers.nonpower3_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_2 k)
 ```
 
-- `nonpower3_3` · line 200 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_3` · line 200 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_3 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_3 k)
+A126326Powers.nonpower3_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_3 k)
 ```
 
-- `nonpower3_4` · line 209 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_4` · line 209 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_4 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_4 k)
+A126326Powers.nonpower3_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_4 k)
 ```
 
-- `nonpower3_5` · line 218 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_5` · line 218 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_5 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_5 k)
+A126326Powers.nonpower3_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_5 k)
 ```
 
-- `nonpower3_6` · line 227 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_6` · line 227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_6 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_6 k)
+A126326Powers.nonpower3_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_6 k)
 ```
 
-- `nonpower3_7` · line 239 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_7` · line 239 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_7 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_7 k)
+A126326Powers.nonpower3_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_7 k)
 ```
 
-- `nonpower3_8` · line 248 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_8` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_8 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_8 k)
+A126326Powers.nonpower3_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_8 k)
 ```
 
-- `nonpower3_9` · line 287 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_9` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_9 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_9 k)
+A126326Powers.nonpower3_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_9 k)
 ```
 
-- `nonpower3_10` · line 296 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_10` · line 296 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_10 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_10 k)
+A126326Powers.nonpower3_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_10 k)
 ```
 
-- `nonpower3_11` · line 305 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_11` · line 305 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_11 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_11 k)
+A126326Powers.nonpower3_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_11 k)
 ```
 
-- `nonpower3_12` · line 314 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_12` · line 314 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_12 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_12 k)
+A126326Powers.nonpower3_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_12 k)
 ```
 
-- `nonpower3_13` · line 359 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_13` · line 359 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_13 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_13 k)
+A126326Powers.nonpower3_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_13 k)
 ```
 
-- `nonpower3_14` · line 368 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_14` · line 368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_14 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_14 k)
+A126326Powers.nonpower3_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_14 k)
 ```
 
-- `nonpower3_15` · line 401 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_15` · line 401 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_15 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_15 k)
+A126326Powers.nonpower3_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_15 k)
 ```
 
-- `nonpower3_16` · line 413 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_16` · line 413 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_16 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_16 k)
+A126326Powers.nonpower3_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_16 k)
 ```
 
-- `nonpower3_17` · line 422 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_17` · line 422 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_17 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_17 k)
+A126326Powers.nonpower3_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_17 k)
 ```
 
-- `nonpower5_0` · line 433 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_0` · line 433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_0 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_0 k)
+A126326Powers.nonpower5_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_0 k)
 ```
 
-- `nonpower5_1` · line 448 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_1` · line 448 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_1 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_1 k)
+A126326Powers.nonpower5_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_1 k)
 ```
 
-- `nonpower5_2` · line 460 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_2` · line 460 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_2 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_2 k)
+A126326Powers.nonpower5_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_2 k)
 ```
 
-- `nonpower5_3` · line 475 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_3` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_3 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_3 k)
+A126326Powers.nonpower5_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_3 k)
 ```
 
-- `nonpower5_4` · line 490 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_4` · line 490 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_4 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_4 k)
+A126326Powers.nonpower5_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_4 k)
 ```
 
-- `nonpower5_5` · line 499 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_5` · line 499 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_5 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_5 k)
+A126326Powers.nonpower5_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_5 k)
 ```
 
-- `nonpower5_6` · line 511 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_6` · line 511 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_6 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_6 k)
+A126326Powers.nonpower5_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_6 k)
 ```
 
-- `nonpower5_7` · line 523 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_7` · line 523 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_7 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_7 k)
+A126326Powers.nonpower5_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_7 k)
 ```
 
-- `nonpower5_8` · line 538 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_8` · line 538 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_8 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_8 k)
+A126326Powers.nonpower5_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_8 k)
 ```
 
-- `nonpower5_9` · line 550 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_9` · line 550 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_9 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_9 k)
+A126326Powers.nonpower5_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_9 k)
 ```
 
-- `nonpower5_10` · line 562 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_10` · line 562 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_10 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_10 k)
+A126326Powers.nonpower5_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_10 k)
 ```
 
-- `nonpower5_11` · line 574 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_11` · line 574 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_11 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_11 k)
+A126326Powers.nonpower5_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_11 k)
 ```
 
-- `nonpower5_12` · line 589 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_12` · line 589 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_12 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_12 k)
+A126326Powers.nonpower5_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_12 k)
 ```
 
-- `nonpower5_13` · line 601 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_13` · line 601 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_13 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_13 k)
+A126326Powers.nonpower5_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_13 k)
 ```
 
-- `nonpower5_14` · line 616 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_14` · line 616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_14 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_14 k)
+A126326Powers.nonpower5_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_14 k)
 ```
 
-- `nonpower5_15` · line 625 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_15` · line 625 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_15 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_15 k)
+A126326Powers.nonpower5_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_15 k)
 ```
 
-- `nonpower5_16` · line 637 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_16` · line 637 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_16 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_16 k)
+A126326Powers.nonpower5_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_16 k)
 ```
 
-- `nonpower5_17` · line 649 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_17` · line 649 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_17 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_17 k)
+A126326Powers.nonpower5_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_17 k)
 ```
 
-- `nonpower5_18` · line 667 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_18` · line 667 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_18 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_18 k)
+A126326Powers.nonpower5_18 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_18 k)
 ```
 
-- `nonpower5_19` · line 682 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_19` · line 682 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_19 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_19 k)
+A126326Powers.nonpower5_19 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_19 k)
 ```
 
-- `nonpower5_20` · line 694 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_20` · line 694 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_20 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_20 k)
+A126326Powers.nonpower5_20 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_20 k)
 ```
 
-- `nonpower5_21` · line 709 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_21` · line 709 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_21 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_21 k)
+A126326Powers.nonpower5_21 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_21 k)
 ```
 
-- `nonpower5_22` · line 718 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_22` · line 718 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_22 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_22 k)
+A126326Powers.nonpower5_22 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_22 k)
 ```
 
-- `nonpower5_23` · line 727 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_23` · line 727 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_23 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_23 k)
+A126326Powers.nonpower5_23 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_23 k)
 ```
 
-- `nonpower5_24` · line 742 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_24` · line 742 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_24 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_24 k)
+A126326Powers.nonpower5_24 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_24 k)
 ```
 
-- `nonpower5_25` · line 754 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_25` · line 754 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_25 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_25 k)
+A126326Powers.nonpower5_25 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_25 k)
 ```
 
-- `nonpower5_26` · line 769 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_26` · line 769 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_26 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_26 k)
+A126326Powers.nonpower5_26 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_26 k)
 ```
 
-- `nonpower5_27` · line 784 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_27` · line 784 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_27 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_27 k)
+A126326Powers.nonpower5_27 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_27 k)
 ```
 
-- `nonpower5_28` · line 799 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_28` · line 799 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_28 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_28 k)
+A126326Powers.nonpower5_28 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_28 k)
 ```
 
-- `nonpower5_29` · line 814 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_29` · line 814 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_29 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_29 k)
+A126326Powers.nonpower5_29 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_29 k)
 ```
 
-- `nonpower7_0` · line 828 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_0` · line 828 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_0 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_0 k)
+A126326Powers.nonpower7_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_0 k)
 ```
 
-- `nonpower7_1` · line 840 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_1` · line 840 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_1 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_1 k)
+A126326Powers.nonpower7_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_1 k)
 ```
 
-- `nonpower7_2` · line 849 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_2` · line 849 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_2 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_2 k)
+A126326Powers.nonpower7_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_2 k)
 ```
 
-- `nonpower7_3` · line 861 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_3` · line 861 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_3 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_3 k)
+A126326Powers.nonpower7_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_3 k)
 ```
 
-- `nonpower7_4` · line 870 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_4` · line 870 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_4 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_4 k)
+A126326Powers.nonpower7_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_4 k)
 ```
 
-- `nonpower7_5` · line 879 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_5` · line 879 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_5 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_5 k)
+A126326Powers.nonpower7_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_5 k)
 ```
 
-- `nonpower7_6` · line 888 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_6` · line 888 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_6 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_6 k)
+A126326Powers.nonpower7_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_6 k)
 ```
 
-- `nonpower7_7` · line 900 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_7` · line 900 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_7 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_7 k)
+A126326Powers.nonpower7_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_7 k)
 ```
 
-- `nonpower7_8` · line 909 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_8` · line 909 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_8 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_8 k)
+A126326Powers.nonpower7_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_8 k)
 ```
 
-- `nonpower7_9` · line 921 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_9` · line 921 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_9 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_9 k)
+A126326Powers.nonpower7_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_9 k)
 ```
 
-- `nonpower7_10` · line 930 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_10` · line 930 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_10 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_10 k)
+A126326Powers.nonpower7_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_10 k)
 ```
 
-- `nonpower7_11` · line 939 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_11` · line 939 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_11 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_11 k)
+A126326Powers.nonpower7_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_11 k)
 ```
 
-- `nonpower7_12` · line 948 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_12` · line 948 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_12 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_12 k)
+A126326Powers.nonpower7_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_12 k)
 ```
 
-- `nonpower7_13` · line 960 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_13` · line 960 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_13 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_13 k)
+A126326Powers.nonpower7_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_13 k)
 ```
 
-- `nonpower7_14` · line 969 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_14` · line 969 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_14 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_14 k)
+A126326Powers.nonpower7_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_14 k)
 ```
 
-- `nonpower7_15` · line 981 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_15` · line 981 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_15 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_15 k)
+A126326Powers.nonpower7_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_15 k)
 ```
 
-- `nonpower7_16` · line 990 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_16` · line 990 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_16 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_16 k)
+A126326Powers.nonpower7_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_16 k)
 ```
 
-- `nonpower7_17` · line 999 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_17` · line 999 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_17 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_17 k)
+A126326Powers.nonpower7_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_17 k)
 ```
 
-- `nonpower7_18` · line 1008 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_18` · line 1008 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_18 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_18 k)
+A126326Powers.nonpower7_18 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_18 k)
 ```
 
-- `nonpower7_19` · line 1023 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_19` · line 1023 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_19 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_19 k)
+A126326Powers.nonpower7_19 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_19 k)
 ```
 
-- `nonpower7_20` · line 1032 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_20` · line 1032 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_20 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_20 k)
+A126326Powers.nonpower7_20 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_20 k)
 ```
 
-- `nonpower7_21` · line 1050 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_21` · line 1050 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_21 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_21 k)
+A126326Powers.nonpower7_21 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_21 k)
 ```
 
-- `nonpower7_22` · line 1059 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_22` · line 1059 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_22 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_22 k)
+A126326Powers.nonpower7_22 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_22 k)
 ```
 
-- `nonpower7_23` · line 1068 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_23` · line 1068 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_23 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_23 k)
+A126326Powers.nonpower7_23 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_23 k)
 ```
 
-- `nonpower7_24` · line 1077 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_24` · line 1077 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_24 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_24 k)
+A126326Powers.nonpower7_24 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_24 k)
 ```
 
-- `nonpower7_25` · line 1089 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_25` · line 1089 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_25 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_25 k)
+A126326Powers.nonpower7_25 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_25 k)
 ```
 
-- `nonpower7_26` · line 1098 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_26` · line 1098 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_26 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_26 k)
+A126326Powers.nonpower7_26 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_26 k)
 ```
 
-- `nonpower7_27` · line 1116 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_27` · line 1116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_27 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_27 k)
+A126326Powers.nonpower7_27 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_27 k)
 ```
 
-- `nonpower7_28` · line 1125 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_28` · line 1125 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_28 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_28 k)
+A126326Powers.nonpower7_28 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_28 k)
 ```
 
-- `nonpower7_29` · line 1134 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_29` · line 1134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_29 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_29 k)
+A126326Powers.nonpower7_29 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_29 k)
 ```
 
-- `nonpower7_30` · line 1143 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_30` · line 1143 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_30 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_30 k)
+A126326Powers.nonpower7_30 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_30 k)
 ```
 
-- `nonpower7_31` · line 1161 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_31` · line 1161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_31 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_31 k)
+A126326Powers.nonpower7_31 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_31 k)
 ```
 
-- `nonpower7_32` · line 1170 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_32` · line 1170 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_32 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_32 k)
+A126326Powers.nonpower7_32 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_32 k)
 ```
 
-- `nonpower7_33` · line 1185 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_33` · line 1185 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_33 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_33 k)
+A126326Powers.nonpower7_33 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_33 k)
 ```
 
-- `nonpower7_34` · line 1194 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_34` · line 1194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_34 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_34 k)
+A126326Powers.nonpower7_34 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_34 k)
 ```
 
-- `nonpower7_35` · line 1203 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_35` · line 1203 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_35 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_35 k)
+A126326Powers.nonpower7_35 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_35 k)
 ```
 
-- `nonpower7_36` · line 1215 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_36` · line 1215 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_36 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_36 k)
+A126326Powers.nonpower7_36 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_36 k)
 ```
 
-- `nonpower7_37` · line 1227 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_37` · line 1227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_37 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_37 k)
+A126326Powers.nonpower7_37 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_37 k)
 ```
 
-- `nonpower7_38` · line 1236 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_38` · line 1236 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_38 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_38 k)
+A126326Powers.nonpower7_38 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_38 k)
 ```
 
-- `nonpower7_39` · line 1248 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_39` · line 1248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_39 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_39 k)
+A126326Powers.nonpower7_39 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_39 k)
 ```
 
-- `nonpower7_40` · line 1260 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_40` · line 1260 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_40 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_40 k)
+A126326Powers.nonpower7_40 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_40 k)
 ```
 
-- `nonpower7_41` · line 1278 · unverified · axioms unavailable
+- `A126326Powers.nonpower7_41` · line 1278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower7_41 (k : ℕ) : ¬ IsPower 7 (value coeff7 seed7_41 k)
+A126326Powers.nonpower7_41 (k : ℕ) :
+  ¬A126326Powers.IsPower 7 (A126326Powers.value A126326Powers.coeff7 A126326Powers.seed7_41 k)
 ```
 
-- `base_six` · line 1307 · unverified · axioms unavailable
+- `A126326Squares.base_six` · line 1307 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_six (v : State ℤ) : baseStep^[6] v = scale 4 (blockStep v)
+A126326Squares.base_six (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6] v = A126326Squares.scale 4 (A126326Squares.blockStep v)
 ```
 
-- `block_scale` · line 1313 · unverified · axioms unavailable
+- `A126326Squares.block_scale` · line 1313 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block_scale (a : ℤ) (v : State ℤ) : blockStep (scale a v) = scale a (blockStep v)
+A126326Squares.block_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.blockStep (A126326Squares.scale a v) = A126326Squares.scale a (A126326Squares.blockStep v)
 ```
 
-- `scale_scale` · line 1320 · unverified · axioms unavailable
+- `A126326Squares.scale_scale` · line 1320 · verified · axioms `propext`
 
 ```lean
-theorem scale_scale (a b : ℤ) (v : State ℤ) : scale a (scale b v) = scale (a*b) v
+A126326Squares.scale_scale (a b : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.scale a (A126326Squares.scale b v) = A126326Squares.scale (a * b) v
 ```
 
-- `base_blocks` · line 1324 · unverified · axioms unavailable
+- `A126326Squares.base_blocks` · line 1324 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_blocks (k : ℕ) (v : State ℤ) :
-    baseStep^[6*k] v = scale (4^k) (blockStep^[k] v)
+A126326Squares.base_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6 * k] v = A126326Squares.scale (4 ^ k) (A126326Squares.blockStep^[k] v)
 ```
 
-- `observe_step` · line 1334 · unverified · axioms unavailable
+- `A126326Squares.observe_step` · line 1334 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe_step : Function.Semiconj observe blockStep step
+A126326Squares.observe_step : Function.Semiconj A126326Squares.observe A126326Squares.blockStep A126326Squares.step
 ```
 
-- `first_blocks` · line 1341 · unverified · axioms unavailable
+- `A126326Squares.first_blocks` · line 1341 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_blocks (k : ℕ) (v : State ℤ) :
-    (baseStep^[6*k] v).1 = 4^k * value (observe v) k
+A126326Squares.first_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  (A126326Squares.baseStep^[6 * k] v).1 = 4 ^ k * A126326Squares.value (A126326Squares.observe v) k
 ```
 
-- `nonsquare_scaled` · line 1348 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_scaled` · line 1348 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬ IsSquare z) : ¬ IsSquare (4^k*z)
+A126326Squares.nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬IsSquare z) : ¬IsSquare (4 ^ k * z)
 ```
 
-- `tail_blocks` · line 1367 · unverified · axioms unavailable
+- `A126326Squares.tail_blocks` · line 1367 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks (r k : ℕ) : tail (r+12*k) = 4^k * value (observe (tailSeed r)) k
+A126326Squares.tail_blocks (r k : ℕ) :
+  A126326Squares.tail (r + 12 * k) = 4 ^ k * A126326Squares.value (A126326Squares.observe (A126326Squares.tailSeed r)) k
 ```
 
-- `tail_shift` · line 1378 · unverified · axioms unavailable
+- `A126326Squares.tail_shift` · line 1378 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_shift (n j : ℕ) : tail (n+2*j) =
-    (baseStep^[j] (baseStep^[n/2]
-      (if n%2=0 then (752,1968,6594) else (1618,5090,15620)))).1
+A126326Squares.tail_shift (n j : ℕ) :
+  A126326Squares.tail (n + 2 * j) =
+    (A126326Squares.baseStep^[j]
+        (A126326Squares.baseStep^[n / 2] (if n % 2 = 0 then (752, 1968, 6594) else (1618, 5090, 15620)))).1
 ```
 
-- `tail_recurrence` · line 1385 · unverified · axioms unavailable
+- `A126326Squares.tail_recurrence` · line 1385 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_recurrence (n : ℕ) :
-    tail (n+6) = 2*tail (n+4)+4*tail (n+2)-2*tail n
+A126326Squares.tail_recurrence (n : ℕ) :
+  A126326Squares.tail (n + 6) =
+    2 * A126326Squares.tail (n + 4) + 4 * A126326Squares.tail (n + 2) - 2 * A126326Squares.tail n
 ```
 
-- `base_three` · line 1408 · unverified · axioms unavailable
+- `A126326Powers.base_three` · line 1408 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_three (v : State ℤ) : baseStep^[3] v = scale 2 (dStep v)
+A126326Powers.base_three (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[3] v = A126326Squares.scale 2 (A126326Powers.dStep v)
 ```
 
-- `d_scale` · line 1414 · unverified · axioms unavailable
+- `A126326Powers.d_scale` · line 1414 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_scale (a : ℤ) (v : State ℤ) : dStep (scale a v) = scale a (dStep v)
+A126326Powers.d_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.dStep (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.dStep v)
 ```
 
-- `blocks` · line 1420 · unverified · axioms unavailable
+- `A126326Powers.blocks` · line 1420 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem blocks (f g : State ℤ → State ℤ) (s : ℕ) (c : ℤ)
-    (hbase : ∀ v, f^[s] v = scale c (g v))
-    (hscale : ∀ a v, g (scale a v) = scale a (g v)) (k : ℕ) (v : State ℤ) :
-    f^[s*k] v = scale (c^k) (g^[k] v)
+A126326Powers.blocks (f g : A126326Squares.State ℤ → A126326Squares.State ℤ) (s : ℕ) (c : ℤ)
+  (hbase : ∀ (v : A126326Squares.State ℤ), f^[s] v = A126326Squares.scale c (g v))
+  (hscale : ∀ (a : ℤ) (v : A126326Squares.State ℤ), g (A126326Squares.scale a v) = A126326Squares.scale a (g v)) (k : ℕ)
+  (v : A126326Squares.State ℤ) : f^[s * k] v = A126326Squares.scale (c ^ k) (g^[k] v)
 ```
 
-- `d_three` · line 1430 · unverified · axioms unavailable
+- `A126326Powers.d_three` · line 1430 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_three (v : State ℤ) : dStep^[3] v = block3 v
+A126326Powers.d_three (v : A126326Squares.State ℤ) : A126326Powers.dStep^[3] v = A126326Powers.block3 v
 ```
 
-- `d_five` · line 1436 · unverified · axioms unavailable
+- `A126326Powers.d_five` · line 1436 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_five (v : State ℤ) : dStep^[5] v = block5 v
+A126326Powers.d_five (v : A126326Squares.State ℤ) : A126326Powers.dStep^[5] v = A126326Powers.block5 v
 ```
 
-- `base_nine` · line 1442 · unverified · axioms unavailable
+- `A126326Powers.base_nine` · line 1442 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_nine (v : State ℤ) : baseStep^[9] v = scale 8 (block3 v)
+A126326Powers.base_nine (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[9] v = A126326Squares.scale 8 (A126326Powers.block3 v)
 ```
 
-- `base_fifteen` · line 1446 · unverified · axioms unavailable
+- `A126326Powers.base_fifteen` · line 1446 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_fifteen (v : State ℤ) : baseStep^[15] v = scale 32 (block5 v)
+A126326Powers.base_fifteen (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[15] v = A126326Squares.scale 32 (A126326Powers.block5 v)
 ```
 
-- `block3_scale` · line 1450 · unverified · axioms unavailable
+- `A126326Powers.block3_scale` · line 1450 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block3_scale (a : ℤ) (v : State ℤ) : block3 (scale a v) = scale a (block3 v)
+A126326Powers.block3_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.block3 (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.block3 v)
 ```
 
-- `block5_scale` · line 1456 · unverified · axioms unavailable
+- `A126326Powers.block5_scale` · line 1456 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block5_scale (a : ℤ) (v : State ℤ) : block5 (scale a v) = scale a (block5 v)
+A126326Powers.block5_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.block5 (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.block5 v)
 ```
 
-- `observe3` · line 1464 · unverified · axioms unavailable
+- `A126326Powers.observe3` · line 1464 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe3 : Function.Semiconj (observe block3) block3 (step coeff3)
+A126326Powers.observe3 :
+  Function.Semiconj (A126326Powers.observe A126326Powers.block3) A126326Powers.block3
+    (A126326Powers.step A126326Powers.coeff3)
 ```
 
-- `observe5` · line 1471 · unverified · axioms unavailable
+- `A126326Powers.observe5` · line 1471 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe5 : Function.Semiconj (observe block5) block5 (step coeff5)
+A126326Powers.observe5 :
+  Function.Semiconj (A126326Powers.observe A126326Powers.block5) A126326Powers.block5
+    (A126326Powers.step A126326Powers.coeff5)
 ```
 
-- `first_blocks` · line 1478 · unverified · axioms unavailable
+- `A126326Powers.first_blocks` · line 1478 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_blocks (b : State ℤ → State ℤ) (c : State ℤ) (s : ℕ) (a : ℤ)
-    (hbase : ∀ v, baseStep^[s] v = scale a (b v))
-    (hscale : ∀ a v, b (scale a v) = scale a (b v))
-    (hobs : Function.Semiconj (observe b) b (step c)) (k : ℕ) (v : State ℤ) :
-    (baseStep^[s*k] v).1 = a^k*value c (observe b v) k
+A126326Powers.first_blocks (b : A126326Squares.State ℤ → A126326Squares.State ℤ) (c : A126326Squares.State ℤ) (s : ℕ)
+  (a : ℤ) (hbase : ∀ (v : A126326Squares.State ℤ), A126326Squares.baseStep^[s] v = A126326Squares.scale a (b v))
+  (hscale : ∀ (a : ℤ) (v : A126326Squares.State ℤ), b (A126326Squares.scale a v) = A126326Squares.scale a (b v))
+  (hobs : Function.Semiconj (A126326Powers.observe b) b (A126326Powers.step c)) (k : ℕ) (v : A126326Squares.State ℤ) :
+  (A126326Squares.baseStep^[s * k] v).1 = a ^ k * A126326Powers.value c (A126326Powers.observe b v) k
 ```
 
-- `tail_blocks3` · line 1488 · unverified · axioms unavailable
+- `A126326Powers.tail_blocks3` · line 1488 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks3 (r k : ℕ) :
-    tail (r+18*k) = 8^k*value coeff3 (observe block3 (tailSeed r)) k
+A126326Powers.tail_blocks3 (r k : ℕ) :
+  A126326Squares.tail (r + 18 * k) =
+    8 ^ k *
+      A126326Powers.value A126326Powers.coeff3 (A126326Powers.observe A126326Powers.block3 (A126326Squares.tailSeed r))
+        k
 ```
 
-- `tail_blocks5` · line 1495 · unverified · axioms unavailable
+- `A126326Powers.tail_blocks5` · line 1495 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks5 (r k : ℕ) :
-    tail (r+30*k) = 32^k*value coeff5 (observe block5 (tailSeed r)) k
+A126326Powers.tail_blocks5 (r k : ℕ) :
+  A126326Squares.tail (r + 30 * k) =
+    32 ^ k *
+      A126326Powers.value A126326Powers.coeff5 (A126326Powers.observe A126326Powers.block5 (A126326Squares.tailSeed r))
+        k
 ```
 
-- `d_seven` · line 1508 · unverified · axioms unavailable
+- `A126326Powers.d_seven` · line 1508 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_seven (v : State ℤ) : dStep^[7] v = block7 v
+A126326Powers.d_seven (v : A126326Squares.State ℤ) : A126326Powers.dStep^[7] v = A126326Powers.block7 v
 ```
 
-- `base_twentyone` · line 1514 · unverified · axioms unavailable
+- `A126326Powers.base_twentyone` · line 1514 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_twentyone (v : State ℤ) : baseStep^[21] v = scale 128 (block7 v)
+A126326Powers.base_twentyone (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[21] v = A126326Squares.scale 128 (A126326Powers.block7 v)
 ```
 
-- `block7_scale` · line 1518 · unverified · axioms unavailable
+- `A126326Powers.block7_scale` · line 1518 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block7_scale (a : ℤ) (v : State ℤ) : block7 (scale a v) = scale a (block7 v)
+A126326Powers.block7_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.block7 (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.block7 v)
 ```
 
-- `observe7` · line 1524 · unverified · axioms unavailable
+- `A126326Powers.observe7` · line 1524 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe7 : Function.Semiconj (observe block7) block7 (step coeff7)
+A126326Powers.observe7 :
+  Function.Semiconj (A126326Powers.observe A126326Powers.block7) A126326Powers.block7
+    (A126326Powers.step A126326Powers.coeff7)
 ```
 
-- `tail_blocks7` · line 1531 · unverified · axioms unavailable
+- `A126326Powers.tail_blocks7` · line 1531 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks7 (r k : ℕ) :
-    tail (r+42*k) = 128^k*value coeff7 (observe block7 (tailSeed r)) k
+A126326Powers.tail_blocks7 (r k : ℕ) :
+  A126326Squares.tail (r + 42 * k) =
+    128 ^ k *
+      A126326Powers.value A126326Powers.coeff7 (A126326Powers.observe A126326Powers.block7 (A126326Squares.tailSeed r))
+        k
 ```
 
-- `pow_comm` · line 1543 · unverified · axioms unavailable
+- `A126326Powers.pow_comm` · line 1543 · verified · axioms `propext`
 
 ```lean
-theorem pow_comm (q k : ℕ) : ((2:ℤ)^q)^k = ((2:ℤ)^k)^q
+A126326Powers.pow_comm (q k : ℕ) : (2 ^ q) ^ k = (2 ^ k) ^ q
 ```
 
-- `nonpower_tail_residue3` · line 1546 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail_residue3` · line 1546 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail_residue3 (r : Fin 18) (k : ℕ) : ¬ IsPower 3 (tail (r.val+18*k))
+A126326Powers.nonpower_tail_residue3 (r : Fin 18) (k : ℕ) : ¬A126326Powers.IsPower 3 (A126326Squares.tail (↑r + 18 * k))
 ```
 
-- `nonpower_tail3` · line 1587 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail3` · line 1587 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail3 (n : ℕ) : ¬ IsPower 3 (tail n)
+A126326Powers.nonpower_tail3 (n : ℕ) : ¬A126326Powers.IsPower 3 (A126326Squares.tail n)
 ```
 
-- `tail_ne_power_multiple3` · line 1591 · unverified · axioms unavailable
+- `A126326Powers.tail_ne_power_multiple3` · line 1591 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_power_multiple3 (n k : ℕ) (x : ℤ) : tail n ≠ x^(3*k)
+A126326Powers.tail_ne_power_multiple3 (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (3 * k)
 ```
 
-- `nonpower_tail_residue5` · line 1597 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail_residue5` · line 1597 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail_residue5 (r : Fin 30) (k : ℕ) : ¬ IsPower 5 (tail (r.val+30*k))
+A126326Powers.nonpower_tail_residue5 (r : Fin 30) (k : ℕ) : ¬A126326Powers.IsPower 5 (A126326Squares.tail (↑r + 30 * k))
 ```
 
-- `nonpower_tail5` · line 1662 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail5` · line 1662 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail5 (n : ℕ) : ¬ IsPower 5 (tail n)
+A126326Powers.nonpower_tail5 (n : ℕ) : ¬A126326Powers.IsPower 5 (A126326Squares.tail n)
 ```
 
-- `tail_ne_power_multiple5` · line 1666 · unverified · axioms unavailable
+- `A126326Powers.tail_ne_power_multiple5` · line 1666 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_power_multiple5 (n k : ℕ) (x : ℤ) : tail n ≠ x^(5*k)
+A126326Powers.tail_ne_power_multiple5 (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (5 * k)
 ```
 
-- `nonpower_tail_residue7` · line 1672 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail_residue7` · line 1672 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail_residue7 (r : Fin 42) (k : ℕ) : ¬ IsPower 7 (tail (r.val+42*k))
+A126326Powers.nonpower_tail_residue7 (r : Fin 42) (k : ℕ) : ¬A126326Powers.IsPower 7 (A126326Squares.tail (↑r + 42 * k))
 ```
 
-- `nonpower_tail7` · line 1761 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail7` · line 1761 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail7 (n : ℕ) : ¬ IsPower 7 (tail n)
+A126326Powers.nonpower_tail7 (n : ℕ) : ¬A126326Powers.IsPower 7 (A126326Squares.tail n)
 ```
 
-- `tail_ne_power_multiple7` · line 1765 · unverified · axioms unavailable
+- `A126326Powers.tail_ne_power_multiple7` · line 1765 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_power_multiple7 (n k : ℕ) (x : ℤ) : tail n ≠ x^(7*k)
+A126326Powers.tail_ne_power_multiple7 (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (7 * k)
 ```
-
-### [`PowerFinal35.lean`](lean/unverified/PowerFinal35.lean)
-
-**unverified — fails.**
 
-First error
+### [`PowerFinal35.lean`](lean/PowerFinal35.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
-- `cast_step` · line 12 · unverified · axioms unavailable
+- `A126326Squares.cast_step` · line 12 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 25 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 30 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 49 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 61 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `cast_step` · line 79 · unverified · axioms unavailable
+- `A126326Powers.cast_step` · line 79 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) (c : State ℤ) :
-    Function.Semiconj (castState p) (step c) (step (castState p c))
+A126326Powers.cast_step (p : ℕ) (c : A126326Squares.State ℤ) :
+  Function.Semiconj (A126326Squares.castState p) (A126326Powers.step c)
+    (A126326Powers.step (A126326Squares.castState p c))
 ```
 
-- `power_constraint` · line 95 · unverified · axioms unavailable
+- `A126326Powers.power_constraint` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_constraint (q p t : ℕ) [NeZero p] (c v : State ℤ)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsPower q (value c v k)) :
-    powerResidue q p (((step (castState p c))^[k%t] (castState p v)).1)
+A126326Powers.power_constraint (q p t : ℕ) [NeZero p] (c v : A126326Squares.State ℤ)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) :
+  A126326Powers.powerResidue q p
+    ((A126326Powers.step (A126326Squares.castState p c))^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `sieve_step` · line 109 · unverified · axioms unavailable
+- `A126326Powers.sieve_step` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (q p t old factor : ℕ) [NeZero p] (c v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      powerResidue q p (((step (castState p c))^[j%t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsPower q (value c v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Powers.sieve_step (q p t old factor : ℕ) [NeZero p] (c v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Powers.powerResidue q p
+          ((A126326Powers.step (A126326Squares.castState p c))^[j % t] (A126326Squares.castState p v)).1 →
+        j ∈ B)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `nonpower_scaled` · line 120 · unverified · axioms unavailable
+- `A126326Powers.nonpower_scaled` · line 120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0)
-    (hz : ¬ IsPower q z) : ¬ IsPower q (b^q*z)
+A126326Powers.nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0) (hz : ¬A126326Powers.IsPower q z) :
+  ¬A126326Powers.IsPower q (b ^ q * z)
 ```
 
-- `nonpower3_0` · line 140 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_0` · line 140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_0 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_0 k)
+A126326Powers.nonpower3_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_0 k)
 ```
 
-- `nonpower3_1` · line 155 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_1` · line 155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_1 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_1 k)
+A126326Powers.nonpower3_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_1 k)
 ```
 
-- `nonpower3_2` · line 164 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_2` · line 164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_2 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_2 k)
+A126326Powers.nonpower3_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_2 k)
 ```
 
-- `nonpower3_3` · line 200 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_3` · line 200 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_3 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_3 k)
+A126326Powers.nonpower3_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_3 k)
 ```
 
-- `nonpower3_4` · line 209 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_4` · line 209 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_4 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_4 k)
+A126326Powers.nonpower3_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_4 k)
 ```
 
-- `nonpower3_5` · line 218 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_5` · line 218 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_5 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_5 k)
+A126326Powers.nonpower3_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_5 k)
 ```
 
-- `nonpower3_6` · line 227 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_6` · line 227 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_6 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_6 k)
+A126326Powers.nonpower3_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_6 k)
 ```
 
-- `nonpower3_7` · line 239 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_7` · line 239 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_7 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_7 k)
+A126326Powers.nonpower3_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_7 k)
 ```
 
-- `nonpower3_8` · line 248 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_8` · line 248 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_8 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_8 k)
+A126326Powers.nonpower3_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_8 k)
 ```
 
-- `nonpower3_9` · line 287 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_9` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_9 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_9 k)
+A126326Powers.nonpower3_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_9 k)
 ```
 
-- `nonpower3_10` · line 296 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_10` · line 296 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_10 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_10 k)
+A126326Powers.nonpower3_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_10 k)
 ```
 
-- `nonpower3_11` · line 305 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_11` · line 305 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_11 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_11 k)
+A126326Powers.nonpower3_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_11 k)
 ```
 
-- `nonpower3_12` · line 314 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_12` · line 314 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_12 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_12 k)
+A126326Powers.nonpower3_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_12 k)
 ```
 
-- `nonpower3_13` · line 359 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_13` · line 359 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_13 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_13 k)
+A126326Powers.nonpower3_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_13 k)
 ```
 
-- `nonpower3_14` · line 368 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_14` · line 368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_14 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_14 k)
+A126326Powers.nonpower3_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_14 k)
 ```
 
-- `nonpower3_15` · line 401 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_15` · line 401 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_15 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_15 k)
+A126326Powers.nonpower3_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_15 k)
 ```
 
-- `nonpower3_16` · line 413 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_16` · line 413 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_16 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_16 k)
+A126326Powers.nonpower3_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_16 k)
 ```
 
-- `nonpower3_17` · line 422 · unverified · axioms unavailable
+- `A126326Powers.nonpower3_17` · line 422 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower3_17 (k : ℕ) : ¬ IsPower 3 (value coeff3 seed3_17 k)
+A126326Powers.nonpower3_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 3 (A126326Powers.value A126326Powers.coeff3 A126326Powers.seed3_17 k)
 ```
 
-- `nonpower5_0` · line 433 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_0` · line 433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_0 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_0 k)
+A126326Powers.nonpower5_0 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_0 k)
 ```
 
-- `nonpower5_1` · line 448 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_1` · line 448 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_1 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_1 k)
+A126326Powers.nonpower5_1 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_1 k)
 ```
 
-- `nonpower5_2` · line 460 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_2` · line 460 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_2 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_2 k)
+A126326Powers.nonpower5_2 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_2 k)
 ```
 
-- `nonpower5_3` · line 475 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_3` · line 475 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_3 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_3 k)
+A126326Powers.nonpower5_3 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_3 k)
 ```
 
-- `nonpower5_4` · line 490 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_4` · line 490 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_4 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_4 k)
+A126326Powers.nonpower5_4 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_4 k)
 ```
 
-- `nonpower5_5` · line 499 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_5` · line 499 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_5 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_5 k)
+A126326Powers.nonpower5_5 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_5 k)
 ```
 
-- `nonpower5_6` · line 511 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_6` · line 511 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_6 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_6 k)
+A126326Powers.nonpower5_6 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_6 k)
 ```
 
-- `nonpower5_7` · line 523 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_7` · line 523 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_7 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_7 k)
+A126326Powers.nonpower5_7 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_7 k)
 ```
 
-- `nonpower5_8` · line 538 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_8` · line 538 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_8 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_8 k)
+A126326Powers.nonpower5_8 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_8 k)
 ```
 
-- `nonpower5_9` · line 550 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_9` · line 550 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_9 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_9 k)
+A126326Powers.nonpower5_9 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_9 k)
 ```
 
-- `nonpower5_10` · line 562 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_10` · line 562 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_10 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_10 k)
+A126326Powers.nonpower5_10 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_10 k)
 ```
 
-- `nonpower5_11` · line 574 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_11` · line 574 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_11 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_11 k)
+A126326Powers.nonpower5_11 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_11 k)
 ```
 
-- `nonpower5_12` · line 589 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_12` · line 589 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_12 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_12 k)
+A126326Powers.nonpower5_12 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_12 k)
 ```
 
-- `nonpower5_13` · line 601 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_13` · line 601 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_13 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_13 k)
+A126326Powers.nonpower5_13 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_13 k)
 ```
 
-- `nonpower5_14` · line 616 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_14` · line 616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_14 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_14 k)
+A126326Powers.nonpower5_14 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_14 k)
 ```
 
-- `nonpower5_15` · line 625 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_15` · line 625 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_15 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_15 k)
+A126326Powers.nonpower5_15 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_15 k)
 ```
 
-- `nonpower5_16` · line 637 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_16` · line 637 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_16 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_16 k)
+A126326Powers.nonpower5_16 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_16 k)
 ```
 
-- `nonpower5_17` · line 649 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_17` · line 649 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_17 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_17 k)
+A126326Powers.nonpower5_17 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_17 k)
 ```
 
-- `nonpower5_18` · line 667 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_18` · line 667 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_18 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_18 k)
+A126326Powers.nonpower5_18 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_18 k)
 ```
 
-- `nonpower5_19` · line 682 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_19` · line 682 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_19 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_19 k)
+A126326Powers.nonpower5_19 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_19 k)
 ```
 
-- `nonpower5_20` · line 694 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_20` · line 694 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_20 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_20 k)
+A126326Powers.nonpower5_20 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_20 k)
 ```
 
-- `nonpower5_21` · line 709 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_21` · line 709 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_21 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_21 k)
+A126326Powers.nonpower5_21 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_21 k)
 ```
 
-- `nonpower5_22` · line 718 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_22` · line 718 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_22 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_22 k)
+A126326Powers.nonpower5_22 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_22 k)
 ```
 
-- `nonpower5_23` · line 727 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_23` · line 727 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_23 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_23 k)
+A126326Powers.nonpower5_23 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_23 k)
 ```
 
-- `nonpower5_24` · line 742 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_24` · line 742 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_24 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_24 k)
+A126326Powers.nonpower5_24 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_24 k)
 ```
 
-- `nonpower5_25` · line 754 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_25` · line 754 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_25 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_25 k)
+A126326Powers.nonpower5_25 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_25 k)
 ```
 
-- `nonpower5_26` · line 769 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_26` · line 769 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_26 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_26 k)
+A126326Powers.nonpower5_26 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_26 k)
 ```
 
-- `nonpower5_27` · line 784 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_27` · line 784 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_27 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_27 k)
+A126326Powers.nonpower5_27 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_27 k)
 ```
 
-- `nonpower5_28` · line 799 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_28` · line 799 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_28 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_28 k)
+A126326Powers.nonpower5_28 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_28 k)
 ```
 
-- `nonpower5_29` · line 814 · unverified · axioms unavailable
+- `A126326Powers.nonpower5_29` · line 814 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower5_29 (k : ℕ) : ¬ IsPower 5 (value coeff5 seed5_29 k)
+A126326Powers.nonpower5_29 (k : ℕ) :
+  ¬A126326Powers.IsPower 5 (A126326Powers.value A126326Powers.coeff5 A126326Powers.seed5_29 k)
 ```
 
-- `base_six` · line 834 · unverified · axioms unavailable
+- `A126326Squares.base_six` · line 834 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_six (v : State ℤ) : baseStep^[6] v = scale 4 (blockStep v)
+A126326Squares.base_six (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6] v = A126326Squares.scale 4 (A126326Squares.blockStep v)
 ```
 
-- `block_scale` · line 840 · unverified · axioms unavailable
+- `A126326Squares.block_scale` · line 840 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block_scale (a : ℤ) (v : State ℤ) : blockStep (scale a v) = scale a (blockStep v)
+A126326Squares.block_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.blockStep (A126326Squares.scale a v) = A126326Squares.scale a (A126326Squares.blockStep v)
 ```
 
-- `scale_scale` · line 847 · unverified · axioms unavailable
+- `A126326Squares.scale_scale` · line 847 · verified · axioms `propext`
 
 ```lean
-theorem scale_scale (a b : ℤ) (v : State ℤ) : scale a (scale b v) = scale (a*b) v
+A126326Squares.scale_scale (a b : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.scale a (A126326Squares.scale b v) = A126326Squares.scale (a * b) v
 ```
 
-- `base_blocks` · line 851 · unverified · axioms unavailable
+- `A126326Squares.base_blocks` · line 851 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_blocks (k : ℕ) (v : State ℤ) :
-    baseStep^[6*k] v = scale (4^k) (blockStep^[k] v)
+A126326Squares.base_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6 * k] v = A126326Squares.scale (4 ^ k) (A126326Squares.blockStep^[k] v)
 ```
 
-- `observe_step` · line 861 · unverified · axioms unavailable
+- `A126326Squares.observe_step` · line 861 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe_step : Function.Semiconj observe blockStep step
+A126326Squares.observe_step : Function.Semiconj A126326Squares.observe A126326Squares.blockStep A126326Squares.step
 ```
 
-- `first_blocks` · line 868 · unverified · axioms unavailable
+- `A126326Squares.first_blocks` · line 868 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_blocks (k : ℕ) (v : State ℤ) :
-    (baseStep^[6*k] v).1 = 4^k * value (observe v) k
+A126326Squares.first_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  (A126326Squares.baseStep^[6 * k] v).1 = 4 ^ k * A126326Squares.value (A126326Squares.observe v) k
 ```
 
-- `nonsquare_scaled` · line 875 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_scaled` · line 875 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬ IsSquare z) : ¬ IsSquare (4^k*z)
+A126326Squares.nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬IsSquare z) : ¬IsSquare (4 ^ k * z)
 ```
 
-- `tail_blocks` · line 894 · unverified · axioms unavailable
+- `A126326Squares.tail_blocks` · line 894 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks (r k : ℕ) : tail (r+12*k) = 4^k * value (observe (tailSeed r)) k
+A126326Squares.tail_blocks (r k : ℕ) :
+  A126326Squares.tail (r + 12 * k) = 4 ^ k * A126326Squares.value (A126326Squares.observe (A126326Squares.tailSeed r)) k
 ```
 
-- `tail_shift` · line 905 · unverified · axioms unavailable
+- `A126326Squares.tail_shift` · line 905 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_shift (n j : ℕ) : tail (n+2*j) =
-    (baseStep^[j] (baseStep^[n/2]
-      (if n%2=0 then (752,1968,6594) else (1618,5090,15620)))).1
+A126326Squares.tail_shift (n j : ℕ) :
+  A126326Squares.tail (n + 2 * j) =
+    (A126326Squares.baseStep^[j]
+        (A126326Squares.baseStep^[n / 2] (if n % 2 = 0 then (752, 1968, 6594) else (1618, 5090, 15620)))).1
 ```
 
-- `tail_recurrence` · line 912 · unverified · axioms unavailable
+- `A126326Squares.tail_recurrence` · line 912 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_recurrence (n : ℕ) :
-    tail (n+6) = 2*tail (n+4)+4*tail (n+2)-2*tail n
+A126326Squares.tail_recurrence (n : ℕ) :
+  A126326Squares.tail (n + 6) =
+    2 * A126326Squares.tail (n + 4) + 4 * A126326Squares.tail (n + 2) - 2 * A126326Squares.tail n
 ```
 
-- `base_three` · line 935 · unverified · axioms unavailable
+- `A126326Powers.base_three` · line 935 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_three (v : State ℤ) : baseStep^[3] v = scale 2 (dStep v)
+A126326Powers.base_three (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[3] v = A126326Squares.scale 2 (A126326Powers.dStep v)
 ```
 
-- `d_scale` · line 941 · unverified · axioms unavailable
+- `A126326Powers.d_scale` · line 941 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_scale (a : ℤ) (v : State ℤ) : dStep (scale a v) = scale a (dStep v)
+A126326Powers.d_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.dStep (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.dStep v)
 ```
 
-- `blocks` · line 947 · unverified · axioms unavailable
+- `A126326Powers.blocks` · line 947 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem blocks (f g : State ℤ → State ℤ) (s : ℕ) (c : ℤ)
-    (hbase : ∀ v, f^[s] v = scale c (g v))
-    (hscale : ∀ a v, g (scale a v) = scale a (g v)) (k : ℕ) (v : State ℤ) :
-    f^[s*k] v = scale (c^k) (g^[k] v)
+A126326Powers.blocks (f g : A126326Squares.State ℤ → A126326Squares.State ℤ) (s : ℕ) (c : ℤ)
+  (hbase : ∀ (v : A126326Squares.State ℤ), f^[s] v = A126326Squares.scale c (g v))
+  (hscale : ∀ (a : ℤ) (v : A126326Squares.State ℤ), g (A126326Squares.scale a v) = A126326Squares.scale a (g v)) (k : ℕ)
+  (v : A126326Squares.State ℤ) : f^[s * k] v = A126326Squares.scale (c ^ k) (g^[k] v)
 ```
 
-- `d_three` · line 957 · unverified · axioms unavailable
+- `A126326Powers.d_three` · line 957 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_three (v : State ℤ) : dStep^[3] v = block3 v
+A126326Powers.d_three (v : A126326Squares.State ℤ) : A126326Powers.dStep^[3] v = A126326Powers.block3 v
 ```
 
-- `d_five` · line 963 · unverified · axioms unavailable
+- `A126326Powers.d_five` · line 963 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem d_five (v : State ℤ) : dStep^[5] v = block5 v
+A126326Powers.d_five (v : A126326Squares.State ℤ) : A126326Powers.dStep^[5] v = A126326Powers.block5 v
 ```
 
-- `base_nine` · line 969 · unverified · axioms unavailable
+- `A126326Powers.base_nine` · line 969 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_nine (v : State ℤ) : baseStep^[9] v = scale 8 (block3 v)
+A126326Powers.base_nine (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[9] v = A126326Squares.scale 8 (A126326Powers.block3 v)
 ```
 
-- `base_fifteen` · line 973 · unverified · axioms unavailable
+- `A126326Powers.base_fifteen` · line 973 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_fifteen (v : State ℤ) : baseStep^[15] v = scale 32 (block5 v)
+A126326Powers.base_fifteen (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[15] v = A126326Squares.scale 32 (A126326Powers.block5 v)
 ```
 
-- `block3_scale` · line 977 · unverified · axioms unavailable
+- `A126326Powers.block3_scale` · line 977 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block3_scale (a : ℤ) (v : State ℤ) : block3 (scale a v) = scale a (block3 v)
+A126326Powers.block3_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.block3 (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.block3 v)
 ```
 
-- `block5_scale` · line 983 · unverified · axioms unavailable
+- `A126326Powers.block5_scale` · line 983 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block5_scale (a : ℤ) (v : State ℤ) : block5 (scale a v) = scale a (block5 v)
+A126326Powers.block5_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Powers.block5 (A126326Squares.scale a v) = A126326Squares.scale a (A126326Powers.block5 v)
 ```
 
-- `observe3` · line 991 · unverified · axioms unavailable
+- `A126326Powers.observe3` · line 991 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe3 : Function.Semiconj (observe block3) block3 (step coeff3)
+A126326Powers.observe3 :
+  Function.Semiconj (A126326Powers.observe A126326Powers.block3) A126326Powers.block3
+    (A126326Powers.step A126326Powers.coeff3)
 ```
 
-- `observe5` · line 998 · unverified · axioms unavailable
+- `A126326Powers.observe5` · line 998 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe5 : Function.Semiconj (observe block5) block5 (step coeff5)
+A126326Powers.observe5 :
+  Function.Semiconj (A126326Powers.observe A126326Powers.block5) A126326Powers.block5
+    (A126326Powers.step A126326Powers.coeff5)
 ```
 
-- `first_blocks` · line 1005 · unverified · axioms unavailable
+- `A126326Powers.first_blocks` · line 1005 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_blocks (b : State ℤ → State ℤ) (c : State ℤ) (s : ℕ) (a : ℤ)
-    (hbase : ∀ v, baseStep^[s] v = scale a (b v))
-    (hscale : ∀ a v, b (scale a v) = scale a (b v))
-    (hobs : Function.Semiconj (observe b) b (step c)) (k : ℕ) (v : State ℤ) :
-    (baseStep^[s*k] v).1 = a^k*value c (observe b v) k
+A126326Powers.first_blocks (b : A126326Squares.State ℤ → A126326Squares.State ℤ) (c : A126326Squares.State ℤ) (s : ℕ)
+  (a : ℤ) (hbase : ∀ (v : A126326Squares.State ℤ), A126326Squares.baseStep^[s] v = A126326Squares.scale a (b v))
+  (hscale : ∀ (a : ℤ) (v : A126326Squares.State ℤ), b (A126326Squares.scale a v) = A126326Squares.scale a (b v))
+  (hobs : Function.Semiconj (A126326Powers.observe b) b (A126326Powers.step c)) (k : ℕ) (v : A126326Squares.State ℤ) :
+  (A126326Squares.baseStep^[s * k] v).1 = a ^ k * A126326Powers.value c (A126326Powers.observe b v) k
 ```
 
-- `tail_blocks3` · line 1015 · unverified · axioms unavailable
+- `A126326Powers.tail_blocks3` · line 1015 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks3 (r k : ℕ) :
-    tail (r+18*k) = 8^k*value coeff3 (observe block3 (tailSeed r)) k
+A126326Powers.tail_blocks3 (r k : ℕ) :
+  A126326Squares.tail (r + 18 * k) =
+    8 ^ k *
+      A126326Powers.value A126326Powers.coeff3 (A126326Powers.observe A126326Powers.block3 (A126326Squares.tailSeed r))
+        k
 ```
 
-- `tail_blocks5` · line 1022 · unverified · axioms unavailable
+- `A126326Powers.tail_blocks5` · line 1022 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks5 (r k : ℕ) :
-    tail (r+30*k) = 32^k*value coeff5 (observe block5 (tailSeed r)) k
+A126326Powers.tail_blocks5 (r k : ℕ) :
+  A126326Squares.tail (r + 30 * k) =
+    32 ^ k *
+      A126326Powers.value A126326Powers.coeff5 (A126326Powers.observe A126326Powers.block5 (A126326Squares.tailSeed r))
+        k
 ```
 
-- `pow_comm` · line 1034 · unverified · axioms unavailable
+- `A126326Powers.pow_comm` · line 1034 · verified · axioms `propext`
 
 ```lean
-theorem pow_comm (q k : ℕ) : ((2:ℤ)^q)^k = ((2:ℤ)^k)^q
+A126326Powers.pow_comm (q k : ℕ) : (2 ^ q) ^ k = (2 ^ k) ^ q
 ```
 
-- `nonpower_tail_residue3` · line 1037 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail_residue3` · line 1037 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail_residue3 (r : Fin 18) (k : ℕ) : ¬ IsPower 3 (tail (r.val+18*k))
+A126326Powers.nonpower_tail_residue3 (r : Fin 18) (k : ℕ) : ¬A126326Powers.IsPower 3 (A126326Squares.tail (↑r + 18 * k))
 ```
 
-- `nonpower_tail3` · line 1078 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail3` · line 1078 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail3 (n : ℕ) : ¬ IsPower 3 (tail n)
+A126326Powers.nonpower_tail3 (n : ℕ) : ¬A126326Powers.IsPower 3 (A126326Squares.tail n)
 ```
 
-- `tail_ne_power_multiple3` · line 1082 · unverified · axioms unavailable
+- `A126326Powers.tail_ne_power_multiple3` · line 1082 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_power_multiple3 (n k : ℕ) (x : ℤ) : tail n ≠ x^(3*k)
+A126326Powers.tail_ne_power_multiple3 (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (3 * k)
 ```
 
-- `nonpower_tail_residue5` · line 1088 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail_residue5` · line 1088 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail_residue5 (r : Fin 30) (k : ℕ) : ¬ IsPower 5 (tail (r.val+30*k))
+A126326Powers.nonpower_tail_residue5 (r : Fin 30) (k : ℕ) : ¬A126326Powers.IsPower 5 (A126326Squares.tail (↑r + 30 * k))
 ```
 
-- `nonpower_tail5` · line 1153 · unverified · axioms unavailable
+- `A126326Powers.nonpower_tail5` · line 1153 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_tail5 (n : ℕ) : ¬ IsPower 5 (tail n)
+A126326Powers.nonpower_tail5 (n : ℕ) : ¬A126326Powers.IsPower 5 (A126326Squares.tail n)
 ```
 
-- `tail_ne_power_multiple5` · line 1157 · unverified · axioms unavailable
+- `A126326Powers.tail_ne_power_multiple5` · line 1157 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_power_multiple5 (n k : ℕ) (x : ℤ) : tail n ≠ x^(5*k)
+A126326Powers.tail_ne_power_multiple5 (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (5 * k)
 ```
 
 ### [`PowerSummary.lean`](lean/unverified/PowerSummary.lean)
@@ -45745,86 +46316,93 @@ theorem power_exponent_coprime2310 (n k : ℕ) (x : ℤ)
     (h : A126326Squares.tail n = x^k) : k.Coprime 2310
 ```
 
-### [`PowerTest.lean`](lean/unverified/PowerTest.lean)
+### [`PowerTest.lean`](lean/PowerTest.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `cast_step` · line 12 · unverified · axioms unavailable
+- `A126326Squares.cast_step` · line 12 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 25 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 30 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 49 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 61 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `cast_step` · line 79 · unverified · axioms unavailable
+- `A126326Powers.cast_step` · line 79 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) (c : State ℤ) :
-    Function.Semiconj (castState p) (step c) (step (castState p c))
+A126326Powers.cast_step (p : ℕ) (c : A126326Squares.State ℤ) :
+  Function.Semiconj (A126326Squares.castState p) (A126326Powers.step c)
+    (A126326Powers.step (A126326Squares.castState p c))
 ```
 
-- `power_constraint` · line 95 · unverified · axioms unavailable
+- `A126326Powers.power_constraint` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem power_constraint (q p t : ℕ) [NeZero p] (c v : State ℤ)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsPower q (value c v k)) :
-    powerResidue q p (((step (castState p c))^[k%t] (castState p v)).1)
+A126326Powers.power_constraint (q p t : ℕ) [NeZero p] (c v : A126326Squares.State ℤ)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) :
+  A126326Powers.powerResidue q p
+    ((A126326Powers.step (A126326Squares.castState p c))^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `sieve_step` · line 109 · unverified · axioms unavailable
+- `A126326Powers.sieve_step` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (q p t old factor : ℕ) [NeZero p] (c v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : (step (castState p c))^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      powerResidue q p (((step (castState p c))^[j%t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsPower q (value c v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Powers.sieve_step (q p t old factor : ℕ) [NeZero p] (c v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod :
+    (A126326Powers.step (A126326Squares.castState p c))^[t] (A126326Squares.castState p v) =
+      A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Powers.powerResidue q p
+          ((A126326Powers.step (A126326Squares.castState p c))^[j % t] (A126326Squares.castState p v)).1 →
+        j ∈ B)
+  (k : ℕ) (hs : A126326Powers.IsPower q (A126326Powers.value c v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `nonpower_scaled` · line 120 · unverified · axioms unavailable
+- `A126326Powers.nonpower_scaled` · line 120 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0)
-    (hz : ¬ IsPower q z) : ¬ IsPower q (b^q*z)
+A126326Powers.nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0) (hz : ¬A126326Powers.IsPower q z) :
+  ¬A126326Powers.IsPower q (b ^ q * z)
 ```
 
 ### [`Powers.lean`](lean/unverified/Powers.lean)
@@ -45875,128 +46453,126 @@ theorem nonpower_scaled (q : ℕ) (hq : q ≠ 0) (b z : ℤ) (hb : b ≠ 0)
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.le_sInf`
 
 No named theorems or lemmas found.
 
-### [`SquareCertificate.lean`](lean/unverified/SquareCertificate.lean)
+### [`SquareCertificate.lean`](lean/SquareCertificate.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `cast_step` · line 12 · unverified · axioms unavailable
+- `A126326Squares.cast_step` · line 12 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 25 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 30 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 49 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 61 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `nonsquare0` · line 79 · unverified · axioms unavailable
+- `A126326Squares.nonsquare0` · line 79 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare0 (k : ℕ) : ¬ IsSquare (value seed0 k)
+A126326Squares.nonsquare0 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed0 k)
 ```
 
-- `nonsquare1` · line 88 · unverified · axioms unavailable
+- `A126326Squares.nonsquare1` · line 88 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare1 (k : ℕ) : ¬ IsSquare (value seed1 k)
+A126326Squares.nonsquare1 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed1 k)
 ```
 
-- `nonsquare2` · line 97 · unverified · axioms unavailable
+- `A126326Squares.nonsquare2` · line 97 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare2 (k : ℕ) : ¬ IsSquare (value seed2 k)
+A126326Squares.nonsquare2 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed2 k)
 ```
 
-- `nonsquare3` · line 106 · unverified · axioms unavailable
+- `A126326Squares.nonsquare3` · line 106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare3 (k : ℕ) : ¬ IsSquare (value seed3 k)
+A126326Squares.nonsquare3 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed3 k)
 ```
 
-- `nonsquare4` · line 115 · unverified · axioms unavailable
+- `A126326Squares.nonsquare4` · line 115 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare4 (k : ℕ) : ¬ IsSquare (value seed4 k)
+A126326Squares.nonsquare4 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed4 k)
 ```
 
-- `nonsquare5` · line 124 · unverified · axioms unavailable
+- `A126326Squares.nonsquare5` · line 124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare5 (k : ℕ) : ¬ IsSquare (value seed5 k)
+A126326Squares.nonsquare5 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed5 k)
 ```
 
-- `nonsquare6` · line 133 · unverified · axioms unavailable
+- `A126326Squares.nonsquare6` · line 133 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare6 (k : ℕ) : ¬ IsSquare (value seed6 k)
+A126326Squares.nonsquare6 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed6 k)
 ```
 
-- `nonsquare7` · line 142 · unverified · axioms unavailable
+- `A126326Squares.nonsquare7` · line 142 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare7 (k : ℕ) : ¬ IsSquare (value seed7 k)
+A126326Squares.nonsquare7 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed7 k)
 ```
 
-- `nonsquare8` · line 181 · unverified · axioms unavailable
+- `A126326Squares.nonsquare8` · line 181 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare8 (k : ℕ) : ¬ IsSquare (value seed8 k)
+A126326Squares.nonsquare8 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed8 k)
 ```
 
-- `nonsquare9` · line 211 · unverified · axioms unavailable
+- `A126326Squares.nonsquare9` · line 211 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare9 (k : ℕ) : ¬ IsSquare (value seed9 k)
+A126326Squares.nonsquare9 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed9 k)
 ```
 
-- `nonsquare10` · line 220 · unverified · axioms unavailable
+- `A126326Squares.nonsquare10` · line 220 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare10 (k : ℕ) : ¬ IsSquare (value seed10 k)
+A126326Squares.nonsquare10 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed10 k)
 ```
 
-- `nonsquare11` · line 229 · unverified · axioms unavailable
+- `A126326Squares.nonsquare11` · line 229 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare11 (k : ℕ) : ¬ IsSquare (value seed11 k)
+A126326Squares.nonsquare11 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed11 k)
 ```
 
 ### [`SquareConnection.lean`](lean/unverified/SquareConnection.lean)
@@ -46080,255 +46656,257 @@ theorem tail_recurrence (n : ℕ) :
     tail (n+6) = 2*tail (n+4)+4*tail (n+2)-2*tail n
 ```
 
-### [`SquareFinal.lean`](lean/unverified/SquareFinal.lean)
+### [`SquareFinal.lean`](lean/SquareFinal.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `cast_step` · line 12 · unverified · axioms unavailable
+- `A126326Squares.cast_step` · line 12 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 25 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 30 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 49 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 61 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
-- `nonsquare0` · line 79 · unverified · axioms unavailable
+- `A126326Squares.nonsquare0` · line 79 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare0 (k : ℕ) : ¬ IsSquare (value seed0 k)
+A126326Squares.nonsquare0 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed0 k)
 ```
 
-- `nonsquare1` · line 88 · unverified · axioms unavailable
+- `A126326Squares.nonsquare1` · line 88 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare1 (k : ℕ) : ¬ IsSquare (value seed1 k)
+A126326Squares.nonsquare1 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed1 k)
 ```
 
-- `nonsquare2` · line 97 · unverified · axioms unavailable
+- `A126326Squares.nonsquare2` · line 97 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare2 (k : ℕ) : ¬ IsSquare (value seed2 k)
+A126326Squares.nonsquare2 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed2 k)
 ```
 
-- `nonsquare3` · line 106 · unverified · axioms unavailable
+- `A126326Squares.nonsquare3` · line 106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare3 (k : ℕ) : ¬ IsSquare (value seed3 k)
+A126326Squares.nonsquare3 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed3 k)
 ```
 
-- `nonsquare4` · line 115 · unverified · axioms unavailable
+- `A126326Squares.nonsquare4` · line 115 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare4 (k : ℕ) : ¬ IsSquare (value seed4 k)
+A126326Squares.nonsquare4 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed4 k)
 ```
 
-- `nonsquare5` · line 124 · unverified · axioms unavailable
+- `A126326Squares.nonsquare5` · line 124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare5 (k : ℕ) : ¬ IsSquare (value seed5 k)
+A126326Squares.nonsquare5 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed5 k)
 ```
 
-- `nonsquare6` · line 133 · unverified · axioms unavailable
+- `A126326Squares.nonsquare6` · line 133 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare6 (k : ℕ) : ¬ IsSquare (value seed6 k)
+A126326Squares.nonsquare6 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed6 k)
 ```
 
-- `nonsquare7` · line 142 · unverified · axioms unavailable
+- `A126326Squares.nonsquare7` · line 142 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare7 (k : ℕ) : ¬ IsSquare (value seed7 k)
+A126326Squares.nonsquare7 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed7 k)
 ```
 
-- `nonsquare8` · line 181 · unverified · axioms unavailable
+- `A126326Squares.nonsquare8` · line 181 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare8 (k : ℕ) : ¬ IsSquare (value seed8 k)
+A126326Squares.nonsquare8 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed8 k)
 ```
 
-- `nonsquare9` · line 211 · unverified · axioms unavailable
+- `A126326Squares.nonsquare9` · line 211 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare9 (k : ℕ) : ¬ IsSquare (value seed9 k)
+A126326Squares.nonsquare9 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed9 k)
 ```
 
-- `nonsquare10` · line 220 · unverified · axioms unavailable
+- `A126326Squares.nonsquare10` · line 220 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare10 (k : ℕ) : ¬ IsSquare (value seed10 k)
+A126326Squares.nonsquare10 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed10 k)
 ```
 
-- `nonsquare11` · line 229 · unverified · axioms unavailable
+- `A126326Squares.nonsquare11` · line 229 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare11 (k : ℕ) : ¬ IsSquare (value seed11 k)
+A126326Squares.nonsquare11 (k : ℕ) : ¬IsSquare (A126326Squares.value A126326Squares.seed11 k)
 ```
 
-- `base_six` · line 246 · unverified · axioms unavailable
+- `A126326Squares.base_six` · line 246 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_six (v : State ℤ) : baseStep^[6] v = scale 4 (blockStep v)
+A126326Squares.base_six (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6] v = A126326Squares.scale 4 (A126326Squares.blockStep v)
 ```
 
-- `block_scale` · line 252 · unverified · axioms unavailable
+- `A126326Squares.block_scale` · line 252 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem block_scale (a : ℤ) (v : State ℤ) : blockStep (scale a v) = scale a (blockStep v)
+A126326Squares.block_scale (a : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.blockStep (A126326Squares.scale a v) = A126326Squares.scale a (A126326Squares.blockStep v)
 ```
 
-- `scale_scale` · line 259 · unverified · axioms unavailable
+- `A126326Squares.scale_scale` · line 259 · verified · axioms `propext`
 
 ```lean
-theorem scale_scale (a b : ℤ) (v : State ℤ) : scale a (scale b v) = scale (a*b) v
+A126326Squares.scale_scale (a b : ℤ) (v : A126326Squares.State ℤ) :
+  A126326Squares.scale a (A126326Squares.scale b v) = A126326Squares.scale (a * b) v
 ```
 
-- `base_blocks` · line 263 · unverified · axioms unavailable
+- `A126326Squares.base_blocks` · line 263 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem base_blocks (k : ℕ) (v : State ℤ) :
-    baseStep^[6*k] v = scale (4^k) (blockStep^[k] v)
+A126326Squares.base_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  A126326Squares.baseStep^[6 * k] v = A126326Squares.scale (4 ^ k) (A126326Squares.blockStep^[k] v)
 ```
 
-- `observe_step` · line 273 · unverified · axioms unavailable
+- `A126326Squares.observe_step` · line 273 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem observe_step : Function.Semiconj observe blockStep step
+A126326Squares.observe_step : Function.Semiconj A126326Squares.observe A126326Squares.blockStep A126326Squares.step
 ```
 
-- `first_blocks` · line 280 · unverified · axioms unavailable
+- `A126326Squares.first_blocks` · line 280 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem first_blocks (k : ℕ) (v : State ℤ) :
-    (baseStep^[6*k] v).1 = 4^k * value (observe v) k
+A126326Squares.first_blocks (k : ℕ) (v : A126326Squares.State ℤ) :
+  (A126326Squares.baseStep^[6 * k] v).1 = 4 ^ k * A126326Squares.value (A126326Squares.observe v) k
 ```
 
-- `nonsquare_scaled` · line 287 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_scaled` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬ IsSquare z) : ¬ IsSquare (4^k*z)
+A126326Squares.nonsquare_scaled (k : ℕ) (z : ℤ) (hz : ¬IsSquare z) : ¬IsSquare (4 ^ k * z)
 ```
 
-- `tail_blocks` · line 306 · unverified · axioms unavailable
+- `A126326Squares.tail_blocks` · line 306 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_blocks (r k : ℕ) : tail (r+12*k) = 4^k * value (observe (tailSeed r)) k
+A126326Squares.tail_blocks (r k : ℕ) :
+  A126326Squares.tail (r + 12 * k) = 4 ^ k * A126326Squares.value (A126326Squares.observe (A126326Squares.tailSeed r)) k
 ```
 
-- `tail_shift` · line 317 · unverified · axioms unavailable
+- `A126326Squares.tail_shift` · line 317 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_shift (n j : ℕ) : tail (n+2*j) =
-    (baseStep^[j] (baseStep^[n/2]
-      (if n%2=0 then (752,1968,6594) else (1618,5090,15620)))).1
+A126326Squares.tail_shift (n j : ℕ) :
+  A126326Squares.tail (n + 2 * j) =
+    (A126326Squares.baseStep^[j]
+        (A126326Squares.baseStep^[n / 2] (if n % 2 = 0 then (752, 1968, 6594) else (1618, 5090, 15620)))).1
 ```
 
-- `tail_recurrence` · line 324 · unverified · axioms unavailable
+- `A126326Squares.tail_recurrence` · line 324 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem tail_recurrence (n : ℕ) :
-    tail (n+6) = 2*tail (n+4)+4*tail (n+2)-2*tail n
+A126326Squares.tail_recurrence (n : ℕ) :
+  A126326Squares.tail (n + 6) =
+    2 * A126326Squares.tail (n + 4) + 4 * A126326Squares.tail (n + 2) - 2 * A126326Squares.tail n
 ```
 
-- `nonsquare_tail_residue` · line 337 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_tail_residue` · line 337 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_tail_residue (r : Fin 12) (k : ℕ) : ¬ IsSquare (tail (r.val+12*k))
+A126326Squares.nonsquare_tail_residue (r : Fin 12) (k : ℕ) : ¬IsSquare (A126326Squares.tail (↑r + 12 * k))
 ```
 
-- `nonsquare_tail` · line 364 · unverified · axioms unavailable
+- `A126326Squares.nonsquare_tail` · line 364 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem nonsquare_tail (n : ℕ) : ¬ IsSquare (tail n)
+A126326Squares.nonsquare_tail (n : ℕ) : ¬IsSquare (A126326Squares.tail n)
 ```
 
-- `tail_ne_even_power` · line 368 · unverified · axioms unavailable
+- `A126326Squares.tail_ne_even_power` · line 368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem tail_ne_even_power (n k : ℕ) (x : ℤ) : tail n ≠ x^(2*k)
+A126326Squares.tail_ne_even_power (n k : ℕ) (x : ℤ) : A126326Squares.tail n ≠ x ^ (2 * k)
 ```
 
-### [`Squares.lean`](lean/unverified/Squares.lean)
+### [`Squares.lean`](lean/Squares.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `cast_step` · line 12 · unverified · axioms unavailable
+- `A126326Squares.cast_step` · line 12 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem cast_step (p : ℕ) : Function.Semiconj (castState p) step step
+A126326Squares.cast_step (p : ℕ) :
+  Function.Semiconj (A126326Squares.castState p) A126326Squares.step A126326Squares.step
 ```
 
-- `squareResidue_of_square` · line 25 · unverified · axioms unavailable
+- `A126326Squares.squareResidue_of_square` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
-    squareResidue p z
+A126326Squares.squareResidue_of_square (p : ℕ) [NeZero p] (z : ZMod p) (hz : IsSquare z) :
+  A126326Squares.squareResidue p z
 ```
 
-- `square_constraint` · line 30 · unverified · axioms unavailable
+- `A126326Squares.square_constraint` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem square_constraint (p t : ℕ) [NeZero p] (v : State ℤ)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (k : ℕ) (hs : IsSquare (value v k)) :
-    squareResidue p ((step^[k % t] (castState p v)).1)
+A126326Squares.square_constraint (p t : ℕ) [NeZero p] (v : A126326Squares.State ℤ)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v) (k : ℕ)
+  (hs : IsSquare (A126326Squares.value v k)) :
+  A126326Squares.squareResidue p (A126326Squares.step^[k % t] (A126326Squares.castState p v)).1
 ```
 
-- `mem_lifts` · line 49 · unverified · axioms unavailable
+- `A126326Squares.mem_lifts` · line 49 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor)
-    (A : List ℕ) (hA : k % old ∈ A) : k % (old*factor) ∈ lifts old factor A
+A126326Squares.mem_lifts (old factor k : ℕ) (ho : 0 < old) (hf : 0 < factor) (A : List ℕ) (hA : k % old ∈ A) :
+  k % (old * factor) ∈ A126326Squares.lifts old factor A
 ```
 
-- `sieve_step` · line 61 · unverified · axioms unavailable
+- `A126326Squares.sieve_step` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sieve_step (p t old factor : ℕ) [NeZero p] (v : State ℤ)
-    (A B : List ℕ) (ht : t ∣ old*factor) (ho : 0 < old) (hf : 0 < factor)
-    (hperiod : step^[t] (castState p v) = castState p v)
-    (hcheck : ∀ j ∈ lifts old factor A,
-      squareResidue p ((step^[j % t] (castState p v)).1) → j ∈ B)
-    (k : ℕ) (hs : IsSquare (value v k)) (hA : k % old ∈ A) : k % (old*factor) ∈ B
+A126326Squares.sieve_step (p t old factor : ℕ) [NeZero p] (v : A126326Squares.State ℤ) (A B : List ℕ)
+  (ht : t ∣ old * factor) (ho : 0 < old) (hf : 0 < factor)
+  (hperiod : A126326Squares.step^[t] (A126326Squares.castState p v) = A126326Squares.castState p v)
+  (hcheck :
+    ∀ j ∈ A126326Squares.lifts old factor A,
+      A126326Squares.squareResidue p (A126326Squares.step^[j % t] (A126326Squares.castState p v)).1 → j ∈ B)
+  (k : ℕ) (hs : IsSquare (A126326Squares.value v k)) (hA : k % old ∈ A) : k % (old * factor) ∈ B
 ```
 
 ### [`TailIdentification.lean`](lean/unverified/TailIdentification.lean)
@@ -46353,7 +46931,7 @@ theorem tail_identification
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `in_insertInterval` · line 66 · unverified · axioms unavailable
 
@@ -51406,84 +51984,79 @@ theorem a_next (n : ℕ) : a (n+2) = OMA.S_oeis_a126326.next (terms n)
 theorem a_strictMono : StrictMono (fun n : ℕ => a (n+1))
 ```
 
-### [`WellDefinedTest.lean`](lean/unverified/WellDefinedTest.lean)
+### [`WellDefinedTest.lean`](lean/WellDefinedTest.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `covered_of_mem` · line 48 · unverified · axioms unavailable
+- `A126326WellDefined.covered_of_mem` · line 48 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem covered_of_mem (L : List ℕ) (x : ℕ) (hx : x ∈ L) : Covered L x
+A126326WellDefined.covered_of_mem (L : List ℕ) (x : ℕ) (hx : x ∈ L) : OMA.S_oeis_a126326.Covered L x
 ```
 
-- `covered_mono` · line 53 · unverified · axioms unavailable
+- `A126326WellDefined.covered_mono` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem covered_mono (L M : List ℕ) (hLM : ∀ x ∈ L, x ∈ M) (n : ℕ)
-    (h : Covered L n) : Covered M n
+A126326WellDefined.covered_mono (L M : List ℕ) (hLM : ∀ x ∈ L, x ∈ M) (n : ℕ) (h : OMA.S_oeis_a126326.Covered L n) :
+  OMA.S_oeis_a126326.Covered M n
 ```
 
-- `exists_uncovered` · line 61 · unverified · axioms unavailable
+- `A126326WellDefined.exists_uncovered` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exists_uncovered (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
-    ∃ n : ℕ, 0 < n ∧ ¬ Covered L n
+A126326WellDefined.exists_uncovered (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) : ∃ n, 0 < n ∧ ¬OMA.S_oeis_a126326.Covered L n
 ```
 
-- `next_spec` · line 85 · unverified · axioms unavailable
+- `A126326WellDefined.next_spec` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_spec (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
-    0 < OMA.S_oeis_a126326.next L ∧ ¬Covered L (OMA.S_oeis_a126326.next L)
+A126326WellDefined.next_spec (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
+  0 < OMA.S_oeis_a126326.next L ∧ ¬OMA.S_oeis_a126326.Covered L (OMA.S_oeis_a126326.next L)
 ```
 
-- `below_next` · line 89 · unverified · axioms unavailable
+- `A126326WellDefined.below_next` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem below_next (L : List ℕ) (m : ℕ) (hm : 0 < m)
-    (hml : m < OMA.S_oeis_a126326.next L) : Covered L m
+A126326WellDefined.below_next (L : List ℕ) (m : ℕ) (hm : 0 < m) (hml : m < OMA.S_oeis_a126326.next L) :
+  OMA.S_oeis_a126326.Covered L m
 ```
 
-- `next_lt_next_append` · line 95 · unverified · axioms unavailable
+- `A126326WellDefined.next_lt_next_append` · line 95 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_lt_next_append (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
-    OMA.S_oeis_a126326.next L < OMA.S_oeis_a126326.next (L++[OMA.S_oeis_a126326.next L])
+A126326WellDefined.next_lt_next_append (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) :
+  OMA.S_oeis_a126326.next L < OMA.S_oeis_a126326.next (L ++ [OMA.S_oeis_a126326.next L])
 ```
 
-- `terms_positive` · line 114 · unverified · axioms unavailable
+- `A126326WellDefined.terms_positive` · line 114 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms_positive (n : ℕ) : ∀ x ∈ terms n, 0 < x
+A126326WellDefined.terms_positive (n x : ℕ) : x ∈ OMA.S_oeis_a126326.terms n → 0 < x
 ```
 
-- `terms_nodup` · line 126 · unverified · axioms unavailable
+- `A126326WellDefined.terms_nodup` · line 126 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem terms_nodup (n : ℕ) : (terms n).Nodup
+A126326WellDefined.terms_nodup (n : ℕ) : (OMA.S_oeis_a126326.terms n).Nodup
 ```
 
-- `next_terms_strict` · line 136 · unverified · axioms unavailable
+- `A126326WellDefined.next_terms_strict` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem next_terms_strict (n : ℕ) :
-    OMA.S_oeis_a126326.next (terms n) < OMA.S_oeis_a126326.next (terms (n+1))
+A126326WellDefined.next_terms_strict (n : ℕ) :
+  OMA.S_oeis_a126326.next (OMA.S_oeis_a126326.terms n) < OMA.S_oeis_a126326.next (OMA.S_oeis_a126326.terms (n + 1))
 ```
 
-- `a_next` · line 141 · unverified · axioms unavailable
+- `A126326WellDefined.a_next` · line 141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem a_next (n : ℕ) : a (n+2) = OMA.S_oeis_a126326.next (terms n)
+A126326WellDefined.a_next (n : ℕ) : OMA.S_oeis_a126326.a (n + 2) = OMA.S_oeis_a126326.next (OMA.S_oeis_a126326.terms n)
 ```
 
-- `a_strictMono` · line 144 · unverified · axioms unavailable
+- `A126326WellDefined.a_strictMono` · line 144 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem a_strictMono : StrictMono (fun n : ℕ => a (n+1))
+A126326WellDefined.a_strictMono : StrictMono fun n => OMA.S_oeis_a126326.a (n + 1)
 ```
 
 ### [`salvage-base.lean`](lean/unverified/salvage-base.lean)
@@ -51492,7 +52065,7 @@ theorem a_strictMono : StrictMono (fun n : ℕ => a (n+1))
 
 First error
 
-> unknown module prefix 'Plausible'
+> 20-minute limit reached
 
 - `in_insertInterval` · line 65 · unverified · axioms unavailable
 
@@ -76749,7 +77322,7 @@ theorem gf_of_recurrence
 
 First error
 
-> 20-minute limit reached or process killed
+> 20-minute limit reached
 
 - `in_insertInterval` · line 65 · unverified · axioms unavailable
 
@@ -103241,3 +103814,7 @@ theorem tail_ne_power_multiple11 (n k : ℕ) (x : ℤ) : tail n ≠ x^(11*k)
 theorem power_exponent_coprime2310 (n k : ℕ) (x : ℤ)
     (h : A126326Squares.tail n = x^k) : k.Coprime 2310
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a126326.lean`](unfiled/oeis-a126326.lean) · unfiled · Proof attempt for A126326: a(1) = 1; for n>1, a(n) = smallest number which is not a sum or product or power of any subset of the numbers a(1) to a(n-1). · `type_of% @OMA.S_oeis_a126326.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

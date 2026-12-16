@@ -1,0 +1,16 @@
+import Cadvance
+open Finset
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.sum_fiberwise
+#check Finset.exists_max_image
+#check Nat.prod_primeFactors_dvd
+#check Nat.mem_primeFactors
+#check Finset.prod_dvd_prod_of_subset
+#check Finset.prod_le_prod
+#check Finset.prod_const
+#check Finset.sup_mem_of_nonempty
+#check Finset.exists_mem_eq_sup
+#check Nat.le_of_pow_le_pow_left
+#check Finset.card_insert_le
+#check Nat.le_self_pow
+#check Real.log_le_sub_one_of_pos

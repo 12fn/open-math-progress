@@ -51,1268 +51,1243 @@ A separate numerical sieve found two continuing runs at each sum from 18,694 thr
 
 - 2026-12-14T03:32:51Z · released · 108m
 
-**Lean files.** [`Counts.lean`](lean/unverified/Counts.lean), [`Joined.lean`](lean/unverified/Joined.lean), [`LocalBase.lean`](lean/unverified/LocalBase.lean), [`Peak.lean`](lean/unverified/Peak.lean), [`Quant.lean`](lean/unverified/Quant.lean), [`Rec.lean`](lean/unverified/Rec.lean), [`Speed.lean`](lean/unverified/Speed.lean), [`T.lean`](lean/unverified/T.lean), [`bench.lean`](lean/unverified/bench.lean), [`benchFast.lean`](lean/unverified/benchFast.lean), [`benchM.lean`](lean/unverified/benchM.lean), [`benchS.lean`](lean/unverified/benchS.lean), [`big.lean`](lean/unverified/big.lean), [`core.lean`](lean/unverified/core.lean), [`dyadic.lean`](lean/unverified/dyadic.lean), [`exact.lean`](lean/unverified/exact.lean), [`fast.lean`](lean/unverified/fast.lean), [`headtest.lean`](lean/unverified/headtest.lean), [`loc.lean`](lean/unverified/loc.lean), [`million.lean`](lean/unverified/million.lean), [`near.lean`](lean/unverified/near.lean), [`path.lean`](lean/unverified/path.lean), [`peak.lean`](lean/unverified/peak.lean), [`prime.lean`](lean/unverified/prime.lean), [`q2.lean`](lean/unverified/q2.lean), [`q3.lean`](lean/unverified/q3.lean), [`q4.lean`](lean/unverified/q4.lean), [`q5.lean`](lean/unverified/q5.lean), [`q6.lean`](lean/unverified/q6.lean), [`quad.lean`](lean/unverified/quad.lean), [`query.lean`](lean/unverified/query.lean), [`record.lean`](lean/unverified/record.lean), [`runs.lean`](lean/unverified/runs.lean), [`Salvage.lean`](lean/Salvage.lean), [`start.lean`](lean/unverified/start.lean), [`starting.lean`](lean/unverified/starting.lean)
+**Lean files.** [`Counts.lean`](lean/Counts.lean), [`Joined.lean`](lean/Joined.lean), [`LocalBase.lean`](lean/LocalBase.lean), [`Peak.lean`](lean/Peak.lean), [`Quant.lean`](lean/Quant.lean), [`Rec.lean`](lean/Rec.lean), [`Speed.lean`](lean/Speed.lean), [`T.lean`](lean/T.lean), [`bench.lean`](lean/bench.lean), [`benchFast.lean`](lean/benchFast.lean), [`benchM.lean`](lean/benchM.lean), [`benchS.lean`](lean/unverified/benchS.lean), [`big.lean`](lean/big.lean), [`core.lean`](lean/core.lean), [`dyadic.lean`](lean/dyadic.lean), [`exact.lean`](lean/unverified/exact.lean), [`fast.lean`](lean/fast.lean), [`headtest.lean`](lean/headtest.lean), [`loc.lean`](lean/loc.lean), [`million.lean`](lean/million.lean), [`near.lean`](lean/near.lean), [`path.lean`](lean/path.lean), [`peak.lean`](lean/peak.lean), [`prime.lean`](lean/prime.lean), [`q2.lean`](lean/unverified/q2.lean), [`q3.lean`](lean/unverified/q3.lean), [`q4.lean`](lean/unverified/q4.lean), [`q5.lean`](lean/unverified/q5.lean), [`q6.lean`](lean/unverified/q6.lean), [`quad.lean`](lean/quad.lean), [`query.lean`](lean/unverified/query.lean), [`record.lean`](lean/record.lean), [`runs.lean`](lean/runs.lean), [`Salvage.lean`](lean/Salvage.lean), [`start.lean`](lean/start.lean), [`starting.lean`](lean/unverified/starting.lean)
 
 ## Lemma index
 
-### [`Counts.lean`](lean/unverified/Counts.lean)
+### [`Counts.lean`](lean/Counts.lean)
 
-**unverified (not standalone, imports `LocalBase.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `LocalBase.lean`).**
 
-First error
+- `A239430.Local.F_upper` · line 7 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'LocalBase'
-
-- `F_upper` · line 7 · unverified · axioms unavailable
-
 ```lean
-lemma F_upper (n : ℕ) : intervalCount n ≤ n
+A239430.Local.F_upper (n : ℕ) : intervalCount n ≤ n
 ```
 
-- `F_grows` · line 12 · unverified · axioms unavailable
+- `A239430.Local.F_grows` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma F_grows : Tendsto intervalCount atTop atTop
+A239430.Local.F_grows : Filter.Tendsto intervalCount Filter.atTop Filter.atTop
 ```
 
-- `K_lower` · line 25 · unverified · axioms unavailable
+- `A239430.Local.K_lower` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma K_lower : ∀ᶠ n : ℕ in atTop,
-    0.002 * n ≤ ((primesTo (n/100)).card : ℝ) * (Real.log n)^2
+A239430.Local.K_lower : ∀ᶠ (n : ℕ) in Filter.atTop, 2e-3 * ↑n ≤ ↑(A239430.primesTo (n / 100)).card * Real.log ↑n ^ 2
 ```
 
-- `root_gap` · line 61 · unverified · axioms unavailable
+- `A239430.Local.root_gap` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma root_gap (n y : ℕ) (hy : y ≤ 2*n) (hn : 1 ≤ n) :
-    (intervalCount y:ℝ) - intervalCount n ≤
-      4 * √(n:ℝ) * (↑((intervalCount y).sqrt - (intervalCount n).sqrt : ℕ) + 1)
+A239430.Local.root_gap (n y : ℕ) (hy : y ≤ 2 * n) (hn : 1 ≤ n) :
+  ↑(intervalCount y) - ↑(intervalCount n) ≤ 4 * √↑n * (↑((intervalCount y).sqrt - (intervalCount n).sqrt) + 1)
 ```
 
-- `M_lower` · line 89 · unverified · axioms unavailable
+- `A239430.Local.M_lower` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma M_lower : ∀ᶠ n : ℕ in atTop, 0.01 * √(n:ℝ) ≤
-    ((squaresFrom n (2*n-n/100)).card : ℝ) * Real.log n
+A239430.Local.M_lower :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 1e-2 * √↑n ≤ ↑(A239430.squaresFrom n (2 * n - n / 100)).card * Real.log ↑n
 ```
 
-- `rect_est` · line 112 · unverified · axioms unavailable
+- `A239430.Local.rect_est` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rect_est {K M H N T L : ℝ}
-    (hN : 0 < N) (hM : 0 < M) (hL : 0 < L)
-    (hK : 0.002 * N ≤ K * L^2)
-    (hm : 0.01 * √N ≤ M * L)
-    (ht : 200000 * T * L^3 ≤ √N)
-    (hp : K * M ≤ H * M + 2 * N * T) :
-    0.001 * N ≤ H * L^2
+A239430.Local.rect_est {K M H N T L : ℝ} (hN : 0 < N) (hM : 0 < M) (hL : 0 < L) (hK : 2e-3 * N ≤ K * L ^ 2)
+  (hm : 1e-2 * √N ≤ M * L) (ht : 200000 * T * L ^ 3 ≤ √N) (hp : K * M ≤ H * M + 2 * N * T) : 1e-3 * N ≤ H * L ^ 2
 ```
 
-- `dyadic_many` · line 126 · unverified · axioms unavailable
+- `A239430.Local.dyadic_many` · line 126 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_many : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    200000 * T * (Real.log n)^3 ≤ √(n:ℝ) →
-    0.001 * n ≤ ((rich n (2*n) T).card : ℝ) * (Real.log n)^2
+A239430.Local.dyadic_many :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (T : ℕ), 200000 * ↑T * Real.log ↑n ^ 3 ≤ √↑n → 1e-3 * ↑n ≤ ↑(A239430.rich n (2 * n) T).card * Real.log ↑n ^ 2
 ```
 
-- `dyadic_power` · line 145 · unverified · axioms unavailable
+- `A239430.Local.dyadic_power` · line 145 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_power : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    T^8 ≤ n → 0.001 * n ≤ ((rich n (2*n) T).card : ℝ) * (Real.log n)^2
+A239430.Local.dyadic_power :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (T : ℕ), T ^ 8 ≤ n → 1e-3 * ↑n ≤ ↑(A239430.rich n (2 * n) T).card * Real.log ↑n ^ 2
 ```
 
-- `dyadic_hit` · line 170 · unverified · axioms unavailable
+- `A239430.Local.dyadic_hit` · line 170 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_hit : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ, T^8 ≤ n →
-    ∃ s ∈ Ioc n (2*n), T ≤ a s
+A239430.Local.dyadic_hit :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (T : ℕ), T ^ 8 ≤ n → ∃ s ∈ Finset.Ioc n (2 * n), T ≤ OMA.S_oeis_a239430.a s
 ```
 
-- `a_eq` · line 196 · unverified · axioms unavailable
+- `A239430.a_eq` · line 196 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma a_eq (n : ℕ) : a n = conv P S n
+A239430.a_eq (n : ℕ) : a n = A239430.conv A239430.P A239430.S n
 ```
 
-- `conv_left` · line 218 · unverified · axioms unavailable
+- `A239430.conv_left` · line 218 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_left {f : ℕ → ℕ} (hf : f 0 = 0) (g : ℕ → ℕ) (n : ℕ) :
-    conv f g (n+1) = conv (shift f) g n
+A239430.conv_left {f : ℕ → ℕ} (hf : f 0 = 0) (g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f g (n + 1) = A239430.conv (A239430.shift f) g n
 ```
 
-- `conv_right` · line 223 · unverified · axioms unavailable
+- `A239430.conv_right` · line 223 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_right {g : ℕ → ℕ} (hg : g 0 = 0) (f : ℕ → ℕ) (n : ℕ) :
-    conv f g (n+1) = conv f (shift g) n
+A239430.conv_right {g : ℕ → ℕ} (hg : g 0 = 0) (f : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f g (n + 1) = A239430.conv f (A239430.shift g) n
 ```
 
-- `split_left` · line 232 · unverified · axioms unavailable
+- `A239430.split_left` · line 232 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_left (f g : ℕ → ℕ) (n : ℕ) :
-    conv f g n = conv (interiorAt f) g n + conv (rightAt f) g n
+A239430.split_left (f g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f g n = A239430.conv (A239430.interiorAt f) g n + A239430.conv (A239430.rightAt f) g n
 ```
 
-- `split_right` · line 241 · unverified · axioms unavailable
+- `A239430.split_right` · line 241 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_right (f g : ℕ → ℕ) (n : ℕ) :
-    conv f g n = conv f (interiorAt g) n + conv f (rightAt g) n
+A239430.split_right (f g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f g n = A239430.conv f (A239430.interiorAt g) n + A239430.conv f (A239430.rightAt g) n
 ```
 
-- `shift_left` · line 250 · unverified · axioms unavailable
+- `A239430.shift_left` · line 250 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_left (f g : ℕ → ℕ) (n : ℕ) :
-    conv (shift f) g n = conv (interiorAt f) g n + conv (leftAt f) g n
+A239430.shift_left (f g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv (A239430.shift f) g n = A239430.conv (A239430.interiorAt f) g n + A239430.conv (A239430.leftAt f) g n
 ```
 
-- `shift_right` · line 259 · unverified · axioms unavailable
+- `A239430.shift_right` · line 259 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_right (f g : ℕ → ℕ) (n : ℕ) :
-    conv f (shift g) n = conv f (interiorAt g) n + conv f (leftAt g) n
+A239430.shift_right (f g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f (A239430.shift g) n = A239430.conv f (A239430.interiorAt g) n + A239430.conv f (A239430.leftAt g) n
 ```
 
-- `runs_count` · line 275 · unverified · axioms unavailable
+- `A239430.runs_count` · line 275 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_count (n : ℕ) : a (n+1) = runs n + joins n
+A239430.runs_count (n : ℕ) : a (n + 1) = A239430.runs n + A239430.joins n
 ```
 
-- `runs_step` · line 280 · unverified · axioms unavailable
+- `A239430.runs_step` · line 280 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_step (n : ℕ) : runs (n+1) + ends n = runs n + starts n
+A239430.runs_step (n : ℕ) : A239430.runs (n + 1) + A239430.ends n = A239430.runs n + A239430.starts n
 ```
 
-- `runs_sum` · line 287 · unverified · axioms unavailable
+- `A239430.runs_sum` · line 287 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_sum (n : ℕ) :
-    runs n + ∑ i ∈ range n, ends i = ∑ i ∈ range n, starts i
+A239430.runs_sum (n : ℕ) :
+  A239430.runs n + ∑ i ∈ Finset.range n, A239430.ends i = ∑ i ∈ Finset.range n, A239430.starts i
 ```
 
-- `endpoint_criterion` · line 296 · unverified · axioms unavailable
+- `A239430.endpoint_criterion` · line 296 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem endpoint_criterion (n : ℕ) : 2 ≤ a (n+1) ↔
-    2 + ∑ i ∈ range n, ends i ≤ joins n + ∑ i ∈ range n, starts i
+A239430.endpoint_criterion (n : ℕ) :
+  2 ≤ a (n + 1) ↔ 2 + ∑ i ∈ Finset.range n, A239430.ends i ≤ A239430.joins n + ∑ i ∈ Finset.range n, A239430.starts i
 ```
 
-- `curvature` · line 306 · unverified · axioms unavailable
+- `A239430.curvature` · line 306 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem curvature (n : ℕ) :
-    a n + a (n+2) + mixed n = 2 * a (n+1) + together n + starts n
+A239430.curvature (n : ℕ) : a n + a (n + 2) + A239430.mixed n = 2 * a (n + 1) + A239430.together n + A239430.starts n
 ```
 
-- `continuations` · line 321 · unverified · axioms unavailable
+- `A239430.continuations` · line 321 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma continuations (n : ℕ) (h : 3 + together n + starts n ≤ a n + a (n+2)) :
-    2 ≤ a (n+1)
+A239430.continuations (n : ℕ) (h : 3 + A239430.together n + A239430.starts n ≤ a n + a (n + 2)) : 2 ≤ a (n + 1)
 ```
 
-- `conv_pos_of` · line 327 · unverified · axioms unavailable
+- `A239430.conv_pos_of` · line 327 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_pos_of {f g : ℕ → ℕ} {n k : ℕ} (hk : k ≤ n)
-    (hf : 0 < f k) (hg : 0 < g (n-k)) : 0 < conv f g n
+A239430.conv_pos_of {f g : ℕ → ℕ} {n k : ℕ} (hk : k ≤ n) (hf : 0 < f k) (hg : 0 < g (n - k)) : 0 < A239430.conv f g n
 ```
 
-- `runs_pos` · line 333 · unverified · axioms unavailable
+- `A239430.runs_pos` · line 333 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_pos {n : ℕ} (ha : 0 < a (n+1)) : 0 < runs n
+A239430.runs_pos {n : ℕ} (ha : 0 < a (n + 1)) : 0 < A239430.runs n
 ```
 
-- `ends_le` · line 368 · unverified · axioms unavailable
+- `A239430.ends_le` · line 368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ends_le (n : ℕ) : ends n ≤ runs n
+A239430.ends_le (n : ℕ) : A239430.ends n ≤ A239430.runs n
 ```
 
-- `starts_le` · line 374 · unverified · axioms unavailable
+- `A239430.starts_le` · line 374 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma starts_le (n : ℕ) : starts n ≤ runs (n+1)
+A239430.starts_le (n : ℕ) : A239430.starts n ≤ A239430.runs (n + 1)
 ```
 
-- `overlap` · line 387 · unverified · axioms unavailable
+- `A239430.overlap` · line 387 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma overlap (n : ℕ) :
-    runs n = ends n + conv (leftAt P) (interiorAt S) n +
-      conv (interiorAt P) (rightAt S) (n+1)
+A239430.overlap (n : ℕ) :
+  A239430.runs n =
+    A239430.ends n + A239430.conv (A239430.leftAt A239430.P) (A239430.interiorAt A239430.S) n +
+      A239430.conv (A239430.interiorAt A239430.P) (A239430.rightAt A239430.S) (n + 1)
 ```
 
-- `persistent_le` · line 395 · unverified · axioms unavailable
+- `A239430.persistent_le` · line 395 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma persistent_le (n : ℕ) : persistent n + ends n ≤ runs n
+A239430.persistent_le (n : ℕ) : A239430.persistent n + A239430.ends n ≤ A239430.runs n
 ```
 
-- `transfer` · line 402 · unverified · axioms unavailable
+- `A239430.transfer` · line 402 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma transfer (n : ℕ) (h : 2 ≤ persistent n + starts n) : 2 ≤ a (n+2)
+A239430.transfer (n : ℕ) (h : 2 ≤ A239430.persistent n + A239430.starts n) : 2 ≤ a (n + 2)
 ```
-
-### [`Joined.lean`](lean/unverified/Joined.lean)
 
-**unverified (not standalone, imports `Counts.lean`) — fails, imports an unchecked sibling.**
+### [`Joined.lean`](lean/Joined.lean)
 
-First error
+**verified (not standalone, imports `Counts.lean`).**
 
-> unknown module prefix 'Counts'
+- `A239430.failure_at_end` · line 5 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-- `failure_at_end` · line 5 · unverified · axioms unavailable
-
 ```lean
-theorem failure_at_end {n : ℕ} (h : 2 ≤ a n) (hf : a (n+1) < 2) :
-    0 < together n ∨ 0 < together (n+1)
+A239430.failure_at_end {n : ℕ} (h : 2 ≤ a n) (hf : a (n + 1) < 2) :
+  0 < A239430.together n ∨ 0 < A239430.together (n + 1)
 ```
 
-- `right_pair` · line 17 · unverified · axioms unavailable
+- `A239430.right_pair` · line 17 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma right_pair {n : ℕ} (h : 0 < together n) :
-    ∃ k m : ℕ, k+m=n ∧ 0 < k ∧ 0 < m ∧
-      (intervalCount k).Prime ∧ ¬ (intervalCount (k+1)).Prime ∧
-      IsSquare (intervalCount m) ∧ ¬ IsSquare (intervalCount (m+1))
+A239430.right_pair {n : ℕ} (h : 0 < A239430.together n) :
+  ∃ k m,
+    k + m = n ∧
+      0 < k ∧
+        0 < m ∧
+          Nat.Prime (intervalCount k) ∧
+            ¬Nat.Prime (intervalCount (k + 1)) ∧ IsSquare (intervalCount m) ∧ ¬IsSquare (intervalCount (m + 1))
 ```
 
-- `changes` · line 46 · unverified · axioms unavailable
+- `A239430.changes` · line 46 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma changes {k : ℕ} (hk : 0 < k) (h : intervalCount k ≠ intervalCount (k+1)) :
-    edgePrime k
+A239430.changes {k : ℕ} (hk : 0 < k) (h : intervalCount k ≠ intervalCount (k + 1)) : A239430.edgePrime k
 ```
 
-- `edge_of_together` · line 59 · unverified · axioms unavailable
+- `A239430.edge_of_together` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_of_together {n : ℕ} (h : 0 < together n) :
-    ∃ k m, k+m = n ∧ edgePair k m
+A239430.edge_of_together {n : ℕ} (h : 0 < A239430.together n) : ∃ k m, k + m = n ∧ A239430.edgePair k m
 ```
-
-### [`LocalBase.lean`](lean/unverified/LocalBase.lean)
 
-**unverified — fails.**
+### [`LocalBase.lean`](lean/LocalBase.lean)
 
-First error
+**verified.**
 
-> unknown module prefix 'Plausible'
+- `A239430.pi_step` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-- `pi_step` · line 27 · unverified · axioms unavailable
-
 ```lean
-lemma pi_step (n : ℕ) : primeCounting (n+1) = primeCounting n + inc (n+1)
+A239430.pi_step (n : ℕ) : (n + 1).primeCounting = n.primeCounting + A239430.inc (n + 1)
 ```
 
-- `step` · line 30 · unverified · axioms unavailable
+- `A239430.step` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (n : ℕ) :
-    intervalCount (n+1) + inc (n+1) =
-      intervalCount n + inc (2*n+1) + (if n = 0 then 1 else 0)
+A239430.step (n : ℕ) :
+  intervalCount (n + 1) + A239430.inc (n + 1) = intervalCount n + A239430.inc (2 * n + 1) + if n = 0 then 1 else 0
 ```
 
-- `step_bounds` · line 49 · unverified · axioms unavailable
+- `A239430.step_bounds` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step_bounds (n : ℕ) :
-    intervalCount (n+1) ≤ intervalCount n + 1 ∧
-    intervalCount n ≤ intervalCount (n+1) + 1
+A239430.step_bounds (n : ℕ) : intervalCount (n + 1) ≤ intervalCount n + 1 ∧ intervalCount n ≤ intervalCount (n + 1) + 1
 ```
 
-- `lipschitz` · line 59 · unverified · axioms unavailable
+- `A239430.lipschitz` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lipschitz {x y : ℕ} (h : x ≤ y) :
-    intervalCount y + x ≤ intervalCount x + y ∧
-    intervalCount x + x ≤ intervalCount y + y
+A239430.lipschitz {x y : ℕ} (h : x ≤ y) :
+  intervalCount y + x ≤ intervalCount x + y ∧ intervalCount x + x ≤ intervalCount y + y
 ```
 
-- `level` · line 68 · unverified · axioms unavailable
+- `A239430.level` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma level {l r v : ℕ} (hlr : l ≤ r) (lo : intervalCount l < v) (hi : v ≤ intervalCount r) :
-    ∃ t ∈ Ioc l r, intervalCount t = v
+A239430.level {l r v : ℕ} (hlr : l ≤ r) (lo : intervalCount l < v) (hi : v ≤ intervalCount r) :
+  ∃ t ∈ Finset.Ioc l r, intervalCount t = v
 ```
 
-- `pi_small` · line 80 · unverified · axioms unavailable
+- `A239430.pi_small` · line 80 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_small (x : ℕ) : primeCounting x ≤ x
+A239430.pi_small (x : ℕ) : x.primeCounting ≤ x
 ```
 
-- `many_primes` · line 90 · unverified · axioms unavailable
+- `A239430.many_primes` · line 90 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma many_primes (y : ℕ) :
-    primeCounting (intervalCount y) ≤ (primesTo y).card
+A239430.many_primes (y : ℕ) : (intervalCount y).primeCounting ≤ (A239430.primesTo y).card
 ```
 
-- `many_squares` · line 100 · unverified · axioms unavailable
+- `A239430.many_squares` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma many_squares {N y : ℕ} (h : N ≤ y) :
-    (intervalCount y).sqrt - (intervalCount N).sqrt ≤ (squaresFrom N y).card
+A239430.many_squares {N y : ℕ} (h : N ≤ y) :
+  (intervalCount y).sqrt - (intervalCount N).sqrt ≤ (A239430.squaresFrom N y).card
 ```
 
-- `partition_rect` · line 113 · unverified · axioms unavailable
+- `A239430.partition_rect` · line 113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma partition_rect {N B y z : ℕ} (hb : z+y ≤ B) (T : ℕ) :
-    (primesTo z).card * (squaresFrom N y).card ≤
-      (rich N B T).card * (squaresFrom N y).card + B * T
+A239430.partition_rect {N B y z : ℕ} (hb : z + y ≤ B) (T : ℕ) :
+  (A239430.primesTo z).card * (A239430.squaresFrom N y).card ≤
+    (A239430.rich N B T).card * (A239430.squaresFrom N y).card + B * T
 ```
 
-- `lf_eq` · line 170 · unverified · axioms unavailable
+- `A239430.Local.lf_eq` · line 170 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lf_eq {n N : ℕ} (h : n ≤ N) :
-    lf n = ∑ d ∈ Icc 0 N, (↑(n/d) : ℝ) * Λ d
+A239430.Local.lf_eq {n N : ℕ} (h : n ≤ N) :
+  A239430.Local.lf n = ∑ d ∈ Finset.Icc 0 N, ↑(n / d) * ArithmeticFunction.vonMangoldt d
 ```
 
-- `wt_bounds` · line 191 · unverified · axioms unavailable
+- `A239430.Local.wt_bounds` · line 191 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma wt_bounds (u : ℕ) : (wt u = 0 ∨ wt u = 1) ∧ (1 ≤ u → u ≤ 5 → wt u = 1)
+A239430.Local.wt_bounds (u : ℕ) :
+  (A239430.Local.wt u = 0 ∨ A239430.Local.wt u = 1) ∧ (1 ≤ u → u ≤ 5 → A239430.Local.wt u = 1)
 ```
 
-- `V_eq` · line 208 · unverified · axioms unavailable
+- `A239430.Local.V_eq` · line 208 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma V_eq (n : ℕ) : V n = ∑ d ∈ Icc 0 n, wt (n/d) * Λ d
+A239430.Local.V_eq (n : ℕ) :
+  A239430.Local.V n = ∑ d ∈ Finset.Icc 0 n, A239430.Local.wt (n / d) * ArithmeticFunction.vonMangoldt d
 ```
 
-- `psi_V` · line 217 · unverified · axioms unavailable
+- `A239430.Local.psi_V` · line 217 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma psi_V (n : ℕ) :
-    V n ≤ Chebyshev.psi n ∧ Chebyshev.psi n ≤ V n + Chebyshev.psi ↑(n/6 : ℕ)
+A239430.Local.psi_V (n : ℕ) :
+  A239430.Local.V n ≤ Chebyshev.psi ↑n ∧ Chebyshev.psi ↑n ≤ A239430.Local.V n + Chebyshev.psi ↑(n / 6)
 ```
 
-- `log_diff` · line 241 · unverified · axioms unavailable
+- `A239430.Local.log_diff` · line 241 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_diff {x : ℝ} (hx : 0 < x) :
-    x * (Real.log (x+1) - Real.log x) ≤ 1 ∧
-    1 ≤ (x+1) * (Real.log (x+1) - Real.log x)
+A239430.Local.log_diff {x : ℝ} (hx : 0 < x) :
+  x * (Real.log (x + 1) - Real.log x) ≤ 1 ∧ 1 ≤ (x + 1) * (Real.log (x + 1) - Real.log x)
 ```
 
-- `lf_bounds` · line 251 · unverified · axioms unavailable
+- `A239430.Local.lf_bounds` · line 251 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lf_bounds {n : ℕ} (hn : 1 ≤ n) :
-    1 ≤ lf n - n * Real.log n + n ∧ lf n - n * Real.log n + n ≤ 1 + Real.log n
+A239430.Local.lf_bounds {n : ℕ} (hn : 1 ≤ n) :
+  1 ≤ A239430.Local.lf n - ↑n * Real.log ↑n + ↑n ∧ A239430.Local.lf n - ↑n * Real.log ↑n + ↑n ≤ 1 + Real.log ↑n
 ```
 
-- `scaled_lf` · line 263 · unverified · axioms unavailable
+- `A239430.Local.scaled_lf` · line 263 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scaled_lf {s n : ℕ} (hs : 0 < s) (hn : 0 < n) :
-    1 ≤ lf (s*n) - s*n*(Real.log s + Real.log n) + (s:ℝ)*n ∧
-    lf (s*n) - s*n*(Real.log s + Real.log n) + (s:ℝ)*n ≤
-      1 + Real.log s + Real.log n
+A239430.Local.scaled_lf {s n : ℕ} (hs : 0 < s) (hn : 0 < n) :
+  1 ≤ A239430.Local.lf (s * n) - ↑s * ↑n * (Real.log ↑s + Real.log ↑n) + ↑s * ↑n ∧
+    A239430.Local.lf (s * n) - ↑s * ↑n * (Real.log ↑s + Real.log ↑n) + ↑s * ↑n ≤ 1 + Real.log ↑s + Real.log ↑n
 ```
 
-- `C_bounds` · line 274 · unverified · axioms unavailable
+- `A239430.Local.C_bounds` · line 274 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma C_bounds : 27.63 < C ∧ C < 27.66
+A239430.Local.C_bounds : 27.63 < A239430.Local.C ∧ A239430.Local.C < 27.66
 ```
 
-- `V_approx` · line 280 · unverified · axioms unavailable
+- `A239430.Local.V_approx` · line 280 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma V_approx {n : ℕ} (hn : 0 < n) :
-    C*n - 20 - 3*Real.log n ≤ V (30*n) ∧ V (30*n) ≤ C*n + 20 + 2*Real.log n
+A239430.Local.V_approx {n : ℕ} (hn : 0 < n) :
+  A239430.Local.C * ↑n - 20 - 3 * Real.log ↑n ≤ A239430.Local.V (30 * n) ∧
+    A239430.Local.V (30 * n) ≤ A239430.Local.C * ↑n + 20 + 2 * Real.log ↑n
 ```
 
-- `log_small` · line 299 · unverified · axioms unavailable
+- `A239430.Local.log_small` · line 299 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_small {r ε : ℝ} (hr : 0 < r) (he : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop, Real.log n ≤ ε * (n : ℝ)^r
+A239430.Local.log_small {r ε : ℝ} (hr : 0 < r) (he : 0 < ε) : ∀ᶠ (n : ℕ) in Filter.atTop, Real.log ↑n ≤ ε * ↑n ^ r
 ```
 
-- `V_bounds` · line 306 · unverified · axioms unavailable
+- `A239430.Local.V_bounds` · line 306 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma V_bounds :
-    ∀ᶠ n : ℕ in atTop,
-      0.9209 * (30*n:ℕ) ≤ V (30*n) ∧ V (30*n) ≤ 0.9221 * (30*n:ℕ)
+A239430.Local.V_bounds :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    0.9209 * ↑(30 * n) ≤ A239430.Local.V (30 * n) ∧ A239430.Local.V (30 * n) ≤ 0.9221 * ↑(30 * n)
 ```
 
-- `mult_top` · line 318 · unverified · axioms unavailable
+- `A239430.Local.mult_top` · line 318 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma mult_top {m : ℕ} (hm : 0 < m) : Tendsto (fun n : ℕ => m*n) atTop atTop
+A239430.Local.mult_top {m : ℕ} (hm : 0 < m) : Filter.Tendsto (fun n => m * n) Filter.atTop Filter.atTop
 ```
 
-- `psi_bounds` · line 322 · unverified · axioms unavailable
+- `A239430.Local.psi_bounds` · line 322 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma psi_bounds :
-    ∀ᶠ n : ℕ in atTop, 0.9209 * (6480*n:ℕ) ≤ Chebyshev.psi (6480*n:ℕ) ∧
-      Chebyshev.psi (6480*n:ℕ) ≤ 1.111 * (6480*n:ℕ)
+A239430.Local.psi_bounds :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    0.9209 * ↑(6480 * n) ≤ Chebyshev.psi ↑(6480 * n) ∧ Chebyshev.psi ↑(6480 * n) ≤ 1.111 * ↑(6480 * n)
 ```
 
-- `psi_all` · line 347 · unverified · axioms unavailable
+- `A239430.Local.psi_all` · line 347 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma psi_all :
-    ∀ᶠ n : ℕ in atTop, 0.9205 * n ≤ Chebyshev.psi n ∧ Chebyshev.psi n ≤ 1.112 * n
+A239430.Local.psi_all : ∀ᶠ (n : ℕ) in Filter.atTop, 0.9205 * ↑n ≤ Chebyshev.psi ↑n ∧ Chebyshev.psi ↑n ≤ 1.112 * ↑n
 ```
 
-- `theta_all` · line 363 · unverified · axioms unavailable
+- `A239430.Local.theta_all` · line 363 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma theta_all :
-    ∀ᶠ n : ℕ in atTop, 0.920 * n ≤ Chebyshev.theta n ∧ Chebyshev.theta n ≤ 1.112 * n
+A239430.Local.theta_all : ∀ᶠ (n : ℕ) in Filter.atTop, 0.920 * ↑n ≤ Chebyshev.theta ↑n ∧ Chebyshev.theta ↑n ≤ 1.112 * ↑n
 ```
 
-- `theta_difference` · line 373 · unverified · axioms unavailable
+- `A239430.Local.theta_difference` · line 373 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma theta_difference {n : ℕ} (hn : 0 < n) :
-    (intervalCount n : ℝ) * Real.log n ≤ Chebyshev.theta (2*n:ℕ) - Chebyshev.theta n ∧
-    Chebyshev.theta (2*n:ℕ) - Chebyshev.theta n ≤
-      (intervalCount n : ℝ) * Real.log (2*n:ℕ)
+A239430.Local.theta_difference {n : ℕ} (hn : 0 < n) :
+  ↑(intervalCount n) * Real.log ↑n ≤ Chebyshev.theta ↑(2 * n) - Chebyshev.theta ↑n ∧
+    Chebyshev.theta ↑(2 * n) - Chebyshev.theta ↑n ≤ ↑(intervalCount n) * Real.log ↑(2 * n)
 ```
 
-- `log_grows` · line 398 · unverified · axioms unavailable
+- `A239430.Local.log_grows` · line 398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_grows : Tendsto (fun n : ℕ => Real.log n) atTop atTop
+A239430.Local.log_grows : Filter.Tendsto (fun n => Real.log ↑n) Filter.atTop Filter.atTop
 ```
 
-- `F_bounds` · line 401 · unverified · axioms unavailable
+- `A239430.Local.F_bounds` · line 401 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma F_bounds : ∀ᶠ n : ℕ in atTop,
-    0.71 * n ≤ intervalCount n * Real.log n ∧
-    intervalCount n * Real.log n ≤ 1.304 * n
+A239430.Local.F_bounds :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    0.71 * ↑n ≤ ↑(intervalCount n) * Real.log ↑n ∧ ↑(intervalCount n) * Real.log ↑n ≤ 1.304 * ↑n
 ```
 
-- `F_separation` · line 415 · unverified · axioms unavailable
+- `A239430.Local.F_separation` · line 415 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma F_separation : ∀ᶠ n : ℕ in atTop, ∀ y : ℕ, 197*n ≤ 100*y → y ≤ 2*n →
-    0.066 * n ≤ ((intervalCount y : ℝ) - intervalCount n) * Real.log n
+A239430.Local.F_separation :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (y : ℕ), 197 * n ≤ 100 * y → y ≤ 2 * n → 66e-3 * ↑n ≤ (↑(intervalCount y) - ↑(intervalCount n)) * Real.log ↑n
 ```
-
-### [`Peak.lean`](lean/unverified/Peak.lean)
 
-**unverified (not standalone, imports `Rec.lean`) — fails, imports an unchecked sibling.**
+### [`Peak.lean`](lean/Peak.lean)
 
-First error
+**verified (not standalone, imports `Rec.lean`).**
 
-> unknown module prefix 'Rec'
+- `A239430.Record.le_peak` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-- `le_peak` · line 9 · unverified · axioms unavailable
-
 ```lean
-lemma le_peak {t n : ℕ} (h : t ≤ n) : intervalCount t ≤ peak n
+A239430.Record.le_peak {t n : ℕ} (h : t ≤ n) : intervalCount t ≤ A239430.Record.peak n
 ```
 
-- `peak_witness` · line 12 · unverified · axioms unavailable
+- `A239430.Record.peak_witness` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak_witness (n : ℕ) : ∃ i ≤ n, intervalCount i = peak n
+A239430.Record.peak_witness (n : ℕ) : ∃ i ≤ n, intervalCount i = A239430.Record.peak n
 ```
 
-- `peak_le` · line 18 · unverified · axioms unavailable
+- `A239430.Record.peak_le` · line 18 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak_le (n : ℕ) : peak n ≤ n
+A239430.Record.peak_le (n : ℕ) : A239430.Record.peak n ≤ n
 ```
 
-- `log_ratio` · line 23 · unverified · axioms unavailable
+- `A239430.Record.log_ratio` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_ratio {x y : ℝ} (hx : 0 < x) (h : x ≤ y) (hl : 1 ≤ log x) :
-    x * log y ≤ y * log x
+A239430.Record.log_ratio {x y : ℝ} (hx : 0 < x) (h : x ≤ y) (hl : 1 ≤ Real.log x) : x * Real.log y ≤ y * Real.log x
 ```
 
-- `peak_bound` · line 32 · unverified · axioms unavailable
+- `A239430.Record.peak_bound` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem peak_bound : ∀ᶠ n : ℕ in atTop,
-    (peak n:ℝ) * log n ≤ 1.304*n
+A239430.Record.peak_bound : ∀ᶠ (n : ℕ) in Filter.atTop, ↑(A239430.Record.peak n) * Real.log ↑n ≤ 1.304 * ↑n
 ```
 
-- `peak_separation` · line 49 · unverified · axioms unavailable
+- `A239430.Record.peak_separation` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak_separation : ∀ᶠ n : ℕ in atTop, ∀ y : ℕ, 197*n ≤ 100*y → y ≤ 2*n →
-    0.066 * n ≤ ((intervalCount y : ℝ) - peak n) * Real.log n
+A239430.Record.peak_separation :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (y : ℕ),
+      197 * n ≤ 100 * y → y ≤ 2 * n → 66e-3 * ↑n ≤ (↑(intervalCount y) - ↑(A239430.Record.peak n)) * Real.log ↑n
 ```
 
-- `rec_primes` · line 72 · unverified · axioms unavailable
+- `A239430.Record.rec_primes` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rec_primes (z : ℕ) : Nat.primeCounting (intervalCount z) ≤ (primeRec z).card
+A239430.Record.rec_primes (z : ℕ) : (intervalCount z).primeCounting ≤ (A239430.Record.primeRec z).card
 ```
 
-- `rec_squares` · line 82 · unverified · axioms unavailable
+- `A239430.Record.rec_squares` · line 82 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rec_squares (n y : ℕ) :
-    (intervalCount y).sqrt - (peak n).sqrt ≤ (squareRec n y).card
+A239430.Record.rec_squares (n y : ℕ) :
+  (intervalCount y).sqrt - (A239430.Record.peak n).sqrt ≤ (A239430.Record.squareRec n y).card
 ```
 
-- `rec_K` · line 98 · unverified · axioms unavailable
+- `A239430.Record.rec_K` · line 98 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rec_K : ∀ᶠ n : ℕ in atTop,
-    0.002 * n ≤ ((primeRec (n/100)).card : ℝ) * (Real.log n)^2
+A239430.Record.rec_K :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 2e-3 * ↑n ≤ ↑(A239430.Record.primeRec (n / 100)).card * Real.log ↑n ^ 2
 ```
 
-- `peak_gap` · line 134 · unverified · axioms unavailable
+- `A239430.Record.peak_gap` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak_gap (n y : ℕ) (hy : y ≤ 2*n) (hn : 1 ≤ n) :
-    (intervalCount y:ℝ) - peak n ≤
-      4 * √(n:ℝ) * (↑((intervalCount y).sqrt - (peak n).sqrt : ℕ) + 1)
+A239430.Record.peak_gap (n y : ℕ) (hy : y ≤ 2 * n) (hn : 1 ≤ n) :
+  ↑(intervalCount y) - ↑(A239430.Record.peak n) ≤
+    4 * √↑n * (↑((intervalCount y).sqrt - (A239430.Record.peak n).sqrt) + 1)
 ```
 
-- `rec_M` · line 162 · unverified · axioms unavailable
+- `A239430.Record.rec_M` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rec_M : ∀ᶠ n : ℕ in atTop, 0.01 * √(n:ℝ) ≤
-    ((squareRec n (2*n-n/100)).card : ℝ) * Real.log n
+A239430.Record.rec_M :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 1e-2 * √↑n ≤ ↑(A239430.Record.squareRec n (2 * n - n / 100)).card * Real.log ↑n
 ```
 
-- `partition_records` · line 188 · unverified · axioms unavailable
+- `A239430.Record.partition_records` · line 188 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma partition_records {N B y z : ℕ} (hb : z+y ≤ B) (T : ℕ) :
-    (primeRec z).card * (squareRec N y).card ≤
-      (recordRich N B T).card * (squareRec N y).card + B * T
+A239430.Record.partition_records {N B y z : ℕ} (hb : z + y ≤ B) (T : ℕ) :
+  (A239430.Record.primeRec z).card * (A239430.Record.squareRec N y).card ≤
+    (A239430.Record.recordRich N B T).card * (A239430.Record.squareRec N y).card + B * T
 ```
 
-- `records_many` · line 235 · unverified · axioms unavailable
+- `A239430.Record.records_many` · line 235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem records_many : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    200000 * T * (Real.log n)^3 ≤ √(n:ℝ) →
-    0.001 * n ≤ ((recordRich n (2*n) T).card : ℝ) * (Real.log n)^2
+A239430.Record.records_many :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (T : ℕ),
+      200000 * ↑T * Real.log ↑n ^ 3 ≤ √↑n → 1e-3 * ↑n ≤ ↑(A239430.Record.recordRich n (2 * n) T).card * Real.log ↑n ^ 2
 ```
 
-- `records_power` · line 254 · unverified · axioms unavailable
+- `A239430.Record.records_power` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem records_power : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    T^8 ≤ n → 0.001 * n ≤ ((recordRich n (2*n) T).card : ℝ) * (Real.log n)^2
+A239430.Record.records_power :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (T : ℕ), T ^ 8 ≤ n → 1e-3 * ↑n ≤ ↑(A239430.Record.recordRich n (2 * n) T).card * Real.log ↑n ^ 2
 ```
 
-- `simultaneous_rich` · line 280 · unverified · axioms unavailable
+- `A239430.Record.simultaneous_rich` · line 280 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem simultaneous_rich : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ, T^8 ≤ n →
-    0.001*n ≤ (((Ioc n (2*n)).filter (fun s =>
-      T ≤ a s ∧ T ≤ (gb (2*s-2)).card + 1)).card : ℝ) * (Real.log n)^2
+A239430.Record.simultaneous_rich :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (T : ℕ),
+      T ^ 8 ≤ n →
+        1e-3 * ↑n ≤
+          ↑{s ∈ Finset.Ioc n (2 * n) | T ≤ OMA.S_oeis_a239430.a s ∧ T ≤ (A239430.Record.gb (2 * s - 2)).card + 1}.card *
+            Real.log ↑n ^ 2
 ```
 
-- `blocked_of_change` · line 299 · unverified · axioms unavailable
+- `A239430.Record.blocked_of_change` · line 299 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma blocked_of_change {k : ℕ} (hk : 0 < k) (hr : fresh k)
-    (h : intervalCount (k+1) ≠ intervalCount k) : blocked k
+A239430.Record.blocked_of_change {k : ℕ} (hk : 0 < k) (hr : A239430.Record.fresh k)
+  (h : intervalCount (k + 1) ≠ intervalCount k) : A239430.Record.blocked k
 ```
 
-- `blocked_residue` · line 307 · unverified · axioms unavailable
+- `A239430.Record.blocked_residue` · line 307 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma blocked_residue {k : ℕ} (h : blocked k) : k%6 = 0 ∨ k%6 = 3 ∨ k%6 = 4
+A239430.Record.blocked_residue {k : ℕ} (h : A239430.Record.blocked k) : k % 6 = 0 ∨ k % 6 = 3 ∨ k % 6 = 4
 ```
 
-- `no_stopped` · line 323 · unverified · axioms unavailable
+- `A239430.Record.no_stopped` · line 323 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma no_stopped {s : ℕ} (hs : s%6 = 5) : stopped s = ∅
+A239430.Record.no_stopped {s : ℕ} (hs : s % 6 = 5) : A239430.Record.stopped s = ∅
 ```
 
-- `send_inj` · line 334 · unverified · axioms unavailable
+- `A239430.Record.send_inj` · line 334 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma send_inj {i j : ℕ} (hi : fresh i) (hj : fresh j) (he : send i = send j) : i = j
+A239430.Record.send_inj {i j : ℕ} (hi : A239430.Record.fresh i) (hj : A239430.Record.fresh j)
+  (he : A239430.Record.send i = A239430.Record.send j) : i = j
 ```
 
-- `send_bound` · line 348 · unverified · axioms unavailable
+- `A239430.Record.send_bound` · line 348 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem send_bound (s : ℕ) : (both s).card ≤ a (s+1) + (stopped s).card
+A239430.Record.send_bound (s : ℕ) : (A239430.Record.both s).card ≤ a (s + 1) + (A239430.Record.stopped s).card
 ```
 
-- `shift_five` · line 373 · unverified · axioms unavailable
+- `A239430.Record.shift_five` · line 373 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shift_five {s : ℕ} (hs : s%6 = 5) : (both s).card ≤ a (s+1)
+A239430.Record.shift_five {s : ℕ} (hs : s % 6 = 5) : (A239430.Record.both s).card ≤ a (s + 1)
 ```
-
-### [`Quant.lean`](lean/unverified/Quant.lean)
-
-**unverified (not standalone, imports `Joined.lean`) — fails, imports an unchecked sibling.**
 
-First error
+### [`Quant.lean`](lean/Quant.lean)
 
-> unknown module prefix 'Joined'
+**verified (not standalone, imports `Joined.lean`).**
 
-- `mass_halves` · line 9 · unverified · axioms unavailable
+- `A239430.Local.mass_halves` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mass_halves (x h : ℕ) :
-    mass x h + mass (x+h) h = mass x (h+h)
+A239430.Local.mass_halves (x h : ℕ) :
+  A239430.Local.mass x h + A239430.Local.mass (x + h) h = A239430.Local.mass x (h + h)
 ```
 
-- `mass_rect` · line 14 · unverified · axioms unavailable
+- `A239430.Local.mass_rect` · line 14 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mass_rect {n z y : ℕ} (h : z + y ≤ n+n) :
-    (primesTo z).card * (squaresFrom n y).card ≤ ∑ s ∈ Ioc n (n+n), a s
+A239430.Local.mass_rect {n z y : ℕ} (h : z + y ≤ n + n) :
+  (A239430.primesTo z).card * (A239430.squaresFrom n y).card ≤ ∑ s ∈ Finset.Ioc n (n + n), a s
 ```
 
-- `mass_lower` · line 36 · unverified · axioms unavailable
+- `A239430.Local.mass_lower` · line 36 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mass_lower : ∀ᶠ n : ℕ in atTop,
-    0.00002 * n * √(n:ℝ) ≤ mass n n * (log n)^3
+A239430.Local.mass_lower : ∀ᶠ (n : ℕ) in Filter.atTop, 2e-5 * ↑n * √↑n ≤ A239430.Local.mass n n * Real.log ↑n ^ 3
 ```
 
-- `geom_dominates` · line 49 · unverified · axioms unavailable
+- `A239430.Local.geom_dominates` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma geom_dominates : ∀ᶠ d : ℕ in atTop,
-    (11/4:ℝ)^d * d^3 < 0.00002 * 2^d * √((2:ℝ)^d)
+A239430.Local.geom_dominates : ∀ᶠ (d : ℕ) in Filter.atTop, (11 / 4) ^ d * ↑d ^ 3 < 2e-5 * 2 ^ d * √(2 ^ d)
 ```
 
-- `dyadic_mass` · line 64 · unverified · axioms unavailable
+- `A239430.Local.dyadic_mass` · line 64 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_mass : ∀ᶠ d : ℕ in atTop, (11/4:ℝ)^d < mass (2^d) (2^d)
+A239430.Local.dyadic_mass : ∀ᶠ (d : ℕ) in Filter.atTop, (11 / 4) ^ d < A239430.Local.mass (2 ^ d) (2 ^ d)
 ```
 
-- `skew_of_low` · line 83 · unverified · axioms unavailable
+- `A239430.Local.skew_of_low` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem skew_of_low {x d s : ℕ} (hs : s ∈ Ioc x (x+2^d))
-    (h : (11/4:ℝ)^d < mass x (2^d)) (ha : a s < 2) :
-    ∃ j < d, ∃ q : ℕ, let u
+A239430.Local.skew_of_low {x d s : ℕ} (hs : s ∈ Finset.Ioc x (x + 2 ^ d))
+  (h : (11 / 4) ^ d < A239430.Local.mass x (2 ^ d)) (ha : a s < 2) :
+  ∃ j < d,
+    ∃ q,
+      have u := x + q * 2 ^ (j + 1);
+      s ∈ Finset.Ioc u (u + 2 ^ (j + 1)) ∧ A239430.Local.skew u (2 ^ j) s
 ```
 
-- `necessary_skew` · line 116 · unverified · axioms unavailable
+- `A239430.Local.necessary_skew` · line 116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem necessary_skew : ∀ᶠ d : ℕ in atTop, ∀ s ∈ Ioc (2^d) (2^(d+1)),
-    a s < 2 → ∃ j < d, ∃ q : ℕ, let u
+A239430.Local.necessary_skew :
+  ∀ᶠ (d : ℕ) in Filter.atTop,
+    ∀ s ∈ Finset.Ioc (2 ^ d) (2 ^ (d + 1)),
+      OMA.S_oeis_a239430.a s < 2 →
+        ∃ j < d,
+          ∃ q,
+            have u := 2 ^ d + q * 2 ^ (j + 1);
+            s ∈ Finset.Ioc u (u + 2 ^ (j + 1)) ∧ A239430.Local.skew u (2 ^ j) s
 ```
 
-- `geom_strong` · line 125 · unverified · axioms unavailable
+- `A239430.Local.geom_strong` · line 125 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma geom_strong : ∀ᶠ d : ℕ in atTop,
-    (451/160:ℝ)^d * d^3 < 0.00001 * 2^d * √((2:ℝ)^d)
+A239430.Local.geom_strong : ∀ᶠ (d : ℕ) in Filter.atTop, (451 / 160) ^ d * ↑d ^ 3 < 1e-5 * 2 ^ d * √(2 ^ d)
 ```
 
-- `dyadic_strong` · line 140 · unverified · axioms unavailable
+- `A239430.Local.dyadic_strong` · line 140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_strong : ∀ᶠ d : ℕ in atTop, 2 * (451/160:ℝ)^d < mass (2^d) (2^d)
+A239430.Local.dyadic_strong : ∀ᶠ (d : ℕ) in Filter.atTop, 2 * (451 / 160) ^ d < A239430.Local.mass (2 ^ d) (2 ^ d)
 ```
 
-- `jump_of_low` · line 160 · unverified · axioms unavailable
+- `A239430.Local.jump_of_low` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma jump_of_low {x d s : ℕ} {B : ℝ} (hs : s ∈ Ioc x (x+2^d))
-    (h : 2*B*(11/4:ℝ)^d < mass x (2^d) + B*↑(2^d:ℕ)) (ha : ↑(a s) ≤ B) :
-    ∃ j < d, ∃ q : ℕ, let u
+A239430.Local.jump_of_low {x d s : ℕ} {B : ℝ} (hs : s ∈ Finset.Ioc x (x + 2 ^ d))
+  (h : 2 * B * (11 / 4) ^ d < A239430.Local.mass x (2 ^ d) + B * ↑(2 ^ d)) (ha : ↑(a s) ≤ B) :
+  ∃ j < d,
+    ∃ q,
+      have u := x + q * 2 ^ (j + 1);
+      s ∈ Finset.Ioc u (u + 2 ^ (j + 1)) ∧ A239430.Local.jump u (2 ^ j) s B
 ```
 
-- `necessary_jump` · line 192 · unverified · axioms unavailable
+- `A239430.Local.necessary_jump` · line 192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem necessary_jump : ∀ᶠ d : ℕ in atTop, ∀ s ∈ Ioc (2^d) (2^(d+1)),
-    (a s : ℝ) ≤ (41/40:ℝ)^d → ∃ j < d, ∃ q : ℕ, let u
+A239430.Local.necessary_jump :
+  ∀ᶠ (d : ℕ) in Filter.atTop,
+    ∀ s ∈ Finset.Ioc (2 ^ d) (2 ^ (d + 1)),
+      ↑(OMA.S_oeis_a239430.a s) ≤ (41 / 40) ^ d →
+        ∃ j < d,
+          ∃ q,
+            have u := 2 ^ d + q * 2 ^ (j + 1);
+            s ∈ Finset.Ioc u (u + 2 ^ (j + 1)) ∧ A239430.Local.jump u (2 ^ j) s ((41 / 40) ^ d)
 ```
 
-- `jump_scale` · line 202 · unverified · axioms unavailable
+- `A239430.Local.jump_scale` · line 202 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma jump_scale (d : ℕ) : (2:ℝ)^d ≤ ((41/40:ℝ)^d)^30
+A239430.Local.jump_scale (d : ℕ) : 2 ^ d ≤ ((41 / 40) ^ d) ^ 30
 ```
 
-- `adjacent_lower` · line 207 · unverified · axioms unavailable
+- `A239430.Local.adjacent_lower` · line 207 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma adjacent_lower (n : ℕ) : joins n ≤ a n
+A239430.Local.adjacent_lower (n : ℕ) : A239430.joins n ≤ a n
 ```
 
-- `adjacent_upper` · line 211 · unverified · axioms unavailable
+- `A239430.Local.adjacent_upper` · line 211 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma adjacent_upper (n : ℕ) : joins n ≤ a (n+2)
+A239430.Local.adjacent_upper (n : ℕ) : A239430.joins n ≤ a (n + 2)
 ```
 
-- `forward_bound` · line 216 · unverified · axioms unavailable
+- `A239430.Local.forward_bound` · line 216 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma forward_bound {n T : ℕ} (h : a (n+1) ≤ 1) (j : ℕ)
-    (hc : ∀ i ∈ Ico n (n+j), starts i ≤ T) :
-    runs (n+j) ≤ 1+j*T ∧ a (n+j+1) ≤ 1+j*(1+j*T)
+A239430.Local.forward_bound {n T : ℕ} (h : a (n + 1) ≤ 1) (j : ℕ)
+  (hc : ∀ i ∈ Finset.Ico n (n + j), A239430.starts i ≤ T) :
+  A239430.runs (n + j) ≤ 1 + j * T ∧ a (n + j + 1) ≤ 1 + j * (1 + j * T)
 ```
 
-- `backward_bound` · line 235 · unverified · axioms unavailable
+- `A239430.Local.backward_bound` · line 235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma backward_bound {n T : ℕ} (h : a (n+1) ≤ 1) (j : ℕ) (hj : j ≤ n)
-    (hc : ∀ i ∈ Ico (n-j) n, ends i ≤ T) :
-    runs (n-j) ≤ 1+j*T ∧ a (n-j+1) ≤ 1+j*(1+j*T)
+A239430.Local.backward_bound {n T : ℕ} (h : a (n + 1) ≤ 1) (j : ℕ) (hj : j ≤ n)
+  (hc : ∀ i ∈ Finset.Ico (n - j) n, A239430.ends i ≤ T) :
+  A239430.runs (n - j) ≤ 1 + j * T ∧ a (n - j + 1) ≤ 1 + j * (1 + j * T)
 ```
 
-- `close_bound` · line 254 · unverified · axioms unavailable
+- `A239430.Local.close_bound` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma close_bound {n T t : ℕ} (ht : 0 < t) (h : a (n+1) ≤ 1) (hT : 1 ≤ T)
-    (hl : n+1 ≤ t+2*T) (hr : t ≤ n+1+2*T)
-    (hc : ∀ i ∈ Ico n (n+2*T), starts i ≤ T)
-    (he : ∀ i ∈ Ico (n-2*T) n, ends i ≤ T) : a t ≤ 7*T^3
+A239430.Local.close_bound {n T t : ℕ} (ht : 0 < t) (h : a (n + 1) ≤ 1) (hT : 1 ≤ T) (hl : n + 1 ≤ t + 2 * T)
+  (hr : t ≤ n + 1 + 2 * T) (hc : ∀ i ∈ Finset.Ico n (n + 2 * T), A239430.starts i ≤ T)
+  (he : ∀ i ∈ Finset.Ico (n - 2 * T) n, A239430.ends i ≤ T) : a t ≤ 7 * T ^ 3
 ```
 
-- `mass_ceiling` · line 277 · unverified · axioms unavailable
+- `A239430.Local.mass_ceiling` · line 277 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mass_ceiling {x h L : ℕ} (ha : ∀ t ∈ Ioc x (x+h), a t ≤ L) :
-    mass x h ≤ (L:ℝ)*h
+A239430.Local.mass_ceiling {x h L : ℕ} (ha : ∀ t ∈ Finset.Ioc x (x + h), OMA.S_oeis_a239430.a t ≤ L) :
+  A239430.Local.mass x h ≤ ↑L * ↑h
 ```
 
-- `jump_far` · line 284 · unverified · axioms unavailable
+- `A239430.Local.jump_far` · line 284 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma jump_far {x h n T : ℕ} {B : ℝ} (hT : 1 ≤ T) (hb : 10*(T:ℝ)^3 ≤ B)
-    (hs : n+1 ∈ Ioc x (x+(h+h))) (hj : jump x h (n+1) B) (ha : a (n+1) ≤ 1)
-    (hc : ∀ i ∈ Ico n (n+2*T), starts i ≤ T)
-    (he : ∀ i ∈ Ico (n-2*T) n, ends i ≤ T) : T < h
+A239430.Local.jump_far {x h n T : ℕ} {B : ℝ} (hT : 1 ≤ T) (hb : 10 * ↑T ^ 3 ≤ B)
+  (hs : n + 1 ∈ Finset.Ioc x (x + (h + h))) (hj : A239430.Local.jump x h (n + 1) B) (ha : a (n + 1) ≤ 1)
+  (hc : ∀ i ∈ Finset.Ico n (n + 2 * T), A239430.starts i ≤ T)
+  (he : ∀ i ∈ Finset.Ico (n - 2 * T) n, A239430.ends i ≤ T) : T < h
 ```
 
-- `scale_alternative` · line 308 · unverified · axioms unavailable
+- `A239430.Local.scale_alternative` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scale_alternative : ∀ᶠ d : ℕ in atTop, ∀ n : ℕ,
-    n+1 ∈ Ioc (2^d) (2^(d+1)) → a (n+1) < 2 →
-    ∀ T : ℕ, 1 ≤ T → 10*(T:ℝ)^3 ≤ (41/40:ℝ)^d →
-      (∃ i ∈ Ico n (n+2*T), T < starts i) ∨
-      (∃ i ∈ Ico (n-2*T) n, T < ends i) ∨
-      ∃ j < d, T < 2^j ∧ ∃ q : ℕ, let u
+A239430.Local.scale_alternative :
+  ∀ᶠ (d : ℕ) in Filter.atTop,
+    ∀ (n : ℕ),
+      n + 1 ∈ Finset.Ioc (2 ^ d) (2 ^ (d + 1)) →
+        OMA.S_oeis_a239430.a (n + 1) < 2 →
+          ∀ (T : ℕ),
+            1 ≤ T →
+              10 * ↑T ^ 3 ≤ (41 / 40) ^ d →
+                (∃ i ∈ Finset.Ico n (n + 2 * T), T < A239430.starts i) ∨
+                  (∃ i ∈ Finset.Ico (n - 2 * T) n, T < A239430.ends i) ∨
+                    ∃ j < d,
+                      T < 2 ^ j ∧
+                        ∃ q,
+                          have u := 2 ^ d + q * 2 ^ (j + 1);
+                          n + 1 ∈ Finset.Ioc u (u + 2 ^ (j + 1)) ∧ A239430.Local.jump u (2 ^ j) (n + 1) ((41 / 40) ^ d)
 ```
 
-### [`Rec.lean`](lean/unverified/Rec.lean)
+### [`Rec.lean`](lean/Rec.lean)
 
-**unverified (not standalone, imports `Quant.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Quant.lean`).**
 
-First error
+- `A239430.Record.first_step` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Quant'
-
-- `first_step` · line 10 · unverified · axioms unavailable
-
 ```lean
-lemma first_step {x : ℕ} (hx : 1 < x) (hf : fresh x) :
-    (2*x-1).Prime ∧ ¬x.Prime
+A239430.Record.first_step {x : ℕ} (hx : 1 < x) (hf : A239430.Record.fresh x) : Nat.Prime (2 * x - 1) ∧ ¬Nat.Prime x
 ```
 
-- `both_le` · line 26 · unverified · axioms unavailable
+- `A239430.Record.both_le` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma both_le (n : ℕ) : (both n).card ≤ a n
+A239430.Record.both_le (n : ℕ) : (A239430.Record.both n).card ≤ a n
 ```
 
-- `both_le_goldbach` · line 32 · unverified · axioms unavailable
+- `A239430.Record.both_le_goldbach` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem both_le_goldbach (n : ℕ) : (both n).card ≤ (gb (2*n-2)).card + 1
+A239430.Record.both_le_goldbach (n : ℕ) : (A239430.Record.both n).card ≤ (A239430.Record.gb (2 * n - 2)).card + 1
 ```
 
-- `goldbach_of_records` · line 57 · unverified · axioms unavailable
+- `A239430.Record.goldbach_of_records` · line 57 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem goldbach_of_records {B : ℕ} (h : ∀ n ≥ B, 2 ≤ (both n).card) :
-    ∀ s : ℕ, 2*B ≤ s → Even s → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q = s
+A239430.Record.goldbach_of_records {B : ℕ} (h : ∀ n ≥ B, 2 ≤ (A239430.Record.both n).card) (s : ℕ) :
+  2 * B ≤ s → Even s → ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p + q = s
 ```
 
-- `ge_level` · line 67 · unverified · axioms unavailable
+- `A239430.Record.ge_level` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ge_level (v : ℕ) : ∃ i, v ≤ intervalCount i
+A239430.Record.ge_level (v : ℕ) : ∃ i, v ≤ intervalCount i
 ```
 
-- `visit_le` · line 72 · unverified · axioms unavailable
+- `A239430.Record.visit_le` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma visit_le {v i : ℕ} (h : v ≤ intervalCount i) : visit v ≤ i
+A239430.Record.visit_le {v i : ℕ} (h : v ≤ intervalCount i) : A239430.Record.visit v ≤ i
 ```
 
-- `visit_spec` · line 75 · unverified · axioms unavailable
+- `A239430.Record.visit_spec` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma visit_spec (v : ℕ) : intervalCount (visit v) = v ∧ fresh (visit v)
+A239430.Record.visit_spec (v : ℕ) :
+  intervalCount (A239430.Record.visit v) = v ∧ A239430.Record.fresh (A239430.Record.visit v)
 ```
 
-- `visit_space` · line 88 · unverified · axioms unavailable
+- `A239430.Record.visit_space` · line 88 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma visit_space {u v : ℕ} (h : u ≤ v) :
-    visit u + (v-u) ≤ visit v
+A239430.Record.visit_space {u v : ℕ} (h : u ≤ v) : A239430.Record.visit u + (v - u) ≤ A239430.Record.visit v
 ```
 
-- `rs_space` · line 97 · unverified · axioms unavailable
+- `A239430.Record.rs_space` · line 97 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_space (j : ℕ) : rs j + (2*j+1) ≤ rs (j+1)
+A239430.Record.rs_space (j : ℕ) : A239430.Record.rs j + (2 * j + 1) ≤ A239430.Record.rs (j + 1)
 ```
 
-- `rs_mono` · line 101 · unverified · axioms unavailable
+- `A239430.Record.rs_mono` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_mono : StrictMono rs
+A239430.Record.rs_mono : StrictMono A239430.Record.rs
 ```
 
-- `rs_level` · line 106 · unverified · axioms unavailable
+- `A239430.Record.rs_level` · line 106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_level (j : ℕ) : intervalCount (rs j) = j*j
+A239430.Record.rs_level (j : ℕ) : intervalCount (A239430.Record.rs j) = j * j
 ```
 
-- `rs_pos` · line 108 · unverified · axioms unavailable
+- `A239430.Record.rs_pos` · line 108 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_pos {j : ℕ} (hj : 0 < j) : 0 < rs j
+A239430.Record.rs_pos {j : ℕ} (hj : 0 < j) : 0 < A239430.Record.rs j
 ```
 
-- `rs_prime` · line 111 · unverified · axioms unavailable
+- `A239430.Record.rs_prime` · line 111 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_prime {j : ℕ} (hj : 1 < j) :
-    (2*rs j-1).Prime ∧ ¬(rs j).Prime
+A239430.Record.rs_prime {j : ℕ} (hj : 1 < j) :
+  Nat.Prime (2 * A239430.Record.rs j - 1) ∧ ¬Nat.Prime (A239430.Record.rs j)
 ```
 
-- `probe_range` · line 118 · unverified · axioms unavailable
+- `A239430.Record.probe_range` · line 118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma probe_range {n j : ℕ} (hj : j ∈ probes n) : 0 < rs j ∧ rs j ≤ n/2
+A239430.Record.probe_range {n j : ℕ} (hj : j ∈ A239430.Record.probes n) :
+  0 < A239430.Record.rs j ∧ A239430.Record.rs j ≤ n / 2
 ```
 
-- `hits_le` · line 122 · unverified · axioms unavailable
+- `A239430.Record.hits_le` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem hits_le (n : ℕ) : (hits n).card ≤ a n
+A239430.Record.hits_le (n : ℕ) : (A239430.Record.hits n).card ≤ a n
 ```
 
-- `composite_probes` · line 136 · unverified · axioms unavailable
+- `A239430.Record.composite_probes` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem composite_probes : ∀ᶠ n : ℕ in atTop, a n < 2 →
-    ∃ e : ℕ, ∀ j ∈ probes n, j ≠ e →
-      ∃ p : ℕ, p.Prime ∧ p*p ≤ intervalCount (n-rs j) ∧ p ∣ intervalCount (n-rs j)
+A239430.Record.composite_probes :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    a n < 2 →
+      ∃ e,
+        ∀ j ∈ A239430.Record.probes n,
+          j ≠ e →
+            ∃ p,
+              Nat.Prime p ∧
+                p * p ≤ intervalCount (n - A239430.Record.rs j) ∧ p ∣ intervalCount (n - A239430.Record.rs j)
 ```
 
-- `growth24` · line 160 · unverified · axioms unavailable
+- `A239430.Record.growth24` · line 160 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma growth24 {s : ℕ} (hs : 256 ≤ s) : (s+1)^24 ≤ 2^s
+A239430.Record.growth24 {s : ℕ} (hs : 256 ≤ s) : (s + 1) ^ 24 ≤ 2 ^ s
 ```
 
-- `central_on_primes` · line 172 · unverified · axioms unavailable
+- `A239430.Record.central_on_primes` · line 172 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma central_on_primes (n : ℕ) :
-    n.centralBinom = ∏ p ∈ (2*n).primesLE, p ^ n.centralBinom.factorization p
+A239430.Record.central_on_primes (n : ℕ) : n.centralBinom = ∏ p ∈ (2 * n).primesLE, p ^ n.centralBinom.factorization p
 ```
 
-- `factor_bound` · line 183 · unverified · axioms unavailable
+- `A239430.Record.factor_bound` · line 183 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma factor_bound {n p : ℕ} (hn : 2 < n) (hp : p ∈ (2*n).primesLE) :
-    p ^ n.centralBinom.factorization p ≤
-      (if p ≤ sqrt (2*n) then 2*n else 1) * (if p ≤ 2*n/3 then p else 1) *
-      (if n < p then 2*n else 1)
+A239430.Record.factor_bound {n p : ℕ} (hn : 2 < n) (hp : p ∈ (2 * n).primesLE) :
+  p ^ n.centralBinom.factorization p ≤
+    ((if p ≤ (2 * n).sqrt then 2 * n else 1) * if p ≤ 2 * n / 3 then p else 1) * if n < p then 2 * n else 1
 ```
 
-- `central_upper` · line 206 · unverified · axioms unavailable
+- `A239430.Record.central_upper` · line 206 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma central_upper {n : ℕ} (hn : 2 < n) :
-    n.centralBinom ≤ (2*n)^(sqrt (2*n) + intervalCount n) * 4^(2*n/3)
+A239430.Record.central_upper {n : ℕ} (hn : 2 < n) :
+  n.centralBinom ≤ (2 * n) ^ ((2 * n).sqrt + intervalCount n) * 4 ^ (2 * n / 3)
 ```
 
-- `explicit_lower` · line 238 · unverified · axioms unavailable
+- `A239430.Record.explicit_lower` · line 238 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem explicit_lower {n : ℕ} (hn : 32768 ≤ n) :
-    2 * sqrt (2*n) < intervalCount n
+A239430.Record.explicit_lower {n : ℕ} (hn : 32768 ≤ n) : 2 * (2 * n).sqrt < intervalCount n
 ```
 
-- `pass_start` · line 274 · unverified · axioms unavailable
+- `A239430.Record.pass_start` · line 274 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pass_start (n : ℕ) : stage n 1 = probes n
+A239430.Record.pass_start (n : ℕ) : A239430.Record.stage n 1 = A239430.Record.probes n
 ```
 
-- `probe_count` · line 279 · unverified · axioms unavailable
+- `A239430.Record.probe_count` · line 279 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma probe_count (n : ℕ) : (probes n).card = (intervalCount (n/2)).sqrt
+A239430.Record.probe_count (n : ℕ) : (A239430.Record.probes n).card = (intervalCount (n / 2)).sqrt
 ```
 
-- `start_count` · line 282 · unverified · axioms unavailable
+- `A239430.Record.start_count` · line 282 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma start_count {n : ℕ} (hn : 1000000 < n) : 30 ≤ (stage n 1).card
+A239430.Record.start_count {n : ℕ} (hn : 1000000 < n) : 30 ≤ (A239430.Record.stage n 1).card
 ```
 
-- `stage_end` · line 288 · unverified · axioms unavailable
+- `A239430.Record.stage_end` · line 288 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma stage_end {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ d*d) :
-    stage n d = hits n
+A239430.Record.stage_end {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ d * d) :
+  A239430.Record.stage n d = A239430.Record.hits n
 ```
 
-- `maintain` · line 321 · unverified · axioms unavailable
+- `A239430.Record.maintain` · line 321 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maintain {n : ℕ} (hn : 1000000 < n) (h : Retention n) (b : ℕ) :
-    2 ≤ (stage n (2^b)).card
+A239430.Record.maintain {n : ℕ} (hn : 1000000 < n) (h : A239430.Record.Retention n) (b : ℕ) :
+  2 ≤ (A239430.Record.stage n (2 ^ b)).card
 ```
 
-- `two_of_retention` · line 335 · unverified · axioms unavailable
+- `A239430.Record.two_of_retention` · line 335 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem two_of_retention {n : ℕ} (hn : 1000000 < n) (h : Retention n) : 2 ≤ a n
+A239430.Record.two_of_retention {n : ℕ} (hn : 1000000 < n) (h : A239430.Record.Retention n) : 2 ≤ a n
 ```
 
-- `interval_upper` · line 344 · unverified · axioms unavailable
+- `A239430.Record.interval_upper` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interval_upper {t k : ℕ} (h : 2^t ≤ k) : t * intervalCount k ≤ 2*k
+A239430.Record.interval_upper {t k : ℕ} (h : 2 ^ t ≤ k) : t * intervalCount k ≤ 2 * k
 ```
 
-- `value_bounds` · line 368 · unverified · axioms unavailable
+- `A239430.Record.value_bounds` · line 368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma value_bounds {n j : ℕ} (hn : 1000000 < n) (hj : j ∈ probes n) :
-    2 ≤ intervalCount (n-rs j) ∧ 9 * intervalCount (n-rs j) ≤ n
+A239430.Record.value_bounds {n j : ℕ} (hn : 1000000 < n) (hj : j ∈ A239430.Record.probes n) :
+  2 ≤ intervalCount (n - A239430.Record.rs j) ∧ 9 * intervalCount (n - A239430.Record.rs j) ≤ n
 ```
 
-- `passes_iff` · line 376 · unverified · axioms unavailable
+- `A239430.Record.passes_iff` · line 376 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma passes_iff {x d : ℕ} (hx : 2 ≤ x) :
-    passes x d ↔ x.Prime ∨ d < x.minFac
+A239430.Record.passes_iff {x d : ℕ} (hx : 2 ≤ x) : A239430.Record.passes x d ↔ Nat.Prime x ∨ d < x.minFac
 ```
 
-- `stage_sharp` · line 391 · unverified · axioms unavailable
+- `A239430.Record.stage_sharp` · line 391 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma stage_sharp {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ 9*(d*d)) :
-    stage n d = hits n
+A239430.Record.stage_sharp {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ 9 * (d * d)) :
+  A239430.Record.stage n d = A239430.Record.hits n
 ```
 
-- `decomposition` · line 409 · unverified · axioms unavailable
+- `A239430.Record.decomposition` · line 409 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma decomposition {n : ℕ} (hn : 1000000 < n) (d : ℕ) :
-    (stage n d).card = (stage n (2*d)).card + (removed n d).card
+A239430.Record.decomposition {n : ℕ} (hn : 1000000 < n) (d : ℕ) :
+  (A239430.Record.stage n d).card = (A239430.Record.stage n (2 * d)).card + (A239430.Record.removed n d).card
 ```
 
-- `retain_quarter` · line 430 · unverified · axioms unavailable
+- `A239430.Record.retain_quarter` · line 430 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma retain_quarter {n : ℕ} (hn : 1000000 < n) (h : Quarter n) (b : ℕ) :
-    2 ≤ (stage n (2^b)).card
+A239430.Record.retain_quarter {n : ℕ} (hn : 1000000 < n) (h : A239430.Record.Quarter n) (b : ℕ) :
+  2 ≤ (A239430.Record.stage n (2 ^ b)).card
 ```
 
-- `two_of_quarter` · line 446 · unverified · axioms unavailable
+- `A239430.Record.two_of_quarter` · line 446 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem two_of_quarter {n : ℕ} (hn : 1000000 < n) (h : Quarter n) : 2 ≤ a n
+A239430.Record.two_of_quarter {n : ℕ} (hn : 1000000 < n) (h : A239430.Record.Quarter n) : 2 ≤ a n
 ```
 
-- `band_loss` · line 453 · unverified · axioms unavailable
+- `A239430.Record.band_loss` · line 453 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem band_loss {n : ℕ} (hn : 1000000 < n) (h : a n < 2) :
-    ∃ b : ℕ, 9*(2^b*2^b) < n ∧
-      3 * (stage n (2^(b+1))).card < (removed n (2^b)).card + 3
+A239430.Record.band_loss {n : ℕ} (hn : 1000000 < n) (h : a n < 2) :
+  ∃ b,
+    9 * (2 ^ b * 2 ^ b) < n ∧
+      3 * (A239430.Record.stage n (2 ^ (b + 1))).card < (A239430.Record.removed n (2 ^ b)).card + 3
 ```
 
-- `together_le` · line 466 · unverified · axioms unavailable
+- `A239430.Record.together_le` · line 466 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma together_le (n : ℕ) : together n ≤ a n
+A239430.Record.together_le (n : ℕ) : A239430.together n ≤ a n
 ```
 
-- `split_counts` · line 472 · unverified · axioms unavailable
+- `A239430.Record.split_counts` · line 472 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_counts (n : ℕ) :
-    before n + after n + mixed n = 2*a (n+1)
+A239430.Record.split_counts (n : ℕ) : A239430.Record.before n + A239430.Record.after n + A239430.mixed n = 2 * a (n + 1)
 ```
 
-- `no_join` · line 482 · unverified · axioms unavailable
+- `A239430.Record.no_join` · line 482 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma no_join {n : ℕ} (hf : a (n+1) < 2) : joins n = 0
+A239430.Record.no_join {n : ℕ} (hf : a (n + 1) < 2) : A239430.joins n = 0
 ```
 
-- `first_shape` · line 488 · unverified · axioms unavailable
+- `A239430.Record.first_shape` · line 488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_shape {n : ℕ} (hp : 2 ≤ a n) (hf : a (n+1) < 2) :
-    joins n = 0 ∧
-    ((a (n+1) = 0 ∧ a n = together n ∧ a (n+2) = starts n ∧ mixed n = 0) ∨
-      (a (n+1) = 1 ∧ before n + after n + mixed n = 2 ∧
-        (0 < together n ∨
-          (a n = 2 ∧ before n = 2 ∧ mixed n = 0 ∧ a (n+2) = starts n ∧
-            together (n+1) = 1))))
+A239430.Record.first_shape {n : ℕ} (hp : 2 ≤ a n) (hf : a (n + 1) < 2) :
+  A239430.joins n = 0 ∧
+    (a (n + 1) = 0 ∧ a n = A239430.together n ∧ a (n + 2) = A239430.starts n ∧ A239430.mixed n = 0 ∨
+      a (n + 1) = 1 ∧
+        A239430.Record.before n + A239430.Record.after n + A239430.mixed n = 2 ∧
+          (0 < A239430.together n ∨
+            a n = 2 ∧
+              A239430.Record.before n = 2 ∧
+                A239430.mixed n = 0 ∧ a (n + 2) = A239430.starts n ∧ A239430.together (n + 1) = 1))
 ```
 
-- `first_constraints` · line 506 · unverified · axioms unavailable
+- `A239430.Record.first_constraints` · line 506 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_constraints {n : ℕ} (hn : 1000000 ≤ n) (hp : 2 ≤ a n) (hf : a (n+1) < 2) :
-    (∃ k m, edgePair k m ∧ (k+m = n ∨ k+m = n+1)) ∧
-    (∃ b : ℕ, 9*(2^b*2^b) < n+1 ∧
-      3 * (stage (n+1) (2^(b+1))).card < (removed (n+1) (2^b)).card + 3) ∧
-    before n + after n + mixed n ≤ 2 ∧ persistent (n-1) + starts (n-1) ≤ 1
+A239430.Record.first_constraints {n : ℕ} (hn : 1000000 ≤ n) (hp : 2 ≤ a n) (hf : a (n + 1) < 2) :
+  (∃ k m, A239430.edgePair k m ∧ (k + m = n ∨ k + m = n + 1)) ∧
+    (∃ b,
+        9 * (2 ^ b * 2 ^ b) < n + 1 ∧
+          3 * (A239430.Record.stage (n + 1) (2 ^ (b + 1))).card < (A239430.Record.removed (n + 1) (2 ^ b)).card + 3) ∧
+      A239430.Record.before n + A239430.Record.after n + A239430.mixed n ≤ 2 ∧
+        A239430.persistent (n - 1) + A239430.starts (n - 1) ≤ 1
 ```
 
-- `small_injective` · line 533 · unverified · axioms unavailable
+- `A239430.Record.small_injective` · line 533 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_injective {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
-    (K.filter fun k => ¬ (intervalCount k).Prime).card ≤ (available K X).card
+A239430.Record.small_injective {n X : ℕ} {K : Finset ℕ} (h : A239430.Record.Sample n X K) :
+  {k ∈ K | ¬Nat.Prime (intervalCount k)}.card ≤ (A239430.Record.available K X).card
 ```
 
-- `packing` · line 555 · unverified · axioms unavailable
+- `A239430.Record.packing` · line 555 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem packing {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
-    K.card ≤ (available K X).card + a n
+A239430.Record.packing {n X : ℕ} {K : Finset ℕ} (h : A239430.Record.Sample n X K) :
+  K.card ≤ (A239430.Record.available K X).card + a n
 ```
 
-- `packing_bound` · line 567 · unverified · axioms unavailable
+- `A239430.Record.packing_bound` · line 567 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem packing_bound {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
-    K.card ≤ Nat.primeCounting X.sqrt + a n
+A239430.Record.packing_bound {n X : ℕ} {K : Finset ℕ} (h : A239430.Record.Sample n X K) :
+  K.card ≤ X.sqrt.primeCounting + a n
 ```
 
-- `packing_rough` · line 573 · unverified · axioms unavailable
+- `A239430.Record.packing_rough` · line 573 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem packing_rough {n X B : ℕ} {K : Finset ℕ} (h : Sample n X K)
-    (hr : ∀ k ∈ K, B < (intervalCount k).minFac) :
-    K.card ≤ (Nat.primeCounting X.sqrt - Nat.primeCounting B) + a n
+A239430.Record.packing_rough {n X B : ℕ} {K : Finset ℕ} (h : A239430.Record.Sample n X K)
+  (hr : ∀ k ∈ K, B < (intervalCount k).minFac) : K.card ≤ X.sqrt.primeCounting - B.primeCounting + a n
 ```
-
-### [`Speed.lean`](lean/unverified/Speed.lean)
-
-**unverified — fails.**
 
-First error
+### [`Speed.lean`](lean/Speed.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.
 
-### [`T.lean`](lean/unverified/T.lean)
+### [`T.lean`](lean/T.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `pi_step` · line 27 · unverified · axioms unavailable
+- `A239430.pi_step` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_step (n : ℕ) : primeCounting (n+1) = primeCounting n + inc (n+1)
+A239430.pi_step (n : ℕ) : (n + 1).primeCounting = n.primeCounting + inc (n + 1)
 ```
 
-- `step` · line 30 · unverified · axioms unavailable
+- `A239430.step` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (n : ℕ) :
-    intervalCount (n+1) + inc (n+1) =
-      intervalCount n + inc (2*n+1) + (if n = 0 then 1 else 0)
+A239430.step (n : ℕ) : intervalCount (n + 1) + inc (n + 1) = intervalCount n + inc (2 * n + 1) + if n = 0 then 1 else 0
 ```
 
-- `isp_iff` · line 53 · unverified · axioms unavailable
+- `A239430.isp_iff` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isp_iff (u : ℕ) : isp u = true ↔ u.Prime
+A239430.isp_iff (u : ℕ) : isp u = true ↔ Nat.Prime u
 ```
 
-- `isp_inc` · line 77 · unverified · axioms unavailable
+- `A239430.isp_inc` · line 77 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isp_inc (n : ℕ) : (isp n).toNat = inc n
+A239430.isp_inc (n : ℕ) : (isp n).toNat = inc n
 ```
 
-- `advance_correct` · line 85 · unverified · axioms unavailable
+- `A239430.advance_correct` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma advance_correct (t : ℕ) : advance t (intervalCount t) = intervalCount (t+1)
+A239430.advance_correct (t : ℕ) : advance t (intervalCount t) = intervalCount (t + 1)
 ```
 
-- `primeBits_spec` · line 100 · unverified · axioms unavailable
+- `A239430.primeBits_spec` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma primeBits_spec (t : ℕ) : (primeBits t).1 = intervalCount t ∧
-    ∀ k, (primeBits t).2.testBit k = true →
-      0 < k ∧ k ≤ t ∧ (intervalCount k).Prime
+A239430.primeBits_spec (t : ℕ) :
+  (primeBits t).1 = intervalCount t ∧
+    ∀ (k : ℕ), (primeBits t).2.testBit k = true → 0 < k ∧ k ≤ t ∧ Nat.Prime (intervalCount k)
 ```
 
-- `row_spec` · line 134 · unverified · axioms unavailable
+- `A239430.row_spec` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma row_spec (p t n : ℕ)
-    (h : (if (intervalCount (t+1)).sqrt * (intervalCount (t+1)).sqrt == intervalCount (t+1)
-      then (primeBits p).2 <<< (t+1) else 0).testBit n = true) :
-    ∃ k, pairAt n (t+1) k ∧ n-k = t+1
+A239430.row_spec (p t n : ℕ)
+  (h :
+    (if ((intervalCount (t + 1)).sqrt * (intervalCount (t + 1)).sqrt == intervalCount (t + 1)) = true then
+            (primeBits p).2 <<< (t + 1)
+          else 0).testBit
+        n =
+      true) :
+  ∃ k, pairAt n (t + 1) k ∧ n - k = t + 1
 ```
 
-- `two_of_pairs` · line 150 · unverified · axioms unavailable
+- `A239430.two_of_pairs` · line 150 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_of_pairs {n t u k l : ℕ} (hk : pairAt n t k) (hl : pairAt n u l) (hne : k ≠ l) :
-    2 ≤ a n
+A239430.two_of_pairs {n t u k l : ℕ} (hk : pairAt n t k) (hl : pairAt n u l) (hne : k ≠ l) : 2 ≤ a n
 ```
 
-- `cover_spec` · line 156 · unverified · axioms unavailable
+- `A239430.cover_spec` · line 156 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cover_spec (p t : ℕ) :
-    let s
+A239430.cover_spec (p t : ℕ) :
+  have s := cover (primeBits p).2 t;
+  s.1 = intervalCount t ∧
+    (∀ (n : ℕ), s.2.1.testBit n = true → ∃ k, pairAt n t k) ∧
+      ∀ (n : ℕ), s.2.2.testBit n = true → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `prefix_mask` · line 181 · unverified · axioms unavailable
+- `A239430.prefix_mask` · line 181 · verified · axioms `propext`
 
 ```lean
-theorem prefix_mask :
-    ((cover (primeBits 10000).2 3837).2.2 >>> 21) % 2 ^ 9980 = 2 ^ 9980 - 1
+A239430.prefix_mask : (cover (primeBits 10000).2 3837).2.2 >>> 21 % 2 ^ 9980 = 2 ^ 9980 - 1
 ```
 
-- `getMask` · line 186 · unverified · axioms unavailable
+- `A239430.getMask` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma getMask {z n b : ℕ} (hl : 21 ≤ n) (hu : n-21 < b)
-    (eq : (z >>> 21) % 2 ^ b = 2 ^ b - 1) : z.testBit n = true
+A239430.getMask {z n b : ℕ} (hl : 21 ≤ n) (hu : n - 21 < b) (eq : z >>> 21 % 2 ^ b = 2 ^ b - 1) : z.testBit n = true
 ```
 
-- `prefix_two` · line 194 · unverified · axioms unavailable
+- `A239430.prefix_two` · line 194 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_two {n : ℕ} (hl : 21 ≤ n) (hu : n ≤ 10000) : 2 ≤ a n
+A239430.prefix_two {n : ℕ} (hl : 21 ≤ n) (hu : n ≤ 10000) : 2 ≤ a n
 ```
 
-- `small` · line 199 · unverified · axioms unavailable
+- `A239430.small` · line 199 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small : ∀ n : Fin 21, (4 < n.val → 0 < a n.val) ∧
-    (1 ≤ n.val → (a n.val = 1 ↔ n.val ∈ ([5, 6, 20] : List ℕ)))
+A239430.small (n : Fin 21) :
+  (4 < ↑n → 0 < OMA.S_oeis_a239430.a ↑n) ∧ (1 ≤ ↑n → (OMA.S_oeis_a239430.a ↑n = 1 ↔ ↑n ∈ [5, 6, 20]))
 ```
 
-- `initial_range` · line 203 · unverified · axioms unavailable
+- `A239430.initial_range` · line 203 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem initial_range (n : ℕ) (hn : n ≤ 10000) :
-    (4 < n → 0 < a n) ∧ (1 ≤ n → (a n = 1 ↔ n ∈ ([5, 6, 20] : List ℕ)))
+A239430.initial_range (n : ℕ) (hn : n ≤ 10000) :
+  (4 < n → 0 < OMA.S_oeis_a239430.a n) ∧ (1 ≤ n → (OMA.S_oeis_a239430.a n = 1 ↔ n ∈ [5, 6, 20]))
 ```
 
-- `reduce_tail` · line 211 · unverified · axioms unavailable
+- `A239430.reduce_tail` · line 211 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_tail (tail : ∀ n, 10000 < n → 2 ≤ a n) :
-    (∀ n : ℕ, 4 < n → 0 < a n) ∧
-    (∀ n : ℕ, 1 ≤ n → (a n = 1 ↔ n ∈ ([5, 6, 20] : List ℕ)))
+A239430.reduce_tail (tail : ∀ (n : ℕ), 10000 < n → 2 ≤ OMA.S_oeis_a239430.a n) :
+  (∀ (n : ℕ), 4 < n → 0 < OMA.S_oeis_a239430.a n) ∧ ∀ (n : ℕ), 1 ≤ n → (OMA.S_oeis_a239430.a n = 1 ↔ n ∈ [5, 6, 20])
 ```
 
-### [`bench.lean`](lean/unverified/bench.lean)
+### [`bench.lean`](lean/bench.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `pi_step` · line 27 · unverified · axioms unavailable
+- `A239430.pi_step` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_step (n : ℕ) : primeCounting (n+1) = primeCounting n + inc (n+1)
+A239430.pi_step (n : ℕ) : (n + 1).primeCounting = n.primeCounting + inc (n + 1)
 ```
 
-- `step` · line 30 · unverified · axioms unavailable
+- `A239430.step` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (n : ℕ) :
-    intervalCount (n+1) + inc (n+1) =
-      intervalCount n + inc (2*n+1) + (if n = 0 then 1 else 0)
+A239430.step (n : ℕ) : intervalCount (n + 1) + inc (n + 1) = intervalCount n + inc (2 * n + 1) + if n = 0 then 1 else 0
 ```
 
-- `isp_iff` · line 53 · unverified · axioms unavailable
+- `A239430.isp_iff` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isp_iff (u : ℕ) : isp u = true ↔ u.Prime
+A239430.isp_iff (u : ℕ) : isp u = true ↔ Nat.Prime u
 ```
 
-- `isp_inc` · line 77 · unverified · axioms unavailable
+- `A239430.isp_inc` · line 77 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isp_inc (n : ℕ) : (isp n).toNat = inc n
+A239430.isp_inc (n : ℕ) : (isp n).toNat = inc n
 ```
 
-- `advance_correct` · line 85 · unverified · axioms unavailable
+- `A239430.advance_correct` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma advance_correct (t : ℕ) : advance t (intervalCount t) = intervalCount (t+1)
+A239430.advance_correct (t : ℕ) : advance t (intervalCount t) = intervalCount (t + 1)
 ```
 
-- `primeBits_spec` · line 100 · unverified · axioms unavailable
+- `A239430.primeBits_spec` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma primeBits_spec (t : ℕ) : (primeBits t).1 = intervalCount t ∧
-    ∀ k, (primeBits t).2.testBit k = true →
-      0 < k ∧ k ≤ t ∧ (intervalCount k).Prime
+A239430.primeBits_spec (t : ℕ) :
+  (primeBits t).1 = intervalCount t ∧
+    ∀ (k : ℕ), (primeBits t).2.testBit k = true → 0 < k ∧ k ≤ t ∧ Nat.Prime (intervalCount k)
 ```
 
-### [`benchFast.lean`](lean/unverified/benchFast.lean)
+### [`benchFast.lean`](lean/benchFast.lean)
 
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.
 
-### [`benchM.lean`](lean/unverified/benchM.lean)
+### [`benchM.lean`](lean/benchM.lean)
 
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.
 
@@ -1322,556 +1297,523 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Tactic `decide` proved that the proposition
+>   (compute 100).2 % 32 = 8
+> is false
 
 No named theorems or lemmas found.
 
-### [`big.lean`](lean/unverified/big.lean)
+### [`big.lean`](lean/big.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `A239430.pi_step` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `pi_step` · line 27 · unverified · axioms unavailable
-
 ```lean
-lemma pi_step (n : ℕ) : primeCounting (n+1) = primeCounting n + inc (n+1)
+A239430.pi_step (n : ℕ) : (n + 1).primeCounting = n.primeCounting + inc (n + 1)
 ```
 
-- `step` · line 30 · unverified · axioms unavailable
+- `A239430.step` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (n : ℕ) :
-    intervalCount (n+1) + inc (n+1) =
-      intervalCount n + inc (2*n+1) + (if n = 0 then 1 else 0)
+A239430.step (n : ℕ) : intervalCount (n + 1) + inc (n + 1) = intervalCount n + inc (2 * n + 1) + if n = 0 then 1 else 0
 ```
 
-- `isp_iff` · line 53 · unverified · axioms unavailable
+- `A239430.isp_iff` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isp_iff (u : ℕ) : isp u = true ↔ u.Prime
+A239430.isp_iff (u : ℕ) : isp u = true ↔ Nat.Prime u
 ```
 
-- `isp_inc` · line 77 · unverified · axioms unavailable
+- `A239430.isp_inc` · line 77 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma isp_inc (n : ℕ) : (isp n).toNat = inc n
+A239430.isp_inc (n : ℕ) : (isp n).toNat = inc n
 ```
 
-- `advance_correct` · line 85 · unverified · axioms unavailable
+- `A239430.advance_correct` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma advance_correct (t : ℕ) : advance t (intervalCount t) = intervalCount (t+1)
+A239430.advance_correct (t : ℕ) : advance t (intervalCount t) = intervalCount (t + 1)
 ```
 
-- `primeBits_spec` · line 100 · unverified · axioms unavailable
+- `A239430.primeBits_spec` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma primeBits_spec (t : ℕ) : (primeBits t).1 = intervalCount t ∧
-    ∀ k, (primeBits t).2.testBit k = true →
-      0 < k ∧ k ≤ t ∧ (intervalCount k).Prime
+A239430.primeBits_spec (t : ℕ) :
+  (primeBits t).1 = intervalCount t ∧
+    ∀ (k : ℕ), (primeBits t).2.testBit k = true → 0 < k ∧ k ≤ t ∧ Nat.Prime (intervalCount k)
 ```
 
-- `row_spec` · line 134 · unverified · axioms unavailable
+- `A239430.row_spec` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma row_spec (p t n : ℕ)
-    (h : (if (intervalCount (t+1)).sqrt * (intervalCount (t+1)).sqrt == intervalCount (t+1)
-      then (primeBits p).2 <<< (t+1) else 0).testBit n = true) :
-    ∃ k, pairAt n (t+1) k ∧ n-k = t+1
+A239430.row_spec (p t n : ℕ)
+  (h :
+    (if ((intervalCount (t + 1)).sqrt * (intervalCount (t + 1)).sqrt == intervalCount (t + 1)) = true then
+            (primeBits p).2 <<< (t + 1)
+          else 0).testBit
+        n =
+      true) :
+  ∃ k, pairAt n (t + 1) k ∧ n - k = t + 1
 ```
 
-- `two_of_pairs` · line 150 · unverified · axioms unavailable
+- `A239430.two_of_pairs` · line 150 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_of_pairs {n t u k l : ℕ} (hk : pairAt n t k) (hl : pairAt n u l) (hne : k ≠ l) :
-    2 ≤ a n
+A239430.two_of_pairs {n t u k l : ℕ} (hk : pairAt n t k) (hl : pairAt n u l) (hne : k ≠ l) : 2 ≤ a n
 ```
 
-- `cover_spec` · line 156 · unverified · axioms unavailable
+- `A239430.cover_spec` · line 156 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma cover_spec (p t : ℕ) :
-    let s
+A239430.cover_spec (p t : ℕ) :
+  have s := cover (primeBits p).2 t;
+  s.1 = intervalCount t ∧
+    (∀ (n : ℕ), s.2.1.testBit n = true → ∃ k, pairAt n t k) ∧
+      ∀ (n : ℕ), s.2.2.testBit n = true → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `prefix_mask` · line 181 · unverified · axioms unavailable
+- `A239430.prefix_mask` · line 181 · verified · axioms `propext`
 
 ```lean
-theorem prefix_mask :
-    ((cover (primeBits 100000).2 11919).2.2 >>> 21) % 2 ^ 99980 = 2 ^ 99980 - 1 ∧
-    (primeBits 100000).2.testBit 99952 = true ∧
-    (primeBits 100000).2.testBit 99918 = true
+A239430.prefix_mask :
+  (cover (primeBits 100000).2 11919).2.2 >>> 21 % 2 ^ 99980 = 2 ^ 99980 - 1 ∧
+    (primeBits 100000).2.testBit 99952 = true ∧ (primeBits 100000).2.testBit 99918 = true
 ```
 
-- `getMask` · line 188 · unverified · axioms unavailable
+- `A239430.getMask` · line 188 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma getMask {z n b : ℕ} (hl : 21 ≤ n) (hu : n-21 < b)
-    (eq : (z >>> 21) % 2 ^ b = 2 ^ b - 1) : z.testBit n = true
+A239430.getMask {z n b : ℕ} (hl : 21 ≤ n) (hu : n - 21 < b) (eq : z >>> 21 % 2 ^ b = 2 ^ b - 1) : z.testBit n = true
 ```
 
-- `prefix_two` · line 196 · unverified · axioms unavailable
+- `A239430.prefix_two` · line 196 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prefix_two {n : ℕ} (hl : 21 ≤ n) (hu : n ≤ 100000) : 2 ≤ a n
+A239430.prefix_two {n : ℕ} (hl : 21 ≤ n) (hu : n ≤ 100000) : 2 ≤ a n
 ```
 
-- `small` · line 201 · unverified · axioms unavailable
+- `A239430.small` · line 201 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small : ∀ n : Fin 21, (4 < n.val → 0 < a n.val) ∧
-    (1 ≤ n.val → (a n.val = 1 ↔ n.val ∈ ([5, 6, 20] : List ℕ)))
+A239430.small (n : Fin 21) :
+  (4 < ↑n → 0 < OMA.S_oeis_a239430.a ↑n) ∧ (1 ≤ ↑n → (OMA.S_oeis_a239430.a ↑n = 1 ↔ ↑n ∈ [5, 6, 20]))
 ```
 
-- `initial_range` · line 205 · unverified · axioms unavailable
+- `A239430.initial_range` · line 205 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem initial_range (n : ℕ) (hn : n ≤ 100000) :
-    (4 < n → 0 < a n) ∧ (1 ≤ n → (a n = 1 ↔ n ∈ ([5, 6, 20] : List ℕ)))
+A239430.initial_range (n : ℕ) (hn : n ≤ 100000) :
+  (4 < n → 0 < OMA.S_oeis_a239430.a n) ∧ (1 ≤ n → (OMA.S_oeis_a239430.a n = 1 ↔ n ∈ [5, 6, 20]))
 ```
 
-- `reduce_tail` · line 213 · unverified · axioms unavailable
+- `A239430.reduce_tail` · line 213 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_tail (tail : ∀ n, 100000 < n → 2 ≤ a n) :
-    (∀ n : ℕ, 4 < n → 0 < a n) ∧
-    (∀ n : ℕ, 1 ≤ n → (a n = 1 ↔ n ∈ ([5, 6, 20] : List ℕ)))
+A239430.reduce_tail (tail : ∀ (n : ℕ), 100000 < n → 2 ≤ OMA.S_oeis_a239430.a n) :
+  (∀ (n : ℕ), 4 < n → 0 < OMA.S_oeis_a239430.a n) ∧ ∀ (n : ℕ), 1 ≤ n → (OMA.S_oeis_a239430.a n = 1 ↔ n ∈ [5, 6, 20])
 ```
-
-### [`core.lean`](lean/unverified/core.lean)
 
-**unverified — fails.**
+### [`core.lean`](lean/core.lean)
 
-First error
+**verified.**
 
-> unknown module prefix 'Plausible'
+- `A239430.pi_step` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-- `pi_step` · line 27 · unverified · axioms unavailable
-
 ```lean
-lemma pi_step (n : ℕ) : primeCounting (n+1) = primeCounting n + inc (n+1)
+A239430.pi_step (n : ℕ) : (n + 1).primeCounting = n.primeCounting + inc (n + 1)
 ```
 
-- `step` · line 30 · unverified · axioms unavailable
+- `A239430.step` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (n : ℕ) :
-    intervalCount (n+1) + inc (n+1) =
-      intervalCount n + inc (2*n+1) + (if n = 0 then 1 else 0)
+A239430.step (n : ℕ) : intervalCount (n + 1) + inc (n + 1) = intervalCount n + inc (2 * n + 1) + if n = 0 then 1 else 0
 ```
 
-- `step_bounds` · line 49 · unverified · axioms unavailable
+- `A239430.step_bounds` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step_bounds (n : ℕ) :
-    intervalCount (n+1) ≤ intervalCount n + 1 ∧
-    intervalCount n ≤ intervalCount (n+1) + 1
+A239430.step_bounds (n : ℕ) : intervalCount (n + 1) ≤ intervalCount n + 1 ∧ intervalCount n ≤ intervalCount (n + 1) + 1
 ```
 
-- `lipschitz` · line 59 · unverified · axioms unavailable
+- `A239430.lipschitz` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lipschitz {x y : ℕ} (h : x ≤ y) :
-    intervalCount y + x ≤ intervalCount x + y ∧
-    intervalCount x + x ≤ intervalCount y + y
+A239430.lipschitz {x y : ℕ} (h : x ≤ y) :
+  intervalCount y + x ≤ intervalCount x + y ∧ intervalCount x + x ≤ intervalCount y + y
 ```
 
-- `level` · line 68 · unverified · axioms unavailable
+- `A239430.level` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma level {l r v : ℕ} (hlr : l ≤ r) (lo : intervalCount l < v) (hi : v ≤ intervalCount r) :
-    ∃ t ∈ Ioc l r, intervalCount t = v
+A239430.level {l r v : ℕ} (hlr : l ≤ r) (lo : intervalCount l < v) (hi : v ≤ intervalCount r) :
+  ∃ t ∈ Ioc l r, intervalCount t = v
 ```
 
-- `pi_bound` · line 80 · unverified · axioms unavailable
+- `A239430.pi_bound` · line 80 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_bound {x s : ℕ} (hs : 0 < s) (hx : x ≤ 2^s) :
-    x ≤ s * (primeCounting x + 2)
+A239430.pi_bound {x s : ℕ} (hs : 0 < s) (hx : x ≤ 2 ^ s) : x ≤ s * (x.primeCounting + 2)
 ```
 
-- `pi_small` · line 101 · unverified · axioms unavailable
+- `A239430.pi_small` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_small (x : ℕ) : primeCounting x ≤ x
+A239430.pi_small (x : ℕ) : x.primeCounting ≤ x
 ```
 
-- `pi_strip` · line 108 · unverified · axioms unavailable
+- `A239430.pi_strip` · line 108 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_strip {t x : ℕ} (hx : 2^t ≤ x) :
-    t * (primeCounting x - primeCounting (2^t)) ≤ 2*x
+A239430.pi_strip {t x : ℕ} (hx : 2 ^ t ≤ x) : t * (x.primeCounting - (2 ^ t).primeCounting) ≤ 2 * x
 ```
 
-- `pi_four_pow` · line 128 · unverified · axioms unavailable
+- `A239430.pi_four_pow` · line 128 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_four_pow (t : ℕ) : t * primeCounting (4^t) ≤ 3 * 4^t
+A239430.pi_four_pow (t : ℕ) : t * (4 ^ t).primeCounting ≤ 3 * 4 ^ t
 ```
 
-- `count_four_pow` · line 136 · unverified · axioms unavailable
+- `A239430.count_four_pow` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_four_pow (t : ℕ) : t * intervalCount (4^t) ≤ 2 * 4^t
+A239430.count_four_pow (t : ℕ) : t * intervalCount (4 ^ t) ≤ 2 * 4 ^ t
 ```
 
-- `pi_iterate` · line 144 · unverified · axioms unavailable
+- `A239430.pi_iterate` · line 144 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_iterate {N t b : ℕ} (j : ℕ)
-    (h : ∀ y, N ≤ y → y < 2^j * N → t * intervalCount y ≤ b) :
-    t * primeCounting (2^j * N) ≤ t * primeCounting N + j * b
+A239430.pi_iterate {N t b : ℕ} (j : ℕ) (h : ∀ (y : ℕ), N ≤ y → y < 2 ^ j * N → t * intervalCount y ≤ b) :
+  t * (2 ^ j * N).primeCounting ≤ t * N.primeCounting + j * b
 ```
 
-- `large_level` · line 161 · unverified · axioms unavailable
+- `A239430.large_level` · line 161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem large_level {t : ℕ} (ht : 32 ≤ t) :
-    ∃ y, 4^t ≤ y ∧ y < 256 * 4^t ∧ 8 * 4^t ≤ t * intervalCount y
+A239430.large_level {t : ℕ} (ht : 32 ≤ t) : ∃ y, 4 ^ t ≤ y ∧ y < 256 * 4 ^ t ∧ 8 * 4 ^ t ≤ t * intervalCount y
 ```
 
-- `all_levels` · line 178 · unverified · axioms unavailable
+- `A239430.all_levels` · line 178 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma all_levels (v : ℕ) : ∃ k, intervalCount k = v
+A239430.all_levels (v : ℕ) : ∃ k, intervalCount k = v
 ```
 
-- `factorial_gap` · line 195 · unverified · axioms unavailable
+- `A239430.factorial_gap` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma factorial_gap {r d : ℕ} (hl : 2 ≤ d) (hu : d ≤ r) :
-    ¬ (r.factorial * r.factorial + d).Prime ∧
-    ¬ IsSquare (r.factorial * r.factorial + d)
+A239430.factorial_gap {r d : ℕ} (hl : 2 ≤ d) (hu : d ≤ r) : ¬Nat.Prime (r ! * r ! + d) ∧ ¬IsSquare (r ! * r ! + d)
 ```
 
-- `no_short_partners` · line 210 · unverified · axioms unavailable
+- `A239430.no_short_partners` · line 210 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem no_short_partners (L : ℕ) :
-    ∃ n, L < n ∧ ∀ j ≤ L,
-      ¬ (intervalCount (n-j)).Prime ∧ ¬ IsSquare (intervalCount (n-j))
+A239430.no_short_partners (L : ℕ) :
+  ∃ n, L < n ∧ ∀ j ≤ L, ¬Nat.Prime (intervalCount (n - j)) ∧ ¬IsSquare (intervalCount (n - j))
 ```
 
-- `long_blocks` · line 229 · unverified · axioms unavailable
+- `A239430.long_blocks` · line 229 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem long_blocks (L : ℕ) :
-    ∃ b, L < b ∧ ∀ n ∈ Icc b (b+L), ∀ k m : ℕ,
-      k + m = n → (intervalCount k).Prime → IsSquare (intervalCount m) → L < k ∧ L < m
+A239430.long_blocks (L : ℕ) :
+  ∃ b,
+    L < b ∧
+      ∀ n ∈ Icc b (b + L),
+        ∀ (k m : ℕ), k + m = n → Nat.Prime (intervalCount k) → IsSquare (intervalCount m) → L < k ∧ L < m
 ```
 
-- `many_primes` · line 249 · unverified · axioms unavailable
+- `A239430.many_primes` · line 249 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma many_primes (y : ℕ) :
-    primeCounting (intervalCount y) ≤ (primesTo y).card
+A239430.many_primes (y : ℕ) : (intervalCount y).primeCounting ≤ #(primesTo y)
 ```
 
-- `many_squares` · line 259 · unverified · axioms unavailable
+- `A239430.many_squares` · line 259 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma many_squares {N y : ℕ} (h : N ≤ y) :
-    (intervalCount y).sqrt - (intervalCount N).sqrt ≤ (squaresFrom N y).card
+A239430.many_squares {N y : ℕ} (h : N ≤ y) : (intervalCount y).sqrt - (intervalCount N).sqrt ≤ #(squaresFrom N y)
 ```
 
-- `sum_lower` · line 270 · unverified · axioms unavailable
+- `A239430.sum_lower` · line 270 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem sum_lower {N y B : ℕ} (h : N ≤ y) (hb : 2*y ≤ B) :
-    primeCounting (intervalCount y) *
-     ((intervalCount y).sqrt - (intervalCount N).sqrt) ≤ ∑ n ∈ Ioc N B, a n
+A239430.sum_lower {N y B : ℕ} (h : N ≤ y) (hb : 2 * y ≤ B) :
+  (intervalCount y).primeCounting * ((intervalCount y).sqrt - (intervalCount N).sqrt) ≤ ∑ n ∈ Ioc N B, a n
 ```
 
-- `prime_quantity` · line 295 · unverified · axioms unavailable
+- `A239430.prime_quantity` · line 295 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_quantity {t y : ℕ} (ht : 32 ≤ t) (hy : y < 256 * 4^t)
-    (h : 8 * 4^t ≤ t * intervalCount y) :
-    2 * 4^t ≤ 3 * t^2 * primeCounting (intervalCount y)
+A239430.prime_quantity {t y : ℕ} (ht : 32 ≤ t) (hy : y < 256 * 4 ^ t) (h : 8 * 4 ^ t ≤ t * intervalCount y) :
+  2 * 4 ^ t ≤ 3 * t ^ 2 * (intervalCount y).primeCounting
 ```
 
-- `square_quantity` · line 312 · unverified · axioms unavailable
+- `A239430.square_quantity` · line 312 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma square_quantity {t y : ℕ} (ht : 32 ≤ t) (h : 8 * 4^t ≤ t * intervalCount y) :
-    2^t ≤ t * ((intervalCount y).sqrt - (intervalCount (4^t)).sqrt)
+A239430.square_quantity {t y : ℕ} (ht : 32 ≤ t) (h : 8 * 4 ^ t ≤ t * intervalCount y) :
+  2 ^ t ≤ t * ((intervalCount y).sqrt - (intervalCount (4 ^ t)).sqrt)
 ```
 
-- `average_lower` · line 344 · unverified · axioms unavailable
+- `A239430.average_lower` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem average_lower {t : ℕ} (ht : 32 ≤ t) :
-    2 * 4^t * 2^t ≤ 3*t^3 * ∑ n ∈ Ioc (4^t) (512*4^t), a n
+A239430.average_lower {t : ℕ} (ht : 32 ≤ t) : 2 * 4 ^ t * 2 ^ t ≤ 3 * t ^ 3 * ∑ n ∈ Ioc (4 ^ t) (512 * 4 ^ t), a n
 ```
 
-- `large_count` · line 352 · unverified · axioms unavailable
+- `A239430.large_count` · line 352 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem large_count {t : ℕ} (ht : 32 ≤ t) :
-    ∃ n ∈ Ioc (4^t) (512*4^t), 2^t ≤ 768*t^3 * a n
+A239430.large_count {t : ℕ} (ht : 32 ≤ t) : ∃ n ∈ Ioc (4 ^ t) (512 * 4 ^ t), 2 ^ t ≤ 768 * t ^ 3 * a n
 ```
 
-- `poly_le_exp` · line 365 · unverified · axioms unavailable
+- `A239430.poly_le_exp` · line 365 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma poly_le_exp {t : ℕ} (ht : 16 ≤ t) : t^4 ≤ 2^t
+A239430.poly_le_exp {t : ℕ} (ht : 16 ≤ t) : t ^ 4 ≤ 2 ^ t
 ```
 
-- `arbitrarily_large` · line 375 · unverified · axioms unavailable
+- `A239430.arbitrarily_large` · line 375 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem arbitrarily_large (M : ℕ) : ∃ n, M < n ∧ M < a n
+A239430.arbitrarily_large (M : ℕ) : ∃ n, M < n ∧ M < a n
 ```
 
-- `rise` · line 392 · unverified · axioms unavailable
+- `A239430.rise` · line 392 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rise {n : ℕ} (hn : 0 < n) (h : intervalCount n < intervalCount (n+1)) :
-    (2*n+1).Prime
+A239430.rise {n : ℕ} (hn : 0 < n) (h : intervalCount n < intervalCount (n + 1)) : Nat.Prime (2 * n + 1)
 ```
 
-- `reaches` · line 400 · unverified · axioms unavailable
+- `A239430.reaches` · line 400 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma reaches (v : ℕ) : ∃ t, v+1 ≤ intervalCount t
+A239430.reaches (v : ℕ) : ∃ t, v + 1 ≤ intervalCount t
 ```
 
-- `exitAt_spec` · line 406 · unverified · axioms unavailable
+- `A239430.exitAt_spec` · line 406 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exitAt_spec (v : ℕ) (hv : 2 ≤ v) :
-    2 ≤ exitAt v ∧ intervalCount (exitAt v) = v ∧
-    (intervalCount (exitAt v - 1) = v ∨
-       ((2 * exitAt v - 1).Prime ∧ (2 * exitAt v + 1).Prime))
+A239430.exitAt_spec (v : ℕ) (hv : 2 ≤ v) :
+  2 ≤ exitAt v ∧
+    intervalCount (exitAt v) = v ∧
+      (intervalCount (exitAt v - 1) = v ∨ Nat.Prime (2 * exitAt v - 1) ∧ Nat.Prime (2 * exitAt v + 1))
 ```
 
-- `exit_pair` · line 433 · unverified · axioms unavailable
+- `A239430.exit_pair` · line 433 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem exit_pair {u v : ℕ} (hu : u.Prime) (hv : 2 ≤ v) (hs : IsSquare v)
-    (pu : ¬ ((2 * exitAt u - 1).Prime ∧ (2 * exitAt u + 1).Prime))
-    (pv : ¬ ((2 * exitAt v - 1).Prime ∧ (2 * exitAt v + 1).Prime)) :
-    2 ≤ a (exitAt u + exitAt v - 1)
+A239430.exit_pair {u v : ℕ} (hu : Nat.Prime u) (hv : 2 ≤ v) (hs : IsSquare v)
+  (pu : ¬(Nat.Prime (2 * exitAt u - 1) ∧ Nat.Prime (2 * exitAt u + 1)))
+  (pv : ¬(Nat.Prime (2 * exitAt v - 1) ∧ Nat.Prime (2 * exitAt v + 1))) : 2 ≤ a (exitAt u + exitAt v - 1)
 ```
 
-- `partition_bound` · line 452 · unverified · axioms unavailable
+- `A239430.partition_bound` · line 452 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma partition_bound {N B y : ℕ} (hb : 2*y ≤ B) (T : ℕ) :
-    (primesTo y).card * (squaresFrom N y).card ≤
-      (rich N B T).card * (squaresFrom N y).card + B * T
+A239430.partition_bound {N B y : ℕ} (hb : 2 * y ≤ B) (T : ℕ) :
+  #(primesTo y) * #(squaresFrom N y) ≤ #(rich N B T) * #(squaresFrom N y) + B * T
 ```
 
-- `counts_to_rich` · line 498 · unverified · axioms unavailable
+- `A239430.counts_to_rich` · line 498 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma counts_to_rich {N t K M H T : ℕ} (ht : 0 < t) (hm : 0 < M)
-    (h₁ : 2*N ≤ 3*t^2*K) (h₂ : 1536*t^3*T ≤ t*M)
-    (h₃ : K*M ≤ H*M + 512*N*T) : N ≤ 3*t^2*H
+A239430.counts_to_rich {N t K M H T : ℕ} (ht : 0 < t) (hm : 0 < M) (h₁ : 2 * N ≤ 3 * t ^ 2 * K)
+  (h₂ : 1536 * t ^ 3 * T ≤ t * M) (h₃ : K * M ≤ H * M + 512 * N * T) : N ≤ 3 * t ^ 2 * H
 ```
 
-- `many_large_counts` · line 508 · unverified · axioms unavailable
+- `A239430.many_large_counts` · line 508 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem many_large_counts {t T : ℕ} (ht : 32 ≤ t) (hT : 1536*t^3*T ≤ 2^t) :
-    4^t ≤ 3*t^2 * (rich (4^t) (512*4^t) T).card
+A239430.many_large_counts {t T : ℕ} (ht : 32 ≤ t) (hT : 1536 * t ^ 3 * T ≤ 2 ^ t) :
+  4 ^ t ≤ 3 * t ^ 2 * #(rich (4 ^ t) (512 * 4 ^ t) T)
 ```
 
-- `far_level` · line 520 · unverified · axioms unavailable
+- `A239430.far_level` · line 520 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma far_level (B : ℕ) : ∃ k m, B < k ∧ B < m ∧
-    (intervalCount k).Prime ∧ IsSquare (intervalCount m)
+A239430.far_level (B : ℕ) : ∃ k m, B < k ∧ B < m ∧ Nat.Prime (intervalCount k) ∧ IsSquare (intervalCount m)
 ```
 
-- `last_gap` · line 531 · unverified · axioms unavailable
+- `A239430.last_gap` · line 531 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma last_gap {X : ℕ → Prop} {x s L : ℕ}
-    (hs : X s) (hle : s ≤ x) (h : ∀ j ≤ L, ¬ X (x-j)) :
-    ∃ k, s ≤ k ∧ X k ∧ ∀ i, k < i → i ≤ k+L+1 → ¬ X i
+A239430.last_gap {X : ℕ → Prop} {x s L : ℕ} (hs : X s) (hle : s ≤ x) (h : ∀ j ≤ L, ¬X (x - j)) :
+  ∃ k, s ≤ k ∧ X k ∧ ∀ (i : ℕ), k < i → i ≤ k + L + 1 → ¬X i
 ```
 
-- `simultaneous_gaps` · line 551 · unverified · axioms unavailable
+- `A239430.simultaneous_gaps` · line 551 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem simultaneous_gaps (B L : ℕ) :
-    ∃ k m, B < k ∧ B < m ∧ (intervalCount k).Prime ∧ IsSquare (intervalCount m) ∧
-      (∀ i, k < i → i ≤ k+L+1 → ¬ (intervalCount i).Prime) ∧
-      (∀ j, m < j → j ≤ m+L+1 → ¬ IsSquare (intervalCount j))
+A239430.simultaneous_gaps (B L : ℕ) :
+  ∃ k m,
+    B < k ∧
+      B < m ∧
+        Nat.Prime (intervalCount k) ∧
+          IsSquare (intervalCount m) ∧
+            (∀ (i : ℕ), k < i → i ≤ k + L + 1 → ¬Nat.Prime (intervalCount i)) ∧
+              ∀ (j : ℕ), m < j → j ≤ m + L + 1 → ¬IsSquare (intervalCount j)
 ```
 
-- `changes` · line 566 · unverified · axioms unavailable
+- `A239430.changes` · line 566 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma changes {k : ℕ} (hk : 0 < k) (h : intervalCount k ≠ intervalCount (k+1)) :
-    edgePrime k
+A239430.changes {k : ℕ} (hk : 0 < k) (h : intervalCount k ≠ intervalCount (k + 1)) : edgePrime k
 ```
 
-- `no_bounded_adjustment` · line 580 · unverified · axioms unavailable
+- `A239430.no_bounded_adjustment` · line 580 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem no_bounded_adjustment (B L : ℕ) :
-    ∃ k m, B < k ∧ B < m ∧ edgePair k m ∧
-      ∀ x y : ℕ, k+m ≤ x+y → x+y ≤ k+m+1 →
-        (intervalCount x).Prime → IsSquare (intervalCount y) →
-        (x = k ∧ y = m) ∨ (k+L < x ∧ y+L < m) ∨ (x+L < k ∧ m+L < y)
+A239430.no_bounded_adjustment (B L : ℕ) :
+  ∃ k m,
+    B < k ∧
+      B < m ∧
+        edgePair k m ∧
+          ∀ (x y : ℕ),
+            k + m ≤ x + y →
+              x + y ≤ k + m + 1 →
+                Nat.Prime (intervalCount x) →
+                  IsSquare (intervalCount y) → x = k ∧ y = m ∨ k + L < x ∧ y + L < m ∨ x + L < k ∧ m + L < y
 ```
-
-### [`dyadic.lean`](lean/unverified/dyadic.lean)
-
-**unverified — fails.**
 
-First error
+### [`dyadic.lean`](lean/dyadic.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
-- `lf_eq` · line 31 · unverified · axioms unavailable
+- `A239430.Local.lf_eq` · line 31 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lf_eq {n N : ℕ} (h : n ≤ N) :
-    lf n = ∑ d ∈ Icc 0 N, (↑(n/d) : ℝ) * Λ d
+A239430.Local.lf_eq {n N : ℕ} (h : n ≤ N) : lf n = ∑ d ∈ Icc 0 N, ↑(n / d) * Λ d
 ```
 
-- `wt_bounds` · line 52 · unverified · axioms unavailable
+- `A239430.Local.wt_bounds` · line 52 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma wt_bounds (u : ℕ) : (wt u = 0 ∨ wt u = 1) ∧ (1 ≤ u → u ≤ 5 → wt u = 1)
+A239430.Local.wt_bounds (u : ℕ) : (wt u = 0 ∨ wt u = 1) ∧ (1 ≤ u → u ≤ 5 → wt u = 1)
 ```
 
-- `V_eq` · line 69 · unverified · axioms unavailable
+- `A239430.Local.V_eq` · line 69 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma V_eq (n : ℕ) : V n = ∑ d ∈ Icc 0 n, wt (n/d) * Λ d
+A239430.Local.V_eq (n : ℕ) : V n = ∑ d ∈ Icc 0 n, wt (n / d) * Λ d
 ```
 
-- `psi_V` · line 78 · unverified · axioms unavailable
+- `A239430.Local.psi_V` · line 78 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma psi_V (n : ℕ) :
-    V n ≤ Chebyshev.psi n ∧ Chebyshev.psi n ≤ V n + Chebyshev.psi ↑(n/6 : ℕ)
+A239430.Local.psi_V (n : ℕ) : V n ≤ Chebyshev.psi ↑n ∧ Chebyshev.psi ↑n ≤ V n + Chebyshev.psi ↑(n / 6)
 ```
 
-- `log_diff` · line 102 · unverified · axioms unavailable
+- `A239430.Local.log_diff` · line 102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_diff {x : ℝ} (hx : 0 < x) :
-    x * (Real.log (x+1) - Real.log x) ≤ 1 ∧
-    1 ≤ (x+1) * (Real.log (x+1) - Real.log x)
+A239430.Local.log_diff {x : ℝ} (hx : 0 < x) :
+  x * (Real.log (x + 1) - Real.log x) ≤ 1 ∧ 1 ≤ (x + 1) * (Real.log (x + 1) - Real.log x)
 ```
 
-- `lf_bounds` · line 112 · unverified · axioms unavailable
+- `A239430.Local.lf_bounds` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lf_bounds {n : ℕ} (hn : 1 ≤ n) :
-    1 ≤ lf n - n * Real.log n + n ∧ lf n - n * Real.log n + n ≤ 1 + Real.log n
+A239430.Local.lf_bounds {n : ℕ} (hn : 1 ≤ n) :
+  1 ≤ lf n - ↑n * Real.log ↑n + ↑n ∧ lf n - ↑n * Real.log ↑n + ↑n ≤ 1 + Real.log ↑n
 ```
 
-- `scaled_lf` · line 124 · unverified · axioms unavailable
+- `A239430.Local.scaled_lf` · line 124 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma scaled_lf {s n : ℕ} (hs : 0 < s) (hn : 0 < n) :
-    1 ≤ lf (s*n) - s*n*(Real.log s + Real.log n) + (s:ℝ)*n ∧
-    lf (s*n) - s*n*(Real.log s + Real.log n) + (s:ℝ)*n ≤
-      1 + Real.log s + Real.log n
+A239430.Local.scaled_lf {s n : ℕ} (hs : 0 < s) (hn : 0 < n) :
+  1 ≤ lf (s * n) - ↑s * ↑n * (Real.log ↑s + Real.log ↑n) + ↑s * ↑n ∧
+    lf (s * n) - ↑s * ↑n * (Real.log ↑s + Real.log ↑n) + ↑s * ↑n ≤ 1 + Real.log ↑s + Real.log ↑n
 ```
 
-- `C_bounds` · line 135 · unverified · axioms unavailable
+- `A239430.Local.C_bounds` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma C_bounds : 27.63 < C ∧ C < 27.66
+A239430.Local.C_bounds : 27.63 < C ∧ C < 27.66
 ```
 
-- `V_approx` · line 141 · unverified · axioms unavailable
+- `A239430.Local.V_approx` · line 141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma V_approx {n : ℕ} (hn : 0 < n) :
-    C*n - 20 - 3*Real.log n ≤ V (30*n) ∧ V (30*n) ≤ C*n + 20 + 2*Real.log n
+A239430.Local.V_approx {n : ℕ} (hn : 0 < n) :
+  C * ↑n - 20 - 3 * Real.log ↑n ≤ V (30 * n) ∧ V (30 * n) ≤ C * ↑n + 20 + 2 * Real.log ↑n
 ```
 
-- `log_small` · line 160 · unverified · axioms unavailable
+- `A239430.Local.log_small` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_small {r ε : ℝ} (hr : 0 < r) (he : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop, Real.log n ≤ ε * (n : ℝ)^r
+A239430.Local.log_small {r ε : ℝ} (hr : 0 < r) (he : 0 < ε) : ∀ᶠ (n : ℕ) in atTop, Real.log ↑n ≤ ε * ↑n ^ r
 ```
 
-- `V_bounds` · line 167 · unverified · axioms unavailable
+- `A239430.Local.V_bounds` · line 167 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma V_bounds :
-    ∀ᶠ n : ℕ in atTop,
-      0.9209 * (30*n:ℕ) ≤ V (30*n) ∧ V (30*n) ≤ 0.9221 * (30*n:ℕ)
+A239430.Local.V_bounds : ∀ᶠ (n : ℕ) in atTop, 0.9209 * ↑(30 * n) ≤ V (30 * n) ∧ V (30 * n) ≤ 0.9221 * ↑(30 * n)
 ```
 
-- `mult_top` · line 179 · unverified · axioms unavailable
+- `A239430.Local.mult_top` · line 179 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma mult_top {m : ℕ} (hm : 0 < m) : Tendsto (fun n : ℕ => m*n) atTop atTop
+A239430.Local.mult_top {m : ℕ} (hm : 0 < m) : Tendsto (fun n => m * n) atTop atTop
 ```
 
-- `psi_bounds` · line 183 · unverified · axioms unavailable
+- `A239430.Local.psi_bounds` · line 183 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma psi_bounds :
-    ∀ᶠ n : ℕ in atTop, 0.9209 * (6480*n:ℕ) ≤ Chebyshev.psi (6480*n:ℕ) ∧
-      Chebyshev.psi (6480*n:ℕ) ≤ 1.111 * (6480*n:ℕ)
+A239430.Local.psi_bounds :
+  ∀ᶠ (n : ℕ) in atTop,
+    0.9209 * ↑(6480 * n) ≤ Chebyshev.psi ↑(6480 * n) ∧ Chebyshev.psi ↑(6480 * n) ≤ 1.111 * ↑(6480 * n)
 ```
 
-- `psi_all` · line 208 · unverified · axioms unavailable
+- `A239430.Local.psi_all` · line 208 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma psi_all :
-    ∀ᶠ n : ℕ in atTop, 0.9205 * n ≤ Chebyshev.psi n ∧ Chebyshev.psi n ≤ 1.112 * n
+A239430.Local.psi_all : ∀ᶠ (n : ℕ) in atTop, 0.9205 * ↑n ≤ Chebyshev.psi ↑n ∧ Chebyshev.psi ↑n ≤ 1.112 * ↑n
 ```
 
-- `theta_all` · line 224 · unverified · axioms unavailable
+- `A239430.Local.theta_all` · line 224 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma theta_all :
-    ∀ᶠ n : ℕ in atTop, 0.920 * n ≤ Chebyshev.theta n ∧ Chebyshev.theta n ≤ 1.112 * n
+A239430.Local.theta_all : ∀ᶠ (n : ℕ) in atTop, 0.920 * ↑n ≤ Chebyshev.theta ↑n ∧ Chebyshev.theta ↑n ≤ 1.112 * ↑n
 ```
 
-- `theta_difference` · line 234 · unverified · axioms unavailable
+- `A239430.Local.theta_difference` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma theta_difference {n : ℕ} (hn : 0 < n) :
-    (intervalCount n : ℝ) * Real.log n ≤ Chebyshev.theta (2*n:ℕ) - Chebyshev.theta n ∧
-    Chebyshev.theta (2*n:ℕ) - Chebyshev.theta n ≤
-      (intervalCount n : ℝ) * Real.log (2*n:ℕ)
+A239430.Local.theta_difference {n : ℕ} (hn : 0 < n) :
+  ↑(intervalCount n) * Real.log ↑n ≤ Chebyshev.theta ↑(2 * n) - Chebyshev.theta ↑n ∧
+    Chebyshev.theta ↑(2 * n) - Chebyshev.theta ↑n ≤ ↑(intervalCount n) * Real.log ↑(2 * n)
 ```
 
-- `log_grows` · line 259 · unverified · axioms unavailable
+- `A239430.Local.log_grows` · line 259 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_grows : Tendsto (fun n : ℕ => Real.log n) atTop atTop
+A239430.Local.log_grows : Tendsto (fun n => Real.log ↑n) atTop atTop
 ```
 
-- `F_bounds` · line 262 · unverified · axioms unavailable
+- `A239430.Local.F_bounds` · line 262 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma F_bounds : ∀ᶠ n : ℕ in atTop,
-    0.71 * n ≤ intervalCount n * Real.log n ∧
-    intervalCount n * Real.log n ≤ 1.304 * n
+A239430.Local.F_bounds :
+  ∀ᶠ (n : ℕ) in atTop, 0.71 * ↑n ≤ ↑(intervalCount n) * Real.log ↑n ∧ ↑(intervalCount n) * Real.log ↑n ≤ 1.304 * ↑n
 ```
 
-- `F_separation` · line 276 · unverified · axioms unavailable
+- `A239430.Local.F_separation` · line 276 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma F_separation : ∀ᶠ n : ℕ in atTop, ∀ y : ℕ, 197*n ≤ 100*y → y ≤ 2*n →
-    0.066 * n ≤ ((intervalCount y : ℝ) - intervalCount n) * Real.log n
+A239430.Local.F_separation :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ (y : ℕ), 197 * n ≤ 100 * y → y ≤ 2 * n → 66e-3 * ↑n ≤ (↑(intervalCount y) - ↑(intervalCount n)) * Real.log ↑n
 ```
 
 ### [`exact.lean`](lean/unverified/exact.lean)
 
-**unverified (not standalone, imports `Peak.lean`) — fails, imports an unchecked sibling.**
+**unverified (not standalone, imports `Peak.lean`) — fails.**
 
 First error
 
-> unknown module prefix 'Peak'
+> Unknown identifier `reduce_million`
 
 - `bound_of_target` · line 17 · unverified · axioms unavailable
 
@@ -1898,1782 +1840,1718 @@ theorem exact_reduction :
       (∀ n : ℕ, 1 ≤ n → (a n = 1 ↔ n ∈ ([5, 6, 20] : List ℕ)))) ↔ NeighborBound
 ```
 
-### [`fast.lean`](lean/unverified/fast.lean)
+### [`fast.lean`](lean/fast.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `A239430.pi_step` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `pi_step` · line 27 · unverified · axioms unavailable
-
 ```lean
-lemma pi_step (n : ℕ) : primeCounting (n+1) = primeCounting n + inc (n+1)
+A239430.pi_step (n : ℕ) : (n + 1).primeCounting = n.primeCounting + inc (n + 1)
 ```
 
-- `step` · line 30 · unverified · axioms unavailable
+- `A239430.step` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (n : ℕ) :
-    intervalCount (n+1) + inc (n+1) =
-      intervalCount n + inc (2*n+1) + (if n = 0 then 1 else 0)
+A239430.step (n : ℕ) : intervalCount (n + 1) + inc (n + 1) = intervalCount n + inc (2 * n + 1) + if n = 0 then 1 else 0
 ```
 
-- `rep_mul` · line 56 · unverified · axioms unavailable
+- `A239430.Packed.rep_mul` · line 56 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rep_mul {d : ℕ} (hd : 2 ≤ d) (k : ℕ) :
-    rep d k * (2^d - 1) + 1 = 2^(d*k)
+A239430.Packed.rep_mul {d : ℕ} (hd : 2 ≤ d) (k : ℕ) : Packed.rep d k * (2 ^ d - 1) + 1 = 2 ^ (d * k)
 ```
 
-- `rep_succ` · line 64 · unverified · axioms unavailable
+- `A239430.Packed.rep_succ` · line 64 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rep_succ {d : ℕ} (hd : 2 ≤ d) (k : ℕ) :
-    rep d (k+1) = 1 + 2^d * rep d k
+A239430.Packed.rep_succ {d : ℕ} (hd : 2 ≤ d) (k : ℕ) : Packed.rep d (k + 1) = 1 + 2 ^ d * Packed.rep d k
 ```
 
-- `rep_bit` · line 74 · unverified · axioms unavailable
+- `A239430.Packed.rep_bit` · line 74 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rep_bit {d : ℕ} (hd : 2 ≤ d) (k i : ℕ) (hi : i < d*k) :
-    (rep d k).testBit i = true ↔ d ∣ i
+A239430.Packed.rep_bit {d : ℕ} (hd : 2 ≤ d) (k i : ℕ) (hi : i < d * k) : (Packed.rep d k).testBit i = true ↔ d ∣ i
 ```
 
-- `strike` · line 100 · unverified · axioms unavailable
+- `A239430.Packed.strike` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma strike {d M n : ℕ} (hd : 2 ≤ d) (hn : n ≤ M) :
-    (rep d (M/d) <<< (2*d)).testBit n = true ↔ d ∣ n ∧ d < n
+A239430.Packed.strike {d M n : ℕ} (hd : 2 ≤ d) (hn : n ≤ M) :
+  (Packed.rep d (M / d) <<< (2 * d)).testBit n = true ↔ d ∣ n ∧ d < n
 ```
 
-- `sieve_iff` · line 118 · unverified · axioms unavailable
+- `A239430.Packed.sieve_iff` · line 118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sieve_iff {M n : ℕ} (hn : n ≤ M) (k : ℕ) :
-    (sieve M k).testBit n = true ↔
-      n < 2 ∨ ∃ d, 2 ≤ d ∧ d ≤ k+1 ∧ d ∣ n ∧ d < n
+A239430.Packed.sieve_iff {M n : ℕ} (hn : n ≤ M) (k : ℕ) :
+  (Packed.sieve M k).testBit n = true ↔ n < 2 ∨ ∃ d, 2 ≤ d ∧ d ≤ k + 1 ∧ d ∣ n ∧ d < n
 ```
 
-- `sieve_spec` · line 140 · unverified · axioms unavailable
+- `A239430.Packed.sieve_spec` · line 140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sieve_spec {M k n : ℕ} (hM : M < (k+2)^2) (hn : n ≤ M) :
-    (sieve M k).testBit n = true ↔ ¬ n.Prime
+A239430.Packed.sieve_spec {M k n : ℕ} (hM : M < (k + 2) ^ 2) (hn : n ≤ M) :
+  (Packed.sieve M k).testBit n = true ↔ ¬Nat.Prime n
 ```
 
-- `bit_cut` · line 174 · unverified · axioms unavailable
+- `A239430.Packed.bit_cut` · line 174 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma bit_cut {s b h i : ℕ} (hi : i < h) :
-    bit (cut s b h) i = 1 ↔ s.testBit (b+i) = true
+A239430.Packed.bit_cut {s b h i : ℕ} (hi : i < h) : Packed.bit (Packed.cut s b h) i = 1 ↔ s.testBit (b + i) = true
 ```
 
-- `bit_inc` · line 183 · unverified · axioms unavailable
+- `A239430.Packed.bit_inc` · line 183 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bit_inc {M k b h i : ℕ} (hM : M < (k+2)^2)
-    (hi : i < h) (hb : b+i ≤ M) :
-    bit (cut (sieve M k) b h) i + inc (b+i) = 1
+A239430.Packed.bit_inc {M k b h i : ℕ} (hM : M < (k + 2) ^ 2) (hi : i < h) (hb : b + i ≤ M) :
+  Packed.bit (Packed.cut (Packed.sieve M k) b h) i + inc (b + i) = 1
 ```
 
-- `step_bounds` · line 200 · unverified · axioms unavailable
+- `A239430.Packed.step_bounds` · line 200 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step_bounds (n : ℕ) :
-    intervalCount (n+1) ≤ intervalCount n + 1 ∧
-    intervalCount n ≤ intervalCount (n+1) + 1
+A239430.Packed.step_bounds (n : ℕ) :
+  intervalCount (n + 1) ≤ intervalCount n + 1 ∧ intervalCount n ≤ intervalCount (n + 1) + 1
 ```
 
-- `lipschitz` · line 210 · unverified · axioms unavailable
+- `A239430.Packed.lipschitz` · line 210 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lipschitz {x y : ℕ} (h : x ≤ y) :
-    intervalCount y + x ≤ intervalCount x + y ∧
-    intervalCount x + x ≤ intervalCount y + y
+A239430.Packed.lipschitz {x y : ℕ} (h : x ≤ y) :
+  intervalCount y + x ≤ intervalCount x + y ∧ intervalCount x + x ≤ intervalCount y + y
 ```
 
-- `sweep_step` · line 220 · unverified · axioms unavailable
+- `A239430.Packed.sweep_step` · line 220 · verified · axioms `propext`
 
 ```lean
-lemma sweep_step (p q r l v j : ℕ) :
-    sweep p q r l v (j+1) =
-      let a
+A239430.Packed.sweep_step (p q r l v j : ℕ) :
+  Packed.sweep p q r l v (j + 1) =
+    have a := Packed.sweep p q r l v j;
+    have f := a.1 + Packed.bit p (j + 1) - Packed.bit q (2 * j + 1);
+    (f, a.2 ||| (1 - Packed.bit r (f - l)) <<< j)
 ```
 
-- `advance_packed` · line 226 · unverified · axioms unavailable
+- `A239430.Packed.advance_packed` · line 226 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma advance_packed {M k b h j : ℕ} (hM : M < (k+2)^2)
-    (hb : 0 < b) (hmax : 2*(b+h) ≤ M) (hj : j < h) :
-    intervalCount (b+j) + bit (cut (sieve M k) b (h+1)) (j+1)
-      - bit (cut (sieve M k) (2*b) (2*h+1)) (2*j+1) = intervalCount (b+(j+1))
+A239430.Packed.advance_packed {M k b h j : ℕ} (hM : M < (k + 2) ^ 2) (hb : 0 < b) (hmax : 2 * (b + h) ≤ M)
+  (hj : j < h) :
+  intervalCount (b + j) + Packed.bit (Packed.cut (Packed.sieve M k) b (h + 1)) (j + 1) -
+      Packed.bit (Packed.cut (Packed.sieve M k) (2 * b) (2 * h + 1)) (2 * j + 1) =
+    intervalCount (b + (j + 1))
 ```
 
-- `packed_prime` · line 237 · unverified · axioms unavailable
+- `A239430.Packed.packed_prime` · line 237 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma packed_prime {M k b h j : ℕ} (hM : M < (k+2)^2)
-    (hmax : 2*(b+h) ≤ M) (hj : j < h) :
-    let f
+A239430.Packed.packed_prime {M k b h j : ℕ} (hM : M < (k + 2) ^ 2) (hmax : 2 * (b + h) ≤ M) (hj : j < h) :
+  have f := intervalCount (b + (j + 1));
+  have l := intervalCount b - h;
+  1 - Packed.bit (Packed.cut (Packed.sieve M k) l (2 * h + 1)) (f - l) = inc f
 ```
 
-- `sweep_spec` · line 257 · unverified · axioms unavailable
+- `A239430.Packed.sweep_spec` · line 257 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sweep_spec {M k b h j : ℕ} (hM : M < (k+2)^2)
-    (hb : 0 < b) (hmax : 2*(b+h) ≤ M) (hj : j ≤ h) :
-    let s
+A239430.Packed.sweep_spec {M k b h j : ℕ} (hM : M < (k + 2) ^ 2) (hb : 0 < b) (hmax : 2 * (b + h) ≤ M) (hj : j ≤ h) :
+  have s := Packed.sieve M k;
+  have l := intervalCount b - h;
+  Packed.ValidBlock b j
+    (Packed.sweep (Packed.cut s b (h + 1)) (Packed.cut s (2 * b) (2 * h + 1)) (Packed.cut s l (2 * h + 1)) l
+      (intervalCount b) j)
 ```
 
-- `many_spec` · line 294 · unverified · axioms unavailable
+- `A239430.Packed.many_spec` · line 294 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma many_spec {M k b h j : ℕ} (hM : M < (k+2)^2)
-    (hb : 0 < b) (hmax : 2*(b+j*h) ≤ M) :
-    ValidBlock b (j*h) (many (sieve M k) h b (intervalCount b) j)
+A239430.Packed.many_spec {M k b h j : ℕ} (hM : M < (k + 2) ^ 2) (hb : 0 < b) (hmax : 2 * (b + j * h) ≤ M) :
+  Packed.ValidBlock b (j * h) (Packed.many (Packed.sieve M k) h b (intervalCount b) j)
 ```
 
-- `valid_mask` · line 320 · unverified · axioms unavailable
+- `A239430.Packed.valid_mask` · line 320 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma valid_mask {M j k h : ℕ} (hM : M < (k+2)^2)
-    (hmax : 2*(1+j*h) ≤ M) (n : ℕ)
-    (hn : ((many (sieve M k) h 1 1 j).2 <<< 2).testBit n = true) :
-    0 < n ∧ (intervalCount n).Prime
+A239430.Packed.valid_mask {M j k h : ℕ} (hM : M < (k + 2) ^ 2) (hmax : 2 * (1 + j * h) ≤ M) (n : ℕ)
+  (hn : ((Packed.many (Packed.sieve M k) h 1 1 j).2 <<< 2).testBit n = true) : 0 < n ∧ Nat.Prime (intervalCount n)
 ```
 
-- `bit_iff` · line 349 · unverified · axioms unavailable
+- `A239430.Packed.bit_iff` · line 349 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma bit_iff (s i : ℕ) : bit s i = 1 ↔ s.testBit i = true
+A239430.Packed.bit_iff (s i : ℕ) : Packed.bit s i = 1 ↔ s.testBit i = true
 ```
 
-- `sieve_inc` · line 354 · unverified · axioms unavailable
+- `A239430.Packed.sieve_inc` · line 354 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sieve_inc {M k i : ℕ} (hM : M < (k+2)^2) (hi : i ≤ M) :
-    bit (sieve M k) i + inc i = 1
+A239430.Packed.sieve_inc {M k i : ℕ} (hM : M < (k + 2) ^ 2) (hi : i ≤ M) : Packed.bit (Packed.sieve M k) i + inc i = 1
 ```
 
-- `sqB_spec` · line 369 · unverified · axioms unavailable
+- `A239430.Packed.sqB_spec` · line 369 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma sqB_spec {r i : ℕ} (hi : bit (sqB r) i = 1) : IsSquare i
+A239430.Packed.sqB_spec {r i : ℕ} (hi : Packed.bit (Packed.sqB r) i = 1) : IsSquare i
 ```
 
-- `nextF` · line 378 · unverified · axioms unavailable
+- `A239430.Packed.nextF` · line 378 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma nextF {M k j : ℕ} (hM : M < (k+2)^2) (hj : 2*j+3 ≤ M) :
-    intervalCount (j+1) + bit (sieve M k) (j+2) - bit (sieve M k) (2*j+3) =
-      intervalCount (j+2)
+A239430.Packed.nextF {M k j : ℕ} (hM : M < (k + 2) ^ 2) (hj : 2 * j + 3 ≤ M) :
+  intervalCount (j + 1) + Packed.bit (Packed.sieve M k) (j + 2) - Packed.bit (Packed.sieve M k) (2 * j + 3) =
+    intervalCount (j + 2)
 ```
 
-- `two_of_pairs` · line 391 · unverified · axioms unavailable
+- `A239430.Packed.two_of_pairs` · line 391 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_of_pairs {n t u k l : ℕ} (hk : pairAt n t k) (hl : pairAt n u l) (hne : k ≠ l) :
-    2 ≤ a n
+A239430.Packed.two_of_pairs {n t u k l : ℕ} (hk : Packed.pairAt n t k) (hl : Packed.pairAt n u l) (hne : k ≠ l) :
+  2 ≤ a n
 ```
 
-- `one_row` · line 398 · unverified · axioms unavailable
+- `A239430.Packed.one_row` · line 398 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma one_row {X n m : ℕ} (hX : ∀ k, X.testBit k = true → 0 < k ∧ (intervalCount k).Prime)
-    (hm : 0 < m) (hs : IsSquare (intervalCount m)) (h : (X <<< m).testBit n = true) :
-    ∃ k, pairAt n m k ∧ n-k = m
+A239430.Packed.one_row {X n m : ℕ} (hX : ∀ (k : ℕ), X.testBit k = true → 0 < k ∧ Nat.Prime (intervalCount k))
+  (hm : 0 < m) (hs : IsSquare (intervalCount m)) (h : (X <<< m).testBit n = true) : ∃ k, Packed.pairAt n m k ∧ n - k = m
 ```
 
-- `rows_step` · line 407 · unverified · axioms unavailable
+- `A239430.Packed.rows_step` · line 407 · verified · axioms `propext`
 
 ```lean
-lemma rows_step (X s Q j : ℕ) :
-    rows X s Q (j+1) =
-      let a
+A239430.Packed.rows_step (X s Q j : ℕ) :
+  Packed.rows X s Q (j + 1) =
+    have a := Packed.rows X s Q j;
+    have f := a.1 + Packed.bit s (j + 2) - Packed.bit s (2 * j + 3);
+    have y := X <<< (j + 2);
+    (f, if (Packed.bit Q f == 1) = true then (a.2.1 ||| y, a.2.2 ||| a.2.1 &&& y) else a.2)
 ```
 
-- `rows_spec` · line 414 · unverified · axioms unavailable
+- `A239430.Packed.rows_spec` · line 414 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rows_spec {M k r X j : ℕ} (hM : M < (k+2)^2) (hj : 2*j+1 ≤ M)
-    (hX : ∀ i, X.testBit i = true → 0 < i ∧ (intervalCount i).Prime) :
-    let z
+A239430.Packed.rows_spec {M k r X j : ℕ} (hM : M < (k + 2) ^ 2) (hj : 2 * j + 1 ≤ M)
+  (hX : ∀ (i : ℕ), X.testBit i = true → 0 < i ∧ Nat.Prime (intervalCount i)) :
+  have z := Packed.rows X (Packed.sieve M k) (Packed.sqB r) j;
+  z.1 = intervalCount (j + 1) ∧
+    (∀ (n : ℕ), z.2.1.testBit n = true → ∃ i, Packed.pairAt n (j + 1) i) ∧
+      ∀ (n : ℕ), z.2.2.testBit n = true → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `full_spec` · line 453 · unverified · axioms unavailable
+- `A239430.Packed.full_spec` · line 453 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma full_spec {M k h j : ℕ} (hm : M < (k+2)^2) (hmax : 2*(1+j*h) ≤ M)
-    (n : ℕ) (hn : (full M k h j).testBit n = true) : 2 ≤ a n
+A239430.Packed.full_spec {M k h j : ℕ} (hm : M < (k + 2) ^ 2) (hmax : 2 * (1 + j * h) ≤ M) (n : ℕ)
+  (hn : (Packed.full M k h j).testBit n = true) : 2 ≤ a n
 ```
 
-- `getMask` · line 458 · unverified · axioms unavailable
+- `A239430.Packed.getMask` · line 458 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma getMask {z n b : ℕ} (hl : 21 ≤ n) (hu : n-21 < b)
-    (eq : (z >>> 21) % 2 ^ b = 2 ^ b - 1) : z.testBit n = true
+A239430.Packed.getMask {z n b : ℕ} (hl : 21 ≤ n) (hu : n - 21 < b) (eq : z >>> 21 % 2 ^ b = 2 ^ b - 1) :
+  z.testBit n = true
 ```
 
-- `certify` · line 466 · unverified · axioms unavailable
+- `A239430.Packed.certify` · line 466 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma certify {M k h j b n : ℕ} (hm : M < (k+2)^2) (hmax : 2*(1+j*h) ≤ M)
-    (hc : (full M k h j >>> 21) % (1 <<< b) = (1 <<< b) - 1)
-    (hl : 21 ≤ n) (hu : n-21 < b) : 2 ≤ a n
+A239430.Packed.certify {M k h j b n : ℕ} (hm : M < (k + 2) ^ 2) (hmax : 2 * (1 + j * h) ≤ M)
+  (hc : Packed.full M k h j >>> 21 % 1 <<< b = 1 <<< b - 1) (hl : 21 ≤ n) (hu : n - 21 < b) : 2 ≤ a n
 ```
 
-- `certifiedPrime` · line 472 · unverified · axioms unavailable
+- `A239430.Packed.certifiedPrime` · line 472 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma certifiedPrime {M k h j n : ℕ} (hm : M < (k+2)^2) (hmax : 2*(1+j*h) ≤ M)
-    (hc : (Pmask M k h j).testBit n = true) : (intervalCount n).Prime
+A239430.Packed.certifiedPrime {M k h j n : ℕ} (hm : M < (k + 2) ^ 2) (hmax : 2 * (1 + j * h) ≤ M)
+  (hc : (Packed.Pmask M k h j).testBit n = true) : Nat.Prime (intervalCount n)
 ```
 
-- `huge` · line 478 · unverified · axioms unavailable
+- `A239430.Packed.huge` · line 478 · verified · axioms `propext`
 
 ```lean
-theorem huge :
-    ((full 2000010 1414 1000 1000 >>> 21) % (1 <<< 999980)) = (1 <<< 999980) - 1 ∧
-    (Pmask 2000010 1414 1000 1000).testBit 999865 = true ∧
-    (Pmask 2000010 1414 1000 1000).testBit 999860 = true
+A239430.Packed.huge :
+  Packed.full 2000010 1414 1000 1000 >>> 21 % 1 <<< 999980 = 1 <<< 999980 - 1 ∧
+    (Packed.Pmask 2000010 1414 1000 1000).testBit 999865 = true ∧
+      (Packed.Pmask 2000010 1414 1000 1000).testBit 999860 = true
 ```
 
-- `million` · line 484 · unverified · axioms unavailable
+- `A239430.Packed.million` · line 484 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem million {n : ℕ} (hl : 21 ≤ n) (hu : n ≤ 1000000) : 2 ≤ a n
+A239430.Packed.million {n : ℕ} (hl : 21 ≤ n) (hu : n ≤ 1000000) : 2 ≤ a n
 ```
 
-- `basePrime` · line 488 · unverified · axioms unavailable
+- `A239430.Packed.basePrime` · line 488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma basePrime {n : ℕ} (hc : (Pmask 2000010 1414 1000 1000).testBit n = true) :
-    (intervalCount n).Prime
+A239430.Packed.basePrime {n : ℕ} (hc : (Packed.Pmask 2000010 1414 1000 1000).testBit n = true) :
+  Nat.Prime (intervalCount n)
 ```
-
-### [`headtest.lean`](lean/unverified/headtest.lean)
-
-**unverified — fails.**
 
-First error
+### [`headtest.lean`](lean/headtest.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
-- `pi_step` · line 28 · unverified · axioms unavailable
+- `A239430.pi_step` · line 28 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_step (n : ℕ) : primeCounting (n+1) = primeCounting n + inc (n+1)
+A239430.pi_step (n : ℕ) : (n + 1).primeCounting = n.primeCounting + A239430.inc (n + 1)
 ```
 
-- `step` · line 31 · unverified · axioms unavailable
+- `A239430.step` · line 31 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (n : ℕ) :
-    intervalCount (n+1) + inc (n+1) =
-      intervalCount n + inc (2*n+1) + (if n = 0 then 1 else 0)
+A239430.step (n : ℕ) :
+  intervalCount (n + 1) + A239430.inc (n + 1) = intervalCount n + A239430.inc (2 * n + 1) + if n = 0 then 1 else 0
 ```
 
-- `rep_mul` · line 58 · unverified · axioms unavailable
+- `A239430.Packed.rep_mul` · line 58 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rep_mul {d : ℕ} (hd : 2 ≤ d) (k : ℕ) :
-    rep d k * (2^d - 1) + 1 = 2^(d*k)
+A239430.Packed.rep_mul {d : ℕ} (hd : 2 ≤ d) (k : ℕ) : A239430.Packed.rep d k * (2 ^ d - 1) + 1 = 2 ^ (d * k)
 ```
 
-- `rep_succ` · line 66 · unverified · axioms unavailable
+- `A239430.Packed.rep_succ` · line 66 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rep_succ {d : ℕ} (hd : 2 ≤ d) (k : ℕ) :
-    rep d (k+1) = 1 + 2^d * rep d k
+A239430.Packed.rep_succ {d : ℕ} (hd : 2 ≤ d) (k : ℕ) : A239430.Packed.rep d (k + 1) = 1 + 2 ^ d * A239430.Packed.rep d k
 ```
 
-- `rep_bit` · line 75 · unverified · axioms unavailable
+- `A239430.Packed.rep_bit` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rep_bit {d : ℕ} (hd : 2 ≤ d) (k i : ℕ) (hi : i < d*k) :
-    (rep d k).testBit i = true ↔ d ∣ i
+A239430.Packed.rep_bit {d : ℕ} (hd : 2 ≤ d) (k i : ℕ) (hi : i < d * k) :
+  (A239430.Packed.rep d k).testBit i = true ↔ d ∣ i
 ```
 
-- `strike` · line 99 · unverified · axioms unavailable
+- `A239430.Packed.strike` · line 99 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma strike {d M n : ℕ} (hd : 2 ≤ d) (hn : n ≤ M) :
-    (rep d (M/d) <<< (2*d)).testBit n = true ↔ d ∣ n ∧ d < n
+A239430.Packed.strike {d M n : ℕ} (hd : 2 ≤ d) (hn : n ≤ M) :
+  (A239430.Packed.rep d (M / d) <<< (2 * d)).testBit n = true ↔ d ∣ n ∧ d < n
 ```
 
-- `sieve_iff` · line 116 · unverified · axioms unavailable
+- `A239430.Packed.sieve_iff` · line 116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sieve_iff {M n : ℕ} (hn : n ≤ M) (k : ℕ) :
-    (sieve M k).testBit n = true ↔
-      n < 2 ∨ ∃ d, 2 ≤ d ∧ d ≤ k+1 ∧ d ∣ n ∧ d < n
+A239430.Packed.sieve_iff {M n : ℕ} (hn : n ≤ M) (k : ℕ) :
+  (A239430.Packed.sieve M k).testBit n = true ↔ n < 2 ∨ ∃ d, 2 ≤ d ∧ d ≤ k + 1 ∧ d ∣ n ∧ d < n
 ```
 
-- `sieve_spec` · line 138 · unverified · axioms unavailable
+- `A239430.Packed.sieve_spec` · line 138 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sieve_spec {M k n : ℕ} (hM : M < (k+2)^2) (hn : n ≤ M) :
-    (sieve M k).testBit n = true ↔ ¬ n.Prime
+A239430.Packed.sieve_spec {M k n : ℕ} (hM : M < (k + 2) ^ 2) (hn : n ≤ M) :
+  (A239430.Packed.sieve M k).testBit n = true ↔ ¬Nat.Prime n
 ```
 
-- `bit_cut` · line 172 · unverified · axioms unavailable
+- `A239430.Packed.bit_cut` · line 172 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma bit_cut {s b h i : ℕ} (hi : i < h) :
-    bit (cut s b h) i = 1 ↔ s.testBit (b+i) = true
+A239430.Packed.bit_cut {s b h i : ℕ} (hi : i < h) :
+  A239430.Packed.bit (A239430.Packed.cut s b h) i = 1 ↔ s.testBit (b + i) = true
 ```
 
-- `bit_inc` · line 181 · unverified · axioms unavailable
+- `A239430.Packed.bit_inc` · line 181 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma bit_inc {M k b h i : ℕ} (hM : M < (k+2)^2)
-    (hi : i < h) (hb : b+i ≤ M) :
-    bit (cut (sieve M k) b h) i + inc (b+i) = 1
+A239430.Packed.bit_inc {M k b h i : ℕ} (hM : M < (k + 2) ^ 2) (hi : i < h) (hb : b + i ≤ M) :
+  A239430.Packed.bit (A239430.Packed.cut (A239430.Packed.sieve M k) b h) i + A239430.inc (b + i) = 1
 ```
 
-- `step_bounds` · line 198 · unverified · axioms unavailable
+- `A239430.Packed.step_bounds` · line 198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step_bounds (n : ℕ) :
-    intervalCount (n+1) ≤ intervalCount n + 1 ∧
-    intervalCount n ≤ intervalCount (n+1) + 1
+A239430.Packed.step_bounds (n : ℕ) :
+  intervalCount (n + 1) ≤ intervalCount n + 1 ∧ intervalCount n ≤ intervalCount (n + 1) + 1
 ```
 
-- `lipschitz` · line 208 · unverified · axioms unavailable
+- `A239430.Packed.lipschitz` · line 208 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lipschitz {x y : ℕ} (h : x ≤ y) :
-    intervalCount y + x ≤ intervalCount x + y ∧
-    intervalCount x + x ≤ intervalCount y + y
+A239430.Packed.lipschitz {x y : ℕ} (h : x ≤ y) :
+  intervalCount y + x ≤ intervalCount x + y ∧ intervalCount x + x ≤ intervalCount y + y
 ```
 
-- `sweep_step` · line 217 · unverified · axioms unavailable
+- `A239430.Packed.sweep_step` · line 217 · verified · axioms `propext`
 
 ```lean
-lemma sweep_step (p q r l v j : ℕ) :
-    sweep p q r l v (j+1) =
-      let a
+A239430.Packed.sweep_step (p q r l v j : ℕ) :
+  A239430.Packed.sweep p q r l v (j + 1) =
+    have a := A239430.Packed.sweep p q r l v j;
+    have f := a.1 + A239430.Packed.bit p (j + 1) - A239430.Packed.bit q (2 * j + 1);
+    (f, a.2 ||| (1 - A239430.Packed.bit r (f - l)) <<< j)
 ```
 
-- `advance_packed` · line 223 · unverified · axioms unavailable
+- `A239430.Packed.advance_packed` · line 223 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma advance_packed {M k b h j : ℕ} (hM : M < (k+2)^2)
-    (hb : 0 < b) (hmax : 2*(b+h) ≤ M) (hj : j < h) :
-    intervalCount (b+j) + bit (cut (sieve M k) b (h+1)) (j+1)
-      - bit (cut (sieve M k) (2*b) (2*h+1)) (2*j+1) = intervalCount (b+(j+1))
+A239430.Packed.advance_packed {M k b h j : ℕ} (hM : M < (k + 2) ^ 2) (hb : 0 < b) (hmax : 2 * (b + h) ≤ M)
+  (hj : j < h) :
+  intervalCount (b + j) + A239430.Packed.bit (A239430.Packed.cut (A239430.Packed.sieve M k) b (h + 1)) (j + 1) -
+      A239430.Packed.bit (A239430.Packed.cut (A239430.Packed.sieve M k) (2 * b) (2 * h + 1)) (2 * j + 1) =
+    intervalCount (b + (j + 1))
 ```
 
-- `packed_prime` · line 233 · unverified · axioms unavailable
+- `A239430.Packed.packed_prime` · line 233 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma packed_prime {M k b h j : ℕ} (hM : M < (k+2)^2)
-    (hmax : 2*(b+h) ≤ M) (hj : j < h) :
-    let f
+A239430.Packed.packed_prime {M k b h j : ℕ} (hM : M < (k + 2) ^ 2) (hmax : 2 * (b + h) ≤ M) (hj : j < h) :
+  have f := intervalCount (b + (j + 1));
+  have l := intervalCount b - h;
+  1 - A239430.Packed.bit (A239430.Packed.cut (A239430.Packed.sieve M k) l (2 * h + 1)) (f - l) = A239430.inc f
 ```
 
-- `sweep_spec` · line 252 · unverified · axioms unavailable
+- `A239430.Packed.sweep_spec` · line 252 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sweep_spec {M k b h j : ℕ} (hM : M < (k+2)^2)
-    (hb : 0 < b) (hmax : 2*(b+h) ≤ M) (hj : j ≤ h) :
-    let s
+A239430.Packed.sweep_spec {M k b h j : ℕ} (hM : M < (k + 2) ^ 2) (hb : 0 < b) (hmax : 2 * (b + h) ≤ M) (hj : j ≤ h) :
+  have s := A239430.Packed.sieve M k;
+  have l := intervalCount b - h;
+  A239430.Packed.ValidBlock b j
+    (A239430.Packed.sweep (A239430.Packed.cut s b (h + 1)) (A239430.Packed.cut s (2 * b) (2 * h + 1))
+      (A239430.Packed.cut s l (2 * h + 1)) l (intervalCount b) j)
 ```
 
-- `many_spec` · line 288 · unverified · axioms unavailable
+- `A239430.Packed.many_spec` · line 288 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma many_spec {M k b h j : ℕ} (hM : M < (k+2)^2)
-    (hb : 0 < b) (hmax : 2*(b+j*h) ≤ M) :
-    ValidBlock b (j*h) (many (sieve M k) h b (intervalCount b) j)
+A239430.Packed.many_spec {M k b h j : ℕ} (hM : M < (k + 2) ^ 2) (hb : 0 < b) (hmax : 2 * (b + j * h) ≤ M) :
+  A239430.Packed.ValidBlock b (j * h) (A239430.Packed.many (A239430.Packed.sieve M k) h b (intervalCount b) j)
 ```
 
-- `valid_mask` · line 312 · unverified · axioms unavailable
+- `A239430.Packed.valid_mask` · line 312 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma valid_mask {M j k h : ℕ} (hM : M < (k+2)^2)
-    (hmax : 2*(1+j*h) ≤ M) (n : ℕ)
-    (hn : ((many (sieve M k) h 1 1 j).2 <<< 2).testBit n = true) :
-    0 < n ∧ (intervalCount n).Prime
+A239430.Packed.valid_mask {M j k h : ℕ} (hM : M < (k + 2) ^ 2) (hmax : 2 * (1 + j * h) ≤ M) (n : ℕ)
+  (hn : ((A239430.Packed.many (A239430.Packed.sieve M k) h 1 1 j).2 <<< 2).testBit n = true) :
+  0 < n ∧ Nat.Prime (intervalCount n)
 ```
 
-- `bit_iff` · line 341 · unverified · axioms unavailable
+- `A239430.Packed.bit_iff` · line 341 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma bit_iff (s i : ℕ) : bit s i = 1 ↔ s.testBit i = true
+A239430.Packed.bit_iff (s i : ℕ) : A239430.Packed.bit s i = 1 ↔ s.testBit i = true
 ```
 
-- `sieve_inc` · line 346 · unverified · axioms unavailable
+- `A239430.Packed.sieve_inc` · line 346 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sieve_inc {M k i : ℕ} (hM : M < (k+2)^2) (hi : i ≤ M) :
-    bit (sieve M k) i + inc i = 1
+A239430.Packed.sieve_inc {M k i : ℕ} (hM : M < (k + 2) ^ 2) (hi : i ≤ M) :
+  A239430.Packed.bit (A239430.Packed.sieve M k) i + A239430.inc i = 1
 ```
 
-- `sqB_spec` · line 361 · unverified · axioms unavailable
+- `A239430.Packed.sqB_spec` · line 361 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma sqB_spec {r i : ℕ} (hi : bit (sqB r) i = 1) : IsSquare i
+A239430.Packed.sqB_spec {r i : ℕ} (hi : A239430.Packed.bit (A239430.Packed.sqB r) i = 1) : IsSquare i
 ```
 
-- `nextF` · line 370 · unverified · axioms unavailable
+- `A239430.Packed.nextF` · line 370 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma nextF {M k j : ℕ} (hM : M < (k+2)^2) (hj : 2*j+3 ≤ M) :
-    intervalCount (j+1) + bit (sieve M k) (j+2) - bit (sieve M k) (2*j+3) =
-      intervalCount (j+2)
+A239430.Packed.nextF {M k j : ℕ} (hM : M < (k + 2) ^ 2) (hj : 2 * j + 3 ≤ M) :
+  intervalCount (j + 1) + A239430.Packed.bit (A239430.Packed.sieve M k) (j + 2) -
+      A239430.Packed.bit (A239430.Packed.sieve M k) (2 * j + 3) =
+    intervalCount (j + 2)
 ```
 
-- `two_of_pairs` · line 383 · unverified · axioms unavailable
+- `A239430.Packed.two_of_pairs` · line 383 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_of_pairs {n t u k l : ℕ} (hk : pairAt n t k) (hl : pairAt n u l) (hne : k ≠ l) :
-    2 ≤ a n
+A239430.Packed.two_of_pairs {n t u k l : ℕ} (hk : A239430.Packed.pairAt n t k) (hl : A239430.Packed.pairAt n u l)
+  (hne : k ≠ l) : 2 ≤ a n
 ```
 
-- `one_row` · line 389 · unverified · axioms unavailable
+- `A239430.Packed.one_row` · line 389 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma one_row {X n m : ℕ} (hX : ∀ k, X.testBit k = true → 0 < k ∧ (intervalCount k).Prime)
-    (hm : 0 < m) (hs : IsSquare (intervalCount m)) (h : (X <<< m).testBit n = true) :
-    ∃ k, pairAt n m k ∧ n-k = m
+A239430.Packed.one_row {X n m : ℕ} (hX : ∀ (k : ℕ), X.testBit k = true → 0 < k ∧ Nat.Prime (intervalCount k))
+  (hm : 0 < m) (hs : IsSquare (intervalCount m)) (h : (X <<< m).testBit n = true) :
+  ∃ k, A239430.Packed.pairAt n m k ∧ n - k = m
 ```
 
-- `rows_step` · line 398 · unverified · axioms unavailable
+- `A239430.Packed.rows_step` · line 398 · verified · axioms `propext`
 
 ```lean
-lemma rows_step (X s Q j : ℕ) :
-    rows X s Q (j+1) =
-      let a
+A239430.Packed.rows_step (X s Q j : ℕ) :
+  A239430.Packed.rows X s Q (j + 1) =
+    have a := A239430.Packed.rows X s Q j;
+    have f := a.1 + A239430.Packed.bit s (j + 2) - A239430.Packed.bit s (2 * j + 3);
+    have y := X <<< (j + 2);
+    (f, if (A239430.Packed.bit Q f == 1) = true then (a.2.1 ||| y, a.2.2 ||| a.2.1 &&& y) else a.2)
 ```
 
-- `rows_spec` · line 405 · unverified · axioms unavailable
+- `A239430.Packed.rows_spec` · line 405 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rows_spec {M k r X j : ℕ} (hM : M < (k+2)^2) (hj : 2*j+1 ≤ M)
-    (hX : ∀ i, X.testBit i = true → 0 < i ∧ (intervalCount i).Prime) :
-    let z
+A239430.Packed.rows_spec {M k r X j : ℕ} (hM : M < (k + 2) ^ 2) (hj : 2 * j + 1 ≤ M)
+  (hX : ∀ (i : ℕ), X.testBit i = true → 0 < i ∧ Nat.Prime (intervalCount i)) :
+  have z := A239430.Packed.rows X (A239430.Packed.sieve M k) (A239430.Packed.sqB r) j;
+  z.1 = intervalCount (j + 1) ∧
+    (∀ (n : ℕ), z.2.1.testBit n = true → ∃ i, A239430.Packed.pairAt n (j + 1) i) ∧
+      ∀ (n : ℕ), z.2.2.testBit n = true → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `full_spec` · line 443 · unverified · axioms unavailable
+- `A239430.Packed.full_spec` · line 443 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma full_spec {M k h j : ℕ} (hm : M < (k+2)^2) (hmax : 2*(1+j*h) ≤ M)
-    (n : ℕ) (hn : (full M k h j).testBit n = true) : 2 ≤ a n
+A239430.Packed.full_spec {M k h j : ℕ} (hm : M < (k + 2) ^ 2) (hmax : 2 * (1 + j * h) ≤ M) (n : ℕ)
+  (hn : (A239430.Packed.full M k h j).testBit n = true) : 2 ≤ a n
 ```
 
-- `getMask` · line 448 · unverified · axioms unavailable
+- `A239430.Packed.getMask` · line 448 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma getMask {z n b : ℕ} (hl : 21 ≤ n) (hu : n-21 < b)
-    (eq : (z >>> 21) % 2 ^ b = 2 ^ b - 1) : z.testBit n = true
+A239430.Packed.getMask {z n b : ℕ} (hl : 21 ≤ n) (hu : n - 21 < b) (eq : z >>> 21 % 2 ^ b = 2 ^ b - 1) :
+  z.testBit n = true
 ```
 
-- `certify` · line 456 · unverified · axioms unavailable
+- `A239430.Packed.certify` · line 456 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma certify {M k h j b n : ℕ} (hm : M < (k+2)^2) (hmax : 2*(1+j*h) ≤ M)
-    (hc : (full M k h j >>> 21) % (1 <<< b) = (1 <<< b) - 1)
-    (hl : 21 ≤ n) (hu : n-21 < b) : 2 ≤ a n
+A239430.Packed.certify {M k h j b n : ℕ} (hm : M < (k + 2) ^ 2) (hmax : 2 * (1 + j * h) ≤ M)
+  (hc : A239430.Packed.full M k h j >>> 21 % 1 <<< b = 1 <<< b - 1) (hl : 21 ≤ n) (hu : n - 21 < b) : 2 ≤ a n
 ```
 
-- `certifiedPrime` · line 462 · unverified · axioms unavailable
+- `A239430.Packed.certifiedPrime` · line 462 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma certifiedPrime {M k h j n : ℕ} (hm : M < (k+2)^2) (hmax : 2*(1+j*h) ≤ M)
-    (hc : (Pmask M k h j).testBit n = true) : (intervalCount n).Prime
+A239430.Packed.certifiedPrime {M k h j n : ℕ} (hm : M < (k + 2) ^ 2) (hmax : 2 * (1 + j * h) ≤ M)
+  (hc : (A239430.Packed.Pmask M k h j).testBit n = true) : Nat.Prime (intervalCount n)
 ```
 
-- `huge` · line 468 · unverified · axioms unavailable
+- `A239430.Packed.huge` · line 468 · verified · axioms `propext`
 
 ```lean
-theorem huge :
-    ((full 2000010 1414 1000 1000 >>> 21) % (1 <<< 999980)) = (1 <<< 999980) - 1 ∧
-    (Pmask 2000010 1414 1000 1000).testBit 999865 = true ∧
-    (Pmask 2000010 1414 1000 1000).testBit 999860 = true
+A239430.Packed.huge :
+  A239430.Packed.full 2000010 1414 1000 1000 >>> 21 % 1 <<< 999980 = 1 <<< 999980 - 1 ∧
+    (A239430.Packed.Pmask 2000010 1414 1000 1000).testBit 999865 = true ∧
+      (A239430.Packed.Pmask 2000010 1414 1000 1000).testBit 999860 = true
 ```
 
-- `million` · line 474 · unverified · axioms unavailable
+- `A239430.Packed.million` · line 474 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem million {n : ℕ} (hl : 21 ≤ n) (hu : n ≤ 1000000) : 2 ≤ a n
+A239430.Packed.million {n : ℕ} (hl : 21 ≤ n) (hu : n ≤ 1000000) : 2 ≤ a n
 ```
 
-- `basePrime` · line 478 · unverified · axioms unavailable
+- `A239430.Packed.basePrime` · line 478 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma basePrime {n : ℕ} (hc : (Pmask 2000010 1414 1000 1000).testBit n = true) :
-    (intervalCount n).Prime
+A239430.Packed.basePrime {n : ℕ} (hc : (A239430.Packed.Pmask 2000010 1414 1000 1000).testBit n = true) :
+  Nat.Prime (intervalCount n)
 ```
 
-- `small` · line 485 · unverified · axioms unavailable
+- `A239430.small` · line 485 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small : ∀ n : Fin 21, (4 < n.val → 0 < a n.val) ∧
-    (1 ≤ n.val → (a n.val = 1 ↔ n.val ∈ ([5, 6, 20] : List ℕ)))
+A239430.small (n : Fin 21) :
+  (4 < ↑n → 0 < OMA.S_oeis_a239430.a ↑n) ∧ (1 ≤ ↑n → (OMA.S_oeis_a239430.a ↑n = 1 ↔ ↑n ∈ [5, 6, 20]))
 ```
 
-- `through_million` · line 489 · unverified · axioms unavailable
+- `A239430.through_million` · line 489 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem through_million (n : ℕ) (hn : n ≤ 1000000) :
-    (4 < n → 0 < a n) ∧ (1 ≤ n → (a n = 1 ↔ n ∈ ([5, 6, 20] : List ℕ)))
+A239430.through_million (n : ℕ) (hn : n ≤ 1000000) :
+  (4 < n → 0 < OMA.S_oeis_a239430.a n) ∧ (1 ≤ n → (OMA.S_oeis_a239430.a n = 1 ↔ n ∈ [5, 6, 20]))
 ```
 
-- `reduce_million` · line 497 · unverified · axioms unavailable
+- `A239430.reduce_million` · line 497 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_million (tail : ∀ n, 1000000 < n → 2 ≤ a n) :
-    (∀ n : ℕ, 4 < n → 0 < a n) ∧
-    (∀ n : ℕ, 1 ≤ n → (a n = 1 ↔ n ∈ ([5, 6, 20] : List ℕ)))
+A239430.reduce_million (tail : ∀ (n : ℕ), 1000000 < n → 2 ≤ OMA.S_oeis_a239430.a n) :
+  (∀ (n : ℕ), 4 < n → 0 < OMA.S_oeis_a239430.a n) ∧ ∀ (n : ℕ), 1 ≤ n → (OMA.S_oeis_a239430.a n = 1 ↔ n ∈ [5, 6, 20])
 ```
 
-- `a_eq` · line 518 · unverified · axioms unavailable
+- `A239430.a_eq` · line 518 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma a_eq (n : ℕ) : a n = conv P S n
+A239430.a_eq (n : ℕ) : a n = A239430.conv A239430.P A239430.S n
 ```
 
-- `conv_left` · line 540 · unverified · axioms unavailable
+- `A239430.conv_left` · line 540 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_left {f : ℕ → ℕ} (hf : f 0 = 0) (g : ℕ → ℕ) (n : ℕ) :
-    conv f g (n+1) = conv (shift f) g n
+A239430.conv_left {f : ℕ → ℕ} (hf : f 0 = 0) (g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f g (n + 1) = A239430.conv (A239430.shift f) g n
 ```
 
-- `conv_right` · line 545 · unverified · axioms unavailable
+- `A239430.conv_right` · line 545 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_right {g : ℕ → ℕ} (hg : g 0 = 0) (f : ℕ → ℕ) (n : ℕ) :
-    conv f g (n+1) = conv f (shift g) n
+A239430.conv_right {g : ℕ → ℕ} (hg : g 0 = 0) (f : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f g (n + 1) = A239430.conv f (A239430.shift g) n
 ```
 
-- `split_left` · line 553 · unverified · axioms unavailable
+- `A239430.split_left` · line 553 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_left (f g : ℕ → ℕ) (n : ℕ) :
-    conv f g n = conv (interiorAt f) g n + conv (rightAt f) g n
+A239430.split_left (f g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f g n = A239430.conv (A239430.interiorAt f) g n + A239430.conv (A239430.rightAt f) g n
 ```
 
-- `split_right` · line 562 · unverified · axioms unavailable
+- `A239430.split_right` · line 562 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_right (f g : ℕ → ℕ) (n : ℕ) :
-    conv f g n = conv f (interiorAt g) n + conv f (rightAt g) n
+A239430.split_right (f g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f g n = A239430.conv f (A239430.interiorAt g) n + A239430.conv f (A239430.rightAt g) n
 ```
 
-- `shift_left` · line 571 · unverified · axioms unavailable
+- `A239430.shift_left` · line 571 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_left (f g : ℕ → ℕ) (n : ℕ) :
-    conv (shift f) g n = conv (interiorAt f) g n + conv (leftAt f) g n
+A239430.shift_left (f g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv (A239430.shift f) g n = A239430.conv (A239430.interiorAt f) g n + A239430.conv (A239430.leftAt f) g n
 ```
 
-- `shift_right` · line 580 · unverified · axioms unavailable
+- `A239430.shift_right` · line 580 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_right (f g : ℕ → ℕ) (n : ℕ) :
-    conv f (shift g) n = conv f (interiorAt g) n + conv f (leftAt g) n
+A239430.shift_right (f g : ℕ → ℕ) (n : ℕ) :
+  A239430.conv f (A239430.shift g) n = A239430.conv f (A239430.interiorAt g) n + A239430.conv f (A239430.leftAt g) n
 ```
 
-- `runs_count` · line 595 · unverified · axioms unavailable
+- `A239430.runs_count` · line 595 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_count (n : ℕ) : a (n+1) = runs n + joins n
+A239430.runs_count (n : ℕ) : a (n + 1) = A239430.runs n + A239430.joins n
 ```
 
-- `runs_step` · line 600 · unverified · axioms unavailable
+- `A239430.runs_step` · line 600 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_step (n : ℕ) : runs (n+1) + ends n = runs n + starts n
+A239430.runs_step (n : ℕ) : A239430.runs (n + 1) + A239430.ends n = A239430.runs n + A239430.starts n
 ```
 
-- `runs_sum` · line 607 · unverified · axioms unavailable
+- `A239430.runs_sum` · line 607 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_sum (n : ℕ) :
-    runs n + ∑ i ∈ range n, ends i = ∑ i ∈ range n, starts i
+A239430.runs_sum (n : ℕ) :
+  A239430.runs n + ∑ i ∈ Finset.range n, A239430.ends i = ∑ i ∈ Finset.range n, A239430.starts i
 ```
 
-- `endpoint_criterion` · line 616 · unverified · axioms unavailable
+- `A239430.endpoint_criterion` · line 616 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem endpoint_criterion (n : ℕ) : 2 ≤ a (n+1) ↔
-    2 + ∑ i ∈ range n, ends i ≤ joins n + ∑ i ∈ range n, starts i
+A239430.endpoint_criterion (n : ℕ) :
+  2 ≤ a (n + 1) ↔ 2 + ∑ i ∈ Finset.range n, A239430.ends i ≤ A239430.joins n + ∑ i ∈ Finset.range n, A239430.starts i
 ```
 
-- `curvature` · line 625 · unverified · axioms unavailable
+- `A239430.curvature` · line 625 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem curvature (n : ℕ) :
-    a n + a (n+2) + mixed n = 2 * a (n+1) + together n + starts n
+A239430.curvature (n : ℕ) : a n + a (n + 2) + A239430.mixed n = 2 * a (n + 1) + A239430.together n + A239430.starts n
 ```
 
-- `continuations` · line 640 · unverified · axioms unavailable
+- `A239430.continuations` · line 640 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma continuations (n : ℕ) (h : 3 + together n + starts n ≤ a n + a (n+2)) :
-    2 ≤ a (n+1)
+A239430.continuations (n : ℕ) (h : 3 + A239430.together n + A239430.starts n ≤ a n + a (n + 2)) : 2 ≤ a (n + 1)
 ```
 
-- `conv_pos_of` · line 645 · unverified · axioms unavailable
+- `A239430.conv_pos_of` · line 645 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_pos_of {f g : ℕ → ℕ} {n k : ℕ} (hk : k ≤ n)
-    (hf : 0 < f k) (hg : 0 < g (n-k)) : 0 < conv f g n
+A239430.conv_pos_of {f g : ℕ → ℕ} {n k : ℕ} (hk : k ≤ n) (hf : 0 < f k) (hg : 0 < g (n - k)) : 0 < A239430.conv f g n
 ```
 
-- `runs_pos` · line 651 · unverified · axioms unavailable
+- `A239430.runs_pos` · line 651 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_pos {n : ℕ} (ha : 0 < a (n+1)) : 0 < runs n
+A239430.runs_pos {n : ℕ} (ha : 0 < a (n + 1)) : 0 < A239430.runs n
 ```
 
-- `failure_at_end` · line 684 · unverified · axioms unavailable
+- `A239430.failure_at_end` · line 684 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem failure_at_end {n : ℕ} (h : 2 ≤ a n) (hf : a (n+1) < 2) :
-    0 < together n ∨ 0 < together (n+1)
+A239430.failure_at_end {n : ℕ} (h : 2 ≤ a n) (hf : a (n + 1) < 2) :
+  0 < A239430.together n ∨ 0 < A239430.together (n + 1)
 ```
 
-- `propagate_end` · line 696 · unverified · axioms unavailable
+- `A239430.propagate_end` · line 696 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem propagate_end {b : ℕ} (base : 2 ≤ a b)
-    (h : ∀ n ≥ b, 0 < together n ∨ 0 < together (n+1) → 2 ≤ a (n+1)) :
-    ∀ n ≥ b, 2 ≤ a n
+A239430.propagate_end {b : ℕ} (base : 2 ≤ a b)
+  (h : ∀ n ≥ b, 0 < A239430.together n ∨ 0 < A239430.together (n + 1) → 2 ≤ OMA.S_oeis_a239430.a (n + 1)) (n : ℕ) :
+  n ≥ b → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `right_pair` · line 706 · unverified · axioms unavailable
+- `A239430.right_pair` · line 706 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma right_pair {n : ℕ} (h : 0 < together n) :
-    ∃ k m : ℕ, k+m=n ∧ 0 < k ∧ 0 < m ∧
-      (intervalCount k).Prime ∧ ¬ (intervalCount (k+1)).Prime ∧
-      IsSquare (intervalCount m) ∧ ¬ IsSquare (intervalCount (m+1))
+A239430.right_pair {n : ℕ} (h : 0 < A239430.together n) :
+  ∃ k m,
+    k + m = n ∧
+      0 < k ∧
+        0 < m ∧
+          Nat.Prime (intervalCount k) ∧
+            ¬Nat.Prime (intervalCount (k + 1)) ∧ IsSquare (intervalCount m) ∧ ¬IsSquare (intervalCount (m + 1))
 ```
 
-- `changes` · line 734 · unverified · axioms unavailable
+- `A239430.changes` · line 734 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma changes {k : ℕ} (hk : 0 < k) (h : intervalCount k ≠ intervalCount (k+1)) :
-    edgePrime k
+A239430.changes {k : ℕ} (hk : 0 < k) (h : intervalCount k ≠ intervalCount (k + 1)) : A239430.edgePrime k
 ```
 
-- `edge_of_together` · line 747 · unverified · axioms unavailable
+- `A239430.edge_of_together` · line 747 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_of_together {n : ℕ} (h : 0 < together n) :
-    ∃ k m, k+m = n ∧ edgePair k m
+A239430.edge_of_together {n : ℕ} (h : 0 < A239430.together n) : ∃ k m, k + m = n ∧ A239430.edgePair k m
 ```
 
-- `reduce_to_edges` · line 753 · unverified · axioms unavailable
+- `A239430.reduce_to_edges` · line 753 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_to_edges {b : ℕ} (h0 : 2 ≤ a b)
-    (h : ∀ k m, edgePair k m → b < k+m → 2 ≤ a (k+m))
-    (h' : ∀ k m, edgePair k m → b ≤ k+m → 2 ≤ a (k+m+1)) :
-    ∀ n ≥ b, 2 ≤ a n
+A239430.reduce_to_edges {b : ℕ} (h0 : 2 ≤ a b)
+  (h : ∀ (k m : ℕ), A239430.edgePair k m → b < k + m → 2 ≤ OMA.S_oeis_a239430.a (k + m))
+  (h' : ∀ (k m : ℕ), A239430.edgePair k m → b ≤ k + m → 2 ≤ OMA.S_oeis_a239430.a (k + m + 1)) (n : ℕ) :
+  n ≥ b → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `two_run_starts` · line 766 · unverified · axioms unavailable
+- `A239430.two_run_starts` · line 766 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_run_starts {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) (hne : i ≠ j)
-    (hpi : (intervalCount (i+1)).Prime) (hpj : (intervalCount (j+1)).Prime)
-    (hsi : rightAt S (n-i) = 1) (hsj : rightAt S (n-j) = 1) :
-    2 ≤ runs n
+A239430.two_run_starts {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) (hne : i ≠ j) (hpi : Nat.Prime (intervalCount (i + 1)))
+  (hpj : Nat.Prime (intervalCount (j + 1))) (hsi : A239430.rightAt A239430.S (n - i) = 1)
+  (hsj : A239430.rightAt A239430.S (n - j) = 1) : 2 ≤ A239430.runs n
 ```
 
-- `preserve_runs` · line 785 · unverified · axioms unavailable
+- `A239430.preserve_runs` · line 785 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma preserve_runs {b : ℕ} (h0 : 2 ≤ runs b)
-    (h : ∀ n ≥ b, starts n < ends n → 2 ≤ runs n → runs n ≤ 2 * ends n →
-       ends n + 2 ≤ runs n + starts n) :
-    ∀ n ≥ b, 2 ≤ runs n
+A239430.preserve_runs {b : ℕ} (h0 : 2 ≤ A239430.runs b)
+  (h :
+    ∀ n ≥ b,
+      A239430.starts n < A239430.ends n →
+        2 ≤ A239430.runs n →
+          A239430.runs n ≤ 2 * A239430.ends n → A239430.ends n + 2 ≤ A239430.runs n + A239430.starts n)
+  (n : ℕ) : n ≥ b → 2 ≤ A239430.runs n
 ```
 
-- `reduced_loss` · line 798 · unverified · axioms unavailable
+- `A239430.reduced_loss` · line 798 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduced_loss {b : ℕ} (h0 : 2 ≤ runs b)
-    (loss : ∀ n ≥ b, starts n < ends n → 2 ≤ runs n → runs n ≤ 2 * ends n →
-      ends n + 2 ≤ runs n + starts n) : ∀ n > b, 2 ≤ a n
+A239430.reduced_loss {b : ℕ} (h0 : 2 ≤ A239430.runs b)
+  (loss :
+    ∀ n ≥ b,
+      A239430.starts n < A239430.ends n →
+        2 ≤ A239430.runs n →
+          A239430.runs n ≤ 2 * A239430.ends n → A239430.ends n + 2 ≤ A239430.runs n + A239430.starts n)
+  (n : ℕ) : n > b → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `ends_le` · line 806 · unverified · axioms unavailable
+- `A239430.ends_le` · line 806 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ends_le (n : ℕ) : ends n ≤ runs n
+A239430.ends_le (n : ℕ) : A239430.ends n ≤ A239430.runs n
 ```
 
-- `starts_le` · line 812 · unverified · axioms unavailable
+- `A239430.starts_le` · line 812 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma starts_le (n : ℕ) : starts n ≤ runs (n+1)
+A239430.starts_le (n : ℕ) : A239430.starts n ≤ A239430.runs (n + 1)
 ```
 
-- `overlap` · line 824 · unverified · axioms unavailable
+- `A239430.overlap` · line 824 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma overlap (n : ℕ) :
-    runs n = ends n + conv (leftAt P) (interiorAt S) n +
-      conv (interiorAt P) (rightAt S) (n+1)
+A239430.overlap (n : ℕ) :
+  A239430.runs n =
+    A239430.ends n + A239430.conv (A239430.leftAt A239430.P) (A239430.interiorAt A239430.S) n +
+      A239430.conv (A239430.interiorAt A239430.P) (A239430.rightAt A239430.S) (n + 1)
 ```
 
-- `persistent_le` · line 832 · unverified · axioms unavailable
+- `A239430.persistent_le` · line 832 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma persistent_le (n : ℕ) : persistent n + ends n ≤ runs n
+A239430.persistent_le (n : ℕ) : A239430.persistent n + A239430.ends n ≤ A239430.runs n
 ```
 
-- `transfer` · line 839 · unverified · axioms unavailable
+- `A239430.transfer` · line 839 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma transfer (n : ℕ) (h : 2 ≤ persistent n + starts n) : 2 ≤ a (n+2)
+A239430.transfer (n : ℕ) (h : 2 ≤ A239430.persistent n + A239430.starts n) : 2 ≤ a (n + 2)
 ```
 
-- `million_base_aux` · line 846 · unverified · axioms unavailable
+- `A239430.million_base_aux` · line 846 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma million_base_aux (hi : (intervalCount 999865).Prime) (hj : (intervalCount 999860).Prime) :
-    2 ≤ runs 999999
+A239430.million_base_aux (hi : Nat.Prime (intervalCount 999865)) (hj : Nat.Prime (intervalCount 999860)) :
+  2 ≤ A239430.runs 999999
 ```
 
-- `million_base` · line 852 · unverified · axioms unavailable
+- `A239430.million_base` · line 852 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma million_base : 2 ≤ runs 999999
+A239430.million_base : 2 ≤ A239430.runs 999999
 ```
 
-- `million_loss` · line 855 · unverified · axioms unavailable
+- `A239430.million_loss` · line 855 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem million_loss (h : ∀ n ≥ 999999, starts n < ends n → 2 ≤ runs n →
-    runs n ≤ 2 * ends n → ends n + 2 ≤ runs n + starts n) :
-    (∀ n : ℕ, 4 < n → 0 < a n) ∧
-    (∀ n : ℕ, 1 ≤ n → (a n = 1 ↔ n ∈ ([5, 6, 20] : List ℕ)))
+A239430.million_loss
+  (h :
+    ∀ n ≥ 999999,
+      A239430.starts n < A239430.ends n →
+        2 ≤ A239430.runs n →
+          A239430.runs n ≤ 2 * A239430.ends n → A239430.ends n + 2 ≤ A239430.runs n + A239430.starts n) :
+  (∀ (n : ℕ), 4 < n → 0 < OMA.S_oeis_a239430.a n) ∧ ∀ (n : ℕ), 1 ≤ n → (OMA.S_oeis_a239430.a n = 1 ↔ n ∈ [5, 6, 20])
 ```
 
-- `growth24` · line 872 · unverified · axioms unavailable
+- `A239430.Record.growth24` · line 872 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma growth24 {s : ℕ} (hs : 256 ≤ s) : (s+1)^24 ≤ 2^s
+A239430.Record.growth24 {s : ℕ} (hs : 256 ≤ s) : (s + 1) ^ 24 ≤ 2 ^ s
 ```
 
-- `central_on_primes` · line 884 · unverified · axioms unavailable
+- `A239430.Record.central_on_primes` · line 884 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma central_on_primes (n : ℕ) :
-    n.centralBinom = ∏ p ∈ (2*n).primesLE, p ^ n.centralBinom.factorization p
+A239430.Record.central_on_primes (n : ℕ) : n.centralBinom = ∏ p ∈ (2 * n).primesLE, p ^ n.centralBinom.factorization p
 ```
 
-- `factor_bound` · line 895 · unverified · axioms unavailable
+- `A239430.Record.factor_bound` · line 895 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma factor_bound {n p : ℕ} (hn : 2 < n) (hp : p ∈ (2*n).primesLE) :
-    p ^ n.centralBinom.factorization p ≤
-      (if p ≤ sqrt (2*n) then 2*n else 1) * (if p ≤ 2*n/3 then p else 1) *
-      (if n < p then 2*n else 1)
+A239430.Record.factor_bound {n p : ℕ} (hn : 2 < n) (hp : p ∈ (2 * n).primesLE) :
+  p ^ n.centralBinom.factorization p ≤
+    ((if p ≤ (2 * n).sqrt then 2 * n else 1) * if p ≤ 2 * n / 3 then p else 1) * if n < p then 2 * n else 1
 ```
 
-- `central_upper` · line 918 · unverified · axioms unavailable
+- `A239430.Record.central_upper` · line 918 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma central_upper {n : ℕ} (hn : 2 < n) :
-    n.centralBinom ≤ (2*n)^(sqrt (2*n) + intervalCount n) * 4^(2*n/3)
+A239430.Record.central_upper {n : ℕ} (hn : 2 < n) :
+  n.centralBinom ≤ (2 * n) ^ ((2 * n).sqrt + intervalCount n) * 4 ^ (2 * n / 3)
 ```
 
-- `explicit_lower` · line 950 · unverified · axioms unavailable
+- `A239430.Record.explicit_lower` · line 950 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem explicit_lower {n : ℕ} (hn : 32768 ≤ n) :
-    2 * sqrt (2*n) < intervalCount n
+A239430.Record.explicit_lower {n : ℕ} (hn : 32768 ≤ n) : 2 * (2 * n).sqrt < intervalCount n
 ```
 
-- `ge_level` · line 982 · unverified · axioms unavailable
+- `A239430.Record.ge_level` · line 982 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ge_level (v : ℕ) : ∃ i, v ≤ intervalCount i
+A239430.Record.ge_level (v : ℕ) : ∃ i, v ≤ intervalCount i
 ```
 
-- `visit_le` · line 990 · unverified · axioms unavailable
+- `A239430.Record.visit_le` · line 990 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma visit_le {v i : ℕ} (h : v ≤ intervalCount i) : visit v ≤ i
+A239430.Record.visit_le {v i : ℕ} (h : v ≤ intervalCount i) : A239430.Record.visit v ≤ i
 ```
 
-- `visit_spec` · line 993 · unverified · axioms unavailable
+- `A239430.Record.visit_spec` · line 993 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma visit_spec (v : ℕ) : intervalCount (visit v) = v ∧ fresh (visit v)
+A239430.Record.visit_spec (v : ℕ) :
+  intervalCount (A239430.Record.visit v) = v ∧ A239430.Record.fresh (A239430.Record.visit v)
 ```
 
-- `visit_space` · line 1006 · unverified · axioms unavailable
+- `A239430.Record.visit_space` · line 1006 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma visit_space {u v : ℕ} (h : u ≤ v) :
-    visit u + (v-u) ≤ visit v
+A239430.Record.visit_space {u v : ℕ} (h : u ≤ v) : A239430.Record.visit u + (v - u) ≤ A239430.Record.visit v
 ```
 
-- `rs_space` · line 1015 · unverified · axioms unavailable
+- `A239430.Record.rs_space` · line 1015 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_space (j : ℕ) : rs j + (2*j+1) ≤ rs (j+1)
+A239430.Record.rs_space (j : ℕ) : A239430.Record.rs j + (2 * j + 1) ≤ A239430.Record.rs (j + 1)
 ```
 
-- `rs_mono` · line 1019 · unverified · axioms unavailable
+- `A239430.Record.rs_mono` · line 1019 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_mono : StrictMono rs
+A239430.Record.rs_mono : StrictMono A239430.Record.rs
 ```
 
-- `rs_level` · line 1024 · unverified · axioms unavailable
+- `A239430.Record.rs_level` · line 1024 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_level (j : ℕ) : intervalCount (rs j) = j*j
+A239430.Record.rs_level (j : ℕ) : intervalCount (A239430.Record.rs j) = j * j
 ```
 
-- `rs_pos` · line 1026 · unverified · axioms unavailable
+- `A239430.Record.rs_pos` · line 1026 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_pos {j : ℕ} (hj : 0 < j) : 0 < rs j
+A239430.Record.rs_pos {j : ℕ} (hj : 0 < j) : 0 < A239430.Record.rs j
 ```
 
-- `probe_range` · line 1032 · unverified · axioms unavailable
+- `A239430.Record.probe_range` · line 1032 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma probe_range {n j : ℕ} (hj : j ∈ probes n) : 0 < rs j ∧ rs j ≤ n/2
+A239430.Record.probe_range {n j : ℕ} (hj : j ∈ A239430.Record.probes n) :
+  0 < A239430.Record.rs j ∧ A239430.Record.rs j ≤ n / 2
 ```
 
-- `hits_le` · line 1036 · unverified · axioms unavailable
+- `A239430.Record.hits_le` · line 1036 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem hits_le (n : ℕ) : (hits n).card ≤ a n
+A239430.Record.hits_le (n : ℕ) : (A239430.Record.hits n).card ≤ a n
 ```
 
-- `pass_start` · line 1056 · unverified · axioms unavailable
+- `A239430.Record.pass_start` · line 1056 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pass_start (n : ℕ) : stage n 1 = probes n
+A239430.Record.pass_start (n : ℕ) : A239430.Record.stage n 1 = A239430.Record.probes n
 ```
 
-- `probe_count` · line 1061 · unverified · axioms unavailable
+- `A239430.Record.probe_count` · line 1061 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma probe_count (n : ℕ) : (probes n).card = (intervalCount (n/2)).sqrt
+A239430.Record.probe_count (n : ℕ) : (A239430.Record.probes n).card = (intervalCount (n / 2)).sqrt
 ```
 
-- `start_count` · line 1064 · unverified · axioms unavailable
+- `A239430.Record.start_count` · line 1064 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma start_count {n : ℕ} (hn : 1000000 < n) : 30 ≤ (stage n 1).card
+A239430.Record.start_count {n : ℕ} (hn : 1000000 < n) : 30 ≤ (A239430.Record.stage n 1).card
 ```
 
-- `interval_upper` · line 1070 · unverified · axioms unavailable
+- `A239430.Record.interval_upper` · line 1070 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interval_upper {t k : ℕ} (h : 2^t ≤ k) : t * intervalCount k ≤ 2*k
+A239430.Record.interval_upper {t k : ℕ} (h : 2 ^ t ≤ k) : t * intervalCount k ≤ 2 * k
 ```
 
-- `value_bounds` · line 1094 · unverified · axioms unavailable
+- `A239430.Record.value_bounds` · line 1094 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma value_bounds {n j : ℕ} (hn : 1000000 < n) (hj : j ∈ probes n) :
-    2 ≤ intervalCount (n-rs j) ∧ 9 * intervalCount (n-rs j) ≤ n
+A239430.Record.value_bounds {n j : ℕ} (hn : 1000000 < n) (hj : j ∈ A239430.Record.probes n) :
+  2 ≤ intervalCount (n - A239430.Record.rs j) ∧ 9 * intervalCount (n - A239430.Record.rs j) ≤ n
 ```
 
-- `passes_iff` · line 1102 · unverified · axioms unavailable
+- `A239430.Record.passes_iff` · line 1102 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma passes_iff {x d : ℕ} (hx : 2 ≤ x) :
-    passes x d ↔ x.Prime ∨ d < x.minFac
+A239430.Record.passes_iff {x d : ℕ} (hx : 2 ≤ x) : A239430.Record.passes x d ↔ Nat.Prime x ∨ d < x.minFac
 ```
 
-- `stage_sharp` · line 1117 · unverified · axioms unavailable
+- `A239430.Record.stage_sharp` · line 1117 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma stage_sharp {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ 9*(d*d)) :
-    stage n d = hits n
+A239430.Record.stage_sharp {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ 9 * (d * d)) :
+  A239430.Record.stage n d = A239430.Record.hits n
 ```
 
-- `decomposition` · line 1135 · unverified · axioms unavailable
+- `A239430.Record.decomposition` · line 1135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma decomposition {n : ℕ} (hn : 1000000 < n) (d : ℕ) :
-    (stage n d).card = (stage n (2*d)).card + (removed n d).card
+A239430.Record.decomposition {n : ℕ} (hn : 1000000 < n) (d : ℕ) :
+  (A239430.Record.stage n d).card = (A239430.Record.stage n (2 * d)).card + (A239430.Record.removed n d).card
 ```
 
-- `retain_quarter` · line 1156 · unverified · axioms unavailable
+- `A239430.Record.retain_quarter` · line 1156 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma retain_quarter {n : ℕ} (hn : 1000000 < n) (h : Quarter n) (b : ℕ) :
-    2 ≤ (stage n (2^b)).card
+A239430.Record.retain_quarter {n : ℕ} (hn : 1000000 < n) (h : A239430.Record.Quarter n) (b : ℕ) :
+  2 ≤ (A239430.Record.stage n (2 ^ b)).card
 ```
 
-- `two_of_quarter` · line 1172 · unverified · axioms unavailable
+- `A239430.Record.two_of_quarter` · line 1172 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem two_of_quarter {n : ℕ} (hn : 1000000 < n) (h : Quarter n) : 2 ≤ a n
+A239430.Record.two_of_quarter {n : ℕ} (hn : 1000000 < n) (h : A239430.Record.Quarter n) : 2 ≤ a n
 ```
 
-- `band_loss` · line 1179 · unverified · axioms unavailable
+- `A239430.Record.band_loss` · line 1179 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem band_loss {n : ℕ} (hn : 1000000 < n) (h : a n < 2) :
-    ∃ b : ℕ, 9*(2^b*2^b) < n ∧
-      3 * (stage n (2^(b+1))).card < (removed n (2^b)).card + 3
+A239430.Record.band_loss {n : ℕ} (hn : 1000000 < n) (h : a n < 2) :
+  ∃ b,
+    9 * (2 ^ b * 2 ^ b) < n ∧
+      3 * (A239430.Record.stage n (2 ^ (b + 1))).card < (A239430.Record.removed n (2 ^ b)).card + 3
 ```
 
-- `together_le` · line 1192 · unverified · axioms unavailable
+- `A239430.Record.together_le` · line 1192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma together_le (n : ℕ) : together n ≤ a n
+A239430.Record.together_le (n : ℕ) : A239430.together n ≤ a n
 ```
 
-- `split_counts` · line 1198 · unverified · axioms unavailable
+- `A239430.Record.split_counts` · line 1198 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_counts (n : ℕ) :
-    before n + after n + mixed n = 2*a (n+1)
+A239430.Record.split_counts (n : ℕ) : A239430.Record.before n + A239430.Record.after n + A239430.mixed n = 2 * a (n + 1)
 ```
 
-- `no_join` · line 1208 · unverified · axioms unavailable
+- `A239430.Record.no_join` · line 1208 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma no_join {n : ℕ} (hf : a (n+1) < 2) : joins n = 0
+A239430.Record.no_join {n : ℕ} (hf : a (n + 1) < 2) : A239430.joins n = 0
 ```
 
-- `first_shape` · line 1214 · unverified · axioms unavailable
+- `A239430.Record.first_shape` · line 1214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_shape {n : ℕ} (hp : 2 ≤ a n) (hf : a (n+1) < 2) :
-    joins n = 0 ∧
-    ((a (n+1) = 0 ∧ a n = together n ∧ a (n+2) = starts n ∧ mixed n = 0) ∨
-      (a (n+1) = 1 ∧ before n + after n + mixed n = 2 ∧
-        (0 < together n ∨
-          (a n = 2 ∧ before n = 2 ∧ mixed n = 0 ∧ a (n+2) = starts n ∧
-            together (n+1) = 1))))
+A239430.Record.first_shape {n : ℕ} (hp : 2 ≤ a n) (hf : a (n + 1) < 2) :
+  A239430.joins n = 0 ∧
+    (a (n + 1) = 0 ∧ a n = A239430.together n ∧ a (n + 2) = A239430.starts n ∧ A239430.mixed n = 0 ∨
+      a (n + 1) = 1 ∧
+        A239430.Record.before n + A239430.Record.after n + A239430.mixed n = 2 ∧
+          (0 < A239430.together n ∨
+            a n = 2 ∧
+              A239430.Record.before n = 2 ∧
+                A239430.mixed n = 0 ∧ a (n + 2) = A239430.starts n ∧ A239430.together (n + 1) = 1))
 ```
 
-- `first_constraints` · line 1232 · unverified · axioms unavailable
+- `A239430.Record.first_constraints` · line 1232 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_constraints {n : ℕ} (hn : 1000000 ≤ n) (hp : 2 ≤ a n) (hf : a (n+1) < 2) :
-    (∃ k m, edgePair k m ∧ (k+m = n ∨ k+m = n+1)) ∧
-    (∃ b : ℕ, 9*(2^b*2^b) < n+1 ∧
-      3 * (stage (n+1) (2^(b+1))).card < (removed (n+1) (2^b)).card + 3) ∧
-    before n + after n + mixed n ≤ 2 ∧ persistent (n-1) + starts (n-1) ≤ 1
+A239430.Record.first_constraints {n : ℕ} (hn : 1000000 ≤ n) (hp : 2 ≤ a n) (hf : a (n + 1) < 2) :
+  (∃ k m, A239430.edgePair k m ∧ (k + m = n ∨ k + m = n + 1)) ∧
+    (∃ b,
+        9 * (2 ^ b * 2 ^ b) < n + 1 ∧
+          3 * (A239430.Record.stage (n + 1) (2 ^ (b + 1))).card < (A239430.Record.removed (n + 1) (2 ^ b)).card + 3) ∧
+      A239430.Record.before n + A239430.Record.after n + A239430.mixed n ≤ 2 ∧
+        A239430.persistent (n - 1) + A239430.starts (n - 1) ≤ 1
 ```
 
-- `small_injective` · line 1259 · unverified · axioms unavailable
+- `A239430.Record.small_injective` · line 1259 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_injective {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
-    (K.filter fun k => ¬ (intervalCount k).Prime).card ≤ (available K X).card
+A239430.Record.small_injective {n X : ℕ} {K : Finset ℕ} (h : A239430.Record.Sample n X K) :
+  {k ∈ K | ¬Nat.Prime (intervalCount k)}.card ≤ (A239430.Record.available K X).card
 ```
 
-- `packing` · line 1281 · unverified · axioms unavailable
+- `A239430.Record.packing` · line 1281 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem packing {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
-    K.card ≤ (available K X).card + a n
+A239430.Record.packing {n X : ℕ} {K : Finset ℕ} (h : A239430.Record.Sample n X K) :
+  K.card ≤ (A239430.Record.available K X).card + a n
 ```
 
-- `packing_bound` · line 1293 · unverified · axioms unavailable
+- `A239430.Record.packing_bound` · line 1293 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem packing_bound {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
-    K.card ≤ Nat.primeCounting X.sqrt + a n
+A239430.Record.packing_bound {n X : ℕ} {K : Finset ℕ} (h : A239430.Record.Sample n X K) :
+  K.card ≤ X.sqrt.primeCounting + a n
 ```
 
-- `packing_rough` · line 1299 · unverified · axioms unavailable
+- `A239430.Record.packing_rough` · line 1299 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem packing_rough {n X B : ℕ} {K : Finset ℕ} (h : Sample n X K)
-    (hr : ∀ k ∈ K, B < (intervalCount k).minFac) :
-    K.card ≤ (Nat.primeCounting X.sqrt - Nat.primeCounting B) + a n
+A239430.Record.packing_rough {n X B : ℕ} {K : Finset ℕ} (h : A239430.Record.Sample n X K)
+  (hr : ∀ k ∈ K, B < (intervalCount k).minFac) : K.card ≤ X.sqrt.primeCounting - B.primeCounting + a n
 ```
 
-### [`loc.lean`](lean/unverified/loc.lean)
+### [`loc.lean`](lean/loc.lean)
 
-**unverified (not standalone, imports `LocalBase.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `LocalBase.lean`).**
 
-First error
+- `A239430.Local.F_upper` · line 7 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'LocalBase'
-
-- `F_upper` · line 7 · unverified · axioms unavailable
-
 ```lean
-lemma F_upper (n : ℕ) : intervalCount n ≤ n
+A239430.Local.F_upper (n : ℕ) : intervalCount n ≤ n
 ```
 
-- `F_grows` · line 12 · unverified · axioms unavailable
+- `A239430.Local.F_grows` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma F_grows : Tendsto intervalCount atTop atTop
+A239430.Local.F_grows : Tendsto intervalCount atTop atTop
 ```
 
-- `K_lower` · line 25 · unverified · axioms unavailable
+- `A239430.Local.K_lower` · line 25 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma K_lower : ∀ᶠ n : ℕ in atTop,
-    0.002 * n ≤ ((primesTo (n/100)).card : ℝ) * (Real.log n)^2
+A239430.Local.K_lower : ∀ᶠ (n : ℕ) in atTop, 2e-3 * ↑n ≤ ↑(#(primesTo (n / 100))) * Real.log ↑n ^ 2
 ```
 
-- `root_gap` · line 61 · unverified · axioms unavailable
+- `A239430.Local.root_gap` · line 61 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma root_gap (n y : ℕ) (hy : y ≤ 2*n) (hn : 1 ≤ n) :
-    (intervalCount y:ℝ) - intervalCount n ≤
-      4 * √(n:ℝ) * (↑((intervalCount y).sqrt - (intervalCount n).sqrt : ℕ) + 1)
+A239430.Local.root_gap (n y : ℕ) (hy : y ≤ 2 * n) (hn : 1 ≤ n) :
+  ↑(intervalCount y) - ↑(intervalCount n) ≤ 4 * √↑n * (↑((intervalCount y).sqrt - (intervalCount n).sqrt) + 1)
 ```
 
-- `M_lower` · line 89 · unverified · axioms unavailable
+- `A239430.Local.M_lower` · line 89 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma M_lower : ∀ᶠ n : ℕ in atTop, 0.01 * √(n:ℝ) ≤
-    ((squaresFrom n (2*n-n/100)).card : ℝ) * Real.log n
+A239430.Local.M_lower : ∀ᶠ (n : ℕ) in atTop, 1e-2 * √↑n ≤ ↑(#(squaresFrom n (2 * n - n / 100))) * Real.log ↑n
 ```
 
-- `rect_est` · line 112 · unverified · axioms unavailable
+- `A239430.Local.rect_est` · line 112 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rect_est {K M H N T L : ℝ}
-    (hN : 0 < N) (hM : 0 < M) (hL : 0 < L)
-    (hK : 0.002 * N ≤ K * L^2)
-    (hm : 0.01 * √N ≤ M * L)
-    (ht : 200000 * T * L^3 ≤ √N)
-    (hp : K * M ≤ H * M + 2 * N * T) :
-    0.001 * N ≤ H * L^2
+A239430.Local.rect_est {K M H N T L : ℝ} (hN : 0 < N) (hM : 0 < M) (hL : 0 < L) (hK : 2e-3 * N ≤ K * L ^ 2)
+  (hm : 1e-2 * √N ≤ M * L) (ht : 200000 * T * L ^ 3 ≤ √N) (hp : K * M ≤ H * M + 2 * N * T) : 1e-3 * N ≤ H * L ^ 2
 ```
 
-- `dyadic_many` · line 126 · unverified · axioms unavailable
+- `A239430.Local.dyadic_many` · line 126 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_many : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    200000 * T * (Real.log n)^3 ≤ √(n:ℝ) →
-    0.001 * n ≤ ((rich n (2*n) T).card : ℝ) * (Real.log n)^2
+A239430.Local.dyadic_many :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ (T : ℕ), 200000 * ↑T * Real.log ↑n ^ 3 ≤ √↑n → 1e-3 * ↑n ≤ ↑(#(rich n (2 * n) T)) * Real.log ↑n ^ 2
 ```
 
-- `dyadic_power` · line 145 · unverified · axioms unavailable
+- `A239430.Local.dyadic_power` · line 145 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_power : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    T^8 ≤ n → 0.001 * n ≤ ((rich n (2*n) T).card : ℝ) * (Real.log n)^2
+A239430.Local.dyadic_power :
+  ∀ᶠ (n : ℕ) in atTop, ∀ (T : ℕ), T ^ 8 ≤ n → 1e-3 * ↑n ≤ ↑(#(rich n (2 * n) T)) * Real.log ↑n ^ 2
 ```
 
-- `dyadic_hit` · line 170 · unverified · axioms unavailable
+- `A239430.Local.dyadic_hit` · line 170 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_hit : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ, T^8 ≤ n →
-    ∃ s ∈ Ioc n (2*n), T ≤ a s
+A239430.Local.dyadic_hit : ∀ᶠ (n : ℕ) in atTop, ∀ (T : ℕ), T ^ 8 ≤ n → ∃ s ∈ Ioc n (2 * n), T ≤ OMA.S_oeis_a239430.a s
 ```
-
-### [`million.lean`](lean/unverified/million.lean)
-
-**unverified — fails.**
 
-First error
+### [`million.lean`](lean/million.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
-- `huge` · line 41 · unverified · axioms unavailable
+- `huge` · line 41 · verified · axioms `propext`
 
 ```lean
-theorem huge : ((full 2000010 1414 1000 1000 >>> 21) % (1 <<< 999980)) = (1 <<< 999980) - 1
+huge : full 2000010 1414 1000 1000 >>> 21 % 1 <<< 999980 = 1 <<< 999980 - 1
 ```
 
-### [`near.lean`](lean/unverified/near.lean)
+### [`near.lean`](lean/near.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
+- `A239430.pi_step` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Plausible'
-
-- `pi_step` · line 27 · unverified · axioms unavailable
-
 ```lean
-lemma pi_step (n : ℕ) : primeCounting (n+1) = primeCounting n + inc (n+1)
+A239430.pi_step (n : ℕ) : (n + 1).primeCounting = n.primeCounting + inc (n + 1)
 ```
 
-- `step` · line 30 · unverified · axioms unavailable
+- `A239430.step` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (n : ℕ) :
-    intervalCount (n+1) + inc (n+1) =
-      intervalCount n + inc (2*n+1) + (if n = 0 then 1 else 0)
+A239430.step (n : ℕ) : intervalCount (n + 1) + inc (n + 1) = intervalCount n + inc (2 * n + 1) + if n = 0 then 1 else 0
 ```
 
-- `step_bounds` · line 49 · unverified · axioms unavailable
+- `A239430.step_bounds` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step_bounds (n : ℕ) :
-    intervalCount (n+1) ≤ intervalCount n + 1 ∧
-    intervalCount n ≤ intervalCount (n+1) + 1
+A239430.step_bounds (n : ℕ) : intervalCount (n + 1) ≤ intervalCount n + 1 ∧ intervalCount n ≤ intervalCount (n + 1) + 1
 ```
 
-- `lipschitz` · line 59 · unverified · axioms unavailable
+- `A239430.lipschitz` · line 59 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lipschitz {x y : ℕ} (h : x ≤ y) :
-    intervalCount y + x ≤ intervalCount x + y ∧
-    intervalCount x + x ≤ intervalCount y + y
+A239430.lipschitz {x y : ℕ} (h : x ≤ y) :
+  intervalCount y + x ≤ intervalCount x + y ∧ intervalCount x + x ≤ intervalCount y + y
 ```
 
-- `level` · line 68 · unverified · axioms unavailable
+- `A239430.level` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma level {l r v : ℕ} (hlr : l ≤ r) (lo : intervalCount l < v) (hi : v ≤ intervalCount r) :
-    ∃ t ∈ Ioc l r, intervalCount t = v
+A239430.level {l r v : ℕ} (hlr : l ≤ r) (lo : intervalCount l < v) (hi : v ≤ intervalCount r) :
+  ∃ t ∈ Ioc l r, intervalCount t = v
 ```
 
-- `pi_bound` · line 80 · unverified · axioms unavailable
+- `A239430.pi_bound` · line 80 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_bound {x s : ℕ} (hs : 0 < s) (hx : x ≤ 2^s) :
-    x ≤ s * (primeCounting x + 2)
+A239430.pi_bound {x s : ℕ} (hs : 0 < s) (hx : x ≤ 2 ^ s) : x ≤ s * (x.primeCounting + 2)
 ```
 
-- `pi_small` · line 101 · unverified · axioms unavailable
+- `A239430.pi_small` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_small (x : ℕ) : primeCounting x ≤ x
+A239430.pi_small (x : ℕ) : x.primeCounting ≤ x
 ```
 
-- `pi_strip` · line 108 · unverified · axioms unavailable
+- `A239430.pi_strip` · line 108 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_strip {t x : ℕ} (hx : 2^t ≤ x) :
-    t * (primeCounting x - primeCounting (2^t)) ≤ 2*x
+A239430.pi_strip {t x : ℕ} (hx : 2 ^ t ≤ x) : t * (x.primeCounting - (2 ^ t).primeCounting) ≤ 2 * x
 ```
 
-- `pi_four_pow` · line 128 · unverified · axioms unavailable
+- `A239430.pi_four_pow` · line 128 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_four_pow (t : ℕ) : t * primeCounting (4^t) ≤ 3 * 4^t
+A239430.pi_four_pow (t : ℕ) : t * (4 ^ t).primeCounting ≤ 3 * 4 ^ t
 ```
 
-- `count_four_pow` · line 136 · unverified · axioms unavailable
+- `A239430.count_four_pow` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma count_four_pow (t : ℕ) : t * intervalCount (4^t) ≤ 2 * 4^t
+A239430.count_four_pow (t : ℕ) : t * intervalCount (4 ^ t) ≤ 2 * 4 ^ t
 ```
 
-- `pi_iterate` · line 144 · unverified · axioms unavailable
+- `A239430.pi_iterate` · line 144 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_iterate {N t b : ℕ} (j : ℕ)
-    (h : ∀ y, N ≤ y → y < 2^j * N → t * intervalCount y ≤ b) :
-    t * primeCounting (2^j * N) ≤ t * primeCounting N + j * b
+A239430.pi_iterate {N t b : ℕ} (j : ℕ) (h : ∀ (y : ℕ), N ≤ y → y < 2 ^ j * N → t * intervalCount y ≤ b) :
+  t * (2 ^ j * N).primeCounting ≤ t * N.primeCounting + j * b
 ```
 
-- `large_level` · line 161 · unverified · axioms unavailable
+- `A239430.large_level` · line 161 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem large_level {t : ℕ} (ht : 32 ≤ t) :
-    ∃ y, 4^t ≤ y ∧ y < 256 * 4^t ∧ 8 * 4^t ≤ t * intervalCount y
+A239430.large_level {t : ℕ} (ht : 32 ≤ t) : ∃ y, 4 ^ t ≤ y ∧ y < 256 * 4 ^ t ∧ 8 * 4 ^ t ≤ t * intervalCount y
 ```
 
-- `all_levels` · line 178 · unverified · axioms unavailable
+- `A239430.all_levels` · line 178 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma all_levels (v : ℕ) : ∃ k, intervalCount k = v
+A239430.all_levels (v : ℕ) : ∃ k, intervalCount k = v
 ```
 
-- `factorial_gap` · line 195 · unverified · axioms unavailable
+- `A239430.factorial_gap` · line 195 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma factorial_gap {r d : ℕ} (hl : 2 ≤ d) (hu : d ≤ r) :
-    ¬ (r.factorial * r.factorial + d).Prime ∧
-    ¬ IsSquare (r.factorial * r.factorial + d)
+A239430.factorial_gap {r d : ℕ} (hl : 2 ≤ d) (hu : d ≤ r) : ¬Nat.Prime (r ! * r ! + d) ∧ ¬IsSquare (r ! * r ! + d)
 ```
 
-- `no_short_partners` · line 210 · unverified · axioms unavailable
+- `A239430.no_short_partners` · line 210 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem no_short_partners (L : ℕ) :
-    ∃ n, L < n ∧ ∀ j ≤ L,
-      ¬ (intervalCount (n-j)).Prime ∧ ¬ IsSquare (intervalCount (n-j))
+A239430.no_short_partners (L : ℕ) :
+  ∃ n, L < n ∧ ∀ j ≤ L, ¬Nat.Prime (intervalCount (n - j)) ∧ ¬IsSquare (intervalCount (n - j))
 ```
 
-- `long_blocks` · line 229 · unverified · axioms unavailable
+- `A239430.long_blocks` · line 229 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem long_blocks (L : ℕ) :
-    ∃ b, L < b ∧ ∀ n ∈ Icc b (b+L), ∀ k m : ℕ,
-      k + m = n → (intervalCount k).Prime → IsSquare (intervalCount m) → L < k ∧ L < m
+A239430.long_blocks (L : ℕ) :
+  ∃ b,
+    L < b ∧
+      ∀ n ∈ Icc b (b + L),
+        ∀ (k m : ℕ), k + m = n → Nat.Prime (intervalCount k) → IsSquare (intervalCount m) → L < k ∧ L < m
 ```
 
-- `quiet_dist` · line 254 · unverified · axioms unavailable
+- `A239430.Approximation.quiet_dist` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma quiet_dist (u : ℕ) : quiet u ≤ u + 6 ∧ u ≤ quiet u + 6
+A239430.Approximation.quiet_dist (u : ℕ) : Approximation.quiet u ≤ u + 6 ∧ u ≤ Approximation.quiet u + 6
 ```
 
-- `quiet_spec` · line 258 · unverified · axioms unavailable
+- `A239430.Approximation.quiet_spec` · line 258 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma quiet_spec (u : ℕ) : ¬(quiet u).Prime ∧ ¬IsSquare (quiet u)
+A239430.Approximation.quiet_spec (u : ℕ) : ¬Nat.Prime (Approximation.quiet u) ∧ ¬IsSquare (Approximation.quiet u)
 ```
 
-- `interval_bound` · line 268 · unverified · axioms unavailable
+- `A239430.Approximation.interval_bound` · line 268 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interval_bound {x : ℕ} (h : 1680 ≤ x) :
-    intervalCount (x+1680) ≤ intervalCount x + 816 ∧
-    intervalCount x ≤ intervalCount (x+1680) + 816
+A239430.Approximation.interval_bound {x : ℕ} (h : 1680 ≤ x) :
+  intervalCount (x + 1680) ≤ intervalCount x + 816 ∧ intervalCount x ≤ intervalCount (x + 1680) + 816
 ```
 
-- `start_dist` · line 292 · unverified · axioms unavailable
+- `A239430.Approximation.start_dist` · line 292 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma start_dist (b x : ℕ) :
-    start b x ≤ intervalCount x + 6 ∧ intervalCount x ≤ start b x + 6
+A239430.Approximation.start_dist (b x : ℕ) :
+  Approximation.start b x ≤ intervalCount x + 6 ∧ intervalCount x ≤ Approximation.start b x + 6
 ```
 
-- `ramp_late` · line 299 · unverified · axioms unavailable
+- `A239430.Approximation.ramp_late` · line 299 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ramp_late (b : ℕ) {x : ℕ} (hx : 1680 ≤ x) {j : ℕ} (hj : 840 ≤ j) :
-    ramp (start b x) (target x) j = target x
+A239430.Approximation.ramp_late (b : ℕ) {x : ℕ} (hx : 1680 ≤ x) {j : ℕ} (hj : 840 ≤ j) :
+  Approximation.ramp (Approximation.start b x) (Approximation.target x) j = Approximation.target x
 ```
 
-- `late` · line 307 · unverified · axioms unavailable
+- `A239430.Approximation.late` · line 307 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma late {b x : ℕ} (hx : 1680*(b+1) ≤ x) (hj : 840 ≤ x % 1680) :
-    model b x = target (base x)
+A239430.Approximation.late {b x : ℕ} (hx : 1680 * (b + 1) ≤ x) (hj : 840 ≤ x % 1680) :
+  Approximation.model b x = Approximation.target (Approximation.base x)
 ```
 
-- `boundary` · line 312 · unverified · axioms unavailable
+- `A239430.Approximation.boundary` · line 312 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma boundary (b x : ℕ) (hx : 1680*(b+1) ≤ x) (hd : x%1680 = 0) :
-    model b x = start b x
+A239430.Approximation.boundary (b x : ℕ) (hx : 1680 * (b + 1) ≤ x) (hd : x % 1680 = 0) :
+  Approximation.model b x = Approximation.start b x
 ```
 
-- `agrees` · line 318 · unverified · axioms unavailable
+- `A239430.Approximation.agrees` · line 318 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma agrees {b x : ℕ} (hx : x ≤ 1680*(b+1)) : model b x = intervalCount x
+A239430.Approximation.agrees {b x : ℕ} (hx : x ≤ 1680 * (b + 1)) : Approximation.model b x = intervalCount x
 ```
 
-- `model_step` · line 324 · unverified · axioms unavailable
+- `A239430.Approximation.model_step` · line 324 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem model_step (b x : ℕ) :
-    model b (x+1) ≤ model b x + 1 ∧ model b x ≤ model b (x+1) + 1
+A239430.Approximation.model_step (b x : ℕ) :
+  Approximation.model b (x + 1) ≤ Approximation.model b x + 1 ∧
+    Approximation.model b x ≤ Approximation.model b (x + 1) + 1
 ```
 
-- `model_close` · line 339 · unverified · axioms unavailable
+- `A239430.Approximation.model_close` · line 339 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem model_close (b x : ℕ) :
-    model b x ≤ intervalCount x + 1686 ∧ intervalCount x ≤ model b x + 1686
+A239430.Approximation.model_close (b x : ℕ) :
+  Approximation.model b x ≤ intervalCount x + 1686 ∧ intervalCount x ≤ Approximation.model b x + 1686
 ```
 
-- `protected_window` · line 353 · unverified · axioms unavailable
+- `A239430.Approximation.protected_window` · line 353 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem protected_window (L : ℕ) : ∃ x, L < x ∧ ∀ i, i ≤ x → x ≤ i+L →
-    ∀ v, v ≤ intervalCount i + 1686 → intervalCount i ≤ v + 1686 →
-      ¬ v.Prime ∧ ¬ IsSquare v
+A239430.Approximation.protected_window (L : ℕ) :
+  ∃ x,
+    L < x ∧ ∀ i ≤ x, x ≤ i + L → ∀ v ≤ intervalCount i + 1686, intervalCount i ≤ v + 1686 → ¬Nat.Prime v ∧ ¬IsSquare v
 ```
 
-- `model_misses` · line 371 · unverified · axioms unavailable
+- `A239430.Approximation.model_misses` · line 371 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem model_misses (b B : ℕ) :
-    ∃ n, B < n ∧ ∀ k m, k+m=n → ¬ ((model b k).Prime ∧ IsSquare (model b m))
+A239430.Approximation.model_misses (b B : ℕ) :
+  ∃ n, B < n ∧ ∀ (k m : ℕ), k + m = n → ¬(Nat.Prime (Approximation.model b k) ∧ IsSquare (Approximation.model b m))
 ```
-
-### [`path.lean`](lean/unverified/path.lean)
-
-**unverified — fails.**
 
-First error
+### [`path.lean`](lean/path.lean)
 
-> unknown module prefix 'Plausible'
+**verified.**
 
-- `pi_step` · line 27 · unverified · axioms unavailable
+- `A239430.pi_step` · line 27 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pi_step (n : ℕ) : primeCounting (n+1) = primeCounting n + inc (n+1)
+A239430.pi_step (n : ℕ) : (n + 1).primeCounting = n.primeCounting + inc (n + 1)
 ```
 
-- `step` · line 30 · unverified · axioms unavailable
+- `A239430.step` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma step (n : ℕ) :
-    intervalCount (n+1) + inc (n+1) =
-      intervalCount n + inc (2*n+1) + (if n = 0 then 1 else 0)
+A239430.step (n : ℕ) : intervalCount (n + 1) + inc (n + 1) = intervalCount n + inc (2 * n + 1) + if n = 0 then 1 else 0
 ```
 
-- `a_eq` · line 55 · unverified · axioms unavailable
+- `A239430.a_eq` · line 55 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma a_eq (n : ℕ) : a n = conv P S n
+A239430.a_eq (n : ℕ) : a n = conv P S n
 ```
 
-- `conv_left` · line 77 · unverified · axioms unavailable
+- `A239430.conv_left` · line 77 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_left {f : ℕ → ℕ} (hf : f 0 = 0) (g : ℕ → ℕ) (n : ℕ) :
-    conv f g (n+1) = conv (shift f) g n
+A239430.conv_left {f : ℕ → ℕ} (hf : f 0 = 0) (g : ℕ → ℕ) (n : ℕ) : conv f g (n + 1) = conv (shift f) g n
 ```
 
-- `conv_right` · line 82 · unverified · axioms unavailable
+- `A239430.conv_right` · line 82 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_right {g : ℕ → ℕ} (hg : g 0 = 0) (f : ℕ → ℕ) (n : ℕ) :
-    conv f g (n+1) = conv f (shift g) n
+A239430.conv_right {g : ℕ → ℕ} (hg : g 0 = 0) (f : ℕ → ℕ) (n : ℕ) : conv f g (n + 1) = conv f (shift g) n
 ```
 
-- `split_left` · line 91 · unverified · axioms unavailable
+- `A239430.split_left` · line 91 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_left (f g : ℕ → ℕ) (n : ℕ) :
-    conv f g n = conv (interiorAt f) g n + conv (rightAt f) g n
+A239430.split_left (f g : ℕ → ℕ) (n : ℕ) : conv f g n = conv (interiorAt f) g n + conv (rightAt f) g n
 ```
 
-- `split_right` · line 100 · unverified · axioms unavailable
+- `A239430.split_right` · line 100 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_right (f g : ℕ → ℕ) (n : ℕ) :
-    conv f g n = conv f (interiorAt g) n + conv f (rightAt g) n
+A239430.split_right (f g : ℕ → ℕ) (n : ℕ) : conv f g n = conv f (interiorAt g) n + conv f (rightAt g) n
 ```
 
-- `shift_left` · line 109 · unverified · axioms unavailable
+- `A239430.shift_left` · line 109 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_left (f g : ℕ → ℕ) (n : ℕ) :
-    conv (shift f) g n = conv (interiorAt f) g n + conv (leftAt f) g n
+A239430.shift_left (f g : ℕ → ℕ) (n : ℕ) : conv (shift f) g n = conv (interiorAt f) g n + conv (leftAt f) g n
 ```
 
-- `shift_right` · line 118 · unverified · axioms unavailable
+- `A239430.shift_right` · line 118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_right (f g : ℕ → ℕ) (n : ℕ) :
-    conv f (shift g) n = conv f (interiorAt g) n + conv f (leftAt g) n
+A239430.shift_right (f g : ℕ → ℕ) (n : ℕ) : conv f (shift g) n = conv f (interiorAt g) n + conv f (leftAt g) n
 ```
 
-- `runs_count` · line 134 · unverified · axioms unavailable
+- `A239430.runs_count` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_count (n : ℕ) : a (n+1) = runs n + joins n
+A239430.runs_count (n : ℕ) : a (n + 1) = runs n + joins n
 ```
 
-- `runs_step` · line 139 · unverified · axioms unavailable
+- `A239430.runs_step` · line 139 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_step (n : ℕ) : runs (n+1) + ends n = runs n + starts n
+A239430.runs_step (n : ℕ) : runs (n + 1) + ends n = runs n + starts n
 ```
 
-- `runs_sum` · line 146 · unverified · axioms unavailable
+- `A239430.runs_sum` · line 146 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_sum (n : ℕ) :
-    runs n + ∑ i ∈ range n, ends i = ∑ i ∈ range n, starts i
+A239430.runs_sum (n : ℕ) : runs n + ∑ i ∈ range n, ends i = ∑ i ∈ range n, starts i
 ```
 
-- `endpoint_criterion` · line 155 · unverified · axioms unavailable
+- `A239430.endpoint_criterion` · line 155 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem endpoint_criterion (n : ℕ) : 2 ≤ a (n+1) ↔
-    2 + ∑ i ∈ range n, ends i ≤ joins n + ∑ i ∈ range n, starts i
+A239430.endpoint_criterion (n : ℕ) : 2 ≤ a (n + 1) ↔ 2 + ∑ i ∈ range n, ends i ≤ joins n + ∑ i ∈ range n, starts i
 ```
 
-- `curvature` · line 165 · unverified · axioms unavailable
+- `A239430.curvature` · line 165 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem curvature (n : ℕ) :
-    a n + a (n+2) + mixed n = 2 * a (n+1) + together n + starts n
+A239430.curvature (n : ℕ) : a n + a (n + 2) + mixed n = 2 * a (n + 1) + together n + starts n
 ```
 
-- `continuations` · line 180 · unverified · axioms unavailable
+- `A239430.continuations` · line 180 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma continuations (n : ℕ) (h : 3 + together n + starts n ≤ a n + a (n+2)) :
-    2 ≤ a (n+1)
+A239430.continuations (n : ℕ) (h : 3 + together n + starts n ≤ a n + a (n + 2)) : 2 ≤ a (n + 1)
 ```
 
-- `conv_pos_of` · line 186 · unverified · axioms unavailable
+- `A239430.conv_pos_of` · line 186 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_pos_of {f g : ℕ → ℕ} {n k : ℕ} (hk : k ≤ n)
-    (hf : 0 < f k) (hg : 0 < g (n-k)) : 0 < conv f g n
+A239430.conv_pos_of {f g : ℕ → ℕ} {n k : ℕ} (hk : k ≤ n) (hf : 0 < f k) (hg : 0 < g (n - k)) : 0 < conv f g n
 ```
 
-- `runs_pos` · line 192 · unverified · axioms unavailable
+- `A239430.runs_pos` · line 192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_pos {n : ℕ} (ha : 0 < a (n+1)) : 0 < runs n
+A239430.runs_pos {n : ℕ} (ha : 0 < a (n + 1)) : 0 < runs n
 ```
 
-- `failure_at_end` · line 226 · unverified · axioms unavailable
+- `A239430.failure_at_end` · line 226 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem failure_at_end {n : ℕ} (h : 2 ≤ a n) (hf : a (n+1) < 2) :
-    0 < together n ∨ 0 < together (n+1)
+A239430.failure_at_end {n : ℕ} (h : 2 ≤ a n) (hf : a (n + 1) < 2) : 0 < together n ∨ 0 < together (n + 1)
 ```
 
-- `propagate_end` · line 238 · unverified · axioms unavailable
+- `A239430.propagate_end` · line 238 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem propagate_end {b : ℕ} (base : 2 ≤ a b)
-    (h : ∀ n ≥ b, 0 < together n ∨ 0 < together (n+1) → 2 ≤ a (n+1)) :
-    ∀ n ≥ b, 2 ≤ a n
+A239430.propagate_end {b : ℕ} (base : 2 ≤ a b)
+  (h : ∀ n ≥ b, 0 < together n ∨ 0 < together (n + 1) → 2 ≤ OMA.S_oeis_a239430.a (n + 1)) (n : ℕ) :
+  n ≥ b → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `right_pair` · line 249 · unverified · axioms unavailable
+- `A239430.right_pair` · line 249 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma right_pair {n : ℕ} (h : 0 < together n) :
-    ∃ k m : ℕ, k+m=n ∧ 0 < k ∧ 0 < m ∧
-      (intervalCount k).Prime ∧ ¬ (intervalCount (k+1)).Prime ∧
-      IsSquare (intervalCount m) ∧ ¬ IsSquare (intervalCount (m+1))
+A239430.right_pair {n : ℕ} (h : 0 < together n) :
+  ∃ k m,
+    k + m = n ∧
+      0 < k ∧
+        0 < m ∧
+          Nat.Prime (intervalCount k) ∧
+            ¬Nat.Prime (intervalCount (k + 1)) ∧ IsSquare (intervalCount m) ∧ ¬IsSquare (intervalCount (m + 1))
 ```
 
-- `changes` · line 278 · unverified · axioms unavailable
+- `A239430.changes` · line 278 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma changes {k : ℕ} (hk : 0 < k) (h : intervalCount k ≠ intervalCount (k+1)) :
-    edgePrime k
+A239430.changes {k : ℕ} (hk : 0 < k) (h : intervalCount k ≠ intervalCount (k + 1)) : edgePrime k
 ```
 
-- `edge_of_together` · line 291 · unverified · axioms unavailable
+- `A239430.edge_of_together` · line 291 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem edge_of_together {n : ℕ} (h : 0 < together n) :
-    ∃ k m, k+m = n ∧ edgePair k m
+A239430.edge_of_together {n : ℕ} (h : 0 < together n) : ∃ k m, k + m = n ∧ edgePair k m
 ```
 
-- `reduce_to_edges` · line 297 · unverified · axioms unavailable
+- `A239430.reduce_to_edges` · line 297 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduce_to_edges {b : ℕ} (h0 : 2 ≤ a b)
-    (h : ∀ k m, edgePair k m → b < k+m → 2 ≤ a (k+m))
-    (h' : ∀ k m, edgePair k m → b ≤ k+m → 2 ≤ a (k+m+1)) :
-    ∀ n ≥ b, 2 ≤ a n
+A239430.reduce_to_edges {b : ℕ} (h0 : 2 ≤ a b)
+  (h : ∀ (k m : ℕ), edgePair k m → b < k + m → 2 ≤ OMA.S_oeis_a239430.a (k + m))
+  (h' : ∀ (k m : ℕ), edgePair k m → b ≤ k + m → 2 ≤ OMA.S_oeis_a239430.a (k + m + 1)) (n : ℕ) :
+  n ≥ b → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `two_run_starts` · line 311 · unverified · axioms unavailable
+- `A239430.two_run_starts` · line 311 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma two_run_starts {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) (hne : i ≠ j)
-    (hpi : (intervalCount (i+1)).Prime) (hpj : (intervalCount (j+1)).Prime)
-    (hsi : rightAt S (n-i) = 1) (hsj : rightAt S (n-j) = 1) :
-    2 ≤ runs n
+A239430.two_run_starts {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) (hne : i ≠ j) (hpi : Nat.Prime (intervalCount (i + 1)))
+  (hpj : Nat.Prime (intervalCount (j + 1))) (hsi : rightAt S (n - i) = 1) (hsj : rightAt S (n - j) = 1) : 2 ≤ runs n
 ```
 
-- `preserve_runs` · line 330 · unverified · axioms unavailable
+- `A239430.preserve_runs` · line 330 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma preserve_runs {b : ℕ} (h0 : 2 ≤ runs b)
-    (h : ∀ n ≥ b, starts n < ends n → 2 ≤ runs n → runs n ≤ 2 * ends n →
-       ends n + 2 ≤ runs n + starts n) :
-    ∀ n ≥ b, 2 ≤ runs n
+A239430.preserve_runs {b : ℕ} (h0 : 2 ≤ runs b)
+  (h : ∀ n ≥ b, starts n < ends n → 2 ≤ runs n → runs n ≤ 2 * ends n → ends n + 2 ≤ runs n + starts n) (n : ℕ) :
+  n ≥ b → 2 ≤ runs n
 ```
 
-- `runs_base_aux` · line 346 · unverified · axioms unavailable
+- `A239430.runs_base_aux` · line 346 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_base_aux (hi : (intervalCount 99952).Prime) (hj : (intervalCount 99918).Prime) :
-    2 ≤ runs 99999
+A239430.runs_base_aux (hi : Nat.Prime (intervalCount 99952)) (hj : Nat.Prime (intervalCount 99918)) : 2 ≤ runs 99999
 ```
 
-- `reduced_loss` · line 352 · unverified · axioms unavailable
+- `A239430.reduced_loss` · line 352 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem reduced_loss {b : ℕ} (h0 : 2 ≤ runs b)
-    (loss : ∀ n ≥ b, starts n < ends n → 2 ≤ runs n → runs n ≤ 2 * ends n →
-      ends n + 2 ≤ runs n + starts n) : ∀ n > b, 2 ≤ a n
+A239430.reduced_loss {b : ℕ} (h0 : 2 ≤ runs b)
+  (loss : ∀ n ≥ b, starts n < ends n → 2 ≤ runs n → runs n ≤ 2 * ends n → ends n + 2 ≤ runs n + starts n) (n : ℕ) :
+  n > b → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `ends_le` · line 361 · unverified · axioms unavailable
+- `A239430.ends_le` · line 361 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ends_le (n : ℕ) : ends n ≤ runs n
+A239430.ends_le (n : ℕ) : ends n ≤ runs n
 ```
 
-- `starts_le` · line 367 · unverified · axioms unavailable
+- `A239430.starts_le` · line 367 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma starts_le (n : ℕ) : starts n ≤ runs (n+1)
+A239430.starts_le (n : ℕ) : starts n ≤ runs (n + 1)
 ```
 
-- `overlap` · line 380 · unverified · axioms unavailable
+- `A239430.overlap` · line 380 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma overlap (n : ℕ) :
-    runs n = ends n + conv (leftAt P) (interiorAt S) n +
-      conv (interiorAt P) (rightAt S) (n+1)
+A239430.overlap (n : ℕ) : runs n = ends n + conv (leftAt P) (interiorAt S) n + conv (interiorAt P) (rightAt S) (n + 1)
 ```
 
-- `persistent_le` · line 388 · unverified · axioms unavailable
+- `A239430.persistent_le` · line 388 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma persistent_le (n : ℕ) : persistent n + ends n ≤ runs n
+A239430.persistent_le (n : ℕ) : persistent n + ends n ≤ runs n
 ```
 
-- `transfer` · line 395 · unverified · axioms unavailable
+- `A239430.transfer` · line 395 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma transfer (n : ℕ) (h : 2 ≤ persistent n + starts n) : 2 ≤ a (n+2)
+A239430.transfer (n : ℕ) (h : 2 ≤ persistent n + starts n) : 2 ≤ a (n + 2)
 ```
 
-### [`peak.lean`](lean/unverified/peak.lean)
+### [`peak.lean`](lean/peak.lean)
 
-**unverified (not standalone, imports `Rec.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Rec.lean`).**
 
-First error
+- `A239430.Record.le_peak` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
-> unknown module prefix 'Rec'
-
-- `le_peak` · line 9 · unverified · axioms unavailable
-
 ```lean
-lemma le_peak {t n : ℕ} (h : t ≤ n) : intervalCount t ≤ peak n
+A239430.Record.le_peak {t n : ℕ} (h : t ≤ n) : intervalCount t ≤ peak n
 ```
 
-- `peak_witness` · line 12 · unverified · axioms unavailable
+- `A239430.Record.peak_witness` · line 12 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak_witness (n : ℕ) : ∃ i ≤ n, intervalCount i = peak n
+A239430.Record.peak_witness (n : ℕ) : ∃ i ≤ n, intervalCount i = peak n
 ```
 
-- `peak_le` · line 18 · unverified · axioms unavailable
+- `A239430.Record.peak_le` · line 18 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak_le (n : ℕ) : peak n ≤ n
+A239430.Record.peak_le (n : ℕ) : peak n ≤ n
 ```
 
-- `log_ratio` · line 23 · unverified · axioms unavailable
+- `A239430.Record.log_ratio` · line 23 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma log_ratio {x y : ℝ} (hx : 0 < x) (h : x ≤ y) (hl : 1 ≤ log x) :
-    x * log y ≤ y * log x
+A239430.Record.log_ratio {x y : ℝ} (hx : 0 < x) (h : x ≤ y) (hl : 1 ≤ Real.log x) : x * Real.log y ≤ y * Real.log x
 ```
 
-- `peak_bound` · line 32 · unverified · axioms unavailable
+- `A239430.Record.peak_bound` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem peak_bound : ∀ᶠ n : ℕ in atTop,
-    (peak n:ℝ) * log n ≤ 1.304*n
+A239430.Record.peak_bound : ∀ᶠ (n : ℕ) in atTop, ↑(peak n) * Real.log ↑n ≤ 1.304 * ↑n
 ```
 
-- `peak_separation` · line 49 · unverified · axioms unavailable
+- `A239430.Record.peak_separation` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak_separation : ∀ᶠ n : ℕ in atTop, ∀ y : ℕ, 197*n ≤ 100*y → y ≤ 2*n →
-    0.066 * n ≤ ((intervalCount y : ℝ) - peak n) * Real.log n
+A239430.Record.peak_separation :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ (y : ℕ), 197 * n ≤ 100 * y → y ≤ 2 * n → 66e-3 * ↑n ≤ (↑(intervalCount y) - ↑(peak n)) * Real.log ↑n
 ```
 
-- `rec_primes` · line 72 · unverified · axioms unavailable
+- `A239430.Record.rec_primes` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rec_primes (z : ℕ) : Nat.primeCounting (intervalCount z) ≤ (primeRec z).card
+A239430.Record.rec_primes (z : ℕ) : (intervalCount z).primeCounting ≤ #(primeRec z)
 ```
 
-- `rec_squares` · line 82 · unverified · axioms unavailable
+- `A239430.Record.rec_squares` · line 82 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rec_squares (n y : ℕ) :
-    (intervalCount y).sqrt - (peak n).sqrt ≤ (squareRec n y).card
+A239430.Record.rec_squares (n y : ℕ) : (intervalCount y).sqrt - (peak n).sqrt ≤ #(squareRec n y)
 ```
 
-- `rec_K` · line 98 · unverified · axioms unavailable
+- `A239430.Record.rec_K` · line 98 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rec_K : ∀ᶠ n : ℕ in atTop,
-    0.002 * n ≤ ((primeRec (n/100)).card : ℝ) * (Real.log n)^2
+A239430.Record.rec_K : ∀ᶠ (n : ℕ) in atTop, 2e-3 * ↑n ≤ ↑(#(primeRec (n / 100))) * Real.log ↑n ^ 2
 ```
 
-- `peak_gap` · line 134 · unverified · axioms unavailable
+- `A239430.Record.peak_gap` · line 134 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma peak_gap (n y : ℕ) (hy : y ≤ 2*n) (hn : 1 ≤ n) :
-    (intervalCount y:ℝ) - peak n ≤
-      4 * √(n:ℝ) * (↑((intervalCount y).sqrt - (peak n).sqrt : ℕ) + 1)
+A239430.Record.peak_gap (n y : ℕ) (hy : y ≤ 2 * n) (hn : 1 ≤ n) :
+  ↑(intervalCount y) - ↑(peak n) ≤ 4 * √↑n * (↑((intervalCount y).sqrt - (peak n).sqrt) + 1)
 ```
 
-- `rec_M` · line 162 · unverified · axioms unavailable
+- `A239430.Record.rec_M` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rec_M : ∀ᶠ n : ℕ in atTop, 0.01 * √(n:ℝ) ≤
-    ((squareRec n (2*n-n/100)).card : ℝ) * Real.log n
+A239430.Record.rec_M : ∀ᶠ (n : ℕ) in atTop, 1e-2 * √↑n ≤ ↑(#(squareRec n (2 * n - n / 100))) * Real.log ↑n
 ```
 
-- `partition_records` · line 188 · unverified · axioms unavailable
+- `A239430.Record.partition_records` · line 188 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma partition_records {N B y z : ℕ} (hb : z+y ≤ B) (T : ℕ) :
-    (primeRec z).card * (squareRec N y).card ≤
-      (recordRich N B T).card * (squareRec N y).card + B * T
+A239430.Record.partition_records {N B y z : ℕ} (hb : z + y ≤ B) (T : ℕ) :
+  #(primeRec z) * #(squareRec N y) ≤ #(recordRich N B T) * #(squareRec N y) + B * T
 ```
 
-- `records_many` · line 235 · unverified · axioms unavailable
+- `A239430.Record.records_many` · line 235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem records_many : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    200000 * T * (Real.log n)^3 ≤ √(n:ℝ) →
-    0.001 * n ≤ ((recordRich n (2*n) T).card : ℝ) * (Real.log n)^2
+A239430.Record.records_many :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ (T : ℕ), 200000 * ↑T * Real.log ↑n ^ 3 ≤ √↑n → 1e-3 * ↑n ≤ ↑(#(recordRich n (2 * n) T)) * Real.log ↑n ^ 2
 ```
 
-- `records_power` · line 254 · unverified · axioms unavailable
+- `A239430.Record.records_power` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem records_power : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    T^8 ≤ n → 0.001 * n ≤ ((recordRich n (2*n) T).card : ℝ) * (Real.log n)^2
+A239430.Record.records_power :
+  ∀ᶠ (n : ℕ) in atTop, ∀ (T : ℕ), T ^ 8 ≤ n → 1e-3 * ↑n ≤ ↑(#(recordRich n (2 * n) T)) * Real.log ↑n ^ 2
 ```
 
-- `simultaneous_rich` · line 280 · unverified · axioms unavailable
+- `A239430.Record.simultaneous_rich` · line 280 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem simultaneous_rich : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ, T^8 ≤ n →
-    0.001*n ≤ (((Ioc n (2*n)).filter (fun s =>
-      T ≤ a s ∧ T ≤ (gb (2*s-2)).card + 1)).card : ℝ) * (Real.log n)^2
+A239430.Record.simultaneous_rich :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ (T : ℕ),
+      T ^ 8 ≤ n →
+        1e-3 * ↑n ≤ ↑(#({s ∈ Ioc n (2 * n) | T ≤ OMA.S_oeis_a239430.a s ∧ T ≤ #(gb (2 * s - 2)) + 1})) * Real.log ↑n ^ 2
 ```
 
-- `blocked_of_change` · line 299 · unverified · axioms unavailable
+- `A239430.Record.blocked_of_change` · line 299 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma blocked_of_change {k : ℕ} (hk : 0 < k) (hr : fresh k)
-    (h : intervalCount (k+1) ≠ intervalCount k) : blocked k
+A239430.Record.blocked_of_change {k : ℕ} (hk : 0 < k) (hr : fresh k) (h : intervalCount (k + 1) ≠ intervalCount k) :
+  blocked k
 ```
 
-- `blocked_residue` · line 307 · unverified · axioms unavailable
+- `A239430.Record.blocked_residue` · line 307 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma blocked_residue {k : ℕ} (h : blocked k) : k%6 = 0 ∨ k%6 = 3 ∨ k%6 = 4
+A239430.Record.blocked_residue {k : ℕ} (h : blocked k) : k % 6 = 0 ∨ k % 6 = 3 ∨ k % 6 = 4
 ```
 
-- `no_stopped` · line 323 · unverified · axioms unavailable
+- `A239430.Record.no_stopped` · line 323 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma no_stopped {s : ℕ} (hs : s%6 = 5) : stopped s = ∅
+A239430.Record.no_stopped {s : ℕ} (hs : s % 6 = 5) : stopped s = ∅
 ```
 
-- `send_inj` · line 334 · unverified · axioms unavailable
+- `A239430.Record.send_inj` · line 334 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma send_inj {i j : ℕ} (hi : fresh i) (hj : fresh j) (he : send i = send j) : i = j
+A239430.Record.send_inj {i j : ℕ} (hi : fresh i) (hj : fresh j) (he : send i = send j) : i = j
 ```
 
-- `send_bound` · line 348 · unverified · axioms unavailable
+- `A239430.Record.send_bound` · line 348 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem send_bound (s : ℕ) : (both s).card ≤ a (s+1) + (stopped s).card
+A239430.Record.send_bound (s : ℕ) : #(both s) ≤ a (s + 1) + #(stopped s)
 ```
 
-- `shift_five` · line 373 · unverified · axioms unavailable
+- `A239430.Record.shift_five` · line 373 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem shift_five {s : ℕ} (hs : s%6 = 5) : (both s).card ≤ a (s+1)
+A239430.Record.shift_five {s : ℕ} (hs : s % 6 = 5) : #(both s) ≤ a (s + 1)
 ```
-
-### [`prime.lean`](lean/unverified/prime.lean)
-
-**unverified (not standalone, imports `Quant.lean`) — fails, imports an unchecked sibling.**
 
-First error
+### [`prime.lean`](lean/prime.lean)
 
-> unknown module prefix 'Quant'
+**verified (not standalone, imports `Quant.lean`).**
 
-- `lower_lower` · line 17 · unverified · axioms unavailable
+- `A239430.Corners.lower_lower` · line 17 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lower_lower (s : ℕ) :
-    (shape lower lower s).card ≤ (oddSum 1 (s+2)).card
+A239430.Corners.lower_lower (s : ℕ) : #(shape lower lower s) ≤ #(oddSum 1 (s + 2))
 ```
 
-- `upper_upper` · line 30 · unverified · axioms unavailable
+- `A239430.Corners.upper_upper` · line 30 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma upper_upper (s : ℕ) :
-    (shape upper upper s).card ≤ (oddSum 1 (2*s+2)).card
+A239430.Corners.upper_upper (s : ℕ) : #(shape upper upper s) ≤ #(oddSum 1 (2 * s + 2))
 ```
 
-- `lower_upper` · line 43 · unverified · axioms unavailable
+- `A239430.Corners.lower_upper` · line 43 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma lower_upper (s : ℕ) :
-    (shape lower upper s).card ≤ (oddSum 2 (2*s+3)).card
+A239430.Corners.lower_upper (s : ℕ) : #(shape lower upper s) ≤ #(oddSum 2 (2 * s + 3))
 ```
 
-- `upper_lower` · line 56 · unverified · axioms unavailable
+- `A239430.Corners.upper_lower` · line 56 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma upper_lower (s : ℕ) :
-    (shape upper lower s).card ≤ (oddSum 2 (2*s+3)).card
+A239430.Corners.upper_lower (s : ℕ) : #(shape upper lower s) ≤ #(oddSum 2 (2 * s + 3))
 ```
 
-- `odd_empty` · line 71 · unverified · axioms unavailable
+- `A239430.Corners.odd_empty` · line 71 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma odd_empty {s : ℕ} (hs : s%2=1) : oddSum 1 s = ∅
+A239430.Corners.odd_empty {s : ℕ} (hs : s % 2 = 1) : oddSum 1 s = ∅
 ```
 
-- `prime_change` · line 81 · unverified · axioms unavailable
+- `A239430.Corners.prime_change` · line 81 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma prime_change {k : ℕ} (hk : 1 < k) (he : intervalCount k ≠ intervalCount (k+1)) :
-    lower k ∨ upper k
+A239430.Corners.prime_change {k : ℕ} (hk : 1 < k) (he : intervalCount k ≠ intervalCount (k + 1)) : lower k ∨ upper k
 ```
 
-- `p_change` · line 85 · unverified · axioms unavailable
+- `A239430.Corners.p_change` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma p_change {k : ℕ} (h : P k ≠ P (k+1)) : lower k ∨ upper k
+A239430.Corners.p_change {k : ℕ} (h : P k ≠ P (k + 1)) : lower k ∨ upper k
 ```
 
-- `s_change` · line 94 · unverified · axioms unavailable
+- `A239430.Corners.s_change` · line 94 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma s_change {k : ℕ} (h : S k ≠ S (k+1)) : k=0 ∨ lower k ∨ upper k
+A239430.Corners.s_change {k : ℕ} (h : S k ≠ S (k + 1)) : k = 0 ∨ lower k ∨ upper k
 ```
 
-- `change_count` · line 113 · unverified · axioms unavailable
+- `A239430.Corners.change_count` · line 113 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma change_count (s : ℕ) : (simultaneous s).card ≤ amount s + 1
+A239430.Corners.change_count (s : ℕ) : #(simultaneous s) ≤ amount s + 1
 ```
 
-- `conv_change_bound` · line 142 · unverified · axioms unavailable
+- `A239430.Corners.conv_change_bound` · line 142 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_change_bound (f : (ℕ → ℕ) → ℕ → ℕ)
-    (h1 : ∀ (a : ℕ → ℕ) (x : ℕ), a x = a (x+1) → f a x = 0)
-    (h2 : ∀ (a : ℕ → ℕ) (x : ℕ), f a x ≤ max (a x) (a (x+1))) (s : ℕ) :
-    conv (f P) (f S) s ≤ amount s + 1
+A239430.Corners.conv_change_bound (f : (ℕ → ℕ) → ℕ → ℕ) (h1 : ∀ (a : ℕ → ℕ) (x : ℕ), a x = a (x + 1) → f a x = 0)
+  (h2 : ∀ (a : ℕ → ℕ) (x : ℕ), f a x ≤ max (a x) (a (x + 1))) (s : ℕ) : conv (f P) (f S) s ≤ amount s + 1
 ```
 
-- `start_amount` · line 160 · unverified · axioms unavailable
+- `A239430.Corners.start_amount` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma start_amount (n : ℕ) : starts n ≤ amount n + 1
+A239430.Corners.start_amount (n : ℕ) : starts n ≤ amount n + 1
 ```
 
-- `end_amount` · line 164 · unverified · axioms unavailable
+- `A239430.Corners.end_amount` · line 164 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma end_amount (n : ℕ) : ends n ≤ amount (n+1) + 1
+A239430.Corners.end_amount (n : ℕ) : ends n ≤ amount (n + 1) + 1
 ```
 
-- `prime_alternative` · line 170 · unverified · axioms unavailable
+- `A239430.Corners.prime_alternative` · line 170 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem prime_alternative : ∀ᶠ d : ℕ in atTop, ∀ n : ℕ,
-    n+1 ∈ Ioc (2^d) (2^(d+1)) → a (n+1) < 2 →
-    ∀ T : ℕ, 1 ≤ T → 10*(T:ℝ)^3 ≤ (41/40:ℝ)^d →
-      (∃ u ∈ Ico (n-2*T) (n+2*T), T ≤ amount u) ∨
-      ∃ j < d, T < 2^j ∧ ∃ q : ℕ, let u
+A239430.Corners.prime_alternative :
+  ∀ᶠ (d : ℕ) in atTop,
+    ∀ (n : ℕ),
+      n + 1 ∈ Ioc (2 ^ d) (2 ^ (d + 1)) →
+        OMA.S_oeis_a239430.a (n + 1) < 2 →
+          ∀ (T : ℕ),
+            1 ≤ T →
+              10 * ↑T ^ 3 ≤ (41 / 40) ^ d →
+                (∃ u ∈ Ico (n - 2 * T) (n + 2 * T), T ≤ amount u) ∨
+                  ∃ j < d,
+                    T < 2 ^ j ∧
+                      ∃ q,
+                        have u := 2 ^ d + q * 2 ^ (j + 1);
+                        n + 1 ∈ Ioc u (u + 2 ^ (j + 1)) ∧ Local.jump u (2 ^ j) (n + 1) ((41 / 40) ^ d)
 ```
 
 ### [`q2.lean`](lean/unverified/q2.lean)
@@ -3682,7 +3560,7 @@ theorem prime_alternative : ∀ᶠ d : ℕ in atTop, ∀ n : ℕ,
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.exists_eq_of_forall_le_succ`
 
 No named theorems or lemmas found.
 
@@ -3692,7 +3570,7 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.primorial_le_four_pow`
 
 No named theorems or lemmas found.
 
@@ -3702,7 +3580,7 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Finset.sum_Ico_eq_sub'`
 
 No named theorems or lemmas found.
 
@@ -3712,7 +3590,7 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.sub_div`
 
 No named theorems or lemmas found.
 
@@ -3722,163 +3600,175 @@ No named theorems or lemmas found.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.testBit_add_of_disjoint`
 
 No named theorems or lemmas found.
 
-### [`quad.lean`](lean/unverified/quad.lean)
+### [`quad.lean`](lean/quad.lean)
 
-**unverified (not standalone, imports `Counts.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Counts.lean`).**
 
-First error
-
-> unknown module prefix 'Counts'
-
-- `mass_halves` · line 9 · unverified · axioms unavailable
+- `A239430.Local.mass_halves` · line 9 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mass_halves (x h : ℕ) :
-    mass x h + mass (x+h) h = mass x (h+h)
+A239430.Local.mass_halves (x h : ℕ) : mass x h + mass (x + h) h = mass x (h + h)
 ```
 
-- `mass_rect` · line 14 · unverified · axioms unavailable
+- `A239430.Local.mass_rect` · line 14 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mass_rect {n z y : ℕ} (h : z + y ≤ n+n) :
-    (primesTo z).card * (squaresFrom n y).card ≤ ∑ s ∈ Ioc n (n+n), a s
+A239430.Local.mass_rect {n z y : ℕ} (h : z + y ≤ n + n) : #(primesTo z) * #(squaresFrom n y) ≤ ∑ s ∈ Ioc n (n + n), a s
 ```
 
-- `mass_lower` · line 36 · unverified · axioms unavailable
+- `A239430.Local.mass_lower` · line 36 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem mass_lower : ∀ᶠ n : ℕ in atTop,
-    0.00002 * n * √(n:ℝ) ≤ mass n n * (log n)^3
+A239430.Local.mass_lower : ∀ᶠ (n : ℕ) in atTop, 2e-5 * ↑n * √↑n ≤ mass n n * Real.log ↑n ^ 3
 ```
 
-- `geom_dominates` · line 49 · unverified · axioms unavailable
+- `A239430.Local.geom_dominates` · line 49 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma geom_dominates : ∀ᶠ d : ℕ in atTop,
-    (11/4:ℝ)^d * d^3 < 0.00002 * 2^d * √((2:ℝ)^d)
+A239430.Local.geom_dominates : ∀ᶠ (d : ℕ) in atTop, (11 / 4) ^ d * ↑d ^ 3 < 2e-5 * 2 ^ d * √(2 ^ d)
 ```
 
-- `dyadic_mass` · line 64 · unverified · axioms unavailable
+- `A239430.Local.dyadic_mass` · line 64 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_mass : ∀ᶠ d : ℕ in atTop, (11/4:ℝ)^d < mass (2^d) (2^d)
+A239430.Local.dyadic_mass : ∀ᶠ (d : ℕ) in atTop, (11 / 4) ^ d < mass (2 ^ d) (2 ^ d)
 ```
 
-- `skew_of_low` · line 83 · unverified · axioms unavailable
+- `A239430.Local.skew_of_low` · line 83 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem skew_of_low {x d s : ℕ} (hs : s ∈ Ioc x (x+2^d))
-    (h : (11/4:ℝ)^d < mass x (2^d)) (ha : a s < 2) :
-    ∃ j < d, ∃ q : ℕ, let u
+A239430.Local.skew_of_low {x d s : ℕ} (hs : s ∈ Ioc x (x + 2 ^ d)) (h : (11 / 4) ^ d < mass x (2 ^ d)) (ha : a s < 2) :
+  ∃ j < d,
+    ∃ q,
+      have u := x + q * 2 ^ (j + 1);
+      s ∈ Ioc u (u + 2 ^ (j + 1)) ∧ skew u (2 ^ j) s
 ```
 
-- `necessary_skew` · line 116 · unverified · axioms unavailable
+- `A239430.Local.necessary_skew` · line 116 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem necessary_skew : ∀ᶠ d : ℕ in atTop, ∀ s ∈ Ioc (2^d) (2^(d+1)),
-    a s < 2 → ∃ j < d, ∃ q : ℕ, let u
+A239430.Local.necessary_skew :
+  ∀ᶠ (d : ℕ) in atTop,
+    ∀ s ∈ Ioc (2 ^ d) (2 ^ (d + 1)),
+      OMA.S_oeis_a239430.a s < 2 →
+        ∃ j < d,
+          ∃ q,
+            have u := 2 ^ d + q * 2 ^ (j + 1);
+            s ∈ Ioc u (u + 2 ^ (j + 1)) ∧ skew u (2 ^ j) s
 ```
 
-- `geom_strong` · line 125 · unverified · axioms unavailable
+- `A239430.Local.geom_strong` · line 125 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma geom_strong : ∀ᶠ d : ℕ in atTop,
-    (451/160:ℝ)^d * d^3 < 0.00001 * 2^d * √((2:ℝ)^d)
+A239430.Local.geom_strong : ∀ᶠ (d : ℕ) in atTop, (451 / 160) ^ d * ↑d ^ 3 < 1e-5 * 2 ^ d * √(2 ^ d)
 ```
 
-- `dyadic_strong` · line 140 · unverified · axioms unavailable
+- `A239430.Local.dyadic_strong` · line 140 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_strong : ∀ᶠ d : ℕ in atTop, 2 * (451/160:ℝ)^d < mass (2^d) (2^d)
+A239430.Local.dyadic_strong : ∀ᶠ (d : ℕ) in atTop, 2 * (451 / 160) ^ d < mass (2 ^ d) (2 ^ d)
 ```
 
-- `jump_of_low` · line 160 · unverified · axioms unavailable
+- `A239430.Local.jump_of_low` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma jump_of_low {x d s : ℕ} {B : ℝ} (hs : s ∈ Ioc x (x+2^d))
-    (h : 2*B*(11/4:ℝ)^d < mass x (2^d) + B*↑(2^d:ℕ)) (ha : ↑(a s) ≤ B) :
-    ∃ j < d, ∃ q : ℕ, let u
+A239430.Local.jump_of_low {x d s : ℕ} {B : ℝ} (hs : s ∈ Ioc x (x + 2 ^ d))
+  (h : 2 * B * (11 / 4) ^ d < mass x (2 ^ d) + B * ↑(2 ^ d)) (ha : ↑(a s) ≤ B) :
+  ∃ j < d,
+    ∃ q,
+      have u := x + q * 2 ^ (j + 1);
+      s ∈ Ioc u (u + 2 ^ (j + 1)) ∧ jump u (2 ^ j) s B
 ```
 
-- `necessary_jump` · line 192 · unverified · axioms unavailable
+- `A239430.Local.necessary_jump` · line 192 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem necessary_jump : ∀ᶠ d : ℕ in atTop, ∀ s ∈ Ioc (2^d) (2^(d+1)),
-    (a s : ℝ) ≤ (41/40:ℝ)^d → ∃ j < d, ∃ q : ℕ, let u
+A239430.Local.necessary_jump :
+  ∀ᶠ (d : ℕ) in atTop,
+    ∀ s ∈ Ioc (2 ^ d) (2 ^ (d + 1)),
+      ↑(OMA.S_oeis_a239430.a s) ≤ (41 / 40) ^ d →
+        ∃ j < d,
+          ∃ q,
+            have u := 2 ^ d + q * 2 ^ (j + 1);
+            s ∈ Ioc u (u + 2 ^ (j + 1)) ∧ jump u (2 ^ j) s ((41 / 40) ^ d)
 ```
 
-- `jump_scale` · line 202 · unverified · axioms unavailable
+- `A239430.Local.jump_scale` · line 202 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma jump_scale (d : ℕ) : (2:ℝ)^d ≤ ((41/40:ℝ)^d)^30
+A239430.Local.jump_scale (d : ℕ) : 2 ^ d ≤ ((41 / 40) ^ d) ^ 30
 ```
 
-- `adjacent_lower` · line 207 · unverified · axioms unavailable
+- `A239430.Local.adjacent_lower` · line 207 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma adjacent_lower (n : ℕ) : joins n ≤ a n
+A239430.Local.adjacent_lower (n : ℕ) : joins n ≤ a n
 ```
 
-- `adjacent_upper` · line 211 · unverified · axioms unavailable
+- `A239430.Local.adjacent_upper` · line 211 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma adjacent_upper (n : ℕ) : joins n ≤ a (n+2)
+A239430.Local.adjacent_upper (n : ℕ) : joins n ≤ a (n + 2)
 ```
 
-- `forward_bound` · line 216 · unverified · axioms unavailable
+- `A239430.Local.forward_bound` · line 216 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma forward_bound {n T : ℕ} (h : a (n+1) ≤ 1) (j : ℕ)
-    (hc : ∀ i ∈ Ico n (n+j), starts i ≤ T) :
-    runs (n+j) ≤ 1+j*T ∧ a (n+j+1) ≤ 1+j*(1+j*T)
+A239430.Local.forward_bound {n T : ℕ} (h : a (n + 1) ≤ 1) (j : ℕ) (hc : ∀ i ∈ Ico n (n + j), starts i ≤ T) :
+  runs (n + j) ≤ 1 + j * T ∧ a (n + j + 1) ≤ 1 + j * (1 + j * T)
 ```
 
-- `backward_bound` · line 235 · unverified · axioms unavailable
+- `A239430.Local.backward_bound` · line 235 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma backward_bound {n T : ℕ} (h : a (n+1) ≤ 1) (j : ℕ) (hj : j ≤ n)
-    (hc : ∀ i ∈ Ico (n-j) n, ends i ≤ T) :
-    runs (n-j) ≤ 1+j*T ∧ a (n-j+1) ≤ 1+j*(1+j*T)
+A239430.Local.backward_bound {n T : ℕ} (h : a (n + 1) ≤ 1) (j : ℕ) (hj : j ≤ n) (hc : ∀ i ∈ Ico (n - j) n, ends i ≤ T) :
+  runs (n - j) ≤ 1 + j * T ∧ a (n - j + 1) ≤ 1 + j * (1 + j * T)
 ```
 
-- `close_bound` · line 254 · unverified · axioms unavailable
+- `A239430.Local.close_bound` · line 254 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma close_bound {n T t : ℕ} (ht : 0 < t) (h : a (n+1) ≤ 1) (hT : 1 ≤ T)
-    (hl : n+1 ≤ t+2*T) (hr : t ≤ n+1+2*T)
-    (hc : ∀ i ∈ Ico n (n+2*T), starts i ≤ T)
-    (he : ∀ i ∈ Ico (n-2*T) n, ends i ≤ T) : a t ≤ 7*T^3
+A239430.Local.close_bound {n T t : ℕ} (ht : 0 < t) (h : a (n + 1) ≤ 1) (hT : 1 ≤ T) (hl : n + 1 ≤ t + 2 * T)
+  (hr : t ≤ n + 1 + 2 * T) (hc : ∀ i ∈ Ico n (n + 2 * T), starts i ≤ T) (he : ∀ i ∈ Ico (n - 2 * T) n, ends i ≤ T) :
+  a t ≤ 7 * T ^ 3
 ```
 
-- `mass_ceiling` · line 277 · unverified · axioms unavailable
+- `A239430.Local.mass_ceiling` · line 277 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma mass_ceiling {x h L : ℕ} (ha : ∀ t ∈ Ioc x (x+h), a t ≤ L) :
-    mass x h ≤ (L:ℝ)*h
+A239430.Local.mass_ceiling {x h L : ℕ} (ha : ∀ t ∈ Ioc x (x + h), OMA.S_oeis_a239430.a t ≤ L) : mass x h ≤ ↑L * ↑h
 ```
 
-- `jump_far` · line 284 · unverified · axioms unavailable
+- `A239430.Local.jump_far` · line 284 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma jump_far {x h n T : ℕ} {B : ℝ} (hT : 1 ≤ T) (hb : 10*(T:ℝ)^3 ≤ B)
-    (hs : n+1 ∈ Ioc x (x+(h+h))) (hj : jump x h (n+1) B) (ha : a (n+1) ≤ 1)
-    (hc : ∀ i ∈ Ico n (n+2*T), starts i ≤ T)
-    (he : ∀ i ∈ Ico (n-2*T) n, ends i ≤ T) : T < h
+A239430.Local.jump_far {x h n T : ℕ} {B : ℝ} (hT : 1 ≤ T) (hb : 10 * ↑T ^ 3 ≤ B) (hs : n + 1 ∈ Ioc x (x + (h + h)))
+  (hj : jump x h (n + 1) B) (ha : a (n + 1) ≤ 1) (hc : ∀ i ∈ Ico n (n + 2 * T), starts i ≤ T)
+  (he : ∀ i ∈ Ico (n - 2 * T) n, ends i ≤ T) : T < h
 ```
 
-- `scale_alternative` · line 308 · unverified · axioms unavailable
+- `A239430.Local.scale_alternative` · line 308 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem scale_alternative : ∀ᶠ d : ℕ in atTop, ∀ n : ℕ,
-    n+1 ∈ Ioc (2^d) (2^(d+1)) → a (n+1) < 2 →
-    ∀ T : ℕ, 1 ≤ T → 10*(T:ℝ)^3 ≤ (41/40:ℝ)^d →
-      (∃ i ∈ Ico n (n+2*T), T < starts i) ∨
-      (∃ i ∈ Ico (n-2*T) n, T < ends i) ∨
-      ∃ j < d, T < 2^j ∧ ∃ q : ℕ, let u
+A239430.Local.scale_alternative :
+  ∀ᶠ (d : ℕ) in atTop,
+    ∀ (n : ℕ),
+      n + 1 ∈ Ioc (2 ^ d) (2 ^ (d + 1)) →
+        OMA.S_oeis_a239430.a (n + 1) < 2 →
+          ∀ (T : ℕ),
+            1 ≤ T →
+              10 * ↑T ^ 3 ≤ (41 / 40) ^ d →
+                (∃ i ∈ Ico n (n + 2 * T), T < starts i) ∨
+                  (∃ i ∈ Ico (n - 2 * T) n, T < ends i) ∨
+                    ∃ j < d,
+                      T < 2 ^ j ∧
+                        ∃ q,
+                          have u := 2 ^ d + q * 2 ^ (j + 1);
+                          n + 1 ∈ Ioc u (u + 2 ^ (j + 1)) ∧ jump u (2 ^ j) (n + 1) ((41 / 40) ^ d)
 ```
 
 ### [`query.lean`](lean/unverified/query.lean)
@@ -3887,450 +3777,415 @@ theorem scale_alternative : ∀ᶠ d : ℕ in atTop, ∀ n : ℕ,
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.testBit_shiftLeft_of_lt`
 
 No named theorems or lemmas found.
 
-### [`record.lean`](lean/unverified/record.lean)
+### [`record.lean`](lean/record.lean)
 
-**unverified (not standalone, imports `Joined.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Joined.lean`).**
 
-First error
-
-> unknown module prefix 'Joined'
-
-- `first_step` · line 10 · unverified · axioms unavailable
+- `A239430.Record.first_step` · line 10 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma first_step {x : ℕ} (hx : 1 < x) (hf : fresh x) :
-    (2*x-1).Prime ∧ ¬x.Prime
+A239430.Record.first_step {x : ℕ} (hx : 1 < x) (hf : fresh x) : Nat.Prime (2 * x - 1) ∧ ¬Nat.Prime x
 ```
 
-- `both_le` · line 26 · unverified · axioms unavailable
+- `A239430.Record.both_le` · line 26 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma both_le (n : ℕ) : (both n).card ≤ a n
+A239430.Record.both_le (n : ℕ) : #(both n) ≤ a n
 ```
 
-- `both_le_goldbach` · line 32 · unverified · axioms unavailable
+- `A239430.Record.both_le_goldbach` · line 32 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem both_le_goldbach (n : ℕ) : (both n).card ≤ (gb (2*n-2)).card + 1
+A239430.Record.both_le_goldbach (n : ℕ) : #(both n) ≤ #(gb (2 * n - 2)) + 1
 ```
 
-- `goldbach_of_records` · line 57 · unverified · axioms unavailable
+- `A239430.Record.goldbach_of_records` · line 57 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem goldbach_of_records {B : ℕ} (h : ∀ n ≥ B, 2 ≤ (both n).card) :
-    ∀ s : ℕ, 2*B ≤ s → Even s → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p+q = s
+A239430.Record.goldbach_of_records {B : ℕ} (h : ∀ n ≥ B, 2 ≤ #(both n)) (s : ℕ) :
+  2 * B ≤ s → Even s → ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p + q = s
 ```
 
-- `ge_level` · line 67 · unverified · axioms unavailable
+- `A239430.Record.ge_level` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma ge_level (v : ℕ) : ∃ i, v ≤ intervalCount i
+A239430.Record.ge_level (v : ℕ) : ∃ i, v ≤ intervalCount i
 ```
 
-- `visit_le` · line 72 · unverified · axioms unavailable
+- `A239430.Record.visit_le` · line 72 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma visit_le {v i : ℕ} (h : v ≤ intervalCount i) : visit v ≤ i
+A239430.Record.visit_le {v i : ℕ} (h : v ≤ intervalCount i) : visit v ≤ i
 ```
 
-- `visit_spec` · line 75 · unverified · axioms unavailable
+- `A239430.Record.visit_spec` · line 75 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma visit_spec (v : ℕ) : intervalCount (visit v) = v ∧ fresh (visit v)
+A239430.Record.visit_spec (v : ℕ) : intervalCount (visit v) = v ∧ fresh (visit v)
 ```
 
-- `visit_space` · line 88 · unverified · axioms unavailable
+- `A239430.Record.visit_space` · line 88 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma visit_space {u v : ℕ} (h : u ≤ v) :
-    visit u + (v-u) ≤ visit v
+A239430.Record.visit_space {u v : ℕ} (h : u ≤ v) : visit u + (v - u) ≤ visit v
 ```
 
-- `rs_space` · line 97 · unverified · axioms unavailable
+- `A239430.Record.rs_space` · line 97 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_space (j : ℕ) : rs j + (2*j+1) ≤ rs (j+1)
+A239430.Record.rs_space (j : ℕ) : rs j + (2 * j + 1) ≤ rs (j + 1)
 ```
 
-- `rs_mono` · line 101 · unverified · axioms unavailable
+- `A239430.Record.rs_mono` · line 101 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_mono : StrictMono rs
+A239430.Record.rs_mono : StrictMono rs
 ```
 
-- `rs_level` · line 106 · unverified · axioms unavailable
+- `A239430.Record.rs_level` · line 106 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_level (j : ℕ) : intervalCount (rs j) = j*j
+A239430.Record.rs_level (j : ℕ) : intervalCount (rs j) = j * j
 ```
 
-- `rs_pos` · line 108 · unverified · axioms unavailable
+- `A239430.Record.rs_pos` · line 108 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_pos {j : ℕ} (hj : 0 < j) : 0 < rs j
+A239430.Record.rs_pos {j : ℕ} (hj : 0 < j) : 0 < rs j
 ```
 
-- `rs_prime` · line 111 · unverified · axioms unavailable
+- `A239430.Record.rs_prime` · line 111 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma rs_prime {j : ℕ} (hj : 1 < j) :
-    (2*rs j-1).Prime ∧ ¬(rs j).Prime
+A239430.Record.rs_prime {j : ℕ} (hj : 1 < j) : Nat.Prime (2 * rs j - 1) ∧ ¬Nat.Prime (rs j)
 ```
 
-- `probe_range` · line 118 · unverified · axioms unavailable
+- `A239430.Record.probe_range` · line 118 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma probe_range {n j : ℕ} (hj : j ∈ probes n) : 0 < rs j ∧ rs j ≤ n/2
+A239430.Record.probe_range {n j : ℕ} (hj : j ∈ probes n) : 0 < rs j ∧ rs j ≤ n / 2
 ```
 
-- `hits_le` · line 122 · unverified · axioms unavailable
+- `A239430.Record.hits_le` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem hits_le (n : ℕ) : (hits n).card ≤ a n
+A239430.Record.hits_le (n : ℕ) : #(hits n) ≤ a n
 ```
 
-- `composite_probes` · line 136 · unverified · axioms unavailable
+- `A239430.Record.composite_probes` · line 136 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem composite_probes : ∀ᶠ n : ℕ in atTop, a n < 2 →
-    ∃ e : ℕ, ∀ j ∈ probes n, j ≠ e →
-      ∃ p : ℕ, p.Prime ∧ p*p ≤ intervalCount (n-rs j) ∧ p ∣ intervalCount (n-rs j)
+A239430.Record.composite_probes :
+  ∀ᶠ (n : ℕ) in atTop,
+    a n < 2 →
+      ∃ e, ∀ j ∈ probes n, j ≠ e → ∃ p, Nat.Prime p ∧ p * p ≤ intervalCount (n - rs j) ∧ p ∣ intervalCount (n - rs j)
 ```
 
-- `growth24` · line 160 · unverified · axioms unavailable
+- `A239430.Record.growth24` · line 160 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma growth24 {s : ℕ} (hs : 256 ≤ s) : (s+1)^24 ≤ 2^s
+A239430.Record.growth24 {s : ℕ} (hs : 256 ≤ s) : (s + 1) ^ 24 ≤ 2 ^ s
 ```
 
-- `central_on_primes` · line 172 · unverified · axioms unavailable
+- `A239430.Record.central_on_primes` · line 172 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma central_on_primes (n : ℕ) :
-    n.centralBinom = ∏ p ∈ (2*n).primesLE, p ^ n.centralBinom.factorization p
+A239430.Record.central_on_primes (n : ℕ) : n.centralBinom = ∏ p ∈ (2 * n).primesLE, p ^ n.centralBinom.factorization p
 ```
 
-- `factor_bound` · line 183 · unverified · axioms unavailable
+- `A239430.Record.factor_bound` · line 183 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma factor_bound {n p : ℕ} (hn : 2 < n) (hp : p ∈ (2*n).primesLE) :
-    p ^ n.centralBinom.factorization p ≤
-      (if p ≤ sqrt (2*n) then 2*n else 1) * (if p ≤ 2*n/3 then p else 1) *
-      (if n < p then 2*n else 1)
+A239430.Record.factor_bound {n p : ℕ} (hn : 2 < n) (hp : p ∈ (2 * n).primesLE) :
+  p ^ n.centralBinom.factorization p ≤
+    ((if p ≤ (2 * n).sqrt then 2 * n else 1) * if p ≤ 2 * n / 3 then p else 1) * if n < p then 2 * n else 1
 ```
 
-- `central_upper` · line 206 · unverified · axioms unavailable
+- `A239430.Record.central_upper` · line 206 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma central_upper {n : ℕ} (hn : 2 < n) :
-    n.centralBinom ≤ (2*n)^(sqrt (2*n) + intervalCount n) * 4^(2*n/3)
+A239430.Record.central_upper {n : ℕ} (hn : 2 < n) :
+  n.centralBinom ≤ (2 * n) ^ ((2 * n).sqrt + intervalCount n) * 4 ^ (2 * n / 3)
 ```
 
-- `explicit_lower` · line 238 · unverified · axioms unavailable
+- `A239430.Record.explicit_lower` · line 238 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem explicit_lower {n : ℕ} (hn : 32768 ≤ n) :
-    2 * sqrt (2*n) < intervalCount n
+A239430.Record.explicit_lower {n : ℕ} (hn : 32768 ≤ n) : 2 * (2 * n).sqrt < intervalCount n
 ```
 
-- `pass_start` · line 274 · unverified · axioms unavailable
+- `A239430.Record.pass_start` · line 274 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pass_start (n : ℕ) : stage n 1 = probes n
+A239430.Record.pass_start (n : ℕ) : stage n 1 = probes n
 ```
 
-- `probe_count` · line 279 · unverified · axioms unavailable
+- `A239430.Record.probe_count` · line 279 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma probe_count (n : ℕ) : (probes n).card = (intervalCount (n/2)).sqrt
+A239430.Record.probe_count (n : ℕ) : #(probes n) = (intervalCount (n / 2)).sqrt
 ```
 
-- `start_count` · line 282 · unverified · axioms unavailable
+- `A239430.Record.start_count` · line 282 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma start_count {n : ℕ} (hn : 1000000 < n) : 30 ≤ (stage n 1).card
+A239430.Record.start_count {n : ℕ} (hn : 1000000 < n) : 30 ≤ #(stage n 1)
 ```
 
-- `stage_end` · line 288 · unverified · axioms unavailable
+- `A239430.Record.stage_end` · line 288 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma stage_end {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ d*d) :
-    stage n d = hits n
+A239430.Record.stage_end {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ d * d) : stage n d = hits n
 ```
 
-- `maintain` · line 321 · unverified · axioms unavailable
+- `A239430.Record.maintain` · line 321 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma maintain {n : ℕ} (hn : 1000000 < n) (h : Retention n) (b : ℕ) :
-    2 ≤ (stage n (2^b)).card
+A239430.Record.maintain {n : ℕ} (hn : 1000000 < n) (h : Retention n) (b : ℕ) : 2 ≤ #(stage n (2 ^ b))
 ```
 
-- `two_of_retention` · line 335 · unverified · axioms unavailable
+- `A239430.Record.two_of_retention` · line 335 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem two_of_retention {n : ℕ} (hn : 1000000 < n) (h : Retention n) : 2 ≤ a n
+A239430.Record.two_of_retention {n : ℕ} (hn : 1000000 < n) (h : Retention n) : 2 ≤ a n
 ```
 
-- `interval_upper` · line 344 · unverified · axioms unavailable
+- `A239430.Record.interval_upper` · line 344 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma interval_upper {t k : ℕ} (h : 2^t ≤ k) : t * intervalCount k ≤ 2*k
+A239430.Record.interval_upper {t k : ℕ} (h : 2 ^ t ≤ k) : t * intervalCount k ≤ 2 * k
 ```
 
-- `value_bounds` · line 368 · unverified · axioms unavailable
+- `A239430.Record.value_bounds` · line 368 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma value_bounds {n j : ℕ} (hn : 1000000 < n) (hj : j ∈ probes n) :
-    2 ≤ intervalCount (n-rs j) ∧ 9 * intervalCount (n-rs j) ≤ n
+A239430.Record.value_bounds {n j : ℕ} (hn : 1000000 < n) (hj : j ∈ probes n) :
+  2 ≤ intervalCount (n - rs j) ∧ 9 * intervalCount (n - rs j) ≤ n
 ```
 
-- `passes_iff` · line 376 · unverified · axioms unavailable
+- `A239430.Record.passes_iff` · line 376 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma passes_iff {x d : ℕ} (hx : 2 ≤ x) :
-    passes x d ↔ x.Prime ∨ d < x.minFac
+A239430.Record.passes_iff {x d : ℕ} (hx : 2 ≤ x) : passes x d ↔ Nat.Prime x ∨ d < x.minFac
 ```
 
-- `stage_sharp` · line 391 · unverified · axioms unavailable
+- `A239430.Record.stage_sharp` · line 391 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma stage_sharp {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ 9*(d*d)) :
-    stage n d = hits n
+A239430.Record.stage_sharp {n d : ℕ} (hn : 1000000 < n) (hd : n ≤ 9 * (d * d)) : stage n d = hits n
 ```
 
-- `decomposition` · line 409 · unverified · axioms unavailable
+- `A239430.Record.decomposition` · line 409 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma decomposition {n : ℕ} (hn : 1000000 < n) (d : ℕ) :
-    (stage n d).card = (stage n (2*d)).card + (removed n d).card
+A239430.Record.decomposition {n : ℕ} (hn : 1000000 < n) (d : ℕ) : #(stage n d) = #(stage n (2 * d)) + #(removed n d)
 ```
 
-- `retain_quarter` · line 430 · unverified · axioms unavailable
+- `A239430.Record.retain_quarter` · line 430 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma retain_quarter {n : ℕ} (hn : 1000000 < n) (h : Quarter n) (b : ℕ) :
-    2 ≤ (stage n (2^b)).card
+A239430.Record.retain_quarter {n : ℕ} (hn : 1000000 < n) (h : Quarter n) (b : ℕ) : 2 ≤ #(stage n (2 ^ b))
 ```
 
-- `two_of_quarter` · line 446 · unverified · axioms unavailable
+- `A239430.Record.two_of_quarter` · line 446 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem two_of_quarter {n : ℕ} (hn : 1000000 < n) (h : Quarter n) : 2 ≤ a n
+A239430.Record.two_of_quarter {n : ℕ} (hn : 1000000 < n) (h : Quarter n) : 2 ≤ a n
 ```
 
-- `band_loss` · line 453 · unverified · axioms unavailable
+- `A239430.Record.band_loss` · line 453 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem band_loss {n : ℕ} (hn : 1000000 < n) (h : a n < 2) :
-    ∃ b : ℕ, 9*(2^b*2^b) < n ∧
-      3 * (stage n (2^(b+1))).card < (removed n (2^b)).card + 3
+A239430.Record.band_loss {n : ℕ} (hn : 1000000 < n) (h : a n < 2) :
+  ∃ b, 9 * (2 ^ b * 2 ^ b) < n ∧ 3 * #(stage n (2 ^ (b + 1))) < #(removed n (2 ^ b)) + 3
 ```
 
-- `together_le` · line 466 · unverified · axioms unavailable
+- `A239430.Record.together_le` · line 466 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma together_le (n : ℕ) : together n ≤ a n
+A239430.Record.together_le (n : ℕ) : together n ≤ a n
 ```
 
-- `split_counts` · line 472 · unverified · axioms unavailable
+- `A239430.Record.split_counts` · line 472 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_counts (n : ℕ) :
-    before n + after n + mixed n = 2*a (n+1)
+A239430.Record.split_counts (n : ℕ) : before n + after n + mixed n = 2 * a (n + 1)
 ```
 
-- `no_join` · line 482 · unverified · axioms unavailable
+- `A239430.Record.no_join` · line 482 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma no_join {n : ℕ} (hf : a (n+1) < 2) : joins n = 0
+A239430.Record.no_join {n : ℕ} (hf : a (n + 1) < 2) : joins n = 0
 ```
 
-- `first_shape` · line 488 · unverified · axioms unavailable
+- `A239430.Record.first_shape` · line 488 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_shape {n : ℕ} (hp : 2 ≤ a n) (hf : a (n+1) < 2) :
-    joins n = 0 ∧
-    ((a (n+1) = 0 ∧ a n = together n ∧ a (n+2) = starts n ∧ mixed n = 0) ∨
-      (a (n+1) = 1 ∧ before n + after n + mixed n = 2 ∧
-        (0 < together n ∨
-          (a n = 2 ∧ before n = 2 ∧ mixed n = 0 ∧ a (n+2) = starts n ∧
-            together (n+1) = 1))))
+A239430.Record.first_shape {n : ℕ} (hp : 2 ≤ a n) (hf : a (n + 1) < 2) :
+  joins n = 0 ∧
+    (a (n + 1) = 0 ∧ a n = together n ∧ a (n + 2) = starts n ∧ mixed n = 0 ∨
+      a (n + 1) = 1 ∧
+        before n + after n + mixed n = 2 ∧
+          (0 < together n ∨ a n = 2 ∧ before n = 2 ∧ mixed n = 0 ∧ a (n + 2) = starts n ∧ together (n + 1) = 1))
 ```
 
-- `first_constraints` · line 506 · unverified · axioms unavailable
+- `A239430.Record.first_constraints` · line 506 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem first_constraints {n : ℕ} (hn : 1000000 ≤ n) (hp : 2 ≤ a n) (hf : a (n+1) < 2) :
-    (∃ k m, edgePair k m ∧ (k+m = n ∨ k+m = n+1)) ∧
-    (∃ b : ℕ, 9*(2^b*2^b) < n+1 ∧
-      3 * (stage (n+1) (2^(b+1))).card < (removed (n+1) (2^b)).card + 3) ∧
-    before n + after n + mixed n ≤ 2 ∧ persistent (n-1) + starts (n-1) ≤ 1
+A239430.Record.first_constraints {n : ℕ} (hn : 1000000 ≤ n) (hp : 2 ≤ a n) (hf : a (n + 1) < 2) :
+  (∃ k m, edgePair k m ∧ (k + m = n ∨ k + m = n + 1)) ∧
+    (∃ b, 9 * (2 ^ b * 2 ^ b) < n + 1 ∧ 3 * #(stage (n + 1) (2 ^ (b + 1))) < #(removed (n + 1) (2 ^ b)) + 3) ∧
+      before n + after n + mixed n ≤ 2 ∧ persistent (n - 1) + starts (n - 1) ≤ 1
 ```
 
-- `small_injective` · line 533 · unverified · axioms unavailable
+- `A239430.Record.small_injective` · line 533 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma small_injective {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
-    (K.filter fun k => ¬ (intervalCount k).Prime).card ≤ (available K X).card
+A239430.Record.small_injective {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
+  #({k ∈ K | ¬Nat.Prime (intervalCount k)}) ≤ #(available K X)
 ```
 
-- `packing` · line 555 · unverified · axioms unavailable
+- `A239430.Record.packing` · line 555 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem packing {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
-    K.card ≤ (available K X).card + a n
+A239430.Record.packing {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) : #K ≤ #(available K X) + a n
 ```
 
-- `packing_bound` · line 567 · unverified · axioms unavailable
+- `A239430.Record.packing_bound` · line 567 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem packing_bound {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) :
-    K.card ≤ Nat.primeCounting X.sqrt + a n
+A239430.Record.packing_bound {n X : ℕ} {K : Finset ℕ} (h : Sample n X K) : #K ≤ X.sqrt.primeCounting + a n
 ```
 
-- `packing_rough` · line 573 · unverified · axioms unavailable
+- `A239430.Record.packing_rough` · line 573 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem packing_rough {n X B : ℕ} {K : Finset ℕ} (h : Sample n X K)
-    (hr : ∀ k ∈ K, B < (intervalCount k).minFac) :
-    K.card ≤ (Nat.primeCounting X.sqrt - Nat.primeCounting B) + a n
+A239430.Record.packing_rough {n X B : ℕ} {K : Finset ℕ} (h : Sample n X K)
+  (hr : ∀ k ∈ K, B < (intervalCount k).minFac) : #K ≤ X.sqrt.primeCounting - B.primeCounting + a n
 ```
 
-### [`runs.lean`](lean/unverified/runs.lean)
+### [`runs.lean`](lean/runs.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `a_eq` · line 31 · unverified · axioms unavailable
+- `A239430.a_eq` · line 31 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma a_eq (n : ℕ) : a n = conv P S n
+A239430.a_eq (n : ℕ) : a n = conv P S n
 ```
 
-- `conv_left` · line 53 · unverified · axioms unavailable
+- `A239430.conv_left` · line 53 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_left {f : ℕ → ℕ} (hf : f 0 = 0) (g : ℕ → ℕ) (n : ℕ) :
-    conv f g (n+1) = conv (shift f) g n
+A239430.conv_left {f : ℕ → ℕ} (hf : f 0 = 0) (g : ℕ → ℕ) (n : ℕ) : conv f g (n + 1) = conv (shift f) g n
 ```
 
-- `conv_right` · line 58 · unverified · axioms unavailable
+- `A239430.conv_right` · line 58 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_right {g : ℕ → ℕ} (hg : g 0 = 0) (f : ℕ → ℕ) (n : ℕ) :
-    conv f g (n+1) = conv f (shift g) n
+A239430.conv_right {g : ℕ → ℕ} (hg : g 0 = 0) (f : ℕ → ℕ) (n : ℕ) : conv f g (n + 1) = conv f (shift g) n
 ```
 
-- `split_left` · line 67 · unverified · axioms unavailable
+- `A239430.split_left` · line 67 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_left (f g : ℕ → ℕ) (n : ℕ) :
-    conv f g n = conv (interiorAt f) g n + conv (rightAt f) g n
+A239430.split_left (f g : ℕ → ℕ) (n : ℕ) : conv f g n = conv (interiorAt f) g n + conv (rightAt f) g n
 ```
 
-- `split_right` · line 76 · unverified · axioms unavailable
+- `A239430.split_right` · line 76 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma split_right (f g : ℕ → ℕ) (n : ℕ) :
-    conv f g n = conv f (interiorAt g) n + conv f (rightAt g) n
+A239430.split_right (f g : ℕ → ℕ) (n : ℕ) : conv f g n = conv f (interiorAt g) n + conv f (rightAt g) n
 ```
 
-- `shift_left` · line 85 · unverified · axioms unavailable
+- `A239430.shift_left` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_left (f g : ℕ → ℕ) (n : ℕ) :
-    conv (shift f) g n = conv (interiorAt f) g n + conv (leftAt f) g n
+A239430.shift_left (f g : ℕ → ℕ) (n : ℕ) : conv (shift f) g n = conv (interiorAt f) g n + conv (leftAt f) g n
 ```
 
-- `shift_right` · line 94 · unverified · axioms unavailable
+- `A239430.shift_right` · line 94 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma shift_right (f g : ℕ → ℕ) (n : ℕ) :
-    conv f (shift g) n = conv f (interiorAt g) n + conv f (leftAt g) n
+A239430.shift_right (f g : ℕ → ℕ) (n : ℕ) : conv f (shift g) n = conv f (interiorAt g) n + conv f (leftAt g) n
 ```
 
-- `runs_count` · line 110 · unverified · axioms unavailable
+- `A239430.runs_count` · line 110 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_count (n : ℕ) : a (n+1) = runs n + joins n
+A239430.runs_count (n : ℕ) : a (n + 1) = runs n + joins n
 ```
 
-- `runs_step` · line 115 · unverified · axioms unavailable
+- `A239430.runs_step` · line 115 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_step (n : ℕ) : runs (n+1) + ends n = runs n + starts n
+A239430.runs_step (n : ℕ) : runs (n + 1) + ends n = runs n + starts n
 ```
 
-- `runs_sum` · line 122 · unverified · axioms unavailable
+- `A239430.runs_sum` · line 122 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_sum (n : ℕ) :
-    runs n + ∑ i ∈ range n, ends i = ∑ i ∈ range n, starts i
+A239430.runs_sum (n : ℕ) : runs n + ∑ i ∈ range n, ends i = ∑ i ∈ range n, starts i
 ```
 
-- `endpoint_criterion` · line 131 · unverified · axioms unavailable
+- `A239430.endpoint_criterion` · line 131 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem endpoint_criterion (n : ℕ) : 2 ≤ a (n+1) ↔
-    2 + ∑ i ∈ range n, ends i ≤ joins n + ∑ i ∈ range n, starts i
+A239430.endpoint_criterion (n : ℕ) : 2 ≤ a (n + 1) ↔ 2 + ∑ i ∈ range n, ends i ≤ joins n + ∑ i ∈ range n, starts i
 ```
 
-- `curvature` · line 141 · unverified · axioms unavailable
+- `A239430.curvature` · line 141 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem curvature (n : ℕ) :
-    a n + a (n+2) + mixed n = 2 * a (n+1) + together n + starts n
+A239430.curvature (n : ℕ) : a n + a (n + 2) + mixed n = 2 * a (n + 1) + together n + starts n
 ```
 
-- `continuations` · line 156 · unverified · axioms unavailable
+- `A239430.continuations` · line 156 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma continuations (n : ℕ) (h : 3 + together n + starts n ≤ a n + a (n+2)) :
-    2 ≤ a (n+1)
+A239430.continuations (n : ℕ) (h : 3 + together n + starts n ≤ a n + a (n + 2)) : 2 ≤ a (n + 1)
 ```
 
-- `conv_pos_of` · line 162 · unverified · axioms unavailable
+- `A239430.conv_pos_of` · line 162 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma conv_pos_of {f g : ℕ → ℕ} {n k : ℕ} (hk : k ≤ n)
-    (hf : 0 < f k) (hg : 0 < g (n-k)) : 0 < conv f g n
+A239430.conv_pos_of {f g : ℕ → ℕ} {n k : ℕ} (hk : k ≤ n) (hf : 0 < f k) (hg : 0 < g (n - k)) : 0 < conv f g n
 ```
 
-- `runs_pos` · line 168 · unverified · axioms unavailable
+- `A239430.runs_pos` · line 168 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma runs_pos {n : ℕ} (ha : 0 < a (n+1)) : 0 < runs n
+A239430.runs_pos {n : ℕ} (ha : 0 < a (n + 1)) : 0 < runs n
 ```
 
-- `failure_at_end` · line 202 · unverified · axioms unavailable
+- `A239430.failure_at_end` · line 202 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem failure_at_end {n : ℕ} (h : 2 ≤ a n) (hf : a (n+1) < 2) :
-    0 < together n ∨ 0 < together (n+1)
+A239430.failure_at_end {n : ℕ} (h : 2 ≤ a n) (hf : a (n + 1) < 2) : 0 < together n ∨ 0 < together (n + 1)
 ```
 
-- `propagate_end` · line 214 · unverified · axioms unavailable
+- `A239430.propagate_end` · line 214 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem propagate_end {b : ℕ} (base : 2 ≤ a b)
-    (h : ∀ n ≥ b, 0 < together n ∨ 0 < together (n+1) → 2 ≤ a (n+1)) :
-    ∀ n ≥ b, 2 ≤ a n
+A239430.propagate_end {b : ℕ} (base : 2 ≤ a b)
+  (h : ∀ n ≥ b, 0 < together n ∨ 0 < together (n + 1) → 2 ≤ OMA.S_oeis_a239430.a (n + 1)) (n : ℕ) :
+  n ≥ b → 2 ≤ OMA.S_oeis_a239430.a n
 ```
 
-- `right_pair` · line 225 · unverified · axioms unavailable
+- `A239430.right_pair` · line 225 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma right_pair {n : ℕ} (h : 0 < together n) :
-    ∃ k m : ℕ, k+m=n ∧ 0 < k ∧ 0 < m ∧
-      (intervalCount k).Prime ∧ ¬ (intervalCount (k+1)).Prime ∧
-      IsSquare (intervalCount m) ∧ ¬ IsSquare (intervalCount (m+1))
+A239430.right_pair {n : ℕ} (h : 0 < together n) :
+  ∃ k m,
+    k + m = n ∧
+      0 < k ∧
+        0 < m ∧
+          Nat.Prime (intervalCount k) ∧
+            ¬Nat.Prime (intervalCount (k + 1)) ∧ IsSquare (intervalCount m) ∧ ¬IsSquare (intervalCount (m + 1))
 ```
 
 ### [`Salvage.lean`](lean/Salvage.lean)
@@ -6340,112 +6195,107 @@ A239430.Record.exact_reduction :
     A239430.Record.NeighborBound
 ```
 
-### [`start.lean`](lean/unverified/start.lean)
+### [`start.lean`](lean/start.lean)
 
-**unverified (not standalone, imports `Counts.lean`) — fails, imports an unchecked sibling.**
+**verified (not standalone, imports `Counts.lean`).**
 
-First error
-
-> unknown module prefix 'Counts'
-
-- `upward` · line 7 · unverified · axioms unavailable
+- `A239430.Local.upward` · line 7 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma upward {l r v : ℕ} (hlr : l ≤ r) (h₁ : intervalCount l < v)
-    (h₂ : v ≤ intervalCount r) :
-    ∃ i ∈ Ico l r, intervalCount (i+1) = v ∧ intervalCount i + 1 = v
+A239430.Local.upward {l r v : ℕ} (hlr : l ≤ r) (h₁ : intervalCount l < v) (h₂ : v ≤ intervalCount r) :
+  ∃ i ∈ Ico l r, intervalCount (i + 1) = v ∧ intervalCount i + 1 = v
 ```
 
-- `pk_many` · line 22 · unverified · axioms unavailable
+- `A239430.Local.pk_many` · line 22 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pk_many (z : ℕ) : (intervalCount z).primeCounting ≤ (pk z).card + 1
+A239430.Local.pk_many (z : ℕ) : (intervalCount z).primeCounting ≤ #(pk z) + 1
 ```
 
-- `sm_many` · line 47 · unverified · axioms unavailable
+- `A239430.Local.sm_many` · line 47 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sm_many {n y : ℕ} (h : n ≤ y) (hn : 0 < intervalCount n) :
-    (intervalCount y).sqrt - (intervalCount n).sqrt ≤ (sm n y).card
+A239430.Local.sm_many {n y : ℕ} (h : n ≤ y) (hn : 0 < intervalCount n) :
+  (intervalCount y).sqrt - (intervalCount n).sqrt ≤ #(sm n y)
 ```
 
-- `pk_lower` · line 68 · unverified · axioms unavailable
+- `A239430.Local.pk_lower` · line 68 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma pk_lower : ∀ᶠ n : ℕ in atTop,
-    0.002 * n ≤ ((pk (n/100)).card : ℝ) * (Real.log n)^2
+A239430.Local.pk_lower : ∀ᶠ (n : ℕ) in atTop, 2e-3 * ↑n ≤ ↑(#(pk (n / 100))) * Real.log ↑n ^ 2
 ```
 
-- `sm_lower` · line 108 · unverified · axioms unavailable
+- `A239430.Local.sm_lower` · line 108 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma sm_lower : ∀ᶠ n : ℕ in atTop, 0.01 * √(n:ℝ) ≤
-    ((sm n (2*n-n/100)).card : ℝ) * Real.log n
+A239430.Local.sm_lower : ∀ᶠ (n : ℕ) in atTop, 1e-2 * √↑n ≤ ↑(#(sm n (2 * n - n / 100))) * Real.log ↑n
 ```
 
-- `start_fiber` · line 135 · unverified · axioms unavailable
+- `A239430.Local.start_fiber` · line 135 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma start_fiber (s z n y : ℕ) :
-    ((pk z ×ˢ sm n y).filter (fun p => p.1+p.2+2 = s)).card ≤ starts (s-2)
+A239430.Local.start_fiber (s z n y : ℕ) : #({p ∈ pk z ×ˢ sm n y | p.1 + p.2 + 2 = s}) ≤ starts (s - 2)
 ```
 
-- `starts_rect` · line 160 · unverified · axioms unavailable
+- `A239430.Local.starts_rect` · line 160 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma starts_rect {n y z : ℕ} (hb : z+y ≤ 2*n) (T : ℕ) :
-    (pk z).card * (sm n y).card ≤ (startRich n T).card * (sm n y).card + 2*n*T
+A239430.Local.starts_rect {n y z : ℕ} (hb : z + y ≤ 2 * n) (T : ℕ) :
+  #(pk z) * #(sm n y) ≤ #(startRich n T) * #(sm n y) + 2 * n * T
 ```
 
-- `dyadic_start_many` · line 190 · unverified · axioms unavailable
+- `A239430.Local.dyadic_start_many` · line 190 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_start_many : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    200000 * T * (Real.log n)^3 ≤ √(n:ℝ) →
-    0.001 * n ≤ ((startRich n T).card : ℝ) * (Real.log n)^2
+A239430.Local.dyadic_start_many :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ (T : ℕ), 200000 * ↑T * Real.log ↑n ^ 3 ≤ √↑n → 1e-3 * ↑n ≤ ↑(#(startRich n T)) * Real.log ↑n ^ 2
 ```
 
-- `dyadic_start_power` · line 209 · unverified · axioms unavailable
+- `A239430.Local.dyadic_start_power` · line 209 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_start_power : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ,
-    T^8 ≤ n → 0.001 * n ≤ ((startRich n T).card : ℝ) * (Real.log n)^2
+A239430.Local.dyadic_start_power :
+  ∀ᶠ (n : ℕ) in atTop, ∀ (T : ℕ), T ^ 8 ≤ n → 1e-3 * ↑n ≤ ↑(#(startRich n T)) * Real.log ↑n ^ 2
 ```
 
-- `dyadic_start_hit` · line 234 · unverified · axioms unavailable
+- `A239430.Local.dyadic_start_hit` · line 234 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem dyadic_start_hit : ∀ᶠ n : ℕ in atTop, ∀ T : ℕ, T^8 ≤ n →
-    ∃ s ∈ Ioc n (2*n), T ≤ starts (s-2)
+A239430.Local.dyadic_start_hit : ∀ᶠ (n : ℕ) in atTop, ∀ (T : ℕ), T ^ 8 ≤ n → ∃ s ∈ Ioc n (2 * n), T ≤ starts (s - 2)
 ```
 
-- `run_balance` · line 249 · unverified · axioms unavailable
+- `A239430.Local.run_balance` · line 249 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma run_balance {b c : ℕ} (h : b ≤ c) :
-    runs c + ∑ i ∈ Ico b c, ends i = runs b + ∑ i ∈ Ico b c, starts i
+A239430.Local.run_balance {b c : ℕ} (h : b ≤ c) : runs c + ∑ i ∈ Ico b c, ends i = runs b + ∑ i ∈ Ico b c, starts i
 ```
 
-- `valley` · line 256 · unverified · axioms unavailable
+- `A239430.Local.valley` · line 256 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem valley :
-    ∀ᶠ n : ℕ in atTop, a (n+1) < 2 → ∀ T : ℕ, T^8 ≤ n/2 →
-      ∃ l ∈ Ico (n/2) n, ∃ u ∈ Ioc n (2*n+1),
-        T + ∑ i ∈ Ico l n, starts i ≤ 1 + ∑ i ∈ Ico l n, ends i ∧
-        T + ∑ i ∈ Ico n u, ends i ≤ 1 + ∑ i ∈ Ico n u, starts i
+A239430.Local.valley :
+  ∀ᶠ (n : ℕ) in atTop,
+    a (n + 1) < 2 →
+      ∀ (T : ℕ),
+        T ^ 8 ≤ n / 2 →
+          ∃ l ∈ Ico (n / 2) n,
+            ∃ u ∈ Ioc n (2 * n + 1),
+              T + ∑ i ∈ Ico l n, starts i ≤ 1 + ∑ i ∈ Ico l n, ends i ∧
+                T + ∑ i ∈ Ico n u, ends i ≤ 1 + ∑ i ∈ Ico n u, starts i
 ```
 
 ### [`starting.lean`](lean/unverified/starting.lean)
 
-**unverified — fails, contains sorry/admit.**
+**unverified — contains sorry/admit, axioms outside the allowed set.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `OMA.solution` · line 8 · unverified · axioms unavailable
+- `OMA.solution` · line 8 · unverified · axioms `Classical.choice`, `Quot.sound`, `propext`, `sorryAx`
 
 ```lean
-theorem OMA.solution : type_of% @OMA.S_oeis_a239430.main
+OMA.solution :
+  (∀ (n : ℕ), 4 < n → 0 < OMA.S_oeis_a239430.a n) ∧ ∀ (n : ℕ), 1 ≤ n → (OMA.S_oeis_a239430.a n = 1 ↔ n ∈ [5, 6, 20])
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a239430.lean`](unfiled/oeis-a239430.lean) · unfiled · Proof attempt for A239430: Number of ways to write n = k + m with k > 0 and m > 0 such that pi(2*k) - pi(k) is prime and pi(2*m) - pi(m) is a square, where p · `type_of% @OMA.S_oeis_a239430.main` · **rejected · unsolved goals** · axioms unavailable · Unknown (no submission recorded)

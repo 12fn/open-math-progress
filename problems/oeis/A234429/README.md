@@ -2083,3 +2083,7 @@ A234429.main_of_suffix_descent
     ((PowerSeries.X - 1) ^ 2 * PowerSeries.mk fun n => if n = 0 then 0 else ↑(a n)) =
       PowerSeries.X * (2 * PowerSeries.X ^ 4 - PowerSeries.X ^ 3 - PowerSeries.X ^ 2 - PowerSeries.X + 4)
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a234429.lean`](unfiled/oeis-a234429.lean) · unfiled · Proof attempt for A234429: Numbers which are the digital sum of the square of some prime. · `type_of% @OMA.S_oeis_a234429.main` · **rejected · unsolved goals** · axioms unavailable · Unknown (no submission recorded)

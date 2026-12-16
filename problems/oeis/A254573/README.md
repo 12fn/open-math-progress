@@ -42,3 +42,7 @@ DEAD END: this is Sun's open conjecture as stated. 24n + 8 = 6(2x+1)^2 + (6y+1)^
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a254573.lean`](unfiled/oeis-a254573.lean) · unfiled · Proof attempt for A254573: Number of ways to write n = x*(x+1) + y*(3*y+1)/2 + z*(3*z-1)/2 with x,y,z nonnegative integers. · `type_of% @OMA.S_oeis_a254573.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

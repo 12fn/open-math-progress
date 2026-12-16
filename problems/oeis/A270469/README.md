@@ -196,3 +196,7 @@ Minicube.ninth_power_of_parameters (sun : ∀ (m : ℕ), 1 ≤ m → 0 < Minicub
   (h : N - r ^ 3 - w ^ 9 ≡ Minicube.shift t + 4 * (18 * t) ^ 3 [ZMOD 25 * (18 * t) ^ 3]) :
   Minicube.SixPositiveCubes (N - w ^ 9)
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a270469.lean`](unfiled/oeis-a270469.lean) · unfiled · Proof attempt for A270469: Number of ordered ways to write n = x^3 + y*(y+1) + z*(3*z+2), where x and y are nonnegative integers and z is a nonzero integer. · `type_of% @OMA.S_oeis_a270469.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

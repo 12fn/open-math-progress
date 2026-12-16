@@ -1,0 +1,16 @@
+import FactorGap
+open Polynomial
+#check Finset.exists_max_image
+#check Finset.max'_mem
+#check Finset.le_max'
+#check Finset.add_sum_erase
+#check Finset.mem_erase
+#check Finset.HasAntidiagonal.mem_antidiagonal
+#check padicValInt.eq_zero_of_not_dvd
+#check dvd_add_left
+#check dvd_add_right
+#check Nat.dvd_add_iff_left
+#check Int.dvd_add_right
+#check Int.dvd_add_left
+#check Polynomial.coeff_X_pow_mul
+#check Nat.mod_eq_of_lt

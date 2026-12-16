@@ -1,0 +1,13 @@
+import Low
+#check pow_right_strictMono₀
+#check pow_right_injective₀
+#check Nat.pow_right_injective
+#check Finset.sum_range_mul
+#check Finset.sum_range_add
+#check Nat.div_lt_iff_lt_mul
+#check Nat.div_le_iff_le_mul
+#check Nat.div_le_iff_le_mul'
+#check Nat.le_of_div_lt
+#check Nat.div_lt_of_lt_mul
+#check Nat.div_le_of_le_mul
+#check Nat.lt_of_div_lt_mul

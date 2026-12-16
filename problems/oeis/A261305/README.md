@@ -130,3 +130,7 @@ OMA.S_oeis_a261305.zeros_of_countdown {r t : ℕ} (ht : 0 < t) (hz : a (t + r) =
 OMA.S_oeis_a261305.cloitreSix_of_target (H : ∀ (n : ℕ), 2 < n → S_oeis_a261305.a n = 0 → Nat.Prime (5 * n + 4))
   (r : ℕ) : CloitreSix r
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a261305.lean`](unfiled/oeis-a261305.lean) · unfiled · Proof attempt for A261305: a(n+1) = abs(a(n) - gcd(a(n), 5*n+4)), u(1) = 1. · `type_of% @OMA.S_oeis_a261305.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

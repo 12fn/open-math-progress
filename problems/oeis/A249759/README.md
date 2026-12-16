@@ -42,3 +42,7 @@ DEAD END: all remaining steps are Fermat-prime questions. For p in S: p = F_j wi
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a249759.lean`](unfiled/oeis-a249759.lean) · unfiled · Proof attempt for A249759: Primes p such that sigma(p-1) is a prime q. · `type_of% @OMA.S_oeis_a249759.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

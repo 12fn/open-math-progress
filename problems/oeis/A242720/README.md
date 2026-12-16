@@ -84,3 +84,7 @@ A242720Salvage.main_of_semiprime_shift
 A242720Salvage.small_thresholds (p : ℕ) (hp : Nat.Prime p) (h3 : 3 ≤ p) (h13 : p ≤ 13) :
   ∃ q r, Nat.Prime q ∧ Nat.Prime r ∧ p ≤ q ∧ q ≤ r ∧ Nat.Prime (q * r + 2) ∧ q * r + 3 ≤ p ^ 4
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a242720.lean`](unfiled/oeis-a242720.lean) · unfiled · Proof attempt for A242720: Smallest even k such that the pair {k-3,k-1} is not a twin prime pair and lpf(k-1) > lpf(k-3) >= prime(n), where lpf = least prime · `type_of% @OMA.S_oeis_a242720.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

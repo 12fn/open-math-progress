@@ -54,16 +54,12 @@ The unbounded lower ratio bound and eventual divisibility by 9 need control of p
 
 - 2026-12-09T04:02:53Z · skip · 2m · The unbounded lower ratio bound and eventual divisibility by 9 need control of prime factorizations throughout the iterated sigma orbit that available Mathlib l
 
-**Lean files.** [`2026-12-09-02-triage.lean`](lean/unverified/2026-12-09-02-triage.lean)
+**Lean files.** [`2026-12-09-02-triage.lean`](lean/2026-12-09-02-triage.lean)
 
 ## Lemma index
 
-### [`2026-12-09-02-triage.lean`](lean/unverified/2026-12-09-02-triage.lean)
+### [`2026-12-09-02-triage.lean`](lean/2026-12-09-02-triage.lean)
 
-**unverified — fails.**
-
-First error
-
-> unknown module prefix 'Plausible'
+**verified.**
 
 No named theorems or lemmas found.

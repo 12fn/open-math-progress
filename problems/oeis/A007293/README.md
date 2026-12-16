@@ -69,3 +69,7 @@ A007293Salvage.euler_coefficient_congr (p q : ℕ → ℕ) (n : ℕ) (h : ∀ (m
   (PowerSeries.coeff n) (∏ m ∈ Finset.Icc 2 n, (1 - PowerSeries.X ^ m)⁻¹ ^ p m) =
     (PowerSeries.coeff n) (∏ m ∈ Finset.Icc 2 n, (1 - PowerSeries.X ^ m)⁻¹ ^ q m)
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a007293.lean`](unfiled/oeis-a007293.lean) · unfiled · Proof attempt for A007293: Dimension of space of weight systems of chord diagrams. · `type_of% @OMA.S_oeis_a007293.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

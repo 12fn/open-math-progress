@@ -132,3 +132,7 @@ MLSBarrier.h2_iff_all_mls : OMA.R_arxiv_1908_04125_R1.H2 ↔ OMA.S_arxiv_1908_04
 ```lean
 MLSBarrier.h2_iff_simple_mls : OMA.R_arxiv_1908_04125_R1.H2 ↔ MLSBarrier.SimpleMLS
 ```
+
+## Beaten and unfiled work
+
+- [`arxiv-1908.04125.R1.H2.lean`](unfiled/arxiv-1908.04125.R1.H2.lean) · unfiled · Proof attempt for arxiv-1908.04125.R1.H2 · `OMA.R_arxiv_1908_04125_R1.H2` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

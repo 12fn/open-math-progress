@@ -42,3 +42,7 @@ DEAD END: conjunct 2 is equivalent (given the base alignment at the prime 43) to
 **verified.**
 
 No named theorems or lemmas found.
+
+## Beaten and unfiled work
+
+- [`oeis-a251417.lean`](unfiled/oeis-a251417.lean) · unfiled · Proof attempt for A251417: Lengths of runs of identical terms in A251416. · `type_of% @OMA.S_oeis_a251417.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

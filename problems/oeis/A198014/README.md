@@ -7443,3 +7443,7 @@ OMA.A198014Work.cutOne_not_strict_boundary_pattern :
               ((OMA.S_oeis_a198014.face OMA.A198014Work.cutOne) ((OMA.S_oeis_a198014.face OMA.A198014Work.cutOne) d)) ≠
             2
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a198014.lean`](unfiled/oeis-a198014.lean) · unfiled · Proof attempt for A198014: Number of isomorphism classes of nanocones with 3 pentagons and a nearsymmetric boundary of length n. · `type_of% @OMA.S_oeis_a198014.main` · **rejected · unsolved goals** · axioms unavailable · Unknown (no submission recorded)

@@ -73,3 +73,7 @@ A389676Barrier.target_iff_unbounded_on_tails :
                 2 * A389676Barrier.nthPrime n + N < A389676Barrier.nthPrime (n - i) + A389676Barrier.nthPrime (n + i)) ↔
     ∀ (N K : ℕ), ∃ n, K ≤ n ∧ ↑N < A389676Barrier.excess n
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a389676.lean`](unfiled/oeis-a389676.lean) · unfiled · Proof attempt for A389676: a(n) = Min_{0<i<n} (prime(n-i) + prime(n+i)). · `type_of% @OMA.S_oeis_a389676.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

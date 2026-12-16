@@ -32,7 +32,7 @@ No surviving summary.
 
 - 2026-12-14T08:28:47Z · queued · 7m · proof
 
-**Lean files.** [`Combined.lean`](lean/unverified/Combined.lean), [`Pred.lean`](lean/unverified/Pred.lean), [`Sample.lean`](lean/unverified/Sample.lean), [`Unique.lean`](lean/unverified/Unique.lean)
+**Lean files.** [`Combined.lean`](lean/unverified/Combined.lean), [`Pred.lean`](lean/Pred.lean), [`Sample.lean`](lean/Sample.lean), [`Unique.lean`](lean/unverified/Unique.lean)
 
 ## Lemma index
 
@@ -159,93 +159,88 @@ theorem solvable_lower (hg : ∀ s, Cert.good s) (hb : ∀ s, BaseCert.good s)
 theorem OMA.solution : OMA.R_oeis_a338024_R1.H3
 ```
 
-### [`Pred.lean`](lean/unverified/Pred.lean)
+### [`Pred.lean`](lean/Pred.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `predicted_posrec` · line 19 · unverified · axioms unavailable
+- `Lower.predicted_posrec` · line 19 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-theorem predicted_posrec (n : ℕ) (hn : 11 ≤ n) :
-    predicted n = predicted (n-2) + 2*predicted (n-3) + 2*predicted (n-4) + 32
+Lower.predicted_posrec (n : ℕ) (hn : 11 ≤ n) :
+  Lower.predicted n = Lower.predicted (n - 2) + 2 * Lower.predicted (n - 3) + 2 * Lower.predicted (n - 4) + 32
 ```
 
-- `predicted_base` · line 24 · unverified · axioms unavailable
+- `Lower.predicted_base` · line 24 · verified · axioms `propext`
 
 ```lean
-theorem predicted_base : ∀ n < 12, (predicted n : ℤ) =
-    ([0, 1, 6, 15, 28, 57, 98, 179, 304, 521, 894, 1519] : List ℤ).getD n 0
+Lower.predicted_base (n : ℕ) :
+  n < 12 → ↑(Lower.predicted n) = [0, 1, 6, 15, 28, 57, 98, 179, 304, 521, 894, 1519].getD n 0
 ```
 
-- `predicted_tail` · line 29 · unverified · axioms unavailable
+- `Lower.predicted_tail` · line 29 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem predicted_tail (n : ℕ) (hn : 11 < n) :
-    (predicted n : ℤ) = predicted (n-1) + predicted (n-2) + predicted (n-3) - 2*predicted (n-5)
+Lower.predicted_tail (n : ℕ) (hn : 11 < n) :
+  ↑(Lower.predicted n) =
+    ↑(Lower.predicted (n - 1)) + ↑(Lower.predicted (n - 2)) + ↑(Lower.predicted (n - 3)) -
+      2 * ↑(Lower.predicted (n - 5))
 ```
 
-### [`Sample.lean`](lean/unverified/Sample.lean)
+### [`Sample.lean`](lean/Sample.lean)
 
-**unverified — fails.**
+**verified.**
 
-First error
-
-> unknown module prefix 'Plausible'
-
-- `compareRows_bound` · line 51 · unverified · axioms unavailable
+- `Cert.compareRows_bound` · line 51 · verified · axioms `Quot.sound`, `propext`
 
 ```lean
-lemma compareRows_bound {s t : Code} {w : ℤ} (h : compareRows s t w)
-    (p : Profile) (hp : p ≠ 0) : potential t p ≤ potential s p + w
+Cert.compareRows_bound {s t : Cert.Code} {w : ℤ} (h : Cert.compareRows s t w) (p : Cert.Profile) (hp : p ≠ 0) :
+  Cert.potential t p ≤ Cert.potential s p + w
 ```
 
-- `good_of_check` · line 70 · unverified · axioms unavailable
+- `Cert.good_of_check` · line 70 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-lemma good_of_check {s : Code} (h : checkBoard s) : good s
+Cert.good_of_check {s : Cert.Code} (h : Cert.checkBoard s) : Cert.good s
 ```
 
-- `push_nonzero` · line 74 · unverified · axioms unavailable
+- `Cert.push_nonzero` · line 74 · verified · axioms `propext`
 
 ```lean
-theorem push_nonzero : ∀ c : Peg, ∀ p : Profile, push c p ≠ 0
+Cert.push_nonzero (c : Cert.Peg) (p : Cert.Profile) : Cert.push c p ≠ 0
 ```
 
-- `push_single` · line 75 · unverified · axioms unavailable
+- `Cert.push_single` · line 75 · verified · axioms `propext`
 
 ```lean
-theorem push_single : ∀ c : Peg, push c (push c 0) = push c 0
+Cert.push_single (c : Cert.Peg) : Cert.push c (Cert.push c 0) = Cert.push c 0
 ```
 
-- `rel_base` · line 76 · unverified · axioms unavailable
+- `Cert.rel_base` · line 76 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rel_base : ∀ c : Peg, ∀ p : Profile, rel c (push c p) (push (c+1) p)
+Cert.rel_base (c : Cert.Peg) (p : Cert.Profile) : Cert.rel c (Cert.push c p) (Cert.push (c + 1) p)
 ```
 
-- `rel_closure_check` · line 77 · unverified · axioms unavailable
+- `Cert.rel_closure_check` · line 77 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rel_closure_check : ∀ c : Peg, ∀ p : Profile,
-    (adj c p).all (fun q => decide (∀ r : Peg, r ≠ c → r ≠ c+1 →
-      rel c (push r p) (push r q))) = true
+Cert.rel_closure_check (c : Cert.Peg) (p : Cert.Profile) :
+  ((Cert.adj c p).all fun q =>
+      decide (∀ (r : Cert.Peg), r ≠ c → r ≠ c + 1 → Cert.rel c (Cert.push r p) (Cert.push r q))) =
+    true
 ```
 
-- `rel_push` · line 81 · unverified · axioms unavailable
+- `Cert.rel_push` · line 81 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem rel_push {c : Peg} {p q : Profile} (h : rel c p q)
-    (r : Peg) (h₁ : r ≠ c) (h₂ : r ≠ c+1) : rel c (push r p) (push r q)
+Cert.rel_push {c : Cert.Peg} {p q : Cert.Profile} (h : Cert.rel c p q) (r : Cert.Peg) (h₁ : r ≠ c) (h₂ : r ≠ c + 1) :
+  Cert.rel c (Cert.push r p) (Cert.push r q)
 ```
 
-- `good_0` · line 85 · unverified · axioms unavailable
+- `Cert.good_0` · line 85 · verified · axioms `Classical.choice`, `Quot.sound`, `propext`
 
 ```lean
-theorem good_0 : ∀ i : Fin 64, checkBoard ⟨0+i.val, by omega⟩
+Cert.good_0 (i : Fin 64) : Cert.checkBoard ⟨0 + ↑i, ⋯⟩
 ```
 
 ### [`Unique.lean`](lean/unverified/Unique.lean)
@@ -254,7 +249,7 @@ theorem good_0 : ∀ i : Fin 64, checkBoard ⟨0+i.val, by omega⟩
 
 First error
 
-> unknown module prefix 'Plausible'
+> unknown module prefix 'Core'
 
 - `eq_predicted` · line 7 · unverified · axioms unavailable
 

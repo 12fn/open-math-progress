@@ -338,3 +338,7 @@ A261303.safe_unit {n h : ℕ} (hh : 0 < h) (hg : h.gcd (3 * n + 2) = 1) (hs : A2
 A261303.unsafe_jump :
   OMA.S_oeis_a261303.a 36 = 53 ∧ Nat.gcd 15 (3 * 36 + 2) = 5 ∧ A261303.Safe 36 15 ∧ ¬A261303.Safe 37 (15 - 5)
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a261303.lean`](unfiled/oeis-a261303.lean) · unfiled · Proof attempt for A261303: a(n+1) = abs(a(n) - gcd(a(n), 3n+2)), a(1) = 1. · `type_of% @OMA.S_oeis_a261303.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms propext, sorryAx · Unknown (no submission recorded)

@@ -36,6 +36,6 @@ No surviving summary.
 
 First error
 
-> unknown module prefix 'Plausible'
+> Unknown constant `Nat.le_sInf`
 
 No named theorems or lemmas found.

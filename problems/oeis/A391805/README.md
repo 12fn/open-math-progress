@@ -67,3 +67,7 @@ OMA.S_oeis_a391805.gap_six_of_target
       Even k → 4 < k → {n | OMA.S_oeis_a391805.hasBracketingGap (OMA.S_oeis_a391805.primeProduct n) k}.Infinite) :
   {p | Nat.Prime p ∧ Nat.Prime (p + 6) ∧ ∀ (r : ℕ), p < r → r < p + 6 → ¬Nat.Prime r}.Infinite
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a391805.lean`](unfiled/oeis-a391805.lean) · unfiled · Proof attempt for A391805: a(n) = greatest prime less than prime(n)*prime(n+1). · `type_of% @OMA.S_oeis_a391805.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

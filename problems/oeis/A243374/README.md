@@ -68,3 +68,7 @@ cat_even (n k : ℕ) (hn : 0 < n) (h2 : 2 ∣ n) (hp : Nat.Prime (cat k n)) : ca
 ## Related problems and steps
 
 - [oeis-a243374.R1](R1/README.md)
+
+## Beaten and unfiled work
+
+- [`oeis-a243374.lean`](unfiled/oeis-a243374.lean) · unfiled · Proof attempt for A243374: Least number k such that n//k and k//n are both prime where // is the concatenation function, or 0 if no such k exists. · `type_of% @OMA.S_oeis_a243374.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

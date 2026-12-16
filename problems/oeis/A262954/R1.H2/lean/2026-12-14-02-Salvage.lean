@@ -49108,6 +49108,7 @@ end A262954
 
 
 open OMA.S_oeis_a262954
+open OMA.S_oeis_a262954
 namespace A262954.Twist
 open DivSum
 variable {m p : ℕ} {a b u v : ℤ}
@@ -58005,3 +58006,16706 @@ theorem seven_bounds (n c d k : ℕ) (w : ℕ → ℝ) (hw : ∀ i, 0≤w i)
 
 end
 end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+
+def reducedSet (X : ℕ) := (roughSet 2 X).filter fun e => ¬7∣e
+
+theorem odd_iff {d : ℕ} : Rough 2 d ↔ d%2=1 := by
+  refine ⟨Straight.rough_odd le_rfl,fun hd p hp h => ?_⟩
+  have h₂ := hp.two_le
+  by_contra! hh
+  have : p=2 := by omega
+  subst p
+  omega
+
+theorem odd_mem : d ∈ roughSet 2 X ↔ 0<d ∧ d≤X ∧ d%2=1 := by
+  rw [mem_rough,odd_iff]
+
+theorem reduced_mem : d ∈ reducedSet X ↔ 0<d ∧ d≤X ∧ d%2=1 ∧ ¬7∣d := by
+  rw [reducedSet,mem_filter,odd_mem]
+  tauto
+
+theorem odd_product (hd : d%2=1) (he : e%2=1) : (d*e)%2=1 := by
+  rw [Nat.mul_mod,hd,he]
+
+theorem seven_odd (k : ℕ) : 7^k%2=1 :=
+  Nat.odd_iff.mp ((show Odd (7:ℕ) by decide).pow)
+
+theorem peel_step (f : ℕ → ℝ) (hs : ∀ d, X<d → f d=0) :
+    ∑ d ∈ roughSet 2 X,f d =
+      (∑ d ∈ reducedSet X, f d) + ∑ d ∈ roughSet 2 X,f (7*d) := by
+  have he : ∑ d ∈ roughSet 2 X with 7∣d,f d =
+      ∑ d ∈ roughSet 2 X with 7*d≤X,f (7*d) := by
+    symm
+    apply sum_bij (fun d _ => 7*d)
+    · intro d hd
+      obtain ⟨hd,hl⟩ := mem_filter.mp hd
+      obtain ⟨hp,hu,ho⟩ := odd_mem.mp hd
+      exact mem_filter.mpr ⟨odd_mem.mpr ⟨by omega,hl,odd_product (by decide) ho⟩,dvd_mul_right ..⟩
+    · intro d hd e he h
+      omega
+    · intro d hd
+      obtain ⟨ha,e,rfl⟩ := mem_filter.mp hd
+      obtain ⟨hp,hu,ho⟩ := odd_mem.mp ha
+      exact ⟨e,mem_filter.mpr ⟨odd_mem.mpr ⟨by omega,by omega,by omega⟩,hu⟩,rfl⟩
+    · intro d _;rfl
+  rw [← sum_filter_add_sum_filter_not (roughSet 2 X) (fun d => 7∣d) f,he,add_comm]
+  congr 1
+  exact sum_subset (filter_subset ..) fun d hd h => hs _ (lt_of_not_ge
+    (fun hh => h (mem_filter.mpr ⟨hd,hh⟩)))
+
+theorem peel_all (f : ℕ → ℝ) (hs : ∀ d, X<d → f d=0) (hk : X<7^k) :
+    (∑ d ∈ roughSet 2 X,f d) = ∑ e ∈ reducedSet X, ∑ j ∈ range k,f (7^j*e) := by
+  induction k generalizing f X with
+  | zero =>
+    have hh : X=0 := by simpa using hk
+    simp [hh,roughSet]
+  | succ k ih =>
+    have hd : X/7 < 7^k := by
+      rw [Nat.div_lt_iff_lt_mul (by decide)]
+      rwa [pow_succ] at hk
+    rw [peel_step f hs]
+    have ht : (∑ d ∈ roughSet 2 X,f (7*d)) =
+        ∑ d ∈ roughSet 2 (X/7),f (7*d) := by
+      symm
+      apply sum_subset
+      · intro d h
+        obtain ⟨hp,hl,ho⟩ := odd_mem.mp h
+        exact odd_mem.mpr ⟨hp,by omega,ho⟩
+      · intro d h hh
+        obtain ⟨hp,hl,ho⟩ := odd_mem.mp h
+        exact hs _ (by rw [odd_mem] at hh;omega)
+    rw [ht,ih (fun d => f (7*d)) (fun d h => hs _ (by omega)) hd]
+    simp_rw [sum_range_succ' (n:=k),pow_zero,one_mul,pow_succ',mul_assoc]
+    rw [sum_add_distrib,add_comm]
+    congr 1
+    apply sum_subset
+    · intro d h
+      obtain ⟨hp,hl,ho,hv⟩ := reduced_mem.mp h
+      exact reduced_mem.mpr ⟨hp,by omega,ho,hv⟩
+    · intro d h hh
+      obtain ⟨hp,hl,ho,hv⟩ := reduced_mem.mp h
+      rw [reduced_mem] at hh
+      apply sum_eq_zero
+      intro j hj
+      apply hs
+      have ha : d≤7^j*d := Nat.le_mul_of_pos_left _ (by positivity)
+      omega
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+
+def coeff (c n d : ℕ) : ℝ := (chi c d:ℝ)*(blocked n d).card/d
+def primeSum (c n X : ℕ) (w : ℕ → ℝ) := ∑ e ∈ reducedSet X,coeff c n e*w e
+def whole (c n X : ℕ) (w : ℕ → ℝ) := ∑ d ∈ roughSet 2 X,(mean c n d).re*w d
+def scaled (w : ℕ → ℝ) (e j : ℕ) := w (7^j*e)
+def local7 (c n k : ℕ) (w : ℕ → ℝ) (e : ℕ) := seven n c e k (scaled w e)
+
+theorem seven_sign (c k : ℕ) : (chi c (7^k):ℝ) = (-1:ℝ)^k := by
+  have he : chi c 7 = -1 := by unfold chi valid;split_ifs <;> norm_num at * <;> split_ifs at * <;> norm_num at *
+  induction k with
+  | zero => simp [chi,valid]
+  | succ k ih =>
+    rw [pow_succ,chi_mul c (seven_odd k) (by decide),Int.cast_mul,ih,he,Int.cast_neg,
+      Int.cast_one,pow_succ]
+
+theorem coeff_mul (hd : d%2=1) (he : e%2=1) (hc : d.Coprime e) (c n : ℕ) :
+    coeff c n (d*e) = coeff c n d * coeff c n e := by
+  rw [coeff,coeff,coeff,chi_mul c hd he,Local.blocked_mul (by omega) (by omega) hc]
+  push_cast
+  ring
+
+theorem coeff_pow (n c k : ℕ) :
+    coeff c n (7^k) = (-1:ℝ)^k * (Local.ratio n 7 k:ℝ) := by
+  rw [coeff,seven_sign,Local.ratio]
+  push_cast
+  ring
+
+theorem factor_at (he : e ∈ reducedSet X) (c n j : ℕ) (w : ℕ → ℝ) :
+    (mean c n (7^(j+1)*e)).re * w (7^(j+1)*e) =
+      -(coeff c n e*((-1:ℝ)^j * (scaled w e (j+1)*Local.ratio n 7 (j+1)))) := by
+  obtain ⟨_,_,ho,hg⟩ := reduced_mem.mp he
+  have hc := ((show Nat.Prime 7 by decide).coprime_iff_not_dvd.mpr hg).pow_left (j+1)
+  have hs : share c n (7^(j+1)*e)=1 := by
+    rw [share,if_pos (Or.inr (dvd_mul_of_dvd_left (dvd_pow_self _ (by omega : j+1≠0)) _))]
+  rw [site_eq (odd_product (seven_odd _) ho),hs,one_mul]
+  change coeff c n _ * _ = _
+  rw [coeff_mul (seven_odd _) ho hc,coeff_pow,pow_succ (-1:ℝ),scaled]
+  ring
+
+theorem extract (hk : X<7^(k+1)) (c n : ℕ) (w : ℕ → ℝ) (hs : ∀ d, X<d → w d=0) :
+    whole c n X w = primeSum c n X (local7 c n k w) := by
+  rw [whole,peel_all _ (fun d hd => by rw [hs d hd,mul_zero]) hk,primeSum]
+  refine sum_congr rfl fun e he => ?_
+  rw [sum_range_succ',sum_congr rfl (fun j _ => factor_at he c n j w),sum_neg_distrib,
+    ← mul_sum,pow_zero,one_mul,site_eq (reduced_mem.mp he).2.2.1,local7,seven,
+    show scaled w e 0 = w e by simp [scaled]]
+  unfold coeff
+  ring
+
+theorem whole_eq_avg (g : Data n H T) (hi : i < H) (c m : ℕ) :
+    (avg c n H T m i).re = whole c n (2*T) (Majority.weight T m (res n i)) := by
+  rw [avg,Complex.re_sum,whole]
+  refine sum_congr rfl fun d hd => ?_
+  rw [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,
+    panel_eq g hi (mem_rough.mp hd).1,mul_comm]
+
+theorem weight_stop (m T R d : ℕ) (h : 2*T<d) : Majority.weight T m R d=0 := by
+  rw [Majority.weight,if_neg (by omega),if_neg h.not_ge]
+
+theorem weight_anti (ht : 0<T) (hr : R ≤ T^2) (m : ℕ) : Antitone (Majority.weight T m R) := by
+  apply antitone_nat_of_succ_le
+  intro d
+  by_cases h : d<2*T
+  · exact decrease ht hr h m
+  rw [weight_stop _ _ _ _ (by omega)]
+  rcases lt_or_eq_of_le (not_lt.mp h) with hh|hh
+  · rw [weight_stop _ _ _ _ hh]
+  exact (weight_in ht hr hh.ge m).1
+
+theorem weight_nn (ht : 0<T) (hr : R ≤ T^2) (m d : ℕ) :
+    0 ≤ Majority.weight T m R d := by
+  by_cases hd : d≤2*T
+  · exact (weight_in ht hr hd m).1
+  rw [weight_stop _ _ _ _ (by omega)]
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+theorem ratio_pos (n i : ℕ) : 0 ≤ (Local.ratio n 7 i:ℝ) := by
+  unfold Local.ratio; positivity
+
+theorem ratio_bound (n i j : ℕ) :
+    (Local.ratio n 7 (4*j+i+1):ℝ) ≤ 4 / 7^(j+1) := by
+  have hh := Local.root_bound (by decide : Nat.Prime 7) (by decide) n j
+    (show 4*j+1≤4*j+i+1 by omega)
+  unfold Local.ratio
+  push_cast
+  rw [div_le_div_iff₀ (by positivity) (by positivity)]
+  have ht := Nat.mul_le_mul_right (7^(j+1)) hh
+  rw [mul_assoc,← pow_add,Nat.sub_add_cancel (by omega)] at ht
+  exact_mod_cast ht
+
+theorem ratio_block (n j k : ℕ) :
+    (∑ i ∈ range (4*k), (Local.ratio n 7 (4*j+i+1):ℝ)) ≤ (8/3)/7^j := by
+  induction k generalizing j with
+  | zero => simp; positivity
+  | succ k ih =>
+    have h₁ : (∑ i ∈ range 4, (Local.ratio n 7 (4*j+i+1):ℝ)) ≤
+        ∑ _i ∈ range 4, (4:ℝ)/7^(j+1) := sum_le_sum (fun i _ => ratio_bound ..)
+    rw [Nat.mul_succ,add_comm (4*k),sum_range_add]
+    simp_rw [show ∀ i,4*j+(4+i) = 4*(j+1)+i by intro;omega]
+    apply (add_le_add h₁ (ih (j+1))).trans
+    simp only [sum_const,card_range,nsmul_eq_mul,pow_succ]
+    push_cast
+    apply le_of_eq
+    ring
+
+theorem ratio_tail (n j k : ℕ) :
+    (∑ i ∈ range k, (Local.ratio n 7 (4*j+i+1):ℝ)) ≤ (8/3)/7^j :=
+  (sum_le_sum_of_subset_of_nonneg (range_mono (by omega : k ≤ 4*k))
+    (fun i _ _ => ratio_pos n (4*j+i+1))).trans (ratio_block ..)
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open BoxSum
+
+def centered (c n : ℕ) (u : ℝ) (d : ℕ) :=
+  (if d%2=1 ∧ ¬7∣d then coeff c n d else 0) - if d=1 then u else 0
+
+theorem center_eq (h : 0<X) (w : ℕ → ℝ) (c n : ℕ) (u : ℝ) :
+    BoxSum.block (fun d => w d * centered c n u d) 0 X =
+      primeSum c n X w - u*w 1 := by
+  have h₁ : 1 ∈ Ioc 0 X := mem_Ioc.mpr ⟨by omega,h⟩
+  have he : (Ioc 0 X).filter (fun d => d%2=1 ∧ ¬7∣d) = reducedSet X := by
+    ext d;rw [mem_filter,mem_Ioc,reduced_mem];tauto
+  unfold centered BoxSum.block
+  simp only [mul_sub,mul_ite,mul_zero,sum_sub_distrib,← sum_filter,he]
+  have h₂ : (Ioc 0 X).filter (fun d => d=1) = {1} := by ext d;simp;grind
+  rw [h₂,sum_singleton,mul_comm _ u,primeSum]
+  congr 1
+  exact sum_congr rfl fun d _ => mul_comm ..
+
+def near (c n Y X : ℕ) (u ε : ℝ) :=
+  ∀ i, Y≤ i → i≤X → |primeSum c n i (fun _ => 1) - u| ≤ ε
+
+theorem compare (hy : 0<Y) (hx : Y≤X) (h : near c n Y X u ε) (w : ℕ → ℝ)
+    (hf : ∀ i, 0< i → i≤Y → w i = w Y) (hw : ∀ i, 0≤w i) (ha : Antitone w) :
+    |primeSum c n X w - u*w 1| ≤ w 1*ε := by
+  have hb (i) (hi : Y≤ i) (ht : i≤X) : |BoxSum.block (centered c n u) 0 i| ≤ ε := by
+    have hh := center_eq (hy.trans_le hi) (fun _ => 1) c n u
+    simp only [one_mul,mul_one] at hh
+    rw [hh];exact h i hi ht
+  rw [← center_eq (hy.trans_le hx),hf 1 (by decide) hy]
+  exact flat_abel hy hx hf hb (fun i _ _ => hw i) (fun i _ _ => ha (Nat.le_succ i))
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def onSeven (w : ℕ → ℝ) (j e : ℕ) := scaled w e j
+
+def deviation (c n X : ℕ) (w : ℕ → ℝ) (u : ℝ) (j : ℕ) :=
+  primeSum c n X (onSeven w j) - u*scaled w 1 j
+
+theorem prime_local (c n X k : ℕ) (w : ℕ → ℝ) :
+    primeSum c n X (local7 c n k w) =
+    seven n c 1 k (fun j => primeSum c n X (onSeven w j)) := by
+  unfold primeSum local7 seven onSeven
+  simp only [mul_sub,mul_sum,sum_sub_distrib]
+  rw [sum_comm (s:=reducedSet X) (t:=range k)]
+  congr 1
+  · apply sum_congr rfl
+    intro e he
+    have hh : share c n e = share c n 1 := by
+      simp [share,(reduced_mem.mp he).2.2.2]
+    rw [hh];ring
+  · apply sum_congr rfl
+    intro j hj
+    rw [sum_mul,mul_sum]
+    apply sum_congr rfl
+    intro e he
+    ring
+
+theorem deviation_eq (hk : X<7^(k+1)) (c n : ℕ) (w : ℕ → ℝ) (hs : ∀ d, X<d → w d=0)
+    (u : ℝ) :
+    whole c n X w - u*local7 c n k w 1 =
+      seven n c 1 k (deviation c n X w u) := by
+  rw [extract hk c n w hs,prime_local,local7,seven,seven,seven,mul_sub,mul_sum]
+  simp only [deviation,sub_mul,mul_sub,sum_sub_distrib]
+  have hh : (∑ i ∈ range k, (-1:ℝ)^i *
+        (u * scaled w 1 (i+1) * (Local.ratio n 7 (i+1):ℝ))) =
+      ∑ i ∈ range k, u*((-1:ℝ)^i * (scaled w 1 (i+1)*Local.ratio n 7 (i+1))) :=
+    sum_congr rfl fun i _ => by ring
+  rw [hh]
+  ring
+
+theorem deviation_near (hy : 0<Y) (hx : Y≤X) (h : near c n Y X u ε) (w : ℕ → ℝ)
+    (hf : ∀ i, 0< i → i≤Y → w (7^j*i) = w (7^j*Y)) (hw : ∀ i, 0≤w i) (ha : Antitone w)
+    (he : 0 ≤ ε) : |deviation c n X w u j| ≤ w 1*ε :=
+  (compare hy hx h (onSeven w j) hf (fun i => hw _)
+    (fun _ _ hh => ha (Nat.mul_le_mul_left _ hh))).trans
+    (mul_le_mul_of_nonneg_right (ha (by exact Nat.succ_le_of_lt (by positivity) : 1≤7^j*1)) he)
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+theorem bound_interval (f : ℕ → ℝ) (n : ℕ) (hu : 0≤u)
+    (hf : ∀ i, i<k → |f (4*j+i+1)| ≤ u) :
+    |∑ i ∈ range k, (-1:ℝ)^(4*j+i) *
+        (f (4*j+i+1)*(Local.ratio n 7 (4*j+i+1):ℝ))| ≤ u*((8/3)/7^j) := by
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans _ (mul_le_mul_of_nonneg_left (ratio_tail n j k) hu)
+  rw [mul_sum]
+  apply sum_le_sum
+  intro i hi
+  simp only [abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,abs_of_nonneg (ratio_pos ..)]
+  exact mul_le_mul_of_nonneg_right (hf i (mem_range.mp hi)) (ratio_pos ..)
+
+theorem control_seven (c n : ℕ) (f : ℕ → ℝ) (hu : 0≤u) (hv : 0≤v)
+    (hf : ∀ i, i≤4*j → |f i| ≤ u) (hg : ∀ i, |f i| ≤ v) :
+    |seven n c 1 (4*j+k) f| ≤ 11/3*u + (8/3)/7^j*v := by
+  have h₀ := share_bounds c n 1
+  have h₁ : |share c n 1 * f 0| ≤ u := by
+    rw [abs_mul,abs_of_nonneg (show 0≤ share c n 1 by linarith)]
+    exact (mul_le_of_le_one_left (abs_nonneg _) h₀.2).trans (hf 0 (by omega))
+  have h₂ := bound_interval (j:=0) (k:=4*j) f n hu (fun i hi => hf _ (by omega))
+  simp only [Nat.mul_zero,zero_add,pow_zero,div_one] at h₂
+  have h₃ := bound_interval (j:=j) (k:=k) f n hv (fun i _ => hg _)
+  rw [seven,sum_range_add]
+  exact (abs_sub _ _).trans ((add_le_add h₁ ((abs_add_le ..).trans
+    (add_le_add h₂ h₃))).trans (by apply le_of_eq; ring))
+
+theorem estimate (hy : 0<Y) (hx : Y≤X) (hk : X<7^(4*j+k+1))
+    (he : 0≤ε) (hv : 0≤v) (h : near c n Y X u ε) (h' : near c n 1 X u v)
+    (w : ℕ → ℝ) (hs : ∀ d, X<d → w d=0)
+    (hf : ∀ i, 0< i → i≤7^(4*j)*Y → w i = w 1) (hw : ∀ i, 0≤w i) (ha : Antitone w) :
+    |whole c n X w - u*local7 c n (4*j+k) w 1| ≤
+      (11/3*ε + (8/3)/7^j*v)*w 1 := by
+  rw [deviation_eq hk c n w hs]
+  have hl (i) (hi : i≤4*j) : |deviation c n X w u i| ≤ w 1*ε := by
+    apply deviation_near hy hx h w _ hw ha he
+    intro a hp hu
+    have hh := Nat.pow_le_pow_right (by decide : 0<7) hi
+    rw [hf _ (by positivity) (Nat.mul_le_mul hh hu),
+        hf _ (by positivity) (Nat.mul_le_mul_right _ hh)]
+  have hb (i) : |deviation c n X w u i| ≤ w 1*v := by
+    exact deviation_near (by decide) (hy.trans_le hx) h' w
+      (fun a hp hu => by rw [show a=1 by omega]) hw ha hv
+  exact (control_seven c n _ (mul_nonneg (hw _) he) (mul_nonneg (hw _) hv)
+    hl hb).trans (by apply le_of_eq;ring)
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+structure Profile (c n T : ℕ) where
+  j : ℕ
+  Y : ℕ
+  u : ℝ
+  ε : ℝ
+  v : ℝ
+  early : 0<Y
+  limit : 2*(7^(4*j)*Y)<T
+  positive : 0≤u
+  posE : 0≤ε
+  posV : 0≤v
+  tail : near c n Y (2*T) u ε
+  full : near c n 1 (2*T) u v
+
+def Profile.bound (p : Profile c n T) : ℝ :=
+  3*p.u/7 - 22*p.ε/3 - 16*p.v/(3*7^p.j)
+
+theorem Profile.floor (p : Profile c n T) (g : Data n H T) (hi : i<H) (m : ℕ) :
+    p.bound ≤ (avg c n H T m i).re := by
+  let w := Majority.weight T m (res n i)
+  let k := 4*p.j+2*T
+  have ht := p.limit
+  have hp := p.early
+  have hy := Nat.le_mul_of_pos_left p.Y (by positivity : 0<7^(4*p.j))
+  have hh : 2*T<7^(k+1) := by
+    exact lt_of_le_of_lt (by unfold k;omega : 2*T≤k+1) (Nat.lt_pow_self (by decide : 1<7))
+  have hf (d) (hd : d≤7^(4*p.j)*p.Y) : w d=2 := by
+    unfold w
+    rw [Majority.weight,if_pos (by omega)]
+  have h₁ : w 1=2 := hf _ (by omega)
+  have hr : res n i ≤ T^2 := by unfold res;have := g.upper;omega
+  have hwn := weight_nn g.pos hr m
+  have hwa := weight_anti g.pos hr m
+  have he := estimate hp (by omega) hh p.posE p.posV p.tail p.full w (weight_stop _ _ _)
+    (fun d _ hd => (hf d hd).trans h₁.symm) hwn hwa
+  have hl : 3/14*w 1 ≤ local7 c n k w 1 := by
+    have hh' := (seven_bounds n c 1 k (scaled w 1) (fun i => hwn _)
+      (fun i => hwa (Nat.mul_le_mul_right 1 (Nat.pow_le_pow_right
+        (by decide : 0<7) (Nat.le_succ i))))).1
+    simpa only [local7,scaled,pow_zero,one_mul] using hh'
+  rw [h₁] at hl he
+  rw [whole_eq_avg g hi,Profile.bound]
+  have hg := mul_le_mul_of_nonneg_left hl p.positive
+  change p.bound ≤ whole c n (2*T) w
+  unfold Profile.bound
+  unfold k at hg
+  rw [show 16*p.v/(3*7^p.j) = (8/3)/7^p.j*p.v*2 by ring]
+  linarith only [hg,(abs_le.mp he).1]
+
+theorem from_profile (hn : 40000000<n) (hf : ¬GoalAt n)
+    (a : Profile 1 n (spanT n)) (b : Profile 2 n (spanT n)) (hu : 0≤a.bound+b.bound) :
+    ∃ r<height n, locked n r ∧ measure n r (oscillatory n) ≤
+      8/(↑(8*n+1:ℕ):ℝ)-length n*(a.bound+b.bound)/216 := by
+  apply defeat hn hf hu
+  intro i hi
+  rw [model,Complex.add_re]
+  exact add_le_add (a.floor (setup hn) hi _) (b.floor (setup hn) hi _)
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+variable {l h' : ℝ}
+
+def partialSum (f : ℕ → ℝ) (X : ℕ) := ∑ i ∈ Ioc 0 X, f i
+
+def within (f : ℕ → ℝ) (Y X : ℕ) (l u : ℝ) :=
+  ∀ i, Y≤ i → i≤X → l≤partialSum f i ∧ partialSum f i≤u
+
+theorem pref_center (f w : ℕ → ℝ) (u : ℝ) (hx : 0<X) :
+    BoxSum.block (fun i => w i * (f i - if i=1 then u else 0)) 0 X =
+      partialSum (fun i => w i*f i) X - w 1*u := by
+  unfold BoxSum.block partialSum
+  simp only [mul_sub,mul_ite,mul_zero,sum_sub_distrib]
+  rw [sum_ite_eq',if_pos (mem_Ioc.mpr ⟨Nat.one_pos,hx⟩)]
+
+theorem weighted_within (hy : 0<Y) (hx : Y≤X) {f w : ℕ → ℝ} (h : within f Y X l u)
+    (hf : ∀ i, 0< i → i≤Y → w i = w Y) (hw : ∀ i, 0≤w i) (ha : Antitone w) :
+    w 1*l ≤ partialSum (fun i => w i*f i) X ∧ partialSum (fun i => w i*f i) X ≤ w 1*u := by
+  let z := (l+u)/2
+  have hb (i) (hi : Y≤ i) (ht : i≤X) :
+      |BoxSum.block (fun i => f i - if i=1 then z else 0) 0 i| ≤ (u-l)/2 := by
+    have he := pref_center f (fun _ => 1) z (hy.trans_le hi)
+    simp only [one_mul] at he
+    rw [he,abs_le]
+    unfold z
+    constructor <;> linarith only [h i hi ht]
+  have hh := BoxSum.flat_abel hy hx hf hb (fun i _ _ => hw i) (fun i _ _ => ha (Nat.le_succ i))
+  rw [pref_center _ _ _ (hy.trans_le hx),← hf 1 (by decide) hy,abs_le] at hh
+  unfold z at hh
+  constructor <;> linarith only [hh]
+
+def reducedCoeff (c n d : ℕ) := if d%2=1 ∧ ¬7∣d then coeff c n d else 0
+
+theorem as_partialSum (c n X : ℕ) (w : ℕ → ℝ) :
+    primeSum c n X w = partialSum (fun d => w d * reducedCoeff c n d) X := by
+  have he : (Ioc 0 X).filter (fun d => d%2=1 ∧ ¬7∣d) = reducedSet X := by
+    ext d;rw [mem_filter,mem_Ioc,reduced_mem];tauto
+  unfold partialSum reducedCoeff primeSum
+  simp only [mul_ite,mul_zero,← sum_filter,he]
+  exact sum_congr rfl fun d _ => mul_comm ..
+
+theorem trim_partialSum (hx : Y≤X) (f : ℕ → ℝ) (hs : ∀ i, Y< i → f i=0) :
+    partialSum f X = partialSum f Y := by
+  symm
+  apply sum_subset (Ioc_subset_Ioc le_rfl hx)
+  intro i hi hh
+  apply hs i
+  rw [mem_Ioc] at hi hh;omega
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def start (T d : ℕ) := max 1 ((T-1)/(2*d))
+
+theorem start_pos (T d : ℕ) : 0 < start T d := by unfold start;omega
+
+theorem start_le (hd : 0<d) (ht : d≤2*T) : start T d ≤ 2*T/d := by
+  apply max_le
+  · rw [Nat.le_div_iff_mul_le hd,one_mul];exact ht
+  rw [Nat.le_div_iff_mul_le hd]
+  have h := Nat.div_mul_le_self (T-1) (2*d)
+  rw [← mul_assoc,mul_comm _ 2,mul_assoc] at h
+  omega
+
+theorem first_flat (ht : 0<T) (hd : 0<d) (m R : ℕ) (hi : 0< i) (he : i≤ start T d) :
+    Majority.weight T m R (d*i) = Majority.weight T m R (d*start T d) := by
+  by_cases h : start T d=1
+  · rw [show i=start T d by omega]
+  have hh : 2*(d*start T d)<T := by
+    have hu : start T d ≤ (T-1)/(2*d) := by unfold start at *;omega
+    rw [Nat.le_div_iff_mul_le (by positivity)] at hu
+    rw [← mul_assoc,mul_comm (2*d)]
+    omega
+  rw [Majority.weight,Majority.weight,if_pos hh,if_pos (lt_of_le_of_lt
+    (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left d he)) hh)]
+
+def lowerScale (T d : ℕ) (u : ℝ) := if 2*d<T then 2*u else min 0 (2*u)
+def upperScale (T d : ℕ) (u : ℝ) := if 2*d<T then 2*u else max 0 (2*u)
+
+theorem scale_compare (ht : 0<T) (hr : R≤T^2) (hu : d≤2*T) (m : ℕ) (u : ℝ) :
+    lowerScale T d u ≤ Majority.weight T m R d * u ∧
+    Majority.weight T m R d * u ≤ upperScale T d u := by
+  unfold lowerScale upperScale
+  split
+  · rename_i hh;rw [Majority.weight,if_pos hh];exact ⟨le_rfl,le_rfl⟩
+  have hv := weight_in ht hr hu m
+  rcases le_total 0 u with he|he
+  · exact ⟨min_le_of_left_le (mul_nonneg hv.1 he),le_max_of_le_right
+      (mul_le_mul_of_nonneg_right hv.2 he)⟩
+  exact ⟨min_le_of_right_le (mul_le_mul_of_nonpos_right hv.2 he),le_max_of_le_left
+    (mul_nonpos_of_nonneg_of_nonpos hv.1 he)⟩
+
+def atScale (c n T m R j : ℕ) :=
+  primeSum c n (2*T) (onSeven (Majority.weight T m R) j)
+
+theorem bound_scale (ht : 0<T) (hr : R≤T^2) (hu : 7^j≤2*T) (m : ℕ)
+    (h : within (reducedCoeff c n) (start T (7^j)) (2*T/7^j) u v) :
+    lowerScale T (7^j) u ≤ atScale c n T m R j ∧
+    atScale c n T m R j ≤ upperScale T (7^j) v := by
+  have hd : 0<7^j := by positivity
+  have he := weighted_within (w:=onSeven (Majority.weight T m R) j)
+    (start_pos ..) (start_le hd hu) h (fun _ => first_flat ht hd m R)
+    (fun i => weight_nn ht hr _ _) (fun _ _ hi => weight_anti ht hr m (Nat.mul_le_mul_left _ hi))
+  simp only [onSeven,scaled,mul_one] at he
+  rw [atScale,as_partialSum,trim_partialSum (Nat.div_le_self (2*T) (7^j)) _ (by
+    intro i hi
+    rw [Nat.div_lt_iff_lt_mul hd,mul_comm i] at hi
+    rw [onSeven,scaled,weight_stop _ _ _ _ hi,zero_mul])]
+  exact ⟨(scale_compare ht hr hu m u).1.trans he.1, he.2.trans (scale_compare ht hr hu m v).2⟩
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+structure Envelope (c n T : ℕ) where
+  lo : ℕ → ℝ
+  hi : ℕ → ℝ
+  bounds : ∀ j, 7^j ≤ 2*T →
+    within (reducedCoeff c n) (start T (7^j)) (2*T/7^j) (lo j) (hi j)
+
+def Envelope.edge (b : Envelope c n T) (j : ℕ) :=
+  if 0 ≤ (-1:ℝ)^j then lowerScale T (7^j) (b.lo j) else upperScale T (7^j) (b.hi j)
+
+def Envelope.floor (b : Envelope c n T) :=
+  seven n c 1 (Nat.log 7 (2*T)) b.edge
+
+theorem Envelope.sign (b : Envelope c n T) (ht : 0<T) (hr : R≤T^2)
+    (hj : 7^j ≤ 2*T) (m : ℕ) :
+    (-1:ℝ)^j*b.edge j ≤ (-1:ℝ)^j*atScale c n T m R j := by
+  have h := bound_scale ht hr hj m (b.bounds j hj)
+  rw [Envelope.edge]
+  split
+  · exact mul_le_mul_of_nonneg_left h.1 (by assumption)
+  exact mul_le_mul_of_nonpos_left h.2 (by linarith)
+
+theorem Envelope.bound (b : Envelope c n T) (g : Data n H T) (hi : i<H) (m : ℕ) :
+    b.floor ≤ (avg c n H T m i).re := by
+  have ht := g.pos
+  have hr : res n i ≤ T^2 := by unfold res;have := g.upper;omega
+  rw [whole_eq_avg g hi,extract (Nat.lt_pow_succ_log_self (by decide : 1<7) (2*T)) c n _
+    (weight_stop _ _ _),prime_local]
+  change b.floor ≤ seven n c 1 _ (atScale c n T m (res n i))
+  rw [Envelope.floor,seven,seven]
+  apply sub_le_sub
+  · have h := b.sign ht hr (by simp;omega : 7^0≤2*T) m
+    rw [pow_zero,one_mul,one_mul] at h
+    exact mul_le_mul_of_nonneg_left h ((by norm_num : (0:ℝ)≤1/2).trans (share_bounds ..).1)
+  apply sum_le_sum
+  intro j hj
+  have hh : 7^(j+1) ≤ 2*T := (Nat.pow_le_pow_right (by decide : 0<7)
+    (show j+1 ≤ Nat.log 7 (2*T) from mem_range.mp hj)).trans (Nat.pow_log_le_self _ (by omega))
+  have h := mul_le_mul_of_nonneg_right (b.sign ht hr hh m) (ratio_pos n (j+1))
+  rw [pow_succ,mul_neg_one,neg_mul,neg_mul,neg_mul,neg_mul,neg_le_neg_iff] at h
+  rwa [← mul_assoc,← mul_assoc]
+
+theorem from_envelope (hn : 40000000<n) (hf : ¬GoalAt n)
+    (a : Envelope 1 n (spanT n)) (b : Envelope 2 n (spanT n)) (hu : 0≤a.floor+b.floor) :
+    ∃ r<height n, locked n r ∧ measure n r (oscillatory n) ≤
+      8/(↑(8*n+1:ℕ):ℝ)-length n*(a.floor+b.floor)/216 := by
+  apply defeat hn hf hu
+  intro i hi
+  rw [model,Complex.add_re]
+  exact add_le_add (a.bound (setup hn) hi _) (b.bound (setup hn) hi _)
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def combined (n d : ℕ) : ℝ :=
+  if d%2=1 then (mean 1 n d).re + (mean 2 n d).re else 0
+
+theorem combined_at (hd : d%2=1) (n : ℕ) :
+    combined n d = (share 1 n d * (chi 1 d:ℝ) + (chi 2 d:ℝ))*(blocked n d).card/d := by
+  rw [combined,if_pos hd,site_eq hd,site_eq hd,show share 2 n d=1 by simp [share]]
+  ring
+
+theorem model_eq (hn : 40000000<n) (hi : i<height n) :
+    (model n i).re = partialSum
+      (fun d => Majority.weight (spanT n) (12*bits n) (res n i) d * combined n d)
+      (2*spanT n) := by
+  have hh : (Ioc 0 (2*spanT n)).filter (fun d => d%2=1) = roughSet 2 (2*spanT n) := by
+    ext d;rw [mem_filter,mem_Ioc,odd_mem];tauto
+  rw [model,Complex.add_re,whole_eq_avg (setup hn) hi,whole_eq_avg (setup hn) hi]
+  unfold whole partialSum combined
+  simp only [mul_ite,mul_zero,← sum_filter,hh,← sum_add_distrib]
+  exact sum_congr rfl fun d _ => by ring
+
+theorem range_mean (ht : 2<T) (hr : R≤T^2) (m : ℕ) (f : ℕ → ℝ)
+    (h : ∀ d, start T 1 ≤ d → d ≤ 2*T → u ≤ partialSum f d) :
+    2*u ≤ partialSum (fun d => Majority.weight T m R d * f d) (2*T) := by
+  have hp : 0<T := by omega
+  have hy := start_le (by decide : 0<1) (show 1≤2*T by omega)
+  rw [Nat.div_one] at hy
+  obtain ⟨b,hb,hmax⟩ := exists_max_image (Icc (start T 1) (2*T)) (partialSum f)
+    (nonempty_Icc.mpr hy)
+  have hh : within f (start T 1) (2*T) u (partialSum f b) :=
+    fun d hl hu => ⟨h d hl hu,hmax d (mem_Icc.mpr ⟨hl,hu⟩)⟩
+  have he := (weighted_within (w:=Majority.weight T m R) (start_pos ..) hy hh
+    (fun i hi hi' => by simpa using first_flat hp (by decide : 0<1) m R hi hi')
+    (weight_nn hp hr m) (weight_anti hp hr m)).1
+  rwa [show Majority.weight T m R 1 = 2 by rw [Majority.weight,if_pos (by omega)]] at he
+
+theorem joint_bound (hn : 40000000<n) (hi : i<height n)
+    (h : ∀ d, start (spanT n) 1 ≤ d → d ≤ 2*spanT n → u ≤ partialSum (combined n) d) :
+    2*u ≤ (model n i).re := by
+  have hu := (setup hn).upper
+  have ht : 2<spanT n := by by_contra! hh;nlinarith
+  rw [model_eq hn hi]
+  exact range_mean ht (by unfold res;omega) _ _ h
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def baseTerm (m j : ℕ) (u : ℝ) :=
+  u^j*(1-u)^(2*m-j)*(((2*m).choose j:ℝ)*(N m:ℝ))
+
+theorem derivTerm (u : ℝ) (hj : j≤2*m) :
+    HasDerivAt (Majority.term m (j+1)) (baseTerm m j u - baseTerm m (j+1) u) u := by
+  have ht := ((((hasDerivAt_id' u).pow (j+1)).fun_mul
+    (((hasDerivAt_id' u).const_sub 1).pow (N m-(j+1)))).mul_const
+    (((N m).choose (j+1)):ℝ))
+  have h₁ : ((2*m).choose j:ℝ)*(N m:ℝ) = (((N m).choose (j+1)):ℝ)*(↑(j+1:ℕ):ℝ) := by
+    rw [mul_comm];exact_mod_cast Nat.add_one_mul_choose_eq (2*m) j
+  have h₂ : ((2*m).choose (j+1):ℝ)*(N m:ℝ) =
+      (((N m).choose (j+1)):ℝ)*(↑(N m-(j+1):ℕ):ℝ) := by
+    exact_mod_cast Nat.choose_mul_succ_eq (2*m) (j+1)
+  rw [baseTerm,baseTerm,h₁,h₂,show 2*m-j=N m-(j+1) by unfold N;omega,
+      show 2*m-(j+1)=N m-(j+1)-1 by unfold N;omega]
+  convert ht using 1
+  all_goals try rfl
+  all_goals simp only [Pi.pow_apply,Nat.add_sub_cancel] <;> ring
+
+theorem vote_tail (m : ℕ) (u : ℝ) :
+    vote m u = 2*∑ i ∈ range (m+1), Majority.term m (m+i+1) u := by
+  rw [vote,show N m+1=m+1+(m+1) by unfold N;omega,sum_range_add]
+  rw [sum_eq_zero (s:=range (m+1)) (fun i hi => if_neg
+    (not_lt.mpr (Nat.le_of_lt_succ (mem_range.mp hi)))),zero_add]
+  congr 1
+  exact sum_congr rfl fun i _ => by rw [if_pos (by omega),show m+1+i=m+i+1 by omega]
+
+def steep (m : ℕ) (u : ℝ) :=
+  2*((u*(1-u))^m*((2*m).choose m*(N m:ℝ)))
+
+theorem derivVote (m : ℕ) (u : ℝ) : HasDerivAt (vote m) (steep m u) u := by
+  have hh := HasDerivAt.fun_sum (u:=range (m+1)) (A:=fun i => Majority.term m (m+i+1))
+    (A':=fun i => baseTerm m (m+i) u - baseTerm m (m+i+1) u)
+    (fun i hi => derivTerm u (by have := mem_range.mp hi;omega))
+  have he := sum_range_sub' (fun i => baseTerm m (m+i) u) (m+1)
+  simp only [← Nat.add_assoc,add_zero] at he
+  rw [he,show baseTerm m (m+m+1) u = 0 by
+    rw [baseTerm,Nat.choose_eq_zero_of_lt (by omega),Nat.cast_zero,zero_mul,mul_zero],sub_zero] at hh
+  rw [show vote m = fun u => 2*∑ i ∈ range (m+1), Majority.term m (m+i+1) u from
+      funext (vote_tail m)]
+  have h : steep m u = 2*baseTerm m m u := by
+    rw [steep,baseTerm,show 2*m-m=m by omega,mul_pow]
+  rw [h]
+  exact hh.const_mul 2
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def peak (m : ℕ) := steep m (1/2)
+
+theorem peak_formula (m : ℕ) :
+    peak m = 2*((1/4:ℝ)^m*(m.centralBinom*(2*(m:ℝ)+1))) := by
+  unfold peak steep N Nat.centralBinom
+  push_cast
+  ring
+
+theorem peak_rec (m : ℕ) :
+    (2*(m:ℝ)+2)*peak (m+1)=(2*(m:ℝ)+3)*peak m := by
+  have hc : (↑m+1:ℝ)*(m+1).centralBinom = 2*(2*(m:ℝ)+1)*m.centralBinom := by
+    exact_mod_cast Nat.succ_mul_centralBinom_succ m
+  rw [peak_formula,peak_formula,pow_succ,Nat.cast_add,Nat.cast_one]
+  linear_combination ((1/4:ℝ)^m*(2*(m:ℝ)+3)) * hc
+
+theorem peak_bound (m : ℕ) : 3*peak m^2 ≤ 12+16*(m:ℝ) := by
+  induction m with
+  | zero => norm_num [peak_formula,Nat.centralBinom]
+  | succ m ih =>
+    have hh := mul_le_mul_of_nonneg_left ih (sq_nonneg (2*(m:ℝ)+3))
+    rw [← mul_assoc,mul_right_comm _ 3,← mul_pow,← peak_rec] at hh
+    rw [Nat.cast_add,Nat.cast_one]
+    apply le_of_mul_le_mul_left _ (show (0:ℝ)<(2*(m:ℝ)+2)^2 by positivity)
+    linarith only [hh]
+
+theorem steep_nonneg (hu : 0≤u) (hu' : u≤1) (m : ℕ) : 0 ≤ steep m u := by
+  unfold steep
+  have : 0≤1-u := by linarith
+  positivity
+
+theorem steep_le (hu : 0≤u) (hu' : u≤1)
+    (h : u*(1-u) ≤ v*(1-v)) (m : ℕ) : steep m u ≤ steep m v := by
+  have : 0 ≤ u*(1-u) := mul_nonneg hu (by linarith)
+  unfold steep
+  gcongr
+
+theorem steep_peak (hu : 0≤u) (hu' : u≤1) (m : ℕ) : steep m u ≤ peak m :=
+  steep_le hu hu' (by nlinarith [sq_nonneg (u-1/2)]) m
+
+theorem peak_nn (m : ℕ) : 0 ≤ peak m := steep_nonneg (by norm_num) (by norm_num) m
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def incline (m : ℕ) (x : ℝ) := steep m (min x (1/2))
+def roll (m : ℕ) (x : ℝ) := ∫ y in (0:ℝ)..x, incline m y
+def slack (m : ℕ) (x : ℝ) := roll m x - vote m x
+
+structure Rising (f g : ℝ → ℝ) (P : ℝ) : Prop where
+  diff : ∀ x, HasDerivAt f (g x) x
+  bounds : ∀ x : ℝ, 0≤x → x≤1 → 0≤g x ∧ g x≤P
+  mono : ∀ x y : ℝ, 0≤x → x≤y → y≤1 → g x ≤ g y
+
+theorem rising_roll (m : ℕ) : Rising (roll m) (incline m) (peak m) := by
+  constructor
+  · intro x
+    have hc : Continuous (incline m) := by unfold incline steep;fun_prop
+    exact intervalIntegral.integral_hasDerivAt_right (hc.intervalIntegrable 0 x)
+      (hc.stronglyMeasurableAtFilter _ _) hc.continuousAt
+  · intro x hx hl
+    have ha : 0 ≤ min x (1/2) := le_min hx (by norm_num)
+    have hb : min x (1/2) ≤ 1 := (min_le_left ..).trans hl
+    exact ⟨steep_nonneg ha hb m,steep_peak ha hb m⟩
+  · intro x y hx hy hu
+    have h₁ := min_le_min_right (1/2:ℝ) hy
+    have h₂ : min y (1/2) ≤ 1/2 := min_le_right ..
+    unfold incline
+    apply steep_le (le_min hx (by norm_num)) (by linarith)
+    nlinarith only [h₁,h₂]
+
+theorem rising_slack (m : ℕ) :
+    Rising (slack m) (fun x => incline m x - steep m x) (peak m) := by
+  constructor
+  · intro x
+    exact ((rising_roll m).diff x).sub (derivVote m x)
+  · intro x hx hl
+    have ha := (rising_roll m).bounds x hx hl
+    refine ⟨?_,sub_le_self _ (steep_nonneg hx hl m) |>.trans ha.2⟩
+    dsimp only [incline]
+    rcases le_total x (1/2) with h|h
+    · rw [min_eq_left h,sub_self]
+    rw [min_eq_right h]
+    exact sub_nonneg.mpr (steep_peak hx hl m)
+  · intro x y hx hy hu
+    rcases le_total x (1/2) with h|h
+    · rw [incline,min_eq_left h,sub_self,incline]
+      rcases le_total y (1/2) with hh|hh
+      · rw [min_eq_left hh,sub_self]
+      rw [min_eq_right hh]
+      exact sub_nonneg.mpr (steep_peak (hx.trans hy) hu m)
+    rw [incline,incline,min_eq_right h,min_eq_right (h.trans hy)]
+    exact sub_le_sub_left (steep_le (hx.trans hy) hu (by nlinarith) m) _
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+variable {f g : ℝ → ℝ} {P x y : ℝ}
+
+theorem by_deriv (h : u ≤ v) (hd : ∀ x, HasDerivAt f (g x) x)
+    (hg : ∀ x, u ≤ x → x ≤ v → 0 ≤ g x) : f u ≤ f v := by
+  have hh : MonotoneOn f (Set.Icc u v) :=
+    monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc ..)
+      (fun x _ => (hd x).continuousAt.continuousWithinAt)
+      (fun x _ => (hd x).hasDerivWithinAt)
+      (fun x hx => hg x (interior_subset hx).1 (interior_subset hx).2)
+  exact hh (Set.left_mem_Icc.mpr h) (Set.right_mem_Icc.mpr h) h
+
+theorem Rising.le (b : Rising f g P) (hu : 0≤u) (h : u≤v) (hv : v≤1) :
+    f u ≤ f v :=
+  by_deriv h b.diff (fun x hx hy => (b.bounds x (hu.trans hx) (hy.trans hv)).1)
+
+theorem Rising.lip (b : Rising f g P) (hu : 0≤u) (h : u≤v) (hv : v≤1) :
+    f v - f u ≤ P*(v-u) := by
+  have hd (x) : HasDerivAt (fun x => P*x - f x) (P - g x) x := by
+    have he := ((hasDerivAt_id' x).const_mul P).sub (b.diff x)
+    rw [mul_one] at he
+    exact he
+  have hc := by_deriv h hd (fun x hx hy =>
+    sub_nonneg.mpr (b.bounds x (hu.trans hx) (hy.trans hv)).2)
+  linarith only [hc]
+
+theorem Rising.diff_le (b : Rising f g P) (hx : 0≤x) (hy : x≤y)
+    (hu : x≤u) (hv : v≤1) (hd : y-x ≤ v-u) :
+    f y-f x ≤ f v-f u := by
+  let w := y-x
+  have he (t) : HasDerivAt (fun t => f (t+w)-f t) (g (t+w)-g t) t := by
+    have hh := (b.diff (t+w)).comp t ((hasDerivAt_id' t).add_const w)
+    rw [mul_one] at hh
+    exact hh.sub (b.diff t)
+  have hh := by_deriv hu he (fun t ht ht' => sub_nonneg.mpr <| b.mono t (t+w) (hx.trans ht)
+    (by unfold w;linarith) (by unfold w;linarith))
+  have ha := b.le (by unfold w;linarith : 0≤u+w) (by unfold w;linarith : u+w≤v) hv
+  change f (x+w)-f x ≤ f (u+w)-f u at hh
+  rw [show x+w=y by unfold w;ring] at hh
+  exact hh.trans (sub_le_sub ha le_rfl)
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def angle (T R d : ℕ) := if d≤2*T then Majority.pos T R d else 0
+
+theorem start_cut (ht : 2<T) : 2*start T 1<T ∧ T≤2*(start T 1+1) ∧ start T 1<2*T := by
+  unfold start;omega
+
+theorem angle_in (ht : 2<T) (hr : R≤T^2) (hd : start T 1 < d) :
+    0 ≤ angle T R d ∧ angle T R d ≤ 1 := by
+  have := start_cut ht
+  rw [angle];split
+  · exact pos_in (by omega) hr (by omega) (by assumption)
+  norm_num
+
+theorem angle_anti (ht : 2<T) (hr : R≤T^2) (hd : start T 1 < d) :
+    angle T R (d+1) ≤ angle T R d := by
+  by_cases h : d+1≤2*T
+  · have hp := (start_pos T 1).trans hd
+    unfold angle Majority.pos
+    rw [if_pos h,if_pos (show d≤2*T by omega)]
+    gcongr <;> first | positivity | omega
+  rw [angle,if_neg h]
+  exact (angle_in ht hr hd).1
+
+theorem angle_mono (hu : U≤R) (T d : ℕ) :
+    angle T U d ≤ angle T R d := by
+  unfold angle Majority.pos
+  split
+  · gcongr
+  exact le_rfl
+
+theorem angle_gap (ht : 2<T) (hu : U≤R) (hd : start T 1 < d) :
+    angle T U d - angle T U (d+1) ≤ angle T R d - angle T R (d+1) := by
+  by_cases h : d+1≤2*T
+  · have hp := (start_pos T 1).trans hd
+    have hv : ((R:ℝ)-U)/(↑(d+1:ℕ):ℝ) ≤ ((R:ℝ)-U)/d := by
+      have h' : (U:ℝ)≤R := by exact_mod_cast hu
+      gcongr <;> first | positivity | omega | linarith
+    have hh := div_le_div_of_nonneg_right hv (by positivity : (0:ℝ)≤2*T)
+    rw [sub_div,sub_div (R:ℝ) _ (d:ℝ)] at hh
+    unfold angle Majority.pos
+    rw [if_pos h,if_pos h,if_pos (show d≤2*T by omega),if_pos (show d≤2*T by omega)]
+    simp only [sub_div] at *
+    linarith only [hh]
+  rw [show angle T U (d+1)=0 by simp [angle,h], show angle T R (d+1)=0 by simp [angle,h]]
+  exact sub_le_sub (angle_mono hu T d) le_rfl
+
+theorem vote_zero (m : ℕ) : vote m 0 = 0 := by
+  rw [vote_tail]
+  simp [Majority.term]
+
+theorem as_vote (ht : 2<T) (hd : start T 1 < d) (R m : ℕ) :
+    Majority.weight T m R d = vote m (angle T R d) := by
+  have := start_cut ht
+  rw [Majority.weight,if_neg (by omega),angle]
+  split
+  · rfl
+  exact (vote_zero _).symm
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def dropAt (f : ℝ → ℝ) (T d R : ℕ) := f (angle T R d) - f (angle T R (d+1))
+
+def plusDrop (T m d R : ℕ) :=
+  if d=start T 1 then 2 else dropAt (roll m) T d R
+
+def minusDrop (T m d R : ℕ) :=
+  if d=start T 1 then vote m (angle T R (d+1)) else dropAt (slack m) T d R
+
+theorem paired (ht : 2<T) (hd : start T 1 ≤ d) (m R : ℕ) :
+    Majority.weight T m R d - Majority.weight T m R (d+1) =
+      plusDrop T m d R - minusDrop T m d R := by
+  rw [as_vote ht (show start T 1<d+1 by omega),plusDrop,minusDrop]
+  split
+  · rename_i h
+    rw [Majority.weight,if_pos (by rw [h];exact (start_cut ht).1)]
+  rw [as_vote ht (by omega)]
+  unfold dropAt slack
+  ring
+
+theorem drop_mono {f g : ℝ → ℝ} (hf : Rising f g u) (ht : 2<T)
+    (hd : start T 1 < d) (hu : U≤R) (hr : R≤T^2) :
+    0 ≤ dropAt f T d U ∧ dropAt f T d U ≤ dropAt f T d R := by
+  have hh := (angle_in ht (hu.trans hr) (show start T 1<d+1 by omega)).1
+  have he := angle_anti ht (hu.trans hr) hd
+  exact ⟨sub_nonneg.mpr (hf.le hh he (angle_in ht (hu.trans hr) hd).2),
+    hf.diff_le hh he (angle_mono hu T _) (angle_in ht hr hd).2 (angle_gap ht hu hd)⟩
+
+theorem plus_mono (ht : 2<T) (hd : start T 1 ≤ d) (hu : U≤R) (hr : R≤T^2) (m : ℕ) :
+    0 ≤ plusDrop T m d U ∧ plusDrop T m d U ≤ plusDrop T m d R := by
+  unfold plusDrop
+  split
+  · norm_num
+  exact drop_mono (rising_roll m) ht (by omega) hu hr
+
+theorem minus_mono (ht : 2<T) (hd : start T 1 ≤ d) (hu : U≤R) (hr : R≤T^2) (m : ℕ) :
+    0 ≤ minusDrop T m d U ∧ minusDrop T m d U ≤ minusDrop T m d R := by
+  unfold minusDrop
+  split
+  · have ha := angle_in ht (hu.trans hr) (by omega : start T 1<d+1)
+    exact ⟨vote_nn ha.1 ha.2 m, vote_mono ha.1 (angle_mono hu ..)
+      (angle_in ht hr (by omega : start T 1<d+1)).2 m⟩
+  exact drop_mono (rising_slack m) ht (by omega) hu hr
+
+def transition (T : ℕ) := Icc (start T 1) (2*T)
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+theorem mass_identity (f : ℕ → ℝ) (h : a ≤ b) :
+    (∑ d ∈ Icc a b, (f d - f (d+1))) = f a - f (b+1) := by
+  have he := Finset.sum_Ico_sub f (h.trans (Nat.le_succ b))
+  rw [show Ico a (b+1) = Icc a b by ext;simp] at he
+  rw [← neg_inj,← sum_neg_distrib]
+  simp only [neg_sub,he]
+
+theorem mass_plus (ht : 2<T) (hr : R≤T^2) (m : ℕ) :
+    (∑ d ∈ transition T, plusDrop T m d R) ≤ 2+peak m := by
+  let l := start T 1
+  have hh : l<2*T := (start_cut ht).2.2
+  have he : transition T = insert l (Icc (l+1) (2*T)) := by
+    ext d;unfold transition l;simp only [mem_insert,mem_Icc];unfold l at hh;omega
+  rw [he,sum_insert (by simp)]
+  have hu : (∑ d ∈ Icc (l+1) (2*T), plusDrop T m d R) =
+      roll m (angle T R (l+1)) - roll m (angle T R (2*T+1)) := by
+    rw [← mass_identity (fun d => roll m (angle T R d)) (show l+1 ≤ 2*T from hh)]
+    exact sum_congr rfl fun d hd => by
+      have hv := mem_Icc.mp hd
+      rw [plusDrop,if_neg (by change d≠l;omega),dropAt]
+  rw [hu,show plusDrop T m l R=2 by simp [plusDrop,l],add_le_add_iff_left]
+  have h₁ := angle_in ht hr (show start T 1<l+1 from Nat.lt_succ_self _)
+  rw [show angle T R (2*T+1) = 0 by simp [angle]]
+  exact ((rising_roll m).lip le_rfl h₁.1 h₁.2).trans
+    (mul_le_of_le_one_right (peak_nn m) (by simpa using h₁.2))
+
+theorem mass_both (ht : 2<T) (hr : R≤T^2) (m : ℕ) :
+    (∑ d ∈ transition T, (plusDrop T m d R + minusDrop T m d R)) ≤ 2+2*peak m := by
+  have he : (∑ d ∈ transition T, (plusDrop T m d R - minusDrop T m d R)) = 2 := by
+    unfold transition
+    rw [sum_congr rfl (fun d hd => (paired ht (mem_Icc.mp hd).1 m R).symm)]
+    rw [mass_identity (Majority.weight T m R) (start_cut ht).2.2.le,
+      weight_stop m T R (2*T+1) (by omega),Majority.weight,if_pos (start_cut ht).1,sub_zero]
+  rw [sum_sub_distrib] at he
+  rw [sum_add_distrib]
+  linarith only [he,mass_plus ht hr m]
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def segments (f : ℕ → ℝ) (H : ℕ) (ε : ℝ) :=
+  ∀ a b, a≤b → b≤H → |∑ i ∈ Ico a b, f i| ≤ ε
+
+variable {f g : ℕ → ℝ}
+
+theorem segments.nn (h : segments f H ε) : 0 ≤ ε := by
+  simpa using h 0 0 le_rfl (Nat.zero_le _)
+
+theorem split_floor (hf : segments f H ε) (ha : a≤b) (hb : b≤H) (ht : 0≤t)
+    (hh : |∑ i ∈ Ico a b, (g i-t)*f i| ≤ (u-t)*ε) :
+    |∑ i ∈ Ico a b, g i*f i| ≤ u*ε := by
+  have he : (∑ i ∈ Ico a b, g i*f i) = (∑ i ∈ Ico a b, (g i-t)*f i) +
+      t*∑ i ∈ Ico a b, f i := by simp_rw [sub_mul,sum_sub_distrib,← mul_sum];ring
+  rw [he]
+  apply (abs_add_le ..).trans
+  rw [abs_mul,abs_of_nonneg ht]
+  linarith only [hh,mul_le_mul_of_nonneg_left (hf a b ha hb) ht]
+
+theorem dec_sum (hf : segments f H ε) (ha : a≤b) (hb : b≤H) (hu : 0≤u)
+    (hg : ∀ i, a≤ i → i<b → 0≤g i ∧ g i≤u)
+    (hm : ∀ i j, a≤ i → i≤j → j<b → g j≤g i) :
+    |∑ i ∈ Ico a b, g i*f i| ≤ u*ε := by
+  induction b,ha using Nat.le_induction generalizing g u with
+  | base => simpa using mul_nonneg hu hf.nn
+  | succ b h ih =>
+    have he := hg b h (Nat.lt_succ_self _)
+    apply split_floor hf (by omega) hb he.1
+    rw [sum_Ico_succ_top h,sub_self,zero_mul,add_zero]
+    exact ih (g:=fun i => g i-g b) (by omega) (sub_nonneg.mpr he.2)
+      (fun i ha hi => ⟨sub_nonneg.mpr (hm i b ha hi.le (Nat.lt_succ_self _)),
+        sub_le_sub (hg i ha (by omega)).2 le_rfl⟩)
+      (fun i j ha hi hj => sub_le_sub (hm i j ha hi (by omega)) le_rfl)
+
+theorem inc_sum (hf : segments f H ε) (ha : a≤b) (hb : b≤H) (hu : 0≤u)
+    (hg : ∀ i, a≤ i → i<b → 0≤g i ∧ g i≤u)
+    (hm : ∀ i j, a≤ i → i≤j → j<b → g i≤g j) :
+    |∑ i ∈ Ico a b, g i*f i| ≤ u*ε := by
+  induction ha using Nat.decreasingInduction generalizing g u with
+  | self => simpa using mul_nonneg hu hf.nn
+  | of_succ a h ih =>
+    have he := hg a le_rfl h
+    apply split_floor hf (by omega) hb he.1
+    rw [sum_eq_sum_Ico_succ_bot h,sub_self,zero_mul,zero_add]
+    exact ih (g:=fun i => g i-g a) (sub_nonneg.mpr he.2)
+      (fun i ha hi => ⟨sub_nonneg.mpr (hm a i le_rfl (by omega) hi),
+        sub_le_sub (hg i (by omega) hi).2 le_rfl⟩)
+      (fun i j ha hi hj => sub_le_sub (hm i j (by omega) hi hj) le_rfl)
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+variable {f : ℕ → ℝ}
+
+theorem location_nn (n i : ℕ) : 0 ≤ coord 1 (height n) i := by rw [location];positivity
+
+theorem location_le (h : i≤j) (n : ℕ) :
+    coord 1 (height n) i ≤ coord 1 (height n) j := by rw [location,location];gcongr
+
+theorem coord_upper (hi : i<height n) : coord 1 (height n) i ≤ 1 :=
+  (le_abs_self _).trans (coord_le hi)
+
+theorem segments.masked (h : segments f (height n) ε) (hr : r<height n) :
+    segments (fun i => square n r i*f i) (height n) ε := by
+  intro a b ha hb
+  let j := min b (max r a)
+  let z := coord 1 (height n) r
+  have hl : a ≤ j := by unfold j;omega
+  have hu : j ≤ b := by unfold j;omega
+  have he : 0 ≤ z := location_nn ..
+  have he' : z ≤ 1 := coord_upper hr
+  have h₁ : |∑ i ∈ Ico a j, square n r i*f i| ≤ z^2*ε := by
+    apply dec_sum h hl (hu.trans hb) (sq_nonneg z)
+    · intro i hi hi'
+      have hz : coord 1 (height n) i ≤ z := location_le (by unfold j at hi';omega) n
+      rw [Wide.square,sub_sq_comm]
+      exact ⟨sq_nonneg _,pow_le_pow_left₀ (sub_nonneg.mpr hz)
+        (sub_le_self z (location_nn ..)) 2⟩
+    intro i k hi hk hk'
+    rw [Wide.square,Wide.square,sub_sq_comm,sub_sq_comm _ (coord 1 (height n) r)]
+    exact pow_le_pow_left₀ (sub_nonneg.mpr (location_le (by unfold j at hk';omega) n))
+      (sub_le_sub le_rfl (location_le hk n)) 2
+  have h₂ : |∑ i ∈ Ico j b, square n r i*f i| ≤ (1-z)^2*ε := by
+    apply inc_sum h hu hb (sq_nonneg _)
+    · intro i hi hi'
+      have hz : z ≤ coord 1 (height n) i := location_le (by unfold j at hi;omega) n
+      exact ⟨sq_nonneg _,pow_le_pow_left₀ (sub_nonneg.mpr hz)
+        (sub_le_sub (coord_upper (hi'.trans_le hb)) le_rfl) 2⟩
+    intro i k hi hk hk'
+    exact pow_le_pow_left₀ (sub_nonneg.mpr (location_le (by unfold j at hi;omega : r≤ i) n))
+      (sub_le_sub (location_le hk n) le_rfl) 2
+  rw [← sum_Ico_consecutive _ hl hu]
+  apply (abs_add_le ..).trans
+  apply (add_le_add h₁ h₂).trans
+  rw [← add_mul]
+  exact mul_le_of_le_one_left h.nn (by nlinarith only [he,he'])
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+theorem drop_inner (ht : 2<T) (hd : d≤2*T) (m R : ℕ) :
+    (∑ b ∈ transition T, if d≤b then plusDrop T m b R-minusDrop T m b R else 0) =
+      Majority.weight T m R d := by
+  have hl := start_cut ht
+  have he : (transition T).filter (fun b => d≤b) = Icc (max d (start T 1)) (2*T) := by
+    ext; simp [transition];omega
+  rw [← sum_filter,he,sum_congr rfl (fun b hb =>
+    (paired ht (le_trans (le_max_right ..) (mem_Icc.mp hb).1) m R).symm),
+    mass_identity (Majority.weight T m R) (by omega),
+    weight_stop m T R (2*T+1) (by omega),sub_zero]
+  rcases le_total d (start T 1) with hh|hh
+  · rw [max_eq_right hh,Majority.weight,Majority.weight,if_pos hl.1,if_pos (by omega)]
+  rw [max_eq_left hh]
+
+theorem drop_formula (ht : 2<T) (m R : ℕ) (f : ℕ → ℝ) :
+    BoxSum.block (fun d => Majority.weight T m R d*f d) 0 (2*T) =
+      ∑ b ∈ transition T, (plusDrop T m b R-minusDrop T m b R)*BoxSum.block f 0 b := by
+  have he (b) (hb : b ∈ transition T) :
+      BoxSum.block f 0 b = ∑ d ∈ Ioc 0 (2*T), if d≤b then f d else 0 := by
+    have hh := (mem_Icc.mp hb).2
+    rw [← sum_filter,show (Ioc 0 (2*T)).filter (fun d => d≤b) = Ioc 0 b by
+      ext; simp only [mem_filter,mem_Ioc];omega]
+    rfl
+  rw [sum_congr rfl (fun b hb => congrArg (fun s => (plusDrop T m b R-minusDrop T m b R)*s)
+    (he b hb))]
+  simp only [mul_sum]
+  rw [sum_comm]
+  exact sum_congr rfl fun d hd => by
+    dsimp only
+    rw [← drop_inner ht (mem_Ioc.mp hd).2, sum_mul]
+    exact sum_congr rfl fun b _ => by simp only [ite_mul,zero_mul,mul_ite,mul_zero]
+
+theorem span_big (hn : 40000000<n) : 2<spanT n := by
+  have := (setup hn).upper;by_contra! hh;nlinarith
+
+def drops (n d i : ℕ) :=
+  plusDrop (spanT n) (12*bits n) d (res n i) - minusDrop (spanT n) (12*bits n) d (res n i)
+
+theorem osc_front (hn : 40000000<n) (hi : i<height n) :
+    (oscillatory n i).re = ∑ d ∈ transition (spanT n), drops n d i*front n i d := by
+  rw [osc_eq hn hi]
+  exact drop_formula (span_big hn) _ _ _
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+variable {f g : ℕ → ℝ}
+
+theorem segments.res_weight (hf : segments f H ε) (ht : 8*n+1 ≤ T^2)
+    (h : ∀ {U R}, U≤R → R≤T^2 → 0≤g U ∧ g U ≤ g R) :
+    segments (fun i => g (res n i)*f i) H (g (8*n+1)*ε) := by
+  have h₀ (i) : res n i ≤ 8*n+1 := by unfold res;omega
+  intro a b ha hb
+  apply dec_sum hf ha hb (h le_rfl ht).1 (fun i _ _ => h (h₀ i) ht)
+  intro i j _ hi _
+  have hh : res n j ≤ res n i := by unfold res;have := Nat.pow_le_pow_left hi 4;omega
+  exact (h hh ((h₀ i).trans ht)).2
+
+def expense (n d : ℕ) := plusDrop (spanT n) (12*bits n) d (8*n+1) +
+  minusDrop (spanT n) (12*bits n) d (8*n+1)
+
+theorem segments.at_drop (hn : 40000000<n) (hf : segments f (height n) ε)
+    (hd : d ∈ transition (spanT n)) :
+    segments (fun i => drops n d i*f i) (height n) (expense n d*ε) := by
+  have hh := (mem_Icc.mp hd).1
+  have h₁ := hf.res_weight (setup hn).upper
+    (g:=plusDrop (spanT n) (12*bits n) d) (fun hu hr => plus_mono (span_big hn) hh hu hr _)
+  have h₂ := hf.res_weight (setup hn).upper
+    (g:=minusDrop (spanT n) (12*bits n) d) (fun hu hr => minus_mono (span_big hn) hh hu hr _)
+  intro a b ha hb
+  simp only [drops,sub_mul,sum_sub_distrib,expense,add_mul]
+  exact (abs_sub ..).trans (add_le_add (h₁ a b ha hb) (h₂ a b ha hb))
+
+def rectangles (n : ℕ) (ε : ℝ) := ∀ d ∈ transition (spanT n),
+  segments (fun i => front n i d) (height n) ε
+
+def cost (n : ℕ) := 2+2*peak (12*bits n)
+
+theorem rect_bound (hn : 40000000<n) (hr : r<height n) (he : 0≤ε) (hf : rectangles n ε) :
+    segments (fun i => (mask (square n r) (oscillatory n) i).re) (height n) (cost n*ε) := by
+  intro a b ha hb
+  have heq (i) (hi : i ∈ Ico a b) : (mask (square n r) (oscillatory n) i).re =
+      ∑ d ∈ transition (spanT n), drops n d i * (square n r i * front n i d) := by
+    rw [mask,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,
+      osc_front hn ((mem_Ico.mp hi).2.trans_le hb),mul_sum]
+    exact sum_congr rfl fun d _ => by ring
+  rw [sum_congr rfl heq,sum_comm]
+  apply (abs_sum_le_sum_abs ..).trans
+  have h : ∑ d ∈ transition (spanT n), expense n d ≤ cost n :=
+    mass_both (span_big hn) (setup hn).upper _
+  apply le_trans _ (mul_le_mul_of_nonneg_right h he)
+  rw [sum_mul]
+  exact sum_le_sum fun d hd => ((hf d hd).masked hr).at_drop hn hd a b ha hb
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+theorem cost_upper (n : ℕ) : cost n ≤ 20*Real.sqrt (bits n) := by
+  have hb : (1:ℝ) ≤ bits n := by exact_mod_cast (show 1≤bits n by unfold bits;omega)
+  have hh : (0:ℝ)≤bits n := by positivity
+  have hr := Real.sq_sqrt hh
+  have hp := peak_bound (12*bits n)
+  push_cast at hp
+  have hl : 1 ≤ Real.sqrt (bits n) := by nlinarith only [hr,hb,Real.sqrt_nonneg (bits n)]
+  have he : peak (12*bits n) ≤ 9*Real.sqrt (bits n) := by nlinarith only [hl,hp,hr,hb]
+  unfold cost
+  linarith only [he,hl]
+
+theorem measure_floor (hn : 40000000<n) (hr : r<height n) (he : 0≤ε) (hf : rectangles n ε) :
+    -(20*Real.sqrt (bits n)*ε) ≤ measure n r (oscillatory n) := by
+  apply smear_lower (grid_pos n) (by rw [zero_add,total])
+  intro b hb
+  have h := rect_bound hn hr he hf b (b+length n) (by omega) hb
+  rw [sum_Ico_eq_sum_range,Nat.add_sub_cancel_left] at h
+  exact (neg_le_neg (mul_le_mul_of_nonneg_right (cost_upper n) he)).trans (abs_le.mp h).1
+
+def targetSum (n : ℕ) (u : ℝ) := height n*u / (17280*Real.sqrt (bits n))
+
+def surge (n : ℕ) (u : ℝ) := ∃ d ∈ transition (spanT n), ∃ a b, a<b ∧ b≤height n ∧
+   targetSum n u < |∑ i ∈ Ico a b, front n i d|
+
+theorem target_nn (n : ℕ) (hu : 0≤u) : 0 ≤ targetSum n u := by unfold targetSum;positivity
+
+theorem detect (hn : 40000000<n) (hf : ¬GoalAt n) (hu : 0≤u)
+    (ht : 3456 < (↑(8*n+1:ℕ):ℝ)*length n*u)
+    (hm : ∀ i<height n, u ≤ (model n i).re) : surge n u := by
+  by_contra hs
+  unfold surge at hs
+  push Not at hs
+  have he := target_nn n hu
+  have h : rectangles n (targetSum n u) := by
+    intro d hd a b ha hb
+    rcases ha.eq_or_lt with rfl | hl
+    · simpa using he
+    exact hs d hd a b hl hb
+  obtain ⟨r,hr,_,h₁⟩ := defeat hn hf hu hm
+  have h₂ := (measure_floor hn hr he h).trans h₁
+  have hp : 0<bits n := by unfold bits;omega
+  have hs' : 0<Real.sqrt (bits n) := by positivity
+  have hh : 20*Real.sqrt (bits n)*targetSum n u = height n*u/864 := by
+    unfold targetSum
+    field_simp
+    <;> ring
+  rw [hh] at h₂
+  have h₃ := mul_le_mul_of_nonneg_right (show (height n:ℝ)≤2*length n by
+    exact_mod_cast length_large n) hu
+  have h₄ : 8/(↑(8*n+1:ℕ):ℝ)<length n*u/432 := by
+    rw [div_lt_iff₀ (by positivity)];linarith only [ht]
+  linarith only [h₂,h₃,h₄]
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+def shallow (n X : ℕ) := ∀ p : ℕ, p.Prime → p^5≤X → ¬p^4∣8*n+1
+
+theorem seven_case : GoalAt 123253234 := by
+  apply ofTwo (x:=3) (y:=2367) (u:=5) (v:=5712)
+  · exact ⟨by decide,10975,Or.inl (by decide)⟩
+  · exact ⟨by decide,10341,Or.inl (by decide)⟩
+  exact Or.inl (by decide)
+
+theorem prime_large (hn : 40000000<n) (hf : ¬GoalAt n) (hd : d ∈ special)
+    (ha : inertBase p d) (hm : 8*n+1=p^4*(8*d+1)) : 11≤p := by
+  by_contra! hp
+  unfold inertBase at ha
+  have hh : p=3 ∨ p=7 := by omega
+  simp [special] at hd
+  rcases hh with rfl|rfl <;> rcases hd with h|h|h|h|h|h|h <;>
+    subst d <;> norm_num at hm <;> try omega
+  exact hf (by rw [show n=123253234 by omega];exact seven_case)
+
+theorem special_small (hd : d ∈ special) : 8*d+1<642^2 := by
+  simp [special] at hd;omega
+
+theorem prime_ceiling (hp : 11≤p) (hd : d ∈ special)
+    (hm : 8*n+1=p^4*(8*d+1)) : 2*spanT n < p^5 := by
+  have hh : spanT n ≤ p^2*642 := by
+    apply Nat.sqrt_lt'.mpr
+    rw [hm,mul_pow,← pow_mul]
+    exact Nat.mul_lt_mul_of_pos_left (special_small hd) (by positivity)
+  have h₁ := Nat.pow_le_pow_left hp 3
+  rw [show p^5=p^2*p^3 by ring]
+  have h₂ := Nat.mul_le_mul_left (p^2) h₁
+  have : 0<p^2 := by positivity
+  norm_num at h₂
+  omega
+
+theorem shallow_of (hn : 40000000<n) (hf : ¬GoalAt n) (ha : Remaining.admissible n) :
+    shallow n (2*spanT n) := by
+  intro p hp hx hm
+  rcases ha with ha|⟨q,d,hq,hd,ha,_,hh⟩
+  · exact ha p hp.one_lt hm
+  by_cases he : p=q
+  · subst q
+    exact (prime_ceiling (prime_large hn hf hd ha hh) hd hh).not_ge hx
+  have hc := ((Nat.coprime_primes hp hq).mpr he).pow 4 4
+  rw [hh] at hm
+  exact fourth_check hd p hp.one_lt (hc.dvd_of_dvd_mul_left hm)
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+variable {x y : ℕ}
+
+theorem prime_div8 (hp : p.Prime) (h₂ : p ≠ 2) : ¬p ∣ 8 := by
+  intro h
+  have hh := hp.dvd_of_dvd_pow (show p ∣ 2^3 from h)
+  exact h₂ ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp hh)
+
+theorem root_zero (hp : p.Prime) (h₂ : p ≠ 2) (hd : p∣d) (hv : p∣8*n+1)
+    (hx : 8*x^4 ≡ 8*n+1 [MOD d]) : p ∣ x := by
+  have h := (hx.dvd_iff hd).mpr hv
+  exact hp.dvd_of_dvd_pow ((hp.dvd_mul.mp h).resolve_left (prime_div8 hp h₂))
+
+theorem root_no_four (hw : shallow n X) (hm : d*p≤X) (hp : p.Prime) (h₂ : p ≠ 2)
+    (hd : p∣d) (hv : p∣8*n+1) (hx : 8*x^4 ≡ 8*n+1 [MOD d]) : ¬p^4∣d := by
+  intro ht
+  have hh : 0<d := by
+    by_contra! h
+    rw [show d=0 by omega,Nat.ModEq,Nat.mod_zero,Nat.mod_zero] at hx
+    omega
+  have he : p^5 ≤ X := by
+    rw [show p^5=p^4*p by ring]
+    exact (Nat.mul_le_mul_right p (Nat.le_of_dvd hh ht)).trans hm
+  exact hw p hp he ((hx.dvd_iff ht).mp
+    (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd (root_zero hp h₂ hd hv hx) 4) _))
+
+theorem extend_dvd (hp : p.Prime) (h : ¬p^4∣d) (hx : d∣x) (he : p^4∣x) :
+    d*p ∣ x := by
+  obtain ⟨t,rfl⟩ := hx
+  by_cases ha : p∣t
+  · exact Nat.mul_dvd_mul_left _ ha
+  exact (h (((hp.coprime_iff_not_dvd.mpr ha).pow_left 4).dvd_of_dvd_mul_right he)).elim
+
+theorem root_congr (hw : shallow n X) (hm : d*p≤X) (hp : p.Prime) (h₂ : p ≠ 2)
+    (hd : p∣d) (hv : p∣8*n+1) (hx : 8*x^4 ≡ 8*n+1 [MOD d])
+    (hy : 8*y^4 ≡ 8*n+1 [MOD d]) : 8*x^4 ≡ 8*y^4 [MOD d*p] := by
+  have ha : p^4∣8*x^4 :=
+    dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd (root_zero hp h₂ hd hv hx) 4) _
+  have hb : p^4∣8*y^4 :=
+    dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd (root_zero hp h₂ hd hv hy) 4) _
+  have hf := root_no_four hw hm hp h₂ hd hv hx
+  rcases le_total (8*x^4) (8*y^4) with h|h
+  · exact (Nat.modEq_iff_dvd' h).mpr (extend_dvd hp hf
+      ((Nat.modEq_iff_dvd' h).mp (hx.trans hy.symm)) (Nat.dvd_sub hb ha))
+  exact ((Nat.modEq_iff_dvd' h).mpr (extend_dvd hp hf
+    ((Nat.modEq_iff_dvd' h).mp (hy.trans hx.symm)) (Nat.dvd_sub ha hb))).symm
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open Wave (digit_lt digit_mod)
+variable {x y : ℕ}
+
+def children (n d p x : ℕ) := {j ∈ range p | 8*(x+d*j)^4 ≡ 8*n+1 [MOD d*p]}
+
+theorem children_new (hp : p.Prime) (hd : ¬p∣d) (hx : x ∈ blocked n d) :
+    (children n d p x).card = (blocked n p).card := by
+  have hc := hp.coprime_iff_not_dvd.mpr hd
+  let f (j : ℕ) := (x+d*j)%p
+  have hmem (j : ℕ) : f j ∈ range p := mem_range.mpr (Nat.mod_lt _ hp.pos)
+  have hi : Set.InjOn f (range p) := by
+    intro i hi j hj he
+    have h : x+d*i ≡ x+d*j [MOD p] := he
+    exact ((h.add_left_cancel' x).cancel_left_of_coprime hc).eq_of_lt_of_lt
+      (mem_range.mp hi) (mem_range.mp hj)
+  have onto : (range p).image f = range p := eq_of_subset_of_card_le
+    (image_subset_iff.mpr (fun i _ => hmem i)) (card_image_of_injOn hi).ge
+  have hh (j : ℕ) : j ∈ children n d p x ↔ j∈range p ∧ f j ∈ blocked n p := by
+    have h₀ : f j ≡ x+d*j [MOD p] := Nat.mod_mod ..
+    have h₁ := (h₀.pow 4).mul_left 8
+    have h₂ := (((digit_mod x d j).pow 4).mul_left 8).trans (mem_filter.mp hx).2
+    rw [children,mem_filter,← Nat.modEq_and_modEq_iff_modEq_mul hc.symm,
+      and_iff_right h₂,blocked,mem_filter,and_iff_right (hmem j)]
+    exact and_congr_right fun _ => ⟨h₁.trans,h₁.symm.trans⟩
+  have he : (children n d p x).image f = blocked n p := by
+    ext y
+    refine ⟨fun hy => ?_,fun hy => ?_⟩
+    · obtain ⟨j,hj,rfl⟩ := mem_image.mp hy
+      exact ((hh j).mp hj).2
+    obtain ⟨j,hj,rfl⟩ := mem_image.mp (show y ∈ (range p).image f by
+      rw [onto];exact (mem_filter.mp hy).1)
+    exact mem_image.mpr ⟨j,(hh j).mpr ⟨hj,hy⟩,rfl⟩
+  rw [← he]
+  exact (card_image_of_injOn (hi.mono (filter_subset ..))).symm
+
+theorem children_simple (hp : p.Prime) (h₂ : p≠2) (hd : p∣d) (hv : ¬p∣8*n+1)
+    (hx : x ∈ blocked n d) : (children n d p x).card = 1 := by
+  obtain ⟨j,hj,hu⟩ := Local.simple_root hp h₂ hv hd hx
+  rw [card_eq_one]
+  refine ⟨j,?_⟩
+  ext i
+  rw [children,mem_filter,mem_range,mem_singleton]
+  exact ⟨hu i,by rintro rfl;exact hj⟩
+
+theorem children_singular (hw : shallow n X) (hm : d*p≤X) (hp : p.Prime) (h₂ : p ≠ 2)
+    (hd : p∣d) (hv : p∣8*n+1) (hx : x ∈ blocked n d) (hy : y ∈ blocked n d) :
+    children n d p x = children n d p y := by
+  ext j
+  have hg := root_congr hw hm hp h₂ hd hv
+    ((((digit_mod x d j).pow 4).mul_left 8).trans (mem_filter.mp hx).2)
+    ((((digit_mod y d j).pow 4).mul_left 8).trans (mem_filter.mp hy).2)
+  rw [children,children,mem_filter,mem_filter]
+  exact and_congr_right fun _ => ⟨hg.symm.trans,hg.trans⟩
+
+theorem child_count (hw : shallow n X) (hm : d*p≤X) (hp : p.Prime) (h₂ : p ≠ 2) :
+    ∃ k, ∀ x ∈ blocked n d, (children n d p x).card=k := by
+  by_cases hd : p∣d
+  · by_cases hv : p∣8*n+1
+    · rcases (blocked n d).eq_empty_or_nonempty with hh|⟨x,hx⟩
+      · exact ⟨0,by simp [hh]⟩
+      exact ⟨_,fun y hy => congrArg Finset.card (children_singular hw hm hp h₂ hd hv hy hx)⟩
+    exact ⟨1,fun _ hx => children_simple hp h₂ hd hv hx⟩
+  exact ⟨_,fun _ hx => children_new hp hd hx⟩
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open Wave (digit_mod)
+variable {f : ℕ → ℂ}
+
+theorem periods (d p : ℕ) (f : ℕ → ℂ) :
+    ∑ y ∈ range (d*p), f y = ∑ x ∈ range d, ∑ j ∈ range p, f (x+d*j) := by
+  induction p with
+  | zero => simp
+  | succ p ih =>
+    rw [Nat.mul_succ,sum_range_add,ih]
+    simp_rw [sum_range_succ (n:=p),sum_add_distrib]
+    exact congrArg (_+·) (sum_congr rfl fun j _ => by rw [add_comm (d*p)])
+
+def repeats (d : ℕ) (f : ℕ → ℂ) := ∀ x y, x ≡ y [MOD d] → f x = f y
+
+theorem root_sum (hf : repeats d f) (h : ∀ x ∈ blocked n d, (children n d p x).card=k) :
+    ∑ y ∈ blocked n (d*p), f y = k*∑ x ∈ blocked n d, f x := by
+  rw [blocked,blocked,sum_filter,periods,sum_filter,mul_sum]
+  refine sum_congr rfl fun x hx => ?_
+  have he : (∑ j ∈ range p, if 8*(x+d*j)^4 ≡ 8*n+1 [MOD d*p] then f (x+d*j) else 0) =
+      ∑ _j ∈ children n d p x, f x := by
+    rw [children,sum_filter]
+    exact sum_congr rfl fun j _ => by rw [hf _ _ (digit_mod x d j)]
+  rw [he,sum_const,nsmul_eq_mul]
+  split
+  · rename_i hh
+    rw [h x (mem_filter.mpr ⟨hx,hh⟩)]
+  rename_i hh
+  have hz : children n d p x = ∅ := by
+    apply eq_empty_of_forall_notMem
+    intro j hj
+    have ha := (mem_filter.mp hj).2.of_dvd (dvd_mul_right d p)
+    exact hh ((((digit_mod x d j).pow 4).mul_left 8).symm.trans ha)
+  simp [hz]
+
+def rootAvg (n d : ℕ) (f : ℕ → ℂ) := (∑ x ∈ blocked n d, f x)/(blocked n d).card
+
+theorem lift_induction (hw : shallow n X) (hq : 0<q) (hm : q*k≤X)
+    (ho : k%2=1) (hf : repeats q f) :
+    ∑ x ∈ blocked n (q*k), f x = (blocked n (q*k)).card * rootAvg n q f := by
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    by_cases h : k=1
+    · rw [h,mul_one,rootAvg]
+      by_cases h' : (blocked n q).card=0
+      · simp [card_eq_zero.mp h']
+      rw [mul_div_cancel₀ _ (by exact_mod_cast h')]
+    obtain ⟨p,hp,hpk⟩ := Nat.exists_prime_and_dvd h
+    obtain ⟨j,rfl⟩ := hpk
+    have h₂ : p≠2 := by intro hp;subst p;omega
+    have hj : 0<j := Nat.pos_of_mul_pos_left (by omega : 0<p*j)
+    have hj' : j<p*j := by nlinarith [hp.one_lt]
+    have hodd : j%2=1 := by
+      rw [Nat.mul_mod,Nat.odd_iff.mp (hp.odd_of_ne_two h₂),one_mul,Nat.mod_mod] at ho
+      exact ho
+    rw [mul_comm p j,← mul_assoc] at hm ⊢
+    obtain ⟨l,hl⟩ := child_count hw hm hp h₂
+    have hc := root_sum (f:=fun _ => (1:ℂ)) (fun _ _ _ => rfl) hl
+    simp only [sum_const,nsmul_eq_mul,mul_one] at hc
+    rw [root_sum (f:=f) (fun _ _ hxy => hf _ _ (hxy.of_dvd (dvd_mul_right q j))) hl,hc,
+      ih j hj' (by nlinarith [hp.one_lt]) hodd,mul_assoc]
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open Local (psi chord ram psi_add psi_eq psi_cancel chord_sum mem_red red)
+open scoped ComplexConjugate
+
+def projector (N W : ℕ) (F : ℕ → ℂ) (i : ℕ) :=
+  (1/(N:ℂ))*∑ h ∈ band N W, ∑ x ∈ range N, chord N h i x * F x
+
+theorem project_mul (N W i : ℕ) (c : ℂ) (F : ℕ → ℂ) :
+    projector N W (fun x => c*F x) i = c*projector N W F i := by
+  unfold projector
+  simp_rw [mul_left_comm (chord ..) c,← mul_sum]
+  ring
+
+theorem project_sum {α : Type} (S : Finset α) (F : α → ℕ → ℂ) (N W i : ℕ) :
+    projector N W (fun x => ∑ a ∈ S,F a x) i = ∑ a ∈ S, projector N W (F a) i := by
+  unfold projector
+  rw [← mul_sum,sum_comm (s:=S)]
+  congr 1
+  exact sum_congr rfl fun h _ => by simp_rw [mul_sum];rw [sum_comm]
+
+def selected (N W a : ℕ) : ℂ := if a%N ∈ band N W then 1 else 0
+
+theorem project_plane (hd : 0<d) (W a i : ℕ) :
+    projector d W (fun x => psi d (a*x)) i = selected d W a * psi d (a*i) := by
+  have hh (h) (he : h ∈ band d W) :
+      (∑ x ∈ range d, chord d h i x * psi d (a*x)) =
+        if a%d=h then psi d (a*i)*d else 0 := by
+    have hl := mem_range.mp (mem_erase.mp (mem_filter.mp he).1).2
+    have ht (x) : chord d h i x * psi d (a*x) =
+        psi d (h*i) * chord d x a h := by
+      rw [chord,chord,mul_comm x a,mul_comm x h];ring
+    simp_rw [ht,← mul_sum,chord_sum hd]
+    simp only [show a ≡ h [MOD d] ↔ a%d=h by rw [Nat.ModEq,Nat.mod_eq_of_lt hl]]
+    split
+    · rename_i hv
+      have hx : a ≡ h [MOD d] := by rw [Nat.ModEq,Nat.mod_eq_of_lt hl,hv]
+      rw [psi_eq hd (hx.mul_right i)]
+    rw [mul_zero]
+  rw [projector,sum_congr rfl hh,sum_ite_eq,selected]
+  split
+  · have : (d:ℂ) ≠ 0 := by exact_mod_cast hd.ne'
+    field_simp
+  ring
+
+theorem chord_exponential (d h i x : ℕ) :
+    chord d h i x = Wave.e (((i:ℝ)-x)*(h/(d:ℝ))) := by
+  rw [chord,psi,psi,← Wave.e_sub]
+  push_cast;ring_nf
+
+def gateRoot (c n d x : ℕ) : ℂ :=
+  if safe c n x ∧ 8*x^4 ≡ 8*n+1 [MOD d] then 1 else 0
+
+theorem tone_project (c n d W i : ℕ) :
+    tone (fun k => band k W) c n d i =
+      (chi c d:ℂ)*projector (56*d) W (gateRoot c n d) i := by
+  unfold tone projector gateRoot
+  rw [sum_comm]
+  simp only [mul_ite,mul_one,mul_zero,← sum_filter,chord_exponential]
+  unfold sites;ring
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open Local (psi chord ram psi_add psi_eq psi_cancel chord_sum mem_red red)
+open scoped ComplexConjugate
+
+theorem band_iff (ha : a<d) :
+    a ∈ band d W ↔ a≠0 ∧ W*min a (d-a) < 2*d := by
+  have hh : ((a:ℤ).bmod d).natAbs = min a (d-a) := by
+    rw [Int.bmod_def,Int.emod_eq_of_lt (by omega) (by exact_mod_cast ha)]
+    split <;> omega
+  rw [band,mem_filter,mem_erase,mem_range,hh,and_iff_left ha]
+
+theorem selected_scale (hk : 0<k) (hd : 0<d) (W a : ℕ) :
+    selected (k*d) W (k*a) = selected d W a := by
+  have h₁ := band_iff (W:=W) (Nat.mod_lt (k*a) (Nat.mul_pos hk hd))
+  rw [Nat.mul_mod_mul_left,← Nat.mul_sub,Nat.mul_min_mul_left,
+      mul_left_comm W k,mul_left_comm 2 k,Nat.mul_lt_mul_left hk,
+      mul_ne_zero_iff,and_iff_right hk.ne'] at h₁
+  simp only [selected,Nat.mul_mod_mul_left,h₁,band_iff (Nat.mod_lt a hd)]
+
+theorem scaled_projection (hd : 0<d) (hq : q∣d) (r b W i : ℕ) :
+    projector (56*d) W (fun x => psi 56 (r*x) * psi q (b*x)) i =
+      selected (56*q) W (q*r+56*b)*(psi 56 (r*i)*psi q (b*i)) := by
+  have h₁ := Nat.pos_of_dvd_of_pos hq hd
+  obtain ⟨k,hk⟩ := hq
+  have h₂ : 0<k := by rw [hk] at hd;exact Nat.pos_of_mul_pos_left hd
+  have he : 56*d=k*(56*q) := by rw [hk];ring
+  have hh (x) : psi 56 (r*x)*psi q (b*x) =
+      psi (56*d) ((k*(q*r+56*b))*x) := by
+    rw [he,mul_assoc k,psi_cancel h₂,add_mul,mul_assoc,mul_assoc,psi_add,
+      psi_cancel (by decide : 0<56),mul_comm 56 q,psi_cancel h₁]
+  simp_rw [hh,project_plane (by positivity : 0<56*d)]
+  rw [he,selected_scale h₂ (by positivity)]
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open Local (psi chord ram psi_add psi_eq psi_cancel chord_sum mem_red red)
+open scoped ComplexConjugate
+
+def gateAmp (c n r : ℕ) : ℂ :=
+  (1/56)*∑ a ∈ permitted c n, conj (psi 56 (r*a))
+
+def rootAmp (n q b : ℕ) := rootAvg n q (fun a => conj (psi q (b*a)))
+
+theorem gate_mod (c n x : ℕ) : x%56 ∈ permitted c n ↔ safe c n x := by
+  rw [permitted,mem_filter,mem_range,and_iff_right (Nat.mod_lt _ (by decide))]
+  have hh : x%56 ≡ x [MOD 56] := Nat.mod_mod _ _
+  unfold safe
+  exact or_congr_right <| forall_congr' fun t => not_congr
+    ⟨fun h => h.trans ((hh.pow 4).add_right _),fun h => h.trans ((hh.pow 4).symm.add_right _)⟩
+
+theorem gate_expansion (c n x : ℕ) :
+    ∑ r ∈ range 56, gateAmp c n r * psi 56 (r*x) =
+      if safe c n x then (1:ℂ) else 0 := by
+  have he (r) : gateAmp c n r * psi 56 (r*x) =
+      1/56 * ∑ a ∈ permitted c n, chord 56 r x a := by
+    rw [gateAmp,mul_assoc,sum_mul]
+    exact congrArg (_*·) (sum_congr rfl fun a _ => mul_comm ..)
+  have hh (a) (ha : a ∈ permitted c n) :
+      (∑ r ∈ range 56, chord 56 r x a) = if x%56=a then (56:ℂ) else 0 := by
+    have hl := mem_range.mp (mem_filter.mp ha).1
+    rw [chord_sum (by decide)]
+    simp only [Nat.ModEq,Nat.mod_eq_of_lt hl,Nat.cast_ofNat]
+  simp_rw [he,← mul_sum]
+  rw [sum_comm,sum_congr rfl hh,sum_ite_eq]
+  simp only [gate_mod]
+  split <;> norm_num
+
+theorem root_mod (hd : 0<d) (n x : ℕ) : x%d ∈ blocked n d ↔ 8*x^4 ≡ 8*n+1 [MOD d] := by
+  rw [blocked,mem_filter,mem_range,and_iff_right (Nat.mod_lt _ hd)]
+  have hh := ((show x%d ≡ x [MOD d] from Nat.mod_mod _ _).pow 4).mul_left 8
+  exact ⟨hh.symm.trans,hh.trans⟩
+
+theorem root_delta (hd : 0<d) (n x : ℕ) :
+    ∑ a ∈ blocked n d, ∑ q ∈ d.divisors, ram q x a =
+      if 8*x^4 ≡ 8*n+1 [MOD d] then (d:ℂ) else 0 := by
+  have he (a) (ha : a ∈ blocked n d) :
+      (∑ q ∈ d.divisors, ram q x a) = if x%d=a then (d:ℂ) else 0 := by
+    rw [Local.ram_all hd]
+    simp only [Nat.ModEq,Nat.mod_eq_of_lt (mem_range.mp (mem_filter.mp ha).1)]
+  rw [sum_congr rfl he,sum_ite_eq]
+  simp only [root_mod hd]
+
+theorem phase_lift (hw : shallow n X) (hm : d≤X) (ho : d%2=1) (hq : q∣d) (b x : ℕ) :
+    ∑ a ∈ blocked n d, chord q b x a =
+      (blocked n d).card*(rootAmp n q b * psi q (b*x)) := by
+  have hp := Nat.pos_of_dvd_of_pos hq (show 0<d by omega)
+  obtain ⟨k,rfl⟩ := hq
+  have hk : k%2=1 := by
+    rw [Nat.mul_mod] at ho
+    have : q%2=0 ∨ q%2=1 := by omega
+    rcases this with h|h <;> rw [h] at ho <;> simp at ho <;> omega
+  have hh : repeats q (fun a => conj (psi q (b*a))) :=
+    fun _ _ h => congrArg _ (psi_eq hp (h.mul_left b))
+  unfold chord rootAmp
+  rw [← mul_sum,lift_induction hw hp hm hk hh]
+  ring
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open Local (psi chord ram psi_add psi_eq psi_cancel chord_sum mem_red red)
+open scoped ComplexConjugate
+
+def response (n q x : ℕ) :=
+  ∑ b ∈ red q, rootAmp n q b * psi q (b*x)
+
+theorem response_eq (hw : shallow n X) (hm : d≤X) (ho : d%2=1) (x : ℕ) :
+    (blocked n d).card * (∑ q ∈ d.divisors, response n q x) =
+      if 8*x^4 ≡ 8*n+1 [MOD d] then (d:ℂ) else 0 := by
+  rw [← root_delta (by omega),sum_comm (s:=blocked n d),mul_sum]
+  refine sum_congr rfl fun q hq => ?_
+  unfold response ram
+  rw [mul_sum,sum_comm]
+  exact sum_congr rfl fun b _ => (phase_lift hw hm ho (Nat.mem_divisors.mp hq).1 b x).symm
+
+def mixed (c n q x : ℕ) :=
+  ∑ b ∈ red q, ∑ r ∈ range 56, (gateAmp c n r * rootAmp n q b) *
+    (psi 56 (r*x)*psi q (b*x))
+
+theorem mixed_eq (c n q x : ℕ) :
+    mixed c n q x = (if safe c n x then (1:ℂ) else 0)*response n q x := by
+  rw [mixed,← gate_expansion,response,mul_sum]
+  refine sum_congr rfl fun b _ => ?_
+  rw [sum_mul]
+  exact sum_congr rfl fun r _ => by ring
+
+theorem gateRoot_eq (hw : shallow n X) (hm : d≤X) (ho : d%2=1) (c : ℕ) :
+    gateRoot c n d = fun x =>
+      ((blocked n d).card/(d:ℂ)) * ∑ q ∈ d.divisors, mixed c n q x := by
+  funext x
+  have hd : (d:ℂ) ≠ 0 := by exact_mod_cast (by omega : d≠0)
+  simp_rw [mixed_eq,← mul_sum]
+  rw [gateRoot,div_mul_eq_mul_div,eq_div_iff hd,mul_left_comm,response_eq hw hm ho]
+  split_ifs <;> first | ring1 | tauto
+
+def atom (c n W q b r i : ℕ) :=
+  (gateAmp c n r * rootAmp n q b) * (selected (56*q) W (q*r+56*b) *
+    (psi 56 (r*i)*psi q (b*i)))
+
+def reducedWaves (c n W q i : ℕ) : ℂ :=
+  ∑ b ∈ red q, ∑ r ∈ range 56, atom c n W q b r i
+
+theorem mixed_projection (hd : 0<d) (hq : q∣d) (c n W i : ℕ) :
+    projector (56*d) W (mixed c n q) i = reducedWaves c n W q i := by
+  unfold mixed
+  rw [project_sum (red q) (fun b x => ∑ r ∈ range 56,
+    (gateAmp c n r * rootAmp n q b)*(psi 56 (r*x)*psi q (b*x)))]
+  refine sum_congr rfl fun b _ => ?_
+  rw [project_sum (range 56) (fun r x => (gateAmp c n r * rootAmp n q b)*
+    (psi 56 (r*x)*psi q (b*x)))]
+  refine sum_congr rfl fun r _ => ?_
+  rw [project_mul _ _ _ _ (fun x => psi 56 (r*x)*psi q (b*x)),scaled_projection hd hq]
+  rfl
+
+theorem tone_shape (hw : shallow n X) (hm : d≤X) (ho : d%2=1) (c W i : ℕ) :
+    tone (fun k => band k W) c n d i =
+      (coeff c n d:ℂ)*∑ q ∈ d.divisors, reducedWaves c n W q i := by
+  rw [tone_project,gateRoot_eq hw hm ho,project_mul _ _ _ _
+    (fun x => ∑ q ∈ d.divisors, mixed c n q x),project_sum d.divisors (mixed c n)]
+  rw [sum_congr rfl (fun q hq => mixed_projection (show 0<d by omega)
+    (Nat.mem_divisors.mp hq).1 c n W i)]
+  unfold coeff
+  push_cast
+  ring
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open Local (psi chord ram psi_add psi_eq psi_cancel chord_sum mem_red red)
+open scoped ComplexConjugate
+
+def multiples (c n D q : ℕ) := ∑ d ∈ roughSet 2 D, if q∣d then coeff c n d else 0
+
+def tracePrefix (c n D W i : ℕ) :=
+  ∑ d ∈ roughSet 2 D, tone (fun k => band k W) c n d i
+
+theorem odd_divs (hd : d ∈ roughSet 2 X) :
+    d.divisors = (roughSet 2 X).filter (fun q => q∣d) := by
+  obtain ⟨hp,hm,ho⟩ := odd_mem.mp hd
+  ext q
+  rw [Nat.mem_divisors,mem_filter,odd_mem]
+  refine ⟨fun hh => ?_,fun hh => ⟨hh.2,hp.ne'⟩⟩
+  have he : q%2=1 := by
+    by_contra! h
+    have hv : 2∣d := dvd_trans (by omega : 2∣q) hh.1
+    omega
+  exact ⟨⟨Nat.pos_of_dvd_of_pos hh.1 hp,(Nat.le_of_dvd hp hh.1).trans hm,he⟩,hh.1⟩
+
+theorem packed (hw : shallow n X) (hm : d≤X) (c W i : ℕ) :
+    tracePrefix c n d W i = ∑ q ∈ roughSet 2 d,
+      (multiples c n d q:ℂ)*reducedWaves c n W q i := by
+  have hh (j) (hj : j ∈ roughSet 2 d) : tone (fun k => band k W) c n j i =
+      ∑ q ∈ roughSet 2 d, ((if q∣j then coeff c n j else 0:ℝ):ℂ)*
+        reducedWaves c n W q i := by
+    obtain ⟨_,hl,ho⟩ := odd_mem.mp hj
+    rw [tone_shape hw (hl.trans hm) ho,odd_divs hj,sum_filter,mul_sum]
+    exact sum_congr rfl fun q _ => by split <;> simp
+  simp only [tracePrefix,multiples,Complex.ofReal_sum,sum_mul]
+  rw [sum_congr rfl hh,sum_comm]
+
+theorem front_trace (n i d : ℕ) : front n i d =
+    (tracePrefix 1 n d (grid n) i + tracePrefix 2 n d (grid n) i).re := by
+  unfold front BoxSum.block rowTerm tracePrefix
+  rw [← sum_filter,← sum_add_distrib,Complex.re_sum,
+    show Ioc 0 d = Icc 1 d by ext;simp;omega]
+  rfl
+
+def spanWave (c n W q a b : ℕ) := ∑ i ∈ Ico a b, reducedWaves c n W q i
+def sumWave (c n W d a b : ℕ) :=
+  ∑ q ∈ roughSet 2 d,(multiples c n d q:ℂ)*spanWave c n W q a b
+
+theorem packed_interval (hw : shallow n X) (hm : d≤X) (c W a b : ℕ) :
+    ∑ i ∈ Ico a b, tracePrefix c n d W i = sumWave c n W d a b := by
+  simp_rw [packed hw hm]
+  unfold sumWave spanWave
+  simp only [mul_sum]
+  rw [sum_comm]
+
+theorem front_interval (hw : shallow n X) (hm : d≤X) (a b : ℕ) :
+    ∑ i ∈ Ico a b, front n i d =
+      (sumWave 1 n (grid n) d a b + sumWave 2 n (grid n) d a b).re := by
+  simp_rw [front_trace]
+  rw [← Complex.re_sum,sum_add_distrib,packed_interval hw hm,packed_interval hw hm]
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open Local (psi chord ram psi_add psi_eq psi_cancel chord_sum mem_red red)
+open scoped ComplexConjugate
+
+def clear (c n : ℕ) := ∀ x, safe c n x
+
+theorem clear_two (n : ℕ) : clear 2 n := fun _ => Or.inl rfl
+
+theorem clear_mod (hh : 2≤n%8) (c : ℕ) : clear c n := by
+  intro x
+  right
+  intro t he
+  have hv := he.of_dvd (by decide : 8∣56)
+  rw [Nat.ModEq,Nat.add_mul_mod_self_left] at hv
+  have hd : x=2*(x/2) ∨ x=1+2*(x/2) := by omega
+  have hl := fourth_mod_eight (x/2)
+  rcases hd with h|h <;> rw [h] at hv <;> omega
+
+theorem permitted_clear (hc : clear c n) : permitted c n = range 56 :=
+  filter_true_of_mem (fun i _ => hc i)
+
+theorem gate_clear (hc : clear c n) (hr : r∈range 56) :
+    gateAmp c n r = if r=0 then 1 else 0 := by
+  rw [gateAmp,permitted_clear hc,← map_sum]
+  have he : (∑ a ∈ range 56, psi 56 (r*a)) = if 56∣r then (56:ℂ) else 0 := by
+    simpa only [mul_comm r,Nat.cast_ofNat] using Local.psi_ortho (by decide : 0<56) r
+  rw [he]
+  have : 56∣r ↔ r=0 := by have := mem_range.mp hr;omega
+  simp only [this]
+  split
+  · rw [map_ofNat];norm_num
+  norm_num
+
+def simpleWaves (n W q i : ℕ) :=
+  ∑ b ∈ red q with b ∈ band q W, rootAmp n q b * psi q (b*i)
+
+theorem simple_shape (hc : clear c n) (hq : 0<q) (W i : ℕ) :
+    reducedWaves c n W q i = simpleWaves n W q i := by
+  rw [reducedWaves,simpleWaves,sum_filter]
+  refine sum_congr rfl fun b hb => ?_
+  have h₀ : 0∈range 56 := by simp
+  rw [sum_eq_single_of_mem 0 h₀]
+  · rw [atom,gate_clear hc h₀,if_pos rfl,mul_zero,zero_add,
+      selected_scale (by decide : 0<56) hq,selected,Nat.mod_eq_of_lt (mem_red.mp hb).1]
+    split <;> simp
+  intro r hr h
+  rw [atom,gate_clear hc hr,if_neg h,zero_mul,zero_mul]
+
+theorem reduced_empty (hw : 112*q≤W) (c n i : ℕ) : reducedWaves c n W q i=0 := by
+  simp [reducedWaves,atom,selected,band_empty (by omega : 2*(56*q)≤W)]
+
+theorem short_clear (hc : clear c n) (hq : 0<q) (hw : 2*q≤W) (i : ℕ) :
+    reducedWaves c n W q i = 0 := by
+  rw [simple_shape hc hq]
+  simp [simpleWaves,band_empty hw]
+
+end
+end A262954.Wide
+
+namespace A262954.Wide
+open Finset Sift Bilinear LowFreq MainWeight DivSum
+open SplitSieve (point)
+open scoped Classical
+open Majority
+open Wave (e e_add e_norm)
+open Spectrum (bits)
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z : ℕ} {u v t z ε : ℝ}
+open Local (psi chord ram psi_add psi_eq psi_cancel chord_sum mem_red red)
+open scoped ComplexConjugate
+
+def cutoffWaves (c n W d a b : ℕ) :=
+  ∑ q ∈ roughSet 2 d with W < (if c=2 then 2 else 112)*q,
+    (multiples c n d q:ℂ)*spanWave c n W q a b
+
+theorem cut_eq (c n W d a b : ℕ) : cutoffWaves c n W d a b = sumWave c n W d a b := by
+  apply sum_subset (filter_subset ..)
+  intro q hq hh
+  rw [mem_filter,and_iff_right hq,not_lt] at hh
+  have h : ∀ i, reducedWaves c n W q i=0 := by
+    split at hh
+    · rename_i he;subst c
+      exact short_clear (clear_two n) (odd_mem.mp hq).1 hh
+    exact reduced_empty hh c n
+  simp [spanWave,h]
+
+def plain (n W d a b : ℕ) :=
+  ∑ q ∈ roughSet 2 d with W<2*q, (↑(multiples 1 n d q + multiples 2 n d q):ℂ)*
+    ∑ i ∈ Ico a b, simpleWaves n W q i
+
+theorem plain_eq (hn : 2≤n%8) (W d a b : ℕ) :
+    plain n W d a b = sumWave 1 n W d a b + sumWave 2 n W d a b := by
+  rw [sumWave,sumWave,← sum_add_distrib,plain,sum_filter]
+  refine sum_congr rfl fun q hq => ?_
+  have hp := (odd_mem.mp hq).1
+  by_cases h : W<2*q
+  · simp only [if_pos h,spanWave,simple_shape (clear_mod hn _) hp,Complex.ofReal_add,add_mul]
+  simp [if_neg h,spanWave,short_clear (clear_mod hn _) hp (not_lt.mp h)]
+
+def packet (n d a b : ℕ) := if 2≤n%8 then plain n (grid n) d a b else
+    cutoffWaves 1 n (grid n) d a b + cutoffWaves 2 n (grid n) d a b
+
+theorem packet_eq (hw : shallow n X) (hm : d≤X) (a b : ℕ) :
+    (packet n d a b).re = ∑ i ∈ Ico a b, front n i d := by
+  rw [front_interval hw hm,packet,cut_eq,cut_eq]
+  split
+  · rw [plain_eq (by assumption)]
+  rfl
+
+def hit (n : ℕ) (u : ℝ) := ∃ d ∈ transition (spanT n), ∃ a b, a<b ∧ b≤height n ∧
+   targetSum n u < |(packet n d a b).re|
+
+theorem hit_of (hn : 40000000<n) (hf : ¬GoalAt n) (ha : Remaining.admissible n)
+    (hu : 0≤u) (ht : 3456 < (↑(8*n+1:ℕ):ℝ)*length n*u)
+    (hm : ∀ i<height n, u ≤ (model n i).re) : hit n u := by
+  obtain ⟨d,hd,a,b,h₁,h₂,he⟩ := detect hn hf hu ht hm
+  exact ⟨d,hd,a,b,h₁,h₂,by rw [packet_eq (shallow_of hn hf ha) (mem_Icc.mp hd).2];exact he⟩
+
+theorem packed_test (hn : 40000000<n) (hf : ¬GoalAt n) (ha : Remaining.admissible n)
+    (hu : 0≤u) (ht : 3456 < (↑(8*n+1:ℕ):ℝ)*length n*u) :
+    (∃ d ∈ transition (spanT n), partialSum (combined n) d < u/2) ∨ hit n u := by
+  by_cases hh : ∃ d ∈ transition (spanT n), partialSum (combined n) d < u/2
+  · exact Or.inl hh
+  push Not at hh
+  refine Or.inr (hit_of hn hf ha hu ht (fun i hi => ?_))
+  have he := joint_bound (u:=u/2) hn hi (fun d hl hd => hh d (mem_Icc.mpr ⟨hl,hd⟩))
+  linarith only [he]
+
+end
+end A262954.Wide
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+def shorts (m Y : ℕ) := {d ∈ m.divisors | d≤Y}
+
+theorem short_mem : d ∈ shorts m Y ↔ d ∣ m ∧ m≠0 ∧ d≤Y := by
+  rw [shorts,mem_filter,Nat.mem_divisors];tauto
+
+theorem short_one (hm : 0< m) (hy : 0<Y) : 1 ∈ shorts m Y :=
+  short_mem.mpr ⟨one_dvd _,hm.ne',hy⟩
+
+theorem first_large (hm : Y< m) (hy : 0<Y) : ∃ p b, p.Prime ∧ b≤Y ∧ p*b∣m ∧ Y<p*b := by
+  let S := {d ∈ m.divisors | Y<d}
+  have hs : m ∈ S := mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨dvd_refl _,by omega⟩,hm⟩
+  let d := S.min' ⟨m,hs⟩
+  have hd : d ∈ S := min'_mem .. 
+  obtain ⟨hl,hh⟩ := mem_filter.mp hd
+  obtain ⟨p,hp,b,hb⟩ := Nat.exists_prime_and_dvd (by omega : d≠1)
+  refine ⟨p,b,hp,?_,hb ▸ (Nat.mem_divisors.mp hl).1,hb ▸ hh⟩
+  have hv : b∣m := dvd_trans (by rw [hb];exact dvd_mul_left ..) (Nat.mem_divisors.mp hl).1
+  by_contra! h
+  have h₁ : b ∈ S := mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨hv,by omega⟩,h⟩
+  have h₂ : d ≤ b := min'_le _ _ h₁
+  nlinarith [hp.one_lt]
+
+theorem tau_prime (hp : p.Prime) : LogBound.tau p = 2 := by
+  simp [LogBound.tau,Nat.Prime.divisors hp,hp.ne_one.symm]
+
+theorem small_control (hm : 0< m) (hy : 0<Y) (hk : m≤Y^k)
+    (h : ∀ d ∈ shorts m Y, LogBound.tau d ≤ u) : LogBound.tau m ≤ (2*u)^k := by
+  have hu : 1≤u := by simpa [LogBound.tau] using h 1 (short_one hm hy)
+  induction k generalizing m with
+  | zero =>
+    rw [pow_zero] at hk
+    rw [show m=1 by omega];simp [LogBound.tau]
+  | succ k ih =>
+    rcases le_or_gt m Y with hl|hl
+    · exact (h m (short_mem.mpr ⟨dvd_refl _,hm.ne',hl⟩)).trans
+        ((by linarith only [hu] : u≤2*u).trans (le_self_pow₀ (by linarith) (by omega)))
+    obtain ⟨p,b,hp,hb,⟨a,rfl⟩,h₁⟩ := first_large hl hy
+    have ha : 0<a := Nat.pos_of_mul_pos_left hm
+    have ht : a≤Y^k := by
+      rw [pow_succ'] at hk
+      exact le_of_mul_le_mul_left ((Nat.mul_le_mul_right a h₁.le).trans hk) hy
+    have hv : LogBound.tau b ≤ u := h b (short_mem.mpr
+      ⟨dvd_mul_of_dvd_left (dvd_mul_left ..) _,hm.ne',hb⟩)
+    rw [pow_succ']
+    apply (tau_prod ..).trans
+    refine mul_le_mul ((tau_prod p b).trans ?_) (ih ha ht ?_) (tau_pos _) (by linarith only [hu])
+    · rw [tau_prime hp];gcongr
+    intro d hd
+    obtain ⟨hd,_,hd'⟩ := short_mem.mp hd
+    exact h d (short_mem.mpr ⟨dvd_mul_of_dvd_right hd _,hm.ne',hd'⟩)
+
+def shortCost (m Y : ℕ) := ∑ d ∈ shorts m Y, LogBound.tau d^4
+
+theorem short_control (hm : 0< m) (hy : 0<Y) (hk : m≤Y^4) :
+    LogBound.tau m ≤ 16*shortCost m Y := by
+  obtain ⟨b,hb,hmax⟩ := exists_max_image _ LogBound.tau
+    (show (shorts m Y).Nonempty from ⟨1,short_one hm hy⟩)
+  have he := small_control hm hy hk hmax
+  rw [mul_pow] at he
+  norm_num at he
+  exact he.trans (mul_le_mul_of_nonneg_left
+    (single_le_sum (f:=fun d => LogBound.tau d^4) (fun _ _ => by positivity) hb) (by norm_num))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+theorem gcd_rest (hw : shallow n X) (hd : d≤X) (ho : d%2=1)
+    (hx : 8*x^4 ≡ 8*n+1 [MOD d]) (he : d=g*e) (hg : g=d.gcd (8*n+1)) :
+    e.Coprime (8*n+1) := by
+  have h₀ : 0<g := by rw [hg];exact Nat.gcd_pos_of_pos_right _ (by omega)
+  have h₁ : g∣8*n+1 := by rw [hg];exact Nat.gcd_dvd_right ..
+  apply Nat.coprime_of_dvd
+  intro p hp hpe hpm
+  have h₂ : g*p∣d := he ▸ Nat.mul_dvd_mul_left _ hpe
+  have h₃ : p∣d := dvd_trans (dvd_mul_left ..) h₂
+  have h₄ : ¬p^4∣g := by
+    intro h
+    have hm : p^5 ≤ X := by
+      rw [pow_succ]
+      exact (Nat.le_of_dvd (by omega) (dvd_trans (mul_dvd_mul h (dvd_refl p)) h₂)).trans hd
+    exact hw p hp hm (dvd_trans h h₁)
+  have h₅ := root_zero hp (by intro h;subst p;omega) h₃ hpm hx
+  have h₆ : g∣8*x^4 := (hx.dvd_iff (by rw [hg];exact Nat.gcd_dvd_left ..)).mpr h₁
+  have h₇ : g*p∣8*x^4 := Wide.extend_dvd hp h₄ h₆
+    (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd h₅ 4) 8)
+  have hh : g*p∣g := by
+    conv_rhs => rw [hg]
+    exact Nat.dvd_gcd h₂ ((hx.dvd_iff h₂).mp h₇)
+  exact hp.not_dvd_one ((Nat.mul_dvd_mul_iff_left h₀).mp (by rwa [mul_one]))
+
+theorem clean_roots (ho : e%2=1) (hc : e.Coprime (8*n+1)) :
+    (blocked n e).card ≤ e.divisors.card^2 := by
+  obtain ⟨s,hs,hm,hh⟩ := Repeat.split_root ho n
+  have hv := (Nat.mem_divisors.mp hs).1
+  have he : s=1 := by
+    by_contra hn
+    obtain ⟨p,hp,h⟩ := Nat.exists_prime_and_dvd hn
+    exact hp.not_dvd_one ((hc.gcd_eq_one) ▸ (Nat.dvd_gcd (dvd_trans h hv) (hm p hp h)))
+  subst s
+  have h₀ := (Moment.height_spec (show 0<1 by decide)).1
+  rw [mul_one] at hh
+  exact (Nat.le_mul_of_pos_left _ h₀).trans hh
+
+def charge (n d : ℕ) : ℝ := LogBound.tau d^4*(blocked n d).card/d
+
+theorem charge_nn (n d : ℕ) : 0 ≤ charge n d := by unfold charge;positivity
+
+theorem charge_mul (hg : 0<g) (he : 0<e) (hc : g.Coprime e) (n : ℕ) :
+    charge n (g*e) = charge n g * charge n e := by
+  unfold charge LogBound.tau
+  rw [hc.card_divisors_mul,Local.blocked_mul hg he hc]
+  push_cast;ring
+
+theorem charge_clean (ho : e%2=1) (hc : e.Coprime (8*n+1)) :
+    charge n e ≤ LogBound.tau e^6/e := by
+  unfold charge
+  rw [show LogBound.tau e^6=LogBound.tau e^4*LogBound.tau e^2 by ring]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact mul_le_mul_of_nonneg_left (by unfold LogBound.tau;exact_mod_cast clean_roots ho hc)
+    (by positivity)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+def badMass (n X M : ℕ) := ∑ g ∈ M.divisors, if g≤X then charge n g else 0
+
+def rootMass (n X : ℕ) := ∑ d ∈ roughSet 2 X, charge n d
+
+theorem bad_nn (n X M : ℕ) : 0 ≤ badMass n X M :=
+  sum_nonneg (fun _ _ => by split;exact charge_nn ..;exact le_rfl)
+
+theorem mass_nn (n X : ℕ) : 0 ≤ rootMass n X := sum_nonneg (fun _ _ => charge_nn ..)
+
+theorem mass_mono (h : Y≤X) (n : ℕ) : rootMass n Y ≤ rootMass n X := by
+  apply sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => charge_nn ..)
+  intro d hd
+  obtain ⟨hp,hy,ho⟩ := Wide.odd_mem.mp hd
+  exact Wide.odd_mem.mpr ⟨hp,hy.trans h,ho⟩
+
+theorem mass_split (hw : shallow n X) :
+    rootMass n X ≤ badMass n X (8*n+1) * av X 6 := by
+  let P := (8*n+1).divisors ×ˢ Icc 1 X
+  let F (v : ℕ × ℕ) := (if v.1≤X then charge n v.1 else 0) * (LogBound.tau v.2^6/v.2)
+  let G (v : ℕ × ℕ) := v.1*v.2
+  have hn (v) : 0≤F v := by
+    unfold F
+    exact mul_nonneg (by split;exact charge_nn ..;exact le_rfl) (by positivity)
+  have he : badMass n X (8*n+1) * av X 6 = ∑ v ∈ P,F v := by
+    rw [badMass,av,sum_mul,sum_product]
+    exact sum_congr rfl fun g _ => by rw [mul_sum]
+  rw [he]
+  have hh : ∑ d ∈ roughSet 2 X, ∑ v ∈ P with G v=d,F v ≤ ∑ v ∈ P,F v := by
+    rw [sum_fiberwise_eq_sum_filter]
+    exact sum_le_sum_of_subset_of_nonneg (filter_subset ..) (fun _ _ _ => hn _)
+  apply le_trans _ hh
+  apply sum_le_sum
+  intro d hd
+  obtain ⟨hp,hl,ho⟩ := Wide.odd_mem.mp hd
+  rcases (blocked n d).eq_empty_or_nonempty with hz|⟨x,hx⟩
+  · rw [charge,hz,card_empty,Nat.cast_zero,mul_zero,zero_div]
+    exact sum_nonneg fun _ _ => hn _
+  let g := d.gcd (8*n+1)
+  obtain ⟨e,he⟩ := (show g∣d from Nat.gcd_dvd_left ..)
+  have hc := gcd_rest hw hl ho (mem_filter.mp hx).2 he (show g=d.gcd _ from rfl)
+  have hg : g∣8*n+1 := Nat.gcd_dvd_right ..
+  have h₀ : g∣d := Nat.gcd_dvd_left ..
+  have h₁ : e∣d := by rw [he];exact dvd_mul_left ..
+  have hv : (g,e) ∈ P.filter (fun v => G v=d) :=
+    mem_filter.mpr ⟨mem_product.mpr ⟨Nat.mem_divisors.mpr ⟨hg,by omega⟩,mem_Icc.mpr
+      ⟨Nat.pos_of_dvd_of_pos h₁ hp,(Nat.le_of_dvd hp h₁).trans hl⟩⟩,he.symm⟩
+  apply le_trans _ (single_le_sum (f:=F) (fun _ _ => hn _) hv)
+  rw [he,charge_mul (Nat.pos_of_dvd_of_pos h₀ hp) (Nat.pos_of_dvd_of_pos h₁ hp)
+    (hc.of_dvd_right hg).symm]
+  dsimp only [F]
+  rw [if_pos ((Nat.le_of_dvd hp h₀).trans hl)]
+  exact mul_le_mul_of_nonneg_left (charge_clean (odd_dvd ho h₁) hc) (charge_nn ..)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+def bell (x : ℝ) := max 0 x ^ 11
+
+theorem tangent11 (hu : 0≤u) (hv : 0≤v) :
+    11*u*v^10 - 10*v^11 ≤ u^11 := by
+  rcases hv.eq_or_lt with hv|hv
+  · rw [← hv]
+    simpa using pow_nonneg hu 11
+  have hm := one_add_mul_le_pow (a:=u/v-1)
+    (by linarith [div_nonneg hu hv.le]) 11
+  rw [add_sub_cancel,div_pow,le_div_iff₀ (by positivity)] at hm
+  norm_num at hm
+  apply le_trans _ hm
+  field_simp
+  linarith
+
+theorem compare11 {f g A B : ℝ} (hu : 0≤u) (hv : 0≤v)
+    (hf : 0≤f) (hg : 0≤g) (ha : 0<A) (hb : 0≤B) (he : A*f^11 ≤ B*g^10) :
+    A*(11*f*u*v^10 - 10*g*v^11) ≤ B*u^11 := by
+  rcases hg.eq_or_lt with hg|hg
+  · rw [← hg,zero_pow (by decide : 10≠0),mul_zero] at he
+    have h : f=0 := by
+      by_contra hn
+      have := hf.lt_of_ne (Ne.symm hn)
+      exact he.not_gt (by positivity)
+    rw [← hg,h];simpa using mul_nonneg hb (pow_nonneg hu 11)
+  have hm := mul_le_mul_of_nonneg_left (tangent11 (u:=f*u/g) (by positivity) hv)
+    (show 0≤A*g by positivity)
+  rw [div_pow,mul_pow,← mul_div_assoc (A*g),le_div_iff₀ (by positivity)] at hm
+  have h : A*(11*f*u*v^10 - 10*g*v^11)*g^10 ≤ B*u^11*g^10 := by
+    apply le_trans _ (show A*f^11*u^11 ≤ B*u^11*g^10 by
+      rw [mul_right_comm B]
+      exact mul_le_mul_of_nonneg_right he (pow_nonneg hu _))
+    apply le_of_mul_le_mul_left _ hg
+    calc
+      _ = A*g * (11 * (f*u/g) * v^10 - 10*v^11) * g^11 := by field_simp
+      _ ≤ _ := hm.trans_eq (by ring)
+  exact le_of_mul_le_mul_right h (by positivity)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+def table : ℕ → List (ℕ × ℕ)
+  | 0 => [(100000,100000)]
+  | 1 => [(75610,78803),(24390,21181)]
+  | 2 => [(61278,65125),(28665,26345),(10057,7994)]
+  | 3 => [(50956,54717),(30248,28766),(13467,11343),(5329,3975)]
+  | 4 => [(43092,46531),(30253,29420),(15929,13951),(7455,5881),(3271,2324)]
+  | 5 => [(36927,39985),(29388,29021),(17540,15796),(9306,7643),(4629,3468),(2210,1510)]
+  | 6 => [(30760,33212),(28062,28012),(19200,17719),(11677,9963),(6657,5251),(3644,2658)]
+  | 7 => [(25502,27387),(26190,26313),(20172,18960),(13810,12143),(8864,7292),(5462,4204)]
+  | 8 => [(20972,22348),(23970,24153),(20547,19577),(15657,14106),(11184,9528),(7670,6179)]
+  | 9 => [(17047,17981),(21533,21693),(20400,19629),(17179,15787),(13562,11904),(10279,8617)]
+  | 10 => [(13642,14208),(18972,19053),(19788,19164),(18346,17133),(15946,14361),(13306,11556)]
+  | 11 => [(10694,10965),(16355,16325),(18760,18229),(19128,18095),(18284,16839),(16779,15044)]
+  | _ => []
+
+def leftW (a j : ℕ) := ((table a)[j]?.getD (0,0)).1
+def rightW (a j : ℕ) := ((table a)[j]?.getD (0,0)).2
+
+def cert (a N : ℕ) (f g : ℕ → ℕ) : Prop :=
+    0<N ∧ ∑ j ∈ range (a+1), f j = N ∧
+    ∑ j ∈ range (a+1), g j ≤ N ∧
+    250*(∑ j ∈ range (a+1), j*f j) ≤ 61*a*N ∧
+    ∀ j ∈ range (a+1), (a+1)*(f j)^11 ≤ (j+1)*N*(g j)^10
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 4000 in
+theorem cert_table (ha : a<12) : cert a 100000 (leftW a) (rightW a) := by
+  unfold cert
+  interval_cases a <;> decide +kernel
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+theorem first_eq (k : ℕ) : 2 * (∑ j ∈ range (k+1), (j+1)) = (k+1)*(k+2) := by
+  induction k with
+  | zero => norm_num
+  | succ k ih => rw [sum_range_succ,mul_add,ih];ring
+
+theorem moment_eq (k : ℕ) :
+    3 * (∑ j ∈ range (k+1), j*(j+1)) = k*(k+1)*(k+2) := by
+  induction k with
+  | zero => norm_num
+  | succ k ih => rw [sum_range_succ,mul_add,ih];ring
+
+def triangle (a j : ℕ) := if j≤a/3 then j+1 else 0
+
+theorem cut_triangle (a : ℕ) (F : ℕ → ℕ → ℕ) (h : ∀ j, F j 0 = 0) :
+    ∑ j ∈ range (a+1), F j (triangle a j) = ∑ j ∈ range (a/3+1), F j (j+1) := by
+  rw [← sum_subset (f:=fun j => F j (triangle a j))
+    (range_mono (show a/3+1 ≤ a+1 by omega)) (by
+      intro j hj hn
+      rw [mem_range] at hn
+      rw [triangle,if_neg (by omega),h])]
+  refine sum_congr rfl fun j hj => ?_
+  rw [mem_range] at hj
+  rw [triangle,if_pos (by omega)]
+
+theorem cert_all (a : ℕ) : ∃ N f g, cert a N f g := by
+  rcases lt_or_ge a 12 with ha|ha
+  · exact ⟨_,_,_,cert_table ha⟩
+  let k := a/3
+  let N := ∑ j ∈ range (k+1), (j+1)
+  have hk : 4≤k := by unfold k;omega
+  have hl : 3*k≤a ∧ a+1≤3*(k+1) := by unfold k;omega
+  have hn : 2*N=(k+1)*(k+2) := first_eq k
+  have ht : a+1 ≤ N := by nlinarith [hl.2]
+  have he : ∑ j ∈ range (a+1), triangle a j = N :=
+    cut_triangle a (fun _ v => v) (fun _ => rfl)
+  refine ⟨N,triangle a,triangle a,by omega,he,he.le,?_,?_⟩
+  · have hr : 3*(∑ j ∈ range (a+1), j*triangle a j) = 2*k*N := by
+      rw [cut_triangle a (fun j v => j*v) (fun _ => mul_zero _),moment_eq]
+      change k*(k+1)*(k+2)=2*k*N
+      rw [mul_assoc,← hn];ring
+    have he' := Nat.mul_le_mul_right N hl.1
+    linarith only [hr,he',Nat.zero_le (k*N)]
+  intro j hj
+  rw [triangle];split
+  · rw [pow_succ',← mul_assoc,mul_comm (a+1)]
+    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ ht)
+  simp
+
+theorem cert_real (a : ℕ) : ∃ f g : ℕ → ℝ,
+    (∀ i, 0≤f i ∧ 0≤g i) ∧ ∑ i ∈ range (a+1), f i = 1 ∧
+    ∑ i ∈ range (a+1), g i ≤ 1 ∧
+    ∑ i ∈ range (a+1), (i:ℝ)*f i ≤ 61/250*a ∧
+    ∀ i ∈ range (a+1), (a+1:ℝ)*(f i)^11 ≤ (i+1:ℝ)*(g i)^10 := by
+  obtain ⟨N,f,g,hN,hf,hg,hx,he⟩ := cert_all a
+  have hp : 0<(N:ℝ) := by positivity
+  refine ⟨fun i => f i/(N:ℝ),fun i => g i/(N:ℝ),fun i => ⟨by positivity,by positivity⟩,?_,?_,?_,?_⟩
+  · rw [← sum_div,div_eq_iff hp.ne',one_mul]
+    exact_mod_cast hf
+  · rw [← sum_div,div_le_iff₀ hp,one_mul]
+    exact_mod_cast hg
+  · simp only [← mul_div_assoc,← sum_div]
+    rw [div_le_iff₀ hp]
+    have h : 250*(∑ j ∈ range (a+1), (j:ℝ)*f j) ≤ 61*a*N := by exact_mod_cast hx
+    linarith
+  intro i hi
+  rw [div_pow,div_pow,← mul_div_assoc,← mul_div_assoc,div_le_div_iff₀ (by positivity) (by positivity)]
+  rw [pow_succ' (N:ℝ) 10,← mul_assoc]
+  apply mul_le_mul_of_nonneg_right _ (by positivity)
+  rw [mul_right_comm _ _ (N:ℝ)]
+  exact_mod_cast he i hi
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+theorem local_est (a : ℕ) (z : ℝ) (ht : 0≤t) :
+    (a+1:ℝ)*bell (z-61/250*a*t) ≤
+      ∑ j ∈ range (a+1), (j+1:ℝ)*bell (z-j*t) := by
+  obtain ⟨f,g,hp,hf,hg,hx,he⟩ := cert_real a
+  let v := max 0 (z-61/250*a*t)
+  let u := fun j : ℕ => max 0 (z-j*t)
+  have hm : v ≤ ∑ j ∈ range (a+1), f j*u j := by
+    refine max_le (sum_nonneg fun j _ => mul_nonneg (hp j).1 (le_max_left ..)) ?_
+    calc
+      _ ≤ (∑ j ∈ range (a+1), f j)*z - (∑ j ∈ range (a+1), (j:ℝ)*f j)*t := by
+        rw [hf,one_mul]
+        exact sub_le_sub_left (mul_le_mul_of_nonneg_right hx ht) _
+      _ = ∑ j ∈ range (a+1), f j*(z-j*t) := by
+        rw [sum_mul,sum_mul,← sum_sub_distrib]
+        exact sum_congr rfl fun _ _ => by ring
+      _ ≤ _ := sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (le_max_right ..) (hp j).1
+  have hv : 0≤v := le_max_left ..
+  apply le_trans _ (sum_le_sum (s:=range (a+1)) fun j hj =>
+    compare11 (u:=u j) (le_max_left ..) hv (hp j).1 (hp j).2 (by positivity) (by positivity) (he j hj))
+  rw [← mul_sum,sum_sub_distrib,← sum_mul,← sum_mul]
+  simp only [mul_assoc (11:ℝ),← mul_sum]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  change v^11 ≤ _
+  linarith only [mul_le_mul_of_nonneg_right hm (pow_nonneg hv 10),
+    mul_le_mul_of_nonneg_right hg (pow_nonneg hv 11)]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+theorem tau_at (hp : p.Prime) (k : ℕ) : LogBound.tau (p^k) = k+1 := by
+  rw [LogBound.tau,Nat.divisors_prime_pow hp,card_map,card_range,Nat.cast_add,Nat.cast_one]
+
+theorem tau_coprime (hc : a.Coprime b) :
+    LogBound.tau (a*b)=LogBound.tau a * LogBound.tau b := by
+  rw [LogBound.tau,hc.card_divisors_mul,Nat.cast_mul];rfl
+
+theorem shift_bell (hm : 0 < m) (z : ℝ) :
+    LogBound.tau m * bell (z-61/250*Real.log m) ≤
+      ∑ d ∈ m.divisors, LogBound.tau d * bell (z-Real.log d) := by
+  induction m using Nat.recOnPrimeCoprime generalizing z with
+  | zero => omega
+  | prime_pow p k hp =>
+    rw [Nat.sum_divisors_prime_pow hp]
+    simp only [tau_at hp,Nat.cast_pow,Real.log_pow,← mul_assoc]
+    exact local_est k z (Real.log_nonneg (by exact_mod_cast hp.one_le))
+  | coprime a b ha hb hc ih ij =>
+    have ha' : 0<a := by omega
+    have hb' : 0<b := by omega
+    rw [Local.divisor_product hc,tau_coprime hc,Nat.cast_mul,
+      Real.log_mul (by positivity) (by positivity)]
+    calc
+      _ = LogBound.tau b * (LogBound.tau a *
+        bell (z-61/250*Real.log b-61/250*Real.log a)) := by
+          rw [show z-61/250*(Real.log a+Real.log b) =
+            z-61/250*Real.log b-61/250*Real.log a by ring];ring
+      _ ≤ _ := by
+        apply (mul_le_mul_of_nonneg_left (ih ha' _) (LogBound.tau_pos _)).trans
+        rw [mul_sum]
+        refine sum_le_sum fun i hi => ?_
+        have hi' := (Nat.mem_divisors.mp hi).1
+        have pi := Nat.pos_of_dvd_of_pos hi' ha'
+        rw [mul_left_comm,sub_right_comm]
+        apply (mul_le_mul_of_nonneg_left (ij hb' _) (LogBound.tau_pos _)).trans
+        rw [mul_sum]
+        apply sum_le_sum
+        intro j hj
+        have hj' := (Nat.mem_divisors.mp hj).1
+        have pj := Nat.pos_of_dvd_of_pos hj' hb'
+        rw [tau_coprime (Nat.Coprime.of_dvd hi' hj' hc),Nat.cast_mul,
+          Real.log_mul (by positivity) (by positivity),← sub_sub, mul_assoc]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+def thinCost (m Y : ℕ) := ∑ d ∈ shorts m Y, LogBound.tau d
+
+theorem thin_control (hm : 0 < m) (hy : 1<Y) (hk : m≤Y^4) :
+    LogBound.tau m ≤ 42^11 * thinCost m Y := by
+  have hp := Real.log_pos (show (1:ℝ)<Y by exact_mod_cast hy)
+  have h₁ := Real.log_le_log (by positivity : (0:ℝ) < m) (by exact_mod_cast hk : (m:ℝ)≤(Y:ℝ)^4)
+  rw [Real.log_pow] at h₁
+  have h₂ : Real.log Y ≤ 42*max 0 (Real.log Y - 61/250*Real.log m) := by
+    norm_num at h₁
+    linarith [le_max_right (0:ℝ) (Real.log Y - 61/250*Real.log m)]
+  apply le_of_mul_le_mul_right _ (pow_pos hp 11)
+  calc
+    _ ≤ LogBound.tau m*(42*max 0 (Real.log Y - 61/250*Real.log m))^11 :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hp.le h₂ _) (LogBound.tau_pos _)
+    _ = 42^11*(LogBound.tau m*bell (Real.log Y - 61/250*Real.log m)) := by
+      rw [bell,mul_pow,mul_left_comm]
+    _ ≤ _ := by
+      rw [mul_assoc]
+      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+      apply (shift_bell hm (Real.log Y)).trans
+      rw [thinCost,sum_mul,← sum_subset (s₁:=shorts m Y) (s₂:=m.divisors)
+        (filter_subset _ _) (f:=fun d => LogBound.tau d * bell (Real.log Y-Real.log d)) ?_]
+
+      · refine sum_le_sum fun d hd => mul_le_mul_of_nonneg_left ?_ (LogBound.tau_pos _)
+        have hd' := Nat.pos_of_dvd_of_pos (short_mem.mp hd).1 hm
+        exact pow_le_pow_left₀ (le_max_left ..)
+          (max_le hp.le (sub_le_self _ (Real.log_nonneg (by exact_mod_cast hd')))) _
+      intro d hd he
+      have hh : Y<d := by
+        by_contra! hl
+        exact he (mem_filter.mpr ⟨hd,hl⟩)
+      have hs := Real.log_le_log (by positivity : (0:ℝ)<Y) (by exact_mod_cast hh.le : (Y:ℝ)≤d)
+      rw [bell,max_eq_left (sub_nonpos.mpr hs)]
+      norm_num
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+def toll (n d : ℕ) : ℝ := LogBound.tau d*(blocked n d).card/d
+
+theorem toll_nn (n d : ℕ) : 0 ≤ toll n d := by unfold toll LogBound.tau;positivity
+
+theorem toll_mul (hg : 0<g) (he : 0<e) (hc : g.Coprime e) (n : ℕ) :
+    toll n (g*e) = toll n g * toll n e := by
+  unfold toll LogBound.tau
+  rw [hc.card_divisors_mul,Local.blocked_mul hg he hc]
+  push_cast;ring
+
+theorem toll_clean (ho : e%2=1) (hc : e.Coprime (8*n+1)) :
+    toll n e ≤ LogBound.tau e^3/e := by
+  unfold toll
+  rw [show LogBound.tau e^3=LogBound.tau e*LogBound.tau e^2 by ring]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact mul_le_mul_of_nonneg_left (by unfold LogBound.tau;exact_mod_cast clean_roots ho hc)
+    (LogBound.tau_pos _)
+
+def badLight (n X M : ℕ) := ∑ g ∈ M.divisors, if g≤X then toll n g else 0
+
+def rootLight (n X : ℕ) := ∑ d ∈ roughSet 2 X, toll n d
+
+theorem badLight_nn (n X M : ℕ) : 0 ≤ badLight n X M :=
+  sum_nonneg (fun _ _ => by split;exact toll_nn ..;exact le_rfl)
+
+theorem light_nn (n X : ℕ) : 0 ≤ rootLight n X := sum_nonneg (fun _ _ => toll_nn ..)
+
+theorem light_mono (h : Y≤X) (n : ℕ) : rootLight n Y ≤ rootLight n X := by
+  apply sum_le_sum_of_subset_of_nonneg _ (fun _ _ _ => toll_nn ..)
+  intro d hd
+  obtain ⟨hp,hy,ho⟩ := Wide.odd_mem.mp hd
+  exact Wide.odd_mem.mpr ⟨hp,hy.trans h,ho⟩
+
+theorem light_split (hw : shallow n X) :
+    rootLight n X ≤ badLight n X (8*n+1) * av X 3 := by
+  let P := (8*n+1).divisors ×ˢ Icc 1 X
+  let F (v : ℕ × ℕ) := (if v.1≤X then toll n v.1 else 0) * (LogBound.tau v.2^3/v.2)
+  let G (v : ℕ × ℕ) := v.1*v.2
+  have hn (v) : 0≤F v := by
+    unfold F LogBound.tau
+    exact mul_nonneg (by split;exact toll_nn ..;exact le_rfl) (by positivity)
+  have he : badLight n X (8*n+1) * av X 3 = ∑ v ∈ P,F v := by
+    rw [badLight,av,sum_mul,sum_product]
+    exact sum_congr rfl fun g _ => by rw [mul_sum]
+  rw [he]
+  have hh : ∑ d ∈ roughSet 2 X, ∑ v ∈ P with G v=d,F v ≤ ∑ v ∈ P,F v := by
+    rw [sum_fiberwise_eq_sum_filter]
+    exact sum_le_sum_of_subset_of_nonneg (filter_subset ..) (fun _ _ _ => hn _)
+  apply le_trans _ hh
+  apply sum_le_sum
+  intro d hd
+  obtain ⟨hp,hl,ho⟩ := Wide.odd_mem.mp hd
+  rcases (blocked n d).eq_empty_or_nonempty with hz|⟨x,hx⟩
+  · rw [toll,hz,card_empty,Nat.cast_zero,mul_zero,zero_div]
+    exact sum_nonneg fun _ _ => hn _
+  let g := d.gcd (8*n+1)
+  obtain ⟨e,he⟩ := (show g∣d from Nat.gcd_dvd_left ..)
+  have hc := gcd_rest hw hl ho (mem_filter.mp hx).2 he (show g=d.gcd _ from rfl)
+  have hg : g∣8*n+1 := Nat.gcd_dvd_right ..
+  have h₀ : g∣d := Nat.gcd_dvd_left ..
+  have h₁ : e∣d := by rw [he];exact dvd_mul_left ..
+  have hv : (g,e) ∈ P.filter (fun v => G v=d) :=
+    mem_filter.mpr ⟨mem_product.mpr ⟨Nat.mem_divisors.mpr ⟨hg,by omega⟩,mem_Icc.mpr
+      ⟨Nat.pos_of_dvd_of_pos h₁ hp,(Nat.le_of_dvd hp h₁).trans hl⟩⟩,he.symm⟩
+  apply le_trans _ (single_le_sum (f:=F) (fun _ _ => hn _) hv)
+  rw [he,toll_mul (Nat.pos_of_dvd_of_pos h₀ hp) (Nat.pos_of_dvd_of_pos h₁ hp)
+    (hc.of_dvd_right hg).symm]
+  dsimp only [F]
+  rw [if_pos ((Nat.le_of_dvd hp h₀).trans hl)]
+  exact mul_le_mul_of_nonneg_left (toll_clean (odd_dvd ho h₁) hc) (toll_nn ..)
+
+
+theorem one_bound (hp : p.Prime) (hm : p∣8*n+1) :
+    (blocked n p).card ≤ 1 := by
+  rw [card_le_one_iff]
+  have hz (x) (hx : x ∈ blocked n p) : x=0 := by
+    have h₂ : p≠2 := by intro he;subst p;omega
+    exact Nat.eq_zero_of_dvd_of_lt (root_zero hp h₂ (dvd_refl p) hm (mem_filter.mp hx).2)
+      (mem_range.mp (mem_filter.mp hx).1)
+  exact fun x y hx hy => (hz x hx).trans (hz y hy).symm
+
+theorem toll_pp (hp : p.Prime) (hm : p∣8*n+1) (hk : 1≤k) :
+    toll n (p^k) ≤ (k+1:ℝ)/p := by
+  have h := antitone_nat_of_succ_le (Local.ratio_anti hp n) hk
+  have ht : ((blocked n (p^k)).card:ℝ)/(p:ℝ)^k ≤ ((blocked n p).card:ℝ)/p := by
+    simpa [Local.ratio] using (Rat.cast_le (K:=ℝ)).mpr h
+  rw [toll,tau_at hp,Nat.cast_pow,mul_div_assoc]
+  simpa [div_eq_mul_inv] using (mul_le_mul_of_nonneg_left (ht.trans (div_le_div_of_nonneg_right
+    (Nat.cast_le.mpr (one_bound hp hm)) (by positivity))) (show (0:ℝ)≤k+1 by positivity))
+
+def rev (M : ℕ) := ∑ d ∈ M.divisors, (1:ℝ)/d
+
+theorem rev_nn (M : ℕ) : 0≤rev M := sum_nonneg fun _ _ => by positivity
+
+theorem rev_low (hp : p.Prime) (hk : 0<k) : 1+1/(p:ℝ) ≤ rev (p^k) := by
+  rw [rev,Nat.sum_divisors_prime_pow hp]
+  have he : 1+1/(p:ℝ) = ∑ j ∈ range 2, (1:ℝ)/↑(p^j:ℕ) := by simp [sum_range_succ]
+  rw [he]
+  exact sum_le_sum_of_subset_of_nonneg (range_mono (by omega)) fun _ _ _ => by positivity
+
+theorem rev_mul (hc : a.Coprime b) : rev (a*b) = rev a * rev b := by
+  rw [rev,rev,rev,Local.divisor_product hc,sum_mul_sum]
+  exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by rw [Nat.cast_mul,div_mul_div_comm,one_mul]
+
+theorem light_one (n : ℕ) : toll n 1=1 := by simp [toll,LogBound.tau]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+def crop (n X d : ℕ) := if d≤X then toll n d else 0
+
+theorem crop_nn (n X d : ℕ) : 0≤crop n X d := by unfold crop; split;exact toll_nn ..;exact le_rfl
+
+theorem crop_mul (ha : 0<a) (hb : 0<b) (hc : a.Coprime b) (n X : ℕ) :
+    crop n X (a*b) ≤ crop n X a * crop n X b := by
+  by_cases he : a*b≤X
+  · rw [crop,crop,crop,if_pos he,if_pos ((Nat.le_mul_of_pos_right a hb).trans he),
+      if_pos ((Nat.le_mul_of_pos_left b ha).trans he),toll_mul ha hb hc]
+  rw [crop,if_neg he]
+  exact mul_nonneg (crop_nn ..) (crop_nn ..)
+
+theorem crop_bound (hw : shallow n X) (hp : p.Prime) (hk : 0<k) (hd : p^k∣8*n+1) :
+    badLight n X (p^k) ≤ 1+14/(p:ℝ) := by
+  let f (i : ℕ) : ℝ := if i=0 then 1 else (i+1:ℝ)/p
+  have he : ∑ i ∈ range 5, f i = 1+14/(p:ℝ) := by
+    norm_num [sum_range_succ,f];ring
+  rw [← he,badLight,Nat.sum_divisors_prime_pow hp]
+  change ∑ i ∈ range (k+1), crop n X (p^i) ≤ _
+  have hh : ∀ i ∈ range (k+1), i ∉ range 5 → crop n X (p^i) = 0 := by
+    intro i hi hl
+    rw [mem_range] at hi hl
+    apply if_neg
+    intro h
+    exact hw p hp ((Nat.pow_le_pow_right hp.pos (show 5 ≤ i by omega)).trans h)
+      (dvd_trans (pow_dvd_pow p (by omega : 4≤k)) hd)
+  have hs : range (k+1) ∩ range 5 ⊆ range (k+1) := inter_subset_left
+  rw [← sum_subset hs (f:=fun i => crop n X (p^i)) (fun i hi hi' =>
+    hh i hi fun h => hi' (mem_inter.mpr ⟨hi,h⟩))]
+  apply le_trans _ (sum_le_sum_of_subset_of_nonneg (inter_subset_right (s₁:=range (k+1)))
+    (f:=f) (by intro i _ _;unfold f;split <;> positivity))
+  refine sum_le_sum fun i _ => ?_
+  unfold crop f
+  split
+  · by_cases h : i=0
+    · simp [h,light_one]
+    rw [if_neg h]
+    exact toll_pp hp (dvd_trans (dvd_pow_self p hk.ne') hd) (by omega)
+  split <;> positivity
+
+theorem bad_bound (hw : shallow n X) (hd : M∣8*n+1) :
+    badLight n X M ≤ rev M ^ 14 := by
+  induction M using Nat.recOnPrimeCoprime with
+  | zero => simp at hd
+  | prime_pow p k hp =>
+    cases k with
+    | zero =>
+      simp [badLight,rev,light_one]
+      split <;> norm_num
+    | succ k =>
+      apply (crop_bound hw hp (Nat.succ_pos _) hd).trans
+      apply le_trans _ (pow_le_pow_left₀ (by positivity) (rev_low hp (Nat.succ_pos k)) 14)
+      simpa [div_eq_mul_inv] using (one_add_mul_le_pow (show -2 ≤ 1/(p:ℝ) by
+        linarith [show 0 ≤ 1/(p:ℝ) by positivity]) 14)
+  | coprime a b ha hb hc ih ij =>
+    rw [rev_mul hc,mul_pow]
+    apply le_trans _ (mul_le_mul (ih (dvd_trans (dvd_mul_right ..) hd))
+      (ij (dvd_trans (dvd_mul_left ..) hd)) (badLight_nn ..) (pow_nonneg (rev_nn _) _))
+    unfold badLight
+    rw [Local.divisor_product hc,sum_mul_sum]
+    apply sum_le_sum
+    intro i hi
+    apply sum_le_sum
+    intro j hj
+    have h := (Nat.mem_divisors.mp hi).1
+    have h' := (Nat.mem_divisors.mp hj).1
+    exact crop_mul (Nat.pos_of_dvd_of_pos h (by omega)) (Nat.pos_of_dvd_of_pos h' (by omega))
+      (Nat.Coprime.of_dvd h h' hc) _ _
+
+theorem light_bound (hw : shallow n X) :
+    rootLight n X ≤ rev (8*n+1)^14 * har X ^ 8 := by
+  apply (light_split hw).trans
+  exact mul_le_mul (bad_bound hw (dvd_refl _)) (av_le X 3)
+    (sum_nonneg fun i _ => by unfold LogBound.tau;positivity) (pow_nonneg (rev_nn _) _)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+open ArithmeticFunction
+
+theorem rev_log (M : ℕ) :
+    ∑ d ∈ M.divisors, Real.log d / d ≤
+      (∑ q ∈ M.divisors, Λ q / q) * rev M := by
+  let S := M.divisors
+  let P := (S ×ˢ S).filter (fun v => v.1 ∣ v.2)
+  have he : ∑ d ∈ M.divisors, Real.log d / d =
+      ∑ v ∈ P, Λ v.1 / v.2 := by
+    rw [sum_filter,sum_product,sum_comm]
+    refine sum_congr rfl fun d hd => ?_
+    have hv : {q ∈ S | q∣d} = d.divisors := by
+      have hd' := Nat.mem_divisors.mp hd
+      have hp := Nat.pos_of_dvd_of_pos hd'.1 (Nat.pos_of_ne_zero hd'.2)
+      ext q
+      simp only [S,mem_filter,Nat.mem_divisors]
+      exact ⟨fun h => ⟨h.2,hp.ne'⟩,fun h => ⟨⟨dvd_trans h.1 hd'.1,hd'.2⟩,h.1⟩⟩
+    simp only [← sum_filter,hv,← sum_div,vonMangoldt_sum]
+  rw [he,rev,sum_mul_sum,← sum_product']
+  apply MainWeight.majorize (fun w => (w.1,w.1*w.2))
+  · intro w hw; exact mul_nonneg (div_nonneg vonMangoldt_nonneg (by positivity)) (by positivity)
+  rintro ⟨q,d⟩ h
+  obtain ⟨h,⟨j,hj⟩⟩ := mem_filter.mp h
+  obtain ⟨hq,hd⟩ := mem_product.mp h
+  change d=q*j at hj
+  subst d
+  have hj : j ∈ M.divisors := by
+    obtain ⟨hv,hp⟩ := Nat.mem_divisors.mp hd
+    exact Nat.mem_divisors.mpr ⟨dvd_trans (dvd_mul_left ..) hv,hp⟩
+  refine ⟨(q,j),mem_product.mpr ⟨hq,hj⟩,rfl,?_⟩
+  simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+
+theorem divisors_log (hm : 0<M) (hb : 0<b) (hl : Real.log M ≤ b) :
+    ∑ q ∈ M.divisors, Λ q / q ≤ Real.log b + 8 := by
+  have hh : ∑ q ∈ M.divisors, Λ q / q ≤
+      ∑ q ∈ M.divisors, ((if q≤b then Λ q / q else 0) + Λ q / b) := by
+    refine sum_le_sum fun q _ => ?_
+    split
+    · exact le_add_of_nonneg_right (div_nonneg vonMangoldt_nonneg (by positivity))
+    rename_i h
+    rw [zero_add]
+    exact div_le_div_of_nonneg_left vonMangoldt_nonneg (by positivity) (by exact_mod_cast le_of_not_ge h)
+  rw [sum_add_distrib,← sum_filter,← sum_div,vonMangoldt_sum] at hh
+  have hs : {q ∈ M.divisors | q≤b} ⊆ Icc 1 b := by
+    intro q h
+    obtain ⟨hq,ht⟩ := mem_filter.mp h
+    exact mem_Icc.mpr ⟨Nat.pos_of_dvd_of_pos (Nat.mem_divisors.mp hq).1 hm,ht⟩
+  apply hh.trans
+  have h := (sum_le_sum_of_subset_of_nonneg hs (f:=fun q => Λ q/q)
+    (fun _ _ _ => div_nonneg vonMangoldt_nonneg (by positivity))).trans (SplitSieve.mertens_le hb)
+  linarith only [h,(div_le_one (by positivity : (0:ℝ)<b)).mpr hl]
+
+theorem rev_core (hm : 0<M) (hb : 0<b) (hl : Real.log M ≤ b)
+    (hk : 2*(Real.log b+8) ≤ Real.log (2^k)) : rev M ≤ 2*((k:ℝ)+1) := by
+  let c := Real.log b+8
+  have hc : 0<c := by
+    have := Real.log_nonneg (show 1≤(b:ℝ) by exact_mod_cast hb)
+    unfold c;linarith
+  have h₁ : (2*c)*rev M ≤
+      2*c*(∑ d ∈ M.divisors, if d≤2^k then (1:ℝ)/d else 0) +
+      ∑ d ∈ M.divisors, Real.log d/d := by
+    rw [rev,mul_sum,mul_sum,← sum_add_distrib]
+    refine sum_le_sum fun d hd => ?_
+    have hp := Nat.pos_of_dvd_of_pos (Nat.mem_divisors.mp hd).1 hm
+    split
+    · exact le_add_of_nonneg_right (div_nonneg (Real.log_nonneg (by exact_mod_cast hp)) (by positivity))
+    rename_i h
+    rw [mul_zero,zero_add,← mul_div_assoc,mul_one]
+    apply div_le_div_of_nonneg_right (hk.trans _) (by positivity)
+    apply Real.log_le_log (by positivity)
+    exact_mod_cast le_of_not_ge h
+  have h₂ : ∑ d ∈ M.divisors, (if d≤2^k then (1:ℝ)/d else 0) ≤ k+1 := by
+    apply le_trans _ (har_pow k)
+    rw [← sum_filter,har_eq]
+    refine sum_le_sum_of_subset_of_nonneg ?_ (fun _ _ _ => by positivity)
+    intro d hd
+    obtain ⟨hd,hl⟩ := mem_filter.mp hd
+    exact mem_Icc.mpr ⟨Nat.pos_of_dvd_of_pos (Nat.mem_divisors.mp hd).1 hm,hl⟩
+  have h₃ : ∑ d ∈ M.divisors, Real.log d/d ≤ c*rev M :=
+    (rev_log M).trans (mul_le_mul_of_nonneg_right (divisors_log hm hb hl) (rev_nn _))
+  apply le_of_mul_le_mul_left _ hc
+  linarith only [h₁,mul_le_mul_of_nonneg_left h₂ hc.le,h₃]
+
+theorem rev_bound (n : ℕ) : rev (8*n+1) ≤ 4*(Nat.log 2 (Spectrum.bits n):ℝ)+54 := by
+  let b := Spectrum.bits n
+  let k := 2*Nat.log 2 b+26
+  have hb : 0<b := Nat.succ_pos _
+  have hh := Real.log_le_log (by positivity : (0:ℝ)<b)
+    (show (b:ℝ)≤2^(Nat.log 2 b+1) by
+      exact_mod_cast (Nat.lt_pow_succ_log_self (by decide : 1<2) b).le)
+  rw [Real.log_pow,Nat.cast_add,Nat.cast_one] at hh
+  have hk : 2*(Real.log b+8) ≤ Real.log (2^k) := by
+    rw [Real.log_pow]
+    unfold k
+    push_cast
+    linarith only [hh,Real.log_two_gt_d9]
+  apply (rev_core (by omega) hb (Moments.scale_bits n) hk).trans
+  unfold k b
+  push_cast
+  linarith
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+theorem sigma_le (c m : ℕ) : sigma c m ≤ (m.divisors.card:ℤ) := by
+  have h : sigma c m ≤ ∑ _ ∈ m.divisors, (1:ℤ) := by
+    refine sum_le_sum fun i _ => ?_
+    unfold chi;split <;> norm_num
+  simpa using h
+
+theorem row_cap (hx : x^4<n) :
+    ((atX n x).ncard:ℝ) ≤ LogBound.tau (res n x) := by
+  have h : ((atX n x).ncard:ℤ) ≤ (res n x).divisors.card := by
+    linarith only [atX_upper hx,sigma_le 1 (res n x),sigma_le 2 (res n x)]
+  unfold LogBound.tau
+  exact_mod_cast h
+
+theorem thin_form (hx : x^4<n) (Y : ℕ) :
+    thinCost (res n x) Y = ∑ d ∈ roughSet 2 Y,
+      if 8*x^4 ≡ 8*n+1 [MOD d] then LogBound.tau d else 0 := by
+  rw [thinCost,← sum_filter]
+  congr 1
+  ext d
+  have hv : 8*x^4 ≡ 8*n+1 [MOD d] ↔ d ∣ res n x := by
+    rw [Nat.modEq_iff_dvd' (by omega),show res n x=8*n+1-8*x^4 by unfold res; omega]
+  rw [short_mem,mem_filter,Wide.odd_mem,hv]
+  have hp : 0<res n x := by unfold res;omega
+  refine ⟨fun ⟨h,_,hl⟩ => ⟨⟨Nat.pos_of_dvd_of_pos h hp,hl,odd_dvd ?_ h⟩,h⟩,
+    fun ⟨⟨_,hl,_⟩,h⟩ => ⟨h,hp.ne',hl⟩⟩
+  unfold res;omega
+
+theorem thin_sum (hy : 8*n+1≤Y^4) :
+    ∑ x ∈ Twist.indices n, thinCost (res n x) Y ≤ 2*Y*rootLight n Y := by
+  rw [sum_congr rfl (fun x hx => thin_form (Twist.index_iff.mp hx) Y),sum_comm,rootLight,mul_sum]
+  refine sum_le_sum fun d hd => ?_
+  obtain ⟨hp,hh,_⟩ := Wide.odd_mem.mp hd
+  rw [← sum_filter,sum_const,nsmul_eq_mul]
+  have hs : Twist.indices n ⊆ range Y := by
+    intro x hx
+    have := Twist.index_iff.mp hx
+    apply mem_range.mpr
+    by_contra! hl
+    have := Nat.pow_le_pow_left hl 4
+    omega
+  have he := (Nat.mul_le_mul_left d
+    (card_le_card (filter_subset_filter (fun x => 8*x^4 ≡ 8*n+1 [MOD d]) hs))).trans
+    (Moment.class_total hp hh n)
+  have hr : (d:ℝ)*(Local.rootsOn (Twist.indices n) n d).card ≤ 2*Y*(blocked n d).card :=
+    by exact_mod_cast he
+  rw [toll,← mul_div_assoc,le_div_iff₀ (by positivity)]
+  convert mul_le_mul_of_nonneg_right hr (LogBound.tau_pos d) using 1 <;>
+    (try unfold Local.rootsOn) <;> ring
+
+def supply (n Y : ℕ) : ℝ := 2*42^11*Y*(har Y)^8*(4*(Nat.log 2 (Spectrum.bits n):ℝ)+54)^14
+
+theorem total_tau (hy : 8*n+1≤Y^4) (hp : 1<Y) (hw : shallow n Y) :
+    ∑ x ∈ Twist.indices n, LogBound.tau (res n x) ≤ supply n Y := by
+  calc
+    _ ≤ ∑ x ∈ Twist.indices n, 42^11*thinCost (res n x) Y :=
+      sum_le_sum fun x hx => thin_control (by unfold res;omega) hp (by unfold res;omega)
+    _ ≤ _ := by
+      rw [← mul_sum]
+      apply (mul_le_mul_of_nonneg_left (thin_sum hy) (by norm_num : (0:ℝ)≤42^11)).trans
+      have he := (light_bound hw).trans (mul_le_mul_of_nonneg_right
+        (pow_le_pow_left₀ (rev_nn _) (rev_bound n) 14) (by positivity))
+      unfold supply
+      exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left he
+        (by positivity : (0:ℝ)≤2*Y)) (by norm_num : (0:ℝ)≤42^11)).trans_eq (by ring)
+
+theorem a_bound (hy : 8*n+1≤Y^4) (hp : 1<Y) (hw : shallow n Y) :
+    (OMA.S_oeis_a262954.a n:ℝ) ≤ supply n Y := by
+  rw [← Twist.atX_sum, Nat.cast_sum]
+  exact (sum_le_sum fun _ hx => row_cap (Twist.index_iff.mp hx)).trans (total_tau hy hp hw)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+def gap (n x : ℕ) := (↑(8*n+1:ℕ) - ↑(8*x^4:ℕ) : ℤ).natAbs
+
+theorem gap_odd (n x : ℕ) : gap n x % 2 = 1 := by unfold gap;omega
+theorem gap_pos (n x : ℕ) : 0<gap n x := by have := gap_odd n x; omega
+
+theorem gap_fits (hy : 8*n+1≤U^4) (hx : x<U) : gap n x ≤ (2*U)^4 := by
+  have := Nat.pow_le_pow_left hx.le 4
+  rw [gap,mul_pow]
+  omega
+
+theorem gap_dvd : d ∣ gap n x ↔ 8*x^4 ≡ 8*n+1 [MOD d] := by
+  rw [gap,← Int.natCast_dvd,Nat.modEq_iff_dvd]
+
+def snap (n X x : ℕ) := ∑ d ∈ roughSet 2 X,
+  if 8*x^4 ≡ 8*n+1 [MOD d] then LogBound.tau d else 0
+
+theorem snap_eq (n X x : ℕ) : snap n X x = thinCost (gap n x) X := by
+  rw [snap,← sum_filter,thinCost]
+  congr 1
+  ext d
+  rw [short_mem,mem_filter,Wide.odd_mem,← gap_dvd]
+  have hp := gap_pos n x
+  exact ⟨fun ⟨⟨_,hl,_⟩,h⟩ => ⟨h,hp.ne',hl⟩,fun ⟨h,_,hl⟩ =>
+    ⟨⟨Nat.pos_of_dvd_of_pos h hp,hl,odd_dvd (gap_odd n x) h⟩,h⟩⟩
+
+theorem snap_nn (n X x : ℕ) : 0 ≤ snap n X x :=
+  sum_nonneg (fun _ _ => by split;exact LogBound.tau_pos _;exact le_rfl)
+
+theorem snap_sum (hl : X≤U) (n : ℕ) :
+    ∑ x ∈ range U, snap n X x ≤ 2*U*rootLight n X := by
+  rw [rootLight,mul_sum]
+  unfold snap
+  rw [sum_comm]
+  refine sum_le_sum fun d hd => ?_
+  obtain ⟨hp,hh,_⟩ := Wide.odd_mem.mp hd
+  rw [← sum_filter,sum_const,nsmul_eq_mul]
+  have hr : (d:ℝ)*(Local.rootsOn (range U) n d).card ≤ 2*U*(blocked n d).card :=
+    by exact_mod_cast Moment.class_total hp (hh.trans hl) n
+  rw [toll,← mul_div_assoc,le_div_iff₀ (by positivity)]
+  convert mul_le_mul_of_nonneg_right hr (LogBound.tau_pos d) using 1 <;>
+    (try unfold Local.rootsOn) <;> ring
+
+def tally (n X U : ℕ) :=
+  ∑ d ∈ roughSet 2 X, ((Local.rootsOn (range U) n d).card:ℝ)
+
+theorem tally_eq (n X U : ℕ) : tally n X U =
+    ∑ x ∈ range U, ((shorts (gap n x) X).card:ℝ) := by
+  have he (x : ℕ) : shorts (gap n x) X =
+      {d ∈ roughSet 2 X | 8*x^4 ≡ 8*n+1 [MOD d]} := by
+    ext d
+    rw [short_mem,mem_filter,Wide.odd_mem,← gap_dvd]
+    have hp := gap_pos n x
+    exact ⟨fun ⟨h,_,hl⟩ => ⟨⟨Nat.pos_of_dvd_of_pos h hp,hl,odd_dvd (gap_odd n x) h⟩,h⟩,
+      fun ⟨⟨_,hl,_⟩,h⟩ => ⟨h,hp.ne',hl⟩⟩
+  unfold tally Local.rootsOn
+  simp_rw [he,← sum_boole]
+  rw [sum_comm]
+
+theorem short_count (hm : 0 < m) (X : ℕ) :
+    ((shorts m X).card:ℝ) ≤ thinCost m X := by
+  calc
+    _ = ∑ _ ∈ shorts m X, (1:ℝ) := by simp
+    _ ≤ _ := by
+      refine sum_le_sum fun d hd => ?_
+      have hp := Nat.pos_of_dvd_of_pos (short_mem.mp hd).1 hm
+      unfold LogBound.tau
+      exact_mod_cast (show 1≤d.divisors.card from card_pos.mpr
+        ⟨1,Nat.mem_divisors.mpr ⟨one_dvd _,hp.ne'⟩⟩)
+
+theorem tally_bound (hy : 8*n+1≤U^4) (X : ℕ) :
+    tally n X U ≤ 4*42^11*U*rootLight n X := by
+  rw [tally_eq]
+  let C := min X (2*U)
+  have hp : 1<2*U := by
+    have h : 0<U := Nat.pos_of_ne_zero (by intro he;subst U;simp at hy)
+    omega
+  have hc : ∀ x ∈ range U, ((shorts (gap n x) X).card:ℝ) ≤ 42^11*snap n C x := by
+    intro x hx
+    rw [snap_eq]
+    rcases le_total X (2*U) with h|h
+    · rw [show C=X from min_eq_left h]
+      apply (short_count (gap_pos n x) X).trans
+      exact le_mul_of_one_le_left (sum_nonneg fun _ _ => LogBound.tau_pos _) (by norm_num)
+    rw [show C=2*U from min_eq_right h]
+    apply le_trans _ (thin_control (gap_pos n x) hp (gap_fits hy (mem_range.mp hx)))
+    exact Nat.cast_le.mpr (card_le_card (filter_subset ..))
+  apply (sum_le_sum hc).trans
+  rw [← mul_sum]
+  have hh := (sum_le_sum_of_subset_of_nonneg (range_mono (show U≤2*U by omega))
+    (fun i _ _ => snap_nn n C i)).trans (snap_sum (min_le_right X (2*U)) n)
+  have ht := light_mono (min_le_left X (2*U)) n
+  apply (mul_le_mul_of_nonneg_left (hh.trans (mul_le_mul_of_nonneg_left ht (by positivity)))
+    (by norm_num : (0:ℝ)≤42^11)).trans
+  push_cast;exact le_of_eq (by ring)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+def center (P i a : ℕ) := ((i:ℤ)-a).bmod P
+def dist (P i a : ℕ) := (center P i a).natAbs
+def lift (P i a : ℕ) := (i:ℤ)-center P i a
+
+theorem lift_mod (P i a : ℕ) : lift P i a ≡ a [ZMOD (P:ℤ)] := by
+  have he : center P i a ≡ (i:ℤ)-a [ZMOD (P:ℤ)] := Int.bmod_emod
+  simpa [lift] using (Int.ModEq.refl (n:=(P:ℤ)) (i:ℤ)).sub he
+
+theorem lift_inj {P : ℕ} (ha : a<P) (hb : b<P) (h : lift P i a = lift P i b) : a=b := by
+  have hm := lift_mod P i a
+  rw [h] at hm
+  exact (Int.natCast_modEq_iff.mp (hm.symm.trans (lift_mod P i b))).eq_of_lt_of_lt ha hb
+
+theorem lift_root (ha : a ∈ sites c n d) :
+    8*(lift (56*d) i a).natAbs^4 ≡ 8*n+1 [MOD d] := by
+  have ht := (lift_mod (56*d) i a).of_dvd (show (d:ℤ) ∣ (↑(56*d:ℕ):ℤ) by
+    exact_mod_cast dvd_mul_left d 56)
+  apply Nat.ModEq.trans _ (mem_filter.mp ha).2.2
+  apply Int.natCast_modEq_iff.mp
+  push_cast
+  rw [show 4=2*2 from rfl,pow_mul,sq_abs,← pow_mul]
+  exact (ht.pow 4).mul_left _
+
+def nearSet (c n d i L : ℕ) := {a ∈ sites c n d | dist (56*d) i a<L}
+
+theorem near_card (hu : i+L≤U) (c n d : ℕ) :
+    (nearSet c n d i L).card ≤ 2*(Local.rootsOn (range U) n d).card := by
+  let f (a : ℕ) := (decide (0 ≤ lift (56*d) i a), (lift (56*d) i a).natAbs)
+  have he : (nearSet c n d i L).card ≤
+      ((univ : Finset Bool) ×ˢ (Local.rootsOn (range U) n d)).card := by
+    apply card_le_card_of_injOn f
+    · intro a ha
+      obtain ⟨hh,hv⟩ := mem_filter.mp ha
+      unfold dist at hv
+      refine mem_product.mpr ⟨mem_univ _,mem_filter.mpr ⟨mem_range.mpr ?_,lift_root hh⟩⟩
+      change (lift (56*d) i a).natAbs < U
+      unfold lift;omega
+    intro a ha b hb eq
+    obtain ⟨h₁,h₂⟩ := Prod.mk.inj eq
+    apply lift_inj (i:=i) (mem_range.mp (mem_filter.mp (mem_filter.mp ha).1).1)
+      (mem_range.mp (mem_filter.mp (mem_filter.mp hb).1).1)
+    simp only [decide_eq_decide] at h₁
+    omega
+  simpa using he
+
+def nearCount (c n X i L : ℕ) :=
+  ∑ d ∈ roughSet 2 X, ((nearSet c n d i L).card:ℝ)
+
+theorem near_bound (hy : 8*n+1≤Y^4) (hi : i≤Y) (X c L : ℕ) :
+    nearCount c n X i L ≤ 8*42^11*(Y+L:ℝ)*rootLight n X := by
+  have ht := tally_bound (hy.trans (Nat.pow_le_pow_left (Nat.le_add_right Y L) 4)) X
+  calc
+    _ ≤ 2*tally n X (Y+L) := by
+      rw [tally,mul_sum]
+      exact sum_le_sum fun d _ => by exact_mod_cast near_card (Nat.add_le_add_right hi L) c n d
+    _ ≤ _ := (mul_le_mul_of_nonneg_left ht (by norm_num : (0:ℝ) ≤ 2)).trans_eq (by push_cast;ring)
+
+def firstBand (P W : ℕ) := Ico 1 (min ((P+1)/2) ((2*P-1)/W+1))
+def lastBand (P W : ℕ) := Ico (max ((P+1)/2) (P-(2*P-1)/W)) P
+
+theorem band_union {P : ℕ} (hP : 0<P) (hw : 0<W) :
+    band P W = firstBand P W ∪ lastBand P W := by
+  have h (x : ℕ) : W*x < 2*P ↔ x ≤ (2*P-1)/W := by
+    rw [Nat.le_div_iff_mul_le hw,mul_comm];omega
+  ext x
+  rw [band,mem_filter,mem_erase,mem_range,h,firstBand,lastBand,mem_union,mem_Ico,mem_Ico]
+  by_cases hx : x<P
+  · rw [Int.bmod_def,Int.emod_eq_of_lt (by omega) (by omega)];split <;> omega
+  omega
+
+theorem band_disjoint (P W : ℕ) : Disjoint (firstBand P W) (lastBand P W) := by
+  apply disjoint_left.mpr
+  intro x hx hv
+  rw [firstBand,mem_Ico] at hx
+  rw [lastBand,mem_Ico] at hv
+  omega
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+variable {P : ℕ}
+
+theorem dist_half (hP : 0<P) (i a : ℕ) : 2*dist P i a ≤ P := by
+  have h₁ := Int.le_bmod (x:=(i:ℤ)-a) hP
+  have h₂ := Int.bmod_le (x:=(i:ℤ)-a) hP
+  unfold dist center;omega
+
+theorem arc_bound (hP : 0<P) (i a x y : ℕ) :
+    ‖∑ h ∈ Ico x y, e (((i:ℝ)-a)*(h/(P:ℝ)))‖ * dist P i a ≤ P := by
+  let t := ((i:ℝ)-a)/P
+  have he : ∑ h ∈ Ico x y, e (((i:ℝ)-a)*(h/(P:ℝ))) = e (x*t)*G (y-x) t := by
+    rw [sum_Ico_eq_sum_range,G,mul_sum]
+    refine sum_congr rfl fun h _ => ?_
+    rw [← e_add,Nat.cast_add]
+    unfold t
+    congr 1;ring
+  rw [he,_root_.norm_mul,e_norm,one_mul]
+  have ht : t = (↑((i:ℤ)-a):ℝ)/P := by simp [t]
+  rw [ht,G_period hP]
+  let z := center P i a
+  have hd : (dist P i a:ℝ)=|(z:ℝ)| := by
+    unfold dist z
+    rw [← Int.cast_natCast,Int.natCast_natAbs,Int.cast_abs]
+  have hu : 2*|(z:ℝ)/P| ≤ 1 := by
+    rw [abs_div,Nat.abs_cast,← hd,← mul_div_assoc,div_le_iff₀ (by positivity),one_mul]
+    exact_mod_cast dist_half hP i a
+  have hv := G_bound (y-x) hu
+  rw [abs_div,Nat.abs_cast,← hd,← mul_div_assoc,div_le_iff₀ (by positivity),one_mul] at hv
+  exact hv
+
+def amount (W P i a : ℕ) :=
+  ‖∑ h ∈ band P W, e (((i:ℝ)-a)*(h/(P:ℝ)))‖ / (P:ℝ)
+
+theorem amount_nn (W P i a : ℕ) : 0≤amount W P i a := by unfold amount;positivity
+
+theorem amount_all (hP : 0<P) (hw : 0<W) (i a : ℕ) : amount W P i a ≤ 4/(W:ℝ) := by
+  rw [amount,div_le_div_iff₀ (by positivity) (by positivity)]
+  apply le_trans _ (show ((band P W).card:ℝ)*W ≤ 4*P by exact_mod_cast band_size hw P)
+  apply mul_le_mul_of_nonneg_right _ (by positivity)
+  exact (norm_sum_le ..).trans (by simp)
+
+theorem amount_dist (hP : 0<P) (hw : 0<W) (hi : L≤dist P i a) (hl : 0<L) :
+    amount W P i a ≤ 2/(L:ℝ) := by
+  rw [amount,div_le_div_iff₀ (by positivity) (by positivity),band_union hP hw,
+    sum_union (band_disjoint P W)]
+  apply (mul_le_mul (norm_add_le ..) (Nat.cast_le.mpr hi) (by positivity) (by positivity)).trans
+  rw [add_mul,two_mul]
+  exact add_le_add (arc_bound hP i a _ _) (arc_bound hP i a _ _)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+open Wide (sites tone grid height)
+def haul (c n X i W L : ℕ) := ∑ d ∈ roughSet 2 X,
+  ∑ a ∈ nearSet c n d i L, amount W (56*d) i a
+
+theorem haul_start (hw : 0<W) (c n X i : ℕ) :
+    haul c n X i W W ≤ 4/(W:ℝ)*nearCount c n X i W := by
+  rw [haul,nearCount,mul_sum]
+  refine sum_le_sum fun d hd => ?_
+  have hp := (Wide.odd_mem.mp hd).1
+  apply (sum_le_sum (s:=nearSet c n d i W) (fun a _ =>
+    amount_all (show 0<56*d by positivity) hw i a)).trans
+  rw [sum_const,nsmul_eq_mul,mul_comm]
+
+theorem haul_next (hw : 0<W) (hl : 0<L) (c n X i : ℕ) :
+    haul c n X i W (2*L) ≤ haul c n X i W L + 2/(L:ℝ)*nearCount c n X i (2*L) := by
+  rw [haul,haul,nearCount,mul_sum,← sum_add_distrib]
+  refine sum_le_sum fun d hd => ?_
+  have hp := (Wide.odd_mem.mp hd).1
+  have hs : nearSet c n d i L ⊆ nearSet c n d i (2*L) :=
+    fun a ha => mem_filter.mpr ⟨(mem_filter.mp ha).1,lt_of_lt_of_le (mem_filter.mp ha).2 (by omega)⟩
+  rw [← sum_sdiff hs,add_comm]
+  refine add_le_add le_rfl ?_
+  have he := sum_le_sum (s:=nearSet c n d i (2*L) \ nearSet c n d i L)
+    (f:=fun a => amount W (56*d) i a) (g:=fun _ => 2/(L:ℝ)) (fun a ha => by
+      obtain ⟨h,hn⟩ := mem_sdiff.mp ha
+      exact amount_dist (by positivity) hw (le_of_not_gt fun hh =>
+        hn (mem_filter.mpr ⟨(mem_filter.mp h).1,hh⟩)) hl)
+  rw [sum_const,nsmul_eq_mul,mul_comm _ (2/(L:ℝ))] at he
+  exact he.trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (card_le_card sdiff_subset)) (by positivity))
+
+def rate (n X : ℕ) := 8*42^11*rootLight n X
+theorem rate_nn (n X : ℕ) : 0≤rate n X := by
+  have := light_nn n X;unfold rate;positivity
+
+theorem count_by (hy : 8*n+1≤Y^4) (hi : i≤Y) (X c L : ℕ) :
+    nearCount c n X i L ≤ rate n X * (Y+L:ℝ) :=
+  (near_bound hy hi X c L).trans_eq (by unfold rate;ring)
+
+theorem haul_bound (hy : 8*n+1≤Y^4) (hi : i≤Y) (hw : 0<W) (X c k : ℕ) :
+    haul c n X i W (2^k*W) ≤ rate n X *
+      (8*Y/W + 4*((k:ℝ)+1) - 4*Y/(↑(2^k*W:ℕ):ℝ)) := by
+  induction k with
+  | zero =>
+    rw [pow_zero,one_mul]
+    apply (haul_start hw ..).trans
+    apply (mul_le_mul_of_nonneg_left (count_by hy hi X c W) (by positivity : (0:ℝ)≤4/W)).trans_eq
+    push_cast;field_simp;ring
+  | succ k ih =>
+    rw [pow_succ',mul_assoc]
+    have hp : 0<2^k*W := by positivity
+    apply (haul_next hw hp ..).trans
+    apply (add_le_add ih (mul_le_mul_of_nonneg_left (count_by hy hi X c (2*(2^k*W)))
+      (by positivity : (0:ℝ)≤2/↑(2^k*W:ℕ)))).trans_eq
+    push_cast; field_simp; ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+open Wide (sites tone grid height)
+def amp (c n X i W : ℕ) :=
+    ∑ d ∈ roughSet 2 X, ‖tone (fun p => band p W) c n d i‖
+
+theorem amp_le (hx : 28*X<L) (c n i W : ℕ) :
+    amp c n X i W ≤ haul c n X i W L := by
+  apply sum_le_sum
+  intro d hd
+  obtain ⟨hp,hl,_⟩ := Wide.odd_mem.mp hd
+  have he : nearSet c n d i L=sites c n d := by
+    refine filter_true_of_mem (fun a _ => ?_)
+    have := dist_half (by positivity : 0<56*d) i a
+    omega
+  have hh : ‖(chi c d:ℂ)‖=1 := by unfold chi;split <;> norm_num
+  rw [he,Wide.tone,_root_.norm_mul,norm_div,Complex.norm_natCast,hh,one_div,inv_mul_eq_div]
+  simp only [amount,← sum_div]
+  exact div_le_div_of_nonneg_right (norm_sum_le ..) (by positivity)
+
+theorem amp_bound (hy : 8*n+1≤Y^4) (hi : i≤Y) (hw : 0<W) (hx : 28*X<2^k*W) (c : ℕ) :
+    amp c n X i W ≤ rate n X * (8*Y/W + 4*((k:ℝ)+1)) := by
+  apply (amp_le hx ..).trans
+  exact (haul_bound hy hi hw X c k).trans
+    (mul_le_mul_of_nonneg_left (sub_le_self _ (by positivity)) (rate_nn ..))
+
+theorem front_le (n X i : ℕ) :
+    |Wide.front n i X| ≤ amp 1 n X i (grid n) + amp 2 n X i (grid n) := by
+  rw [Wide.front,BoxSum.block,amp,amp,← sum_add_distrib]
+  unfold Wide.rowTerm
+  rw [← sum_filter,show Ioc 0 X = Icc 1 X by ext; simp;omega]
+  apply (abs_sum_le_sum_abs ..).trans
+  refine sum_le_sum fun d hd => ?_
+  exact (Complex.abs_re_le_norm _).trans (norm_add_le ..)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+open Majority (spanT span_upper precision)
+open Wide (grid height)
+open Spectrum (bits)
+
+def ceiling (n : ℕ) := 6144*bits n*grid n
+
+theorem reach (n : ℕ) : 8*n+1≤ceiling n^4 := by
+  have ht := Wide.grid_large n
+  rw [ceiling,show 6144*bits n*grid n = 2*(3072*bits n*grid n) by ring,mul_pow]
+  omega
+
+theorem ceiling_height (n : ℕ) : height n ≤ ceiling n := by
+  have h := Wide.upper4 n
+  exact le_of_not_gt fun he => by
+    have hh := Nat.pow_le_pow_left he.le 4
+    have ht := reach n
+    omega
+
+theorem span_bit (hn : 40000000<n) (hx : X≤2*spanT n) :
+    X ≤ 2^(bits n+1) := by
+  have := span_upper hn
+  have h : 8*n+1≤2^bits n := precision n
+  rw [pow_succ]
+  omega
+
+theorem span_dist (hn : 40000000<n) (hx : X≤2*spanT n) :
+    28*X<2^(bits n+6)*grid n := by
+  have h := span_bit hn hx
+  rw [pow_succ] at h
+  apply lt_of_lt_of_le _ (Nat.le_mul_of_pos_right _ (Wide.grid_pos n))
+  rw [pow_add]
+  have : 0<2^bits n := by positivity
+  omega
+
+theorem amp_scale (n : ℕ) :
+    8*(ceiling n:ℝ)/grid n + 4*((↑(bits n+6:ℕ):ℝ)+1) ≤ 49200*bits n := by
+  have hg := Wide.grid_pos n
+  have hb : 1≤bits n := Nat.succ_pos _
+  have hl : (1:ℝ) ≤ bits n := by exact_mod_cast hb
+  rw [ceiling,Nat.cast_mul,← mul_assoc,mul_div_cancel_right₀ _ (by positivity : (grid n:ℝ)≠0)]
+  push_cast;linarith
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y : ℕ} {u v t z ε : ℝ}
+
+open Majority (spanT)
+open Wide (grid height)
+open Spectrum (bits)
+def cost (n : ℕ) := (4*(Nat.log 2 (bits n):ℝ)+54)^14 * ((bits n:ℝ)+2)^8
+def limit (n : ℕ) := 8*42^11*cost n*(49200*bits n)
+
+theorem cost_nonneg (n : ℕ) : 0≤cost n := by unfold cost;positivity
+theorem limit_nonneg (n : ℕ) : 0≤limit n := by unfold limit cost;positivity
+
+theorem light_cost (hn : 40000000<n) (hw : shallow n (2*spanT n)) (hx : X≤2*spanT n) :
+    rootLight n X ≤ cost n := by
+  have hs : shallow n X := fun p hp hl => hw p hp (hl.trans hx)
+  have hh : har X ≤ (bits n:ℝ)+2 :=
+    ((har_mono (span_bit hn hx)).trans (har_pow _)).trans_eq (by push_cast;ring)
+  exact (light_bound hs).trans (mul_le_mul (pow_le_pow_left₀ (rev_nn _) (rev_bound n) 14)
+    (pow_le_pow_left₀ (by unfold har;positivity) hh 8) (by positivity) (by positivity))
+
+theorem amp_limit (hn : 40000000<n) (hw : shallow n (2*spanT n))
+    (hx : X≤2*spanT n) (hi : i≤height n) (c : ℕ) :
+    amp c n X i (grid n) ≤ limit n := by
+  apply (amp_bound (reach n) (hi.trans (ceiling_height n)) (Wide.grid_pos n) (span_dist hn hx) c).trans
+  exact mul_le_mul (mul_le_mul_of_nonneg_left (light_cost hn hw hx) (by positivity))
+    (amp_scale n) (by positivity) (by have := cost_nonneg n; positivity)
+
+theorem front_limit (hn : 40000000<n) (hw : shallow n (2*spanT n))
+    (hx : X≤2*spanT n) (hi : i≤height n) : |Wide.front n i X| ≤ 2*limit n := by
+  rw [two_mul]
+  exact (front_le ..).trans (add_le_add (amp_limit hn hw hx hi _) (amp_limit hn hw hx hi _))
+
+theorem packet_limit (hn : 40000000<n) (hw : shallow n (2*spanT n))
+    (hx : X≤2*spanT n) (hb : b≤height n) :
+    |(Wide.packet n X a b).re| ≤ (↑(b-a:ℕ):ℝ)*(2*limit n) := by
+  rw [Wide.packet_eq hw hx]
+  exact (abs_sum_le_sum_abs ..).trans ((sum_le_sum fun i hi =>
+    front_limit hn hw hx ((mem_Ico.mp hi).2.le.trans hb)).trans_eq (by
+      rw [sum_const,Nat.card_Ico,nsmul_eq_mul]))
+
+end
+end A262954.Window
+
+namespace A262954.Pack
+open Finset
+open scoped Classical
+section
+variable {s t i j n m d w k X Y Z r H L U K A R : ℕ} {f : ℕ → ℕ}
+
+def coeff (A i : ℕ) := A / 2^(7*i) % 2^7
+
+def stripe (K A j : ℕ) := (A >>> (7*j)) &&& ((2^7-1)*unitSum 28 K)
+
+def checksum (K A : ℕ) :=
+  stripe K A 0 % (2^28-1) + stripe K A 1 % (2^28-1) +
+  stripe K A 2 % (2^28-1) + stripe K A 3 % (2^28-1)
+
+def binary (Y Z H : ℕ) :=
+  series 7 tri Y (Nat.log 2 Y+1) *
+    (series 7 quad Z (Nat.log 2 Z+1) + series 7 plus H (Nat.log 2 H+1))
+
+def join6 (A : ℕ) :=
+  let V := (A >>> 1) ||| (A >>> 2)
+  let B := V ||| (V >>> 2)
+  B ||| (V >>> 4)
+
+def present (U A : ℕ) := (A ||| join6 A) &&& unitSum 7 U
+
+def validate (L U X A : ℕ) :=
+  let V := series 7 fourth X (Nat.log 2 X+1) * present U A
+  let mask := unitSum 7 U-unitSum 7 L
+  (join6 V &&& mask) = mask
+
+end
+end A262954.Pack
+
+namespace A262954.Pack
+open Finset
+open scoped Classical
+section
+variable {s t i j n m d w k X Y Z r H L U K A R : ℕ} {f : ℕ → ℕ}
+
+theorem coeff_next (A i : ℕ) : coeff A (i+1) = coeff (A/128) i := by
+  rw [coeff,coeff,Nat.mul_succ,add_comm (7*i),pow_add,Nat.div_div_eq_div_mul]
+  rfl
+
+theorem carry (K c : ℕ) (f : ℕ → ℕ) (he : A=c+encode 7 K f) :
+    (∑ i ∈ range K, coeff A i) ≤ c+∑ i ∈ range K, f i ∧
+    ((∑ i ∈ range K, coeff A i) = c+∑ i ∈ range K, f i →
+      ∀ i<K, coeff A i = (if i=0 then c else 0)+f i) := by
+  induction K generalizing A c f with
+  | zero => simp
+  | succ K ih =>
+    let g := fun i => f (i+1)
+    have ha : A = (c+f 0)+128*encode 7 K g := by rw [he,encode_step,← add_assoc];rfl
+    have hd : A/128 = (c+f 0)/128 + encode 7 K g := by
+      rw [ha,Nat.add_mul_div_left _ _ (by decide)]
+    have h₀ : coeff A 0 = (c+f 0)%128 := by simp [coeff,ha]
+    obtain ⟨hl,hh⟩ := ih _ g hd
+    rw [sum_range_succ',sum_range_succ']
+    simp_rw [coeff_next]
+    unfold g at hl hh
+    refine ⟨by omega, fun h => ?_⟩
+    have hc : (c+f 0)/128=0 := by omega
+    specialize hh (by omega)
+    rintro (_|i) hi
+    · simp;omega
+    simp [coeff_next,hh i (by omega),hc]
+
+theorem total_digits (he : A=encode 7 K f)
+    (h : (∑ i ∈ range K, f i) ≤ ∑ i ∈ range K, coeff A i) :
+    ∀ i<K, coeff A i = f i := by
+  obtain ⟨hl,hh⟩ := carry K 0 f (show A=0+encode 7 K f by rwa [zero_add])
+  simpa using hh (by omega)
+
+end
+end A262954.Pack
+
+namespace A262954.Pack
+open Finset
+open scoped Classical
+section
+variable {s t i j n m d w k X Y Z r H L U K A R : ℕ} {f : ℕ → ℕ}
+
+theorem pad (hl : K≤U) (w : ℕ) (f : ℕ → ℕ) :
+    encode w K f = encode w U (fun i => if i<K then f i else 0) := by
+  rw [encode,encode]
+  apply sum_subset_zero_on_sdiff (range_mono hl)
+  · intro i hi
+    rw [if_neg (fun hi' => (mem_sdiff.mp hi).2 (mem_range.mpr hi')),mul_zero]
+  intro i hi
+  rw [if_pos (mem_range.mp hi)]
+
+theorem extract (hj : j<w) (hf : ∀ i, f i < 2^w) (K i : ℕ) :
+    (encode w K f).testBit (j+w*i) = if i<K then (f i).testBit j else false := by
+  have hh : ∀ i, (if i<K then f i else 0) < 2^w := by intro i;split;apply hf;positivity
+  rw [pad (show K ≤ K+i+1 by omega), Nat.testBit_add]
+  have hd := digits (w:=w) (show i<K+i+1 by omega) hh
+  have he := congrArg (fun a => a.testBit j) hd
+  simp only [Nat.testBit_mod_two_pow,decide_eq_true hj,Bool.true_and] at he
+  rw [he];split <;> simp
+
+theorem coeff_bit (hj : j<7) (A i : ℕ) :
+    (coeff A i).testBit j = A.testBit (j+7*i) := by
+  rw [coeff,Nat.testBit_mod_two_pow,Nat.testBit_add A,decide_eq_true hj,Bool.true_and]
+
+theorem region (hw : 0<w) (hj : j<w) (hv : t≤w) (K i : ℕ) :
+    ((2^t-1)*unitSum w K).testBit (j+w*i) = (decide (i<K) && decide (j<t)) := by
+  have h : ∀ i : ℕ, (if i<K then 2^t-1 else 0) < 2^w := by
+    have := Nat.pow_le_pow_right (show 0<2 by decide) hv
+    have : 0<(2:ℕ)^w := by positivity
+    intro i;split <;> omega
+  rw [initial hw (le_refl K),extract hj h]
+  split <;> simp_all [Nat.testBit_two_pow_sub_one]
+
+theorem stripe_eq (K A r : ℕ) :
+    stripe K A r = encode 28 K (fun i => coeff A (4*i+r)) := by
+  have hf (i : ℕ) : coeff A (4*i+r)<2^28 :=
+    (Nat.mod_lt _ (by decide : 0<2^7)).trans (by decide)
+  apply Nat.eq_of_testBit_eq
+  intro j
+  let a := j%28
+  let b := j/28
+  have ha : a<28 := Nat.mod_lt _ (by decide)
+  rw [show j=a+28*b from (Nat.mod_add_div j 28).symm, stripe,Nat.testBit_and,
+    Nat.testBit_shiftRight,region (by decide : 0<28) ha (by decide : 7≤28),
+    extract ha hf]
+  by_cases h : b<K
+  · by_cases ht : a<7
+    · rw [if_pos h,coeff_bit ht,decide_eq_true ht,decide_eq_true h,
+        Bool.true_and,Bool.and_true,show 7*r+(a+28*b) = a+7*(4*b+r) by omega]
+    have hn : coeff A (4*b+r)<2^a :=
+      (Nat.mod_lt _ (by decide : 0<2^7)).trans_le (Nat.pow_le_pow_right (by decide) (by omega))
+    simp [h,ht,Nat.testBit_eq_false_of_lt hn]
+  simp [h]
+
+theorem stripe_bound (K A j : ℕ) :
+    stripe K A j % (2^28-1) ≤ ∑ i ∈ range K, coeff A (4*i+j) := by
+  have h : stripe K A j ≡ ∑ i ∈ range K, coeff A (4*i+j) [MOD 2^28-1] := by
+    rw [stripe_eq,encode]
+    apply Nat.ModEq.sum
+    intro i _
+    simpa using ((Nat.modEq_sub (by decide : 1≤2^28)).pow i).mul_right (coeff A (4*i+j))
+  exact (le_of_eq h).trans (Nat.mod_le ..)
+
+theorem quartets (A K : ℕ) :
+    ∑ i ∈ range (4*K), coeff A i =
+    (∑ i ∈ range K, coeff A (4*i+0)) + (∑ i ∈ range K, coeff A (4*i+1)) +
+      (∑ i ∈ range K, coeff A (4*i+2)) + (∑ i ∈ range K, coeff A (4*i+3)) := by
+  induction K with
+  | zero => simp
+  | succ K ih =>
+    rw [Nat.mul_succ,sum_range_add,ih]
+    simp only [sum_range_succ,sum_range_zero]
+    omega
+
+theorem checksum_bound (K A : ℕ) : checksum K A ≤ ∑ i ∈ range (4*K), coeff A i := by
+  rw [checksum,quartets]
+  exact Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (stripe_bound ..) (stripe_bound ..))
+    (stripe_bound ..)) (stripe_bound ..)
+
+end
+end A262954.Pack
+
+namespace A262954.Pack
+open Finset
+open scoped Classical
+section
+variable {s t i j n m d w k X Y Z r H L U K A R : ℕ} {f : ℕ → ℕ}
+
+theorem bin_total (Y Z H : ℕ) : binary Y Z H = total 7 1 Y Z H := by
+  have hx : Monotone fourth := by intro a b hab; unfold fourth;gcongr
+  rw [total,series_eq hx]
+  simp [binary,fourth]
+
+theorem bin_bound (Y Z H K : ℕ) :
+    (∑ i ∈ range K, (hits 1 Y Z H i).card) ≤ Y*(Z+H) := by
+  unfold hits
+  rw [sum_card_fiberwise_eq_card_filter]
+  exact (card_filter_le ..).trans_eq (by simp [Box,Choice])
+
+theorem bin_correct (he : checksum K (binary Y Z H) = Y*(Z+H)) (n : ℕ) :
+    coeff (binary Y Z H) n = (hits 1 Y Z H n).card := by
+  obtain ⟨R,hR,hA⟩ := encoded 7 (4*K+n+1) 1 Y Z H
+  rw [← bin_total] at hA
+  apply total_digits hA _ n (by omega)
+  have ht := (bin_bound Y Z H R).trans (he.ge.trans (checksum_bound K (binary Y Z H)))
+  exact ht.trans (sum_le_sum_of_subset_of_nonneg (range_mono (by omega)) (fun _ _ _ => Nat.zero_le _))
+
+theorem join6_low (h : coeff A n < 2) : (join6 A).testBit (7*n) = false := by
+  have hz (j : ℕ) (hj : 0<j) (hh : j<7) : A.testBit (j+7*n) = false := by
+    rw [← coeff_bit hh]
+    exact Nat.testBit_eq_false_of_lt (h.trans_le (by simpa using Nat.pow_le_pow_right (by decide : 0<2) hj))
+  simp only [join6,Nat.testBit_or,Nat.testBit_shiftRight,← add_assoc]
+  norm_num [hz]
+
+theorem empty_low (h : coeff A n = 0) :
+    (A ||| join6 A).testBit (7*n) = false := by
+  have hh := coeff_bit (by decide : 0<7) A n
+  rw [zero_add,h] at hh
+  rw [Nat.testBit_or,join6_low (by omega),← hh];simp
+
+def flag (A i : ℕ) := if (A ||| join6 A).testBit (7*i) then 1 else (0:ℕ)
+
+theorem flag_le (A i : ℕ) : flag A i ≤ 1 := by unfold flag;split <;> omega
+
+theorem flag_hit (he : checksum K (binary Y Z H) = Y*(Z+H))
+    (hf : flag (binary Y Z H) i = 1) : 0<(hits 1 Y Z H i).card := by
+  by_contra! hl
+  have hh := bin_correct he i
+  simp [flag,empty_low (show coeff (binary Y Z H) i=0 by omega)] at hf
+
+theorem single_bit (j i U : ℕ) (hj : j<7) :
+    (unitSum 7 U).testBit (j+7*i) = (decide (i<U) && decide (j<1)) := by
+  simpa only [pow_one,show 2-1=1 by rfl,one_mul] using
+    region (by decide : 0<7) hj (by decide : 1≤7) U i
+
+theorem pres_eq (U A : ℕ) : present U A = encode 7 U (flag A) := by
+  have hf (i) : flag A i<2^7 := (flag_le A i).trans_lt (by decide)
+  apply Nat.eq_of_testBit_eq
+  intro n
+  let j := n%7
+  let i := n/7
+  have hj : j<7 := Nat.mod_lt _ (by decide)
+  rw [show n=j+7*i from (Nat.mod_add_div n 7).symm,present,Nat.testBit_and,single_bit _ _ _ hj,
+    extract hj hf]
+  by_cases hi : i<U
+  · rw [if_pos hi,decide_eq_true hi,Bool.true_and]
+    by_cases h : j=0
+    · simp only [h,flag,zero_add];split <;> simp_all
+    rw [decide_eq_false (by omega : ¬j<1),Bool.and_false]
+    exact (Nat.testBit_eq_false_of_lt
+      ((flag_le A i).trans_lt (Nat.one_lt_two_pow (by omega : j≠0)))).symm
+  simp [hi]
+
+end
+end A262954.Pack
+
+namespace A262954.Pack
+open Finset
+open scoped Classical
+section
+variable {s t i j n m d w k X Y Z r H L U K A R : ℕ} {f : ℕ → ℕ}
+
+def active (A U : ℕ) := {i ∈ range U | flag A i = 1}
+def cells (X U A : ℕ) := range X ×ˢ active A U
+def addr (p : ℕ × ℕ) := fourth p.1 + p.2
+def fiber (X U A n : ℕ) := {p ∈ cells X U A | addr p = n}
+
+theorem sum_active (A U : ℕ) :
+    present U A = ∑ i ∈ active A U, (2^7)^i := by
+  rw [pres_eq,encode,active,sum_filter]
+  refine sum_congr rfl fun i _ => ?_
+  have := flag_le A i
+  rcases (by omega : flag A i=0 ∨ flag A i=1) with h|h <;> simp [h]
+
+theorem compact_sum (X U A : ℕ) :
+    series 7 fourth X (Nat.log 2 X+1)*present U A =
+    ∑ p ∈ cells X U A, (2^7)^addr p := by
+  have hx : Monotone fourth := by intro a b hab; unfold fourth;gcongr
+  rw [series_eq hx,sum_active,cells,sum_product,sum_mul]
+  exact sum_congr rfl fun i _ => by simp [addr,pow_add,mul_sum]
+
+theorem compact_eq (X U A : ℕ) : ∃ K, U ≤ K ∧
+    series 7 fourth X (Nat.log 2 X+1)*present U A =
+      encode 7 K (fun i => (fiber X U A i).card) := by
+  let S := cells X U A
+  let K := S.sup addr + 1 + U
+  have he : ∀ p ∈ S, addr p ∈ range K := by
+    intro p hp
+    have hh : addr p ≤ S.sup addr := le_sup (f:=addr) hp
+    rw [mem_range]
+    unfold K;omega
+  refine ⟨K,by unfold K;omega,?_⟩
+  rw [compact_sum,encode,← sum_fiberwise_of_maps_to he (fun p => (2^7)^addr p)]
+  refine sum_congr rfl fun i _ => ?_
+  rw [mul_comm,← smul_eq_mul,← sum_const]
+  exact sum_congr rfl fun p hp => by rw [(mem_filter.mp hp).2]
+
+theorem fiber_inj (X U A n : ℕ) : Set.InjOn (fun p : ℕ × ℕ => p.1) ↑(fiber X U A n) := by
+  intro p hp q hq he
+  have hh : fourth p.1 + p.2 = fourth q.1 + q.2 :=
+    (mem_filter.mp hp).2.trans (mem_filter.mp hq).2.symm
+  change p.1=q.1 at he
+  rw [he] at hh
+  exact Prod.ext he (Nat.add_left_cancel hh)
+
+theorem fiber_card (X U A n : ℕ) : (fiber X U A n).card ≤ X := by
+  apply le_trans _ (card_range X).le
+  exact card_le_card_of_injOn Prod.fst (fun p hp => (mem_product.mp (mem_filter.mp hp).1).1)
+    (fiber_inj ..)
+
+theorem addr_good (he : checksum K (binary Y Z H) = Y*(Z+H)) {p : ℕ × ℕ}
+    (h : p ∈ fiber X U (binary Y Z H) n) :
+    ∃ y, OMA.S_oeis_a262954.P n p.1 y := by
+  obtain ⟨hp,hn⟩ := mem_filter.mp h
+  have ht := (mem_filter.mp (mem_product.mp hp).2).2
+  obtain ⟨q,hq⟩ := card_pos.mp (flag_hit he ht)
+  have hv := good q (mem_filter.mp hq).2
+  have hz : q.1.val=0 := by have := q.1.isLt;omega
+  change p.1^4+p.2 = n at hn
+  obtain ⟨hy,z,hz'⟩ := hv
+  rw [hz] at hz'
+  refine ⟨_,hy,z,?_⟩
+  norm_num at hz'
+  omega
+
+theorem fiber_good (he : checksum K (binary Y Z H) = Y*(Z+H))
+    (hh : 2 ≤ (fiber X U (binary Y Z H) n).card) : GoalAt n := by
+  obtain ⟨p,hp,q,hq,hh⟩ := one_lt_card.mp hh
+  obtain ⟨y,hy⟩ := addr_good he hp
+  obtain ⟨v,hv⟩ := addr_good he hq
+  exact ofTwo hy hv (.inl (fun h => hh (fiber_inj _ _ _ _ hp hq h)))
+
+end
+end A262954.Pack
+
+namespace A262954.Pack
+open Finset
+open scoped Classical
+section
+variable {s t i j n m d w k X Y Z r H L U K A R : ℕ} {f : ℕ → ℕ}
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 40000000 in
+theorem checksum100 : checksum 38000000 (binary 12900 8240 2914) = 12900*(8240+2914) := by
+  decide +kernel
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 40000000 in
+theorem valid100 : validate 1000001 100000001 85 (binary 12900 8240 2914) := by
+  unfold validate
+  decide +kernel
+
+end
+end A262954.Pack
+
+namespace A262954.Pack
+open Finset
+open scoped Classical
+section
+variable {s t i j n m d w k X Y Z r H L U K A R : ℕ} {f : ℕ → ℕ}
+
+theorem base_bit (hl : L≤n) (hu : n<U) : (unitSum 7 U-unitSum 7 L).testBit (7*n) = true := by
+  have he : unitSum 7 U-unitSum 7 L =
+      encode 7 U (fun i => if i<L then 0 else 1) := by
+    have hp := initial (by decide : 0<7) (hl.trans hu.le) 1
+    have hk := initial (by decide : 0<7) (le_refl U) 1
+    rw [one_mul] at hp hk
+    rw [hk,hp,encode,encode,encode]
+    symm
+    apply Nat.eq_sub_of_add_eq
+    rw [← sum_add_distrib]
+    exact sum_congr rfl fun i hi => by rw [if_pos (mem_range.mp hi)];split <;> simp
+  rw [he,← zero_add (7*n),extract (by decide : 0<7) (by intro i;split <;> decide)
+    U n,if_pos hu,if_neg hl.not_gt]
+  rfl
+
+theorem validated (hc : validate L U X A) (hl : L≤n) (hu : n<U) (hx : X<128) :
+    2 ≤ (fiber X U A n).card := by
+  obtain ⟨K,hk,he⟩ := compact_eq X U A
+  unfold validate at hc
+  have ht := congrArg (fun x : ℕ => x.testBit (7*n)) hc
+  simp only [Nat.testBit_and,base_bit hl hu,Bool.and_true] at ht
+  by_contra! hh
+  have hd : coeff (series 7 fourth X (Nat.log 2 X+1)*present U A) n < 2 := by
+    rw [he,coeff,digits (hu.trans_le hk) (fun i => (fiber_card X U A i).trans_lt hx)]
+    exact hh
+  rw [join6_low hd] at ht
+  contradiction
+
+theorem million100 (hn : 0<n) (hl : n≤100000000) : GoalAt n := by
+  rcases le_or_gt n 1000000 with h|h
+  · exact small hn h
+  exact fiber_good checksum100 (validated valid100 h (by omega) (by decide))
+
+
+
+end
+end A262954.Pack
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+
+def box (P W h : ℕ) := G W ((h:ℝ)/P)/(W:ℂ)
+
+theorem high_interval (hP : 0<P) (hw : 0<W) :
+    highBand W P = Ico ((2*P-1)/W+1) (P-(2*P-1)/W) := by
+  ext x
+  rw [highBand,band_union hP hw,mem_sdiff,nonzero,mem_erase,mem_range,
+    firstBand,lastBand,mem_union,mem_Ico,mem_Ico,mem_Ico]
+  generalize (2*P-1)/W = l
+  omega
+
+theorem box_small (hP : 0<P) (hw : 0<W) (hh : h ∈ highBand W P) :
+    ‖box P W h‖ ≤ 1/2 :=
+  LowFreq.high_le hw hP (le_of_not_gt (fun he =>
+    (mem_sdiff.mp hh).2 (mem_filter.mpr ⟨(mem_sdiff.mp hh).1,he⟩)))
+
+theorem cut_geo (hP : 0<P) (hh : h ∈ nonzero P) (W : ℕ) :
+    G W ((h:ℝ)/P) = G (W%P) ((h:ℝ)/P) := by
+  have ht : ¬ h ≡ 0 [MOD P] := by
+    obtain ⟨ha,hb⟩ := mem_erase.mp hh
+    simpa [Nat.ModEq,Nat.mod_eq_of_lt (mem_range.mp hb)] using ha
+  have he : e ((h:ℝ)/P) ≠ 1 := by
+    simpa using mt (Wave.e_mod (u:=h) (v:=0) hP).mp ht
+  apply mul_right_cancel₀ (sub_ne_zero.mpr he)
+  unfold G
+  simp_rw [Wave.e_pow]
+  rw [geom_sum_mul,geom_sum_mul,← Wave.e_pow,← Wave.e_pow,← mul_div_assoc,
+    ← mul_div_assoc,← Nat.cast_mul,← Nat.cast_mul]
+  exact congrArg (fun z => z - 1) (Local.psi_eq hP ((Nat.mod_modEq W P).symm.mul_right h))
+
+theorem box_mass (hP : 0<P) (hw : 0<W) :
+    ∑ h ∈ highBand W P, ‖box P W h‖^2 ≤ P/(W:ℝ) := by
+  have hm : ∑ h ∈ range P, ‖G (W%P) ((h:ℝ)/P)‖^2 ≤ (W%P:ℕ)*(P:ℝ) := by
+    have h := Wave.bessel hP (range (W%P)) id 0 (K:=1) (by
+      intro i hi
+      rw [card_le_one_iff]
+      intro a b ha hb
+      obtain ⟨ha,h₁⟩ := mem_filter.mp ha
+      obtain ⟨hb,h₂⟩ := mem_filter.mp hb
+      exact (h₁.symm.trans h₂).eq_of_lt_of_lt ((mem_range.mp ha).trans (Nat.mod_lt W hP))
+        ((mem_range.mp hb).trans (Nat.mod_lt W hP)))
+    simpa [Wave.wave,G,mul_comm] using h
+  have he : highBand W P ⊆ nonzero P := sdiff_subset
+  unfold box
+  simp_rw [norm_div,Complex.norm_natCast,div_pow]
+  rw [← sum_div,sum_congr rfl (fun h hh => by rw [cut_geo hP (he hh)]),
+    div_le_div_iff₀ (by positivity) (by positivity)]
+  have h := (sum_le_sum_of_subset_of_nonneg (he.trans (erase_subset ..))
+    (f:=fun h : ℕ => ‖G (W%P) ((h:ℝ)/P)‖^2) (by intros;positivity)).trans hm
+  exact (mul_le_mul_of_nonneg_right (h.trans (mul_le_mul_of_nonneg_right
+    (Nat.cast_le.mpr (Nat.mod_le W P)) (by positivity))) (by positivity : (0:ℝ)≤W)).trans_eq (by ring)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+
+theorem box_step (hP : 0<P) (hw : 0<W) (h : ℕ) :
+    ‖box P W (h+1) - box P W h‖ ≤ 8*W/(P:ℝ) := by
+  rw [box,box,← sub_div,norm_div,Complex.norm_natCast,div_le_iff₀ (by positivity),mul_comm _ (W:ℝ)]
+  unfold G
+  rw [← sum_sub_distrib]
+  apply LowFreq.range_norm
+  intro i hi
+  apply (Wave.e_lip ..).trans
+  rw [show (i:ℝ)*(↑(h+1:ℕ)/P)-i*(h/(P:ℝ)) = i/(P:ℝ) by push_cast;ring,
+    abs_of_nonneg (by positivity),← mul_div_assoc]
+  have := hi.le
+  gcongr
+
+theorem pow_step {a b : ℂ} (ha : ‖a‖≤u) (hb : ‖b‖≤u) (j : ℕ) :
+    ‖a^(j+1)-b^(j+1)‖ ≤ ‖a-b‖ * (j+1:ℝ) * u^j := by
+  have hu := (norm_nonneg _).trans ha
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [show a^(j+1+1)-b^(j+1+1)=(a^(j+1)-b^(j+1))*a + b^(j+1)*(a-b) by ring]
+    apply (norm_add_le ..).trans
+    rw [_root_.norm_mul,_root_.norm_mul,norm_pow]
+    apply (add_le_add (mul_le_mul ih ha (norm_nonneg _) (by positivity))
+      (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) hb _) (norm_nonneg _))).trans_eq
+    push_cast;ring
+
+def loss (k : ℕ) := 64*(k:ℝ)*(1/2:ℝ)^k
+theorem loss_nn (k : ℕ) : 0≤loss k := by unfold loss; positivity
+
+theorem box_var (hP : 0<P) (hw : 0<W) (hk : 3≤k)
+    (h₁ : h ∈ highBand W P) (h₂ : h+1 ∈ highBand W P) :
+    ‖box P W (h+1)^k - box P W h^k‖ ≤
+      loss k*(W/(P:ℝ))*(‖box P W (h+1)‖^2+‖box P W h‖^2) := by
+  let a := box P W (h+1)
+  let b := box P W h
+  let m := max ‖a‖ ‖b‖
+  have hm : m ≤ 1/2 := max_le (box_small hP hw h₂) (box_small hP hw h₁)
+  have hm' : 0 ≤ m := (norm_nonneg a).trans (le_max_left ..)
+  have he : m^2 ≤ ‖a‖^2+‖b‖^2 := by
+    unfold m
+    rcases le_total ‖a‖ ‖b‖ with h|h
+    · rw [max_eq_right h]; exact le_add_of_nonneg_left (by positivity)
+    rw [max_eq_left h];exact le_add_of_nonneg_right (by positivity)
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hk
+  rw [show 3+j=j+2+1 by omega]
+  apply (pow_step (a:=a) (b:=b) (le_max_left ..) (le_max_right ..) (j+2)).trans
+  rw [pow_add]
+  apply (mul_le_mul (mul_le_mul_of_nonneg_right (box_step hP hw h) (by positivity))
+    (mul_le_mul (pow_le_pow_left₀ hm' hm j) he (by positivity) (by positivity))
+    (by positivity) (by positivity)).trans_eq
+  unfold loss a b
+  push_cast;ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+
+theorem parts (f g : ℕ → ℂ) (h : x≤y) :
+    (∑ i ∈ Ico x (y+1), f i*g i) = f y*(∑ i ∈ Ico x (y+1), g i) -
+       ∑ i ∈ Ico x y, (f (i+1)-f i)*(∑ j ∈ Ico x (i+1),g j) := by
+  induction y, h using Nat.le_induction with
+  | base => simp
+  | succ y h ih =>
+    rw [sum_Ico_succ_top (h.trans (Nat.le_succ y)),ih,
+      sum_Ico_succ_top (f:=g) (h.trans (Nat.le_succ y)),
+      sum_Ico_succ_top (f:=fun i => (f (i+1)-f i)*(∑ j ∈ Ico x (i+1),g j)) h]
+    ring
+
+theorem parts_le (f g : ℕ → ℂ) (h : x≤y) (ht : 0≤t)
+    (hg : ∀ z, ‖∑ i ∈ Ico x z, g i‖ * t ≤ u) :
+    ‖∑ i ∈ Ico x (y+1), f i*g i‖ * t ≤
+       (‖f y‖ + ∑ i ∈ Ico x y, ‖f (i+1)-f i‖)*u := by
+  rw [parts f g h]
+  apply (mul_le_mul_of_nonneg_right ((norm_sub_le ..).trans
+    (add_le_add le_rfl (norm_sum_le ..))) ht).trans
+  rw [_root_.norm_mul,add_mul,add_mul, mul_assoc,sum_mul,sum_mul]
+  refine add_le_add (mul_le_mul_of_nonneg_left (hg _) (norm_nonneg _)) (sum_le_sum ?_)
+  intro i hi
+  rw [_root_.norm_mul,mul_assoc]
+  exact mul_le_mul_of_nonneg_left (hg _) (norm_nonneg _)
+
+theorem box_total (hP : 0<P) (hw : 0<W) (hk : 3≤k)
+    (h : Ico x (y+1) ⊆ highBand W P) :
+    ∑ i ∈ Ico x y, ‖box P W (i+1)^k - box P W i^k‖ ≤ 2*loss k := by
+  have h₁ : Ico x y ⊆ highBand W P := (Ico_subset_Ico le_rfl (Nat.le_succ _)).trans h
+  have h₂ (i) (hi : i ∈ Ico x y) : i+1 ∈ highBand W P := by
+    obtain ⟨a,b⟩ := mem_Ico.mp hi
+    exact h (mem_Ico.mpr ⟨by omega,by omega⟩)
+  have he (f : ℕ → ℕ) (hf : ∀ i ∈ Ico x y, f i ∈ highBand W P) (hg : Function.Injective f) :
+      ∑ i ∈ Ico x y, ‖box P W (f i)‖^2 ≤ P/(W:ℝ) := by
+    rw [← sum_image (g:=f) (hg.injOn (s:=Ico x y)) (f:=fun i => ‖box P W i‖^2)]
+    exact (sum_le_sum_of_subset_of_nonneg (image_subset_iff.mpr hf) (by intros; positivity)).trans
+      (box_mass hP hw)
+  apply (sum_le_sum (s:=Ico x y) fun i hi => box_var hP hw hk (h₁ hi) (h₂ i hi)).trans
+  rw [← mul_sum,sum_add_distrib]
+  apply (mul_le_mul_of_nonneg_left (add_le_add (he _ h₂ Nat.succ_injective)
+    (he id (fun i hi => h₁ hi) Function.injective_id))
+    (mul_nonneg (loss_nn _) (by positivity))).trans_eq
+  field_simp
+  <;> ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+
+def fee (k : ℕ) := 128*((k:ℝ)+1)*(1/2:ℝ)^k
+theorem fee_nn (k : ℕ) : 0≤fee k := by unfold fee; positivity
+
+def trail (P W k i a : ℕ) :=
+   ∑ h ∈ highBand W P, box P W h^k * e (((i:ℝ)-a)*(h/(P:ℝ)))
+
+theorem trail_arc (hP : 0<P) (hw : 0<W) (hk : 3≤k) (i a : ℕ) :
+    ‖trail P W k i a‖ * dist P i a ≤ fee k*P := by
+  rcases (highBand W P).eq_empty_or_nonempty with hh|hh
+  · simpa [trail,hh] using mul_nonneg (fee_nn k) (Nat.cast_nonneg (α:=ℝ) P)
+  have he := high_interval hP hw
+  generalize (2*P-1)/W+1=x at he
+  generalize P-(2*P-1)/W=z at he
+  rw [he] at hh
+  obtain ⟨w,hwz⟩ := hh
+  obtain ⟨hw₁,hw₂⟩ := mem_Ico.mp hwz
+  obtain ⟨y,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : z≠0)
+  have hl : x≤y := by omega
+  have ht := box_total hP hw hk he.symm.subset
+  have hb := box_small hP hw (h:=y) (he.symm.subset (mem_Ico.mpr ⟨hl,Nat.lt_succ_self _⟩))
+  rw [trail,he]
+  apply (parts_le (fun h => box P W h ^ k) (fun h => e (((i:ℝ)-a)*(h/(P:ℝ))))
+    hl (Nat.cast_nonneg _) (arc_bound hP i a x)).trans
+  refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
+  rw [norm_pow]
+  apply (add_le_add (pow_le_pow_left₀ (norm_nonneg _) hb k) ht).trans
+  unfold fee loss
+  linarith only [show (0:ℝ)≤(1/2:ℝ)^k by positivity]
+
+theorem trail_small (hP : 0<P) (hw : 0<W) (hk : 3≤k) (i a : ℕ) :
+    ‖trail P W k i a‖ ≤ fee k*(P/(W:ℝ)) := by
+  apply (norm_sum_le ..).trans
+  apply le_trans _ (mul_le_mul_of_nonneg_left (box_mass hP hw) (fee_nn k))
+  rw [mul_sum]
+  apply sum_le_sum
+  intro h hh
+  rw [_root_.norm_mul,e_norm,mul_one,norm_pow]
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le (by omega : 2≤k)
+  rw [pow_add,mul_comm]
+  refine mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (norm_nonneg _) (box_small hP hw hh) j).trans
+    ?_) (by positivity)
+  unfold fee
+  rw [pow_add,← mul_assoc]
+  apply le_mul_of_one_le_left (by positivity)
+  push_cast
+  linarith [Nat.cast_nonneg (α:=ℝ) j]
+
+def kernelCap (W P i a : ℕ) := if dist P i a = 0 then 4/(W:ℝ)
+    else min (4/(W:ℝ)) (2/(dist P i a:ℝ))
+
+theorem cap_nn (W P i a : ℕ) : 0≤kernelCap W P i a := by
+  unfold kernelCap; split <;> positivity
+
+theorem trail_bound (hP : 0<P) (hw : 0<W) (hk : 3≤k) (i a : ℕ) :
+    ‖trail P W k i a‖ ≤ fee k*kernelCap W P i a*P := by
+  have hh := fee_nn k
+  have he : ‖trail P W k i a‖ ≤ fee k*(4/(W:ℝ))*P := by
+    apply (trail_small hP hw hk i a).trans
+    rw [mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ hh
+    field_simp; linarith
+  unfold kernelCap
+  split
+  · exact he
+  rename_i hd
+  rw [mul_min_of_nonneg _ _ hh, min_mul_of_nonneg _ _ (by positivity)]
+  refine le_min he ?_
+  have hx : 0<(dist P i a:ℝ) := by positivity
+  rw [← mul_div_assoc,div_mul_eq_mul_div,le_div_iff₀ hx]
+  apply (trail_arc hP hw hk i a).trans
+  nlinarith [mul_nonneg hh (Nat.cast_nonneg (α:=ℝ) P)]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (single_coord shifted_coord coord_shift)
+variable {f : ℕ → ℝ}
+
+theorem drop_pow (hH : 0<H) (hs : s≤W) (hj : 8*j*W≤H) (n : ℕ) :
+    Poly n H (j-1) (2*j*(W/(H:ℝ))) (fun i => coord n H (s+i)^j - coord n H i^j) := by
+  induction j with
+  | zero =>
+    simp only [pow_zero,sub_self,Nat.cast_zero,mul_zero,zero_mul]
+    exact Majority.Poly.const (by simp)
+  | succ j ih =>
+    have hk : 8*j*W ≤ H := le_trans
+      (Nat.mul_le_mul_right W (Nat.mul_le_mul_left 8 (Nat.le_succ _))) hj
+    by_cases hj' : j=0
+    · subst j
+      simp only [Nat.zero_add,pow_one,coord_shift,add_sub_cancel_left]
+      apply Majority.Poly.const
+      rw [abs_of_nonneg (by positivity)]
+      push_cast
+      linarith [show s/(H:ℝ) ≤ W/(H:ℝ) by gcongr,show (0:ℝ)≤W/(H:ℝ) by positivity]
+    have he (i) : coord n H (s+i)^(j+1) - coord n H i^(j+1) =
+        (coord n H (s+i)^j - coord n H i^j)*coord n H (s+i) +
+          s/(H:ℝ)*coord n H i^j := by rw [coord_shift];ring
+    simp_rw [he]
+    have ha := (ih hk).mul (shifted_coord n H s)
+    have hb := (Majority.Poly.single (n:=n) (H:=H) j (s/(H:ℝ))).up (le_refl j)
+      (abs_of_nonneg (by positivity)).le
+    have ha' := ha.up (show j-1+1 ≤ j by omega) (le_refl _)
+    apply (ha'.add hb).up (by omega)
+    have hh : (8:ℝ)*j*(W/(H:ℝ)) ≤ 1 := by
+      rw [← mul_div_assoc,div_le_one (by positivity)]
+      exact_mod_cast hk
+    have hw : s/(H:ℝ) ≤ W/(H:ℝ) := by gcongr
+    push_cast
+    nlinarith only [hw,mul_le_mul_of_nonneg_right hh (show 0≤ s/(H:ℝ) by positivity),
+      show (0:ℝ)≤ s/(H:ℝ) by positivity]
+
+theorem drop_poly (hf : Poly n H j u f) (hH : 0<H) (hs : s≤W) (hj : 8*j*W≤H) :
+    Poly n H (j-1) (u/4) (fun i => f (s+i)-f i) := by
+  induction hf with
+  | single k a =>
+    simp_rw [← mul_sub]
+    have he := (Majority.Poly.const (n:=n) (H:=H) (j:=0) (le_refl |a|)).mul (drop_pow hH hs hj n)
+    apply he.up (by omega)
+    have hh : (2:ℝ)*k*(W/(H:ℝ)) ≤ 1/4 := by
+      rw [← mul_div_assoc,div_le_div_iff₀ (by positivity) (by norm_num)]
+      linarith only [show (8:ℝ)*k*W ≤ H by exact_mod_cast hj]
+    exact (mul_le_mul_of_nonneg_left hh (abs_nonneg _)).trans_eq (by ring)
+  | @add f g k u v _ _ ih ig =>
+    simp_rw [add_sub_add_comm (f _) (g _),add_div]
+    exact (ih hj).add (ig hj)
+  | up _ h₁ h₂ ih =>
+    exact (ih ((Nat.mul_le_mul_right W (Nat.mul_le_mul_left 8 h₁)).trans hj)).up (by omega)
+      (div_le_div_of_nonneg_right h₂ (by norm_num))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+
+theorem kernelCap_all (_ : 0<P) (_ : 0<W) (i a : ℕ) :
+    kernelCap W P i a ≤ 4/(W:ℝ) := by
+  unfold kernelCap
+  split
+  · exact le_rfl
+  exact min_le_left .. 
+
+theorem kernelCap_dist (_ : 0<P) (_ : 0<W) (hi : L≤dist P i a) (hl : 0<L) :
+    kernelCap W P i a ≤ 2/(L:ℝ) := by
+  rw [kernelCap,if_neg (by omega)]
+  exact (min_le_right ..).trans (by gcongr)
+def collect (c n X i W L : ℕ) := ∑ d ∈ roughSet 2 X,
+  ∑ a ∈ nearSet c n d i L, kernelCap W (56*d) i a
+
+theorem collect_start (hw : 0<W) (c n X i : ℕ) :
+    collect c n X i W W ≤ 4/(W:ℝ)*nearCount c n X i W := by
+  rw [collect,nearCount,mul_sum]
+  refine sum_le_sum fun d hd => ?_
+  have hp := (Wide.odd_mem.mp hd).1
+  apply (sum_le_sum (s:=nearSet c n d i W) (fun a _ =>
+    kernelCap_all (show 0<56*d by positivity) hw i a)).trans
+  rw [sum_const,nsmul_eq_mul,mul_comm]
+
+theorem collect_next (hw : 0<W) (hl : 0<L) (c n X i : ℕ) :
+    collect c n X i W (2*L) ≤ collect c n X i W L + 2/(L:ℝ)*nearCount c n X i (2*L) := by
+  rw [collect,collect,nearCount,mul_sum,← sum_add_distrib]
+  refine sum_le_sum fun d hd => ?_
+  have hp := (Wide.odd_mem.mp hd).1
+  have hs : nearSet c n d i L ⊆ nearSet c n d i (2*L) :=
+    fun a ha => mem_filter.mpr ⟨(mem_filter.mp ha).1,lt_of_lt_of_le (mem_filter.mp ha).2 (by omega)⟩
+  rw [← sum_sdiff hs,add_comm]
+  refine add_le_add le_rfl ?_
+  have he := sum_le_sum (s:=nearSet c n d i (2*L) \ nearSet c n d i L)
+    (f:=fun a => kernelCap W (56*d) i a) (g:=fun _ => 2/(L:ℝ)) (fun a ha => by
+      obtain ⟨h,hn⟩ := mem_sdiff.mp ha
+      exact kernelCap_dist (by positivity) hw (le_of_not_gt fun hh =>
+        hn (mem_filter.mpr ⟨(mem_filter.mp h).1,hh⟩)) hl)
+  rw [sum_const,nsmul_eq_mul,mul_comm _ (2/(L:ℝ))] at he
+  exact he.trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (card_le_card sdiff_subset)) (by positivity))
+
+theorem collect_bound (hy : 8*n+1≤Y^4) (hi : i≤Y) (hw : 0<W) (X c k : ℕ) :
+    collect c n X i W (2^k*W) ≤ rate n X *
+      (8*Y/W + 4*((k:ℝ)+1) - 4*Y/(↑(2^k*W:ℕ):ℝ)) := by
+  induction k with
+  | zero =>
+    rw [pow_zero,one_mul]
+    apply (collect_start hw ..).trans
+    apply (mul_le_mul_of_nonneg_left (count_by hy hi X c W) (by positivity : (0:ℝ)≤4/W)).trans_eq
+    push_cast;field_simp;ring
+  | succ k ih =>
+    rw [pow_succ',mul_assoc]
+    have hp : 0<2^k*W := by positivity
+    apply (collect_next hw hp ..).trans
+    apply (add_le_add ih (mul_le_mul_of_nonneg_left (count_by hy hi X c (2*(2^k*W)))
+      (by positivity : (0:ℝ)≤2/↑(2^k*W:ℕ)))).trans_eq
+    push_cast; field_simp; ring
+
+def poolCap (c n X i W : ℕ) := ∑ d ∈ roughSet 2 X,
+  ∑ a ∈ sites c n d, kernelCap W (56*d) i a
+
+theorem pool_eq (hx : 28*X<L) (c n i W : ℕ) :
+    poolCap c n X i W = collect c n X i W L := by
+  apply sum_congr rfl
+  intro d hd
+  obtain ⟨hp,hl,_⟩ := Wide.odd_mem.mp hd
+  have he : nearSet c n d i L=sites c n d := by
+    refine filter_true_of_mem (fun a _ => ?_)
+    have := dist_half (by positivity : 0<56*d) i a
+    omega
+  rw [he]
+
+theorem pool_bound (hn : 40000000<n) (hs : shallow n (2*Majority.spanT n))
+    (hx : X≤2*Majority.spanT n) (hi : i ≤ height n) (hw : grid n ≤ W) (c : ℕ) :
+    poolCap c n X i W ≤ limit n := by
+  have hp := (Wide.grid_pos n).trans hw
+  rw [pool_eq ((span_dist hn hx).trans_le (Nat.mul_le_mul_left _ hw))]
+  apply ((collect_bound (reach n) (hi.trans (ceiling_height n)) hp X c (Spectrum.bits n+6)).trans
+    (mul_le_mul_of_nonneg_left (sub_le_self _ (by positivity)) (rate_nn ..))).trans
+  refine mul_le_mul (mul_le_mul_of_nonneg_left (light_cost hn hs hx) (by positivity : 0≤(8:ℝ)*42^11))
+    ?_ (by positivity) (by have := cost_nonneg n; positivity)
+  · apply le_trans _ (amp_scale n)
+    exact add_le_add (by have := Wide.grid_pos n;gcongr) le_rfl
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+
+def pay (W P a A : ℕ) : ℕ → ℕ → ℝ
+  | 0, b => ∑ i ∈ range A, kernelCap W P (b+i) a
+  | q+1,b => pay W P a A q b / 2 +
+     (∑ s ∈ range W, pay W P a A q (b+s))/(4*W)
+
+theorem pay_nn (W P a A q b : ℕ) : 0 ≤ pay W P a A q b := by
+  induction q generalizing b with
+  | zero => exact sum_nonneg fun _ _ => cap_nn ..
+  | succ q ih =>
+    rw [pay]
+    exact add_nonneg (by have := ih b;positivity)
+      (div_nonneg (sum_nonneg fun _ _ => ih _) (by positivity))
+
+def paid (W c n X A q b : ℕ) := ∑ d ∈ roughSet 2 X,
+    ∑ a ∈ sites c n d, pay W (56*d) a A q b
+
+theorem paid_zero (W c n X A b : ℕ) :
+    paid W c n X A 0 b = ∑ i ∈ range A, poolCap c n X (b+i) W := by
+  simp only [paid,pay,poolCap]
+  rw [sum_comm (s:=range A)]
+  exact sum_congr rfl fun d _ => sum_comm
+
+theorem paid_succ (W c n X A q b : ℕ) :
+    paid W c n X A (q+1) b = paid W c n X A q b / 2 +
+     (∑ s ∈ range W, paid W c n X A q (b+s))/(4*W) := by
+  simp only [paid,pay,sum_add_distrib,← sum_div]
+  rw [sum_comm (s:=range W)]
+  congr 2
+  exact sum_congr rfl fun d _ => sum_comm
+
+theorem paid_bound (hn : 40000000<n) (hs : shallow n (2*Majority.spanT n))
+    (hx : X≤2*Majority.spanT n) (hw : grid n ≤ W) (ha : b+A+q*W≤height n) (c : ℕ) :
+    paid W c n X A q b ≤ A*limit n*(3/4:ℝ)^q := by
+  have hp : 0<W := (Wide.grid_pos n).trans hw
+  induction q generalizing b with
+  | zero =>
+    rw [paid_zero,pow_zero,mul_one]
+    apply (sum_le_sum (s:=range A) fun i hi => pool_bound (i:=b+i) hn hs hx
+      (by have := mem_range.mp hi;omega) hw c).trans_eq
+    simp
+  | succ q ih =>
+    rw [Nat.succ_mul] at ha
+    rw [paid_succ]
+    have h := sum_le_sum (s:=range W) fun s hs => ih (b:=b+s) (by have := mem_range.mp hs;omega)
+    rw [sum_const,card_range,nsmul_eq_mul] at h
+    apply (add_le_add (div_le_div_of_nonneg_right (ih (by omega)) (by norm_num))
+      (div_le_div_of_nonneg_right h (by positivity))).trans_eq
+    rw [pow_succ]
+    field_simp
+    <;> ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+
+variable {f : ℕ → ℝ}
+
+def bundle (P W a A q k b h : ℕ) (f : ℕ → ℝ) :=
+    box P W h^k * e (((b:ℝ)-a)*(h/(P:ℝ))) * smear W A q (Majority.wave f (h/(P:ℝ))) 0
+
+def weave (P W a A q k b : ℕ) (f : ℕ → ℝ) :=
+    ∑ h ∈ highBand W P, bundle P W a A q k b h f
+
+theorem weave_zero (P W a A k b : ℕ) (f : ℕ → ℝ) :
+    weave P W a A 0 k b f = ∑ i ∈ range A, (f i:ℂ)*trail P W k (b+i) a := by
+  simp only [weave,bundle,smear,zero_add,Majority.wave,trail,mul_sum]
+  rw [sum_comm]
+  refine sum_congr rfl fun i _ => sum_congr rfl fun h _ => ?_
+  rw [Nat.cast_add,show ((b:ℝ)+i-a)*(h/(P:ℝ))=((b:ℝ)-a)*(h/(P:ℝ))+(i:ℝ)*(h/(P:ℝ)) by ring,
+    e_add];ring
+
+theorem sm_step (W A q : ℕ) (f : ℕ → ℝ) (t : ℝ) :
+    smear W A (q+1) (Majority.wave f t) 0 =
+        G W t / W * smear W A q (Majority.wave f t) 0 +
+        (∑ s ∈ range W, e (s*t)*smear W A q (Majority.wave (fun i => f (s+i)-f i) t) 0)/W := by
+  rw [smear]
+  simp only [zero_add]
+  rw [sum_congr rfl (fun s _ => Majority.split_shift W A q s f t),sum_add_distrib,← sum_mul,add_div]
+  unfold G
+  ring
+
+theorem bundle_step (P W a A q k b h : ℕ) (f : ℕ → ℝ) :
+    bundle P W a A (q+1) k b h f = bundle P W a A q (k+1) b h f +
+     (∑ s ∈ range W, bundle P W a A q k (b+s) h (fun i => f (s+i)-f i))/W := by
+  unfold bundle
+  rw [sm_step,mul_add,← mul_div_assoc _ _ (W:ℂ),mul_sum]
+  congr 1
+  · rw [pow_succ,box];ring
+  congr 1
+  refine sum_congr rfl fun s _ => ?_
+  rw [Nat.cast_add,show ((b:ℝ)+s-a)*(h/(P:ℝ))=((b:ℝ)-a)*(h/(P:ℝ))+(s:ℝ)*(h/(P:ℝ)) by ring,
+    e_add];ring
+
+theorem weave_succ (P W a A q k b : ℕ) (f : ℕ → ℝ) :
+    weave P W a A (q+1) k b f = weave P W a A q (k+1) b f +
+     (∑ s ∈ range W, weave P W a A q k (b+s) (fun i => f (s+i)-f i))/W := by
+  simp only [weave,bundle_step,sum_add_distrib,← sum_div]
+  rw [sum_comm (s:=range W)]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+
+variable {f : ℕ → ℝ}
+theorem constant_poly (hf : Poly n H j u f) (hj : j=0) (x y : ℕ) : f x=f y := by
+  induction hf with
+  | single => simp [hj]
+  | add _ _ h₁ h₂ => exact congrArg₂ (·+·) (h₁ hj) (h₂ hj)
+  | up _ _ _ ih => exact ih (by omega)
+
+theorem weave_nil (P W a A q k b : ℕ) : weave P W a A q k b (fun _ => 0) = 0 := by
+  induction q generalizing b k with
+  | zero => simp [weave_zero]
+  | succ q ih => simp [weave_succ,ih]
+
+def priceTag (r k : ℕ) := 128*((r:ℝ)+1)*(1/2:ℝ)^k
+
+theorem priceTag_nn (r k : ℕ) : 0 ≤ priceTag r k := by unfold priceTag;positivity
+
+theorem weave_bound (hf : Poly n H j u f) (hP : 0<P) (hw : 0<W)
+    (hH : 0<H) (hj : 8*j*W≤H) (ha : A≤H) (hr : k+q≤r) (hq : j+3≤k+q) (a b : ℕ) :
+    ‖weave P W a A q k b f‖ ≤ priceTag r k * u * P * pay W P a A q b := by
+  induction q generalizing b j k u f with
+  | zero =>
+    rw [weave_zero,pay,mul_sum]
+    apply (norm_sum_le ..).trans
+    refine sum_le_sum fun i hi => ?_
+    rw [_root_.norm_mul,Complex.norm_real,Real.norm_eq_abs]
+    have hp : fee k ≤ priceTag r k := by
+      unfold fee priceTag
+      have : k≤r := by omega
+      gcongr
+    have hc := cap_nn W P (b+i) a
+    apply (mul_le_mul (hf.le ((mem_range.mp hi).trans_le ha))
+      (trail_bound hP hw (show 3≤k by omega) (b+i) a) (norm_nonneg _) hf.nn).trans
+    exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+       (mul_le_mul_of_nonneg_right hp hc) (Nat.cast_nonneg _)) hf.nn).trans_eq (by ring)
+
+  | succ q ih =>
+    have h₁ := ih (k:=k+1) hf hj (by omega) (by omega) b
+    have h₂ := sum_le_sum (s:=range W)
+      (f:=fun s => ‖weave P W a A q k (b+s) (fun i => f (s+i)-f i)‖)
+      (g:=fun s => priceTag r k*(u/4)*P*pay W P a A q (b+s)) (by
+        intro s hs
+        rcases eq_or_ne j 0 with h|h
+        · have he : (fun i => f (s+i)-f i) = fun _ => 0 := by
+            funext i
+            rw [constant_poly hf h _ i,sub_self]
+          have := hf.nn
+          have := pay_nn W P a A q (b+s)
+          have := priceTag_nn r k
+          rw [he,weave_nil,norm_zero];positivity
+        exact ih (k:=k) (drop_poly hf hH (mem_range.mp hs).le hj)
+          ((Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.sub_le j 1))).trans hj)
+          (by omega) (by omega) (b+s))
+    rw [← mul_sum] at h₂
+    rw [weave_succ,pay]
+    apply (norm_add_le ..).trans
+    rw [norm_div,Complex.norm_natCast]
+    apply (add_le_add h₁ (div_le_div_of_nonneg_right ((norm_sum_le ..).trans h₂)
+      (Nat.cast_nonneg _))).trans_eq
+    unfold priceTag
+    rw [pow_succ]
+    ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+
+theorem weave_as (P W a A q : ℕ) (f : ℕ → ℝ) :
+    weave P W a A q 0 0 f = smear W A q (fun i => (f i:ℂ)*
+      ∑ h ∈ highBand W P, e (((i:ℝ)-a)*(h/(P:ℝ)))) 0 := by
+  simp only [weave,bundle,pow_zero,one_mul,Nat.cast_zero,zero_sub,mul_sum,smear_sum]
+  refine sum_congr rfl fun h _ => ?_
+  rw [← smear_mul]
+  congr 2
+  funext i
+  rw [Majority.wave,sub_eq_neg_add,add_mul,e_add,mul_left_comm]
+
+theorem wrap_eq (c n H T d m W A q : ℕ) (f : ℕ → ℝ) :
+    smear W A q (mask f (chan (highBand W) c n H T m d)) 0 =
+    (chi c d:ℂ)/(56*d:ℕ) * ∑ a ∈ sites c n d,
+      weave (56*d) W a A q 0 0 (fun i => f i*panel n H T m d i) := by
+  simp_rw [weave_as,← smear_sum]
+  rw [← smear_mul]
+  congr 2
+  funext i
+  rw [mask,chan,Wide.tone,← mul_sum,Complex.ofReal_mul]
+  ring
+
+theorem wrap_bound (g : Data n H T) (hf : Poly 1 H j u f) (hw : 0<W) (hd : 0<d)
+    (hH : 0<H) (hj : 8*(j+4*N m)*W ≤ H) (ha : A≤H) (hq : j+4*N m+3≤q) (c : ℕ) :
+    ‖smear W A q (mask f (chan (highBand W) c n H T m d)) 0‖ ≤
+      priceTag q 0 * (u*Majority.price m) * ∑ a ∈ sites c n d, pay W (56*d) a A q 0 := by
+  have hb : ‖(chi c d:ℂ)‖ = 1 := by unfold chi;split <;> norm_num
+  rw [wrap_eq,_root_.norm_mul,norm_div,hb,Complex.norm_natCast,one_div,
+    inv_mul_le_iff₀ (by positivity),mul_sum,mul_sum]
+  apply (norm_sum_le ..).trans
+  refine sum_le_sum fun a _ => ?_
+  apply (weave_bound (k:=0) (q:=q) (r:=q) (hf.mul (Wide.poly_panel g d m))
+    (by positivity : 0<56*d) hw hH hj ha (by omega) (by omega) a 0).trans_eq
+  ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+
+def boxCharge (n m q A : ℕ) := priceTag q 0 * Majority.price m * (A * limit n * (3/4:ℝ)^q)
+
+theorem discard (hn : 40000000<n) (hs : shallow n (2*spanT n)) (hf : Poly 1 (height n) j u f)
+    (hw : grid n ≤ W) (hj : 8*(j+4*N m)*W ≤ height n)
+    (ha : A+q*W ≤ height n) (hq : j+4*N m+3≤q) (c : ℕ) :
+    ‖smear W A q (mask f (layer (highBand W) c n (height n) (spanT n) m)) 0‖ ≤
+      u*boxCharge n m q A := by
+  have hH : 0<height n := by have := Wide.height_pos hn;omega
+  have hh : 0<W := (Wide.grid_pos n).trans hw
+  have he : mask f (layer (highBand W) c n (height n) (spanT n) m) =
+      (fun i => ∑ d ∈ roughSet 2 (2*spanT n),
+        mask f (chan (highBand W) c n (height n) (spanT n) m d) i) := by
+    funext i
+    simp only [mask,Wide.layer,mul_sum]
+  rw [he,smear_sum]
+  apply (norm_sum_le ..).trans
+  apply (sum_le_sum (s:=roughSet 2 (2*spanT n)) fun d hd =>
+    wrap_bound (Wide.setup hn) hf hh (Wide.odd_mem.mp hd).1 hH hj
+      (show A≤height n by omega) hq c).trans
+  rw [← mul_sum]
+  have := priceTag_nn q 0
+  have := hf.nn
+  have hh' : 0≤Majority.price m := by unfold Majority.price;positivity
+  apply (mul_le_mul_of_nonneg_left (paid_bound hn hs le_rfl hw (by simpa using ha :
+    0+A+q*W ≤ height n) c) (by positivity : 0≤priceTag q 0 * (u*Majority.price m))).trans_eq
+  unfold boxCharge;ring
+
+theorem four_height (hn : 40000000<n) :
+    8*n+1≤(4*height n)^4 ∧ 4*height n≤2*spanT n := by
+  have hl : n < (2*height n)^4 := by
+    rw [show (4:ℕ)=2*2 by rfl,pow_mul,Nat.sqrt_lt'.symm,Nat.sqrt_lt'.symm]
+    have := Wide.height_pos hn
+    unfold height at *;omega
+  have ht := (Wide.setup hn).upper
+  have hh := Wide.upper4 n
+  have hp : height n^2 ≤ height n^4 := Nat.pow_le_pow_right
+    (by have := Wide.height_pos hn;omega) (by decide)
+  rw [mul_pow] at hl ⊢
+  refine ⟨by omega,?_⟩
+  by_contra! he
+  have hi := Nat.pow_le_pow_left he.le 2
+  rw [mul_pow,mul_pow] at hi
+  omega
+
+theorem div_cost (hn : 40000000<n) (hs : shallow n (2*spanT n)) :
+    ∑ i ∈ range (height n), LogBound.tau (res n i) ≤ height n * limit n := by
+  obtain ⟨hl,hx⟩ := four_height hn
+  have hp := Wide.height_pos hn
+  have h₁ : range (height n) ⊆ Twist.indices n :=
+    fun i hi => Twist.index_iff.mpr ((Wide.setup hn).lt (mem_range.mp hi))
+  apply (sum_le_sum_of_subset_of_nonneg h₁ (fun _ _ _ => LogBound.tau_pos _)).trans
+  apply (sum_le_sum (s:=Twist.indices n) fun i _ => thin_control (by unfold res;omega)
+    (show 1<4*height n by omega) (show res n i ≤ (4*height n)^4 by unfold res;omega)).trans
+  rw [← mul_sum]
+  apply (mul_le_mul_of_nonneg_left (thin_sum hl) (by norm_num : (0:ℝ)≤42^11)).trans
+  apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (light_cost hn hs hx)
+    (by positivity : (0:ℝ)≤2*↑(4*height n:ℕ))) (by norm_num : (0:ℝ)≤42^11)).trans
+  have hb : (1:ℝ) ≤ 49200*Spectrum.bits n := by
+    have hb : (1:ℝ) ≤ Spectrum.bits n := by exact_mod_cast (Nat.succ_pos _ : 1 ≤ Spectrum.bits n)
+    linarith
+  unfold limit
+  rw [← mul_assoc (height n:ℝ)]
+  have := cost_nonneg n
+  push_cast
+  exact (le_of_eq (by ring)).trans (le_mul_of_one_le_right (by positivity) hb)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+
+open Majority (row weight pair)
+theorem row_tau (ht : 0<T) (hl : 3*T^2 ≤ 4*R) (hu : R ≤ T^2) (hm : R%8=1)
+    (c m : ℕ) :
+    |row c T m R - sigma c R| ≤ LogBound.tau R * (3/4:ℝ)^m := by
+  have hr : 0<R := by omega
+  have he (d : ℕ) (hd : d ∈ R.divisors) : R/d ∈ R.divisors :=
+    Nat.mem_divisors.mpr ⟨Nat.div_dvd_of_dvd (Nat.mem_divisors.mp hd).1,hr.ne'⟩
+  have hv (d : ℕ) (hd : d ∈ R.divisors) : R/(R/d) = d :=
+    Nat.div_div_self (Nat.mem_divisors.mp hd).1 hr.ne'
+  have h : row c T m R = ∑ d ∈ R.divisors,weight T m R (R/d) * (chi c d:ℝ) := by
+    symm
+    refine sum_bij' (fun d _ => R/d) (fun d _ => R/d) he he hv hv ?_
+    intro d hd
+    rw [Joint.complement_chi c hm (Nat.mem_divisors.mp hd).1]
+  have ha (d) (hd : d ∈ R.divisors) :
+      |weight T m R d * (chi c d:ℝ) + weight T m R (R/d) * (chi c d:ℝ) - 2*(chi c d:ℝ)| ≤
+        2*(3/4:ℝ)^m := by
+    rw [← add_mul,← sub_mul,abs_mul,show |(chi c d:ℝ)|=1 by unfold chi;split <;> norm_num,mul_one]
+    have hdv := Nat.mul_div_cancel' (Nat.mem_divisors.mp hd).1
+    simpa only [hdv] using pair (d:=d) (r:=R/d) ht (by rwa [hdv]) (by rwa [hdv]) m
+  have hb := (abs_sum_le_sum_abs ..).trans (sum_le_sum ha)
+  rw [sum_sub_distrib,sum_add_distrib,← h,← mul_sum,sum_const,nsmul_eq_mul,
+    show (∑ d ∈ R.divisors,weight T m R d*(chi c d:ℝ))=row c T m R by rfl,
+    show (∑ d ∈ R.divisors,(chi c d:ℝ))=sigma c R by rw [sigma,Int.cast_sum]] at hb
+
+  unfold LogBound.tau
+  rw [abs_le] at hb ⊢
+  constructor <;> linarith only [hb]
+
+theorem mask_tau (g : Data n H T) (hr : uniqueAt n H r) (hf : f r=0)
+    (hP : Poly 1 H j u f) (hc : c=1 ∨ c=2) (hi : i<H) (m : ℕ) :
+    ‖mask f (signal c n T m) i‖ ≤ u*(LogBound.tau (res n i) * (3/4:ℝ)^m) := by
+  have hu := hP.nn
+  have hp : 0≤u*(LogBound.tau (res n i) * (3/4:ℝ)^m) := by unfold LogBound.tau;positivity
+  by_cases he : i=r
+  · rw [mask,he,hf,Complex.ofReal_zero,zero_mul,norm_zero]
+    exact he ▸ hp
+  rw [mask,Wide.signal]
+  split
+  · rename_i hh
+    have hc' := hr i hi he c hc
+    rw [present,if_pos hh] at hc'
+    have hl : 3*T^2≤4*res n i := by
+      have := Nat.pow_le_pow_left hi.le 4
+      have := g.lower
+      unfold res
+      omega
+    have hM : res n i ≤ 8*n+1 := by unfold res;omega
+    have hv := row_tau g.pos hl (hM.trans g.upper) (by unfold res;omega) c m
+    rw [hc',Int.cast_zero,sub_zero] at hv
+    rw [_root_.norm_mul,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs]
+    exact mul_le_mul (hP.le hi) hv (abs_nonneg _) hu
+  · rwa [mul_zero,norm_zero]
+
+theorem smear_total {F : ℕ → ℂ} (hw : 0<W) (ha : b+A+q*W≤H) :
+    ‖smear W A q F b‖ ≤ ∑ i ∈ range H, ‖F i‖ := by
+  induction q generalizing b with
+  | zero =>
+    rw [smear]
+    apply (norm_sum_le ..).trans
+    have he : Ico b (b+A) ⊆ range H := fun i hi =>
+      mem_range.mpr (by have := (mem_Ico.mp hi).2;omega)
+    apply le_trans _ (sum_le_sum_of_subset_of_nonneg he (f:=fun i => ‖F i‖)
+      (fun i _ _ => norm_nonneg _))
+    rw [sum_Ico_eq_sum_range,Nat.add_sub_cancel_left]
+  | succ q ih =>
+    rw [Nat.succ_mul] at ha
+    rw [smear,norm_div,Complex.norm_natCast,div_le_iff₀ (by positivity),mul_comm]
+    apply LowFreq.range_norm
+    intro s hs
+    exact ih (by omega)
+
+theorem masked_total (hn : 40000000<n) (hs : shallow n (2*spanT n))
+    (hr : uniqueAt n (height n) r) (hf : f r=0) (hP : Poly 1 (height n) j u f)
+    (hc : c=1 ∨ c=2) (hw : 0<W) (ha : A+q*W≤height n) (m : ℕ) :
+    ‖smear W A q (mask f (signal c n (spanT n) m)) 0‖ ≤
+      u*(height n*limit n*(3/4:ℝ)^m) := by
+  apply (smear_total hw (by omega : 0+A+q*W≤height n)).trans
+  apply (sum_le_sum fun i hi => mask_tau (Wide.setup hn) hr hf hP hc (mem_range.mp hi) m).trans
+  rw [← mul_sum,← sum_mul]
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (div_cost hn hs)
+    (by positivity)) hP.nn
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+
+def floorSum (f : ℕ → ℝ) (H : ℕ) (E : ℝ) :=
+  ∀ a b, a≤b → b≤H → -E ≤ ∑ i ∈ Ico a b, f i
+
+theorem floorSum.nn (hf : floorSum f H ε) : 0≤ε := by
+  have h := hf 0 0 le_rfl (Nat.zero_le _)
+  simpa using h
+
+theorem floorSum.valley (hf : floorSum f H ε) (ha : a≤b) (hb : b≤H) :
+    ∃ z : ℝ, -ε≤z ∧ z≤0 ∧ (∀ j, a≤j → j≤b → z≤∑ i ∈ Ico a j,f i) ∧
+      ∃ j, a≤j ∧ j≤b ∧ z=∑ i ∈ Ico a j, f i := by
+  obtain ⟨j,hj,hu⟩ := exists_min_image (Icc a b) (fun j => ∑ i ∈ Ico a j,f i)
+    (nonempty_Icc.mpr ha)
+  obtain ⟨h₁,h₂⟩ := mem_Icc.mp hj
+  exact ⟨_,hf _ _ h₁ (h₂.trans hb), by simpa using hu _ (left_mem_Icc.mpr ha),
+     fun k hl hr => hu k (mem_Icc.mpr ⟨hl,hr⟩), j,h₁,h₂,rfl⟩
+
+theorem floorSum.jordan (hf : floorSum f H ε) {p v : ℕ → ℝ}
+    (hg : ∀ i, i≤H → 0≤v i ∧ v i ≤ p i)
+    (hm : ∀ i, i<H → v (i+1) ≤ v i ∧ p (i+1) ≤ p i)
+    (ha : a≤b) (hb : b≤H) :
+    ∃ z : ℝ, -ε≤z ∧ z≤0 ∧ (∃ j, a≤j ∧ j≤b ∧ z=∑ i ∈ Ico a j,f i) ∧
+      (p a-v a)*z - ε*v a ≤ ∑ i ∈ Ico a b,(p i-v i)*f i := by
+  induction ha using Nat.decreasingInduction with
+  | self =>
+    refine ⟨0,neg_nonpos.mpr hf.nn,le_rfl,⟨b,le_rfl,le_rfl,by simp⟩,?_⟩
+    simpa using mul_nonneg hf.nn (hg b hb).1
+  | of_succ a ha ih =>
+    obtain ⟨w,hw,hw',⟨j,h₁,h₂,rfl⟩,hi⟩ := ih
+    obtain ⟨z,hz,hz',he,h⟩ := hf.valley ha.le hb
+    refine ⟨z,hz,hz',h,?_⟩
+    have hh := he j (by omega) h₂
+    rw [sum_eq_sum_Ico_succ_bot h₁] at hh
+    rw [sum_eq_sum_Ico_succ_bot ha]
+    obtain ⟨hx,hy⟩ := hm a (ha.trans_le hb)
+    linarith only [hi,mul_le_mul_of_nonneg_left hh (sub_nonneg.mpr (hg a (by omega)).2),
+      mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hy) hw',
+      mul_le_mul_of_nonneg_left hw (sub_nonneg.mpr hx)]
+
+theorem floorSum.weigh (hf : floorSum f H ε) {p v : ℕ → ℝ}
+    (hg : ∀ i, i≤H → 0≤v i ∧ v i ≤ p i)
+    (hm : ∀ i, i<H → v (i+1) ≤ v i ∧ p (i+1) ≤ p i)
+    (hu : ∀ i, i≤H → p i≤u) : floorSum (fun i => (p i-v i)*f i) H (u*ε) := by
+  intro a b ha hb
+  obtain ⟨z,hl,_,_,he⟩ := hf.jordan hg hm ha hb
+  have hh := ha.trans hb
+  linarith only [he,mul_le_mul_of_nonneg_left hl (sub_nonneg.mpr (hg a hh).2),
+    mul_le_mul_of_nonneg_right (hu a hh) hf.nn]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+
+theorem floorSum.square (hf : floorSum f (height n) ε) (hr : r < height n) :
+    floorSum (fun i => Wide.square n r i*f i) (height n) ε := by
+  let z := coord 1 (height n) r
+  let t := coord 1 (height n)
+  let p := fun i => max 0 (z-t i)^2 + (1-z)^2
+  let v := fun i => (1-z)^2 - max 0 (t i-z)^2
+  have hz : 0≤z := location_nn ..
+  have hz' : z≤1 := coord_upper hr
+  have hl (i) (hi : i≤height n) : t i ≤ 1 := by
+    rw [show t i = i/(height n:ℝ) from Wide.location n i,div_le_one (by exact_mod_cast (show 0<height n by omega))]
+    exact_mod_cast hi
+  have he (i) : Wide.square n r i = p i-v i := by
+    change (t i-z)^2 = _
+    unfold p v
+    rcases le_total (t i) z with h|h
+    · rw [max_eq_right (sub_nonneg.mpr h),max_eq_left (sub_nonpos.mpr h)];ring
+    rw [max_eq_left (sub_nonpos.mpr h),max_eq_right (sub_nonneg.mpr h)];ring
+  simp_rw [he]
+  rw [← one_mul ε]
+  refine hf.weigh (p:=p) (v:=v) ?_ ?_ ?_
+  · intro i hi
+    unfold p v
+    exact ⟨sub_nonneg.mpr (pow_le_pow_left₀ (le_max_left ..)
+      (max_le (by linarith only [hz']) (sub_le_sub (hl i hi) le_rfl)) _),
+      (sub_le_self _ (sq_nonneg _)).trans (le_add_of_nonneg_left (sq_nonneg _))⟩
+  · intro i hi
+    have h : t i ≤ t (i+1) := location_le (Nat.le_succ _) n
+    exact ⟨sub_le_sub le_rfl (pow_le_pow_left₀ (le_max_left ..)
+      (max_le_max le_rfl (sub_le_sub h le_rfl)) _),
+      add_le_add (pow_le_pow_left₀ (le_max_left ..) (max_le_max le_rfl (sub_le_sub le_rfl h)) _) le_rfl⟩
+  intro i hi
+  apply (add_le_add (pow_le_pow_left₀ (le_max_left ..)
+    (max_le hz (sub_le_self z (location_nn n i))) 2) le_rfl).trans
+  nlinarith only [hz,hz']
+
+def fall (n m d i : ℕ) :=
+  plusDrop (spanT n) m d (res n i) - minusDrop (spanT n) m d (res n i)
+
+theorem floorSum.taper (hn : 40000000<n) (hf : floorSum f (height n) ε)
+    (hd : d ∈ transition (spanT n)) (m : ℕ) :
+    floorSum (fun i => fall n m d i*f i) (height n) (plusDrop (spanT n) m d (8*n+1)*ε) := by
+  have ht := span_big hn
+  have hh := (mem_Icc.mp hd).1
+  have hr := (Wide.setup hn).upper
+  have hl (i) : res n i ≤ 8*n+1 := by unfold res;omega
+  refine hf.weigh (p:=fun i => plusDrop (spanT n) m d (res n i))
+    (v:=fun i => minusDrop (spanT n) m d (res n i)) ?_ ?_ ?_
+  · intro i hi
+    refine ⟨(Wide.minus_mono ht hh (hl i) hr m).1,sub_nonneg.mp ?_⟩
+    rw [← Wide.paired ht hh]
+    exact sub_nonneg.mpr (Wide.weight_anti (by omega) ((hl i).trans hr) m (Nat.le_succ _))
+  · intro i _
+    have hu : res n (i+1) ≤ res n i := by
+      have : i^4≤(i+1)^4 := Nat.pow_le_pow_left (Nat.le_succ i) 4
+      unfold res;omega
+    exact ⟨(Wide.minus_mono ht hh hu ((hl i).trans hr) m).2,
+      (Wide.plus_mono ht hh hu ((hl i).trans hr) m).2⟩
+  exact fun i _ => (Wide.plus_mono ht hh (hl i) hr m).2
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound Bilinear MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+
+def phaseSum (c n W d i : ℕ) :=
+   Wide.tone (fun p => band p W) c n d i + Wide.mean c n d
+
+def headSum (c n W D i : ℕ) :=
+  ∑ d ∈ roughSet 2 D, (phaseSum c n W d i).re
+
+theorem headSum_eq (c n W D i : ℕ) :
+    headSum c n W D i = BoxSum.block (fun d =>
+      if Rough 2 d then (phaseSum c n W d i).re else 0) 0 D := by
+  rw [BoxSum.block,← sum_filter,show Ioc 0 D=Icc 1 D by ext;simp;omega]
+  rfl
+
+def current (c n m W : ℕ) := Wide.kept c n (height n) (spanT n) m W
+
+theorem as_headSum (hn : 40000000<n) (hi : i<height n) (c W m : ℕ) :
+    (current c n m W i).re = ∑ d ∈ transition (spanT n), fall n m d i * headSum c n W d i := by
+  simp_rw [headSum_eq,fall]
+  rw [← Wide.drop_formula (span_big hn),BoxSum.block]
+  simp_rw [mul_ite,mul_zero]
+  rw [← sum_filter,show Ioc 0 (2*spanT n) = Icc 1 (2*spanT n) by ext;simp;omega,
+    current,Wide.kept,Wide.layer,Wide.avg,← sum_add_distrib,Complex.re_sum]
+  apply sum_congr rfl
+  intro d hd
+  rw [chan,← mul_add,Wide.panel_eq (Wide.setup hn) hi (mem_rough.mp hd).1,Complex.mul_re,
+    Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+  rfl
+
+theorem fall_sum (hn : 40000000<n) (i m : ℕ) :
+    ∑ d ∈ transition (spanT n), fall n m d i = 2 := by
+  have ht := span_big hn
+  unfold fall transition
+  rw [sum_congr rfl (fun d hd => (Wide.paired ht (mem_Icc.mp hd).1 m (res n i)).symm)]
+  rw [Wide.mass_identity (Majority.weight (spanT n) m (res n i)) (Wide.start_cut ht).2.2.le,
+      Wide.weight_stop m _ _ (2*spanT n+1) (by omega),Majority.weight,if_pos (Wide.start_cut ht).1,sub_zero]
+
+def mix (n W d : ℕ) (α β : ℝ) (i : ℕ) :=
+  α*headSum 1 n W d i + β*headSum 2 n W d i
+
+def blend (n m W r : ℕ) (α β : ℝ) (i : ℕ) :=
+    (α:ℂ) * mask (Wide.square n r) (current 1 n m W) i +
+    (β:ℂ) * mask (Wide.square n r) (current 2 n m W) i
+
+theorem blend_eq (hn : 40000000<n) (hi : i<height n) (α β u : ℝ) (W m r : ℕ) :
+    (blend n m W r α β i).re - 2*u*Wide.square n r i =
+      ∑ d ∈ transition (spanT n),fall n m d i*(Wide.square n r i*(mix n W d α β i-u)) := by
+  simp only [blend,mask,Complex.add_re,Complex.re_ofReal_mul,as_headSum hn hi,mix]
+  rw [show 2*u*Wide.square n r i=(∑ d ∈ transition (spanT n),fall n m d i)*u*Wide.square n r i
+    by rw [fall_sum hn]]
+  simp only [mul_sum,sum_mul,← sum_add_distrib,← sum_sub_distrib]
+  exact sum_congr rfl fun _ _ => by ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+
+def longEnough (n W : ℕ) (α β u ε : ℝ) :=
+    ∀ d ∈ transition (spanT n), floorSum (fun i => mix n W d α β i - u) (height n) ε
+
+theorem masked_lower (hn : 40000000<n) (hr : r<height n) (he : 0≤ε)
+    (hf : longEnough n W α β u ε) (m : ℕ) :
+    floorSum (fun i => (blend n m W r α β i).re - 2*u*Wide.square n r i)
+        (height n) ((2+peak m)*ε) := by
+  intro a b ha hb
+  rw [sum_congr rfl (fun i hi => blend_eq hn ((mem_Ico.mp hi).2.trans_le hb) α β u W m r),sum_comm]
+  apply le_trans (neg_le_neg (mul_le_mul_of_nonneg_right (Wide.mass_plus
+     (span_big hn) (Wide.setup hn).upper m) he))
+  rw [sum_mul,← sum_neg_distrib]
+  exact sum_le_sum fun d hd => (((hf d hd).square hr).taper hn hd m) a b ha hb
+
+def combine (n m W q r : ℕ) (α β : ℝ) :=
+    smear W (length n) q (blend n m W r α β) 0
+
+theorem combine_lower (hn : 40000000<n) (hr : r<height n) (hu : 0≤u) (he : 0≤ε)
+    (hf : longEnough n W α β u ε) (hw : 0<W) (ha : length n + q*W≤height n) (m : ℕ) :
+    length n*u/108 - (2+peak m)*ε ≤ (combine n m W q r α β).re := by
+  apply Wide.smear_lower hw (by omega : 0+length n+q*W≤height n)
+  intro b hb
+  have h := masked_lower hn hr he hf m b (b+length n) (by omega) hb
+  rw [sum_Ico_eq_sum_range,Nat.add_sub_cancel_left,sum_sub_distrib,← mul_sum] at h
+  linarith only [h,mul_le_mul_of_nonneg_left (Wide.spread hn b r) hu]
+
+def leak (n m q : ℕ) :=
+    4*(height n*limit n*(3/4:ℝ)^m + boxCharge n m q (length n))
+
+theorem sample_bound (hn : 40000000<n) (hs : shallow n (2*spanT n))
+    (hr : uniqueAt n (height n) r) (ht : r<height n) (hc : c=1 ∨ c=2)
+    (hw : grid n ≤ W) (hj : 8*(2+4*N m)*W ≤ height n)
+    (ha : length n+q*W ≤ height n) (hq : 2+4*N m+3≤q) :
+    ‖smear W (length n) q (mask (Wide.square n r) (current c n m W)) 0‖ ≤ leak n m q := by
+  have hp := Wide.square_poly ht
+  have h := masked_total hn hs hr (by simp [Wide.square]) hp hc ((Wide.grid_pos n).trans hw) ha m
+  have he (i) (hi : i<height n) :
+      mask (Wide.square n r) (Wide.signal c n (spanT n) m) i =
+      mask (Wide.square n r) (current c n m W) i +
+      mask (Wide.square n r) (Wide.layer (highBand W) c n (height n) (spanT n) m) i := by
+    rw [mask,mask,mask,Wide.ribbon (Wide.setup hn) hi c m W,mul_add];rfl
+  rw [smear_congr he (by omega : 0+length n+q*W≤height n),Spectrum.smear_add] at h
+  have hh := (norm_sub_le ..).trans (add_le_add h (discard hn hs hp hw hj ha hq c))
+  rw [add_sub_cancel_right,← mul_add] at hh
+  exact hh
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+
+theorem combine_bound (hn : 40000000<n) (hs : shallow n (2*spanT n))
+    (hr : uniqueAt n (height n) r) (ht : r<height n)
+    (hw : grid n ≤ W) (hj : 8*(2+4*N m)*W ≤ height n)
+    (ha : length n+q*W ≤ height n) (hq : 2+4*N m+3≤q) (α β : ℝ) :
+    ‖combine n m W q r α β‖ ≤ (|α|+|β|)*leak n m q := by
+  unfold combine blend
+  rw [Spectrum.smear_add,smear_mul,smear_mul]
+  apply (norm_add_le ..).trans
+  rw [_root_.norm_mul,_root_.norm_mul,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,
+    Real.norm_eq_abs,add_mul]
+  exact add_le_add (mul_le_mul_of_nonneg_left
+    (sample_bound hn hs hr ht (Or.inl rfl) hw hj ha hq) (abs_nonneg α))
+    (mul_le_mul_of_nonneg_left
+    (sample_bound hn hs hr ht (Or.inr rfl) hw hj ha hq) (abs_nonneg β))
+
+def Deficit (n W : ℕ) (α β u ε : ℝ) :=
+    ∃ d ∈ transition (spanT n), ∃ a b, a<b ∧ b≤height n ∧
+      (∑ i ∈ Ico a b, mix n W d α β i) < (↑(b-a:ℕ):ℝ)*u - ε
+
+theorem deficit (hn : 40000000<n) (hf : ¬ GoalAt n) (hs : shallow n (2*spanT n))
+    (hw : grid n ≤ W) (hj : 8*(2+4*N m)*W ≤ height n)
+    (ha : length n+q*W ≤ height n) (hq : 2+4*N m+3≤q) (hu : 0≤u) (he : 0≤ε)
+    (hc : (|α|+|β|)*leak n m q + (2+peak m)*ε < length n*u/108) :
+    Deficit n W α β u ε := by
+  obtain ⟨r,ht,hr⟩ := Wide.one hf (Wide.setup hn) (by have := Wide.height_pos hn;omega)
+  by_contra hd
+  unfold Deficit at hd
+  push Not at hd
+  have hh : longEnough n W α β u ε := by
+    intro d h a b h₁ h₂
+    rcases h₁.eq_or_lt with rfl|h₁
+    · simpa using he
+    rw [sum_sub_distrib,sum_const,Nat.card_Ico,nsmul_eq_mul]
+    linarith only [hd d h a b h₁ h₂]
+  have hx := (combine_lower hn ht hu he hh ((Wide.grid_pos n).trans hw) ha m).trans
+    ((le_abs_self _).trans ((Complex.abs_re_le_norm _).trans
+    (combine_bound hn hs hr ht hw hj ha hq α β)))
+  linarith only [hx,hc]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+open Spectrum (bits)
+
+def cycles (m : ℕ) := 32*(m+2)
+def width (n m : ℕ) := height n / (8*cycles m)
+
+theorem depth (m : ℕ) : 2+4*N m+3 ≤ cycles m := by unfold cycles N;omega
+
+theorem tuned (hg : grid n ≠ 1) (hm : m+2≤4*bits n) :
+    grid n ≤ width n m ∧ 8*(2+4*N m)*width n m≤height n ∧
+    length n+cycles m*width n m≤height n ∧ height n<16*cycles m*width n m := by
+  have hp := Wide.grid_pos n
+  have hb : 0<bits n := Nat.succ_pos _
+  have hc : 0<8*cycles m := by unfold cycles;positivity
+  have hu : 8*cycles m≤1024*bits n := by unfold cycles;omega
+  have h₁ : grid n≤width n m := by
+    rw [width,Nat.le_div_iff_mul_le hc,mul_comm]
+    exact (Nat.mul_le_mul_right _ hu).trans (Wide.grid_bound hg)
+  have h₂ : 8*cycles m*width n m≤height n := by rw [mul_comm];exact Nat.div_mul_le_self .. 
+  have h₃ : height n < 1024*bits n*(2*grid n) := by
+    apply (Nat.lt_mul_div_succ (height n) (by positivity : 0<1024*bits n)).trans_le
+    have h : height n/(1024*bits n) ≤ grid n := le_max_right _ _
+    exact Nat.mul_le_mul_left _ (by omega)
+  refine ⟨h₁,(Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 8 (show 2+4*N m ≤ cycles m by
+    have := depth m;omega))).trans h₂,?_,?_⟩
+  · have he := Wide.total n
+    rw [Wide.order,if_neg hg,mul_assoc 512] at he
+    rw [mul_assoc 8] at h₂
+    rw [mul_assoc, mul_left_comm (bits n)] at h₃
+    omega
+  have hv : height n < 8*cycles m*(2*width n m) := by
+    apply (Nat.lt_mul_div_succ (height n) hc).trans_le
+    exact Nat.mul_le_mul_left _ (show width n m+1≤2*width n m by omega)
+  exact hv.trans_eq (by ring)
+
+theorem price_decay (m : ℕ) :
+    priceTag (cycles m) 0 * Majority.price m * (3/4:ℝ)^(cycles m) ≤ (3/4:ℝ)^m := by
+  induction m with
+  | zero => norm_num [priceTag,cycles,Majority.price,N]
+  | succ m ih =>
+    have h₂ : Majority.price (m+1) = 16*Majority.price m := by
+      unfold Majority.price N
+      rw [show 2*(m+1)+1=2*m+1+2 by omega,pow_add]
+      ring
+    have h₁ : priceTag (cycles m + 32) 0 ≤ 2 * priceTag (cycles m) 0 := by
+      unfold priceTag cycles;push_cast;linarith [Nat.cast_nonneg (α:=ℝ) m]
+    rw [h₂,show cycles (m+1) = cycles m+32 by unfold cycles;omega,pow_add,pow_succ _ m]
+    have h₃ : 0 ≤ Majority.price m := by unfold Majority.price;positivity
+    apply (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h₁ (by positivity))
+      (by positivity)).trans
+    calc
+      _ = (priceTag (cycles m) 0 * Majority.price m * (3/4:ℝ)^(cycles m)) *
+          (32*(3/4:ℝ)^32) := by ring
+      _ ≤ _ := mul_le_mul ih
+         (by norm_num) (by positivity) (by positivity)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+open Spectrum (bits)
+
+theorem leak_decay (n m : ℕ) :
+    leak n m (cycles m) ≤ 8*height n*limit n*(3/4:ℝ)^m := by
+  have hl : (length n:ℝ) ≤ height n := by
+    exact_mod_cast (show length n ≤ height n by have := Wide.total n;omega)
+  have hp := limit_nonneg n
+  have he : boxCharge n m (cycles m) (length n) ≤ height n*limit n*(3/4:ℝ)^m := by
+    unfold boxCharge
+    rw [mul_left_comm]
+    exact (mul_le_mul_of_nonneg_left (price_decay m)
+      (show (0:ℝ)≤length n*limit n by positivity)).trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hl hp) (by positivity))
+  unfold leak
+  linarith only [he]
+
+def laps (j : ℕ) := 3*(j+14)
+
+theorem laps_bound (j : ℕ) : (2:ℝ)^j*(3/4:ℝ)^(laps j) ≤ 1/16384 := by
+  rw [laps,pow_mul]
+  have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤(3/4:ℝ)^3)
+    (by norm_num : (3/4:ℝ)^3≤1/2) (j+14)
+  apply (mul_le_mul_of_nonneg_left h (by positivity : (0:ℝ)≤2^j)).trans
+  rw [pow_add,← mul_assoc,← mul_pow]
+  norm_num
+
+theorem total_leak (hu : 0≤u) (hj : (|α|+|β|)*limit n ≤ 2^j*u) :
+    (|α|+|β|)*leak n (laps j) (cycles (laps j)) ≤ height n*u/2048 := by
+  apply (mul_le_mul_of_nonneg_left (leak_decay n (laps j))
+    (by positivity : 0≤|α|+|β|)).trans
+  calc
+    _ = 8*height n*((|α|+|β|)*limit n)*(3/4:ℝ)^(laps j) := by ring
+    _ ≤ 8*height n*(2^j*u)*(3/4:ℝ)^(laps j) := by gcongr
+    _ = (8*height n*u)*((2:ℝ)^j*(3/4:ℝ)^(laps j)) := by ring
+    _ ≤ _ := (mul_le_mul_of_nonneg_left (laps_bound j)
+      (by positivity : (0:ℝ)≤8*height n*u)).trans_eq (by ring)
+
+def gapSize (n m : ℕ) (u : ℝ) := height n*u/(512*(2+peak m))
+
+theorem narrow (hn : 40000000<n) (hf : ¬GoalAt n) (hs : shallow n (2*spanT n))
+    (hg : grid n ≠ 1) (hm : laps j + 2 ≤ 4*bits n) (hu : 0<u)
+    (hj : (|α|+|β|)*limit n ≤ 2^j*u) :
+    Deficit n (width n (laps j)) α β u (gapSize n (laps j) u) := by
+  obtain ⟨hw,hh,ha,_⟩ := tuned hg hm
+  have hv := Wide.peak_nn (laps j)
+  have hp : (0:ℝ)<height n := by exact_mod_cast (show 0<height n by have := Wide.height_pos hn;omega)
+  refine deficit hn hf hs hw hh ha (depth _) hu.le (by unfold gapSize;positivity) ?_
+  have h₀ : (2+peak (laps j))*gapSize n (laps j) u = height n*u/512 := by
+    unfold gapSize
+    field_simp
+  rw [h₀]
+  have h : (height n:ℝ) ≤ 2*length n := by exact_mod_cast Wide.length_large n
+  linarith only [mul_le_mul_of_nonneg_right h hu.le,total_leak hu.le hj,mul_pos hp hu]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+open Spectrum (bits)
+open OMA.S_oeis_a262954 (a)
+open Majority (row)
+
+def oriented (α β : ℝ) := |α|≤1 ∧ |β|≤1
+def factor (α β : ℝ) (d : ℕ) := (α*chi 1 d + β*chi 2 d) * chi 2 d
+
+theorem oriented.fee (hv : oriented α β) {x y : ℝ} (hx : 0≤x) (hy : 0≤y) :
+    |α*x+β*y| ≤ x+y := by
+  apply (abs_add_le ..).trans
+  rw [abs_mul,abs_mul,abs_of_nonneg hx,abs_of_nonneg hy]
+  exact add_le_add (mul_le_of_le_one_left hx hv.1) (mul_le_of_le_one_left hy hv.2)
+
+theorem amp_chi (c d : ℕ) : |(chi c d:ℝ)| = 1 := by
+  unfold chi;split <;> norm_num
+
+theorem oriented.factor_bound (hv : oriented α β) (d : ℕ) :
+    |factor α β d| ≤ 2 := by
+  rw [factor,abs_mul,amp_chi,mul_one]
+  apply (abs_add_le ..).trans
+  rw [abs_mul,abs_mul,amp_chi,amp_chi,mul_one,mul_one]
+  linarith only [hv.1,hv.2]
+
+theorem factor_at (α β : ℝ) (d : ℕ) :
+    factor α β d * chi 2 d = α * chi 1 d + β * chi 2 d := by
+  unfold factor
+  have he : (chi 2 d:ℝ) * chi 2 d = 1 := by unfold chi;split <;> norm_num
+  rw [mul_assoc,he,mul_one]
+
+def norms (n i : ℕ) (α β : ℝ) :=
+  α * sigma 1 (res n i) + β * sigma 2 (res n i)
+
+theorem oriented.norms_le (hv : oriented α β) (h : i^4<n) (hi : i ∈ range H) :
+    |norms n i α β| ≤ 4*((atX n i).ncard:ℝ) +
+        if i ∈ Full.skipped n (range H) then 4 else 0 := by
+  have he : res n i % 2 = 1 := by unfold res;omega
+  apply (hv.fee (by exact_mod_cast sigma_nonneg (Or.inl rfl) he :
+    (0:ℝ) ≤ sigma 1 (res n i)) (by exact_mod_cast sigma_nonneg (Or.inr rfl) he :
+    (0:ℝ) ≤ sigma 2 (res n i))).trans
+  have hp := atX_lower h
+  split at hp
+  · rename_i hh
+    rw [if_pos (show i∈Full.skipped n (range H) from mem_filter.mpr ⟨hi,h,_,hh⟩)]
+    exact_mod_cast hp
+  have hh : (sigma 1 (res n i):ℝ)+sigma 2 (res n i) ≤ 4*((atX n i).ncard:ℝ)+0 := by
+    exact_mod_cast hp
+  exact hh.trans (add_le_add le_rfl (by split <;> norm_num))
+
+def budget (n : ℕ) := 4*((OMA.S_oeis_a262954.a n:ℝ)+LogBound.tau n)
+
+theorem oriented.all_norms (hv : oriented α β) (hn : 40000000<n) :
+    ∑ i ∈ range (height n), |norms n i α β| ≤ budget n := by
+  apply (sum_le_sum fun i hi => hv.norms_le ((Wide.setup hn).lt (mem_range.mp hi)) hi).trans
+  rw [sum_add_distrib,← mul_sum,← Nat.cast_sum,← sum_filter,
+    filter_mem_eq_inter,inter_eq_right.mpr (show Full.skipped n (range (height n)) ⊆ range (height n)
+      from filter_subset ..),sum_const,nsmul_eq_mul]
+  unfold budget LogBound.tau
+  rw [mul_add,mul_comm _ (4:ℝ)]
+  exact_mod_cast (Nat.add_le_add (Nat.mul_le_mul_left 4 (sum_atX n (range (height n))))
+    (Nat.mul_le_mul_left 4 (Full.skipped_bound (by omega : 0<n) (range (height n)))))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+open Spectrum (bits)
+open Majority (row)
+
+def actual (n m i : ℕ) (α β : ℝ) : ℂ :=
+  (↑(α*row 1 (spanT n) m (res n i) + β*row 2 (spanT n) m (res n i)):ℂ)
+
+theorem oriented.actual_le (hv : oriented α β) (hn : 40000000<n) (hi : i<height n) (m : ℕ) :
+    ‖actual n m i α β‖ ≤ |norms n i α β| + 2*(LogBound.tau (res n i)*(3/4:ℝ)^m) := by
+  have g := Wide.setup hn
+  have hl : 3*(spanT n)^2≤4*res n i := by
+    have := Nat.pow_le_pow_left hi.le 4
+    have := g.lower
+    unfold res;omega
+  have hm : res n i ≤ (spanT n)^2 := by have := g.upper;unfold res;omega
+  have he (c : ℕ) := row_tau g.pos hl hm (by unfold res;omega) c m
+  unfold actual norms
+  rw [Complex.norm_real,Real.norm_eq_abs]
+  rw [← sub_le_iff_le_add']
+  apply (abs_sub_abs_le_abs_sub ..).trans
+  rw [add_sub_add_comm,← mul_sub,← mul_sub,two_mul]
+  apply (abs_add_le ..).trans
+  rw [abs_mul,abs_mul]
+  exact add_le_add ((mul_le_of_le_one_left (abs_nonneg _) hv.1).trans (he 1))
+    ((mul_le_of_le_one_left (abs_nonneg _) hv.2).trans (he 2))
+
+theorem oriented.actual_total (hv : oriented α β) (hn : 40000000<n)
+    (hs : shallow n (2*spanT n)) (hw : 0<W) (ha : A+q*W≤height n) (m : ℕ) :
+    ‖smear W A q (fun i => actual n m i α β) 0‖ ≤
+      budget n + 2*(height n * limit n * (3/4:ℝ)^m) := by
+  apply (smear_total hw (by omega : 0+A+q*W≤height n)).trans
+  apply (sum_le_sum fun i hi => hv.actual_le hn (mem_range.mp hi) m).trans
+  rw [sum_add_distrib,← mul_sum,← sum_mul]
+  exact add_le_add (hv.all_norms hn) (mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_right (div_cost hn hs) (by positivity)) (by positivity))
+
+def dark (n m W i : ℕ) (α β : ℝ) :=
+    ∑ d ∈ roughSet 2 (2*spanT n),
+      (factor α β d:ℂ)*chan (highBand W) 2 n (height n) (spanT n) m d i
+
+def lit (n m W i : ℕ) (α β : ℝ) :=
+    ∑ d ∈ roughSet 2 (2*spanT n),
+      (factor α β d:ℂ)*((panel n (height n) (spanT n) m d i:ℂ)*phaseSum 2 n W d i)
+
+theorem full_split (hn : 40000000<n) (hi : i<height n) (m W : ℕ) (α β : ℝ) :
+    actual n m i α β = lit n m W i α β + dark n m W i α β := by
+  have h := (Wide.setup hn).lt hi
+  have ho : res n i%8=1 := by unfold res;omega
+  unfold actual lit dark
+  rw [Majority.weight_filter ho,Majority.weight_filter ho]
+  simp only [Complex.ofReal_add,Complex.ofReal_mul,Complex.ofReal_sum,mul_sum,← sum_add_distrib]
+  apply sum_congr rfl
+  intro d hd
+  have hd' := (Wide.odd_mem.mp hd).1
+  rw [chan,phaseSum,← mul_add,← mul_add,add_right_comm,Wide.panel_eq (Wide.setup hn) hi hd']
+  have he : Wide.tone (fun p => band p W) 2 n d i + Wide.tone (highBand W) 2 n d i =
+      Wide.tone nonzero 2 n d i := by
+    rw [Wide.tone,Wide.tone,Wide.tone,← mul_add,← sum_add_distrib]
+    congr 1
+    exact sum_congr rfl fun a _ => by
+      rw [add_comm,highBand,sum_sdiff (show band (56*d) W ⊆ nonzero (56*d) from filter_subset ..)]
+  rw [he,Wide.tone_eq hd' h]
+  have hh := congrArg Complex.ofReal (factor_at α β d)
+  push_cast at hh
+  simp only [Wide.safe,true_or,true_and]
+  split <;> simp only [Complex.ofReal_zero,Complex.ofReal_intCast] 
+  · linear_combination -(↑(Majority.weight (spanT n) m (res n i) d):ℂ) * hh
+  ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+open Spectrum (bits)
+open Majority (row)
+
+theorem oriented.dark_bound (hv : oriented α β) (hn : 40000000<n)
+    (hs : shallow n (2*spanT n)) (hw : grid n ≤ W) (hj : 8*(2+4*N m)*W ≤ height n)
+    (ha : A+q*W ≤ height n) (hq : 2+4*N m+3≤q) :
+    ‖smear W A q (fun i => dark n m W i α β) 0‖ ≤ 2*boxCharge n m q A := by
+  have hH : 0<height n := by have := Wide.height_pos hn;omega
+  have hh : 0<W := (Wide.grid_pos n).trans hw
+  have hp : Poly 1 (height n) 2 1 (fun _ => 1) := Majority.Poly.const (by norm_num)
+  have he (d) (hd : d ∈ roughSet 2 (2*spanT n)) :
+      ‖smear W A q (fun i => (factor α β d:ℂ)*
+        chan (highBand W) 2 n (height n) (spanT n) m d i) 0‖ ≤
+      2 * (priceTag q 0 * Majority.price m * ∑ a ∈ sites 2 n d, pay W (56*d) a A q 0) := by
+    have hb := wrap_bound (Wide.setup hn) hp hh (Wide.odd_mem.mp hd).1 hH hj
+      (show A≤height n by omega) hq 2
+    have hk (g : ℕ → ℂ) : mask (fun _ => 1) g = g := by funext i; simp [mask]
+    rw [hk,one_mul] at hb
+    rw [smear_mul,_root_.norm_mul,Complex.norm_real,Real.norm_eq_abs]
+    exact mul_le_mul (hv.factor_bound d) hb (norm_nonneg _) (by norm_num)
+  unfold dark
+  rw [smear_sum]
+  apply ((norm_sum_le ..).trans (sum_le_sum he)).trans
+  rw [← mul_sum,← mul_sum]
+  have := priceTag_nn q 0
+  have hh' : 0≤Majority.price m := by unfold Majority.price;positivity
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+    (paid_bound hn hs le_rfl hw (by simpa using ha : 0+A+q*W ≤ height n) 2)
+    (by positivity)) (by norm_num)
+
+theorem oriented.lit_bound (hv : oriented α β) (hn : 40000000<n)
+    (hs : shallow n (2*spanT n)) (hg : grid n ≠ 1) (hm : m+2≤4*bits n) :
+    ‖smear (width n m) (length n) (cycles m) (fun i => lit n m (width n m) i α β) 0‖ ≤
+      budget n + 4*height n*limit n*(3/4:ℝ)^m := by
+  obtain ⟨hw,hh,ha,_⟩ := tuned hg hm
+  have he (i) (hi : i<height n) := full_split hn hi m (width n m) α β
+  have h := hv.actual_total hn hs ((Wide.grid_pos n).trans hw) ha m
+  rw [smear_congr he (by omega : 0+length n+cycles m*width n m≤height n),Spectrum.smear_add] at h
+  have hh' := (norm_sub_le ..).trans (add_le_add h (hv.dark_bound hn hs hw hh ha (depth _)))
+  rw [add_sub_cancel_right] at hh'
+  apply hh'.trans
+  have hd := leak_decay n m
+  unfold leak at hd
+  linarith only [hd]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+open Spectrum (bits)
+open Majority (row)
+
+def coeffAt (n d : ℕ) (α β : ℝ) :=
+  (α * chi 1 d + β * chi 2 d) * (blocked n d).card / d
+
+def cyl (n D q : ℕ) (α β : ℝ) :=
+  ∑ d ∈ roughSet 2 D, if q∣d then coeffAt n d α β else 0
+
+def fieldSum (n D W i : ℕ) (α β : ℝ) :=
+  ∑ q ∈ roughSet 2 D, (cyl n D q α β:ℂ) * Wide.simpleWaves n W q i
+
+def totalAt (n D W i : ℕ) (α β : ℝ) :=
+  cyl n D 1 α β + (fieldSum n D W i α β).re
+
+theorem coeffAt_eq (n d : ℕ) (α β : ℝ) :
+    coeffAt n d α β = factor α β d * Wide.coeff 2 n d := by
+  rw [coeffAt,← factor_at,Wide.coeff]
+  ring
+
+theorem cyl_eq (n D q : ℕ) (α β : ℝ) :
+    cyl n D q α β = α*Wide.multiples 1 n D q + β*Wide.multiples 2 n D q := by
+  rw [cyl,Wide.multiples,Wide.multiples,mul_sum,mul_sum,← sum_add_distrib]
+  exact sum_congr rfl fun d hd => by unfold coeffAt Wide.coeff; split <;> ring
+
+theorem fieldSum_eq (hs : shallow n X) (hD : D≤X) (i W : ℕ) (α β : ℝ) :
+    fieldSum n D W i α β = ∑ d ∈ roughSet 2 D,
+    (factor α β d:ℂ)*Wide.tone (fun p => band p W) 2 n d i := by
+  unfold fieldSum cyl
+  simp only [Complex.ofReal_sum,sum_mul]
+  rw [sum_comm]
+  refine sum_congr rfl fun d hd => ?_
+  obtain ⟨_,hl,ho⟩ := Wide.odd_mem.mp hd
+  rw [Wide.tone_shape hs (hl.trans hD) ho,Wide.odd_divs hd,sum_filter,mul_sum,mul_sum]
+  refine sum_congr rfl fun q hq => ?_
+  rw [Wide.simple_shape (Wide.clear_two n) (Wide.odd_mem.mp hq).1]
+  split
+  · rw [coeffAt_eq,Complex.ofReal_mul,mul_assoc]
+  simp
+
+theorem totalAt_eq (hs : shallow n X) (hD : D≤X) (i W : ℕ) (α β : ℝ) :
+    totalAt n D W i α β = ∑ d ∈ roughSet 2 D,
+      factor α β d * (phaseSum 2 n W d i).re := by
+  rw [totalAt,fieldSum_eq hs hD,cyl,Complex.re_sum,← sum_add_distrib]
+  refine sum_congr rfl fun d hd => ?_
+  rw [if_pos (one_dvd _),coeffAt_eq,Complex.re_ofReal_mul,phaseSum,Complex.add_re,
+    Wide.site_eq (Wide.odd_mem.mp hd).2.2,show Wide.share 2 n d=1 by simp [Wide.share]]
+  unfold Wide.coeff;ring
+
+theorem lit_fall (hn : 40000000<n) (hs : shallow n (2*spanT n)) (hi : i<height n)
+    (m W : ℕ) (α β : ℝ) :
+    (lit n m W i α β).re = ∑ d ∈ transition (spanT n),
+      fall n m d i * totalAt n d W i α β := by
+  let f := fun d => if Bilinear.Rough 2 d then factor α β d*(phaseSum 2 n W d i).re else 0
+  have he (d) (hd : d ∈ transition (spanT n)) :
+      totalAt n d W i α β = BoxSum.block f 0 d := by
+    rw [totalAt_eq hs (mem_Icc.mp hd).2,BoxSum.block]
+    unfold f
+    rw [← sum_filter,show Ioc 0 d=Icc 1 d by ext;simp;omega]
+    rfl
+  rw [sum_congr rfl (fun d hd => congrArg (fun x => fall n m d i * x) (he d hd))]
+  unfold fall
+  rw [← Wide.drop_formula (span_big hn),BoxSum.block]
+  unfold f
+  simp_rw [mul_ite,mul_zero]
+  rw [← sum_filter,show Ioc 0 (2*spanT n)=Icc 1 (2*spanT n) by ext;simp;omega,
+    lit,Complex.re_sum]
+  refine sum_congr rfl fun d hd => ?_
+  rw [Complex.re_ofReal_mul,Complex.re_ofReal_mul,
+    Wide.panel_eq (Wide.setup hn) hi (mem_rough.mp hd).1]
+  ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+open Spectrum (bits)
+open Majority (row)
+
+def floors (n W : ℕ) (α β u ε : ℝ) :=
+  ∀ d ∈ transition (spanT n), floorSum (fun i => totalAt n d W i α β-u) (height n) ε
+
+theorem lit_floor (hn : 40000000<n) (hs : shallow n (2*spanT n)) (he : 0≤ε)
+    (hf : floors n W α β u ε) (m : ℕ) :
+    floorSum (fun i => (lit n m W i α β).re-2*u) (height n) ((2+peak m)*ε) := by
+  intro a b ha hb
+  have hh (i) (hi : i ∈ Ico a b) :
+      (lit n m W i α β).re-2*u = ∑ d ∈ transition (spanT n),
+      fall n m d i * (totalAt n d W i α β-u) := by
+    simp_rw [mul_sub,sum_sub_distrib,← sum_mul,fall_sum hn]
+    rw [lit_fall hn hs ((mem_Ico.mp hi).2.trans_le hb)]
+  rw [sum_congr rfl hh,sum_comm]
+  apply le_trans (neg_le_neg (mul_le_mul_of_nonneg_right (Wide.mass_plus
+    (span_big hn) (Wide.setup hn).upper m) he))
+  rw [sum_mul,← sum_neg_distrib]
+  exact sum_le_sum fun d hd => ((hf d hd).taper hn hd m) a b ha hb
+
+theorem lower_a (hn : 40000000<n) (hs : shallow n (2*spanT n))
+    (hg : grid n ≠ 1) (hm : m+2≤4*bits n) (hv : oriented α β)
+    (he : 0≤ε) (hf : floors n (width n m) α β u ε) :
+    2*length n*u ≤ budget n + 4*height n*limit n*(3/4:ℝ)^m + (2+peak m)*ε := by
+  obtain ⟨hw,_,ha,_⟩ := tuned hg hm
+  have hh : 2*length n*u - (2+peak m)*ε ≤
+      (smear (width n m) (length n) (cycles m)
+        (fun i => lit n m (width n m) i α β) 0).re := by
+    apply Wide.smear_lower ((Wide.grid_pos n).trans hw)
+      (by omega : 0+length n+cycles m*width n m≤height n)
+    intro b hb
+    have h := lit_floor hn hs he hf m b (b+length n) (by omega) hb
+    rw [sum_Ico_eq_sum_range,Nat.add_sub_cancel_left,sum_sub_distrib,sum_const,card_range,
+      nsmul_eq_mul] at h
+    linarith only [h]
+  exact sub_le_iff_le_add.mp (hh.trans ((le_abs_self _).trans
+    ((Complex.abs_re_le_norm _).trans (hv.lit_bound hn hs hg hm))))
+
+theorem tuned_lower (hn : 40000000<n) (hs : shallow n (2*spanT n))
+    (hg : grid n ≠ 1) (hm : laps j+2≤4*bits n) (hv : oriented α β)
+    (hu : 0<u) (hj : limit n ≤ 2^j*u)
+    (hf : floors n (width n (laps j)) α β u (height n*u/(4*(2+peak (laps j))))) :
+    height n*u ≤ 8*((OMA.S_oeis_a262954.a n:ℝ)+LogBound.tau n) := by
+  have hp := Wide.peak_nn (laps j)
+  have hh := lower_a hn hs hg hm hv (by positivity) hf
+  have h₁ : (2+peak (laps j))*(height n*u/(4*(2+peak (laps j)))) = height n*u/4 := by
+    field_simp
+  rw [h₁] at hh
+  have hl : 4*height n*limit n*(3/4:ℝ)^(laps j) ≤ height n*u/4096 := by
+    calc
+      _ ≤ 4*height n*(2^j*u)*(3/4:ℝ)^(laps j) := by gcongr
+      _ = (4*height n*u)*((2:ℝ)^j*(3/4:ℝ)^(laps j)) := by ring
+      _ ≤ _ := (mul_le_mul_of_nonneg_left (laps_bound j)
+        (by positivity : (0:ℝ)≤4*height n*u)).trans_eq (by ring)
+  have h : (height n:ℝ) ≤ 2*length n := by exact_mod_cast Wide.length_large n
+  unfold budget at hh
+  linarith only [hh,hl,mul_le_mul_of_nonneg_right h hu.le,
+    show (0:ℝ)≤height n*u by positivity]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+open Spectrum (bits)
+open Majority (row)
+open Spectrum (Index freq)
+
+def tones (D W : ℕ) : Finset Index :=
+  (roughSet 2 D).sigma fun q => (Local.red q).filter fun b => b ∈ band q W
+
+def atom (n D : ℕ) (α β : ℝ) (z : Index) :=
+  (cyl n D z.1 α β:ℂ)*Wide.rootAmp n z.1 z.2
+
+def sweep (n D W : ℕ) (α β t : ℝ) :=
+  ∑ z ∈ tones D W with freq z≤t, atom n D α β z
+
+theorem fieldSum_atoms (n D W i : ℕ) (α β : ℝ) :
+    fieldSum n D W i α β = ∑ z ∈ tones D W, atom n D α β z * e ((i:ℝ)*freq z) := by
+  rw [fieldSum,tones,sum_sigma]
+  refine sum_congr rfl fun q hq => ?_
+  have hp := (Wide.odd_mem.mp hq).1
+  rw [Wide.simpleWaves,mul_sum]
+  refine sum_congr rfl fun b _ => ?_
+  rw [atom,← Spectrum.phase_eq hp i b,mul_assoc]
+  simp only [Local.psi,Nat.cast_mul]
+  congr 3
+  ring
+
+theorem freq_narrow (hw : 0<W) (z : Index) (hz : z ∈ tones D W) :
+    -(2/(W:ℝ)) ≤ freq z ∧ freq z ≤ 2/(W:ℝ) := by
+  obtain ⟨hd,hh⟩ := mem_sigma.mp hz
+  have h₀ := (Wide.odd_mem.mp hd).1
+  have ht := (mem_filter.mp (mem_filter.mp hh).2).2
+  apply abs_le.mp
+  rw [freq,abs_div,abs_of_pos (by positivity : (0:ℝ)<z.1),div_le_div_iff₀ (by positivity) (by positivity),
+    mul_comm,← Int.cast_abs,← Int.natCast_natAbs,Int.cast_natCast]
+  exact_mod_cast ht.le
+
+def quiet (n D W : ℕ) (α β v : ℝ) :=
+    ∀ z ∈ tones D W, ‖sweep n D W α β (freq z)‖ ≤ v
+
+theorem quiet.to_field (hw : 0<W) (hv : 0≤v) (hh : quiet n D W α β v) (i : ℕ) :
+    ‖fieldSum n D W i α β‖ ≤ v*(32*i/(W:ℝ)+1) := by
+  rw [fieldSum_atoms]
+  apply (Spectrum.abel_est (freq_narrow (D:=D) hw) hh
+    (neg_le_self (by positivity))
+    hv (Nat.cast_nonneg i)).trans_eq
+  ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum Mesh LogBound MainWeight LowFreq
+open Wide (shallow root_zero)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r Y Z g D x y : ℕ} {u v t z ε : ℝ}
+open Wave (e e_add e_norm G G_bound G_period)
+open Wide (sites tone grid height)
+open Majority (Poly coord)
+variable {P : ℕ}
+open Majority (N mask spanT)
+open Wide (Data chan layer panel square)
+variable {f : ℕ → ℝ}
+open Wide (uniqueAt present signal kept)
+open Wide (transition plusDrop minusDrop span_big coord_upper location_nn location_le peak)
+open Wide (length smear_lower)
+variable {α β : ℝ}
+open Spectrum (bits)
+open Majority (row)
+open Spectrum (Index freq)
+
+def allowance (m : ℕ) (u : ℝ) := u/(512*cycles m+1)
+
+theorem quiet.low (hg : grid n ≠ 1) (hm : m+2≤4*bits n)
+    (hu : 0≤u) (hz : 2*u≤cyl n D 1 α β)
+    (h : quiet n D (width n m) α β (allowance m u)) (hi : i<height n) :
+    u ≤ totalAt n D (width n m) i α β := by
+  obtain ⟨hw,_,_,hh⟩ := tuned hg hm
+  have hw' : 0<width n m := (Wide.grid_pos n).trans hw
+  have he : 32*i/(width n m:ℝ)+1 ≤ 512*(cycles m:ℝ)+1 := by
+    rw [add_le_add_iff_right,div_le_iff₀ (by positivity)]
+    have ht : (i:ℝ) < 16*(cycles m:ℝ)*width n m := by exact_mod_cast hi.trans hh
+    linarith
+  have hv : 0≤allowance m u := by unfold allowance;positivity
+  have hk := (h.to_field hw' hv i).trans (mul_le_mul_of_nonneg_left he hv)
+  rw [allowance,div_mul_cancel₀ _ (by positivity)] at hk
+  unfold totalAt
+  linarith only [hz,(abs_le.mp ((Complex.abs_re_le_norm _).trans hk)).1]
+
+def positive (n m : ℕ) (α β u : ℝ) :=
+  ∀ d ∈ transition (spanT n), 2*u ≤ cyl n d 1 α β ∧
+    quiet n d (width n m) α β (allowance m u)
+
+theorem positive.suffices (hn : 40000000<n) (hs : shallow n (2*spanT n))
+    (hg : grid n ≠ 1) (hm : laps j+2≤4*bits n) (hv : oriented α β)
+    (hu : 0<u) (hj : limit n ≤ 2^j*u) (h : positive n (laps j) α β u) :
+    height n*u ≤ 8*((OMA.S_oeis_a262954.a n:ℝ)+LogBound.tau n) := by
+  apply tuned_lower hn hs hg hm hv hu hj
+  intro d hd a b _ hb
+  have := Wide.peak_nn (laps j)
+  exact (neg_nonpos.mpr (by positivity)).trans (sum_nonneg fun i hi =>
+    sub_nonneg.mpr ((h d hd).2.low hg hm hu.le (h d hd).1 ((mem_Ico.mp hi).2.trans_le hb)))
+
+theorem stationary (hn : 40000000<n) (hf : ¬GoalAt n) (ha : Remaining.admissible n)
+    (hg : grid n ≠ 1) (hm : laps j+2≤4*bits n) (hv : oriented α β)
+    (hu : 0<u) (hj : limit n ≤ 2^j*u) (hh : 8*(1+LogBound.tau n)<height n*u) :
+    ∃ d ∈ transition (spanT n), cyl n d 1 α β < 2*u ∨
+      ∃ z ∈ tones d (width n (laps j)),
+        allowance (laps j) u < ‖sweep n d (width n (laps j)) α β (freq z)‖ := by
+  by_contra! he
+  have hp : positive n (laps j) α β u := fun d hd => he d hd
+  have hj' := hp.suffices hn (Wide.shallow_of hn hf ha) hg hm hv hu hj
+  have h : OMA.S_oeis_a262954.a n ≤ 1 := by
+    by_contra! h
+    exact hf ⟨fun _ => by omega, fun h' => by omega⟩
+  exact hh.not_ge (hj'.trans (by gcongr;exact_mod_cast h))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+theorem primitive_total (hd : 0<d) (n : ℕ) :
+    ∑ q ∈ d.divisors, primitive n q = ((blocked n d).card:ℤ) := by
+  induction d using Nat.recOnPrimeCoprime with
+  | zero => omega
+  | prime_pow p k hp =>
+    rw [Nat.sum_divisors_prime_pow hp]
+    induction k with
+    | zero => simp [primitive]
+    | succ k ih =>
+      rw [sum_range_succ,ih (pow_pos hp.pos _),primitive_pow hp]
+      ring
+  | coprime a b ha hb hc h₁ h₂ =>
+    have hp : 0<a := by omega
+    have hq : 0<b := by omega
+    rw [divisor_product hc,blocked_mul hp hq hc, Nat.cast_mul,← h₁ hp,← h₂ hq,sum_mul_sum]
+    exact sum_congr rfl fun i hi => sum_congr rfl fun j hj =>
+      primitive_mul (Nat.Coprime.of_dvd (Nat.mem_divisors.mp hi).1 (Nat.mem_divisors.mp hj).1 hc) _
+
+def stepB (n t : ℕ) := (Local.b n t:ℝ)
+
+theorem step_mul (hc : x.Coprime y) (n : ℕ) :
+    stepB n (x*y) = stepB n x * stepB n y := by rw [stepB,b_mul hc];simp [stepB]
+
+theorem step_as (n q : ℕ) :
+    stepB n q = kernelL q * (primitive n q:ℝ) := by
+  unfold stepB Local.b kernelL char2
+  split <;> push_cast <;> ring
+
+theorem step_conv (hd : 0<d) (n : ℕ) :
+    ∑ q ∈ d.divisors, stepB n q * kernelL (d/q) =
+      kernelL d * (blocked n d).card := by
+  have he (q) (hq : q∈d.divisors) : stepB n q * kernelL (d/q) =
+      kernelL d * (primitive n q:ℝ) := by
+    rw [step_as,mul_right_comm,← Arc.kernel_mul,Nat.mul_div_cancel' (Nat.mem_divisors.mp hq).1]
+  rw [sum_congr rfl he,← mul_sum,← Int.cast_sum,primitive_total hd]
+  simp
+
+theorem cyl_conv (n D : ℕ) :
+    cyl n D 1 0 1 = ∑ q ∈ Icc 1 D,stepB n q * series (D/q) := by
+  have he := Arc.hyp_sum D (fun q k => stepB n q * kernelL k)
+  simp_rw [← mul_sum] at he
+  rw [cyl,show MainWeight.roughSet 2 D=(Icc 1 D).filter (fun d => d%2=1) by
+    ext d; rw [Wide.odd_mem,mem_filter,mem_Icc];omega,sum_filter]
+  unfold series
+  rw [← he]
+  refine sum_congr rfl fun d hd => ?_
+  rw [step_conv (mem_Icc.mp hd).1,if_pos (one_dvd d)]
+  unfold coeffAt kernelL char2
+  split <;> ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+def stock (Y : ℕ) := Local.pack (allP Y) (fun _ => 4)
+theorem stock_pos (Y : ℕ) : 0<stock Y :=
+  Local.pack_pos (fun _ h => (mem_allP.mp h).1) _
+theorem stock_dvd (hl : X≤Y) : stock X ∣ stock Y :=
+  prod_dvd_prod_of_subset _ _ (fun p => p^4) (fun p hp => mem_allP.mpr
+    ⟨(mem_allP.mp hp).1,(mem_allP.mp hp).2.trans hl⟩)
+
+theorem no_five (hs : shallow n D) (hp : p.Prime) (hk : 4≤k) (hd : p^(k+1)≤D) :
+    stepB n (p^(k+1))=0 := by
+  by_cases he : p=2
+  · subst p
+    have hh := Nat.mod_eq_zero_of_dvd (dvd_pow_self 2 (by omega : k+1≠0))
+    simp [stepB,Local.b,hh]
+  by_cases h : p∣8*n+1
+  · have hv (x) (hx : 8*x^4 ≡ 8*n+1 [MOD p^k]) : False :=
+      Wide.root_no_four hs (by rwa [← pow_succ]) hp he (dvd_pow_self p (by omega)) h hx
+        (pow_dvd_pow p hk)
+    have h₁ : blocked n (p^k)=∅ := eq_empty_of_forall_notMem fun x hx => hv x (mem_filter.mp hx).2
+    have h₂ : blocked n (p^(k+1))=∅ := eq_empty_of_forall_notMem fun x hx =>
+      hv x ((mem_filter.mp hx).2.of_dvd (pow_dvd_pow p (Nat.le_succ k)))
+    simp [step_as,primitive_pow hp,h₁,h₂]
+  simp [stepB,b_vanish hp he h (show 0<k by omega)]
+
+theorem step_support (hs : shallow n D) (hp : 0<d) (hd : d≤D) (hw : stepB n d ≠ 0) :
+    d∣stock D := by
+  induction d using Nat.recOnPrimeCoprime with
+  | zero => omega
+  | prime_pow p k h =>
+    cases k with
+    | zero => simp
+    | succ k =>
+      have hl : p≤D := (Nat.le_self_pow (by omega : k+1≠0) p).trans hd
+      have hh : k+1≤4 := by by_contra! he; exact hw (no_five hs h (by omega) hd)
+      exact dvd_trans (pow_dvd_pow p hh)
+        (dvd_prod_of_mem (fun i => i^4) (mem_allP.mpr ⟨h,hl⟩))
+  | coprime x y hx hy hc ih ig =>
+    rw [step_mul hc] at hw
+    obtain ⟨h₁,h₂⟩ := mul_ne_zero_iff.mp hw
+    exact hc.mul_dvd_of_dvd_of_dvd
+      (ih (by omega) ((Nat.le_mul_of_pos_right _ (by omega)).trans hd) h₁)
+      (ig (by omega) ((Nat.le_mul_of_pos_left _ (by omega)).trans hd) h₂)
+
+def stage (n D Y : ℕ) :=
+   ∑ t ∈ (stock Y).divisors, stepB n t * series (D/t)
+
+theorem final_stage (hs : shallow n D) : stage n D D = cyl n D 1 0 1 := by
+  rw [stage,cyl_conv]
+  let S := (stock D).divisors ∩ Icc 1 D
+  apply (sum_subset (show S ⊆ (stock D).divisors from inter_subset_left) ?_).symm.trans
+    (sum_subset (show S ⊆ Icc 1 D from inter_subset_right) ?_)
+  · intro d hd h
+    have hh : D<d := by
+      have hl := Nat.pos_of_mem_divisors hd
+      by_contra! hv
+      exact h (mem_inter.mpr ⟨hd,mem_Icc.mpr ⟨hl,hv⟩⟩)
+    simp [series,Nat.div_eq_of_lt hh]
+  intro d hd h
+  by_cases hw : stepB n d=0
+  · rw [hw,zero_mul]
+  exact False.elim (h (mem_inter.mpr ⟨Nat.mem_divisors.mpr
+    ⟨step_support hs (mem_Icc.mp hd).1 (mem_Icc.mp hd).2 hw,(stock_pos D).ne'⟩,hd⟩))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+open ArithmeticFunction (cardFactors cardFactors_apply cardFactors_apply_prime_pow)
+
+theorem prime_small (hp : p.Prime) (n k : ℕ) :
+    |stepB n (p^(k+1))| ≤ 8/(p:ℝ) := by
+  by_cases h₂ : p=2
+  · subst p
+    have hh := Nat.mod_eq_zero_of_dvd (dvd_pow_self 2 (by omega : k+1≠0))
+    norm_num [stepB,Local.b,hh]
+  have h : ((|Local.b n (p^(k+1))|:ℚ):ℝ) ≤ ((8/(p:ℚ)^(0+1):ℚ):ℝ) :=
+    Rat.cast_le.mpr (b_bound hp h₂ n (by omega))
+  simpa [stepB] using h
+
+def liftMass (n d : ℕ) := (2:ℝ)^cardFactors d * |stepB n d|
+
+theorem liftMass_le (n d : ℕ) : |stepB n d| ≤ liftMass n d :=
+  le_mul_of_one_le_left (abs_nonneg _) (one_le_pow₀ (by norm_num))
+
+theorem liftMass_as (n d : ℕ) :
+    (heavy (primitiveWeight n) d:ℝ) = liftMass n d := by
+  simp [heavy,primitiveWeight,liftMass,stepB]
+
+theorem liftMass_prime (hp : p.Prime) (n : ℕ) :
+    ∑ i ∈ range (4+1), liftMass n (p^i) ≤ 1+240/(p:ℝ) := by
+  have he : liftMass n (p^0)=1 := by simp [liftMass,stepB,cardFactors_apply]
+  rw [sum_range_succ',he]
+  apply le_trans (b:=(∑ k ∈ range 4, (2:ℝ)^(k+1)*(8/p:ℝ))+1)
+  · apply add_le_add_left
+    refine sum_le_sum fun k _ => ?_
+    rw [liftMass,cardFactors_apply_prime_pow hp]
+    exact mul_le_mul_of_nonneg_left (prime_small hp n k) (by positivity)
+  norm_num [sum_range_succ];ring_nf
+  <;> exact le_rfl
+
+def reserve (Y : ℕ) := (rev (∏ p ∈ allP Y,p))^240
+theorem reserve_nn (Y : ℕ) : 0≤reserve Y := by unfold reserve; positivity
+
+theorem rev_prod {S : Finset ℕ} (hs : ∀ p ∈ S,p.Prime) :
+    rev (∏ p ∈ S,p) = ∏ p ∈ S,rev p := by
+  induction S using Finset.induction_on with
+  | empty => simp [rev]
+  | @insert p S h ih =>
+    have hp := hs p (mem_insert_self ..)
+    have ht : ∀ q ∈ S, q.Prime := fun q h => hs _ (mem_insert_of_mem h)
+    have hc : p.Coprime (∏ q ∈ S,q) := by
+      apply Nat.Coprime.prod_right
+      exact fun q hq => (Nat.coprime_primes hp (ht q hq)).mpr (by rintro rfl;contradiction)
+    rw [prod_insert h,prod_insert h,rev_mul hc,ih ht]
+
+theorem liftMass_sum (n Y : ℕ) :
+    ∑ t ∈ (stock Y).divisors, liftMass n t ≤ reserve Y := by
+  have hp (p) (h : p ∈ allP Y) := (mem_allP.mp h).1
+  have he := congrArg (fun x : ℚ => (x:ℝ)) (sum_heavy hp (fun _ => 4) (primitiveWeight n))
+  push_cast at he
+  simp_rw [liftMass_as] at he
+  rw [stock,he,reserve,rev_prod hp,← prod_pow]
+  refine prod_le_prod (fun p _ => sum_nonneg fun i _ => by unfold liftMass;positivity) ?_
+  intro p h
+  have hr : 1+1/(p:ℝ) ≤ rev p := by simpa using rev_low (hp p h) (show 0<1 by decide)
+  apply (liftMass_prime (hp p h) n).trans
+  apply le_trans _ (pow_le_pow_left₀ (by positivity) hr 240)
+  have hv := one_add_mul_le_pow (show (-2:ℝ)≤1/p by linarith [show (0:ℝ)≤1/p by positivity]) 240
+  norm_num at hv
+  simpa [div_eq_mul_inv] using hv
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+open ArithmeticFunction (cardFactors)
+theorem stock_weight (n Y : ℕ) :
+    ∑ t ∈ (stock Y).divisors, |stepB n t| ≤ reserve Y :=
+  (sum_le_sum fun _ _ => liftMass_le ..).trans (liftMass_sum ..)
+
+theorem series_tail (hz : 0<Z) (hd : 2^s*Z^s≤D) (ht : d∈(stock Z).divisors) :
+    |series (D/d)-series D| ≤ 4/(2:ℝ)^s * 2^cardFactors d := by
+  have hp := Nat.pos_of_mem_divisors ht
+  by_cases h : cardFactors d ≤ s
+  · have hh : d≤Z^s := (Local.pack_bound (fun _ h => mem_allP.mp h) ht).trans
+      (Nat.pow_le_pow_right hz h)
+    have hu : (2:ℝ)^s ≤ ↑(D/d:ℕ)+1 := by
+      apply le_add_of_le_of_nonneg _ (by norm_num)
+      exact_mod_cast (Nat.le_div_iff_mul_le hp).mpr ((Nat.mul_le_mul_left _ hh).trans hd)
+    rw [abs_sub_comm]
+    apply (series_diff (Nat.div_le_self D d)).trans
+    apply le_trans _ (le_mul_of_one_le_right (by positivity) (one_le_pow₀ (by norm_num)))
+    exact div_le_div₀ (by norm_num) (by norm_num) (by positivity) hu
+  have hh : (2:ℝ)^s ≤ 2^cardFactors d := pow_le_pow_right₀ (by norm_num) (le_of_not_ge h)
+  apply (abs_sub ..).trans
+  apply (add_le_add (series_abs _) (series_abs _)).trans
+  exact le_trans (by rw [div_mul_cancel₀ _ (by positivity)];norm_num)
+    (mul_le_mul_of_nonneg_left hh (show (0:ℝ)≤4/2^s by positivity))
+
+def anchor (n Z : ℕ) := (Local.mass (primitiveWeight n) (allP Z) (fun _ => 4):ℝ)
+
+theorem anchor_eq (n Z : ℕ) : anchor n Z = ∑ d ∈ (stock Z).divisors,stepB n d := by
+  have h := congrArg (fun x : ℚ => (x:ℝ)) (sum_b (fun p (h : p ∈ allP Z) =>
+    (mem_allP.mp h).1) (fun _ => 4) (primitiveWeight n))
+  rw [Rat.cast_sum] at h
+  exact h.symm
+
+theorem anchor_pos (n Z : ℕ) : 0 < anchor n Z :=
+  Rat.cast_pos.mpr (Local.mass_pos (fun _ h => (mem_allP.mp h).1) _ _)
+
+theorem stage_close (hz : 0<Z) (hd : 2^s*Z^s≤D) (n : ℕ) :
+    |stage n D Z-anchor n Z*series D| ≤ 4/(2:ℝ)^s * reserve Z := by
+  rw [stage,anchor_eq,sum_mul,← sum_sub_distrib]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans _ (mul_le_mul_of_nonneg_left (liftMass_sum n Z) (by positivity))
+  rw [mul_sum]
+  refine sum_le_sum fun d ht => ?_
+  rw [← mul_sub,abs_mul,liftMass]
+  exact (mul_le_mul_of_nonneg_left (series_tail hz hd ht) (abs_nonneg _)).trans_eq (by ring)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+theorem stock_update (hp : p.Prime) : stock p = stock (p-1)*p^4 := by
+  have he : allP p = insert p (allP (p-1)) := by
+    ext q
+    simp only [mem_allP,mem_insert]
+    by_cases h : q=p
+    · subst q;simp [hp]
+    have := hp.pos
+    simp only [h,false_or]; constructor <;> rintro ⟨hh,hl⟩ <;> exact ⟨hh,by omega⟩
+  have h : p∉allP (p-1) := by rw [mem_allP];have := hp.pos;omega
+  unfold stock Local.pack
+  rw [he,prod_insert h,mul_comm]
+
+theorem stock_coprime (hp : p.Prime) : (stock (p-1)).Coprime (p^4) := by
+  unfold stock Local.pack
+  apply Nat.Coprime.prod_left
+  intro q hq
+  obtain ⟨hh,hl⟩ := mem_allP.mp hq
+  exact Nat.Coprime.pow _ _ ((Nat.coprime_primes hh hp).mpr (by have := hp.pos;omega))
+
+theorem stock_same (hp : ¬p.Prime) : stock p = stock (p-1) := by
+  have he : allP p = allP (p-1) := by
+    ext q
+    rw [mem_allP,mem_allP]
+    have h : q.Prime → q≠p := by rintro h rfl;contradiction
+    constructor <;> rintro ⟨hh,hl⟩ <;> exact ⟨hh,by have := h hh;omega⟩
+  rw [stock,stock,he]
+
+def partialAt (n D d p : ℕ) :=
+  ∑ k ∈ range 4, stepB n (p^(k+1))*series (D/(d*p^(k+1)))
+
+theorem stage_prime (hp : p.Prime) (n D : ℕ) :
+    stage n D p - stage n D (p-1) =
+      ∑ d ∈ (stock (p-1)).divisors, stepB n d * partialAt n D d p := by
+  rw [stage,stage,stock_update hp,divisor_product (stock_coprime hp),← sum_sub_distrib]
+  refine sum_congr rfl fun d hd => ?_
+  rw [Nat.sum_divisors_prime_pow hp,sum_range_succ',pow_zero,mul_one,add_sub_cancel_right,
+    partialAt,mul_sum]
+  refine sum_congr rfl fun k hk => ?_
+  have hc := Nat.Coprime.of_dvd (Nat.mem_divisors.mp hd).1
+    (pow_dvd_pow p (show k+1≤4 from mem_range.mp hk)) (stock_coprime hp)
+  rw [step_mul hc,mul_assoc]
+
+def recent (Z Y d : ℕ) := {p ∈ Ioc Z Y | p.Prime ∧ d∣stock (p-1)}
+
+theorem stage_one (hp : p≤D) (n : ℕ) :
+    stage n D p - stage n D (p-1) =
+      ∑ d ∈ (stock D).divisors, stepB n d *
+        (if p.Prime ∧ d∣stock (p-1) then partialAt n D d p else 0) := by
+  by_cases h : p.Prime
+  · have he : (stock (p-1)).divisors =
+      (stock D).divisors.filter (fun d => p.Prime ∧ d∣stock (p-1)) := by
+      ext d
+      simp [mem_filter,Nat.mem_divisors,(stock_pos D).ne',(stock_pos (p-1)).ne',
+        h,and_true,true_and]
+      exact fun hd => hd.trans (stock_dvd (by omega))
+    simp_rw [mul_ite,mul_zero,← sum_filter,stage_prime h,he]
+  simp [stage,stock_same h,h]
+
+theorem stage_range (hy : Z≤Y) (hD : Y≤D) (n : ℕ) :
+    stage n D Y - stage n D Z =
+      ∑ d ∈ (stock D).divisors, stepB n d * ∑ p ∈ recent Z Y d,partialAt n D d p := by
+  have h : stage n D Y-stage n D Z = ∑ p ∈ Ioc Z Y, (stage n D p - stage n D (p-1)) := by
+    induction Y,hy using Nat.le_induction with
+    | base => simp
+    | succ y hy ih =>
+      rw [sum_Ioc_succ_top hy, Nat.add_sub_cancel,← ih (by omega)]
+      ring
+  rw [h,sum_congr rfl (fun p hp => stage_one ((mem_Ioc.mp hp).2.trans hD) n),sum_comm]
+  exact sum_congr rfl fun d _ => by rw [recent,sum_filter,← mul_sum]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+def calm (n Z X : ℕ) (δ : ℝ) := ∀ a b : ℕ, Z≤a → b≤X →
+  |∑ p ∈ (Ioc a b).filter Nat.Prime,stepB n p| ≤ δ
+
+theorem calm.nn (hc : calm n Z X δ) : 0≤δ := by
+  exact (abs_nonneg _).trans (hc Z X le_rfl le_rfl)
+
+theorem calm.interval (hc : calm n Z X δ) (hu : D≤X) (i d : ℕ) :
+    |∑ p ∈ (recent Z D d).filter (fun p => i*(d*p)≤D),stepB n p| ≤ δ := by
+  let S := (recent Z D d).filter (fun p => i*(d*p)≤D)
+  have hm (p : ℕ) : p∈S ↔ ((Z<p ∧ p≤D) ∧ p.Prime ∧ d∣stock (p-1)) ∧ i*(d*p)≤D := by
+    simp only [S,mem_filter,recent,mem_Ioc]
+  rcases S.eq_empty_or_nonempty with he|hne
+  · change |∑ p ∈ S,stepB n p| ≤ δ
+    simpa [he] using hc.nn
+  have ha := (hm _).mp (min'_mem S hne)
+  have hb := (hm _).mp (max'_mem S hne)
+  have hl := ha.1.1.1
+  have hr := hb.1.1.2
+  have he : S = (Ioc (S.min' hne - 1) (S.max' hne)).filter Nat.Prime := by
+    ext p
+    conv => rhs; rw [mem_filter,mem_Ioc]
+    constructor
+    · intro hh
+      have := S.min'_le p hh
+      exact ⟨⟨by omega,S.le_max' p hh⟩,((hm p).mp hh).1.2.1⟩
+    rintro ⟨⟨h₁,h₂⟩,hp⟩
+    exact (hm _).mpr ⟨⟨⟨by omega,h₂.trans hr⟩,hp,ha.1.2.2.trans (stock_dvd (by omega))⟩,
+      (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ h₂)).trans hb.2⟩
+  change |∑ p ∈ S,stepB n p| ≤ δ
+  rw [he]
+  exact hc _ _ (by omega) (hr.trans hu)
+
+theorem series_expand (hd : 0<d) (hp : p.Prime) (D : ℕ) :
+    series (D/(d*p)) =
+      ∑ i ∈ Icc 1 D,if i*(d*p)≤D then kernelL i else 0 := by
+  rw [series,← sum_filter]
+  congr 1
+  ext i
+  have h := Nat.div_le_self D (d*p)
+  simp only [mem_Icc,mem_filter,← Nat.le_div_iff_mul_le (Nat.mul_pos hd hp.pos)]
+  omega
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+open Mesh (har har_eq)
+theorem calm.first (hc : calm n Z X δ) (hu : D≤X) (hd : 0<d) :
+    |∑ p ∈ recent Z D d,stepB n p * series (D/(d*p))| ≤ δ * har D := by
+  have he : (∑ p ∈ recent Z D d,stepB n p * series (D/(d*p))) =
+      ∑ i ∈ Icc 1 D,(∑ p ∈ (recent Z D d).filter (fun p => i*(d*p)≤D),
+        stepB n p) * kernelL i := by
+    simp_rw [sum_filter,sum_mul]
+    rw [sum_comm (s:=Icc 1 D)]
+    refine sum_congr rfl fun p hp => ?_
+    rw [series_expand hd (mem_filter.mp hp).2.1,mul_sum]
+    exact sum_congr rfl fun i _ => by split <;> simp
+  rw [he,har_eq,mul_sum]
+  apply (abs_sum_le_sum_abs ..).trans
+  refine sum_le_sum fun i _ => ?_
+  rw [abs_mul,kernelL,abs_div,abs_of_nonneg (show (0:ℝ) ≤ i by positivity)]
+  exact mul_le_mul (hc.interval hu i d)
+    (div_le_div_of_nonneg_right (Arc.char_abs i) (by positivity)) (by positivity) hc.nn
+
+theorem repeated_zero (hp : p.Prime) (hq : ¬p∣8*n+1) (hk : 0<k) :
+    stepB n (p^(k+1)) = 0 := by
+  by_cases h₂ : p=2
+  · subst p
+    have hh := Nat.mod_eq_zero_of_dvd (dvd_pow_self 2 (by omega : k+1≠0))
+    norm_num [stepB,Local.b,hh]
+  rw [stepB,Local.b_vanish hp h₂ hq hk,Rat.cast_zero]
+
+theorem repeated_le (hp : p.Prime) (hz : 0<Z) (hl : Z<p) (n D d : ℕ) :
+    |partialAt n D d p - stepB n p * series (D/(d*p))| ≤ 48/Z := by
+  rw [partialAt,sum_range_succ',Nat.zero_add,pow_one,add_sub_cancel_right]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans (b:=∑ _k ∈ range 3, 8/(Z:ℝ)*2)
+  · refine sum_le_sum fun i _ => ?_
+    rw [abs_mul]
+    exact mul_le_mul ((prime_small hp _ _).trans
+      (div_le_div_of_nonneg_left (by norm_num) (by positivity) (by exact_mod_cast hl.le)))
+      (series_abs _) (abs_nonneg _) (by positivity)
+  simp only [sum_const,card_range,nsmul_eq_mul]
+  norm_num
+  exact le_of_eq (by ring)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+theorem no_repeats (hp : p.Prime) (hq : ¬p∣8*n+1) (D d : ℕ) :
+    partialAt n D d p = stepB n p * series (D/(d*p)) := by
+  rw [partialAt,sum_range_succ',Nat.zero_add,pow_one]
+  have hh : (∑ i ∈ range 3, stepB n (p ^ (i + 1 + 1)) * series (D / (d * p ^ (i + 1 + 1)))) = 0 :=
+    sum_eq_zero fun i _ => by rw [repeated_zero hp hq (Nat.succ_pos _),zero_mul]
+  rw [hh,zero_add]
+
+theorem repetitions (hz : 0<Z) (n D d : ℕ) :
+    |(∑ p ∈ recent Z D d,partialAt n D d p) -
+      ∑ p ∈ recent Z D d,stepB n p * series (D/(d*p))| ≤ (bits n+3:ℝ)*(48/Z) := by
+  let f := fun p => partialAt n D d p - stepB n p * series (D/(d*p))
+  let S := (recent Z D d).filter (fun p => p∣8*n+1)
+  have hs : S ⊆ (8*n+1).primeFactors := by
+    intro p hp
+    obtain ⟨hp,hq⟩ := mem_filter.mp hp
+    exact Nat.mem_primeFactors.mpr ⟨(mem_filter.mp hp).2.1,hq,by omega⟩
+  have hc : (S.card:ℝ)≤bits n+3 := by
+    have hb := Majority.precision n
+    exact_mod_cast (card_le_card hs).trans (Typical.size_factors (by omega : n<2^(bits n)))
+  have he : ∑ p ∈ recent Z D d,f p = ∑ p ∈ S,f p := by
+    symm
+    apply sum_subset (filter_subset _ _)
+    intro p hp hh
+    have hq : ¬p∣8*n+1 := fun h => hh (mem_filter.mpr ⟨hp,h⟩)
+    exact sub_eq_zero.mpr (no_repeats (mem_filter.mp hp).2.1 hq _ _)
+  rw [← sum_sub_distrib]
+  change |∑ p ∈ recent Z D d,f p| ≤ _
+  rw [he]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans (b := ∑ _p ∈ S, (48:ℝ)/Z)
+  · refine sum_le_sum fun p hp => ?_
+    have hh := mem_filter.mp (mem_filter.mp hp).1
+    exact repeated_le hh.2.1 hz (mem_Ioc.mp hh.1).1 _ _ _
+  rw [sum_const,nsmul_eq_mul]
+  gcongr
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+open Mesh (har har_mono)
+def changeCost (n Z X : ℕ) (δ : ℝ) := δ * har X + (bits n+3:ℝ)*(48/Z)
+
+theorem calm.single (hc : calm n Z X δ) (hz : 0<Z) (hu : D≤X) (hd : 0<d) :
+    |∑ p ∈ recent Z D d,partialAt n D d p| ≤ changeCost n Z X δ := by
+  have h := repetitions hz n D d
+  have h₁ := hc.first hu hd
+  have h₂ := mul_le_mul_of_nonneg_left (har_mono hu) hc.nn
+  unfold changeCost
+  rw [abs_le] at h h₁ ⊢
+  constructor <;> linarith only [h,h₁,h₂]
+
+theorem calm.change (hc : calm n Z X δ) (hz : 0<Z) (hl : Z≤D) (hu : D≤X) :
+    |stage n D D - stage n D Z| ≤ reserve D * changeCost n Z X δ := by
+  have h : 0 ≤ changeCost n Z X δ := (abs_nonneg _).trans (hc.single hz hu (d:=1) (by decide))
+  rw [stage_range hl le_rfl n]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans _ (mul_le_mul_of_nonneg_right (stock_weight n D) h)
+  rw [sum_mul]
+  refine sum_le_sum fun d hd => ?_
+  rw [abs_mul]
+  exact mul_le_mul_of_nonneg_left (hc.single hz hu (Nat.pos_of_mem_divisors hd)) (by positivity)
+
+theorem calm.predict (hc : calm n Z X δ) (hs : shallow n X)
+    (hz : 0<Z) (hl : Z≤D) (hu : D≤X) (hd : 2^s*Z^s≤D) :
+    anchor n Z/2 - 4/(2:ℝ)^s * reserve Z - reserve D * changeCost n Z X δ ≤ cyl n D 1 0 1 := by
+  have he := (abs_le.mp (hc.change hz hl hu)).1
+  rw [final_stage (fun p hp h => hs p hp (h.trans hu))] at he
+  have ha := mul_le_mul_of_nonneg_left (series_pos (show 1≤D from hz.trans_le hl))
+    (anchor_pos n Z).le
+  linarith only [he,ha,(abs_le.mp (stage_close hz hd n)).1]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+theorem primorial_log (Y : ℕ) : Real.log (∏ p ∈ allP Y,(p:ℝ)) ≤ ((Y^2:ℕ):ℝ) := by
+  have hp (p : ℕ) (h : p ∈ allP Y) : (0:ℝ)<p := by exact_mod_cast (mem_allP.mp h).1.pos
+  have hs : (allP Y).card ≤ Y := by
+    apply (card_le_card (show allP Y ⊆ Icc 1 Y from filter_subset _ _)).trans
+    rw [Nat.card_Icc];omega
+  rw [Real.log_prod (fun p h => (hp p h).ne')]
+  apply le_trans (b:=∑ _p ∈ allP Y,(Y:ℝ)) (sum_le_sum fun p h =>
+    (Real.log_le_self (hp p h).le).trans (by exact_mod_cast (mem_allP.mp h).2))
+  rw [sum_const,nsmul_eq_mul,Nat.cast_pow,sq]
+  gcongr
+
+def capRev (k : ℕ) := (8*(k:ℝ)+54)^240
+
+theorem reserve_le (hy : 0<Y) (hk : Y≤2^k) : reserve Y ≤ capRev k := by
+  have hm : 0<∏ p ∈ allP Y,p := prod_pos fun p h => (mem_allP.mp h).1.pos
+  have hl : Real.log (↑(∏ p ∈ allP Y,p):ℝ) ≤ ((Y^2:ℕ):ℝ) := by
+    rw [Nat.cast_prod]
+    exact primorial_log Y
+  have hh := Real.log_le_log (by positivity : (0:ℝ)<Y) (show (Y:ℝ)≤2^k by exact_mod_cast hk)
+  have he : 2*(Real.log (↑(Y^2:ℕ):ℝ)+8) ≤ Real.log (2^(4*k+26)) := by
+    rw [Real.log_pow] at hh
+    rw [Nat.cast_pow,Real.log_pow,Real.log_pow]
+    push_cast
+    linarith only [hh,Real.log_two_gt_d9]
+  apply pow_le_pow_left₀ (rev_nn _) ((rev_core hm (by positivity) hl he).trans _)
+  push_cast
+  linarith
+
+def seed (Z : ℕ) := Real.exp (-558 - 1.5*Real.log (Real.log Z))
+theorem seed_le (hz : 2≤Z) (n : ℕ) : seed Z ≤ anchor n Z := by
+  have h := Real.exp_le_exp.mpr (Typical.small_prod hz (fun _ => 4) n)
+  unfold anchor at *
+  exact h.trans_eq (Real.exp_log (anchor_pos _ _))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+open Mesh (har har_mono har_pow)
+def budgetOK (n Z k s : ℕ) (δ u : ℝ) :=
+  2*u + capRev k * (4/(2:ℝ)^s + (δ*(k+1) + (bits n+3)*(48/Z))) ≤ seed Z/2
+
+theorem calm.predictCap (hc : calm n Z X δ) (hs : shallow n D)
+    (hz : 2≤Z) (hl : Z≤D) (hu : D≤X) (hk : X≤2^k) (hd : 2^s*Z^s≤D)
+    (hb : budgetOK n Z k s δ u) : 2*u≤cyl n D 1 0 1 := by
+  have hc' : calm n Z D δ := fun a b ha hb => hc a b ha (hb.trans hu)
+  have hp := hc'.predict hs (by omega) hl le_rfl hd
+  have hr := reserve_le (by omega : 0<Z) (hl.trans (hu.trans hk))
+  have hr' := reserve_le (by omega : 0<D) (hu.trans hk)
+  have hd' : 0≤changeCost n Z D δ :=
+    (abs_nonneg _).trans (hc'.single (by omega) le_rfl (by decide : 0<1))
+  have ha : changeCost n Z D δ ≤ δ*(k+1)+(bits n+3:ℝ)*(48/Z) := by
+    exact add_le_add_left (mul_le_mul_of_nonneg_left
+      ((har_mono (hu.trans hk)).trans (har_pow k)) hc.nn) _
+  have hv := mul_le_mul hr' ha hd' ((reserve_nn _).trans hr')
+  have hw := mul_le_mul_of_nonneg_left hr (show (0:ℝ)≤4/2^s by positivity)
+  unfold budgetOK at hb
+  linarith only [hb,hp,hv,hw,seed_le hz n]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+
+open Wide (height grid transition start)
+open Majority (spanT)
+open Spectrum (freq)
+def burst (n j : ℕ) (u : ℝ) :=
+  ∃ d ∈ transition (spanT n), ∃ z ∈ tones d (width n (laps j)),
+    allowance (laps j) u < ‖sweep n d (width n (laps j)) 0 1 (freq z)‖
+
+def test (n Z X k s j : ℕ) (δ u : ℝ) :=
+  2≤Z ∧ Z ≤ start (spanT n) 1 ∧ 2^s*Z^s ≤ start (spanT n) 1 ∧
+  2*spanT n≤X ∧ X≤2^k ∧ budgetOK n Z k s δ u ∧
+  grid n ≠ 1 ∧ laps j+2≤4*bits n ∧ 0<u ∧ limit n≤2^j*u ∧ 8*(1+LogBound.tau n)<height n*u
+
+theorem drift_test (hn : 40000000<n) (hf : ¬GoalAt n) (ha : Remaining.admissible n)
+    (ht : test n Z X k s j δ u) : ¬calm n Z X δ ∨ burst n j u := by
+  obtain ⟨hz,hl,hd,hx,hk,hb,hg,hm,hu,hj,hh⟩ := ht
+  by_cases hc : calm n Z X δ
+  · right
+    obtain ⟨d,hD,he⟩ := stationary hn hf ha hg hm (show oriented 0 1 by norm_num [oriented]) hu hj hh
+    refine ⟨d,hD,he.resolve_left ?_⟩
+    obtain ⟨lo,up⟩ := mem_Icc.mp hD
+    have hs : shallow n d := fun p hp h => Wide.shallow_of hn hf ha p hp (h.trans up)
+    exact (hc.predictCap hs hz (hl.trans lo) (up.trans hx) hk (hd.trans lo) hb).not_gt
+  exact .inl hc
+
+def stressed (n : ℕ) := ∀ Z X k s j δ u, test n Z X k s j δ u → ¬calm n Z X δ ∨ burst n j u
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+
+structure LargeAt (n w : ℕ) : Prop where
+  wide : 64 ≤ w
+  low : 2^30*w^2 ≤ bits n
+  high : bits n ≤ 2^w
+
+def rankBits (n : ℕ) := Nat.log 2 (bits n)+1
+theorem square_floor (hw : 64≤w) : 2^30*w^2 ≤ 2^(w-1) := by
+  induction w,hw using Nat.le_induction with
+  | base => decide
+  | succ w hw ih =>
+    rw [Nat.add_sub_cancel,show (2:ℕ)^w = 2^(w-1)*2 by rw [← pow_succ,Nat.sub_add_cancel (by omega)]]
+    exact le_trans (by nlinarith : 2^30*(w+1)^2 ≤ 2^30*w^2*2) (Nat.mul_le_mul_right _ ih)
+
+theorem make_large (hw : 64≤rankBits n) : LargeAt n (rankBits n) :=
+  ⟨hw,(square_floor hw).trans (Nat.pow_log_le_self _ (Nat.succ_pos _).ne'),
+    (Nat.lt_pow_succ_log_self (by decide) _).le⟩
+
+theorem LargeAt.linear (g : LargeAt n w) : 2^30*w ≤ bits n := by
+  exact (Nat.mul_le_mul_left _ (Nat.le_self_pow (by decide) w)).trans g.low
+
+theorem bits_low (n : ℕ) : 2^(bits n - 1) ≤ 8*n+1 := Nat.pow_log_le_self _ (by omega)
+
+theorem LargeAt.big (g : LargeAt n w) : 40000000<n := by
+  have hl := g.linear
+  have hw := g.wide
+  have h := (Nat.pow_le_pow_right (by decide : 0<2) (show 30≤bits n-1 by omega)).trans
+    (bits_low n)
+  omega
+
+theorem LargeAt.lower (g : LargeAt n w) : 2^(bits n) ≤ 32*n := by
+  have h := bits_low n
+  have := g.big
+  unfold bits at *
+  rw [Nat.add_sub_cancel] at h
+  rw [pow_succ]
+  omega
+
+theorem LargeAt.grid (g : LargeAt n w) : Wide.grid n ≠ 1 := by
+  intro he
+  have hl := g.linear
+  have hw := g.wide
+  have h := Wide.grid_large n
+  rw [he,mul_one] at h
+  have hz : 3072*bits n ≤ 2^(12+w) := by
+    rw [pow_add]
+    exact Nat.mul_le_mul (by decide) g.high
+  have hu := (Nat.mul_lt_mul_of_pos_left (h.trans_le (Nat.pow_le_pow_left hz 4))
+    (show 0<32 by decide))
+  rw [show (32:ℕ)=2^5 by decide,← pow_mul,← pow_add] at hu
+  exact (g.lower.trans_lt hu).not_ge (Nat.pow_le_pow_right (by decide) (by omega))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+
+def zone (w : ℕ) := 2^(65536*w)
+def scaleUp (w : ℕ) := seed (zone w)/8
+def slack (w : ℕ) : ℝ := 1/2^(400*w)
+
+theorem LargeAt.zone (g : LargeAt n w) : 2 ≤ Window.zone w := by
+  have := g.wide
+  exact Nat.le_self_pow (by omega : 65536*w≠0) _
+
+theorem LargeAt.cut (g : LargeAt n w) :
+    2^(400*w)*(Window.zone w)^(400*w) ≤ start (spanT n) 1 := by
+  let v := 400*w+65536*w*(400*w)
+  have hw := g.wide
+  have h₁ : (v+2)*2 ≤ bits n-1 := by
+    have h := g.low
+    unfold v
+    have h' : (400*w+65536*w*(400*w)+2)*2+1 ≤ bits n := by nlinarith
+    omega
+  have h₂ := (Nat.pow_le_pow_right (by decide : 0<2) h₁).trans (bits_low n)
+  have h₃ : 2^(v+2) ≤ spanT n := by
+    apply (Nat.pow_le_pow_iff_left (by decide : 2≠0)).mp
+    rw [← pow_mul]
+    exact h₂.trans (Nat.sqrt_lt'.mp (Nat.lt_succ_self (8*n+1).sqrt)).le
+  rw [Window.zone,← pow_mul,← pow_add]
+  change 2^v ≤ _
+  rw [pow_add] at h₃
+  have hp : 0 < 2^v := by positivity
+  unfold start
+  omega
+
+theorem LargeAt.zone_start (g : LargeAt n w) : Window.zone w ≤ start (spanT n) 1 := by
+  have := g.wide
+  exact (Nat.le_self_pow (by omega : 400*w≠0) _).trans
+    ((Nat.le_mul_of_pos_left _ (by positivity)).trans g.cut)
+
+theorem LargeAt.top (g : LargeAt n w) : 2*spanT n ≤ 2^(bits n+1) := by
+  rw [pow_succ']
+  exact Nat.mul_le_mul_left _ ((Majority.span_upper g.big).trans (Majority.precision _))
+
+theorem seed_floor (hw : 64≤w) : 1/(2:ℝ)^(20*w) ≤ scaleUp w := by
+  have hv : (1:ℝ)<zone w := by
+    exact_mod_cast (Nat.le_self_pow (by omega : 65536*w≠0) 2 : 1<zone w)
+  have hl : Real.log (zone w) ≤ 2^(16+w) := by
+    rw [zone,Nat.cast_pow,Real.log_pow,pow_add]
+    push_cast
+    have ht : (w:ℝ)≤2^w := by exact_mod_cast (Nat.lt_two_pow_self (n:=w)).le
+    have h := mul_le_mul_of_nonneg_left Real.log_two_lt_d9.le (show (0:ℝ)≤65536*w by positivity)
+    linarith
+  have hh := Real.log_le_log (Real.log_pos hv) hl
+  rw [Real.log_pow] at hh
+  push_cast at hh
+  rw [scaleUp,seed,le_div_iff₀ (by norm_num),← Real.log_le_iff_le_exp (by positivity),
+    Real.log_mul (by positivity) (by norm_num),Real.log_div (by norm_num) (by positivity),
+    Real.log_one,Real.log_pow,show (8:ℝ)=2^3 by norm_num,Real.log_pow]
+  push_cast
+  have h : (64:ℝ)≤w := by exact_mod_cast hw
+  nlinarith only [hh,Real.log_two_gt_d9,Real.log_two_lt_d9,
+    mul_le_mul_of_nonneg_right h (Real.log_pos (by norm_num : (1:ℝ)<2)).le]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+
+theorem LargeAt.cap (g : LargeAt n w) :
+    capRev (bits n+1) ≤ (2:ℝ)^(260*w) := by
+  have hw := g.wide
+  have hh : 8*(bits n+1)+54 ≤ 2^(w+4) := by
+    have := g.high
+    have h : 8 ≤ 2^w := Nat.pow_le_pow_right (by decide : 0<2) (show 3≤w by omega)
+    rw [pow_add];omega
+  have he : 8*↑(bits n+1:ℕ)+54 ≤ (2:ℝ)^(w+4) := by exact_mod_cast hh
+  exact (pow_le_pow_left₀ (by positivity) he 240).trans (by
+    rw [← pow_mul]; exact pow_le_pow_right₀ (by norm_num) (by omega))
+
+theorem LargeAt.bracket (g : LargeAt n w) :
+    (4/(2:ℝ)^(400*w) + (slack w*(↑(bits n+1:ℕ)+1) + (bits n+3:ℝ)*(48/Window.zone w)))
+      ≤ 2^(10*w)/2^(400*w) := by
+  have hh : (2:ℝ)^(400*w) ≤ Window.zone w := by
+    exact_mod_cast (Nat.pow_le_pow_right (by decide : 0<2) (by omega : 400*w≤65536*w))
+  have h : 4+((bits n+1+1)+(bits n+3)*48) ≤ 2^(10*w) := by
+    have hw := g.wide
+    have := g.high
+    have hp : 4 ≤ 2^w := Nat.pow_le_pow_right (by decide : 0<2) (show 2≤w by omega)
+    apply le_trans _ (Nat.pow_le_pow_right (by decide : 0<2) (by omega : w+7≤10*w))
+    rw [pow_add];omega
+  apply le_trans (add_le_add le_rfl (add_le_add le_rfl (mul_le_mul_of_nonneg_left
+    (div_le_div_of_nonneg_left (by norm_num) (by positivity) hh) (by positivity))))
+  rw [slack,div_mul_eq_mul_div,← mul_div_assoc,← add_div,← add_div,one_mul]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact_mod_cast h
+
+theorem LargeAt.budget (g : LargeAt n w) :
+    budgetOK n (Window.zone w) (bits n+1) (400*w) (slack w) (scaleUp w) := by
+  have h := mul_le_mul g.cap g.bracket (by unfold slack;positivity) (by positivity)
+  conv at h => rhs; rw [← mul_div_assoc,← pow_add]
+  have he : (2:ℝ)^(260*w+10*w)/2^(400*w) ≤ scaleUp w := by
+    apply le_trans _ (seed_floor g.wide)
+    rw [div_le_div_iff₀ (by positivity) (by positivity),← pow_add,one_mul]
+    exact pow_le_pow_right₀ (by norm_num) (by omega)
+  unfold budgetOK
+  have hp : 0 ≤ scaleUp w := (by positivity : (0:ℝ)≤1/2^(20*w)).trans (seed_floor g.wide)
+  have := h.trans he
+  unfold scaleUp at *
+  linarith
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+
+theorem LargeAt.price (g : LargeAt n w) : limit n ≤ (2:ℝ)^(40*w) := by
+  have hw := g.wide
+  have hb := g.high
+  have hx : (bits n:ℝ) ≤ 2^w := by exact_mod_cast hb
+  have ht : 4*(Nat.log 2 (bits n):ℝ)+54 ≤ 2^(w+6) := by
+    have h : 4*Nat.log 2 (bits n)+54 ≤ 2^(w+6) := by
+      rw [pow_add]
+      have h₁ := Nat.log_le_self 2 (bits n)
+      have h₂ : 0<2^w := by positivity
+      omega
+    exact_mod_cast h
+  have hy : (bits n:ℝ)+2 ≤ 2^(w+6) := by
+    have h : bits n+2 ≤ 2^(w+6) := by
+      rw [pow_add]
+      have h₂ : 0<2^w := by positivity
+      omega
+    exact_mod_cast h
+  rw [limit,cost]
+  calc
+    _ ≤ (2:ℝ)^70*((2^(w+6))^14*(2^(w+6))^8)*(2^16*2^w) := by gcongr <;> norm_num
+    _ ≤ _ := by
+      simp only [← pow_mul,← pow_add]
+      exact pow_le_pow_right₀ (by norm_num) (by omega)
+
+theorem LargeAt.threshold (g : LargeAt n w) : limit n ≤ (2:ℝ)^(64*w)*scaleUp w := by
+  apply g.price.trans
+  apply le_trans _ (mul_le_mul_of_nonneg_left (seed_floor g.wide) (by positivity))
+  rw [← mul_div_assoc,mul_one,le_div_iff₀ (by positivity),← pow_add]
+  exact pow_le_pow_right₀ (by norm_num) (by omega)
+
+theorem LargeAt.hgt (g : LargeAt n w) : n < (3*height n)^4 := by
+  apply (Wide.grid_large n).trans_le
+  apply Nat.pow_le_pow_left
+  rw [show 3072*bits n*Wide.grid n = 3*(1024*bits n*Wide.grid n) by ring]
+  exact Nat.mul_le_mul_left _ (Wide.grid_bound g.grid)
+
+theorem LargeAt.spare (g : LargeAt n w) : 2^(6200+160*w)<n := by
+  have hl := g.linear
+  have hw := g.wide
+  apply Nat.lt_of_mul_lt_mul_left (a:=32)
+  apply lt_of_lt_of_le _ g.lower
+  rw [show (32:ℕ)=2^5 by decide,← pow_add]
+  exact Nat.pow_lt_pow_right (by decide) (by omega)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+
+theorem LargeAt.tauSmall (g : LargeAt n w) :
+    8*(1+n.divisors.card)*2^(20*w) < height n := by
+  have hn : 0<n := (show 0<40000000 by decide).trans g.big
+  have ht : 0<n.divisors.card :=
+    Finset.card_pos.mpr ⟨1,Nat.mem_divisors.mpr ⟨one_dvd _,hn.ne'⟩⟩
+  apply Nat.lt_of_mul_lt_mul_left (a:=3)
+  have h : 3*(8*(1+n.divisors.card)*2^(20*w)) ≤ 2^(6+20*w)*n.divisors.card := by
+    rw [pow_add,← mul_assoc 3,mul_right_comm (2^6)]
+    exact Nat.mul_le_mul_right _ (by omega)
+  apply h.trans_lt
+  apply (Nat.pow_lt_pow_iff_left (by decide : 8≠0)).mp
+  rw [mul_pow,← pow_mul]
+  apply lt_of_le_of_lt (Nat.mul_le_mul_left _ (Mesh.tau_bound (by decide : 0<8) n))
+  rw [show Mesh.tax 8 = 2^6144 by
+        change ((2^3:ℕ)^8)^256 = _
+        rw [← pow_mul,← pow_mul],← mul_assoc,← pow_add]
+  have hq := (Nat.pow_le_pow_right (by decide : 0<2)
+    (by omega : (6+20*w)*8+6144≤6200+160*w)).trans_lt g.spare
+  have hh := Nat.mul_lt_mul_of_pos_right hq hn
+  apply hh.trans
+  rw [← sq,show (8:ℕ)=4*2 by decide,pow_mul]
+  exact Nat.pow_lt_pow_left g.hgt (by decide)
+
+theorem LargeAt.ready (g : LargeAt n w) :
+    test n (Window.zone w) (2^(bits n+1)) (bits n+1) (400*w) (64*w) (slack w) (scaleUp w) := by
+  have hw := g.wide
+  have hl := g.linear
+  have hu := seed_floor hw
+  refine ⟨g.zone,g.zone_start,g.cut,g.top,le_rfl,g.budget,g.grid,by unfold laps;omega,
+    lt_of_lt_of_le (by positivity) hu,g.threshold,?_⟩
+  apply lt_of_lt_of_le _ (mul_le_mul_of_nonneg_left hu (by positivity))
+  rw [← mul_div_assoc,mul_one,lt_div_iff₀ (by positivity),LogBound.tau]
+  exact_mod_cast g.tauSmall
+
+theorem LargeAt.force (g : LargeAt n w) (hf : ¬GoalAt n) (ha : Remaining.admissible n) :
+    ¬calm n (Window.zone w) (2^(bits n+1)) (slack w) ∨ burst n (64*w) (scaleUp w) :=
+  drift_test g.big hf ha g.ready
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+
+def endB (b : ℕ) := b/2+3
+theorem top_half (n : ℕ) : 2*spanT n ≤ 2^endB (bits n) := by
+  have h : (8*n+1).sqrt ≤ 2^(bits n/2+1) := by
+    apply (Nat.pow_le_pow_iff_left (by decide : 2≠0)).mp
+    rw [← pow_mul]
+    exact (Nat.le_sqrt'.mp le_rfl).trans ((Majority.precision n).trans
+      (Nat.pow_le_pow_right (by decide) (by omega)))
+  have hp : 0<2^(bits n/2+1) := by positivity
+  rw [endB,show bits n/2+3 = (bits n/2+1)+2 by omega,pow_add,spanT]
+  omega
+
+theorem test.smaller (ht : test n Z X k s j δ u) (hx : Y≤X) (hy : 2*spanT n≤Y) :
+    test n Z Y k s j δ u := by
+  obtain ⟨a,b,c,_,d,e⟩ := ht
+  exact ⟨a,b,c,hy,hx.trans d,e⟩
+
+theorem LargeAt.readyHalf (g : LargeAt n w) :
+    test n (Window.zone w) (2^endB (bits n)) (bits n+1) (400*w) (64*w) (slack w) (scaleUp w) := by
+  apply g.ready.smaller _ (top_half n)
+  have := g.linear
+  have := g.wide
+  exact Nat.pow_le_pow_right (by decide) (by unfold endB;omega)
+
+def part (a b : ℕ) := (Ioc a b).filter Nat.Prime
+
+theorem part_mem : p∈part a b ↔ (a<p ∧ p≤b) ∧ p.Prime := by
+  simp only [part,mem_filter,mem_Ioc]
+
+theorem part_primes (ha : 2≤a) (hb : b≤Q) : part a b ⊆ primesTo Q := by
+  intro p hp
+  obtain ⟨⟨hl,hr⟩,hh⟩ := part_mem.mp hp
+  exact mem_primesTo.mpr ⟨hr.trans hb,hh,by omega⟩
+
+theorem part_drift (ha : 2≤a) (b n : ℕ) : ∑ p ∈ part a b,stepB n p = drift (part a b) n :=
+  sum_congr rfl fun _ hp => tilt_eq (part_primes ha le_rfl hp) _
+
+theorem part_add (ha : a≤d) (hb : d≤b) (n : ℕ) :
+    drift (part a b) n = drift (part a d) n + drift (part d b) n := by
+  have he : part a b = part a d ∪ part d b := by
+    ext p
+    simp only [part_mem,mem_union]
+    by_cases h : p.Prime <;> simp [h] <;> omega
+  have hd : Disjoint (part a d) (part d b) := by
+    rw [disjoint_left]
+    intro p hp hq
+    exact (part_mem.mp hq).1.1.not_ge (part_mem.mp hp).1.2
+  rw [he,drift,sum_union hd,drift,drift]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+
+def markAt (B P l : ℕ) := P+l*(P/B)
+def regular (B P n : ℕ) := ∀ l≤B, |drift (part P (markAt B P l)) n| < 1/(B:ℝ)
+
+theorem drift_short (hp : 2≤P) (ha : P≤a) (hb : b-a≤P/B) (hB : 0<B) (n : ℕ) :
+    |drift (part a b) n| ≤ 4/(B:ℝ) := by
+  have hv : 0<P := by omega
+  have hc : (part a b).card*B ≤ P := by
+    apply le_trans _ (Nat.div_mul_le_self P B)
+    exact Nat.mul_le_mul_right _ ((card_le_card (show part a b ⊆ Ioc a b from
+      filter_subset _ _)).trans (by rwa [Nat.card_Ioc]))
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans (b:=∑ _p ∈ part a b,(4:ℝ)/P)
+  · refine sum_le_sum fun p h => ?_
+    have hh := (part_mem.mp h).1.1
+    exact (tilt_le (part_primes (hp.trans ha) le_rfl h) n).trans
+      (div_le_div_of_nonneg_left (by norm_num) (by positivity) (by exact_mod_cast ha.trans hh.le))
+  rw [sum_const,nsmul_eq_mul,← mul_div_assoc,div_le_div_iff₀ (by positivity) (by positivity)]
+  have hh : ((part a b).card:ℝ)*B≤P := by exact_mod_cast hc
+  linarith
+
+theorem mark_close (hB : 0<B) (hp : 0<P) (hd : B∣P) (ha : P≤a) (hb : a≤2*P) :
+    ∃ l≤B, markAt B P l ≤ a ∧ a-markAt B P l ≤ P/B := by
+  have hh : 0 < P/B := Nat.div_pos (Nat.le_of_dvd hp hd) hB
+  let l := (a-P)/(P/B)
+  have ht := Nat.div_mul_le_self (a-P) (P/B)
+  have hu := Nat.lt_mul_div_succ (a-P) hh
+  refine ⟨l,?_,?_,?_⟩
+  · apply Nat.le_of_mul_le_mul_right _ hh
+    rw [Nat.mul_div_cancel' hd]
+    exact ht.trans (by omega)
+  · unfold markAt l;omega
+  · rw [mul_add,mul_one,mul_comm (P/B)] at hu
+    unfold markAt l;omega
+
+theorem regular.prefix (h : regular B P n) (hB : 0<B) (hp : 2≤P) (hd : B∣P)
+    (ha : P≤a) (hb : a≤2*P) : |drift (part P a) n| ≤ 5/(B:ℝ) := by
+  obtain ⟨l,hl,h₁,h₂⟩ := mark_close hB (by omega) hd ha hb
+  have hm : P ≤ markAt B P l := Nat.le_add_right .. 
+  rw [part_add hm h₁]
+  apply (abs_add_le ..).trans
+  exact (add_le_add (h l hl).le (drift_short hp hm h₂ hB n)).trans_eq (by ring)
+
+theorem regular.interval (h : regular B P n) (hB : 0<B) (hp : 2≤P) (hd : B∣P)
+    (ha : P≤a) (hab : a≤b) (hb : b≤2*P) : |drift (part a b) n| ≤ 10/(B:ℝ) := by
+  rw [eq_sub_of_add_eq' (part_add ha hab n).symm]
+  exact (abs_sub ..).trans ((add_le_add (h.prefix hB hp hd (ha.trans hab) hb)
+    (h.prefix hB hp hd ha (hab.trans hb))).trans_eq (by ring))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+
+theorem across (hi : i≤K) (hB : 0<B) (hp : 2≤2^i) (hd : B∣2^i)
+    (hr : ∀ j ∈ Ico i K, regular B (2^j) n) (ha : 2^i≤a) (hb : b≤2^K) (hab : a≤b) :
+    |drift (part a b) n| ≤ (K:ℝ)*(10/B) := by
+  induction K,hi using Nat.le_induction generalizing b with
+  | base =>
+    have he : b=a := by omega
+    simp [he,drift,part]
+    positivity
+  | succ K hk ih =>
+    have ht := hr K (mem_Ico.mpr ⟨hk,K.lt_succ_self⟩)
+    have h₁ := hp.trans (Nat.pow_le_pow_right (by decide) hk)
+    have h₂ := hd.trans (pow_dvd_pow 2 hk)
+    have hsub : ∀ j ∈ Ico i K, regular B (2^j) n := (fun j hj => hr j (mem_Ico.mpr
+      ⟨(mem_Ico.mp hj).1,(mem_Ico.mp hj).2.trans K.lt_succ_self⟩))
+    rw [Nat.cast_add,Nat.cast_one,add_mul,one_mul]
+    rw [pow_succ'] at hb
+    rcases le_total b (2^K) with h|h
+    · exact (ih hsub h hab).trans (le_add_of_nonneg_right (by positivity))
+    rcases le_total (2^K) a with he|he
+    · exact (ht.interval hB h₁ h₂ he hab hb).trans (le_add_of_nonneg_left (by positivity))
+    rw [part_add he h]
+    exact (abs_add_le ..).trans (add_le_add (ih hsub le_rfl he) (ht.interval hB h₁ h₂ le_rfl h hb))
+
+theorem from_regular (hi : i≤K) (hB : 0<B) (hp : 2≤2^i) (hd : B∣2^i)
+    (hr : ∀ j ∈ Ico i K, regular B (2^j) n) (ht : (K:ℝ)*(10/B) ≤ δ) :
+    calm n (2^i) (2^K) δ := by
+  intro a b ha hb
+  rcases le_or_gt a b with hab|hab
+  · rw [show (Ioc a b).filter Nat.Prime = part a b from rfl, part_drift (hp.trans ha)]
+    exact (across hi hB hp hd hr ha hb hab).trans ht
+  simp only [Ioc_eq_empty_of_le hab.le,filter_empty,sum_empty,abs_zero]
+  exact le_trans (by positivity) ht
+
+def meshSize (w : ℕ) := 2^(404*w)
+
+theorem mesh_slack (hw : 64≤w) (hb : b≤2^w) (hk : K≤b) : (K:ℝ)*(10/meshSize w) ≤ slack w := by
+  have hh : K*10 ≤ 2^(4*w) := by
+    apply le_trans (Nat.mul_le_mul (hk.trans hb) (by decide : 10≤2^4))
+    rw [← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by omega)
+  rw [slack,meshSize,Nat.cast_pow,Nat.cast_ofNat,← mul_div_assoc,
+    div_le_div_iff₀ (by positivity) (by positivity),one_mul]
+  exact_mod_cast (Nat.mul_le_mul_right (2^(400*w)) hh).trans (by rw [← pow_add];ring_nf;exact le_rfl)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+
+def momentOrder (b j : ℕ) := b/(3*(j+1))+1
+def momentSize (b j : ℕ) := max b (2*(j+1)*momentOrder b j)
+def driftExp (b : ℕ) := 17*b/25
+
+theorem order_bounds (hb : 18≤b) (hj : j<endB b) :
+    b ≤ 3*((j+1)*momentOrder b j) ∧ 3*((j+1)*momentOrder b j) ≤ 2*b := by
+  have hh := Nat.lt_mul_div_succ b (show 0<3*(j+1) by omega)
+  have he := Nat.mul_div_le b (3*(j+1))
+  rw [momentOrder,← mul_assoc]
+  refine ⟨hh.le,?_⟩
+  by_cases h : 3*(j+1)≤b
+  · rw [mul_add,mul_one];omega
+  rw [Nat.div_eq_of_lt (by omega : b<3*(j+1)),zero_add,mul_one]
+  unfold endB at hj
+  omega
+
+theorem size_exponent (hb : 18≤b) (hw : 64≤w) (hl : 65536*w≤j) (hj : j<endB b) :
+    momentSize b j + (6+404*w*3)*momentOrder b j ≤ j*momentOrder b j + driftExp b := by
+  obtain ⟨h₀,h₁⟩ := order_bounds hb hj
+  have hs := Nat.mul_le_mul_right (momentOrder b j)
+    (by omega : 50*(7+404*w*3) ≤ j+1)
+  rw [← mul_assoc 3, mul_assoc 3] at h₀ h₁
+  rw [mul_assoc,show 7+404*w*3=1+(6+404*w*3) by omega,add_mul,one_mul,add_mul j 1,one_mul] at hs
+  rw [add_mul,one_mul] at h₀ h₁
+  rw [momentSize,mul_assoc,add_mul,one_mul,driftExp]
+  omega
+
+theorem order_mesh (hb : b≤2^w) (hw : 64≤w) (j : ℕ) : momentOrder b j ≤ meshSize w := by
+  apply le_trans (b:=2^(w+1))
+  · unfold momentOrder
+    rw [pow_succ]
+    have := Nat.div_le_self b (3*(j+1))
+    have h : 0<2^w := by positivity
+    omega
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+theorem extend_grid (b j : ℕ) :
+    RootMoment.Grid (2^(j+1)) (2^momentSize b j) (2*momentOrder b j) := by
+  refine ⟨by positivity,?_⟩
+  rw [← pow_mul,← mul_assoc,mul_comm (j+1) 2]
+  exact Nat.pow_le_pow_right (by decide) (le_max_right ..)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+
+def flagged (b w j l : ℕ) :=
+  (range (2^b)).filter fun n =>
+    1/(meshSize w:ℝ) ≤ |drift (part (2^j) (markAt (meshSize w) (2^j) l)) n|
+
+theorem flag_bound (hb : 18≤b) (hw : 64≤w) (hu : b≤2^w)
+    (hl : 65536*w≤j) (hj : j<endB b) (hm : l ≤ meshSize w) :
+    (flagged b w j l).card ≤ 64*2^driftExp b := by
+  let M := markAt (meshSize w) (2^j) l
+  let S := part (2^j) M
+  have hp : 2≤2^j := Nat.le_self_pow (by omega) _
+  have hM : M ≤ 2^(j+1) := by
+    have h := (Nat.mul_le_mul_right (2^j/meshSize w) hm).trans (Nat.mul_div_le _ _)
+    rw [pow_succ']
+    unfold M markAt
+    omega
+  have hs : S ⊆ Ioc (2^j) (2^(j+1)) := by
+    intro p hh
+    obtain ⟨⟨h₁,h₂⟩,_⟩ := part_mem.mp hh
+    exact mem_Ioc.mpr ⟨h₁,h₂.trans hM⟩
+  have hf : flagged b w j l ⊆ range (2^momentSize b j) :=
+    (filter_subset _ _).trans (range_mono (Nat.pow_le_pow_right (by decide) (le_max_left ..)))
+  have he := Typical.count_bad (extend_grid b j) (part_primes hp hM) (order_mesh hu hw j)
+    hs (by positivity) (by positivity) (by unfold meshSize;positivity) hf
+    (fun n h => (mem_filter.mp h).2)
+  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0<(2^j)^momentOrder b j)
+  apply he.trans
+  rw [meshSize,show (64:ℕ)=2^6 by decide,← pow_mul,← pow_mul,← pow_add 2 6 (404*w*3),
+    ← pow_mul,← pow_add,← pow_add,← pow_add,← pow_add]
+  apply Nat.pow_le_pow_right (by decide)
+  have := size_exponent hb hw hl hj
+  omega
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+
+def flaggedBlock (b w j : ℕ) :=
+  (range (meshSize w+1)).biUnion (flagged b w j)
+def flaggedAll (b w : ℕ) :=
+  (Ico (65536*w) (endB b)).biUnion (flaggedBlock b w)
+
+theorem bflag_bound (hb : 18≤b) (hw : 64≤w) (hu : b≤2^w)
+    (hl : 65536*w≤j) (hj : j<endB b) :
+    (flaggedBlock b w j).card ≤ (meshSize w+1)*(64*2^driftExp b) := by
+  apply card_biUnion_le.trans
+  apply le_trans (b:=∑ _l ∈ range (meshSize w+1),64*2^driftExp b)
+  · exact sum_le_sum fun l h => flag_bound hb hw hu hl hj (Nat.le_of_lt_succ (mem_range.mp h))
+  rw [sum_const,card_range,smul_eq_mul]
+
+theorem all_cost (hb : 18≤b) (hw : 64≤w) (hu : b≤2^w) :
+    (flaggedAll b w).card ≤ b*((meshSize w+1)*(64*2^driftExp b)) := by
+  apply card_biUnion_le.trans
+  apply le_trans (b:=∑ _j ∈ Ico (65536*w) (endB b),(meshSize w+1)*(64*2^driftExp b))
+  · exact sum_le_sum fun j h => bflag_bound hb hw hu (mem_Ico.mp h).1 (mem_Ico.mp h).2
+  rw [sum_const,Nat.card_Ico,smul_eq_mul]
+  exact Nat.mul_le_mul_right _ (by unfold endB;omega)
+
+theorem all_bound (hw : 64≤w) (hl : 2^30*w≤b) (hu : b≤2^w) :
+    (flaggedAll b w).card ≤ 2^(681*b/1000) := by
+  have hm : meshSize w+1 ≤ 2^(404*w+1) := by
+    rw [meshSize,pow_succ]
+    have : 0<2^(404*w) := by positivity
+    omega
+  apply (all_cost (by omega) hw hu).trans
+  apply (Nat.mul_le_mul hu (Nat.mul_le_mul_right _ hm)).trans
+  rw [show (64:ℕ)=2^6 by decide,← pow_add 2 6,← pow_add,← pow_add]
+  exact Nat.pow_le_pow_right (by decide) (by unfold driftExp;omega)
+
+theorem calm_outside (hw : 64≤w) (hl : 2^30*w≤b) (hu : b≤2^w) (hn : n<2^b)
+    (hf : n∉flaggedAll b w) : calm n (zone w) (2^endB b) (slack w) := by
+  have h : 65536*w ≤ endB b := by unfold endB;omega
+  refine from_regular h (by positivity) (Nat.le_self_pow (by omega) 2)
+    (pow_dvd_pow 2 (by omega : 404*w≤65536*w)) ?_ (mesh_slack hw hu (by unfold endB;omega))
+  intro j hj l hm
+  by_contra! hd
+  exact hf (mem_biUnion.mpr ⟨j,hj,mem_biUnion.mpr ⟨l,mem_range.mpr (Nat.lt_succ_of_le hm),
+    mem_filter.mpr ⟨mem_range.mpr hn,hd⟩⟩⟩)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+
+def sharpSum (n D Y : ℕ) :=
+   ∑ t ∈ (stock Y).divisors, stepB n t * (if t≤D then 1 else 0)
+
+theorem sharp_eq (hs : shallow n D) :
+    sharpSum n D D = ∑ q ∈ Icc 1 D,stepB n q := by
+  have he : (stock D).divisors.filter (fun d => d≤D) ⊆ Icc 1 D := by
+    intro d hd
+    obtain ⟨h,h₁⟩ := mem_filter.mp hd
+    exact mem_Icc.mpr ⟨Nat.pos_of_mem_divisors h,h₁⟩
+  simp only [sharpSum,mul_ite,mul_one,mul_zero,← sum_filter]
+  refine sum_subset he fun d hd h => ?_
+  by_contra hw
+  exact h (mem_filter.mpr ⟨Nat.mem_divisors.mpr
+    ⟨step_support hs (mem_Icc.mp hd).1 (mem_Icc.mp hd).2 hw,(stock_pos D).ne'⟩,(mem_Icc.mp hd).2⟩)
+
+def sharpAt (n D d p : ℕ) :=
+  ∑ k ∈ range 4, stepB n (p^(k+1))*(if d*p^(k+1)≤D then 1 else 0)
+
+theorem sharpSum_prime (hp : p.Prime) (n D : ℕ) :
+    sharpSum n D p - sharpSum n D (p-1) =
+      ∑ d ∈ (stock (p-1)).divisors, stepB n d * sharpAt n D d p := by
+  rw [sharpSum,sharpSum,stock_update hp,divisor_product (stock_coprime hp),← sum_sub_distrib]
+  refine sum_congr rfl fun d hd => ?_
+  rw [Nat.sum_divisors_prime_pow hp,sum_range_succ',pow_zero,mul_one,add_sub_cancel_right,
+    sharpAt,mul_sum]
+  refine sum_congr rfl fun k hk => ?_
+  have hc := Nat.Coprime.of_dvd (Nat.mem_divisors.mp hd).1
+    (pow_dvd_pow p (show k+1≤4 from mem_range.mp hk)) (stock_coprime hp)
+  rw [step_mul hc,mul_assoc]
+
+
+theorem sharpSum_one (hp : p≤D) (n : ℕ) :
+    sharpSum n D p - sharpSum n D (p-1) =
+      ∑ d ∈ (stock D).divisors, stepB n d *
+        (if p.Prime ∧ d∣stock (p-1) then sharpAt n D d p else 0) := by
+  by_cases h : p.Prime
+  · have he : (stock (p-1)).divisors =
+      (stock D).divisors.filter (fun d => p.Prime ∧ d∣stock (p-1)) := by
+      ext d
+      simp [mem_filter,Nat.mem_divisors,(stock_pos D).ne',(stock_pos (p-1)).ne',
+        h,and_true,true_and]
+      exact fun hd => hd.trans (stock_dvd (by omega))
+    simp_rw [mul_ite,mul_zero,← sum_filter,sharpSum_prime h,he]
+  simp [sharpSum,stock_same h,h]
+
+theorem sharpSum_range (hy : Z≤Y) (hD : Y≤D) (n : ℕ) :
+    sharpSum n D Y - sharpSum n D Z =
+      ∑ d ∈ (stock D).divisors, stepB n d * ∑ p ∈ recent Z Y d,sharpAt n D d p := by
+  have h : sharpSum n D Y-sharpSum n D Z = ∑ p ∈ Ioc Z Y, (sharpSum n D p - sharpSum n D (p-1)) := by
+    induction Y,hy using Nat.le_induction with
+    | base => simp
+    | succ y hy ih =>
+      rw [sum_Ioc_succ_top hy, Nat.add_sub_cancel,← ih (by omega)]
+      ring
+  rw [h,sum_congr rfl (fun p hp => sharpSum_one ((mem_Ioc.mp hp).2.trans hD) n),sum_comm]
+  exact sum_congr rfl fun d _ => by rw [recent,sum_filter,← mul_sum]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+theorem sharp_power_le (hp : p.Prime) (hz : 0<Z) (hl : Z<p) (n D d : ℕ) :
+    |sharpAt n D d p - stepB n p * (if d*p≤D then 1 else 0)| ≤ 48/Z := by
+  rw [sharpAt,sum_range_succ',Nat.zero_add,pow_one,add_sub_cancel_right]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans (b:=∑ _k ∈ range 3, 8/(Z:ℝ)*2)
+  · refine sum_le_sum fun i _ => ?_
+    rw [abs_mul]
+    exact mul_le_mul ((prime_small hp _ _).trans
+      (div_le_div_of_nonneg_left (by norm_num) (by positivity) (by exact_mod_cast hl.le)))
+      (by split <;> norm_num) (abs_nonneg _) (by positivity)
+  simp only [sum_const,card_range,nsmul_eq_mul]
+  norm_num
+  exact le_of_eq (by ring)
+
+theorem sharp_none (hp : p.Prime) (hq : ¬p∣8*n+1) (D d : ℕ) :
+    sharpAt n D d p = stepB n p * (if d*p≤D then 1 else 0) := by
+  rw [sharpAt,sum_range_succ',Nat.zero_add,pow_one]
+  have hh : (∑ i ∈ range 3, stepB n (p ^ (i + 1 + 1)) * (if d*p^(i+1+1)≤D then 1 else 0)) = 0 :=
+    sum_eq_zero fun i _ => by rw [repeated_zero hp hq (Nat.succ_pos _),zero_mul]
+  rw [hh,zero_add]
+
+theorem sharp_error (hz : 0<Z) (n D d : ℕ) :
+    |(∑ p ∈ recent Z D d,sharpAt n D d p) -
+      ∑ p ∈ recent Z D d,stepB n p * (if d*p≤D then 1 else 0)| ≤ (bits n+3:ℝ)*(48/Z) := by
+  let f := fun p => sharpAt n D d p - stepB n p * (if d*p≤D then 1 else 0)
+  let S := (recent Z D d).filter (fun p => p∣8*n+1)
+  have hs : S ⊆ (8*n+1).primeFactors := by
+    intro p hp
+    obtain ⟨hp,hq⟩ := mem_filter.mp hp
+    exact Nat.mem_primeFactors.mpr ⟨(mem_filter.mp hp).2.1,hq,by omega⟩
+  have hc : (S.card:ℝ)≤bits n+3 := by
+    have hb := Majority.precision n
+    exact_mod_cast (card_le_card hs).trans (Typical.size_factors (by omega : n<2^(bits n)))
+  have he : ∑ p ∈ recent Z D d,f p = ∑ p ∈ S,f p := by
+    symm
+    apply sum_subset (filter_subset _ _)
+    intro p hp hh
+    have hq : ¬p∣8*n+1 := fun h => hh (mem_filter.mpr ⟨hp,h⟩)
+    exact sub_eq_zero.mpr (sharp_none (mem_filter.mp hp).2.1 hq _ _)
+  rw [← sum_sub_distrib]
+  change |∑ p ∈ recent Z D d,f p| ≤ _
+  rw [he]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans (b := ∑ _p ∈ S, (48:ℝ)/Z)
+  · refine sum_le_sum fun p hp => ?_
+    have hh := mem_filter.mp (mem_filter.mp hp).1
+    exact sharp_power_le hh.2.1 hz (mem_Ioc.mp hh.1).1 _ _ _
+  rw [sum_const,nsmul_eq_mul]
+  gcongr
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+
+open ArithmeticFunction (cardFactors)
+
+theorem sharp_diff (hz : 0<Z) (hh : Z^s≤D) (n : ℕ) :
+    |sharpSum n D Z-anchor n Z| ≤ 1/(2:ℝ)^s * reserve Z := by
+  rw [sharpSum,anchor_eq,← sum_sub_distrib]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans _ (mul_le_mul_of_nonneg_left (liftMass_sum n Z) (by positivity))
+  rw [mul_sum]
+  refine sum_le_sum fun d hd => ?_
+  by_cases ht : d≤D
+  · simp only [if_pos ht,mul_one,sub_self,abs_zero,liftMass]
+    positivity
+  have he : s≤cardFactors d := by
+    by_contra! he
+    exact ht ((Local.pack_bound (fun _ h => mem_allP.mp h) hd).trans
+      ((Nat.pow_le_pow_right hz he.le).trans hh))
+  rw [if_neg ht,mul_zero,zero_sub,abs_neg,liftMass,← mul_assoc]
+  exact le_mul_of_one_le_left (abs_nonneg _) (by
+    rw [div_mul_eq_mul_div,one_mul,one_le_div (by positivity)]
+    exact pow_le_pow_right₀ (by norm_num) he)
+
+theorem calm.sharp (hc : calm n Z X δ) (hz : 0<Z) (hl : Z≤D) (hu : D≤X) :
+    |sharpSum n D D - sharpSum n D Z| ≤ reserve D * (δ + (bits n+3:ℝ)*(48/Z)) := by
+  have h : 0≤δ := hc.nn
+  rw [sharpSum_range hl le_rfl n]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans _ (mul_le_mul_of_nonneg_right (stock_weight n D) (by positivity))
+  rw [sum_mul]
+  refine sum_le_sum fun d hd => ?_
+  rw [abs_mul]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+  have hh := sharp_error hz n D d
+  simp only [mul_ite,mul_one,mul_zero,← sum_filter] at hh
+  have ht := hc.interval hu 1 d
+  simp only [one_mul] at ht
+  rw [abs_le] at hh ht ⊢
+  constructor <;> linarith only [hh,ht]
+
+theorem calm.sharp_floor (hc : calm n Z X δ) (hs : shallow n D)
+    (hz : 2≤Z) (hl : Z≤D) (hu : D≤X) (hk : D≤2^k) (hd : Z^s≤D)
+    (hb : budgetOK n Z k s δ u) :
+    4*u ≤ ∑ q ∈ Icc 1 D,stepB n q := by
+  have he := (abs_le.mp (hc.sharp (by omega) hl hu)).1
+  rw [sharp_eq hs] at he
+  have hh := (abs_le.mp (sharp_diff (by omega) hd n)).1
+  have hr := reserve_le (by omega : 0<Z) (hl.trans hk)
+  have hr' := reserve_le (by omega : 0<D) hk
+  have h := hc.nn
+  have ha : δ ≤ δ*(k+1) := le_mul_of_one_le_right h (by simp)
+  have hv := mul_le_mul hr' (add_le_add_left ha ((bits n+3:ℝ)*(48/Z))) (by positivity)
+    ((reserve_nn _).trans hr')
+  have hw := mul_le_mul (div_le_div_of_nonneg_right (by norm_num : (1:ℝ)≤4)
+    (by positivity : (0:ℝ)≤2^s)) hr (reserve_nn _) (by positivity)
+  have h₀ := (reserve_nn _).trans hr
+  have h₁ : 0 ≤ (4/(2:ℝ)^s)*capRev k := mul_nonneg (by positivity) h₀
+  have h₂ : 0 ≤ capRev k*(δ*((k:ℝ)+1)+(bits n+3:ℝ)*(48/Z)) := mul_nonneg h₀ (by positivity)
+  unfold budgetOK at hb
+  linarith only [he,hh,hv,hw,hb,seed_le hz n,h₁,h₂]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+
+def rootCharge (n q : ℕ) : ℝ := ∑ e ∈ q.divisors, ((blocked n e).card:ℝ)
+theorem rootCharge_nn (n q : ℕ) : 0≤rootCharge n q := sum_nonneg fun _ _ => by positivity
+
+theorem trace_piece (hq : 0<q) (ht : r≤q) (n : ℕ) :
+    |∑ x ∈ range r, trace n q x| ≤ rootCharge n q := by
+  have hr : ‖traceR (range r) n q‖ ≤ q*rootCharge n q := by
+    rw [trace_eq _ n hq,rootCharge,mul_sum]
+    apply (norm_sum_le ..).trans
+    refine sum_le_sum fun e he => ?_
+    have hd := (Nat.mem_divisors.mp he).1
+    have hm : ‖(ArithmeticFunction.moebius (q/e):ℂ)‖ ≤ 1 := by
+      rw [Complex.norm_intCast]
+      exact_mod_cast (ArithmeticFunction.abs_moebius_le_one (n:=q/e))
+    rw [_root_.norm_mul,_root_.norm_mul,Complex.norm_natCast,Complex.norm_natCast]
+    apply le_trans (mul_le_of_le_one_left (by positivity) hm)
+    have hh : rootsOn (range r) n e ⊆ rootsOn (range q) n e :=
+      filter_subset_filter _ (range_mono ht)
+    have hc : (rootsOn (range q) n e).card = q/e*(blocked n e).card := by
+      exact_mod_cast roots_period hq hd n
+    have hn := Nat.mul_le_mul_left e (card_le_card hh)
+    rw [hc,← mul_assoc,Nat.mul_div_cancel' hd] at hn
+    exact_mod_cast hn
+  rw [show (∑ x ∈ range r, trace n q x) = Moment.mass r q n from rfl,Moment.mass_eq,abs_mul]
+  apply (mul_le_mul (Mesh.kernel_abs hq) ((Complex.abs_re_le_norm _).trans hr) (abs_nonneg _)
+    (by positivity)).trans
+  exact le_of_eq (by rw [one_div,inv_mul_cancel_left₀ (by positivity)])
+
+theorem trace_tight (hq : 0<q) (H n : ℕ) :
+    |(∑ x ∈ range H, trace n q x) - H * stepB n q| ≤ 2 * rootCharge n q := by
+  induction H using Nat.strong_induction_on with
+  | h H ih =>
+    by_cases hh : H≤q
+    · have hb := trace_piece hq le_rfl n
+      rw [Arc.trace_mean hq n,abs_mul,Nat.abs_cast] at hb
+      apply (abs_sub ..).trans
+      rw [abs_mul,Nat.abs_cast,two_mul]
+      exact add_le_add (trace_piece hq hh n) ((mul_le_mul_of_nonneg_right
+        (show (H:ℝ)≤q by exact_mod_cast hh) (abs_nonneg _)).trans hb)
+    have he : (∑ x ∈ range H, trace n q x)-H*stepB n q =
+        (∑ x ∈ range (H-q), trace n q x)-↑(H-q:ℕ)*stepB n q := by
+      have h₁ := sum_range_add (trace n q) (H-q) q
+      rw [Nat.sub_add_cancel (by omega),Arc.trace_period hq n] at h₁
+      rw [h₁,Nat.cast_sub (by omega),stepB]
+      ring
+    rw [he]
+    exact ih _ (by omega)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+theorem tau_prod_avg (D k : ℕ) :
+    ∑ n ∈ Icc 1 D, LogBound.tau n^(k+1) ≤
+      ∑ d ∈ Icc 1 D, LogBound.tau d^k*(∑ e ∈ Icc 1 (D/d),LogBound.tau e^k) := by
+  simp_rw [mul_sum]
+  rw [← Arc.hyp_sum D (fun d e => LogBound.tau d^k*LogBound.tau e^k)]
+  refine sum_le_sum fun n hn => ?_
+  rw [pow_succ',show LogBound.tau n=(n.divisors.card:ℝ) from rfl,← nsmul_eq_mul,← sum_const]
+  refine sum_le_sum fun d hd => ?_
+  rw [← mul_pow]
+  apply pow_le_pow_left₀ (tau_pos _)
+  have he := tau_prod d (n/d)
+  rwa [Nat.mul_div_cancel' (Nat.mem_divisors.mp hd).1] at he
+
+theorem tau_log_moment (k : ℕ) (D : ℕ) :
+    ∑ n ∈ Icc 1 D, LogBound.tau n^k ≤ D * har D ^ (2^k-1:ℕ) := by
+  induction k generalizing D with
+  | zero => simp
+  | succ k ih =>
+    apply (tau_prod_avg D k).trans
+    have h₁ : 0≤har D := by unfold har;positivity
+    have he : 2^(k+1)-1=2^k+(2^k-1:ℕ) := by
+      have : 0<2^k := by positivity
+      rw [pow_succ];omega
+    rw [he,pow_add,← mul_assoc,mul_right_comm]
+    apply le_trans _ (mul_le_mul_of_nonneg_left (av_le D k) (by positivity))
+    rw [av,mul_sum]
+    refine sum_le_sum fun d hd => ?_
+    have hh : (↑(D/d:ℕ):ℝ) ≤ D/(d:ℝ) := (le_div_iff₀ (by exact_mod_cast
+      (show 0<d from (mem_Icc.mp hd).1) : (0:ℝ)<d)).mpr (by exact_mod_cast Nat.div_mul_le_self D d)
+    have hv := (ih (D/d)).trans (mul_le_mul hh
+      (pow_le_pow_left₀ (by unfold har; positivity) (har_mono (Nat.div_le_self D d)) _)
+      (by unfold har;positivity) (by positivity))
+    exact (mul_le_mul_of_nonneg_left hv (pow_nonneg (tau_pos d) _)).trans_eq (by ring)
+
+theorem tau_zero_moment (hk : 0<k) (D : ℕ) :
+    ∑ n ∈ Icc 0 D, LogBound.tau n^k ≤ D * har D ^ (2^k-1:ℕ) := by
+  have he : Icc 0 D = insert 0 (Icc 1 D) := by ext; simp; omega
+  rw [he,sum_insert (by simp),tau_zero,zero_pow hk.ne',zero_add]
+  exact tau_log_moment k D
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+theorem quad_second (H : ℕ) :
+    ∑ x ∈ range H, ∑ y ∈ range H, LogBound.tau (x^2+y^2)^2 ≤
+      4*(2*(H:ℝ)^2*har (2*H^2)^7) := by
+  have ha : ∀ z ∈ LogBound.box H, normSq z ∈ Icc 0 (2*H^2) := by
+    intro z hz
+    obtain ⟨hx,hy⟩ := mem_product.mp hz
+    exact mem_Icc.mpr ⟨Nat.zero_le _,by
+      unfold normSq; rw [two_mul]
+      exact Nat.add_le_add (Nat.pow_le_pow_left (mem_range.mp hx).le _)
+        (Nat.pow_le_pow_left (mem_range.mp hy).le _)⟩
+  have hh := tau_zero_moment (k:=3) (by decide) (2*H^2)
+  push_cast at hh
+  apply le_trans _ (mul_le_mul_of_nonneg_left hh (by norm_num : (0:ℝ) ≤ 4))
+  rw [mul_sum]
+  have eq := sum_fiberwise_of_maps_to ha (fun z => LogBound.tau (normSq z)^2)
+  rw [LogBound.box,sum_product] at eq
+  change ∑ x ∈ range H, ∑ y ∈ range H, LogBound.tau (normSq (x,y))^2 ≤ _
+  rw [← eq]
+  apply sum_le_sum
+  intro i _
+  have h : ∑ z ∈ LogBound.box H with normSq z=i, LogBound.tau (normSq z)^2 =
+      ∑ _z ∈ LogBound.box H with normSq _z=i, LogBound.tau i^2 := by
+    exact sum_congr rfl fun z hz => by rw [(mem_filter.mp hz).2]
+  rw [← show LogBound.box H=range H ×ˢ range H from rfl,h,sum_const,nsmul_eq_mul]
+  rcases Nat.eq_zero_or_pos i with rfl|hi
+  · simp
+  · exact (mul_le_mul_of_nonneg_right (gauss_card H hi)
+      (pow_nonneg (tau_pos _) 2)).trans_eq (by ring)
+
+theorem linear_pair (H : ℕ) :
+    ∑ x ∈ range H, ∑ y ∈ range H, LogBound.tau (Nat.dist x y)^2*LogBound.tau (x+y)^2 ≤
+      2*(2*(H:ℝ)*har (2*H)^3)^2 := by
+  let T := Icc 0 (2*H)
+  let f (z : ℕ × ℕ) := (decide (z.1 ≤ z.2),Nat.dist z.1 z.2,z.1+z.2)
+  let g (z : Bool × ℕ × ℕ) := LogBound.tau z.2.1^2*LogBound.tau z.2.2^2
+  let W := (univ : Finset Bool) ×ˢ T ×ˢ T
+  have hi : Function.Injective f := by
+    rintro ⟨i,j⟩ ⟨r,s⟩ h
+    simp [f,Nat.dist,Prod.ext_iff] at h
+    simp only [Prod.mk.injEq]
+    omega
+  have hs : (LogBound.box H).image f ⊆ W := by
+    intro z hz
+    obtain ⟨⟨x,y⟩,hh,rfl⟩ := mem_image.mp hz
+    simp [LogBound.box] at hh
+    simp [W,T,f,Nat.dist];omega
+  rw [← sum_product']
+  change ∑ z ∈ LogBound.box H, g (f z) ≤ _
+  rw [← sum_image hi.injOn]
+  apply (sum_le_sum_of_subset_of_nonneg hs (fun z _ _ => by unfold g LogBound.tau; positivity)).trans
+  have he : ∑ z ∈ W,g z = 2*(∑ i ∈ T,LogBound.tau i^2)^2 := by
+    rw [sum_product]
+    simp only [g,sum_const,card_univ,Fintype.card_bool,nsmul_eq_mul,Nat.cast_ofNat]
+    rw [sum_product,sq (∑ i ∈ T,_),sum_mul]
+    simp only [mul_sum]
+  rw [he]
+  have h := tau_zero_moment (k:=2) (by decide) (2*H)
+  push_cast at h
+  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀
+    (sum_nonneg fun _ _ => sq_nonneg _) h 2) (by norm_num)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+theorem optimize_triple (i j k : ℕ) :
+    LogBound.tau (8*i*j*k) ≤ 2*(LogBound.tau i^2*LogBound.tau j^2+LogBound.tau k^2) := by
+  have h8 : LogBound.tau 8 = 4 := by
+    unfold LogBound.tau
+    exact_mod_cast (show (Nat.divisors 8).card=4 by decide)
+  have ht : LogBound.tau (8*i*j*k) ≤ 4*LogBound.tau i*LogBound.tau j*LogBound.tau k := by
+    apply (tau_prod _ _).trans
+    apply mul_le_mul_of_nonneg_right _ (tau_pos k)
+    apply (tau_prod _ _).trans
+    apply mul_le_mul_of_nonneg_right _ (tau_pos j)
+    rw [← h8]
+    exact tau_prod ..
+  linarith only [ht,sq_nonneg (LogBound.tau i*LogBound.tau j-LogBound.tau k)]
+
+theorem quartic_low {L : ℝ} (hl : 1 ≤ L) (hH : 0<H) (hb : har (2*H^2) ≤ L) :
+    ∑ x ∈ range H, ∑ y ∈ range H, LogBound.tau ((8:ℤ)*y^4-8*x^4).natAbs ≤
+      32*(H:ℝ)^2*L^7 := by
+  have hp (n) : 0≤har n := by unfold har;positivity
+  have ha : har (2*H)^6 ≤ L^7 :=
+    (pow_le_pow_left₀ (hp _) ((har_mono (by nlinarith : 2*H ≤ 2*H^2)).trans hb) 6).trans
+      (pow_le_pow_right₀ hl (by decide))
+  have hq : har (2*H^2)^7 ≤ L^7 := pow_le_pow_left₀ (hp _) hb _
+  have h₁ := linear_pair H
+  have h₂ := quad_second H
+  have hh := sum_le_sum (s:=range H) fun x _ => sum_le_sum (s:=range H) fun y _ =>
+    optimize_triple (Nat.dist x y) (x+y) (x^2+y^2)
+  simp_rw [← factor_diff,← mul_sum,sum_add_distrib] at hh
+  linarith only [hh,h₁,h₂,mul_le_mul_of_nonneg_left ha (sq_nonneg (H:ℝ)),
+    mul_le_mul_of_nonneg_left hq (sq_nonneg (H:ℝ))]
+open Mesh (dupl dupl_self dupl_off)
+theorem meet_low {T : Finset ℕ} {L : ℝ} (ht : T ⊆ Icc 1 D) (hz : 0 < Z)
+    (hT : ∀ q ∈ T, Z ≤ q) (hl : 1 ≤ L) (hH : 0<H) (hb : har (2*H^2) ≤ L) :
+    (∑ q ∈ T, meet H q / q) ≤ H*har D + 32*(H:ℝ)^2*L^7/Z := by
+  have he : (∑ q ∈ T, meet H q / q) = ∑ x ∈ range H, ∑ y ∈ range H, dupl T x y := by
+    simp_rw [meet,sum_div]
+    rw [sum_comm]
+    apply sum_congr rfl
+    intro x _
+    rw [sum_comm]
+    rfl
+  rw [he]
+  apply le_trans (b := ∑ x ∈ range H, ∑ y ∈ range H,
+    ((if x=y then har D else 0) + LogBound.tau ((8:ℤ)*y^4-8*x^4).natAbs/Z))
+  · refine sum_le_sum fun x _ => sum_le_sum fun y _ => ?_
+    split
+    · rename_i hxy
+      subst y
+      exact (dupl_self ht x).trans (le_add_of_nonneg_right
+        (div_nonneg (tau_pos _) (by positivity)))
+    · rename_i hxy
+      rw [zero_add]
+      exact dupl_off hz hT hxy
+  · simp_rw [sum_add_distrib,sum_ite_eq,← sum_div]
+    apply add_le_add _ (div_le_div_of_nonneg_right (quartic_low hl hH hb) (by positivity))
+    rw [sum_congr rfl (fun _ hx => if_pos hx),sum_const,card_range,nsmul_eq_mul]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+open MainWeight (roughSet)
+def bareLight (n X : ℕ) := ∑ d ∈ roughSet 2 X, ((blocked n d).card:ℝ)/d
+theorem bare_split (hw : shallow n X) :
+    bareLight n X ≤ badLight n X (8*n+1) * av X 2 := by
+  let P := (8*n+1).divisors ×ˢ Icc 1 X
+  let F (v : ℕ × ℕ) := (if v.1≤X then toll n v.1 else 0) * (LogBound.tau v.2^2/v.2)
+  let G (v : ℕ × ℕ) := v.1*v.2
+  have hn (v) : 0≤F v := by
+    unfold F LogBound.tau
+    exact mul_nonneg (by split;exact toll_nn ..;exact le_rfl) (by positivity)
+  have he : badLight n X (8*n+1) * av X 2 = ∑ v ∈ P,F v := by
+    rw [badLight,av,sum_mul,sum_product]
+    exact sum_congr rfl fun g _ => by rw [mul_sum]
+  rw [he]
+  have hh : ∑ d ∈ roughSet 2 X, ∑ v ∈ P with G v=d,F v ≤ ∑ v ∈ P,F v := by
+    rw [sum_fiberwise_eq_sum_filter]
+    exact sum_le_sum_of_subset_of_nonneg (filter_subset ..) (fun _ _ _ => hn _)
+  apply le_trans _ hh
+  apply sum_le_sum
+  intro d hd
+  obtain ⟨hp,hl,ho⟩ := Wide.odd_mem.mp hd
+  rcases (blocked n d).eq_empty_or_nonempty with hz|⟨x,hx⟩
+  · rw [hz,card_empty,Nat.cast_zero,zero_div]
+    exact sum_nonneg fun _ _ => hn _
+  let g := d.gcd (8*n+1)
+  obtain ⟨e,he⟩ := (show g∣d from Nat.gcd_dvd_left ..)
+  have hc := gcd_rest hw hl ho (mem_filter.mp hx).2 he (show g=d.gcd _ from rfl)
+  have hg : g∣8*n+1 := Nat.gcd_dvd_right ..
+  have h₀ : g∣d := Nat.gcd_dvd_left ..
+  have h₁ : e∣d := by rw [he];exact dvd_mul_left ..
+  have hv : (g,e) ∈ P.filter (fun v => G v=d) :=
+    mem_filter.mpr ⟨mem_product.mpr ⟨Nat.mem_divisors.mpr ⟨hg,by omega⟩,mem_Icc.mpr
+      ⟨Nat.pos_of_dvd_of_pos h₁ hp,(Nat.le_of_dvd hp h₁).trans hl⟩⟩,he.symm⟩
+  apply le_trans _ (single_le_sum (f:=F) (fun _ _ => hn _) hv)
+  have hgp := Nat.pos_of_dvd_of_pos h₀ hp
+  have hep := Nat.pos_of_dvd_of_pos h₁ hp
+  rw [he,Local.blocked_mul hgp hep (hc.of_dvd_right hg).symm]
+  dsimp only [F]
+  rw [if_pos ((Nat.le_of_dvd hp h₀).trans hl),toll,div_mul_div_comm]
+  have hh : 1 ≤ g.divisors.card := Finset.card_pos.mpr ⟨1,Nat.mem_divisors.mpr ⟨one_dvd _,hgp.ne'⟩⟩
+  unfold LogBound.tau
+  rw [Nat.cast_mul,Nat.cast_mul]
+  have he₁ : ((blocked n g).card:ℝ) ≤ g.divisors.card*((blocked n g).card:ℝ) :=
+    le_mul_of_one_le_left (Nat.cast_nonneg _) (by exact_mod_cast hh)
+  have he₂ : ((blocked n e).card:ℝ) ≤ (e.divisors.card:ℝ)^2 := by
+    exact_mod_cast clean_roots (odd_dvd ho h₁) hc
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact mul_le_mul he₁ he₂ (Nat.cast_nonneg _) (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+
+def reducedCost (n : ℕ) := (4*(Nat.log 2 (bits n):ℝ)+54)^14*((bits n:ℝ)+2)^4
+
+theorem bare_cost (hn : 40000000<n) (hw : shallow n (2*spanT n)) (hx : X≤2*spanT n) :
+    bareLight n X ≤ reducedCost n := by
+  have hs : shallow n X := fun p hp hl => hw p hp (hl.trans hx)
+  have hh : har X ≤ (bits n:ℝ)+2 :=
+    ((har_mono (span_bit hn hx)).trans (har_pow _)).trans_eq (by push_cast;ring)
+  apply (bare_split hs).trans
+  exact mul_le_mul ((bad_bound hs (dvd_refl _)).trans
+    (pow_le_pow_left₀ (rev_nn _) (rev_bound n) 14))
+    ((av_le X 2).trans (pow_le_pow_left₀ (by unfold har;positivity) hh 4))
+    (sum_nonneg fun i _ => by unfold LogBound.tau;positivity) (by positivity)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+
+theorem blocked_even (he : e%2≠1) (n : ℕ) : blocked n e = ∅ := by
+  apply eq_empty_of_forall_notMem
+  intro x hx
+  have ht := ((mem_filter.mp hx).2).of_dvd (by omega : 2∣e)
+  unfold Nat.ModEq at ht
+  omega
+
+theorem rootCharge_sum (R n : ℕ) : ∑ q ∈ Icc 1 R, rootCharge n q ≤ R*bareLight n R := by
+  have he := Arc.hyp_sum R (fun e _ => ((blocked n e).card:ℝ))
+  rw [bareLight,show MainWeight.roughSet 2 R=(Icc 1 R).filter (fun d => d%2=1) by
+    ext d; rw [Wide.odd_mem,mem_filter,mem_Icc];omega,sum_filter,mul_sum]
+  unfold rootCharge
+  rw [he]
+  refine sum_le_sum fun e hh => ?_
+  have hp := (mem_Icc.mp hh).1
+  by_cases ho : e%2=1
+  · rw [sum_const,Nat.card_Icc,Nat.add_sub_cancel,nsmul_eq_mul,if_pos ho,
+      ← mul_div_assoc,le_div_iff₀ (by positivity)]
+    rw [mul_right_comm]
+    exact_mod_cast Nat.mul_le_mul_right (blocked n e).card (Nat.div_mul_le_self R e)
+  simp [ho,blocked_even ho]
+
+theorem segment_tight (hn : 2*H^4≤n) (hH : 0<H) (hq : 0<q) (hd : (8*n).sqrt ≤ D) :
+    |(∑ x ∈ range H, Arc.segment n q x) - (∑ x ∈ range H,trace n q x)*series D| ≤ 2*q/H := by
+  rw [sum_mul,← sum_sub_distrib]
+  apply le_trans (b:=(H:ℝ)*(2*(q:ℝ)/H^2))
+  · apply Local.abs_range
+    intro i hi
+    rw [Arc.segment,← mul_sub,abs_mul,abs_sub_comm]
+    have hd' : cut n i / q ≤ D := (Nat.div_le_self ..).trans
+      ((Nat.sqrt_le_sqrt (by omega : 8*(n-i^4) ≤ 8*n)).trans hd)
+    apply le_trans (mul_le_mul (Arc.trace_abs _ _ _) (series_diff hd') (abs_nonneg _) zero_le_one)
+    rw [one_mul,div_le_div_iff₀ (by positivity) (by positivity)]
+    have hc : H^2 ≤ cut n i := by
+      rw [Arc.cut,Nat.le_sqrt',← pow_mul]
+      have := Nat.pow_le_pow_left hi.le 4
+      change H^4 ≤ _
+      omega
+    have h : (H:ℝ)^2 < q*(↑(cut n i / q:ℕ) + (1:ℝ)) :=
+      by exact_mod_cast hc.trans_lt (Nat.lt_mul_div_succ _ hq)
+    linarith
+  exact le_of_eq (by field_simp)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+
+theorem segment_price (hn : 2*H^4≤n) (hH : 0<H) (hq : 0<q) (hr : q≤H)
+    (hd : (8*n).sqrt ≤ D) :
+    H*stepB n q*series D-(2+4*rootCharge n q) ≤ ∑ x ∈ range H, Arc.segment n q x := by
+  have ht := mul_le_mul (trace_tight hq H n) (series_abs D) (abs_nonneg _)
+    (mul_nonneg (by norm_num) (rootCharge_nn n q))
+  rw [← abs_mul,sub_mul] at ht
+  have he : 2*(q:ℝ)/H ≤ 2 := by
+    rw [div_le_iff₀ (by positivity)]
+    gcongr
+  linarith only [(abs_le.mp ht).1,(abs_le.mp (segment_tight hn hH hq hd)).1,he]
+
+theorem part_price (hn : 2*H^4≤n) (hH : 0<H) (hr : R≤H)
+    (hd : (8*n).sqrt ≤ D) :
+    H*(∑ q ∈ Icc 1 R,stepB n q)*series D - R*(2+4*bareLight n R) ≤
+      Arc.part H n (Icc 1 R) := by
+  have hh := sum_le_sum (s:=Icc 1 R) fun q h =>
+    segment_price hn hH (mem_Icc.mp h).1 ((mem_Icc.mp h).2.trans hr) hd
+  rw [sum_sub_distrib,← sum_mul,← mul_sum,sum_add_distrib,sum_const,Nat.card_Icc,
+    Nat.add_sub_cancel,nsmul_eq_mul,← mul_sum] at hh
+  apply le_trans _ hh
+  linarith only [rootCharge_sum R n]
+
+theorem need_tail (hn : 40000000<n) (hf : ¬GoalAt n) (hs : shallow n (2*spanT n))
+    (hh : 2*H^4≤n) (hr : R≤H) (hx : R≤2*spanT n) (hy : R≤D) (hd : (8*n).sqrt ≤ D)
+    (hu : 0≤u) (hl : 4*u ≤ ∑ q ∈ Icc 1 R,stepB n q)
+    (hc : R*(2+4*reducedCost n)+5/2 ≤ H*u) (hH : 0<H) :
+    Arc.part H n (Ioc R D) ≤ -(H*u) := by
+  have hp : 1≤D := (Nat.le_sqrt'.mpr (by omega : 1^2≤8*n)).trans hd
+  have hs' := Arc.part_bound hf (by omega : H^4≤n) hd
+  have he : Icc 1 D = Icc 1 R ∪ Ioc R D := by
+    ext q
+    simp only [mem_Icc,mem_union,mem_Ioc];omega
+  have h₀ : Disjoint (Icc 1 R) (Ioc R D) := by
+    exact disjoint_left.mpr fun x h h' => (mem_Ioc.mp h').1.not_ge (mem_Icc.mp h).2
+  have hv := mul_le_mul_of_nonneg_left (mul_le_mul hl (series_pos hp) (by norm_num)
+    ((by positivity : 0≤4*u).trans hl)) (Nat.cast_nonneg (α:=ℝ) H)
+  have hw := mul_le_mul_of_nonneg_left (bare_cost hn hs hx) (Nat.cast_nonneg (α:=ℝ) R)
+  have ht := part_price hh hH hr hd
+  rw [he,Arc.part,sum_union h₀] at hs'
+  unfold Arc.part at ht ⊢
+  linarith only [hv,hw,hs',ht,hc]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+def invU (w : ℕ) := 2^1024*w^2
+def costU (w : ℕ) := 2^60*w^14*(2^w)^4
+def spend (w : ℕ) := 16*costU w*invU w
+def horiz (b : ℕ) := 2^(b/4-2)
+def startQ (b w : ℕ) := horiz b / spend w
+def endQ (b : ℕ) := 2^endB b
+
+theorem invU_pos (hw : 64≤w) : 0 < invU w := by
+  have : 0<w := by omega
+  unfold invU;positivity
+theorem costU_pos (hw : 64≤w) : 0<costU w := by
+  have : 0<w := by omega
+  unfold costU;positivity
+theorem spend_pos (hw : 64≤w) : 0<spend w :=
+  Nat.mul_pos (Nat.mul_pos (by decide) (costU_pos hw)) (invU_pos hw)
+
+theorem invU_le (hw : 64≤w) : 1/(invU w:ℝ) ≤ scaleUp w := by
+  have h₀ : 0<w := by omega
+  have hv : (1:ℝ)<zone w := by
+    exact_mod_cast (Nat.le_self_pow (by omega : 65536*w≠0) 2 : 1<zone w)
+  have hl : Real.log (zone w) ≤ 2^16*w := by
+    rw [zone,Nat.cast_pow,Real.log_pow]
+    push_cast
+    have h := mul_le_mul_of_nonneg_left Real.log_two_lt_d9.le (show (0:ℝ)≤65536*w by positivity)
+    linarith
+  have hh := Real.log_le_log (Real.log_pos hv) hl
+  rw [Real.log_mul (by positivity) (by positivity),Real.log_pow] at hh
+  have hz := invU_pos hw
+  rw [scaleUp,seed,le_div_iff₀ (by norm_num),← Real.log_le_iff_le_exp (by positivity),
+    Real.log_mul (by positivity) (by norm_num),Real.log_div (by norm_num) (by positivity),
+    Real.log_one,invU,Nat.cast_mul,Nat.cast_pow,Nat.cast_pow,
+    Real.log_mul (by positivity) (by positivity),Real.log_pow,Real.log_pow,
+    show (8:ℝ)=2^3 by norm_num,Real.log_pow]
+  push_cast at hh ⊢
+  linarith only [hh,Real.log_two_gt_d9,Real.log_two_lt_d9,
+    Real.log_nonneg (show (1:ℝ)≤w by exact_mod_cast h₀)]
+
+theorem costU_le (g : LargeAt n w) (hw : rankBits n = w) : reducedCost n ≤ costU w := by
+  have ht := g.wide
+  have hv : 4*Nat.log 2 (bits n)+54 ≤ 5*w := by unfold rankBits at hw;omega
+  have hs : bits n+2 ≤ 2*2^w := by have := g.high;have := g.linear;omega
+  have hh := Nat.mul_le_mul (Nat.pow_le_pow_left hv 14) (Nat.pow_le_pow_left hs 4)
+  rw [reducedCost,costU]
+  suffices h : (4*Nat.log 2 (bits n)+54)^14*(bits n+2)^4 ≤ 2^60*w^14*(2^w)^4 by
+    exact_mod_cast h
+  rw [mul_pow 5,mul_pow 2  _ 4] at hh
+  exact hh.trans (by
+    rw [← mul_assoc,mul_right_comm (5^14)]
+    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide)))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+theorem spend_le (w : ℕ) : spend w ≤ 2^(1088+20*w) := by
+  have ht := (Nat.lt_two_pow_self (n:=w)).le
+  unfold spend costU invU
+  apply le_trans (Nat.mul_le_mul
+    (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _
+      (Nat.pow_le_pow_left ht 14)))) (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left ht 2)))
+  rw [show (16:ℕ)=2^4 by decide]
+  simp only [← pow_mul,← pow_add]
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+theorem LargeAt.qfloor (g : LargeAt n w) : (Window.zone w)^(400*w) ≤ startQ (bits n) w := by
+  rw [startQ,Nat.le_div_iff_mul_le (spend_pos g.wide)]
+  apply (Nat.mul_le_mul_left _ (spend_le w)).trans
+  rw [Window.zone,← pow_mul,← pow_add,horiz]
+  apply Nat.pow_le_pow_right (by decide)
+  have hw := g.wide
+  have hh : 4*(65536*w*(400*w)+(1088+20*w)+2) ≤ bits n := by
+    have h := g.low
+    nlinarith
+  omega
+
+theorem LargeAt.qzone (g : LargeAt n w) : Window.zone w ≤ startQ (bits n) w :=
+  (Nat.le_self_pow (by have := g.wide;omega : 400*w≠0) _).trans g.qfloor
+
+theorem LargeAt.horiz_size (g : LargeAt n w) : 2*(horiz (bits n))^4 ≤ n := by
+  have hl := g.linear
+  have hw := g.wide
+  apply Nat.le_of_mul_le_mul_left _ (by decide : 0<32)
+  apply le_trans _ g.lower
+  rw [horiz,← pow_mul,← pow_succ',show (32:ℕ)=2^5 by decide,← pow_add]
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+theorem LargeAt.horiz_top (g : LargeAt n w) : horiz (bits n) ≤ endQ (bits n) :=
+  Nat.pow_le_pow_right (by decide) (by unfold endB;omega)
+
+theorem LargeAt.horiz_span (g : LargeAt n w) : horiz (bits n) ≤ 2*spanT n := by
+  let H := horiz (bits n)
+  have h : H^2≤H^4 := Nat.pow_le_pow_right (by unfold H horiz;positivity) (by decide)
+  have h' : H ≤ (8*n+1).sqrt := by
+    rw [Nat.le_sqrt']
+    have : 2*H^4≤n := g.horiz_size
+    omega
+  unfold spanT
+  change H ≤ _
+  omega
+
+theorem LargeAt.full (g : LargeAt n w) :
+    5*invU w ≤ horiz (bits n) ∧
+    horiz (bits n) ≤ 2 * startQ (bits n) w * spend w := by
+  have hp := spend_pos g.wide
+  have ht : 1 ≤ startQ (bits n) w := (le_trans (by decide : 1≤2) g.zone).trans g.qzone
+  have hd : 1*spend w≤horiz (bits n) := (Nat.le_div_iff_mul_le hp).mp ht
+  have hc := costU_pos g.wide
+  rw [one_mul] at hd
+  refine ⟨(Nat.mul_le_mul_right _ (by omega : 5≤16*costU w)).trans hd,?_⟩
+  have hh := Nat.lt_mul_div_succ (horiz (bits n)) hp
+  rw [mul_comm _ (spend w)]
+  exact hh.le.trans (Nat.mul_le_mul_left _ (by unfold startQ at *;omega))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+theorem cheap (hE : 0<E) (hc : 0<C) (he : 5*E≤H) (hr : R*(16*C*E)≤H) (hx : u≤C) :
+    R*(2+4*u)+5/2 ≤ (H:ℝ)*(1/E) := by
+  have h₀ : 5*(E:ℝ) ≤ H := by exact_mod_cast he
+  have h₁ : (R:ℝ)*(16*C*E) ≤ H := by exact_mod_cast hr
+  have h₂ : 2+4*u≤8*(C:ℝ) := by linarith only [hx,show (1:ℝ)≤C by exact_mod_cast hc]
+  rw [← mul_div_assoc,mul_one,le_div_iff₀ (by positivity)]
+  linarith only [h₀,h₁,mul_le_mul_of_nonneg_left h₂ (show 0≤(R:ℝ)*E by positivity)]
+
+def longSum (b w n : ℕ) := Arc.part (horiz b) n (Ioc (startQ b w) (endQ b))
+
+theorem force_long (g : LargeAt n w) (hw : rankBits n = w)
+    (hf : ¬GoalAt n) (hs : shallow n (2*spanT n))
+    (hc : calm n (zone w) (endQ (bits n)) (slack w)) :
+    longSum (bits n) w n ≤ -(horiz (bits n)*(1/(invU w:ℝ))) := by
+  have hr : startQ (bits n) w ≤ horiz (bits n) := Nat.div_le_self _ _
+  have hh := hr.trans g.horiz_span
+  have hy := hr.trans g.horiz_top
+  have hd : (8*n).sqrt ≤ endQ (bits n) :=
+    (Nat.sqrt_le_sqrt (by omega : 8*n≤8*n+1)).trans (by
+      have he := top_half n
+      unfold spanT at he
+      exact le_trans (by omega) he)
+  have hk : startQ (bits n) w ≤ 2^(bits n+1) := hh.trans g.top
+  have hz : shallow n (startQ (bits n) w) := fun p hp h => hs p hp (h.trans hh)
+  have hl := hc.sharp_floor hz g.zone g.qzone hy hk g.qfloor g.budget
+  exact need_tail g.big hf hs g.horiz_size hr hh hy hd (div_nonneg zero_le_one (Nat.cast_nonneg _))
+    ((mul_le_mul_of_nonneg_left (invU_le g.wide) (by norm_num)).trans hl)
+    (cheap (invU_pos g.wide) (costU_pos g.wide) g.full.1
+      (Nat.div_mul_le_self (horiz (bits n)) (spend w)) (costU_le g hw))
+    (by unfold horiz; positivity)
+
+theorem force_or_flag (g : LargeAt n w) (hw : rankBits n = w)
+    (hf : ¬GoalAt n) (hs : shallow n (2*spanT n)) :
+    n ∈ flaggedAll (bits n) w ∨
+      longSum (bits n) w n ≤ -(horiz (bits n)*(1/(invU w:ℝ))) := by
+  have hn : n<2^bits n := by have := Majority.precision n;omega
+  exact or_iff_not_imp_left.mpr fun h => force_long g hw hf hs
+    (calm_outside g.wide g.linear g.high hn h)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+theorem meet_reduce {L : ℝ} (hL : 1≤L) (hH : 0<H) (hr : 0<R) (hp : 0<P)
+    (hh : H≤2*R*P) (hx : har D ≤ L) (hy : har (2*H^2)≤L) :
+    (∑ q ∈ Ioc R D, meet H q/q) ≤ 65*H*L^7*P := by
+  have ht : Ioc R D ⊆ Icc 1 D := fun q h =>
+    mem_Icc.mpr ⟨by have := (mem_Ioc.mp h).1;omega,(mem_Ioc.mp h).2⟩
+  apply (meet_low ht hr (fun q h => (mem_Ioc.mp h).1.le) hL hH hy).trans
+  have hl : har D ≤ L^7*P := hx.trans ((le_self_pow₀ hL (by decide : 7≠0)).trans
+    (le_mul_of_one_le_right (by positivity) (by exact_mod_cast hp)))
+  have hm : (H:ℝ)≤2*R*P := by exact_mod_cast hh
+  have he : 32*(H:ℝ)^2*L^7/R ≤ 64*H*L^7*P := by
+    rw [div_le_iff₀ (by positivity)]
+    linarith only [mul_le_mul_of_nonneg_left hm (show 0≤(H:ℝ)*L^7 by positivity)]
+  linarith only [he,mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg (α:=ℝ) H)]
+
+theorem energy_scaled (hb : 2≤b) (hr : 0<R) (hp : 0<P)
+    (hh : horiz b ≤ 2*R*P) :
+    (∑ n ∈ range (2^b), (Arc.part (horiz b) n (Ioc R (endQ b)))^2) ≤
+      2^22*(2:ℝ)^b*horiz b*(b+3)^10*P := by
+  have hd : endQ b^2 ≤ 2^(b+6) := by
+    rw [endQ,← pow_mul]
+    exact Nat.pow_le_pow_right (by decide) (by unfold endB;omega)
+  have hx : har (endQ b) ≤ (b:ℝ)+3 := (har_pow (endB b)).trans (by
+    exact_mod_cast (by unfold endB;omega : endB b + 1 ≤ b+3))
+  have hy : har (2*(horiz b)^2) ≤ (b:ℝ)+3 := by
+    apply le_trans _ hx
+    apply har_mono
+    rw [horiz,← pow_mul,← pow_succ',endQ]
+    exact Nat.pow_le_pow_right (by decide) (by unfold endB;omega)
+  have hs : 8*2^b ≤ 2^(b+6) := by rw [pow_add];omega
+  have hm := meet_reduce (by linarith [Nat.cast_nonneg (α:=ℝ) b] : (1:ℝ)≤b+3)
+    (by unfold horiz;positivity) hr hp hh hx hy
+  have ht : Ioc R (endQ b) ⊆ Icc 1 (endQ b) := fun q h =>
+    mem_Icc.mpr ⟨by have := (mem_Ioc.mp h).1;omega,(mem_Ioc.mp h).2⟩
+  apply (Mesh.tail_square le_rfl ht (by positivity) hd hs (horiz b)).trans
+  rw [Nat.cast_pow,Nat.cast_ofNat]
+  calc
+    _ ≤ ((b:ℝ)+3)^2 * (64*2^(b+6)*(4*((b:ℝ)+3)*(65*horiz b*((b:ℝ)+3)^7*P))) := by
+      have hx' : (0:ℝ)≤(∑ q ∈ Ioc R (endQ b),meet (horiz b) q/q) :=
+        sum_nonneg fun q _ => div_nonneg (Mesh.meet_pos ..) (Nat.cast_nonneg _)
+      gcongr <;> linarith
+    _ = (1064960:ℝ)*2^b*horiz b*(b+3)^10*P := by rw [pow_add];ring
+    _ ≤ _ := by gcongr <;> norm_num
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+theorem energy_to_count {f : ℕ → ℝ} (hs : S ⊆ range N) (hh : 0<H) (he : 0<E)
+    (hf : ∀ n ∈ S, f n ≤ -((H:ℝ)*(1/E)))
+    (hv : ∑ n ∈ range N, (f n)^2 ≤ 2^22*(N:ℝ)*H*(b+3)^10*P) :
+    H*S.card ≤ N*(2^22*(b+3)^10*P*E^2) := by
+  have ht : (S.card:ℝ)*(H*(1/(E:ℝ)))^2 ≤ ∑ n ∈ range N,(f n)^2 := by
+    rw [← nsmul_eq_mul,← sum_const]
+    apply le_trans _ (sum_le_sum_of_subset_of_nonneg hs (fun i _ _ => sq_nonneg _))
+    refine sum_le_sum fun n hn => ?_
+    rw [← sq_abs (f n)]
+    exact pow_le_pow_left₀ (by positivity) ((le_neg.mpr (hf n hn)).trans (neg_le_abs _)) _
+  have ht' := mul_le_mul_of_nonneg_right (ht.trans hv) (show (0:ℝ)≤(E:ℝ)^2 by positivity)
+  rw [mul_assoc,← mul_pow,mul_assoc,one_div,inv_mul_cancel₀ (by positivity),mul_one] at ht'
+  have hr : (H:ℝ)*S.card ≤ N*(2^22*((b:ℝ)+3)^10*P*E^2) := by
+    apply le_of_mul_le_mul_left _ (show (0:ℝ)<H by positivity)
+    convert ht' using 1 <;> ring
+  exact_mod_cast hr
+
+def tailRate (b w : ℕ) := 2^22*(b+3)^10*spend w*invU w^2
+def strong (b w : ℕ) := {n ∈ range (2^b) |
+  longSum b w n ≤ -((horiz b:ℝ)*(1/invU w))}
+
+theorem strong_bound (g : LargeAt n w) :
+    horiz (bits n)*(strong (bits n) w).card ≤ 2^bits n*tailRate (bits n) w := by
+  have hw := g.wide
+  have hl := g.linear
+  have hr : 0 < startQ (bits n) w := (by decide : 0<2).trans_le (g.zone.trans g.qzone)
+  have he := energy_scaled (by omega : 2≤bits n) hr (spend_pos hw) g.full.2
+  unfold tailRate
+  apply energy_to_count (f:=longSum (bits n) w) (filter_subset ..)
+    (by unfold horiz;positivity) (invU_pos hw) (fun i h => (mem_filter.mp h).2)
+  rw [Nat.cast_pow]
+  exact he
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+def smallShell (b : ℕ) := {n ∈ range (2^b) |
+  bits n = b ∧ FourthFree (8*n+1) ∧ OMA.S_oeis_a262954.a n≤1}
+
+def outerRate (b : ℕ) := 1+tailRate b (Nat.log 2 b+1)
+
+theorem outer_mono (h : b≤B) : outerRate b ≤ outerRate B := by
+  have h₁ := Nat.log_mono_right (b:=2) h
+  unfold outerRate tailRate spend costU invU
+  gcongr <;> omega
+
+theorem smallShell_mem : n ∈ smallShell b ↔
+    bits n=b ∧ FourthFree (8*n+1) ∧ OMA.S_oeis_a262954.a n≤1 := by
+  rw [smallShell,mem_filter,mem_range,and_iff_right_of_imp]
+  rintro ⟨rfl,_⟩
+  have := Majority.precision n
+  omega
+
+theorem in_union (g : LargeAt n w) (hw : rankBits n = w) (hb : b=bits n) :
+    smallShell b ⊆ flaggedAll b w ∪ strong b w := by
+  intro m hm
+  obtain ⟨h₁,h₂,h₃⟩ := smallShell_mem.mp hm
+  have he := h₁.trans hb
+  have gh : LargeAt m w := ⟨g.wide,he.symm ▸ g.low,he.symm ▸ g.high⟩
+  have wh : rankBits m=w := by rw [rankBits,he,← rankBits,hw]
+  have hs : shallow m (2*spanT m) := fun p hp _ => h₂ p hp.one_lt
+  have hf : ¬GoalAt m := by
+    intro h
+    have := gh.big
+    have ht := h.2 (by have := h.1 (by omega);omega)
+    simp [exceptions] at ht
+    omega
+  rw [← h₁,mem_union]
+  apply (force_or_flag gh wh hf hs).imp_right
+  intro ht
+  exact mem_filter.mpr ⟨mem_range.mpr (by have := Majority.precision m;omega),ht⟩
+
+theorem shell_bound (hb : 2^63≤b) : horiz b*(smallShell b).card ≤ 2^b*outerRate b := by
+  rcases (smallShell b).eq_empty_or_nonempty with he|⟨n,hn⟩
+  · rw [he,card_empty,mul_zero];exact Nat.zero_le _
+  obtain ⟨rfl,_,_⟩ := smallShell_mem.mp hn
+  have hr : 64≤rankBits n := Nat.succ_le_succ (Nat.le_log_of_pow_le (by decide) hb)
+  have g := make_large hr
+  apply (Nat.mul_le_mul_left _ ((card_le_card (in_union g rfl rfl)).trans (card_union_le ..))).trans
+  rw [mul_add,outerRate,mul_add (2^bits n),mul_one]
+  apply Nat.add_le_add _ (strong_bound g)
+  apply (Nat.mul_le_mul_left _ (all_bound hr g.linear g.high)).trans
+  rw [horiz,← pow_add]
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+open OMA.S_oeis_a262954
+theorem free_of_small (hn : OMA.S_oeis_a262954.a n ≤ 1) :
+    ∃ m k : ℕ, 8*n+1=k^4*(8*m+1) ∧ FourthFree (8*m+1) ∧ OMA.S_oeis_a262954.a m ≤ 1 := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases h : FourthFree (8*n+1)
+    · exact ⟨n,1,by simp,h,hn⟩
+    unfold FourthFree at h
+    push Not at h
+    obtain ⟨k,hk,h⟩ := h
+    obtain ⟨ho,d,hd,he⟩ := split_fourth hk h
+    have hh : OMA.S_oeis_a262954.a d ≤ 1 := le_of_not_gt (fun hh => hn.not_gt (lift_two ho he hh))
+    obtain ⟨m,r,hr,hm,ha⟩ := ih d hd hh
+    exact ⟨m,k*r,by rw [he,hr,mul_pow,mul_assoc],hm,ha⟩
+
+def baseBlock (B J : ℕ) := (Ioc (max (2*B) (4*(J-1))) (4*J)).biUnion smallShell
+
+theorem base_scale (h : 2^63≤2*B) (hj : J≤B) (hb : b∈Ioc (max (2*B) (4*(J-1))) (4*J)) :
+    (smallShell b).card ≤ 2^(3*J+3)*outerRate (2^2*B) := by
+  obtain ⟨hl,hu⟩ := mem_Ioc.mp hb
+  have hh := shell_bound (by omega : 2^63≤b)
+  apply Nat.le_of_mul_le_mul_left _ (by unfold horiz;positivity : 0<horiz b)
+  apply hh.trans
+  rw [← mul_assoc,horiz,← pow_add]
+  exact Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) (by omega)) (outer_mono (by omega))
+
+theorem base_count (h : 2^63≤2*B) (hj : J≤B) :
+    (baseBlock B J).card ≤ 4*(2^(3*J+3)*outerRate (2^2*B)) := by
+  apply card_biUnion_le.trans
+  apply (sum_le_sum (fun b hb => base_scale h hj hb)).trans
+  rw [sum_const,smul_eq_mul,Nat.card_Ioc]
+  exact Nat.mul_le_mul_right _ (by omega)
+
+def outValue (z : ℕ × ℕ) := (z.2^4*(8*z.1+1))/8
+def fullBlock (B J : ℕ) :=
+  ((baseBlock B J) ×ˢ range (2^(B-J+1))).image outValue
+def shortBlock (B : ℕ) :=
+  (range (2^(2*B)) ×ˢ range (2^B)).image outValue
+
+theorem short_block_count (B : ℕ) : (shortBlock B).card ≤ 2^(3*B) := by
+  apply card_image_le.trans
+  rw [card_product,card_range,card_range,← pow_add,show 2*B+B=3*B by omega]
+
+theorem full_count (h : 2^63≤2*B) (hj : J≤B) :
+    (fullBlock B J).card ≤ 64*outerRate (2^2*B)*2^B*4^J := by
+  apply card_image_le.trans
+  rw [card_product,card_range]
+  apply (Nat.mul_le_mul_right _ (base_count h hj)).trans
+  rw [show (4:ℕ)=2^2 by decide,show (64:ℕ)=2^6 by decide,← pow_mul]
+  have he : 2^(3*J+3)*2^(B-J+1) = 2^4*2^B*2^(2*J) := by
+    simp only [← pow_add]
+    congr 1
+    omega
+  rw [show 2^2*(2^(3*J+3)*outerRate (2^2*B))*2^(B-J+1) =
+    2^2*outerRate (2^2*B)*(2^(3*J+3)*2^(B-J+1)) by ring,he]
+  exact le_of_eq (by ring)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+def atMostOne (B : ℕ) := {n ∈ range (2^(4*B)) |
+    8*n+1 < 2^(4*B) ∧ OMA.S_oeis_a262954.a n ≤ 1}
+
+theorem atMostOne_mem :
+    n∈atMostOne B ↔ 8*n+1 < 2^(4*B) ∧ OMA.S_oeis_a262954.a n ≤ 1 := by
+  rw [atMostOne,mem_filter,mem_range,and_iff_right_of_imp];omega
+
+theorem exponent_of_base (hl : 4*j < bits m) (he : k^4*(8*m+1)<2^(4*B)) (hj : j≤B) :
+    k<2^(B-j) := by
+  have hm := (Nat.pow_le_pow_right (by decide : 0<2) (by omega : 4*j≤bits m-1)).trans
+    (bits_low m)
+  by_contra! h
+  have hn := Nat.mul_le_mul (Nat.pow_le_pow_left h 4) hm
+  rw [← pow_mul,← pow_add,show (B-j)*4+4*j=4*B by omega] at hn
+  exact he.not_ge hn
+
+theorem by_base (B : ℕ) : atMostOne B ⊆ shortBlock B ∪
+    (range (B+1)).biUnion (fullBlock B) := by
+  intro n hn
+  obtain ⟨hl,ha⟩ := atMostOne_mem.mp hn
+  obtain ⟨m,k,he,hf,hm⟩ := free_of_small ha
+  have hs : outValue (m,k)=n := by simp only [outValue,← he];omega
+  rw [he] at hl
+  have hk := exponent_of_base (j:=0) (by simp [bits]) hl (Nat.zero_le _)
+  rw [mem_union]
+  rcases le_or_gt (bits m) (2*B) with hb|hb
+  · left
+    have hq := (Majority.precision m).trans (Nat.pow_le_pow_right (by decide) hb)
+    exact mem_image.mpr ⟨(m,k),mem_product.mpr ⟨mem_range.mpr (by dsimp;omega),mem_range.mpr hk⟩,hs⟩
+  right
+  have ht : 8*m+1 < 2^(4*B) := (Nat.le_mul_of_pos_left _ (by
+    by_contra! h
+    have : k^4=0 := by omega
+    rw [this,zero_mul] at he;omega : 0<k^4)).trans_lt hl
+  have hq : bits m ≤ 4*B := by
+    by_contra! h
+    exact ht.not_ge ((Nat.pow_le_pow_right (by decide) (by omega : 4*B≤bits m-1)).trans (bits_low _))
+  let j := (bits m+3)/4
+  have hj : j≤B := by unfold j;omega
+  have hj' : 4*(j-1)<bits m := by unfold j;omega
+  have hh := exponent_of_base hj' hl (by omega)
+  rw [show B-(j-1)=B-j+1 by omega] at hh
+  have hv : m∈baseBlock B j := mem_biUnion.mpr ⟨bits m,mem_Ioc.mpr
+    ⟨by omega,by unfold j;omega⟩,smallShell_mem.mpr ⟨rfl,hf,hm⟩⟩
+  exact mem_biUnion.mpr ⟨j,mem_range.mpr (by omega),mem_image.mpr
+    ⟨(m,k),mem_product.mpr ⟨hv,mem_range.mpr hh⟩,hs⟩⟩
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+theorem four_geom (B : ℕ) : ∑ j ∈ range (B+1), 4^j ≤ 2*4^B := by
+  induction B with
+  | zero => simp
+  | succ B ih =>
+    rw [sum_range_succ,pow_succ]
+    omega
+
+theorem all_small (h : 2^63≤2*B) :
+    (atMostOne B).card ≤ 2^(3*B)*(1+128*outerRate (4*B)) := by
+  apply ((card_le_card (by_base B)).trans (card_union_le ..)).trans
+  rw [mul_add,mul_one]
+  apply Nat.add_le_add (short_block_count _) (card_biUnion_le.trans _)
+  apply (sum_le_sum fun j hj => full_count h (Nat.le_of_lt_succ (mem_range.mp hj))).trans
+  rw [← mul_sum]
+  apply (Nat.mul_le_mul_left _ (four_geom B)).trans
+  have he : 2^B*4^B = 2^(3*B) := by rw [← mul_pow,pow_mul];rfl
+  change 64*outerRate (4*B)*2^B*(2*4^B) ≤ _
+  rw [← he]
+  exact le_of_eq (by ring)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+set_option exponentiation.threshold 4096 in
+theorem calculate (B w : ℕ) :
+    2^22*((2^3)*B)^10*(16*(2^60*w^14*((2^3)*B)^4)*(2^1024*w^2))*(2^1024*w^2)^2 =
+    2^3200*B^14*w^20 := by
+  ring
+
+set_option exponentiation.threshold 4096 in
+theorem explicit_coeff (hb : 1≤B) :
+    1+128*outerRate (4*B) ≤ 2^3208*B^14*(Nat.log 2 (4*B)+1)^20 := by
+  let w := Nat.log 2 (4*B)+1
+  have ht : 2^w ≤ 2^3*B := by
+    rw [show w=Nat.log 2 (4*B)+1 from rfl,pow_succ]
+    have := Nat.pow_log_le_self 2 (by omega : 4*B≠0)
+    omega
+  have hc : tailRate (4*B) w ≤ 2^3200*B^14*w^20 := by
+    rw [← calculate,tailRate,spend,costU,invU]
+    have h : 4*B+3≤2^3*B := by omega
+    gcongr
+  have hw : 0<w := Nat.succ_pos _
+  have hp : 129≤2^3200*B^14*w^20 := by
+    exact Nat.le_trans (by decide : 129 ≤ 2^8) (Nat.le_trans
+      (Nat.pow_le_pow_right (by decide : 0<2) (by decide : 8≤3200))
+      ((Nat.le_mul_of_pos_right _ (show 0<B^14 from Nat.pow_pos hb)).trans
+        (Nat.le_mul_of_pos_right _ (show 0<w^20 from Nat.pow_pos hw))))
+  change 1+128*(1+tailRate (4*B) w) ≤ 2^3208*B^14*w^20
+  rw [show (3208:ℕ)=8+3200 by decide,pow_add,mul_assoc (2^8),mul_assoc (2^8)]
+  omega
+
+def fewThrough (X : ℕ) := {n ∈ range (X+1) | OMA.S_oeis_a262954.a n≤1}
+
+theorem few_subset (hx : X<2^b) (hl : b+3≤4*B) : fewThrough X ⊆ atMostOne B := by
+  intro n hn
+  obtain ⟨hn,ha⟩ := mem_filter.mp hn
+  have := mem_range.mp hn
+  rw [atMostOne_mem]
+  refine ⟨lt_of_lt_of_le ?_ (Nat.pow_le_pow_right (by decide) hl),ha⟩
+  rw [pow_add];omega
+
+theorem few_explicit (hb : 2^64≤b) (hx : X<2^b) :
+    (fewThrough X).card ≤ 2^(3213+3*b/4)*b^14*(Nat.log 2 b+2)^20 := by
+  let B := (b+6)/4
+  have hl : b+3≤4*B := by unfold B;omega
+  have hh : 4*B≤b+6 := by unfold B;omega
+  have hw : Nat.log 2 (4*B)+1 ≤ Nat.log 2 b+2 := by
+    have ht := Nat.lt_pow_succ_log_self (by decide : 1<2) b
+    have ht' : 4*B < 2^(Nat.log 2 b+1+1) := by rw [pow_succ];omega
+    have hs := (Nat.log_lt_iff_lt_pow (by decide : 1<2) (by omega : 4*B≠0)).mpr ht'
+    omega
+  apply ((card_le_card (few_subset hx hl)).trans (all_small (by omega))).trans
+  apply (Nat.mul_le_mul_left _ (explicit_coeff (by omega : 1≤B))).trans
+  rw [← mul_assoc,← mul_assoc,← pow_add]
+  have hs : 3*B+3208 ≤ 3213+3*b/4 := by omega
+  exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) hs)
+    (Nat.pow_le_pow_left (by omega) 14)) (Nat.pow_le_pow_left hw 20)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+theorem fewer (hb : 2^64≤b) (hx : X<2^b) :
+    (fewThrough X).card ≤ 2^(751*(b-1)/1000) := by
+  let w := Nat.log 2 b+1
+  have hw : 64≤w := le_trans (by decide : 64≤65)
+    (Nat.succ_le_succ (Nat.le_log_of_pow_le (by decide) hb))
+  have hl : 2^30*w^2≤b := (square_floor hw).trans (Nat.pow_log_le_self _ (by omega))
+  have hu : b≤2^w := (Nat.lt_pow_succ_log_self (by decide) _).le
+  have ht : Nat.log 2 b+2 ≤ 2^w := Nat.lt_two_pow_self
+  have hh := (Nat.mul_le_mul (Nat.mul_le_mul_left (2^(3213+3*b/4))
+    (Nat.pow_le_pow_left hu 14)) (Nat.pow_le_pow_left ht 20))
+  apply ((few_explicit hb hx).trans hh).trans
+  rw [← pow_mul,← pow_mul,← pow_add,← pow_add]
+  have hs := (Nat.mul_le_mul_left (2^30) (Nat.le_self_pow (by decide : 2≠0) w)).trans hl
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+theorem few_power (hb : 2^64≤Nat.log 2 X+1) : (fewThrough X).card ^ 1000 ≤ X^751 := by
+  have hp : 0<X := by by_contra! he;rw [show X=0 by omega,Nat.log_zero_right] at hb;omega
+  have ht := fewer hb (Nat.lt_pow_succ_log_self (by decide : 1<2) X)
+  apply (Nat.pow_le_pow_left ht 1000).trans
+  rw [Nat.add_sub_cancel,← pow_mul]
+  apply (Nat.pow_le_pow_right (by decide) (Nat.div_mul_le_self _ 1000)).trans
+  rw [mul_comm 751,pow_mul]
+  exact Nat.pow_le_pow_left (Nat.pow_log_le_self _ hp.ne') _
+
+end
+end A262954.Window
+
+namespace A262954
+
+theorem reduce100 :
+    (∀ n : ℕ, 3000<n → GoalAt n) ↔ ∀ n : ℕ, 100000000<n → GoalAt n := by
+  refine ⟨fun h n hn => h n (by omega),fun h n hn => ?_⟩
+  rcases le_or_gt n 100000000 with hl|hl
+  · exact Pack.million100 (by omega) hl
+  exact h n hl
+
+end A262954
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+
+def joint (n w : ℕ) :=
+  n ∈ flaggedAll (bits n) w ∨
+    (burst n (64*w) (scaleUp w) ∧ n ∈ strong (bits n) w)
+
+theorem joint_of (g : LargeAt n w) (hw : rankBits n=w) (ha : Remaining.admissible n)
+    (hf : ¬GoalAt n) : joint n w := by
+  have hn : n<2^bits n := by have := Majority.precision n;omega
+  by_cases h : n ∈ flaggedAll (bits n) w
+  · exact .inl h
+  have hc := calm_outside g.wide g.linear g.high hn h
+  exact .inr ⟨(drift_test g.big hf ha g.readyHalf).resolve_left (not_not.mpr hc),
+    mem_filter.mpr ⟨mem_range.mpr hn,force_long g hw hf (Wide.shallow_of g.big hf ha) hc⟩⟩
+
+def candidate (n : ℕ) :=
+  Remaining.admissible n ∧ Wide.critical n ∧ shallow n (2*spanT n) ∧ stressed n ∧
+    (64≤rankBits n → joint n (rankBits n))
+
+theorem candidate_of (hn : 40000000<n) (hf : ¬GoalAt n) (ha : Remaining.admissible n) :
+    candidate n :=
+  ⟨ha,Wide.critical_of hn hf,Wide.shallow_of hn hf ha,fun _ _ _ _ _ _ _ => drift_test hn hf ha,
+    fun hw => joint_of (make_large hw) rfl ha hf⟩
+
+theorem reduced :
+    (∀ n : ℕ, 3000<n → GoalAt n) ↔ ∀ n : ℕ, 100000000<n → candidate n →
+      ¬(Twist.emptyCase n ∨ Twist.loneCase n) := by
+  rw [Twist.equivalent]
+  refine ⟨fun h n hn hc => h n (by omega) hc.1,fun h n hn ha ht => ?_⟩
+  have hf := (Twist.failure_iff (by omega)).mpr ht
+  rcases le_or_gt n 100000000 with he|he
+  · exact hf (Pack.million100 (by omega) he)
+  exact h n he (candidate_of hn hf ha) ht
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+theorem phase_ortho (hd : 0<d) (hp : p.Prime) (hb : ¬p∣b) (x : ℕ) :
+    ∑ j ∈ range p, conj (psi (d*p) (b*(x+d*j))) = 0 := by
+  rw [← map_sum]
+  have he (j) : psi (d*p) (b*(x+d*j)) = psi (d*p) (b*x)*psi p (j*b) := by
+    rw [mul_add,show b*(d*j)=d*(j*b) by ring,psi_add,psi_cancel hd]
+  simp_rw [he,← mul_sum,psi_ortho hp.pos,if_neg hb,mul_zero,map_zero]
+
+theorem phase_silent (hw : shallow n X) (hq : 0<d*p) (hl : d*p≤X)
+    (hp : p.Prime) (hd : p∣d) (hm : p∣8*n+1) (hb : ¬p∣b) : rootAmp n (d*p) b=0 := by
+  have h₂ : p≠2 := by rintro rfl;omega
+  rw [rootAmp,rootAvg,blocked,sum_filter,Wide.periods]
+  suffices h : ∀ x : ℕ, (∑ j ∈ range p,
+      if 8*(x+d*j)^4 ≡ 8*n+1 [MOD d*p] then conj (psi (d*p) (b*(x+d*j))) else 0) = 0 by
+    rw [sum_eq_zero (fun x _ => h x),zero_div]
+  intro x
+  by_cases hx : 8*x^4 ≡ 8*n+1 [MOD d]
+  · have he (j) : 8*(x+d*j)^4 ≡ 8*n+1 [MOD d*p] ↔ 8*x^4 ≡ 8*n+1 [MOD d*p] := by
+      have ht := Wide.root_congr hw hl hp h₂ hd hm
+        ((((Wave.digit_mod x d j).pow 4).mul_left 8).trans hx) hx
+      exact ⟨ht.symm.trans,ht.trans⟩
+    simp_rw [he]
+    split_ifs
+    · exact phase_ortho (Nat.pos_of_mul_pos_right hq) hp hb x
+    simp
+  exact sum_eq_zero fun j _ => if_neg fun hj =>
+    hx (((((Wave.digit_mod x d j).pow 4).mul_left 8).symm).trans (hj.of_dvd (dvd_mul_right ..)))
+
+theorem active_squarefree (hw : shallow n X) (hq : 0<q) (hl : q≤X)
+    (hb : q.Coprime b) (ha : rootAmp n q b≠0) : Squarefree (q.gcd (8*n+1)) := by
+  rw [Nat.squarefree_iff_prime_squarefree]
+  intro p hp h
+  have hr := h.trans (Nat.gcd_dvd_left ..)
+  have hm := (dvd_mul_right p p).trans (h.trans (Nat.gcd_dvd_right ..))
+  have hd := (dvd_mul_left p p).trans hr
+  obtain ⟨d,he⟩ := hd
+  rw [mul_comm] at he
+  have he' : p∣d := Nat.dvd_of_mul_dvd_mul_left hp.pos (by rwa [mul_comm p d,← he])
+  have hn : ¬p∣b := fun h => hp.not_dvd_one (hb.gcd_eq_one ▸ Nat.dvd_gcd ((dvd_mul_left p p).trans hr) h)
+  rw [he] at hq hl ha
+  exact ha (phase_silent hw hq hl hp he' hm hn)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+theorem sparse_singular (hg : 0<g) (hd : g∣8*n+1) (hl : l∣g) (hs : Squarefree l) :
+    l*(blocked n g).card ≤ g := by
+  have hp := Nat.pos_of_dvd_of_pos hl hg
+  have h₈ : l.Coprime 8 := (Nat.coprime_two_right.mpr (Nat.odd_iff.mpr (by
+    have h := hl.trans hd
+    by_contra! ha
+    have := (show 2∣l by omega).trans h
+    omega))).pow_right 3
+  have he (x) (hx : x∈blocked n g) : l∣x := by
+    have hv := ((mem_filter.mp hx).2.dvd_iff hl).mpr (hl.trans hd)
+    exact (hs.dvd_pow_iff_dvd (by decide : 4≠0)).mp (h₈.dvd_of_dvd_mul_left hv)
+  have hf : (blocked n g).card ≤ (range (g/l)).card := by
+    apply card_le_card_of_injOn (fun x => x/l)
+    · intro x hx
+      rw [mem_coe,mem_range,Nat.div_lt_iff_lt_mul hp,Nat.div_mul_cancel hl]
+      exact mem_range.mp (mem_filter.mp hx).1
+    intro x hx y hy hh
+    have ht := congrArg (·*l) (show x/l=y/l from hh)
+    rwa [Nat.div_mul_cancel (he _ hx),Nat.div_mul_cancel (he _ hy)] at ht
+  rw [card_range] at hf
+  exact (Nat.mul_le_mul_left l hf).trans_eq (Nat.mul_div_cancel' hl)
+
+theorem reduced_div (hq : 0<q) (hd : q∣g*e) : q/q.gcd g ∣ e := by
+  have hp := Nat.gcd_pos_of_pos_left g hq
+  apply (Nat.coprime_div_gcd_div_gcd hp).dvd_of_dvd_mul_left
+  apply Nat.dvd_of_mul_dvd_mul_left hp
+  rw [← mul_assoc,Nat.mul_div_cancel' (Nat.gcd_dvd_left ..),
+    Nat.mul_div_cancel' (Nat.gcd_dvd_right ..)]
+  exact hd
+
+theorem decompose_cost (hq : 0<q) (hg : 0<g) (ht : 0<T)
+    (hd : g∣8*n+1) (ho : e%2=1) (hc : e.Coprime (8*n+1))
+    (he : e=q/(q.gcd g)*T) (hs : Squarefree (q.gcd (8*n+1))) :
+    q*(blocked n (g*e)).card*T ≤ q.divisors.card^2*T.divisors.card^2*(g*e) := by
+  let l := q.gcd g
+  let v := q/l
+  have hl : l∣g := Nat.gcd_dvd_right ..
+  have h₁ := sparse_singular hg hd hl (hs.squarefree_of_dvd (Nat.dvd_gcd (Nat.gcd_dvd_left ..)
+    (hl.trans hd)))
+  have hv : v∣q := Nat.div_dvd_of_dvd (Nat.gcd_dvd_left ..)
+  have hp : 0<e := by rw [he]; exact Nat.mul_pos (Nat.pos_of_dvd_of_pos hv hq) ht
+  have h₂ : (blocked n e).card ≤ q.divisors.card^2*T.divisors.card^2 := by
+    apply (clean_roots ho hc).trans
+    have hu : e.divisors.card ≤ q.divisors.card*T.divisors.card := by
+      have hh := tau_prod v T
+      unfold LogBound.tau at hh
+      have h : (v*T).divisors.card ≤ v.divisors.card*T.divisors.card := by exact_mod_cast hh
+      rw [he]
+      exact h.trans (Nat.mul_le_mul_right _ (card_le_card (Nat.divisors_subset_of_dvd hq.ne' hv)))
+    rw [← mul_pow]
+    exact Nat.pow_le_pow_left hu _
+  have hh : l*e=q*T := by rw [he,← mul_assoc,Nat.mul_div_cancel' (Nat.gcd_dvd_left ..)]
+  rw [blocked_mul hg hp (hc.of_dvd_right hd).symm]
+  calc
+    _ = l*(blocked n g).card*(blocked n e).card*e := by
+      rw [show q*((blocked n g).card*(blocked n e).card)*T = q*T*((blocked n g).card*(blocked n e).card) by ring,← hh];ring
+    _ ≤ g*(q.divisors.card^2*T.divisors.card^2)*e := Nat.mul_le_mul_right _ (Nat.mul_le_mul h₁ h₂)
+    _ = _ := by ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+theorem coeff_abs (n d : ℕ) : |coeffAt n d 0 1| = ((blocked n d).card:ℝ)/d := by
+  simp [coeffAt,abs_div,abs_mul,amp_chi]
+
+theorem cyl_cost (hw : shallow n D) (hq : 0<q) (hs : Squarefree (q.gcd (8*n+1))) :
+    q*|cyl n D q 0 1| ≤ LogBound.tau (8*n+1)*(LogBound.tau q)^2*av D 2 := by
+  let S := (roughSet 2 D).filter (q∣·)
+  let P := (8*n+1).divisors ×ˢ Icc 1 D
+  let f (z : ℕ × ℕ) := LogBound.tau q^2* (LogBound.tau z.2^2/z.2)
+  let F (z : ℕ × ℕ) := z.1*(q/q.gcd z.1*z.2)
+  have hn (z) : 0≤f z := mul_nonneg (sq_nonneg _) (div_nonneg (sq_nonneg _) (Nat.cast_nonneg _))
+  have hf : ∑ z ∈ P, f z = LogBound.tau (8*n+1)*LogBound.tau q^2*av D 2 := by
+    rw [sum_product]
+    simp only [f,← mul_sum,sum_const,nsmul_eq_mul,av,LogBound.tau,mul_assoc]
+    ring
+  have hh : ∑ d ∈ S, ∑ z ∈ P with F z=d, f z ≤ ∑ z ∈ P, f z := by
+    rw [sum_fiberwise_eq_sum_filter]
+    exact sum_le_sum_of_subset_of_nonneg (filter_subset ..) (fun _ _ _ => hn _)
+  rw [cyl,← sum_filter,← hf]
+  apply le_trans _ hh
+  apply (mul_le_mul_of_nonneg_left (abs_sum_le_sum_abs ..) (Nat.cast_nonneg q)).trans
+  rw [mul_sum]
+  refine sum_le_sum fun d h => ?_
+  obtain ⟨hd,hqd⟩ := mem_filter.mp h
+  obtain ⟨hp,hl,ho⟩ := odd_mem.mp hd
+  rw [coeff_abs]
+  rcases (blocked n d).eq_empty_or_nonempty with hz|⟨x,hx⟩
+  · rw [hz,card_empty,Nat.cast_zero,zero_div,mul_zero]
+    exact sum_nonneg fun _ _ => hn _
+  let g := d.gcd (8*n+1)
+  have hg : g∣8*n+1 := Nat.gcd_dvd_right ..
+  have h₀ : g∣d := Nat.gcd_dvd_left ..
+  obtain ⟨e,he⟩ := (show g∣d from Nat.gcd_dvd_left ..)
+  have hc := gcd_rest hw hl ho (mem_filter.mp hx).2 he (show g=d.gcd _ from rfl)
+  have h₁ : e∣d := by rw [he];exact dvd_mul_left ..
+  obtain ⟨t,ht⟩ := reduced_div hq (show q∣g*e by rwa [← he])
+  have h₂ : t∣d := dvd_trans (show t∣e by rw [ht];exact dvd_mul_left ..) h₁
+  have ht' := Nat.pos_of_dvd_of_pos h₂ hp
+  have hv : (g,t)∈P.filter (fun z => F z=d) := by
+    exact mem_filter.mpr ⟨mem_product.mpr ⟨Nat.mem_divisors.mpr ⟨hg,by omega⟩,
+      mem_Icc.mpr ⟨ht',(Nat.le_of_dvd hp h₂).trans hl⟩⟩,by dsimp [F];rw [← ht,← he]⟩
+  apply le_trans _ (single_le_sum (f:=f) (fun _ _ => hn _) hv)
+  dsimp only [f]
+  rw [← mul_div_assoc,← mul_div_assoc,div_le_div_iff₀ (by positivity) (by positivity)]
+  have hh' := decompose_cost hq (Nat.pos_of_dvd_of_pos h₀ hp) ht' hg (odd_dvd ho h₁) hc ht hs
+  rw [← he] at hh'
+  unfold LogBound.tau
+  exact_mod_cast hh'
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+theorem rootAmp_le (n q b : ℕ) : ‖rootAmp n q b‖ ≤ 1 := by
+  rw [rootAmp,rootAvg,norm_div,Complex.norm_natCast]
+  have he : ‖∑ x ∈ blocked n q, conj (psi q (b*x))‖ ≤ ((blocked n q).card:ℝ) := by
+    apply (norm_sum_le ..).trans
+    simp [psi,Wave.e_norm]
+  exact div_le_one_of_le₀ he (Nat.cast_nonneg _)
+
+def ampPrice (n D : ℕ) := LogBound.tau (8*n+1)*har D ^4
+
+theorem ampPrice_nn (n D : ℕ) : 0≤ampPrice n D :=
+  mul_nonneg (tau_pos _) (by positivity)
+
+theorem atom_bound (hw : shallow n D) (hq : q ∈ roughSet 2 D) (hb : b∈red q) :
+    q*‖atom n D 0 1 ⟨q,b⟩‖ ≤ ampPrice n D * LogBound.tau q^2 := by
+  obtain ⟨hp,hl,_⟩ := odd_mem.mp hq
+  simp only [atom,_root_.norm_mul,Complex.norm_real,Real.norm_eq_abs]
+  by_cases ha : rootAmp n q b=0
+  · rw [ha,norm_zero,mul_zero,mul_zero]
+    exact mul_nonneg (ampPrice_nn _ _) (sq_nonneg _)
+  have hs := active_squarefree hw hp hl (mem_red.mp hb).2 ha
+  apply (mul_le_mul_of_nonneg_left (mul_le_of_le_one_right (abs_nonneg _)
+    (rootAmp_le ..)) (Nat.cast_nonneg _)).trans
+  apply (cyl_cost hw hp hs).trans
+  rw [ampPrice,mul_right_comm (LogBound.tau (8*n+1))]
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (av_le D 2) (tau_pos _)) (sq_nonneg _)
+
+def layerSet (q W : ℕ) := (red q).filter fun b => b∈band q W
+theorem layer_energy (hs : shallow n D) (hw : 0<W) (hq : q∈roughSet 2 D) :
+    W*(∑ b ∈ layerSet q W, ‖atom n D 0 1 ⟨q,b⟩‖^2) ≤
+      4*(ampPrice n D)^2*(LogBound.tau q^4/q) := by
+  have h₀ := (odd_mem.mp hq).1
+  have h₁ : 0<(q:ℝ) := by exact_mod_cast h₀
+  have h₂ : (W:ℝ)*(layerSet q W).card ≤ 4*q := by
+    have ht := (Nat.mul_le_mul_right W (card_le_card (show layerSet q W ⊆ band q W
+      from fun b h => (mem_filter.mp h).2))).trans (band_size hw q)
+    rw [mul_comm]
+    exact_mod_cast ht
+  apply le_trans (b:=(W:ℝ)*∑ _b ∈ layerSet q W,(ampPrice n D*LogBound.tau q^2/q)^2)
+  · apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+    refine sum_le_sum fun b hb => pow_le_pow_left₀ (norm_nonneg _) ?_ _
+    rw [le_div_iff₀ h₁,mul_comm]
+    exact atom_bound hs hq (mem_filter.mp hb).1
+  rw [sum_const,nsmul_eq_mul,← mul_assoc]
+  apply (mul_le_mul_of_nonneg_right h₂ (sq_nonneg _)).trans
+  exact le_of_eq (by field_simp)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+def energyPrice (n D : ℕ) := 4*LogBound.tau (8*n+1)^2 * har D^24
+
+theorem fixed_energy (hs : shallow n D) (hw : 0<W) :
+    W*(∑ z ∈ tones D W, ‖atom n D 0 1 z‖^2) ≤ energyPrice n D := by
+  rw [tones,sum_sigma,mul_sum]
+  apply (sum_le_sum fun q hq => layer_energy hs hw hq).trans
+  rw [← mul_sum]
+  have he : (∑ q ∈ roughSet 2 D, LogBound.tau q^4/q) ≤ har D^16 := by
+    apply le_trans _ (av_le D 4)
+    apply sum_le_sum_of_subset_of_nonneg _ (fun q _ _ => div_nonneg (by positivity) (Nat.cast_nonneg _))
+    exact fun q h => mem_Icc.mpr ⟨(odd_mem.mp h).1,(odd_mem.mp h).2.1⟩
+  exact (mul_le_mul_of_nonneg_left he (by positivity)).trans_eq (by rw [ampPrice,energyPrice];ring)
+
+theorem subset_energy {A : Finset Index} (hs : shallow n D) (hw : 0<W) (ha : A ⊆ tones D W) :
+    W*‖∑ z ∈ A, atom n D 0 1 z‖^2 ≤ (A.card:ℝ)*energyPrice n D := by
+  have h := sum_mul_sq_le_sq_mul_sq A (fun _ => (1:ℝ)) (fun z => ‖atom n D 0 1 z‖)
+  simp only [one_mul,one_pow,sum_const,nsmul_eq_mul,mul_one] at h
+  apply (mul_le_mul_of_nonneg_left ((pow_le_pow_left₀ (norm_nonneg _)
+    (norm_sum_le A (atom n D 0 1)) 2).trans h) (Nat.cast_nonneg _)).trans
+  rw [mul_left_comm]
+  apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+  exact (mul_le_mul_of_nonneg_left (sum_le_sum_of_subset_of_nonneg ha (fun _ _ _ => sq_nonneg _))
+    (Nat.cast_nonneg _)).trans (fixed_energy hs hw)
+
+theorem survives {A : Finset Index} (hs : shallow n D) (hw : 0<W) (hu : 0≤u)
+    (ha : (A.card:ℝ)*energyPrice n D ≤ W*u^2)
+    (ht : 2*u < ‖sweep n D W 0 1 t‖) :
+    u < ‖∑ z ∈ ({z ∈ tones D W | freq z ≤ t} \ A),atom n D 0 1 z‖ := by
+  let S := {z ∈ tones D W | freq z ≤ t}
+  have he := subset_energy hs hw (show S ∩ A ⊆ tones D W from
+    inter_subset_left.trans (filter_subset ..))
+  have hl : 0≤energyPrice n D := by unfold energyPrice;positivity
+  have hv := he.trans ((mul_le_mul_of_nonneg_right
+    (Nat.cast_le.mpr (card_le_card inter_subset_right)) hl).trans ha)
+  have hh : ‖∑ z ∈ S ∩ A, atom n D 0 1 z‖ ≤ u :=
+    (sq_le_sq₀ (norm_nonneg _) hu).mp
+      (le_of_mul_le_mul_left hv (show (0:ℝ)<W by positivity))
+  change 2*u < ‖∑ z ∈ S, atom n D 0 1 z‖ at ht
+  have heq : S \ (S ∩ A) = S \ A := by ext z;simp
+  rw [← sum_sdiff (show S ∩ A ⊆ S from inter_subset_left),heq] at ht
+  change u < ‖∑ z ∈ S \ A,atom n D 0 1 z‖
+  linarith only [hh,ht.trans_le (norm_add_le ..)]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+def taxed (n D q g : ℕ) : ℝ :=
+  if g≤D then (q.gcd g:ℝ)*(blocked n g).card/g else 0
+
+def taxedSum (n D q M : ℕ) := ∑ g ∈ M.divisors, taxed n D q g
+theorem taxed_nn (n D q g : ℕ) : 0 ≤ taxed n D q g := by unfold taxed;split <;> positivity
+theorem taxedSum_nn (n D q M : ℕ) : 0 ≤ taxedSum n D q M :=
+  sum_nonneg fun _ _ => taxed_nn ..
+
+theorem taxed_mul (hc : a.Coprime b) (ha : 0<a) (hb : 0<b) (n D q : ℕ) :
+    taxed n D q (a*b) ≤ taxed n D q a * taxed n D q b := by
+  by_cases he : a*b≤D
+  · rw [taxed,taxed,taxed,if_pos he,if_pos ((Nat.le_mul_of_pos_right a hb).trans he),
+      if_pos ((Nat.le_mul_of_pos_left b ha).trans he),blocked_mul ha hb hc,hc.gcd_mul q]
+    push_cast
+    exact le_of_eq (by ring)
+  rw [taxed,if_neg he]
+  exact mul_nonneg (taxed_nn ..) (taxed_nn ..)
+
+theorem taxed_coprime (hc : q.Coprime M) (n D : ℕ) : taxedSum n D q M ≤ badLight n D M := by
+  refine sum_le_sum fun g hg => ?_
+  have hd := (Nat.mem_divisors.mp hg).1
+  have hp := Nat.pos_of_mem_divisors hg
+  rw [taxed,(hc.of_dvd_right hd).gcd_eq_one,Nat.cast_one,one_mul,toll]
+  split
+  · have hh : 1≤g.divisors.card := Finset.card_pos.mpr
+      ⟨1,Nat.mem_divisors.mpr ⟨one_dvd _,hp.ne'⟩⟩
+    exact div_le_div_of_nonneg_right (le_mul_of_one_le_left (Nat.cast_nonneg _)
+      (by unfold LogBound.tau;exact_mod_cast hh)) (Nat.cast_nonneg _)
+  exact le_rfl
+
+theorem taxed_prime (hw : shallow n D) (hp : p.Prime) (hd : p^k∣8*n+1)
+    (hs : Squarefree (q.gcd (8*n+1))) :
+    taxedSum n D q (p^k) ≤ 5 := by
+  rw [taxedSum,Nat.sum_divisors_prime_pow hp]
+  have h (i : ℕ) (hi : i∈range (k+1)) : taxed n D q (p^i) ≤ if i<5 then 1 else 0 := by
+    have hm := (pow_dvd_pow p (show i≤k from Nat.le_of_lt_succ (mem_range.mp hi))).trans hd
+    unfold taxed
+    split
+    · rename_i hl
+      have he : i<5 := by
+        by_contra! he
+        exact hw p hp ((Nat.pow_le_pow_right hp.pos he).trans hl)
+          ((pow_dvd_pow p (show 4 ≤ i by omega)).trans hm)
+      rw [if_pos he,div_le_one (by exact_mod_cast pow_pos hp.pos i : (0:ℝ) < ↑(p^i:ℕ))]
+      exact_mod_cast sparse_singular (pow_pos hp.pos i) hm (Nat.gcd_dvd_right q _)
+        (hs.squarefree_of_dvd (Nat.dvd_gcd (Nat.gcd_dvd_left ..) ((Nat.gcd_dvd_right ..).trans hm)))
+    split <;> norm_num
+  apply (sum_le_sum h).trans
+  rw [← sum_filter,sum_const,nsmul_eq_mul,mul_one]
+  have hsub : (range (k+1)).filter (fun i => i<5) ⊆ range 5 := fun _ h =>
+    mem_range.mpr (mem_filter.mp h).2
+  exact_mod_cast (card_le_card hsub).trans_eq (card_range 5)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+theorem tau_up (hb : 0<b) (ha : a∣b) : LogBound.tau a ≤ LogBound.tau b :=
+  Nat.cast_le.mpr (card_le_card (Nat.divisors_subset_of_dvd hb.ne' ha))
+
+theorem tau_min (hp : 0<p) : 1≤LogBound.tau p := by
+  have := tau_up hp (one_dvd p)
+  simpa [LogBound.tau] using this
+
+theorem taxed_bound (hw : shallow n D) (hd : M∣8*n+1) (hs : Squarefree (q.gcd (8*n+1))) :
+    taxedSum n D q M ≤ LogBound.tau (q.gcd M)^3 * rev M^14 := by
+  induction M using Nat.recOnPrimeCoprime with
+  | zero => simp at hd
+  | prime_pow p k hp =>
+    by_cases hc : q.Coprime (p^k)
+    · rw [hc.gcd_eq_one,show LogBound.tau 1=1 by simp [LogBound.tau],one_pow,one_mul]
+      exact (taxed_coprime hc _ _).trans (bad_bound hw hd)
+    have hk : 0<k := Nat.pos_of_ne_zero (by rintro rfl;simp at hc)
+    have hv : 1≤rev (p^k) := le_trans (le_add_of_nonneg_right (by positivity)) (rev_low hp hk)
+    have hq : p∣q := by
+      by_contra! hn
+      exact hc ((hp.coprime_iff_not_dvd.mpr hn).symm.pow_right k)
+    have ht := tau_up (Nat.gcd_pos_of_pos_right q (pow_pos hp.pos k))
+      (Nat.dvd_gcd hq (dvd_pow_self p hk.ne'))
+    rw [tau_prime hp] at ht
+    apply (taxed_prime hw hp hd hs).trans
+    exact le_trans (b:=(2:ℝ)^3*1^14) (by norm_num)
+      (mul_le_mul (pow_le_pow_left₀ (by norm_num) ht _) (pow_le_pow_left₀ zero_le_one hv _)
+        (by positivity) (by positivity))
+  | coprime a b ha hb hc ih ij =>
+    have hg := Nat.Coprime.of_dvd (Nat.gcd_dvd_right q a) (Nat.gcd_dvd_right q b) hc
+    rw [hc.gcd_mul q,tau_coprime hg,rev_mul hc,mul_pow,mul_pow,mul_mul_mul_comm]
+    apply le_trans _ (mul_le_mul (ih (dvd_trans (dvd_mul_right ..) hd))
+      (ij (dvd_trans (dvd_mul_left ..) hd)) (taxedSum_nn ..)
+      (mul_nonneg (pow_nonneg (tau_pos _) _) (pow_nonneg (rev_nn _) _)))
+    unfold taxedSum
+    rw [Local.divisor_product hc,sum_mul_sum]
+    refine sum_le_sum fun i hi => sum_le_sum fun j hj => ?_
+    have h := (Nat.mem_divisors.mp hi).1
+    have h' := (Nat.mem_divisors.mp hj).1
+    exact taxed_mul (Nat.Coprime.of_dvd h h' hc)
+      (Nat.pos_of_mem_divisors hi) (Nat.pos_of_mem_divisors hj) _ _ _
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+theorem local_ratio (hq : 0<q) (hg : 0<g) (ht : 0<T) (hl : g≤D)
+    (hd : g∣8*n+1) (ho : e%2=1) (hc : e.Coprime (8*n+1))
+    (he : e=q/(q.gcd g)*T) :
+    q*(((blocked n (g*e)).card:ℝ)/↑(g*e:ℕ))*LogBound.tau (q.gcd g)^3 ≤
+      taxed n D q g * (LogBound.tau q^3*(LogBound.tau T^2/T)) := by
+  let l := q.gcd g
+  let v := q/l
+  have hv : v∣q := Nat.div_dvd_of_dvd (Nat.gcd_dvd_left ..)
+  have h₀ := Nat.pos_of_dvd_of_pos hv hq
+  have h₁ : l*v=q := Nat.mul_div_cancel' (Nat.gcd_dvd_left ..)
+  have he' : e=v*T := he
+  have hv' : v∣e := ⟨T,he'⟩
+  have hl' : l∣8*n+1 := dvd_trans (Nat.gcd_dvd_right ..) hd
+  have hp : 0<e := he'.symm ▸ Nat.mul_pos h₀ ht
+  have h₂ : ((blocked n e).card:ℝ) ≤ LogBound.tau v^3*LogBound.tau T^2 := by
+    have hh : ((blocked n e).card:ℝ) ≤ LogBound.tau e^2 := by
+      unfold LogBound.tau;exact_mod_cast clean_roots ho hc
+    apply hh.trans
+    rw [he']
+    apply (pow_le_pow_left₀ (tau_pos _) (tau_prod v T) 2).trans
+    rw [mul_pow]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (tau_min h₀) (by decide)) (sq_nonneg _)
+  have he₃ : LogBound.tau q=LogBound.tau l*LogBound.tau v := by
+    conv => lhs; rw [← h₁]
+    exact tau_coprime (Nat.Coprime.of_dvd hv' hl' hc).symm
+  rw [taxed,if_pos hl,he₃,blocked_mul hg hp (hc.of_dvd_right hd).symm,Nat.cast_mul,Nat.cast_mul]
+  apply (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+    (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left h₂ (Nat.cast_nonneg _))
+      (by positivity)) (Nat.cast_nonneg _)) (pow_nonneg (tau_pos _) _)).trans
+  have hh : (q:ℝ)*T=l*(e:ℝ) := by
+    exact_mod_cast (show q*T=l*e by rw [he',← mul_assoc,h₁])
+  change _ ≤ ((l:ℝ)*_/_)*_
+  apply le_of_eq
+  field_simp
+  unfold l at *
+  linear_combination ((blocked n g).card:ℝ) * LogBound.tau v^3 * LogBound.tau T^2 *
+    LogBound.tau (q.gcd g)^3 * hh
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+theorem weighted_cyl (hw : shallow n D) (hq : 0<q) :
+    q*|cyl n D q 0 1| * LogBound.tau (q.gcd (8*n+1))^3 ≤ taxedSum n D q (8*n+1)*(LogBound.tau q^3*av D 2) := by
+  let S := (roughSet 2 D).filter (q∣·)
+  let P := (8*n+1).divisors ×ˢ Icc 1 D
+  let f (z : ℕ × ℕ) := taxed n D q z.1 * (LogBound.tau q^3* (LogBound.tau z.2^2/z.2))
+  let F (z : ℕ × ℕ) := z.1*(q/q.gcd z.1*z.2)
+  have hn (z) : 0≤f z := mul_nonneg (taxed_nn ..) (mul_nonneg
+    (pow_nonneg (tau_pos _) _) (div_nonneg (sq_nonneg _) (Nat.cast_nonneg _)))
+  have hf : ∑ z ∈ P, f z = taxedSum n D q (8*n+1)*(LogBound.tau q^3*av D 2) := by
+    rw [sum_product,taxedSum,sum_mul,av]
+    exact sum_congr rfl fun g _ => by simp only [f,mul_sum]
+  have hh : ∑ d ∈ S, ∑ z ∈ P with F z=d, f z ≤ ∑ z ∈ P, f z := by
+    rw [sum_fiberwise_eq_sum_filter]
+    exact sum_le_sum_of_subset_of_nonneg (filter_subset ..) (fun _ _ _ => hn _)
+  rw [cyl,← sum_filter,← hf]
+  apply le_trans _ hh
+  apply (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (abs_sum_le_sum_abs ..)
+    (Nat.cast_nonneg q)) (pow_nonneg (tau_pos _) _)).trans
+  rw [mul_sum,sum_mul]
+  refine sum_le_sum fun d h => ?_
+  obtain ⟨hd,hqd⟩ := mem_filter.mp h
+  obtain ⟨hp,hl,ho⟩ := odd_mem.mp hd
+  rw [coeff_abs]
+  rcases (blocked n d).eq_empty_or_nonempty with hz|⟨x,hx⟩
+  · rw [hz,card_empty,Nat.cast_zero,zero_div,mul_zero,zero_mul]
+    exact sum_nonneg fun _ _ => hn _
+  let g := d.gcd (8*n+1)
+  have hg : g∣8*n+1 := Nat.gcd_dvd_right ..
+  have h₀ : g∣d := Nat.gcd_dvd_left ..
+  obtain ⟨e,he⟩ := (show g∣d from Nat.gcd_dvd_left ..)
+  have hc := gcd_rest hw hl ho (mem_filter.mp hx).2 he (show g=d.gcd _ from rfl)
+  have h₁ : e∣d := by rw [he];exact dvd_mul_left ..
+  obtain ⟨t,ht⟩ := reduced_div hq (show q∣g*e by rwa [← he])
+  have h₂ : t∣d := dvd_trans (show t∣e by rw [ht];exact dvd_mul_left ..) h₁
+  have ht' := Nat.pos_of_dvd_of_pos h₂ hp
+  have hv : (g,t)∈P.filter (fun z => F z=d) := by
+    exact mem_filter.mpr ⟨mem_product.mpr ⟨Nat.mem_divisors.mpr ⟨hg,by omega⟩,
+      mem_Icc.mpr ⟨ht',(Nat.le_of_dvd hp h₂).trans hl⟩⟩,by dsimp [F];rw [← ht,← he]⟩
+  apply le_trans _ (single_le_sum (f:=f) (fun _ _ => hn _) hv)
+
+  have heq : q.gcd (8*n+1) = q.gcd g := by
+    unfold g
+    rw [← Nat.gcd_assoc,Nat.gcd_eq_left hqd]
+  rw [heq]
+  have h' := local_ratio hq (Nat.pos_of_dvd_of_pos h₀ hp) ht'
+    ((Nat.le_of_dvd hp h₀).trans hl) hg (odd_dvd ho h₁) hc ht
+  rw [← he] at h'
+  exact h'
+
+def logPrice (n D : ℕ) := rev (8*n+1)^14*har D^4
+
+theorem logPrice_nn (n D : ℕ) : 0≤logPrice n D := by unfold logPrice;positivity
+
+theorem cyl_log (hw : shallow n D) (hq : 0<q) (hs : Squarefree (q.gcd (8*n+1))) :
+    q*|cyl n D q 0 1| ≤ logPrice n D * LogBound.tau q^3 := by
+  have ht := weighted_cyl hw hq
+  have ha := taxed_bound hw (dvd_refl _) hs
+  have hx := av_le D 2
+  have hv : 0≤av D 2 := sum_nonneg fun _ _ => div_nonneg (sq_nonneg _) (Nat.cast_nonneg _)
+  have hp : 0<LogBound.tau (q.gcd (8*n+1)) :=
+    zero_lt_one.trans_le (tau_min (Nat.gcd_pos_of_pos_left _ hq))
+  have hh := mul_le_mul ha (mul_le_mul_of_nonneg_left hx (pow_nonneg (tau_pos q) 3))
+    (mul_nonneg (pow_nonneg (tau_pos _) _) hv)
+    (mul_nonneg (pow_nonneg hp.le _) (pow_nonneg (rev_nn _) _))
+  apply le_of_mul_le_mul_right _ (pow_pos hp 3)
+  apply (ht.trans hh).trans_eq
+  rw [logPrice]
+  ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+theorem atom_log (hw : shallow n D) (hq : q ∈ roughSet 2 D) (hb : b∈red q) :
+    q*‖atom n D 0 1 ⟨q,b⟩‖ ≤ logPrice n D * LogBound.tau q^3 := by
+  obtain ⟨hp,hl,_⟩ := odd_mem.mp hq
+  simp only [atom,_root_.norm_mul,Complex.norm_real,Real.norm_eq_abs]
+  by_cases ha : rootAmp n q b=0
+  · rw [ha,norm_zero,mul_zero,mul_zero]
+    exact mul_nonneg (logPrice_nn _ _) (pow_nonneg (tau_pos _) _)
+  have hs := active_squarefree hw hp hl (mem_red.mp hb).2 ha
+  apply (mul_le_mul_of_nonneg_left (mul_le_of_le_one_right (abs_nonneg _)
+    (rootAmp_le ..)) (Nat.cast_nonneg _)).trans
+  exact cyl_log hw hp hs
+
+theorem layer_log (hs : shallow n D) (hw : 0<W) (hq : q∈roughSet 2 D) :
+    W*(∑ b ∈ layerSet q W, ‖atom n D 0 1 ⟨q,b⟩‖^2) ≤
+      4*(logPrice n D)^2*(LogBound.tau q^6/q) := by
+  have h₀ := (odd_mem.mp hq).1
+  have h₁ : 0<(q:ℝ) := by exact_mod_cast h₀
+  have h₂ : (W:ℝ)*(layerSet q W).card ≤ 4*q := by
+    have ht := (Nat.mul_le_mul_right W (card_le_card (show layerSet q W ⊆ band q W
+      from fun b h => (mem_filter.mp h).2))).trans (band_size hw q)
+    rw [mul_comm]
+    exact_mod_cast ht
+  apply le_trans (b:=(W:ℝ)*∑ _b ∈ layerSet q W,(logPrice n D*LogBound.tau q^3/q)^2)
+  · apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+    refine sum_le_sum fun b hb => pow_le_pow_left₀ (norm_nonneg _) ?_ _
+    rw [le_div_iff₀ h₁,mul_comm]
+    exact atom_log hs hq (mem_filter.mp hb).1
+  rw [sum_const,nsmul_eq_mul,← mul_assoc]
+  apply (mul_le_mul_of_nonneg_right h₂ (sq_nonneg _)).trans
+  exact le_of_eq (by field_simp)
+
+def logEnergy (n D : ℕ) := 4*rev (8*n+1)^28 * har D^72
+
+theorem fixed_log (hs : shallow n D) (hw : 0<W) :
+    W*(∑ z ∈ tones D W, ‖atom n D 0 1 z‖^2) ≤ logEnergy n D := by
+  rw [tones,sum_sigma,mul_sum]
+  apply (sum_le_sum fun q hq => layer_log hs hw hq).trans
+  rw [← mul_sum]
+  have he : (∑ q ∈ roughSet 2 D, LogBound.tau q^6/q) ≤ har D^64 := by
+    apply le_trans _ (av_le D 6)
+    apply sum_le_sum_of_subset_of_nonneg _ (fun q _ _ => div_nonneg (by positivity) (Nat.cast_nonneg _))
+    exact fun q h => mem_Icc.mpr ⟨(odd_mem.mp h).1,(odd_mem.mp h).2.1⟩
+  exact (mul_le_mul_of_nonneg_left he (by positivity)).trans_eq (by rw [logPrice,logEnergy];ring)
+
+theorem subset_log {A : Finset Index} (hs : shallow n D) (hw : 0<W) (ha : A ⊆ tones D W) :
+    W*‖∑ z ∈ A, atom n D 0 1 z‖^2 ≤ (A.card:ℝ)*logEnergy n D := by
+  have h := sum_mul_sq_le_sq_mul_sq A (fun _ => (1:ℝ)) (fun z => ‖atom n D 0 1 z‖)
+  simp only [one_mul,one_pow,sum_const,nsmul_eq_mul,mul_one] at h
+  apply (mul_le_mul_of_nonneg_left ((pow_le_pow_left₀ (norm_nonneg _)
+    (norm_sum_le A (atom n D 0 1)) 2).trans h) (Nat.cast_nonneg _)).trans
+  rw [mul_left_comm]
+  apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+  exact (mul_le_mul_of_nonneg_left (sum_le_sum_of_subset_of_nonneg ha (fun _ _ _ => sq_nonneg _))
+    (Nat.cast_nonneg _)).trans (fixed_log hs hw)
+
+theorem survives_log {A : Finset Index} (hs : shallow n D) (hw : 0<W) (hu : 0≤u)
+    (ha : (A.card:ℝ)*logEnergy n D ≤ W*u^2)
+    (ht : 2*u < ‖sweep n D W 0 1 t‖) :
+    u < ‖∑ z ∈ ({z ∈ tones D W | freq z ≤ t} \ A),atom n D 0 1 z‖ := by
+  let S := {z ∈ tones D W | freq z ≤ t}
+  have he := subset_log hs hw (show S ∩ A ⊆ tones D W from
+    inter_subset_left.trans (filter_subset ..))
+  have hl : 0≤logEnergy n D := by unfold logEnergy;positivity
+  have hv := he.trans ((mul_le_mul_of_nonneg_right
+    (Nat.cast_le.mpr (card_le_card inter_subset_right)) hl).trans ha)
+  have hh : ‖∑ z ∈ S ∩ A, atom n D 0 1 z‖ ≤ u :=
+    (sq_le_sq₀ (norm_nonneg _) hu).mp
+      (le_of_mul_le_mul_left hv (show (0:ℝ)<W by positivity))
+  change 2*u < ‖∑ z ∈ S, atom n D 0 1 z‖ at ht
+  have heq : S \ (S ∩ A) = S \ A := by ext z;simp
+  rw [← sum_sdiff (show S ∩ A ⊆ S from inter_subset_left),heq] at ht
+  change u < ‖∑ z ∈ S \ A,atom n D 0 1 z‖
+  linarith only [hh,ht.trans_le (norm_add_le ..)]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+def windowAt (n w : ℕ) := width n (laps (64*w))
+def marginAt (w : ℕ) := allowance (laps (64*w)) (scaleUp w) / 2
+def deleteCap (b w : ℕ) := 2^(b/4-200*w)
+
+theorem cycles_small (hw : 64≤w) : cycles (laps (64*w)) ≤ 2^w := by
+  have hs := square_floor hw
+  have hl := Nat.le_self_pow (by decide : 2≠0) w
+  have ht := Nat.pow_le_pow_right (by decide : 0<2) (show w-1≤w by omega)
+  unfold cycles laps
+  omega
+
+theorem margin_min (hw : 64≤w) : 1/(2:ℝ)^(22*w) ≤ marginAt w := by
+  have hh : 2*(512*cycles (laps (64*w))+1) ≤ 2^(2*w) := by
+    have := cycles_small hw
+    have h : 0<2^w := by positivity
+    apply le_trans _ (Nat.pow_le_pow_right (by decide : 0<2) (by omega : w+11≤2*w))
+    rw [pow_add];omega
+  rw [marginAt,allowance,div_div]
+  apply le_trans _ (div_le_div_of_nonneg_right (seed_floor hw) (by positivity))
+  rw [div_div]
+  have ht : (512*(cycles (laps (64*w)):ℝ)+1)*2 ≤ 2^(2*w) := by
+    rw [mul_comm]
+    exact_mod_cast hh
+  apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+  apply (mul_le_mul_of_nonneg_left ht (by positivity)).trans
+  rw [← pow_add,show 20*w+2*w=22*w by omega]
+
+theorem LargeAt.width_min (g : LargeAt n w) :
+    2^(bits n/4-4*w) ≤ windowAt n w := by
+  have hw := g.wide
+  have hb := g.linear
+  have hv : 0 < 8*cycles (laps (64*w)) := by unfold cycles;omega
+  rw [windowAt,width,Nat.le_div_iff_mul_le hv]
+  apply Nat.le_of_mul_le_mul_left _ (by decide : 0<3)
+  apply (Nat.pow_le_pow_iff_left (by decide : 4≠0)).mp
+  apply le_trans _ g.hgt.le
+  apply Nat.le_of_mul_le_mul_left _ (by decide : 0<32)
+  apply le_trans _ g.lower
+  have he : 3*(2^(bits n/4-4*w)*(8*cycles (laps (64*w)))) ≤ 2^(bits n/4-4*w+5+w) := by
+    rw [pow_add,pow_add]
+    have := Nat.mul_le_mul_left (2^(bits n/4-4*w)) (cycles_small hw)
+    linarith only [this,show 0≤2^(bits n/4-4*w)*2^w by positivity]
+  apply (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left he 4)).trans
+  rw [show (32:ℕ)=2^5 by decide,← pow_mul,← pow_add]
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+theorem LargeAt.energy_cap (g : LargeAt n w) (hd : D≤2*spanT n) : logEnergy n D ≤ 2^(128*w) := by
+  have hw := g.wide
+  have hb := g.high
+  have hp : 0<2^w := by positivity
+  have hr : rev (8*n+1) ≤ (2:ℝ)^(w+6) := by
+    apply (rev_bound n).trans
+    have he : 4*Nat.log 2 (bits n)+54 ≤ 2^(w+6) := by
+      rw [pow_add]; have := Nat.log_le_self 2 (bits n);omega
+    exact_mod_cast he
+  have hh : har D ≤ (2:ℝ)^(w+2) := by
+    apply ((har_mono (hd.trans g.top)).trans (har_pow _)).trans
+    have he : bits n+1+1≤2^(w+2) := by rw [pow_add];omega
+    exact_mod_cast he
+  have ht : 0≤har D := by unfold har;positivity
+  unfold logEnergy
+  apply (mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (rev_nn _) hr 28)
+    (show (0:ℝ)≤4 by norm_num)) (pow_le_pow_left₀ ht hh 72) (by positivity) (by positivity)).trans
+  rw [show (4:ℝ)=2^2 by norm_num,← pow_mul,← pow_mul,← pow_add,← pow_add]
+  exact pow_le_pow_right₀ (by norm_num) (by omega)
+
+theorem deletion_cost (g : LargeAt n w) (hd : D≤2*spanT n)
+    (ha : k≤deleteCap (bits n) w) :
+    k*logEnergy n D ≤ (windowAt n w:ℝ)*marginAt w^2 := by
+  have hw := g.wide
+  have hl := g.linear
+  have hk : (k:ℝ)≤2^(bits n/4-200*w) := by exact_mod_cast ha
+  have hf : (2:ℝ)^(bits n/4-4*w) ≤ windowAt n w := by exact_mod_cast g.width_min
+  apply (mul_le_mul hk (g.energy_cap hd) (by unfold logEnergy;positivity) (by positivity)).trans
+  apply le_trans _ (mul_le_mul hf (pow_le_pow_left₀ (by positivity)
+    (margin_min hw) 2) (by positivity) (by positivity))
+  rw [div_pow,one_pow,← mul_div_assoc,mul_one,le_div_iff₀ (by positivity),
+    ← pow_mul,← pow_add,← pow_add]
+  exact pow_le_pow_right₀ (by norm_num) (by omega)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+def persistentPrefix (n w : ℕ) :=
+  ∃ d ∈ transition (spanT n), ∃ z ∈ tones d (windowAt n w),
+    ∀ A : Finset Index, A.card ≤ deleteCap (bits n) w →
+      marginAt w < ‖∑ v ∈ ({v ∈ tones d (windowAt n w) | freq v ≤ freq z} \ A),
+        atom n d 0 1 v‖
+
+theorem persistent (g : LargeAt n w) (hs : shallow n (2*spanT n))
+    (hb : burst n (64*w) (scaleUp w)) : persistentPrefix n w := by
+  obtain ⟨d,hd,z,hz,ht⟩ := hb
+  have hh := (mem_Icc.mp hd).2
+  have hw : 0<windowAt n w := (by positivity : 0<2^(bits n/4-4*w)).trans_le g.width_min
+  have hu : 0 < marginAt w := (by positivity : (0:ℝ)<1/2^(22*w)).trans_le (margin_min g.wide)
+  refine ⟨d,hd,z,hz,fun A ha => ?_⟩
+  apply survives_log (fun p hp h => hs p hp (h.trans hh) : shallow n d) hw hu.le
+    (deletion_cost g hh ha)
+  rw [marginAt,mul_div_cancel₀ _ (by norm_num)]
+  exact ht
+
+theorem prefix_large (g : LargeAt n w) (hp : persistentPrefix n w) :
+    ∃ d ∈ transition (spanT n), ∃ z ∈ tones d (windowAt n w),
+      deleteCap (bits n) w < ({v ∈ tones d (windowAt n w) |
+        freq v ≤ freq z ∧ atom n d 0 1 v ≠ 0} : Finset Index).card := by
+  obtain ⟨d,hd,z,hz,h⟩ := hp
+  have hu : 0 < marginAt w := (by positivity : (0:ℝ)<1/2^(22*w)).trans_le (margin_min g.wide)
+  refine ⟨d,hd,z,hz,?_⟩
+  by_contra! hl
+  specialize h _ hl
+  rw [sum_eq_zero,norm_zero] at h
+  · exact hu.not_gt h
+  intro v hv
+  obtain ⟨hv,hv'⟩ := mem_sdiff.mp hv
+  obtain ⟨hv,hv₁⟩ := mem_filter.mp hv
+  by_contra hn
+  exact hv' (mem_filter.mpr ⟨hv,hv₁,hn⟩)
+
+def concentrated (n w : ℕ) :=
+  n ∈ flaggedAll (bits n) w ∨ (n ∈ strong (bits n) w ∧ persistentPrefix n w)
+
+theorem concentrated_of (hc : candidate n) (hw : 64≤rankBits n) :
+    concentrated n (rankBits n) := by
+  unfold concentrated
+  have hj := hc.2.2.2.2 hw
+  unfold joint at hj
+  exact Or.imp_right (fun h => And.intro h.2 (persistent (make_large hw) hc.2.2.1 h.1)) hj
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+theorem psi_product (hq : 0<q) (hp : 0<p) (a b x : ℕ) :
+    psi (q*p) ((b*p+a*q)*x) = psi q (b*(x%q))*psi p (a*(x%p)) := by
+  rw [psi_eq hq (show b*(x%q) ≡ b*x [MOD q] from
+    (show x%q≡x [MOD q] from Nat.mod_mod ..).mul_left b),
+    psi_eq hp (show a*(x%p) ≡ a*x [MOD p] from
+    (show x%p≡x [MOD p] from Nat.mod_mod ..).mul_left a),
+    add_mul,psi_add,show b*p*x=p*(b*x) by ring,show a*q*x=q*(a*x) by ring,
+    psi_cancel hq]
+  conv => lhs; lhs; rw [mul_comm q p,psi_cancel hp]
+
+theorem rootAmp_mul (hq : 0<q) (hp : 0<p) (hc : q.Coprime p) (n a b : ℕ) :
+    rootAmp n q b * rootAmp n p a = rootAmp n (q*p) (b*p+a*q) := by
+  rw [rootAmp,rootAmp,rootAmp,rootAvg,rootAvg,rootAvg,div_mul_div_comm,
+    blocked_mul hq hp hc,Nat.cast_mul,sum_mul_sum]
+  apply congrArg (· / (((blocked n q).card:ℂ) * (blocked n p).card))
+  rw [← RedLog.block_crt hq hp hc n (fun x y => conj (psi q (b*x)) * conj (psi p (a*y)))]
+  exact sum_congr rfl fun x _ => by rw [psi_product hq hp,map_mul]
+
+theorem rootAmp_conj (hp : 0<p) (ha : a≤p) (n : ℕ) :
+    conj (rootAmp n p a) = rootAmp n p (p-a) := by
+  rw [rootAmp,rootAmp,rootAvg,rootAvg,map_div₀,map_natCast,map_sum]
+  apply congrArg (· / ((blocked n p).card:ℂ))
+  refine sum_congr rfl fun x _ => ?_
+  have he : psi p ((p-a)*x)*psi p (a*x)=1 := by
+    rw [← psi_add,← add_mul,Nat.sub_add_cancel ha,psi_eq hp
+      (Nat.modEq_zero_iff_dvd.mpr (dvd_mul_right p x)),psi_zero]
+  apply congrArg conj
+  rw [← mul_one (conj _),← he,mul_left_comm]
+  have h₁ : conj (psi p (a*x))*psi p (a*x)=1 := by
+    rw [mul_comm,psi,← Wave.e_neg,← Wave.e_add,add_neg_cancel,Wave.e_zero]
+  rw [h₁,mul_one]
+
+theorem rootAmp_pair (hq : 0<q) (hp : 0<p) (hc : q.Coprime p) (ha : a≤p) (n b : ℕ) :
+    rootAmp n q b * conj (rootAmp n p a) = rootAmp n (q*p) (b*p+(p-a)*q) := by
+  rw [rootAmp_conj hp ha,rootAmp_mul hq hp hc]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+
+def offDiag (S : Finset Index) (f : Index → ℂ) :=
+  ∑ i ∈ S, ∑ j ∈ S.erase i, (f i * conj (f j)).re
+
+theorem sq_off (S : Finset Index) (f : Index → ℂ) :
+    ‖∑ i ∈ S,f i‖^2 = offDiag S f + ∑ i ∈ S,‖f i‖^2 := by
+  have he (x : ℂ) : ‖x‖^2 = (x * conj x).re := by
+    rw [Complex.mul_conj,Complex.ofReal_re,Complex.normSq_eq_norm_sq]
+  rw [he,map_sum,sum_mul_sum,Complex.re_sum,offDiag,← sum_add_distrib]
+  refine sum_congr rfl fun i hi => ?_
+  rw [Complex.re_sum,he]
+  exact (sum_erase_add _ _ hi).symm
+
+theorem off_required (g : LargeAt n w) (hs : shallow n (2*spanT n))
+    (hb : burst n (64*w) (scaleUp w)) :
+    ∃ d ∈ transition (spanT n), ∃ z ∈ tones d (windowAt n w),
+      3*marginAt w^2 < offDiag {v ∈ tones d (windowAt n w) | freq v ≤ freq z}
+        (atom n d 0 1) := by
+  obtain ⟨d,hd,z,hz,ht⟩ := hb
+  refine ⟨d,hd,z,hz,?_⟩
+  let S := {v ∈ tones d (windowAt n w) | freq v ≤ freq z}
+  have hu : 0 < marginAt w := (by positivity : (0:ℝ)<1/2^(22*w)).trans_le (margin_min g.wide)
+  have hh := (mem_Icc.mp hd).2
+  have hw : 0<windowAt n w := (by positivity : 0<2^(bits n/4-4*w)).trans_le g.width_min
+  have hc := deletion_cost g hh (show 1≤deleteCap (bits n) w by unfold deleteCap;exact Nat.one_le_pow _ _ (by decide))
+  rw [Nat.cast_one,one_mul] at hc
+  have hl := fixed_log (fun p hp h => hs p hp (h.trans hh) : shallow n d) hw
+  have he := le_of_mul_le_mul_left (hl.trans hc) (show (0:ℝ)<windowAt n w by positivity)
+  have hn : (∑ v ∈ S, ‖atom n d 0 1 v‖^2) ≤ marginAt w^2 :=
+    (sum_le_sum_of_subset_of_nonneg (filter_subset ..) (fun _ _ _ => sq_nonneg _)).trans he
+  have ha : 2*marginAt w < ‖∑ v ∈ S,atom n d 0 1 v‖ := by
+    rw [marginAt,mul_div_cancel₀ _ (by norm_num)]
+    exact ht
+  have hx := pow_lt_pow_left₀ ha (by positivity) (by decide : 2≠0)
+  rw [sq_off] at hx
+  change 3*marginAt w^2 < offDiag S _
+  linarith only [hn,hx]
+
+end
+end A262954.Window
+
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+def pairsAt (n q p : ℕ) := blocked n q ×ˢ blocked n p
+
+def agreeSet (n q p : ℕ) := (pairsAt n q p).filter fun z => z.1 ≡ z.2 [MOD q.gcd p]
+
+def projectTwo (q p t : ℕ) := (t%q,t%p)
+
+theorem project_mem (hq : 0<q) (hp : 0<p) (ht : t₀ ∈ blocked n (q.lcm p)) :
+    projectTwo q p t₀ ∈ agreeSet n q p := by
+  have hx : t₀%q ≡ t₀ [MOD q] := Nat.mod_mod ..
+  have hy : t₀%p ≡ t₀ [MOD p] := Nat.mod_mod ..
+  have hr := (mem_filter.mp ht).2
+  exact mem_filter.mpr ⟨mem_product.mpr
+    ⟨mem_filter.mpr ⟨mem_range.mpr (Nat.mod_lt _ hq),
+      ((hx.pow 4).mul_left _).trans (hr.of_dvd (Nat.dvd_lcm_left ..))⟩,
+     mem_filter.mpr ⟨mem_range.mpr (Nat.mod_lt _ hp),
+      ((hy.pow 4).mul_left _).trans (hr.of_dvd (Nat.dvd_lcm_right ..))⟩⟩,
+    (hx.of_dvd (Nat.gcd_dvd_left ..)).trans (hy.symm.of_dvd (Nat.gcd_dvd_right ..))⟩
+
+theorem project_inj (n q p : ℕ) : Set.InjOn (projectTwo q p) (blocked n (q.lcm p)) := by
+  intro x hx y hy he
+  have h₁ : x ≡ y [MOD q] := (Prod.mk.inj he).1
+  have h₂ : x ≡ y [MOD p] := (Prod.mk.inj he).2
+  exact (Nat.mod_lcm h₁ h₂).eq_of_lt_of_lt (mem_range.mp (mem_filter.mp hx).1)
+    (mem_range.mp (mem_filter.mp hy).1)
+
+theorem project_image (hq : 0<q) (hp : 0<p) (n : ℕ) :
+    (blocked n (q.lcm p)).image (projectTwo q p) = agreeSet n q p := by
+  apply Subset.antisymm
+  · exact image_subset_iff.mpr fun t ht => project_mem hq hp ht
+  rintro ⟨x,y⟩ h
+  obtain ⟨h,hxy⟩ := mem_filter.mp h
+  obtain ⟨hx,hy⟩ := mem_product.mp h
+  let t := Nat.chineseRemainder' (show x≡y [MOD q.gcd p] from hxy)
+  have hu := Nat.chineseRemainder'_lt_lcm hxy hq.ne' hp.ne'
+  refine mem_image.mpr ⟨t,mem_filter.mpr ⟨mem_range.mpr hu,Nat.mod_lcm
+    (((t.property.1.pow 4).mul_left _).trans (mem_filter.mp hx).2)
+    (((t.property.2.pow 4).mul_left _).trans (mem_filter.mp hy).2)⟩,?_⟩
+  exact Prod.ext (Eq.trans (show (t:ℕ)%q=x%q from t.property.1) (Nat.mod_eq_of_lt (mem_range.mp (mem_filter.mp hx).1)))
+    (Eq.trans (show (t:ℕ)%p=y%p from t.property.2) (Nat.mod_eq_of_lt (mem_range.mp (mem_filter.mp hy).1)))
+
+theorem agree_card (hq : 0<q) (hp : 0<p) (n : ℕ) :
+    (agreeSet n q p).card=(blocked n (q.lcm p)).card := by
+  rw [← project_image hq hp,card_image_of_injOn (project_inj ..)]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+def joined (q b p a : ℕ) := q.lcm p/q*b + q.lcm p/p*a
+
+def doublePhase (q b p a : ℕ) (z : ℕ × ℕ) :=
+  conj (psi q (b*z.1)) * conj (psi p (a*z.2))
+
+theorem psi_inflate (hd : 0<D) (hq : q∣D) (b x : ℕ) :
+    psi D ((D/q*b)*x) = psi q (b*(x%q)) := by
+  have hp := Nat.pos_of_dvd_of_pos hq hd
+  have ht : x%q ≡ x [MOD q] := Nat.mod_mod ..
+  rw [psi_eq hp (ht.mul_left b),mul_assoc]
+  have hv := psi_cancel (Nat.div_pos (Nat.le_of_dvd hd hq) hp) (d:=q) (b*x)
+  rwa [Nat.div_mul_cancel hq] at hv
+
+theorem phase_project (hq : 0<q) (hp : 0<p) (b a x : ℕ) :
+    doublePhase q b p a (projectTwo q p x) = conj (psi (q.lcm p) (joined q b p a*x)) := by
+  have h := Nat.lcm_pos hq hp
+  rw [joined,add_mul,psi_add,psi_inflate h (Nat.dvd_lcm_left ..),
+    psi_inflate h (Nat.dvd_lcm_right ..),map_mul]
+  rfl
+
+theorem agree_phase (hq : 0<q) (hp : 0<p) (n b a : ℕ) :
+    ∑ z ∈ agreeSet n q p, doublePhase q b p a z =
+      ∑ x ∈ blocked n (q.lcm p),conj (psi (q.lcm p) (joined q b p a*x)) := by
+  rw [← project_image hq hp,sum_image (project_inj ..)]
+  exact sum_congr rfl fun x _ => phase_project hq hp b a x
+
+theorem double_avg (n q b p a : ℕ) :
+    rootAmp n q b * rootAmp n p a =
+    (∑ z ∈ pairsAt n q p, doublePhase q b p a z) / (pairsAt n q p).card := by
+  rw [rootAmp,rootAmp,rootAvg,rootAvg,div_mul_div_comm,sum_mul_sum,
+    pairsAt,card_product,Nat.cast_mul,sum_product]
+  rfl
+
+theorem all_agree (hq : 0<q) (hp : 0<p) (he : agreeSet n q p = pairsAt n q p) (b a : ℕ) :
+    rootAmp n q b * rootAmp n p a = rootAmp n (q.lcm p) (joined q b p a) := by
+  rw [double_avg,← he,agree_phase hq hp,agree_card hq hp]
+  rfl
+
+def remPhase (n q b p a : ℕ) :=
+   (∑ z ∈ pairsAt n q p \ agreeSet n q p, doublePhase q b p a z) / (pairsAt n q p).card
+
+def agreeFrac (n q p : ℕ) : ℝ := ((blocked n (q.lcm p)).card:ℝ)/(pairsAt n q p).card
+
+theorem double_split (hq : 0<q) (hp : 0<p) (n b a : ℕ) :
+    rootAmp n q b * rootAmp n p a = remPhase n q b p a +
+      (agreeFrac n q p:ℂ)*rootAmp n (q.lcm p) (joined q b p a) := by
+  have h : agreeSet n q p ⊆ pairsAt n q p := filter_subset ..
+  rw [double_avg,← sum_sdiff h,add_div,remPhase,agree_phase hq hp,
+     rootAmp,rootAvg,agreeFrac,Complex.ofReal_div,Complex.ofReal_natCast,Complex.ofReal_natCast]
+  by_cases he : (blocked n (q.lcm p)) = ∅
+  · simp [he]
+  have hc : ((blocked n (q.lcm p)).card : ℂ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (card_ne_zero.mpr (nonempty_iff_ne_empty.mpr he))
+  rw [div_mul_div_comm,mul_comm ((blocked n (q.lcm p)).card : ℂ),mul_div_mul_right _ _ hc]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem root_divides (hl : l∣q) (hm : l∣8*n+1) (hs : Squarefree l) (hx : x∈blocked n q) :
+    l∣x := by
+  have h₈ : l.Coprime 8 := (Nat.coprime_two_right.mpr (Nat.odd_iff.mpr (by
+    by_contra! ha
+    have := (show 2∣l by omega).trans hm
+    omega))).pow_right 3
+  have hv := ((mem_filter.mp hx).2.dvd_iff hl).mpr hm
+  exact (hs.dvd_pow_iff_dvd (by decide : 4≠0)).mp (h₈.dvd_of_dvd_mul_left hv)
+
+theorem agree_of_dvd (hm : q.gcd p ∣ 8*n+1) (hs : Squarefree (q.gcd p)) :
+    agreeSet n q p = pairsAt n q p := by
+  apply filter_true_of_mem
+  intro z hz
+  obtain ⟨hx,hy⟩ := mem_product.mp hz
+  exact (Nat.modEq_zero_iff_dvd.mpr (root_divides (Nat.gcd_dvd_left ..) hm hs hx)).trans
+    (Nat.modEq_zero_iff_dvd.mpr (root_divides (Nat.gcd_dvd_right ..) hm hs hy)).symm
+
+theorem singular_pair (hs : shallow n D) (hq : 0<q) (hp : 0<p) (hl : q≤D)
+    (hb : q.Coprime b) (ha : a≤p) (hu : rootAmp n q b≠0) (hm : q.gcd p ∣ 8*n+1) :
+    rootAmp n q b * conj (rootAmp n p a) =
+    rootAmp n (q.lcm p) (joined q b p (p-a)) := by
+  have hh := (active_squarefree hs hq hl hb hu).squarefree_of_dvd
+    (Nat.dvd_gcd (Nat.gcd_dvd_left ..) hm)
+  rw [rootAmp_conj hp ha,all_agree hq hp (agree_of_dvd hm hh)]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+def rotations (p l : ℕ) := (range p).filter fun r => r^4 ≡ 1 [MOD p] ∧ r ≡ 1 [MOD l]
+
+theorem root_unit (hd : e∣p) (hc : e.Coprime (8*n+1)) (hy : y∈blocked n p) :
+    e.Coprime (8*y^4) := by
+  have ht := (mem_filter.mp hy).2.of_dvd hd
+  apply Nat.coprime_of_dvd
+  intro v hv he h
+  exact hv.not_dvd_one (hc.gcd_eq_one ▸ Nat.dvd_gcd he ((ht.dvd_iff he).mp h))
+
+theorem root_unit' (hd : e∣p) (hc : e.Coprime (8*n+1)) (hy : y∈blocked n p) :
+    e.Coprime y :=
+  (root_unit hd hc hy).of_dvd_right (dvd_mul_of_dvd_right (dvd_pow_self y (by decide)) 8)
+
+theorem solve_mul (he : 0<e) (hc : e.Coprime y) (x : ℕ) : ∃ r, r*y ≡ x [MOD e] := by
+  haveI : NeZero e := ⟨he.ne'⟩
+  refine ⟨((x:ZMod e)*(y:ZMod e)⁻¹).val,?_⟩
+  rw [← ZMod.natCast_eq_natCast_iff,Nat.cast_mul,ZMod.natCast_zmod_val,mul_assoc,
+    mul_comm _ (y:ZMod e),ZMod.coe_mul_inv_eq_one y hc.symm,mul_one]
+
+theorem rotation_power (hd : e∣p) (hc : e.Coprime (8*n+1)) (hy : y∈blocked n p)
+    (hx : x∈blocked n p) (hr : r*y ≡ x [MOD e]) : r^4 ≡ 1 [MOD e] := by
+  apply Nat.ModEq.cancel_left_of_coprime (root_unit hd hc hy).gcd_eq_one
+  rw [mul_one,mul_assoc,mul_comm (y^4),← mul_pow]
+  exact ((hr.pow 4).mul_left _).trans (((mem_filter.mp hx).2.of_dvd hd).trans
+    ((mem_filter.mp hy).2.of_dvd hd).symm)
+
+theorem rotate_mem (hp : 0<p) (hr : r∈rotations p l) (hy : y∈blocked n p) :
+    r*y%p ∈ blocked n p := by
+  have hm : r*y%p ≡ r*y [MOD p] := Nat.mod_mod ..
+  refine mem_filter.mpr ⟨mem_range.mpr (Nat.mod_lt _ hp), ((hm.pow 4).mul_left _).trans ?_⟩
+  rw [mul_pow]
+  have he := (mem_filter.mp hr).2.1.mul_right (y^4)
+  rw [one_mul] at he
+  exact (he.mul_left _).trans (mem_filter.mp hy).2
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem rotate_inj (he : p=l*e) (hc : e.Coprime (8*n+1)) (hl : l∣8*n+1)
+    (hy : y∈blocked n p) : Set.InjOn (fun r => r*y%p) (rotations p l) := by
+  intro r hr s hs h
+  have hd : e∣p := by rw [he]; exact dvd_mul_left ..
+  have h₁ : r ≡ s [MOD l] := (mem_filter.mp hr).2.2.trans (mem_filter.mp hs).2.2.symm
+  have h₂ := Nat.ModEq.cancel_right_of_coprime (root_unit' hd hc hy).gcd_eq_one
+    ((show r*y ≡ s*y [MOD p] from h).of_dvd hd)
+  have h₃ := (Nat.modEq_and_modEq_iff_modEq_mul (hc.of_dvd_right hl).symm).mp ⟨h₁,h₂⟩
+  rw [← he] at h₃
+  exact h₃.eq_of_lt_of_lt (mem_range.mp (mem_filter.mp hr).1)
+    (mem_range.mp (mem_filter.mp hs).1)
+
+theorem rotate_image (hp : 0<p) (he : p=l*e) (hc : e.Coprime (8*n+1)) (hl : l∣8*n+1)
+    (hs : Squarefree l) (hy : y∈blocked n p) :
+    (rotations p l).image (fun r => r*y%p) = blocked n p := by
+  apply Subset.antisymm (image_subset_iff.mpr fun r hr => rotate_mem hp hr hy)
+  intro x hx
+  have hd : e∣p := by rw [he]; exact dvd_mul_left ..
+  have hb : l∣p := by rw [he]; exact dvd_mul_right ..
+  have h₀ := Nat.pos_of_dvd_of_pos hd hp
+  have h₁ := Nat.pos_of_dvd_of_pos hb hp
+  have h₂ := (hc.of_dvd_right hl).symm
+  obtain ⟨k,hk⟩ := solve_mul h₀ (root_unit' hd hc hy) x
+  let r := Nat.chineseRemainder h₂ 1 k
+  have hr : (r:ℕ)<p := by rw [he]; exact Nat.chineseRemainder_lt_mul h₂ _ _ h₁.ne' h₀.ne'
+  have hm : (r:ℕ)^4 ≡ 1 [MOD p] := by
+    rw [he,← Nat.modEq_and_modEq_iff_modEq_mul h₂]
+    exact ⟨by simpa using r.property.1.pow 4,
+      (r.property.2.pow 4).trans (rotation_power hd hc hy hx hk)⟩
+  have hv : (r:ℕ)*y ≡ x [MOD p] := by
+    rw [he,← Nat.modEq_and_modEq_iff_modEq_mul h₂]
+    exact ⟨(Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right (root_divides hb hl hs hy) _)).trans
+      (Nat.modEq_zero_iff_dvd.mpr (root_divides hb hl hs hx)).symm,
+      (r.property.2.mul_right _).trans hk⟩
+  exact mem_image.mpr ⟨r,mem_filter.mpr ⟨mem_range.mpr hr,hm,r.property.1⟩,
+    Eq.trans (show (r:ℕ)*y%p=x%p from hv) (Nat.mod_eq_of_lt (mem_range.mp (mem_filter.mp hx).1))⟩
+
+def orbit (n p : ℕ) := rotations p (p.gcd (8*n+1))
+
+theorem orbit_bij (hw : shallow n D) (hd : p≤D) (ho : p%2=1)
+    (hs : Squarefree (p.gcd (8*n+1))) (hy : y∈blocked n p) :
+    (orbit n p).image (fun r => r*y%p) = blocked n p ∧
+    Set.InjOn (fun r => r*y%p) (orbit n p) := by
+  obtain ⟨e,he⟩ := Nat.gcd_dvd_left p (8*n+1)
+  have hc := gcd_rest hw hd ho (mem_filter.mp hy).2 he rfl
+  exact ⟨rotate_image (by omega) he hc (Nat.gcd_dvd_right ..) hs hy,
+    rotate_inj he hc (Nat.gcd_dvd_right ..) hy⟩
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem orbit_card (hw : shallow n D) (hd : p≤D) (ho : p%2=1)
+    (hs : Squarefree (p.gcd (8*n+1))) (hy : y∈blocked n p) :
+    (orbit n p).card = (blocked n p).card := by
+  obtain ⟨he,hi⟩ := orbit_bij hw hd ho hs hy
+  exact (card_image_of_injOn hi).symm.trans (congrArg card he)
+
+theorem orbit_sum (hw : shallow n D) (hd : p≤D) (ho : p%2=1)
+    (hs : Squarefree (p.gcd (8*n+1))) (hy : y∈blocked n p) (a : ℕ) :
+    ∑ r ∈ orbit n p, conj (psi p (a*r*y)) =
+    (orbit n p).card * rootAmp n p a := by
+  obtain ⟨he,hi⟩ := orbit_bij hw hd ho hs hy
+  have hc : ((blocked n p).card : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (card_ne_zero.mpr ⟨y,hy⟩)
+  rw [orbit_card hw hd ho hs hy,rootAmp,rootAvg,mul_div_cancel₀ _ hc,← he,sum_image hi]
+  apply sum_congr rfl
+  intro r _
+  rw [mul_assoc]
+  exact congrArg (starRingEnd ℂ) (psi_eq (by omega : 0<p)
+    ((show r*y%p ≡ r*y [MOD p] from Nat.mod_mod ..).symm.mul_left a))
+
+theorem reduce_root (hd : g∣q) (hg : 0<g) (hx : x∈blocked n q) :
+    x%g ∈ blocked n g := by
+  have hm : x%g ≡ x [MOD g] := Nat.mod_mod ..
+  exact mem_filter.mpr ⟨mem_range.mpr (Nat.mod_lt _ hg),
+    ((hm.pow 4).mul_left _).trans ((mem_filter.mp hx).2.of_dvd hd)⟩
+
+def matchesAt (g x y : ℕ) : ℂ := if x ≡ y [MOD g] then 1 else 0
+
+theorem matches_repeats (g x : ℕ) : Wide.repeats g (matchesAt g x) := by
+  intro y z h
+  simp only [matchesAt]
+  exact if_congr ⟨fun ha => ha.trans h,fun ha => ha.trans h.symm⟩ rfl rfl
+
+theorem matches_unit (hd : g∣q) (hg : 0<g) (hx : x∈blocked n q) :
+    ∑ y ∈ blocked n g, matchesAt g x y = 1 := by
+  rw [sum_eq_single_of_mem (x%g) (reduce_root hd hg hx)]
+  · exact if_pos (show x ≡ x%g [MOD g] from (Nat.mod_mod ..).symm)
+  intro y hy h
+  exact if_neg fun hxy => h ((Nat.mod_eq_of_lt (mem_range.mp (mem_filter.mp hy).1)).symm.trans
+    (show x%g=y%g from hxy).symm)
+
+theorem matches_lift (hw : shallow n D) (hd : p≤D) (ho : p%2=1)
+    (hg : g∣p) (hq : g∣q) (hx : x∈blocked n q) :
+    ∑ y ∈ blocked n p, matchesAt g x y =
+    ((blocked n p).card:ℂ) / (blocked n g).card := by
+  have h₀ := Nat.pos_of_dvd_of_pos hg (by omega : 0<p)
+  obtain ⟨k,rfl⟩ := hg
+  rw [Wide.lift_induction hw h₀ hd (odd_dvd ho (dvd_mul_left k g)) (matches_repeats g x),
+    rootAvg,matches_unit hq h₀ hx,← mul_div_assoc,mul_one]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem first_marginal (hw : shallow n D) (hd : p≤D) (ho : p%2=1) (q : ℕ)
+    (f : ℕ → ℂ) :
+    ∑ z ∈ agreeSet n q p, f z.1 =
+    (∑ x ∈ blocked n q, f x) * (((blocked n p).card:ℂ) / (blocked n (q.gcd p)).card) := by
+  rw [agreeSet,pairsAt,sum_filter,sum_product,sum_mul]
+  refine sum_congr rfl fun x hx => ?_
+  rw [← matches_lift hw hd ho (Nat.gcd_dvd_right ..) (Nat.gcd_dvd_left ..) hx,mul_sum]
+  simp [matchesAt]
+
+theorem agree_card_mul (hw : shallow n D) (hd : p≤D) (ho : p%2=1) (q : ℕ) :
+    ((agreeSet n q p).card:ℂ) = (blocked n q).card *
+      (((blocked n p).card:ℂ) / (blocked n (q.gcd p)).card) := by
+  simpa using first_marginal hw hd ho q (fun _ => 1)
+
+theorem agree_ne (hw : shallow n D) (hd : p≤D) (ho : p%2=1)
+    (hy : y∈blocked n p) (hx : x∈blocked n q) : ((agreeSet n q p).card:ℂ) ≠ 0 := by
+  have hg := reduce_root (Nat.gcd_dvd_right q p) (Nat.gcd_pos_of_pos_right _ (by omega)) hy
+  rw [agree_card_mul hw hd ho]
+  exact mul_ne_zero (Nat.cast_ne_zero.mpr (card_ne_zero.mpr ⟨x,hx⟩))
+    (div_ne_zero (Nat.cast_ne_zero.mpr (card_ne_zero.mpr ⟨y,hy⟩))
+      (Nat.cast_ne_zero.mpr (card_ne_zero.mpr ⟨_,hg⟩)))
+
+theorem first_weight (hw : shallow n D) (hd : p≤D) (ho : p%2=1)
+    (hx : x∈blocked n q) (b : ℕ) :
+    ∑ z ∈ agreeSet n q p, conj (psi q (b*z.1)) =
+      (agreeSet n q p).card * rootAmp n q b := by
+  have hc : ((blocked n q).card:ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (card_ne_zero.mpr ⟨x,hx⟩)
+  rw [first_marginal hw hd ho q (fun x => conj (psi q (b*x))),agree_card_mul hw hd ho,
+    rootAmp,rootAvg,mul_comm ((blocked n q).card:ℂ),mul_assoc,mul_div_cancel₀ _ hc,mul_comm]
+
+theorem rotate_phase_sum (hw : shallow n D) (hd : p≤D) (ho : p%2=1)
+    (hs : Squarefree (p.gcd (8*n+1))) (hx : x∈blocked n q) (a b : ℕ) :
+    ∑ r ∈ orbit n p, ∑ z ∈ agreeSet n q p, doublePhase q b p (a*r) z =
+    (agreeSet n q p).card * rootAmp n q b * ((orbit n p).card * rootAmp n p a) := by
+  rw [sum_comm,← first_weight hw hd ho hx,sum_mul]
+  apply sum_congr rfl
+  intro z hz
+  have hy := (mem_product.mp (mem_filter.mp hz).1).2
+  rw [← orbit_sum hw hd ho hs hy,mul_sum]
+  rfl
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem rotated_avg (hw : shallow n D) (hd : p≤D) (ho : p%2=1)
+    (hs : Squarefree (p.gcd (8*n+1))) (hq : 0<q) (hy : y∈blocked n p)
+    (hx : x∈blocked n q) (b a : ℕ) :
+    rootAmp n q b * rootAmp n p a =
+     (∑ r ∈ orbit n p, rootAmp n (q.lcm p) (joined q b p (a*r))) / (orbit n p).card := by
+  have hp : 0<p := by omega
+  have h₁ := agree_ne hw hd ho hy hx
+  have h₂ : ((orbit n p).card:ℂ) ≠ 0 := by
+    rw [orbit_card hw hd ho hs hy]
+    exact Nat.cast_ne_zero.mpr (card_ne_zero.mpr ⟨y,hy⟩)
+  have hj (r : ℕ) : rootAmp n (q.lcm p) (joined q b p (a*r)) =
+      (∑ z ∈ agreeSet n q p,doublePhase q b p (a*r) z) / (agreeSet n q p).card := by
+    rw [agree_phase hq hp,agree_card hq hp]
+    rfl
+  simp only [hj,← sum_div]
+  rw [rotate_phase_sum hw hd ho hs hx]
+  field_simp
+
+theorem active_nonempty (ha : rootAmp n q b ≠ 0) : (blocked n q).Nonempty := by
+  by_contra! h
+  simp [rootAmp,rootAvg,h] at ha
+
+def jointAmp (n q b p a : ℕ) :=
+   (∑ r ∈ orbit n p, rootAmp n (q.lcm p) (joined q b p ((p-a)*r))) / (orbit n p).card
+
+theorem shared_avg (hw : shallow n D) (hd : p≤D) (ho : p%2=1)
+    (hq : 0<q) (ha : a≤p) (hc : p.Coprime a)
+    (hv : rootAmp n q b ≠ 0) (hu : rootAmp n p a ≠ 0) :
+    rootAmp n q b * conj (rootAmp n p a) = jointAmp n q b p a := by
+  have hp : 0<p := by omega
+  obtain ⟨y,hy⟩ := active_nonempty hu
+  obtain ⟨x,hx⟩ := active_nonempty hv
+  rw [rootAmp_conj hp ha]
+  exact rotated_avg hw hd ho (active_squarefree hw hp hd hc hu) hq hy hx _ _
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+def chip (W : ℕ) (t : ℝ) (x q b : ℕ) : ℂ :=
+    if b ∈ band q W ∧ freq ⟨q,b⟩≤t then conj (psi q (b*x)) else 0
+
+theorem bmod_short (hb : b<q) :
+    (b:ℤ).bmod q = if 2*b<q then (b:ℤ) else (b:ℤ)-q := by
+  rw [Int.bmod_def,Int.emod_eq_of_lt (by omega) (by omega)]
+  split_ifs <;> omega
+
+theorem freq_scale (hk : 0<k) (hb : b<q) :
+    freq ⟨k*q,k*b⟩ = freq ⟨q,b⟩ := by
+  change (↑((↑(k*b):ℤ).bmod (k*q)):ℝ)/↑(k*q) = (↑((b:ℤ).bmod q):ℝ)/q
+  rw [bmod_short (Nat.mul_lt_mul_of_pos_left hb hk),bmod_short hb,
+    mul_left_comm]
+  simp only [Nat.mul_lt_mul_left hk]
+  split <;> push_cast <;> field_simp
+
+theorem chip_scale (W : ℕ) (t : ℝ) (x : ℕ) (k : ℕ) (hk : 0<k) (q b : ℕ) :
+    chip W t x (k*q) (k*b) = chip W t x q b := by
+  unfold chip
+  by_cases hb : b<q
+  · rw [freq_scale hk hb,mul_assoc,psi_cancel hk]
+    simp only [Wide.band_iff (Nat.mul_lt_mul_of_pos_left hb hk),Wide.band_iff hb,
+      ← Nat.mul_sub,Nat.mul_min_mul_left,mul_left_comm W k,mul_left_comm 2 k,
+      Nat.mul_lt_mul_left hk,mul_ne_zero_iff,and_iff_right hk.ne']
+  have h₁ : b ∉ band q W := fun h => hb (mem_range.mp (mem_erase.mp (mem_filter.mp h).1).2)
+  have h₂ : k*b ∉ band (k*q) W := fun h => hb ((Nat.mul_lt_mul_left hk).mp
+    (mem_range.mp (mem_erase.mp (mem_filter.mp h).1).2))
+  simp only [h₁,h₂,false_and,if_false]
+
+def chipAll (W : ℕ) (t : ℝ) (x q : ℕ) := ∑ b ∈ range q, chip W t x q b
+def chipRed (W : ℕ) (t : ℝ) (x q : ℕ) := ∑ b ∈ red q, chip W t x q b
+
+theorem chip_divs (W : ℕ) (t : ℝ) (x : ℕ) (q : ℕ) (hq : 0<q) :
+    ∑ e ∈ q.divisors, chipRed W t x e = chipAll W t x q :=
+  denom_sum hq _ (chip_scale W t x)
+
+theorem chip_mobius (hq : 0<q) (W : ℕ) (t : ℝ) (x : ℕ) :
+    ‖chipRed W t x q‖ ≤ ∑ p ∈ q.divisorsAntidiagonal, ‖chipAll W t x p.2‖ := by
+  rw [← ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq.mp (chip_divs W t x) q hq]
+  apply (norm_sum_le _ _).trans
+  apply sum_le_sum
+  intro p _
+  rw [_root_.norm_mul]
+  apply mul_le_of_le_one_left (norm_nonneg _)
+  rw [Complex.norm_intCast]
+  exact_mod_cast (ArithmeticFunction.abs_moebius_le_one (n:=p.1))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem slice_ico {f : ℕ → ℝ}
+    (hm : ∀ i ∈ Ico a b, ∀ j ∈ Ico a b, i≤j → f i≤f j) (t : ℝ) :
+    ∃ c, (Ico a b).filter (fun i => f i≤t) = Ico a c := by
+  let S := (Ico a b).filter (fun i => f i≤t)
+  rcases S.eq_empty_or_nonempty with h|h
+  · exact ⟨a,by rw [Ico_self]; exact h⟩
+  have hz := mem_filter.mp (S.max'_mem h)
+  refine ⟨S.max' h+1,Subset.antisymm ?_ ?_⟩
+  · intro i hi
+    exact mem_Ico.mpr ⟨(mem_Ico.mp (mem_filter.mp hi).1).1,Nat.lt_succ_of_le (S.le_max' i hi)⟩
+  intro i hi
+  obtain ⟨hi,hl⟩ := mem_Ico.mp hi
+  have hx := mem_Ico.mpr ⟨hi,lt_of_le_of_lt (Nat.le_of_lt_succ hl) (mem_Ico.mp hz.1).2⟩
+  exact mem_filter.mpr ⟨hx,(hm _ hx _ hz.1 (Nat.le_of_lt_succ hl)).trans hz.2⟩
+
+theorem freq_mono (hi : i<q) (hj : j<q) (he : 2*i<q ↔ 2*j<q) (hl : i≤j) :
+    freq ⟨q,i⟩ ≤ freq ⟨q,j⟩ := by
+  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
+  apply Int.cast_le.mpr
+  change (i:ℤ).bmod q ≤ (j:ℤ).bmod q
+  rw [bmod_short hi,bmod_short hj]
+  split_ifs <;> omega
+
+theorem chip_intervals (q W : ℕ) (t : ℝ) :
+    (∃ a b, (firstBand q W).filter (fun h => freq ⟨q,h⟩≤t) = Ico a b) ∧
+    (∃ a b, (lastBand q W).filter (fun h => freq ⟨q,h⟩≤t) = Ico a b) := by
+  unfold firstBand lastBand
+  constructor
+  · refine ⟨_,slice_ico ?_ _⟩
+    intro i hi j hj hl
+    rw [mem_Ico] at hi hj
+    exact freq_mono (by omega) (by omega) (by omega) hl
+  · refine ⟨_,slice_ico ?_ _⟩
+    intro i hi j hj hl
+    rw [mem_Ico] at hi hj
+    exact freq_mono (by omega) (by omega) (by omega) hl
+
+def selectBand (q W : ℕ) (t : ℝ) := (band q W).filter (fun h => freq ⟨q,h⟩≤t)
+
+theorem chip_expand (q W x : ℕ) (t : ℝ) :
+    chipAll W t x q = ∑ h ∈ selectBand q W t, Wave.e (((0:ℝ)-x)*(h/(q:ℝ))) := by
+  have he : (range q).filter (fun b => b∈band q W ∧ freq ⟨q,b⟩≤t)=selectBand q W t := by
+    ext b
+    rw [selectBand,mem_filter,mem_filter,and_iff_right_of_imp]
+    exact fun h => (mem_erase.mp (mem_filter.mp h.1).1).2
+  unfold chipAll chip
+  rw [← sum_filter,he]
+  apply sum_congr rfl
+  intro h _
+  simpa [chord] using Wide.chord_exponential q h 0 x
+
+theorem chip_cap_dist (hq : 0<q) (hw : 0<W) (t : ℝ) (x : ℕ) :
+    ‖chipAll W t x q‖ * dist q 0 x ≤ 2*q := by
+  obtain ⟨⟨a,b,h₁⟩,⟨c,d,h₂⟩⟩ := chip_intervals q W t
+  have hh := (band_disjoint q W).mono (filter_subset (fun h => freq ⟨q,h⟩≤t) _)
+    (filter_subset (fun h => freq ⟨q,h⟩≤t) _)
+  rw [chip_expand,selectBand,band_union hq hw,filter_union,sum_union hh,h₁,h₂]
+  apply (mul_le_mul_of_nonneg_right (norm_add_le ..) (Nat.cast_nonneg _)).trans
+  rw [add_mul,two_mul]
+  simpa only [Nat.cast_zero] using add_le_add (arc_bound hq 0 x a b) (arc_bound hq 0 x c d)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem chip_cap (hq : 0<q) (hw : 0<W) (t : ℝ) (x : ℕ) :
+    ‖chipAll W t x q‖ ≤ q*kernelCap W q 0 x := by
+  have h₁ : ‖chipAll W t x q‖ ≤ q*(4/(W:ℝ)) := by
+    rw [← mul_div_assoc,le_div_iff₀ (by positivity),mul_comm (q:ℝ)]
+    apply le_trans _ (show ((band q W).card:ℝ)*W ≤ 4*q by exact_mod_cast band_size hw q)
+    rw [chip_expand]
+    apply mul_le_mul_of_nonneg_right _ (Nat.cast_nonneg _)
+    apply (norm_sum_le _ _).trans
+    simpa using (Nat.cast_le (α:=ℝ)).mpr (card_le_card
+      (show selectBand q W t ⊆ band q W from filter_subset ..))
+  unfold kernelCap
+  split
+  · exact h₁
+  next h =>
+    rw [mul_min_of_nonneg _ _ (Nat.cast_nonneg _)]
+    refine le_min h₁ ?_
+    have : 0<(dist q 0 x:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero h
+    rw [← mul_div_assoc,le_div_iff₀ this,mul_comm (q:ℝ)]
+    exact chip_cap_dist hq hw t x
+
+theorem chip_mod (hq : 0<q) (W x : ℕ) (t : ℝ) :
+    chipAll W t x q = chipAll W t (x%q) q := by
+  have hx : x%q ≡ x [MOD q] := Nat.mod_mod ..
+  unfold chipAll chip
+  refine sum_congr rfl fun b _ => ?_
+  rw [psi_eq hq (hx.mul_left b)]
+
+def nearCost (n W q : ℕ) := ∑ x ∈ blocked n q, kernelCap W q 0 x
+
+theorem nearCost_nn (n W q : ℕ) : 0≤nearCost n W q := sum_nonneg fun _ _ => cap_nn ..
+
+theorem chip_all_cost (he : e∣q) (hq : 0<q) (hw : 0<W) (hx : x ∈ blocked n q) (t : ℝ) :
+    ‖chipAll W t x e‖ ≤ e*nearCost n W e := by
+  have h := Nat.pos_of_dvd_of_pos he hq
+  rw [chip_mod h]
+  exact (chip_cap h hw t _).trans (mul_le_mul_of_nonneg_left
+    (single_le_sum (f:=fun a => kernelCap W e 0 a) (fun _ _ => cap_nn ..)
+      (reduce_root he h hx)) (Nat.cast_nonneg _))
+
+def blockCost (n W q : ℕ) :=
+    ∑ p ∈ q.divisorsAntidiagonal, nearCost n W p.2 / p.1
+
+theorem blockCost_nn (n W q : ℕ) : 0≤blockCost n W q :=
+  sum_nonneg fun _ _ => div_nonneg (nearCost_nn ..) (Nat.cast_nonneg _)
+
+theorem chip_red_cost (hq : 0<q) (hw : 0<W) (hx : x ∈ blocked n q) (t : ℝ) :
+    ‖chipRed W t x q‖ ≤ q*blockCost n W q := by
+  apply (chip_mobius hq W t x).trans
+  unfold blockCost
+  rw [mul_sum]
+  refine sum_le_sum fun p hp => ?_
+  have h₁ := (Nat.mem_divisorsAntidiagonal.mp hp).1
+  have h₂ : p.2∣q := by rw [← h₁];exact dvd_mul_left ..
+  apply (chip_all_cost h₂ hq hw hx t).trans
+  have h₃ : 0<p.1 := Nat.pos_of_dvd_of_pos (h₁ ▸ dvd_mul_right p.1 p.2) hq
+  rw [← h₁,Nat.cast_mul]
+  exact le_of_eq (by field_simp)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+def slice (q W : ℕ) (t : ℝ) := (layerSet q W).filter fun b => freq ⟨q,b⟩≤t
+
+def groupB (n D W : ℕ) (t : ℝ) (q : ℕ) := ∑ b ∈ slice q W t, atom n D 0 1 ⟨q,b⟩
+
+theorem sweep_group (n D W : ℕ) (t : ℝ) :
+    sweep n D W 0 1 t = ∑ q ∈ roughSet 2 D, groupB n D W t q := by
+  rw [sweep,tones,sum_filter,sum_sigma]
+  apply sum_congr rfl
+  intro q _
+  simp only [groupB,slice,layerSet,sum_filter]
+
+theorem chip_red_eq (q W x : ℕ) (t : ℝ) :
+    chipRed W t x q = ∑ b ∈ slice q W t, conj (psi q (b*x)) := by
+  unfold chipRed chip slice layerSet
+  rw [← sum_filter,filter_filter]
+
+theorem group_avg (n D W q : ℕ) (t : ℝ) :
+    groupB n D W t q = (cyl n D q 0 1:ℂ) * rootAvg n q (fun x => chipRed W t x q) := by
+  simp only [groupB,atom,rootAmp,rootAvg,chip_red_eq]
+  rw [← mul_sum,← sum_div,sum_comm]
+
+theorem chip_avg_cost (hq : 0<q) (hw : 0<W) (n : ℕ) (t : ℝ) :
+    ‖rootAvg n q (fun x => chipRed W t x q)‖ ≤ q*blockCost n W q := by
+  have h := mul_nonneg (Nat.cast_nonneg (α:=ℝ) q) (blockCost_nn n W q)
+  rcases (blocked n q).eq_empty_or_nonempty with he|he
+  · simpa [rootAvg,he] using h
+  rw [rootAvg,norm_div,Complex.norm_natCast,div_le_iff₀
+    (show 0<((blocked n q).card:ℝ) by exact_mod_cast card_pos.mpr he)]
+  apply (norm_sum_le ..).trans
+  apply (sum_le_sum (fun x hx => chip_red_cost hq hw hx t)).trans
+  rw [sum_const,nsmul_eq_mul,mul_comm]
+
+theorem group_active (hs : shallow n D) (hq : q∈roughSet 2 D)
+    (hh : groupB n D W t q ≠ 0) :
+    Squarefree (q.gcd (8*n+1)) := by
+  obtain ⟨b,hb,hv⟩ := exists_ne_zero_of_sum_ne_zero hh
+  have hu : rootAmp n q b ≠ 0 := fun h => hv (by simp [atom,h])
+  exact active_squarefree hs (odd_mem.mp hq).1 (odd_mem.mp hq).2.1
+    (mem_red.mp (mem_filter.mp (mem_filter.mp hb).1).1).2 hu
+
+theorem group_cost (hs : shallow n D) (hw : 0<W) (hq : q∈roughSet 2 D) (t : ℝ) :
+    ‖groupB n D W t q‖ ≤ logPrice n D * LogBound.tau q^3 * blockCost n W q := by
+  have hp := (odd_mem.mp hq).1
+  by_cases h : groupB n D W t q = 0
+  · rw [h,norm_zero]
+    exact mul_nonneg (mul_nonneg (logPrice_nn ..) (pow_nonneg (tau_pos _) _)) (blockCost_nn ..)
+  have ha := group_active hs hq h
+  rw [group_avg,_root_.norm_mul,Complex.norm_real,Real.norm_eq_abs]
+  apply (mul_le_mul_of_nonneg_left (chip_avg_cost hp hw n t) (abs_nonneg _)).trans
+  rw [← mul_assoc,mul_comm _ (q:ℝ)]
+  exact mul_le_mul_of_nonneg_right (cyl_log hs hp ha) (blockCost_nn ..)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+def TauCap (n D : ℕ) (u : ℝ) := 1≤u ∧ ∀ m ≤ 8*n+1+8*D^4+D, LogBound.tau m ≤ u
+
+theorem TauCap.nn (ht : TauCap n D u) : 0≤u := zero_le_one.trans ht.1
+
+theorem TauCap.small (ht : TauCap n D u) (hd : d≤D) : LogBound.tau d≤u :=
+  ht.2 _ (by omega)
+
+theorem TauCap.at_gap (ht : TauCap n D u) (hx : x≤D) : LogBound.tau (gap n x)≤u := by
+  apply ht.2
+  have := Nat.pow_le_pow_left hx 4
+  unfold gap
+  omega
+
+theorem TauCap.sparse (ht : TauCap n D u) (hs : shallow n D) (hl : g≤D)
+    (ho : g%2=1) (hg : Squarefree (g.gcd (8*n+1))) :
+    ((blocked n g).card:ℝ) ≤ u^2 := by
+  rcases (blocked n g).eq_empty_or_nonempty with h | ⟨x,hx⟩
+  · rw [h,card_empty,Nat.cast_zero];exact sq_nonneg _
+  let l := g.gcd (8*n+1)
+  have hv : l∣8*n+1 := Nat.gcd_dvd_right ..
+  have hd : l∣g := Nat.gcd_dvd_left ..
+  obtain ⟨e,he⟩ := (show l∣g from hd)
+  have hc := gcd_rest hs hl ho (mem_filter.mp hx).2 he rfl
+  have hm : e∣g := by rw [he];exact dvd_mul_left ..
+  have hp : 0<g := by omega
+  have h₀ := Nat.pos_of_dvd_of_pos hd hp
+  have h₁ := Nat.pos_of_dvd_of_pos hm hp
+  have hk : (blocked n l).card ≤ 1 := by
+    have hb := sparse_singular h₀ hv (dvd_refl l) hg
+    exact (mul_le_mul_iff_right₀ h₀).mp (by simpa using hb)
+  apply le_trans _ (pow_le_pow_left₀ (tau_pos e) (ht.small ((Nat.le_of_dvd hp hm).trans hl)) 2)
+  rw [he,blocked_mul h₀ h₁ (hc.of_dvd_right hv).symm,LogBound.tau]
+  exact_mod_cast (Nat.mul_le_mul_right _ hk).trans (by
+    rw [one_mul]; exact clean_roots (odd_dvd ho hm) hc)
+
+def closeRoots (n d L : ℕ) := (blocked n d).filter fun a => dist d 0 a<L
+
+theorem lift_zero (ha : a∈blocked n d) : 8*(lift d 0 a).natAbs^4 ≡ 8*n+1 [MOD d] := by
+  apply Nat.ModEq.trans _ (mem_filter.mp ha).2
+  apply Int.natCast_modEq_iff.mp
+  push_cast
+  rw [show 4=2*2 from rfl,pow_mul,sq_abs,← pow_mul]
+  exact ((lift_mod d 0 a).pow 4).mul_left _
+
+theorem close_count (hd : 0<d) (hl : d≤D) (n L : ℕ) :
+    (closeRoots n d L).card ≤ 2*(rootsOn (range (min L D)) n d).card := by
+  let f (a : ℕ) := (decide (0≤lift d 0 a), (lift d 0 a).natAbs)
+  have he : (closeRoots n d L).card ≤
+      ((univ : Finset Bool) ×ˢ rootsOn (range (min L D)) n d).card := by
+    apply card_le_card_of_injOn f
+    · intro a ha
+      obtain ⟨hh,hv⟩ := mem_filter.mp ha
+      have ht := dist_half hd 0 a
+      unfold dist at hv ht
+      refine mem_product.mpr ⟨mem_univ _,mem_filter.mpr ⟨mem_range.mpr ?_,lift_zero hh⟩⟩
+      change (lift d 0 a).natAbs < min L D
+      unfold lift;omega
+    intro a ha b hb eq
+    obtain ⟨h₁,h₂⟩ := Prod.mk.inj eq
+    apply lift_inj (i:=0) (mem_range.mp (mem_filter.mp (mem_filter.mp ha).1).1)
+      (mem_range.mp (mem_filter.mp (mem_filter.mp hb).1).1)
+    simp only [decide_eq_decide] at h₁
+    omega
+  simpa using he
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+def dset (D g : ℕ) := (Icc 1 D).filter fun d => g∣d
+
+theorem mem_dset : d∈dset D g ↔ 0<d ∧ d≤D ∧ g∣d := by
+  rw [dset,mem_filter,mem_Icc,and_assoc]
+  rfl
+
+theorem class_bound (hg : 0<g) (n L D : ℕ) :
+    ((rootsOn (range (min L D)) n g).card:ℝ) ≤
+    2*(1+(L:ℝ)/g)*(blocked n g).card := by
+  have h := Moment.class_total hg (show g≤g+L by omega) n
+  have hu : rootsOn (range (min L D)) n g ⊆ rootsOn (range (g+L)) n g :=
+    filter_subset_filter _ (range_mono (by omega))
+  have ha := (Nat.mul_le_mul_left g (card_le_card hu)).trans h
+  apply le_of_mul_le_mul_left _ (show (0:ℝ)<g by positivity)
+  rw [show (g:ℝ)*(2*(1+(L:ℝ)/g)*(blocked n g).card) =
+    2*(g+L:ℝ)*(blocked n g).card by field_simp]
+  exact_mod_cast ha
+
+theorem roots_limit (ht : TauCap n D u) (g L : ℕ) :
+    (∑ d∈dset D g, ((rootsOn (range (min L D)) n d).card:ℝ)) ≤
+    ((rootsOn (range (min L D)) n g).card:ℝ)*u := by
+  unfold rootsOn
+  simp_rw [← sum_boole]
+  rw [sum_comm,sum_mul]
+  apply sum_le_sum
+  intro x hx
+  have hs : {d ∈ dset D g | 8*x^4 ≡ 8*n+1 [MOD d]} ⊆ (gap n x).divisors := by
+    intro d hd
+    exact Nat.mem_divisors.mpr ⟨gap_dvd.mpr (mem_filter.mp hd).2,(gap_pos ..).ne'⟩
+  split
+  · rw [one_mul,sum_boole]
+    exact (Nat.cast_le.mpr (card_le_card hs)).trans (ht.at_gap (by
+      have := mem_range.mp hx; omega))
+  next h =>
+    rw [zero_mul]
+    exact le_of_eq (sum_eq_zero fun d hd => if_neg fun he =>
+      h (he.of_dvd (mem_dset.mp hd).2.2))
+
+def howClose (n D g L : ℕ) := ∑ d∈dset D g, ((closeRoots n d L).card:ℝ)
+
+theorem howClose_le (ht : TauCap n D u) (hg : 0<g) (L : ℕ) :
+    howClose n D g L ≤ 4*u*(blocked n g).card*(1+(L:ℝ)/g) := by
+  unfold howClose
+  have hm (d) (hd : d∈dset D g) :
+      ((closeRoots n d L).card:ℝ) ≤ 2*(rootsOn (range (min L D)) n d).card :=
+    by exact_mod_cast close_count (mem_dset.mp hd).1 (mem_dset.mp hd).2.1 n L
+  apply (sum_le_sum hm).trans
+  rw [← mul_sum]
+  apply (mul_le_mul_of_nonneg_left ((roots_limit ht g L).trans
+    (mul_le_mul_of_nonneg_right (class_bound hg n L D) ht.nn)) (by norm_num : (0:ℝ)≤2)).trans
+  exact le_of_eq (by ring)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+def collectNear (n D g W L : ℕ) := ∑ d∈dset D g,
+  ∑ a ∈ closeRoots n d L, kernelCap W d 0 a
+
+theorem collectNear_start (hw : 0<W) (n D g : ℕ) :
+    collectNear n D g W W ≤ 4/(W:ℝ)*howClose n D g W := by
+  rw [collectNear,howClose,mul_sum]
+  refine sum_le_sum fun d hd => ?_
+  apply (sum_le_sum (s:=closeRoots n d W) (fun a _ =>
+    kernelCap_all (mem_dset.mp hd).1 hw 0 a)).trans
+  rw [sum_const,nsmul_eq_mul,mul_comm]
+
+theorem collectNear_next (hw : 0<W) (hl : 0<L) (n D g : ℕ) :
+    collectNear n D g W (2*L) ≤ collectNear n D g W L + 2/(L:ℝ)*howClose n D g (2*L) := by
+  rw [collectNear,collectNear,howClose,mul_sum,← sum_add_distrib]
+  refine sum_le_sum fun d hd => ?_
+  have hs : closeRoots n d L ⊆ closeRoots n d (2*L) :=
+    fun a ha => mem_filter.mpr ⟨(mem_filter.mp ha).1,lt_of_lt_of_le (mem_filter.mp ha).2 (by omega)⟩
+  rw [← sum_sdiff hs,add_comm]
+  refine add_le_add le_rfl ?_
+  have he := sum_le_sum (s:=closeRoots n d (2*L) \ closeRoots n d L)
+    (f:=fun a => kernelCap W d 0 a) (g:=fun _ => 2/(L:ℝ)) (fun a ha => by
+      obtain ⟨h,hn⟩ := mem_sdiff.mp ha
+      exact kernelCap_dist (mem_dset.mp hd).1 hw (le_of_not_gt fun hh =>
+        hn (mem_filter.mpr ⟨(mem_filter.mp h).1,hh⟩)) hl)
+  rw [sum_const,nsmul_eq_mul,mul_comm _ (2/(L:ℝ))] at he
+  exact he.trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (card_le_card sdiff_subset)) (by positivity))
+
+theorem collectNear_bound (hw : 0<W) (hg : 0<g) (ht : TauCap n D u) (k : ℕ) :
+    collectNear n D g W (2^k*W) ≤ 16*u*(blocked n g).card *
+      (2/W + ((k:ℝ)+1)/g - 1/(↑(2^k*W:ℕ):ℝ)) := by
+  induction k with
+  | zero =>
+    rw [pow_zero,one_mul]
+    apply (collectNear_start hw ..).trans
+    apply (mul_le_mul_of_nonneg_left (howClose_le ht hg W) (by positivity : (0:ℝ)≤4/W)).trans_eq
+    push_cast;field_simp;ring
+  | succ k ih =>
+    rw [pow_succ',mul_assoc]
+    have hp : 0<2^k*W := by positivity
+    apply (collectNear_next hw hp ..).trans
+    apply (add_le_add ih (mul_le_mul_of_nonneg_left (howClose_le ht hg (2*(2^k*W)))
+      (by positivity : (0:ℝ)≤2/↑(2^k*W:ℕ)))).trans_eq
+    push_cast;field_simp;ring
+
+theorem nearCost_sum (hw : 0<W) (hg : 0<g) (ht : TauCap n D u) (hk : D<2^k*W) :
+    ∑ d∈dset D g, nearCost n W d ≤ 16*u*(blocked n g).card * (2/W + ((k:ℝ)+1)/g) := by
+  have he : ∑ d∈dset D g, nearCost n W d = collectNear n D g W (2^k*W) := by
+    refine sum_congr rfl fun d hd => ?_
+    have hq := mem_dset.mp hd
+    rw [nearCost,closeRoots,filter_true_of_mem]
+    intro a _
+    have := dist_half hq.1 0 a
+    omega
+  rw [he]
+  have := ht.nn
+  exact (collectNear_bound hw hg ht k).trans
+    (mul_le_mul_of_nonneg_left (sub_le_self _ (by positivity)) (by positivity))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem dset_har (hg : 0<g) (D : ℕ) :
+    ∑ k∈dset D g, 1/(k:ℝ) ≤ har D / g := by
+  have ha := Uniform.avg_multiples hg 1 D
+  simp only [ite_div,zero_div,← sum_filter,Uniform.harm_eq,← Mesh.har_eq] at ha
+  rw [dset,ha,div_mul_eq_mul_div,one_mul]
+  exact div_le_div_of_nonneg_right (har_mono (Nat.div_le_self ..)) (by positivity)
+
+def dshape (D g : ℕ) : Finset (Σ _ : ℕ, ℕ × ℕ) :=
+  g.divisors.sigma fun j => dset D j ×ˢ dset D (g/j)
+
+def place (g : ℕ) (p : ℕ × ℕ) : (Σ _ : ℕ, ℕ × ℕ) := ⟨g.gcd p.1,p⟩
+
+theorem place_mem (hg : 0<g) (hq : q∈dset D g) {p : ℕ × ℕ}
+    (hp : p∈q.divisorsAntidiagonal) :
+    place g p ∈ (dshape D g).filter (fun z => z.2.1*z.2.2=q) := by
+  obtain ⟨hp,_⟩ := Nat.mem_divisorsAntidiagonal.mp hp
+  obtain ⟨h₀,h₁,h₂⟩ := mem_dset.mp hq
+  have ha : p.1∣q := hp ▸ dvd_mul_right ..
+  have hb : p.2∣q := hp ▸ dvd_mul_left ..
+  refine mem_filter.mpr ⟨mem_sigma.mpr ⟨Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_left ..,hg.ne'⟩,
+    mem_product.mpr ⟨mem_dset.mpr ⟨Nat.pos_of_dvd_of_pos ha h₀,(Nat.le_of_dvd h₀ ha).trans h₁,
+      Nat.gcd_dvd_right ..⟩,mem_dset.mpr ⟨Nat.pos_of_dvd_of_pos hb h₀,
+      (Nat.le_of_dvd h₀ hb).trans h₁,reduced_div hg (by change g∣p.1*p.2; rwa [hp])⟩⟩⟩,hp⟩
+
+theorem split_blockCost (hg : 0<g) (n W D : ℕ) :
+    ∑ q∈dset D g, blockCost n W q ≤ ∑ j∈g.divisors,
+    (∑ i∈dset D j, 1/(i:ℝ)) * ∑ e∈dset D (g/j), nearCost n W e := by
+  let F (z : Σ _ : ℕ, ℕ × ℕ) := nearCost n W z.2.2 / z.2.1
+  let G (z : Σ _ : ℕ, ℕ × ℕ) := z.2.1*z.2.2
+  have hn (z) : 0≤F z := div_nonneg (nearCost_nn ..) (by positivity)
+  have he : (∑ j∈g.divisors, (∑ i∈dset D j, 1/(i:ℝ)) *
+      ∑ e∈dset D (g/j), nearCost n W e) = ∑ z∈dshape D g,F z := by
+    rw [dshape,sum_sigma]
+    refine sum_congr rfl fun j _ => ?_
+    rw [sum_product,sum_mul]
+    refine sum_congr rfl fun i _ => ?_
+    rw [mul_sum]
+    exact sum_congr rfl fun e _ => by simp [F,div_eq_mul_inv,mul_comm]
+  rw [he]
+  have hh : ∑ q∈dset D g, ∑ z∈dshape D g with G z=q,F z ≤ ∑ z∈dshape D g,F z := by
+    rw [sum_fiberwise_eq_sum_filter]
+    exact sum_le_sum_of_subset_of_nonneg (filter_subset ..) (fun _ _ _ => hn _)
+  apply le_trans _ hh
+  refine sum_le_sum fun q hq => ?_
+  have hi : Set.InjOn (place g) q.divisorsAntidiagonal := fun a _ b _ h =>
+    congrArg (fun z : Σ _ : ℕ, ℕ × ℕ => z.2) h
+  have hu : q.divisorsAntidiagonal.image (place g) ⊆ (dshape D g).filter (fun z => G z=q) :=
+    image_subset_iff.mpr fun p hp => place_mem hg hq hp
+  apply le_trans _ (sum_le_sum_of_subset_of_nonneg (f:=F) hu (fun _ _ _ => hn _))
+  rw [sum_image hi]
+  exact le_rfl
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem sqdiv (hg : Squarefree (g.gcd (8*n+1))) (hd : d∣g) :
+    Squarefree (d.gcd (8*n+1)) :=
+  hg.squarefree_of_dvd (Nat.dvd_gcd ((Nat.gcd_dvd_left ..).trans hd) (Nat.gcd_dvd_right ..))
+
+theorem nearCost_part (hw : 0<W) (ht : TauCap n D u) (hs : shallow n D)
+    (hk : D<2^k*W) (hl : g≤D) (ho : g%2=1)
+    (hg : Squarefree (g.gcd (8*n+1))) (hj : j∈g.divisors) :
+    (∑ i∈dset D j, 1/(i:ℝ)) * (∑ e∈dset D (g/j), nearCost n W e) ≤
+      16*har D*u^3 * (2/W+((k:ℝ)+1)/g) := by
+  have hd := (Nat.mem_divisors.mp hj).1
+  have hp : 0<g := by omega
+  have h₀ := Nat.pos_of_dvd_of_pos hd hp
+  have h₁ : g/j ∣ g := Nat.div_dvd_of_dvd hd
+  have h₂ := Nat.pos_of_dvd_of_pos h₁ hp
+  have h₃ := ht.sparse hs ((Nat.le_of_dvd hp h₁).trans hl) (odd_dvd ho h₁) (sqdiv hg h₁)
+  have hu := ht.nn
+  have hh : 0≤har D := by rw [Mesh.har_eq];exact sum_nonneg fun _ _ => by positivity
+  apply (mul_le_mul (dset_har h₀ D) ((nearCost_sum hw h₂ ht hk).trans
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h₃ (by positivity : (0:ℝ)≤16*u))
+      (by positivity))) (sum_nonneg fun _ _ => nearCost_nn ..) (by positivity)).trans
+  have he : (j:ℝ)*(↑(g/j:ℕ):ℝ) = g := by exact_mod_cast Nat.mul_div_cancel' hd
+  calc
+    _ = 16*har D*u^3 * (2/W/j+((k:ℝ)+1)/g) := by rw [← he];field_simp
+    _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_left
+        (div_le_self (by positivity) (by exact_mod_cast h₀)) _) (by positivity)
+
+theorem common_blockCost (hw : 0<W) (ht : TauCap n D u) (hs : shallow n D)
+    (hk : D<2^k*W) (hl : g≤D) (ho : g%2=1)
+    (hg : Squarefree (g.gcd (8*n+1))) :
+    ∑ q∈dset D g, blockCost n W q ≤
+      16*har D*u^4 * (2/W+((k:ℝ)+1)/g) := by
+  apply (split_blockCost (by omega : 0<g) n W D).trans
+  apply (sum_le_sum (fun j hj => nearCost_part hw ht hs hk hl ho hg hj)).trans
+  rw [sum_const,nsmul_eq_mul]
+  have hu := ht.nn
+  have hh : 0≤har D := by rw [Mesh.har_eq];exact sum_nonneg fun _ _ => by positivity
+  apply (mul_le_mul_of_nonneg_right (ht.small hl) (by positivity)).trans
+  exact le_of_eq (by ring)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+variable {G : ℕ}
+
+def commonFee (n D k : ℕ) (u : ℝ) := 16*logPrice n D*har D*u^7*(k+3)
+
+theorem har_nn (D : ℕ) : 0 ≤ har D := by
+  rw [Mesh.har_eq]; exact sum_nonneg fun _ _ => by positivity
+
+theorem commonFee_nn (ht : TauCap n D u) (k : ℕ) : 0≤commonFee n D k u := by
+  have := ht.nn
+  have := har_nn D
+  have := logPrice_nn n D
+  unfold commonFee; positivity
+
+theorem group_sum_common (ht : TauCap n D u) (hs : shallow n D)
+    (hk : D<2^k*W) (hG : 0<G) (hw : G≤W) (hg : G≤g) (t : ℝ) :
+    (∑ q∈roughSet 2 D with g∣q, ‖groupB n D W t q‖) ≤ commonFee n D k u / G := by
+  have h₀ := hG.trans_le hw
+  have h₁ := hG.trans_le hg
+  have hu := ht.nn
+  have hp := logPrice_nn n D
+  have hh := har_nn D
+  by_cases h : ∀ q ∈ (roughSet 2 D).filter (fun q => g∣q), groupB n D W t q = 0
+  · rw [sum_eq_zero (fun q hq => norm_eq_zero.mpr (h q hq))]
+    exact div_nonneg (commonFee_nn ht _) (Nat.cast_nonneg _)
+  push Not at h
+  obtain ⟨q,hq,hv⟩ := h
+  obtain ⟨hr,hd⟩ := mem_filter.mp hq
+  obtain ⟨ha,hl,ho⟩ := odd_mem.mp hr
+  have he := common_blockCost h₀ ht hs hk ((Nat.le_of_dvd ha hd).trans hl)
+    (odd_dvd ho hd) (sqdiv (group_active hs hr hv) hd)
+  have hsub : (roughSet 2 D).filter (fun q => g∣q) ⊆ dset D g := by
+    intro p h
+    obtain ⟨h,h'⟩ := mem_filter.mp h
+    exact mem_dset.mpr ⟨(odd_mem.mp h).1,(odd_mem.mp h).2.1,h'⟩
+  have hsum := (sum_le_sum_of_subset_of_nonneg (f:=blockCost n W) hsub
+    (fun _ _ _ => blockCost_nn ..)).trans he
+  apply le_trans (b:=logPrice n D * u^3 * ∑ p∈roughSet 2 D with g∣p,blockCost n W p)
+  · rw [mul_sum]
+    refine sum_le_sum fun p h => ?_
+    have hm := (mem_filter.mp h).1
+    exact (group_cost hs h₀ hm t).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (tau_pos p)
+        (ht.small (odd_mem.mp hm).2.1) _) hp) (blockCost_nn ..))
+  apply (mul_le_mul_of_nonneg_left hsum (by positivity : (0:ℝ)≤logPrice n D*u^3)).trans
+  have hfrac : 2/(W:ℝ)+((k:ℝ)+1)/g ≤ 2/(G:ℝ)+((k:ℝ)+1)/G := by gcongr
+  apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hfrac (by positivity))
+    (by positivity)).trans
+  exact le_of_eq (by unfold commonFee;ring)
+
+theorem group_sum_all (ht : TauCap n D u) (hs : shallow n D)
+    (hk : D<2^k*W) (hw : 0<W) (t : ℝ) :
+    (∑ q∈roughSet 2 D, ‖groupB n D W t q‖) ≤ commonFee n D k u := by
+  simpa using group_sum_common ht hs hk (G:=1) (g:=1) (by decide) hw le_rfl t
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+variable {G : ℕ}
+
+theorem row_mass (ht : TauCap n D u) (hs : shallow n D)
+    (hk : D<2^k*W) (hG : 0<G) (hw : G≤W) (hq : q∈roughSet 2 D) (t : ℝ) :
+    (∑ p∈roughSet 2 D with G≤q.gcd p, ‖groupB n D W t p‖) ≤
+    u*(commonFee n D k u / G) := by
+  let A := q.divisors.filter fun g => G≤g
+  let f (p) := ‖groupB n D W t p‖
+  have hh (p) (_ : p∈roughSet 2 D) (hv : G≤q.gcd p) :
+      f p ≤ ∑ g∈A, if g∣p then f p else 0 := by
+    have hd : q.gcd p∈A := mem_filter.mpr ⟨Nat.mem_divisors.mpr
+      ⟨Nat.gcd_dvd_left ..,(odd_mem.mp hq).1.ne'⟩,hv⟩
+    apply le_trans _ (single_le_sum (f:=fun g => if g∣p then f p else 0)
+      (fun g _ => by unfold f;split <;> positivity) hd)
+    rw [if_pos (Nat.gcd_dvd_right ..)]
+  apply le_trans (b:=∑ p∈roughSet 2 D, ∑ g∈A, if g∣p then f p else 0)
+  · rw [sum_filter]
+    apply sum_le_sum
+    intro p hp
+    split
+    · exact hh p hp ‹_›
+    exact sum_nonneg fun g _ => by unfold f;split <;> positivity
+  rw [sum_comm]
+  apply le_trans (b:=∑ _g∈A,commonFee n D k u / G)
+  · refine sum_le_sum fun g hg => ?_
+    rw [← sum_filter]
+    exact group_sum_common ht hs hk hG hw (mem_filter.mp hg).2 t
+  rw [sum_const,nsmul_eq_mul]
+  apply mul_le_mul_of_nonneg_right _ (div_nonneg (commonFee_nn ht _) (Nat.cast_nonneg _))
+  exact (Nat.cast_le.mpr (card_le_card (show A ⊆ q.divisors from filter_subset ..))).trans
+    (ht.small (odd_mem.mp hq).2.1)
+
+def sharedMass (n D W G : ℕ) (t : ℝ) :=
+    ∑ q∈roughSet 2 D, ∑ p∈roughSet 2 D with G≤q.gcd p,
+      ‖groupB n D W t q‖ * ‖groupB n D W t p‖
+
+theorem shared_mass (ht : TauCap n D u) (hs : shallow n D)
+    (hk : D<2^k*W) (hG : 0<G) (hw : G≤W) (t : ℝ) :
+    sharedMass n D W G t ≤ u*commonFee n D k u^2 / G := by
+  have hh := commonFee_nn ht k
+  have hu := ht.nn
+  apply le_trans (b:= (∑ q∈roughSet 2 D, ‖groupB n D W t q‖) * (u*(commonFee n D k u / G)))
+  · rw [sharedMass,sum_mul]
+    apply sum_le_sum
+    intro q hq
+    rw [← mul_sum]
+    exact mul_le_mul_of_nonneg_left (row_mass ht hs hk hG hw hq t) (norm_nonneg _)
+  apply (mul_le_mul_of_nonneg_right (group_sum_all ht hs hk (hG.trans_le hw) t)
+    (by positivity : 0≤u*(commonFee n D k u/G))).trans
+  exact le_of_eq (by ring)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem half_tax (hr : 64≤r) (hl : 2*r≤w) (hb : w=rankBits n) :
+    Mesh.tax r ≤ 2^bits n := by
+  have h : r≤2^r := Nat.lt_two_pow_self.le
+  apply (Nat.pow_le_pow_left (Nat.pow_le_pow_left h r) (2^r)).trans
+  rw [← pow_mul,← pow_mul]
+  apply Nat.pow_le_pow_right (by decide)
+  have h₁ : r*r≤2^(r-1) := by
+    rw [← sq]; exact (Nat.le_mul_of_pos_left _ (by decide : 0<2^30)).trans (square_floor hr)
+  rw [← mul_assoc]
+  apply (Nat.mul_le_mul_right (2^r) h₁).trans
+  rw [← pow_add]
+  apply le_trans _ (show 2^(w-1)≤bits n by rw [hb,rankBits,Nat.add_sub_cancel]; exact Nat.pow_log_le_self _ (Nat.succ_pos _).ne')
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+theorem power_limit (g : LargeAt n w) (hd : D≤2*spanT n) :
+    8*n+1+8*D^4+D ≤ 2^(3*bits n) := by
+  have hl := g.linear
+  have hw := g.wide
+  have ha := hd.trans (top_half n)
+  have h₁ : 8*D^4 ≤ 2^(3*bits n-2) := by
+    apply (Nat.mul_le_mul_left 8 (Nat.pow_le_pow_left ha 4)).trans
+    rw [← pow_mul,show (8:ℕ)=2^3 by decide,← pow_add,endB]
+    exact Nat.pow_le_pow_right (by decide) (by omega)
+  have h₂ := (Majority.precision n).trans
+    (Nat.pow_le_pow_right (by decide) (by omega : bits n≤3*bits n-2))
+  have h₃ := ha.trans (Nat.pow_le_pow_right (by decide)
+    (show endB (bits n)≤3*bits n-2 by unfold endB;omega))
+  have h₄ : 2^(3*bits n-2)*4=2^(3*bits n) := by
+    rw [show (4:ℕ)=2^2 by decide,← pow_add,Nat.sub_add_cancel (by omega)]
+  omega
+
+def capExp (b w : ℕ) := (4*b)/(w/2)+1
+
+theorem LargeAt.cap_tau (g : LargeAt n w) (hb : w=rankBits n) (hw : 128≤w)
+    (hd : D≤2*spanT n) : TauCap n D (2^(capExp (bits n) w)) := by
+  refine ⟨one_le_pow₀ (by norm_num),fun m hm => ?_⟩
+  suffices m.divisors.card ≤ 2^capExp (bits n) w by unfold LogBound.tau;exact_mod_cast this
+  have hr : 0<w/2 := by omega
+  apply (Nat.pow_le_pow_iff_left hr.ne').mp
+  apply (Mesh.tau_bound hr m).trans
+  apply (Nat.mul_le_mul (half_tax (r:=w/2) (by omega) (by omega) hb)
+    (hm.trans (power_limit g hd))).trans
+  rw [← pow_mul,← pow_add]
+  apply Nat.pow_le_pow_right (by decide)
+  rw [show bits n+3*bits n=4*bits n by omega,mul_comm _ (w/2),capExp]
+  exact (Nat.lt_mul_div_succ _ hr).le
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem LargeAt.fee_scale (g : LargeAt n w) (hd : D≤2*spanT n) (s : ℕ) :
+    commonFee n D (bits n+2) (2^s) ≤ 2^(32*w+7*s) := by
+  have hw := g.wide
+  have hb := g.high
+  have hp : 0<2^w := by positivity
+  have hr : rev (8*n+1) ≤ (2:ℝ)^(w+6) := by
+    apply (rev_bound n).trans
+    have he : 4*Nat.log 2 (bits n)+54 ≤ 2^(w+6) := by
+      rw [pow_add]; have := Nat.log_le_self 2 (bits n);omega
+    exact_mod_cast he
+  have hh : har D ≤ (2:ℝ)^(w+2) := by
+    apply ((har_mono (hd.trans g.top)).trans (har_pow _)).trans
+    have he : bits n+1+1≤2^(w+2) := by rw [pow_add];omega
+    exact_mod_cast he
+  have hk : (↑(bits n+2:ℕ):ℝ)+3 ≤ (2:ℝ)^(w+3) := by
+    have he : bits n+2+3≤2^(w+3) := by rw [pow_add];omega
+    exact_mod_cast he
+  have h₀ := rev_nn (8*n+1)
+  have h₁ := har_nn D
+  unfold commonFee logPrice
+  apply le_trans (b:=16*((2^(w+6):ℝ)^14*(2^(w+2))^4)*2^(w+2)*(2^s)^7*2^(w+3))
+  · gcongr
+  rw [show (16:ℝ)=2^4 by norm_num,← pow_mul,← pow_mul,← pow_mul,← pow_add,← pow_add,
+    ← pow_add,← pow_add,← pow_add]
+  exact pow_le_pow_right₀ (by norm_num) (by omega)
+
+def smallG (b w : ℕ) := 2^(128*w+15*capExp b w)
+
+theorem smallG_pos (b w : ℕ) : 0<smallG b w := by unfold smallG;positivity
+
+theorem LargeAt.smallG_le (g : LargeAt n w) (hw : 512≤w) :
+    2*smallG (bits n) w ≤ windowAt n w := by
+  have h := g.linear
+  have hs : capExp (bits n) w ≤ 4*bits n/256+1 := by
+    unfold capExp
+    exact Nat.add_le_add_right (Nat.div_le_div_left (by omega) (by decide)) _
+  apply le_trans _ g.width_min
+  rw [smallG,← pow_succ']
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+theorem LargeAt.room (g : LargeAt n w) (hd : D≤2*spanT n) :
+    D<2^(bits n+2)*windowAt n w := by
+  have h : 0<windowAt n w := (by positivity : 0<2^(bits n/4-4*w)).trans_le g.width_min
+  exact (hd.trans g.top).trans_lt ((Nat.pow_lt_pow_right (by decide : 1<2)
+    (show bits n+1<bits n+2 by omega)).trans_le (Nat.le_mul_of_pos_right _ h))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+variable {G : ℕ}
+
+theorem shared_limit (g : LargeAt n w) (hw : 512≤w) (hb : w=rankBits n)
+    (hd : D≤2*spanT n) (hs : shallow n D) (t : ℝ) :
+    sharedMass n D (windowAt n w) (smallG (bits n) w) t ≤ marginAt w^2 := by
+  have h := g.cap_tau hb (by omega) hd
+  have h₀ := g.smallG_le hw
+  have h₁ := smallG_pos (bits n) w
+  apply (shared_mass h hs (g.room hd) h₁ (by omega) t).trans
+  apply (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (pow_le_pow_left₀
+    (commonFee_nn h _) (g.fee_scale hd _) 2) (by positivity)) (Nat.cast_nonneg _)).trans
+  apply le_trans _ (pow_le_pow_left₀ (by positivity) (margin_min g.wide) 2)
+  rw [smallG,Nat.cast_pow,Nat.cast_ofNat,div_pow,one_pow,
+    div_le_div_iff₀ (by positivity) (by positivity),one_mul,← pow_mul,← pow_mul,
+    ← pow_add,← pow_add]
+  exact pow_le_pow_right₀ (by norm_num) (by omega)
+
+def pairRe (n D W : ℕ) (t : ℝ) (q p : ℕ) :=
+    (groupB n D W t q * conj (groupB n D W t p)).re
+
+def smallCorr (n D W G : ℕ) (t : ℝ) :=
+    ∑ q∈roughSet 2 D, ∑ p∈roughSet 2 D with q.gcd p<G, pairRe n D W t q p
+
+theorem sweep_square (n D W : ℕ) (t : ℝ) :
+    ‖sweep n D W 0 1 t‖^2 =
+    ∑ q∈roughSet 2 D, ∑ p∈roughSet 2 D, pairRe n D W t q p := by
+  rw [sweep_group,← Complex.normSq_eq_norm_sq]
+  conv_lhs => rw [← Complex.ofReal_re (Complex.normSq _),← Complex.mul_conj,
+    map_sum,sum_mul_sum,Complex.re_sum]
+  exact sum_congr rfl fun q _ => Complex.re_sum ..
+
+theorem sweep_split (n D W G : ℕ) (t : ℝ) :
+    ‖sweep n D W 0 1 t‖^2 ≤ smallCorr n D W G t + sharedMass n D W G t := by
+  rw [sweep_square,smallCorr,sharedMass,← sum_add_distrib]
+  refine sum_le_sum fun q _ => ?_
+  rw [← sum_filter_add_sum_filter_not _ (fun p => q.gcd p<G)]
+  simp only [not_lt]
+  refine add_le_add le_rfl (sum_le_sum fun p _ => ?_)
+  rw [pairRe]
+  exact (Complex.re_le_norm _).trans_eq (by rw [_root_.norm_mul,RCLike.norm_conj])
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+variable {G : ℕ}
+
+theorem slice_large (hb : b∈slice q W t) : W<2*q := by
+  obtain ⟨h₁,h₂⟩ := mem_filter.mp (mem_filter.mp hb).1
+  have hh := (mem_red.mp h₁).1
+  obtain ⟨ha,hl⟩ := (Wide.band_iff hh).mp h₂
+  exact (Nat.le_mul_of_pos_right W (show 0 < min b (q-b) by omega)).trans_lt hl
+
+theorem pair_distinct (hw : 2*G≤W) (hg : q.gcd p<G) (hb : b∈slice q W t) : q≠p := by
+  intro h
+  subst p
+  rw [Nat.gcd_self] at hg
+  have := slice_large hb
+  omega
+
+def coupled (n w : ℕ) :=
+  ∃ d ∈ transition (spanT n), ∃ z ∈ tones d (windowAt n w),
+    3*marginAt w^2 < smallCorr n d (windowAt n w) (smallG (bits n) w) (freq z)
+
+theorem small_required (g : LargeAt n w) (hw : 512≤w) (he : w=rankBits n)
+    (hs : shallow n (2*spanT n)) (hb : burst n (64*w) (scaleUp w)) : coupled n w := by
+  obtain ⟨d,hd,z,hz,ht⟩ := hb
+  refine ⟨d,hd,z,hz,?_⟩
+  have hl := (mem_Icc.mp hd).2
+  have hu : 0 < marginAt w := (by positivity : (0:ℝ)<1/2^(22*w)).trans_le (margin_min g.wide)
+  have ha : 2*marginAt w < ‖sweep n d (windowAt n w) 0 1 (freq z)‖ := by
+    rw [marginAt,mul_div_cancel₀ _ (by norm_num)]
+    exact ht
+  have h₁ := pow_lt_pow_left₀ ha (by positivity) (by decide : 2≠0)
+  have h₂ := shared_limit g hw he hl (fun p hp h => hs p hp (h.trans hl)) (freq z)
+  have h₃ := sweep_split n d (windowAt n w) (smallG (bits n) w) (freq z)
+  linarith only [h₁,h₂,h₃]
+
+theorem coupled_of (hc : candidate n) (hw : 512≤rankBits n) :
+    n∈flaggedAll (bits n) (rankBits n) ∨
+    (n∈strong (bits n) (rankBits n) ∧ coupled n (rankBits n)) := by
+  have hu : 64≤rankBits n := by omega
+  have hj : joint n (rankBits n) := hc.2.2.2.2 hu
+  unfold joint at hj
+  refine hj.imp_right fun h => And.intro h.2 ?_
+  exact small_required (make_large hu) hw rfl hc.2.2.1 h.1
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem divide_support (hg : 0<g) (P : ℕ) :
+    ∃ d e, g=d*e ∧ e.Coprime P ∧ ∀ a : ℕ, a.Coprime P → a.Coprime d := by
+  induction g using Nat.strong_induction_on with
+  | h g ih =>
+    by_cases he : g=1
+    · exact ⟨1,1,by omega,by simp,fun a _ => by simp⟩
+    obtain ⟨p,hp,k,hk⟩ := Nat.exists_prime_and_dvd he
+    have hm : 0<k := Nat.pos_of_dvd_of_pos (show k∣g by rw [hk];exact dvd_mul_left ..) hg
+    have hl : k<g := hk ▸ lt_mul_of_one_lt_left hm hp.one_lt
+    obtain ⟨d,e,hde,hc,hd⟩ := ih k hl hm
+    by_cases hh : p∣P
+    · exact ⟨p*d,e,by rw [hk,hde,mul_assoc],hc,fun a ha =>
+        (ha.of_dvd_right hh).mul_right (hd a ha)⟩
+    exact ⟨d,p*e,by rw [hk,hde,mul_left_comm],(hp.coprime_iff_not_dvd.mpr hh).mul_left hc,hd⟩
+
+theorem rotate_part (hg : 0<g) (hc : Q.Coprime P) (hr : r^4 ≡ 1 [MOD g*P]) :
+    ∃ v : ℕ, v^4 ≡ 1 [MOD g*Q*P] ∧ v ≡ 1 [MOD Q] ∧ v*r ≡ 1 [MOD P] := by
+  obtain ⟨d,e,he,hm,hd⟩ := divide_support hg P
+  have hh : (e*Q).Coprime (d*P) := (hd _ (hm.mul_left hc)).mul_right (hm.mul_left hc)
+  let v := Nat.chineseRemainder hh 1 (r^3)
+  have h₁ := v.property.1
+  have h₂ := v.property.2
+  have ht : d*P ∣ g*P := mul_dvd_mul ⟨e,he⟩ (dvd_refl _)
+  have hv : (v:ℕ)*r ≡ 1 [MOD d*P] := by
+    apply (h₂.mul_right r).trans
+    exact hr.of_dvd ht
+  refine ⟨v,?_,h₁.of_dvd (dvd_mul_left ..),hv.of_dvd (dvd_mul_left ..)⟩
+  rw [show g*Q*P=e*Q*(d*P) by rw [he];ring,← Nat.modEq_and_modEq_iff_modEq_mul hh]
+  refine ⟨by simpa using h₁.pow 4,(h₂.pow 4).trans ?_⟩
+  rw [show (r^3)^4=(r^4)^3 by ring]
+  simpa using (hr.of_dvd ht).pow 3
+
+theorem lcm_split (_hg : 0<g) (hc : Q.Coprime P) :
+    (g*Q).lcm (g*P)=g*Q*P := by
+  rw [Nat.lcm_mul_left,hc.lcm_eq_mul,mul_assoc]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem turn_image (hp : 0<p) (hr : r^4 ≡ 1 [MOD p]) (n : ℕ) :
+    (blocked n p).image (fun y => r*y%p) = blocked n p ∧
+    Set.InjOn (fun y => r*y%p) (blocked n p) := by
+  have hi : Set.InjOn (fun y => r*y%p) (blocked n p) := by
+    have hc : p.Coprime r := (Nat.coprime_of_mul_modEq_one (r^3)
+      (show r*r^3 ≡ 1 [MOD p] by rwa [← pow_succ'])).symm
+    intro x hx y hy h
+    have he := Nat.ModEq.cancel_left_of_coprime hc.gcd_eq_one
+      (show r*x ≡ r*y [MOD p] from h)
+    exact he.eq_of_lt_of_lt (mem_range.mp (mem_filter.mp hx).1)
+      (mem_range.mp (mem_filter.mp hy).1)
+  refine ⟨eq_of_subset_of_card_le (image_subset_iff.mpr ?_) (card_image_of_injOn hi).ge,hi⟩
+  intro y hy
+  have hm : r%p ≡ r [MOD p] := Nat.mod_mod ..
+  have hu : r%p ∈ rotations p 1 := mem_filter.mpr ⟨mem_range.mpr (Nat.mod_lt _ hp),
+    (hm.pow 4).trans hr,Nat.modEq_one⟩
+  simpa only [Nat.mod_mul_mod] using rotate_mem hp hu hy
+
+theorem turn_amp (hp : 0<p) (hr : r^4 ≡ 1 [MOD p]) (n a : ℕ) :
+    rootAmp n p (r*a) = rootAmp n p a := by
+  obtain ⟨he,hi⟩ := turn_image hp hr n
+  rw [rootAmp,rootAmp,rootAvg,rootAvg]
+  apply congrArg (· / ((blocked n p).card:ℂ))
+  conv_rhs => rw [← he,sum_image hi]
+  refine sum_congr rfl fun x _ => ?_
+  have hm : r*x%p ≡ r*x [MOD p] := Nat.mod_mod ..
+  rw [psi_eq hp (hm.mul_left a),mul_comm r a,mul_assoc]
+
+theorem amp_mod (hp : 0<p) (h : a ≡ b [MOD p]) (n : ℕ) :
+    rootAmp n p a = rootAmp n p b := by
+  unfold rootAmp rootAvg
+  simp_rw [fun x => psi_eq hp (h.mul_right x)]
+
+theorem shift_mod (hg : 0<g) (hm : 0 < m) (h : x ≡ y [MOD m]) :
+    ∃ j<g, x ≡ y+j*m [MOD g*m] := by
+  let z := x+(g*m-1)*y
+  have he : y+z=x+g*m*y := by
+    unfold z
+    rw [show y+(x+(g*m-1)*y)=x+((g*m-1)+1)*y by ring,
+      Nat.sub_add_cancel (Nat.mul_pos hg hm)]
+  have hy : g*m*y ≡ 0 [MOD g*m] := Nat.modEq_zero_iff_dvd.mpr (dvd_mul_right ..)
+  have hv : y+z ≡ x [MOD g*m] := by rw [he]; simpa using hy.add_left x
+  have hd : m∣z := by
+    apply Nat.modEq_zero_iff_dvd.mp
+    apply Nat.ModEq.add_left_cancel' y
+    rw [add_zero]
+    exact (hv.of_dvd (dvd_mul_left ..)).trans h
+  obtain ⟨k,hk⟩ := hd
+  refine ⟨k%g,Nat.mod_lt _ hg,hv.symm.trans ?_⟩
+  rw [hk,mul_comm m k]
+  exact ((show k ≡ k%g [MOD g] from (Nat.mod_mod ..).symm).mul_right' m).add_left _
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem join_split (hg : 0<g) (hq : 0<Q) (hp : 0<P) (hc : Q.Coprime P)
+    (b a : ℕ) : joined (g*Q) b (g*P) a = P*b+Q*a := by
+  rw [joined,lcm_split hg hc,Nat.mul_div_cancel_left _ (Nat.mul_pos hg hq),
+    mul_right_comm g Q P,Nat.mul_div_cancel_left _ (Nat.mul_pos hg hp)]
+
+theorem turn_congr (hv : x ≡ 1 [MOD Q]) (hr : x*r ≡ 1 [MOD P]) (b a : ℕ) :
+    x*(P*b+Q*(a*r)) ≡ P*b+Q*a [MOD Q*P] := by
+  have h₁ := (hv.mul_right b).mul_right' P
+  have h₂ := (hr.mul_right a).mul_left' Q
+  rw [one_mul,mul_comm b P] at h₁
+  rw [one_mul] at h₂
+  convert h₁.add h₂ using 1
+  ring
+
+theorem turn_shift (hg : 0<g) (hq : 0<Q) (hp : 0<P) (hc : Q.Coprime P)
+    (hr : r^4 ≡ 1 [MOD g*P]) (n b a : ℕ) :
+    ∃ j<g, rootAmp n ((g*Q).lcm (g*P)) (joined (g*Q) b (g*P) (a*r)) =
+      rootAmp n ((g*Q).lcm (g*P)) (joined (g*Q) b (g*P) a+j*(Q*P)) := by
+  obtain ⟨v,hv,h₁,h₂⟩ := rotate_part hg hc hr
+  obtain ⟨j,hj,he⟩ := shift_mod hg (Nat.mul_pos hq hp) (turn_congr h₁ h₂ b a)
+  rw [← mul_assoc g Q P] at he
+  refine ⟨j,hj,?_⟩
+  rw [join_split hg hq hp hc,join_split hg hq hp hc,lcm_split hg hc,
+    ← turn_amp (by positivity) hv n (P*b+Q*(a*r))]
+  exact amp_mod (by positivity) he n
+
+def spacing (q p : ℕ) := q/q.gcd p*(p/q.gcd p)
+
+theorem shift_exists (hq : 0<q) (hp : 0<p) (hr : r^4 ≡ 1 [MOD p]) (n b a : ℕ) :
+    ∃ j<q.gcd p, rootAmp n (q.lcm p) (joined q b p (a*r)) =
+      rootAmp n (q.lcm p) (joined q b p a+j*spacing q p) := by
+  have hg := Nat.gcd_pos_of_pos_left p hq
+  have h₁ := Nat.gcd_dvd_left q p
+  have h₂ := Nat.gcd_dvd_right q p
+  have hc := Nat.coprime_div_gcd_div_gcd hg
+  have hh := turn_shift hg (Nat.div_pos (Nat.le_of_dvd hq h₁) hg)
+    (Nat.div_pos (Nat.le_of_dvd hp h₂) hg) hc (r:=r) (by rwa [Nat.mul_div_cancel' h₂]) n b a
+  rwa [Nat.mul_div_cancel' h₁,Nat.mul_div_cancel' h₂] at hh
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem spacing_mul (hq : 0<q) (_hp : 0<p) : q.gcd p * spacing q p = q.lcm p := by
+  have hg := Nat.gcd_pos_of_pos_left p hq
+  have h₁ := Nat.gcd_dvd_left q p
+  have h₂ := Nat.gcd_dvd_right q p
+  have hh := lcm_split hg (Nat.coprime_div_gcd_div_gcd hg)
+  rw [Nat.mul_div_cancel' h₁,Nat.mul_div_cancel' h₂] at hh
+  rw [spacing,← mul_assoc,Nat.mul_div_cancel' h₁,hh]
+
+theorem spacing_pos (hq : 0<q) (hp : 0<p) : 0<spacing q p :=
+  Nat.pos_of_mul_pos_left (show 0<q.gcd p * spacing q p by rw [spacing_mul hq hp]; exact Nat.lcm_pos hq hp)
+
+theorem spacing_large (hq : 0<q) (hp : 0<p) (hne : q≠p) : 1<spacing q p := by
+  by_contra! hh
+  have he := le_antisymm hh (spacing_pos hq hp)
+  have ht := spacing_mul hq hp
+  rw [he,mul_one] at ht
+  have hl := Nat.lcm_pos hq hp
+  have h₁ := Nat.le_of_dvd hl (Nat.dvd_lcm_left ..)
+  have h₂ := Nat.le_of_dvd hl (Nat.dvd_lcm_right ..)
+  have h₃ := Nat.le_of_dvd hq (Nat.gcd_dvd_left q p)
+  have h₄ := Nat.le_of_dvd hp (Nat.gcd_dvd_right q p)
+  omega
+
+theorem numerator_unit (hq : 0<q) (hp : 0<p) (hb : q.Coprime b)
+    (ha : p.Coprime a) (a' : a≤p) :
+    (spacing q p).Coprime (joined q b p (p-a)) := by
+  have hg := Nat.gcd_pos_of_pos_left p hq
+  have h₁ := Nat.gcd_dvd_left q p
+  have h₂ := Nat.gcd_dvd_right q p
+  have hc := Nat.coprime_div_gcd_div_gcd hg
+  have hh := join_split hg (Nat.div_pos (Nat.le_of_dvd hq h₁) hg)
+    (Nat.div_pos (Nat.le_of_dvd hp h₂) hg) hc b (p-a)
+  rw [Nat.mul_div_cancel' h₁,Nat.mul_div_cancel' h₂] at hh
+  rw [hh,spacing,Nat.coprime_mul_iff_left,Nat.coprime_add_mul_left_right,
+    Nat.coprime_mul_left_add_right]
+  exact ⟨hc.mul_right (hb.of_dvd_left (Nat.div_dvd_of_dvd h₁)),hc.symm.mul_right
+    ((Nat.coprime_self_sub_right a' |>.mpr ha).of_dvd_left (Nat.div_dvd_of_dvd h₂))⟩
+
+theorem shifted_unit (hq : 0<q) (hp : 0<p) (hb : q.Coprime b)
+    (ha : p.Coprime a) (a' : a≤p) (j : ℕ) :
+    (spacing q p).Coprime (joined q b p (p-a)+j*spacing q p) :=
+  (Nat.coprime_add_mul_right_right ..).mpr (numerator_unit hq hp hb ha a')
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+def detZ (q b p a : ℕ) : ℤ :=
+    (↑(q.lcm p/q:ℕ):ℤ) * (b:ℤ).bmod q - (↑(q.lcm p/p:ℕ):ℤ) * (a:ℤ).bmod p
+
+theorem scale_bmod (hd : q∣L) (b : ℕ) :
+    (↑(L/q:ℕ):ℤ) * (b:ℤ).bmod q ≡ ↑(L/q:ℕ)*b [ZMOD (L:ℤ)] := by
+  have h : (b:ℤ).bmod q ≡ b [ZMOD (q:ℤ)] := Int.bmod_emod
+  have hh : ((L/q:ℕ):ℤ)*q = L := by exact_mod_cast Nat.div_mul_cancel hd
+  exact hh ▸ (Int.ModEq.mul_left' (c:=((L/q:ℕ):ℤ)) h)
+
+theorem detZ_congr (ha : a≤p) (q b : ℕ) :
+    detZ q b p a ≡ joined q b p (p-a) [ZMOD (q.lcm p:ℤ)] := by
+  have he := (scale_bmod (Nat.dvd_lcm_left q p) b).sub (scale_bmod (Nat.dvd_lcm_right q p) a)
+  apply he.trans
+  have hh : ((q.lcm p/p:ℕ):ℤ)*p = q.lcm p := by exact_mod_cast Nat.div_mul_cancel (Nat.dvd_lcm_right ..)
+  rw [joined,Nat.cast_add,Nat.cast_mul,Nat.cast_mul,Nat.cast_sub ha,mul_sub,hh]
+  apply Int.modEq_iff_dvd.mpr
+  refine ⟨1,?_⟩
+  ring
+
+theorem detZ_ne (hq : 0<q) (hp : 0<p) (hne : q≠p) (hb : b∈slice q W t)
+    (ha : a∈slice p W t) : detZ q b p a ≠ 0 := by
+  obtain ⟨_,h₁⟩ := mem_red.mp (mem_filter.mp (mem_filter.mp hb).1).1
+  obtain ⟨hl,h₂⟩ := mem_red.mp (mem_filter.mp (mem_filter.mp ha).1).1
+  have hc := numerator_unit hq hp h₁ h₂ hl.le
+  intro h
+  have he := (detZ_congr hl.le q b).symm
+  rw [h] at he
+  have hd : q.lcm p ∣ joined q b p (p-a) := by
+    exact_mod_cast Int.modEq_zero_iff_dvd.mp he
+  have ht : spacing q p ∣ q.lcm p := by rw [← spacing_mul hq hp];exact dvd_mul_left ..
+  have hh := hc.gcd_eq_one
+  rw [Nat.gcd_eq_left (ht.trans hd)] at hh
+  exact (spacing_large hq hp hne).ne hh.symm
+
+theorem scaled_narrow (hl : 0<L) (hd : q∣L) (hb : b∈band q W) :
+    W*((↑(L/q:ℕ):ℤ)*(b:ℤ).bmod q).natAbs < 2*L := by
+  have hh := Nat.pos_of_dvd_of_pos hd hl
+  have hu := Nat.mul_lt_mul_of_pos_left (mem_filter.mp hb).2
+    (Nat.div_pos (Nat.le_of_dvd hl hd) hh)
+  rw [mul_left_comm (L/q) 2,Nat.div_mul_cancel hd] at hu
+  rw [Int.natAbs_mul,Int.natAbs_natCast,mul_left_comm]
+  exact hu
+
+theorem detZ_small (hq : 0<q) (hp : 0<p) (hb : b∈slice q W t) (ha : a∈slice p W t) :
+    W*(detZ q b p a).natAbs < 4*q.lcm p := by
+  have hl := Nat.lcm_pos hq hp
+  have h₁ := scaled_narrow hl (Nat.dvd_lcm_left ..) (mem_filter.mp (mem_filter.mp hb).1).2
+  have h₂ := scaled_narrow hl (Nat.dvd_lcm_right ..) (mem_filter.mp (mem_filter.mp ha).1).2
+  rw [detZ]
+  apply lt_of_le_of_lt (Nat.mul_le_mul_left W (Int.natAbs_sub_le ..))
+  rw [mul_add]
+  omega
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem ratio_left (hq : 0<q) (hp : 0<p) : q.lcm p/q = p/q.gcd p := by
+  rw [← spacing_mul hq hp,spacing,← mul_assoc,Nat.mul_div_cancel' (Nat.gcd_dvd_left ..),
+    Nat.mul_div_cancel_left _ hq]
+
+theorem ratio_right (hq : 0<q) (hp : 0<p) : q.lcm p/p = q/q.gcd p := by
+  rw [Nat.lcm_comm,ratio_left hp hq,Nat.gcd_comm]
+
+theorem slice_diff (hg : 0<g) (hd : g∣q) (hw : 4*g≤W)
+    (hb : b∈slice q W t) (ha : a∈slice q W t) :
+    ((b:ℤ).bmod q - (a:ℤ).bmod q).natAbs < q/g := by
+  apply Nat.lt_of_mul_lt_mul_left (a:=W)
+  apply lt_of_le_of_lt (Nat.mul_le_mul_left W (Int.natAbs_sub_le ..))
+  rw [mul_add]
+  have h₁ := (mem_filter.mp (mem_filter.mp (mem_filter.mp hb).1).2).2
+  have h₂ := (mem_filter.mp (mem_filter.mp (mem_filter.mp ha).1).2).2
+  have h₃ := Nat.mul_le_mul_right (q/g) hw
+  rw [mul_assoc,Nat.mul_div_cancel' hd] at h₃
+  omega
+
+theorem slice_eq (hb : b∈slice q W t) (ha : a∈slice q W t)
+    (hh : ((b:ℤ).bmod q - (a:ℤ).bmod q).natAbs = 0) : b=a := by
+  have h₁ : (b:ℤ).bmod q ≡ b [ZMOD (q:ℤ)] := Int.bmod_emod
+  have h₂ : (a:ℤ).bmod q ≡ a [ZMOD (q:ℤ)] := Int.bmod_emod
+  rw [show (b:ℤ).bmod q=(a:ℤ).bmod q by omega] at h₁
+  exact (Int.natCast_modEq_iff.mp (h₁.symm.trans h₂)).eq_of_lt_of_lt
+    (mem_red.mp (mem_filter.mp (mem_filter.mp hb).1).1).1
+    (mem_red.mp (mem_filter.mp (mem_filter.mp ha).1).1).1
+
+theorem detZ_unique (hq : 0<q) (hp : 0<p) (hw : 4*q.gcd p≤W)
+    (hb : b∈slice q W t) (ha : a∈slice p W t) (hx : x∈slice q W t) (hy : y∈slice p W t)
+    (he : detZ q b p a = detZ q x p y) : b=x ∧ a=y := by
+  have hg := Nat.gcd_pos_of_pos_left p hq
+  have hc := Nat.coprime_div_gcd_div_gcd hg
+  have h₁ := slice_diff hg (Nat.gcd_dvd_left ..) hw hb hx
+  have h₂ := slice_diff hg (Nat.gcd_dvd_right ..) hw ha hy
+  rw [detZ,detZ,ratio_left hq hp,ratio_right hq hp] at he
+  have hv : ((p/q.gcd p:ℕ):ℤ)*((b:ℤ).bmod q-(x:ℤ).bmod q) =
+      ((q/q.gcd p:ℕ):ℤ)*((a:ℤ).bmod p-(y:ℤ).bmod p) := by
+    rw [mul_sub,mul_sub];omega
+  have ht := congrArg Int.natAbs hv
+  rw [Int.natAbs_mul,Int.natAbs_mul,Int.natAbs_natCast,Int.natAbs_natCast] at ht
+  constructor
+  · apply slice_eq hb hx
+    by_contra! hz
+    exact h₁.not_ge (Nat.le_of_dvd (Nat.pos_of_ne_zero hz)
+      (hc.dvd_of_dvd_mul_left (by rw [ht]; exact dvd_mul_right ..)))
+  apply slice_eq ha hy
+  by_contra! hz
+  exact h₂.not_ge (Nat.le_of_dvd (Nat.pos_of_ne_zero hz)
+    (hc.symm.dvd_of_dvd_mul_left (by rw [← ht];exact dvd_mul_right ..)))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+
+theorem raw_det (hq : 0<q) (hp : 0<p) (b a : ℕ) :
+    (q.gcd p:ℤ)*detZ q b p a =
+      (p:ℤ)*(b:ℤ).bmod q - (q:ℤ)*(a:ℤ).bmod p := by
+  rw [detZ,ratio_left hq hp,ratio_right hq hp,mul_sub,← mul_assoc,← mul_assoc,
+    ← Nat.cast_mul,← Nat.cast_mul,Nat.mul_div_cancel' (Nat.gcd_dvd_right ..),
+    Nat.mul_div_cancel' (Nat.gcd_dvd_left ..)]
+
+theorem raw_mod (hq : 0<q) (hp : 0<p) (b a : ℕ) :
+    (q.gcd p:ℤ)*detZ q b p a ≡ ↑(p*b:ℕ) [ZMOD (q:ℤ)] := by
+  rw [raw_det hq hp,Nat.cast_mul]
+  have he : (b:ℤ).bmod q ≡ b [ZMOD (q:ℤ)] := Int.bmod_emod
+  have hm : (q:ℤ)*(a:ℤ).bmod p ≡ 0 [ZMOD (q:ℤ)] :=
+    Int.modEq_zero_iff_dvd.mpr (dvd_mul_right ..)
+  simpa using (he.mul_left (p:ℤ)).sub hm
+
+theorem det_swap (q b p a : ℕ) : detZ p a q b = -detZ q b p a := by
+  rw [detZ,detZ,Nat.lcm_comm,neg_sub]
+
+theorem det_right (hq : 0<q) (hp : 0<p) (ha : a∈slice p W t) (hy : y∈slice p W t)
+    (he : detZ q b p a=detZ q b p y) : a=y := by
+  have hh := raw_det hq hp b a
+  rw [he,raw_det hq hp] at hh
+  have hl := mul_left_cancel₀ (by positivity : (q:ℤ)≠0) (sub_right_inj.mp hh)
+  apply slice_eq ha hy
+  rw [hl,sub_self,Int.natAbs_zero]
+
+theorem det_den (hq : 0<q) (hp : 0<p) (hr : 0<r) (hb : q.Coprime b)
+    (he : detZ q b p a=detZ q b r y) (hg : q.gcd p=q.gcd r) (hj : p/q=r/q) :
+    p=r := by
+  have hh := raw_mod hq hp b a
+  rw [he,hg] at hh
+  have hv := Int.natCast_modEq_iff.mp (hh.symm.trans (raw_mod hq hr b y))
+  have hs : p%q=r%q := Nat.ModEq.cancel_right_of_coprime hb.gcd_eq_one hv
+  exact (Nat.mod_add_div p q).symm.trans (by rw [hs,hj,Nat.mod_add_div])
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+
+def fronts (D W : ℕ) (t : ℝ) : Finset Index :=
+    (roughSet 2 D).sigma fun q => slice q W t
+
+theorem mem_fronts : z₁∈fronts D W t ↔ z₁.1∈roughSet 2 D ∧ z₁.2∈slice z₁.1 W t :=
+  mem_sigma
+
+theorem q_front (h : z₁∈fronts D W t) : 0<z₁.1 := (odd_mem.mp (mem_fronts.mp h).1).1
+
+theorem b_front (h : z₁∈fronts D W t) : z₁.2∈red z₁.1 :=
+  (mem_filter.mp (mem_filter.mp (mem_fronts.mp h).2).1).1
+
+def detAt (z₁ z₂ : Index) := detZ z₁.1 z₁.2 z₂.1 z₂.2
+
+def followers (D W : ℕ) (t : ℝ) (z₁ : Index) (h₀ : ℤ) :=
+    (fronts D W t).filter fun z₂ => z₁.1≤z₂.1 ∧ detAt z₁ z₂=h₀
+
+def rowKey (q : ℕ) (z : Index) := (q.gcd z.1,z.1/q)
+
+theorem row_inj (h : z₁∈fronts D W t) (h₀ : ℤ) :
+    Set.InjOn (rowKey z₁.1) (followers D W t z₁ h₀) := by
+  rintro ⟨p,a⟩ ha ⟨r,y⟩ hy he
+  obtain ⟨ha,_,hh⟩ := mem_filter.mp ha
+  obtain ⟨hy,_,hl⟩ := mem_filter.mp hy
+  obtain ⟨hg,hj⟩ := Prod.mk.inj he
+  have hv : detZ z₁.1 z₁.2 p a = detZ z₁.1 z₁.2 r y := hh.trans hl.symm
+  have hr : p=r := det_den (q_front h) (q_front ha) (q_front hy)
+    (mem_red.mp (b_front h)).2 hv hg hj
+  subst r
+  have hb : a=y := det_right (q_front h) (q_front ha) (mem_fronts.mp ha).2
+    (mem_fronts.mp hy).2 hv
+  rw [hb]
+
+theorem row_har (h : z₁∈fronts D W t) (h₀ : ℤ) :
+    (∑ z∈followers D W t z₁ h₀,1/(z.1:ℝ)) ≤ LogBound.tau z₁.1 * har D / z₁.1 := by
+  have hq := q_front h
+  let f (p : ℕ × ℕ) : ℝ := 1/(p.2:ℝ)/z₁.1
+  have he : ∑ p∈z₁.1.divisors ×ˢ Icc 1 D, f p = LogBound.tau z₁.1 * har D / z₁.1 := by
+    rw [sum_product,LogBound.tau,Mesh.har_eq]
+    simp only [f,← sum_div,sum_const,nsmul_eq_mul,mul_div_assoc]
+  have hi : (followers D W t z₁ h₀).image (rowKey z₁.1) ⊆ z₁.1.divisors ×ˢ Icc 1 D := by
+    apply image_subset_iff.mpr
+    intro z hz
+    obtain ⟨hz,hl,_⟩ := mem_filter.mp hz
+    exact mem_product.mpr ⟨Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_left ..,hq.ne'⟩,
+      mem_Icc.mpr ⟨Nat.div_pos hl hq,(Nat.div_le_self ..).trans
+        (odd_mem.mp (mem_fronts.mp hz).1).2.1⟩⟩
+  rw [← he]
+  apply le_trans _ (sum_le_sum_of_subset_of_nonneg (f:=f) hi (fun _ _ _ => by unfold f;positivity))
+  rw [sum_image (row_inj h h₀)]
+  apply sum_le_sum
+  intro z hz
+  have hr := Nat.div_pos (mem_filter.mp hz).2.1 hq
+  simp only [f,rowKey,div_div]
+  exact one_div_le_one_div_of_le (by positivity)
+    (by exact_mod_cast Nat.div_mul_le_self z.1 z₁.1)
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+
+def gram (n D : ℕ) (z₁ z₂ : Index) := ‖atom n D 0 1 z₁‖ * ‖atom n D 0 1 z₂‖
+
+theorem gram_nn (n D : ℕ) (z₁ z₂ : Index) : 0≤gram n D z₁ z₂ := by unfold gram; positivity
+
+theorem front_price (hs : shallow n D) (ht : TauCap n D u) (h : z₁∈fronts D W t) :
+    ‖atom n D 0 1 z₁‖ ≤ (logPrice n D*u^3)*(1/(z₁.1:ℝ)) := by
+  have hq := (mem_fronts.mp h).1
+  rw [← mul_div_assoc,mul_one,le_div_iff₀ (by exact_mod_cast q_front h),mul_comm]
+  exact (atom_log hs hq (b_front h)).trans (mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (tau_pos _) (ht.small (odd_mem.mp hq).2.1) 3) (logPrice_nn ..))
+
+theorem row_price (hs : shallow n D) (ht : TauCap n D u) (h : z₁∈fronts D W t) (h₀ : ℤ) :
+    ∑ z∈followers D W t z₁ h₀,‖atom n D 0 1 z‖ ≤
+      (logPrice n D*u^4*har D)*(1/(z₁.1:ℝ)) := by
+  have hh := har_nn D
+  have hl := logPrice_nn n D
+  have hu := ht.nn
+  apply (sum_le_sum fun z hz => front_price hs ht (mem_filter.mp hz).1).trans
+  rw [← mul_sum]
+  have h₁ := (row_har h h₀).trans (div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (ht.small (odd_mem.mp (mem_fronts.mp h).1).2.1) hh)
+    (Nat.cast_nonneg _))
+  apply (mul_le_mul_of_nonneg_left h₁ (by positivity : 0≤logPrice n D*u^3)).trans
+  exact le_of_eq (by ring)
+
+theorem slice_size (hw : 0<W) (q : ℕ) (t : ℝ) :
+    (W:ℝ)*(slice q W t).card ≤ 4*q := by
+  have h : slice q W t ⊆ band q W :=
+    fun b hb => (mem_filter.mp (mem_filter.mp hb).1).2
+  rw [mul_comm]
+  exact_mod_cast (Nat.mul_le_mul_right _ (card_le_card h)).trans (band_size hw q)
+
+theorem fronts_har (hw : 0<W) (D : ℕ) (t : ℝ) :
+    (∑ z∈fronts D W t, (1/(z.1:ℝ))*(1/(z.1:ℝ))) ≤ 4*har D / W := by
+  rw [fronts,sum_sigma,le_div_iff₀ (by positivity),sum_mul,Mesh.har_eq,mul_sum]
+  have hi : roughSet 2 D ⊆ Icc 1 D :=
+    fun q hq => mem_Icc.mpr ⟨(odd_mem.mp hq).1,(odd_mem.mp hq).2.1⟩
+  apply le_trans _ (sum_le_sum_of_subset_of_nonneg (f:=fun q : ℕ => (4:ℝ)*(1/q)) hi
+    (fun _ _ _ => by positivity))
+  apply sum_le_sum
+  intro q hq
+  have hp := (odd_mem.mp hq).1
+  simp only [sum_const,nsmul_eq_mul]
+  have hh := slice_size hw q t
+  apply le_trans _ (show 4*(q:ℝ)*(1/q*(1/q)) = 4*(1/q) by field_simp).le
+  exact le_trans (by rw [mul_comm _ (W:ℝ),← mul_assoc])
+    (mul_le_mul_of_nonneg_right hh (by positivity))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+
+def frontPairs (D W : ℕ) (t : ℝ) := fronts D W t ×ˢ fronts D W t
+
+def weightOf (n D : ℕ) (z : Index × Index) := gram n D z.1 z.2
+
+def singleFee (n D W : ℕ) (u : ℝ) := 4*logPrice n D^2*u^7*har D^2 / W
+
+def halfMass (n D W : ℕ) (t : ℝ) (h₀ : ℤ) :=
+  ∑ z∈frontPairs D W t with z.1.1≤z.2.1 ∧ detAt z.1 z.2=h₀, weightOf n D z
+
+theorem half_price (hs : shallow n D) (ht : TauCap n D u) (hw : 0<W) (t : ℝ) (h₀ : ℤ) :
+    halfMass n D W t h₀ ≤ singleFee n D W u := by
+  have hl := logPrice_nn n D
+  have hu := ht.nn
+  have hh := har_nn D
+  rw [halfMass,sum_filter,frontPairs,sum_product]
+  let A := logPrice n D*u^3
+  let B := logPrice n D*u^4*har D
+  have ha : 0≤A := by unfold A;positivity
+  have hb : 0≤B := by unfold B;positivity
+  apply le_trans (b:=A*B*(∑ z∈fronts D W t,(1/(z.1:ℝ))*(1/(z.1:ℝ))))
+  · rw [mul_sum]
+    refine sum_le_sum fun z hz => ?_
+    simp only [weightOf,gram,← sum_filter,← mul_sum]
+    apply (mul_le_mul (front_price hs ht hz) (row_price hs ht hz h₀)
+      (sum_nonneg fun _ _ => norm_nonneg _) (by positivity)).trans
+    exact le_of_eq (by unfold A B;ring)
+  apply (mul_le_mul_of_nonneg_left (fronts_har hw D t) (mul_nonneg ha hb)).trans
+  exact le_of_eq (by unfold A B singleFee;ring)
+
+def detFee (n D W : ℕ) (t : ℝ) (h₀ : ℤ) :=
+    ∑ z∈frontPairs D W t with detAt z.1 z.2=h₀, weightOf n D z
+
+theorem full_price (hs : shallow n D) (ht : TauCap n D u) (hw : 0<W) (t : ℝ) (h₀ : ℤ) :
+    detFee n D W t h₀ ≤ 2*singleFee n D W u := by
+  rw [two_mul]
+  apply le_trans _ (add_le_add (half_price hs ht hw t h₀) (half_price hs ht hw t (-h₀)))
+  simp only [detFee,halfMass,frontPairs,sum_filter,sum_product]
+  conv_rhs => rhs;rw [sum_comm]
+  rw [← sum_add_distrib]
+  apply sum_le_sum
+  intro z hz
+  rw [← sum_add_distrib]
+  apply sum_le_sum
+  intro v hv
+  have he : detAt v z = -detAt z v := det_swap ..
+  have hh : weightOf n D (v,z)=gram n D z v := mul_comm .. 
+  simp only [he,neg_inj,hh]
+  change (if detAt z v=h₀ then gram n D z v else 0) ≤
+    (if z.1≤v.1 ∧ detAt z v=h₀ then gram n D z v else 0) +
+    (if v.1≤z.1 ∧ detAt z v=h₀ then gram n D z v else 0)
+  have := gram_nn n D z v
+  split_ifs <;> first | linarith | omega | grind
+
+theorem chosen_price (hs : shallow n D) (ht : TauCap n D u) (hw : 0<W) (t : ℝ)
+    (F : Finset ℤ) :
+    (∑ z∈frontPairs D W t with detAt z.1 z.2∈F, weightOf n D z) ≤
+      F.card*(2*singleFee n D W u) := by
+  have hh := sum_le_sum (s:=F) fun h₀ _ => full_price hs ht hw t h₀
+  unfold detFee at hh
+  rwa [sum_const,nsmul_eq_mul,sum_fiberwise_eq_sum_filter] at hh
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+
+def crossTerm (n D : ℕ) (z : Index × Index) :=
+    (atom n D 0 1 z.1 * conj (atom n D 0 1 z.2)).re
+
+def overlap (z : Index × Index) := z.1.1.gcd z.2.1
+def largeMod (z : Index × Index) := z.1.1.lcm z.2.1
+def signedDet (z : Index × Index) := detAt z.1 z.2
+
+def alive (n : ℕ) (z : Index × Index) :=
+    rootAmp n z.1.1 z.1.2 ≠ 0 ∧ rootAmp n z.2.1 z.2.2 ≠ 0
+
+def frame (n D W G : ℕ) (t : ℝ) := (frontPairs D W t).filter fun z =>
+    overlap z<G ∧ alive n z
+
+theorem frame_mem : z∈frame n D W G t ↔
+    (z.1∈fronts D W t ∧ z.2∈fronts D W t) ∧ overlap z<G ∧ alive n z := by
+  rw [frame,frontPairs,mem_filter,mem_product]
+
+theorem cross_price (n D : ℕ) (z : Index × Index) : |crossTerm n D z| ≤ weightOf n D z := by
+  apply (Complex.abs_re_le_norm _).trans_eq
+  rw [_root_.norm_mul,RCLike.norm_conj]
+  rfl
+
+theorem small_expand (n D W G : ℕ) (t : ℝ) :
+    smallCorr n D W G t =
+    ∑ z∈frontPairs D W t with overlap z<G, crossTerm n D z := by
+  rw [frontPairs,sum_filter,sum_product,fronts,sum_sigma,smallCorr]
+  refine sum_congr rfl fun q _ => ?_
+  simp only [sum_sigma]
+  conv_rhs => rw [sum_comm]
+  rw [sum_filter]
+  refine sum_congr rfl fun p _ => ?_
+  simp only [overlap]
+  split
+  · rename_i h
+    simp only [h,if_true,pairRe,groupB,map_sum,sum_mul_sum,Complex.re_sum,crossTerm]
+  next h => simp [h]
+
+theorem frame_eq (n D W G : ℕ) (t : ℝ) :
+    smallCorr n D W G t = ∑ z∈frame n D W G t, crossTerm n D z := by
+  rw [small_expand,frame,← filter_filter]
+  symm
+  apply sum_subset (filter_subset ..)
+  intro z hz h
+  have hh : ¬alive n z := fun ha => h (mem_filter.mpr ⟨hz,ha⟩)
+  unfold alive at hh
+  by_cases he : rootAmp n z.1.1 z.1.2 = 0
+  · simp [crossTerm,atom,he]
+  have hf : rootAmp n z.2.1 z.2.2 = 0 := by_contra fun hn => hh ⟨he,hn⟩
+  simp [crossTerm,atom,hf]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+
+def surviving (n D W G : ℕ) (t : ℝ) (F : Finset ℤ) :=
+    (frame n D W G t).filter fun z => signedDet z∉F
+
+theorem frame_delete (hs : shallow n D) (ht : TauCap n D u) (hw : 0<W)
+    (t : ℝ) (F : Finset ℤ) (G : ℕ) :
+    smallCorr n D W G t ≤ F.card * (2*singleFee n D W u) +
+      ∑ z∈surviving n D W G t F,crossTerm n D z := by
+  rw [frame_eq,← sum_filter_add_sum_filter_not _ (fun z => signedDet z∈F)]
+  refine add_le_add ?_ le_rfl
+  have h : (frame n D W G t).filter (fun z => signedDet z∈F) ⊆
+    (frontPairs D W t).filter (fun z => detAt z.1 z.2∈F) :=
+      filter_subset_filter (fun z => signedDet z∈F) (filter_subset ..)
+  exact (sum_le_sum (fun z _ => (le_abs_self _).trans (cross_price n D z))).trans
+    ((sum_le_sum_of_subset_of_nonneg h (fun _ _ _ => gram_nn ..)).trans (chosen_price hs ht hw t F))
+
+def detCap (b w : ℕ) := 2^(b/4-128*w-7*capExp b w)
+
+theorem exp_room (g : LargeAt n w) (hw : 512≤w) :
+    128*w+15*capExp (bits n) w+3 ≤ bits n/4-4*w := by
+  have h := g.linear
+  have hs : capExp (bits n) w ≤ 4*bits n/256+1 := by
+    unfold capExp
+    exact Nat.add_le_add_right (Nat.div_le_div_left (by omega) (by decide)) _
+  omega
+
+theorem LargeAt.fourG (g : LargeAt n w) (hw : 512≤w) :
+    4*smallG (bits n) w ≤ windowAt n w := by
+  apply le_trans _ g.width_min
+  rw [smallG,mul_comm,show (4:ℕ)=2^2 by decide,← pow_add]
+  exact Nat.pow_le_pow_right (by decide) (by have := exp_room g hw;omega)
+
+theorem LargeAt.det_factor (g : LargeAt n w) (hd : D≤2*spanT n) :
+    8*logPrice n D^2*har D^2 ≤ 2^(64*w) := by
+  have h := g.fee_scale hd 0
+  rw [commonFee,pow_zero,one_pow,mul_one,mul_zero,add_zero] at h
+  have hh : 0≤logPrice n D*har D := mul_nonneg (logPrice_nn ..) (har_nn ..)
+  have ha : 4*logPrice n D*har D ≤ 2^(32*w) := by
+    apply le_trans _ h
+    have ht : (1:ℝ) ≤ (↑(bits n+2:ℕ):ℝ)+3 := by push_cast; linarith [Nat.cast_nonneg (α:=ℝ) (bits n)]
+    apply le_trans _ (le_mul_of_one_le_right (by nlinarith : 0 ≤ 16*logPrice n D*har D) ht)
+    nlinarith
+  have ht := pow_le_pow_left₀ (by nlinarith) ha 2
+  rw [← pow_mul,show 32*w*2=64*w by omega] at ht
+  nlinarith [sq_nonneg (logPrice n D * har D)]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+
+theorem LargeAt.det_scale (g : LargeAt n w) (hw : 512≤w) (hd : D≤2*spanT n)
+    (hf : F₀.card≤detCap (bits n) w) :
+    F₀.card * (2*singleFee n D (windowAt n w) (2^capExp (bits n) w)) ≤ marginAt w^2 := by
+  let s := capExp (bits n) w
+  have he := exp_room g hw
+  have hf' : (F₀.card:ℝ) ≤ 2^(bits n/4-128*w-7*s) := by exact_mod_cast hf
+  have ha : (2:ℝ)^(bits n/4-4*w) ≤ windowAt n w := by exact_mod_cast g.width_min
+  have h₀ : 0<(windowAt n w:ℝ) := (by positivity : (0:ℝ)<2^(bits n/4-4*w)).trans_le ha
+  have hn : 0≤8*logPrice n D^2*har D^2 := by positivity
+  rw [show 2*singleFee n D (windowAt n w) (2^capExp (bits n) w) =
+      (8*logPrice n D^2*har D^2)*(2^s)^7/windowAt n w by unfold singleFee s;ring,
+    ← mul_div_assoc,div_le_iff₀ h₀]
+  apply (mul_le_mul hf' (mul_le_mul_of_nonneg_right (g.det_factor hd)
+    (by positivity : (0:ℝ)≤(2^s)^7)) (by positivity) (by positivity)).trans
+  apply le_trans _ (mul_le_mul (pow_le_pow_left₀ (by positivity) (margin_min g.wide) 2) ha
+    (by positivity) (by positivity))
+  rw [div_pow,one_pow,div_mul_eq_mul_div,one_mul,le_div_iff₀ (by positivity),
+    ← pow_mul,← pow_mul,← pow_add,← pow_add,← pow_add]
+  exact pow_le_pow_right₀ (by norm_num) (by unfold s;omega)
+
+def detPersistent (n w : ℕ) :=
+  ∃ d ∈ transition (spanT n), ∃ z ∈ tones d (windowAt n w),
+    ∀ F : Finset ℤ, F.card≤detCap (bits n) w →
+    2*marginAt w^2 < ∑ v∈surviving n d (windowAt n w) (smallG (bits n) w) (freq z) F,
+      crossTerm n d v
+
+theorem det_persist (g : LargeAt n w) (hw : 512≤w) (he : w=rankBits n)
+    (hs : shallow n (2*spanT n)) (hc : coupled n w) : detPersistent n w := by
+  obtain ⟨d,hd,z,hz,ht⟩ := hc
+  refine ⟨d,hd,z,hz,fun F hf => ?_⟩
+  have hl := (mem_Icc.mp hd).2
+  have h₁ := g.det_scale hw hl hf
+  have h₂ := frame_delete (fun p hp h => hs p hp (h.trans hl) : shallow n d)
+    (g.cap_tau he (by omega) hl)
+    ((by positivity : 0<2^(bits n/4-4*w)).trans_le g.width_min) (freq z) F (smallG (bits n) w)
+  linarith only [ht,h₁,h₂]
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+
+def zAmp (n L : ℕ) (h₀ : ℤ) := rootAmp n L (h₀ % L).toNat
+
+theorem zAmp_eq (hl : 0<L) (he : h₀ ≡ b [ZMOD (L:ℤ)]) (n : ℕ) :
+    zAmp n L h₀ = rootAmp n L b := by
+  apply amp_mod hl
+  apply Int.natCast_modEq_iff.mp
+  rw [Int.toNat_of_nonneg (Int.emod_nonneg _ (by positivity))]
+  exact (show h₀%(L:ℤ) ≡ h₀ [ZMOD (L:ℤ)] from Int.emod_emod ..).trans he
+
+theorem zAmp_shift (hq : 0<q) (hp : 0<p) (ha : a≤p) (n b j : ℕ) :
+    zAmp n (q.lcm p) (detZ q b p a+↑(j*spacing q p:ℕ)) =
+      rootAmp n (q.lcm p) (joined q b p (p-a)+j*spacing q p) := by
+  apply zAmp_eq (Nat.lcm_pos hq hp)
+  rw [Nat.cast_add]
+  exact (detZ_congr ha q b).add_right _
+
+def atShift (n q b p a j : ℕ) :=
+    zAmp n (q.lcm p) (detZ q b p a+↑(j*spacing q p:ℕ))
+
+def rotatesTo (n q b p a r j : ℕ) : Prop :=
+    j<q.gcd p ∧ rootAmp n (q.lcm p) (joined q b p ((p-a)*r)) = atShift n q b p a j
+
+def pickShift (n q b p a r : ℕ) :=
+    if h : ∃ j, rotatesTo n q b p a r j then Classical.choose h else 0
+
+theorem pickShift_spec (hq : 0<q) (hp : 0<p) (ha : a≤p) (hr : r∈orbit n p) (b : ℕ) :
+    rotatesTo n q b p a r (pickShift n q b p a r) := by
+  have h : ∃ j, rotatesTo n q b p a r j := by
+    obtain ⟨j,hj,he⟩ := shift_exists hq hp (mem_filter.mp hr).2.1 n b (p-a)
+    exact ⟨j,hj,he.trans (zAmp_shift hq hp ha n b j).symm⟩
+  rw [pickShift,dif_pos h]
+  exact Classical.choose_spec h
+
+def multAt (n q b p a j : ℕ) :=
+    ((orbit n p).filter (fun r => pickShift n q b p a r = j)).card
+
+def shareAt (n q b p a j : ℕ) : ℝ :=
+    (multAt n q b p a j:ℝ) / (orbit n p).card
+
+theorem share_nonneg (n q b p a j : ℕ) : 0 ≤ shareAt n q b p a j := by
+  unfold shareAt;positivity
+
+theorem mult_sum (hq : 0<q) (hp : 0<p) (ha : a≤p) (n b : ℕ) :
+    ∑ j∈range (q.gcd p),multAt n q b p a j = (orbit n p).card := by
+  unfold multAt
+  rw [sum_card_fiberwise_eq_card_filter,filter_true_of_mem]
+  exact fun r hr => mem_range.mpr (pickShift_spec hq hp ha hr b).1
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+
+theorem orbit_pos (hp : 0<p) (n : ℕ) : 0<(orbit n p).card := by
+  have h : 1%p ≡ 1 [MOD p] := Nat.mod_mod ..
+  exact card_pos.mpr ⟨1%p,mem_filter.mpr ⟨mem_range.mpr (Nat.mod_lt _ hp),
+    by simpa using h.pow 4,h.of_dvd (Nat.gcd_dvd_left ..)⟩⟩
+
+theorem share_sum (hq : 0<q) (hp : 0<p) (ha : a≤p) (n b : ℕ) :
+    ∑ j∈range (q.gcd p),shareAt n q b p a j = 1 := by
+  unfold shareAt
+  rw [← sum_div,← Nat.cast_sum,mult_sum hq hp ha]
+  exact div_self (by exact_mod_cast (orbit_pos hp n).ne')
+
+theorem joint_weighted (hq : 0<q) (hp : 0<p) (ha : a≤p) (n b : ℕ) :
+    jointAmp n q b p a =
+    ∑ j∈range (q.gcd p), (shareAt n q b p a j:ℂ) * atShift n q b p a j := by
+  let f (r) := rootAmp n (q.lcm p) (joined q b p ((p-a)*r))
+  have hm (r) (hr : r∈orbit n p) : pickShift n q b p a r ∈ range (q.gcd p) :=
+    mem_range.mpr (pickShift_spec hq hp ha hr b).1
+  rw [jointAmp,← sum_fiberwise_of_maps_to hm f,sum_div]
+  refine sum_congr rfl fun j _ => ?_
+  have he (r) (hr : r ∈ (orbit n p).filter (fun r => pickShift n q b p a r = j)) :
+      f r = atShift n q b p a j := by
+    obtain ⟨hr,h⟩ := mem_filter.mp hr
+    rw [← h]
+    exact (pickShift_spec hq hp ha hr b).2
+  rw [sum_congr rfl he,sum_const,nsmul_eq_mul,shareAt,multAt,Complex.ofReal_div,
+    Complex.ofReal_natCast,Complex.ofReal_natCast,div_mul_eq_mul_div]
+
+theorem joint_real (hq : 0<q) (hp : 0<p) (ha : a≤p) (n b : ℕ) :
+    (jointAmp n q b p a).re =
+    ∑ j∈range (q.gcd p), shareAt n q b p a j * (atShift n q b p a j).re := by
+  rw [joint_weighted hq hp ha,Complex.re_sum]
+  simp only [Complex.re_ofReal_mul]
+
+theorem joint_one (hq : 0<q) (hp : 0<p) (ha : a≤p) (hc : q.Coprime p) (n b : ℕ) :
+    jointAmp n q b p a = zAmp n (q*p) (detZ q b p a) := by
+  have hh := share_sum hq hp ha n b
+  rw [hc.gcd_eq_one,sum_range_one] at hh
+  rw [joint_weighted hq hp ha,hc.gcd_eq_one,sum_range_one,hh,atShift,hc.lcm_eq_mul]
+  simp
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+variable {J₀ : ℕ × ℕ × ℤ} {R₀ : Finset (Index × Index)}
+
+def pairKey (z : Index × Index) := (largeMod z,overlap z,signedDet z)
+def packet (R : Finset (Index × Index)) (J : ℕ × ℕ × ℤ) :=
+    R.filter fun z => pairKey z = J
+
+theorem key_eq (h : z∈packet R₀ J₀) :
+    largeMod z=J₀.1 ∧ overlap z=J₀.2.1 ∧ signedDet z=J₀.2.2 := by
+  have he := (mem_filter.mp h).2
+  rw [← he];exact ⟨rfl,rfl,rfl⟩
+
+theorem key_product (h : z∈packet R₀ J₀) : z.1.1*z.2.1=J₀.2.1*J₀.1 := by
+  rw [← (key_eq h).1,← (key_eq h).2.1,largeMod,overlap,Nat.gcd_mul_lcm]
+
+theorem front_halves (h : z∈frame n D W G t) : z.1∈fronts D W t ∧ z.2∈fronts D W t :=
+  (frame_mem.mp h).1
+
+theorem key_inj (hw : 4*G≤W) (hr : R₀ ⊆ frame n D W G t) (J₀ : ℕ × ℕ × ℤ) :
+    Set.InjOn (fun z : Index × Index => z.1.1) (packet R₀ J₀) := by
+  rintro ⟨⟨q,b⟩,⟨p,a⟩⟩ hz ⟨⟨r,x⟩,⟨s,y⟩⟩ hy hp
+  change q=r at hp
+  subst r
+  have hf := hr (mem_filter.mp hz).1
+  have he := hr (mem_filter.mp hy).1
+  obtain ⟨h₁,h₂⟩ := front_halves hf
+  obtain ⟨h₃,h₄⟩ := front_halves he
+  have hh : p=s := Nat.eq_of_mul_eq_mul_left (q_front h₁)
+    ((key_product hz).trans (key_product hy).symm)
+  subst s
+  have hg : q.gcd p<G := (frame_mem.mp hf).2.1
+  have hu : detZ q b p a=detZ q x p y := (key_eq hz).2.2.trans (key_eq hy).2.2.symm
+  obtain ⟨rfl,rfl⟩ := detZ_unique (q_front h₁) (q_front h₂)
+    (show 4*q.gcd p≤W by omega) (mem_fronts.mp h₁).2 (mem_fronts.mp h₂).2
+    (mem_fronts.mp h₃).2 (mem_fronts.mp h₄).2 hu
+  rfl
+
+theorem packet_card (hw : 4*G≤W) (hr : R₀ ⊆ frame n D W G t) (J₀ : ℕ × ℕ × ℤ) :
+    (packet R₀ J₀).card ≤ J₀.1.divisors.card := by
+  apply card_le_card_of_injOn _ _ (key_inj hw hr J₀)
+  intro z hz
+  obtain ⟨h₁,h₂⟩ := front_halves (hr (mem_filter.mp hz).1)
+  rw [← (key_eq hz).1]
+  exact Nat.mem_divisors.mpr ⟨Nat.dvd_lcm_left ..,(Nat.lcm_pos (q_front h₁) (q_front h₂)).ne'⟩
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+variable {J₀ : ℕ × ℕ × ℤ} {R₀ : Finset (Index × Index)}
+
+def factorPair (n D : ℕ) (z : Index × Index) :=
+    cyl n D z.1.1 0 1*cyl n D z.2.1 0 1
+
+def sharePair (n : ℕ) (z : Index × Index) (j : ℕ) :=
+    shareAt n z.1.1 z.1.2 z.2.1 z.2.2 j
+
+def shiftedRe (n : ℕ) (J : ℕ × ℕ × ℤ) (j : ℕ) :=
+    (zAmp n J.1 (J.2.2+↑(j*(J.1/J.2.1):ℕ))).re
+
+theorem cross_join (hs : shallow n D) (hz : z∈frame n D W G t) :
+    crossTerm n D z = factorPair n D z *
+      (jointAmp n z.1.1 z.1.2 z.2.1 z.2.2).re := by
+  obtain ⟨⟨h₁,h₂⟩,_,ha,hb⟩ := frame_mem.mp hz
+  obtain ⟨_,hl,ho⟩ := odd_mem.mp (mem_fronts.mp h₂).1
+  have he := mem_red.mp (b_front h₂)
+  rw [← shared_avg hs hl ho (q_front h₁) he.1.le he.2 ha hb]
+  rw [crossTerm,atom,atom,map_mul,Complex.conj_ofReal,mul_mul_mul_comm,
+    ← Complex.ofReal_mul,Complex.re_ofReal_mul,factorPair]
+
+theorem cross_key (hs : shallow n D) (hr : R₀ ⊆ frame n D W G t)
+    (hz : z∈packet R₀ J₀) :
+    crossTerm n D z =
+      ∑ j∈range J₀.2.1, (factorPair n D z*sharePair n z j) * shiftedRe n J₀ j := by
+  have h := hr (mem_filter.mp hz).1
+  obtain ⟨h₁,h₂⟩ := front_halves h
+  have hq := q_front h₁
+  have hp := q_front h₂
+  have ha := (mem_red.mp (b_front h₂)).1.le
+  rw [← (mem_filter.mp hz).2,cross_join hs h,joint_real hq hp ha,mul_sum]
+  have he : largeMod z/overlap z = spacing z.1.1 z.2.1 := by
+    rw [largeMod,overlap,← spacing_mul hq hp,Nat.mul_div_cancel_left _
+      (Nat.gcd_pos_of_pos_left _ hq)]
+  refine sum_congr rfl fun j _ => ?_
+  rw [← mul_assoc]
+  simp only [shiftedRe,pairKey,he]
+  rfl
+
+def coeffKey (n D : ℕ) (R : Finset (Index × Index)) (J : ℕ × ℕ × ℤ) (j : ℕ) :=
+  ∑ z∈packet R J, factorPair n D z*sharePair n z j
+
+def signedKey (n D : ℕ) (R : Finset (Index × Index)) (J : ℕ × ℕ × ℤ) :=
+  ∑ j∈range J.2.1, coeffKey n D R J j * shiftedRe n J j
+
+theorem packet_eq (hs : shallow n D) (hr : R₀ ⊆ frame n D W G t) (J₀ : ℕ × ℕ × ℤ) :
+    (∑ z∈packet R₀ J₀,crossTerm n D z) = signedKey n D R₀ J₀ := by
+  rw [sum_congr rfl (fun z hz => cross_key hs hr hz),sum_comm,signedKey]
+  exact sum_congr rfl fun j _ => (sum_mul ..).symm
+
+theorem by_keys (hs : shallow n D) (hr : R₀ ⊆ frame n D W G t) :
+    (∑ z∈R₀,crossTerm n D z) = ∑ J∈R₀.image pairKey,signedKey n D R₀ J := by
+  have h (z) (hz : z∈R₀) : pairKey z∈R₀.image pairKey := mem_image_of_mem _ hz
+  rw [← sum_fiberwise_of_maps_to h]
+  exact sum_congr rfl fun J _ => packet_eq hs hr J
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+variable {J₀ : ℕ × ℕ × ℤ} {R₀ : Finset (Index × Index)}
+
+theorem packet_abs (hr : R₀ ⊆ frame n D W G t) (J₀ : ℕ × ℕ × ℤ) :
+    (∑ j∈range J₀.2.1, |coeffKey n D R₀ J₀ j|) ≤
+      ∑ z∈packet R₀ J₀, |factorPair n D z| := by
+  unfold coeffKey
+  apply (sum_le_sum fun j _ => abs_sum_le_sum_abs _ _).trans
+  rw [sum_comm]
+  apply sum_le_sum
+  intro z hz
+  obtain ⟨h₁,h₂⟩ := front_halves (hr (mem_filter.mp hz).1)
+  have he := share_sum (q_front h₁) (q_front h₂) (mem_red.mp (b_front h₂)).1.le n z.1.2
+  rw [← (key_eq hz).2.1,overlap]
+  simp only [sharePair,abs_mul,abs_of_nonneg (share_nonneg ..),← mul_sum,he,mul_one]
+  exact le_rfl
+
+theorem front_cyl (hs : shallow n D) (ht : TauCap n D u) (h : z₁∈fronts D W t)
+    (ha : rootAmp n z₁.1 z₁.2 ≠ 0) :
+    z₁.1 * |cyl n D z₁.1 0 1| ≤ logPrice n D*u^3 := by
+  have hq := q_front h
+  have hd := (odd_mem.mp (mem_fronts.mp h).1).2.1
+  have hh := active_squarefree hs hq hd (mem_red.mp (b_front h)).2 ha
+  exact (cyl_log hs hq hh).trans (mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (tau_pos _) (ht.small hd) 3) (logPrice_nn ..))
+
+theorem factor_bound (hs : shallow n D) (ht : TauCap n D u)
+    (hr : R₀ ⊆ frame n D W G t) (hz : z∈packet R₀ J₀) :
+    (J₀.2.1:ℝ)*J₀.1 * |factorPair n D z| ≤ logPrice n D^2*u^6 := by
+  obtain ⟨⟨h₁,h₂⟩,_,ha,hb⟩ := frame_mem.mp (hr (mem_filter.mp hz).1)
+  rw [← Nat.cast_mul,← key_product hz,Nat.cast_mul,factorPair,abs_mul,mul_mul_mul_comm]
+  have hu := ht.nn
+  have hv := logPrice_nn n D
+  apply (mul_le_mul (front_cyl hs ht h₁ ha) (front_cyl hs ht h₂ hb)
+    (by positivity) (by positivity)).trans_eq
+  ring
+
+theorem packet_price (hs : shallow n D) (ht : TauCap n D u) (hw : 4*G≤W)
+    (hr : R₀ ⊆ frame n D W G t) (J₀ : ℕ × ℕ × ℤ) :
+    (J₀.2.1:ℝ)*J₀.1*(∑ j∈range J₀.2.1, |coeffKey n D R₀ J₀ j|) ≤ logPrice n D^2*u^7 := by
+  have hu := ht.nn
+  apply (mul_le_mul_of_nonneg_left (packet_abs hr J₀) (by positivity :
+    0≤(J₀.2.1:ℝ)*J₀.1)).trans
+  rw [mul_sum]
+  apply (sum_le_sum (fun z hz => factor_bound hs ht hr hz)).trans
+  rw [sum_const,nsmul_eq_mul]
+  rcases (packet R₀ J₀).eq_empty_or_nonempty with he|⟨z,hz⟩
+  · rw [he,card_empty,Nat.cast_zero,zero_mul];positivity
+  have h := hr (mem_filter.mp hz).1
+  obtain ⟨h₁,h₂⟩ := front_halves h
+  have hl : J₀.1≤8*n+1+8*D^4+D := by
+    have h' : z.1.1*z.2.1≤D*D := Nat.mul_le_mul (odd_mem.mp (mem_fronts.mp h₁).1).2.1
+      (odd_mem.mp (mem_fronts.mp h₂).1).2.1
+    rw [key_product hz] at h'
+    have hg : 0<J₀.2.1 := by rw [← (key_eq hz).2.1];exact Nat.gcd_pos_of_pos_left _ (q_front h₁)
+    have := (Nat.le_mul_of_pos_left _ hg).trans h'
+    have hD := Nat.pow_le_pow_right (show 0<D by
+      exact (q_front h₁).trans_le (odd_mem.mp (mem_fronts.mp h₁).1).2.1) (by decide : 2≤4)
+    rw [sq] at hD
+    omega
+  have hc := (Nat.cast_le.mpr (packet_card hw hr J₀)).trans (ht.2 _ hl)
+  apply (mul_le_mul_of_nonneg_right hc (by positivity)).trans_eq
+  ring
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+variable {J₀ : ℕ × ℕ × ℤ} {R₀ : Finset (Index × Index)}
+
+theorem key_limits (hw : 4*G≤W) (hr : R₀ ⊆ frame n D W G t)
+    (hk : J₀∈R₀.image pairKey) :
+    0<J₀.2.1 ∧ J₀.2.1<G ∧ J₀.2.1∣J₀.1 ∧ J₀.2.1*J₀.1 ≤ D^2 ∧
+    W^2<4*(J₀.2.1*J₀.1) ∧ J₀.2.2≠0 ∧ W*J₀.2.2.natAbs < 4*J₀.1 := by
+  obtain ⟨z,hz,rfl⟩ := mem_image.mp hk
+  have hv : z∈packet R₀ (pairKey z) := mem_filter.mpr ⟨hz,rfl⟩
+  obtain ⟨⟨h₁,h₂⟩,hg,_⟩ := frame_mem.mp (hr hz)
+  have hq := q_front h₁
+  have hp := q_front h₂
+  obtain ⟨hq',hb⟩ := mem_fronts.mp h₁
+  obtain ⟨hp',ha⟩ := mem_fronts.mp h₂
+  have hn := pair_distinct (G:=G) (by omega) hg hb
+  refine ⟨Nat.gcd_pos_of_pos_left _ hq,hg,(Nat.gcd_dvd_left ..).trans (Nat.dvd_lcm_left ..),
+    ?_,?_,detZ_ne hq hp hn hb ha,detZ_small hq hp hb ha⟩
+  · rw [← key_product hv,sq]
+    exact Nat.mul_le_mul (odd_mem.mp hq').2.1 (odd_mem.mp hp').2.1
+  rw [← key_product hv,sq,show 4*(z.1.1*z.2.1)=(2*z.1.1)*(2*z.2.1) by ring]
+  exact Nat.mul_lt_mul_of_lt_of_lt (slice_large hb) (slice_large ha)
+
+theorem key_excludes (hk : J₀∈(surviving n D W G t F₀).image pairKey) :
+    J₀.2.2 ∉ F₀ := by
+  obtain ⟨z,hz,rfl⟩ := mem_image.mp hk
+  exact (mem_filter.mp hz).2
+
+theorem key_coprime (hr : R₀ ⊆ frame n D W G t) (hk : J₀∈R₀.image pairKey) (j : ℕ) :
+    (J₀.1/J₀.2.1).Coprime ((J₀.2.2+(↑(j*(J₀.1/J₀.2.1):ℕ)))%J₀.1).toNat := by
+  obtain ⟨z,hz,rfl⟩ := mem_image.mp hk
+  obtain ⟨h₁,h₂⟩ := front_halves (hr hz)
+  have hq := q_front h₁
+  have hp := q_front h₂
+  have hb := (mem_red.mp (b_front h₁)).2
+  obtain ⟨ha,hc⟩ := mem_red.mp (b_front h₂)
+  have he : (pairKey z).1/(pairKey z).2.1 = spacing z.1.1 z.2.1 := by
+    change largeMod z/overlap z=_
+    rw [largeMod,overlap,← spacing_mul hq hp,Nat.mul_div_cancel_left _
+      (Nat.gcd_pos_of_pos_left _ hq)]
+  rw [he]
+  have hl := Nat.lcm_pos hq hp
+  have hu := (detZ_congr ha.le z.1.1 z.1.2).add_right (↑(j*spacing z.1.1 z.2.1:ℕ):ℤ)
+  have hu' := (Int.natCast_modEq_iff (a:=((signedDet z+↑(j*spacing z.1.1 z.2.1:ℕ))%largeMod z).toNat)
+    (b:=joined z.1.1 z.1.2 z.2.1 (z.2.1-z.2.2)+j*spacing z.1.1 z.2.1)
+    (n:=largeMod z)).mp (by
+      rw [Int.toNat_of_nonneg (Int.emod_nonneg _ (by exact_mod_cast hl.ne')),Nat.cast_add]
+      exact (show _ ≡ _ [ZMOD (largeMod z:ℤ)] from Int.emod_emod ..).trans hu)
+  have hd : spacing z.1.1 z.2.1 ∣ largeMod z :=
+    ⟨z.1.1.gcd z.2.1,by rw [mul_comm,spacing_mul hq hp];rfl⟩
+  apply Nat.coprime_of_dvd
+  intro r hr' hrd hrb
+  exact hr'.not_dvd_one ((shifted_unit hq hp hb hc ha.le j).gcd_eq_one ▸
+    Nat.dvd_gcd hrd ((hu'.dvd_iff (hrd.trans hd)).mp hrb))
+
+end
+end A262954.Window
+
+namespace A262954.Window
+open Finset Sift DivSum LogBound Local
+open Arc (char2 kernelL series series_pos series_abs series_diff)
+open Wide (shallow)
+open Spectrum (bits)
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ} {u v t z ε δ : ℝ}
+open Wide (height grid transition start)
+open Majority (spanT)
+variable {w B N : ℕ}
+open Typical (tilt drift tilt_le tilt_eq)
+variable {l t₀ r₀ K F : ℕ} {S : Finset ℕ}
+open Arc (trace segment cut)
+open Mesh (har har_pow har_mono meet)
+variable {E C J : ℕ}
+open OMA.S_oeis_a262954 (a)
+open scoped ComplexConjugate
+open MainWeight (roughSet)
+open Wide (rootAmp rootAvg odd_mem)
+open Spectrum (Index freq)
+open LowFreq (band band_size)
+variable {r₁ r₂ s₁ s₂ t₁ t₂ L₁ L₂ Q₁ Q₂ : ℕ} {z₁ z₂ : Index}
+variable {z₃ z₄ : Index} {h₀ : ℤ} {G : ℕ} {F₀ : Finset ℤ}
+variable {z z' : Index × Index}
+variable {J₀ : ℕ × ℕ × ℤ} {R₀ : Finset (Index × Index)}
+
+def grouped (n D W G : ℕ) (t : ℝ) (F : Finset ℤ) :=
+  let R := surviving n D W G t F
+  ∑ J∈R.image pairKey, signedKey n D R J
+
+def keyPressure (n w : ℕ) :=
+  ∃ d ∈ transition (spanT n), ∃ z ∈ tones d (windowAt n w),
+    ∀ F : Finset ℤ, F.card≤detCap (bits n) w →
+      2*marginAt w^2 < grouped n d (windowAt n w) (smallG (bits n) w) (freq z) F
+
+theorem pressure_of (hs : shallow n (2*spanT n)) (hp : detPersistent n w) :
+    keyPressure n w := by
+  obtain ⟨d,hd,z,hz,h⟩ := hp
+  have hl := (mem_Icc.mp hd).2
+  have hh : shallow n d := fun p hp h => hs p hp (h.trans hl)
+  refine ⟨d,hd,z,hz,fun F hf => ?_⟩
+  unfold grouped
+  exact (h F hf).trans_eq (by_keys hh (filter_subset ..))
+
+theorem pressure_case (hc : candidate n) (hw : 512≤rankBits n) :
+    n∈flaggedAll (bits n) (rankBits n) ∨
+    (n∈strong (bits n) (rankBits n) ∧ keyPressure n (rankBits n)) := by
+  have h := coupled_of hc hw
+  refine h.imp_right fun he => And.intro he.1 ?_
+  have hs := hc.2.2.1
+  exact pressure_of hs (det_persist (make_large (n:=n) (by omega)) hw rfl hs he.2)
+
+def flaggedInput (n : ℕ) := n∈flaggedAll (bits n) (rankBits n)
+def longNegative (n : ℕ) := n∈strong (bits n) (rankBits n)
+def obstruction (n : ℕ) := Twist.emptyCase n ∨ Twist.loneCase n
+
+theorem reduceCases {f g u : ℕ → Prop}
+    (hp : ∀ n, candidate n → 512≤rankBits n → f n ∨ (g n ∧ u n)) :
+    (∀ n : ℕ, 3000<n → GoalAt n) ↔
+    (∀ n : ℕ, 100000000<n → candidate n → rankBits n<512 → ¬obstruction n) ∧
+    (∀ n : ℕ, 100000000<n → candidate n → 512≤rankBits n → f n → ¬obstruction n) ∧
+    (∀ n : ℕ, 100000000<n → candidate n → 512≤rankBits n → ¬f n →
+      g n → u n → ¬obstruction n) := by
+  rw [reduced]
+  constructor
+  · intro h
+    exact ⟨fun n hn hc _ => h n hn hc,fun n hn hc _ _ => h n hn hc,
+      fun n hn hc _ _ _ _ => h n hn hc⟩
+  rintro ⟨h₁,h₂,h₃⟩ n hn hc
+  rcases lt_or_ge (rankBits n) 512 with hw|hw
+  · exact h₁ n hn hc hw
+  refine Classical.byCases (p:=f n) (fun h => ?_) (fun h => ?_)
+  · apply h₂ n hn hc hw
+    assumption
+  have ht := hp n hc hw
+  apply h₃ n hn hc hw
+  · assumption
+  · exact (ht.resolve_left h).1
+  · exact (ht.resolve_left h).2
+
+theorem reduceKeys :
+    (∀ n : ℕ, 3000<n → GoalAt n) ↔
+    (∀ n : ℕ, 100000000<n → candidate n → rankBits n<512 → ¬obstruction n) ∧
+    (∀ n : ℕ, 100000000<n → candidate n → 512≤rankBits n → flaggedInput n → ¬obstruction n) ∧
+    (∀ n : ℕ, 100000000<n → candidate n → 512≤rankBits n → ¬flaggedInput n →
+      longNegative n → keyPressure n (rankBits n) → ¬obstruction n) :=
+    reduceCases (f:=flaggedInput) (g:=longNegative) (u:=fun n => keyPressure n (rankBits n))
+      (fun _ hc hw => pressure_case hc hw)
+
+end
+end A262954.Window
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+abbrev AF := ArithmeticFunction ℝ
+variable {f f₁ f₂ f₃ : AF}
+
+def makeAF (F : ℕ → ℕ → ℝ) : AF :=
+  ⟨fun n => if n=0 then 0 else n.factorization.prod F,by simp⟩
+
+theorem af_eval (hn : n≠0) (F : ℕ → ℕ → ℝ) : makeAF F n = n.factorization.prod F :=
+  if_neg hn
+
+theorem af_mult (F : ℕ → ℕ → ℝ) : (makeAF F).IsMultiplicative := by
+  rw [ArithmeticFunction.IsMultiplicative.iff_ne_zero]
+  refine ⟨by simp [af_eval], fun {m n} hm hn hc => ?_⟩
+  rw [af_eval (mul_ne_zero hm hn),af_eval hm,af_eval hn,Nat.factorization_mul_of_coprime hc,
+    Finsupp.prod_add_index_of_disjoint]
+  exact hc.disjoint_primeFactors
+
+theorem af_pow (hp : p.Prime) (hk : 0<k) (F : ℕ → ℕ → ℝ) :
+    makeAF F (p^k) = F p k := by
+  rw [af_eval (pow_ne_zero _ hp.ne_zero),hp.factorization_pow,Finsupp.prod,
+    Finsupp.support_single_ne_zero _ hk.ne',prod_singleton,Finsupp.single_eq_same]
+
+theorem conv_pow (hp : p.Prime) (f₁ f₂ : AF) (k : ℕ) :
+    (f₁*f₂) (p^k) = ∑ j∈range (k+1), f₁ (p^j)*f₂ (p^(k-j)) := by
+  rw [ArithmeticFunction.mul_apply,Nat.sum_divisorsAntidiagonal (fun a b => f₁ a*f₂ b),
+    Nat.sum_divisors_prime_pow hp]
+  apply sum_congr rfl
+  intro j hj
+  rw [Nat.pow_div (Nat.le_of_lt_succ (mem_range.mp hj)) hp.pos]
+
+theorem extend_af (h₁ : f₁.IsMultiplicative) (h₂ : f₂.IsMultiplicative)
+    (he : ∀ p k : ℕ, p.Prime → (0<k) → f₁ (p^k)=f₂ (p^k)) : f₁=f₂ := by
+  apply (ArithmeticFunction.IsMultiplicative.eq_iff_eq_on_prime_powers _ h₁ _ h₂).mpr
+  intro p k hp
+  rcases Nat.eq_zero_or_pos k with hk|hk
+  · rw [hk,pow_zero,h₁.1,h₂.1]
+  exact he p k hp hk
+
+theorem af_nonneg (hf : f.IsMultiplicative)
+    (hh : ∀ p k : ℕ, p.Prime → 0<k → 0≤f (p^k)) (n : ℕ) : 0≤f n := by
+  by_cases hn : n=0
+  · simp [hn]
+  rw [hf.multiplicative_factorization f hn,Finsupp.prod]
+  apply prod_nonneg
+  intro p hp
+  exact hh _ _ (Nat.prime_of_mem_primeFactors hp) (Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hp))
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+def signOdd : AF := ⟨fun d => if d%2=1 then (chi 1 d:ℝ) else 0, by simp⟩
+def oddId : AF := ⟨fun d => if d%2=1 then (1:ℝ) else 0, by simp⟩
+def allId : AF := ⟨fun d => if d=0 then (0:ℝ) else 1, by simp⟩
+
+theorem odd_product (m n : ℕ) : (m*n)%2=1 ↔ m%2=1 ∧ n%2=1 := by
+  rw [Nat.mul_mod]
+  rcases (show m%2=0 ∨ m%2=1 by omega) with h|h <;> rw [h] <;> simp
+
+theorem sign_apply (m : ℕ) : signOdd m = if m%2=1 then (chi 1 m:ℝ) else 0 := rfl
+theorem odd_apply (m : ℕ) : oddId m = if m%2=1 then (1:ℝ) else 0 := rfl
+theorem all_apply (hm : 0 < m) : allId m = 1 := if_neg hm.ne'
+
+theorem sign_one : signOdd 1=1 := by norm_num [sign_apply,chi,valid]
+theorem odd_one : oddId 1=1 := by norm_num [odd_apply]
+
+theorem sign_product (m n : ℕ) : signOdd (m*n) = signOdd m*signOdd n := by
+  simp only [sign_apply,odd_product]
+  split_ifs <;> simp_all [chi_mul]
+
+theorem odd_product_af (m n : ℕ) : oddId (m*n)=oddId m*oddId n := by
+  simp only [odd_apply,odd_product]
+  split_ifs <;> simp_all
+
+theorem sign_mult : signOdd.IsMultiplicative := ⟨sign_one,fun _ => sign_product _ _⟩
+theorem odd_mult : oddId.IsMultiplicative := ⟨odd_one,fun _ => odd_product_af _ _⟩
+
+theorem all_mult : allId.IsMultiplicative := by
+  rw [ArithmeticFunction.IsMultiplicative.iff_ne_zero]
+  exact ⟨all_apply (by decide),fun {m n} hm hn _ => by
+    rw [all_apply (Nat.mul_pos (Nat.pos_of_ne_zero hm) (Nat.pos_of_ne_zero hn)),
+      all_apply (Nat.pos_of_ne_zero hm),all_apply (Nat.pos_of_ne_zero hn),one_mul]⟩
+
+theorem sign_res (m : ℕ) : signOdd m = if m%4=1 then 1 else if m%4=3 then -1 else 0 := by
+  simp only [sign_apply,chi,DivSum.valid,if_true]
+  split_ifs <;> first | omega | norm_num
+
+theorem sign_pow (p k : ℕ) : signOdd (p^k)=signOdd p^k := by
+  induction k with
+  | zero => rw [pow_zero,pow_zero,sign_one]
+  | succ k ih => rw [pow_succ,pow_succ,sign_product,ih]
+
+theorem sign_sq (m : ℕ) : signOdd m^2 = oddId m := by
+  rw [sign_apply,odd_apply,chi]
+  split_ifs <;> norm_num
+
+def plus : AF := makeAF fun p _ => if p%4=3 then 2 else 0
+def base : AF := makeAF fun p k => if p%4=3 then 2*(-1)^k else 0
+def dyad : AF := makeAF fun p _ => if p=2 then 1 else 0
+
+theorem plus_mult : plus.IsMultiplicative := af_mult _
+theorem base_mult : base.IsMultiplicative := af_mult _
+theorem dyad_mult : dyad.IsMultiplicative := af_mult _
+
+theorem plus_pow (hp : p.Prime) (hk : 0<k) :
+    plus (p^k) = if p%4=3 then 2 else 0 := af_pow hp hk _
+theorem base_pow (hp : p.Prime) (hk : 0<k) :
+    base (p^k) = if p%4=3 then 2*(-1)^k else 0 := af_pow hp hk _
+theorem dyad_pow (hp : p.Prime) (hk : 0<k) :
+    dyad (p^k) = if p=2 then 1 else 0 := af_pow hp hk _
+
+theorem plus_nn (n : ℕ) : 0≤plus n :=
+  af_nonneg plus_mult (fun p k hp hk => by rw [plus_pow hp hk];split <;> norm_num) n
+theorem dyad_nn (n : ℕ) : 0≤dyad n :=
+  af_nonneg dyad_mult (fun p k hp hk => by rw [dyad_pow hp hk];split <;> norm_num) n
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem conv_step (hp : p.Prime) (hg : f₂ 1=1)
+    (he : ∀ i, f₂ (p^(i+1))=f₂ p*f₂ (p^i)) (f₁ : AF) (k : ℕ) :
+    (f₁*f₂) (p^(k+1)) = f₁ (p^(k+1)) + f₂ p*(f₁*f₂) (p^k) := by
+  rw [conv_pow hp,conv_pow hp,sum_range_succ,tsub_self,pow_zero,hg,mul_one,add_comm,mul_sum]
+  congr 1
+  refine sum_congr rfl fun j hj => ?_
+  rw [show k+1-j=k-j+1 by have := mem_range.mp hj;omega,he,mul_left_comm]
+
+theorem conv_const (hp : p.Prime) (hg : f₂ 1=1)
+    (he : ∀ i, 0 < i → f₂ (p^i)=u) (f₁ : AF) (k : ℕ) :
+    (f₁*f₂) (p^(k+1)) = f₁ (p^(k+1)) + u*∑ j∈range (k+1),f₁ (p^j) := by
+  rw [conv_pow hp,sum_range_succ,tsub_self,pow_zero,hg,mul_one,add_comm,mul_sum]
+  congr 1
+  refine sum_congr rfl fun j hj => ?_
+  rw [he _ (by have := mem_range.mp hj;omega),mul_comm]
+
+theorem plus_sign : plus * signOdd = oddId := by
+  apply extend_af (plus_mult.mul sign_mult) odd_mult
+  intro p k hp hpos
+  clear hpos
+  induction k with
+  | zero => rw [pow_zero,ArithmeticFunction.mul_apply_one,plus_mult.1,sign_one,odd_one,mul_one]
+  | succ k ih =>
+    rw [conv_step hp sign_one (fun i => by rw [pow_succ',sign_product]),
+      ih,plus_pow hp (Nat.succ_pos k),pow_succ',odd_product_af]
+    rcases hp.eq_two_or_odd with he|he
+    · subst p
+      norm_num [odd_apply,sign_res]
+    have ho := he
+    have hk : oddId (p^k)=1 := by rw [odd_apply,if_pos (Nat.odd_iff.mp ((Nat.odd_iff.mpr he).pow))]
+    rw [hk,odd_apply,if_pos ho,sign_res]
+    split_ifs <;> first | omega | norm_num
+
+theorem dyad_odd : dyad * oddId = allId := by
+  apply extend_af (dyad_mult.mul odd_mult) all_mult
+  intro p k hp hpos
+  clear hpos
+  induction k with
+  | zero => rw [pow_zero,ArithmeticFunction.mul_apply_one,dyad_mult.1,odd_one,all_mult.1,mul_one]
+  | succ k ih =>
+    rw [conv_step hp odd_one (fun i => by rw [pow_succ',odd_product_af]),
+      ih,dyad_pow hp (Nat.succ_pos k),all_apply (pow_pos hp.pos _),
+      all_apply (pow_pos hp.pos _),odd_apply]
+    rcases hp.eq_two_or_odd with h|h
+    · subst p;norm_num
+    split_ifs <;> first | omega | norm_num
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem base_abs (n : ℕ) : |base n|=plus n := by
+  by_cases hn : n=0
+  · simp [hn]
+  rw [base_mult.multiplicative_factorization _ hn,
+    plus_mult.multiplicative_factorization _ hn,Finsupp.prod,Finsupp.prod,Finset.abs_prod]
+  apply prod_congr rfl
+  intro p hp
+  have hr := Nat.prime_of_mem_primeFactors hp
+  have hk := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hp)
+  rw [base_pow hr hk,plus_pow hr hk]
+  split <;> simp [abs_mul]
+
+theorem base_partial (hp : p.Prime) (ha : p%4=3) (k : ℕ) :
+    ∑ j∈range (k+1),base (p^j) = (-1)^k := by
+  induction k with
+  | zero => rw [sum_range_one,pow_zero,pow_zero,base_mult.1]
+  | succ k ih =>
+    rw [sum_range_succ,ih,base_pow hp (Nat.succ_pos _),if_pos ha,pow_succ];ring
+
+theorem base_inv : base*plus = 1 := by
+  apply extend_af (base_mult.mul plus_mult) ArithmeticFunction.isMultiplicative_one
+  intro p k hp hk
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
+  rw [conv_const hp plus_mult.1 (fun i hi => plus_pow hp hi),base_pow hp hk,
+    ArithmeticFunction.one_apply,if_neg (one_lt_pow₀ hp.one_lt hk.ne').ne']
+  split
+  · next ha => rw [base_partial hp ha,pow_succ];ring
+  ring
+
+theorem base_odd : base*oddId = signOdd := by
+  apply extend_af (base_mult.mul odd_mult) sign_mult
+  intro p k hp hk
+  clear hk
+  induction k with
+  | zero => rw [pow_zero,ArithmeticFunction.mul_apply_one,base_mult.1,odd_one,sign_one,mul_one]
+  | succ k ih =>
+    rw [conv_step hp odd_one (fun i => by rw [pow_succ',odd_product_af]),
+      ih,base_pow hp (Nat.succ_pos _),sign_pow,sign_pow,odd_apply,sign_res]
+    split_ifs <;> first | omega | (rw [pow_succ]; ring1)
+
+theorem base_all : base*allId=dyad*signOdd := by
+  rw [← dyad_odd,mul_left_comm,base_odd]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+def box (X : ℕ) := Icc 1 X ×ˢ Icc 1 X
+
+theorem factor_box (hn : n∈Icc 1 X) :
+    n.divisorsAntidiagonal = (box X).filter fun z => z.1*z.2=n := by
+  obtain ⟨h₀,h₁⟩ := mem_Icc.mp hn
+  ext z
+  rw [Nat.mem_divisorsAntidiagonal,mem_filter,box,mem_product,mem_Icc,mem_Icc]
+  have he : z.1*z.2=n → ((1≤z.1 ∧ z.1≤X) ∧ (1≤z.2 ∧ z.2≤X)) := by
+    intro h
+    have hq : z.1∣n := h ▸ dvd_mul_right ..
+    have hp : z.2∣n := h ▸ dvd_mul_left ..
+    exact ⟨⟨Nat.pos_of_dvd_of_pos hq h₀,(Nat.le_of_dvd h₀ hq).trans h₁⟩,
+      ⟨Nat.pos_of_dvd_of_pos hp h₀,(Nat.le_of_dvd h₀ hp).trans h₁⟩⟩
+  exact ⟨fun h => ⟨he h.1,h.1⟩,fun h => ⟨h.2,by omega⟩⟩
+
+theorem factor_slice (hd : d∈Icc 1 X) :
+    (Icc 1 X).filter (fun e => d*e∈Icc 1 X) = Icc 1 (X/d) := by
+  have h := (mem_Icc.mp hd).1
+  ext i
+  rw [mem_filter,mem_Icc,mem_Icc,mem_Icc,Nat.le_div_iff_mul_le h,mul_comm i d]
+  have : i≤d*i := Nat.le_mul_of_pos_left i h
+  omega
+
+theorem conv_sum (f₁ f₂ : AF) (K : ℕ → ℝ) (X : ℕ) :
+    ∑ n∈Icc 1 X,(f₁*f₂) n*K n =
+    ∑ d∈Icc 1 X, ∑ e∈Icc 1 (X/d),f₁ d*f₂ e*K (d*e) := by
+  let F (z : ℕ × ℕ) := f₁ z.1*f₂ z.2*K (z.1*z.2)
+  have hh (n) (hn : n∈Icc 1 X) : (f₁*f₂) n*K n =
+      ∑ z∈box X with z.1*z.2=n,F z := by
+    rw [ArithmeticFunction.mul_apply,factor_box hn,sum_mul]
+    exact sum_congr rfl fun z hz => by dsimp only [F];rw [(mem_filter.mp hz).2]
+  rw [sum_congr rfl hh,sum_fiberwise_eq_sum_filter,box,sum_filter,sum_product]
+  refine sum_congr rfl fun d hd => ?_
+  rw [← factor_slice hd,sum_filter]
+
+def tot (f : AF) (X : ℕ) := ∑ n∈Icc 1 X,f n
+def avg (f : AF) (X : ℕ) := ∑ n∈Icc 1 X,f n/(n:ℝ)
+
+theorem tot_conv (f₁ f₂ : AF) (X : ℕ) :
+    tot (f₁*f₂) X = ∑ d∈Icc 1 X,f₁ d*tot f₂ (X/d) := by
+  simpa only [tot,mul_one,mul_sum] using conv_sum f₁ f₂ (fun _ => 1) X
+
+theorem avg_conv (f₁ f₂ : AF) (X : ℕ) :
+    avg (f₁*f₂) X = ∑ d∈Icc 1 X,(f₁ d/d)*avg f₂ (X/d) := by
+  unfold avg
+  have hh := conv_sum f₁ f₂ (fun n => 1/(n:ℝ)) X
+  simp only [mul_one_div] at hh
+  rw [hh]
+  apply sum_congr rfl
+  intro d _
+  rw [mul_sum]
+  exact sum_congr rfl fun i _ => by push_cast;ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem tot_next (f : AF) (n : ℕ) : tot f (n+1) = tot f n + f (n+1) := by
+  rw [tot,tot,sum_Icc_succ_top (by omega)]
+
+theorem avg_next (f : AF) (n : ℕ) : avg f (n+1) = avg f n + f (n+1)/↑(n+1:ℕ) := by
+  rw [avg,avg,sum_Icc_succ_top (by omega)]
+
+theorem tot_sign (n : ℕ) :
+    tot signOdd n = if n%4=1 ∨ n%4=2 then 1 else 0 := by
+  induction n with
+  | zero => simp [tot]
+  | succ n ih =>
+    rw [tot_next,ih,sign_res]
+    split_ifs <;> first | omega | norm_num
+
+theorem tot_sign_nn (n : ℕ) : 0≤tot signOdd n := by rw [tot_sign];split <;> norm_num
+
+theorem tot_odd (n : ℕ) : tot oddId n=↑((n+1)/2:ℕ) := by
+  induction n with
+  | zero => simp [tot]
+  | succ n ih =>
+    rw [tot_next,ih,odd_apply]
+    split
+    · exact_mod_cast (show (n+1)/2+1=(n+1+1)/2 by omega)
+    rw [add_zero]
+    exact_mod_cast (show (n+1)/2=(n+1+1)/2 by omega)
+
+theorem avg_sign_step (hn : 3≤n) :
+    2/3 + tot signOdd n/n ≤ avg signOdd n := by
+  induction n,hn using Nat.le_induction with
+  | base =>
+    norm_num [show (3:ℕ)=((0+1)+1)+1 by decide,avg_next,tot_sign,sign_res,show avg signOdd 0=0 by simp [avg]]
+  | succ n hn ih =>
+    rw [tot_next,avg_next,add_div,← add_assoc]
+    apply add_le_add_left _ _
+    apply le_trans _ ih
+    exact add_le_add_right (div_le_div_of_nonneg_left (tot_sign_nn n) (by positivity)
+      (by exact_mod_cast Nat.le_succ n)) _
+
+theorem avg_sign_low (hn : 0<n) : 2/3≤avg signOdd n := by
+  rcases le_or_gt 3 n with h|h
+  · exact le_trans (le_add_of_nonneg_right (div_nonneg (tot_sign_nn n) (by positivity)))
+      (avg_sign_step h)
+  interval_cases n <;> norm_num [avg,sign_res,Finset.sum_Icc_succ_top]
+
+theorem avg_sign_nn (n : ℕ) : 0≤avg signOdd n := by
+  rcases Nat.eq_zero_or_pos n with h|h
+  · simp [h,avg]
+  exact (by norm_num : (0:ℝ)≤2/3).trans (avg_sign_low h)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem plus_cut (X : ℕ) : tot plus X ≤ tot oddId X + tot plus (X/3) := by
+  have he : (Icc 1 X).filter (fun d => d≤X/3) = Icc 1 (X/3) := by
+    ext d
+    rw [mem_filter,mem_Icc,mem_Icc]
+    omega
+  rw [← plus_sign,tot_conv,tot,tot,← he,sum_filter,← sum_add_distrib]
+  refine sum_le_sum fun d hd => ?_
+  have hp := plus_nn d
+  obtain ⟨h₁,h₂⟩ := mem_Icc.mp hd
+  split
+  · exact le_add_of_nonneg_left (mul_nonneg hp (tot_sign_nn _))
+  next h =>
+    have ha : 0<X/d := Nat.div_pos h₂ h₁
+    have hb : X/d<3 := by rw [Nat.div_lt_iff_lt_mul h₁];omega
+    rw [tot_sign,if_pos (by omega),mul_one,add_zero]
+
+theorem plus_bound (X : ℕ) : tot plus X ≤ X := by
+  induction X using Nat.strong_induction_on with
+  | h X ih =>
+    rcases Nat.eq_zero_or_pos X with h|h
+    · simp [h,tot]
+    apply (plus_cut X).trans
+    rw [tot_odd]
+    apply (add_le_add le_rfl (ih (X/3) (by omega))).trans
+    exact_mod_cast (show (X+1)/2 + X/3 ≤ X by omega)
+
+theorem two_avg (hn : 4≤n) : 7/6 ≤ avg (dyad*signOdd) n := by
+  have hs : ({1,2,4} : Finset ℕ) ⊆ Icc 1 n := by
+    intro i hi
+    simp at hi
+    rw [mem_Icc];omega
+  rw [avg_conv]
+  apply le_trans _ (sum_le_sum_of_subset_of_nonneg
+    (f:=fun d : ℕ => dyad d/d * avg signOdd (n/d)) hs
+    (fun d _ _ => mul_nonneg (div_nonneg (dyad_nn d) (by positivity)) (avg_sign_nn _)))
+  have h₁ := dyad_mult.1
+  have h₂ : dyad 2=1 := by simpa using dyad_pow Nat.prime_two (by decide : 0<1)
+  have h₄ : dyad 4=1 := by simpa using dyad_pow Nat.prime_two (by decide : 0<2)
+  norm_num [h₁,h₂,h₄]
+  linarith [avg_sign_low (show 0<n by omega),avg_sign_low (show 0<n/2 by omega),
+    avg_sign_low (show 0<n/4 by omega)]
+
+theorem base_lower (hn : 3≤n) : 7/6 ≤ avg (base*allId) n := by
+  rw [base_all]
+  rcases eq_or_lt_of_le hn with h|h
+  · subst n
+    have h₁ := dyad_mult.1
+    have h₂ : dyad 2=1 := by simpa using dyad_pow Nat.prime_two (by decide : 0<1)
+    have h₃ : dyad 3=0 := by simpa using dyad_pow Nat.prime_three (by decide : 0<1)
+    rw [avg_conv]
+    norm_num [sum_Icc_succ_top,h₁,h₂,h₃,avg,sign_res]
+  exact two_avg h
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+def kernel (X d : ℕ) := log (X:ℝ) - log (d:ℝ) + eulerMascheroniConstant
+def baseline (X e : ℕ) := ∑ d∈Icc 1 (X/e), (base d/d) * kernel X (e*d)
+
+theorem kernel_error (hx : 0<X) (he : 0<e) (hd : 0<d) :
+    |(base d/d) * avg allId (X/e/d) - (base d/d) * kernel X (e*d)| ≤
+      plus d*e/X := by
+  have hh (Y : ℕ) : avg allId Y = Uniform.harm Y := by
+    rw [Uniform.harm_eq,avg]
+    exact sum_congr rfl fun i hi => by rw [all_apply (mem_Icc.mp hi).1]
+  rw [hh,Nat.div_div_eq_div_mul,← mul_sub,abs_mul,abs_div,Nat.abs_cast,base_abs,kernel,← sub_sub]
+  apply (mul_le_mul_of_nonneg_left (Uniform.harm_one hx (Nat.mul_pos he hd))
+    (div_nonneg (plus_nn d) (Nat.cast_nonneg _))).trans_eq
+  push_cast;field_simp
+
+theorem base_log_diff (hx : 0<X) (he : 0<e) :
+    |avg (base*allId) (X/e)-baseline X e| ≤ 1 := by
+  rw [avg_conv,baseline,← sum_sub_distrib]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply (sum_le_sum fun d hd => kernel_error hx he (mem_Icc.mp hd).1).trans
+  rw [← sum_div,← sum_mul,div_le_iff₀ (by positivity),one_mul]
+  apply (mul_le_mul_of_nonneg_right (plus_bound (X/e)) (Nat.cast_nonneg e)).trans
+  exact_mod_cast Nat.div_mul_le_self X e
+
+theorem baseline_low (he : 0<e) (hl : e≤X) : 1/6 ≤ baseline X e := by
+  have hx := he.trans_le hl
+  have ha := Nat.div_pos hl he
+  by_cases h : 3≤X/e
+  · linarith only [base_lower h,(abs_le.mp (base_log_diff hx he)).2]
+  have hb : base 2=0 := by simpa using base_pow Nat.prime_two (by decide : 0<1)
+  have hk : 1/6 ≤ kernel X e := by
+    have hm := log_le_log (show (0:ℝ)<e by positivity) (Nat.cast_le.mpr hl)
+    unfold kernel
+    linarith [Real.one_half_lt_eulerMascheroniConstant]
+  rcases (show X/e=1 ∨ X/e=2 by omega) with hh|hh <;>
+    norm_num [baseline,hh,sum_Icc_succ_top,base_mult.1,hb] <;> exact hk
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+def forecast (f : AF) (X : ℕ) := ∑ d∈Icc 1 X,f d/d*kernel X d
+
+theorem baseline_conv (f : AF) (X : ℕ) :
+    forecast f X = ∑ e∈Icc 1 X, (f*plus) e/e * baseline X e := by
+  have hh := conv_sum (f*plus) base (fun n => kernel X n/n) X
+  rw [mul_assoc,mul_comm plus base,base_inv,mul_one] at hh
+  unfold forecast
+  refine Eq.trans ?_ (hh.trans ?_)
+  · exact sum_congr rfl fun d _ => by ring
+  apply sum_congr rfl
+  intro e _
+  rw [baseline,mul_sum]
+  exact sum_congr rfl fun d _ => by push_cast;ring
+
+theorem forecast_positive (hf : f.IsMultiplicative) (hx : 0<X)
+    (hn : ∀ p k : ℕ, p.Prime → 0<k → 0≤(f*plus) (p^k)) :
+    1/6 ≤ forecast f X := by
+  have hm := hf.mul plus_mult
+  rw [baseline_conv]
+  have hh (e) (he : e∈Icc 1 X) : 0≤(f*plus) e/e * baseline X e := by
+    obtain ⟨hp,hl⟩ := mem_Icc.mp he
+    exact mul_nonneg (div_nonneg (af_nonneg hm hn _) (Nat.cast_nonneg _))
+      ((by norm_num : (0:ℝ)≤1/6).trans (baseline_low hp hl))
+  apply le_trans _ (single_le_sum hh (mem_Icc.mpr ⟨le_rfl,hx⟩))
+  rw [hm.1,Nat.cast_one,div_one,one_mul]
+  exact baseline_low (by decide) hx
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+def adjust (n p : ℕ) := p%4=3 ∧ p^2∣8*n+1
+def cutCoeff (k : ℕ) : ℝ := if k=1 then -2 else if k=2 then 1 else 0
+def weight (n : ℕ) := makeAF fun p k => if adjust n p then cutCoeff k else signOdd p^k
+
+theorem wt_mult (n : ℕ) : (weight n).IsMultiplicative := af_mult _
+theorem wt_apply (hp : p.Prime) (hk : 0<k) (n : ℕ) :
+    weight n (p^k) = if adjust n p then cutCoeff k else signOdd p^k :=
+  af_pow hp hk _
+
+def rated (n : ℕ) : AF :=
+    ⟨fun d => weight n d * (blocked n d).card,by simp⟩
+
+theorem rated_apply (n d : ℕ) : rated n d=weight n d*(blocked n d).card := rfl
+
+theorem rated_mult (n : ℕ) : (rated n).IsMultiplicative := by
+  rw [ArithmeticFunction.IsMultiplicative.iff_ne_zero]
+  refine ⟨by rw [rated_apply,(wt_mult n).1,Local.blocked_one,Nat.cast_one,mul_one],?_⟩
+  intro d e hd he hc
+  rw [rated_apply,rated_apply,rated_apply,(wt_mult n).map_mul_of_coprime hc,
+    Local.blocked_mul (Nat.pos_of_ne_zero hd) (Nat.pos_of_ne_zero he) hc,Nat.cast_mul]
+  ring
+
+theorem roots_simple (hp : p.Prime) (ho : p≠2) (hm : ¬p∣8*n+1) (k : ℕ) :
+    (blocked n (p^(k+1))).card = (blocked n p).card := by
+  induction k with
+  | zero => rw [pow_one]
+  | succ k ih =>
+    rw [pow_succ _ (k+1),← ih]
+    have ht := Wide.root_sum (f:=fun _ => (1:ℂ)) (fun _ _ _ => rfl)
+      (fun _ hx => Wide.children_simple hp ho (dvd_pow_self p (Nat.succ_ne_zero k)) hm hx)
+    simpa using ht
+
+theorem roots_bad (hp : p.Prime) (ho : p≠2) (hm : p∣8*n+1) :
+    blocked n p={0} := by
+  ext x
+  rw [blocked,mem_filter,mem_range,mem_singleton]
+  constructor
+  · rintro ⟨hx,he⟩
+    have hd := Wide.root_zero hp ho (dvd_refl _) hm he
+    exact Nat.eq_zero_of_dvd_of_lt hd hx
+  rintro rfl
+  refine ⟨hp.pos,?_⟩
+  rw [zero_pow (by decide : 4≠0),mul_zero]
+  exact (Nat.modEq_zero_iff_dvd.mpr hm).symm
+
+theorem roots_once (hp : p.Prime) (ho : p≠2) (hm : p∣8*n+1) (h₂ : ¬p^2∣8*n+1) (k : ℕ) :
+    blocked n (p^(k+2)) = ∅ := by
+  apply eq_empty_of_forall_notMem
+  intro x hx
+  have he := (mem_filter.mp hx).2
+  have hd := Wide.root_zero hp ho (dvd_pow_self _ (by omega)) hm he
+  have hq := pow_dvd_pow p (show 2≤k+2 by omega)
+  exact h₂ ((he.dvd_iff hq).mp (dvd_mul_of_dvd_right
+    ((pow_dvd_pow p (by decide : 2≤4)).trans (pow_dvd_pow_of_dvd hd 4)) _))
+
+theorem roots_square (hp : p.Prime) (ho : p≠2) (hm : p^2∣8*n+1) :
+    (blocked n (p^2)).card = p := by
+  have he : p∣8*n+1 := (dvd_pow_self _ (by decide : 2≠0)).trans hm
+  have hh (x) (hx : x∈blocked n p) : (Wide.children n p p x).card=p := by
+    rw [roots_bad hp ho he,mem_singleton] at hx
+    subst x
+    rw [Wide.children,filter_true_of_mem,card_range]
+    intro i _
+    have hd : p^2∣8*(0+p*i)^4 := dvd_mul_of_dvd_right
+      ((pow_dvd_pow p (by decide : 2≤4)).trans (pow_dvd_pow_of_dvd
+        (show p∣0+p*i by simp) 4)) _
+    rw [sq] at hm hd
+    exact (Nat.modEq_zero_iff_dvd.mpr hd).trans (Nat.modEq_zero_iff_dvd.mpr hm).symm
+  have ht := Wide.root_sum (f:=fun _ => (1:ℂ)) (fun _ _ _ => rfl) hh
+  simpa [sq,roots_bad hp ho he] using ht
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem rated_regular (hp : p.Prime) (ho : p%4≠3) (n : ℕ) (hk : 0<k) :
+    0≤(rated n*plus) (p^k) := by
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
+  rw [conv_const hp plus_mult.1 (fun i hi => plus_pow hp hi),if_neg ho,zero_mul,add_zero,
+    rated_apply,wt_apply hp hk,if_neg (fun h => ho h.1)]
+  have he : 0 ≤ signOdd p := by rw [sign_res,if_neg ho];split <;> norm_num
+  exact mul_nonneg (pow_nonneg he _) (Nat.cast_nonneg _)
+
+theorem rated_red (hp : p.Prime) (ho : p%4=3) (n k : ℕ) :
+    (rated n*plus) (p^(k+1)) =
+      rated n (p^(k+1))+2*∑ j∈range (k+1), rated n (p^j) := by
+  rw [conv_const hp plus_mult.1 (fun i hi => plus_pow hp hi),if_pos ho]
+
+theorem rated_red_next (hp : p.Prime) (ho : p%4=3) (n k : ℕ) :
+    (rated n*plus) (p^(k+2)) =
+      (rated n*plus) (p^(k+1)) + (rated n (p^(k+2))+rated n (p^(k+1))) := by
+  rw [rated_red hp ho,rated_red hp ho,sum_range_succ _ (k+1)]
+  ring
+
+theorem rated_first (hp : p.Prime) (ho : p%4=3) (n : ℕ) :
+    (rated n*plus) (p^(0+1)) = rated n (p^1)+2 := by
+  rw [rated_red hp ho,sum_range_one,pow_zero,(rated_mult n).1,mul_one]
+
+theorem rated_simple (hp : p.Prime) (ho : p%4=3) (hm : ¬p∣8*n+1) (k : ℕ) :
+    rated n (p^(k+1)) = (-1:ℝ)^(k+1)*(blocked n p).card := by
+  have ha : ¬adjust n p := fun h => hm ((dvd_pow_self _ (by decide : 2≠0)).trans h.2)
+  rw [rated_apply,wt_apply hp (Nat.succ_pos _),if_neg ha,sign_res,if_neg (by omega),
+    if_pos ho,roots_simple hp (by omega) hm]
+
+theorem simple_plus (hp : p.Prime) (ho : p%4=3) (hm : ¬p∣8*n+1) (k : ℕ) :
+    (rated n*plus) (p^(k+1)) = 2-(blocked n p).card := by
+  induction k with
+  | zero => rw [rated_first hp ho,rated_simple hp ho hm 0];ring
+  | succ k ih =>
+    rw [rated_red_next hp ho,ih,rated_simple hp ho hm (k+1),rated_simple hp ho hm k,
+      pow_succ _ (k+1)]
+    ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem rated_bad_one (hp : p.Prime) (ho : p%4=3) (hm : p∣8*n+1) :
+    rated n (p^1) = if adjust n p then -2 else -1 := by
+  rw [rated_apply,wt_apply hp (by decide : 0<1),pow_one,pow_one,roots_bad hp (by omega) hm,card_singleton,
+    Nat.cast_one,mul_one,cutCoeff,if_pos rfl,sign_res,if_neg (by omega : p%4≠1),if_pos ho]
+
+theorem rated_bad_two (hp : p.Prime) (ho : p%4=3) (hm : p∣8*n+1) :
+    rated n (p^2) = if adjust n p then (p:ℝ) else 0 := by
+  rw [rated_apply,wt_apply hp (by decide : 0<2)]
+  split
+  next h =>
+    rw [roots_square hp (by omega) h.2]
+    norm_num [cutCoeff]
+  next h =>
+    have ht : ¬p^2∣8*n+1 := fun h' => h ⟨ho,h'⟩
+    rw [roots_once hp (by omega) hm ht 0,card_empty,Nat.cast_zero,mul_zero]
+
+theorem rated_bad_last (hp : p.Prime) (ho : p%4=3) (hm : p∣8*n+1) (j : ℕ) :
+    rated n (p^(j+3))=0 := by
+  rw [rated_apply,wt_apply hp (by omega : 0<j+3)]
+  split
+  · rw [cutCoeff,if_neg (by omega),if_neg (by omega),zero_mul]
+  next h =>
+    have ht : ¬p^2∣8*n+1 := fun h' => h ⟨ho,h'⟩
+    rw [roots_once hp (by omega) hm ht (j+1),card_empty,Nat.cast_zero,mul_zero]
+
+theorem bad_plus (hp : p.Prime) (ho : p%4=3) (hm : p∣8*n+1) (k : ℕ) :
+    0≤(rated n*plus) (p^(k+1)) := by
+  induction k with
+  | zero =>
+    rw [rated_first hp ho,rated_bad_one hp ho hm]
+    split <;> norm_num
+  | succ k ih =>
+    rw [rated_red_next hp ho]
+    cases k with
+    | zero =>
+      rw [rated_first hp ho,rated_bad_one hp ho hm,
+        rated_bad_two hp ho hm]
+      have hh : (2:ℝ)≤p := by exact_mod_cast hp.two_le
+      split <;> linarith
+    | succ k =>
+      rw [rated_bad_last hp ho hm,zero_add]
+      apply add_nonneg ih
+      cases k with
+      | zero => rw [rated_bad_two hp ho hm];split <;> positivity
+      | succ k => rw [rated_bad_last hp ho hm]
+
+theorem local_positive (n p k : ℕ) (hp : p.Prime) (hk : 0<k) :
+    0≤(rated n*plus) (p^k) := by
+  by_cases ho : p%4=3
+  · obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
+    by_cases hm : p∣8*n+1
+    · exact bad_plus hp ho hm j
+    rw [simple_plus hp ho hm]
+    exact sub_nonneg.mpr (by exact_mod_cast SplitSieve.bad_roots hp ho n)
+  exact rated_regular hp ho n hk
+
+theorem uniform_forecast (n : ℕ) (hx : 0<X) : 1/6≤forecast (rated n) X :=
+  forecast_positive (rated_mult n) hx (local_positive n)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+def clear (n R : ℕ) := ∀ p : ℕ, p.Prime → p∣R → ¬adjust n p
+
+def score (n X R : ℕ) := ∑ d∈R.divisors,weight n d*kernel X d
+
+theorem clear.wt (hc : clear n R) (hd : d∣R) : weight n d = signOdd d := by
+  by_cases h : d=0
+  · simp [h]
+  rw [(wt_mult n).multiplicative_factorization _ h,
+    sign_mult.multiplicative_factorization _ h,Finsupp.prod,Finsupp.prod]
+  refine prod_congr rfl fun p hp => ?_
+  have hv := Nat.mem_primeFactors.mp hp
+  rw [wt_apply hv.1 (Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hp)),
+    if_neg (hc p hv.1 (hv.2.1.trans hd)),sign_pow]
+
+theorem clear.score_eq (hc : clear n R) (hR : R%8=1) (X : ℕ) :
+    score n X R = (sigma 1 R:ℝ)*(log X+eulerMascheroniConstant-log R/2) := by
+  have h : 0<R := by omega
+  have he (d : ℕ) (hd : d ∈ R.divisors) : R/d ∈ R.divisors :=
+    Nat.mem_divisors.mpr ⟨Nat.div_dvd_of_dvd (Nat.mem_divisors.mp hd).1,h.ne'⟩
+  have hv (d : ℕ) (hd : d ∈ R.divisors) : R/(R/d) = d :=
+    Nat.div_div_self (Nat.mem_divisors.mp hd).1 h.ne'
+  let f (d : ℕ) := weight n d*kernel X d
+  have hh : score n X R = ∑ d∈R.divisors,f (R/d) := by
+    refine sum_bij' (fun d _ => R/d) (fun d _ => R/d) he he hv hv ?_
+    intro d hd
+    rw [hv d hd]
+  apply mul_left_cancel₀ (by norm_num : (2:ℝ)≠0)
+  rw [two_mul]
+  conv_lhs => rhs;rw [hh]
+  rw [score,← sum_add_distrib,sigma,Int.cast_sum,sum_mul,mul_sum]
+  apply sum_congr rfl
+  intro d hd
+  have hd' := (Nat.mem_divisors.mp hd).1
+  have ho : R%2=1 := by omega
+  have hp := Nat.pos_of_dvd_of_pos hd' h
+  have hq := Nat.pos_of_dvd_of_pos (Nat.div_dvd_of_dvd hd') h
+  have hs : log (R:ℝ) = log (d:ℝ)+log (↑(R/d:ℕ):ℝ) := by
+    rw [← log_mul (by positivity) (by positivity),← Nat.cast_mul,Nat.mul_div_cancel' hd']
+  dsimp only [f,kernel]
+  rw [hc.wt hd',hc.wt (Nat.div_dvd_of_dvd hd'),sign_apply,sign_apply,
+    if_pos (odd_dvd ho hd'),if_pos (odd_dvd ho (Nat.div_dvd_of_dvd hd')),
+    Straight.complement_chi hR hd',hs]
+  ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem second_difference (hp : p.Prime) (hd : 0<d) (X : ℕ) :
+    kernel X d - 2*kernel X (p*d)+kernel X (p^2*d) = 0 := by
+  have ht := hp.pos
+  unfold kernel
+  rw [Nat.cast_mul,Nat.cast_mul,Nat.cast_pow,log_mul (by positivity) (by positivity),
+    log_mul (by positivity) (by positivity),Real.log_pow]
+  push_cast
+  ring
+
+theorem adjust_column (hp : p.Prime) (ha : adjust n p) (hd : 0<d) (hc : p.Coprime d)
+    (hk : 2≤k) (X : ℕ) :
+    ∑ j∈range (k+1), weight n (p^j*d)*kernel X (p^j*d)=0 := by
+  induction k,hk using Nat.le_induction with
+  | base =>
+    rw [sum_range_succ,sum_range_succ,sum_range_one,pow_zero,one_mul,
+      (wt_mult n).map_mul_of_coprime (hc.pow_left 1),
+      (wt_mult n).map_mul_of_coprime (hc.pow_left 2),wt_apply hp (by decide : 0<1),
+      wt_apply hp (by decide : 0<2),if_pos ha,if_pos ha]
+    norm_num [cutCoeff]
+    linear_combination weight n d * second_difference hp hd X
+  | succ k hk ih =>
+    rw [sum_range_succ,ih,(wt_mult n).map_mul_of_coprime (hc.pow_left _),
+      wt_apply hp (Nat.succ_pos _),if_pos ha,cutCoeff,if_neg (by omega),if_neg (by omega)]
+    ring
+
+theorem score_zero (hp : p.Prime) (ha : adjust n p) (hd : p^2∣R) (hr : 0<R) (X : ℕ) :
+    score n X R=0 := by
+  let k := R.factorization p
+  let m := R/p^k
+  have hk : 2≤k := (hp.pow_dvd_iff_le_factorization hr.ne').mp hd
+  have hc : p.Coprime m := Nat.coprime_ordCompl hp hr.ne'
+  have he : p^k*m=R := Nat.ordProj_mul_ordCompl_eq_self R p
+  have hm : 0 < m := Nat.pos_of_mul_pos_left (he.symm ▸ hr : 0<p^k*m)
+  rw [score,← he,Local.divisor_product (hc.pow_left k),sum_comm]
+  apply sum_eq_zero
+  intro d hd
+  rw [Nat.sum_divisors_prime_pow hp]
+  have h := (Nat.mem_divisors.mp hd).1
+  exact adjust_column hp ha (Nat.pos_of_dvd_of_pos h hm) (hc.of_dvd_right h) hk X
+
+theorem common_square (hp : p.Prime) (ha : adjust n p) (h : p∣R)
+    (he : R+8*x^4=8*n+1) : p^2∣R := by
+  have h₂ : p≠2 := by have := ha.1;omega
+  have hm : p∣8*n+1 := (dvd_pow_self _ (by decide : 2≠0)).trans ha.2
+  have hv : 8*x^4 ≡ 8*n+1 [MOD p] := by
+    rw [← he]
+    simpa using ((Nat.modEq_zero_iff_dvd.mpr h).symm.add_right (8*x^4))
+  have hx := Wide.root_zero hp h₂ (dvd_refl _) hm hv
+  have h₁ : p^2∣8*x^4 := dvd_mul_of_dvd_right
+    ((pow_dvd_pow p (by decide : 2≤4)).trans (pow_dvd_pow_of_dvd hx 4)) _
+  exact (Nat.dvd_add_iff_left h₁).mpr (by rw [he]; exact ha.2)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+open Wide (height)
+open Window (norms budget)
+open OMA.S_oeis_a262954 (a)
+
+theorem score_le (hx : x^4<n) (hl : 8*n+1≤X) :
+    |score n X (res n x)| ≤ |norms n x 1 0| * (log X+eulerMascheroniConstant) := by
+  have he : res n x+8*x^4=8*n+1 := by unfold res;omega
+  have hr : res n x%8=1 := by unfold res;omega
+  have hp : 1≤res n x := by omega
+  have hh : 0≤ log (res n x:ℝ) := log_nonneg (by exact_mod_cast hp)
+  have ht : log (res n x:ℝ)≤ log X := log_le_log (by positivity)
+    (by exact_mod_cast (show res n x≤X by omega))
+  have hg := Uniform.gamma_range.1
+  by_cases hc : clear n (res n x)
+  · rw [hc.score_eq hr,norms,one_mul,zero_mul,add_zero,abs_mul,
+      abs_of_nonneg (by linarith : 0≤ log X+eulerMascheroniConstant-log (res n x:ℝ)/2)]
+    exact mul_le_mul_of_nonneg_left (sub_le_self _ (by positivity)) (abs_nonneg _)
+  unfold clear at hc
+  push Not at hc
+  obtain ⟨p,hp',hd,ha⟩ := hc
+  rw [score_zero hp' ha (common_square hp' ha hd he) hp,abs_zero]
+  exact mul_nonneg (abs_nonneg _) (by linarith)
+
+theorem score_total (hn : 40000000<n) (hl : 8*n+1≤X) :
+    ∑ x∈range (height n), |score n X (res n x)| ≤
+    budget n * (log X+eulerMascheroniConstant) := by
+  apply (sum_le_sum (fun x hx => score_le ((Wide.setup hn).lt (mem_range.mp hx)) hl)).trans
+  rw [← sum_mul]
+  exact mul_le_mul_of_nonneg_right
+    (Window.oriented.all_norms (by norm_num [Window.oriented] : Window.oriented 1 0) hn)
+    (add_nonneg (log_nonneg (by exact_mod_cast (by omega : 1≤X))) Uniform.gamma_range.1)
+
+def actual (n X : ℕ) := ∑ x∈range (height n), score n X (res n x)
+def shortfall (n X : ℕ) := height n * forecast (rated n) X - actual n X
+
+theorem shortfall_le (hn : 40000000<n) (hl : 8*n+1≤X) :
+    height n / (6:ℝ) - budget n * (log X+eulerMascheroniConstant) ≤ shortfall n X := by
+  unfold shortfall
+  apply sub_le_sub
+  · rw [div_eq_mul_one_div]
+    exact mul_le_mul_of_nonneg_left (uniform_forecast n (by omega)) (Nat.cast_nonneg _)
+  exact ((le_abs_self _).trans (abs_sum_le_sum_abs ..)).trans (score_total hn hl)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+open SplitSieve (point)
+open OMA.S_oeis_a262954 (P)
+variable {S : Finset ℕ}
+
+def emptyLine (n b L : ℕ) := ∀ i<L, ¬∃ y, OMA.S_oeis_a262954.P n (point n (b+i)) y
+
+theorem empty_half (hf : ¬GoalAt n) (L : ℕ) :
+    emptyLine n 0 L ∨ emptyLine n L L := by
+  by_cases h : emptyLine n 0 L
+  · exact .inl h
+  unfold emptyLine at h
+  push Not at h
+  obtain ⟨i,hi,y,hy⟩ := h
+  right
+  rintro j hj ⟨z,hz⟩
+  exact hf (ofTwo hy hz (.inl (by unfold point;omega)))
+
+theorem empty_score (hf : ¬GoalAt n) (hn : (2*H)^4≤n) (hh : b+L≤H)
+    (he : emptyLine n b L) (hi : i<L) (X : ℕ) :
+    score n X (res n (point n (b+i))) = 0 := by
+  have hu : b+i<H := by omega
+  have hs := MainWeight.miss_zero hf hn hu (he i hi)
+  let m := res n (point n (b+i))
+  have hm : m+8*point n (b+i)^4=8*n+1 := by
+    have hx : point n (b+i)^4<n := (phase_spec hn hu).1
+    unfold m res;omega
+  have h₀ : m%8=1 := by unfold m res;omega
+  change score n X m=0
+  by_cases hc : clear n m
+  · change sigma 1 m=0 at hs
+    rw [hc.score_eq h₀,hs,Int.cast_zero,zero_mul]
+  unfold clear at hc
+  push Not at hc
+  obtain ⟨p,hp,hd,ha⟩ := hc
+  exact score_zero hp ha (common_square hp ha hd hm) (by omega) X
+
+def hits (n d b L : ℕ) :=
+    (range L).filter fun i => point n (b+i)%d ∈ blocked n d
+
+theorem score_hits (hn : (2*H)^4≤n) (hh : b+L≤H) (hx : 8*n+1≤X) :
+    ∑ i∈range L,score n X (res n (point n (b+i))) =
+    ∑ d∈Icc 1 X,(hits n d b L).card * (weight n d*kernel X d) := by
+  have he (i) (hi : i∈range L) :
+      (res n (point n (b+i))).divisors =
+      (Icc 1 X).filter (fun d => point n (b+i)%d ∈ blocked n d) := by
+    have hu : b+i<H := by have := mem_range.mp hi;omega
+    have ht : point n (b+i)^4<n := (phase_spec hn hu).1
+    have hm : 0<res n (point n (b+i)) := by unfold res;omega
+    have hl : res n (point n (b+i))≤X := by unfold res;omega
+    ext d
+    rw [Nat.mem_divisors,mem_filter,mem_Icc]
+    by_cases hd : 0<d
+    · rw [Straight.block_iff hd ht]
+      exact ⟨fun h => ⟨⟨hd,(Nat.le_of_dvd hm h.1).trans hl⟩,h.1⟩,fun h => ⟨h.2,hm.ne'⟩⟩
+    exact ⟨fun h => (hd (Nat.pos_of_dvd_of_pos h.1 hm)).elim,fun h => (hd h.1.1).elim⟩
+  unfold score
+  have eq (i) (hi : i∈range L) := congrArg (fun s : Finset ℕ => ∑ d∈s, weight n d*kernel X d) (he i hi)
+  rw [sum_congr rfl eq]
+  simp only [sum_filter]
+  rw [sum_comm]
+  apply sum_congr rfl
+  intro d hd
+  rw [← sum_filter,sum_const,nsmul_eq_mul]
+  rfl
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+def centered (n X b L : ℕ) :=
+    ∑ d∈Icc 1 X, (weight n d*kernel X d) *
+        ((hits n d b L).card - (L:ℝ)*(blocked n d).card/d)
+
+theorem centered_eq (hn : (2*H)^4≤n) (hh : b+L≤H) (hx : 8*n+1≤X) :
+    centered n X b L =
+    (∑ i∈range L, score n X (res n (point n (b+i)))) - L*forecast (rated n) X := by
+  rw [score_hits hn hh hx,forecast,mul_sum,← sum_sub_distrib]
+  exact sum_congr rfl fun d _ => by rw [rated_apply];ring
+
+theorem empty_centered (hf : ¬GoalAt n) (hn : (2*H)^4≤n) (hh : b+L≤H) (hx : 8*n+1≤X)
+    (he : emptyLine n b L) : centered n X b L ≤ -(L:ℝ)/6 := by
+  rw [centered_eq hn hh hx,sum_eq_zero (fun i hi => empty_score hf hn hh he (mem_range.mp hi) X),
+    zero_sub,neg_div,neg_le_neg_iff,div_eq_mul_one_div]
+  exact mul_le_mul_of_nonneg_left (uniform_forecast n (by omega)) (Nat.cast_nonneg _)
+
+theorem shortfall_required (hf : ¬GoalAt n) (hn : (4*L)^4≤n) :
+    ∃ b, (b=0 ∨ b=L) ∧ ∀ X : ℕ, 8*n+1≤X → centered n X b L ≤ -(L:ℝ)/6 := by
+  have hh : (2*(2*L))^4≤n := by rw [show 2*(2*L)=4*L by omega]; exact hn
+  rcases empty_half hf L with h|h
+  · exact ⟨0,.inl rfl,fun _ hx => empty_centered hf hh (by omega) hx h⟩
+  exact ⟨L,.inr rfl,fun _ hx => empty_centered hf hh (by omega) hx h⟩
+
+theorem goal_of_centered (hn : (4*L)^4≤n)
+    (h : ∀ b, (b=0 ∨ b=L) → ∃ X, 8*n+1≤X ∧ -(L:ℝ)/6 < centered n X b L) : GoalAt n := by
+  by_contra hf
+  obtain ⟨b,hb,hh⟩ := shortfall_required hf hn
+  obtain ⟨X,hx,hv⟩ := h b hb
+  exact hv.not_ge (hh X hx)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+open MainWeight (roughSet)
+open LowFreq (smear blockSum band nonzero highBand)
+
+def tax (n X d : ℕ) := weight n d*kernel X d*(chi 1 d:ℝ)
+
+def oscillation (n X b i : ℕ) : ℂ :=
+  ∑ d∈roughSet 2 X,(tax n X d:ℂ)*LowFreq.packet n 1 b d i
+
+theorem tax_packet (hd : d∈roughSet 2 X) (n b i : ℕ) :
+    (tax n X d:ℂ)*LowFreq.packet n 1 b d i =
+      (↑((weight n d*kernel X d)*((hits n d (b+i) 1).card -
+        (1:ℝ)*(blocked n d).card/d)):ℂ) := by
+  have hm : Bilinear.smooth 2 1 := fun p hp h => (hp.not_dvd_one h).elim
+  have hp := (Wide.odd_mem.mp hd).1
+  have ho := (Wide.odd_mem.mp hd).2.2
+  rw [LowFreq.packet_eq (by decide : 1<2) hm (mem_filter.mp hd).2 hp,Short.single,if_pos ho,
+    hits,tax,one_mul]
+  simp only [range_one,filter_singleton,add_zero]
+  unfold chi
+  split_ifs <;> norm_num <;> ring
+
+theorem osc_centered (n X b i : ℕ) :
+    oscillation n X b i = (centered n X (b+i) 1:ℂ) := by
+  rw [oscillation,centered,Complex.ofReal_sum]
+  apply Eq.trans (sum_congr rfl fun _ hd => tax_packet hd n b i)
+  simp only [Nat.cast_one]
+  apply sum_subset (filter_subset ..)
+  intro d hd hn
+  have ho : d%2≠1 := fun h => hn (Wide.odd_mem.mpr ⟨(mem_Icc.mp hd).1,(mem_Icc.mp hd).2,h⟩)
+  simp [hits,Window.blocked_even ho]
+
+theorem osc_empty (hf : ¬GoalAt n) (hn : (2*H)^4≤n) (hh : b+L≤H) (hx : 8*n+1≤X)
+    (he : emptyLine n b L) (hi : i<L) :
+    oscillation n X b i = -(forecast (rated n) X:ℂ) := by
+  rw [osc_centered,centered_eq hn (by omega : b+i+1≤H) hx,sum_range_one,add_zero,
+    empty_score hf hn hh he hi X]
+  simp
+
+def tones (T : ℕ → Finset ℕ) (n X b W j : ℕ) :=
+  ∑ d∈roughSet 2 X,(tax n X d:ℂ)*blockSum T n 1 b W 1 j d
+
+theorem osc_apply (n X b W j : ℕ) :
+    smear W 1 j (oscillation n X b) 0 = tones nonzero n X b W j := by
+  unfold oscillation tones
+  rw [LowFreq.smear_sum]
+  exact sum_congr rfl fun d _ => by rw [LowFreq.smear_mul,LowFreq.apply_packet]
+
+theorem tones_empty (hf : ¬GoalAt n) (hn : (2*H)^4≤n) (hh : b+L≤H) (hx : 8*n+1≤X)
+    (he : emptyLine n b L) (hw : 0<W) (hj : j*(W-1)<L) :
+    tones nonzero n X b W j = -(forecast (rated n) X:ℂ) := by
+  rw [← osc_apply]
+  exact Explicit.smear_const hw (fun _ hi => osc_empty hf hn hh hx he hi) (by omega)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+open MainWeight (roughSet)
+open LowFreq (smear blockSum band nonzero highBand)
+
+theorem weight_bound (n d : ℕ) : |weight n d| ≤ (d:ℝ) := by
+  induction d using Nat.recOnPosPrimePosCoprime with
+  | zero => simp
+  | one => simp [(wt_mult n).1]
+  | prime_pow p k hp hk =>
+    have h₂ : (2:ℝ) ≤ ↑(p^k:ℕ) := by exact_mod_cast hp.two_le.trans (Nat.le_self_pow hk.ne' p)
+    rw [Nat.cast_pow] at h₂
+    rw [wt_apply hp hk]
+    split
+    · unfold cutCoeff;split_ifs <;> norm_num <;> linarith
+    rw [sign_res];split_ifs <;> simp [abs_pow,zero_pow hk.ne'] <;> linarith
+  | coprime d e hd he hc ihd ihe =>
+    rw [(wt_mult n).map_mul_of_coprime hc,abs_mul,Nat.cast_mul]
+    exact mul_le_mul ihd ihe (abs_nonneg _) (Nat.cast_nonneg _)
+
+theorem kernel_le (hd : 0<d) (hl : d≤X) : |kernel X d|≤(X:ℝ) := by
+  have hx := hd.trans_le hl
+  have he := log_le_log (show (0:ℝ)<d by positivity) (Nat.cast_le.mpr hl)
+  have hh := log_nonneg (show 1≤(d:ℝ) by exact_mod_cast hd)
+  have ht := log_le_sub_one_of_pos (show (0:ℝ)<X by positivity)
+  obtain ⟨h₀,h₁⟩ := Uniform.gamma_range
+  rw [kernel,abs_le]
+  constructor <;> linarith
+
+theorem tax_le (hd : d∈roughSet 2 X) (n : ℕ) : |tax n X d| ≤ (X:ℝ)^2 := by
+  obtain ⟨hp,hl,_⟩ := Wide.odd_mem.mp hd
+  rw [tax,abs_mul,abs_mul,Window.amp_chi,mul_one,sq]
+  exact mul_le_mul ((weight_bound n d).trans (Nat.cast_le.mpr hl)) (kernel_le hp hl)
+    (abs_nonneg _) (Nat.cast_nonneg _)
+
+theorem tones_split (n X b W j : ℕ) :
+    tones nonzero n X b W j - tones (fun d => band d W) n X b W j =
+    tones (highBand W) n X b W j := by
+  rw [tones,tones,tones,← sum_sub_distrib]
+  refine sum_congr rfl fun d _ => ?_
+  rw [← mul_sub,blockSum,blockSum,blockSum,← mul_sub,← sum_sub_distrib]
+  have hs : band d W ⊆ nonzero d := filter_subset ..
+  simp only [highBand,sum_sdiff_eq_sub hs]
+
+theorem high_price (hw : 0<W) (n X b j : ℕ) :
+    ‖tones (highBand W) n X b W j‖ ≤ (X:ℝ)^4*(1/2)^j := by
+  apply (norm_sum_le ..).trans
+  apply le_trans (b:=∑ _d∈roughSet 2 X,(X:ℝ)^2*(X*(1/2:ℝ)^j))
+  · apply sum_le_sum
+    intro d hd
+    obtain ⟨hp,hl,_⟩ := Wide.odd_mem.mp hd
+    rw [_root_.norm_mul,Complex.norm_real,Real.norm_eq_abs]
+    apply mul_le_mul (tax_le hd _) _ (norm_nonneg _) (by positivity)
+    apply (LowFreq.high_block hw hp n 1 b 1 j).trans
+    rw [Nat.cast_one,one_mul]
+    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    exact Nat.cast_le.mpr ((card_le_card (show blocked n d ⊆ range d from filter_subset ..)).trans
+      ((card_range _).le.trans hl))
+  rw [sum_const,nsmul_eq_mul]
+  have hh : (roughSet 2 X).card≤X :=
+    (card_le_card (show roughSet 2 X ⊆ Icc 1 X from filter_subset ..)).trans (by simp)
+  apply (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hh) (by positivity)).trans_eq
+  ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+open MainWeight (roughSet)
+open LowFreq (smear blockSum band nonzero highBand)
+
+open Spectrum (bits)
+
+def rounds (n : ℕ) := 4*bits n+4
+def span (n L : ℕ) := (L-1)/rounds n + 1
+
+theorem span_ok (hl : 0<L) (n : ℕ) :
+    0 < span n L ∧ rounds n*(span n L-1)<L := by
+  rw [span,Nat.add_sub_cancel]
+  exact ⟨Nat.succ_pos _,(Nat.mul_div_le _ _).trans_lt (by omega)⟩
+
+theorem high_small (hw : 0<W) (n b : ℕ) :
+    ‖tones (highBand W) n (8*n+1) b W (rounds n)‖ ≤ 1/16 := by
+  apply (high_price hw n _ b _).trans
+  have hh : ((↑(8*n+1:ℕ)):ℝ) ≤ 2^bits n := by exact_mod_cast Majority.precision n
+  apply (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hh 4)
+    (by positivity)).trans
+  rw [rounds,mul_comm 4,pow_add,← pow_mul,div_pow,one_pow]
+  norm_num
+
+def lowPart (n b W : ℕ) := (tones (fun d => band d W) n (8*n+1) b W (rounds n)).re
+
+theorem low_empty (hf : ¬GoalAt n) (hn : (2*H)^4≤n) (hh : b+L≤H)
+    (he : emptyLine n b L) (hw : 0<W) (hj : rounds n*(W-1)<L) :
+    lowPart n b W < -(1/10:ℝ) := by
+  have hh' := tones_empty hf hn hh le_rfl he hw hj
+  have ht := high_small hw n b
+  rw [← tones_split,hh'] at ht
+  have h := (Complex.abs_re_le_norm _).trans ht
+  rw [Complex.sub_re,Complex.neg_re,Complex.ofReal_re] at h
+  unfold lowPart
+  linarith only [(abs_le.mp h).1,uniform_forecast n (show 0<8*n+1 by omega)]
+
+theorem forced_low (hf : ¬GoalAt n) (hn : (4*L)^4≤n) :
+    ∃ b, (b=0 ∨ b=L) ∧ ∀ W, 0<W → rounds n*(W-1)<L → lowPart n b W < -(1/10:ℝ) := by
+  have hh : (2*(2*L))^4≤n := by rw [show 2*(2*L)=4*L by omega]; exact hn
+  rcases empty_half hf L with h|h
+  · exact ⟨0,.inl rfl,fun _ hw hj => low_empty hf hh (by omega) h hw hj⟩
+  exact ⟨L,.inr rfl,fun _ hw hj => low_empty hf hh (by omega) h hw hj⟩
+
+theorem direct_low (hf : ¬GoalAt n) (hn : (4*L)^4≤n) (hl : 0<L) :
+    lowPart n 0 (span n L) < -(1/10:ℝ) ∨ lowPart n L (span n L) < -(1/10:ℝ) := by
+  obtain ⟨b,hb,h⟩ := forced_low hf hn
+  have hv := h _ (span_ok hl n).1 (span_ok hl n).2
+  rcases hb with hb|hb <;> rw [hb] at hv
+  · exact .inl hv
+  exact .inr hv
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem odd_count_error (hd : 0 < d) (X : ℕ) :
+    |2 * tot oddId (X/d) - X/(d:ℝ)| ≤ 1 := by
+  rw [tot_odd]
+  have h₁ : (↑(X/d:ℕ):ℝ) ≤ (X:ℝ)/d := Nat.cast_div_le
+  have h₂ := Nat.lt_floor_add_one ((X:ℝ)/d)
+  rw [Nat.floor_div_eq_div] at h₂
+  have h₃ : 2 * (↑((X/d+1)/2:ℕ):ℝ) ≤ ↑(X/d:ℕ)+1 := by
+    exact_mod_cast (show 2*((X/d+1)/2) ≤ X/d+1 by omega)
+  have h₄ : (↑(X/d:ℕ):ℝ) ≤ 2 * ↑((X/d+1)/2:ℕ) := by
+    exact_mod_cast (show X/d ≤ 2*((X/d+1)/2) by omega)
+  rw [abs_le]
+  constructor <;> linarith
+
+theorem avg_base_error (X : ℕ) :
+    |2*tot signOdd X - X*avg base X| ≤ X := by
+  rw [← base_odd,tot_conv,avg,mul_sum,mul_sum,← sum_sub_distrib]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans _ (plus_bound X)
+  refine sum_le_sum fun d hd => ?_
+  rw [show 2 * (base d * tot oddId (X/d)) - X * (base d / (d:ℝ)) =
+    base d * (2*tot oddId (X/d)-X/(d:ℝ)) by ring,abs_mul,base_abs]
+  exact mul_le_of_le_one_right (plus_nn _) (odd_count_error (mem_Icc.mp hd).1 X)
+
+theorem avg_base_bound (X : ℕ) : |avg base X| ≤ 3 := by
+  rcases Nat.eq_zero_or_pos X with h|h
+  · simp [h,avg]
+  have hl : (1:ℝ)≤X := by exact_mod_cast h
+  have ha := abs_le.mp (avg_base_error X)
+  have hh : |(X:ℝ)*avg base X|≤X*3 := by
+    rw [tot_sign] at ha
+    rw [abs_le]
+    split at ha <;> constructor <;> linarith
+  rw [abs_mul,Nat.abs_cast] at hh
+  exact le_of_mul_le_mul_left hh (by positivity)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+open A262954.Uniform (harm)
+theorem avg_odd_harm (n : ℕ) :
+    avg oddId n = harm n - harm (n/2)/2 := by
+  have he (k : ℕ) : harm (k+1) = harm k + 1/↑(k+1:ℕ) := by
+    rw [Uniform.harm_eq,Uniform.harm_eq,sum_Icc_succ_top (by omega)]
+  induction n with
+  | zero => simp [avg,harm]
+  | succ n ih =>
+    rw [avg_next,ih,he,odd_apply]
+    split
+    next h =>
+      rw [show (n+1)/2=n/2 by omega];ring
+    next h =>
+      rw [show (n+1)/2=n/2+1 by omega,he]
+      have h₁ : (↑(n+1:ℕ):ℝ)=2*↑(n/2+1:ℕ) := by exact_mod_cast (show n+1=2*(n/2+1) by omega)
+      rw [h₁];ring
+
+def cOdd := (eulerMascheroniConstant + log 2)/2
+
+theorem odd_c_bounds : 0 ≤ cOdd ∧ cOdd ≤ 1 := by
+  unfold cOdd
+  constructor <;> linarith [Uniform.gamma_range.1,Uniform.gamma_range.2,
+    log_two_lt_d9,log_two_gt_d9]
+
+def cover (n : ℕ) (t : ℝ) := (n:ℝ)≤t ∧ t≤(n:ℝ)+1
+
+theorem harm_near (hu : 0<u) (hh : cover n u) :
+    |harm n - log u - eulerMascheroniConstant| ≤ 1/u := by
+  refine abs_le.mpr ⟨?_, Uniform.harm_up hu hh.1⟩
+  have he := (eulerMascheroniConstant_lt_eulerMascheroniSeq' (n+1)).le
+  rw [eulerMascheroniSeq',if_neg (Nat.succ_ne_zero _),harmonic_succ] at he
+  push_cast at he
+  have ht := log_le_log hu hh.2
+  have hv := one_div_le_one_div_of_le hu hh.2
+  rw [one_div] at hv
+  unfold harm
+  linarith only [he,ht,hv]
+
+theorem avg_odd_near (hu : 0<u) (hh : cover n u) :
+    |avg oddId n - log u/2 - cOdd| ≤ 2/u := by
+  have ha : cover (n/2) (u/2) := by
+    have h₁ : 2*(↑(n/2:ℕ):ℝ) ≤ n := by exact_mod_cast (show 2*(n/2)≤n by omega)
+    have h₂ : (n:ℝ)+1 ≤ 2*(↑(n/2:ℕ)+1:ℝ) := by exact_mod_cast (show n+1≤2*(n/2+1) by omega)
+    constructor <;> linarith [hh.1,hh.2]
+  have h := abs_le.mp (harm_near (by positivity) ha)
+  rw [log_div hu.ne' (by norm_num),show 1/(u/2)=2/u by ring] at h
+  have h' := abs_le.mp (harm_near hu hh)
+  rw [avg_odd_harm,cOdd,abs_le]
+  rw [show 2/u=2*(1/u) by ring] at h ⊢
+  constructor <;> linarith
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+def logAvg (f : AF) (u : ℝ) :=
+  ∑ k∈Icc 1 ⌊u⌋₊, f k/k * (log u - log k)
+
+def defect (u : ℝ) := logAvg oddId u - (log u)^2/4 - cOdd*log u
+
+theorem floor_cover (hu : 0≤u) : cover ⌊u⌋₊ u :=
+  ⟨Nat.floor_le hu,(Nat.lt_floor_add_one u).le⟩
+
+theorem logAvg_cover (h : cover n u) (f : AF) :
+    logAvg f u = ∑ k∈Icc 1 n, f k/k * (log u - log k) := by
+  unfold logAvg
+  rcases lt_or_eq_of_le h.2 with he|he
+  · rw [Nat.floor_eq_iff (by linarith [h.1] : 0≤u) |>.mpr ⟨h.1,he⟩]
+  have hu : u=↑(n+1:ℕ) := by push_cast; exact he
+  rw [hu,Nat.floor_natCast,sum_Icc_succ_top (by omega),sub_self,mul_zero,add_zero]
+
+theorem logAvg_diff (h : cover n u) (h' : cover n v) (f : AF) :
+    logAvg f v-logAvg f u = avg f n*(log v-log u) := by
+  rw [logAvg_cover h,logAvg_cover h',avg,sum_mul,← sum_sub_distrib]
+  exact sum_congr rfl fun _ _ => by ring
+
+theorem logAvg_one (f : AF) : logAvg f 1=0 := by simp [logAvg]
+theorem defect_one : defect 1=0 := by simp [defect,logAvg_one]
+
+theorem log_ratio (hu : 0<u) (hv : u≤v) (hw : v≤2*u) :
+    (1/u)*(log v-log u) ≤ 2*(1/u-1/v) := by
+  have hv' := hu.trans_le hv
+  have he := log_le_sub_one_of_pos (show 0<v/u by positivity)
+  rw [log_div hv'.ne' hu.ne'] at he
+  apply (mul_le_mul_of_nonneg_left he (by positivity : 0≤1/u)).trans
+  field_simp
+  nlinarith [mul_nonneg (sub_nonneg.mpr hv) (sub_nonneg.mpr hw)]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem logarithmic_variation {F : ℝ → ℝ} (hu : 1≤u) (huv : u≤v)
+    (hb : ∀ ⦃a b : ℝ⦄ ⦃k : ℕ⦄, u≤a → a≤b → b≤v → cover k a → cover k b →
+      |F b-F a| ≤ 4*(1/a-1/b)) :
+    |F v-F u| ≤ 4*(1/u-1/v) := by
+  suffices ∀ k : ℕ, ∀ b : ℝ, u≤b → b≤v → cover k b →
+      |F b-F u| ≤ 4*(1/u-1/b) from
+    this _ v huv le_rfl (floor_cover (by linarith))
+  intro k
+  induction k with
+  | zero =>
+    intro b h₁ h₂ h₃
+    exact hb le_rfl h₁ h₂ ⟨by simp;linarith,h₁.trans h₃.2⟩ h₃
+  | succ k ih =>
+    intro b h₁ h₂ h₃
+    by_cases h : (↑(k+1:ℕ):ℝ)≤u
+    · exact hb le_rfl h₁ h₂ ⟨h,h₁.trans h₃.2⟩ h₃
+    have ha := le_of_not_ge h
+    have hc := h₃.1
+    have hf := ih _ ha (hc.trans h₂) (by constructor <;> push_cast <;> linarith)
+    have hg := hb ha hc h₂ ⟨le_rfl,by linarith⟩ h₃
+    exact (abs_sub_le _ _ _).trans (by linarith only [hf,hg])
+
+theorem defect_bound (hu : 1≤u) (hv : u≤v) :
+    |defect v-defect u| ≤ 4*(1/u-1/v) := by
+  apply logarithmic_variation hu hv
+  intro a b k h₁ h₂ _ ha hb
+  have hp : 0<a := by linarith
+  have hq := hp.trans_le h₂
+  have hh : b≤2*a := by linarith [ha.1,hb.2]
+  have hl := log_le_log hp h₂
+  have he : |avg oddId k - (log b+log a)/4 - cOdd|≤2/a := by
+    have hx := abs_le.mp (avg_odd_near hp ha)
+    have hy := abs_le.mp (avg_odd_near hq hb)
+    have hz := div_le_div_of_nonneg_left (by norm_num : (0:ℝ)≤2) hp h₂
+    rw [abs_le]
+    constructor <;> linarith
+  rw [show defect b-defect a = (avg oddId k - (log b+log a)/4 - cOdd)*(log b-log a) by
+    unfold defect;linear_combination logAvg_diff ha hb oddId,
+    abs_mul,abs_of_nonneg (sub_nonneg.mpr hl)]
+  apply (mul_le_mul_of_nonneg_right he (sub_nonneg.mpr hl)).trans
+  rw [show 2/a=2*(1/a) by ring]
+  linarith only [log_ratio hp h₂ hh]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem avg_tail (hn : 0<n) (hm : n≤ m) :
+    (avg signOdd m - avg signOdd n + (1-tot signOdd m)/m ≤ (1-tot signOdd n)/n) ∧
+    (avg signOdd n - avg signOdd m + tot signOdd m/m ≤ tot signOdd n/n) := by
+  induction m,hm using Nat.le_induction with
+  | base => simp
+  | succ m hm ih =>
+    have hmp := hn.trans_le hm
+    have hc : (m:ℝ)≤↑(m+1:ℕ) := by exact_mod_cast Nat.le_succ m
+    have ht := tot_sign_nn m
+    have ht' : 0≤1-tot signOdd m := by rw [tot_sign];split <;> norm_num
+    have h₁ := div_le_div_of_nonneg_left ht (by positivity) hc
+    have h₂ := div_le_div_of_nonneg_left ht' (by positivity) hc
+    rw [avg_next,tot_next,add_div,← sub_sub,sub_div (1-tot signOdd m)]
+    constructor <;> linarith only [ih,h₁,h₂]
+
+theorem avg_sign_tail (hn : 0<n) (hm : n≤ m) :
+    |avg signOdd m-avg signOdd n| ≤ 1/n := by
+  have he := avg_tail hn hm
+  have h (k) : 0≤tot signOdd k ∧ tot signOdd k≤1 := by
+    rw [tot_sign];split <;> norm_num
+  have ha := div_nonneg (h m).1 (Nat.cast_nonneg (α:=ℝ) m)
+  have hb := div_nonneg (sub_nonneg.mpr (h m).2) (Nat.cast_nonneg (α:=ℝ) m)
+  have hc := div_le_div_of_nonneg_right (h n).2 (Nat.cast_nonneg (α:=ℝ) n)
+  have hd := div_le_div_of_nonneg_right (sub_le_self 1 (h n).1) (Nat.cast_nonneg (α:=ℝ) n)
+  rw [abs_le]
+  constructor <;> linarith only [he,ha,hb,hc,hd]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem sign_log (hu : 1≤u) (hn : u≤n) :
+    |logAvg signOdd u-avg signOdd n*log u| ≤ 4 := by
+  let F : ℝ → ℝ := fun t => logAvg signOdd t-avg signOdd n*log t
+  have h (a b : ℝ) (k : ℕ) (h₁ : 1≤a) (h₂ : a≤b) (h₃ : b≤u)
+      (ha : cover k a) (hb : cover k b) :
+      |F b - F a| ≤ 4*(1/a-1/b) := by
+    rcases Nat.eq_zero_or_pos k with hk|hk
+    · have he : a=b := by have := hb.2;rw [hk,Nat.cast_zero] at this;linarith
+      rw [he,sub_self,sub_self,abs_zero,mul_zero]
+    have hp : 0<a := by linarith
+    have hh : b≤2*a := by linarith [ha.1,hb.2]
+    have hl := log_le_log hp h₂
+    have hv : (k:ℝ)≤n := by linarith [ha.1]
+    have ht : (1:ℝ)/k≤2/a := by
+      rw [div_le_div_iff₀ (by positivity) hp]
+      linarith [ha.2,show (1:ℝ)≤k by exact_mod_cast hk]
+    have he := (avg_sign_tail hk (Nat.cast_le.mp hv)).trans ht
+    rw [show F b-F a = (avg signOdd k-avg signOdd n)*(log b-log a) by
+      unfold F;linear_combination logAvg_diff ha hb signOdd,
+      abs_mul,abs_of_nonneg (sub_nonneg.mpr hl),abs_sub_comm]
+    apply (mul_le_mul_of_nonneg_right he (sub_nonneg.mpr hl)).trans
+    rw [show 2/a=2*(1/a) by ring]
+    linarith only [log_ratio hp h₂ hh]
+  have hh := logarithmic_variation (F:=F) le_rfl hu (fun {_ _ _} => h _ _ _)
+  rw [show F 1=0 by simp [F,logAvg_one],sub_zero,div_one] at hh
+  exact hh.trans (by have : 0 < u := by linarith
+                     linarith [show 0≤1/u by positivity])
+
+theorem avg_sign_upper (n : ℕ) : avg signOdd n ≤ 1 := by
+  rcases Nat.eq_zero_or_pos n with hn|hn
+  · simp [hn,avg]
+  have h := (avg_tail (by decide : 0<1) hn).1
+  have hh : 0≤(1-tot signOdd n)/n := by
+    rw [tot_sign];split <;> apply div_nonneg <;> first | norm_num | positivity
+  rw [show avg signOdd 1=1 by simp [avg,sign_one],tot_sign 1] at h
+  norm_num at h
+  linarith
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem defect_step (he : 0<e) (hd : 0<d) (hl : e*(d+1)≤X) :
+    |defect (X/((e:ℝ)*d)) - defect (X/((e:ℝ)*(d+1)))| ≤ 4*e/X := by
+  have hx : 0<X := lt_of_lt_of_le (by positivity) hl
+  have hu : 1≤(X:ℝ)/(e*(d+1:ℝ)) := (one_le_div (by positivity)).mpr (by exact_mod_cast hl)
+  have hv : (X:ℝ)/(e*(d+1:ℝ))≤(X:ℝ)/(e*d:ℝ) :=
+    div_le_div_of_nonneg_left (by positivity) (by positivity) (by nlinarith)
+  apply (defect_bound hu hv).trans_eq
+  field_simp
+  <;> ring
+
+def remainder (X e n : ℕ) :=
+    ∑ d∈Icc 1 n,base d/d * defect (X/((e:ℝ)*d))
+
+theorem remainder_near (he : 0<e) (hn : 1≤n) (hl : e*n≤X) :
+    |remainder X e n - avg base n * defect (X/((e:ℝ)*n))| ≤ 12*e*n/X := by
+  induction n,hn using Nat.le_induction with
+  | base => simp [remainder,avg];positivity
+  | succ n hn ih =>
+    specialize ih (by nlinarith)
+    have hh := mul_le_mul (avg_base_bound n) (defect_step he hn hl) (abs_nonneg _) (by norm_num)
+    rw [← abs_mul] at hh
+    rw [show remainder X e (n+1)=remainder X e n+
+      base (n+1)/↑(n+1:ℕ)*defect (X/((e:ℝ)*↑(n+1:ℕ))) by
+        rw [remainder,remainder,sum_Icc_succ_top (by omega)],avg_next]
+    rw [add_mul,add_sub_add_right_eq_sub,Nat.cast_add,Nat.cast_one]
+    apply (abs_sub_le _ (avg base n*defect (X/((e:ℝ)*n))) _).trans
+    rw [← mul_sub]
+    apply (add_le_add ih hh).trans_eq
+    ring
+
+theorem remainder_bound (he : 0<e) (hl : e≤X) :
+    |remainder X e (X/e)|≤24 := by
+  have hx := he.trans_le hl
+  have hh := Nat.div_pos hl he
+  have hl' := Nat.mul_div_le X e
+  have hv : 1≤(X:ℝ)/(e*↑(X/e:ℕ)) := (one_le_div (by positivity)).mpr (by exact_mod_cast hl')
+  have hu := defect_bound le_rfl hv
+  rw [defect_one,sub_zero,div_one] at hu
+  have hm := mul_le_mul (avg_base_bound (X/e)) (hu.trans
+      (show 4*(1-1/((X:ℝ)/(e*↑(X/e:ℕ))))≤4 by
+        linarith [show 0≤1/((X:ℝ)/(e*↑(X/e:ℕ))) by positivity])) (abs_nonneg _) (by norm_num)
+  rw [← abs_mul] at hm
+  have hn : 12*(e:ℝ)*↑(X/e:ℕ)/X≤12 := by
+    rw [div_le_iff₀ (by positivity),mul_assoc]
+    exact mul_le_mul_of_nonneg_left (by exact_mod_cast hl') (by norm_num)
+  exact le_trans (abs_sub_abs_le_abs_sub .. |>.trans (remainder_near he hh hl') |>.trans hn
+    |> sub_le_iff_le_add.mp) (by linarith)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem decompose_log (hx : 0<X) (he : 0<e) (hd : 0<d) :
+    log (X/((e:ℝ)*d)) = log ((X:ℝ)/e)-log d := by
+  rw [← div_div,log_div (by positivity) (by positivity)]
+
+theorem linear_error (he : 0<e) (hl : e≤X) :
+    |avg signOdd (X/e) -
+      (logAvg base ((X:ℝ)/e)/2 + cOdd * avg base (X/e))| ≤ 2 := by
+  have hx := he.trans_le hl
+  rw [← base_odd,avg_conv,logAvg,Nat.floor_div_eq_div,sum_div,show avg base (X/e)=∑ d∈Icc 1 (X/e),base d/d from rfl,mul_sum,
+    ← sum_add_distrib,← sum_sub_distrib]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans (b:=(∑ d∈Icc 1 (X/e), 2*e*plus d/X))
+  · refine sum_le_sum fun d hd => ?_
+    obtain ⟨hd₀,hd₁⟩ := mem_Icc.mp hd
+    have hh := avg_odd_near (show 0<X/((e:ℝ)*d) by positivity)
+      (floor_cover (by positivity))
+    rw [← Nat.cast_mul,Nat.floor_div_eq_div,← Nat.div_div_eq_div_mul,Nat.cast_mul,
+      decompose_log hx he hd₀] at hh
+    apply le_trans _ ((mul_le_mul_of_nonneg_left hh (abs_nonneg (base d/(d:ℝ)))).trans ?_)
+    · rw [← abs_mul]
+      exact le_of_eq (congrArg abs (by ring))
+    rw [abs_div,Nat.abs_cast,base_abs]
+    apply le_of_eq
+    field_simp
+  rw [← sum_div,← mul_sum,div_le_iff₀ (by positivity),mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  exact (mul_le_mul_of_nonneg_left (plus_bound _) (Nat.cast_nonneg e)).trans
+    (by exact_mod_cast Nat.mul_div_le X e)
+
+theorem linear_bound (he : 0<e) (hl : e≤X) :
+    |logAvg base ((X:ℝ)/e)| ≤ 12 := by
+  have ha := mul_le_mul odd_c_bounds.2 (avg_base_bound (X/e)) (abs_nonneg _) (by norm_num)
+  rw [← abs_of_nonneg odd_c_bounds.1,← abs_mul] at ha
+  have hh := abs_le.mp ha
+  rw [abs_le]
+  constructor <;> linarith only [hh,avg_sign_nn (X/e),avg_sign_upper (X/e),
+    abs_le.mp (linear_error he hl)]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem log_convolve (hx : 0<X) (he : 0<e) (f g : AF) :
+    logAvg (f*g) ((X:ℝ)/e) =
+    ∑ d∈Icc 1 (X/e),f d/d * logAvg g (X/((e:ℝ)*d)) := by
+  have ha := conv_sum f g (fun k => (log ((X:ℝ)/e)-log k)/k) (X/e)
+  unfold logAvg
+  rw [Nat.floor_div_eq_div]
+  refine Eq.trans ?_ (ha.trans ?_)
+  · exact sum_congr rfl fun _ _ => by ring
+  apply sum_congr rfl
+  intro d hd
+  have hd₀ := (mem_Icc.mp hd).1
+  rw [← Nat.cast_mul,Nat.floor_div_eq_div,← Nat.div_div_eq_div_mul,Nat.cast_mul,
+    decompose_log hx he hd₀,mul_sum]
+  apply sum_congr rfl
+  intro k hk
+  have hk₀ := (mem_Icc.mp hk).1
+  rw [Nat.cast_mul,log_mul (by positivity) (by positivity)]
+  ring
+
+def rise (X e : ℕ) : ℝ := max (log X-log e) 0
+def ramp (X e : ℕ) := (rise X e)^2/4
+def curved (X e : ℕ) := ∑ d∈Icc 1 (X/e),base d/d*ramp X (e*d)
+
+theorem rise_eq (he : 0<e) (hl : e≤X) : rise X e=log ((X:ℝ)/e) := by
+  have hx := he.trans_le hl
+  rw [rise,max_eq_left (sub_nonneg.mpr (log_le_log (by positivity) (Nat.cast_le.mpr hl))),
+    log_div (by positivity) (by positivity)]
+
+theorem rise_zero (hx : 0<X) (hl : X≤e) : rise X e=0 := by
+  exact max_eq_right (sub_nonpos.mpr (log_le_log (by positivity) (Nat.cast_le.mpr hl)))
+
+theorem curvature (he : 0<e) (hl : e≤X) :
+    logAvg signOdd ((X:ℝ)/e) =
+    curved X e + cOdd * logAvg base ((X:ℝ)/e) + remainder X e (X/e) := by
+  have hx := he.trans_le hl
+  rw [← base_odd,log_convolve hx he,curved,remainder,
+    show logAvg base ((X:ℝ)/e) = ∑ d∈Icc 1 (X/e), base d/d*(log ((X:ℝ)/e)-log d) by
+      rw [logAvg,Nat.floor_div_eq_div],mul_sum,← sum_add_distrib,← sum_add_distrib]
+  apply sum_congr rfl
+  intro d hd
+  obtain ⟨hd₀,hd₁⟩ := mem_Icc.mp hd
+  have h : e*d≤X := by rw [mul_comm];exact (Nat.le_div_iff_mul_le he).mp hd₁
+  rw [defect,ramp,rise_eq (Nat.mul_pos he hd₀) h,Nat.cast_mul,decompose_log hx he hd₀]
+  ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+theorem curved_zero (hl : X<e) : curved X e=0 := by
+  simp [curved,Nat.div_eq_of_lt hl]
+
+theorem curved_bound (hx : 0<X) (he : 0<e) (hn : X≤n) :
+    |curved X e - avg signOdd n*rise X e| ≤ 40 := by
+  rcases le_or_gt e X with hl|hl
+  · have hu : 1≤(X:ℝ)/e := (one_le_div (by positivity)).mpr (Nat.cast_le.mpr hl)
+    have hv : (X:ℝ)/e≤n := (div_le_self (by positivity) (by exact_mod_cast he)).trans
+      (Nat.cast_le.mpr hn)
+    have hh := sign_log hu hv
+    rw [curvature he hl] at hh
+    have ht := mul_le_mul odd_c_bounds.2 (linear_bound he hl) (abs_nonneg _) (by norm_num)
+    rw [← abs_of_nonneg odd_c_bounds.1,← abs_mul] at ht
+    rw [rise_eq he hl,abs_le]
+    constructor <;> linarith only [abs_le.mp ht,abs_le.mp hh,abs_le.mp (remainder_bound he hl)]
+  rw [curved_zero hl,rise_zero hx hl.le,mul_zero,sub_zero,abs_zero]
+  norm_num
+
+def curvedSum (f : AF) (X : ℕ) := ∑ d∈Icc 1 X,f d/d*ramp X d
+
+theorem curved_conv (f : AF) (X : ℕ) :
+    curvedSum f X = ∑ e∈Icc 1 X, (f*plus) e/e * curved X e := by
+  have hh := conv_sum (f*plus) base (fun n => ramp X n/n) X
+  rw [mul_assoc,mul_comm plus base,base_inv,mul_one] at hh
+  unfold curvedSum
+  refine Eq.trans ?_ (hh.trans ?_)
+  · exact sum_congr rfl fun d _ => by ring
+  apply sum_congr rfl
+  intro e _
+  rw [curved,mul_sum]
+  exact sum_congr rfl fun d _ => by push_cast;ring
+
+theorem curved_extend (f : AF) (hn : X≤n) :
+    curvedSum f X = ∑ e∈Icc 1 n, (f*plus) e/e * curved X e := by
+  rw [curved_conv]
+  apply sum_subset (Icc_subset_Icc le_rfl hn)
+  intro e he h
+  rw [mem_Icc] at he h
+  rw [curved_zero (show X<e by omega),mul_zero]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+structure Ladder (X A B Y : ℕ) : Prop where
+  pos : 0<Y
+  lo : Y≤B
+  mid : B≤A
+  hi : A≤X
+  eq : X*Y=A*B
+
+def tent (X A B Y e : ℕ) := rise X e-rise A e-rise B e+rise Y e
+def bend (X A B Y d : ℕ) := ramp X d-ramp A d-ramp B d+ramp Y d
+def knot (X A B Y e : ℕ) := curved X e-curved A e-curved B e+curved Y e
+def bendSum (f : AF) (X A B Y : ℕ) :=
+    ∑ d∈Icc 1 X, f d/d * bend X A B Y d
+
+theorem Ladder.logs (w : Ladder X A B Y) :
+    log X + log Y = log A + log B := by
+  have hy := w.pos
+  have hb := hy.trans_le w.lo
+  have ha := hb.trans_le w.mid
+  have hx := ha.trans_le w.hi
+  rw [← log_mul (by positivity) (by positivity),← log_mul (by positivity) (by positivity),
+    ← Nat.cast_mul,← Nat.cast_mul,w.eq]
+
+theorem rise_exact (he : 0<e) (hl : e≤X) : rise X e=log X-log e := by
+  exact max_eq_left (sub_nonneg.mpr (log_le_log (by positivity) (Nat.cast_le.mpr hl)))
+
+theorem Ladder.peak (w : Ladder X A B Y) (hl : B≤e) (hr : e≤A) :
+    tent X A B Y e=log X-log A := by
+  have hb := w.pos.trans_le w.lo
+  have he := hb.trans_le hl
+  rw [tent,rise_exact he (hr.trans w.hi),rise_exact he hr,rise_zero hb hl,
+    rise_zero w.pos (w.lo.trans hl)]
+  ring
+
+theorem Ladder.tent_nn (w : Ladder X A B Y) (he : 0<e) :
+    0≤tent X A B Y e := by
+  have hb := w.pos.trans_le w.lo
+  have ha := hb.trans_le w.mid
+  rcases le_total e B with h|h
+  · rw [tent,rise_exact he (h.trans (w.mid.trans w.hi)),rise_exact he (h.trans w.mid),
+      rise_exact he h]
+    linarith only [w.logs,show log Y-log e ≤ rise Y e from le_max_left ..]
+  rcases le_total e A with h'|h'
+  · rw [w.peak h h']
+    exact sub_nonneg.mpr (log_le_log (by positivity) (Nat.cast_le.mpr w.hi))
+  rw [tent,rise_zero ha h',rise_zero hb h,rise_zero w.pos (w.lo.trans h),
+    sub_zero,sub_zero,add_zero]
+  exact le_max_right ..
+
+theorem Ladder.knot_bound (w : Ladder X A B Y) (he : 0<e) :
+    |knot X A B Y e - avg signOdd X*tent X A B Y e| ≤ 160 := by
+  have hb := w.pos.trans_le w.lo
+  have ha := hb.trans_le w.mid
+  have hx := ha.trans_le w.hi
+  unfold knot tent
+  rw [abs_le]
+  constructor <;> linarith only [abs_le.mp (curved_bound hx he le_rfl),
+    abs_le.mp (curved_bound ha he w.hi),abs_le.mp (curved_bound hb he (w.mid.trans w.hi)),
+    abs_le.mp (curved_bound w.pos he (w.lo.trans (w.mid.trans w.hi)))]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+
+theorem curvedSum_extend (f : AF) (hx : 0<X) (hn : X≤n) :
+    curvedSum f X = ∑ d∈Icc 1 n, f d/d*ramp X d := by
+  apply sum_subset (Icc_subset_Icc le_rfl hn)
+  intro d hd h
+  rw [mem_Icc] at hd h
+  rw [ramp,rise_zero hx (show X≤d by omega)]
+  ring
+
+theorem Ladder.conv (w : Ladder X A B Y) (f : AF) :
+    bendSum f X A B Y = ∑ e∈Icc 1 X,(f*plus) e/e*knot X A B Y e := by
+  have hb := w.pos.trans_le w.lo
+  have ha := hb.trans_le w.mid
+  have hx := ha.trans_le w.hi
+  have hb' := w.mid.trans w.hi
+  have hy' := w.lo.trans hb'
+  have h : bendSum f X A B Y =
+      curvedSum f X-curvedSum f A-curvedSum f B+curvedSum f Y := by
+    rw [bendSum,curvedSum_extend f hx le_rfl,curvedSum_extend f ha w.hi,
+      curvedSum_extend f hb hb',curvedSum_extend f w.pos hy',
+      ← sum_sub_distrib,← sum_sub_distrib,← sum_add_distrib]
+    exact sum_congr rfl fun _ _ => by unfold bend;ring
+  rw [h,curved_conv,curved_extend f w.hi,curved_extend f hb',curved_extend f hy',
+    ← sum_sub_distrib,← sum_sub_distrib,← sum_add_distrib]
+  exact sum_congr rfl fun _ _ => by unfold knot;ring
+
+def bulk (f : AF) (B A : ℕ) := ∑ e∈Icc B A, (f*plus) e/e
+
+theorem Ladder.gain (w : Ladder X A B Y) (hf : ∀ d,0≤(f*plus) d) :
+    2/3*(log X-log A)*bulk f B A - 160*avg (f*plus) X ≤ bendSum f X A B Y := by
+  have hb := w.pos.trans_le w.lo
+  have ha := hb.trans_le w.mid
+  have hx := ha.trans_le w.hi
+  have hs : Icc B A ⊆ Icc 1 X := Icc_subset_Icc hb w.hi
+  rw [w.conv,sub_le_iff_le_add,bulk,mul_sum,avg,mul_sum,← sum_add_distrib]
+  apply le_trans (b:=∑ e∈Icc 1 X, (f*plus) e/e * (2/3*tent X A B Y e))
+  · apply le_trans _ (sum_le_sum_of_subset_of_nonneg hs (fun e he _ =>
+      mul_nonneg (div_nonneg (hf _) (by positivity)) (mul_nonneg (by norm_num)
+        (w.tent_nn (mem_Icc.mp he).1))))
+    apply sum_le_sum
+    intro e he
+    rw [w.peak (mem_Icc.mp he).1 (mem_Icc.mp he).2,mul_comm]
+  apply sum_le_sum
+  intro e he
+  have h := (mem_Icc.mp he).1
+  have h₁ := mul_le_mul_of_nonneg_right (avg_sign_low hx) (w.tent_nn h)
+  have h₂ := (abs_le.mp (w.knot_bound h)).1
+  rw [mul_comm 160,← mul_add]
+  exact mul_le_mul_of_nonneg_left (by linarith only [h₁,h₂]) (div_nonneg (hf _) (by positivity))
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+
+def curve (u : ℝ) := (max u 0)^2/4
+
+theorem curve_opposite (u : ℝ) : curve u+curve (-u)=u^2/4 := by
+  unfold curve
+  rcases le_total u 0 with h|h
+  · rw [max_eq_right h,max_eq_left (by linarith)];ring
+  rw [max_eq_left h,max_eq_right (by linarith)];ring
+
+theorem curve_dist (ht : 0≤t) (hu : u≤t) (hv : v≤t) :
+    |curve u-curve v| ≤ t*|u-v|/2 := by
+  have hh : |max u 0-max v 0|≤|u-v| := by
+    have he := abs_le.mp (le_refl |u-v|)
+    rw [abs_le]
+    rcases le_total u 0 with h|h <;> rcases le_total v 0 with h'|h' <;>
+      simp only [max_eq_left,max_eq_right,h,h'] <;>
+      constructor <;> linarith [abs_nonneg (u-v)]
+  have hs : |max u 0+max v 0| ≤ 2*t := by
+    rw [abs_of_nonneg (add_nonneg (le_max_right ..) (le_max_right ..)),two_mul]
+    exact add_le_add (max_le hu ht) (max_le hv ht)
+  rw [curve,curve,← sub_div,sq_sub_sq,mul_comm (max u 0 + max v 0),abs_div,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<4)]
+  linarith only [mul_le_mul hh hs (abs_nonneg _) (abs_nonneg _)]
+
+def loss (Z R : ℕ) := (log Z + log R)*|log R - log Z|
+
+theorem ramp_pair (hx : 0<X) (hy : 0<Y) (hd : 0<d) (hq : 0<q)
+    (hz : X*Y=Z) (hr : d*q=R) :
+    |ramp X d+ramp Y q-(log X-log d)^2/4| ≤ loss Z R/2 := by
+  subst Z R
+  have h₁ : 0≤log X := log_nonneg (by exact_mod_cast hx)
+  have h₂ : 0≤log Y := log_nonneg (by exact_mod_cast hy)
+  have h₃ : 0≤log d := log_nonneg (by exact_mod_cast hd)
+  have h₄ : 0≤log q := log_nonneg (by exact_mod_cast hq)
+  rw [loss,Nat.cast_mul,Nat.cast_mul,log_mul (by positivity) (by positivity),
+    log_mul (by positivity) (by positivity),← curve_opposite]
+  change |curve _+curve (log Y - log q)-(curve _+curve _)|≤_
+  rw [add_sub_add_left_eq_sub,abs_sub_comm,show log d + log q - (log X+log Y) =
+    -(log X - log d)-(log Y-log q) by ring]
+  apply curve_dist <;> linarith
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+
+def incline (X A B : ℕ) := (log X-log A)*(log X-log B)/2
+
+theorem Ladder.square (w : Ladder X A B Y) (d : ℕ) :
+    (log X-log d)^2/4-(log A-log d)^2/4-(log B-log d)^2/4+
+      (log Y-log d)^2/4 = incline X A B := by
+  rw [show log Y=log A+log B-log X by linarith only [w.logs],incline]
+  ring
+
+theorem Ladder.bend_pair (w : Ladder X A B Y) (hd : 0<d) (hq : 0<q) (hr : d*q=R) :
+    |bend X A B Y d+bend X A B Y q-incline X A B| ≤ 2*loss (X*Y) R := by
+  have hy := w.pos
+  have hb := hy.trans_le w.lo
+  have ha := hb.trans_le w.mid
+  have hx := ha.trans_le w.hi
+  rw [bend,bend,← w.square d,abs_le]
+  constructor <;> linarith only [abs_le.mp (ramp_pair hx hy hd hq rfl hr),
+    abs_le.mp (ramp_pair ha hb hd hq w.eq.symm hr),
+    abs_le.mp (ramp_pair hb ha hd hq ((mul_comm _ _).trans w.eq.symm) hr),
+    abs_le.mp (ramp_pair hy hx hd hq (mul_comm _ _) hr)]
+
+def bendScore (X A B Y R : ℕ) :=
+    ∑ d∈R.divisors, signOdd d * bend X A B Y d
+
+theorem score_pair (hr : R%8=1) (X A B Y : ℕ) :
+    2*bendScore X A B Y R - (sigma 1 R:ℝ) * incline X A B =
+    ∑ d∈R.divisors, signOdd d * (bend X A B Y d+bend X A B Y (R/d)-incline X A B) := by
+  have hp : 0<R := by omega
+  have hh : bendScore X A B Y R =
+      ∑ d∈R.divisors, signOdd d * bend X A B Y (R/d) := by
+    have he (d : ℕ) (hd : d ∈ R.divisors) : R/d ∈ R.divisors :=
+      Nat.mem_divisors.mpr ⟨Nat.div_dvd_of_dvd (Nat.mem_divisors.mp hd).1,hp.ne'⟩
+    have hv (d : ℕ) (hd : d ∈ R.divisors) : R/(R/d) = d :=
+      Nat.div_div_self (Nat.mem_divisors.mp hd).1 hp.ne'
+    refine sum_bij' (fun d _ => R/d) (fun d _ => R/d) he he hv hv ?_
+    intro d hd
+    have hd' := (Nat.mem_divisors.mp hd).1
+    have ho : R%2=1 := by omega
+    rw [hv d hd,sign_apply,sign_apply,if_pos (odd_dvd ho hd'),
+      if_pos (odd_dvd ho (Nat.div_dvd_of_dvd hd')),Straight.complement_chi hr hd']
+  rw [two_mul]
+  conv_lhs => lhs;rhs;rw [hh]
+  rw [bendScore,sigma,Int.cast_sum,sum_mul,← sum_add_distrib,← sum_sub_distrib]
+  apply sum_congr rfl
+  intro d hd
+  rw [sign_apply,if_pos (odd_dvd (by omega : R%2=1) (Nat.mem_divisors.mp hd).1)]
+  ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+
+theorem sign_unit (d : ℕ) : |signOdd d|≤1 := by
+  rw [sign_res]
+  split_ifs <;> norm_num
+
+theorem Ladder.miss (w : Ladder X A B Y) (hr : R%8=1) (hs : sigma 1 R=0) :
+    |bendScore X A B Y R| ≤ (R.divisors.card:ℝ)*loss (X*Y) R := by
+  have hp : 0<R := by omega
+  have ht : |2*bendScore X A B Y R - (sigma 1 R:ℝ)*incline X A B| ≤
+      ∑ _d∈R.divisors,2*loss (X*Y) R := by
+    rw [score_pair hr]
+    apply (abs_sum_le_sum_abs ..).trans
+    apply sum_le_sum
+    intro d hd
+    have hd' := (Nat.mem_divisors.mp hd).1
+    have h₁ := Nat.pos_of_dvd_of_pos hd' hp
+    have h₂ := Nat.pos_of_dvd_of_pos (Nat.div_dvd_of_dvd hd') hp
+    rw [abs_mul]
+    exact (mul_le_of_le_one_left (abs_nonneg _) (sign_unit d)).trans
+      (w.bend_pair h₁ h₂ (Nat.mul_div_cancel' hd'))
+  rw [hs,Int.cast_zero,zero_mul,sub_zero,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2),
+    sum_const,nsmul_eq_mul] at ht
+  linarith only [ht]
+
+def unram (n : ℕ) : AF :=
+  ⟨fun d => if d.Coprime (8*n+1) then rated n d else 0,by simp⟩
+
+theorem unram_apply (n d : ℕ) :
+    unram n d = if d.Coprime (8*n+1) then rated n d else 0 := rfl
+
+theorem unram_mult (n : ℕ) : (unram n).IsMultiplicative := by
+  refine ⟨by simp [unram_apply,(rated_mult n).1],?_⟩
+  intro a b hc
+  rw [unram_apply,unram_apply,unram_apply,(rated_mult n).map_mul_of_coprime hc]
+  simp only [Nat.coprime_mul_iff_left]
+  split_ifs <;> simp_all
+
+theorem unram_nn (n d : ℕ) : 0≤(unram n*plus) d := by
+  apply af_nonneg ((unram_mult n).mul plus_mult)
+  intro p k hp hk
+  rw [conv_pow hp]
+  by_cases h : p.Coprime (8*n+1)
+  · have hh := local_positive n p k hp hk
+    rw [conv_pow hp] at hh
+    apply hh.trans_eq
+    apply sum_congr rfl
+    intro j _
+    rw [unram_apply,if_pos (h.pow_left j)]
+  apply sum_nonneg
+  intro j _
+  apply mul_nonneg _ (plus_nn _)
+  rcases Nat.eq_zero_or_pos j with hj|hj
+  · rw [hj,pow_zero,(unram_mult n).1];norm_num
+  rw [unram_apply,if_neg (fun hc => h (hc.of_dvd_left (dvd_pow_self _ hj.ne')))]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+theorem coprime_clear (h : d.Coprime (8*n+1)) : clear n d := by
+  intro p hp hd ha
+  have ht : p∣8*n+1 := (dvd_pow_self _ (by decide : 2≠0)).trans ha.2
+  exact hp.not_dvd_one (by rw [← h.gcd_eq_one];exact Nat.dvd_gcd hd ht)
+
+theorem unram_eq (n d : ℕ) :
+    unram n d = signOdd d * (if d.Coprime (8*n+1) then ((blocked n d).card:ℝ) else 0) := by
+  rw [unram_apply,rated_apply]
+  split
+  next h => rw [(coprime_clear h).wt (dvd_refl _)]
+  rw [mul_zero]
+
+theorem clean_res (hx : x^4<n) (hc : x.Coprime (8*n+1)) :
+    (res n x).Coprime (8*n+1) := by
+  have h : res n x+8*x^4=8*n+1 := by unfold res;omega
+  have h₀ : Nat.Coprime 8 (8*n+1) := by
+    rw [Nat.Coprime,Nat.gcd_rec]
+    simp [show (8*n+1)%8=1 by omega]
+  have ht := h₀.mul_left (hc.pow_left 4)
+  rw [← h] at ht ⊢
+  exact Nat.coprime_self_add_right.mpr (Nat.coprime_add_self_right.mp ht).symm
+
+def cleanLine (n b L : ℕ) :=
+    (range L).filter fun i => (point n (b+i)).Coprime (8*n+1)
+
+def cleanHits (n b L d : ℕ) :=
+    (cleanLine n b L).filter fun i => point n (b+i)%d ∈ blocked n d
+
+def cleanCount (n b L : ℕ) : ℝ := (cleanLine n b L).card
+
+theorem clean_mod (hn : (2*H)^4≤n) (hh : b+L≤H)
+    (hd : 0<d) (hc : ¬d.Coprime (8*n+1)) :
+    cleanHits n b L d = ∅ := by
+  apply eq_empty_of_forall_notMem
+  intro i hi
+  obtain ⟨hi,hb⟩ := mem_filter.mp hi
+  obtain ⟨hi,ht⟩ := mem_filter.mp hi
+  have hu := mem_range.mp hi
+  have hx := (phase_spec hn (show b+i<H by omega)).1
+  exact hc ((clean_res hx ht).of_dvd_left ((Straight.block_iff hd hx).mp hb))
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+theorem Ladder.bend_zero (w : Ladder X A B Y) (hd : X≤d) :
+    bend X A B Y d=0 := by
+  have hb := w.pos.trans_le w.lo
+  have ha := hb.trans_le w.mid
+  have hx := ha.trans_le w.hi
+  have ha' := w.hi.trans hd
+  have hb' := w.mid.trans ha'
+  simp [bend,ramp,rise_zero hx hd,rise_zero ha ha',rise_zero hb hb',
+    rise_zero w.pos (w.lo.trans hb')]
+
+theorem Ladder.score_hits (w : Ladder X A B Y) (hx : (point n i)^4<n) :
+    bendScore X A B Y (res n (point n i)) =
+    ∑ d∈Icc 1 X with (point n i)%d∈blocked n d,signOdd d * bend X A B Y d := by
+  symm
+  have hp : 0<res n (point n i) := by unfold res;omega
+  have hs : ((Icc 1 X).filter fun d => (point n i)%d∈blocked n d) ⊆ (res n (point n i)).divisors := by
+    intro d hd
+    obtain ⟨hd,hb⟩ := mem_filter.mp hd
+    exact Nat.mem_divisors.mpr ⟨(Straight.block_iff (mem_Icc.mp hd).1 hx).mp hb,hp.ne'⟩
+  apply sum_subset hs
+  intro d hd h
+  have hd' := (Nat.mem_divisors.mp hd).1
+  have hd₀ := Nat.pos_of_dvd_of_pos hd' hp
+  have hh := (Straight.block_iff hd₀ hx).mpr hd'
+  rw [mem_filter,mem_Icc] at h
+  rw [w.bend_zero (show X≤d by by_contra hl;exact h ⟨⟨hd₀,by omega⟩,hh⟩),mul_zero]
+
+def cleanError (n b L X A B Y : ℕ) :=
+    ∑ d∈Icc 1 X with d.Coprime (8*n+1),signOdd d*bend X A B Y d *
+      ((cleanHits n b L d).card - cleanCount n b L * (blocked n d).card/d)
+
+theorem Ladder.clean_eq (w : Ladder X A B Y) (hn : (2*H)^4≤n) (hh : b+L≤H) :
+    cleanError n b L X A B Y =
+    (∑ i∈cleanLine n b L, bendScore X A B Y (res n (point n (b+i)))) -
+      cleanCount n b L * bendSum (unram n) X A B Y := by
+  have he (i) (hi : i∈cleanLine n b L) : point n (b+i)^4<n := by
+    have ht := mem_range.mp (mem_filter.mp hi).1
+    exact (phase_spec hn (show b+i<H by omega)).1
+  rw [sum_congr rfl (fun i hi => w.score_hits (he i hi))]
+  simp only [sum_filter]
+  rw [sum_comm,bendSum,mul_sum,← sum_sub_distrib,cleanError,sum_filter]
+  apply sum_congr rfl
+  intro d hd
+  rw [← sum_filter,sum_const,nsmul_eq_mul,unram_eq]
+  change _ = (↑(cleanHits n b L d).card:ℝ) * _ - _
+  split
+  · ring
+  next h =>
+    rw [clean_mod hn hh (mem_Icc.mp hd).1 h,card_empty]
+    ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+def cleanLoss (n b L Z : ℕ) :=
+    ∑ i∈cleanLine n b L, ((res n (point n (b+i))).divisors.card:ℝ)*loss Z (res n (point n (b+i)))
+
+def revenue (f : AF) (X A B : ℕ) :=
+    2/3*(log X-log A)*bulk f B A - 160*avg (f*plus) X
+
+theorem Ladder.clean_pressure (w : Ladder X A B Y) (hf : ¬GoalAt n) (hn : (2*H)^4≤n)
+    (hh : b+L≤H) (he : emptyLine n b L) :
+    cleanError n b L X A B Y ≤ cleanLoss n b L (X*Y) -
+      cleanCount n b L * revenue (unram n) X A B := by
+  rw [w.clean_eq hn hh]
+  apply sub_le_sub _ (mul_le_mul_of_nonneg_left (w.gain (unram_nn n)) (by
+    unfold cleanCount;positivity))
+  refine sum_le_sum fun i hi => (le_abs_self _).trans (w.miss ?_ ?_)
+  · unfold res;omega
+  have ht := mem_range.mp (mem_filter.mp hi).1
+  exact MainWeight.miss_zero hf hn (by omega : b+i<H) (he i ht)
+
+def pressed (n b L : ℕ) : Prop :=
+    ∀ X A B Y, Ladder X A B Y → cleanError n b L X A B Y ≤
+      cleanLoss n b L (X*Y) - cleanCount n b L * revenue (unram n) X A B
+
+theorem forced_clean (hf : ¬GoalAt n) (hn : (4*L)^4≤n) :
+    pressed n 0 L ∨ pressed n L L := by
+  have hh : (2*(2*L))^4≤n := by rw [show 2*(2*L)=4*L by omega]; exact hn
+  rcases empty_half hf L with h|h
+  · exact .inl fun _ _ _ _ w => w.clean_pressure hf hh (by omega) h
+  exact .inr fun _ _ _ _ w => w.clean_pressure hf hh (by omega) h
+
+theorem yield_goal (hn : (4*L)^4≤n) (h : ∀ b, b=0 ∨ b=L →
+    ∃ X A B Y, Ladder X A B Y ∧ cleanLoss n b L (X*Y) -
+      cleanCount n b L * revenue (unram n) X A B < cleanError n b L X A B Y) :
+    GoalAt n := by
+  by_contra hf
+  rcases forced_clean hf hn with hp|hp
+  · obtain ⟨_,_,_,_,w,hw⟩ := h 0 (.inl rfl)
+    exact hw.not_ge (hp _ _ _ _ w)
+  obtain ⟨_,_,_,_,w,hw⟩ := h L (.inr rfl)
+  exact hw.not_ge (hp _ _ _ _ w)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+def surplus (n : ℕ) := unram n*plus
+
+theorem surplus_mult (n : ℕ) : (surplus n).IsMultiplicative := (unram_mult n).mul plus_mult
+theorem surplus_nn (n d : ℕ) : 0≤ surplus n d := unram_nn n d
+
+theorem surplus_fresh (hp : p.Prime) (hm : ¬ p∣8*n+1) (hk : 0<k) :
+    surplus n (p^k)=(rated n*plus) (p^k) := by
+  have hc := hp.coprime_iff_not_dvd.mpr hm
+  rw [surplus,conv_pow hp,conv_pow hp]
+  refine sum_congr rfl fun j _ => ?_
+  rw [unram_apply,if_pos (hc.pow_left j)]
+
+theorem surplus_old (hp : p.Prime) (hm : p∣8*n+1) (hk : 0<k) :
+    surplus n (p^k) = if p%4=3 then 2 else 0 := by
+  rw [surplus,conv_pow hp,sum_eq_single_of_mem 0 (mem_range.mpr (Nat.succ_pos _))]
+  · rw [pow_zero,(unram_mult n).1,one_mul,Nat.sub_zero,plus_pow hp hk]
+  intro i _ hi
+  have h : ¬(p^i).Coprime (8*n+1) := fun hc =>
+    (hp.coprime_iff_not_dvd.mp (hc.of_dvd_left (dvd_pow_self _ hi))) hm
+  rw [unram_apply,if_neg h,zero_mul]
+
+theorem surplus_at (hp : p.Prime) (n k : ℕ) :
+    surplus n (p^(k+1)) =
+    if p∣8*n+1 then (if p%4=3 then 2 else 0) else
+    if p%4=3 then (2:ℝ)-(blocked n p).card else
+    if p=2 then 0 else ((blocked n p).card:ℝ) := by
+  split
+  next hm => exact surplus_old hp hm (Nat.succ_pos _)
+  next hm =>
+    rw [surplus_fresh hp hm (Nat.succ_pos _)]
+    split
+    next hr => exact simple_plus hp hr hm k
+    next hr =>
+      rw [conv_const hp plus_mult.1 (fun i hi => plus_pow hp hi),if_neg hr,zero_mul,add_zero,
+        rated_apply,wt_apply hp (Nat.succ_pos _),if_neg (fun h => hr h.1)]
+      split
+      next he =>
+        subst p
+        norm_num [sign_res]
+      next he =>
+        have ho := hp.eq_two_or_odd.resolve_left he
+        rw [sign_res,if_pos (by omega),one_pow,one_mul,roots_simple hp he hm]
+
+theorem surplus_const (hp : p.Prime) (hk : 0<k) (n : ℕ) :
+    surplus n (p^k)=surplus n p := by
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
+  simpa only [zero_add,pow_one] using (surplus_at hp n j).trans (surplus_at hp n 0).symm
+
+theorem surplus_le (hp : p.Prime) (n : ℕ) : surplus n p ≤ 4 := by
+  have hh := surplus_at hp n 0
+  rw [zero_add,pow_one] at hh
+  rw [hh]
+  split_ifs <;> first | norm_num1 | skip
+  · linarith [Nat.cast_nonneg (α:=ℝ) (blocked n p).card]
+  · have h₂ : p≠2 := by assumption
+    have h₄ : (blocked n p).card ≤ 4 := by
+      simpa using Local.root_bound (k:=1) hp h₂ n 0 (by decide)
+    exact_mod_cast h₄
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+open scoped ArithmeticFunction.vonMangoldt
+open ArithmeticFunction (vonMangoldt_nonneg vonMangoldt_ne_zero_iff vonMangoldt_sum)
+
+theorem surplus_pp (hp : p.Prime) (hk : 0<k) (hd : 0<d) (n : ℕ) :
+    surplus n (p^k*d) ≤ 4*surplus n d := by
+  by_cases hc : p.Coprime d
+  · rw [(surplus_mult n).map_mul_of_coprime (hc.pow_left k),surplus_const hp hk]
+    exact mul_le_mul_of_nonneg_right (surplus_le hp n) (surplus_nn _ _)
+  let i := d.factorization p
+  let m := d/p^i
+  have hi : 0 < i := by
+    have hd' := not_not.mp (fun h => hc (hp.coprime_iff_not_dvd.mpr h))
+    exact (hp.pow_dvd_iff_le_factorization hd.ne').mp (by rwa [pow_one])
+  have h : p.Coprime m := Nat.coprime_ordCompl hp hd.ne'
+  have he : p^i*m=d := Nat.ordProj_mul_ordCompl_eq_self d p
+  rw [← he,← mul_assoc,← pow_add,(surplus_mult n).map_mul_of_coprime (h.pow_left _),
+    (surplus_mult n).map_mul_of_coprime (h.pow_left _),surplus_const hp hi,
+    surplus_const hp (by omega : 0<k+i)]
+  exact le_mul_of_one_le_left (mul_nonneg (surplus_nn n p) (surplus_nn n m)) (by norm_num)
+
+def reserve (n X : ℕ) := avg (surplus n) X
+def moment (n X : ℕ) := ∑ d∈Icc 1 X, surplus n d/d * log d
+
+theorem reserve_nn (n X : ℕ) : 0≤reserve n X := by
+  unfold reserve avg
+  exact sum_nonneg fun _ _ => div_nonneg (surplus_nn _ _) (by positivity)
+
+theorem reserve_mono (h : Y≤X) (n : ℕ) : reserve n Y ≤ reserve n X :=
+  sum_le_sum_of_subset_of_nonneg (Icc_subset_Icc le_rfl h)
+    (fun _ _ _ => div_nonneg (surplus_nn _ _) (by positivity))
+
+theorem reserve_one (hx : 0<X) (n : ℕ) : 1≤reserve n X := by
+  apply le_trans _ (reserve_mono hx n)
+  simp [reserve,avg,(surplus_mult n).1]
+
+theorem moment_upper (n X : ℕ) :
+    moment n X ≤ 4 * ∑ q∈Icc 1 X, Λ q/q * reserve n (X/q) := by
+  have h := Arc.hyp_sum X (fun q k => Λ q/q * (surplus n k/k))
+  rw [show (∑ q∈Icc 1 X, Λ q/q * reserve n (X/q)) =
+      ∑ q∈Icc 1 X,∑ k∈Icc 1 (X/q), Λ q/q * (surplus n k/k) by
+        simp only [reserve,avg,mul_sum],← h,mul_sum,moment]
+  apply sum_le_sum
+  intro d hd
+  have hd₀ := (mem_Icc.mp hd).1
+  rw [← vonMangoldt_sum,mul_sum,mul_sum]
+  apply sum_le_sum
+  intro q hq
+  by_cases hz : Λ q=0
+  · rw [hz];ring_nf;exact le_rfl
+  have he := (Nat.mem_divisors.mp hq).1
+  have hq₀ := Nat.pos_of_dvd_of_pos he hd₀
+  have hm := Nat.pos_of_dvd_of_pos (Nat.div_dvd_of_dvd he) hd₀
+  have hs : surplus n d ≤ 4 * surplus n (d/q) := by
+    conv_lhs => rw [← Nat.mul_div_cancel' he]
+    obtain ⟨p,k,hp,hk,rfl⟩ := (isPrimePow_nat_iff q).mp (vonMangoldt_ne_zero_iff.mp hz)
+    exact surplus_pp hp hk hm n
+  apply (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hs
+    (Nat.cast_nonneg d)) vonMangoldt_nonneg).trans_eq
+  have he' : (d:ℝ)=q*↑(d/q:ℕ) := by exact_mod_cast (Nat.mul_div_cancel' he).symm
+  rw [he']
+  ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+open scoped ArithmeticFunction.vonMangoldt
+open ArithmeticFunction (vonMangoldt_nonneg vonMangoldt_ne_zero_iff vonMangoldt_sum)
+
+theorem moment_lower (hy : 0<Y) (hh : Y≤X) (n : ℕ) :
+    log Y*(reserve n X-reserve n Y) ≤ moment n X := by
+  have he : ((Icc 1 X).filter fun d => d≤Y) = Icc 1 Y := by
+    ext d;simp only [mem_filter,mem_Icc];omega
+  unfold reserve avg moment
+  rw [← he,sum_filter,← sum_sub_distrib,mul_sum]
+  apply sum_le_sum
+  intro d hd
+  have ha := div_nonneg (surplus_nn n d) (Nat.cast_nonneg (α:=ℝ) d)
+  split
+  · rw [sub_self,mul_zero]
+    exact mul_nonneg ha (log_nonneg (by exact_mod_cast (mem_Icc.mp hd).1))
+  next h =>
+    rw [sub_zero,mul_comm]
+    exact mul_le_mul_of_nonneg_left (log_le_log (by positivity)
+      (Nat.cast_le.mpr (le_of_not_ge h))) ha
+
+theorem moment_split (hz : 0<Z) (hx : 0<X) (hl : X≤Y*Z) (n : ℕ) :
+    moment n X ≤ 4*((log Z+7)*reserve n X + (log X+7)*reserve n Y) := by
+  apply (moment_upper n X).trans
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  have hh : ((Icc 1 X).filter fun q => q≤Z) ⊆ Icc 1 Z :=
+    fun q h => mem_Icc.mpr ⟨(mem_Icc.mp (mem_filter.mp h).1).1,(mem_filter.mp h).2⟩
+  have ht : (∑ q∈Icc 1 X with q≤Z,Λ q/q)≤log Z+7 :=
+    (sum_le_sum_of_subset_of_nonneg hh
+      (fun _ _ _ => div_nonneg vonMangoldt_nonneg (by positivity))).trans (SplitSieve.mertens_le hz)
+  apply le_trans _ (add_le_add (mul_le_mul_of_nonneg_right ht (reserve_nn n X))
+    (mul_le_mul_of_nonneg_right (SplitSieve.mertens_le hx) (reserve_nn n Y)))
+  rw [sum_mul,sum_mul,sum_filter,← sum_add_distrib]
+  apply sum_le_sum
+  intro q hq
+  have hp := (mem_Icc.mp hq).1
+  have hc := div_nonneg (show 0≤Λ q from vonMangoldt_nonneg) (Nat.cast_nonneg (α:=ℝ) q)
+  split
+  · exact le_add_of_le_of_nonneg
+      (mul_le_mul_of_nonneg_left (reserve_mono (Nat.div_le_self _ _) n) hc)
+      (mul_nonneg hc (reserve_nn _ _))
+  next h =>
+    rw [zero_add]
+    have hh' : X/q≤Y := Nat.le_of_mul_le_mul_right
+      ((Nat.div_mul_le_self _ _).trans (hl.trans (Nat.mul_le_mul_left Y (le_of_not_ge h)))) hp
+    exact mul_le_mul_of_nonneg_left (reserve_mono hh' n) hc
+
+theorem moment_gain (hz : 0<Z) (hy : 0<Y) (hk : 8*(log Z+7)≤log Y)
+    (hx : X≤Y*Z) (n : ℕ) : reserve n X ≤ 12*reserve n Y := by
+  rcases le_total X Y with hh|hh
+  · exact (reserve_mono hh n).trans (le_mul_of_one_le_left (reserve_nn _ _) (by norm_num))
+  have h₁ := (moment_lower hy hh n).trans (moment_split hz (hy.trans_le hh) hx n)
+  have h₂ := log_le_log (show (0:ℝ)<X by have := hy.trans_le hh;positivity) (Nat.cast_le.mpr hx)
+  rw [Nat.cast_mul,log_mul (by positivity) (by positivity)] at h₂
+  have ht : 0<log Y := by linarith [log_nonneg (show (1:ℝ)≤Z by exact_mod_cast hz)]
+  have hu : 8*(log X+7)≤9*log Y := by linarith
+  apply le_of_mul_le_mul_left _ ht
+  linarith only [h₁,mul_le_mul_of_nonneg_right hk (reserve_nn n X),
+    mul_le_mul_of_nonneg_right hu (reserve_nn n Y),mul_nonneg ht.le (reserve_nn n Y)]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+theorem reserve_power (hz : 1≤Z) (hl : 7≤log Z) (hx : X≤Z^(16+j)) (n : ℕ) :
+    reserve n X ≤ 12^j*reserve n (Z^16) := by
+  induction j generalizing X with
+  | zero => simpa using reserve_mono hx n
+  | succ j ih =>
+    have ht : 8*(log Z+7)≤log (↑(Z^(16+j):ℕ)) := by
+      rw [Nat.cast_pow,log_pow]
+      push_cast
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) j) (show 0≤log Z by linarith)]
+    rw [← add_assoc,pow_succ] at hx
+    apply (moment_gain hz (by positivity) ht hx n).trans
+    rw [pow_succ',mul_assoc]
+    exact mul_le_mul_of_nonneg_left (ih le_rfl) (by norm_num)
+
+structure Strip (S : Finset ℕ) (V B A : ℕ) : Prop where
+  small : V<B
+  prime : ∀ p∈S, p.Prime
+  lower : ∀ p∈S, B≤p
+  upper : ∀ p∈S, p*V≤A
+
+def fuel (n : ℕ) (S : Finset ℕ) := ∑ p∈S,surplus n p/p
+
+theorem Strip.prod_mem (h : Strip S V B A) {z : ℕ × ℕ} (hz : z∈S ×ˢ Icc 1 V) :
+    z.1*z.2∈Icc B A := by
+  obtain ⟨hp,he⟩ := mem_product.mp hz
+  exact mem_Icc.mpr ⟨(h.lower _ hp).trans (Nat.le_mul_of_pos_right _ (mem_Icc.mp he).1),
+    (Nat.mul_le_mul_left _ (mem_Icc.mp he).2).trans (h.upper _ hp)⟩
+
+theorem Strip.coprime (h : Strip S V B A) (hp : p∈S) (he : e∈Icc 1 V) :
+    p.Coprime e := by
+  apply (h.prime _ hp).coprime_iff_not_dvd.mpr
+  have ht := (mem_Icc.mp he).2.trans_lt (h.small.trans_le (h.lower _ hp))
+  exact fun hh => ht.not_ge (Nat.le_of_dvd (mem_Icc.mp he).1 hh)
+
+theorem Strip.prod_inj (h : Strip S V B A) :
+    Set.InjOn (fun z : ℕ×ℕ => z.1*z.2) ↑(S ×ˢ Icc 1 V) := by
+  rintro ⟨p,d⟩ h₁ ⟨q,e⟩ h₂ he
+  obtain ⟨hp,hd⟩ := mem_product.mp h₁
+  obtain ⟨hq,hq'⟩ := mem_product.mp h₂
+  change p*d=q*e at he
+  have hpd : p∣q*e := he ▸ dvd_mul_right ..
+  have ht := (h.coprime hp hq').dvd_of_dvd_mul_right hpd
+  have hh := (Nat.prime_dvd_prime_iff_eq (h.prime _ hp) (h.prime _ hq)).mp ht
+  change p=q at hh
+  subst q
+  rw [Nat.eq_of_mul_eq_mul_left (h.prime _ hp).pos he]
+
+theorem Strip.bulk_lower (h : Strip S V B A) (n : ℕ) :
+    fuel n S * reserve n V ≤ bulk (unram n) B A := by
+  have hs : (S ×ˢ Icc 1 V).image (fun z => z.1*z.2) ⊆ Icc B A := by
+    rintro d hd
+    obtain ⟨z,hz,rfl⟩ := mem_image.mp hd
+    exact h.prod_mem hz
+  unfold bulk
+  apply le_trans _ (sum_le_sum_of_subset_of_nonneg hs (fun _ _ _ =>
+    div_nonneg (unram_nn n _) (by positivity)))
+  rw [sum_image h.prod_inj,sum_product,fuel,sum_mul,reserve,avg]
+  apply sum_le_sum
+  intro p hp
+  rw [mul_sum]
+  apply sum_le_sum
+  intro e he
+  change _ ≤ surplus n (p*e)/(↑(p*e:ℕ):ℝ)
+  rw [(surplus_mult n).map_mul_of_coprime (h.coprime hp he),Nat.cast_mul]
+  exact le_of_eq (by ring)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+theorem Ladder.revenue_bound (w : Ladder X A B Y)
+    (hs : Strip S (Z^16) B A) (hz : 1≤Z) (hl : 7≤log Z) (hx : X≤Z^(16+j))
+    (n : ℕ) :
+    (2/3*(log X-log A)*fuel n S-160*12^j)*reserve n (Z^16) ≤
+      revenue (unram n) X A B := by
+  have ha := (w.pos.trans_le w.lo).trans_le w.mid
+  have hh := log_le_log (show (0:ℝ)<A by positivity) (Nat.cast_le.mpr w.hi)
+  rw [revenue,sub_mul,mul_assoc _ (fuel n S),mul_assoc 160]
+  apply sub_le_sub
+  · exact mul_le_mul_of_nonneg_left (hs.bulk_lower n)
+      (mul_nonneg (by norm_num) (sub_nonneg.mpr hh))
+  exact mul_le_mul_of_nonneg_left (reserve_power hz hl hx n) (by norm_num)
+
+theorem pressed.primes (h : pressed n b L) (w : Ladder X A B Y)
+    (hs : Strip S (Z^16) B A) (hz : 1≤Z) (hl : 7≤log Z) (hx : X≤Z^(16+j)) :
+    cleanError n b L X A B Y ≤ cleanLoss n b L (X*Y) -
+      cleanCount n b L * ((2/3*(log X-log A)*fuel n S-160*12^j)*reserve n (Z^16)) := by
+  exact (h _ _ _ _ w).trans (sub_le_sub_left (mul_le_mul_of_nonneg_left
+    (w.revenue_bound hs hz hl hx n) (by unfold cleanCount;positivity)) _)
+
+theorem pressed.either (h : pressed n b L) (w : Ladder X A B Y)
+    (hs : Strip S (Z^16) B A) (hz : 1≤Z) (hl : 7≤log Z) (hx : X≤Z^(16+j))
+    (he : cleanLoss n b L (X*Y) ≤ cleanCount n b L) :
+    (log X-log A)*fuel n S < 240*12^j + 3 ∨
+    cleanError n b L X A B Y ≤ -cleanCount n b L := by
+  rcases lt_or_ge ((log X-log A)*fuel n S) (240*12^j + 3) with ht|ht
+  · exact .inl ht
+  right
+  have h₁ : 2≤(2/3*(log X-log A)*fuel n S-160*12^j : ℝ) := by linarith
+  have h₂ := mul_le_mul h₁ (reserve_one (pow_pos hz 16) n) (by norm_num)
+    (by linarith : 0≤(2/3*(log X-log A)*fuel n S-160*12^j : ℝ))
+  have h₃ := mul_le_mul_of_nonneg_left h₂
+    (show 0≤cleanCount n b L by unfold cleanCount;positivity)
+  linarith only [h₃,he,h.primes w hs hz hl hx]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+def origin (n Z : ℕ) := root n/Z^20
+
+theorem origin_floor (n Z : ℕ) : origin n Z * Z^20 ≤ root n :=
+  Nat.div_mul_le_self .. 
+
+theorem origin_min (e : Choice n Z k) (hk : 12≤k) : Z^8 ≤ origin n Z := by
+  have hz := e.pos
+  rw [origin,Nat.le_div_iff_mul_le (by positivity),← pow_add]
+  exact (Nat.pow_le_pow_right hz (by omega : 8+20 ≤ 2*k+4)).trans e.sqrt
+
+theorem origin_max (e : Choice n Z k) :
+    origin n Z * Z^20 ≤ Z^(2*k+5) := by
+  apply (origin_floor n Z).trans
+  have h : root n ^2≤8*n+1 := Nat.le_sqrt'.mp le_rfl
+  apply le_of_not_gt
+  intro ht
+  apply (Nat.pow_lt_pow_left ht (by decide : 2≠0)).not_ge
+  rw [← pow_mul]
+  exact h.trans (e.max.trans (Nat.pow_le_pow_right e.pos (by omega)))
+
+theorem origin_cap (e : Choice n Z k) :
+    origin n Z * Z^40 ≤ Z^(16+(2*k+9)) := by
+  rw [show (40:ℕ)=20+20 by decide,pow_add,← mul_assoc,
+    show 16+(2*k+9)=2*k+5+20 by omega,pow_add Z (2*k+5)]
+  exact Nat.mul_le_mul_right _ (origin_max e)
+
+theorem standard (ht : 0<T) (hz : 0<Z) :
+    Ladder (T*Z^40) (T*Z^32) (T*Z^8) T := by
+  refine ⟨ht,Nat.le_mul_of_pos_right _ (by positivity),Nat.mul_le_mul_left _
+    (Nat.pow_le_pow_right hz (by decide)),Nat.mul_le_mul_left _
+    (Nat.pow_le_pow_right hz (by decide)),?_⟩
+  ring
+
+theorem choice_log (e : Choice n Z k) : log (↑(8*n+1:ℕ))≤Z := by
+  have hh : 8*n+1≤2^Z := e.max.trans
+    ((Nat.pow_le_pow_right e.pos (by omega : 4*k+9≤4*k+11)).trans e.fit)
+  have h := log_le_log (show (0:ℝ)<↑(8*n+1:ℕ) by positivity) (Nat.cast_le.mpr hh)
+  rw [Nat.cast_pow,Nat.cast_ofNat,log_pow] at h
+  exact h.trans (mul_le_of_le_one_right (by positivity) (by linarith [log_two_lt_d9]))
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+def near (M R Z : ℕ) := R≤M ∧ M*Z^4≤R*Z^4+2048*M
+
+theorem near.half (h : near M R Z) (hz : 8200≤Z) : M≤2*R := by
+  have hu := Nat.le_self_pow (by decide : 4≠0) Z
+  have ht := Nat.mul_le_mul_right M (by omega : 4096≤Z^4)
+  rw [mul_comm (Z^4) M] at ht
+  apply Nat.le_of_mul_le_mul_right _ (show 0<Z^4 by omega)
+  rw [mul_assoc]
+  have := h.2
+  omega
+
+theorem center_close (ht : 0<T) (hv : Z^4≤T) (hl : (T*U)^2≤M)
+    (hu : M<((T+1)*U)^2) : near M ((T*U)^2) Z := by
+  refine ⟨hl,?_⟩
+  have hh : M ≤ (T*U)^2+3*T*U^2 := by
+    apply hu.le.trans
+    rw [mul_pow,mul_pow]
+    nlinarith [Nat.mul_le_mul_right (U^2) (show (T+1)^2≤T^2+3*T by nlinarith)]
+  apply (Nat.mul_le_mul_right _ hh).trans
+  rw [add_mul]
+  apply Nat.add_le_add_left
+  calc
+    3*T*U^2*Z^4 ≤ 3*T*U^2*T := Nat.mul_le_mul_left _ hv
+    _ = 3*(T*U)^2 := by ring
+    _ ≤ 2048*M := Nat.mul_le_mul (by decide) hl
+
+theorem origin_near (e : Choice n Z k) (hk : 12≤k) :
+    near (8*n+1) (origin n Z*Z^40*origin n Z) Z := by
+  have hz := e.pos
+  have h := (Nat.pow_le_pow_right hz (by decide : 4≤8)).trans (origin_min e hk)
+  rw [show origin n Z*Z^40*origin n Z=(origin n Z*Z^20)^2 by ring]
+  apply center_close (lt_of_lt_of_le (by positivity) h) h
+  · exact Nat.le_sqrt'.mp (origin_floor n Z)
+  apply Nat.sqrt_lt'.mp
+  rw [add_mul,one_mul,origin,mul_comm (root n/Z^20)]
+  exact Nat.lt_mul_div_succ _ (by positivity)
+
+theorem res_near (e : Choice n Z k) (hx : x<4*Z^(k+1)) :
+    near (8*n+1) (res n x) Z := by
+  have hl := e.min
+  have ht : 8*x^4*Z^4≤2048*(8*n+1) := by
+    calc
+      _ ≤ 8*(4*Z^(k+1))^4*Z^4 := by gcongr
+      _ = 2048*Z^(4*k+8) := by rw [mul_pow,← pow_mul];ring
+      _ ≤ _ := Nat.mul_le_mul_left _ hl
+  apply And.intro (by unfold res;omega)
+  have hh : (8*n+1)*Z^4≤(res n x+8*x^4)*Z^4 := Nat.mul_le_mul_right _ (by unfold res;omega)
+  rw [add_mul (res n x)] at hh
+  omega
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+theorem near.log_range (h : near M R Z) (hz : 8200≤Z) (hm : 0<M) :
+    0≤log R ∧ log R≤log M ∧ log M-log R≤4096/(Z:ℝ)^4 := by
+  have hl := h.half hz
+  have hr : 0<R := by omega
+  refine ⟨log_nonneg (by exact_mod_cast hr),log_le_log (by positivity)
+    (Nat.cast_le.mpr h.1),?_⟩
+  have he := log_le_sub_one_of_pos (show 0<(M:ℝ)/R by positivity)
+  rw [log_div (by positivity) (by positivity)] at he
+  apply he.trans
+  have hz' : 0<Z := by omega
+  rw [sub_le_iff_le_add',div_le_iff₀ (by positivity),add_mul,one_mul,div_mul_eq_mul_div,
+    ← sub_le_iff_le_add',le_div_iff₀ (by positivity),sub_mul,sub_le_iff_le_add']
+  have hh : M*Z^4≤R*Z^4+4096*R := by have := h.2;omega
+  exact_mod_cast hh
+
+theorem loss_small (e : Choice n Z k) (h : near (8*n+1) R Z) (g : near (8*n+1) U Z) :
+    (R.divisors.card:ℝ)*loss U R ≤ 1 := by
+  have hm : 0<8*n+1 := by omega
+  obtain ⟨hr,hr',hr''⟩ := h.log_range e.lo hm
+  obtain ⟨hu,hu',hu''⟩ := g.log_range e.lo hm
+  have hc := choice_log e
+  have hz := e.pos
+  have ht : (8200:ℝ)≤Z := by exact_mod_cast e.lo
+  have ha : |log R-log U|≤4096/(Z:ℝ)^4 := abs_le.mpr (by constructor <;> linarith)
+  have hb : log U+log R ≤ 2*Z := by linarith
+  have hd : (R.divisors.card:ℝ)≤Z := by exact_mod_cast e.divisors R h.1
+  apply (mul_le_mul hd (mul_le_mul hb ha (abs_nonneg _) (by positivity))
+    (mul_nonneg (add_nonneg hu hr) (abs_nonneg _)) (by positivity)).trans
+  field_simp
+  nlinarith
+
+theorem clean_loss_small (e : Choice n Z k) (hk : 12≤k) (hb : b≤Z^(k+1)) :
+    cleanLoss n b (Z^(k+1)) (origin n Z*Z^40*origin n Z) ≤ cleanCount n b (Z^(k+1)) := by
+  rw [cleanLoss,cleanCount]
+  apply le_trans (b:=∑ _i∈cleanLine n b (Z^(k+1)),(1:ℝ))
+  · apply sum_le_sum
+    intro i hi
+    have hh := mem_range.mp (mem_filter.mp hi).1
+    apply loss_small e (res_near e ?_) (origin_near e hk)
+    unfold point phase
+    split <;> omega
+  simp
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+open SplitSieve (primes mem_primes primes_mono g)
+open RedLog (pool mem_pool)
+open RootMoment (drift bias)
+
+def fixed (Z k : ℕ) := pool (Z^(2*k-7)) (Z^(2*k))
+
+theorem fixed_spec (e : Choice n Z k) (hk : 13≤k) :
+    Strip (fixed Z k) (Z^16) (origin n Z * Z^8) (origin n Z * Z^32) := by
+  have hz := e.pos
+  have ht : Z^8<origin n Z := by
+    apply lt_of_lt_of_le (Nat.pow_lt_pow_right (by have := e.lo;omega : 1<Z) (by decide : 8<9))
+    rw [origin,Nat.le_div_iff_mul_le (by positivity),← pow_add]
+    exact (Nat.pow_le_pow_right hz (by omega : 9+20≤2*k+4)).trans e.sqrt
+  refine ⟨?_,fun p hp => (mem_pool.mp hp).1,?_,?_⟩
+  · rw [show (16:ℕ)=8+8 by decide,pow_add]
+    exact Nat.mul_lt_mul_of_pos_right ht (by positivity)
+  · intro p hp
+    apply le_trans _ (mem_pool.mp hp).2.2.2.le
+    apply Nat.le_of_mul_le_mul_right _ (show 0<Z^12 by positivity)
+    rw [mul_assoc,← pow_add,← pow_add,show 2*k-7+12=2*k+5 by omega]
+    exact origin_max e
+  intro p hp
+  have hh : Z^(2*k) ≤ origin n Z*Z^16 := by
+    have h : Z^(2*k-16)≤origin n Z := by
+      rw [origin,Nat.le_div_iff_mul_le (by positivity),← pow_add,show 2*k-16+20=2*k+4 by omega]
+      exact e.sqrt
+    apply le_trans _ (Nat.mul_le_mul_right _ h)
+    rw [← pow_add,show 2*k-16+16=2*k by omega]
+  rw [show (32:ℕ)=16+16 by decide,pow_add,← mul_assoc]
+  exact Nat.mul_le_mul_right _ ((mem_pool.mp hp).2.2.1.trans hh)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+open SplitSieve (primes mem_primes primes_mono g)
+open RedLog (pool mem_pool)
+open RootMoment (drift bias)
+
+theorem fixed_logs (hz : 0<Z) (hk : 13≤k) (hc : 49+2*SplitSieve.surplus≤log Z) :
+    6*log Z ≤ ∑ p∈fixed Z k, SplitSieve.g p*log p := by
+  have hh : Z^(2*k-7)≤Z^(2*k) := Nat.pow_le_pow_right hz (by omega)
+  rw [fixed,Uniform.pool_sdiff,sum_sdiff_eq_sub (primes_mono hh)]
+  have hl := SplitSieve.g_lower (show 0<Z^(2*k) by positivity)
+  have hu := SplitSieve.g_sum (show 0<Z^(2*k-7) by positivity)
+  rw [Nat.cast_pow,log_pow] at hl hu
+  rw [Nat.cast_sub (by omega)] at hu
+  push_cast at hu hl
+  linarith only [hu,hl,hc]
+
+theorem fixed_recips (hz : 0<Z) (hk : 13≤k) (hc : 49+2*SplitSieve.surplus≤log Z) :
+    1/(k:ℝ) ≤ ∑ p∈fixed Z k, (1:ℝ)/p := by
+  have hp : 0<log Z := by linarith [SplitSieve.surplus_nn]
+  have hk' : 0<k := by omega
+  have hh : ∑ p∈fixed Z k, SplitSieve.g p*log p ≤
+      4*k*log Z * ∑ p∈fixed Z k, (1:ℝ)/p := by
+    rw [mul_sum]
+    apply sum_le_sum
+    intro p h
+    obtain ⟨hr,_,h₁,_⟩ := mem_pool.mp h
+    have hm := log_le_log (show (0:ℝ)<p by exact_mod_cast hr.pos) (Nat.cast_le.mpr h₁)
+    rw [Nat.cast_pow,log_pow] at hm
+    push_cast at hm
+    apply (mul_le_mul_of_nonneg_left hm (show 0≤SplitSieve.g p by unfold SplitSieve.g;positivity)).trans_eq
+    unfold SplitSieve.g;ring
+  apply le_of_mul_le_mul_left _ (show 0<4*k*log Z by positivity)
+  rw [show 4*k*log Z*(1/k)=4*log Z by field_simp]
+  exact (show 4*log Z≤6*log Z by linarith).trans ((fixed_logs hz hk hc).trans hh)
+
+theorem red_bias (hp : p.Prime) (hr : p%4=3) (n : ℕ) :
+    (1:ℝ)/p ≤ surplus n p/p + bias p n := by
+  have h := surplus_at hp n 0
+  rw [zero_add,pow_one,if_pos hr,if_pos hr] at h
+  rw [RootMoment.bias,h,← add_div]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  split <;> linarith [Nat.cast_nonneg (α:=ℝ) (blocked n p).card]
+
+theorem fixed_bias (hz : 0<Z) (hk : 13≤k) (hc : 49+2*SplitSieve.surplus≤log Z) (n : ℕ) :
+    1/(k:ℝ) ≤ fuel n (fixed Z k)+drift (fixed Z k) n := by
+  rw [fuel,drift,← sum_add_distrib]
+  apply (fixed_recips hz hk hc).trans
+  exact sum_le_sum fun _ h => red_bias (mem_pool.mp h).1 (mem_pool.mp h).2.1 n
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+open SplitSieve (primes mem_primes primes_mono g)
+open RedLog (pool mem_pool)
+open RootMoment (drift bias)
+
+structure Season (Z k : ℕ) : Prop where
+  index : 13≤k
+  primes : 49+2*SplitSieve.surplus≤log Z
+  size : (k:ℝ)*(160*12^(2*k+9)+1)≤log Z
+
+def abnormal (Z k n : ℕ) := 1/(2*(k:ℝ)) ≤ drift (fixed Z k) n
+
+def yieldAt (Z k n : ℕ) := log Z/k * reserve n (Z^16)
+
+theorem Season.log_pos (h : Season Z k) : 7≤log Z := by
+  linarith only [h.primes,SplitSieve.surplus_nn]
+
+theorem Season.fuel (h : Season Z k) (hz : 0<Z) (hn : ¬abnormal Z k n) :
+    1/(2*(k:ℝ)) ≤ LogMean.fuel n (fixed Z k) := by
+  have hh := fixed_bias hz h.index h.primes n
+  unfold abnormal at hn
+  rw [show (1:ℝ)/(2*k)=1/k/2 by ring] at hn ⊢
+  linarith
+
+theorem Season.reserve (h : Season Z k) : 160*12^(2*k+9)+1 ≤ log Z/k := by
+  have hk : 0<k := lt_of_lt_of_le (by decide) h.index
+  rw [le_div_iff₀ (by positivity),mul_comm]
+  exact h.size
+
+theorem Season.revenue (h : Season Z k) (e : Choice n Z k) (hn : ¬abnormal Z k n) :
+    yieldAt Z k n + 1 ≤ revenue (unram n) (origin n Z*Z^40) (origin n Z*Z^32)
+      (origin n Z*Z^8) := by
+  have hz := e.pos
+  have ht := lt_of_lt_of_le (pow_pos hz 8) (origin_min e (by have := h.index;omega))
+  have hg := (standard ht hz).revenue_bound (fixed_spec e h.index) hz h.log_pos (origin_cap e) n
+  apply le_trans _ hg
+  have hl : log (↑(origin n Z * Z^40:ℕ))-log (↑(origin n Z * Z^32:ℕ))=8*log Z := by
+    rw [Nat.cast_mul,Nat.cast_mul,Nat.cast_pow,Nat.cast_pow,log_mul (by positivity) (by positivity),
+      log_mul (by positivity) (by positivity),log_pow,log_pow]
+    push_cast;ring
+  rw [hl,yieldAt]
+  have hp : 0≤log Z := by linarith [h.log_pos]
+  have hh := mul_le_mul_of_nonneg_left (h.fuel hz hn)
+    (show 0≤2/3*(8*log Z) by positivity)
+  have hd : 0≤log Z/k := by positivity
+  rw [show 2/3*(8*log Z)*(1/(2*k))=8/3*(log Z/k) by ring] at hh
+  have hu : log Z/k+1≤2/3*(8*log Z)*LogMean.fuel n (fixed Z k)-160*12^(2*k+9) := by
+    linarith only [hh,h.reserve,hd]
+  apply le_trans _ (mul_le_mul_of_nonneg_right hu (reserve_nn _ _))
+  linarith only [reserve_one (pow_pos hz 16) n]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+open SplitSieve (primes mem_primes primes_mono g)
+open RedLog (pool mem_pool)
+open RootMoment (drift bias)
+
+def fallen (n Z k b : ℕ) :=
+    cleanError n b (Z^(k+1)) (origin n Z*Z^40) (origin n Z*Z^32)
+        (origin n Z*Z^8) (origin n Z) ≤ -(cleanCount n b (Z^(k+1)) * yieldAt Z k n)
+
+theorem pressed.fallen (h : Season Z k) (e : Choice n Z k) (hn : ¬abnormal Z k n)
+    (hb : b≤Z^(k+1)) (hp : pressed n b (Z^(k+1))) : LogMean.fallen n Z k b := by
+  have hz := e.pos
+  have hk : 12≤k := by have := h.index;omega
+  have ht := lt_of_lt_of_le (pow_pos hz 8) (origin_min e hk)
+  apply (hp _ _ _ _ (standard ht hz)).trans
+  have hi := mul_le_mul_of_nonneg_left (h.revenue e hn)
+    (show 0≤cleanCount n b (Z^(k+1)) by unfold cleanCount;positivity)
+  linarith only [hi,clean_loss_small e hk hb]
+
+theorem forced_fixed (h : Season Z k) (e : Choice n Z k) (hf : ¬GoalAt n) :
+    abnormal Z k n ∨ fallen n Z k 0 ∨ fallen n Z k (Z^(k+1)) := by
+  by_cases hn : abnormal Z k n
+  · exact .inl hn
+  right
+  have hh : (4*Z^(k+1))^4≤n := by
+    have hi := e.height
+    rw [← mul_assoc,show (2:ℕ)*2=4 by decide] at hi
+    omega
+  exact (forced_clean hf hh).imp (pressed.fallen h e hn (Nat.zero_le _))
+    (pressed.fallen h e hn le_rfl)
+
+theorem season_at (k : ℕ) (hk : 13≤k) :
+    ∃ N, ∀ n≥N, ∃ Z, Choice n Z k ∧ Season Z k := by
+  obtain ⟨N,hN⟩ := Taper.choose k
+  let d := max (49+2*SplitSieve.surplus) ((k:ℝ)*(160*12^(2*k+9)+1))
+  obtain ⟨B,hb⟩ := exists_nat_gt (exp d)
+  refine ⟨N+B^(4*k+9),fun n hn => ?_⟩
+  obtain ⟨Z,e⟩ := hN n (by omega)
+  have hh := e.max
+  have hl : B≤Z := le_of_not_gt fun h =>
+    (Nat.pow_lt_pow_left h (show 4*k+9≠0 by omega)).not_ge (by omega)
+  have hv : d≤log Z := (le_log_iff_exp_le (by have := e.pos;positivity)).mpr
+    (hb.le.trans (Nat.cast_le.mpr hl))
+  exact ⟨Z,e,hk,(le_max_left ..).trans hv,(le_max_right ..).trans hv⟩
+
+theorem late_test (hk : 13≤k) :
+    ∃ N, ∀ n≥N, ¬GoalAt n → ∃ Z, Choice n Z k ∧ Season Z k ∧
+      (abnormal Z k n ∨ fallen n Z k 0 ∨ fallen n Z k (Z^(k+1))) := by
+  obtain ⟨N,hN⟩ := season_at k hk
+  refine ⟨N,fun n hn hf => ?_⟩
+  obtain ⟨Z,e,h⟩ := hN n hn
+  exact ⟨Z,e,h,forced_fixed h e hf⟩
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+open SplitSieve (primes mem_primes primes_mono g)
+open RedLog (pool mem_pool)
+open RootMoment (drift bias)
+
+def exceptions (Z k : ℕ) := (range (Z^(4*k+9))).filter (abnormal Z k)
+def factor (k : ℕ) := 64 * RootMoment.coef 1 * (2*(k:ℝ))^2
+
+theorem exceptions_mem (e : Choice n Z k) (ha : abnormal Z k n) :
+    n∈exceptions Z k := mem_filter.mpr ⟨mem_range.mpr (by have := e.max;omega),ha⟩
+
+theorem exceptional_count (hz : 0<Z) (hk : 13≤k) :
+    ((exceptions Z k).card:ℝ) ≤ factor k * (Z:ℝ)^(2*k+16) := by
+  have hg : RootMoment.Grid (Z^(2*k)) (Z^(4*k+9)) (2*1) :=
+    ⟨by positivity,by rw [← pow_mul];exact Nat.pow_le_pow_right hz (by omega)⟩
+  have hs : fixed Z k ⊆ primes (Z^(2*k)) := by
+    rw [fixed,Uniform.pool_sdiff]
+    exact sdiff_subset
+  have ht : fixed Z k ⊆ Ioc (Z^(2*k-7)) (Z^(2*k)) := by
+    intro p hp
+    obtain ⟨_,_,h₁,h₂⟩ := mem_pool.mp hp
+    exact mem_Ioc.mpr ⟨h₂,h₁⟩
+  have hl : ∑ _i∈exceptions Z k,(1/(2*(k:ℝ)))^(2*1) ≤
+      ∑ i∈range (Z^(4*k+9)), drift (fixed Z k) i^(2*1) := by
+    apply le_trans _ (sum_le_sum_of_subset_of_nonneg (show exceptions Z k ⊆ range (Z^(4*k+9)) from filter_subset ..)
+      (fun _ _ _ => sq_nonneg _))
+    exact sum_le_sum fun _ hi => pow_le_pow_left₀ (by positivity) (mem_filter.mp hi).2 _
+  have ha := (hl.trans (RootMoment.major hg hs)).trans (mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (RootMoment.var_nn _) (RootMoment.var_max (by positivity) ht) 1)
+    (mul_nonneg (by positivity) (RootMoment.coef_pos _).le))
+  have hk' : 0<k := by omega
+  rw [sum_const,nsmul_eq_mul,Nat.cast_pow,Nat.cast_pow,pow_one,div_pow,one_pow,
+    ← mul_div_assoc,mul_one,div_le_iff₀ (by positivity)] at ha
+  apply ha.trans_eq
+  rw [factor,show 4*k+9=2*k+16+(2*k-7) by omega,pow_add]
+  field_simp
+  <;> ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open ArithmeticFunction (sum_eq_iff_sum_mul_moebius_eq moebius abs_moebius_le_one)
+
+theorem mu_delta (hm : 0<M) :
+    ∑ d∈M.divisors,(moebius d:ℝ) = if M=1 then 1 else 0 := by
+  have hh (n : ℕ) (hn : 0<n) : ∑ d∈n.divisors,(if d=1 then (1:ℝ) else 0)=1 := by
+    rw [sum_ite_eq',if_pos (Nat.mem_divisors.mpr ⟨one_dvd _,hn.ne'⟩)]
+  have ht := sum_eq_iff_sum_mul_moebius_eq.mp hh M hm
+  rw [Nat.sum_divisorsAntidiagonal (fun a _ => (moebius a:ℝ)*1)] at ht
+  simpa only [mul_one] using ht
+
+theorem mu_ratio (hm : 0<M) :
+    ∑ d∈M.divisors,(moebius d:ℝ)/d = M.totient/(M:ℝ) := by
+  have hh (n : ℕ) (_ : 0<n) : ∑ d∈n.divisors,(d.totient:ℝ)=(n:ℝ) := by
+    exact_mod_cast Nat.sum_totient n
+  have ht := sum_eq_iff_sum_mul_moebius_eq.mp hh M hm
+  rw [Nat.sum_divisorsAntidiagonal (fun a b => (moebius a:ℝ)*b)] at ht
+  rw [← ht,sum_div]
+  apply sum_congr rfl
+  intro d hd
+  have he := (Nat.mem_divisors.mp hd).1
+  have hd' := Nat.pos_of_dvd_of_pos he hm
+  rw [Nat.cast_div he (by positivity : (d:ℝ)≠0)]
+  field_simp
+
+theorem mu_coprime (hm : 0<M) (x : ℕ) :
+    ∑ d∈M.divisors with d∣x,(moebius d:ℝ) = if x.Coprime M then 1 else 0 := by
+  have hg := Nat.gcd_pos_of_pos_right x hm
+  have hh : M.divisors.filter (fun d => d∣x) = (x.gcd M).divisors := by
+    ext d
+    simp [Nat.mem_divisors,hm.ne',hg.ne',Nat.dvd_gcd_iff,and_comm]
+  rw [hh,mu_delta hg]
+
+def multiples (S : Finset ℕ) (f : ℕ → ℕ) (d : ℕ) := S.filter fun i => d∣f i
+
+theorem coprime_count (hm : 0<M) (S : Finset ℕ) (f : ℕ → ℕ) :
+    ((S.filter fun i => (f i).Coprime M).card:ℝ) =
+      ∑ d∈M.divisors,(moebius d:ℝ)*(multiples S f d).card := by
+  simp only [multiples,← sum_boole,mul_sum]
+  rw [sum_comm]
+  apply sum_congr rfl
+  intro i _
+  simp only [mul_ite,mul_zero,mul_one,← sum_filter,mu_coprime hm]
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open ArithmeticFunction (sum_eq_iff_sum_mul_moebius_eq moebius abs_moebius_le_one)
+
+def share (M : ℕ) := M.totient/(M:ℝ)
+
+theorem count_cost (hm : 0<M) (S : Finset ℕ) (f : ℕ → ℕ)
+    (hh : ∀ d∈M.divisors, |(↑(multiples S f d).card:ℝ)-u/d| ≤ 1) :
+    |((S.filter fun i => (f i).Coprime M).card:ℝ) - u*share M| ≤ M.divisors.card := by
+  rw [coprime_count hm,share,← mu_ratio hm,mul_sum,← sum_sub_distrib]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans (b:=∑ _d∈M.divisors,(1:ℝ))
+  · apply sum_le_sum
+    intro d hd
+    rw [show (moebius d:ℝ)*(multiples S f d).card-u*((moebius d:ℝ)/d) =
+      (moebius d:ℝ)*((multiples S f d).card-u/d) by ring,abs_mul]
+    have ha : |(moebius d:ℝ)|≤1 := by exact_mod_cast abs_moebius_le_one (n:=d)
+    exact (mul_le_of_le_one_left (abs_nonneg _) ha).trans (hh d hd)
+  simp
+
+theorem share_lower (hm : 0<M) : 1≤(M.divisors.card:ℝ)*share M := by
+  have hp : 0<M.totient := Nat.totient_pos.mpr hm
+  have hl : M ≤ M.divisors.card*M.totient := by
+    calc
+      M = ∑ d∈M.divisors,d.totient := (Nat.sum_totient M).symm
+      _ ≤ ∑ _d∈M.divisors,M.totient := sum_le_sum fun _ hd =>
+        Nat.le_of_dvd hp (Nat.totient_dvd_of_dvd (Nat.mem_divisors.mp hd).1)
+      _ = _ := by simp
+  rw [share,← mul_div_assoc,one_le_div (by positivity)]
+  exact_mod_cast hl
+
+def lane (n b L d r : ℕ) := (range L).filter fun i => point n (b+i)%d=r
+
+theorem lane_cost (ho : d%2=1) (hr : r<d) (n b L : ℕ) :
+    |((lane n b L d r).card:ℝ)-L/(d:ℝ)|≤1 := by
+  have hc : d.Coprime 2 := Nat.coprime_two_right.mpr (Nat.odd_iff.mpr ho)
+  obtain ⟨j,hj,he⟩ := index_residue (a:=phase n+2*b) hc hr
+  have hh : lane n b L d r = Bilinear.line L d j := by
+    ext i
+    rw [lane,Bilinear.line,mem_filter,mem_filter,point,mul_add,← add_assoc,he]
+  rw [hh]
+  simpa using (Rat.cast_le (K:=ℝ)).mpr (Bilinear.line_error L hj)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open ArithmeticFunction (sum_eq_iff_sum_mul_moebius_eq moebius abs_moebius_le_one)
+
+theorem clean_est (n b L : ℕ) :
+    |cleanCount n b L - L*share (8*n+1)| ≤ (8*n+1).divisors.card := by
+  apply count_cost (show 0<8*n+1 by omega) (range L) (fun i => point n (b+i))
+  intro d hd
+  have he : multiples (range L) (fun i => point n (b+i)) d=lane n b L d 0 := by
+    ext i
+    rw [multiples,lane,mem_filter,mem_filter,Nat.dvd_iff_mod_eq_zero]
+  have ho := odd_dvd (show (8*n+1)%2=1 by omega) (Nat.mem_divisors.mp hd).1
+  rw [he]
+  exact lane_cost ho (by omega) n b L
+
+theorem clean_lower (e : Taper.Choice n Z k) (hk : 13≤k) (b : ℕ) :
+    (Z:ℝ)^(k+1) ≤ 2*Z*cleanCount n b (Z^(k+1)) := by
+  have hz := e.pos
+  have hm : 0<8*n+1 := by omega
+  have hh := (abs_le.mp (clean_est n b (Z^(k+1)))).1
+  have ht : ((8*n+1).divisors.card:ℝ) ≤ Z := by exact_mod_cast e.divisors _ le_rfl
+  have ha := (share_lower hm).trans
+    (mul_le_mul_of_nonneg_right ht (by unfold share;positivity))
+  rw [Nat.cast_pow] at hh
+  have hu : 2*(Z:ℝ)^2 ≤ (Z:ℝ)^(k+1) := by
+    have hl : 2*Z^2≤Z^(k+1) := calc
+      _ ≤ Z*Z^2 := Nat.mul_le_mul_right _ (by have := e.lo;omega)
+      _ = Z^3 := by ring
+      _ ≤ _ := Nat.pow_le_pow_right hz (by omega)
+    exact_mod_cast hl
+  linarith only [mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg (α:=ℝ) Z),
+    mul_le_mul_of_nonneg_left ht (Nat.cast_nonneg (α:=ℝ) Z),
+    mul_le_mul_of_nonneg_left ha (show 0≤(Z:ℝ)^(k+1) by positivity),hu]
+
+theorem clean_pos (e : Taper.Choice n Z k) (hk : 13≤k) (b : ℕ) :
+    0<cleanCount n b (Z^(k+1)) := by
+  have hz := e.pos
+  exact pos_of_mul_pos_right ((show (0:ℝ)<(Z:ℝ)^(k+1) by positivity).trans_le
+    (clean_lower e hk b)) (by positivity)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open ArithmeticFunction (sum_eq_iff_sum_mul_moebius_eq moebius abs_moebius_le_one)
+
+def keptLane (n b L d r : ℕ) :=
+    (lane n b L d r).filter fun i => (point n (b+i)).Coprime (8*n+1)
+
+theorem lane_joint (ho : d%2=1) (hr : r<d) (hm : m%2=1) (hc : d.Coprime m)
+    (n b L : ℕ) :
+    |((multiples (lane n b L d r) (fun i => point n (b+i)) m).card:ℝ) -
+      (L/(d:ℝ))/m| ≤ 1 := by
+  let a := Nat.chineseRemainder hc r 0
+  have ha : a.val<d*m := Nat.chineseRemainder_lt_mul hc r 0 (by omega) (by omega)
+  have he (x : ℕ) : x%d=r ∧ m∣x ↔ x%(d*m)=a.val := by
+    have ht : x%(d*m)=a.val ↔ x ≡ a.val [MOD d*m] := by
+      rw [Nat.ModEq,Nat.mod_eq_of_lt ha]
+    rw [ht,← Nat.modEq_and_modEq_iff_modEq_mul hc,Nat.dvd_iff_mod_eq_zero]
+    have h₁ : a.val%d=r := by simpa [Nat.ModEq,Nat.mod_eq_of_lt hr] using a.property.1
+    have h₂ : a.val%m=0 := by simpa [Nat.ModEq] using a.property.2
+    simp only [Nat.ModEq,h₁,h₂]
+  have hh : multiples (lane n b L d r) (fun i => point n (b+i)) m = lane n b L (d*m) a.val := by
+    ext i
+    simp only [multiples,lane,mem_filter,and_assoc,he]
+  rw [hh,div_div,← Nat.cast_mul]
+  exact lane_cost ((odd_product d m).mpr ⟨ho,hm⟩) ha n b L
+
+theorem lane_est (ho : d%2=1) (hr : r<d) (hc : d.Coprime (8*n+1)) (b L : ℕ) :
+    |((keptLane n b L d r).card:ℝ)-cleanCount n b L/d|≤2*(8*n+1).divisors.card := by
+  have h : |((keptLane n b L d r).card:ℝ)-L/(d:ℝ)*share (8*n+1)| ≤ (8*n+1).divisors.card := by
+    apply count_cost (by omega) (lane n b L d r) (fun i => point n (b+i))
+    intro m hm
+    have hv := (Nat.mem_divisors.mp hm).1
+    exact lane_joint ho hr (odd_dvd (by omega) hv) (hc.of_dvd_right hv) n b L
+  apply (abs_sub_le _ _ _).trans (add_le_add h ?_ |>.trans_eq (two_mul _).symm)
+  rw [show L/(d:ℝ)*share (8*n+1)=L*share (8*n+1)/d by ring,abs_sub_comm,
+    ← sub_div,abs_div,Nat.abs_cast]
+  exact (div_le_self (abs_nonneg _) (by exact_mod_cast (show 1≤d by omega))).trans (clean_est n b L)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open ArithmeticFunction (sum_eq_iff_sum_mul_moebius_eq moebius abs_moebius_le_one)
+
+theorem hits_split (n b L d : ℕ) :
+    (cleanHits n b L d).card= ∑ r∈blocked n d, (keptLane n b L d r).card := by
+  have hh (r : ℕ) : keptLane n b L d r =
+      (cleanLine n b L).filter (fun i => point n (b+i)%d=r) := by
+    ext i
+    simp only [keptLane,lane,cleanLine,mem_filter]
+    tauto
+  have h := sum_fiberwise_eq_sum_filter (cleanLine n b L) (blocked n d)
+    (fun i => point n (b+i)%d) (fun _ => (1:ℕ))
+  simpa [hh,cleanHits] using h.symm
+
+def driftAt (n b L d : ℕ) : ℝ :=
+    (cleanHits n b L d).card - cleanCount n b L * (blocked n d).card/d
+
+theorem drift_bound (hc : d.Coprime (8*n+1)) (b L : ℕ) :
+    |driftAt n b L d| ≤ 2*(8*n+1).divisors.card*(blocked n d).card := by
+  by_cases ho : d%2=1
+  · have he : cleanCount n b L*(blocked n d).card/d =
+        ∑ _r∈blocked n d,cleanCount n b L/d := by rw [sum_const,nsmul_eq_mul];ring
+    rw [driftAt,he,hits_split,Nat.cast_sum,← sum_sub_distrib]
+    apply (abs_sum_le_sum_abs ..).trans
+    apply le_trans (sum_le_sum fun r hr => lane_est ho (mem_range.mp (mem_filter.mp hr).1) hc b L)
+    rw [sum_const,nsmul_eq_mul,mul_comm]
+    exact le_rfl
+  simp [driftAt,hits_split,Window.blocked_even ho]
+
+theorem drift_error (n b L X A B Y : ℕ) :
+    cleanError n b L X A B Y =
+    ∑ d∈Icc 1 X with d.Coprime (8*n+1),
+      signOdd d*bend X A B Y d*driftAt n b L d := rfl
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+theorem ramp_cost (ha : 0<A) (hh : A≤X) (hd : 0<d) :
+    |ramp A d|≤(log X)^2/4 := by
+  have hx := ha.trans_le hh
+  have hu : rise A d≤log X := max_le
+    ((sub_le_self _ (log_nonneg (by exact_mod_cast hd))).trans
+      (log_le_log (by positivity) (Nat.cast_le.mpr hh))) (log_nonneg (by exact_mod_cast hx))
+  rw [ramp,abs_of_nonneg (by positivity)]
+  exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (le_max_right ..) hu _) (by norm_num)
+
+theorem Ladder.cost (w : Ladder X A B Y) (hd : 0<d) :
+    |bend X A B Y d| ≤ (log X)^2 := by
+  have hb := w.pos.trans_le w.lo
+  have ha := hb.trans_le w.mid
+  have hx := ha.trans_le w.hi
+  rw [bend,abs_le]
+  constructor <;> linarith only [abs_le.mp (ramp_cost hx le_rfl hd),
+    abs_le.mp (ramp_cost ha w.hi hd),abs_le.mp (ramp_cost hb (w.mid.trans w.hi) hd),
+    abs_le.mp (ramp_cost w.pos (w.lo.trans (w.mid.trans w.hi)) hd)]
+
+theorem all_roots (hc : d.Coprime (8*n+1)) :
+    (blocked n d).card ≤ d.divisors.card^2 := by
+  by_cases ho : d%2=1
+  · exact Window.clean_roots ho hc
+  rw [Window.blocked_even ho,card_empty]
+  exact Nat.zero_le _
+
+def brick (n b L X A B Y d : ℕ) :=
+    signOdd d*bend X A B Y d*driftAt n b L d
+
+theorem brick_cost (e : Choice n Z k) (w : Ladder X A B Y) (hx : X≤8*n+1)
+    (hd : d∈Icc 1 X) (hc : d.Coprime (8*n+1)) (b L : ℕ) :
+    |brick n b L X A B Y d| ≤ 2*(Z:ℝ)^5 := by
+  obtain ⟨hd₀,hd₁⟩ := mem_Icc.mp hd
+  have hv : (log X)^2 ≤ (Z:ℝ)^2 := pow_le_pow_left₀
+    (log_nonneg (by exact_mod_cast (hd₀.trans hd₁ : 1≤X)))
+    ((log_le_log (by exact_mod_cast (hd₀.trans hd₁ : 0<X)) (Nat.cast_le.mpr hx)).trans
+      (choice_log e)) _
+  have hh : ((blocked n d).card:ℝ) ≤ (Z:ℝ)^2 := by
+    exact_mod_cast (all_roots hc).trans (Nat.pow_le_pow_left (e.divisors d (hd₁.trans hx)) 2)
+  have ht : ((8*n+1).divisors.card:ℝ) ≤ Z := by exact_mod_cast e.divisors _ le_rfl
+  rw [brick,abs_mul,abs_mul]
+  apply le_trans (mul_le_mul (mul_le_mul (sign_unit d) ((w.cost hd₀).trans hv)
+    (abs_nonneg _) (by norm_num)) (drift_bound hc b L) (abs_nonneg _) (by positivity))
+  apply le_trans (mul_le_mul_of_nonneg_left (mul_le_mul
+    (mul_le_mul_of_nonneg_left ht (by norm_num : (0:ℝ)≤2)) hh (by positivity)
+    (by positivity)) (by positivity))
+  exact le_of_eq (by ring)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+def far (n b L X A B Y D : ℕ) :=
+    ∑ d∈Ioc D X with d.Coprime (8*n+1), brick n b L X A B Y d
+
+theorem far_diff (e : Choice n Z k) (w : Ladder X A B Y) (hx : X≤8*n+1)
+    (b L D : ℕ) :
+    |cleanError n b L X A B Y - far n b L X A B Y D| ≤ D*(2*(Z:ℝ)^5) := by
+  let S := (Icc 1 X).filter (fun d => d.Coprime (8*n+1))
+  let T := S.filter fun d => d≤D
+  have ht : T ⊆ Icc 1 D := fun d hd =>
+    mem_Icc.mpr ⟨(mem_Icc.mp (mem_filter.mp (mem_filter.mp hd).1).1).1,(mem_filter.mp hd).2⟩
+  have hs : T.card ≤ D := (card_le_card ht).trans (by simp)
+  have hh : S.filter (fun d => ¬d≤D) = (Ioc D X).filter (fun d => d.Coprime (8*n+1)) := by
+    ext d
+    simp only [S,mem_filter,mem_Icc,mem_Ioc]
+    omega
+  have he : cleanError n b L X A B Y - far n b L X A B Y D =
+      ∑ d∈T, brick n b L X A B Y d := by
+    rw [far,← hh,sub_eq_iff_eq_add]
+    exact (sum_filter_add_sum_filter_not S _ _).symm
+  rw [he]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply le_trans (b:=∑ _d∈T, 2*(Z:ℝ)^5)
+  · apply sum_le_sum
+    intro d hd
+    have h := mem_filter.mp (mem_filter.mp hd).1
+    exact brick_cost e w hx h.1 h.2 b L
+  rw [sum_const,nsmul_eq_mul]
+  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hs) (by positivity)
+
+theorem short_small (e : Choice n Z k) (hk : 13≤k) (b : ℕ) :
+    (↑(Z^(k-6):ℕ):ℝ)*(2*(Z:ℝ)^5) ≤ cleanCount n b (Z^(k+1))/2 := by
+  have hz := e.pos
+  have hh := clean_lower e hk b
+  rw [Nat.cast_pow,le_div_iff₀ (by norm_num)]
+  apply le_of_mul_le_mul_left _ (by positivity : 0<2*(Z:ℝ))
+  apply le_trans _ hh
+  rw [show 2*(Z:ℝ)*(Z^(k-6)*(2*Z^5)*2)=8*Z^(k-6+6) by ring,
+    show k-6+6=k by omega,pow_succ']
+  have hv : (8:ℝ)≤Z := by exact_mod_cast (show 8≤Z by have := e.lo;omega)
+  exact mul_le_mul_of_nonneg_right hv (by positivity)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+def distal (n Z k b : ℕ) :=
+    far n b (Z^(k+1)) (origin n Z*Z^40) (origin n Z*Z^32)
+      (origin n Z*Z^8) (origin n Z) (Z^(k-6)) ≤
+      -(cleanCount n b (Z^(k+1))*yieldAt Z k n/2)
+
+theorem yield_one (e : Choice n Z k) (h : Season Z k) : 1≤yieldAt Z k n := by
+  have hh : 1≤log Z/k := by
+    linarith only [h.reserve,show 0≤(160:ℝ)*12^(2*k+9) by positivity]
+  exact one_le_mul_of_one_le_of_one_le hh (reserve_one (pow_pos e.pos 16) n)
+
+theorem small_end (e : Choice n Z k) (hk : 13≤k) :
+    origin n Z*Z^40 ≤ 8*n+1 := by
+  have ht := lt_of_lt_of_le (pow_pos e.pos 8) (origin_min e (by omega))
+  exact (Nat.le_mul_of_pos_right _ ht).trans (origin_near e (by omega)).1
+
+theorem fallen.far (e : Choice n Z k) (h : Season Z k) (hf : fallen n Z k b) :
+    distal n Z k b := by
+  have hk := h.index
+  have ht := lt_of_lt_of_le (pow_pos e.pos 8) (origin_min e (by omega))
+  have hh := abs_le.mp ((far_diff e (standard ht e.pos) (small_end e hk) b (Z^(k+1)) _).trans
+    (short_small e hk b))
+  unfold distal
+  unfold fallen at hf
+  linarith only [hh,hf,mul_le_mul_of_nonneg_left (yield_one e h)
+    (clean_pos e hk b).le]
+
+theorem far_test (h : Season Z k) (e : Choice n Z k) (hf : ¬GoalAt n) :
+    abnormal Z k n ∨ distal n Z k 0 ∨ distal n Z k (Z^(k+1)) :=
+  (forced_fixed h e hf).imp_right fun hh => hh.imp (fallen.far e h) (fallen.far e h)
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+theorem quadratic_deriv (u : ℝ) : HasDerivAt (fun t : ℝ => t^2/4) (u/2) u := by
+  have hh := ((hasDerivAt_id' u).pow 2).div_const 4
+  norm_num at hh
+  rw [show 2*u/4=u/2 by ring] at hh
+  exact hh
+
+theorem curve_deriv (u : ℝ) : HasDerivAt curve (max u 0 / 2) u := by
+  rcases lt_trichotomy u 0 with h|h|h
+  · rw [max_eq_right h.le,zero_div]
+    apply (hasDerivAt_const u (0:ℝ)).congr_of_eventuallyEq
+    filter_upwards [gt_mem_nhds h] with t ht
+    simp [curve,max_eq_right ht.le]
+  · subst u
+    rw [max_self,zero_div,← hasDerivWithinAt_univ,← (show Set.Iic (0:ℝ) ∪ Set.Ici 0 = Set.univ from Set.Iic_union_Ici)]
+    apply HasDerivWithinAt.union
+    · apply (hasDerivAt_const (0:ℝ) (0:ℝ)).hasDerivWithinAt.congr_of_mem _ Set.self_mem_Iic
+      exact fun x hx => by simp [curve,max_eq_right (show x≤0 from hx)]
+    · have hh := quadratic_deriv 0
+      rw [zero_div] at hh
+      apply hh.hasDerivWithinAt.congr_of_mem _ Set.self_mem_Ici
+      exact fun x hx => by simp [curve,max_eq_left (show 0≤x from hx)]
+  rw [max_eq_left h.le]
+  apply (quadratic_deriv u).congr_of_eventuallyEq
+  filter_upwards [lt_mem_nhds h] with t ht
+  simp [curve,max_eq_left ht.le]
+
+theorem shifted_deriv (u v : ℝ) :
+    HasDerivAt (fun t => curve (u-t)) (-(max (u-v) 0 / 2)) v := by
+  have hh := (curve_deriv (u-v)).comp v ((hasDerivAt_id' v).const_sub u)
+  rw [mul_neg,mul_one] at hh
+  exact hh
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+def profile (X A B Y : ℕ) (s : ℝ) :=
+    curve (log X-s)-curve (log A-s)-curve (log B-s)+curve (log Y-s)
+
+theorem Ladder.ord (w : Ladder X A B Y) :
+    log Y≤log B ∧ log B≤log A ∧ log A≤log X := by
+  have hy := w.pos
+  have hb := hy.trans_le w.lo
+  have ha := hb.trans_le w.mid
+  exact ⟨log_le_log (by positivity) (Nat.cast_le.mpr w.lo),
+    log_le_log (by positivity) (Nat.cast_le.mpr w.mid),
+    log_le_log (by positivity) (Nat.cast_le.mpr w.hi)⟩
+
+theorem Ladder.profile_anti (w : Ladder X A B Y) : Antitone (profile X A B Y) := by
+  have hh (s : ℝ) := (((shifted_deriv (log X) s).sub (shifted_deriv (log A) s)).sub
+    (shifted_deriv (log B) s)).add (shifted_deriv (log Y) s)
+  unfold profile
+  apply antitone_of_deriv_nonpos (fun s => (hh s).differentiableAt)
+  intro s
+  rw [(hh s).deriv]
+  have ⟨h₁,h₂,h₃⟩ := w.ord
+  have he := w.logs
+  simp only [max_def]
+  split_ifs <;> linarith
+
+theorem Ladder.antitone (w : Ladder X A B Y) (hd : 0<d) (he : d≤e) :
+    bend X A B Y e ≤ bend X A B Y d :=
+  w.profile_anti (log_le_log (by positivity) (Nat.cast_le.mpr he))
+
+theorem Ladder.flat (w : Ladder X A B Y) (hd : 0<d) (he : d≤Y) :
+    bend X A B Y d=incline X A B := by
+  have hb := he.trans w.lo
+  have ha := hb.trans w.mid
+  have hx := ha.trans w.hi
+  rw [bend,ramp,ramp,ramp,ramp,rise_exact hd hx,rise_exact hd ha,rise_exact hd hb,rise_exact hd he]
+  exact w.square d
+
+theorem std_incline (ht : 0<T) (hz : 0<Z) :
+    incline (T*Z^40) (T*Z^32) (T*Z^8) = 128*(log Z)^2 := by
+  simp only [incline,Nat.cast_mul,Nat.cast_pow,log_mul (by positivity : (T:ℝ)≠0)
+    (by positivity : (Z:ℝ)^40≠0),log_mul (by positivity : (T:ℝ)≠0)
+    (by positivity : (Z:ℝ)^32≠0),log_mul (by positivity : (T:ℝ)≠0)
+    (by positivity : (Z:ℝ)^8≠0),log_pow]
+  push_cast;ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+theorem pull_min {F G : ℕ → ℝ} (hd : D<Y) (hy : Y<X)
+    (hc : ∀ i, D< i → i≤Y → F i=t) (ha : ∀ i, Y≤ i → i<X → F (i+1)≤F i)
+    (he : F X=0) :
+    ∃ s, Y≤ s ∧ s<X ∧
+      t*(∑ d∈Ioc D s,G d) ≤ ∑ d∈Ioc D X,F d*G d := by
+  obtain ⟨s,hs,hm⟩ := exists_min_image (Ico Y X) (fun s => ∑ d∈Ioc D s,G d)
+    (nonempty_Ico.mpr hy)
+  have hh (i : ℕ) (hi : Y≤ i) (hx : i≤X) :
+      F i*(∑ d∈Ioc D i,G d)+(t-F i)*(∑ d∈Ioc D s,G d) ≤
+        ∑ d∈Ioc D i,F d*G d := by
+    induction i,hi using Nat.le_induction with
+    | base =>
+      rw [hc Y hd le_rfl,sub_self,zero_mul,add_zero,mul_sum]
+      apply sum_le_sum
+      intro i hi
+      rw [hc i (mem_Ioc.mp hi).1 (mem_Ioc.mp hi).2]
+    | succ i hi ih =>
+      have hw := mul_le_mul_of_nonneg_left (hm i (mem_Ico.mpr ⟨hi,hx⟩))
+        (sub_nonneg.mpr (ha i hi hx))
+      rw [sum_Ioc_succ_top (hd.le.trans hi),sum_Ioc_succ_top (hd.le.trans hi)]
+      linarith only [hw,ih (by omega)]
+  refine ⟨s,(mem_Ico.mp hs).1,(mem_Ico.mp hs).2,?_⟩
+  simpa only [he,zero_mul,sub_zero,zero_add] using hh X hy.le le_rfl
+
+def plain (n b L D s : ℕ) :=
+    ∑ d∈Ioc D s with d.Coprime (8*n+1), signOdd d*driftAt n b L d
+
+theorem Ladder.pull (w : Ladder X A B Y) (hd : D<Y) (hy : Y<X) (n b L : ℕ) :
+    ∃ s, Y≤ s ∧ s<X ∧ incline X A B * plain n b L D s ≤ far n b L X A B Y D := by
+  let G (d : ℕ) := if d.Coprime (8*n+1) then signOdd d*driftAt n b L d else 0
+  obtain ⟨s,hs,hx,h⟩ := pull_min (F:=bend X A B Y) (G:=G) hd hy
+    (fun _ hi he => w.flat (by omega) he)
+    (fun i hi _ => w.antitone (w.pos.trans_le hi) (Nat.le_succ i)) (w.bend_zero le_rfl)
+  refine ⟨s,hs,hx,?_⟩
+  rw [plain,sum_filter,far,sum_filter]
+  apply h.trans_eq
+  apply sum_congr rfl
+  intro d _
+  dsimp [G,brick]
+  split <;> ring
+
+end
+end A262954.LogMean
+
+namespace A262954.LogMean
+open Finset Sift DivSum Real
+open scoped Classical
+noncomputable section
+variable {c n M R T U d a i b L H A X W q V k j m s h p r e Y Z g D x y P Q : ℕ}
+variable {t u v : ℝ}
+
+variable {f f₁ f₂ f₃ : AF}
+
+variable {B N : ℕ}
+open SplitSieve (point)
+variable {S : Finset ℕ}
+
+open Taper (Choice)
+open MainWeight (root)
+
+open SplitSieve (primes mem_primes primes_mono g)
+open RedLog (pool mem_pool)
+open RootMoment (drift bias)
+
+theorem origin_gt (e : Choice n Z k) (hk : 13≤k) : Z^(k-6)<origin n Z := by
+  have hz := e.pos
+  have hz' : 1<Z := by have := e.lo;omega
+  apply lt_of_lt_of_le (Nat.pow_lt_pow_right hz' (show k-6<k-5 by omega))
+  rw [origin,Nat.le_div_iff_mul_le (by positivity),← pow_add]
+  exact (Nat.pow_le_pow_right hz (by omega : k-5+20 ≤ 2*k+4)).trans e.sqrt
+
+def slump (n Z k b : ℕ) := ∃ s, origin n Z≤ s ∧ s<origin n Z*Z^40 ∧
+    plain n b (Z^(k+1)) (Z^(k-6)) s ≤
+      -(cleanCount n b (Z^(k+1))*reserve n (Z^16)/(256*k*log Z))
+
+theorem distal.plain (e : Choice n Z k) (h : Season Z k) (hf : distal n Z k b) :
+    slump n Z k b := by
+  have hk := h.index
+  have hk' : 0<k := by omega
+  have hz := e.pos
+  have hz' : 1<Z := by have := e.lo;omega
+  have hp : 0<log Z := by linarith only [h.log_pos]
+  have ht := origin_gt e hk
+  have hv := (Nat.zero_le _).trans_lt ht
+  have hh : origin n Z<origin n Z*Z^40 := by
+    exact lt_mul_of_one_lt_right hv (one_lt_pow₀ hz' (by decide))
+  obtain ⟨s,hs,hx,he⟩ := (standard hv hz).pull ht hh n b (Z^(k+1))
+  refine ⟨s,hs,hx,?_⟩
+  rw [std_incline hv hz] at he
+  apply le_of_mul_le_mul_left _ (by positivity : 0<128*(log Z)^2)
+  apply (he.trans hf).trans_eq
+  unfold yieldAt
+  field_simp
+  <;> ring
+
+theorem plain_test (h : Season Z k) (e : Choice n Z k) (hf : ¬GoalAt n) :
+    abnormal Z k n ∨ slump n Z k 0 ∨ slump n Z k (Z^(k+1)) :=
+  (far_test h e hf).imp_right fun hh => hh.imp (distal.plain e h) (distal.plain e h)
+
+theorem plain_late (hk : 13≤k) :
+    ∃ N, ∀ n≥N, ¬GoalAt n → ∃ Z, Choice n Z k ∧ Season Z k ∧
+      (n∈exceptions Z k ∨ slump n Z k 0 ∨ slump n Z k (Z^(k+1))) := by
+  obtain ⟨N,hN⟩ := season_at k hk
+  refine ⟨N,fun n hn hf => ?_⟩
+  obtain ⟨Z,e,h⟩ := hN n hn
+  exact ⟨Z,e,h,(plain_test h e hf).imp_left (exceptions_mem e)⟩
+
+end
+end A262954.LogMean

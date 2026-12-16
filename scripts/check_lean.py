@@ -8,17 +8,15 @@ import re
 import shutil
 import subprocess
 import time
+import tempfile
 from bisect import bisect_right
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CHECK_VERSION = "1dc99ac3ee5d1f361f8fa54c94412599ee77486686a3d2d81a822a91e101de71"
+LATER_COMMIT = "346d49272c4e75ac2fa3cd7c450eb1425545a6d1"
 SUPPLEMENTAL_COMMIT = "c660daf760d1c8aed5f8ff31efbf604df996df5e"
-SUPPLEMENTAL = {
-    f"OMAReductions.R_oeis_a259899_R{step}": f"reductions/oeis-a259899.R{step}.lean"
-    for step in (1, 2)
-}
 DECL = re.compile(
     r"(?m)^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*"
     r"(?:(?:private|protected|public|local|scoped|noncomputable)[ \t]+)*"
@@ -100,7 +98,32 @@ def unlink_output(path):
             target.unlink()
 
 
-def stage(oma, fc, scratch, items):
+# Some libraries only ship the submodules used by Mathlib in its cache.
+PROBES = ("Mathlib", "Plausible", "Batteries", "Aesop", "Qq", "ProofWidgets.Util",
+          "ImportGraph.Tools", "LeanSearchClient")
+ROOTS = {m.split(".")[0] for m in PROBES} | {
+    "Lean", "Init", "Std", "Lake", "Cli", "OMAStatements", "OMAReductions",
+    "FormalConjectures", "FormalConjecturesUtil", "FormalConjecturesForMathlib",
+}
+
+
+class EnvironmentFailure(RuntimeError):
+    pass
+
+
+def environment_error(message):
+    if "failed to create thread" in message.lower():
+        return "failed to create thread"
+    for match in re.finditer(
+        r"unknown module prefix '([^']+)'|object file '([^']+)' of module (\S+) does not exist",
+        message
+    ):
+        prefix, path, module = match.groups()
+        if (prefix or module).split(".")[0] in ROOTS or (path and ".lake/" in path):
+            return match[0]
+
+
+def stage(oma, fc, scratch, items, jobs):
     project = scratch / "project"
     project.mkdir(exist_ok=True)
     for entry in fc.iterdir():
@@ -114,10 +137,14 @@ def stage(oma, fc, scratch, items):
                 dest.symlink_to(entry, target_is_directory=entry.is_dir())
     local_lake = project / ".lake"
     local_lake.mkdir(exist_ok=True)
-    # Keep the package tree available through the existing cache. The release
-    # libraries and their artifacts are written into this private project.
-    if not (local_lake / "packages").exists():
-        (local_lake / "packages").symlink_to(fc / ".lake/packages", target_is_directory=True)
+    # Lake can write into its dependencies even during a local build.
+    packages = local_lake / "packages"
+    if packages.is_symlink():
+        packages.unlink()
+    if not packages.exists():
+        with tempfile.TemporaryDirectory(dir=local_lake) as tmp:
+            shutil.copytree(fc / ".lake/packages", Path(tmp) / "copy", symlinks=True)
+            (Path(tmp) / "copy").rename(packages)
     config = project / "lakefile.toml"
     contents = config.read_text()
     for lib in ("OMAReductions", "OMAStatements"):
@@ -127,50 +154,69 @@ def stage(oma, fc, scratch, items):
                          'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
     config.write_text(contents)
     sources = module_sources(oma)
-    needed = {module for item in items for module in item["imports"]}
-    for module in sorted(needed & SUPPLEMENTAL.keys() - sources.keys()):
-        # These reductions are present on the later local submission bases.
-        entry = SUPPLEMENTAL[module]
-        raw = subprocess.check_output(
-            ["git", "-C", str(oma), "show", f"{SUPPLEMENTAL_COMMIT}:{entry}"],
-            env=offline_env(),
+    # Some attempts targeted a later catalogue. Resolve missing modules
+    # transitively from the pinned supplemental tree, never a moving branch.
+    supplemental = {}
+    for revision in (SUPPLEMENTAL_COMMIT, LATER_COMMIT):
+        entries = subprocess.check_output(
+            ["git", "-C", str(oma), "ls-tree", "-r", "--name-only", revision,
+             "--", "reductions", "statements"], text=True, env=offline_env()
         )
-        dest = project.joinpath(*module.split(".")).with_suffix(".lean")
-        if not dest.exists() or dest.read_bytes() != raw:
-            dest.write_bytes(raw)
-        sources[module] = dest
+        for entry in entries.splitlines():
+            if not entry.endswith(".lean"):
+                continue
+            prefix = "OMAReductions.R_" if entry.startswith("reductions/") else "OMAStatements.S_"
+            module = prefix + re.sub("[^A-Za-z0-9]", "_", Path(entry).stem)
+            supplemental.setdefault(module, f"{revision}:{entry}")
     requested = {m for item in items for m in item["imports"]
-                 if m in sources or m.startswith(("FormalConjectures.", "FormalConjecturesUtil.",
+                 if m in sources or m in supplemental or m.startswith(("FormalConjectures.", "FormalConjecturesUtil.",
                                                  "FormalConjecturesForMathlib."))}
     remaining = list(sorted(requested))
     staged = set()
     while remaining:
         module = remaining.pop()
-        if module in staged or module not in sources:
+        if module in staged or (module not in sources and module not in supplemental):
             continue
         staged.add(module)
         dest = project.joinpath(*module.split(".")).with_suffix(".lean")
-        value = sources[module].read_bytes()
+        if module in sources:
+            value = sources[module].read_bytes()
+        else:
+            value = subprocess.check_output(
+                ["git", "-C", str(oma), "show", supplemental[module]],
+                env=offline_env(),
+            )
         if not dest.exists() or dest.read_bytes() != value:
             dest.write_bytes(value)
         remaining.extend(IMPORT.findall(value.decode("utf-8")))
     env = offline_env()
     lake = executable("lake")
-    if requested:
-        log = scratch / "dependencies.log"
-        with log.open("w") as output:
-            try:
-                subprocess.run([lake, "build", *sorted(requested)], cwd=project, env=env,
-                               stdout=output, stderr=subprocess.STDOUT, timeout=1200)
-            except subprocess.TimeoutExpired:
-                print("Dependency staging reached its 20-minute limit.", flush=True)
+    env["LEAN_NUM_THREADS"] = str(jobs)
     run = subprocess.run([lake, "env", "env", "-0"], cwd=project, env=env,
-                         timeout=30, capture_output=True, check=True)
+                         timeout=30, capture_output=True)
+    if run.returncode:
+        raise EnvironmentFailure("Lake environment failed: " + os.fsdecode(run.stderr + run.stdout))
     env = dict(os.fsdecode(part).split("=", 1) for part in run.stdout.split(b"\0") if part)
     env["LEAN_PATH"] = os.pathsep.join(
         str((project / p).absolute()) for p in env["LEAN_PATH"].split(os.pathsep) if p
     )
     lean = shutil.which("lean", path=env["PATH"]) or executable("lean")
+    probe = project / "CheckImports.lean"
+    probe.write_text("".join(f"import {m}\n" for m in PROBES))
+    test = subprocess.run([lean, "-j1", probe.name], cwd=project, env=env,
+                          capture_output=True, text=True, timeout=1200)
+    if test.returncode:
+        raise EnvironmentFailure("Mathlib package preflight failed: " + test.stdout + test.stderr)
+    if requested:
+        log = scratch / "dependencies.log"
+        with log.open("w") as output:
+            build = subprocess.run([lake, "build", *sorted(requested)], cwd=project,
+                                   env={**offline_env(), "LEAN_NUM_THREADS": str(jobs)},
+                                   stdout=output, stderr=subprocess.STDOUT, timeout=1200)
+        if build.returncode:
+            details = log.read_text(errors="replace")
+            cause = environment_error(details) or details[-1500:]
+            raise EnvironmentFailure(f"Dependency staging failed (see {log}): {cause}")
     return project, env, lean
 
 
@@ -200,7 +246,7 @@ def run_lean(project, env, lean, directory, item, output, flags, audited, remain
     if audited:
         text += "\n" + AUDIT
     filename.write_text(text, encoding="utf-8")
-    args = [lean, "-j1", "--json", f"--root={directory}", *flags]
+    args = [lean, "-j1", "-M131072", "--json", f"--root={directory}", *flags]
     if item["needs_output"]:
         args.extend(("-o", str(output)))
     args.append(str(filename))
@@ -208,6 +254,10 @@ def run_lean(project, env, lean, directory, item, output, flags, audited, remain
     process = subprocess.run(["timeout", "--kill-after=5", f"{remaining:.3f}", *args], cwd=project,
                              env=file_env, text=True, errors="replace", capture_output=True)
     result = inspect_output(process.stdout, item["text"].count("\n") + 2)
+    diagnostics = process.stdout if process.returncode else "\n".join(msg for _, msg in result[0])
+    problem = environment_error(process.stderr + "\n" + diagnostics)
+    if problem:
+        raise EnvironmentFailure(problem)
     return process, result
 
 
@@ -229,6 +279,9 @@ def compile_source(project, env, lean, directory, item, deps, revision):
     try:
         old = json.loads(cache.read_text())
     except (FileNotFoundError, ValueError):
+        old = None
+    if old is not None and environment_error(old["first"]):
+        cache.unlink()
         old = None
     if old is not None:
         missing = re.search(r"object file '([^']+)' of module .* does not exist", old["first"])
@@ -280,7 +333,7 @@ def compile_source(project, env, lean, directory, item, deps, revision):
     first = ""
     interrupted = process.returncode in (137, -9, -15) and time.monotonic() < deadline - 1
     if interrupted:
-        first = source_error or "Lean was stopped before the 20-minute limit"
+        raise EnvironmentFailure("Lean was stopped before the time limit")
     elif process.returncode in (124, 137):
         first = source_error or "20-minute limit reached"
     elif not compiled:
@@ -308,8 +361,30 @@ def compile_source(project, env, lean, directory, item, deps, revision):
     return result
 
 
+def memory_busy():
+    # Leave headroom for the running compilers to grow. Fall back to the
+    # requested job count on systems without Linux memory accounting.
+    try:
+        data = Path("/proc/meminfo").read_text()
+    except OSError:
+        return False
+    values = dict(re.findall(r"^(MemTotal|MemAvailable):\s+(\d+)", data, re.M))
+    return int(values.get("MemAvailable", 0)) * 3 < int(values.get("MemTotal", 0))
+
+
 def verify(oma, fc, scratch, items, revision, jobs):
-    project, env, lean = stage(oma, fc, scratch, items)
+    for retry in range(4):
+        try:
+            project, env, lean = stage(oma, fc, scratch, items, jobs)
+            break
+        except EnvironmentFailure as error:
+            if retry == 3 or not environment_error(str(error)):
+                raise
+            if "failed to create thread" in str(error).lower():
+                jobs = max(1, jobs // 2)
+            print(f"{error} Retrying staging with {jobs} jobs.", flush=True)
+            time.sleep(5 * (retry + 1))
+    retries = [0] * len(items)
     names = {(item["group"], item["name"][:-5]): i for i, item in enumerate(items)}
     prereqs = [
         {names[item["group"], m] for m in item["imports"]
@@ -324,6 +399,14 @@ def verify(oma, fc, scratch, items, revision, jobs):
         item["needs_output"] = bool(followers[i])
     ready = [i for i, deps in enumerate(prereqs) if not deps]
     ready.reverse()
+    # Several large developments can each consume tens of GiB. Keep room
+    # for independent smaller files and other users of the machine.
+    large = {i for i, item in enumerate(items) if len(item["text"]) > 400_000}
+    # A process killed early may have been competing for memory. Give
+    # interrupted files the machine to themselves on their next try.
+    isolated = set()
+    blocked = {}
+    targets = {item["group"]: i for i, item in enumerate(items) if not item.get("support")}
     completed = set()
     with ThreadPoolExecutor(jobs) as pool:
         active = {}
@@ -333,16 +416,62 @@ def verify(oma, fc, scratch, items, revision, jobs):
                 # once so the compiler supplies its own missing-module error.
                 ready = sorted(set(range(len(items))) - completed, reverse=True)
             while ready and len(active) < jobs:
-                i = ready.pop()
+                if active and (memory_busy() or isolated.intersection(active.values())):
+                    break
+                if active and ready[-1] in isolated:
+                    break
+                if len(large.intersection(active.values())) >= 4:
+                    pos = next((j for j in reversed(range(len(ready)))
+                                if ready[j] not in large and ready[j] not in isolated), None)
+                    if pos is None:
+                        break
+                    i = ready.pop(pos)
+                else:
+                    i = ready.pop()
                 if i in completed or i in active.values():
                     continue
-                deps = [items[d] for d in sorted(prereqs[i] & completed)]
-                future = pool.submit(check_one, project, env, lean, scratch, items[i], deps, revision)
+                deps = [items[d] for d in sorted(prereqs[i] & completed) if "result" in items[d]]
+                item = items[i]
+                if item["group"] in blocked:
+                    if item.get("support"):
+                        completed.add(i)
+                        continue
+                    # Check the submission even after staging failed. Its
+                    # failed prerequisite prevents a stale artifact passing.
+                    deps = [blocked[item["group"]]]
+                future = pool.submit(check_one, project, env, lean, scratch, item, deps, revision)
                 active[future] = i
-            completed_futures, _ = wait(active, return_when=FIRST_COMPLETED)
+            completed_futures, _ = wait(active, timeout=15, return_when=FIRST_COMPLETED)
             for future in completed_futures:
                 i = active.pop(future)
-                items[i]["result"] = future.result()
+                try:
+                    items[i]["result"] = future.result()
+                except EnvironmentFailure as error:
+                    if retries[i] >= 3:
+                        raise EnvironmentFailure(f"{items[i]['path']}: {error} after three retries") from error
+                    if "failed to create thread" in str(error):
+                        jobs = max(1, jobs // 2)
+                    if "stopped before" in str(error):
+                        isolated.add(i)
+                    retries[i] += 1
+                    print(f"{error}, retry {retries[i]} with {jobs} jobs", flush=True)
+                    time.sleep(5 * retries[i])
+                    # Let unrelated jobs finish before retrying resource failures.
+                    ready.insert(0, i)
+                    continue
+                item = items[i]
+                group = item["group"]
+                if item.get("support") and not item["result"]["compiled"] and group not in blocked:
+                    # Only additional submissions have private support files.
+                    # Never skip a published attempt or submission itself.
+                    blocked[group] = item
+                    running = set(active.values())
+                    completed.update(j for j, other in enumerate(items)
+                                     if other.get("support") and other["group"] == group and j not in running)
+                    ready.append(targets[group])
+                elif not item.get("support") and group in blocked:
+                    failed = blocked[group]
+                    item["result"]["first"] = failed["name"] + " — " + failed["result"]["first"]
                 completed.add(i)
                 for child in followers[i]:
                     if prereqs[child] <= completed and child not in completed:

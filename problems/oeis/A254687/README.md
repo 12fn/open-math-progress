@@ -91,3 +91,7 @@ OMA.S_oeis_a254687.target_implies_strong_goldbach
   (H : ∀ (n : ℕ), 1 ≤ n → (OMA.S_oeis_a254687.a n = 0 ↔ n ∈ {1, 2, 3, 4, 6, 18, 79})) (m : ℕ) :
   4 ≤ m → Even m → ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p + q = m
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a254687.lean`](unfiled/oeis-a254687.lean) · unfiled · Proof attempt for A254687: Number of decompositions of 2n into sums of two primes p1 < p2 such that p2-p1-1 is also a prime. · `type_of% @OMA.S_oeis_a254687.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

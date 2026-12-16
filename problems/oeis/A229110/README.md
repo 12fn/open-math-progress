@@ -115,3 +115,7 @@ OMA.A229110Barrier.target_implies_no_odd_perfect
   (h : ∀ (n : ℕ), 1 ≤ n → (OMA.S_oeis_a229110.a229110 n = 0 ↔ n = 1 ∨ OMA.S_oeis_a229110.Hemiperfect n)) (n : ℕ) :
   Odd n → ¬n.Perfect
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a229110.lean`](unfiled/oeis-a229110.lean) · unfiled · Proof attempt for A229110: Sum of non-divisors of n reduced modulo n. · `type_of% @OMA.S_oeis_a229110.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)

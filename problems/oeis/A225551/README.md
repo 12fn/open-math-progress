@@ -8361,3 +8361,7 @@ OMA.S_oeis_a225551.auxiliary_cap_lower_false :
           OMA.S_oeis_a225551.Win n k w q b →
             OMA.S_oeis_a225551.kingDistance w b + 2 * OMA.S_oeis_a225551.edgeMargin n b - 4 ≤ ↑k
 ```
+
+## Beaten and unfiled work
+
+- [`oeis-a225551.lean`](unfiled/oeis-a225551.lean) · unfiled · Proof attempt for A225551: Longest checkmate in king and queen versus king endgame on an n X n chessboard. · `type_of% @OMA.S_oeis_a225551.main` · **rejected · contains sorry/admit, axioms outside the allowed set** · axioms Classical.choice, Quot.sound, propext, sorryAx · Unknown (no submission recorded)
