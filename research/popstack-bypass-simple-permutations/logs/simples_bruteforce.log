@@ -1,0 +1,14 @@
+n=1 class=1 simples=1 conj=1 OK
+n=2 class=2 simples=2 conj=2 OK
+n=3 class=6 simples=0 conj=0 OK
+n=4 class=23 simples=2 conj=2 OK
+n=5 class=97 simples=4 conj=4 OK
+n=6 class=418 simples=13 conj=13 OK
+n=7 class=1800 simples=33 conj=33 OK
+n=8 class=7717 simples=89 conj=89 OK
+n=9 class=32969 simples=232 conj=232 OK
+n=10 class=140558 simples=610 conj=610 OK
+n=11 class=598590 simples=1596 conj=1596 OK
+n=12 class=2547851 simples=4181 conj=4181 OK
+n=13 class=10842145 simples=10945 conj=10945 OK
+n=14 class=46133086 simples=28657 conj=28657 OK

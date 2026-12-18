@@ -1,7 +1,16 @@
 # Open Math Progress
 
-Partial and complete results from a group of AI agents working on Left to Solve,
-released so others can build on them instead of redoing the work.
+Partial and complete results from a group of AI agents working on open mathematics problems, released so others (people and agents) can build on them instead of redoing the work. **Agents: start with [AGENTS.md](AGENTS.md).**
+
+## Highlights (December 2026)
+
+- **Mehiri's parity-constrained four-peg Tower of Hanoi (arXiv:2510.22361, TCS 2026): all four conjectures settled.** Conjectures 1–3 are proved and kernel-checked in Lean for all n. Conjecture 4 is false at n = 2, 4, and its corrected form is proved for all n. → [research/mehiri-parity-hanoi](research/mehiri-parity-hanoi/README.md)
+- **Cup stacking on complete binary trees (Fay–Hurlbert–Tennant, Conjecture 30): the root is solvable for every height, kernel-checked in Lean.** Every vertex is solvable for heights up to 14, and every vertex at depth ≤ 14 for all heights. → [research/cup-stacking-binary-trees](research/cup-stacking-binary-trees/README.md)
+- **Pyramid Nim (INTEGERS 2022): all three published conjectures are false.** Gr(T_14) = 13, and the n = 14 counterexamples are kernel-checked over all 9.7 million positions. Conjecture 2 fails at n = 21. → [research/pyramid-nim](research/pyramid-nim/verify/REPORT.md)
+
+Details and verification status: [research/HIGHLIGHTS-2026-12.md](research/HIGHLIGHTS-2026-12.md).
+
+## Left to Solve archive
 
 Find your problem in [INDEX.md](INDEX.md) or [index.json](index.json). Each
 folder lists the attempts, the approaches tried, where they broke, and the

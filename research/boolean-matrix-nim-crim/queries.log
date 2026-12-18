@@ -1,0 +1,66 @@
+15:44 integers site: xg4.pdf downloaded (byte-identical to an earlier copy); Conjecture 1 read at p.4
+15:46 websearch: Grim graph delete non-isolated vertex threshold/half/chain/Ferrers -> Grim papers only, nothing on these classes
+15:46 websearch: Grim Adams PUMP complete multipartite Barretto Basi Miyake -> PUMP 150, PUMP 2854, arXiv 1507.05673
+15:46 websearch: "Nim played on Boolean matrices" Curran Locke Low conjecture proof -> source only
+15:48 arxiv pdf 1507.05673 (Adams et al.) read: Thm 1-6, no half/threshold/chain graphs
+15:50 PUMP 150 (Barretto-Basi-Miyake) via Wayback PDF: read, complete multipartite only
+15:50 PUMP 2854 (Davis-Donovan-Hoots): journal site 403/human-check, Wayback has abstract page only -> abstract read; full text NOT read
+15:46 zbmath: Grim graph game vertex deletion
+15:47 zbmath: Grim graphs Sprague-Grundy
+15:47 zbmath: Nim Ferrers diagram row column removal
+15:47 zbmath: game half graph delete vertex impartial
+15:47 zbmath: vertex deletion game threshold graphs Grundy
+15:47 arxiv: all:Grim AND all:graph AND (all:impartial OR all:Grundy OR all:"winning strategy")
+15:47 arxiv: all:"half graph" AND (all:Nim OR all:Grundy OR all:impartial)
+15:47 arxiv: (all:"threshold graph" OR all:"chain graph" OR all:"difference graph") AND (all:Grundy OR all:"impartial game" OR all:Nim) AND all:deletion
+15:47 arxiv: all:"Boolean matrices" AND all:Nim
+15:47 arxiv: au:Curran_S AND au:Locke
+15:48 arxiv: all:Grim AND all:graph AND (all:impartial OR all:Grundy OR all:"winning strategy")
+15:48 arxiv: all:"half graph" AND (all:Nim OR all:Grundy OR all:impartial)
+15:48 arxiv: (all:"threshold graph" OR all:"chain graph" OR all:"difference graph") AND (all:Grundy OR all:"impartial game" OR all:Nim)
+15:48 arxiv: all:"Boolean matrices" AND all:Nim
+15:48 arxiv: au:Curran AND au:Locke AND au:Low
+15:48 arxiv: all:Nim AND all:"Ferrers" AND (all:row OR all:column)
+15:48 openalex: search 'variant of Nim played on Boolean matrices' + cited_by; 'Grim' graph game citing works
+15:48 openalex: quota exhausted (rate limit) -> not usable; semanticscholar citations of arXiv:1507.05673
+15:52 arxiv: all:"Young diagram" AND (all:impartial OR all:Grundy) AND (all:row AND all:column)
+15:52 arxiv: all:LCTR
+15:53 arxiv: (all:"Young diagrams" OR all:"Ferrers diagram" OR all:partition) AND all:"impartial" AND (all:"remove a row" OR all:"removing a row" OR all:"deleting a row" OR all:"row or column")
+15:53 arxiv: all:"half graph" AND all:game
+15:53 arxiv: (all:"vertex deletion game" OR all:"node deletion game" OR all:"vertex removal game") AND (all:impartial OR all:Grundy OR all:"isolated")
+16:05 arxiv: Young diagram AND (impartial OR Grundy) AND row AND column -> 2606.16828 CRIM (Basic, Gottlieb, Krnc) = SAME GAME; 2506.04991; LCTR papers
+16:06 arxiv pdf 2606.16828 read: Prop 15 proves S_n in P iff n even (= CLL Conj 1); their Conjecture 1 (every P-position has even rank) open there
+15:54 arxiv: all:CRIM AND (all:partition OR all:partitions OR all:"Young diagram")
+15:54 arxiv: all:"Column-Row Impartial Merge"
+15:54 arxiv: au:Krnc AND (all:game OR all:partition)
+15:54 arxiv: au:Gottlieb_E AND (all:game OR all:partitions)
+15:54 arxiv: au:Basic_I OR au:Bašić_I
+15:54 arxiv: all:"integer partitions" AND all:"impartial" AND (all:rank OR all:"P-position" OR all:"P-positions")
+15:54 hexagon: CRIM
+15:54 palomar: CRIM
+15:54 hexagon: Column-Row Impartial Merge
+15:54 palomar: Column-Row Impartial Merge
+15:54 hexagon: integer partitions impartial game rank
+15:54 palomar: integer partitions impartial game rank
+15:54 hexagon: Young diagram row column removal game
+15:54 palomar: Young diagram row column removal game
+15:54 zenodo: "CRIM" AND partition AND (game OR impartial)
+15:55 zenodo: "Column-Row" AND (impartial OR Grundy) AND partition
+15:55 zenodo: "even rank" AND (impartial OR "P-position" OR "losing") AND partition
+15:55 zbmath: CRIM integer partitions game
+15:55 zbmath: Column-Row game partitions impartial
+15:55 zbmath: impartial game Young diagram remove row column
+15:55 arxiv abs 2606.16828: version list checked
+15:55 zenodo record 24641853 read
+15:55 zenodo record 22070744 read
+15:56 zenodo: "Column-Row Impartial Merge"
+15:56 zenodo: CRIM AND "Dyson rank"
+15:56 zenodo: CRIM AND (staircase OR "even rank" OR "P-positions") AND (Young OR partition)
+15:56 zenodo: Mehat AND CRIM
+15:56 zenodo: "Bašić" AND "Gottlieb" AND "Krnc"
+15:56 zenodo: title:CRIM AND (nimber OR nimbers OR losing OR impartial)
+15:56 zenodo record 24406584 read; arxiv: au:Mehat / all:CRIM losing positions
+16:20 websearch(extended): CRIM "Column-Row Impartial Merge" conjecture "even rank" proof all partitions -> no general proof; GitHub issue google-deepmind/formal-conjectures#9843 (not read: GitHub off-limits), lean4human repo on CRIM Conj 2 (not read), Zenodo 24641853
+16:20 websearch: "CRIM" "every P-position" "even rank" proved -> source only (+ FAU abstract gottlieb-57)
+15:57 local: open-math-agents/proofs/arxiv-2606.16828.lean (upstream lefttosolve2, PR 17107) = Lean proof of CRIM Conj 1 by the same word game; lefttosolve.com/p/arxiv-2606.16828
+15:59 lean: upstream-check/Combined_arxiv_2606_16828.lean compiled, exit 0, axioms [propext, Classical.choice, Quot.sound]

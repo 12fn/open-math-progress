@@ -1,0 +1,44 @@
+--- a/checker.py
++++ b/checker.py
+@@ -273,17 +273,29 @@
+         assert all(c['v0']+int(q[0])<c['h'] for q in c['classes'])
+         states.add(check_mix(c,states)); nm+=1
+     return states,nb,nm
++# Table of proof.md, Section 7: r = h mod 4 -> (d, m, 16*theta0, u, w); constants eps = 1/5000, V = 1000, N = 20.
++PROOF_TABLE={0:(4,6,(1,2,4,4,3,2),(0,-1,1,0,0,0),(0,0,-1,0,0,1)),
++             1:(1,4,(5,5,3,3),(-1,1,0,0),(0,-1,0,1)),
++             2:(2,4,(3,3,5,5),(-1,0,1,0),(0,0,-1,1)),
++             3:(3,6,(2,3,4,4,2,1),(0,0,-1,0,1,0),(0,0,-1,1,0,0))}
+ def check_asym(fn='asym.json', verbose=True):
+     """Exact (rational) verification of the numerical hypotheses of the Step Theorem (proof.md, Theorem 7.2)."""
+     from fractions import Fraction as Fr
+     D=json.load(open(fn)); eps=Fr(D['eps']); V=int(D['V']); N=int(D['N'])
++    assert (eps,V,N)==(Fr(1,5000),1000,20) and sorted(D['cases'])==['0','1','2','3'], "constants differ from proof.md Section 7"
+     assert V>=4*N+25 and 6*eps<=Fr(1,2) and N>=5
+     gam=(Fr(7,2)+6*eps)/(V-2); eta=(1+gam)*eps+gam/4
+     p=Fr(1,4); n1=lambda v: sum(abs(z) for z in v)
+     res={}
+     for r in range(4):
+         c=D['cases'][str(r)]; par,d,m=c['par'],c['d'],c['m']
+-        assert par in (0,1) and (2*par+d)%4==r and 1<=d<=4 and 2<=m<=6
++        # audit fix: the proof only covers par == 0 (v0 even); par == 1 is rejected
++        assert par==0 and (2*par+d)%4==r and 1<=d<=4 and 2<=m<=6
++        # audit fix: Step 2 of Theorem 7.2 needs u, w, 16*theta0 to be integers (so that every t_c is an even integer)
++        isint=lambda z: isinstance(z,int) and not isinstance(z,bool)
++        assert all(isint(z) for z in c['theta16']) and all(isint(z) for z in c['u']) and all(isint(z) for z in c['w']), "theta16, u, w must be integers"
++        # audit fix: the data must be the table printed in proof.md, Section 7
++        assert (d,m,tuple(c['theta16']),tuple(c['u']),tuple(c['w']))==PROOF_TABLE[r], "asym.json does not match proof.md Section 7"
+         th=[Fr(t,16) for t in c['theta16']]; u=c['u']; w=c['w']
+         assert len(th)==m and sum(th)==1 and all(t>0 for t in th) and len(u)==m and len(w)==m and sum(u)==0 and sum(w)==0
+         E=[(s,s+s2-d,s2,j) for s in range(m) for s2 in range(m) for j in range(4) if 0<=s+s2-d<=3 and (j-par-s)%2==0]
+--- a/proof.md
++++ b/proof.md
+@@ -16,7 +16,7 @@
+ 
+ ## 0. The game and the conjecture
+ 
+-Sources read for the rules: A. Veselovac, MSc thesis (Zagreb 2022), Sections 1 and 5; Fay, Hurlbert, Tennant,
++Sources read for the rules: A. Veselovac, MSc thesis (J. J. Strossmayer University of Osijek, 2022), Sections 1 and 5; Fay, Hurlbert, Tennant,
+ "Cup stacking in graphs", Discrete Math. 347 (2024), arXiv:2310.06192, Section 1 and Conjecture 30; MathOverflow 370694
+ and Math.SE 3800570 (questions by the thesis author); Gregor, Merino, Mütze, Verciani (lists trees as open).
+ They agree on the following rules.

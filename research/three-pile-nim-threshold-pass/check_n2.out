@@ -1,0 +1,42 @@
+n=2 m= 0 piles<=60 mismatches=0 
+n=2 m= 1 piles<=60 mismatches=60 ((0, 1), 'N')
+n=2 m= 2 piles<=60 mismatches=59 ((1, 2), 'P')
+n=2 m= 3 piles<=60 mismatches=0 
+n=2 m= 4 piles<=60 mismatches=0 
+n=2 m= 5 piles<=60 mismatches=58 ((2, 3), 'N')
+n=2 m= 6 piles<=60 mismatches=57 ((3, 4), 'P')
+n=2 m= 7 piles<=60 mismatches=0 
+n=2 m= 8 piles<=60 mismatches=0 
+n=2 m= 9 piles<=60 mismatches=56 ((4, 5), 'N')
+n=2 m=10 piles<=60 mismatches=55 ((5, 6), 'P')
+n=2 m=11 piles<=60 mismatches=0 
+n=2 m=12 piles<=60 mismatches=0 
+n=2 m=13 piles<=60 mismatches=54 ((6, 7), 'N')
+n=2 m=14 piles<=60 mismatches=53 ((7, 8), 'P')
+n=2 m=15 piles<=60 mismatches=0 
+n=2 m=16 piles<=60 mismatches=0 
+n=2 m=17 piles<=60 mismatches=52 ((8, 9), 'N')
+n=2 m=18 piles<=60 mismatches=51 ((9, 10), 'P')
+n=2 m=19 piles<=60 mismatches=0 
+n=2 m=20 piles<=60 mismatches=0 
+n=2 m=21 piles<=60 mismatches=50 ((10, 11), 'N')
+n=2 m=22 piles<=60 mismatches=49 ((11, 12), 'P')
+n=2 m=23 piles<=60 mismatches=0 
+n=2 m=24 piles<=60 mismatches=0 
+n=2 m=25 piles<=60 mismatches=48 ((12, 13), 'N')
+n=2 m=26 piles<=60 mismatches=47 ((13, 14), 'P')
+n=2 m=27 piles<=60 mismatches=0 
+n=2 m=28 piles<=60 mismatches=0 
+n=2 m=29 piles<=60 mismatches=46 ((14, 15), 'N')
+n=2 m=30 piles<=60 mismatches=45 ((15, 16), 'P')
+n=2 m=31 piles<=60 mismatches=0 
+n=2 m=32 piles<=60 mismatches=0 
+n=2 m=33 piles<=60 mismatches=44 ((16, 17), 'N')
+n=2 m=34 piles<=60 mismatches=43 ((17, 18), 'P')
+n=2 m=35 piles<=60 mismatches=0 
+n=2 m=36 piles<=60 mismatches=0 
+n=2 m=37 piles<=60 mismatches=42 ((18, 19), 'N')
+n=2 m=38 piles<=60 mismatches=41 ((19, 20), 'P')
+n=2 m=39 piles<=60 mismatches=0 
+n=2 m=40 piles<=60 mismatches=0 
+n=2 m=41 piles<=60 mismatches=40 ((20, 21), 'N')

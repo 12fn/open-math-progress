@@ -1,0 +1,4 @@
+lemmas L3,L4,L5,P6,T2,T4(I,II) checked for n in [2601,5200] step 97: 856197 words, all assertions passed
+lemmas L3,L4,L5,P6,T2,T4(I,II) checked for n in [701,2600] step 7: 2250287 words, all assertions passed
+lemmas L3,L4,L5,P6,T2,T4(I,II) checked for n in [10241,20480] step 1237: 2391480 words, all assertions passed
+lemmas L3,L4,L5,P6,T2,T4(I,II) checked for n in [10248,20480] step 1240: 2391480 words, all assertions passed

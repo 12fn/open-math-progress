@@ -1,0 +1,13 @@
+== Cup/StepArithNum.lean
+'Cup.N1_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N2_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N3_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N4_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N6_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N7_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.WF_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m16.747s
+user	2m12.169s
+sys	0m4.600s

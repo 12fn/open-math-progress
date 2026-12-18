@@ -1,0 +1,3 @@
+base range 2..3 (checked numerically up to 12); induction step for m >= 4
+inequalities checked: 468563, failures: 0
+P(I,G) = 12*2^m - 8*m - 10

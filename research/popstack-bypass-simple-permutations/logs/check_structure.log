@@ -1,0 +1,12 @@
+1 sortable 1 simple 1 failures (a,b,c,d): [0, 0, 0, 0] legal words: 1 (OK)
+2 sortable 2 simple 2 failures (a,b,c,d): [0, 0, 0, 0] legal words: 2 (OK)
+3 sortable 6 simple 0 failures (a,b,c,d): [0, 0, 0, 0] legal words: 6 (OK)
+4 sortable 23 simple 2 failures (a,b,c,d): [0, 0, 0, 0] legal words: 23 (OK)
+5 sortable 97 simple 4 failures (a,b,c,d): [0, 0, 0, 0] legal words: 97 (OK)
+6 sortable 418 simple 13 failures (a,b,c,d): [0, 0, 0, 0] legal words: 418 (OK)
+7 sortable 1800 simple 33 failures (a,b,c,d): [0, 0, 0, 0] legal words: 1800 (OK)
+8 sortable 7717 simple 89 failures (a,b,c,d): [0, 0, 0, 0] legal words: 7717 (OK)
+9 sortable 32969 simple 232 failures (a,b,c,d): [0, 0, 0, 0] legal words: 32969 (OK)
+10 sortable 140558 simple 610 failures (a,b,c,d): [0, 0, 0, 0] 
+11 sortable 598590 simple 1596 failures (a,b,c,d): [0, 0, 0, 0] 
+12 sortable 2547851 simple 4181 failures (a,b,c,d): [0, 0, 0, 0] 

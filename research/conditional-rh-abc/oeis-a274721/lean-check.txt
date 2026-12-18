@@ -1,0 +1,5 @@
+'OMA.A274721.Conditional.main_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.A274721.Conditional.main_of_abc85' depends on axioms: [propext, Classical.choice, Quot.sound]
+real	1m4.117s
+user	2m46.088s
+sys	0m7.082s

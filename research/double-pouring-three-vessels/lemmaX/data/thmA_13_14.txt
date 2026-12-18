@@ -1,0 +1,2 @@
+M=13: n in [45876,98304]: tested 52429, unsafe 0 ; (n in (5U,5.6U): 4915 tested, 0 safe)
+M=14: n in [91751,196608]: tested 104858, unsafe 0 ; (n in (5U,5.6U): 9830 tested, 0 safe)

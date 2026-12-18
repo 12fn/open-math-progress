@@ -1,0 +1,4 @@
+'Conditional.Pillai.a076427_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.Pillai.a053289_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.Pillai.a076427_of_ABC_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.Pillai.a053289_of_ABC_abc' depends on axioms: [propext, Classical.choice, Quot.sound]

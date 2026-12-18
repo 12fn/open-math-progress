@@ -1,0 +1,30 @@
+3 0 direct 0s
+3 1 FAIL 0s
+3 2 direct 0s
+3 3 direct 0s
+4 0 direct 0s
+4 1 direct 0s
+4 2 direct 0s
+4 3 direct 0s
+4 4 direct 0s
+5 0 direct 1s
+5 1 direct 1s
+5 2 direct 0s
+5 3 direct 2s
+5 4 direct 1s
+5 5 direct 5s
+6 0 direct 7s
+6 1 T_5 at ancestor + export rest 1s
+6 2 T_5 at ancestor + export rest 4s
+6 3 T_5 at ancestor + export rest 24s
+6 4 T_5 at ancestor + export rest 6s
+6 5 T_5 at ancestor + export rest 25s
+6 6 T_5 at ancestor + export rest 20s
+7 0 direct 70s
+7 1 T_6 at ancestor + export rest 15s
+7 2 FAIL 363s
+7 3 T_6 at ancestor + export rest 339s
+7 4 FAIL 607s
+7 5 FAIL 489s
+7 6 FAIL 611s
+7 7 FAIL 612s

@@ -1,0 +1,8 @@
+mina_M13_0.txt: rechecked 320 witnesses, 320 confirmed M-safe, 0 failed
+mina_M13_1.txt: rechecked 320 witnesses, 320 confirmed M-safe, 0 failed
+mina_M13_2.txt: rechecked 320 witnesses, 320 confirmed M-safe, 0 failed
+mina_M13_3.txt: rechecked 319 witnesses, 319 confirmed M-safe, 0 failed
+mina_M14_0.txt: rechecked 640 witnesses, 640 confirmed M-safe, 0 failed
+mina_M14_1.txt: rechecked 640 witnesses, 640 confirmed M-safe, 0 failed
+mina_M14_2.txt: rechecked 640 witnesses, 640 confirmed M-safe, 0 failed
+mina_M14_3.txt: rechecked 639 witnesses, 639 confirmed M-safe, 0 failed

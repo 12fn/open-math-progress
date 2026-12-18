@@ -1,0 +1,43 @@
+a=3 M=10: n with a|n in (5U,6.25U): 427 ; no safe candidate: 0 ; all candidates safe: 199
+a=3 M=11: n with a|n in (5U,6.25U): 853 ; no safe candidate: 0 ; all candidates safe: 398
+a=5 M=10: n with a|n in (5U,6.25U): 255 ; no safe candidate: 0 ; all candidates safe: 255
+a=5 M=11: n with a|n in (5U,6.25U): 511 ; no safe candidate: 0 ; all candidates safe: 511
+a=7 M=10: n with a|n in (5U,6.25U): 183 ; no safe candidate: 0 ; all candidates safe: 9
+a=7 M=11: n with a|n in (5U,6.25U): 366 ; no safe candidate: 0 ; all candidates safe: 17
+a=9 M=10: n with a|n in (5U,6.25U): 143 ; no safe candidate: 0 ; all candidates safe: 0
+a=9 M=11: n with a|n in (5U,6.25U): 285 ; no safe candidate: 0 ; all candidates safe: 0
+  a=11 NONE n=5632 M=10 nu=5.500 v2=9
+a=11 M=10: n with a|n in (5U,6.25U): 116 ; no safe candidate: 1 ; all candidates safe: 115
+  a=11 NONE n=11264 M=11 nu=5.500 v2=10
+a=11 M=11: n with a|n in (5U,6.25U): 233 ; no safe candidate: 1 ; all candidates safe: 232
+a=13 M=10: n with a|n in (5U,6.25U): 99 ; no safe candidate: 0 ; all candidates safe: 8
+a=13 M=11: n with a|n in (5U,6.25U): 197 ; no safe candidate: 0 ; all candidates safe: 16
+a=15 M=10: n with a|n in (5U,6.25U): 85 ; no safe candidate: 0 ; all candidates safe: 0
+a=15 M=11: n with a|n in (5U,6.25U): 171 ; no safe candidate: 0 ; all candidates safe: 0
+a=17 M=10: n with a|n in (5U,6.25U): 75 ; no safe candidate: 0 ; all candidates safe: 75
+a=17 M=11: n with a|n in (5U,6.25U): 150 ; no safe candidate: 0 ; all candidates safe: 150
+a=19 M=10: n with a|n in (5U,6.25U): 67 ; no safe candidate: 0 ; all candidates safe: 67
+a=19 M=11: n with a|n in (5U,6.25U): 135 ; no safe candidate: 0 ; all candidates safe: 135
+  a=21 NONE n=5376 M=10 nu=5.250 v2=8
+a=21 M=10: n with a|n in (5U,6.25U): 61 ; no safe candidate: 1 ; all candidates safe: 0
+  a=21 NONE n=10752 M=11 nu=5.250 v2=9
+a=21 M=11: n with a|n in (5U,6.25U): 122 ; no safe candidate: 1 ; all candidates safe: 0
+  a=23 NONE n=5888 M=10 nu=5.750 v2=8
+a=23 M=10: n with a|n in (5U,6.25U): 56 ; no safe candidate: 1 ; all candidates safe: 51
+  a=23 NONE n=11776 M=11 nu=5.750 v2=9
+a=23 M=11: n with a|n in (5U,6.25U): 111 ; no safe candidate: 1 ; all candidates safe: 101
+a=31 M=10: n with a|n in (5U,6.25U): 41 ; no safe candidate: 0 ; all candidates safe: 17
+a=31 M=11: n with a|n in (5U,6.25U): 82 ; no safe candidate: 0 ; all candidates safe: 34
+a=37 M=10: n with a|n in (5U,6.25U): 34 ; no safe candidate: 0 ; all candidates safe: 34
+a=37 M=11: n with a|n in (5U,6.25U): 69 ; no safe candidate: 0 ; all candidates safe: 69
+  a=41 NONE n=5248 M=10 nu=5.125 v2=7
+a=41 M=10: n with a|n in (5U,6.25U): 32 ; no safe candidate: 1 ; all candidates safe: 28
+  a=41 NONE n=10496 M=11 nu=5.125 v2=8
+a=41 M=11: n with a|n in (5U,6.25U): 63 ; no safe candidate: 1 ; all candidates safe: 56
+  a=43 NONE n=5504 M=10 nu=5.375 v2=7
+a=43 M=10: n with a|n in (5U,6.25U): 29 ; no safe candidate: 1 ; all candidates safe: 20
+  a=43 NONE n=11008 M=11 nu=5.375 v2=8
+a=43 M=11: n with a|n in (5U,6.25U): 59 ; no safe candidate: 1 ; all candidates safe: 41
+  a=47 NONE n=12032 M=11 nu=5.875 v2=8
+a=47 M=11: n with a|n in (5U,6.25U): 55 ; no safe candidate: 1 ; all candidates safe: 31
+a=257 M=11: n with a|n in (5U,6.25U): 10 ; no safe candidate: 0 ; all candidates safe: 10

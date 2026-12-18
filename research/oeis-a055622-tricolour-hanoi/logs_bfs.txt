@@ -1,0 +1,26 @@
+k=0: BFS done for 64 types
+k=1: BFS done for 64 types
+k=2: BFS done for 64 types
+k=3: BFS done for 64 types
+k=4: BFS done for 64 types
+k=5: BFS done for 64 types
+k=6: BFS done for 64 types
+k=7: BFS done for 64 types
+k=8: BFS done for 64 types
+k=9: BFS done for 64 types
+k=10: BFS done for 64 types
+k=11: BFS done for 64 types
+k=12: BFS done for 64 types
+k=13: BFS done for 64 types
+k=14: BFS done for 64 types
+k=15: BFS done for 64 types
+k=16: BFS done for 64 types
+(1) C_k(N,N,N) = A055622(k) for k <= 16 (both target pegs)
+(2) Lemma 1 (S1-S4) holds for k <= 16
+(3) Lemma 2 (C_k = min(D_k,V_k)) holds for all 64 types, 1 <= k <= 16
+(4) Proposition 3 (eleven linear formulas) holds for k <= 16
+ALL BFS CHECKS PASSED
+
+real	3m0.971s
+user	2m59.821s
+sys	0m0.560s

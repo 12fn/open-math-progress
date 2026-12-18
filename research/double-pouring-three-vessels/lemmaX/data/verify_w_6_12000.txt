@@ -1,0 +1,1 @@
+range [6,12000] step 1: odd=5997 evenbig=0 evencrit=5462 (all predicted safe) counterexamples=0 ; flagged=536 of which unsafe=536

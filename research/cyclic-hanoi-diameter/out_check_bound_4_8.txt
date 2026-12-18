@@ -1,0 +1,1 @@
+p=4 n=8 states=65536 h=d(0^n,(p-1)^n)=400 diameter=400 pairs_at_diameter=4 (expected 4) violations=0 pairs_with_equality_in_Thm2=784

@@ -1,0 +1,14 @@
+    0*2^m +0*m +0 :  59 pairs, e.g. F0 -> F0;  F0 -> T[RBW|-|-];  F0 -> T[RWB|-|-]
+    3*2^m +0*m -3 : 114 pairs, e.g. F0 -> F1;  F0 -> F2;  F0 -> T[-|BWR|-]
+  9/2*2^m +0*m -3 :  36 pairs, e.g. T[RBW|-|-] -> T[-|RBW|-];  T[RBW|-|-] -> T[-|-|RBW];  T[RWB|-|-] -> T[-|RWB|-]
+    6*2^m -4*m -6 :  36 pairs, e.g. F0 -> G;  F0 -> I;  F1 -> G
+    6*2^m +0*m -8 :  36 pairs, e.g. T[RBW|-|-] -> T[-|BRW|-];  T[RBW|-|-] -> T[-|-|BRW];  T[RWB|-|-] -> T[-|WRB|-]
+    6*2^m +0*m -7 :  72 pairs, e.g. T[RBW|-|-] -> T[-|BWR|-];  T[RBW|-|-] -> T[-|WRB|-];  T[RBW|-|-] -> T[-|-|WRB]
+    6*2^m +0*m -6 :  18 pairs, e.g. T[RBW|-|-] -> T[RWB|-|-];  T[RWB|-|-] -> T[RBW|-|-];  T[WRB|-|-] -> T[WBR|-|-]
+    6*2^m +0*m -3 :  18 pairs, e.g. T[RBW|-|-] -> T[WBR|-|-];  T[RWB|-|-] -> T[BWR|-|-];  T[WRB|-|-] -> T[BRW|-|-]
+ 15/2*2^m -4*m -7 :  24 pairs, e.g. G -> T[RWB|-|-];  G -> T[BWR|-|-];  G -> T[-|WRB|-]
+ 15/2*2^m +0*m -9 :  36 pairs, e.g. T[RBW|-|-] -> T[WRB|-|-];  T[RBW|-|-] -> T[BWR|-|-];  T[RWB|-|-] -> T[BRW|-|-]
+ 15/2*2^m +0*m -8 :  36 pairs, e.g. T[RBW|-|-] -> T[-|RWB|-];  T[RBW|-|-] -> T[-|-|RWB];  T[RWB|-|-] -> T[-|RBW|-]
+ 15/2*2^m +0*m -7 :  18 pairs, e.g. T[RBW|-|-] -> T[BRW|-|-];  T[RWB|-|-] -> T[WRB|-|-];  T[WRB|-|-] -> T[RWB|-|-]
+    9*2^m -4*m -9 :  24 pairs, e.g. G -> T[RBW|-|-];  G -> T[BRW|-|-];  G -> T[-|BWR|-]
+   12*2^m -8*m -10 :   2 pairs, e.g. G -> I;  I -> G

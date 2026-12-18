@@ -1,0 +1,100 @@
+n=14 total=9694845 maxg=19
+built PyrNim.Load (7 s)
+built PyrNim.Data (8 s)
+built PyrNim.Code (1 s)
+built PyrNim.Game (25 s)
+built PyrNim.Pyramid (4 s)
+built PyrNim.Moves (5 s)
+built PyrNim.Sound (5 s)
+built PyrNim.CheckCover (2 s)
+built PyrNim.Check00 (9 s)
+built PyrNim.Check01 (9 s)
+built PyrNim.Check02 (9 s)
+built PyrNim.Check03 (8 s)
+built PyrNim.Check04 (8 s)
+built PyrNim.Check05 (9 s)
+built PyrNim.Check06 (8 s)
+built PyrNim.Check07 (8 s)
+built PyrNim.Check08 (9 s)
+built PyrNim.Check09 (8 s)
+built PyrNim.Check10 (8 s)
+built PyrNim.Check11 (9 s)
+built PyrNim.Check12 (8 s)
+built PyrNim.Check13 (8 s)
+built PyrNim.Check14 (9 s)
+built PyrNim.Check15 (8 s)
+built PyrNim.Check16 (8 s)
+built PyrNim.Check17 (9 s)
+built PyrNim.Check18 (8 s)
+built PyrNim.Check19 (7 s)
+'PyrNim.not_conjecture3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.not_conjecture1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.not_theorem6Conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.Gr_T14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.Gr_M_14_13_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.conjecture3_fails_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.M_14_13_10_two_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.options_T14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.Gr_M_14_13_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.Gr_M_14_13_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.Gr_M_14_13_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.Gr_T14_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.Gr_T14_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PyrNim.Gr_pos_of_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+built PyrNim.Main (4 s)
+forbidden-construct scan: clean
+leanchecker replay PyrNim.Check00: OK
+leanchecker replay PyrNim.Check01: OK
+leanchecker replay PyrNim.Check02: OK
+leanchecker replay PyrNim.Check03: OK
+leanchecker replay PyrNim.Check04: OK
+leanchecker replay PyrNim.Check05: OK
+leanchecker replay PyrNim.Check06: OK
+leanchecker replay PyrNim.Check07: OK
+leanchecker replay PyrNim.Check08: OK
+leanchecker replay PyrNim.Check09: OK
+leanchecker replay PyrNim.Check10: OK
+leanchecker replay PyrNim.Check11: OK
+leanchecker replay PyrNim.Check12: OK
+leanchecker replay PyrNim.Check13: OK
+leanchecker replay PyrNim.Check14: OK
+leanchecker replay PyrNim.Check15: OK
+leanchecker replay PyrNim.Check16: OK
+leanchecker replay PyrNim.Check17: OK
+leanchecker replay PyrNim.Check18: OK
+leanchecker replay PyrNim.Check19: OK
+leanchecker replay PyrNim.CheckCover: OK
+leanchecker replay PyrNim.Code: OK
+leanchecker replay PyrNim.Data: OK
+leanchecker replay PyrNim.Game: OK
+leanchecker replay PyrNim.Load: OK
+leanchecker replay PyrNim.Main: OK
+leanchecker replay PyrNim.Moves: OK
+leanchecker replay PyrNim.Pyramid: OK
+leanchecker replay PyrNim.Sound: OK
+leanchecker replay of all PyrNim modules: OK (242 s)
+total 471 s
+	Command being timed: "./build.sh"
+	User time (seconds): 278.20
+	System time (seconds): 174.16
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:51.28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15830524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 65405
+	Minor (reclaiming a frame) page faults: 137406761
+	Voluntary context switches: 188087
+	Involuntary context switches: 6365
+	Swaps: 0
+	File system inputs: 14958832
+	File system outputs: 107512
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT 0

@@ -1,0 +1,6 @@
+'Conditional.Mills.mem_Ioo_of_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.Mills.exists_isMills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.Mills.lower_bound_of_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+real	0m13.438s
+user	0m16.353s
+sys	0m1.123s

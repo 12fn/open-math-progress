@@ -1,0 +1,8 @@
+(A) identities for W_k(11N) and y_i verified
+(C1) linear system reproduces the 29 OEIS terms
+    e^T p(Mt) = [-8, 16, -8, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+(B0) e^T p(Mt) = -8 (e_NNN - 2 e_1NN + e_11N)^T   [the identity used in Theorem 4]
+(B) e^T p(Mt) x~_k = 0 for k = 1..12  =>  recurrence holds for every n >= 11
+    (sanity) recurrence checked numerically for n = 11..79
+(C2) g.f. x(1+2x+2x^2-x^3-6x^4-8x^5-10x^6-8x^7-4x^8)/((1-x)(2x^5+3x^3-1)(4x^4+6x^3+2x^2-1)) confirmed
+ALL ALGEBRAIC CHECKS PASSED

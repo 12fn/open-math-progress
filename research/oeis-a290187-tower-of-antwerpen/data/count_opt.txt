@@ -1,0 +1,3 @@
+n=1  min=5  optimal solutions=3
+n=2  min=22  optimal solutions=30
+n=3  min=62  optimal solutions=12

@@ -1,0 +1,35 @@
+  FAIL n=88 M=4 P=27 eps=-0.6
+M=4: n=8 mod 16 in (5U,6.25U): 1 tested, rule fails 1
+  FAIL n=168 M=5 P=51 eps=-0.6
+  FAIL n=184 M=5 P=55 eps=0.2
+M=5: n=8 mod 16 in (5U,6.25U): 2 tested, rule fails 2
+M=6: n=8 mod 16 in (5U,6.25U): 5 tested, rule fails 0
+  FAIL n=712 M=7 P=213 eps=0.6
+M=7: n=8 mod 16 in (5U,6.25U): 10 tested, rule fails 1
+  FAIL n=1352 M=8 P=405 eps=0.6
+  FAIL n=1528 M=8 P=459 eps=-0.6
+M=8: n=8 mod 16 in (5U,6.25U): 20 tested, rule fails 2
+  FAIL n=2568 M=9 P=771 eps=-0.6
+  FAIL n=2760 M=9 P=829 eps=-1.0
+  FAIL n=2824 M=9 P=847 eps=0.2
+  FAIL n=2840 M=9 P=853 eps=-1.0
+  FAIL n=2920 M=9 P=877 eps=-1.0
+  FAIL n=3080 M=9 P=925 eps=-1.0
+M=9: n=8 mod 16 in (5U,6.25U): 40 tested, rule fails 6
+M=10: n=8 mod 16 in (5U,6.25U): 80 tested, rule fails 0
+  FAIL n=11272 M=11 P=3381 eps=0.6
+M=11: n=8 mod 16 in (5U,6.25U): 160 tested, rule fails 1
+  FAIL n=21512 M=12 P=6453 eps=0.6
+  FAIL n=24568 M=12 P=7371 eps=-0.6
+M=12: n=8 mod 16 in (5U,6.25U): 320 tested, rule fails 2
+  FAIL n=40968 M=13 P=12291 eps=-0.6
+  FAIL n=44040 M=13 P=13213 eps=-1.0
+  FAIL n=44680 M=13 P=13405 eps=-1.0
+  FAIL n=45000 M=13 P=13501 eps=-1.0
+  FAIL n=45064 M=13 P=13519 eps=0.2
+  FAIL n=45080 M=13 P=13525 eps=-1.0
+  FAIL n=45160 M=13 P=13549 eps=-1.0
+  FAIL n=45320 M=13 P=13597 eps=-1.0
+  FAIL n=46600 M=13 P=13981 eps=-1.0
+  FAIL n=49160 M=13 P=14749 eps=-1.0
+M=13: n=8 mod 16 in (5U,6.25U): 640 tested, rule fails 10

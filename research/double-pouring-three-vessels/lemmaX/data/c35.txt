@@ -1,0 +1,12 @@
+M=1: C3 tested 6 fail 0 (excluded class: 0, of which unsafe 0); C5 tested 8 fail 0
+M=2: C3 tested 13 fail 0 (excluded class: 1, of which unsafe 1); C5 tested 16 fail 0
+M=3: C3 tested 24 fail 0 (excluded class: 2, of which unsafe 2); C5 tested 32 fail 0
+M=4: C3 tested 50 fail 0 (excluded class: 4, of which unsafe 4); C5 tested 64 fail 0
+M=5: C3 tested 99 fail 0 (excluded class: 7, of which unsafe 7); C5 tested 128 fail 0
+M=6: C3 tested 200 fail 0 (excluded class: 14, of which unsafe 14); C5 tested 256 fail 0
+M=7: C3 tested 398 fail 0 (excluded class: 28, of which unsafe 28); C5 tested 512 fail 0
+M=8: C3 tested 797 fail 0 (excluded class: 57, of which unsafe 57); C5 tested 1024 fail 0
+M=9: C3 tested 1592 fail 0 (excluded class: 114, of which unsafe 114); C5 tested 2048 fail 0
+M=10: C3 tested 3186 fail 0 (excluded class: 228, of which unsafe 228); C5 tested 4096 fail 0
+M=11: C3 tested 6371 fail 0 (excluded class: 455, of which unsafe 455); C5 tested 8192 fail 0
+M=12: C3 tested 12744 fail 0 (excluded class: 910, of which unsafe 910); C5 tested 16384 fail 0

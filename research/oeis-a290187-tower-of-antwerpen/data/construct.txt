@@ -1,0 +1,15 @@
+n= 1  replayed length       6   12*2^n-8n-10 =       6   OK
+n= 2  replayed length      22   12*2^n-8n-10 =      22   OK
+n= 3  replayed length      62   12*2^n-8n-10 =      62   OK
+n= 4  replayed length     150   12*2^n-8n-10 =     150   OK
+n= 5  replayed length     334   12*2^n-8n-10 =     334   OK
+n= 6  replayed length     710   12*2^n-8n-10 =     710   OK
+n= 7  replayed length    1470   12*2^n-8n-10 =    1470   OK
+n= 8  replayed length    2998   12*2^n-8n-10 =    2998   OK
+n= 9  replayed length    6062   12*2^n-8n-10 =    6062   OK
+n=10  replayed length   12198   12*2^n-8n-10 =   12198   OK
+n=11  replayed length   24478   12*2^n-8n-10 =   24478   OK
+n=12  replayed length   49046   12*2^n-8n-10 =   49046   OK
+n=13  replayed length   98190   12*2^n-8n-10 =   98190   OK
+n=14  replayed length  196486   12*2^n-8n-10 =  196486   OK
+21 31 32 12 12 12 13 23 23 23 21 21 31 31 31 32 12 12 12 13 21 23

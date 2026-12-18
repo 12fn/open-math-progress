@@ -1,0 +1,88 @@
+36 NO MIX; have 3 0s
+37 NO MIX; have 1 0s
+38 NO MIX; have 2 0s
+39 NO MIX; have 2 0s
+40 NO MIX; have 2 0s
+41 MIX d 1 v0 20 N 2 top 12 dev 0.7500 ncand 2 classes [(21, 2), (23, 2)] 0s
+42 NO MIX; have 3 0s
+43 MIX d 1 v0 21 N 2 top 13 dev 0.7500 ncand 4 classes [(21, 1), (23, 3)] 0s
+44 NO MIX; have 2 0s
+45 NO MIX; have 3 0s
+46 NO MIX; have 2 0s
+47 NO MIX; have 3 0s
+48 NO MIX; have 4 0s
+49 MIX d 1 v0 24 N 2 top 14 dev 0.7500 ncand 2 classes [(25, 2), (27, 2)] 0s
+50 NO MIX; have 4 0s
+51 MIX d 1 v0 25 N 2 top 15 dev 0.7500 ncand 4 classes [(25, 1), (27, 3)] 0s
+52 NO MIX; have 3 0s
+53 NO MIX; have 1 0s
+54 NO MIX; have 2 0s
+55 NO MIX; have 4 0s
+56 NO MIX; have 2 0s
+57 NO MIX; have 2 0s
+58 NO MIX; have 2 0s
+59 NO MIX; have 1 0s
+60 NO MIX; have 3 0s
+61 MIX d 1 v0 30 N 2 top 18 dev 0.1250 ncand 10 classes [(31, 2), (32, 1), (33, 1)] 0s
+62 NO MIX; have 3 0s
+63 NO MIX; have 2 0s
+64 NO MIX; have 2 0s
+65 NO MIX; have 1 0s
+66 NO MIX; have 2 0s
+67 NO MIX; have 3 0s
+68 NO MIX; have 3 0s
+69 MIX d 1 v0 34 N 3 top 19 dev 0.0746 ncand 15 classes [(34, 2), (35, 3), (36, 1), (36, 2)] 1s
+70 NO MIX; have 1 0s
+71 NO MIX; have 1 0s
+72 NO MIX; have 2 0s
+73 NO MIX; have 0 0s
+74 NO MIX; have 1 0s
+75 NO MIX; have 1 0s
+76 MIX d 4 v0 36 N 4 top 22 dev 0.0793 ncand 4 classes [(36, 1), (36, 2), (38, 2), (39, 4), (40, 5), (41, 2)] 0s
+77 MIX d 1 v0 38 N 5 top 21 dev 0.0452 ncand 9 classes [(38, 6), (39, 12), (40, 9), (41, 5)] 1s
+78 MIX d 6 v0 36 N 4 top 22 dev 0.0729 ncand 1 classes [(38, 3), (39, 4), (40, 3), (41, 1), (41, 1), (42, 4)] 0s
+79 MIX d 7 v0 36 N 4 top 22 dev 0.0598 ncand 1 classes [(38, 2), (39, 3), (40, 1), (40, 2), (41, 3), (41, 2), (42, 3)] 1s
+80 MIX d 4 v0 38 N 4 top 22 dev 0.0377 ncand 8 classes [(39, 1), (40, 5), (41, 4), (41, 2), (42, 3), (42, 1)] 3s
+81 MIX d 7 v0 37 N 4 top 22 dev 0.0497 ncand 21 classes [(40, 2), (40, 2), (41, 5), (41, 1), (42, 5), (43, 1)] 5s
+82 MIX d 2 v0 40 N 5 top 23 dev 0.0798 ncand 17 classes [(40, 4), (41, 9), (41, 2), (42, 3), (42, 6), (43, 8)] 10s
+83 MIX d 3 v0 40 N 4 top 23 dev 0.0259 ncand 20 classes [(40, 1), (41, 2), (41, 1), (42, 5), (43, 3), (43, 1), (44, 3)] 4s
+84 MIX d 4 v0 40 N 3 top 24 dev 0.0362 ncand 12 classes [(40, 1), (41, 1), (42, 2), (43, 1), (44, 1), (45, 2)] 4s
+85 MIX d 3 v0 41 N 3 top 24 dev 0.0177 ncand 5 classes [(41, 1), (42, 2), (43, 2), (44, 1), (45, 1), (46, 1)] 3s
+86 MIX d 4 v0 41 N 5 top 24 dev 0.0627 ncand 3 classes [(41, 2), (42, 5), (43, 1), (43, 1), (44, 12), (45, 11)] 4s
+87 MIX d 3 v0 42 N 4 top 24 dev 0.0508 ncand 6 classes [(42, 1), (43, 4), (44, 4), (45, 1), (45, 4), (46, 2)] 3s
+88 MIX d 4 v0 42 N 5 top 25 dev 0.0397 ncand 5 classes [(43, 3), (44, 15), (45, 11), (47, 3)] 4s
+89 MIX d 7 v0 41 N 4 top 25 dev 0.0107 ncand 6 classes [(44, 5), (45, 3), (45, 4), (46, 1), (47, 3)] 4s
+90 MIX d 4 v0 43 N 5 top 25 dev 0.0140 ncand 10 classes [(43, 2), (44, 4), (45, 2), (45, 2), (46, 13), (47, 5), (47, 4)] 6s
+91 MIX d 5 v0 43 N 5 top 26 dev 0.0164 ncand 9 classes [(43, 1), (44, 3), (45, 1), (45, 6), (46, 6), (47, 10), (47, 1), (48, 3), (49, 1)] 8s
+92 MIX d 8 v0 42 N 4 top 25 dev 0.0103 ncand 13 classes [(45, 2), (45, 1), (46, 4), (47, 4), (47, 2), (48, 3)] 6s
+93 MIX d 3 v0 45 N 6 top 26 dev 0.0028 ncand 16 classes [(45, 2), (45, 11), (46, 9), (47, 2), (47, 12), (48, 18), (48, 1), (49, 9)] 11s
+94 MIX d 4 v0 45 N 5 top 26 dev 0.0019 ncand 17 classes [(46, 5), (47, 4), (47, 2), (47, 5), (48, 1), (48, 10), (49, 4), (49, 1)] 9s
+95 MIX d 3 v0 46 N 5 top 26 dev 0.0046 ncand 18 classes [(47, 7), (47, 4), (48, 1), (48, 11), (49, 8), (50, 1)] 9s
+96 MIX d 6 v0 45 N 5 top 26 dev 0.0069 ncand 10 classes [(47, 1), (48, 9), (48, 1), (48, 4), (49, 8), (49, 3), (50, 6)] 8s
+97 MIX d 3 v0 47 N 5 top 26 dev 0.0052 ncand 18 classes [(48, 6), (49, 10), (49, 2), (50, 2), (50, 3), (50, 9)] 7s
+98 MIX d 2 v0 48 N 5 top 27 dev 0.0059 ncand 20 classes [(48, 4), (49, 1), (49, 5), (50, 15), (51, 7)] 7s
+99 MIX d 3 v0 48 N 3 top 27 dev 0.0119 ncand 25 classes [(48, 1), (49, 1), (50, 3), (51, 1), (51, 1), (52, 1)] 5s
+100 MIX d 4 v0 48 N 3 top 28 dev 0.0120 ncand 7 classes [(48, 1), (49, 1), (50, 1), (50, 1), (51, 1), (52, 2), (53, 1)] 4s
+101 MIX d 7 v0 47 N 4 top 28 dev 0.0300 ncand 5 classes [(50, 4), (51, 3), (51, 2), (52, 6), (53, 1)] 2s
+102 MIX d 4 v0 49 N 5 top 28 dev 0.0090 ncand 14 classes [(50, 2), (50, 5), (51, 6), (52, 2), (52, 8), (53, 9)] 3s
+103 MIX d 3 v0 50 N 5 top 28 dev 0.0068 ncand 7 classes [(50, 1), (51, 8), (52, 14), (52, 1), (53, 5), (54, 3)] 4s
+104 MIX d 6 v0 49 N 5 top 29 dev 0.0286 ncand 9 classes [(50, 1), (51, 1), (52, 11), (52, 4), (53, 11), (54, 2), (55, 2)] 3s
+105 MIX d 5 v0 50 N 5 top 29 dev 0.0158 ncand 15 classes [(51, 3), (52, 8), (53, 12), (54, 6), (55, 3)] 4s
+106 MIX d 6 v0 50 N 4 top 29 dev 0.0026 ncand 9 classes [(52, 4), (53, 3), (54, 2), (54, 2), (55, 2), (55, 3)] 6s
+107 MIX d 3 v0 52 N 4 top 29 dev 0.0099 ncand 11 classes [(52, 1), (53, 2), (54, 7), (55, 1), (55, 2), (55, 1), (56, 2)] 3s
+108 MIX d 2 v0 53 N 4 top 30 dev 0.0113 ncand 14 classes [(53, 2), (54, 2), (54, 4), (55, 1), (55, 5), (56, 1), (57, 1)] 3s
+109 MIX d 5 v0 52 N 4 top 30 dev 0.0105 ncand 13 classes [(52, 1), (54, 3), (55, 4), (56, 5), (57, 1), (57, 1), (58, 1)] 4s
+110 MIX d 6 v0 52 N 4 top 30 dev 0.0073 ncand 9 classes [(53, 2), (54, 3), (55, 1), (56, 3), (57, 3), (57, 3), (58, 1)] 3s
+111 MIX d 5 v0 53 N 4 top 30 dev 0.0058 ncand 10 classes [(54, 3), (55, 2), (56, 3), (57, 1), (57, 3), (58, 4)] 3s
+112 MIX d 6 v0 53 N 4 top 31 dev 0.0483 ncand 5 classes [(54, 1), (55, 2), (56, 3), (57, 5), (58, 3), (59, 2)] 1s
+113 MIX d 3 v0 55 N 5 top 31 dev 0.0788 ncand 14 classes [(55, 1), (56, 11), (57, 10), (58, 4), (59, 3), (60, 3)] 3s
+114 MIX d 4 v0 55 N 5 top 32 dev 0.0141 ncand 2 classes [(55, 4), (55, 1), (56, 4), (57, 6), (57, 2), (58, 2), (59, 5), (60, 5), (61, 3)] 5s
+115 MIX d 5 v0 55 N 5 top 32 dev 0.0046 ncand 7 classes [(56, 6), (57, 4), (57, 2), (58, 6), (59, 6), (60, 1), (60, 4), (61, 3)] 14s
+116 MIX d 4 v0 56 N 6 top 32 dev 0.0237 ncand 9 classes [(56, 3), (57, 14), (58, 15), (59, 15), (60, 5), (61, 5), (61, 7)] 12s
+117 MIX d 5 v0 56 N 6 top 32 dev 0.0030 ncand 11 classes [(56, 6), (57, 6), (58, 9), (59, 13), (60, 12), (61, 7), (61, 5), (62, 6)] 17s
+118 MIX d 2 v0 58 N 6 top 33 dev 0.0218 ncand 8 classes [(58, 22), (59, 6), (60, 1), (60, 11), (60, 3), (61, 5), (62, 4), (63, 12)] 16s
+119 MIX d 7 v0 56 N 6 top 32 dev 0.0074 ncand 22 classes [(58, 7), (59, 15), (60, 8), (60, 7), (60, 4), (61, 11), (61, 7), (62, 3), (62, 2)] 30s
+120 MIX d 6 v0 57 N 5 top 33 dev 0.0014 ncand 22 classes [(59, 4), (60, 2), (60, 7), (60, 6), (61, 2), (61, 4), (62, 1), (62, 2), (63, 4)] 15s
+121 MIX d 9 v0 56 N 8 top 32 dev 0.0019 ncand 28 classes [(60, 34), (60, 4), (61, 51), (61, 52), (62, 89), (62, 26)] 24s
+122 MIX d 2 v0 60 N 8 top 33 dev 0.0003 ncand 25 classes [(60, 9), (60, 12), (60, 7), (61, 26), (61, 59), (62, 20), (62, 58), (63, 55), (63, 10)] 20s
+123 MIX d 3 v0 60 N 6 top 33 dev 0.0044 ncand 21 classes [(60, 2), (60, 12), (61, 2), (62, 4), (63, 24), (63, 17), (64, 3)] 11s

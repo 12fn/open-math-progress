@@ -1,0 +1,11 @@
+q=83 M_q=4 D(q)=7
+e=0 n=83 M=4 residual=0 witnesses=71 example=(1,32,50) sizes: 71 6  [search nodes so far 0]
+e=1 n=166 M=5 residual=0 witnesses=67 example=(1,64,101) sizes: 67 1  [search nodes so far 1938]
+e=2 n=332 M=6 residual=0 witnesses=75 example=(1,128,203) sizes: 75 0  [search nodes so far 8581]
+e=3 n=664 M=7 residual=1 witnesses=60 example=(2,199,463) sizes: 60 0  [search nodes so far 27372]
+e=4 n=1328 M=8 residual=1 witnesses=69 example=(4,201,1123) sizes: 69 0  [search nodes so far 69759]
+e=5 n=2656 M=9 residual=1 witnesses=110 example=(5,892,1759) sizes: 110 0  [search nodes so far 177648]
+e=6 n=5312 M=10 residual=1 witnesses=183 example=(5,1784,3523) sizes: 183 0  [search nodes so far 508373]
+e=7 n=10624 M=11 residual=1 witnesses=244 example=(5,3573,7046) sizes: 244 0  [search nodes so far 1498361]
+e=8 n=21248 M=12 residual=1 witnesses=375 example=(5,7151,14092) sizes: 375 0  [search nodes so far 4371737]
+e=9 n=42496 M=13 residual=1 witnesses=697 example=(5,14302,28189) sizes: 697 0  [search nodes so far 12807164]

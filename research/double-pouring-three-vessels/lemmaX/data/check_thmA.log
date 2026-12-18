@@ -1,0 +1,9 @@
+M=0: 2 sums checked, cumulative words 2, all assertions passed
+M=1: 3 sums checked, cumulative words 14, all assertions passed
+M=2: 6 sums checked, cumulative words 92, all assertions passed
+M=3: 12 sums checked, cumulative words 572, all assertions passed
+M=4: 23 sums checked, cumulative words 3355, all assertions passed
+M=5: 45 sums checked, cumulative words 19735, all assertions passed
+M=6: 37 sums checked, cumulative words 60176, all assertions passed
+M=7: 41 sums checked, cumulative words 194656, all assertions passed
+M=8: 43 sums checked, cumulative words 617819, all assertions passed

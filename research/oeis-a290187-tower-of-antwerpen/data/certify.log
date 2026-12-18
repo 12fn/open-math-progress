@@ -1,0 +1,3 @@
+(C2) L_m = P(m) for all 529 entries and 2 <= m <= 12: yes
+(C3) 468563 inequalities checked for all m >= 4; failures: 0
+CERTIFICATE OK: L_m >= P(m) for all m >= 2; in particular a(n) >= 12*2^n - 8n - 10 for n >= 2

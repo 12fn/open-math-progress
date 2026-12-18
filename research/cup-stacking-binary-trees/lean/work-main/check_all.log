@@ -1,0 +1,155 @@
+heights: [1, 3, 4, 5, 6, 7]
+shave certificates: 123
+base states: 86 distinct: 86
+mix certificates: 2009 files: 21 states in index: 2095
+chain: {'solvable': 7, 'shave': 120, 'IsState.shave': 1893}
+good base states: 1000 .. 2007
+wrote Cup/AsymData.lean
+== Cup/Defs.lean
+== Cup/Small.lean
+== Cup/Level.lean
+== Cup/Shave.lean
+<repo>/cup-stacking-binary-trees/lean/Cup/Shave.lean:292:25: warning: This simp argument is unused:
+  e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [total, h, total_zero L (fun _ => 0) (fun _ => rfl)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Cup/Cert.lean
+<repo>/cup-stacking-binary-trees/lean/Cup/Cert.lean:109:57: warning: This simp argument is unused:
+  e1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CT.popL, toPop_append, toPop_objL, pop, e2, Nat.add_sub_cancel, if_pos hK, ih l hl (by omega),
+    ih r hr (by omega), CT.get]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<repo>/cup-stacking-binary-trees/lean/Cup/Cert.lean:109:61: warning: This simp argument is unused:
+  e2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CT.popL, toPop_append, toPop_objL, pop, e1, Nat.add_sub_cancel, if_pos hK, ih l hl (by omega),
+    ih r hr (by omega), CT.get]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Cup/Mix.lean
+<repo>/cup-stacking-binary-trees/lean/Cup/Mix.lean:244:28: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [toPop, stateAL, Finsupp.single_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Cup/StepIface.lean
+== Cup/StepThm.lean
+== Cup/ChainLemmas.lean
+<repo>/cup-stacking-binary-trees/lean/Cup/ChainLemmas.lean:24:55: warning: This simp argument is unused:
+  V4.get
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Cup/RoundingProof.lean
+'Cup.rounding_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/Rounding.lean
+'Cup.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/AsymData.lean
+== Cup/StepArithDefs.lean
+== Cup/StepArithNum.lean
+'Cup.N1_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N2_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N3_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N4_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N6_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N7_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.WF_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/StepArithA.lean
+== Cup/StepArithB.lean
+== Cup/StepArith.lean
+<repo>/cup-stacking-binary-trees/lean/Cup/StepArith.lean:215:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Cup.stepArith_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.stepArith' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/Graph.lean
+'Cup.treeGraph_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.treeGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.card_TV' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/NotTwo.lean
+'Cup.not_solvable_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/Data/Direct.lean
+== Cup/Data/Shave.lean
+== Cup/Data/States.lean
+== Cup/Data/Mix0.lean
+== Cup/Data/Mix1.lean
+== Cup/Data/Mix2.lean
+== Cup/Data/Mix3.lean
+== Cup/Data/Mix4.lean
+== Cup/Data/Mix5.lean
+== Cup/Data/Mix6.lean
+== Cup/Data/Mix7.lean
+== Cup/Data/Mix8.lean
+== Cup/Data/Mix9.lean
+== Cup/Data/Mix10.lean
+== Cup/Data/Mix11.lean
+== Cup/Data/Mix12.lean
+== Cup/Data/Mix13.lean
+== Cup/Data/Mix14.lean
+== Cup/Data/Mix15.lean
+== Cup/Data/Mix16.lean
+== Cup/Data/Mix17.lean
+== Cup/Data/Mix18.lean
+== Cup/Data/Mix19.lean
+== Cup/Data/Mix20.lean
+== Cup/Data/Chain.lean
+== Cup/Data/GoodBase.lean
+== Cup/Main.lean
+'Cup.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.root_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.root_solvable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.goodState_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.stepTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.step_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.stepArith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N1_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N2_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N3_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N4_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N6_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N7_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.WF_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.mix_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.mix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.IsState.shave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.IsState.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.St.shave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.St.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.St.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.shaveRun_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.checkShave_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.checkState_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.checkDirect_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Reach.addAt' depends on axioms: [propext, Quot.sound]
+'Cup.root_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.good_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_zero' depends on axioms: [propext, Quot.sound]
+'Cup.solvable_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.not_solvable_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.treeGraph_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.treeGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.card_TV' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL FILES CHECKED
+
+real	13m11.678s
+user	14m12.663s
+sys	1m44.827s

@@ -1,0 +1,4 @@
+T_0: solvable vertices [1] -> depths [0]; 1 positions
+T_1: solvable vertices [1, 2, 3] -> depths [0, 1]; 8 positions
+T_2: solvable vertices [2, 3] -> depths [1]; 401 positions
+T_3: solvable vertices [1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] -> depths [0, 2, 3]; 3186714 positions

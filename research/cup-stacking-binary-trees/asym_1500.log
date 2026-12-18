@@ -1,0 +1,4 @@
+case (0, 4, 6) theta [1, 2, 4, 4, 3, 2] edges 40 min x0 0.00521 eta 0.00078 best: posLB 0.003697 u (0, -1, 1, 0, 0, 0) w (0, 0, -1, 0, 0, 1) mu 1.78 astar 0.00401 dev 1.61e-04
+case (0, 1, 4) theta [5, 5, 3, 3] edges 24 min x0 0.00521 eta 0.00078 best: posLB 0.001829 u (-1, 1, 0, 0) w (0, -1, 0, 1) mu 2.03 astar 0.00429 dev 9.68e-05
+case (0, 2, 4) theta [3, 3, 5, 5] edges 24 min x0 0.00521 eta 0.00078 best: posLB 0.002375 u (-1, 0, 1, 0) w (0, 0, -1, 1) mu 2.03 astar 0.00429 dev 9.68e-05
+case (0, 3, 6) theta [2, 3, 4, 4, 2, 1] edges 40 min x0 0.00521 eta 0.00078 best: posLB 0.003142 u (0, 0, -1, 0, 1, 0) w (0, 0, -1, 1, 0, 0) mu 2.03 astar 0.00458 dev 1.58e-04

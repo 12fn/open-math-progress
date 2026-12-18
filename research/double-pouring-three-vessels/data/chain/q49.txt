@@ -1,0 +1,9 @@
+q=49 M_q=3 D(q)=6
+e=0 n=49 M=3 residual=0 witnesses=45 example=(1,16,32) sizes: 45 5  [search nodes so far 0]
+e=1 n=98 M=4 residual=0 witnesses=79 example=(1,32,65) sizes: 79 1  [search nodes so far 819]
+e=2 n=196 M=5 residual=0 witnesses=165 example=(1,64,131) sizes: 165 0  [search nodes so far 4889]
+e=3 n=392 M=6 residual=1 witnesses=324 example=(1,128,263) sizes: 324 0  [search nodes so far 21542]
+e=4 n=784 M=7 residual=1 witnesses=681 example=(1,256,527) sizes: 681 0  [search nodes so far 85342]
+e=5 n=1568 M=8 residual=1 witnesses=1440 example=(1,512,1055) sizes: 1440 0  [search nodes so far 339686]
+e=6 n=3136 M=9 residual=1 witnesses=2996 example=(1,1024,2111) sizes: 2996 0  [search nodes so far 1339231]
+e=7 n=6272 M=10 residual=1 witnesses=6139 example=(1,2069,4202) sizes: 6139 0  [search nodes so far 5232523]

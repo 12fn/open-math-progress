@@ -1,0 +1,12 @@
+1. True True True True
+2. log10 K_max(n=105000001) = 6091176.9 ; K=10^5000000 allowed: True
+3. n=2 r=7 5^n-r=18 a=7 ok=True
+3. n=3 r=57 5^n-r=68 a=57 ok=True
+3. n=4 r=182 5^n-r=443 a=182 ok=True
+3. n=5 r=1068 5^n-r=2057 a=2057 ok=True
+3. n=6 r=1068 5^n-r=14557 a=1068 ok=True
+4. c=6436343 rad=15042 quality=1.6299 kappa=c/rad^1.6=1.333  min K=5
+4. c=48234496 rad=53130 quality=1.6260 kappa=c/rad^1.6=1.327  min K=5
+4. c=5020969537440000 rad=4688222070 quality=1.6235 kappa=c/rad^1.6=1.687  min K=14
+4. c=8251953408 rad=1876290 quality=1.5808 kappa=c/rad^1.6=0.757  min K=1
+4. c=4375 rad=210 quality=1.5679 kappa=c/rad^1.6=0.842  min K=1

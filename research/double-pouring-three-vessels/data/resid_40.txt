@@ -1,0 +1,7 @@
+n=42 M=3 wit=13 example=(3,8,31)
+n=84 M=4 wit=35 example=(3,16,65)
+n=92 M=4 wit=16 example=(1,32,59)
+n=168 M=5 wit=88 example=(3,32,133)
+n=176 M=5 wit=6 example=(1,71,104)
+n=184 M=5 wit=28 example=(1,64,119)
+n=192 M=5 wit=168 example=(1,64,127)

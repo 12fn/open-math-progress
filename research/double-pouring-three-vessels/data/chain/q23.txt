@@ -1,0 +1,12 @@
+q=23 M_q=2 D(q)=5
+e=0 n=23 M=2 residual=0 witnesses=8 example=(1,8,14) sizes: 8 1  [search nodes so far 0]
+e=1 n=46 M=3 residual=0 witnesses=12 example=(1,16,29) sizes: 12 0  [search nodes so far 104]
+e=2 n=92 M=4 residual=1 witnesses=16 example=(1,32,59) sizes: 16 0  [search nodes so far 529]
+e=3 n=184 M=5 residual=1 witnesses=28 example=(1,64,119) sizes: 28 0  [search nodes so far 1948]
+e=4 n=368 M=6 residual=1 witnesses=55 example=(1,128,239) sizes: 55 0  [search nodes so far 6890]
+e=5 n=736 M=7 residual=1 witnesses=106 example=(1,256,479) sizes: 106 0  [search nodes so far 26321]
+e=6 n=1472 M=8 residual=1 witnesses=178 example=(1,512,959) sizes: 178 0  [search nodes so far 97859]
+e=7 n=2944 M=9 residual=1 witnesses=301 example=(1,1033,1910) sizes: 301 0  [search nodes so far 328958]
+e=8 n=5888 M=10 residual=1 witnesses=521 example=(1,2066,3821) sizes: 521 0  [search nodes so far 1094538]
+e=9 n=11776 M=11 residual=1 witnesses=985 example=(1,4132,7643) sizes: 985 0  [search nodes so far 3583405]
+e=10 n=23552 M=12 residual=1 witnesses=1888 example=(1,8301,15250) sizes: 1888 0  [search nodes so far 12114513]
