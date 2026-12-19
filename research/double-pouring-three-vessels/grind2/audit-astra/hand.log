@@ -1,0 +1,14 @@
+p 3 reversals [(0, Fraction(2, 5), 0, 0), (1, Fraction(3, 5), 1, 0), (3, Fraction(2, 5), 3, 0)] rows [(-1, 0), (1, 1)]
+necessary combinations 1
+p 5 reversals [(0, Fraction(1, 3), 0, 0)] rows [(-3, 0), (-1, 0), (1, 1), (3, 3)]
+necessary combinations 2
+p 7 reversals [(0, Fraction(19, 48), 0, 0), (0, Fraction(29, 48), 0, 0), (1, Fraction(29, 48), 1, 0), (3, Fraction(19, 48), 3, 0), (3, Fraction(29, 48), 5, 0)] rows [(-1, 0), (1, 1)]
+necessary combinations 5
+bounds on phase counts through t=128 OK
+hand replacements and 5U+64 through M=256 OK
+full residual [(3, 1), (4, 2), (5, 4), (6, 9), (7, 20), (8, 41), (9, 79), (10, 159), (11, 320), (12, 641), (13, 1279), (14, 2559)]
+in restricted band [(3, 1), (4, 1), (5, 2), (6, 4), (7, 10), (8, 21), (9, 38), (10, 76), (11, 154), (12, 309), (13, 614), (14, 1228)]
+verified two sporadic M=12 witnesses
+parent e 3 {'provided': 1278, 'raw hit': 1274, 'residual': 1277, 'correct window hit': 1273, 'least odd failures': 77, 'rule B failures': 24}
+parent e 4 {'provided': 639, 'raw hit': 107, 'residual': 638, 'correct window hit': 100, 'least odd failures': 637, 'rule B failures': 637}
+valid P examples 1276

@@ -1,0 +1,15 @@
+e 4 cases 7 calls 274
+e 5 cases 18 calls 57
+e 6 cases 31 calls 208
+e 7 cases 28 calls 248
+e 8 cases 24 calls 2612
+e 9 cases 27 calls 2840
+case 1 t mod 630 456 M mod 2520 1825 no lift below 2^80, compatible t 566703497345155982361607516217050483404186
+additional unbounded exclusions 1 []
+case 3 t mod 630 275 M mod 2520 1103 no lift below 2^80, compatible t 3309993689623640935711221528799037105
+case 3 t mod 630 335 M mod 2520 1343 no lift below 2^80, compatible t 8226860305693086395746958009266350673380005
+additional unbounded exclusions 3 []
+case 21 t mod 630 56 M mod 2520 227 no lift below 2^80, compatible t 360244170585066337631997724668366956
+case 21 t mod 630 216 M mod 2520 867 no lift below 2^80, compatible t 50461679656316670822625289442456407064156
+additional unbounded exclusions 21 [126]
+e 10 cases 40 calls 156856

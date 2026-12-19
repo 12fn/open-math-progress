@@ -1,0 +1,42 @@
+B=2^0 primes=0 uncovered=0
+B=2^1 primes=1 uncovered=0
+B=2^2 primes=0 uncovered=0
+B=2^3 primes=2 uncovered=0
+B=2^4 primes=2 uncovered=0
+B=2^5 primes=4 uncovered=0
+B=2^6 primes=5 uncovered=0
+B=2^7 primes=12 uncovered=0
+B=2^8 primes=20 uncovered=0
+B=2^9 primes=41 uncovered=0
+B=2^10 primes=68 uncovered=0
+B=2^11 primes=128 uncovered=0
+B=2^12 primes=247 uncovered=0
+B=2^13 primes=464 uncovered=0
+B=2^14 primes=855 uncovered=0
+B=2^15 primes=1625 uncovered=0
+B=2^16 primes=3081 uncovered=0
+B=2^17 primes=5853 uncovered=0
+B=2^18 primes=11127 uncovered=0
+B=2^19 primes=21212 uncovered=0
+B=2^20 primes=40405 uncovered=0
+B=2^21 primes=77613 uncovered=0
+B=2^22 primes=148797 uncovered=0
+B=2^23 primes=285923 uncovered=0
+B=2^24 primes=549717 uncovered=0
+B=2^25 primes=1060141 uncovered=0
+B=2^26 primes=2044950 uncovered=0
+B=2^27 primes=3950214 uncovered=0
+B=2^28 primes=7642469 uncovered=0
+B=2^29 primes=14796931 uncovered=0
+B=2^30 primes=28682607 uncovered=0
+b=30 gaps after 3097 rows: 480, after 3533: 0
+B=2^31 primes=55646387 uncovered=0
+b=31 gaps after 3097 rows: 969, after 3533: 0
+B=2^32 primes=108061519 uncovered=0
+b=32 gaps after 3097 rows: 1875, after 3533: 0
+B=2^33 primes=210012762 uncovered=0
+b=33 gaps after 3097 rows: 3606, after 3533: 0
+B=2^34 primes=408491574 uncovered=0
+b=34 gaps after 3097 rows: 7100, after 3533: 0
+B=2^35 primes=795136739 uncovered=0
+b=35 gaps after 3533 rows: 372, after 3756: 0

@@ -1,0 +1,11 @@
+Records 33035
+T 281474976710656 bits 49 at C,mu,k,j,l (27, 0, 48, 0, 0)
+J 1024 bits 11 at C,mu,k,j,l (27, 2, 36, 10, 0)
+H 512 bits 10 at C,mu,k,j,l (27, 2, 37, 0, 9)
+TJH 281474976710656 bits 49 at C,mu,k,j,l (27, 0, 48, 0, 0)
+m2 11874725580186 bits 44 at C,mu,k,j,l (27, 0, 48, 0, 0)
+max2m2Q 30375548034115788 bits 55 at C,mu,k,j,l (27, 0, 48, 0, 0)
+term 5937362790400 bits 43 at C,mu,k,j,l (27, 0, 39, 9, 0)
+z 536870912 bits 30 at C,mu,k,j,l (27, 3, 38, 9, 0)
+bias 142807662592 bits 38 at C,mu,k,j,l (27, 3, 38, 9, 0)
+offset_per_digit 17179869184 bits 35 at C,mu,k,j,l (27, 3, 46, 1, 0)

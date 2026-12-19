@@ -1,0 +1,18 @@
+early 6 3 allowed 5 forbidden 3 
+early 7 3 allowed 9 forbidden 7 
+early 7 7 allowed 11 forbidden 5 
+early 8 3 allowed 12 forbidden 20 
+early 8 7 allowed 17 forbidden 15 
+early 9 3 allowed 9 forbidden 55 [3, 5, 7, 37, 39, 67, 69, 99, 101]
+early 9 7 allowed 18 forbidden 46 [7, 13, 19, 23, 29, 37, 39, 51, 55, 71, 77, 83, 93, 101, 103, 109, 115, 119]
+early 10 7 allowed 11 forbidden 117 
+early 10 13 allowed 32 forbidden 96 
+early 10 27 allowed 57 forbidden 71 
+e 4 phases 32 exact 12 positive intervals 0 simultaneous 12 omitted set() extra set()
+e 5 phases 64 exact 48 positive intervals 0 simultaneous 18 omitted set() extra set()
+e=5 distinct 35 minimum gap 1/192 max abs intercept 544
+e 6 phases 128 exact 198 positive intervals 0 simultaneous 31 omitted set() extra set()
+e 7 phases 256 exact 736 positive intervals 0 simultaneous 28 omitted set() extra set()
+e 8 phases 512 exact 5478 positive intervals 398 simultaneous 24 omitted set() extra set()
+e 9 phases 1024 exact 47448 positive intervals 8218 simultaneous 27 omitted set() extra set()
+e 10 phases 2048 exact 189714 positive intervals 55687 simultaneous 40 omitted set() extra set()

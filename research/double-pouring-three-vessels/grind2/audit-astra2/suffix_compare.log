@@ -1,0 +1,15 @@
+e 6 C 3 matched, forbidden 3 allowed 5
+all ratios matched through length 4
+e 7 C 3 matched, forbidden 7 allowed 9
+e 7 C 7 matched, forbidden 5 allowed 11
+all ratios matched through length 5
+e 8 C 3 matched, forbidden 20 allowed 12
+e 8 C 7 matched, forbidden 15 allowed 17
+all ratios matched through length 6
+e 9 C 3 matched, forbidden 55 allowed 9
+e 9 C 7 matched, forbidden 46 allowed 18
+all ratios matched through length 7
+e 10 C 7 matched, forbidden 117 allowed 11
+e 10 C 13 matched, forbidden 96 allowed 32
+e 10 C 27 matched, forbidden 71 allowed 57
+all ratios matched through length 8

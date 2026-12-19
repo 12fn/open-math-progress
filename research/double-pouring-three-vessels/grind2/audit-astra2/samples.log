@@ -1,0 +1,24 @@
+matched brute force 2400 safe 271
+chains 756 M range 12 46
+more 252 M range 30 53
+last 205 M range 37 54
+1438594603 3 M range 28 39
+5368983043 3 M range 30 41
+687200855947 3 M range 37 48
+gap direct 1547 safe 0 []
+replacement affine 42 M range 30 54
+primary 4 attempts 32 unsafe 0
+replacement five 67 M range 36 54
+primary 5 attempts 32 unsafe 0
+replacement six 103 M range 36 54
+primary 6 attempts 32 unsafe 0
+replacement seven 80 M range 37 54
+primary 7 attempts 32 unsafe 0
+replacement eight 78 M range 38 54
+primary 8 attempts 32 unsafe 0
+replacement nine 51 M range 44 54
+primary 9 attempts 32 unsafe 0
+replacement ten 67 M range 45 54
+primary 10 attempts 10 unsafe 0
+edge 200 M range 48 48
+wide 200 M range 48 48

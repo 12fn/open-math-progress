@@ -1,0 +1,6 @@
+minimum direct slack (4, 9)
+depth 13 count 1103694
+mode 60 peak weighted sum 19582168500009721657 peak multiplicity 22414
+mode 100 peak weighted sum 115006759155883883 peak multiplicity 672
+largest fraction of allowed bound (Fraction(14747, 16384), 18, 60)
+block slack 533384724384243856 verified lines 88

@@ -1,0 +1,3 @@
+1410356560713728 512 14874854351257 1395481706361959 direct and k>=9 passed Counter({'integral targets': 38123, 'refined': 1745, 'early reversals': 125}) CacheInfo(hits=80437, misses=65040, maxsize=None, currsize=65040)
+Passed 125 distinct early-reversal tests through length 14 on 56159171 nodes
+48-safe: 512 14874854351257 1395481706361959

@@ -1,0 +1,11 @@
+common period 36959433540529500
+2097152 checked, CRT nodes 11657
+4194304 checked, CRT nodes 23009
+6291456 checked, CRT nodes 26285
+8388608 checked, CRT nodes 29784
+10485760 checked, CRT nodes 33138
+12582912 checked, CRT nodes 36620
+14680064 checked, CRT nodes 40120
+16777216 checked, CRT nodes 43275
+NOTES gaps under 10485760 (142 rows): 53, above (194 rows): 11
+smallest needing new rows 445457

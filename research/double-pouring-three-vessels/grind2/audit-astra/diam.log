@@ -1,0 +1,14 @@
+diameter 5 1 states 5
+diameter 10 2 states 14
+diameter 20 3 states 44
+diameter 40 4 states 154
+diameter 80 5 states 574
+diameter 160 6 states 2214
+diameter 320 7 states 8694
+diameter 640 8 states 34454
+diameter 1280 9 states 137174
+diameter 2560 10 states 547414
+diameter 5120 11 states 2187094
+diameter 10240 12 states 8743254
+diameter 20480 13 states 34962774
+partitions 83903854

@@ -1,0 +1,26 @@
+through M 0 queries 10 nodes expanded 0
+through M 1 queries 30 nodes expanded 17
+through M 2 queries 74 nodes expanded 171
+through M 3 queries 159 nodes expanded 1070
+through M 4 queries 332 nodes expanded 5670
+through M 5 queries 685 nodes expanded 27697
+through M 6 queries 1404 nodes expanded 126729
+through M 7 queries 2855 nodes expanded 554825
+through M 8 queries 5772 nodes expanded 2344355
+through M 9 queries 11650 nodes expanded 9744970
+through M 10 queries 23467 nodes expanded 39955234
+through M 11 queries 47248 nodes expanded 162588515
+through M 12 queries 94605 nodes expanded 654258343
+through M 13 queries 106895 nodes expanded 844869018
+through M 14 queries 131472 nodes expanded 1599017927
+through M 15 queries 180624 nodes expanded 4641242656
+A 75363
+P 75363
+Prop3 4589
+divisors 8900
+e3 1838
+e3-exc-safe 1
+e3-exc-unsafe 4
+multiples24 1635
+p3 13103
+small 307

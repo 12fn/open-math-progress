@@ -1,0 +1,32 @@
+Mutation rejected for crossing: unseparated affine formulas
+Mutation rejected for touching intervals: overlapping error intervals
+Verified the exclusive bound for exponent lifts
+Proper-divisor bounds verified
+Mutation rejected for divisor: Rejected divisor certificate
+Verified 30641907 prime chains using 3097 rows
+Mutation rejected for chains: Rejected chain certificate: uncovered q = 1438594603
+Verified 3154897023 further prime chains using 4003 rows in all
+Mutation rejected for more: Rejected chain certificate: uncovered large q = 5368983043
+Verified 3019151311 further prime chains using 4381 rows in all
+Mutation rejected for last: Rejected chain certificate: uncovered large q = 687200855947
+Verified size-4 witnesses and all seven exceptional families
+Mutation rejected for affine: Rejected valuation-four certificate: uncovered affine case 5
+Verified 131072 endpoint offsets using 142 rows
+Mutation rejected for edge: Rejected endpoint certificate: uncovered endpoint offset 1
+Verified 16777216 endpoint offsets using 206 rows
+Mutation rejected for wide: Rejected offset calculation: uncovered endpoint offset 445457
+Rejected endpoint certificate: Command '['./grind2/audit-astra2/replay.qa2r8L06/tmppwxpvi0v/offsets']' returned non-zero exit status 1.
+Verified size-8 witnesses and all 18 exceptional families
+Mutation rejected for five: Rejected valuation-five certificate: uncovered size-8 case 12
+Verified size-16 witnesses and all 31 exceptional families
+Mutation rejected for six: Rejected valuation-six certificate: uncovered size-16 case 1
+Verified size-32 witnesses and all 28 exceptional families
+Mutation rejected for seven: Rejected valuation-seven certificate: uncovered size-32 case 6
+Verified size-64 witnesses and all 24 exceptional families
+Mutation rejected for eight: Rejected valuation-eight certificate: uncovered size-64 case 15
+Verified size-128 witnesses and all 27 exceptional families
+Mutation rejected for nine: Rejected valuation-nine certificate: uncovered size-128 case 10
+Verified size-256 phases and exponent coverage outside the listed residues
+Mutation rejected for ten: Rejected valuation-ten certificate: uncovered size-256 case 1 at t = 0 mod 630
+Verified 307 small residual sums and (M,n) = (4,88)
+Mutation rejected for small: Rejected small certificate: failed at n = 42

@@ -1,0 +1,15 @@
+unchanged files agree with first audit
+e 4 matched 7 displayed certificate cases
+e 5 matched 18 displayed certificate cases
+e 6 matched 31 displayed certificate cases
+e 7 matched 28 displayed certificate cases
+e 8 matched 24 displayed certificate cases
+e 9 matched 27 displayed certificate cases
+e 10 matched 40 displayed certificate cases
+large-index inequalities and corrected small-k cutoff pass
+line 2430, q 2748779074579 M 49 state 34359738368 985196780065856 1829518632564672 n/x 2748779074579/33554432
+q 1438594603 using 3097 rows in-band 519 hits [3097]
+q 5368983043 using 4003 rows in-band 1545 hits [3249, 3569]
+q 687200855947 using 4381 rows in-band 1675 hits [4048]
+q 688650664411 using 4381 rows in-band 1735 hits []
+q 689402350411 using 4381 rows in-band 1738 hits [4381]

@@ -1,0 +1,10 @@
+M 10 reported 159 missing [] extra []
+M 12 reported 639 missing [20484, 22532] extra []
+M 13 reported 1279 missing [] extra []
+M 14 reported 2559 missing [] extra []
+minimal a as recorded Counter({1: 596, 2: 582, 3: 222, 4: 201, 5: 109, 8: 39, 7: 30, 13: 19, 11: 12, 17: 11, 16: 9, 9: 7, 31: 2, 10: 2, 14: 1}) 1842
+v2 3 band total 1279 nonresidual [24, 88]
+v2 4 band total 639 nonresidual [48]
+additional queries 8116 nodes expanded 389302712
+extra.dat 4642
+selected.dat 3474

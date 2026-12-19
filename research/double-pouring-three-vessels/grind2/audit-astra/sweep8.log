@@ -1,0 +1,4 @@
+a 8 M 35 cumulative {'triples': 8255, 'allowed exceptions encountered': 2, 'sums': 8255}
+a 8 M 36 cumulative {'triples': 17517, 'allowed exceptions encountered': 8, 'sums': 16480}
+a 8 M 37 cumulative {'triples': 26782, 'allowed exceptions encountered': 12, 'sums': 24705}
+a 8 M 38 cumulative {'triples': 38022, 'allowed exceptions encountered': 18, 'sums': 32895}

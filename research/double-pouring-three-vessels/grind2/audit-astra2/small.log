@@ -1,0 +1,14 @@
+Full sums 1..640, 7401831 unordered states, maxima in this range correct for N=1..8
+M 0 residual 0
+M 1 residual 0
+M 2 residual 0
+M 3 residual 1
+M 4 residual 1
+M 5 residual 2
+M 6 residual 4
+M 7 residual 10
+M 8 residual 21
+M 9 residual 38
+M 10 residual 76
+M 11 residual 154
+band 2451 residual 307 88 passed, Prop 3 287 multiples of 24 100

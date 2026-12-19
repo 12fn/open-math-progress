@@ -1,0 +1,6 @@
+affine verified 7 {'nodes': 280}
+five verified 18 {'nodes': 36}
+mu 0 cumulative 32768 {'empty at root': 12416, 'nodes': 24407}
+mu 1 cumulative 65536 {'empty at root': 24834, 'nodes': 48787}
+mu 2 cumulative 98304 {'empty at root': 37234, 'nodes': 73221}
+mu 3 cumulative 131072 {'empty at root': 49609, 'nodes': 97732}

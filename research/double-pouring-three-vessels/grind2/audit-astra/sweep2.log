@@ -1,0 +1,9 @@
+a 2 M 12 cumulative {'triples': 123, 'sums': 123, 'allowed exceptions encountered': 1}
+a 2 M 13 cumulative {'triples': 369, 'sums': 369, 'allowed exceptions encountered': 3}
+a 2 M 14 cumulative {'triples': 860, 'sums': 860, 'allowed exceptions encountered': 3}
+a 2 M 15 cumulative {'triples': 1843, 'sums': 1843, 'allowed exceptions encountered': 4}
+a 2 M 16 cumulative {'triples': 3809, 'sums': 3809, 'allowed exceptions encountered': 5}
+a 2 M 17 cumulative {'triples': 7741, 'sums': 7741, 'allowed exceptions encountered': 7}
+a 2 M 18 cumulative {'triples': 15605, 'sums': 15605, 'allowed exceptions encountered': 7}
+a 2 M 19 cumulative {'triples': 31334, 'sums': 31334, 'allowed exceptions encountered': 8}
+a 2 M 20 cumulative {'triples': 62792, 'sums': 62792, 'allowed exceptions encountered': 9}

@@ -1,0 +1,3 @@
+case 21, t = 56 mod 630, incompatible without bound False
+case 21, t = 126 mod 630, incompatible without bound True
+case 21, t = 216 mod 630, incompatible without bound False
