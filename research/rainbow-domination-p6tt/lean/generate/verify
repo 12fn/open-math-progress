@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Optional. Recompute and compare all untrusted inputs on little-endian Linux.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+src=$PWD
+g=$src/generate
+work=$(mktemp -d "$src/.regen.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+export TMPDIR=$work
+cd "$work"
+gcc -O3 "$g/edges.c" -o edges
+g++ -std=c++17 -O3 "$g/data.cpp" -o potentials
+g++ -std=c++17 -O3 "$g/witness.cpp" -o witness
+mkdir data modules
+for k in 2 3; do
+  ./edges "$k" > edgefile
+  ./potentials "$k" < edgefile
+  if [[ $k = 2 ]]; then
+    ./witness 2 444010 124210 < edgefile > w2
+  else
+    ./witness 3 436251 635241 < edgefile > w3
+  fi
+done
+python3 "$g/upper.py" > Upper.lean
+diff -u "$src/Upper.lean" Upper.lean
+python3 "$g/pack.py" > tables.txt
+python3 - "$src/tables.txt" <<'PY'
+from base64 import b64decode
+from pathlib import Path
+from zlib import decompress
+import sys
+def read(p):
+    return {n:decompress(b64decode(b)) for n,b in
+            (s.split() for s in Path(p).read_text().splitlines())}
+if read(sys.argv[1]) != read("tables.txt"):
+    sys.exit("Potential tables differ")
+PY
+cd modules
+python3 "$g/certificates.py"
+python3 "$g/split.py"
+python3 "$g/short.py"
+diff -rq "$src/generated" .
+echo 'All generated modules, witnesses and potential bits match.'

@@ -1,0 +1,124 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Model.lean
+Trace.lean
+MinPlus.lean
+Pack.lean
+Pot.lean
+Blob.lean
+Bounds.lean
+Small.lean
+Pump.lean
+Upper.lean
+Roots2.lean
+Roots3.lean
+Anchor20Data.lean
+Anchor20Part0.lean
+Anchor20Part4.lean
+Anchor20.lean
+Anchor21Data.lean
+Anchor21Part0.lean
+Anchor21Part4.lean
+Anchor21.lean
+Large2.lean
+Anchor30Data.lean
+Anchor30Part0.lean
+Anchor30Part3.lean
+Anchor30Part6.lean
+Anchor30Part9.lean
+Anchor30.lean
+Anchor31Data.lean
+Anchor31Part0.lean
+Anchor31Part3.lean
+Anchor31Part6.lean
+Anchor31Part9.lean
+Anchor31.lean
+Anchor32Data.lean
+Anchor32Part0.lean
+Anchor32Part3.lean
+Anchor32Part6.lean
+Anchor32Part9.lean
+Anchor32.lean
+Anchor33Data.lean
+Anchor33Part0.lean
+Anchor33Part3.lean
+Anchor33Part6.lean
+Anchor33Part9.lean
+Anchor33.lean
+Anchor34Data.lean
+Anchor34Part0.lean
+Anchor34Part3.lean
+Anchor34Part6.lean
+Anchor34Part9.lean
+Anchor34.lean
+Anchor35Data.lean
+Anchor35Part0.lean
+Anchor35Part3.lean
+Anchor35Part6.lean
+Anchor35Part9.lean
+Anchor35.lean
+Anchor36Data.lean
+Anchor36Part0.lean
+Anchor36Part3.lean
+Anchor36Part6.lean
+Anchor36Part9.lean
+Anchor36.lean
+Anchor37Data.lean
+Anchor37Part0.lean
+Anchor37Part3.lean
+Anchor37Part6.lean
+Anchor37Part9.lean
+Anchor37.lean
+Large3.lean
+Short22B0.lean
+Short22.lean
+Short23B0.lean
+Short23B3.lean
+Short23B6.lean
+Short23B9.lean
+Short23.lean
+Short32B0.lean
+Short32B3.lean
+Short32.lean
+Short33B0.lean
+Short33B3.lean
+Short33B6.lean
+Short33B9.lean
+Short33B12.lean
+Short33B15.lean
+Short33B18.lean
+Short33B21.lean
+Short33B24.lean
+Short33B27.lean
+Short33B30.lean
+Short33B33.lean
+Short33B36.lean
+Short33B39.lean
+Short33.lean
+Main.lean
+'Rainbow.MinPlus.gamma_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.MinPlus.periodic_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.conjecture25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow.conjecture26' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "./rebuild"
+	User time (seconds): 258.56
+	System time (seconds): 89.53
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:47.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5529580
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 59
+	Minor (reclaiming a frame) page faults: 37166194
+	Voluntary context switches: 175838
+	Involuntary context switches: 14679
+	Swaps: 0
+	File system inputs: 6752
+	File system outputs: 79640
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

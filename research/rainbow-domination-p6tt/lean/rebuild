@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# A new output directory for every invocation. Only the pre-existing
+# Lean toolchain and Mathlib environment are used for imports.
+set -euo pipefail
+cd "$(dirname "$0")"
+src=$PWD
+FC=${FC:-$HOME/lean/formal-conjectures}
+work=$(mktemp -d "$src/.check.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+export TMPDIR=$work LEAN_NUM_THREADS=1
+cd "$FC"
+libs=$(lake env printenv LEAN_PATH)
+lean=$(lake env which lean)
+cd "$work"
+export LEAN_PATH="$work:$libs"
+"$lean" --version
+python3 - "$src/tables.txt" <<'PY'
+from base64 import b64decode
+from pathlib import Path
+import sys
+import zlib
+Path('data').mkdir()
+for row in Path(sys.argv[1]).read_text().splitlines():
+    name, bits = row.split()
+    if not name.isalnum():
+        raise ValueError(name)
+    Path('data', name).write_bytes(zlib.decompress(b64decode(bits, validate=True)))
+PY
+compile_lean() {
+  local root="$1" name="$2"
+  echo "$name.lean"
+  "$lean" -j1 -s 65536 --root="$root" -o "$name.olean" "$root/$name.lean"
+}
+for mod in Model Trace MinPlus Pack Pot Blob Bounds Small Pump Upper; do
+  compile_lean "$src" "$mod"
+done
+for mod in Roots2 Roots3; do compile_lean "$src/generated" "$mod"; done
+for list in order shortOrder; do
+  while read -r file; do
+    compile_lean "$src/generated" "${file%.lean}"
+  done < "$src/generated/$list"
+done
+compile_lean "$src" Main
