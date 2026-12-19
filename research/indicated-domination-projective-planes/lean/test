@@ -1,0 +1,26 @@
+#!/bin/bash
+# From source to the main theorem, with the local formal-conjectures Mathlib.
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p .build
+./run --version
+python3 emit.py > .build/rebuilt.txt
+cmp Small.lean .build/rebuilt.txt
+for unit in Geometry Trace Game Grid Chart Fano Verify Small Result; do
+  echo "Checking $unit"
+  ./run -o ".build/$unit.olean" "$unit.lean" | tee ".build/$unit.log"
+done
+for th in classification larger_orders extra_turn_iff; do
+  grep -Fxq "'Indicated.$th' depends on axioms: [propext, Classical.choice, Quot.sound]" .build/Result.log
+done
+# Change the final root to early cleanup and stop at that check.
+sed -n '/private theorem verified : verify L 13 /{s/13 L L t[0-9]* =/13 L L .leaf =/;p;q;};p' Small.lean > .build/Bad.lean
+printf 'end Order3\nend Indicated\n' >> .build/Bad.lean
+if ./run .build/Bad.lean > .build/mutation.log 2>&1; then
+  echo 'Corrupted order-three root was accepted' >&2
+  exit 1
+fi
+mv .build/Bad.lean .build/rejected.txt
+grep -q 'proved that the proposition' .build/mutation.log
+grep -q 'is false' .build/mutation.log
+echo 'Kernel rejected the corrupted order-three tree.'

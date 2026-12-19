@@ -1,0 +1,18 @@
+# Prior-work recheck, 19 December 2026 UTC
+
+I found no prior resolution of Question 5.3. This is a bounded search. Indexing delays, removed records and unindexed work can hide a solution.
+
+## Primary and citation checks
+
+* [The version history](https://arxiv.org/abs/2611.38026) listed only v1, dated 24 November 2026. I read [the v1 paper](https://arxiv.org/pdf/2611.38026v1), including the rules on p. 2, the order-two game in Theorem 2.2, Proposition 4.1 and the question on p. 11.
+* [OpenAlex source record](https://openalex.org/W7242000706) and [works citing it](https://api.openalex.org/works?filter=cites:W7242000706) returned one citing item, [Zixuan He, *Equality in the indicated domination bound for dense graphs*](https://openalex.org/W7250241567). Its indexed abstract addresses the condition $n<2\delta+2$ and equality with $n-\delta$. Here $n=2(q^2+q+1)$, $\delta=q+1$, so the density hypothesis fails for every $q\ge2$. The [Zenodo record](https://zenodo.org/records/25029545) had been removed. Only the indexed abstract was available for review. Google Scholar and Semantic Scholar requests were rate-limited.
+* [MathWorld](https://mathworld.wolfram.com/IndicatedDominationNumber.html) cites the preprint concerning the Heawood example and cubic bipartite graphs. It gives no plane classification. Web and arXiv literature searches used the quoted title, identifier, and combinations of “indicated domination”, “projective plane(s)”, “incidence graphs”, “Heawood”, “solution” and the author names. Results included copies, indexes and the original paper. No later answer surfaced.
+
+## Registries and community sources
+
+* OEIS had no match for [the quoted arXiv citation](https://oeis.org/search?q=%22arXiv%3A2611.38026%22), [the game name](https://oeis.org/search?q=%22indicated%20domination%22), or [the beginning of the field-plane sequence](https://oeis.org/search?q=8%2C13%2C21%2C31%2C57). The raw decimal identifier is interpreted as digits by OEIS, so I also checked the quoted citation.
+* MathOverflow showed zero results for [the identifier](https://mathoverflow.net/search?q=2611.38026) and [the phrase](https://mathoverflow.net/search?q=%22indicated+domination%22). The space-encoded phrase initially triggered a redirect. The linked query returned a results page.
+* Is It Solved had no match for [the prefixed identifier](https://isitsolved.com/search?q=arXiv%3A2611.38026). The [game phrase](https://isitsolved.com/search?q=indicated%20domination) and [Heawood](https://isitsolved.com/search?q=Heawood) yielded unrelated results. The [Left to Solve problem URL](https://lefttosolve.com/p/arxiv-2611.38026) returned 404. The [Solved conjectures index](https://itsdavis.com/solved-conjectures/) had no matching entry.
+* I queried public HTML issue indexes for both `2611.38026` and `"indicated domination"`. All eight queries displayed no results. The repositories were [Left to Solve](https://github.com/lefttosolve2/open-math-agents/issues?q=2611.38026), [armchair-mathematics](https://github.com/incrediblecrab/armchair-mathematics/issues?q=2611.38026), [trureturing](https://github.com/the-omega-institute/trureturing/issues?q=2611.38026) and [LuminaBench](https://github.com/LuminaBench/solved-conjectures/issues?q=2611.38026). Additional site-restricted web searches included Annalen, formal conjectures, the Lean community, OpenReview and Zenodo.
+
+The optional `python3 prior_check.py` repeats direct read-only lookups using Python requests. The script prints short diagnostics for human review. Website results can change. All mathematical verification runs offline.
