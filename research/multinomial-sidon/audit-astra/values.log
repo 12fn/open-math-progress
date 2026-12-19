@@ -1,0 +1,8 @@
+17 compositions 65536 partitions 297 values 193 pair sums 16116 triples 478 quadruples 3737 span>64 31 max span 90
+18 compositions 131072 partitions 385 values 243 pair sums 25841 triples 656 quadruples 5755 span>64 203 max span 106
+19 compositions 262144 partitions 490 values 296 pair sums 38367 triples 901 quadruples 8867 span>64 763 max span 120
+20 compositions 524288 partitions 627 values 366 pair sums 58905 triples 1259 quadruples 13575 span>64 2426 max span 138
+n=17 identical lists
+n=18 identical lists
+n=19 identical lists
+n=20 identical lists

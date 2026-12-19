@@ -1,0 +1,14 @@
+run/17.log all 180 reduced optima logged, final witness has 4656 distinct sums
+OK 17 upper 96 excludes 97
+run/18.log all 229 reduced optima logged, final witness has 7140 distinct sums
+OK 18 upper 119 excludes 120
+run/19.log all 286 reduced optima logged, final witness has 9045 distinct sums
+OK 19 upper 134 excludes 135
+run/forward17.log all 97 nontrivial cost tests logged exactly once
+OK 17 upper 96 excludes 97
+run/forward18.log all 124 nontrivial cost tests logged exactly once
+OK 18 upper 119 excludes 120
+run/forward19.log all 162 nontrivial cost tests logged exactly once
+OK 19 upper 134 excludes 135
+run/forward20.log all 206 nontrivial cost tests logged exactly once
+OK 20 upper 160 excludes 161

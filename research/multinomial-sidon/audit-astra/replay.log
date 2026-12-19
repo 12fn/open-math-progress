@@ -1,0 +1,63 @@
+2026-12-19T17:11:18.319732+00:00
+     1.452  OK n=17 filters agree with sums
+     1.453  OK n=18 filters agree with sums
+     1.453  OK n=19 filters agree with sums
+     1.453  OK n=20 filters agree with sums
+     1.571  OK order, values, active, minimal supports: 17 193 189 4086
+     1.571  OK order, values, active, minimal supports: 18 243 235 6234
+     1.571  OK order, values, active, minimal supports: 19 296 290 9531
+     1.571  OK order, values, active, minimal supports: 20 366 352 14510
+     1.587  OK n=17 universe=193 size=96 differences=4560
+     1.602  OK n=18 universe=243 size=119 differences=7021
+     1.617  OK n=19 universe=296 size=134 differences=8911
+     1.632  OK n=20 universe=366 size=160 differences=12720
+     2.288  rejected: bad byte truth table
+     2.288  rejected: wrong instance statistics
+     2.288  Order 17
+     2.288  rejected: duplicate or outside
+     2.288  rejected: repeated positive difference
+     2.288  rejected: prefix admits forbidden cardinality
+     2.288  Order 18
+     2.288  rejected: duplicate or outside
+     2.288  rejected: repeated positive difference
+     2.288  rejected: prefix admits forbidden cardinality
+     2.288  Order 19
+     2.288  rejected: duplicate or outside
+     2.288  rejected: repeated positive difference
+     2.288  rejected: prefix admits forbidden cardinality
+     2.288  Order 20
+     2.288  rejected: duplicate or outside
+     2.288  rejected: repeated positive difference
+     2.288  rejected: prefix admits forbidden cardinality
+     2.292  Checking prefix bounds at order 17
+     3.804  OK n=17 universe=193 upper=96 steps=97
+     3.805  Checking prefix bounds at order 18
+    18.935  OK n=18 universe=243 upper=119 steps=120
+    18.937  Checking prefix bounds at order 19
+   807.662  OK n=19 universe=296 upper=134 steps=135
+   807.665  Checking prefix bounds at order 20
+  2520.510  OK n=20 universe=366 upper=160 steps=161
+  2520.516  	Command being timed: "bash verify.sh 4"
+  2520.516  	User time (seconds): 6951.58
+  2520.516  	System time (seconds): 1.03
+  2520.516  	Percent of CPU this job got: 275%
+  2520.516  	Elapsed (wall clock) time (h:mm:ss or m:ss): 42:00.51
+  2520.516  	Average shared text size (kbytes): 0
+  2520.516  	Average unshared data size (kbytes): 0
+  2520.516  	Average stack size (kbytes): 0
+  2520.516  	Average total size (kbytes): 0
+  2520.516  	Maximum resident set size (kbytes): 184624
+  2520.516  	Average resident set size (kbytes): 0
+  2520.516  	Major (requiring I/O) page faults: 0
+  2520.516  	Minor (reclaiming a frame) page faults: 221070
+  2520.516  	Voluntary context switches: 208
+  2520.516  	Involuntary context switches: 669683
+  2520.516  	Swaps: 0
+  2520.516  	File system inputs: 0
+  2520.516  	File system outputs: 1176
+  2520.516  	Socket messages sent: 0
+  2520.516  	Socket messages received: 0
+  2520.516  	Signals delivered: 0
+  2520.516  	Page size (bytes): 4096
+  2520.516  	Exit status: 0
+status 0

@@ -1,0 +1,122 @@
+table replay/certs/17.ub universe 193 edges 4215 increases 97
+m 8 cost 1 nodes 3 sec 1.024e-06 total 0.000159342
+m 20 cost 3 nodes 9 sec 6.08e-07 total 0.00016483
+m 22 cost 4 nodes 11 sec 4.64e-07 total 0.000166414
+m 25 cost 5 nodes 46 sec 9.92e-07 total 0.00016843
+m 28 cost 6 nodes 38 sec 1.008e-06 total 0.000170414
+m 30 cost 7 nodes 100 sec 2.176e-06 total 0.000173566
+m 32 cost 8 nodes 89 sec 2.064e-06 total 0.000176558
+m 34 cost 9 nodes 266 sec 4.336e-06 total 0.000181822
+m 37 cost 10 nodes 398 sec 7.103e-06 total 0.000189789
+m 39 cost 11 nodes 912 sec 1.3952e-05 total 0.000204733
+m 45 cost 13 nodes 3 sec 3.2e-07 total 0.000206109
+m 40 cost 12 nodes 1942 sec 2.48e-05 total 0.000222605
+m 46 cost 14 nodes 2958 sec 4.1296e-05 total 0.000248397
+m 48 cost 15 nodes 5187 sec 6.6447e-05 total 0.00029294
+m 52 cost 17 nodes 1584 sec 2.4704e-05 total 0.000319276
+m 55 cost 18 nodes 1221 sec 2.0512e-05 total 0.00034342
+m 58 cost 20 nodes 672 sec 1.2671e-05 total 0.000370395
+m 56 cost 19 nodes 5991 sec 7.8527e-05 total 0.000423003
+m 59 cost 21 nodes 5445 sec 7.3232e-05 total 0.000444811
+m 61 cost 22 nodes 5769 sec 7.1631e-05 total 0.000495754
+m 65 cost 24 nodes 2402 sec 3.5712e-05 total 0.000532826
+m 62 cost 23 nodes 14854 sec 0.000187469 total 0.000633448
+m 66 cost 25 nodes 9164 sec 0.000121534 total 0.000655352
+m 68 cost 26 nodes 6815 sec 9.3935e-05 total 0.000728519
+m 69 cost 27 nodes 29601 sec 0.000348956 total 0.00100556
+m 72 cost 29 nodes 38994 sec 0.000453563 total 0.00146025
+m 70 cost 28 nodes 144492 sec 0.00158213 total 0.00231177
+m 76 cost 31 nodes 30406 sec 0.000386955 total 0.00270058
+m 73 cost 30 nodes 134343 sec 0.00141429 total 0.00287826
+m 12 cost 2 nodes 14 sec 0.00295925 total 0.00311406
+m 80 cost 34 nodes 2194 sec 3.7775e-05 total 0.00315388
+m 83 cost 35 nodes 17883 sec 0.000254717 total 0.00340977
+m 77 cost 32 nodes 88617 sec 0.00103831 total 0.00373999
+m 87 cost 37 nodes 8237 sec 0.000120222 total 0.00386144
+m 89 cost 38 nodes 3865 sec 6.1535e-05 total 0.00392426
+m 84 cost 36 nodes 53992 sec 0.000640425 total 0.00405136
+m 90 cost 39 nodes 9359 sec 0.000137151 total 0.00406259
+m 92 cost 40 nodes 2545 sec 4.7823e-05 total 0.00410042
+m 50 cost 16 nodes 4994 sec 0.00386261 total 0.00411226
+m 94 cost 42 nodes 65598 sec 0.000987173 total 0.00508866
+m 97 cost 44 nodes 29422 sec 0.000499259 total 0.00558909
+m 79 cost 33 nodes 18006 sec 0.00328723 total 0.00616679
+m 95 cost 43 nodes 226338 sec 0.00326772 total 0.00738196
+m 93 cost 41 nodes 10004 sec 0.00419642 total 0.00826016
+m 104 cost 48 nodes 10904 sec 0.000226845 total 0.00848853
+m 105 cost 49 nodes 98461 sec 0.00148267 total 0.00997226
+m 98 cost 45 nodes 148269 sec 0.00503929 total 0.0106301
+m 102 cost 47 nodes 37858 sec 0.00373645 total 0.0111202
+m 109 cost 51 nodes 31552 sec 0.000604617 total 0.0112365
+m 111 cost 52 nodes 24049 sec 0.000468586 total 0.0115905
+m 112 cost 53 nodes 89730 sec 0.00464238 total 0.01588
+m 106 cost 50 nodes 197822 sec 0.0059656 total 0.0159394
+m 115 cost 55 nodes 28070 sec 0.00056025 total 0.016442
+m 113 cost 54 nodes 257510 sec 0.00765639 total 0.0192482
+m 99 cost 46 nodes 916983 sec 0.0206215 total 0.0267899
+m 118 cost 57 nodes 394140 sec 0.0133705 total 0.0298142
+m 116 cost 56 nodes 466142 sec 0.0170246 total 0.0329653
+m 119 cost 58 nodes 434266 sec 0.0174002 total 0.0366502
+m 123 cost 60 nodes 519007 sec 0.0218856 total 0.0517016
+m 126 cost 62 nodes 544782 sec 0.0230284 total 0.0596805
+m 130 cost 64 nodes 286997 sec 0.0125686 total 0.0722511
+m 124 cost 61 nodes 1503686 sec 0.0561272 total 0.0890945
+m 127 cost 63 nodes 1875360 sec 0.0673224 total 0.119026
+m 131 cost 65 nodes 1188960 sec 0.0533081 total 0.125561
+m 136 cost 68 nodes 88662 sec 0.0021225 total 0.127685
+m 120 cost 59 nodes 2830393 sec 0.102102 total 0.128893
+m 140 cost 70 nodes 108140 sec 0.00557354 total 0.134469
+m 141 cost 71 nodes 594973 sec 0.028208 total 0.162679
+m 137 cost 69 nodes 1953698 sec 0.0880101 total 0.215697
+m 132 cost 66 nodes 5222378 sec 0.220029 total 0.309125
+m 147 cost 74 nodes 154692 sec 0.00653618 total 0.315663
+m 149 cost 75 nodes 29291 sec 0.00072404 total 0.316389
+m 143 cost 72 nodes 3926147 sec 0.168665 total 0.331346
+m 145 cost 73 nodes 2966893 sec 0.127559 total 0.343259
+m 150 cost 76 nodes 1298568 sec 0.0596864 total 0.376083
+m 133 cost 67 nodes 9633025 sec 0.388875 total 0.507903
+m 151 cost 77 nodes 4218057 sec 0.191239 total 0.522587
+m 154 cost 79 nodes 4927705 sec 0.215245 total 0.59133
+m 158 cost 81 nodes 3073973 sec 0.141228 total 0.663817
+m 162 cost 83 nodes 1595523 sec 0.107683 total 0.771502
+m 160 cost 82 nodes 3280720 sec 0.193403 total 0.784735
+m 155 cost 80 nodes 6178278 sec 0.35859 total 0.866496
+m 163 cost 84 nodes 2509334 sec 0.161662 total 0.933165
+m 152 cost 78 nodes 23206021 sec 0.647689 total 0.99095
+m 170 cost 88 nodes 7840273 sec 0.163465 total 1.15442
+m 168 cost 87 nodes 4030473 sec 0.271153 total 1.20432
+m 174 cost 90 nodes 1944180 sec 0.126852 total 1.33118
+m 172 cost 89 nodes 8534950 sec 0.181327 total 1.33575
+m 177 cost 92 nodes 6533681 sec 0.137745 total 1.4735
+m 176 cost 91 nodes 2588874 sec 0.171162 total 1.50234
+m 166 cost 86 nodes 10615461 sec 0.695595 total 1.56209
+m 184 cost 95 nodes 3 sec 4.16e-07 total 1.5621
+m 186 cost 96 nodes 1039730 sec 0.0561554 total 1.61825
+m 190 cost 97 nodes 2 sec 2.4e-07 total 1.61825
+m 179 cost 93 nodes 13061611 sec 0.438594 total 1.91209
+m 164 cost 85 nodes 32954274 sec 1.40675 total 2.19149
+m 181 cost 94 nodes 30539837 sec 0.725073 total 2.22742
+PROVED input values17 min_delete_at_least 97 max_keep_at_most 96 nodes 207519151
+	Command being timed: "./forward values17 replay/certs/17.ub"
+	User time (seconds): 4.41
+	System time (seconds): 0.00
+	Percent of CPU this job got: 198%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4476
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 559
+	Voluntary context switches: 14
+	Involuntary context switches: 867
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

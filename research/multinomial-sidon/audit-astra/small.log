@@ -1,0 +1,13 @@
+profile n 1 exact [1] each driver accepted 1 rejected 1
+profile n 2 exact [1, 2] each driver accepted 1 rejected 3
+profile n 3 exact [1, 2, 3] each driver accepted 1 rejected 7
+profile n 4 exact [1, 2, 3, 4, 5] each driver accepted 1 rejected 31
+5 compositions 16 partitions 7 values 7 pair sums 27 triples 1 quadruples 0 span>64 0 max span 2
+profile n 5 exact [1, 2, 3, 4, 4, 5, 6] each driver accepted 4 rejected 124
+6 compositions 32 partitions 11 values 11 pair sums 60 triples 3 quadruples 3 span>64 0 max span 4
+profile n 6 exact [1, 2, 3, 3, 4, 5, 5, 6, 6, 7, 8] each driver accepted 71 rejected 1977
+parser ./serial 8 negative checks passed
+parser ./serial order and target followed by junk, undelimited signed entries, accepted True
+parser ./parallel 8 negative checks passed
+parser ./parallel order and target followed by junk, undelimited signed entries, accepted True
+cover exact matches and valid witnesses 215

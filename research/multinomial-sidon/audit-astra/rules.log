@@ -1,0 +1,8 @@
+OK n=17 reduced=0 size=193 edges=4215 max_left=50 max_right=52 ban_bits=8388096
+OK n=17 reduced=1 size=180 edges=4084 max_left=50 max_right=52 ban_bits=7542784
+OK n=18 reduced=0 size=243 edges=6411 max_left=90 max_right=61 ban_bits=11639296
+OK n=18 reduced=1 size=229 edges=6229 max_left=89 max_right=61 ban_bits=10728960
+OK n=19 reduced=0 size=296 edges=9768 max_left=104 max_right=67 ban_bits=15085568
+OK n=19 reduced=1 size=286 edges=9530 max_left=104 max_right=67 ban_bits=14435328
+OK n=20 reduced=0 size=366 edges=14834 max_left=119 max_right=76 ban_bits=19637248
+OK n=20 reduced=1 size=351 edges=14509 max_left=119 max_right=76 ban_bits=18661888

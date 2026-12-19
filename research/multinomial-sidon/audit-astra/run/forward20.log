@@ -1,0 +1,231 @@
+table replay/certs/20.ub universe 366 edges 14834 increases 206
+m 12 cost 1 nodes 2 sec 9.28e-07 total 0.000294285
+m 16 cost 3 nodes 9 sec 6.72e-07 total 0.000301501
+m 20 cost 4 nodes 13 sec 9.28e-07 total 0.000303469
+m 23 cost 5 nodes 5 sec 3.2e-07 total 0.000304637
+m 25 cost 6 nodes 17 sec 6.56e-07 total 0.000306077
+m 27 cost 7 nodes 20 sec 5.92e-07 total 0.000307517
+m 28 cost 8 nodes 73 sec 1.312e-06 total 0.000309629
+m 30 cost 9 nodes 100 sec 1.967e-06 total 0.000312396
+m 32 cost 10 nodes 133 sec 2.576e-06 total 0.000315788
+m 34 cost 11 nodes 152 sec 3.376e-06 total 0.000319948
+m 36 cost 12 nodes 248 sec 5.28e-06 total 0.000326028
+m 37 cost 13 nodes 1659 sec 2.512e-05 total 0.000351932
+m 39 cost 14 nodes 493 sec 9.504e-06 total 0.000362236
+m 41 cost 15 nodes 3290 sec 5.2127e-05 total 0.000415147
+m 46 cost 16 nodes 3622 sec 5.3808e-05 total 0.000469755
+m 50 cost 17 nodes 576 sec 1.4688e-05 total 0.000476811
+m 51 cost 18 nodes 2621 sec 4.4335e-05 total 0.000514906
+m 55 cost 20 nodes 2524 sec 3.952e-05 total 0.000555434
+m 53 cost 19 nodes 5306 sec 8.1215e-05 total 0.000561962
+m 57 cost 21 nodes 29648 sec 0.000398684 total 0.000955094
+m 59 cost 22 nodes 54508 sec 0.000695256 total 0.00125877
+m 15 cost 2 nodes 4 sec 0.00104228 total 0.00134018
+m 68 cost 25 nodes 13056 sec 0.000149695 total 0.00149405
+m 71 cost 27 nodes 65094 sec 0.000749 total 0.0022441
+m 69 cost 26 nodes 73607 sec 0.000823192 total 0.00225311
+m 64 cost 24 nodes 59391 sec 0.00275261 total 0.00401268
+m 62 cost 23 nodes 32686 sec 0.00342692 total 0.00438317
+m 72 cost 28 nodes 325208 sec 0.00543343 total 0.00767875
+m 75 cost 30 nodes 157385 sec 0.00447851 total 0.00849338
+m 79 cost 32 nodes 67937 sec 0.00367486 total 0.0113556
+m 76 cost 31 nodes 760917 sec 0.0108515 total 0.0152369
+m 73 cost 29 nodes 735396 sec 0.0143192 total 0.0165735
+m 80 cost 33 nodes 625835 sec 0.00870111 total 0.0171963
+m 82 cost 34 nodes 679169 sec 0.0128137 total 0.0241707
+m 84 cost 35 nodes 580077 sec 0.013906 total 0.0291448
+m 85 cost 36 nodes 2625443 sec 0.0516197 total 0.0681947
+m 91 cost 39 nodes 3181664 sec 0.064252 total 0.0933988
+m 95 cost 41 nodes 1940863 sec 0.0425507 total 0.135951
+m 93 cost 40 nodes 4698148 sec 0.0900493 total 0.158246
+m 86 cost 37 nodes 13947187 sec 0.275922 total 0.29312
+m 100 cost 44 nodes 1364475 sec 0.029339 total 0.32246
+m 98 cost 43 nodes 13232923 sec 0.275049 total 0.433297
+m 96 cost 42 nodes 20745695 sec 0.413363 total 0.549316
+m 105 cost 47 nodes 670101 sec 0.013099 total 0.562417
+m 101 cost 45 nodes 13814620 sec 0.286858 total 0.60932
+m 106 cost 48 nodes 6052686 sec 0.127358 total 0.689776
+m 87 cost 38 nodes 41507516 sec 0.787349 total 0.811521
+m 107 cost 49 nodes 13215134 sec 0.288178 total 0.8975
+m 102 cost 46 nodes 33634957 sec 0.602823 total 1.03612
+m 110 cost 51 nodes 28180853 sec 0.830303 total 1.64183
+m 115 cost 54 nodes 12327800 sec 0.371396 total 2.01323
+m 113 cost 53 nodes 81250676 sec 1.54867 total 2.58479
+m 118 cost 56 nodes 17743560 sec 0.404078 total 2.98887
+m 121 cost 57 nodes 2072120 sec 0.0492928 total 3.03817
+m 111 cost 52 nodes 126172556 sec 2.31627 total 3.21378
+m 124 cost 59 nodes 2197682 sec 0.0594879 total 3.27327
+m 116 cost 55 nodes 59619649 sec 1.32428 total 3.33751
+m 122 cost 58 nodes 14057562 sec 0.328313 total 3.36648
+m 125 cost 60 nodes 5562620 sec 0.149702 total 3.42297
+m 130 cost 63 nodes 4515060 sec 0.12731 total 3.55028
+m 108 cost 50 nodes 126929681 sec 2.95616 total 3.64594
+m 126 cost 61 nodes 52464810 sec 1.33511 total 4.67262
+m 135 cost 66 nodes 60736150 sec 1.61861 total 6.29122
+m 136 cost 67 nodes 12102765 sec 0.365331 total 6.65656
+m 131 cost 64 nodes 150312656 sec 3.74898 total 7.29926
+m 127 cost 62 nodes 231456056 sec 5.59862 total 8.96511
+m 133 cost 65 nodes 237509105 sec 5.58713 total 9.23307
+m 141 cost 70 nodes 11281455 sec 0.384063 total 9.34917
+m 138 cost 68 nodes 183965087 sec 4.80398 total 11.4605
+m 145 cost 73 nodes 95915882 sec 2.91389 total 14.3744
+m 142 cost 71 nodes 287407381 sec 7.7385 total 16.9716
+m 139 cost 69 nodes 456429508 sec 11.7969 total 19.0961
+m 143 cost 72 nodes 1184218320 sec 33.8223 total 43.1714
+m 153 cost 77 nodes 180801808 sec 6.018 total 49.1895
+m 148 cost 75 nodes 1283903666 sec 34.1547 total 51.1263
+m 154 cost 78 nodes 396488032 sec 14.3855 total 63.575
+m 156 cost 79 nodes 412531456 sec 13.2529 total 64.3793
+m 160 cost 81 nodes 88332816 sec 3.21205 total 67.5913
+m 147 cost 74 nodes 2067679494 sec 56.522 total 70.8965
+m 158 cost 80 nodes 382367252 sec 12.1768 total 75.7519
+m 165 cost 84 nodes 645224255 sec 24.3158 total 100.068
+m 167 cost 85 nodes 153754332 sec 6.07444 total 106.142
+m 168 cost 86 nodes 531816609 sec 20.5975 total 126.74
+m 162 cost 82 nodes 1762897430 sec 60.1611 total 127.752
+m 172 cost 88 nodes 43502223 sec 1.70835 total 129.461
+m 150 cost 76 nodes 5035812078 sec 136.669 total 155.765
+m 170 cost 87 nodes 1055936090 sec 40.6051 total 167.345
+m 173 cost 89 nodes 1043663989 sec 40.1602 total 169.621
+m 178 cost 92 nodes 351388758 sec 14.9001 total 184.521
+m 163 cost 83 nodes 3749479888 sec 124.726 total 195.622
+m 177 cost 91 nodes 914683084 sec 38.3109 total 205.656
+m 182 cost 94 nodes 507570055 sec 20.5628 total 216.185
+m 175 cost 90 nodes 1688353504 sec 68.2321 total 223.997
+m 183 cost 95 nodes 509425208 sec 21.3552 total 227.011
+m 187 cost 97 nodes 652065379 sec 26.6415 total 250.639
+m 188 cost 98 nodes 675984741 sec 27.414 total 254.425
+m 185 cost 96 nodes 974595570 sec 41.0826 total 257.268
+m 192 cost 101 nodes 359848878 sec 14.8506 total 272.118
+m 194 cost 102 nodes 101227565 sec 4.16614 total 276.285
+m 179 cost 93 nodes 2481061437 sec 101.085 total 285.606
+m 195 cost 103 nodes 272537832 sec 11.0408 total 287.325
+m 191 cost 100 nodes 872339280 sec 35.9607 total 290.386
+m 200 cost 106 nodes 60057620 sec 2.35135 total 292.737
+m 197 cost 104 nodes 311266955 sec 12.8414 total 298.448
+m 202 cost 107 nodes 307650470 sec 12.0811 total 304.818
+m 205 cost 109 nodes 795317460 sec 31.0713 total 335.889
+m 189 cost 99 nodes 2177939686 sec 88.2949 total 338.934
+m 203 cost 108 nodes 1076940755 sec 42.4875 total 340.935
+m 207 cost 110 nodes 169365290 sec 6.36191 total 342.251
+m 210 cost 112 nodes 64242377 sec 2.48473 total 343.42
+m 211 cost 113 nodes 301806301 sec 11.3411 total 353.592
+m 214 cost 115 nodes 21951267 sec 0.866448 total 354.459
+m 198 cost 105 nodes 1639956330 sec 67.9539 total 355.279
+m 208 cost 111 nodes 642904602 sec 25.0442 total 363.978
+m 217 cost 117 nodes 319367361 sec 12.7644 total 368.044
+m 218 cost 118 nodes 899640105 sec 34.7423 total 398.72
+m 221 cost 120 nodes 459384376 sec 18.3576 total 417.078
+m 215 cost 116 nodes 1906953653 sec 74.9163 total 429.375
+m 224 cost 122 nodes 72422507 sec 2.94349 total 432.319
+m 225 cost 123 nodes 1407653565 sec 54.2091 total 486.528
+m 212 cost 114 nodes 3957862830 sec 149.595 total 493.015
+m 219 cost 119 nodes 4454502833 sec 175.966 total 544.009
+m 230 cost 126 nodes 236439630 sec 10.0119 total 554.021
+m 222 cost 121 nodes 3981696390 sec 146.982 total 564.06
+m 226 cost 124 nodes 3607943505 sec 141.948 total 628.476
+m 235 cost 129 nodes 121279370 sec 5.51411 total 633.99
+m 231 cost 127 nodes 2926767619 sec 120.636 total 674.658
+m 228 cost 125 nodes 4604120509 sec 183.885 total 676.9
+m 238 cost 131 nodes 98156924 sec 4.74122 total 679.399
+m 241 cost 133 nodes 585485788 sec 24.8234 total 704.222
+m 239 cost 132 nodes 798097768 sec 35.3289 total 712.229
+m 236 cost 130 nodes 1940366424 sec 82.6676 total 716.658
+m 244 cost 135 nodes 286452790 sec 11.8175 total 724.046
+m 246 cost 136 nodes 298878574 sec 13.6201 total 730.278
+m 249 cost 138 nodes 131075749 sec 5.97525 total 736.253
+m 247 cost 137 nodes 1144111509 sec 45.6736 total 769.72
+m 250 cost 139 nodes 1118345775 sec 49.6085 total 785.862
+m 233 cost 128 nodes 6067861143 sec 239.024 total 803.084
+m 253 cost 141 nodes 414490309 sec 20.2608 total 806.123
+m 255 cost 142 nodes 120334553 sec 4.98232 total 808.066
+m 256 cost 143 nodes 735026763 sec 31.7846 total 837.907
+m 259 cost 145 nodes 268754152 sec 13.9614 total 851.869
+m 260 cost 146 nodes 2287817406 sec 106.469 total 958.338
+m 262 cost 147 nodes 49729967 sec 2.54828 total 960.886
+m 242 cost 134 nodes 7219587208 sec 285.877 total 990.099
+m 265 cost 149 nodes 383319673 sec 17.7176 total 1007.82
+m 257 cost 144 nodes 5312878152 sec 223.238 total 1031.3
+m 263 cost 148 nodes 2103133892 sec 97.5273 total 1058.41
+m 268 cost 151 nodes 1129845011 sec 56.266 total 1087.57
+m 251 cost 140 nodes 7516190970 sec 325.286 total 1095.01
+m 271 cost 153 nodes 1448006353 sec 69.6192 total 1157.19
+m 274 cost 155 nodes 324482163 sec 16.1914 total 1173.38
+m 269 cost 152 nodes 2520595792 sec 123.663 total 1182.08
+m 276 cost 156 nodes 405294362 sec 20.6206 total 1194
+m 277 cost 157 nodes 563847321 sec 27.8643 total 1209.94
+m 279 cost 158 nodes 341185032 sec 17.3757 total 1211.38
+m 272 cost 154 nodes 2962148652 sec 134.804 total 1229.81
+m 282 cost 160 nodes 440178886 sec 22.761 total 1234.14
+m 285 cost 162 nodes 142655932 sec 7.97469 total 1242.11
+m 283 cost 161 nodes 959796571 sec 49.0476 total 1278.86
+m 288 cost 164 nodes 504159191 sec 26.5022 total 1305.36
+m 280 cost 159 nodes 1921952794 sec 97.4692 total 1307.41
+m 290 cost 165 nodes 207431633 sec 11.9224 total 1317.28
+m 286 cost 163 nodes 1473494353 sec 79.1226 total 1321.24
+m 266 cost 150 nodes 7162982341 sec 332.351 total 1340.17
+m 291 cost 166 nodes 820872013 sec 44.8302 total 1352.24
+m 296 cost 169 nodes 267521546 sec 15.4106 total 1355.58
+m 298 cost 170 nodes 219000528 sec 13.4975 total 1365.74
+m 301 cost 172 nodes 35199142 sec 2.14223 total 1367.88
+m 293 cost 167 nodes 1114586151 sec 63.7965 total 1381.08
+m 304 cost 174 nodes 483762521 sec 27.2797 total 1408.36
+m 294 cost 168 nodes 2049927193 sec 110.78 total 1432.02
+m 306 cost 175 nodes 612167441 sec 36.3699 total 1444.73
+m 308 cost 176 nodes 402969168 sec 23.1808 total 1455.2
+m 309 cost 177 nodes 560114296 sec 32.022 total 1476.75
+m 313 cost 179 nodes 576484518 sec 32.9275 total 1509.68
+m 299 cost 171 nodes 2777697456 sec 154.278 total 1509.86
+m 315 cost 180 nodes 366496712 sec 20.8282 total 1530.51
+m 318 cost 182 nodes 77892388 sec 4.6535 total 1535.16
+m 319 cost 183 nodes 329832793 sec 18.7908 total 1553.95
+m 311 cost 178 nodes 1952474750 sec 110.264 total 1565.46
+m 316 cost 181 nodes 1057458141 sec 56.3318 total 1566.19
+m 323 cost 185 nodes 608056649 sec 30.9071 total 1596.37
+m 326 cost 187 nodes 231881864 sec 12.2033 total 1608.57
+m 321 cost 184 nodes 1040325308 sec 55.7466 total 1609.7
+m 324 cost 186 nodes 814105958 sec 43.5126 total 1609.7
+m 328 cost 188 nodes 286008929 sec 15.3766 total 1623.95
+m 334 cost 191 nodes 32302800 sec 1.67349 total 1625.62
+m 335 cost 192 nodes 562692270 sec 31.0614 total 1656.68
+m 302 cost 173 nodes 6637726736 sec 311.702 total 1679.58
+m 338 cost 194 nodes 655897286 sec 17.9206 total 1697.5
+m 340 cost 195 nodes 182076772 sec 4.83962 total 1702.34
+m 342 cost 196 nodes 93115086 sec 2.56679 total 1704.91
+m 329 cost 189 nodes 2824524819 sec 99.0114 total 1708.71
+m 344 cost 197 nodes 306147149 sec 8.33329 total 1713.24
+m 336 cost 193 nodes 4070763322 sec 111.314 total 1768
+m 350 cost 200 nodes 119718 sec 0.00323118 total 1768
+m 347 cost 199 nodes 2799749597 sec 73.9712 total 1787.21
+m 331 cost 190 nodes 7376913668 sec 209.89 total 1819.59
+m 356 cost 203 nodes 38109786 sec 1.02099 total 1820.61
+m 351 cost 201 nodes 2146709852 sec 57.1607 total 1825.16
+m 358 cost 204 nodes 1156314301 sec 29.5454 total 1850.16
+m 363 cost 206 nodes 2 sec 2.4e-07 total 1850.16
+m 353 cost 202 nodes 2464646448 sec 66.206 total 1853.42
+m 360 cost 205 nodes 2309243394 sec 60.9389 total 1886.1
+m 345 cost 198 nodes 7086369609 sec 178.189 total 1886.9
+PROVED input values20 min_delete_at_least 206 max_keep_at_most 160 nodes 188156457218
+	Command being timed: "./forward values20 replay/certs/20.ub"
+	User time (seconds): 4155.40
+	System time (seconds): 0.06
+	Percent of CPU this job got: 220%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 31:26.90
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6612
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1668
+	Voluntary context switches: 14
+	Involuntary context switches: 1116006
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 344
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,42 @@
+OK n=17 filters agree with sums
+OK n=18 filters agree with sums
+OK n=19 filters agree with sums
+OK n=20 filters agree with sums
+OK order, values, active, minimal supports: 17 193 189 4086
+OK order, values, active, minimal supports: 18 243 235 6234
+OK order, values, active, minimal supports: 19 296 290 9531
+OK order, values, active, minimal supports: 20 366 352 14510
+OK n=17 universe=193 size=96 differences=4560
+OK n=18 universe=243 size=119 differences=7021
+OK n=19 universe=296 size=134 differences=8911
+OK n=20 universe=366 size=160 differences=12720
+rejected: bad byte truth table
+rejected: wrong instance statistics
+Order 17
+rejected: duplicate or outside
+rejected: repeated positive difference
+rejected: prefix admits forbidden cardinality
+Order 18
+rejected: duplicate or outside
+rejected: repeated positive difference
+rejected: prefix admits forbidden cardinality
+Order 19
+rejected: duplicate or outside
+rejected: repeated positive difference
+rejected: prefix admits forbidden cardinality
+Order 20
+rejected: duplicate or outside
+rejected: repeated positive difference
+rejected: prefix admits forbidden cardinality
+Checking prefix bounds at order 17
+OK n=17 universe=193 upper=96 steps=97
+Checking prefix bounds at order 18
+OK n=18 universe=243 upper=119 steps=120
+Checking prefix bounds at order 19
+OK n=19 universe=296 upper=134 steps=135
+Checking prefix bounds at order 20
+OK n=20 universe=366 upper=160 steps=161
+
+real	27m53.904s
+user	96m13.294s
+sys	0m0.493s
