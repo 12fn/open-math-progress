@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+FC=${FC:-"$HOME/lean/formal-conjectures"}
+export ELAN_TOOLCHAIN="$(cat "$FC/lean-toolchain")"
+export LEAN_PATH="$PWD"
+for d in "$FC"/.lake/packages/*/.lake/build/lib/lean; do
+    export LEAN_PATH="$LEAN_PATH:$d"
+done
+exec lean -j2 "$@"

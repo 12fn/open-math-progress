@@ -1,0 +1,24 @@
+ p=7 k=0: 6.2 tested 489796 fails 0 | 6.3(k=0) tested 0 fails 0
+ p=7 k=1: 6.2 tested 9996 fails 0 | 6.3(k=1) tested 81633 fails 0 | 6.3(k=2) tested 1666 fails 0
+ p=11 k=0: 6.2 tested 330578 fails 0 | 6.3(k=0) tested 0 fails 0
+ p=11 k=1: 6.2 tested 2731 fails 0 | 6.3(k=1) tested 33058 fails 0 | 6.3(k=2) tested 274 fails 0
+ p=19 k=0: 6.2 tested 199444 fails 0 | 6.3(k=0) tested 0 fails 0
+ p=19 k=1: 6.2 tested 551 fails 0 | 6.3(k=1) tested 11081 fails 0 | 6.3(k=2) tested 31 fails 0
+ p=23 k=0: 6.2 tested 166350 fails 0 | 6.3(k=0) tested 0 fails 0
+ p=23 k=1: 6.2 tested 312 fails 0 | 6.3(k=1) tested 7562 fails 0 | 6.3(k=2) tested 15 fails 0
+ p=31 k=0: 6.2 tested 124867 fails 0 | 6.3(k=0) tested 0 fails 0
+ p=31 k=1: 6.2 tested 127 fails 0 | 6.3(k=1) tested 4163 fails 0 | 6.3(k=2) tested 5 fails 0
+ p=43 k=0: 6.2 tested 90856 fails 0 | 6.3(k=0) tested 0 fails 0
+ p=43 k=1: 6.2 tested 45 fails 0 | 6.3(k=1) tested 2164 fails 0 | 6.3(k=2) tested 2 fails 0
+CONTROL p=5 k=0: 6.2 tested 640000 fails 189505 | 6.3(k=0) tested 0 fails 0
+CONTROL p=5 k=1: 6.2 tested 25600 fails 4450 | 6.3(k=1) tested 160000 fails 62944 | 6.3(k=2) tested 6400 fails 268
+CONTROL p=13 k=0: 6.2 tested 284023 fails 105456 | 6.3(k=0) tested 0 fails 0
+CONTROL p=13 k=1: 6.2 tested 1680 fails 755 | 6.3(k=1) tested 23669 fails 9011 | 6.3(k=2) tested 140 fails 83
+CONTROL p=17 k=0: 6.2 tested 221452 fails 29406 | 6.3(k=0) tested 0 fails 0
+CONTROL p=17 k=1: 6.2 tested 765 fails 0 | 6.3(k=1) tested 13841 fails 5607 | 6.3(k=2) tested 48 fails 31
+CONTROL p=29 k=0: 6.2 tested 133172 fails 43667 | 6.3(k=0) tested 0 fails 0
+CONTROL p=29 k=1: 6.2 tested 156 fails 41 | 6.3(k=1) tested 4757 fails 2109 | 6.3(k=2) tested 6 fails 0
+6.1 (p=11,k=0,1, mod 16): tested 333309 fails 0
+TOTAL (non-control 6.2/6.3): tested 1557307 fails 0
+sharpness p=7 k=0 mod 128: tested 12000 nonzero mod 128: 2153
+C theta-recursion vs direct product DP, t<=4000: True

@@ -1,0 +1,27 @@
+All valid partitions of 12: [(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1, 1, 1, 1, 3), (1, 1, 1, 1, 1, 1, 1, 5), (1, 1, 1, 1, 1, 1, 3, 3), (1, 1, 1, 1, 1, 7), (1, 1, 1, 1, 3, 5), (1, 1, 1, 3, 3, 3), (1, 1, 1, 9), (1, 1, 3, 7), (1, 1, 5, 5), (1, 3, 3, 5), (1, 11), (2, 3, 7), (2, 4, 6), (2, 5, 5), (2, 10), (3, 3, 3, 3), (3, 9), (4, 8), (5, 7), (12,)]
+N=0..23 literal: [1, 1, 2, 2, 3, 4, 6, 6, 9, 10, 14, 16, 21, 23, 31, 34, 44, 49, 62, 69, 87, 96, 118, 132]
+t=0..11 pairs: [1, 2, 3, 6, 9, 14, 22, 32, 46, 66, 93, 128]
+First mismatching even N: 12
+N 0 L 1 A 1
+N 8 L 9 A 9
+N 12 L 21 A 22
+N 20 L 87 A 93
+N 22 L 118 A 128
+N 42 L 1768 A 2048
+Exact cross-check of sweep through N=512 passed.
+Level 288 weight 16 orders by denominator {1: 47, 2: 47, 3: 47, 4: 47, 6: 47, 8: 1, 9: 47, 12: 47, 16: 1, 18: 47, 24: 1, 32: 1, 36: 47, 48: 1, 72: 1, 96: 1, 144: 1, 288: 1} weighted sum 768
+Level 288 weight 512 orders by denominator {1: 1535, 2: 1535, 3: 1535, 4: 1535, 6: 1535, 8: 1, 9: 1535, 12: 1535, 16: 1, 18: 1535, 24: 1, 32: 1, 36: 1535, 48: 1, 72: 1, 96: 1, 144: 1, 288: 1} weighted sum 24576
+T,U decompositions, permutation and subgroup checks: 215542
+Diagonal 7 9 0 55
+Diagonal 11 29 0 35
+Diagonal 19 37 0 27
+Diagonal 23 25 0 39
+Diagonal 31 33 0 31
+Diagonal 35 27 26 11
+Diagonal 43 61 0 3
+Diagonal 47 49 0 15
+193 exact A and 32 exact C match. All 8 x 48 entries pass.
+All 128 x 768 large entries vanish by prime recursion.
+Exact eta lift agrees mod 64 for 4301 unshifted coefficients.
+Exact interpolation through column 240 for all 36 relevant m through 215
+PASS

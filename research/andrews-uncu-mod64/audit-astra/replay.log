@@ -1,0 +1,44 @@
+PASS small: 193 exact coefficients, 8 x 48 entries, 32 recorded sums.
+PASS large: 49153 residues, 128 x 768 entries.
+PASS literal: {0: 1, 12: 21, 20: 87, 22: 118, 42: 1768}
+small.txt coefficient rejected: expected A 1 2
+small.txt sum + 64 rejected: expected C 47 47 12063348350824484117416704
+small.txt extra record rejected: certificate length
+large.bin final bit rejected: bad product at 49152
+large.bin noncanonical rejected: noncanonical residue at 0
+large.bin truncation rejected: bound or length
+literal.txt wrong total rejected: bad counts for 22
+literal.txt missing case rejected: bad counts for 42
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Product
+'AndrewsUncu.read_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Box
+'AndrewsUncu.finite_check' depends on axioms: [propext]
+'AndrewsUncu.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndrewsUncu.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Conjectures
+'AndrewsUncu.conjecture_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndrewsUncu.conjecture_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndrewsUncu.conjecture_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Eta
+'AndrewsUncu.lift_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndrewsUncu.rowBound_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main
+'AndrewsUncu.from_exactBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndrewsUncu.all_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Literal
+'Literal.counts' does not depend on any axioms
+'Literal.counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Partitions
+'Literal.literal_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Literal.literal_6_1_false' depends on axioms: [propext]
+'Literal.literal_6_2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Literal.literal_6_3_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 17 expected declarations reported
+Large box, pairs in the possible support: 8192
+checks/small.txt: OK
+checks/large.bin: OK
+checks/literal.txt: OK
+small.txt matches original after regeneration
+large.bin matches original after regeneration
+literal.txt matches original after regeneration

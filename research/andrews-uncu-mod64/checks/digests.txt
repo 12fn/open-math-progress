@@ -1,0 +1,3 @@
+daaee6dbe9ac8d767fc09b547013c40dd0e3d64c0b14639f2ae592e2e2eb2c04  checks/small.txt
+f9d850e3e66a11db644d073f187f4dad77c4b4f329bc684cfbf7593528c1951b  checks/large.bin
+0ffc29e443ae9eed7aa1864b11069fddb35c106305d2770c7c8c2ec9208d11d3  checks/literal.txt

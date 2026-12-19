@@ -1,0 +1,20 @@
+(2) b == a mod 64 checked for 3103 coefficients
+m=   7: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  11: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  19: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  23: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  31: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  35: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  43: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  47: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  59: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  71: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  83: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m=  95: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m= 107: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m= 119: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m= 131: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m= 143: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+m= 155: exact G_m = sum c_j P_j for all n<=240: OK; c_j==0 mod 64: True; row C(m,n)==0 mod 64 n<=240: True
+CONTROL m=35 with d^13: identity fails at 16 columns (expected >0)
+ALL OK

@@ -1,0 +1,3 @@
+PASS small: 193 exact coefficients, 8 x 48 entries, 32 recorded sums.
+PASS large: 49153 residues, 128 x 768 entries.
+PASS literal: {0: 1, 12: 21, 20: 87, 22: 118, 42: 1768}
