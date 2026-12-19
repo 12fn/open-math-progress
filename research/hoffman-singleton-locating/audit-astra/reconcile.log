@@ -1,0 +1,4 @@
+pass 1 VERIFIED 221 batches covering 218978 cases, checker seconds 37.55068182107061
+pass 2 VERIFIED 698 batches covering 704785 cases, checker seconds 134.48901459295303
+pass 3 VERIFIED 686 batches covering 702452 cases, checker seconds 123.73020830471069
+EXACT MATCH 1605 batch IDs and 1626215 cases. Forward checker seconds 295.77

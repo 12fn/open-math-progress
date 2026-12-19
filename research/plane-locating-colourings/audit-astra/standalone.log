@@ -1,0 +1,68 @@
+ 2   5     14 signatures OK
+ 3   5     26 signatures OK
+ 4   6     42 signatures OK
+ 5   6     62 signatures OK
+ 7   7    114 signatures OK
+ 8   8    146 signatures OK
+ 9   8    182 signatures OK
+11   9    266 signatures OK
+13  10    366 signatures OK
+16  11    546 signatures OK
+17  11    614 signatures OK
+19  11    762 signatures OK
+23  12   1106 signatures OK
+25  13   1302 signatures OK
+27  13   1514 signatures OK
+29  14   1742 signatures OK
+31  14   1986 signatures OK
+32  14   2114 signatures OK
+37  16   2814 signatures OK
+41  16   3446 signatures OK
+43  17   3786 signatures OK
+47  17   4514 signatures OK
+49  17   4902 signatures OK
+53  18   5726 signatures OK
+59  19   7082 signatures OK
+61  20   7566 signatures OK
+64  20   8322 signatures OK
+67  20   9114 signatures OK
+71  20  10226 signatures OK
+73  21  10806 signatures OK
+79  22  12642 signatures OK
+q=2  lower=5 OK
+q=3  lower=5 OK
+q=4  lower=6 OK
+q=5  lower=6 OK
+q=7  lower=7 OK
+q=8  lower=7 OK
+q=9  lower=7 OK
+q=13  lower=8 OK
+q=11  lower=8  gap=13
+q=16  lower=9  gap=14
+q=17  lower=9  gap=6
+q=19  lower=9  gap=150
+q=23  lower=10  gap=73
+q=25  lower=10  gap=151
+q=27  lower=11  gap=32314
+q=29  lower=11  gap=38
+q=31  lower=11  gap=106
+q=32  lower=11  gap=152
+q=37  lower=12  gap=10400
+q=41  lower=12  gap=91
+q=43  lower=12  gap=247
+q=47  lower=12  gap=125
+q=49  lower=12  gap=275
+q=53  lower=13  gap=11
+q=59  lower=13  gap=502
+q=61  lower=13  gap=756
+q=64  lower=13  gap=132
+q=67  lower=13  gap=444
+q=71  lower=14  gap=32
+q=73  lower=14  gap=227
+q=79  lower=14  gap=785
+rejected improper
+rejected signature collision
+rejected non-field
+rejected table mismatch at 7
+rejected invalid certificate
+All 31 intervals match. Incorrect order-7 entry rejected.

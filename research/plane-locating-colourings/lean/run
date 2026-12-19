@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export FC="${FC:-$HOME/lean/formal-conjectures}"
+export ELAN_TOOLCHAIN="$(cat "$FC/lean-toolchain")"
+export LEAN_PATH="$PWD:$FC/.lake/build/lib/lean"
+for dir in "$FC"/.lake/packages/*; do export LEAN_PATH="$LEAN_PATH:$dir/.lake/build/lib/lean"; done
+export TMPDIR="$PWD"
+ulimit -c 0
+ulimit -v 11600000
+exec taskset -c 0,1 lean -j1 "$@"

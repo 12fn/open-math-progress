@@ -1,0 +1,2432 @@
+batch 00-0000000 9 0.051944
+c turning on binary mode checking
+c parsing input formula with 6959 variables and 23116 clauses
+c finished parsing, read 12975 bytes from proof file
+c start forward verification
+c 1029 of 23116 clauses in core                            
+c 22 of 3241 lemmas in core using 2244 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.044 seconds
+batch 01-0000000 194 0.089944
+c turning on binary mode checking
+c parsing input formula with 7144 variables and 32551 clauses
+c finished parsing, read 26580 bytes from proof file
+c start forward verification
+c 8595 of 32551 clauses in core                            
+c 482 of 3904 lemmas in core using 43923 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.082 seconds
+batch 02-0000000 74 0.061473
+c turning on binary mode checking
+c parsing input formula with 7024 variables and 26431 clauses
+c finished parsing, read 13136 bytes from proof file
+c start forward verification
+c 3842 of 26431 clauses in core                            
+c 130 of 3228 lemmas in core using 11618 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.054 seconds
+batch 03-0000000 1024 0.195759
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 192319 bytes from proof file
+c start forward verification
+c 33010 of 74881 clauses in core                            
+c 1564 of 2308 lemmas in core using 177460 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.194 seconds
+batch 03-0001024 1024 0.256574
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 183544 bytes from proof file
+c start forward verification
+c 35485 of 74881 clauses in core                            
+c 2438 of 3316 lemmas in core using 253987 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.255 seconds
+batch 03-0002048 1024 0.178799
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 196144 bytes from proof file
+c start forward verification
+c 33845 of 74881 clauses in core                            
+c 1771 of 6207 lemmas in core using 199457 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.171 seconds
+batch 03-0003072 1024 0.248606
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 186971 bytes from proof file
+c start forward verification
+c 35977 of 74881 clauses in core                            
+c 1718 of 2629 lemmas in core using 216928 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.240 seconds
+batch 03-0004096 1024 0.352461
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 195703 bytes from proof file
+c start forward verification
+c 40642 of 74881 clauses in core                            
+c 2254 of 3563 lemmas in core using 323025 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.350 seconds
+batch 03-0005120 1024 0.272637
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 124399 bytes from proof file
+c start forward verification
+c 34290 of 74881 clauses in core                            
+c 2038 of 2923 lemmas in core using 221539 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.271 seconds
+batch 03-0006144 1024 0.231782
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 214909 bytes from proof file
+c start forward verification
+c 36350 of 74881 clauses in core                            
+c 1720 of 2278 lemmas in core using 199752 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.230 seconds
+batch 03-0007168 1024 0.214991
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 180987 bytes from proof file
+c start forward verification
+c 30015 of 74881 clauses in core                            
+c 1670 of 5858 lemmas in core using 157175 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.213 seconds
+batch 03-0008192 1024 0.162109
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 197123 bytes from proof file
+c start forward verification
+c 27800 of 74881 clauses in core                            
+c 1420 of 1670 lemmas in core using 132479 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.154 seconds
+batch 03-0009216 1024 0.262527
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 379761 bytes from proof file
+c start forward verification
+c 35996 of 74881 clauses in core                            
+c 1784 of 6318 lemmas in core using 209578 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.260 seconds
+batch 03-0010240 1024 0.326799
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 97797 bytes from proof file
+c start forward verification
+c 38170 of 74881 clauses in core                            
+c 2174 of 7085 lemmas in core using 303371 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.325 seconds
+batch 03-0011264 1024 0.290520
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 142895 bytes from proof file
+c start forward verification
+c 37239 of 74881 clauses in core                            
+c 1863 of 3173 lemmas in core using 228798 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.288 seconds
+batch 03-0012288 1024 0.213599
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 316804 bytes from proof file
+c start forward verification
+c 35471 of 74881 clauses in core                            
+c 1789 of 2174 lemmas in core using 220040 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.212 seconds
+batch 03-0013312 1024 0.246809
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 292209 bytes from proof file
+c start forward verification
+c 38522 of 74881 clauses in core                            
+c 2320 of 6843 lemmas in core using 243303 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.239 seconds
+batch 03-0014336 1024 0.379853
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 83203 bytes from proof file
+c start forward verification
+c 39930 of 74881 clauses in core                            
+c 2112 of 6807 lemmas in core using 277266 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.378 seconds
+batch 03-0015360 292 0.107450
+c turning on binary mode checking
+c parsing input formula with 7242 variables and 37549 clauses
+c finished parsing, read 53521 bytes from proof file
+c start forward verification
+c 12541 of 37549 clauses in core                            
+c 564 of 3985 lemmas in core using 61383 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.106 seconds
+batch 04-0000000 1024 0.250208
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 254075 bytes from proof file
+c start forward verification
+c 35581 of 74881 clauses in core                            
+c 2237 of 2822 lemmas in core using 254112 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.242 seconds
+batch 04-0001024 1024 0.339484
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 354378 bytes from proof file
+c start forward verification
+c 37586 of 74881 clauses in core                            
+c 1939 of 4467 lemmas in core using 243417 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.337 seconds
+batch 04-0002048 149 0.081376
+c turning on binary mode checking
+c parsing input formula with 7099 variables and 30256 clauses
+c finished parsing, read 15913 bytes from proof file
+c start forward verification
+c 7640 of 30256 clauses in core                            
+c 252 of 3681 lemmas in core using 28026 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.074 seconds
+batch 06-0000000 1024 0.130425
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 159798 bytes from proof file
+c start forward verification
+c 20303 of 74881 clauses in core                            
+c 1210 of 1691 lemmas in core using 91925 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.128 seconds
+batch 06-0001024 1024 0.138128
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 230177 bytes from proof file
+c start forward verification
+c 22693 of 74881 clauses in core                            
+c 1278 of 1460 lemmas in core using 101837 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.136 seconds
+batch 06-0002048 1024 0.236778
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 254079 bytes from proof file
+c start forward verification
+c 30249 of 74881 clauses in core                            
+c 1922 of 3946 lemmas in core using 206626 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.235 seconds
+batch 06-0003072 1024 0.129804
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 146091 bytes from proof file
+c start forward verification
+c 19906 of 74881 clauses in core                            
+c 1260 of 1583 lemmas in core using 94184 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.122 seconds
+batch 06-0004096 1024 0.120454
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 178754 bytes from proof file
+c start forward verification
+c 16176 of 74881 clauses in core                            
+c 1305 of 1676 lemmas in core using 73948 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.119 seconds
+batch 06-0005120 1024 0.117151
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 144033 bytes from proof file
+c start forward verification
+c 15318 of 74881 clauses in core                            
+c 1293 of 2183 lemmas in core using 76945 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.115 seconds
+batch 06-0006144 1024 0.164979
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 175861 bytes from proof file
+c start forward verification
+c 25724 of 74881 clauses in core                            
+c 1488 of 1845 lemmas in core using 125690 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.163 seconds
+batch 06-0007168 1024 0.192526
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 192022 bytes from proof file
+c start forward verification
+c 32970 of 74881 clauses in core                            
+c 1469 of 1929 lemmas in core using 160002 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.191 seconds
+batch 06-0008192 1024 0.140570
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 209553 bytes from proof file
+c start forward verification
+c 23151 of 74881 clauses in core                            
+c 1394 of 1876 lemmas in core using 112940 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.139 seconds
+batch 06-0009216 1024 0.148829
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 185172 bytes from proof file
+c start forward verification
+c 25129 of 74881 clauses in core                            
+c 1371 of 1671 lemmas in core using 122601 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.147 seconds
+batch 06-0010240 1024 0.157956
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 192148 bytes from proof file
+c start forward verification
+c 25553 of 74881 clauses in core                            
+c 1618 of 1900 lemmas in core using 134406 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.156 seconds
+batch 06-0011264 1024 0.142361
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 241085 bytes from proof file
+c start forward verification
+c 26521 of 74881 clauses in core                            
+c 1365 of 1545 lemmas in core using 130134 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.140 seconds
+batch 06-0012288 1024 0.178534
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 165067 bytes from proof file
+c start forward verification
+c 30646 of 74881 clauses in core                            
+c 1499 of 5651 lemmas in core using 176749 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.177 seconds
+batch 06-0013312 1024 0.160499
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 172849 bytes from proof file
+c start forward verification
+c 23259 of 74881 clauses in core                            
+c 1268 of 5417 lemmas in core using 119046 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.159 seconds
+batch 06-0014336 1024 0.147668
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 132625 bytes from proof file
+c start forward verification
+c 20458 of 74881 clauses in core                            
+c 1453 of 2526 lemmas in core using 113548 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.146 seconds
+batch 06-0015360 1024 0.154344
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 201419 bytes from proof file
+c start forward verification
+c 28275 of 74881 clauses in core                            
+c 1689 of 5163 lemmas in core using 153145 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.152 seconds
+batch 06-0016384 1024 0.200658
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 236963 bytes from proof file
+c start forward verification
+c 29491 of 74881 clauses in core                            
+c 2119 of 7034 lemmas in core using 174899 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.199 seconds
+batch 06-0017408 1024 0.146931
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 193654 bytes from proof file
+c start forward verification
+c 24093 of 74881 clauses in core                            
+c 1468 of 1853 lemmas in core using 118692 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.145 seconds
+batch 06-0018432 1024 0.123558
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 180469 bytes from proof file
+c start forward verification
+c 19344 of 74881 clauses in core                            
+c 1408 of 1648 lemmas in core using 90221 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.121 seconds
+batch 06-0019456 1024 0.133578
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 243427 bytes from proof file
+c start forward verification
+c 21593 of 74881 clauses in core                            
+c 1343 of 1792 lemmas in core using 103719 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.132 seconds
+batch 06-0020480 1024 0.158648
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 192137 bytes from proof file
+c start forward verification
+c 27427 of 74881 clauses in core                            
+c 1389 of 2169 lemmas in core using 128792 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.150 seconds
+batch 06-0021504 1024 0.144338
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 221624 bytes from proof file
+c start forward verification
+c 24244 of 74881 clauses in core                            
+c 1362 of 1462 lemmas in core using 108178 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.142 seconds
+batch 06-0022528 1024 0.139172
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 263901 bytes from proof file
+c start forward verification
+c 23566 of 74881 clauses in core                            
+c 1560 of 5282 lemmas in core using 132473 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.131 seconds
+batch 06-0023552 1024 0.128232
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 208062 bytes from proof file
+c start forward verification
+c 18411 of 74881 clauses in core                            
+c 1402 of 1669 lemmas in core using 87500 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.120 seconds
+batch 06-0024576 1024 0.133220
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 233098 bytes from proof file
+c start forward verification
+c 21517 of 74881 clauses in core                            
+c 1425 of 1581 lemmas in core using 113209 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.125 seconds
+batch 06-0025600 1024 0.165753
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 163620 bytes from proof file
+c start forward verification
+c 27271 of 74881 clauses in core                            
+c 1383 of 2010 lemmas in core using 132897 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.157 seconds
+batch 06-0026624 1024 0.153271
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 210382 bytes from proof file
+c start forward verification
+c 24941 of 74881 clauses in core                            
+c 1363 of 1579 lemmas in core using 112487 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.151 seconds
+batch 06-0027648 1024 0.144317
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 176166 bytes from proof file
+c start forward verification
+c 24350 of 74881 clauses in core                            
+c 1337 of 1950 lemmas in core using 123234 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.142 seconds
+batch 06-0028672 1024 0.155189
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 83726 bytes from proof file
+c start forward verification
+c 20646 of 74881 clauses in core                            
+c 1946 of 5376 lemmas in core using 103607 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.147 seconds
+batch 06-0029696 1024 0.190625
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 220874 bytes from proof file
+c start forward verification
+c 24305 of 74881 clauses in core                            
+c 2129 of 7098 lemmas in core using 178377 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.189 seconds
+batch 06-0030720 1024 0.169268
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 211142 bytes from proof file
+c start forward verification
+c 26000 of 74881 clauses in core                            
+c 1521 of 5573 lemmas in core using 134482 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.167 seconds
+batch 06-0031744 1024 0.144337
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 208079 bytes from proof file
+c start forward verification
+c 28117 of 74881 clauses in core                            
+c 1422 of 1632 lemmas in core using 136896 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.136 seconds
+batch 06-0032768 1024 0.139347
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 212079 bytes from proof file
+c start forward verification
+c 21331 of 74881 clauses in core                            
+c 1605 of 2027 lemmas in core using 109972 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.137 seconds
+batch 06-0033792 1024 0.192959
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 135429 bytes from proof file
+c start forward verification
+c 30245 of 74881 clauses in core                            
+c 1964 of 2341 lemmas in core using 167944 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.191 seconds
+batch 06-0034816 1024 0.150135
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 202028 bytes from proof file
+c start forward verification
+c 26683 of 74881 clauses in core                            
+c 1506 of 1830 lemmas in core using 138373 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.142 seconds
+batch 06-0035840 1024 0.130339
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 219386 bytes from proof file
+c start forward verification
+c 19824 of 74881 clauses in core                            
+c 1338 of 1469 lemmas in core using 84144 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.128 seconds
+batch 06-0036864 1024 0.167570
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 291011 bytes from proof file
+c start forward verification
+c 23025 of 74881 clauses in core                            
+c 1325 of 2281 lemmas in core using 117809 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.165 seconds
+batch 06-0037888 1024 0.130207
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 165453 bytes from proof file
+c start forward verification
+c 23491 of 74881 clauses in core                            
+c 1593 of 2032 lemmas in core using 119869 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.128 seconds
+batch 06-0038912 1024 0.134246
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 296393 bytes from proof file
+c start forward verification
+c 20588 of 74881 clauses in core                            
+c 2064 of 2729 lemmas in core using 120337 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.132 seconds
+batch 06-0039936 1024 0.157506
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 206375 bytes from proof file
+c start forward verification
+c 29581 of 74881 clauses in core                            
+c 1668 of 1969 lemmas in core using 170729 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.156 seconds
+batch 06-0040960 1024 0.213921
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 214799 bytes from proof file
+c start forward verification
+c 30926 of 74881 clauses in core                            
+c 1774 of 5630 lemmas in core using 196938 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.205 seconds
+batch 06-0041984 1024 0.155489
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 194710 bytes from proof file
+c start forward verification
+c 26958 of 74881 clauses in core                            
+c 1441 of 1991 lemmas in core using 129506 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.154 seconds
+batch 06-0043008 1024 0.156728
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 208805 bytes from proof file
+c start forward verification
+c 28170 of 74881 clauses in core                            
+c 1575 of 1881 lemmas in core using 147071 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.155 seconds
+batch 06-0044032 1024 0.151327
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 214354 bytes from proof file
+c start forward verification
+c 25506 of 74881 clauses in core                            
+c 1408 of 1554 lemmas in core using 117540 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.143 seconds
+batch 06-0045056 1024 0.195429
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 91682 bytes from proof file
+c start forward verification
+c 26397 of 74881 clauses in core                            
+c 1433 of 2379 lemmas in core using 144692 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.193 seconds
+batch 06-0046080 1024 0.150436
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 225828 bytes from proof file
+c start forward verification
+c 21085 of 74881 clauses in core                            
+c 1225 of 1338 lemmas in core using 94882 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.141 seconds
+batch 06-0047104 1024 0.188563
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 204777 bytes from proof file
+c start forward verification
+c 30086 of 74881 clauses in core                            
+c 1707 of 4943 lemmas in core using 185902 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.180 seconds
+batch 06-0048128 1024 0.155734
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 167388 bytes from proof file
+c start forward verification
+c 26574 of 74881 clauses in core                            
+c 1379 of 1951 lemmas in core using 142139 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.153 seconds
+batch 06-0049152 1024 0.124132
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 241239 bytes from proof file
+c start forward verification
+c 16637 of 74881 clauses in core                            
+c 1219 of 1433 lemmas in core using 73230 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.122 seconds
+batch 06-0050176 1024 0.132981
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 237853 bytes from proof file
+c start forward verification
+c 17331 of 74881 clauses in core                            
+c 1183 of 4848 lemmas in core using 81373 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.124 seconds
+batch 06-0051200 1024 0.156910
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 118635 bytes from proof file
+c start forward verification
+c 21929 of 74881 clauses in core                            
+c 1332 of 2110 lemmas in core using 117574 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.155 seconds
+batch 06-0052224 1024 0.152395
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 210732 bytes from proof file
+c start forward verification
+c 27481 of 74881 clauses in core                            
+c 1348 of 1537 lemmas in core using 128422 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.150 seconds
+batch 06-0053248 1024 0.209619
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 261873 bytes from proof file
+c start forward verification
+c 29093 of 74881 clauses in core                            
+c 2110 of 3264 lemmas in core using 233487 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.200 seconds
+batch 06-0054272 1024 0.197477
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 347573 bytes from proof file
+c start forward verification
+c 28260 of 74881 clauses in core                            
+c 1938 of 6193 lemmas in core using 167799 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.195 seconds
+batch 06-0055296 1024 0.174633
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 203794 bytes from proof file
+c start forward verification
+c 30840 of 74881 clauses in core                            
+c 1563 of 1864 lemmas in core using 172025 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.173 seconds
+batch 06-0056320 1024 0.181410
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 308288 bytes from proof file
+c start forward verification
+c 31582 of 74881 clauses in core                            
+c 2082 of 6086 lemmas in core using 227931 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.179 seconds
+batch 06-0057344 1024 0.172121
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 161374 bytes from proof file
+c start forward verification
+c 30747 of 74881 clauses in core                            
+c 1418 of 1795 lemmas in core using 153034 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.170 seconds
+batch 06-0058368 1024 0.187967
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 208517 bytes from proof file
+c start forward verification
+c 30696 of 74881 clauses in core                            
+c 1483 of 4980 lemmas in core using 156887 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.186 seconds
+batch 06-0059392 1024 0.190964
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 217616 bytes from proof file
+c start forward verification
+c 29758 of 74881 clauses in core                            
+c 1570 of 5469 lemmas in core using 160117 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.189 seconds
+batch 06-0060416 1024 0.152706
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 210301 bytes from proof file
+c start forward verification
+c 28680 of 74881 clauses in core                            
+c 1412 of 1592 lemmas in core using 139328 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.151 seconds
+batch 06-0061440 1024 0.133584
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 224228 bytes from proof file
+c start forward verification
+c 23197 of 74881 clauses in core                            
+c 1285 of 1399 lemmas in core using 104380 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.125 seconds
+batch 06-0062464 1024 0.206853
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 117764 bytes from proof file
+c start forward verification
+c 28131 of 74881 clauses in core                            
+c 1764 of 3642 lemmas in core using 169224 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.205 seconds
+batch 06-0063488 1024 0.162939
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 199003 bytes from proof file
+c start forward verification
+c 28247 of 74881 clauses in core                            
+c 1836 of 5142 lemmas in core using 156172 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.161 seconds
+batch 06-0064512 1024 0.182380
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 195082 bytes from proof file
+c start forward verification
+c 29763 of 74881 clauses in core                            
+c 2149 of 6380 lemmas in core using 183624 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.180 seconds
+batch 06-0065536 1024 0.149059
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 180033 bytes from proof file
+c start forward verification
+c 26784 of 74881 clauses in core                            
+c 1334 of 1707 lemmas in core using 120849 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.143 seconds
+batch 06-0066560 1024 0.151199
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 202792 bytes from proof file
+c start forward verification
+c 25996 of 74881 clauses in core                            
+c 1359 of 1529 lemmas in core using 125124 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.149 seconds
+batch 06-0067584 1024 0.172385
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 128539 bytes from proof file
+c start forward verification
+c 24541 of 74881 clauses in core                            
+c 1697 of 5272 lemmas in core using 140824 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.170 seconds
+batch 06-0068608 1024 0.164791
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 217729 bytes from proof file
+c start forward verification
+c 27647 of 74881 clauses in core                            
+c 1694 of 2443 lemmas in core using 159011 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.163 seconds
+batch 06-0069632 1024 0.179753
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 253550 bytes from proof file
+c start forward verification
+c 30334 of 74881 clauses in core                            
+c 1942 of 5853 lemmas in core using 181055 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.178 seconds
+batch 06-0070656 1024 0.169499
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 170994 bytes from proof file
+c start forward verification
+c 27148 of 74881 clauses in core                            
+c 1340 of 1627 lemmas in core using 141252 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.167 seconds
+batch 06-0071680 1024 0.300771
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 136552 bytes from proof file
+c start forward verification
+c 27195 of 74881 clauses in core                            
+c 1609 of 2513 lemmas in core using 172683 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.299 seconds
+batch 06-0072704 1024 0.177410
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 219360 bytes from proof file
+c start forward verification
+c 27450 of 74881 clauses in core                            
+c 1754 of 5549 lemmas in core using 154351 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.166 seconds
+batch 06-0073728 1024 0.189069
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 238939 bytes from proof file
+c start forward verification
+c 32508 of 74881 clauses in core                            
+c 1847 of 5723 lemmas in core using 204272 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.187 seconds
+batch 06-0074752 1024 0.167895
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 301485 bytes from proof file
+c start forward verification
+c 27431 of 74881 clauses in core                            
+c 1812 of 5184 lemmas in core using 143283 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.166 seconds
+batch 06-0075776 1024 0.152865
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 153864 bytes from proof file
+c start forward verification
+c 21981 of 74881 clauses in core                            
+c 1281 of 2065 lemmas in core using 98962 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.151 seconds
+batch 06-0076800 1024 0.154226
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 165478 bytes from proof file
+c start forward verification
+c 25523 of 74881 clauses in core                            
+c 1497 of 1699 lemmas in core using 113381 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.152 seconds
+batch 06-0077824 1024 0.172260
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 214625 bytes from proof file
+c start forward verification
+c 29504 of 74881 clauses in core                            
+c 1408 of 5663 lemmas in core using 144249 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.170 seconds
+batch 06-0078848 1024 0.216348
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 220235 bytes from proof file
+c start forward verification
+c 30064 of 74881 clauses in core                            
+c 1693 of 5548 lemmas in core using 181612 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.208 seconds
+batch 06-0079872 1024 0.171250
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 196723 bytes from proof file
+c start forward verification
+c 26830 of 74881 clauses in core                            
+c 1606 of 2067 lemmas in core using 140877 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.169 seconds
+batch 06-0080896 1024 0.256585
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 219205 bytes from proof file
+c start forward verification
+c 31625 of 74881 clauses in core                            
+c 1480 of 2581 lemmas in core using 172703 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.254 seconds
+batch 06-0081920 1024 0.121558
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 190114 bytes from proof file
+c start forward verification
+c 21693 of 74881 clauses in core                            
+c 1399 of 1592 lemmas in core using 91646 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.120 seconds
+batch 06-0082944 1024 0.123470
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 172519 bytes from proof file
+c start forward verification
+c 15752 of 74881 clauses in core                            
+c 1348 of 5271 lemmas in core using 77828 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.117 seconds
+batch 06-0083968 1024 0.156303
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 190473 bytes from proof file
+c start forward verification
+c 21705 of 74881 clauses in core                            
+c 1524 of 2135 lemmas in core using 114655 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.154 seconds
+batch 06-0084992 1024 0.139574
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 206036 bytes from proof file
+c start forward verification
+c 22758 of 74881 clauses in core                            
+c 1688 of 5118 lemmas in core using 116134 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.131 seconds
+batch 06-0086016 1024 0.118476
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 225930 bytes from proof file
+c start forward verification
+c 13705 of 74881 clauses in core                            
+c 1685 of 5210 lemmas in core using 64784 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.117 seconds
+batch 06-0087040 1024 0.140986
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 189398 bytes from proof file
+c start forward verification
+c 26123 of 74881 clauses in core                            
+c 1379 of 1600 lemmas in core using 125850 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.139 seconds
+batch 06-0088064 1024 0.139632
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 181692 bytes from proof file
+c start forward verification
+c 22860 of 74881 clauses in core                            
+c 1531 of 1697 lemmas in core using 103708 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.138 seconds
+batch 06-0089088 1024 0.108152
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 234076 bytes from proof file
+c start forward verification
+c 13022 of 74881 clauses in core                            
+c 1238 of 1359 lemmas in core using 57184 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.100 seconds
+batch 06-0090112 1024 0.125744
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 322925 bytes from proof file
+c start forward verification
+c 15013 of 74881 clauses in core                            
+c 1519 of 5696 lemmas in core using 96614 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.118 seconds
+batch 06-0091136 1024 0.124227
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 181422 bytes from proof file
+c start forward verification
+c 20126 of 74881 clauses in core                            
+c 1282 of 1741 lemmas in core using 85559 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.122 seconds
+batch 06-0092160 1024 0.163431
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 159924 bytes from proof file
+c start forward verification
+c 21651 of 74881 clauses in core                            
+c 1414 of 2264 lemmas in core using 108150 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.161 seconds
+batch 06-0093184 1024 0.109301
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 226895 bytes from proof file
+c start forward verification
+c 15551 of 74881 clauses in core                            
+c 1182 of 1563 lemmas in core using 73645 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.107 seconds
+batch 06-0094208 1024 0.171478
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 186804 bytes from proof file
+c start forward verification
+c 25591 of 74881 clauses in core                            
+c 1391 of 1761 lemmas in core using 118788 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.169 seconds
+batch 06-0095232 1024 0.162257
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 208770 bytes from proof file
+c start forward verification
+c 30859 of 74881 clauses in core                            
+c 1537 of 1817 lemmas in core using 159943 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.156 seconds
+batch 06-0096256 1024 0.180858
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 185258 bytes from proof file
+c start forward verification
+c 30891 of 74881 clauses in core                            
+c 1571 of 1864 lemmas in core using 164469 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.173 seconds
+batch 06-0097280 1024 0.183491
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 192100 bytes from proof file
+c start forward verification
+c 29520 of 74881 clauses in core                            
+c 1522 of 1816 lemmas in core using 143849 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.175 seconds
+batch 06-0098304 1024 0.201041
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 221589 bytes from proof file
+c start forward verification
+c 27772 of 74881 clauses in core                            
+c 1641 of 5997 lemmas in core using 175515 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.193 seconds
+batch 06-0099328 1024 0.175235
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 206885 bytes from proof file
+c start forward verification
+c 24947 of 74881 clauses in core                            
+c 1407 of 1614 lemmas in core using 111883 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.166 seconds
+batch 06-0100352 1024 0.224215
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 219538 bytes from proof file
+c start forward verification
+c 30681 of 74881 clauses in core                            
+c 1681 of 5370 lemmas in core using 179404 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.221 seconds
+batch 06-0101376 1024 0.213376
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 145965 bytes from proof file
+c start forward verification
+c 29789 of 74881 clauses in core                            
+c 1563 of 2698 lemmas in core using 167445 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.212 seconds
+batch 06-0102400 1024 0.148187
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 196290 bytes from proof file
+c start forward verification
+c 25553 of 74881 clauses in core                            
+c 1417 of 1571 lemmas in core using 117476 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.146 seconds
+batch 06-0103424 1024 0.185540
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 204605 bytes from proof file
+c start forward verification
+c 26263 of 74881 clauses in core                            
+c 1698 of 5130 lemmas in core using 129768 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.177 seconds
+batch 06-0104448 1024 0.153951
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 199331 bytes from proof file
+c start forward verification
+c 25607 of 74881 clauses in core                            
+c 1472 of 1667 lemmas in core using 123476 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.152 seconds
+batch 06-0105472 1024 0.189407
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 187870 bytes from proof file
+c start forward verification
+c 25303 of 74881 clauses in core                            
+c 1379 of 5942 lemmas in core using 156398 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.187 seconds
+batch 06-0106496 1024 0.190970
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 366133 bytes from proof file
+c start forward verification
+c 27732 of 74881 clauses in core                            
+c 1804 of 6017 lemmas in core using 147634 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.183 seconds
+batch 06-0107520 1024 0.157830
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 211875 bytes from proof file
+c start forward verification
+c 26886 of 74881 clauses in core                            
+c 1594 of 1782 lemmas in core using 137207 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.156 seconds
+batch 06-0108544 1024 0.196754
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 136049 bytes from proof file
+c start forward verification
+c 29739 of 74881 clauses in core                            
+c 2282 of 3310 lemmas in core using 168742 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.189 seconds
+batch 06-0109568 1024 0.220536
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 402616 bytes from proof file
+c start forward verification
+c 32475 of 74881 clauses in core                            
+c 1554 of 7037 lemmas in core using 198531 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.212 seconds
+batch 06-0110592 1024 0.171678
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 166104 bytes from proof file
+c start forward verification
+c 25721 of 74881 clauses in core                            
+c 1808 of 2022 lemmas in core using 129899 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.164 seconds
+batch 06-0111616 1024 0.154197
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 200826 bytes from proof file
+c start forward verification
+c 27264 of 74881 clauses in core                            
+c 1467 of 1725 lemmas in core using 136445 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.152 seconds
+batch 06-0112640 1024 0.186348
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 185354 bytes from proof file
+c start forward verification
+c 30948 of 74881 clauses in core                            
+c 1442 of 1987 lemmas in core using 163230 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.184 seconds
+batch 06-0113664 1024 0.152491
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 193322 bytes from proof file
+c start forward verification
+c 26973 of 74881 clauses in core                            
+c 1442 of 1884 lemmas in core using 132476 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.144 seconds
+batch 06-0114688 1024 0.181262
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 183968 bytes from proof file
+c start forward verification
+c 29535 of 74881 clauses in core                            
+c 1715 of 2474 lemmas in core using 164607 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.179 seconds
+batch 06-0115712 1024 0.177753
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 231861 bytes from proof file
+c start forward verification
+c 30836 of 74881 clauses in core                            
+c 1645 of 5512 lemmas in core using 183145 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.176 seconds
+batch 06-0116736 1024 0.233486
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 159422 bytes from proof file
+c start forward verification
+c 34102 of 74881 clauses in core                            
+c 2258 of 6949 lemmas in core using 226664 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.225 seconds
+batch 06-0117760 1024 0.166695
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 142069 bytes from proof file
+c start forward verification
+c 28619 of 74881 clauses in core                            
+c 1323 of 2106 lemmas in core using 140404 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.165 seconds
+batch 06-0118784 1024 0.163121
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 197073 bytes from proof file
+c start forward verification
+c 27451 of 74881 clauses in core                            
+c 1554 of 2082 lemmas in core using 143155 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.161 seconds
+batch 06-0119808 1024 0.231331
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 322627 bytes from proof file
+c start forward verification
+c 28966 of 74881 clauses in core                            
+c 1765 of 6705 lemmas in core using 186747 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.229 seconds
+batch 06-0120832 1024 0.182179
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 136653 bytes from proof file
+c start forward verification
+c 27096 of 74881 clauses in core                            
+c 1359 of 1881 lemmas in core using 137895 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.174 seconds
+batch 06-0121856 1024 0.144236
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 190234 bytes from proof file
+c start forward verification
+c 23572 of 74881 clauses in core                            
+c 1531 of 1727 lemmas in core using 109923 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.136 seconds
+batch 06-0122880 1024 0.136402
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 208391 bytes from proof file
+c start forward verification
+c 22643 of 74881 clauses in core                            
+c 1373 of 1556 lemmas in core using 108049 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.135 seconds
+batch 06-0123904 1024 0.237711
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 219981 bytes from proof file
+c start forward verification
+c 29234 of 74881 clauses in core                            
+c 2028 of 6249 lemmas in core using 183791 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.236 seconds
+batch 06-0124928 1024 0.183089
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 225183 bytes from proof file
+c start forward verification
+c 28668 of 74881 clauses in core                            
+c 1498 of 1835 lemmas in core using 151675 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.181 seconds
+batch 06-0125952 1024 0.200555
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 227140 bytes from proof file
+c start forward verification
+c 29524 of 74881 clauses in core                            
+c 1468 of 5645 lemmas in core using 145646 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.199 seconds
+batch 06-0126976 1024 0.153111
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 207642 bytes from proof file
+c start forward verification
+c 19663 of 74881 clauses in core                            
+c 1474 of 5357 lemmas in core using 97431 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.151 seconds
+batch 06-0128000 1024 0.159733
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 190503 bytes from proof file
+c start forward verification
+c 17302 of 74881 clauses in core                            
+c 2611 of 3275 lemmas in core using 127015 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.158 seconds
+batch 06-0129024 1024 0.134695
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 197474 bytes from proof file
+c start forward verification
+c 16577 of 74881 clauses in core                            
+c 1266 of 1616 lemmas in core using 70815 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.133 seconds
+batch 06-0130048 1024 0.167953
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 272536 bytes from proof file
+c start forward verification
+c 22062 of 74881 clauses in core                            
+c 1352 of 5257 lemmas in core using 120604 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.166 seconds
+batch 06-0131072 1024 0.149177
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 239585 bytes from proof file
+c start forward verification
+c 19032 of 74881 clauses in core                            
+c 2182 of 4612 lemmas in core using 114280 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.141 seconds
+batch 06-0132096 1024 0.144409
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 219889 bytes from proof file
+c start forward verification
+c 20576 of 74881 clauses in core                            
+c 1332 of 1505 lemmas in core using 90310 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.142 seconds
+batch 06-0133120 1024 0.161156
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 141314 bytes from proof file
+c start forward verification
+c 22520 of 74881 clauses in core                            
+c 1795 of 2161 lemmas in core using 116790 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.159 seconds
+batch 06-0134144 1024 0.157604
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 144495 bytes from proof file
+c start forward verification
+c 18953 of 74881 clauses in core                            
+c 1480 of 5553 lemmas in core using 95512 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.156 seconds
+batch 06-0135168 1024 0.140730
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 207680 bytes from proof file
+c start forward verification
+c 22766 of 74881 clauses in core                            
+c 1598 of 2021 lemmas in core using 114321 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.133 seconds
+batch 06-0136192 1024 0.154274
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 198527 bytes from proof file
+c start forward verification
+c 21704 of 74881 clauses in core                            
+c 1536 of 4934 lemmas in core using 122149 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.152 seconds
+batch 06-0137216 1024 0.135838
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 211206 bytes from proof file
+c start forward verification
+c 19253 of 74881 clauses in core                            
+c 1331 of 1992 lemmas in core using 94969 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.134 seconds
+batch 06-0138240 1024 0.152740
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 81854 bytes from proof file
+c start forward verification
+c 18546 of 74881 clauses in core                            
+c 1410 of 6079 lemmas in core using 98170 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.151 seconds
+batch 06-0139264 1024 0.141156
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 176639 bytes from proof file
+c start forward verification
+c 18335 of 74881 clauses in core                            
+c 1608 of 5053 lemmas in core using 83845 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.139 seconds
+batch 06-0140288 1024 0.108063
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 248320 bytes from proof file
+c start forward verification
+c 13820 of 74881 clauses in core                            
+c 1158 of 1913 lemmas in core using 61922 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.100 seconds
+batch 06-0141312 1024 0.124824
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 202135 bytes from proof file
+c start forward verification
+c 21794 of 74881 clauses in core                            
+c 1189 of 1697 lemmas in core using 93606 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.123 seconds
+batch 06-0142336 1024 0.138558
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 201107 bytes from proof file
+c start forward verification
+c 17922 of 74881 clauses in core                            
+c 1301 of 1545 lemmas in core using 77563 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.130 seconds
+batch 06-0143360 1024 0.157829
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 291204 bytes from proof file
+c start forward verification
+c 18255 of 74881 clauses in core                            
+c 1788 of 2277 lemmas in core using 93440 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.156 seconds
+batch 06-0144384 1024 0.175964
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 73545 bytes from proof file
+c start forward verification
+c 19784 of 74881 clauses in core                            
+c 1364 of 5990 lemmas in core using 101927 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.174 seconds
+batch 06-0145408 1024 0.123264
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 219482 bytes from proof file
+c start forward verification
+c 17125 of 74881 clauses in core                            
+c 1472 of 4945 lemmas in core using 84913 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.115 seconds
+batch 06-0146432 1024 0.159533
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 326564 bytes from proof file
+c start forward verification
+c 21376 of 74881 clauses in core                            
+c 1700 of 2065 lemmas in core using 131245 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.157 seconds
+batch 06-0147456 1024 0.153233
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 200293 bytes from proof file
+c start forward verification
+c 22011 of 74881 clauses in core                            
+c 1326 of 1667 lemmas in core using 91591 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.151 seconds
+batch 06-0148480 1024 0.146613
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 192933 bytes from proof file
+c start forward verification
+c 18092 of 74881 clauses in core                            
+c 1542 of 2079 lemmas in core using 87794 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.145 seconds
+batch 06-0149504 1024 0.133544
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 177804 bytes from proof file
+c start forward verification
+c 21112 of 74881 clauses in core                            
+c 1553 of 2071 lemmas in core using 104037 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.132 seconds
+batch 06-0150528 1024 0.137823
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 209533 bytes from proof file
+c start forward verification
+c 18758 of 74881 clauses in core                            
+c 1337 of 1775 lemmas in core using 82564 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.130 seconds
+batch 06-0151552 1024 0.138867
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 221505 bytes from proof file
+c start forward verification
+c 18224 of 74881 clauses in core                            
+c 1276 of 1385 lemmas in core using 79493 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.136 seconds
+batch 06-0152576 1024 0.121053
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 244491 bytes from proof file
+c start forward verification
+c 15339 of 74881 clauses in core                            
+c 1214 of 1320 lemmas in core using 66872 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.119 seconds
+batch 06-0153600 1024 0.112538
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 239674 bytes from proof file
+c start forward verification
+c 14699 of 74881 clauses in core                            
+c 1213 of 1299 lemmas in core using 59022 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.111 seconds
+batch 06-0154624 1024 0.163283
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 108077 bytes from proof file
+c start forward verification
+c 19809 of 74881 clauses in core                            
+c 1418 of 5642 lemmas in core using 110862 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.161 seconds
+batch 06-0155648 1024 0.117326
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 252396 bytes from proof file
+c start forward verification
+c 17414 of 74881 clauses in core                            
+c 1294 of 1568 lemmas in core using 77610 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.115 seconds
+batch 06-0156672 1024 0.150129
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 184893 bytes from proof file
+c start forward verification
+c 22739 of 74881 clauses in core                            
+c 1354 of 1720 lemmas in core using 103183 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.148 seconds
+batch 06-0157696 1024 0.129310
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 214943 bytes from proof file
+c start forward verification
+c 15393 of 74881 clauses in core                            
+c 1369 of 1519 lemmas in core using 65611 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.127 seconds
+batch 06-0158720 1024 0.126522
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 214274 bytes from proof file
+c start forward verification
+c 16600 of 74881 clauses in core                            
+c 1417 of 1610 lemmas in core using 77373 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.119 seconds
+batch 06-0159744 1024 0.128484
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 181922 bytes from proof file
+c start forward verification
+c 21012 of 74881 clauses in core                            
+c 1452 of 1576 lemmas in core using 96129 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.120 seconds
+batch 06-0160768 1024 0.132225
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 215499 bytes from proof file
+c start forward verification
+c 18552 of 74881 clauses in core                            
+c 1325 of 1424 lemmas in core using 77768 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.130 seconds
+batch 06-0161792 1024 0.137622
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 168758 bytes from proof file
+c start forward verification
+c 19605 of 74881 clauses in core                            
+c 1360 of 1795 lemmas in core using 89818 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.136 seconds
+batch 06-0162816 1024 0.145679
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 221421 bytes from proof file
+c start forward verification
+c 19035 of 74881 clauses in core                            
+c 1380 of 1919 lemmas in core using 86181 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.144 seconds
+batch 06-0163840 1024 0.137532
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 170589 bytes from proof file
+c start forward verification
+c 20021 of 74881 clauses in core                            
+c 1412 of 1980 lemmas in core using 107380 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.136 seconds
+batch 06-0164864 1024 0.169694
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 202098 bytes from proof file
+c start forward verification
+c 20496 of 74881 clauses in core                            
+c 1577 of 2011 lemmas in core using 110115 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.161 seconds
+batch 06-0165888 1024 0.125259
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 202885 bytes from proof file
+c start forward verification
+c 19297 of 74881 clauses in core                            
+c 1429 of 1645 lemmas in core using 75911 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.123 seconds
+batch 06-0166912 1024 0.152409
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 132970 bytes from proof file
+c start forward verification
+c 17338 of 74881 clauses in core                            
+c 1212 of 2328 lemmas in core using 93012 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.150 seconds
+batch 06-0167936 1024 0.140967
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 232693 bytes from proof file
+c start forward verification
+c 19336 of 74881 clauses in core                            
+c 1572 of 2061 lemmas in core using 93154 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.133 seconds
+batch 06-0168960 1024 0.131484
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 206267 bytes from proof file
+c start forward verification
+c 18792 of 74881 clauses in core                            
+c 1364 of 1522 lemmas in core using 79794 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.129 seconds
+batch 06-0169984 1024 0.129630
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 204062 bytes from proof file
+c start forward verification
+c 17968 of 74881 clauses in core                            
+c 1239 of 1637 lemmas in core using 81363 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.122 seconds
+batch 06-0171008 1024 0.147913
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 219848 bytes from proof file
+c start forward verification
+c 19054 of 74881 clauses in core                            
+c 1391 of 2469 lemmas in core using 95269 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.146 seconds
+batch 06-0172032 1024 0.163834
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 274808 bytes from proof file
+c start forward verification
+c 23562 of 74881 clauses in core                            
+c 1395 of 3325 lemmas in core using 148261 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.162 seconds
+batch 06-0173056 1024 0.144399
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 333556 bytes from proof file
+c start forward verification
+c 18315 of 74881 clauses in core                            
+c 1806 of 2339 lemmas in core using 98749 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.136 seconds
+batch 06-0174080 1024 0.128355
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 212182 bytes from proof file
+c start forward verification
+c 19059 of 74881 clauses in core                            
+c 1264 of 1465 lemmas in core using 84247 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.126 seconds
+batch 06-0175104 1024 0.183693
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 272826 bytes from proof file
+c start forward verification
+c 29042 of 74881 clauses in core                            
+c 2254 of 5865 lemmas in core using 138524 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.175 seconds
+batch 06-0176128 1024 0.231904
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 229632 bytes from proof file
+c start forward verification
+c 29452 of 74881 clauses in core                            
+c 1624 of 5496 lemmas in core using 160586 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.230 seconds
+batch 06-0177152 1024 0.168656
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 203568 bytes from proof file
+c start forward verification
+c 27381 of 74881 clauses in core                            
+c 1480 of 4941 lemmas in core using 133788 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.166 seconds
+batch 06-0178176 1024 0.159504
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 202095 bytes from proof file
+c start forward verification
+c 25785 of 74881 clauses in core                            
+c 1323 of 1695 lemmas in core using 131047 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.157 seconds
+batch 06-0179200 1024 0.212506
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 178598 bytes from proof file
+c start forward verification
+c 31869 of 74881 clauses in core                            
+c 1437 of 2322 lemmas in core using 170832 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.210 seconds
+batch 06-0180224 1024 0.169123
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 191432 bytes from proof file
+c start forward verification
+c 28304 of 74881 clauses in core                            
+c 1468 of 1617 lemmas in core using 132199 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.161 seconds
+batch 06-0181248 1024 0.145040
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 214430 bytes from proof file
+c start forward verification
+c 24530 of 74881 clauses in core                            
+c 1321 of 1470 lemmas in core using 113895 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.137 seconds
+batch 06-0182272 1024 0.193099
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 197688 bytes from proof file
+c start forward verification
+c 28422 of 74881 clauses in core                            
+c 1919 of 3109 lemmas in core using 166087 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.184 seconds
+batch 06-0183296 1024 0.165989
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 200870 bytes from proof file
+c start forward verification
+c 26872 of 74881 clauses in core                            
+c 1428 of 1644 lemmas in core using 136533 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.164 seconds
+batch 06-0184320 1024 0.168134
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 210754 bytes from proof file
+c start forward verification
+c 27878 of 74881 clauses in core                            
+c 1543 of 5472 lemmas in core using 141650 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.162 seconds
+batch 06-0185344 1024 0.218464
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 222188 bytes from proof file
+c start forward verification
+c 31278 of 74881 clauses in core                            
+c 1653 of 5492 lemmas in core using 168856 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.210 seconds
+batch 06-0186368 1024 0.226966
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 200822 bytes from proof file
+c start forward verification
+c 28962 of 74881 clauses in core                            
+c 1912 of 2777 lemmas in core using 182893 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.219 seconds
+batch 06-0187392 1024 0.163274
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 178933 bytes from proof file
+c start forward verification
+c 28422 of 74881 clauses in core                            
+c 1519 of 1953 lemmas in core using 148991 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.155 seconds
+batch 06-0188416 1024 0.202433
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 161142 bytes from proof file
+c start forward verification
+c 29305 of 74881 clauses in core                            
+c 1712 of 5838 lemmas in core using 169956 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.200 seconds
+batch 06-0189440 1024 0.195857
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 193942 bytes from proof file
+c start forward verification
+c 28479 of 74881 clauses in core                            
+c 1647 of 1851 lemmas in core using 177241 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.194 seconds
+batch 06-0190464 132 0.066706
+c turning on binary mode checking
+c parsing input formula with 7082 variables and 29389 clauses
+c finished parsing, read 14520 bytes from proof file
+c start forward verification
+c 5246 of 29389 clauses in core                            
+c 208 of 3540 lemmas in core using 19832 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.059 seconds
+batch 08-0000000 9 0.049495
+c turning on binary mode checking
+c parsing input formula with 6959 variables and 23116 clauses
+c finished parsing, read 1658 bytes from proof file
+c start forward verification
+c 917 of 23116 clauses in core                            
+c 25 of 378 lemmas in core using 1615 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.044 seconds
+batch 10-0000000 423 0.107088
+c turning on binary mode checking
+c parsing input formula with 7373 variables and 44230 clauses
+c finished parsing, read 44601 bytes from proof file
+c start forward verification
+c 13631 of 44230 clauses in core                            
+c 670 of 749 lemmas in core using 59433 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.106 seconds
+batch 11-0000000 1024 0.258066
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 260271 bytes from proof file
+c start forward verification
+c 36745 of 74881 clauses in core                            
+c 2087 of 2979 lemmas in core using 232745 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.256 seconds
+batch 11-0001024 1024 0.240154
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 333168 bytes from proof file
+c start forward verification
+c 35350 of 74881 clauses in core                            
+c 1774 of 2472 lemmas in core using 204384 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.238 seconds
+batch 11-0002048 1024 0.307175
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 177107 bytes from proof file
+c start forward verification
+c 36013 of 74881 clauses in core                            
+c 2060 of 6494 lemmas in core using 293594 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.305 seconds
+batch 11-0003072 1024 0.221621
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 316762 bytes from proof file
+c start forward verification
+c 31639 of 74881 clauses in core                            
+c 1698 of 3063 lemmas in core using 161093 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.213 seconds
+batch 11-0004096 1024 0.296406
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 82434 bytes from proof file
+c start forward verification
+c 34064 of 74881 clauses in core                            
+c 1573 of 3187 lemmas in core using 191231 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.294 seconds
+batch 11-0005120 1024 0.239728
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 184237 bytes from proof file
+c start forward verification
+c 29877 of 74881 clauses in core                            
+c 1480 of 2732 lemmas in core using 153112 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.238 seconds
+batch 11-0006144 1024 0.205346
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 205254 bytes from proof file
+c start forward verification
+c 28383 of 74881 clauses in core                            
+c 1498 of 5313 lemmas in core using 144201 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.203 seconds
+batch 11-0007168 1024 0.228817
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 220808 bytes from proof file
+c start forward verification
+c 29316 of 74881 clauses in core                            
+c 1926 of 5561 lemmas in core using 157898 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.227 seconds
+batch 11-0008192 1024 0.312254
+c turning on binary mode checking
+c parsing input formula with 7974 variables and 74881 clauses
+c finished parsing, read 195692 bytes from proof file
+c start forward verification
+c 39598 of 74881 clauses in core                            
+c 1935 of 2598 lemmas in core using 236864 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.310 seconds
+batch 11-0009216 608 0.156156
+c turning on binary mode checking
+c parsing input formula with 7558 variables and 53665 clauses
+c finished parsing, read 182503 bytes from proof file
+c start forward verification
+c 23805 of 53665 clauses in core                            
+c 977 of 4387 lemmas in core using 118142 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+c optimized proofs are not supported for forward checking
+s VERIFIED
+c verification time: 0.154 seconds
+VERIFIED 221 batches covering 218978 cases, checker seconds 37.55068182107061

@@ -1,0 +1,16 @@
+q 2 cyclic points -> affine indices [0, 1, 2, 6, 5, 3, 4]
+q 3 cyclic points -> affine indices [0, 1, 3, 2, 8, 10, 5, 4, 6, 12, 11, 7, 9]
+q 3 k 4 pure impossible, mixed capacity 12 < 13
+q 4 f [5, 9, 12, 14, 15, 15, 17, 18] histogram minima [5, 9, 12, 14, 15, 15, 17, 18]
+mixed 57 [[1, 1, 6, 6, 7]] budget 114 coupled minimum gap 1
+f-W 4 [1, 2, 2, 1, -1, -3, -3, -4]
+f-W 3 [2, 4, 5, 5]
+one pure, gaps 13 -9
+q 5 k 5 pure impossible, mixed capacity 30 < 31
+q 7 f [8, 15, 21, 26, 30, 33, 35, 36, 36, 39, 41, 42, 44, 45, 45, 46] histogram minima [8, 15, 21, 26, 30, 33, 35, 36, 36, 39, 41, 42, 44, 45, 45, 46]
+mixed 188 [[1, 1, 9, 15, 15, 16]] budget 366 coupled minimum gap 10
+q 8 k 6 pure impossible, mixed capacity 72 < 73
+q 9 k 6 pure impossible, mixed capacity 72 < 91
+q 13 k 7 pure impossible, mixed capacity 168 < 183
+23 weighted positive minima match
+All lower endpoints match

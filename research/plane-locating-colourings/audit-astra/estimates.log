@@ -1,0 +1,5 @@
+pencils OK for 76..1000000 and jumps through 1024 bits
+q>=2^40 envelope at left endpoint, geometry, empty, extra, other bad events
+1944009225/17179869184 15/68719476736 75/65536 225/32768
+exact tuple bound OK at 6027 sampled large orders
+fourth moments a=1..512, tangent and constants OK

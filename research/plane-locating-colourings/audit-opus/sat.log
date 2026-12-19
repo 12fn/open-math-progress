@@ -1,0 +1,7 @@
+q=2 k=3 mode=locating vars=1218 clauses=3085 -> UNSAT
+q=2 k=4 mode=locating vars=2352 clauses=5592 -> UNSAT
+q=2 k=5 mode=locating vars=3850 clauses=8841 -> SAT | model re-check locating=True NL=True colours=5
+q=3 k=4 mode=locating vars=8112 clauses=19272 -> UNSAT
+q=3 k=5 mode=locating vars=13390 clauses=30648 -> SAT | model re-check locating=True NL=False colours=5
+q=4 k=5 mode=locating vars=35070 clauses=80059 -> UNKNOWN (cadical killed by auditor after ~15-46 min; inconclusive)
+q=4 k=6 mode=locating vars=52416 clauses=116852 -> SAT | model re-check locating=True NL=False colours=6

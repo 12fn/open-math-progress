@@ -1,0 +1,11 @@
+Rejected the empty proof for job 32, status 1
+c parsing input formula with 6984 variables and 24391 clauses
+
+c finished parsing
+
+c ERROR: no conflict
+
+s NOT VERIFIED
+
+c verification time: 0.045 seconds
+Dropping signature obligations admits proper six-colouring 41010230010530210145300145231115532452422332352434 with 40 distinct signatures

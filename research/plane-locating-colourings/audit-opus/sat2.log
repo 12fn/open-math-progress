@@ -1,0 +1,6 @@
+enc2 q=2 k=4 vars=1300 clauses=3452 -> UNSAT
+enc2 q=2 k=5 vars=2115 clauses=5466 -> SAT | model re-check locating=True NL=True colours=5
+enc2 q=3 k=4 vars=4900 clauses=12892 -> UNSAT
+enc2 q=3 k=5 vars=8075 clauses=20658 -> SAT | model re-check locating=True NL=True colours=5
+enc2 q=4 k=5 vars=22275 clauses=56664 -> UNKNOWN (cadical killed by auditor after ~15-46 min; inconclusive)
+enc2 q=4 k=6 vars=33282 clauses=83234 -> SAT | model re-check locating=True NL=True colours=6

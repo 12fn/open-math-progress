@@ -1,0 +1,13 @@
+q 256 t 32 u 3 palette 38
+0 [{'maxgroup': 2, 'marked_clash': 0, 'small_words': 0}, {'maxgroup': 2, 'marked_clash': 0, 'small_words': 0}]
+   colouring built: NL=True, colours used=36 (claimed bound ceil(L)+4ceil(sqrt(L/2))+9=38)
+1 [{'maxgroup': 2, 'marked_clash': 0, 'small_words': 0}, {'maxgroup': 1, 'marked_clash': 0, 'small_words': 0}]
+   colouring built: NL=True, colours used=35 (claimed bound ceil(L)+4ceil(sqrt(L/2))+9=38)
+2 [{'maxgroup': 2, 'marked_clash': 0, 'small_words': 0}, {'maxgroup': 2, 'marked_clash': 0, 'small_words': 0}]
+   colouring built: NL=True, colours used=36 (claimed bound ceil(L)+4ceil(sqrt(L/2))+9=38)
+3 [{'maxgroup': 2, 'marked_clash': 0, 'small_words': 0}, {'maxgroup': 2, 'marked_clash': 0, 'small_words': 0}]
+   colouring built: NL=True, colours used=36 (claimed bound ceil(L)+4ceil(sqrt(L/2))+9=38)
+4 [{'maxgroup': 1, 'marked_clash': 0, 'small_words': 0}, {'maxgroup': 2, 'marked_clash': 0, 'small_words': 0}]
+   colouring built: NL=True, colours used=35 (claimed bound ceil(L)+4ceil(sqrt(L/2))+9=38)
+5 [{'maxgroup': 2, 'marked_clash': 0, 'small_words': 0}, {'maxgroup': 1, 'marked_clash': 0, 'small_words': 0}]
+   colouring built: NL=True, colours used=35 (claimed bound ceil(L)+4ceil(sqrt(L/2))+9=38)

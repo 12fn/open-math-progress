@@ -1,0 +1,6 @@
+168 field planes and 10 other planes, orders [81, 121, 169, 289, 361, 529, 625, 729, 841, 961]
+trial counts (single,paired) [((1, 1), 172), ((1, 2), 4), ((1, 3), 1), ((2, 0), 1)]
+single 178 46774865582 graphs and incidences
+paired 177 46774359902 graphs and incidences
+marking 24 3116215046 graphs and incidences, maximum missing counts 14 to 21
+coverage OK

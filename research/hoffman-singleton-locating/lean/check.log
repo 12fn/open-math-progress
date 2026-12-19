@@ -1,0 +1,13 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Hoffman.whole_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hoffman.cell_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hoffman.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hoffman.cell_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hoffman.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hoffman.generators_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hoffman.closed' does not depend on any axioms
+'Hoffman.relabel' depends on axioms: [Quot.sound]
+'Hoffman.upper' depends on axioms: [propext, Quot.sound]
+'Hoffman.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hoffman.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hoffman.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

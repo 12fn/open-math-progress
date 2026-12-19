@@ -1,0 +1,21 @@
+f table q=7: [8, 15, 21, 26, 30, 33, 35, 36, 36, 39, 41, 42, 44, 45, 45, 46]
+pure-colour capacity (s=1): 56 < n=57 ? True
+D_6(57) = 188
+total upper bound (largest 2n of k copies) = 366  lower bound 2*D = 376  contradiction: True
+(4) exclusions listed in proof: [(3, 4, True), (5, 5, True), (8, 6, True), (9, 6, True), (13, 7, True)]
+weighted test q=11 k=7 weights=[1, 1, 1, 1, 0, 0, 0] min D=13 -> excludes k: True
+weighted test q=16 k=8 weights=[1, 1, 1, 1, 0, 0, 0, 0] min D=14 -> excludes k: True
+weighted test q=17 k=8 weights=[1, 1, 1, 0, 0, 0, 0, 0] min D=6 -> excludes k: True
+weighted test q=19 k=8 weights=[1, 1, 1, 1, 0, 0, 0, 0] min D=150 -> excludes k: True
+weighted test q=19 k=8 weights=[1, 1, 1, 1, 0, 0, 0, 0] min D=150 -> excludes k: True
+weighted test q=23 k=9 weights=[1, 1, 1, 1, 0, 0, 0, 0, 0] min D=73 -> excludes k: True
+weighted test q=25 k=9 weights=[1, 1, 1, 1, 0, 0, 0, 0, 0] min D=151 -> excludes k: True
+weighted test q=27 k=10 weights=[10000, 9633, 9621, 2228, 2074, 2071, 2015, 1194, 1119, 318] min D=32314 -> excludes k: True
+weighted test q=29 k=10 weights=[1, 1, 1, 1, 1, 0, 0, 0, 0, 0] min D=38 -> excludes k: True
+weighted test q=31 k=10 weights=[1, 1, 1, 1, 0, 0, 0, 0, 0, 0] min D=106 -> excludes k: True
+weighted test q=32 k=10 weights=[1, 1, 1, 1, 0, 0, 0, 0, 0, 0] min D=152 -> excludes k: True
+weighted test q=37 k=11 weights=[1000, 988, 986, 339, 163, 154, 140, 138, 45, 36, 35] min D=10400 -> excludes k: True
+weighted test q=41 k=11 weights=[1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0] min D=91 -> excludes k: True
+weighted test q=43 k=11 weights=[1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0] min D=247 -> excludes k: True
+weighted test q=47 k=11 weights=[1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0] min D=125 -> excludes k: True
+weighted test q=49 k=11 weights=[1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0] min D=275 -> excludes k: True

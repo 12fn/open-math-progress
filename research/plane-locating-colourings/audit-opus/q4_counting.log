@@ -1,0 +1,16 @@
+f table q=7: [8, 15, 21, 26, 30, 33, 35, 36, 36, 39, 41, 42, 44, 45, 45, 46]
+pure-colour capacity (s=1): 56 < n=57 ? True
+D_6(57) = 188
+total upper bound (largest 2n of k copies) = 366  lower bound 2*D = 376  contradiction: True
+(4) exclusions listed in proof: [(3, 4, True), (5, 5, True), (8, 6, True), (9, 6, True), (13, 7, True)]
+weighted test q=11 k=7 weights=[1, 1, 1, 1, 0, 0, 0] min D=13 -> excludes k: True
+weighted test q=16 k=8 weights=[1, 1, 1, 1, 0, 0, 0, 0] min D=14 -> excludes k: True
+weighted test q=17 k=8 weights=[1, 1, 1, 0, 0, 0, 0, 0] min D=6 -> excludes k: True
+weighted test q=19 k=8 weights=[1, 1, 1, 1, 0, 0, 0, 0] min D=150 -> excludes k: True
+weighted test q=23 k=9 weights=[1, 1, 1, 1, 0, 0, 0, 0, 0] min D=73 -> excludes k: True
+f(4,1..8) = [5, 9, 12, 14, 15, 15, 17, 18]
+D_5(21) = 57 minimisers [(1, 1, 6, 6, 7)]
+upper total = 114  2*D = 114  subsets of size>=2 on 4 symbols: 11
+min1 = 13  min2 = -9  sum = 4 (>0 excludes)
+f-W4 on 1..8: [1, 2, 2, 1, -1, -3, -3, -4]  f-W3 on 1..4: [2, 4, 5, 5]
+two point-only: (k+s)2^(k-s-2) = 14  one each capacity = 20
