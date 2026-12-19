@@ -1,5 +1,8 @@
 # Chip-firing on N²: the bottom-triangle conjecture (Inagaki–Khovanova–Luo, Conjecture 7.3)
 
+**Standalone repo with paper draft:** https://github.com/12fn/chipfire-bottom-triangle
+
+
 **Source.** R. Inagaki, T. Khovanova, A. Luo, "Chip-firing on the lattice of nonnegative integer points", arXiv:2601.09125v2, Conjecture 7.3.
 
 **Problem.** Start 2^n chips at the origin of the directed lattice N² and fire until stable. F_n records the total number of chips that ever reach each vertex; row i is the antidiagonal x+y = i. The *bottom triangle* is the largest run of final rows in which each row has one entry fewer than the row before. The conjecture (observed by the authors for n ≤ 12): the number of rows in the bottom triangle equals the length of the longest row minus 1.
