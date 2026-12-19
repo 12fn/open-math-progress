@@ -1,0 +1,56 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Basic
+Checking Checker
+Checking Lower
+'Schur.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tools
+Checking Dense
+'Schur.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Arith
+Checking More
+Checking Prefix
+Checking Steps
+Checking Pure
+Checking Mixed
+Checking Case33
+'Schur.case33' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case34
+'Schur.case34' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case35
+'Schur.case35' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case36
+'Schur.case36' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case44
+'Schur.case44' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case45
+'Schur.case45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case46
+'Schur.case46' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case47
+'Schur.case47' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case56
+'Schur.case56' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case57
+'Schur.case57' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case58
+'Schur.case58' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case67
+'Schur.case67' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case68
+'Schur.case68' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case69
+'Schur.case69' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Negative
+'Schur.rejects' depends on axioms: [propext]
+Checking Threshold
+'Schur.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.firstThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Literal
+'Schur.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Closed
+'Schur.closedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.gaiser' depends on axioms: [propext, Classical.choice, Quot.sound]

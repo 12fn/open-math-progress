@@ -1,0 +1,3 @@
+l=11 k=11 mode=exact N=836 [N-1]colourable=True [N]colourable=True nodes=25810 t=5.1s
+l=11 k=12 mode=exact N=915 [N-1]colourable=True [N]colourable=False nodes=353169 t=134.9s
+l=11 k=13 mode=exact N=996 [N-1]colourable=True [N]colourable=False nodes=352715 t=351.7s

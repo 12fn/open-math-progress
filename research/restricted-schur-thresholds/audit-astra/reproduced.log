@@ -1,0 +1,53 @@
+Python 3.12.3
+cert/3-3.json: OK
+cert/3-4.json: OK
+cert/3-5.json: OK
+cert/3-6.json: OK
+cert/4-4.json: OK
+cert/4-5.json: OK
+cert/4-6.json: OK
+cert/4-7.json: OK
+cert/5-6.json: OK
+cert/5-7.json: OK
+cert/5-8.json: OK
+cert/6-7.json: OK
+cert/6-8.json: OK
+cert/6-9.json: OK
+cert/polynomials.json: OK
+cert/starts.txt: OK
+Verified all 14 exact upper bounds and the polynomial identities. Verified K(3) through K(100).
+Verified all 14 exact upper bounds and the polynomial identities. Verified K(3) through K(100).
+Rejected missing branches and false leaf colours in every case, and a wrong coefficient.
+Rejected the corrupted threshold table.
+Regenerating
+3 3 130 27
+3 4 63 10
+3 5 62 9
+3 6 54 9
+4 4 577 102
+4 5 225 35
+4 6 238 34
+4 7 210 34
+5 6 823 127
+5 7 902 125
+5 8 831 125
+6 7 3040 463
+6 8 3377 461
+6 9 3285 461
+cert/3-3.json: OK
+cert/3-4.json: OK
+cert/3-5.json: OK
+cert/3-6.json: OK
+cert/4-4.json: OK
+cert/4-5.json: OK
+cert/4-6.json: OK
+cert/4-7.json: OK
+cert/5-6.json: OK
+cert/5-7.json: OK
+cert/5-8.json: OK
+cert/6-7.json: OK
+cert/6-8.json: OK
+cert/6-9.json: OK
+cert/polynomials.json: OK
+cert/starts.txt: OK
+Case files and Negative match.

@@ -1,0 +1,16 @@
+literal l=3 k=3: S_lit = P(l-1,k)=15? [n-1]colourable=True [n]colourable=False; P(l,k)=24
+literal l=3 k=4: S_lit = P(l-1,k)=24? [n-1]colourable=True [n]colourable=False; P(l,k)=35
+literal l=3 k=5: S_lit = P(l-1,k)=35? [n-1]colourable=True [n]colourable=False; P(l,k)=48
+literal l=3 k=6: S_lit = P(l-1,k)=48? [n-1]colourable=True [n]colourable=False; P(l,k)=63
+literal l=4 k=4: S_lit = P(l-1,k)=35? [n-1]colourable=True [n]colourable=False; P(l,k)=52
+literal l=4 k=5: S_lit = P(l-1,k)=48? [n-1]colourable=True [n]colourable=False; P(l,k)=68
+literal l=4 k=6: S_lit = P(l-1,k)=63? [n-1]colourable=True [n]colourable=False; P(l,k)=86
+literal l=4 k=7: S_lit = P(l-1,k)=80? [n-1]colourable=True [n]colourable=False; P(l,k)=106
+literal l=5 k=5: S_lit = P(l-1,k)=68? [n-1]colourable=True [n]colourable=False; P(l,k)=95
+literal l=5 k=6: S_lit = P(l-1,k)=86? [n-1]colourable=True [n]colourable=False; P(l,k)=117
+literal l=5 k=7: S_lit = P(l-1,k)=106? [n-1]colourable=True [n]colourable=False; P(l,k)=141
+literal l=5 k=8: S_lit = P(l-1,k)=128? [n-1]colourable=True [n]colourable=False; P(l,k)=167
+literal l=6 k=6: S_lit = P(l-1,k)=117? [n-1]colourable=True [n]colourable=False; P(l,k)=156
+literal l=6 k=7: S_lit = P(l-1,k)=141? [n-1]colourable=True [n]colourable=False; P(l,k)=185
+literal l=6 k=8: S_lit = P(l-1,k)=167? [n-1]colourable=True [n]colourable=False; P(l,k)=216
+literal l=6 k=9: S_lit = P(l-1,k)=195? [n-1]colourable=True [n]colourable=False; P(l,k)=249

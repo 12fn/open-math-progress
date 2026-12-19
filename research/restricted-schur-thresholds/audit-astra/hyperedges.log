@@ -1,0 +1,21 @@
+ell k mode n unique_edges
+2 2 total_count_in_(2, 3) 5 6
+2 2 total_count_in_(3,) 9 16
+3 3 exact 24 274
+3 3 relaxed 24 274
+3 3 literal 15 97
+3 4 exact 35 1317
+3 4 relaxed 35 2794
+3 4 literal 24 711
+3 5 exact 48 4046
+3 5 relaxed 48 23064
+3 5 literal 35 5298
+4 4 exact 52 8778
+4 4 relaxed 52 8778
+4 4 literal 35 2794
+4 5 exact 68 52693
+4 5 relaxed 68 110611
+4 5 literal 48 23064
+5 5 exact 101 506967
+5 5 relaxed 101 506967
+5 5 literal 68 110611

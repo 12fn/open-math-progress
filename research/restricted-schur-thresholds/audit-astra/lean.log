@@ -1,0 +1,107 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Replaying Basic
+wall 1.03 s, max RSS 1270108 KiB
+Replaying Checker
+wall 1.25 s, max RSS 1285676 KiB
+Replaying Lower
+'Schur.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 4.32 s, max RSS 1488920 KiB
+Replaying Tools
+wall 2.16 s, max RSS 1461228 KiB
+Replaying Dense
+'Schur.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 4.67 s, max RSS 1545236 KiB
+Replaying Arith
+wall 53.64 s, max RSS 1679296 KiB
+Replaying More
+wall 3.91 s, max RSS 1478384 KiB
+Replaying Prefix
+wall 2.62 s, max RSS 1465860 KiB
+Replaying Steps
+wall 3.36 s, max RSS 1515516 KiB
+Replaying Pure
+wall 6.25 s, max RSS 1557596 KiB
+Replaying Mixed
+wall 13.92 s, max RSS 2012300 KiB
+Replaying Case33
+'Schur.case33' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 1.50 s, max RSS 1295632 KiB
+Replaying Case34
+'Schur.case34' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 1.44 s, max RSS 1289092 KiB
+Replaying Case35
+'Schur.case35' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 1.45 s, max RSS 1291196 KiB
+Replaying Case36
+'Schur.case36' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 1.10 s, max RSS 1290608 KiB
+Replaying Case44
+'Schur.case44' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 2.51 s, max RSS 1412508 KiB
+Replaying Case45
+'Schur.case45' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 1.73 s, max RSS 1351380 KiB
+Replaying Case46
+'Schur.case46' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 2.12 s, max RSS 1368184 KiB
+Replaying Case47
+'Schur.case47' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 2.47 s, max RSS 1363636 KiB
+Replaying Case56
+'Schur.case56' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 6.08 s, max RSS 1610524 KiB
+Replaying Case57
+'Schur.case57' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 5.77 s, max RSS 1688148 KiB
+Replaying Case58
+'Schur.case58' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 6.27 s, max RSS 1686996 KiB
+Replaying Case67
+'Schur.case67' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 15.45 s, max RSS 2568012 KiB
+Replaying Case68
+'Schur.case68' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 19.40 s, max RSS 2875732 KiB
+Replaying Case69
+'Schur.case69' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 21.95 s, max RSS 2951596 KiB
+Replaying Negative
+'Schur.rejects' depends on axioms: [propext]
+wall 1.21 s, max RSS 1297824 KiB
+Replaying Threshold
+'Schur.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.firstThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 3.02 s, max RSS 1514088 KiB
+Replaying Literal
+'Schur.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 6.52 s, max RSS 1535356 KiB
+Replaying Closed
+'Schur.closedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.gaiser' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 3.61 s, max RSS 1519916 KiB
+def Schur.Hit : Bool → ℕ → ℕ → ℕ → (ℕ → Bool) → Prop :=
+fun relaxed k l n c =>
+  ∃ xs,
+    xs.length = k ∧
+      (if relaxed = true then l ≤ xs.toFinset.card else xs.toFinset.card = l) ∧
+        xs.sum ≤ n ∧ ∀ x ∈ xs, 0 < x ∧ c x = c xs.sum
+def Schur.Forces : Bool → ℕ → ℕ → ℕ → Prop :=
+fun relaxed k l n => ∀ (c : ℕ → Bool), Hit relaxed k l n c
+def Schur.At : Bool → ℕ → ℕ → ℕ → Prop :=
+fun b k l n => Forces b k l n ∧ ∀ t < n, ¬Forces b k l t
+def Schur.closed : ℕ → ℕ :=
+fun l => l + max (if 5 ≤ l then 1 else 0) ((Finset.Ico 1 l).sup fun s => root (lin l s) (rhs l s))
+@gaiser : ∀ {l : ℕ},
+  3 ≤ l →
+    ∀ (b : Bool),
+      IsLeast {u | l ≤ u ∧ ∀ k ≥ u, At b k l (k ^ 2 + ((l + 1) * (l - 2) / 2 + 2) * k + l * (l - 2))} (closed l)
+@literal : ∀ {l : ℕ}, 3 ≤ l → ¬∃ u, ∀ k ≥ u, At true k (l - 1) (N k l)
+@criterion : ∀ {l k : ℕ}, 3 ≤ l → l ≤ k → ∀ (b : Bool), Forces b k l (N k l) ↔ Pass k l
+@answer : ∀ {l k : ℕ}, 3 ≤ l → l ≤ k → ∀ (b : Bool), At b k l (N k l) ↔ K l ≤ k
+@firstThreshold : ∀ {l : ℕ}, 3 ≤ l → ∀ (b : Bool), IsLeast {t | l ≤ t ∧ ∀ k ≥ t, At b k l (N k l)} (K l)
+'Schur.gaiser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schur.literal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+l=5 k=5 mode=exact N=95 [N-1]colourable=True [N]colourable=True nodes=183 t=0.0s
+l=5 k=5 mode=atleast N=95 [N-1]colourable=True [N]colourable=True nodes=183 t=0.0s
+l=5 k=6 mode=exact N=117 [N-1]colourable=True [N]colourable=False nodes=127 t=0.0s
+l=5 k=6 mode=atleast N=117 [N-1]colourable=True [N]colourable=False nodes=127 t=0.0s
+l=5 k=7 mode=exact N=141 [N-1]colourable=True [N]colourable=False nodes=125 t=0.0s
+l=5 k=7 mode=atleast N=141 [N-1]colourable=True [N]colourable=False nodes=125 t=0.0s
+l=5 k=8 mode=exact N=167 [N-1]colourable=True [N]colourable=False nodes=125 t=0.0s
+l=5 k=8 mode=atleast N=167 [N-1]colourable=True [N]colourable=False nodes=125 t=0.0s
+l=5 k=9 mode=exact N=195 [N-1]colourable=True [N]colourable=False nodes=125 t=0.0s
+l=5 k=9 mode=atleast N=195 [N-1]colourable=True [N]colourable=False nodes=125 t=0.0s
+l=5 k=10 mode=exact N=225 [N-1]colourable=True [N]colourable=False nodes=125 t=0.0s
+l=5 k=10 mode=atleast N=225 [N-1]colourable=True [N]colourable=False nodes=125 t=0.0s

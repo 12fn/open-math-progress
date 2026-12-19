@@ -1,0 +1,33 @@
+Checking Basic
+Checking Checker
+Checking Lower
+Checking Tools
+Checking Dense
+Checking Arith
+Checking More
+Checking Prefix
+Checking Steps
+Checking Pure
+Checking Mixed
+Checking Case33
+Checking Case34
+Checking Case35
+Checking Case36
+Checking Case44
+Checking Case45
+Checking Case46
+Checking Case47
+Checking Case56
+Checking Case57
+Checking Case58
+Checking Case67
+Checking Case68
+Checking Case69
+Checking Negative
+Checking Threshold
+Checking Literal
+Checking Closed
+'Schur.gaiser' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:16.55
+	Maximum resident set size (kbytes): 2933780
+EXIT 0

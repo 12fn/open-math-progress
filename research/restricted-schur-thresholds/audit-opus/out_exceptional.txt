@@ -1,0 +1,4 @@
+l=k=5: P=95, exact S_2(k;l)=101 (excess 6)
+l=k=6: P=156, exact S_2(k;l)=166 (excess 10)
+l=k=7: P=238, exact S_2(k;l)=253 (excess 15)
+l=k=8: P=344, exact S_2(k;l)=365 (excess 21)

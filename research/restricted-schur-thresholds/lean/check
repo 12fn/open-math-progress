@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+ulimit -v 11534336
+./run --version
+python3 emit.py
+files=(Basic Checker Lower Tools Dense Arith More Prefix Steps Pure Mixed)
+for f in Case[0-9]*.lean; do files+=("${f%.lean}"); done
+files+=(Negative Threshold Literal Closed)
+for f in "${files[@]}"; do
+  if grep -nwE 'sorry|admit|native_decide|axiom|implemented_by|extern' "$f.lean"; then
+    echo "Prohibited token in $f" >&2
+    exit 1
+  fi
+  echo "Checking $f"
+  ./run -s 65536 -o "$f.olean" "$f.lean"
+done

@@ -1,0 +1,12 @@
+Avoider DP passed 5 5 95
+Avoider DP passed 6 6 156
+Avoider DP passed 7 7 238
+Avoider DP passed 8 8 344
+Avoider DP passed 9 9 477
+Avoider DP passed 12 12 1068
+Avoider DP passed 13 13 1339
+Avoider DP passed 18 18 3384
+Avoider DP passed 19 20 4163
+Avoider DP passed 24 26 8406
+Table and threshold.py match, 3..100 and 3..2048 respectively.
+Avoiding block checks, all earlier k through l=100: 799

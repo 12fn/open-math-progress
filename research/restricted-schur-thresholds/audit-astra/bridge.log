@@ -1,0 +1,5 @@
+@first : ∀ {l : ℕ},
+  3 ≤ l → ∀ (relax : Bool), IsLeast {u | l ≤ u ∧ ∀ k ≥ u, Minimum relax k (l + 1) (target k l)} (closed l)
+@printed : ∀ {l : ℕ}, 3 ≤ l → ¬∃ u, ∀ k ≥ u, Minimum true k l (target k l)
+'Referee.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.printed' depends on axioms: [propext, Classical.choice, Quot.sound]

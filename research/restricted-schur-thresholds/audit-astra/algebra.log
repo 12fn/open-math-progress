@@ -1,0 +1,13 @@
+Ten polynomial identities passed.
+1,6,1 constant,x,y [(2, 71, 43), (142, 65, 97), (4, 384, 14)]
+2,5,1 constant,x,y [(27, 71, 49), (110, 61, 93), (326, 455, 181)]
+3,4,1 constant,x,y [(46, 71, 55), (78, 57, 89), (552, 514, 336)]
+4,3,1 constant,x,y [(59, 71, 61), (46, 53, 85), (682, 561, 479)]
+5,2,1 constant,x,y [(66, 71, 67), (14, 49, 81), (716, 596, 610)]
+6,1,1 constant,x,y [(88, 75, 0)]
+1,3,4 constant,x,y [(35, 17, 19), (34, 5, 37), (418, 249, 239)]
+2,2,4 constant,x,y [(30, 17, 25), (2, 1, 33), (380, 224, 310)]
+2,1,4 constant,x,y [(16, 4, 0)]
+1,2,1 negative parts [(-26, -9, -13), (-22, -15, 0), (-20, -4, -2)]
+2,1,1 negative parts [(-20, -5, 0)]
+Matched 27 polynomials and 542 nonzero terms, 23 required nonnegative polynomials.
