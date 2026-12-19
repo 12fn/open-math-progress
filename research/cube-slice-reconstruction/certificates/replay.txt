@@ -1,0 +1,50 @@
+c=2 P: dim 4, 11 vertices, 29 edges, 11 facets
+c=2 Q: dim 4, 11 vertices, 29 edges, 10 facets
+ i   P      Q      larger neighbors
+ 0   0000   0010   1 2 3 4 6
+ 1   0001   0001   2 3 5 7
+ 2   0011   0011   4 5 8
+ 3   0100   1000   4 5 9
+ 4   0110   1010   5 6 8 9 10
+ 5   0111   1001   10
+ 6   1000   0h10   7 8 9
+ 7   1001   0101   8 9 10
+ 8   1011   0h11   10
+ 9   1100   1h00   10
+10   1111   1h01   -
+P row   Q row   labels
+    0       2   0 1 2 3 4 5
+    2       0   0 1 2 6 7 8
+    3       1   3 4 5 9 10
+    4      10   0 1 3 6 7 9
+    5      11   2 4 5 8 10
+    6       6   0 3 4 6 9
+    7       7   1 2 5 7 8 10
+    8       5   0 2 4 6 8
+    9       4   1 3 5 7 9 10
+    1       -   6 7 8 9 10
+   11       -   4 6 8 9 10
+    -       9   4 6 7 8 9 10
+   10       8   1
+    -       3   7
+c=3 P: dim 4, 11 vertices, 29 edges, 11 facets
+c=3 Q: dim 4, 11 vertices, 29 edges, 10 facets
+PASS: same graph under image, different numbers of facets
+P vertex -> REJECT: P vertex list
+Q vertex -> REJECT: Q vertex list
+noninjective map -> REJECT: bijection
+wrong permutation -> REJECT: Q edges
+fake edge -> REJECT: P edges
+wrong P facet -> REJECT: P facets
+extra Q facet -> REJECT: Q facets
+Checking Geometry
+Checking Incidence
+Checking Finite
+Checking Example
+Checking Coverage
+Checking Section
+Checking Result
+'Cube.question73' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: a flipped incidence bit was rejected
+Altered.lean:21:52: error: Tactic `decide` proved that the proposition
+Altered.lean:27:2: error: Tactic `decide` proved that the proposition

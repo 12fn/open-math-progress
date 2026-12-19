@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+FC=${FC:-$HOME/lean/formal-conjectures}
+ulimit -c 0
+ulimit -v 11500000
+if [[ ! -f "$FC/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean" ]]; then
+  echo "Set FC to a built formal-conjectures tree" >&2
+  exit 1
+fi
+export LEAN_NUM_THREADS=1
+export LEAN_PATH="$PWD"
+for library in "$FC"/.lake/packages/*/.lake/build/lib/lean "$FC"/.lake/build/lib/lean
+do
+  export LEAN_PATH="$LEAN_PATH:$library"
+done
+if [[ $# != 0 ]]; then exec lean -j1 "$@"; fi
+for module in Geometry Incidence Finite Example Coverage Section Result; do
+  echo "Checking $module"
+  lean -j1 -o "$module.olean" "$module.lean"
+done
