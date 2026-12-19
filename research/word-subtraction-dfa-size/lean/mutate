@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+tmp=$(mktemp -d "$PWD/mutateXXXXXX")
+trap 'rm "$tmp/Damaged.lean" "$tmp/report"; rmdir "$tmp"' EXIT
+# Replace the legal length 2 by the forbidden length 3.
+sed 's/^  \[2,5,7/  [3,5,7/' Layout.lean > "$tmp/Damaged.lean"
+if ./run "$tmp/Damaged.lean" > "$tmp/report" 2>&1; then
+    echo "Mutation incorrectly accepted" >&2
+    exit 1
+fi
+if ! grep -F 'error: Tactic `decide` proved that the proposition' "$tmp/report" | head -4 | grep .; then
+    cat "$tmp/report" >&2
+    exit 1
+fi
+echo "PASS kernel check rejected altered short moves"

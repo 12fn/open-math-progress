@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+./run --version
+for m in Layout Game Signals Counter Words Period Exact Sharp Sizes Result; do
+    echo "Checking $m"
+    ./run -o "$m.olean" "$m.lean"
+done

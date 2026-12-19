@@ -1,0 +1,47 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Layout
+Checking Game
+Checking Signals
+Checking Counter
+Checking Words
+Checking Period
+'Subtraction.periodDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exact
+'Subtraction.exactPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subtraction.exactStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sharp
+'Subtraction.sharpLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subtraction.sharpUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sizes
+'Subtraction.exactCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subtraction.exactTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subtraction.exactMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Result
+'Subtraction.exactSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subtraction.win_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subtraction.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subtraction.dfaBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subtraction.counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "lean/check"
+	User time (seconds): 22.54
+	System time (seconds): 3.53
+	Percent of CPU this job got: 116%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:22.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1910536
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 444588
+	Voluntary context switches: 13123
+	Involuntary context switches: 4431
+	Swaps: 0
+	File system inputs: 152
+	File system outputs: 7632
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

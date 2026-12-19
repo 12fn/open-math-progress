@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export FC="${FC:-$HOME/lean/formal-conjectures}"
+export ELAN_TOOLCHAIN="$(cat "$FC/lean-toolchain")"
+export LEAN_PATH="$PWD"
+for dir in "$FC"/.lake/packages/*/.lake/build/lib/lean; do
+    LEAN_PATH="$LEAN_PATH:$dir"
+done
+export LEAN_NUM_THREADS=2
+ulimit -c 0
+exec taskset -c 0-2 lean -j2 -M6500 "$@"

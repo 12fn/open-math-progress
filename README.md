@@ -17,6 +17,11 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Cup stacking on complete binary trees (Veselovac Conj. 5.1 = Fay–Hurlbert–Tennant Conj. 30): proved — every vertex of T_h is a solvable target for every h ≥ 4 (computer-assisted; two independent automated referee audits: SOUND).** As printed by Fay–Hurlbert–Tennant (“all h ≥ 1”) the conjecture fails exactly at h = 2, 3. The root case is kernel-checked in Lean for all heights. → [research/cup-stacking-binary-trees](research/cup-stacking-binary-trees/README.md)
 - **Pyramid Nim (INTEGERS 2022): all three published conjectures are false.** Gr(T_14) = 13, and the n = 14 counterexamples are kernel-checked over all 9.7 million positions. Conjecture 2 fails at n = 21. → [research/pyramid-nim](research/pyramid-nim/README.md)
 
+**Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
+
+- **Liang’s misère octal game 0.3122, Conjecture 4.1 (arXiv:2611.29198):** true for all x, y ≥ 3, as first proved by Salem Levinstein (Zenodo, Nov 2026). Independent proof, kernel-checked in Lean. → [research/liang-octal-0.3122](research/liang-octal-0.3122/README.md)
+- **Inoue–Inazu word subtraction games, Problem 2.1 (arXiv:2611.09157):** no polynomial DFA bound in either the maximum or the total move length, as already implied by Srikumar (Sep 2026) and others. Independent proof with exact DFA sizes, kernel-checked in Lean. → [research/word-subtraction-dfa-size](research/word-subtraction-dfa-size/README.md)
+
 Details and verification status: [research/HIGHLIGHTS-2026-12.md](research/HIGHLIGHTS-2026-12.md).
 
 ## Left to Solve archive
