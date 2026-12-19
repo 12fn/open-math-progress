@@ -1,0 +1,24 @@
+B matrix, first 174 positive coefficients, determinant mod 7 = 6
+All 19 solutions checked exactly through q^294 (120 extra rows).
+Solved c's agree with all 72 entries of proof.md and certificate.json.
+Minima of v7(d^(1)) by block: 1 2 2 3 4 5 6 8 9 9 10 11
+Source poles of order >=2 (order:coefficient): {77: 2, 49: -2}
+Witness verified at all orders 2..80. Order 1 coefficient: -42
+(0,1) -> block 0: -28 14 14 0 0 0
+(0,1) -> block 1: 896 15876 -5292 -21168 -10584 0
+(0,1) -> block 2: 55272 -27636 -27636 0 0 0
+(0,1) -> block 3: -627690 -5067825/2 1689275/2 3378550 1689275 0
+(0,1) -> block 9: 5764801 0 0 0 0 0
+(1,1) -> block 0: 1 924 -308 -1232 -616 0
+(1,1) -> block 1: 35049 -35049/2 -35049/2 0 0 0
+(1,1) -> block 2: -1043700 -21992817 7330939 29323756 14661878 0
+(1,1) -> block 3: -119289912 59644956 59644956 0 0 0
+(1,1) -> block 4: 1634211838 11805515316 -3935171772 -15740687088 -7870343544 0
+(1,1) -> block 16: 678223072849 0 0 0 0 0
+(2,1) -> block 0: 22 -11 -11 0 0 0
+(2,1) -> block 2: -45372236 22686118 22686118 0 0 0
+(2,1) -> block 3: 1315932534 30162742575 -10054247525 -40216990100 -20108495050 0
+(2,1) -> block 4: 202484644663 -202484644663/2 -202484644663/2 0 0 0
+(2,1) -> block 5: -3154057015872 -30780870144885 10260290048295 41041160193180 20520580096590 0
+(2,1) -> block 23: 79792266297612001 0 0 0 0 0
+All 18 transitions satisfy (12) through pole order 182 and the valuation bounds.

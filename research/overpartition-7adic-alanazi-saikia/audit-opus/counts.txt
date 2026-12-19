@@ -1,0 +1,14 @@
+[B] exact product up to N=8242 in 2.3s; first terms [1, 2, 4, 8, 13, 22, 36, 54, 82, 122, 176, 254]
+[A] brute-force enumeration agrees with product for N=0..22
+[B] exact check, k=1..3, all n with 4*7^k(n+1)-1 <= 8242
+  k=1: n=0..293 (294 values), claimed exponent 1, failures [], min v7 = 1, #n with v7 == 1: 214, first n with v7==1: 0
+  k=2: n=0..41 (42 values), claimed exponent 2, failures [], min v7 = 2, #n with v7 == 2: 38, first n with v7==2: 0
+  k=3: n=0..5 (6 values), claimed exponent 2, failures [], min v7 = 2, #n with v7 == 2: 5, first n with v7==2: 0
+[C] eta-product mod 7^12 up to N=115248 in 14.2s
+[C] agrees with exact product mod 7^12 for N <= 8242
+  k=1: n=0..4115, claimed exponent 1, failures [], min v7 = 1, v7 list (first 30) = [1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 1, 1]
+  k=2: n=0..587, claimed exponent 2, failures [], min v7 = 2, v7 list (first 30) = [2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2]
+  k=3: n=0..83, claimed exponent 2, failures [], min v7 = 2, v7 list (first 30) = [2, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2, 3, 2, 3, 2, 2, 2, 2, 4, 2, 2, 3, 2, 2, 2, 3, 2, 2]
+  k=4: n=0..11, claimed exponent 3, failures [], min v7 = 3, v7 list (first 30) = [3, 3, 4, 3, 3, 3, 3, 4, 3, 3, 5, 3]
+  k=5: n=0..0, claimed exponent 3, failures [], min v7 = 3, v7 list (first 30) = [3]
+  control (N=196s+3, not in progression), v7 list: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0]

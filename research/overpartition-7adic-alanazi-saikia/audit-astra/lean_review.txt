@@ -1,0 +1,9 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Tower
+'Tower.startBound' depends on axioms: [propext]
+'Tower.blockTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.conjecture_of_modular_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bounds
+Witness
+'Tower.Packed.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed 6.44 s, max rss 1625444 KiB

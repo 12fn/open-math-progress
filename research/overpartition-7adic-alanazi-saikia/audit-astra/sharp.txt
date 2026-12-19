@@ -1,0 +1,4 @@
+det of the six first positive q rows at block 0: -134217728
+k=1 and k=3, first six coefficients after dividing by the target power mod 7: [[2, 5, 3, 0, 4, 4], [4, 3, 6, 0, 1, 1]]
+Normalized leading vectors, blocks 0 -> 1 -> 0: [1, 4, 1, 4, 2, 0] [2, 1, 2, 1, 4, 0] [2, 1, 2, 1, 4, 0]
+Extra pentagonal-series check: P(67227) mod 2401 = 343

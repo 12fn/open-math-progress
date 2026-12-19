@@ -1,0 +1,31 @@
+N=8  index=12  genus=0  cusp label:multiplicity {1: 1, 2: 1, 4: 1, 8: 1}
+N=56  index=96  genus=5  cusp label:multiplicity {1: 1, 2: 1, 4: 1, 7: 1, 8: 1, 14: 1, 28: 1, 56: 1}
+N=224  index=384  genus=25  cusp label:multiplicity {1: 1, 2: 1, 4: 2, 7: 1, 8: 2, 14: 1, 16: 1, 28: 2, 32: 1, 56: 2, 112: 1, 224: 1}
+F    w=0  sums=(  24,-264)  unsigned product=7
+T1   w=1  sums=(   0,  24)  unsigned product=1/4
+T2   w=1  sums=(   0,   0)  unsigned product=4
+T4   w=1  sums=(   0,   0)  unsigned product=16
+T8   w=1  sums=(  24,   0)  unsigned product=256
+Z    w=0  sums=(   0,-144)  unsigned product=49
+B1   w=0  sums=(  48,-216)  unsigned product=21952
+B2   w=0  sums=( 144,-264)  unsigned product=351232
+B3   w=0  sums=(  24,-264)  unsigned product=87808
+B4   w=0  sums=(  48,-288)  unsigned product=21952
+B5   w=0  sums=(  96,-312)  unsigned product=351232
+B6   w=0  sums=(  72,-336)  unsigned product=351232
+F orders 1:-11 2:1 4:1 8:-1 16:-1 32:-1 7:11 14:-1 28:-1 56:1 112:1 224:1
+U4 at 1/1, j=0..3: 1 1 1 -11
+U4 at 1/2, j=0..3: -1/2 -1/2 -1/2 -1/2
+U4 at 1/4, j=0..3: -1/4 -1/4 -1/4 -1/4
+U4 at 1/8, j=0..3: -1/4 -1/4 -1/4 -1/4
+U4 at 1/7, j=0..3: -1 11 -1 -1
+U4 at 1/14, j=0..3: 1/2 1/2 1/2 1/2
+U4 at 1/28, j=0..3: 1/4 1/4 1/4 1/4
+U4 at 1/56, j=0..3: 1/4 1/4 1/4 1/4
+F steps at denominator 14: 8 16 8 4 56 112 56 28
+F steps at denominator 28: 2 4 8 4 14 28 56 28
+U4 at zero, (label,scale) (1,1) (4,1) (2,1) (4,1)
+U7 at zero, (label,scale) (1,7) (7,1) (7,1) (7,1) (7,1) (7,1) (7,1)
+E6/T^6 ascending coefficients: [1, -480, -26496, -458752, -3538944, -12582912, -16777216]
+Coefficient determinants by evaluation at 0..5: 640 8
+Proof input data agree with certificate.json. The witness is checked separately.

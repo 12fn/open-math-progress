@@ -1,0 +1,21 @@
+Computing 552 columns, pole bound 560, largest input q index 3920.
+Solved c's agree with all 72 entries of proof.md and certificate.json.
+Minima of v7(d^(1)) by block: 1 2 2 3 4 5 6 8 9 9 10 11
+a= 0  min v at b-a=-1..3: NA 1 1 2 3  unit counts by b {}
+a= 1  min v at b-a=-1..3: 0 1 2 3 4  unit counts by b {0: 20}
+a= 2  min v at b-a=-1..3: 1 2 3 4 5  unit counts by b {0: 26}
+a= 3  min v at b-a=-1..3: 2 3 4 5 6  unit counts by b {0: 27}
+a= 4  min v at b-a=-1..3: 3 4 5 6 7  unit counts by b {0: 20}
+a= 5  min v at b-a=-1..3: 4 5 6 7 7  unit counts by b {0: 25}
+a= 6  min v at b-a=-1..3: 5 6 7 7 8  unit counts by b {0: 20}
+a= 7  min v at b-a=-1..3: 5 6 8 8 9  unit counts by b {}
+a= 8  min v at b-a=-1..3: 6 7 7 8 9  unit counts by b {1: 20}
+a= 9  min v at b-a=-1..3: 7 7 8 9 10  unit counts by b {1: 26}
+a=10  min v at b-a=-1..3: 7 8 9 10 11  unit counts by b {1: 27}
+a=11  min v at b-a=-1..3: 8 9 10 11 11  unit counts by b {1: 20}
+23112 transition slots, 18032 nonzero, 40 attain equality in (15).
+At b=a+2, 27 attain v=2. Nonzero denominators {1: 9048, 2: 1130, 3: 6444, 6: 1410}
+Second extraction satisfies (17). All 42 positive coefficients available from counts agree.
+First two output blocks at k=2: 232008189/4 -232008189/8 -232008189/8 0 0 0 -36199534963095/4 -100454091088414896 33484697029471632 133938788117886528 66969394058943264 0
+Highest occupied output block at k=2: 88
+All 72 columns checked through q^560 and through pole order 560.
