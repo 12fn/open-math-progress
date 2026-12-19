@@ -23,6 +23,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 
 - **Liang’s misère octal game 0.3122, Conjecture 4.1 (arXiv:2611.29198):** true for all x, y ≥ 3, as first proved by Salem Levinstein (Zenodo, Nov 2026). Independent proof, kernel-checked in Lean. → [research/liang-octal-0.3122](research/liang-octal-0.3122/README.md)
 - **Inoue–Inazu word subtraction games, Problem 2.1 (arXiv:2611.09157):** no polynomial DFA bound in either the maximum or the total move length, as already implied by Srikumar (Sep 2026) and others. Independent proof with exact DFA sizes, kernel-checked in Lean. → [research/word-subtraction-dfa-size](research/word-subtraction-dfa-size/README.md)
+- **Khan, stack sorting on words with bounded repetition (arXiv:2609.05681), §9 item 5:** sortable with capacity m iff the word avoids 231 and m+1 equal letters followed by a smaller one, as first proved by Zixuan He. Independent proof, kernel-checked in Lean. → [research/stack-sorting-bounded-repetition](research/stack-sorting-bounded-repetition/README.md)
+- **Kurz, extremal polycubes (arXiv:2612.18485), Part II problem 1:** counting theorem first proved by Pragyaan Gaur (Dec 2026); independent proof plus fixed-dimension formulas. → [research/polycubes-extremal-counting](research/polycubes-extremal-counting/README.md)
 
 Details and verification status: [research/HIGHLIGHTS-2026-12.md](research/HIGHLIGHTS-2026-12.md).
 
