@@ -19,6 +19,12 @@ M. P. Thejitha and S. N. Fathima, *Overcolored Partition $k$-tuples Restricted b
 >
 >    $$\bar b_{r,s}^k(25n+20)\equiv 0\pmod{5}.$$
 
+**Prior work (audited 19 December 2026).**
+
+By [equation (1.2)](https://arxiv.org/pdf/2609.03926v4#page=3) modulo 5, the k = 5 series reduces to the k = 1 series at q⁵. [Keister, Sellers and Vary, Theorem 6](https://math.colgate.edu/~integers/j17/j17.pdf#page=3) gives (4,4,5) at 25n+10 and, after doubling residues, (4,5,5) at 25n+20. [Thejitha and Fathima, Theorem 1.15](https://arxiv.org/pdf/2609.03926v4#page=6) gives (4,1,5) at 25n+10. These deductions also give 25n+15 for the two cases at 25n+10 and 25n+5 for the case at 25n+20. The [companion preprint](https://arxiv.org/pdf/2609.32614v1#page=13) proposed all nine and was [withdrawn on 15 November 2026](https://arxiv.org/abs/2609.32614).
+
+The audit found no earlier proof for the other six tuples. We prove (5,2,2), (1,2,2) and (3,1,6) at 25n+10 and (5,3,2), (1,3,2) and (4,1,9) at 25n+20, together with their companion progressions.
+
 ## Proof and trust level
 
 [proof.md](proof.md) gives a self-contained formal power series proof starting from [equation (1.2)](https://arxiv.org/pdf/2609.03926v4#page=3). In characteristic five, $F-D^4F=(U_5F)^5$ for $D=q\,d/dq$. A theta duplication identity gives polynomial rules for differentiating the series. For each tuple we compute the extraction and prove $D^3(U_5F)=\pm D(U_5F)$, forcing the claimed coefficient classes to vanish. The proof needs only polynomial identities of degrees at most 12 and 10 in its two finite tests. There is no extrapolation from a prefix of the partition sequence.

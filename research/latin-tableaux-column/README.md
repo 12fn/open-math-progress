@@ -6,6 +6,10 @@ Daugherty, Fahnestock, Huxtable, Larson, Al Munayes and Peacock, [*Counting and 
 
 **Verdict.** Proved for every partition and both heights, with the paper's full labelled counts. No wideness hypothesis is needed.
 
+**Prior work (audited 19 December 2026).**
+
+[Daugherty and coauthors](https://arxiv.org/pdf/2610.29291v1#page=12) checked through size 22. [Armchair Mathematics](https://github.com/incrediblecrab/armchair-mathematics/blob/24f479710a9c1dbe8efbc6c4504b99bead759224/results/arxiv-sweeps/kill/274/verdict.json) (1 December 2026) reported no decrease in 8,375 admissible pairs at target sizes 23–30. [Formal Papers](https://github.com/google-deepmind/formal-papers-2026/blob/18792c65c1a00793f457747d168fb4eef3dd5513/arxiv/2610.29291/Papers/arxiv_2610_29291/OpenProblems.lean#L352-L388) reduced the problem in Lean to wide inputs because the other counts vanish. [TrureTuring](https://github.com/the-omega-institute/trureturing/issues/26377#issuecomment-6623570567) reported a timeout on 4 November and [Lean4Human](https://github.com/lean4human/L4H-20261214-120156-F17F-AddingAColumnPreservesLatinTableauCounts/blob/f1f780d86efbd4c8589bde00703e9cfe03603617/lean/targets/proposition/Target.lean) stated the target on 14 December 2026. The audit found no earlier general proof. Our injection proves the inequality for both heights without a size bound.
+
 [The proof](proof.md) gives an explicit injection. Start with 1 in every position of the new column and turn all old 1s into 0s. At stage $j$, follow arrows from a row's $j$ to a 1 in the same old column. The $j$ rows storing 1 in the new column have disjoint reachable sets. Fewer than $j$ rows are too short to switch 1 with $j$. Switch along the first eligible set. The unique new-column $j$ marks where to start undoing this step. The resulting column omits 0, allowing the optional singleton before returning to positive labels.
 
 ## Trust and scope

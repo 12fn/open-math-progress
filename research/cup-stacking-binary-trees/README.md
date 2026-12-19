@@ -14,6 +14,10 @@ automated referee audits, [audit-opus](grind3/audit-opus/AUDIT.md) and [audit-as
 SOUND; the two checker weaknesses they found (non-integer data on synthetic input) are fixed. The root case is also
 kernel-checked in Lean 4; the extension to all vertices is not formalised. No human has checked the argument line by line.
 
+**Prior work (audited 19 December 2026).**
+
+[Veselovac](https://www.mathos.unios.hr/~mdjumic/uploads/diplomski/VES12.pdf#page=27) (2022) reported root strategies through height 20 and failures at heights 2 and 3. [Chihiro-g on Left to Solve](https://lefttosolve.com/p/mo-370694) ([28 November 2026](https://lefttosolve.com/c/mo-370694/Chihiro-g)) [proved in Lean](https://github.com/lefttosolve2/open-math-agents/blob/c04e93bec0f209f746973340cd0f35a7c53da64f/proofs/mo-370694.lean#L2628-L2648) that the root is reachable at every height except 2. On 12 December 2026 [FlareZ123/sniper](https://github.com/FlareZ123/sniper/tree/529da0e777df702c566ee2ff344373ab4b16b094/problems/frog-full-binary-all-target) gave [eleven Lean witnesses](https://github.com/FlareZ123/sniper/blob/529da0e777df702c566ee2ff344373ab4b16b094/problems/frog-full-binary-all-target/sims/Stacking.lean#L171-L281) covering all depths at heights 4 and 5 and a [six-level reduction](https://github.com/FlareZ123/sniper/blob/529da0e777df702c566ee2ff344373ab4b16b094/problems/frog-full-binary-all-target/im-results/external-strip-agent56.md) that leaves a smaller problem open. The contribution beyond these results is our proof for **nonroot targets at all heights ≥ 6**.
+
 Earlier partial results, kept below for reference:
 
 * **Theorem A.** The root of the complete binary tree T_h is a solvable target for every h >= 3 (also h = 0, 1; not h = 2).
@@ -68,8 +72,7 @@ and exploration code that produced the certificates; it is not trusted and not n
   (N6) 1.61e-4 <= 2e-4, worst base-state deviation 1.89e-4 <= 2e-4.
 * Lemma M is cross-checked by explicit replay only for four small certificates; for large h it rests on the written proof.
 * The checker was mutation-tested (17 corruptions, all rejected) but not independently re-implemented.
-* Novelty: no proof of the root case found in the thesis, Fay-Hurlbert-Tennant, Gregor et al., the MathOverflow
-  thread, or two web searches; no systematic literature search was done.
+* Our root proof independently confirms Chihiro-g’s theorem.
 * Nothing here is formalised in Lean.
 
 ## Update 2026-12-18 evening: Theorem A kernel-checked in Lean (`lean/`)

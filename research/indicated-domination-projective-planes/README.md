@@ -1,10 +1,10 @@
-# Question 5.3 is settled for all finite projective planes
+# Independent confirmation of Question 5.3 for all finite projective planes
 
 [Yu, Romaniello, Liu and Hao, *The Heawood graph and the indicated domination game*, arXiv:2611.38026v1, Question 5.3, p. 11](https://arxiv.org/pdf/2611.38026v1#page=11) ask
 
 > For which projective planes $\Pi$ does $\gamma_i(H_\Pi)=q^2+q+2$? In particular, does $\gamma_i(H_q)=q^2+q+1$ hold for every prime power $q\ge 3$?
 
-**Verdict.** The extra turn occurs exactly at order two. For every finite projective plane $\Pi$ of order $q\ge2$,
+**Independent confirmation.** The extra turn occurs exactly at order two. For every finite projective plane $\Pi$ of order $q\ge2$,
 $$
 \gamma_i(H_\Pi)=
 \begin{cases}
@@ -13,6 +13,10 @@ q^2+q+1 & q\ge3.
 \end{cases}
 $$
 In particular the answer for $H_q$ is yes. The theorem applies equally to non-Desarguesian planes.
+
+**Prior work (audited 19 December 2026).**
+
+Our result is an independent confirmation; priority belongs to [mrigankswork, 1 December 2026](https://github.com/mrigankswork/indicated-domination-projective-planes/tree/7d1942c6a7529d05e7d88c7e622b8bb9fbe02085) for the classification for every plane of order q ≥ 3, including non-Desarguesian planes. [Yu, Romaniello, Liu and Hao](https://arxiv.org/pdf/2611.38026v1#page=11) already had the order-two exception and the two possible values. [Lluis Eriksson](https://github.com/lluiseriksson/frontier-knowledge-hub/commit/9d0d33eba9a60216acbd9f24fcd7e5965db6af58) reported 13 for PG(2,3) earlier on 1 December. The [all-plane proof](https://github.com/mrigankswork/indicated-domination-projective-planes/blob/main/PROOF.md) uses an [order-three certificate](https://github.com/mrigankswork/indicated-domination-projective-planes/blob/7d1942c6a7529d05e7d88c7e622b8bb9fbe02085/checks/q3_certificate.json) and counting and duality for q ≥ 4. The project also includes [Lean for q ≥ 4](https://github.com/mrigankswork/indicated-domination-projective-planes/commit/a7453c9d36c5a8794e344a38bdec5192156be57f) and [Romaniello’s hand proof for q = 3](https://github.com/mrigankswork/indicated-domination-projective-planes/blob/b4a5ff1aa74b17edc55df2a1ec3094e1f8d2cdfb/notes/q3-local-proof.pdf) added on 10 December 2026. [FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/585539ddc1806813bb1dd991ffa3e3affb76d4ca/problems/projective-plane-indicated-domination/im-results/all-planes-rank-defect-agent25.md) gave a second all-plane argument on 4 December 2026, including a stronger statement about dependent undominated sets. No cases remain to claim here.
 
 **Trust level.** Complete [paper proof](proof.md) and [Lean 4 proof](lean/Result.lean) of the classification. The three final Lean theorems report exactly `propext`, `Classical.choice`, and `Quot.sound`. See [faithfulness.md](lean/faithfulness.md) for definitions, scope, and proof correspondence. The formalization quantifies over planes with the usual incidence parameters. The specialization to $\mathrm{PG}(2,q)$ uses its defining plane parameters. Lean does not include a separate construction of $\mathrm{PG}(2,q)$.
 
@@ -60,6 +64,6 @@ At an upper node the only stored move is an undominated indication. Every closed
 
 ## Prior work and limitations
 
-The [renewed search log](PRIOR.md) records the checks and access limits. The [arXiv history](https://arxiv.org/abs/2611.38026) showed only v1. The [one citing work indexed by OpenAlex](https://openalex.org/W7250241567) concerned a different density range according to its abstract. Its full record was removed from Zenodo. I found no earlier resolution of Question 5.3. This is not a guarantee of priority. For optional web rechecks, `python3 prior_check.py` uses the requests package and the public pages listed in the log.
+The [earlier search log](PRIOR.md) records access limits and missed the all-plane proofs cited above. For optional web rechecks, `python3 prior_check.py` uses the requests package and the public pages listed in the log.
 
 The [work log](NOTES.md) records unsuccessful approaches and the progression to the classification. There is no remaining mathematical case of Question 5.3 under the paper's finite-plane convention.

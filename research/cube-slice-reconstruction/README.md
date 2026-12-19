@@ -11,6 +11,10 @@ Brandenburg, Curtis, Giardino, Meroni and Padrol, [*Reconstruction of slices of 
 | 2 | $[0,1]^6$ | 4 | 11 | 29 | 11 | 10 |
 | 3 | $[0,1]^7$ | 4 | 11 | 29 | 11 | 10 |
 
+**Prior work (audited 19 December 2026).**
+
+**CLEAR.** No earlier counterexample or active claim surfaced in either codimension. We extend our codimension-two pair to codimension three using [Brandenburg et al.’s stabilization](https://arxiv.org/pdf/2610.09939v1#page=27) (October 2026).
+
 For $p=(x,y,z,w)\in\mathbb R^4$, intersect the unit six-cube with the two image flats
 $$
 p\mapsto (p,y-z+w,(1+x+z-w)/2),\qquad

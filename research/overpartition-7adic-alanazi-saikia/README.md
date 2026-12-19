@@ -12,6 +12,10 @@
 
 Here no part is divisible by 7 and no overlined part is divisible by 4.
 
+**Prior work (audited 19 December 2026).**
+
+Alanazi and Saikia (December 2026) proved k = 1 in [Theorem 1.10](https://arxiv.org/pdf/2612.27900v1#page=5) and gave k = 2 for every n in [(7.9)](https://arxiv.org/pdf/2612.27900v1#page=22) by a finite Radu–Sellers check. They tested 160, 100, 25 and 5 inputs at k = 3, 4, 5 and 6 respectively. The audit found no earlier proof for all n at any level k ≥ 3. Our induction covers every such level.
+
 ## Why the proof reaches every level
 
 After extracting the progression $4s-1$, one application of $U_7$ gives a function in a space with allowed poles only at cusp zero of $X_0(56)$. Its starting expansion is determined by 72 principal coefficients. The later spaces grow, but the same six eta quotients multiplied by successive powers of one modular function give a basis in blocks indexed by $a\ge0$.
@@ -48,5 +52,5 @@ This is a mathematical proof using standard results on eta quotients, modular cu
 
 **The Lean result is partial.** It checks the polynomial witness, starting valuations, and the arithmetic induction from explicit modular hypotheses. The modular construction and verification of those hypotheses, including the interpretation of the principal-part identity, remain paper proofs. No end-to-end formal proof or claim of optimality is made.
 
-The [prior-work audit](PRIOR_WORK.md) found no earlier resolution as of 19 December 2026. Only v1 appeared in the [arXiv history](https://arxiv.org/abs/2612.27900). The [Left to Solve listing](https://github.com/lefttosolve2/open-math-agents/issues?q=2612.27900) identified #315624 as the prime-13 problem. The PR itself and Google Scholar were unavailable. Indexing delays are possible, so priority is uncertain. [NOTES.md](NOTES.md) records the development and failed approaches.
+The [prior-work audit](PRIOR_WORK.md) found no earlier proof for all levels as of 19 December 2026. Only v1 appeared in the [arXiv history](https://arxiv.org/abs/2612.27900). The [Left to Solve listing](https://github.com/lefttosolve2/open-math-agents/issues?q=2612.27900) identified #315624 as the prime-13 problem. The later audit confirmed the scope of [the proposal](https://github.com/lefttosolve2/open-math-agents/pull/315624). Indexing delays are possible, so priority is uncertain. [NOTES.md](NOTES.md) records the development and failed approaches.
 

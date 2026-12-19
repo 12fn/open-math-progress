@@ -1,6 +1,6 @@
 # Double pouring with three vessels: h(N,3) = 5·2^(N−1)? (Jäger–Lehtilä, Conjecture 17)
 
-**Update (19 December 2026, [grind2/](grind2/RESULT.md)):** the conjecture now holds for **every N ≤ 49**, i.e. h(N,3) = 5·2^(N−1) for N ≤ 49 (previously N ≤ 15). Lemma X is proved for every composite odd part q of the residual sum, for every odd part q < 2^40 except the single prime q = 688650664411, and for every residual sum with 1024 ∤ n. Computer-assisted with paper proofs; two independent automated referee audits ([first](grind2/audit-astra/AUDIT.md): two defects, fixed; [second](grind2/audit-astra2/AUDIT.md): one correction, applied, and the N = 49 witness). The general conjecture remains open.
+**Update (19 December 2026, [grind2/](grind2/RESULT.md)):** the conjecture now holds for **every N ≤ 49**, i.e. h(N,3) = 5·2^(N−1) for N ≤ 49 (our earlier check covered N ≤ 15). Lemma X is proved for every composite odd part q of the residual sum, for every odd part q < 2^40 except the single prime q = 688650664411, and for every residual sum with 1024 ∤ n. Computer-assisted with paper proofs; two independent automated referee audits ([first](grind2/audit-astra/AUDIT.md): two defects, fixed; [second](grind2/audit-astra2/AUDIT.md): one correction, applied, and the N = 49 witness). The general conjecture remains open.
 
 **Status: partial.** The conjecture is **not** proved. It is reduced, by complete paper proofs, to one open lemma (Lemma X) about a thin explicit set of sums, and the unconditional bounds are improved to
 
@@ -14,6 +14,12 @@
 - The same statement is the 15 Dec 2025 comment on [OEIS A256001](https://oeis.org/A256001).
 - Background: Frei, Rossmanith, Wehner (FUN 2021).
 - Definitions were taken from the arXiv version; the journal version was not compared.
+
+**Prior work (audited 19 December 2026).**
+
+[Jäger and Lehtilä, Table 2](https://arxiv.org/pdf/2504.03039v1#page=12) (2025) gave exact values through N = 9. [OEIS A256001](https://oeis.org/A256001) lists first sums. Karl Desfontaines’s comment of 15 December 2025 and [last-sums data](https://oeis.org/A256001/a256001_3.txt) [linked in February 2026](https://oeis.org/history?seq=A256001&start=10) address the other endpoint. If the reported sweep through sum 879,311 is correct, [Corollary 16](https://arxiv.org/pdf/2504.03039v1#page=6) caps all candidates for N ≤ 17 at 655,359, so the data imply equality through 17. The audit deduced this without rerunning the sweep. The data give a witness at 18 but leave a gap before the cap of 1,310,719.
+
+The audit found no earlier verification for the full range 18–49 or proof of our Lemma X families covering composite odd parts, odd parts below 2⁴⁰ except 688650664411, or residual sums indivisible by 1024. The all-N conjecture remains open.
 
 Problem in brief: a state is a triple of non-negative integers; a pouring step picks two vessels x ≤ y and replaces them by 2x, y − x. A state is p-pourable if a vessel can be emptied in at most p steps; h(N,3) is the largest n such that every state of sum n is N-pourable.
 
@@ -37,7 +43,7 @@ All of the following are **paper proofs** (in `proof.md` and `lemmaX/proof.md`).
 
 ## Novelty
 
-The literature check covered arXiv, Zenodo, Hexagon, Palomar and Left to Solve and found no citing work or prior solution (December 2026). The bound 6.25·2^(N−1) and Theorem 4 were not searched beyond that. Novelty is plausible, not established.
+The earlier literature check did not separately establish priority for the bound 6.25·2^(N−1) or Theorem 4.
 
 ## Reproduce
 

@@ -24,7 +24,11 @@ Each row has an attaining Sidon set and a checked exclusion of a set one element
 | 19 | 296 | 134 | 134 | [witness](certs/19.txt) · [prefix bounds](certs/19.ub) |
 | 20 | 366 | 160 | 160 | [witness](certs/20.txt) · [prefix bounds](certs/20.ub) |
 
-Huber reports exact values through 16 and a size-89 witness at 17 in [§14.1, p. 21](https://arxiv.org/pdf/2608.02667v2#page=21). The [prior-work check](PRIOR.md) found no earlier settlement. [OEIS A398429](https://oeis.org/A398429/internal) still ended at 16. Priority is unproved.
+**Prior work (audited 19 December 2026).**
+
+[Devin Liu, 11 December 2026](https://zenodo.org/records/25098600) gave a [96-element witness](https://zenodo.org/api/records/25098600/files/a398429-n17-k96.txt/content) at order 17 and [left optimality open](https://zenodo.org/api/records/25098600/files/note.pdf/content). The [OEIS A398429](https://oeis.org/A398429) extension rule then gives lower bounds 97, 98 and 99 at orders 18–20. Our contribution is to exclude 97 at order 17 and determine the exact values 119, 134 and 160 at orders 18–20.
+
+Huber reports exact values through 16 and a size-89 witness at 17 in [§14.1, p. 21](https://arxiv.org/pdf/2608.02667v2#page=21). The [prior-work check](PRIOR.md) found no earlier proof of optimality at 17. [OEIS A398429](https://oeis.org/A398429/internal) still ended at 16. Priority is unproved.
 
 ## Proof and trust level
 

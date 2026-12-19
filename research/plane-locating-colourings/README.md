@@ -17,6 +17,12 @@ $$
 $$
 In particular both parameters are $(2+o(1))\log_2 q$. The same leading term follows for partition dimension, answering [Blázsik and Nagy, Problem 4.2](https://arxiv.org/pdf/1611.09637#page=9).
 
+**Prior work (audited 19 December 2026).**
+
+[Blázsik and Nagy](https://arxiv.org/pdf/1611.09637v1#page=2) (2016) gave leading constants 2 and 4 for the lower and upper partition-dimension bounds. Splitting each class into points and lines yields χNL ≤ 2 pd, hence an upper bound of (8+o(1)) log₂ q and eventually ≤ q. This is a deduction from their theorem. [Araujo-Pardo and Hernando](https://upcommons.upc.edu/server/api/core/bitstreams/0e431109-42de-4cb9-84af-e30256e27e50/content) gave 2q+1 for prime q. [TrureTuring](https://github.com/the-omega-institute/trureturing/issues/45516) (18 December 2026) reported both values 6 at orders 4 and 5. A [19 December project](https://github.com/the-omega-institute/trureturing/issues/45806) reports a weaker bound of 4 + 32⌈log₂(q+1)⌉ for q ≥ 256 with formal work pending.
+
+Our contribution for field planes is the bound q for every prime power q ≥ 7, equality at 7 and the bound ⌊(q+1)/2⌋ from 23. For arbitrary planes we obtain the sharp upper constant 2 for both colouring parameters and partition dimension.
+
 [Proof and certificate specifications](proof.md) · [Prior-work audit](PRIOR.md) · [Lean faithfulness](lean/faithfulness.md) · [Research notes](NOTES.md)
 
 ## What makes the bounds work

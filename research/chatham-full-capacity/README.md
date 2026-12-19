@@ -10,13 +10,17 @@
 - The *knight-free capacity* kf(m,n) was found by Chatham. The *full capacity* (knights allowed) was open.
 - Chatham's MiniZinc experiments suggested that full − kf ≤ 1 for n ≥ 3. He asks: "How much difference is there between the knight-free capacity and the full capacity?"
 
-**Prior work.** The question is Open question 1 of D. Chatham, "Arrangements of mutually non-attacking chess pieces of mixed type", *Recreational Mathematics Magazine* (2024), DOI 10.2478/rmm-2024-0001. That paper gives MiniZinc maxima for boards up to 8×8 (its Table 2) and conditional asymptotic bounds. Our formula agrees with all 36 entries of that table (m, n = 3..8), so the theorem proves the table optimal. Its Proposition 5 already contains a period-4 knight-and-pawn block closely related to the strip used in our lower bound.
-
 **Result (computer-assisted, independently refereed; not Lean-checked).** For all m ≥ 3 and n ≥ 3,
 
     full(m,n) = kf(m,n) + [3 | m and n ≡ 2 (mod 4) and n ≥ 6] + [m = 3 and n ≡ 3 (mod 4)].
 
-So the difference is at most 1, as Chatham observed. It equals 1 exactly on 3a×(4b+2) boards (a, b ≥ 1) and on 3×(4b+3) boards, and is 0 on every other board. Together with Chatham's n = 2 value and the trivial cases m ≤ 2 and n = 1, this gives the full capacity of every rectangular board.
+So the difference is at most 1, as Chatham’s experiments suggested. It equals 1 exactly on 3a×(4b+2) boards (a, b ≥ 1) and on 3×(4b+3) boards, and is 0 on every other board. Together with Chatham's n = 2 value and the trivial cases m ≤ 2 and n = 1, this gives the full capacity of every rectangular board.
+
+**Prior work (audited 19 December 2026).**
+
+[Chatham’s 2024 Table 2](https://reference-global.com/download/article/10.2478/rmm-2024-0001.pdf#page=14) reports maxima including all 36 boards with 3 ≤ m,n ≤ 8. Omitting kings preserves the maximum because a pawn can replace a king. [Proposition 5 and Figure 13](https://reference-global.com/download/article/10.2478/rmm-2024-0001.pdf#page=10) already supply both lower constructions. Counting the period-four strip gives 2a(4b+2)+1 pieces on 3a×(4b+2) boards and 8b+8 on 3×(4b+3) boards, each one above the [knight-free optimum](https://reference-global.com/download/article/10.2478/rmm-2026-0002.pdf#page=6) in the stated ranges. [Chatham (2026)](https://reference-global.com/download/article/10.2478/rmm-2026-0002.pdf#page=9) proved 8 on 3×3 and 6a+2i for two columns with m = 4a+i, 0 ≤ i ≤ 3, and suggested a gap of at most one for wider boards from experiments.
+
+Our contribution is the general upper proof and the exact classification of when the extra piece is possible.
 
 **Proof outline** (details in [REPORT.md](REPORT.md)):
 - **Lower bound.** Chatham's pawn patterns, plus a 3-row, period-4 strip (`W.W.` / `WNW.` / `PPP.`; compare [Chatham 2024, Prop. 5]). This part is a human proof, and it is also machine-checked for 3 ≤ m, n ≤ 40.

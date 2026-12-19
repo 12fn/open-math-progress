@@ -15,6 +15,10 @@ by an automated agent and not formalised. No human has checked any of this.**
 | 3 (min{b_n,c_n,d_n} ≥ h⁴_n, n ≥ 7) | **proved for all n; Lean-checked** (`lean/`, `Mehiri.conjecture3`). Elementary. |
 | 4 (number of optimal solutions) | **false as stated at n = 2, 4** (the formula for ν_d gives 3; the true value is 1, as the paper's own Table 2 has). **Corrected form: computer-assisted proof for all n** (`conj4/proof.md` reduces it to the uniqueness statement (U); `U/proof.md` proves (U) for n ≥ 7 with a finite certificate; exact computation covers n ≤ 30). Referee: `Uaudit/AUDIT.md`, SOUND with minor gaps. Not formalised; the (U) checker reuses the extraction's step engine rather than an independent one (`U/proof.md` Section 6). |
 
+**Prior work (audited 19 December 2026).**
+
+[Mehiri’s v1](https://arxiv.org/abs/2510.22361) (October 2025) asserted the [single largest-disc move](https://arxiv.org/pdf/2510.22361v1#page=6) within a false uniqueness claim and [optimality of the four recurrences](https://arxiv.org/pdf/2510.22361v1#page=4) without proving the intermediate positions necessary. [Version 2](https://arxiv.org/pdf/2510.22361v2#page=9) reopened both as Conjectures 1 and 2. [Remark 1 in v1](https://arxiv.org/pdf/2510.22361v1#page=10) left the Frame–Stewart comparison (3) open. [Table 2 and (63) in v2](https://arxiv.org/pdf/2510.22361v2#page=19) already give both exceptions to 4, with ν_d = 1 instead of the predicted 3 at n = 2 and 4. Our contribution is to prove 1–3, identify the contradiction in 4 and prove the corrected recurrence for all n.
+
 All Lean theorems depend only on `propext`, `Classical.choice` and `Quot.sound`; rebuild and axiom output are in
 `lean/STATUS.md` and `lean2/STATUS.md`.
 

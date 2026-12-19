@@ -12,6 +12,10 @@ and Theorem 6, which is conditional on Conjectures 2 and 3.
 | Theorem 6, even n: Gr(T_n) = n | Gr(T_14) = 13; also Gr(T_18) = 10, Gr(T_20) = 9 (Gr(T_16) = 16 holds) | n = 14 Lean-checked (`Gr_T14`); n = 18, 20 computed |
 | Conjecture 2 | n = 21: Gr(M_21(k,k)) = 4, 5, 0, 4 for k = 8, 9, 12, 13, conjectured 1. Holds for every odd n ≤ 19 | three independently written solvers agree (91.5 billion positions); **not formalised** |
 
+**Prior work (audited 19 December 2026).**
+
+**UNCERTAIN.** No prior refutation of [Curran–Gray–Locke–Low’s three conjectures](https://math.colgate.edu/~integers/wg2/wg2.pdf#page=12) (2022) surfaced, but the citing-work search was incomplete and one index missed a [known citation](https://arxiv.org/pdf/2611.16153#page=2).
+
 Theorem 6 for odd n, Gr(T_n) = 1, still holds for every odd n ≤ 21, but it now has no conditional proof behind it.
 
 **Method.**

@@ -15,6 +15,10 @@ $$
 $$
 There is no locating or neighbour-locating six-colouring. The diameter is two, so the two notions coincide. With five or fewer labels, the intersecting neighbour sets in each class give the bound $5\cdot 8<50$. A checked seven-colouring attains the resulting lower bound.
 
+**Prior work (audited 19 December 2026).**
+
+[Araujo-Pardo, Cordero-Michel, González-Moreno and Hernando](https://arxiv.org/pdf/2612.25442v1#page=5) (15 December 2026, Proposition 4 and Table 1) proved equality of the parameters and bounds of 6 and 7, including a seven-colouring. [TrureTuring](https://github.com/the-omega-institute/trureturing/issues/45802) (19 December) reported a six-colour attempt with one collision and no impossibility certificate. Our contribution is the unrestricted exclusion of six colours, forcing both values to equal 7.
+
 The key to excluding six was to count the colours that vertices miss. Each class must have distinct five-bit rows. Summing the minimum number of missing bits on each subset of columns rules out many class profiles. The remaining cases split by symmetry and by the first four classes. Two colours remain, so the verifier can enumerate bipartitions of the residual graph.
 
 The [independent replay](verification.log) covered **43** first-class orbits and **529,324** second cases. It checked every surviving completion. All **216,230,939** complete orientations tested had a repeated signature. The [six negative tests](mutation.log) each rejected the corrupted certificate for the intended reason.
