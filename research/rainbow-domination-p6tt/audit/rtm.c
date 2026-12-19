@@ -1,0 +1,110 @@
+/* Independent referee transfer-matrix for singleton rainbow k-domination of P(6t,t), k=2,3.
+   Row state per row r (of 6) after a column: 0 = uncoloured & satisfied (k=2 only),
+   1..k = outer vertex coloured c, k+1..2k = uncoloured, still needs colour (x = val-k) from right neighbour.
+   Encoded base Q = 2k+1 for k=2 (0..4), for k=3 we skip value 0: Q = 2k+1 = 7 but state 0 unused -> use Q=7 to keep code simple.
+   Usage: rtm k MMAX */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#define INF 32767
+int K,Q,N; int MMAX; int OFF;
+static int pw[7];
+static inline int digit(int s,int r){return (s/pw[r])%Q+OFF;}
+/* row option table: for inner colouring tau (6 values) */
+typedef struct {int b; int cost;} opt;
+int main(int argc,char**argv){
+  K=atoi(argv[1]); MMAX=atoi(argv[2]); OFF=(K==3); Q=2*K+1-OFF; N=1; for(int r=0;r<6;r++){pw[r]=N;N*=Q;}
+  int full=(1<<K)-1;
+  /* valid states: for k=3, value 0 (satisfied) impossible since uncoloured outer has 3 nbrs needing 3 distinct colours; we still allow it but it never arises. */
+  /* Build T as dense per row s, then CSR. */
+  uint8_t *dense=malloc(N); /* cost, 255 = inf */
+  size_t cap=1<<20, nnz=0; int *ci=malloc(cap*sizeof(int)); uint8_t *cv=malloc(cap); size_t *rp=malloc((N+1)*sizeof(size_t));
+  /* enumerate taus */
+  int ntau=1; for(int r=0;r<6;r++) ntau*=(K+1);
+  int (*taus)[6]=malloc(sizeof(int[6])*ntau); int req[4096][6]; int nt=0;
+  for(int c=0;c<ntau;c++){ int t[6],x=c; for(int r=0;r<6;r++){t[r]=x%(K+1);x/=(K+1);}
+    int ok=1; int rq[6];
+    for(int r=0;r<6;r++){ rq[r]=-1; if(t[r]==0){ int seen=0; int a=t[(r+5)%6], b=t[(r+1)%6]; if(a) seen|=1<<(a-1); if(b) seen|=1<<(b-1);
+        int miss=full&~seen; int pc=__builtin_popcount(miss); if(pc>1) ok=0; else if(pc==1) rq[r]=__builtin_ctz(miss)+1; else rq[r]=0; } }
+    if(ok){ memcpy(taus[nt],t,sizeof(t)); memcpy(req[nt],rq,sizeof(rq)); nt++; } }
+  fprintf(stderr,"k=%d N=%d valid inner colourings=%d\n",K,N,nt);
+  for(int s=0;s<N;s++){
+    memset(dense,255,N);
+    int d[6]; for(int r=0;r<6;r++) d[r]=digit(s,r);
+    for(int ti=0;ti<nt;ti++){
+      int *t=taus[ti], *rq=req[ti];
+      opt o[6][8]; int no[6];
+      int dead=0;
+      for(int r=0;r<6;r++){ no[r]=0;
+        for(int sg=0;sg<=K;sg++){
+          /* need from previous column */
+          if(d[r]>K && sg!=d[r]-K) continue;
+          /* inner requirement: if inner uncoloured requires colour c from u (rq>0) */
+          if(rq[r]>0 && sg!=rq[r]) continue;
+          int b, cost=(sg>0)+(t[r]>0);
+          if(sg>0) b=sg; else {
+            int seen=0; if(d[r]>=1 && d[r]<=K) seen|=1<<(d[r]-1); if(t[r]) seen|=1<<(t[r]-1);
+            int miss=full&~seen; int pc=__builtin_popcount(miss);
+            if(pc>1) continue; if(pc==0 && OFF) continue; b = pc==0 ? 0 : K+__builtin_ctz(miss)+1; }
+          /* dedup */
+          int f=0; for(int i=0;i<no[r];i++) if(o[r][i].b==b){ if(cost<o[r][i].cost) o[r][i].cost=cost; f=1;}
+          if(!f){o[r][no[r]].b=b;o[r][no[r]].cost=cost;no[r]++;}
+        }
+        if(no[r]==0){dead=1;break;}
+      }
+      if(dead) continue;
+      /* enumerate product */
+      int idx[6]={0,0,0,0,0,0};
+      while(1){ int sp=0,c=0; for(int r=0;r<6;r++){ sp+=(o[r][idx[r]].b-OFF)*pw[r]; c+=o[r][idx[r]].cost; }
+        if(c<dense[sp]) dense[sp]=c;
+        int r=0; while(r<6){ idx[r]++; if(idx[r]<no[r]) break; idx[r]=0; r++; } if(r==6) break; }
+    }
+    rp[s]=nnz;
+    for(int j=0;j<N;j++) if(dense[j]!=255){ if(nnz==cap){cap*=2;ci=realloc(ci,cap*sizeof(int));cv=realloc(cv,cap);} ci[nnz]=j; cv[nnz]=dense[j]; nnz++; }
+  }
+  rp[N]=nnz; fprintf(stderr,"nnz(T)=%zu\n",nnz);
+  /* symmetry check of T: rotation r->r+1 and colour swaps (1 2) and (for k=3) (2 3) */
+  int *rot=malloc(N*sizeof(int)), *sw1=malloc(N*sizeof(int)), *sw2=malloc(N*sizeof(int)), *rho=malloc(N*sizeof(int));
+  for(int s=0;s<N;s++){ int d[6]; for(int r=0;r<6;r++) d[r]=digit(s,r);
+    int a=0,b=0,c=0; for(int r=0;r<6;r++){ a+=(d[(r+5)%6]-OFF)*pw[r]; }  /* rot: new[r]=old[r-1] */
+    rot[s]=a;
+    for(int r=0;r<6;r++){ int v=d[r]; int col=0,isneed=0; if(v>=1&&v<=K){col=v;} else if(v>K){col=v-K;isneed=1;}
+      int c1=col, c2=col; if(col==1)c1=2; else if(col==2)c1=1; if(col==2)c2=3; else if(col==3)c2=2;
+      b+= ((col? (isneed?K+c1:c1):0)-OFF)*pw[r]; c+= ((col?(isneed?K+c2:c2):0)-OFF)*pw[r]; }
+    sw1[s]=b; sw2[s]=c;
+    int e=0; for(int r=0;r<6;r++) e+=(d[(r+1)%6]-OFF)*pw[r]; rho[s]=e; /* rho(s)[r]=s[r+1] */
+  }
+  int ngen = K==3?3:2; int *gens[3]={rot,sw1,sw2};
+  for(int g=0;g<ngen;g++){ long bad=0; int *G=gens[g];
+    for(int s=0;s<N;s++){ int gs=G[s]; /* row gs of T should equal row s permuted */
+      memset(dense,255,N); for(size_t e=rp[gs];e<rp[gs+1];e++) dense[ci[e]]=cv[e];
+      size_t cnt=rp[s+1]-rp[s]; if(cnt!=rp[gs+1]-rp[gs]) bad++;
+      for(size_t e=rp[s];e<rp[s+1];e++) if(dense[G[ci[e]]]!=cv[e]) bad++; }
+    fprintf(stderr,"symmetry gen %d: mismatches=%ld\n",g,bad); }
+  /* orbit representatives under group generated by gens: union-find style min label */
+  int *rep=malloc(N*sizeof(int)); for(int s=0;s<N;s++) rep[s]=-1;
+  int nreps=0; int *reps=malloc(N*sizeof(int)); int *stack=malloc(N*sizeof(int));
+  for(int s=0;s<N;s++) if(rep[s]<0){ reps[nreps]=s; int sp=0; stack[sp++]=s; rep[s]=nreps;
+      while(sp){int x=stack[--sp]; for(int g=0;g<ngen;g++){int y=gens[g][x]; if(rep[y]<0){rep[y]=nreps;stack[sp++]=y;}}}
+      nreps++; }
+  fprintf(stderr,"orbits=%d\n",nreps);
+  /* powers: rows of reps. P[m] = (T^m)[reps] as int16 */
+  int16_t **P=calloc(MMAX+1,sizeof(int16_t*));
+  P[1]=malloc((size_t)nreps*N*2);
+  for(int i=0;i<nreps;i++){ int16_t*row=P[1]+(size_t)i*N; for(int j=0;j<N;j++) row[j]=INF; for(size_t e=rp[reps[i]];e<rp[reps[i]+1];e++) row[ci[e]]=cv[e]; }
+  for(int m=1;m<=MMAX;m++){
+    if(m>1){ P[m]=malloc((size_t)nreps*N*2);
+      for(int i=0;i<nreps;i++){ int16_t*x=P[m-1]+(size_t)i*N, *y=P[m]+(size_t)i*N; for(int j=0;j<N;j++) y[j]=INF;
+        for(int s=0;s<N;s++){ int xs=x[s]; if(xs>=INF) continue; for(size_t e=rp[s];e<rp[s+1];e++){ int v=xs+cv[e]; if(v<y[ci[e]]) y[ci[e]]=v; } } } }
+    /* gamma(m) = min over all s of T^m[s][rho s] = min over reps (rho commutes with gens) */
+    int g=INF; long ninf=0; int mn=INF;
+    for(int i=0;i<nreps;i++){ int16_t*x=P[m]+(size_t)i*N; int v=x[rho[reps[i]]]; if(v<g) g=v; for(int j=0;j<N;j++){ if(x[j]>=INF) ninf++; else if(x[j]<mn) mn=x[j]; } }
+    printf("t=%d gamma=%d min=%d inf_in_rep_rows=%ld",m,g,mn,ninf);
+    for(int p=1;p<m;p++){ int16_t*A=P[m],*B=P[m-p]; int c=INF; int ok=1;
+      for(size_t z=0;z<(size_t)nreps*N && ok;z++){ if((A[z]>=INF)!=(B[z]>=INF)){ok=0;break;} if(A[z]>=INF) continue; int dd=A[z]-B[z]; if(c==INF) c=dd; else if(dd!=c) ok=0; }
+      if(ok) printf(" PERIODIC(m=%d = %d + c=%d)",m,m-p,c); }
+    printf("\n"); fflush(stdout);
+  }
+  return 0;
+}

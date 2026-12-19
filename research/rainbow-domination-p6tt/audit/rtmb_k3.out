@@ -1,0 +1,22 @@
+t=1 gamma=6 min=6 inf_in_rep_rows=61195618
+t=2 gamma=15 min=12 inf_in_rep_rows=25280338
+t=3 gamma=22 min=18 inf_in_rep_rows=0
+t=4 gamma=27 min=24 inf_in_rep_rows=0
+t=5 gamma=30 min=30 inf_in_rep_rows=0
+t=6 gamma=39 min=36 inf_in_rep_rows=0
+t=7 gamma=42 min=42 inf_in_rep_rows=0
+t=8 gamma=51 min=48 inf_in_rep_rows=0
+t=9 gamma=60 min=54 inf_in_rep_rows=0
+t=10 gamma=63 min=60 inf_in_rep_rows=0
+t=11 gamma=66 min=66 inf_in_rep_rows=0
+t=12 gamma=75 min=72 inf_in_rep_rows=0
+t=13 gamma=78 min=78 inf_in_rep_rows=0
+t=14 gamma=87 min=84 inf_in_rep_rows=0 PERIODIC(m=14 = 8 + c=36)
+t=15 gamma=96 min=90 inf_in_rep_rows=0 PERIODIC(m=15 = 9 + c=36)
+t=16 gamma=99 min=96 inf_in_rep_rows=0 PERIODIC(m=16 = 10 + c=36)
+t=17 gamma=102 min=102 inf_in_rep_rows=0 PERIODIC(m=17 = 11 + c=36)
+t=18 gamma=111 min=108 inf_in_rep_rows=0 PERIODIC(m=18 = 12 + c=36)
+t=19 gamma=114 min=114 inf_in_rep_rows=0 PERIODIC(m=19 = 13 + c=36)
+t=20 gamma=123 min=120 inf_in_rep_rows=0 PERIODIC(m=20 = 14 + c=36) PERIODIC(m=20 = 8 + c=72)
+t=21 gamma=132 min=126 inf_in_rep_rows=0 PERIODIC(m=21 = 15 + c=36) PERIODIC(m=21 = 9 + c=72)
+t=22 gamma=135 min=132 inf_in_rep_rows=0 PERIODIC(m=22 = 16 + c=36) PERIODIC(m=22 = 10 + c=72)

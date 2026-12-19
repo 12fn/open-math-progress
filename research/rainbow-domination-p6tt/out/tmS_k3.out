@@ -1,0 +1,27 @@
+t=1 gamma=6 base=6 spread=4 ninf=61195618 hash=8b0c0b26baad9ebb
+t=2 gamma=15 base=12 spread=8 ninf=25280338 hash=8a54661041a43be2
+t=3 gamma=22 base=18 spread=11 ninf=0 hash=78c9bb1febdaf11b
+t=4 gamma=27 base=24 spread=10 ninf=0 hash=91295c079aafeef7
+t=5 gamma=30 base=30 spread=11 ninf=0 hash=c8eb0c4015251c65
+t=6 gamma=39 base=36 spread=12 ninf=0 hash=cfe429d7a52dcda0
+t=7 gamma=42 base=42 spread=12 ninf=0 hash=dbf6cb8d04472d75
+t=8 gamma=51 base=48 spread=12 ninf=0 hash=caa054de6954cd0a
+t=9 gamma=60 base=54 spread=12 ninf=0 hash=0d2a34e2e741a8b8
+t=10 gamma=63 base=60 spread=12 ninf=0 hash=876cb3aece346793
+t=11 gamma=66 base=66 spread=12 ninf=0 hash=a4e70914cb2bfc82
+t=12 gamma=75 base=72 spread=12 ninf=0 hash=2cab892e24d1035c
+t=13 gamma=78 base=78 spread=12 ninf=0 hash=f289cf2cc348f245
+t=14 gamma=87 base=84 spread=12 ninf=0 hash=caa054de6954cd0a PERIODIC(p=6,c=36)
+t=15 gamma=96 base=90 spread=12 ninf=0 hash=0d2a34e2e741a8b8 PERIODIC(p=6,c=36)
+t=16 gamma=99 base=96 spread=12 ninf=0 hash=876cb3aece346793 PERIODIC(p=6,c=36)
+t=17 gamma=102 base=102 spread=12 ninf=0 hash=a4e70914cb2bfc82 PERIODIC(p=6,c=36)
+t=18 gamma=111 base=108 spread=12 ninf=0 hash=2cab892e24d1035c PERIODIC(p=6,c=36)
+t=19 gamma=114 base=114 spread=12 ninf=0 hash=f289cf2cc348f245 PERIODIC(p=6,c=36)
+t=20 gamma=123 base=120 spread=12 ninf=0 hash=caa054de6954cd0a PERIODIC(p=6,c=36) PERIODIC(p=12,c=72)
+t=21 gamma=132 base=126 spread=12 ninf=0 hash=0d2a34e2e741a8b8 PERIODIC(p=6,c=36) PERIODIC(p=12,c=72)
+t=22 gamma=135 base=132 spread=12 ninf=0 hash=876cb3aece346793 PERIODIC(p=6,c=36) PERIODIC(p=12,c=72)
+t=23 gamma=138 base=138 spread=12 ninf=0 hash=a4e70914cb2bfc82 PERIODIC(p=6,c=36) PERIODIC(p=12,c=72)
+t=24 gamma=147 base=144 spread=12 ninf=0 hash=2cab892e24d1035c PERIODIC(p=6,c=36) PERIODIC(p=12,c=72)
+t=25 gamma=150 base=150 spread=12 ninf=0 hash=f289cf2cc348f245 PERIODIC(p=6,c=36) PERIODIC(p=12,c=72)
+t=26 gamma=159 base=156 spread=12 ninf=0 hash=caa054de6954cd0a PERIODIC(p=6,c=36) PERIODIC(p=12,c=72) PERIODIC(p=18,c=108)
+t=27 gamma=168 base=162 spread=12 ninf=0 hash=0d2a34e2e741a8b8 PERIODIC(p=6,c=36) PERIODIC(p=12,c=72) PERIODIC(p=18,c=108)

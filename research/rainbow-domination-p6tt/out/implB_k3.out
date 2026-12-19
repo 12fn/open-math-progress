@@ -1,0 +1,5 @@
+# K=3 N=46656 nnz(T)=34012224 mutation=0
+# orbit reps: 1334
+t=1 gamma=6 ninf=61195618 periodic=[] [619s]
+t=2 gamma=15 ninf=25280338 periodic=[] [1000s]
+t=3 gamma=22 ninf=0 periodic=[] [1253s]

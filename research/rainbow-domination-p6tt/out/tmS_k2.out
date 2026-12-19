@@ -1,0 +1,60 @@
+t=1 gamma=6 base=4 spread=5 ninf=20105937 hash=598aef1c60316356
+t=2 gamma=11 base=9 spread=9 ninf=8160697 hash=1259fee6b280784f
+t=3 gamma=18 base=14 spread=10 ninf=0 hash=88e3b4e581958e30
+t=4 gamma=22 base=20 spread=8 ninf=0 hash=92d1770ed423d03d
+t=5 gamma=27 base=25 spread=8 ninf=0 hash=c21853cef88e2dcb
+t=6 gamma=32 base=30 spread=8 ninf=0 hash=df9e27ff3c7939d0
+t=7 gamma=37 base=35 spread=9 ninf=0 hash=eecb66a91e932e37
+t=8 gamma=43 base=41 spread=8 ninf=0 hash=16155678cfddf66a
+t=9 gamma=48 base=46 spread=8 ninf=0 hash=450666d94d48ff07
+t=10 gamma=53 base=51 spread=8 ninf=0 hash=93e73c8a4833a0d8
+t=11 gamma=59 base=56 spread=8 ninf=0 hash=65ac6f73f296279a
+t=12 gamma=64 base=62 spread=8 ninf=0 hash=470a40d040c5b960
+t=13 gamma=69 base=67 spread=8 ninf=0 hash=741bc4f41eace34e
+t=14 gamma=74 base=72 spread=8 ninf=0 hash=f251efc511ab6fc8
+t=15 gamma=79 base=77 spread=8 ninf=0 hash=51ae42710883be47
+t=16 gamma=85 base=83 spread=8 ninf=0 hash=d5e1c363ebd797a4
+t=17 gamma=90 base=88 spread=8 ninf=0 hash=847363ede99e7bcb
+t=18 gamma=95 base=93 spread=8 ninf=0 hash=74e1847d6576e1ea
+t=19 gamma=101 base=98 spread=8 ninf=0 hash=2be0a1afc610b00a
+t=20 gamma=106 base=104 spread=8 ninf=0 hash=726532b4bffcc32e
+t=21 gamma=111 base=109 spread=8 ninf=0 hash=accf7bbe0f0e8166
+t=22 gamma=116 base=114 spread=8 ninf=0 hash=b3479bdb1f0ba5aa
+t=23 gamma=121 base=119 spread=8 ninf=0 hash=901f5eec8d206263
+t=24 gamma=127 base=125 spread=8 ninf=0 hash=5e741f9eef5d23c8
+t=25 gamma=132 base=130 spread=8 ninf=0 hash=0bc710d7a4ea24ab
+t=26 gamma=137 base=135 spread=8 ninf=0 hash=ca4c3fea4c318620
+t=27 gamma=143 base=140 spread=8 ninf=0 hash=7970752ff19977f4
+t=28 gamma=148 base=146 spread=8 ninf=0 hash=d83ffdb5081a8acc
+t=29 gamma=153 base=151 spread=8 ninf=0 hash=f07bd1053fe4f554
+t=30 gamma=158 base=156 spread=8 ninf=0 hash=b3479bdb1f0ba5aa PERIODIC(p=8,c=42)
+t=31 gamma=163 base=161 spread=8 ninf=0 hash=901f5eec8d206263 PERIODIC(p=8,c=42)
+t=32 gamma=169 base=167 spread=8 ninf=0 hash=5e741f9eef5d23c8 PERIODIC(p=8,c=42)
+t=33 gamma=174 base=172 spread=8 ninf=0 hash=0bc710d7a4ea24ab PERIODIC(p=8,c=42)
+t=34 gamma=179 base=177 spread=8 ninf=0 hash=ca4c3fea4c318620 PERIODIC(p=8,c=42)
+t=35 gamma=185 base=182 spread=8 ninf=0 hash=7970752ff19977f4 PERIODIC(p=8,c=42)
+t=36 gamma=190 base=188 spread=8 ninf=0 hash=d83ffdb5081a8acc PERIODIC(p=8,c=42)
+t=37 gamma=195 base=193 spread=8 ninf=0 hash=f07bd1053fe4f554 PERIODIC(p=8,c=42)
+t=38 gamma=200 base=198 spread=8 ninf=0 hash=b3479bdb1f0ba5aa PERIODIC(p=8,c=42) PERIODIC(p=16,c=84)
+t=39 gamma=205 base=203 spread=8 ninf=0 hash=901f5eec8d206263 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84)
+t=40 gamma=211 base=209 spread=8 ninf=0 hash=5e741f9eef5d23c8 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84)
+t=41 gamma=216 base=214 spread=8 ninf=0 hash=0bc710d7a4ea24ab PERIODIC(p=8,c=42) PERIODIC(p=16,c=84)
+t=42 gamma=221 base=219 spread=8 ninf=0 hash=ca4c3fea4c318620 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84)
+t=43 gamma=227 base=224 spread=8 ninf=0 hash=7970752ff19977f4 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84)
+t=44 gamma=232 base=230 spread=8 ninf=0 hash=d83ffdb5081a8acc PERIODIC(p=8,c=42) PERIODIC(p=16,c=84)
+t=45 gamma=237 base=235 spread=8 ninf=0 hash=f07bd1053fe4f554 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84)
+t=46 gamma=242 base=240 spread=8 ninf=0 hash=b3479bdb1f0ba5aa PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=47 gamma=247 base=245 spread=8 ninf=0 hash=901f5eec8d206263 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=48 gamma=253 base=251 spread=8 ninf=0 hash=5e741f9eef5d23c8 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=49 gamma=258 base=256 spread=8 ninf=0 hash=0bc710d7a4ea24ab PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=50 gamma=263 base=261 spread=8 ninf=0 hash=ca4c3fea4c318620 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=51 gamma=269 base=266 spread=8 ninf=0 hash=7970752ff19977f4 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=52 gamma=274 base=272 spread=8 ninf=0 hash=d83ffdb5081a8acc PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=53 gamma=279 base=277 spread=8 ninf=0 hash=f07bd1053fe4f554 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=54 gamma=284 base=282 spread=8 ninf=0 hash=b3479bdb1f0ba5aa PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=55 gamma=289 base=287 spread=8 ninf=0 hash=901f5eec8d206263 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=56 gamma=295 base=293 spread=8 ninf=0 hash=5e741f9eef5d23c8 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=57 gamma=300 base=298 spread=8 ninf=0 hash=0bc710d7a4ea24ab PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=58 gamma=305 base=303 spread=8 ninf=0 hash=ca4c3fea4c318620 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=59 gamma=311 base=308 spread=8 ninf=0 hash=7970752ff19977f4 PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)
+t=60 gamma=316 base=314 spread=8 ninf=0 hash=d83ffdb5081a8acc PERIODIC(p=8,c=42) PERIODIC(p=16,c=84) PERIODIC(p=24,c=126)

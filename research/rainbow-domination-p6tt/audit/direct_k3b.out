@@ -1,0 +1,4 @@
+k=3 t=6 OPTIMAL obj=39.0 bound=39.0 formula=39 3.6s
+k=3 t=7 OPTIMAL obj=42.0 bound=42.0 formula=42 0.0s
+k=3 t=8 OPTIMAL obj=51.0 bound=51.0 formula=51 5.9s
+k=3 t=9 OPTIMAL obj=60.0 bound=60.0 formula=60 298.7s
