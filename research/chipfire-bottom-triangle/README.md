@@ -23,4 +23,6 @@
 - The Lean `F` is the recurrence F(x,y) = ⌊F(x−1,y)/2⌋ + ⌊F(x,y−1)/2⌋ with F(0,0) = 2^n. Its equality with the chip-firing process is the paper's own observation (proof of its Lemma 2.3) and is not formalised.
 - `BottomTriangle` encodes the paper's definition: "the largest set of rows at the bottom of F_n such that each next row has one fewer entry than the previous one". The paper's worked example (rows 13 → 2, so 12 rows) and Figure 4 (F_4) agree with it.
 
+**Extension** ([extension/](extension/README.md), Lean-checked): the full shape theorem (rectangle, then bottom triangle; N = s + L − 1), the bound N < 3·4^⌈n/3⌉ on the number of rows (exponentially better than the paper's), and 2^n ≤ (N−1)L.
+
 **Re-run.** Set `FC` to a Lean 4.33.1 + Mathlib project directory, then run `lean/check.sh`.
