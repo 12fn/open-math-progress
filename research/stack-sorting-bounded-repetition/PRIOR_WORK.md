@@ -69,6 +69,6 @@ turned up. The following checks revealed no further solution.
 
 For another search, paste the quoted phrases or the identifier into the
 linked sites or use `site:` with the corresponding host and project path.
-The [scout log](scout/2609.05681.md) also has search links. Index coverage,
+The scout log (scout notes, not included) also has search links. Index coverage,
 results and availability can change. The positive finding above suffices to
 rule out a novelty claim for this characterization.
