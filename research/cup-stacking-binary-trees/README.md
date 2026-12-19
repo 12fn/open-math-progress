@@ -4,9 +4,17 @@ State: 2026-12-19.
 
 ## Status
 
-**Root for every h: proved and kernel-checked in Lean 4. Every vertex: proved for 4 <= h <= 14, and for every vertex of
-depth <= 14 in every T_h (computer-checked, not in Lean). Conjecture 5.1 in full (every vertex, every h >= 4) is NOT
-settled; the first open case is the leaves of T_15.**
+**Veselovac's Conjecture 5.1 is proved: every vertex of T_h is a solvable target for every h >= 4.** Fay–Hurlbert–Tennant
+restate it as their Conjecture 30 with the range "for all h >= 1"; exhaustive search shows that version fails exactly at
+h = 2 (root and leaves unsolvable) and h = 3 (depth-1 vertices unsolvable), and holds for h = 1, so the question is now
+settled for every h. Computer-assisted, in [grind3/](grind3/RESULT.md): explicit replayed solutions for every depth of T_4 to
+T_20 (including stored leaf solutions for T_15 and T_16), a uniform export construction for every weight w >= 65,536 with
+a paper proof, and exact-arithmetic checkers for all finite hypotheses (11,991 corruptions rejected). Two independent
+automated referee audits, [audit-opus](grind3/audit-opus/AUDIT.md) and [audit-astra](grind3/audit-astra/AUDIT.md), both return
+SOUND; the two checker weaknesses they found (non-integer data on synthetic input) are fixed. The root case is also
+kernel-checked in Lean 4; the extension to all vertices is not formalised. No human has checked the argument line by line.
+
+Earlier partial results, kept below for reference:
 
 * **Theorem A.** The root of the complete binary tree T_h is a solvable target for every h >= 3 (also h = 0, 1; not h = 2).
   Lean: `Cup.theoremA` and `Cup.root_solvable_iff` in `lean/` (axioms `propext`, `Classical.choice`, `Quot.sound`; see
