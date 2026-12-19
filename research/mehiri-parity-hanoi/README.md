@@ -2,20 +2,27 @@
 
 Source: E.-M. Mehiri, arXiv:2510.22361v2; Theor. Comput. Sci. 1088 (2026) 116283.
 
-## Status (13:15 UTC 2026-12-18)
+## Status (2026-12-19)
 
-**Conjecture 1: proved for all n. Conjecture 3: proved for all n. Conjecture 2: computer-assisted proof for all n, audited
-by two automated referees with no error found, NOT human-checked and NOT formalised (provisos below). Conjecture 4: open;
-false as literally stated at n = 2, 4.**
+**All four conjectures are settled for every n. Conjectures 1, 2 and 3 are true and kernel-checked in Lean 4 for all n.
+Conjecture 4 is false as literally stated at n = 2, 4; its corrected form has a computer-assisted proof for all n, refereed
+by an automated agent and not formalised. No human has checked any of this.**
 
 | Conjecture | Status |
 |---|---|
-| 1 (largest disc moves exactly once in every optimal solution) | **proved for all n, all four objectives** (proof.md Theorems G, H, I; Section 10). Elementary argument plus a finite list of exact rational inequalities (`scripts/anchor_a.py`). Independently refereed (own BFS to n = 16): no error. |
-| 2 (optima = a_n, b_n, c_n, d_n) | **computer-assisted proof for all n** (proof.md Section 11, `gate3/derivation.md`). Paper part: validity of a recursive lower-bound "step". Computer part: exact integer evaluation for n ≤ 140 (`gate3/gen.py`) and an exact rational induction certificate for n ≥ 30 (`gate3/cert.py`). Independently: exact for n ≤ 29 by the boundary computation (Theorem B, re-run today, identical output). |
-| 3 (min{b_n,c_n,d_n} ≥ h⁴_n, n ≥ 7) | **proved for all n** (elementary). |
-| 4 (number of optimal solutions) | **open.** Agrees with exact counts for n ≤ 25, except that the stated formula for ν_d is wrong at n = 2 and n = 4 (true value 1, formula 3; the paper's own Table 2 has 1). |
+| 1 (largest disc moves exactly once in every optimal solution) | **proved for all n, all four objectives; Lean-checked** (`lean/`, `Mehiri.conjecture1`). Paper proof: proof.md Theorems G, H, I; Section 10. Independently refereed (own BFS to n = 16): no error. |
+| 2 (optima = a_n, b_n, c_n, d_n) | **proved for all n; Lean-checked** (`lean2/`, `Mehiri.conjecture2`). The lower-bound step and the symbolic certificate of proof.md Section 11 are re-implemented as Lean functions and proved sound; integer levels by `decide +kernel`, all further levels symbolically. Before formalisation: computer-assisted proof (`gate3/`), audited by two automated referees (`review/`, `review3/`, `audit-opus/`: SOUND WITH FIXABLE GAPS). |
+| 3 (min{b_n,c_n,d_n} ≥ h⁴_n, n ≥ 7) | **proved for all n; Lean-checked** (`lean/`, `Mehiri.conjecture3`). Elementary. |
+| 4 (number of optimal solutions) | **false as stated at n = 2, 4** (the formula for ν_d gives 3; the true value is 1, as the paper's own Table 2 has). **Corrected form: computer-assisted proof for all n** (`conj4/proof.md` reduces it to the uniqueness statement (U); `U/proof.md` proves (U) for n ≥ 7 with a finite certificate; exact computation covers n ≤ 30). Referee: `Uaudit/AUDIT.md`, SOUND with minor gaps. Not formalised; the (U) checker reuses the extraction's step engine rather than an independent one (`U/proof.md` Section 6). |
 
-## Provisos on Conjecture 2 (do not drop these when quoting the result)
+All Lean theorems depend only on `propext`, `Classical.choice` and `Quot.sound`; rebuild and axiom output are in
+`lean/STATUS.md` and `lean2/STATUS.md`.
+
+## Provisos on the pre-Lean proof of Conjecture 2
+
+These applied to the computer-assisted proof in `gate3/`. The Lean development in `lean2/` replaces items 1–3 and 5 (the
+step and the certificate are proved sound in Lean, and the upper bounds are `A_le` etc. in `lean/`). What remains is
+faithfulness of the Lean definitions to the paper (`lean/faithfulness.md`) and item 4.
 
 1. The lower-bound step is defined by code (`gate3/gen.py: step`, about 150 lines, plus `gate3/h3walk.py`). The written proof
    (Proposition G3.2) covers the step as described in words; agreement of code and description was checked by reading and

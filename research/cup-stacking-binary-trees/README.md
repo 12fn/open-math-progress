@@ -1,14 +1,23 @@
 # Cup stacking / frog jumping on complete binary trees
 
-Final state, 2026-12-18 13:30 UTC.
+State: 2026-12-19.
 
 ## Status
 
-**ROOT FOR ALL h: proved (computer-assisted, unrefereed).** All vertices: only h = 4, 5, 6. Conjecture 5.1 in full
-(every vertex, every h >= 4) is NOT settled.
+**Root for every h: proved and kernel-checked in Lean 4. Every vertex: proved for 4 <= h <= 14, and for every vertex of
+depth <= 14 in every T_h (computer-checked, not in Lean). Conjecture 5.1 in full (every vertex, every h >= 4) is NOT
+settled; the first open case is the leaves of T_15.**
 
 * **Theorem A.** The root of the complete binary tree T_h is a solvable target for every h >= 3 (also h = 0, 1; not h = 2).
-* **Theorem B.** Every vertex of T_h is solvable for h = 4, 5, 6. (T_7: depths 0, 1, 3 only.)
+  Lean: `Cup.theoremA` and `Cup.root_solvable_iff` in `lean/` (axioms `propext`, `Classical.choice`, `Quot.sound`; see
+  `lean/STATUS.md`). Referee (automated, `audit-opus/REPORT.md`): SOUND, with minor non-mathematical fixes.
+* **Theorem D** (`allv2/`). Every vertex of T_h is solvable for every 4 <= h <= 14, by explicit replayed move lists.
+* **Theorem C** (`allv2/`). For every h >= 4, every vertex of depth <= 14 of T_h is solvable. For large h this uses the
+  Step Theorem of `proof.md`.
+* **Theorem R** (`allv2/`). The full conjecture reduces to an "export" statement X(m, c), a finite problem for each fixed c.
+  The open part is c comparable to m (deep targets, in particular leaves).
+
+No human has checked any of this. Theorem B of `proof.md` (all vertices, h = 4, 5, 6) and Theorems C, D and R are not formalised.
 
 Full statement and proof: `proof.md`. Rules used: one cup per vertex; a stack of size k may move onto a non-empty
 vertex at distance exactly k; r is solvable if all cups can be brought to r.
