@@ -20,7 +20,7 @@ For the seven-cube append $1/2$ to both maps. The paper uses this stabilization 
 
 ## Evidence and scope
 
-**Trust level — complete paper proof, independently checked exact certificates, and a Lean 4 kernel proof of the negative answer.** The specific slabs and permutation came from [the supplied shortlist](scout/SHORTLIST.md) and [scout verifier](scout/probes/verify.py). No scout program or output is trusted by the proof or the replay.
+**Trust level — complete paper proof, independently checked exact certificates, and a Lean 4 kernel proof of the negative answer.** The specific slabs and permutation came from the supplied shortlist (scout notes, not included) and scout verifier (scout notes, not included). No scout program or output is trusted by the proof or the replay.
 
 * [check.py](check.py) computes directly in both ambient cubes. It enumerates vertices by invertible column minors and Cramer's rule, evaluates face dimensions by exact ranks, checks the bijection on all pairs, checks the facet sets and verifies the six-label argument. The optional paper check compares both tables literally.
 * [Cube.question73](lean/Result.lean) proves `Failure 2 ∧ Failure 3` over the reals, including the section dimensions, graph isomorphisms and nonexistence of face-poset isomorphisms. The finite data are checked inside Lean. The reported axioms are exactly `propext`, `Classical.choice`, `Quot.sound`. See [faithfulness.md](lean/faithfulness.md) for the mapping of definitions, in particular the use of atoms and two-atom faces for vertices and edges. The numerical edge count is supplemental to the Lean theorem and checked in Python.
