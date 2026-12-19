@@ -209,7 +209,7 @@ propagation argument like Lemma 4 of part 1 for each front. Not attempted.
 ## 6. Re-run
 
 ```
-cd /home/jr/apps/asia-build/lean-proofs/fleet/work-fable/chipfire2
+cd extension                                     # this folder; set FC first
 lean/check.sh                      # full Lean rebuild + axioms (a few minutes, 1 core)
 gcc -O3 -march=native -o stats stats.c -lm && ./run.sh      # n = 1..40, 4 processes, < 1 GB each; hours for n ≥ 39
 gcc -O3 -march=native -o tent tent.c && for n in $(seq 1 36); do nice ./tent $n; done   # Conjecture T
