@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+FC=${FC:-$HOME/lean/formal-conjectures}
+export LEAN_PATH=.build
+for path in "$FC"/.lake/packages/*/.lake/build/lib/lean; do
+  LEAN_PATH="$LEAN_PATH:$path"
+done
+export ELAN_TOOLCHAIN="$(cat "$FC"/lean-toolchain)"
+ulimit -c 0
+cores=$(python3 -I -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:4])))')
+exec taskset -c "$cores" lean -j2 -M 7500 "$@"

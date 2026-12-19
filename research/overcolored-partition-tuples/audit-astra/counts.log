@@ -1,0 +1,63 @@
+Example (1,2,1), degree 2. Each entry is (size,component,color,overline).
+((1, 1, 1, 0), (1, 1, 1, 0))
+((1, 1, 1, 0), (1, 1, 2, 0))
+((1, 1, 1, 0), (1, 1, 2, 1))
+((1, 1, 1, 1), (1, 1, 1, 0))
+((1, 1, 1, 1), (1, 1, 2, 0))
+((1, 1, 1, 1), (1, 1, 2, 1))
+((1, 1, 2, 0), (1, 1, 2, 0))
+((1, 1, 2, 1), (1, 1, 2, 0))
+((2, 1, 1, 0),)
+((2, 1, 1, 1),)
+All degrees from 0. Literal through 4, partitions through 50, arithmetic through 5000.
+(5, 2, 2) literal [1, 8, 52, 256, 1116] prefix-sha256 6c0e2a1f22a01aa33473fd495a1d25bd780aabd3c622d64f2a830d87e4c71226
+  offset 10 checks 200 b(offset) 1335240 b(25+offset) 274447575424000 first residue mod 25 15
+  offset 15 checks 200 b(offset) 149363200 b(25+offset) 5430823892763480 first residue mod 25 0
+(4, 4, 5) literal [1, 40, 840, 12320, 141640] prefix-sha256 98bcaa159993bd6deae4adf02b9e52143b108f12b693448ed086d3af80159202
+  offset 10 checks 200 b(offset) 19922193200 b(25+offset) 1781029148362822585430400 first residue mod 25 0
+  offset 15 checks 200 b(offset) 54007656632000 b(25+offset) 269235170324681318198775600 first residue mod 25 0
+(1, 2, 2) literal [1, 8, 36, 128, 396] prefix-sha256 973457d9286d434974724843a66f98bc5e36e2c73505bbf20d83c3b18c752b36
+  offset 10 checks 200 b(offset) 75240 b(25+offset) 53345226240 first residue mod 25 15
+  offset 15 checks 200 b(offset) 2213120 b(25+offset) 418394572920 first residue mod 25 20
+(3, 1, 6) literal [1, 12, 108, 736, 4332] prefix-sha256 1b311e95596519dd6389259a641ce0a3eebfb3cb0a61135dba7d04d59703708d
+  offset 10 checks 200 b(offset) 25932600 b(25+offset) 740607638091292800 first residue mod 25 0
+  offset 15 checks 200 b(offset) 9238934720 b(25+offset) 32935222660447919160 first residue mod 25 20
+(4, 1, 5) literal [1, 10, 90, 580, 3390] prefix-sha256 f5bfdc70346020194f076356ffa8a3c7b2a09940a287530cec27fd08a5d7792e
+  offset 10 checks 200 b(offset) 19328120 b(25+offset) 620144655336014400 first residue mod 25 20
+  offset 15 checks 200 b(offset) 6924013680 b(25+offset) 28538430402493264680 first residue mod 25 5
+(5, 3, 2) literal [1, 12, 92, 544, 2716] prefix-sha256 fe6166dfee6487c590ee5a38a03a957bd4e5bddf2cdba048b5eef44844ea1c84
+  offset 20 checks 200 b(offset) 89306006360 b(25+offset) 3174029296141459320 first residue mod 25 10
+  offset 5 checks 200 b(offset) 11960 b(25+offset) 196688953010240 first residue mod 25 10
+(4, 5, 5) literal [1, 50, 1290, 22900, 314590] prefix-sha256 50e9ac9f96d4e95d8cce977c5311d0ffbbb074675b9da72603379c66b9e1b6d3
+  offset 20 checks 200 b(offset) 854484226646759400 b(25+offset) 3227528414229082440062720575560 first residue mod 25 0
+  offset 5 checks 200 b(offset) 3565560 b(25+offset) 313073242742783537970320 first residue mod 25 10
+(1, 3, 2) literal [1, 12, 76, 352, 1356] prefix-sha256 b646fab40423376858da7a644cf616bdc49af2d101517637d5d9181775827595
+  offset 20 checks 200 b(offset) 1102589560 b(25+offset) 517384240213560 first residue mod 25 10
+  offset 5 checks 200 b(offset) 4600 b(25+offset) 371906287040 first residue mod 25 0
+(4, 1, 9) literal [1, 18, 234, 2292, 19134] prefix-sha256 c85b787ba723675958205ab9f474fc89904f8cae81dc35275d21afd1b4e04bc7
+  offset 20 checks 200 b(offset) 876956563022760 b(25+offset) 236844606191443364365080840 first residue mod 25 10
+  offset 5 checks 200 b(offset) 139320 b(25+offset) 88714076344167083280 first residue mod 25 20
+Integer progression tests 3600 failures 0
+	Command being timed: "python3 -IBu counts.py"
+	User time (seconds): 24.37
+	System time (seconds): 0.00
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:25.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16848
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2218
+	Voluntary context switches: 1
+	Involuntary context switches: 1068
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
