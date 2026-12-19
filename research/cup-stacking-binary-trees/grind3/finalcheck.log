@@ -1,0 +1,15 @@
+verified: 24 explicit target solutions, 331 explicit export certificates, 310 shave certificates, 2009 mix certificates
+Verified 1676 bank and 701 donor certificates. Expanded: True
+F1-F3 verified, including all 147 upper exports.
+Checked 65093 records in bands
+Checked 3461 records in sevens
+Checked 121607 records in xs
+Weight gaps 0 []
+Columns pending 0 []
+All finite hypotheses verified.
+All depths replayed on T_15 including the stored leaf sequence.
+All depths replayed on T_16 including the stored leaf sequence.
+bands [0, 412, 21] 3922604 moves replayed
+sevens [2, 329, 21] 4148868 moves replayed
+xs [1, 271, 21] 4194304 moves replayed
+PASS

@@ -1,0 +1,19 @@
+F3 all four block outputs
+direct inputs by directory [6, 24, 0, 33, 298, 5, 2]
+ordinary band files 310 distinct (weight,width) 165
+bank 1676 replayed moves 25183288
+wide 701 replayed moves 3716121
+F1 89 12 (8, 29, 30, 21)
+F1 90 12 (7, 30, 30, 20)
+F1 199 13 (4, 15, 30, 29)
+F1 200 14 (18, 39, 53, 45)
+F2 45 46 tails
+F2 100 101 tails
+bands 65093 Counter({'bins': 49745906314, 'runs': 905337, 'classes': 130186})
+xs 121607 Counter({'bins': 4961085265446, 'runs': 7749669, 'classes': 616614})
+sevens 3461 Counter({'bins': 4961922292847, 'runs': 7801318, 'classes': 623536})
+F4 4060 targets, 540 G least lengths Counter({1: 540})
+F5 65436 weights, worst minimum level 34
+F6 32713 columns, distinct required (m,c) 133553
+sweep through h=W 2147581943 targets, 1070173082 finite deep X, 1073807360 nonroot large-weight
+PASS

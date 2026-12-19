@@ -1,0 +1,4 @@
+ACCEPTED step [[8, [15, 1], 0, 1.6666666666666667, 6]] result (41, 3, 8, {1: 12})
+real band (41, 3, 8, {3: 4, 0: 8})
+ACCEPTED fractional witness [(41, 2, (0.5, 0, 0.5, 0))] for [1, 0, 1, 0] {41: 2}
+controls passed

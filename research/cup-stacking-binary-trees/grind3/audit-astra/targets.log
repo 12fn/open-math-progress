@@ -1,0 +1,13 @@
+ordinary band files 310 distinct (weight,width) 165
+direct inputs by directory [6, 24, 0, 33, 298, 5, 2]
+short chains OK
+h,t,sink 21 0 1 4194302 Counter()
+h,t,sink 21 21 4156831 4194302 Counter({'Z split': 34, 'Z direct': 33, 'Z 4': 27, 'Z bank': 19, 'Z 3': 3, 'run 6': 2, 'run 1': 2, 'run 4': 1})
+h,t,sink 22 22 4563273 8388606 Counter({'Z split': 38, 'Z direct': 34, 'Z 4': 31, 'Z bank': 23, 'Z 3': 3, 'run 5': 1, 'run 3': 1, 'run 6': 1, 'run 1': 1, 'run 4': 1})
+h,t,sink 23 23 12394479 16777214 Counter({'Z split': 36, 'Z direct': 34, 'Z 4': 34, 'Z bank': 22, 'Z 3': 4, 'run 6': 2, 'run 3': 1, 'run 1': 1, 'run 4': 1})
+h,t,sink 21 19 550016 4194302 Counter({'Z split': 41, 'Z direct': 38, 'Z 4': 34, 'Z bank': 19, 'run 6': 2, 'run 1': 2, 'Z 3': 2, 'run 2': 1})
+h,t,sink 21 4 18 4194302 Counter({'Z 4': 16, 'Z direct': 4, 'run 4': 1, 'Z 3': 1})
+h,t,sink 22 8 511 8388606 Counter({'Z 4': 28, 'Z direct': 9, 'run 6': 1, 'run 2': 1, 'Z split': 1, 'Z 3': 1})
+h,t,sink 22 3 11 8388606 Counter({'Z 4': 13, 'Z direct': 3, 'run 3': 1})
+h,t,sink 23 3 11 16777214 Counter({'Z 4': 14, 'Z direct': 3, 'run 3': 1})
+h,t,sink 23 11 2100 16777214 Counter({'Z direct': 47, 'Z split': 36, 'Z 4': 35, 'Z 3': 2, 'run 6': 1, 'run 5': 1})

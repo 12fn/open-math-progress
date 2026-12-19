@@ -1,0 +1,2 @@
+range W..2^20-1 exhaustive in w: 15728640 instances OK
+ASYM PASS

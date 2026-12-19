@@ -1,0 +1,25 @@
+L 45 lower ratios w/P^2, H/w^2, H/(wQ) 16384/2025 30 4096
+L 100 lower ratios w/P^2, H/w^2, H/(wQ) 16384/625 240 549755813888
+n_j w/H bounds 3538883/7864320 4325437/7864320 lower D/H 199590213911/515396075520
+147 auxiliary populations checked
+w=2^131072 mixed donor levels and maximal tail OK
+w 65536 L 45 export tails 65491
+w 1048575 L 45 export tails 17
+w 1048576 L 100 export tails 17
+w 70368744177663 L 100 export tails 17
+w 70368744177664 L 32770 export tails 17
+w 70368744177665 L 32770 export tails 17
+w 2^8192+0 L 32770 export tails 17
+w 2^8192+1 L 32772 export tails 17
+w 2^8193+55 L 32776 export tails 17
+w 2^10000+7 L 40004 export tails 17
+w 795798 L 45 export tails 17
+w 123387 L 45 export tails 17
+w 565243 L 45 export tails 17
+w 26961109312319 L 100 export tails 17
+w 66917228422603 L 100 export tails 17
+w 34542657155625 L 100 export tails 17
+w 485547669904548424828045 L 32770 export tails 17
+w 442715819765919438303520 L 32770 export tails 17
+w 464019076218606710568896 L 32770 export tails 17
+PASS

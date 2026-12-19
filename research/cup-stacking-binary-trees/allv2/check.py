@@ -9,6 +9,16 @@ Game rule (R1, R2): the whole stack of u (k >= 1 cups) may move onto v iff v is 
   python3 check.py explicit   additionally expand the chains into explicit move lists for T_h, h <= HEXP, and replay them
 """
 import sys, os, json, glob
+
+
+def _reject_number(tok):
+    raise ValueError(f"non-integer number token in certificate: {tok!r}")
+
+
+def _strict_load(path):
+    """Load certificate JSON, rejecting floats, NaN and Infinity (all certificate data is integral)."""
+    with open(path) as fh:
+        return json.load(fh, parse_float=_reject_number, parse_constant=_reject_number)
 HERE = os.path.dirname(os.path.abspath(__file__))
 UP = os.path.dirname(HERE)
 
@@ -204,7 +214,7 @@ def load_all(verbose=True):
     # (a) explicit target solutions: Theorem B data of the parent directory (h <= 6), and ours (tt/)
     D['target'] = {}
     for f in sorted(glob.glob(os.path.join(UP, 'certs_allv', 'h*_t*.json'))) + sorted(glob.glob(os.path.join(HERE, 'tt', 'h*_t*.json'))):
-        c = json.load(open(f))
+        c = _strict_load(f)
         h, t = int(c['h']), int(c['t'])
         mv = [tuple(x) for x in c['moves']]
         check_target_moves(h, t, mv)
@@ -212,7 +222,7 @@ def load_all(verbose=True):
     # (b) explicit export certificates
     D['zdirect'] = {}
     for f in sorted(glob.glob(os.path.join(HERE, 'xc', 'x_m*_c*.json'))) + sorted(glob.glob(os.path.join(HERE, 'zc', 'z_m*_l*_c*.json'))):
-        c = json.load(open(f))
+        c = _strict_load(f)
         m, l, cc = int(c['m']), int(c.get('l', 1)), int(c['c'])
         mv = [tuple(x) for x in c['moves']]
         check_z_moves(m, l, cc, mv)
@@ -223,7 +233,7 @@ def load_all(verbose=True):
     nsh = 0
     for f in sorted(glob.glob(os.path.join(HERE, 'sc', '*.json'))) + sorted(glob.glob(os.path.join(UP, 'certs', 'shave_*.json'))) \
             + sorted(glob.glob(os.path.join(UP, 'certs_state', '*.json'))):
-        c = json.load(open(f))
+        c = _strict_load(f)
         w, K, Lmax, pop = check_shave(c)
         nsh += 1
         if (w, K) not in D['shave'] or D['shave'][(w, K)][0] > Lmax:
@@ -232,7 +242,7 @@ def load_all(verbose=True):
             for up in range(0, int(c['Lmax']) - Lmax + 1):       # Fact (iii) of ../proof.md: the state doubled `up` times
                 states.add((w, Lmax + up, tuple(pop.get(j, 0) * 2 ** up for j in range(4))))
     # (d) mix certificates of the parent directory, re-verified in increasing order of weight
-    mix = [json.load(open(f)) for f in glob.glob(os.path.join(UP, 'mixc', 'mix_h*.json'))]
+    mix = [_strict_load(f) for f in glob.glob(os.path.join(UP, 'mixc', 'mix_h*.json'))]
     mix.sort(key=lambda c: int(c['h']))
     for c in mix:
         states.add(check_mix(c, states))
@@ -282,7 +292,7 @@ def root_table(D, hmax):
     for h in range(1, hmax + 1):
         f = os.path.join(UP, 'certs', 'direct_h%d.json' % h)
         if os.path.exists(f):
-            c = json.load(open(f))
+            c = _strict_load(f)
             assert int(c['h']) == h
             check_target_moves(h, 0, [tuple(x) for x in c['moves']])
             R[h] = ('direct',)
@@ -355,7 +365,7 @@ def root_moves(D, e):
     if e == 0: return []
     f = os.path.join(UP, 'certs', 'direct_h%d.json' % e)
     if os.path.exists(f):
-        mv = [tuple(x) for x in json.load(open(f))['moves']]
+        mv = [tuple(x) for x in _strict_load(f)['moves']]
         check_target_moves(e, 0, mv)
         return mv
     for K in KS:
@@ -456,7 +466,7 @@ def main():
         print("   rules used in these expansions (with multiplicity): " + ", ".join("%s: %d" % kv for kv in sorted(USED.items())))
         ne = 0
         for f in sorted(glob.glob(os.path.join(HERE, 'explicit', 'h*_t*.json'))):
-            c = json.load(open(f))
+            c = _strict_load(f)
             check_target_moves(int(c['h']), int(c['t']), [tuple(x) for x in c['moves']])
             ne += 1
         print("   %d stored explicit solutions in explicit/ replayed" % ne)

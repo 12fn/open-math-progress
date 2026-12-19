@@ -1,0 +1,8 @@
+X(21,271), w=292: 4194304 moves legal under raw rules; all 4194305 cups on the sink
+5.47 s 728428 KB
+X(22,448), w=470: 8388608 moves legal under raw rules; all 8388609 cups on the sink
+10.52 s 1408084 KB
+B(391,3,22): 7844180 moves legal; final stacks per height {1: 10420, 0: 9720}, all of weight 391
+9.78 s 1314728 KB
+B(371,6,21): 4150304 moves legal; final stacks per height {1: 5536, 0: 5696}, all of weight 371
+5.32 s 729012 KB
