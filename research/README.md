@@ -88,6 +88,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [sun-chen-seven-qubit-upb](sun-chen-seven-qubit-upb/README.md) | Sun-Chen, arXiv:2102.11553v1, Theorem 3 | unextendible product bases, LOCC, local distinguishability, counterexample | **Theorem 3 (preprint) does not hold as stated**. Prior work: No earlier report found (audit 2026-12-20); confirmed on a second machine for 2|5 cuts. |
 | [tight-fullerenes](tight-fullerenes/README.md) | Deza-Dutour, arXiv:math/0212352v2, Section 7 (conjecture of Deza-Dutour-Fowler) | fullerenes, zigzags, railroads, tight fullerenes, chemical graph theory | **Solved (tight iff n = 20 or even n >= 24)**. Prior work: Family from Buchstaber-Erokhovets; partial computations known; no full proof found (audit 2026-12-20). |
 | [octal-033-caterpillars](octal-033-caterpillars/README.md) | Beaudou et al., arXiv:1612.05772v3, Conjecture 26 | octal games, Grundy values, caterpillars, combinatorial game theory | **Partial (values 12, 13, 14)**. Prior work: Values to 11 known (audit 2026-12-20). |
+| [heptomino-diagonal-l-panel](heptomino-diagonal-l-panel/README.md) | Sicherman, L-shape tiling, Diagonal Symmetry | polyomino tiling, heptomino, exact cover | **Solved: minimum 135 tiles (was 264)** |
+| [two-squares-in-triangle](two-squares-in-triangle/README.md) | Friedman, Squares in Triangles, n = 2 | packing, squares, triangle | **Solved: 18 − 10√3 optimal** (Lean) |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

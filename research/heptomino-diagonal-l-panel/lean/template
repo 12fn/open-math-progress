@@ -1,0 +1,181 @@
+import Std
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace Panel
+
+abbrev Cell := Nat × Nat
+
+structure Placement where
+  x : Nat
+  y : Nat
+  exchange : Bool
+  reverseBar : Bool
+  flip : Bool
+
+def heptomino : List Cell :=
+  [(0,0),(1,0),(2,0),(3,0),(4,0),(1,1),(2,1)]
+
+def place (p : Placement) (q : Cell) : Cell :=
+  let u := if p.reverseBar then 4 - q.1 else q.1
+  let v := if p.flip then 1 - q.2 else q.2
+  if p.exchange then (p.x+v, p.y+u) else (p.x+u, p.y+v)
+
+def covered (ps : List Placement) : List Cell :=
+  ps.flatMap (fun p => heptomino.map (place p))
+
+def board (W w : Nat) : List Cell :=
+  (List.range W).flatMap fun x =>
+    ((List.range W).filter (fun y => x < w || y < w)).map fun y => (x,y)
+
+def Tiles (ps : List Placement) (W w : Nat) : Prop :=
+  (covered ps).Perm (board W w)
+
+def witness : List Placement :=
+  [-- TILES]
+
+def zeroBit (k : Nat) (q : Cell) : Bool :=
+  (33*q.1 + q.2) / (2^k) % 2 == 0
+
+def reorder (s : List Cell) : Nat → List Cell
+  | 0 => s
+  | k+1 =>
+    let t := reorder s k
+    t.filter (zeroBit k) ++ t.filter (fun x => !zeroBit k x)
+
+theorem reorder_perm (s : List Cell) (k : Nat) : (reorder s k).Perm s := by
+  induction k with
+  | zero => exact List.Perm.refl _
+  | succ k ih => exact (List.filter_append_perm (zeroBit k) _).trans ih
+
+theorem exactCover : Tiles witness 33 21 := by
+  have sorted : reorder (covered witness) 11 = board 33 21 := by decide +kernel
+  unfold Tiles
+  rw [← sorted]
+  exact (reorder_perm _ 11).symm
+
+theorem below264 :
+    ∃ ps : List Placement, ps.length = 135 ∧ ps.length < 264 ∧ Tiles ps 33 21 := by
+  exact ⟨witness, by decide +kernel, by decide +kernel, exactCover⟩
+
+#print axioms below264
+
+def transpose (p : Placement) : Placement :=
+  ⟨p.y, p.x, !p.exchange, p.reverseBar, p.flip⟩
+
+def hits (k : Nat) (p : Placement) : Bool :=
+  heptomino.any fun q => (place p q).1 + k ≤ (place p q).2
+
+theorem fiveLines (p : Placement) :
+    hits 3 p = !hits 2 (transpose p) := by
+  rcases p with ⟨x,y,e,r,f⟩
+  apply Bool.eq_iff_iff.mpr
+  cases e <;> cases r <;> cases f <;>
+    simp [hits, heptomino, transpose, place] <;> omega
+
+theorem mirror (s : List Placement) :
+    covered (s.map transpose) = (covered s).map Prod.swap := by
+  have h (p : Placement) : place (transpose p) = Prod.swap ∘ place p := by
+    funext q
+    rcases p with ⟨x,y,e,r,f⟩
+    cases e <;> rfl
+  simp only [covered, List.flatMap_map, List.map_flatMap, List.map_map, h]
+
+-- The two lists independently use the same orientation convention.
+-- Only the second list is reflected at the join.
+theorem diagonalSplit (W w : Nat) :
+    (∃ ps, Tiles ps W w) ↔
+    ∃ a b : List Placement,
+      (∀ p ∈ a, hits 3 p = true) ∧
+      (∀ p ∈ b, hits 2 p = true) ∧
+      (covered a ++ (covered b).map Prod.swap).Perm (board W w) := by
+  constructor
+  · rintro ⟨ps,h⟩
+    let a := ps.filter (hits 3)
+    let c := ps.filter (fun p => !hits 3 p)
+    refine ⟨a, c.map transpose, ?_, ?_, ?_⟩
+    · intro p hp
+      exact (List.mem_filter.mp hp).2
+    · intro p hp
+      obtain ⟨q,hq,rfl⟩ := List.mem_map.mp hp
+      have ht := (List.mem_filter.mp hq).2
+      simpa [fiveLines] using ht
+    · have hp : (a ++ c).Perm ps := List.filter_append_perm (hits 3) ps
+      have hperm : (covered (a ++ c)).Perm (board W w) :=
+        (List.Perm.flatMap_right _ hp).trans h
+      rw [mirror, List.map_map]
+      simpa [covered, List.flatMap_append, Function.comp_def] using hperm
+  · rintro ⟨a,b,_,_,h⟩
+    refine ⟨a ++ b.map transpose, ?_⟩
+    have ha : covered (a ++ b.map transpose) = covered a ++ covered (b.map transpose) :=
+      List.flatMap_append
+    unfold Tiles
+    rw [ha, mirror]
+    exact h
+
+theorem cellCount (ps : List Placement) : (covered ps).length = ps.length * 7 := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih =>
+    unfold covered at *
+    simp only [List.flatMap_cons, List.length_append, List.length_map, ih,
+      List.length_cons, Nat.add_mul]
+    have : heptomino.length = 7 := rfl
+    omega
+
+theorem shortRange (w n : Nat) (h : w ≤ n) :
+    ((List.range n).filter fun y => decide (y < w)) = List.range w := by
+  induction n with
+  | zero => have : w = 0 := by omega
+            subst w
+            rfl
+  | succ n ih =>
+    by_cases e : w = n+1
+    · subst w
+      exact List.filter_eq_self.mpr (fun a ha => decide_eq_true (List.mem_range.mp ha))
+    · have hn : ¬ n < w := by omega
+      rw [List.range_succ, List.filter_append, ih (by omega)]
+      simp [hn]
+
+theorem boardArea (w h : Nat) :
+    (board (w+h) w).length = w*(w+h) + h*w := by
+  let row (x : Nat) := ((List.range (w+h)).filter
+    (fun y => x < w || y < w)).map fun y => (x,y)
+  have first (n : Nat) (hn : n ≤ w) :
+      ((List.range n).flatMap row).length = n*(w+h) := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have hrow : (row n).length = w+h := by
+        have e : n < w := by omega
+        simp [row, e, List.filter_eq_self.mpr (show ∀ a ∈ List.range (w+h), (fun _ => true) a = true from fun _ _ => rfl)]
+      rw [List.range_succ, List.flatMap_append, List.length_append, ih (by omega)]
+      simp [hrow, Nat.add_mul]
+  have rest (n : Nat) :
+      ((List.range (w+n)).flatMap row).length = w*(w+h) + n*w := by
+    induction n with
+    | zero => simpa using first w (by omega)
+    | succ n ih =>
+      have hrow : (row (w+n)).length = w := by
+        have e : ¬ w+n < w := by omega
+        simp [row, e, shortRange w (w+h) (by omega)]
+      rw [← Nat.add_assoc, List.range_succ, List.flatMap_append, List.length_append, ih]
+      simp [hrow, Nat.add_mul, Nat.add_assoc]
+  exact rest h
+
+theorem finiteReduction {w h : Nat} {ps : List Placement}
+    (hw : 0 < w) (_hh : 0 < h) (ht : Tiles ps (w+h) w) (hn : ps.length ≤ 135) :
+    w*(w+h)+h*w = ps.length*7 ∧ w+h ≤ 473 := by
+  have e := List.Perm.length_eq ht
+  rw [boardArea,cellCount] at e
+  by_cases hw1 : w = 1
+  · subst w
+    simp only [Nat.one_mul,Nat.mul_one] at *
+    omega
+  · have h1 := Nat.mul_le_mul_right (w+h) (show 2 ≤ w by omega)
+    omega
+
+#print axioms diagonalSplit
+#print axioms finiteReduction
+end Panel
