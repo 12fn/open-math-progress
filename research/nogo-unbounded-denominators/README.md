@@ -1,6 +1,8 @@
 # NoGo denominators are unbounded
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED for the explicit boards; the general theorem by reading only.** An independent engine on whole boards (no splitting) gives exactly 15/16 (4×4), 7/16 (18×18) and 1/16 (33×33), and rejects values 1/64 higher or lower. The placement orders are legal and alternate, and the 33×33 board has 531 stones of each colour. Panels of 1–5 blocks rebuilt from the text give 1/4, 3/8, 7/16, 15/32 and 31/64. The induction, lattice check and joining step were read with no gap found. The 4×4 Lean proof was not rebuilt. Prior work was not re-audited there.
 
 **Prior work and verification (20 December 2026).** We found no earlier answer to Nowakowski's question B12 in either direction, and no claim of the all-dyadics theorem. The integer construction and the alternating-reachability technique have precedents. An independent [Opus referee](audit-opus/AUDIT.md) wrote its own grid NoGo engine and canonical-form game-value code. Computing whole boards with no decomposition, it confirmed the values exactly: 15/16 (4×4), 7/16 (18×18) and 1/16 (33×33). Using its own region decomposition, it got exact values for many further boards up to 321×321, each with equal stone counts and a legal alternating replay from empty. The positions are constructed, not typical play. Unpublished.
 

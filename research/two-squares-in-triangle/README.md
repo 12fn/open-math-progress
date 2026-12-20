@@ -1,6 +1,8 @@
 # Two free-size squares in a unit equilateral triangle
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, Lean rebuilt** (Packing.optimum, equality_sides, equality_layout; the proof and definitions were read). Independent linear programs over 3,296 angle pairs never beat 18 − 10√3, and reach it at zero tilt. Prior work was not re-audited there.
 
 **Prior work and verification (20 December 2026).** [Friedman's Squares in Triangles](https://erich-friedman.github.io/packing/squRtri/) lists 18 − 10√3 for n = 2 (his construction, June 2026). Prior proofs cover congruent squares, and an exact calculation covers unequal squares in a particular position. We found no earlier proof of the unrestricted maximum. An independent [Opus referee](audit-opus/AUDIT.md) checked the construction in exact ℚ(√3) arithmetic and the separating-direction proof line by line. It rebuilt the Lean proof (standard axioms), and found nothing better in 40,000 random-start constrained optimisations and about 108,000 exact LPs on a 3° grid. Unpublished.
 

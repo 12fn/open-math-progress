@@ -1,6 +1,8 @@
 # Maximum sum of two square sides in a regular pentagon of side 1
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED for the maximum, Lean rebuilt** (Pent.optimum, Pent.exact_result; actual point sets, disjoint interiors). Independent linear programs over 3,296 angle pairs never beat 1.395256456155. Uniqueness was checked only by reading the paper argument. Prior work was not re-audited there.
 
 **Prior work and verification (20 December 2026).** The packing achieving this value is public on [Friedman's Squares in Pentagons](https://erich-friedman.github.io/packing/squRpen/); the proof that it is optimal is new as far as our audit found. "Unit" means side 1 (with circumradius 1 the value would be about 1.6402). An independent [Opus referee](audit-opus/AUDIT.md) checked the construction exactly and the proof line by line. It rebuilt the Lean proof (full theorem, standard axioms; uniqueness is proved on paper only), and found nothing better in 64,800 LPs over an angle grid and 4,000 random-start optimisations. Unpublished.
 

@@ -1,6 +1,8 @@
 # A400009 through 76 — DONE
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED.** An independent table solver (different base, no isolated-point shortcut) matches all 2,926 values, with the same winning moves for 66–76; plain recursion agrees through n = 26. It relies on the same cancellation lemma, whose proof was read and accepted. Prior work was not re-audited there.
 
 **Prior work and verification (20 December 2026).** OEIS A400009 ends at n = 65; we found no later terms. An independent [Opus referee](audit-opus/AUDIT.md) regenerated all 76 values and all 2,850 first-move values byte for byte with its own dense solver. It also matched literal brute force through n = 30, and a hash-memo solver through n = 53. Beyond n ≈ 53, both solvers rest on the same cancellation lemma, which the referee checked. Unpublished.
 
