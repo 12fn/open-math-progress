@@ -1,0 +1,44 @@
+import Std
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+
+namespace Cubic
+
+variable {n : Nat}
+
+def blocks (N : Fin n → List (Fin n)) (R : List (List (Fin n))) :=
+  ((List.finRange n).map fun x => x :: N x) ++ R
+
+abbrev SimpleCubic (N : Fin n → List (Fin n)) : Prop :=
+  (∀ x ∈ List.finRange n, (N x).length = 3 ∧ (N x).Nodup ∧ x ∉ N x) ∧
+  (List.finRange n).Pairwise (fun x y => (x ∈ N y ↔ y ∈ N x))
+
+abbrev GirthAtLeastFive (N : Fin n → List (Fin n)) : Prop :=
+  (List.finRange n).Pairwise (fun x y =>
+    ((N x).filter fun z => (N y).contains z).length ≤ if y ∈ N x then 0 else 1)
+
+abbrev ToZero (N : Fin n → List (Fin n)) (d : Fin n → Nat) : Prop :=
+  ∀ x ∈ List.finRange n, x.val = 0 ∨ ∃ y ∈ N x, d y < d x
+
+abbrev Design (N : Fin n → List (Fin n)) (B : List (List (Fin n))) : Prop :=
+  (∀ b ∈ B, b.length = 4 ∧ b.Nodup) ∧
+  (∀ x ∈ List.finRange n, (B.countP fun b => b.contains x) = (n+2)/3) ∧
+  (List.finRange n).Pairwise (fun x y =>
+    (B.countP fun b => b.contains x && b.contains y) = if y ∈ N x then 2 else 1)
+
+DATA
+
+theorem cubic : SimpleCubic nbr := by decide +kernel
+theorem girth : GirthAtLeastFive nbr := by decide +kernel
+theorem connected : ToZero nbr rank := by decide +kernel
+theorem multiplicities : Design nbr (blocks nbr rest) := by decide +kernel
+
+theorem exists_order_ORDER :
+    ∃ (N : Fin ORDER → List (Fin ORDER)) (R : List (List (Fin ORDER))) (d : Fin ORDER → Nat),
+      SimpleCubic N ∧ GirthAtLeastFive N ∧ ToZero N d ∧ Design N (blocks N R) :=
+  ⟨nbr, rest, rank, cubic, girth, connected, multiplicities⟩
+
+#print axioms exists_order_ORDER
+
+end Cubic

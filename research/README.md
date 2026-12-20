@@ -100,6 +100,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [bishops-7x7-interval-0-4](bishops-7x7-interval-0-4/README.md) | Friedman, Problem of the Month Nov 2011 | chessboard, bishops | **Solved: minimum 19** (Lean) |
 | [oeis-a371505-uniform-block-submonoids](oeis-a371505-uniform-block-submonoids/README.md) | OEIS A371505 | uniform block permutations, OEIS | **Extended: k = 15, 16** |
 | [rooks-7x7-8x8-intervals](rooks-7x7-8x8-intervals/README.md) | Friedman, Problem of the Month Nov 2011 | chessboard, rooks | **Solved: seven cells impossible; 8×8 [0,2] = 16** |
+| [regular-graph-design-order-34](regular-graph-design-order-34/README.md) | Forbes–Rutherford, arXiv:2409.10159 Thm 5.2 | design theory, cubic graphs | **Solved: order 34 exists** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

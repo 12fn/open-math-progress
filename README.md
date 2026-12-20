@@ -69,6 +69,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Friedman's chessboard attack problem (November 2011), 7×7 bishops with interval [0,4]: the minimum is 19, kernel-checked in Lean.** The cell was previously open. → [bishops-7x7-interval-0-4](research/bishops-7x7-interval-0-4/README.md)
 - **OEIS A371505 (submonoids of uniform block permutations containing the symmetric group): terms 15 and 16.** → [oeis-a371505-uniform-block-submonoids](research/oeis-a371505-uniform-block-submonoids/README.md)
 - **Friedman's chessboard attack problem, rooks: all seven open 7×7 and 8×8 cells are impossible, and 16 rooks is the minimum for 8×8 [0,2]** (construction by Sicherman). → [rooks-7x7-8x8-intervals](research/rooks-7x7-8x8-intervals/README.md)
+- **Forbes–Rutherford Theorem 5.2: a regular-graph design of order 34 exists** for a cubic graph of girth 5, removing 34 from the possible exceptions. → [regular-graph-design-order-34](research/regular-graph-design-order-34/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 
