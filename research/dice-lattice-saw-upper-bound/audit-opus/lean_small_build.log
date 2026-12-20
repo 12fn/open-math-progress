@@ -1,0 +1,8 @@
+'Dice.broken' depends on axioms: [propext]
+'Dice.connective_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dice.dice_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dice.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m42.183s
+user	1m38.277s
+sys	0m3.928s

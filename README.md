@@ -82,6 +82,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Ordinal scheduling: the best deterministic competitive ratio for makespan is exactly 49/34 on four machines and 73/50 on five.** → [ordinal-makespan-four-five-machines](research/ordinal-makespan-four-five-machines/README.md)
 - **Prophet inequality with three picks (ORdős problem 59): the exact worst-case ratio against the realized top three is ρ ≈ 0.685235** (known fixed order; the lower half is a paper proof checked by two AI referees). → [prophet-three-unit-exact-constant](research/prophet-three-unit-exact-constant/README.md)
 - **Complex Grassmannian packings: optimal arrangements of 8 complex planes in ℂ⁴ and 12 in ℂ⁵ attain the Bukh–Cox bound exactly.** → [complex-plane-packings-bukh-cox](research/complex-plane-packings-bukh-cox/README.md)
+- **Self-avoiding walks on the dice lattice: the connective constant is below 2.794375** (previous best 2.817739, Alm 2004). → [dice-lattice-saw-upper-bound](research/dice-lattice-saw-upper-bound/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

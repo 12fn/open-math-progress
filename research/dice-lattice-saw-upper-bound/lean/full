@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+python3 lean/large.py large.cert 2794375
+for m in Verify Moves Geometry Bound Limit Mutations; do
+    lean/build -o lean/$m.olean lean/$m.lean
+done
+compile_dice_module(){
+    lean/build -o "lean/Big/$1.olean" "lean/Big/$1.lean" || exit 255
+    echo "checked $1"
+}
+export -f compile_dice_module
+printf "Data%s\n" {0..31} | xargs -P3 -n1 bash -c 'compile_dice_module "$1"' _
+compile_dice_module Table
+printf "Check%s\n" {0..31} | xargs -P3 -n1 bash -c 'compile_dice_module "$1"' _
+lean/build lean/Big/Result.lean
+lean/build lean/Reject.lean

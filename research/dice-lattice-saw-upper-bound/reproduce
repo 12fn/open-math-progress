@@ -1,0 +1,12 @@
+#!/bin/bash
+# Optional search replay. From the project directory use ./run ./reproduce
+set -eu
+g++ -Wall -O3 -std=c++17 grow.cpp -o grow
+./grow short.pool
+python3 pack.py short.pool short.replay 2799798
+python3 check.py short.replay 2799798
+cmp small.cert short.replay
+g++ -Wall -O3 -std=c++17 refine.cpp -o refine
+./refine 48000 20 long.replay
+python3 check.py long.replay 2794375
+cmp large.cert long.replay
