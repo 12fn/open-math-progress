@@ -1,0 +1,68 @@
+Checked 46 profiles, 2 tips, 138 unary and 1300 binary vector updates.
+Checked 8009 inequalities per potential plus root conditions.
+Census by size, total, gaps 0/1/2 and branched strict gaps
+| 1 | 1 | 1 | 0 | 0 | 0 |
+| 2 | 1 | 1 | 0 | 0 | 0 |
+| 3 | 2 | 2 | 0 | 0 | 0 |
+| 4 | 5 | 5 | 0 | 0 | 0 |
+| 5 | 12 | 12 | 0 | 0 | 0 |
+| 6 | 36 | 36 | 0 | 0 | 0 |
+| 7 | 118 | 118 | 0 | 0 | 0 |
+| 8 | 411 | 407 | 4 | 0 | 2 |
+| 9 | 1489 | 1474 | 15 | 0 | 9 |
+| 10 | 5572 | 5499 | 73 | 0 | 47 |
+| 11 | 21115 | 20858 | 257 | 0 | 183 |
+| 12 | 81121 | 80077 | 1044 | 0 | 801 |
+| 13 | 314075 | 309572 | 4503 | 0 | 3713 |
+| 14 | 1224528 | 1203929 | 20599 | 0 | 17915 |
+| 15 | 4799205 | 4707057 | 92127 | 21 | 83385 |
+Rejected six corrupted certificates.
+Verified every bin sample and all 21 distinct gap-two systems by graph elimination.
+Graph cross-check 1 1
+Graph cross-check 2 1
+Graph cross-check 3 2
+Graph cross-check 4 5
+Graph cross-check 5 12
+Graph cross-check 6 36
+Graph cross-check 7 118
+Graph cross-check 8 411
+Graph cross-check 9 1489
+Graph cross-check 10 5572
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Model
+Graph
+Machine
+Tables
+Checks
+Theorem
+'HexTree.sharp' depends on axioms: [propext, Quot.sound]
+'HexTree.graphBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexTree.graphChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtraTable
+Extra
+'HexTree.branchBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexTree.graphComb' depends on axioms: [propext, Classical.choice, Quot.sound]
+All requested checks passed.
+	Command being timed: "./verify"
+	User time (seconds): 96.99
+	System time (seconds): 2.60
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:39.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3572592
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 316997
+	Voluntary context switches: 14616
+	Involuntary context switches: 10531
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 13376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

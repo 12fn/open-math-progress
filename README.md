@@ -75,6 +75,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Fourteen equal masses have a planar central configuration whose only symmetry is a half-turn,** the two-fold case of Montaldi's equal-mass question. → [equal-mass-central-configuration-half-turn](research/equal-mass-central-configuration-half-turn/README.md)
 - **Arustamyan–Cox–Lundberg–Perry–Rosen Conjecture 1: the mixed volume of system (11) is (9n²+n+2)·2ⁿ⁻¹ for every n.** → [equilibria-mixed-volume-all-n](research/equilibria-mixed-volume-all-n/README.md)
 - **Eriksson's Conjecture 2 holds for all nine-vertex binary trees** (the conjecture is false in general: Vu-Le's 19-vertex counterexample). → [eriksson-quadratic-groebner-nine-vertices](research/eriksson-quadratic-groebner-nine-vertices/README.md)
+- **Condorcet domains: M₆(10) = 39,** the best guaranteed number of distinct orders on every six-name restriction with ten names. → [condorcet-six-name-diversity-ten](research/condorcet-six-name-diversity-ten/README.md)
+- **Hexagonal systems: the largest gap between independent domination and domination over all catacondensed systems with n hexagons is ⌊(n−1)/7⌋.** → [hexagonal-systems-domination-gap-all](research/hexagonal-systems-domination-gap-all/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

@@ -1,0 +1,118 @@
+n=1 lattice=1 nonlattice=0 maxgap_lattice=0 maxgap_nonlattice=-1 floor=0 viol_lattice=0 viol_nonlattice=0
+  H 1 0 2 2 1
+n=2 lattice=1 nonlattice=0 maxgap_lattice=0 maxgap_nonlattice=-1 floor=0 viol_lattice=0 viol_nonlattice=0
+  H 2 0 3 3 1
+n=3 lattice=2 nonlattice=0 maxgap_lattice=0 maxgap_nonlattice=-1 floor=0 viol_lattice=0 viol_nonlattice=0
+  H 3 0 4 4 2
+n=4 lattice=5 nonlattice=0 maxgap_lattice=0 maxgap_nonlattice=-1 floor=0 viol_lattice=0 viol_nonlattice=0
+  H 4 0 5 5 3
+  H 4 0 6 6 1
+  H 4 1 6 6 1
+n=5 lattice=12 nonlattice=0 maxgap_lattice=0 maxgap_nonlattice=-1 floor=0 viol_lattice=0 viol_nonlattice=0
+  H 5 0 6 6 6
+  H 5 0 7 7 4
+  H 5 1 7 7 2
+n=6 lattice=36 nonlattice=1 maxgap_lattice=0 maxgap_nonlattice=0 floor=0 viol_lattice=0 viol_nonlattice=0
+  H 6 0 7 7 9
+  H 6 0 8 8 15
+  H 6 1 8 8 11
+  H 6 2 8 8 1
+n=7 lattice=118 nonlattice=5 maxgap_lattice=0 maxgap_nonlattice=0 floor=0 viol_lattice=0 viol_nonlattice=0
+  H 7 0 8 8 18
+  H 7 0 9 9 47
+  H 7 0 10 10 2
+  H 7 1 9 9 45
+  H 7 1 10 10 1
+  H 7 2 9 9 4
+  H 7 2 10 10 1
+n=8 lattice=411 nonlattice=35 maxgap_lattice=1 maxgap_nonlattice=0 floor=1 viol_lattice=0 viol_nonlattice=0
+  H 8 0 9 9 31
+  H 8 0 10 10 137
+  H 8 0 10 11 2
+  H 8 0 11 11 12
+  H 8 1 10 10 176
+  H 8 1 10 11 1
+  H 8 1 11 11 15
+  H 8 2 10 10 31
+  H 8 2 10 11 1
+  H 8 2 11 11 4
+  H 8 3 10 10 1
+n=9 lattice=1489 nonlattice=200 maxgap_lattice=1 maxgap_nonlattice=0 floor=1 viol_lattice=0 viol_nonlattice=0
+  H 9 0 10 10 61
+  H 9 0 11 11 363
+  H 9 0 11 12 6
+  H 9 0 12 12 90
+  H 9 1 11 11 605
+  H 9 1 11 12 7
+  H 9 1 12 12 139
+  H 9 2 11 11 148
+  H 9 2 11 12 2
+  H 9 2 12 12 59
+  H 9 3 11 11 8
+  H 9 3 12 12 1
+n=10 lattice=5572 nonlattice=1121 maxgap_lattice=1 maxgap_nonlattice=1 floor=1 viol_lattice=0 viol_nonlattice=0
+  H 10 0 11 11 107
+  H 10 0 12 12 917
+  H 10 0 12 13 26
+  H 10 0 13 13 421
+  H 10 0 14 14 3
+  H 10 1 12 12 1919
+  H 10 1 12 13 33
+  H 10 1 13 13 910
+  H 10 1 14 14 5
+  H 10 2 12 12 657
+  H 10 2 12 13 14
+  H 10 2 13 13 462
+  H 10 2 14 14 3
+  H 10 3 12 12 60
+  H 10 3 13 13 32
+  H 10 3 14 14 1
+  H 10 4 12 12 2
+n=11 lattice=21115 nonlattice=5919 maxgap_lattice=1 maxgap_nonlattice=1 floor=1 viol_lattice=0 viol_nonlattice=0
+  H 11 0 12 12 207
+  H 11 0 13 13 2175
+  H 11 0 13 14 70
+  H 11 0 14 14 1756
+  H 11 0 14 15 4
+  H 11 0 15 15 36
+  H 11 1 13 13 5547
+  H 11 1 13 14 125
+  H 11 1 14 14 4718
+  H 11 1 14 15 8
+  H 11 1 15 15 84
+  H 11 2 13 13 2401
+  H 11 2 13 14 44
+  H 11 2 14 14 3137
+  H 11 2 14 15 5
+  H 11 2 15 15 57
+  H 11 3 13 13 314
+  H 11 3 14 14 397
+  H 11 3 14 15 1
+  H 11 3 15 15 12
+  H 11 4 13 13 8
+  H 11 4 14 14 9
+n=12 lattice=81121 nonlattice=30509 maxgap_lattice=1 maxgap_nonlattice=1 floor=1 viol_lattice=0 viol_nonlattice=0
+  H 12 0 13 13 378
+  H 12 0 14 14 5005
+  H 12 0 14 15 194
+  H 12 0 15 15 6227
+  H 12 0 15 16 49
+  H 12 0 16 16 343
+  H 12 1 14 14 15107
+  H 12 1 14 15 421
+  H 12 1 15 15 20810
+  H 12 1 15 16 112
+  H 12 1 16 16 998
+  H 12 2 14 14 7998
+  H 12 2 14 15 177
+  H 12 2 15 15 17230
+  H 12 2 15 16 75
+  H 12 2 16 16 814
+  H 12 3 14 14 1352
+  H 12 3 15 15 3395
+  H 12 3 15 16 16
+  H 12 3 16 16 204
+  H 12 4 14 14 61
+  H 12 4 15 15 149
+  H 12 4 16 16 5
+  H 12 5 15 15 1

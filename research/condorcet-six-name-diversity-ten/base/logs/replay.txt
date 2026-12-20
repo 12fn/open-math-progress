@@ -1,0 +1,17 @@
+verified six-point table (175160 rows)
+6 points: 175160 local systems with minimum >= 39
+7 points: 1220538 local systems with minimum >= 39
+8 points: 4216401 local systems with minimum >= 39
+9 points: 40016 local systems with minimum >= 39
+PASS upper bounds
+6 points, 45 rankings, min 45, histogram {45: 1}
+7 points, 96 rankings, min 42, histogram {42: 4, 44: 3}
+8 points, 211 rankings, min 41, histogram {41: 12, 42: 16}
+9 points, 486 rankings, min 39, histogram {39: 12, 40: 6, 41: 9, 42: 38, 43: 14, 44: 4, 45: 1}
+PASS lower bounds
+Expected rejection: REJECT certificate mismatch in work/tmp9qvrt4ho/cert/six.txt
+Expected rejection: REJECT certificate mismatch in work/tmp9qvrt4ho/cert/six.txt
+Expected rejection: REJECT certificate mismatch in work/tmp9qvrt4ho/cert/counts.txt
+Expected rejection: REJECT 8 cycle on 132
+Expected rejection: REJECT 9 row count or duplicate
+PASS mutations

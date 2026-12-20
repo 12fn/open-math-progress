@@ -1,0 +1,4 @@
+Verified 175160 scored six-name assignments
+Ten names, minimum local score 39 = 13704, minimum >= 40 = 0
+PASS full domain (1100), 1100 relabellings, 12604 seven-name obstructions
+PASS sanitizer

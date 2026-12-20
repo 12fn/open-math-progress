@@ -1,0 +1,4 @@
+BFRJJFRB 8 L=1 b=0 g=10 i=11
+BFRJJRFB 8 L=1 b=0 g=10 i=11
+BFRJJVBB 8 L=1 b=1 g=10 i=11
+BVBJJVBB 8 L=1 b=2 g=10 i=11

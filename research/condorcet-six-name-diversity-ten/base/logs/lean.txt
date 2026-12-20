@@ -1,0 +1,25 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Majority
+Checking Upper
+'Diversity.cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finite
+'Diversity.obstruction_of_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lower
+Checking Case6
+'Diversity.witness6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case7
+'Diversity.witness7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case8
+'Diversity.witness8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Case9
+'Diversity.witness9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Results
+'Diversity.exactEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.exactNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.exactSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.exactSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean/mutationvDxZvX/Bad.lean:11:73: error: Tactic `decide` proved that the proposition
+  allSix 45 D6 (List.sublistsLen 6 (List.range 6)) rows6 = true
+is false
+PASS kernel mutation

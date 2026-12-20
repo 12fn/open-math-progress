@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export FC=${FC:-"$HOME/lean/formal-conjectures"}
+case "${1:-}" in
+  --tables-only) exec ./scope python3 -B check.py --tables-only ;;
+  ""|--no-lean) ;;
+  *) echo 'Usage: ./verify [--no-lean|--tables-only]' >&2; exit 2 ;;
+esac
+./scope bash -euo pipefail -c '
+  trap "test ! -f census || unlink census" EXIT
+  g++ -std=c++17 -O3 -Wall -Wextra -pedantic census.cpp -o census
+  python3 -B check.py
+  python3 -B mutations.py
+  python3 -B crosscheck.py
+'
+if [[ ${1:-} != --no-lean ]]; then
+  ./scope lean/run
+fi
+echo 'All requested checks passed.'

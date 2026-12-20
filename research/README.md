@@ -106,6 +106,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [equal-mass-central-configuration-half-turn](equal-mass-central-configuration-half-turn/README.md) | Montaldi, arXiv:1408.5854 | celestial mechanics | **Solved for C₂: 14 masses** |
 | [equilibria-mixed-volume-all-n](equilibria-mixed-volume-all-n/README.md) | ACLPR, arXiv:2106.11416 Conj. 1 | algebraic geometry, celestial mechanics | **Proved: all n** |
 | [eriksson-quadratic-groebner-nine-vertices](eriksson-quadratic-groebner-nine-vertices/README.md) | Eriksson, math/0401175 Conj. 2 | algebraic statistics | **Solved: nine vertices** (conjecture false at 19, Vu-Le) |
+| [condorcet-six-name-diversity-ten](condorcet-six-name-diversity-ten/README.md) | Karpov–Markström–Riis–Zhou, arXiv:2401.11912 | social choice | **Solved: M₆(10) = 39** |
+| [hexagonal-systems-domination-gap-all](hexagonal-systems-domination-gap-all/README.md) | Almalki–Kaemawichanurat 2022 | chemical graph theory | **Solved: ⌊(n−1)/7⌋ for all catacondensed** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

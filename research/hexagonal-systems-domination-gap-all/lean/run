@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+FC=${FC:-"$HOME/lean/formal-conjectures"}
+cmp lean-toolchain "$FC/lean-toolchain"
+export LEAN_PATH="$PWD"
+for dir in "$FC"/.lake/packages/*/.lake/build/lib/lean; do
+  export LEAN_PATH="$LEAN_PATH:$dir"
+done
+if (($#)); then exec lean -j2 "$@"; fi
+lean --version
+for module in Model Graph Machine Tables Checks Theorem ExtraTable Extra; do
+  echo "$module"
+  lean -j2 -o "$module.olean" "$module.lean"
+done

@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+ulimit -c 0
+ulimit -f 4700
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 LEAN_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1
+export TMPDIR="$PWD"
+exec systemd-run --user --scope -q -p MemoryMax=8G -p CPUQuota=400% taskset -c 0-3 "$@"

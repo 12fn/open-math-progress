@@ -1,0 +1,18 @@
+# Work log (UTC)
+
+## 2026-12-20 00:58
+Read arXiv:2401.11912v1, especially §2, Definition 1, Problem 1 and Theorem 5 on p. 8. Goals are the two unconditional cutoffs. The directory has three scout Markdown files and no probe programs. Will enumerate identity-compatible never conditions, with no hypothesis on maximal restrictions or on the scout's five-point inheritance. Plan independent replay, explicit positive witnesses, then Lean and a fresh prior-work search.
+
+## 01:01
+Dynamic six-way branching with 720-bit masks was fast enough to avoid inheritance entirely. Direct extension by deletion tries in search.cpp yielded empty local relations at (8,42) and (9,41), also (9,40). witness.py found ranking sets meeting 42, 41 and 39 for 7, 8 and 9 respectively. Thus aiming at both exact maxima. For independent enumeration of the six-point base, static lex order timed out after 60s, a balanced static order after 35s (too many redundant branches), minimising largest child works quickly. Next check all simultaneous six-set constraints separately and test corruption. These are provisional results.
+
+## 01:04
+check_upper.cpp independently reconstructs the scored 6-table by local banned strings and minimax variable ordering, then runs a product of all six-set prefix machines without the searcher's deletion joins. Verified the cumulative counts for levels 40 through 45 on 6 to 9. check_lower.py checks cyclic orbits and all relative-rank tuples for explicit witnesses on 6 through 9. bash check.sh passed including all five negative tests. bash regenerate.sh produced identical files. Current result M6(6..9) = 45, 42, 41, 39, hence both exclusions. Setting up Lean 4.33.1 via read-only libraries from FC.
+
+## 01:11
+Lean proves the majority criterion, the local rule reduction and propagation, and all four positive cases using kernel evaluation (Case9 about 45s and 5 GB in this run). The finite upper premise is still external. Instrumenting the simultaneous traversal in a scratch build gave about 371 million transitions just at nine for threshold 40. A tiny Lean kernel test on 20,000 simple sequential Nat steps used about 1.4s including startup, without actual prefix tables, child generation, repeated states or splitting. Direct kernel replay of the full search looks impractical in this run. Next sharpen the Lean interface to just permutation counts. Prior-work recheck begun; v1 only on arXiv. Seven Semantic Scholar citations, OpenAlex count 12 but list rate limited. Reading supplementary searches.
+
+## 01:19
+Completed the Lean reduction to ordinary permutation counts (Finite.lean) and the final implications (Results.lean). Rebuilt all modules from source, checked all printed dependencies and forced the duplicated-index failure in lean/mutate.sh. A direct full kernel replay of the upper enumeration was not attempted beyond the earlier feasibility tests. The local emptiness premises remain explicit. Extended the independent checker and certificates to include threshold 39 as well, so the auxiliary counts used to find the nine-point example are also replayed. Final bash check.sh, bash regenerate.sh and the extra undefined-behavior sanitizer run all passed. Re-encoding the Lean cases reproduced the tested sources byte for byte. Verified local document links. Removed scratch builds, temporary downloads and generated intermediate relations.
+
+Final best result: both exclusions unconditional, and M6(8) = 41, M6(9) = 39 exactly. Wrote RESULT.md, proof.md, lean/faithfulness.md, CONJECTURES.md and ESCALATION.md. Prior-work recheck recorded in PRIOR_WORK.md, including incomplete OpenAlex coverage and ten traced references. No prior unconditional settlement found. No mathematical assertion of priority.

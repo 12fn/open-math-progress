@@ -1,0 +1,30 @@
+# Prior-work recheck
+
+Checked 19 December 2026 in Denver (20 December UTC), independently of the scout. I found the conditional statements and related work below. I found no earlier unconditional solution to the two exclusions, no exact six-way optimum at nine and no resolution of Problem 1. This is a search report with incomplete coverage. Priority remains unverified.
+
+## Source and citing work
+
+The [arXiv history](https://arxiv.org/abs/2401.11912) displayed only v1, submitted 22 January 2024. I read [the PDF](https://arxiv.org/pdf/2401.11912), including the definitions, the discordance problem and the proofs of Theorem 5(5–6). The source file I read had SHA-256 `2c2f7a2ca18e10736a4b60bef5b75a651232d305edc8eca30f0ad6aecda0bcee`. The authors already give the positive cases and search extensions starting with qualifying maximal domains at seven. The present computation covers restrictions whatever their maximality. No part of the proof requires assessing the proposed implication from Problem 1.
+
+The [OpenAlex record](https://api.openalex.org/works/W4391158732) reported 12 citations. Its citing-list queries returned HTTP 429. The [Semantic Scholar title match with citations](https://api.semanticscholar.org/graph/v1/paper/search/match?query=Local%20Diversity%20of%20Condorcet%20Domains&fields=title,citations.title,citations.abstract,citations.externalIds) and its separate paper citations endpoint returned seven citing works. I traced ten references in total by inspecting PDFs and Crossref reference lists. I could not reconcile the complete OpenAlex list. OpenCitations timed out.
+
+| Work checked | Relevance |
+|---|---|
+| [Improved lower bounds, Observation 3](https://arxiv.org/pdf/2601.07336#page=5) | The 42 and 41 there concern domain sizes on six points and four-way abundance. The nine-point abundance result is a size optimization for five-way abundance in the peak–pit class. |
+| [Orderly generation](https://arxiv.org/pdf/2509.20865) | Generation and enumeration methods. |
+| [CDL](https://arxiv.org/pdf/2309.06306) and [heuristic search](https://arxiv.org/pdf/2303.06524) | Software and searches for large domains. I also checked the reference metadata for [CDL](https://doi.org/10.1016/j.softx.2024.101951) and [the heuristic article](https://doi.org/10.1007/s10288-025-00583-1). |
+| [Coherent domains](https://doi.org/10.1016/j.dam.2025.03.007) | Checked the journal metadata and references, and the associated [earlier preprint](https://arxiv.org/abs/2308.02817) under a different title. No full comparison with the final journal text. |
+| [k-Kemeny](https://arxiv.org/pdf/2509.15812), [approval elections](https://arxiv.org/pdf/2605.14983), [outer diversity of structured domains](https://arxiv.org/pdf/2602.15708), [outer diversity of Condorcet domains](https://arxiv.org/pdf/2610.00720) | Other diversity measures. Their references include the source. |
+| [Jung’s census](https://zenodo.org/records/24978506) | Explicit 492-order peak–pit example and five-alternative abundance. |
+
+I also searched DataCite for the exact source title, “Condorcet domains”, “discordant Condorcet” and “Condorcet” together with “abundance”. I inspected related Zenodo manuscripts on [deletion losses](https://zenodo.org/records/25078978), [deletion identities](https://zenodo.org/records/25394375), [size upper bounds](https://zenodo.org/records/23871004) and [Fathi's nine-alternative peak–pit maximum](https://zenodo.org/records/23669472), including its companion. Those questions concern sizes, deletion or smaller projections. I found no result giving the required six-set exclusions. I did not audit their proofs. Searches within papers included variants of abundance, discordance, the arXiv identifier, local diversity and the numeric thresholds.
+
+## Problem and claim indexes
+
+* [OEIS search](https://oeis.org/search?q=Condorcet+domain) returned work including [A369614](https://oeis.org/A369614) on total size. [The four-term search](https://oeis.org/search?q=45%2C42%2C41%2C39) returned no match.
+* [MathOverflow](https://mathoverflow.net/search?q=%22Condorcet+domain%22) returned no hits for the quoted phrase. I also checked the identifier, the broader Condorcet query and a Stack Exchange search.
+* [Is It Solved](https://isitsolved.com/search?q=Condorcet) surfaced symmetric maximal domains and tournament probability. [Left to Solve](https://lefttosolve.com/api/problems?q=Condorcet) surfaced a Condorcet winner question. Follow-up phrase and identifier searches were noisy or failed. No relevant solution surfaced.
+* I searched the public indexes or README text of [armchair-mathematics](https://github.com/incrediblecrab/armchair-mathematics), [Sniper](https://github.com/FlareZ123/sniper), [Mathematical Results](https://github.com/InfinitySpeed/mathematical-results), [Formal Papers 2026](https://github.com/google-deepmind/formal-papers-2026), [Conjecture Lab](https://github.com/RyGuy108/conjecture-lab), [Proof Ledger](https://github.com/vinnor/proof-ledger), [LuminaBench](https://github.com/LuminaBench/solved-conjectures), [AI Math Catalogue](https://github.com/icyklop/ai-math-catalogue), [Published Preprints](https://github.com/eli3360593302-hue/published-preprints/blob/main/catalogue/index.csv) and [Frontier Knowledge Hub](https://github.com/lluiseriksson/frontier-knowledge-hub). The latter mentions outer diversity and Coxeter domains. I found no matching claim.
+* I screened [Hexagon](https://hexagonmath.org/search?q=Condorcet), [Davis](https://itsdavis.com/solved-conjectures/), [AI Proof Watch](https://aiproofwatch.com/) and [MathDB](https://mathdb.com/) via the returned public pages and/or indexed searches. Coverage of dynamically loaded pages, nested files, unpublished results and unindexed work is limited.
+
+The [URL log](logs/prior-urls.txt) includes failed requests and alternate endpoints. Web queries also combined the source title or ID with “abundant”, “discordant”, “0.8”, “Problem 1”, “(6, 41)”, “(6, 42)”, “six-alternative”, “39” and site filters for the arXiv, Zenodo, problem sites and AI-math catalogues. No network request is needed for the mathematical verification.

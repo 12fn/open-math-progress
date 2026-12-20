@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+./scope python3 -B check_witness.py
+./scope python3 -B check_small.py
+./scope python3 -B check_tables.py
+./scope python3 -B mutations.py
+if [[ ${1-} == --python-only ]]; then exit; fi
+export FC=${FC:-"$HOME/lean/formal-conjectures"}
+./scope lean/run
+./scope lean/mutate
