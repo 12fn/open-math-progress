@@ -52,6 +52,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Unextendible product bases: no basis of the cyclic K₆ or K₈ UPB spans is locally readable**, for every faithful realization. → [cyclic-upb-local-readability](research/cyclic-upb-local-readability/README.md)
 - **Graph-state tensor rank: product sums of 32 terms for class 586 (previously 48) and 64 for class 3718 (previously 96).** → [graph-state-product-sums](research/graph-state-product-sums/README.md)
 - **Quasi-unbiased Hadamard matrices of order 36 (Araya–Harada–Suda): eight mutually quasi-unbiased with parameters (9,144)**; eight is the maximum given a fixed first matrix, and at most 17 overall. Eight such matrices sit in the Harada–Kharaghani 2025 supplement. → [hadamard-order36-quasi-unbiased](research/hadamard-order36-quasi-unbiased/README.md)
+- **Seven-qubit unextendible product basis: Theorem 3 of Sun–Chen (arXiv:2102.11553v1) does not hold as stated.** The 11 states are perfectly distinguishable by one-way LOCC on every two-versus-five cut, confirmed independently on two machines, and on every three-versus-four cut. → [sun-chen-seven-qubit-upb](research/sun-chen-seven-qubit-upb/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 
