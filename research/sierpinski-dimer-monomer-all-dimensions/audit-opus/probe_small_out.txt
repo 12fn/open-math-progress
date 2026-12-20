@@ -1,0 +1,14 @@
+13 0 probe assertion failed: probe: ../intervals.h:78: I loss(I): Assertion `ab(w).h<=unit/2' failed.
+13 1 probe assertion failed: probe: ../intervals.h:78: I loss(I): Assertion `ab(w).h<=unit/2' failed.
+14 0 probe assertion failed: probe: ../intervals.h:78: I loss(I): Assertion `ab(w).h<=unit/2' failed.
+14 1 probe assertion failed: probe: ../intervals.h:78: I loss(I): Assertion `ab(w).h<=unit/2' failed.
+15 0 probe assertion failed: probe: ../intervals.h:78: I loss(I): Assertion `ab(w).h<=unit/2' failed.
+15 1 probe assertion failed: probe: ../intervals.h:78: I loss(I): Assertion `ab(w).h<=unit/2' failed.
+16 0 probe assertion failed: probe: ../intervals.h:78: I loss(I): Assertion `ab(w).h<=unit/2' failed.
+N=16 half=1 a=0.16254 ratio-window [2.3979,2.6275] true ratios [2.4908,2.5197] gapbound 1.6068 true max 0.5174 margin -0.454 -> consistent
+N=17 half=0 a=0.16301 ratio-window [2.5347,2.7265] true ratios [2.6151,2.6429] gapbound 1.0579 true max 0.4567 margin -0.029 -> consistent
+N=17 half=1 a=0.15806 ratio-window [2.4954,2.7081] true ratios [2.5808,2.6110] gapbound 1.3449 true max 0.5050 margin -0.216 -> consistent
+N=18 half=0 a=0.15849 ratio-window [2.6259,2.8065] true ratios [2.6991,2.7282] gapbound 0.9100 true max 0.4526 margin 0.139 -> consistent
+N=18 half=1 a=0.15394 ratio-window [2.5890,2.7871] true ratios [2.6680,2.6954] gapbound 1.1195 true max 0.4944 margin 0.008 -> consistent
+N=19 half=0 a=0.15434 ratio-window [2.7129,2.8858] true ratios [2.7845,2.8110] gapbound 0.8370 true max 0.4447 margin 0.218 -> consistent
+N=19 half=1 a=0.15014 ratio-window [2.6779,2.8661] true ratios [2.7526,2.7811] gapbound 1.0081 true max 0.4851 margin 0.114 -> consistent

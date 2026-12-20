@@ -1,0 +1,5 @@
+n=13 dim=170 den=32
+float eig min 8.7228e+07 max 2.4163e+15 ratio 3.61e-08
+residual strictly diagonally dominant: True  min slack fraction 1.000e+00
+U/W = 58.183808752696 ; U < (b*+1)W : True  => Q <= 58
+B(witness)=0.027802  U-W*Q=0.183809  consistent=True

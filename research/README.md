@@ -101,6 +101,9 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [oeis-a371505-uniform-block-submonoids](oeis-a371505-uniform-block-submonoids/README.md) | OEIS A371505 | uniform block permutations, OEIS | **Extended: k = 15, 16** |
 | [rooks-7x7-8x8-intervals](rooks-7x7-8x8-intervals/README.md) | Friedman, Problem of the Month Nov 2011 | chessboard, rooks | **Solved: seven cells impossible; 8×8 [0,2] = 16** |
 | [regular-graph-design-order-34](regular-graph-design-order-34/README.md) | Forbes–Rutherford, arXiv:2409.10159 Thm 5.2 | design theory, cubic graphs | **Solved: order 34 exists** |
+| [sierpinski-dimer-monomer-all-dimensions](sierpinski-dimer-monomer-all-dimensions/README.md) | Chang–Chen, cond-mat/0702071 | statistical physics, fractals | **Proved: all dimensions** |
+| [square-alignment-mark-13](square-alignment-mark-13/README.md) | Michel, arXiv:1609.04530 | alignment marks | **Solved: 13×13 = 58** |
+| [equal-mass-central-configuration-half-turn](equal-mass-central-configuration-half-turn/README.md) | Montaldi, arXiv:1408.5854 | celestial mechanics | **Solved for C₂: 14 masses** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

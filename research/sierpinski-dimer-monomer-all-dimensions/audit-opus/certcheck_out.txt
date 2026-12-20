@@ -1,0 +1,17 @@
+3 LC True (1) True q1=0.2500 (2) False
+4 LC True (1) True q1=0.1814 (2) False
+5 LC True (1) True q1=0.1797 (2) False
+6 LC True (1) True q1=0.1516 (2) False
+7 LC True (1) True q1=0.1363 (2) True
+8 LC True (1) True q1=0.1274 (2) True
+9 LC True (1) True q1=0.1214 (2) True
+10 LC True (1) True q1=0.1170 (2) True
+11 LC True (1) True q1=0.1137 (2) True
+12 LC True (1) True q1=0.1111 (2) True
+13 LC True (1) True q1=0.1090 (2) True
+14 LC True (1) True q1=0.1073 (2) True
+15 LC True (1) True q1=0.1058 (2) True
+16 LC True (1) True q1=0.1046 (2) True
+17 LC True (1) True q1=0.1035 (2) True
+18 LC True (1) True q1=0.1025 (2) True
+19 LC True (1) True q1=0.1017 (2) True

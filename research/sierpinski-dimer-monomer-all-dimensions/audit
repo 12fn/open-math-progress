@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Optional grid refinement and undefined-behavior checks
+set -euo pipefail
+tmp=$(mktemp -d ./audit.XXXXXXXX)
+trap 'for f in "$tmp"/*; do if [[ -f $f ]]; then unlink "$f"; fi; done; rmdir "$tmp"' EXIT
+opts=(-std=c++20 -O2 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all)
+g++ "${opts[@]}" enumerate.cpp -o "$tmp/enumerate"
+"$tmp/enumerate" | python3 check.py
+sed 's/constexpr int grid=400;/constexpr int grid=800;/' uniform.cpp > "$tmp/fine.cpp"
+g++ -I. "${opts[@]}" "$tmp/fine.cpp" -o "$tmp/fine"
+"$tmp/fine" | python3 -c '
+import sys
+r=[list(map(int,row.split())) for row in sys.stdin]
+if len(r)!=298: raise ValueError("missing box")
+print("Fine grid extremes in units of 2^-48",min(v[2] for v in r),max(v[3] for v in r))
+'

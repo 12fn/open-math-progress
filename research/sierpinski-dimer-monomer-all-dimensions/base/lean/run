@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eu
+FC=${FC:-$HOME/lean/formal-conjectures}
+export ELAN_TOOLCHAIN=$(cat "$FC/lean-toolchain")
+export LEAN_PATH="$PWD/lean"
+for path in "$FC"/.lake/packages/*/.lake/build/lib/lean "$FC"/.lake/build/lib/lean; do
+    export LEAN_PATH="$LEAN_PATH:$path"
+done
+exec ./scope lean -R lean "$@"

@@ -1,0 +1,20 @@
+  progress d=11 m=1 gap=2.674e-3 minLCrel=3.145e-3
+  progress d=11 m=2 gap=1.223e-7 minLCrel=1.975e-6
+  progress d=11 m=3 gap=3.306e-15 minLCrel=6.407e-13
+  progress d=11 m=4 gap=2.900e-29 minLCrel=6.744e-26
+  progress d=11 m=5 gap=2.678e-56 minLCrel=7.472e-52
+  progress d=11 m=6 gap=2.739e-109 minLCrel=9.172e-104
+  progress d=11 m=7 gap=3.439e-214 minLCrel=1.382e-207
+  progress d=11 m=8 gap=6.507e-423 minLCrel=3.138e-415
+## d=11 prec=1000 time=1352.3s
+m=1 L=1.2515052076184971353803 U=1.2541790346040638962230 gap=2.674e-3 bound=7.576e-3 minLCrel=3.145e-3 dL=2.182e-3 checks=[True, True, True, True, True, True]
+m=2 L=1.2536875108534610981198 U=1.2536876331508600251897 gap=1.223e-7 bound=1.578e-4 minLCrel=1.975e-6 dL=9.752e-8 checks=[True, True, True, True, True, True]
+m=3 L=1.2536876083703447146841 U=1.2536876083703480210086 gap=3.306e-15 bound=8.220e-7 minLCrel=6.407e-13 dL=2.636e-15 checks=[True, True, True, True, True, True]
+m=4 L=1.2536876083703473509612 U=1.2536876083703473509612 gap=2.900e-29 bound=2.676e-10 minLCrel=6.744e-26 dL=2.312e-29 checks=[True, True, True, True, True, True]
+m=5 L=1.2536876083703473509612 U=1.2536876083703473509612 gap=2.678e-56 bound=3.403e-16 minLCrel=7.472e-52 dL=2.135e-56 checks=[True, True, True, True, True, True]
+m=6 L=1.2536876083703473509612 U=1.2536876083703473509612 gap=2.739e-109 bound=6.602e-27 minLCrel=9.172e-104 dL=2.184e-109 checks=[True, True, True, True, True, True]
+m=7 L=1.2536876083703473509612 U=1.2536876083703473509612 gap=3.439e-214 bound=2.982e-47 minLCrel=1.382e-207 dL=2.742e-214 checks=[True, True, True, True, True, True]
+m=8 L=1.2536876083703473509612 U=1.2536876083703473509612 gap=6.507e-423 bound=7.304e-87 minLCrel=3.138e-415 dL=NaN checks=[True, True, True, True]
+exact strict LC/positivity: [(1, True, True), (2, True, True)]
+exact monotonicity (m, L_m<L_m+1, U_m+1<U_m): [(1, True, True)]
+ALL_OK

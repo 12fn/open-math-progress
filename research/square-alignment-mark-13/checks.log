@@ -1,0 +1,18 @@
+625 overlaps match. Peak 100, maximum sidelobe 42, distance 58.
+Worst directions up to negation [(0, 1), (0, 2), (0, 3), (0, 4), (1, -2), (1, -1), (1, 0), (1, 1), (1, 2), (1, 3), (2, -1), (2, 0), (2, 1), (2, 2), (3, -1), (3, 0), (4, 0), (5, 0)]
+Maximum by absolute row shift [42, 42, 42, 42, 42, 42, 31, 27, 25, 20, 18, 12, 10]
+Strip maxima 94512767 41183852 31912516 30128860 26946075 39333837 26946080 30128867 31912513 41183856 94512769 94512769 41183856 31912513 30128867 26946078 39333839 26946079 30128868 31912510 41183862 94512771
+Offset 4840862500 weight 100000000 slack 18266504
+Weighted witness 5800950000 and universal upper 5818266504 in units of 1/100000000
+Negative controls passed for one pixel and one strip coefficient.
+n=13: twice slack 36761750451856, unit orbit coefficient 36981637555185, total axial excess <= 0
+n=13: PD, 374 odd squares, Q <= 5818380861446636/99999999762426, hence Q <= 58
+13 unrestricted upper OK 58
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Marks.check58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marks.integer_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strips.upper58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strips.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strips.exact_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strips.no_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+All checks passed. The unrestricted optimum at order 13 is 58.

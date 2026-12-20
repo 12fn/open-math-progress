@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+for name in Allocation Gasket Entropy Rate Strict; do
+    echo "Checking base module $name"
+    lean/run base/lean "$name"
+done
+lean/run lean Uniform
+python3 lean/bind.py | cmp - lean/Table.lean
+lean/run lean Table
+lean/run lean FiniteStart
+lean/run lean Norms
+lean/run lean KernelBounds

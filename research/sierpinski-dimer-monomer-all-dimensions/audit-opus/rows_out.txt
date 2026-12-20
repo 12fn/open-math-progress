@@ -1,0 +1,11 @@
+3 cert True strictLC True spread(1) True N^2gap min/max 1.00000 2.25000 (2) False
+4 cert True strictLC True spread(1) True N^2gap min/max 0.42844 1.76483 (2) False
+5 cert True strictLC True spread(1) True N^2gap min/max 0.55007 1.69885 (2) False
+6 cert True strictLC True spread(1) True N^2gap min/max 0.57534 1.19428 (2) False
+7 cert True strictLC True spread(1) True N^2gap min/max 0.53257 0.94701 (2) True
+8 cert True strictLC True spread(1) True N^2gap min/max 0.50736 0.81875 (2) True
+9 cert True strictLC True spread(1) True N^2gap min/max 0.48872 0.73328 (2) True
+10 cert True strictLC True spread(1) True N^2gap min/max 0.47419 0.67359 (2) True
+11 cert True strictLC True spread(1) True N^2gap min/max 0.46251 0.62991 (2) True
+12 cert True strictLC True spread(1) True N^2gap min/max 0.45291 0.59665 (2) True
+13 cert True strictLC True spread(1) True N^2gap min/max 0.44486 0.57049 (2) True

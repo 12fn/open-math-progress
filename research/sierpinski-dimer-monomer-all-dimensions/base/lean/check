@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export FC=${FC:-$HOME/lean/formal-conjectures}
+python3 lean/bind.py | cmp - lean/Finite.lean
+for name in Allocation Gasket Entropy Rate Strict Packed Finite Solve; do
+    echo "Checking $name"
+    lean/run -o "lean/$name.olean" "lean/$name.lean"
+done

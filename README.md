@@ -70,6 +70,9 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **OEIS A371505 (submonoids of uniform block permutations containing the symmetric group): terms 15 and 16.** → [oeis-a371505-uniform-block-submonoids](research/oeis-a371505-uniform-block-submonoids/README.md)
 - **Friedman's chessboard attack problem, rooks: all seven open 7×7 and 8×8 cells are impossible, and 16 rooks is the minimum for 8×8 [0,2]** (construction by Sicherman). → [rooks-7x7-8x8-intervals](research/rooks-7x7-8x8-intervals/README.md)
 - **Forbes–Rutherford Theorem 5.2: a regular-graph design of order 34 exists** for a cubic graph of girth 5, removing 34 from the possible exceptions. → [regular-graph-design-order-34](research/regular-graph-design-order-34/README.md)
+- **Chang–Chen dimer-monomer bounds (6.1) on the Sierpinski gasket hold strictly in every dimension.** → [sierpinski-dimer-monomer-all-dimensions](research/sierpinski-dimer-monomer-all-dimensions/README.md)
+- **The optimal 13×13 binary alignment mark has distance 58.** → [square-alignment-mark-13](research/square-alignment-mark-13/README.md)
+- **Fourteen equal masses have a planar central configuration whose only symmetry is a half-turn,** the two-fold case of Montaldi's equal-mass question. → [equal-mass-central-configuration-half-turn](research/equal-mass-central-configuration-half-turn/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

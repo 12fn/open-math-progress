@@ -1,0 +1,9 @@
+N = 3..19 verified, including every coefficient, strict minor and spread bound
+N >= 20 verified, all 298 boxes have margin > 1/6 and gap factor < 19/20
+Checking base module Allocation
+lean/run: line 9: exec: lean: cannot execute: Is a directory
+
+real	0m22.429s
+user	0m21.534s
+sys	0m0.833s
+exit 126

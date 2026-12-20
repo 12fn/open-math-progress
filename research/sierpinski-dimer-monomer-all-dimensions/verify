@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ ${1-} != --inside ]]; then
+    exec ./scope ./verify --inside "$@"
+fi
+shift
+work=$(mktemp -d ./build.XXXXXXXX)
+cleanup() {
+    for x in "$work/uniform" "$work/enumerate"; do
+        if [[ -f $x ]]; then unlink "$x"; fi
+    done
+    rmdir "$work"
+}
+trap cleanup EXIT
+flags=(-std=c++20 -O3 -Wall -Wextra)
+g++ "${flags[@]}" enumerate.cpp -o "$work/enumerate"
+"$work/enumerate" | python3 check.py
+g++ "${flags[@]}" uniform.cpp -o "$work/uniform"
+"$work/uniform" | cmp - bands.txt
+echo "N >= 20 verified, all 298 boxes have margin > 1/6 and gap factor < 19/20"
+if [[ ${1-} != --counts-only ]]; then
+    lean/check
+fi

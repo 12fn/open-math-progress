@@ -1,0 +1,24 @@
+Checking base module Allocation
+'Allocation.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking base module Gasket
+'Gasket.glue_lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking base module Entropy
+'Gasket.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking base module Rate
+'Gasket.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking base module Strict
+'Gasket.strict_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.local_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.start_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.all_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.rows_verified' depends on axioms: [propext]
+'Gasket.small_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.of_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.tilt_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m28.639s
+user	0m27.510s
+sys	0m5.869s
+exit 0
