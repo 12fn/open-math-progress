@@ -1,6 +1,8 @@
 # Exact answer for linear codes of dimension four over GF(7)
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026): CONFIRMED, computer-assisted.** On our second machine an independent agent re-ran both verifiers (all six corrupted certificates rejected). It wrote its own lift search from the 66 representatives (0 lifts in 868,734,215 nodes; the known [23,4,17] code is recovered as a control) and recomputed the witness weights (17 at length 23, 16 at length 22). The completeness of the 66-representative list was not independently recomputed there; it rests on our two verifiers and the Opus referee. The Lean part takes the no-lift step as a hypothesis. Mathematics only; prior work not re-audited.
 
 
 **Verdict — excluded.** There is no linear code of length 22, dimension four and minimum distance **at least 17** over GF(7). The exact values are

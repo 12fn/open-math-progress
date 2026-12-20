@@ -1,6 +1,8 @@
 # DONE — the maximum distance is 23
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026): CONFIRMED.** On our second machine an independent agent rebuilt all 15 Lean modules from clean. `Nine.exact_bounds` and `Nine.no_29_4_24` use only propext, Classical.choice and Quot.sound. It read the statements: a four-dimensional submodule over any field with 9 elements, exact minimum weight, no extra hypotheses. `verify.sh` passes, including its six corruption tests. Mathematics only; prior work not re-audited.
 
 
 
