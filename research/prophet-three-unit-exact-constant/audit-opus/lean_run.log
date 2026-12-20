@@ -1,0 +1,8 @@
+'ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'attainable' depends on axioms: [propext]
+'policy_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m8.010s
+user	0m6.544s
+sys	0m1.255s

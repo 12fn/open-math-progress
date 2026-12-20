@@ -111,6 +111,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [nogo-dyadic-board-size](nogo-dyadic-board-size/README.md) | NoGo values | combinatorial games | **Solved: Θ(√e)** |
 | [y-hexomino-diagonal-l-280](y-hexomino-diagonal-l-280/README.md) | Sicherman, Tiling an L Shape | polyomino tiling | **Solved: 280 is minimal** (second machine confirmed) |
 | [ordinal-makespan-four-five-machines](ordinal-makespan-four-five-machines/README.md) | Liu–Sidney–van Vliet 1996; Epstein | scheduling, online algorithms | **Solved: 49/34 and 73/50** |
+| [prophet-three-unit-exact-constant](prophet-three-unit-exact-constant/README.md) | ORdős problem 59 | online algorithms, optimal stopping | **Solved for k = 3 (known order): ρ ≈ 0.685235** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

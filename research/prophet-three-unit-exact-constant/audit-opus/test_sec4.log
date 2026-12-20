@@ -1,0 +1,26 @@
+./audit-opus/test_sec4.py:28: RuntimeWarning: divide by zero encountered in scalar divide
+  u = (1-pmJ[0]-pmJ[1])/q; w = (1-pmJ[0]-pmJ[1]-pmJ[2])/q
+./audit-opus/test_sec4.py:30: RuntimeWarning: invalid value encountered in scalar subtract
+  z = (1-u)*pmX[0]; t = r*((u-w)*pmX[0]+(1-u)*pmX[1])
+./audit-opus/test_sec4.py:32: RuntimeWarning: divide by zero encountered in scalar divide
+  inst = [[(B, 1.0)]]*3 + [[(A, p)] for p in py] + [[(1.0, p)] for p in px] + [[(1/q, p)] for p in pj]
+./audit-opus/test_sec4.py:39: RuntimeWarning: divide by zero encountered in scalar divide
+  lam = math.prod(1-pj[k] for k in range(i))*pj[i]/q
+./audit-opus/test_sec4.py:62: RuntimeWarning: overflow encountered in exp
+  s = 1/(1+np.exp(-th))
+max |DP - eq(5)| over 3000 random vertex instances: 3.601541287423515e-11
+max [(P-cV) - RHS(6)] (must be <=0): 5.316858064929875e-13
+max (P - c*V) (must be <=0): -0.07238066552395095
+mj=1 mx=1 my=1  best max (P-cV)/V = -7.721e-02
+mj=1 mx=3 my=3  best max (P-cV)/V = -2.096e-04
+mj=1 mx=6 my=6  best max (P-cV)/V = -2.096e-04
+mj=1 mx=12 my=12  best max (P-cV)/V = 1.291e-01
+mj=2 mx=1 my=1  best max (P-cV)/V = 1.291e-01
+mj=2 mx=3 my=3  best max (P-cV)/V = 1.291e-01
+mj=2 mx=6 my=6  best max (P-cV)/V = 1.291e-01
+mj=2 mx=12 my=12  best max (P-cV)/V = 1.291e-01
+mj=3 mx=1 my=1  best max (P-cV)/V = 1.291e-01
+mj=3 mx=3 my=3  best max (P-cV)/V = 1.291e-01
+mj=3 mx=6 my=6  best max (P-cV)/V = 1.291e-01
+mj=3 mx=12 my=12  best max (P-cV)/V = 1.291e-01
+Interpretation: max of (P - c*V)/V < 0 means V/P > rho on these structures.

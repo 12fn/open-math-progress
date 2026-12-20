@@ -1,0 +1,10 @@
+exact: eq(5) mismatches 0 /400 ; (6) violations 0 ; max (P-cV)-RHS6 = 0.0
+mj=1 mx=1 my=1  max (P-cV)/V = -7.7387e-02
+mj=1 mx=3 my=3  max (P-cV)/V = -2.5130e-02
+mj=1 mx=6 my=6  max (P-cV)/V = -1.6764e-02
+mj=2 mx=1 my=1  max (P-cV)/V = -7.7387e-02
+mj=2 mx=3 my=3  max (P-cV)/V = -2.8023e-02
+mj=2 mx=6 my=6  max (P-cV)/V = -1.4978e-02
+mj=3 mx=1 my=1  max (P-cV)/V = -7.7387e-02
+mj=3 mx=3 my=3  max (P-cV)/V = -2.5130e-02
+mj=3 mx=6 my=6  max (P-cV)/V = -3.1423e-02
