@@ -1,5 +1,8 @@
 # Both seven-vertex trees admit quadratic Gröbner bases
 
+> **Prior work found after publication (20 December 2026).** [The-Anh Vu-Le, *Quadratic Gröbner bases at seven vertices and a binary tree counterexample at nineteen* (December 2026)](https://github.com/vltanh/phylogenetics-open-questions/blob/main/answers/packages/eriksson2004.2-small-quadratic-orders/docs/paper.pdf) settled both seven-vertex shapes before us (pull request opened 2 December 2026), and shows that Eriksson's Conjecture 2 is **false** at 19 vertices. This page is therefore an independent confirmation of the seven-vertex case, not a first result. The nine-vertex case is [here](../eriksson-quadratic-groebner-nine-vertices/README.md).
+
+
 > **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
 >
 > **Second-machine check (20 December 2026):** **CONFIRMED, Lean rebuilt.** An independent count of standard monomials equals the number of distinct images through degree 20 for both trees (469 and 345 quadratics). Prior work was not re-audited there.

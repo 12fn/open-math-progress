@@ -49,7 +49,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Independent sets on the Sierpinski gasket (Chang–Chen–Yan): the every-stage bounds hold in every dimension.** → [sierpinski-independent-set-bounds](research/sierpinski-independent-set-bounds/README.md)
 - **Phylogenetic network generators (OEIS A307185): a(7) = 415,513,391.** Independently re-enumerated by a different method. → [oeis-a307185-level7-generators](research/oeis-a307185-level7-generators/README.md)
 - **cdr-sortable signed permutations (OEIS A260511): terms n = 7–10 are 216,716, 3,509,912, 63,560,355 and 1,274,757,190.** Independently recomputed. → [oeis-a260511-cdr-sortable](research/oeis-a260511-cdr-sortable/README.md)
-- **Phylogenetic toric ideals (Eriksson, Conjecture 2): both seven-vertex binary trees have quadratic Gröbner bases**, over every field. → [eriksson-quadratic-groebner-seven-vertices](research/eriksson-quadratic-groebner-seven-vertices/README.md)
+- **Phylogenetic toric ideals (Eriksson, Conjecture 2): both seven-vertex binary trees have quadratic Gröbner bases**, over every field. *Independent confirmation: Vu-Le settled seven vertices first (December 2026) and disproved the conjecture at 19 vertices.* → [eriksson-quadratic-groebner-seven-vertices](research/eriksson-quadratic-groebner-seven-vertices/README.md)
 - **Seven-qubit graph states: tensor rank exactly 12 for six classes**, with stronger lower bounds for odd rings. → [seven-qubit-graph-state-ranks](research/seven-qubit-graph-state-ranks/README.md)
 - **Unextendible product bases: no basis of the cyclic K₆ or K₈ UPB spans is locally readable**, for every faithful realization. → [cyclic-upb-local-readability](research/cyclic-upb-local-readability/README.md)
 - **Graph-state tensor rank: product sums of 32 terms for class 586 (previously 48) and 64 for class 3718 (previously 96).** → [graph-state-product-sums](research/graph-state-product-sums/README.md)
@@ -73,6 +73,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Chang–Chen dimer-monomer bounds (6.1) on the Sierpinski gasket hold strictly in every dimension.** → [sierpinski-dimer-monomer-all-dimensions](research/sierpinski-dimer-monomer-all-dimensions/README.md)
 - **The optimal 13×13 binary alignment mark has distance 58.** → [square-alignment-mark-13](research/square-alignment-mark-13/README.md)
 - **Fourteen equal masses have a planar central configuration whose only symmetry is a half-turn,** the two-fold case of Montaldi's equal-mass question. → [equal-mass-central-configuration-half-turn](research/equal-mass-central-configuration-half-turn/README.md)
+- **Arustamyan–Cox–Lundberg–Perry–Rosen Conjecture 1: the mixed volume of system (11) is (9n²+n+2)·2ⁿ⁻¹ for every n.** → [equilibria-mixed-volume-all-n](research/equilibria-mixed-volume-all-n/README.md)
+- **Eriksson's Conjecture 2 holds for all nine-vertex binary trees** (the conjecture is false in general: Vu-Le's 19-vertex counterexample). → [eriksson-quadratic-groebner-nine-vertices](research/eriksson-quadratic-groebner-nine-vertices/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

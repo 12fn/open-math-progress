@@ -104,6 +104,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [sierpinski-dimer-monomer-all-dimensions](sierpinski-dimer-monomer-all-dimensions/README.md) | Chang–Chen, cond-mat/0702071 | statistical physics, fractals | **Proved: all dimensions** |
 | [square-alignment-mark-13](square-alignment-mark-13/README.md) | Michel, arXiv:1609.04530 | alignment marks | **Solved: 13×13 = 58** |
 | [equal-mass-central-configuration-half-turn](equal-mass-central-configuration-half-turn/README.md) | Montaldi, arXiv:1408.5854 | celestial mechanics | **Solved for C₂: 14 masses** |
+| [equilibria-mixed-volume-all-n](equilibria-mixed-volume-all-n/README.md) | ACLPR, arXiv:2106.11416 Conj. 1 | algebraic geometry, celestial mechanics | **Proved: all n** |
+| [eriksson-quadratic-groebner-nine-vertices](eriksson-quadratic-groebner-nine-vertices/README.md) | Eriksson, math/0401175 Conj. 2 | algebraic statistics | **Solved: nine vertices** (conjecture false at 19, Vu-Le) |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
