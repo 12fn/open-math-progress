@@ -34,9 +34,9 @@ including both orientations of triangle.
 Write \(A_n,B_n\) for the two starting counts, respectively, and put
 \(E_m=A_{2m}\). Splitting a walk after \(2m\) edges ends the prefix at a
 hub. Ignoring intersections with the prefix gives
-\(E_{m+k}\le E_m E_k\). Also \(1\le E_m\le 6^{2m}\), since a straight
-ray of hubs with any incident face chosen along each step uses distinct
-faces. Thus \(E_m^{1/(2m)}\) tends to some \(\mu\). Indeed for any
+\(E_{m+k}\le E_m E_k\). Also \(1\le E_m\le 6^{2m}\). The upper bound is trivial (at most 6 choices per edge); the lower bound
+holds because a straight ray of hubs, with any incident face chosen at each step, uses distinct
+faces, so at least one walk of each length exists. Thus \(E_m^{1/(2m)}\) tends to some \(\mu\). Indeed for any
 \(k\ge1\) write \(m=jk+r\), \(0\le r<k\), and bound
 \(\log E_m\le j\log E_k+\max_{0\le s<k}\log E_s\).
 The limsup of \((\log E_m)/(2m)\) is at most the infimum of

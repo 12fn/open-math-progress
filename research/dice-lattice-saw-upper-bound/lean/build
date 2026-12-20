@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+export FC="${FC:-$HOME/lean/formal-conjectures}"
+export ELAN_TOOLCHAIN="$(cat "$FC/lean-toolchain")"
+export LEAN_PATH=lean
+for lib in "$FC"/.lake/packages/*/.lake/build/lib/lean "$FC"/.lake/build/lib/lean; do
+  LEAN_PATH="$LEAN_PATH:$lib"
+done
+if [ "$#" -gt 0 ]; then
+  exec lean -j1 "$@"
+fi
+for m in Verify Moves Geometry Bound Limit Mutations; do
+  lean -j1 -o "lean/$m.olean" "lean/$m.lean"
+done
+lean -j1 lean/Certificate.lean
