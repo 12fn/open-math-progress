@@ -1,6 +1,8 @@
 # Exact optimum for two free-size regular pentagons
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, Lean rebuilt** (Pent.pentagons_in_triangle, Pent.solved). Independent linear programs over a 1° grid (5,184 angle pairs), 3,000 random pairs and a local search never beat 0.50395116314517; the grid attains it at sides 0.3601136 and 0.1438376. §§1–5 were read with no gap found. The link from the Lean definitions to ordinary pentagons with disjoint interiors is on paper only. Prior work was not re-audited there.
 
 **Prior work and verification (20 December 2026).** The construction is Jonathan Viquerat's record on [Friedman's Pentagons in Triangles](https://erich-friedman.github.io/packing/penRtri/), and equal pentagons were already handled. We found no earlier exact formula or optimality proof for the unrestricted sum. An independent [Opus referee](audit-opus/AUDIT.md) verified the construction to 60 digits and checked the proof line by line. Lean passes, with the separation step outside Lean. Over 500,000 exact LPs and 240 local searches never beat the claimed value. Unpublished.
 

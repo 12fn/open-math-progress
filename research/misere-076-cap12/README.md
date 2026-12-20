@@ -1,6 +1,8 @@
 # Misère 0.76 at heap cap 12
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, Lean rebuilt** (outcome, staircase, exact_order, classification). An independent test of the outcome rule against the literal 0.76 moves found no failures on all 136,614,870 positions of total size ≤ 96 (a complete induction to that size), on a 53,084,160-position box, or on 1.28·10⁸ random positions with up to 10⁹ copies of a heap. The infinitude, cap-11 cutoff and equality-test arguments were read with no gap found. The 56/57 small counts and the published cap-11 order of 34 were not re-checked there. As stated above, this proves an expectation Plambeck and Siegel had already stated. Prior work was not re-audited there.
 
 **Prior work and verification (20 December 2026).** Plambeck and Siegel already predicted that the quotient becomes infinite at exactly this step, so this proves a stated expectation rather than settling a new question. We found no earlier proof or claimed solution. An independent [Opus referee](audit-opus/AUDIT.md) wrote a fresh misère solver from the octal code. The claimed outcome rule matched every sum of heaps ≤ 12 up to weight 100 (about 1.96·10⁸ positions) and passed the P-set conditions out to multiplicity 999. The referee also reproduced the published cap-11 order of 34, and the Lean replay passes (standard axioms). Unpublished.
 
