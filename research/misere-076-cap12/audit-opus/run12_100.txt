@@ -1,0 +1,45 @@
+computed 195962937 positions
+cap 12 W 100 positions 195962937 P-count 24730519
+rule mismatches over all 195962937 positions: 0
+stair m=1 k=1 P=1 ok
+stair m=1 k=2 P=0 ok
+stair m=1 k=3 P=0 ok
+stair m=1 k=4 P=0 ok
+stair m=1 k=5 P=0 ok
+stair m=1 k=6 P=0 ok
+stair m=1 k=7 P=0 ok
+stair m=2 k=1 P=1 ok
+stair m=2 k=2 P=1 ok
+stair m=2 k=3 P=0 ok
+stair m=2 k=4 P=0 ok
+stair m=2 k=5 P=0 ok
+stair m=2 k=6 P=0 ok
+stair m=2 k=7 P=0 ok
+stair m=3 k=1 P=1 ok
+stair m=3 k=2 P=1 ok
+stair m=3 k=3 P=1 ok
+stair m=3 k=4 P=0 ok
+stair m=3 k=5 P=0 ok
+stair m=3 k=6 P=0 ok
+stair m=4 k=1 P=1 ok
+stair m=4 k=2 P=1 ok
+stair m=4 k=3 P=1 ok
+stair m=4 k=4 P=1 ok
+stair m=4 k=5 P=0 ok
+stair m=5 k=1 P=1 ok
+stair m=5 k=2 P=1 ok
+stair m=5 k=3 P=1 ok
+stair m=5 k=4 P=1 ok
+stair m=5 k=5 P=1 ok
+stair m=6 k=1 P=1 ok
+stair m=6 k=2 P=1 ok
+stair m=6 k=3 P=1 ok
+stair m=6 k=4 P=1 ok
+stair m=7 k=1 P=1 ok
+stair m=7 k=2 P=1 ok
+stair m=7 k=3 P=1 ok
+stair m=7 k=4 P=1 ok
+stair m=8 k=1 P=1 ok
+stair m=8 k=2 P=1 ok
+stair m=8 k=3 P=1 ok
+distinct rows: rows weight<=40 (149790), tests weight<=60 (5594 used): 57

@@ -1,0 +1,8 @@
+'Pent.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pent.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pent.decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pent.packing_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pent.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pent.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pent.pentagons_in_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

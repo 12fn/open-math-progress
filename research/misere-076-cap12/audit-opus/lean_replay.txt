@@ -1,0 +1,6 @@
+'Octal76.outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octal76.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octal76.at_least_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octal76.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octal76.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

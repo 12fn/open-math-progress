@@ -93,6 +93,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [nogo-unbounded-denominators](nogo-unbounded-denominators/README.md) | Nowakowski, GONC6 B12 | NoGo, game values, dyadic | **Solved: denominators unbounded** |
 | [oeis-a400009-sieve-game](oeis-a400009-sieve-game/README.md) | OEIS A400009 | Sprague-Grundy, sieve game | **Extended to n = 76** |
 | [two-squares-in-pentagon](two-squares-in-pentagon/README.md) | Friedman, Squares in Pentagons | packing, pentagon | **Solved: exact optimum** (Lean) |
+| [misere-076-cap12](misere-076-cap12/README.md) | Plambeck–Siegel, misère quotients | misère, octal game 0.76 | **Solved: cap-12 quotient infinite** |
+| [two-pentagons-in-triangle](two-pentagons-in-triangle/README.md) | Friedman, Pentagons in Triangles | packing, pentagons | **Solved: exact optimum** (Lean) |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
