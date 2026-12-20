@@ -1,0 +1,25 @@
+# What the Lean theorem says
+
+The formal target is the two-square instance of [Friedman's free-size table](https://erich-friedman.github.io/packing/squRpen/). Berthold et al. [§6.1](https://arxiv.org/pdf/2605.04850v2#page=16) use fixed inner circumradii. Their model motivates the distinction between interior disjointness and strict separation. We use their interior-disjoint convention and allow the two side lengths to vary independently.
+
+Run `FC=~/lean/formal-conjectures lean/check.sh` from the problem directory. The toolchain and built Mathlib dependencies are read from FC. No lake update is needed. All project declarations are in namespace `Pent`.
+
+## Statement
+
+[Optimum.lean](Optimum.lean) defines `attainable` as the set of sums of two positive lengths of squares whose point sets lie in `unitPentagon` and have disjoint topological interiors. `Pent.optimum` proves `IsGreatest attainable M`. This is a conjunction of membership and an upper bound over the entire set. `Pent.exact_result` restates the maximum with the radical expression using `r` and pairs it with a strict decimal enclosure for `M`. The equality between the two forms is proved in that theorem. `Pent.digits` gives the enclosure directly. Both reported axiom lists contain only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Dictionary
+
+| Paper object | Lean definition or lemma | Correspondence |
+|---|---|---|
+| Euclidean plane | `Point` in [Plane.lean](Plane.lean) | A pair of reals with the usual product topology. Euclidean lengths and orthogonality are encoded by explicit coordinate formulas. The product topology agrees with the Euclidean topology. The norm on a Mathlib product is never used to measure the side. |
+| Square | `Square`, `sideLen` in [Model.lean](Model.lean), `tile` in [Plane.lean](Plane.lean) | Center $(x,y)$ plus $i(c,-s)+j(s,c)$ for $|i|,|j|\le1$. These half-edges have equal length and zero dot product. Every square arises by choosing its center and one half-edge, with the perpendicular obtained by a positive quarter turn. The length is $2\sqrt{c^2+s^2}$. The two structures are independent. |
+| Unit regular pentagon | `unitPentagon` in [Pentagon.lean](Pentagon.lean) | Intersection of five closed half-planes at common distance $1/(2\tan(\pi/5))$ from the origin, with unit normals at angles $-90^\circ,-18^\circ,54^\circ,126^\circ,198^\circ$ from the positive horizontal, in cyclic order. Adjacent normals differ by $72^\circ$. Perpendiculars from the center bisect each edge, giving side $2R\tan(\pi/5)=1$. This coordinate description fixes the irrelevant rigid motion of the whole configuration. |
+| Five walls in (1) | `board` in [Plane.lean](Plane.lean), `board_eq` in [Pentagon.lean](Pentagon.lean) | Lean centers the pentagon at zero. Subtract $R$ from the paper's vertical coordinate. Offsets become $R,D=1/2+pR,T=H-R$. The trigonometric conversion is proved in Lean. |
+| Constants | [Constants.lean](Constants.lean) | $r=\sqrt{5-2\sqrt5}$, $p=(1-r^2)/(2r)$, $G=(3-r^2)/2$, $R=1/(2r)$, $T=GR$. `tanE` identifies $r=\tan(\pi/5)$. `M` is $(2(R+T)+r)/(2+r)$. |
+| Supports and separation | `F`, `Inside`, `Sep`, `Packed` in [Model.lean](Model.lean) | `wall` and `att` prove the bound and its attainment over `tile`. `inBoard` turns pointwise inclusion into wall inequalities. `nonemptyTile` exhibits an open subset by inverting the square coordinates. `separate` uses Mathlib's Hahn–Banach separation on disjoint open convex interiors, extends to the squares by closure, and extracts a nonzero coordinate normal. |
+| Symmetries | [Symmetry.lean](Symmetry.lean), [Upper.lean](Upper.lean) | `reflect` negates the horizontal coordinate. `turn` rotates by $-144^\circ$, preserving lengths and cycling the constraints. Swapping labels with this rotation takes a separating normal $(u,v)$ to $(u-rv,ru+v)$ up to a positive factor. `step` and `quadrant` reduce to $0\le u\le pv,\ v>0$ in at most three steps, allowing reflection on overshoot. |
+| Orientation and cost | `repAll`, [Bounds.lean](Bounds.lean), [Dual.lean](Dual.lean) | `Rep` expresses the support beyond the center as $aW_z$ and the side length as $2ah$. `lowBound` and `highBound` prove (4). `below` and `above` combine the wall inequalities. `dual` adds separation and `wedge` normalizes $v$. `upper` handles an arbitrary separator. |
+| Construction | `stack`, `fits`, `disjointStack`, `achieve` in [Optimum.lean](Optimum.lean) | `stack y w` starts $y$ above the base and has half-side $w$. The second square starts at height 1. The open vertical projection proves disjointness of interiors while allowing edge contact. |
+
+The coordinate interpretation of a square and regular pentagon is explained above. The theorem works directly with those coordinate definitions and does not require formal equivalences to a separate abstract polygon library. Uniqueness up to symmetries is a paper corollary in [§2](../proof.md). No proof in Lean depends on the Python computations. There is no large finite enumeration in the formalization.

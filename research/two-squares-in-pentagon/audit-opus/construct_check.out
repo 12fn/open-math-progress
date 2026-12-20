@@ -1,0 +1,15 @@
+pentagon closes: 0
+vertices: [(-0.50000000000000000000, 0), (0.50000000000000000000, 0), (0.80901699437494742410, 0.95105651629515357212), (0, 1.5388417685876267013), (-0.80901699437494742410, 0.95105651629515357212)]
+A corner (-0.500000000000, 0) on edge 0: min poly x
+A corner (-0.500000000000, 0) on edge 4: min poly x
+A corner (0.500000000000, 0) on edge 0: min poly x
+A corner (0.500000000000, 0) on edge 1: min poly x
+B corner (0.197628228077, 1.39525645616) on edge 2: min poly x
+B corner (-0.197628228077, 1.39525645616) on edge 3: min poly x
+containment ok: True
+interiors disjoint: A has y<=1, B has y>=1 (horizontal separator y=1)
+s = 0.395256456154985189290030080578  0<s<1: True
+sum = 1.395256456154985189290030080577579679889
+closed form M = 1.395256456154985189290030080577579679889
+independent s from roof contact: [0.395256456154985189290030080578]
+matches M-1: [((-5 + sqrt(5))*(2 + sqrt(10 - 2*sqrt(5)) + 2*sqrt(5)) + sqrt(5 - 2*sqrt(5))*(sqrt(5 - 2*sqrt(5)) + 2)*(-4*sqrt(5) - 4 + sqrt(10 - 2*sqrt(5)) + sqrt(2*sqrt(5) + 10) + sqrt(50 - 10*sqrt(5)) + sqrt(10*sqrt(5) + 50))/2 + sqrt(5 - 2*sqrt(5))*(sqrt(5 - 2*sqrt(5)) + 2)*(2 + sqrt(10 - 2*sqrt(5)) + 2*sqrt(5)))/(sqrt(5 - 2*sqrt(5))*(sqrt(5 - 2*sqrt(5)) + 2)*(2 + sqrt(2)*sqrt(5 - sqrt(5)) + 2*sqrt(5)))] 0.e-190

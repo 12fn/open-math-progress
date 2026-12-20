@@ -1,0 +1,6 @@
+starts=4000 feasible_finishes=4000 time=32s
+best = 1.3952564561560  claimed M = 1.3952564561550  diff = 1.029e-12
+best config sA,sB,thA,thB(deg): 1.000000000000327 0.39525645615568744 18.00000000000279 17.9999999999644
+frac of feasible finishes within 1e-9 of M: 0.52275
+any exceeding M+1e-9 (with viol<1e-10): 0
+top distinct local values (rounded 1e-6) and counts: [(np.float64(1.395256), np.int64(2091)), (np.float64(1.385768), np.int64(1909))]

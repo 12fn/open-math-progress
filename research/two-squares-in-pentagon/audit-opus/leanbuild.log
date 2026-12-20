@@ -1,0 +1,13 @@
+== Constants
+== Bounds
+== Model
+== Dual
+== Symmetry
+== Upper
+== Plane
+== Pentagon
+== Optimum
+'Pent.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pent.exact_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD_DONE
+exit=0

@@ -1,0 +1,28 @@
+{
+  "r_floor_18": 726542528005360885,
+  "M_floor_14": 139525645615498,
+  "gaps_floor_9": {
+    "A/zero/left": 1125035679,
+    "A/zero/negative": 432822313,
+    "A/zero/third": 446604558,
+    "A/zero/positive": 432822313,
+    "A/zero/right": 1125035679,
+    "A/third/left": 1004965308,
+    "A/third/negative": 531932241,
+    "A/third/zero": 233333333,
+    "A/third/third": 242505952,
+    "A/third/positive": 244937237,
+    "A/third/right": 1004965308,
+    "B/zero/left": 144086578,
+    "B/zero/negative": 82893147,
+    "B/zero/third": 185847686,
+    "B/zero/positive": 82893147,
+    "B/zero/right": 144086578,
+    "B/third/left": 474069743,
+    "B/third/negative": 553613990,
+    "B/third/zero": 566666666,
+    "B/third/third": 167760179,
+    "B/third/positive": 189004027,
+    "B/third/right": 474069743
+  }
+}

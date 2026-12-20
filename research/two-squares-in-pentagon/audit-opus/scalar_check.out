@@ -1,0 +1,7 @@
+min gap A = 0.000e+00 at t=0.0000 z=0.0000
+  min gap A away from (0,0) = 4.646e-04
+min gap B = 0.000e+00 at t=0.0000 z=0.0000
+  min gap B away from (0,0) = 6.993e-04
+A normal sum at t=.2: [-0.2 -1. ]
+B normal sum at t=.2: [0.2 1. ]
+p = 0.32491969623290645  p<=1/3: True  bM = 0.9766795193084897

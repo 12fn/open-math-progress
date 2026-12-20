@@ -57,6 +57,9 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **The octal game 0.33 on caterpillars (Beaudou et al., Conjecture 26): explicit caterpillars of Grundy values 12, 13 and 14**, beyond the previously reported 11. → [octal-033-caterpillars](research/octal-033-caterpillars/README.md)
 - **Heptomino L-shape panel (Sicherman's diagonal-symmetry table): a minimum of 135 tiles, down from 264**, proved minimal by exhaustive search. The board is a 33×33 square minus a 12×12 corner. → [heptomino-diagonal-l-panel](research/heptomino-diagonal-l-panel/README.md)
 - **Two squares in a unit equilateral triangle (Friedman's table): the maximum sum of sides is exactly 18 − 10√3, kernel-checked in Lean.** → [two-squares-in-triangle](research/two-squares-in-triangle/README.md)
+- **NoGo (Nowakowski, Unsolved Problems in Combinatorial Games, B12): denominators are unbounded.** Every dyadic rational p/2^e is the exact value of a legal, reachable NoGo position. → [nogo-unbounded-denominators](research/nogo-unbounded-denominators/README.md)
+- **OEIS A400009 (divisibility-poset sieve game): terms n = 66–76.** → [oeis-a400009-sieve-game](research/oeis-a400009-sieve-game/README.md)
+- **Two squares in a regular pentagon of side 1 (Friedman's table): exact optimal sum of sides, kernel-checked in Lean.** → [two-squares-in-pentagon](research/two-squares-in-pentagon/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

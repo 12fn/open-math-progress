@@ -90,6 +90,9 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [octal-033-caterpillars](octal-033-caterpillars/README.md) | Beaudou et al., arXiv:1612.05772v3, Conjecture 26 | octal games, Grundy values, caterpillars, combinatorial game theory | **Partial (values 12, 13, 14)**. Prior work: Values to 11 known (audit 2026-12-20). |
 | [heptomino-diagonal-l-panel](heptomino-diagonal-l-panel/README.md) | Sicherman, L-shape tiling, Diagonal Symmetry | polyomino tiling, heptomino, exact cover | **Solved: minimum 135 tiles (was 264)** |
 | [two-squares-in-triangle](two-squares-in-triangle/README.md) | Friedman, Squares in Triangles, n = 2 | packing, squares, triangle | **Solved: 18 − 10√3 optimal** (Lean) |
+| [nogo-unbounded-denominators](nogo-unbounded-denominators/README.md) | Nowakowski, GONC6 B12 | NoGo, game values, dyadic | **Solved: denominators unbounded** |
+| [oeis-a400009-sieve-game](oeis-a400009-sieve-game/README.md) | OEIS A400009 | Sprague-Grundy, sieve game | **Extended to n = 76** |
+| [two-squares-in-pentagon](two-squares-in-pentagon/README.md) | Friedman, Squares in Pentagons | packing, pentagon | **Solved: exact optimum** (Lean) |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
