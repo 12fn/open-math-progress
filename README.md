@@ -79,6 +79,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Hexagonal systems: the largest gap between independent domination and domination over all catacondensed systems with n hexagons is ⌊(n−1)/7⌋.** → [hexagonal-systems-domination-gap-all](research/hexagonal-systems-domination-gap-all/README.md)
 - **NoGo: the least board side for a reachable position of value exactly 2⁻ᵉ is Θ(√e),** between ⌈√(e+4)⌉ and ⌈√(53(e−1))⌉+21. → [nogo-dyadic-board-size](research/nogo-dyadic-board-size/README.md)
 - **Y hexomino: Sicherman's 280-tile diagonally symmetric L is the smallest possible.** Every smaller board is excluded with a checked LRAT proof. → [y-hexomino-diagonal-l-280](research/y-hexomino-diagonal-l-280/README.md)
+- **Ordinal scheduling: the best deterministic competitive ratio for makespan is exactly 49/34 on four machines and 73/50 on five.** → [ordinal-makespan-four-five-machines](research/ordinal-makespan-four-five-machines/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

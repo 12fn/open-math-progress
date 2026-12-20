@@ -110,6 +110,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [hexagonal-systems-domination-gap-all](hexagonal-systems-domination-gap-all/README.md) | Almalki–Kaemawichanurat 2022 | chemical graph theory | **Solved: ⌊(n−1)/7⌋ for all catacondensed** |
 | [nogo-dyadic-board-size](nogo-dyadic-board-size/README.md) | NoGo values | combinatorial games | **Solved: Θ(√e)** |
 | [y-hexomino-diagonal-l-280](y-hexomino-diagonal-l-280/README.md) | Sicherman, Tiling an L Shape | polyomino tiling | **Solved: 280 is minimal** (second machine confirmed) |
+| [ordinal-makespan-four-five-machines](ordinal-makespan-four-five-machines/README.md) | Liu–Sidney–van Vliet 1996; Epstein | scheduling, online algorithms | **Solved: 49/34 and 73/50** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
