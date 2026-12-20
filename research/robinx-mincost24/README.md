@@ -1,6 +1,8 @@
 # RobinX MinCost24 — a feasible schedule of cost 9,837
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **Schedule CONFIRMED.** An independent scorer finds cost 9,837 and rescores the previous best to 12,494. The 8,873 lower bound was not re-checked there. Mathematics only; Lean and prior work were not re-checked there.
 
 
 **Verdict.** The better-schedule alternative of shortlist item 9 is settled. The [new schedule](certificates/MinCost24.xml) costs **9,837**, an improvement of **2,657** (21.27%) over the [12,494 public schedule](sources/incumbent.xml). The [proof](proof.md) and [lower certificate](certificates/lower.dual) establish

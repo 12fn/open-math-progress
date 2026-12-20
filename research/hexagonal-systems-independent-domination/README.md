@@ -1,6 +1,8 @@
 # Conjecture 2 is false
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, including minimality.** An independent enumeration found 1, 1, 2, 5, 12, 36, 118 and 411 systems for 1–8 hexagons, with exact γ and i for each. There is no gap through 7 hexagons, and exactly four systems have one at 8, all (10, 11) on 34 vertices. The counterexample is distinguished by its number of branching hexagons. H₁, H₂ and B(8) were taken from our referee's reconstruction, not re-read from the paper's figures. The chain results and the infinite family were not re-checked. Mathematics only; Lean and prior work were not re-checked there.
 
 
 **A minimum counterexample has eight hexagons, 34 vertices, $\gamma=10$ and $i=11$.** It has one branching hexagon. The counterexample is unique at this size up to lattice symmetries. The minimum size within chains is nine.

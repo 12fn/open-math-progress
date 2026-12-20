@@ -1,6 +1,8 @@
 # Conjecture 7.1 is false
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED.** An independent agent built the 10-vertex graph from this description and checked all 1,024 subsets: connected, α = 3, forcing number 3, empty anti-core, and {2,7} the only maximal independent set below α. The minimality claim and the (n,k) characterisation were not re-checked there. Mathematics only; Lean and prior work were not re-checked there.
 
 
 **A smallest counterexample has 10 vertices.** It is connected, has an empty anti-core and satisfies \(f(G)=\alpha(G)=3\), yet has a maximal independent set of size two.

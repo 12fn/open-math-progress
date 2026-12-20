@@ -1,6 +1,8 @@
 # Independent sets on the Sierpinski gasket: the N⁻³ coefficient is 17/24, not 17/48
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED by a separate derivation (not a rigorous proof).** High-precision extrapolation gives N³(B_N − F_N) → −7/48. A separate leading-order calculation of the later stages gives +1/2, so the N⁻³ coefficient is 17/24. The recursion was checked against direct counts for N = 3, 4. The −803/960 term and the error bound were not re-checked. Mathematics only; Lean and prior work were not re-checked there.
 
 
 **DONE.** For the ordinary Sierpinski gasket at unit activity, put $N=d+1$. Write $F_N$ for the expression printed below. Taking the stage limit first, the [proof](proof.md) gives
