@@ -1,0 +1,18 @@
+# What the Lean file checks
+
+[The last hexomino under Diagonal Symmetry](https://sicherman.net/nl/6lallq.png) supplies the 280-copy upper bound. The source for this optimization is a web panel. The [related arXiv paper](https://arxiv.org/abs/2609.13641) uses the four-arm description \(P(3,1,1,0)\) of this tile. Its infinite strips differ from the finite region below.
+
+## Definitions
+
+A cell in `Panel.lean` is the bottom-left corner of a unit grid square. The board origin is its outside right-angle vertex opposite the notch. `board W w` takes every column 0 through W−1 once. For the first w columns it takes all W heights, then only w heights. Each range is half open and contains each index once. This is exactly the symmetric L of the web panel for W = 47 and w = 24.
+
+A `Copy` gives a bounding-box corner in local coordinates and three Booleans. `cells` uses a consecutive five-cell bar, with a sixth cell one row away at bar index 1 or 3. One Boolean exchanges coordinates, another chooses the side, and the third chooses the index. These eight possibilities give exactly all free orientations. The junction at the bump has straight arms of lengths 1 and 3 and perpendicular arms of lengths 1 and 0. Every contained copy has nonnegative box minima, so natural coordinates suffice. Each copy has six distinct cells. The permutation condition enforces containment, disjointness and coverage with multiplicities. No reflection constraint is imposed on a partition.
+
+## Statements
+
+* `YPanel.panel` proves existence of a list of 280 copies whose concatenated cells are a permutation of the board. `solution` was converted from the integer certificate by `python lean/write.py`. The Lean file needs no trust in this conversion. `radix_perm` proves that the recursive partitioning used for comparison preserves multiplicities. No correctness of a sorting key or uniqueness of its encoding is assumed. The length and resulting list equality use `decide +kernel`.
+* `YPanel.reduced` quantifies over all dimensions and all lists of placements. If a smaller tiling exists, the width is in `List.range 41` and the side is in `candidates w`. The weight `wt` is the sum of the two coordinate parities, equal to one minus Reid's weight. Each copy has weight 4 or 8. `rwgt` sums that weight on a rectangle with a corner at the origin. `prefix_eq` expresses inclusion-exclusion without subtraction by adding the overlap. `eligible` uses the area limit 1674, divisibility by six and the rectangle weight identity modulo four.
+* `YPanel.explicit_cases` proves by `decide +kernel` that `required`, the list of all these side lists indexed by w starting at 0, equals the displayed lists. The literals come from `verify_all.arithmetic` via `lean/write.py`. In particular the Boolean test in Lean is checked against the simplified arithmetic used by the dispatcher. The Python result can be compared to the embedded lists with `python lean/write.py --check`. The theorem `count_cases` proves the flattened list has length 418.
+* `YPanel.conditional_minimum` derives the lower bound given a hypothesis excluding the listed boards. Discharging this hypothesis uses the independently replayed finite computations described in [proof.md](../proof.md). Those searches and their correctness proofs are outside Lean. There is no unconditional Lean theorem of minimality here.
+
+Run `FC=~/lean/formal-conjectures ./run lean/leancheck` from the project root. It uses the specified toolchain and adds the checkout's package paths, including Mathlib. Lean 4.33.1 reports just `propext` for `panel`, no axioms for `explicit_cases` and `count_cases`, and `propext`, `Classical.choice`, `Quot.sound` for `reduced` and `conditional_minimum`.

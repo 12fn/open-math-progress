@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+: "${FC:?set FC to the formal-conjectures checkout}"
+export ELAN_TOOLCHAIN=$(cat "$FC/lean-toolchain")
+export LEAN_PATH=$(printf '%s:' "$FC"/.lake/packages/*/.lake/build/lib/lean)
+lean -j1 -s65536 "${1:-lean/Panel.lean}"

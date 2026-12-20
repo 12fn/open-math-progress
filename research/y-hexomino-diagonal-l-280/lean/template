@@ -1,0 +1,193 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.IntervalCases
+
+namespace YPanel
+
+abbrev Cell := Nat × Nat
+abbrev Copy := Nat × Nat × Bool × Bool × Bool
+
+def cells (c : Copy) : List Cell :=
+  let (x,y,swap,down,far) := c
+  let coord (u v : Nat) : Cell := if swap then (v,u) else (u,v)
+  let r := if down then y+1 else y
+  [coord x r, coord (x+1) r, coord (x+2) r, coord (x+3) r, coord (x+4) r,
+   coord (x + if far then 3 else 1) (if down then y else y+1)]
+
+def board (W w : Nat) : List Cell :=
+  (List.range W).flatMap (fun x =>
+    (List.range (if x < w then W else w)).map (fun y => (x,y)))
+
+def solution : List Copy :=
+  [ TILES ]
+
+def splitAtBit (k : Nat) (c : Cell) : Bool :=
+  !(c.1 * 64 + c.2).testBit k
+
+def radix : Nat → List Cell → List Cell
+  | 0, l => l
+  | k+1, l =>
+    radix k (l.filter (splitAtBit k)) ++
+    radix k (l.filter (fun c => !(splitAtBit k c)))
+
+theorem radix_perm (k : Nat) (l : List Cell) : (radix k l).Perm l := by
+  induction k generalizing l with
+  | zero => exact List.Perm.refl _
+  | succ k ih =>
+    rw [radix]
+    exact ((ih _).append (ih _)).trans (List.filter_append_perm _ _)
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 4000000
+
+theorem panel : ∃ ts : List Copy, ts.length = 280 ∧
+    (ts.flatMap cells).Perm (board 47 24) := by
+  refine ⟨solution, by decide +kernel, ?_⟩
+  have h : radix 12 (solution.flatMap cells) = board 47 24 := by decide +kernel
+  rw [← h]
+  exact (radix_perm _ _).symm
+
+#print axioms panel
+
+
+def wt (p : Cell) : ℕ := p.1 % 2 + p.2 % 2
+def weight (xs : List Cell) : ℕ := (xs.map wt).sum
+
+theorem wAppend (l r : List Cell) : weight (l ++ r) = weight l + weight r := by
+  simp [weight]
+
+theorem wPerm {l r : List Cell} (h : l.Perm r) : weight l = weight r := by
+  induction h with
+  | nil => rfl
+  | cons x h ih =>
+    simp [weight] at *
+    exact ih
+  | swap x y l => simp [weight]; omega
+  | trans _ _ h k => exact h.trans k
+
+theorem wCopy (c : Copy) : weight (cells c) % 4 = 0 := by
+  rcases c with ⟨x, y, s, d, f⟩
+  have h1 (a : ℕ) : (a+1)%2 = 1 - (a%2) := by omega
+  have hx : x % 2 = 0 ∨ x % 2 = 1 := by omega
+  have hy : y % 2 = 0 ∨ y % 2 = 1 := by omega
+  cases s <;> cases d <;> cases f <;> simp [cells, weight, wt, h1] <;>
+    rcases hx with hx|hx <;> rcases hy with hy|hy <;> simp [hx,hy]
+
+theorem allCopies (ts : List Copy) :
+    (ts.flatMap cells).length = 6 * ts.length ∧ weight (ts.flatMap cells) % 4 = 0 := by
+  induction ts with
+  | nil => decide
+  | cons c cs ih =>
+    rw [List.flatMap_cons, List.length_append, wAppend, List.length_cons, ih.1]
+    have hc : (cells c).length = 6 := rfl
+    have := wCopy c
+    omega
+
+def col (x n : ℕ) := (List.range n).map (fun y => (x,y))
+def rwgt (a b : ℕ) := (a / 2) * b + a * (b / 2)
+
+theorem colWeight (x n : ℕ) : weight (col x n) = (x%2)*n + n/2 := by
+  induction n with
+  | zero => simp [col, weight]
+  | succ n ih =>
+    have h : col x (n+1) = col x n ++ [(x,n)] := by simp [col, List.range_succ]
+    rw [h,wAppend,ih, Nat.mul_succ]
+    have e : weight [(x,n)] = x%2+n%2 := by simp [weight,wt]
+    omega
+
+theorem rwgtSucc (a b : ℕ) : rwgt (a+1) b = rwgt a b + weight (col a b) := by
+  unfold rwgt
+  have h : (a+1)/2 = a/2 + a%2 := by omega
+  rw [h,colWeight]
+  ring
+
+def prefixCols (W w n : ℕ) : List Cell :=
+  (List.range n).flatMap (fun x => col x (if x < w then W else w))
+
+theorem prefix_eq (W w n : ℕ) :
+    (prefixCols W w n).length + min n w * w = min n w * W + n*w ∧
+    weight (prefixCols W w n) + rwgt (min n w) w = rwgt (min n w) W + rwgt n w := by
+  induction n with
+  | zero => simp [prefixCols, weight, rwgt]
+  | succ n ih =>
+    have h : prefixCols W w (n+1) =
+        prefixCols W w n ++ col n (if n < w then W else w) := by
+      simp [prefixCols,List.range_succ]
+    rw [h,wAppend,List.length_append]
+    have len (x d : ℕ) : (col x d).length = d := by simp [col]
+    by_cases hn : n < w
+    · rw [min_eq_left (by omega : n ≤ w)] at ih
+      rw [if_pos hn, len, min_eq_left (by omega : n+1 ≤ w), rwgtSucc, rwgtSucc, Nat.succ_mul,
+        Nat.succ_mul]
+      omega
+    · rw [min_eq_right (by omega : w ≤ n)] at ih
+      rw [if_neg hn, len, min_eq_right (by omega : w ≤ n+1), rwgtSucc, Nat.succ_mul]
+      omega
+
+def eligible (w W : ℕ) : Bool :=
+  decide (0 < w ∧ w < W ∧ 2*w*W ≤ 1674+w*w ∧
+          (2*w*W - w*w) % 6 = 0 ∧
+          (rwgt w W + rwgt W w) % 4 = rwgt w w % 4)
+
+theorem screen {W w : ℕ} {ts : List Copy} (hw : 0 < w) (hW : w < W)
+    (hp : (ts.flatMap cells).Perm (board W w)) (hn : ts.length < 280) :
+    w ≤ 40 ∧ W ≤ 840 ∧ eligible w W = true := by
+  have h := prefix_eq W w W
+  rw [min_eq_right hW.le] at h
+  change (ts.flatMap cells).Perm (prefixCols W w W) at hp
+  rw [← hp.length_eq, ← wPerm hp] at h
+  have ha := allCopies ts
+  have he : 2*w*W = 6*ts.length + w*w := by nlinarith [h.1, ha.1]
+  have hw2 : w ≤ 40 := by
+    by_contra! hg
+    nlinarith [Nat.mul_le_mul_left w hW.le]
+  have hW2 : W ≤ 840 := by
+    have a : (w-1) + 1 = w := by omega
+    have b : (W-w) + w = W := by omega
+    have bound (x y : ℕ) : 2*(y+(x+1))+(x+1)*(x+1) ≤
+        2*(x+1)*(y+(x+1))+1 := by
+      nlinarith
+    have f := bound (w-1) (W-w)
+    rw [a,b] at f
+    omega
+  refine ⟨hw2,hW2,?_⟩
+  unfold eligible
+  rw [decide_eq_true_eq]
+  omega
+
+def candidates (w : ℕ) : List ℕ := (List.range 841).filter (eligible w)
+
+theorem reduced {W w : ℕ} {ts : List Copy} (hw : 0 < w) (hW : w < W)
+    (hp : (ts.flatMap cells).Perm (board W w)) (hn : ts.length < 280) :
+    w ∈ List.range 41 ∧ W ∈ candidates w := by
+  have h := screen hw hW hp hn
+  simp only [candidates, List.mem_filter, List.mem_range]
+  exact ⟨by omega, by omega, h.2.2⟩
+
+def required : List (List ℕ) := (List.range 41).map candidates
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 5000000
+theorem explicit_cases : required = [
+  CASES
+  ] := by decide +kernel
+
+theorem count_cases : required.flatten.length = 418 := by
+  rw [explicit_cases]
+  decide +kernel
+
+theorem conditional_minimum
+    (exclusions : ∀ w ∈ List.range 41, ∀ W ∈ candidates w, ∀ ts : List Copy,
+      ¬(ts.flatMap cells).Perm (board W w))
+    {w W : ℕ} (hw : 0 < w) (hW : w < W) (ts : List Copy)
+    (hp : (ts.flatMap cells).Perm (board W w)) : 280 ≤ ts.length := by
+  by_contra! hn
+  obtain ⟨ha,hb⟩ := reduced hw hW hp hn
+  exact exclusions w ha W hb ts hp
+
+#print axioms reduced
+#print axioms explicit_cases
+#print axioms count_cases
+#print axioms conditional_minimum
+
+end YPanel
