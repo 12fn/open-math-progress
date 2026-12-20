@@ -1,0 +1,3 @@
+(m,k)=(1,4) conjectured 12: span 11: states=194 survivors=0 -> NOT labelable for long paths | span 12: states=482 survivors=228 -> infinite path labelable
+(m,k)=(1,6) conjectured 24: span 23: states=12114 survivors=0 -> NOT labelable for long paths | span 24: states=32090 survivors=3558 -> infinite path labelable
+(m,k)=(1,7) conjectured 31: span 30: states=75184 survivors=0 -> NOT labelable for long paths | span 31: states=206944 survivors=20858 -> infinite path labelable

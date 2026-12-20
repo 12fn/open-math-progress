@@ -1,0 +1,22 @@
+d = 3 threshold = 31 polynomial = 12
+d = 4 threshold = 45 polynomial = 21
+d = 6 threshold = 73 polynomial = 45
+d = 8 threshold = 101 polynomial = 77
+d = 10 threshold = 129 polynomial = 117
+Search log complete for 1..58, both modes. Raw injections agree for 1..9.
+P27: no packing for any of the 13 choices of 12 double radii
+Required mismatches vs Conj. 6.2 through 58: [27, 29, 31, 33, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]
+Optional mismatches vs Conj. 6.2 through 58: [4, 27, 29, 31, 33, 35, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]
+Zero convention changes the optimum at [4, 40, 44, 55]
+Excluded gamma_e_35_60.out 19 n=53: evd k=29 search killed after >9 min (no verdict)
+98 gamma witnesses passed and agree with independent minima.
+Wrong conj fields (file, line, n): [('gamma_a_4_23.out', 3, 6), ('gamma_a_4_23.out', 7, 10), ('gamma_e_4_34.out', 3, 6), ('gamma_e_4_34.out', 7, 10)]
+ILP records checked: [(47, 'z'), (48, 'z'), (49, 'z'), (50, 'z'), (51, 'z'), (52, 'z')]
+Pairs: 71 valid witnesses, 62 distinct orders. UNKNOWN: [(55, 30), (57, 31), (109, 60), (113, 62), (118, 65), (120, 66)]
+Stored pairs hitting LB: [56, 58, 59, 61, 63]
+LP numerical comparisons checked from printed objective values only.
+arXiv v1 p.16 short path lists (n -> actual length): {23: 22, 24: 23, 25: 24}
+Verified 62 new mandatory-zero witnesses on 59..120.
+Mandatory-zero inequality excludes LB at [3, 16, 29, 42, 44, 57, 70, 72, 85, 98, 100, 113]
+Remaining two-value intervals for mandatory zero: [83, 94, 96, 107, 109, 111, 118, 120]
+All checks passed.

@@ -1,0 +1,8 @@
+k=3 m=2 n=11 H=15 (span<=14): OPTIMAL  time=0.0s
+k=3 m=2 n=12 H=15 (span<=14): INFEASIBLE  time=0.1s
+k=3 m=3 n=15 H=23 (span<=22): OPTIMAL  time=0.1s
+k=3 m=3 n=16 H=23 (span<=22): INFEASIBLE  time=0.4s
+k=3 m=4 n=19 H=31 (span<=30): OPTIMAL  time=1.7s
+k=3 m=4 n=20 H=31 (span<=30): INFEASIBLE  time=12.9s
+k=4 m=2 n=12 H=25 (span<=24): OPTIMAL  time=0.8s
+k=4 m=2 n=13 H=25 (span<=24): INFEASIBLE  time=3.0s

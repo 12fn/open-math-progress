@@ -1,0 +1,95 @@
+seed=2776244262, fixed interval from 2k+1 to 5000 for 16..30
+k=1 a=4 N0=8 W=4..11 words=8 letters=60 prefixes=4 sha256=4c97f639d391f13e3b0e5f5b0d83e5256f11ee09c9f9e85834fdd1a1d8cf9456
+k=2 a=5 N0=20 W=5..24 words=20 letters=290 prefixes=5 sha256=814015b4987a269e7825cc9b2b5ca90e8a8041b5c01e07c6d85b0ca825b93050
+k=3 a=7 N0=28 W=7..34 words=28 letters=574 prefixes=7 sha256=68a7a6e72898005056e16967bf2c992c871d94dd41237a09c152236b370beb4a
+k=4 a=9 N0=36 W=9..44 words=36 letters=954 prefixes=9 sha256=d4e90de255ce62787b60669bfac8380e080b1c1a954be082b39ba93c72b97188
+k=5 a=11 N0=44 W=11..54 words=44 letters=1430 prefixes=11 sha256=c34599336d34a1a193a110db763ce1dcbfc4db16dc23fe522d4fd937940938c9
+k=6 a=13 N0=52 W=13..64 words=52 letters=2002 prefixes=13 sha256=e2f7f68db92e9707762dbe041f81f95141dc20d21b70b63b8fb5b3c7ca7fd375
+k=7 a=15 N0=75 W=15..89 words=75 letters=3900 prefixes=15 sha256=7d1bdfc1de36a08219b02212854c7d8de6d4326378fc3f42e12350abf4ec5707
+k=8 a=17 N0=85 W=17..101 words=85 letters=5015 prefixes=17 sha256=b80a4fe937ec561c28cd55f580f5e83bbbf92c7cafb127048afc4c983afab657
+k=9 a=19 N0=95 W=19..113 words=95 letters=6270 prefixes=19 sha256=5058b2a475e951b96b0353db51dc4e8322aa7b7364db891b000a9d4c62933d3c
+k=10 a=21 N0=105 W=21..125 words=105 letters=7665 prefixes=21 sha256=d0d7021c74a4c9890e573b4ccdba020a98a6ff3050dc780073f69ec18bbed62b
+k=11 a=23 N0=115 W=23..137 words=115 letters=9200 prefixes=23 sha256=c72727c9724b6a71fc7d2435cf40265605e0ffc95030feb2c65fe09be12d1e75
+k=12 a=25 N0=125 W=25..149 words=125 letters=10875 prefixes=25 sha256=0f10924b9924509f499076db15e2e030a0e3635bfc502384c30361ce57fb703c
+k=13 a=27 N0=135 W=27..161 words=135 letters=12690 prefixes=27 sha256=d95eb171ac726f755c111591664334de8fda8c15367ee011c0c379669c48dc8f
+k=14 a=29 N0=145 W=29..173 words=145 letters=14645 prefixes=29 sha256=813085a1690c2f6a9c72d6451018f80746020dd83e02cc926a9a368d7caa2cc1
+k=15 a=31 N0=155 W=31..185 words=155 letters=16740 prefixes=31 sha256=c12878c30e8598b35f578f654728097a9adf628b25757e58b64db97231dd4f0b
+k=16 a=33 N0=165 W=33..197 words=165 letters=18975 prefixes=33 sha256=0bf710a389ba40175a28bd6e606c6c4b0f1b188db8cd48b06505376935df4837
+  sample k=16 small=[65, 70, 148, 37, 146, 69] boundary=[165, 196, 230, 296] large=[47430, 5291, 46571, 33903, 31447, 26872, 6352, 12113, 270447, 105667, 127593, 1811193]
+k=17 a=35 N0=175 W=35..209 words=175 letters=21350 prefixes=35 sha256=ecb4360c00ee580485a2f148b0c27107b81f72be7be0217e82505f28fe8782ba
+  sample k=17 small=[80, 108, 39, 153, 173, 68] boundary=[176, 212, 244, 317] large=[31097, 20869, 6851, 44762, 36238, 22915, 32010, 21078, 135049, 112184, 164992, 1138690]
+k=18 a=37 N0=185 W=37..221 words=185 letters=23865 prefixes=37 sha256=4572bcd1e1a6c85e13ae6d07f9e448cbf031dbbdb35874e504811d2c31628ad0
+  sample k=18 small=[104, 44, 176, 82, 182, 126] boundary=[186, 224, 260, 332] large=[11391, 14278, 10588, 15189, 23144, 36555, 13247, 29936, 104389, 288998, 237175, 1348005]
+k=19 a=39 N0=195 W=39..233 words=195 letters=26520 prefixes=39 sha256=0995139b735cdf99aa7dd9b9f808aa107a53f62ad35afc387b9c0127bcb7bc40
+  sample k=19 small=[182, 118, 136, 163, 181, 90] boundary=[197, 234, 272, 352] large=[18025, 18984, 44944, 23412, 22006, 19786, 43086, 44455, 129162, 210094, 130385, 1005265]
+k=20 a=41 N0=205 W=41..245 words=205 letters=29315 prefixes=41 sha256=de01c16ddf3b789b6ba2bfae2b6da1ef5766ec9b10a3edc5211048278ea8749b
+  sample k=20 small=[182, 99, 96, 178, 150, 142] boundary=[207, 244, 286, 369] large=[43594, 31415, 30647, 47339, 16297, 25451, 34309, 17052, 155172, 118763, 276254, 1138040]
+k=21 a=43 N0=215 W=43..257 words=215 letters=32250 prefixes=43 sha256=80ba7bc97d8c225926b78180bcb2d0de2ec48a6430d4a25cf387f501346a1b54
+  sample k=21 small=[174, 84, 131, 69, 140, 110] boundary=[213, 257, 300, 387] large=[5196, 44805, 22106, 46468, 34035, 15146, 11369, 20751, 136582, 105244, 148236, 1252070]
+k=22 a=45 N0=225 W=45..269 words=225 letters=35325 prefixes=45 sha256=f35d327af50084d2b20b6831578049f8ce5b822459a53ceadc4c952449746bc9
+  sample k=22 small=[50, 123, 49, 167, 179, 162] boundary=[227, 270, 317, 406] large=[15184, 31488, 33599, 24963, 44523, 17855, 12240, 43856, 173960, 185554, 277366, 1081802]
+k=23 a=47 N0=235 W=47..281 words=235 letters=38540 prefixes=47 sha256=5eaa217ff5a34114a326a4fd6ba93c681dd3dd3d0295fd12a88f19df14a62a88
+  sample k=23 small=[175, 183, 203, 96, 143, 163] boundary=[233, 283, 327, 423] large=[28379, 12674, 38910, 39739, 28071, 23527, 33322, 24256, 195407, 258203, 101259, 1061861]
+k=24 a=49 N0=245 W=49..293 words=245 letters=41895 prefixes=49 sha256=b5a7fb12de4de9eb7c02cb6ad1f8037cae71951a83cc39ce63d3cab46ee3396a
+  sample k=24 small=[141, 122, 64, 227, 80, 123] boundary=[243, 293, 343, 443] large=[15132, 33407, 43334, 27021, 21788, 17741, 7262, 37028, 272327, 164941, 233724, 1356399]
+k=25 a=51 N0=255 W=51..305 words=255 letters=45390 prefixes=51 sha256=cfffb17042e0cf00dbe2b47ecdda9785802b85430f6bcd1bd168128773ddc583
+  sample k=25 small=[241, 204, 97, 254, 198, 181] boundary=[255, 304, 358, 461] large=[20349, 27224, 32478, 43929, 29062, 49413, 15277, 17721, 132823, 289962, 151813, 1027082]
+k=26 a=53 N0=265 W=53..317 words=265 letters=49025 prefixes=53 sha256=6ed193a15b6ff3c974b95ee412fc1241d8291bb9cc0cd9abea37983d8603b984
+  sample k=26 small=[73, 167, 177, 109, 102, 169] boundary=[266, 317, 371, 479] large=[20194, 18577, 10314, 42337, 12921, 9252, 34731, 10837, 115249, 197072, 297467, 1010287]
+k=27 a=55 N0=275 W=55..329 words=275 letters=52800 prefixes=55 sha256=8e39a6f01288f1f4e3b1afb81c1870c61446954fa4c509ae1026a7f0097eb520
+  sample k=27 small=[206, 199, 187, 188, 81, 224] boundary=[275, 332, 383, 496] large=[40853, 20482, 38082, 23690, 23090, 27548, 38812, 6266, 141744, 150146, 209427, 1396802]
+k=28 a=57 N0=285 W=57..341 words=285 letters=56715 prefixes=57 sha256=626f3543d870f02beb80e2a842f7856d19c680f673cc2190a7ef40b105678f87
+  sample k=28 small=[113, 97, 175, 205, 87, 80] boundary=[286, 340, 400, 512] large=[36374, 30355, 42246, 40278, 45822, 36068, 46239, 48734, 207253, 207495, 110247, 1504695]
+k=29 a=59 N0=295 W=59..353 words=295 letters=60770 prefixes=59 sha256=d5ec205977c0b03859ee4528f3eb8b9d2e5390b92c4b76483a21dabcdb177c67
+  sample k=29 small=[224, 67, 187, 204, 211, 167] boundary=[293, 352, 412, 531] large=[17401, 12167, 6297, 25536, 7771, 47800, 21562, 27720, 243494, 290044, 238765, 1949398]
+k=30 a=61 N0=305 W=61..365 words=305 letters=64965 prefixes=61 sha256=57151d6037d75796d2b57214633937374b4962c699fbd28d20edb586d557e120
+  sample k=30 small=[83, 102, 287, 101, 242, 165] boundary=[305, 367, 429, 550] large=[21876, 9541, 20850, 21845, 35968, 9263, 13348, 30475, 225981, 156293, 149846, 1200808]
+PASS {'all_words': 4748, 'all_letters': 690010, 'words': 3525, 'letters': 597700, 'prefixes': 705, 'windows': 1642125, 'both_seams': 197070, 'mixed': 137020, 'sample_graphs': 74490, 'sample_edges': 654967347, 'sample_centres_and_pairs': 1309934694} max_n 1949398
+PASS k=1..12 Lean literals and theorem headers, words 788
+PASS REPORT k=2 W5 and W20..W24
+REJECT duplicate JSON key -> duplicate | a
+REJECT k=17 -> k | (16, 17)
+REJECT N0=127 -> bounds | (16, 33, 127)
+REJECT a=32 -> bounds | (16, 32, 165)
+REJECT a=33.0 -> integer | 16
+REJECT remove W33 -> count | 16
+REJECT remove W164 -> count | 16
+REJECT remove W165 -> count | 16
+REJECT remove W197 -> count | 16
+REJECT noncanonical key -> index | (16, 197)
+REJECT short W197 -> length | (16, 197)
+REJECT long letter -> triple | (16, 33, 0)
+REJECT colour -1 -> palette | (16, 34, 0, [-1, 4, 0])
+REJECT colour 5 -> palette | (16, 34, 0, [5, 4, 0])
+REJECT colour True -> palette | (16, 34, 0, [True, 4, 0])
+REJECT colour 0.0 -> palette | (16, 34, 0, [0.0, 4, 0])
+REJECT R128 just after required prefix -> path | (16, 166, 'path u129-u128-u127-v127-v111 (0, 4, 0, 4)')
+REJECT inner C4 only -> cycle | (16, 64, 'cycle v36-v20-v4-v52-v36 (0, 4, 0, 4)')
+REJECT equal rim edges across zero -> improper | (16, 33, 'improper u1-u0-u32 (4, 4)')
+REJECT W167[30][0]=0 -> prefix | (16, 167, 30)
+  bypass prefix W167 BA n=200 -> path v198-v14-v30-u30-u31 (1, 0, 1, 0)
+  bypass prefix W167 AB n=200 -> path v31-v47-v63-u63-u64 (1, 0, 1, 0)
+REJECT W171[1][1]=4 -> prefix | (16, 171, 1)
+  bypass prefix W171 BA n=204 -> improper u1-v1-v189 (4, 4)
+  bypass prefix W171 AB n=204 -> improper v18-v34-u34 (4, 4)
+REJECT W178[127][0]=1 -> prefix | (16, 178, 127)
+  bypass prefix W178 BA n=211 -> valid
+  bypass prefix W178 AB n=211 -> valid
+ACCEPT simultaneous permutation of the palette
+GP(3,1) after fixing outer triangle to 0,1,2 {'improper': 15264, 'path': 287, 'path+cycle': 54, 'cycle': 20} valid=0
+k=16 single changes=227700 {'improper': 187899, 'path': 39362, 'valid': 380, 'path+cycle': 14, 'cycle': 2, 'prefix': 43}
+k=17 single changes=256200 {'improper': 211750, 'path': 44021, 'valid': 381, 'path+cycle': 18, 'cycle': 2, 'prefix': 28}
+k=18 single changes=286380 {'improper': 237780, 'path': 48148, 'valid': 398, 'path+cycle': 16, 'cycle': 2, 'prefix': 36}
+k=19 single changes=318240 {'improper': 264489, 'path': 53139, 'valid': 496, 'path+cycle': 16, 'cycle': 2, 'prefix': 98}
+k=20 single changes=351780 {'path': 61076, 'improper': 290125, 'valid': 543, 'path+cycle': 18, 'cycle': 2, 'prefix': 16}
+k=21 single changes=387000 {'improper': 320057, 'path': 66265, 'prefix': 142, 'valid': 512, 'path+cycle': 21, 'cycle': 3}
+k=22 single changes=423900 {'improper': 353206, 'path': 69980, 'valid': 660, 'path+cycle': 20, 'cycle': 2, 'prefix': 32}
+k=23 single changes=462480 {'improper': 383127, 'path': 78527, 'valid': 705, 'path+cycle': 20, 'cycle': 2, 'prefix': 99}
+k=24 single changes=502740 {'improper': 415561, 'path': 86266, 'valid': 829, 'path+cycle': 23, 'cycle': 3, 'prefix': 58}
+k=25 single changes=544680 {'improper': 450143, 'path': 93551, 'prefix': 249, 'valid': 715, 'path+cycle': 20, 'cycle': 2}
+k=26 single changes=588300 {'improper': 489124, 'path': 98140, 'valid': 954, 'path+cycle': 22, 'cycle': 2, 'prefix': 58}
+k=27 single changes=633600 {'improper': 524377, 'path': 108156, 'valid': 965, 'path+cycle': 26, 'cycle': 2, 'prefix': 74}
+k=28 single changes=680580 {'improper': 564417, 'path': 114958, 'valid': 1084, 'path+cycle': 24, 'cycle': 2, 'prefix': 95}
+k=29 single changes=729240 {'improper': 604108, 'path': 123784, 'prefix': 280, 'valid': 1036, 'path+cycle': 28, 'cycle': 4}
+k=30 single changes=779580 {'improper': 652502, 'path': 125802, 'valid': 1204, 'path+cycle': 26, 'cycle': 4, 'prefix': 42}
+PASS single changes=7172400 {'improper': 5948665, 'path': 1211175, 'valid': 10862, 'path+cycle': 312, 'cycle': 36, 'prefix': 1350} graph/lift disagreements=0

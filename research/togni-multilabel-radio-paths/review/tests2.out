@@ -1,0 +1,6 @@
+k=4 H=16 cols=140 states=50611 edges=417944
+  cycle with mean > P/Q for P/Q=33/26: NO (potential converged, 26 its)
+exit 0
+k=4 H=17 cols=185 states=94537 edges=883561
+  cycle with mean > P/Q for P/Q=35/26: NO (potential converged, 29 its)
+exit 0

@@ -1,5 +1,7 @@
 # Full capacity of the m×n chessboard (Chatham's open problem)
 
+**Standalone repo with paper draft:** https://github.com/12fn/chatham-chessboard-capacity
+
 **Source.**
 - D. Chatham, "How many mutually non-attacking, non-knight pieces can we place on an m × n chessboard?", *Recreational Mathematics Magazine* 13(22) (2026) 21–30, DOI 10.2478/rmm-2026-0002. Open problem 1.
 - The underlying problem was posed in D. Chatham, Recreational Mathematics Magazine (2024), as "still open".

@@ -1,0 +1,7 @@
+k 6 R 19 p/q 131/8 weights cert [25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 24, 21, 16, 9, 4, 1] geom ['25', '25', '25', '25', '25', '25', '25', '25', '25', '25', '25', '25', '25', '24', '21', '16', '9', '4', '1'] match True
+valid k-windows: 224509 cert states: 224509 equal sets: True
+(k+1)-windows: 1118097 violations: 0 Phi 437 wmax 71 C_b 3059/8 omega 21/8
+ need omega > r-1/2: True
+  m=2: E=3467/4  contradiction for n > 3467 i.e. n >= 3468
+  m=3: E=4067/4  contradiction for n > 4067 i.e. n >= 4068
+  m=10: E=8267/4  contradiction for n > 8267 i.e. n >= 8268

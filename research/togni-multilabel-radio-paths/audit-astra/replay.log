@@ -1,0 +1,21 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+578761e8abaca497d312d9727ae7ef765c2d33eef9272af689310f2b85bd97ce  audit-astra/../lean/RadioBase.lean
+exit 0, seconds 1.44, peak RSS 435276 KiB
+cf1208ed86e9a0d050326f7ed335d8ac41241e78f1fd57368a9a0e2b16bde137  audit-astra/../lean/Radio6Parts.lean
+exit 0, seconds 832.44, peak RSS 4816752 KiB
+dd680a79acf9659d153d60a6c91f4857251635751e1556575ba1eae6ea963e88  audit-astra/../lean/RadioPath.lean
+'RadioPath.radio3_lower' depends on axioms: [propext, Quot.sound]
+'RadioPath.radio4_lower' depends on axioms: [propext, Quot.sound]
+'RadioPath.radio5_lower' depends on axioms: [propext, Quot.sound]
+'RadioPath.radio6_lower' depends on axioms: [propext, Quot.sound]
+exit 0, seconds 20.42, peak RSS 3290352 KiB
+621405ad87f2c280711cfd177db0fdda3ca3ab87a8173fc59c0b32e831163958  audit-astra/../lean/K3Cert.lean
+'K3Cert.potential' depends on axioms: [propext]
+'K3Cert.phi_range' does not depend on any axioms
+'K3Cert.wt_le' does not depend on any axioms
+'K3Cert.tight_lat' depends on axioms: [propext, Quot.sound]
+'K3Cert.tight_rank' depends on axioms: [propext]
+'K3Cert.tight_after' depends on axioms: [propext]
+'K3Cert.after_not_lat' depends on axioms: [propext]
+'K3Cert.count_states' does not depend on any axioms
+exit 0, seconds 9.18, peak RSS 1430652 KiB

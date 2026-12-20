@@ -1,0 +1,6 @@
+k=3 numerical table PASS (23 states, 51 boards)
+k=4 m=2 n=12 H=25 fully covered interior Bot slices x=[7]
+k=4 PASS 27 prefixes, E(m=2)=215, residue minima [5, 3, 2, 6], first full construction span n=6
+k=6 m=2 n=30 H=49 fully covered interior Bot slices x=[10, 23]
+  If q=-1 allowed, false exclusion at 30*33>954
+k=6 PASS 75 prefixes, E(m=2)=3467/4, residue minima [7, 11, 4, 3, 10, 8], first full construction span n=8

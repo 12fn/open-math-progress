@@ -1,0 +1,37 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+StarGP.lean with import Mathlib replaced by
+import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Ring.Periodic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+audit-astra/.lean.FeqG0kmP/StarGP.lean:283:25: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+audit-astra/.lean.FeqG0kmP/StarGP.lean:299:25: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+audit-astra/.lean.FeqG0kmP/StarGP.lean:460:44: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'StarGP.star_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGP.Good0.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGP.small_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGP.glue_window' depends on axioms: [propext, Quot.sound]
+'StarGP.glue_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking audit supplement for the order decomposition
+'audit_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Sanity.lean
+Replaying CertK1.lean
+'StarGP.star_GP_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGP.star_GP_1_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CertK2.lean
+'StarGP.star_GP_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarGP.star_GP_2_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS generic proof, audit supplement, Sanity and k=1,2 under reduced imports

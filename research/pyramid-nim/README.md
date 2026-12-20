@@ -1,5 +1,7 @@
 # Pyramid Nim: all three conjectures of Curran–Gray–Locke–Low are false
 
+**Standalone repo with paper draft:** https://github.com/12fn/pyramid-nim-conjectures
+
 **Source.** S. J. Curran, D. Gray, S. C. Locke, R. M. Low, "Pyramid Nim", *INTEGERS* 22 (2022) #G2, Conjectures 1, 2 and 3,
 and Theorem 6, which is conditional on Conjectures 2 and 3.
 

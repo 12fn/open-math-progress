@@ -1,0 +1,4 @@
+k=1: mutants 720, accepted 3, M1/M2 disagreements 0
+k=2: mutants 792, accepted 0, M1/M2 disagreements 0
+k=3: mutants 708, accepted 2, M1/M2 disagreements 0
+k=5: mutants 336, accepted 1, M1/M2 disagreements 0

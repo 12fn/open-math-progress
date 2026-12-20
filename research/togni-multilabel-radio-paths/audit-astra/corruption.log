@@ -1,0 +1,40 @@
+4 wrong k REJECT wrong dimensions
+4 wrong R REJECT wrong dimensions
+4 q=0 REJECT denominator
+4 negative q REJECT denominator
+4 weaken p REJECT different p,q from claim
+4 alter last weight REJECT weights disagree with cells
+4 trailing junk REJECT record count
+4 bad integer REJECT non-decimal field
+4 extra field REJECT state arity
+4 out-of-range mask REJECT mask out of range
+4 duplicate with adjusted count REJECT duplicate state
+4 delete first with adjusted count REJECT missing valid state on board 0x0
+4 same-column distance k REJECT extraneous state
+4 adjacent columns L1=k REJECT extraneous state
+4 strengthen p REJECT negative slack -1 on board 0x400100080021
+4 empty potential +1 REJECT negative slack -1 on board 0x10000000000
+4 tight successor -1 REJECT negative slack -1 on board 0x10000000042
+4 last record high REJECT negative slack -995 on board 0x100080021
+4 reverse and translate ACCEPT 4680
+k=4 passed 19 tests
+6 wrong k REJECT wrong dimensions
+6 wrong R REJECT wrong dimensions
+6 q=0 REJECT denominator
+6 negative q REJECT denominator
+6 weaken p REJECT different p,q from claim
+6 alter last weight REJECT weights disagree with cells
+6 trailing junk REJECT record count
+6 bad integer REJECT non-decimal field
+6 extra field REJECT state arity
+6 out-of-range mask REJECT mask out of range
+6 duplicate with adjusted count REJECT duplicate state
+6 delete first with adjusted count REJECT missing valid state on board 0x0
+6 same-column distance k REJECT extraneous state
+6 adjacent columns L1=k REJECT extraneous state
+6 strengthen p REJECT negative slack -1 on board 0x4088000000000000004081
+6 empty potential +1 REJECT negative slack -1 on board 0x40000000000000000000000000000
+6 tight successor -1 REJECT negative slack -1 on board 0x40000000000000000000000008102
+6 last record high REJECT negative slack -1000 on board 0x4088000000000000004081
+6 reverse and translate ACCEPT 1118097
+k=6 passed 19 tests

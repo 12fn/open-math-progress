@@ -1,0 +1,36 @@
+random colourings: agree 3000 disagree 0 accepted 0
+GP(3,1) 5 colours: UNSAT
+GP(3,1) 6 colours: SAT
+GP(4,1): 4col SAT (ZS expect SAT); 5col SAT
+GP(5,1): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(6,1): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(7,1): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(8,1): 4col SAT (ZS expect SAT); 5col SAT
+GP(9,1): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(10,1): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(11,1): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(12,1): 4col SAT (ZS expect SAT); 5col SAT
+GP(13,1): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(5,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(6,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(7,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(8,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(9,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(10,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(11,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(12,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(13,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(14,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(15,2): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(7,3): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(8,3): 4col SAT (ZS expect SAT); 5col SAT
+GP(9,3): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(10,3): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(11,3): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(12,3): 4col SAT (ZS expect SAT); 5col SAT
+GP(13,3): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(14,3): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(15,3): 4col UNSAT (ZS expect UNSAT); 5col SAT
+GP(16,3): 4col SAT (ZS expect SAT); 5col SAT
+GP(17,3): 4col UNSAT (ZS expect UNSAT); 5col SAT
+mismatches []

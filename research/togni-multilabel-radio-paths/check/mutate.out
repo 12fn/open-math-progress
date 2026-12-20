@@ -1,0 +1,25 @@
+<path>
+   p-1                tested   1  rejected by both   1  checker disagreements 0
+   weight+1           tested   4  rejected by both   4  checker disagreements 0
+   state deleted      tested   5  rejected by both   5  checker disagreements 0
+   mask bit flipped   tested   5  rejected by both   5  checker disagreements 0
+   phi+1              tested  23  rejected by both  22  checker disagreements 0
+   phi-1              tested  23  rejected by both  14  checker disagreements 0
+   phi+1000           tested  23  rejected by both  23  checker disagreements 0
+<path>
+   p-1                tested   1  rejected by both   1  checker disagreements 0
+   weight+1           tested   4  rejected by both   4  checker disagreements 0
+   state deleted      tested   5  rejected by both   5  checker disagreements 0
+   mask bit flipped   tested   5  rejected by both   5  checker disagreements 0
+   phi+1              tested  17  rejected by both  14  checker disagreements 0
+   phi-1              tested  17  rejected by both   9  checker disagreements 0
+   phi+1000           tested  17  rejected by both  17  checker disagreements 0
+<path>
+   p-1                tested   1  rejected by both   1  checker disagreements 0
+   weight+1           tested  10  rejected by both  10  checker disagreements 0
+   state deleted      tested   5  rejected by both   5  checker disagreements 0
+   mask bit flipped   tested   5  rejected by both   5  checker disagreements 0
+   phi+1              tested  40  rejected by both  30  checker disagreements 0
+   phi-1              tested  40  rejected by both  30  checker disagreements 0
+   phi+1000           tested  40  rejected by both  40  checker disagreements 0
+ALL MUTATION CHECKS CONSISTENT

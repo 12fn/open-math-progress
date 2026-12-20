@@ -1,0 +1,9 @@
+n=27 status=0 LP=12.1029 LP/n=0.44825 moment g=12 (2sqrt3-3)n=12.531 0s
+n=29 status=0 LP=13.0505 LP/n=0.45002 moment g=13 (2sqrt3-3)n=13.459 0s
+n=42 status=0 LP=19.0779 LP/n=0.45423 moment g=19 (2sqrt3-3)n=19.492 0s
+n=44 status=0 LP=20.0182 LP/n=0.45496 moment g=20 (2sqrt3-3)n=20.420 0s
+n=60 status=0 LP=27.4312 LP/n=0.45719 moment g=27 (2sqrt3-3)n=27.846 0s
+n=80 status=0 LP=36.7169 LP/n=0.45896 moment g=36 (2sqrt3-3)n=37.128 0s
+n=100 status=0 LP=46.0084 LP/n=0.46008 moment g=46 (2sqrt3-3)n=46.410 0s
+n=120 status=0 LP=55.2841 LP/n=0.46070 moment g=55 (2sqrt3-3)n=55.692 0s
+n=150 status=0 LP=69.2087 LP/n=0.46139 moment g=69 (2sqrt3-3)n=69.615 0s

@@ -1,0 +1,7 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+5c8a4d6ded111ebe10c6e5bd6a0535b7fbc9edf5b14dd796cf1e25b133ff266e  ../lean/MomentBound.lean
+'MellaPasotti.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MellaPasotti.card_gt_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MellaPasotti.conjecture_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MellaPasotti.conjecture_fails_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+peak RSS 5581972 KiB, elapsed 10.39 s, status 0

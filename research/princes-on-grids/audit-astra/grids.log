@@ -1,0 +1,72 @@
+PROOF.md 9a1782ef63054e62f2464ccea48a33adea72020749a09a1e95d0813535f71a5f
+base.txt 9981fd0c08ddd512bd271b9eaacdc826761ab35d0d3ca8dc3cde1a5f1f87581d
+BASE 3 2 labels=3 max=3 D=3 min_hits=1
+BASE 5 2 labels=4 max=4 D=5 min_hits=1
+BASE 3 3 labels=4 max=4 D=4 min_hits=1
+BASE 4 3 labels=5 max=5 D=5 min_hits=1
+BASE 5 3 labels=6 max=6 D=6 min_hits=1
+BASE 6 3 labels=7 max=7 D=7 min_hits=1
+BASE 7 3 labels=8 max=8 D=8 min_hits=1
+BASE 4 4 labels=6 max=6 D=6 min_hits=1
+BASE 6 4 labels=8 max=8 D=8 min_hits=1
+BASE 5 5 labels=8 max=8 D=8 min_hits=1
+BASE 6 5 labels=8 max=9 D=9 min_hits=1
+BASE 6 6 labels=10 max=10 D=10 min_hits=1
+BASE 8 7 labels=11 max=11 D=13 min_hits=1
+BASE 8 8 labels=13 max=13 D=14 min_hits=1
+BASE 10 9 labels=17 max=17 D=17 min_hits=1
+BASE 10 10 labels=18 max=18 D=18 min_hits=1
+RAW FAIL 2 2 ['duplicate center', 'duplicate label', 'label range'] holes=[]
+RAW FAIL 3 2 ['duplicate label'] holes=[]
+RAW FAIL 3 3 ['duplicate label'] holes=[]
+RAW FAIL 4 2 ['duplicate center', 'duplicate label'] holes=[]
+RAW FAIL 4 3 ['duplicate center', 'duplicate label', 'label range'] holes=[]
+RAW FAIL 4 4 ['duplicate label'] holes=[]
+RAW FAIL 5 2 ['duplicate label'] holes=[]
+RAW FAIL 5 3 ['duplicate label'] holes=[]
+RAW FAIL 5 5 ['duplicate label'] holes=[]
+RAW FAIL 6 3 ['duplicate center', 'duplicate label'] holes=[]
+RAW FAIL 6 4 ['duplicate label'] holes=[]
+RAW FAIL 6 5 ['duplicate label'] holes=[]
+RAW FAIL 6 6 ['duplicate label'] holes=[]
+RAW FAIL 7 3 ['duplicate label'] holes=[]
+RAW FAIL 8 7 ['duplicate label'] holes=[]
+RAW FAIL 8 8 ['duplicate label'] holes=[]
+RAW FAIL 10 9 ['duplicate label'] holes=[]
+RAW FAIL 10 10 ['duplicate label'] holes=[]
+Through N=60 {'finite': 58, 'valid': 1768, 'targets': 1709513, 'boundary': 212388, 'labelled': 82667, 'I': 1513, 'II': 199} raw failures 18
+LARGE PASS 1024 1024 labels=1538 max=2046 D=2046
+LARGE PASS 1025 1024 labels=1537 max=2047 D=2047
+LARGE PASS 1026 1024 labels=1538 max=2048 D=2048
+LARGE PASS 1027 1024 labels=1539 max=2049 D=2049
+LARGE PASS 1028 1024 labels=1539 max=1539 D=2050
+LARGE PASS 1029 1024 labels=1539 max=1539 D=2051
+LARGE PASS 1023 1023 labels=1535 max=2044 D=2044
+LARGE PASS 1024 1023 labels=1537 max=2045 D=2045
+LARGE PASS 1025 1023 labels=1537 max=2046 D=2046
+LARGE PASS 1026 1023 labels=1538 max=2047 D=2047
+LARGE PASS 1027 1023 labels=1538 max=2048 D=2048
+LARGE PASS 1028 1023 labels=1539 max=1539 D=2049
+LARGE PASS 1029 1023 labels=1539 max=1539 D=2050
+LARGE PASS 1026 1026 labels=1541 max=2050 D=2050
+LARGE PASS 1027 1026 labels=1540 max=2051 D=2051
+LARGE PASS 1028 1026 labels=1541 max=2052 D=2052
+LARGE PASS 1029 1026 labels=1542 max=2053 D=2053
+LARGE PASS 1030 1026 labels=1542 max=1542 D=2054
+LARGE PASS 1031 1026 labels=1542 max=1542 D=2055
+LARGE PASS 1025 1025 labels=1539 max=2048 D=2048
+LARGE PASS 1026 1025 labels=1539 max=2048 D=2049
+LARGE PASS 1027 1025 labels=1539 max=2049 D=2050
+LARGE PASS 1028 1025 labels=1540 max=2051 D=2051
+LARGE PASS 1029 1025 labels=1540 max=1541 D=2052
+LARGE PASS 1030 1025 labels=1541 max=1541 D=2053
+LARGE PASS 1031 1025 labels=1542 max=1542 D=2054
+LARGE PASS 4096 4096 labels=6146 max=8190 D=8190
+LARGE PASS 4095 4095 labels=6143 max=8188 D=8188
+LARGE PASS 8193 4097 labels=9218 max=9219 D=12288
+LARGE PASS 5003 1001 labels=4503 max=4503 D=6002
+LARGE PASS 65535 17 labels=49164 max=49164 D=65550
+LARGE PASS 100000 3 labels=75003 max=75003 D=100001
+LARGE PASS 100003 2 labels=75003 max=75003 D=100003
+Large sizes=33 targets=101096414
+Construction checks passed.

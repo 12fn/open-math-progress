@@ -1,0 +1,54 @@
+k=3 H=23 cols=680 states=2684 edges=914
+  longest feasible path: n = 15  => infeasible for n >= 16
+k=3 H=31 cols=7315 states=32940 edges=7878
+  longest feasible path: n = 19  => infeasible for n >= 20
+k=4 H=25 cols=210 states=25036 edges=5078
+  longest feasible path: n = 12  => infeasible for n >= 13
+k=4 H=26 cols=231 states=89562 edges=46942
+  infinite walks exist (feasible for all n)
+k=6 H=24 cols=24 states=12114 edges=9460
+  longest feasible path: n = 24  => infeasible for n >= 25
+k=6 H=25 cols=25 states=32090 edges=36054
+  infinite walks exist (feasible for all n)
+--- Theorem A strong form: nonempty columns, density m impossible
+k=3 H=7 cols=13 states=18 edges=14
+  cycle with mean > P/Q for P/Q=1/1: NO (potential converged, 1 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=1/1: NO (potential converged, 5 its)
+k=3 H=7 cols=14 states=158 edges=579
+  cycle with mean > P/Q for P/Q=1/1: NO (potential converged, 3 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=1/1: YES/not converged (25283 its)
+k=3 H=15 cols=180 states=14194 edges=127282
+  cycle with mean > P/Q for P/Q=2/1: NO (potential converged, 3 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=2/1: NO (potential converged, 14 its)
+k=3 H=15 cols=181 states=25717 edges=364881
+  cycle with mean > P/Q for P/Q=2/1: NO (potential converged, 14 its)
+Terminated
+--- k=3 area bound density <= (H+1)/8
+k=3 H=8 cols=19 states=299 edges=1299
+  cycle with mean > P/Q for P/Q=9/8: NO (potential converged, 9 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=9/8: NO (potential converged, 9 its)
+k=3 H=9 cols=26 states=566 edges=2909
+  cycle with mean > P/Q for P/Q=10/8: NO (potential converged, 5 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=10/8: YES/not converged (200001 its)
+k=3 H=10 cols=36 states=1068 edges=6503
+  cycle with mean > P/Q for P/Q=11/8: NO (potential converged, 11 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=11/8: NO (potential converged, 11 its)
+k=3 H=11 cols=50 states=2018 edges=14549
+  cycle with mean > P/Q for P/Q=12/8: NO (potential converged, 10 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=12/8: YES/not converged (200001 its)
+k=3 H=12 cols=69 states=3813 edges=32561
+  cycle with mean > P/Q for P/Q=13/8: NO (potential converged, 13 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=13/8: NO (potential converged, 13 its)
+--- k=2 bound (H+2/3)/5 for H>=6
+k=2 H=6 cols=13 states=57 edges=259
+  cycle with mean > P/Q for P/Q=20/15: NO (potential converged, 3 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=20/15: NO (potential converged, 5 its)
+k=2 H=7 cols=19 states=105 edges=605
+  cycle with mean > P/Q for P/Q=23/15: NO (potential converged, 3 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=23/15: NO (potential converged, 3 its)
+k=2 H=8 cols=28 states=193 edges=1410
+  cycle with mean > P/Q for P/Q=26/15: NO (potential converged, 3 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=26/15: NO (potential converged, 3 its)
+k=2 H=9 cols=41 states=355 edges=3289
+  cycle with mean > P/Q for P/Q=29/15: NO (potential converged, 5 its)
+  cycle with mean >= P/Q (scaled eps) for P/Q=29/15: NO (potential converged, 5 its)

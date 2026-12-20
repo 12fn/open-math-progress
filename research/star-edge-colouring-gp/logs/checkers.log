@@ -1,0 +1,60 @@
+check1 k=1 a=4 N0=8 (C1,C2,C3 up to n=600): OK
+check2 k=1 a=4 N0=8 (C1,C2,C3): OK
+check1 k=2 a=5 N0=20 (C1,C2,C3 up to n=600): OK
+check2 k=2 a=5 N0=20 (C1,C2,C3): OK
+check1 k=3 a=7 N0=28 (C1,C2,C3 up to n=600): OK
+check2 k=3 a=7 N0=28 (C1,C2,C3): OK
+check1 k=4 a=9 N0=36 (C1,C2,C3 up to n=600): OK
+check2 k=4 a=9 N0=36 (C1,C2,C3): OK
+check1 k=5 a=11 N0=44 (C1,C2,C3 up to n=600): OK
+check2 k=5 a=11 N0=44 (C1,C2,C3): OK
+check1 k=6 a=13 N0=52 (C1,C2,C3 up to n=600): OK
+check2 k=6 a=13 N0=52 (C1,C2,C3): OK
+check1 k=7 a=15 N0=75 (C1,C2,C3 up to n=600): OK
+check2 k=7 a=15 N0=75 (C1,C2,C3): OK
+check1 k=8 a=17 N0=85 (C1,C2,C3 up to n=600): OK
+check2 k=8 a=17 N0=85 (C1,C2,C3): OK
+check1 k=9 a=19 N0=95 (C1,C2,C3 up to n=600): OK
+check2 k=9 a=19 N0=95 (C1,C2,C3): OK
+check1 k=10 a=21 N0=105 (C1,C2,C3 up to n=600): OK
+check2 k=10 a=21 N0=105 (C1,C2,C3): OK
+check1 k=11 a=23 N0=115 (C1,C2,C3 up to n=600): OK
+check2 k=11 a=23 N0=115 (C1,C2,C3): OK
+check1 k=12 a=25 N0=125 (C1,C2,C3 up to n=600): OK
+check2 k=12 a=25 N0=125 (C1,C2,C3): OK
+check1 k=13 a=27 N0=135 (C1,C2,C3 up to n=600): OK
+check2 k=13 a=27 N0=135 (C1,C2,C3): OK
+check1 k=14 a=29 N0=145 (C1,C2,C3 up to n=600): OK
+check2 k=14 a=29 N0=145 (C1,C2,C3): OK
+check1 k=15 a=31 N0=155 (C1,C2,C3 up to n=600): OK
+check2 k=15 a=31 N0=155 (C1,C2,C3): OK
+check1 k=16 a=33 N0=165 (C1,C2,C3 up to n=600): OK
+check2 k=16 a=33 N0=165 (C1,C2,C3): OK
+check1 k=17 a=35 N0=175 (C1,C2,C3 up to n=600): OK
+check2 k=17 a=35 N0=175 (C1,C2,C3): OK
+check1 k=18 a=37 N0=185 (C1,C2,C3 up to n=600): OK
+check2 k=18 a=37 N0=185 (C1,C2,C3): OK
+check1 k=19 a=39 N0=195 (C1,C2,C3 up to n=600): OK
+check2 k=19 a=39 N0=195 (C1,C2,C3): OK
+check1 k=20 a=41 N0=205 (C1,C2,C3 up to n=600): OK
+check2 k=20 a=41 N0=205 (C1,C2,C3): OK
+check1 k=21 a=43 N0=215 (C1,C2,C3 up to n=600): OK
+check2 k=21 a=43 N0=215 (C1,C2,C3): OK
+check1 k=22 a=45 N0=225 (C1,C2,C3 up to n=600): OK
+check2 k=22 a=45 N0=225 (C1,C2,C3): OK
+check1 k=23 a=47 N0=235 (C1,C2,C3 up to n=600): OK
+check2 k=23 a=47 N0=235 (C1,C2,C3): OK
+check1 k=24 a=49 N0=245 (C1,C2,C3 up to n=600): OK
+check2 k=24 a=49 N0=245 (C1,C2,C3): OK
+check1 k=25 a=51 N0=255 (C1,C2,C3 up to n=600): OK
+check2 k=25 a=51 N0=255 (C1,C2,C3): OK
+check1 k=26 a=53 N0=265 (C1,C2,C3 up to n=600): OK
+check2 k=26 a=53 N0=265 (C1,C2,C3): OK
+check1 k=27 a=55 N0=275 (C1,C2,C3 up to n=600): OK
+check2 k=27 a=55 N0=275 (C1,C2,C3): OK
+check1 k=28 a=57 N0=285 (C1,C2,C3 up to n=600): OK
+check2 k=28 a=57 N0=285 (C1,C2,C3): OK
+check1 k=29 a=59 N0=295 (C1,C2,C3 up to n=600): OK
+check2 k=29 a=59 N0=295 (C1,C2,C3): OK
+check1 k=30 a=61 N0=305 (C1,C2,C3 up to n=600): OK
+check2 k=30 a=61 N0=305 (C1,C2,C3): OK

@@ -1,0 +1,10 @@
+k=4 R=10 words by width {1: 26, 2: 105, 3: 346, 4: 1189, 5: 4680}
+k=6 R=19 words by width {1: 133, 2: 841, 3: 3299, 4: 12141, 5: 49261, 6: 224509, 7: 1118097}
+k=4 m=1 H=11 max=7 words=255 at_width_7=2
+k=4 m=1 H=12 max=12 words=908 at_width_7=56
+k=4 m=2 H=24 max=7 words=30292 at_width_7=2
+k=4 m=2 H=25 max=12 words=78022 at_width_7=208
+k=6 m=1 H=22 max=10 words=9156 at_width_10=2
+k=6 m=1 H=23 max=17 words=21119 at_width_10=90
+k=6 m=1 H=24 max=24 words=89594 at_width_10=2248
+k=6 m=2 H=35 max=4 words=61844 at_width_10=0

@@ -1,0 +1,5 @@
+../cert/k6_bottom.cert: k=6 R=19 p/q=131/8 cols=133 valid k-windows=224509 cert states=224509
+  (k+1)-windows=1118097 violations=0 tight=785651 Phi=437 wmax=71
+  C_b = 3059/8 waste R-p/q = 21/8
+  discrete-ball weights (rows<=15): [25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 24, 21, 16, 9, 4, 1] match
+  weight for row R (must be 0): 0

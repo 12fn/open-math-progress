@@ -1,5 +1,7 @@
 # Mehiri's optimality conjectures for the parity-constrained four-peg Tower of Hanoi
 
+**Standalone repo with paper draft:** https://github.com/12fn/mehiri-parity-hanoi
+
 Source: E.-M. Mehiri, arXiv:2510.22361v2; Theor. Comput. Sci. 1088 (2026) 116283.
 
 ## Status (2026-12-19)

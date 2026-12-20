@@ -1,0 +1,22 @@
+d=-1 eps=1 K%2=0 lost=[('LR', 0), ('UL', 0), ('UR', 2)] costs=[0, 1, 2] gap at K=8 is 6
+d=-1 eps=1 K%2=1 lost=[('LR', 1), ('UL', 0), ('UR', 0), ('UR', 1)] costs=[0, 1, 2, 3] gap at K=9 is 6
+d= 0 eps=0 K%2=0 lost=[('LR', 1), ('LR', 2), ('UR', 0), ('UR', 3)] costs=[0, 1, 3, 4] gap at K=8 is 3
+d= 0 eps=0 K%2=1 lost=[('LR', 0), ('LR', 3), ('UR', 1), ('UR', 2)] costs=[0, 1, 3, 4] gap at K=9 is 4
+d= 0 eps=1 K%2=0 lost=[('LR', 0), ('LR', 1), ('UR', 0), ('UR', 3)] costs=[0, 1, 2, 5] gap at K=8 is 1
+d= 0 eps=1 K%2=1 lost=[('LR', 2), ('UR', 1), ('UR', 2)] costs=[1, 2, 3] gap at K=9 is 4
+d= 1 eps=0 K%2=0 lost=[('LR', 1), ('UR', 0)] costs=[0, 1] gap at K=8 is 7
+d= 1 eps=0 K%2=1 lost=[('LR', 0), ('UR', 1)] costs=[0, 1] gap at K=9 is 8
+d= 1 eps=1 K%2=0 lost=[('LR', 0), ('UR', 0)] costs=[0, 1] gap at K=8 is 6
+d= 1 eps=1 K%2=1 lost=[('UR', 1)] costs=[1] gap at K=9 is 7
+d= 2 eps=0 K%2=0 lost=[('LR', 2), ('UR', 0), ('UR', 1)] costs=[0, 2, 3] gap at K=8 is 6
+d= 2 eps=0 K%2=1 lost=[('LR', 0), ('LR', 1), ('UR', 2)] costs=[0, 2, 3] gap at K=9 is 7
+d= 2 eps=1 K%2=0 lost=[('LR', 1), ('UR', 0), ('UR', 1)] costs=[0, 1, 2] gap at K=8 is 6
+d= 2 eps=1 K%2=1 lost=[('LR', 0), ('UR', 2)] costs=[0, 2] gap at K=9 is 7
+d= 3 eps=0 K%2=0 lost=[('UR', 0)] costs=[0] gap at K=8 is 7
+d= 3 eps=0 K%2=1 lost=[('LR', 0)] costs=[0] gap at K=9 is 8
+d= 3 eps=1 K%2=0 lost=[('UR', 0)] costs=[0] gap at K=8 is 6
+d= 3 eps=1 K%2=1 lost=[] costs=[] gap at K=9 is None
+Table passed. Classes=18 entries=43 numeric examples=1116 single deletions=43
+Plane witnesses=1051650 paths={(0, 'left'): 263169, (0, 'right'): 109695, (0, 'C'): 131328, (0, 'fallback'): 21633, (1, 'left'): 263169, (1, 'C'): 131328, (1, 'right'): 109696, (1, 'fallback'): 21632}
+Case I/II through N=60, designated witnesses {'retained': 1703286, 'replaced': 913}
+Line checks passed.

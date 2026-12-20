@@ -1,0 +1,24 @@
+k 2 R 4 p/q 10/3 weights cert [5, 5, 4, 1] geom ['5', '5', '4', '1'] match True
+valid k-windows: 17 cert states: 17 equal sets: True
+(k+1)-windows: 48 violations: 0 Phi 8 wmax 6 C_b 8 omega 2/3
+ need omega > r-1/2: True
+  m=2: E=22  contradiction for n > 66 i.e. n >= 67
+  m=3: E=32  contradiction for n > 96 i.e. n >= 97
+  m=10: E=102  contradiction for n > 306 i.e. n >= 307
+
+k 3 R 4 p/q 3 weights cert [8, 7, 4, 1] geom ['8', '7', '4', '1'] match True
+valid k-windows: 23 cert states: 23 equal sets: True
+(k+1)-windows: 51 violations: 0 Phi 5 wmax 8 C_b 20 omega 1
+ states on tight cycles: [(0, 4, 0), (0, 1, 0), (4, 0, 1), (1, 0, 4)]
+ tight edges within Lat: [((0, 4, 0), (4, 0, 1)), ((0, 1, 0), (1, 0, 4)), ((4, 0, 1), (0, 1, 0)), ((1, 0, 4), (0, 4, 0))]
+ leave-and-return possible: False ; non-Lat states: 19
+ longest tight path within non-Lat states: 6
+
+k 4 R 10 p/q 33/4 weights cert [13, 13, 13, 13, 13, 13, 12, 9, 4, 1] geom ['13', '13', '13', '13', '13', '13', '12', '9', '4', '1'] match True
+valid k-windows: 1189 cert states: 1189 equal sets: True
+(k+1)-windows: 4680 violations: 0 Phi 74 wmax 26 C_b 179/2 omega 7/4
+ need omega > r-1/2: True
+  m=2: E=215  contradiction for n > 430 i.e. n >= 431
+  m=3: E=267  contradiction for n > 534 i.e. n >= 535
+  m=10: E=631  contradiction for n > 1262 i.e. n >= 1263
+

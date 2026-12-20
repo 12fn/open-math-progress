@@ -1,0 +1,5 @@
+OK[check1] ../cert/k6_bottom.cert: k=6 rows=19 states=224509 windows(K+1 cols)=1118097: weighted mean <= 131/8 per column; region height 19 => waste >= 19-131/8 = 21/8; potential range 437; max column weight 71
+
+real	0m36.021s
+user	0m29.635s
+sys	0m0.272s

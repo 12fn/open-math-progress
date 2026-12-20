@@ -1,0 +1,6 @@
+k4_bottom.cert 2131881cd63455ca34ec9d30c37bd3f25d34df3beda4e6dabde33a1d4212b15a
+PASS {'k': 4, 's': 13, 'c': 8, 'R': 10, 'p': 33, 'q': 4, 'weights': [13, 13, 13, 13, 13, 13, 12, 9, 4, 1], 'columns': 26, 'states': 1189, 'windows': 4680, 'tight': 2758, 'min_slack': 0, 'max_slack': 33, 'Phi': 74, 'wmax': 26, 'omega': '7/4', 'Cb': '179/2', 'E': '52m + 111', 'delta': '1/2', 'first_n': '104m + 223', 'first_n_m2': 431}
+k6_bottom.cert 5eaa7b8314e89edc41e10206582517f9ce15f98616cb4627e39e89ac7e280e0d
+PASS {'k': 6, 's': 25, 'c': 16, 'R': 19, 'p': 131, 'q': 8, 'weights': [25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 24, 21, 16, 9, 4, 1], 'columns': 133, 'states': 224509, 'windows': 1118097, 'tight': 785651, 'min_slack': 0, 'max_slack': 148, 'Phi': 437, 'wmax': 71, 'omega': '21/8', 'Cb': '3059/8', 'E': '150m + 2267/4', 'delta': '1/4', 'first_n': '600m + 2268', 'first_n_m2': 3468}
+k2_bottom.cert af9f23e40c49a40de641c9e23f3efe50009b94cdd99fe79b8d5287de7fbc9cbf
+PASS {'k': 2, 's': 5, 'c': 3, 'R': 4, 'p': 10, 'q': 3, 'weights': [5, 5, 4, 1], 'columns': 6, 'states': 17, 'windows': 48, 'tight': 25, 'min_slack': 0, 'max_slack': 10, 'Phi': 8, 'wmax': 6, 'omega': '2/3', 'Cb': '8', 'E': '10m + 2', 'delta': '1/3', 'first_n': '30m + 7', 'first_n_m2': 67}
