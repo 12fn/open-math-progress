@@ -1,0 +1,11 @@
+checked through 10
+checked through 20
+checked through 30
+checked through 40
+checked through 50
+checked through 60
+PASS through n=64. 3690 distance entries (3495 past prefixes), 28628 pairs of cycle counts through n=30.
+
+real	1m7.592s
+user	1m6.056s
+sys	0m1.433s

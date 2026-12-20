@@ -1,0 +1,34 @@
+A264614 1 any-intermediates [1] OK
+A264614 1 bipartite-intermediates [1] OK
+A264614 2 any-intermediates [1] OK
+A264614 2 bipartite-intermediates [1] OK
+A264614 3 any-intermediates [1, 1] OK
+A264614 3 bipartite-intermediates [1, 1] OK
+A264614 4 any-intermediates [1, 4, 1] OK
+A264614 4 bipartite-intermediates [1, 4, 1] OK
+A264614 5 any-intermediates [1, 10, 13] OK
+A264614 5 bipartite-intermediates [1, 10, 13] OK
+A264614 6 any-intermediates [1, 20, 75, 24] OK
+A264614 6 bipartite-intermediates [1, 20, 75, 24] OK
+A264615 1 any-intermediates [1] OK
+A264615 2 any-intermediates [1, 1] OK
+A264615 3 any-intermediates [1, 7] OK
+A264615 4 any-intermediates [1, 22, 25] OK
+A264615 5 any-intermediates [1, 50, 333] OK
+A264616 1 any-intermediates [1] OK
+A264616 1 bipartite-intermediates [1] OK
+A264616 2 any-intermediates [1] OK
+A264616 2 bipartite-intermediates [1] OK
+A264616 3 any-intermediates [1, 1] OK
+A264616 3 bipartite-intermediates [1, 1] OK
+A264616 4 any-intermediates [1, 5] OK
+A264616 4 bipartite-intermediates [1, 5] OK
+A264616 5 any-intermediates [1, 15, 8] OK
+A264616 5 bipartite-intermediates [1, 15, 8] OK
+A264616 6 any-intermediates [1, 35, 84] OK
+A264616 6 bipartite-intermediates [1, 35, 84] OK
+A264617 1 any-intermediates [1] OK
+A264617 2 any-intermediates [1, 1] OK
+A264617 3 any-intermediates [1, 7] OK
+A264617 4 any-intermediates [1, 47] OK
+A264617 5 any-intermediates [1, 175, 208] OK

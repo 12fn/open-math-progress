@@ -83,6 +83,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Prophet inequality with three picks (ORdős problem 59): the exact worst-case ratio against the realized top three is ρ ≈ 0.685235** (known fixed order; the lower half is a paper proof checked by two AI referees). → [prophet-three-unit-exact-constant](research/prophet-three-unit-exact-constant/README.md)
 - **Complex Grassmannian packings: optimal arrangements of 8 complex planes in ℂ⁴ and 12 in ℂ⁵ attain the Bukh–Cox bound exactly.** → [complex-plane-packings-bukh-cox](research/complex-plane-packings-bukh-cox/README.md)
 - **Self-avoiding walks on the dice lattice: the connective constant is below 2.794375** (previous best 2.817739, Alm 2004). → [dice-lattice-saw-upper-bound](research/dice-lattice-saw-upper-bound/README.md)
+- **Genome rearrangement: four generalized Hultman number tables (OEIS A264614–A264617) extended through 64 genes.** → [oeis-hultman-tables-a264614-a264617](research/oeis-hultman-tables-a264614-a264617/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

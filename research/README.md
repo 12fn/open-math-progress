@@ -114,6 +114,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [prophet-three-unit-exact-constant](prophet-three-unit-exact-constant/README.md) | ORdős problem 59 | online algorithms, optimal stopping | **Solved for k = 3 (known order): ρ ≈ 0.685235** |
 | [complex-plane-packings-bukh-cox](complex-plane-packings-bukh-cox/README.md) | Bukh–Cox bound; packing tables | frames, quantum information | **Solved: exact optima for N = 8, 12** |
 | [dice-lattice-saw-upper-bound](dice-lattice-saw-upper-bound/README.md) | Alm 2004 | statistical physics | **Improved: μ < 2.794375** |
+| [oeis-hultman-tables-a264614-a264617](oeis-hultman-tables-a264614-a264617/README.md) | OEIS A264614–A264617 | computational biology | **Extended: n ≤ 64** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

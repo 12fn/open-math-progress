@@ -1,0 +1,6 @@
+A264614 rows 1..64 compared, mismatches=0
+A264616 rows 1..64 compared, mismatches=0
+
+real	0m12.580s
+user	0m12.552s
+sys	0m0.013s
