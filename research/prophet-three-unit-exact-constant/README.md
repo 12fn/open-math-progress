@@ -1,6 +1,6 @@
 # Three choices against the realized prophet
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by **two** independent AI referees from a different vendor (Anthropic Claude). The [first](audit-opus/AUDIT.md) checked the finite ceiling and the upper half; the [second](audit-opus/AUDIT2.md) checked the lower half line by line. Plus a web prior-work audit. Not yet re-checked on our second machine, and **not checked by any human**: the lower-bound proof is a long paper argument and should get expert review.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by **two** independent AI referees from a different vendor (Anthropic Claude). The [first](audit-opus/AUDIT.md) checked the finite ceiling and the upper half; the [second](audit-opus/AUDIT2.md) checked the lower half line by line. Plus a web prior-work audit. **Re-checked on our other machine** by a separate AI session with its own standard-library code. It re-ran the offer-by-offer recursion through all 5,118 offers in exact fractions (V/P = 0.68524884910484), recomputed ρ = 0.68523537308737325534… at 60 digits, and read the lower-bound proof through without finding an error. It found no counterexample in its own searches. **Not checked by any human:** the lower bound is a long paper argument and should get expert review.
 
 **Problem, prior work and scope (20 December 2026).** This addresses [ORdős problem 59](https://ordos-problems.github.io/problems/kunit-prophet-onl-off-adversarial.html) (listed as open): "ONL(F,k) be the value of the best online policy in the worst arrival order, and let OFF(F,k)=E[∑_{j=1}^k V_(j)] be the expected sum of the largest k realized values". It is the realized top-k benchmark, not an ex-ante LP. Related results use other benchmarks: Jiang–Ma–Zhang's LP-relative 0.6741 at k = 3 and their k = 2 ceiling of 0.6269; static-threshold 0.630; Jiang's stock-based 0.6816. We found no earlier tight k = 3 constant against the realized top three.
 
@@ -8,7 +8,9 @@
 1. A finite 5,118-offer instance with 0.6852488491048 < V/P < 0.6852488491049. This is checked in Lean and by both referees' independent exact dynamic programs.
 2. The infimum over all finite ordered lists of independent nonnegative integrable rewards, with the order fixed and known to the online player, is exactly ρ = 1/c* ≈ 0.685235373087373255. The upper half (inf ≤ ρ) is a rigorous limit argument. The lower half (V ≥ ρP) is a paper proof checked line by line by the second referee, with every numerical constant re-verified in interval arithmetic and no counterexample found by search. That referee notes expository gaps only (an unstated triangularity of the tie equations in §3, and two tight margins).
 
-**Not established:** the extension to a hidden order chosen by an adaptive adversary is a one-paragraph sketch and has not been tested. Unpublished.
+**Scope against ORdős 59.** The problem defines ONL as "the best online policy in the worst arrival order": a fixed worst-case order that the policy knows. That is exactly the model proved here, so "adversarial order" does not mean an unknown order chosen adaptively.
+
+**Not established for general laws in hidden order.** For weighted Bernoullis in hidden order, the argument in the proof (see below) is short. The first referee rated it a sketch and it has not been tested numerically. Unpublished.
 
 **DONE.** For the item 7 target “ONL/OFF < 0.6853 at k = 3” from the audit (unpublished note), the finite example has
 
