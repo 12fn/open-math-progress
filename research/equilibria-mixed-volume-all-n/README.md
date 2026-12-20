@@ -1,10 +1,10 @@
 # Conjecture 1 for system (11) is true for every positive integer
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude), plus a web prior-work audit. **Re-checked on our other machine** by a separate AI session. Its own exact mixed-cell code reproduces the formula for n = 1–6 and finds exactly the four cell families and weights, and the Lean proof was rebuilt clean. That session could not compare against the printed system (11) itself. Not checked by any human.
 
 **Prior work and verification (20 December 2026).** The authors had computed the formula for n = 1–50 with PHCpack. We found no proof for general n. OpenAlex lists seven citing works, and one of them could not be identified, so priority is not fully certain. An independent [Opus referee](audit-opus/AUDIT.md) recomputed n = 1–4 (12, 80, 344, 1200) with two methods of its own. It confirmed that the Lean theorem states the general-n identity, and it rebuilt the proof (standard axioms only). The second (Bézout-style) proof is a sketch. The corollary on the count of real equilibria is a paper argument only and has not been refereed separately. Unpublished.
 
-**Verdict — DONE.** The mixed-volume identity is proved on paper in two ways and checked in Lean 4.33.1 from explicit exponent sets and Lebesgue volume.
+**Verdict — DONE.** The mixed-volume identity is proved on paper (Part I), with an independent Bézout–Bernshtein sketch in Part II, and checked in Lean 4.33.1 from explicit exponent sets and Lebesgue volume.
 
 Arustamyan, Cox, Lundberg, Perry and Rosen, [On the Number of Equilibria Balancing Newtonian Point Masses with a Central Force, arXiv:2106.11416v1, §3.2, p. 10](https://arxiv.org/pdf/2106.11416#page=10), Conjecture 1, first sentence, with the formula typeset here
 
@@ -18,9 +18,9 @@ The [direct proof](proof.md) divides each distance triangle by 2. A choice of he
 $$
 1+3n+2n+9\binom n2 .
 $$
-Restoring the factor $2^n$ gives the conjectured formula. [Part II](proof.md#ii-independent-computation-in-projective-space) independently counts generic complex torus roots via Bézout and Bernshtein. The three types of excess intersections have lengths $2,9,9$.
+Restoring the factor $2^n$ gives the conjectured formula. [Part II](proof.md#ii-independent-computation-in-projective-space) sketches an independent count of generic complex torus roots via Bézout and Bernshtein. The three types of excess intersections have lengths $2,9,9$.
 
-**Real-count consequence.** The [last section](proof.md#the-real-count-consequence) gives $N(n)\le (9n^2+n+2)2^{n-1}$, improving the proposed consequence by one. A rotation can keep all difference coordinates nonzero, even for an equilibrium at the origin. This bound applies to positive masses with at least one center away from the origin, with coincidences combined. If every center is at the origin, a circle of equilibria falls outside the finite-count scope. Sharpness, a linear real bound, the exact physical complex count and the different support family (8) are outside this result.
+**Real-count consequence (paper only, not yet separately refereed).** The [last section](proof.md#the-real-count-consequence) gives $N(n)\le (9n^2+n+2)2^{n-1}$, improving the proposed consequence by one. A rotation can keep all difference coordinates nonzero, even for an equilibrium at the origin. This bound applies to positive masses with at least one center away from the origin, with coincidences combined. If every center is at the origin, a circle of equilibria falls outside the finite-count scope. Sharpness, a linear real bound, the exact physical complex count and the different support family (8) are outside this result.
 
 ## Trust and verification
 

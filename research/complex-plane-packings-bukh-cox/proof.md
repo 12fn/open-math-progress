@@ -303,7 +303,7 @@ coordinates.
 
 In intervals.txt the columns after \(r\) give strict lower endpoints
 for \(\rho\), \(\arccos\rho\) and \(2\arccos\rho/\pi\), each of width
-\(10^{-12}\). The optional numerical comparisons in RESULT.md follow
+\(10^{-12}\). The optional numerical comparisons in README.md follow
 from angles.py using rational arithmetic. It brackets \(s\) by squaring.
 On \(0<x<2\) the omitted terms after index 16 or 17 of
 \(\sum_{k\ge0}(-1)^k x^{2k}/(2k)!\) strictly decrease in magnitude.

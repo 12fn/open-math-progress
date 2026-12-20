@@ -1,6 +1,6 @@
 # Both complex plane lifts attain the Bukh–Cox bound
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that rebuilt both constructions with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that rebuilt both constructions, plus a web prior-work audit. **Re-checked on our other machine** by a separate AI session. It checked the lower-bound algebra exactly in Q(√3) and all 28 pairs for N = 8 to 110 digits. For N = 12 it rebuilt the contraction certificate from the proof text, ran its own Newton iteration (within 5·10⁻²⁵ of the centre) and found all 66 pairs equal 1/(2+3√3). Not checked by any human.
 
 **Prior work and scope (20 December 2026).** The lower bound is not new: it follows directly from Bukh and Cox's line bound for N = D+2, applied through the Plücker embedding (D = C(m,2) = N−2), and the optimal *line* configurations are public. **What is new is exact attainment by planes:** explicit configurations of 8 complex 2-planes in ℂ⁴ and 12 in ℂ⁵ whose Plücker vectors are decomposable and meet the bound on every pair. Previous numerical plane packings reached about 1.3444 radians (N = 8) and 0.9022 on the normalized scale (N = 12). An independent [Opus referee](audit-opus/AUDIT.md) checked the N = 8 case exactly in sympy and at 60 digits. For N = 12 it ran its own 80-digit Newton iteration from a rounded centre, converging to residual 2·10⁻⁸¹ inside the stated contraction cube. It confirmed that the lower-bound argument is valid over ℂ, and rebuilt the Lean proof of attainment (standard axioms only; the lower bound is a paper proof). Unpublished.
 
@@ -23,7 +23,7 @@ Each decimal in this table is a **strict lower endpoint** with interval
 width \(10^{-12}\). See [intervals.txt](intervals.txt) for coherence
 brackets too. These beat the eight-plane 1.3444 radians in
 [Medra and Davidson, Table I](https://www.ece.mcmaster.ca/~davidson/pubs/Medra_Davidson_Flexible_Codebook_Design.pdf#page=6)
-and the respective complex values 0.8559 and 0.9022 in
+and the respective complex values 0.8559 and 0.9022 (the check in `angles.py` tests against a slightly stricter 0.9027) in
 [Dhillon, Heath Jr., Strohmer and Tropp, Table 6](https://arxiv.org/pdf/0709.0535#page=36).
 I use the scaled angle as in the Table 6 caption, interpreting its
 first two columns as plane dimension then ambient dimension.
@@ -58,7 +58,7 @@ constructed the frame. Credit [Magsino, Mixon and Parshall](https://arxiv.org/ab
 for the Delsarte-style proof and [Game of Sloanes](https://github.com/gnikylime/GameofSloanes)
 for the existing unrestricted entries. The additional assertion is the
 placement of **each entire frame by one unitary** on the corresponding
-Plücker variety. [PRIOR.md](PRIOR.md) documents the recheck. No matching
+Plücker variety. The prior-work recheck is summarized at the top of this page. No matching
 prior lift was found. The search is incomplete and no priority claim
 is made. The supplied scout notes (unpublished note) motivated this
 audit. Both witnesses and all checkers here were built afresh.
@@ -141,5 +141,5 @@ check against a different certificate the generation step reads
 twelve.txt. No search is needed to check the supplied result.
 
 The optional prior.py repeats the live citation-index screen with
-Python's standard library. See [PRIOR.md](PRIOR.md) for other searches
+Python's standard library. See the prior-work note at the top of this page for other searches
 and access limits. The core checks use no network.
