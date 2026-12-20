@@ -1,6 +1,8 @@
 # Exact maxima for twelve unequal-correlation optical codes
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, all twelve values.** The codes are valid, and an independent exhaustive search found no word using ≤ 8 distances (weight 6) or ≤ 11 (weight 7) at any of the lengths. Mathematics only; Lean and prior work were not re-checked there.
 
 
 **DONE.** The maximum number of codewords is **9 at weight six for every length 173–179**, and **6 at weight seven for every length 163–167**. Both endpoints of both intervals are included. Each result has explicit words, a proof of optimality in Lean 4.33.1, and independent executable checks.

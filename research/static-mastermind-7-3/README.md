@@ -1,6 +1,8 @@
 # Static Mastermind with seven positions and three colours
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED.** The five questions separate all 2,187 secrets, and an independent exhaustive search shows four never suffice. It uses the same padding argument. The side remark about 3 positions and 4 colours was not re-checked. Mathematics only; Lean and prior work were not re-checked there.
 
 
 > **Large files:** some generated or very large files are not in this repository. See [LARGE-FILES.md](LARGE-FILES.md) for what was left out, how to regenerate it, and SHA-256 hashes.

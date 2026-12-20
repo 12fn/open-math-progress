@@ -1,6 +1,8 @@
 # Exact maximum for the 17-wire average-swap sorter
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED.** The network sorts, the exact maximum is 53, and the given input attains it. Mathematics only; Lean and prior work were not re-checked there.
 
 
 **Verdict — 53 swaps.** The upper bound holds for every permutation. This input attains it, with ranks listed on wires 0 through 16.

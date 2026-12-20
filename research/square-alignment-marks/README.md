@@ -1,6 +1,8 @@
 # Exact optimal square alignment marks at orders 14, 15 and 19
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED for Theorem 1.** The distances are 57, 66, 75, 94 and 116, and the upper bounds 58, 66, 75, 95 and 116 follow from the certificates. The quadratic forms were rebuilt in exact integers and positive definiteness was tested in floating point, with the smallest eigenvalues more than 1000 times the rounding allowance. Theorems 2 and 3 were not re-checked. Mathematics only; Lean and prior work were not re-checked there.
 
 
 **Verdict — DONE for shortlist item 4.** All five printed distances are strictly improved. The new primary distances at orders 14, 15 and 19 are globally optimal, even allowing asymmetric marks.

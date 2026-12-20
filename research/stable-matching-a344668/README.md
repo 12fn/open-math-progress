@@ -1,6 +1,8 @@
 # A344668(5) = 301374213542975416320
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED.** An independent count on our second machine gives 301374213542975416320 for n = 5. It matches brute force from the definition at n = 2, 3 and the OEIS value at n = 4. It uses the same pointer-cycle criterion and a similar subset-transform count, written separately. Mathematics only; Lean and prior work were not re-checked there.
 
 
 **Verdict — settled by exact computation.** For five labelled men and five labelled women, each with a strict complete ranking of the other side, exactly **301,374,213,542,975,416,320** preference profiles have exactly one stable matching. For each prescribed matching the count is **2,511,451,779,524,795,136**. Under independent uniform rankings the exact probability is

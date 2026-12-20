@@ -1,6 +1,8 @@
 # Yes. There are 39 balanced binary MOFS at order ten
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED** that the 39 squares are balanced and pairwise orthogonal. The upper bound 65, inclusion-maximality and the 10+4b family were not re-checked there. Mathematics only; Lean and prior work were not re-checked there.
 
 
 **Verdict — DONE** for shortlist item 1 (unpublished note). The exact target, quoted from the audit (unpublished note), is “More than 17 balanced binary MOFS at order 10”. There is a set of 39 binary $10\times10$ squares with five ones per row and column and 25 occurrences of each ordered bit pair for every two different squares.

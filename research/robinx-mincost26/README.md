@@ -2,7 +2,7 @@
 
 > **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
 >
-> **Second-machine check (20 December 2026):** **Schedule CONFIRMED.** An independent scorer finds a valid compact single round robin of cost 11,712, and rescores the previous best to 15,521. The 10,850 lower bound was not re-checked there. Mathematics only; Lean and prior work were not re-checked there.
+> **Second-machine check (20 December 2026):** **Schedule CONFIRMED.** An independent scorer finds a valid compact single round robin of cost 11,712, and rescores the previous best to 15,521. The 10,850 lower bound was also confirmed for the compact, priced-round model: an independent checker read the full tree (SHA-256 matches): 25,909 nodes, 12,955 leaves, weakest leaf 108490691/10000. Mathematics only; Lean and prior work were not re-checked there.
 
 
 > **Large files:** some generated or very large files are not in this repository. See [LARGE-FILES.md](LARGE-FILES.md) for what was left out, how to regenerate it, and SHA-256 hashes.
