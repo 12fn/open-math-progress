@@ -1,0 +1,8 @@
+n=30 labelled=33 isomers=3 tight_isomers=2
+n=32 labelled=114 isomers=6 tight_isomers=6
+
+real	7m4.456s
+user	7m4.388s
+sys	0m0.007s
+
+[exited with code 0]

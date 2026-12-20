@@ -1,0 +1,3 @@
+claimed 12: vertices=42 canonical-solver G=12 (iso classes 413627) labelled-solver G=12 (states 848268) root options: 0 1 2 3 4 5 6 7 8 9 10 11
+claimed 13: vertices=47 canonical-solver G=13 (iso classes 1819240) labelled-solver G=13 (states 3766449) root options: 0 1 2 3 4 5 6 7 8 9 10 11 12
+claimed 14: vertices=52 canonical-solver G=14 (iso classes 7308658) labelled-solver G=14 (states 13246879) root options: 0 1 2 3 4 5 6 7 8 9 10 11 12 13

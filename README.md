@@ -53,6 +53,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Graph-state tensor rank: product sums of 32 terms for class 586 (previously 48) and 64 for class 3718 (previously 96).** → [graph-state-product-sums](research/graph-state-product-sums/README.md)
 - **Quasi-unbiased Hadamard matrices of order 36 (Araya–Harada–Suda): eight mutually quasi-unbiased with parameters (9,144)**; eight is the maximum given a fixed first matrix, and at most 17 overall. Eight such matrices sit in the Harada–Kharaghani 2025 supplement. → [hadamard-order36-quasi-unbiased](research/hadamard-order36-quasi-unbiased/README.md)
 - **Seven-qubit unextendible product basis: Theorem 3 of Sun–Chen (arXiv:2102.11553v1) does not hold as stated.** The 11 states are perfectly distinguishable by one-way LOCC on every two-versus-five cut, confirmed independently on two machines, and on every three-versus-four cut. → [sun-chen-seven-qubit-upb](research/sun-chen-seven-qubit-upb/README.md)
+- **Tight fullerenes (Deza–Dutour–Fowler conjecture): a tight fullerene on n vertices exists if and only if n = 20 or n is even and n ≥ 24.** We prove every member of Buchstaber–Erokhovets' family is tight. → [tight-fullerenes](research/tight-fullerenes/README.md)
+- **The octal game 0.33 on caterpillars (Beaudou et al., Conjecture 26): explicit caterpillars of Grundy values 12, 13 and 14**, beyond the previously reported 11. → [octal-033-caterpillars](research/octal-033-caterpillars/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

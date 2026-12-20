@@ -1,0 +1,19 @@
+paths P1..P30: G = n mod 3 (both solvers)
+cycles C3..C30: G = n mod 3 (labelled solver)
+stars K1,k k=1..12: 2 0 1 0 1 0 1 0 1 0 1 0
+complete K1..K12: G = n mod 3
+random trees (n<=22): labelled == canonical on 400 instances
+spine  1, at most one leaf per spine vertex: max G = 2
+spine  2, at most one leaf per spine vertex: max G = 2
+spine  3, at most one leaf per spine vertex: max G = 2
+spine  4, at most one leaf per spine vertex: max G = 2
+spine  5, at most one leaf per spine vertex: max G = 3
+spine  6, at most one leaf per spine vertex: max G = 4
+spine  7, at most one leaf per spine vertex: max G = 4
+spine  8, at most one leaf per spine vertex: max G = 6
+spine  9, at most one leaf per spine vertex: max G = 6
+spine 10, at most one leaf per spine vertex: max G = 6
+spine 11, at most one leaf per spine vertex: max G = 7
+spine 12, at most one leaf per spine vertex: max G = 7
+spine 13, at most one leaf per spine vertex: max G = 8
+spine 14, at most one leaf per spine vertex: max G = 8
