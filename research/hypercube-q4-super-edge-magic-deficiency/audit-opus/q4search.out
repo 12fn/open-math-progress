@@ -1,0 +1,9 @@
+given labelling: full-definition check OK (vertex labels 1..19, edge labels 20..51, k=55)
+d=0 p=16: max sum 31 -> only 29 sums available in [3,31] < 32, impossible
+d=1 p=17: max sum 33 -> only 31 sums available in [3,33] < 32, impossible
+d=2 p=18 s=3: NONE (exhaustive) nodes=17 0.00s
+d=2 p=18 s=4: NONE (exhaustive) nodes=660797 2.55s
+d=3 p=19 s=3: NONE (exhaustive) nodes=17 0.00s
+d=3 p=19 s=4: FOUND [1, 3, 5, 2, 8, 15, 7, 6, 10, 16, 19, 12, 17, 18, 13, 4] isolates [9, 11, 14] valence 55  nodes=187210 0.78s
+d=3 p=19 s=5: FOUND [1, 4, 9, 2, 6, 14, 16, 15, 7, 5, 12, 11, 8, 19, 18, 17] isolates [3, 10, 13] valence 56  nodes=2699824 12.92s
+d=3 p=19 s=6: NONE (exhaustive) nodes=32127640 177.09s

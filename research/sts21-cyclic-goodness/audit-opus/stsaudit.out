@@ -1,0 +1,5 @@
+blocks 70
+STS(21) OK: 70 blocks, every pair exactly once
+max m with natural order cyclically m-good: 6
+legal (7-window-free) triples: 1015 min weight 0
+pairs with no legal triple: []

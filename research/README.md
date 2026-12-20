@@ -95,6 +95,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [two-squares-in-pentagon](two-squares-in-pentagon/README.md) | Friedman, Squares in Pentagons | packing, pentagon | **Solved: exact optimum** (Lean) |
 | [misere-076-cap12](misere-076-cap12/README.md) | Plambeck–Siegel, misère quotients | misère, octal game 0.76 | **Solved: cap-12 quotient infinite** |
 | [two-pentagons-in-triangle](two-pentagons-in-triangle/README.md) | Friedman, Pentagons in Triangles | packing, pentagons | **Solved: exact optimum** (Lean) |
+| [hypercube-q4-super-edge-magic-deficiency](hypercube-q4-super-edge-magic-deficiency/README.md) | Ichishima–Oshima 2011, Problem 5 | super edge-magic, hypercube | **Solved: μ_s(Q₄) = 3** |
+| [sts21-cyclic-goodness](sts21-cyclic-goodness/README.md) | Erskine–Griggs, arXiv:2204.02732 | Steiner triple systems, sequencings | **Solved: maximum 6** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

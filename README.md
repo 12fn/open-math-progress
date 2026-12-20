@@ -64,6 +64,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Two squares in a regular pentagon of side 1 (Friedman's table): exact optimal sum of sides, kernel-checked in Lean.** → [two-squares-in-pentagon](research/two-squares-in-pentagon/README.md)
 - **Misère 0.76 (Plambeck–Siegel): the partial quotient at heap cap 12 is infinite**, with a complete outcome rule for every sum of heaps up to 12. → [misere-076-cap12](research/misere-076-cap12/README.md)
 - **Two regular pentagons in a unit equilateral triangle (Friedman's table): exact optimal sum of sides, kernel-checked in Lean.** → [two-pentagons-in-triangle](research/two-pentagons-in-triangle/README.md)
+- **Super edge-magic deficiency of the hypercube Q₄ (Ichishima–Oshima, Problem 5): exactly 3.** → [hypercube-q4-super-edge-magic-deficiency](research/hypercube-q4-super-edge-magic-deficiency/README.md)
+- **Steiner triple systems of order 21 (Erskine–Griggs): no cyclically 7-good sequencing exists, so the maximum is 6.** → [sts21-cyclic-goodness](research/sts21-cyclic-goodness/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 
