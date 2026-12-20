@@ -1,12 +1,13 @@
 # Simple permutations sortable by two parallel pop stacks with a bypass (Cioni–Ferrari–Smith, §9.2)
 
-**Status: rediscovery.** The conjecture is proved here by a complete paper proof (no computer step), but a proof and Lean formalisation already existed. This is an independent second proof with a different method.
+**Status: rediscovery.** We give an independent paper proof directly from the sorting machine. The enumeration and the exceptional odd permutation already appear in Lean.
+
+**Prior work (audited 19 December 2026).** [Cioni–Ferrari–Smith, Proposition 8.2](https://arxiv.org/pdf/2503.08285) identifies the parallel machine with the class avoiding nine patterns. [PP25, Conjecture 8](https://sites.cs.st-andrews.ac.uk/pp25/program/booklet-pp25.pdf) confirms the parallel reading of §9.2. Following [preregistration 11689](https://github.com/the-omega-institute/trureturing/issues/11689), AlyciaBHZ’s [PR 12068, merged 2 October 2026](https://github.com/the-omega-institute/trureturing/pull/12068) used insertion and deletion of the minimum. For [that exact class](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Combinatorics/PopStack/PopStackDefs.lean), [`PopStackSimple.result`](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Combinatorics/PopStack/PopStackSimple.lean) gives the same Fibonacci count and hence the same generating function. The [odd exception](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Combinatorics/PopStack/PopStackExtra.lean) also agrees. Incrementing the alternating two-chain word and appending 1 leaves a prefix of length 2k that is an interval.
 
 ## Source
 
-- L. Cioni, L. Ferrari, R. Smith, [arXiv:2503.08285](https://arxiv.org/abs/2503.08285) v1, §9.2; Discrete Math. 349 (2026) 114964 (journal citation not verified against the journal). In v1 the heading of §9.2 says "in series" but the conjecture says "in parallel"; the machine of §8 is used as defined there.
+- L. Cioni, L. Ferrari, R. Smith, [arXiv:2503.08285](https://arxiv.org/abs/2503.08285) v1, §9.2; [Discrete Math. 349 (2026) 114964](https://doi.org/10.1016/j.disc.2025.114964). In v1 the heading of §9.2 says "in series" but the conjecture says "in parallel"; the machine of §8 is used as defined there.
 - Conjecture: with a_n the number of simple permutations of size n sortable by two parallel pop stacks with a bypass, a_n = F_{2n−5} − 1 for odd n ≥ 3 and a_n = F_{2n−5} for even n > 3.
-- **Prior solution:** GitHub `the-omega-institute/trureturing`, pull request #12068 ("formalize(popstack): Cioni–Ferrari–Smith conjecture …", author AlyciaBHZ), merged 2026-10-02, preregistration issue #11689, result `PopStackSimple.result` stating the same count for the pattern class. Their proof splits by the position of the minimum; ours works from the machine. Credit for the first proof goes there.
 
 ## Theorem
 

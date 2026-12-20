@@ -1,14 +1,14 @@
 # Nim on Boolean matrices (Curran–Locke–Low, Conjecture 1) = CRIM on the staircase
 
-**Status: rediscovery.** Gr(U_n) = 0 for every even n is already proved in the literature, and the full P/N classification used here is already kernel-checked in Lean by others. This folder holds an independent paper proof of that classification, three brute-force checkers, and a literature record. Nothing here is a new result.
+**Status: rediscovery.** The staircase theorem and the full losing-position criterion were already proved. We give an independent paper proof and three brute-force checkers.
+
+**Prior work (audited 19 December 2026).** Reversing the columns in [Curran–Locke–Low’s upper triangle (2023)](https://math.colgate.edu/~integers/xg4/xg4.pdf) gives the CRIM staircase. [Bašić–Gottlieb–Krnc, Proposition 15](https://arxiv.org/pdf/2606.16828) ([15 June 2026](https://arxiv.org/abs/2606.16828)) proves it loses exactly for even n, settling the matrix conjecture. [Left to Solve](https://lefttosolve.com/p/arxiv-2606.16828) credits Denyven on 28 November 2026 and Cameron-Lyons for a later shortening. [PR 17107](https://github.com/lefttosolve2/open-math-agents/pull/17107) proves both directions of the classification. A boundary word loses exactly when its length and score are both even. See [`losing_classification`](https://github.com/lefttosolve2/open-math-agents/pull/17107.patch) and [`q5`](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-2606.16828.lean#L895). We rechecked the upstream Lean proof with only `propext`, `Classical.choice` and `Quot.sound`.
+
+[Josh Roberts](https://zenodo.org/records/25139048) also claimed the classification on 13 December 2026, with restricted files. Earlier bounded cases include [Mehat](https://zenodo.org/records/22070744) through six rows or columns, [PR 26523](https://github.com/the-omega-institute/trureturing/pull/26523) and [Ma–Zhang](https://zenodo.org/records/24406584) for four parts, and [DannyExperiments](https://zenodo.org/records/24641853) for all nimbers through four rows or columns.
 
 ## Source
 
 - S. J. Curran, S. C. Locke, R. M. Low, *A variant of Nim played on Boolean matrices*, Integers 23 (2023) #G4, Conjecture 1: Gr(U_n) = 0 for every even n ≥ 2, where U_n is the n × n upper-triangular 0/1 matrix and a move deletes a nonzero row or column.
-- **Prior solution:** Bašić, Gottlieb, Krnc, *CRIM: A Natural Game on Integer Partitions*, [arXiv:2606.16828](https://arxiv.org/abs/2606.16828) (June 2026), Proposition 15 ("the staircase S_n is in P iff n is even"). It is the same game on Ferrers shapes; neither paper cites the other.
-- **Prior Lean proof of the full classification:** Left to Solve [`arxiv-2606.16828`](https://lefttosolve.com/p/arxiv-2606.16828) (their Conjecture 1, "every P-position has even rank"), proved 2026-11-28 by Denyven's agent, pull request 17107 of `lefttosolve2/open-math-agents` (file `proofs/arxiv-2606.16828.lean`, lemma `q5`); a shorter proof by Cameron-Lyons later. That upstream file was re-run locally: `'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`.
-- Partial results on the same game: Zenodo 10.5281/zenodo.22070744, 10.5281/zenodo.24406584, 10.5281/zenodo.24641853.
-
 ## Content
 
 - **Word model:** positions of the matrix game are words over {r, c}; U_n = (rc)^n.
@@ -22,9 +22,9 @@
 | Word model = matrix game | `check_matrix.py 8`: all 38,828 reduced submatrices of U_n, n ≤ 8 |
 | Gr(U_n) = 0 for even n as a statement about matrices | paper only (Prop. 15 of the prior paper, or Theorem A + word model); not stated in Lean anywhere we found |
 
-## Still open (as far as checked)
+## Odd staircase nimbers
 
-The Grundy values for odd n: Gr(U_n) = 1, 1, 1, 2, 2, … (2 for n = 7..19 by computation); Bašić–Gottlieb–Krnc Conjecture 4 says 2 for all odd n ≥ 7. Zenodo deposits address their Conjectures 2–5; they were not read.
+The Grundy values for odd n: Gr(U_n) = 1, 1, 1, 2, 2, … (2 for n = 7..19 by computation); Bašić–Gottlieb–Krnc Conjecture 4 says 2 for all odd n ≥ 7. Kıral’s [metadata](https://api.datacite.org/dois/10.5281/zenodo.24741192) claims the entire formula, including 1 at n = 1, 3, 5. The [deposit](https://zenodo.org/records/24741193) was removed on 2 December 2026. This is a historical claim only. A [follow-up on rectairs](https://api.datacite.org/dois/10.5281/zenodo.24750168) also includes staircases.
 
 ## Files
 

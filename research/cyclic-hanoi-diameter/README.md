@@ -1,15 +1,15 @@
 # Diameter of the cyclic Tower of Hanoi digraph
 
-**Status: rediscovery (probable).** A short complete paper proof is given for every number of pegs p ≥ 3, but the diameter statement is very probably already a theorem of Berend and Sapir (2006). We could not read that paper; until someone does, treat the diameter result as theirs.
+**Status: rediscovery.** Berend and Sapir’s 2006 proof covers both the diameter and the two sums in the distance bound. We give a short proof and computational checks.
+
+**Prior work (audited 19 December 2026).** [Berend–Sapir, Theorem 3 (2006)](https://doi.org/10.1016/j.ipl.2005.12.004) gives the diameter for every p ≥ 3 and n ≥ 1 as the perfect transfer to the peg immediately preceding the source. Their [proof on p. 84](https://par.cse.nsysu.edu.tw/resource/paper/2006/060525/The%20diameter%20of%20Hanoi%20graphs.pdf#page=6) also gives the quantitative bound below. Rotate the labels to 1 through p with the largest target disk on p. Step (1) saves s′ₙ−1 moves of the largest disk. Step (2) saves p−t′ᵢ terminal moves per smaller disk. Reversal and reflection in step (3) save s′ᵢ−1 per smaller source disk. Since t′ₙ = p, undoing the rotation gives exactly the two modular sums.
 
 ## Source
 
 - Cyclic Tower of Hanoi: p pegs on a one-way ring, moves only from peg c to peg c+1 mod p. For p = 4 the perfect-to-perfect distance to the peg three steps ahead is [OEIS A338089](https://oeis.org/A338089) (its closed formula was proved separately, alongside Left to Solve [`oeis-a338024`](../../problems/oeis/A338024/README.md)).
-- **Probable prior source:** D. Berend, A. Sapir, *The diameter of Hanoi graphs*, Inform. Process. Lett. 98 (2006) 79–85, doi:10.1016/j.ipl.2005.12.004. Secondary summaries (Semantic Scholar TLDR, abstract snippets, and Berend–Sapir, J. Graph Algorithms Appl. 20 (2016) 461–479) say it identifies exactly these perfect pairs as the diameter cases of Cyclic_h for all h. Not verified first-hand (see `lit.md`). Also check Hinz–Klavžar–Petr, *The Tower of Hanoi – Myths and Maths*, cyclic chapter.
-
 ## Claim
 
-For p ≥ 3 and n disks the diameter of the state digraph equals h_p(n) = d(0^n, (p−1)^n). Stronger, possibly not in the prior source: for all states s, t, with c the peg of the largest disk of t,
+For p ≥ 3 and n disks the diameter of the state digraph equals h_p(n) = d(0^n, (p−1)^n). Their proof gives the following stronger bound for all states s, t, where c is the peg of the largest disk of t.
 
     d(s,t) ≤ h_p(n) − Σ_i ((s(i) − c − 1) mod p) − Σ_i ((c − t(i)) mod p),
 

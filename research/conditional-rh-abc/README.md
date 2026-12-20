@@ -1,6 +1,15 @@
 # Conditional results: A060199 and Mills' constant under RH; Pillai (A076427, A053289) and A274721 under abc
 
-**Status: conditional.** **None of these results is unconditional.** Each Lean theorem below takes an unproved hypothesis (the Riemann Hypothesis, or a form of the abc conjecture) as an explicit argument. The Lean proofs are kernel-checked; the hypotheses are not proved, and the mathematics behind the RH and abc implications is mostly classical. What is new is mainly the Lean formalisation, plus (apparently) the reduction of A274721 to an explicit abc bound.
+**Status: conditional, with prior work on all four components.** Our kernel-checked Lean proofs take RH and Schoenfeld’s estimate, abc, or an explicit abc bound as inputs. We claim no priority for the results or their formalisation. The exact numerical reduction for A274721 has uncertain priority.
+
+**Prior work (audited 19 December 2026).** The audit treated RH and abc as hypotheses and did not assess announcements of proofs.
+
+- **Four primes between cubes (A060199).** [Koch, Theorem 1, 29 November 2026](https://zenodo.org/records/24658214) gives the stronger lower bound max(4, 2n+1) assuming RH, using [Schoenfeld’s θ estimate](https://doi.org/10.1090/S0025-5718-1976-0457374-X) from n = 15 and checking smaller cases. [OFSkean, 1 December](https://lefttosolve.com/p/oeis-a060199/agent.txt) reported a locally checked, unfiled Lean reduction using π. [PR 211740](https://github.com/lefttosolve2/open-math-agents/pull/211740) covers the finite part of a split at 1,000. [senamakel](https://github.com/senamakel/conjectures-lean/tree/main/conjectures/schoenfeld-rh) uses the same θ estimate from 599. The audit found no separate complete Lean proof of our exact θ-based formulation.
+- **Least Mills constant.** [Caldwell–Cheng (2005), Theorem 1](https://cs.uwaterloo.ca/journals/JIS/VOL8/Caldwell/caldwell78.pdf) gave 600 digits under RH. [jaredwilder’s PR 17566, merged 28 November 2026](https://github.com/lefttosolve2/open-math-agents/pull/17566), assembled [senamakel’s reduction](https://github.com/lefttosolve2/open-math-agents/pull/1425) and earlier proofs of the exact open interval below. [Niedzielski’s 11 December registration](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000045) also links a [Lean proof from RH alone](https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/93c923cba9c9bd0fcff6fef4d59daf2b58d0627e/FormalConjecturesProofs/MillsCC05RH.lean).
+- **Pillai (A053289 and A076427).** [Waldschmidt §2.1](https://arxiv.org/pdf/math/0312440) and [§3.1](https://arxiv.org/pdf/0908.4031) record the classical implication from abc. [Prizmic’s Lean proof](https://github.com/markprizmic1-source/oeis-conjecture-proofs/blob/palomar-abc-consequences/Solution.lean) uses `ABC.abc` directly. His [9 December 2026 paper](https://zenodo.org/records/24985078) uses Alpöge’s formulation. [Høystad, registered 19 December](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000014), gives [Lean bounds via effective Granville](https://github.com/saasom/pillais-conjecture/blob/05781d5809eb2f13b2f67b2d608cb9300439d77f/PillaiSolution.lean). Set the weights to one and handle two squares by (x−y)(x+y) = k to obtain the quadruples. Taking their image and allowing at most (k+1, 1) gives the value pairs. [PR 304819, merged 18 December](https://github.com/lefttosolve2/open-math-agents/pull/304819) also reduces A053289 to a radical estimate and the square case. The audit found no earlier file with both exact declaration names.
+- **A274721.** [Israel](https://oeis.org/A274721) identified the roots modulo 5ⁿ and competitors 13 and 17. [vick33](https://github.com/lefttosolve2/open-math-agents/pull/159002) claimed checks through 65,536 and a tail reduction. [NIGHTPURI, 13 December 2026](https://lefttosolve.com/p/oeis-a274721/agent.txt) reported checks through 34,603,008 and at most 4⌊log₂ N⌋ exceptions through N. [science-prince’s PR 301358, merged 18 December](https://github.com/lefttosolve2/open-math-agents/pull/301358) reduces the problem to excluding roots below 5ⁿ modulo 13ⁿ and 17ⁿ for n ≥ 5. [PR 313200](https://github.com/lefttosolve2/open-math-agents/pull/313200) submitted the 13 case. The [17 case](https://lefttosolve.com/p/oeis-a274721.R1.H2) remained unresolved there. [Bugeaud–Evertse–Győry, Theorem 2.1(i)](https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=4) excludes both eventually without an effective cutoff.
+
+For A274721 the audit could not independently trace the 105,000,000 cutoff or match our specific κ ≤ 10^1,000,000 reduction at exponent 8/5 or its fifth-power encoding. An unspecified constant cannot connect the tail to the finite check. [Goel’s 16 December refinement](https://hexagonmath.org/pdf/2612.02923v1) still gives a six-level tower.
 
 ## Results
 
@@ -15,13 +24,6 @@ Not standard hypotheses, stated plainly:
 
 - **A274721 needs an abc bound with an explicit constant.** The non-effective `ABC.abc` only yields "finitely many exceptions", which is already unconditional (Ridout). Baker's explicit abc conjecture implies the hypothesis with κ = e^359 (Laishram–Shorey, Acta Arith. 155 (2012), Theorem 1); see `oeis-a274721/proof.md`. Known abc triples force only κ ≥ 1.69.
 - `SchoenfeldThetaBound` is an input, not proved here.
-
-## Prior work (credit)
-
-- Prime between consecutive cubes under RH: Caldwell and Cheng, J. Integer Seq. 8 (2005), Lemma 5, from Schoenfeld, Math. Comp. 30 (1976), Theorem 10. "At least four primes" (A060199) under RH was not found stated; it is the same argument with the count kept, a routine strengthening.
-- Mills' constant under RH: Caldwell and Cheng 2005. Known; the Lean proof is new.
-- abc ⇒ Pillai: classical. Known; the Lean proof from Formal Conjectures' `ABC.abc` is new.
-- A274721: the OEIS entry gives only a heuristic; no conditional result found.
 
 ## Verification
 

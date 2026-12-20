@@ -1,11 +1,14 @@
 # Three-pile Nim with a pass allowed while the total is at least m = 4k (Miyadera–Manabe, Conjecture 1)
 
-**Status: rediscovery.** Conjecture 1 is proved here and the proof is **kernel-checked in Lean**, but the conjecture had already been proved and formalised by someone else before this work. This is an independent second proof.
+**Status: rediscovery for k > 0.** We give an independent kernel-checked Lean proof. Our k = 0 case allows a pass even on the empty board.
+
+**Prior work (audited 19 December 2026).** For [Miyadera–Manabe, Definition 4.1 and Conjecture 1 (2023)](https://math.colgate.edu/~integers/xg3/xg3.pdf#page=15), [Luke Michael Ayre, LuminaBench, 2 December 2026](https://github.com/LuminaBench/solved-conjectures/blob/main/solves/threshold-nim-pass/paper.pdf) proved the full losing set for [positive k in Lean](https://github.com/LuminaBench/solved-conjectures/blob/main/solves/threshold-nim-pass/Proof.lean#L111-L117). The losing xor is 1 exactly when the pass is unused and the total is at least 4k, and 0 otherwise. The [verification transcript](https://github.com/LuminaBench/solved-conjectures/blob/main/solves/threshold-nim-pass/verification.txt) reports the axiom check and 164,616 enumerated states.
+
+Ayre’s theorem excludes zero. If taking the last stone ends play, (0,0,0,1) is losing, contradicting the displayed formula at k = 0. Under our rule the unused pass at threshold zero is a heap of size one, so [Bouton’s theorem](https://webdocs.cs.ualberta.ca/~hayward/cgt/asn/bouton1901.pdf) gives the formula immediately.
 
 ## Source
 
 - R. Miyadera, H. Manabe, *Restricted Nim with a Pass*, Integers 23 (2023) #G3, Definition 4.1 and Conjecture 1 (p. 15). The conjecture is in the journal version only, not in [arXiv:2205.11851](https://arxiv.org/abs/2205.11851) v1.
-- **Prior solution:** `LuminaBench/solved-conjectures` on GitHub, `solves/threshold-nim-pass` (committed 2026-12-02), "Losing positions in three-pile Nim with a threshold pass": a Lean 4.33.1 proof of the same conjecture with axioms propext / Classical.choice / Quot.sound. Credit for the first proof goes there.
 
 ## Theorem
 

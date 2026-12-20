@@ -1,11 +1,13 @@
 # OEIS A055622: tri-colour Tower of Hanoi, the order-10 recurrence
 
-**Status: rediscovery** (in substance). The recurrence is proved here by a self-contained proof, but the same linear system, matrix and characteristic polynomial are in Lunnon's notes with a sketched optimality proof, and the puzzle was treated by Minsker (1989). Do not present this as new.
+**Status: rediscovery.** We give a self-contained optimality proof and exact checks of the known recurrence.
+
+**Prior work (audited 19 December 2026).** Paulsen submitted [A055622](https://oeis.org/A055622) in 2000. The entry gives the initial terms, recurrence and generating function, credits Voznyy and records Mathar’s 2009 correction. [Lunnon’s Rainbow Hanoi notes, updated 12 October 2010](https://brandone.github.io/hanoi/java/#Rainbow%20Hanoi) give the same uncoloured-base problem (DDD), eleven subsidiary times plus a constant, 12 × 12 matrix and order-10 polynomial. The matrix reproduces all 29 displayed terms. Lunnon sketches the optimality comparison by positivity. [Minsker’s 1989 abstract](https://doi.org/10.1016/0196-6774%2889%2990020-5) discusses optimal algorithms for alternating colours. The audit could not inspect the full paper or Lunnon’s detailed proofs, so it could neither verify a complete published three-colour proof nor attribute this polynomial to Minsker.
 
 ## Source
 
-- [OEIS A055622](https://oeis.org/A055622) (W. H. Paulsen, 2000; g.f. by M. Voznyy, 2009). Three pegs, disk d has colour d mod 3, a disk may go only on an empty peg or on a larger disk of a different colour; a(n) = least number of moves to transfer the tower. The entry states the recurrence without proof and cites no literature. The rule was confirmed against Paulsen's page.
-- **Prior work:** R. Neale, "The Temple of Hanoi", Games Magazine (1982) (the "rainbow" problem); S. Minsker, *The Towers of Hanoi rainbow problem: Coloring the rings*, J. Algorithms 10 (1989) 1–19 (not read: paywalled); W. F. Lunnon, *The Tower of Hanoi and Variations* (HanoiVar documentation, "Rainbow Hanoi"): same 11-problem linear system, same 12 × 12 matrix, same characteristic polynomial, a sketched optimality proof, and a pointer to unpublished detailed proofs. Whether a complete published proof for three colours exists depends on Minsker's paper.
+- [OEIS A055622](https://oeis.org/A055622) (W. H. Paulsen, 2000). Three pegs, disk d has colour d mod 3, a disk may go only on an empty peg or on a larger disk of a different colour; a(n) = least number of moves to transfer the tower. The entry states the recurrence without proof and cites no literature. The rule was confirmed against Paulsen's page.
+- R. Neale, "The Temple of Hanoi", Games Magazine (1982) (the "rainbow" problem).
 
 ## Theorem
 
