@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+export FC=${FC:-$HOME/lean/formal-conjectures}
+export ELAN_TOOLCHAIN=$(cat "$FC/lean-toolchain")
+export LEAN_PATH=.
+for p in "$FC"/.lake/packages/*; do LEAN_PATH=$LEAN_PATH:$p/.lake/build/lib/lean; done
+exec systemd-run --user --scope -q -p MemoryMax=6G taskset -c 0-2 lean -j2 "$@"

@@ -81,6 +81,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Y hexomino: Sicherman's 280-tile diagonally symmetric L is the smallest possible.** Every smaller board is excluded with a checked LRAT proof. → [y-hexomino-diagonal-l-280](research/y-hexomino-diagonal-l-280/README.md)
 - **Ordinal scheduling: the best deterministic competitive ratio for makespan is exactly 49/34 on four machines and 73/50 on five.** → [ordinal-makespan-four-five-machines](research/ordinal-makespan-four-five-machines/README.md)
 - **Prophet inequality with three picks (ORdős problem 59): the exact worst-case ratio against the realized top three is ρ ≈ 0.685235** (known fixed order; the lower half is a paper proof checked by two AI referees). → [prophet-three-unit-exact-constant](research/prophet-three-unit-exact-constant/README.md)
+- **Complex Grassmannian packings: optimal arrangements of 8 complex planes in ℂ⁴ and 12 in ℂ⁵ attain the Bukh–Cox bound exactly.** → [complex-plane-packings-bukh-cox](research/complex-plane-packings-bukh-cox/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

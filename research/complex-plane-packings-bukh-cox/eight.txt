@@ -1,0 +1,8 @@
+a p 0 0 q b
+a -p 0 0 -q b
+a q 0 0 -p -b
+a -q 0 0 p -b
+b 0 p -iq 0 ia
+b 0 -p iq 0 ia
+b 0 q ip 0 -ia
+b 0 -q -ip 0 -ia

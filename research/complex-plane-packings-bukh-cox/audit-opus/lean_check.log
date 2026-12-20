@@ -1,0 +1,27 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Quad
+Checking Witness
+'Lift.good' depends on axioms: [propext, Quot.sound]
+Checking Existence
+'Lift.exists_twelve_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Defs
+Checking Bases
+Checking Complete
+Checking Bridge
+Checking Model
+'Plane.model_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Orbit
+Checking Negative
+'Lift.badStart_rejected' depends on axioms: [propext]
+'Lift.badRight_rejected' depends on axioms: [propext]
+Checking Eight
+'Plane.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.eight_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Twelve
+'Plane.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.twelve_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m47.404s
+user	1m21.775s
+sys	0m44.112s
+exit=0
