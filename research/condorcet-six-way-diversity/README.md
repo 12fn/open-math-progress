@@ -1,6 +1,8 @@
 # Six-way Condorcet diversity on eight and nine alternatives
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own search, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026): CONFIRMED by replay, computer-assisted.** On our second machine, `check.sh` passes, including its corruption tests. The Opus referee's independent search was re-run from source: all 28 counts match `cert/counts.txt`, and the six-point table is byte-identical. The upper bounds (none at threshold 42 on 8 alternatives, none at 40 on 9) and the four witness domains (minimum projections 45, 42, 41, 39 for n = 6, 7, 8, 9) re-verify. This is a replay of the existing programs on a second machine, not a new independent search. Lean and prior work were not re-checked there.
 
 
 **Verdict — settled by a computer-assisted proof.** The largest possible minimum number of distinct rankings across all six-alternative restrictions of a Condorcet domain is **41 on eight alternatives** and **39 on nine**. Thus both exclusions in Theorem 5(5–6) hold unconditionally. At nine the stronger exclusion of 40 also holds.
