@@ -1,6 +1,8 @@
 # The four-cube has super edge-magic deficiency 3
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, audited for prior work on the web, and re-checked on a second machine by a separate AI session. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED.** Independent code checks the labelling (edge labels 20–51, isolates 7, 10, 17). An independent search rules out 16, 17 and 18 labels for every block start. The proof was read through. A clean Lean rebuild passes (deficiency_eq_three, standard axioms), and the definitions match the statement. Prior work was not re-audited there.
 
 **Prior work and verification (20 December 2026).** Ichishima and Oshima already prove the lower bound 3 (their Problem 5 asks for the exact value). **New here: a labelling attaining 3**, which settles μ_s(Q₄) = 3. An independent [Opus referee](audit-opus/AUDIT.md) checked the labelling under the full definition (vertex labels 1–19, edge labels 20–51, valence 55). It re-derived the impossibility of 0, 1 and 2 isolated vertices by counting and by its own exhaustive search, which does find witnesses at 3, so it is not vacuous. Gallian's survey was not separately checked for priority. Unpublished.
 

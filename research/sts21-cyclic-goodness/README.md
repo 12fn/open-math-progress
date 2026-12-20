@@ -1,6 +1,8 @@
 # The maximum cyclic goodness over all STS(21) is 6
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, audited for prior work on the web, and re-checked on a second machine by a separate AI session. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED.** Independent code gets total weight −21 and 1,015 seven-window-free triples with minimum weight 0, and a valid 70-block system that is 6-good but not 7-good. The proof was read through, both cases. A clean Lean rebuild passes (all_systems, exact_length; standard axioms). Prior work was not re-audited there.
 
 **Prior work and verification (20 December 2026).** Erskine and Griggs found cyclically 6-good STS(21) sequencings, an upper bound of 7, and restricted searches finding no 7-good one. **New here: no STS(21) has a cyclically 7-good sequencing**, so the maximum is exactly 6. An independent [Opus referee](audit-opus/AUDIT.md) checked the 6-good witness (a genuine STS(21)) and verified the short weighting argument by brute force: over all 1,330 triples the total pair weight is −21, while all 1,015 seven-window-free triples weigh at least 0. Because the argument is short, an earlier general bound covering it cannot be fully ruled out. Unpublished.
 
