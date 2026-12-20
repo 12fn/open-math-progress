@@ -66,6 +66,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Two regular pentagons in a unit equilateral triangle (Friedman's table): exact optimal sum of sides, kernel-checked in Lean.** → [two-pentagons-in-triangle](research/two-pentagons-in-triangle/README.md)
 - **Super edge-magic deficiency of the hypercube Q₄ (Ichishima–Oshima, Problem 5): exactly 3.** → [hypercube-q4-super-edge-magic-deficiency](research/hypercube-q4-super-edge-magic-deficiency/README.md)
 - **Steiner triple systems of order 21 (Erskine–Griggs): no cyclically 7-good sequencing exists, so the maximum is 6.** → [sts21-cyclic-goodness](research/sts21-cyclic-goodness/README.md)
+- **Friedman's chessboard attack problem (November 2011), 7×7 bishops with interval [0,4]: the minimum is 19, kernel-checked in Lean.** The cell was previously open. → [bishops-7x7-interval-0-4](research/bishops-7x7-interval-0-4/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

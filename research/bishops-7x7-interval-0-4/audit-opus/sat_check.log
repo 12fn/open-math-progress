@@ -1,0 +1,25 @@
+witness bishops 19 profile(block, vacant only) [6, 6, 6, 6, 6]
+witness profile without blocking [6, 4, 6, 5, 3, 3, 3, 0, 0]
+witness profile counting occupied too [7, 14, 13, 6, 9]
+== Part A: pysat/CaDiCaL fixed-K
+K=4 t=9: UNSAT (4398 vars, 11113 clauses)
+K=9 t=8: UNSAT (4438 vars, 11193 clauses)
+K=14 t=7: UNSAT (4358 vars, 11033 clauses)
+K=19 t=6: SAT (4158 vars, 10633 clauses) model re-verified profile [6, 6, 6, 6, 6] bishops 19
+BBBB.B.
+BB.B..B
+B....B.
+B......
+.B.B...
+......B
+...BBBB
+== Part B: CP-SAT minimisation over all t>=1
+status OPTIMAL objective 19.0 bound 19.0
+re-verified [6, 6, 6, 6, 6] 19
+....BBB
+.B....B
+B.B.BBB
+......B
+BB....B
+B......
+B.BBB..

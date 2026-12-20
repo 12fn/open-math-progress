@@ -1,0 +1,20 @@
+leanprover/lean4:v4.33.1
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== Bishop
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.56
+	Maximum resident set size (kbytes): 874916
+== Packing
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.68
+	Maximum resident set size (kbytes): 792496
+== Events
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.18
+	Maximum resident set size (kbytes): 781000
+== Compute
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.77
+	Maximum resident set size (kbytes): 2737964
+== Bounds
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.24
+	Maximum resident set size (kbytes): 771504
+== Main
+'Bishop.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+toolchain=leanprover/lean4:v4.33.1
+export LEAN_PATH=.
+if [[ -n ${FC:-} ]]; then
+    toolchain=$(cat "$FC/lean-toolchain")
+    export LEAN_PATH=".:$(printf '%s:' "$FC"/.lake/packages/*/.lake/build/lib/lean)$FC/.lake/build/lib/lean"
+fi
+exec lean +"$toolchain" -j2 "$@"

@@ -1,0 +1,16 @@
+selftest: CNF profile == brute force on 300 random boards
+no-blocking reading: FEASIBLE obj 14.0 bound 9.0
+re-verified (no block) [7, 7, 7, 7, 7, 0, 0, 0, 0] 14
+......B
+.B..B.B
+.......
+...BB..
+....B..
+B.....B
+BBBB..B
+
+real	15m0.964s
+user	38m28.666s
+sys	0m0.996s
+
+[exited with code 0]

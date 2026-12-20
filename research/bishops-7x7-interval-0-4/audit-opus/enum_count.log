@@ -1,0 +1,15 @@
+even cells 25 profiles 9375 total 33554432
+odd cells 24 profiles 6070 total 16777216
+t=1 bishops=44 compatible_pairs=0 placements=0
+t=2 bishops=39 compatible_pairs=0 placements=0
+t=3 bishops=34 compatible_pairs=0 placements=0
+t=4 bishops=29 compatible_pairs=21 placements=556720
+t=5 bishops=24 compatible_pairs=0 placements=0
+t=6 bishops=19 compatible_pairs=56 placements=904616
+t=7 bishops=14 compatible_pairs=0 placements=0
+t=8 bishops=9 compatible_pairs=0 placements=0
+t=9 bishops=4 compatible_pairs=0 placements=0
+even min L for k<=3: 16  max W for k<=4..10: [2, 4, 6, 9, 12, 16, 19]
+odd min L for k<=3: 15  max W for k<=4..10: [2, 4, 8, 10, 12, 16, 18]
+even W=19,k<=10 all have Z=0,F>=7: True 2
+odd W=2,F=0,k<=4 have Z!=7: True 36
