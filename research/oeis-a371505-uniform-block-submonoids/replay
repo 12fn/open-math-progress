@@ -1,0 +1,19 @@
+#!/bin/bash
+# Run under ./run with FC set. Start in the project root.
+set -euo pipefail
+: "${FC:?Set FC to formal-conjectures}"
+python3 -B check.py
+python3 -B mutate.py
+build=$(mktemp -d ./replay.XXXXXXXX)
+trap 'rm "$build/count" "$build/generated"; rmdir "$build"' EXIT
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic count.cpp -o "$build/count"
+for k in {1..16}; do
+    "$build/count" "$k" > "$build/generated"
+    cmp "cert/$k.txt" "$build/generated"
+done
+echo 'All regenerated certificates match'
+(
+    cd lean
+    ./verify
+    python3 -B negative.py
+)

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+: "${FC:?Set FC to formal-conjectures}"
+for lib in "$FC"/.lake/packages/*/.lake/build/lib/lean; do
+  LEAN_PATH="$lib:${LEAN_PATH:-.}"
+done
+export LEAN_PATH
+exec lean -j1 "$@"

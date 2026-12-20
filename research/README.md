@@ -98,6 +98,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [hypercube-q4-super-edge-magic-deficiency](hypercube-q4-super-edge-magic-deficiency/README.md) | Ichishima–Oshima 2011, Problem 5 | super edge-magic, hypercube | **Solved: μ_s(Q₄) = 3** |
 | [sts21-cyclic-goodness](sts21-cyclic-goodness/README.md) | Erskine–Griggs, arXiv:2204.02732 | Steiner triple systems, sequencings | **Solved: maximum 6** |
 | [bishops-7x7-interval-0-4](bishops-7x7-interval-0-4/README.md) | Friedman, Problem of the Month Nov 2011 | chessboard, bishops | **Solved: minimum 19** (Lean) |
+| [oeis-a371505-uniform-block-submonoids](oeis-a371505-uniform-block-submonoids/README.md) | OEIS A371505 | uniform block permutations, OEIS | **Extended: k = 15, 16** |
+| [rooks-7x7-8x8-intervals](rooks-7x7-8x8-intervals/README.md) | Friedman, Problem of the Month Nov 2011 | chessboard, rooks | **Solved: seven cells impossible; 8×8 [0,2] = 16** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

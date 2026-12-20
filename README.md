@@ -67,6 +67,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Super edge-magic deficiency of the hypercube Q₄ (Ichishima–Oshima, Problem 5): exactly 3.** → [hypercube-q4-super-edge-magic-deficiency](research/hypercube-q4-super-edge-magic-deficiency/README.md)
 - **Steiner triple systems of order 21 (Erskine–Griggs): no cyclically 7-good sequencing exists, so the maximum is 6.** → [sts21-cyclic-goodness](research/sts21-cyclic-goodness/README.md)
 - **Friedman's chessboard attack problem (November 2011), 7×7 bishops with interval [0,4]: the minimum is 19, kernel-checked in Lean.** The cell was previously open. → [bishops-7x7-interval-0-4](research/bishops-7x7-interval-0-4/README.md)
+- **OEIS A371505 (submonoids of uniform block permutations containing the symmetric group): terms 15 and 16.** → [oeis-a371505-uniform-block-submonoids](research/oeis-a371505-uniform-block-submonoids/README.md)
+- **Friedman's chessboard attack problem, rooks: all seven open 7×7 and 8×8 cells are impossible, and 16 rooks is the minimum for 8×8 [0,2]** (construction by Sicherman). → [rooks-7x7-8x8-intervals](research/rooks-7x7-8x8-intervals/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

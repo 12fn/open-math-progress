@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+for file in Count Lemmas Shapes Census Specification Graph15 Graph16 Names15 Names16 Batch*.lean Order15 Order16 Results; do
+    name=${file%.lean}
+    echo "Checking $name"
+    ./env -o "$name.olean" "$name.lean"
+done
