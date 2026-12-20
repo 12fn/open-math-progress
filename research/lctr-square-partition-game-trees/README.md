@@ -1,5 +1,7 @@
 # Proved for both games, with a unique maximizer
 
+
+**Standalone repository with a draft paper:** [12fn/lctr-square-partition-game-trees](https://github.com/12fn/lctr-square-partition-game-trees).
 Gottlieb, Krnc and Muršič, [*Sprague-Grundy values and complexity for LCTR*, arXiv:2207.05599v2, p. 23](https://arxiv.org/pdf/2207.05599v2#page=23), with the printed grid glyph transcribed as $\text{▦}$.
 
 > **Conjecture 27.** The number of nodes in the game tree of any game of Downright and LCTR on a partition of size $n^2$ is maximized in the partition $\text{▦}_{n,n}$, i.e. the square partition.

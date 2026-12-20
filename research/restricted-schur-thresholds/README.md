@@ -1,5 +1,7 @@
 # Exact first thresholds for Gaiser's Open Question 6.4
 
+
+**Standalone repository with a draft paper:** [12fn/restricted-schur-thresholds](https://github.com/12fn/restricted-schur-thresholds).
 > **Trust.** The threshold theorem for every ℓ ≥ 3 and both variants is kernel-checked in Lean 4 (`Schur.gaiser`, `Schur.literal`; standard axioms only). Two independent automated referee audits ([audit-opus](audit-opus/AUDIT.md), [audit-astra](audit-astra/AUDIT.md)) both return SOUND, with independent exact solvers confirming K(ℓ) for ℓ = 3..40 and the failure below it for ℓ ≤ 26. **Note on the source:** the paper's introduction defines the relaxed variant with c(S) ≥ ℓ+1 while p. 12 prints c(S) ≥ ℓ; under the printed definition no threshold exists, and the paper's own p. 12 identities S_r(k; k̃) = S*_r(k) and S_2(k; 2̃) = k²+2k would fail. Both readings are settled here. No human has checked the argument line by line.
 
 

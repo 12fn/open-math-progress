@@ -1,5 +1,7 @@
 # Question 7.3 has a negative answer in both codimensions
 
+
+**Standalone repository with a draft paper:** [12fn/cube-slice-reconstruction](https://github.com/12fn/cube-slice-reconstruction).
 Brandenburg, Curtis, Giardino, Meroni and Padrol, [*Reconstruction of slices of cubes*, arXiv:2610.09939v1, Question 7.3, p. 27](https://arxiv.org/pdf/2610.09939v1#page=27), ask
 
 > Can slices of the cube of codimension two and three be recovered from their graphs?

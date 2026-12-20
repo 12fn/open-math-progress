@@ -1,5 +1,7 @@
 # Locating the Hoffman–Singleton graph
 
+
+**Standalone repository with a draft paper:** [12fn/hoffman-singleton-locating](https://github.com/12fn/hoffman-singleton-locating).
 > **Trust.** Computer-assisted. The seven-colouring, the lower bound for at most five colours, the graph facts and the counting lemmas are kernel-checked in Lean 4; the exclusion of six colours is an exhaustive symmetry-reduced search, confirmed by an independent referee ([audit-astra](audit-astra/AUDIT.md)) with its own enumerator and per-case CaDiCaL UNSAT proofs checked by drat-trim. The cube files and DRAT proofs (about 150 MB) are not included; `audit-astra/batch.py` and the commands in the audit regenerate and check them. No human has checked the argument line by line.
 
 

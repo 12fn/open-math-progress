@@ -1,5 +1,7 @@
 # Multinomial Sidon numbers after order 16
 
+
+**Standalone repository with a draft paper:** [12fn/multinomial-sidon](https://github.com/12fn/multinomial-sidon).
 > **Trust.** Computer-assisted (exhaustive search with certificates). The four witness Sidon sets were checked independently, and an independent automated referee ([audit-astra](audit-astra/AUDIT.md), SOUND) **reproduced s(17), s(18) and s(19) with its own exact search from scratch**. For **s(20)** the upper bound rests on the supplied search, confirmed by replay and by a second implementation of the certificate check; a fully independent search at n = 20 was not completed. Lean verifies the lower bounds and the search principle, not the numerical upper bounds. No human has checked the argument line by line.
 
 
