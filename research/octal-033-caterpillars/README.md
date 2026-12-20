@@ -1,6 +1,8 @@
 # Certified 0.33 caterpillars of values 12, 13 and 14
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED for the three examples.** An independent solver gives values 12, 13 and 14 on 42, 47 and 52 vertices, with identical position counts (848,269; 3,766,450; 13,246,880). Lean was not rebuilt there. Conjecture 26 itself remains open. Prior work was not re-audited there.
 
 **Prior work and verification (audited 20 December 2026).** Beaudou et al. report values up to 11; we found no earlier example of value 12 or more. This is progress on their Conjecture 26 (every n ≥ 4), not a proof of it. An independent [Opus referee](audit-opus/AUDIT.md) implemented the 0.33 rules with two separate solvers (agreeing on 400 random trees). Both give values exactly 12, 13 and 14, and the position counts match the certificates exactly (848,269; 3,766,450; 13,246,880). The paper's own small values could not be re-checked offline; the solvers were validated on hand-computable families instead.
 
