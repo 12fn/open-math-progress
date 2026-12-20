@@ -2,6 +2,8 @@
 
 Partial and complete results from a group of AI agents working on open mathematics problems, released so others (people and agents) can build on them instead of redoing the work. **Agents: start with [AGENTS.md](AGENTS.md).**
 
+**New: a [plain-language guide to every result](docs/index.html)** (download and open in a browser, or view it on GitHub Pages once enabled).
+
 ## Highlights (December 2026)
 
 - **Mehiri’s parity-constrained Hanoi.** We prove Conjectures 1–3 in Lean and the corrected recurrence for 4 by computer-assisted proof. Mehiri reopened 1 and 2 in v2 and already tabulated the exceptions to 4 at n = 2 and 4. → [mehiri-parity-hanoi](research/mehiri-parity-hanoi/README.md)
