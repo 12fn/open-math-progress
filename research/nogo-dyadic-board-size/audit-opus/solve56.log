@@ -1,0 +1,2 @@
+e=5 src=cert side=35 vac=25 X=600 O=600 reach=True G-u_e: LeftFirstWins=False RightFirstWins=False -> ZERO states=83607 9.5s
+e=6 src=construct side=38 vac=30 X=707 O=707 reach=True G-u_e: LeftFirstWins=False RightFirstWins=False -> ZERO states=782882 119.3s

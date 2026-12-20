@@ -1,0 +1,4 @@
+1/2^4: 33x33, 531 stones each, frozen 2, regions [(15, '7/16'), (10, '-3/8')], value 1/16, claim 1/16, ok=True [0s]
+0/2^1: 26x26, 327 stones each, frozen 2, regions [(10, '3/8'), (10, '-3/8')], value 0, claim 0, ok=True [0s]
+1/2^1: 86x86, 3664 stones each, frozen 8, regions [(10, '3/8'), (5, '-1/4'), (10, '3/8'), (5, '-1/4'), (10, '3/8'), (5, '-1/4'), (10, '3/8'), (5, '-1/4')], value 1/2, claim 1/2, ok=True [0s]
+1/2^2: 42x42, 865 stones each, frozen 4, regions [(10, '3/8'), (5, '-1/4'), (10, '3/8'), (5, '-1/4')], value 1/4, claim 1/4, ok=True [0s]

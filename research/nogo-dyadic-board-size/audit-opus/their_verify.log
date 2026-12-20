@@ -1,0 +1,28 @@
+CHECK
+e=0  side=4  vacancies=2  moves=1  edges=0
+e=1  side=21  vacancies=5  moves=3  edges=2
+e=2  side=28  vacancies=10  moves=8  edges=6
+e=4  side=34  vacancies=20  moves=18  edges=16
+e=5  side=35  vacancies=25  moves=23  edges=21
+e=10  side=42  vacancies=50  moves=48  edges=46
+e=35  side=63  vacancies=175  moves=173  edges=171
+e=128  side=104  vacancies=640  moves=638  edges=636
+e=1024  side=254  vacancies=5120  moves=5118  edges=5116
+rc=0
+REPLAY
+35x35 setup and 19919 direct comparisons passed, exact value 1/32
+rc=0
+TESTS
+All saved boards matched, and the graph checks passed for e=0 through 128
+Rejected false exponent (missing or ambiguous edge)
+Rejected broken bend with counts preserved (no chain)
+Rejected missing comparisons (missing or false root)
+Rejected unproved loss (unanswered challenge)
+Rejected unproved win (bad winning move)
+Rejected impossible reply (bad winning move)
+rc=0
+lean/lean.sh: 11: exec: lean: not found
+lean/lean.sh: 11: exec: lean: not found
+leanrc=127
+lean/lean.sh: 11: exec: lean: not found
+leanrc=127
