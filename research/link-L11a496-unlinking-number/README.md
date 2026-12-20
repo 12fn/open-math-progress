@@ -1,6 +1,8 @@
 # L11a496 requires four crossing changes
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **u ≥ 4 is CONFIRMED** via the second argument: from the PD code, signature −4 from both surfaces, nullity 0, zero linking numbers and triple linking number of size 1. After switching crossings 1–4, the Kauffman bracket equals that of the 3-component unlink. That is consistent with the unlinking movie but not a proof of it. c₄ and the lattice argument were not checked separately. Prior work was not re-audited there.
 
 
 **Verdict · DONE.** For the three-component link in

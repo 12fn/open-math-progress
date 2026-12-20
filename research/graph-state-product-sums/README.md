@@ -1,6 +1,8 @@
 # Shorter product sums for graph-state classes 19, 586 and 3718
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **All five sums CONFIRMED exactly.** The class-586 lower bound of 20 and the class identifications were not checked. Prior work was not re-audited there.
 
 
 **Verdict — DONE for item 6.** All three requested lengths are achieved by explicit exact identities. Two admit still shorter sums. The minimum ranks of the three states remain undetermined here.

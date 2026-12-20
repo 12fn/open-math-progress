@@ -1,6 +1,8 @@
 # Chang–Chen (6.1) in dimensions 5 through 11
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, Lean rebuilt for d = 2–11.** An independent recursion also gives nested intervals at the first stages. Prior work was not re-audited there.
 
 
 **Verdict — proved, with both inequalities strict.** This holds simultaneously for every integer stage $m\ge1$ on the ordinary unit-weight Sierpinski gasket. The proof covers $2\le d\le11$, including the earlier dimensions as checks. It does not settle $d\ge12$.

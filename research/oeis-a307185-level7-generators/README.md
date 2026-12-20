@@ -1,6 +1,8 @@
 # Exactly 415,513,391 level-7 generators
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED BY REPLAY** of our referee's independent enumerator: every per-sink count matches for k = 1–7 (total 415,513,391). This is a replay, not a third method. Prior work was not re-audited there.
 
 
 **Verdict — settled by exact enumeration.** The seventh term of [OEIS A307185](https://oeis.org/A307185) is **415,513,391**.

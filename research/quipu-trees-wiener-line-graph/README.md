@@ -1,6 +1,8 @@
 # Unbounded degree after two line graphs
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, Theorem 1 Lean rebuilt.** An independent program built T and L(L(T)) for all seven certificates and found equal Wiener indices. Theorem 2 and the minimum branch count were not checked. Prior work was not re-audited there.
 
 
 **Verdict — proved.** For every integer $D\ge10$ there is an admissible quipu-like tree of **maximum degree exactly $D$**. For each such degree one fixed pattern of attachments works with every cord longer than any prescribed bound. The main string remains unsubdivided and its end edges have length one.

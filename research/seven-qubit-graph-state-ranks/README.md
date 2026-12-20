@@ -1,6 +1,8 @@
 # Exact ranks on seven qubits and improved lower bounds for odd rings
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **All six 12-term sums CONFIRMED** with independent code. **Rank 12 is CONFIRMED for classes 40, 42 and 44** (cuts recomputed, argument read). **For classes 39, 41 and 45 the independent count reaches only 11;** rank 12 there rests on the leaf argument of §6, which our Opus referee checked but the second machine did not (verify.py replays cleanly). The nine-qubit rows and the ring family were replayed or not checked. Prior work was not re-audited there.
 
 
 **Verdict — the lower-bound milestone in item 4 is met.** All six target seven-qubit ranks are exactly 12. The stronger question of the exact rank of every odd cycle remains open here.

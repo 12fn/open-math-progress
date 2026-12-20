@@ -1,6 +1,8 @@
 # No seeds of the Zhang–Fan–Mesnager form at eight lengths
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, Lean rebuilt** (all eight lengths, and the spectrum to M = 100). An independent search agrees for even M from 6 to 28. The extension to M = 166 was not checked. Prior work was not re-audited there.
 
 
 **Verdict.** No binary seed of the prescribed form exists in any requested cell. All eight exclusions have Lean 4.33.1 proofs, as well as two separate C++ enumerations.

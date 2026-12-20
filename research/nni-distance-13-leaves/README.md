@@ -1,6 +1,8 @@
 # The unrooted NNI distance on 13 leaves
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **Distance exactly 24 for the stated pair is CONFIRMED** by an independent search with no leaf merging: balls of radius 12 and 11 (365,540,865 and 155,814,373 trees) are disjoint, while radii 12 and 12 meet. The diameter upper bound and the radius 23 were not checked. Prior work was not re-audited there.
 
 
 **Solved.** The labelled unrooted NNI graph on 13 leaves has **diameter 24 and radius 23**. The following pair has distance **exactly 24**. Read each expression as a binary tree, disregard sibling order and attach leaf 0 to the outermost node. All thirteen leaves have distinct labels.

@@ -1,6 +1,8 @@
 # Independent-set bounds in every dimension and stage
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, Lean rebuilt for every d and m.** An independent recursion agrees for d = 1–12 at the first stages. Prior work was not re-audited there.
 
 
 **Verdict — proved.** Chang, Chen and Yan's [arXiv §VII (7.1)–(7.2)](https://arxiv.org/pdf/1103.2203#page=19), published as [*Filomat* 27 (2013), p. 36, (42)–(43)](https://www.pmf.ni.ac.rs/filomat-content/2013/27-1/F27-1-4.pdf#page=14), hold for every integer $d\ge1$ and every integer $m\ge1$. The [paper proof](proof.md) opens with the source quotation and formulas. The result covers the ordinary $b=2$ gasket at unit activity.

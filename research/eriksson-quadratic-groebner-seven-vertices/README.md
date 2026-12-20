@@ -1,6 +1,8 @@
 # Both seven-vertex trees admit quadratic Gröbner bases
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED, Lean rebuilt.** An independent count of standard monomials equals the number of distinct images through degree 20 for both trees (469 and 345 quadratics). Prior work was not re-audited there.
 
 
 **Verdict — proved for every full rooted binary tree on exactly seven vertices.** In [Eriksson, *Toric Ideals of Homogeneous Phylogenetic Models*, §2, Conjecture 2](https://arxiv.org/pdf/math/0401175#page=2), the exact statement is

@@ -1,6 +1,8 @@
 # Zheng's chemical-tree conjecture is false: an independent confirmation of Vukičević (2010)
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **CONFIRMED numerically:** an exact search over tree shapes gives thresholds rising to −0.7943 at n = 400, below −0.7926 and well past −0.7471. As stated above, this is not a new result. Prior work was not re-audited there.
 
 
 **Zheng’s conjecture is false.** The true limit is the unique negative root $\beta$ of

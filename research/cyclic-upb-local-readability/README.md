@@ -1,6 +1,8 @@
 # No basis of the two cyclic UPB spans is locally readable
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **The exact (zero-error) statement for K₆ and K₈ is CONFIRMED** by reading §§1, 2 and the short proof in §4, with a check of the long cycles. The positive error bound, the generic extension and the Lean files were not checked. Prior work was not re-audited there.
 
 
 **Verdict — DONE for SHORTLIST §3 (unpublished note).** The answer is **no** for every faithful realization of the cyclic one-factorizations of \(K_6\) and \(K_8\). There is no genericity caveat in either case.

@@ -1,6 +1,8 @@
 # Order 36, cross magnitudes 0 and 12
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human. "New" means only that the audit found no earlier result.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, and audited for prior work on the web. Not checked by any human.
+>
+> **Second-machine check (20 December 2026):** **The eight matrices are CONFIRMED.** The maximum of eight given the first block and the bound of 17 were not checked. Prior work was not re-audited there.
 
 
 **Verdict — yes.** There exist **eight** mutually quasi-unbiased
