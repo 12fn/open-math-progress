@@ -1,0 +1,12 @@
+hept(cycle) S=[0, 1, 3, 4] ZXIXZII ZIIIIZX: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['ZXIXZII'] unique_on_cB=['ZIIIIZX']
+hept(cycle) S=[0, 1, 3, 5] YYIXIXI YIXIXIY: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['YYIXIXI'] unique_on_cB=['YIXIXIY']
+hept(cycle) S=[0, 1, 3, 6] XZIIIIZ XIXIYYI: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['XZIIIIZ'] unique_on_cB=['XIXIYYI']
+hept(cycle) S=[0, 1, 4, 6] XZIIIIZ XIYYIXI: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['XZIIIIZ'] unique_on_cB=['XIYYIXI']
+hept(cycle) S=[0, 3, 4, 6] ZIIZXIX ZXZIIII: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['ZIIZXIX'] unique_on_cB=['ZXZIIII']
+graph 40 -> C7 relabelling (0, 1, 6, 3, 4, 2, 5)
+39 leaf nbr 1 core [2, 3, 4, 5, 6] eq6 True every triple single weight-3 word True words==leaves.json True pairwise 3 axes True pair ranks 4 True
+   affected ['IIYYX', 'IYXIY', 'YIIXY', 'ZZIIX'] direct==sign True conflicting affected pairs 4 [('IIYYX', 'IYXIY'), ('IIYYX', 'YIIXY'), ('IYXIY', 'ZZIIX')]
+41 leaf nbr 4 core [1, 2, 3, 5, 6] eq6 True every triple single weight-3 word True words==leaves.json True pairwise 3 axes True pair ranks 4 True
+   affected ['IIZZX', 'IXYIY', 'IYXYI', 'IZIXZ', 'YIYXI', 'YYIIX'] direct==sign True conflicting affected pairs 10 [('IIZZX', 'IXYIY'), ('IIZZX', 'IYXYI'), ('IIZZX', 'IZIXZ')]
+45 leaf nbr 6 core [1, 2, 3, 4, 5] eq6 True every triple single weight-3 word True words==leaves.json True pairwise 3 axes True pair ranks 4 True
+   affected ['IIXZZ', 'IXZXI', 'IYIYX', 'IZYIY', 'XIZIX', 'XZIZI', 'YIIXY', 'YYXII', 'ZIYYI', 'ZXIIZ'] direct==sign True conflicting affected pairs 30 [('IIXZZ', 'IXZXI'), ('IIXZZ', 'IYIYX'), ('IIXZZ', 'IZYIY')]

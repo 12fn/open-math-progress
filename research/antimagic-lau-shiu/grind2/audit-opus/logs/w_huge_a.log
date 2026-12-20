@@ -1,0 +1,18 @@
+interior odd-m, b<=25, a<=2000: non-3 classifications = 0 of 147371
+250 3 5 slab OK
+256 3 5 slab OK
+512 3 9 slab OK
+1000 5 7 slab OK
+998 7 9 slab OK
+1024 5 13 slab OK
+600 9 11 mixed OK
+400 15 19 mixed OK
+300 21 27 mixed OK
+256 11 43 mixed OK
+200 15 59 mixed OK
+504 7 27 mixed OK
+huge-a witnesses 12 bad 0
+
+real	0m57.872s
+user	0m56.924s
+sys	0m0.923s

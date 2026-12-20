@@ -1,0 +1,80 @@
+Sat Dec 19 23:57:31 UTC 2026
+python3 -B verify_constants.py
+Rejected mutation of density exponent
+Rejected mutation of square root
+Rejected mutation of interval exponent
+Verified numerical margins and affine row counts
+
+real	0m0.032s
+user	0m0.022s
+sys	0m0.010s
+Sat Dec 19 23:57:31 UTC 2026
+python3 -B test.py
+Verified uniform chain and 35 valuation-ten rows
+Rejected mutation 0 163 123 8428 114688 Rejected: chain collision at modulus 1
+Rejected mutation compatible at 1103, t=3061038
+
+real	0m4.685s
+user	0m4.322s
+sys	0m0.362s
+Sat Dec 19 23:57:35 UTC 2026
+python3 -B verify_mixed.py
+Verified 7 7 1 7 3 7 4 7 5 7 6
+Verified 7 7 1 7 2 7 3 7 4 7 5
+Verified 3 3 2
+Verified 5 3 1 5 2
+Rejected mutation bad exclusion list at row 1: 7 7 1 7 2 7 3 7 4 7 5 7 6
+Rejected mutation bad exclusion list at row 2: 7 1 0 3 2 7 1 7 3 7 4
+Rejected mutation bad exclusion list at row 3: 3 1 0 3 1
+Rejected mutation bad exclusion list at row 4: 5 1 0 3 1 5 1 5 2 5 3 5 4
+
+real	0m9.008s
+user	0m8.479s
+sys	0m0.526s
+Sat Dec 19 23:57:44 UTC 2026
+python3 -B verify_powers.py 11
+Verified early reversals for 69 pairs
+Rejected removal of the first exception
+Long phases verified in 1024 groups
+Long phases verified in 1024 groups
+Long phases verified in 1024 groups
+Long phases verified in 1024 groups
+Verified 19305 choices with 39 listed exceptions
+
+real	5m3.078s
+user	3m58.698s
+sys	0m0.954s
+Sun Dec 20 00:02:48 UTC 2026
+python3 -B verify_affine.py 11
+Verified 1164 rows
+Verified all affine exclusions
+Rejected bad slope
+Rejected removal of the periodic rows at 5
+
+real	0m17.598s
+user	0m17.354s
+sys	0m0.281s
+Sun Dec 20 00:03:05 UTC 2026
+python3 -B verify_powers.py 12
+Verified early reversals for 90 pairs
+Rejected removal of the first exception
+Long phases verified in 2048 groups
+Long phases verified in 2048 groups
+Long phases verified in 2048 groups
+Long phases verified in 2048 groups
+Verified 35490 choices with 56 listed exceptions
+
+real	23m44.985s
+user	19m24.577s
+sys	0m3.681s
+Sun Dec 20 00:26:50 UTC 2026
+python3 -B verify_affine.py 12
+Verified 1469 rows
+Verified all affine exclusions
+Rejected bad slope
+Rejected removal of the periodic rows at 5
+
+real	1m2.722s
+user	0m32.985s
+sys	0m0.370s
+Sun Dec 20 00:27:53 UTC 2026

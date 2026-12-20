@@ -1,0 +1,24 @@
+-- The ordered labels really index 39 distinct squares.
+theorem distinct : Function.Injective witness := by
+  intro i j e
+  by_contra ne
+  have h := (verified.2 i j ne).2.1
+  rw [e] at h
+  simp [occurrences, sum10] at h
+
+theorem asSet : ∃ S : Finset Square, S.card = 39 ∧
+    (∀ x ∈ S, Balanced x) ∧ (∀ x ∈ S, ∀ y ∈ S, x ≠ y → Orthogonal x y) := by
+  classical
+  refine ⟨Finset.univ.image witness, ?_, ?_, ?_⟩
+  · rw [Finset.card_image_of_injective _ distinct]
+    decide
+  · intro x hx
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
+    exact verified.1 i
+  · intro x hx y hy ne
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hy
+    exact verified.2 i j (fun h => ne (congrArg witness h))
+
+#print axioms asSet
+end MOFS

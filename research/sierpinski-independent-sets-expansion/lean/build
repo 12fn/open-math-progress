@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -eu
+for unit in Blocks Tail Entropy Moments Limits Shift Scalar; do
+    ./run -o "$unit.olean" "$unit.lean"
+done
+./run Verdict.lean

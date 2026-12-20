@@ -1,0 +1,39 @@
+PASS n=10 edges=16 max_degree=4 connected=yes subsets=1024 alpha=3 f=3 anti_core=[] maximum=24 maximal_smaller=[[2, 7]]
+invalid edge REJECT bad vertex list in edges
+missing edge REJECT wrong alpha
+lost maximum REJECT wrong family of maximum sets
+false pair REJECT wrong smaller maximal sets
+anti-core REJECT anti-core test failed
+false f REJECT forcing test failed
+new adjacency and updated triples REJECT forcing test failed
+false maximum degree REJECT maximum degree failed
+PASS n=12 edges=41 max_degree=7 connected=yes subsets=4096 alpha=3 f=3 anti_core=[] maximum=16 maximal_smaller=[[0, 6]]
+missing scout triple REJECT wrong family of maximum sets
+false scout pair REJECT wrong smaller maximal sets
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Base
+Checking Ten
+Checking Bound
+Checking Family
+'Forcing.number_eq_iff_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.Ten.alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.Ten.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.Ten.connected' depends on axioms: [propext]
+'Forcing.Ten.maxDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.subcubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.Ten.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.Hole.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.Hole.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.atLeastTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Forcing.Ten.refutation :
+  ¬∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V),
+      Forcing.EmptyAntiCore G → Forcing.number G = G.indepNum → Forcing.WellCovered G
+Forcing.Ten.counter : Forcing.Counterexample Forcing.Ten.graph
+Forcing.lower.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (h : Forcing.Counterexample G) :
+  3 ≤ G.indepNum ∧ 2 * G.indepNum + 4 ≤ Fintype.card V
+Forcing.spectrum (n k : ℕ) : Forcing.Realized n k ↔ 3 ≤ k ∧ 2 * k + 4 ≤ n
+PASS axiom audit
+REJECT Lean alt mutation (false finite check)
+REJECT Lean pair mutation (false finite check)

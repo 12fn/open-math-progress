@@ -1,0 +1,29 @@
+Verified dimensions 4 and minimum weights 23 (length 29), 24 (length 30).
+Covered 10 pencil cases and 441 unordered frame extensions using 7 six-line cases.
+case 0 verified 60932 terminal masks
+case 1 verified 62002 terminal masks
+case 2 verified 126021 terminal masks
+case 3 verified 109293 terminal masks
+case 4 verified 109293 terminal masks
+case 5 verified 109293 terminal masks
+case 6 verified 111260 terminal masks
+case 7 verified 111260 terminal masks
+case 8 verified 109178 terminal masks
+case 9 verified 62772 terminal masks
+case 10 verified 13304 terminal masks
+case 11 verified 13740 terminal masks
+case 12 verified 34670 terminal masks
+case 13 verified 22768 terminal masks
+case 14 verified 19989 terminal masks
+case 15 verified 17294 terminal masks
+case 16 verified 2156 terminal masks
+All cases impossible.
+Rejected matrix
+Rejected missing pencil case
+Rejected missing six-line orbit
+Rejected row duplicate
+Rejected altered mask
+Rejected truncated stream
+29 23
+30 24
+Both certificates reproduced byte for byte.

@@ -1,0 +1,71 @@
+openalex 200 15587 06c6a741781c0d78d48500af7e4d667c9361ddb43cc42f6580224940f141dd9c https://api.openalex.org/works/https://doi.org/10.6084/m9.figshare.35306311.v1
+semanticscholar HTTP Error 404: Not Found https://api.semanticscholar.org/graph/v1/paper/DOI:10.6084/m9.figshare.35306311.v1?fields=title,citations.title
+archive 200 83 c736803c09eccec9a36ce9ed4143b9bd9851c35957124655ffdd12bfe884a684 https://api.figshare.com/v2/articles/35306311/versions
+sem-codish 200 1309 210762007ad424af6c3d9cdaeb7e40937263fa6f1c267bc022fef68374fc88a8 https://api.semanticscholar.org/graph/v1/paper/ARXIV:1505.01962?fields=title,citations.title
+sem-paeth HTTP Error 429:  https://api.semanticscholar.org/graph/v1/paper/ARXIV:1808.05212?fields=title,citations.title
+cites-codish HTTP Error 429: Too Many Requests https://api.openalex.org/works?filter=cites:W1518055973&select=id,title
+cites-paeth HTTP Error 429: Too Many Requests https://api.openalex.org/works?filter=cites:W2886276615&select=id,title
+paeth 200 38401 171e8ee5503178dd7b826f093bf869f06796f0da8ed31780ae147a2397ad8419 https://arxiv.org/abs/1808.05212
+codish 200 43401 ee2c9da5c9b9630ae2c826fc6c4efc72114cf66ff0eaa3ff06f7e00d1940f37d https://arxiv.org/abs/1505.01962
+aixiv HTTP Error 403: Forbidden https://aixiv.online/abs/2612.03872
+newmean 200 144505 5c41e694835a81fc5cadedff71021fdc38539690561722bbe9556585d75fe9c5 https://bertdobbelaere.github.io/sorting_networks_avgswaps.html
+newmax 200 15627 575c813e638b74a6087fd705960f62814dafe3640850ec002de9b0885685897e https://bertdobbelaere.github.io/sorting_networks_maxswaps.html
+arxiv 200 253695 f258e2c159ee63cd9e4421c8bf2f0b6bf2ffda5b6f930f80c6ea5c7f8c2fb170 https://arxiv.org/search/?query=sorting+network&searchtype=all&order=-announced_date_first&size=50
+gh-pr 200 252008 95b835219af8f8d5d5b8701afd455099092b4333cb7681f537cb5d1eda4aa8ac https://github.com/bertdobbelaere/SorterHunter/pull/26
+gh-issues 200 199335 fc27e3eeafc8cc4327b4690867425f0bfba7a397bb221728b6c3f30a86ac2328 https://github.com/bertdobbelaere/SorterHunter/issues
+gh-witness 200 732 3b2baed8e58653d31f36c6340939b5142cd06a84dd70de7aa03c62ff874d0f85 https://raw.githubusercontent.com/bertdobbelaere/SorterHunter/master/Networks/Sorters_Low_Avg_Swaps/Sort_LS_17_71_12.json
+gh-last 200 1377 bbf7d37353e2e0bc2c1bb42f4a588ee7a2a70d8c10262a6d6d35764813fbcc37 https://raw.githubusercontent.com/l4rp7/formal-conjectures-proofs/main/sorting-networks-wave3/sort-ls-17-71-12/README.md
+gh-prs 200 205939 31d6e706ad6be1c0d6ae2867dd1fbbfb03fc55a16a5978fef2b161751f2b1d43 https://github.com/bertdobbelaere/SorterHunter/pulls?q=is%3Apr
+mathworld 200 78790 ace0369b5b06745b0705d02f99269cb62b99b23c11fd7a28bbb09801b1e92c5b https://mathworld.wolfram.com/SortingNetwork.html
+gh-catalogue 200 3674592 4c8cb6ea5b7947df20fb84e6c912c3aa3c893ebda974620f7f8df19ce1ab0e02 https://raw.githubusercontent.com/eli3360593302-hue/published-preprints/main/catalogue/index.csv
+lts0 200 1028 86183e82adf649a3a084e26f45c0a5ec041ee9307379339540c13be0336896e3 https://lefttosolve.com/api/problems?q=sorting%20network
+lts1 200 12439 789e3baf619426d7d71f847ce31c5d4b928ebc1d3678e78b7693e5d67ea7a5d7 https://lefttosolve.com/api/problems?q=24.90392940
+lts2 200 150 cba25bf9e5a6441abf7f3adaa1bcb2c60633a61351ddd25082f49437b3403cba https://lefttosolve.com/api/problems?q=SorterHunter
+iis0 200 31846 95508d34d23967192adaa858bce1296fdb59481666411b6c5f8d13223e3866ec https://isitsolved.com/search?q=sorting%20network
+iis1 200 22214 d0c961eac885fc4f273e82e66885c0bb50ccc8007817ded4ceda135ace696d31 https://isitsolved.com/search?q=24.90392940
+iis2 200 22241 3b1d857758d6d50a7e59c62cc3963a107311544f217d92ceb897984aa8fe0698 https://isitsolved.com/search?q=SorterHunter
+oeis0 HTTP Error 403: Forbidden https://oeis.org/search?fmt=json&q=sorting%20network
+oeis2 HTTP Error 403: Forbidden https://oeis.org/search?fmt=json&q=SorterHunter
+oeis1 HTTP Error 403: Forbidden https://oeis.org/search?fmt=json&q=24.90392940
+mo0 HTTP Error 403: Forbidden https://mathoverflow.net/search?q=sorting%20network
+mo1 HTTP Error 403: Forbidden https://mathoverflow.net/search?q=24.90392940
+mo2 HTTP Error 403: Forbidden https://mathoverflow.net/search?q=SorterHunter
+zenodo1 200 437 de3c499e52cbc09da77482e370e69edf03cee55d8e74a7ecb7abe7e4f7454ed8 https://zenodo.org/api/records?size=20&q=24.90392940
+zenodo2 200 30484 f10e41e1f6d1106d2aa00fa1481225f662b58f8fe2c4066236a93ceb2859f3e1 https://zenodo.org/api/records?size=20&q=SorterHunter
+zenodo0 200 144845 a2240045c253cd856710760f328b289a8e4c383289afee288cc737d215728b2e https://zenodo.org/api/records?size=20&q=sorting%20network
+datacite The read operation timed out https://api.datacite.org/dois/10.6084/m9.figshare.35306311.v1
+dc1 The read operation timed out https://api.datacite.org/dois?page%5Bsize%5D=50&query=24.90392940
+dc0 The read operation timed out https://api.datacite.org/dois?page%5Bsize%5D=50&query=sorting%20network
+hex0 HTTP Error 403: Forbidden https://hexagonmath.org/search?q=sorting%20network
+hex1 HTTP Error 403: Forbidden https://hexagonmath.org/search?q=24.90392940
+hex2 HTTP Error 403: Forbidden https://hexagonmath.org/search?q=SorterHunter
+armchair-mathematics 200 48334 a39b3ff08ad06c5e2ff0eb26392abe36adc1649f95e642132563639a2d63cf2e https://raw.githubusercontent.com/incrediblecrab/armchair-mathematics/HEAD/README.md
+sniper 200 35081 16ebed295d6a08c7015d0bfdeb7cf2677b9650d9b8919e7fd052a6b3a6f78389 https://raw.githubusercontent.com/FlareZ123/sniper/HEAD/README.md
+mathematical-results 200 4471 1dd2550737d4fe97ba7bcbef5459cea2aebea053f59426c0ae669f831dfe29f7 https://raw.githubusercontent.com/InfinitySpeed/mathematical-results/HEAD/README.md
+formal-papers-2026 200 715 a147c972a82071d284a3ee0714123b7665c582572123e346a4c47399ec4c92ad https://raw.githubusercontent.com/google-deepmind/formal-papers-2026/HEAD/README.md
+conjecture-lab 200 60827 2d2dcb1a3b181bb79903b4469fbf067a9dc163af884fa767ec76f6df1f183bf7 https://raw.githubusercontent.com/RyGuy108/conjecture-lab/HEAD/README.md
+proof-ledger 200 55245 ddfcb482fb6114fcdfc6c6d9b665e4ec0c9f667ca9c18372de481e6722196349 https://raw.githubusercontent.com/vinnor/proof-ledger/HEAD/README.md
+solved-conjectures 200 193144 01a6e176aadd33b1137591705335d2897ec0406674d2d56fa826f01e55666d72 https://raw.githubusercontent.com/LuminaBench/solved-conjectures/HEAD/README.md
+trureturing 200 20527 180a1a04aae5197c0deb255cde917852343a0ed03a3cd86f4a70cefbe1016af3 https://raw.githubusercontent.com/the-omega-institute/trureturing/HEAD/README.md
+ai-math-catalogue 200 216946 5f96346936231438dae60c29614d67bfdd32fe9faa25e3d964540eb59c306054 https://raw.githubusercontent.com/icyklop/ai-math-catalogue/HEAD/README.md
+dc2 The read operation timed out https://api.datacite.org/dois?page%5Bsize%5D=50&query=SorterHunter
+oa-paeth 200 9817 1656c8a915343685df67918e197e303057e7c2e2813180d70f5eff51084c376f https://api.openalex.org/works/W2886276615
+arxiv-shlok 200 15197 6194ef5d1cb04aee7d714b36451f3fa7c44e1e1e88cb7f23c07e3cbeeb464ed3 https://arxiv.org/search/?query=Shlok+Bendkule&searchtype=author
+sem-paeth-match 200 174 39956309c68143ada464a476c97b92cdf6e21083ce14849f6cbc86c96019df3b https://api.semanticscholar.org/graph/v1/paper/search/match?query=Non-Interfering%20Concurrent%20Exchange%20%28NICE%29%20Networks&fields=title,citations.title
+arxiv-swap 200 15295 f484c093a04db49bfb1d32d0fcec5c6e6564ac1e83a9133800dd66f4e322f537 https://arxiv.org/search/?query=%22sorting+network%22+AND+%22swap+count%22&searchtype=all
+arxiv-title 200 15273 dc6ed3302f2d220237de671f7b7fa0c0496080aa70eedeab50d7ae15df3ab9d5 https://arxiv.org/search/?query=Forty-Two+New+Certified+Extremal+Records&searchtype=title
+zen-swaps HTTP Error 400: BAD REQUEST https://zenodo.org/api/records?size=50&q=%22sorting%20network%22%20AND%20%22swaps%22
+zen-avg HTTP Error 400: BAD REQUEST https://zenodo.org/api/records?size=50&q=%22AVGSWAPS%22
+zen-sort HTTP Error 400: BAD REQUEST https://zenodo.org/api/records?size=50&sort=mostrecent&q=%22sorting%20networks%22
+gh-sortforge 200 6323 f32b1705238dec12352a9666f8bf69f34d9252d68c8aa29c9514fbcb7b258d87 https://raw.githubusercontent.com/sortforge/sortforge/HEAD/README.md
+figswaps 200 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945 https://api.figshare.com/v2/articles?resource_doi=10.6084%2Fm9.figshare.35306311.v1
+gh-issue25 200 218534 81e1a4f88fddf6028132292cfb181311a5c7708710b7b1b2f92efcc321f91a7b https://github.com/bertdobbelaere/SorterHunter/issues/25
+gh-pr24 200 217940 dcb1136bd0a32067c31eb73bfc25fc29715fdfa6314c32e23d3c9a789fcd4eb6 https://github.com/bertdobbelaere/SorterHunter/pull/24
+gh-armchair 200 242863 5afad1e80b781b51dd198a4e64b13098bed28e416b3b676f380cf3adf88c4d9f https://github.com/incrediblecrab/armchair-mathematics/tree/main/results
+gh-sweeps 200 3925 8683a5ad634ca35e48418934fa4be15e9f51c7489accfc38bb366fe3eb77913f https://raw.githubusercontent.com/incrediblecrab/armchair-mathematics/HEAD/results/arxiv-sweeps/README.md
+gh-follow 200 77406 a8754f5ad052e4e1a917f8f69006146d725e52f55b0b1817203a1e51a1a9dd16 https://raw.githubusercontent.com/l4rp7/formal-conjectures-proofs/HEAD/README.md
+gh-results 200 196014 478cf4001df25b7458f111d440e0a79e0098a163962ae5928fed2d8eba34fc37 https://github.com/l4rp7/formal-conjectures-proofs/tree/main/sorting-networks-wave3
+gh-tools 200 279580 240a91a724ccd06b3cada73196cab1cf2234a8a6336abd02076bae509f25ffd5 https://github.com/bertdobbelaere/SorterHunter
+zen-avg 200 440 f707c0d23f4b36b7392c36e456d720c9b3e6667cc43bff3597c56ed20e920334 https://zenodo.org/api/records?size=20&q=%22AVGSWAPS%22
+zen-swaps 200 463 d2b79eec387ff923bcc8d76a3f311f781d6fb39ce85783644ac1cf2c234acf7b https://zenodo.org/api/records?size=20&q=%22sorting%20network%22%20AND%20%22swaps%22
+zen-sort 200 124806 64c2a81245c3d2e9be766ec632ebdb28183a87cf164a137594817e6072d0e89c https://zenodo.org/api/records?size=20&sort=mostrecent&q=%22sorting%20networks%22

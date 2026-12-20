@@ -1,0 +1,22 @@
+# What the Lean theorem checks
+
+Run `./build` here. The runner reads the toolchain and built dependencies of the supplied FC project, sets a local import path, and uses the requested 6 GB systemd scope. The final declaration is `Gasket.verdict` in [Verdict.lean](Verdict.lean). Its proof has two mathematical inputs, expressed as arguments. The [paper proof](../proof.md) proves them both. Lean does **not** construct the graphs or prove the scalar Laplace expansion.
+
+## Interface to the ordinary gasket
+
+The normalization is that of [Chang, Chen and Yan, Filomat (2013), equations (1), (3), (45)–(47)](https://www.pmf.ni.ac.rs/filomat-content/2013/27-1/F27-1-4.pdf). The integer called N in most files and n in the limit files is d+1. All logarithms are real natural logarithms. Counts are taken in the reals.
+
+* [Tail.lean](Tail.lean) defines `invCount m` by (2) of the proof. For m=N this is the paper's $f_d(1)$, and for m=N-k the stage-one count with a specified k-subset of corners occupied and all others empty. Matching the counts to this recurrence is the bijection in §1.
+* [Blocks.lean](Blocks.lean) uses an arbitrary finite type of blocks. A list entry $(i,j)$ represents one junction, distinct from all other entries even if endpoints recur. `turn` shifts the argument of exactly its two functions when the bit is one. `deg` counts incident entries. `avg` and `bin` are recursive expectations over independent Bernoulli trials. `comparison` proves the log inequalities in §2 before division by half the block count.
+* [Entropy.lean](Entropy.lean) uses `raw` to sum both choices with unit weight. The empty list multiplies the block weights at zero. Consequently `closed N es` sums the product of shifted involution counts. `rescale` and `degrees` prove the normalization including the two ends of each junction. `weight` is $g$, `prob` is $p$, `base` is $2\log I_N+N\log(1+r^2)$ and `lo`, `hi` are the two endpoints in (4). Values of `weight` for k>N are immaterial since degrees equal N.
+* The hypothesis `Represents z` means that for each N≥3 there is a `Model N` whose limiting entropy is z N. To supply it, take `M s` equal to the number of independent sets at paper stage s+1. The empty set gives `nonempty`, and restriction to the N subcopies gives `restrict`. Label the $2N^s$ blocks of the paired construction in §1 by the indicated finite type. List their junctions in any order for `edges s`. The disjoint-pair induction in §1 gives `distinct` and `regular`. The matching bijection identifies `closed` with the count on this paired graph, and deletion of the N outer corners and restriction to both copies give `glue`. These data use only counts and incidence, with no limit estimate assumed. `Model.entropy_tends` proves that `Model.entropy` is the limit per vertex with denominator $(N^{s+2}+N)/2$. `Model.squeeze` proves (4).
+
+## Analytic input and output
+
+* [Scalar.lean](Scalar.lean) uses one local estimate, `scalar A` for some nonnegative A. This says that for every integer $m\ge1$, twice the log count differs from
+  $m(\log m-1)+2\sqrt m-1/2-\log 2+7/(12\sqrt m)-7/(24m)$
+  by at most $A m^{-3/2}$. Equation (5) in §3 gives this for all sufficiently large m. Increase A by the maximum of the finitely many omitted scaled absolute errors, taking zero for an empty range. Lean proves the required adjacent ratio bound from this input.
+* [Shift.lean](Shift.lean) telescopes log weights one corner at a time, giving a uniform bound with growth $8^k$. [Moments.lean](Moments.lean) proves (7), binomial second moments, and controls the exponential error using $e^x-1-x\le(1+e^x)x^2$ and a summable $64^k/k!$ bound. This alternative to §4 is detailed in §6. [Limits.lean](Limits.lean) uses $t=N^{-1/2}$ and $r=t e^{-t/2}$, and verifies the elementary exp, log, and quadratic-average limits.
+* In [Verdict.lean](Verdict.lean), `formula q` divides the scaled formula by $N^2$. It is exactly (47) at q=17/48, with q replacing the last numerator coefficient. `residual` proves the limit $17/24-q$ for every real q. `verdict` specializes it to both coefficients and proves the ratio limit. The finite values at N below 3 are irrelevant. The stronger term of order $N^{-7/2}$ and the $O(N^{-4})$ error are paper results only.
+
+Each named endpoint is audited with `#print axioms`. Only propext, Classical.choice and Quot.sound occur. The finite arithmetic in Lean uses elementary order and ring proofs with tiny closed facts. There is no large finite enumeration. The exact rational series verifier is separate from Lean.

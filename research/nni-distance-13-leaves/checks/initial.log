@@ -1,0 +1,26 @@
+Read 286250580 labels in 0.445505s
+ACCEPT  (((a,a),((b,b),(c,c))),((d,d),((e,e),(f,f))))  max 23  time 2.57121s
+ACCEPT labelled path of length 23
+Expected rejection: REJECT: edge difference exceeds one
+Expected rejection: REJECT: NNI failed at step 5
+Expected rejection: REJECT: repeated or unknown shape
+Read 286250580 labels in 0.377227s
+ACCEPT  ((a,a),(((b,b),(c,c)),((d,d),((e,e),(f,f)))))  max 23  time 2.68587s
+Read 286250580 labels in 0.389467s
+ACCEPT  ((a,a),((b,b),(((c,c),(d,d)),((e,e),(f,f)))))  max 23  time 2.58994s
+Read 544982130 labels in 0.705921s
+ACCEPT  (((a,a),g),((b,b),((c,c),((d,d),((e,e),h)))))  max 23  time 5.12068s
+Read 544982130 labels in 0.715266s
+ACCEPT  ((a,a),(((b,b),g),((c,c),((d,d),((e,e),h)))))  max 23  time 4.96927s
+Read 1038217950 labels in 1.27318s
+ACCEPT  (((((a,a),(b,b)),g),h),((((c,c),(d,d)),i),j))  max 23  time 8.59444s
+Read 1038217950 labels in 1.25418s
+ACCEPT  ((((a,a),((b,b),(c,c))),g),((((d,d),h),i),j))  max 23  time 8.8015s
+Read 1038217950 labels in 1.32733s
+ACCEPT  ((((a,a),((b,b),g)),h),((((c,c),(d,d)),i),j))  max 23  time 8.84594s
+Read 1038217950 labels in 1.65091s
+ACCEPT  ((((a,a),g),((b,b),h)),(((c,c),i),((d,d),j)))  max 23  time 9.85782s
+Read 1038217950 labels in 1.49637s
+ACCEPT  (((a,a),g),(((b,b),h),(((c,c),i),((d,d),j))))  max 23  time 6.8772s
+Read 1038217950 labels in 1.3234s
+ACCEPT  ((((a,a),((b,b),g)),h),(((c,c),((d,d),i)),j))  max 23  time 5.36896s

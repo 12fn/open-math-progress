@@ -1,0 +1,258 @@
+<link rel="stylesheet" type="text/css" href="https://docs.handsontable.com/2.0.0/bower_components/handsontable/dist/handsontable.full.css"><script type="text/javascript" src="https://docs.handsontable.com/2.0.0/bower_components/handsontable/dist/handsontable.full.js"></script>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-145003992-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'UA-145003992-1');
+    </script>
+
+    <meta charset="UTF-8">
+    <title> Repository | Sport Scheduling Research Group </title>
+    <meta name="description" content="Round robin sports scheduling. New insights in algorithmic performance. Download instances and more."/>
+    <meta name="keywords" content="sport,sports,sport scheduling, sports scheduling, round robin, tournaments"/>
+    
+    <link href="../ssp.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href=./../phpBibLib/bibtex.css />
+
+    <link href= '../include/font-awesome-4.7.0/css/font-awesome.min.css' rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!-- replace by local file
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    -->
+    <script src="bootstrap.min.js"></script>
+    <script src="../include/run_prettify.js"></script>
+
+    <!-- Mathjax formula rendering -->
+   <script type="text/javascript" async
+     src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML">
+   </script>
+
+
+	
+    <!-- Copy to clipboard functionality -->
+    <script src="https://cdn.jsdelivr.net/clipboard.js/1.6.1/clipboard.min.js"></script>
+
+<!--
+    <script src="../include/bootstrap.min.js"></script>
+-->
+</head>
+
+<body>
+<div class="navbar navbar-default navbar-fixed-top col-sm-10 col-sm-offset-1">
+	<div class="container-fluid">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#mainNavbar">
+				<!-- If screen too small: make hamburger icon menu (icon = three vertical bars) -->	
+				<!-- Items obtained from vanvbar with id "MainNavbar" -->
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>                        
+				<span class="icon-bar"></span>                        
+			</button>
+			<a class="navbar-brand" href="../index.php" id="../index.php"><span class="navIcon"><i class="fa fa-home fa-2x"></i></span><span class="textIcon">Home</span></a>
+		</div>
+		<div class="collapse navbar-collapse" id="mainNavbar">
+			<ul class="nav navbar-nav">
+				<li><a href='/RobinX/index.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-pied-piper fa-2x'></i></span>RobinX</a></li>
+<li><a href='/RobinX/threeField.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-tags fa-2x'></i></span>3-Field</a></li>
+<li><a href='/RobinX/query.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-search fa-2x'></i></span>Query</a></li>
+<li><a href='/RobinX/validator.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-file-code-o fa-2x'></i></span>XML</a></li>
+<li class='dropdown active'><a class='dropdown-toggle' data-toggle='dropdown' href='#'><span class="fa-stack navbar-logo"><i class="fa fa-database fa-2x"></i><i class=''></i></span>Repository<span class='caret'></span></a><ul class="dropdown-menu"><li><a href='/RobinX/travelRepo.php'><i class='fa fa-folder navbar-logo'></i> Travel</a></li>
+<li><a href='/RobinX/breakRepo.php'><i class='fa fa-folder navbar-logo'></i> Break</a></li>
+<li><a href='/RobinX/costRepo.php'><i class='fa fa-folder navbar-logo'></i> Cost</a></li>
+<li><a href='/RobinX/COERepo.php'><i class='fa fa-folder navbar-logo'></i> Carryover</a></li>
+<li><a href='/RobinX/softConRepo.php'><i class='fa fa-folder navbar-logo'></i> Minimum soft</a></li>
+<li><a href='/RobinX/multiLeagueRepo.php'><i class='fa fa-folder navbar-logo'></i> Multi-league</a></li>
+<li><a href='/RobinX/satisfactionRepo.php'><i class='fa fa-folder navbar-logo'></i> Constraint satisfaction</a></li>
+<li><a href='/RobinX/../ITC2021/instances.php'><i class='fa fa-folder navbar-logo'></i> ITC2021</a></li>
+</ul></li><li><a href='/RobinX/contact.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-envelope-o  fa-2x'></i></span>Contact and more</a></li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+
+<div class="container-fluid text-center full">    
+  <div class="row content full">
+    <div class="col-sm-10 col-sm-offset-1 text-left main"> 
+<!-- The following script changes the colors of buttons. It thereby checks whether a color is stil allowed -->
+
+<script>
+var colorlist = [
+	"#555555",    /* Grey: tag can be present. */
+	"#4CAF50",    /* Green: tag must be present.  */
+	"#f44336",    /* Red: tag cannot be present. */
+    ];
+
+/* Use dictionary to keep track of current color distribution and max allowed occurances per colors */   
+var counterColor = {};
+var maxColor = {};
+
+
+function changeColor(index,  counterId, buttonId) {
+	/* Decrease old color */
+        counterColor[counterId][index]--;
+      
+	/* Choose next available color */ 
+    	var i;
+        for (i = 0; i < colorlist.length; i++) {
+        	index=Number(index)+1;
+          	if (index == colorlist.length) index = Number(0);
+      		if (counterColor[counterId][index] < maxColor[counterId][index]) break;
+        }
+	
+	/* Change the color and update counters */	
+	counterColor[counterId][index]++;   
+	document.getElementById(buttonId).style.background=colorlist[index];
+	document.getElementById(buttonId).value=index;
+
+	// Store current value in session storage so that we can retrieve the state after submitting to the server
+	sessionStorage.setItem(buttonId, index);
+    }
+</script>
+
+
+<script>
+function submitQuerry(){
+	// Loop over all buttons to check whether they are enforced or forbidden
+	var inputElements = document.getElementsByClassName('queryButton');
+	document.getElementById('requiredTags').value = "";
+	document.getElementById('forbiddenTags').value = "";
+	
+	for(var i=0; inputElements[i]; ++i){
+		if(inputElements[i].value==1){
+			document.getElementById('requiredTags').value += (inputElements[i].id + ";");
+		}
+		if(inputElements[i].value==2){
+			document.getElementById('forbiddenTags').value += (inputElements[i].id) + ";";
+		}
+	}
+	
+	// Save color counter
+	//sessionStorage.setItem("counterColor", JSON.stringify(counterColor));	
+}
+</script>
+
+<script>
+	// Execute this script every time that the page is loaded/reloaded
+	function loadData(){
+		var inputElements = document.getElementsByClassName('queryButton');
+		for(var i=0; inputElements[i]; ++i){
+			var idVal = sessionStorage.getItem(inputElements[i].id);
+			if(idVal !== null){
+				document.getElementById(inputElements[i].id).value=idVal;
+				document.getElementById(inputElements[i].id).style.background=colorlist[idVal];
+				// Correct color counters
+				if(idVal != 0){
+					counterColor[inputElements[i].name][idVal]++;
+					counterColor[inputElements[i].name][0]--;
+				}
+			} 
+		}
+	}
+</script>
+
+<script>
+	function retrieveTab(){
+		$(document).ready(function(){
+		// Active tab
+		$('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+			sessionStorage.setItem('activeTab', $(e.target).attr('href'));
+		});
+		var activeTab = sessionStorage.getItem('activeTab');
+		if(activeTab){
+			$('#myTab a[href="' + activeTab + '"]').tab('show');
+		}
+		});	
+	}
+</script>
+
+
+<!-- Use javascript to retrieve active tabs and pills -->
+
+<script type="text/javascript">
+$(document).ready(function(){
+// Active tab
+	$('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+		sessionStorage.setItem('activeTab', $(e.target).attr('href'));
+	});
+	var activeTab = sessionStorage.getItem('activeTab');
+	if(activeTab){
+		$('#myTab a[href="' + activeTab + '"]').tab('show');
+	}
+});
+</script>
+
+<!-- Retrieve instance file name and repository name from link (https://stackoverflow.com/questions/11319180/changing-php-variable-from-an-a-href-link) -->
+
+<!-- Read the repository -->
+
+<div class="container col-sm-8"> <!-- Start container -->
+	<div class="well" style="margin-top:10px;"> <!-- Start well -->
+	<div class="table-responsive-archives"> <!-- Start table responsive -->
+		<table class="table table-hover">
+	<thead>
+		<tr>
+			<th scope="col">Date (d,m,y)</th>
+			<th scope="col">Contributor</th>
+			<th scope="col">Objective</th>
+		</tr>
+	</thead>
+	<tbody>
+					<div class="page-header">
+					<h1>History of MinCost24 </h1>
+				</div>
+				<h2>Overview solutions</h2>	<tr>
+		<th scope='row'>28 - 09 - 2020</th>
+		<td>Van Bulck David</td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost24_SolALNS.xml>(0, 12494)</a></td>
+	</tr>
+	</tbody>
+	</table>
+	
+	<h2>Overview bounds</h2>
+	<table class="table table-hover">
+	<thead>
+		<tr>
+			<th scope="col">Date (d,m,y)</th>
+			<th scope="col">Contributor</th>
+			<th scope="col">Objective</th>
+		</tr>
+	</thead>
+	<tbody>
+	
+	<tr>
+		<th scope='row'>11 - 10 - 2020</th>
+		<td>Trick</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost24_Bound.xml>(0, 9040)</a></td>
+	</tr>
+	</tbody>
+</table>
+	
+</div> <!-- End body -->
+</div>
+</div>
+</div>
+
+
+<!-- Footer -->
+<div class="container-fluid text-center full">    
+  <div class="row content full">
+    <div class="col-sm-10 col-sm-offset-1 text-left main"> 
+      <footer class="pull-right">
+        <img src="../images/icon_UGent_EB_EN_RGB_2400_color.png" alt="Logo FEB" style="height:100px;"> 
+        <img src="../images/logo_UGent_EN_RGB_2400_color.png" alt="Logo UGent" style="height:100px;"> 
+      </footer>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

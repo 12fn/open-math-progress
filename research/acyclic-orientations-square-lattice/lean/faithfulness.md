@@ -1,0 +1,21 @@
+# From the paper to Lean
+
+The source is [Chang and Shrock, arXiv:1810.07357v1](https://arxiv.org/pdf/1810.07357), pp. 3–4 for the unique-source definition, (1.11), (3.2), (4.2) for the rate and (4.12), (4.19) for the target. [The paper proof](../proof.md) uses vertex dimensions, so its \(B(m+1,n+1)\) corresponds to `a0 m n 0 0`.
+
+## Objects
+
+* In `Grid.lean`, `AO m n s t` has the grid vertices \(\{0,\ldots,m\}\times\{0,\ldots,n\}\), with \(m,n\) **face** dimensions. This is the free rectangular square grid. The two integer arrays `h` and `v` give the horizontal and vertical unit edges by left or bottom endpoint. A 1 points east or north, a 0 west or south. Outside their domains the arrays are forced to zero. Thus no unused values are counted.
+* `Step` and `acyclic` require one orientation of every actual edge and a strictly increasing integer rank along every arrow. On a finite graph this is equivalent to acyclicity. Ranks rule out cycles by strict increase. Conversely a nonempty finite acyclic graph has a source by following predecessors until termination, so removing sources successively supplies ranks. Values outside the rectangle can be arbitrary. The existence of a rank is a proposition, so different ranks do not multiply the count.
+* `inside` and `rooted` put the root at \((s,t)\) and require directed reachability of all vertices. `Reach` starts there and appends any legal step of one of the four types. In an acyclic orientation the root cannot have an incoming edge from a vertex it reaches. Every other reached vertex has an incoming step. Conversely, in the finite acyclic graph with that sole source, following predecessors from any vertex must end there. This matches the prescribed source of the paper. The one-vertex graph is included with count one, irrelevant to the limits.
+* The only data fields of `AO` are the two arrays. `a0` uses `Nat.card`, after `Finite` is proved via injection. `rate` raises its real cast to the reciprocal of the vertex count. There is no use of a chromatic-polynomial oracle or a numerically estimated eigenvalue.
+
+## Theorems
+
+* `curl` is the bottom-right-top-left counterclockwise forward count **minus two**. `potential` and `minimum` prove `determine` for the specified root without moving sources. `rim`, `face` and `four` prove the local exclusions by strict rank inequalities on the boundary. `digit` adds one to the signed curl to make a member of `Fin 3`, padding outside with the middle value. `count_block` counts the permitted tuples with `decide +kernel`. In `pack`, the first coordinate changes fastest. `injective_code`, `packing` and `integer_bound` give the finite inequality for any valid root.
+* `Glue.lean` uses the lower left root. `stack` orients all joining edges from the bottom grid to the top grid, so the upper root is reached and the ranks can be shifted to separate the two grids. `super` is the supermultiplicative inequality. `swap` and `symm` exchange axes. `positive` supplies positivity of the count.
+* `Limit.lean` uses vertex dimensions for `cost`, the negative log count extended by zero on empty rectangles. `line` and `bulk` are the two normalized negative log limits via Mathlib's subadditivity lemma. `stripRate` and `alpha0` exponentiate their negatives with the required normalization. `Grid.square_grid` proves the two free strip limits exist with \(\alpha_0\le 79^{1/4}<3\). It has no limit assumptions. `Joint.lean` uses rectangular packing to prove `Grid.joint`, convergence to that very same constant along any filter with both dimensions tending to infinity.
+* `Powers.lean` certifies just the final rational comparison for the stronger estimate. Its integer test uses `decide +kernel`.
+
+## Scope
+
+The square-grid target follows from the free limits. Source independence, comparison with periodic boundaries, the larger strip transfer argument and the tiling corollary have mathematical proofs in the accompanying text. They are outside the Lean development. In particular the numerical vector is checked by two external programs. The small bound is independent of it. `./lean/check` rebuilds the imported local modules and prints theorem dependencies. The only axioms reported are `propext`, `Classical.choice` and `Quot.sound`.

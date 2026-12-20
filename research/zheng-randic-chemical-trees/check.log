@@ -1,0 +1,37 @@
+PASS. Integer inequalities, signs, and both 18-place enclosures verified.
+PASS. The 117-vertex tree beats the path at -4/5.
+PASS. Accepted control and rejected 76 corrupted certificates.
+PASS. Accepted example and rejected five replacements, including the path.
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Exponent
+Checking Tree
+Checking Bound
+Checking Family
+Checking Coupons
+Checking Crossing
+Checking Threshold
+Checking Result
+Randic.classification {n : ℕ} {x : ℝ} (hn : 10 ≤ n) (hx : x < 0) :
+  ((∀ a ∈ Randic.rivals n, Randic.index x a 1 < Randic.pathValue x n) ↔ Randic.alpha n < x) ∧
+    ((∀ (a : Randic.Limb), Randic.edges a + 1 = n → Randic.index x a 1 ≤ Randic.pathValue x n) ↔ Randic.alpha n ≤ x) ∧
+      (x = Randic.alpha n → ∃ a ∈ Randic.rivals n, Randic.index x a 1 = Randic.pathValue x n)
+Randic.solution :
+  ∃ x,
+    -(4 / 5) < x ∧
+      x < -(3 / 4) ∧
+        Randic.poly x = 0 ∧
+          (∀ y < 0, Randic.poly y = 0 → y = x) ∧
+            Randic.zheng x < 0 ∧ (∀ n ≥ 10, Randic.alpha n < x) ∧ Filter.Tendsto Randic.alpha Filter.atTop (nhds x)
+Randic.refutation {x : ℝ} (hz : Randic.zheng x = 0) : ¬Filter.Tendsto Randic.alpha Filter.atTop (nhds x)
+'Randic.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.path_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.mono_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Randic.example117 :
+  Randic.edges (Randic.family 9 0) + 1 = 117 ∧
+    Randic.branched (Randic.family 9 0) ∧
+      Randic.pathValue (-(4 / 5)) 117 < Randic.index (-(4 / 5)) (Randic.family 9 0) 1
+'Randic.example117' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Lean rejected the changed equation.

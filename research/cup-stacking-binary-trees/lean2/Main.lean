@@ -1,0 +1,46 @@
+import All
+#print axioms Cup.bounded
+#print axioms Cup.finite_range
+#print axioms Cup.of_exports
+#print axioms Cup.extendColumn
+#print axioms Cup.Fast.fastZ_sound
+#print axioms Cup.Fast.fastBand_sound
+#print axioms Cup.Z.shave
+#print axioms Cup.Z.split
+#print axioms Cup.Pending.finish
+#print axioms Cup.A.any
+#print axioms Cup.theoremA
+#print axioms Cup.treeGraph_dist
+#print axioms Cup.card_TV
+#print axioms Cup.ZP.shave
+#print axioms Cup.ZP.split
+#print axioms Cup.upAll45
+#print axioms Cup.upAll100
+#print axioms Cup.Large.bandTheorem
+#print axioms Cup.Large.export_all
+#print axioms Cup.Large.exportTheorem
+#print axioms Cup.Large.improvedExport
+#print axioms Cup.Large.harvest
+#print axioms Cup.Large.relay
+#print axioms Cup.deep
+#print axioms Cup.veryTall
+#print axioms Cup.outside
+#print axioms Cup.Rows.xRow
+#print axioms Cup.Rows.bRow
+#print axioms Cup.Rows.sRow
+#print axioms Cup.Rows.bAll
+#print axioms Cup.deepExports
+#print axioms Cup.of_smallGap
+#print axioms Cup.of_targets
+#print axioms Cup.Rows.plate
+#print axioms Cup.Rows.flexB
+#print axioms Cup.Rows.flexS
+#print axioms Cup.Rows.flexX
+#print axioms Cup.middleExports
+#print axioms Cup.smallGap
+#print axioms Cup.allExports
+#print axioms Cup.allTargets
+#print axioms Cup.Solvable.graph
+#print axioms Cup.stackable
+#check Cup.allTargets
+#check Cup.stackable

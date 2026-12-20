@@ -1,0 +1,8 @@
+#!/bin/bash
+# From the root, use ./scope ./replay
+set -eu
+python3 search.py
+python3 lean/generate.py
+sha256sum -c SHA256SUMS
+python3 mutate.py
+lean/check

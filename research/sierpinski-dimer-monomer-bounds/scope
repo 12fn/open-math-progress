@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LEAN_NUM_THREADS=2
+export TMPDIR="$PWD"
+exec systemd-run --user --scope -q -p MemoryMax=6G taskset -c 0-3 "$@"

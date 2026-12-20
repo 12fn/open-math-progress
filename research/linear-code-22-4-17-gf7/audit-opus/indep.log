@@ -1,0 +1,12 @@
+read 66 reps (header says 101259 covered words, not used)
+A: all 66 reps are (21,4)-arcs
+B: 322 size vectors, all reach one of 5 shapes: yes
+C: shape 33232223 catalogue 16056 (re-verified arcs 16056)
+C: shape 33322223 catalogue 17757 (re-verified arcs 17757)
+C: shape 33332213 catalogue 20016 (re-verified arcs 20016)
+C: shape 33333113 catalogue 22140 (re-verified arcs 22140)
+C: shape 33333203 catalogue 25290 (re-verified arcs 25290)
+D: 132624 normalized images, 101259 distinct
+D: catalogue total 101259, missing from rep images 0, images outside catalogue 0
+E: lifts found 0 over 66 reps, nodes 410384872
+RESULT: NO LIFT, coverage complete

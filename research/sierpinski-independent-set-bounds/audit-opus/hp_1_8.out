@@ -1,0 +1,80 @@
+d=1 N=2 stages=260 independent z-enclosure width=3.74e-79  [L_M,U_M] width=0.0
+  z ~ 0.4812118250596034474977589134243684231352
+  m=1 z-L~0.02307 U-z~0.2119 width=0.235 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=2 z-L~0.001981 U-z~0.01308 width=0.01506 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=3 z-L~2.162e-5 U-z~0.000135 width=0.0001566 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=4 z-L~4.901e-9 U-z~3.056e-8 width=3.547e-8 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=5 z-L~5.031e-16 U-z~3.137e-15 width=3.641e-15 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=6 z-L~1.06e-29 U-z~6.612e-29 width=7.672e-29 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  L nondecreasing & U nonincreasing for resolvable n=1..10: True; r_k monotone all stages: True
+  RESULT d=1: PASS
+d=2 N=3 stages=130 independent z-enclosure width=6.53e-63  [L_M,U_M] width=0.0
+  z ~ 0.3843095344336855835237790378729620996708
+  m=1 z-L~0.001863 U-z~0.1548 width=0.1567 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=2 z-L~6.424e-5 U-z~0.0007963 width=0.0008605 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=3 z-L~2.985e-8 U-z~2.498e-7 width=2.796e-7 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=4 z-L~1.476e-14 U-z~1.233e-13 width=1.38e-13 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=5 z-L~1.081e-26 U-z~9.032e-26 width=1.011e-25 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=6 z-L~1.741e-50 U-z~1.454e-49 width=1.628e-49 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  L nondecreasing & U nonincreasing for resolvable n=1..9: True; r_k monotone all stages: True
+  RESULT d=2: PASS
+d=3 N=4 stages=130 independent z-enclosure width=3.74e-79  [L_M,U_M] width=0.0
+  z ~ 0.3285996057214795576112633991398933615392
+  m=1 z-L~0.003671 U-z~0.1325 width=0.1362 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=2 z-L~2.744e-5 U-z~0.0003172 width=0.0003446 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=3 z-L~5.216e-9 U-z~5.856e-8 width=6.377e-8 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=4 z-L~7.419e-16 U-z~8.329e-15 width=9.07e-15 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=5 z-L~6.004e-29 U-z~6.74e-28 width=7.34e-28 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=6 z-L~1.573e-54 U-z~1.765e-53 width=1.923e-53 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  L nondecreasing & U nonincreasing for resolvable n=1..9: True; r_k monotone all stages: True
+  RESULT d=3: PASS
+d=4 N=5 stages=130 independent z-enclosure width=9.43e-92  [L_M,U_M] width=0.0
+  z ~ 0.289165532348727755516809278516645805356
+  m=1 z-L~0.0009259 U-z~0.1101 width=0.111 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=2 z-L~4.408e-6 U-z~6.425e-5 width=6.866e-5 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=3 z-L~1.561e-10 U-z~2.096e-9 width=2.252e-9 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=4 z-L~9.46e-19 U-z~1.27e-17 width=1.365e-17 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=5 z-L~1.738e-34 U-z~2.334e-33 width=2.507e-33 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=6 z-L~2.932e-65 U-z~3.938e-64 width=4.231e-64 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  L nondecreasing & U nonincreasing for resolvable n=1..8: True; r_k monotone all stages: True
+  RESULT d=4: PASS
+d=5 N=6 stages=130 independent z-enclosure width=4.8e-102  [L_M,U_M] width=0.0
+  z ~ 0.2601952216480146002840697067128504436318
+  m=1 z-L~0.001152 U-z~0.09593 width=0.09708 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=2 z-L~2.346e-6 U-z~3.827e-5 width=4.062e-5 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=3 z-L~5.004e-11 U-z~8.029e-10 width=8.53e-10 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=4 z-L~1.356e-19 U-z~2.176e-18 width=2.312e-18 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=5 z-L~5.978e-36 U-z~9.591e-35 width=1.019e-34 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=6 z-L~6.968e-68 U-z~1.118e-66 width=1.188e-66 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  L nondecreasing & U nonincreasing for resolvable n=1..8: True; r_k monotone all stages: True
+  RESULT d=5: PASS
+d=6 N=7 stages=130 independent z-enclosure width=9.51e-111  [L_M,U_M] width=0.0
+  z ~ 0.2373573715647736304084156024637522034038
+  m=1 z-L~0.0004793 U-z~0.08398 width=0.08446 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=2 z-L~7.142e-7 U-z~1.356e-5 width=1.427e-5 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=3 z-L~5.203e-12 U-z~9.514e-11 width=1.003e-10 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=4 z-L~1.911e-21 U-z~3.494e-20 width=3.685e-20 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=5 z-L~1.804e-39 U-z~3.298e-38 width=3.479e-38 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=6 z-L~1.125e-74 U-z~2.058e-73 width=2.17e-73 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  L nondecreasing & U nonincreasing for resolvable n=1..8: True; r_k monotone all stages: True
+  RESULT d=6: PASS
+d=7 N=8 stages=130 independent z-enclosure width=2.75e-118  [L_M,U_M] width=0.0
+  z ~ 0.2189820924150250479119248094067118727961
+  m=1 z-L~0.0005012 U-z~0.07512 width=0.07562 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=2 z-L~4.213e-7 U-z~8.849e-6 width=9.271e-6 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=3 z-L~2.012e-12 U-z~4.177e-11 width=4.378e-11 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=4 z-L~3.657e-22 U-z~7.591e-21 width=7.957e-21 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=5 z-L~9.663e-41 U-z~2.006e-39 width=2.103e-39 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=6 z-L~5.398e-77 U-z~1.121e-75 width=1.175e-75 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  L nondecreasing & U nonincreasing for resolvable n=1..8: True; r_k monotone all stages: True
+  RESULT d=7: PASS
+d=8 N=9 stages=130 independent z-enclosure width=6.16e-125  [L_M,U_M] width=0.0
+  z ~ 0.2036855261179183792591165717594032721592
+  m=1 z-L~0.0002738 U-z~0.06767 width=0.06795 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=2 z-L~1.79e-7 U-z~4.207e-6 width=4.386e-6 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=3 z-L~3.987e-13 U-z~9.175e-12 width=9.574e-12 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=4 z-L~1.772e-23 U-z~4.077e-22 width=4.254e-22 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=5 z-L~3.148e-43 U-z~7.244e-42 width=7.558e-42 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=6 z-L~8.943e-82 U-z~2.058e-80 width=2.148e-80 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  L nondecreasing & U nonincreasing for resolvable n=1..8: True; r_k monotone all stages: True
+  RESULT d=8: PASS

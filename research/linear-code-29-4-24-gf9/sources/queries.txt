@@ -1,0 +1,61 @@
+site:arxiv.org "On the minimum length of linear codes over the field of 9 elements"
+site:arxiv.org "Griesmer" "GF(9)" dimension four 9-ary codes 2026
+site:arxiv.org nonexistence "four dimensional linear codes" Griesmer Ma Luo 24 GF(9)
+site:arxiv.org "29,4,24" linear code Griesmer 9
+site:oeis.org "GF(9)" "linear codes" minimum distance
+site:oeis.org Griesmer "9-ary" code dimension four
+site:mathoverflow.net "GF(9)" linear code Griesmer 29 distance 24
+site:mathoverflow.net "PG(2,9)" unital arc 28
+site:isitsolved.com "Griesmer" code linear 9
+site:isitsolved.com "29,4,24" code 9
+"Left to Solve" "Griesmer" linear codes GF(9)
+site:lefttosolve.com "linear codes" Griesmer GF9
+site:armchairmath.org "Griesmer" "code" GF(9)
+"armchair-mathematics" "Griesmer" GF(9) linear codes
+site:proofxiv.org "29,4,24" GF(9) 24
+site:mathstodon.xyz "29,4,24" code GF(9)
+site:zenodo.org "Linear Codes" "GF(9)" minimum distance 4 29 nonexistence
+site:openmath.org "Griesmer" dimension 4 29 GF(9)
+site:openmathproblems.com "linear codes" GF(9) code 29 4 24
+site:mathdb.org "Griesmer" codes GF(9)
+site:erdosproblems.com "Griesmer" linear codes 9
+site:github.com "gf9-n29-k4" linear codes
+site:github.com "29,4,24" linear codes upper GF(9)
+"open math agents" "GF(9)" 29 codes upper linear
+"29,4,24" "GF(9)" code Foundation-0 upper d23
+code tables GF(9) "n=29" "k=4" d=23 computer proof 2026
+site:mathdb.com "Griesmer" minimum length 9 linear codes
+site:armchair-mathematics.com linear codes GF9
+site:github.com/incrediblecrab/armchair-mathematics GF(9) linear codes
+site:trureturing.org "Griesmer" linear codes
+site:papex.org GF(9) linear code Griesmer
+site:aiproofwatch.com Griesmer linear codes GF(9)
+site:lean4human.org "Griesmer" codes
+site:hexagonmath.org "Griesmer" linear codes GF(9)
+site:arxiv.org "Griesmer" "dimension four" "2026" linear codes
+"On the Minimum Length of Linear Codes over the Field of 9 Elements" 2026 citing "9" codes Geometries
+site:mathoverflow.net Griesmer 9-ary minimum length linear codes
+site:oeis.org "quaternary" "GF(9)" codes "dimension 4"
+"(28,4)-arcs" "PG(2,9)" unital
+"28, 4" "PG(2, 9)" arcs Hermitian unital classification
+"29,5" "PG(3,9)" arc linear code 9
+"GF(9)" "d₉(29,4)" Griesmer codes
+"n9(4,24)" code length linear 29
+"29,4,24" GF9 site:zenodo.org
+"m_4(2,9)" arcs 28 unital
+"28,4" "arcs" plane order nine (k,n)-arcs Mathon Maruta computer classification
+"Griesmer" "4-dimensional" "On optimal linear codes of dimension 4" distance
+"Non-existence of some 4-dimensional Griesmer" q bounds code 2018
+"arXiv" "Griesmer" "field of 9 elements" 2026 linear codes "Maruta"
+site:arxiv.org "Griesmer" "29,4,24" GF(9) codes 2026
+site:arxiv.org "On the Minimum Length of Linear Codes over the Field of 9 Elements" Okazaki Kumegawa Maruta
+site:oeis.org GF(9) dimension four linear code Griesmer minimum length 29
+site:mathoverflow.net "Griesmer" GF(9) [29,4,24] code
+site:isitsolved.com "GF(9)" "Griesmer" dimension four
+site:lefttosolve.com "29,4,24" "Griesmer" code
+site:github.com/incrediblecrab/armchair-mathematics "29,4,24" GF(9)
+site:proofxiv.org "n_9(4,24)" linear codes GF(9)
+site:mathdb.com GF(9) dimension four linear codes 29 4 24
+site:zenodo.org GF(9) "Griesmer" "29,4" 24 nonexistence
+"PG(2,9)" "28,4" arcs unital [28,3,24] coding theory nonexistence
+"29,4,24" "nonexistence" "GF(9)" Griesmer linear codes field of nine December

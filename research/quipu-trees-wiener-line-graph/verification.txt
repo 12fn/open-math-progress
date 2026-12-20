@@ -1,0 +1,40 @@
+CUT OK certificates/degree10.txt 10 22412 22467 191345647227
+CUT OK certificates/degree11.txt 11 51461 51532 1820931132986
+CUT OK certificates/degree12.txt 12 106575 106664 13037475923020
+CUT OK certificates/seed1.txt 4 28 29 3417
+CUT OK certificates/seed2.txt 5 37 41 6076
+CUT OK certificates/seed3.txt 4 24 26 1982
+CUT OK certificates/seed4.txt 3 27 28 3012
+BFS OK certificates/seed1.txt  4 28 29 3417
+BFS OK certificates/seed2.txt  5 37 41 6076
+BFS OK certificates/seed3.txt  4 24 26 1982
+BFS OK certificates/seed4.txt  3 27 28 3012
+BFS OK certificates/degree10.txt  10 22412 22467 191345647227
+BFS OK certificates/degree11.txt  11 51461 51532 1820931132986
+BFS OK certificates/degree12.txt  12 106575 106664 13037475923020
+build/bfs properly rejected 38 corruptions
+checks/cuts.py properly rejected 38 corruptions
+degree10 22 10 22412 22467 191345647227
+degree11 29 11 51461 51532 1820931132986
+degree12 37 12 106575 106664 13037475923020
+seed1 1 4 28 29 3417 1 -6 -9 21 -279 45 21 153 161 24
+seed2 1 5 37 41 6076 4 -8 -8 30 -288 96 30 912 49 5
+seed3 2 4 24 26 1982 2 -8 -16 22 -268 96 22 360 49 5
+seed4 3 3 27 28 3012 1 -8 -20 19 -352 84 19 200 55 6
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking MetricTree
+Checking Weights
+Checking Cords
+Checking Polynomial
+Checking Balance
+Checking Result
+'Quipu.Tree.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quipu.Tree.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quipu.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Encoding
+'Quipu.Tree.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quipu.Tree.encodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quipu.Tree.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quipu.Tree.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quipu.Tree.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed

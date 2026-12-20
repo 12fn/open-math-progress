@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+export FC="${FC:-$HOME/lean/formal-conjectures}"
+export LEAN_PATH="$PWD/lean:$FC/.lake/packages/mathlib/.lake/build/lib/lean"
+exec lean +"$(cat "$FC/lean-toolchain")" -j1 -s65536 -R lean "$@"

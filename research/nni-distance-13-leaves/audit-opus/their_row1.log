@@ -1,0 +1,25 @@
+Pass 1  0.807499s
+Pass 2  1.41914s
+Pass 3  2.03107s
+Pass 4  2.64262s
+Pass 5  3.25522s
+Pass 6  3.8677s
+Pass 7  4.4791s
+Pass 8  5.09372s
+Pass 9  5.71477s
+Pass 10  6.35303s
+Pass 11  7.02169s
+Pass 12  7.75034s
+Pass 13  8.58054s
+Pass 14  9.5378s
+Pass 15  10.6601s
+Pass 16  11.9221s
+Pass 17  13.2827s
+Pass 18  14.6103s
+Pass 19  15.8031s
+Pass 20  16.7872s
+Pass 21  17.5713s
+Pass 22  18.2361s
+Pass 23  18.8545s
+Read 286250580 labels in 19.0264s
+ACCEPT  (((a,a),((b,b),(c,c))),((d,d),((e,e),(f,f))))  max 23  time 21.1457s

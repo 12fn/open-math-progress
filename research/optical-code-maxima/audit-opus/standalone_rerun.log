@@ -1,0 +1,48 @@
+163 weight 7: size >= 6
+164 weight 7: size >= 6
+165 weight 7: size >= 6
+166 weight 7: size >= 6
+167 weight 7: size >= 6
+173 weight 6: size >= 9
+174 weight 6: size >= 9
+175 weight 6: size >= 9
+176 weight 6: size >= 9
+177 weight 6: size >= 9
+178 weight 6: size >= 9
+179 weight 6: size >= 9
+weight 6: 414 nodes checked, folded support >= 9
+weight 7: 3946 nodes checked, folded support >= 12
+163 weight 7: size >= 6
+164 weight 7: size >= 6
+165 weight 7: size >= 6
+166 weight 7: size >= 6
+167 weight 7: size >= 6
+173 weight 6: size >= 9
+174 weight 6: size >= 9
+175 weight 6: size >= 9
+176 weight 6: size >= 9
+177 weight 6: size >= 9
+178 weight 6: size >= 9
+179 weight 6: size >= 9
+Rejected translated duplicates and consecutive runs at all 12 lengths.
+weight 6: 414 nodes checked, folded support >= 9
+weight 6: rejected missing branch, bad permutation, wrong coefficient and incomplete span.
+weight 7: 3946 nodes checked, folded support >= 12
+weight 7: rejected missing branch, bad permutation, wrong coefficient and incomplete span.
+173 weight 6: no word with <= 16 directed differences
+174 weight 6: no word with <= 16 directed differences
+175 weight 6: no word with <= 16 directed differences
+176 weight 6: no word with <= 16 directed differences
+177 weight 6: no word with <= 16 directed differences
+178 weight 6: no word with <= 16 directed differences
+179 weight 6: no word with <= 16 directed differences
+163 weight 7: no word with <= 22 directed differences
+164 weight 7: no word with <= 22 directed differences
+165 weight 7: no word with <= 22 directed differences
+166 weight 7: no word with <= 22 directed differences
+167 weight 7: no word with <= 22 directed differences
+
+real	0m18.070s
+user	0m17.968s
+sys	0m0.080s
+exit=0

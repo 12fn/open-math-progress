@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+./scope python3 generate.py | cmp - certificate.json
+./scope python3 check.py
+./scope python3 mutate.py
+lean/check
+python3 lean/reject.py

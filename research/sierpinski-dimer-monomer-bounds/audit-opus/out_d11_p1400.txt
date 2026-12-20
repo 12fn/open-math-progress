@@ -1,0 +1,4 @@
+  progress d=11 m=1 gap=2.674e-3 minLCrel=3.145e-3
+  progress d=11 m=2 gap=1.223e-7 minLCrel=1.975e-6
+  progress d=11 m=3 gap=3.306e-15 minLCrel=6.407e-13
+  progress d=11 m=4 gap=2.900e-29 minLCrel=6.744e-26

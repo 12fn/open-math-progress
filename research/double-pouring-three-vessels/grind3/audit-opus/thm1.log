@@ -1,0 +1,19 @@
+q prime: True  5<q/2^37<5.6: True
+thm1 e=0 M=37 OK SAFE n=688650664411 M=37 nodesB=271483 spurious_refuted=0 0.0s
+thm1 e=1 M=38 OK SAFE n=1377301328822 M=38 nodesB=272402 spurious_refuted=0 0.0s
+thm1 e=2 M=39 OK SAFE n=2754602657644 M=39 nodesB=273493 spurious_refuted=0 0.0s
+thm1 e=3 M=40 OK SAFE n=5509205315288 M=40 nodesB=278169 spurious_refuted=0 0.0s
+thm1 e=4 M=41 OK SAFE n=11018410630576 M=41 nodesB=279288 spurious_refuted=0 0.0s
+thm1 e=5 M=42 OK SAFE n=22036821261152 M=42 nodesB=280724 spurious_refuted=0 0.0s
+thm1 e=6 M=43 OK SAFE n=44073642522304 M=43 nodesB=284779 spurious_refuted=0 0.0s
+thm1 e=7 M=44 OK SAFE n=88147285044608 M=44 nodesB=288128 spurious_refuted=0 0.0s
+thm1 e=8 M=45 OK SAFE n=176294570089216 M=45 nodesB=290093 spurious_refuted=0 0.0s
+thm1 e=9 M=46 OK SAFE n=352589140178432 M=46 nodesB=291620 spurious_refuted=0 0.0s
+thm1 e=10 M=47 OK SAFE n=705178280356864 M=47 nodesB=295008 spurious_refuted=0 0.0s
+thm1 e=11 M=48 OK SAFE n=1410356560713728 M=48 nodesB=297009 spurious_refuted=0 0.0s
+thm1 e=12 M=49 OK SAFE n=2820713121427456 M=49 nodesB=299711 spurious_refuted=0 0.0s
+thm1 e=13 M=50 OK SAFE n=5641426242854912 M=50 nodesB=301848 spurious_refuted=0 0.0s
+thm1 e=14 M=51 OK SAFE n=11282852485709824 M=51 nodesB=303831 spurious_refuted=0 0.0s
+thm1 e=15 M=52 OK SAFE n=22565704971419648 M=52 nodesB=305374 spurious_refuted=0 0.0s
+thm1 e=16 M=53 OK SAFE n=45131409942839296 M=53 nodesB=306501 spurious_refuted=0 0.0s
+thm1 e=17 M=54 OK SAFE n=90262819885678592 M=54 nodesB=310729 spurious_refuted=0 0.0s

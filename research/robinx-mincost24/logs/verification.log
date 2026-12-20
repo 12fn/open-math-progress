@@ -1,0 +1,29 @@
+OK, all 276 pairs and 552 team-rounds. 12494 -> 9837, saving 2657
+All 13248 prices match the Uthus prefix. Slot totals 151 533 335 268 431 331 470 409 485 412 360 377 413 424 211 236 387 648 541 664 465 578 708
+Uthus recomputation 12494 9837 2657
+OK, 265 cuts and 12696 directed prices. Bound 8872601668/1000000, ceiling 8873
+OK, all 276 pairs and 552 team-rounds. 12494 -> 12414, saving 80
+OK, all 276 pairs and 552 team-rounds. 12494 -> 9837, saving 2657
+All 13248 prices match the Uthus prefix. Slot totals 151 533 335 268 431 331 470 409 485 412 360 377 413 424 211 236 387 648 541 664 465 578 708
+Uthus recomputation 12494 9837 2657
+OK, 265 cuts and 12696 directed prices. Bound 8872601668/1000000, ceiling 8873
+rejected self game by check illegal fixture
+rejected self game by compare missing opponent or date
+rejected missing game by check missing pair
+rejected missing game by compare wrong number of games
+rejected repeated pair by check repeated pair
+rejected repeated pair by compare missing opponent or date
+rejected team collision by check team-round multiplicity
+rejected team collision by compare missing opponent or date
+rejected outside priced domain by check illegal fixture
+rejected outside priced domain by compare out of domain
+rejected home-away swap by check incorrect score
+rejected home-away swap by compare incorrect score
+rejected wrong value by check incorrect score
+rejected wrong value by compare incorrect score
+rejected inflated dual price by verify price exceeded for (0, 1, 0)
+rejected positive cut multiplier by verify positive upper-constraint multiplier
+rejected even subset by verify expected odd subset of row indices
+rejected repeated row by verify expected odd subset of row indices
+rejected weak bound by verify short of claimed bound
+Mutation tests passed

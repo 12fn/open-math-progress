@@ -1,0 +1,7 @@
+k=7 t=6 sinks=1 part=0/3 generated=1684476 biconnected=1585577 classes=709266
+k=7 t=7 sinks=2 part=0/3 generated=23394983 biconnected=20245894 classes=7517241
+k=7 t=8 sinks=3 part=0/3 generated=120370810 biconnected=94495868 classes=28748421
+k=7 t=9 sinks=4 part=0/3 generated=302408368 biconnected=213575056 classes=52578251
+k=7 t=10 sinks=5 part=0/3 generated=398819885 biconnected=252110311 classes=49604265
+k=7 t=11 sinks=6 part=0/3 generated=265915897 biconnected=149755152 classes=23248702
+Terminated

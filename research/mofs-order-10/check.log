@@ -1,0 +1,52 @@
+PASS printed tables reproduce cert/mofs39
+PASS split24, H16, H20, H24, H28
+PASS cert/mofs26  order 10, size 26
+PASS cert/mofs33  order 10, size 33
+PASS cert/mofs36  order 10, size 36
+PASS cert/mofs39  order 10, size 39
+PASS maximal 33-MOFS(10)
+disjoint strip lists 1387010 4725180
+PASS maximal 36-MOFS(10)
+disjoint strip lists 4725180 1387010
+disjoint strip lists 4725180 1387010
+PASS maximal 39-MOFS(10)
+PASS /dev/stdin  order 10, size 39
+PASS /dev/stdin  order 14, size 39
+PASS /dev/stdin  order 18, size 39
+PASS /dev/stdin  order 22, size 39
+PASS /dev/stdin  order 26, size 39
+PASS /dev/stdin  order 30, size 39
+PASS /dev/stdin  order 34, size 39
+PASS /dev/stdin  order 38, size 39
+PASS /dev/stdin  order 42, size 39
+PASS /dev/stdin  order 46, size 39
+PASS /dev/stdin  order 50, size 39
+PASS bit, duplicate, missing LF, alphabet mutations 26
+PASS bit, duplicate, missing LF, alphabet mutations 33
+PASS bit, duplicate, missing LF, alphabet mutations 36
+PASS bit, duplicate, missing LF, alphabet mutations 39
+testing (0, 0, 5, 5, 0, 0, 5, 5, 5, 0, 5, 5, 0, 5, 0, 0, 0, 5, 0, 5)
+PASS extendible subfamilies
+PASS table mutations
+PASS vector mutations
+PASS Lean rejects changed first cell
+PASS maximal 33-MOFS(10)
+testing (1, 4, 1, 3, 4, 2, 3, 2, 4, 1, 2, 3, 2, 4, 1, 3, 3, 2, 4, 1)
+PASS maximal 36-MOFS(10)
+testing (1, 3, 4, 1, 2, 2, 4, 3, 2, 3, 3, 3, 2, 4, 2, 4, 4, 1, 1, 1)
+testing (1, 2, 1, 4, 3, 3, 2, 4, 2, 3, 2, 3, 2, 3, 4, 4, 1, 1, 1, 4)
+PASS maximal 39-MOFS(10)
+Checking Mofs
+'MOFS.result' depends on axioms: [propext]
+'MOFS.asSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Defs
+Checking Vectors
+Checking Seed
+Checking Border
+Checking AllOrders
+'Lift.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Counts
+'Lift.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper
+'Parity.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.upperTen' depends on axioms: [propext, Classical.choice, Quot.sound]

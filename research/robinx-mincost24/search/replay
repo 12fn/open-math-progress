@@ -1,0 +1,28 @@
+#!/bin/bash
+# Run with ./scope search/replay upper (or lower) from project root.
+set -eu
+mkdir -p logs/replay
+python3 -B search/extract.py >logs/replay/input
+case "$1" in
+  upper)
+    g++ -O3 -march=native -std=c++20 search/power.cpp -o logs/replay/power
+    logs/replay/power 2 333942630 logs/replay/repro 8 3 64 430 0 1.22 <logs/replay/input
+    python3 -B check.py logs/replay/repro.xml
+    cmp certificates/MinCost24.xml logs/replay/repro.xml
+    ;;
+  lower)
+    g++ -std=c++20 -O3 -ffast-math -march=native search/cuts.cpp -o logs/replay/cuts
+    logs/replay/cuts 15 logs/replay/repro <logs/replay/input
+    python3 -B check_bound.py logs/replay/repro.dual
+    python3 -B - <<'PY'
+from pathlib import Path
+lines=Path('logs/replay/repro.dual').read_text().splitlines()
+# Remove zero-multiplier cuts from the saved certificate.
+cuts=[s for s in lines[829:] if int(s.split()[0])]
+small=[lines[0].split()[0]+' '+str(len(cuts))]+lines[1:829]+cuts
+Path('logs/replay/short.dual').write_text('\n'.join(small)+'\n')
+PY
+    cmp certificates/lower.dual logs/replay/short.dual
+    ;;
+  *) echo "use upper or lower"; exit 2;;
+esac

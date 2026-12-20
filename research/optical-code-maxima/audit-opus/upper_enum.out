@@ -1,0 +1,23 @@
+k=6 v=173 m=8 words_with_|D|<=m=0 nodes=23510383
+k=6 v=174 m=8 words_with_|D|<=m=0 nodes=24036589
+k=6 v=175 m=8 words_with_|D|<=m=0 nodes=24626197
+k=6 v=176 m=8 words_with_|D|<=m=0 nodes=25204802
+k=6 v=177 m=8 words_with_|D|<=m=0 nodes=25813906
+k=6 v=178 m=8 words_with_|D|<=m=0 nodes=26414177
+k=6 v=179 m=8 words_with_|D|<=m=0 nodes=27050235
+
+real	0m1.132s
+user	0m4.429s
+sys	0m0.002s
+exit=0
+k=7 v=163 m=11 words_with_|D|<=m=0 nodes=176645325
+k=7 v=164 m=11 words_with_|D|<=m=0 nodes=181712478
+k=7 v=165 m=11 words_with_|D|<=m=0 nodes=187581848
+k=7 v=166 m=11 words_with_|D|<=m=0 nodes=193032465
+k=7 v=167 m=11 words_with_|D|<=m=0 nodes=199214088
+
+real	0m6.287s
+user	0m24.896s
+sys	0m0.001s
+exit=0
+k=7 v=163 m=12 words_with_|D|<=m=101814 nodes=285678390

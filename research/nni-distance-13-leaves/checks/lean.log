@@ -1,0 +1,15 @@
+'NNI.quotient' depends on axioms: [propext]
+'NNI.bellman' depends on axioms: [propext, Quot.sound]
+'NNI.conserved' depends on axioms: [propext]
+'NNI.Safe.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNI.labelled_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNI.Witness66.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNI.Witness66.upper' does not depend on any axioms
+'NNI.Witness66.labelled' does not depend on any axioms
+'NNI.Witness66.sameLeaves' depends on axioms: [propext]
+'NNI.Witness66.exact_if' depends on axioms: [propext, Quot.sound]
+'NNI.Witness64.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNI.Witness64.upper' does not depend on any axioms
+'NNI.Witness64.labelled' does not depend on any axioms
+'NNI.Witness64.sameLeaves' depends on axioms: [propext]
+'NNI.Witness64.exact_if' depends on axioms: [propext, Quot.sound]

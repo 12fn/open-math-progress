@@ -1,0 +1,21 @@
+#!/bin/bash
+# From this directory. No network or search tool needed.
+set -eu
+python3 -B - <<'PY'
+from pathlib import Path
+import check, compare, check_bound
+root=Path('certificates')
+witness=root/'MinCost24.xml'
+for value in [check.check(witness),compare.compare(witness)]:
+    if value != 9837 or 12494-value != 2657:
+        raise ValueError('wrong final claim')
+if check_bound.verify(root/'lower.dual')!=8873:
+    raise ValueError('wrong lower claim')
+if check.check(root/'first.xml')!=12414:
+    raise ValueError('first witness')
+rounds=compare.evaluate(witness,compare.prices())[1]
+if ('\n'+' '.join(map(str,rounds))+'\n') not in Path('proof.md').read_text():
+    raise ValueError('table in proof')
+PY
+python3 -B mutations.py
+python3 -B lean/generate.py --verify

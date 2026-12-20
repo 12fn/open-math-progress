@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+FC=${FC:-$HOME/lean/formal-conjectures}
+test "$(cat lean-toolchain)" = "$(cat "$FC/lean-toolchain")"
+export LEAN_PATH=".:$FC/.lake/packages/mathlib/.lake/build/lib/lean"
+for dir in "$FC"/.lake/packages/*/.lake/build/lib/lean; do
+  LEAN_PATH="$LEAN_PATH:$dir"
+done
+exec lean -j1 "$@"

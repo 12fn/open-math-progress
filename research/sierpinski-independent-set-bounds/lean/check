@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Rebuild in a fresh local directory so no stale local oleans can be used.
+set -euo pipefail
+cd "$(dirname "$0")"
+export FC="${FC:-$HOME/lean/formal-conjectures}"
+export LEAN_BUILD
+LEAN_BUILD=$(mktemp -d "$PWD/.build.XXXXXX")
+clean_outputs() {
+    for output in "$LEAN_BUILD"/*.olean "$LEAN_BUILD"/*.log "$LEAN_BUILD"/Mutated.lean; do
+        if test -f "$output"; then unlink "$output"; fi
+    done
+    rmdir "$LEAN_BUILD"
+}
+trap clean_outputs EXIT
+./run --version
+test "$(cat "$FC/lean-toolchain")" = leanprover/lean4:v4.33.1
+for module in Base Glue Geometry Odds Bounds Limit Matching Graph Count Main; do
+    echo "Checking $module"
+    if grep -Enw 'sorry|admit|axiom|implemented_by|extern|native_decide' "$module.lean"; then
+        exit 1
+    fi
+    ./run -o "$LEAN_BUILD/$module.olean" "$module.lean" | tee "$LEAN_BUILD/$module.log"
+done
+for theorem in chang_chen_yan accuracy; do
+    grep -Fxq "'Gasket.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$LEAN_BUILD/Main.log"
+done
+# Change the lower endpoint while retaining the original proof.
+sed 's/log (1 + (g \/ f)/log (2 + (g \/ f)/' Main.lean > "$LEAN_BUILD/Mutated.lean"
+if cmp -s Main.lean "$LEAN_BUILD/Mutated.lean"; then exit 1; fi
+if ./run "$LEAN_BUILD/Mutated.lean" > "$LEAN_BUILD/negative.log" 2>&1; then
+    echo "Unexpected acceptance of changed theorem" >&2
+    exit 1
+fi
+if ! grep -Ei 'Mutated.lean:.*error.*(type mismatch|unsolved goals)' "$LEAN_BUILD/negative.log"; then
+    cat "$LEAN_BUILD/negative.log" >&2
+    exit 1
+fi
+echo "Changed lower endpoint rejected as expected"

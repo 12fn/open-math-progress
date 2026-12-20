@@ -1,0 +1,15 @@
+witness d23=17 d22=16 nonzero weights 17=228 18=360 19=534 20=540 21=300 22=342 23=96
+33232223 catalog=16056 roots=38
+33322223 catalog=17757 roots=18
+33332213 catalog=20016 roots=10
+33333113 catalog=22140 roots=0
+33333203 catalog=25290 roots=0
+verified 101259 projectivities from 66 roots
+verified 1129914 pairs, threshold counts 275502 353373 488045 12952 42 0 0
+ACCEPT
+independent planar coverage OK
+direct height exclusion OK
+
+real	1m1.480s
+user	0m59.601s
+sys	0m0.307s

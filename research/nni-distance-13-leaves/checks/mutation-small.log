@@ -1,0 +1,22 @@
+Read 286250580 labels in 0.384255s
+ACCEPT  (((a,a),((b,b),(c,c))),((d,d),((e,e),(f,f))))  max 23  time 1.49223s
+Expected rejection: REJECT: edge difference exceeds one
+Expected rejection: REJECT: no descending edge
+ACCEPT labelled path of length 23
+Expected rejection: REJECT: NNI failed at step 5
+ACCEPT labelled path of length 24
+Expected rejection: REJECT: NNI failed at step 5
+ACCEPT labelled path of length 24
+Expected rejection: REJECT: NNI failed at step 5
+Expected rejection: REJECT: NNI failed at step 19
+Expected rejection: REJECT: repeated or unknown shape
+Expected rejection: REJECT: wrong orbit count
+ACCEPT all 66 shapes. Census totals require separate array checks.
+Eccentricities {23: 63, 24: 3}
+Sources by (pairs, slots) {(6, 286250580): 6, (5, 544982130): 24, (4, 1038217950): 27, (3, 1979000100): 8, (2, 3774320550): 1}
+Total slots 62435280600
+Maximal rows and their final counts {64: 1, 65: 1, 66: 1}
+ACCEPT labelled path of length 24
+ACCEPT labelled path of length 24
+ACCEPT two orbits of unordered pairs. Fixing, exchanging, orbit size, then total 2 0 3113510400 1 1 3113510400 6227020800
+Expected rejection: REJECT: orbit sizes

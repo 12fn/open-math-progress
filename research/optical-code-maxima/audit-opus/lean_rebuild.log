@@ -1,0 +1,22 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Model
+Checking Branch
+Checking Linear
+Checking Code
+Checking Singleton
+Checking Upper
+Checking Lower
+Checking Witnesses
+Checking Dag6
+Checking Dag7
+Checking Result
+'OOC.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean rejected corrupted lower proof, weight 6.
+Lean rejected corrupted upper proof, weight 6.
+Lean rejected corrupted lower proof, weight 7.
+Lean rejected corrupted upper proof, weight 7.
+
+real	2m47.166s
+user	3m36.974s
+sys	0m6.516s
+exit=0

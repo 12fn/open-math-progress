@@ -1,0 +1,10 @@
+n=1  classes=1  fixed=1  total=1  probability=1
+n=2  classes=2  fixed=7  total=14  probability=7/8
+n=3  classes=5  fixed=5680  total=34080  probability=355/486
+n=4  classes=13  fixed=2744469216  total=65867261184  probability=117647/196608
+n=5  classes=35  fixed=2511451779524795136  total=301374213542975416320  probability=3270119504589577/6718464000000000
+ACCEPT
+
+real	0m1.343s
+user	0m1.324s
+sys	0m0.013s

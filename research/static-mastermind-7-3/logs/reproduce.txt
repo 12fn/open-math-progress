@@ -1,0 +1,22 @@
+depth   split   symmetry   collision
+0  1  0  0
+1  4  77  0
+2  54  256  0
+3  780  2217  39
+4  11614  15028  2074
+5  204862  0  80061
+6  41838  0  3549989
+7  0  0  498850
+4407744 nodes verified
+2187 distinct black/white transcripts
+ACCEPT
+accepted intact certificates
+correctly rejected: transformed prefix fails to increase
+correctly rejected: invalid transformation
+correctly rejected: different black counts
+correctly rejected: wrong subtree size
+correctly rejected: short certificate
+correctly rejected: trailing data or read error
+correctly rejected: five rows have a collision
+Regenerated certificate matches byte for byte.
+No seven-subset separates every composition.

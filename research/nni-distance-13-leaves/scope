@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cpus=$(python3 -c '
+import os
+a=os.sched_getaffinity(0)
+fast=[5,6,7,8]
+use=fast if set(fast)<=a else sorted(a)[:4]
+print(",".join(map(str,use)))')
+exec systemd-run --user --scope -q -p MemoryMax=6G taskset -c "$cpus" env OMP_NUM_THREADS=4 "$@"

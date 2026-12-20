@@ -1,0 +1,3 @@
+cover sample: 40000 rows checked, bad = 0
+lift sample: 4042 pairs, threshold distribution {0: 935, 1: 1236, 2: 1780, 3: 48, 4: 43} bad = 0
+lift lengths match shape catalogue sizes

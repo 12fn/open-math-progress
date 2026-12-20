@@ -1,0 +1,1320 @@
+<link rel="stylesheet" type="text/css" href="https://docs.handsontable.com/2.0.0/bower_components/handsontable/dist/handsontable.full.css"><script type="text/javascript" src="https://docs.handsontable.com/2.0.0/bower_components/handsontable/dist/handsontable.full.js"></script>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-145003992-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'UA-145003992-1');
+    </script>
+
+    <meta charset="UTF-8">
+    <title> Archive | Sport Scheduling Research Group </title>
+    <meta name="description" content="Round robin sports scheduling. New insights in algorithmic performance. Download instances and more."/>
+    <meta name="keywords" content="sport,sports,sport scheduling, sports scheduling, round robin, tournaments"/>
+    
+    <link href="../ssp.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href=./../phpBibLib/bibtex.css />
+
+    <link href= '../include/font-awesome-4.7.0/css/font-awesome.min.css' rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!-- replace by local file
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    -->
+    <script src="bootstrap.min.js"></script>
+    <script src="../include/run_prettify.js"></script>
+
+    <!-- Mathjax formula rendering -->
+   <script type="text/javascript" async
+     src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML">
+   </script>
+
+
+	
+    <!-- Copy to clipboard functionality -->
+    <script src="https://cdn.jsdelivr.net/clipboard.js/1.6.1/clipboard.min.js"></script>
+
+<!--
+    <script src="../include/bootstrap.min.js"></script>
+-->
+</head>
+
+<body>
+<div class="navbar navbar-default navbar-fixed-top col-sm-10 col-sm-offset-1">
+	<div class="container-fluid">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#mainNavbar">
+				<!-- If screen too small: make hamburger icon menu (icon = three vertical bars) -->	
+				<!-- Items obtained from vanvbar with id "MainNavbar" -->
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>                        
+				<span class="icon-bar"></span>                        
+			</button>
+			<a class="navbar-brand" href="../index.php" id="../index.php"><span class="navIcon"><i class="fa fa-home fa-2x"></i></span><span class="textIcon">Home</span></a>
+		</div>
+		<div class="collapse navbar-collapse" id="mainNavbar">
+			<ul class="nav navbar-nav">
+				<li><a href='/RobinX/index.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-pied-piper fa-2x'></i></span>RobinX</a></li>
+<li><a href='/RobinX/threeField.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-tags fa-2x'></i></span>3-Field</a></li>
+<li><a href='/RobinX/query.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-search fa-2x'></i></span>Query</a></li>
+<li><a href='/RobinX/validator.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-file-code-o fa-2x'></i></span>XML</a></li>
+<li class='dropdown'><a class='dropdown-toggle' data-toggle='dropdown' href='#'><span class="fa-stack navbar-logo"><i class="fa fa-database fa-2x"></i><i class=''></i></span>Repository<span class='caret'></span></a><ul class="dropdown-menu"><li><a href='/RobinX/travelRepo.php'><i class='fa fa-folder navbar-logo'></i> Travel</a></li>
+<li><a href='/RobinX/breakRepo.php'><i class='fa fa-folder navbar-logo'></i> Break</a></li>
+<li><a href='/RobinX/costRepo.php'><i class='fa fa-folder navbar-logo'></i> Cost</a></li>
+<li><a href='/RobinX/COERepo.php'><i class='fa fa-folder navbar-logo'></i> Carryover</a></li>
+<li><a href='/RobinX/softConRepo.php'><i class='fa fa-folder navbar-logo'></i> Minimum soft</a></li>
+<li><a href='/RobinX/multiLeagueRepo.php'><i class='fa fa-folder navbar-logo'></i> Multi-league</a></li>
+<li><a href='/RobinX/satisfactionRepo.php'><i class='fa fa-folder navbar-logo'></i> Constraint satisfaction</a></li>
+<li><a href='/RobinX/../ITC2021/instances.php'><i class='fa fa-folder navbar-logo'></i> ITC2021</a></li>
+</ul></li><li><a href='/RobinX/contact.php'><span class="fa-stack navbar-logo"><i class=''></i><i class='fa fa-envelope-o  fa-2x'></i></span>Contact and more</a></li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+
+<div class="container-fluid text-center full">    
+  <div class="row content full">
+    <div class="col-sm-10 col-sm-offset-1 text-left main"> 
+<!-- The following script changes the colors of buttons. It thereby checks whether a color is stil allowed -->
+
+<script>
+var colorlist = [
+	"#555555",    /* Grey: tag can be present. */
+	"#4CAF50",    /* Green: tag must be present.  */
+	"#f44336",    /* Red: tag cannot be present. */
+    ];
+
+/* Use dictionary to keep track of current color distribution and max allowed occurances per colors */   
+var counterColor = {};
+var maxColor = {};
+
+
+function changeColor(index,  counterId, buttonId) {
+	/* Decrease old color */
+        counterColor[counterId][index]--;
+      
+	/* Choose next available color */ 
+    	var i;
+        for (i = 0; i < colorlist.length; i++) {
+        	index=Number(index)+1;
+          	if (index == colorlist.length) index = Number(0);
+      		if (counterColor[counterId][index] < maxColor[counterId][index]) break;
+        }
+	
+	/* Change the color and update counters */	
+	counterColor[counterId][index]++;   
+	document.getElementById(buttonId).style.background=colorlist[index];
+	document.getElementById(buttonId).value=index;
+
+	// Store current value in session storage so that we can retrieve the state after submitting to the server
+	sessionStorage.setItem(buttonId, index);
+    }
+</script>
+
+
+<script>
+function submitQuerry(){
+	// Loop over all buttons to check whether they are enforced or forbidden
+	var inputElements = document.getElementsByClassName('queryButton');
+	document.getElementById('requiredTags').value = "";
+	document.getElementById('forbiddenTags').value = "";
+	
+	for(var i=0; inputElements[i]; ++i){
+		if(inputElements[i].value==1){
+			document.getElementById('requiredTags').value += (inputElements[i].id + ";");
+		}
+		if(inputElements[i].value==2){
+			document.getElementById('forbiddenTags').value += (inputElements[i].id) + ";";
+		}
+	}
+	
+	// Save color counter
+	//sessionStorage.setItem("counterColor", JSON.stringify(counterColor));	
+}
+</script>
+
+<script>
+	// Execute this script every time that the page is loaded/reloaded
+	function loadData(){
+		var inputElements = document.getElementsByClassName('queryButton');
+		for(var i=0; inputElements[i]; ++i){
+			var idVal = sessionStorage.getItem(inputElements[i].id);
+			if(idVal !== null){
+				document.getElementById(inputElements[i].id).value=idVal;
+				document.getElementById(inputElements[i].id).style.background=colorlist[idVal];
+				// Correct color counters
+				if(idVal != 0){
+					counterColor[inputElements[i].name][idVal]++;
+					counterColor[inputElements[i].name][0]--;
+				}
+			} 
+		}
+	}
+</script>
+
+<script>
+	function retrieveTab(){
+		$(document).ready(function(){
+		// Active tab
+		$('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+			sessionStorage.setItem('activeTab', $(e.target).attr('href'));
+		});
+		var activeTab = sessionStorage.getItem('activeTab');
+		if(activeTab){
+			$('#myTab a[href="' + activeTab + '"]').tab('show');
+		}
+		});	
+	}
+</script>
+
+
+<!-- Generate tab structure of page -->
+<!-- Use javascript to retrieve active tabs and pills -->
+
+<script type="text/javascript">
+$(document).ready(function(){
+// Active tab
+	$('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+		sessionStorage.setItem('activeTab', $(e.target).attr('href'));
+	});
+	var activeTab = sessionStorage.getItem('activeTab');
+	if(activeTab){
+		$('#myTab a[href="' + activeTab + '"]').tab('show');
+	}
+});
+</script>
+
+<div class="page-header">
+	<h1>Minimum cost objective repository</h1>
+</div>
+
+<div style="padding-top:30px;"> <!-- Start body -->
+
+			<ul class='nav nav-tabs' id='myTab'>
+			<li class='active'><a href='#specificationTab' data-toggle='tab'>Specification</a></li>
+			<li><a href='#dataFilesTab' data-toggle='tab'>XML files</a></li>
+			<li><a href='#downloadTab' data-toggle='tab'>Downloads</a></li>
+		</ul>
+	
+
+	<form class="tab-content" method="post" id="validationForm"> <!-- Form tag seems to be necessary to prevent content of tabs to float below each other -->
+		<div class='tab-pane fade in active' id='specificationTab'>
+		<div class="tab-content"> <!-- Start tab content -->
+			<div id="archiveSpec">
+				In several settings, we can associate a cost or revenue to play a given game in a particular time slot. 
+				As an example, attendance estimates can be used to maximize revenues. Likewise, costs can model venue rental prices if venues are owned by public agencies to which teams have to pay a fee if they play a home match in that stadium (see e.g., <span class="bibtex-cite">Briskorn &amp; Drexl [<span class="bibtex-ref bibtex-key-Briskorn2009c">1</span>]</span>). 
+				The minimal cost problem (CR) constructs cost-minimal timetables (and is equivalent to the maximum revenue problem).
+			</div>
+
+			<div> <h2>Travel optimization by scheduling triples</h2>
+			The double round robin tournament with triples <span class="bibtex-cite">J. Schmidt &amp; Böschow [<span class="bibtex-ref bibtex-key-Schmidt2025">2</span>]</span> is a variant of the classical double round robin format, where each team can have more than one match per round to reduce the number of necessary rounds in the tournament. 
+Instead of single team matches, each round consists of minitournaments with three teams, called triples. 
+			Therein, the three teams meet at the venue of one of them and play a single round robin tournament, i.e., the triple (A,B,C) comprises the matches A – B, B – C, and A – C. 
+			The goal is to find a schedule minimizing the total travel distances of all teams over the season.
+			After playing all matches of a triple, the away teams return home every time. As a consequence, the travel distance of each triple can be precomputed and defined as a travel cost for including the triple in the schedule (hence problem instances fall under the CR objective, rather than the TR objective).
+			See <a href="../validator/Repository/CostOptimization/Instances/Text_2RR_triples.pdf">this file</a> for a full describtion of the problem. A selected set of problem instances are available from the XML files tab. For a larger set of problem instances, see <a href="../validator/Repository/CostOptimization/Instances/XML_Files_Triples.zip">this link</a>.
+			</div>
+			<div> <h3>Bibliography</h3>
+				<table class="bibtex-biblio">
+	<tr id="Briskorn2009c" class="bibtex-entry bibtex-numeric">
+		<td class="bibtex-reference bibtex-numeric"><span class="bibtex-list bibtex-numeric"><span class="bibtex-list-start">[</span><span class="bibtex-ref bibtex-key-Briskorn2009c">1</span><span class="bibtex-list-end">]</span></span></td>
+		<td class="bibtex-citation"><span class="bibtex-article"><span class="bibtex-author">Briskorn, D. &amp; Drexl, A.</span> <span class="bibtex-title"><a href="http://www.google.com/search?q=IP models for round robin tournaments">IP models for round robin tournaments</a></span>.  <span class="bibtex-jname">Comput. Oper. Res.</span>, <span class="bibtex-volume">36</span><span class="bibtex-pages">:837-852</span>, <span class="bibtex-year">2009</span>.</span></td>
+	</tr>
+	<tr id="Schmidt2025" class="bibtex-entry bibtex-numeric">
+		<td class="bibtex-reference bibtex-numeric"><span class="bibtex-list bibtex-numeric"><span class="bibtex-list-start">[</span><span class="bibtex-ref bibtex-key-Schmidt2025">2</span><span class="bibtex-list-end">]</span></span></td>
+		<td class="bibtex-citation"><span class="bibtex-article"><span class="bibtex-author">J. Schmidt, A.F. &amp; Böschow, M.M.</span> <span class="bibtex-title"><a href="./https://opus4.kobv.de/opus4-btu/frontdoor/deliver/index/docId/7029/file/COMP_33.pdf">Sports league scheduling with minitournaments.</a></span>.  <span class="bibtex-jname">Cottbus Mathematical Preprints</span>, <span class="bibtex-volume">33</span><span class="bibtex-pages">:1-17</span>, <span class="bibtex-year">2025</span>.</span></td>
+	</tr>
+</table>
+			</div>
+
+		</div> <!-- End tab content -->
+		</div>
+
+		<div class='tab-pane fade ' id='dataFilesTab'>
+		<div class="tab-content"> <!-- Start tab content -->
+			
+<div class="container col-sm-12"> <!-- Start container -->
+	<div class="well" style="margin-top:10px;"> <!-- Start well -->
+	<div class="table-responsive-archives"> <!-- Start table responsive -->
+	<table class="table table-hover">
+	<thead>
+		<tr>
+			<th scope="col">Instance name</th>
+			<!-- <th scope="col">Contributor</th> -->
+			<th scope="col">Teams</th>
+			<th scope="col">Slots</th>
+			<th scope="col">Classification</th>
+			<th scope="col">Best LB</th>
+			<th scope="col">Best UB</th>
+						<th scope="col">Winner</th>
+			<th scope="col">History</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/FootballChile.xml'>FootballChile </a></th>
+		<td>20</td>
+		<td>19</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;BR1,&nbsp;CA1,&nbsp;CA2,&nbsp;CA3,&nbsp;CA4,&nbsp;CA5,&nbsp;GA1,&nbsp;GA2&nbsp;|&nbsp;CR</td>
+		<td>(/, /)</td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/FootballChile_Sol_Duran.xml>(0, -607)</a></td>
+		<td>Duran, Guajardo, Miranda, Saure, Souyris, Weintraub, Wolf</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/FootballChile.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/FootballChileSecond.xml'>FootballChileSecond </a></th>
+		<td>11</td>
+		<td>44</td>
+		<td>4RR,&nbsp;C,&nbsp;M&nbsp;|&nbsp;BR1,&nbsp;CA1,&nbsp;CA3,&nbsp;CA4,&nbsp;CA5,&nbsp;GA1&nbsp;|&nbsp;CR</td>
+		<td>(/, /)</td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/FootballChileSecond_Sol_Duran.xml>(14, -101)</a></td>
+		<td>Duran, Guajardo, Wolf-Yadlin</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/FootballChileSecond.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost8_negative.xml'>MinCost8_negative  </a></th>
+		<td>8</td>
+		<td>14</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost8_negative_Bound.xml>(0, -1393)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost8_negative_Sol.xml>(0, -1393)</a></td>
+		<td>David Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost8_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost8.xml'>MinCost8 </a></th>
+		<td>8</td>
+		<td>14</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost8_Bound.xml>(0, 499)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost8_Sol_VanBulck.xml>(0, 499)</a></td>
+		<td>Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost8.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost10_negative.xml'>MinCost10_negative  </a></th>
+		<td>10</td>
+		<td>18</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost10_negative_Bound.xml>(0, -3529)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost10_negative_Sol.xml>(0, -3529)</a></td>
+		<td>David Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost10_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost10.xml'>MinCost10 </a></th>
+		<td>10</td>
+		<td>18</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost10_Bound.xml>(0, 1061)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost10_Sol_VanBulck.xml>(0, 1061)</a></td>
+		<td>Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost10.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost12_negative.xml'>MinCost12_negative  </a></th>
+		<td>12</td>
+		<td>22</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost12_negative_Bound.xml>(0, -7635)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost12_negative_Sol.xml>(0, -7635)</a></td>
+		<td>David Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost12_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost12.xml'>MinCost12 </a></th>
+		<td>12</td>
+		<td>22</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost12_Bound.xml>(0, 2092)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost12_Sol_VanBulck.xml>(0, 2092)</a></td>
+		<td>Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost12.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost14_negative.xml'>MinCost14_negative  </a></th>
+		<td>14</td>
+		<td>26</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost14_negative_Bound.xml>(0, -14824)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost14_negative_Sol.xml>(0, -14824)</a></td>
+		<td>David Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost14_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost14.xml'>MinCost14 </a></th>
+		<td>14</td>
+		<td>26</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost14_Bound.xml>(0, 3055)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost14_Sol_VanBulck.xml>(0, 3055)</a></td>
+		<td>Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost14.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost16_negative.xml'>MinCost16_negative  </a></th>
+		<td>16</td>
+		<td>30</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost16_negative_Bound.xml>(0, -26137)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost16_negative_Sol.xml>(0, -26137)</a></td>
+		<td>David Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost16_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost16.xml'>MinCost16 </a></th>
+		<td>16</td>
+		<td>30</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost16_Bound.xml>(0, 4576)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost16_Sol_VanBulck.xml>(0, 4576)</a></td>
+		<td>Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost16.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost18_negative.xml'>MinCost18_negative  </a></th>
+		<td>18</td>
+		<td>34</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost18_negative_Bound.xml>(0, -43747)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost18_negative_SolALNS.xml>(0, -43425)</a></td>
+		<td>Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost18_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost18.xml'>MinCost18 </a></th>
+		<td>18</td>
+		<td>34</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost18_Bound.xml>(0, 5087)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost18_SolALNS.xml>(0, 5288)</a></td>
+		<td>Van Bulck David</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost18.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost20_negative.xml'>MinCost20_negative  </a></th>
+		<td>20</td>
+		<td>38</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost20_negative_Bound.xml>(0, -68533)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost20_negative_SolALNS.xml>(0, -67364)</a></td>
+		<td>Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost20_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost20.xml'>MinCost20 </a></th>
+		<td>20</td>
+		<td>38</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost20_Bound.xml>(0, 6350)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost20_SolALNS.xml>(0, 6868)</a></td>
+		<td>Van Bulck David</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost20.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost22_negative.xml'>MinCost22_negative  </a></th>
+		<td>22</td>
+		<td>42</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost22_negative_Bound.xml>(0, -102836)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost22_negative_SolALNS.xml>(0, -100952)</a></td>
+		<td>Uthus</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost22_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost22.xml'>MinCost22 </a></th>
+		<td>22</td>
+		<td>42</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost22_Bound.xml>(0, 7856)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost22_SolALNS.xml>(0, 9391)</a></td>
+		<td>Van Bulck David</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost22.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost24_negative.xml'>MinCost24_negative  </a></th>
+		<td>24</td>
+		<td>46</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost24_negative_Bound.xml>(0, -143806)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost24_negative_SolALNS.xml>(0, -143236)</a></td>
+		<td>Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost24_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost24.xml'>MinCost24 </a></th>
+		<td>24</td>
+		<td>46</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost24_Bound.xml>(0, 9040)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost24_SolALNS.xml>(0, 12494)</a></td>
+		<td>Van Bulck David</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost24.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost26_negative.xml'>MinCost26_negative  </a></th>
+		<td>26</td>
+		<td>50</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost26_negative_Bound.xml>(0, -206681)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost26_negative_SolALNS.xml>(0, -199421)</a></td>
+		<td>Van Bulck</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost26_negative.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinCost26.xml'>MinCost26 </a></th>
+		<td>26</td>
+		<td>50</td>
+		<td>1RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;&#8709;&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinCost26_Bound.xml>(0, 10724)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinCost26_SolALNS.xml>(0, 15521)</a></td>
+		<td>Van Bulck David</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost26.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTripleBrandenburg10.xml'>MinTripleBrandenburg10 </a></th>
+		<td>10</td>
+		<td>30</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTripleBrandenburg10_bound.xml>(0, 13240.236)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTripleBrandenburg10_sol.xml>(0, 13240.236)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTripleBrandenburg10.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTripleBrandenburg9.xml'>MinTripleBrandenburg9 </a></th>
+		<td>9</td>
+		<td>24</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTripleBrandenburg9_bound.xml>(0, 10112.406)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTripleBrandenburg9_sol.xml>(0, 10112.406)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTripleBrandenburg9.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple0700.xml'>MinTriple0700 </a></th>
+		<td>7</td>
+		<td>21</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple0700_bound.xml>(0, 6184.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple0700_sol.xml>(0, 6184.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple0700.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple0701.xml'>MinTriple0701 </a></th>
+		<td>7</td>
+		<td>21</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple0701_bound.xml>(0, 4592.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple0701_sol.xml>(0, 4592.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple0701.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple0702.xml'>MinTriple0702 </a></th>
+		<td>7</td>
+		<td>21</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple0702_bound.xml>(0, 5136.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple0702_sol.xml>(0, 5136.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple0702.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple0800.xml'>MinTriple0800 </a></th>
+		<td>8</td>
+		<td>27</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple0800_bound.xml>(0, 5804.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple0800_sol.xml>(0, 5804.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple0800.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple0801.xml'>MinTriple0801 </a></th>
+		<td>8</td>
+		<td>27</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple0801_bound.xml>(0, 6540.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple0801_sol.xml>(0, 6540.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple0801.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple0802.xml'>MinTriple0802 </a></th>
+		<td>8</td>
+		<td>27</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple0802_bound.xml>(0, 6578.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple0802_sol.xml>(0, 6578.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple0802.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple0900.xml'>MinTriple0900 </a></th>
+		<td>9</td>
+		<td>24</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple0900_bound.xml>(0, 6832.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple0900_sol.xml>(0, 6832.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple0900.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple0901.xml'>MinTriple0901 </a></th>
+		<td>9</td>
+		<td>24</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple0901_bound.xml>(0, 8704.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple0901_sol.xml>(0, 8704.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple0901.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple0902.xml'>MinTriple0902 </a></th>
+		<td>9</td>
+		<td>24</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple0902_bound.xml>(0, 6998.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple0902_sol.xml>(0, 6998.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple0902.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1000.xml'>MinTriple1000 </a></th>
+		<td>10</td>
+		<td>30</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1000_bound.xml>(0, 10732.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1000_sol.xml>(0, 10732.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1000.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1001.xml'>MinTriple1001 </a></th>
+		<td>10</td>
+		<td>30</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1001_bound.xml>(0, 10170.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1001_sol.xml>(0, 10170.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1001.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1002.xml'>MinTriple1002 </a></th>
+		<td>10</td>
+		<td>30</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1002_bound.xml>(0, 12084.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1002_sol.xml>(0, 12084.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1002.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1100.xml'>MinTriple1100 </a></th>
+		<td>11</td>
+		<td>36</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1100_bound.xml>(0, 10092.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1100_sol.xml>(0, 10092.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1100.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1101.xml'>MinTriple1101 </a></th>
+		<td>11</td>
+		<td>36</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1101_bound.xml>(0, 14034.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1101_sol.xml>(0, 14034.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1101.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1102.xml'>MinTriple1102 </a></th>
+		<td>11</td>
+		<td>36</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1102_bound.xml>(0, 13026.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1102_sol.xml>(0, 13026.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1102.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1200.xml'>MinTriple1200 </a></th>
+		<td>12</td>
+		<td>33</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1200_bound.xml>(0, 15480.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1200_sol.xml>(0, 15480.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1200.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1201.xml'>MinTriple1201 </a></th>
+		<td>12</td>
+		<td>33</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1201_bound.xml>(0, 14724.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1201_sol.xml>(0, 14724.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1201.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1202.xml'>MinTriple1202 </a></th>
+		<td>12</td>
+		<td>33</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1202_bound.xml>(0, 14864.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1202_sol.xml>(0, 14864.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1202.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1203.xml'>MinTriple1203 </a></th>
+		<td>12</td>
+		<td>33</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1203_bound.xml>(0, 14790.000000024)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1203_sol.xml>(0, 14968.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1203.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1300.xml'>MinTriple1300 </a></th>
+		<td>13</td>
+		<td>39</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1300_bound.xml>(0, 17796.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1300_sol.xml>(0, 17796.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1300.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1301.xml'>MinTriple1301 </a></th>
+		<td>13</td>
+		<td>39</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1301_bound.xml>(0, 18516.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1301_sol.xml>(0, 18516.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1301.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1302.xml'>MinTriple1302 </a></th>
+		<td>13</td>
+		<td>39</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1302_bound.xml>(0, 18102.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1302_sol.xml>(0, 18102.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1302.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1400.xml'>MinTriple1400 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1400_bound.xml>(0, 19110.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1400_sol.xml>(0, 19826.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1400.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1401.xml'>MinTriple1401 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1401_bound.xml>(0, 20422.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1401_sol.xml>(0, 20422.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1401.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1402.xml'>MinTriple1402 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1402_bound.xml>(0, 18974.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1402_sol.xml>(0, 18974.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1402.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1403.xml'>MinTriple1403 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1403_bound.xml>(0, 19476.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1403_sol.xml>(0, 20184.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1403.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1404.xml'>MinTriple1404 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1404_bound.xml>(0, 20104.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1404_sol.xml>(0, 20402.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1404.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1405.xml'>MinTriple1405 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1405_bound.xml>(0, 17948.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1405_sol.xml>(0, 18728.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1405.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1410.xml'>MinTriple1410 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1410_bound.xml>(0, 21900.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1410_sol.xml>(0, 22598.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1410.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1411.xml'>MinTriple1411 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1411_bound.xml>(0, 20236.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1411_sol.xml>(0, 20392.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1411.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1412.xml'>MinTriple1412 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1412_bound.xml>(0, 20592.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1412_sol.xml>(0, 21504.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1412.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1413.xml'>MinTriple1413 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1413_bound.xml>(0, 19658.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1413_sol.xml>(0, 20346.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1413.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1414.xml'>MinTriple1414 </a></th>
+		<td>14</td>
+		<td>45</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1414_bound.xml>(0, 20800.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1414_sol.xml>(0, 21594.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1414.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1500.xml'>MinTriple1500 </a></th>
+		<td>15</td>
+		<td>42</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1500_bound.xml>(0, 26516.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1500_sol.xml>(0, 26516.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1500.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1501.xml'>MinTriple1501 </a></th>
+		<td>15</td>
+		<td>42</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1501_bound.xml>(0, 26564.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1501_sol.xml>(0, 26564.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1501.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1502.xml'>MinTriple1502 </a></th>
+		<td>15</td>
+		<td>42</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1502_bound.xml>(0, 21992.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1502_sol.xml>(0, 21992.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1502.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1600.xml'>MinTriple1600 </a></th>
+		<td>16</td>
+		<td>48</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1600_bound.xml>(0, 28052.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1600_sol.xml>(0, 28052.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1600.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1601.xml'>MinTriple1601 </a></th>
+		<td>16</td>
+		<td>48</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1601_bound.xml>(0, 27104.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1601_sol.xml>(0, 27104.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1601.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1602.xml'>MinTriple1602 </a></th>
+		<td>16</td>
+		<td>48</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1602_bound.xml>(0, 27980.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1602_sol.xml>(0, 27980.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1602.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1700.xml'>MinTriple1700 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1700_bound.xml>(0, 30520.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1700.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1701.xml'>MinTriple1701 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1701_bound.xml>(0, 31148.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1701.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1702.xml'>MinTriple1702 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1702_bound.xml>(0, 29390.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1702.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1703.xml'>MinTriple1703 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1703_bound.xml>(0, 27784.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1703.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1704.xml'>MinTriple1704 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1704_bound.xml>(0, 30498.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1704.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1705.xml'>MinTriple1705 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1705_bound.xml>(0, 29390.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1705.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1706.xml'>MinTriple1706 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1706_bound.xml>(0, 29384.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1706.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1707.xml'>MinTriple1707 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1707_bound.xml>(0, 25646.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1707.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1708.xml'>MinTriple1708 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1708_bound.xml>(0, 28278.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1708.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1709.xml'>MinTriple1709 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1709_bound.xml>(0, 30012.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1709.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1710.xml'>MinTriple1710 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1710_bound.xml>(0, 28974.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1710.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1711.xml'>MinTriple1711 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1711_bound.xml>(0, 26322.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1711.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1712.xml'>MinTriple1712 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1712_bound.xml>(0, 33552.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1712.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1713.xml'>MinTriple1713 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1713_bound.xml>(0, 27754.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1713.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1714.xml'>MinTriple1714 </a></th>
+		<td>17</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1714_bound.xml>(0, 32812.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1714.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1800.xml'>MinTriple1800 </a></th>
+		<td>18</td>
+		<td>51</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1800_bound.xml>(0, 33250.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1800_sol.xml>(0, 33250.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1800.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1801.xml'>MinTriple1801 </a></th>
+		<td>18</td>
+		<td>51</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1801_bound.xml>(0, 34802.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1801_sol.xml>(0, 34802.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1801.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1802.xml'>MinTriple1802 </a></th>
+		<td>18</td>
+		<td>51</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1802_bound.xml>(0, 30014.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1802_sol.xml>(0, 30014.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1802.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1900.xml'>MinTriple1900 </a></th>
+		<td>19</td>
+		<td>57</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1900_bound.xml>(0, 37580.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1900_sol.xml>(0, 37580.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1900.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1901.xml'>MinTriple1901 </a></th>
+		<td>19</td>
+		<td>57</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1901_bound.xml>(0, 37482.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1901_sol.xml>(0, 37482.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1901.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple1902.xml'>MinTriple1902 </a></th>
+		<td>19</td>
+		<td>57</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple1902_bound.xml>(0, 38340.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple1902_sol.xml>(0, 38340.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple1902.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2000.xml'>MinTriple2000 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2000_bound.xml>(0, 43982.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2000.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2001.xml'>MinTriple2001 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2001_bound.xml>(0, 45458.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2001.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2002.xml'>MinTriple2002 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2002_bound.xml>(0, 40594.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2002.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2003.xml'>MinTriple2003 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2003_bound.xml>(0, 39190.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2003.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2004.xml'>MinTriple2004 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2004_bound.xml>(0, 41864.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2004.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2005.xml'>MinTriple2005 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2005_bound.xml>(0, 40958.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2005.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2006.xml'>MinTriple2006 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2006_bound.xml>(0, 41696.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2006.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2007.xml'>MinTriple2007 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2007_bound.xml>(0, 41172.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2007.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2008.xml'>MinTriple2008 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2008_bound.xml>(0, 44800.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2008.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2009.xml'>MinTriple2009 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2009_bound.xml>(0, 43880.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2009.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2010.xml'>MinTriple2010 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2010_bound.xml>(0, 44394.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2010.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2011.xml'>MinTriple2011 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2011_bound.xml>(0, 44800.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2011.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2012.xml'>MinTriple2012 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2012_bound.xml>(0, 43548.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2012.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2013.xml'>MinTriple2013 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2013_bound.xml>(0, 43090.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2013.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-danger'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2014.xml'>MinTriple2014 </a></th>
+		<td>20</td>
+		<td>0</td>
+		<td>2RR,&nbsp;R,&nbsp;&#8709;&nbsp;|&nbsp;CA1&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2014_bound.xml>(0, 42308.0)</a></td>
+		<td>(/, /)</td>
+		<td>/</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2014.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2100.xml'>MinTriple2100 </a></th>
+		<td>21</td>
+		<td>60</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2100_bound.xml>(0, 44898.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple2100_sol.xml>(0, 44898.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2100.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2101.xml'>MinTriple2101 </a></th>
+		<td>21</td>
+		<td>60</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2101_bound.xml>(0, 45376.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple2101_sol.xml>(0, 45376.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2101.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	<tr class='bg-success'>
+		<th scope='row'><a href='../validator/Repository/CostOptimization/Instances/MinTriple2102.xml'>MinTriple2102 </a></th>
+		<td>21</td>
+		<td>60</td>
+		<td>2RR,&nbsp;C,&nbsp;&#8709;&nbsp;|&nbsp;CA1,&nbsp;GA2,&nbsp;SE3&nbsp;|&nbsp;CR</td>
+		<td><a href=../validator/Repository/CostOptimization/Bounds/MinTriple2102_bound.xml>(0, 47956.0)</a></td>
+		<td><a href=../validator/Repository/CostOptimization/Solutions/MinTriple2102_sol.xml>(0, 47956.0)</a></td>
+		<td>Weiland</td>
+		<td><a href='../RobinX/history.php?instanceFileName=CostOptimization/Instances/MinTriple2102.xml&repositoryName=CostOptimization'>history</a></td>
+	</tr>
+	</tbody>
+</table>
+
+</div> <!-- End table responsive -->
+</div> <!-- End well -->
+
+</div> <!-- End container -->
+		</div> <!-- End tab content -->
+		</div>
+
+		<div class='tab-pane fade ' id='downloadTab'>
+		<div class="tab-content"> <!-- Start tab content -->
+			Algorithm source code:
+			<ul class="list-group">
+				<li class="list-group-item"><a href="Repository/BreakOptimization/Code/CplexMinCost">An IP-formultation for min cost implemented in ILOG CPLEX based on a formulation proposed in <span class="bibtex-cite">Trick [<span class="bibtex-ref bibtex-key-Trick2003">3</span>]</span></a></li>
+			</ul> 	
+		</div> <!-- End tab content -->
+		</div>
+	</form>
+	
+</div> <!-- End body -->
+</div>
+</div>
+</div>
+
+
+<!-- Footer -->
+<div class="container-fluid text-center full">    
+  <div class="row content full">
+    <div class="col-sm-10 col-sm-offset-1 text-left main"> 
+      <footer class="pull-right">
+        <img src="../images/icon_UGent_EB_EN_RGB_2400_color.png" alt="Logo FEB" style="height:100px;"> 
+        <img src="../images/logo_UGent_EN_RGB_2400_color.png" alt="Logo UGent" style="height:100px;"> 
+      </footer>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

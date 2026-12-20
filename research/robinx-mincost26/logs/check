@@ -1,0 +1,22 @@
+MinCost26.xml: OK
+MinCost26_Bound.xml: OK
+MinCost26_SolALNS.xml: OK
+costs.html: OK
+history.html: OK
+reference 15521 new 11712 saved 3809
+round costs 468 388 401 526 403 362 574 304 279 564 447 436 389 293 547 367 406 281 247 518 697 493 741 898 683
+dual 1057037904 / 100000 auxiliary interval 10571 11712
+verified 25909 nodes, 12955 leaves, weakest finite bound 108490691 / 10000 => 10850
+reference 15521, new 11712, leaves 12955, weakest price 108490691/10000, lower bound 10850
+rejected self match - bad or repeated pair
+rejected slot 25 - unpriced slot
+rejected missing game - incomplete
+rejected duplicate - bad or repeated pair
+rejected false total - incorrect objective
+rejected inflated edge price - bad inequality 0 1 0
+rejected even cut - bad odd set
+rejected missing subtree - incomplete tree
+rejected bad leaf bound - leaf 1 proves only 8491184/10000
+rejected wrong sign - bad leaf potentials
+rejected out-of-range branch - unknown branch variable
+Mutation checks passed

@@ -1,0 +1,7 @@
+# DONE for shortlist item 4
+
+All six seven-qubit gaps in the target set are closed at 12. The rank lower bound exceeds the requested threshold on 156 of 158 selected nine-qubit rows, and there is a uniform multiplicative gain on odd cycles. The broader exact-rank question remains open from nine sites onward in this work.
+
+The natural harder follow-up is to decide 22 versus 23 versus 24 on the nine-cycle, then determine whether the closing-edge upper bound stays sharp for every larger odd cycle. The numerical gap at nine is small. My confidence that the present counts alone can close it is low.
+
+The single best lead is to classify the term groups of size three and four in a putative 22-term decomposition. For a signed X group of size three, q = 2 gives at most one relation-space loss across each paired cut. The H and reflected H alternatives in §4 conflict, so all three terms must match the central generator. For size four the first new possibility is a one-dimensional wrong projection on each side. Such a line forces a common opposite-parity support subcube intersection wherever the projection is nonzero. The next step would be to classify the resulting compatible local rays across several cuts and propagate them together. Any resulting exclusion must cover arbitrary complex factors, including all degeneracies where a projection vanishes. The 23-term case would still have to be treated separately.

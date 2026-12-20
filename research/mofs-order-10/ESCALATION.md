@@ -1,0 +1,7 @@
+# DONE
+
+The stated question asks whether the unrestricted size can exceed 17. A 39-square witness and a kernel-checked proof settle it. I am confident in that conclusion. I do not think the exact extremum is close to settled by this computation. Even the gap between the witness and the reported upper bound of 65 is large.
+
+The natural harder question is to determine the maximum at order ten. Its first milestone would be a 40th square in a different family, or an upper bound of 39. An extra square cannot be appended to the witness here.
+
+**Best lead.** Search the 20-dimensional diagonal data before searching the cells. Seek 11 fixed squares and six five-element orbits paired by transpose, for 41 squares. The desired 17 trace directions would have to be orthogonal in the 17-dimensional space of [proof.md §4](proof.md). Enumerate the projection constraints first, including that each nontrivial orbit has trace of squared norm 100 and the weighted sum of its diagonal one-counts by diagonal index vanishes modulo five. Then try lifting only viable targets with the three-list matching method of [search/v2.cpp](search/v2.cpp). A useful first test is whether the projection problem itself is feasible. The 39 construction used nine fixed squares and six orbits. The two residual directions there could not accommodate another fixed square, and the full checks also exclude any other single extension. The proposed search needs new projection data. It carries no prediction of success.

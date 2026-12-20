@@ -1,0 +1,20 @@
+== Allocation
+'Allocation.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Gasket
+'Gasket.glue_lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Entropy
+'Gasket.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Rate
+'Gasket.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Strict
+'Gasket.strict_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Packed
+== Finite
+== Solve
+'Gasket.chang_chen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gasket.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m53.135s
+user	0m54.655s
+sys	0m4.604s

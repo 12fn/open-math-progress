@@ -1,0 +1,10 @@
+d=9 N=10 stages=125 independent z-enclosure width=6.93e-126  [L_M,U_M] width=0.0
+  z ~ 0.1907726225375291183256096817972182651534
+  m=1 z-L~0.0002635 U-z~0.06171 width=0.06198 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=2 z-L~1.129e-7 U-z~2.893e-6 width=3.006e-6 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=3 z-L~1.732e-13 U-z~4.4e-12 width=4.574e-12 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=4 z-L~4.068e-24 U-z~1.033e-22 width=1.074e-22 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=5 z-L~2.243e-44 U-z~5.699e-43 width=5.923e-43 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  m=6 z-L~6.823e-84 U-z~1.733e-82 width=1.802e-82 nested=True width<=ln2/N^m=True indepLower=decisive indepUpper=decisive consistent=True
+  L nondecreasing & U nonincreasing for resolvable n=1..8: True; r_k monotone all stages: True
+  RESULT d=9: PASS

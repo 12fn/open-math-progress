@@ -1,0 +1,23 @@
+Verified the margin calculations in section 4.
+Verified 405 group arrays and 198 five-column arrays, with coverage.
+Checked coverage of 6128 candidate triples for a <= 32 and b <= 25.
+Verified 345 direct witnesses and mutation rejection.
+Verified all three types at (4,3,5) and three odd enlargements.
+Verified 62 lifting templates, reduced arrays and short end groups.
+Verified 207 boundary targets for the relaxation.
+Verified 1233 integer vectors for odd-m candidates in the small sweep.
+Verified 232 boundary vectors for b < 17 and a <= 110.
+Verified 216 pairs of odd-m templates.
+Verified 40 mixed templates and all affine colour identities.
+Verified 1 variable-width templates and their affine sums.
+Verified coverage for 219 odd interior pairs, b <= 25.
+Verified 1344 lifted or direct small-b examples.
+Verified 2160 four-colour examples.
+Verified 546 even-m three-colour examples.
+Verified 972 cases in complete even-m sweep for a=2,4,6 and 9<=b<=31.
+Checked grid classification and sample witness dispatch.
+
+real	4m23.587s
+user	3m51.143s
+sys	0m3.355s
+Verified the b=1 appendix examples and the (2,1,2) obstruction.

@@ -1,0 +1,11 @@
+[
+    {
+        "oci": "06602350800-06602351302",
+        "citing": "omid:br/06602350800 openalex:W2963608294 doi:10.1116/1.4967995",
+        "cited": "omid:br/06602351302 openalex:W1983478483 doi:10.1116/1.4913316",
+        "creation": "2016-11",
+        "timespan": "P1Y8M",
+        "journal_sc": "yes",
+        "author_sc": "no"
+    }
+]

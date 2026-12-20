@@ -1,0 +1,2 @@
+'improved' depends on axioms: [propext, Quot.sound]
+'rejects' depends on axioms: [propext]

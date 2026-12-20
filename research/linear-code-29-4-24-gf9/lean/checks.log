@@ -1,0 +1,34 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Reduction
+'Nine.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Affine
+Checking Pencil
+'Nine.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moments
+Checking Local
+Checking Invariant
+'Nine.no_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sparse
+Checking Mixed
+Checking Frame
+Checking Exclusion
+@upper_bound : ∀ {K V : Type} [inst : Field K] [inst_1 : Fintype K] [CharP K 3] [inst_3 : AddCommGroup V]
+  [inst_4 : Module K V] [FiniteDimensional K V] [Fintype V] (g : Forms K V),
+  Fintype.card K = 9 → finrank K V = 4 → ∃ x, x ≠ 0 ∧ 6 ≤ #(zeros g x)
+'Nine.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Field
+Checking Witness
+'Witness.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Distance
+'Witness.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Codes
+Checking Exact
+def Nine.weight : {K : Type} → [Field K] → {n : ℕ} → (Fin n → K) → ℕ :=
+fun {K} [Field K] {n} x => #{j | x j ≠ 0}
+def Nine.exactCode : (K : Type) → [Field K] → ℕ → ℕ → Prop :=
+fun K [Field K] n d => ∃ C, finrank K ↥C = 4 ∧ (∀ x ∈ C, x ≠ 0 → d ≤ weight x) ∧ ∃ x ∈ C, x ≠ 0 ∧ weight x = d
+@exact_bounds : ∀ {K : Type} [inst : Field K] [inst_1 : Fintype K],
+  Fintype.card K = 9 → IsGreatest {d | exactCode K 29 d} 23 ∧ IsLeast {n | exactCode K n 24} 30
+'Nine.exact_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.no_29_4_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matrix matched. Kernel decision rejected the damaged first row.

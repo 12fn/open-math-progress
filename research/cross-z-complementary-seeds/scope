@@ -1,0 +1,3 @@
+#!/bin/bash
+set -eu
+exec systemd-run --user --scope -q -p MemoryMax=6G taskset -c 5-8 "$@"

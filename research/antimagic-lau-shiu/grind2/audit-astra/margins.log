@@ -1,0 +1,4 @@
+corner 2 900 upper bounds in units of N (rounded here only) 0.25 0.0 0.1455556 0.2611111 0.0044444 0.3503704
+corner 6 900 upper bounds in units of N (rounded here only) 0.9211111 1.6577778 0.1350031 0.254821 0.0052049 0.3419835
+corner 4 2900 upper bounds in units of N (rounded here only) 4.6263793 9.7781034 0.1729431 0.3364034 0.0068985 0.4492275
+Section 8 infinite boundary estimates passed

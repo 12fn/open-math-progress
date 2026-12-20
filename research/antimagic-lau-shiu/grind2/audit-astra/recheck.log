@@ -1,0 +1,11 @@
+Direct labellings {'grid': 142, 'extra': 106, 'top': 34, 'more': 42, 'twentyfive': 15, 'three': 6, 'regular': 1}
+Graph checker rejected 6 mutations
+Even and four Counter({'four': 2160, 'lift': 1344, 'even sweep': 972, 'six choices': 546, 'more four': 36})
+Slab 1296
+Combined sweeps {'four': 2160, 'more four': 36, 'lift': 1344, 'six choices': 546, 'even sweep': 972, 'slab': 1296, 'mixed': 120, 'widths': 5, 'regular': 3, 'book': 291}
+Relaxation checks 1233 232 and 4 more
+Confirmed Counter({'even': 3648, 'odd': 2357, 'top': 123}) and extended b=3
+(2, 3, 7) [196, 290, 292, 490]
+(2, 3, 6) [254, 256, 262]
+(2, 3, 8) [320, 322, 574]
+Final counts {'four': 2160, 'more four': 36, 'lift': 1344, 'six choices': 546, 'even sweep': 972, 'slab': 1296, 'mixed': 120, 'widths': 5, 'regular': 3, 'book': 291, 'grid dispatch': 6452, 'samples': 25} 13250

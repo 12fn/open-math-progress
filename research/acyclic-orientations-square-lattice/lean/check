@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+./run --version
+./run -o Grid.olean Grid.lean
+./run -o Glue.olean Glue.lean
+./run -o Limit.olean Limit.lean
+./run Joint.lean
+./run Powers.lean

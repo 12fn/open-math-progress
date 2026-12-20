@@ -1,0 +1,23 @@
+#!/bin/bash
+# Run after lean/run. Re-elaborate a corrupted upper-bound witness in memory.
+set -euo pipefail
+cd "$(dirname "$0")"
+if report=$(sed 's/22,25,28,31\]/22,25,28,1]/' Fork.lean | ./run --stdin 2>&1); then
+  echo 'ERROR: accepted the corrupted fork witness' >&2
+  exit 1
+fi
+if ! grep -q 'is false' <<< "$report"; then
+  echo "$report" >&2
+  exit 1
+fi
+echo 'Lean rejected the corrupted fork witness.'
+# Change the last center of the eight-cell example, keeping the graph fixed.
+if report=$(sed 's/(4, 2), (5, 0)\]/(4, 2), (6, 0)]/' Lattice.lean | ./run --stdin 2>&1); then
+  echo 'ERROR: accepted the corrupted lattice witness' >&2
+  exit 1
+fi
+if ! grep -q 'is false' <<< "$report"; then
+  echo "$report" >&2
+  exit 1
+fi
+echo 'Lean rejected the corrupted lattice witness.'

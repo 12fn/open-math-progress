@@ -1,0 +1,116 @@
+corner 2 900 upper bounds in units of N (rounded here only) 0.25 0.0 0.1455556 0.2611111 0.0044444 0.3503704
+corner 6 900 upper bounds in units of N (rounded here only) 0.9211111 1.6577778 0.1350031 0.254821 0.0052049 0.3419835
+corner 4 2900 upper bounds in units of N (rounded here only) 4.6263793 9.7781034 0.1729431 0.3364034 0.0068985 0.4492275
+Section 8 infinite boundary estimates passed
+Section 2 base tables, tilings, displacement intervals and Section 6 PATCH passed
+Groups, tuning, end permutations 405 198 16
+Checked all 62 lift and 2 reduced arrays
+Direct labellings {'grid': 142, 'extra': 106, 'top': 34, 'more': 42, 'twentyfive': 15, 'three': 6, 'regular': 1}
+Graph checker rejected 6 mutations
+Slab, mixed, widths 432 40 1 interior pairs 219
+Checked boundary rules through a full period after the finite exceptions
+Index obstruction 9 11 243 230
+Index obstruction 21 27 3087 3025
+Index obstruction 15 19 1125 1092
+All subsets for 207 aggregate boundary records
+book 10! proper 1909568 minimum 4
+(2, 3, 2) [0, 0] 0
+(2, 3, 3) [0, 0] 0
+(2, 3, 4) [0, 68] 68
+(2, 3, 5) [0, 146] 146
+(2, 3, 6) [0, 241] 241
+(2, 3, 7) [0, 0] 0
+(2, 3, 8) [0, 84] 84
+(2, 3, 9) [0, 466] 466
+(2, 3, 10) [0, 41] 41
+(2, 3, 11) [0, 0] 0
+(2, 3, 12) [0, 0] 0
+(2, 3, 13) [0, 0] 0
+(2, 3, 14) [0, 0] 0
+(4, 3, 2) [0, 0, 0, 0] 0
+(4, 3, 3) [0, 0, 0, 0] 0
+(4, 3, 4) [0, 271, 267, 3] 541
+(4, 3, 5) [0, 592, 588, 218] 1398
+(4, 3, 6) [0, 950, 937, 0] 1887
+(4, 3, 7) [0, 1306, 0, 0] 1306
+(4, 3, 8) [0, 336, 334, 0] 670
+(4, 3, 9) [0, 1875, 1861, 0] 3736
+(4, 3, 10) [0, 175, 178, 0] 353
+(4, 3, 11) [0, 0, 0, 0] 0
+(4, 3, 12) [0, 0, 0, 0] 0
+(6, 3, 2) [0, 0, 0, 0, 0, 0, 0] 0
+(6, 3, 3) [0, 0, 0, 0, 0, 0, 0] 0
+(6, 3, 7) [0, 0, 0, 0, 0, 0, 0] 0
+(8, 3, 2) [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0
+(8, 3, 3) [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0
+(2, 5, 2) [0, 0] 0
+(2, 5, 3) [0, 0] 0
+(2, 5, 4) [0, 0] 0
+(2, 5, 5) [0, 0] 0
+(2, 5, 6) [0, 149] 149
+(2, 5, 7) [0, 628] 628
+(2, 5, 9) [0, 0] 0
+(2, 5, 13) [0, 0] 0
+(2, 5, 19) [0, 0] 0
+(2, 5, 20) [0, 0] 0
+(4, 5, 4) [0, 0, 0, 0] 0
+(4, 5, 5) [0, 0, 0, 0] 0
+(2, 9, 10) [0, 0] 0
+(4, 9, 10) [0, 0, 0, 0] 0
+(2, 3, 2) survivors 0 minimum 4 [43, 49, 94, 95]
+(2, 3, 3) survivors 0 minimum 4 [83, 89, 128, 130]
+(2, 3, 4) survivors 68 minimum 3 [110, 164, 166]
+(2, 3, 5) survivors 146 minimum 3 [199, 200, 205]
+(2, 3, 6) survivors 241 minimum 3 [236, 238, 316]
+(2, 3, 7) survivors 0 minimum 4 [272, 274, 361, 367]
+(2, 3, 8) survivors 84 minimum 3 [308, 310, 618]
+(2, 3, 9) survivors 466 minimum 3 [345, 346, 803]
+(2, 3, 10) survivors 41 minimum 3 [389, 391, 977]
+(2, 3, 11) survivors 0 minimum 4 [416, 418, 831, 837]
+(2, 3, 12) survivors 0 minimum 4 [453, 977, 979, 985]
+(2, 3, 13) survivors 0 minimum 4 [488, 490, 1138, 1144]
+(2, 3, 14) survivors 0 minimum 4 [525, 1308, 1310, 1316]
+(4, 3, 2) survivors 0 minimum 4 [61, 95, 101, 219]
+(4, 3, 3) survivors 0 minimum 4 [98, 206, 290, 292]
+(4, 3, 4) survivors 541 minimum 3 [220, 324, 328]
+(4, 3, 5) survivors 1398 minimum 3 [397, 399, 402]
+(4, 3, 6) survivors 1887 minimum 3 [469, 473, 627]
+(4, 3, 7) survivors 1306 minimum 3 [543, 544, 903]
+(4, 3, 8) survivors 670 minimum 3 [614, 618, 1228]
+(4, 3, 9) survivors 3736 minimum 3 [686, 688, 1602]
+(4, 3, 10) survivors 353 minimum 3 [774, 778, 1948]
+(4, 3, 11) survivors 0 minimum 4 [866, 868, 870, 2322]
+(4, 3, 12) survivors 0 minimum 4 [939, 1026, 2740, 2746]
+(6, 3, 2) survivors 0 minimum 4 [91, 145, 147, 327]
+(6, 3, 3) survivors 0 minimum 4 [146, 308, 434, 436]
+(6, 3, 7) survivors 0 minimum 4 [580, 866, 868, 1462]
+(8, 3, 2) survivors 0 minimum 4 [121, 191, 197, 435]
+(8, 3, 3) survivors 0 minimum 4 [194, 410, 578, 580]
+(2, 5, 2) survivors 0 minimum 4 [51, 81, 83, 305]
+(2, 5, 3) survivors 0 minimum 4 [82, 172, 404, 406]
+(2, 5, 4) survivors 0 minimum 4 [132, 282, 284, 505]
+(2, 5, 5) survivors 0 minimum 4 [183, 433, 604, 606]
+(2, 5, 6) survivors 149 minimum 3 [262, 654, 656]
+(2, 5, 7) survivors 628 minimum 3 [459, 752, 753]
+(2, 5, 9) survivors 0 minimum 4 [505, 1004, 1006, 1315]
+(2, 5, 13) survivors 0 minimum 4 [987, 1404, 1406, 2677]
+(2, 5, 19) survivors 0 minimum 4 [2004, 2006, 2010, 5620]
+(2, 5, 20) survivors 0 minimum 4 [2105, 2220, 6210, 6212]
+(4, 5, 4) survivors 0 minimum 4 [262, 560, 566, 1005]
+(4, 5, 5) survivors 0 minimum 4 [363, 863, 1204, 1206]
+(2, 9, 10) survivors 0 minimum 4 [1103, 2885, 2887, 3573]
+(4, 9, 10) survivors 0 minimum 4 [2201, 5763, 5769, 7137]
+Counter({('rank', 4): 21, ('new SAT', 3): 15, ('new SAT', 4): 7})
+Three-colour contributions zero for 669 nonempty single-copy palettes
+Four-colour count at [11, 13, 17, 19] by inclusion-exclusion and literal enumeration 16
+Direct labellings {'grid': 142, 'extra': 106, 'top': 34, 'more': 42, 'twentyfive': 15, 'three': 6, 'regular': 1}
+Graph checker rejected 6 mutations
+Even and four Counter({'four': 2160, 'lift': 1344, 'even sweep': 972, 'six choices': 546, 'more four': 36})
+Slab 1296
+Combined sweeps {'four': 2160, 'more four': 36, 'lift': 1344, 'six choices': 546, 'even sweep': 972, 'slab': 1296, 'mixed': 120, 'widths': 5, 'regular': 3, 'book': 291}
+Relaxation checks 1233 232 and 4 more
+Confirmed Counter({'even': 3648, 'odd': 2357, 'top': 123}) and extended b=3
+(2, 3, 7) [196, 290, 292, 490]
+(2, 3, 6) [254, 256, 262]
+(2, 3, 8) [320, 322, 574]
+Final counts {'four': 2160, 'more four': 36, 'lift': 1344, 'six choices': 546, 'even sweep': 972, 'slab': 1296, 'mixed': 120, 'widths': 5, 'regular': 3, 'book': 291, 'grid dispatch': 6452, 'samples': 25} 13250

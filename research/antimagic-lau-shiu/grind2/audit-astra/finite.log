@@ -1,0 +1,11 @@
+Section 2 base tables, tilings, displacement intervals and Section 6 PATCH passed
+Groups, tuning, end permutations 405 198 16
+Checked all 62 lift and 2 reduced arrays
+Direct labellings {'grid': 142, 'extra': 106, 'top': 34, 'more': 42, 'twentyfive': 15, 'three': 6, 'regular': 1}
+Graph checker rejected 6 mutations
+Slab, mixed, widths 432 40 1 interior pairs 219
+Checked boundary rules through a full period after the finite exceptions
+Index obstruction 9 11 243 230
+Index obstruction 21 27 3087 3025
+Index obstruction 15 19 1125 1092
+All subsets for 207 aggregate boundary records

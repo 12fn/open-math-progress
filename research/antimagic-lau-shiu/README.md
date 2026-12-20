@@ -11,6 +11,9 @@
 
 **Prior work (audited 19 December 2026).**
 
+**Update (20 December 2026): partial classification.** For a even and b ≥ 3 odd, χ_la(a(bP₂ ∨ O_m)) is always 3 or 4, and it is 4 outside an explicit candidate set. This also refutes our own earlier guess that the value is 3 iff m > b. Two referee audits (one SOUND, one SOUND WITH GAPS); the long constructions are generator-backed. See [grind2/RESULT.md](grind2/RESULT.md).
+
+
 **Counterexample.** Our result is an independent confirmation; priority belongs to [Myeongjin Kang, 4 November 2026, MathDB 2611.00049](https://mathdb.com/abs/2611.00049). For r = s = 1 and m = 2, [Kang’s manuscript](https://mathdb.com/pdf/2611.00049v1) excludes at most three weights and exhibits a four-weight labelling. It reports a Lean certificate for the disproof. The [problem page](https://mathdb.com/p/365453/the-local-antimagic-chromatic-number-conjecture-for-joins-of) marks the 7 November submission unverified.
 
 **General families.** The audit found no earlier proof of our results for all r,s ≥ 1 with m = 2s+1, or for r = 1 throughout 2 ≤ m ≤ 2s+1.

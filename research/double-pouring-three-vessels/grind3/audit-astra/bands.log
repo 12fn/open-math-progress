@@ -1,0 +1,43 @@
+Sat Dec 19 23:57:31 UTC 2026
+python3 -B verify_bands.py 38 41 3
+Rejected mutation 274877906944 1374394045019 61 1422 1920 chain collision at modulus 1
+M-e = 38, 5888826845 primes, 519 requiring the supplement
+Verified supplementary rows against the prime keys
+Rejected mutation Rejected: uncovered prime 1374394045019
+Rejected mutation 549755813888 2748819144833 41 13218 16352 chain collision at modulus 41
+M-e = 39, 11493185649 primes, 1020 requiring the supplement
+Verified supplementary rows against the prime keys
+Rejected mutation Rejected: uncovered prime 2748819144833
+Rejected mutation 1099511627776 5497603893931 239 16290 49152 chain collision at modulus 1
+M-e = 40, 22444322810 primes, 2021 requiring the supplement
+Verified supplementary rows against the prime keys
+Rejected mutation Rejected: uncovered prime 5497603893931
+Rejected mutation 2199023255552 10995122261623 47 21666 31744 chain collision at modulus 47
+M-e = 41, 43854513318 primes, 4046 requiring the supplement
+Verified supplementary rows against the prime keys
+Rejected mutation Rejected: uncovered prime 10995122261623
+
+real	81m24.433s
+user	117m53.534s
+sys	0m4.186s
+Sun Dec 20 01:18:55 UTC 2026
+python3 -B verify_bands.py 42 52 3
+Rejected mutation 4398046511104 24563073094531 11 162 1536 chain collision at modulus 11
+M-e = 42, 3088864405 sieve survivors, 8 requiring the supplement
+M-e = 43, 3101801606 sieve survivors, 9 requiring the supplement
+M-e = 44, 3111261930 sieve survivors, 7 requiring the supplement
+M-e = 45, 3117818795 sieve survivors, 19 requiring the supplement
+M-e = 46, 3121707744 sieve survivors, 17 requiring the supplement
+M-e = 47, 3123286187 sieve survivors, 11 requiring the supplement
+M-e = 48, 3122825770 sieve survivors, 4 requiring the supplement
+M-e = 49, 3120549082 sieve survivors, 11 requiring the supplement
+M-e = 50, 3116684213 sieve survivors, 15 requiring the supplement
+M-e = 51, 3111398097 sieve survivors, 10 requiring the supplement
+M-e = 52, 3105211502 sieve survivors, 10 requiring the supplement
+Verified supplementary rows against the prime keys
+Rejected mutation Rejected: uncovered prime 24563073094531
+
+real	7m50.074s
+user	22m57.313s
+sys	0m0.775s
+Sun Dec 20 01:26:45 UTC 2026

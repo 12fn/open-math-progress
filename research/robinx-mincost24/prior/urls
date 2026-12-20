@@ -1,0 +1,17 @@
+arxiv https://arxiv.org/abs/2210.08292
+uthus https://daviduthus.org/srrmvp.zip
+uthus_http http://daviduthus.org/srrmvp.zip
+oeis https://oeis.org/search?q=MinCost24&fmt=json
+mo https://api.stackexchange.com/2.3/search/advanced?site=mathoverflow&q=MinCost24
+mo2 https://api.stackexchange.com/2.3/search/advanced?site=mathoverflow&q=RobinX
+isitsolved https://isitsolved.com/posed?status=claimed
+left https://lefttosolve.com/sitemap.xml
+armchair https://raw.githubusercontent.com/incrediblecrab/armchair-mathematics/main/results/arxiv-sweeps/all_conjectures.json
+ai https://itsdavis.com/solved-conjectures/
+trure https://www.trureturing.org/conjectures
+watch https://aiproofwatch.com/
+uthus_page https://daviduthus.org/
+ip.json https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.ejor.2023.02.017/citations?fields=title,abstract,externalIds,year&limit=500
+format.json https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.ejor.2019.07.023/citations?fields=title,abstract,externalIds,year&limit=500
+repo.json https://api.semanticscholar.org/graph/v1/paper/DOI:10.1177/0258042X20912108/citations?fields=title,abstract,externalIds,year&limit=500
+original.json https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-3-540-87527-7_23/citations?fields=title,abstract,externalIds,year&limit=500

@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export FC="${FC:-$HOME/lean/formal-conjectures}" TMPDIR="$PWD"
+export ELAN_TOOLCHAIN="$(cat "$FC/lean-toolchain")"
+export LEAN_PATH="$PWD"
+for d in "$FC"/.lake/packages/*/.lake/build/lib/lean; do LEAN_PATH="$LEAN_PATH:$d"; done
+exec lean -j 3 "$@"

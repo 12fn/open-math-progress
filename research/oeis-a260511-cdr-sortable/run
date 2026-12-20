@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run from this directory. Keep compilers' temporary files here too.
+set -eu
+export TMPDIR=.
+exec systemd-run --user --scope -q -p MemoryMax=6G taskset -c 0-3 "$@"

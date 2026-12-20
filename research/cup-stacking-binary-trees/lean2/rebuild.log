@@ -1,0 +1,445 @@
+Sat Dec 19 19:58:40 UTC 2026
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+100 4092 395 Counter({'band': 109, ('bands', 9): 32, ('bands', 8): 31, ('bands', 10): 31, ('direct', 4): 30, ('bank', 8): 30, ('bank', 7): 26, ('bank', 9): 24, ('bands', 7): 19, ('bank', 10): 15, ('direct', 3): 14, ('bands', 11): 9, ('direct', 2): 6, ('direct', 5): 5, ('bank', 11): 4, ('direct', 0): 2, ('direct', 1): 2, ('bank', 12): 1})
+149 Counter({(9, False): 41, (8, False): 37, (11, False): 28, (10, False): 26, (7, False): 15, (10, True): 2})
+72 Counter({(8, False): 41, (7, False): 31})
+0 2875 donors 24 45056 levels Counter({25: 2438, 24: 336, 26: 42, 22: 36, 23: 23}) gaps 0 []
+1 4851 donors 28 53248 levels Counter({25: 1720, 24: 169, 26: 74, 22: 11, 23: 1, 27: 1}) gaps 0 []
+bad 0 [] used Counter({3: 2852, 6: 42})
+all donors 36 86016
+Counter({(0, 25): 2438, (1, 25): 1720, (0, 24): 336, (1, 24): 169, (1, 26): 74, (0, 26): 42, (2, 25): 38, (0, 22): 36, (0, 23): 23, (1, 22): 11, (2, 26): 3, (1, 23): 1, (1, 27): 1, (2, 27): 1})
+7 16 4893 56 99130
+Sat Dec 19 19:58:58 UTC 2026
+== Cup/Defs
+== Cup/Small
+== Cup/Level
+== Cup/Shave
+../lean/Cup/Shave.lean:292:25: warning: This simp argument is unused:
+  e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [total, h, total_zero L (fun _ => 0) (fun _ => rfl)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Cup/Cert
+../lean/Cup/Cert.lean:109:57: warning: This simp argument is unused:
+  e1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CT.popL, toPop_append, toPop_objL, pop, e2, Nat.add_sub_cancel, if_pos hK, ih l hl (by omega),
+    ih r hr (by omega), CT.get]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../lean/Cup/Cert.lean:109:61: warning: This simp argument is unused:
+  e2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CT.popL, toPop_append, toPop_objL, pop, e1, Nat.add_sub_cancel, if_pos hK, ih l hl (by omega),
+    ih r hr (by omega), CT.get]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Cup/Mix
+../lean/Cup/Mix.lean:244:28: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [toPop, stateAL, Finsupp.single_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Cup/StepIface
+== Cup/StepThm
+== Cup/ChainLemmas
+../lean/Cup/ChainLemmas.lean:24:55: warning: This simp argument is unused:
+  V4.get
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Cup/RoundingProof
+'Cup.rounding_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/Rounding
+'Cup.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/AsymData
+== Cup/StepArithDefs
+== Cup/StepArithNum
+'Cup.N1_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N2_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N3_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N4_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N6_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N7_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.WF_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/StepArithA
+== Cup/StepArithB
+== Cup/StepArith
+../lean/Cup/StepArith.lean:215:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Cup.stepArith_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.stepArith' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/Graph
+'Cup.treeGraph_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.treeGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.card_TV' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/NotTwo
+'Cup.not_solvable_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Cup/Data/Direct
+== Cup/Data/Shave
+== Cup/Data/States
+== Cup/Data/Mix0
+== Cup/Data/Mix1
+== Cup/Data/Mix2
+== Cup/Data/Mix3
+== Cup/Data/Mix4
+== Cup/Data/Mix5
+== Cup/Data/Mix6
+== Cup/Data/Mix7
+== Cup/Data/Mix8
+== Cup/Data/Mix9
+== Cup/Data/Mix10
+== Cup/Data/Mix11
+== Cup/Data/Mix12
+== Cup/Data/Mix13
+== Cup/Data/Mix14
+== Cup/Data/Mix15
+== Cup/Data/Mix16
+== Cup/Data/Mix17
+== Cup/Data/Mix18
+== Cup/Data/Mix19
+== Cup/Data/Mix20
+== Cup/Data/Chain
+== Cup/Data/GoodBase
+== Cup/Main
+'Cup.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.root_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.root_solvable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.goodState_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.stepTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.step_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.stepArith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N1_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N2_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N3_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N4_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N6_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.N7_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.WF_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.mix_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.mix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.IsState.shave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.IsState.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.St.shave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.St.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.St.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.shaveRun_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.checkShave_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.checkState_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.checkDirect_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Reach.addAt' depends on axioms: [propext, Quot.sound]
+'Cup.root_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.good_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_zero' depends on axioms: [propext, Quot.sound]
+'Cup.solvable_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.solvable_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.not_solvable_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.treeGraph_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.treeGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.card_TV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat Dec 19 20:17:34 UTC 2026
+== Export
+== Replay
+== Transport
+== Descent
+== Closure
+== Heap
+./Heap.lean:60:80: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+== Packed
+== Bank
+== Tall
+== SmallData
+== BankData0
+== BankData1
+== BankData2
+== BankData3
+== BankData4
+== BankData5
+== BankData6
+== BankData7
+== BankData8
+== BankData9
+== BankData10
+== BankData11
+== BankData12
+== Chains
+== Columns
+== Packing
+./Packing.lean:38:35: warning: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+== Exchange
+== Groups
+== Extra
+== Design
+== Donor
+== Uniform
+== Core
+== Levels
+== Inventory
+Sat Dec 19 20:31:11 UTC 2026
+== Primer89
+'Cup.Primer89' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Primer90
+'Cup.Primer90' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Primer199
+'Cup.Primer199' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Primer200
+'Cup.Primer200' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Primer61
+'Cup.Primer61' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Primer62
+'Cup.Primer62' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Primer73
+'Cup.Primer73' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Primer74
+'Cup.Primer74' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat Dec 19 20:34:37 UTC 2026
+== Bands
+'Cup.Large.bandTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Plus
+== TailReplay
+== UpperData0
+== UpperData1
+== UpperData2
+== UpperData3
+== UpperData4
+== UpperData5
+== UpperData6
+== UpperData7
+== UpperData8
+== UpperData9
+== UpperData10
+== UpperData11
+== UpperData12
+== Upper
+'Cup.upAll45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.upAll100' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ExtraUpperData0
+== ExtraUpperData1
+== ExtraUpper
+'Cup.upAll31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.upAll37' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Segment
+== Credit
+== Top
+== Prepare
+== Half
+== Assembly
+== Large
+'Cup.Large.exportTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Buffer
+== Kits
+== Medium
+'Cup.Large.improvedExport' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Finish
+== Relay
+== Near
+== Waiting
+== Deliver
+== VeryTall
+'Cup.veryTall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Fingerprint
+== Allocation
+== Records
+== Layer
+== Cargo
+== Seven
+Sat Dec 19 20:44:34 UTC 2026
+== ReserveData0
+== ReserveData1
+== ReserveData2
+== ReserveData3
+== ReserveData4
+== ReserveData5
+== ReserveData6
+== Ingredients
+== RecordData0
+== RecordData1
+== RecordData2
+== RecordData3
+== RecordData4
+== RecordData5
+== RecordData6
+== RecordData7
+== RecordData8
+== RecordData9
+== RecordData10
+== RecordData11
+== RecordData12
+== RecordData13
+== RecordData14
+== RecordData15
+Sat Dec 19 20:51:41 UTC 2026
+Last table XTable7
+== Climb
+== BTable
+== XTable0
+== XTable1
+== XTable2
+== XTable3
+== XTable4
+== XTable5
+== XTable6
+== XTable7
+== Reduction
+== GraphGame
+== Plates
+== Flex
+== Span
+Sat Dec 19 20:57:57 UTC 2026
+100 4092 395 Counter({'band': 109, ('bands', 9): 32, ('bands', 8): 31, ('bands', 10): 31, ('direct', 4): 30, ('bank', 8): 30, ('bank', 7): 26, ('bank', 9): 24, ('bands', 7): 19, ('bank', 10): 15, ('direct', 3): 14, ('bands', 11): 9, ('direct', 2): 6, ('direct', 5): 5, ('bank', 11): 4, ('direct', 0): 2, ('direct', 1): 2, ('bank', 12): 1})
+100 new direct bank plays, vertex bound 411136 Counter({11: 41, 12: 24, 10: 16, 9: 9, 8: 8, 7: 2})
+rows Counter({0: 585, 1: 571, 2: 75}) Counter({18: 817, 20: 240, 17: 85, 16: 42, 19: 32, 21: 9, 15: 5, 23: 1})
+jump steps 9691
+missing X [102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 144, 145, 146, 147, 148, 152, 153, 154, 155, 158, 159]
+large direct []
+Direct 100 402236
+Tiles 130 30001
+Donor count 99 tops {15, 16, 17, 18, 19, 20, 21, 23} caps {16, 17, 18, 20, 21}
+Total supply 249 176085
+Last table LowTable4
+== TileData0
+== TileData1
+== TileData2
+== TileData3
+== TileData4
+== TileData5
+== TileData6
+== TileData7
+== TileData8
+== TileData9
+== TileData10
+== Sources
+== FlexData0
+== FlexData1
+== FlexData2
+== FlexData3
+== FlexData4
+== FlexData5
+== FlexData6
+== ShortData0
+== ShortData1
+== ShortData2
+== ShortData3
+== ShortData4
+== ShortData5
+== ShortData6
+== ShortData7
+== ShortData8
+== ShortData9
+== ShortData10
+== ShortData11
+== ShortData12
+== ShortData13
+== ShortData14
+== ShortData15
+== ShortData16
+== ShortData17
+== ShortData18
+== ShortData19
+== ShortData20
+== ShortData21
+== ShortData22
+== ShortData23
+== ShortData24
+== ShortData25
+== LTable
+== LowTable0
+== LowTable1
+== LowTable2
+== LowTable3
+== LowTable4
+== All
+== Main
+'Cup.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.of_exports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.extendColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Fast.fastZ_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Fast.fastBand_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Z.shave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Z.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Pending.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.A.any' depends on axioms: [propext, Quot.sound]
+'Cup.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.treeGraph_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.card_TV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.ZP.shave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.ZP.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.upAll45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.upAll100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Large.bandTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Large.export_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Large.exportTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Large.improvedExport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Large.harvest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Large.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.veryTall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Rows.xRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Rows.bRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Rows.sRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Rows.bAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.deepExports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.of_smallGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.of_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Rows.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Rows.flexB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Rows.flexS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Rows.flexX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.middleExports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.smallGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.allExports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.allTargets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.Solvable.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cup.stackable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cup.allTargets (h : ℕ) (s : Cup.V) (hh : 4 ≤ h) (hs : List.length s ≤ h) : Cup.Solvable h s
+Cup.stackable (h : ℕ) (hh : 4 ≤ h) : Cup.Game.Stackable (Cup.treeGraph h)
+Sat Dec 19 21:16:19 UTC 2026
+	Command being timed: "bash rebuild.sh"
+	User time (seconds): 4459.70
+	System time (seconds): 1787.44
+	Percent of CPU this job got: 134%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:17:38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12822656
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 58
+	Minor (reclaiming a frame) page faults: 75284154
+	Voluntary context switches: 243992468
+	Involuntary context switches: 4057116
+	Swaps: 0
+	File system inputs: 14424
+	File system outputs: 1416088
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

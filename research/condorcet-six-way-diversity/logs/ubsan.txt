@@ -1,0 +1,6 @@
+verified six-point table (175160 rows)
+6 points: 175160 local systems with minimum >= 39
+7 points: 1220538 local systems with minimum >= 39
+8 points: 4216401 local systems with minimum >= 39
+9 points: 40016 local systems with minimum >= 39
+PASS upper bounds

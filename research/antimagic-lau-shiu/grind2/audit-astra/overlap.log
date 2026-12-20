@@ -1,0 +1,13 @@
+input 60 7 27 intended A,e 20 0 used A,e 12 0
+input 80 7 27 intended A,e 20 1 used A,e 16 0
+input 120 7 27 intended A,e 24 0 used A,e 20 1
+input 48 7 27 intended A,e 24 1 used A,e 16 0
+input 96 7 27 intended A,e 24 1 used A,e 16 1
+input 144 7 27 intended A,e 24 1 used A,e 16 0
+input 60 9 35 intended A,e 20 0 used A,e 12 0
+input 12 17 67 intended A,e 6 1 used A,e 4 0
+input 36 17 67 intended A,e 6 1 used A,e 4 0
+input 24 17 67 intended A,e 8 0 used A,e 6 1
+input 48 17 67 intended A,e 8 1 used A,e 6 1
+input 24 21 83 intended A,e 8 0 used A,e 6 1
+overlap 12

@@ -1,0 +1,10 @@
+binary inputs not sorted: 0
+witness swaps: 53
+DP(threshold) max = 53
+DP maximizer: 16 7 15 11 5 12 9 6 1 13 14 4 3 10 8 2 0  direct swaps=53
+DP(key) max = 53 ; edge mismatches threshold-vs-key = 0
+their P below longest-path value at 0 subsets (should be 0); equal at 131072
+identity ok on 200000 random perms; random max 45
+SA best over 200 runs x 200k moves: 53
+reverse input swaps: 32
+max over all double transpositions of witness: 53

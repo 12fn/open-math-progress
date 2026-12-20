@@ -1,0 +1,11 @@
+N=1 5*2^(N-1)=5 lastgood<=15:5 firstbad:6 OK
+N=2 5*2^(N-1)=10 lastgood<=22:10 firstbad:11 OK
+N=3 5*2^(N-1)=20 lastgood<=36:20 firstbad:15 OK
+N=4 5*2^(N-1)=40 lastgood<=64:40 firstbad:23 OK
+N=5 5*2^(N-1)=80 lastgood<=120:80 firstbad:27 OK
+N=6 5*2^(N-1)=160 lastgood<=232:160 firstbad:45 OK
+N=7 5*2^(N-1)=320 lastgood<=456:320 firstbad:81 OK
+N=8 5*2^(N-1)=640 lastgood<=904:640 firstbad:105 OK
+N=9 5*2^(N-1)=1280 lastgood<=1800:1280 firstbad:195 OK
+N=10 5*2^(N-1)=2560 lastgood<=3592:2560 firstbad:329 OK
+N=11 5*2^(N-1)=5120 lastgood<=7176:5120 firstbad:597 OK

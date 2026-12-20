@@ -1,0 +1,5 @@
+# DONE
+
+The order-five count is settled by a paper reduction and a reproducible exact computation. I have high confidence in the result. Two different counting formulas agree, a standalone verifier checks the intermediate data, and Lean checks the general signed formula and the separate numerical calculation. The passage between these Lean statements has a paper proof. Priority is less certain than correctness.
+
+The best lead for extending the result is the signed sum over pairs of permutations in proof §3. After fixing their cycles, the remaining calculation uses free edges and a flag per vertex, so many terms use the same graph. The natural harder question is to determine A344668(6). I would first group the two selections by simultaneous relabelling, then combine isomorphic flagged bipartite graphs and evaluate each once with the row recursion in check.py. The independent forest sum would have 30 off-diagonal bits, making a full array of arbitrary-size integers expensive. I would look at exact modular passes with a proved reconstruction bound for that check. No order-six result is claimed.

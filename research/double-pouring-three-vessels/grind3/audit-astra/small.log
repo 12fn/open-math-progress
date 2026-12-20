@@ -1,0 +1,2 @@
+Largest fully pourable sums in [1,720] for N = 1..8 [5, 10, 20, 40, 80, 160, 320, 640]
+{'states': 10519860, 'forward': 432, 'band': 149, 'residual': 18}

@@ -1,0 +1,4 @@
+sets 78 sizes [3, 5, 7, 9, 11, 13] all odd True
+base cert: dual feasible True value 1057037904 claimed 1057037904 bound 10570.37904
+{'nodes': 25909, 'leaves': 12955, 'inf': 0, 'minV': 108490691, 'maxdepth': 21, 'fail': 0} extra lines 0 Dm restored all True
+weakest V 108490691 => bound 10849.0691 target 10850

@@ -1,0 +1,59 @@
+Michel Example 5.2: p=30, s=14, Q=16 < 18
+n=13: p=100, s=43, Q=57 > 52, worst shifts=2
+multiplicities in increasing overlap order: 0 4 8 20 36 24 20 38 40 38 20 36 32 16 4 20 20 20 16 26 12 10 14 8 12 8 10 6 20 12 8 8 10 0 0 4 0 0 6 0 2 8 26 2
+n=14: p=118, s=52, Q=66 > 56, worst shifts=16
+multiplicities in increasing overlap order: 0 4 12 14 30 16 28 22 44 38 32 24 24 40 20 6 34 28 18 14 8 10 10 18 12 20 14 8 28 16 6 4 8 12 4 12 4 14 4 8 4 4 0 4 4 0 6 0 0 6 0 16 16
+n=15: p=132, s=57, Q=75 > 62, worst shifts=20
+multiplicities in increasing overlap order: 0 4 8 12 32 24 20 32 42 38 30 26 28 50 26 28 8 22 16 24 22 18 10 40 20 4 18 12 12 12 8 10 12 20 6 2 8 20 14 2 14 16 12 0 0 0 4 6 0 4 0 0 0 0 8 6 10 20
+n=17: p=172, s=78, Q=94 > 84, worst shifts=8
+multiplicities in increasing overlap order: 0 4 8 8 16 30 32 16 24 38 36 46 28 28 44 28 24 28 16 32 20 32 10 30 12 16 32 18 16 16 20 12 14 26 12 12 16 8 12 4 14 8 10 16 6 16 8 6 24 16 0 0 20 4 8 14 6 2 8 4 8 6 4 0 0 0 4 0 0 4 0 0 0 0 10 4 2 24 8
+n=19: p=211, s=95, Q=116 > 96, worst shifts=28
+multiplicities in increasing overlap order: 0 4 12 12 16 16 46 16 24 28 32 40 42 20 52 36 24 34 46 32 12 36 32 8 24 2 30 28 24 26 24 24 12 16 6 12 24 14 14 32 16 18 16 8 10 12 12 12 20 12 20 10 8 10 12 12 8 12 8 8 4 4 14 10 4 12 14 0 0 4 6 8 16 4 12 12 0 4 4 0 0 0 4 4 0 4 0 0 0 0 0 6 0 4 10 28
+n=13: twice slack 36761750451856, unit orbit coefficient 36981637555185, total axial excess <= 0
+n=13: PD, 374 odd squares, Q <= 5818380861446636/99999999762426, hence Q <= 58
+n=14: PD, 200 odd squares, Q <= 6678188937719965/99999999997152, hence Q <= 66
+n=15: PD, 200 odd squares, Q <= 7579235483637977/99999999982568, hence Q <= 75
+n=17: twice slack 48308019287072, unit orbit coefficient 32351651545432, total axial excess <= 1
+n=17: PD, 592 odd squares, Q <= 9524153972529601/99999999609327, hence Q <= 95
+n=19: PD, 480 odd squares, Q <= 11699556857486215/99999999905101, hence Q <= 116
+n=13: minimum expected shift distance = 46408687015300/800000000000 > 58
+n=17: minimum expected shift distance = 76001311028328/800000000000 > 95
+13 mixture OK
+17 mixture OK
+7 grid OK (30, 14, 16, 4)
+13 grid OK (100, 43, 57, 2)
+13 unrestricted upper OK 58
+14 grid OK (118, 52, 66, 16)
+14 unrestricted upper OK 66
+15 grid OK (132, 57, 75, 20)
+15 unrestricted upper OK 75
+17 grid OK (172, 78, 94, 8)
+17 unrestricted upper OK 95
+19 grid OK (211, 95, 116, 28)
+19 unrestricted upper OK 116
+ex52.grid passed, mutation rejected: differs from transcription
+13.grid passed, mutation rejected: wrong counts
+13.bound passed, mutation rejected: nonpositive pivot
+13.mix passed, mutation rejected: mixture does not clear threshold
+14.grid passed, mutation rejected: wrong counts
+14.bound passed, mutation rejected: nonpositive pivot
+15.grid passed, mutation rejected: wrong counts
+15.bound passed, mutation rejected: nonpositive pivot
+17.grid passed, mutation rejected: wrong counts
+17.bound passed, mutation rejected: nonpositive pivot
+17.mix passed, mutation rejected: mixture does not clear threshold
+19.grid passed, mutation rejected: wrong counts
+19.bound passed, mutation rejected: nonpositive pivot
+14.bound passed, mutation rejected: invalid odd square
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Marks.check7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marks.check13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marks.check14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marks.check15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marks.check17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marks.check19' depends on axioms: [propext, Classical.choice, Quot.sound]
+./negative.DHGHYV8Z/Reject.lean:138:31: error: Tactic `decide` proved that the proposition
+  peak m7 7 = 30
+is false
+Expected rejection verified
+All checks passed

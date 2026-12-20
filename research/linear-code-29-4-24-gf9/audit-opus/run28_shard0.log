@@ -1,0 +1,4 @@
+type F6: 111 configs, 2316382969 nodes, 0 solutions
+type C4 (four concurrent): 152 configs, 152 nodes, 0 solutions
+type C3: 22 configs, 173893794 nodes, 0 solutions
+TOTAL target=28 cap=4: 285 configurations, 2490276915 nodes, 0 solutions

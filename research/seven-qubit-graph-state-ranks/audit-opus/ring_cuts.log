@@ -1,0 +1,12 @@
+m=3 n=7: all cuts ok=True Yclaim=True X conflicts ok=True (2) Z conflicts ok=True (1) []
+m=4 n=9: all cuts ok=True Yclaim=True X conflicts ok=True (3) Z conflicts ok=True (2) []
+m=5 n=11: all cuts ok=True Yclaim=True X conflicts ok=True (4) Z conflicts ok=True (3) []
+m=6 n=13: all cuts ok=True Yclaim=True X conflicts ok=True (5) Z conflicts ok=True (4) []
+m=7 n=15: all cuts ok=True Yclaim=True X conflicts ok=True (6) Z conflicts ok=True (5) []
+m=8 n=17: all cuts ok=True Yclaim=True X conflicts ok=True (7) Z conflicts ok=True (6) []
+m=3: family bound 10.534 -> ceil 11; integer (5) gives 11; old 2^m+1=9; upper 12
+m=4: family bound 21.119 -> ceil 22; integer (5) gives 22; old 2^m+1=17; upper 24
+m=5: family bound 42.287 -> ceil 43; integer (5) gives 43; old 2^m+1=33; upper 48
+m=6: family bound 84.633 -> ceil 85; integer (5) gives 86; old 2^m+1=65; upper 96
+m=7: family bound 169.342 -> ceil 170; integer (5) gives 170; old 2^m+1=129; upper 192
+m=8: family bound 338.794 -> ceil 339; integer (5) gives 339; old 2^m+1=257; upper 384

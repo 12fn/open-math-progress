@@ -1,0 +1,165 @@
+Row 2
+Read 286250580 labels in 0.393757s
+ACCEPT  (((a,a),(b,b)),(((c,c),(d,d)),((e,e),(f,f))))  max 23  time 1.52848s
+Row 3
+Read 286250580 labels in 0.369796s
+ACCEPT  (((a,a),(b,b)),((c,c),((d,d),((e,e),(f,f)))))  max 23  time 1.47995s
+Row 6
+Read 286250580 labels in 0.400349s
+ACCEPT  ((a,a),((b,b),((c,c),((d,d),((e,e),(f,f))))))  max 23  time 1.52673s
+Row 66
+Read 3774320550 labels in 4.80816s
+ACCEPT  ((((((a,a),g),h),i),j),(((((b,b),k),l),m),n))  max 24  time 18.3156s
+Row 63
+Read 1979000100 labels in 2.36617s
+ACCEPT  ((((a,a),g),h),((((b,b),i),j),(((c,c),k),l)))  max 23  time 10.2544s
+Row 7
+Read 544982130 labels in 0.721821s
+ACCEPT  ((((a,a),(b,b)),g),(((c,c),((d,d),(e,e))),h))  max 23  time 2.80131s
+Row 8
+Read 544982130 labels in 0.723232s
+ACCEPT  ((((a,a),g),((b,b),(c,c))),(((d,d),(e,e)),h))  max 23  time 2.88448s
+Row 9
+Read 544982130 labels in 0.74949s
+ACCEPT  ((((a,a),g),h),(((b,b),(c,c)),((d,d),(e,e))))  max 23  time 4.97524s
+Row 10
+Read 544982130 labels in 0.706695s
+ACCEPT  (((a,a),(((b,b),(c,c)),g)),(((d,d),(e,e)),h))  max 23  time 4.59917s
+Row 11
+Read 544982130 labels in 0.760936s
+ACCEPT  (((a,a),((b,b),((c,c),(d,d)))),(((e,e),g),h))  max 23  time 5.02162s
+Row 12
+Read 544982130 labels in 0.753994s
+ACCEPT  (((a,a),((b,b),((c,c),g))),(((d,d),(e,e)),h))  max 23  time 4.93618s
+Row 13
+Read 544982130 labels in 0.723518s
+ACCEPT  (((a,a),((b,b),(c,c))),(((d,d),((e,e),g)),h))  max 23  time 2.8256s
+Row 14
+Read 544982130 labels in 0.712003s
+ACCEPT  (((a,a),((b,b),(c,c))),(((d,d),g),((e,e),h)))  max 23  time 2.88195s
+Row 15
+Read 544982130 labels in 0.727926s
+ACCEPT  (((a,a),((b,b),(c,c))),((d,d),(((e,e),g),h)))  max 23  time 2.85753s
+Row 16
+Read 544982130 labels in 0.715528s
+ACCEPT  (((a,a),((b,b),g)),(((c,c),h),((d,d),(e,e))))  max 23  time 4.73756s
+Row 17
+Read 544982130 labels in 0.71637s
+ACCEPT  (((a,a),((b,b),g)),((c,c),(((d,d),(e,e)),h)))  max 23  time 4.79718s
+Row 18
+Read 544982130 labels in 0.730607s
+ACCEPT  (((a,a),((b,b),g)),((c,c),((d,d),((e,e),h))))  max 23  time 4.88499s
+Row 19
+Read 544982130 labels in 0.720972s
+ACCEPT  (((a,a),(b,b)),(((c,c),(d,d)),(((e,e),g),h)))  max 23  time 4.9614s
+Row 20
+Read 544982130 labels in 0.718523s
+ACCEPT  (((a,a),(b,b)),(((c,c),g),(((d,d),(e,e)),h)))  max 23  time 4.96271s
+Row 21
+Read 544982130 labels in 0.713616s
+ACCEPT  (((a,a),(b,b)),(((c,c),g),((d,d),((e,e),h))))  max 23  time 5.0074s
+Row 22
+Read 544982130 labels in 0.707757s
+ACCEPT  (((a,a),(b,b)),((c,c),(((d,d),g),((e,e),h))))  max 23  time 4.85202s
+Row 23
+Read 544982130 labels in 0.763527s
+ACCEPT  (((a,a),(b,b)),((c,c),((d,d),(((e,e),g),h))))  max 23  time 4.83499s
+Row 24
+Read 544982130 labels in 0.697749s
+ACCEPT  (((a,a),g),(((b,b),(c,c)),((d,d),((e,e),h))))  max 23  time 3.59413s
+Row 25
+Read 544982130 labels in 0.716236s
+ACCEPT  (((a,a),g),(((b,b),h),((c,c),((d,d),(e,e)))))  max 23  time 2.92621s
+Row 26
+Read 544982130 labels in 0.719043s
+ACCEPT  (((a,a),g),((b,b),(((c,c),h),((d,d),(e,e)))))  max 23  time 2.98204s
+Row 28
+Read 544982130 labels in 0.704176s
+ACCEPT  ((a,a),(((b,b),((c,c),g)),((d,d),((e,e),h))))  max 23  time 2.95064s
+Row 29
+Read 544982130 labels in 0.713273s
+ACCEPT  ((a,a),(((b,b),(c,c)),(((d,d),g),((e,e),h))))  max 23  time 2.9396s
+Row 35
+Read 1038217950 labels in 1.28162s
+ACCEPT  ((((a,a),(b,b)),g),((((c,c),h),((d,d),i)),j))  max 23  time 5.27946s
+Row 36
+Read 1038217950 labels in 1.31217s
+ACCEPT  ((((a,a),(b,b)),g),(((c,c),(((d,d),h),i)),j))  max 23  time 5.26073s
+Row 37
+Read 1038217950 labels in 1.31292s
+ACCEPT  ((((a,a),g),(((b,b),h),i)),(((c,c),(d,d)),j))  max 23  time 5.50306s
+Row 38
+Read 1038217950 labels in 1.30921s
+ACCEPT  ((((a,a),g),((b,b),(c,c))),((((d,d),h),i),j))  max 23  time 5.36034s
+Row 39
+Read 1038217950 labels in 1.31132s
+ACCEPT  ((((a,a),g),((b,b),h)),(((c,c),((d,d),i)),j))  max 23  time 5.45067s
+Row 41
+Read 1038217950 labels in 1.30313s
+ACCEPT  ((((a,a),g),h),(((b,b),(((c,c),(d,d)),i)),j))  max 23  time 5.3097s
+Row 42
+Read 1038217950 labels in 1.32615s
+ACCEPT  ((((a,a),g),h),(((b,b),((c,c),((d,d),i))),j))  max 23  time 8.85964s
+Row 43
+Read 1038217950 labels in 1.31592s
+ACCEPT  ((((a,a),g),h),(((b,b),(c,c)),(((d,d),i),j)))  max 23  time 5.46495s
+Row 44
+Read 1038217950 labels in 1.2958s
+ACCEPT  ((((a,a),g),h),(((b,b),i),(((c,c),(d,d)),j)))  max 23  time 5.41421s
+Row 45
+Read 1038217950 labels in 1.31314s
+ACCEPT  ((((a,a),g),h),(((b,b),i),((c,c),((d,d),j))))  max 23  time 5.52846s
+Row 46
+Read 1038217950 labels in 1.30147s
+ACCEPT  (((a,a),((((b,b),(c,c)),g),h)),(((d,d),i),j))  max 23  time 8.8166s
+Row 47
+Read 1038217950 labels in 1.2875s
+ACCEPT  (((a,a),(((b,b),((c,c),g)),h)),(((d,d),i),j))  max 23  time 5.40775s
+Row 48
+Read 1038217950 labels in 1.30723s
+ACCEPT  (((a,a),(((b,b),g),((c,c),h))),(((d,d),i),j))  max 23  time 5.54388s
+Row 49
+Read 1038217950 labels in 1.2935s
+ACCEPT  (((a,a),(((b,b),g),h)),(((c,c),((d,d),i)),j))  max 23  time 5.37864s
+Row 50
+Read 1038217950 labels in 1.29355s
+ACCEPT  (((a,a),(((b,b),g),h)),(((c,c),i),((d,d),j)))  max 23  time 5.48211s
+Row 51
+Read 1038217950 labels in 1.27452s
+ACCEPT  (((a,a),(((b,b),g),h)),((c,c),(((d,d),i),j)))  max 23  time 5.39946s
+Row 52
+Read 1038217950 labels in 1.31844s
+ACCEPT  (((a,a),((b,b),(((c,c),g),h))),(((d,d),i),j))  max 23  time 5.453s
+Row 53
+Read 1038217950 labels in 1.31555s
+ACCEPT  (((a,a),((b,b),g)),(((c,c),h),(((d,d),i),j)))  max 23  time 5.50351s
+Row 54
+Read 1038217950 labels in 1.30912s
+ACCEPT  (((a,a),(b,b)),((((c,c),g),h),(((d,d),i),j)))  max 23  time 5.42594s
+Row 55
+Read 1038217950 labels in 1.31482s
+ACCEPT  (((a,a),g),(((b,b),((c,c),h)),(((d,d),i),j)))  max 23  time 6.79294s
+Row 57
+Read 1038217950 labels in 1.31208s
+ACCEPT  (((a,a),g),(((b,b),h),((c,c),(((d,d),i),j))))  max 23  time 5.54623s
+Row 58
+Read 1979000100 labels in 2.39659s
+ACCEPT  (((((a,a),(b,b)),g),h),(((((c,c),i),j),k),l))  max 23  time 9.54667s
+Row 59
+Read 1979000100 labels in 2.35629s
+ACCEPT  (((((a,a),g),h),i),((((b,b),((c,c),j)),k),l))  max 23  time 9.83481s
+Row 60
+Read 1979000100 labels in 2.33476s
+ACCEPT  (((((a,a),g),h),i),((((b,b),j),((c,c),k)),l))  max 23  time 9.93192s
+Row 61
+Read 1979000100 labels in 2.39523s
+ACCEPT  ((((a,a),(((b,b),g),h)),i),((((c,c),j),k),l))  max 23  time 9.92613s
+Row 62
+Read 1979000100 labels in 2.39277s
+ACCEPT  ((((a,a),g),(((b,b),h),i)),((((c,c),j),k),l))  max 23  time 10.1434s
+Row 64
+Read 1979000100 labels in 2.40893s
+ACCEPT  ((((a,a),g),h),(((b,b),((((c,c),i),j),k)),l))  max 24  time 10.2349s
+Row 65
+Read 1979000100 labels in 2.41124s
+ACCEPT  ((((a,a),g),h),(((b,b),i),((((c,c),j),k),l)))  max 24  time 10.2292s

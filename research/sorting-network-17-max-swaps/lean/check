@@ -1,0 +1,9 @@
+#!/bin/bash
+# Run from the project root using ./scope lean/check
+set -eu
+lean/run --version
+python3 lean/audit.py
+for unit in Planes Network Checker Data17 Result Mutate; do
+    echo "Checking $unit.lean"
+    lean/run -o "$unit.olean" "$unit.lean"
+done

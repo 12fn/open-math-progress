@@ -1,0 +1,86 @@
+6220 batches, 1258 joins
+Checking Generated/Part00.lean
+Checking Generated/Part01.lean
+Checking Generated/Part02.lean
+Checking Generated/Part03.lean
+Checking Generated/Part04.lean
+Checking Generated/Part05.lean
+Checking Generated/Part06.lean
+Checking Generated/Part07.lean
+Checking Generated/Part08.lean
+Checking Generated/Part09.lean
+Checking Generated/Part10.lean
+Checking Generated/Part11.lean
+Checking Generated/Part12.lean
+Checking Generated/Part13.lean
+Checking Generated/Part14.lean
+Checking Generated/Part15.lean
+Checking Generated/Part16.lean
+Checking Generated/Part17.lean
+Checking Generated/Part18.lean
+Checking Generated/Part19.lean
+Checking Generated/Part20.lean
+Checking Generated/Part21.lean
+Checking Generated/Part22.lean
+Checking Generated/Part23.lean
+Checking Generated/Part24.lean
+Checking Generated/Part25.lean
+Checking Generated/Part26.lean
+Checking Generated/Part27.lean
+Checking Generated/Part28.lean
+Checking Generated/Part29.lean
+Checking Generated/Part30.lean
+Checking Generated/Part31.lean
+Checking Generated/Part32.lean
+Checking Generated/Part33.lean
+Checking Generated/Part34.lean
+Checking Generated/Part35.lean
+Checking Generated/Part36.lean
+Checking Generated/Part37.lean
+Checking Generated/Part38.lean
+Checking Generated/Part39.lean
+Checking Generated/Part40.lean
+Checking Generated/Part41.lean
+Checking Generated/Part42.lean
+Checking Generated/Part43.lean
+Checking Generated/Part44.lean
+Checking Generated/Part45.lean
+Checking Generated/Part46.lean
+Checking Generated/Part47.lean
+Checking Generated/Part48.lean
+Checking Generated/Part49.lean
+Checking Generated/Part50.lean
+Checking Generated/Part51.lean
+Checking Generated/Part52.lean
+Checking Generated/Part53.lean
+Checking Generated/Part54.lean
+Checking Generated/Part55.lean
+Checking Generated/Part56.lean
+Checking Generated/Part57.lean
+Checking Generated/Part58.lean
+Checking Generated/Part59.lean
+Checking Generated/Part60.lean
+Checking Generated/Part61.lean
+Checking Generated/Part62.lean
+Checking Generated/Part63.lean
+Checking Generated/Part64.lean
+Checking Generated/Part65.lean
+Checking Generated/Part66.lean
+Checking Generated/Part67.lean
+Checking Generated/Part68.lean
+Checking Generated/Part69.lean
+Checking Generated/Part70.lean
+Checking Generated/Part71.lean
+Checking Generated/All.lean
+Checking Lower.lean
+Checking Witness.lean
+Checking Game.lean
+Checking Upper.lean
+Checking Main.lean
+'MM.four_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM.five_solves' depends on axioms: [propext, Quot.sound]
+Checked Negative.lean
+'MM.four_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MM.five_solves' depends on axioms: [propext, Quot.sound]

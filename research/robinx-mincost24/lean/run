@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+python3 -B lean/generate.py --verify
+for m in Model Prices Fixtures; do
+    lean/lean -o "lean/$m.olean" "lean/$m.lean"
+done
+lean/lean lean/Result.lean
+lean/lean lean/Mutation.lean

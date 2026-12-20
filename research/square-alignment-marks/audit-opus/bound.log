@@ -1,0 +1,25 @@
+n=13 dim=170 den=32
+float eig min 8.7228e+07 max 2.4163e+15 ratio 3.61e-08
+residual strictly diagonally dominant: True  min slack fraction 1.000e+00
+U/W = 58.183808752696 ; U < (b*+1)W : True  => Q <= 58
+B(witness)=0.038058  U-W*Q=1.183809  consistent=True
+n=14 dim=197 den=32
+float eig min 7.3538e+07 max 4.6067e+15 ratio 1.60e-08
+residual strictly diagonally dominant: True  min slack fraction 1.000e+00
+U/W = 66.781889379102 ; U < (b*+1)W : True  => Q <= 66
+B(witness)=0.363452  U-W*Q=0.781889  consistent=True
+n=15 dim=226 den=32
+float eig min 6.3619e+07 max 4.7514e+15 ratio 1.34e-08
+residual strictly diagonally dominant: True  min slack fraction 1.000e+00
+U/W = 75.792354849592 ; U < (b*+1)W : True  => Q <= 75
+B(witness)=0.478717  U-W*Q=0.792355  consistent=True
+n=17 dim=290 den=32
+float eig min 4.5661e+07 max 3.5730e+15 ratio 1.28e-08
+residual strictly diagonally dominant: True  min slack fraction 1.000e+00
+U/W = 95.241540097379 ; U < (b*+1)W : True  => Q <= 95
+B(witness)=0.078320  U-W*Q=1.241540  consistent=True
+n=19 dim=362 den=32
+float eig min 4.5045e+07 max 6.6235e+15 ratio 6.80e-09
+residual strictly diagonally dominant: True  min slack fraction 1.000e+00
+U/W = 116.995568685890 ; U < (b*+1)W : True  => Q <= 116
+B(witness)=0.262229  U-W*Q=0.995569  consistent=True

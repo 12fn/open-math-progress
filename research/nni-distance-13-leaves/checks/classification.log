@@ -1,0 +1,15 @@
+ACCEPT all 66 shapes. Census totals require separate array checks.
+Eccentricities {23: 63, 24: 3}
+Sources by (pairs, slots) {(6, 286250580): 6, (5, 544982130): 24, (4, 1038217950): 27, (3, 1979000100): 8, (2, 3774320550): 1}
+6 pairs, rows 1 through 6, eccentricities {23: 6}
+5 pairs, rows 7 through 30, eccentricities {23: 24}
+4 pairs, rows 31 through 57, eccentricities {23: 27}
+3 pairs, rows 58 through 65, eccentricities {23: 6, 24: 2}
+2 pairs, rows 66 through 66, eccentricities {24: 1}
+Total slots 62435280600
+Maximal rows and their final counts {64: 1, 65: 1, 66: 1}
+ACCEPT labelled path of length 24
+Endpoint rows (66, 65)
+ACCEPT labelled path of length 24
+Endpoint rows (64, 64)
+ACCEPT two orbits of unordered pairs. Fixing, exchanging, orbit size, then total 2 0 3113510400 1 1 3113510400 6227020800

@@ -2,6 +2,9 @@
 
 State: 2026-12-19.
 
+**Update (20 December 2026): fully formalised.** Every vertex at every height h ≥ 4 is now proved in Lean 4 (`lean2/`), independently rebuilt on two machines. See [lean2/README.md](lean2/README.md).
+
+
 ## Status
 
 **Veselovac's Conjecture 5.1 is proved: every vertex of T_h is a solvable target for every h >= 4.** Fay–Hurlbert–Tennant

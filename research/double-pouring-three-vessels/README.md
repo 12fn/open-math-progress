@@ -2,6 +2,9 @@
 
 **Update (19 December 2026, [grind2/](grind2/RESULT.md)):** the conjecture now holds for **every N ≤ 49**, i.e. h(N,3) = 5·2^(N−1) for N ≤ 49 (our earlier check covered N ≤ 15). Lemma X is proved for every composite odd part q of the residual sum, for every odd part q < 2^40 except the single prime q = 688650664411, and for every residual sum with 1024 ∤ n. Computer-assisted with paper proofs; two independent automated referee audits ([first](grind2/audit-astra/AUDIT.md): two defects, fixed; [second](grind2/audit-astra2/AUDIT.md): one correction, applied, and the N = 49 witness). The general conjecture remains open.
 
+**Update (20 December 2026):** exact values now through N = 55, refereed twice; see [grind3/RESULT.md](grind3/RESULT.md).
+
+
 **Status: partial.** The conjecture is **not** proved. It is reduced, by complete paper proofs, to one open lemma (Lemma X) about a thin explicit set of sums, and the unconditional bounds are improved to
 
     5·2^(N−1) ≤ h(N,3) < 5.6·2^(N−1)      for all N ≥ 1

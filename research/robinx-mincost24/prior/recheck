@@ -1,0 +1,10 @@
+final-cost https://robinxval.ugent.be/RobinX/costRepo.php
+final-history https://robinxval.ugent.be/RobinX/history.php?instanceFileName=CostOptimization/Instances/MinCost24.xml&repositoryName=CostOptimization
+final-instance https://robinxval.ugent.be/validator/Repository/CostOptimization/Instances/MinCost24.xml
+final-incumbent https://robinxval.ugent.be/validator/Repository/CostOptimization/Solutions/MinCost24_SolALNS.xml
+final-arxiv https://arxiv.org/abs/2210.08292
+citing.json https://api.semanticscholar.org/graph/v1/paper/ARXIV:2210.08292/citations?fields=title,abstract,externalIds,year&limit=500
+oeis3 https://oeis.org/search?q=single+round+robin&fmt=json
+mo3 https://api.stackexchange.com/2.3/search/advanced?site=mathoverflow&q=single%20round%20robin
+isitsolved2 https://isitsolved.com/posed
+left-pages https://lefttosolve.com/sitemaps/pages.xml

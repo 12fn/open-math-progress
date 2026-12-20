@@ -1,0 +1,15 @@
+# From RobinX to Lean
+
+The theorem `improved` in [Result.lean](Result.lean) concerns explicit lists of games and prices. All mathematical definitions are in [Model.lean](Model.lean). The setup takes the toolchain from `FC` (Lean 4.33.1) and includes its Mathlib build on the search path. Only Lean's core `Init` is needed.
+
+* [Van Bulck et al., §2 and §4.4](https://biblio.ugent.be/publication/8660937/file/8660938.pdf) give the home-first convention, the number of games per pair, compactness and the objective. [Van Doornmalen et al., Problem 1](https://arxiv.org/pdf/2210.08292#page=2) use unordered pairs in an even compact single round robin. Here a game also records orientation, needed to price that pair. No constraint relates different orientations in this instance.
+* `Game` records the three XML attributes `home`, `away`, `slot` with their original zero-based indices. `Legal` requires `inBounds` for every entry. The 23 usable slots are exactly the priced domain, as discussed in [proof.md](../proof.md). There is no theorem here interpreting the other 23 resource names.
+* `teams` enumerates 0 through 23. `allPairs` traverses all ordered choices from that list with strictly increasing indices. `matchId` puts the smaller team first. The permutation of `allPairs` in `Legal` therefore requires each unordered pair exactly once including multiplicities. The permutation of `teams` in each `playing` list requires every team exactly once per round. `playing` includes both endpoints of each fixture of that round.
+* `cost` reads the lists in the order slot, home, away. Fallback values in the total function are unreachable for legal games on this table. The DOM transcription checks the exact rectangular shape and index of every entry before emitting the price lists. `total` sums the selected entries as natural numbers. All XML costs are nonnegative.
+* `sound` derives the two permutation propositions from equality checks using `arrange_perm`. Only preservation of multiplicities matters. The sorting order is irrelevant to soundness. Kernel decisions check the Boolean tests and both exact totals. [Mutation.lean](Mutation.lean) checks negative controls, including a changed slot with the pair list intact.
+
+## Trust boundary
+
+Lean is proving a statement about the constants in [Prices.lean](Prices.lean) and [Fixtures.lean](Fixtures.lean). The mapping of XML semantics, the choice of priced slots, and XML parsing are external. `python3 -B lean/generate.py --verify` uses the standard library DOM to regenerate both files in memory and compare text, pinning the input instance by SHA-256. The separate Python checker uses ElementTree, and a further scorer uses Uthus's original text for the prices. No optimizer, LP bound, or prior-work finding enters `improved`. The lower bound has a paper proof and Python verifier only.
+
+From the project root run `FC=~/lean/formal-conjectures ./scope lean/run`. This rebuilds local modules before checking both top-level files and displays the dependencies of the theorems.
