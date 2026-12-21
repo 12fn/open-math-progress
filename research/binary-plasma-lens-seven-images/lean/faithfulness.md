@@ -1,0 +1,17 @@
+# From the paper to Lean
+
+The target is `Plasma.counterexample` in `Main.lean`. Run `FC=~/lean/formal-conjectures ./lean/verify.sh` from the project root. The script uses Lean 4.33.1 and the precompiled Mathlib dependencies under FC, writes only local build products, and rebuilds all six modules in order. It ends with `#print axioms counterexample`. The build uses algebraic tactics, order reasoning, intermediate values, and compactness. There is no large finite enumeration in Lean. Polynomial identities, signs, and the seven intervals are proved directly with kernel-checked terms, including `ring` and `norm_num`.
+
+## Definitions in Core.lean
+
+* In [Rogers & Er](https://arxiv.org/pdf/1903.06384#page=6), the softened radius at the two centres has square $(x\mp3)^2+y^2+1$. This is `d (±3) p`. The paper's $s=6$, $\theta_c=1$, $h=1$, $\theta_{01}=\theta_{02}=\sqrt{39}$. Equation (27) therefore has positive displacement terms, coefficient 39, and denominator the squared softened radius. `Pt` is the actual plane $\mathbb R\times\mathbb R$. `F` returns $(\beta_x,\beta_y)$ from $(\theta_x,\theta_y)$. Equation (22) gives the vertical displacement $y$ at these centres, consistent with (28)–(29).
+* `J` is the product of the two diagonal partial derivatives minus the product of the two off-diagonal partial derivatives, defined via real `deriv`, as in (23). `derivs` proves differentiability of the terms, so no default value for a missing derivative is used. `J_eq` verifies the determinant identity.
+* `target` is $(2,323/20)$. `imgs` is the whole real preimage. There is no restriction by quadrant, field of view, magnification threshold, or approximation. `regular` excludes zero determinant at every preimage. By (24) this is the regular point-image convention.
+* The authors count contours of zero determinant (p. 6). `crit` is its precise zero set. `loops` is the set of distinct connected components of this subset of the real plane, using `connectedComponentIn` with the subspace topology. These are image-plane critical curves. The paper proof also shows that all three are smooth embedded circles. That smooth-circle refinement is outside the Lean statement.
+* `Set.ncard` gives zero for infinite sets. The positive proved counts therefore include finiteness. They count distinct points and distinct components respectively.
+
+## Proof structure
+
+`Septic.lean` proves the elimination identity, a coprimality certificate, and the exact positive root count, including a polynomial degree upper bound. `Images.lean` proves both directions of reconstruction, injectivity, and regularity. `Bounds.lean` factors the quartic using four intermediate-value witnesses and proves the sign and uniqueness rules for both cubic branches. `Arcs.lean` proves each signed quadrant piece projects bijectively to the required interval and proves connectedness by compactness. `Main.lean` glues reflected pieces along their axis endpoints, proves disjointness and exhaustiveness, and counts the connected components.
+
+The theorem gives one explicit instance of the negation of the universal upper bound. The Lean statement requires neither a global maximum operator nor a formalization of the astrophysical model beyond this map. The sharp general upper bound, parameter families, persistence and secondary numerical evidence are separate from this Lean result. The proof is independent of the Python verification at runtime. The large integer identity uses the same mathematical certificate.
