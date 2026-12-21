@@ -1,13 +1,13 @@
 # All capacities against the realized prophet
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run extending an earlier refereed case, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run extending an earlier refereed case, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session with its own code: numerical checks for k = 2–5 (k = 5 gives ≈ 0.747263). Not checked by any human.
 
 **What is new, and prior work (21 December 2026).** This generalizes our [three-unit result](../prophet-three-unit-exact-constant/README.md) to every capacity k, **for weighted Bernoulli lists** (known laws, worst fixed order, against the expected realized top-k sum: [ORdős problem 59](https://ordos-problems.github.io/problems/kunit-prophet-onl-off-adversarial.html), weighted-Bernoulli case). Prior work:
 - **Jiang, Ma and Zhang**, [*Tightness without Counterexamples* (arXiv:2205.00588), Theorem 1](https://arxiv.org/abs/2205.00588), already give an **exact optimization characterization** for every fixed k: an infimum over type distributions of an inner linear program.
 - **Their [Proposition 1 (arXiv:2107.02058)](https://arxiv.org/abs/2107.02058)** gives the k = 2 upper bound ≈ 0.6269. Our ρ₂ = 0.62690128… matches it, so their k = 2 obstruction is tight.
 - **The classical value at k = 1 is 1/2.**
 
-New here is an explicit sharp formula ρ_k for weighted Bernoulli lists at every k, with a proof of both directions and a certified approximation rule: ρ₂ ≈ 0.6269013, ρ₃ ≈ 0.6852354 and ρ₄ ≈ 0.7215744.
+New here is an explicit sharp formula ρ_k for weighted Bernoulli lists at every k, with a proof of both directions and a certified approximation rule: ρ₂ ≈ 0.6269013, ρ₃ ≈ 0.6852354 and ρ₄ ≈ 0.7215744 (numerical; the certified enclosure is [0.72, 0.721596)).
 
 **Verification.** An independent [Opus referee](audit-opus/AUDIT.md) recomputed ρ₁–ρ₄. It found the increasing order worst in all 1,506 exact checks, and no instance below ρ_k in random or adversarial search. Its own exact dynamic program shows the extremal lists converging to ρ_k from above. It checked every k-dependent proof step for general k. **Caveats:**
 - the general approximation rule is rigorous but impractically loose, so only k ≤ 4 have usable certified numbers;

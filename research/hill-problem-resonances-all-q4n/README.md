@@ -1,6 +1,6 @@
 # Spatial Hill resonances near one eighth
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run extending an earlier refereed case, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run extending an earlier refereed case, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session with its own code: its own integration and its own count to q = 10⁶ agree with every certified range. Not checked by any human.
 
 **What is new, and prior work (21 December 2026).** This extends our [single q = 8 case](../hill-problem-q8-collision-orbit-branches/README.md) of the [Aydin–Batkhin conjecture (arXiv:2410.21245)](https://arxiv.org/abs/2410.21245) to an **infinite family**. On rotation numbers in (0.12, 0.13), every multiple of four q ≥ 396 has a resonance p/q from which two certified analytic branches of spatial orbits issue. The cutoff is sharp for this interval. The conjecture and its numerical evidence are Aydin and Batkhin's, and we found no earlier rigorous infinite-family result. **Scope:** this is not the conjecture for every p/q, and it gives neither a global continuation nor stability.
 
@@ -106,3 +106,5 @@ not had external review or end-to-end formal verification. Amplitude
 neighborhoods can depend on the crossing. The result leaves open
 exceptional numerators, other regions of the vertical family, global
 continuation and stability. See [CONJECTURES.md](CONJECTURES.md).
+
+**Replay note.** The Lean step needs Lean on PATH: run `export PATH=$HOME/.elan/bin:$PATH` before the replay command.

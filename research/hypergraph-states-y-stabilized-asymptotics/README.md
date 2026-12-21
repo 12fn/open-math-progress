@@ -1,12 +1,13 @@
 # Sharp Y rate and exact all-length optimum
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own numerics, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own numerics, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session with its own code: the box lemma re-proved with its own subdivision, and the optimum checked at nine (r, N) pairs. Not checked by any human.
 
 **What is new, and prior work (21 December 2026).** [Nöller, Gühne and Gachechiladze (arXiv:2302.01695)](https://arxiv.org/abs/2302.01695) treat the 3- and 5-uniform Y-stabilized states, and write that "it seems natural to expect" their X-case estimate (28) "also carries over to Y-stabilized states" (checked against the arXiv text). **The exact value at each fixed length already has a finite algebraic characterization:** [Friedland and Wang (arXiv:1808.03864), Proposition 17 and Theorem 18(2)](https://arxiv.org/abs/1808.03864) give the complex spectral norm of a symmetric qubit tensor as a finite maximum. New here, for every r ≥ 4 (k = 2^{r−1} + 1, N = 2^r ℓ):
 - **the sharp leading asymptotics** M_N − 1/2 ~ 3/4 − E_G ~ N(4 tan a/(D sin 2a))² cos^{2N} a, with a = π/D;
-- **the identification of the global maximizer** for this family.
+- **the identification of the global maximizer** for this family;
+- **the Y-case analogue of their conjecture (28)**, strict, for every r ≥ 4 (Theorem 2).
 
-Whether this implies their expected Y version of (28) is **not** claimed here. The asymptotic formula converges slowly (ratio 0.69–0.82 at r = 4, N ≤ 64; 0.9966 at N = 256), so do not use it at small N.
+**Theorem 2 also proves their expected Y version of (28), strictly, for every r ≥ 4 and every length.** It rests on a finite rational certificate, not on Lean. The asymptotic formula converges slowly (ratio 0.69–0.82 at r = 4, N ≤ 64; 0.9966 at N = 256), so do not use it at small N.
 
 **Verification.** An independent [Opus referee](audit-opus/AUDIT.md) re-derived Theorem 1 (including arbitrary complex product states). Its own general product optimization matches the exact optimum to 12–15 digits at six (r, N) pairs. The certificate reader was written by the same agent, so the reduction to the box inequalities rests on the referee's reading. Unpublished.
 
