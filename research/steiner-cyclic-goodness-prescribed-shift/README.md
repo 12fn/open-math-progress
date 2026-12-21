@@ -1,6 +1,6 @@
 # Exact price of a prescribed shift
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session: the constructions rebuilt from the prose and tables without our generator, checked for every t from 2 to 1000 (v up to 18,015) in residues 9 and 15 and every shift prime to 3, which is 7,013 order–shift pairs, plus a Lean rebuild. Not checked by any human.
 
 **Scope, prior work and significance (21 December 2026).** This is a short note refining our [exact cyclic-goodness formula](../steiner-cyclic-goodness-exact-formula/README.md) U(v) = ⌊(5v+19)/18⌋, v ≥ 37. Among Steiner triple systems invariant under x ↦ x + s in their natural cyclic order, the maximum window length is U − 1 in exactly three cases and U otherwise:
 - s = 1 with v ≡ 9 (mod 18);
@@ -15,7 +15,7 @@
 - confirmed by exhaustive SAT that no cyclic system attains U at v = 45, 51, 63 and 69;
 - re-implemented the signed-boundary gluing identity.
 
-**Not independently confirmed:** the s = 5 loss (first case v = 105), where the SAT run timed out. It rests on the paper proof. Lean covers only the colour-key counts. Unpublished.
+**The s = 5 loss** (first case v = 105), where the referee's SAT run timed out, was confirmed on our other machine for every exceptional pair with v ≤ 399, including s = 5 at v = 105, 195, 285 and 375. That check enumerates the proof's weight argument exactly; it is not a separate method. Lean covers only the colour-key counts. Unpublished.
 
 **Proved for every pair in [TARGET.md](TARGET.md).** Let $v\ge37$, $v\equiv1,3\pmod6$, $s$ any positive divisor of $v$, and $U=\lfloor(5v+19)/18\rfloor$. Among Steiner triple systems invariant under addition of $s$, the greatest $K$ for which every cyclic window of length $K$ is free of whole triples is
 
