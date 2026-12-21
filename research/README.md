@@ -127,6 +127,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [phylogenetic-universal-host-six-leaves](phylogenetic-universal-host-six-leaves/README.md) | Habib et al. 2024 | phylogenetics, biology | **Solved: n(6) = 19** |
 | [four-colour-entropy-periodic-slab](four-colour-entropy-periodic-slab/README.md) | Shrock–Xu | statistical physics | **Improved: enclosure width 0.0021** |
 | [hill-problem-q8-collision-orbit-branches](hill-problem-q8-collision-orbit-branches/README.md) | Aydin–Batkhin 2025 | celestial mechanics, astronomy | **Proved (q = 8 case, local)** |
+| [decision-stump-growth-function](decision-stump-growth-function/README.md) | Leboeuf–LeBlanc–Marchand 2022 | learning theory | **Conjecture proved (all m, ℓ)** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

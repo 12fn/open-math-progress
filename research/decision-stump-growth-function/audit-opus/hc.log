@@ -1,0 +1,27 @@
+hc m=8 l=3 max_found=21 formula=21 MATCH
+hc m=8 l=4 max_found=28 formula=28 MATCH
+hc m=8 l=5 max_found=33 formula=33 MATCH
+hc m=8 l=6 max_found=38 formula=38 MATCH
+hc m=8 l=7 max_found=43 formula=43 MATCH
+hc m=8 l=8 max_found=48 formula=48 MATCH
+hc m=8 l=10 max_found=58 formula=58 MATCH
+hc m=8 l=12 max_found=68 formula=68 MATCH
+hc m=8 l=15 max_found=81 formula=81 MATCH
+hc m=8 l=20 max_found=96 formula=96 MATCH
+hc m=9 l=3 max_found=24 formula=24 MATCH
+hc m=9 l=4 max_found=32 formula=32 MATCH
+hc m=9 l=5 max_found=39 formula=39 MATCH
+hc m=9 l=6 max_found=45 formula=45 MATCH
+hc m=9 l=7 max_found=51 formula=51 MATCH
+hc m=9 l=8 max_found=57 formula=57 MATCH
+hc m=9 l=10 max_found=69 formula=69 MATCH
+hc m=9 l=12 max_found=81 formula=81 MATCH
+hc m=9 l=15 max_found=99 formula=99 MATCH
+hc m=9 l=20 max_found=125 formula=125 MATCH
+hc m=10 l=6 max_found=52 formula=52 MATCH
+hc m=10 l=30 max_found=205 formula=205 MATCH
+hc m=11 l=8 max_found=75 formula=75 MATCH
+hc m=11 l=40 max_found=306 formula=306 MATCH
+hc m=12 l=10 max_found=102 formula=102 MATCH
+timeout: the monitored command dumped core
+/bin/bash: line 1: 2663406 Segmentation fault      timeout 200 ./brute hc $ml 300000 100 7

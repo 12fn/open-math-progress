@@ -96,6 +96,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Phylogenetics: the first six-leaf universal host has 19 leaves, so n(6) = 19** (the question of Habib et al.). → [phylogenetic-universal-host-six-leaves](research/phylogenetic-universal-host-six-leaves/README.md)
 - **Statistical physics: a rigorous two-sided enclosure 1.7915 < W < 1.7937 for proper 4-colourings of ℤ² × C₃.** → [four-colour-entropy-periodic-slab](research/four-colour-entropy-periodic-slab/README.md)
 - **Celestial mechanics: a computer-assisted proof of one q = 8 case (h ≈ 0.4253) of Aydin and Batkhin's conjecture on orbit branches from Hill's vertical collision orbit** (both families, with the conjectured locations). → [hill-problem-q8-collision-orbit-branches](research/hill-problem-q8-collision-orbit-branches/README.md)
+- **Learning theory: the Leboeuf–LeBlanc–Marchand conjecture on the growth function of decision stumps is true** for every number of examples and features (Lean-checked exact maxima). → [decision-stump-growth-function](research/decision-stump-growth-function/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

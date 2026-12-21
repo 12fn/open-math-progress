@@ -1,0 +1,14 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking OddCut
+Checking Network
+Checking Flow
+Checking Routes
+Checking Chains
+Checking Saturation
+Checking Orders
+Checking Growth
+'Stump.exact_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stump.theorem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stump.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checks passed
+EXIT 0
