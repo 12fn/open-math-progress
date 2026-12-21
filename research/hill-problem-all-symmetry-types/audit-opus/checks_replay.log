@@ -1,0 +1,65 @@
+ascending 829 ok
+ascending 835 ok
+ascending 841 ok
+ascending 847 ok
+ascending 853 ok
+ascending 859 ok
+ascending 865 ok
+ascending 871 ok
+PASS ascending
+descending 829 ok
+descending 835 ok
+descending 841 ok
+descending 847 ok
+descending 853 ok
+descending 859 ok
+descending 865 ok
+descending 871 ok
+PASS descending
+sigma 682197 732128 in millionths
+tau 903596 911490 in millionths
+sigma_h -2518634 -2226639 in millionths
+tau_h -374738 -352960 in millionths
+left 731874 732128 in millionths
+dy/dx 239110 278818 in millionths
+d2y/dx2 -3515044 -2937321 in millionths
+M0 2176483 2290068 in millionths
+M1 -3313878 -3251414 in millionths
+N0 1284339 1355149 in millionths
+N1 -1977552 -1939143 in millionths
+right 682197 682459 in millionths
+PASS uniform interval and center
+PASS dyadic cross-check 16800 cells
+ascending
+rejected as expected sample 829, entry 16
+descending
+rejected as expected sample 829, entry 16
+rejected as expected center crossing
+rejected as expected no witness for 392
+PASS negative controls
+sigma M+ 2176483 2290068 in millionths
+tau M+ -3314898 -3250544 in millionths
+sigma M- -3313878 -3251414 in millionths
+tau M- 2177352 2289049 in millionths
+sigma N+ 1284339 1355149 in millionths
+tau N+ -1978158 -1938627 in millionths
+sigma N- -1977552 -1939143 in millionths
+tau N- 1284855 1354543 in millionths
+PASS both eigendirections on 420 cells
+511 through 7999999 {'pair': 7999440, 'Taylor': 49}
+510 (numerator, gcd) [(62, 2), (63, 3), (64, 2), (65, 5), (66, 6)]
+PASS finite prefix
+PASS direct rational witnesses 511 through 4850
+row 0 unconditional pair
+row 1 55975305
+row 2 20947773
+row 3 11192685
+row 4 41262585
+row 6 15260385
+row 8 unconditional pair
+PASS residue classes 4851 through 7999999
+PASS certified computation
+
+real	1m24.938s
+user	1m24.221s
+sys	0m0.065s

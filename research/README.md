@@ -144,6 +144,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [prophet-one-poisson-reduction-all-k](prophet-one-poisson-reduction-all-k/README.md) | ORdős 59; Chawla–Devanur–Lykouris | online algorithms | **Proved: one-Poisson reduction, all k** |
 | [equilibria-rational-power-laws-count](equilibria-rational-power-laws-count/README.md) | Arustamyan et al.; Zzzaurak | algebraic geometry | **Proved: all rational exponents** |
 | [hypergraph-states-all-uniformities](hypergraph-states-all-uniformities/README.md) | Nöller–Gühne–Gachechiladze | quantum information | **Proved: plateau uniqueness, all k** |
+| [hill-problem-all-symmetry-types](hill-problem-all-symmetry-types/README.md) | Aydin–Batkhin 2025 | celestial mechanics | **Proved locally: all symmetry types, certified band** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

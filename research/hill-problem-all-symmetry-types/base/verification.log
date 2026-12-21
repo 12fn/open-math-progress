@@ -1,0 +1,55 @@
+ascending 829 ok
+ascending 835 ok
+ascending 841 ok
+ascending 847 ok
+ascending 853 ok
+ascending 859 ok
+ascending 865 ok
+ascending 871 ok
+PASS ascending
+descending 829 ok
+descending 835 ok
+descending 841 ok
+descending 847 ok
+descending 853 ok
+descending 859 ok
+descending 865 ok
+descending 871 ok
+PASS descending
+sigma 682197 732128 in millionths
+tau 903596 911490 in millionths
+sigma_h -2518634 -2226639 in millionths
+tau_h -374738 -352960 in millionths
+left 731874 732128 in millionths
+dy/dx 239110 278818 in millionths
+d2y/dx2 -3515044 -2937321 in millionths
+M0 2176483 2290068 in millionths
+M1 -3313878 -3251414 in millionths
+N0 1284339 1355149 in millionths
+N1 -1977552 -1939143 in millionths
+right 682197 682459 in millionths
+PASS uniform interval and center
+{'pair': 249865, 'Taylor': 36}
+PASS finite prefix
+PASS dyadic cross-check 16800 cells
+ascending
+rejected as expected sample 829, entry 16
+descending
+rejected as expected sample 829, entry 16
+rejected as expected center crossing
+rejected as expected no witness for 392
+PASS negative controls
+'HillGeneral.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.edge_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.unique_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.position_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.project_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.close' depends on axioms: [propext, Quot.sound]
+'HillGeneral.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCounting.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCounting.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCounting.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS all

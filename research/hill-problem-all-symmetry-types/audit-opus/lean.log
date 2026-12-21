@@ -1,0 +1,21 @@
+== Frames.lean
+'HillFrames.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillFrames.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillFrames.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Shooting.lean
+'HillShooting.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillShooting.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Parity.lean
+'HillParity.mixed' depends on axioms: [propext, Quot.sound]
+'HillParity.close' depends on axioms: [propext, Quot.sound]
+'HillParity.no_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillParity.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Tail.lean
+'HillTail.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTail.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTail.close_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTail.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

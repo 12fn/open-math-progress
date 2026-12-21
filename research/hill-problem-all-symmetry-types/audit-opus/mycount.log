@@ -1,0 +1,3 @@
+Y(1/8)=0.0690430 Y'(1/8)=0.25819 Y'' range -3.390..-3.178
+q in [300,200000] with no coprime p having qY at distance >0.02 from Z: [(510, 0), (642, 0.0165)]
+max such q: 642 ; worst margin for q>=511: (0.036286529761561326, 616)

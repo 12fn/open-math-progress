@@ -1,0 +1,8 @@
+Y 2/29 famA P1->C1 d=29: |res|=4.1e-14 z0-h*=-4.287e-06 v0/x0=-4.8631 Gam-g(h*)=+1.747e-05 target z=-1.36e-06 r=1.36e-06 (18s)
+   period T=17.385971 q*T(h*)=17.386070 closure=6.2e-12 nearest earlier P-return=8.0e-04 min r=1.11e-06 sv=2.30e-02
+   symmetric points over one period (start=P1 at t=0): [('C1', np.float64(0.5)), ('P1', np.float64(1.0))] +start
+Y 2/29 famB P3->C3 d=29: |res|=4.7e-12 z0-h*=-3.575e-06 v0/x0=+3.6284 Gam-g(h*)=+1.651e-05 target z=-7.20e-07 r=7.20e-07 (9s)
+   period T=17.385977 q*T(h*)=17.386070 closure=1.7e-12 nearest earlier P-return=1.0e-03 min r=7.23e-07 sv=2.22e-02
+   symmetric points over one period (start=P3 at t=0): [('C3', np.float64(0.5)), ('P3', np.float64(1.0))] +start
+xi 7/54 famA P1->C1 d=27: |res|=7.3e-03 z0-h*=-4.337e-01 v0/x0=-125.0007 Gam-g(h*)=+4.981e+02 target z=-4.74e-08 r=4.89e-08 (27s)
+   NOT CONVERGED

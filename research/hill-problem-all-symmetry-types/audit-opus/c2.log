@@ -1,0 +1,9 @@
+xi 7/54 famA P1->C3 d=27: |res|=7.6e-13 z0-h*=-1.417e-06 v0/x0=+1.5236 Gam-g(h*)=+4.718e-06 target z=-1.14e-06 r=1.14e-06 (16s)
+   period T=33.369231 q*T(h*)=33.369190 closure=7.0e-12 nearest earlier P-return=2.7e-04 min r=6.08e-07 sv=1.97e-02
+   symmetric points over one period (start=P1 at t=0): [('C3', np.float64(0.25)), ('P1', np.float64(0.5)), ('C3', np.float64(0.75)), ('P1', np.float64(1.0))] +start
+xi 7/54 famB P3->C1 d=27: |res|=6.7e-14 z0-h*=-2.309e-06 v0/x0=-2.7574 Gam-g(h*)=+6.688e-06 target z=-8.26e-07 r=8.26e-07 (16s)
+   period T=33.369247 q*T(h*)=33.369190 closure=6.4e-12 nearest earlier P-return=2.1e-04 min r=8.71e-07 sv=2.36e-02
+   symmetric points over one period (start=P3 at t=0): [('C1', np.float64(0.25)), ('P3', np.float64(0.5)), ('C1', np.float64(0.75)), ('P3', np.float64(1.0))] +start
+xi 3/25 famA P1->C3 d=25: |res|=1.1e-10 z0-h*=-2.620e-01 v0/x0=-16.7417 Gam-g(h*)=+8.340e+00 target z=-2.59e-06 r=2.59e-06 (13s)
+   period T=3.347100 q*T(h*)=14.541476 closure=3.3e-02 nearest earlier P-return=2.0e-03 min r=2.62e-06 sv=1.76e-02
+   symmetric points over one period (start=P1 at t=0): [('C3', np.float64(0.5)), ('P1', np.float64(1.0))] +start

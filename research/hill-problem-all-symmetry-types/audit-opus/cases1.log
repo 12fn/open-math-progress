@@ -1,0 +1,6 @@
+xi 3/25 famA P1->C1 d=25: |res|=8.7e-12 z0-h*=-1.513e-06 v0/x0=+1.7360 Gam-g(h*)=+4.865e-06 target z=-6.33e-07 r=6.33e-07 (9s)
+   period T=14.541494 q*T(h*)~ closure=8.0e-12 nearest earlier P-return=6.3e-04 min r=7.07e-07 sv=2.00e-02
+   symmetric points over one period (start=P1 at t=0): [('C1', np.float64(0.5)), ('P1', np.float64(1.0))] +start
+xi 3/25 famB P3->C3 d=25: |res|=2.4e-12 z0-h*=-2.369e-06 v0/x0=-2.9716 Gam-g(h*)=+6.631e-06 target z=-1.61e-06 r=1.61e-06 (7s)
+   period T=14.541501 q*T(h*)~ closure=3.7e-12 nearest earlier P-return=5.1e-04 min r=8.74e-07 sv=2.37e-02
+   symmetric points over one period (start=P3 at t=0): [('C3', np.float64(0.5)), ('P3', np.float64(1.0))] +start

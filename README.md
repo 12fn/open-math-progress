@@ -113,6 +113,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Prophet inequalities: one Poisson count per block suffices for the optimal adaptive policy, for every capacity k** (unique minimizer). → [prophet-one-poisson-reduction-all-k](research/prophet-one-poisson-reduction-all-k/README.md)
 - **Algebraic geometry: exact complex equilibrium counts for arbitrary rational power-law forces.** → [equilibria-rational-power-laws-count](research/equilibria-rational-power-laws-count/README.md)
 - **Quantum entanglement: k = 2 is the only plateau of complete uniform hypergraph states, with an explicit first correction for every k > 2.** → [hypergraph-states-all-uniformities](research/hypergraph-states-all-uniformities/README.md)
+- **Celestial mechanics: all three symmetry types of Aydin and Batkhin's conjectured Hill-problem orbit families, proved locally for every resonance in a certified height band.** → [hill-problem-all-symmetry-types](research/hill-problem-all-symmetry-types/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 
