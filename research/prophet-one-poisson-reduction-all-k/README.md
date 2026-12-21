@@ -1,6 +1,6 @@
 # One Poisson count per block suffices at every capacity
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own 40-digit computations, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own 40-digit computations, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session: a clean Lean rebuild, its own minimization reproducing ρ₂–ρ₅ to about 13 digits, no Bernoulli or mixed construction beating them for k = 2–4, and the proof read. Not checked by any human.
 
 **What is new, and prior work (21 December 2026).** This simplifies our [all-k weighted-Bernoulli formula](../prophet-all-capacities-weighted-bernoulli/README.md). **One capped Poisson count per block suffices**, so ρ_k is a minimization over k − 1 Poisson means, and the minimizer is unique for k ≥ 2. Prior work:
 - **A one-Poisson reduction against the realized prophet already exists for static thresholds**: [Chawla, Devanur and Lykouris, Lemma 2 and §5](https://arxiv.org/pdf/2007.07990v4#page=9).
