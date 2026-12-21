@@ -92,6 +92,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Reaction networks: the ten bistable classes of Banaji, Boros and Hofbauer are all of them** (two species, four bimolecular reactions; paper proof). → [bistable-bimolecular-networks-four-reactions](research/bistable-bimolecular-networks-four-reactions/README.md)
 - **Statistical physics: the hard-core growth factor of the 4–8–8 lattice enclosed to 23 digits, and 18 errors corrected in the archived free-boundary tables.** → [lattice-488-hard-core-growth-factor](research/lattice-488-hard-core-growth-factor/README.md)
 - **Sports timetabling: RobinX instance B8K2P30 solved to optimality, with penalty 10** (best known was 11). → [robinx-b8k2p30-optimum](research/robinx-b8k2p30-optimum/README.md)
+- **Learning theory: periodic axis-parallel boxes on the 4-torus shatter 16 points** (previous bound 15). → [vc-dimension-periodic-boxes-4d](research/vc-dimension-periodic-boxes-4d/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

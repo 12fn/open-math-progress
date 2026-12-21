@@ -123,6 +123,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [bistable-bimolecular-networks-four-reactions](bistable-bimolecular-networks-four-reactions/README.md) | Banaji–Boros–Hofbauer 2024 | reaction networks, biology | **Solved: ten classes complete (paper proof)** |
 | [lattice-488-hard-core-growth-factor](lattice-488-hard-core-growth-factor/README.md) | 4–8–8 lattice tables | statistical physics | **Improved: 23-digit enclosure; tables corrected** |
 | [robinx-b8k2p30-optimum](robinx-b8k2p30-optimum/README.md) | RobinX | sports scheduling, OR | **Solved: optimum 10** |
+| [vc-dimension-periodic-boxes-4d](vc-dimension-periodic-boxes-4d/README.md) | Gillibert–Lachmann–Müllner | learning theory | **Improved: VC ≥ 16** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
