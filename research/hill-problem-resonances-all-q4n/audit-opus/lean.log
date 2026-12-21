@@ -1,0 +1,15 @@
+'HillGeneral.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.edge_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.unique_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.position_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.project_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.close' depends on axioms: [propext, Quot.sound]
+'HillGeneral.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+G=0
+'HillCounting.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCounting.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCounting.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+C=0

@@ -1,0 +1,6 @@
+ratio 0.6954241108 nb=4 params=[np.float64(-0.2007), np.float64(0.2262), np.float64(0.0537), np.float64(4.2438), np.float64(-54.0641), np.float64(-198.7046), np.float64(17.0546), np.float64(11.361), np.float64(-11.1348)]
+ratio 0.6957326505 nb=2 params=[np.float64(-1.1936), np.float64(-0.7553), np.float64(0.0346), np.float64(5.0609), np.float64(-5.817)]
+ratio 0.6961162046 nb=3 params=[np.float64(4.97), np.float64(5.3939), np.float64(0.0508), np.float64(11.2333), np.float64(-5.838), np.float64(-7.6847), np.float64(-0.1294)]
+ratio 0.6972015478 nb=5 params=[np.float64(11.0297), np.float64(-1.0449), np.float64(4.301), np.float64(-37.4843), np.float64(-1.2891), np.float64(11.4275), np.float64(0.0972), np.float64(15.8706), np.float64(-4.4424), np.float64(-7.5429), np.float64(-2.3561)]
+ratio 0.6985266831 nb=4 params=[np.float64(0.2119), np.float64(0.3275), np.float64(0.0041), np.float64(-0.0191), np.float64(-0.3033), np.float64(0.6105), np.float64(0.5508), np.float64(3.861), np.float64(-3.2308)]
+rho = 0.6852353730873733

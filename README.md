@@ -97,6 +97,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Statistical physics: a rigorous two-sided enclosure 1.7915 < W < 1.7937 for proper 4-colourings of ℤ² × C₃.** → [four-colour-entropy-periodic-slab](research/four-colour-entropy-periodic-slab/README.md)
 - **Celestial mechanics: a computer-assisted proof of one q = 8 case (h ≈ 0.4253) of Aydin and Batkhin's conjecture on orbit branches from Hill's vertical collision orbit** (both families, with the conjectured locations). → [hill-problem-q8-collision-orbit-branches](research/hill-problem-q8-collision-orbit-branches/README.md)
 - **Learning theory: the Leboeuf–LeBlanc–Marchand conjecture on the growth function of decision stumps is true** for every number of examples and features (Lean-checked exact maxima). → [decision-stump-growth-function](research/decision-stump-growth-function/README.md)
+- **Prophet inequalities: an explicit sharp formula for every capacity k on weighted Bernoulli lists** (ORdős 59, weighted case; k = 2 matches Jiang–Ma–Zhang's bound). → [prophet-all-capacities-weighted-bernoulli](research/prophet-all-capacities-weighted-bernoulli/README.md)
+- **Celestial mechanics: an infinite family of certified resonant orbit branches in Hill's problem** (every multiple of four q ≥ 396). → [hill-problem-resonances-all-q4n](research/hill-problem-resonances-all-q4n/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

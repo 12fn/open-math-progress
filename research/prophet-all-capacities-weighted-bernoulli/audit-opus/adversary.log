@@ -1,0 +1,17 @@
+k=2 n=3 adversarial min V/P=0.6666666667 rho=0.6269012812 gap=3.98e-02
+k=2 n=5 adversarial min V/P=0.6366120570 rho=0.6269012812 gap=9.71e-03
+k=2 n=8 adversarial min V/P=0.6331479070 rho=0.6269012812 gap=6.25e-03
+k=2 n=12 adversarial min V/P=0.6298362887 rho=0.6269012812 gap=2.94e-03
+k=2 n=20 adversarial min V/P=0.6303130570 rho=0.6269012812 gap=3.41e-03
+k=2 n=30 adversarial min V/P=0.6302142091 rho=0.6269012812 gap=3.31e-03
+k=3 n=3 adversarial min V/P=1.0000000000 rho=0.6852353731 gap=3.15e-01
+k=3 n=5 adversarial min V/P=0.7281105513 rho=0.6852353731 gap=4.29e-02
+k=3 n=8 adversarial min V/P=0.7033828112 rho=0.6852353731 gap=1.81e-02
+k=3 n=12 adversarial min V/P=0.7008305636 rho=0.6852353731 gap=1.56e-02
+k=3 n=20 adversarial min V/P=0.6928296679 rho=0.6852353731 gap=7.59e-03
+k=3 n=30 adversarial min V/P=0.6959372785 rho=0.6852353731 gap=1.07e-02
+k=4 n=3 adversarial min V/P=1.0000000000 rho=0.7215743823 gap=2.78e-01
+k=4 n=5 adversarial min V/P=0.8000534349 rho=0.7215743823 gap=7.85e-02
+k=4 n=8 adversarial min V/P=0.7581836620 rho=0.7215743823 gap=3.66e-02
+k=4 n=12 adversarial min V/P=0.7484043265 rho=0.7215743823 gap=2.68e-02
+STOPPED by auditor (time budget) after the lines above

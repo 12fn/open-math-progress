@@ -1,0 +1,6 @@
+q=392 candidates [48, 49, 50] coprime: []
+fit residual max 3.885780586188048e-16
+q in [396,1e6) with no coprime p or no good p: [] 0
+q without coprime pair p,p+2: 36 [396, 408, 420, 424, 440, 444, 456, 468, 472, 488, 492, 504, 520, 536, 540, 552, 568, 584, 600, 616, 632, 648, 660, 664, 680, 696, 712, 728, 744, 760, 776, 780, 792, 900, 1020, 1260]
+worst (best-numerator distance of qY to Z) over q<=5000 and no-pair q: (np.float64(0.03628652976054525), 616)
+multiples of 4 below 396 failing (A): [248, 264, 280, 296, 312, 328, 344, 360, 376, 392] largest 392

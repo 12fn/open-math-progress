@@ -1,0 +1,2 @@
+k=2 N=H=8 laws/block=69624 g=0.6279782107 rho=0.6269012812 g-rho=1.077e-03 proven bound C(1/N+1/H)=2.500
+k=3 N=H=3 laws/block=2046 g=0.6893862842 rho=0.6852353731 g-rho=4.151e-03 proven bound C(1/N+1/H)=32.000

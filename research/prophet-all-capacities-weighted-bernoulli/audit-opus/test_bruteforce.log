@@ -1,0 +1,3 @@
+enum vs layer mismatches: 0
+sorting checks 1506 failures 0
+random min ratios {4: 0.95253859235672, 2: 0.7410130622480607, 1: 0.615623850481574, 3: 0.8550045607243765}

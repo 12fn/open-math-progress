@@ -1,0 +1,14 @@
+k=1 0.5
+k=2 pure Poisson 0.6269012812471506 mu 1.2307615096539382
+k=2 one Poisson per block: 0.62690128124715  mus=[1.23076148]
+./audit-opus/rho_search.py:5: RuntimeWarning: overflow encountered in exp
+  def sig(x): return 1/(1+np.exp(-x))
+k=2 Poisson+2 binomials per block best: 0.62690128124715
+k=3 one Poisson per block: 0.68523537308737  mus=[1.1506031  1.34646994]
+k=3 Poisson+2 binomials per block best: 0.68523537308737
+k=4 one Poisson per block: 0.72157438228418  mus=[1.16624926 1.09903319 1.4760005 ]
+./audit-opus/rho_search.py:10: RuntimeWarning: overflow encountered in exp
+  L = pois(float(np.exp(theta[i])), k); i+=1
+k=4 Poisson+2 binomials per block best: 0.72157438228418
+k=5 one Poisson per block: 0.74726300585350  mus=[1.17922706 1.07128494 1.12966324 1.58691261]
+k=5 Poisson+2 binomials per block best: 0.74726300585350

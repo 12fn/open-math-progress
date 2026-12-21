@@ -1,0 +1,7 @@
+'Prophet.first_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prophet.first_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prophet.compose' depends on axioms: [propext, Quot.sound]
+'Prophet.mix_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prophet.jackpot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prophet.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
