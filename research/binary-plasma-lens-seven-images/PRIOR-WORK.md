@@ -9,7 +9,7 @@ I found no earlier resolution of this universal inequality. The search has cover
 
 ## Primary source
 
-The [arXiv record](https://arxiv.org/abs/1903.06384) still listed only v1, 15 March 2019. I read the [paper](https://arxiv.org/pdf/1903.06384), including the coordinate and magnification conventions on p. 4, the definition of criticals by contours and the softened equation on p. 6, the suggested relation on p. 9, and the conclusion and Fig. 14 caption. The [journal version](https://doi.org/10.1093/mnras/stz744) retains the caveat about universality. The PDF read here had SHA256 `35ddcbea6233c32728e391fe9c7bed634cb799f78009846dfd9a7c7d4cb92618`. The exact sentence is quoted in [proof.md](proof.md).
+The [arXiv record](https://arxiv.org/abs/1903.06384) still listed only v1, 15 March 2019. I read the [paper](https://arxiv.org/pdf/1903.06384), including the coordinate and magnification conventions on p. 4, the definition of criticals by contours and the softened equation on p. 6, the suggested relation on p. 9, and the conclusion and Fig. 14 caption. The conclusion words the relation as "the maximum number of visible images a nonsingular SPL binary lens produces". Our count includes faint images: only four of the seven here have $|\mu|>0.05$. The [journal version](https://doi.org/10.1093/mnras/stz744) retains the caveat about universality. The PDF read here had SHA256 `35ddcbea6233c32728e391fe9c7bed634cb799f78009846dfd9a7c7d4cb92618`. The exact sentence is quoted in [proof.md](proof.md).
 
 ## Forward citations and related papers
 

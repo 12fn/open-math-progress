@@ -162,7 +162,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [fullerene-diameter-conjecture-3](fullerene-diameter-conjecture-3/README.md) | Silva et al. MATCH 2026 | chemical graph theory | **Counterexample (as printed)** |
 | [hexacyclic-maximal-matchings-conjecture](hexacyclic-maximal-matchings-conjecture/README.md) | Chen–Huang–Lei MATCH 2027 | chemical graph theory | **Counterexample at h = 5; true for h ≥ 6** |
 | [resonance-kirchhoff-din-open-problem-1](resonance-kirchhoff-din-open-problem-1/README.md) | Din MATCH 2027 | chemical graph theory | **Open Problem 1 false; starphene formula** |
-| [binary-plasma-lens-seven-images](binary-plasma-lens-seven-images/README.md) | Rogers–Er 2019 §3.2 | gravitational and plasma lensing | **Seven images with three critical curves; sharp maximum of seven for h = 1** |
+| [binary-plasma-lens-seven-images](binary-plasma-lens-seven-images/README.md) | Rogers–Er 2019 §3.2 | gravitational and plasma lensing | **Seven images with three critical curves; sharp maximum of seven for two diverging cored lenses at h = 1** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
