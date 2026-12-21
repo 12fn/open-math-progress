@@ -1,6 +1,6 @@
 # All uniformities and all residue classes
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session: the proof read, its own high-precision maximization matching the rule in every residue class for k = 2–15, no unrestricted product beating the symmetric optimum (k = 2–9, N ≤ 12), and a Lean rebuild. Not checked by any human.
 
 **What is new, and prior work (21 December 2026).** For complete k-uniform hypergraph states with the unrestricted complex product overlap (no stabilizer assumption), [Nöller, Gühne and Gachechiladze (arXiv:2302.01695)](https://arxiv.org/abs/2302.01695) already give the complete-graph plateau (k = 2) and exact first corrections for infinite families at k = 3 and 5. **New here:**
 - k = 2 is the **only** plateau;
@@ -72,3 +72,5 @@ FC="$HOME/lean/formal-conjectures" systemd-run --user --scope -q -p MemoryMax=8G
 ~~~
 
 See [CHECKPOINT.md](CHECKPOINT.md), [ESCALATION.md](ESCALATION.md) and [CONJECTURES.md](CONJECTURES.md) for the scope and status.
+
+**Note on the §9 limit.** Convergence to the limit in (15) is only logarithmic: at D = 1024, z = 0 the ratio is 1.5186 against the limit 1.4053, while including the factor 1 + (log log D + z)/log D gives 1.5185.
