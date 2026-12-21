@@ -133,6 +133,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [hypergraph-states-x-stabilized-conjecture](hypergraph-states-x-stabilized-conjecture/README.md) | Nöller–Gühne–Gachechiladze | quantum information | **Conjecture proved (r = 4 Lean; r ≥ 4 paper)** |
 | [steiner-cyclic-goodness-limit-5-18](steiner-cyclic-goodness-limit-5-18/README.md) | Blackburn–Etzion Question 5 | design theory | **Solved: limit 5/18** |
 | [hypergraph-states-y-stabilized-asymptotics](hypergraph-states-y-stabilized-asymptotics/README.md) | Nöller–Gühne–Gachechiladze; Friedland–Wang | quantum information | **Proved: sharp asymptotics, r ≥ 4** |
+| [planar-point-mass-equilibria-complex-count](planar-point-mass-equilibria-complex-count/README.md) | Arustamyan et al.; Chandler | algebraic geometry, celestial mechanics | **Proved: exact count, all n** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

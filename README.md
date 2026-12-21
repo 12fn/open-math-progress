@@ -102,6 +102,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Quantum entanglement: the Nöller–Gühne–Gachechiladze conjecture for X-stabilized hypergraph states, proved for 9-uniform states** (Lean), with a paper proof for every larger case. → [hypergraph-states-x-stabilized-conjecture](research/hypergraph-states-x-stabilized-conjecture/README.md)
 - **Design theory: Blackburn and Etzion's Question 5 answered: cyclic Steiner triple sequencings have limiting density 5/18** (Lean). → [steiner-cyclic-goodness-limit-5-18](research/steiner-cyclic-goodness-limit-5-18/README.md)
 - **Quantum entanglement: the sharp asymptotics of the geometric measure for Y-stabilized complete hypergraph states,** every r ≥ 4. → [hypergraph-states-y-stabilized-asymptotics](research/hypergraph-states-y-stabilized-asymptotics/README.md)
+- **Celestial mechanics and algebraic geometry: the exact number of complex equilibria of a test mass among n point masses with a central force is 2^{n−2}(9n² − n + 4)**, for every n and every configuration. → [planar-point-mass-equilibria-complex-count](research/planar-point-mass-equilibria-complex-count/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 
