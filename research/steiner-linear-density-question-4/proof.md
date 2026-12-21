@@ -150,9 +150,11 @@ Let $s$ grow after taking the liminf. With $k=a_m$ this proves (1), which is tri
 Equivalently, $\alpha$ is the maximum possible almost sure lower bound on the range of three pairwise independent uniforms on $[0,1]$. Indeed, binning any such variables gives the upper bound $(a_m+1)/m$, and independently filling bins of a feasible solution uniformly gives a range at least $(a_m-1)/m$. Attainment follows by weak compactness on the cube, continuity of the pair projections and closedness of each range lower bound. In particular any such continuous law is a certificate for the all-orders asymptotic lower bound.
 
 
-## 5. An effective finite-order upper bound
+## 5. An effective finite-order upper bound (withdrawn as stated)
 
-One can also transfer *directly* from a single finite system to the continuous problem, paying a square-root error for the missing diagonal. For $v\ge256$ admissible we obtain
+> **Correction (21 December 2026).** Inequality (3) below is not proved. The last step says each point moves at most $\max_i p_i$. That is false: a point can move about 1.5 bin widths, for example 30 positions with bin width 20 at $v=259$. The constant 2 would have to be about 3, and we do not claim that version either. The rest of the section is kept for the record. Nothing else in this proof uses (3).
+
+One can also transfer *directly* from a single finite system to the continuous problem, paying a square-root error for the missing diagonal. For $v\ge256$ admissible an earlier version claimed
 $$
  \boxed{L(v)\le\alpha v+2\left\lceil\frac{v}{\lfloor\sqrt v\rfloor-3}\right\rceil.} \tag{3}
 $$
