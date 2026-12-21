@@ -74,3 +74,5 @@ FC="$HOME/lean/formal-conjectures" systemd-run --user --scope -q -p MemoryMax=8G
 See [CHECKPOINT.md](CHECKPOINT.md), [ESCALATION.md](ESCALATION.md) and [CONJECTURES.md](CONJECTURES.md) for the scope and status.
 
 **Note on the §9 limit.** Convergence to the limit in (15) is only logarithmic: at D = 1024, z = 0 the ratio is 1.5186 against the limit 1.4053, while including the factor 1 + (log log D + z)/log D gives 1.5185.
+
+**Remark: unrestricted products when the Fourier spacing shrinks (21 December 2026).** A follow-up run proved an explicit bound |M_N − V_N| ≤ (32/N)·√(1 + 4√π/d) between the unrestricted product optimum and an explicit finite Gaussian maximum, for every 2 ≤ k ≤ N. An independent referee found it correct, with the 1/N order genuinely attained (N(M_N − V_N) ≈ 0.02 along k = D/2). But the constant is about 300 times loose, so the bound is vacuous for every N ≤ 16. The method is a routine Gaussian/Taylor approximation, so we record it here as a remark, not as a separate result.

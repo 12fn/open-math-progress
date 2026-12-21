@@ -56,3 +56,5 @@ A plain degree-three estimate loses strict contraction at 4. At the two-child fi
 I found no direct prior statement with these guarantees in the prior-work check (unpublished note). The closest periodic result I found is [Mergen’s preview](https://www.gokhanmergen.com/agentic-information-theory/papers/hard-square-entropy-transfer-bounds.html) for ordinary hard squares at unit activity. The full manuscript was unavailable and OpenAlex rate-limited reverse citation queries. I make no claim of priority.
 
 [Checkpoint](CHECKPOINT.md) · [Escalation](ESCALATION.md)
+
+**Remark: analytic finite-size estimates (21 December 2026).** A follow-up run turned the contraction certificate into explicit exponential finite-size bounds, |b_w − P| ≤ 176·e^{−cw} with c = (100/141)·log(41/40), through activity λ = 117/20. An independent referee reproduced the integer checks and its own transfer matrices, but the bound is only useful for w ≥ 296. The proved rate is about 27 times below the observed one, and the derivative bounds are impractical. It is a routine packaging of known methods, so we record it here as a remark, not as a separate result.
