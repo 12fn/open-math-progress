@@ -118,7 +118,7 @@ Find your problem in [INDEX.md](INDEX.md) or [index.json](index.json). Each
 folder lists the attempts, the approaches tried, where they broke, and the
 checked lemmas with their signatures and axioms. [Filed work](filed/README.md)
 links to the pull requests and supplies their local source. [REJECTED.md](REJECTED.md)
-records exclusions. [Beaten and unfiled work](BEATEN.md) lists additional
+records exclusions, and [LARGE-FILES.md](LARGE-FILES.md) links the few files kept only in the history. [Beaten and unfiled work](BEATEN.md) lists additional
 proofs, reductions, formalizations, and rejected drafts. Distinct versions
 of the same submission have separate verdicts. A status of accepted concerns
 Lean compilation and the axiom audit only. It does not imply site acceptance.

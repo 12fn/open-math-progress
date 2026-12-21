@@ -437,6 +437,12 @@ def checked(item, row):
     return not item["result"]["issues"] and item["result"]["compiled"] and axioms is not None and set(axioms) <= ALLOWED
 
 
+# A page over about 1 MB does not display on GitHub. The Lean file next to it has everything.
+LEMMAS_SHOWN = 40
+STATEMENT_SHOWN = 1500
+INDEX_SHOWN = 300_000  # characters of lemma index per page; later files are listed without their declarations
+
+
 def display_lemma(item, row):
     name, line, signature, axioms = row
     if not signature or SENSITIVE.search(signature):
@@ -449,6 +455,8 @@ def display_lemma(item, row):
     flags = " · native computation flagged" if axioms and any(
         ax == "Lean.ofReduceBool" or ax not in ALLOWED and "native" in ax.lower() for ax in axioms
     ) else ""
+    if len(signature) > STATEMENT_SHOWN:
+        return f"- `{name}` · line {line} · {status} · axioms {axiom_text}{flags} · statement of {len(signature):,} characters, see the file\n"
     fence = "`" * max(3, 1 + max((len(m[0]) for m in re.finditer(r"`+", signature)), default=0))
     return f"- `{name}` · line {line} · {status} · axioms {axiom_text}{flags}\n\n{fence}lean\n{signature}\n{fence}\n"
 
@@ -525,14 +533,18 @@ def filed_by_problem(filed):
     return lookup
 
 
-def file_review(item, path, state):
+def file_review(item, path, state, limit=LEMMAS_SHOWN):
     status = result_label(item)
     line = f"### [`{path.name}`]({safe_link(path)})\n\n**{status}.**"
     if item["result"]["first"]:
         error = clean_error(item["result"]["first"], state) or "Details omitted by the publication scan."
         line += f"\n\nFirst error\n\n> " + error.replace("\n", "\n> ")
     if item["result"]["lemmas"]:
-        line += "\n\n" + "\n".join(display_lemma(item, row) for row in item["result"]["lemmas"]).strip()
+        lemmas = item["result"]["lemmas"]
+        line += "\n\n" + "\n".join(display_lemma(item, row) for row in lemmas[:limit]).strip()
+        line = line.rstrip()
+        if len(lemmas) > limit:
+            line += f"\n\n{len(lemmas) - limit:,} {'more ' if limit else ''}declarations are in [`{path.name}`]({safe_link(path)})."
     else:
         line += "\n\nNo named theorems or lemmas found."
     return line
@@ -626,15 +638,21 @@ def publish(out, oma, fc, problems, items, rejected, filed, site_titles, state, 
         else:
             sections.append("No independent attempt record accompanies the filing.")
         sections.append("## Lemma index")
-        if files:
-            sections.extend(file_review(item, item["published"].relative_to(folder), state)
-                            for item in files)
+        reviews = []
+
+        def review(item, path):
+            room = sum(map(len, reviews)) < INDEX_SHOWN
+            reviews.append(file_review(item, path, state, LEMMAS_SHOWN if room else 0))
+
+        for item in files:
+            review(item, item["published"].relative_to(folder))
         if references:
             for link, row in references:
                 item = row["file"]
                 if item is not None:
                     path = Path(os.path.relpath(item["published"], folder))
-                    sections.append(file_review(item, path, state))
+                    review(item, path)
+        sections.extend(reviews)
         if not files and not references:
             sections.append("No Lean declarations published.")
         write_text(out / folder / "README.md", "\n\n".join(filter(None, sections)))
@@ -708,7 +726,7 @@ Find your problem in [INDEX.md](INDEX.md) or [index.json](index.json). Each
 folder lists the attempts, the approaches tried, where they broke, and the
 checked lemmas with their signatures and axioms. [Filed work](filed/README.md)
 links to the pull requests and supplies their local source. [REJECTED.md](REJECTED.md)
-records exclusions. [Beaten and unfiled work](BEATEN.md) lists additional
+records exclusions, and [LARGE-FILES.md](LARGE-FILES.md) links the few files kept only in the history. [Beaten and unfiled work](BEATEN.md) lists additional
 proofs, reductions, formalizations, and rejected drafts. Distinct versions
 of the same submission have separate verdicts. A status of accepted concerns
 Lean compilation and the axiom audit only. It does not imply site acceptance.

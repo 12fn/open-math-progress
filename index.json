@@ -8945,7 +8945,8 @@
         "checker": "rejected",
         "first_error": "20-minute limit reached",
         "axioms": null,
-        "evidence": "Unknown (no submission recorded)"
+        "evidence": "Unknown (no submission recorded)",
+        "removed_see": "https://github.com/12fn/open-math-progress/blob/03e5d706da79b2899fa5eda3c79a22876b7d5cfd/problems/other/wp-is-509-203-the-lowest-riesel-number/R1.H1/unfiled/7b44697e3176-wp-is-509-203-the-lowest-riesel-number.R1.H1.lean"
       },
       {
         "path": "problems/other/wp-is-509-203-the-lowest-riesel-number/R1.H1/unfiled/7b855f13ae2c-wp-is-509-203-the-lowest-riesel-number.R1.H1.lean",
