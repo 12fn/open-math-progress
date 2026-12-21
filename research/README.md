@@ -119,6 +119,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [chemical-nut-graphs-high-girth-23-24](chemical-nut-graphs-high-girth-23-24/README.md) | Coolsaet–Fowler–Goedgebeur census | chemical graph theory | **Extended: n = 23, 24** |
 | [werner-wolf-four-party-bell-exact](werner-wolf-four-party-bell-exact/README.md) | Werner–Wolf 2001 | quantum nonlocality | **Solved: exact maxima for four rows** |
 | [quantum-codes-length-99-local-dimension-8](quantum-codes-length-99-local-dimension-8/README.md) | Grassl's code tables | quantum error correction | **Solved: five optimal n = 99 codes** |
+| [vc-dimension-bounded-tetrahedra](vc-dimension-bounded-tetrahedra/README.md) | Dobkin–Gunopulos; Kalmanovich–Kontorovich | learning theory | **Solved: VC dimension 16** |
+| [bistable-bimolecular-networks-four-reactions](bistable-bimolecular-networks-four-reactions/README.md) | Banaji–Boros–Hofbauer 2024 | reaction networks, biology | **Solved: ten classes complete (paper proof)** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

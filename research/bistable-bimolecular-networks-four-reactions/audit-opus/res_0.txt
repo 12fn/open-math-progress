@@ -1,0 +1,2 @@
+{"nets": 327, "samples": 977, "resolved_no": 976, "bistable_confirmed": 1, "still_uncertain": 0}
+CONFIRMED nets: ['XAXBM0BX']

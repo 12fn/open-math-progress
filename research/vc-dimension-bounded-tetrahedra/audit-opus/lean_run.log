@@ -1,0 +1,13 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Defs
+Checking Geometry
+Checking Perturb
+Checking Templates
+Checking Certificate
+'Tetra.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+MutationoGAbJkcM.lean:31:38: error: Tactic `decide` proved that the proposition
+  valid points row0
+is false
+Lean rejected the mutated template.
+exit=0

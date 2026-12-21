@@ -88,6 +88,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Chemistry: high-girth chemical nut graphs counted at 23 and 24 vertices** (59/13 and 4/2 for girth ≥ 8 / ≥ 9), extending the published census. → [chemical-nut-graphs-high-girth-23-24](research/chemical-nut-graphs-high-girth-23-24/README.md)
 - **Quantum nonlocality: exact algebraic quantum maxima for four of Werner and Wolf's four-party Bell inequalities** (22, 279p, 319, 360). → [werner-wolf-four-party-bell-exact](research/werner-wolf-four-party-bell-exact/README.md)
 - **Quantum error correction: optimal codes of length 99 over local dimension 8 for five dimensions** (distances 4–8). → [quantum-codes-length-99-local-dimension-8](research/quantum-codes-length-99-local-dimension-8/README.md)
+- **Learning theory: the VC dimension of bounded tetrahedra in ℝ³ is exactly 16** (previously 14 ≤ V ≤ 16). → [vc-dimension-bounded-tetrahedra](research/vc-dimension-bounded-tetrahedra/README.md)
+- **Reaction networks: the ten bistable classes of Banaji, Boros and Hofbauer are all of them** (two species, four bimolecular reactions; paper proof). → [bistable-bimolecular-networks-four-reactions](research/bistable-bimolecular-networks-four-reactions/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

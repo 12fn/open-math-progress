@@ -1,0 +1,2 @@
+{"nets": 329, "samples": 987, "resolved_no": 974, "bistable_confirmed": 13, "still_uncertain": 0}
+CONFIRMED nets: ['XBA0MAB0', 'XBA0MABY', 'XBA0MYBA', 'XBAXMAB0', 'XBAXMABY', 'XMA0MABY', 'XMAMBYBA', 'XMAMMBBX', 'XMMBBXBY', 'XMMYBXBY']
