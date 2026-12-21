@@ -1,0 +1,12 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Verify
+Checking Geometry
+Checking G1_2
+'Fullerene.G1_2.result' depends on axioms: [propext, Quot.sound]
+Checking G2_4
+'Fullerene.G2_4.result' depends on axioms: [propext, Quot.sound]
+'Fullerene.core_refutation' depends on axioms: [propext, Quot.sound]
+bound accepted control, rejected corruption
+labels accepted control, rejected corruption
+geometry accepted control, rejected corruption
+EXIT 0

@@ -1,0 +1,36 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Verify
+Checking Geometry
+Checking G1_2
+'Fullerene.G1_2.result' depends on axioms: [propext, Quot.sound]
+Checking G2_4
+'Fullerene.G2_4.result' depends on axioms: [propext, Quot.sound]
+Checking G1_4
+'Fullerene.G1_4.result' depends on axioms: [propext, Quot.sound]
+Checking G2_6
+'Fullerene.G2_6.result' depends on axioms: [propext, Quot.sound]
+Checking G1_5
+'Fullerene.G1_5.result' depends on axioms: [propext, Quot.sound]
+Checking G2_7
+'Fullerene.G2_7.result' depends on axioms: [propext, Quot.sound]
+Checking G3_6
+'Fullerene.G3_6.result' depends on axioms: [propext, Quot.sound]
+Checking Result
+'Fullerene.not_additive' depends on axioms: [propext, Quot.sound]
+'Fullerene.distinct' depends on axioms: [propext, Quot.sound]
+'Fullerene.nonmultiple' depends on axioms: [propext, Quot.sound]
+'Fullerene.figure4' depends on axioms: [propext, Quot.sound]
+Checking G1_6
+'Fullerene.G1_6.result' depends on axioms: [propext, Quot.sound]
+Checking Chunks
+Checking Packed
+'Fullerene.G2_10.packed' depends on axioms: [propext, Quot.sound]
+Checking Portions
+Checking G2_10
+'Fullerene.G2_10.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Infinite
+'Fullerene.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+bound accepted control, rejected corruption
+labels accepted control, rejected corruption
+geometry accepted control, rejected corruption
+402.24 s 5529420 KiB

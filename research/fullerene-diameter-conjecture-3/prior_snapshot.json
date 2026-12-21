@@ -1,0 +1,53 @@
+{
+  "queried_utc": "2026-12-21",
+  "openalex": {
+    "id": "https://openalex.org/W7127057306",
+    "doi": "https://doi.org/10.46793/match.96-2.32325",
+    "title": "Settling the Andova and Škrekovski Conjecture for Spherical Fullerene Graphs Gi,ki",
+    "cited_by_count": 0
+  },
+  "crossref": {
+    "DOI": "10.46793/match.96-2.32325",
+    "is-referenced-by-count": 0
+  },
+  "semantic_scholar": {
+    "paperId": "ed7c892cba43375d7e326632ee5a9c3d9109f66a",
+    "title": "Settling the Andova and Škrekovski Conjecture for Spherical Fullerene Graphs Gi,ki",
+    "citationCount": 0,
+    "citations": []
+  },
+  "opencitations": [],
+  "left_to_solve_fullerene": {
+    "total": 0,
+    "upstream": {
+      "repo": "https://github.com/google-deepmind/formal-conjectures",
+      "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    },
+    "items": []
+  },
+  "mathoverflow_fullerene_diameter": [],
+  "arxiv": [
+    {
+      "query": "arXiv Query: search_query=ti:fullerene AND ti:diameter&id_list=&start=0&max_results=25",
+      "count": 1,
+      "results": [
+        "http://arxiv.org/abs/1604.01934v1"
+      ]
+    },
+    {
+      "query": "arXiv Query: search_query=au:Nicodemos AND au:Ponciano&id_list=&start=0&max_results=50",
+      "count": 0,
+      "results": []
+    },
+    {
+      "query": "arXiv Query: search_query=ti:fullerene AND ti:spherical&id_list=&start=0&max_results=100",
+      "count": 4,
+      "results": [
+        "http://arxiv.org/abs/1812.07878v1",
+        "http://arxiv.org/abs/1608.08540v1",
+        "http://arxiv.org/abs/cond-mat/0002320v1",
+        "http://arxiv.org/abs/1406.3826v1"
+      ]
+    }
+  ]
+}
