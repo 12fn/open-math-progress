@@ -10,7 +10,7 @@ n_k=\#\{M\text{ a submonoid}: S_k\subseteq M\subseteq U_k\},
 n_{15}=296\,674\,841\,799,\qquad n_{16}=160\,648\,537\,149\,776.
 $$
 
-This is a computer-assisted proof. Sections 1–2 give a self-contained argument for the reduction in the paper. Sections 3–5 justify the finite computations. The [replay instructions](RESULT.md) are part of the numerical proof.
+This is a computer-assisted proof. Sections 1–2 give a self-contained argument for the reduction in the paper. Sections 3–5 justify the finite computations. The [replay instructions](README.md#replay) are part of the numerical proof.
 
 ## 1. Types and products
 

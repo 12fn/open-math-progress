@@ -1,6 +1,6 @@
 # A371505 at 15 and 16
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Re-checked on our other machine (a separate AI session, 2026-12-20: own diagram-level brute force for k ≤ 8, own antichain count for k ≤ 16, clean Lean rebuild); not checked by any human.
 
 **Prior work and verification (20 December 2026).** We found no earlier computation of n₁₅ or n₁₆. One 2025 citing work could not be identified, so priority is not fully certain. An independent [Opus referee](audit-opus/AUDIT.md) built the monoid from the definition and brute-forced n_k for k ≤ 7. It checked the closure structure against the paper's Theorem 3.4 for k ≤ 12, and recomputed with a different recurrence: it reproduces k = 1–14, including the published 29,789,119 and 2,525,655,957, and gives exactly the values for k = 15 and 16. Unpublished.
 
