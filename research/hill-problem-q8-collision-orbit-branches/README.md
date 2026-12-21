@@ -4,7 +4,7 @@
 
 **Scope, prior work and verification (21 December 2026).** This is **one case** of part 2 of the conjecture of [Aydin and Batkhin (arXiv:2410.21245, CMDA 2025)](https://arxiv.org/abs/2410.21245): the crossing with p = 1, q = 8 (k = 4, n = 2) on the upper Hill vertical collision orbit. The conjecture is not settled in general. Aydin and Batkhin predicted the branches and their symmetries numerically, and noted that the near-origin family "could not be computed by the Lidov's method". **New here is a rigorous local existence proof of both doubly symmetric families,** with the conjectured locations: one family has both symmetry points near z ≈ a\*, the other has both near the origin. Our reading of the symmetry labels follows the paragraph before their conjecture (ρ1–ρ3, ρ3–ρ1). The conjecture itself prints ρ1–ρ2, which is incompatible with the stated geometry. An independent [Opus referee](audit-opus/AUDIT.md) checked the analytic argument line by line and re-derived every interval tail constant: only the regular transverse system is integrated, so the collision singularity is never touched. Its own Kustaanheimo–Stiefel model reproduces the crossing (h\* ≈ 0.4253432181), the indices, the slope, and both nonlinear families with the claimed locations. The Lean part covers abstract lemmas only, and no explicit amplitude range is given. Unpublished.
 
-**Verdict — proved locally, by computer-assisted proof.** This settles
+**Verdict — proved locally, by computer-assisted proof.** This addresses
 shortlist item 6 (unpublished note)
 for the two vertical symmetry planes. The proof also gives the second,
 near-origin family at this same crossing.
