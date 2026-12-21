@@ -14,8 +14,8 @@ settled for every h. Computer-assisted, in [grind3/](grind3/RESULT.md): explicit
 T_20 (including stored leaf solutions for T_15 and T_16), a uniform export construction for every weight w >= 65,536 with
 a paper proof, and exact-arithmetic checkers for all finite hypotheses (11,991 corruptions rejected). Two independent
 automated referee audits, [audit-opus](grind3/audit-opus/AUDIT.md) and [audit-astra](grind3/audit-astra/AUDIT.md), both return
-SOUND; the two checker weaknesses they found (non-integer data on synthetic input) are fixed. The root case is also
-kernel-checked in Lean 4; the extension to all vertices is not formalised. No human has checked the argument line by line.
+SOUND; the two checker weaknesses they found (non-integer data on synthetic input) are fixed. The whole statement for h ≥ 4
+(root and every non-root vertex) is now kernel-checked in Lean 4 (`lean2/`); see the update above. No human has checked the argument line by line.
 
 **Prior work (audited 19 December 2026).**
 
@@ -67,6 +67,8 @@ Everything else (`cs.py`, `blocks.py`, `game2.py`, `driver.py`, `basegen.py`, `b
 and exploration code that produced the certificates; it is not trusted and not needed to check the proof.
 
 ## Gaps and caveats (be suspicious here)
+
+> **Note (21 December 2026):** this section and the dated updates below are the project log from 18–19 December, kept for the record. Statements there that non-root vertices are "open" or that "nothing is formalised" are superseded by the 20 December update at the top: every vertex for h ≥ 4 is now proved in Lean (`lean2/`).
 
 * Non-root vertices for h >= 7: open. Only an outline of how the same machinery would apply (proof.md, Section 10).
 * The Step Theorem proof was written and checked by its author only, in one day. The correspondence between the
