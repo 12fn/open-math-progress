@@ -1,0 +1,5 @@
+336 exact cap, projection, grid monotonicity tests
+60 shortenings, 45 cuts, 45 strict cut losses, 59 strict collision losses
+1912 array checks in 8 fixed grids, 5 shortcut runs and a full k=1 grid
+1065 splittings for k <= 3 and 3 negative controls
+exit 0

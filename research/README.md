@@ -138,6 +138,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [ordinal-makespan-effective-all-m](ordinal-makespan-effective-all-m/README.md) | Liu–Sidney–van Vliet | scheduling | **Note: effective approximation, all m** |
 | [lattice-488-explicit-stopping-rule](lattice-488-explicit-stopping-rule/README.md) | Zhang; Pavlov | statistical physics | **Explicit exponential bracket** |
 | [hultman-signed-polynomial-algorithm](hultman-signed-polynomial-algorithm/README.md) | Alexeev et al.; Vassilieva | genome rearrangement | **Explicit algorithm (not first route)** |
+| [steiner-cyclic-goodness-exact-formula](steiner-cyclic-goodness-exact-formula/README.md) | Blackburn–Etzion Q5 | design theory | **Solved: exact formula, v ≥ 37** |
+| [prophet-general-laws-effective-scheme](prophet-general-laws-effective-scheme/README.md) | ORdős 59; Jiang–Ma–Zhang | online algorithms | **Effective scheme (modest)** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

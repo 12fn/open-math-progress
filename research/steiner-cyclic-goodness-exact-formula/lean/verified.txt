@@ -1,0 +1,7 @@
+'Cyclic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.CP.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
