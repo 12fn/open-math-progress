@@ -122,7 +122,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [vc-dimension-bounded-tetrahedra](vc-dimension-bounded-tetrahedra/README.md) | Dobkin–Gunopulos; Kalmanovich–Kontorovich | learning theory | **Solved: VC dimension 16** |
 | [bistable-bimolecular-networks-four-reactions](bistable-bimolecular-networks-four-reactions/README.md) | Banaji–Boros–Hofbauer 2024 | reaction networks, biology | **Solved: ten classes complete (paper proof)** |
 | [lattice-488-hard-core-growth-factor](lattice-488-hard-core-growth-factor/README.md) | 4–8–8 lattice tables | statistical physics | **Improved: 23-digit enclosure; tables corrected** |
-| [robinx-b8k2p30-optimum](robinx-b8k2p30-optimum/README.md) | RobinX | sports scheduling, OR | **Solved: optimum 10** |
+| [robinx-b8k2p30-optimum](robinx-b8k2p30-optimum/README.md) | RobinX | sports scheduling, OR | **Solved: optimum 10 (strict SE1 reading)** |
 | [vc-dimension-periodic-boxes-4d](vc-dimension-periodic-boxes-4d/README.md) | Gillibert–Lachmann–Müllner | learning theory | **Improved: VC ≥ 16** |
 | [phylogenetic-universal-host-six-leaves](phylogenetic-universal-host-six-leaves/README.md) | Habib et al. 2024 | phylogenetics, biology | **Solved: n(6) = 19** |
 | [four-colour-entropy-periodic-slab](four-colour-entropy-periodic-slab/README.md) | Shrock–Xu | statistical physics | **Improved: enclosure width 0.0021** |
