@@ -1,6 +1,6 @@
 # Signed genome distance fluctuations
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session: the proof and appendix read in full, distances matching on every matching for n ≤ 6 across the break sizes tested, the appendix checked by exact chi-square up to n = 26, and a Lean rebuild. Not checked by any human.
 
 **Scope, prior work and verification (21 December 2026).** For every fixed k ≥ 2, we derive the limiting law of the k-break distance between a uniformly random signed circular genome and a single reference circle, with any fixed chromosome count. The fluctuations have variance of order log n, with moment convergence. For k ≥ 3 the limits are minima of Gaussian combinations, and for k ≥ 5 they are provably non-Gaussian. **Honest significance:** that non-Gaussianity is tiny. At k = 5 the limit is 0.0025 in Kolmogorov distance from a normal, while finite-n corrections, of order 1/√log n, are much larger even at n = 10¹⁵. So in practice normal approximations are not where they fail.
 
@@ -40,3 +40,5 @@ systemd-run --user --scope -q -p MemoryMax=8G taskset -c 0-3 bash check.sh
 ```
 
 See [CONJECTURES.md](CONJECTURES.md) for evidence and limitations.
+
+**Note on convergence speed.** For chromosome counts h = 2 and 3, the asymptotic in (16) sets in very slowly: 8n²·χ² is only 0.24 and 0.04 at n = 26, against 1.10 for h = 1. Convergence there is logarithmic.

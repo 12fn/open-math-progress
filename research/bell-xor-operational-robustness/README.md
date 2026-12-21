@@ -1,6 +1,6 @@
 # Operational robustness of binary XOR self-tests
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session: the proof read in full (Miller–Shi Proposition 2 taken as cited), all 15 orbits confirmed with two maximisers and the stated Hessian ranks, and the orbit-383 radius formula and §5 estimates holding numerically. Not checked by any human.
 
 **Scope, prior work and significance (21 December 2026).** For every real binary XOR game satisfying conditions A and B of [Miller and Shi (arXiv:1207.1819)](https://arxiv.org/abs/1207.1819), the operational self-testing error behaves like c·ε^α as the score loss ε → 0, with α rational in (0, 1/2]. That error is measured on the state and all single-observable actions, after one product isometry and with a common junk state, and the constants are uniform in the device dimension. A nonsingular score Hessian gives α = 1/2, and singularity forces α ≤ 1/4.
 

@@ -1,6 +1,6 @@
 # Mixed rational powers in polynomial external fields
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session: the main proof read in full (the scaling proof was not read), its own random-start counts plus exact resultant counts matching the formula on all 48 instances, and a Lean rebuild. Not checked by any human.
 
 **Scope, prior work and significance (21 December 2026).** We count the complex solution scheme exactly, multiplicities included, for n point masses with mixed rational power laws e_i = p_i/q_i > 1 in a polynomial external field of degree d. The length is Q[d² + E² − Σ(e_i − 1)² + Σ e_i(l_i + h_i)], with Q = Πq_i and E = Σe_i. This generalises our [rational power-law count](../equilibria-rational-power-laws-count/README.md), which is the d = 1 case.
 

@@ -1,6 +1,6 @@
 # Sharp large-capacity loss against the realized prophet
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session: the proof read in full (given the one-Poisson theorem), both fine certificate rows recomputed with its own kernel, and its own estimate c* ≈ 0.64807. Not checked by any human.
 
 **Scope, prior work and verification (21 December 2026).** For weighted-Bernoulli offers in known fixed order, which by our [all-k extremality result](../prophet-ordos59-known-order/README.md) gives the general constant in that reading, we prove ρ_k = 1 − c*/√k + O(k^{−3/4}(log k)^{3/4}), where c* is the value of an explicit Brownian optimal-stopping problem, certified as 0.648014 < c* < 0.648348.
 
