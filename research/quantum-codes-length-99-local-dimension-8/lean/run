@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+: "${FC:?set FC to the formal-conjectures directory}"
+export ELAN_TOOLCHAIN="$(cat "$FC/lean-toolchain")"
+export LEAN_PATH=.
+for dir in "$FC"/.lake/packages/*/.lake/build/lib/lean; do
+    LEAN_PATH="$LEAN_PATH:$dir"
+done
+export LEAN_NUM_THREADS=2
+if [ "$#" -gt 0 ]; then exec lean "$@"; fi
+for mod in Field128 Certificate Pairing Space Distance Flag Upper Result; do
+    echo "Checking $mod"
+    lean -o "$mod.olean" "$mod.lean"
+done

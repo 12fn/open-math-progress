@@ -86,6 +86,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Genome rearrangement: four generalized Hultman number tables (OEIS A264614–A264617) extended through 64 genes.** → [oeis-hultman-tables-a264614-a264617](research/oeis-hultman-tables-a264614-a264617/README.md)
 - **Quantum entanglement: the exact tensor rank of the nine-qubit cycle graph state is 24.** → [nine-qubit-cycle-graph-state-rank](research/nine-qubit-cycle-graph-state-rank/README.md)
 - **Chemistry: high-girth chemical nut graphs counted at 23 and 24 vertices** (59/13 and 4/2 for girth ≥ 8 / ≥ 9), extending the published census. → [chemical-nut-graphs-high-girth-23-24](research/chemical-nut-graphs-high-girth-23-24/README.md)
+- **Quantum nonlocality: exact algebraic quantum maxima for four of Werner and Wolf's four-party Bell inequalities** (22, 279p, 319, 360). → [werner-wolf-four-party-bell-exact](research/werner-wolf-four-party-bell-exact/README.md)
+- **Quantum error correction: optimal codes of length 99 over local dimension 8 for five dimensions** (distances 4–8). → [quantum-codes-length-99-local-dimension-8](research/quantum-codes-length-99-local-dimension-8/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 
