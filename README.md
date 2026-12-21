@@ -99,6 +99,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Learning theory: the Leboeuf–LeBlanc–Marchand conjecture on the growth function of decision stumps is true** for every number of examples and features (Lean-checked exact maxima). → [decision-stump-growth-function](research/decision-stump-growth-function/README.md)
 - **Prophet inequalities: an explicit sharp formula for every capacity k on weighted Bernoulli lists** (ORdős 59, weighted case; k = 2 matches Jiang–Ma–Zhang's bound). → [prophet-all-capacities-weighted-bernoulli](research/prophet-all-capacities-weighted-bernoulli/README.md)
 - **Celestial mechanics: an infinite family of certified resonant orbit branches in Hill's problem** (every multiple of four q ≥ 396). → [hill-problem-resonances-all-q4n](research/hill-problem-resonances-all-q4n/README.md)
+- **Quantum entanglement: the Nöller–Gühne–Gachechiladze conjecture for X-stabilized hypergraph states, proved for 9-uniform states** (Lean), with a paper proof for every larger case. → [hypergraph-states-x-stabilized-conjecture](research/hypergraph-states-x-stabilized-conjecture/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

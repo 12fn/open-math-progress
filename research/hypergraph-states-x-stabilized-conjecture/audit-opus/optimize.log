@@ -1,0 +1,6 @@
+N=24: general-product best=0.387866619766 symmetric-scan best=0.906860351563 closed form 1/2+Delta=0.906860351562 source cap 1/2+lam=0.913311552636
+   best theta spread (mod pi): [1.118 1.555]
+N=40: general-product best=0.000002218499 symmetric-scan best=0.800479387864 closed form 1/2+Delta=0.800479387864 source cap 1/2+lam=0.800816062100
+   best theta spread (mod pi): [0.01  1.415]
+N=56: general-product best=0.000000000761 symmetric-scan best=0.720406116408 closed form 1/2+Delta=0.720406116408 source cap 1/2+lam=0.720423685610
+   best theta spread (mod pi): [0.012 1.561]

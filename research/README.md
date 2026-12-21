@@ -130,6 +130,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [decision-stump-growth-function](decision-stump-growth-function/README.md) | Leboeuf–LeBlanc–Marchand 2022 | learning theory | **Conjecture proved (all m, ℓ)** |
 | [prophet-all-capacities-weighted-bernoulli](prophet-all-capacities-weighted-bernoulli/README.md) | ORdős 59; Jiang–Ma–Zhang | online algorithms | **Solved for weighted Bernoulli, all k** |
 | [hill-problem-resonances-all-q4n](hill-problem-resonances-all-q4n/README.md) | Aydin–Batkhin 2025 | celestial mechanics | **Proved: infinite family q ≥ 396** |
+| [hypergraph-states-x-stabilized-conjecture](hypergraph-states-x-stabilized-conjecture/README.md) | Nöller–Gühne–Gachechiladze | quantum information | **Conjecture proved (r = 4 Lean; r ≥ 4 paper)** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

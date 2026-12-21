@@ -1,0 +1,23 @@
+Krawtchouk PASS, 44 states, 9740 coefficients
+checks/check.py endpoint REJECT coefficient 24 0
+checks/check.py odd REJECT coefficient 24 1
+checks/check.py interior REJECT coefficient 24 2
+checks/check.py winning value REJECT coefficient 24 24
+checks/check.py wrong optimizer REJECT winner
+checks/check.py wrong length REJECT index
+checks/check.py missing case REJECT coverage
+checks/check.py duplicate case REJECT coverage
+Cyclotomic PASS, 44 states, 9740 coefficients
+checks/spectral.py endpoint REJECT spectrum or index 24
+checks/spectral.py odd REJECT spectrum or index 24
+checks/spectral.py interior REJECT spectrum or index 24
+checks/spectral.py winning value REJECT spectrum or index 24
+checks/spectral.py wrong optimizer REJECT spectrum or index 24
+checks/spectral.py wrong length REJECT spectrum or index 24
+checks/spectral.py missing case REJECT spectrum or index 24
+checks/spectral.py duplicate case REJECT spectrum or index 40
+
+real	0m5.021s
+user	0m4.906s
+sys	0m0.103s
+exit 0
