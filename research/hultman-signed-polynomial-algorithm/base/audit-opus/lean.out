@@ -1,0 +1,8 @@
+'Hultman.distance3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hultman.distance4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hultman.capacity' does not depend on any axioms
+'Hultman.checked' does not depend on any axioms
+
+real	0m49.769s
+user	0m37.965s
+sys	0m11.783s

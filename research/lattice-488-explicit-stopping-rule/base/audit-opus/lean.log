@@ -1,0 +1,18 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'SquareOctagon.column1' does not depend on any axioms
+'SquareOctagon.column2' does not depend on any axioms
+'SquareOctagon.column3' does not depend on any axioms
+'SquareOctagon.column4' does not depend on any axioms
+'SquareOctagon.column5' does not depend on any axioms
+'SquareOctagon.column6' does not depend on any axioms
+'SquareOctagon.column7' does not depend on any axioms
+'SquareOctagon.column8' does not depend on any axioms
+'SquareOctagon.column9' does not depend on any axioms
+'SquareOctagon.lowInt' depends on axioms: [propext]
+'SquareOctagon.highInt' depends on axioms: [propext]
+'SquareOctagon.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareOctagon.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m40.778s
+user	0m37.546s
+sys	0m4.114s

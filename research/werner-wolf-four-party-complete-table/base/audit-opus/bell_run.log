@@ -1,0 +1,52 @@
+===== row 22 (paper 1.932, orbit 2048) =====
+ orbit size 2048 min 22 perm-inv element: False
+ 16*beta = [10, -2, -2, 2, -2, 2, 2, 6, -6, -2, -2, 2, -2, 2, 2, 6]
+ classical bound 1.0
+ B&B: global max|P|^2 <= 3.734280254503; attained 3.734280244503; max|P| = 1.932428587168 (5159936 box evals)
+ g irreducible over Q: True ; g(X^2) irreducible: True
+ positive real roots of g(X^2): [1.23791897938541, 1.43354599987322, 1.93242858716762]
+ roots within 5e-13 of center: 1
+ closed form M = 1.93242858716762465515615641306 ; |M - sqrt(bnb)| = 2.92e-16; rounds to 1.932
+ 50-digit local max M = 1.93242858716762465515615641306112337048824243
+ |M50 - closed| = 2.6729e-51
+ GHZ strategy <B> = 1.93242858716762465515615641306112337048824243 (imag 3.38e-52)
+ g(M^2) at 50 digits = 0.0
+===== row 279 (paper 2.556, orbit 512) =====
+ orbit size 512 min 279 perm-inv element: True
+ 16*beta = [6, -6, -6, -2, -6, -2, -2, 2, -6, -2, -2, 2, -2, 2, 2, 6]
+ classical bound 1.0
+ B&B: global max|P|^2 <= 6.531972657422; attained 6.531972647422; max|P| = 2.555772416985 (3188736 box evals)
+ g irreducible over Q: True ; g(X^2) irreducible: True
+ positive real roots of g(X^2): [2.55577241698509]
+ roots within 5e-13 of center: 1
+ closed form M = 2.55577241698508990342139722064 ; |M - sqrt(bnb)| = 6.98e-16; rounds to 2.556
+ 50-digit local max M = 2.55577241698508990342139722064222573466111875
+ |M50 - closed| = 5.9216e-56
+ GHZ strategy <B> = 2.55577241698508990342139722064222573466111875 (imag -5.29e-52)
+ g(M^2) at 50 digits = -3.4211e-49
+===== row 319 (paper 2.139, orbit 2048) =====
+ orbit size 2048 min 319 perm-inv element: False
+ 16*beta = [2, -2, -6, -2, -6, -2, 2, -2, -10, 2, -2, 2, -2, 2, 6, 2]
+ classical bound 1.0
+ B&B: global max|P|^2 <= 4.574862685846; attained 4.574862675846; max|P| = 2.138892862171 (3981312 box evals)
+ g irreducible over Q: True ; g(X^2) irreducible: True
+ positive real roots of g(X^2): [1.60114339243056, 2.13889286217094]
+ roots within 5e-13 of center: 1
+ closed form M = 2.13889286217093516465247696718 ; |M - sqrt(bnb)| = 6.88e-16; rounds to 2.139
+ 50-digit local max M = 2.13889286217093516465247696718335821975918748
+ |M50 - closed| = 2.4672e-55
+ GHZ strategy <B> = 2.13889286217093516465247696718335821975918748 (imag 1.01e-53)
+ g(M^2) at 50 digits = -3.5032e-46
+===== row 360 (paper 2.326, orbit 1024) =====
+ orbit size 1024 min 360 perm-inv element: False
+ 16*beta = [8, 0, 0, 0, 0, 0, 0, -8, -4, 4, 4, 4, 4, 4, 4, -4]
+ classical bound 1.0
+ B&B: global max|P|^2 <= 5.408698209842; attained 5.408698199842; max|P| = 2.325660809285 (3965952 box evals)
+ g irreducible over Q: True ; g(X^2) irreducible: True
+ positive real roots of g(X^2): [0.264039188920377, 1.45656620408141, 2.32566080928457]
+ roots within 5e-13 of center: 1
+ closed form M = 2.3256608092845678526424997762 ; |M - sqrt(bnb)| = 3.75e-16; rounds to 2.326
+ 50-digit local max M = 2.32566080928456785264249977619501793007985669
+ |M50 - closed| = 5.3454e-51
+ GHZ strategy <B> = 2.32566080928456785264249977619501793007985669 (imag -1.59e-52)
+ g(M^2) at 50 digits = 2.7369e-48

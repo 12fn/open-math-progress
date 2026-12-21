@@ -134,6 +134,10 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [steiner-cyclic-goodness-limit-5-18](steiner-cyclic-goodness-limit-5-18/README.md) | Blackburn–Etzion Question 5 | design theory | **Solved: limit 5/18** |
 | [hypergraph-states-y-stabilized-asymptotics](hypergraph-states-y-stabilized-asymptotics/README.md) | Nöller–Gühne–Gachechiladze; Friedland–Wang | quantum information | **Proved: sharp asymptotics, r ≥ 4** |
 | [planar-point-mass-equilibria-complex-count](planar-point-mass-equilibria-complex-count/README.md) | Arustamyan et al.; Chandler | algebraic geometry, celestial mechanics | **Proved: exact count, all n** |
+| [werner-wolf-four-party-complete-table](werner-wolf-four-party-complete-table/README.md) | Werner–Wolf 2001 | quantum nonlocality | **Solved: all 39 rows exact** |
+| [ordinal-makespan-effective-all-m](ordinal-makespan-effective-all-m/README.md) | Liu–Sidney–van Vliet | scheduling | **Note: effective approximation, all m** |
+| [lattice-488-explicit-stopping-rule](lattice-488-explicit-stopping-rule/README.md) | Zhang; Pavlov | statistical physics | **Explicit exponential bracket** |
+| [hultman-signed-polynomial-algorithm](hultman-signed-polynomial-algorithm/README.md) | Alexeev et al.; Vassilieva | genome rearrangement | **Explicit algorithm (not first route)** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

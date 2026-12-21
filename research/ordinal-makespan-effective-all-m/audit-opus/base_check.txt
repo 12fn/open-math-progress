@@ -1,0 +1,13 @@
+brute R 4 5 1 <= base 49/34 True 2s
+brute R 4 6 4/3 <= base 49/34 True 4s
+brute R 4 7 4/3 <= base 49/34 True 11s
+brute R 4 8 4/3 <= base 49/34 True 23s
+grind B 4 4 11/8 1.375 <= base 49/34 True 0s
+grind B 4 5 10/7 1.4285714285714286 <= base 49/34 True 0s
+grind B 4 6 10/7 1.4285714285714286 <= base 49/34 True 0s
+brute R 5 6 1 <= base 73/50 True 4s
+brute R 5 7 4/3 <= base 73/50 True 17s
+grind B 5 5 125/89 1.404494382022472 <= base 73/50 True 0s
+grind B 5 6 155/107 1.4485981308411215 <= base 73/50 True 0s
+grind B 5 7 155/107 1.4485981308411215 <= base 73/50 True 0s
+EXIT 0

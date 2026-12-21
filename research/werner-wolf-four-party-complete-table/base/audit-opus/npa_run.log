@@ -1,0 +1,16 @@
+row  22 level 1+AB      size  33 CLARABEL: SDP bound 1.9324284701  closed 1.9324285872  diff -1.17e-07
+row  22 level 1+AB      size  33 SCS     : SDP bound 1.9324285872  closed 1.9324285872  diff -4.43e-12
+row  22 level 1+AB+ABC  size  65 CLARABEL: SDP bound 1.9324279788  closed 1.9324285872  diff -6.08e-07
+row  22 level 1+AB+ABC  size  65 SCS     : SDP bound 1.9324285872  closed 1.9324285872  diff -7.75e-13
+row 279 level 1+AB      size  33 CLARABEL: SDP bound 2.5557723790  closed 2.5557724170  diff -3.80e-08
+row 279 level 1+AB      size  33 SCS     : SDP bound 2.5557724170  closed 2.5557724170  diff +2.01e-13
+row 279 level 1+AB+ABC  size  65 CLARABEL: SDP bound 2.5557721730  closed 2.5557724170  diff -2.44e-07
+row 279 level 1+AB+ABC  size  65 SCS     : SDP bound 2.5557724170  closed 2.5557724170  diff +2.13e-12
+row 319 level 1+AB      size  33 CLARABEL: SDP bound 2.1388928084  closed 2.1388928622  diff -5.38e-08
+row 319 level 1+AB      size  33 SCS     : SDP bound 2.1388928597  closed 2.1388928622  diff -2.46e-09
+row 319 level 1+AB+ABC  size  65 CLARABEL: SDP bound 2.1388926144  closed 2.1388928622  diff -2.48e-07
+row 319 level 1+AB+ABC  size  65 SCS     : SDP bound 2.1388928622  closed 2.1388928622  diff +7.26e-13
+row 360 level 1+AB      size  33 CLARABEL: SDP bound 2.3256607731  closed 2.3256608093  diff -3.62e-08
+row 360 level 1+AB      size  33 SCS     : SDP bound 2.3256608093  closed 2.3256608093  diff -3.12e-13
+row 360 level 1+AB+ABC  size  65 CLARABEL: SDP bound 2.3256607175  closed 2.3256608093  diff -9.18e-08
+row 360 level 1+AB+ABC  size  65 SCS     : SDP bound 2.3256608093  closed 2.3256608093  diff +3.00e-12

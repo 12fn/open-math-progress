@@ -1,0 +1,8 @@
+Stopping widths checked.
+Triple cover and interior-row checks passed.
+Graph, trace and all deletion ratios checked for activity 0.
+Graph, trace and all deletion ratios checked for activity 1.
+Graph, trace and all deletion ratios checked for activity 3/2.
+Graph, trace and all deletion ratios checked for activity 4.
+run-lean.sh: line 9: exec: lean: not found
+EXIT 127

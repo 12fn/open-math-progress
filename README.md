@@ -103,6 +103,10 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Design theory: Blackburn and Etzion's Question 5 answered: cyclic Steiner triple sequencings have limiting density 5/18** (Lean). → [steiner-cyclic-goodness-limit-5-18](research/steiner-cyclic-goodness-limit-5-18/README.md)
 - **Quantum entanglement: the Y-stabilized analogue of the Nöller–Gühne–Gachechiladze bound, proved strictly with sharp asymptotics,** every r ≥ 4. → [hypergraph-states-y-stabilized-asymptotics](research/hypergraph-states-y-stabilized-asymptotics/README.md)
 - **Celestial mechanics and algebraic geometry: the exact number of complex equilibria of a test mass among n point masses with a central force is 2^{n−2}(9n² − n + 4)**, for every n and every configuration. → [planar-point-mass-equilibria-complex-count](research/planar-point-mass-equilibria-complex-count/README.md)
+- **Quantum nonlocality: exact quantum maxima for all 39 of Werner and Wolf's four-party correlation Bell inequalities** (14 distinct values; all agree with their printed table). → [werner-wolf-four-party-complete-table](research/werner-wolf-four-party-complete-table/README.md)
+- **Ordinal scheduling: the optimal ratio is effectively approximable for every number of machines** (short note). → [ordinal-makespan-effective-all-m](research/ordinal-makespan-effective-all-m/README.md)
+- **Statistical physics: an explicit exponential stopping rule for the 4–8–8 hard-core pressure, for all activities up to 4.** → [lattice-488-explicit-stopping-rule](research/lattice-488-explicit-stopping-rule/README.md)
+- **Genome rearrangement: an explicit polynomial-time algorithm for signed Hultman joint statistics** (a polynomial route was already implicit in prior work). → [hultman-signed-polynomial-algorithm](research/hultman-signed-polynomial-algorithm/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 
