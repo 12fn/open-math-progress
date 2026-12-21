@@ -1,0 +1,3 @@
+k=2 Poisson min 0.626901281247150; best of 32 perturbed rich local searches 0.626901281247150; diff +0.000e+00
+k=3 Poisson min 0.685235373087373; best of 36 perturbed rich local searches 0.685235373087373; diff +0.000e+00
+k=4 Poisson min 0.721574382284182; best of 42 perturbed rich local searches 0.721574382284183; diff +1.110e-16

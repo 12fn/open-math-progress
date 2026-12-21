@@ -1,0 +1,11 @@
+'ProphetPoisson.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProphetPoisson.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProphetPoisson.prefix_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProphetPoisson.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProphetPoisson.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProphetPoisson.trial_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProphetPoisson.final_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m2.273s
+user	0m2.658s
+sys	0m0.445s

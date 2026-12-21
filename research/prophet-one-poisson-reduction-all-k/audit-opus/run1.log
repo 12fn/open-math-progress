@@ -1,0 +1,25 @@
+k=2 T-formula vs base-formula max diff on 200 random laws: 2.22e-16
+k=2 POISSON min 0.626901281247150 at mu=[1.23076147] cum=[1.23076147]; best on boundary faces 0.666666666667
+Traceback (most recent call last):
+  File "./audit-opus/ratio.py", line 123, in <module>
+    vr, xr = best(fr, (k - 1) * (n + 1), 25 if k < 5 else 12, rng, scale=3.0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./audit-opus/ratio.py", line 89, in best
+    r = minimize(f, x0, method='Nelder-Mead',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./audit-opus/venv/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 772, in minimize
+    res = _minimize_neldermead(fun, x0, args, callback, bounds=bounds,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./audit-opus/venv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 877, in _minimize_neldermead
+    fxr = func(xr)
+          ^^^^^^^^
+  File "./audit-opus/venv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 561, in function_wrapper
+    fx = function(np.copy(x), *(wrapper_args + args))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./audit-opus/ratio.py", line 122, in <lambda>
+    fr = lambda z: ratio(rich_laws(z, k, n), k)
+                         ^^^^^^^^^^^^^^^^^^
+  File "./audit-opus/ratio.py", line 73, in rich_laws
+    p = 1 / (1 + math.exp(-q))
+                 ^^^^^^^^^^^^
+OverflowError: math range error

@@ -1,0 +1,5 @@
+k=3 T-formula vs base-formula max diff on 200 random laws: 0.00e+00
+k=3 POISSON min 0.685235373087373 at mu=[1.15060308 1.34646997] cum=[1.15060308 2.49707305]; best on boundary faces 0.695324101778
+k=3 RICH (Pois + 4 Bernoullis/block) min 0.685235373087373  diff vs Pois +1.110e-16
+k=3 FREE capped laws min 0.614356776939084  diff vs Pois -7.088e-02
+   free minimizer laws: [[0.542573, 0.0, 0.0, 0.457427], [0.045083, 0.000689, 0.086456, 0.867773]]

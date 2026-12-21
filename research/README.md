@@ -141,6 +141,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [steiner-cyclic-goodness-exact-formula](steiner-cyclic-goodness-exact-formula/README.md) | Blackburn–Etzion Q5 | design theory | **Solved: exact formula, v ≥ 37** |
 | [prophet-general-laws-effective-scheme](prophet-general-laws-effective-scheme/README.md) | ORdős 59; Jiang–Ma–Zhang | online algorithms | **Effective scheme (modest)** |
 | [four-party-bell-self-testing-classification](four-party-bell-self-testing-classification/README.md) | Werner–Wolf; Miller–Shi | quantum nonlocality | **Solved: full self-testing classification** |
+| [prophet-one-poisson-reduction-all-k](prophet-one-poisson-reduction-all-k/README.md) | ORdős 59; Chawla–Devanur–Lykouris | online algorithms | **Proved: one-Poisson reduction, all k** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
