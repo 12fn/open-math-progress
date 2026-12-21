@@ -1,0 +1,8 @@
+Checking Tree
+Checking Obstruction
+Checking Result
+'Eriksson.substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eriksson.nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eriksson.everyDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fiber
+'Eriksson.twoMonomials' depends on axioms: [propext, Classical.choice, Quot.sound]

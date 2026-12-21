@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export TMPDIR="$PWD"
+export FC="${FC:-$HOME/lean/formal-conjectures}"
+./run --version
+tmp=$(mktemp)
+trap 'unlink "$tmp"' EXIT
+python3 -I -B encode.py "$tmp"
+cmp "$tmp" Data.lean
+files=(Verify Data Graph Birth Death Caps Model Pair Rules Local Complete Sound Main Quant Interval)
+for f in "${files[@]}"; do if [[ -f "$f.olean" ]]; then unlink "$f.olean"; fi; done
+for f in "${files[@]}"; do
+    echo "Checking $f"
+    ./run -o "$f.olean" "$f.lean" | tee "$tmp"
+    if [[ "$f" = Main || "$f" = Interval ]]; then
+        grep -Fq 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$tmp"
+    fi
+done

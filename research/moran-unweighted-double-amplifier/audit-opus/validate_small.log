@@ -1,0 +1,21 @@
+K5        n= 5 Bd  pair=0.400000000000  brute_fd=0.400000000000  err=5.6e-15  rho(1)=0.200000
+K5        n= 5 dB  pair=0.300000000000  brute_fd=0.300000000000  err=3.4e-13  rho(1)=0.200000
+star6     n= 6 Bd  pair=0.587606837607  brute_fd=0.587606837601  err=6.3e-12  rho(1)=0.166667
+star6     n= 6 dB  pair=0.111111111111  brute_fd=0.111111111111  err=1.1e-13  rho(1)=0.166667
+path7     n= 7 Bd  pair=0.470172648943  brute_fd=0.470172648939  err=4.3e-12  rho(1)=0.142857
+path7     n= 7 dB  pair=0.309539842873  brute_fd=0.309539842874  err=5.5e-13  rho(1)=0.142857
+cycle7    n= 7 Bd  pair=0.428571428571  brute_fd=0.428571428569  err=2.4e-12  rho(1)=0.142857
+cycle7    n= 7 dB  pair=0.357142857143  brute_fd=0.357142857143  err=3.6e-13  rho(1)=0.142857
+lollipop  n= 7 Bd  pair=0.430218243614  brute_fd=0.430218243613  err=9.6e-13  rho(1)=0.142857
+lollipop  n= 7 dB  pair=0.298366022797  brute_fd=0.298366022797  err=1.9e-13  rho(1)=0.142857
+mini_l1   n=10 Bd  pair=0.478115960648  brute_fd=0.478115960638  err=1.0e-11  rho(1)=0.100000
+mini_l1   n=10 dB  pair=0.355443772376  brute_fd=0.355443772373  err=3.6e-12  rho(1)=0.100000
+rand8_0   n= 8 Bd  pair=0.495718820465  brute_fd=0.495718820458  err=7.1e-12  rho(1)=0.125000
+rand8_0   n= 8 dB  pair=0.274718777642  brute_fd=0.274718777642  err=3.2e-13  rho(1)=0.125000
+rand8_1   n= 8 Bd  pair=0.497794402583  brute_fd=0.497794402577  err=6.3e-12  rho(1)=0.125000
+rand8_1   n= 8 dB  pair=0.265983021194  brute_fd=0.265983021194  err=3.2e-14  rho(1)=0.125000
+rand8_2   n= 8 Bd  pair=0.477631570507  brute_fd=0.477631570501  err=6.0e-12  rho(1)=0.125000
+rand8_2   n= 8 dB  pair=0.292279630115  brute_fd=0.292279630114  err=4.2e-13  rho(1)=0.125000
+rand8_3   n= 8 Bd  pair=0.463522012535  brute_fd=0.463522012530  err=5.0e-12  rho(1)=0.125000
+rand8_3   n= 8 dB  pair=0.310346110243  brute_fd=0.310346110242  err=6.1e-13  rho(1)=0.125000
+worst abs err 1.0245582160450795e-11

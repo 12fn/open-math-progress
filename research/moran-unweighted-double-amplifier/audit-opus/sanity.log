@@ -1,0 +1,21 @@
+s = 1.0e-6
+  Bd: rho_K exact = 0.007812996103919906   (K upper bnd 0.007812996125502032)
+       rho_G in [0.007812996626780572, 0.007812996690965057] (est.)  rigorous rho_G >= 0.007812996625705369
+       rigorous margin rho_G - rho_K >= 5.21785e-10;  est. advantage in [5.22861e-10, 5.87045e-10];  1st-order s*adv = 5.65369e-10
+  dB: rho_K exact = 0.007812992197507797   (K upper bnd 0.007812992219002016)
+       rho_G in [0.007812992351178575, 0.007812992413862974] (est.)  rigorous rho_G >= 0.007812992349319359
+       rigorous margin rho_G - rho_K >= 1.51812e-10;  est. advantage in [1.53671e-10, 2.16355e-10];  1st-order s*adv = 1.95265e-10
+s = 1.0e-7
+  Bd: rho_K exact = 0.007812549609476699   (K upper bnd 0.007812549609692502)
+       rho_G in [0.007812549665588503, 0.007812549666230349] (est.)  rigorous rho_G >= 0.007812549665520474
+       rigorous margin rho_G - rho_K >= 5.60438e-11;  est. advantage in [5.61118e-11, 5.67536e-11];  1st-order s*adv = 5.65369e-11
+  dB: rho_K exact = 0.007812549218850078   (K upper bnd 0.007812549219065002)
+       rho_G in [0.007812549237960615, 0.007812549238587459] (est.)  rigorous rho_G >= 0.007812549237856472
+       rigorous margin rho_G - rho_K >= 1.90064e-11;  est. advantage in [1.91105e-11, 1.97374e-11];  1st-order s*adv = 1.95265e-11
+s = 3.0303e-6
+  Bd: rho_K exact = 0.00781400340778122   (K upper bnd 0.007814003606002376)
+       rho_G in [0.00781400473071689, 0.007814005320104927] (est.)  rigorous rho_G >= 0.007814004724760094
+       rigorous margin rho_G - rho_K >= 1.31698e-9;  est. advantage in [1.32294e-9, 1.91232e-9];  1st-order s*adv = 1.71324e-9
+  dB: rho_K exact = 0.007813991569171407   (K upper bnd 0.007813991766585035)
+       rho_G in [0.007813991778972982, 0.007813992354586154] (est.)  rigorous rho_G >= 0.007813991767750736
+       rigorous margin rho_G - rho_K >= 1.98579e-10;  est. advantage in [2.09802e-10, 7.85415e-10];  1st-order s*adv = 5.91712e-10

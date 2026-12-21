@@ -1,0 +1,3 @@
+connected graphs n=3..7 checked: 994  simultaneous weak-selection amplifiers: 0
+best min(advBd, advdB): (np.float64(1.4432899320127035e-15), 6, np.float64(1.5543122344752192e-15), np.float64(1.4432899320127035e-15), [(0, 1), (0, 2), (0, 4), (0, 5), (1, 2), (1, 3), (1, 5), (2, 3), (2, 4), (3, 4), (3, 5), (4, 5)])
+random sparse n=8..16: 1084 hits: 0 best: (np.float64(-0.020385804492175974), 8, np.float64(0.011569342867574828), np.float64(-0.020385804492175974))

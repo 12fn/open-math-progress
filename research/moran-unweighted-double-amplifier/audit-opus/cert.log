@@ -1,0 +1,8 @@
+Bd: e range [39,61] (all >0: True); row bound needed 64.1163 <= 65: True
+    m=0.496658482665  b=0.496093750000  m-b=5.647327e-04
+    certified radius s*=8.751701e-06 = 1/114263; with actual row bound 1/113487
+    margin at s=1/330000: 467840444705813/1267200000000000000 (3.6919e-04)
+dB: e range [42,60] (all >0: True); row bound needed 63.1542 <= 65: True
+    m=0.492381814414  b=0.492187500000  m-b=1.943144e-04
+    certified radius s*=3.036314e-06 = 1/329347; with actual row bound 1/324671
+    margin at s=1/330000: 11909805199/30960000000000000 (3.8468e-07)

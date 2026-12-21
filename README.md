@@ -125,6 +125,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Design theory: the exact cost of prescribed cyclic symmetry in Steiner sequencings, one in exactly three residue cases** (short note). → [steiner-cyclic-goodness-prescribed-shift](research/steiner-cyclic-goodness-prescribed-shift/README.md)
 - **Celestial mechanics: the complete stability diagram of Hill's vertical collision orbit, with exactly 23 exceptional heights, computer-assisted.** This includes a return to real multipliers near 2.9277, contrary to an earlier extrapolation; five of the events were bracketed before by Belbruno–Frauenfelder–van Koert. → [hill-problem-exceptional-heights](research/hill-problem-exceptional-heights/README.md)
 - **Design theory: Blackburn–Etzion Question 4 answered. The linear Steiner sequencing density lim L(v)/v exists and lies in (0.29439, 0.29448),** with an unconditional upper bound and a lower bound via Keevash's decomposition theorem. → [steiner-linear-density-question-4](research/steiner-linear-density-question-4/README.md)
+- **Phylogenetics: a 13-vertex binary tree refuting Eriksson's quadratic conjectures, and unbounded generator degrees within full binary trees** (note; the conjectures were first disproved by Vu-Le). → [eriksson-binary-trees-smaller-counterexample](research/eriksson-binary-trees-smaller-counterexample/README.md)
+- **Evolutionary biology: an unweighted graph that amplifies selection under both Moran update rules near neutrality** (small first example; weighted versions are due to Svoboda et al.). → [moran-unweighted-double-amplifier](research/moran-unweighted-double-amplifier/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

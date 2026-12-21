@@ -1,0 +1,7 @@
+graph {'n': 128, 'm': 129, 'connected': True, 'maxdeg': 3, 'degree_hist': {1: 1, 2: 124, 3: 3}, 'selfloops': 0, 'nodes_ok': True}
+same as check.py graph: True
+internal per arm: 60 60
+Bd: rho'_G=0.496659119070417 rho'_K=0.496093750014315 closed=0.496093750000000 adv=5.653691e-04  (170s)
+   min c 0.001737247733069627  (nonneg expected)
+dB: rho'_G=0.492382764970679 rho'_K=0.492187500014200 closed=0.492187500000000 adv=1.952650e-04  (170s)
+   min c 0.0008767679138761784  (nonneg expected)
