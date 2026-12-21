@@ -1,0 +1,27 @@
+seed  maps  distinct images
+    0  3840     16
+   15   384     24
+   60   256     32
+  857   320     40
+    3    48      8
+  301    20     10
+   25    16      4
+   27    16      4
+  281    16      4
+    1   240      2
+   14    24      2
+  129    96      2
+  300    16      2
+  831   384      8
+  854   256      4
+ 1102    16      2
+ 2177    24      2
+   23    96      2
+ 4110    48      2
+59520   240      2
+ 6014  3840      2
+10196 signed maps checked at all five choices of auxiliary slot.
+
+real	0m1.706s
+user	0m1.677s
+sys	0m0.015s

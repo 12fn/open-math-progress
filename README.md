@@ -109,6 +109,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Genome rearrangement: an explicit polynomial-time algorithm for signed Hultman joint statistics** (a polynomial route was already implicit in prior work). → [hultman-signed-polynomial-algorithm](research/hultman-signed-polynomial-algorithm/README.md)
 - **Design theory: the exact cyclic goodness of Steiner triple systems, L_c(v) = ⌊(5v+19)/18⌋ for every admissible v ≥ 7** (Lean for v ≥ 37; computer check for smaller v). → [steiner-cyclic-goodness-exact-formula](research/steiner-cyclic-goodness-exact-formula/README.md)
 - **Prophet inequalities: an effective approximation scheme for the k-unit constant under arbitrary laws** (modest; builds on Jiang–Ma–Zhang). → [prophet-general-laws-effective-scheme](research/prophet-general-laws-effective-scheme/README.md)
+- **Quantum: a complete self-testing classification of all 39 four-party Werner–Wolf Bell inequalities** (15 exact qubit self-tests, 14 robust). → [four-party-bell-self-testing-classification](research/four-party-bell-self-testing-classification/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

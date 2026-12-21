@@ -1,0 +1,9 @@
+Verified base table, rank certificates, stabilizers and axis transport.
+robust 14 [1, 7, 22, 23, 278, 279, 280, 283, 286, 287, 318, 319, 360, 6014]
+exact only 1 [383]
+axis 14 [0, 3, 6, 15, 24, 60, 105, 300, 301, 317, 831, 857, 1632, 1647]
+multiple 10 [25, 27, 30, 281, 282, 303, 363, 367, 854, 874]
+
+real	0m2.820s
+user	0m2.789s
+sys	0m0.014s

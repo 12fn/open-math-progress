@@ -140,6 +140,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [hultman-signed-polynomial-algorithm](hultman-signed-polynomial-algorithm/README.md) | Alexeev et al.; Vassilieva | genome rearrangement | **Explicit algorithm (not first route)** |
 | [steiner-cyclic-goodness-exact-formula](steiner-cyclic-goodness-exact-formula/README.md) | Blackburn–Etzion Q5 | design theory | **Solved: exact formula, v ≥ 37** |
 | [prophet-general-laws-effective-scheme](prophet-general-laws-effective-scheme/README.md) | ORdős 59; Jiang–Ma–Zhang | online algorithms | **Effective scheme (modest)** |
+| [four-party-bell-self-testing-classification](four-party-bell-self-testing-classification/README.md) | Werner–Wolf; Miller–Shi | quantum nonlocality | **Solved: full self-testing classification** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

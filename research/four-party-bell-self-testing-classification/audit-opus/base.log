@@ -1,0 +1,5 @@
+All table entries and full four/five-slot orbits agree.
+All four base polynomials agree.
+Passed 6120 principal minors and 972 direct Walsh evaluations.
+Rejected 864 symmetric Gram entry edits, plus denominator, PSD,
+witness, map, root-interval and polynomial mutations.

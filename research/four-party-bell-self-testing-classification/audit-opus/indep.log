@@ -1,0 +1,112 @@
+n orbits 39 total 65536
+N=0 size=32 M=1.0000000000 clusters=3000 ranks=[1] axis_at_some_max=False
+N=1 size=512 M=1.8427674293 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.015492, -1.015492, -1.015492, -1.015492], 'hits': 1483, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.015492, 1.015492, 1.015492, 1.015492], 'hits': 1517, 'rank': 5, 'axis': [False, False, False, False]}
+N=3 size=1024 M=1.6666666667 clusters=2994 ranks=[4] axis_at_some_max=False
+N=6 size=1536 M=1.6666666667 clusters=2991 ranks=[4] axis_at_some_max=False
+N=7 size=3072 M=1.9324285872 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.819719, -1.819719, -1.078084, -1.078084], 'hits': 1266, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.819719, 1.819719, 1.078084, 1.078084], 'hits': 1221, 'rank': 5, 'axis': [False, False, False, False]}
+N=15 size=192 M=1.4142135624 clusters=3000 ranks=[3] axis_at_some_max=False
+N=22 size=2048 M=1.9324285872 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.819719, -1.819719, -1.819719, -1.078084], 'hits': 1218, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.819719, 1.819719, 1.819719, 1.078084], 'hits': 1279, 'rank': 5, 'axis': [False, False, False, False]}
+N=23 size=1024 M=2.2360679775 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.570796, -1.570796, -1.570796, -0.927295], 'hits': 1457, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.570796, 1.570796, 1.570796, 0.927295], 'hits': 1543, 'rank': 5, 'axis': [False, False, False, False]}
+N=24 size=1024 M=2.0000000000 clusters=68 ranks=[4, 5] axis_at_some_max=False
+N=25 size=6144 M=1.7320508076 clusters=4 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.34004, -1.34004, 2.387238, -1.047198], 'hits': 721, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-2.387238, -2.387238, 1.34004, 1.047198], 'hits': 747, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [2.387238, 2.387238, -1.34004, -1.047198], 'hits': 791, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.34004, 1.34004, -2.387238, 1.047198], 'hits': 741, 'rank': 5, 'axis': [False, False, False, False]}
+N=27 size=3072 M=1.7320508076 clusters=4 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.570796, -0.785398, -2.356194, -1.230959], 'hits': 752, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-1.570796, 2.356194, 0.785398, 1.230959], 'hits': 714, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.570796, -2.356194, -0.785398, -1.230959], 'hits': 791, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.570796, 0.785398, 2.356194, 1.230959], 'hits': 743, 'rank': 5, 'axis': [False, False, False, False]}
+N=30 size=3072 M=1.7320508076 clusters=4 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.570796, -1.570796, -2.356194, -1.230959], 'hits': 722, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.570796, 1.570796, 2.356194, 1.230959], 'hits': 765, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.570796, 1.570796, -0.785398, -1.230959], 'hits': 765, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-1.570796, -1.570796, 0.785398, 1.230959], 'hits': 748, 'rank': 5, 'axis': [False, False, False, False]}
+N=60 size=384 M=1.4142135624 clusters=3000 ranks=[3] axis_at_some_max=False
+N=105 size=128 M=1.4142135624 clusters=3000 ranks=[3] axis_at_some_max=False
+N=278 size=256 M=2.2360679775 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.570796, -1.570796, -1.570796, -1.570796], 'hits': 1506, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.570796, 1.570796, 1.570796, 1.570796], 'hits': 1493, 'rank': 5, 'axis': [False, False, False, False]}
+N=279 size=512 M=2.5557724170 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.386247, -1.386247, -1.386247, -1.386247], 'hits': 1507, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.386247, 1.386247, 1.386247, 1.386247], 'hits': 1493, 'rank': 5, 'axis': [False, False, False, False]}
+N=280 size=3072 M=2.1388928622 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.73644, -1.73644, 0.971303, 0.971303], 'hits': 1496, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.73644, 1.73644, -0.971303, -0.971303], 'hits': 1504, 'rank': 5, 'axis': [False, False, False, False]}
+N=281 size=1536 M=1.8186097792 clusters=4 ranks=[5] axis_at_some_max=False
+    {'theta': [-0.906711, -0.906711, -1.971218, -1.971218], 'hits': 753, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [2.234881, 2.234881, -1.170374, -1.170374], 'hits': 784, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [0.906711, 0.906711, 1.971218, 1.971218], 'hits': 729, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-2.234881, -2.234881, 1.170374, 1.170374], 'hits': 734, 'rank': 5, 'axis': [False, False, False, False]}
+N=282 size=3072 M=1.8186097792 clusters=4 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.659215, -0.906711, -1.971218, -1.971218], 'hits': 742, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.659215, 0.906711, 1.971218, 1.971218], 'hits': 730, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.659215, 2.234881, -1.170374, -1.170374], 'hits': 771, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-1.659215, -2.234881, 1.170374, 1.170374], 'hits': 757, 'rank': 5, 'axis': [False, False, False, False]}
+N=283 size=6144 M=2.0781808542 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.43502, -0.612154, -1.706572, -1.706572], 'hits': 977, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.43502, 0.612154, 1.706572, 1.706572], 'hits': 1006, 'rank': 5, 'axis': [False, False, False, False]}
+N=286 size=1536 M=2.0781808542 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.43502, -1.43502, -1.706572, -1.706572], 'hits': 997, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.43502, 1.43502, 1.706572, 1.706572], 'hits': 990, 'rank': 5, 'axis': [False, False, False, False]}
+N=287 size=1536 M=2.3256608093 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.187679, -1.187679, -1.570796, -1.570796], 'hits': 1263, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.187679, 1.187679, 1.570796, 1.570796], 'hits': 1255, 'rank': 5, 'axis': [False, False, False, False]}
+N=300 size=3072 M=2.0000000000 clusters=2 ranks=[5] axis_at_some_max=True
+    {'theta': [1.570796, 0.0, 1.570796, -1.570796], 'hits': 1423, 'rank': 5, 'axis': [False, True, False, False]}
+    {'theta': [-1.570796, 0.0, -1.570796, 1.570796], 'hits': 1369, 'rank': 5, 'axis': [False, True, False, False]}
+N=301 size=6144 M=1.6666666667 clusters=2470 ranks=[4] axis_at_some_max=False
+N=303 size=3072 M=1.8186097792 clusters=4 ranks=[5] axis_at_some_max=False
+    {'theta': [1.971218, -1.482377, -2.234881, -0.906711], 'hits': 758, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.170374, 1.482377, 0.906711, 2.234881], 'hits': 757, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-1.971218, 1.482377, 2.234881, 0.906711], 'hits': 760, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-1.170374, -1.482377, -0.906711, -2.234881], 'hits': 725, 'rank': 5, 'axis': [False, False, False, False]}
+N=317 size=3072 M=2.0000000000 clusters=2 ranks=[5] axis_at_some_max=True
+    {'theta': [-0.0, -1.570796, -1.570796, -1.570796], 'hits': 1322, 'rank': 5, 'axis': [True, False, False, False]}
+    {'theta': [-0.0, 1.570796, 1.570796, 1.570796], 'hits': 1299, 'rank': 5, 'axis': [True, False, False, False]}
+N=318 size=1536 M=2.0000000000 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.570796, -1.570796, -1.570796, -1.570796], 'hits': 1299, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.570796, 1.570796, 1.570796, 1.570796], 'hits': 1302, 'rank': 5, 'axis': [False, False, False, False]}
+N=319 size=2048 M=2.1388928622 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-0.971303, -1.405153, -1.405153, -1.73644], 'hits': 1506, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [0.971303, 1.405153, 1.405153, 1.73644], 'hits': 1494, 'rank': 5, 'axis': [False, False, False, False]}
+N=360 size=1024 M=2.3256608093 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.187679, -1.187679, -1.187679, 1.570796], 'hits': 1232, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.187679, 1.187679, 1.187679, -1.570796], 'hits': 1296, 'rank': 5, 'axis': [False, False, False, False]}
+N=363 size=1536 M=1.7320508076 clusters=4 ranks=[5] axis_at_some_max=False
+    {'theta': [-0.785398, -1.570796, -1.570796, 2.356194], 'hits': 747, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-2.356194, 1.570796, 1.570796, 0.785398], 'hits': 753, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [0.785398, 1.570796, 1.570796, -2.356194], 'hits': 758, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [2.356194, -1.570796, -1.570796, -0.785398], 'hits': 742, 'rank': 5, 'axis': [False, False, False, False]}
+N=367 size=1536 M=1.7320508076 clusters=4 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.34004, -1.34004, -0.754355, -2.387238], 'hits': 784, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [2.387238, 2.387238, 1.801552, 1.34004], 'hits': 757, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.34004, 1.34004, 0.754355, 2.387238], 'hits': 727, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-2.387238, -2.387238, -1.801552, -1.34004], 'hits': 732, 'rank': 5, 'axis': [False, False, False, False]}
+N=383 size=256 M=2.0000000000 clusters=37 ranks=[4, 5] axis_at_some_max=False
+N=831 size=128 M=2.0000000000 clusters=2995 ranks=[4] axis_at_some_max=False
+N=854 size=96 M=2.0000000000 clusters=4 ranks=[5] axis_at_some_max=False
+    {'theta': [1.570796, -1.570796, -1.570796, 1.570796], 'hits': 786, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.570796, 1.570796, 1.570796, 1.570796], 'hits': 730, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-1.570796, 1.570796, 1.570796, -1.570796], 'hits': 760, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [-1.570796, -1.570796, -1.570796, -1.570796], 'hits': 724, 'rank': 5, 'axis': [False, False, False, False]}
+N=857 size=384 M=1.4142135624 clusters=3000 ranks=[3] axis_at_some_max=False
+N=874 size=384 M=2.0000000000 clusters=4 ranks=[5] axis_at_some_max=True
+    {'theta': [0.0, -1.570796, -1.570796, 1.570796], 'hits': 755, 'rank': 5, 'axis': [True, False, False, False]}
+    {'theta': [-3.141593, 1.570796, 1.570796, 1.570796], 'hits': 759, 'rank': 5, 'axis': [True, False, False, False]}
+    {'theta': [0.0, 1.570796, 1.570796, -1.570796], 'hits': 737, 'rank': 5, 'axis': [True, False, False, False]}
+    {'theta': [-3.141593, -1.570796, -1.570796, -1.570796], 'hits': 749, 'rank': 5, 'axis': [True, False, False, False]}
+N=1632 size=96 M=1.4142135624 clusters=3000 ranks=[3] axis_at_some_max=False
+N=1647 size=192 M=2.0000000000 clusters=2993 ranks=[4] axis_at_some_max=False
+N=6014 size=32 M=2.8284271247 clusters=2 ranks=[5] axis_at_some_max=False
+    {'theta': [-1.570796, -1.570796, -1.570796, -1.570796], 'hits': 1498, 'rank': 5, 'axis': [False, False, False, False]}
+    {'theta': [1.570796, 1.570796, 1.570796, 1.570796], 'hits': 1502, 'rank': 5, 'axis': [False, False, False, False]}
