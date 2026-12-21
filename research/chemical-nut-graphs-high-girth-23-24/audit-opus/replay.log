@@ -1,0 +1,67 @@
+order 21 girth 8 search nodes 1388359 traversals 96924 classes 9048 cumulative cpu 0.214818
+order 21 girth 9 search nodes 88434 traversals 4372 classes 712 cumulative cpu 0.263854
+order 21 girth 10 search nodes 15502 traversals 374 classes 116 cumulative cpu 0.269249
+order 21 girth 11 search nodes 4330 traversals 47 classes 22 cumulative cpu 0.270197
+order 21 girth 12 search nodes 2877 traversals 5 classes 5 cumulative cpu 0.270529
+order 21 girth 13 search nodes 1906 traversals 3 classes 3 cumulative cpu 0.270765
+order 21 girth 14 search nodes 1406 traversals 2 classes 2 cumulative cpu 0.271018
+order 21 girth 15 search nodes 868 traversals 0 classes 0 cumulative cpu 0.271232
+order 21 girth 16 search nodes 444 traversals 0 classes 0 cumulative cpu 0.271413
+order 21 girth 17 search nodes 172 traversals 0 classes 0 cumulative cpu 0.271593
+order 21 girth 18 search nodes 50 traversals 0 classes 0 cumulative cpu 0.271847
+order 21 girth 19 search nodes 12 traversals 0 classes 0 cumulative cpu 0.272314
+order 21 girth 20 search nodes 2 traversals 0 classes 0 cumulative cpu 0.273232
+order 21 girth 21 search nodes 1 traversals 1 classes 1 cumulative cpu 0.275188
+order 22 girth 8 search nodes 5655768 traversals 401249 classes 32213 cumulative cpu 0.894069
+order 22 girth 9 search nodes 302951 traversals 14931 classes 2127 cumulative cpu 1.07709
+order 22 girth 10 search nodes 42508 traversals 1206 classes 273 cumulative cpu 1.09425
+order 22 girth 11 search nodes 9110 traversals 141 classes 54 cumulative cpu 1.09648
+order 22 girth 12 search nodes 5295 traversals 17 classes 12 cumulative cpu 1.0973
+order 22 girth 13 search nodes 3388 traversals 4 classes 4 cumulative cpu 1.09767
+order 22 girth 14 search nodes 2659 traversals 3 classes 3 cumulative cpu 1.09804
+order 22 girth 15 search nodes 1839 traversals 1 classes 1 cumulative cpu 1.09841
+order 22 girth 16 search nodes 1125 traversals 0 classes 0 cumulative cpu 1.09874
+order 22 girth 17 search nodes 529 traversals 0 classes 0 cumulative cpu 1.09902
+order 22 girth 18 search nodes 202 traversals 0 classes 0 cumulative cpu 1.09934
+order 22 girth 19 search nodes 53 traversals 0 classes 0 cumulative cpu 1.09983
+order 22 girth 20 search nodes 13 traversals 0 classes 0 cumulative cpu 1.10075
+order 22 girth 21 search nodes 2 traversals 0 classes 0 cumulative cpu 1.10257
+order 22 girth 22 search nodes 1 traversals 1 classes 1 cumulative cpu 1.10634
+order 23 girth 8 search nodes 23809876 traversals 1718650 classes 118430 cumulative cpu 3.92781
+order 23 girth 9 search nodes 1072237 traversals 53987 classes 6522 cumulative cpu 4.66371
+order 23 girth 10 search nodes 125649 traversals 4381 classes 699 cumulative cpu 4.72307
+order 23 girth 11 search nodes 20785 traversals 339 classes 121 cumulative cpu 4.72909
+order 23 girth 12 search nodes 10000 traversals 64 classes 26 cumulative cpu 4.73065
+order 23 girth 13 search nodes 5925 traversals 5 classes 5 cumulative cpu 4.73127
+order 23 girth 14 search nodes 4765 traversals 4 classes 4 cumulative cpu 4.73181
+order 23 girth 15 search nodes 3550 traversals 2 classes 2 cumulative cpu 4.73238
+order 23 girth 16 search nodes 2472 traversals 1 classes 1 cumulative cpu 4.733
+order 23 girth 17 search nodes 1404 traversals 0 classes 0 cumulative cpu 4.73351
+order 23 girth 18 search nodes 644 traversals 0 classes 0 cumulative cpu 4.73399
+order 23 girth 19 search nodes 224 traversals 0 classes 0 cumulative cpu 4.73456
+order 23 girth 20 search nodes 58 traversals 0 classes 0 cumulative cpu 4.73552
+order 23 girth 21 search nodes 13 traversals 0 classes 0 cumulative cpu 4.73737
+order 23 girth 22 search nodes 2 traversals 0 classes 0 cumulative cpu 4.74101
+order 23 girth 23 search nodes 1 traversals 1 classes 1 cumulative cpu 4.74843
+order 24 girth 8 search nodes 103462061 traversals 7618233 classes 453565 cumulative cpu 17.9467
+order 24 girth 9 search nodes 3920720 traversals 206860 classes 21081 cumulative cpu 20.9116
+order 24 girth 10 search nodes 392908 traversals 14453 classes 2035 cumulative cpu 21.1246
+order 24 girth 11 search nodes 51326 traversals 830 classes 248 cumulative cpu 21.1421
+order 24 girth 12 search nodes 19832 traversals 184 classes 70 cumulative cpu 21.1458
+order 24 girth 13 search nodes 10370 traversals 13 classes 11 cumulative cpu 21.1472
+order 24 girth 14 search nodes 8315 traversals 5 classes 5 cumulative cpu 21.1481
+order 24 girth 15 search nodes 6430 traversals 3 classes 3 cumulative cpu 21.149
+order 24 girth 16 search nodes 4940 traversals 2 classes 2 cumulative cpu 21.15
+order 24 girth 17 search nodes 3235 traversals 0 classes 0 cumulative cpu 21.151
+order 24 girth 18 search nodes 1798 traversals 0 classes 0 cumulative cpu 21.1518
+order 24 girth 19 search nodes 760 traversals 0 classes 0 cumulative cpu 21.1527
+order 24 girth 20 search nodes 259 traversals 0 classes 0 cumulative cpu 21.1538
+order 24 girth 21 search nodes 62 traversals 0 classes 0 cumulative cpu 21.1558
+order 24 girth 22 search nodes 14 traversals 0 classes 0 cumulative cpu 21.1595
+order 24 girth 23 search nodes 2 traversals 0 classes 0 cumulative cpu 21.1668
+order 24 girth 24 search nodes 1 traversals 1 classes 1 cumulative cpu 21.1816
+Search reproduced the supplied records and table.
+
+real	0m35.107s
+user	0m35.489s
+sys	0m0.304s

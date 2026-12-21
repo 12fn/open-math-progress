@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+export LC_ALL=C
+g++ -std=c++17 -O3 -Wall -Wextra check.cpp -o check
+gzip -dc cert/*.gz | ./check cert/counts.tsv
+gzip -dc cert/*.gz | awk 'NF>3' | cmp - positives.txt
+awk 'substr($1,1,1)=="V" {print $1}' positives.txt | cmp - nuts23.g6
+awk 'substr($1,1,1)=="W" {print $1}' positives.txt | cmp - nuts24.g6

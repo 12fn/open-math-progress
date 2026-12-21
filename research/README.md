@@ -116,6 +116,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [dice-lattice-saw-upper-bound](dice-lattice-saw-upper-bound/README.md) | Alm 2004 | statistical physics | **Improved: μ < 2.794375** |
 | [oeis-hultman-tables-a264614-a264617](oeis-hultman-tables-a264614-a264617/README.md) | OEIS A264614–A264617 | computational biology | **Extended: n ≤ 64** |
 | [nine-qubit-cycle-graph-state-rank](nine-qubit-cycle-graph-state-rank/README.md) | Schatzki–Ma–Solomonik–Chitambar | quantum information | **Solved: rank(C₉) = 24** |
+| [chemical-nut-graphs-high-girth-23-24](chemical-nut-graphs-high-girth-23-24/README.md) | Coolsaet–Fowler–Goedgebeur census | chemical graph theory | **Extended: n = 23, 24** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

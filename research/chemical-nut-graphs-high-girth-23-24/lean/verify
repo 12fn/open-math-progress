@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+export LC_ALL=C
+gzip -dc cert/*.gz | awk 'NF>3' | cmp - positives.txt
+python3 lean/emit.py | cmp - lean/Results.lean
+lean/run --version
+lean/run -o lean/Nuts.olean lean/Nuts.lean
+lean/run lean/Results.lean

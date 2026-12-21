@@ -85,6 +85,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Self-avoiding walks on the dice lattice: the connective constant is below 2.794375** (previous best 2.817739, Alm 2004). → [dice-lattice-saw-upper-bound](research/dice-lattice-saw-upper-bound/README.md)
 - **Genome rearrangement: four generalized Hultman number tables (OEIS A264614–A264617) extended through 64 genes.** → [oeis-hultman-tables-a264614-a264617](research/oeis-hultman-tables-a264614-a264617/README.md)
 - **Quantum entanglement: the exact tensor rank of the nine-qubit cycle graph state is 24.** → [nine-qubit-cycle-graph-state-rank](research/nine-qubit-cycle-graph-state-rank/README.md)
+- **Chemistry: high-girth chemical nut graphs counted at 23 and 24 vertices** (59/13 and 4/2 for girth ≥ 8 / ≥ 9), extending the published census. → [chemical-nut-graphs-high-girth-23-24](research/chemical-nut-graphs-high-girth-23-24/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

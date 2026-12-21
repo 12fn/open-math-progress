@@ -1,0 +1,11 @@
+Independent generation complete
+n  candidates>=8  candidates>=9  nuts>=8  nuts>=9  nuts=8  nuts=9  nuts>=10
+21  9909  861  6  1  5  1  0
+22  34688  2475  0  0  0  0  0
+23  125811  7381  59  13  46  13  0
+24  477021  23456  4  2  2  2  0
+VERIFIED 647429 classes
+
+real	0m42.729s
+user	0m42.370s
+sys	0m0.300s

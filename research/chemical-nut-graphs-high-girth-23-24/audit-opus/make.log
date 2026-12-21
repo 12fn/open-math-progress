@@ -1,0 +1,75 @@
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o gtoolsW.lo -DWORDSIZE=32 gtools.c
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o nautyW1.lo -DMAXN=WORDSIZE -DWORDSIZE=32 nauty.c
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o nautilW1.lo -DMAXN=WORDSIZE -DWORDSIZE=32 nautil.c
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o naugraphW1.lo -DMAXN=WORDSIZE -DWORDSIZE=32 naugraph.c
+libtool: compile:  gcc -c -O4 -march=native -DMAXN=WORDSIZE -DWORDSIZE=32 nautil.c  -fPIC -DPIC -o .libs/nautilW1.o
+libtool: compile:  gcc -c -O4 -march=native -DMAXN=WORDSIZE -DWORDSIZE=32 nauty.c  -fPIC -DPIC -o .libs/nautyW1.o
+libtool: compile:  gcc -c -O4 -march=native -DWORDSIZE=32 gtools.c  -fPIC -DPIC -o .libs/gtoolsW.o
+libtool: compile:  gcc -c -O4 -march=native -DMAXN=WORDSIZE -DWORDSIZE=32 naugraph.c  -fPIC -DPIC -o .libs/naugraphW1.o
+libtool: compile:  gcc -c -O4 -march=native -DMAXN=WORDSIZE -DWORDSIZE=32 naugraph.c -o naugraphW1.o >/dev/null 2>&1
+libtool: compile:  gcc -c -O4 -march=native -DMAXN=WORDSIZE -DWORDSIZE=32 nautil.c -o nautilW1.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o schreier.lo schreier.c
+libtool: compile:  gcc -c -O4 -march=native schreier.c  -fPIC -DPIC -o .libs/schreier.o
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o naurng.lo naurng.c
+libtool: compile:  gcc -c -O4 -march=native naurng.c  -fPIC -DPIC -o .libs/naurng.o
+libtool: compile:  gcc -c -O4 -march=native -DMAXN=WORDSIZE -DWORDSIZE=32 nauty.c -o nautyW1.o >/dev/null 2>&1
+libtool: compile:  gcc -c -O4 -march=native naurng.c -o naurng.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o nauty.lo nauty.c
+libtool: compile:  gcc -c -O4 -march=native nauty.c  -fPIC -DPIC -o .libs/nauty.o
+libtool: compile:  gcc -c -O4 -march=native -DWORDSIZE=32 gtools.c -o gtoolsW.o >/dev/null 2>&1
+libtool: compile:  gcc -c -O4 -march=native schreier.c -o schreier.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o nautil.lo nautil.c
+libtool: compile:  gcc -c -O4 -march=native nautil.c  -fPIC -DPIC -o .libs/nautil.o
+libtool: compile:  gcc -c -O4 -march=native nauty.c -o nauty.o >/dev/null 2>&1
+libtool: compile:  gcc -c -O4 -march=native nautil.c -o nautil.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o nausparse.lo nausparse.c
+libtool: compile:  gcc -c -O4 -march=native nausparse.c  -fPIC -DPIC -o .libs/nausparse.o
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o naugraph.lo naugraph.c
+libtool: compile:  gcc -c -O4 -march=native naugraph.c  -fPIC -DPIC -o .libs/naugraph.o
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o gtnauty.lo gtnauty.c
+libtool: compile:  gcc -c -O4 -march=native gtnauty.c  -fPIC -DPIC -o .libs/gtnauty.o
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o nautinv.lo nautinv.c
+libtool: compile:  gcc -c -O4 -march=native nautinv.c  -fPIC -DPIC -o .libs/nautinv.o
+libtool: compile:  gcc -c -O4 -march=native naugraph.c -o naugraph.o >/dev/null 2>&1
+libtool: compile:  gcc -c -O4 -march=native nausparse.c -o nausparse.o >/dev/null 2>&1
+libtool: compile:  gcc -c -O4 -march=native gtnauty.c -o gtnauty.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o gtools.lo gtools.c
+libtool: compile:  gcc -c -O4 -march=native gtools.c  -fPIC -DPIC -o .libs/gtools.o
+libtool: compile:  gcc -c -O4 -march=native gtools.c -o gtools.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o traces.lo traces.c
+libtool: compile:  gcc -c -O4 -march=native traces.c  -fPIC -DPIC -o .libs/traces.o
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o naututil.lo naututil.c
+libtool: compile:  gcc -c -O4 -march=native naututil.c  -fPIC -DPIC -o .libs/naututil.o
+libtool: compile:  gcc -c -O4 -march=native nautinv.c -o nautinv.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o nauchromatic.lo nauchromatic.c
+libtool: compile:  gcc -c -O4 -march=native nauchromatic.c  -fPIC -DPIC -o .libs/nauchromatic.o
+libtool: compile:  gcc -c -O4 -march=native naututil.c -o naututil.o >/dev/null 2>&1
+libtool: compile:  gcc -c -O4 -march=native nauchromatic.c -o nauchromatic.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o gutil1.lo gutil1.c
+libtool: compile:  gcc -c -O4 -march=native gutil1.c  -fPIC -DPIC -o .libs/gutil1.o
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o gutil2.lo gutil2.c
+libtool: compile:  gcc -c -O4 -march=native gutil2.c  -fPIC -DPIC -o .libs/gutil2.o
+libtool: compile:  gcc -c -O4 -march=native gutil1.c -o gutil1.o >/dev/null 2>&1
+libtool: compile:  gcc -c -O4 -march=native gutil2.c -o gutil2.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o naugroup.lo naugroup.c
+libtool: compile:  gcc -c -O4 -march=native naugroup.c  -fPIC -DPIC -o .libs/naugroup.o
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o nautycliquer.lo nautycliquer.c
+libtool: compile:  gcc -c -O4 -march=native nautycliquer.c  -fPIC -DPIC -o .libs/nautycliquer.o
+libtool: compile:  gcc -c -O4 -march=native naugroup.c -o naugroup.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=compile gcc -c -O4  -march=native -o nauconnect.lo nauconnect.c
+libtool: compile:  gcc -c -O4 -march=native nauconnect.c  -fPIC -DPIC -o .libs/nauconnect.o
+gcc -O4  -march=native   -c -o schreier.o schreier.c
+libtool: compile:  gcc -c -O4 -march=native nauconnect.c -o nauconnect.o >/dev/null 2>&1
+libtool: compile:  gcc -c -O4 -march=native nautycliquer.c -o nautycliquer.o >/dev/null 2>&1
+gcc -O4  -march=native   -c -o naurng.o naurng.c
+gcc -o geng -O4  -march=native -DMAXN=WORDSIZE -DWORDSIZE=32 geng.c gtoolsW.o nautyW1.o \
+	nautilW1.o naugraphW1.o schreier.o naurng.o 
+libtool: compile:  gcc -c -O4 -march=native traces.c -o traces.o >/dev/null 2>&1
+/bin/bash ./libtool --mode=link gcc -O4  -march=native  -rpath /usr/local/lib -release 2.8.9 -o libnauty.la nauty.lo nautil.lo nausparse.lo naugraph.lo schreier.lo naurng.lo gtnauty.lo nautinv.lo gtools.lo traces.lo naututil.lo nauchromatic.lo \
+     gutil1.lo gutil2.lo naugroup.lo nautycliquer.lo nauconnect.lo
+libtool: link: gcc -shared  -fPIC -DPIC  .libs/nauty.o .libs/nautil.o .libs/nausparse.o .libs/naugraph.o .libs/schreier.o .libs/naurng.o .libs/gtnauty.o .libs/nautinv.o .libs/gtools.o .libs/traces.o .libs/naututil.o .libs/nauchromatic.o .libs/gutil1.o .libs/gutil2.o .libs/naugroup.o .libs/nautycliquer.o .libs/nauconnect.o    -O4 -march=native   -Wl,-soname -Wl,libnauty-2.8.9.so -o .libs/libnauty-2.8.9.so
+libtool: link: (cd ".libs" && rm -f "libnauty.so" && ln -s "libnauty-2.8.9.so" "libnauty.so")
+libtool: link: ar cr .libs/libnauty.a  nauty.o nautil.o nausparse.o naugraph.o schreier.o naurng.o gtnauty.o nautinv.o gtools.o traces.o naututil.o nauchromatic.o gutil1.o gutil2.o naugroup.o nautycliquer.o nauconnect.o
+libtool: link: ranlib .libs/libnauty.a
+libtool: link: ( cd ".libs" && rm -f "libnauty.la" && ln -s "../libnauty.la" "libnauty.la" )
+cp .libs/libnauty.a nauty.a

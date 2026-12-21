@@ -1,0 +1,8 @@
+mutation OK, REJECT after 1 records: kernel
+mutation OK, REJECT after 1 records: principal determinant
+mutation OK, REJECT after 2 records: duplicate class
+mutation OK, REJECT after 647428 records: omitted class
+
+real	2m0.992s
+user	1m59.582s
+sys	0m0.587s

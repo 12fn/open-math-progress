@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+export LC_ALL=C
+g++ -std=c++17 -O3 -Wall -Wextra search.cpp -o search
+dir=$(mktemp -d replay.XXXXXXXX)
+cleanup_replay() {
+  local f
+  for f in "$dir"/*.gz "$dir/counts.tsv"; do
+    if [[ -f $f ]]; then rm -- "$f"; fi
+  done
+  rmdir -- "$dir"
+}
+trap cleanup_replay EXIT
+./generate "$dir"
+cmp cert/counts.tsv "$dir/counts.tsv"
+# Compare uncompressed streams to allow different gzip versions.
+gzip -dc "$dir"/*.gz | cmp - <(gzip -dc cert/*.gz)
+echo 'Search reproduced the supplied records and table.'
