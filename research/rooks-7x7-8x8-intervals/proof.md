@@ -126,3 +126,5 @@ all bins in the interval would have to be empty in that case. No other
 attack counts are allowed, so there would be no vacancies. Conversely a
 completely filled board has frequency zero for every count. This accounts
 for exactly the additional possibility under that convention.
+
+**Only feasible count for 8×8 [0,2].** Conversely, r ≤ 4 and 8/r + 8/c ≤ 4 force rc ≥ 16, so k = 64 − 3rc ≤ 16; with the lower bound above, 16 is the only feasible rook count.
