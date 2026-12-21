@@ -1,0 +1,10 @@
+r=4 D=16 k=9 N=48 Yeig=(1+0j) |+>=0.500000000000000 |->=0.500000000000000
+  symmetric scan+NM : 0.587744629558870 at theta=1.4407905124 phi=0.0000000141 (coarse 0.587740069483)
+  alternating 120 random starts: best 0.587744629558869; worst 0.146996; #within 1e-10 of best 90
+  alternating from perturbed sym opt: 0.587744629558869
+  L-BFGS 30 random starts: 0.587744629558865
+  M-1/2 (best) = 8.774463e-02
+  N B^2 = 1.259794e-01   N A^2 c^2N = 1.258530e-01   lambda29 = 2.574627e-01
+  ratio (M-1/2)/(N A^2 c^2N) = 0.697199; (M-1/2)/(NB^2) = 0.696500
+  3/4-E_G = M^2-1/4 = 9.544375e-02
+

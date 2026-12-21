@@ -101,6 +101,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Celestial mechanics: an infinite family of certified resonant orbit branches in Hill's problem** (every multiple of four q ≥ 396). → [hill-problem-resonances-all-q4n](research/hill-problem-resonances-all-q4n/README.md)
 - **Quantum entanglement: the Nöller–Gühne–Gachechiladze conjecture for X-stabilized hypergraph states, proved for 9-uniform states** (Lean), with a paper proof for every larger case. → [hypergraph-states-x-stabilized-conjecture](research/hypergraph-states-x-stabilized-conjecture/README.md)
 - **Design theory: Blackburn and Etzion's Question 5 answered: cyclic Steiner triple sequencings have limiting density 5/18** (Lean). → [steiner-cyclic-goodness-limit-5-18](research/steiner-cyclic-goodness-limit-5-18/README.md)
+- **Quantum entanglement: the sharp asymptotics of the geometric measure for Y-stabilized complete hypergraph states,** every r ≥ 4. → [hypergraph-states-y-stabilized-asymptotics](research/hypergraph-states-y-stabilized-asymptotics/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

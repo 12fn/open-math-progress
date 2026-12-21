@@ -1,0 +1,5 @@
+D=16 N=16 even-interior-zero=True P(0)=0.5 [z^N]=0.5 max|eq2 err|=4.28e-50 sum v_m^2=0.5 max|v_m-v_(N-m)|=0.0 b=0.41894531 d=0.070495605 b^2+6d^2=0.20533296 signs_alt=True
+D=16 N=32 even-interior-zero=True P(0)=0.5 [z^N]=0.5 max|eq2 err|=8.21e-48 sum v_m^2=0.5 max|v_m-v_(N-m)|=0.0 b=0.39788184 d=0.08174322 b^2+6d^2=0.19840169 signs_alt=True
+D=16 N=48 even-interior-zero=True P(0)=0.5 [z^N]=0.5 max|eq2 err|=2.45e-45 sum v_m^2=0.5 max|v_m-v_(N-m)|=0.0 b=0.35493573 d=0.10596704 b^2+6d^2=0.19335345 signs_alt=True
+D=32 N=32 even-interior-zero=True P(0)=0.5 [z^N]=0.5 max|eq2 err|=2.46e-47 sum v_m^2=0.5 max|v_m-v_(N-m)|=0.0 b=0.40860716 d=0.068247964 b^2+6d^2=0.19490652 signs_alt=True
+D=32 N=64 even-interior-zero=True P(0)=0.5 [z^N]=0.5 max|eq2 err|=2.42e-42 sum v_m^2=0.5 max|v_m-v_(N-m)|=0.0 b=0.40353332 d=0.067734578 b^2+6d^2=0.19036698 signs_alt=True

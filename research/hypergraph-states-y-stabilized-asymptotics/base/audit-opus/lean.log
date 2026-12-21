@@ -1,0 +1,13 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Moment
+Checking Pair
+Checking Signs
+Checking Transform
+Checking Angles
+Checking Grouping
+Checking Nine
+'Nine.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
