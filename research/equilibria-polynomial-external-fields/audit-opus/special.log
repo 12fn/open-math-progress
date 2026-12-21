@@ -1,0 +1,18 @@
+paper double pt F=x+y,G=-x+3y                  d=1 es=['3/2'] l=[1] h=[1] formula=12 vdim=12 distinct=6 OK
+leading forms coincide F=G=x+y                 d=1 es=['3/2'] l=[1] h=[1] formula=12 vdim=6 distinct=6 (outside hyp: lead=False)
+paper double pt F=x+y,G=-x+3y                  d=1 es=['2'] l=[1] h=[1] formula=8 vdim=8 distinct=4 OK
+leading forms coincide F=G=x+y                 d=1 es=['2'] l=[1] h=[1] formula=8 vdim=4 distinct=4 (outside hyp: lead=False)
+paper double pt F=x+y,G=-x+3y                  d=1 es=['5/2'] l=[1] h=[1] formula=20 vdim=20 distinct=10 OK
+leading forms coincide F=G=x+y                 d=1 es=['5/2'] l=[1] h=[1] formula=20 vdim=10 distinct=10 (outside hyp: lead=False)
+d1 identity field (base)                       d=1 es=['3/2', '2'] l=[0, 0] h=[0, 0] formula=24 vdim=24 distinct=24 OK
+d1 one cross coefficient                       d=1 es=['3/2', '2'] l=[1, 1] h=[0, 0] formula=31 vdim=31 distinct=31 OK
+d1 two cross coefficients                      d=1 es=['3/2', '2'] l=[1, 1] h=[1, 1] formula=38 vdim=38 distinct=38 OK
+d2 F,G vanish at site 1                        d=2 es=['3/2', '2'] l=[1, 1] h=[1, 1] formula=44 vdim=44 distinct=44 OK
+d2 G(z,b1),F(a1,w) double roots                d=2 es=['3/2', '2'] l=[2, 2] h=[2, 2] formula=58 vdim=58 distinct=58 OK
+d3 triple roots on site lines                  d=3 es=['3/2', '2'] l=[3, 3] h=[3, 3] formula=82 vdim=82 distinct=82 OK
+d2 field zeros at crossings                    d=2 es=['3/2', '2'] l=[None, 1] h=[None, 1] formula=None vdim=31 distinct=31 (outside hyp: lead=True)
+d2 site-line root hits other site              d=2 es=['3/2', '2'] l=[2, 2] h=[2, 2] formula=58 vdim=58 distinct=58 OK
+d2 l=1 h=1 repeated roots 3/2,5/2              d=2 es=['3/2', '5/2'] l=[0, 1] h=[0, 1] formula=90 vdim=82 distinct=82 (outside hyp: lead=False)
+d2 symmetric F=z^2+w^2,G=zw+1                  d=2 es=['2', '2'] l=[2, 2] h=[1, 1] formula=30 vdim=30 distinct=30 OK
+d2 symmetric masses equal 3/2,3/2              d=2 es=['3/2', '3/2'] l=[2, 2] h=[1, 1] formula=86 vdim=86 distinct=86 OK
+OUTSIDE: l drops to d-2                        d=2 es=['3/2', '2'] l=[0, 1] h=[1, 1] formula=41 vdim=41 distinct=41 (outside hyp: lead=True)

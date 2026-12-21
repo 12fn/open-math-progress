@@ -1,0 +1,14 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+M 2.0
+{"label": "qutrit-embedded flat dir h=0.4", "k": 3, "K": 3, "eps": 0.01732254643279596, "E": 0.19966683333756377, "lb": 0.19470917115432534}
+   E/eps^1/4 = 0.5503677742350231
+{"label": "qutrit-embedded flat dir h=0.28", "k": 3, "K": 3, "eps": 0.004379357401224304, "E": 0.1398856946821459, "lb": 0.1381778242820568}
+   E/eps^1/4 = 0.5437768398967908
+{"label": "qutrit-embedded flat dir h=0.2", "k": 3, "K": 3, "eps": 0.0011687227284140622, "E": 1.0294041063329156, "lb": 0.0993346653975309}
+   E/eps^1/4 = 5.567471773050356
+{"label": "qutrit-embedded flat dir h=0.14", "k": 3, "K": 3, "eps": 0.0002843975114537045, "E": 0.06998570922201201, "lb": 0.06977155732211832}
+   E/eps^1/4 = 0.5389244907890911
+{"label": "qutrit-embedded flat dir h=0.1", "k": 3, "K": 3, "eps": 7.450288497357072e-05, "E": 0.049994791833176316, "lb": 0.049916708323414126}
+   E/eps^1/4 = 0.5381229221403717
+{"label": "qutrit-embedded flat dir h=0.07", "k": 3, "K": 3, "eps": 1.7948842435666634e-05, "E": 0.03499821366782136, "lb": 0.034971423668766446}
+   E/eps^1/4 = 0.537695952022697

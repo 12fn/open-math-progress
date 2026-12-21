@@ -120,6 +120,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Celestial mechanics: exactly n + 1 or n + 3 real equilibria for collinear point masses plus a central force, and at most n + 3 nearby, sharp** (the collinear upper bound itself is Zzzaurak's, on Left to Solve). → [planar-equilibria-collinear-sharp](research/planar-equilibria-collinear-sharp/README.md)
 - **Prophet inequalities: the sharp large-capacity constant, ρ_k = 1 − c*/√k with c* ≈ 0.64808 from a Brownian stopping problem.** → [prophet-large-capacity-asymptotics](research/prophet-large-capacity-asymptotics/README.md)
 - **Computational biology: limit laws for the k-break rearrangement distance of random genomes, for every k.** → [random-genome-distance-limit-laws](research/random-genome-distance-limit-laws/README.md)
+- **Quantum: sharp operational robustness for binary XOR self-tests, including an exact ε^{1/4} law with constant at a singular four-party game** (modest). → [bell-xor-operational-robustness](research/bell-xor-operational-robustness/README.md)
+- **Celestial mechanics: exact complex equilibrium counts for rational power laws in polynomial external fields** (note-level; builds on a Left to Solve note by Zzzaurak). → [equilibria-polynomial-external-fields](research/equilibria-polynomial-external-fields/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

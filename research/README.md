@@ -151,6 +151,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [planar-equilibria-collinear-sharp](planar-equilibria-collinear-sharp/README.md) | ACLPR 2021 | celestial mechanics | **Exact collinear count; local sharp bound** |
 | [prophet-large-capacity-asymptotics](prophet-large-capacity-asymptotics/README.md) | ORdős 59 (asymptotics) | online algorithms | **Proved: sharp √k coefficient** |
 | [random-genome-distance-limit-laws](random-genome-distance-limit-laws/README.md) | genome rearrangement | computational biology | **Proved: limit laws, all k** |
+| [bell-xor-operational-robustness](bell-xor-operational-robustness/README.md) | Miller–Shi 2013 | quantum information | **Proved: robustness exponents (modest)** |
+| [equilibria-polynomial-external-fields](equilibria-polynomial-external-fields/README.md) | ACLPR 2021 | celestial mechanics | **Exact count (note-level)** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

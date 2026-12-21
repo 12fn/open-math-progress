@@ -1,0 +1,9 @@
+chsh.log  qubit settings dir(1,1)              slope(E~eps^a) a=0.5017  slope(lb)=0.5000  last eps=2.76e-05 E=3.130e-03
+chsh.log  qubit settings dir(1,-1)             slope(E~eps^a) a=0.5017  slope(lb)=0.5000  last eps=2.76e-05 E=3.130e-03
+chsh.log  qubit state-perturbed                slope(E~eps^a) a=0.5241  slope(lb)=nan  last eps=1.28e-04 E=5.537e-03
+chsh.log  qutrit settings+leak                 slope(E~eps^a) a=0.4726  slope(lb)=0.4746  last eps=1.50e-04 E=6.583e-03
+chsh.log  two-block C4                         slope(E~eps^a) a=0.5000  slope(lb)=nan  last eps=2.76e-05 E=3.125e-03
+383q.log  qubit flat dir best state            slope(E~eps^a) a=0.2504  slope(lb)=0.2500  last eps=4.68e-06 E=2.500e-02
+383q.log  qubit random dir                     slope(E~eps^a) a=0.7654  slope(lb)=0.7644  last eps=5.31e-04 E=1.753e-02
+383k.log  qutrit-embedded flat dir             slope(E~eps^a) a=0.2508  slope(lb)=0.2500  last eps=1.79e-05 E=3.500e-02
+383b.log  two-block C4 flat +-h                slope(E~eps^a) a=0.2517  slope(lb)=nan  last eps=7.45e-05 E=4.999e-02

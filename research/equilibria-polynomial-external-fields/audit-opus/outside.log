@@ -1,0 +1,5 @@
+OUTSIDE d3: l=1 at both sites (w^3,w^2 coeffs vanish on sites) d=4 es=['3/2', '5/2'] l=[1, 1] h=[2, 2] formula=166 vdim=146 distinct=146 (outside hyp: lead=False)
+OUTSIDE d3: l=0,h=0 (F(a,w),G(z,b) const)      d=3 es=['2'] l=[0] h=[0] formula=12 vdim=10 distinct=10 (outside hyp: lead=False)
+OUTSIDE d2: h=0                                d=2 es=['3/2', '5/2'] l=[2, 2] h=[0, 0] formula=102 vdim=102 distinct=102 (outside hyp: lead=True)
+OUTSIDE d3: l=0 (F(a_i,w) const), h=2          d=3 es=['3/2', '5/2'] l=[0, 0] h=[2, 2] formula=122 vdim=124 distinct=124 (outside hyp: lead=True)
+OUTSIDE d3: l=1, h=1                           d=3 es=['2', '3/2'] l=[1, 1] h=[1, 1] formula=54 vdim=52 distinct=52 (outside hyp: lead=False)
