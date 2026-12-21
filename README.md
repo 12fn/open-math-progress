@@ -118,6 +118,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Prophet inequalities: ORdős problem 59 settled in the known-order reading. Weighted Bernoullis are extremal at every capacity k, so the one-Poisson formula is the exact constant for all independent distributions** (checked on two machines; needs expert review). → [prophet-ordos59-known-order](research/prophet-ordos59-known-order/README.md)
 - **Design theory: order 28 is impossible for Forbes and Rutherford's cubic neighbourhood design construction, completing its spectrum (n = 10 or n ≥ 34).** → [cubic-neighbourhood-design-spectrum](research/cubic-neighbourhood-design-spectrum/README.md)
 - **Celestial mechanics: exactly n + 1 or n + 3 real equilibria for collinear point masses plus a central force, and at most n + 3 nearby, sharp** (the collinear upper bound itself is Zzzaurak's, on Left to Solve). → [planar-equilibria-collinear-sharp](research/planar-equilibria-collinear-sharp/README.md)
+- **Prophet inequalities: the sharp large-capacity constant, ρ_k = 1 − c*/√k with c* ≈ 0.64808 from a Brownian stopping problem.** → [prophet-large-capacity-asymptotics](research/prophet-large-capacity-asymptotics/README.md)
+- **Computational biology: limit laws for the k-break rearrangement distance of random genomes, for every k.** → [random-genome-distance-limit-laws](research/random-genome-distance-limit-laws/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

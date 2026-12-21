@@ -1,0 +1,27 @@
+== n=10000
+ uniform N= 40000 k=2: mean=+0.4552 var=0.9463 skew=+0.4267 exkurt=+0.1048 | Ewens mean=+0.4563 var=0.9456 skew=+0.4387 exkurt=+0.1924 | KS=0.0035 p=0.818
+ uniform N= 40000 k=3: mean=+0.4319 var=1.1688 skew=+0.4929 exkurt=+0.3824 | Ewens mean=+0.4320 var=1.1636 skew=+0.4826 exkurt=+0.3984 | KS=0.0024 p=0.990
+ uniform N= 40000 k=4: mean=-0.0400 var=1.6966 skew=+0.7839 exkurt=-0.4725 | Ewens mean=-0.0346 var=1.7095 skew=+0.7891 exkurt=-0.4376 | KS=0.0014 p=1.000
+ uniform N= 40000 k=5: mean=-0.9390 var=3.1324 skew=+0.8434 exkurt=-1.0458 | Ewens mean=-0.9329 var=3.1386 skew=+0.8339 exkurt=-1.0647 | KS=0.0017 p=1.000
+ h=1     N= 40000 k=2: mean=+0.4548 var=0.9436 skew=+0.4555 exkurt=+0.2467 | Ewens mean=+0.4563 var=0.9456 skew=+0.4387 exkurt=+0.1924 | KS=0.0039 p=0.697
+ h=1     N= 40000 k=3: mean=+0.4365 var=1.1791 skew=+0.4987 exkurt=+0.4101 | Ewens mean=+0.4320 var=1.1636 skew=+0.4826 exkurt=+0.3984 | KS=0.0021 p=0.999
+ h=1     N= 40000 k=4: mean=-0.0349 var=1.7095 skew=+0.7884 exkurt=-0.4471 | Ewens mean=-0.0346 var=1.7095 skew=+0.7891 exkurt=-0.4376 | KS=0.0002 p=1.000
+ h=1     N= 40000 k=5: mean=-0.9353 var=3.1538 skew=+0.8543 exkurt=-0.9883 | Ewens mean=-0.9329 var=3.1386 skew=+0.8339 exkurt=-1.0647 | KS=0.0013 p=1.000
+== n=100000
+ uniform N=  8000 k=2: mean=+0.4132 var=0.9662 skew=+0.3732 exkurt=+0.0360 | Ewens mean=+0.4096 var=0.9590 skew=+0.3987 exkurt=+0.1438 | KS=0.0055 p=0.973
+ uniform N=  8000 k=3: mean=+0.3917 var=1.1276 skew=+0.4814 exkurt=+0.2602 | Ewens mean=+0.3910 var=1.1296 skew=+0.4706 exkurt=+0.2840 | KS=0.0014 p=1.000
+ uniform N=  8000 k=4: mean=-0.0259 var=1.7306 skew=+0.4940 exkurt=-0.3487 | Ewens mean=-0.0348 var=1.7189 skew=+0.4898 exkurt=-0.3775 | KS=0.0027 p=1.000
+ uniform N=  8000 k=5: mean=-0.8263 var=3.0180 skew=+0.3489 exkurt=-1.3389 | Ewens mean=-0.8073 var=3.0245 skew=+0.3295 exkurt=-1.3399 | KS=0.0056 p=0.969
+ h=1     N=  8000 k=2: mean=+0.4226 var=0.9633 skew=+0.4379 exkurt=+0.2645 | Ewens mean=+0.4096 var=0.9590 skew=+0.3987 exkurt=+0.1438 | KS=0.0069 p=0.858
+ h=1     N=  8000 k=3: mean=+0.3985 var=1.1524 skew=+0.4895 exkurt=+0.3666 | Ewens mean=+0.3910 var=1.1296 skew=+0.4706 exkurt=+0.2840 | KS=0.0056 p=0.967
+ h=1     N=  8000 k=4: mean=-0.0321 var=1.7466 skew=+0.5249 exkurt=-0.2704 | Ewens mean=-0.0348 var=1.7189 skew=+0.4898 exkurt=-0.3775 | KS=0.0015 p=1.000
+ h=1     N=  8000 k=5: mean=-0.8142 var=3.0785 skew=+0.3814 exkurt=-1.2299 | Ewens mean=-0.8073 var=3.0245 skew=+0.3295 exkurt=-1.3399 | KS=0.0046 p=0.997
+== n=1000000
+ uniform N=  1500 k=2: mean=+0.4009 var=0.9110 skew=+0.2901 exkurt=+0.1723 | Ewens mean=+0.3729 var=0.9648 skew=+0.3673 exkurt=+0.1168 | KS=0.0271 p=0.221
+ uniform N=  1500 k=3: mean=+0.3756 var=1.0650 skew=+0.3106 exkurt=-0.1497 | Ewens mean=+0.3531 var=1.0993 skew=+0.4505 exkurt=+0.2240 | KS=0.0152 p=0.878
+ uniform N=  1500 k=4: mean=-0.0302 var=1.5572 skew=+0.2474 exkurt=-0.3296 | Ewens mean=-0.0343 var=1.6622 skew=+0.3635 exkurt=-0.1155 | KS=0.0113 p=0.990
+ uniform N=  1500 k=5: mean=-0.7066 var=2.6382 skew=-0.0239 exkurt=-0.9695 | Ewens mean=-0.7249 var=2.7033 skew=+0.0421 exkurt=-0.9076 | KS=0.0086 p=1.000
+ h=1     N=  1500 k=2: mean=+0.3950 var=0.9810 skew=+0.3619 exkurt=-0.0139 | Ewens mean=+0.3729 var=0.9648 skew=+0.3673 exkurt=+0.1168 | KS=0.0131 p=0.959
+ h=1     N=  1500 k=3: mean=+0.3556 var=1.0972 skew=+0.4448 exkurt=+0.2065 | Ewens mean=+0.3531 var=1.0993 skew=+0.4505 exkurt=+0.2240 | KS=0.0032 p=1.000
+ h=1     N=  1500 k=4: mean=-0.0091 var=1.6878 skew=+0.3301 exkurt=-0.2698 | Ewens mean=-0.0343 var=1.6622 skew=+0.3635 exkurt=-0.1155 | KS=0.0087 p=1.000
+ h=1     N=  1500 k=5: mean=-0.7188 var=2.7713 skew=+0.0826 exkurt=-0.8810 | Ewens mean=-0.7249 var=2.7033 skew=+0.0421 exkurt=-0.9076 | KS=0.0042 p=1.000

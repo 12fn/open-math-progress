@@ -1,0 +1,10 @@
+n=3 k=2: 15 matchings, BFS distance == ceil((n-s)/q) failures: 0
+n=4 k=2: 105 matchings, BFS distance == ceil((n-s)/q) failures: 0
+n=4 k=3: 105 matchings, BFS distance == ceil((n-s)/q) failures: 0
+n=5 k=3: 945 matchings, BFS distance == ceil((n-s)/q) failures: 0
+n=5 k=4: 945 matchings, BFS distance == ceil((n-s)/q) failures: 0
+n=5 k=5: 945 matchings, BFS distance == ceil((n-s)/q) failures: 0
+n=6 k=3: 10395 matchings, BFS distance == ceil((n-s)/q) failures: 0
+n=6 k=4: 10395 matchings, BFS distance == ceil((n-s)/q) failures: 0
+n=6 k=5: 10395 matchings, BFS distance == ceil((n-s)/q) failures: 0
+n=7 k=3: 135135 matchings, BFS distance == ceil((n-s)/q) failures: 0

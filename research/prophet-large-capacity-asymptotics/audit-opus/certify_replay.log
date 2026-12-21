@@ -1,0 +1,13 @@
+10 integer grid cross-checks passed
+steps 684 mass deficit in units of 2^-64 298
+recomputing ordinary
+recomputing delayed
+exact outer bounds 494592/768125 33134973/49990000
+0.64389 < c_* < 0.66284
+steps 59200 mass deficit in units of 2^-64 322
+recomputing ordinary
+recomputing delayed
+exact outer bounds 2064222267883/3185459200000 64834769999923/99999990000000
+0.648014 < c_* < 0.648348
+1605.43user 0.21system 8:56.43elapsed 299%CPU (0avgtext+0avgdata 13600maxresident)k
+0inputs+16outputs (0major+2762minor)pagefaults 0swaps
