@@ -1,12 +1,12 @@
 # A cubic neighbourhood design exists at order 34
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own checker, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own checker, plus a web prior-work audit. **Re-checked on our other machine** by a separate AI session with independently written code. It checked the order-34 design from the definition and rebuilt the Lean proof clean. It reproduced all three order-28 exclusions: both graph lists are complete, there is no completion for the girth-7 or bipartite graphs, and there is no invariant completion in any of the 16 symmetry cases. The referee did not re-verify the order-28 exclusions. Not checked by any human.
 
 **Definition (verbatim from Forbes and Rutherford, arXiv:2409.10159v2, §1).** "Suppose G is a δ-regular graph with vertex set V of cardinality n. A regular-graph design for G with point set V and parameters k, r, λ is a collection B of blocks, subsets of V, such that: (i) Each block contains the same number of points, k; (ii) Each point occurs in the same number of blocks, r; (iii) Each pair of points that is not an edge of G occurs in precisely λ blocks; (iv) Each pair of points that is an edge of G occurs in precisely λ + 1 blocks." Their Theorem 5.2 concerns 3-regular graphs of girth at least 5 with λ = 1, and calls such an object "a design of order n".
 
 **Prior work and verification (20 December 2026).** The prior-work audit found no settlement of order 34 for this exact problem. A cyclic family without a girth bound (Ahmed, Shehzad, Jamil and Rasheed, 2020) does not apply. An independent [Opus referee](audit-opus/AUDIT.md) checked the certificate against the definition with its own checker. The graph is connected, cubic, of girth 5. Every point lies in 12 of the 102 blocks, every one of the 51 edges in exactly 2, and every other pair in exactly 1. The checker rejected every corrupted certificate it was given, and the Lean proof re-checked. Order 28 remains open. Unpublished.
 
-**Verdict.** Order **34 is settled positively**. Order **28 remains unresolved**, with three exhaustive exclusions below.
+**Verdict.** Order **34 is settled positively**. Order **28 remains unresolved**, with three exhaustive exclusions for neighbourhood designs below.
 
 In [Forbes and Rutherford, *A construction for regular-graph designs*, arXiv:2409.10159v2, Theorem 5.2, p. 9](https://arxiv.org/pdf/2409.10159v2#page=9), the exact exception clause is
 
@@ -17,7 +17,7 @@ This removes 34 from the possible exceptions for the construction of §2. I make
 ## What is proved
 
 * A connected simple cubic graph of girth at least five on 34 vertices admits 68 four-sets which, together with its 34 closed neighbourhoods, give 102 distinct blocks. Every point occurs 12 times. The 51 edges occur twice each, the 510 other pairs once each. An order-four permutation preserves the design. The [proof](proof.md) includes a compact construction and a table for checking it by hand. The [expanded certificate](cert/34.txt) gives the order, then 51 edges and 68 remainder blocks, on labels 0 through 33.
-* At 28 any solution must have a connected, **nonbipartite** graph of girth **five or six** and its **full block set must have trivial automorphism group**. These are joint necessary conditions. A graph automorphism can fail to preserve the additional blocks, so graphs with symmetry have not all been ruled out. The order-28 exclusions do not constitute an unrestricted nonexistence proof.
+* At 28, any design whose blocks include all 28 closed neighbourhoods (the construction of §2) must have a connected, **nonbipartite** graph of girth **five or six**, and its **full block set must have trivial automorphism group**. Designs that do not contain the closed neighbourhoods are not covered. These are joint necessary conditions. A graph automorphism can fail to preserve the additional blocks, so graphs with symmetry have not all been ruled out. The order-28 exclusions do not constitute an unrestricted nonexistence proof.
 
 | Order-28 test | Scope checked | Result |
 |---|---|---|

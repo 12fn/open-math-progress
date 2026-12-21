@@ -118,7 +118,7 @@ No pair of $C$ is available in $H$. Each member of $Y$ can pair with at most two
 
 ## How the finite exclusions work
 
-Each of the three checks below is a finite proof by replay. Input files are given in [RESULT.md](RESULT.md). The source files named here suffice for verification without the search programs.
+Each of the three checks below is a finite proof by replay. Input files are given in [RESULT.md](README.md). The source files named here suffice for verification without the search programs.
 
 For the two unrestricted block checks, [cover.hpp](cover.hpp) lists all four-subsets and keeps precisely those with six residual edges. Each uncovered edge carries a word with one bit for each surviving clique containing it. The program checks capacity first. The all-ones word marks covered edges. Pick an uncovered edge with the fewest options. For each remaining clique through it, delete from all lists every clique meeting the choice in at least two vertices, then mark its six edges covered. Earlier covered edges stay marked. A zero word is failure and no edges left is success. By induction on the number of edges left, this tries every possible partition. A discovered partition makes the verifier reject the exclusion.
 
