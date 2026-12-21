@@ -1,0 +1,16 @@
+D_l sign changes near h = [np.float64(0.5867), np.float64(1.1171), np.float64(1.164), np.float64(2.9759)]
+C_s sign changes near h = [np.float64(0.7607), np.float64(0.8321), np.float64(1.2831), np.float64(1.308)]
+d/dh (B_s^2/C_s)  [K_s zeros, plus poles of Q at C_s=0] sign changes near h = [np.float64(0.0601), np.float64(0.0604), np.float64(0.0607), np.float64(0.0609), np.float64(0.0612), np.float64(0.0614), np.float64(0.0615), np.float64(0.0616), np.float64(0.0618), np.float64(0.0619), np.float64(0.0621), np.float64(0.0623), np.float64(0.0625), np.float64(0.0626), np.float64(0.0628), np.float64(0.0629), np.float64(0.0631), np.float64(0.0633), np.float64(0.0638), np.float64(0.064), np.float64(0.0641), np.float64(0.0645), np.float64(0.0653), np.float64(0.0654), np.float64(0.0658), np.float64(0.0661), np.float64(0.0663), np.float64(0.0665), np.float64(0.0667), np.float64(0.0669), np.float64(0.067), np.float64(0.0671), np.float64(0.0675), np.float64(0.0677), np.float64(0.0678), np.float64(0.0679), np.float64(0.0681), np.float64(0.0682), np.float64(0.0684), np.float64(0.0685), np.float64(0.0687), np.float64(0.0689), np.float64(0.0691), np.float64(0.0694), np.float64(0.0697), np.float64(0.0699), np.float64(0.07), np.float64(0.0702), np.float64(0.0706), np.float64(0.0708), np.float64(0.0715), np.float64(0.0717), np.float64(0.0719), np.float64(0.072), np.float64(0.0725), np.float64(0.0727), np.float64(0.0734), np.float64(0.0736), np.float64(0.0738), np.float64(0.0739), np.float64(0.0746), np.float64(0.0747), np.float64(0.0756), np.float64(0.0757), np.float64(0.0774), np.float64(0.0775), np.float64(0.5867), np.float64(0.719), np.float64(0.7606), np.float64(0.7608), np.float64(0.8223), np.float64(0.832), np.float64(0.8322), np.float64(0.8501), np.float64(0.8975), np.float64(0.9985), np.float64(1.1171), np.float64(1.1401), np.float64(1.164), np.float64(1.2502), np.float64(1.283), np.float64(1.2832), np.float64(1.2964), np.float64(1.3079), np.float64(1.3081), np.float64(2.8752), np.float64(2.9759)]
+arc (0.06,0.755): u_sigma range [0.00529,0.45271] u_tau [0.00513,0.08134]
+   du_sigma/dh sign changes []  du_tau/dh sign changes [np.float64(0.5867)]
+   d2(u_tau)/d(u_sigma)^2 sign changes [np.float64(0.719)] min/max dw/du -0.1333672757424529 0.941056293957325
+arc (1.3095,1.318): u_sigma range [0.29230,0.43944] u_tau [0.16649,0.25809]
+   du_sigma/dh sign changes []  du_tau/dh sign changes []
+   d2(u_tau)/d(u_sigma)^2 sign changes [] min/max dw/du -0.9113604692845031 -0.3126865777712206
+tau arc (0.06,0.8315): u range [0.00513,0.08134], du/dh sign changes [np.float64(0.5867)]
+tau arc (1.2845,1.318): u range [0.02839,0.25809], du/dh sign changes []
+near Krein: h, sig, tau
+1.309 -0.9564955147494018 0.5209516064259959 2.1828499958694705
+1.312 -0.8055195968395696 0.4104306969147484 1.4785351168812126
+1.315 -0.6121771384755862 0.2582494970076509 0.757642527758668
+1.318 -0.22676763329224447 -0.08528923609427129 0.02001613687370747

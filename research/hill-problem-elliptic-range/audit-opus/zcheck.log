@@ -1,0 +1,3 @@
+sigma 1/3: P-hit horizontal positions |.|=[0.001663 0.001062 0.001062]; max dist of -P to set 1.06e-03; max |Z gamma(s) - gamma(s+T/2)| = 6.91e-01 (horizontal scale 1.7e-03)
+tau 1/6: P-hit horizontal positions |.|=[0.002289 0.017706 0.017702 0.002289 0.017707 0.017702]; max dist of -P to set 2.66e-06; max |Z gamma(s) - gamma(s+T/2)| = 2.66e-06 (horizontal scale 1.8e-02)
+sigma 3/8: P-hit horizontal positions |.|=[0.001698 0.001274 0.000603 0.001274 0.001698 0.001274 0.000603 0.001274]; max dist of -P to set 1.98e-08; max |Z gamma(s) - gamma(s+T/2)| = 2.32e-08 (horizontal scale 1.7e-03)

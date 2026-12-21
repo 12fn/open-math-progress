@@ -1,0 +1,20 @@
+sigma 1/3 target C1 beta=0.002: h=0.6912721735 (h*=0.6912787016, shift -6.53e-06), Ic=2.4421e-03 (lin guess 2.4421e-03), resid=3.0e-15, end kind C
+    hit kinds over 2q transfers: CPCPCP; closure err 1.7e-15; min r 2.31e-04; position singular values 1.59e+00,1.22e-02,5.14e-03; max Z-trace mismatch 6.62e-03 (scale 3.33e-03)
+    hit 3 (C): b_n=5.971e-18-1.042e-03j, c_n=1.774e-03+3.191e-18j
+sigma 1/3 target C1 beta=0.001: h=0.6912770696 (h*=0.6912787016, shift -1.63e-06), Ic=1.2211e-03 (lin guess 1.2211e-03), resid=1.9e-15, end kind C
+    hit kinds over 2q transfers: CPCPCP; closure err 1.2e-15; min r 2.26e-04; position singular values 1.59e+00,6.11e-03,2.57e-03; max Z-trace mismatch 3.32e-03 (scale 1.66e-03)
+    hit 3 (C): b_n=-1.414e-18-5.210e-04j, c_n=8.868e-04-1.927e-18j
+tau 1/6 target C3 beta=0.002: h=1.3096220748 (h*=1.3096283451, shift -6.27e-06), Ic=-2.8635e-03 (lin guess -2.8650e-03), resid=1.6e-12, end kind C
+    hit kinds over 2q transfers: CPCPCPCPCPCP; closure err 7.1e-14; min r 2.15e-04; position singular values 4.43e+00,1.51e-01,6.65e-02; max Z-trace mismatch 3.62e-02 (scale 3.54e-02)
+    hit 3 (C): b_n=9.532e-03+1.480e-15j, c_n=-3.146e-15-1.110e-02j
+tau 1/6 target C3 beta=0.001: h=1.3096267753 (h*=1.3096283451, shift -1.57e-06), Ic=-1.4323e-03 (lin guess -1.4325e-03), resid=4.8e-14, end kind C
+    hit kinds over 2q transfers: CPCPCPCPCPCP; closure err 8.8e-14; min r 1.47e-04; position singular values 4.43e+00,7.54e-02,3.32e-02; max Z-trace mismatch 3.00e-02 (scale 1.77e-02)
+    hit 3 (C): b_n=4.765e-03+3.609e-17j, c_n=-4.815e-17-5.552e-03j
+sigma 3/8 target P3 beta=0.002: h=0.7210106298 (h*=0.7210175174, shift -6.89e-06), Ic=2.2546e-03 (lin guess 2.2545e-03), resid=1.1e-15, end kind P
+    hit kinds over 2q transfers: CPCPCPCPCPCPCPCP; closure err 1.4e-14; min r 1.14e-05; position singular values 2.71e+00,2.04e-02,6.80e-03; max Z-trace mismatch 3.83e-03 (scale 3.40e-03)
+    hit 4 (P): b_n=2.122e-18+7.099e-04j, c_n=-2.008e-03+9.168e-19j
+sigma 3/8 target P3 beta=0.001: h=0.7210157955 (h*=0.7210175174, shift -1.72e-06), Ic=1.1273e-03 (lin guess 1.1272e-03), resid=1.1e-14, end kind P
+    hit kinds over 2q transfers: CPCPCPCPCPCPCPCP; closure err 8.9e-15; min r 5.25e-06; position singular values 2.71e+00,1.02e-02,3.40e-03; max Z-trace mismatch 3.13e-03 (scale 1.70e-03)
+    hit 4 (P): b_n=-6.702e-18+3.549e-04j, c_n=-1.004e-03-1.090e-17j
+
+[exited with code 0]

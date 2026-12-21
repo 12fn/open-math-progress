@@ -1,0 +1,18 @@
+Delta          sign changes at h~ [np.float64(1.3185), np.float64(2.9275)]  min|v|=2.01e-10 at h=0.050
+P1             sign changes at h~ [np.float64(0.8325), np.float64(1.2835)]  min|v|=9.51e-08 at h=0.050
+Pm1            sign changes at h~ [np.float64(0.7605), np.float64(1.3085)]  min|v|=1.99e-03 at h=1.308
+M03            sign changes at h~ []  min|v|=5.49e-06 at h=0.050
+M03slope+2e    sign changes at h~ [np.float64(0.6605)]  min|v|=5.01e-11 at h=0.050
+M03slope-2e    sign changes at h~ [np.float64(1.1195)]  min|v|=5.02e-11 at h=0.050
+M12            sign changes at h~ []  min|v|=5.49e-06 at h=0.050
+M12slope+2e    sign changes at h~ [np.float64(0.6605)]  min|v|=5.01e-11 at h=0.050
+M12slope-2e    sign changes at h~ [np.float64(1.1195)]  min|v|=5.02e-11 at h=0.050
+N03            sign changes at h~ []  min|v|=9.14e-06 at h=0.050
+N03slope0      sign changes at h~ [np.float64(0.9905)]  min|v|=5.01e-11 at h=0.050
+N12            sign changes at h~ []  min|v|=9.14e-06 at h=0.050
+N12slope0      sign changes at h~ [np.float64(0.9905)]  min|v|=5.01e-11 at h=0.050
+sigma elliptic at start True changes at [np.float64(0.76), np.float64(1.308), np.float64(1.318)]
+tau elliptic at start True changes at [np.float64(0.832), np.float64(1.283), np.float64(1.318)]
+max offblock 6.355591608553368e-10 max minusdiff 1.6399326341343112e-11
+
+[exited with code 0]
