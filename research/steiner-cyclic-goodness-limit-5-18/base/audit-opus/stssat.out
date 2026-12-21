@@ -1,0 +1,1 @@
+7-window model: TIMEOUT after 120 s (CaDiCaL 1.5.3, pairwise exactly-one per pair). No verdict; expected CDCL weakness on LP/pigeonhole-type infeasibility. The weight certificate (stsaudit.out) is the decisive check.
