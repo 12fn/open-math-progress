@@ -158,6 +158,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [steiner-linear-density-question-4](steiner-linear-density-question-4/README.md) | Blackburn–Etzion 2020, Q4 | design theory | **Answered: limit ≈ 0.2944** |
 | [eriksson-binary-trees-smaller-counterexample](eriksson-binary-trees-smaller-counterexample/README.md) | Eriksson 2004 | algebraic statistics | **Note: smaller counterexample (Vu-Le first)** |
 | [moran-unweighted-double-amplifier](moran-unweighted-double-amplifier/README.md) | Svoboda et al. 2024 | evolutionary biology | **Example (near neutrality)** |
+| [ordinal-makespan-rational-every-m](ordinal-makespan-rational-every-m/README.md) | Liu–Sidney–van Vliet 1996 | scheduling | **Proved: rational, attained, all m** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

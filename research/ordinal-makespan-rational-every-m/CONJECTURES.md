@@ -1,0 +1,5 @@
+# Evidence and scope
+
+* **Proved for every m** in [proof.md](proof.md). The fluid lower bounds stabilize, the optimum is rational, an optimal word can be computed with an eventually periodic tail, and prescribing any finite prefix preserves these conclusions. For every feasible word and bound, each individual infimum over partial test ratios is attained on a finite vertex. In particular, when all finite loads are strictly below the optimum, the individual limiting bounds on an optimal word sum to one.
+* **Checked examples.** [examples.json](examples.json) and [verify.py](verify.py) test unrestricted m = 1, 2, 3 and several prescribed starts. They include zero slopes and excess total slope. The unrestricted optima agree with 1, 4/3, 7/5. The stage at which the program succeeds is an upper bound on the first exact fluid horizon.
+* **Open here.** Stabilization of the ordinary finite optimum without residual terms, efficient search bounds and the explicit value at six were not needed for this proof. No pattern about their values or running time is assumed.

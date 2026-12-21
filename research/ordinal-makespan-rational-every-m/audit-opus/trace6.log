@@ -1,0 +1,10 @@
+m=6 h=1 verts=2 B_h=36/31 (1.16129) winners=1 success=False tV=0.0s tLower=0.0s tStage=0.0s
+m=6 h=2 verts=4 B_h=87/67 (1.29851) winners=1 success=False tV=0.0s tLower=0.0s tStage=0.0s
+m=6 h=3 verts=8 B_h=107/77 (1.38961) winners=1 success=False tV=0.0s tLower=0.0s tStage=0.0s
+m=6 h=4 verts=15 B_h=137/97 (1.41237) winners=1 success=False tV=0.0s tLower=0.0s tStage=0.0s
+m=6 h=5 verts=29 B_h=137/97 (1.41237) winners=1 success=False tV=0.0s tLower=0.0s tStage=0.0s
+m=6 h=6 verts=57 B_h=137/97 (1.41237) winners=1 success=False tV=0.0s tLower=0.1s tStage=0.1s
+m=6 h=7 verts=115 B_h=161/111 (1.45045) winners=1 success=False tV=0.1s tLower=0.8s tStage=0.9s
+m=6 h=8 verts=236 B_h=191/131 (1.45802) winners=1 success=False tV=0.9s tLower=5.7s tStage=6.6s
+m=6 h=9 verts=506 B_h=191/131 (1.45802) winners=1 success=False tV=6.5s tLower=50.5s tStage=56.5s
+m=6 h=10 verts=1120 B_h=191/131 (1.45802) winners=1 success=False tV=41.6s tLower=487.9s tStage=525.9s
