@@ -107,7 +107,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Ordinal scheduling: the optimal ratio is effectively approximable for every number of machines** (short note). → [ordinal-makespan-effective-all-m](research/ordinal-makespan-effective-all-m/README.md)
 - **Statistical physics: an explicit exponential stopping rule for the 4–8–8 hard-core pressure, for all activities up to 4.** → [lattice-488-explicit-stopping-rule](research/lattice-488-explicit-stopping-rule/README.md)
 - **Genome rearrangement: an explicit polynomial-time algorithm for signed Hultman joint statistics** (a polynomial route was already implicit in prior work). → [hultman-signed-polynomial-algorithm](research/hultman-signed-polynomial-algorithm/README.md)
-- **Design theory: the exact cyclic goodness of Steiner triple systems, L_c(v) = ⌊(5v+19)/18⌋ for every admissible v ≥ 37** (Lean). → [steiner-cyclic-goodness-exact-formula](research/steiner-cyclic-goodness-exact-formula/README.md)
+- **Design theory: the exact cyclic goodness of Steiner triple systems, L_c(v) = ⌊(5v+19)/18⌋ for every admissible v ≥ 7** (Lean for v ≥ 37; computer check for smaller v). → [steiner-cyclic-goodness-exact-formula](research/steiner-cyclic-goodness-exact-formula/README.md)
 - **Prophet inequalities: an effective approximation scheme for the k-unit constant under arbitrary laws** (modest; builds on Jiang–Ma–Zhang). → [prophet-general-laws-effective-scheme](research/prophet-general-laws-effective-scheme/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
