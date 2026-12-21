@@ -1,0 +1,29 @@
+smoothing 70 min gap 438725704501034127487/1266434638849991520 from (1, 1, 3) to (1, 2, 2)
+extension 95 min gap 3766218139/3250485 from (1, 1, 1) to (1, 1, 2)
+All starphene and boundary checks passed
+linear M = 5 K = 7547/8
+zigzag M = 8 K = 39225971/43035
+bent M = 8 K = 39115379/43035
+OK
+Six-state evaluations agree with certificates in both root orders
+Clean accepted
+Rejected stars(4, 4) (wrong index)
+Rejected stars(7, 3) (matching count or support)
+Rejected stars(4, 0) (unexpected/duplicate triple)
+Rejected chains('bent', 'edges', 2, 2) (edge counts)
+Rejected chains('linear', 'B', 7, 3) (inverse identity)
+Rejected chains('zigzag', 'D') (inverse identity)
+Rejected chains('bent', 'value', 2) (wrong index)
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Star.starphene' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.linear.match_check' does not depend on any axioms
+'Four.linear.inverse_check' depends on axioms: [propext]
+'Four.linear.sum_check' depends on axioms: [propext]
+'Four.zigzag.match_check' does not depend on any axioms
+'Four.zigzag.inverse_check' depends on axioms: [propext]
+'Four.zigzag.sum_check' depends on axioms: [propext]
+'Four.bent.match_check' does not depend on any axioms
+'Four.bent.inverse_check' depends on axioms: [propext]
+'Four.bent.sum_check' depends on axioms: [propext]
+'Four.comparison' does not depend on any axioms
+Lean rejected a corrupted inverse scale

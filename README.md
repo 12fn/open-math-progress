@@ -130,6 +130,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Scheduling: the optimal ordinal makespan ratio is rational and attained by an eventually periodic schedule for every machine count** (computable in principle; no runtime bound). → [ordinal-makespan-rational-every-m](research/ordinal-makespan-rational-every-m/README.md)
 - **Chemistry: a 2026 conjecture on fullerene diameters fails as printed (diam G₂,₄ = 28, not 29),** probably only because its stated range includes slopes 1 and 2 (short correction note). → [fullerene-diameter-conjecture-3](research/fullerene-diameter-conjecture-3/README.md)
 - **Chemistry: Chen–Huang–Lei's helical-minimum conjecture for maximal matchings fails at five hexagons (813 < 826) and holds from six on.** → [hexacyclic-maximal-matchings-conjecture](research/hexacyclic-maximal-matchings-conjecture/README.md)
+- **Chemistry: Din's Open Problem 1 on the resonance-weighted Kirchhoff index is false. [4]Helicene, not tetracene, is the minimum at four rings (exact through nine rings),** and there is an explicit evaluation for starphenes with arbitrary arms. → [resonance-kirchhoff-din-open-problem-1](research/resonance-kirchhoff-din-open-problem-1/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

@@ -1,0 +1,14 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Star.starphene' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.linear.match_check' does not depend on any axioms
+'Four.linear.inverse_check' depends on axioms: [propext]
+'Four.linear.sum_check' depends on axioms: [propext]
+'Four.zigzag.match_check' does not depend on any axioms
+'Four.zigzag.inverse_check' depends on axioms: [propext]
+'Four.zigzag.sum_check' depends on axioms: [propext]
+'Four.bent.match_check' does not depend on any axioms
+'Four.bent.inverse_check' depends on axioms: [propext]
+'Four.bent.sum_check' depends on axioms: [propext]
+'Four.comparison' does not depend on any axioms
+Lean rejected a corrupted inverse scale
+exit=0
