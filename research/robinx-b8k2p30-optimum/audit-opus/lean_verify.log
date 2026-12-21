@@ -1,0 +1,27 @@
+Checking Model
+Checking Game
+Checking Scan
+Checking Sound
+Checking Upper
+'B8.upper' depends on axioms: [propext, Quot.sound]
+Checking Case0000
+Checking Case0001
+Checking Case0010
+Checking Case0011
+Checking Case0100
+Checking Case0101
+Checking Case0110
+Checking Case0111
+Checking Case1000
+Checking Case1001
+Checking Case1010
+Checking Case1011
+Checking Case1100
+Checking Case1101
+Checking Case1110
+Checking Case1111
+'B8.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	3m46.805s
+user	3m39.186s
+sys	0m9.269s

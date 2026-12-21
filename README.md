@@ -90,6 +90,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Quantum error correction: optimal codes of length 99 over local dimension 8 for five dimensions** (distances 4–8). → [quantum-codes-length-99-local-dimension-8](research/quantum-codes-length-99-local-dimension-8/README.md)
 - **Learning theory: the VC dimension of bounded tetrahedra in ℝ³ is exactly 16** (previously 14 ≤ V ≤ 16). → [vc-dimension-bounded-tetrahedra](research/vc-dimension-bounded-tetrahedra/README.md)
 - **Reaction networks: the ten bistable classes of Banaji, Boros and Hofbauer are all of them** (two species, four bimolecular reactions; paper proof). → [bistable-bimolecular-networks-four-reactions](research/bistable-bimolecular-networks-four-reactions/README.md)
+- **Statistical physics: the hard-core growth factor of the 4–8–8 lattice enclosed to 23 digits, and 18 errors corrected in the archived free-boundary tables.** → [lattice-488-hard-core-growth-factor](research/lattice-488-hard-core-growth-factor/README.md)
+- **Sports timetabling: RobinX instance B8K2P30 solved to optimality, with penalty 10** (best known was 11). → [robinx-b8k2p30-optimum](research/robinx-b8k2p30-optimum/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

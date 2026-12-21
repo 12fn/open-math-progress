@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bound>
+    <MetaData>
+        <InstanceName>./Repository/SoftConstraintOptimization/Instances/B8K2P30.xml</InstanceName>
+        <BoundName>B8K2P30_Bound</BoundName>
+        <Contributor>Finn Norris</Contributor>
+        <Date year="2026" month="12" day="20"/>
+        <Remarks>Exhaustive home-away patterns and refutations by pairs of games. See proof.md and certs/lower.txt.</Remarks>
+    </MetaData>
+    <LowerBound>
+        <Infeasibility>0</Infeasibility>
+        <Objective>10</Objective>
+    </LowerBound>
+</Bound>

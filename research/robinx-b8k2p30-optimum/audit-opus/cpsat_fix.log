@@ -1,0 +1,192 @@
+
+Starting CP-SAT solver v9.15.6755
+Parameters: max_time_in_seconds: 60 log_search_progress: true num_workers: 4
+
+Initial optimization model '': (model_fingerprint: 0x970898d936ec0f6d)
+#Variables: 1'222 (#ints: 1 in objective) (897 primary variables)
+  - 1'192 Booleans in [0,1]
+  - 28 in [0,3]
+  - 1 in [0,200]
+  - 1 in [0,1000]
+#kBoolOr: 400 (#literals: 1'392)
+#kExactlyOne: 168 (#literals: 2'352)
+#kLinear1: 2'102 (#enforced: 2'016 #multi: 2'016)
+#kLinear3: 208
+#kLinearN: 114 (#terms: 1'223)
+
+Starting presolve at 0.00s
+  1.54e-04s  0.00e+00d  [DetectDominanceRelations] 
+  4.42e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  8.22e-06s  0.00e+00d  [ExtractEncodingFromLinear] 
+  9.30e-06s  0.00e+00d  [DetectDuplicateColumns] 
+  8.91e-06s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 1'222 nodes and 0 arcs.
+[Symmetry] Symmetry computation done. time: 6.7472e-05 dtime: 7.332e-05
+  2.00e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  4.87e-04s  0.00e+00d  [Probe] 
+  8.21e-06s  0.00e+00d  [MaxClique] 
+  1.63e-05s  0.00e+00d  [PresolveToFixPoint] 
+  9.03e-06s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  9.39e-06s  0.00e+00d  [DetectDuplicateConstraints] 
+  4.45e-06s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  5.30e-06s  0.00e+00d  [DetectDominatedLinearConstraints] 
+  5.36e-06s  0.00e+00d  [DetectDifferentVariables] 
+  7.15e-06s  0.00e+00d  [ProcessSetPPC] 
+  9.06e-05s  0.00e+00d  [TransformClausesToExactlyOne] 
+  6.64e-06s  0.00e+00d  [DetectEncodedComplexDomains] 
+  6.29e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  1.82e-06s  0.00e+00d  [FindBigAtMostOneAndLinearOverlap] 
+  4.80e-06s  0.00e+00d  [FindBigVerticalLinearOverlap] 
+  4.90e-06s  0.00e+00d  [FindBigHorizontalLinearOverlap] 
+  6.91e-06s  0.00e+00d  [MergeClauses] 
+  1.28e-05s  0.00e+00d  [PresolveToFixPoint] 
+  1.11e-05s  0.00e+00d  [PresolveToFixPoint] 
+  6.32e-06s  0.00e+00d  [DetectDuplicateColumns] 
+  5.26e-06s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 1'222 nodes and 0 arcs.
+[Symmetry] Symmetry computation done. time: 4.9409e-05 dtime: 7.332e-05
+  6.43e-06s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  3.68e-04s  0.00e+00d  [Probe] 
+  5.87e-06s  0.00e+00d  [MaxClique] 
+  2.48e-05s  0.00e+00d  [PresolveToFixPoint] 
+  8.59e-06s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  7.95e-06s  0.00e+00d  [DetectDuplicateConstraints] 
+  4.42e-06s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  5.28e-06s  0.00e+00d  [DetectDominatedLinearConstraints] 
+  5.60e-06s  0.00e+00d  [DetectDifferentVariables] 
+  6.99e-06s  0.00e+00d  [ProcessSetPPC] 
+  8.63e-05s  0.00e+00d  [TransformClausesToExactlyOne] 
+  6.10e-06s  0.00e+00d  [DetectEncodedComplexDomains] 
+  6.42e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  1.97e-06s  0.00e+00d  [FindBigAtMostOneAndLinearOverlap] 
+  4.64e-06s  0.00e+00d  [FindBigVerticalLinearOverlap] 
+  4.83e-06s  0.00e+00d  [FindBigHorizontalLinearOverlap] 
+  6.78e-06s  0.00e+00d  [MergeClauses] 
+  1.25e-05s  0.00e+00d  [PresolveToFixPoint] 
+  4.62e-06s  0.00e+00d  [MergeNoOverlap] 
+  4.67e-06s  0.00e+00d  [MergeNoOverlap2D] 
+  2.20e-05s  0.00e+00d  [ExpandObjective] 
+
+Presolve summary:
+  - 0 affine relations were detected.
+  - rule 'bool_and: non-reified' was applied 40 times.
+  - rule 'bool_or: always true' was applied 427 times.
+  - rule 'bool_or: implications' was applied 59 times.
+  - rule 'bool_or: only one literal' was applied 64 times.
+  - rule 'deductions: 288 stored' was applied 1 time.
+  - rule 'enforcement: false literal' was applied 2'035 times.
+  - rule 'enforcement: true literal' was applied 328 times.
+  - rule 'exactly_one: removed literals' was applied 36 times.
+  - rule 'exactly_one: satisfied' was applied 168 times.
+  - rule 'exactly_one: size one' was applied 36 times.
+  - rule 'linear1: x in domain' was applied 86 times.
+  - rule 'linear2: convert ax + by != cte to clauses' was applied 46 times.
+  - rule 'linear: always true' was applied 58 times.
+  - rule 'linear: empty' was applied 77 times.
+  - rule 'linear: fixed or dup variables' was applied 154 times.
+  - rule 'linear: negative clause' was applied 52 times.
+  - rule 'linear: positive clause' was applied 52 times.
+  - rule 'linear: positive equal one' was applied 36 times.
+  - rule 'linear: reduced variable domains' was applied 77 times.
+  - rule 'linear: tightened into equality' was applied 1 time.
+  - rule 'linear: variable substitution 0' was applied 1 time.
+  - rule 'objective: variable not used elsewhere' was applied 221 times.
+  - rule 'presolve: 1221 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 2 times.
+  - rule 'variables: detect half reified value encoding' was applied 192 times.
+
+Presolved optimization model '': (model_fingerprint: 0xdac2fd725d39b2f)
+#Variables: 0 ( in objective) (0 primary variables)
+
+[Symmetry] Graph for symmetry has 0 nodes and 0 arcs.
+
+Preloading model.
+#Bound   0.01s best:inf   next:[10,10]    initial_domain
+The solution hint is complete and is feasible. Its objective value is 10.
+#Model   0.01s var:0/0 constraints:0/0
+
+Starting search at 0.01s with 4 workers.
+3 full problem subsolvers: [default_lp, max_lp, no_lp]
+1 first solution subsolver: [fj]
+3 interleaved subsolvers: [feasibility_pump, ls, rins/rens]
+2 helper subsolvers: [neighborhood_helper, synchronization_agent]
+
+#1       0.01s best:10    next:[]         default_lp
+#Done    0.01s default_lp
+
+Task timing                   n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+        'default_lp':         1 [  1.19ms,   1.19ms]   1.19ms   0.00ns   1.19ms         1 [ 10.00ns,  10.00ns]  10.00ns   0.00ns  10.00ns
+  'feasibility_pump':         1 [ 52.18us,  52.18us]  52.18us   0.00ns  52.18us         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
+                'fj':         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
+                'ls':         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
+            'max_lp':         1 [155.78us, 155.78us] 155.78us   0.00ns 155.78us         1 [ 10.00ns,  10.00ns]  10.00ns   0.00ns  10.00ns
+             'no_lp':         1 [  1.21ms,   1.21ms]   1.21ms   0.00ns   1.21ms         1 [ 10.00ns,  10.00ns]  10.00ns   0.00ns  10.00ns
+         'rins/rens':         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
+
+Search stats     Bools  Conflicts  Branches  Restarts  BacktrackToRoot  Backtrack  BoolPropag  IntegerPropag
+  'default_lp':      0          0         0         0                0          0           0              1
+      'max_lp':      0          0         0         0                0          0           0              0
+       'no_lp':      0          0         0         0                0          0           0              0
+
+SAT formula      Fixed  Equiv  Total  VarLeft  BinaryClauses  PermanentClauses  TemporaryClauses
+  'default_lp':      0      0      0        0              0                 0                 0
+      'max_lp':      0      0      0        0              0                 0                 0
+       'no_lp':      0      0      0        0              0                 0                 0
+
+SAT stats        ClassicMinim  LitRemoved  LitRemovedBinary  LitLearned  LitForgotten  Subsumed
+  'default_lp':             0           0                 0           0             0         0
+      'max_lp':             0           0                 0           0             0         0
+       'no_lp':             0           0                 0           0             0         0
+
+Vivification     Clauses  Decisions  LitTrue  Subsumed  LitRemoved  DecisionReused  Conflicts
+  'default_lp':        0          0        0         0           0               0          0
+      'max_lp':        0          0        0         0           0               0          0
+       'no_lp':        0          0        0         0           0               0          0
+
+Clause deletion    at_true  l_and_not(l)  to_binary  sub_conflict  sub_extra  sub_decisions  sub_eager  sub_vivify  sub_probing  sub_inpro  blocked  eliminated  forgotten  promoted  conflicts
+    'default_lp':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+        'max_lp':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+         'no_lp':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+
+LNS stats       Improv/Calls  Closed  Difficulty  TimeLimit
+  'rins/rens':           0/0      0%    5.00e-01       0.10
+
+Solutions (1)    Num   Rank
+  'default_lp':    2  [0,1]
+
+Objective bounds     Num
+  'initial_domain':    1
+
+Solution repositories    Added  Queried  Synchro
+    'alternative_path':      0        0        0
+      'best_solutions':      1        0        1
+   'fj solution hints':      0        0        0
+        'lp solutions':      0        0        0
+                'pump':      0        0
+
+Clauses shared    #Exported  #Imported  #BinaryRead  #BinaryTotal
+   'default_lp':          0          0            0             0
+       'max_lp':          0          0            0             0
+        'no_lp':          0          0            0             0
+
+LRAT_status: NA
+CpSolverResponse summary:
+status: OPTIMAL
+objective: 10
+best_bound: 10
+integers: 1
+booleans: 0
+conflicts: 0
+branches: 0
+propagations: 0
+integer_propagations: 1
+restarts: 0
+lp_iterations: 0
+walltime: 0.0135662
+usertime: 0.0135663
+deterministic_time: 3e-08
+gap_integral: 0
+solution_fingerprint: 0x88c120c6895f6914
+
+STATUS OPTIMAL
+P 10 bound None

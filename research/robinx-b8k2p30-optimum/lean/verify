@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run from the project root. Rebuild all modules, including hint literals.
+set -eu
+./scoped python3 lean/prepare.py
+for module in Model Game Scan Sound Upper; do
+    echo "Checking $module"
+    lean/run -o "lean/$module.olean" "lean/$module.lean"
+done
+for tag in 0000 0001 0010 0011 0100 0101 0110 0111 1000 1001 1010 1011 1100 1101 1110 1111; do
+    echo "Checking Case$tag"
+    lean/run -o "lean/Case$tag.olean" "lean/Case$tag.lean"
+done
+lean/run lean/Result.lean

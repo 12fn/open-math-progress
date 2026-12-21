@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+export TMPDIR=.
+./scoped g++ -std=c++17 -Wall -Wextra -O3 search.cpp -o search
+./scoped ./search 9 certs/lower.txt
+./scoped ./search 10 rounds.txt
+python3 export.py
+./scoped python3 check.py
