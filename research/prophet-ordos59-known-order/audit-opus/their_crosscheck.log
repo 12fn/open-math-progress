@@ -1,0 +1,7 @@
+108 rational rank and history comparisons passed
+Passed capacities 4 through 99999 using 174 stopping grids.
+Independent direct summation passed on all 174 grids, minimum margin after extension 5.3315084826977e-06
+
+real	1m1.011s
+user	0m29.705s
+sys	0m0.016s

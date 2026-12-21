@@ -1,0 +1,18 @@
+k=2 root C=1.595147486266  1/C=0.626901279418
+  stein sup L = (np.float64(0.3333335068229991), np.float64(0.001109995))  lambda used 0.3333333333333333  lambda_k 0.3333333333333333
+  stein random worst slack -1.8736544853867884e-16
+  mono {'min dcost/dt': np.float64(6.039937741064705e-07), 'min dcost/db': np.float64(0.002935173462667584), 'min (15) slack': np.float64(-0.015151345459810006)}
+  (16) m=1: max W(p)-W(0) = 7.616e-07 at (b,p,t)=(0, 0.030000000000000002, np.float64(1.2004000000000001))
+k=3 root C=1.459352571765  1/C=0.685235370360
+  stein sup L = (np.float64(0.25701977757554223), np.float64(0.822070675))  lambda used 0.26666666666666666  lambda_k 0.26666666666666666
+  stein random worst slack 3.3840991856875897e-09
+  mono {'min dcost/dt': np.float64(-8.881784197001252e-16), 'min dcost/db': np.float64(-6.661338147750939e-16), 'min (15) slack': np.float64(0.0009266921254214439)}
+  (16) m=1: max W(p)-W(0) = -8.107e-11 at (b,p,t)=(0, 0.0004, np.float64(0.0))
+  (16) m=2: max W(p)-W(0) = -5.539e-09 at (b,p,t)=(0, 0.0004, np.float64(0.0))
+k=4 root C=1.385858519403  1/C=0.721574378625
+  stein sup L = (np.float64(0.7974584632064681), np.float64(0.0016799800000000002))  lambda used 0.217  lambda_k 0.22857142857142856
+  stein random worst slack 5.564042424019949e-09
+  mono {'min dcost/dt': np.float64(-1.7763568394002505e-15), 'min dcost/db': np.float64(-8.881784197001252e-16), 'min (15) slack': np.float64(0.00122484447091609)}
+  (16) m=1: max W(p)-W(0) = -1.056e-10 at (b,p,t)=(0, 0.0004, np.float64(0.0))
+  (16) m=2: max W(p)-W(0) = -2.400e-09 at (b,p,t)=(0, 0.0004, np.float64(0.0))
+  (16) m=3: max W(p)-W(0) = -8.359e-09 at (b,p,t)=(0, 0.0004, np.float64(0.0))

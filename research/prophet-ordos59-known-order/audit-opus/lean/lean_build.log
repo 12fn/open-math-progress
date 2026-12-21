@@ -1,0 +1,9 @@
+'BernoulliBarrier.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliBarrier.endpoint_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliBarrier.stop_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliBarrier.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliBarrier.rank_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m19.380s
+user	0m5.791s
+sys	0m0.661s

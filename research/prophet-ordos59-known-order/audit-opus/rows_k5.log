@@ -1,0 +1,43 @@
+start 0 mode 0 R=40 ratio=0.8333333333 gap_to_rho=+8.607e-02 rows_with>=3atoms=40
+start 1 mode 1 R=9 ratio=0.7978642180 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 2 mode 2 R=29 ratio=0.7556018453 gap_to_rho=+8.339e-03 rows_with>=3atoms=0
+start 3 mode 0 R=10 ratio=0.7851345865 gap_to_rho=+3.787e-02 rows_with>=3atoms=9
+start 4 mode 1 R=21 ratio=0.7599013962 gap_to_rho=+1.264e-02 rows_with>=3atoms=0
+start 5 mode 2 R=29 ratio=0.7556634888 gap_to_rho=+8.400e-03 rows_with>=3atoms=0
+start 6 mode 0 R=24 ratio=0.8333333244 gap_to_rho=+8.607e-02 rows_with>=3atoms=24
+start 7 mode 1 R=21 ratio=0.7599014568 gap_to_rho=+1.264e-02 rows_with>=3atoms=0
+start 8 mode 2 R=21 ratio=0.7599034487 gap_to_rho=+1.264e-02 rows_with>=3atoms=0
+./audit-opus/rows.py:53: RuntimeWarning: overflow encountered in exp
+  u = 1/(1+np.exp(-x.reshape(R, k-1)))
+start 9 mode 0 R=16 ratio=0.7715838237 gap_to_rho=+2.432e-02 rows_with>=3atoms=12
+start 10 mode 1 R=9 ratio=0.7978672814 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 11 mode 2 R=9 ratio=0.7978619502 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 12 mode 0 R=16 ratio=0.8333333297 gap_to_rho=+8.607e-02 rows_with>=3atoms=16
+start 13 mode 1 R=37 ratio=0.7534842029 gap_to_rho=+6.221e-03 rows_with>=3atoms=0
+start 14 mode 2 R=21 ratio=0.7599031479 gap_to_rho=+1.264e-02 rows_with>=3atoms=0
+start 15 mode 0 R=10 ratio=0.8333284977 gap_to_rho=+8.607e-02 rows_with>=3atoms=10
+start 16 mode 1 R=9 ratio=0.7978619276 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 17 mode 2 R=21 ratio=0.7599030138 gap_to_rho=+1.264e-02 rows_with>=3atoms=0
+start 18 mode 0 R=16 ratio=0.8333332800 gap_to_rho=+8.607e-02 rows_with>=3atoms=16
+start 19 mode 1 R=9 ratio=0.7978616189 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 20 mode 2 R=9 ratio=0.7978614469 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 21 mode 0 R=16 ratio=0.7670785268 gap_to_rho=+1.982e-02 rows_with>=3atoms=13
+start 22 mode 1 R=21 ratio=0.7599013957 gap_to_rho=+1.264e-02 rows_with>=3atoms=0
+start 23 mode 2 R=21 ratio=0.7603761375 gap_to_rho=+1.311e-02 rows_with>=3atoms=0
+start 24 mode 0 R=6 ratio=0.8333365716 gap_to_rho=+8.607e-02 rows_with>=3atoms=6
+start 25 mode 1 R=9 ratio=0.7978642180 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 26 mode 2 R=29 ratio=0.7556021921 gap_to_rho=+8.339e-03 rows_with>=3atoms=0
+start 27 mode 0 R=6 ratio=0.8181931389 gap_to_rho=+7.093e-02 rows_with>=3atoms=3
+start 28 mode 1 R=13 ratio=0.7734115403 gap_to_rho=+2.615e-02 rows_with>=3atoms=0
+start 29 mode 2 R=9 ratio=0.7978621787 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 30 mode 0 R=24 ratio=0.8333333332 gap_to_rho=+8.607e-02 rows_with>=3atoms=24
+start 31 mode 1 R=29 ratio=0.7556004225 gap_to_rho=+8.337e-03 rows_with>=3atoms=0
+start 32 mode 2 R=13 ratio=0.7734116473 gap_to_rho=+2.615e-02 rows_with>=3atoms=0
+start 33 mode 0 R=40 ratio=0.8333333333 gap_to_rho=+8.607e-02 rows_with>=3atoms=40
+start 34 mode 1 R=29 ratio=0.7556002642 gap_to_rho=+8.337e-03 rows_with>=3atoms=0
+start 35 mode 2 R=9 ratio=0.7978619835 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 36 mode 0 R=6 ratio=0.8000097340 gap_to_rho=+5.275e-02 rows_with>=3atoms=4
+start 37 mode 1 R=13 ratio=0.7734115451 gap_to_rho=+2.615e-02 rows_with>=3atoms=0
+start 38 mode 2 R=9 ratio=0.7978617473 gap_to_rho=+5.060e-02 rows_with>=3atoms=0
+start 39 mode 0 R=32 ratio=0.8333333333 gap_to_rho=+8.607e-02 rows_with>=3atoms=32
+BEST (np.float64(0.7534842028609765), 37) rho 0.7472630058535036 gap 0.006221197007472923

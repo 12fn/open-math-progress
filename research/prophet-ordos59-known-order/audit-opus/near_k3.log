@@ -1,0 +1,11 @@
+k 3 deadlines {1: np.float64(2.4972000000000003), 2: np.float64(1.1508)} block means [np.float64(1.1508), np.float64(1.3464000000000003)]
+block array R 63 A/D 0.6863416555913393 rho 0.6852353730873733 gap 0.0011062825039660495
+trial 0 -> 0.686320935080 gap +1.086e-03 (vs block -2.072e-05) multiatom rows 0
+trial 1 -> 0.686333511300 gap +1.098e-03 (vs block -8.144e-06) multiatom rows 0
+trial 2 -> 0.686348451570 gap +1.113e-03 (vs block +6.796e-06) multiatom rows 0
+trial 3 -> 0.686387001406 gap +1.152e-03 (vs block +4.535e-05) multiatom rows 1
+trial 4 -> 0.686320935080 gap +1.086e-03 (vs block -2.072e-05) multiatom rows 0
+trial 5 -> 0.686332279538 gap +1.097e-03 (vs block -9.376e-06) multiatom rows 0
+trial 6 -> 0.686329714793 gap +1.094e-03 (vs block -1.194e-05) multiatom rows 0
+trial 7 -> 0.686395958888 gap +1.161e-03 (vs block +5.430e-05) multiatom rows 0
+BEST 0.686320935080184 gap to rho 0.0010855619928107352

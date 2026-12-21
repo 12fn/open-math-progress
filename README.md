@@ -115,6 +115,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Quantum entanglement: k = 2 is the only plateau of complete uniform hypergraph states, with an explicit first correction for every k > 2.** → [hypergraph-states-all-uniformities](research/hypergraph-states-all-uniformities/README.md)
 - **Celestial mechanics: all three symmetry types of Aydin and Batkhin's conjectured Hill-problem orbit families, proved locally for every resonance in a certified height band.** → [hill-problem-all-symmetry-types](research/hill-problem-all-symmetry-types/README.md)
 - **Celestial mechanics: the conjectured Hill-problem orbit families for every resonance on the elliptic range h < 1.3185,** outside a finite exceptional set. → [hill-problem-elliptic-range](research/hill-problem-elliptic-range/README.md)
+- **Prophet inequalities: ORdős problem 59 settled in the known-order reading. Weighted Bernoullis are extremal at every capacity k, so the one-Poisson formula is the exact constant for all independent distributions** (checked on two machines; needs expert review). → [prophet-ordos59-known-order](research/prophet-ordos59-known-order/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

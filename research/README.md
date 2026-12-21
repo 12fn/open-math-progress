@@ -146,6 +146,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [hypergraph-states-all-uniformities](hypergraph-states-all-uniformities/README.md) | Nöller–Gühne–Gachechiladze | quantum information | **Proved: plateau uniqueness, all k** |
 | [hill-problem-all-symmetry-types](hill-problem-all-symmetry-types/README.md) | Aydin–Batkhin 2025 | celestial mechanics | **Proved locally: all symmetry types, certified band** |
 | [hill-problem-elliptic-range](hill-problem-elliptic-range/README.md) | Aydin–Batkhin 2025 | celestial mechanics | **Proved: elliptic range outside a finite set** |
+| [prophet-ordos59-known-order](prophet-ordos59-known-order/README.md) | ORdős problem 59 | online algorithms | **Solved (known-order reading), all k** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
