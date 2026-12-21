@@ -1,0 +1,31 @@
+1 aut 4 subtotal 15482880
+2 aut 2 subtotal 46448640
+3 aut 4 subtotal 61931520
+4 aut 2 subtotal 92897280
+5 aut 2 subtotal 123863040
+6 aut 28 subtotal 126074880
+7 aut 14 subtotal 130498560
+8 aut 2 subtotal 161464320
+9 aut 2 subtotal 192430080
+10 aut 2 subtotal 223395840
+11 aut 2 subtotal 254361600
+12 aut 1 subtotal 316293120
+13 aut 2 subtotal 347258880
+14 aut 2 subtotal 378224640
+15 aut 2 subtotal 409190400
+16 aut 2 subtotal 440156160
+17 aut 2 subtotal 471121920
+18 aut 32 subtotal 473057280
+19 aut 8 subtotal 480798720
+20 aut 12 subtotal 485959680
+21 aut 336 subtotal 486144000
+direct count 486144000
+OK
+11416 graph types, weighted total 1815067494583200, direct covers to check 188
+labelled triple count 1815067494583200
+OK
+OK replay7 0 21 00f3432a6ca4cd1b 32053286 34.942
+OK replayb 0 188 acf8346c20905340 8831722 9.702
+{'n': 34, 'edges': 51, 'extra': 68, 'blocks': 102, 'girth': 5, 'connected': True, 'rep': [12]}
+s preserves blocks: True  order of s: 4  s preserves edges: True
+PASS []

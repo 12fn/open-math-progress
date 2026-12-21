@@ -1,0 +1,10 @@
+100000 types at 180481 leaves 1 prefixes 1.87s
+200000 types at 377275 leaves 1 prefixes 3.75s
+300000 types at 542440 leaves 1 prefixes 5.37s
+400000 types at 723134 leaves 1 prefixes 7.04s
+500000 types at 1311638 leaves 3 prefixes 13.28s
+600000 types at 1893495 leaves 4 prefixes 18.04s
+700000 types at 4739661 leaves 9 prefixes 42.16s
+800000 types at 9347902 leaves 16 prefixes 87.44s
+girth 5 split 16 0 / 1 of 83 total, 815161370 nodes 1417742057 edges 52276730 leaves 825840 types time 457.7663
+1 1 1 1 1 1 1 1 1 1 1 5 5 9 21 26 83 261 807 2901 10163 34793 120133 418898 1432114 4663742 13959392 37217754 87048958 

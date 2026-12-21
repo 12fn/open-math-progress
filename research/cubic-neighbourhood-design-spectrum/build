@@ -1,0 +1,2 @@
+#!/bin/bash
+exec ./run g++ -O3 -std=c++20 -march=native -fno-math-errno -fno-trapping-math -Wall -Wextra "$1.cpp" -o "$1"

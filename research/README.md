@@ -147,6 +147,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [hill-problem-all-symmetry-types](hill-problem-all-symmetry-types/README.md) | Aydin–Batkhin 2025 | celestial mechanics | **Proved locally: all symmetry types, certified band** |
 | [hill-problem-elliptic-range](hill-problem-elliptic-range/README.md) | Aydin–Batkhin 2025 | celestial mechanics | **Proved: elliptic range outside a finite set** |
 | [prophet-ordos59-known-order](prophet-ordos59-known-order/README.md) | ORdős problem 59 | online algorithms | **Solved (known-order reading), all k** |
+| [cubic-neighbourhood-design-spectrum](cubic-neighbourhood-design-spectrum/README.md) | Forbes–Rutherford 2024 | design theory | **Spectrum complete (28 impossible)** |
+| [planar-equilibria-collinear-sharp](planar-equilibria-collinear-sharp/README.md) | ACLPR 2021 | celestial mechanics | **Exact collinear count; local sharp bound** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

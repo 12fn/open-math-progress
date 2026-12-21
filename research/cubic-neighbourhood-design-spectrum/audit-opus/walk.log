@@ -1,0 +1,261 @@
+loaded {'g5': 825840, 'g6': 319821, 'g7': 21} 142.2 s
+census self-check 600 bad 0
+{'prop': 6000, 'acc': 947, 'hit_g5': 261, 'distinct_g5': 260, 'hit_g6': 127, 'distinct_g6': 125} 153
+{'prop': 12000, 'acc': 1863, 'hit_g5': 527, 'distinct_g5': 524, 'hit_g6': 238, 'distinct_g6': 236} 162
+{'prop': 18000, 'acc': 2780, 'hit_g5': 761, 'distinct_g5': 755, 'hit_g6': 364, 'distinct_g6': 361} 171
+{'prop': 24000, 'acc': 3696, 'hit_g5': 1014, 'distinct_g5': 1003, 'hit_g6': 480, 'distinct_g6': 475} 179
+{'prop': 30000, 'acc': 4647, 'hit_g5': 1256, 'distinct_g5': 1241, 'hit_g6': 605, 'distinct_g6': 598} 188
+{'prop': 36000, 'acc': 5577, 'hit_g5': 1494, 'distinct_g5': 1476, 'hit_g6': 731, 'distinct_g6': 722} 197
+{'prop': 42000, 'acc': 6499, 'hit_g5': 1771, 'distinct_g5': 1749, 'hit_g6': 825, 'distinct_g6': 814} 206
+{'prop': 48000, 'acc': 7411, 'hit_g5': 2032, 'distinct_g5': 2005, 'hit_g6': 921, 'distinct_g6': 909} 215
+{'prop': 54000, 'acc': 8298, 'hit_g5': 2295, 'distinct_g5': 2261, 'hit_g6': 1008, 'distinct_g6': 994} 227
+{'prop': 60000, 'acc': 9210, 'hit_g5': 2511, 'distinct_g5': 2472, 'hit_g6': 1154, 'distinct_g6': 1134} 240
+{'prop': 66000, 'acc': 10093, 'hit_g5': 2736, 'distinct_g5': 2696, 'hit_g6': 1274, 'distinct_g6': 1248} 254
+{'prop': 72000, 'acc': 10991, 'hit_g5': 2991, 'distinct_g5': 2946, 'hit_g6': 1367, 'distinct_g6': 1340} 267
+{'prop': 78000, 'acc': 11902, 'hit_g5': 3252, 'distinct_g5': 3201, 'hit_g6': 1466, 'distinct_g6': 1438} 281
+{'prop': 84000, 'acc': 12843, 'hit_g5': 3519, 'distinct_g5': 3463, 'hit_g6': 1563, 'distinct_g6': 1533} 294
+{'prop': 90000, 'acc': 13767, 'hit_g5': 3728, 'distinct_g5': 3669, 'hit_g6': 1703, 'distinct_g6': 1672} 308
+{'prop': 96000, 'acc': 14713, 'hit_g5': 3988, 'distinct_g5': 3921, 'hit_g6': 1830, 'distinct_g6': 1797} 322
+{'prop': 102000, 'acc': 15629, 'hit_g5': 4245, 'distinct_g5': 4173, 'hit_g6': 1938, 'distinct_g6': 1903} 335
+{'prop': 108000, 'acc': 16570, 'hit_g5': 4514, 'distinct_g5': 4435, 'hit_g6': 2034, 'distinct_g6': 1998} 349
+{'prop': 114000, 'acc': 17468, 'hit_g5': 4720, 'distinct_g5': 4641, 'hit_g6': 2180, 'distinct_g6': 2140} 362
+{'prop': 120000, 'acc': 18414, 'hit_g5': 4989, 'distinct_g5': 4900, 'hit_g6': 2271, 'distinct_g6': 2229} 376
+{'prop': 126000, 'acc': 19328, 'hit_g5': 5188, 'distinct_g5': 5090, 'hit_g6': 2414, 'distinct_g6': 2369} 389
+{'prop': 132000, 'acc': 20232, 'hit_g5': 5426, 'distinct_g5': 5327, 'hit_g6': 2508, 'distinct_g6': 2462} 402
+{'prop': 138000, 'acc': 21184, 'hit_g5': 5718, 'distinct_g5': 5609, 'hit_g6': 2603, 'distinct_g6': 2557} 416
+{'prop': 144000, 'acc': 22121, 'hit_g5': 5982, 'distinct_g5': 5866, 'hit_g6': 2706, 'distinct_g6': 2658} 429
+{'prop': 150000, 'acc': 23047, 'hit_g5': 6222, 'distinct_g5': 6104, 'hit_g6': 2846, 'distinct_g6': 2796} 444
+{'prop': 156000, 'acc': 24000, 'hit_g5': 6460, 'distinct_g5': 6340, 'hit_g6': 2974, 'distinct_g6': 2919} 457
+{'prop': 162000, 'acc': 24942, 'hit_g5': 6700, 'distinct_g5': 6575, 'hit_g6': 3110, 'distinct_g6': 3050} 471
+{'prop': 168000, 'acc': 25897, 'hit_g5': 6955, 'distinct_g5': 6827, 'hit_g6': 3229, 'distinct_g6': 3167} 485
+{'prop': 174000, 'acc': 26818, 'hit_g5': 7215, 'distinct_g5': 7083, 'hit_g6': 3316, 'distinct_g6': 3252} 498
+{'prop': 180000, 'acc': 27738, 'hit_g5': 7442, 'distinct_g5': 7305, 'hit_g6': 3434, 'distinct_g6': 3365} 511
+{'prop': 186000, 'acc': 28668, 'hit_g5': 7685, 'distinct_g5': 7541, 'hit_g6': 3538, 'distinct_g6': 3464} 525
+{'prop': 192000, 'acc': 29632, 'hit_g5': 7926, 'distinct_g5': 7778, 'hit_g6': 3675, 'distinct_g6': 3597} 538
+{'prop': 198000, 'acc': 30538, 'hit_g5': 8166, 'distinct_g5': 8006, 'hit_g6': 3762, 'distinct_g6': 3684} 552
+{'prop': 204000, 'acc': 31458, 'hit_g5': 8367, 'distinct_g5': 8202, 'hit_g6': 3906, 'distinct_g6': 3821} 565
+{'prop': 210000, 'acc': 32435, 'hit_g5': 8589, 'distinct_g5': 8418, 'hit_g6': 4082, 'distinct_g6': 3993} 579
+{'prop': 216000, 'acc': 33369, 'hit_g5': 8881, 'distinct_g5': 8702, 'hit_g6': 4165, 'distinct_g6': 4071} 592
+{'prop': 222000, 'acc': 34303, 'hit_g5': 9126, 'distinct_g5': 8939, 'hit_g6': 4289, 'distinct_g6': 4191} 606
+{'prop': 228000, 'acc': 35242, 'hit_g5': 9363, 'distinct_g5': 9171, 'hit_g6': 4413, 'distinct_g6': 4315} 619
+{'prop': 234000, 'acc': 36184, 'hit_g5': 9605, 'distinct_g5': 9410, 'hit_g6': 4553, 'distinct_g6': 4454} 633
+{'prop': 240000, 'acc': 37077, 'hit_g5': 9816, 'distinct_g5': 9616, 'hit_g6': 4674, 'distinct_g6': 4572} 646
+{'prop': 246000, 'acc': 37994, 'hit_g5': 10066, 'distinct_g5': 9857, 'hit_g6': 4792, 'distinct_g6': 4690} 659
+{'prop': 252000, 'acc': 38919, 'hit_g5': 10337, 'distinct_g5': 10116, 'hit_g6': 4876, 'distinct_g6': 4770} 673
+{'prop': 258000, 'acc': 39858, 'hit_g5': 10571, 'distinct_g5': 10342, 'hit_g6': 5015, 'distinct_g6': 4905} 686
+{'prop': 264000, 'acc': 40780, 'hit_g5': 10818, 'distinct_g5': 10582, 'hit_g6': 5136, 'distinct_g6': 5025} 700
+{'prop': 270000, 'acc': 41640, 'hit_g5': 11019, 'distinct_g5': 10775, 'hit_g6': 5252, 'distinct_g6': 5136} 713
+{'prop': 276000, 'acc': 42508, 'hit_g5': 11249, 'distinct_g5': 10997, 'hit_g6': 5364, 'distinct_g6': 5245} 727
+{'prop': 282000, 'acc': 43491, 'hit_g5': 11477, 'distinct_g5': 11219, 'hit_g6': 5494, 'distinct_g6': 5369} 740
+{'prop': 288000, 'acc': 44409, 'hit_g5': 11705, 'distinct_g5': 11441, 'hit_g6': 5600, 'distinct_g6': 5474} 753
+{'prop': 294000, 'acc': 45338, 'hit_g5': 11956, 'distinct_g5': 11687, 'hit_g6': 5716, 'distinct_g6': 5587} 767
+{'prop': 300000, 'acc': 46273, 'hit_g5': 12195, 'distinct_g5': 11921, 'hit_g6': 5843, 'distinct_g6': 5713} 780
+{'prop': 306000, 'acc': 47233, 'hit_g5': 12445, 'distinct_g5': 12165, 'hit_g6': 5966, 'distinct_g6': 5829} 794
+{'prop': 312000, 'acc': 48155, 'hit_g5': 12691, 'distinct_g5': 12405, 'hit_g6': 6061, 'distinct_g6': 5919} 807
+{'prop': 318000, 'acc': 49101, 'hit_g5': 12967, 'distinct_g5': 12669, 'hit_g6': 6163, 'distinct_g6': 6020} 821
+{'prop': 324000, 'acc': 50066, 'hit_g5': 13183, 'distinct_g5': 12880, 'hit_g6': 6330, 'distinct_g6': 6183} 834
+{'prop': 330000, 'acc': 50972, 'hit_g5': 13396, 'distinct_g5': 13086, 'hit_g6': 6467, 'distinct_g6': 6320} 848
+{'prop': 336000, 'acc': 51868, 'hit_g5': 13662, 'distinct_g5': 13341, 'hit_g6': 6547, 'distinct_g6': 6396} 861
+{'prop': 342000, 'acc': 52802, 'hit_g5': 13911, 'distinct_g5': 13587, 'hit_g6': 6656, 'distinct_g6': 6503} 875
+{'prop': 348000, 'acc': 53720, 'hit_g5': 14137, 'distinct_g5': 13807, 'hit_g6': 6795, 'distinct_g6': 6639} 888
+{'prop': 354000, 'acc': 54646, 'hit_g5': 14354, 'distinct_g5': 14019, 'hit_g6': 6949, 'distinct_g6': 6787} 902
+{'prop': 360000, 'acc': 55629, 'hit_g5': 14606, 'distinct_g5': 14258, 'hit_g6': 7096, 'distinct_g6': 6925} 915
+{'prop': 366000, 'acc': 56538, 'hit_g5': 14871, 'distinct_g5': 14512, 'hit_g6': 7196, 'distinct_g6': 7023} 929
+{'prop': 372000, 'acc': 57447, 'hit_g5': 15103, 'distinct_g5': 14735, 'hit_g6': 7313, 'distinct_g6': 7133} 942
+{'prop': 378000, 'acc': 58405, 'hit_g5': 15322, 'distinct_g5': 14948, 'hit_g6': 7475, 'distinct_g6': 7288} 956
+{'prop': 384000, 'acc': 59392, 'hit_g5': 15556, 'distinct_g5': 15179, 'hit_g6': 7622, 'distinct_g6': 7429} 969
+{'prop': 390000, 'acc': 60364, 'hit_g5': 15830, 'distinct_g5': 15442, 'hit_g6': 7743, 'distinct_g6': 7547} 983
+{'prop': 396000, 'acc': 61320, 'hit_g5': 16065, 'distinct_g5': 15670, 'hit_g6': 7881, 'distinct_g6': 7681} 997
+{'prop': 402000, 'acc': 62285, 'hit_g5': 16302, 'distinct_g5': 15898, 'hit_g6': 8025, 'distinct_g6': 7823} 1010
+{'prop': 408000, 'acc': 63205, 'hit_g5': 16541, 'distinct_g5': 16126, 'hit_g6': 8111, 'distinct_g6': 7905} 1023
+{'prop': 414000, 'acc': 64124, 'hit_g5': 16787, 'distinct_g5': 16366, 'hit_g6': 8233, 'distinct_g6': 8026} 1037
+{'prop': 420000, 'acc': 65079, 'hit_g5': 17051, 'distinct_g5': 16613, 'hit_g6': 8341, 'distinct_g6': 8132} 1050
+{'prop': 426000, 'acc': 66012, 'hit_g5': 17283, 'distinct_g5': 16837, 'hit_g6': 8470, 'distinct_g6': 8254} 1064
+{'prop': 432000, 'acc': 66932, 'hit_g5': 17514, 'distinct_g5': 17058, 'hit_g6': 8598, 'distinct_g6': 8377} 1077
+{'prop': 438000, 'acc': 67884, 'hit_g5': 17737, 'distinct_g5': 17273, 'hit_g6': 8759, 'distinct_g6': 8532} 1091
+{'prop': 444000, 'acc': 68786, 'hit_g5': 17954, 'distinct_g5': 17486, 'hit_g6': 8869, 'distinct_g6': 8631} 1104
+{'prop': 450000, 'acc': 69697, 'hit_g5': 18176, 'distinct_g5': 17700, 'hit_g6': 8982, 'distinct_g6': 8741} 1118
+{'prop': 456000, 'acc': 70658, 'hit_g5': 18436, 'distinct_g5': 17950, 'hit_g6': 9078, 'distinct_g6': 8833} 1131
+{'prop': 462000, 'acc': 71617, 'hit_g5': 18709, 'distinct_g5': 18214, 'hit_g6': 9177, 'distinct_g6': 8929} 1145
+{'prop': 468000, 'acc': 72603, 'hit_g5': 18950, 'distinct_g5': 18444, 'hit_g6': 9300, 'distinct_g6': 9048} 1158
+{'prop': 474000, 'acc': 73507, 'hit_g5': 19191, 'distinct_g5': 18679, 'hit_g6': 9421, 'distinct_g6': 9168} 1171
+{'prop': 480000, 'acc': 74426, 'hit_g5': 19433, 'distinct_g5': 18909, 'hit_g6': 9541, 'distinct_g6': 9282} 1185
+{'prop': 486000, 'acc': 75385, 'hit_g5': 19667, 'distinct_g5': 19135, 'hit_g6': 9705, 'distinct_g6': 9443} 1199
+{'prop': 492000, 'acc': 76303, 'hit_g5': 19924, 'distinct_g5': 19375, 'hit_g6': 9792, 'distinct_g6': 9522} 1212
+{'prop': 498000, 'acc': 77246, 'hit_g5': 20183, 'distinct_g5': 19625, 'hit_g6': 9914, 'distinct_g6': 9639} 1226
+{'prop': 504000, 'acc': 78189, 'hit_g5': 20447, 'distinct_g5': 19877, 'hit_g6': 10011, 'distinct_g6': 9729} 1239
+{'prop': 510000, 'acc': 79124, 'hit_g5': 20699, 'distinct_g5': 20123, 'hit_g6': 10156, 'distinct_g6': 9869} 1253
+{'prop': 516000, 'acc': 80125, 'hit_g5': 20963, 'distinct_g5': 20376, 'hit_g6': 10294, 'distinct_g6': 10001} 1266
+{'prop': 522000, 'acc': 81073, 'hit_g5': 21219, 'distinct_g5': 20614, 'hit_g6': 10423, 'distinct_g6': 10123} 1279
+{'prop': 528000, 'acc': 82036, 'hit_g5': 21462, 'distinct_g5': 20845, 'hit_g6': 10537, 'distinct_g6': 10232} 1290
+{'prop': 534000, 'acc': 82978, 'hit_g5': 21705, 'distinct_g5': 21080, 'hit_g6': 10659, 'distinct_g6': 10349} 1298
+{'prop': 540000, 'acc': 83928, 'hit_g5': 21984, 'distinct_g5': 21348, 'hit_g6': 10781, 'distinct_g6': 10466} 1312
+{'prop': 546000, 'acc': 84884, 'hit_g5': 22201, 'distinct_g5': 21554, 'hit_g6': 10928, 'distinct_g6': 10600} 1325
+{'prop': 552000, 'acc': 85800, 'hit_g5': 22422, 'distinct_g5': 21763, 'hit_g6': 11044, 'distinct_g6': 10712} 1338
+{'prop': 558000, 'acc': 86699, 'hit_g5': 22647, 'distinct_g5': 21979, 'hit_g6': 11165, 'distinct_g6': 10828} 1352
+{'prop': 564000, 'acc': 87567, 'hit_g5': 22853, 'distinct_g5': 22175, 'hit_g6': 11308, 'distinct_g6': 10965} 1366
+{'prop': 570000, 'acc': 88477, 'hit_g5': 23094, 'distinct_g5': 22410, 'hit_g6': 11410, 'distinct_g6': 11061} 1379
+{'prop': 576000, 'acc': 89378, 'hit_g5': 23327, 'distinct_g5': 22632, 'hit_g6': 11519, 'distinct_g6': 11162} 1393
+{'prop': 582000, 'acc': 90285, 'hit_g5': 23584, 'distinct_g5': 22876, 'hit_g6': 11610, 'distinct_g6': 11250} 1406
+{'prop': 588000, 'acc': 91207, 'hit_g5': 23843, 'distinct_g5': 23122, 'hit_g6': 11717, 'distinct_g6': 11351} 1415
+{'prop': 594000, 'acc': 92147, 'hit_g5': 24076, 'distinct_g5': 23345, 'hit_g6': 11870, 'distinct_g6': 11495} 1424
+{'prop': 600000, 'acc': 93064, 'hit_g5': 24314, 'distinct_g5': 23576, 'hit_g6': 11987, 'distinct_g6': 11600} 1433
+{'prop': 606000, 'acc': 94008, 'hit_g5': 24558, 'distinct_g5': 23807, 'hit_g6': 12116, 'distinct_g6': 11721} 1442
+{'prop': 612000, 'acc': 94948, 'hit_g5': 24781, 'distinct_g5': 24016, 'hit_g6': 12267, 'distinct_g6': 11865} 1450
+{'prop': 618000, 'acc': 95886, 'hit_g5': 24996, 'distinct_g5': 24220, 'hit_g6': 12405, 'distinct_g6': 11998} 1459
+{'prop': 624000, 'acc': 96759, 'hit_g5': 25229, 'distinct_g5': 24440, 'hit_g6': 12504, 'distinct_g6': 12092} 1468
+{'prop': 630000, 'acc': 97685, 'hit_g5': 25451, 'distinct_g5': 24652, 'hit_g6': 12647, 'distinct_g6': 12229} 1477
+{'prop': 636000, 'acc': 98610, 'hit_g5': 25687, 'distinct_g5': 24875, 'hit_g6': 12785, 'distinct_g6': 12362} 1486
+{'prop': 642000, 'acc': 99581, 'hit_g5': 25922, 'distinct_g5': 25092, 'hit_g6': 12925, 'distinct_g6': 12491} 1495
+{'prop': 648000, 'acc': 100523, 'hit_g5': 26170, 'distinct_g5': 25326, 'hit_g6': 13049, 'distinct_g6': 12612} 1504
+{'prop': 654000, 'acc': 101418, 'hit_g5': 26361, 'distinct_g5': 25506, 'hit_g6': 13164, 'distinct_g6': 12721} 1513
+{'prop': 660000, 'acc': 102319, 'hit_g5': 26602, 'distinct_g5': 25733, 'hit_g6': 13276, 'distinct_g6': 12831} 1522
+{'prop': 666000, 'acc': 103254, 'hit_g5': 26824, 'distinct_g5': 25942, 'hit_g6': 13422, 'distinct_g6': 12972} 1529
+{'prop': 672000, 'acc': 104169, 'hit_g5': 27043, 'distinct_g5': 26153, 'hit_g6': 13571, 'distinct_g6': 13112} 1534
+{'prop': 678000, 'acc': 105092, 'hit_g5': 27261, 'distinct_g5': 26359, 'hit_g6': 13713, 'distinct_g6': 13242} 1538
+{'prop': 684000, 'acc': 106033, 'hit_g5': 27473, 'distinct_g5': 26560, 'hit_g6': 13868, 'distinct_g6': 13392} 1543
+{'prop': 690000, 'acc': 106920, 'hit_g5': 27692, 'distinct_g5': 26762, 'hit_g6': 13994, 'distinct_g6': 13512} 1547
+{'prop': 696000, 'acc': 107902, 'hit_g5': 27968, 'distinct_g5': 27026, 'hit_g6': 14095, 'distinct_g6': 13606} 1551
+{'prop': 702000, 'acc': 108875, 'hit_g5': 28239, 'distinct_g5': 27276, 'hit_g6': 14204, 'distinct_g6': 13707} 1556
+{'prop': 708000, 'acc': 109813, 'hit_g5': 28492, 'distinct_g5': 27520, 'hit_g6': 14323, 'distinct_g6': 13819} 1560
+{'prop': 714000, 'acc': 110723, 'hit_g5': 28711, 'distinct_g5': 27726, 'hit_g6': 14442, 'distinct_g6': 13932} 1564
+{'prop': 720000, 'acc': 111678, 'hit_g5': 28971, 'distinct_g5': 27972, 'hit_g6': 14571, 'distinct_g6': 14056} 1569
+{'prop': 726000, 'acc': 112618, 'hit_g5': 29195, 'distinct_g5': 28183, 'hit_g6': 14713, 'distinct_g6': 14188} 1573
+{'prop': 732000, 'acc': 113606, 'hit_g5': 29457, 'distinct_g5': 28427, 'hit_g6': 14846, 'distinct_g6': 14312} 1577
+{'prop': 738000, 'acc': 114558, 'hit_g5': 29692, 'distinct_g5': 28648, 'hit_g6': 14979, 'distinct_g6': 14440} 1582
+{'prop': 744000, 'acc': 115504, 'hit_g5': 29973, 'distinct_g5': 28905, 'hit_g6': 15075, 'distinct_g6': 14530} 1586
+{'prop': 750000, 'acc': 116435, 'hit_g5': 30229, 'distinct_g5': 29143, 'hit_g6': 15203, 'distinct_g6': 14653} 1590
+{'prop': 756000, 'acc': 117360, 'hit_g5': 30442, 'distinct_g5': 29347, 'hit_g6': 15340, 'distinct_g6': 14783} 1595
+{'prop': 762000, 'acc': 118284, 'hit_g5': 30666, 'distinct_g5': 29562, 'hit_g6': 15468, 'distinct_g6': 14899} 1599
+{'prop': 768000, 'acc': 119213, 'hit_g5': 30894, 'distinct_g5': 29777, 'hit_g6': 15598, 'distinct_g6': 15019} 1603
+{'prop': 774000, 'acc': 120139, 'hit_g5': 31144, 'distinct_g5': 30011, 'hit_g6': 15715, 'distinct_g6': 15129} 1608
+{'prop': 780000, 'acc': 121057, 'hit_g5': 31413, 'distinct_g5': 30273, 'hit_g6': 15819, 'distinct_g6': 15225} 1612
+{'prop': 786000, 'acc': 121984, 'hit_g5': 31642, 'distinct_g5': 30487, 'hit_g6': 15935, 'distinct_g6': 15331} 1616
+{'prop': 792000, 'acc': 122861, 'hit_g5': 31895, 'distinct_g5': 30723, 'hit_g6': 16024, 'distinct_g6': 15414} 1621
+{'prop': 798000, 'acc': 123760, 'hit_g5': 32118, 'distinct_g5': 30933, 'hit_g6': 16157, 'distinct_g6': 15534} 1625
+{'prop': 804000, 'acc': 124705, 'hit_g5': 32317, 'distinct_g5': 31116, 'hit_g6': 16332, 'distinct_g6': 15693} 1629
+{'prop': 810000, 'acc': 125686, 'hit_g5': 32572, 'distinct_g5': 31357, 'hit_g6': 16478, 'distinct_g6': 15832} 1634
+{'prop': 816000, 'acc': 126613, 'hit_g5': 32782, 'distinct_g5': 31556, 'hit_g6': 16618, 'distinct_g6': 15966} 1638
+{'prop': 822000, 'acc': 127542, 'hit_g5': 33010, 'distinct_g5': 31765, 'hit_g6': 16748, 'distinct_g6': 16090} 1642
+{'prop': 828000, 'acc': 128492, 'hit_g5': 33263, 'distinct_g5': 32005, 'hit_g6': 16875, 'distinct_g6': 16207} 1646
+{'prop': 834000, 'acc': 129472, 'hit_g5': 33498, 'distinct_g5': 32225, 'hit_g6': 17011, 'distinct_g6': 16328} 1651
+{'prop': 840000, 'acc': 130426, 'hit_g5': 33800, 'distinct_g5': 32517, 'hit_g6': 17118, 'distinct_g6': 16428} 1655
+{'prop': 846000, 'acc': 131344, 'hit_g5': 34037, 'distinct_g5': 32743, 'hit_g6': 17248, 'distinct_g6': 16548} 1659
+{'prop': 852000, 'acc': 132299, 'hit_g5': 34278, 'distinct_g5': 32975, 'hit_g6': 17393, 'distinct_g6': 16685} 1664
+{'prop': 858000, 'acc': 133271, 'hit_g5': 34485, 'distinct_g5': 33170, 'hit_g6': 17546, 'distinct_g6': 16831} 1668
+{'prop': 864000, 'acc': 134191, 'hit_g5': 34732, 'distinct_g5': 33404, 'hit_g6': 17652, 'distinct_g6': 16934} 1672
+{'prop': 870000, 'acc': 135087, 'hit_g5': 34905, 'distinct_g5': 33560, 'hit_g6': 17810, 'distinct_g6': 17086} 1677
+{'prop': 876000, 'acc': 136009, 'hit_g5': 35146, 'distinct_g5': 33785, 'hit_g6': 17918, 'distinct_g6': 17191} 1681
+{'prop': 882000, 'acc': 136964, 'hit_g5': 35392, 'distinct_g5': 34011, 'hit_g6': 18049, 'distinct_g6': 17314} 1686
+{'prop': 888000, 'acc': 137932, 'hit_g5': 35634, 'distinct_g5': 34242, 'hit_g6': 18203, 'distinct_g6': 17458} 1690
+{'prop': 894000, 'acc': 138839, 'hit_g5': 35885, 'distinct_g5': 34479, 'hit_g6': 18319, 'distinct_g6': 17566} 1694
+{'prop': 900000, 'acc': 139789, 'hit_g5': 36127, 'distinct_g5': 34703, 'hit_g6': 18448, 'distinct_g6': 17688} 1699
+{'prop': 906000, 'acc': 140725, 'hit_g5': 36347, 'distinct_g5': 34910, 'hit_g6': 18591, 'distinct_g6': 17820} 1703
+{'prop': 912000, 'acc': 141604, 'hit_g5': 36567, 'distinct_g5': 35119, 'hit_g6': 18684, 'distinct_g6': 17906} 1707
+{'prop': 918000, 'acc': 142528, 'hit_g5': 36809, 'distinct_g5': 35344, 'hit_g6': 18821, 'distinct_g6': 18032} 1712
+{'prop': 924000, 'acc': 143454, 'hit_g5': 37068, 'distinct_g5': 35589, 'hit_g6': 18924, 'distinct_g6': 18127} 1716
+{'prop': 930000, 'acc': 144420, 'hit_g5': 37291, 'distinct_g5': 35804, 'hit_g6': 19085, 'distinct_g6': 18279} 1720
+{'prop': 936000, 'acc': 145361, 'hit_g5': 37547, 'distinct_g5': 36040, 'hit_g6': 19196, 'distinct_g6': 18382} 1725
+{'prop': 942000, 'acc': 146332, 'hit_g5': 37792, 'distinct_g5': 36268, 'hit_g6': 19333, 'distinct_g6': 18502} 1729
+{'prop': 948000, 'acc': 147282, 'hit_g5': 38066, 'distinct_g5': 36530, 'hit_g6': 19449, 'distinct_g6': 18612} 1733
+{'prop': 954000, 'acc': 148173, 'hit_g5': 38282, 'distinct_g5': 36716, 'hit_g6': 19556, 'distinct_g6': 18713} 1738
+{'prop': 960000, 'acc': 149112, 'hit_g5': 38545, 'distinct_g5': 36971, 'hit_g6': 19649, 'distinct_g6': 18801} 1742
+{'prop': 966000, 'acc': 149978, 'hit_g5': 38723, 'distinct_g5': 37133, 'hit_g6': 19771, 'distinct_g6': 18917} 1746
+{'prop': 972000, 'acc': 150891, 'hit_g5': 38967, 'distinct_g5': 37367, 'hit_g6': 19890, 'distinct_g6': 19029} 1751
+{'prop': 978000, 'acc': 151899, 'hit_g5': 39203, 'distinct_g5': 37595, 'hit_g6': 20046, 'distinct_g6': 19172} 1755
+{'prop': 984000, 'acc': 152796, 'hit_g5': 39432, 'distinct_g5': 37815, 'hit_g6': 20160, 'distinct_g6': 19275} 1759
+{'prop': 990000, 'acc': 153693, 'hit_g5': 39676, 'distinct_g5': 38044, 'hit_g6': 20265, 'distinct_g6': 19374} 1764
+{'prop': 996000, 'acc': 154614, 'hit_g5': 39903, 'distinct_g5': 38253, 'hit_g6': 20392, 'distinct_g6': 19498} 1768
+{'prop': 1002000, 'acc': 155555, 'hit_g5': 40133, 'distinct_g5': 38463, 'hit_g6': 20532, 'distinct_g6': 19623} 1772
+{'prop': 1008000, 'acc': 156479, 'hit_g5': 40358, 'distinct_g5': 38671, 'hit_g6': 20653, 'distinct_g6': 19734} 1777
+{'prop': 1014000, 'acc': 157432, 'hit_g5': 40641, 'distinct_g5': 38930, 'hit_g6': 20758, 'distinct_g6': 19833} 1781
+{'prop': 1020000, 'acc': 158337, 'hit_g5': 40883, 'distinct_g5': 39156, 'hit_g6': 20881, 'distinct_g6': 19949} 1785
+{'prop': 1026000, 'acc': 159266, 'hit_g5': 41154, 'distinct_g5': 39410, 'hit_g6': 20976, 'distinct_g6': 20036} 1790
+{'prop': 1032000, 'acc': 160226, 'hit_g5': 41418, 'distinct_g5': 39663, 'hit_g6': 21118, 'distinct_g6': 20171} 1794
+{'prop': 1038000, 'acc': 161123, 'hit_g5': 41606, 'distinct_g5': 39837, 'hit_g6': 21244, 'distinct_g6': 20286} 1798
+{'prop': 1044000, 'acc': 162023, 'hit_g5': 41820, 'distinct_g5': 40038, 'hit_g6': 21377, 'distinct_g6': 20410} 1803
+{'prop': 1050000, 'acc': 162943, 'hit_g5': 42071, 'distinct_g5': 40267, 'hit_g6': 21494, 'distinct_g6': 20517} 1807
+{'prop': 1056000, 'acc': 163927, 'hit_g5': 42341, 'distinct_g5': 40509, 'hit_g6': 21630, 'distinct_g6': 20644} 1811
+{'prop': 1062000, 'acc': 164868, 'hit_g5': 42627, 'distinct_g5': 40776, 'hit_g6': 21718, 'distinct_g6': 20724} 1816
+{'prop': 1068000, 'acc': 165815, 'hit_g5': 42851, 'distinct_g5': 40985, 'hit_g6': 21845, 'distinct_g6': 20844} 1820
+{'prop': 1074000, 'acc': 166755, 'hit_g5': 43153, 'distinct_g5': 41261, 'hit_g6': 21932, 'distinct_g6': 20922} 1824
+{'prop': 1080000, 'acc': 167668, 'hit_g5': 43353, 'distinct_g5': 41443, 'hit_g6': 22085, 'distinct_g6': 21066} 1829
+{'prop': 1086000, 'acc': 168567, 'hit_g5': 43588, 'distinct_g5': 41662, 'hit_g6': 22173, 'distinct_g6': 21148} 1834
+{'prop': 1092000, 'acc': 169461, 'hit_g5': 43790, 'distinct_g5': 41850, 'hit_g6': 22301, 'distinct_g6': 21263} 1839
+{'prop': 1098000, 'acc': 170414, 'hit_g5': 44049, 'distinct_g5': 42088, 'hit_g6': 22396, 'distinct_g6': 21350} 1843
+{'prop': 1104000, 'acc': 171345, 'hit_g5': 44273, 'distinct_g5': 42299, 'hit_g6': 22512, 'distinct_g6': 21457} 1848
+{'prop': 1110000, 'acc': 172255, 'hit_g5': 44495, 'distinct_g5': 42500, 'hit_g6': 22640, 'distinct_g6': 21569} 1855
+{'prop': 1116000, 'acc': 173204, 'hit_g5': 44712, 'distinct_g5': 42700, 'hit_g6': 22773, 'distinct_g6': 21690} 1859
+{'prop': 1122000, 'acc': 174173, 'hit_g5': 44962, 'distinct_g5': 42926, 'hit_g6': 22914, 'distinct_g6': 21822} 1864
+{'prop': 1128000, 'acc': 175097, 'hit_g5': 45212, 'distinct_g5': 43161, 'hit_g6': 23029, 'distinct_g6': 21931} 1869
+{'prop': 1134000, 'acc': 176022, 'hit_g5': 45459, 'distinct_g5': 43382, 'hit_g6': 23140, 'distinct_g6': 22039} 1874
+{'prop': 1140000, 'acc': 176939, 'hit_g5': 45702, 'distinct_g5': 43603, 'hit_g6': 23243, 'distinct_g6': 22129} 1879
+{'prop': 1146000, 'acc': 177901, 'hit_g5': 45949, 'distinct_g5': 43841, 'hit_g6': 23369, 'distinct_g6': 22244} 1883
+{'prop': 1152000, 'acc': 178808, 'hit_g5': 46208, 'distinct_g5': 44082, 'hit_g6': 23487, 'distinct_g6': 22352} 1887
+{'prop': 1158000, 'acc': 179755, 'hit_g5': 46470, 'distinct_g5': 44322, 'hit_g6': 23623, 'distinct_g6': 22478} 1892
+{'prop': 1164000, 'acc': 180699, 'hit_g5': 46717, 'distinct_g5': 44552, 'hit_g6': 23744, 'distinct_g6': 22596, 'hit_g7': 1, 'distinct_g7': 1} 1896
+{'prop': 1170000, 'acc': 181601, 'hit_g5': 46922, 'distinct_g5': 44742, 'hit_g6': 23892, 'distinct_g6': 22731, 'hit_g7': 1, 'distinct_g7': 1} 1900
+{'prop': 1176000, 'acc': 182527, 'hit_g5': 47127, 'distinct_g5': 44935, 'hit_g6': 24038, 'distinct_g6': 22872, 'hit_g7': 1, 'distinct_g7': 1} 1905
+{'prop': 1182000, 'acc': 183479, 'hit_g5': 47326, 'distinct_g5': 45120, 'hit_g6': 24204, 'distinct_g6': 23027, 'hit_g7': 1, 'distinct_g7': 1} 1909
+{'prop': 1188000, 'acc': 184428, 'hit_g5': 47562, 'distinct_g5': 45340, 'hit_g6': 24363, 'distinct_g6': 23171, 'hit_g7': 1, 'distinct_g7': 1} 1918
+{'prop': 1194000, 'acc': 185367, 'hit_g5': 47816, 'distinct_g5': 45578, 'hit_g6': 24452, 'distinct_g6': 23252, 'hit_g7': 1, 'distinct_g7': 1} 1927
+{'prop': 1200000, 'acc': 186243, 'hit_g5': 48037, 'distinct_g5': 45777, 'hit_g6': 24573, 'distinct_g6': 23358, 'hit_g7': 1, 'distinct_g7': 1} 1936
+{'prop': 1206000, 'acc': 187158, 'hit_g5': 48264, 'distinct_g5': 45987, 'hit_g6': 24706, 'distinct_g6': 23475, 'hit_g7': 1, 'distinct_g7': 1} 1945
+{'prop': 1212000, 'acc': 188060, 'hit_g5': 48504, 'distinct_g5': 46210, 'hit_g6': 24802, 'distinct_g6': 23557, 'hit_g7': 1, 'distinct_g7': 1} 1952
+{'prop': 1218000, 'acc': 188975, 'hit_g5': 48768, 'distinct_g5': 46453, 'hit_g6': 24914, 'distinct_g6': 23659, 'hit_g7': 1, 'distinct_g7': 1} 1957
+{'prop': 1224000, 'acc': 189916, 'hit_g5': 49002, 'distinct_g5': 46670, 'hit_g6': 25034, 'distinct_g6': 23773, 'hit_g7': 1, 'distinct_g7': 1} 1962
+{'prop': 1230000, 'acc': 190870, 'hit_g5': 49319, 'distinct_g5': 46967, 'hit_g6': 25133, 'distinct_g6': 23866, 'hit_g7': 1, 'distinct_g7': 1} 1967
+{'prop': 1236000, 'acc': 191802, 'hit_g5': 49581, 'distinct_g5': 47213, 'hit_g6': 25239, 'distinct_g6': 23960, 'hit_g7': 1, 'distinct_g7': 1} 1973
+{'prop': 1242000, 'acc': 192701, 'hit_g5': 49797, 'distinct_g5': 47420, 'hit_g6': 25379, 'distinct_g6': 24090, 'hit_g7': 1, 'distinct_g7': 1} 1978
+{'prop': 1248000, 'acc': 193656, 'hit_g5': 50056, 'distinct_g5': 47662, 'hit_g6': 25509, 'distinct_g6': 24210, 'hit_g7': 1, 'distinct_g7': 1} 1984
+{'prop': 1254000, 'acc': 194597, 'hit_g5': 50313, 'distinct_g5': 47908, 'hit_g6': 25625, 'distinct_g6': 24317, 'hit_g7': 1, 'distinct_g7': 1} 1989
+{'prop': 1260000, 'acc': 195527, 'hit_g5': 50573, 'distinct_g5': 48144, 'hit_g6': 25723, 'distinct_g6': 24410, 'hit_g7': 1, 'distinct_g7': 1} 1995
+{'prop': 1266000, 'acc': 196453, 'hit_g5': 50800, 'distinct_g5': 48354, 'hit_g6': 25853, 'distinct_g6': 24523, 'hit_g7': 1, 'distinct_g7': 1} 2000
+{'prop': 1272000, 'acc': 197395, 'hit_g5': 51029, 'distinct_g5': 48568, 'hit_g6': 25979, 'distinct_g6': 24632, 'hit_g7': 1, 'distinct_g7': 1} 2005
+{'prop': 1278000, 'acc': 198344, 'hit_g5': 51272, 'distinct_g5': 48796, 'hit_g6': 26122, 'distinct_g6': 24762, 'hit_g7': 1, 'distinct_g7': 1} 2010
+{'prop': 1284000, 'acc': 199222, 'hit_g5': 51474, 'distinct_g5': 48977, 'hit_g6': 26243, 'distinct_g6': 24872, 'hit_g7': 1, 'distinct_g7': 1} 2014
+{'prop': 1290000, 'acc': 200164, 'hit_g5': 51733, 'distinct_g5': 49219, 'hit_g6': 26369, 'distinct_g6': 24984, 'hit_g7': 1, 'distinct_g7': 1} 2019
+{'prop': 1296000, 'acc': 201080, 'hit_g5': 51944, 'distinct_g5': 49412, 'hit_g6': 26526, 'distinct_g6': 25125, 'hit_g7': 1, 'distinct_g7': 1} 2023
+{'prop': 1302000, 'acc': 202041, 'hit_g5': 52185, 'distinct_g5': 49627, 'hit_g6': 26643, 'distinct_g6': 25232, 'hit_g7': 1, 'distinct_g7': 1} 2028
+{'prop': 1308000, 'acc': 202933, 'hit_g5': 52369, 'distinct_g5': 49796, 'hit_g6': 26775, 'distinct_g6': 25352, 'hit_g7': 1, 'distinct_g7': 1} 2032
+{'prop': 1314000, 'acc': 203828, 'hit_g5': 52605, 'distinct_g5': 50016, 'hit_g6': 26874, 'distinct_g6': 25438, 'hit_g7': 1, 'distinct_g7': 1} 2036
+{'prop': 1320000, 'acc': 204768, 'hit_g5': 52845, 'distinct_g5': 50237, 'hit_g6': 26991, 'distinct_g6': 25547, 'hit_g7': 1, 'distinct_g7': 1} 2041
+{'prop': 1326000, 'acc': 205671, 'hit_g5': 53068, 'distinct_g5': 50434, 'hit_g6': 27112, 'distinct_g6': 25653, 'hit_g7': 1, 'distinct_g7': 1} 2045
+{'prop': 1332000, 'acc': 206596, 'hit_g5': 53307, 'distinct_g5': 50656, 'hit_g6': 27245, 'distinct_g6': 25770, 'hit_g7': 1, 'distinct_g7': 1} 2050
+{'prop': 1338000, 'acc': 207526, 'hit_g5': 53585, 'distinct_g5': 50915, 'hit_g6': 27328, 'distinct_g6': 25844, 'hit_g7': 1, 'distinct_g7': 1} 2055
+{'prop': 1344000, 'acc': 208470, 'hit_g5': 53806, 'distinct_g5': 51108, 'hit_g6': 27473, 'distinct_g6': 25977, 'hit_g7': 1, 'distinct_g7': 1} 2059
+{'prop': 1350000, 'acc': 209336, 'hit_g5': 54009, 'distinct_g5': 51298, 'hit_g6': 27587, 'distinct_g6': 26080, 'hit_g7': 1, 'distinct_g7': 1} 2067
+{'prop': 1356000, 'acc': 210251, 'hit_g5': 54218, 'distinct_g5': 51493, 'hit_g6': 27716, 'distinct_g6': 26201, 'hit_g7': 1, 'distinct_g7': 1} 2077
+{'prop': 1362000, 'acc': 211147, 'hit_g5': 54465, 'distinct_g5': 51726, 'hit_g6': 27849, 'distinct_g6': 26319, 'hit_g7': 1, 'distinct_g7': 1} 2086
+{'prop': 1368000, 'acc': 212059, 'hit_g5': 54706, 'distinct_g5': 51950, 'hit_g6': 27973, 'distinct_g6': 26433, 'hit_g7': 1, 'distinct_g7': 1} 2097
+{'prop': 1374000, 'acc': 212982, 'hit_g5': 54920, 'distinct_g5': 52147, 'hit_g6': 28111, 'distinct_g6': 26558, 'hit_g7': 1, 'distinct_g7': 1} 2108
+{'prop': 1380000, 'acc': 213891, 'hit_g5': 55164, 'distinct_g5': 52366, 'hit_g6': 28220, 'distinct_g6': 26655, 'hit_g7': 1, 'distinct_g7': 1} 2120
+{'prop': 1386000, 'acc': 214779, 'hit_g5': 55403, 'distinct_g5': 52584, 'hit_g6': 28304, 'distinct_g6': 26733, 'hit_g7': 1, 'distinct_g7': 1} 2131
+{'prop': 1392000, 'acc': 215701, 'hit_g5': 55643, 'distinct_g5': 52803, 'hit_g6': 28407, 'distinct_g6': 26822, 'hit_g7': 1, 'distinct_g7': 1} 2143
+{'prop': 1398000, 'acc': 216595, 'hit_g5': 55884, 'distinct_g5': 53023, 'hit_g6': 28508, 'distinct_g6': 26913, 'hit_g7': 1, 'distinct_g7': 1} 2154
+{'prop': 1404000, 'acc': 217530, 'hit_g5': 56083, 'distinct_g5': 53202, 'hit_g6': 28650, 'distinct_g6': 27038, 'hit_g7': 1, 'distinct_g7': 1} 2166
+{'prop': 1410000, 'acc': 218424, 'hit_g5': 56319, 'distinct_g5': 53421, 'hit_g6': 28755, 'distinct_g6': 27134, 'hit_g7': 1, 'distinct_g7': 1} 2179
+{'prop': 1416000, 'acc': 219372, 'hit_g5': 56567, 'distinct_g5': 53652, 'hit_g6': 28871, 'distinct_g6': 27236, 'hit_g7': 1, 'distinct_g7': 1} 2189
+{'prop': 1422000, 'acc': 220325, 'hit_g5': 56834, 'distinct_g5': 53885, 'hit_g6': 28974, 'distinct_g6': 27328, 'hit_g7': 1, 'distinct_g7': 1} 2197
+{'prop': 1428000, 'acc': 221209, 'hit_g5': 57065, 'distinct_g5': 54094, 'hit_g6': 29051, 'distinct_g6': 27397, 'hit_g7': 1, 'distinct_g7': 1} 2206
+{'prop': 1434000, 'acc': 222181, 'hit_g5': 57296, 'distinct_g5': 54305, 'hit_g6': 29192, 'distinct_g6': 27524, 'hit_g7': 1, 'distinct_g7': 1} 2215
+{'prop': 1440000, 'acc': 223080, 'hit_g5': 57516, 'distinct_g5': 54507, 'hit_g6': 29341, 'distinct_g6': 27654, 'hit_g7': 1, 'distinct_g7': 1} 2224
+{'prop': 1446000, 'acc': 224026, 'hit_g5': 57728, 'distinct_g5': 54700, 'hit_g6': 29507, 'distinct_g6': 27802, 'hit_g7': 1, 'distinct_g7': 1} 2233
+{'prop': 1452000, 'acc': 224981, 'hit_g5': 58007, 'distinct_g5': 54957, 'hit_g6': 29596, 'distinct_g6': 27881, 'hit_g7': 1, 'distinct_g7': 1} 2242
+{'prop': 1458000, 'acc': 225971, 'hit_g5': 58273, 'distinct_g5': 55203, 'hit_g6': 29722, 'distinct_g6': 27994, 'hit_g7': 1, 'distinct_g7': 1} 2251
+{'prop': 1464000, 'acc': 226948, 'hit_g5': 58521, 'distinct_g5': 55424, 'hit_g6': 29847, 'distinct_g6': 28105, 'hit_g7': 1, 'distinct_g7': 1} 2260
+{'prop': 1470000, 'acc': 227866, 'hit_g5': 58751, 'distinct_g5': 55633, 'hit_g6': 29967, 'distinct_g6': 28215, 'hit_g7': 1, 'distinct_g7': 1} 2269
+{'prop': 1476000, 'acc': 228803, 'hit_g5': 59019, 'distinct_g5': 55885, 'hit_g6': 30059, 'distinct_g6': 28298, 'hit_g7': 1, 'distinct_g7': 1} 2278
+{'prop': 1482000, 'acc': 229726, 'hit_g5': 59226, 'distinct_g5': 56073, 'hit_g6': 30202, 'distinct_g6': 28429, 'hit_g7': 1, 'distinct_g7': 1} 2287
+{'prop': 1488000, 'acc': 230660, 'hit_g5': 59479, 'distinct_g5': 56311, 'hit_g6': 30345, 'distinct_g6': 28562, 'hit_g7': 1, 'distinct_g7': 1} 2296
+{'prop': 1494000, 'acc': 231593, 'hit_g5': 59700, 'distinct_g5': 56516, 'hit_g6': 30485, 'distinct_g6': 28690, 'hit_g7': 1, 'distinct_g7': 1} 2305
+{'prop': 1500000, 'acc': 232522, 'hit_g5': 59927, 'distinct_g5': 56727, 'hit_g6': 30625, 'distinct_g6': 28814, 'hit_g7': 1, 'distinct_g7': 1} 2314
+{'prop': 1506000, 'acc': 233458, 'hit_g5': 60161, 'distinct_g5': 56938, 'hit_g6': 30750, 'distinct_g6': 28923, 'hit_g7': 1, 'distinct_g7': 1} 2324
+{'prop': 1512000, 'acc': 234418, 'hit_g5': 60438, 'distinct_g5': 57190, 'hit_g6': 30867, 'distinct_g6': 29029, 'hit_g7': 1, 'distinct_g7': 1} 2333
+{'prop': 1518000, 'acc': 235366, 'hit_g5': 60645, 'distinct_g5': 57375, 'hit_g6': 31030, 'distinct_g6': 29176, 'hit_g7': 1, 'distinct_g7': 1} 2343
+{'prop': 1524000, 'acc': 236311, 'hit_g5': 60898, 'distinct_g5': 57605, 'hit_g6': 31162, 'distinct_g6': 29295, 'hit_g7': 1, 'distinct_g7': 1} 2353
+{'prop': 1530000, 'acc': 237246, 'hit_g5': 61111, 'distinct_g5': 57792, 'hit_g6': 31294, 'distinct_g6': 29413, 'hit_g7': 1, 'distinct_g7': 1} 2363
+{'prop': 1536000, 'acc': 238164, 'hit_g5': 61307, 'distinct_g5': 57970, 'hit_g6': 31454, 'distinct_g6': 29557, 'hit_g7': 1, 'distinct_g7': 1} 2375
+{'prop': 1542000, 'acc': 239082, 'hit_g5': 61550, 'distinct_g5': 58198, 'hit_g6': 31571, 'distinct_g6': 29662, 'hit_g7': 1, 'distinct_g7': 1} 2385
+{'prop': 1548000, 'acc': 239991, 'hit_g5': 61778, 'distinct_g5': 58407, 'hit_g6': 31689, 'distinct_g6': 29766, 'hit_g7': 1, 'distinct_g7': 1} 2395
+FINAL {'prop': 1550700, 'acc': 240414, 'hit_g5': 61892, 'distinct_g5': 58516, 'hit_g6': 31751, 'distinct_g6': 29815, 'hit_g7': 1, 'distinct_g7': 1}

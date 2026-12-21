@@ -1,0 +1,49 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== Axis 04:34:31
+'Sharp.axis_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Line 04:34:36
+'Sharp.special_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Weights 04:34:41
+'Sharp.sharp_and_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.schur_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Cubic 04:34:46
+'Sharp.Q_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Rolle 04:34:51
+'Sharp.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Escape 04:34:55
+'Sharp.localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Neighborhood 04:35:00
+'Sharp.real_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Implicit 04:35:04
+'Sharp.implicit_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Force 04:35:10
+'Sharp.simple_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Branch 04:35:15
+'Sharp.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Uniform 04:35:20
+'Sharp.make_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Sharpness 04:35:25
+'Sharp.open_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== All 04:35:30
+'Sharp.arbitrary_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.open_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.arbitrary_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.open_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+DONE 04:35:34

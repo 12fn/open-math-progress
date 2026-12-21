@@ -1,0 +1,262 @@
+34 points, connected, 102 blocks, 510 pairs once, 51 twice
+Lean source matches certificate
+'Cubic.exists_order_34' depends on axioms: [propext, Quot.sound]
+rejected in /usr/bin/python3 (multiplicity at)
+rejected in /usr/bin/python3 (bad degree)
+rejected in ./verify28 (census mismatch)
+rejected in ./verify7 (isomorphic entries)
+rejected in ./verifyb (prices do not separate)
+rejected in ./verifyb (duplicate graph)
+rejected in lean (false)
+2 0 0 2 6636 849408 100987 0   nodes 24844820
+7 0 0 0 5 1279 828 0   nodes 23952
+3 1 1 0 106 14907 3572 0   nodes 2457959
+3 4 4 0 1223 26934 7159 0   nodes 713328
+2 0 0 6 1777 56864 13034 0   nodes 729620
+2 0 0 10 0 0 0 0   nodes 0
+2 0 0 14 0 0 0 0   nodes 0
+2 2 2 3 67725 2183328 420401 0   nodes 16519559
+2 2 2 7 103 856 344 0   nodes 5100
+2 2 2 11 0 0 0 0   nodes 0
+2 4 3 1 34728 1123584 216285 0   nodes 5318105
+2 4 3 5 7782 65400 23970 0   nodes 737600
+2 4 3 9 0 0 0 0   nodes 0
+2 4 4 0 34792 1127680 181686 0   nodes 59397680
+2 4 4 4 101215 853504 251871 0   nodes 12255403
+2 6 4 3 50104 418336 154950 0   nodes 6286688
+OK, all symmetry cases replayed
+1 aut 4 subtotal 15482880
+2 aut 2 subtotal 46448640
+3 aut 4 subtotal 61931520
+4 aut 2 subtotal 92897280
+5 aut 2 subtotal 123863040
+6 aut 28 subtotal 126074880
+7 aut 14 subtotal 130498560
+8 aut 2 subtotal 161464320
+9 aut 2 subtotal 192430080
+10 aut 2 subtotal 223395840
+11 aut 2 subtotal 254361600
+12 aut 1 subtotal 316293120
+13 aut 2 subtotal 347258880
+14 aut 2 subtotal 378224640
+15 aut 2 subtotal 409190400
+16 aut 2 subtotal 440156160
+17 aut 2 subtotal 471121920
+18 aut 32 subtotal 473057280
+19 aut 8 subtotal 480798720
+20 aut 12 subtotal 485959680
+21 aut 336 subtotal 486144000
+direct count 486144000
+1248 cliques, no cover, 28831400 calls
+1246 cliques, no cover, 31977453 calls
+1244 cliques, no cover, 41176720 calls
+1251 cliques, no cover, 31840752 calls
+1253 cliques, no cover, 34246021 calls
+1274 cliques, no cover, 22769545 calls
+1267 cliques, no cover, 27240802 calls
+1249 cliques, no cover, 26703082 calls
+1243 cliques, no cover, 23283867 calls
+1242 cliques, no cover, 29129788 calls
+1242 cliques, no cover, 33109258 calls
+1243 cliques, no cover, 22739791 calls
+1249 cliques, no cover, 21165916 calls
+1247 cliques, no cover, 25132296 calls
+1245 cliques, no cover, 19522437 calls
+1249 cliques, no cover, 36364322 calls
+1241 cliques, no cover, 29508956 calls
+1236 cliques, no cover, 59294854 calls
+1244 cliques, no cover, 34098766 calls
+1230 cliques, no cover, 36767546 calls
+1218 cliques, no cover, 210714358 calls
+OK
+11416 graph types, weighted total 1815067494583200, direct covers to check 188
+labelled triple count 1815067494583200
+1112 cliques, no cover, 3125146 calls
+1102 cliques, no cover, 1229236 calls
+1110 cliques, no cover, 1764859 calls
+1090 cliques, no cover, 743951 calls
+1099 cliques, no cover, 1302665 calls
+1140 cliques, no cover, 8940536 calls
+1121 cliques, no cover, 2637470 calls
+1122 cliques, no cover, 3477935 calls
+1111 cliques, no cover, 1770320 calls
+1109 cliques, no cover, 1954590 calls
+1121 cliques, no cover, 2995064 calls
+1129 cliques, no cover, 5233373 calls
+1113 cliques, no cover, 2846352 calls
+1099 cliques, no cover, 1054284 calls
+1111 cliques, no cover, 2902467 calls
+1095 cliques, no cover, 1120071 calls
+1113 cliques, no cover, 2512320 calls
+1102 cliques, no cover, 1066584 calls
+1103 cliques, no cover, 1159065 calls
+1105 cliques, no cover, 1840066 calls
+1104 cliques, no cover, 1850936 calls
+1120 cliques, no cover, 2690883 calls
+1104 cliques, no cover, 2024992 calls
+1113 cliques, no cover, 1833363 calls
+1111 cliques, no cover, 2966592 calls
+1095 cliques, no cover, 1393594 calls
+1086 cliques, no cover, 423782 calls
+1118 cliques, no cover, 2715010 calls
+1118 cliques, no cover, 2394409 calls
+1094 cliques, no cover, 528529 calls
+1092 cliques, no cover, 699603 calls
+1081 cliques, no cover, 493265 calls
+1102 cliques, no cover, 1105544 calls
+1104 cliques, no cover, 1075219 calls
+1100 cliques, no cover, 1055224 calls
+1120 cliques, no cover, 2837809 calls
+1104 cliques, no cover, 1098186 calls
+1114 cliques, no cover, 1889032 calls
+1101 cliques, no cover, 1236920 calls
+1092 cliques, no cover, 894635 calls
+1112 cliques, no cover, 2517889 calls
+1102 cliques, no cover, 1154555 calls
+1104 cliques, no cover, 1464400 calls
+1102 cliques, no cover, 1711365 calls
+1095 cliques, no cover, 1676124 calls
+1103 cliques, no cover, 1286111 calls
+1102 cliques, no cover, 1651131 calls
+1092 cliques, no cover, 848926 calls
+1097 cliques, no cover, 1265952 calls
+1092 cliques, no cover, 1049832 calls
+1110 cliques, no cover, 2175672 calls
+1109 cliques, no cover, 1848210 calls
+1112 cliques, no cover, 2036581 calls
+1100 cliques, no cover, 1077778 calls
+1120 cliques, no cover, 3220619 calls
+1101 cliques, no cover, 1215970 calls
+1108 cliques, no cover, 1627516 calls
+1103 cliques, no cover, 1594417 calls
+1103 cliques, no cover, 1533128 calls
+1109 cliques, no cover, 1622197 calls
+1099 cliques, no cover, 865345 calls
+1123 cliques, no cover, 5314900 calls
+1121 cliques, no cover, 5137604 calls
+1111 cliques, no cover, 2149005 calls
+1112 cliques, no cover, 1891299 calls
+1110 cliques, no cover, 1888252 calls
+1109 cliques, no cover, 1992803 calls
+1111 cliques, no cover, 2316760 calls
+1092 cliques, no cover, 1232108 calls
+1100 cliques, no cover, 1100938 calls
+1100 cliques, no cover, 1199814 calls
+1091 cliques, no cover, 807177 calls
+1119 cliques, no cover, 3237536 calls
+1100 cliques, no cover, 1360554 calls
+1100 cliques, no cover, 1076346 calls
+1100 cliques, no cover, 1598668 calls
+1093 cliques, no cover, 1018451 calls
+1111 cliques, no cover, 1990922 calls
+1111 cliques, no cover, 1646975 calls
+1124 cliques, no cover, 4792170 calls
+1115 cliques, no cover, 3723422 calls
+1121 cliques, no cover, 3798846 calls
+1129 cliques, no cover, 4245250 calls
+1108 cliques, no cover, 1457955 calls
+1117 cliques, no cover, 2305295 calls
+1121 cliques, no cover, 3861685 calls
+1131 cliques, no cover, 4182389 calls
+1122 cliques, no cover, 4748337 calls
+1138 cliques, no cover, 8014740 calls
+1120 cliques, no cover, 3780467 calls
+1120 cliques, no cover, 3529891 calls
+1112 cliques, no cover, 3835301 calls
+1120 cliques, no cover, 3950367 calls
+1120 cliques, no cover, 3997577 calls
+1111 cliques, no cover, 3479857 calls
+1113 cliques, no cover, 3374968 calls
+1113 cliques, no cover, 3033831 calls
+1110 cliques, no cover, 2438070 calls
+1117 cliques, no cover, 2413407 calls
+1111 cliques, no cover, 2388350 calls
+1120 cliques, no cover, 3828888 calls
+1111 cliques, no cover, 1984707 calls
+1119 cliques, no cover, 3218482 calls
+1114 cliques, no cover, 2516702 calls
+1111 cliques, no cover, 3008503 calls
+1111 cliques, no cover, 1974002 calls
+1120 cliques, no cover, 2946797 calls
+1111 cliques, no cover, 2216817 calls
+1112 cliques, no cover, 2912878 calls
+1120 cliques, no cover, 2523190 calls
+1111 cliques, no cover, 2012851 calls
+1124 cliques, no cover, 4002249 calls
+1118 cliques, no cover, 4399580 calls
+1136 cliques, no cover, 7760772 calls
+1119 cliques, no cover, 2837509 calls
+1118 cliques, no cover, 2611058 calls
+1123 cliques, no cover, 2931650 calls
+1127 cliques, no cover, 5749288 calls
+1136 cliques, no cover, 7198612 calls
+1111 cliques, no cover, 2489091 calls
+1118 cliques, no cover, 3769335 calls
+1119 cliques, no cover, 3631660 calls
+1111 cliques, no cover, 2019023 calls
+1120 cliques, no cover, 3377807 calls
+1111 cliques, no cover, 2556729 calls
+1104 cliques, no cover, 1081496 calls
+1111 cliques, no cover, 1814479 calls
+1111 cliques, no cover, 2706877 calls
+1111 cliques, no cover, 1944584 calls
+1111 cliques, no cover, 1846148 calls
+1111 cliques, no cover, 3222668 calls
+1109 cliques, no cover, 2358855 calls
+1109 cliques, no cover, 1894044 calls
+1102 cliques, no cover, 2269774 calls
+1111 cliques, no cover, 2786977 calls
+1102 cliques, no cover, 1564679 calls
+1104 cliques, no cover, 1653518 calls
+1101 cliques, no cover, 1201899 calls
+1102 cliques, no cover, 1076209 calls
+1102 cliques, no cover, 1318402 calls
+1093 cliques, no cover, 962659 calls
+1120 cliques, no cover, 2836920 calls
+1120 cliques, no cover, 3252756 calls
+1110 cliques, no cover, 2135649 calls
+1119 cliques, no cover, 2557180 calls
+1100 cliques, no cover, 1009018 calls
+1109 cliques, no cover, 1206577 calls
+1102 cliques, no cover, 1161316 calls
+1100 cliques, no cover, 859808 calls
+1109 cliques, no cover, 1856614 calls
+1118 cliques, no cover, 3519389 calls
+1091 cliques, no cover, 694064 calls
+1102 cliques, no cover, 1245009 calls
+1118 cliques, no cover, 4678446 calls
+1118 cliques, no cover, 3338155 calls
+1097 cliques, no cover, 2242991 calls
+1097 cliques, no cover, 1360358 calls
+1097 cliques, no cover, 1403685 calls
+1095 cliques, no cover, 1270110 calls
+1099 cliques, no cover, 1161088 calls
+1093 cliques, no cover, 1239078 calls
+1102 cliques, no cover, 1177543 calls
+1093 cliques, no cover, 1040833 calls
+1109 cliques, no cover, 1354170 calls
+1110 cliques, no cover, 1864568 calls
+1102 cliques, no cover, 1729970 calls
+1111 cliques, no cover, 2198432 calls
+1109 cliques, no cover, 2371931 calls
+1104 cliques, no cover, 1135480 calls
+1106 cliques, no cover, 1810782 calls
+1084 cliques, no cover, 622539 calls
+1089 cliques, no cover, 689652 calls
+1078 cliques, no cover, 478386 calls
+1098 cliques, no cover, 767589 calls
+1106 cliques, no cover, 2359731 calls
+1120 cliques, no cover, 5120895 calls
+1113 cliques, no cover, 3300418 calls
+1115 cliques, no cover, 2633712 calls
+1115 cliques, no cover, 3477422 calls
+1106 cliques, no cover, 3075764 calls
+1124 cliques, no cover, 6778902 calls
+1122 cliques, no cover, 4360044 calls
+1129 cliques, no cover, 5177018 calls
+1129 cliques, no cover, 9173656 calls
+1092 cliques, no cover, 2101906 calls
+1120 cliques, no cover, 9761874 calls
+1118 cliques, no cover, 5208105 calls
+1154 cliques, no cover, 23454828 calls
+OK

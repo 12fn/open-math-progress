@@ -1,0 +1,5 @@
+tree-like closed 6-walks per vertex 87
+girth 5 types 825840 distinct certs 825840 orbit sum 78804289006192189440000
+/usr/lib/python3.12/fractions.py:716: RuntimeWarning: overflow encountered in scalar add
+  return Fraction._from_coprime_ints(na * db + da * nb, da * db)
+girth 6 types 319821 distinct certs 319821 orbit sum 2999289381867978752
