@@ -1,6 +1,6 @@
 # An unweighted graph that amplifies selection under both Moran updates near neutrality
 
-> **Checking status (21 December 2026):** found and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** found and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session, which checked the certificate exactly with its own coefficients and matched 14 small graphs against the exact chain under both rules. Not checked by any human.
 
 **Scope, prior work and significance (21 December 2026).** We exhibit an **unweighted**, connected, simple 128-vertex graph (maximum degree 3) whose fixation probability, from a uniformly placed single mutant, exceeds that of the complete graph K_128 under **both** pure birth-death and pure death-birth Moran updating, for every 1 < r ≤ 1 + 1/330000. The death-birth comparison is against K_128 under death-birth itself, not against the classical Moran formula.
 
