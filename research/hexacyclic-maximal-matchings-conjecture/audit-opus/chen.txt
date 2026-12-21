@@ -1,0 +1,929 @@
+     MATCH
+Communications in Mathematical
+                                    MATCH Commun. Math. Comput. Chem. 97 (2027) 621–638
+                                                                        ISSN: 0340–6253
+  and in Computer Chemistry                               doi: 10.46793/match.97-2.14426
+
+
+
+
+       The Maximal Matching Polynomial of
+                         Hexacyclic Systems
+          Hanlin Chena,∗ , Guihua Huangb , Sijia Leia
+a
+    School of Mathematics, Changsha University, Changsha 410022, China
+         b
+           Beijing Vocational College of Labour and Social Security,
+                           Beijing 100029, China
+                                   hlchen@ccsu.edu.cn
+
+                                 (Received April 21, 2026)
+
+
+                                    Abstract
+           Hexacyclic systems have extensive applications in chemistry, co-
+       mbinatorics, and materials science, especially in the characteriza-
+       tion of molecular structures and network topologies. The maximal
+       matching polynomial is a fundamental graph invariant that encodes
+       crucial structural and combinatorial information of graphs, which
+       plays a key role in studying the matching properties and structural
+       stability of graphs. In this study, we derive a general computa-
+       tional formula for the maximal matching polynomial of hexacyclic
+       systems, which can be efficiently applied to any hexacyclic struc-
+       ture composed of hexagonal rings. Consequently, a computational
+       formula for the number of maximal matchings of an arbitrary hex-
+       acyclic system can be derived. Furthermore, we prove that among
+       all hexacyclic systems with the same length, the linear hexacyclic
+       system has the minimum saturation number.
+
+
+
+1      Introduction
+All graphs considered throughout this paper are finite and simple. For a
+graph G, we denote its vertex set and edge set by V (G) and E(G), re-
+    ∗ Corresponding author.
+
+
+     This work is licensed under a Creative Commons “Attribution
+     4.0 International” license.
+622
+spectively. For a vertex v ∈ V (G), its open neighborhood NG (v) consists
+of all vertices adjacent to v, while the closed neighborhood NG [v] includes
+v together with all its neighbors. Whenever the underlying graph is un-
+ambiguous, we write N (v) and N [v] for brevity. The degree of a vertex
+v ∈ V (G) is defined as dG (v) = |NG (v)|. For any vertex v ∈ V (G), G − v
+denotes the graph derived by removing vertex v and all its incident edges
+from G. Analogously, for two distinct vertices u, v ∈ V (G), G−u−v refers
+to the graph obtained by deleting both vertices u and v along with their
+incident edges. We use Pn and Cn to denote the path and cycle graph of
+order n, respectively. The distance dG (u, v) between two vertices u and
+v in G is defined as the number of edges in a shortest path connecting u
+and v; we simply write d(u, v) if G is clear from the context. Let M be a
+square matrix. We use tr(M) to represent its trace, and let e1 , e2 , e3 , e4 ,
+e5 , e6 , e7 , e8 , e9 denote the standard basis vectors in R9 .
+      A matching is a set of edges without shared vertices, meaning no two
+edges in the set are adjacent, forming a collection of independent edges.
+A vertex v ∈ V (G) is said to be saturated with respect to a matching
+M ⊆ E(G) if there exists an edge e ∈ M incident to v; otherwise, it
+is unsaturated. A maximal matching is a matching that cannot be ex-
+tended by adding another edge from the graph–it is maximal under set
+inclusion, though it may not include the largest possible number of edges.
+A maximum matching is a maximal matching of maximum cardinality.
+The matching number µ(G) of a graph G is the cardinality of a maximum
+matching. A perfect matching is a special matching that covers every ver-
+tex of the graph, such that each vertex is incident to exactly one edge in
+the matching, existing only when the graph has an even number of ver-
+tices and satisfies certain structural conditions. In chemical graph theory,
+a perfect matching corresponds to a Kekulé structure, and the enumera-
+tion of Kekulé structures plays a pivotal role in the study of benzenoid
+hydrocarbons. The saturation number s(G) of a graph G is defined as
+the minimum number of edges contained in any maximal matching of the
+graph, representing the smallest size a maximal matching can reach, which
+reflects the edge-saturation property of the graph under maximal match-
+ing constraints. For any graph G, the relationship between its matching
+                                                                            623
+number and saturation number satisfies µ(G)
+                                         2  ≤ s(G) ≤ µ(G).
+   Let K denote the set of all maximal matchings in a graph G. The
+maximal matching polynomial of a graph was first introduced by Došlić
+and Zubac [7] in 2016. For a graph G, it is defined as
+                               ∑︂             ∑︂
+                  Z(G, x) =         x|K| =            mk (G)xk ,
+                              K∈K            k≥s(G)
+
+
+where mk (G) denotes the number of maximal matchings of size k in graph
+G. The total number of maximal matchings of a graph G is defined as
+            ∑︁
+ζ(G) = |K| = k≥s(G) mk (G). The maximal matching polynomial evalu-
+ated at x = 1 coincides with the number of maximal matchings of G, i.e.,
+ζ(G) = Z(G, 1). As a carrier of important information such as the number
+of perfect matchings (Kekulé structures), the saturation number, and the
+number of maximal matchings, investigating the computation and related
+properties of maximal matching polynomials is both interesting and signif-
+icant. Recent research on the maximal matching and maximal matching
+polynomial can be found in [2, 5–7, 9, 14].
+   Coronoid hydrocarbons can be modeled as simple graphs known as
+coronoid systems. Notably, coronoid systems are rigorously defined within
+a planar regular hexagonal lattice. Let C ′ and C ′′ be two cycles embed-
+ded in this planar hexagonal lattice such that C ′′ lies strictly inside C ′ . A
+coronoid system is then defined as the induced graph formed by all vertices
+and edges situated on the outer perimeter C ′ , on the inner perimeter C ′′ ,
+and in the region interior to C ′ but exterior to C ′′ . As the most funda-
+mental subclass of coronoid systems, a primitive coronoid system refers to
+a catacondensed coronoid without internal vertices. It consists of a single
+macrocyclic assembly of hexagons fused only via linear and angular junc-
+tions, and possesses a well-defined inner perimeter, outer perimeter, and
+central cavity, making it the simplest cyclic hexagonal structure contain-
+ing an internal hole. A hollow hexagon is a subclass of primitive coronoid
+systems. It is characterized by exactly six outward-protruding corners and
+no inward-indented corners toward the central inner hole. Parameterized
+by six segment lengths, hollow hexagons correspond to kekulene and other
+related cycloarene molecules.
+624
+      Hexacyclic systems are closed ring-like cyclic hexagonal structures, em-
+bedded either in a planar hexagonal lattice or on a cylindrical lattice.
+Specifically, only hexacyclic systems embedded in a planar regular hexag-
+onal lattice satisfy the standard definitions of inner and outer perimeters.
+In contrast, for cylindrically embedded hexacyclic systems, the conven-
+tional inner and outer perimeters are reinterpreted as the top and bot-
+tom perimeters, respectively. Consider a hexacyclic system composed of
+h hexagons, where h is referred to as the system length. Such a sys-
+                                                                     (1)       (2)          (h)
+tem takes the form of a cyclic sequence of hexagons C6 , C6 , . . . , C6 .
+Each hexagon shares exactly one edge with its two immediate neighbors,
+and no vertex is shared by more than two hexagons in the entire struc-
+                                                                                             (i)
+ture. For each i ∈ {1, 2, . . . , h − 1}, denote the common edge of C6
+         (i+1)                                                                       (h)
+and C6           by ui vi ; let u0 v0 denote the shared edge between C6                    and
+  (1)
+C6 . The vertices u0 , u1 , . . . , uh−1 lie on the inner (top) perimeter, while
+                                                                    (h)
+v0 , v1 , . . . , vh−1 lie on the outer (bottom) perimeter. Within C6 , the ver-
+tex neighborhoods are specified as N (u0 ) = {p, v0 } and N (v0 ) = {q, u0 }.
+                                                     (i)
+Taking all indices modulo h, each hexagon C6               can be categorized by
+the shortest-path distances between consecutive perimeter vertices: an
+α-type if d(ui−1 , ui ) = d(vi−1 , vi ) = 2; a β-type if d(ui−1 , ui ) = 1 and
+d(vi−1 , vi ) = 3; a γ-type if d(ui−1 , ui ) = 3 and d(vi−1 , vi ) = 1. A general
+hexacyclic system is denoted as Fϑ1 ϑ2 ···ϑh with ϑi ∈ {α, β, γ}. Represen-
+tative configurations valid for arbitrary h include the uniform linear type
+Fαα···α , the helical type Fββ···β , and the alternating zig-zag type Fβγβγ··· .
+Cutting the cyclic shared edge u0 v0 in Fϑ1 ϑ2 ···ϑh transforms the closed hex-
+acyclic system into an open hexagonal chain Bϑ1 ϑ2 ···ϑh , where the original
+                                                           (1)                             (h)
+edge u0 v0 is split into two separate edges uv ∈ E(C6 ) and u′ v ′ ∈ E(C6 ).
+Furthermore, the isomorphism relation Fϑ ϑ ···ϑ ∼
+                                             1   2 =Fh
+                                                                holds, where
+                                                                 ϑ1 ϑ2 ···ϑh
+ϑi = α if ϑi = α; ϑi = γ if ϑi = β; ϑi = β if ϑi = γ. An illustrative exam-
+ple of a hexacyclic system and its corresponding open hexagonal chain is
+presented in Figure 1.
+    Based on the above definitions and classifications, coronoid systems
+(including primitive coronoid systems and hollow hexagons) are strictly
+confined to planar embeddings, whereas hexacyclic systems encompass
+both planar-embeddable and cylinder-embeddable subclasses. Consequ-
+                                                                                              625
+ently, both hollow hexagons and primitive coronoid systems fall within the
+planar-embeddable subclass of hexacyclic systems, which yields the strict
+hierarchical inclusion relation: Hollow hexagons ⊂ Primitive coronoid sys-
+tems ⊂ Hexacyclic systems.
+
+               β        α        β                         β       α        β
+           β                         α             β                            α
+               γ                   u3    β             γ                      u3    β
+                                              v3                                         v3
+           β pu             uu12
+                                     α             β p ′               uu12
+                                                                                α
+                    0                                      u u
+                                         v2                                         v2
+               β        α        β                     β           α        β
+                   v0       v1                               ′ v       v1
+               q                                       q v
+
+      Figure 1. Hexacylic system Fαβαβαβαββγββ and its corresponding
+                hexagonal chain.
+
+
+   Recently, the problems of computing and extremizing important invari-
+ant parameters for coronoid systems, hexacyclic systems, primitive coro-
+noid systems, and hollow hexagons have attracted considerable attention
+from researchers. For linear hexacyclic systems, the computation of several
+graph-spectrum-related parameters has been investigated in [8, 9, 11, 12].
+Explicit expressions for a number of distance-based topological indices of
+circumcised donut benzenoid systems were derived in [1]. In [4], Cruz,
+Santamarı́a-Galvis and Rada determined the extremal values of several
+vertex-degree-based (VDB) topological indices over the families of primi-
+tive coronoid systems, catacondensed coronoid systems, and circumscribed
+coronoid systems. In [13], Oz et al. proposed a method based on the trans-
+fer matrix technique and the Hosoya vector to compute the Hosoya index
+of arbitrary primitive coronoid systems. In [10], Lopera and Cruz com-
+puted the Szeged index of hollow hexagons via the cut method. Using
+the same technique, Cruz and Santamarı́a-Galvis [3] obtained the Mostar
+index of hollow hexagons and established the extremal values of this index
+over the class of hollow hexagons with a fixed number of hexagons. Further
+investigating the computation and extremal properties of additional topo-
+logical invariants over hexacyclic systems is therefore of both theoretical
+and practical importance.
+626
+      In [2], Chen and Zhang derived formulas for the maximal matching
+polynomials of phenylene and benzenoid chains, thereby completely char-
+acterizing the number of maximal matchings of all sizes for such chains.
+However, as an important class of graphical models, the distribution of
+maximal matchings on hexacyclic systems remains unexplored–including
+the number of perfect matchings, the saturation number, and the number
+of minimum maximal matchings. In this paper, by extending the method-
+ology developed in [2], we establish techniques to compute the maximal
+matching polynomial for an arbitrary hexacyclic system Fϑ1 ϑ2 ···ϑh . As a
+consequence, we derive a computational formula for the number of max-
+imal matchings in any hexacyclic system. Furthermore, we prove that,
+among all hexacyclic systems of a fixed length, the linear hexacyclic sys-
+tem attains the minimum saturation number.
+
+
+2       Main results
+In this section, we first investigate methods for computing the maximal
+matching polynomial of hexacyclic systems and then determine the mini-
+mum saturation number among all hexacyclic systems of a given length.
+      Before presenting the main results, we introduce some technical lemmas
+and related definitions.
+
+Lemma 2.1 ( [2]).       (i) If uv ∈ E(G) and dG (u) = 1, then Z(G, x) =
+                                  ∑︁
+       xZ(G − u − v, x) + x            Z(G − u − v − w, x).
+                              w∈NG (v)\{u}
+
+ (ii) For any graph G and vertex v ∈ V (G) satisfying N (v) = {u, w} and
+      uw ∈/ E(G), we have
+
+                Z(G, x) =xZ(G − u − v, x) + xZ(G − v − w, x)
+                                 ∑︂
+                         + x2             Z(G − u − w − s − t, x).
+                                s∈NG (u)\{v},
+                                t∈NG (w)\{v}
+
+
+                                                                     k
+                                                                    ∏︁
+(iii) For a graph G with k components R1 , . . . , Rk , Z(G, x) =         Z(Ri , x).
+                                                                    i=1
+                                                                            627
+Definition 2.1 ( [2]). Let G be a graph such that {pu, uv, vw} ⊆ E(G)
+and dG (u) = dG (v) = 2. The vector Zuv (G, x) corresponding to the edge
+uv is given by Zuv (G, x) = (Z(G, x), Z(G − u, x), Z(G − v, x), Z(G − u −
+v, x), Z(G − p − u, x), Z(G − v − w, x), Z(G − NG [u], x), Z(G − NG [v], x),
+Z(G − NG [u] − NG [v], x))⊤ .
+
+   The following three matrices will be used in the subsequent discussion
+of this paper, as shown in Ref. [2].
+                 ⎛                                                    ⎞
+                 x2      x2     x2   x3 + x 2   0    0    x3   x3   x3
+               ⎜ 0
+               ⎜         x2     0    2x2        x2   0    x2   0    0 ⎟⎟
+               ⎜ 0
+               ⎜         0      x2   2x2        0    x2   0    x2   0 ⎟⎟
+               ⎜ 0
+               ⎜         0      0    x2 + x     0    0    x2   x2   x2 ⎟
+                                                                       ⎟
+         A(x) =⎜
+               ⎜ x       0      x    0          0    0    0    0    0 ⎟⎟,
+               ⎜ x       x      0    0          0    0    0    0    0 ⎟
+               ⎜                                                       ⎟
+               ⎜ 0       0      x    x          0    x    0    0    0 ⎟
+               ⎜                                                       ⎟
+               ⎝ 0       x      0    x          x    0    0    0    0 ⎠
+                 1       0      0    0          0    0    0    0    0
+                 ⎛                                                    ⎞
+                 x2      x2     x2   x3 + x2    0    0    x3   x3   x3
+               ⎜ x
+               ⎜         0      x2   x2         0    x2   0    0    0 ⎟⎟
+               ⎜ 0
+               ⎜         x2     0    2x2        x2   0    x2   0    0 ⎟⎟
+               ⎜ x       0      x    0          0    0    0    0    0 ⎟
+               ⎜                                                       ⎟
+         B(x) =⎜
+               ⎜ 0       x      0    x2         0    0    0    x2   0 ⎟⎟,
+               ⎜ 0
+               ⎜         0      0    x2 + x     0    0    x2   x2   x2 ⎟
+                                                                       ⎟
+               ⎜ 0       x      0    x          0    0    0    0    0 ⎟
+               ⎜                                                       ⎟
+               ⎝ 0       0      x    x          0    x    0    0    0 ⎠
+                 0       0      0    x          0    0    0    x    0
+                 ⎛                                                    ⎞
+                 x2      x2     x2   x3 + x 2   0    0    x3   x3   x3
+               ⎜ 0
+               ⎜         0      x2   2x2        0    x2   0    x2   0 ⎟⎟
+               ⎜ x
+               ⎜         x2     0    x2         x2   0    0    0    0 ⎟⎟
+               ⎜ x       x      0    0          0    0    0    0    0 ⎟
+               ⎜                                                       ⎟
+         C(x) =⎜
+               ⎜ 0       0      0    x2 + x     0    0    x2   x2      ⎟.
+                                                                    x2 ⎟
+               ⎜ 0
+               ⎜         0      x    x2         0    0    x2   0    0 ⎟⎟
+               ⎜ 0       x      0    x          x    0    0    0    0 ⎟
+               ⎜                                                       ⎟
+               ⎝ 0       0      x    x          0    0    0    0    0 ⎠
+                 0       0      0    x          0    0    x    0    0
+
+
+Lemma 2.2 ( [2]). Let G be a graph obtained from the edge-coalescence
+of graph R and a hexagon, see Figure 2.                   Then (i) Zuv (G, x) =
+A(x)Zqr (R, x), (ii) Zuv (G, x) = B(x)Zpq (R, x) and (iii) Zuv (G, x) =
+628
+C(x)Zrw (R, x).
+
+
+                                                                                              p
+        p                                                                             u             q
+            q s                                                  R                    v             r
+   u                                                 s                                        w           s
+   v                R                                        q
+            r                                    u       p           t                    t         R
+        w       t                                v               r
+                                                     w
+                (i)                                          (ii)                                 (iii)
+
+                        Figure 2. The graphs employed in Lemma 2.2.
+
+
+      For convenience, we occasionally denote the maximal matching poly-
+nomial of a graph G by Z(G) and the vector Zuv (G, x) by Zuv (G), and
+resort to the notation Z(G, x) and Zuv (G, x) when explicitly emphasizing
+the variable x.
+      We present the main results of this paper in what follows.
+
+Theorem 2.1. For any hexacyclic system Fϑ1 ϑ2 ···ϑh with h hexagons, the
+maximal matching polynomial of Fϑ1 ϑ2 ···ϑh is
+
+                                                                     h
+                                                                 (︃ ∏︂           )︃
+                                 Z(Fϑ1 ϑ2 ···ϑh , x) = tr                  Mi (x) ,
+                                                                     i=1
+
+
+where Mi (x) = A(x) if ϑi = α, Mi (x) = B(x) if ϑi = β, Mi (x) = C(x)
+if ϑi = γ, and i ∈ {1, 2, . . . , h}.
+
+Proof. Let Fϑ1 ϑ2 ···ϑh be a hexacyclic system composed of a sequence of
+                (1)         (2)            (h)
+hexagons C6 , C6 , . . . , C6 . For i ∈ {1, 2, . . . , h − 1}, we denote the
+                   (i)       (i+1)                                        (h)
+common edge of C6 and C6           as ui vi , and the common edge of C6 and
+   (1)
+C6 as u0 v0 . For i ∈ {1, 2, 3, . . . , h}, we denote by Bϑi ϑi+1 ···ϑh the sub-
+                                                                      (i)   (i+1)
+chain of length h−i+1 composed of the sequence of hexagons C6 , C6                ,
+         (h)
+. . . , C6 , and define the functional matrix Mi (x) as: Mi (x) = A(x) if
+ϑi = α; Mi (x) = B(x) if ϑi = β; Mi (x) = C(x) if ϑi = γ.
+   Note that Fϑ ϑ ···ϑ =∼ F         , where ϑi = α if ϑi = α; ϑi = γ if
+                        1    2      h      ϑ1 ϑ2 ···ϑh
+ϑi = β; ϑi = β if ϑi = γ. We need to consider the following five cases. A
+detailed derivation is provided only for the first case. The remaining cases
+                                                                                    629
+can be treated in a similar manner; therefore, the detailed computational
+verification steps are omitted.
+      Case 1: ϑh−1 = ϑh = α.
+      For a hexacyclic system Fϑ1 ϑ2 ···ϑh with ϑh−1 = ϑh = α, assume that
+N (u0 ) = {p, s, v0 }, N (v0 ) = {q, t, u0 }, N (u0 ) ∩ N (uh−1 ) = {p}, N (v0 ) ∩
+N (vh−1 ) = {q}, N (uh−2 )∩N (uh−1 ) = {r} and N (vh−2 )∩N (vh−1 ) = {w}.
+   Note that Bϑ ϑ − q − v ′ − u′ − uh−1 − vh−1 ∼
+                        h−1   h                     = Bϑ ϑ − q − v ′ −
+                                                                     h−1   h
+
+u′ − uh−1 − r ∼
+              = P4 . By Lemma 2.1, we can verify that
+
+A(x)A(x)e7 =(2x4 (x + 1), 3x4 , 2x4 , x3 (x + 1), x4 , x3 (x + 1), x3 , 2x3 , x3 )⊤
+                 =x3 Zuh−2 vh−2 (Bϑh−1 ϑh − q − v ′ − u′ − uh−1 − vh−1 )
+                      + x3 Zuh−2 vh−2 (Bϑh−1 ϑh − q − v ′ − u′ − uh−1 − r).
+
+Then, by Lemma 2.2, we can get
+
+ x3 Z(Bϑ1 ···ϑh − q − N [u] − v ′ − u′ − uh−1 − vh−1 )
+                              + x3 Z(Bϑ1 ···ϑh − q − N [u] − v ′ − u′ − uh−1 − r)
+               (︂ h−2
+                  ∏︂          )︂
+      =x3 e⊤
+           7            Mi (x) Zuh−2 vh−2 (Bϑh−1 ϑh − q − v ′ − u′ − uh−1 − vh−1 )
+                 i=1
+                    (︂ h−2
+                       ∏︂          )︂
+        + x3 e⊤
+              7              Mi (x) Zuh−2 vh−2 (Bϑh−1 ϑh − q − v ′ − u′ − uh−1 − r)
+                      i=1
+            (︂ h−2
+               ∏︂          )︂                   h
+                                            (︂ ∏︂        )︂
+      =e⊤
+        7            Mi (x) A(x)A(x)e7 = e⊤
+                                          7       Mi (x)    e7 .
+              i=1                                    i=1
+
+
+We also note that A(x)A(x)e3 = (3x4 , 2x3 , x4 , x3 , 2x3 , x3 , x3 , x2 , x2 )⊤ =
+x2 Zuh−2 vh−2 (Bϑh−1 ϑh − q − v ′ − p − uh−1 ). Then, by Lemma 2.2, we can
+get
+
+       x2 Z(Bϑ1 ϑ2 ···ϑh − q − v − v ′ − p − uh−1 )
+                     (︂ h−2
+                        ∏︂          )︂
+          =x2 e⊤
+               3              Mi (x) Zuh−2 vh−2 (Bϑh−1 ϑh − q − v ′ − p − uh−1 )
+                        i=1
+                 (︂ h−2
+                    ∏︂           )︂               (︂ h−2
+                                                     ∏︂        )︂
+          =e⊤
+            3              Mi (x) A(x)A(x)e3 = e⊤
+                                                3        Mi (x) e3 .
+                     i=1                                   i=1
+630
+Let f1 (x) = x2 Z(Bϑ1 ϑ2 ···ϑh − N [u′ ] − N [v ′ ] − u − v). Then, by Definition
+2.1 and Lemma 2.2, we have
+
+        f1 (x) =x2 e⊤                         ′        ′
+                    4 Zuv (Bϑ1 ϑ2 ···ϑh − N [u ] − N [v ])
+                        (︂ h−2
+                           ∏︂          )︂
+               =x2 e⊤
+                    4            Mi (x) Zuh−2 vh−2 (Bϑh−1 ϑh − N [u′ ] − N [v ′ ]).
+                           i=1
+
+
+Thus, by applying Lemma 2.1 and the equations derived above, we have
+
+      xZ(Fϑ1 ϑ2 ···ϑh − q − v0 ) = x2 Z(Fϑ1 ϑ2 ···ϑh − q − v0 − p − u0 )
+                      + x2 Z(Fϑ1 ϑ2 ···ϑh − q − v0 − p − uh−1 )
+                      + x3 Z(Fϑ1 ϑ2 ···ϑh − q − v0 − u0 − uh−1 − s − vh−1 )
+                      + x3 Z(Fϑ1 ϑ2 ···ϑh − q − v0 − u0 − uh−1 − s − r)
+                   =x2 Z(Bϑ1 ϑ2 ···ϑh − N [u′ ] − N [v ′ ] − u − v)
+                      + x2 Z(Bϑ1 ϑ2 ···ϑh − q − v − v ′ − p − uh−1 )
+                      + x3 Z(Bϑ1 ϑ2 ···ϑh − q − N [u] − v ′ − u′ − uh−1 − vh−1 )
+                      + x3 Z(Bϑ1 ϑ2 ···ϑh − q − N [u] − v ′ − u′ − uh−1 − r),
+                                                           (︂ h−2
+                                                              ∏︂          )︂
+                   =f1 (x) + e⊤               ⊤
+                              3 A(x)A(x)e3 + e7                     Mi (x) e7 .
+                                                             i=1
+
+
+      We can obtain that x2 Zuh−2 vh−2 (Bϑh−1 ϑh − vh−1 − p − uh−1 − N [v ′ ]) =
+(x4 + x3 , x3 , x3 , x2 , x3 , x3 , x2 , x2 , x2 )⊤   = A(x)A(x)e1 by the use of
+Lemma 2.1. Then, by Definition 2.1 and Lemma 2.2 we get
+
+                                                                (︂ h−2
+                                                                   ∏︂          )︂
+x Z(Bϑ1 ϑ2 ···ϑh − vh−1 − p − uh−1 − N [v ]) =e⊤
+ 2
+                                               1
+                                                      ′
+                                                                         Mi (x) A(x)A(x)e1
+                                                                  i=1
+                                                                    h
+                                                                (︂ ∏︂         )︂
+                                                          =e⊤
+                                                            1           Mi (x) e1 .
+                                                                  i=1
+
+
+Similarly, note that A(x)A(x)e2 = (3x4 , x4 , 2x3 , x3 , x3 , 2x3 , x2 , x3 , x2 )⊤ =
+x2 Zuh−2 vh−2 (Bϑh−1 ϑh − q − vh−1 − p − u′ ). Then, we have
+
+x2 Z(Bϑ1 ϑ2 ···ϑh − q − vh−1 − p − u − u′ )
+                                                                                  631
+                           (︂ h−2
+                              ∏︂            )︂
+               =x2 e⊤
+                    2               Mi (x) Zuh−2 vh−2 (Bϑh−1 ϑh − q − vh−1 − p − u′ )
+                             i=1
+                       (︂ h−2
+                          ∏︂           )︂                   h
+                                                        (︂ ∏︂       )︂
+               =e⊤
+                 2               Mi (x) A(x)A(x)e2 = e⊤
+                                                      2       Mi (x) e2 .
+                           i=1                                 i=1
+
+
+In light of Lemma 2.1, we obtain that x3 Zuh−2 vh−2 (Bϑh−1 ϑh −vh−1 −uh−1 −
+r − N [v ′ ]) = (2x4 , x4 , x3 , x3 , 0, x3 , 0, x3 , 0)⊤ = A(x)A(x)e5 . By Lemma
+2.2, we get
+
+ x3 Z(Bϑ1 ϑ2 ···ϑh − vh−1 − u − uh−1 − r − s − N [v ′ ])
+              (︂ h−2
+                 ∏︂          )︂
+     =x3 e⊤
+          5            Mi (x) Zuh−2 vh−2 (Bϑh−1 ϑh − vh−1 − uh−1 − r − N [v ′ ])
+                i=1
+           (︂ h−2
+              ∏︂          )︂                   h
+                                           (︂ ∏︂       )︂
+     =e⊤
+       5            Mi (x) A(x)A(x)e5 = e⊤
+                                         5       Mi (x) e5 .
+              i=1                                      i=1
+
+
+Let f2 (x) = x3 Z(Bϑ1 ϑ2 ···ϑh − vh−1 − uh−1 − r − N [v ′ ] − u − v). By Lemma
+2.2, we have
+
+f2 (x) =x3 e⊤                                        ′
+            4 Zuv (Bϑ1 ···ϑh − vh−1 − uh−1 − r − N [v ])
+               (︂ h−2
+                  ∏︂            )︂
+      =x3 e⊤
+           4              Mi (x) Zuh−2 vh−2 (Bϑh−1 ϑh − vh−1 − uh−1 − r − N [v ′ ]).
+                    i=1
+
+
+Thus, by Lemma 2.1, we can further get
+
+  xZ(Fϑ1 ϑ2 ···ϑh − q − vh−1 ) = x2 Z(Bϑ1 ϑ2 ···ϑh − q − vh−1 − p − u − u′ )
+                     + x2 Z(Bϑ1 ϑ2 ···ϑh − vh−1 − p − uh−1 − N [v ′ ])
+                     + x3 Z(Bϑ1 ϑ2 ···ϑh − vh−1 − u − uh−1 − r − s − N [v ′ ])
+                     + x3 Z(Bϑ1 ϑ2 ···ϑh − vh−1 − uh−1 − r − N [v ′ ] − u − v)
+                              h
+                          (︂ ∏︂         )︂           h
+                                                 (︂ ∏︂        )︂
+                =e⊤
+                  2               Mi (x) e2 + e⊤
+                                               1       Mi (x)    e1
+                            i=1                      i=1
+                                 h
+                             (︂ ∏︂           )︂
+                     + e⊤
+                        5              Mi (x) e5 + f2 (x).
+                                 i=1
+632
+      Similarly, we can verify that
+
+                                                                                h
+                                                                            (︂ ∏︂         )︂
+x3 Z(Bϑ1 ϑ2 ···ϑh − v − v ′ − vh−1 − w − t − p − uh−1 ) = e⊤
+                                                           6                        Mi (x) e6 ,
+                                                                              i=1
+
+
+
+
+ x3 Z(Bϑ1 ϑ2 ···ϑh −N [v] − vh−1 − w − N [u′ ])
+                         + x3 Z(Bϑ1 ϑ2 ···ϑh − N [v] − v ′ − vh−1 − uh−1 − p − u′ )
+                                  h
+                              (︂ ∏︂            )︂
+                       =e⊤
+                         8               Mi (x) e8 ,
+                                   i=1
+
+
+and
+
+      x4 Z(Bϑ1 ϑ2 ···ϑh − N [v] − v ′ − vh−1 − w − N [u] − u′ − uh−1 − r)
+             + x3 Z(Bϑ1 ϑ2 ···ϑh − N [v] − v ′ − vh−1 − uh−1 − p − N [u] − u′ )
+                   h
+               (︂ ∏︂         )︂
+         =e⊤
+           9           Mi (x) e9 .
+                 i=1
+
+
+So, by Lemma 2.1 and the three equations above, we have
+
+x2 (Z(Fϑ1 ···ϑh − v0 − vh−1 − w − t) + Z(Fϑ1 ···ϑh − v0 − vh−1 − uh−1 − t))
+       =x3 Z(Bϑ1 ϑ2 ···ϑh − v − v ′ − vh−1 − w − t − p − uh−1 )
+         + x3 Z(Bϑ1 ϑ2 ···ϑh − N [v] − vh−1 − w − N [u′ ])
+         + x4 Z(Bϑ1 ϑ2 ···ϑh − N [v] − v ′ − vh−1 − w − N [u] − u′ − uh−1 − r)
+         + x3 Z(Bϑ1 ϑ2 ···ϑh − N [v] − v ′ − vh−1 − uh−1 − p − u′ )
+         + x3 Z(Bϑ1 ϑ2 ···ϑh − N [v] − v ′ − vh−1 − uh−1 − p − N [u] − u′ )
+                 h
+             (︂ ∏︂            )︂                 h
+                                             (︂ ∏︂         )︂           h
+                                                                    (︂ ∏︂       )︂
+       =e⊤
+         6           Mi (x)        e6 + e⊤
+                                         8
+                                                                  ⊤
+                                                     Mi (x) e8 + e9       Mi (x) e9 .
+              i=1                             i=1                     i=1
+
+
+On the other hand, we can verify that
+
+ x2 Z(Fϑ1 ϑ2 ···ϑh − v0 − vh−1 − w − u0 )
+                                                                                        633
+                          (︂ h−2
+                             ∏︂          )︂
+              =x2 e⊤
+                   4               Mi (x) Zuh−2 vh−2 (Bϑh−1 ϑh − v ′ − vh−1 − w − u′ ),
+                            i=1
+
+x2 Z(Fϑ1 ϑ2 ···ϑh − v0 − vh−1 − uh−1 − u0 )
+                  (︂ h−2
+                     ∏︂          )︂
+        = x2 e⊤
+              4            Mi (x) Zuh−2 vh−2 (Bϑh−1 ϑh − v ′ − vh−1 − uh−1 − u′ ).
+                    i=1
+
+
+Moreover, we can get that
+
+f1 (x)+f2 (x) + x2 Z(Fϑ1 ϑ2 ···ϑh − v0 − vh−1 − w − u0 )
+                                                                          h
+                                                                      (︂ ∏︂           )︂
+        + x2 Z(Fϑ1 ϑ2 ···ϑh − v0 − vh−1 − uh−1 − u0 ) = e⊤
+                                                         4                      Mi (x) e4 .
+                                                                          i=1
+
+
+  Therefore, by Lemma 2.1 and the above discussion, we conclude that
+
+ Z(Fϑ1 ϑ2 ···ϑh , x) =xZ(Fϑ1 ϑ2 ···ϑh − q − v0 ) + xZ(Fϑ1 ϑ2 ···ϑh − q − vh−1 )
+                       + x2 Z(Fϑ1 ϑ2 ···ϑh − v0 − vh−1 − w − t)
+                       + x2 Z(Fϑ1 ϑ2 ···ϑh − v0 − vh−1 − w − u0 )
+                       + x2 Z(Fϑ1 ϑ2 ···ϑh − v0 − vh−1 − uh−1 − t)
+                       + x2 Z(Fϑ1 ϑ2 ···ϑh − v0 − vh−1 − uh−1 − u0 )
+                          h
+                      (︂ ∏︂            )︂           h
+                                                (︂ ∏︂       )︂           h
+                                                                     (︂ ∏︂       )︂
+               = e⊤
+                  1              Mi (x) e1 + e⊤
+                                              2       Mi (x) e2 + e⊤
+                                                                   3       Mi (x) e3
+                           i=1                      i=1                   i=1
+                                     h
+                                 (︂ ∏︂         )︂           h
+                                                        (︂ ∏︂       )︂
+                       + e⊤
+                          4              Mi (x) e4 + e⊤
+                                                      5       Mi (x) e5
+                                   i=1                    i=1
+                                     h
+                                 (︂ ∏︂         )︂           h
+                                                        (︂ ∏︂       )︂
+                       + e⊤
+                          6              Mi (x) e6 + e⊤
+                                                      7       Mi (x) e7
+                                   i=1                    i=1
+                                     h
+                                 (︂ ∏︂         )︂           h
+                                                        (︂ ∏︂       )︂
+                       + e⊤
+                          8              Mi (x) e8 + e⊤
+                                                      9       Mi (x) e9
+                                   i=1                    i=1
+                           h
+                       (︃ ∏︂       )︃
+                    =tr      Mi (x) .
+                             i=1
+
+
+  Case 2: ϑh−1 = α and ϑh = β.
+  Similar to Case 1, by using Lemmas 2.1 and 2.2, we can derive the
+634
+following equation.
+                           ⎧ (︂ h−3                        )︂
+                                (︁ ∏︁        )︁
+                           ⎪
+                           ⎪
+                           ⎪ tr        Mi (x) A(x)A(x)B(x)           if ϑh−3 = α,
+                                   i=1
+                           ⎪
+                           ⎪
+                           ⎪
+                           ⎨ (︂(︁ h−3                      )︂
+                                    ∏︁       )︁
+      Z(Fϑ1 ϑ2 ···ϑh , x) = tr         Mi (x) B(x)A(x)B(x)           if ϑh−3 = β,
+                           ⎪
+                           ⎪       i=1
+                           ⎪ (︂(︁ h−3
+                           ⎪
+                           ⎪        ∏︁       )︁            )︂
+                           ⎩tr
+                           ⎪           Mi (x) C(x)A(x)B(x)           if ϑh−3 = γ.
+                                  i=1
+
+
+    Case 3: ϑh−1 = β and ϑh = α.
+    Adopting a similar method as Case 1, we can get the following equa-
+tion.
+                           ⎧ (︂ h−3                             )︂
+                                  (︁ ∏︁         )︁
+                           ⎪
+                           ⎪
+                           ⎪ tr          Mi (x)    A(x)B(x)A(x)      if ϑh−3 = α,
+                                     i=1
+                           ⎪
+                           ⎪
+                           ⎪
+                           ⎨ (︂(︁ h−3                          )︂
+                                      ∏︁        )︁
+      Z(Fϑ1 ϑ2 ···ϑh , x) = tr           Mi (x) B(x)B(x)A(x)         if ϑh−3 = β,
+                           ⎪
+                           ⎪         i=1
+                           ⎪
+                           ⎪
+                           ⎪    (︂(︁ h−3
+                                      ∏︁        )︁             )︂
+                           ⎩tr
+                           ⎪             Mi (x) C(x)B(x)A(x)         if ϑh−3 = γ.
+                                  i=1
+
+
+      Case 4: ϑh−1 = ϑh = β.
+      By using Lemmas 2.1 and 2.2, we can obtain
+                           ⎧ (︂ h−3                             )︂
+                                  (︁ ∏︁         )︁
+                           ⎪
+                           ⎪
+                           ⎪ tr          Mi (x)    A(x)B(x)B(x)      if ϑh−3 = α,
+                           ⎪ (︂ i=1
+                           ⎪
+                           ⎪
+                           ⎨      (︁ h−3
+                                      ∏︁        )︁             )︂
+      Z(Fϑ1 ϑ2 ···ϑh , x) = tr           Mi (x) B(x)B(x)B(x)         if ϑh−3 = β,
+                           ⎪
+                           ⎪         i=1
+                           ⎪
+                           ⎪
+                           ⎪    (︂(︁ h−3
+                                      ∏︁        )︁             )︂
+                           ⎩tr
+                           ⎪             Mi (x) C(x)B(x)B(x)         if ϑh−3 = γ.
+                                  i=1
+
+
+      Case 5: ϑh−1 = β and ϑh = γ.
+      Similarly, we can get
+                           ⎧ (︂ h−3                          )︂
+                                (︁ ∏︁         )︁
+                           ⎪
+                           ⎪
+                           ⎪ tr        Mi (x)    A(x)B(x)C(x)        if ϑh−3 = α,
+                                   i=1
+                           ⎪
+                           ⎪
+                           ⎪
+                           ⎨ (︂(︁ h−3                        )︂
+                                    ∏︁        )︁
+      Z(Fϑ1 ϑ2 ···ϑh , x) = tr         Mi (x) B(x)B(x)C(x)           if ϑh−3 = β,
+                           ⎪
+                           ⎪       i=1
+                           ⎪ (︂(︁ h−3
+                           ⎪
+                           ⎪        ∏︁        )︁             )︂
+                           ⎩tr
+                           ⎪           Mi (x) C(x)B(x)C(x)           if ϑh−3 = γ.
+                                  i=1
+
+
+Hence, the proof is complete.
+                                                                      635
+Example 2.1. For the hexacyclic system depicted in Figure 1, one can get
+                              (︁(︁      )︁4                )︁
+that Z(Fαβαβαβαββγββ , x) = tr A(x)B(x) B(x)C(x)B(x)2 = 229x24 +
+17388x23 +320268x22 +1883314x21 +4018951x20 +3283883x19 +1008471x18
++103372x17 +2753x16 +8x15 by applying Theorem 2.1. Therefore, we have
+fully characterized the number of maximal matchings across all possible
+sizes for the hexacyclic system.
+
+Example 2.2. Oz, Cruz and Rada determined the Hosoya indices of all
+hollow hexagons composed of 12 hexagons [13] (see Figure 9 therein).
+Herein, we calculate the maximal matching polynomials of these hollow
+hexagons via Theorem 2.1.
+
+    • Z(Fαααβββαααβββ , x) = tr (A(x)3 B(x)3 )2 = 104x24 + 10664x23 +
+                               (︁              )︁
+
+       249305x22 + 1748832x21 + 4337889x20 + 4066698x19 + 1500506x18 +
+      225908x17 + 14591x16 + 388x15 + 4x14 ;
+
+    • Z(Fααββααββααββ , x) = tr (A(x)2 B(x)2 )3 = 112x24 + 11352x23 +
+                               (︁              )︁
+
+       256356x22 + 1760308x21 + 4259502x20 + 3987102x19 + 1505430x18 +
+      229206x17 + 13977x16 + 288x15 ;
+
+    • Z(Fαβααββαβααββ , x) = tr (A(x)B(x)A(x)2 B(x)2 )2 = 148x24 +
+                               (︁                      )︁
+
+       12992x23 + 268452x22 + 1746492x21 + 4137394x20 + 3800778x19 +
+      1400631x18 + 201654x17 + 10720x16 + 168x15 + x14 ;
+
+    • Z(Fαβαβαβαβαβαβ , x) = tr (A(x)B(x))4 = 200x24 + 15528x23 +
+                               (︁           )︁
+
+       290352x22 + 1745402x21 + 3908457x20 + 3501474x19 + 1235045x18 +
+       148218x17 + 4740x16 + 16x15 .
+
+    The following conclusion gives a computational formula for the number
+of maximal matchings in a hexacyclic system.
+
+Theorem 2.2. The number of maximal matchings of hexacyclic system
+Fϑ1 ϑ2 ...ϑh is
+                                                h
+                                            (︂ ∏︂   )︂
+                       ζ(Fϑ1 ϑ2 ...ϑh ) = tr      Mi ,
+                                            i=1
+
+where Mi = A(1) if ϑi = α, Mi = B(1) if ϑi = β, Mi = C(1) if ϑi = γ.
+636
+Proof. Since ζ(G) = Z(G, 1) for any graph G, the number of maximal
+matchings in a hexacyclic system can be directly obtained by substituting
+x = 1 into Theorem 2.1.
+
+Remark. Recently, Li, Yin, and Shi [9] obtained a result on calculating
+the number of maximal matchings in hexacyclic systems using a method
+different from that presented in this paper. However, Theorem 2.1 provides
+an approach for characterizing the number of maximal matchings of any
+size.
+      We next show that the linear hexacyclic system is the one that attains
+the minimum saturation number among all hexacyclic systems of the same
+length.
+
+Theorem 2.3. Let Fϑ1 ϑ2 ...ϑh be a hexacyclic system with h hexagons.
+Then s(Fϑ ϑ ...ϑ ) ≥ h, with equality if and only if Fϑ ϑ ...ϑ ∼
+               1   2   h                                       = Fαα...α .
+                                                               1   2    h
+
+
+
+Proof. For an arbitrary hexacyclic system Fϑ1 ϑ2 ...ϑh with 4h vertices, it ad-
+mits a perfect matching, and its matching number satisfies µ(Fϑ1 ϑ2 ...ϑh ) =
+|V (Fϑ1 ϑ2 ...ϑh )|                                 µ(Fϑ1 ϑ2 ...ϑh )
+        2           = 2h. Hence, s(Fϑ1 ϑ2 ...ϑh ) ≥       2          = h. Note that
+the common edges ui vi (0 ≤ i ≤ h − 1) shared by two adjacent hexagons
+of the linear hexacyclic system Fαα...α form a maximal matching. Thus,
+s(Fαα...α ) ≤ h.           Combined with the earlier inequality s(Fϑ1 ϑ2 ...ϑh ) ≥
+h, we conclude s(Fαα...α ) = h. Now, we proceed to prove the unique-
+ness. Suppose there exists a hexacyclic system F ∗    ∼ Fαα...α with
+                                                      ̸=  ϑ1 ϑ2 ...ϑh
+s(Fϑ∗1 ϑ2 ...ϑh ) = h. Since Fϑ∗1 ϑ2 ...ϑh has 4h vertices, a maximal matching
+M of size h saturates 2h of them. The remaining 2h unsaturated ver-
+tices must be incident to edges not in M , and there are exactly 4h such
+edges. As Fϑ∗1 ϑ2 ...ϑh contains no vertices with degree 1, each unsaturated
+vertex is incident to exactly two edges not in M . Moreover, no hexagon
+contains three unsaturated vertices. Thus, each hexagon contains exactly
+two non-adjacent unsaturated vertices of degree 2. This is only possible if
+F∗       ∼ Fαα...α , contradicting the assumption.
+         =
+ ϑ1 ϑ2 ...ϑh
+                                                                        637
+3     Concluding remarks
+In this paper, we derive a computational formula for the maximal match-
+ing polynomials of hexacyclic systems by means of the transfer matrix
+technique. We prove that the maximal matching polynomial of any hex-
+acyclic system Fϑ1 ϑ2 ···ϑh can be expressed as the trace of the product of
+h matrices, each chosen from three fixed matrices corresponding to the
+hexagon types α, β and γ. Consequently, the number of maximal match-
+ings of any size in an arbitrary hexacyclic system can be directly obtained
+from its maximal matching polynomial. A computational formula for the
+total number of maximal matchings over any hexacyclic system is also
+established. We further show that the linear hexacyclic system uniquely
+achieves the minimum saturation number among all hexacyclic systems of
+a fixed length.
+    Finally, based on a thorough analysis of the maximal matching poly-
+nomials of short-length hexacyclic systems via Theorem 2.1, we propose
+the following conjecture for future research.
+
+Conjecture 3.1. Among all hexacyclic systems with h ≥ 5 hexagons, the
+linear hexacyclic system Fαα...α attains the maximum number of maximal
+matchings and the helical hexacyclic system Fββ...β attains the minimum
+number of maximal matchings, respectively.
+
+
+
+Acknowledgment: This work was supported by the National Natural
+Science Foundation of China (12201634), the Natural Science Foundation
+of Hunan Province (2023JJ30070) and the Education Department Foun-
+dation of Hunan Province (22B0828).
+
+
+References
+ [1] M. Arockiaraj, J. Clement, K. Balasubramanian, Topological indices
+     and their applications to circumcised donut benzenoid systems, keku-
+     lenes and drugs, Polycyc. Arom. Comp. 40 (2020) #280.
+ [2] H. Chen, Y. Zhang, Maximal matching polynomials of phenylene and
+     benzenoid chains, Filomat 39 (2025) 11981–11996.
+638
+ [3] R. Cruz, A. D. Santamarı́a-Galvis, Extreme hollow hexagons with
+     respect to the Mostar index, Art. Discr. Appl. Math. 8 (2025) #P2.09.
+ [4] R. Cruz, A. D. Santamarı́a-Galvis, J. Rada, Extremal values of vertex-
+     degree-based topological indices of coronoid systems, Int. J. Quantum
+     Chem. 121 (2021) #e26536.
+
+ [5] T. Došlić, T. Short, Maximal matchings in polyspiro and benzenoid
+     chains, Appl. Anal. Discr. Math. 15 (2021) 179–200.
+ [6] T. Došlić, I. Zubac, Saturation number of benzenoid graphs, MATCH
+     Commun. Math. Comput. Chem. 73 (2015) 491–500.
+
+ [7] T. Došlić, I. Zubac, Counting maximal matchings in linear polymers,
+     Ars Math. Contemp. 11 (2016) 255–276.
+ [8] I. Gutman, A. Odžak, L. Smajlović, L. Šćeta, Sombor energy of hex-
+     acyclic systems, MATCH Commun. Math. Comput. Chem. 94 (2025)
+     505–523.
+
+ [9] C. Li, J. Yin, L. Shi, The number of maximal matchings in polygon
+     rings, Discr. Appl. Math. 380 (2026) 480–491.
+[10] R. C. C. Lopera, Szeged index of hollow hexagons, Int J. Quantum
+     Chem. 119 (2023) #e27231.
+
+[11] Z. Lou, Q. Huang, X. Ma, The Laplacian spectra and Laplacian en-
+     ergies of hexagonal cyclic chains, Ars Comb. 144 (2019) 281–291.
+[12] A. Odžak, L. Smajlović, L. Šćeta, Laplacian spectral indices of hexa-
+     cyclic systems, MATCH Commun. Math. Comput. Chem. 94 (2025)
+     477–504.
+
+[13] M. S. Oz, R. Cruz, J. Rada, Computation method of the Hosoya
+     index of primitive coronoid systems, Math. Biosci. Eng. 19 (2022)
+     9842–9852.
+[14] L. Shi, K. Deng, Counting the maximal and perfect matchings in
+     benzenoid chains, Appl. Math. Comput. 447 (2023) #127922.
+

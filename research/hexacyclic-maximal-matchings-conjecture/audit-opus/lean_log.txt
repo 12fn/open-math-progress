@@ -1,0 +1,72 @@
+=== Five.lean
+'Five.edge_vertices' depends on axioms: [propext, Quot.sound]
+'Five.mixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.helical_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+	User time (seconds): 3.58
+	System time (seconds): 0.31
+	Percent of CPU this job got: 105%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1809032
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 43819
+	Voluntary context switches: 2635
+	Involuntary context switches: 45
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+=== Tables.lean
+'Tables.row1' depends on axioms: [propext]
+'Tables.row2' depends on axioms: [propext]
+'Tables.row3' depends on axioms: [propext]
+'Tables.row4' depends on axioms: [propext]
+'Tables.row5' depends on axioms: [propext]
+'Tables.row6' depends on axioms: [propext]
+'Tables.row7' depends on axioms: [propext]
+'Tables.h5' depends on axioms: [propext]
+'Tables.h6' depends on axioms: [propext]
+'Tables.h7' depends on axioms: [propext]
+'Tables.h8' depends on axioms: [propext]
+'Tables.h9' depends on axioms: [propext]
+'Tables.h10' depends on axioms: [propext]
+'Tables.upperPair1' depends on axioms: [propext]
+'Tables.upperPair2' depends on axioms: [propext]
+'Tables.lowerABA' depends on axioms: [propext]
+'Tables.lowerA' depends on axioms: [propext]
+'Tables.shortShort' depends on axioms: [propext]
+'Tables.shortLong' depends on axioms: [propext]
+'Tables.longLong' depends on axioms: [propext]
+	User time (seconds): 0.89
+	System time (seconds): 0.88
+	Percent of CPU this job got: 108%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1569276
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 412530
+	Voluntary context switches: 10523
+	Involuntary context switches: 22
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

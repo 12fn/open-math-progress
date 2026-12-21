@@ -160,6 +160,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [moran-unweighted-double-amplifier](moran-unweighted-double-amplifier/README.md) | Svoboda et al. 2024 | evolutionary biology | **Example (near neutrality)** |
 | [ordinal-makespan-rational-every-m](ordinal-makespan-rational-every-m/README.md) | Liu–Sidney–van Vliet 1996 | scheduling | **Proved: rational, attained, all m** |
 | [fullerene-diameter-conjecture-3](fullerene-diameter-conjecture-3/README.md) | Silva et al. MATCH 2026 | chemical graph theory | **Counterexample (as printed)** |
+| [hexacyclic-maximal-matchings-conjecture](hexacyclic-maximal-matchings-conjecture/README.md) | Chen–Huang–Lei MATCH 2027 | chemical graph theory | **Counterexample at h = 5; true for h ≥ 6** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

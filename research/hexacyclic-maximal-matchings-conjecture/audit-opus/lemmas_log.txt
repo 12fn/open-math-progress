@@ -1,0 +1,20 @@
+h=3: 8-state trace = brute force = paper 9x9 trace for all 27 words
+h=4: 8-state trace = brute force = paper 9x9 trace for all 81 words
+h=5: 8-state trace = brute force = paper 9x9 trace for all 243 words
+h=7: 8-state trace = paper 9x9 trace for all 2187 words
+h=8: 8-state trace = paper 9x9 trace for all 6561 words
+h=9: 8-state trace = paper 9x9 trace for all 19683 words
+h=10: 8-state trace = paper 9x9 trace for all 59049 words
+row 1: pairs 729 (claimed 729); min entry margin [12, 12] (claimed 12) OK
+row 2: pairs 2187 (claimed 2187); min entry margin [34, 34] (claimed 34) OK
+row 3: pairs 81 (claimed 81); min entry margin [13, 13] (claimed 13) OK
+row 4: pairs 6561 (claimed 6561); min entry margin [447, 447] (claimed 447) OK
+row 5: pairs 5832 (claimed 5832); min entry margin [18, 18] (claimed 18) OK
+row 6: pairs 512 (claimed 512); min entry margin [44] (claimed 44) OK
+row 7: pairs 128 (claimed 128); min entry margin [84] (claimed 84) OK
+runner AAA|AB>BB|AAA: margin 24 (claimed 24) OK
+runner AAA|AB>BC|AAA: margin 33 (claimed 33) OK
+runner BBB|ABA>BBC|BBB: margin 306 (claimed 306) OK
+runner BBBBB|A>C|BBBBB: margin 942 (claimed 942) OK
+f-table minima 768 7055544 98341742893133 (claimed 768, 7055544, 98341742893133)
+f small (p+q<9) min -40

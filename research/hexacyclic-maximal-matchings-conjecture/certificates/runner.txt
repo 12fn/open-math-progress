@@ -1,0 +1,7 @@
+AB-BB 24
+AB-BC 33
+ABA-BBC 306
+A-C 942
+short-short 768
+short-long 7055544
+long-long 98341742893133
