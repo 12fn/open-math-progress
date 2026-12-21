@@ -33,3 +33,5 @@ systemd-run --user --scope -q -p MemoryMax=8G taskset -c 0-3 sh lean/run.sh lean
 ## Approach status
 
 The proof uses no unproved conjecture. A preliminary normalization that weighted the distinguished occurrence by \(2j\) was incorrect. The single-factor and pair coefficients force weight \(j\), and the factor 2 occurs once at the initial functional. The proposed zonal Pieri construction was unnecessary and remains unevaluated. The prior algorithm on individual partitions is useful as a test oracle but does not give the required bit bound.
+
+**Remark: every break size (21 December 2026).** The same approach gives the full signed circular k-break distance table H_k^h(n,d) in n^{O(k)} bit operations for each fixed k. Since k-break distance is ⌈(n − s)/(k − 1)⌉, a function of the cycle type alone, this is a routine extension of the cycle-type enumeration of Alexeev–Pologova–Alekseyev, and we do not claim it as a separate result. An independent referee matched it against a breadth-first search on 27 tables (every k for n ≤ 6) and an independent recurrence up to n = 32.
