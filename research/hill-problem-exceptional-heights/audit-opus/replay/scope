@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+export TMPDIR="$PWD" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+cpus=$(python3 -B -c 'import os; a=sorted(os.sched_getaffinity(0)); print(",".join(map(str,(a[10:14] if len(a)>=14 else a[:4]))))')
+exec systemd-run --user --scope -q -p MemoryMax=8G taskset -c "$cpus" "$@"

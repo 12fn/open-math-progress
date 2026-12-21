@@ -123,6 +123,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Quantum: sharp operational robustness for binary XOR self-tests, including an exact ε^{1/4} law with constant at a singular four-party game** (modest). → [bell-xor-operational-robustness](research/bell-xor-operational-robustness/README.md)
 - **Celestial mechanics: exact complex equilibrium counts for rational power laws in polynomial external fields** (note-level; builds on a Left to Solve note by Zzzaurak). → [equilibria-polynomial-external-fields](research/equilibria-polynomial-external-fields/README.md)
 - **Design theory: the exact cost of prescribed cyclic symmetry in Steiner sequencings, one in exactly three residue cases** (short note). → [steiner-cyclic-goodness-prescribed-shift](research/steiner-cyclic-goodness-prescribed-shift/README.md)
+- **Celestial mechanics: the complete stability diagram of Hill's vertical collision orbit, with exactly 23 exceptional heights, computer-assisted.** This includes a return to real multipliers near 2.9277, contrary to an earlier extrapolation; five of the events were bracketed before by Belbruno–Frauenfelder–van Koert. → [hill-problem-exceptional-heights](research/hill-problem-exceptional-heights/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 

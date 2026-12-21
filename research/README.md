@@ -154,6 +154,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [bell-xor-operational-robustness](bell-xor-operational-robustness/README.md) | Miller–Shi 2013 | quantum information | **Proved: robustness exponents (modest)** |
 | [equilibria-polynomial-external-fields](equilibria-polynomial-external-fields/README.md) | ACLPR 2021 | celestial mechanics | **Exact count (note-level)** |
 | [steiner-cyclic-goodness-prescribed-shift](steiner-cyclic-goodness-prescribed-shift/README.md) | Blackburn–Etzion 2020 | design theory | **Exact (short note)** |
+| [hill-problem-exceptional-heights](hill-problem-exceptional-heights/README.md) | Aydin–Batkhin 2025; Belbruno–Frauenfelder–van Koert 2019 | celestial mechanics | **Computer-assisted: exactly 23 exceptional heights** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

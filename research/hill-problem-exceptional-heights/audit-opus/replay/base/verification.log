@@ -1,0 +1,51 @@
+PASS linear and quadratic averages
+PASS P (0, 3) cubic block x 8/pi^2 [[0, -9], [-15, 0]]
+PASS P (1, 2) cubic block x 8/pi^2 [[0, 9], [15, 0]]
+PASS C (0, 3) cubic block x 8/pi^2 [[0, -15], [-9, 0]]
+PASS C (1, 2) cubic block x 8/pi^2 [[0, 15], [9, 0]]
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Tests.lean
+'HillTests.finite_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTests.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTests.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTests.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTests.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTests.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Axis.lean
+'HillAxis.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillAxis.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillAxis.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Count.lean
+'HillCount.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCount.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCount.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCount.arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCount.from_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCount.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillCount.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking base/Frames.lean
+'HillFrames.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillFrames.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillFrames.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking base/Parity.lean
+'HillParity.mixed' depends on axioms: [propext, Quot.sound]
+'HillParity.close' depends on axioms: [propext, Quot.sound]
+'HillParity.no_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillParity.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking base/base/General.lean
+'HillGeneral.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.edge_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.unique_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.position_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.project_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillGeneral.close' depends on axioms: [propext, Quot.sound]
+'HillGeneral.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking base/Tail.lean
+'HillTail.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTail.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTail.close_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillTail.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS paper supplements
