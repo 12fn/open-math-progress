@@ -447,3 +447,8 @@ This rules out every four-term signed Z group. Sections 11 and 12 required one t
 \[
                          \boxed{r_{\mathbb C}(C_9)=24}.
 \]
+
+## Clarifications (21 December 2026)
+
+* **§6, "the other must miss".** This step uses the required miss at site 3, established earlier in §6.
+* **§14, "must be independent".** This step uses that the rank on the site set {2, 5, 6, 8} is exactly two.
