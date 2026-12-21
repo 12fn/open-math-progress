@@ -1,6 +1,6 @@
 # Cubic neighbourhood design spectrum
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session with its own exact-cover solver on **every** graph in the census: 825,840 of girth 5, 319,821 of girth 6 and all 21 of girth ≥ 7, with 0 covers, about 7.4·10¹⁰ nodes and 17 CPU-hours. The solver was tested on 40 planted decompositions. The same session also checked independently that the graph list is complete, and checked the order-34 witness. Not checked by any human.
 
 **Scope, prior work and verification (21 December 2026).** For the construction of [Forbes and Rutherford (arXiv:2409.10159)](https://arxiv.org/abs/2409.10159), Theorem 5.2, which left the orders 28 and 34 open: a cubic graph of girth at least five whose closed neighbourhoods, together with a K₄-decomposition of the complement of its square, form the design. We show this exists for n ≡ 4 (mod 6), n ≥ 10, **exactly when n = 10 or n ≥ 34**. Order 28 is impossible and 34 has an explicit witness. The claim concerns this specific construction, not regular-graph designs in general. The prior-work audit found no later settlement of 28 or 34.
 
@@ -11,7 +11,7 @@
 - confirmed 64 sampled graphs UNSAT with its own SAT encoding, with a positive control at order 34;
 - re-ran three search intervals to identical checksums.
 
-**Trust gap:** each of the 1.1 million negative verdicts comes from one C++ run, without a proof certificate. Existence for n ≥ 40 relies on Forbes–Rutherford. Unpublished.
+**Trust gap, now narrowed:** each of the 1.1 million negative verdicts was reproduced by a second, separately written program on our other machine, which also confirmed that the graph list is complete. Neither program outputs a proof certificate, and the second prunes in floating point with a tolerance tested on planted solutions. Existence for n ≥ 40 relies on Forbes–Rutherford. Unpublished.
 
 **Order 28 is impossible.** For $n\ge10$ with $n\equiv4\pmod6$, there is a simple cubic graph $G$ of girth at least five with $\overline{G^2}$ decomposable into copies of $K_4$ exactly when
 $$n=10\quad\text{or}\quad n\ge34.$$
