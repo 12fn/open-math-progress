@@ -1,0 +1,29 @@
+== series.py
+r 1 m 2 q 0 digit 0 partial sum 0
+r 2 m 4 q 1 digit 1 partial sum 1/4
+r 3 m 8 q 2 digit 0 partial sum 1/4
+r 4 m 16 q 5 digit 1 partial sum 5/16
+r 5 m 32 q 9 digit -1 partial sum 9/32
+r 6 m 64 q 19 digit 1 partial sum 19/64
+r 7 m 128 q 38 digit 0 partial sum 19/64
+	Command being timed: "systemd-run --user --scope -q -p MemoryMax=6G taskset -c 0 python3 -B series.py"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.72
+	Maximum resident set size (kbytes): 14112
+== check.py
+lower.txt m 204 k 60 bound 29439/100000 = 0.29439
+legal words 6718464 L1 error 551890560025058048 minimum reserve 126110214400000000000
+correction locations 124236 certified minimum at least 126102998596008184832 all 124848 residuals zero
+upper.txt m 136 k 40 bound 3681/12500 = 0.29448
+legal words 1990656 minimum weight 1 weighted sum -1652436080103720
+width 9/100000 improvement over 5/18 at least 14951/900000
+	Command being timed: "systemd-run --user --scope -q -p MemoryMax=6G taskset -c 0 python3 -B check.py"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.87
+	Maximum resident set size (kbytes): 43524
+== audit.py
+upper.txt 3681/12500 1990656 words
+total -1652436080103720
+lower.txt 29439/100000 6718464 words
+strict reserve after worst-case correction 83614641278070530304
+	Command being timed: "systemd-run --user --scope -q -p MemoryMax=6G taskset -c 0 python3 -B audit.py"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.44
+	Maximum resident set size (kbytes): 24540

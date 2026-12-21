@@ -1,0 +1,2 @@
+'LinearDensity.pair_classes' depends on axioms: [propext, Quot.sound]
+'LinearDensity.smooth_span' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+# Prior-work check on 21 December 2026
+
+No answer to Question 4 surfaced. This quick check does not establish priority.
+
+* I searched for linear and cyclic goodness, extremal sequencings, 5/18 and the authors and source ID. [Blackburn and Etzion](https://arxiv.org/abs/2001.09103) ask the linear limit question on p. 36. [Erskine and Griggs](https://arxiv.org/abs/2204.02732) study small examples. [Horsley and Ó Catháin](https://arxiv.org/abs/2111.00858) study guarantees for partial systems.
+* Fresh OpenAlex reverse requests on [W3002228404](https://api.openalex.org/works?filter=cites:W3002228404), W4226077616 and W3209552339 were rate limited. The supplied [20 December report](base/base/PRIOR_WORK.md) screened seven citing works for the source and found no further leads in the other two searches.
+* Screened the [Left to Solve board](https://lefttosolve.com/api/desk/board?problem=arxiv-2001.09103) and [catalog](https://github.com/lefttosolve2/open-math-agents/tree/main/data), [Is It Solved](https://isitsolved.com/claims?q=Steiner+triple) (also “sequencings”), [TrureTuring](https://www.trureturing.org/conjectures) and [Sniper](https://github.com/FlareZ123/sniper/blob/main/problems/README.md). The Steiner hits I saw concerned other problems.
+* In the same search for applicable general results I checked the generalised partite decomposition theorem in [Keevash, The existence of designs II](https://arxiv.org/pdf/1802.05900#page=56), Theorem 7.8 with Definitions 7.5 and 7.7, and the extension terminology in Definitions 2.7–2.9. This is the external design input to the lifting argument.
