@@ -111,6 +111,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Prophet inequalities: an effective approximation scheme for the k-unit constant under arbitrary laws** (modest; builds on Jiang–Ma–Zhang). → [prophet-general-laws-effective-scheme](research/prophet-general-laws-effective-scheme/README.md)
 - **Quantum: a complete self-testing classification of all 39 four-party Werner–Wolf Bell inequalities** (15 exact qubit self-tests, 14 robust). → [four-party-bell-self-testing-classification](research/four-party-bell-self-testing-classification/README.md)
 - **Prophet inequalities: one Poisson count per block suffices for the optimal adaptive policy, for every capacity k** (unique minimizer). → [prophet-one-poisson-reduction-all-k](research/prophet-one-poisson-reduction-all-k/README.md)
+- **Algebraic geometry: exact complex equilibrium counts for arbitrary rational power-law forces.** → [equilibria-rational-power-laws-count](research/equilibria-rational-power-laws-count/README.md)
+- **Quantum entanglement: k = 2 is the only plateau of complete uniform hypergraph states, with an explicit first correction for every k > 2.** → [hypergraph-states-all-uniformities](research/hypergraph-states-all-uniformities/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 
