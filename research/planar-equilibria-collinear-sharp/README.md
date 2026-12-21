@@ -1,6 +1,6 @@
 # Sharp real equilibrium count near a line
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. Not yet re-checked on our second machine, and not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own code, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session: the proof read in full, its own planar Newton count (independent of our lift) giving n + 1 or n + 3 in all 111 random line configurations with n = 2–7, no perturbation exceeding n + 3, and a Lean rebuild. The thin-set n + 2 case was checked by reading only. Not checked by any human.
 
 **Prior work. Read this first (21 December 2026).** On the [Left to Solve board for this problem](https://lefttosolve.com/api/desk/board?problem=arxiv-2106.11416), Zzzaurak (notes 907201 and 907412, 1 December 2026) gave a Lean-checked **upper bound for collinear configurations** using the same weighted-moment identity. That idea is theirs. **What this folder adds:**
 - the exact dichotomy, **n + 1 or n + 3** real equilibria, for every collinear configuration through the origin, including a site at zero and singular cases;
