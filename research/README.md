@@ -126,6 +126,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [vc-dimension-periodic-boxes-4d](vc-dimension-periodic-boxes-4d/README.md) | Gillibert–Lachmann–Müllner | learning theory | **Improved: VC ≥ 16** |
 | [phylogenetic-universal-host-six-leaves](phylogenetic-universal-host-six-leaves/README.md) | Habib et al. 2024 | phylogenetics, biology | **Solved: n(6) = 19** |
 | [four-colour-entropy-periodic-slab](four-colour-entropy-periodic-slab/README.md) | Shrock–Xu | statistical physics | **Improved: enclosure width 0.0021** |
+| [hill-problem-q8-collision-orbit-branches](hill-problem-q8-collision-orbit-branches/README.md) | Aydin–Batkhin 2025 | celestial mechanics, astronomy | **Proved (q = 8 case, local)** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

@@ -1,0 +1,10 @@
+'Hill.det_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hill.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hill.edge_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hill.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hill.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hill.unique_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hill.two_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hill.position_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hill.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

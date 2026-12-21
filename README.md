@@ -95,6 +95,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 - **Learning theory: periodic axis-parallel boxes on the 4-torus shatter 16 points** (previous bound 15). → [vc-dimension-periodic-boxes-4d](research/vc-dimension-periodic-boxes-4d/README.md)
 - **Phylogenetics: the first six-leaf universal host has 19 leaves, so n(6) = 19** (the question of Habib et al.). → [phylogenetic-universal-host-six-leaves](research/phylogenetic-universal-host-six-leaves/README.md)
 - **Statistical physics: a rigorous two-sided enclosure 1.7915 < W < 1.7937 for proper 4-colourings of ℤ² × C₃.** → [four-colour-entropy-periodic-slab](research/four-colour-entropy-periodic-slab/README.md)
+- **Celestial mechanics: a computer-assisted proof of the q = 8 case of Aydin and Batkhin's conjecture on orbit branches from Hill's vertical collision orbit** (both families, with the conjectured locations). → [hill-problem-q8-collision-orbit-branches](research/hill-problem-q8-collision-orbit-branches/README.md)
 
 **Independent confirmations of results found earlier by others** (published with credit; no priority claimed):
 
