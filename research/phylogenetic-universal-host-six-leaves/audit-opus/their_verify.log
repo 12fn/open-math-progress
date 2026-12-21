@@ -1,0 +1,11 @@
+OK n=18  shapes=2410  labelled=191898783962510625
+OK n=19, all centroid count matrices covered
+OK positive proofs: 8
+OK n=19  shapes=5098  labelled=6332659870762850625
+rejected: agreement on
+rejected: duplicate shape
+rejected: bad or repeated label
+rejected: incomplete mass
+rejected: uncovered count matrix
+rejected false positive at n=19
+EXIT 0

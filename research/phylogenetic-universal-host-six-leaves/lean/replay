@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export FC=${FC:-$HOME/lean/formal-conjectures}
+./do --version
+python3 make_masks.py
+python3 translate.py
+for module in Masks Verify Sound Census Matrix Branches Upper; do
+    ../run ./do -o "$module.olean" "$module.lean"
+done
+# Each of three workers processes disjoint inputs, with one Lean thread.
+../run bash -euc './batches 0 & a=$!; ./batches 1 & b=$!; wait "$a" && wait "$b"' &
+pair=$!
+../run ./batches 2 &
+single=$!
+wait "$pair"
+wait "$single"
+for module in All Lower Coverage; do
+    ../run ./do -o "$module.olean" "$module.lean"
+done

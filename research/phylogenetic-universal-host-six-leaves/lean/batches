@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+for i in $(seq -f "%03g" "$1" 3 120); do
+  f="Cert$i"
+  echo "Checking $f"
+  ./do -o "$f.olean" "$f.lean"
+done

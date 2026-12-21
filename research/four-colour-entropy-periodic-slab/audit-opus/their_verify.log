@@ -1,0 +1,19 @@
+F2 entries 3
+F2 verified [6250529247,6250529249] / 100000000
+W5 entries 1264
+W5 verified [49660835000,49660837000] / 1000000
+W7 entries 148086
+W7 verified [16416151900,16416152300] / 10000
+W9 step 0 verified 48902457002227308566511437650 / 901196255961111288633
+W9 step 1 verified 48904441001795024278311545654 / 901107925351532336107
+W9 step 2 verified 48907414564311747903654468222 / 901158896592291262987
+D7 entries 2279812
+ 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+D7 verified on 191102976 normalized rows: Dv <= (2130504/10)v
+Verified old comparison and both strict roundings.
+F2.0 mutation detected. rejected: F2 inequality
+W5.0 mutation detected. rejected: W5 inequality
+W7.0 mutation detected. rejected: W7 inequality
+moments mutation detected. rejected: W9 moments at step 0
+D7.0 mutation detected. D7 rejected: upper inequality for end 0
+EXIT 0

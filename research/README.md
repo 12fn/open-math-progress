@@ -124,6 +124,8 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [lattice-488-hard-core-growth-factor](lattice-488-hard-core-growth-factor/README.md) | 4–8–8 lattice tables | statistical physics | **Improved: 23-digit enclosure; tables corrected** |
 | [robinx-b8k2p30-optimum](robinx-b8k2p30-optimum/README.md) | RobinX | sports scheduling, OR | **Solved: optimum 10** |
 | [vc-dimension-periodic-boxes-4d](vc-dimension-periodic-boxes-4d/README.md) | Gillibert–Lachmann–Müllner | learning theory | **Improved: VC ≥ 16** |
+| [phylogenetic-universal-host-six-leaves](phylogenetic-universal-host-six-leaves/README.md) | Habib et al. 2024 | phylogenetics, biology | **Solved: n(6) = 19** |
+| [four-colour-entropy-periodic-slab](four-colour-entropy-periodic-slab/README.md) | Shrock–Xu | statistical physics | **Improved: enclosure width 0.0021** |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
