@@ -1,0 +1,5 @@
+QQ gen ['2', '2'] a= [1, 3] b= [2, 5] m= [2, 7] GB length= 15 formula= 15 OK 0.1s
+QQ gen ['3/2', '2'] a= [1, 3] b= [2, 5] m= [2, 7] GB length= 24 formula= 24 OK 0.2s
+QQ gen ['3/2', '3/2'] a= [1, 3] b= [2, 5] m= [2, 7] GB length= 38 formula= 38 OK 1.1s
+QQ double-root witness ['3/2', '4/3'] a= [-72, -80] b= [-18, -14] m= [512, -1152] GB length= 52 formula= 52 OK 2.9s
+QQ collinear-origin ['3/2', '5/2'] a= [1, 2] b= [3, 6] m= [2, 7] GB length= 58 formula= 58 OK 0.7s

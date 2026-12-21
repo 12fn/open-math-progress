@@ -1,0 +1,5 @@
+EXCLUDED a1=a2 ['2', '2'] a= [1, 1] b= [2, 5] m= [2, 7] GB length= 8 formula= 15 MISMATCH 0.1s
+EXCLUDED b1=0 ['2', '2'] a= [1, 3] b= [0, 5] m= [2, 7] GB length= 11 formula= 15 MISMATCH 0.1s
+EXCLUDED a1=0 ['3/2', '2'] a= [0, 3] b= [2, 5] m= [2, 7] GB length= 18 formula= 24 MISMATCH 0.3s
+n3 gen ['2', '2', '2'] a= [1, 3, 4] b= [2, 5, 9] m= [2, 7, 3] GB length= 34 formula= 34 OK 46.6s
+n3 collinear-origin, special masses ['2', '2', '2'] a= [1, 2, 3] b= [2, 4, 6] m= [1, 1, -1] GB length= 34 formula= 34 OK 6.5s
