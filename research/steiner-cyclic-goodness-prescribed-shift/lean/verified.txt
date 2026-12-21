@@ -1,0 +1,8 @@
+'Shift.nine.join.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.nine.five.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.nine.eleven.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.join.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.five.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.seven.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.eleven.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.seventeen.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

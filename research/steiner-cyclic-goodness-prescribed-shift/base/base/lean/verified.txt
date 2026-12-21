@@ -1,0 +1,8 @@
+'Cyclic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.exact_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.full_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.exact_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]

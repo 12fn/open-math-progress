@@ -1,0 +1,1 @@
+v=105 s=5 K=30: status=1 msg='Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)' cols=6865 1500s

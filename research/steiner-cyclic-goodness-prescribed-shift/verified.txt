@@ -1,0 +1,14 @@
+All affine and exceptional certificates verified.
+Printed construction tables agree with code. Weight totals checked.
+Verified full shift families.
+Verified residue 9.
+Verified residue 15.
+'Shift.nine.join.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.nine.five.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.nine.eleven.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.join.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.five.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.seven.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.eleven.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.fifteen.seventeen.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+1188 orders, 6559 order-divisor pairs, 466 full developments.

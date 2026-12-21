@@ -1,0 +1,7 @@
+v=45 s=1 K=12 U=13: SAT  orbits=261  0.0s verified STS with 330 blocks
+v=51 s=1 K=15 U=15: UNSAT  orbits=318  1.0s
+v=51 s=1 K=14 U=15: SAT  orbits=331  0.1s verified STS with 425 blocks
+v=63 s=1 K=18 U=18: UNSAT  orbits=495  72.3s
+v=69 s=1 K=20 U=20: UNSAT  orbits=589  158.1s
+v=55 s=1 K=16 U=16: SAT  orbits=372  0.3s verified STS with 495 blocks
+v=57 s=1 K=16 U=16: SAT  orbits=409  1.6s verified STS with 532 blocks
