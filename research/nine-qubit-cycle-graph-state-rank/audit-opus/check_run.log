@@ -1,0 +1,11 @@
+All 15 paired cuts at site 0, including the conflict data, verified.
+24 products verified at all 512 coordinates.
+Z case: each of 64 choices of signs and fixed inner rays has a unique contribution.
+X and Z coordinates, all paired search cuts and two-Y contractions verified.
+X size four: 494 types, 64 patterns before final contradiction, 0 after.
+Z size four: 714 types, final cases {'repeat': 664, 'II': 96, 'III': 96, 'I': 288}
+Z trace test, remaining patterns before the last swap: [2, 1]
+Failed to find executable lean: No such file or directory
+Command exited with non-zero status 1
+9.64user 0.06system 0:09.78elapsed 99%CPU (0avgtext+0avgdata 27708maxresident)k
+128inputs+8outputs (0major+17228minor)pagefaults 0swaps

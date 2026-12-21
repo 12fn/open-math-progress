@@ -1,0 +1,4 @@
+types 494 realized 494 unrealizable (by this constructor) 0
+projection support mismatches (num not subset: +1, not equal: +1000): 0
+rejected-but-realized types tested 64 ; of which numerically admissible (would be a gap): 0
+swap overlaps checked 420000 ; forced-but-zero 0 ; zero-predicted-but-nonzero 0

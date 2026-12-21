@@ -1,0 +1,29 @@
+'Nine.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.sylvester' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.misses' depends on axioms: [propext, Quot.sound]
+'Nine.four' depends on axioms: [propext, Quot.sound]
+'Nine.common' does not depend on any axioms
+'Nine.exclude22' depends on axioms: [propext, Quot.sound]
+'Nine.yroom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.large' depends on axioms: [propext]
+'Nine.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.project_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m4.028s
+user	0m4.966s
+sys	0m0.554s

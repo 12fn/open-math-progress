@@ -1,0 +1,56 @@
+upper 8: n=5 terms=6 exact=True
+upper 39: n=7 terms=12 exact=True
+upper 40: n=7 terms=12 exact=True
+upper 41: n=7 terms=12 exact=True
+upper 42: n=7 terms=12 exact=True
+upper 44: n=7 terms=12 exact=True
+upper 45: n=7 terms=12 exact=True
+cut 8 v=0 X XZIIZ A=[1, 4]: rkA=4 rkB=4 (R=4) supp_ok=True stab=True eig=1 activeA=True partner=['XIYYI'] partner_ok=True
+cut 8 v=0 Y YYIXI A=[1, 3]: rkA=4 rkB=4 (R=4) supp_ok=True stab=True eig=1 activeA=True partner=['YIXIY'] partner_ok=True
+cut 8 v=0 Z ZXZII A=[1, 2]: rkA=4 rkB=4 (R=4) supp_ok=True stab=True eig=1 activeA=True partner=['ZIIZX'] partner_ok=True
+cutbound 8: axes=['X', 'Y', 'Z'] conflicting_axes=0 slice-count lower bound=6 (claimed 6)
+cut 39 v=2 X IIXYIYI A=[1, 3, 5]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['IIXIZIZ'] partner_ok=True
+cut 39 v=2 Y IIYXYII A=[1, 3, 4]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['XIYIIXY'] partner_ok=True
+cut 39 v=2 Z XIZZIIX A=[0, 3, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['IIZIXZI'] partner_ok=True
+cutbound 39: axes=['X', 'Y', 'Z'] conflicting_axes=0 slice-count lower bound=11 (claimed 11)
+cut 40 v=0 X XZIIZIX A=[1, 4, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['XIZZIXI'] partner_ok=True
+cut 40 v=0 X XIIIYXY A=[4, 5, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['XZZIIII'] partner_ok=True
+cut 40 v=0 Y YYIXIIX A=[1, 3, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['YIYIXXI'] partner_ok=True
+cut 40 v=0 Z ZXIXZII A=[1, 3, 4]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['ZIXIIIZ'] partner_ok=True
+cut 40 v=0 Z ZIXZXII A=[2, 3, 4]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['ZXIIIZI'] partner_ok=True
+cutbound 40: axes=['X', 'Y', 'Z'] conflicting_axes=2 slice-count lower bound=11 (claimed 11)
+cut 41 v=1 X IXZZIII A=[2, 3, 4]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['IXIIIYY'] partner_ok=True
+cut 41 v=1 Y XYYIIIX A=[0, 2, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['IYIYZXI'] partner_ok=True
+cut 41 v=1 Z IZXIIZI A=[2, 4, 5]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['IZIXIIZ'] partner_ok=True
+cutbound 41: axes=['X', 'Y', 'Z'] conflicting_axes=0 slice-count lower bound=11 (claimed 11)
+cut 42 v=0 X XIZIYIY A=[2, 4, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['XZIIIZI'] partner_ok=True
+cut 42 v=0 X XIIXZIX A=[3, 4, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['XZIIIZI'] partner_ok=True
+cut 42 v=0 Y YIYIIYY A=[2, 5, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['YYIIXII'] partner_ok=True
+cut 42 v=0 Y YIIYIXX A=[3, 5, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=-1 activeA=True partner=['YYIIXII'] partner_ok=True
+cut 42 v=0 Z ZIXIYYI A=[2, 4, 5]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['ZXIIIIZ'] partner_ok=True
+cut 42 v=0 Z ZIIZZXI A=[3, 4, 5]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['ZXIIIIZ'] partner_ok=True
+cutbound 42: axes=['X', 'Y', 'Z'] conflicting_axes=3 slice-count lower bound=12 (claimed 12)
+cut 44 v=0 X XZXIXII A=[1, 2, 4]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['XIIZIIZ'] partner_ok=True
+cut 44 v=0 X XXZIIXI A=[1, 2, 5]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['XIIZIIZ'] partner_ok=True
+cut 44 v=0 Y YXIYIZI A=[1, 3, 5]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['YIYIXIX'] partner_ok=True
+cut 44 v=0 Y YYIIIXX A=[1, 5, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=-1 activeA=True partner=['YIXYZII'] partner_ok=True
+cut 44 v=0 Z ZXXXIII A=[1, 2, 3]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['ZIIIYYX'] partner_ok=True
+cut 44 v=0 Z ZZZIIIX A=[1, 2, 6]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['ZIIXZZI'] partner_ok=True
+cutbound 44: axes=['X', 'Y', 'Z'] conflicting_axes=3 slice-count lower bound=12 (claimed 12)
+cut 45 v=1 X XXZIZII A=[0, 2, 4]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['IXIZIXZ'] partner_ok=True
+cut 45 v=1 Y XYYXIII A=[0, 2, 3]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['IYIIXYZ'] partner_ok=True
+cut 45 v=1 Z XZXIIZI A=[0, 2, 5]: rkA=8 rkB=8 (R=8) supp_ok=True stab=True eig=1 activeA=True partner=['IZIYYIZ'] partner_ok=True
+cutbound 45: axes=['X', 'Y', 'Z'] conflicting_axes=0 slice-count lower bound=11 (claimed 11)
+40 degrees [2, 2, 2, 2, 2, 2, 2]
+hept S=[0, 1, 3, 4] ZXIXZII ZIIIIZX: P_ok=True Q_ok=False rkA=8 rkB=8 same_axis=True
+hept S=[0, 1, 3, 5] YYIXIXI YIXIXIY: P_ok=False Q_ok=False rkA=4 rkB=4 same_axis=True
+hept S=[0, 1, 3, 6] XZIIIIZ XIXIYYI: P_ok=False Q_ok=False rkA=8 rkB=8 same_axis=True
+hept S=[0, 1, 4, 6] XZIIIIZ XIYYIXI: P_ok=False Q_ok=False rkA=8 rkB=8 same_axis=True
+hept S=[0, 3, 4, 6] ZIIZXIX ZXZIIII: P_ok=False Q_ok=False rkA=4 rkB=8 same_axis=True
+40 edges [(0, 1), (0, 2), (1, 5), (2, 6), (3, 4), (3, 5), (4, 6)]
+hept(cycle) S=[0, 1, 3, 4] ZXIXZII ZIIIIZX: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['ZXIXZII'] unique_on_cB=['ZIIIIZX']
+hept(cycle) S=[0, 1, 3, 5] YYIXIXI YIXIXIY: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['YYIXIXI'] unique_on_cB=['YIXIXIY']
+hept(cycle) S=[0, 1, 3, 6] XZIIIIZ XIXIYYI: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['XZIIIIZ'] unique_on_cB=['XIXIYYI']
+hept(cycle) S=[0, 1, 4, 6] XZIIIIZ XIYYIXI: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['XZIIIIZ'] unique_on_cB=['XIYYIXI']
+hept(cycle) S=[0, 3, 4, 6] ZIIZXIX ZXZIIII: P_stab=True P_supp=True Q_stab=True Q_supp=True rkA=8 rkB=8 unique_on_cA=['ZIIZXIX'] unique_on_cB=['ZXZIIII']
+graph 40 -> C7 relabelling (0, 1, 6, 3, 4, 2, 5)

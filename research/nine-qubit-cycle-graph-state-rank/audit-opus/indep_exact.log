@@ -1,0 +1,6 @@
+1. upper bound: own 24-term path expansion and certs/upper.txt both equal T at all 512 coords
+2. all 15 table rows: both words are +1 stabilizers supported on 0+side; both flattenings F F^T = 32 I
+3. K, L, R, K1, K8, F, F', middle-cut and Y words are +1 stabilizers
+4. formula (4) exact: support of size 16, sign (-1)^{(a+x)(b+y)} up to common factor {16.0}
+5. section 7: conditional functional on 4,5 is a nonzero multiple of joint eigvec (p,q)=(Z3,Z6) iff Z3=X2+s, Z6=X7+s
+6. section 14: diagonal y-blocks of N = V U^t Q equal I/2 on 174 exact rational instances satisfying CB=J/2, Cz=0
