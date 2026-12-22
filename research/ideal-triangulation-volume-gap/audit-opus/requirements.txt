@@ -1,0 +1,10 @@
+python-flint==0.9.0
+database_knotinfo==2026.12.16
+snappy==3.3.2
+snappy_manifolds==1.4
+spherogram==2.4.1
+regina==7.3.1.1
+numpy==2.5.5
+scipy==1.18.1
+mpmath==1.3.0
+sympy==1.14.0

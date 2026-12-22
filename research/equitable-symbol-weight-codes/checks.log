@@ -1,0 +1,124 @@
+P12 252 {20: 294, 21: 6}
+P13 299 {22: 345, 23: 6}
+C19 1684 {90: 4465}
+C22 2332 {105: 5995}
+C23 2498 {110: 6555}
+C24 2784 {115: 7140}
+C27 3472 {130: 9045}
+C28 3808 {135: 9730}
+C29 4019 {140: 10440}
+C31 1891 {150: 11935}
+D5 120 {20: 300}
+D20 1980 {95: 4950}
+D21 2184 {100: 5460}
+D25 3100 {120: 7750}
+D26 3354 {125: 8385}
+D31 4774 {150: 11935}
+D32 5088 {155: 12720}
+D33 5412 {160: 13530}
+D34 5746 {165: 14365}
+D35 6090 {170: 15225}
+D36 6444 {175: 16110}
+D37 6808 {180: 17020}
+D38 7182 {185: 17955}
+D39 7566 {190: 18915}
+D40 7960 {195: 19900}
+D41 8364 {200: 20910}
+D43 9202 {210: 23005}
+D44 9636 {215: 24090}
+D45 10080 {220: 25200}
+D47 10998 {230: 27495}
+D51 12954 {250: 32385}
+D52 13468 {255: 33670}
+D53 13992 {260: 34980}
+D58 16762 {285: 41905}
+D59 17346 {290: 43365}
+D60 17940 {295: 44850}
+D61 18544 {300: 46360}
+C19 rejected dimension, alphabet, row and pair mutations
+C22 rejected dimension, alphabet, row and pair mutations
+C23 rejected dimension, alphabet, row and pair mutations
+C24 rejected dimension, alphabet, row and pair mutations
+C27 rejected dimension, alphabet, row and pair mutations
+C28 rejected dimension, alphabet, row and pair mutations
+C29 rejected dimension, alphabet, row and pair mutations
+C31 rejected dimension, alphabet, row and pair mutations
+D20 rejected dimension, alphabet, row and pair mutations
+D21 rejected dimension, alphabet, row and pair mutations
+D25 rejected dimension, alphabet, row and pair mutations
+D26 rejected dimension, alphabet, row and pair mutations
+D31 rejected dimension, alphabet, row and pair mutations
+D32 rejected dimension, alphabet, row and pair mutations
+D33 rejected dimension, alphabet, row and pair mutations
+D34 rejected dimension, alphabet, row and pair mutations
+D35 rejected dimension, alphabet, row and pair mutations
+D36 rejected dimension, alphabet, row and pair mutations
+D37 rejected dimension, alphabet, row and pair mutations
+D38 rejected dimension, alphabet, row and pair mutations
+D39 rejected dimension, alphabet, row and pair mutations
+D40 rejected dimension, alphabet, row and pair mutations
+D41 rejected dimension, alphabet, row and pair mutations
+D43 rejected dimension, alphabet, row and pair mutations
+D44 rejected dimension, alphabet, row and pair mutations
+D45 rejected dimension, alphabet, row and pair mutations
+D47 rejected dimension, alphabet, row and pair mutations
+D5 rejected dimension, alphabet, row and pair mutations
+D51 rejected dimension, alphabet, row and pair mutations
+D52 rejected dimension, alphabet, row and pair mutations
+D53 rejected dimension, alphabet, row and pair mutations
+D58 rejected dimension, alphabet, row and pair mutations
+D59 rejected dimension, alphabet, row and pair mutations
+D60 rejected dimension, alphabet, row and pair mutations
+D61 rejected dimension, alphabet, row and pair mutations
+P12 rejected dimension, alphabet, row and pair mutations
+P13 rejected dimension, alphabet, row and pair mutations
+D31 rejected repeated blocks even with correct distances
+C19 rejected as a simple design
+C22 rejected as a simple design
+C23 rejected as a simple design
+C24 rejected as a simple design
+C27 rejected as a simple design
+C28 rejected as a simple design
+C29 rejected as a simple design
+Counter({5: 13300, 4: 505, 6: 240})
+rejected corrupted partition
+field31 passed and rejected mutation
+field61 passed and rejected mutation
+power12 passed and rejected mutation
+power13 passed and rejected mutation
+five passed and rejected mutation
+ternary passed and rejected mutation
+plane21 passed and rejected mutation
+plane26 passed and rejected mutation
+pair20 passed and rejected mutation
+pair25 passed and rejected mutation
+T27 passed and rejected mutation
+T28 passed and rejected mutation
+T29 passed and rejected mutation
+T30 passed and rejected mutation
+T31 passed and rejected mutation
+T32 passed and rejected mutation
+T33 passed and rejected mutation
+T34 passed and rejected mutation
+T35 passed and rejected mutation
+T36 passed and rejected mutation
+T38 passed and rejected mutation
+T39 passed and rejected mutation
+T40 passed and rejected mutation
+T42 passed and rejected mutation
+T46 passed and rejected mutation
+T47 passed and rejected mutation
+T48 passed and rejected mutation
+T53 passed and rejected mutation
+T54 passed and rejected mutation
+T55 passed and rejected mutation
+common starter passed and rejected mutation
+19 1786 Counter({4: 4465}) Counter({5: 1482, 4: 209, 6: 114})
+19 rejected corrupted partition
+19 no completion of row zero with fixed first 76 columns. 21217 nodes
+obstruction checker rejected mutation
+rejected damaged prefix
+842 1533 1600 1683 1556 1650 
+resolutions with six orbits of three = 178 and with three singletons = 43
+no row placement for any of these completions
+checked 221 simple completions, symmetry, row obstruction, sample inclusion and mutations

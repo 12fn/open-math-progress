@@ -1,0 +1,15 @@
+knot	KnotInfo_upper	V_lo	V_hi	Thurston	gap_lo	gap_hi	lower_method	lower	upper	isosig	exact	saved
+12a_211	19	17.081757647811	17.081757647812	17	0.172249661152	0.172249661153	volume	17	18	sLLLvzLvQQQMQcefinlmkpolmonoqrrriiegiatpaauowffoadp	open	1
+12a_309	22	20.267809727740	20.267809727741	20	0.031022400452	0.031022400453	five-halves	21	21	vLLLLLzzzAPzQQQcefehlkkqprpnsussututtiitdviatifqsfmatxunkvb	yes	1
+12a_321	20	17.541894999906	17.541894999907	18	0.727053915467	0.727053915468	volume	18	19	tLLvAvPwMLPQQkceffhiknpqsrqnsoprsriiaigcmeilmapoajlxcr	open	1
+12a_457	23	20.897598867848	20.897598867849	21	0.416174866753	0.416174866754	volume	21	22	wLLLLLzzzwLPQQQkcefehlkkqrnouqttruvtvuviitdviatihfgtdaadlnrvwb	open	1
+12a_734	21	19.080689566259	19.080689566260	19	0.203200955523	0.203200955524	volume	19	20	uLLLvPLwLPQMMQccefjhmknlqqqmrprrtsttiitcvimamwnocrvowxaro	open	1
+12a_853	20	18.061156653776	18.061156653777	18	0.207792261597	0.207792261598	volume	18	19	tLLvLMLzwQwQQkcefjhmijlpnnroqrssrsiixkfiffsswrignxdpxa	open	1
+12a_902	21	19.213368341368	19.213368341369	19	0.070522180414	0.070522180415	star	20	20	uLLLvPLLLPQLQQccefihmjmpplqnqpttssstiiegviblvjgbffglqihii	yes	1
+12a_929	21	18.932113310918	18.932113310919	19	0.351777210864	0.351777210865	volume	19	20	uLLvLLLvQAAMQQccdgihqnpkprpsnssrtqttuvjvbpppxatfisaquibhn	open	1
+12a_933	22	20.056499821892	20.056499821893	20	0.242332306300	0.242332306301	volume	20	21	vLLvLvAQLALQPAQcdimhnljmokpsqrprttuuuicgiciesahaklxhjtbchlh	open	1
+12a_1080	21	18.838345176950	18.838345176951	19	0.445545344832	0.445545344833	volume	19	20	uLLvLLLMPLPPQQccefhnmjloplmrstrqstrtiixfitfxlnssnidfgeabj	open	1
+12a_1123	23	21.149689799339	21.149689799340	21	0.164083935262	0.164083935263	volume	21	22	wLLvLzwPMMwLQAQkcegjiomjlmpnosqrstvvuuviidvvtmfamsggeduvsturcx	open	1
+12n_23	16	14.166394407905	14.166394407906	14	0.042788081829	0.042788081830	five-halves	15	15	pLvvLAzMQQQcgfgiknojmlmoonniacojnheciuuecfo	yes	1
+12n_619	18	16.092746895656	16.092746895657	16	0.146318806898	0.146318806899	volume	16	17	rLLLLLvwQAQQccefehmlkppnonmqoqqiitdvthtvjjvjgtbul	open	1
+12n_683	17	15.235415764798	15.235415764799	16	1.003649937756	1.003649937757	volume	16	16	qLLvLPPvMQQkcefihllokmnompoppiixsfeuuteawwbbfr	yes	1

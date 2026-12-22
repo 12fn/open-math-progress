@@ -1,0 +1,11 @@
+import D31Data
+namespace D31
+open Lift
+def marked (i x a : Nat) : Bool := (x + elem L i (idx x a)) % 31 == 0
+def population (a : Nat) : Nat :=
+  total (fun i => total (fun x => if marked i x a then 1 else 0) 31) 5
+def raw (a : Nat) : Nat :=
+  total (fun i => total (fun x => if marked i x a then x else 0) 31) 5
+def signat (a : Nat) : Nat :=
+  total (fun i => total (fun x => if marked i x a then
+    2^(31*i + (5*x+31-raw a%31)%31) else 0) 31) 5

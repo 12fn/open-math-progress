@@ -1,0 +1,141 @@
+'upperMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'upperFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkedP12' depends on axioms: [propext]
+'checkedP13' depends on axioms: [propext]
+'optimal12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'optimal13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D31.valOK' depends on axioms: [propext]
+'D31.uniqOK' does not depend on any axioms
+'MixedPack.packing12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPack.packing13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D31.design31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkedD5' depends on axioms: [propext]
+'simpleFive' does not depend on any axioms
+'Cycle20.parts' does not depend on any axioms
+'Cycle20.freq' does not depend on any axioms
+'Cycle20.pairs' does not depend on any axioms
+'Cycle20.distinct' depends on axioms: [propext]
+'Cycle21.parts' does not depend on any axioms
+'Cycle21.freq' does not depend on any axioms
+'Cycle21.pairs' does not depend on any axioms
+'Cycle21.distinct' depends on axioms: [propext]
+'Twin.parts' does not depend on any axioms
+'Twin.freq' does not depend on any axioms
+'Twin.pairs' does not depend on any axioms
+'Twin.distinct' does not depend on any axioms
+'Cycle26.parts' does not depend on any axioms
+'Cycle26.freq' does not depend on any axioms
+'Cycle26.pairs' does not depend on any axioms
+'Cycle26.distinct' depends on axioms: [propext]
+'D31.optimal31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.optimal31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.checked' does not depend on any axioms
+'F61.checked' does not depend on any axioms
+'T27.testshape' does not depend on any axioms
+'T27.testrows' depends on axioms: [propext]
+'T27.testbalance' depends on axioms: [propext]
+'T27.testsimple' depends on axioms: [propext]
+'T28.testshape' does not depend on any axioms
+'T28.testrows' depends on axioms: [propext]
+'T28.testbalance' depends on axioms: [propext]
+'T28.testsimple' depends on axioms: [propext]
+'T29.testshape' does not depend on any axioms
+'T29.testrows' depends on axioms: [propext]
+'T29.testbalance' depends on axioms: [propext]
+'T29.testsimple' depends on axioms: [propext]
+'T30.testshape' does not depend on any axioms
+'T30.testrows' depends on axioms: [propext]
+'T30.testbalance' depends on axioms: [propext]
+'T30.testsimple' depends on axioms: [propext]
+'T31.testshape' does not depend on any axioms
+'T31.testrows' depends on axioms: [propext]
+'T31.testbalance' depends on axioms: [propext]
+'T31.testsimple' depends on axioms: [propext]
+'T32.testshape' does not depend on any axioms
+'T32.testrows' depends on axioms: [propext]
+'T32.testbalance' depends on axioms: [propext]
+'T32.testsimple' depends on axioms: [propext]
+'T33.testshape' does not depend on any axioms
+'T33.testrows' depends on axioms: [propext]
+'T33.testbalance' depends on axioms: [propext]
+'T33.testsimple' depends on axioms: [propext]
+'T34.testshape' does not depend on any axioms
+'T34.testrows' depends on axioms: [propext]
+'T34.testbalance' depends on axioms: [propext]
+'T34.testsimple' depends on axioms: [propext]
+'T35.testshape' does not depend on any axioms
+'T35.testrows' depends on axioms: [propext]
+'T35.testbalance' depends on axioms: [propext]
+'T35.testsimple' depends on axioms: [propext]
+'T36.testshape' does not depend on any axioms
+'T36.testrows' depends on axioms: [propext]
+'T36.testbalance' depends on axioms: [propext]
+'T36.testsimple' depends on axioms: [propext]
+'T38.testshape' does not depend on any axioms
+'T38.testrows' depends on axioms: [propext]
+'T38.testbalance' depends on axioms: [propext]
+'T38.testsimple' depends on axioms: [propext]
+'T39.testshape' does not depend on any axioms
+'T39.testrows' depends on axioms: [propext]
+'T39.testbalance' depends on axioms: [propext]
+'T39.testsimple' depends on axioms: [propext]
+'T40.testshape' does not depend on any axioms
+'T40.testrows' depends on axioms: [propext]
+'T40.testbalance' depends on axioms: [propext]
+'T40.testsimple' depends on axioms: [propext]
+'T42.testshape' does not depend on any axioms
+'T42.testrows' depends on axioms: [propext]
+'T42.testbalance' depends on axioms: [propext]
+'T42.testsimple' depends on axioms: [propext]
+'T46.testshape' does not depend on any axioms
+'T46.testrows' depends on axioms: [propext]
+'T46.testbalance' depends on axioms: [propext]
+'T46.testsimple' depends on axioms: [propext]
+'T47.testshape' does not depend on any axioms
+'T47.testrows' depends on axioms: [propext]
+'T47.testbalance' depends on axioms: [propext]
+'T47.testsimple' depends on axioms: [propext]
+'T48.testshape' does not depend on any axioms
+'T48.testrows' depends on axioms: [propext]
+'T48.testbalance' depends on axioms: [propext]
+'T48.testsimple' depends on axioms: [propext]
+'T53.testshape' does not depend on any axioms
+'T53.testrows' depends on axioms: [propext]
+'T53.testbalance' depends on axioms: [propext]
+'T53.testsimple' depends on axioms: [propext]
+'T54.testshape' does not depend on any axioms
+'T54.testrows' depends on axioms: [propext]
+'T54.testbalance' depends on axioms: [propext]
+'T54.testsimple' depends on axioms: [propext]
+'T55.testshape' does not depend on any axioms
+'T55.testrows' depends on axioms: [propext]
+'T55.testbalance' depends on axioms: [propext]
+'T55.testsimple' depends on axioms: [propext]
+'U18.testshape' does not depend on any axioms
+'U18.testrows' depends on axioms: [propext]
+'U18.testbalance' depends on axioms: [propext]
+'U21.testshape' does not depend on any axioms
+'U21.testrows' depends on axioms: [propext]
+'U21.testbalance' depends on axioms: [propext]
+'U22.testshape' does not depend on any axioms
+'U22.testrows' depends on axioms: [propext]
+'U22.testbalance' depends on axioms: [propext]
+'U23.testshape' does not depend on any axioms
+'U23.testrows' depends on axioms: [propext]
+'U23.testbalance' depends on axioms: [propext]
+'U26.testshape' does not depend on any axioms
+'U26.testrows' depends on axioms: [propext]
+'U26.testbalance' depends on axioms: [propext]
+'U27.testshape' does not depend on any axioms
+'U27.testrows' depends on axioms: [propext]
+'U27.testbalance' depends on axioms: [propext]
+'U28.testshape' does not depend on any axioms
+'U28.testrows' depends on axioms: [propext]
+'U28.testbalance' depends on axioms: [propext]
+'O19.optimal19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O22.optimal22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O23.optimal23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O24.optimal24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O27.optimal27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O28.optimal28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O29.optimal29' depends on axioms: [propext, Classical.choice, Quot.sound]
