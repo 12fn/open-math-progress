@@ -1,8 +1,8 @@
 # The Jäschke temperature rule for four or more heat exchangers in series
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee read the source paper as text and as page images, recomputed the main numbers with separate programs and found no gap in the proof. The corrections the referee asked for, on wording, credit and practical size, are applied. The AI session that built this page then checked the proof and the quotations once more. The referee has not read the corrected text. **One file has a weaker status:** the [remark on the logarithmic mean](logarithmic-mean.md) was written by the AI referee and checked by one more AI session. The main examples and the corrected rule are also in Lean.
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee read the source paper as text and as page images, recomputed the main numbers with separate programs and found no gap in the proof. The corrections the referee asked for, on wording, credit and practical size, are applied. The AI session that built this page then checked the proof and the quotations once more. The first referee has not read the corrected text. **Re-checked on our other machine by a separate AI session** (also Claude): it read the corrected text, rederived both rules, both examples and the uniqueness proof, and found no mathematical error. Its corrections on scope are applied, and one more AI session recomputed its new examples. It had no network access, so it did not check the quotations or the prior work. Equation (A.12) and the sentences on p. 39 were compared with the paper once more after that. **One file has a weaker status:** the [remark on the logarithmic mean](logarithmic-mean.md) was written by the AI referee and checked by one more AI session. The main examples and the corrected rule are also in Lean.
 
-**For four or more heat exchangers in series, equal Jäschke temperatures need not mark the best split of a flow. A small change makes the rule exact again: subtract the sum of all earlier terms, not just the last one.** This answers a conjecture of Johannes Jäschke and Sigurd Skogestad (2014) in the negative, by an exact example. The effect on their own example is about 5 parts per million of the cost. For three exchangers the correct formula was already public, in their own patent application of 2013.
+**For four or more heat exchangers in series, equal Jäschke temperatures need not mark the best split of a flow. In the paper's model, which uses the arithmetic mean of the end temperature differences, a small change makes the rule exact: subtract the sum of all earlier terms, not just the last one.** With the usual logarithmic mean, neither rule is exact in general. The example answers a conjecture of Johannes Jäschke and Sigurd Skogestad (2014) in the negative, by an exact example. The effect on their own example is about 5 parts per million of the cost. For three exchangers the correct formula was already public, in their own patent application of 2013.
 
 **Links:** [proof](proof.md) · [logarithmic mean](logarithmic-mean.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [what Lean proves](lean/faithfulness.md) · [referee report](audit-opus/AUDIT.md)
 
@@ -51,7 +51,7 @@ In the example the terms on A become 4, 8, 7, 5 with sum 24, against 31 on B. So
 
 * It holds for any number of exchangers, if the hot inlet differs from the cold inlet at each one ([proof, §2](proof.md#2-exact-marginal-for-any-number-of-stages)).
 * The first two terms are the same in both rules. From the third on, the printed term is always too large when heat flows from hot to cold ([§4](proof.md#4-where-the-printed-formula-first-differs-and-in-which-direction)).
-* For equal prices, a split that meets the correct condition is the only best one ([§5](proof.md#5-sufficiency-for-heat-maximization)). For general prices we do not claim this.
+* For equal prices, a split that meets the correct condition is the only best one among all splits with positive temperature differences at both ends of every exchanger ([§5](proof.md#5-sufficiency-for-heat-maximization)). Such a split need not exist: with one exchanger per branch, unit conductances and capacity rates, hot inlets 16 and 1 and total flow 2, no admissible split satisfies the condition. For unequal prices the condition can even hold at a locally worst split ([open questions](CONJECTURES.md)).
 
 ## Practical size
 
@@ -113,7 +113,8 @@ The theorem on the three-against-one example was written by the AI referee and c
 ## Limits
 
 * The model is the paper's: no phase change of the cold stream, constant heat capacities and conductances, branches that do not influence each other. With the logarithmic mean, neither rule is exact in general.
-* We do not know how large the loss can get. The referee's random sample is a sample, not a bound.
+* We do not know how large the loss can get. Random samples by two AI referees are described in the [open questions](CONJECTURES.md). They are samples, not bounds.
+* Both rules describe a best split inside the range where every exchanger has positive temperature differences at both ends. If the best split lies at the edge of that range, neither rule finds it.
 * We do not know why Table B.7 lists 0.7152. The printed formulas give 0.7167 with the printed data. We did not see the authors' programs.
 * Several later papers could be read only as abstracts. They are listed in [PRIOR_WORK.md](PRIOR_WORK.md#limits-of-the-search).
 

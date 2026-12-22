@@ -184,7 +184,7 @@ Set $`f_i=wr_i`$, so $`f_i'=r_i^2/2,\ f_i''=-c_i r_i^3/2<0`$. Differentiating $`
 P_i''=(1-r_i)P_{i-1}''+f_i''g_i+(2r_i-r_i^2)T_{i-1}'.
 ```
 
-The middle term is strictly negative and both others are nonpositive by induction from $`P_0''=0`$. Thus each nonempty branch's total heat is strictly concave. The product of feasible intervals intersected with the fixed-sum hyperplane is convex. On a segment from a stationary split to any other feasible split, total heat has zero initial slope and strictly negative second derivative, hence decreases strictly. Therefore a stationary split, if attained, is the unique global heat maximizer on this domain. In particular the second construction at the end of §4 gives actual optima missed by the printed rule. We assert no existence at open endpoints or general sufficiency for arbitrary prices.
+The middle term is strictly negative and both others are nonpositive by induction from $`P_0''=0`$. Thus each nonempty branch's total heat is strictly concave. The product of feasible intervals intersected with the fixed-sum hyperplane is convex. On a segment from a stationary split to any other feasible split, total heat has zero initial slope and strictly negative second derivative, hence decreases strictly. Therefore a stationary split, if attained, is the unique global heat maximizer on this domain. In particular the second construction at the end of §4 gives actual optima missed by the printed rule. We assert no existence: the supremum can lie at an open endpoint, where neither rule applies. For unequal prices the condition is not sufficient in general, see [open question 2](CONJECTURES.md).
 
 ## 6. The published validation data
 
