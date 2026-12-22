@@ -30,9 +30,9 @@ Earlier partial results, kept below for reference:
 * **Theorem C** (`allv2/`). For every h >= 4, every vertex of depth <= 14 of T_h is solvable. For large h this uses the
   Step Theorem of `proof.md`.
 * **Theorem R** (`allv2/`). The full conjecture reduces to an "export" statement X(m, c), a finite problem for each fixed c.
-  The open part is c comparable to m (deep targets, in particular leaves).
+  When this was written the open part was c comparable to m (deep targets, in particular leaves). The later proof in `lean2/` closes it.
 
-No human has checked any of this. Theorem B of `proof.md` (all vertices, h = 4, 5, 6) and Theorems C, D and R are not formalised.
+No human has checked any of this. Theorem B of `proof.md` (all vertices, h = 4, 5, 6) and Theorems C, D and R are not formalised as separate statements; the full result they led to (every vertex, every h >= 4) is formalised in `lean2/`.
 
 Full statement and proof: `proof.md`. Rules used: one cup per vertex; a stack of size k may move onto a non-empty
 vertex at distance exactly k; r is solvable if all cups can be brought to r.

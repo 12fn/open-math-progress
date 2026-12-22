@@ -1,0 +1,22 @@
+14,18 coordinates x 10^10 truncated T H 07039244942 06929288588
+1830 pairs, losses in L2/max/sum order then coordinate
+[(2, 4), (2, 5), (3, 5), (2, 6), (3, 6), (4, 6), (2, 7), (5, 7), (2, 8)]
+[(2, 4), (2, 5), (3, 5), (2, 6), (4, 6)]
+[(2, 4), (2, 5), (3, 5), (2, 6), (4, 6)]
+[(3, 5), (3, 6), (4, 6)]
+[(3, 5), (3, 6), (4, 6)]
+[(3, 5), (3, 6), (4, 6)]
+[(3, 5), (3, 6), (4, 6), (3, 7), (4, 7), (5, 7), (3, 8), (6, 8)]
+a=2 first-part and coordinate losses [(4, 63, 60), (4, 63, 60), (4, 12, 9), (4, 63, 60)]
+D crossover 43/44 confirmed through 89
+5 7 best certified e among low-first e <= 7 2
+6 7 best certified e among low-first e <= 7 2
+7 7 best certified e among low-first e <= 7 2
+9 7 best certified e among low-first e <= 7 3
+10 7 best certified e among low-first e <= 7 3
+14 8 best certified e among low-first e <= 7 4
+20 8 best certified e among low-first e <= 7 5
+26 9 best certified e among low-first e <= 7 6
+60 54 best certified e among low-first e <= 7 7
+14 table rows round correctly
+endpoint constants verified

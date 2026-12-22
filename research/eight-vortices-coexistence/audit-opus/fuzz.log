@@ -1,0 +1,4 @@
+enclosure tests 64000 failures 0
+derivative tests 6000 failures 0
+system() versus differentiated energy, max discrepancy 9.84e-24
+hessian() versus second differences, max discrepancy 7.05e-23
