@@ -1,0 +1,26 @@
+arithmetic enclosure failures 0
+jet derivatives ok
+11n_179 swap m,l rejected: ValueError basis index
+11n_179 height 0 rejected: ValueError height
+11n_179 height<0 rejected: ValueError height
+11n_179 float height rejected: ValueError integer inputs
+11n_179 conjugate shapes rejected: ValueError shape sign
+11n_179 height+1 rejected: ValueError height bounds
+11n_179 other seed rejected: ValueError generator coverage
+11n_179 dup seed rejected: ValueError seed indices
+11n_179 swapped charts rejected: ValueError Wirtinger relation
+11n_179 sign 0 rejected: ValueError direction
+11n_179 other knot geometry rejected: ValueError generator coverage
+11n_179 alternative l transitions accepted 1 rejected 47 (accepted ones are other valid bases)
+12n_669 swap m,l rejected: ValueError basis index
+12n_669 height 0 rejected: ValueError height
+12n_669 height<0 rejected: ValueError height
+12n_669 float height rejected: ValueError integer inputs
+12n_669 conjugate shapes rejected: ValueError shape sign
+12n_669 height+1 rejected: ValueError height bounds
+12n_669 other seed rejected: ValueError generator coverage
+12n_669 dup seed rejected: ValueError seed indices
+12n_669 swapped charts rejected: ValueError Wirtinger relation
+12n_669 sign 0 rejected: ValueError direction
+12n_669 other knot geometry rejected: ValueError generator coverage
+12n_669 alternative l transitions accepted 1 rejected 47 (accepted ones are other valid bases)
