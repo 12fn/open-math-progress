@@ -32,7 +32,7 @@ I_0=I_1=1,\qquad I_m=I_{m-1}+(m-1)I_{m-2}\quad(m\ge2)
 ```
 by considering the partner of a specified label.
 
-For $s\ge1$, a stage-$s$ graph consists of $N^{s-1}$ stage-one blocks. Block corners are identified in disjoint pairs between distinct blocks except for the $N$ outer corners. This follows inductively since only as yet unpaired corners are used at the next gluing. Take **two** stage-$s$ copies, identifying corresponding outer corners. There are now $B=2N^{s-1}$ blocks, each with $N$ distinct junctions, each junction belonging to exactly two distinct blocks. Denote the new count by $Z_s$. If $H_s$ counts the original sets avoiding all outer corners,
+For $s\ge1$, a stage-$`s`$ graph consists of $N^{s-1}$ stage-one blocks. Block corners are identified in disjoint pairs between distinct blocks except for the $N$ outer corners. This follows inductively since only as yet unpaired corners are used at the next gluing. Take **two** stage-$`s`$ copies, identifying corresponding outer corners. There are now $B=2N^{s-1}$ blocks, each with $N$ distinct junctions, each junction belonging to exactly two distinct blocks. Denote the new count by $Z_s$. If $H_s$ counts the original sets avoiding all outer corners,
 ```math
 2^{-N}M_s\le H_s,\qquad H_s^2\le Z_s\le M_s^2.
 ```

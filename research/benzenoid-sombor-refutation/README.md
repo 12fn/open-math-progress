@@ -41,7 +41,7 @@ h+\sum_{i=1}^{b}\lceil i/6\rceil\le C(s)
 ```
 and a construction attaining its inverse at all levels that can win.
 
-For $\lambda=11+2\sqrt{26}$ the deficit is $(\lambda/\sqrt{\lambda^2-1}-1)S+O(S^{1/3})$. The error order is sharp in the worst case in each sufficiently large fixed-$S$ block. The proof also gives explicit failures at $h=3R(R+1)+1$ for every $R=3t(t+1)$ with integer $t\ge4$, and an eventual optimization rule for a larger class of degree-based indices.
+For $\lambda=11+2\sqrt{26}$ the deficit is $(\lambda/\sqrt{\lambda^2-1}-1)S+O(S^{1/3})$. The error order is sharp in the worst case in each sufficiently large fixed-$`S`$ block. The proof also gives explicit failures at $h=3R(R+1)+1$ for every $R=3t(t+1)$ with integer $t\ge4$, and an eventual optimization rule for a larger class of degree-based indices.
 
 ## Trust and reproduction
 

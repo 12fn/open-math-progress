@@ -100,7 +100,7 @@ Allow the two strengths, common positive core, separation, common exponent near 
 
 ## Sharpness at exponent one and an additional upper bound
 
-Here is a separate paper proof. **Among all such binaries with $h=1$, seven is the exact maximum**, even allowing unequal positive cores and strengths, and even counting distinct images of a critical source. More generally, consider two distinct centres $(\pm a,0)$ with $a>0$, cores $c_1,c_2>0$, and strengths $m_1,m_2>0$. Let the powers on the squared softened distances be $p_1/q_1,p_2/q_2$ with all four integers positive (so $h_i=2p_i/q_i-1$ in the paper's convention). Then the number of images of any source is at most
+Here is a separate paper proof. **Among all such binaries with $`h=1`$, seven is the exact maximum**, even allowing unequal positive cores and strengths, and even counting distinct images of a critical source. More generally, consider two distinct centres $`(\pm a,0)`$ with $`a>0`$, cores $`c_1,c_2>0`$, and strengths $`m_1,m_2>0`$. Let the powers on the squared softened distances be $`p_1/q_1,p_2/q_2`$ with all four integers positive (so $`h_i=2p_i/q_i-1`$ in the paper's convention). Then the number of images of any source is at most
 ```math
 (2p_1+q_1)(2p_2+q_2)-2p_1p_2.
 ```

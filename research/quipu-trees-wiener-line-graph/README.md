@@ -5,7 +5,7 @@
 > **Second-machine check (20 December 2026):** **CONFIRMED, Theorem 1 Lean rebuilt.** An independent program built T and L(L(T)) for all seven certificates and found equal Wiener indices. Theorem 2 and the minimum branch count were not checked. Prior work was not re-audited there.
 
 
-**Verdict — proved.** For every integer $D\ge10$ there is an admissible quipu-like tree of **maximum degree exactly $D$**. For each such degree one fixed pattern of attachments works with every cord longer than any prescribed bound. The main string remains unsubdivided and its end edges have length one.
+**Verdict — proved.** For every integer $`D\ge10`$ there is an admissible quipu-like tree of **maximum degree exactly $`D`$**. For each such degree one fixed pattern of attachments works with every cord longer than any prescribed bound. The main string remains unsubdivided and its end edges have length one.
 
 **Prior work and verification (audited 20 December 2026).** Ghebleh, Kanso and Stevanović gave admissible quipu-like trees of maximum degree up to 9 (MATCH 76, §3, Table 5). [Zixuan He (10 December 2026)](https://worldresearchstate.com/research/papers/WRS-P004879/v/1/) constructs quipu-like trees of every prescribed maximum degree with a *strict* Wiener-ratio inequality; equality is the distinct point here. We found no earlier equality construction at any degree D ≥ 10. An independent [Opus referee](audit-opus/AUDIT.md) rebuilt the trees and computed W(T) and W(L(L(T))) directly on the iterated line graph (by all-pairs BFS up to 165,000 vertices, and by a second exact method beyond) for D = 10, 11, 12, 15, 20 and several cord lengths. It also re-derived the algebra. Unpublished.
 

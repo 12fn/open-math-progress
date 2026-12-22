@@ -20,7 +20,7 @@ Both summands are $G_{1,2}$, of diameter 14. Even knowing just that $D(2,4)$ is 
 
 ## Exact statement settled
 
-The citation in the scout file (unpublished note) leads to the publisher's paper, *Settling the Andova and Škrekovski Conjecture for Spherical Fullerene Graphs $G_{i,ki}$*, MATCH Commun. Math. Comput. Chem. 96 (2026), 669–691. I found no corresponding arXiv posting. The following is transcribed from [p. 690, Conjecture 3](https://match.pmf.kg.ac.rs/electronic_versions/Match96/n2/match96n2_669-691.pdf#page=22), with mathematical typesetting normalized.
+The citation in the scout file (unpublished note) leads to the publisher's paper, *Settling the Andova and Škrekovski Conjecture for Spherical Fullerene Graphs $`G_{i,ki}`$*, MATCH Commun. Math. Comput. Chem. 96 (2026), 669–691. I found no corresponding arXiv posting. The following is transcribed from [p. 690, Conjecture 3](https://match.pmf.kg.ac.rs/electronic_versions/Match96/n2/match96n2_669-691.pdf#page=22), with mathematical typesetting normalized.
 
 > **Conjecture 3.** If $G_{i,j}$ is a fullerene graph with icosahedral symmetry such that $i=i_1+i_2$ and $j=k_1i_1+k_2i_2$, with $`k_1,k_2\in\mathbb N^*`$, then
 >
@@ -39,7 +39,7 @@ The graphs are the carbon-vertex graphs of pp. 673–675. The included angle at 
 | $(5,11)=(4,8)+(1,3)$ | 77 | $58+19+1=78$ |
 
 * **No choice of split works at $(5,11)$.** All four unordered decompositions predict 78, 83, 79 or 81. The displayed split uses consecutive slopes and a nonintegral total ratio.
-* **Infinitely many failures.** For every $n\ge3$ at least one of four specified splits at $(n,4n-2)$ and $(n,4n+2)$ fails. Each has distinct slopes at least 2. Applying the four equalities would force the same difference of diameters to be 25 and 26. See [proof.md](proof.md) for the full argument.
+* **Infinitely many failures.** For every $`n\ge3`$ at least one of four specified splits at $(n,4n-2)$ and $`(n,4n+2)`$ fails. Each has distinct slopes at least 2. Applying the four equalities would force the same difference of diameters to be 25 and 26. See [proof.md](proof.md) for the full argument.
 * **A discrepancy in the source matters here.** Table 2 gives 13 at $(1,2)$, while the verified value is 14. At $(3,6)$ the diameter is 43, contrary to Figure 4 and the $14i$ rule quoted in MATCH. The largest distance from a vertex incident with a pentagon is only 42. The proof gives an explicit pair at distance 43.
 
 ## Trust and scope

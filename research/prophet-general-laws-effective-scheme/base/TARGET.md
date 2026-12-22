@@ -1,6 +1,6 @@
 ## 4. An all-capacity prophet formula
 
-**Target.** Determine the infimum of optimal online expected reward divided by expected realized top-$k$ sum over finite independent weighted Bernoulli lists, known laws, worst fixed order, $k\ge1$. Prove the following precise reduction, or an equally effective sharp formula. Start the backward marginal vector at $(1,0,\ldots,0)$, representing a limiting jackpot. For $j=1,\ldots,k-1$, record $t_j$ equal to the current $`j`$th marginal. Process an independent count $X_j$ of offers at that price by shifting the tail after coordinate $j$ right by $X_j$, padding with $t_j$, then averaging. Record the final $t_k$ and prepend $k$ sure offers at that price. Minimize
+**Target.** Determine the infimum of optimal online expected reward divided by expected realized top-$`k`$ sum over finite independent weighted Bernoulli lists, known laws, worst fixed order, $k\ge1$. Prove the following precise reduction, or an equally effective sharp formula. Start the backward marginal vector at $(1,0,\ldots,0)$, representing a limiting jackpot. For $j=1,\ldots,k-1$, record $t_j$ equal to the current $`j`$th marginal. Process an independent count $X_j$ of offers at that price by shifting the tail after coordinate $j$ right by $X_j$, padding with $t_j$, then averaging. Record the final $t_k$ and prepend $k$ sure offers at that price. Minimize
 ```math
 \frac{\sum_{j=1}^k t_j}
 {1+k t_k+\sum_{j<k}(t_j-t_{j+1})\,\mathbb E\min(k,X_1+\cdots+X_j)}

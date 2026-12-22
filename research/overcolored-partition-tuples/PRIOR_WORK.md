@@ -6,9 +6,9 @@ I found **no prior proof of all nine** in this search. There is substantial over
 
 Let $B_{r,s}^k$ be the series in [equation (1.2)](https://arxiv.org/pdf/2609.03926v4#page=3) and let $P_h(q)=(f_2/f_1^2)^h$ be the ordinary overpartition $h$-tuple series. In characteristic five, $B_{r,s}^5(q)=B_{r,s}^1(q^5)$. Thus the required indices reduce to $5n+2$ or $5n+4$ in $B_{r,s}^1$.
 
-* **Row 2, $(4,4,5)$.** $B_{4,4}^1=P_4$. [Keister, Sellers and Vary (2009), Theorem 6](https://math.colgate.edu/~integers/j17/j17.pdf#page=3) gives the zero classes $2,3\bmod5$ for $P_4$, since those are the quadratic nonresidues.
-* **Row 5, $(4,1,5)$.** [Thejitha and Fathima, Theorem 1.15](https://arxiv.org/pdf/2609.03926v4#page=6) with $p=5$, $m=j=0$, $s=k=1$ and nonresidue $2$ or $3$ gives those same zero classes for $B_{4,1}^1$.
-* **Row 7, $(4,5,5)$.** $B_{4,5}^1=P_4(q^2)(P_1(q)/P_1(q^2))^5$ by splitting off the odd parts. The last factor is supported on multiples of five. The two zero classes of $P_4$ just cited double to $4,1\bmod 5$ for $P_4(q^2)$, so the product has those zero classes too.
+* **Row 2, $(4,4,5)$.** $`B_{4,4}^1=P_4`$. [Keister, Sellers and Vary (2009), Theorem 6](https://math.colgate.edu/~integers/j17/j17.pdf#page=3) gives the zero classes $`2,3\bmod5`$ for $`P_4`$, since those are the quadratic nonresidues.
+* **Row 5, $(4,1,5)$.** [Thejitha and Fathima, Theorem 1.15](https://arxiv.org/pdf/2609.03926v4#page=6) with $`p=5`$, $`m=j=0`$, $`s=k=1`$ and nonresidue $`2`$ or $`3`$ gives those same zero classes for $`B_{4,1}^1`$.
+* **Row 7, $(4,5,5)$.** $`B_{4,5}^1=P_4(q^2)(P_1(q)/P_1(q^2))^5`$ by splitting off the odd parts. The last factor is supported on multiples of five. The two zero classes of $`P_4`$ just cited double to $`4,1\bmod 5`$ for $`P_4(q^2)`$, so the product has those zero classes too.
 
 These are deductions from existing statements. They also cover the companion indices in [the proof](proof.md). The proof and formalization here reprove these cases independently.
 

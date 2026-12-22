@@ -27,7 +27,7 @@ The [supplied independent-coefficient count](base/README.md) exceeds $N_n$ by $2
 
 * If one center is the origin and $n\ge2$, [§7](proof.md#7-what-changes-when-a-center-is-the-origin) gives length at most $N_n-18\cdot2^{n-2}$, with equality for generic positive masses at these fixed centers and an exact local correction otherwise. For one central source the scheme has curves.
 * [Lean 4.33.1 and Mathlib](lean/README.md) check the chart lengths starting from the cleared sections, boundary exclusions, quadratic tower rank and dimension multiplication, and the arithmetic of the two proofs. The global geometry and analytic arguments are paper proofs. There is no claim of end-to-end formalization.
-* [Independent exact saturation](checks/README.md) in Cartesian coordinates gives $6,38,164$ for three noncentral examples, and $20,128,116$ for three examples with a central source. The three-site determinants were checked by two algorithms. These tests supply finite checks independent of the all-$n$ argument.
+* [Independent exact saturation](checks/README.md) in Cartesian coordinates gives $6,38,164$ for three noncentral examples, and $20,128,116$ for three examples with a central source. The three-site determinants were checked by two algorithms. These tests supply finite checks independent of the all-$`n`$ argument.
 
 Run from this directory using the installed toolchain and prebuilt libraries.
 

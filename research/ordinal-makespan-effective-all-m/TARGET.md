@@ -4,7 +4,7 @@
 ```math
 0\le R_m-R_{m,H}\le \frac{m}{K+1}+\frac{m(K+m)}{H-K+m}.
 ```
-This gives computable additive-$\epsilon$ optima and eventually periodic schedules for all $m$, with $H=O(m^2/\epsilon^2)$ for $`0<\epsilon\le1`$. The larger [Liu–Sidney–van Vliet question](https://repub.eur.nl/pub/71567/1-s2.0-0167637795000585-main.pdf#page=9) asks for an exactly optimal generic algorithm. [Epstein](https://arxiv.org/abs/2210.07639) uses limiting picks. [Tan–He](https://www.sciengine.com/cfs/files/pdfs/view/1009-2757/bdzCFvwfraeKsKvrE.pdf) maximize the minimum load. The [46 citing titles](https://api.openalex.org/works?filter=cites:W2024141097) yielded no matching modulus. The specialist gain is a certified horizon for the true packing benchmark. Enumeration may be expensive.
+This gives computable additive-$`\epsilon`$ optima and eventually periodic schedules for all $m$, with $H=O(m^2/\epsilon^2)$ for $`0<\epsilon\le1`$. The larger [Liu–Sidney–van Vliet question](https://repub.eur.nl/pub/71567/1-s2.0-0167637795000585-main.pdf#page=9) asks for an exactly optimal generic algorithm. [Epstein](https://arxiv.org/abs/2210.07639) uses limiting picks. [Tan–He](https://www.sciengine.com/cfs/files/pdfs/view/1009-2757/bdzCFvwfraeKsKvrE.pdf) maximize the minimum load. The [46 citing titles](https://api.openalex.org/works?filter=cites:W2024141097) yielded no matching modulus. The specialist gain is a certified horizon for the true packing benchmark. Enumeration may be expensive.
 
 **Why it extends.** Turn the [four- and five-machine adversary](../../sweeps/ordinal-makespan/proof.md) into an extension procedure. A residual-space test can certify proportions for an entire tail.
 

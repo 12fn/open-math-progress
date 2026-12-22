@@ -4,8 +4,8 @@
 ```math
 I=(3/25,13/100)=(.12,.13)
 ```
-works for **every multiple of four $q\ge396$**. The cutoff is sharp
-for this interval. At $q=392$ the only candidate numerators are
+works for **every multiple of four $`q\ge396`$**. The cutoff is sharp
+for this interval. At $`q=392`$ the only candidate numerators are
 48, 49 and 50, and none is coprime to 392.
 
 ## The result

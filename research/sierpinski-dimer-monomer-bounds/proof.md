@@ -200,7 +200,7 @@ The generator `generate.py` grows tournaments one labelled vertex at a time. Amo
 
 ### Packed computation used in Lean
 
-The formal definition in `lean/Packed.lean` uses the direct elimination identity above with the largest load eliminated. It evaluates at $y=2^{512}$. For $N\le12$, stage one has $N(N+1)/2\le78$ vertices. Each vertex can be left unmatched or specify its partner among at most $2(N-1)$ neighbours. These choices encode matchings injectively. Thus the total is bounded by $`32^{78}<2^{512}`$, and each coefficient is a base-$2^{512}$ digit with no carry. All intermediate arithmetic uses unbounded naturals.
+The formal definition in `lean/Packed.lean` uses the direct elimination identity above with the largest load eliminated. It evaluates at $y=2^{512}$. For $N\le12$, stage one has $N(N+1)/2\le78$ vertices. Each vertex can be left unmatched or specify its partner among at most $2(N-1)$ neighbours. These choices encode matchings injectively. Thus the total is bounded by $`32^{78}<2^{512}`$, and each coefficient is a base-$`2^{512}`$ digit with no carry. All intermediate arithmetic uses unbounded naturals.
 
 For sorted loads $p_0\le\cdots\le p_{r-1}$, encode the list by setting precisely bits $p_j+j$, numbering from zero. This is injective since the bit positions increase strictly. An all-zero list of length $N$ has code $2^N-1$. Removing the largest bit at position $h$ from a list of length $r+1$ gives load $h-r$ and leaves the code of the other $r$ loads intact.
 

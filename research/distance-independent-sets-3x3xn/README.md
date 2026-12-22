@@ -25,7 +25,7 @@ a_n=P_n-\sum_{j=1}^{\deg Q}Q_j a_{n-j}\quad(n\ge1).
 |4|48|49|
 |5|32|39|
 |6|37|38|
-|$\ell\ge7$|$6\ell-9$|$6\ell-8$|
+|$`\ell\ge7`$|$`6\ell-9`$|$`6\ell-8`$|
 
 The last column uses only counts of positive length (equivalently $a_0=0$, as in the paper). If one sets $a_0=1$ for the empty grid, the recurrence for $\ell=6$ and for every $\ell\ge7$ also holds one step earlier.
 

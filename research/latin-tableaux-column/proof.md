@@ -24,17 +24,17 @@ Call the $j$ rows with 1 in column 0 **roots**, and call a row **short** if $`n_
 
 Every row has at most one predecessor. There is at most one old column where it has 1, and that column has at most one $j$. Likewise every row has at most one successor. A root has no predecessor.
 
-For each root $r$ let $S_r$ consist of all rows reachable from $r$, including $r$. These sets are disjoint. In fact, from a reached row one can follow the unique predecessors back along any path that reached it, terminating at its root. Thus the root is determined by the row. Also **no arrow crosses the boundary of $S_r$ in either direction**. Closure under successors is the definition of reachability. The predecessor of any reached nonroot is already in $S_r$, and the root has none.
+For each root $`r`$ let $`S_r`$ consist of all rows reachable from $`r`$, including $`r`$. These sets are disjoint. In fact, from a reached row one can follow the unique predecessors back along any path that reached it, terminating at its root. Thus the root is determined by the row. Also **no arrow crosses the boundary of $`S_r`$ in either direction**. Closure under successors is the definition of reachability. The predecessor of any reached nonroot is already in $`S_r`$, and the root has none.
 
 By (1), fewer than $j$ rows are short. At least one of the $j$ disjoint sets $S_r$ therefore contains no short row. Choose the topmost root with this property and put $S=S_r$.
 
-**Interchange 1 and $j$ in all rows in $S$, including column 0.** Both symbols belong to every switched row's alphabet, so the rows remain permutations. In an old column containing both symbols, their two rows are joined by an arrow. Either both entries switch or neither does. In an old column containing only one of the symbols, changing it cannot cause a repetition. Hence all old columns remain proper.
+**Interchange 1 and $`j`$ in all rows in $`S`$, including column 0.** Both symbols belong to every switched row's alphabet, so the rows remain permutations. In an old column containing both symbols, their two rows are joined by an arrow. Either both entries switch or neither does. In an old column containing only one of the symbols, changing it cannot cause a repetition. Hence all old columns remain proper.
 
 Only $r$ changes its entry in column 0. It is the only root in $S$, and column 0 previously contained no $j$. Thus this step replaces one 1 there by $j$, as required for the next stage.
 
 ## Reversibility
 
-In the result of this stage, the unique $j$ in column 0 identifies $r$. Form arrows using **1 to $j$** in the old columns of the result. The set reachable from $r$ is exactly $S$. Indeed each original arrow inside $S$ is reproduced in the same direction, since both endpoints switched. There is no new arrow out of $S$. Such an arrow would have a switched 1 and an unswitched $j$ in the same old column, which would have had two copies of $j$ before the switch.
+In the result of this stage, the unique $`j`$ in column 0 identifies $`r`$. Form arrows using **1 to $`j`$** in the old columns of the result. The set reachable from $`r`$ is exactly $`S`$. Indeed each original arrow inside $`S`$ is reproduced in the same direction, since both endpoints switched. There is no new arrow out of $`S`$. Such an arrow would have a switched 1 and an unswitched $`j`$ in the same old column, which would have had two copies of $`j`$ before the switch.
 
 Thus we can find the switched rows from the result alone and undo the stage by the same interchange. This inverse works for any eligible choice of root. Undo the stages in order $2,3,\ldots,h$, delete column 0 and restore each 0 to 1 to recover $U$.
 

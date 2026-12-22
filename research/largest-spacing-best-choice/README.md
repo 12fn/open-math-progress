@@ -2,7 +2,7 @@
 
 > **Checking status (22 December 2026):** paper proof. Lean checks the coupling, the information argument and the reduction to two probability estimates, but not those estimates or the limit. The values for n ≤ 14 are certified in exact rational arithmetic. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no gap in the proof and asked only for wording changes. We worked from the published abstract and have not read the full article. On our other machine, a fresh AI session that saw only the proof also found it sound. Its own exact program gave the same 14 values, and the Lean file was rebuilt there. **No human expert has reviewed it.**
 
-**Verdict — proved for the model described in the abstract, reading it as the standard game in which the player knows $n$. The abstract does not say this explicitly.** Yi-Shen Lin, [Optimal rules for the sequential selection of uniform spacings](https://www.tandfonline.com/doi/abs/10.1080/17442508.2020.1755286), *Stochastics* 93 (2021), 479–512, writes in the abstract
+**Verdict — proved for the model described in the abstract, reading it as the standard game in which the player knows $`n`$. The abstract does not say this explicitly.** Yi-Shen Lin, [Optimal rules for the sequential selection of uniform spacings](https://www.tandfonline.com/doi/abs/10.1080/17442508.2020.1755286), *Stochastics* 93 (2021), 479–512, writes in the abstract
 
 > Moreover, we conjecture that the limiting optimal probability is the same as in the full-information best-choice problem.
 
@@ -13,7 +13,7 @@ For $n\ge2$ and $B=2\log n$, the result is
 0<p_n-v_n\le\frac4n+\frac{2B}{n}\sum_{m=1}^{n-1}
 \left(\frac1{\sqrt m}+\frac Bm\right),\qquad 0\le v_n-v\le1/n.
 ```
-Thus **both limits equal $v$**, and
+Thus **both limits equal $`v`$**, and
 ```math
 0\le p_n-v\le\frac5n+\frac{4B}{\sqrt n}
 +\frac{2B^2(1+\log n)}{n}

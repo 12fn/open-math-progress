@@ -86,7 +86,7 @@ Every TN matrix of order at most two is in the core by the two-row argument. Thr
 ```
 After multiplication, minors using the last column expand along it or vanish. Of the remaining triples, those missing row 1 or 2 have at most one entry in the first column, in the first selected row. Both other triples are tridiagonal. This proves core membership even for the full matrix. It passes to submatrices by padding TN multipliers with zero rows and columns. Thus the minimum degree is five and the minimum block order is three. For the specific leading block of order $n-1$ they are five and four. Multiplying the example by $(s+\epsilon)^{n-5}$ also gives both failures in every higher degree for sufficiently small positive $\epsilon$, by continuity of the leading entries and the strict negative minor.
 
-Fix arbitrary $a,b>0$. Positive $x,z,y$ recover $c=abx,d=bcy/a,e=cdz/b$. At each $`0<x,z<1`$, the fraction of the stable **interval in $y$** that fails (1) is
+Fix arbitrary $a,b>0$. Positive $x,z,y$ recover $c=abx,d=bcy/a,e=cdz/b$. At each $`0<x,z<1`$, the fraction of the stable **interval in $`y`$** that fails (1) is
 ```math
 1-(1-xz)^2.
 ```

@@ -20,8 +20,8 @@ typesetting has been normalized in this quotation.
 
 > Problem 5. For every integer $n\ge 4$, determine the exact value of $\mu_s(Q_n)$.
 
-This settles precisely **$n=4$**, the target in item 4 (unpublished note).
-I use the standard four-fold Cartesian product of $K_2$, consistent with
+This settles precisely **$`n=4`$**, the target in item 4 (unpublished note).
+I use the standard four-fold Cartesian product of $`K_2`$, consistent with
 the order, size and degree in the paper. The recursive formula on p. 68
 appears to have a subscript typo. The cited source is a journal paper.
 I found no corresponding arXiv version.

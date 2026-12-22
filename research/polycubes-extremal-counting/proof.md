@@ -6,7 +6,7 @@ The question is problem 1 of [S. Kurz, *Polyominoes with maximum convex hull*, a
 
 **Prior solution.** [Pragyaan Gaur, *A tree criterion and a counting formula for polycubes of maximum convex hull volume*](https://github.com/pragyaangaur/discrete-geometry/blob/0c83dae395c22f03e85eedb2fbdf314782a9fcfd/preprints/perfect-polycubes/paper.pdf) (15 December 2026, [collection](https://doi.org/10.5281/zenodo.25339314)) already gives the classification, the perfectness criterion and formula (1) below in Theorem 1 and Corollaries 6 and 8. Lemma 4 there gives the exact cycle volume, stronger than the strict loss needed here. We give a self-contained proof, then develop a formula with bounded tree size, a quasipolynomial theorem, a rotation variant and explicit coefficients for dimension three. See also [the prior-work log](PRIOR.md).
 
-Use the convention of the small-$n$ proposition on p. 56 and the unparenthesized counts on p. 125. An object has the form $P=C+[0,1]^d$ with $C\subset\mathbb Z^d$ of cardinality $n$, connected by unit coordinate steps. We maximize the $d$-volume of its convex hull. Translations, coordinate permutations and independent reflections are allowed. On lower corners these act by translations and signed permutations. Write $N_d(n)$ for the number of classes of maximizers.
+Use the convention of the small-$`n`$ proposition on p. 56 and the unparenthesized counts on p. 125. An object has the form $P=C+[0,1]^d$ with $C\subset\mathbb Z^d$ of cardinality $n$, connected by unit coordinate steps. We maximize the $d$-volume of its convex hull. Translations, coordinate permutations and independent reflections are allowed. On lower corners these act by translations and signed permutations. Write $N_d(n)$ for the number of classes of maximizers.
 
 ## 1. Counting theorem
 
@@ -24,7 +24,7 @@ N_d(n)=\sum_{T}\frac1{|\operatorname{Aut} T|}
 \#\{A\in\mathcal A_{q,r,d}(T):\sigma A=A\}. \tag{1}
 ```
 
-Here the blocks may be permuted. Equivalently one can construct exactly the desired trees by successive vertex expansions to monochromatic paths, in all orders, reattaching each incident edge anywhere on the new path, then taking isomorphism classes. Section 5 gives a second formula on trees with at most $4d-3$ edges **independent of $n$**. For each $r$ and parity of $q$ the answer is a polynomial in $q$ of degree exactly $3d-3$, valid starting at the first positive $q$ of the chosen parity. Section 6 gives these polynomials for $d=3$ with a finite certificate. The general formulas and degree statement use no computations.
+Here the blocks may be permuted. Equivalently one can construct exactly the desired trees by successive vertex expansions to monochromatic paths, in all orders, reattaching each incident edge anywhere on the new path, then taking isomorphism classes. Section 5 gives a second formula on trees with at most $4d-3$ edges **independent of $`n`$**. For each $`r`$ and parity of $`q`$ the answer is a polynomial in $`q`$ of degree exactly $3d-3$, valid starting at the first positive $`q`$ of the chosen parity. Section 6 gives these polynomials for $`d=3`$ with a finite certificate. The general formulas and degree statement use no computations.
 
 ## 2. Volume and the tree model
 

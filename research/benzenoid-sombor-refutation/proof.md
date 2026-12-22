@@ -39,7 +39,7 @@ Conjecture 1 holds at $h$ iff $`d_*=0`$. Its first failure is $7905$ and its las
 d_* = \left(\frac{\lambda}{\sqrt{\lambda^2-1}}-1\right) S+O(S^{1/3}).
 ```
 
-This order of error is attained in the worst case in each sufficiently large fixed-$S$ block.
+This order of error is attained in the worst case in each sufficiently large fixed-$`S`$ block.
 
 The maximum-interior bound is due to Harary and Harborth. **Cruz, Gutman and Rada** ([2021](https://doi.org/10.1016/j.amc.2021.126018), credited also on p. 282 of Chen–Wu–Li) have uniqueness at $h=3k(k-1)+1$. **Cruz, Duque and Rada** ([2022](https://doi.org/10.1016/j.amc.2021.126798), Theorem 4.4 and Procedure 5.1) already give the maximum of $b$ on the $d=0$ level and a construction. Indeed for $D=C(S)-h$ and $w=\lfloor\sqrt{D/3+1/4}-1/2\rfloor$, $T(6w)=3w(w+1)$, so $B(D)=3w+\lfloor D/(w+1)\rfloor$. We give independent arguments to cover the comparisons **between** levels.
 
@@ -233,7 +233,7 @@ For $S=1383$, $C(S)=159391$ and $G=230$. At $h\ge159167$ within this block, $D_0
 ```
 by (2) and $S^2+3=12C(S)$. This proves the last success independently of the level table.
 
-An explicit infinite family in the same style is also immediate. For every integer $t\ge4$, put $R=3t(t+1)$, $h=3R(R+1)+1$, $S=6R+3$. The radius-$R$ patch is the unique maximum-interior system by Cruz, Gutman and Rada (also §2). Extend the upper $x$ support by one, gaining $R$ sites. The polygon has side lengths at least $R-1$ (intersect the six support lines), $s=S+1$, and $C(s)=h+R$. Use six depth-$t$ cuts as in §5, so $b=6t$, $d=1$. It wins against the full patch since $6t>\lambda$. This is a witness family, without an assertion of optimality for every member.
+An explicit infinite family in the same style is also immediate. For every integer $t\ge4$, put $R=3t(t+1)$, $h=3R(R+1)+1$, $S=6R+3$. The radius-$`R`$ patch is the unique maximum-interior system by Cruz, Gutman and Rada (also §2). Extend the upper $x$ support by one, gaining $R$ sites. The polygon has side lengths at least $R-1$ (intersect the six support lines), $s=S+1$, and $C(s)=h+R$. Use six depth-$`t`$ cuts as in §5, so $b=6t$, $d=1$. It wins against the full patch since $6t>\lambda$. This is a witness family, without an assertion of optimality for every member.
 
 ## 7. How far from maximum? A sharp error order
 

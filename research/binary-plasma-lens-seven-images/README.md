@@ -4,7 +4,7 @@
 
 **Prior work (21 December 2026).** Rogers & Er's figures already show the adjacent three-curve and five-curve regions for this lens family, and one of their published five-curve lenses admits seven images (they do not report that count). For binary *gravitational* lenses with cores, [Shin & Evans (2008)](https://arxiv.org/abs/0804.3743) had seven images, including with three critical curves. For the plasma map we found no earlier seven-image lens with three critical curves, and no earlier proof that seven is the maximum for two diverging cored lenses at h = 1. See [PRIOR-WORK.md](PRIOR-WORK.md).
 
-*The numerical pattern $N_{\rm images}\le N_{\rm crit}+2$ is not universal.*
+*The numerical pattern $`N_{\rm images}\le N_{\rm crit}+2`$ is not universal.*
 
 ## Statement and verdict
 

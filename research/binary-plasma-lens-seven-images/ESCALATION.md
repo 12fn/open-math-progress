@@ -6,7 +6,7 @@ The single best lead for further work is the projection onto $u=x^2+y^2+a^2+1$ w
 
 ## EXTENSION
 
-**What is the sharp real image bound for nonsingular binary softened power-law plasma lenses as a function of common exponent $h>0$?** Allow arbitrary separation, positive strengths, positive common core and regular point sources. In particular, is there a finite sharp uniform bound independent of $h$? This would replace a rule based on contours with an actual maximum.
+**What is the sharp real image bound for nonsingular binary softened power-law plasma lenses as a function of common exponent $`h>0`$?** Allow arbitrary separation, positive strengths, positive common core and regular point sources. In particular, is there a finite sharp uniform bound independent of $`h`$? This would replace a rule based on contours with an actual maximum.
 
 **MEDIUM for a 1–2 day attack** on this machine. A decisive example beyond seven or a sharp theorem for a range of exponents looks plausible. A proof for every real exponent is a substantially longer prospect. There is a gap between algebraic degree and the number of admissible positive real solutions.
 

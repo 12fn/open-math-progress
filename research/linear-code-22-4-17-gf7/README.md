@@ -13,7 +13,7 @@
 ```
 The first is the maximum minimum distance at fixed length and dimension. The second is the least length at dimension four and minimum distance 17. The proof also excludes shorter lengths at distance at least 17 by zero padding. No assertion about nonlinear codes is made.
 
-**Statement settled.** Scout item 3 (unpublished scout note) asks “Is there a [22,4,17] code over GF(7)?” The primary source is [K. Nomura and T. Maruta, *Optimal Linear Codes Over the Field of Order 7*, Table I, PDF p. 5](https://omu.repo.nii.ac.jp/record/12240/files/2021000030.pdf#page=5). Its exact row under $d,g,n$, with spacing normalized, is **“17 22 0-1”**. In Section I the authors explain the convention “a-b” by the inequality $g_7(4,d)+a\le n_7(4,d)\le g_7(4,d)+b$. The result selects excess one. [Grassl's length-22 entry](https://www.codetables.de/BKLC/BKLC.php?q=7&n=22&k=4) displays “lower bound: 16” and “upper bound: 17”. The paper cited by this item is an ACCT paper. I found no corresponding arXiv record.
+**Statement settled.** Scout item 3 (unpublished scout note) asks “Is there a [22,4,17] code over GF(7)?” The primary source is [K. Nomura and T. Maruta, *Optimal Linear Codes Over the Field of Order 7*, Table I, PDF p. 5](https://omu.repo.nii.ac.jp/record/12240/files/2021000030.pdf#page=5). Its exact row under $`d,g,n`$, with spacing normalized, is **“17 22 0-1”**. In Section I the authors explain the convention “a-b” by the inequality $`g_7(4,d)+a\le n_7(4,d)\le g_7(4,d)+b`$. The result selects excess one. [Grassl's length-22 entry](https://www.codetables.de/BKLC/BKLC.php?q=7&n=22&k=4) displays “lower bound: 16” and “upper bound: 17”. The paper cited by this item is an ACCT paper. I found no corresponding arXiv record.
 
 ## Proof and trust level
 

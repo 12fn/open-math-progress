@@ -37,8 +37,8 @@ Here the direction is fixed, so $\chi_d$ is our $c$. **The statement is false.**
 0\to1,\qquad 1\to2,\qquad 1\to3,\qquad 4\to3 .
 ```
 
-* **$c(T)=3$.** Vertex 0 has the single out-neighbour 1, and vertex 4 has the single out-neighbour 3. So $`\{1\}`$ and $`\{3\}`$ must be classes, and a third class is needed for the other vertices. The classes $`\{1\},\{3\},\{0,2,4\}`$ work: 0 sees $`\{1\}`$, both 1 and 4 see $`\{3\}`$, and 2 and 3 are sinks.
-* **$c(T^-)=4$.** The arcs are $1\to0$, $2\to1$, $3\to1$, $3\to4$. Vertex 1 has the single out-neighbour 0, and vertex 2 has the single out-neighbour 1. So $`\{0\}`$ and $`\{1\}`$ must be classes. The vertices 3 and 4 are adjacent and need two further classes. The classes $`\{0\},\{1\},\{2,3\},\{4\}`$ work.
+* **$`c(T)=3`$.** Vertex 0 has the single out-neighbour 1, and vertex 4 has the single out-neighbour 3. So $`\{1\}`$ and $`\{3\}`$ must be classes, and a third class is needed for the other vertices. The classes $`\{1\},\{3\},\{0,2,4\}`$ work: 0 sees $`\{1\}`$, both 1 and 4 see $`\{3\}`$, and 2 and 3 are sinks.
+* **$`c(T^-)=4`$.** The arcs are $`1\to0`$, $`2\to1`$, $`3\to1`$, $`3\to4`$. Vertex 1 has the single out-neighbour 0, and vertex 2 has the single out-neighbour 1. So $`\{0\}`$ and $`\{1\}`$ must be classes. The vertices 3 and 4 are adjacent and need two further classes. The classes $`\{0\},\{1\},\{2,3\},\{4\}`$ work.
 
 No tree with fewer than five vertices gives a counterexample. This is an exact enumeration of all orientations ([reversal.py](reversal.py)).
 
@@ -173,7 +173,7 @@ For the lower bound retain one leaf at each end, obtaining $P_{4j+3}$. The leaf 
 
 Thus both ratios tend to $r$, simultaneously for all three choices. Negative values are impossible. This realises actual limits and covers both order growth in Problem 9 and degree growth in [D], pp. 59–60.
 
-For $D_H$ direct the path **from $4j$ to $0$**. Every path vertex except $4j$ is the head of a sole outgoing arc on the path, and $4j$ is forced by the right leaves. The left hub must see a class within its leaves, and the right leaves are sources requiring a further colour. One colour per bundle suffices. In any orientation use individual path colours, one colour for all leaves pointing to hubs, and a different colour per hub for leaves receiving arcs. A hub either sees a path singleton, sees its own outgoing leaf class or is a sink. Therefore
+For $`D_H`$ direct the path **from $4j$ to $`0`$**. Every path vertex except $4j$ is the head of a sole outgoing arc on the path, and $4j$ is forced by the right leaves. The left hub must see a class within its leaves, and the right leaves are sources requiring a further colour. One colour per bundle suffices. In any orientation use individual path colours, one colour for all leaves pointing to hubs, and a different colour per hub for leaves receiving arcs. A hub either sees a path singleton, sees its own outgoing leaf class or is a sink. Therefore
 ```math
 4j+3=c(D_H)\le M(G)\le4j+4.
 ```

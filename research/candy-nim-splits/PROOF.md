@@ -85,7 +85,7 @@ We tested every $`0\le a<b<c\le63`$, a complete six-bit range, and every genuine
 
 ## Why some ranges continue forever · hand proof using the computed base cases
 
-Fix $`a<b`$ and write $d=a\oplus b$. If $c$ is at least the smallest power of two strictly above $b$, its leading bit occurs in no other pile, before or after any genuine split. The only winning move is $c\mapsto d$. The winner collects $c-d$ in both games. Thus the difference between split and original values is exactly the same as for the two positions with last pile $d$, even if $d$ is no longer the largest. In particular **every $[12,20,c]$ with $c\ge32$ fails by 2**, by the first P row. The same reasoning gives failures for all $[24,40,c]$ and $[24,41,c]$ with $c\ge64$, by 10 and 2 respectively. These extensions are N positions. We have no infinite P classification.
+Fix $`a<b`$ and write $`d=a\oplus b`$. If $`c`$ is at least the smallest power of two strictly above $`b`$, its leading bit occurs in no other pile, before or after any genuine split. The only winning move is $`c\mapsto d`$. The winner collects $c-d$ in both games. Thus the difference between split and original values is exactly the same as for the two positions with last pile $`d`$, even if $`d`$ is no longer the largest. In particular **every $[12,20,c]$ with $`c\ge32`$ fails by 2**, by the first P row. The same reasoning gives failures for all $[24,40,c]$ and $[24,41,c]$ with $`c\ge64`$, by 10 and 2 respectively. These extensions are N positions. We have no infinite P classification.
 
 ## Certificate and checks · exact computation
 

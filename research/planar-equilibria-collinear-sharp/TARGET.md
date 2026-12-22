@@ -4,7 +4,7 @@
 ```math
 X=\sum_i m_i(X-c_i)/\|X-c_i\|^3,\qquad X\in\mathbb R^2\setminus\{c_i\},
 ```
-prove there are exactly $n+1$ or $n+3$ distinct equilibria there and at most $n+3$ throughout some open neighborhood in **all** site and mass parameters. Prove sharpness on an open set for each $n$, including noncollinear examples for $n\ge3$. Include every degenerate limiting line configuration. The larger [Left to Solve question](https://lefttosolve.com/p/arxiv-2106.11416) asks for a linear bound without restrictions. [Arustamyan et al., Theorem 3.2](https://arxiv.org/pdf/2106.11416#page=11) give much larger ring examples, so the coefficient here is local. I found no such uniform-in-$n$ neighborhood theorem. Related collinear restricted-body cases and elementary convexity make priority less secure.
+prove there are exactly $n+1$ or $n+3$ distinct equilibria there and at most $n+3$ throughout some open neighborhood in **all** site and mass parameters. Prove sharpness on an open set for each $n$, including noncollinear examples for $n\ge3$. Include every degenerate limiting line configuration. The larger [Left to Solve question](https://lefttosolve.com/p/arxiv-2106.11416) asks for a linear bound without restrictions. [Arustamyan et al., Theorem 3.2](https://arxiv.org/pdf/2106.11416#page=11) give much larger ring examples, so the coefficient here is local. I found no such uniform-in-$`n`$ neighborhood theorem. Related collinear restricted-body cases and elementary convexity make priority less secure.
 
 1. Rotate sites to $(a_i,0)$. The axis equation has derivative $1+2\sum m_i/|x-a_i|^3$ between poles, giving one solution per interval. Lift to $(x,s)$ with $s=x^2+y^2$ and potential
 ```math

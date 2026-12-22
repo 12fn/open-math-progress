@@ -17,7 +17,7 @@ directory was left untouched.
   $[.4145,.4355]$. The second implementation uses exact rational matrix
   inversion, dyadic boxes and implicit spectral derivatives.
 * The resulting curvature bound excludes three simultaneous integer
-  points on any width-$q^{1/3}$ segment of the scaled graph. Together
+  points on any width-$`q^{1/3}`$ segment of the scaled graph. Together
   with the reduced count this handles $q\ge10^6$, with exceptional
   proportion $O(q^{-1/6})$. For the 249901 smaller multiples from 396
   onwards, coprime pairs handle 249865 and center Taylor bounds handle 36.

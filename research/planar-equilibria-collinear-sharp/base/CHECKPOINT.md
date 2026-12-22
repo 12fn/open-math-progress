@@ -1,6 +1,6 @@
 # Checkpoint — DONE
 
-First session, 20 December 2026 in America/Denver. There was no previous checkpoint. The requested all-$n$ result has been obtained, checked and recorded well before the time limit. [README.md](README.md) gives the statement and file map. [ESCALATION.md](ESCALATION.md) records the success decision.
+First session, 20 December 2026 in America/Denver. There was no previous checkpoint. The requested all-$`n`$ result has been obtained, checked and recorded well before the time limit. [README.md](README.md) gives the statement and file map. [ESCALATION.md](ESCALATION.md) records the success decision.
 
 ## State
 

@@ -3,7 +3,7 @@
 > **Prior work: this conjecture was already settled.** Salem Levinstein, [*Resolution of Liang's Conjecture 4.1 on the Misère Octal Game 0.3122*](https://zenodo.org/records/24568033), Theorem 2 (Zenodo, 26 November 2026), proves the same statement. We found it only after completing our own proof. What follows is an **independent proof and Lean 4 kernel check**, published as a confirmation; full credit for the result goes to Levinstein. Details: [prior-work.md](prior-work.md).
 
 
-**True for every $x,y\ge3$. Already settled by Salem Levinstein.** This package gives an independent proof and a Lean 4 kernel verification. The [prior paper, Theorem 2, p. 1](https://zenodo.org/records/24568033/files/paper.pdf#page=1) states exactly the restricted result. Its [26 November 2026 deposit](https://doi.org/10.5281/zenodo.24568033) predates [Liang's v2 of 30 November](https://arxiv.org/abs/2611.29198). I found it through the citation search after verifying the result here. No priority claim is made.
+**True for every $`x,y\ge3`$. Already settled by Salem Levinstein.** This package gives an independent proof and a Lean 4 kernel verification. The [prior paper, Theorem 2, p. 1](https://zenodo.org/records/24568033/files/paper.pdf#page=1) states exactly the restricted result. Its [26 November 2026 deposit](https://doi.org/10.5281/zenodo.24568033) predates [Liang's v2 of 30 November](https://arxiv.org/abs/2611.29198). I found it through the citation search after verifying the result here. No priority claim is made.
 
 ## Exact statement
 

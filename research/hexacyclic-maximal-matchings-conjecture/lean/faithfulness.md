@@ -17,7 +17,7 @@ formula enters the theorem.
 | p. 622, edges and shared vertices | A natural number encodes a set of vertices by the positions of 1 bits. `edge_vertices` proves that `edge a b` has exactly the indicated endpoints. `Hits` asks for a common vertex. |
 | p. 622, matching | `Matching m` requires distinct members of a finite edge set to have no common vertex. |
 | pp. 622–623, maximality and total count | `zeta g` counts the members of the powerset of the edge set satisfying `MaximalIn g`. This predicate requires a matching that cannot be extended by any one omitted edge. Any proper matching extension would supply such an edge. Isolated vertices do not affect this definition. |
-| p. 624, cyclic word and perimeters | `ring h w` joins $h$ blocks and `F` takes their edge set. Only indices $0,\ldots,h-1$ of `w : ℕ → Letter` are used. Every length-$h$ word extends to such a function. |
+| p. 624, cyclic word and perimeters | `ring h w` joins $h$ blocks and `F` takes their edge set. Only indices $0,\ldots,h-1$ of `w : ℕ → Letter` are used. Every length-$`h`$ word extends to such a function. |
 | p. 624, types | `block h i` represents hexagon $i+1$, whose left rung is $(i,i+h)$ and right rung belongs to the next block modulo $h$. Internal labels are $2h+2i$ and $2h+2i+1$. The top and bottom length pairs for `alpha,beta,gamma` are $(2,2),(1,3),(3,1)$. |
 | p. 637, minimum | `refutation` negates the universal inequality for these word graphs. It uses $h=5$, `mixed` = BBBCC, `helical` = BBBBB. |
 

@@ -129,7 +129,7 @@ H_T(t)=2u+4w+(4/9)^t-7,\qquad H_T(1)=1/9.
 ```
 Subdividing a leaf edge adjacent to a two adds a normalized weight of one to both scores, so this witness works for all $n\ge10$. By continuity $`s_n<1`$. By §3 the set defining $s_n$ is unchanged if restricted to $[r,\infty)$. It is closed there as a finite union of closed sets, hence contains its infimum. Strictness at $r$ gives $s_n>r$. At $s_n$ some nonpath ties and none wins strictly, since a strict win persists just to the left. Below $s_n$ all nonpaths lose.
 
-To exclude a later return we need to control the negative path term $-2u$. Denote by $M$ the number of edges of types $1$–$2$ in a tree or limb, counting the incoming edge of a limb. We prove that for $`0<t<1`$ any nonpath with $H_T(t)\ge0$ has $M>2$.
+To exclude a later return we need to control the negative path term $-2u$. Denote by $M$ the number of edges of types $1$–$`2`$ in a tree or limb, counting the incoming edge of a limb. We prove that for $`0<t<1`$ any nonpath with $H_T(t)\ge0$ has $M>2$.
 
 Set $\lambda=qa>0$. The chord inequality for each single exponential between $0$ and $1$ gives
 ```math

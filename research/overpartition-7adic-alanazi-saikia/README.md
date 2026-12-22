@@ -1,6 +1,6 @@
 # Alanazi–Saikia Conjecture 7.2
 
-**Verdict — proved for all $k\ge1$ and $n\ge0$.** The [paper proof](proof.md) includes a finite, exact certificate for the starting identity. The induction covers arbitrarily large $k$.
+**Verdict — proved for all $`k\ge1`$ and $`n\ge0`$.** The [paper proof](proof.md) includes a finite, exact certificate for the starting identity. The induction covers arbitrarily large $`k`$.
 
 [Alanazi and Saikia, *Two-Parameter Restricted Overpartitions and their Arithmetic Properties*, arXiv:2612.27900v1, p. 24](https://arxiv.org/pdf/2612.27900v1#page=24) state
 

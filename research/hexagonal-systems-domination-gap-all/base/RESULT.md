@@ -1,6 +1,6 @@
 # Conjecture 2 is false
 
-**A minimum counterexample has eight hexagons, 34 vertices, $\gamma=10$ and $i=11$.** It has one branching hexagon. The counterexample is unique at this size up to lattice symmetries. The minimum size within chains is nine.
+**A minimum counterexample has eight hexagons, 34 vertices, $`\gamma=10`$ and $`i=11`$.** It has one branching hexagon. The counterexample is unique at this size up to lattice symmetries. The minimum size within chains is nine.
 
 ## Exact statement settled
 

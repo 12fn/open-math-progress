@@ -43,7 +43,7 @@ lists. All local theorems below are in namespace `Stump`.
 | File | Argument in [the proof](../proof.md) |
 |---|---|
 | OddCut | Rational weights, bipartite cut bound, odd-cut uncrossing and Tutte via Mathlib's `SimpleGraph.tutte`. Preservation of weights suffices because the two coloring properties are explicit hypotheses. |
-| Network | `Band` carries $m,r,k,t$ and the necessary inequalities. Outputs consist of free starts, all rank-$k$ labels, and higher labels. Inputs are a second copy of the higher labels. `moved` and `fixed` verify the two transposition properties. |
+| Network | `Band` carries $m,r,k,t$ and the necessary inequalities. Outputs consist of free starts, all rank-$`k`$ labels, and higher labels. Inputs are a second copy of the higher labels. `moved` and `fixed` verify the two transposition properties. |
 | Flow | `share` divides mass equally among neighbors. `incoming` proves equal total incoming mass at equal ranks by transporting along a permutation. `matching` instantiates the odd-cut theorem. |
 | Routes | `Routing` gives an involutive mate function. `covers` proves a bijection at every routed rank between starts and used outputs. `paired` indexes the disjoint pairs by a feature and a Boolean. |
 | Chains | `Good` records sizes, nesting, disjoint ends and distinct-set counts. `hall_step` uses double counting and finite Hall. `through_middle` finds the first rank with at least $2\ell$ sets. |

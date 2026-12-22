@@ -10,7 +10,7 @@ Numbers arrive one at a time, and you see each one only as a fraction of the fin
 * For general positive laws, the limit need not exist and need not be $v$. We give exact conditions for $v$ under stated hypotheses.
 * For regularly varying tails with exponent below two, the success probability stays strictly above $v$ for every continuous law. If in addition some convolution power has a density component, or the law is a lattice law, it converges to a limit strictly above $v$.
 
-The results concern exact observations and known laws. They extend our earlier page on [the largest of $n$ uniform spacings](../largest-spacing-best-choice/README.md), which is the shape-one case. **Yi-Shen Lin** ([Stochastics 93, 2021](https://doi.org/10.1080/17442508.2020.1755286)) found the optimal rule for that case at finite $n$ and conjectured the limit $v$. [PRIOR_WORK.md](PRIOR_WORK.md) says which other parts were known.
+The results concern exact observations and known laws. They extend our earlier page on [the largest of $`n`$ uniform spacings](../largest-spacing-best-choice/README.md), which is the shape-one case. **Yi-Shen Lin** ([Stochastics 93, 2021](https://doi.org/10.1080/17442508.2020.1755286)) found the optimal rule for that case at finite $n$ and conjectured the limit $v$. [PRIOR_WORK.md](PRIOR_WORK.md) says which other parts were known.
 
 ## 1. Dirichlet arrays
 

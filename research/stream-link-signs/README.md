@@ -18,7 +18,7 @@ The authors introduce these with “we suspect that a number of these results ma
 
 ## One graph, two experiments
 
-Use zero-based indices. Levels are $`\{0,1\}`$ and $`\{2,3\}`$, with pairs $0$–$2$, $0$–$3$, $1$–$3$. Each carries rate 4 downstream and 3 upstream. The movement matrix has zero column sums, and the common carrying capacity is 1. A new link has rate $k$ in each indicated direction.
+Use zero-based indices. Levels are $`\{0,1\}`$ and $`\{2,3\}`$, with pairs $0$–$`2`$, $0$–$`3`$, $1$–$`3`$. Each carries rate 4 downstream and 3 upstream. The movement matrix has zero column sums, and the common carrying capacity is 1. A new link has rate $k$ in each indicated direction.
 
 **Biomass.** Take the equilibrium $(868,965,1091,1185)/1000$ and growth rates $(7250/7161,12200/1351,199000/99281,80/79)$. The last two patches are strict sinks, with patch 2 growing faster intrinsically. The equilibrium sum $M$ satisfies
 

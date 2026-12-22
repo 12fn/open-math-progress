@@ -1,6 +1,6 @@
 # Prior-work recheck
 
-**20 December 2026, America/Denver.** I found no earlier proof, counterexample, or active claim to the all-$n$ formula for (11) in the sources below. The conclusion is about what surfaced. Priority remains uncertain.
+**20 December 2026, America/Denver.** I found no earlier proof, counterexample, or active claim to the all-$`n`$ formula for (11) in the sources below. The conclusion is about what surfaced. Priority remains uncertain.
 
 ## Scope and overlaps
 

@@ -6,7 +6,7 @@
 
 **Prior work and verification (20 December 2026).** Plambeck and Siegel already predicted that the quotient becomes infinite at exactly this step, so this proves a stated expectation rather than settling a new question. We found no earlier proof or claimed solution. An independent [Opus referee](audit-opus/AUDIT.md) wrote a fresh misère solver from the octal code. The claimed outcome rule matched every sum of heaps ≤ 12 up to weight 100 (about 1.96·10⁸ positions) and passed the P-set conditions out to multiplicity 999. The referee also reproduced the published cap-11 order of 34, and the Lean replay passes (standard axioms). Unpublished.
 
-**DONE. The exact order of the twelfth partial quotient is $\aleph_0$.**
+**DONE. The exact order of the twelfth partial quotient is $`\aleph_0`$.**
 We give an outcome rule and a test for equality of classes for *all* finite
 sums of heaps of sizes 1 through 12, with unbounded multiplicities.
 
@@ -53,9 +53,9 @@ and at most 38 tokens in total.
 
 |Rows|Added tests|Number of distinct outcome rows|
 |---|---|---:|
-|$S$|$S$|56|
-|$S$|All positions at cap 12|57|
-|All positions at cap 12|All positions at cap 12|$\aleph_0$|
+|$`S`$|$`S`$|56|
+|$`S`$|All positions at cap 12|57|
+|All positions at cap 12|All positions at cap 12|$`\aleph_0`$|
 
 The finite witness separates 56 representatives using 19 columns in $S$.
 The extra class is visible already with one further test. The positions

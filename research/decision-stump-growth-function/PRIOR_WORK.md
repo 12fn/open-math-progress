@@ -8,7 +8,7 @@ as pre-existing leads, including their private report of witnesses at 8 and 9.
 ## What was already known
 
 * [Leboeuf, LeBlanc and Marchand, NeurIPS 2020, §5.1](https://arxiv.org/pdf/2010.07374#page=5)
-  gives the upper bound in Theorem 7, (6), the small-$m$ and outer regimes,
+  gives the upper bound in Theorem 7, (6), the small-$`m`$ and outer regimes,
   the conjecture and the VC threshold. [The expanded paper, §5.1](https://arxiv.org/pdf/2210.10781#page=10)
   numbers the bound (4). Its Appendix A includes sorting, middle pairing
   by disjointness and downward inclusion matchings. I found only v1 in

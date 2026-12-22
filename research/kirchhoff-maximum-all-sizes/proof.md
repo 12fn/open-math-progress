@@ -7,7 +7,7 @@ $$
  (a,b,c)=\big(\lfloor H/3\rfloor,\lfloor(H+1)/3\rfloor,
                   \lfloor(H+2)/3\rfloor\big).
 $$
-The unique maximizing isomorphism type in $\mathcal B_h$ is the hexagon with straight runs of $a,b,c$ further cells attached on alternate edges. Thus the maximum is the value of [the star formula (1)–(3)](../resonance-kirchhoff-din-open-problem-1/proof.md) at this triple. At $h=3$ this means phenanthrene, with value $12057/26$. All three arms are positive from $h=4$ on.
+Let $\mathcal B_h$ be the family of catacondensed benzenoids with $h$ hexagons. The unique maximizing isomorphism type in $\mathcal B_h$ is the hexagon with straight runs of $a,b,c$ further cells attached on alternate edges. Thus the maximum is the value of [the star formula (1)–(3)](../resonance-kirchhoff-din-open-problem-1/proof.md) at this triple. At $h=3$ this means phenanthrene, with value $12057/26$. All three arms are positive from $h=4$ on.
 
 We give a proof with finite integer and rational checks. Sections 1–3 give upper bounds for general systems and eliminate those with at least two turns or branches for $H\ge120$. Section 4 handles all stars, allowing empty arms, for $h+2\ge120$. Section 5 covers both finite remainders. The starting point is the matching-ratio method and the leading triangle term of [the earlier eventual argument](../resonance-kirchhoff-din-open-problem-1/maximum.md). We keep a separate account of all the straight runs, including the costs of transferring currents between their two rails.
 

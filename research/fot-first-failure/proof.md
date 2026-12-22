@@ -194,7 +194,7 @@ $\prod_{\ell=0}^{r-1}(1-j/(m-\ell))$. Its log is $-x+O(xr/m+x^2/r)$ by the Taylo
 b(t)\ge \frac{2}{3^{3/4}\sqrt{\alpha}}\,t^{3/2}-O(t^{5/4}).
 \tag{6}
 ```
-The coefficient is greater than $1.60$. The maximum occurs at the positive root $u$ of $e^u=1+u+u^2$. Uniqueness follows since $(e^u-1-u)/u^2$ is strictly increasing from $1/2$ to infinity by its power series. Differentiation gives $\alpha=u/(1+u+u^2)$. In particular $u>1.79$ (sum the exponential series through degree 12 at $1.79$ and bound the remaining tail by its first term times $1/(1-1.79/14)$). Consequently $`\alpha<0.299`$, sufficient for the numerical claim.
+The coefficient is greater than $1.60$. The maximum occurs at the positive root $u$ of $e^u=1+u+u^2$. Uniqueness follows since $(e^u-1-u)/u^2$ is strictly increasing from $1/2$ to infinity by its power series. Differentiation gives $\alpha=u/(1+u+u^2)$. In particular $u>1.79$ (sum the exponential series through degree 12 at $1.79$ and bound the remaining tail by its first term times $`1/(1-1.79/14)`$). Consequently $`\alpha<0.299`$, sufficient for the numerical claim.
 
 **Proof.** Take $m=\lceil t^{3/4}\rceil$ and $c=d_m/\sqrt t$. If $c\ge2$ the last $t-m+1$ costs suffice. Otherwise, $B_m\le cm\sqrt t$. For all $d_i\le 10\sqrt t$ take $r=d_i+\lceil t^{1/4}\rceil$ in (4), permissible for sufficiently large $t$. By (5),
 ```math

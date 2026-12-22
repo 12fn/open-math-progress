@@ -12,7 +12,7 @@ Hengjia Wei and Gennian Ge, [*Spectrum of sizes for perfect 2-deletion-correctin
 
 The [paper's §1 and Theorem 1.4](https://www.academia.edu/101470011/Spectrum_of_sizes_for_perfect_2_deletion_correcting_codes_of_length_4) specify perfection and confirm that these were the only two undetermined memberships. The associated [arXiv paper](https://arxiv.org/abs/1008.1343) is the earlier Chee–Ge–Ling article.
 
-Write $S_n(q)$ for the set of sizes of perfect length-$n$ codes on $q$ letters correcting $n-2$ deletions. For each word take the **set** of ordered pairs occurring at increasing positions. All $q^2$ ordered pairs, equal-letter pairs included, must belong to exactly one word's set. Multiple embeddings in that word count once.
+Write $S_n(q)$ for the set of sizes of perfect length-$`n`$ codes on $q$ letters correcting $n-2$ deletions. For each word take the **set** of ordered pairs occurring at increasing positions. All $q^2$ ordered pairs, equal-letter pairs included, must belong to exactly one word's set. Multiple embeddings in that word count once.
 
 The two lists are in **cert/4-19-62** and **cert/4-34-196**. Two separate programs and Lean checked them, with the following results.
 
@@ -48,7 +48,7 @@ Let $[P]$ equal one when $P$ holds and zero otherwise. Put
 A(q)=L_5(q)+[q\bmod10\in\{4,6\}],\qquad
 B(q)=U_5(q)-[q\bmod10\in\{7,9\}].
 ```
-Then $S_5(q)\subseteq[A(q),B(q)]$ for every positive $q$, with **equality for all sufficiently large $q$**. Equality also holds explicitly for every $45\cdot5^a7^b9^c$ with $a,b,c$ nonnegative integers. The proof gives a universal obstruction to the original lower bound in residues 4 and 6. For the eventual construction, small collections first cover all loops. A degree correction and [Barber, Kühn, Lo and Osthus, Theorem 1.2](https://arxiv.org/pdf/1410.5750#page=2) then allow the remaining pairs to be covered by ordinary five-letter words.
+Then $`S_5(q)\subseteq[A(q),B(q)]`$ for every positive $`q`$, with **equality for all sufficiently large $`q`$**. Equality also holds explicitly for every $`45\cdot5^a7^b9^c`$ with $`a,b,c`$ nonnegative integers. The proof gives a universal obstruction to the original lower bound in residues 4 and 6. For the eventual construction, small collections first cover all loops. A degree correction and [Barber, Kühn, Lo and Osthus, Theorem 1.2](https://arxiv.org/pdf/1410.5750#page=2) then allow the remaining pairs to be covered by ordinary five-letter words.
 
 | $q$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|

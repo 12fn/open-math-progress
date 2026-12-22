@@ -110,7 +110,7 @@ For a $(6,39)$-abundant $D$ with compatible $f$, one has $`D|_S\subseteq B_{S\cu
 
 Suppose an optimum lacked a third word on a triple, in addition to the two chosen exclusions. Keep fixed the excluded word of the opposite cyclic class and replace the other exclusion with this third missing word. This gives another permissible choice in the table of §1. The two rules exclude a common word, so they must forbid **different positions**. Indeed, two different names cannot occupy the same position in the common word, and the same name and position would give identical exclusions. Changing just this rule therefore alters the counts by forbidden position, contradicting finite lemma 2. Since no CD can have more than four orders on a triple, there are exactly four.
 
-Consequently the missing pair on each triple is unique. Every CD containing the optimum has to miss the same two words there by the triple test. Such an extension is contained in $B(f)$, which is itself a CD containing the optimum. Thus this is the unique largest extension even with labels fixed. In particular there is just one maximal optimum up to relabeling, $W$. This proves a maximum size of 1,100 **among $(6,39)$-abundant CDs on ten names**.
+Consequently the missing pair on each triple is unique. Every CD containing the optimum has to miss the same two words there by the triple test. Such an extension is contained in $`B(f)`$, which is itself a CD containing the optimum. Thus this is the unique largest extension even with labels fixed. In particular there is just one maximal optimum up to relabeling, $`W`$. This proves a maximum size of 1,100 **among $(6,39)$-abundant CDs on ten names**.
 
 ### How the certificates were found
 

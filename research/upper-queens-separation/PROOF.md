@@ -83,7 +83,7 @@ For $k=2$ the one-vacancy description still holds by the three-pawn removal for 
 
 ## Even boards, a sharp result for placements using the fewest rows (hand proof)
 
-For $k\ge3$ the maximum of $p(Q)$ on a $2k\times2k$ board with $k^2$ queens **using just $k$ rows or just $k$ columns** is $B_k$. A row holds at most $k$ queens, so this is the fewest possible occupied rows or columns. No common choice of columns across the $k$ rows is assumed. The odd grid gives the lower bound.
+For $`k\ge3`$ the maximum of $`p(Q)`$ on a $`2k\times2k`$ board with $`k^2`$ queens **using just $`k`$ rows or just $`k`$ columns** is $`B_k`$. A row holds at most $`k`$ queens, so this is the fewest possible occupied rows or columns. No common choice of columns across the $`k`$ rows is assumed. The odd grid gives the lower bound.
 
 Transpose to use $k$ rows. These rows each have $k$ queens, and no two occupied rows are adjacent by the strip bound. Their successive distances are two except for at most one distance of three, since their span is at most $2k-1$. Likewise, the queen columns in each occupied row have the form
 ```math

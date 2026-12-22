@@ -8,7 +8,7 @@ required success criteria are met. No finite cutoff remains open.
 
 ## State and replay
 
-There are 23 distinct events, all with width-$10^{-8}$ isolators.
+There are 23 distinct events, all with width-$`10^{-8}`$ isolators.
 Counting each vanishing test separately gives 31 simple zeros.
 Two real elliptic indices collide near 1.31808046. Real indices
 reappear near 2.92766909 above 87. Neither ever returns to the

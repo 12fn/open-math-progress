@@ -20,7 +20,7 @@ r_i^{q_i}=(z-a_i)(w-b_i),\qquad
 ```
 Here $z,w$ are independent isotropic coordinates. The variables $r_i$ run through all branches, and zero position coordinates are allowed.
 
-**Then $X$ is finite of length**
+**Then $`X`$ is finite of length**
 ```math
 \boxed{N=Q\left[1+E^2-\sum_i s_i^2\right].}
 \tag{3}
@@ -45,7 +45,7 @@ Inductively the chart is integral. Start with the affine line. Before adjoining 
 ```math
 \zeta_i x^{-1/q_i}(1-a_i x)^{1/q_i},\qquad \zeta_i^{q_i}=1
 ```
-with the binomial series of constant term one. The completed field at each place is generated over the completed base by the images of the $u_i$ (the resulting finite subextension is complete and contains the dense original field). Embedded in an algebraic closure of the completed base, it is therefore a subfield of this degree-$\ell$ extension. Its ramification index $h$ is at most $\ell$. Consequently every index is $\ell$. The fiber has $Q/\ell$ points since the sum of the indices is the degree, all residue fields being $\mathbb C$. For any uniformizer $t$ there we have
+with the binomial series of constant term one. The completed field at each place is generated over the completed base by the images of the $u_i$ (the resulting finite subextension is complete and contains the dense original field). Embedded in an algebraic closure of the completed base, it is therefore a subfield of this degree-$`\ell`$ extension. Its ramification index $h$ is at most $\ell$. Consequently every index is $\ell$. The fiber has $Q/\ell$ points since the sum of the indices is the degree, all residue fields being $\mathbb C$. For any uniformizer $t$ there we have
 ```math
 z=t^{-\ell}Z,\qquad u_i=t^{-\lambda_i}U_i
 \tag{4}
@@ -142,7 +142,7 @@ For each ordered $i\ne j$ there are $(Q/q_i)(Q/q_j)$ finite crossings of type (7
 ```math
 Q^2\sum_{i\ne j}s_i s_j,\qquad 2Q^2\sum_j e_j s_j .
 ```
-Subtracting them and applying the rank-$Q$ cover now gives
+Subtracting them and applying the rank-$`Q`$ cover now gives
 ```math
 \begin{aligned}
 Q\operatorname{length} X

@@ -6,7 +6,7 @@
 |---|---|
 | $n$ sites and a computational basis label | `Fin n` and `Bits n := Fin n → Bool`. False means 0. |
 | Representative | `graph19`, `graph586`, `graph3718` list each edge once, in catalogue coloring order. Coloring itself does not enter the formula. |
-| Controlled-$Z$ amplitude | `phase x es` starts at 1 and changes sign once per edge with both bits true. Thus it is the unnormalized integer amplitude, exactly embedded into ℂ. |
+| Controlled-$`Z`$ amplitude | `phase x es` starts at 1 and changes sign once per edge with both bits true. Thus it is the unnormalized integer amplitude, exactly embedded into ℂ. |
 | At most $r$ products | `HasSum es r`. For every complex scalar $a$ there exist coefficients and $r$ families of two-component local vectors with the coefficient identity at every basis label. Take $a=2^{-n/2}$ for the normalized state. Scalars may be absorbed into the first factor since these graphs are nonempty. |
 | Plain-text certificate | `wt` carries the signed weight, `pin` imposes a bit, `neg` multiplies by $(-1)^{x_i}$, an omitted site has column $(1,1)$. `product_term` proves separability using a product indexed by all sites. `sum_formula` translates list addition to a sum over `Fin ts.length`. |
 | Exhaustion | `decode` takes bit $i$ of a natural number to site $i$. `covers` proves surjectivity below $2^n$ by induction. `sound` uses this to pass from `check` to `HasSum`, including arbitrary normalization. |

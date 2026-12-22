@@ -46,10 +46,10 @@ For seed 0, $P=1$, so the maxima form a four-torus and the Hessian has rank one.
 
 | Seed | Dependence | Free angles | Rank |
 |---:|---|---:|---:|
-|3|$z_1,z_2,z_3$|1|4|
-|831|$z_1,z_2,z_3$|1|4|
-|15|$z_2,z_3$|2|3|
-|60|$z_1 z_2,z_3$|2|3|
+|3|$`z_1,z_2,z_3`$|1|4|
+|831|$`z_1,z_2,z_3`$|1|4|
+|15|$`z_2,z_3`$|2|3|
+|60|$`z_1 z_2,z_3`$|2|3|
 
 Set the first $k$ physical phases to 1 where $k$ is the number of free angles, absorbing $z_1$ into $z_2$ in 60. This is a section of a surjective linear angle map on tori with fibers of dimension $k$. In this section the first $k$ lines are horizontal. Retain in each Gram matrix just the columns indexed by strings with those first $k$ bits zero. Each resulting matrix has rank $2^{3-k}-1$ on $2^{3-k}$ columns. The known seed witness has exactly those horizontal lines and all other tangents finite and nonzero. Thus the parity-kernel argument of proof §2 on the remaining $4-k\ge2$ slots gives exactly one opposite pair on the section. The full maxima are the two fibers above that pair.
 

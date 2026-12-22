@@ -167,7 +167,7 @@ In any fixed row and along any downward path in $V$, consider subtrees hanging o
 
 ### 4.3 Extracting many usable rows
 
-For $d\ge1$ write $N=|T_{d-1}|$ and $\rho=|X|/(KWN)$. A cell's density is the fraction of its $N$ labels in $X$. Suppose (5) holds and **every cell has density less than $\sqrt K\rho$**. Then there exist at least $\sqrt K/2$ distinct rows with pairwise incomparable subtrees in $V$, one for each row, such that each subtree contains at least $\rho N/K^4$ labels in some one cell of its assigned row.
+For $`d\ge1`$ write $`N=|T_{d-1}|`$ and $`\rho=|X|/(KWN)`$. A cell's density is the fraction of its $`N`$ labels in $`X`$. Suppose (5) holds and **every cell has density less than $`\sqrt K\rho`$**. Then there exist at least $`\sqrt K/2`$ distinct rows with pairwise incomparable subtrees in $`V`$, one for each row, such that each subtree contains at least $`\rho N/K^4`$ labels in some one cell of its assigned row.
 
 Indeed call a row eligible if its count in $X$ is at least $\rho WN/2$. The remaining rows together contribute at most half the total, and each row contributes at most $\sqrt K\rho WN$. Hence at least $\sqrt K/2$ rows are eligible. We can assign them all. Put
 ```math

@@ -3,7 +3,7 @@
 > **Prior work: this was already solved.** Zixuan He, [*A structural theory of repetition-bounded stack sorting*, Theorem 2](https://worldresearchstate.com/research/papers/WRS-P000403/v/1/paper.pdf#page=4), gives the characterization first. We found it only after completing our own proof. What follows is an **independent proof with a Lean 4 kernel check**, published as a confirmation; we claim no priority. Details: [PRIOR_WORK.md](PRIOR_WORK.md).
 
 
-**Verdict — proved for every positive integer $m$, and already solved in prior work.** For a finite word $w$ over any totally ordered alphabet,
+**Verdict — proved for every positive integer $`m`$, and already solved in prior work.** For a finite word $`w`$ over any totally ordered alphabet,
 
 ```math
 s_m(w)\text{ is weakly increasing}

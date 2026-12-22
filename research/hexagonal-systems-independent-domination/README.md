@@ -5,7 +5,7 @@
 > **Second-machine check (20 December 2026):** **CONFIRMED, including minimality.** An independent enumeration found 1, 1, 2, 5, 12, 36, 118 and 411 systems for 1–8 hexagons, with exact γ and i for each. There is no gap through 7 hexagons, and exactly four systems have one at 8, all (10, 11) on 34 vertices. The counterexample is distinguished by its number of branching hexagons. H₁, H₂ and B(8) were taken from our referee's reconstruction, not re-read from the paper's figures. The chain results and the infinite family were not re-checked. Mathematics only; Lean and prior work were not re-checked there.
 
 
-**A minimum counterexample has eight hexagons, 34 vertices, $\gamma=10$ and $i=11$.** It has one branching hexagon. The counterexample is unique at this size up to lattice symmetries. The minimum size within chains is nine.
+**A minimum counterexample has eight hexagons, 34 vertices, $`\gamma=10`$ and $`i=11`$.** It has one branching hexagon. The counterexample is unique at this size up to lattice symmetries. The minimum size within chains is nine.
 
 **Prior work and verification (audited 20 December 2026).** We found no earlier counterexample, proof or claim. The excluded graphs H₁, H₂ and B(8) already have 34 vertices and the same (10, 11) gap. An independent [Opus referee](audit-opus/AUDIT.md) rebuilt the counterexample and computed γ = 10 and i = 11 with two separate exact solvers. It also reconstructed H₁, H₂ and B(8) from the paper's figures, checked that none is an induced subgraph, and reproduced the minimality census (1, 1, 2, 5, 12, 36, 118, 411, 1489 systems for 1–9 hexagons). Unpublished.
 

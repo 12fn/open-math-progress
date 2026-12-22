@@ -24,7 +24,7 @@ The unrestricted threshold is the shortlist's formulation. The paper contains no
 | Statement | Evidence |
 |---|---|
 | A 39-MOFS(10) exists | [Raw certificate](cert/mofs39), [printed tables and proof](proof.md), direct counting in Python, signed check in C++ and Lean kernel verification of a set with cardinality 39 |
-| A 39-MOFS$(10+4b)$ exists for every integer $b\ge 0$ | [Complete construction](proof.md), independently checked finite sign vectors and [Lean proof of the exact counts](lean/Counts.lean) for all $b$ |
+| A 39-MOFS$`(10+4b)`$ exists for every integer $b\ge 0$ | [Complete construction](proof.md), independently checked finite sign vectors and [Lean proof of the exact counts](lean/Counts.lean) for all $b$ |
 | Every balanced binary family of order ten has size at most 65 | [A short proof of the published bound](proof.md) in §5 and the [Lean theorem](lean/Upper.lean) `Parity.upperTen` |
 | Inclusion-maximal balanced binary families exist at order ten of sizes 33, 36 and 39 | [Certificates](cert/), [two independent exhaustive computations](proof.md) with different projections and joins, plus negative controls. This part is outside Lean. |
 

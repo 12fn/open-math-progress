@@ -14,7 +14,7 @@
 
 It found one small slip in §7, a missing 1/2048 in an exponent, which doesn't affect the argument. The result inherits the gaps of the one-Poisson reduction it rests on. Unpublished.
 
-**DONE under [TARGET.md](TARGET.md).** For independent weighted Bernoulli offers in known fixed order, with the optimal adaptive policy and the expected realized top-$k$ sum as benchmark, the proposed Brownian formula is correct. We obtain
+**DONE under [TARGET.md](TARGET.md).** For independent weighted Bernoulli offers in known fixed order, with the optimal adaptive policy and the expected realized top-$`k`$ sum as benchmark, the proposed Brownian formula is correct. We obtain
 ```math
 \boxed{\displaystyle
 \rho_k=1-\frac{c_*}{\sqrt k}+O\big(k^{-3/4}(\log k)^{3/4}\big),

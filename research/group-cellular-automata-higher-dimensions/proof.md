@@ -23,7 +23,7 @@ A_{\rho,r}(t,m)=D_p\big(t,m-(\rho t+r)\mathbf{1}\big),
 \qquad (t,m)\in\mathbb N^{1+d}
 ```
 
-is $p$-automatic. Here $\mathbf{1}$ is the vector of all ones. A finite deterministic automaton with output reads simultaneous columns of base-$p$ digits, most significant first, padding the shorter representations with leading zeros. We allow arbitrary extra leading zero columns and the empty word for the zero tuple.
+is $p$-automatic. Here $\mathbf{1}$ is the vector of all ones. A finite deterministic automaton with output reads simultaneous columns of base-$`p`$ digits, most significant first, padding the shorter representations with leading zeros. We allow arbitrary extra leading zero columns and the empty word for the zero tuple.
 
 For the full diagram, choose $\rho$ bounding $`\|j\|_\infty`$ on $N$ and $r$ bounding $`\|i\|_\infty`$ on the support of $c$. Empty sets permit bound zero. Since $F(1)=1$, a nonidentity output has a nonidentity predecessor. The triangle inequality gives by induction
 
@@ -217,9 +217,9 @@ X_u(x)=u(B(x))\prod_{j\in N} X_{u\circ h_j}(x+v_j).
 
 All the indices on the right still belong to $I_H$. This uses only $u(h_j(G))\subseteq u(G)$. No invariance of $H$ under the local maps is necessary.
 
-**Abelian $H$.** Read (7) additively in $H$. This is (4) with finite-state forcing $u(B)$, past zero and $p^n X_u=0$ by (6). Section 3 proves the assertion, including the trivial subgroup.
+**Abelian $`H`$.** Read (7) additively in $`H`$. This is (4) with finite-state forcing $`u(B)`$, past zero and $`p^n X_u=0`$ by (6). Section 3 proves the assertion, including the trivial subgroup.
 
-**Nonabelian $H$.** Fix $u$. The subgroups $(u\circ h_j)(G)$ for distinct $j$ commute elementwise by (5). At most one of them equals $H$, since two such images would imply every pair of elements in $H$ commutes. Each proper image $`K<H`$ gives a finite-state $X_{u\circ h_j}$ by the inductive assertion for $I_K$. Its translate is finite-state too. If all images are proper then $X_u$ is finite-state by (7). Otherwise move the unique full-image factor to the right among the input factors. We obtain
+**Nonabelian $`H`$.** Fix $`u`$. The subgroups $`(u\circ h_j)(G)`$ for distinct $`j`$ commute elementwise by (5). At most one of them equals $`H`$, since two such images would imply every pair of elements in $`H`$ commutes. Each proper image $`K<H`$ gives a finite-state $X_{u\circ h_j}$ by the inductive assertion for $I_K$. Its translate is finite-state too. If all images are proper then $X_u$ is finite-state by (7). Otherwise move the unique full-image factor to the right among the input factors. We obtain
 
 ```math
 X_u(x)=A_u(x)X_{w}(x+v)

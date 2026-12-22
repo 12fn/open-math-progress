@@ -44,7 +44,7 @@ The support size is $3f$, and $p>m$ when $f>0$ by (1). The sum of $H$ over any d
 
 ## 3. Small support
 
-We show that **every bad point has $f\ge7$**. Suppose $`0<3f\le18`$. No line of the dual plane contains exactly one support point, by the zero line sums. Some line $L$ contains at least three. Indeed a support point needs company on all ten lines through it, so there are at least eleven support points. If no line contained three, every pair would have opposite signs, impossible.
+We show that **every bad point has $`f\ge7`$**. Suppose $`0<3f\le18`$. No line of the dual plane contains exactly one support point, by the zero line sums. Some line $L$ contains at least three. Indeed a support point needs company on all ten lines through it, so there are at least eleven support points. If no line contained three, every pair would have opposite signs, impossible.
 
 Take $L$ as the line at infinity. The affine support size $W$ is at most 15. There is an empty affine line. If $L$ is entirely supported, $W\le8$ and any parallel class works. Otherwise choose a direction off the support on $L$. Each of its nine affine lines meeting the support needs at least two support points, so at least one is empty. Also $W>0$, since a line other than $L$ through a supported point of $L$ needs another supported point.
 

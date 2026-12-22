@@ -156,17 +156,17 @@ Orient the chain with end $f$ on the left. In the block under
 consideration let $k$ be the number of earlier blocks and $j$ the number
 of later blocks, so $k+j=n-1$. These are all the cuts.
 
-* **Right at $E$** removes $B$ and leaves $H_f(k)+H_g(j)$.
-* **Right at an internal $D$** between blocks $i$ and $i+1$ removes
-  the flanking $C,A$ and leaves $G_i(f,M)+G_{n-i}(M,g)$.
-  At a terminal $D$ the condition there simply changes to $M$.
-* **Left at $B$** leaves $I_f(k)+I_g(j)$. Here $I_f(k)=G_k(f,D)$
-  for $k>0$, since the preceding separator survives. At $k=0$ the
-  value is $0$ for $F,M$ and $-1$ for $D$ (isolated separator).
-  We need no value formula for $I_D(k)$ with $k>0$. Right can play
-  its final separator to leave $Z_k$ by reflection.
-* **Left at $A$** removes $B$ and the preceding separator if present,
-  leaving the isolated Right leaf $E$. The result is
+* **Right at $`E`$** removes $`B`$ and leaves $`H_f(k)+H_g(j)`$.
+* **Right at an internal $`D`$** between blocks $`i`$ and $`i+1`$ removes
+  the flanking $`C,A`$ and leaves $`G_i(f,M)+G_{n-i}(M,g)`$.
+  At a terminal $`D`$ the condition there simply changes to $`M`$.
+* **Left at $`B`$** leaves $`I_f(k)+I_g(j)`$. Here $`I_f(k)=G_k(f,D)`$
+  for $`k>0`$, since the preceding separator survives. At $`k=0`$ the
+  value is $`0`$ for $`F,M`$ and $-1$ for $`D`$ (isolated separator).
+  We need no value formula for $`I_D(k)`$ with $`k>0`$. Right can play
+  its final separator to leave $`Z_k`$ by reflection.
+* **Left at $`A`$** removes $`B`$ and the preceding separator if present,
+  leaving the isolated Right leaf $`E`$. The result is
   ```math
   J_f(k)-1+H_g(j),\qquad
   J_f(0)=0,\quad J_f(k)=G_k(f,F)\quad(k>0).

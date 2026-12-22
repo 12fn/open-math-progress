@@ -29,7 +29,7 @@ Put $\beta=(1+\alpha)/(1+r)$ and $d=(1-r)/r^2$, and let $B(x)$ be the probabilit
 \beta<r\quad\text{and}\quad (1+\alpha)\,w(2w-1)>(1-w)^2 d.
 ```
 2. **Fair odds.** When $w=1/(1+r)$, bold play fails for every $`0<\alpha<r^2+r-1`$.
-3. **An exact criterion near $w=\tfrac12$.** For every $`0<a<1`$ there is an explicit $\epsilon(a)>0$ such that, whenever $`a\le\alpha<r<1`$, $`\tfrac12<w\le1/(1+r)`$ and $w\le\tfrac12+\epsilon(a)$, bold play fails if and only if
+3. **An exact criterion near $`w=\tfrac12`$.** For every $`0<a<1`$ there is an explicit $\epsilon(a)>0$ such that, whenever $`a\le\alpha<r<1`$, $`\tfrac12<w\le1/(1+r)`$ and $w\le\tfrac12+\epsilon(a)$, bold play fails if and only if
 ```math
 \beta<r\quad\text{and}\quad (1-w)^2 B(d)<w(2w-1).
 ```

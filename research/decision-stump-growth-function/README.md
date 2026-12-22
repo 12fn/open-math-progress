@@ -4,7 +4,7 @@
 
 **The conjecture and prior work (21 December 2026).** [Leboeuf, LeBlanc and Marchand (arXiv:2210.10781)](https://arxiv.org/abs/2210.10781), Theorem 7, bound the 2-partitioning function of decision stumps s·𝟙[xᵢ ≤ θ] on ℓ real features, and prove equality for 2ℓ ≤ m, for 2ℓ ≥ C(m, ⌊m/2⌋), and for m ≤ 7. They write: "We conjecture that the bound is an equality for all m, but it is not clear how this can be shown." **This proves that conjecture for every m and ℓ** (checked against the arXiv text). We found no other claim for the remaining cases. An independent [Opus referee](audit-opus/AUDIT.md) confirmed the formula by its own exhaustive brute force for m ≤ 7 with ℓ ≤ 4 and for m = 8 with ℓ ≤ 3, and by unaided search for m = 8–12. It checked the proof line by line and rebuilt the Lean proof of the exact maxima (standard axioms only). The multiclass formula is a paper proof only. Unpublished.
 
-**Verdict — proved for every $m,\ell\ge1$.** There is a [paper proof](proof.md)
+**Verdict — proved for every $`m,\ell\ge1`$.** There is a [paper proof](proof.md)
 and a [Lean 4 proof of the exact maxima](lean/Growth.lean). Neither uses the
 finite computations. Two independent constructions give checkable examples
 for all 88 cases left open by the source's three equality regimes (identified by our scout, not listed in the source).

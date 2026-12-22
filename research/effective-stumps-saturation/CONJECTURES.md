@@ -9,7 +9,7 @@ No conjecture is required to use the general recurrence. All section references 
 * **Even ceiling.** $\binom{2n}{n-1}$ is sharp, with the exact threshold and rigidity proved in §§8–9. Thus the small-case pattern about the ceiling holds for every even size.
 * **Simultaneous layer maxima for a fixed budget.** With balanced labels the odd and even target levels admit the sums of truncated widths in §§5–6 and 9. These are existence results separately for each $d$.
 * **No lost transitions.** For odd $m=2n+1$ this happens exactly when $2d\le n+1$. For even $m=2n$ with $n\ge2$ it happens exactly when $d\le n-1$ except $(n,d)=(3,2)$. At $m=2$ it happens only for $d=1$. See §10.
-* **Mixed sizes.** Section 11 proves the end-run bound and matches it throughout the specified odd range. For all $n=d\ge8$, some size-$n$ and some other size of survivor are necessary. The checker covers the formula's entire budget interval at each $8\le n\le19$.
+* **Mixed sizes.** Section 11 proves the end-run bound and matches it throughout the specified odd range. For all $n=d\ge8$, some size-$`n`$ and some other size of survivor are necessary. The checker covers the formula's entire budget interval at each $8\le n\le19$.
 
 ## Disproved or insufficient
 

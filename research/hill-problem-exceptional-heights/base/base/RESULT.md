@@ -18,10 +18,10 @@ orbits in no affine plane. Least physical periods tend to $`qT(h_*)`$.
 Odd branches lack the other vertical reflection. Analyticity at amplitude
 zero is in regularized sections.
 
-**Every integer $q\ge511$ occurs** with a reduced first rotation in
+**Every integer $`q\ge511`$ occurs** with a reduced first rotation in
 $(.12,.13)$ satisfying the companion test. At 510 there is no reduced
 candidate in this interval. Among reduced numerators in the interval
-the possible exceptional fraction is $O(q^{-1/6})$ through all integers.
+the possible exceptional fraction is $`O(q^{-1/6})`$ through all integers.
 
 See [proof.md](proof.md) for the theorem and proof. Section 4 uses
 symplectic orthogonality to exchange the two eigenline slopes. Section 5

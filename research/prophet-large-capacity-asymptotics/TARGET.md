@@ -1,6 +1,6 @@
 ## 8. Sharp large-capacity loss against the realized prophet
 
-**Target.** Let $\rho_k$ be the optimal adaptive online / expected realized top-$k$ infimum over independent weighted Bernoullis in known fixed order. Determine the constant in $`\rho_k=1-c_*/\sqrt k+o(k^{-1/2})`$. Test the conjecture
+**Target.** Let $\rho_k$ be the optimal adaptive online / expected realized top-$`k`$ infimum over independent weighted Bernoullis in known fixed order. Determine the constant in $`\rho_k=1-c_*/\sqrt k+o(k^{-1/2})`$. Test the conjecture
 ```math
 c_*=\sup_{0\le\tau\le1,\ \mathbb E\tau>0}
 \frac{\mathbb E[W_1^+\mathbf1_{\{\tau=1\}}]}{\mathbb E\tau},

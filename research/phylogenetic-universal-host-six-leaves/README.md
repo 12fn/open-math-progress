@@ -4,7 +4,7 @@
 
 **Prior work and verification (21 December 2026).** The question and the interval 18 ≤ n(6) ≤ 131 come from [Habib, Roy, Hasan, Rahman and Bayzid (BMC Ecol. Evol. 2024)](https://link.springer.com/content/pdf/10.1186/s12862-024-02309-z.pdf) and from The-Anh Vu-Le's [public question package](https://github.com/vltanh/phylogenetics-open-questions). We found no later value. An independent [Opus referee](audit-opus/AUDIT.md) enumerated tree shapes with its own code (2,410 at 18 leaves and 5,098 at 19, matching OEIS A000672). It verified an avoiding opponent for every 18-leaf shape, with a positive control so the check is not vacuous, and checked the 19-leaf upper-bound argument by hand line by line. The supplementary claim that exactly 8 of 5,098 shapes are universal was confirmed by a second, independently written exhaustive computation; it is not formalised in Lean. Unpublished.
 
-**Verdict — $n(6)=19$.** Every unrooted binary tree on 18 leaves has an avoiding opponent. At order 19 there is a universal host. A supplementary computation classifies all shapes at the first order. Exactly **8 of 5,098** are universal.
+**Verdict — $`n(6)=19`$.** Every unrooted binary tree on 18 leaves has an avoiding opponent. At order 19 there is a universal host. A supplementary computation classifies all shapes at the first order. Exactly **8 of 5,098** are universal.
 
 ## Statement and attribution
 
