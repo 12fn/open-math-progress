@@ -39,10 +39,12 @@ Akanksha Jaiswal, Arpan Chattopadhyay and Amokh Varma, *Age-of-Information Minim
 * a failure of the second half of Conjecture 3 for channels with memory;
 * the Proposition on one remaining transmission, although its main idea is in Salehi Heydar Abad, Ercetin and Gündüz.
 
+We did not search separately for the theorem in [proof.md](proof.md), Section 5, on when the second half of Conjecture 3 is true. It extends the source's own induction for Lemma 1 by a standard argument, and we do not claim that it is new.
+
 ## How we searched
 
 One AI agent looked for work on all these points. It went through the papers that cite the source in Semantic Scholar (21) and OpenCitations, by title and by abstract where there was one. OpenAlex counts 26, but its list could not be retrieved. It also searched arXiv, Zenodo, DataCite, GitHub and several lists of recent AI results, and checked version 1 against version 2 of the source. Some searches were cut short by access limits. The passages quoted on this page were then read again in the open copies by the session that wrote the page.
 
 ## How this work came about
 
-An earlier AI search in the same project identified this gap, some of the related results above, and the original five-state example with its approximate gaps and tail argument. The independent implementations, analytic bounds, formal proof and ordered variants came next, by OpenAI GPT-6.3 Astra. The three-state and two-state examples, the hand proof and the Proposition were added by the referee, Anthropic Claude.
+An earlier AI search in the same project identified this gap, some of the related results above, and the original five-state example with its approximate gaps and tail argument. The independent implementations, analytic bounds, formal proof and ordered variants came next, by OpenAI GPT-6.3 Astra. The three-state and two-state examples, the hand proof and the Proposition were added by the first referee, Anthropic Claude. The theorem on the second half of Conjecture 3 was supplied by a second referee, a separate session of Anthropic Claude.

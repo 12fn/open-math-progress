@@ -171,6 +171,12 @@ def main():
         lo, hi = (min(r['skip'][i][j], r['send'][i][j]) for j in (0, 1))
         need(lo <= want <= hi and hi - lo < Q(1, 10**9), 'Conjecture 3, two states')
     print('Alternating channel, discount 3/5: best cost 13/4 at p=1/10 but 71/20 at p=1, to nine digits')
+    for stay, pb, h21, gap in ((Q(1, 10), Q(9, 10), Q(0), Q(1, 5)), (Q(0), Q(1), Q(159, 10000), Q(3, 10))):
+        r = enclose([Q(1, 10), pb], [[stay, 1 - stay], [1 - stay, stay]], Q(3, 5), 3, 1, 1, Q(1, 2), h21, {1: Q(1)},
+                    (3, 1, 1, 0, 2), 40)
+        W = [[min(r['skip'][i][j], r['send'][i][j]) for j in (0, 1)] for i in (0, 1)]
+        need(W[1][0] - W[0][1] > gap, 'Conjecture 3, two states, variant')
+        print(f'   staying with probability {stay}, p_b = {pb}, h21 = {h21}: {float(W[0][0]):.4f} and {float(W[1][0]):.4f}')
 
     print('Controls, which must not give a reversal:')
     r = enclose(p2, two(Q(1, 10)), Q(9, 10), start=(2, 2, 2, 0, 1), n=N9, **slow)

@@ -1,6 +1,6 @@
 # Proofs
 
-The five-state example has its own page, [five-state.md](five-state.md). Sections 2 to 4 and 6 below were added by the referee. A second session of the same vendor's model checked them. The two-state example in Section 5 was written by that second session, after a floating-point example by the referee, and no referee has read it.
+The five-state example has its own page, [five-state.md](five-state.md). Sections 2 to 4 and 6 below were added by the first referee. A second session of the same vendor's model checked them, and wrote the two-state example in Section 5 after a floating-point example by the first referee. A second referee, a separate AI session on another machine, then checked all sections with its own programs. It supplied the theorem in Section 5 on when the second half of Conjecture 3 is true, and the comparison in Section 7. We checked that theorem line by line and computed the numbers in Section 7 again. Below, "the referee" without a number means the first one.
 
 ## 1. The model and one error bound
 
@@ -48,7 +48,7 @@ Everything else is as stated in §VI-C of the paper: $`B=9`$, $`E_p=E_s=1`$, $`h
 
 These are the referee's values, correct to within 0.00002. All three observations have positive probability. The second program confirms all the strict comparisons independently. Its error bound at $`\alpha=9/10`$ is 0.21, after 80 slots, which is small enough for the signs. At $`\alpha=4/5`$ it is 0.0006.
 
-This disproves Conjecture 5 for the discounted problem. The minima in each column (65.45, 56.04, 43.50 and 23.30, 18.92, 13.99) do decrease as $`p`$ grows, so this example says nothing against Conjecture 3.
+This disproves Conjecture 5 for the discounted problem. The minima in each column (65.45, 56.04, 43.50 and 23.30, 18.92, 13.99) do decrease as $`p`$ grows, as they must for a channel with stochastically increasing rows, see Section 5.
 
 **Are such states ever visited?** In a floating-point computation (`audit-opus/reach.py`) the optimal policy, started with a full battery at age 1, keeps visiting both. At $`\alpha=9/10`$ it is in state $`(3,6,6,g,H_2)`$ in about 0.12% of the slots, and about 0.5% of the slots have a probe in some state with a reversal. At $`\alpha=4/5`$ such probes occur in only about 0.08% of the slots. These frequencies are not proved.
 
@@ -100,7 +100,9 @@ The paper's own two-state channel changes with probability $`1/10`$, not $`1/100
 
 ## 5. The second half of Conjecture 3
 
-Conjecture 3 of the paper says that the value function is increasing in $`T`$, and that the best cost after a probe, $`W^*(E,T,C,H)`$, is decreasing in $`p(C)`$. The second part fails.
+Conjecture 3 of the paper reads: "For the Markovian system model and $`N=1`$, the value function $`J^*(E,T,\tau,C_{prev},H)`$ is increasing in $`T`$ and $`W^*(E,T,C,H)`$ is decreasing in $`p(C)`$." Here $`W^*`$ is the best cost after a probe. We read both words in the weak sense, as the paper's proof for channels without memory (Lemma 1) does. The first half is true, see [stability.md](stability.md). The second half fails in general, but it is true for an important class of channels, given at the end of this section.
+
+This section is not about thresholds. In the two-state example below a threshold is optimal. The two-state example in which a threshold fails is in Section 4.
 
 **In the five-state example.** At $`(3,2,C,H_2)`$ the best cost is about $`3.977`$ when $`p(C)=1/2`$ but about $`3.030`$ when $`p(C)=1/3`$. Over ten slots the gap is more than $`0.94`$, far above the tail bound $`13/512`$. The referee noticed this. It uses the value $`1/2`$ of the first success probability in [five-state.md](five-state.md), and does not hold for the two ordered variants there, where that value is $`3/10`$.
 
@@ -109,9 +111,42 @@ Conjecture 3 of the paper says that the value function is increasing in $`T`$, a
 * From $`a`$, skip and send in the next slot, which is certain to succeed. This saves $`3`$, the most possible.
 * From $`b`$, sending now saves $`2.5`$. The next slot is $`a`$, which gives only $`0.3`$. The slot after that gives $`2.7`$. So the best is $`2.7`$.
 
-Since $`N(1)=25/4`$, the best costs are $`W^*=13/4`$ at $`p=1/10`$ and $`W^*=71/20`$ at $`p=1`$. The cost is *higher* at the better state. By the last step of Section 3 this remains true when the source leaves the dry state with a small enough positive probability. `checks/second_check.py` confirms both values.
+Since $`N(1)=25/4`$, the best costs are $`W^*=13/4`$ at $`p=1/10`$ and $`W^*=71/20`$ at $`p=1`$. The cost is *higher* at the better state. Skipping is strictly best in both states, by $`11/4`$ and $`1/5`$, so this example does not contradict Conjecture 5. The battery size $`B\ge3`$, $`h_{12}`$ and the arrival law do not matter.
 
-This does not contradict the paper's statement for channels without memory (Lemma 1), and it says nothing about the first half of Conjecture 3.
+The order of the two costs remains the same when the source leaves the dry state with probability $`h_{21}<2/125`$. By the last step of Section 3, the extra saving in either state is between 0 and $`h_{21}\sum_{n\ge1}(3/5)^nN(1+n)=\tfrac{75}{4}h_{21}`$, and the gap is $`3/10`$. `checks/second_check.py` confirms both values, and the order at $`h_{21}=0.0159`$.
+
+The periodic channel and the value $`p_b=1`$ are only for convenience. With $`p_a=1/10`$, $`p_b=9/10`$, a chance of $`1/10`$ of staying in the same state and $`h_{21}=0`$, the best costs are $`3.79`$ at $`p_a`$ and $`4.00`$ at $`p_b`$.
+
+**When the second half is true.** In this example the better state is followed by the worse one. By the next theorem, a failure needs a channel in which better states do not always have better forecasts.
+
+**Theorem.** Suppose the channel states can be listed as $`1,\dots,m`$ so that
+
+* $`p_1\le p_2\le\dots\le p_m`$, and
+* the rows of $`P`$ are stochastically increasing in this order: for every $`k`$ the sum $`\sum_{j\ge k}P_{ij}`$ does not decrease when $`i`$ grows.
+
+Then in equation (7), for every $`0<\alpha<1`$, all energy settings and every harvesting chain independent of the channel, $`W^*(E,T,i,H)`$ does not increase when $`i`$ grows. So $`p_i<p_j`$ implies $`W^*(E,T,i,H)\ge W^*(E,T,j,H)`$: the second half of Conjecture 3 holds. Also $`J^*(E,T,\tau,i,H)`$ does not increase when the last seen state $`i`$ grows.
+
+**Proof.** Run value iteration from $`J_0=0`$. Suppose that $`J_n`$ is nondecreasing in $`T`$ and nonincreasing in the last seen state, with the other coordinates fixed. This is true for $`n=0`$. Take $`E\ge E_p+E_s`$, and let $`\mathbb E`$ average over the arriving energy $`A`$ and the next harvesting state $`H'`$. Their law depends on $`H`$ only. Below, $`E'`$ is the energy after the arrival, for the action in question.
+
+* *Skipping* after seeing $`i`$ costs $`T+\alpha\mathbb E J_n(E',T+1,1,i,H')`$. This is nonincreasing in $`i`$.
+* *Sending* costs $`p_iS_i+(1-p_i)F_i`$, with $`S_i=\alpha\mathbb E J_n(E',1,1,i,H')`$ after a success and $`F_i=T+\alpha\mathbb E J_n(E',T+1,1,i,H')`$ after a failure. Both are nonincreasing in $`i`$, and $`S_i\le F_i`$ because $`J_n`$ is nondecreasing in the age. For $`i<j`$ this gives
+
+```math
+p_jS_j+(1-p_j)F_j\le p_jS_i+(1-p_j)F_i\le p_iS_i+(1-p_i)F_i .
+```
+
+* So the best cost after a probe, $`W_{n+1}(E,T,i,H)`$, is nonincreasing in $`i`$.
+* *Probing* costs $`\sum_j(P^\tau)_{ij}W_{n+1}(E,T,j,H)`$ when the last seen state is $`i`$. A product of matrices with stochastically increasing rows has stochastically increasing rows, so this is nonincreasing in $`i`$.
+* *Waiting* costs $`T+\alpha\mathbb E J_n(E',T+1,\tau+1,i,H')`$, which is nonincreasing in $`i`$. If $`E<E_p+E_s`$, waiting is the only choice.
+
+Hence $`J_{n+1}`$ is nonincreasing in the last seen state. It is nondecreasing in $`T`$ because each of these costs is, see [stability.md](stability.md). This completes the induction. By Section 1 the values converge to $`J^*`$ and $`W^*`$, and weak inequalities survive the limit. ∎
+
+This extends the authors' own induction for channels without memory (Lemma 1), where all rows are equal. The method is standard and we do not claim that the statement is new. It covers
+
+* every two-state channel whose good state is at least as likely to be followed by the good state as its bad state is, such as the paper's own channel, which stays in its state with probability $`9/10`$;
+* the channels of Sections 2 to 4, and the two ordered variants in [five-state.md](five-state.md).
+
+So for those channels Conjecture 5 can fail while both halves of Conjecture 3 hold.
 
 ## 6. When only one transmission is left
 
@@ -124,3 +159,29 @@ From the worst state, skipping now and sending exactly $`n`$ slots later saves a
 From the best state, any plan after a skip makes at most one attempt, at a random later time $`\nu`$. It saves at most $`\mathbb E[g(\nu)]\,p_{\max}/(1-\alpha)\le T\,p_{\max}/(1-\alpha)`$. That is what sending now saves. ∎
 
 So a reversal with two states needs energy for a second transmission, stored or harvested. Three states can fail without it, by Section 3 with $`h_{21}=0`$.
+
+## 7. How much a threshold rule loses
+
+The gaps in Sections 2 to 4 compare actions at one state. This table compares whole rules. It gives the cost of the best rule that uses a threshold after every probe, where the cutoff may be chosen separately for every state $`(E,T,\tau,C_{\mathrm{prev}},H)`$. Conjecture 5 allows less freedom, since its cutoff depends only on $`E,T,H`$, so the loss under the conjecture is at least as large. **These are floating-point values with a cap on the age, not proved bounds** (`checks/threshold_loss.py`).
+
+| Example | optimal cost at the stated state | extra cost of the best threshold rule there | extra cost from a full battery at age 1 |
+|---|---:|---:|---:|
+| Section 2, $`\alpha=9/10`$ | 45.542 | 0.132 (0.29%) | 0.03% to 0.05% |
+| Section 2, $`\alpha=4/5`$ | 15.245 | 0.133 (0.87%) | 0.05% to 0.11% |
+| Section 3, $`h_{21}=0`$, $`B=3`$, one unit per harvesting slot, $`h_{12}=3/10`$ | 4.234 | 0.086 (2.0%) | 0 to 1.3% |
+| Section 4, two states | 77.510 | 0.0032 (0.004%) | at most 0.004% |
+| [five states](five-state.md) | 4.014 | 0.476 (11.9%) | 0.02% to 8.3% |
+
+The last column is a range over the last seen channel state (one slot ago) and the harvesting state. The stated states are not the worst ones. Over all states with $`\tau\le T\le25`$ the loss reaches about 2.0% and 2.2% in the two examples of Section 2, and about 0.012% in Section 4.
+
+**The two-state example is delicate.** Changing one value of Section 4 at a time, the reversal at $`(2,2,2,\text{bad},H_1)`$ is present in these ranges only:
+
+| value | used | range with a reversal at this state |
+|---|---:|---|
+| switching probability | 0.01 | below about 0.0192 |
+| discount factor | 0.90 | 0.895 to 0.916 |
+| $`h_{12}`$ | 0.50 | 0.464 to 0.594 |
+| $`h_{21}`$ | 0.05 | 0.038 to 0.054 |
+| probability of a unit in a harvesting slot | 1 | above 0.950 |
+
+With a battery of 3, 4 or 5 units and the other values unchanged we found no reversal at any state with $`\tau\le T\le12`$. The strict inequalities in Section 4 are proved, so the example is not a tie and survives small enough changes. But when all values were changed at random by up to 3%, it survived in only about 30% of our trials. The program does not include the runs for larger batteries and for random changes.

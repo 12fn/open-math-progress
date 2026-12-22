@@ -1,6 +1,6 @@
 # Simpler reversals, two channel states, and a case where two states are safe
 
-> *The referee's additions, as written. The edited version is in [proof.md](../proof.md) and [CONJECTURES.md](../CONJECTURES.md).*
+> *The referee's additions, as written. The edited version is in [proof.md](../proof.md) and [CONJECTURES.md](../CONJECTURES.md). A second referee later found two mistakes in the table of Section 5: its last row is not evidence for the average cost, and the first row should name the state (2,2,2,x,H1). See [CONJECTURES.md](../CONJECTURES.md), item 1.*
 
 Notation follows equation (7) of arXiv:2201.02787v2. A state is (E, T, τ, C_prev, H). H1 is harvesting and H2 is dry. "Send" is the paper's "sample" action. "Reversal" means that probing is strictly optimal, two observations have positive probability, and it is strictly optimal to send at the one with smaller p and to skip at the one with larger p. Any reversal rules out every threshold p_th(E,T,H).
 

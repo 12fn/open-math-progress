@@ -1,6 +1,6 @@
 # Can one circle of plots be balanced for neighbours at every distance up to k?
 
-> **Checking status (22 December 2026): AI-generated, read by AI referees only, no human review.** Most of the mathematics was written by an AI agent (OpenAI GPT-6.3 Astra, via Codex). Theorems 1 and 3, and the construction behind Theorem 2, were then attacked by separate AI referees from another vendor (Anthropic Claude), which found no error in the mathematics. One of these referees also lowered the bound in Theorem 2 to 1,700,000. That improvement was refereed by a separate Codex session. It belongs to the same model family as the main author, so this is a weaker check. It found two gaps in the proof and gave repairs, which have been applied. The referees have not read the corrected text. Another AI session has since read the corrected proof of Theorem 2 from start to end and found no further error. **Lean checks only finite data and local lemmas.** None of the three theorems is proved in Lean.
+> **Checking status (22 December 2026): AI-generated, read by AI referees only, no human review.** Most of the mathematics was written by an AI agent (OpenAI GPT-6.3 Astra, via Codex). Theorems 1 and 3, and the construction behind Theorem 2, were then attacked by separate AI referees from another vendor (Anthropic Claude), which found no error in the mathematics. One of these referees also lowered the bound in Theorem 2 to 1,700,000. That improvement was refereed by a separate Codex session. It belongs to the same model family as the main author, so this is a weaker check. It found two gaps in the proof and gave repairs, which have been applied. A further AI referee (Anthropic Claude, in a separate session on our other machine) then read the final text of all three proofs, including the corrected lemmas, recomputed every number used for Theorem 2 with its own programs, and built complete circles of orders 17,532 and 17,550. It found no error in the theorems and asked for small corrections to the text, which have been made. **Lean checks only finite data and local lemmas.** None of the three theorems is proved in Lean.
 
 **Yes, for every k, once the number of treatments is large enough.** Aldred, Bailey, McKay and Wanless asked in 2014 whether such circles exist beyond two distances, apart from one example with 17 treatments. We prove that for each $`k`$ there is a number $`N(k)`$ such that every order $`n\ge N(k)`$ has a single circle balanced at all distances $`1,\ldots,k`$. For three distances we show that $`N(3)=1\,700\,000`$ is enough. For four or more distances we have no explicit value of $`N(k)`$.
 
@@ -47,13 +47,13 @@ The source is Aldred, Bailey, McKay and Wanless, [*Circular designs balanced for
 | 1, 2, 3 | 17 | Aldred, Bailey, McKay and Wanless |
 | 1, 2, 3 | 18 | follows from formulas and tables of Henriksson, Tufte and Davarashvili, see [prior work](PRIOR_WORK.md) |
 | 1, 2, 3 | 19 to 33, and every odd multiple of 243 | our [earlier page](../three-distance-circular-designs/README.md) |
-| 1, 2, 3 | 17,443 and 17,540 | complete circles built by the referee's program |
-| 1, 2, 3 | 1,200,000 to 1,549,999, and 1,697,376 to 1,699,999 | same proof as Theorem 2, see [§7](three-distances-explicit.md#7-remarks) |
+| 1, 2, 3 | 17,443, 17,532, 17,540 and 17,550 | complete circles built by two referees' programs |
+| 1, 2, 3 | 116,376 to 190,304; 407,065 to 508,950; 557,698 to 796,250; 912,987 to 1,151,928; 1,168,537 to 1,560,650; 1,697,376 to 1,699,999; and many orders between these runs | same proof as Theorem 2, see [§7](three-distances-explicit.md#7-remarks) |
 | 1, 2, 3 | every $`n\ge1\,700\,000`$ | Theorem 2 |
 | 1 to k, for each fixed k | every $`n\ge N(k)`$, and the orders in Theorem 3 | Theorems 1 and 3 |
 
-* **Three distances, orders 34 to 1,699,999.** Apart from the orders in the table, this range is open.
-* **Three distances, orders 6 to 16.** Not settled here. Orders up to 5 are impossible, because they already fail for two distances.
+* **Three distances, orders 34 to 1,699,999.** Lemma 3 of the proof and the odd multiples of 243 settle 1,131,507 of these 1,699,966 orders. The others are open, apart from the complete circles in the table.
+* **Three distances, orders 9 to 16.** Not settled here. Orders up to 5 are impossible, because they already fail for two distances. Orders 6, 7 and 8 are impossible as well. Two separately written exhaustive computer searches agree on this ([one of them](checks/small_orders.cpp)); there is no hand proof.
 * **Four or more distances.** We do not know any explicit $`N(k)`$, nor the smallest order that works.
 
 ## How the proofs work
@@ -88,8 +88,9 @@ From this folder, run `bash verify.sh`. It takes about a minute. The Python prog
 | `python3 checks/three_distances.py` | The circles of orders 17 to 33, the strong circle of order 27, the table for the field of order 25, and the 24-block attachment, including one complete attachment on 650 letters. |
 | `python3 checks/join_parameters.py` | The 71 joins used for Theorem 2, and the grid of group sizes for the infinite range. |
 | `python3 checks/prime_powers.py` | Small cases of the switches in Theorem 3, and its inequalities at 108 choices of parameters. |
-| `bash checks/referee/run.sh` | The referee's C++ programs: the joins again, and a certificate for every order from 1,700,000 to 8,000,000. |
+| `bash checks/referee/run.sh` | The referee's C++ programs: the joins again, and a certificate for every order from 1,700,000 to 8,000,000 and in the runs listed above. |
 | `bash checks/referee/run.sh circle` | Builds the complete circles of orders 17,443 and 17,540 and reads every position. Needs about 1 GB of memory. |
+| `checks/small_orders.cpp` | Exhaustive search for circles of order n balanced at distances 1 to k. Compile with `g++ -O2` and run with the arguments `8 3`, for example. Takes under a minute. |
 | `bash lean/check.sh` | Compiles the Lean files and checks which axioms they use. |
 | `bash verify.sh` | All of the above except the two large circles. Add `--circles` for these. |
 

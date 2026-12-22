@@ -280,5 +280,6 @@ int main(int argc,char**argv){
     cout<<"1697375 D="<<miss.d<<" (0 means no witness)"<<endl;
     assert(!miss.d);
     negative_check(1697375);
-    check_range(1200000,1549999);
+    // Runs below the threshold, added after the second-machine review.
+    for(auto r:{pair<int,int>{1168537,1560650},{912987,1151928},{557698,796250},{407065,508950},{116376,190304}})check_range(r.first,r.second);
 }
