@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="780" height="278" viewBox="0 0 780 278" role="img" aria-labelledby="t d">
+  <title id="t">Neither layer order works at pitch five halves</title>
+  <desc id="d">Cross sections, with layers pulled apart for clarity. B joins U at zero and V at one half. If U is lower it crosses the right turn. If V is lower it crosses the left turn.</desc>
+  <defs>
+    <g id="base">
+      <path d="M145 62V208M245 62V208" stroke="#98a7b8" stroke-width="1.4" stroke-dasharray="4 5"/>
+      <path d="M159 185H231" stroke="#243b51" stroke-width="5"/>
+      <g font-size="17" fill="#243b51" text-anchor="middle">
+        <text x="145" y="225">0</text><text x="245" y="225">½</text>
+        <text x="195" y="174" font-weight="bold">B</text>
+      </g>
+    </g>
+    <g id="cross" stroke-linecap="round" stroke-width="4" stroke="#bc2925">
+      <circle r="13" fill="#fff" stroke="none"/>
+      <path d="M-7 -7L7 7M-7 7L7 -7"/>
+    </g>
+  </defs>
+  <rect width="780" height="278" fill="white"/>
+  <path d="M390 20V258" stroke="#ccd7df"/>
+  <g font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="bold" text-anchor="middle">
+    <g fill="#1a334b"><text x="195" y="36">U below V</text><text x="585" y="36">V below U</text></g>
+    <use xlink:href="#base"/><use xlink:href="#base" x="390"/>
+    <g fill="none" stroke-width="5">
+      <path stroke="#08786d" d="M159 185Q145 185 145 171V144Q145 130 159 130H345 M549 185Q535 185 535 171V89Q535 75 549 75H735"/>
+      <path stroke="#a05a08" d="M231 185Q245 185 245 171V89Q245 75 231 75H45 M621 185Q635 185 635 171V144Q635 130 621 130H435"/>
+    </g>
+    <g fill="#08786d"><text x="361" y="136">U</text><text x="751" y="81">U</text></g>
+    <g fill="#a05a08"><text x="29" y="81">V</text><text x="419" y="136">V</text></g>
+    <use xlink:href="#cross" x="245" y="130"/><use xlink:href="#cross" x="535" y="130"/>
+    <g fill="#a12321" font-size="17"><text x="195" y="259">U crosses the right turn</text><text x="585" y="259">V crosses the left turn</text></g>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="466" viewBox="0 0 720 466" role="img" aria-labelledby="t d">
+  <title id="t">Four counterrotating square twists with pitch four</title>
+  <desc id="d">The two centers in the top row are four diamond radii apart. Parallel pairs of creases connect twists and continue from outside twists to the paper boundary. The margin from each outer center is two radii.</desc>
+  <rect width="720" height="466" fill="#fff"/>
+  <g transform="translate(26 50)">
+    <rect width="400" height="400" fill="#f7f9fa" stroke="#23364a" stroke-width="2"/>
+    <g fill="#dce9f4">
+      <path d="M100 0H150V100L100 50Z M250 0H300V50L250 100Z M100 400H150V300L100 350Z M250 400H300V350L250 300Z"/>
+      <path d="M0 50H100L50 100H0Z M400 50H300L350 100H400Z M0 350H100L50 300H0Z M400 350H300L350 300H400Z"/>
+      <path d="M150 100H250L300 150H100Z M150 300H250L300 250H100Z M50 100L100 150V250L50 300Z M350 100L300 150V250L350 300Z"/>
+    </g>
+    <g stroke="#253f57" stroke-width="2" fill="none">
+      <path d="M0 50H100 M300 50H400 M0 100H50V300H0 M400 100H350V300H400 M0 350H100 M300 350H400 M150 0V100H250V0 M150 400V300H250V400 M100 0V50 M300 0V50 M100 400V350 M300 400V350"/>
+      <path d="M100 150H300V250H100Z"/>
+      <path fill="#77cbbb" d="M100 50L150 100L100 150L50 100Z M300 250L350 300L300 350L250 300Z"/>
+      <path fill="#f8c278" d="M300 50L350 100L300 150L250 100Z M100 250L150 300L100 350L50 300Z"/>
+    </g>
+    <g fill="#182f41"><circle cx="100" cy="100" r="4"/><circle cx="300" cy="100" r="4"/><circle cx="100" cy="300" r="4"/><circle cx="300" cy="300" r="4"/></g>
+    <path d="M100 -23H300M100 -30V-12M300 -30V-12M300 300H350M350 294V306" stroke="#9e3824" stroke-width="2.5"/>
+    <path d="M100 -10V96M300 -10V96" stroke="#9e3824" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <path fill="#fff" d="M150 -40H250V-6H150Z"/>
+    <g font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="18" text-anchor="middle" fill="#913622">
+      <text x="200" y="-17">pitch 4</text><text x="321" y="293">1</text>
+    </g>
+  </g>
+  <g font-family="DejaVu Sans,sans-serif" fill="#182f41" font-size="18">
+    <text x="464" y="102" font-size="22" font-weight="bold">Unfolded sheet</text>
+    <path d="M464 124H684" stroke="#c6d2db"/>
+    <path d="M465 164H495" stroke="#253f57" stroke-width="2"/>
+    <text x="511" y="170">Crease</text>
+    <rect x="465" y="190" width="30" height="18" fill="#dce9f4"/>
+    <text x="511" y="205">Pleat</text>
+    <path d="M480 218L494 232L480 246L466 232Z" fill="#77cbbb"/>
+    <text x="511" y="238">Clockwise</text>
+    <path d="M480 253L494 267L480 281L466 267Z" fill="#f8c278"/>
+    <text x="511" y="273">Counterclockwise</text>
+    <path d="M464 305H684" stroke="#c6d2db"/>
+    <text x="464" y="342">Diamond radius = 1</text>
+    <text x="464" y="374">Center to edge = 2</text>
+  </g>
+</svg>

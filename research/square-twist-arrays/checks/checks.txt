@@ -1,0 +1,26 @@
+singleton bits=4 cells=8 pairs=28 trip=36 tort=32 tt=0 checked local words 24
+illustration bits=12 cells=28 pairs=100 trip=140 tort=130 tt=0 checked local words 88
+contact bits=24 cells=56 pairs=392 trip=1208 tort=532 tt=28 checked local words 496
+overlap bits=24 cells=124 pairs=392 trip=1208 tort=572 tt=12 checked local words 824
+unequal bits=31 cells=99 pairs=429 trip=1119 tort=597 tt=18 checked local words 585
+unequal trimmed bits=31 cells=128 pairs=429 trip=1119 tort=593 tt=18 restriction checked
+corridors bits=24 cells=160 pairs=392 trip=1152 tort=556 tt=20 checked local words 787
+long run bits=24 cells=133 pairs=348 trip=864 tort=480 tt=21 checked local words 541
+long run trimmed bits=24 cells=133 pairs=348 trip=864 tort=480 tt=21 restriction checked
+short gap bits=7 cells=24 pairs=85 trip=239 tort=121 tt=1 all plus UNSAT
+angle bits=4 cells=21 pairs=36 trip=84 tort=60 tt=0 all plus UNSAT
+uniform 1 2 bits=24 cells=88 pairs=216 trip=312 tort=300 tt=0 layers 5 words 232
+uniform 1 0 bits=24 cells=64 pairs=192 trip=252 tort=240 tt=0 layers 5 words 196
+uniform 1 1/2 bits=24 cells=132 pairs=264 trip=504 tort=444 tt=0 layers 7 words 468
+uniform 2 5/4 bits=24 cells=169 pairs=264 trip=504 tort=444 tt=0 layers 7 words 529
+uniform 2 -1/2 bits=24 cells=133 pairs=192 trip=252 tort=240 tt=0 layers 5 words 313
+triangle 1 3 bits=15 cells=78 pairs=99 trip=108 tort=105 tt=0 words 186
+triangle 2 3 bits=15 cells=78 pairs=99 trip=108 tort=105 tt=0 words 186
+triangle 6 3 bits=15 cells=72 pairs=123 trip=168 tort=165 tt=0 words 174
+triangle 4 5 bits=15 cells=82 pairs=99 trip=108 tort=105 tt=0 words 190
+triangle 1 2 bits=15 cells=82 pairs=99 trip=128 tort=105 tt=0 cycle UNSAT
+mixed ['++-', '-++', '+-+'] 1 bits=24 cells=71 pairs=276 trip=592 tort=380 tt=10 layers 9 words 324
+mixed ['+++', '---', '+++'] 1 bits=24 cells=62 pairs=248 trip=456 tort=340 tt=6 layers 9 words 250
+mixed ['++-+', '-++-', '+-+-', '-+-+'] 3/2 bits=40 cells=228 pairs=536 trip=1328 tort=748 tt=25 layers 9 words 910
+mixed ['+-++', '-+--', '+-+-', '-+-+'] 1 bits=40 cells=112 pairs=624 trip=1808 tort=868 tt=39 layers 9 words 789
+strip 1/2 checked 32 certificates of 85 comparisons

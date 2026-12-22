@@ -1,0 +1,55 @@
+k= 2 m=6 s=1 center=1 n= 13 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 2 m=6 s=1 center=1 n= 13 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 2 m=7 s=1 center=0 n= 14 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 3 m=6 s=1 center=1 n= 19 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 3 m=7 s=1 center=0 n= 21 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 4 m=6 s=1 center=0 n= 24 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 4 m=6 s=1 center=1 n= 25 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 5 m=4 s=1 center=0 n= 20 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 5 m=5 s=1 center=1 n= 26 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 6 m=4 s=1 center=0 n= 24 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 6 m=4 s=1 center=1 n= 25 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 7 m=5 s=1 center=0 n= 35 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 7 m=5 s=1 center=1 n= 36 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 8 m=5 s=1 center=0 n= 40 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 8 m=5 s=1 center=1 n= 41 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 9 m=5 s=1 center=0 n= 45 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 9 m=5 s=1 center=1 n= 46 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=10 m=5 s=1 center=0 n= 50 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=10 m=5 s=1 center=1 n= 51 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=11 m=5 s=1 center=1 n= 56 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=12 m=5 s=1 center=1 n= 61 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=13 m=5 s=1 center=1 n= 66 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=14 m=5 s=1 center=1 n= 71 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=15 m=5 s=1 center=1 n= 76 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=16 m=5 s=1 center=1 n= 81 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=17 m=5 s=1 center=1 n= 86 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=18 m=6 s=1 center=1 n=109 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=19 m=6 s=1 center=1 n=115 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=20 m=6 s=1 center=1 n=121 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=21 m=6 s=1 center=1 n=127 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=22 m=6 s=1 center=1 n=133 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=23 m=6 s=1 center=1 n=139 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=24 m=6 s=1 center=1 n=145 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=25 m=6 s=1 center=1 n=151 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=26 m=6 s=1 center=1 n=157 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=27 m=6 s=1 center=1 n=163 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=28 m=6 s=1 center=1 n=169 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=29 m=6 s=1 center=1 n=175 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=30 m=6 s=1 center=1 n=181 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=31 m=6 s=1 center=1 n=187 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=32 m=6 s=1 center=1 n=193 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=33 m=6 s=1 center=1 n=199 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=34 m=6 s=1 center=1 n=205 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=35 m=6 s=1 center=1 n=211 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=36 m=6 s=1 center=1 n=217 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=37 m=7 s=1 center=1 n=260 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=38 m=6 s=1 center=1 n=229 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=39 m=7 s=1 center=1 n=274 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k=40 m=7 s=1 center=1 n=281 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 2 m=7 s=0 center=0 n= 14 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 3 m=7 s=0 center=0 n= 21 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 4 m=7 s=0 center=0 n= 28 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 5 m=6 s=0 center=0 n= 30 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 6 m=6 s=0 center=0 n= 36 defect/R <= 1 ppm, Lipschitz <= 1 ppm
+k= 7 m=7 s=0 center=0 n= 49 defect/R <= 1 ppm, Lipschitz <= 1 ppm
