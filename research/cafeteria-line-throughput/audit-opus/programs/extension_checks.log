@@ -1,0 +1,6 @@
+witnesses ok 1..30, physical sim ok 1..9; throughput ['1', '4/3', '9/7', '16/11', '15/11', '3/2', '7/5', '3/2', '27/19', '3/2', '33/23', '3/2']
+finite bounds ok
+symmetric line [Fraction(160000, 145199), Fraction(10000, 8299), Fraction(160000, 122719)] gap -621284500000/147877192796219
+max Q on region 0.0
+a_* 0.66099253189012
+curvature mismatches 0

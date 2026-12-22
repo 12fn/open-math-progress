@@ -1,0 +1,42 @@
+certificates/S8.txt: n=8 D=32 followed to the end
+certificates/S10.txt: n=10 D=164 followed to the end
+certificates/S8_D20.txt: n=8 D=20 followed to the end
+certificates/S10_D36.txt: n=10 D=36 followed to the end
+certificates/S8_cap2.txt: n=8 D=32 followed to the end
+certificates/S10_cap2.txt: n=10 D=60 followed to the end
+random/S10_any_1.txt: n=10 D=132 followed to the end
+random/S10_any_2.txt: n=10 D=136 followed to the end
+random/S10_any_3.txt: n=10 D=140 followed to the end
+random/S10_t60.txt: n=10 D=56 followed to the end
+random/S8_any_1.txt: n=8 D=60 followed to the end
+random/S8_any_2.txt: n=8 D=68 followed to the end
+random/S8_any_3.txt: n=8 D=78 followed to the end
+random/S8_t26_1.txt: n=8 D=24 followed to the end
+random/S8_t26_2.txt: n=8 D=24 followed to the end
+random/S8_t26_3.txt: n=8 D=26 followed to the end
+RESULT n=4: minimum 8 when immediate rematches are allowed (lookahead on, reversal on)
+RESULT n=6: minimum 24 when immediate rematches are allowed (lookahead on, reversal on)
+RESULT n=8: no schedule with D <= 18, even with immediate rematches allowed (lookahead off, reversal off)
+RESULT n=8: no schedule with D <= 18, even with immediate rematches allowed (lookahead on, reversal on)
+RESULT n=8: minimum 20 when immediate rematches are allowed (lookahead off, reversal off)
+RESULT n=8: minimum 20 when immediate rematches are allowed (lookahead on, reversal on)
+slot 1: 176 prefixes up to relabelling (2751480 before merging)
+slot 2: 31749 prefixes up to relabelling (933415 before merging)
+slot 3: 514735 prefixes up to relabelling (1085207 before merging)
+slot 4: 1789828 prefixes up to relabelling (2341042 before merging)
+slot 5: 1269892 prefixes up to relabelling (1450010 before merging)
+slot 6: 172769 prefixes up to relabelling (188192 before merging)
+slot 7: 5717 prefixes up to relabelling (6627 before merging)
+slot 8: 0 prefixes up to relabelling (0 before merging)
+RESULT n=10: no schedule with D <= 30, even with immediate rematches allowed (lookahead on, reversal off)
+slot 1: 176 prefixes up to relabelling (2751480 before merging)
+slot 2: 446414 prefixes up to relabelling (4022105 before merging)
+slot 3: 8518121 prefixes up to relabelling (14730614 before merging)
+slot 4: 40552152 prefixes up to relabelling (54827614 before merging)
+slot 5: 42075477 prefixes up to relabelling (51144341 before merging)
+slot 6: 9320117 prefixes up to relabelling (11039593 before merging)
+slot 7: 379487 prefixes up to relabelling (442548 before merging)
+slot 8: 1387 prefixes up to relabelling (1721 before merging)
+slot 9: 0 prefixes up to relabelling (0 before merging)
+RESULT n=10: no schedule with D <= 34, even with immediate rematches allowed (lookahead on, reversal on)
+SEARCH PASSED

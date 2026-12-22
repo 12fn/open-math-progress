@@ -1,0 +1,4 @@
+chain identity ok vs physical tick simulation: 4000 random words
+eq (6): 1874 count vectors incl zero counts, 99420 words
+eq (6) hill climb ok
+tie criterion (and d = max cycle ratio) random words: ties 2224 non ties 776
