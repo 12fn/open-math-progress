@@ -44,7 +44,7 @@ Fix the convention that at a valley the face-down sheet goes above the face-up s
 ```math
 A<P_e<B,\quad P_e<D\text{ at both bevels},                 \tag{+}
 ```
-or all inequalities reversed (−), with only the existing bevel used at the boundary. The rule says which sheet goes above at a crease. It does not require disjoint faces to be comparable. Every crease belongs to one such group, so the independent binary choices give $`m(n-1)+n(m-1)+2m+2n=2mn+m+n`$ bits. For the single twist the count of 16 is already given by [Greenberg, Gong, Magleby and Howell (2011), Figs. 6–8](https://ms.copernicus.org/articles/2/217/2011/ms-2-217-2011.pdf#page=7).
+or all inequalities reversed (−), with only the existing bevel used at the boundary. The rule says which sheet goes above at a crease. It does not require disjoint faces to be comparable. Every crease belongs to one such group, so the independent binary choices give $`m(n-1)+n(m-1)+2m+2n=2mn+m+n`$ bits. This is Hull's count in [Theorem 3.5](https://arxiv.org/pdf/1601.02727#page=4), where the connected pieces of the origami line graph play the part of the pleats. For the single twist the count of 16 is already given by [Greenberg, Gong, Magleby and Howell (2011), Figs. 6–8](https://ms.copernicus.org/articles/2/217/2011/ms-2-217-2011.pdf#page=7).
 
 ## 3. The layer criterion and a decomposition of the folded image
 
@@ -86,7 +86,7 @@ At each rectangle X fix once and for all a priority order of the at most two ple
 * Start with X. An attachment on e consists of $`P_e`$ followed by an ordered group containing a distinguished layer Y. Put this entire attachment above X for +, below X for −, with $`P_e`$ on the end nearer to X. The group keeps its own bottom-to-top order even when placed below X. On the same side put attachments in order of priority going away from X. Omit absent attachments.
 * In a box start with A. For each receiving side that contributes, use its e attachment with $`Y=B`$. Construct the group on B by the very same rule with the contributing f attachments, each having $`Y=D`$ alone. In a corridor start directly with B and use these latter attachments. In a central square take D alone.
 
-Thus for example for positive e the entire group on B is above $`P_e`$, including D whenever it occurs there. In a secondary attachment on f, $`Y=D`$ is on the short-side layer's side of $`P_f`$, as required by (+). The output is a total order since each listed face occurs exactly once. Removing arbitrary whole attachments leaves the rule for those remaining.
+Thus for example for positive e the entire group on B is above $`P_e`$, including D whenever it occurs there. In a secondary attachment on f, $`Y=D`$ is on the short-side layer's side of $`P_f`$, as required by (+). The output is a total order since each listed face occurs exactly once. The rule is always applied with long exterior arms. On a shorter sheet the order is the restriction of this one, since the owner of an exterior box may itself be cut away there. Removing arbitrary whole attachments leaves the rule for those remaining.
 
 For instance the complete five-layer table at the pictured spacing is as follows. Here e comes from the side and f from its endpoint. Each sequence reads from bottom to top.
 

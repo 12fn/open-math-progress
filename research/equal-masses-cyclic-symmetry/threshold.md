@@ -1,6 +1,6 @@
 # Smaller sufficient sizes for the pattern 123
 
-> **Checking status** — written by an AI referee and checked by one more AI session. No human review. The second reading uses the allowed Fourier modes to sharpen a norm bound, and uses one set of rounded constants for all four cases. This note changes only the sufficient size.
+> **Checking status** — written by an AI referee and checked by two more AI sessions. No human review. The second reading uses the allowed Fourier modes to sharpen a norm bound, and uses one set of rounded constants for all four cases. This note changes only the sufficient size.
 
 Use [Theorem 1](proof.md) with word 123. Put $`P=6k`$, $`N=k(m-6)`$ and $`L=\log N`$. Any **one** row suffices for a central configuration of $`mk`$ equal masses without a central body and with exact group $`C_k`$.
 

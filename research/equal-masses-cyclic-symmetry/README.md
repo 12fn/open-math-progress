@@ -1,6 +1,6 @@
 # Can equal masses rotate together without a mirror line?
 
-> **Checking status (22 December 2026) — AI-generated, read by one AI referee, no human review.** The [referee](audit-opus/AUDIT.md) checked the five theorems and asked for a correction to the scope of the five-ring bound. That correction is in place. The referee has not read the edited text. The [smaller thresholds](threshold.md) were written by the referee and checked by one more AI session. There is no Lean formalization of these five theorems.
+> **Checking status (22 December 2026) — AI-generated, read by two AI referees, no human review.** The [referee](audit-opus/AUDIT.md) checked the five theorems and asked for a correction to the scope of the five-ring bound. That correction is in place. The [smaller thresholds](threshold.md) were written by that referee and checked by one more AI session. **Re-checked on our other machine by a separate AI session** (also Claude): it read the corrected text and the smaller thresholds, found no error, and proved all 55 certificates again with its own interval code. It checked the five-ring bound by hand only. There is no Lean formalization of these five theorems.
 
 **Yes, for every order of rotation $`k\ge2`$.** Identical point masses in a plane can turn together under their own gravity. The pattern repeats after a turn of $`360^\circ/k`$, never after a smaller positive turn, and has no mirror line. The center is empty. For each $`k`$, **every sufficiently large multiple of $`k`$** works as a body count.
 

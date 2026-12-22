@@ -2,7 +2,7 @@
 
 > Hull (p. 4, after Theorem 3.5) writes: "We conjecture that all of these MV-assignments of S(m, n) are globally flat-foldable as well, but Theorem 3.5 should be viewed as an upper bound for global flat-foldability."
 
-> **Checking status (22 December 2026). AI-generated, read by one AI referee, no human review.** The [referee](audit-opus/AUDIT.md) read an earlier draft. The corrections include a restriction on the lengths for twists that all turn the same way. The referee has not read the revised page. The [stronger bound for short pitches](short-pitches.md) has a separate review history. There is no Lean formalization.
+> **Checking status (22 December 2026). AI-generated, read by two AI referees, no human review.** The [referee](audit-opus/AUDIT.md) read an earlier draft. The corrections include a restriction on the lengths for twists that all turn the same way. **Re-checked on our other machine by a separate AI session** (also Claude): it read this version of the proofs, wrote its own geometry and solver, and found no error. The [stronger bound for short pitches](short-pitches.md) has a separate review history. There is no Lean formalization.
 
 **Yes, for the grid Thomas C. Hull drew, in every rectangular size.** In this pattern each small square of paper turns through 90°. Four pleats run out from it. Arrange many twists on one sheet so that neighbors turn in opposite directions. Mark every crease as a mountain or a valley. If the creases work around each corner separately, the whole sheet can fold flat.
 
@@ -52,7 +52,7 @@ For an acute angle $`\theta`$ between a pleat crease and the adjoining square si
 |---|---|---|
 | Mirror grid, $`\theta\le45^\circ`$ | The exact pitch threshold is $`k+2`$. Above 45° even one twist with long arms can fail. | [§§2–5](proof.md) |
 | Mirror grid, all pitches strictly between $`k+1`$ and $`k+2`$, $`k\ge1`$ | At most $`2^{mn+m+n+1}`$ assignments fold. | [Disjoint pairs](short-pitches.md) |
-| Square twists all of one handedness, all pleats of one common length ℓ | For θ≤45° every ℓ>0 works for the periodic pattern and for every patch cut from it. The usual stepped m by n patch has the same count. Unequal gaps, or outer arms longer than the periodic pattern provides, are not covered and can fail | [§6](proof.md) |
+| Square twists all of one handedness, all pleats of one common length ℓ | For θ≤45° every ℓ>0 works for the periodic pattern and for every patch cut from it with signs inherited from whole pleats. The usual stepped m by n patch has the same count. Unequal gaps, or outer arms longer than the periodic pattern provides, are not covered and can fail | [§6](proof.md) |
 | Any compatible mix of twist directions, $`k\ge1`$ | A displacement of at least $`k+2`$ along each connecting pleat suffices. | [Appendix](mixed.md) |
 | Regular triangles and hexagons joined by parallelograms | All assignments work through 30° for any two positive side lengths, one common to all triangles and one common to all hexagons. This uniform angle limit is sharp. | [§6](proof.md) |
 | Two mirror diamonds, margins 2, $`2<d<3`$ | Two sign tests characterize the 32 assignments that fold. | [§7](proof.md) |

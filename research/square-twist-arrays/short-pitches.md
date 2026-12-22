@@ -1,6 +1,6 @@
 # How many assignments survive short pitches?
 
-> **Checking status** — written by an AI referee and checked by one more AI session. No human review or Lean formalization.
+> **Checking status** — written by an AI referee and checked by two more AI sessions. No human review or Lean formalization.
 
 Use the mirror array of [§§2–5](proof.md), with $`m`$ rows, $`n`$ columns, unit pleat width and $`k=\cot\theta\ge1`$. Each pitch $`d`$ exceeds $`k+1`$ and each outer margin exceeds $`(k+1)/2`$. Call a pitch **short** if $`d<k+2`$. At 45° this means $`2<d<3`$.
 

@@ -6,7 +6,7 @@ A ring is one orbit of size $`k`$. In the questions below all bodies have unit m
 
 **Conjecture.** Every Newtonian configuration of three rings has a mirror line, with or without a central body.
 
-[Theorem 5](few-rings.md) proves this for sufficiently large $`k`$ and also excludes four rings there. The proof gives no explicit cutoff. The finite searches found no counterexample with three rings. They were incomplete and filtered out equal radii. [Four rings work](certificates.md) at orders 5 and 6 without a body at the center.
+[Theorem 5](few-rings.md) proves this for sufficiently large $`k`$ and also excludes four rings there. The proof gives no explicit cutoff. The finite searches found no counterexample with three rings. They were incomplete and filtered out equal radii. At orders around 20 and above some angular forces are exponentially small, so a floating-point solution can look mirror-free when it is not. Such candidates need high precision before they count. [Four rings work](certificates.md) at orders 5 and 6 without a body at the center.
 
 ## Growth of the minimum
 
