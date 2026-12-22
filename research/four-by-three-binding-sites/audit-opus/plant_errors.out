@@ -1,0 +1,27 @@
+ok  negate a facet normal (harmless: N=-P, Q=-Q and -n lies in the same orbit): accepted
+ok  interior-of-ridge normal (sum of two normals): rejected: ValueError: not facet
+ok  generic vertex normal added: rejected: ValueError: not facet
+ok  perturb one normal: rejected: ValueError: not facet
+ok  drop the big orbit: rejected: ValueError: too few facets
+ok  drop a volume-0 orbit in the middle: rejected: ValueError: too few facets
+ok  float normal: rejected: ValueError: normal
+ok  zero normal: rejected: ValueError: normal
+ok  double a normal (harmless): accepted
+ok  reorder facets (harmless): accepted
+ok  replace face by a two-term one: rejected: ValueError: face coverage
+ok  wrong face, right shape: rejected: ValueError: face coverage
+ok  duplicate a witness: rejected: ValueError: face coverage
+ok  swap witnesses' algebra: rejected: ValueError: term relation
+ok  pretend no torsion: t=0,L=0 in row 1: rejected: ValueError: term index
+ok  wrong base monomial: rejected: ValueError: term relation
+ok  swap base indices only: rejected: ValueError: term relation
+ok  k out of range: rejected: ValueError: term index
+ok  negative k: rejected: ValueError: term index
+ok  residue 0: rejected: ValueError: determinant fingerprint
+ok  residue off by one: rejected: ValueError: determinant fingerprint
+ok  three bases: rejected: ValueError: monomial bases
+ok  boolean in place of integer: rejected: ValueError: term index
+ok  fiber: one coefficient of x: rejected: AssertionError
+ok  fiber: one target: rejected: AssertionError
+ok  fiber: one coefficient of w: rejected: AssertionError
+ok  fiber: composite p: rejected: AssertionError

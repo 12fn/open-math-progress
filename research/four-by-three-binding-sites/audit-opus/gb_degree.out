@@ -1,0 +1,10 @@
+Finite-field vector-space dimensions (gb_degree.py; Singular 4.3.2 slimgb/vdim, msolve 0.6.5)
+full original system with g,h fixed and independent random coefficients
+ (2,2) p=32003       8     simple (Jacobian ideal empty)   Singular
+ (3,2) p=32003      72     simple (Jacobian ideal empty)   Singular
+ (3,3) p=32003    1944     msolve, 221 s
+one assignment (margins imposed)
+ (2,2) 2   (3,2) 6   (4,2) 24   (3,3) 54                   Singular, p=32003
+ (3,3) 54     msolve p=1073741827
+ (4,3) 1128   msolve p=1073741827 seed 1 (21 s)
+ (4,3) 1128   msolve p=1073741789 seeds 2 and 3

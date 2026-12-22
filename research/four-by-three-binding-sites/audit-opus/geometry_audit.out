@@ -1,0 +1,9 @@
+mixed volume by inclusion-exclusion: 1128
+facets: 1218
+f-vector [936, 5868, 13746, 14856, 7260, 1218] Euler 0 (0 expected)
+faces with >=3 terms everywhere: 192 Counter({((3, 3, 3), 4): 96, ((3, 3, 6), 5): 48, ((3, 6, 3), 5): 24, ((6, 3, 3), 5): 24})
+certificate orbits == my list: True
+certificate facets == my facets: True
+vanishing 2x2 minors at my point: 0
+control has solutions: 1
+systems tested: 1314 with torus solutions: 0
