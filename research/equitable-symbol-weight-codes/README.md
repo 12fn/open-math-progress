@@ -1,8 +1,8 @@
 # Filling the gaps in two families of optimal equitable symbol weight codes
 
-> **Checking status (22 December 2026):** computer-assisted. Lean checks the upper bounds, the exact maxima at 12 and 13 and at eight of the 33 other new sizes, and the full design at 31. Exact programs check every array in full. The passage to all sizes (which relies on published theorems) and the general construction are only on paper. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to the meaning of the design result, the credit and the wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** computer-assisted. Lean checks the upper bounds, the exact maxima at 12 and 13 and at eight of the 33 other new sizes, and the full design at 31. Exact programs check every array in full. The passage to all sizes (which relies on published theorems) and the general construction are only on paper. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to the meaning of the design result, the credit and the wording, all applied. Re-checked on our other machine by a separate AI session: sound. It rebuilt and checked all 37 arrays with its own program, rederived both upper bounds and rebuilt the Lean files. It had no copy of the source paper, so it did not compare the quoted theorems, which the all-sizes statements rest on. **No human expert has reviewed it.**
 
-**Result.** Power line communication sends data over ordinary electricity wiring. Noise there often sits at one frequency and stays, which is called narrowband noise. Equitable symbol weight codes are built for this: every codeword uses each symbol (each frequency) as evenly as possible, so losing a few frequencies hurts no word much more than another. In 2015 Chee, Kiah, Ling and Wang found the largest possible codes in several families, but their results left gaps. In one family the alphabet sizes 12 and 13 were listed as possible exceptions. In another, 33 alphabet sizes between 19 and 61 were not covered. We give explicit codes for all of them, so both formulas now hold at every size. The best values at 12 and 13 are 25 and 27 codewords, which meet upper bounds the authors had already proved. The same arrays are combinatorial designs. If a block may be used more than once, the designs with block size five exist for every number of rows from five up. If all blocks must be different, we add 26 sizes, and existence at 19, 22, 23, 24, 27, 28 and 29 remains open.
+**Result.** Power line communication sends data over ordinary electricity wiring. Noise there often sits at one frequency and stays, which is called narrowband noise. Equitable symbol weight codes are built for this: every codeword uses each symbol (each frequency) as evenly as possible, so losing a few frequencies hurts no word much more than another. In 2015 Chee, Kiah, Ling and Wang found the largest possible codes in several families, but their results left gaps. In one family the alphabet sizes 12 and 13 were listed as possible exceptions. In another, 33 alphabet sizes between 19 and 61 were not covered. We give explicit codes for all of them, so, together with the published theorems, both formulas now hold at every size from 3 and from 5 up. The best values at 12 and 13 are 25 and 27 codewords, which meet upper bounds the authors had already proved. The same arrays are combinatorial designs. If a block may be used more than once, the designs with block size five exist for every number of rows from five up. If all blocks must be different, we add 26 sizes, and existence at 19, 22, 23, 24, 27, 28 and 29 remains open.
 
 **Links:** [proof](proof.md) · [prior work and credit](PRIOR_WORK.md) · [scope of the Lean proofs](lean/faithfulness.md) · [open patterns](CONJECTURES.md) · [referee report](audit-opus/AUDIT.md)
 
@@ -60,7 +60,7 @@ An array with $`m`$ rows gives $`5m`$ words of length $`5m-1`$ at distance $`5m-
 | 31, 61 | cyclotomic (fifth powers in a prime field) |
 | 32–41, 43–45, 47, 51–53, 58–60 | frame with 25 extra points |
 
-At the other seven sizes the construction uses five extra points. Its last four columns hold the same blocks in different rows, and at the odd sizes some further blocks occur twice:
+At the other seven sizes the construction uses five extra points. Its last four columns hold the same blocks (all but one of them in different rows), and at the odd sizes some further blocks occur twice:
 
 | Size | Words | Length | Distance | Cells | Different blocks |
 |---:|---:|---:|---:|---:|---:|
@@ -84,7 +84,7 @@ The framework, the link between arrays and codes, the upper bounds and all the o
 
 | Part | Lean | Exact programs | Paper only |
 |---|---|---|---|
-| Both upper bounds | yes, for all sizes | | |
+| Both upper bounds | yes, for every q ≥ 7 (first family) and every q ≥ 5 (second family) | | |
 | Sizes 12 and 13: packings and exact maxima | yes | yes | |
 | Size 31: distinct-block design and exact maximum | yes | yes | |
 | Sizes 19, 22, 23, 24, 27, 28, 29: exact maxima | yes | yes | |
