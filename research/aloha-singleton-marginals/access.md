@@ -1,6 +1,6 @@
 # The region when the access probabilities may be chosen
 
-> **Status:** written by the AI referee of this project. Two further AI agents went through the proofs line by line and agree. One of them made the condition $`0<q_i<1`$ at the end explicit. No human review. Nothing on this page is in Lean. `python3 audit-opus/witness_check.py` checks the numbers of part (b) in exact fractions.
+> **Status:** written by the AI referee of this project. Two further AI agents went through the proofs line by line and agree, and so does a third on our other machine. One of them made the condition $`0<q_i<1`$ at the end explicit. No human review. Nothing on this page is in Lean. `python3 audit-opus/witness_check.py` checks the numbers of part (b) in exact fractions.
 
 The notation is that of [proof.md](proof.md), whose equations are cited as (1) to (5). Equations of Naware, Mergen and Tong are cited with a P. For a reception law and an access vector $`p`$, consider the arrival rates that are stable at $`p`$. Let $`\mathfrak S_{\rm ALOHA}`$ be the region defined in the paragraph after Definition 3 of the paper: the rates for which **some** $`p\in[0,1]^N`$ gives a stable network. The results below hold with or without taking the closure of this set.
 

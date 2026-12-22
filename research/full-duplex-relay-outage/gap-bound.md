@@ -1,6 +1,6 @@
 # How large a violation can be, and a test in one variable
 
-> **Added by the referee, checked by one further AI session.** The AI referee of this work wrote these results. A second AI session derived every step again, agreed, and rewrote the text. No human has reviewed it, and Lean does not cover it.
+> **Added by the referee, checked by two further AI sessions.** The AI referee of this work wrote these results. A second AI session derived every step again, agreed, and rewrote the text. A third, on our other machine, checked the rewritten text. No human has reviewed it, and Lean does not cover it.
 
 The notation is that of [proof.md](proof.md). In particular $`u=1-q`$, $`m=Dq`$, $`z=Bu(s-T)/(1+s)`$ and $`s=Cq/(1+Au^b)`$, with $`C,D,B,T>0`$, $`A\ge0`$ and $`0\le b\le1`$. The outage is $`F`$. Put $`H=B(C-T)/(1+C)`$.
 
@@ -85,6 +85,6 @@ For $`s>T`$ let $`\mu(q)`$ be the mean of the probability density on $`[0,T/z]`$
 ```
 Since $`H<T`$, success drops strictly when $`q`$ moves away from 1. A continuous quasiconvex function on $`[0,1]`$ first never increases and then never decreases. The second part would have to end at $`q=1`$, which is impossible at a strict local minimum unless that part is the single point 1. So $`F`$ never increases. $`\square`$
 
-For $`H>T`$ violations also occur, and this test does not cover them.
+The test does not cover $`H\ge T`$ or $`b=0`$. For $`H>T`$ violations also occur.
 
 The programs `extension_tests.py` and `criterion.py` in `audit-opus/` test the lemma, the bound and the criterion on random parameters.

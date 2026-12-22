@@ -1,6 +1,6 @@
 # When to switch between unreliable channels: two optimal rules
 
-> **Checking status (22 December 2026):** AI-generated, read by one AI referee, no human review. The referee found no error in the mathematics and asked for corrections to credit and wording. They have been applied since, and the referee has not read the corrected text. Lean checks part of the argument, listed below.
+> **Checking status (22 December 2026):** AI-generated, read by two separate AI referees, no human review. The first found no error in the mathematics and asked for corrections to credit and wording, all applied. Re-checked on our other machine by a separate AI session, on the corrected text: it re-derived all three theorems and found no error. That session did not read the Lean statements, only compiled the file, and did not open the paper. Lean checks part of the argument, listed below.
 
 **You use one of several channels that turn good and bad at random, and every change of channel costs something. When should you change?** Wang, Nazarathy and Taimre proposed simple rules and conjectured in two cases that no other rule does better. We prove both conjectures. If you see all channels, their rule is best among all policies, for every number of channels. If you see only the channel you are using and there are two, their timer rule is best at every positive cost. We also show that staying forever is best at and above their threshold cost, for any number of channels when only the current one is seen.
 
@@ -116,11 +116,12 @@ The authors also study an approximate model for many channels, labelled $`n=\inf
 G(c)=1-\frac{(1-\gamma)\min(c,\gamma^2)}{\gamma^2}.
 ```
 
-In [EXTENSION.md](audit-opus/EXTENSION.md) the referee proves that no policy earns more than $`G(c)`$ with any finite number $`n\ge2`$ of partly observed channels, and that the best reward tends to $`G(c)`$ as $`n`$ grows. **This part was proved by the referee and has not been independently reviewed.** No search for earlier work was made for it.
+In [EXTENSION.md](audit-opus/EXTENSION.md) the referee proves that no policy earns more than $`G(c)`$ with any finite number $`n\ge2`$ of partly observed channels, and that the best reward tends to $`G(c)`$ as $`n`$ grows. **This part was proved by the referee.** The second referee, who had not read that proof, proved the same statement in a different and shorter way: see [extension-second-proof.md](extension-second-proof.md). Nobody has yet reviewed the text of EXTENSION.md itself. No search for earlier work was made for this part.
 
 ## How it was checked
 
-* **One AI referee** re-derived the displayed formulas of the proof by hand and read arXiv v2 for the statements. The referee also solved the problem numerically with separate programs, for two to five fully observed channels and for two partly observed ones. The values agreed with the formulas. See the [report](audit-opus/AUDIT.md).
+* **The first AI referee** re-derived the displayed formulas of the proof by hand and read arXiv v2 for the statements. The referee also solved the problem numerically with separate programs, for two to five fully observed channels and for two partly observed ones. The values agreed with the formulas. See the [report](audit-opus/AUDIT.md).
+* **The second AI referee**, on our other machine, re-derived the proofs. Its own programs compared the formulas with exact decision problems for one to five fully observed channels (100 parameter pairs) and with time-grid policies for two partly observed channels (35 pairs). No policy did better than the claimed optimum.
 * **Lean 4 with Mathlib** checks, for all $`0<\gamma<1`$ and $`0<c<\gamma^2`$, that the equation for $`r`$ has exactly one solution in $`(0,1)`$, and that explicit differentiable bonus functions satisfy all the pointwise equations and inequalities needed for Theorem 2. It also checks three scalar inequalities: two for Theorem 1 and the bound on a change used for Theorem 3.
 * **Lean does not cover** the random process, the probabilities given the observed history, the average reward, that the rules attain the value, the waiting inequality for Theorem 3, or anything at $`c=0`$. These are proved on paper only. See [lean/faithfulness.md](lean/faithfulness.md).
 * **Exact fractions** confirm Theorem 1 in 15 cases, with $`n\in\{2,3,10,30,100\}`$, $`\gamma=2/5`$ and $`c\in\{1/5,2/5,3/5\}`$. The proof does not depend on them.

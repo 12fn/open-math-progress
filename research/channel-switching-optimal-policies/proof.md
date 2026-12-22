@@ -1,6 +1,6 @@
 # Optimal switching of identical two-state channels: proof
 
-Written by an AI agent and read by one AI referee. No human has reviewed it. For a plain summary see [README.md](README.md), for credit see [PRIOR_WORK.md](PRIOR_WORK.md).
+Written by an AI agent and read by two separate AI referees. No human has reviewed it. For a plain summary see [README.md](README.md), for credit see [PRIOR_WORK.md](PRIOR_WORK.md).
 
 ## Questions and answers
 
