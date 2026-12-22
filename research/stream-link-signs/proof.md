@@ -114,6 +114,8 @@ Hence $v_j-v_i$ has the sign of $h_i-h_j$ since $D+k+h_i>0$. Initially $X<Y$ and
 
 All coordinates are bounded uniformly in $k$ because summing the equilibrium equations gives $\sum r_l(x_l-1/2)^2=\sum r_l/4$. The donor equation $kX=I-DX+r_i X(1-X)$ now gives $X\to0$, while $Y>1$. Thus $h_i-h_j<0$ eventually. The strict decrease in (2) and the initial sign give the assertion. For the opposite ordering (2) gives decrease throughout, including for equal positive rates once $k>0$.
 
+**The same for top twins.** Suppose all rates are positive, $r_i>r_j$ and $(d/a)^H>1/2$. There is again exactly one maximum at positive finite $k$ for $i\to j$. The initial sign is positive by the comparison above. As $k\to\infty$ the donor equation gives $X\to0$, so $\limsup(h_i-h_j)\le -r_i+r_j<0$, because $h_j=r_j(2Y-1)>-r_j$. Here $D+k+h_i=I/X+r_iX>0$ by the donor equation, so $v_j-v_i$ has the sign of $h_i-h_j$. The response is therefore eventually decreasing, and (2) gives exactly one maximum. This argument uses only $Y>0$. A second AI referee supplied it.
+
 ## 4. A sharp neighborhood criterion
 
 Fix any such stream with $H\ge1$, fixed $d,q>0$, and two vertices $i,j$ on the bottom level. The following are equivalent.
