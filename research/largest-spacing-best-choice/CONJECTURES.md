@@ -16,4 +16,8 @@ I conjecture $D^2p_n>0$ for $n\ge2$, $D^2v_n>0$ for $n\ge1$, and $D^2t_m>0$ for 
 
 The minimum argument orders spacing values and cuts but the shift of the outside record depends on the realized minimum and the dimension. Iterating that comparison did not bound the difference of the losses. In the independent gain integral the factor $u^{n-1}$ is convex as a sequence in $n$, but the sum of positive gains acquires a new term with each horizon. The terms from changing the upper index do not have the required pointwise sign. The finite checks above are the evidence for these statements.
 
+## 3. The true size of the advantage
+
+The proof gives $p_n-v=O(\log n/\sqrt n)$. Numerics suggest that the real order is $(\log n)^2/n$, with a constant near 0.25 to 0.28. In a floating-point grid program run on our other machine, $n(p_n-v)/(\log n)^2$ stays between 0.254 and 0.255 from $n=1600$ to $n=12800$. These values are not certified, and we have no proof of a matching bound in either direction.
+
 The initial count-based spacing computation was discarded. Its outputs provide no evidence for any conjecture. Strict advantage and strict decrease of the spacing value after two, and strict decrease of the cuts, are proved in §7 of the paper.
