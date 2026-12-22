@@ -39,7 +39,7 @@ The endpoints cannot both be occupied, and a set bit forbids its corresponding e
  T_m(q,q')=\prod_i K_{s(q)_i,s(q')_i},\qquad
  f(m,n)=\mathbf{1}^t T_m^n \mathbf{1}.                     \tag{1}
 \]
-Indeed these states are exactly Zhang's $Q_m$, and the two intermediate columns of horizontal ports are his $P_m,P_m$, with disjoint occupied masks. Formula (1) counts once by fixing the vertical states then choosing horizontal edges.
+Indeed these states are exactly Zhang's $Q_m$, and the two intermediate columns of horizontal ports are Zhang's $P_m,P_m$, with disjoint occupied masks. Formula (1) counts once by fixing the vertical states then choosing horizontal edges.
 
 Let $Z_m(w)$ count on a cylinder with $w$ grid columns arranged cyclically and $m$ vertical edges per column, $w\in\{22,24\}$. Closing the sequence of states imposes equality at the seam and includes the horizontal edges across it. There is one fixed origin and no division by rotations. Consequently
 \[

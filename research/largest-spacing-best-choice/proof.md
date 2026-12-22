@@ -8,6 +8,8 @@ Yi-Shen Lin, [Optimal rules for the sequential selection of uniform spacings](ht
 
 Take the spacings $D_1,\ldots,D_n$ between consecutive members of the ordered list consisting of 0, $n-1$ independent uniform points on $[0,1]$, and 1. The observer knows $n$ and the model, sees the lengths in order and must select one on arrival, without recall. Write $p_n$ for the optimal probability of selecting the largest. Any fixed permutation, or an independent random permutation, gives the same joint distribution. Let $v_n$ be the analogous probability for independent uniform observations. All logarithms are natural.
 
+We have read only the abstract of the article. That the player knows $n$ is our reading of it. Here $n$ counts spacings, so there are $n-1$ points. With $N$ points the value is $p_{N+1}$, and the limit is the same.
+
 **Theorem.** For $n\ge2$, let $B=2\log n$ and
 $$
 R_n=\frac4n+\frac{2B}{n}\sum_{m=1}^{n-1}\left(\frac{1}{\sqrt m}+\frac{B}{m}\right).
@@ -18,6 +20,8 @@ $$
 0\le v_n-v\le 1/n,\qquad
 0\le p_n-v\le \frac5n+\frac{4B}{\sqrt n}+\frac{2B^2(1+\log n)}n .
 $$
+
+This bound is only useful for very large $n$: $R_n$ first drops below 1 near $n=19{,}000$ and below $1-v$ near $n=10^5$. The rate is not claimed to be sharp.
 In particular $p_n\to v$ with error $O((\log n)/\sqrt n)$. With $J(t)=\int_0^t(e^s-1)\,ds/s$ (continuous integrand at zero), $J(c)=1$, the limit is
 $$
 v=e^{-c}+(e^c-1-c)\int_c^\infty e^{-s}\,\frac{ds}{s}.
@@ -145,7 +149,7 @@ $$
 $$
 At zero use the polynomial extension, which gives zero as required. In the second integral each piece is a polynomial since $(1-z)^{m-1}$ clears all denominators. Integrate from the right and match constants. The resulting degree is at most $m$. Split at the old $V_m$ knots, the images $a/(1+a)$ of $V_m$ and $A_m$ knots, and the new decision cut. This proves the claimed piecewise representation and the algorithm for rational policy cuts. The same derivation works with the true algebraic cuts.
 
-The independent certificate gives brackets of width at most $10^{-50}$ (units $10^{-50}$) for each $d_m$. The verifier recomputes the signs using the binomial count of exceedances, checking the lower endpoint exceeds the previous cut's upper bound. For $k$ exceedances the signed gain is $1$ for $k=0$ and $-1/k$ for $k>0$. For each $m<n$ it integrates from the lower endpoint $l$ to 1 using
+The independent certificate gives brackets of width at most $10^{-50}$ (units $10^{-50}$) for each $d_m$. The verifier recomputes the signs using the binomial count of exceedances, checking the lower endpoint exceeds the previous cut's upper bound. For $k$ exceedances the signed gain is $1$ for $k=0$ and $-1/k$ for $k>0$. For each $1\le m<n$ it integrates from the lower endpoint $l$ to 1 using
 $$
 M_k=\int_l^1 u^{n-1-k}(1-u)^k\,du,\quad M_0=(1-l^n)/n,\quad
 M_k=\frac{kM_{k-1}-l^{n-k}(1-l)^k}{n-k}

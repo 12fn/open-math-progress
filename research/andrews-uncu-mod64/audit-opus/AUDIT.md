@@ -23,7 +23,7 @@ are false. The prover already says so, and I confirm it.
 * **Where the definition comes from.** The paper cites [Unc18] = "Ali Kemal Uncu, *Counting on
   4-decorated Ferrers diagrams*, privately communicated, 2018". The original combinatorial definition
   was **never published**. The only published anchor is Andrews (2018), p. 3: "Ali Uncu [18] has
-  treated a different subset of the partitions enumerated by EO(n). For his partitions, the generating
+  treated a different subset of the partitions enumerated by EO(n). For those partitions, the generating
   function is (q^2;q^4)_∞^{-2}." That equals f4^2/f2^2 = (−q^2;q^2)^2_∞, which is the paper's (1.3).
 * **Series check** (`defs.py`). I computed the series as 1/∏(1−q^{4s−2})^2, a different product from
   the prover's. It agrees with [x^t]∏(1+x^s)^2 at q^{2t} for every t ≤ 4000, and it vanishes at every odd n < 8000.

@@ -8,7 +8,7 @@
 
 ## Exact target
 
-Item 8 of the shortlist (unpublished note) asks “Seek area below 1,680, or certify minimality.” The original source is George Sicherman's [Tiling an L Shape with a Polyomino, Diagonal Symmetry](https://sicherman.net/nl/index.html#q6), with the final pink [hexomino diagram marked 280](https://sicherman.net/nl/6lallq.png). His exact statement is
+Item 8 of the shortlist (unpublished note) asks “Seek area below 1,680, or certify minimality.” The original source is George Sicherman's [Tiling an L Shape with a Polyomino, Diagonal Symmetry](https://sicherman.net/nl/index.html#q6), with the final pink [hexomino diagram marked 280](https://sicherman.net/nl/6lallq.png). Sicherman's exact statement is
 
 > The largest hexomino, heptomino, and octomino solutions are formed by joining two rectangular tilings. They may not be the smallest possible solutions.
 

@@ -14,7 +14,7 @@ Status · **abandoned**
 - Time spent · 5 min
 - Outcome · released (known_barrier)
 
-**Approach.** Extract a natural quadruple from positive ncard. Compare the resulting linear constraint with Sun's restricted four-squares conjecture and his earlier suitability conjecture. Test the orthogonal change of variables reducing fixed t to three squares.
+**Approach.** Extract a natural quadruple from positive ncard. Compare the resulting linear constraint with Sun's restricted four-squares conjecture and Sun's earlier suitability conjecture. Test the orthogonal change of variables reducing fixed t to three squares.
 
 **Where it broke.** Universal positivity would prove the first assertion of Sun, Restricted sums of four squares, Conjecture 1.1(i) (arXiv:1701.05868, p. 4), and also the (1,2,2) case of Sun, Refining Lagrange's four-square theorem, Conjecture 4.3(iv) (arXiv:1604.06723, pp. 17–18). Indeed for n > 0 a positive ncard supplies x,y,z,w,k in the naturals with n = x²+y²+z²+w² and x+2y−2z = 4^k = (2^k)². At n = 0 use zeros for suitability. The signed Theorem 1.4(ii) of the first paper leaves the nonnegativity of the inverse coordinates unproved. No second representation is ensured either.
 
@@ -26,7 +26,7 @@ Status · **abandoned**
 
 **Dead-end summary.**
 
-DEAD END: Universal positivity implies the first assertion of Zhi-Wei Sun's Conjecture 1.1(i) in [Restricted sums of four squares](https://arxiv.org/pdf/1701.05868#page=4). It also implies the (1,2,2) case of his earlier Conjecture 4.3(iv) in [Refining Lagrange's four-square theorem](https://arxiv.org/pdf/1604.06723#page=18). For n > 0, positive ncard gives a natural quadruple of squared norm n with x + 2y − 2z = 4^k. Its value is the square of 2^k. At zero the zero quadruple suffices for the square condition. Both implications are checked in Lean.
+DEAD END: Universal positivity implies the first assertion of Zhi-Wei Sun's Conjecture 1.1(i) in [Restricted sums of four squares](https://arxiv.org/pdf/1701.05868#page=4). It also implies the (1,2,2) case of the earlier Conjecture 4.3(iv) in [Refining Lagrange's four-square theorem](https://arxiv.org/pdf/1604.06723#page=18). For n > 0, positive ncard gives a natural quadruple of squared norm n with x + 2y − 2z = 4^k. Its value is the square of 2^k. At zero the zero quadruple suffices for the square condition. Both implications are checked in Lean.
 
 The signed theorem in the first paper allows negative coordinates. For t = x + 2y − 2z, u = 2x + y + 2z and v = 2x − 2y − z, three squares represent 9n − t² as u² + v² + (3w)². Inverting requires t + 2u + 2v, 2t + u − 2v and −2t + 2u − v all to be nonnegative multiples of 9. For n = 6, t = 1 the signed solution (−1,1,0,2) exists. Natural coordinates would force x = 1, y = z and 2y² + w² = 5, which is impossible. The power 4 works via (2,1,0,1).
 

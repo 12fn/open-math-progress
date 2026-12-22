@@ -179,5 +179,5 @@ used finite-memory automata. In particular the justification for dropping
 visited sites, alternatives selected by policy iteration and integer
 positive-vector certification follow the approach of
 [Juan Hernandez](https://zenodo.org/records/24624179), developed further
-in [his December paper, §§2–4](https://zenodo.org/records/24986341).
+in [Hernandez's December paper, §§2–4](https://zenodo.org/records/24986341).
 We claim the dice bound, without a priority claim for these general methods.

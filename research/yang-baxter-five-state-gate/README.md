@@ -28,8 +28,8 @@ If both particles must use the **same** basis, the minimum is exactly 4 (again w
 
 ## What was already known, and by whom
 
-- **B. Pozsgay** introduced the test, gave an example with eight states, and asked for the minimum. Our proof uses his partial-trace argument: Lemma E.9, and (E.18) to (E.20) for the splitting of both bases.
-- **Wentao Zeng**, *Counterexamples to the Galindo–Rowell conjecture*, [Hexagon 2612.03407v1](https://hexagonmath.org/2612.03407v1), 17 December 2026. The whole lower bound is his Theorem 26: every unitary involutive braid operator with at most three states is monomial in one common basis. (Hexagon is not arXiv. The arXiv paper with the same number is unrelated.) The preprint also has four-state examples, for a different problem. They are not dual-unitary.
+- **B. Pozsgay** introduced the test, gave an example with eight states, and asked for the minimum. Our proof uses that paper's partial-trace argument: Lemma E.9, and (E.18) to (E.20) for the splitting of both bases.
+- **Wentao Zeng**, *Counterexamples to the Galindo–Rowell conjecture*, [Hexagon 2612.03407v1](https://hexagonmath.org/2612.03407v1), 17 December 2026. The whole lower bound is Theorem 26 there: every unitary involutive braid operator with at most three states is monomial in one common basis. (Hexagon is not arXiv. The arXiv paper with the same number is unrelated.) The preprint also has four-state examples, for a different problem. They are not dual-unitary.
 - **Alexander Stephen Donahue**, [Zenodo 10.5281/zenodo.25245861](https://doi.org/10.5281/zenodo.25245861), 15 December 2026 (first public in release v1.0.0 on 4 December 2026, then on Zenodo on 5 December), Theorem 5.2(4), equation (7) at m = 1: exactly the four-state permutation in our equation (2), with its involutive, braid and 2-unitary properties.
 - **G. Lechner, U. Pennig and S. Wood**, [arXiv:1707.00196](https://arxiv.org/abs/1707.00196), Definition 4.1 to Proposition 4.3: the direct-sum step, which they call the box sum.
 

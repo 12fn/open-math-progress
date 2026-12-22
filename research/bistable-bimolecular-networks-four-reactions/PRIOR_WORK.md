@@ -18,8 +18,8 @@ with coverage limits, and establishes no priority.
   concerns the positive equilibria. The question asks for exhaustion
   over all four-arrow networks even if no positive fold has been assumed.
   [Thomas Wilhelm](https://doi.org/10.1186/1752-0509-3-90) supplied the
-  earlier example. His minimality criterion includes the number of ODE
-  terms. BBH discuss the gap in his uniqueness claim.
+  earlier example. The minimality criterion there includes the number of ODE
+  terms. BBH discuss the gap in that uniqueness claim.
 * I checked the lists of [Banaji](https://muradbanaji.github.io/publications/),
   [Hofbauer](https://homepage.univie.ac.at/josef.hofbauer/mypapers.htm)
   and [Boros's public reaction-network repository](https://github.com/balazsboros/reaction_networks).

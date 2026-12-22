@@ -143,6 +143,6 @@ The sequence of simple sortable permutations is **not in the OEIS**, in any offs
 - github.com (off limits by rule): PR #12068, issue #11689 and the problem file in `the-omega-institute/trureturing`; the `lean4human` repository. This is the decisive gap.
 - Journal full text: ScienceDirect, FLORE, CORE, ResearchGate (403); Elsevier API (metadata only).
 - OpenAlex (daily budget exhausted; resets 04:53 UTC).
-- Lapo Cioni's thesis (FLORE 403); it was not confirmed that the `tesidottorato.pdf` link is his thesis.
+- Lapo Cioni's thesis (FLORE 403); it was not confirmed that the `tesidottorato.pdf` link is that thesis.
 - DBLP API (bot challenge), Google Scholar (not tried), zbMATH review text (withheld).
 - Left to Solve has no site search that I could find; checked by sitemap only.

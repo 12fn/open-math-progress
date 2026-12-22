@@ -59,7 +59,7 @@ n = 6 was not rerun here (my BFS would need ~93 GB); a(6) = 710 now follows from
 | 12 | 55185 | 49046 | 6139 |
 
 - The definition is not ambiguous: name and comments say "minimum". The data are the lengths produced by
-  Zinser's heuristic (his note says so), i.e. upper bounds. Only a(1) is the minimum.
+  Zinser's heuristic (Zinser's note says so), i.e. upper bounds. Only a(1) is the minimum.
 - The OEIS terms equal 27·2^(n−1) − 8n − 15 for n = 2 and for all n from 5 to 12; at n = 3, 4 that expression
   gives 69, 169 against the listed 68, 168. Leading constant 13.5·2^n against the optimal 12·2^n. I did not
   reimplement Zinser's heuristic.

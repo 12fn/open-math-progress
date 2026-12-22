@@ -10,7 +10,7 @@
 - Pieces: K, Q, R, B, N and white and black pawns.
 - Attacks are colour-blind and ignore blocking.
 - The *knight-free capacity* kf(m,n) was found by Chatham. The *full capacity* (knights allowed) was open.
-- Chatham's MiniZinc experiments suggested that full − kf ≤ 1 for n ≥ 3. He asks: "How much difference is there between the knight-free capacity and the full capacity?"
+- Chatham's MiniZinc experiments suggested that full − kf ≤ 1 for n ≥ 3. The paper asks: "How much difference is there between the knight-free capacity and the full capacity?"
 
 **Result (computer-assisted, independently refereed; not Lean-checked).** For all m ≥ 3 and n ≥ 3,
 

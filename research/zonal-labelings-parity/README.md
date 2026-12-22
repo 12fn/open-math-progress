@@ -6,7 +6,7 @@
 
 **Why it follows.**
 1. Theorem 5.4 of the same paper: every zonal labelling ℓ comes from a proper 3-edge-colouring in which ℓ(x) records whether the three colours appear clockwise or anticlockwise at x.
-2. L. H. Kauffman, "Map coloring and the vector cross product", J. Combin. Theory Ser. B 48 (1990) 145–154: in such a colouring of a plane cubic graph, the numbers of clockwise and anticlockwise vertices are congruent mod 4. His proof pairs the vertices and uses the fact that two closed curves cross an even number of times, which is also the idea of the proof below.
+2. L. H. Kauffman, "Map coloring and the vector cross product", J. Combin. Theory Ser. B 48 (1990) 145–154: in such a colouring of a plane cubic graph, the numbers of clockwise and anticlockwise vertices are congruent mod 4. That proof pairs the vertices and uses the fact that two closed curves cross an even number of times, which is also the idea of the proof below.
 3. So the number of 1s has the same parity in every zonal labelling of the map, and an odd number of changes is impossible (see the corollary below).
 
 The same congruence appears for triangulations, as a fact about Heawood signings, in E. G. Belaga (1972; Theoret. Comput. Sci. 263 (2001) 123–137) and in S. Eliahou, S. Gravier and C. Payan, J. Combin. Theory Ser. B 84 (2002) 118–125, Corollary 1.6. Eliahou, Gravier and Payan credit Penrose and Vigneron. The link between zonal labellings and edge colourings is also studied by Bowling and Xie, Aequationes Math. 98 (2024). We have not established who proved the congruence first.

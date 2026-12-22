@@ -1,12 +1,12 @@
 # The limiting probability of choosing the largest uniform spacing
 
-> **Checking status (22 December 2026):** paper proof. Lean checks the coupling, the information argument and the reduction to two probability estimates, but not those estimates or the limit. The values for n ≤ 14 are certified in exact rational arithmetic. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no gap in the proof and asked only for wording changes. We worked from the published abstract and have not read the full article. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof. Lean checks the coupling, the information argument and the reduction to two probability estimates, but not those estimates or the limit. The values for n ≤ 14 are certified in exact rational arithmetic. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no gap in the proof and asked only for wording changes. We worked from the published abstract and have not read the full article. On our other machine, a fresh AI session that saw only the proof also found it sound. Its own exact program gave the same 14 values, and the Lean file was rebuilt there. **No human expert has reviewed it.**
 
 **Verdict — proved for the model described in the abstract, reading it as the standard game in which the player knows $n$. The abstract does not say this explicitly.** Yi-Shen Lin, [Optimal rules for the sequential selection of uniform spacings](https://www.tandfonline.com/doi/abs/10.1080/17442508.2020.1755286), *Stochastics* 93 (2021), 479–512, writes in the abstract
 
 > Moreover, we conjecture that the limiting optimal probability is the same as in the full-information best-choice problem.
 
-Break the unit interval at $n-1$ independent uniform points. The player knows $n$, observes each successive length exactly and must choose one on arrival without recall. Let $p_n$ be the largest probability of choosing the longest spacing and $v_n$ the corresponding value for $n$ independent uniforms. The first index wins a tie, which has probability zero. A player still active at the last observation must take it.
+Break the unit interval at $n-1$ independent uniform points, which gives $n$ spacings. The player knows $n$, observes each successive length exactly and must choose one on arrival without recall. Let $p_n$ be the largest probability of choosing the longest spacing and $v_n$ the corresponding value for $n$ independent uniforms. The first index wins a tie, which has probability zero. A player still active at the last observation must take it.
 
 For $n\ge2$ and $B=2\log n$, the result is
 $$

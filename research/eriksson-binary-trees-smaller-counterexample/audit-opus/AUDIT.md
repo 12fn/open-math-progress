@@ -19,7 +19,7 @@ One finding bears on presentation: **19 is not minimal.** A 13-vertex tree alrea
 * **Is this Eriksson's eq. (1)?** This is not verified by me, since I had no network. The cached arXiv abstract page (novelty/prepub-fields59/.audit/0401175) confirms only three points: every node is observed and binary, the same matrix is used on each edge, and Gröbner bases were computed up to 11 nodes.
 * **Indirect evidence that there is no root parameter.** I reran my degree-3 sweep with a fifth row recording the root label, which is the π_{u(root)} reading.
   * Under that reading, the 9-vertex fork (((L,L),(L,L)),L) already has disconnected degree-3 fibers. So do two of the six 11-vertex trees.
-  * Eriksson computed quadratic Gröbner bases for every tree up to 11 nodes and then conjectured the property in general. Under the root reading his own data would refute his conjecture at 9 nodes. The root reading is therefore essentially ruled out.
+  * Eriksson computed quadratic Gröbner bases for every tree up to 11 nodes and then conjectured the property in general. Under the root reading Eriksson's own data would refute the conjecture at 9 nodes. The root reading is therefore essentially ruled out.
   * Under the no-root reading, every tree up to 11 vertices passes the degree-3 test. That matches Eriksson's data and the base's positive results.
 * **The counterexample depends critically on this reading.** Under the root reading, A and B have root label 1 and Z has root label 0, so X_A^3 − X_B X_Z^2 is not even in the ideal. If the paper did have a root factor, the claimed binomials would be moot. The 19-vertex tree would still fail for other reasons, but that is not what the paper argues.
 
@@ -73,7 +73,7 @@ One finding bears on presentation: **19 is not minimal.** A 13-vertex tree alrea
 
 | # | Severity | Issue |
 |---|---|---|
-| 1 | Moderate (provenance) | The no-root-factor reading of eq. (1) is not checked against the PDF by me, and it is load-bearing: under a root factor the claimed binomials are not in the ideal. The indirect evidence strongly supports the no-root reading, since under a root factor Eriksson's own ≤11-node data would contradict his conjecture at 9 nodes. Someone with network access should confirm it before publication. |
+| 1 | Moderate (provenance) | The no-root-factor reading of eq. (1) is not checked against the PDF by me, and it is load-bearing: under a root factor the claimed binomials are not in the ideal. The indirect evidence strongly supports the no-root reading, since under a root factor Eriksson's own ≤11-node data would contradict the conjecture at 9 nodes. Someone with network access should confirm it before publication. |
 | 2 | Minor (provenance) | "Conjecture 1 = generated in degree 2" is not verified. The abstract also mentions a polytope-vertex-bound conjecture. Quote the exact statements of Conjectures 1 and 2 in README.md. |
 | 3 | Minor (presentation) | 19 is not minimal: a 13-vertex tree has an indispensable cubic. The writeup should not present 19 as the natural size. Consider leading with 13 or mentioning it, after a re-audit of the 13-vertex fiber in its own right (I cross-checked it in two codes). |
 | 4 | Info | Indispensability holds only after identifying equal columns. This is stated correctly in proof.md, but the brief's wording drops the qualifier. |

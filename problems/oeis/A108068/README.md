@@ -50,7 +50,7 @@ The global bound a(n) ≤ 6 is Kane’s still-open maximum conjecture; his limsu
 
 **Dead-end summary.**
 
-DEAD END: the target is exactly Kane's global maximum-six conjecture, Conjecture 1 in his 2005 paper https://cseweb.ucsd.edu/~dakane/Factorials.pdf . The proved limsup result does not supply the missing global upper bound.
+DEAD END: the target is exactly Kane's global maximum-six conjecture, Conjecture 1 in Kane's 2005 paper https://cseweb.ucsd.edu/~dakane/Factorials.pdf . The proved limsup result does not supply the missing global upper bound.
 
 The exact equivalence is proved in `greatest_iff_kane_global`: every unrestricted solution i!j!=n has i,j<=n, so the finite definition counts all ordered representations. The missing step is `∀ n, a n ≤ 6`.
 

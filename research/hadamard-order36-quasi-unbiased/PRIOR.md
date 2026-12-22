@@ -30,7 +30,7 @@ precedent.
 ## Closest constructions
 
 * [Tonchev, v1, Theorem 2.4 and proof](https://arxiv.org/pdf/2109.05514#page=7)
-  classifies Hadamards in the Pless symmetry code. In particular he
+  classifies Hadamards in the Pless symmetry code. In particular Tonchev
   reports 272 cliques of size 36 on 408 words oriented to have 15 plus
   signs, all giving equivalent Hadamard matrices. This is the source of
   the construction idea. The count of bases is prior work. The relevant

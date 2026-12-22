@@ -34,7 +34,7 @@ period family suffices for both questions.
   Games with Exponential Outcome Periods*](https://zenodo.org/records/24786705),
   [Theorem 1, §3.3](https://zenodo.org/records/24786705/files/exponential-periods.pdf),
   reports 670 moves with $\log_2 p=m/3+o(m)$ for the least eventual
-  period $p$ as the maximum $m$ increases in his family. I inspected
+  period $p$ as the maximum $m$ increases in that family. I inspected
   the December 3 PDF. The [version history](https://api.datacite.org/dois/10.5281/zenodo.24636177)
   includes an earlier November record. This is a stronger asymptotic
   rate in $m$ than the one obtained here.

@@ -29,8 +29,8 @@ any of this.
   on the factor recurrences. It says "detailed proofs have been prepared in particular by Lunnon
   and by Minsker"; Lunnon's are cited as unpublished notes (hanoi1/2.tex). The page is undated
   (references run to 2008) and carries editorial notes marking the section unfinished.
-  Our system in `proof.md` is the same as Lunnon's after renaming (his C, B, A, D are our
-  1, 2, 0, N; his order is left/middle/right = source/other/target): same 11 problems, same matrix.
+  Our system in `proof.md` is the same as Lunnon's after renaming (Lunnon's C, B, A, D are our
+  1, 2, 0, N; Lunnon's order is left/middle/right = source/other/target): same 11 problems, same matrix.
 - **R. Neale, "The Temple of Hanoi", Games Magazine 6(7) (Nov 1982), 70.** Origin of the puzzle
   according to Lunnon. Not read.
 

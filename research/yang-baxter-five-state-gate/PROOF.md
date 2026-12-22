@@ -65,7 +65,7 @@ For (3), the four blocks are unitary with the two mixed blocks mutually inverse.
 
 ### First force a common basis
 
-This step follows Pozsgay: Lemma E.9 for the partial traces, (E.18)–(E.20) for the splitting of both bases, and his comparison of the two bases through a flip.
+This step follows Pozsgay: Lemma E.9 for the partial traces, (E.18)–(E.20) for the splitting of both bases, and the comparison of the two bases there through a flip.
 
 For an involutive dual-unitary monomial matrix both partial traces are diagonal, by Pozsgay's Lemma E.9. Indeed, for support $(i,j)\mapsto(k,l)$, reshuffled unitarity makes $j\mapsto k$ bijective at fixed $i$ and $i\mapsto l$ bijective at fixed $j$. If $l=j$, involutivity and the latter injectivity imply $k=i$. The converse follows symmetrically. For each $i$ a unique $j$ satisfies $k=i$, and likewise on the other side. Thus only fixed pairs contribute, with phases $\pm1$ by involutivity. This argument uses no braid condition.
 

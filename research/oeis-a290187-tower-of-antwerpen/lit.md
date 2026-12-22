@@ -30,7 +30,7 @@
 - Minsker's 1991 paper itself (DOI 10.1016/0020-0190(91)90230-F): publisher and zbMATH pages returned 403.
   Only a search snippet of the abstract: three stacks (red, white, blue) of N rings; "An optimal algorithm
   for the problem is presented and its performance is analyzed." So Minsker's own statement, range of N,
-  and method of proof are unverified; whether his proof resembles ours is unknown.
+  and method of proof are unverified; whether that proof resembles ours is unknown.
 - Related Minsker papers, not read: Little Towers of Antwerpen (IPL 94 (2005) 197–201, two stacks);
   Cyclic Towers of Antwerpen (Discrete Appl. Math. 179 (2014) 44–53; one-directional moves; summary says
   two of its three variants have no proved optimum — a possible open target, unverified).
@@ -40,7 +40,7 @@
 - OEIS: no entry found for 22, 62, 150, 334, 710 and none mentioning "Antwerpen" (subagent search,
   2026-12-18). A290187 does not cite Wood, Minsker or the book.
 - cut-the-knot (Hanoi3c and Anderson's algorithm page, 2006): no citation of Wood/Minsker; Anderson says
-  of his algorithm "it will not be possible to prove that it solves the puzzle in the minimum number of
+  of the algorithm "it will not be possible to prove that it solves the puzzle in the minimum number of
   moves" and "it may not be optimal".
 
 ## Consequence

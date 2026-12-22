@@ -14,7 +14,7 @@ The D7 bound 213050.4 passed the integer checker on all normalized rows. Unweigh
 
 ## 02:57
 
-The integer rerun and all five mutations passed, including an off-by-one error in the first Rayleigh numerator. Bound now proved on paper and by the standalone programs. Lean has checked the general matrix and limit inequalities under stated hypotheses, the alphabet, the last integer comparison and the rational implications. Trying a direct kernel check of the entire two-slice comparison. Replaying vector search into a separate directory. Read the original paper, the relevant Lundow–Markström tables and the two Hernandez versions and screened his archive, the citation records, OEIS, MathOverflow and public AI catalogues. No comparable odd-period result found. OpenAlex reverse and the Xu dissertation PDF were unavailable. See PRIOR_WORK.md for the search record.
+The integer rerun and all five mutations passed, including an off-by-one error in the first Rayleigh numerator. Bound now proved on paper and by the standalone programs. Lean has checked the general matrix and limit inequalities under stated hypotheses, the alphabet, the last integer comparison and the rational implications. Trying a direct kernel check of the entire two-slice comparison. Replaying vector search into a separate directory. Read the original paper, the relevant Lundow–Markström tables and the two Hernandez versions and screened the Hernandez archive, the citation records, OEIS, MathOverflow and public AI catalogues. No comparable odd-period result found. OpenAlex reverse and the Xu dissertation PDF were unavailable. See PRIOR_WORK.md for the search record.
 
 ## Final verification
 

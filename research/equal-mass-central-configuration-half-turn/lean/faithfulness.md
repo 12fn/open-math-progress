@@ -20,7 +20,7 @@ new temporary build products under `lean/`. No project update is needed.
   of `field (q i - q j)` over all $j$ except $i$ equals `q i`. Thus the masses
   and gravitational constant are one and the actual acceleration is $-q_i$.
   This is Ferrario's $\widehat f(q)=\lambda q$ with $\alpha=-3$ and $\lambda=1$.
-  His potential gradient has the opposite sign. The scale is unrestricted in
+  The potential gradient there has the opposite sign. The scale is unrestricted in
   the existence question. Lean's convention for inversion at zero plays no
   role in this statement. Internally the zero self force can be included
   and `physical` removes it explicitly.

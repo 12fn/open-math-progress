@@ -1,10 +1,10 @@
 # Knight-free chessboards: two of Chatham's open problems, for every board size
 
-**In plain English.** Fill an m × n chessboard with as many pieces as possible, using no knights, so that no piece attacks another. Doug Chatham found the maximum number. He then asked how many different fillings reach it, how many of those use something other than pawns, and what the maximum becomes if all pawns must have the same colour. We give exact formulas for all three, for every board size. With one pawn colour the answer is simple: fill every other row, or every other column, whichever holds more. That part was already known when there are no rooks.
+**In plain English.** Fill an m × n chessboard with as many pieces as possible, using no knights, so that no piece attacks another. Doug Chatham found the maximum number. Chatham then asked how many different fillings reach it, how many of those use something other than pawns, and what the maximum becomes if all pawns must have the same colour. We give exact formulas for all three, for every board size. With one pawn colour the answer is simple: fill every other row, or every other column, whichever holds more. That part was already known when there are no rooks.
 
 > **Checking status (22 December 2026):** paper proofs written by an AI agent. **Not checked in Lean.** A blind AI referee found the proofs sound and confirmed the counts with its own programs on 812 boards. That referee was a separate session of the same AI model as the author. A second AI referee, from a different model family, worked without opening the first referee's report and wrote its own programs before opening ours. It found the mathematics sound, and its counts agree on 176 boards. **No human expert has reviewed it.**
 
-> **Prior-work audit (22 December 2026): partly known.** Chatham settled many sizes himself, and the one-colour maximum without rooks is a theorem of Jha and Klavžar. The remaining totals, the remaining non-pawn counts and the short extension to rooks were not found elsewhere. The search of citing papers is incomplete, because OpenAlex refused the queries.
+> **Prior-work audit (22 December 2026): partly known.** Chatham already settled many sizes, and the one-colour maximum without rooks is a theorem of Jha and Klavžar. The remaining totals, the remaining non-pawn counts and the short extension to rooks were not found elsewhere. The search of citing papers is incomplete, because OpenAlex refused the queries.
 
 **Source.** D. Chatham, "How many mutually non-attacking, non-knight pieces can we place on an m × n chessboard?", *Recreational Mathematics Magazine* 13(22) (2026) 21–30, [DOI 10.2478/rmm-2026-0002](https://doi.org/10.2478/rmm-2026-0002), §5, items 2 and 3. Our folder [chatham-full-capacity](../chatham-full-capacity/README.md) treats item 1, where knights are allowed.
 
@@ -56,7 +56,7 @@ For item 2, all of the following is [Chatham's](https://reference-global.com/dow
 - the totals for boards with 3, 4 or 6 rows and any odd number of columns from 3 up (Propositions 6–8);
 - two families of arrangements on seven rows (Proposition 9).
 
-Proposition 9 prints 8b + 4 pieces for width 2b + 1. Its constructions actually have 10b + 6, which agrees with his Proposition 4. We count at that capacity.
+Proposition 9 prints 8b + 4 pieces for width 2b + 1. Its constructions actually have 10b + 6, which agrees with Chatham's Proposition 4. We count at that capacity.
 
 For item 3, the maximum **without rooks** is known. Kings, queens and bishops can be replaced by pawns, and pawns of one colour are then an independent set in the direct product of two paths. That independence number is in P. K. Jha and S. Klavžar, "Independence in direct-product graphs", *Ars Combinatoria* 50 (1998) 53–63, Zbl 0963.05069. For G and H each a path or a cycle, they show α(G × H) = max{α(G)|H|, α(H)|G|}. This is Theorem 3.3 in the [authors' preprint](https://users.fmf.uni-lj.si/klavzar/preprints/JhaIndep.pdf). We used the preprint, not the journal version, so the number may differ there.
 

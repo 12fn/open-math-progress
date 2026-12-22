@@ -8,7 +8,7 @@ Date: 2026-12-18. Everything referred to here is in this folder.
 
     full(m,n) = kf(m,n) + [3 | m and n ≡ 2 (mod 4) and n ≥ 6] + [m = 3 and n ≡ 3 (mod 4)],
 
-where kf is Chatham's knight-free capacity (his Proposition 4): with T = ⌈2m/3⌉·n,
+where kf is Chatham's knight-free capacity (Proposition 4 there): with T = ⌈2m/3⌉·n,
 kf = T for n even; T+1 for n odd and m = 3; T + 2 − (m mod 3) for n odd and m > 3.
 (For m ≤ 2 trivially full(m,n) = mn.)
 
@@ -17,7 +17,7 @@ This is exactly the formula conjectured from an earlier CP-SAT sweep of 144 boar
 - **Goal (a):** full − kf ≤ 1 on every board with n ≥ 3 columns. Chatham's MiniZinc observation is true.
 - **Goal (b):** the exact formula holds for *all* m and n ≥ 3, not just for fixed m. The difference is 1 exactly on
   3a × (4b+2) boards (a, b ≥ 1) and on 3 × (4b+3) boards (b ≥ 0), and 0 otherwise.
-- Together with Chatham's own n = 2 statement (⌈3m/4⌉·2, in his Open problem 1 text) and the trivial n = 1 case, this
+- Together with Chatham's own n = 2 statement (⌈3m/4⌉·2, in the text of Open problem 1) and the trivial n = 1 case, this
   gives the full capacity of every rectangular board, which is the question left open in [Cha24].
 
 Status in one line: the lower bound is a human proof (explicit patterns, also machine-checked for 3 ≤ m,n ≤ 40);
@@ -57,7 +57,7 @@ here; W = white pawn, P = black pawn.
 
 - **Layer** (Chatham): rows ≡ 0 (mod 3) all W, rows ≡ 1 all P, rows ≡ 2 empty. Each W attacks the empty row above
   it (or off the board), each P the empty row below. Size tn.
-- **Loopy with roofs** (Chatham, n odd): as in his Section 2; sizes tn+1 for m ≡ 1 (mod 3) and tn+2 for 3 | m, m ≥ 6.
+- **Loopy with roofs** (Chatham, n odd): as in Chatham's Section 2; sizes tn+1 for m ≡ 1 (mod 3) and tn+2 for 3 | m, m ≥ 6.
 - **New: the knighted strip S(n)** on 3 rows, period 4 in the columns:
 
       row 0:  W . W .  W . W . …
@@ -172,7 +172,7 @@ force with real rooks confirms the true values.
   attacks are encoded, and they are tied to ground truth by the original-rules brute force and by the scout's CP-SAT
   data, but this is not review by a second party.
 - The human parts (Lemmas 1–4, the strip identity, the pattern legality arguments) have not been read by anyone else.
-- Chatham's lower-bound patterns and his n = 2 claim are cited, not re-proved (the patterns are re-checked by
+- Chatham's lower-bound patterns and n = 2 claim are cited, not re-proved (the patterns are re-checked by
   machine for m,n ≤ 40; the n = 2 claim is not checked at all here).
 - Novelty was checked only lightly (see §1).
 

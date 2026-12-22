@@ -60,7 +60,7 @@ and column of the cross product therefore has nine entries of magnitude
 
 [Tonchev, §2, especially Theorem 2.4](https://arxiv.org/pdf/2109.05514#page=7)
 suggests looking for disjoint orthogonal bases in the Pless symmetry
-code. We use the following construction independently of his classification.
+code. We use the following construction independently of that classification.
 Index an 18 by 18 matrix $P$ by $\infty,0,1,\ldots,16$.
 Use a zero diagonal, ones at off-diagonal positions involving infinity,
 and the quadratic character of the difference modulo 17 elsewhere.

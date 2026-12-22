@@ -26,7 +26,7 @@
 |---|---|---|
 | RESULT.md / proof.md, uniqueness wording | Minor | "Unique minimizing board up to isometry" is only within the diagonal (square-minus-square) L family. Non-diagonal L's (rectangle minus rectangle) are out of scope. The text says "specific to this tile and diagonal L model", which is fine, but any public statement should keep the qualifier. |
 | Lean scope | Minor (disclosed) | Lean certifies the construction and the 24 distinct tilings, not the exhaustion or the upper bound of 24. Exhaustion is computer-assisted (C++). It is now independently confirmed by my SAT run, but that is not proof-logged: I did not emit or check DRAT/LRAT. |
-| Source definition | Minor | I couldn't re-check Sicherman's page (no network). I'm relying on the shortlist's reading that "Diagonal Symmetry" means a symmetric board, not a symmetric tiling. The 264 = 47²−19² arithmetic supports that reading. If his family required symmetric tilings, the result would change: none of the 24 tilings is self-symmetric. |
+| Source definition | Minor | I couldn't re-check Sicherman's page (no network). I'm relying on the shortlist's reading that "Diagonal Symmetry" means a symmetric board, not a symmetric tiling. The 264 = 47²−19² arithmetic supports that reading. If Sicherman's family required symmetric tilings, the result would change: none of the 24 tilings is self-symmetric. |
 | Novelty | Not audited | Prior-work claims weren't checked (no network). |
 
 ## Rerun
