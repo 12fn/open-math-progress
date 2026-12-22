@@ -1,6 +1,6 @@
 # How many equilibria does a Kuramoto network with low-rank coupling have?
 
-> **Checking status (22 December 2026):** the counting formula is proved on paper for every size and rank, in two ways. The two values that differ from a published table also have exact lower bounds that a computer checks in integers, and the formula was compared with separate computations for up to ten oscillators. This was written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to credit and wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** the counting formula is proved on paper for every size and rank, in two ways. The two values that differ from a published table also have exact lower bounds that a computer checks in integers, and the formula was compared with separate computations for up to ten oscillators. This was written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to credit and wording, all applied. Re-checked on our other machine by a separate AI session (also Anthropic Claude): sound. It derived both proofs again, and its own path tracking found exactly 2060 and 11862 certified solutions in the two cases that differ from the table. It had no network access, so it did not compare the published table. **No human expert has reviewed it.**
 
 **The Kuramoto model describes oscillators that pull on each other, such as the generators of a power grid. We give an exact formula for its number of equilibria, over the complex numbers, when the table of coupling strengths has a given rank and is otherwise typical.** Coss, Hauenstein, Hong and Molzahn proved the case of rank one, computed the counts for ranks up to five and up to ten oscillators, and asked what happens in general. The formula agrees with 43 of their 45 computed numbers and is larger by 4 and by 2 in the other two.
 
@@ -14,7 +14,7 @@
 
 **Why power grids care.** In a simple model of a power grid without losses, the generators and loads take the place of the hands, and the equilibria are the possible steady states. With fixed voltages the equations are the same. Engineers would like to know all of them, because the unwanted ones help to show how large a disturbance the grid can survive. A program that searches for all solutions needs to know how many there are, or it cannot tell when it is finished.
 
-**Low rank.** The pulling strengths form a table with one row and one column per oscillator. In the simplest case every oscillator has one number, its strength, and the pull between two of them is the product of their numbers. That table has *rank one*. For rank $`r`$ every oscillator has $`r`$ numbers. The pull between two is found by multiplying matching numbers and adding the $`r`$ products. If $`r`$ is as large as $`n`$, any symmetric table is possible. So the rank measures how simple the table is.
+**Low rank.** The pulling strengths form a table with one row and one column per oscillator. In the simplest case every oscillator has one number, its strength, and the pull between two of them is the product of their numbers. That table has *rank one*. For rank $`r`$ every oscillator has $`r`$ numbers. The pull between two is found by multiplying matching numbers and adding the $`r`$ products, some of them with a minus sign. If $`r`$ is as large as $`n`$, any symmetric table is possible. So the rank measures how simple the table is.
 
 **What is counted.** The balance equations can be written as polynomial equations. Such equations have a fixed number of solutions for typical data if complex numbers are allowed. We count these. The arrangements with real angles are among them, so for typical data the count is an upper limit for the real ones. It does not say how many are real.
 
@@ -84,7 +84,7 @@ C(n,r)\sim\frac{2^n\,n^{2r-2}}{4^{r-1}((r-1)!)^2}.
 
 ## The two table entries
 
-The formula agrees with 43 of the 45 numerically computed entries in [Table 2](https://arxiv.org/pdf/1705.06568v2#page=20) of Coss et al. For the other two it gives slightly larger values. The differences are 4 in 2060 and 2 in 11862, and they do not affect any theorem or stated pattern in that paper. The lower bounds below come from explicit integer witnesses and §§1–3 of [proof.md](proof.md). They do not use the counting formula.
+The formula agrees with 43 of the 45 numerically computed entries in [Table 2](https://arxiv.org/pdf/1705.06568v2#page=20) of Coss et al. For the other two it gives slightly larger values. The differences are 4 in 2060 and 2 in 11862, and they do not affect any theorem or stated pattern in that paper. The other 43 entries are all confirmed. The lower bounds below come from explicit integer witnesses and §§1–3 of [proof.md](proof.md). They do not use the counting formula.
 
 | $`(n,r)`$ | Table 2 | Exact lower bound | Proved count |
 |---|---:|---:|---:|
