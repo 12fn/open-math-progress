@@ -1,0 +1,10 @@
+p 3 |D| 4 order G 12 coordinate characters distinct True every nonzero word generates D (C maximal) True min weight 2
+p 5 |D| 16 order G 80 coordinate characters distinct True every nonzero word generates D (C maximal) True min weight 2
+p 7 |D| 8 order G 56 coordinate characters distinct True every nonzero word generates D (C maximal) True min weight 4
+p 7 |D| 8 order G 56 coordinate characters distinct True every nonzero word generates D (C maximal) True min weight 4
+p 11 |D| 1024 order G 11264 coordinate characters distinct True every nonzero word generates D (C maximal) True min weight 2
+dim W 1260
+H-orbits on 4-,3-subsets 5 3
+|H| 7962624 7962624
+H + outside element = S16 in all samples: True
+eigenvalue multiplicities C(16,j)-C(16,j-1): [1, 15, 104, 440, 1260]

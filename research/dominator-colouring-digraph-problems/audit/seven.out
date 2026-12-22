@@ -1,0 +1,6 @@
+n=2 connected 1 mingap 0 want 0 hosts 1 viol(3) 0
+n=3 connected 4 mingap 0 want 0 hosts 4 viol(3) 0
+n=4 connected 38 mingap 1 want 1 hosts 3 viol(3) 0
+n=5 connected 728 mingap 1 want 1 hosts 10 viol(3) 0
+n=6 connected 26704 mingap 1 want 1 hosts 9775 viol(3) 0
+n=7 connected 1866256 mingap 2 want 2 hosts 35 viol(3) 0

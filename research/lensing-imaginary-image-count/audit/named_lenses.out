@@ -1,0 +1,34 @@
+psi checks (1.0 + 0.0j) (1.0 + 0.0j) (4.0 - 7.856661373903250937e-52j) ['(0.593327127008 + 0.0j)', '(0.773669483646 + 0.0j)', '(0.748066894193 - 6.26429228928e-53j)', '(0.680507945858 - 3.34095588762e-52j)'] 0.593327127008 0.773669483646 0.748066894193 0.680507945858
+R k=1 | claim 2 | 0.5:2(rule 2) 3:2 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+G k=1 | claim 4 | 0.5:2(rule 4) 3:4 10:4 30:4 1e2:4 1e3:4 1e5:4 1e8:4 1e12:4
+R k=-1 | claim 2 | 0.5:1(rule 2) 3:2 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+G k=-1 | claim 4 | 0.5:2(rule 4) 3:2(rule 4) 10:4 30:4 1e2:4 1e3:4 1e5:4 1e8:4 1e12:4
+R k=5 | claim 2 | 0.5:2(rule 2) 3:1 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+G k=5 | claim 4 | 0.5:2(rule 4) 3:2(rule 4) 10:3(rule 4) 30:4 1e2:4 1e3:4 1e5:4 1e8:4 1e12:4
+R k=-5 | claim 2 | 0.5:0(rule 1 unclustered) 3:1(rule 2) 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+G k=-5 | claim 4 | 0.5:0(rule 3 unclustered) 3:1(rule 4) 10:3(rule 4) 30:4 1e2:4 1e3:4 1e5:4 1e8:4 1e12:4
+R k=0.2 | claim 2 | 0.5:0(rule 2) 3:2 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+G k=0.2 | claim 4 | 0.5:1(rule 4) 3:4 10:4 30:4 1e2:4 1e3:4 1e5:4 1e8:4 1e12:4
+R k=-0.2 | claim 2 | 0.5:1(rule 2) 3:2 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+G k=-0.2 | claim 4 | 0.5:0(rule 4) 3:4 10:4 30:4 1e2:4 1e3:4 1e5:4 1e8:4 1e12:4
+R k=30 | claim 2 | 0.5:2(rule 2) 3:2(rule 2) 10:1 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+G k=30 | claim 4 | 0.5:2(rule 4) 3:2(rule 4) 10:1(rule 3 unclustered) 30:2(rule 4) 1e2:4 1e3:4 1e5:4 1e8:4 1e12:4
+R k=-30 | claim 2 | 0.5:0(rule 1 unclustered) 3:0(rule 1 unclustered) 10:1 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+G k=-30 | claim 4 | 0.5:0(rule 3 unclustered) 3:0(rule 3 unclustered) 10:1(rule 3 unclustered) 30:2(rule 4) 1e2:4 1e3:4 1e5:4 1e8:4 1e12:4
+4/((1+z2)(4+z2)) k=1 | claim 2 | 0.5:2(rule 4) 3:3 10:3 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+4/((1+z2)(4+z2)) k=-1 | claim 2 | 0.5:1(rule 2) 3:3 10:3 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+4/((1+z2)(4+z2)) k=10 | claim 2 | 0.5:2(rule 4) 3:2(rule 3 unclustered) 10:2(rule 3 unclustered) 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+4/((1+z2)(4+z2)) k=-10 | claim 2 | 0.5:ERR ValueError('min() iterable argument is empty') 3:ERR ValueError('min() iterable argument is empty') 10:2(rule 4 unclustered) 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+b=4 | claim 4 | 0.5:2(rule 3) 3:4 10:4 30:4 1e2:4 1e3:4 1e5:4 1e8:4 1e12:4
+b=2 k=1 | claim 3 | 0.5:2(rule 4) 3:3 10:3 30:3 1e2:3 1e3:3 1e5:3 1e8:3 1e12:3
+b=2 k=-1 | claim None | 0.5:1(rule 3) 3:2(rule 3) 10:3 30:3 1e2:3 1e3:3 1e5:3 1e8:3 1e12:3
+-2z/(1+z2) | claim 2 | 0.5:1(rule 2) 3:2 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+-2z/(1+z2) k=-1 | claim 2 | 0.5:1(rule 2) 3:2 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+dbl (1-z+z2)/U2 k=1 | claim 3 | 0.5:2(rule 3) 3:3 10:3 30:3 1e2:3 1e3:3 1e5:3 1e8:3 1e12:3
+1/U2 k=1 | claim 2 | 0.5:2(rule 3) 3:3 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+4/(U2V) k=1 | claim 2 | 0.5:2(rule 5 unclustered) 3:4 10:3 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+1/U3 k=1 | claim 3 | 0.5:2(rule 3) 3:3 10:3 30:3 1e2:3 1e3:3 1e5:3 1e8:3 1e12:3
+dbl (1-z+z2)/U2 k=-1 | claim None | 0.5:1(rule 3) 3:3 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+1/U2 k=-1 | claim None | 0.5:0(rule 2 unclustered) 3:2 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+4/(U2V) k=-1 | claim None | 0.5:0(rule 4 unclustered) 3:2 10:2 30:2 1e2:2 1e3:2 1e5:2 1e8:2 1e12:2
+1/U3 k=-1 | claim None | 0.5:0(rule 3 unclustered) 3:2 10:3 30:3 1e2:3 1e3:3 1e5:3 1e8:3 1e12:3

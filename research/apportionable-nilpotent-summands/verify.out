@@ -1,0 +1,26 @@
+Exact Jordan comparisons passed: 1069
+already nilpotent 49
+defective nonzero 10
+long block 4
+partition sweep 96
+random multiblock 100
+random n=1 108
+random n=2 108
+random n=3 108
+random n=4 108
+random n=5 108
+random n=6 108
+random n=7 108
+semisimple repeated 10
+zero 40
+zero multiblock 4
+defective nonzero eigenvalue 111
+invertible 630
+maximum output order 31
+multiple appended blocks 191
+old zero chain of length >= 2 159
+repeated nonzero eigenvalue 121
+singular 439
+Extra scalar formula checks passed: 12
+Example: old J4(0), adjoining J3(0), J4(0): (3, 4, 4)
+Example: old J2(1) + [0], adjoining J5(0): ((1, 5), (((1, 0), (2,)),), ((1, 0),))

@@ -1,0 +1,10 @@
+3/8 shift: left 0.3750546875 right 0.3749453125
+vertical split / t^3 (claim 2): 2.000000002
+c_p^2 1.333333326 claim 1.333333333
+c_p^2 0.6666666841 claim 0.6666666667
+1/U^2: Re(top right)-Re(bottom right) over t^2: 0.54555625 predicted 2*(1/4)*Im(u)/|u|^2 = 0.54556182
+3/8 shift: left 0.3750005469 right 0.3749994531
+vertical split / t^3 (claim 2): 2.0
+c_p^2 1.333333333 claim 1.333333333
+c_p^2 0.6666666667 claim 0.6666666667
+1/U^2: Re(top right)-Re(bottom right) over t^2: 0.54556181 predicted 2*(1/4)*Im(u)/|u|^2 = 0.54556182

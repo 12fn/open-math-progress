@@ -1,0 +1,9 @@
+small example (1, 1, 5, 4, 5, 2)
+  leading determinants [1, 1, 1, 1, 2]
+  after the multiplier V1 [1, 1, -1, -5] , after V5 [1, 1, -1, -15]
+  (ab-pc)(cd-be) = 10  a^2 d^2 = 25
+Kudra, arXiv:2605.07628, section 7, Example 1 (100, 230, 80, 164, 8, 16)
+  leading determinants [230, 2000, 272800, 6400, 102400]
+  after the multiplier V1 [230, 2000, -95200, -377600] , after V5 [230, 2000, -95200, -3321600]
+  (ab-pc)(cd-be) = 64000  a^2 d^2 = 3385600
+all checks passed

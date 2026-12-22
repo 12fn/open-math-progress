@@ -1,0 +1,40 @@
+=== kappa -1 alpha 2.0
+beta 1.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 1 | (-0.302178 - 0.483421j) h=-0.2736 HITS x=-0.3167857 ; (0.131138 - 1.50844j) h=-1.538 misses
+beta 2.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 1 | (-0.26521 - 0.622121j) h=-0.8361 HITS x=-0.2979704 ; (0.196309 - 1.41666j) h=-3.001 misses
+beta 3.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.236802 - 0.69126j) h=-1.496 HITS x=-0.2809376 ; (0.208241 - 1.33962j) h=-4.377 HITS x=1.150038
+beta 5.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.198309 - 0.763315j) h=-2.959 HITS x=-0.2538821 ; (0.190974 - 1.25164j) h=-6.957 HITS x=0.735948
+beta 10.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.149013 - 0.835847j) h=-6.989 HITS x=-0.2112777 ; (0.148034 - 1.16836j) h=-12.97 HITS x=0.4529657
+beta 30.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.0895486 - 0.90729j) h=-24.62 HITS x=-0.1446865 ; (0.0895116 - 1.09319j) h=-35.37 HITS x=0.2269295
+beta 100.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.049717 - 0.949743j) h=-90.05 HITS x=-0.08810196 ; (0.049716 - 1.0503j) h=-109.9 HITS x=0.113002
+=== kappa -0.25 alpha 0.5
+beta 1.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 1 | (-0.140924 - 0.733223j) h=-0.6489 HITS x=-0.06883498 ; (0.0853019 - 1.26766j) h=-1.293 misses
+beta 2.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.131296 - 0.806582j) h=-1.424 HITS x=-0.1022595 ; (0.112119 - 1.20693j) h=-2.529 HITS x=0.9839309
+beta 3.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.118595 - 0.843264j) h=-2.25 HITS x=-0.1096408 ; (0.111191 - 1.16613j) h=-3.714 HITS x=0.6130035
+beta 5.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.0996794 - 0.880809j) h=-3.979 HITS x=-0.1091672 ; (0.0978342 - 1.12345j) h=-5.998 HITS x=0.3945635
+beta 10.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.0748106 - 0.917788j) h=-8.492 HITS x=-0.09741613 ; (0.0745656 - 1.08338j) h=-11.5 HITS x=0.2367551
+beta 30.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.044844 - 0.95366j) h=-27.31 HITS x=-0.06990944 ; (0.0448347 - 1.04647j) h=-32.69 HITS x=0.1159017
+beta 100.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (-0.0248702 - 0.974878j) h=-95.03 HITS x=-0.0433787 ; (0.02487 - 1.02513j) h=-105.0 HITS x=0.05714172
+=== kappa 1 alpha -2.0
+beta 1.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 1 | (0.759868 + 0.92822j) h=-0.3408 misses ; (-0.461516 - 1.22887j) h=-2.621 HITS x=-0.5930332
+beta 2.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (0.466997 - 0.674244j) h=-0.3907 HITS x=0.7083909 ; (-0.366836 - 1.23186j) h=-3.854 HITS x=-0.5362612
+beta 3.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (0.337946 - 0.729089j) h=-1.095 HITS x=0.5260802 ; (-0.306237 - 1.21991j) h=-5.08 HITS x=-0.4876683
+beta 5.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (0.24413 - 0.786707j) h=-2.618 HITS x=0.4019305 ; (-0.236671 - 1.19257j) h=-7.492 HITS x=-0.4151745
+beta 10.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (0.165042 - 0.846366j) h=-6.725 HITS x=0.289364 ; (-0.164061 - 1.14813j) h=-13.33 HITS x=-0.3140386
+beta 30.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (0.0926084 - 0.909757j) h=-24.45 HITS x=0.173056 ; (-0.0925714 - 1.08962j) h=-35.57 HITS x=-0.1865713
+beta 100.0 real 1 h>0 saddles 2 h<0 saddles 2 CONTRIBUTING 2 | (0.0502179 - 0.950192j) h=-89.96 HITS x=0.09720398 ; (-0.0502169 - 1.04975j) h=-110.0 HITS x=-0.1019089
+--- change points
+kappa -1 (effective,real) from beta: [('start 0.2', (0, 3)), ('0.206751', (1, 1)), ('2.16999', (2, 1))]
+kappa -0.25 (effective,real) from beta: [('start 0.2', (1, 1)), ('1.66397', (2, 1))]
+kappa -0.5 (effective,real) from beta: [('start 0.2', (1, 1)), ('1.88743', (2, 1))]
+kappa 1 (effective,real) from beta: [('start 0.2', (2, 1)), ('0.983526', (1, 1)), ('1.61921', (2, 1))]
+--- integral check
+kappa -1 beta 2.0 |E| 2.0284 residuals [('real', '0.301'), ('real+c0', '1.9e-13'), ('real+c1', '0.266'), ('real+c0+c1', '0.0384')] thimble ends real [['inf+', '-i']] complex [['-i', 'inf-'], ['-i', 'inf-']]
+kappa -1 beta 3.0 |E| 2.56815 residuals [('real', '0.132'), ('real+c0', '0.00817'), ('real+c1', '0.124'), ('real+c0+c1', '1.43e-16')] thimble ends real [['inf+', 'inf-']] complex [['-i', 'inf-'], ['inf-', '-i']]
+kappa -1 beta 5.0 |E| 2.49396 residuals [('real', '0.021'), ('real+c0', '0.00045'), ('real+c1', '0.0207'), ('real+c0+c1', '1.38e-16')] thimble ends real [['inf+', 'inf-']] complex [['-i', 'inf-'], ['inf-', '-i']]
+kappa -0.25 beta 1.0 |E| 2.55193 residuals [('real', '0.365'), ('real+c0', '1.42e-16'), ('real+c1', '0.271'), ('real+c0+c1', '0.206')] thimble ends real [['inf+', '-i']] complex [['-i', 'inf-'], ['-i', 'inf-']]
+kappa -0.25 beta 2.0 |E| 2.39021 residuals [('real', '0.0999'), ('real+c0', '0.0492'), ('real+c1', '0.1'), ('real+c0+c1', '1.32e-16')] thimble ends real [['inf+', 'inf-']] complex [['-i', 'inf-'], ['-i', 'inf-']]
+kappa -0.25 beta 3.0 |E| 2.50401 residuals [('real', '0.0369'), ('real+c0', '0.0123'), ('real+c1', '0.0361'), ('real+c0+c1', '1.39e-16')] thimble ends real [['inf+', 'inf-']] complex [['-i', 'inf-'], ['inf-', '-i']]
+kappa -0.25 beta 5.0 |E| 2.50829 residuals [('real', '0.00504'), ('real+c0', '0.000888'), ('real+c1', '0.00506'), ('real+c0+c1', '1.39e-16')] thimble ends real [['inf+', 'inf-']] complex [['-i', 'inf-'], ['inf-', '-i']]
+kappa 1 beta 1.0 |E| 2.19787 residuals [('real', '0.0673'), ('real+c0', '0.00708'), ('real+c1', '1.05'), ('real+c0+c1', '1.04')] thimble ends real [['inf+', '-i']] complex [['-i', 'inf-'], ['inf+', '+i']]
+kappa 1 beta 3.0 |E| 2.71176 residuals [('real', '0.206'), ('real+c0', '0.206'), ('real+c1', '0.00378'), ('real+c0+c1', '1.51e-16')] thimble ends real [['inf+', 'inf-']] complex [['-i', 'inf-'], ['inf-', '-i']]
+kappa 1 beta 5.0 |E| 2.50241 residuals [('real', '0.0312'), ('real+c0', '0.0309'), ('real+c1', '0.00025'), ('real+c0+c1', '1.39e-16')] thimble ends real [['inf+', 'inf-']] complex [['-i', 'inf-'], ['inf-', '-i']]

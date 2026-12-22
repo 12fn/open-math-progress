@@ -1,0 +1,25 @@
+inertial 5-body, position error after 2 revolutions 5.180023077144824e-13
+primaries own eigenvalues / omega, max Re 0.19075560426131244 
+ [-0.1908+0.j     -0.    -1.j     -0.    +1.j     -0.    -0.9896j
+ -0.    +0.9896j -0.    -0.j     -0.    +0.j      0.    -1.0122j
+  0.    +1.0122j  0.    -0.1347j  0.    +0.1347j  0.    -1.j
+  0.    +1.j      0.    -1.j      0.    +1.j      0.1908+0.j    ]
+N tau=2000 max displacement from start 1.4e-4: 0.004343668674600947
+P tau=2000 max displacement from start 1.4e-4: 0.009176025490022598
+Phi1c(-6) at (0.1,1.006) -2.308557519751443  at (0.1,1.09), y=-2 -1.2213644434855029
+P a=.1 t=0.0016 b=1.00600 m=130.725 y=-5.1027 stable True
+P a=.1 t=0.0050 b=1.00812 m=42.154 y=-3.5352 stable True
+P a=.1 t=0.0100 b=1.01126 m=21.033 y=-2.8419 stable True
+P a=.1 t=0.0150 b=1.01439 m=13.992 y=-2.5110 stable True
+P a=.1 t=0.0200 b=1.01753 m=10.471 y=-2.3050 stable True
+P a=.1 t=0.0220 b=1.01878 m=9.511 y=-2.2416 stable True
+P a=.1 t=0.0235 b=1.01972 m=8.897 y=-2.1991 stable True
+P a=.1 t=0.0240 b=1.02004 m=8.710 y=-2.1857 stable False
+N my stable -> theirs stable/excl/undec [3997, 0, 3]
+N their stable -> mine stable/excl/undec [4000, 0, 0]
+N my stable boxes beyond t=.04: 0 []
+N undecided boxes of mine inside common strip 0 ; inside own strip 0 ; my non-excluded beyond exclusion 3
+P my stable -> theirs stable/excl/undec [3965, 0, 35]
+P their stable -> mine stable/excl/undec [3998, 0, 2]
+P my stable boxes beyond t=.04: 0 []
+P undecided boxes of mine inside common strip 0 ; inside own strip 0 ; my non-excluded beyond exclusion 0

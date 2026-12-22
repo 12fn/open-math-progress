@@ -1,0 +1,18 @@
+Columns after label: ordinary, extended normal EV, scoring EV
+four edges 3/4 0 0
+ordinary Left / Right ['0', '1/2'] ['1', '3/2']
+matrix 0 [['0', '0'], ['0', '1']]
+matrix 1 [['0', '0'], ['0', '1']]
+edges, trees, [above 2/3, among those EVn<1, EVn<=0, EVs<=0] 0 1 [0, 0, 0, 0]
+edges, trees, [above 2/3, among those EVn<1, EVn<=0, EVs<=0] 1 2 [1, 0, 0, 0]
+edges, trees, [above 2/3, among those EVn<1, EVn<=0, EVs<=0] 2 7 [2, 0, 0, 0]
+edges, trees, [above 2/3, among those EVn<1, EVn<=0, EVs<=0] 3 26 [10, 0, 0, 0]
+edges, trees, [above 2/3, among those EVn<1, EVn<=0, EVs<=0] 4 107 [37, 2, 1, 1]
+fixed-value family j=0..5 OK
+combs k=1..7 OK
+single trunk k=8 r=1 4 40319/40320 332/105
+ground fan k=2 r=0 1 1/2 1/2
+ground fan k=4 r=1 1 1/3 1/3
+ground fan k=16 r=7 1 6218551/1722040320 -491/45045
+ground fan k=18 r=8 1 -72426404861/3161666027520 -61739/1531530
+cached ordinary / simultaneous trees: 2607 939

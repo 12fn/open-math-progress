@@ -1,0 +1,7 @@
+H= [[1, 4, 2, 0, 0], [1, 5, 5, 0, 0], [0, 1, 4, 2, 0], [0, 1, 5, 5, 0], [0, 0, 1, 4, 2]] lead dets [1, 1, 1, 1, 2] H TN True
+V1,V5 TN True True dets -1 -5 -15
+roots [-0.02636089+1.88394859j -0.02636089-1.88394859j -0.23406243+1.05877844j
+ -0.23406243-1.05877844j -0.47915335+0.j        ]
+0/1 TN 4x4: 2011
+census stable 1364 fail 594 fail3 37 (of which block4 ok: 0 ) equality 42
+(predicted in core, passes all 0/1 TN, passes random TN+V1,V5): {(True, True, True): 84, (False, False, False): 16, (True, None, True): 258, (False, None, False): 42}

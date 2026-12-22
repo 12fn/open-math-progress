@@ -1,0 +1,19 @@
+5 1 {'grid': 18, 'odd rows, shifted': 18}
+    None
+5 2 {'grid': 72, 'odd rows, shifted': 174, 'mixed': 64, 'case A total': 40, 'case A with a failing permitted hole (leftmost-gap pawns)': 8}
+    (5, [(1, 1), (1, 3), (2, 5), (3, 1), (3, 3), (5, 2), (5, 5)], [(1, 2), (2, 1), (2, 2), (2, 3), (2, 4), (3, 2), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (5, 3)], 'hole', (4, 3), [((2, 5), (5, 2))])
+7 1 {'grid': 32, 'odd rows, shifted': 48}
+    None
+7 2 {'grid': 240, 'odd rows, shifted': 1080, 'mixed': 640, 'case A total': 216, 'case A with a failing permitted hole (leftmost-gap pawns)': 24}
+    (7, [(1, 1), (1, 3), (1, 5), (2, 7), (3, 1), (3, 3), (3, 5), (5, 1), (5, 4), (5, 7), (7, 1), (7, 3), (7, 5), (7, 7)], [(1, 2), (1, 4), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (3, 2), (3, 4), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 2), (5, 5), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (6, 7), (7, 2), (7, 4), (7, 6)], 'hole', (4, 5), [((2, 7), (5, 4))])
+9 1 {'grid': 50, 'odd rows, shifted': 100}
+    None
+9 2 {'grid': 600, 'odd rows, shifted': 4250, 'mixed': 3200, 'case A total': 672, 'case A with a failing permitted hole (leftmost-gap pawns)': 48}
+    (9, [(1, 1), (1, 3), (1, 5), (1, 7), (2, 9), (3, 1), (3, 3), (3, 5), (3, 7), (5, 1), (5, 3), (5, 6), (5, 9), (7, 1), (7, 3), (7, 5), (7, 7), (7, 9), (9, 1), (9, 3), (9, 5), (9, 7), (9, 9)], [(1, 2), (1, 4), (1, 6), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (3, 2), (3, 4), (3, 6), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (4, 8), (4, 9), (5, 2), (5, 4), (5, 7), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (6, 7), (6, 8), (6, 9), (7, 2), (7, 4), (7, 6), (7, 8), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (8, 6), (8, 7), (8, 8), (8, 9), (9, 2), (9, 4), (9, 6), (9, 8)], 'hole', (4, 7), [((2, 9), (5, 6))])
+even k-row construction k=3: 256 placements ok
+even k-row construction k=4: 3125 placements ok
+even k-row construction k=5: 5662 placements ok
+sweep bound n=3: 34 placements ok
+sweep bound n=4: 313 placements ok
+sweep bound n=5: 6426 placements ok
+sweep bound n=6: 4019 placements ok

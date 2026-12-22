@@ -1,0 +1,28 @@
+paths n, minimum, directed
+4 3 4
+5 3 5
+6 3 6
+7 4 7
+8 4 8
+9 4 9
+10 5 10
+cycles n, minimum, directed
+3 3 3
+4 2 4
+5 3 5
+6 3 6
+7 4 7
+8 4 8
+9 5 9
+10 5 10
+worked example n, minimum, directed spine
+7 4 6
+worked example passed
+all orientations via properness: order, edges, minimum, cheaper assignments
+8 14 4 6561
+9 16 3 512
+8 15 2 1
+9 20 2 1
+10 25 2 1
+11 30 2 1
+all checks passed

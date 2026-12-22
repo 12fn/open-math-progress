@@ -1,0 +1,33 @@
+R k=1 | last event going down from 1e12: [('Re v order change at beta~', '1.508')] | min gap@1e12 2.0e-6 exponent in eps 0.5
+G k=1 | last event going down from 1e12: [('Re v order change at beta~', '3.7943')] | min gap@1e12 6.017e-7 exponent in eps 0.5
+R k=-1 | last event going down from 1e12: [('Re v order change at beta~', '2.1315')] | min gap@1e12 2.0e-6 exponent in eps 0.5
+G k=-1 | last event going down from 1e12: [('Re v order change at beta~', '3.381')] | min gap@1e12 6.017e-7 exponent in eps 0.5
+R k=5 | last event going down from 1e12: [('caustic/real-count change at beta~', '3.7943')] | min gap@1e12 4.472e-6 exponent in eps 0.5
+G k=5 | last event going down from 1e12: [('Re v order change at beta~', '10.714')] | min gap@1e12 1.346e-6 exponent in eps 0.5
+R k=-5 | last event going down from 1e12: [('Re v order change at beta~', '3.0127')] | min gap@1e12 4.472e-6 exponent in eps 0.5
+G k=-5 | last event going down from 1e12: [('Re v order change at beta~', '13.494')] | min gap@1e12 1.346e-6 exponent in eps 0.5
+R k=0.2 | last event going down from 1e12: [('Re v order change at beta~', '1.1973')] | min gap@1e12 8.944e-7 exponent in eps 0.5
+G k=0.2 | last event going down from 1e12: [('Re v order change at beta~', '4.2582')] | min gap@1e12 2.691e-7 exponent in eps 0.5
+R k=-0.2 | last event going down from 1e12: [('Re v order change at beta~', '1.508')] | min gap@1e12 8.944e-7 exponent in eps 0.5
+G k=-0.2 | last event going down from 1e12: [('Re v order change at beta~', '2.6845')] | min gap@1e12 2.691e-7 exponent in eps 0.5
+R k=30 | last event going down from 1e12: [('caustic/real-count change at beta~', '19.073')] | min gap@1e12 1.095e-5 exponent in eps 0.5
+G k=30 | last event going down from 1e12: [('Re v order change at beta~', '67.83')] | min gap@1e12 3.296e-6 exponent in eps 0.5
+R k=-30 | last event going down from 1e12: [('caustic/real-count change at beta~', '16.995')] | min gap@1e12 1.095e-5 exponent in eps 0.5
+G k=-30 | last event going down from 1e12: [('Re v order change at beta~', '76.123')] | min gap@1e12 3.296e-6 exponent in eps 0.5
+4/((1+z2)(4+z2)) k=1 | last event going down from 1e12: [('Re v order change at beta~', '16.995')] | min gap@1e12 3.382e-7 exponent in eps 0.49997
+4/((1+z2)(4+z2)) k=-1 | last event going down from 1e12: [('Re v order change at beta~', '21.405')] | min gap@1e12 3.382e-7 exponent in eps 0.49994
+4/((1+z2)(4+z2)) k=10 | last event going down from 1e12: [('Re v order change at beta~', '19.073')] | min gap@1e12 1.069e-6 exponent in eps 0.49997
+4/((1+z2)(4+z2)) k=-10 | last event going down from 1e12: [('Re v order change at beta~', '21.405')] | min gap@1e12 1.069e-6 exponent in eps 0.49994
+b=4 | last event going down from 1e12: [('Re v order change at beta~', '2.1315')] | min gap@1e12 4.142e-7 exponent in eps 0.5
+b=2 k=1 | last event going down from 1e12: [('Re v order change at beta~', '1.8993')] | min gap@1e12 3.75e-13 exponent in eps 0.99998
+b=2 k=-1 | last event going down from 1e12: [('Re v order change at beta~', '3.0127')] | min gap@1e12 2.625e-12 exponent in eps 1.0
+-2z/(1+z2) | last event going down from 1e12: [('caustic/real-count change at beta~', '1.8993')] | min gap@1e12 2.0e-18 exponent in eps 1.5
+-2z/(1+z2) k=-1 | last event going down from 1e12: [('Re v order change at beta~', '2.1315')] | min gap@1e12 4.0e-6 exponent in eps 0.5
+dbl (1-z+z2)/U2 k=1 | last event going down from 1e12: [('Re v order change at beta~', '1.8993')] | min gap@1e12 0.0001031 exponent in eps 0.33313
+1/U2 k=1 | last event going down from 1e12: [('Re v order change at beta~', '3.381')] | min gap@1e12 5.456e-9 exponent in eps 0.66667
+4/(U2V) k=1 | last event going down from 1e12: [('Re v order change at beta~', '16.995')] | min gap@1e12 2.203e-9 exponent in eps 0.66666
+1/U3 k=1 | last event going down from 1e12: [('Re v order change at beta~', '1.8993')] | min gap@1e12 0.0005642 exponent in eps 0.24924
+dbl (1-z+z2)/U2 k=-1 | last event going down from 1e12: [('Re v order change at beta~', '3.381')] | min gap@1e12 0.0001031 exponent in eps 0.33313
+1/U2 k=-1 | last event going down from 1e12: [('Re v order change at beta~', '2.1315')] | min gap@1e12 5.456e-9 exponent in eps 0.66667
+4/(U2V) k=-1 | last event going down from 1e12: [('Re v order change at beta~', '2.6845')] | min gap@1e12 2.203e-9 exponent in eps 0.66667
+1/U3 k=-1 | last event going down from 1e12: [('Re v order change at beta~', '5.363')] | min gap@1e12 0.0005642 exponent in eps 0.24924

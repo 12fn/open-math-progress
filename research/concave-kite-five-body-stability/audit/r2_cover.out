@@ -1,0 +1,8 @@
+N stable 21661 excl 30882 undec 41070
+total area [1.341187509,1.341259714]
+stable area >= 0.006729319, <= 0.006911605 (stable+undecided)
+fraction [0.50172%, 0.51533%]
+P stable 39985 excl 50037 undec 77212
+total area [1.341187509,1.341259714]
+stable area >= 0.023371433, <= 0.024019248 (stable+undecided)
+fraction [1.74250%, 1.79089%]

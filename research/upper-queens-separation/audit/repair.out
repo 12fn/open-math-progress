@@ -1,0 +1,4 @@
+5 cases 48 repair always works; unrepaired choice fails 8
+7 cases 312 repair always works; unrepaired choice fails 32
+9 cases 1056 repair always works; unrepaired choice fails 72
+11 cases 2640 repair always works; unrepaired choice fails 128

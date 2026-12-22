@@ -1,0 +1,13 @@
+example ((0, 1), (1, 2), (1, 3), (4, 3)) cost 3 reversed 4
+same example if a vertex could use its own singleton class: 3 reversed 3
+path ((1, 0), (1, 2), (3, 2), (3, 4), (4, 5)) under that convention 3 reversed 4
+path ((0, 1), (2, 1)) if sinks must see a class too 2 reversed 3
+order, tree shapes, orientations, orientations whose cost changes, the same under the other convention
+1 1 1 0 0
+2 1 2 0 0
+3 1 4 0 0
+4 2 16 0 0
+5 3 48 4 0
+6 6 192 38 16
+7 11 704 186 42
+all checks passed

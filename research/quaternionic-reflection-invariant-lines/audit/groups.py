@@ -1,0 +1,165 @@
+"""Referee's own exact check. Quaternion matrices as complex->here as integer-tuple quaternions over Q(r2,r3).
+Element of field: tuple of 4 Fractions on 1,r2,r3,r6. Quaternion: 4 field elems. Matrix 2x2."""
+from fractions import Fraction as F
+import itertools, collections
+Z=(F(0),)*4; O=(F(1),F(0),F(0),F(0))
+def fa(x,y): return tuple(p+q for p,q in zip(x,y))
+def fn(x): return tuple(-p for p in x)
+def fm(x,y):
+    a,b,c,d=x;e,f,g,h=y
+    return (a*e+2*b*f+3*c*g+6*d*h, a*f+b*e+3*(c*h+d*g), a*g+c*e+2*(b*h+d*f), a*h+d*e+b*g+c*f)
+def fs(q,k=0): r=[F(0)]*4; r[k]=F(q); return tuple(r)
+def qm(p,q):
+    a,b,c,d=p;e,f,g,h=q
+    def s(*t):
+        r=Z
+        for sg,x,y in t:
+            v=fm(x,y); r=fa(r,v if sg>0 else fn(v))
+        return r
+    return (s((1,a,e),(-1,b,f),(-1,c,g),(-1,d,h)),s((1,a,f),(1,b,e),(1,c,h),(-1,d,g)),
+            s((1,a,g),(-1,b,h),(1,c,e),(1,d,f)),s((1,a,h),(1,b,g),(-1,c,f),(1,d,e)))
+def qa(p,q): return tuple(fa(x,y) for x,y in zip(p,q))
+def qc(p): return (p[0],)+tuple(fn(x) for x in p[1:])
+Q0=(Z,)*4;Q1=(O,Z,Z,Z)
+def mm(A,B): return tuple(tuple(qa(qm(A[i][0],B[0][j]),qm(A[i][1],B[1][j])) for j in (0,1)) for i in (0,1))
+def adj(A): return tuple(tuple(qc(A[j][i]) for j in (0,1)) for i in (0,1))
+I=((Q1,Q0),(Q0,Q1))
+def neg(A): return tuple(tuple(tuple(fn(x) for x in q) for q in r) for r in A)
+def closure(gens):
+    S={I};fr=[I]
+    while fr:
+        n=[]
+        for x in fr:
+            for g in gens:
+                y=mm(x,g)
+                if y not in S:S.add(y);n.append(y)
+        fr=n
+        assert len(S)<5000
+    return S
+def retr(A): # real trace *1 as field elt
+    return fa(A[0][0][0],A[1][1][0])
+def fixdim(powers): # dim_H of fixed space of cyclic group = average real trace
+    s=Z
+    for P in powers: s=fa(s,retr(P))
+    assert s[1:]==(0,0,0); return s[0]/len(powers)
+class Grp:
+    def __init__(s,gens):
+        s.el=sorted(closure(gens)); s.n=len(s.el); s.ix={g:i for i,g in enumerate(s.el)}
+        s.mul=[[s.ix[mm(a,b)] for b in s.el] for a in s.el]; s.e=s.ix[I]
+        s.inv=[r.index(s.e) for r in s.mul]
+        assert all(mm(adj(g),g)==I for g in s.el)
+    def cyc(s,g):
+        r=[s.e];x=g
+        while x!=s.e:r.append(x);x=s.mul[x][g]
+        return r
+    def gen(s,gs):
+        S={s.e};fr=[s.e]
+        while fr:
+            n=[]
+            for x in fr:
+                for g in gs:
+                    y=s.mul[x][g]
+                    if y not in S:S.add(y);n.append(y)
+            fr=n
+        return frozenset(S)
+    def subgroups(s):
+        cy={frozenset(s.cyc(g)) for g in range(s.n)}
+        allS=set(cy)|{frozenset([s.e])};fr=set(allS)
+        while fr:
+            nw=set()
+            for S in fr:
+                seen=set(S)
+                for g in range(s.n):
+                    if g in seen: continue
+                    T=s.gen(list(S)+[g]) if len(S)<9 else s.gen(s.mingen(S)+[g])
+                    seen|= {s.mul[x][g] for x in S}
+                    if T not in allS: allS.add(T);nw.add(T)
+            fr=nw
+        return allS
+    def mingen(s,S):
+        gs=[];T=frozenset([s.e])
+        for g in sorted(S):
+            if g not in T: gs.append(g);T=s.gen(gs)
+            if T==S:break
+        return gs
+    def hermfix(s,S):
+        # Herm_2(H)(x)C = Lambda^2(C^4), chi_C = 2*retr ; dimension incl. trace part, minus 1
+        t=Z
+        for g in S:
+            c=retr(s.el[g]); c2=retr(s.el[s.mul[g][g]])
+            t=fa(t,fa(fm(fs(2),fm(c,c)),fn(c2)))   # ((2c)^2-2c2)/2
+        assert t[1:]==(0,0,0); return t[0]/len(S)-1
+    def analyse(s,name):
+        refl=[g for g in range(s.n) if g!=s.e and fixdim([s.el[x] for x in s.cyc(g)])==1]
+        ro=collections.Counter(len(s.cyc(g)) for g in refl)
+        print(f"== {name}: order {s.n}, reflections by order {dict(ro)}, generate G: {len(s.gen(refl))==s.n}")
+        subs=s.subgroups(); d={S:s.hermfix(S) for S in subs}
+        red=[S for S in subs if d[S]>0]
+        mx=[S for S in red if not any(S<T for T in red)]
+        print(" subgroups",len(subs),"dim fixed traceless Herm of G",d[frozenset(range(s.n))])
+        print(" maximal reducible (order, fixdim: 1=two lines, 2=circle, 3=S^2,..):",dict(collections.Counter((len(S),int(d[S])) for S in mx)))
+        # primitive over H <=> no index-2 subgroup that is reducible with an invariant pair swapped; list index 2 and 4 subgroups
+        print(" index-2 subgroups",sum(2*len(S)==s.n for S in subs),"index-4",sum(4*len(S)==s.n for S in subs))
+        rs=set(refl)
+        for S in mx:
+            if d[S]>=2:
+                over=[T for T in subs if S<T]
+                sr=[g for g in S if g in rs]
+                pw=sum((retr(s.el[g])[0] for g in S),F(0))/len(S)
+                print("  bad subgroup order",len(S),"overgroups",sorted((len(T),int(d[T])) for T in over),"reflections inside",len(sr),"dim_H pointwise fixed",pw,"scalar" ,all(s.el[g][0][1]==Q0 and s.el[g][0][0]==s.el[g][1][1] for g in S))
+        # corrected statement: maximal among reducible, generated by its reflections => finite
+        bad=[S for S in mx if len(s.gen([g for g in S if g in rs]))==len(S) and d[S]>=2]
+        print(" reflection-generated maximal reducible with infinitely many lines:",len(bad))
+        rr=[S for S in red if len(s.gen([g for g in S if g in rs]))==len(S)]
+        m2=[S for S in rr if not any(S<T for T in rr)]
+        print(" maximal among reducible REFLECTION subgroups:",dict(collections.Counter((len(S),int(d[S])) for S in m2)))
+        return subs,d,mx
+def q(a,b,c,d): return (fs(a),fs(b),fs(c),fs(d))
+h=F(1,2)
+def scal(x): return ((x,Q0),(Q0,x))
+if __name__=="__main__":
+    R=(((fs(-h),Z,Z,Z),(fs(-h,2),Z,Z,Z)),((fs(h,2),Z,Z,Z),(fs(-h),Z,Z,Z)))
+    gens=[mm(scal(q(-h,s1*h,s2*h,s3*h)),R) for s1 in(1,-1) for s2 in(1,-1) for s3 in(1,-1)]
+    G=Grp(gens); subs,d,mx=G.analyse("order 72")
+    S=[x for x in mx if len(x)==24][0]
+    print(" the 24 = all scalars qI, q in T:",{G.el[g][0][0] for g in S}=={q(*[s*(i==k) for i in range(4)]) for k in range(4) for s in (1,-1)}|{q(*[x*h for x in t]) for t in itertools.product((1,-1),repeat=4)})
+    print(" number of reducible subgroups of order>=24:",sum(d[x]>0 and len(x)>=24 for x in subs))
+    q0=q(-h,h,h,h); 
+    for n,x in (("i",q(0,1,0,0)),("j",q(0,0,1,0)),("k",q(0,0,0,1))):
+        print("  q0",n,"q0^-1 =",[str(t[0]) for t in qm(qm(q0,x),qc(q0))],"; q0^-1",n,"q0 =",[str(t[0]) for t in qm(qm(qc(q0),x),q0)])
+    J=((Q0,q(-1,0,0,0)),(Q1,Q0))
+    G2=Grp([mm(scal(x),J) for x in (q(0,1,0,0),q(0,0,1,0),q(0,0,0,1))]); G2.analyse("order 16, involutions iJ,jJ,kJ")
+    # order 120: lift A5 on 6 points via X-vectors.  basis of sum-zero R^6 (orthonormal)
+    s2=fs(1,1);is2=fs(h,1);is12=fs(F(1,6),2) # 1/sqrt12 = sqrt3/6
+    B=[[1,-1,0,0,0,0],[0,0,1,-1,0,0],[0,0,0,0,1,-1],[1,1,-1,-1,0,0],[1,1,1,1,-2,-2]]
+    sc=[is2,is2,is2,fs(h),is12]
+    def X(a,b): # unit vector (e_a-e_b)/sqrt2 in V -> matrix
+        v=[fm(fm(fs(B[k][a]-B[k][b]),sc[k]),is2) for k in range(5)]
+        t,z=v[0],(v[1],v[2],v[3],v[4])
+        return (((t,Z,Z,Z),qc(z)),(z,(fn(t),Z,Z,Z)))
+    assert all(mm(X(a,b),X(a,b))==I for a in range(6) for b in range(6) if a!=b)
+    # A5 on its six Sylow 5-subgroups
+    A5=[p for p in itertools.permutations(range(5)) if sum(p[i]>p[j] for i in range(5) for j in range(i+1,5))%2==0]
+    c=lambda p,r:tuple(p[x] for x in r)
+    pinv=lambda p:tuple(p.index(i) for i in range(5))
+    def pw(p):
+        r=[tuple(range(5))]
+        while len(r)<5:r.append(c(p,r[-1]))
+        return frozenset(r)
+    syl=sorted({pw(p) for p in A5 if all(p[i]!=i for i in range(5))},key=sorted); assert len(syl)==6
+    act=lambda p:tuple(syl.index(frozenset(c(c(p,x),pinv(p)) for x in s)) for s in syl)
+    def lift(pi):
+        pi=list(pi);M=I;cnt=0  # factor into transpositions
+        for i in range(6):
+            while pi[i]!=i:
+                j=pi[i]; # apply (i j) on left
+                pi=[ (j if v==i else i if v==j else v) for v in pi]; M=mm(M,X(i,j)); cnt+=1
+        assert cnt%2==0; return M
+    gA=[(1,2,0,3,4),(0,1,3,4,2)]
+    G3=Grp([lift(act(p)) for p in gA]+[neg(I)])
+    subs,d,mx=G3.analyse("order 120 (2.A5)")
+    print(" -I in group generated by lifts of 3-cycles of order 3; abelianisation trivial:",len(G3.gen([G3.mul[G3.mul[a][b]][G3.mul[G3.inv[a]][G3.inv[b]]] for a in range(120) for b in range(0,120,7)]))==120)
+    # norm of complex character
+    t=Z
+    for g in G3.el: r=retr(g); t=fa(t,fm(fs(4),fm(r,r)))
+    print(" <chi,chi> of complex 4-dim character:",t[0]/120, " same for order-72 group:",sum((4*fm(retr(g),retr(g))[0] for g in G.el),F(0))/72)

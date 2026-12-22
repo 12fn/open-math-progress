@@ -1,0 +1,20 @@
+n=4 m=4 legal=79 max=6 maximisers=1 exact=4
+  ex: 9 0 0 9
+n=4 m=3 legal=140 max=3 maximisers=20 exact=20
+  ex: 0 1 0 5
+n=4 m=2 legal=78 max=1 maximisers=34 exact=34
+  ex: 0 0 0 5
+n=6 m=9 legal=3600 max=16 maximisers=8 exact=8
+  ex: 0 15 0 15 0 15
+n=6 m=8 legal=21792 max=14 maximisers=40 exact=40
+  ex: 0 5 0 15 0 15
+n=6 m=7 legal=51504 max=12 maximisers=84 exact=86
+  ex: 0 4 0 15 0 15
+n=8 m=16 legal=281571 max=33 maximisers=4 exact=4
+  ex: 0 55 0 55 0 55 0 55
+n=8 m=15 legal=4142000 max=31 maximisers=48 exact=48
+  ex: 0 15 0 55 0 55 0 55
+n=8 m=14 legal=25952226 max=29 maximisers=216 exact=218
+  ex: 0 11 0 55 0 55 0 55
+n=10 m=25 legal=32572756 max=56 maximisers=4 exact=4
+  ex: 0 155 0 155 0 155 0 155 0 155

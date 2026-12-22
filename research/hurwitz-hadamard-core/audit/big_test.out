@@ -1,0 +1,9 @@
+box (predicted, tested): {(False, False): 594, (True, True): 770}
+random products (predicted, tested): {(True, True): 2755, (False, False): 245}
+near boundary (predicted, tested): {(True, True): 1098, (False, False): 402}
+order-3 criterion disagreements 0
+degree-4 full matrices failing: 0 of 500
+deg 6 stable True 3x3 V1 det -1.005003999
+deg 7 stable True 3x3 V1 det -1.010020001995998
+deg 8 stable True 3x3 V1 det -1.015048021990976
+deg 9 stable True 3x3 V1 det -1.020088072000888

@@ -1,0 +1,6 @@
+72 group elements, 48 subgroups, maximal reducible by (size, fixed dim) Counter({(18, 1): 4, (12, 1): 3, (24, 2): 1})
+60 group elements, 59 subgroups, maximal reducible by (size, fixed dim) Counter({(6, 1): 10, (10, 1): 6, (4, 2): 5})
+V4 orbit sets [(0, 5), (1, 2), (3, 4)]
+12 group elements, 10 subgroups, maximal reducible by (size, fixed dim) Counter({(3, 4): 4, (4, 2): 1})
+24 group elements, 30 subgroups, maximal reducible by (size, fixed dim) Counter({(6, 1): 4, (8, 1): 3})
+48 group elements, 98 subgroups, maximal reducible by (size, fixed dim) Counter({(12, 1): 4, (16, 1): 3})

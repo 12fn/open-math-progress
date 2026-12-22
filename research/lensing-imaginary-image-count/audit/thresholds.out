@@ -1,0 +1,26 @@
+simG kmax 1 poles 2 min |Im| 1.4142 min gap of lower real parts -
+simG kmax 2 poles 4 min |Im| 1.5538 min gap of lower real parts 1.2872
+simG kmax 3 poles 6 min |Im| 1.6251 min gap of lower real parts 1.1122
+simG kmax 4 poles 8 min |Im| 1.6703 min gap of lower real parts 0.9276
+simG kmax 5 poles 10 min |Im| 1.7023 min gap of lower real parts 0.8455
+simG kmax 6 poles 12 min |Im| 1.7264 min gap of lower real parts 0.7599
+simG kmax 7 poles 14 min |Im| 1.7454 min gap of lower real parts 0.71
+simG kmax 8 poles 16 min |Im| 1.7609 min gap of lower real parts 0.6584
+simG kmax 9 poles 18 min |Im| 1.7739 min gap of lower real parts 0.624
+simG kmax 10 poles 20 min |Im| 1.7849 min gap of lower real parts 0.5886
+simG kmax 11 poles 22 min |Im| 1.7944 min gap of lower real parts 0.5631
+simG kmax 12 poles 24 min |Im| 1.8027 min gap of lower real parts 0.537
+even perturbation 2.1 -1.25 N(1e5)= 2
+even perturbation 1.9 -1.4 N(1e5)= 2
+even perturbation 2 -1.2 N(1e5)= 2
+even perturbation 2 -0.6 N(1e5)= 2
+R k=1 final 2 [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] 1.61931
+R k=-1 final 2 [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] 2.1701
+G k=1 final 4 [2, 1, 1, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] 2.66565
+G k=-1 final 4 [2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] 3.40123
+4/((1+z2)(4+z2)) k=1 final 2 [2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] 17.6319
+4/((1+z2)(4+z2)) k=-1 final 2 [1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2] 22.9188
+R k=5 final 2 [2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] 3.86266
+R k=-5 final 2 [0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] 3.11111
+R k=-0.5 final 2 [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] 1.88746
+R k=-10 final 2 [0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] 5.93478

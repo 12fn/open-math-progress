@@ -1,0 +1,23 @@
+d=4 K=C2 |N|=1: |G|=192, G irreducible=True, classes=98, reducible=91, with infinitely many lines=42, t=4s
+   max reducible class (16, 'trans', (2, 2), 'finite') x 1
+   max reducible class (24, 'trans', (2, 2), 'finite') x 1
+   max reducible class (32, 'intr', (2, 2), 'finite') x 1
+   max reducible class (32, 'trans', (2, 2), 'finite') x 2
+   max reducible class (48, 'intr', (1, 3), 'finite') x 1
+   max reducible class (48, 'trans', (1, 3), 'finite') x 2
+   ANY INFINITE: False
+d=4 K=C2 |N|=2: |G|=384, G irreducible=True, classes=193, reducible=174, with infinitely many lines=70, t=61s
+   max reducible class (16, 'trans', (2, 2), 'finite') x 2
+   max reducible class (24, 'trans', (2, 2), 'finite') x 1
+   max reducible class (32, 'trans', (2, 2), 'finite') x 2
+   max reducible class (48, 'trans', (1, 3), 'finite') x 1
+   max reducible class (64, 'intr', (2, 2), 'finite') x 1
+   max reducible class (96, 'intr', (1, 3), 'finite') x 1
+   ANY INFINITE: False
+d=4 K=C3 |N|=1: |G|=648, G irreducible=True, classes=58, reducible=50, with infinitely many lines=21, t=107s
+   max reducible class (24, 'trans', (1, 3), 'finite') x 1
+   max reducible class (24, 'trans', (2, 2), 'finite') x 1
+   max reducible class (108, 'intr', (2, 2), 'finite') x 1
+   max reducible class (162, 'intr', (1, 3), 'finite') x 1
+   ANY INFINITE: False
+(d=5 K=C2, order 1920, stopped by referee before finishing)

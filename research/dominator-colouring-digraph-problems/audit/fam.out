@@ -1,0 +1,13 @@
+P9 family: 300 cases, bad 0
+ a1 b1 M=7 (claim 7..8) a1 b2 M=7 (claim 7..8) a1 b3 M=7 (claim 7..8) a2 b1 M=7 (claim 7..8) a2 b2 M=7 (claim 7..8) a2 b3 M=7 (claim 7..8) a3 b1 M=7 (claim 7..8) a3 b2 M=7 (claim 7..8) a3 b3 M=7 (claim 7..8)
+ j=2 a=b=2 M=11 (claim 11..12)
+comparison t=1 m=3(<=4) M=5 (claim 1..6)
+comparison t=2 m=3(<=4) M=6 (claim 2..7)
+comparison t=3 m=3(<=4) M=7 (claim 3..8)
+comparison t=4 m=3(<=4) M=8 (claim 4..9)
+comparison t=5 m=3(<=4) M=9 (claim 5..10)
+path formula bad 0
+C3:3 C4:2 C5:3 C6:3 C7:4 C8:4 C9:5 C10:5 C11:5 C12:5 C13:6 
+triple family tree cores: 1304 cases bad 0
+triple family all bipartite cores k<=4: 53 bad 0
+caterpillar support test 8176 bad 0

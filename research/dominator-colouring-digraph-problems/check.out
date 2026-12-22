@@ -1,0 +1,17 @@
+graphs n, orientations, full, connected orientations/graphs, max gaps: 1 1 1 1 1 0 0
+including digons: 1
+graphs n, orientations, full, connected orientations/graphs, max gaps: 2 3 2 2 1 0 0
+including digons: 4
+graphs n, orientations, full, connected orientations/graphs, max gaps: 3 27 14 20 4 0 0
+including digons: 64
+graphs n, orientations, full, connected orientations/graphs, max gaps: 4 729 270 624 38 1 1
+including digons: 4096
+graphs n, orientations, full, connected orientations/graphs, max gaps: 5 59049 10928 55248 728 2 1
+trees n, shapes, caterpillars, orientations: 1 1 1 1
+trees n, shapes, caterpillars, orientations: 2 1 1 2
+trees n, shapes, caterpillars, orientations: 3 1 1 4
+trees n, shapes, caterpillars, orientations: 4 2 2 16
+trees n, shapes, caterpillars, orientations: 5 3 3 48
+trees n, shapes, caterpillars, orientations: 6 6 6 192
+trees n, shapes, caterpillars, orientations: 7 11 10 704
+trees n, shapes, caterpillars, orientations: 8 23 20 2944

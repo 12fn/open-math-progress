@@ -1,0 +1,52 @@
+d=3 K=C2 |N|=1: |G|=24, G irreducible=True, classes=11, reducible=9, with infinitely many lines=5, t=0s
+   max reducible class (6, 'trans', (1, 2), 'finite') x 1
+   max reducible class (8, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=C2 |N|=2: |G|=48, G irreducible=True, classes=33, reducible=28, with infinitely many lines=13, t=0s
+   max reducible class (12, 'trans', (1, 2), 'finite') x 1
+   max reducible class (16, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=C3 |N|=1: |G|=54, G irreducible=True, classes=22, reducible=20, with infinitely many lines=8, t=0s
+   max reducible class (18, 'intr', (1, 2), 'finite') x 1
+   max reducible class (18, 'trans', (1, 2), 'finite') x 3
+   ANY INFINITE: False
+d=3 K=C3 |N|=3: |G|=162, G irreducible=True, classes=34, reducible=29, with infinitely many lines=12, t=1s
+   max reducible class (9, 'trans', (1, 1, 1), 'finite') x 1
+   max reducible class (18, 'trans', (1, 2), 'finite') x 1
+   max reducible class (54, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=C4 |N|=1: |G|=96, G irreducible=True, classes=24, reducible=20, with infinitely many lines=8, t=0s
+   max reducible class (6, 'trans', (1, 2), 'finite') x 1
+   max reducible class (32, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=C4 |N|=2: |G|=192, G irreducible=True, classes=84, reducible=74, with infinitely many lines=23, t=2s
+   max reducible class (12, 'trans', (1, 2), 'finite') x 1
+   max reducible class (64, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=C4 |N|=4: |G|=384, G irreducible=True, classes=164, reducible=148, with infinitely many lines=41, t=21s
+   max reducible class (24, 'trans', (1, 2), 'finite') x 1
+   max reducible class (128, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=C5 |N|=1: |G|=150, G irreducible=True, classes=12, reducible=10, with infinitely many lines=5, t=0s
+   max reducible class (6, 'trans', (1, 2), 'finite') x 1
+   max reducible class (50, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=C6 |N|=1: |G|=216, G irreducible=True, classes=57, reducible=41, with infinitely many lines=13, t=1s
+   max reducible class (18, 'trans', (1, 2), 'finite') x 3
+   max reducible class (72, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=C6 |N|=2: |G|=432, G irreducible=True, classes=166, reducible=126, with infinitely many lines=33, t=19s
+   max reducible class (36, 'trans', (1, 2), 'finite') x 3
+   max reducible class (144, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=C6 |N|=3: |G|=648, G irreducible=True, classes=112, reducible=97, with infinitely many lines=25, t=68s
+   max reducible class (9, 'trans', (1, 1, 1), 'finite') x 1
+   max reducible class (18, 'trans', (1, 2), 'finite') x 1
+   max reducible class (216, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+d=3 K=Q8 |N|=2: |G|=768, G irreducible=True, classes=253, reducible=230, with infinitely many lines=51, t=222s
+   max reducible class (12, 'trans', (1, 2), 'finite') x 1
+   max reducible class (24, 'trans', (1, 2), 'finite') x 4
+   max reducible class (256, 'intr', (1, 2), 'finite') x 1
+   ANY INFINITE: False
+(run stopped by referee here; larger d=3 groups not enumerated, d=4,5 are in monomial_d4.txt)

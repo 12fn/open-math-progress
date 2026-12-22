@@ -1,0 +1,42 @@
+n=3 m=4 legal=1 max=5 maximisers=1 exact=1 predicted=1 mismatches=0
+  ex: 5 0 5
+n=3 m=3 legal=8 max=3 maximisers=4 exact=4 predicted=4 mismatches=0
+  ex: 1 0 5
+n=3 m=2 legal=16 max=1 maximisers=8 exact=8 predicted=2 mismatches=6
+  ex: 0 0 5
+n=5 m=9 legal=1 max=16 maximisers=1 exact=1 predicted=1 mismatches=0
+  ex: 15 0 15 0 15
+n=5 m=8 legal=27 max=14 maximisers=8 exact=8 predicted=8 mismatches=0
+  ex: 5 0 15 0 15
+n=5 m=7 legal=242 max=12 maximisers=20 exact=21 predicted=20 mismatches=0
+  ex: 4 0 15 0 15
+n=7 m=16 legal=1 max=33 maximisers=1 exact=1 predicted=1 mismatches=0
+  ex: 55 0 55 0 55 0 55
+n=7 m=15 legal=64 max=31 maximisers=12 exact=12 predicted=12 mismatches=0
+  ex: 15 0 55 0 55 0 55
+n=7 m=14 legal=1520 max=29 maximisers=54 exact=55 predicted=54 mismatches=0
+  ex: 11 0 55 0 55 0 55
+n=9 m=25 legal=1 max=56 maximisers=1 exact=1 predicted=1 mismatches=0
+  ex: 155 0 155 0 155 0 155 0 155
+n=9 m=24 legal=125 max=54 maximisers=16 exact=16 predicted=16 mismatches=0
+  ex: 55 0 155 0 155 0 155 0 155
+n=9 m=23 legal=6150 max=52 maximisers=104 exact=105 predicted=104 mismatches=0
+  ex: 45 0 155 0 155 0 155 0 155
+n=11 m=36 legal=1 max=85 maximisers=1 exact=1 predicted=1 mismatches=0
+  ex: 555 0 555 0 555 0 555 0 555 0 555
+n=11 m=35 legal=216 max=83 maximisers=20 exact=20 predicted=20 mismatches=0
+  ex: 155 0 555 0 555 0 555 0 555 0 555
+n=11 m=34 legal=19040 max=81 maximisers=170 exact=171 predicted=170 mismatches=0
+  ex: 115 0 555 0 555 0 555 0 555 0 555
+n=13 m=49 legal=1 max=120 maximisers=1 exact=1 predicted=1 mismatches=0
+  ex: 1555 0 1555 0 1555 0 1555 0 1555 0 1555 0 1555
+n=13 m=48 legal=343 max=118 maximisers=24 exact=24 predicted=24 mismatches=0
+  ex: 555 0 1555 0 1555 0 1555 0 1555 0 1555 0 1555
+n=13 m=47 legal=49196 max=116 maximisers=252 exact=253 predicted=252 mismatches=0
+  ex: 455 0 1555 0 1555 0 1555 0 1555 0 1555 0 1555
+n=15 m=64 legal=1 max=161 maximisers=1 exact=1 predicted=1 mismatches=0
+  ex: 5555 0 5555 0 5555 0 5555 0 5555 0 5555 0 5555 0 5555
+n=15 m=63 legal=512 max=159 maximisers=28 exact=28 predicted=28 mismatches=0
+  ex: 1555 0 5555 0 5555 0 5555 0 5555 0 5555 0 5555 0 5555
+n=15 m=62 legal=111552 max=157 maximisers=350 exact=351 predicted=350 mismatches=0
+  ex: 1155 0 5555 0 5555 0 5555 0 5555 0 5555 0 5555 0 5555

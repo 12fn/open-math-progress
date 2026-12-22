@@ -1,0 +1,11 @@
+defective at nonzero eigenvalue: 25
+iterated nonzero: 30
+iterated zero: 10
+negative controls caught: 3
+order one: 36
+random nonsing: 66
+random sing, zero defective: 13
+random sing, zero semisimple: 101
+sec2 rows: 6132
+zero: 24
+ALL PASS, cpu s 79.0

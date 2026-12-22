@@ -1,0 +1,9 @@
+n=2 trees 1  dp!=raw fixed 0 free 0 | reversal fails 0 | leaf-deletion fails 0 | iota+1..iota+2 fails 0 | total orientations 2
+n=3 trees 1  dp!=raw fixed 0 free 0 | reversal fails 0 | leaf-deletion fails 0 | iota+1..iota+2 fails 0 | total orientations 6
+n=4 trees 2  dp!=raw fixed 0 free 0 | reversal fails 0 | leaf-deletion fails 0 | iota+1..iota+2 fails 0 | total orientations 22
+n=5 trees 3  dp!=raw fixed 0 free 0 | reversal fails 4 | leaf-deletion fails 0 | iota+1..iota+2 fails 0 | total orientations 70
+n=6 trees 6  dp!=raw fixed 0 free 0 | reversal fails 38 | leaf-deletion fails 0 | iota+1..iota+2 fails 0 | total orientations 262
+n=7 trees 11  dp!=raw fixed 0 free 0 | reversal fails 186 | leaf-deletion fails 0 | iota+1..iota+2 fails 0 | total orientations 966
+n=8 trees 23  dp!=raw fixed 0 free 0 | reversal fails 882 | leaf-deletion fails 0 | iota+1..iota+2 fails 0 | total orientations 3910
+n=9 trees 47  dp!=raw fixed 0 free 0 | reversal fails 0 | leaf-deletion fails 0 | iota+1..iota+2 fails 0 | total orientations 15942
+n=10 trees 106  dp!=raw fixed 0 free 0 | reversal fails 0 | leaf-deletion fails 0 | iota+1..iota+2 fails 0 | total orientations 70214

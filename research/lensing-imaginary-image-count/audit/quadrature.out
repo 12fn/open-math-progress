@@ -1,0 +1,4 @@
+kappa 1 beta 1.3 panels 24 real 0.0424 real+c0 9.26e-15 real+c1 1.48 all 1.45
+kappa 1 beta 1.3 panels 100 real 0.0424 real+c0 1.34e-16 real+c1 1.48 all 1.45
+kappa 1 beta 1.0 panels 100 real 0.0655 real+c0 0.000168 real+c1 1.04 all 1.04
+kappa 1 beta 1.0 panels 400 real 0.0653 real+c0 3.6e-12 real+c1 1.04 all 1.04
