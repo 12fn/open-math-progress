@@ -15,16 +15,16 @@
 It found one small slip in §7, a missing 1/2048 in an exponent, which doesn't affect the argument. The result inherits the gaps of the one-Poisson reduction it rests on. Unpublished.
 
 **DONE under [TARGET.md](TARGET.md).** For independent weighted Bernoulli offers in known fixed order, with the optimal adaptive policy and the expected realized top-$k$ sum as benchmark, the proposed Brownian formula is correct. We obtain
-\[
- \boxed{\displaystyle
-  \rho_k=1-\frac{c_*}{\sqrt k}+O\big(k^{-3/4}(\log k)^{3/4}\big),
-  \qquad 0.648014<c_*<0.648348 .}
-\]
+```math
+\boxed{\displaystyle
+\rho_k=1-\frac{c_*}{\sqrt k}+O\big(k^{-3/4}(\log k)^{3/4}\big),
+\qquad 0.648014<c_*<0.648348 .}
+```
 In particular both $\sqrt k(1-\rho_k)$ and $\sqrt k(\rho_k^{-1}-1)$ tend to
-\[
- c_*=\sup_{0\le\tau\le1,\ \mathbb E\tau>0}
- \frac{\mathbb E[W_1^+\mathbf{1}_{\{\tau=1\}}]}{\mathbb E\tau},
-\]
+```math
+c_*=\sup_{0\le\tau\le1,\ \mathbb E\tau>0}
+\frac{\mathbb E[W_1^+\mathbf{1}_{\{\tau=1\}}]}{\mathbb E\tau},
+```
 where $W$ is standard Brownian motion and $\tau$ ranges over its natural-filtration stopping times. The interval concerns the limiting constant. The asymptotic error has no numerical prefactor asserted here.
 
 ## Proof

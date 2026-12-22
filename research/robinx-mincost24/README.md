@@ -9,9 +9,9 @@
 
 **Prior work and verification (audited 20 December 2026).** RobinX lists 9,040 / 12,494 for MinCost24 (the incumbent is Van Bulck's ALNS schedule, 2020). We found no earlier submission below 12,494. An independent [Opus referee](audit-opus/AUDIT.md) wrote its own scorer from the instance XML: valid compact round robin, cost exactly 9,837; the incumbent rescores to exactly 12,494. It also checked the 8,873 dual certificate, which is weaker than the listed 9,040, so optimality remains open. The official RobinX validator has not been run. Unpublished.
 
-\[
+```math
 \boxed{8{,}873 \le \mathrm{OPT} \le 9{,}837}.
-\]
+```
 
 **Global optimality remains open in this work.** RobinX reports a stronger lower bound of 9,040. I did not independently certify that number.
 

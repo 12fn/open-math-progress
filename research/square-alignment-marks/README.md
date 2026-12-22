@@ -27,12 +27,12 @@ I use the quantitative task specified in shortlist item 4 (unpublished note). Fo
 |[17](certificates/17.grid)|84|172|78|**94**|10|94 or 95|
 |[19](certificates/19.grid)|96|211|95|**116**|20|**116**|
 
-**Important qualification.** The table gives construction benchmarks. In fact the five printed numbers are incompatible with the one-pixel-border circulant-interior construction under (1). Counting runs on the diagonals gives an upper bound of \(4n-6\) on that class. Also, the [displayed order-7 matrix](certificates/ex52.grid) in Example 5.2 scores 16, where the arXiv text gives 18. The proof of the improvements uses the numerical targets and equation (1) directly.
+**Important qualification.** The table gives construction benchmarks. In fact the five printed numbers are incompatible with the one-pixel-border circulant-interior construction under (1). Counting runs on the diagonals gives an upper bound of $`4n-6`$ on that class. Also, the [displayed order-7 matrix](certificates/ex52.grid) in Example 5.2 scores 16, where the arXiv text gives 18. The proof of the improvements uses the numerical targets and equation (1) directly.
 
 ## Further results and limits
 
 * At 13 and 17 the lower and upper bounds differ by one. Reaching 58 at 13 requires both unit-axis shift distances to equal 58. Reaching 95 at 17 permits total excess over 95 on the two axes of at most one. Explicit distributions on marks prove that no single weighted average of shift distances can exclude either larger endpoint. The existence of an individual mark attaining either larger endpoint remains unresolved here.
-* The [all-order construction](proof.md#a-construction-for-all-sufficiently-large-orders) gives a deterministic polynomial-time family of transpose-symmetric marks. The optimal distance exceeds \(n^2/4\) by \(\Theta(n^{4/3})\), both with and without transpose symmetry. The construction attains at least \(n^2/4+((3/2)^{1/3}/4)n^{4/3}-O(n\sqrt{\log n})\). The exact coefficient remains open here. The asymptotic algorithm is separate from the five finite constructions.
+* The [all-order construction](proof.md#a-construction-for-all-sufficiently-large-orders) gives a deterministic polynomial-time family of transpose-symmetric marks. The optimal distance exceeds $`n^2/4`$ by $`\Theta(n^{4/3})`$, both with and without transpose symmetry. The construction attains at least $`n^2/4+((3/2)^{1/3}/4)n^{4/3}-O(n\sqrt{\log n})`$. The exact coefficient remains open here. The asymptotic algorithm is separate from the five finite constructions.
 * I make no claim of uniqueness or optimality under the secondary lexicographic histogram rule. [The prior-work review](PRIOR_WORK.md) found no superseding result for these orders. This does not establish publication priority. I compared to the requested arXiv text. The journal PDF could not be checked directly.
 
 ## Trust and replay

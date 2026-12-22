@@ -13,7 +13,7 @@ The target is the cell at positions 7 and colours 3 in §2, p. 226 of the [2003 
 | Exact minimum | `exact_minimum` proves existence of a solving list of length five and length at least five for every solving list. |
 | Stronger obstruction | `four_collision` gives two different legal secrets with equal multiplicities of each colour and equal answers to any four legal questions. |
 
-The choice of \((B,M)\) as the stored answer is lossless. Given Goddard's \((B,W)\), add to obtain \(M=B+W\). Given \((B,M)\), the white count is \(M-B\). The agreement between the sum of minima and the maximum over permutations is proved in the first section of [proof.md](../proof.md). This interpretation step is on paper. Lean starts from the sum of minima.
+The choice of $`(B,M)`$ as the stored answer is lossless. Given Goddard's $`(B,W)`$, add to obtain $`M=B+W`$. Given $`(B,M)`$, the white count is $`M-B`$. The agreement between the sum of minima and the maximum over permutations is proved in the first section of [proof.md](../proof.md). This interpretation step is on paper. Lean starts from the sum of minima.
 
 ## Structure of the verification
 

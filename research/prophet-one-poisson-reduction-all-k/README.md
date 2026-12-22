@@ -11,11 +11,11 @@ New here is the equality for the **optimal adaptive policy** on arbitrary indepe
 **Verification.** An independent [Opus referee](audit-opus/AUDIT.md) reproduced ρ₂ = 0.626901281247150598…, ρ₃ = 0.685235373087373255341632…, ρ₄ = 0.721574382284182718475338… and ρ₅ = 0.747263005853503573… at 40 digits. ρ₃ agrees with the independently certified value to 23 digits; the k = 4, 5 values come from this same formula and are not independent checks. The referee checked the reduction line by line for general k. Adversarial searches over Poisson plus free Bernoullis never beat it, while unrestricted capped laws do go lower, which confirms that the Bernoulli structure is essential. The limit arguments behind uniqueness (§7) are compressed. Lean covers the finite combinatorial core only. Unpublished.
 
 **DONE under [TARGET.md](TARGET.md).** For every $k\ge1$ the weighted Bernoulli infimum against the expected realized prophet satisfies
-\[
- \boxed{\displaystyle
- \rho_k=\min_{\mu_1,\ldots,\mu_{k-1}\in[0,\infty]}\frac{B}{D},
- \qquad X_j=\min(k,\operatorname{Pois}(\mu_j)) .}
-\]
+```math
+\boxed{\displaystyle
+\rho_k=\min_{\mu_1,\ldots,\mu_{k-1}\in[0,\infty]}\frac{B}{D},
+\qquad X_j=\min(k,\operatorname{Pois}(\mu_j)) .}
+```
 The counts are independent. With $S_j$ their prefix sums, $T$ is the first $j<k$ with $S_j<j$, default $k$. Here $B=\mathbb E T$, $D=k+1-\mathbb E d_T$ with deterministic $d_j=\mathbb E(k-S_j)^+$ for $j<k$ and $d_k=0$. At $k=1$ the value is $1/2$. For $k\ge2$ the minimizing means are **unique, strictly positive and finite**. In the compact count family of the [supplied reduction](base/proof.md), the minimizing vector of capped laws is unique too. Attainment here concerns the count formula.
 
 ## Proof and evaluation
@@ -25,9 +25,9 @@ The [paper proof](proof.md) uses the supplied finite Bernoulli reduction. Sectio
 A state-by-state derivative bound fails, as shown in §3. The correct sign holds after averaging. Conditional survival increases with the number of successes. On each diagonal of fixed combined allowance for the two copies, log-concavity turns the surviving weights into sums of interval indicators. The differences then telescope to comparisons between two independent Poisson processes. Iterating the deletion leaves only the Poisson process, whose stopping deadlines are the successive cumulative means. Section 7 gives the equality cases.
 
 The solution can be evaluated by one scalar root. Use $Y=0$ in (2) and solve
-\[
-                 k+1-kC+U_{k-1}(0)=0,\qquad C>1 .
-\]
+```math
+k+1-kC+U_{k-1}(0)=0,\qquad C>1 .
+```
 Then $\rho_k=1/C$ and $\sum_{i\le j}\mu_i=\theta_{k-j}$. Sections 2 and 8 give the recursion and its polynomial implementation. The left side is the exact maximum of $D-CB$. It decreases by at least the increase in $C$.
 
 Section 9 also proves strict positivity of **all** proper prefix derivatives at the sharp Poisson point in the ordered-CDF relaxation, giving strict local minimality. Global exactness for that larger class remains open here.

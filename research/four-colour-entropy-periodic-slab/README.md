@@ -6,13 +6,13 @@
 
 **Verdict — DONE for the requested improvement and enclosure.** I obtain
 
-\[
+```math
 \boxed{1.7915007 < W(S_{3P},4) < 1.7936482}.
-\]
+```
 
 Equivalently the entropy per vertex, in natural units, satisfies
-\(\log(1.7915007)<S_0/k_B<\log(1.7936482)\).
-Both endpoints are exact decimal rationals. The width of the interval for \(W\) is \(0.0021475\). The exact entropy remains undetermined.
+$`\log(1.7915007)<S_0/k_B<\log(1.7936482)`$.
+Both endpoints are exact decimal rationals. The width of the interval for $`W`$ is $`0.0021475`$. The exact entropy remains undetermined.
 
 ## What was settled
 
@@ -20,9 +20,9 @@ The task in SHORTLIST.md, item 6 (unpublished note) is “Bound four-colour entr
 
 > 4 2.34 2.34 2.33 2.13 2.07 2.04 2.06 1.9 1.78
 
-The final column is \(W(S_{3P},q)_\ell\), the lower bound in (2.13)–(2.14) and §VI. At \(q=4\), its **unrounded** value lies strictly between 1.7844650 and 1.7844651. The new lower endpoint therefore improves the actual formula. The normalization and limits are those of (2.1), including the factor of three for the vertices of each triangle.
+The final column is $`W(S_{3P},q)_\ell`$, the lower bound in (2.13)–(2.14) and §VI. At $`q=4`$, its **unrounded** value lies strictly between 1.7844650 and 1.7844651. The new lower endpoint therefore improves the actual formula. The normalization and limits are those of (2.1), including the factor of three for the vertices of each triangle.
 
-[proof.md](proof.md) gives the full paper argument and describes the finite verification. It proves the limit for both free and periodic planar boundaries, with no parity restriction on their diverging lengths. It uses a weighted trial vector to bound \(W^6\) below by a ratio of width-nine and width-seven strip radii. The upper bound comes from an even trace in diagonal coordinates and a positive vector on seven unconstrained tiles.
+[proof.md](proof.md) gives the full paper argument and describes the finite verification. It proves the limit for both free and periodic planar boundaries, with no parity restriction on their diverging lengths. It uses a weighted trial vector to bound $`W^6`$ below by a ratio of width-nine and width-seven strip radii. The upper bound comes from an even trace in diagonal coordinates and a positive vector on seven unconstrained tiles.
 
 ## Verification and trust
 

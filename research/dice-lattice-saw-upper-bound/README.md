@@ -6,9 +6,9 @@
 
 **DONE.** For every starting vertex of the dice lattice D(3.6.3.6), the connective constant per original edge satisfies
 
-\[
+```math
 \boxed{\displaystyle \mu\le\sqrt{\frac{2794375^2-1}{10^{12}}}<2.794375.}
-\]
+```
 
 This settles shortlist item 3 (unpublished note), “Aim for **μ < 2.801160**.” The target is the scout's benchmark. The exact statement improved is in Sven Erick Alm, [U.U.D.M. Report 2004:52, §5.3.5, printed p. 14](https://citeseerx.ist.psu.edu/document?doi=17863725272f56f85b6ace259e9b8724f7db96b3&repid=rep1&type=pdf#page=15).
 

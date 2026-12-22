@@ -1,6 +1,6 @@
 # Complete lower-order tables
 
-A score is a number of non-planar four-subsets. Cutoffs are inclusive. Each class allows arbitrary relabelling and simultaneous reversal of all rows. A histogram entry \(s\mapsto f\) counts \(f\) classes at score \(s\). All omitted scores from zero through the cutoff have frequency zero.
+A score is a number of non-planar four-subsets. Cutoffs are inclusive. Each class allows arbitrary relabelling and simultaneous reversal of all rows. A histogram entry $`s\mapsto f`$ counts $`f`$ classes at score $`s`$. All omitted scores from zero through the cutoff have frequency zero.
 
 ## Tables used by the search
 
@@ -48,7 +48,7 @@ Python checked the format, canonical form, strict order and literal score of **e
 | 7 | Conflict pruning at 10 | 210 | Identical |
 | 8 | Conflict pruning at 21 and root symmetry | 2,729 | Identical |
 
-See [orders 4–7](data/product.log) and [order 8](data/product8.log). The unpruned domains with one row fixed at orders 9 and 10 already have about \(4.16\times10^{29}\) and \(2.82\times10^{41}\) products. For those orders the Python exhaustive check uses compatible parent pairs. It also runs at orders 5–8 for comparison.
+See [orders 4–7](data/product.log) and [order 8](data/product8.log). The unpruned domains with one row fixed at orders 9 and 10 already have about $`4.16\times10^{29}`$ and $`2.82\times10^{41}`$ products. For those orders the Python exhaustive check uses compatible parent pairs. It also runs at orders 5–8 for comparison.
 
 The next table shows the [weighted check](data/mass.log). Completions count all choices before any score or deletion-rank pruning, counting both orders of distinct sides. The weights are rational sums from [the orbit identity](METHOD.md). The first table gives the class counts. Both sides matched exactly in each score bin.
 
@@ -63,7 +63,7 @@ The next table shows the [weighted check](data/mass.log). Completions count all 
 
 ## Planted systems
 
-The generator in `plants.py` does not draw its examples from a class file. For row \(i\) take the remaining vertices cyclically after \(i\) in increasing order modulo \(n\). Put \(j\) in the first list when \((i+j)\bmod n<\lfloor n/2\rfloor\), and in the second list otherwise. Concatenate the first list and the reversed second list. To change a pair, toggle list membership for that pair at both ends.
+The generator in `plants.py` does not draw its examples from a class file. For row $`i`$ take the remaining vertices cyclically after $`i`$ in increasing order modulo $`n`$. Put $`j`$ in the first list when $`(i+j)\bmod n<\lfloor n/2\rfloor`$, and in the second list otherwise. Concatenate the first list and the reversed second list. To change a pair, toggle list membership for that pair at both ends.
 
 The unmodified constructions have scores 0, 1, 3, 9, 18, 36 and 60 at orders 4 through 10 and each appeared in the corresponding table. The following boundary examples were also found.
 

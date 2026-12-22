@@ -12,19 +12,19 @@
 ## Exact question
 
 Schatzki, Ma, Solomonik and Chitambar, *Tensor Rank and Other Multipartite Entanglement Measures of Graph States*, [arXiv:2209.06320v2, Theorem II.1, Eq. (15)](https://arxiv.org/pdf/2209.06320#page=3), give
-\[
-  2^n+1\le \operatorname{rank}(|R_{2n+1}\rangle)\le 3\cdot 2^{n-1}.
-\]
+```math
+2^n+1\le \operatorname{rank}(|R_{2n+1}\rangle)\le 3\cdot 2^{n-1}.
+```
 Their [§IV, p. 9](https://arxiv.org/pdf/2209.06320#page=9) reads, with mathematical typography transcribed,
 
-> Based on numerical CP decomposition, we suspect \(\operatorname{rank}(|R_{2n+1}\rangle)=3\cdot 2^n\), but the question remains open.
+> Based on numerical CP decomposition, we suspect $`\operatorname{rank}(|R_{2n+1}\rangle)=3\cdot 2^n`$, but the question remains open.
 
-The printed exponent in this sentence conflicts with Eq. (15). For \(n=2\) it would give 12. The precise problem settled here is which endpoint of **\(5\le \operatorname{rank}(|R_5\rangle)\le6\)** holds, using CP rank as in Eq. (1) and the graph in Fig. 2. The theorem proved is
-\[
- \operatorname{rank}_{\mathbb C}
- \left(2^{-5/2}\sum_{a,b,c,d,e\in\{0,1\}}
- (-1)^{ab+bc+cd+de+ea}|abcde\rangle\right)=6 .
-\]
+The printed exponent in this sentence conflicts with Eq. (15). For $`n=2`$ it would give 12. The precise problem settled here is which endpoint of **$`5\le \operatorname{rank}(|R_5\rangle)\le6`$** holds, using CP rank as in Eq. (1) and the graph in Fig. 2. The theorem proved is
+```math
+\operatorname{rank}_{\mathbb C}
+\left(2^{-5/2}\sum_{a,b,c,d,e\in\{0,1\}}
+(-1)^{ab+bc+cd+de+ea}|abcde\rangle\right)=6 .
+```
 The paper does not separately pose the five-site subcase in the quoted sentence. No assertion about all odd lengths, border rank, or mixed-state decompositions is intended.
 
 ## Proof and trust level
@@ -55,13 +55,13 @@ The Lean command uses the requested Lean 4.33.1 toolchain and prebuilt Mathlib d
 
 ### Results on 20 December 2026 UTC
 
-* Certificate regeneration matched byte for byte. The checker returned triple bounds \((20,12,11,12,16,20)\) for \(N=0,\ldots,5\) and \(55>50\).
+* Certificate regeneration matched byte for byte. The checker returned triple bounds $`(20,12,11,12,16,20)`$ for $`N=0,\ldots,5`$ and $`55>50`$.
 * [mutate.py](mutate.py) accepted the control and rejected 302 separate corruptions with the expected diagnostics. These comprise 36 changes to the product sum, 16 decoder signs, 243 support flags or scores, six triple bounds and one capacity.
 * [verify.py](lean/verify.py) returned `PASS: rank_R5` with the three axioms above. Lean separately rejected a wrong weight, a decoder denominator of 7, and a strengthened false mask inequality.
 
 ### Certificate format
 
-`terms` lists weights and site words for the unnormalized tensor. The symbols 0, 1, +, − denote \((1,0),(0,1),(1,1),(1,-1)\). `decoder8` gives the integer matrix of the final output transformation before division by 8. Both pair indices are ordered 00, 01, 10, 11. Each key in `masks` describes a triple support after the middle transform, with `*` denoting both bits. Its values are the even occupancy flags in the order 000, 011, 110, 101, the odd flags in the corresponding antipodal order, and the score. `demand` lists the six lower bounds and `capacity` the global upper bound.
+`terms` lists weights and site words for the unnormalized tensor. The symbols 0, 1, +, − denote $`(1,0),(0,1),(1,1),(1,-1)`$. `decoder8` gives the integer matrix of the final output transformation before division by 8. Both pair indices are ordered 00, 01, 10, 11. Each key in `masks` describes a triple support after the middle transform, with `*` denoting both bits. Its values are the even occupancy flags in the order 000, 011, 110, 101, the odd flags in the corresponding antipodal order, and the score. `demand` lists the six lower bounds and `capacity` the global upper bound.
 
 ## Prior work and limitations
 

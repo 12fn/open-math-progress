@@ -5,9 +5,9 @@
 In [Fack, Lievens and Van der Jeugt, §2 and §3](https://backoffice.biblio.ugent.be/download/324026/1127477), the ordinary binary coupling tree in $G_n$ has $n+1$ distinct leaf labels. Adjoining leaf 0 to its root gives an unrooted extended tree with $n+2$ leaves. The children are unordered. Conversely, delete 0, root at its former neighbour, and retain that degree-two root. These operations are inverse up to isomorphism. We use parentheses for the resulting rooted term, with 0 implicit.
 
 A move on an internal edge replaces the current pairing of its four incident branches by either other pairing. This is precisely the rotation of §2, Fig. 2. In the term, orient the edge away from 0. If the child has branches $A,B$ and its sibling is $C$, the possibilities in this position are
-\[
- ((A,B),C),\qquad ((A,C),B),\qquad ((B,C),A).
-\]
+```math
+((A,B),C),\qquad ((A,C),B),\qquad ((B,C),A).
+```
 The fourth branch leads back towards 0, possibly just to 0. Thus edges incident to the root are included. Ordering children for free permits all three expressions. We count individual interchanges.
 
 **Pair theorem.** The following two trees in $G_{11}$ have distance exactly **24**.
@@ -97,18 +97,18 @@ The checker removes the skeleton of each supplied source from the generated set 
 ### Independent check on the sizes of the quotients
 
 For an involution swapping $r$ disjoint pairs of distinct labels and fixing $s$ others, let $F(r,s)$ count fixed unordered binary terms on the labels. Here $F(0,1)=1$. For $2r+s\ge2$,
-\[
+```math
 2F(r,s)=
 \sum_{\substack{0\le i\le r,\,0\le j\le s\\0<i+j<r+s}}
- \binom ri\binom sj F(i,j)F(r-i,s-j)
- +[s=0]\,2^r F(0,r).
-\]
+\binom ri\binom sj F(i,j)F(r-i,s-j)
++[s=0]\,2^r F(0,r).
+```
 Temporarily order the two children at the root, which is a twofold choice because their distinct label sets are nonempty and disjoint. If the permutation fixes each child, the first receives some full orbits, giving the sum. If the children are exchanged there can be no fixed label. Choose one of each pair for the first child, choose its tree freely, then the other child is determined. These cases exhaust the possibilities.
 
 With $p$ colour pairs the coloured trees are the orbits of the group of $2^p$ independent swaps on distinct-tip terms. An orbit contributes exactly the group order to the sum of stabilizer sizes, by the orbit-stabilizer formula. Counting the same incidences permutation first gives the number of slots as
-\[
- 2^{-p}\sum_{i=0}^p\binom pi F(i,12-2i).
-\]
+```math
+2^{-p}\sum_{i=0}^p\binom pi F(i,12-2i).
+```
 The Python checker compares this count with the sum of every row. This verifies the sizes without using rank intervals.
 
 

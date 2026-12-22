@@ -3,9 +3,9 @@
 > **Checking status (22 December 2026):** the bound for free rectangles and their limit is proved in Lean; other boundary conditions are on paper. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
 
 **Verdict — proved.** Let $a_0(G)$ be the number of acyclic orientations of a connected graph having a specified vertex as the unique source. Let $\alpha_0$ be its limiting exponential growth factor per vertex. For the truncated square tiling,
-\[
- \boxed{\alpha_0((4\cdot8^2))\le 435^{1/8}<21^{1/4}.}
-\]
+```math
+\boxed{\alpha_0((4\cdot8^2))\le 435^{1/8}<21^{1/4}.}
+```
 The proved upper bound is between 2.137032648 and 2.137032649.
 
 ## Exact statement settled

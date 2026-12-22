@@ -2,10 +2,10 @@
 
 ## Unproved here • Feller–Lewark Question A
 
-For every oriented link \(L\subset S^3\) with a positive number of components, is
-\[
-                         g_{\mathbb Z}(L)=g_{\rm alg}(L)\ ?
-\]
+For every oriented link $`L\subset S^3`$ with a positive number of components, is
+```math
+g_{\mathbb Z}(L)=g_{\rm alg}(L)\ ?
+```
 I favor equality. This is [Feller and Lewark's conjecture](https://arxiv.org/pdf/1611.02679v3#page=1). [Their later work](https://arxiv.org/abs/1905.08305) covers knots and [Feller, Park and Powell](https://arxiv.org/abs/2012.14367) cover boundary links. I found no general solution in the recheck. The direction still needed in general is the algebraic upper bound from a cyclic surface.
 
 **Evidence.** Equality holds in every one of the 485 interval rows of the pinned 4,188-row workbook. The crossing numbers in the selection run from 6 to 11. The numbers of rows with 2, 3, 4, 5 components are 140, 200, 114, 31 respectively. The common genus runs through 0, 1, 2, 3, 4 with frequencies 28, 405, 39, 12, 1. All attain the bound on the given diagram surface. Even the two smooth annuli with an obstructed cyclic annulus have exact equality at one. There is also the infinite realization result in the proof, with nonzero linking numbers and arbitrary excess of cyclic over ordinary genus. The evidence is especially interesting because of these non-boundary examples. The finite sample is selected for ambiguous database entries and is not a random sample of links.

@@ -14,7 +14,7 @@ The proof now credits Alekseyev and Pevzner's earlier Gröbner-basis computation
 
 ## Verification rerun
 
-The smaller run used the functions in `verify.py`. The script has no size flags, so the driver ran `check_families()` with its built-in bounds and restricted the table loop to \(1\le n\le12\) and \(2\le k\le6\). It compared each pair with the base and with any corresponding stored table or BFS file. It forced the recurrence when \(k\ge n\), and ran the checked all-ones center cases \((12,4),(10,5),(8,6)\). Both commands exited with status 0. They ran sequentially on one CPU core each, with a per-process address-space limit of 3,906,250 KiB.
+The smaller run used the functions in `verify.py`. The script has no size flags, so the driver ran `check_families()` with its built-in bounds and restricted the table loop to $`1\le n\le12`$ and $`2\le k\le6`$. It compared each pair with the base and with any corresponding stored table or BFS file. It forced the recurrence when $`k\ge n`$, and ran the checked all-ones center cases $`(12,4),(10,5),(8,6)`$. Both commands exited with status 0. They ran sequentially on one CPU core each, with a per-process address-space limit of 3,906,250 KiB.
 
 Family and moment output and the final summary follow. The 60 intervening lines each reported `cells OK` for one parameter pair.
 
@@ -33,7 +33,7 @@ Verification took 4.73 seconds with a peak resident size of 19,968 KiB.
 
 ## Example
 
-`python3 -B fpt.py 12 6` printed the following table. The 12 rows sum to \(23!!\), the total number of adjacency matchings on 24 ends.
+`python3 -B fpt.py 12 6` printed the following table. The 12 rows sum to $`23!!`$, the total number of adjacency matchings on 24 ends.
 
 ~~~text
 12 6 1 1 2137861 38382065674 43365402864 0 0 0 0 0 0 0 0

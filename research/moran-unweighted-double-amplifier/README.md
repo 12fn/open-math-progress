@@ -11,9 +11,9 @@
 **Verdict — DONE for the local existence question.** A connected simple
 unweighted graph on 128 vertices, with maximum degree three, beats the
 128-vertex complete graph under **both** pure updating rules for every
-\[
-                  1<r\le 1+\frac{1}{330000}.
-\]
+```math
+1<r\le 1+\frac{1}{330000}.
+```
 The placement is a single mutant chosen uniformly over sites, with
 resident fitness 1 and mutant fitness $r$. Use the same graph for
 both experiments.

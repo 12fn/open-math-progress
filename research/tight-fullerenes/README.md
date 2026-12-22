@@ -6,11 +6,11 @@
 
 **Prior work and verification (audited 20 December 2026).** The infinite family is [Buchstaber–Erokhovets, Construction 2.12.3](https://doi.org/10.1070/IM8665), and published computations already cover part of the range. We found no earlier proof that tight fullerenes exist at every admissible order. Our contribution is the proof that every member of the family is tight, which together with the classical "only if" settles the Deza–Dutour–Fowler conjecture. An independent [Opus referee](audit-opus/AUDIT.md) rebuilt the family from the prose: 0 railroads for n = 20 and all even n from 24 to 200, plus n = 202, 512, 1000, 2026, 4002 and 10000. Its own fullerene enumeration matches the classical counts for n ≤ 32, and it re-ran the Lean proof (standard axioms). The Steinitz/polarity step is on paper only.
 
-**Verdict — proved.** A tight fullerene on \(n\) vertices exists if and only if \(n=20\) or \(n\) is even and at least 24.
+**Verdict — proved.** A tight fullerene on $`n`$ vertices exists if and only if $`n=20`$ or $`n`$ is even and at least 24.
 
 The requested assertion appears in Michel Deza and Mathieu Dutour, [*Zigzag Structures of Simple Two-faced Polyhedra*, arXiv:math/0212352v2, §7, p. 29](https://arxiv.org/pdf/math/0212352v2#page=29). The sentence reads, with mathematical typography restored,
 
-> It was conjectured in [DDF02] that for any even \(n\ge 20\), \(n\ne 22\), there exists a tight \(5_n\).
+> It was conjectured in [DDF02] that for any even $`n\ge 20`$, $`n\ne 22`$, there exists a tight $`5_n`$.
 
 This is the ordinary pentagon–hexagon problem. It includes the dodecahedron. It excludes all railroads, including self-intersections, and imposes no condition on the simplicity or number of zigzags. No isolation of pentagons is required.
 

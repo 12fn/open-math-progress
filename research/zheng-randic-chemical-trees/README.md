@@ -8,13 +8,13 @@
 **Zheng’s conjecture is false.** The true limit is the unique negative root $\beta$ of
 
 **Priority (audited 20 December 2026): this is not a new result.** [Damir Vukičević, *Which generalized Randić indices are suitable measures of molecular branching?*, Discrete Appl. Math. 158 (2010) 2056–2065](https://doi.org/10.1016/j.dam.2010.08.013) determined the same sharp negative threshold for chemical trees, with the same equation (ours is Vukičević's multiplied by 4). Together with the monotonicity Zheng states, that already shows α̃(n) → λ ≈ −0.7926 rather than α₁ ≈ −0.7471, so Zheng's conjecture (MATCH 60 (2008), p. 565) is false. We found no paper saying so explicitly. Our contribution is an independent proof, with an explicit competing family, certified enclosures and a Lean check, confirmed by an independent [Opus referee](audit-opus/AUDIT.md). The referee brute-forced all chemical trees to n = 18 and ran an exact computation to n = 400. Unpublished.
-\[
- 4\cdot 2^x-11\cdot 4^x+4\cdot 6^x+2\cdot 12^x+16^x=0.
-\]
+```math
+4\cdot 2^x-11\cdot 4^x+4\cdot 6^x+2\cdot 12^x+16^x=0.
+```
 The certified enclosure is
-\[
- -0.792629739681396491 < \beta < -0.792629739681396490 .
-\]
+```math
+-0.792629739681396491 < \beta < -0.792629739681396490 .
+```
 
 ## Statement settled
 

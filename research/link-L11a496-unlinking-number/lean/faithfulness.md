@@ -49,9 +49,9 @@ under four separate corruptions. It runs on temporary files under `lean/`.
   the duplicates gives the form `B` on `Vec` with weights 2,2,2,1.
 - `nonembedding`, `noFit` and `latticeFromPD` quantify over unbounded
   integers. Lean uses a short variant of the argument in [§2](../proof.md).
-  If the fourth entry of \(x\) vanishes, the first three entries of
-  \(x-z\) would have squares summing to seven, since
-  \(B(x-z,x-z)=4+7+4=15\) and \(z_4^2=1\).
+  If the fourth entry of $`x`$ vanishes, the first three entries of
+  $`x-z`$ would have squares summing to seven, since
+  $`B(x-z,x-z)=4+7+4=15`$ and $`z_4^2=1`$.
   `impossibleSeven` rules this out by bounding each square. Hence the
   fourth entry of each short vector consumes its full square length.
   The resulting product cannot be zero. `latticeFromPD` takes the
@@ -68,17 +68,17 @@ under four separate corruptions. It runs on temporary files under `lean/`.
 - `milnorData` checks the inputs for [§3](../proof.md) directly on
   the original diagram. Every row meets the middle component.
   `mixed` gives signed row numbers. `passages` orders mixed
-  underpasses along the middle component. The symbols \(\pm1,\pm2\)
-  stand for signed meridians of \(A,C\), respectively. `coeffXY`
-  sums the products of signs over all ordered \(A,C\) letter pairs
-  with \(A\) earlier. That is the coefficient of \(XY\) in the
+  underpasses along the middle component. The symbols $`\pm1,\pm2`$
+  stand for signed meridians of $`A,C`$, respectively. `coeffXY`
+  sums the products of signs over all ordered $`A,C`$ letter pairs
+  with $`A`$ earlier. That is the coefficient of $`XY`$ in the
   [nonrepeating Magnus expansion](https://arxiv.org/pdf/math/0510507v3#page=9).
   Python accumulates prefix coefficients instead.
 
 ## Formal boundary
 
 `endpoints` proves a **conditional** statement about two natural numbers
-\(c,u\). Its hypotheses are the trace inequality, the geometric meaning
+$`c,u`$. Its hypotheses are the trace inequality, the geometric meaning
 of a valid unlinking movie, the signed signature bound in the nullity-zero
 case, and the implication from equality to the paired Gram representation
 in dimension seven. The last implication specializes McCoy–Park Theorem

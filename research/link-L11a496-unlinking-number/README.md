@@ -9,9 +9,9 @@
 
 **Prior work and verification (audited 20 December 2026).** LinkInfo lists unlinking_number [3,4], and a four-change unlinking is already public for all orientations. **The new part is the lower bound, u ≥ 4.** An independent [Opus referee](audit-opus/AUDIT.md) matched the diagram byte for byte to LinkInfo's L11a496{0,0}. It confirmed the 4-change unlinking (and that no 3-subset of this diagram unlinks). It re-derived u ≥ 4 from the signature bound plus the Milnor invariant |μ̄(123)| = 1. The companion claim c₄ = 4 relies on cited results (Nagel–Owens, McCoy–Park) that the referee could not re-check offline. Recent citation coverage of the link tables was incomplete in our search. Unpublished.
 [LinkInfo's L11a496{0,0} entry](https://knotinfo.org/linkinfo/results.php?searchmode=singleknot&desktopmode=0&mobilemode=0&submittype=singleknot&singleknot=L11a496%7B0%2C0%7D),
-\[
-                         \boxed{u(L)=c_4(L)=4}.
-\]
+```math
+\boxed{u(L)=c_4(L)=4}.
+```
 The first minimum ranges over every diagram. The second counts all
 transverse double points in a smooth proper normal immersion of three
 disks in the four-ball bounded by the link. The values apply to every
@@ -34,20 +34,20 @@ from the data. The four-change upper bound was already reported.
 
 ## Reason for the improvement
 
-The diagram gives \(k=3,\ \sigma=-4,\ \eta=0\) and the positive form
-\[
-               \begin{pmatrix}4&0&-2\\0&4&-2\\-2&-2&7\end{pmatrix}.
-\]
+The diagram gives $`k=3,\ \sigma=-4,\ \eta=0`$ and the positive form
+```math
+\begin{pmatrix}4&0&-2\\0&4&-2\\-2&-2&7\end{pmatrix}.
+```
 Three double points would all have to be positive. The
 [Nagel–Owens obstruction](https://arxiv.org/pdf/1503.03092v2#page=2)
-would require this Gram matrix in a lattice of weights \(2,2,2,1\).
+would require this Gram matrix in a lattice of weights $`2,2,2,1`$.
 A vector of square seven leaves just one vector of square four pairing
-to \(-2\) with it, whereas two orthogonal ones are required.
+to $`-2`$ with it, whereas two orthogonal ones are required.
 The precise nonembedding concerns the **paired-coordinate condition**
-in \(\mathbb Z^7\).
+in $`\mathbb Z^7`$.
 
 A separate argument uses zero pairwise linking and
-\(\lvert\bar\mu_{ACB}\rvert=1\) to rule out the same signed disk
+$`\lvert\bar\mu_{ACB}\rvert=1`$ to rule out the same signed disk
 configuration. For the upper bound, switch the first four rows of
 LinkInfo's PD, numbered from one. The seven moves in
 [proof.md §4](proof.md) leave three circles.
@@ -85,7 +85,7 @@ python -B mutate.py
 
 [check.py](check.py) pins the PD to a separate transcription, recomputes
 the faces, signs, linking and Magnus data, reduced Laplacian, minors,
-signature and nullity, enumerates vectors in \([-2,2]^7\) with the
+signature and nullity, enumerates vectors in $`[-2,2]^7`$ with the
 required equalities, and checks all face disks and heights by splicing
 a matching of half-edges. [certificate.json](certificate.json) stores
 the inputs and expected outputs. In `faces` each integer is the first

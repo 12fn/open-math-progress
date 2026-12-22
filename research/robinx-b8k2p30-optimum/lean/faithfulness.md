@@ -14,7 +14,7 @@ The definitions are in [Model.lean](Model.lean). The reference for the rules is 
 
 ## Feasible schedules in both directions
 
-* `Rows` has one natural number per team. The bit of weight \(2^s\) represents a home game in slot \(s\). The 14 numbers in `order` are exactly those powers for slots 5, 11, 4, 7, 10, 13, 0, 1, 12, 6, 2, 3, 9, 8. This enumeration order has no role in measuring succession or gaps. `rebuild order m = m` excludes higher bits. `pop` sums the 14 binary digits by division and remainder.
+* `Rows` has one natural number per team. The bit of weight $`2^s`$ represents a home game in slot $`s`$. The 14 numbers in `order` are exactly those powers for slots 5, 11, 4, 7, 10, 13, 0, 1, 12, 6, 2, 3, 9, 8. This enumeration order has no role in measuring succession or gaps. `rebuild order m = m` excludes higher bits. `pop` sums the 14 binary digits by division and remainder.
 * `rowOK` enforces seven home dates and both CA1 masks. The home mask is the sum of the weights of slots where CA1 forbids away. The away mask is the corresponding sum where CA1 forbids home. `allowed` checks that the chosen role is never forbidden. These are the exact parameters to `rowOK` in `patterns`.
 
 |Team|Home mask|Away mask|
@@ -34,7 +34,7 @@ The definitions are in [Model.lean](Model.lean). The reference for the rules is 
 
 ## Objective
 
-`repeats m` takes the low 13 bits of the exclusive-or of the mask and its one-bit right shift, then complements exactly those bits using 8191. Its bit \(s\) is one iff the roles at \(s,s+1\) agree, for \(0\le s<13\). This counts both home and away breaks, excluding wraparound. The intersection with its own right shift flags the constant triples, with one flag per starting slot. `breaks` and `triples` count these flags. `total` adds over all eight teams.
+`repeats m` takes the low 13 bits of the exclusive-or of the mask and its one-bit right shift, then complements exactly those bits using 8191. Its bit $`s`$ is one iff the roles at $`s,s+1`$ agree, for $`0\le s<13`$. This counts both home and away breaks, excluding wraparound. The intersection with its own right shift flags the constant triples, with one flag per starting slot. `breaks` and `triples` count these flags. `total` adds over all eight teams.
 
 `score` uses truncated natural subtraction for the global BR2 excess over six, adds the two CA3 costs together via `triples`, and includes `sep`. In `deficit`, the sum of the two truncated differences is the absolute difference. Subtracting this from four with truncation implements three required intervening slots. All weights are one. `budget` proves that any improving schedule spends at most 15 on `total r price + sep g pairs`.
 

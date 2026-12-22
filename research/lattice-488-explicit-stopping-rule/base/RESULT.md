@@ -2,10 +2,10 @@
 
 **Verdict — DONE for shortlist item 2.** For all independent sets at activity one, with no fixed boundary spins, the per-vertex growth factor satisfies the strict rational enclosure
 
-\[
+```math
 \boxed{1.549560101335769447091537724760 < \eta <
-       1.549560101335769447091538174606}.
-\]
+1.549560101335769447091538174606}.
+```
 
 Its width is exactly $449846/10^{30}=4.49846\times10^{-25}$. Both endpoints have the same first 23 digits after the decimal point. The entropy per vertex in natural units is $\log\eta$. There are **18 wrong entries among 57 populated cells** in each of the two archived free tables. Both orientations of the $4\times5$ patch give **21891571255589181059**, already printed by Zhang at $f(5,4)$. The $5\times5$ patch gives **400989410760263909570575**.
 
@@ -15,9 +15,9 @@ Its width is exactly $449846/10^{30}=4.49846\times10^{-25}$. Both endpoints have
 
 The task is to improve a published interval and correct specific tables. I found no author-stated conjecture asking for these particular digits. Zuhe Zhang's [arXiv:0810.0866v2, p. 17](https://arxiv.org/pdf/0810.0866#page=17) says of the 8.8.4 constant, “which is between 1.467007628... and 1.549560101....” Its parameters count grid lines. The later sources count octagons. For the latter write $f(m,n)$ for the number of vertex independent sets in an $m$-row, $n$-column array of octagons including their free edges, counting the empty set. Precisely the limit being bounded is
 
-\[
- \eta=\lim_{m,n\to\infty} f(m,n)^{1/(4mn+2m+2n)} .
-\]
+```math
+\eta=\lim_{m,n\to\infty} f(m,n)^{1/(4mn+2m+2n)} .
+```
 
 Zhang's [Melbourne copy of the journal article, §3, p. 7, Table 1](https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/cbbf657a-186d-5efe-8c97-9960ded05d57/content#page=8) and [2017 thesis, §7.3, pp. 107–108, Table 7.1](https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/68170a28-838a-58ad-8e6b-9fbd6ea8ea5d/content#page=126) say, with ellipsis spacing normalized, “which is between 1.549560101247... and 1.549560101400....” This is the stronger benchmark. The arXiv figure is shifted by one in both parameters, as explained in the proof. No omitted decimal digit in an earlier interval is needed. The new interval lies strictly inside even $(1.549560101248,1.549560101400)$.
 

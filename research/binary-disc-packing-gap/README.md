@@ -5,11 +5,11 @@
 This proof, its search and its checker were produced by an AI system.
 
 **Verdict — proved by a computer-assisted interval argument.** For every real
-\[
-        0.4532\le r\le 0.4917,
-        \qquad \delta(r)=\delta_1=\frac{\pi}{\sqrt{12}}.
-\]
-Here \(\delta(r)\) is the supremum, over all interior-disjoint plane packings of discs of radii 1 and \(r\), of the limsup covered fraction of centred squares as their side tends to infinity. This closes the gap between the first two intervals of Fernique's Corollary 2. The paper's other gaps are not addressed. Every doubly periodic packing using both radii has strictly smaller density. For general packings a single replacement in a triangular lattice attains equality with both sizes present.
+```math
+0.4532\le r\le 0.4917,
+\qquad \delta(r)=\delta_1=\frac{\pi}{\sqrt{12}}.
+```
+Here $`\delta(r)`$ is the supremum, over all interior-disjoint plane packings of discs of radii 1 and $`r`$, of the limsup covered fraction of centred squares as their side tends to infinity. This closes the gap between the first two intervals of Fernique's Corollary 2. The paper's other gaps are not addressed. Every doubly periodic packing using both radii has strictly smaller density. For general packings a single replacement in a triangular lattice attains equality with both sizes present.
 
 ## Statement settled
 

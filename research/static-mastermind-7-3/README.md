@@ -8,7 +8,7 @@
 > **Large files:** some generated or very large files are not in this repository. See [LARGE-FILES.md](LARGE-FILES.md) for what was left out, how to regenerate it, and SHA-256 hashes.
 
 
-**DONE. The exact minimum is \(g(7,3)=5\). Four fixed questions cannot identify every secret.**
+**DONE. The exact minimum is $`g(7,3)=5`$. Four fixed questions cannot identify every secret.**
 
 **Prior work and verification (audited 20 December 2026).** Goddard's table lists ≤ 5* (five questions by Bogomolny and Greenwell). We found no earlier exclusion of four. An independent [Opus referee](audit-opus/AUDIT.md) checked the five-question witness with two separate scorers and ran its own symmetry-reduced search (0 good four-question sets, even with colour counts revealed), cross-checked without symmetry. *Side observation by the referee:* the table's entry 4* at 3 positions and 4 colours appears too high, since the questions 001, 022, 312 already identify every secret. Unpublished; no human mathematician has checked it.
 

@@ -6,7 +6,7 @@
 
 ## The gaps
 
-An incomplete block design assigns \(v\) treatments to \(b\) blocks of \(k\) plots. It is E-optimal if the worst contrast between treatments is estimated as precisely as possible. J. P. Morgan's [*Optimal Incomplete Block Designs*](https://doi.org/10.1198/016214506000001329) (JASA 102 (2007) 655–663; [preprint](https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/library/preprints/T05-476.pdf#page=13)) lists the matrices such a design must have, and an online catalogue lists the designs. In the preprint (§5, p. 13) the ten-treatment case is the exception “where design existence for some of the 89 E-best graphs remains unsettled.”
+An incomplete block design assigns $`v`$ treatments to $`b`$ blocks of $`k`$ plots. It is E-optimal if the worst contrast between treatments is estimated as precisely as possible. J. P. Morgan's [*Optimal Incomplete Block Designs*](https://doi.org/10.1198/016214506000001329) (JASA 102 (2007) 655–663; [preprint](https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/library/preprints/T05-476.pdf#page=13)) lists the matrices such a design must have, and an online catalogue lists the designs. In the preprint (§5, p. 13) the ten-treatment case is the exception “where design existence for some of the 89 E-best graphs remains unsettled.”
 
 A graph is *E-best* when its discrepancy matrix has the smallest possible largest contrast eigenvalue, whether or not a design exists. The [catalogue file for 30 blocks](https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/database/v-q-k-b-ext/v10-q6-k5-b30-ext1.ig.txt.bz2) says:
 
@@ -16,7 +16,7 @@ The [design table](https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.or
 
 ## Ten treatments, blocks of five
 
-G1 to G89 are the catalogue's graph numbers, and \(j\ge0\) is any integer. The comparison is over all designs, including unequal replication and repeated treatments within a block.
+G1 to G89 are the catalogue's graph numbers, and $`j\ge0`$ is any integer. The comparison is over all designs, including unequal replication and repeated treatments within a block.
 
 | Blocks | Classes | Exact list |
 |---:|---:|---|
@@ -32,7 +32,7 @@ The exclusions at 30 blocks come from counting. Any five treatments fill 75 plot
 
 ## Seven further settings
 
-Here \(q\) is the concurrence excess, the remainder when \(r(k-1)\) is divided by \(v-1\), with \(r\) the replication. Each row gives every optimal class.
+Here $`q`$ is the concurrence excess, the remainder when $`r(k-1)`$ is divided by $`v-1`$, with $`r`$ the replication. Each row gives every optimal class.
 
 | v | q | k | Blocks | Classes |
 |---:|---:|---:|---|---|
@@ -44,9 +44,9 @@ Here \(q\) is the concurrence excess, the remainder when \(r(k-1)\) is divided b
 | 14 | 5 | 6 | 63 + 91j | G1 |
 | 14 | 5 | 7 | 58 + 26j | G1 |
 
-The 14-treatment graphs with \(q=3\) and \(q=5\) are stored in the catalogue as 1-complements, so their discrepancy matrices can contain −1. Larger block counts come from adding balanced incomplete block designs, which may repeat blocks.
+The 14-treatment graphs with $`q=3`$ and $`q=5`$ are stored in the catalogue as 1-complements, so their discrepancy matrices can contain −1. Larger block counts come from adding balanced incomplete block designs, which may repeat blocks.
 
-Four smaller counts satisfy the arithmetic conditions but cannot realize G1: 26 blocks at 13 treatments, 14 blocks at 14 treatments with \(q=3\), and 6 or 32 blocks at 14 treatments with \(q=5\). Morgan's catalogue already records these exclusions and lists the E-optimal designs at 26, 14 and 6 blocks. The short proofs here are independent checks. We do not determine the best design in 32 blocks.
+Four smaller counts satisfy the arithmetic conditions but cannot realize G1: 26 blocks at 13 treatments, 14 blocks at 14 treatments with $`q=3`$, and 6 or 32 blocks at 14 treatments with $`q=5`$. Morgan's catalogue already records these exclusions and lists the E-optimal designs at 26, 14 and 6 blocks. The short proofs here are independent checks. We do not determine the best design in 32 blocks.
 
 ## How hard this was
 

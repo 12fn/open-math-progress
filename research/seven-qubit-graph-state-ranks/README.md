@@ -13,9 +13,9 @@
 
 The source is [Schatzki, Ma, Solomonik and Chitambar, arXiv:2209.06320v2, §IV, p. 9](https://arxiv.org/pdf/2209.06320#page=9). The exact sentence, typeset with its printed exponent, is
 
-> Based on numerical CP decomposition, we suspect \(\operatorname{rank}(|R_{2n+1}\rangle)=3\cdot2^n\), but the question remains open.
+> Based on numerical CP decomposition, we suspect $`\operatorname{rank}(|R_{2n+1}\rangle)=3\cdot2^n`$, but the question remains open.
 
-Their own [Theorem II.1 and Proposition II.2](https://arxiv.org/pdf/2209.06320#page=3) give an upper bound of \(3\cdot 2^{n-1}\), so the literal guess is already contradicted there. I take the substantive question to be the rank within the proved interval. I establish equality with **the upper bound** for five and seven sites, and improve the lower bound for all larger odd rings. The catalogue target comes from the shortlist, §4 (unpublished note), not a conjecture stated by those authors.
+Their own [Theorem II.1 and Proposition II.2](https://arxiv.org/pdf/2209.06320#page=3) give an upper bound of $`3\cdot 2^{n-1}`$, so the literal guess is already contradicted there. I take the substantive question to be the rank within the proved interval. I establish equality with **the upper bound** for five and seven sites, and improve the lower bound for all larger odd rings. The catalogue target comes from the shortlist, §4 (unpublished note), not a conjecture stated by those authors.
 
 The exact milestone there is
 
@@ -31,11 +31,11 @@ I use unrestricted complex tensor rank with one factor per qubit, as in equation
 | All 158 selected nine-site rows, including 288 | 113 at least 22, another 43 at least 21 |
 | Remaining 487, 533 | 16–24, with 17 and 19 excluded. See the shared prism reduction in §8. |
 
-For \(m\ge3\), let \(D_m=4+2(m-1)/(3m-1)+2(m-2)/(3m-4)+16/7\). Then
-\[
- r(C_{2m+1})\ \ge\ \frac{3D_m}{2(1+D_m)}\,2^m .
-\]
-The coefficient tends to \(240/181\), about 1.326. The stronger rounded inequality is (5) of [proof.md](proof.md). The previously published lower bound was \(2^m+1\). No optimality of this new lower bound is claimed.
+For $`m\ge3`$, let $`D_m=4+2(m-1)/(3m-1)+2(m-2)/(3m-4)+16/7`$. Then
+```math
+r(C_{2m+1})\ \ge\ \frac{3D_m}{2(1+D_m)}\,2^m .
+```
+The coefficient tends to $`240/181`$, about 1.326. The stronger rounded inequality is (5) of [proof.md](proof.md). The previously published lower bound was $`2^m+1`$. No optimality of this new lower bound is claimed.
 
 The [row-level results](bounds.tsv) have columns ID, proved lower bound, certified upper bound. A dash means no upper certificate submitted. There are 24-term product sums for 115 nine-site rows. [graphs.txt](graphs.txt) identifies the exact inputs as site count, ID, catalogue interval and two-digit edges with zero-based endpoints. These are the minimum-edge representatives from [Danielsen's database](https://www.codetables.de/larsed/entanglement/), selected by the sixth field. The extra ID 8 in the results denotes the standard five-cycle used here.
 

@@ -9,25 +9,25 @@
 
 **Prior work and verification (audited 20 December 2026).** Chang and Shrock state α₀(sq) < 3 as a conjecture and report a numerical estimate of 2.862213752 by inference; the previous rigorous bound is Merino–Welsh's 3.21. We found no earlier rigorous proof below 3. Our bounds 79^{1/4} < 2.9814 and 930550^{1/13} < 2.87829 are rigorous but weaker than the estimate. An independent [Opus referee](audit-opus/AUDIT.md) checked the short proof line by line, brute-forced a₀ for grids up to 4×4 (a₀(3×3) = 79, so the block constant is tight), and re-checked the full certificate on 41,835 row partitions with its own transfer matrix. Unpublished.
 
-\[
- \boxed{\alpha_0(sq)\le 930550^{1/13}<2.87829<3.}
-\]
+```math
+\boxed{\alpha_0(sq)\le 930550^{1/13}<2.87829<3.}
+```
 
-The requested strict inequality has a shorter proof independent of the large certificate. For every free \(m\)-by-\(n\) vertex rectangle \(G\) and any fixed source,
-\[
- a_0(G)\le 79^{\lfloor m/2\rfloor\lfloor n/2\rfloor},
- \qquad \alpha_0(sq)\le79^{1/4}<3.
-\]
+The requested strict inequality has a shorter proof independent of the large certificate. For every free $`m`$-by-$`n`$ vertex rectangle $`G`$ and any fixed source,
+```math
+a_0(G)\le 79^{\lfloor m/2\rfloor\lfloor n/2\rfloor},
+\qquad \alpha_0(sq)\le79^{1/4}<3.
+```
 
 ## Exact target
 
 From Chang and Shrock, [*Asymptotic Behavior of Acyclic and Cyclic Orientations of Directed Lattice Graphs*, arXiv:1810.07357v1, §IV, p. 24](https://arxiv.org/pdf/1810.07357#page=24), transcribing their formulas,
 
-> \(\alpha_0(\Lambda)<\alpha_{0,u,w}(\Lambda)\)  (4.12)
+> $`\alpha_0(\Lambda)<\alpha_{0,u,w}(\Lambda)`$  (4.12)
 >
-> \(\alpha_{0,u,w}(sq)=3\)  (4.19)
+> $`\alpha_{0,u,w}(sq)=3`$  (4.19)
 
-This settles (4.12) at \(\Lambda=sq\). See [proof.md](proof.md) for the self-contained proofs, including existence and agreement of the joint and iterated limits with free or ordinary periodic boundary conditions. The definition is the paper's prescribed single source on pp. 3–4. Allowing any one source has the same growth rate.
+This settles (4.12) at $`\Lambda=sq`$. See [proof.md](proof.md) for the self-contained proofs, including existence and agreement of the joint and iterated limits with free or ordinary periodic boundary conditions. The definition is the paper's prescribed single source on pp. 3–4. Allowing any one source has the same growth rate.
 
 ## Why the bound is strict
 

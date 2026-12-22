@@ -5,9 +5,9 @@
 **Prior work and verification (21 December 2026).** The problem is from [Gillibert, Lachmann and Müllner (arXiv:2004.13861)](https://arxiv.org/abs/2004.13861), whose remark after Theorem 1.1 reports a lower bound of 15 in dimension 4, from an unpublished computation credited to Scheucher. That is the strongest bound we could verify. We found no construction of 16 points, but since the baseline itself is unpublished, a private result cannot be excluded. Three of ten citing works could not be identified. An independent [Opus referee](audit-opus/AUDIT.md) checked all 65,536 certificate boxes in exact rational arithmetic, and a separate search that does not use the certificate also reaches every subset. Every arc endpoint is at least 1/64 from every point and no arc exceeds 31/32 of the circle, so the result holds for closed, open or half-open arcs. The Lean statement is faithful (standard axioms only). Unpublished.
 
 **Verdict — proved, including a Lean 4 kernel check.** There exists a set $C\subset\mathbb T^4$ of size 16 such that for every $S\subseteq C$ some product $B$ of four closed circular intervals, each having two distinct endpoints, satisfies $B\cap C=S$. Thus
-\[
+```math
 \boxed{\operatorname{VC}(\mathcal B_{\rm per}^4)\ge 16.}
-\]
+```
 
 **Exact target.** NOVELTY.md, item 6 (unpublished note) calls for “A four-axis periodic box construction attaining 16.” The [source paper, p. 2, remark following Theorem 1.1](https://arxiv.org/pdf/2004.13861#page=2) reports “the lower bound $\operatorname{VC}(\mathcal B_{\rm per}^{4})\ge 15$” (formula typeset here). Pierre Gillibert, Thomas Lachmann and Clemens Müllner credit the computer-assisted bounds there to **Manfred Scheucher** by personal communication. The paper gives the baseline. The specific 16-point target comes from the shortlist.
 

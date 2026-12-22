@@ -4,20 +4,20 @@
 
 Martin Strehler, [*Reversing piles of two cards by adjacent transpositions*, arXiv:2612.11309v1, §5, p. 7](https://arxiv.org/pdf/2612.11309v1#page=7), writes
 
-> For \(n = 24\) and \(n = 26\) the bound is 376 and 442; we have not found solutions of that length.
+> For $`n = 24`$ and $`n = 26`$ the bound is 376 and 442; we have not found solutions of that length.
 
 **Prior work (audited 19 December 2026).**
 
 Our result is an independent confirmation; priority belongs to [vv12x in FlareZ123/sniper, 9 December 2026](https://github.com/FlareZ123/sniper/blob/895330e2c57053dc1af7dbb62b16bfabeb64efbf/problems/winkler-card-pile-reversal/sims/Winkler11.lean) for attaining both of [Strehler’s bounds](https://arxiv.org/pdf/2612.11309v1#page=7). The [24-pile](https://github.com/FlareZ123/sniper/commit/4c8fd81f1d91f426087eeb71e1eaf1a0b3c0aa49) and [26-pile](https://github.com/FlareZ123/sniper/commit/e6f9eee6d51199616b81bd3d2c40b89afa8bb46c) constructions gave both move certificates and Lean proofs. [Helium55](https://github.com/Helium55/oeis-a013927-n24/tree/5598c4139c7d5aa15cbc9156f8163db5deb64d76) and [vinnor](https://github.com/vinnor/proof-ledger/tree/e91ce803788804cd81621672ffb945d3b081c328/conjectures/strehler-piles-24) also published 376-exchange certificates for 24 piles on 15 December 2026. We claim no new minimum.
 
-The problem starts with pile \(i\) containing two copies of \(i\). One step exchanges one card from each of two adjacent piles. The desired final pile \(i\) contains two copies of \(n+1-i\).
+The problem starts with pile $`i`$ containing two copies of $`i`$. One step exchanges one card from each of two adjacent piles. The desired final pile $`i`$ contains two copies of $`n+1-i`$.
 
 | Piles | Lower bound | Verified length | Certificate | Lean theorem |
 |---:|---:|---:|---|---|
 | 24 | 376 | 376 | [24.txt](certs/24.txt) | `Piles.optimal24` |
 | 26 | 442 | 442 | [26.txt](certs/26.txt) | `Piles.optimal26` |
 
-[proof.md](proof.md) gives a self-contained potential proof for the lower bound, the two complete wave lists, and replay pseudocode. Each text certificate consists of the size followed by one-based boundary indices. In **original labels**, boundary \(i\) exchanges the minimum of pile \(i\) with the maximum of pile \(i+1\). In **destination labels** these choices are reversed.
+[proof.md](proof.md) gives a self-contained potential proof for the lower bound, the two complete wave lists, and replay pseudocode. Each text certificate consists of the size followed by one-based boundary indices. In **original labels**, boundary $`i`$ exchanges the minimum of pile $`i`$ with the maximum of pile $`i+1`$. In **destination labels** these choices are reversed.
 
 ## Verification and trust
 

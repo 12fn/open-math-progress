@@ -12,15 +12,15 @@ We checked against the PDF that Eriksson's model, equation (1), is the product o
 
 **The answer is no over every field.** There is a full rooted binary tree on 19 vertices whose toric ideal cannot be generated in degree at most two. This disproves both [Conjectures 1 and 2 of Eriksson](https://arxiv.org/pdf/math/0401175#page=2). We use the fully observed model of equation (1), with four shared parameters and no extra root parameter. The conclusion holds both before and after identification of equal columns.
 
-**Generator degrees are unbounded.** For each integer \(d\ge3\) a second construction gives a full rooted binary tree with an indispensable degree-\(d\) binomial after column identification. In either presentation every generating set contains a polynomial of degree at least \(d\).
+**Generator degrees are unbounded.** For each integer $`d\ge3`$ a second construction gives a full rooted binary tree with an indispensable degree-$`d`$ binomial after column identification. In either presentation every generating set contains a polynomial of degree at least $`d`$.
 
 ## Why 19 vertices suffice
 
-Start with the perfect binary tree on 15 vertices. Twice add a new root with the existing tree and a single new leaf as children. In transition order \(00,01,10,11\), three of the columns are
-\[
- A=(14,0,1,3),\qquad B=(6,0,3,9),\qquad Z=(18,0,0,0).
-\]
-The only decomposition of \(2A\) into two columns is \(A+A\), yet \(3A=B+2Z\). Thus the cube of the variable for \(A\) is isolated in a nonsingleton fiber under quadratic moves. Equivalently, setting that variable to one and every other distinct-column variable to zero kills every quadratic relation and sends \(X_A^3-X_B X_Z^2\) to one. The [paper proof](proof.md) establishes the decomposition claim by counting ancestors and gives the full construction for arbitrary \(d\).
+Start with the perfect binary tree on 15 vertices. Twice add a new root with the existing tree and a single new leaf as children. In transition order $`00,01,10,11`$, three of the columns are
+```math
+A=(14,0,1,3),\qquad B=(6,0,3,9),\qquad Z=(18,0,0,0).
+```
+The only decomposition of $`2A`$ into two columns is $`A+A`$, yet $`3A=B+2Z`$. Thus the cube of the variable for $`A`$ is isolated in a nonsingleton fiber under quadratic moves. Equivalently, setting that variable to one and every other distinct-column variable to zero kills every quadratic relation and sends $`X_A^3-X_B X_Z^2`$ to one. The [paper proof](proof.md) establishes the decomposition claim by counting ancestors and gives the full construction for arbitrary $`d`$.
 
 ## Verification
 

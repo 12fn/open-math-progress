@@ -22,10 +22,10 @@ The laboratories can jointly measure their own blocks, with one copy, no entangl
 | Further conclusion | Exact scope |
 |---|---|
 | Two versus five | The same assignment works on all 21 cuts. This contradicts Theorem 3 of the **preprint** read as an ordinary LOCC statement about all faithful realizations. |
-| Message count | On \(1234\to567\) exactly 18 distinct classical messages are necessary and sufficient for the first assignment. |
+| Message count | On $`1234\to567`$ exactly 18 distinct classical messages are necessary and sufficient for the first assignment. |
 | Reverse direction | On a dense open set of faithful parameters of full measure, no smaller block can be the sender in a perfect one-way protocol on any cut. The first assignment lies inside an open set where precisely the larger-to-smaller directions work. |
-| Dependence on rays | A second faithful assignment forbids both one-way directions on \(1234\mid567\), also on an open neighborhood. |
-| Arbitrary faithful rays | On \(2346\mid157\) a local orthogonality-preserving projection always has a possible outcome eliminating at least seven labels and allowing the receiver to finish. Its other outcome may be inconclusive. |
+| Dependence on rays | A second faithful assignment forbids both one-way directions on $`1234\mid567`$, also on an open neighborhood. |
+| Arbitrary faithful rays | On $`2346\mid157`$ a local orthogonality-preserving projection always has a possible outcome eliminating at least seven labels and allowing the receiver to finish. Its other outcome may be inconclusive. |
 
 **Limits.** I do not settle perfect two-way LOCC for the second example, or whether every faithful assignment is perfectly distinguishable on some three-versus-four cut. The universal projection result excludes irreducibility if a possible eliminating branch suffices. It does not guarantee elimination in every branch. No claim is made for a different UPB of the same size, a change of basis in the span, or seven separated parties.
 

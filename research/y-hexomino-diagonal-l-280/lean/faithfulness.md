@@ -1,6 +1,6 @@
 # What the Lean file checks
 
-[The last hexomino under Diagonal Symmetry](https://sicherman.net/nl/6lallq.png) supplies the 280-copy upper bound. The source for this optimization is a web panel. The [related arXiv paper](https://arxiv.org/abs/2609.13641) uses the four-arm description \(P(3,1,1,0)\) of this tile. Its infinite strips differ from the finite region below.
+[The last hexomino under Diagonal Symmetry](https://sicherman.net/nl/6lallq.png) supplies the 280-copy upper bound. The source for this optimization is a web panel. The [related arXiv paper](https://arxiv.org/abs/2609.13641) uses the four-arm description $`P(3,1,1,0)`$ of this tile. Its infinite strips differ from the finite region below.
 
 ## Definitions
 

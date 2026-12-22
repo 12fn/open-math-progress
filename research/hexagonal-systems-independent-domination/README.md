@@ -20,9 +20,9 @@ Freeness refers to induced subgraphs. The cited source is the publication, also 
 ## Witness and proof
 
 Use unit basis vectors at $0^\circ$ and $60^\circ$. Take the sides of the regular tiling cells with the following centers, in nearest-neighbor units,
-\[
+```math
 (0,0),(1,0),(1,1),(2,1),(3,1),(4,1),(4,2),(5,0).
-\]
+```
 The first six cells form a path. Both remaining cells are leaves on the sixth. All three forbidden graphs have the same number of vertices as this graph. Start with the degree-three vertices and twice discard all vertices with fewer than two neighbors in the current set. The survivor counts are 8 here and 4, 4, 12 in the three forbidden graphs. An induced copy would have to be an isomorphism, so all three are excluded.
 
 [Proof, Sections 2–4](proof.md) gives the labeled faces, explicit sets of sizes 10 and 11 and a lower-bound calculation with just four matrix steps. The refutation is independent of the exhaustive census and of the infinite results.

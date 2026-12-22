@@ -2,7 +2,7 @@
 
 [The main proof](proof.md) uses the standalone checker `verify_all.py`, `check.cpp`, `corners.py` and `rows.cpp`. This second route is separate source. It has its own board enumeration, tile generation, representation of families, search and transcript verification. The programs were written in the same investigation. They share the mathematical reduction, including the possibility of meeting two scans at a strip, and they run on the same machine. This is independent implementation, not independent authorship.
 
-[The second dispatcher](crosscheck.py) varies \(w,h\) directly up to the area bound. It computes the weight of the outer square minus that of the translated notch and compares it with twice the tile count modulo four. It tests that its own plans exhaust the survivors. The full second computation accepts a negative record only when its own executable reports failure to tile and reproduces all the recorded counts. The `--part boundaries` option is a separate comparison with the primary solver.
+[The second dispatcher](crosscheck.py) varies $`w,h`$ directly up to the area bound. It computes the weight of the outer square minus that of the translated notch and compares it with twice the tile count modulo four. It tests that its own plans exhaust the survivors. The full second computation accepts a negative record only when its own executable reports failure to tile and reproduces all the recorded counts. The `--part boundaries` option is a separate comparison with the primary solver.
 
 ## What the records mean
 
@@ -20,14 +20,14 @@ The positive control is the published panel. The primary checker also has to rej
 
 ## Binary decision diagrams
 
-[zdd.cpp](zdd.cpp) and [second.cpp](second.cpp) use the same binary engine **within this second computation**. Its variables are cells, ordered by column then row. A node represents a family of subsets of the unprocessed cells. Terminal 0 is the empty family and terminal 1 contains exactly the empty set. The triple \((x,l,h)\) means all sets in \(l\), together with the sets in \(h\) augmented by cell \(x\). Child variables come strictly later. If \(h=0\), return \(l\). Node interning compares actual triples.
+[zdd.cpp](zdd.cpp) and [second.cpp](second.cpp) use the same binary engine **within this second computation**. Its variables are cells, ordered by column then row. A node represents a family of subsets of the unprocessed cells. Terminal 0 is the empty family and terminal 1 contains exactly the empty set. The triple $`(x,l,h)`$ means all sets in $`l`$, together with the sets in $`h`$ augmented by cell $`x`$. Child variables come strictly later. If $`h=0`$, return $`l`$. Node interning compares actual triples.
 
 The scan begins at terminal 1. In a full scan process either rows (mode 0) or diagonals (mode 1), sorting ties by column. In a two-ended scan process rows from each edge toward the strip. Assign every contained tile to its first cell in the processing order, which differs from the variable order.
 
-After a prefix, the sets are exactly the possible occupied cells beyond the prefix, with every placed tile meeting the prefix. At focus \(c\) there are two cases.
+After a prefix, the sets are exactly the possible occupied cells beyond the prefix, with every placed tile meeting the prefix. At focus $`c`$ there are two cases.
 
-1. Keep all sets containing \(c\), removing \(c\) from each.
-2. For each tile \(T\) starting at \(c\), keep all sets disjoint from \(T\) and add \(T\setminus\{c\}\) to each.
+1. Keep all sets containing $`c`$, removing $`c`$ from each.
+2. For each tile $`T`$ starting at $`c`$, keep all sets disjoint from $`T`$ and add $`T\setminus\{c\}`$ to each.
 
 Take their union. Case 2 ensures that the newly covered focus was previously free. All possible continuations fall into one of these cases, proving the invariant by induction. A complete scan succeeds exactly when its family is nonempty.
 
@@ -37,6 +37,6 @@ Single-cell transforms are cached using a negative operation identifier disjoint
 
 ## Two-ended binary join
 
-For B, [second.cpp](second.cpp) uses the same strip decomposition proved for the primary method. Its scan operations are per cell. It reflects the board horizontally for \((w,W)=(36,41)\) to change the order of the join. After the two scans the families contain only strip cells. Generate every contained internal Y, ordered by its first strip cell in column-major order.
+For B, [second.cpp](second.cpp) uses the same strip decomposition proved for the primary method. Its scan operations are per cell. It reflects the board horizontally for $`(w,W)=(36,41)`$ to change the order of the join. After the two scans the families contain only strip cells. Generate every contained internal Y, ordered by its first strip cell in column-major order.
 
 At each cell, traverse both diagrams concurrently. If the pending mask from internal tiles contains this cell, both diagrams must omit it. Otherwise either exactly one diagram includes it, or both omit it and a new internal Y must cover it. In the latter case try every disjoint internal Y starting here. Shift the mask one cell and continue. Each placement is confined to the strip and its last cell is processed before the end. Thus simultaneous arrival at the accepting terminals after the final cell suffices. The failed-state cache compares both node indices, the position and the complete pending mask. Its hash is only for indexing. The pending mask has 128 bits, enough for the five-column span at height at most 15. This proves the binary join criterion independently of the implementation in `rows.cpp`.

@@ -18,9 +18,9 @@ It has 42 vertices and **Grundy value exactly 12** under normal-play graph 0.33.
 
 Beaudou et al., [*Octal Games on Graphs: The game 0.33 on subdivided stars and bistars*, arXiv:1612.05772v3, p. 21](https://arxiv.org/pdf/1612.05772#page=21), state
 
-> Conjecture 26. For all \(n\ge 4\), there exists a caterpillar \(C\) such that \(\mathcal G_{0.33}(C)=n\).
+> Conjecture 26. For all $`n\ge 4`$, there exists a caterpillar $`C`$ such that $`\mathcal G_{0.33}(C)=n`$.
 
-**This proves the instances \(n=12,13,14\).** In particular the supremum on caterpillars is at least 14. The paper reports examples through 11. These computations give no upper bound, no proof of unboundedness and no minimality result for witness orders. The full conjecture remains unresolved here. [Prior-work check](PRIOR_WORK.md) records the searches, including blocked or rate-limited sources. I found no public solution of these cases there. I make no priority claim.
+**This proves the instances $`n=12,13,14`$.** In particular the supremum on caterpillars is at least 14. The paper reports examples through 11. These computations give no upper bound, no proof of unboundedness and no minimality result for witness orders. The full conjecture remains unresolved here. [Prior-work check](PRIOR_WORK.md) records the searches, including blocked or rate-limited sources. I found no public solution of these cases there. I make no priority claim.
 
 ## Evidence and trust
 
@@ -85,6 +85,6 @@ TMPDIR=. g++ -O3 -std=c++20 search.cpp -o search
 systemd-run --user --scope -q -p MemoryMax=6G ./search 31
 ```
 
-Use `25` instead of `31` to reach the requested candidate with a smaller run. The search uses two bare endpoints around \(k\) internal sites, with bit zero decorating the first internal site. The selected \((k,\mathrm{mask})\) pairs are \((25,5330942)\), \((28,45086534)\) and \((31,358588206)\). For the first, reclassify the two bare endpoints as added leaves to obtain the scout's path and mask \(5330942+1+2^{24}=22108159\). For the other two, keep the endpoints and shift the mask left by one to index the full path. No claim of exhaustive optimality relies on this program.
+Use `25` instead of `31` to reach the requested candidate with a smaller run. The search uses two bare endpoints around $`k`$ internal sites, with bit zero decorating the first internal site. The selected $`(k,\mathrm{mask})`$ pairs are $`(25,5330942)`$, $`(28,45086534)`$ and $`(31,358588206)`$. For the first, reclassify the two bare endpoints as added leaves to obtain the scout's path and mask $`5330942+1+2^{24}=22108159`$. For the other two, keep the endpoints and shift the mask left by one to index the full path. No claim of exhaustive optimality relies on this program.
 
 [Work log](NOTES.md) · [Conjectures](CONJECTURES.md) · [Outcome and follow-up](ESCALATION.md)

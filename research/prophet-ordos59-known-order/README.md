@@ -25,21 +25,21 @@ We found no all-k proof of weighted-Bernoulli extremality.
 Unpublished.
 
 **DONE under [TARGET.md](TARGET.md).** For every integer $k\ge1$,
-\[
-                         \boxed{r_k=\rho_k}.
-\]
+```math
+\boxed{r_k=\rho_k}.
+```
 The list may have any finite length and any independent nonnegative integrable laws in known fixed order. The online policy decides irrevocably on each offer as it arrives and may accept at most $k$ in total. The denominator is the expected sum of the $k$ largest **realized** rewards, required positive. The equality concerns infima. The construction approaching the shared value uses independent weighted Bernoullis.
 
 ## Evaluating the answer
 
 Put $d(t)=\mathbb E(k-\operatorname{Pois}(t))^+$ and $F(t)=\Pr(\operatorname{Pois}(t)<k)$. For $C>1$ start with $v_0=d$ and use
-\[
- v_m(t)=\int_0^\infty e^{-s}[v_{m-1}(t+s)+F(t+s)-C]^+\,ds .
-\]
+```math
+v_m(t)=\int_0^\infty e^{-s}[v_{m-1}(t+s)+F(t+s)-C]^+\,ds .
+```
 There is a unique $C>1$ with $v_{k-1}(0)=C-1$. The answer is $1/C$. This is the [supplied scalar formula](base/proof.md) on the full model. For example $r_1=1/2$ and
-\[
- 0.7215743822841827184753380<r_4<0.7215743822841827184753381.
-\]
+```math
+0.7215743822841827184753380<r_4<0.7215743822841827184753381.
+```
 The [supplied certificates](base/thresholds.json) now give width $10^{-60}$ for $r_k$ at $k=2,\ldots,12,16,20,25,32$.
 
 ## Main comparison

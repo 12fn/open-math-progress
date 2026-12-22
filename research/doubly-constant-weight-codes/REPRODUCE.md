@@ -43,4 +43,4 @@ python3 frame10.py
 bash verify
 ```
 
-The extraction script writes the paper's mislabelled \(a=8\) list to a separate folder named **prior** and leaves it out of the frame files. The six words for (5,7) come from Table I, as explained in the proof.
+The extraction script writes the paper's mislabelled $`a=8`$ list to a separate folder named **prior** and leaves it out of the frame files. The six words for (5,7) come from Table I, as explained in the proof.

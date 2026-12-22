@@ -14,17 +14,17 @@
 
 **DONE.** For the item 7 target “ONL/OFF < 0.6853 at k = 3” from the audit (unpublished note), the finite example has
 
-\[
- 0.6852488491048 < V/P < 0.6852488491049 .
-\]
+```math
+0.6852488491048 < V/P < 0.6852488491049 .
+```
 
 Here $V$ is the best online expected sum even with the specified order known and $P$ is the expected sum of the three largest realized values. Any guarantee against adversarial order must work on this order.
 
 **Stronger result.** The [proof](proof.md) identifies the exact infimum $\rho=1/c_*$ by the unique zero in equation (1) and proves
 
-\[
- 0.68523537308737325534163 < \rho < 0.68523537308737325534164 .
-\]
+```math
+0.68523537308737325534163 < \rho < 0.68523537308737325534164 .
+```
 
 This holds for independent nonnegative integrable rewards with known ordered laws, including the restriction to weighted Bernoullis. For weighted Bernoullis the same sharp value holds when the order is hidden, the multiset of laws is known and identities are revealed on arrival. Section 3 spells out the nonanticipating adversary allowed in that result. The finite ratio above refers to the specified order.
 
@@ -40,9 +40,9 @@ The result covers $k=3$. It does not address every $k>1$, an adversary who sees 
 
 In order, present three sure offers of $B$, 2,758 offers of $A$, 2,356 offers of 1 and one offer of $10^6$. The middle two blocks have success probability $1/2048$ per offer, and the last offer has success probability $10^{-6}$. All draws are independent, with zero on failure. For $s=2047/2048$ take
 
-\[
- A=1-s^{2356},\qquad B=A-(2356/2048)s^{5113}.
-\]
+```math
+A=1-s^{2356},\qquad B=A-(2356/2048)s^{5113}.
+```
 
 The online marginals before the sure block are $1,A,B$. The prophet uses the realized top three. This choice of prices makes the early sure offers valuable to the prophet while leaving the online optimum unchanged.
 

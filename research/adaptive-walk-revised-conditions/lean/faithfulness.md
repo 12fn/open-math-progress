@@ -1,10 +1,10 @@
 # What the Lean theorem says
 
-The target is the revised conjecture on p. 22 of [Rosenberg (2005)](https://rosenberglab.stanford.edu/papers/adaptive.pdf#page=6), using the definitions on p. 18. The theorem is \(\texttt{Walk.counterexample}\) in Result.lean. Its field is the finite variant in §§1–3 of the proof. All finite averages are ordinary sums divided by cardinalities in \(\mathbb R\). The construction uses real arithmetic on rational-valued expressions.
+The target is the revised conjecture on p. 22 of [Rosenberg (2005)](https://rosenberglab.stanford.edu/papers/adaptive.pdf#page=6), using the definitions on p. 18. The theorem is $`\texttt{Walk.counterexample}`$ in Result.lean. Its field is the finite variant in §§1–3 of the proof. All finite averages are ordinary sums divided by cardinalities in $`\mathbb R`$. The construction uses real arithmetic on rational-valued expressions.
 
 | Paper quantity | Lean definition and justification |
 |---|---|
-| Binary words of length \(N\) | CoreWalk.lean uses Cube n, functions from Fin n to ZMod 2. Adding unitAt i toggles exactly site i. This enumerates all one-letter neighbors once. adj is existence of such an index. |
+| Binary words of length $`N`$ | CoreWalk.lean uses Cube n, functions from Fin n to ZMod 2. Adding unitAt i toggles exactly site i. This enumerates all one-letter neighbors once. adj is existence of such an index. |
 | Parity check | V n is the binary space of dimension k n. NZ n removes zero. col cycles through a fixed enumeration of NZ n. covers proves surjectivity onto these labels. syn is the sum of the selected labels and hit tests zero syndrome. uniform and density certify uniform fibers. |
 | A class of landscapes | Seed n in Field.lean is the product of a cube, a coordinate and a Bool. av averages uniformly. The product average identity av_prod is in Moments.lean. Seeds are inhabited on the stated tail. A separate average over words for each seed implements independent uniform starting points. |
 | Nonnegative fitness and ties | field uses base at the translated word plus bit at the original word with a fair orientation. The Boolean equality in bit is equivalent to xor for the bit encoded as 0 or 1 and true encoded as 1. offset uses an arbitrary bijective enumeration. nonneg and distinct give nonnegativity and global injectivity. |
@@ -13,7 +13,7 @@ The target is the revised conjecture on p. 22 of [Rosenberg (2005)](https://rose
 | (i) | fraction averages the peak indicator. stats proves this equals p n for every seed and the mean length equals 1 minus p n. vanishing and length_limit are genuine limits along natural numbers. |
 | (ii) | law and good give equality of averages of every real test function across vertices. Indicators of arbitrary sets are included. |
 | (iii) | positive proves strict positivity of the covariance numerator for each fixed edge over seeds. Spatial.lean proves spatial for every seed. edgeProduct averages products over uniform directions and words, hence uniform oriented edges. The second endpoint is also uniform by shift. raw_edge proves the exact unperturbed product average. |
-| Failure of the bound | good includes a strict violation with \(\epsilon=1/2\) for every seed. gap uses the Mathlib bound on exp 1. counterexample packages existence at every \(n\ge7\) with both limits. |
+| Failure of the bound | good includes a strict violation with $`\epsilon=1/2`$ for every seed. gap uses the Mathlib bound on exp 1. counterexample packages existence at every $`n\ge7`$ with both limits. |
 
 ## Scope
 

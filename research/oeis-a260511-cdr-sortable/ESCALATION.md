@@ -10,9 +10,9 @@ is described in [RESULT.md](RESULT.md).
 [proof.md](proof.md) makes a successful first move depend only on one
 smaller word. The obstruction to counting directly from smaller totals
 is overlap. The same input can have several successful first contexts.
-For instance, for any \(n\ge 3\), the identity with the first and last
+For instance, for any $`n\ge 3`$, the identity with the first and last
 signs flipped can be sorted by correcting those endpoints in either
-order. Context 1 acts on the first letter alone and context \(n-1\) on
+order. Context 1 acts on the first letter alone and context $`n-1`$ on
 the last letter alone, by the move table in the proof.
 A recurrence tracking the intersections of those sets would be more
 useful than counting sequences of choices.

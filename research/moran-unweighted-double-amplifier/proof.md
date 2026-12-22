@@ -6,9 +6,9 @@ $(0,2,3,\ldots,62)$ and $(0,65,66,\ldots,125)$. Add all three edges
 within each of $\{62,63,64\}$ and $\{125,126,127\}$. Under uniform
 single-mutant initialization, for **each** $U\in\{\mathrm{Bd},\mathrm{dB}\}$
 and every $1<r\le 1+1/330000$,
-\[
- \rho^U_r(G)>\rho^U_r(K_{128}).
-\]
+```math
+\rho^U_r(G)>\rho^U_r(K_{128}).
+```
 Both advantages also have strictly positive derivatives at 1. Every
 nonzero vertex has a smaller neighbor, so this graph is connected.
 
@@ -20,18 +20,18 @@ Write $n=128$, $s=r-1$, let $x_v\in\{0,1\}$ indicate a mutant,
 and write $x^{v\gets u}$ for the state after $v$ copies $u$.
 The following argument works on either graph. Let $d_v$ be the degree,
 $p_v=\sum_{u\sim v}x_u/d_v$, and put $q_{vu}=0$ off edges. Define
-\[
+```math
 \begin{array}{c|ccc}
- & q_{vu}\ (u\sim v) & w_v & R_{vu}(s,x)\\ \hline
- \mathrm{Bd}&6/d_u&6/d_v&q_{vu}(1+s x_u)\\
- \mathrm{dB}&6/d_v&d_v&q_{vu}(1+s x_u)/(1+s p_v).
+& q_{vu}\ (u\sim v) & w_v & R_{vu}(s,x)\\ \hline
+\mathrm{Bd}&6/d_u&6/d_v&q_{vu}(1+s x_u)\\
+\mathrm{dB}&6/d_v&d_v&q_{vu}(1+s x_u)/(1+s p_v).
 \end{array}
-\]
+```
 The 6 is an arbitrary common rate scale. With $W=\sum_v w_v$ set
-\[
- L_s f(x)=\sum_{v,u}R_{vu}(s,x)[f(x^{v\gets u})-f(x)],\qquad
- F(x)=\sum_v w_v x_v .
-\]
+```math
+L_s f(x)=\sum_{v,u}R_{vu}(s,x)[f(x^{v\gets u})-f(x)],\qquad
+F(x)=\sum_v w_v x_v .
+```
 Dividing $L_s$ by the total rate gives the one-step expected increment.
 Indeed, for Bd the total is $6(n+s\sum x_u)$ and for dB each target has
 total 6, giving exactly the prescribed sampling laws.
@@ -50,14 +50,14 @@ Since $w_vq_{vu}=w_uq_{uv}$, $L_0F=0$. Write $L_s=L_0+sD_s$, using
 continuous extension at zero. For Bd the extra rates in $D_s$ are
 $q_{vu}x_u$. For dB they are $q_{vu}(x_u-p_v)/(1+s p_v)$. With
 $X_{ij}=x_i(1-x_j)$ we have
-\[
- A(x)=D_0F(x)=\sum_{i,j}a_{ij}X_{ij},\qquad
- a_{ij}=
- \begin{cases}
- w_j q_{ji}&\mathrm{Bd},\\
- \sum_k w_k q_{ki}q_{kj}/6&\mathrm{dB}.
- \end{cases}
-\]
+```math
+A(x)=D_0F(x)=\sum_{i,j}a_{ij}X_{ij},\qquad
+a_{ij}=
+\begin{cases}
+w_j q_{ji}&\mathrm{Bd},\\
+\sum_k w_k q_{ki}q_{kj}/6&\mathrm{dB}.
+\end{cases}
+```
 Indeed the Bd expression uses $x_u^2=x_u$. For dB the contribution at
 $v$ to $D_sF$ is $6w_v p_v(1-p_v)/(1+s p_v)$ by summing the extra
 rates against $x_u-x_v$. Expanding at zero gives the displayed source.
@@ -67,9 +67,9 @@ Take a symmetric nonnegative table $h$ with zero diagonal and put
 $H(x)=\sum_{i,j}h_{ij}X_{ij}$, using **ordered** pairs throughout.
 If $\sum_j h_{vj}\le B w_v$, changing $x_v$ from 0 to 1 changes $H$ by
 $\sum_j h_{vj}(1-2x_j)$, of absolute value at most $B w_v$. Consequently
-\[
- |D_s H|\le B D_s F.
-\]
+```math
+|D_s H|\le B D_s F.
+```
 For Bd this follows since the extra rates only copy mutants. For dB,
 at fixed target $v$, both $H$ and $F$ have increments equal to their
 respective 0-to-1 differences times $(x_u-x_v)$. Summing against the
@@ -79,24 +79,24 @@ targets with unanimous neighbors.
 
 Write $t_i=\sum_u q_{iu}$. The coefficient of $X_{ij}$ for $i\ne j$
 in $A+L_0H$ is
-\[
- e_{ij}=a_{ij}+\sum_k(q_{ki}h_{kj}+q_{kj}h_{ik})-(t_i+t_j)h_{ij}.
-\]
+```math
+e_{ij}=a_{ij}+\sum_k(q_{ki}h_{kj}+q_{kj}h_{ik})-(t_i+t_j)h_{ij}.
+```
 In fact, for $i\ne j$ a copy into $i$ replaces $X_{ij}$ by $X_{uj}$,
 and a copy into $j$ replaces it by $X_{iu}$. Reindexing the incoming
 terms gives this identity. Diagonal terms vanish identically.
 
 If all $e_{ij}\ge0$, a lower bound on fixation is
-\[
- f_s=\frac1W\left(F+\frac{sH}{1+(B+1)s}\right).
-\]
+```math
+f_s=\frac1W\left(F+\frac{sH}{1+(B+1)s}\right).
+```
 It has the required boundary values. Multiplying $W L_s f_s$ by
 $1+(B+1)s$ gives at least
 $s[(1+s)D_sF-A]\ge0$. Conversely if all $e_{ij}\le0$ and $Bs<1$,
 an upper bound is
-\[
- g_s=\frac1W\left(F+\frac{sH}{1-Bs}\right).
-\]
+```math
+g_s=\frac1W\left(F+\frac{sH}{1-Bs}\right).
+```
 Here $(1-Bs)W L_s g_s\le s[D_sF-A]\le0$.
 
 ## Applying the bounds
@@ -188,11 +188,11 @@ walks jumping from $i$ to $u$ at rates $q_{iu}$, with $T_{ii}=0$.
 The time is finite since, from each distinct pair, there is positive
 probability of following a finite path to a meeting within a unit of
 time. The minimum over the finitely many pairs is positive. Define
-\[
- (C T)_{ij}=\sum_u q_{iu}(T_{ij}-T_{uj})
-             +\sum_u q_{ju}(T_{ij}-T_{iu}),\qquad
- \tau_i=1+2\sum_u q_{iu}T_{iu}.
-\]
+```math
+(C T)_{ij}=\sum_u q_{iu}(T_{ij}-T_{uj})
++\sum_u q_{ju}(T_{ij}-T_{iu}),\qquad
+\tau_i=1+2\sum_u q_{iu}T_{iu}.
+```
 Conditioning on the first jump gives $CT=1$ off the diagonal. The
 restriction of $C$ to off-diagonal entries with zero boundary values
 is invertible. A positive maximum of a homogeneous solution propagates
@@ -204,22 +204,22 @@ Since $a$ is symmetric, uniqueness gives symmetry of $h$. Also $h\ge0$,
 since the same negative-minimum argument shows $C^{-1}$ maps
 nonnegative data to nonnegative solutions, and its transpose has
 nonnegative entries too. Then $e_{ij}=0$ and both fixation bounds give
-\[
- nW\rho'(1)=\sum_{ij} h_{ij}=\sum_{ij}a_{ij}T_{ij}.
-\]
+```math
+nW\rho'(1)=\sum_{ij} h_{ij}=\sum_{ij}a_{ij}T_{ij}.
+```
 For Bd the last sum equals $M=\sum_{ij}w_i q_{ij}T_{ij}$. For dB,
 multiplying $CT$ by $w_i q_{ij}$ and summing gives
-\[
- 6W=12M-2\sum_{i,j,u}w_i q_{ij}q_{iu}T_{uj}
-    =12M-12\sum_{uj}a_{uj}T_{uj}.
-\]
+```math
+6W=12M-2\sum_{i,j,u}w_i q_{ij}q_{iu}T_{uj}
+=12M-12\sum_{uj}a_{uj}T_{uj}.
+```
 Here there are no loops, all dB row sums are 6, and swapping $i,j$
 using balance gives equal contributions from the two moving coordinates.
 Since $2M=\sum_i w_i(\tau_i-1)$, subtraction of the appropriate
 complete-graph derivative gives the same identity in both cases,
-\[
- 2n\Delta_U=\frac{\sum_i w_i\tau_i}{W}-n .
-\]
+```math
+2n\Delta_U=\frac{\sum_i w_i\tau_i}{W}-n .
+```
 Summing $CT$ over **all** pairs with weights $w_iw_j$ gives zero by
 balance. Its diagonal entries are $1-\tau_i$, proving
 $\sum_i w_i^2\tau_i=W^2$.
@@ -230,11 +230,11 @@ $W=3n$ and all but these four vertices have $w=3$. Thus
 $3\sum_i w_i\tau_i=W^2+2\tau_o+4\tau_t-18\tau_p$.
 For dB, $W=2n+2$ and the ordinary weight is 2, giving
 $2\sum_i w_i\tau_i=W^2-3\tau_o-6\tau_t+\tau_p$. In particular
-\[
- \boxed{\displaystyle
- \Delta_{\rm Bd}=\frac{\tau_o+2\tau_t-9\tau_p}{9n^2},\qquad
- 2n\Delta_{\rm dB}=1+\frac{\tau_p-3\tau_o-6\tau_t}{4n+4}.}
-\]
+```math
+\boxed{\displaystyle
+\Delta_{\rm Bd}=\frac{\tau_o+2\tau_t-9\tau_p}{9n^2},\qquad
+2n\Delta_{\rm dB}=1+\frac{\tau_p-3\tau_o-6\tau_t}{4n+4}.}
+```
 Each formula uses its own walk rates. This reduction leaves a sign
 problem for boundary meeting times as the two paths grow. No sign
 claim for unsampled lengths follows here.

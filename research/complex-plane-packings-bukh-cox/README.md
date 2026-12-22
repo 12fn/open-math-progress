@@ -4,23 +4,23 @@
 
 **Prior work and scope (20 December 2026).** The lower bound is not new: it follows directly from Bukh and Cox's line bound for N = D+2, applied through the Plücker embedding (D = C(m,2) = N−2), and the optimal *line* configurations are public. **What is new is exact attainment by planes:** explicit configurations of 8 complex 2-planes in ℂ⁴ and 12 in ℂ⁵ whose Plücker vectors are decomposable and meet the bound on every pair. Previous numerical plane packings reached about 1.3444 radians (N = 8) and 0.9022 on the normalized scale (N = 12). An independent [Opus referee](audit-opus/AUDIT.md) checked the N = 8 case exactly in sympy and at 60 digits. For N = 12 it ran its own 80-digit Newton iteration from a rounded centre, converging to residual 2·10⁻⁸¹ inside the stated contraction cube. It confirmed that the lower-bound argument is valid over ℂ, and rebuilt the Lean proof of attainment (standard axioms only; the lower bound is a paper proof). Unpublished.
 
-**Verdict: DONE.** For \(N=8,m=4\) and \(N=12,m=5\), let \(A_i\)
-be complex \(m\times2\) matrices with \(A_i^*A_i=I_2\).
-With \(r=N/4\) the sharp answer is
-\[
- \min_{A_1,\ldots,A_N}\max_{i<j}|\det(A_i^*A_j)|
-   = \frac1{r(1+\sqrt3)-1}.
-\]
+**Verdict: DONE.** For $`N=8,m=4`$ and $`N=12,m=5`$, let $`A_i`$
+be complex $`m\times2`$ matrices with $`A_i^*A_i=I_2`$.
+With $`r=N/4`$ the sharp answer is
+```math
+\min_{A_1,\ldots,A_N}\max_{i<j}|\det(A_i^*A_j)|
+= \frac1{r(1+\sqrt3)-1}.
+```
 All pairs in each construction attain the displayed value. Thus
 the optimal minimum Fubini–Study angle is its arccosine.
 
-| Planes | Exact determinant modulus | Angle in radians | Angle scaled by \(2/\pi\) |
+| Planes | Exact determinant modulus | Angle in radians | Angle scaled by $`2/\pi`$ |
 |---|---|---:|---:|
-| 8 in \(\mathbb C^4\) | \(1/(1+2\sqrt3)\) | 1.344870006609 | 0.856170837472 |
-| 12 in \(\mathbb C^5\) | \(1/(2+3\sqrt3)\) | 1.431381998945 | 0.911246082339 |
+| 8 in $`\mathbb C^4`$ | $`1/(1+2\sqrt3)`$ | 1.344870006609 | 0.856170837472 |
+| 12 in $`\mathbb C^5`$ | $`1/(2+3\sqrt3)`$ | 1.431381998945 | 0.911246082339 |
 
 Each decimal in this table is a **strict lower endpoint** with interval
-width \(10^{-12}\). See [intervals.txt](intervals.txt) for coherence
+width $`10^{-12}`$. See [intervals.txt](intervals.txt) for coherence
 brackets too. These beat the eight-plane 1.3444 radians in
 [Medra and Davidson, Table I](https://www.ece.mcmaster.ca/~davidson/pubs/Medra_Davidson_Flexible_Codebook_Design.pdf#page=6)
 and the respective complex values 0.8559 and 0.9022 (the check in `angles.py` tests against a slightly stricter 0.9027) in
@@ -34,7 +34,7 @@ Shortlist item 3 (unpublished note) asks
 
 > Can complex planes attain the Bukh–Cox line bound for N=D+2?
 
-**Yes for the two requested lifts**, where \(D=\binom m2=6,10\).
+**Yes for the two requested lifts**, where $`D=\binom m2=6,10`$.
 This is an inferred question. Neither the table nor an arXiv paper
 states this two-case question verbatim. The exact broader source
 statement is [Jasper, King and Mixon, arXiv:1907.07848, p. 10](https://arxiv.org/pdf/1907.07848#page=10)
@@ -47,13 +47,12 @@ problem and other subspace metrics remain outside this result.
 The relevant [Bukh–Cox Theorem 3(b)](https://arxiv.org/pdf/1803.02949#page=3)
 reads, with math typeset,
 
-> If there is a system of \(k^2\) equiangular lines in \(\mathbb C^k\)
-> and \(d\equiv-k\pmod{k^2}\), then
-> \(\mathrm{off}_{\mathbb C}(d,k)=\theta_{\mathbb C}(d,k)=
-> 1/(\alpha_k^*(d+k)-1)\), where
-> \(\alpha_k^*=((k-1)\sqrt{k+1}+1)/k^2\).
+> If there is a system of $`k^2`$ equiangular lines in $`\mathbb C^k`$
+> and $`d\equiv-k\pmod{k^2}`$, then
+> $`\mathrm{off}_{\mathbb C}(d,k)=\theta_{\mathbb C}(d,k)= 1/(\alpha_k^*(d+k)-1)`$, where
+> $`\alpha_k^*=((k-1)\sqrt{k+1}+1)/k^2`$.
 
-Here \(k=2,d=D\). Bukh and Cox already proved the line optimum and
+Here $`k=2,d=D`$. Bukh and Cox already proved the line optimum and
 constructed the frame. Credit [Magsino, Mixon and Parshall](https://arxiv.org/abs/1902.00926)
 for the Delsarte-style proof and [Game of Sloanes](https://github.com/gnikylime/GameofSloanes)
 for the existing unrestricted entries. The additional assertion is the

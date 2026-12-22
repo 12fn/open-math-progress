@@ -12,9 +12,9 @@ Item 8 of the shortlist (unpublished note) asks “Seek area below 1,680, or cer
 
 > The largest hexomino, heptomino, and octomino solutions are formed by joining two rectangular tilings. They may not be the smallest possible solutions.
 
-This settles the hexomino instance. The source is a web page. The [related arXiv paper](https://arxiv.org/pdf/2609.13641) treats this Y as \(P(3,1,1,0)\) and studies different tiling objectives. I found no earlier settlement in the [prior-work recheck](prior-work.md). Priority remains uncertain.
+This settles the hexomino instance. The source is a web page. The [related arXiv paper](https://arxiv.org/pdf/2609.13641) treats this Y as $`P(3,1,1,0)`$ and studies different tiling objectives. I found no earlier settlement in the [prior-work recheck](prior-work.md). Priority remains uncertain.
 
-Specifically, for integers \(1\le w<W\), retain cells in the \(W\)-square with \(x<w\) or \(y<w\), starting at zero. The tile has a bar of five consecutive cells and a sixth cell adjacent to its second cell, perpendicular to the bar. All grid translations, rotations and reflections are allowed. The board must have diagonal symmetry. The tiling may break it. The search imposed no decomposition into rectangles.
+Specifically, for integers $`1\le w<W`$, retain cells in the $`W`$-square with $`x<w`$ or $`y<w`$, starting at zero. The tile has a bar of five consecutive cells and a sixth cell adjacent to its second cell, perpendicular to the bar. All grid translations, rotations and reflections are allowed. The board must have diagonal symmetry. The tiling may break it. The search imposed no decomposition into rectangles.
 
 ## Evidence and trust
 

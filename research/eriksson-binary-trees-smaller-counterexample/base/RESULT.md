@@ -2,7 +2,7 @@
 
 **Proved for every full rooted binary tree on nine vertices, over every field.** The [source, §2, Conjecture 2](https://arxiv.org/pdf/math/0401175#page=2) asks for a quadratic Gröbner basis for the toric ideal of a binary tree.
 
-The model is [equation (1)](https://arxiv.org/pdf/math/0401175#page=1). All nine vertices are observed and binary. For each labeling \(u\), the variable \(p_u\) maps to the product of the eight parent-to-child transition entries from one common matrix of four indeterminates. The kernel has a **reduced Gröbner basis of degree at most two**. In the 512-variable presentation, repeated transition columns force linear relations. With one variable per distinct column the displayed bases are **purely quadratic**.
+The model is [equation (1)](https://arxiv.org/pdf/math/0401175#page=1). All nine vertices are observed and binary. For each labeling $`u`$, the variable $`p_u`$ maps to the product of the eight parent-to-child transition entries from one common matrix of four indeterminates. The kernel has a **reduced Gröbner basis of degree at most two**. In the 512-variable presentation, repeated transition columns force linear relations. With one variable per distinct column the displayed bases are **purely quadratic**.
 
 | Shape | Distinct columns | Linear | Quadratic | Full reduced basis and weights | Certificate |
 |---|---:|---:|---:|---|---|

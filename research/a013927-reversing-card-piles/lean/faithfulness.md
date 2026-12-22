@@ -4,17 +4,17 @@ The reference is [Strehler v1, §§1–2 and §5](https://arxiv.org/pdf/2612.113
 
 ## Positions and moves
 
-* The destination labelling of §1 applies the involution \(v\mapsto n+1-v\) to every card. Relabelling and exchanging cards commute. It also preserves whether two labels differ.
-* In [Piles.lean](Piles.lean), `Board` is a list in left-to-right order. A `Pile` is a pair of natural numbers. The function `pair` sorts its arguments, preserving multiplicity. Piles made by `start`, `finish` and the changed part of every `Step` are sorted. Unchanged piles are copied. Therefore every board reached from `start n` is canonical. Natural-number labels need no further range predicate since the start contains exactly two copies of each label from 1 through \(n\) and a step only redistributes these same cards.
-* `finish n` lists \([1,1],\ldots,[n,n]\) and `start n` reverses this list, as required after relabelling.
-* `Step.here` exchanges arbitrary unequal cards \(x,y\) in the first two piles. Their companions \(z,w\) stay put. Sorting the source as well as the result lets either card in either pile be the selected one. The remaining list is unchanged. `Step.skip` places one unchanged pile in front of a step. Thus any physical move at boundary \(i\) is obtained by applying `skip` exactly \(i-1\) times to a `here` step, and every derivation gives such a move. There is no directional constraint. §2 excludes equal labels. Even if allowed, an equal-label swap has no effect on an unordered board and can be removed from any path.
-* `Walk k s t` is the existence of exactly \(k\) successive steps, by the empty path and prepending a single step. `Optimal n k` asserts both existence at \(k\) and \(k\le m\) for **all** walks of length \(m\) between the required endpoints.
+* The destination labelling of §1 applies the involution $`v\mapsto n+1-v`$ to every card. Relabelling and exchanging cards commute. It also preserves whether two labels differ.
+* In [Piles.lean](Piles.lean), `Board` is a list in left-to-right order. A `Pile` is a pair of natural numbers. The function `pair` sorts its arguments, preserving multiplicity. Piles made by `start`, `finish` and the changed part of every `Step` are sorted. Unchanged piles are copied. Therefore every board reached from `start n` is canonical. Natural-number labels need no further range predicate since the start contains exactly two copies of each label from 1 through $`n`$ and a step only redistributes these same cards.
+* `finish n` lists $`[1,1],\ldots,[n,n]`$ and `start n` reverses this list, as required after relabelling.
+* `Step.here` exchanges arbitrary unequal cards $`x,y`$ in the first two piles. Their companions $`z,w`$ stay put. Sorting the source as well as the result lets either card in either pile be the selected one. The remaining list is unchanged. `Step.skip` places one unchanged pile in front of a step. Thus any physical move at boundary $`i`$ is obtained by applying `skip` exactly $`i-1`$ times to a `here` step, and every derivation gives such a move. There is no directional constraint. §2 excludes equal labels. Even if allowed, an equal-label swap has no effect on an unordered board and can be removed from any path.
+* `Walk k s t` is the existence of exactly $`k`$ successive steps, by the empty path and prepending a single step. `Optimal n k` asserts both existence at $`k`$ and $`k\le m`$ for **all** walks of length $`m`$ between the required endpoints.
 
 ## Lower bound
 
-* `sgn x y` is the sign of \(x-y\). `cross` sums all four signs between two piles. `against` sums these terms against a suffix. `pot 1` is the signed sum over distinct piles in Definition 1, doubled, plus the correction `bonus` described in [proof.md](../proof.md). Its first parameter tracks the physical pile index even when a prefix has been skipped.
+* `sgn x y` is the sign of $`x-y`$. `cross` sums all four signs between two piles. `against` sums these terms against a suffix. `pot 1` is the signed sum over distinct piles in Definition 1, doubled, plus the correction `bonus` described in [proof.md](../proof.md). Its first parameter tracks the physical pile index even when a prefix has been skipped.
 * `unit_bound` controls a sign together with the correction for one companion. `local_drop` bounds the change inside the two-pile block. `conserved` and `preserves` handle comparisons to the right and left, respectively. `step_bound` and `lower` give a bound of six per step and telescope over a walk.
-* `sufficient` combines that inequality with a verified potential difference of \(6k\), an accepted list and its length. Its proof of minimality uses the unrestricted relation `Step`.
+* `sufficient` combines that inequality with a verified potential difference of $`6k`$, an accepted list and its length. Its proof of minimality uses the unrestricted relation `Step`.
 
 ## Finite checks
 

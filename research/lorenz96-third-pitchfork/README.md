@@ -8,15 +8,15 @@
 
 Van Kekem and Sterk state [Conjecture 14, pp. 26–27](https://arxiv.org/pdf/1712.05730#page=26) as follows.
 
-> The number of subsequent pitchfork bifurcations in the Lorenz-96 model of dimension \(n=2^q p\), where \(q\in\mathbb N\cup\{0\}\) and \(p\) odd, is exactly equal to \(q\).
+> The number of subsequent pitchfork bifurcations in the Lorenz-96 model of dimension $`n=2^q p`$, where $`q\in\mathbb N\cup\{0\}`$ and $`p`$ odd, is exactly equal to $`q`$.
 
-The part settled here is the **third local step for \(q=3,p=1\)** in their [Table 3](https://arxiv.org/pdf/1712.05730#page=24). The model is \(\dot u_i=u_{i-1}(u_{i+1}-u_{i-2})-u_i+F\) with indices modulo eight. Period refers to the repeating pattern of coordinates. The period-four equilibria born at −3 continue for all \(F<-3\). The only zero eigenvalue event on them in that range is at \(F_*=-33/5\), with spacing \(18/5\) and ratio \(25/36\). At \(F_*\) each parent has one simple zero eigenvalue and no other eigenvalue on the imaginary axis. Locally the parent persists, with exactly two additional equilibria for \(F<F_*\) and none for \(F\ge F_*\).
+The part settled here is the **third local step for $`q=3,p=1`$** in their [Table 3](https://arxiv.org/pdf/1712.05730#page=24). The model is $`\dot u_i=u_{i-1}(u_{i+1}-u_{i-2})-u_i+F`$ with indices modulo eight. Period refers to the repeating pattern of coordinates. The period-four equilibria born at −3 continue for all $`F<-3`$. The only zero eigenvalue event on them in that range is at $`F_*=-33/5`$, with spacing $`18/5`$ and ratio $`25/36`$. At $`F_*`$ each parent has one simple zero eigenvalue and no other eigenvalue on the imaginary axis. Locally the parent persists, with exactly two additional equilibria for $`F<F_*`$ and none for $`F\ge F_*`$.
 
-**Direction and stability.** The published branch side is correct. In the conventional dynamical classification by the critical eigenvalue, this pitchfork is **subcritical**. Put \(\mu=F-F_*\). With the amplitude normalization of the proof the reduced equation begins with
-\[
- 0=s\left(\frac{13945}{34874}\mu+\frac{380903}{1285356}s^2
-            +O((|\mu|+s^2)^2)\right).
-\]
+**Direction and stability.** The published branch side is correct. In the conventional dynamical classification by the critical eigenvalue, this pitchfork is **subcritical**. Put $`\mu=F-F_*`$. With the amplitude normalization of the proof the reduced equation begins with
+```math
+0=s\left(\frac{13945}{34874}\mu+\frac{380903}{1285356}s^2
++O((|\mu|+s^2)^2)\right).
+```
 The parent attracts in the critical direction on the more-negative side, where the daughters repel in that direction. All are already unstable in other directions. The [2019 schematic](https://arxiv.org/pdf/1712.05730#page=25) and the [2020 discussion](https://doi.org/10.3390/mca25040078) call the whole cascade supercritical. That fits if the word means only that new branches appear as the forcing decreases past the threshold. It does not fit the third step if the word refers to the critical eigenvalue, as it does for their first two steps. This is a point about terminology. Their reported location, branch side, number of equilibria and instability are all confirmed here.
 
 ## Basis for confidence

@@ -12,22 +12,22 @@ theorem Proof.thirteen : Value (witness13, 131071) 13
 theorem Proof.fourteen : Value (witness14, 524287) 14
 ```
 
-A `Board` is a spine word and a natural-number mask. Each entry of the word is one vertex, joined to the preceding and following vertices where present. A `none` has no additional neighbour. A `some i` has a pendant if bit \(i\) is set. Bit indices start at zero and refer to slots in the original word. Each used slot occurs only once. Deleting columns preserves this property. Bits whose slots disappear are ignored. Each initial mask has all its slot bits set.
+A `Board` is a spine word and a natural-number mask. Each entry of the word is one vertex, joined to the preceding and following vertices where present. A `none` has no additional neighbour. A `some i` has a pendant if bit $`i`$ is set. Bit indices start at zero and refer to slots in the original word. Each used slot occurs only once. Deleting columns preserves this property. Bits whose slots disappear are ignored. Each initial mask has all its slot bits set.
 
-* For 12 the path is extended at both ends using vertices 25 and 41. In the labelling of the paper proof the Lean spine runs \(25,0,1,\dots,24,41\). Its 15 slots, in increasing order, stand for vertices 26 through 40. Thus `witness12` describes the same tree with 27 spine vertices.
-* For 13 and 14 the spines are precisely those in the theorem in [proof.md](../proof.md). Reading `some i` at position \(j\) means \(a_i=j\). These witnesses have 17 and 19 slots.
+* For 12 the path is extended at both ends using vertices 25 and 41. In the labelling of the paper proof the Lean spine runs $`25,0,1,\dots,24,41`$. Its 15 slots, in increasing order, stand for vertices 26 through 40. Thus `witness12` describes the same tree with 27 spine vertices.
+* For 13 and 14 the spines are precisely those in the theorem in [proof.md](../proof.md). Reading `some i` at position $`j`$ means $`a_i=j`$. These witnesses have 17 and 19 slots.
 
 ## Legal moves and mex
 
-`Move.tooth` deletes a single present pendant. Subtracting \(2^i\) from a mask whose bit \(i\) is set clears just that bit. `Move.left` and `Move.right` delete a whole end column, removing a singleton or an adjacent pair as appropriate. The two other constructors remove two bare columns at the chosen end. `two` tests the first two entries, after reversal for the right end. The short exceptions and completeness up to isomorphism are proved in the last section of the paper proof.
+`Move.tooth` deletes a single present pendant. Subtracting $`2^i`$ from a mask whose bit $`i`$ is set clears just that bit. `Move.left` and `Move.right` delete a whole end column, removing a singleton or an adjacent pair as appropriate. The two other constructors remove two bare columns at the chosen end. `two` tests the first two entries, after reversal for the right end. The short exceptions and completeness up to isomorphism are proved in the last section of the paper proof.
 
 `Value.mex` is a finite derivation. It requires a value for every option, a move realizing every number below the claim and no move realizing the claim. This is the defining mex recurrence. `Value.unique` proves uniqueness by induction. The auxiliary choice function `val` is used only at positions that have such a derivation, as justified by `val_eq` and `Label.valid`.
 
 ## Checking many masks at once
 
-Write \(W=2^{\text{slots}}\). A row is a list of natural numbers. Bit \(m\) of entry \(v\) asserts that mask \(m<W\) has value \(v\). Missing entries default to zero. `Good` requires a valid derivation for every mask and the exact characteristic bits for its value.
+Write $`W=2^{\text{slots}}`$. A row is a list of natural numbers. Bit $`m`$ of entry $`v`$ asserts that mask $`m<W`$ has value $`v`$. Missing entries default to zero. `Good` requires a valid derivation for every mask and the exact characteristic bits for its value.
 
-* `flags_bit` proves that bit \(m\) of `flags i` is bit \(i\) of \(m\), using the kernel-checked shift equation `flips`. Thus `leaves` takes a candidate set \(X\) for one value and computes the union of \((X\ll 2^i)\mathbin{\&}\mathrm{flags}(i)\) for slots present in the word. This tests exactly the masks having a move to that value by pendant removal. `pair_ok` handles the bare ends.
+* `flags_bit` proves that bit $`m`$ of `flags i` is bit $`i`$ of $`m`$, using the kernel-checked shift equation `flips`. Thus `leaves` takes a candidate set $`X`$ for one value and computes the union of $`(X\ll 2^i)\mathbin{\&}\mathrm{flags}(i)`$ for slots present in the word. This tests exactly the masks having a move to that value by pendant removal. `pair_ok` handles the bare ends.
 * `options` adds the two end-column and two conditional double-column contributions from shorter intervals. For a fixed mask, `scan` starts active and keeps it active while successive values occur among the options. It requires the bit for a label exactly when the mask first drops out. It requires no active masks left over. `scan_ok` proves that this implies both mex conditions and correct labels.
 * `step` uses four shorter-word results and strong induction on the mask for same-word moves. This justifies looking up tooth options in the candidate row itself. Every such lookup used by the proof is at a smaller mask. `empty` deals with the empty word. `finish` reads the root bit.
 

@@ -5,26 +5,26 @@
 ## Formula
 
 Start at $(1,0,\ldots,0)$. At each $j<k$ record coordinate $j$ as $t_j$, shift the tail right by the independent count $X_j$ padding with $t_j$, and average. Record the final $t_k$. With $S_j=X_1+\cdots+X_j$,
-\[
- \rho_k=\min\frac{\sum_{j=1}^k t_j}
- {1+k t_k+\sum_{j<k}(t_j-t_{j+1})\,\mathbb E\min(k,S_j)} .
-\]
+```math
+\rho_k=\min\frac{\sum_{j=1}^k t_j}
+{1+k t_k+\sum_{j<k}(t_j-t_{j+1})\,\mathbb E\min(k,S_j)} .
+```
 Each count needs only a deterministic shift and at most $k$ independent binomial or Poisson components. Cap at $k$. For $k=1$ this gives $1/2$.
 
 * Sections 2–3 prove the lower bound by sorting, varying the prices at fixed probabilities and conditioning the high block on its first success. A single bound on the loss of capped successes controls all price layers, since the drops sum to at most one. Section 2 also handles a hidden fixed permutation with known laws and identities revealed on arrival.
 * Sections 4–6 realize the limiting value by finite lists, compress the low masses by perturbing a real-rooted polynomial, and prove attainment on the compact set of capped laws. This attainment concerns the formula. A terminal rare offer is used in the finite approximation.
 * Section 7 gives an explicit error bound. For positive integers $N,H$, retain only binomials with $1\le n\le N$ and $p=a/(nH)$ for integer $0\le a\le nH$. If $g$ is this finite minimum and $C=(3k-1)k(k-1)$, then
-  \[
-       g-C(1/N+1/H)\le\rho_k\le g .
-  \]
+  ```math
+  g-C(1/N+1/H)\le\rho_k\le g .
+  ```
   A coupling checks collisions among the first $k$ Poisson points across the whole list. There is no bound needed on the original means. Taking $N=H=\max(1,\lceil4C/\varepsilon\rceil)$ and $J=\max(2,\lceil2/\varepsilon\rceil)$ gives a finite rational witness with ratio at most $\varepsilon$ above the displayed lower bound. Use $k$ sure offers at $t_k$, blocks $k-1$ down through 1 at their tie prices, and a last offer $J$ with probability $1/J$. The length is at most $1+k+(k-1)(k+kN)$.
 
 ## Additional certified example
 
 Section 8 proves
-\[
-                    0.72\le \rho_4 < 0.721596 .
-\]
+```math
+0.72\le \rho_4 < 0.721596 .
+```
 The lower certificate covers a relaxation using ordered Poisson parameters matched to cumulative probabilities. It has 323,557 leaves. The upper witness uses 6,149 offers. Independent exact Bellman and offline calculations give $0.721595546676<V/P<0.721595546677$ for that list.
 
 ## Verification

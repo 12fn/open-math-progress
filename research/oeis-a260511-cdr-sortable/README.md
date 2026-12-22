@@ -22,7 +22,7 @@
 arXiv:1410.2353v4, Definition 5.3, p. 18](https://arxiv.org/pdf/1410.2353v4#page=18)
 define the class as follows.
 
-> An element of \(S_n^\pm\) is cdr-sortable if application of some sequence of cdr operations terminates in the identity element \(e\in S_n^\pm\).
+> An element of $`S_n^\pm`$ is cdr-sortable if application of some sequence of cdr operations terminates in the identity element $`e\in S_n^\pm`$.
 
 [Section 8, p. 24](https://arxiv.org/pdf/1410.2353v4#page=24) points to
 [OEIS A260511](https://oeis.org/A260511), whose exact title is
@@ -38,8 +38,8 @@ reference to the sequence. Its numbered Conjecture 8.1 concerns cds.
 
 I used the internal pointer pairs and side formulas in §1 of the paper.
 The sentence about endpoint sides there is ambiguous for negative
-letters. The convention puts the pointer of \(-1\) on the left and that
-of \(-n\) on the right for \(n\ge2\). See [the move table and justification](proof.md#1-moves-on-words)
+letters. The convention puts the pointer of $`-1`$ on the left and that
+of $`-n`$ on the right for $`n\ge2`$. See [the move table and justification](proof.md#1-moves-on-words)
 and the kernel-checked examples in [lean/Cdr.lean](lean/Cdr.lean).
 
 ## Evidence and trust
