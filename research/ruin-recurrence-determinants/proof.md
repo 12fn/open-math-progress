@@ -1,6 +1,6 @@
 # Proofs
 
-> **Status.** Written by an AI agent and read by one AI referee, who found no gap. No human has reviewed it. The referee's one correction to this file is applied (the third misprint in §2). The wording has been edited lightly since. Lean checks part of it, see [lean/faithfulness.md](lean/faithfulness.md).
+> **Status.** Written by an AI agent and read by two AI referees, who found no gap. No human has reviewed it. The first referee's one correction to this file is applied (the third misprint in §2). The wording has been edited lightly since. Lean checks part of it, see [lean/faithfulness.md](lean/faithfulness.md).
 
 The idea: every earlier coefficient row is a weighted average of the current rows and zero. So the simplex spanned by the current rows can only grow, and its signed volume is the determinant.
 

@@ -197,6 +197,12 @@ def differences():
                sum(e * sum(p * q for p, q in zip(v[i], z)) for i, e in enumerate(ell)) == c)
 
 
+def closed(root, h0, mean):
+    """C1. The two limits from the negative root of H(s) = s^2."""
+    a = -1 / root
+    return a * (2 - mean) / (1 + a), (2 - mean) / (h0 * (1 + a))
+
+
 def infinite_variance(top=400):
     """H(s) = s + (1-s)^(3/2)/2. Mean 1, second moment infinite."""
     c, h = Q(1), []
@@ -215,8 +221,7 @@ def infinite_variance(top=400):
     for _ in range(80):
         r = (lo + hi) / 2
         lo, hi = (lo, r) if r + (1 - r) ** 1.5 / 2 - r * r > 0 else (r, hi)
-    a = -1 / r
-    limit = (a / (1 + a), 2 / (1 + a))
+    limit = closed(r, .5, 1)
     print('Infinite variance (decimal), limits %.5f %.5f' % limit)
     old = (1, 1)
     for n in range(top + 1):
@@ -275,6 +280,10 @@ def premium(kmax=6):
             v = [[Q(i == j) for j in range(k - 1)] for i in range(k - 1)]
             v.append([-1 / h[0]] + [-H[k - 1 - i] / h[0] for i in range(1, k - 1)])
             g = lambda i: h[i] if i < len(h) else 0
+            # Add the recurrence over all u. The coefficient of phi(j) that is left over is l_j.
+            ok('2020 paper: last initial row is the balance equation',
+               [-t * h[0] for t in v[-1]] == [1] + [1 - sum(g(u + k - j) for u in range(len(h)))
+                                                    for j in range(1, k - 1)])
             for n in range(k, 14 + k):
                 v.append([(v[n - k][j] - sum(g(n - i) * v[i][j] for i in range(1, n))) / h[0]
                           for j in range(k - 1)])
@@ -301,6 +310,9 @@ def worked_example():
         if n in (0, 1, 2, 3, 4, 10, 30):
             print('  n=%d: determinant %d, values %s = %.4f, %s = %.4f' % (n, dets[n], a, a, b, b))
     ok('worked example: first determinants', dets[:5] == [1, -2, 4, -8, 14])
+    # H(s) = (1+s^3)/2 = s^2 has the root (1-sqrt 5)/2.
+    ok('worked example: closed formula of C1 (decimal)',
+       all(abs(p - q) < 1e-6 for p, q in zip((a, b), closed((1 - 5 ** .5) / 2, .5, 1.5))))
 
 
 if __name__ == '__main__':

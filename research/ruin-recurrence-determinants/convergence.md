@@ -1,6 +1,6 @@
 # The approximations converge
 
-> **Status: weaker than the main proof.** This file was written by an AI referee and checked by one more AI session. The referee (Anthropic Claude) wrote parts A and B after checking [proof.md](proof.md). The session that built this page (also Claude) then rechecked every step by hand and tested the statements with its own program, [convergence.py](checks/convergence.py), which shares no code with the referee's. It found no gap, and it spelled out a few steps. **Part C was added by that session, and the referee has not seen it.** Nothing here is in Lean. No human has reviewed it, and no separate search for prior work was made for it.
+> **Status: weaker than the main proof.** This file was written by an AI referee and checked by one more AI session. The referee (Anthropic Claude) wrote parts A and B after checking [proof.md](proof.md). The session that built this page (also Claude) then rechecked every step by hand and tested the statements with its own program, [convergence.py](checks/convergence.py), which shares no code with the referee's. It found no gap, and it spelled out a few steps. **Part C was added by that session, and the first referee has not seen it.** Another AI referee (also Claude), on our other machine, checked all three parts later and found no error. Nothing here is in Lean. No human has reviewed it, and no separate search for prior work was made for it.
 
 Notation is that of [proof.md](proof.md). The survival probability $`\varphi(u)`$ is nondecreasing in $`u`$ and at most 1. The rows $`v_u`$ satisfy (1) there, with positive weight $`a_u`$ on the row $`u+d`$. *Full* and *difference* refer to the two cases of the lemma.
 
@@ -22,7 +22,7 @@ Suppose $`\varphi(u)=v_u\cdot(\varphi(0),\ldots,\varphi(d-1))`$ with full rows. 
 \varphi(n)\,\varphi_n(u)\le\varphi(u)\le\varphi_n(u)\le1 .
 ```
 
-If (1) comes from the survival model, then $`\varphi_n(u)`$ is the probability of reaching level $`n`$ or more at the end of some cycle before ruin. It decreases to $`\varphi(u)`$ as $`n`$ grows. No condition on the mean or on any moment is needed.
+If (1) comes from the survival model, then $`\varphi_n(u)`$ is the probability of reaching level $`n`$ or more at the end of some cycle before ruin. It never increases with $`n`$, and it tends to $`\varphi(u)`$. No condition on the mean or on any moment is needed.
 
 A cycle is one period with equal seasons, and two periods with alternating seasons. Ruin may happen in the middle of a cycle.
 
@@ -39,7 +39,7 @@ To reach level $`n+1`$ or more one must first reach level $`n`$ or more. So $`\v
 \varphi(1)=\lim_{n\to\infty}\frac{x_n-x_{n+1}}{D_n},
 ```
 
-and both quotients decrease to their limits. If the mean is 2 or more, both limits are zero, which is the true survival probability.
+and both quotients tend to their limits without ever increasing. If the mean is 2 or more, both limits are zero, which is the true survival probability.
 
 Grigutis and Jankauskas have these limits in Corollary 4. When odd claims are possible, they assume $`EZ^2<\infty`$. Their (11) assumes that the limits of $`x_n/D_n`$ and $`y_n/D_n`$ exist one by one. Those can fail to exist. For $`Z=0`$, the quotient $`y_n/D_n`$ alternates between 0 and −1. The differences above converge anyway.
 
@@ -93,7 +93,7 @@ Corollary 4 of Grigutis and Jankauskas also evaluates the limits. When odd claim
 \varphi(1)=\frac{2-EZ}{h_0(1+\alpha)} .
 ```
 
-They assume $`EZ<2`$ and $`EZ^2<\infty`$. The second condition can be dropped.
+They assume $`EZ<2`$ and $`EZ^2<\infty`$. The second condition can be dropped. As before, $`h_0>0`$.
 
 **Proof.** For $`\lvert s\rvert<1`$ let $`\Phi(s)=\sum_{u\ge0}\varphi(u)s^u`$. Multiply $`\varphi(u)=\sum_{j=1}^{u+2}h_{u+2-j}\varphi(j)`$ by $`s^{u+2}`$ and add over $`u\ge0`$:
 

@@ -1,6 +1,6 @@
 # What if success is checked before the target grows?
 
-> **Status: written by an AI referee and checked by two more AI sessions. No human review, not in Lean.** Anthropic Claude, the referee, wrote the argument. An OpenAI Codex session wrote it out in full as below and tested it in exact arithmetic. A second Claude session, from the same vendor as the referee, then went through every step and searched for counterexamples with another program. It found no gap.
+> **Status: written by an AI referee and checked by three more AI sessions. No human review, not in Lean.** Anthropic Claude, the referee, wrote the argument. An OpenAI Codex session wrote it out in full as below and tested it in exact arithmetic. A second Claude session, from the same vendor as the referee, then went through every step and searched for counterexamples with another program. It found no gap. A third Claude session, on our other machine, followed the proof and ran its own exact search. It found no gap either.
 
 **Result.** Keep the parameters of [Theorem 1](proof.md). Test success against the current target immediately after a bet. If play continues, multiply the target by $`g=1+\alpha`$. Bold now stakes $`\min(f,(1-f)/r)`$. It is optimal at every starting fortune exactly when
 
