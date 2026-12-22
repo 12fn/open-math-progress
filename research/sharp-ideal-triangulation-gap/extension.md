@@ -1,6 +1,6 @@
 # Beyond the main theorem: nonorientable manifolds and the next orientable value
 
-> **Checking status (22 December 2026): AI-generated, no human review.** The two theorems were found and first proved by the AI referee of the main result (Anthropic Claude, [first text](audit-opus/EXTENSION.md)). A second AI referee (OpenAI GPT-6.3 Astra, via Codex) wrote its own exhaustive search, confirmed both theorems and both knots, and found that the proof needed repairs ([report](audit-second/AUDIT.md)). All of its corrections are applied here. The two texts were merged by an AI agent (Claude), and nobody has refereed the merged text again. Computer-assisted. Lean covers nothing on this page.
+> **Checking status (22 December 2026): AI-generated, checked by separate AI referees, one of them on our second machine with new code; no human review.** The two theorems were found and first proved by the AI referee of the main result (Anthropic Claude, [first text](audit-opus/EXTENSION.md)). A second AI referee (OpenAI GPT-6.3 Astra, via Codex) wrote its own exhaustive search, confirmed both theorems and both knots, and found that the proof needed repairs ([report](audit-second/AUDIT.md)). All of its corrections are applied here. The two texts were merged by an AI agent (Claude). The merged text was then read by a third AI referee (Claude), who repeated both searches with a new program on another machine, and whose corrections are applied here. Nobody has refereed section 4, which was added afterwards. Computer-assisted. Lean covers nothing on this page.
 
 Sections of [proof.md](proof.md) are quoted as "§1", "§2" and so on.
 
@@ -71,14 +71,16 @@ Use §4 with incidences counted with multiplicity. For Theorem B allow all 24 pe
 
 ### Step 3. The search
 
-In the positive case, build all partial tables as in §5, starting with all ways to close the edge of degree five. Both searches exclude a branch only by the rules above, by the edge degrees, or by a lower bound for $`D`$ that is proved to be strictly above the cutoff. Both finish without any exclusion by a size guard.
+In the positive case, build all partial tables as in §5, starting with all ways to close the edge of degree five. For Theorem B make three changes in §5. On an old tetrahedron try all 24 orders with an unused local edge, and at an exposed face try all six maps to each free face. A fresh tetrahedron still needs only one gluing, because any relabelling of it is allowed. Equal codes are compared under relabellings of either parity, and an isomorphism carries completions to completions without any condition on parity. At both cutoffs, as in §5, two markings with no occurrence of the edge of degree seven are not excluded by a bound. Each has an open path of length six with both ends on one face, which is impossible.
+
+Both searches exclude a branch only by the rules above, by the edge degrees, or by a lower bound for $`D`$ that is proved to be strictly above the cutoff. Both finish without any exclusion by a size guard.
 
 The closed tables left after the exclusions, up to combinatorial isomorphism allowing reflection, are
 
 * for Theorem A: the table of $`M_*`$ and the three tables $`A_1,A_2,A_3`$ with 16 tetrahedra;
 * for Theorem B: the table $`N`$ alone.
 
-The surviving values are strictly below the cutoffs, so neither endpoint occurs in its class. Section 3 gives the counts of three separate programs.
+The surviving values are strictly below the cutoffs, so neither endpoint occurs in its class. Section 3 gives the counts of four programs.
 
 ### Step 4. Geometry and minimality
 
@@ -147,24 +149,57 @@ Both intervals lie strictly between $`d_*`$ and $`d_2`$. The volume bound gives 
 
 ## 3. How it was checked
 
-Three programs did the search. The first two are the first referee's. The third is by the second referee, uses none of the others' code, tables, signatures or certificates, and stores the boundary of a partial table in a different way.
+Three programs did the search. The first is the first referee's own. The second is the program of the main theorem, run by the first referee at the new cutoffs. The third is by the second referee, uses none of the others' code, tables, signatures or certificates, and stores the boundary of a partial table in a different way.
+
+A fourth program was written afterwards by the third referee, from the text of this page and before reading the other programs. It is in [checks/](checks/search.cpp).
 
 | Search | Orientable, cutoff 0.0893 | All face maps, cutoff 0.0869 |
 |---|---|---|
 | `enumerate.cpp`, two orders of branching | 44,036 and 35,604 calls; 14,673 and 13,193 certified inequalities; 4 tables | 16,038 and 15,074 calls; 4,010 and 3,956 certified inequalities; 1 table |
 | The program of the main theorem with new cutoffs (`ext_orient.py`, `ext_nonor.py`) | 513,803 final-stage visits, at most 24 tetrahedra; weakest bound above 0.08930011890; the same 4 tables | 174,446 final-stage visits, at most 22 tetrahedra; weakest bound above 0.08690176319; the same table, after excluding that of $`M_*`$ |
 | `frontier.py`, by the second referee | 430,178 final-stage visits, at most 25 tetrahedra; 12,097 exclusions, weakest bound above 0.08930004737609; the same 4 tables | 205,906 final-stage visits, at most 22 tetrahedra; 5,494 exclusions, weakest bound above 0.08690137934828; the same table |
+| `checks/search.cpp`, by the third referee | 56,882 distinct states, at most 24 tetrahedra; 6,407 certified inequalities, weakest bound above 0.08930014550; the same 4 tables | 19,162 distinct states, at most 22 tetrahedra; 1,589 certified inequalities, weakest bound above 0.08690098100; the same table |
 
 * The orientable searches begin with 141 ways to close the edge of degree five, in 15 classes. The searches with all face maps begin with 261 ways in 24 classes. `ext_nonor.py` filters reversed circuits later, so it starts with 391 records in 33 classes.
 * `ext_nonor.py` inherits a rule that lets the table of $`M_*`$ pass. It returns twice, and is excluded because $`d_*>0.0869`$. With the rule switched off the result is the same (`audit-second/control.py`).
-* `enumerate.cpp` searches in double precision. Each distinct inequality it used was then proved in ball arithmetic (`leafcheck.py`). The other two programs use numerical guesses only to propose multipliers, and prove every inequality they use, with integer intervals and with ball arithmetic respectively.
-* The counts cannot be compared across rows. The C++ program counts recursive calls before merging, the Python programs count visits to the final stage. A size guard is only a diagnostic, and any hit would make a run invalid. None was hit at these cutoffs.
+* `enumerate.cpp` searches in double precision. Each distinct inequality it used was then proved in ball arithmetic (`leafcheck.py`). Its counts and its certificate files depend on the compiler and the processor. The table gives those of our recorded run. On an x86-64 machine the orientable search took 43,591 and 36,801 calls, and found the same four tables. We get the same counts on our own machine (aarch64) with the compiler option `-ffp-contract=off`. The 14,537 and 13,850 inequalities written in that run were also proved in ball arithmetic.
+* `checks/search.cpp` also searches in double precision, and `checks/leafballs.py` proves its inequalities in ball arithmetic. On the x86-64 machine it wrote 1,588 inequalities for Theorem B in place of 1,589.
+* The program of the main theorem and `frontier.py` use numerical guesses only to propose multipliers, and prove every inequality they use, with integer intervals and with ball arithmetic respectively.
+* The counts cannot be compared across rows. `enumerate.cpp` counts recursive calls before merging, the Python programs count visits to the final stage, and `checks/search.cpp` counts states after merging. The counts of `frontier.py` can change slightly with the numerical library. A size guard is only a diagnostic, and any hit would make a run invalid. None was hit at these cutoffs.
 
-**To run the checks:** `bash extension/verify.sh`. It works in a temporary copy. The two knots need only Python 3.12. The C++ search needs `g++`, and the rest needs the packages in [extension/packages.txt](extension/packages.txt); name their interpreter with `PYTHON=/path/to/python`. The longest step, the program of the main theorem at the new cutoffs, runs with `FULL=1`. Steps that are left out are named at the end. The second referee's own replay is `audit-second/reproduce.sh`.
+**To run the checks:** `bash extension/verify.sh`. It works in a temporary copy. Where counts depend on the machine, it compares the starting counts and the tables found, up to relabelling (`sametables.py`). If a run writes other inequalities than the recorded ones, it proves the new ones too. The two knots need only Python 3.12. The C++ search needs `g++`, and the rest needs the packages in [extension/packages.txt](extension/packages.txt); name their interpreter with `PYTHON=/path/to/python`. The longest step, the program of the main theorem at the new cutoffs, runs with `FULL=1`. Steps that are left out are named at the end. The second referee's own replay is `audit-second/reproduce.sh`. It is left as written. It compares the inequalities written by `enumerate.cpp` with ours byte for byte, so it can stop on another machine.
 
-## 4. Limits
+The third referee's search has its own script, `bash checks/run.sh`. It needs `g++` and Python, and python-flint for the inequalities. With `FURTHER=1` it also repeats section 4.
 
-* These are verified cutoffs. With branching order 1 at 0.0894 the orientable search hit the size-40 guard 13,503 times. The general search finished at 0.08698 and 0.08699 with this order and hit that guard at 0.087. These observations establish neither an infinite search tree nor accumulation of deficits.
+## 4. A further computation (not refereed, not part of the theorems)
+
+The guard of 40 tetrahedra is a choice of ours. The third referee noticed that slightly higher cutoffs can be reached with a larger guard. We repeated this with that referee's program and with `enumerate.cpp`, in both orders of branching.
+
+| Class, cutoff | Largest table met | Guard hits | Tables left |
+|---|---|---|---|
+| All face maps, 0.087 | 42 (`search.cpp`), 42 and 29 (`enumerate.cpp`) | none | $`N`$ alone |
+| Orientable, 0.08935 | 36 (`search.cpp`), 36 and 37 (`enumerate.cpp`) | none | $`M_*,A_1,A_2,A_3`$ and two more tables with 20 tetrahedra |
+
+Every inequality used in these runs was proved in ball arithmetic. The two further tables are
+
+* `uLvLPLzPQLzPPQccefhjkjmmlkooqrsrtssttuulqqalququtagngesvn`, with double covers (2,13,2), (2,3,2) and one with first homology $`\mathbb Z^2\oplus\mathbb Z/3\oplus\mathbb Z/15`$ and two cusps;
+* `uLvLvQzALLQAMQcaefhhiljnonrprqssttstjxwgkaliaaeaiddtalatt`, with double covers (2,52,2), (3,1,3), (3,3,3).
+
+Both are orientable with two torus cusps and first homology $`\mathbb Z^2`$, and their double covers tell them apart. The interval certificate of Step 4 gives a positive complete structure on each, and for each of them
+
+```math
+V=20.20950702768274670353\ldots,\qquad 20v_3-V=0.08932510051032579689\ldots
+```
+
+The two volumes agree to within $`10^{-34}`$. We have not proved that they are equal.
+
+If this computation is right, the third positive orientable value is 0.0893251005…, or there are two values that agree in at least their first 30 decimals, and 0.0869 can be replaced by 0.087 in Theorem B. The bound $`S\ge2\Rightarrow D\ge0.089916`$ of Step 1 covers both cutoffs. But no referee has read this section, and we do not count it among the results.
+
+At 0.0894 the guard is hit. A run of `search.cpp` with guard 40, which proves nothing, met 1,376 closed tables with up to 40 tetrahedra. Apart from the six above, their numerical values lie between 0.08935 and 0.0894, most of them between 0.08936 and 0.08937. This suggests that values accumulate there. We have no proof.
+
+## 5. Limits
+
+* These are verified cutoffs. With branching order 1 at 0.0894 the orientable search hit the size-40 guard 13,503 times. The general search finished at 0.08698 and 0.08699 with this order and hit that guard at 0.087. These observations establish neither an infinite search tree nor accumulation of deficits. Section 4 goes a little further with a larger guard.
 * The second referee took the main theorem as given and did not referee it again. It did not check the topology lemmas of the earlier result or its other 2,770 diagram certificates, the theorems on straightening and rigidity, or the libraries and compilers. It did not look at triangulations with additional finite vertices. The full list is at the end of [its report](audit-second/AUDIT.md).
-* All three searches rest on the same written reduction and the same rules for partial tables (§§2–4 and Steps 1 and 2 above).
+* All four searches rest on the same written reduction and the same rules for partial tables (§§2–4 and Steps 1 and 2 above).
 * What was known before, and what our search for earlier work could not reach, is in [PRIOR_WORK.md](PRIOR_WORK.md).

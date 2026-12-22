@@ -1,11 +1,11 @@
 # The sharp volume gap for ideal triangulations
 
-> **Checking status (22 December 2026): AI-generated, no human review.**
+> **Checking status (22 December 2026): AI-generated, checked by separate AI referees, one of them on our second machine with new code; no human review.**
 >
 > * **Main result (orientable manifolds, 21 knots): AI-generated, read by one AI referee, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee went through the proof line by line, repeated the finite search with independent code, found no mathematical error and asked for corrections to wording and credit, all applied.
 > * **Extension (all manifolds, the next orientable value, 2 knots): found by that AI referee, then read by a second AI referee** (OpenAI GPT-6.3 Astra again, in a separate run). The second referee repeated the search with its own program and confirmed the results. It found gaps in the written proof and supplied the repairs, which are applied here.
 >
-> Both parts are computer-assisted. Lean covers only the counting step of the main result. Not yet re-checked on our other machine.
+> Both parts are computer-assisted. Lean covers only the counting step of the main result. Re-checked on our second machine by a further AI referee (Claude) with new code. That referee found no mathematical error, and asked for corrections to one step of the written proof, one check script and wording, all applied.
 
 **A cusped hyperbolic 3-manifold built from $`c`$ ideal tetrahedra has volume at most $`c\,v_3`$, where $`v_3=1.01494\ldots`$ is the largest volume of one tetrahedron. We show that the volume either equals this bound or falls short of it by a definite amount, and we find the smallest possible shortfall:**
 
@@ -84,7 +84,7 @@ The four triangulations are listed in [extension.md](extension.md).
 * The search visits 97,707 states in its final stage, with at most 21 tetrahedra, and ends with one triangulation, that of $`M_*`$.
 * The extension uses the same method with a higher limit, and for nonorientable manifolds with all ways of gluing two faces. The counting step is applied to the orientable double cover and carried back down.
 
-**What is computer-assisted.** The counting step rests on 216 numerical inequalities, and the search on 4,725 more in its certificate. They are proved with integer interval arithmetic in units of $`10^{-24}`$. The searches of the extension rest on further inequalities, proved in integer or ball arithmetic by three programs that agree. The search itself, the volume of $`M_*`$ and all knot rows are checked by program. The straightening of triangulations, the descent argument, and the reasons why the search misses nothing are written proofs.
+**What is computer-assisted.** The counting step rests on 216 numerical inequalities, and the search on 4,725 more in its certificate. They are proved with integer interval arithmetic in units of $`10^{-24}`$. The searches of the extension rest on further inequalities, proved in integer or ball arithmetic by four programs that agree. The search itself, the volume of $`M_*`$ and all knot rows are checked by program. The straightening of triangulations, the descent argument, and the reasons why the search misses nothing are written proofs.
 
 ## New exact complexities among the 2,772 KnotInfo knots treated earlier
 
@@ -139,7 +139,7 @@ For the other 11 rows changed by the main theorem the lower bound goes up by one
 
 * No human expert has read the proofs. The finite searches were repeated by the referees with separate code, but all of them use the same written reduction and the same rules for discarding partial gluings.
 * The second referee is the same AI model as the author of the main result, in a separate run. It read the extension and took the main result as given.
-* The text of [extension.md](extension.md) merges the first referee's proof with the second referee's repairs. The merged text has not been refereed again.
+* The text of [extension.md](extension.md) merges the first referee's proof with the second referee's repairs. The merged text was read by a third AI referee, of the same vendor as the first. Section 4 there, on slightly higher limits, was added later and has not been refereed.
 * The Lean proof covers only the counting step of the main result, and takes the geometry and the local inequalities as assumptions. See [lean/faithfulness.md](lean/faithfulness.md).
 * The proof builds on our earlier result, which has the same checking status: its signed straightening of triangulations, and its way of passing from a knot diagram to a triangulation.
 * The other 2,738 knot rows are taken from the earlier table. `crosscheck.py` reruns the earlier checker on all of them.
@@ -174,12 +174,16 @@ If the optional packages are in another Python, name it with `PYTHON=/path/to/py
 | `tables.py`, `stationary.py`, `samevolume.py` | The four manifolds: cusps, homology, double covers, volumes, and the exact equality of three volumes | also regina, sympy, snappy |
 | `ext_orient.py`, `ext_nonor.py` | The search with the exact program of the main theorem | `FULL=1`, about a minute more |
 
-The versions we used are in [extension/packages.txt](extension/packages.txt). The second referee's own replay of everything they did is `bash audit-second/reproduce.sh`. It needs all these packages and the earlier result.
+The versions we used are in [extension/packages.txt](extension/packages.txt). The numbers of calls and of inequalities in `enumerate.cpp` and `frontier.py` depend on the processor, the compiler and the numerical library. So the script compares the starting counts and the tables found, and proves the inequalities of its own run if they differ from ours.
+
+The third referee's search is in `checks/`. `bash checks/run.sh` repeats both theorems with it, and `FURTHER=1 bash checks/run.sh` also repeats the later computation at 0.08935 and 0.087 (about a minute). It needs `g++`, and the same packages for the inequalities and the geometry.
+
+The second referee's own replay of everything they did is `bash audit-second/reproduce.sh`. It needs all these packages and the earlier result. It compares the inequalities written by `enumerate.cpp` with ours byte for byte, so it can stop on another machine.
 
 The first referee's other programs in `audit-opus/` need SnapPy, Regina, python-flint and database_knotinfo. Their output is in the `.log` files.
 
 ## What is still open
 
 * Which of the two remaining values is right for each of the 11 narrowed rows. A further 2,352 rows of the earlier table are not exact either.
-* The values of $`d`$ above 0.0893 (orientable) and above 0.0869 (all manifolds). Our searches ran into their size limit at 0.0894 and 0.087. We do not know whether the values accumulate just above these limits. Item 2 of the earlier [list of conjectures](../ideal-triangulation-volume-gap/CONJECTURES.md) would give an accumulation point near 0.10129.
+* The values of $`d`$ above 0.0893 (orientable) and above 0.0869 (all manifolds). Our searches first ran into their size limit of 40 tetrahedra at 0.0894 and 0.087. A later computation with a larger limit, which nobody has refereed, finished at 0.08935 and 0.087. It indicates that the next orientable value is 0.0893251005…, with 20 tetrahedra, and that no further value appears up to 0.087 for all manifolds. At 0.0894 it met more than a thousand closed tables with numerical values between 0.08935 and 0.0894, so the values may accumulate there. We have no proof. Details are in section 4 of [extension.md](extension.md). Item 2 of the earlier [list of conjectures](../ideal-triangulation-volume-gap/CONJECTURES.md) would give an accumulation point near 0.10129.
 * That item itself, about two families of one-cusped manifolds.
