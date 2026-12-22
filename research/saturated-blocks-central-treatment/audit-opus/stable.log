@@ -1,0 +1,21 @@
+b=2 k=3 designs=9 trials=3000 worst_rel_margin=-5.0e-15 central_spread=0.0e+00 GLS_agreement=4.4e-14
+b=2 k=4 designs=16 trials=3000 worst_rel_margin=-3.6e-15 central_spread=9.0e-13 GLS_agreement=1.2e-13
+b=2 k=5 designs=25 trials=3000 worst_rel_margin=-6.8e-14 central_spread=0.0e+00 GLS_agreement=2.5e-13
+b=2 k=6 designs=36 trials=2000 worst_rel_margin=-4.9e-14 central_spread=2.5e-13 GLS_agreement=5.8e-13
+b=2 k=7 designs=49 trials=2000 worst_rel_margin=-6.8e-14 central_spread=0.0e+00 GLS_agreement=6.8e-13
+b=2 k=8 designs=64 trials=1000 worst_rel_margin=-1.0e-13 central_spread=4.6e-13 GLS_agreement=1.5e-12
+b=2 k=9 designs=81 trials=800 worst_rel_margin=-1.8e-13 central_spread=0.0e+00 GLS_agreement=9.8e-13
+b=2 k=10 designs=100 trials=500 worst_rel_margin=-4.3e-15 central_spread=2.3e-12 GLS_agreement=1.1e-12
+b=3 k=3 designs=135 trials=2000 worst_rel_margin=-5.8e-15 central_spread=0.0e+00 GLS_agreement=4.4e-14
+b=3 k=4 designs=448 trials=1500 worst_rel_margin=-2.7e-15 central_spread=3.7e-13 GLS_agreement=3.3e-13
+b=3 k=5 designs=1125 trials=500 worst_rel_margin=-1.1e-13 central_spread=0.0e+00 GLS_agreement=3.6e-13
+b=3 k=6 designs=2376 trials=150 worst_rel_margin=-2.9e-15 central_spread=1.2e-13 GLS_agreement=5.8e-13
+b=4 k=3 designs=2835 trials=300 worst_rel_margin=-1.4e-15 central_spread=0.0e+00 GLS_agreement=6.2e-14
+b=4 k=4 designs=17920 trials=12 worst_rel_margin=-2.1e-15 central_spread=2.4e-15 GLS_agreement=4.3e-13
+b=5 k=3 designs=76545 trials=4 worst_rel_margin=-1.2e-15 central_spread=0.0e+00 GLS_agreement=2.2e-14
+design-correlation comparisons 3731420
+strict steps, k 3 smallest relative gap found 9.92e-03
+strict steps, k 4 smallest relative gap found 1.32e-02
+strict steps, k 5 smallest relative gap found 5.04e-03
+strict steps, k 6 smallest relative gap found 8.03e-03
+strict steps, k 7 smallest relative gap found 3.39e-03

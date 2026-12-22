@@ -1,4 +1,6 @@
-# What remains open
+# What this page left open (now proved)
+
+**Answered.** The answer is yes for every $`k`$; see the [later page](../saturated-blocks-central-treatment/proof.md). The text below records where this page's argument stopped.
 
 **Question (Jin and Morgan, §6).** For $`k\ge4`$, let $`R`$ be a positive definite Toeplitz correlation matrix with $`1=\rho_0>\rho_1\ge\dots\ge\rho_{k-1}\ge0`$. Is the largest eigenvalue of the covariance of differences from a central position at most the one for any other position?
 

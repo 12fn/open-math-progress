@@ -1,0 +1,66 @@
+geometry passed
+local counts, snubs, thresholds and degree comparisons passed
+ratio floors [3000000000000, 2913885795591, 2886789704576, 2874829797922, 2868469393043, 2864670290133, 2862213752331, 2860530901422, 2859326194195]
+rejected corrupted ratio
+report checked, rejected altered interval
+rejected block
+rejected groups
+rejected chain
+rejected decorated
+rejected tdTL width
+rejected tdTL edge
+rejected tdTL reachability
+rejected tdTL transfer weight
+rejected tdTL missing state
+rejected tdTL endpoint
+rejected tdTU width
+rejected tdTU edge
+rejected tdTU reachability
+rejected tdTU transfer weight
+rejected tdTU missing state
+rejected tdTU endpoint
+tdTL 7 429 1758946
+tdTU 7 1430 1844393
+tSL 8 4862 1990955
+tSU 8 4862 2084346
+tmTL 5 4344 1956170
+tmTU 5 4344 2052955
+dTL 9 4862 1969301
+dTU 9 16796 2172372
+mTL 8 4862 2502987
+mTU 8 4862 2622346
+mmTL 5 1608 2527755
+mmTU 5 4181 2751684
+SL 13 41835 2764426
+SU 13 41835 2878283
+EL 6 15511 3171045
+EU 6 15511 3314002
+QL 6 7986 3039375
+QU 6 15511 3313913
+HL 3 1404 2934928
+HU 3 1402 3186104
+TL 12 15511 3560429
+TU 12 15511 3810667
+dtdTL 7 6296 3074073
+dtdTU 7 10104 3255720
+dtSL 11 5798 3429755
+dtSU 11 5798 3650237
+dtmTL 6 12949 3407701
+dtmTU 6 11596 3597109
+dmTL 7 4304 2620268
+dmTU 7 4304 2805884
+dmmTL 5 8025 2645513
+dmmTU 5 11139 2816195
+dEL 5 4344 2177323
+dEU 5 11139 2410182
+dQL 5 4344 2267868
+dQU 5 11139 2425327
+dHL 3 3669 2222520
+dHU 3 3081 2414754
+'Strip.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.small' depends on axioms: [propext]
+
+real	3m18.399s
+user	3m17.135s
+sys	0m1.019s

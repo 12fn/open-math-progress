@@ -1,0 +1,8 @@
+control (no change): ACCEPTED
+drop PSD: REJECTED at Fold: Fold.lean:44:2: error: linarith failed to find a contradiction
+reverse monotonicity: REJECTED at Maximum: Maximum.lean:102:44: error: Application type mismatch: The argument
+drop monotonicity: REJECTED at Maximum: Maximum.lean:102:44: error: Application type mismatch: The argument
+any position allowed: REJECTED at Maximum: Maximum.lean:102:54: error: Application type mismatch: The argument
+reverse conclusion: REJECTED at Maximum: Maximum.lean:119:2: error: Type mismatch
+b >= 1: REJECTED at Maximum: Maximum.lean:102:33: error: Application type mismatch: The argument
+competitors not connected: REJECTED at Maximum: Maximum.lean:108:10: error: Application type mismatch: The argument

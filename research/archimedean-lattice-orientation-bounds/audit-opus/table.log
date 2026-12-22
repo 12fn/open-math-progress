@@ -1,0 +1,21 @@
+tdT (3, 12, 12) product 1.878922121 threshold 1.878922 U 1.844393 True | dual product 4.0 threshold 3.301927 U 3.25572 True
+tS (4, 8, 8) product 2.140695143 threshold 2.140695 U 2.084346 True | dual product 4.0 threshold 3.741657 U 3.650237 True
+tmT (4, 6, 12) product 2.101638609 threshold 2.097345 U 2.052955 True | dual product 4.0 threshold 3.825862 U 3.597109 True
+dT (6, 6, 6) product 2.236067977 threshold 2.236068 U 2.172372 True | dual product 4.0 threshold 4 U 3.810667 True
+mT (3, 6, 3, 6) product 2.714417617 threshold 2.714418 U 2.622346 True | dual product 3.0 threshold 3 U 2.805884 True
+mmT (3, 4, 6, 4) product 2.853638528 threshold 2.853639 U 2.751684 True | dual product 3.0 threshold 3 U 2.816195 True
+S (4, 4, 4, 4) product 3.0 threshold 3 U 2.878283 True | dual product 3.0 threshold 3 U 2.878283 True
+E (3, 3, 3, 4, 4) product 3.464101615 threshold 3.464102 U 3.314002 True | dual product 2.519842 threshold 2.519842 U 2.410182 True
+Q (3, 3, 4, 3, 4) product 3.464101615 threshold 3.464102 U 3.313913 True | dual product 2.519842 threshold 2.519842 U 2.425327 True
+H (3, 3, 3, 3, 6) product 3.295097945 threshold 3.295098 U 3.186104 True | dual product 2.519842 threshold 2.519842 U 2.414754 True
+T (3, 3, 3, 3, 3, 3) product 4.0 threshold 4 U 3.810667 True | dual product 2.236068 threshold 2.236068 U 2.172372 True
+3^(1/4)5^(1/6)11^(1/12) 2.101638608673206 7147^(1/12) 2.094966013567424 2.097344955462004
+tS lower proved False upper proved False
+mT lower proved True upper proved True
+E lower proved True upper proved False
+Q lower proved False upper proved False
+dT lower proved False upper proved False
+S lower proved False upper proved False
+T lower proved False upper proved False
+primal True
+dual True

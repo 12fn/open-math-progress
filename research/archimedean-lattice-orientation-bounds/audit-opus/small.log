@@ -1,0 +1,42 @@
+Baxter value 3.7709196975198407
+--- brute force orientations vs DP, root independence, record injection
+S faces [4, 4, 4, 4] edges 12 A 79 face product 81 records injective, 3 roots agree
+T faces [3, 3, 3, 3, 3, 3, 3, 3] edges 16 A 248 face product 256 records injective, 3 roots agree
+mT faces [3, 6, 3, 6, 3] edges 17 A 200 face product 200 records injective, 3 roots agree
+tS faces [8, 8, 4] edges 17 A 145 face product 147 records injective, 3 roots agree
+tdT faces [12, 3, 3] edges 16 A 44 face product 44 records injective, 3 roots agree
+dtS faces [3, 3, 3, 3, 3, 3, 3, 3, 3] edges 17 A 392 face product 512 records injective, 3 roots agree
+dmT faces [4, 4, 4, 4, 4, 4] edges 17 A 621 face product 729 records injective, 3 roots agree
+Q faces [3, 3, 4, 3, 3, 4, 3] edges 17 A 288 face product 288 records injective, 3 roots agree
+dmmT faces [4, 4, 4, 4, 4, 4] edges 17 A 651 face product 729 records injective, 3 roots agree
+--- supermultiplicative G, submultiplicative H, and bracketing of certified intervals
+S     b=1 sizes=36 super=True sub=True rect lower 2.111720 rect upper 2.925184 certified (2.764426,2.878283) consistent=True
+T     b=1 sizes=36 super=True sub=True rect lower 2.570400 rect upper 3.880189 certified (3.560429,3.810667) consistent=True
+   Baxter inside both
+mT    b=3 sizes=15 super=True sub=True rect lower 1.802180 rect upper 2.676964 certified (2.502987,2.622346) consistent=True
+tS    b=4 sizes=13 super=True sub=True rect lower 1.626651 rect upper 2.115321 certified (1.990955,2.084346) consistent=True
+tdT   b=6 sizes=8 super=True sub=True rect lower 1.438622 rect upper 1.868581 certified (1.758946,1.844393) consistent=True
+dT    b=2 sizes=22 super=True sub=True rect lower 1.563937 rect upper 2.205745 certified (1.969301,2.172372) consistent=True
+E     b=2 sizes=22 super=True sub=True rect lower 2.299424 rect upper 3.375381 certified (3.171045,3.314002) consistent=True
+Q     b=4 sizes=13 super=True sub=True rect lower 2.339331 rect upper 3.369694 certified (3.039375,3.313913) consistent=True
+mmT   b=6 sizes=8 super=True sub=True rect lower 1.690387 rect upper 2.796170 certified (2.527755,2.751684) consistent=True
+tmT   b=12 sizes=3 super=True sub=True rect lower 1.407356 rect upper 2.087226 certified (1.956170,2.052955) consistent=True
+H     b=6 sizes=8 super=True sub=True rect lower 1.783535 rect upper 3.259447 certified (2.934928,3.186104) consistent=True
+dtS   b=2 sizes=22 super=True sub=True rect lower 2.380767 rect upper 3.698094 certified (3.429755,3.650237) consistent=True
+dtdT  b=3 sizes=15 super=True sub=True rect lower 1.997054 rect upper 3.281268 certified (3.074073,3.255720) consistent=True
+dmT   b=3 sizes=15 super=True sub=True rect lower 1.702843 rect upper 2.870764 certified (2.620268,2.805884) consistent=True
+dE    b=3 sizes=15 super=True sub=True rect lower 1.762094 rect upper 2.454916 certified (2.177323,2.410182) consistent=True
+dtmT  b=6 sizes=8 super=True sub=True rect lower 2.350700 rect upper 3.664087 certified (3.407701,3.597109) consistent=True
+dual (3,12,12) from Baxter 3.237650244599594 interval from T 3.176251962500884 3.2489859716156344
+--- local blocks on the true lattice
+4,6,12: chains S-H-S-H-S around dodecagon using each face class once: [True, True, True, True, True, True]
+interior vertices 4 allowed tuples 7147 realised by orientations 6973 conjecture needs < 7245
+dtdT groups per dual vertex 0.6666666666666666 M 6 bound 3.3019272488946263
+  cluster groups 6 M^t-1 46655 realised 45198 conflicts incl self 7 large vertices/dual vertex 0.3333333333333333 clusters >= 0.02564102564102564
+dtS groups per dual vertex 0.5 M 14 bound 3.7416573867739413
+  cluster groups 4 M^t-1 38415 realised 37166 conflicts incl self 9 large vertices/dual vertex 0.5 clusters >= 0.038461538461538464
+dtmT groups per dual vertex 0.5 M 14 bound 3.7416573867739413
+--- insertion identity on triangular patches
+2 2 2 4 x 3^k ok
+3 3 8 248 x 3^k ok
+4 3 12 3832 x 3^k ok

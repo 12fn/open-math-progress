@@ -1,0 +1,30 @@
+LOWER: (log2 N_D) * ln ln K *ln2/ (t^2 ln2^2)... = ratio with natural logs
+h=   6 D=7 ratio in [0.3839,0.3933]  log2 min B_i=23.9
+h=   8 D=28 ratio in [0.4502,0.4534]  log2 min B_i=33.9
+h=  10 D=99 ratio in [0.4697,0.4706]  log2 min B_i=36.1
+h=  15 D=2181 ratio in [0.4822,0.4822]  log2 min B_i=55.7
+h=  20 D=52425 ratio in [0.4868,0.4868]  log2 min B_i=79.2
+h=  30 D=35791391 ratio in [0.4912,0.4912]  log2 min B_i=97.8
+h=  50 D=2.25e+13 ratio in [0.4947,0.4947]  log2 min B_i=178.6
+h= 100 D=1.27e+28 ratio in [0.4974,0.4974]  log2 min B_i=381.6
+h= 150 D=9.51e+42 ratio in [0.4982,0.4982]  log2 min B_i=580.2
+exact integers: t, D, log2 N_D, ratio
+20 1 19.0 0.1802
+50 5 176.4 0.3609
+100 11 684.0 0.4182
+200 23 2535.4 0.451
+400 43 9111.8 0.4621
+tuned D with true per-step F: t, log2 N, ratio
+20 5 44.7 0.4236
+50 11 231.6 0.474
+100 19 807.9 0.494
+200 32 2833.3 0.504
+400 56 10022.1 0.5083
+800 100 35809.0 0.51
+small-k sanity: largest N with A<k from the recursion vs n(4)=6,n(5)=11,n(6)=19
+(3, 2) (4, 3) (5, 4) (6, 5) (7, 6) (8, 7) (9, 8) (10, 9) (11, 10) (12, 12) (13, 14) (14, 16) (15, 16) (16, 18) (17, 20) (18, 22) (19, 24) (20, 26) (21, 28) (22, 30) (23, 32) (24, 33) (25, 36) (26, 39) (27, 42) (28, 45) (29, 48) (30, 48) (31, 48) (32, 52) (33, 56) (34, 60) (35, 64) (36, 64) (37, 66) (38, 69) (39, 72) 
+UPPER: check every numerical requirement at eta, then report size ratio
+eta=0.0099: all requirements hold from about t=2^2100; ratio there 0.6324; stated limit for this eta 0.6325
+eta=0.005: all requirements hold from about t=2^4600; ratio there 0.5659; stated limit for this eta 0.5660
+eta=0.002: all requirements hold from about t=2^13200; ratio there 0.5261; stated limit for this eta 0.5262
+eta=0.001: all requirements hold from about t=2^28900; ratio there 0.5130; stated limit for this eta 0.5130

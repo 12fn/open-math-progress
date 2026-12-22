@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+./run --version
+for file in {Rooting,Short,Rows}.lean Opponent.lean Grafts.lean Incidence.lean Estimates.lean Descent.lean; do
+    printf '\n%s\n' "$file"
+    if ! output=$(./run "$file" 2>&1); then
+        printf '%s\n' "$output"
+        exit 1
+    fi
+    printf '%s\n' "$output"
+    if [[ "$output" == *sorryAx* || "$output" == *"warning:"* || "$output" != *"depends on axioms"* ]]; then
+        exit 1
+    fi
+done

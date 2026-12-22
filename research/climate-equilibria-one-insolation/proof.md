@@ -11,6 +11,8 @@ Use the dimensional equation of [Samuelsberg and Jakobsen (2023), §§1.1, 2.3 a
 | Icy | $0,1,\ldots,23$ |
 | Warm | $0,2,3,\ldots,24$ |
 
+The list is not claimed to be complete. Numerically there is a further state with two sea crossings per hemisphere, outside these types.
+
 For $n>0$ there is one sea crossing and $n-1$ land crossings per hemisphere. Both $n=0$ profiles have the same ice status everywhere, respectively frozen and ice-free.
 
 **Theorem 2.** There exists a fixed $`Q_*\in(297.38,297.41)`$ with the following property. For each sufficiently large integer $m$ there are at least two symmetric equilibria at $`Q_*`$ with $m$ land crossings and one sea crossing per hemisphere, one of each equatorial state. In fact there are constants $b>0$, $m_0$ such that the same conclusion holds for each $m\ge m_0$ at every $Q$ with $`|Q-Q_*|\le b/m`$. The equatorial distances from land freezing of the constructed solutions are bounded above and below by positive constants times $m^{-2}$.
@@ -226,4 +228,4 @@ If the albedo were allowed to take intermediate values at the threshold, land he
 
 ## Verification boundary
 
-Run `python3 -B check_297.py` and `python3 -B check_limit.py` with their accompanying certificates and shared interval module. Run `python3 -B mutate.py` to repeat both and check rejection of corruptions. Only these finite inequalities and set comparisons are computational inputs. The argument above supplies the analytic passage from finite comparisons to genuine solutions and arbitrarily large crossing counts. Neither the search mesh nor any floating-point root finder enters the proof.
+Run `python3 -B check_297.py` and `python3 -B check_limit.py` with their accompanying certificates and shared interval module. Run `python3 -B mutate.py` to repeat both and check rejection of corruptions. Only these finite inequalities and set comparisons are computational inputs. The checker takes the Jacobian formula from the derivation above. The contraction test cannot detect an error in that formula, because the approximate inverse is formed from the same matrix. The separate program `jacobian_check.py` compares the formula with differences of the system for all 9,223 entries. The argument above supplies the analytic passage from finite comparisons to genuine solutions and arbitrarily large crossing counts. Neither the search mesh nor any floating-point root finder enters the proof.

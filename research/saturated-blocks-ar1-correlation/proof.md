@@ -19,7 +19,7 @@ Call a design a *star* if one treatment occurs once in every block and all remai
 d(a+b)\le d(a)+d(b)\quad(a,b\ge0,\ a+b<k).
 \tag{1}
 ```
-We also give the equality rule in this class. We leave the centre assertion for the full family (3)–(5) open.
+We also give the equality rule in this class. The centre assertion for the full family (3)–(5) is proved on a [later page](../saturated-blocks-central-treatment/proof.md).
 
 ## 1. Why the saturated design permits a lower bound
 

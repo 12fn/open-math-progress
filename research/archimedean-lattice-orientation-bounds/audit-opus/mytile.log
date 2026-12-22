@@ -1,0 +1,11 @@
+tdT (3, 12, 12) full vertices 104 steps 62 consistent dart maps 12 types covered True matched 104
+tS (4, 8, 8) full vertices 81 steps 51 consistent dart maps 8 types covered True matched 81
+tmT (4, 6, 12) full vertices 121 steps 74 consistent dart maps 12 types covered True matched 121
+dT (6, 6, 6) full vertices 85 steps 56 consistent dart maps 12 types covered True matched 85
+mT (3, 6, 3, 6) full vertices 97 steps 98 consistent dart maps 12 types covered True matched 97
+mmT (3, 4, 6, 4) full vertices 103 steps 96 consistent dart maps 12 types covered True matched 103
+S (4, 4, 4, 4) full vertices 112 steps 113 consistent dart maps 8 types covered True matched 112
+E (3, 3, 3, 4, 4) full vertices 122 steps 123 consistent dart maps 4 types covered True matched 122
+Q (3, 3, 4, 3, 4) full vertices 117 steps 123 consistent dart maps 8 types covered True matched 117
+H (3, 3, 3, 3, 6) full vertices 108 steps 109 consistent dart maps 6 types covered True matched 108
+T (3, 3, 3, 3, 3, 3) full vertices 126 steps 127 consistent dart maps 12 types covered True matched 126

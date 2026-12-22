@@ -1,6 +1,6 @@
 # Infinitely many ice-band equilibria at one insolation in an idealized climate model
 
-> **Checking status (22 December 2026):** computer-assisted proof with exact interval arithmetic, not in Lean. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the physical interpretation, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** computer-assisted proof with exact interval arithmetic, not in Lean. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the physical interpretation, all applied. **Re-checked on our other machine** (22 December 2026) by a separate AI session, which found the same 48 states with its own solver. **No human expert has reviewed it.**
 
 At exactly **297 W/m²** the symmetric Samuelsberg–Jakobsen model has **at least 48 equilibria**. At **one fixed forcing between 297.38 and 297.41 W/m²** it has **infinitely many**. Every profile constructed here is north–south symmetric and has finitely many ice boundaries.
 

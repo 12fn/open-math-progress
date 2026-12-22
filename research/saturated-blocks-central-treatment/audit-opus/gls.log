@@ -1,0 +1,16 @@
+b=2 k=3 designs=9 central=1 trials=1500 nonsubadditive=546 worst_rel_margin=-4.682e-15 central_spread=0.0e+00 strict_rho_ties=0 0s
+b=2 k=4 designs=16 central=4 trials=1500 nonsubadditive=765 worst_rel_margin=-3.325e-15 central_spread=1.9e-09 strict_rho_ties=0 0s
+b=2 k=5 designs=25 central=1 trials=1500 nonsubadditive=863 worst_rel_margin=-7.666e-09 central_spread=0.0e+00 strict_rho_ties=0 0s
+b=2 k=6 designs=36 central=4 trials=800 nonsubadditive=496 worst_rel_margin=-1.667e-08 central_spread=1.8e-07 strict_rho_ties=0 0s
+b=2 k=7 designs=49 central=1 trials=800 nonsubadditive=519 worst_rel_margin=-1.127e-07 central_spread=0.0e+00 strict_rho_ties=0 0s
+b=2 k=8 designs=64 central=4 trials=500 nonsubadditive=294 worst_rel_margin=-2.363e-09 central_spread=8.6e-06 strict_rho_ties=0 0s
+b=2 k=9 designs=81 central=1 trials=300 nonsubadditive=168 worst_rel_margin=-5.304e-08 central_spread=0.0e+00 strict_rho_ties=0 0s
+b=2 k=10 designs=100 central=4 trials=200 nonsubadditive=96 worst_rel_margin=-7.333e-09 central_spread=7.0e-08 strict_rho_ties=0 0s
+b=3 k=2 designs=24 central=8 trials=50 nonsubadditive=0 worst_rel_margin=7.071e-01 central_spread=5.8e-16 strict_rho_ties=0 0s
+b=3 k=3 designs=135 central=1 trials=800 nonsubadditive=278 worst_rel_margin=-2.492e-15 central_spread=0.0e+00 strict_rho_ties=0 0s
+b=3 k=4 designs=448 central=8 trials=600 nonsubadditive=320 worst_rel_margin=-6.036e-15 central_spread=1.5e-09 strict_rho_ties=0 1s
+b=3 k=5 designs=1125 central=1 trials=200 nonsubadditive=114 worst_rel_margin=-4.777e-10 central_spread=0.0e+00 strict_rho_ties=0 1s
+b=3 k=6 designs=2376 central=8 trials=80 nonsubadditive=47 worst_rel_margin=-2.327e-09 central_spread=7.3e-07 strict_rho_ties=0 2s
+b=4 k=3 designs=2835 central=1 trials=300 nonsubadditive=100 worst_rel_margin=-2.967e-15 central_spread=0.0e+00 strict_rho_ties=0 3s
+b=4 k=4 designs=17920 central=16 trials=8 nonsubadditive=2 worst_rel_margin=-3.003e-15 central_spread=3.4e-10 strict_rho_ties=0 1s
+b=5 k=3 designs=76545 central=1 trials=6 nonsubadditive=1 worst_rel_margin=7.476e-04 central_spread=0.0e+00 strict_rho_ties=0 2s

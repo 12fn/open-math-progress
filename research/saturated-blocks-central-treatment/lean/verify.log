@@ -1,0 +1,11 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Centre.jin_morgan_ar1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centre.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centre.subadditive_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centre.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centre.transportOutward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centre.transportCentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centre.jin_morgan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centre.exists_jin_morgan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centre.jin_morgan_contrasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centre.jin_morgan_max' depends on axioms: [propext, Classical.choice, Quot.sound]

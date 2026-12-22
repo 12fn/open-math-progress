@@ -1,0 +1,13 @@
+agreement program = brute force on 600 pairs
+section 2.1: all shapes to 13 leaves, all m: 22188 cases, least slack 0; max transversal by ceil log B: 1:2 2:4 3:4 4:4; control without reversal exceeds bound by 7
+section 2.1: 4000 random hosts 20..519 leaves, least slack 0
+section 2.2: 600 full recursions, (1) and both bounds hold; largest used share R 0.86 A 1.00
+(1): 10000 random grafted opponents hold; equality with u>r and k>1 in 2
+(2): 6000 pairs
+(4): all 65536 relations 4x4, equality in 90
+(4): all 1048576 relations 5x4, equality in 135
+(4): all 1048576 relations 4x5, equality in 331
+(4): all 2097152 relations 3x7, equality in 1666
+section 3: 16000 comparisons: partition covers, increasing sums <= R, decreasing sums <= A, count holds (6 high positions seen; max decreasing/A with sum>R 1.00)
+selection: 2000 families
+ALL PASS

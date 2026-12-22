@@ -1,0 +1,9 @@
+k=4 optimised min (L_s-L_c)/L_c = -5.55e-16; min consecutive step of (9) at optima = -5.55e-16
+k=5 optimised min (L_s-L_c)/L_c = -1.24e-15; min consecutive step of (9) at optima = -1.24e-15
+k=6 optimised min (L_s-L_c)/L_c = -1.21e-15; min consecutive step of (9) at optima = -1.21e-15
+k=7 optimised min (L_s-L_c)/L_c = -1.10e-15; min consecutive step of (9) at optima = -1.10e-15
+k=8 optimised min (L_s-L_c)/L_c = -8.56e-16; min consecutive step of (9) at optima = -8.56e-16
+k=10 optimised min (L_s-L_c)/L_c = 7.12e-10; min consecutive step of (9) at optima = 7.12e-10
+k=12 optimised min (L_s-L_c)/L_c = 6.15e-11; min consecutive step of (9) at optima = 6.17e-12
+k=15 optimised min (L_s-L_c)/L_c = 1.32e-10; min consecutive step of (9) at optima = 3.11e-14
+pointwise 40000: min A-|B|=0.0e+00 (pairs with B<0: 100846); fold gain=-4.6e-14; signs=9.4e-16; sort gain=-3.0e-16; F drop=-4.1e-16

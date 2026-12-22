@@ -1,0 +1,31 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Rooting.lean
+'Hosts.unrootedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Short.lean
+'Hosts.Short.shortTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rows.lean
+'Hosts.selectRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hosts.pathMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Opponent.lean
+'Reversal.reverseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.budget' depends on axioms: [propext, Quot.sound]
+
+Grafts.lean
+'Combs.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Incidence.lean
+'Placement.highDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placement.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Estimates.lean
+'Estimates.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Estimates.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Descent.lean
+'Descent.noTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.density' depends on axioms: [propext, Classical.choice, Quot.sound]

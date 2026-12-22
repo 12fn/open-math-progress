@@ -1,0 +1,32 @@
+templates 38
+tdTL    w= 7 states=   429 growth/vertex in [1.758946265,1.758946265] claimed 1.758946 tight-OK
+tdTU    w= 7 states=  1430 growth/vertex in [1.844392709,1.844392709] claimed 1.844393 tight-OK
+tSL     w= 8 states=  4862 growth/vertex in [1.990955090,1.990955090] claimed 1.990955 tight-OK
+tSU     w= 8 states=  4862 growth/vertex in [2.084345690,2.084345690] claimed 2.084346 tight-OK
+tmTL    w= 5 states=  4344 growth/vertex in [1.956170451,1.956170451] claimed 1.956170 tight-OK
+tmTU    w= 5 states=  4344 growth/vertex in [2.068583464,2.068583464] claimed 2.052955 MISMATCH
+dTL     w= 9 states=  4862 growth/vertex in [1.969301769,1.969301769] claimed 1.969301 tight-OK
+dTU     w= 9 states= 16796 growth/vertex in [2.172371388,2.172371388] claimed 2.172372 tight-OK
+mTL     w= 8 states=  4862 growth/vertex in [2.502987788,2.502987788] claimed 2.502987 tight-OK
+mTU     w= 8 states=  4862 growth/vertex in [2.622345718,2.622345718] claimed 2.622346 tight-OK
+mmTL    w= 5 states=  1608 growth/vertex in [2.527755870,2.527755870] claimed 2.527755 tight-OK
+mmTU    w= 5 states=  4181 growth/vertex in [2.751683249,2.751683249] claimed 2.751684 tight-OK
+SL      w=13 states= 41835 growth/vertex in [2.764426258,2.764426258] claimed 2.764426 tight-OK
+SU      w=13 states= 41835 growth/vertex in [2.878282660,2.878282660] claimed 2.878283 tight-OK
+EL      w= 6 states= 15511 growth/vertex in [3.171045361,3.171045361] claimed 3.171045 tight-OK
+EU      w= 6 states= 15511 growth/vertex in [3.314001363,3.314001363] claimed 3.314002 tight-OK
+QL      w= 6 states=  7986 growth/vertex in [3.039375211,3.039375211] claimed 3.039375 tight-OK
+QU      w= 6 states= 15511 growth/vertex in [3.313912451,3.313912451] claimed 3.313913 tight-OK
+HL      w= 3 states=  1404 growth/vertex in [2.934928328,2.934928328] claimed 2.934928 tight-OK
+HU      w= 3 states=  1402 growth/vertex in [3.186103979,3.186103979] claimed 3.186104 tight-OK
+TL      w=12 states= 15511 growth/vertex in [3.560429142,3.560429142] claimed 3.560429 tight-OK
+TU      w=12 states= 15511 growth/vertex in [3.810666195,3.810666195] claimed 3.810667 tight-OK
+dtdTL   w= 7 states=  6296 growth/vertex in [3.074073884,3.074073884] claimed 3.074073 tight-OK
+dtdTU   w= 7 states= 10104 growth/vertex in [3.255719077,3.255719077] claimed 3.255720 tight-OK
+dtSL    w=11 states=  5798 growth/vertex in [3.429755100,3.429755100] claimed 3.429755 tight-OK
+dtSU    w=11 states=  5798 growth/vertex in [3.650236969,3.650236969] claimed 3.650237 tight-OK
+Terminated
+
+real	9m52.030s
+user	21m19.628s
+sys	0m21.188s

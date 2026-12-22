@@ -209,11 +209,11 @@ Take $X$ to be the full set, $h=0$, and $d=\lceil t/\log_2 b\rceil$. Root any op
 =(45+o(1))\frac{(t\ln 2)^2}{\ln t}
 =(45+o(1))\frac{(\ln k)^2}{\ln\ln k}.
 ```
-Combining with (3a) proves the theorem. The constants $1/12$ and $45$ are bounds on the lower and upper limits respectively. We do not know if the ratio converges.
+Combining with (3a) proves the theorem. The constants $1/12$ and $45$ are bounds on the lower and upper limits respectively. A [later page](../universal-agreement-host-leading-constant/proof.md) proves that the ratio converges to $`1/2`$.
 
 ## 5. Limits and verification
 
-The order theorem and the caterpillar rate are proved above. A leading constant for the unrestricted threshold remains open here.
+The order theorem and the caterpillar rate are proved above. The leading constant for the unrestricted threshold is found on the [later page](../universal-agreement-host-leading-constant/proof.md).
 
 **Two failed shortcuts.** Simply multiplying guarantees under substitution fails even for two groups of two. On groups $`\{a,b\}`$ and $`\{c,d\}`$ every transversal of size two agrees and both groups agree internally. The host quartet $ab|cd$ and opponent $ac|bd$ still have maximum agreement three. Section 4.3 enforces the missing disjoint placement. Nor can a large unrooted agreement be used as a rooted one at a constant loss in general. Root the same caterpillar at the two opposite end leaves by subdividing their incident edges. Every three labels have opposite choices of the first singleton, so the rooted maximum is two. This is why (1) distinguishes the two kinds of agreement.
 

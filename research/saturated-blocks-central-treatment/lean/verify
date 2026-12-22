@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+./run --version
+for name in Polar Block Layout Optimal Fold General Model Maximum; do
+    ./run -DwarningAsError=true -o "$name.olean" "$name.lean"
+done
