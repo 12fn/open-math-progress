@@ -1,0 +1,6 @@
+c=0.2 h=0.05 R=10 mode=0 it=713 g in [0.52079800,0.52079800] min slack of leaving good=-0.0000 (c=0.2)
+c=0.2 h=0.05 R=10 mode=1 it=432 g in [0.50000000,0.50000000] min slack of leaving good=-0.0179 (c=0.2)
+c=0.2 h=0.05 R=10 mode=2 it=432 g in [0.50000000,0.50000000] min slack of leaving good=-0.0000 (c=0.2)
+c=0.05 h=0.05 R=10 mode=0 it=204 g in [0.69278123,0.69278123] min slack of leaving good=-0.0000 (c=0.05)
+c=0.05 h=0.05 R=10 mode=1 it=351 g in [0.67378432,0.67378433] min slack of leaving good=-0.0218 (c=0.05)
+c=0.05 h=0.05 R=10 mode=2 it=351 g in [0.67378432,0.67378433] min slack of leaving good=-0.0053 (c=0.05)

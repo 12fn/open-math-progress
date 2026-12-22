@@ -128,8 +128,8 @@ In [EXTENSION.md](audit-opus/EXTENSION.md) the referee proves that no policy ear
 
 ## Limits
 
-* With three or more channels of which only the current one is seen, we do not know the best rule for $`c<\gamma^2`$. See [CONJECTURES.md](CONJECTURES.md).
-* All channels must have the same rates, and the rates must be known.
+* This page does not find the best rule for three or more channels of which only the current one is seen, when $`c<\gamma^2`$. A [later page](../channel-switching-many-channels/README.md) does: a fixed cycle, with a moment to leave given by a recursion. See also [CONJECTURES.md](CONJECTURES.md).
+* On this page all channels have the same known rates. The [later page](../channel-switching-many-channels/README.md) also treats different known rates. Unknown rates remain open.
 * The results are about the long-run average. Over a short time a different rule can be better. For example, a single change can pay at a cost slightly above $`\gamma^2`$ if the other channel was good a moment ago.
 * We did not repeat the authors' computer-algebra checks.
 

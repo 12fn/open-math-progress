@@ -1,0 +1,4 @@
+n=4 a=0.5 c=0.125 de=0.4 it=49 g in [0.64577216,0.64577217] free look slack from good min=0.00e+00 order violation max=0.00e+00
+n=4 a=0.5 c=0.125 de=0.2 it=95 g in [0.65400711,0.65400712] free look slack from good min=0.00e+00 order violation max=0.00e+00
+n=4 a=0.7 c=0.1 de=0.2 it=88 g in [0.90266672,0.90266672] free look slack from good min=0.00e+00 order violation max=0.00e+00
+n=4 a=0.3 c=0.045 de=0.2 it=161 g in [0.42859499,0.42859500] free look slack from good min=0.00e+00 order violation max=0.00e+00

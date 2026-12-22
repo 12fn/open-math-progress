@@ -1,0 +1,43 @@
+a=0.5 c=0.125 de=0.1 lam=0 n=3 it=274 rounds=3 g in [0.6213004318,0.6213004320] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=2.973e-07 |K|=2.78e-17
+a=0.5 c=0.125 de=0.1 lam=0 n=3 it=274 rounds=3 g in [0.6213004422,0.6213004424] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=7.358e-10 |K|=1.39e-17
+a=0.5 c=0.125 de=0.1 lam=0 n=3 it=274 rounds=3 g in [0.6213004422,0.6213004424] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.824e-12 |K|=2.78e-17
+a=0.5 c=0.125 de=0.1 lam=0 n=3 it=274 rounds=3 g in [0.6213004416,0.6213004418] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=4.020e-08 |K|=2.78e-17
+a=0.5 c=0.125 de=0.05 lam=0 n=3 it=543 rounds=3 g in [0.6225019871,0.6225019875] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=3.974e-08 |K|=2.78e-17
+a=0.5 c=0.125 de=0.025 lam=0 n=3 it=1047 rounds=3 g in [0.6230986935,0.6230986943] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=3.951e-08 |K|=2.78e-17
+a=0.5 c=0.125 de=0.0166667 lam=0 n=3 it=1544 rounds=3 g in [0.6232963933,0.6232963945] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=4.009e-08 |K|=2.78e-17
+a=0.5 c=0.02 de=0.1 lam=0 n=3 it=224 rounds=3 g in [0.7920204859,0.7920204861] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.265e-09 |K|=1.04e-17
+a=0.5 c=0.02 de=0.05 lam=0 n=3 it=434 rounds=3 g in [0.7963120038,0.7963120042] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.257e-09 |K|=1.73e-17
+a=0.5 c=0.2 de=0.1 lam=0 n=3 it=486 rounds=3 g in [0.5382438390,0.5382438392] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=2.551e-10 |K|=2.78e-17
+a=0.5 c=0.2 de=0.05 lam=0 n=3 it=947 rounds=3 g in [0.5385115510,0.5385115514] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=2.512e-10 |K|=2.78e-17
+a=0.2 c=0.01 de=0.1 lam=0 n=3 it=495 rounds=3 g in [0.3293638525,0.3293638530] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.974e-10 |K|=3.47e-18
+a=0.2 c=0.01 de=0.05 lam=0 n=3 it=1159 rounds=3 g in [0.3299194998,0.3299195008] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.935e-10 |K|=1.73e-18
+a=0.2 c=0.03 de=0.1 lam=0 n=3 it=1103 rounds=3 g in [0.2252731248,0.2252731252] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=4.512e-11 |K|=6.94e-18
+a=0.2 c=0.03 de=0.05 lam=0 n=3 it=2109 rounds=3 g in [0.2253222696,0.2253222706] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=4.416e-11 |K|=6.94e-18
+a=0.8 c=0.1 de=0.1 lam=0 n=3 it=225 rounds=3 g in [0.9483156998,0.9483156999] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.694e-09 |K|=1.39e-17
+a=0.8 c=0.1 de=0.05 lam=0 n=3 it=426 rounds=3 g in [0.9515819031,0.9515819034] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.700e-09 |K|=1.39e-17
+a=0.8 c=0.5 de=0.1 lam=0 n=3 it=263 rounds=3 g in [0.8339545121,0.8339545122] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=5.947e-10 |K|=5.55e-17
+a=0.8 c=0.5 de=0.05 lam=0 n=3 it=475 rounds=3 g in [0.8345696246,0.8345696248] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=5.583e-10 |K|=1.11e-16
+a=0.95 c=0.3 de=0.1 lam=0 n=3 it=456 rounds=3 g in [0.9815180165,0.9815180166] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.284e-10 |K|=5.55e-17
+a=0.95 c=0.3 de=0.05 lam=0 n=3 it=475 rounds=3 g in [0.9822943413,0.9822943415] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=0.000e+00 |K|=5.55e-17
+a=0.35 c=0.06 de=0.1 lam=0 n=3 it=408 rounds=3 g in [0.4559435898,0.4559435900] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=3.701e-10 |K|=1.39e-17
+a=0.35 c=0.06 de=0.05 lam=0 n=3 it=830 rounds=3 g in [0.4565881899,0.4565881905] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=3.640e-10 |K|=1.39e-17
+a=0.65 c=0.05 de=0.1 lam=0 n=3 it=222 rounds=3 g in [0.8870271925,0.8870271926] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.707e-09 |K|=1.39e-17
+a=0.65 c=0.05 de=0.05 lam=0 n=3 it=431 rounds=3 g in [0.8913614328,0.8913614331] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=1.708e-09 |K|=1.39e-17
+a=0.5 c=0.125 de=0.1 lam=0.3 n=3 it=1456 rounds=3 g in [0.0000000002,0.0000000002] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=0.000e+00 |K|=0.00e+00
+  y(age/a): first bad-contact wait m(y), largest age u=y+m
+  discounted value from bad/good, hidden stationary: 1.84436988 2.18391123
+a=0.5 c=0.3 de=0.1 lam=0.3 n=3 it=1443 rounds=3 g in [0.0000000002,0.0000000002] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=0.000e+00 |K|=5.55e-17
+  y(age/a): first bad-contact wait m(y), largest age u=y+m
+  discounted value from bad/good, hidden stationary: 1.44927536 1.88405797
+a=0.5 c=0.36 de=0.1 lam=0.3 n=3 it=1443 rounds=3 g in [0.0000000002,0.0000000002] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=0.000e+00 |K|=1.11e-16
+  y(age/a): first bad-contact wait m(y), largest age u=y+m
+  discounted value from bad/good, hidden stationary: 1.44927536 1.88405797
+a=0.8 c=0.7 de=0.1 lam=0.05 n=3 it=5645 rounds=3 g in [0.0000000001,0.0000000001] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=0.000e+00 |K|=6.66e-16
+  y(age/a): first bad-contact wait m(y), largest age u=y+m
+  discounted value from bad/good, hidden stationary: 15.38461538 16.15384615
+a=0.8 c=0.01 de=0.1 lam=2 n=3 it=142 rounds=3 g in [0.0000000001,0.0000000001] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=0.000e+00 |K|=8.67e-18
+  y(age/a): first bad-contact wait m(y), largest age u=y+m
+  discounted value from bad/good, hidden stationary: 0.46598588 0.49239283
+a=0.3 c=0.2 de=0.1 lam=0.1 n=3 it=6873 rounds=3 g in [0.0000000003,0.0000000003] h*g? min_free_look_slack_good=0.000e+00 worst_order_violation=0.000e+00 |K|=1.67e-16
+  y(age/a): first bad-contact wait m(y), largest age u=y+m
+  discounted value from bad/good, hidden stationary: 2.91262136 3.20388349
