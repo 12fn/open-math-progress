@@ -14,7 +14,7 @@ Let $`M`$ be a connected orientable cusped hyperbolic 3-manifold of finite volum
 c\,v_3-V\ge 0.078 .
 ```
 
-The best constant here is below 0.088166988191, because a known manifold made of ten tetrahedra has a positive difference that small. We do not know the best constant.
+The best constant is now known. It is 0.0881669881908…, attained by exactly one manifold, which is made of ten tetrahedra. If nonorientable manifolds are allowed, it is 0.0868450484739…. Both are proved in [a later result](../sharp-ideal-triangulation-gap/README.md), which has also been read only by AI referees.
 
 **Use.** Let $`n`$ be $`V/v_3`$ rounded up. If $`n\,v_3-V`$ is positive but less than 0.078, then $`n`$ tetrahedra cannot suffice, and $`c\ge n+1`$.
 
@@ -126,7 +126,7 @@ The first two repeat the finite search with an independent method and check its 
 
 ## Files
 
-- [proof.md](proof.md): statements and proof. [PRIOR_WORK.md](PRIOR_WORK.md): earlier work. [CONJECTURES.md](CONJECTURES.md): two unproved statements.
+- [proof.md](proof.md): statements and proof. [PRIOR_WORK.md](PRIOR_WORK.md): earlier work. [CONJECTURES.md](CONJECTURES.md): one unproved statement, and one that has since been proved.
 - `knots.tsv`: all 2,772 rows. `exact.tsv`: the 386 exact ones. `improved.tsv`: the 14 smaller triangulations.
 - `certificates.jsonl.xz`: for each knot, the moves from the diagram to the final triangulation and approximate angles.
 - `supports.json`: the multipliers for the finite search. `example.json`, `family.json`: the example and the ten manifolds.
@@ -137,9 +137,9 @@ In the tables, `V_lo,V_hi` and `gap_lo,gap_hi` are open intervals of width $`10^
 
 ## What is open
 
-- The best constant lies between 0.078 and 0.088166988191. The referee's own search also finishes at a value slightly above 0.0797. That computation is not certified by our checker and we do not claim it. It suggests that 0.078 can be improved.
-- 2,386 of the 2,772 minima are not settled here. Some may follow from census data, as described above.
-- [CONJECTURES.md](CONJECTURES.md) states two unproved conjectures with the evidence for them.
+- The best constant was open when this page was written. It is now settled in [a later result](../sharp-ideal-triangulation-gap/README.md), which also gives exact values for 23 more knots.
+- 2,386 of the 2,772 minima are not settled here. Some may follow from census data, as described above. The later result settles 23 of them.
+- [CONJECTURES.md](CONJECTURES.md) states one unproved conjecture with the evidence for it, and one former conjecture that is now proved.
 
 ## Limits
 

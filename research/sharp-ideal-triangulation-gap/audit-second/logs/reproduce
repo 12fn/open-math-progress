@@ -1,0 +1,6 @@
+Replaying in replay.XZYWO8
+24 Counter({'fill': 205906, 'growth': 79465, 'forced': 18193, 'certified': 5494, 'markings': 2856, 'early': 2774, 'splits': 2635, 'flipped stars': 531, 'stars': 261, 'roots': 222, 'declined': 40, 'largest': 22, 'closed': 7, 'descent': 2, 'leaves': 2})
+COMPLETE [0.086901379348286478537416559728 +/- 7.31e-31] min lower bound CacheInfo(hits=94594, misses=17679, maxsize=None, currsize=17639)
+15 Counter({'fill': 430178, 'forced': 51460, 'growth': 13620, 'certified': 12097, 'splits': 7862, 'markings': 2627, 'early': 2539, 'roots': 174, 'stars': 141, 'declined': 39, 'largest': 25, 'closed': 18, 'leaves': 6, 'descent': 2})
+COMPLETE [0.08930004737609742299769582720 +/- 2.22e-30] min lower bound CacheInfo(hits=379481, misses=50304, maxsize=None, currsize=50265)
+Completed in replay.XZYWO8

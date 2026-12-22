@@ -1,0 +1,10 @@
+== L1
+L1.lean:80:53: error: linarith failed to find a contradiction
+'Shortfall.reduction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+== L2
+L2.lean:92:28: error: omega could not prove the goal:
+'Shortfall.reduction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+== L3
+L3.lean:75:43: error(lean.unknownIdentifier): Unknown identifier `turn`
+L3.lean:73:53: error: unsolved goals
+'Shortfall.reduction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

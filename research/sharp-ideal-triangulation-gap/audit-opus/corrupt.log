@@ -1,0 +1,16 @@
+rejected sign flip in one multiplier | ValueError ('bad bound', 16, [[0, 5, 6, 12, 18], [1, 2, 4, 9, 20, 28, 31], [3, 7,
+rejected short multiplier vector | ValueError weights
+rejected non-integer multipliers | ValueError weights
+rejected two records swapped | ValueError branch
+rejected one face map missing in branching | ValueError orientation
+rejected strip rule off | ValueError ('bad bound', 6, [[0, 5, 6, 12, 18], [8, 13, 16, 21, 26, 27, 31]], [10
+rejected higher target 0.0893 with same tree | ValueError ('bad bound', 6, [[0, 5, 6, 12, 18], [8, 13, 16, 21, 25, 28, 32], [3, 
+rejected example not recognised | ValueError branch
+ACCEPTED changes.json: angle moved
+rejected changes.json: last move dropped | ValueError bad relabelling
+rejected changes.json: PD codes swapped | ValueError bad relabelling
+rejected changes.json: wrong signature | ValueError row
+rejected changes.json: one crossing changed | ValueError link is not a simple cycle
+rejected changes.tsv: 12a_220 upper 19 -> 18 exact | ValueError table
+rejected previous.tsv: row removed | ValueError base count
+rejected example signature changed | ValueError example

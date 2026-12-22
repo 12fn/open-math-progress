@@ -1,0 +1,45 @@
+manifolds by c {2: 2, 3: 9, 4: 56, 5: 234, 6: 962, 7: 3552, 8: 12846, 9: 44250, 10: 150730} census default tri size != c: 0
+zero deficit (<1e-9): 77  negative beyond rounding: 0
+0<d<0.1:
+0.08816698819087065 o10_150682 10 1 all tetrahedra positively oriented
+0.091941294968656 t12832 8 1 all tetrahedra positively oriented
+0.09212552503850624 v3550 7 2 all tetrahedra positively oriented
+0.09496803714467461 t12831 8 1 all tetrahedra positively oriented
+0.09859750378661758 s954 6 1 all tetrahedra positively oriented
+0.09943818051781328 o10_150681 10 1 all tetrahedra positively oriented
+next 25 after:
+0.10071833255226448 m019 3 1 all tetrahedra positively oriented
+0.10376780089713566 s953 6 1 all tetrahedra positively oriented
+0.10553660896294748 m185 4 1 all tetrahedra positively oriented
+0.11758770449235101 t12830 8 1 all tetrahedra positively oriented
+0.1184319307084829 s952 6 1 all tetrahedra positively oriented
+0.12110376349072904 m403 5 1 all tetrahedra positively oriented
+0.1216751127546285 m402 5 1 all tetrahedra positively oriented
+0.12446290038281571 s951 6 1 all tetrahedra positively oriented
+0.12639466896742757 m401 5 1 all tetrahedra positively oriented
+0.13039312948011528 v3549 7 2 all tetrahedra positively oriented
+0.133849082781905 m180 4 1 all tetrahedra positively oriented
+0.13429111006968641 m178 4 1 all tetrahedra positively oriented
+0.13474840478472316 v3548 7 2 all tetrahedra positively oriented
+0.13901475783553874 m400 5 1 all tetrahedra positively oriented
+0.1419051770051336 o10_150680 10 1 all tetrahedra positively oriented
+0.14223169279871506 v3547 7 2 all tetrahedra positively oriented
+0.14850885838239236 o9_44248 9 2 all tetrahedra positively oriented
+0.1514036728028394 o10_150679 10 1 all tetrahedra positively oriented
+0.1523695706401611 t12829 8 1 all tetrahedra positively oriented
+0.1549682749786605 v3546 7 2 all tetrahedra positively oriented
+0.15670459585817564 m397 5 1 all tetrahedra positively oriented
+0.1592200617404469 o9_44247 9 1 all tetrahedra positively oriented
+0.15948300917245106 s950 6 1 all tetrahedra positively oriented
+0.16268015610684472 o9_44246 9 2 all tetrahedra positively oriented
+0.16387499330846644 m395 5 1 all tetrahedra positively oriented
+smallest positive per c:
+2 none
+3 0.10071833255226448 m019
+4 0.10553660896294748 m185
+5 0.12110376349072904 m403
+6 0.09859750378661758 s954
+7 0.09212552503850624 v3550
+8 0.091941294968656 t12832
+9 0.14850885838239236 o9_44248
+10 0.08816698819087065 o10_150682

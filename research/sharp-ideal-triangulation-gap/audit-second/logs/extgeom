@@ -1,0 +1,26 @@
+kLvALAQkcffegijihjjqlpqcctgwlm 
+ n 10 valid True orientable True connected True links [(0, True)] degrees [5, 6, 6, 6, 6, 6, 6, 6, 6, 7] H1 Z tets at deg5,deg7: [4, 5]
+ snappy 10.0612490759 all tetrahedra positively oriented ['torus cusp']
+ V [10.0612490759056668659291979863 +/- 2.54e-29]  deficit [0.08816698819086938428282756 +/- 3.54e-27]
+qLvLPLMALMQkcfhekjjkjlnonopoplluuaaaaqarrsrqfn 
+ n 16 valid True orientable True connected True links [(0, True), (0, True)] degrees [5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7] H1 2 Z tets at deg5,deg7: [4, 5]
+ snappy 16.1498411806 all tetrahedra positively oriented ['torus cusp', 'torus cusp']
+ V [16.1498411806248443596977247315 +/- 4.23e-30]  deficit [0.08922452192961364064151614 +/- 3.12e-27]
+qLvLALMPLPQkcghfjjkjkmmpoonpphuphhehadlgibbrxa 
+ n 16 valid True orientable True connected True links [(0, True), (0, True)] degrees [5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7] H1 2 Z + Z_3 tets at deg5,deg7: [4, 5]
+ snappy 16.1498411806 all tetrahedra positively oriented ['torus cusp', 'torus cusp']
+ V [16.1498411806248443596977247315 +/- 4.23e-30]  deficit [0.08922452192961364064151614 +/- 3.12e-27]
+qLvLvQzAzQQkaefhhiljopnopnopnjxwgkaliaattetixi 
+ n 16 valid True orientable True connected True links [(0, True), (0, True)] degrees [5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7] H1 2 Z tets at deg5,deg7: [4, 5]
+ snappy 16.149841181 all tetrahedra positively oriented ['torus cusp', 'torus cusp']
+ V [16.1498411806248443596977247315 +/- 4.23e-30]  deficit [0.08922452192961364064151614 +/- 3.12e-27]
+rLvLPQLLvPQQcaefefhiklnpmqnopqqjxedekafufbskoqoki 
+ n 17 valid True orientable False connected True links [(0, False), (0, False), (0, False)] degrees [5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7] H1 Z + 2 Z_2 tets at deg5,deg7: [4, 5]
+ snappy 17.1671622605 all tetrahedra positively oriented ['Klein bottle cusp', 'Klein bottle cusp', 'Klein bottle cusp']
+ V [17.1671622604901623240571802401 +/- 2.56e-29]  deficit [0.08684504847394930130326318 +/- 2.55e-27]
+0 symmetry group 0 chern-simons -0.1789832 []
+16-tet pair isometric: 1 0 False
+1 symmetry group Z/2 chern-simons 0.15435018 []
+16-tet pair isometric: 2 0 False
+16-tet pair isometric: 2 1 False
+2 symmetry group Z/2 chern-simons -0.0956498 []

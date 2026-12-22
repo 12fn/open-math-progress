@@ -1,16 +1,14 @@
-# Unproved conjectures
+# Conjectures
 
 Here $`c`$ is the least number of ideal tetrahedra, $`V`$ the volume and $`v_3`$ the volume of the regular ideal tetrahedron. We call $`c\,v_3-V`$ the deficit.
 
-## 1. The best constant
+## 1. The best constant (now proved)
 
-**Unproved.** Among connected orientable finite-volume cusped hyperbolic 3-manifolds with positive deficit, the infimum of the deficit is attained by the manifold with signature `kLvALAQkcffegijihjjqlpqcctgwlm`. This is o10_150682 in the ten-tetrahedron census of [Li](https://arxiv.org/abs/2512.02142).
+We conjectured here that, among connected orientable finite-volume cusped hyperbolic 3-manifolds with positive deficit, the smallest deficit is attained by the manifold with signature `kLvALAQkcffegijihjjqlpqcctgwlm`. This is o10_150682 in the ten-tetrahedron census of [Li](https://arxiv.org/abs/2512.02142).
 
-**Evidence.** Our theorem places the infimum between 0.078 and the deficit of this manifold, which lies in (0.088166988190, 0.088166988191). Run `python gapcheck.py` and `python example.py`. A floating-point scan of the 212,641 orientable cusped census entries through ten tetrahedra suggested this candidate. A numerical comparison with Li's public files for 11 and 12 tetrahedra found nothing smaller: the smallest positive deficits there are about 0.14115 and 0.08987. These scans are motivation only. `example.py` checks the one manifold directly from its face pairing. We have no rigorous exclusion up to this value, even for all the census entries.
+**This is now proved** in [The sharp volume gap for ideal triangulations](../sharp-ideal-triangulation-gap/README.md). The smallest positive deficit is 0.0881669881908…, and no other orientable manifold attains it. The next orientable value is 0.0892245219296…. If nonorientable manifolds are allowed, the smallest positive deficit is 0.0868450484739…, attained by a single manifold with 17 tetrahedra. The proof is computer-assisted and AI-generated. It has been read by AI referees, but not by a human.
 
-**What failed.** Charging all short edges, and treating five different tetrahedra around an edge of degree five, both stop at about 0.08793, slightly below this candidate. Weights on the two exceptional edges alone leave arrangements where both defects sit on the same tetrahedra. Closing up the edge of degree seven and following the unfinished edges of degree six removes them at 0.078. In our trial runs at 0.0799 instead of 0.078, partial complexes still met the local degree conditions after 23 further facet pairings, and the inequalities we had for closed edges were too weak. Such branches are not examples. The evidence that the candidate is best possible is limited, particularly for large triangulations.
-
-A separate search by the referee, described in [audit-opus/AUDIT.md](audit-opus/AUDIT.md), finished at a value slightly above 0.0797. It is not part of our checked proof. It suggests that 0.078 can be improved.
+`python example.py` still checks the deficit of the ten-tetrahedron manifold directly from its face pairing.
 
 ## 2. Two sequences of one-cusped manifolds
 

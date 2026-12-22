@@ -1,0 +1,14 @@
+witness gap (88166988190869384281935, 88166988190869384283635)
+shortfall charge 44958989402907406169261
+Counter({'visits': 97707, 'forced': 11734, 'seven visits': 10523, 'mark': 2639, 'early': 2590, 'late': 2135, 'branches': 2055, 'seven closed': 166, 'raw': 141, 'roots': 99, 'max': 21, 'stars': 15, 'full': 6, 'empty': 2, 'strip': 2, 'example': 2}) weakest 88167763982363194008436
+OK sharp gap
+updated Counter({0: 21, 1: 11})
+11.74user 0.08system 0:17.07elapsed 69%CPU (0avgtext+0avgdata 65116maxresident)k
+0inputs+8outputs (0major+20859minor)pagefaults 0swaps
+Counter({'walks': 108371}) 141 15
+rejected zero multiplier ('bad bound', 3, [[0, 2, 3, 6, 12], []], [0, 0], 0)
+rejected missing last record 
+rejected additional record extra data
+rejected nonexistent face branch
+rejected missing initial star ('counts', Counter({'visits': 97707, 'forced': 11734, 'seven visits': 10523
+rejected bad seed ('residual', 15722264117423741943723039)

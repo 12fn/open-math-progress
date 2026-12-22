@@ -1,0 +1,16 @@
+general Counter({'rLvLPQLLvPQQcaefefhiklnpmqnopqqjxedekafufbskoqoki': 2})
+oriented Counter({'qLvLPLMALMQkcfhekjjkjlnonopoplluuaaaaqarrsrqfn': 2, 'kLvALAQkcffegijihjjqlpqcctgwlm': 2, 'qLvLALMPLPQkcghfjjkjkmmpoonpphuphhehadlgibbrxa': 1, 'qLvLvQzAzQQkaefhhiljopnopnopnjxwgkaliaattetixi': 1})
+0.0893 o heur 1 Counter({'kLvALAQkcffegijihjjqlpqcctgwlm': 1, 'qLvLPLMALMQkcfhekjjkjlnonopoplluuaaaaqarrsrqfn': 1, 'qLvLALMPLPQkcghfjjkjkmmpoonpphuphhehadlgibbrxa': 1, 'qLvLvQzAzQQkaefhhiljopnopnopnjxwgkaliaattetixi': 1})
+0.0893 o heur 2 Counter({'kLvALAQkcffegijihjjqlpqcctgwlm': 1, 'qLvLPLMALMQkcfhekjjkjlnonopoplluuaaaaqarrsrqfn': 1, 'qLvLALMPLPQkcghfjjkjkmmpoonpphuphhehadlgibbrxa': 1, 'qLvLvQzAzQQkaefhhiljopnopnopnjxwgkaliaattetixi': 1})
+0.0869 n heur 1 Counter({'rLvLPQLLvPQQcaefefhiklnpmqnopqqjxedekafufbskoqoki': 1})
+0.0869 n heur 2 Counter({'rLvLPQLLvPQQcaefefhiklnpmqnopqqjxedekafufbskoqoki': 1})
+surv.json Counter({'kLvALAQkcffegijihjjqlpqcctgwlm': 1, 'qLvLPLMALMQkcfhekjjkjlnonopoplluuaaaaqarrsrqfn': 1, 'qLvLALMPLPQkcghfjjkjkmmpoonpphuphhehadlgibbrxa': 1, 'qLvLvQzAzQQkaefhhiljopnopnopnjxwgkaliaattetixi': 1})
+surv17.json Counter({'rLvLPQLLvPQQcaefefhiklnpmqnopqqjxedekafufbskoqoki': 2})
+kLvALAQkcffegijihjjqlpqcctgwlm 10 True Z [('LinkType.TORUS', 0)]
+qLvLPLMALMQkcfhekjjkjlnonopoplluuaaaaqarrsrqfn 16 True 2 Z [('LinkType.TORUS', 0), ('LinkType.TORUS', 0)]
+double covers (('2 Z + Z_13', 2), ('2 Z + Z_3', 2), ('2 Z + Z_39', 2))
+qLvLALMPLPQkcghfjjkjkmmpoonpphuphhehadlgibbrxa 16 True 2 Z + Z_3 [('LinkType.TORUS', 0), ('LinkType.TORUS', 0)]
+double covers (('2 Z + Z_48', 2), ('3 Z + Z_3', 3), ('3 Z + Z_3', 3))
+qLvLvQzAzQQkaefhhiljopnopnopnjxwgkaliaattetixi 16 True 2 Z [('LinkType.TORUS', 0), ('LinkType.TORUS', 0)]
+double covers (('2 Z + Z_16', 2), ('3 Z', 3), ('3 Z + Z_3', 3))
+rLvLPQLLvPQQcaefefhiklnpmqnopqqjxedekafufbskoqoki 17 False Z + 2 Z_2 [('LinkType.KLEIN_BOTTLE', 0), ('LinkType.KLEIN_BOTTLE', 0), ('LinkType.KLEIN_BOTTLE', 0)]

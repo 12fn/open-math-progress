@@ -1,0 +1,6 @@
+v3 [1.0149416064096536250 +/- 2.13e-20]  charge per unit S [0.0534044748748 +/- 2.06e-14]
+cert-0.0893-o-1.txt all 14673 inequalities strictly above 0.0893
+cert-0.0893-o-2.txt all 13193 inequalities strictly above 0.0893
+cert-0.0869-n-1.txt all 4010 inequalities strictly above 0.0869
+cert-0.0869-n-2.txt all 3956 inequalities strictly above 0.0869
+distinct costs 453978
