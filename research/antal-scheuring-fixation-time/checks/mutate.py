@@ -1,4 +1,4 @@
-"""Negative tests. For Lean run lean/check.sh first."""
+"""Negative tests. With --lean, needs LEAN_PATH set as in verify.sh."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess,sys

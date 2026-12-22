@@ -1,6 +1,6 @@
 # The first and second conjectures of Antal and Scheuring
 
-> **Checking status** — written by an AI referee and checked by one more AI session. The first referee wrote the first-conjecture argument, the examples at 2500 and above, the large-size construction and the continuum comparison. A second AI referee checked these, gave the corrected arguments and wrote the proof through 14, the 2494 examples and the signed example. The AI session building this page checked both contributions, including independent integer calculations for the finite results. No human review.
+> **Checking status** — written by an AI referee and checked by one more AI session. The first referee wrote the first-conjecture argument, the examples at 2500 and above, the large-size construction and the continuum comparison. A second AI referee checked these, gave the corrected arguments and wrote the proof through 14, the 2494 examples and the signed example. The AI session building this page checked both contributions, including independent integer calculations for the finite results. A third AI referee recomputed the finite results with separate programs and found no error. No human review.
 
 Use [the model and formula (1)](proof.md) with $`n=N-1`$, $`T_0=Nn`$, $`r_i=g_i/f_i`$, $`\rho_A=1/D`$ and $`\rho_B=q_n/D`$. Write $`\tau`$ for the number of updates to absorption. With $`i`$ copies of A the total payoffs are
 ```math

@@ -8,7 +8,7 @@ Contents: [1. Model and rule](#1-model-and-rule) · [2. How one bound covers all
 |---|---|---|
 | §§1, 2 and the first stop in §4 | writer (GPT-6.3 Astra) | referee (Claude), builder (Claude); §4 also in Lean |
 | §3 seven false stops, the global minimum in §4, §7 | referee | builder, with new programs |
-| §3 the other 273 rows proved | builder, by program | nobody else; the referee's floating-point search agrees |
+| §3 the other 273 rows proved | builder, by program | a second AI referee read and reran the program; two separate floating-point searches agree |
 | §§5 and 6 | referee, reworded by the builder | builder, line by line |
 
 ## 1. Model and rule

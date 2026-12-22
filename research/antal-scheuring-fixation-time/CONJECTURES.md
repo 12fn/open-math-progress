@@ -2,7 +2,7 @@
 
 ## When can the second conjecture fail?
 
-For nonnegative payoffs and positive fitnesses in every mixed state, what is the least $`N`$ for which both single mutants fix with probability greater than $`1/N`$ but $`T<N(N-1)`$? The [proof and example](first-and-second.md) give $`15\le N\le2494`$ for that least size. No numerical search excludes even the size immediately below 2494. With signed entries the corresponding interval is $`[15,150]`$.
+For nonnegative payoffs and positive fitnesses in every mixed state, what is the least $`N`$ for which both single mutants fix with probability greater than $`1/N`$ but $`T<N(N-1)`$? The [proof and example](first-and-second.md) give $`15\le N\le2494`$ for that least size. A floating-point search by a later referee found no failure at 2493 or at 15 other sizes from 15 to 2480. Away from nearly neutral games, the smallest ratio $`T/T_0`$ it found at 2493 was about $`1.000012`$. This is evidence only. No size from 15 to 2493 is excluded by proof. With signed entries the corresponding interval is $`[15,150]`$.
 
 ## How small must selection be?
 
