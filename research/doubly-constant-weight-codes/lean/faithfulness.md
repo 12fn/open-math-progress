@@ -1,0 +1,23 @@
+# What Lean proves
+
+The entry point is `Main.lean`. In this directory run `FC=~/lean/formal-conjectures ./build`. The script uses the pinned Lean 4.33.1 toolchain and reads the existing Mathlib build. It compiles the proofs serially, regenerates the certificate modules, checks their composition, prints the axioms and runs the negative test. No network or solver is required.
+
+* `theorem_6_13_rows` quantifies over 18 first lengths, namely the 16 printed in [Theorem 6.13](https://arxiv.org/pdf/1512.08220v1#page=15) together with 61 and 63, over odd second lengths and the two inclusive inequalities. It proves `DCW.BinaryOptimal`.
+* `odd_upper` proves the inequality for every odd first length, allowing an arbitrary second length.
+* The induction to all lengths, its frame data, first length 167 and the statement about (5,7) are not in Lean. So these two theorems and the paper do not by themselves give the full result.
+
+## Encoding of §II
+
+In `Code.lean`, a `W` records the two support positions `a,b` of the first part and `i,j` of the second part. `W.valid v s` bounds each coordinate by its own length and requires distinct positions in each part. Take both ranges to start at zero, with the parts disjoint. Sending the two unordered pairs to their indicator vectors yields exactly the words of weights two and two. Conversely every such binary word has representatives, for instance with increasing positions in each part.
+
+In `Distance.lean`, `left` and `right` turn the positions into finite sets. `hamming` sums the four set-difference sizes, exactly the number of bits differing between the two concatenations. `BinaryCode` requires validity everywhere and distance at least six between entries at different list indices. The distance is symmetric, so testing only earlier against later suffices. Two representatives of the same support would have distance zero. Thus the list length counts distinct binary words and every finite code admits an enumeration of the same length. `BinaryOptimal` asserts both existence at the floor (natural division) and the upper bound on the lengths of all such lists. This specifies the maximum T without taking a supremum. These identifications with the article's notation are mathematical explanations. The statements in Lean use support coordinates throughout.
+
+## Trusted implications
+
+* The theorem `DCW.code_iff` in `Distance.lean` proves the equivalence with `Code`, the duplicate-free list of pairs criterion. An `E` has tag 0 for VV, 1 for SS and 2 for VS. The two internal pairs are recorded in both orders. Cross pairs always put V first. The Hamming computation is related to the sum of intersection sizes by `criterion`.
+* `star` filters VS incidences at a fixed S position. Its length is even and at most v. The sum over positions is four times the number of supports. `upper` deduces the rounded bound.
+* A parameter `P.mk g p q w t` gives two initial segments with p and q layers of length g, followed by tails of length w and t. `Orbit.lean` proves bounds, injectivity and freeness on moving points and invariance of an arithmetic key for each directed pair. Injectivity of the key on all possible pairs is unnecessary. A collision on development forces equal keys.
+* `Lift.lean` proves no repeated pair on development if the base pairs have distinct keys and each has a moving endpoint. It proves disjointness from the shifted-in tail code and computes the length.
+* `Verify.lean` represents an occupied key k by bit k+1. Bit zero is a success marker. A merge requires bitwise intersection exactly 1, so an invalid zero child cannot be masked. The proofs of `merge_spec` and `mask_spec` certify the implication from a nonzero mask to the hypotheses of development. A packed chunk gives the number of words and a natural number. In order from low bits, each word has fields of widths 8, 8, 9, 9. The packing script is untrusted. Even malformed input must decode to valid supports and the correct total count to prove the theorem.
+* `write.py` emits applications of `extend` with the hole witness and kernel reductions of the counts and masks by `decide +kernel`. Small positivity and oddness checks use `decide`. `all.py` emits `All.lean`, proving each consecutive band by repeated `step`, then exhausting the explicit first-length list. An omitted instance cannot be bypassed by shortening a generated table. `Main.lean` independently fixes the statement.
+* `mutate.py` duplicates a packed word in the 23 by 23 proof, preserving the word count, and requires a failure of the mask decision. Both final theorems report only `propext`, `Classical.choice` and `Quot.sound`.

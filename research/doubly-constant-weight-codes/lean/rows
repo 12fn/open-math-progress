@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+for v in "$@"; do
+  python3 write.py "$v"
+  /usr/bin/time -f "%e seconds, %M KiB" ./run -o Row"$v".olean Row"$v".lean
+done

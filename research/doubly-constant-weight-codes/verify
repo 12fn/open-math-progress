@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+python3 audit.py
+python3 expand.py
+python3 check.py
+python3 mutate.py
+python3 row167.py
+python3 expand.py alternate --frames
+python3 check.py alternate 165 175 191
+python3 exercise.py
+rm -rf certs alternate

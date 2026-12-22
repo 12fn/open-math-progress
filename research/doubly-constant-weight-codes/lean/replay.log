@@ -1,0 +1,42 @@
+'DCW.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCW.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Row23.opt23_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+2.67 seconds, 1329604 KiB
+'Row27.opt27_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.21 seconds, 1333548 KiB
+'Row31.opt31_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.70 seconds, 1355596 KiB
+'Row35.opt35_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+4.47 seconds, 1352240 KiB
+'Row39.opt39_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+5.84 seconds, 1372568 KiB
+'Row45.opt45_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+5.46 seconds, 1344112 KiB
+'Row47.opt47_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+7.87 seconds, 1396620 KiB
+'Row53.opt53_105' depends on axioms: [propext, Classical.choice, Quot.sound]
+8.23 seconds, 1367204 KiB
+'Row55.opt55_109' depends on axioms: [propext, Classical.choice, Quot.sound]
+11.41 seconds, 1375148 KiB
+'Row57.opt57_113' depends on axioms: [propext, Classical.choice, Quot.sound]
+8.69 seconds, 1378000 KiB
+'Row59.opt59_117' depends on axioms: [propext, Classical.choice, Quot.sound]
+13.17 seconds, 1431312 KiB
+'Row61.opt61_121' depends on axioms: [propext, Classical.choice, Quot.sound]
+10.04 seconds, 1380092 KiB
+'Row63.opt63_125' depends on axioms: [propext, Classical.choice, Quot.sound]
+14.96 seconds, 1450428 KiB
+'Row65.opt65_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+12.38 seconds, 1391572 KiB
+'Row67.opt67_133' depends on axioms: [propext, Classical.choice, Quot.sound]
+17.65 seconds, 1450152 KiB
+'Row165.opt165_329' depends on axioms: [propext, Classical.choice, Quot.sound]
+73.75 seconds, 1560340 KiB
+'Row175.opt175_349' depends on axioms: [propext, Classical.choice, Quot.sound]
+121.44 seconds, 1670460 KiB
+'Row191.opt191_381' depends on axioms: [propext, Classical.choice, Quot.sound]
+171.92 seconds, 1679600 KiB
+'Result.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'theorem_6_13_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'odd_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean rejected duplicate base word in (23,23).

@@ -1,0 +1,12 @@
+51 frames ok
+base codes v<=79 all valid: 820 pairs (incl (1,1),(5,7))
+coverage v=81..4001: 2002181 (v,s) steps ok, GDDs verified pointwise; local problems used 33151
+  full group size 8: 40 values of v
+  full group size 16: 80 values of v
+  full group size 32: 160 values of v
+  full group size 64: 320 values of v
+  full group size 128: 640 values of v
+  full group size 256: 721 values of v
+  last group sizes seen min 1 max 256 count 256
+explicit codes v=81..301 every s: 10656 codes 193704940 words, all valid
+explicit large samples to v=2001: 84 codes 41914241 words valid

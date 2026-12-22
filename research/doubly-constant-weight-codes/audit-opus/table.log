@@ -1,0 +1,48 @@
+Lemma 8.8: There exists an SFS of type (4, 2)a (2, 2)5−a for each a ∈ {0, 1
+ k 5 a 0 words/need 20 20 violations 0 [] missing cross 0
+ k 5 a 1 words/need 24 24 violations 0 [] missing cross 0
+ k 5 a 2 words/need 28 28 violations 0 [] missing cross 0
+ k 5 a 3 words/need 32 32 violations 0 [] missing cross 0
+ k 5 a 4 words/need 36 36 violations 0 [] missing cross 0
+ k 5 a 5 words/need 40 40 violations 0 [] missing cross 0
+Lemma 8.9: There exists an SFS of type (4, 2)a (2, 2)6−a for each a ∈ {0, 1
+ k 6 a 0 words/need 30 30 violations 0 [] missing cross 0
+ k 6 a 1 words/need 35 35 violations 0 [] missing cross 0
+ k 6 a 2 words/need 40 40 violations 0 [] missing cross 0
+ k 6 a 3 words/need 45 45 violations 0 [] missing cross 0
+ k 6 a 4 words/need 50 50 violations 0 [] missing cross 0
+ k 6 a 5 words/need 55 55 violations 0 [] missing cross 0
+ k 6 a 6 words/need 60 60 violations 0 [] missing cross 0
+Lemma 8.10: There exists an SFS of type (4, 2)a (2, 2)7−a for each a ∈ {0, 
+ k 7 a 0 words/need 42 42 violations 0 [] missing cross 0
+ k 7 a 1 words/need 48 48 violations 0 [] missing cross 0
+ k 7 a 2 words/need 54 54 violations 0 [] missing cross 0
+ k 7 a 3 words/need 60 60 violations 0 [] missing cross 0
+ k 7 a 4 words/need 66 66 violations 0 [] missing cross 0
+ k 7 a 5 words/need 72 72 violations 0 [] missing cross 0
+ k 7 a 6 words/need 78 78 violations 0 [] missing cross 0
+ k 7 a 7 words/need 84 84 violations 0 [] missing cross 0
+Lemma 8.11: There exists an SFS of type (4, 2)a (2, 2)8−a for each a ∈ {0, 
+ k 8 a 0 words/need 56 56 violations 0 [] missing cross 0
+ k 8 a 1 words/need 63 63 violations 0 [] missing cross 0
+ k 8 a 2 words/need 70 70 violations 0 [] missing cross 0
+ k 8 a 3 words/need 77 77 violations 0 [] missing cross 0
+ k 8 a 4 words/need 84 84 violations 0 [] missing cross 0
+ k 8 a 5 words/need 91 91 violations 0 [] missing cross 0
+ k 8 a 6 words/need 98 98 violations 0 [] missing cross 0
+ k 8 a 7 words/need 105 105 violations 0 [] missing cross 0
+ k 8 a 8 words/need 112 112 violations 0 [] missing cross 0
+Lemma 8.12: There exists an SFS of type (4, 2)a (2, 2)9−a for each a ∈ {0, 
+ k 9 a 0 words/need 72 72 violations 0 [] missing cross 0
+ k 9 a 1 words/need 80 80 violations 0 [] missing cross 0
+ k 9 a 2 words/need 88 88 violations 0 [] missing cross 0
+ k 9 a 3 words/need 96 96 violations 0 [] missing cross 0
+ k 9 a 4 words/need 104 104 violations 0 [] missing cross 0
+ k 9 a 5 words/need 112 112 violations 0 [] missing cross 0
+ k 9 a 6 words/need 120 120 violations 0 [] missing cross 0
+ k 9 a 7 words/need 128 128 violations 0 [] missing cross 0
+ k 9 a 8 words/need 128 136 violations 1 [('same group', (1, 4, 31, 29))] missing cross 36
+    as printed list is VALID for a = 7 (128, 128, 0, [], 0)
+    tested as a=7: (128, 128, 0, [], 0)
+ k 9 a 9 words/need 144 144 violations 0 [] missing cross 0
+a=7 and a=8 lists identical? False max S index in a=8 list 31

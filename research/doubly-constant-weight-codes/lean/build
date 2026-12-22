@@ -1,0 +1,11 @@
+#!/bin/bash
+# Run inside lean/. FC points at the existing formal-conjectures checkout.
+set -eu
+for f in Code Orbit Lift Verify Distance; do
+  ./run -o "$f.olean" "$f.lean"
+done
+./rows 23 27 31 35 39 45 47 53 55 57 59 61 63 65 67 165 175 191
+python3 all.py > All.lean
+./run -o All.olean All.lean
+./run Main.lean
+python3 mutate.py

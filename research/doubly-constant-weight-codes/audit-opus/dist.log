@@ -1,0 +1,19 @@
+v=23 codes=12 words=2238
+v=27 codes=14 words=3633
+v=31 codes=16 words=5512
+v=35 codes=18 words=7947
+v=39 codes=20 words=11010
+v=45 codes=23 words=16951
+v=47 codes=24 words=19308
+v=53 codes=27 words=27729
+v=55 codes=28 words=30982
+v=57 codes=29 words=34510
+v=59 codes=30 words=38265
+v=65 codes=33 words=51216
+v=67 codes=34 words=56083
+v=165 codes=83 words=840541
+v=175 codes=88 words=1002892
+v=191 codes=96 words=1304112
+codes 575 words 3452929 word-pairs 19724483853 bad 0
+distance 6: 729783579
+distance 8: 18994700274

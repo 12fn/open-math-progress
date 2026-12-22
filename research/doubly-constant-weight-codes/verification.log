@@ -1,0 +1,111 @@
+all 818 ordinary base cases through v=79 verified
+v mod 4 = 1 number 447 layer pairs [((4, 4), 292), ((4, 6), 119), ((4, 8), 36)]
+v mod 4 = 3 number 574 layer pairs [((4, 4), 129), ((4, 6), 171), ((4, 8), 197), ((8, 10), 62), ((8, 14), 15)]
+23 12 periods [(2, 3), (4, 1), (5, 8)] moving layers V [4, 8]
+27 14 periods [(3, 3), (5, 4), (6, 7)] moving layers V [4, 8]
+31 16 periods [(3, 2), (5, 2), (6, 4), (7, 8)] moving layers V [4, 8]
+35 18 periods [(4, 3), (6, 3), (7, 5), (8, 7)] moving layers V [4, 8]
+39 20 periods [(4, 4), (7, 4), (8, 4), (9, 8)] moving layers V [4, 8]
+45 23 periods [(11, 23)] moving layers V [4]
+47 24 periods [(5, 3), (8, 3), (9, 7), (10, 5), (11, 6)] moving layers V [4, 8]
+53 27 periods [(11, 1), (12, 1), (13, 25)] moving layers V [4]
+55 28 periods [(6, 3), (9, 3), (10, 4), (11, 7), (12, 5), (13, 6)] moving layers V [4, 8]
+57 29 periods [(11, 2), (12, 1), (13, 1), (14, 25)] moving layers V [4]
+59 30 periods [(6, 2), (7, 3), (10, 3), (11, 5), (12, 6), (13, 6), (14, 5)] moving layers V [4, 8]
+61 31 periods [(12, 1), (13, 1), (15, 29)] moving layers V [4]
+63 32 periods [(6, 1), (7, 3), (10, 1), (11, 3), (12, 6), (13, 7), (14, 4), (15, 7)] moving layers V [4, 8]
+65 33 periods [(13, 2), (14, 2), (15, 2), (16, 27)] moving layers V [4]
+67 34 periods [(7, 3), (8, 2), (11, 2), (12, 3), (13, 6), (14, 6), (15, 7), (16, 5)] moving layers V [4, 8]
+165 83 periods [(31, 1), (36, 1), (39, 2), (41, 79)] moving layers V [4]
+175 88 periods [(19, 1), (20, 3), (21, 4), (28, 2), (29, 3), (30, 3), (31, 3), (32, 4), (33, 5), (34, 6), (35, 6), (36, 6), (37, 6), (38, 6), (39, 6), (40, 6), (41, 6), (42, 6), (43, 6)] moving layers V [4, 8]
+191 96 periods [(21, 1), (22, 4), (23, 4), (30, 1), (31, 3), (32, 3), (33, 3), (34, 3), (35, 4), (36, 4), (37, 6), (38, 6), (39, 6), (40, 6), (41, 6), (42, 6), (43, 7), (44, 6), (45, 6), (46, 5), (47, 6)] moving layers V [4, 8]
+verified 1085 cyclic files and 51 frame files
+verified exceptional value 6
+v=23  12 codes  2238 words
+v=27  14 codes  3633 words
+v=31  16 codes  5512 words
+v=35  18 codes  7947 words
+v=39  20 codes  11010 words
+v=45  23 codes  16951 words
+v=47  24 codes  19308 words
+v=53  27 codes  27729 words
+v=55  28 codes  30982 words
+v=57  29 codes  34510 words
+v=59  30 codes  38265 words
+v=61  31 codes  42315 words
+v=63  32 codes  46608 words
+v=65  33 codes  51216 words
+v=67  34 codes  56083 words
+v=165  83 codes  840541 words
+v=175  88 codes  1002892 words
+v=191  96 codes  1304112 words
+OK  638 codes  3541852 words
+Rejected duplicates for 638 full codes and their bases, 51 frames, and all extra mutations
+v=167  84 codes  871458 words
+v=165  83 codes  840541 words
+v=175  88 codes  1002892 words
+v=191  96 codes  1304112 words
+OK  267 codes  3147545 words
+1 passed 1 cases
+3 passed 2 cases
+5 passed 3 cases
+7 passed 4 cases
+9 passed 5 cases
+11 passed 6 cases
+13 passed 7 cases
+15 passed 8 cases
+17 passed 9 cases
+19 passed 10 cases
+21 passed 11 cases
+23 passed 12 cases
+25 passed 13 cases
+27 passed 14 cases
+29 passed 15 cases
+31 passed 16 cases
+33 passed 17 cases
+35 passed 18 cases
+37 passed 19 cases
+39 passed 20 cases
+41 passed 21 cases
+43 passed 22 cases
+45 passed 23 cases
+47 passed 24 cases
+49 passed 25 cases
+51 passed 26 cases
+53 passed 27 cases
+55 passed 28 cases
+57 passed 29 cases
+59 passed 30 cases
+61 passed 31 cases
+63 passed 32 cases
+65 passed 33 cases
+67 passed 34 cases
+69 passed 35 cases
+71 passed 36 cases
+73 passed 37 cases
+75 passed 38 cases
+77 passed 39 cases
+79 passed 40 cases
+81 passed 7 cases
+83 passed 7 cases
+85 passed 7 cases
+97 passed 7 cases
+113 passed 7 cases
+129 passed 7 cases
+143 passed 7 cases
+145 passed 7 cases
+147 passed 7 cases
+149 passed 7 cases
+151 passed 7 cases
+157 passed 7 cases
+159 passed 7 cases
+161 passed 7 cases
+165 passed 7 cases
+175 passed 7 cases
+191 passed 7 cases
+289 passed 7 cases
+291 passed 7 cases
+319 passed 7 cases
+321 passed 7 cases
+323 passed 7 cases
+641 passed 7 cases
