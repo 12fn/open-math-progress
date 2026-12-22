@@ -1,6 +1,6 @@
 # How often do random signals have a second solution?
 
-> **Status: written by an AI referee and checked by one more AI session**, the one that built this page. That session wrote its own program with a different method. Apart from single examples that are marked as exact, everything here is a floating-point experiment. **No rate is proved.**
+> **Status: written by an AI referee and checked by one more AI session**, the one that built this page. That session wrote its own program with a different method. A second referee, on our other machine, wrote a third one and found similar rates, for example 2.9 percent at $`N=16`$, $`L=4`$ (60,000 signals) and 2.3 percent at $`N=32`$, $`L=8`$ (6,000). Apart from single examples that are marked as exact, everything here is a floating-point experiment. **No rate is proved.**
 
 ## What is counted
 
@@ -8,7 +8,7 @@
 * **Unique:** the program found a numerical certificate that $`xx^*`$ is the only solution.
 * **Undecided:** neither.
 
-A second solution does **not** mean that a solver returned a wrong signal. No solver was run on these signals. A solver may return the true matrix, another solution, or something in between. Many of the second solutions have very little room. At $`N=16`$ the referee looked, for each such signal, for the second solution whose smallest eigenvalue is largest. The median of this eigenvalue was only about $`10^{-5}`$ of $`\|x\|^2`$.
+A second solution does **not** mean that a solver returned a wrong signal. No solver was run on these signals. A solver may return the true matrix, another solution, or something in between. Many of the second solutions have very little room. At $`N=16`$ the referee looked, for each such signal, for the second solution whose smallest eigenvalue is largest. The median of this eigenvalue was only about $`10^{-5}`$ of $`\|x\|^2`$. A small eigenvalue does not mean that the second solution is close to $`xx^*`$. A referee computed the analytic centre of the set of all solutions for 102 such signals at $`N=16`$. An interior-point method aims at this point. Its best rank-one approximation gives a signal whose relative error, after the best global phase, has median 6 percent (1 to 17 percent for the middle 80 percent of the cases). This is a floating-point computation, not a run of a standard solver.
 
 ## Results
 

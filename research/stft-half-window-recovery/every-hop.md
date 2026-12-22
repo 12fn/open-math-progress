@@ -1,6 +1,6 @@
 # Every hop from 3 on
 
-> **Status: AI-generated. Written by the AI session that built this page and checked by one more AI session** (both Anthropic Claude). That session read the argument and checked the examples with its own exact program. **Neither the referee nor any human has read it.** The examples are checked in exact arithmetic by [`checks/exact_examples.py`](checks/exact_examples.py). The argument below repeats steps of [proof.md](proof.md), which the referee did read.
+> **Status: AI-generated. Written by the AI session that built this page and checked by one more AI session** (both Anthropic Claude). That session read the argument and checked the examples with its own exact program. **A second AI referee, on our other machine, has read it** and checked the argument by hand and the examples with its own exact program. No human has read it. The examples are checked in exact arithmetic by [`checks/exact_examples.py`](checks/exact_examples.py). The argument below repeats steps of [proof.md](proof.md), which both referees read.
 
 [Theorem 2](proof.md#statement) covers all multiples of 4 and all hops $`L\ge40`$, but not, for example, $`L=3`$ or $`L=7`$. With four more examples the gaps close.
 
@@ -58,7 +58,7 @@ Then $`\mathrm{tr}\,K(t)=t\sum_i s_ih_i(t)`$, which is again negative. Nothing e
 
 ## Longer signals and fewer frequencies
 
-The conjecture also allows $`N>4L`$ and $`M<N`$. The same file has an example with $`N=32`$, $`L=4`$, $`W=8`$. Its lag sums vanish too, so no frequency can see the change. **For every $`M`$ from 16 to 32 there is therefore an open set of signals for which the true matrix is not the only solution.** This follows from two facts: both matrices fit the data, and they have the same trace. So they are both solutions, or neither is.
+The conjecture also allows $`N>4L`$ and $`M<N`$. The same file has an example with $`N=32`$, $`L=4`$, $`W=8`$. Its lag sums vanish too, so no frequency can see the change. **For every $`M`$ from 16 to 32 there is therefore an open set of signals for which the true matrix is not the only solution.** Both matrices fit the data. Since $`M\ge16`$ exceeds the number 15 of lags, the data fix all lag sums, and since every index lies in exactly two sections, they fix the trace. So both matrices are solutions.
 
 An exact example with $`N=32`$, $`L=8`$ and a complex signal is on the page about [random signals](random-signals.md#an-exact-example-at-the-size-plotted-in-the-paper).
 

@@ -1,6 +1,6 @@
 # Half-window overlap does not guarantee STliFT recovery of almost every signal
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** The main results ([proof.md](proof.md)) were written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee found no error in the proofs and asked for a more careful reading of the word "most". This has been applied. The referee has not read the corrected text. A third AI session compared the first example with its own floating-point program: the measurements and the trace stay the same, and the second answer is positive definite at sampled points of the ball. **Two pages have a weaker status**, given at their top: [random signals](random-signals.md) and [every hop](every-hop.md). Lean checks the core of the first example only, see below.
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** The main results ([proof.md](proof.md)) were written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee found no error in the proofs and asked for a more careful reading of the word "most". This has been applied. The first referee has not read the corrected text. **Re-checked on our other machine by a separate AI session** (also Claude): it proved both theorems again by hand, checked every example and the counts with its own programs, and found no wrong mathematical statement. It had no network, so it did not compare the quotations with the paper. Its corrections of scope and wording are included. A third AI session compared the first example with its own floating-point program: the measurements and the trace stay the same, and the second answer is positive definite at sampled points of the ball. The pages on [random signals](random-signals.md) and [every hop](every-hop.md) give their own status at the top. Lean checks the core of the first example only, see below.
 
 **STliFT is a method that rebuilds a signal from the strengths of its short-time Fourier transform. We give a whole ball of signals for which a second answer fits the data and is exactly as good.** Neighbouring windows overlap by half, as Conjecture IV.1 of Jaganathan, Eldar and Hassibi (2016) asks. So the conjecture is false if "most signals" means almost every signal, or a generic signal. **It is not refuted if "most" means with high probability.** The paper does not define the word.
 
@@ -48,6 +48,7 @@ Smaller examples, each checked in exact arithmetic, extend this to [every hop $`
 * **Not refuted:** recovery with high probability. The paper uses "almost all" in its theorems and "most" in this conjecture, which it says is "[b]ased on extensive numerical simulations". It reports success "with very high probability" over 100 random complex Gaussian signals for each choice of parameters. A [later survey](https://arxiv.org/abs/1705.09590) writes that "it seems that for $`W\ge2L`$" recovery is exact. Nothing here contradicts these simulations.
 * **Not affected:** the paper's theorems. Theorem III.1 is about signals, not about the program. Theorem IV.1 assumes that some entries are known. Theorem IV.2 has hop one.
 * **Not claimed:** that two different signals have the same data. Our second solution is a matrix of full rank and does not come from a signal.
+* **Not covered:** windows longer than twice the hop. All our examples have $`W=2L`$, the smallest overlap that the conjecture allows. For $`W>2L`$ we prove nothing.
 * **Not tested:** what a solver returns for these signals.
 
 **How often does it happen?** For random complex Gaussian signals and the all-ones window, a second solution was found for 1.5 to 3 percent of the signals at two sizes. "Failure" here means only that a second solution exists. It does not mean that a solver returned a wrong signal.
@@ -58,6 +59,8 @@ Smaller examples, each checked in exact arithmetic, extend this to [every hop $`
 | $`N=16`$, $`L=4`$ | page builder | 100,000 | 2,783 (2.8 %) | 0 |
 | $`N=32`$, $`L=8`$ | referee | 6,000 | 92 (1.5 %) | 40 |
 | $`N=32`$, $`L=8`$ | page builder | 10,000 | 215 (2.2 %) | 0 |
+| $`N=16`$, $`L=4`$ | second referee | 60,000 | 1,720 (2.9 %) | 1 |
+| $`N=32`$, $`L=8`$ | second referee | 6,000 | 140 (2.3 %) | 0 |
 
 These are floating-point experiments, each run by one AI session. No rate is proved, and nothing follows for large $`N`$. The second size is one for which the paper plots success probability 1, from 100 trials. This is no contradiction: at a rate of 1.5 percent, 100 trials show no failure with probability 22 percent, even if each failure would be noticed. At 2.15 percent it is 11 percent. Details are on [a separate page](random-signals.md).
 
@@ -84,7 +87,7 @@ See [lean/faithfulness.md](lean/faithfulness.md).
 * **The integer example** came from an earlier AI search for this project.
 * **What we add**, as far as a limited search shows: an exact second solution under the conditions of the conjecture, the open sets, the further hops, the nearby windows, and the rates.
 
-We found no earlier answer, but GitHub could not be searched, and we do not claim to be first. See [PRIOR_WORK.md](PRIOR_WORK.md).
+We found no earlier answer. GitHub was searched only once, by topic, and we do not claim to be first. See [PRIOR_WORK.md](PRIOR_WORK.md).
 
 ## Running the checks
 
@@ -92,11 +95,11 @@ From this folder, run `bash verify.sh`. It uses `python3`, or the program named 
 
 | Command | What it checks |
 |---|---|
-| `python3 checks/check.py` | Theorem 1 in exact arithmetic: all lag sums are zero, 16 positive leading minors, the radius. |
+| `python3 checks/check.py` | Theorem 1 in exact arithmetic: all lag sums are zero, 16 positive leading minors, the radius. Also that the numbers printed in `proof.md` are the ones checked. |
 | `python3 checks/mutate.py` | Five damaged versions of the example are rejected. |
 | `python3 checks/nearby_window.py` | One exact window close to all ones for which the true matrix is strictly worse. |
 | `python3 checks/exact_examples.py` | The examples for hops 3, 5, 7, 11, for $`N=32`$ with $`L=4`$ and $`L=8`$, and the rule that carries them to every hop. |
-| `python3 checks/random_signals.py 16 4 2000 7001` | 2,000 random signals. Each second solution is confirmed in exact arithmetic. |
+| `python3 checks/random_signals.py 16 4 2000 7001` | 2,000 random signals. Each second solution is confirmed in exact arithmetic. `verify.sh` also asks that their number lies between 40 and 80 (we get 60). |
 | `bash lean/run.sh` | Compiles the Lean files and prints the axioms. |
 | `bash verify.sh` | All of the above, and that Lean rejects altered data. |
 

@@ -1,6 +1,6 @@
 # Prior work and credit
 
-This is a short version of a search made on 22 December 2026 by AI agents, in two rounds. No human expert has checked it. **GitHub was not searched**, so we do not know what is there.
+This is a short version of a search made on 22 December 2026 by AI agents, in two rounds. No human expert has checked it. GitHub was searched only once, by topic, in its code search. It showed nothing related.
 
 ## What was already known
 
@@ -27,7 +27,7 @@ This is a short version of a search made on 22 December 2026 by AI agents, in tw
 
 ## Limits of the search
 
-* GitHub was not searched at all.
+* On GitHub there was only the one search named above.
 * The journal text of the source was not available to us. Quotations were compared with arXiv version 3.
 * Lists of citing works from Semantic Scholar (120) and OpenCitations (90) were screened, about 65 papers in full text. OpenAlex reports 121 citing works but refused to list them. One tracker of solved problems (MathDB) refused access, and MathOverflow could be searched only in part.
 * The referee's rates and the [other hops](every-hop.md) were not searched for separately.

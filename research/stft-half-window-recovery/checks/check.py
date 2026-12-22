@@ -1,5 +1,6 @@
 """Offline verification, Python 3.9+. No search code, packages or floating point."""
 import json
+import re
 import sys
 from fractions import Fraction as Q
 from pathlib import Path
@@ -87,6 +88,22 @@ def check(data):
     print('PASS, margin > 1/200, radius 1/10000')
 
 
+def check_printed(data, text):
+    # The numbers printed in proof.md, section 2, are the ones checked above.
+    part = text.split('## 2. Exact data', 1)[1]
+    signal = re.search(r'x=\(([-\d,]+)\)\^T', part)
+    table = re.search(r'```\n([-\d \n]+)\n```', part)
+    require(signal and table, 'printed data not found')
+    require([int(a) for a in signal[1].split(',')] == data['x'], 'printed signal')
+    rows = [[int(a) for a in line.split()] for line in table[1].split('\n')]
+    require([len(r) for r in rows] == list(range(16, 0, -1)), 'printed table shape')
+    require(sum(rows, []) == data['upper'], 'printed table')
+    print('PASS, proof.md prints the same numbers')
+
+
 if __name__ == '__main__':
     path = Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name('certificate.json')
-    check(json.loads(path.read_text()))
+    data = json.loads(path.read_text())
+    check(data)
+    if len(sys.argv) == 1:
+        check_printed(data, (Path(__file__).parent.parent/'proof.md').read_text())

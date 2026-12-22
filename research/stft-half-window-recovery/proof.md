@@ -1,6 +1,6 @@
 # Proof: open sets of signals without a unique answer
 
-Both theorems were read by one AI referee, who found no step to repair. No human has read them. Lean checks the core of Theorem 1, see [lean/faithfulness.md](lean/faithfulness.md). Indices of signal entries start at 0.
+Both theorems were read by two AI referees, who found no step to repair. No human has read them. Lean checks the core of Theorem 1, see [lean/faithfulness.md](lean/faithfulness.md). Indices of signal entries start at 0.
 
 ## Statement
 

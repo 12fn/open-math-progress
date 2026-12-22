@@ -15,7 +15,7 @@ What we saw, in floating point and with few trials at the larger sizes ([details
 
 From $`L=5`$ on the numbers fall. This fits a limit of 0 but does not show it: at $`L=16`$ there were only six cases. The examples in [every-hop.md](every-hop.md) show that the probability is positive for every $`L\ge3`$. They give no useful size, and say nothing about the limit.
 
-The same question can be asked when $`N`$ grows and $`L`$ stays fixed. With $`L=4`$, $`W=8`$, $`M=16`$ we found 2.8 percent at $`N=16`$ and 1.2 percent at $`N=32`$.
+The same question can be asked when $`N`$ grows and $`L`$ stays fixed. With $`L=4`$, $`W=8`$, $`M=16`$ we found 2.8 percent at $`N=16`$ and 1.2 percent at $`N=32`$ (62 of 5,000). A referee's program found 81 of 10,000 at $`N=32`$, so about 1 percent.
 
 ## 2. Does hop 2 recover almost every signal?
 
@@ -23,7 +23,7 @@ For $`L=2`$, $`W=4`$ and the all-ones window, neither program found a second sol
 
 ## 3. How much overlap is enough?
 
-We always take $`W=2L`$, the least overlap the conjecture allows. Is recovery of almost every signal true for some larger overlap, for example $`W\ge3L`$ or $`W\ge4L`$? We did no experiments there.
+We always take $`W=2L`$, the least overlap the conjecture allows. Is recovery of almost every signal true for some larger overlap, for example $`W\ge3L`$ or $`W\ge4L`$? We did no experiments there. In a referee's floating-point runs with the all-ones window and $`W=3L`$, no second solution was found with $`M=N`$ (3,000 signals each at $`N=12,L=2`$ and $`N=18,L=3`$, 2,000 at $`N=24,L=4`$). At $`N=24,L=4`$ with only $`M=4L=16`$ frequencies, 4 of 1,000 signals had a second matrix that fits the data, but none had one with smaller trace.
 
 ## 4. Longer signals
 

@@ -9,7 +9,12 @@ skipped=""
 "$PY" -B checks/exact_examples.py
 "$PY" -B checks/nearby_window.py
 if "$PY" -c 'import numpy' 2> /dev/null; then
-  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$PY" -B checks/random_signals.py 16 4 2000 7001
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$PY" -B checks/random_signals.py 16 4 2000 7001 | tee /dev/stderr | "$PY" -c '
+import re,sys
+m = re.search(r"second minimizer (\d+)", sys.stdin.read())
+if not m or not 40 <= int(m[1]) <= 80:
+    sys.exit("Unexpected number of second solutions, expected 40 to 80")
+'
 else
   echo "RANDOM SIGNALS SKIPPED: numpy is not installed."
   skipped="$skipped random-signals"
