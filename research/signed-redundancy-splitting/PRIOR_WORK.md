@@ -13,7 +13,7 @@ Robin A. A. Ince introduced the measure in [*Measuring Multivariate Redundant In
 ## Continuity
 
 * [Rauh, Banerjee, Olbrich, Montúfar and Jost](https://arxiv.org/pdf/2204.10982v1#page=6) explicitly state discontinuity in 2022, retained in [v2](https://arxiv.org/pdf/2204.10982v2#page=6). [Liardi et al.](https://arxiv.org/pdf/2603.06678v3#page=41) cite this result and mark both continuity and differentiability as failing. Equations (87)–(90) also give the averaging convention.
-* [Matthias, Makkeh, Wibral and Gutknecht, `4.2, footnote 1](https://arxiv.org/pdf/2512.16662v2#page=12) explain why no term survives at independence. This determines the value at the point. Nearby limits require a separate argument.
+* [Matthias, Makkeh, Wibral and Gutknecht, §4.2, footnote 1](https://arxiv.org/pdf/2512.16662v2#page=12) explain why no term survives at independence. This determines the value at the point. Nearby limits require a separate argument.
 * [dit #373](https://github.com/dit/dit/pull/373) reports finite two-source Lean evidence from `pid-lean` revision `36fb894`. The [merged documentation](https://github.com/dit/dit/blob/386e584af27d6bcaf3348c89b8dd455214316db5/docs/decompositions/pid_evidence.inc) and [property record](https://github.com/dit/dit/blob/386e584af27d6bcaf3348c89b8dd455214316db5/dit/pid/_finite_pid.py) credit a fixed-support jump to the exact sign test after fitting. Fixed support can include zeros. The underlying witness could not be located, so overlap at independence remains unresolved. We credit the jump itself. A jump of the difference alone would not imply that both ratios diverge.
 
 ## Scope and limits

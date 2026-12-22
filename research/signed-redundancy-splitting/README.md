@@ -1,6 +1,6 @@
 # Can two signals share more information than one of them gives?
 
-> **AI-generated, read by one AI referee, no human review.** Checked 22 December 2026. The referee read an earlier draft of the [main proof](proof.md). The corrections to scope and credit are included here. The [alternative fit](alternative-fit.md) was written by the referee and checked by one more AI session. Lean checks the three-bit counterexample and its persistence.
+> **AI-generated, read by two AI referees, no human review.** Checked 22 December 2026. The referee read an earlier draft of the [main proof](proof.md). The corrections to scope and credit are included here. The [alternative fit](alternative-fit.md) was written by the referee and checked by one more AI session. **Re-checked on our other machine by a separate AI session** (also Claude): it derived every theorem again, recomputed all numbers in exact arithmetic and found no error. Its two small corrections are applied. It had no network, so it did not check the source papers or the prior work. Lean checks the three-bit counterexample and its persistence.
 
 Imagine two weather sensors and a record of whether it rained. On a day when it rained, a reading that raised the chance of rain gave positive information. A reading that lowered it gave misinformation. How much of each did the sensors have in common?
 
@@ -51,7 +51,7 @@ For example, the two positive cases together weigh $`8/20`$ and each contributes
 
 Both exceed one. Both violations persist if the probabilities change slightly and the fit is recomputed.
 
-The misinformation comparison uses magnitudes. If that lattice is instead ordered by its signed negative values, the edge to B is not violated, but the edge to A is: its value -0.17963 is below the common value -0.03372.
+The misinformation comparison uses magnitudes. If that lattice is instead ordered by its signed negative values, the edge to B is not violated, but the edge to A is: its value -0.17963 is below the common value -0.03372. In magnitudes this law also breaks an upper edge: A alone gives 0.17963 bits of misinformation and the pair 0.17580.
 
 ## When does the shared amount jump?
 

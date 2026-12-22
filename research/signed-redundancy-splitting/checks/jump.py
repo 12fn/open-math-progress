@@ -12,6 +12,9 @@ def amounts(n):
          for s, a, b in cells}
     if prod(w[k] for k in cells if sum(k) % 2) != prod(w[k] for k in cells if not sum(k) % 2):
         raise ArithmeticError("fit failed")
+    # The parameter epsilon = 3/10 of the page: P(A=1 | S=B=1) = 4/5.
+    if F(w[1, 1, 1], w[1, 1, 1] + w[1, 0, 1]) != F(4, 5):
+        raise ArithmeticError("not the published example")
     total = sum(w.values())
 
     def posterior(s, a=None, b=None):

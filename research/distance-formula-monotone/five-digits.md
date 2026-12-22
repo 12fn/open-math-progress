@@ -1,6 +1,6 @@
 # A five-digit formula that keeps the decreasing error
 
-> **Checking status** — written by an AI referee and checked by one more AI session. No human review. This result is outside Lean.
+> **Checking status** — written by an AI referee, then checked by one more AI session and by another on a second machine. No human review. This result is outside Lean.
 
 The two small edits in the [main result](README.md) meet the lens limits but lose monotonicity. If all six numbers may change, the following ratio of cubics does both jobs. Use it in place of $`\Phi`$ in [Eqs. (1.1) and (4.2)](https://arxiv.org/pdf/1111.6396).
 

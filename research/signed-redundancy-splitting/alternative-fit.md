@@ -1,6 +1,6 @@
 # Two sources under the alternative fit
 
-> **Checking status** — written by an AI referee and checked by one more AI session. No human review. This extension has no Lean proof.
+> **Checking status** — written by an AI referee, then checked by one more AI session and by another on a second machine. No human review. This extension has no Lean proof.
 
 Under [Ince's equation (32), Definition 4.3](https://arxiv.org/pdf/1602.05063v3#page=16), **the positive lattice is monotone for two sources on finite alphabets**. The misinformation lattice still fails. We use the [same four sign tests](proof.md#1-statement-and-conventions) throughout.
 

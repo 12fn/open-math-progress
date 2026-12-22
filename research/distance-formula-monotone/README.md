@@ -1,8 +1,8 @@
 # Does the error in a cosmological distance formula always get smaller?
 
-> **Checking status (22 December 2026) — AI-generated, read by one AI referee, no human review.** The referee checked the main proofs and traced a likely source of the mismatch. The corrections below have not had another referee reading. The [five-digit formula](five-digits.md) was written by an AI referee and checked by one more AI session. Lean checks part of the main proof.
+> **Checking status (22 December 2026) — AI-generated, read by two AI referees, no human review.** The referee checked the main proofs and traced a likely source of the mismatch. **Re-checked on our other machine by a separate AI session** (also Claude): it derived the theorems again, recomputed every table entry and found no mathematical error. It asked us to remove one unsupported sentence about practical effect, which is done. It had no network, so it did not check the source papers, the data taken from them or the prior work. The [five-digit formula](five-digits.md) was written by an AI referee and checked by two more AI sessions. Lean checks part of the main proof.
 
-**Yes for Adachi and Kasai’s exact Padé fractions. With the printed decimals, the error can grow as redshift or matter density increases.** Both versions miss both accuracy limits for gravitational lenses. In those two lens tests the largest error amounts to **at most 0.0016 magnitude** to two significant figures. It has no practical effect on any measurement.
+**Yes for Adachi and Kasai’s exact Padé fractions. With the printed decimals, the error can grow as redshift or matter density increases.** Both versions miss both accuracy limits for gravitational lenses. In those two lens tests the largest error amounts to **at most 0.0016 magnitude** to two significant figures. That is far below the scatter of about 0.1 magnitude in a single supernova distance. We did not study its effect on averages over many objects.
 
 [Proof](proof.md) · [Five-digit formula](five-digits.md) · [Prior work and credit](PRIOR_WORK.md) · [Open questions](CONJECTURES.md) · [Lean coverage](lean/faithfulness.md) · [Referee report](audit-opus/AUDIT.md)
 
@@ -48,7 +48,7 @@ A foreground galaxy can bend light from a more distant source. The distance betw
 | One change | (0.0174912, 0.0174913)% | (0.0079120, 0.0079121)% |
 | Two extra digits | (0.0162275, 0.0162276)% | (0.0084168, 0.0084169)% |
 
-These errors are small in practice. The largest, 0.074%, is 0.0016 magnitudes, far below the scatter of about 0.1 magnitudes in a single supernova distance. The point is that the stated accuracy is not met, not that published cosmology changes.
+The errors in these lens tests are small. The largest, 0.074%, is 0.0016 magnitudes, far below the scatter of about 0.1 magnitudes in a single supernova distance. The point is that the stated accuracy is not met, not that published cosmology changes.
 
 The magnitude equivalent is $`5\lvert\log_{10}(d_{\rm approx}/d_{\rm true})\rvert`$, about 0.001607 at the worst lens. The scale above refers only to these two tests. The printed formula does worst near lens redshifts 0.499 and 0.311 respectively. Even at lens zero, it misses both limits.
 
@@ -70,7 +70,7 @@ Both repairs meet the lens limits. Both still allow reversals. A [separate five-
 
 The authors' withdrawn first preprint, [arXiv:1012.2670v1](https://arxiv.org/pdf/1012.2670v1), Eq. (2), prints the numerator as 2 + 2.641x + 0.8830x² + 0.05313x³ with the same denominator. Halving 2.641 gives 1.3205, but the later version prints 1.320. The 2010 coefficients reproduce the plotted curve in Fig. 1 of 1111.6396 to 0.0002 percentage points and 14 of the 15 Table I entries with Ωm < 1. Their largest lens errors are 0.0215% and 0.0088%, in line with the stated 0.02% and 0.01%. So the published tolerances appear to describe that earlier rounding, not Eq. (1.2) as printed. This is inferred from the numerical match. The authors have not confirmed it.
 
-**One distinction matters for a strict bound.** The 2010 formula also halves 0.05313 to 0.026565. At lens zero and source 1 its error is 0.02145%, **above** 0.02%. The one-change repair keeps the later cubic coefficient 0.02656 and gives 0.01749% there. The [numerical comparison](PRIOR_WORK.md) supports an explanation of the figures, without establishing which coefficients were used.
+**One distinction matters for a strict bound.** The 2010 formula also halves 0.05313 to 0.026565, although the exact value 0.05312495 rounds to 0.05312. At lens zero and source 1 its error is 0.02145%, **above** 0.02%. The one-change repair keeps the later cubic coefficient 0.02656 and gives 0.01749% there. The [numerical comparison](PRIOR_WORK.md) supports an explanation of the figures, without establishing which coefficients were used.
 
 ## Verification and limits
 
