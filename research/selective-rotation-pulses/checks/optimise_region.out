@@ -1,0 +1,18 @@
+phi   0.600 deg d 0.2000 inside  True  const 31.415883  claimed min 12.578588  best found 12.578588  hits 28 
+phi   6.900 deg d 0.2000 inside  True  const 31.410156  claimed min 14.803868  best found 14.803868  hits 29 
+phi   7.100 deg d 0.2000 inside False  const 6.208560  claimed min 6.208560  best found 6.208560  hits 34 
+phi  32.500 deg d 0.4607 inside  True  const 13.582654  claimed min 13.552280  best found 13.552280  hits 23 
+phi  33.500 deg d 0.4607 inside False  const 5.745156  claimed min 5.745156  best found 5.745156  hits 40 
+phi  25.000 deg d 0.4607 inside  True  const 13.605419  claimed min 13.131858  best found 13.131858  hits 28 
+phi  30.000 deg d 0.5500 inside False  const 11.384238  claimed min 11.384238  best found 11.384238  hits 45 
+phi   5.000 deg d 0.5500 inside  True  const 11.422871  claimed min 11.289976  best found 11.289976  hits 32 
+phi   4.000 deg d 0.5300 inside  True  const 11.854335  claimed min 11.345014  best found 11.345014  hits 25 
+phi  20.000 deg d 0.3500 inside  True  const 17.924233  claimed min 14.175022  best found 14.175022  hits 30 
+phi  24.000 deg d 0.3500 inside False  const 6.444950  claimed min 6.444950  best found 6.444950  hits 38 
+phi  90.000 deg d 0.2000 inside False  const 20.779682  claimed min 20.779682  best found 20.779682  hits 19 
+phi  90.000 deg d 1.0000 inside False  const 6.083668  claimed min 6.083668  best found 6.083668  hits 145 
+phi 180.000 deg d 0.3000 inside False  const 18.137994  claimed min 18.137994  best found 18.137994  hits 42 
+phi 180.000 deg d 1.5000 inside False  const 3.627599  claimed min 3.627599  best found 3.627599  hits 272 
+phi  60.000 deg d 2.5000 inside False  const 2.478122  claimed min 2.478122  best found 2.478122  hits 327 
+phi 200.000 deg d 0.3000 inside False  const 17.414464  claimed min 17.414464  best found 17.414464  hits 23 
+matrix check, 500 points in region, worst error 1.0769163338864018e-14

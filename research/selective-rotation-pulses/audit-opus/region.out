@@ -1,0 +1,12 @@
+fixed-area failures 20143 matrix failures 10021 mismatches 0 largest failing phi/pi, Delta 0.1823210423559029 0.4613007366814324
+corner: Delta 0.46070182678574856 phi/pi 0.1835034190722744 degrees 33.030615433009395
+Delta 0.18 matrix range phi/pi < 0.03163335205260953 fixed-area range < 0.6773453301784924
+Delta 0.2 matrix range phi/pi < 0.03883864861816 fixed-area range < 0.6408975654475414
+Delta 0.21 matrix range phi/pi < 0.04269300679605914 fixed-area range < 0.6226872049868654
+phi=pi/2 Delta 0.1 : tau(phi) 60.83668013960418 constant of area -3pi/2 41.5593644103304 two-piece, area pi/2 48.16228960125062 gate minimum 41.5593644103304
+phi=pi/2 Delta 0.2 : tau(phi) 30.41834006980209 constant of area -3pi/2 20.7796822051652 two-piece, area pi/2 27.612793739817697 gate minimum 20.7796822051652
+phi=pi/2 Delta 0.25 : tau(phi) 24.334672055841672 constant of area -3pi/2 16.623745764132163 two-piece, area pi/2 23.533339149469295 gate minimum 16.623745764132163
+phi=pi/2 Delta 0.3 : tau(phi) 20.278893379868062 constant of area -3pi/2 13.853121470110137 two-piece, area pi/2 20.278893379868062 gate minimum 13.853121470110137
+Fig 4a, phi=pi: max over Delta<sqrt3 of (constant - minimum) 0.0
+Fig 4b, Delta=sqrt3: max over phi<pi 0.0
+Fig 4a beyond the cutoff, minimum T/pi at Delta/sqrt3=1.5, 2: 1.4805540228138019 1.1175580886485115

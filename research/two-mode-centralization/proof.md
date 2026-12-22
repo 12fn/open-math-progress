@@ -103,7 +103,7 @@ For $`d=1`$ and $`d=S`$, both positive numerators are larger in $`T`$ and its di
 
 At every listed exception $`H`$ beats $`T`$ in the comparison in which the exception is listed. In particular the conjectured equality fails in all six conventions for all $`n_0\ge3,\ n_1\ge\max(8,n_0+2)`$, and in the three all-vertex conventions for $`n_0=2,\ n_1\ge9`$.
 
-At (5,7) a different tree beats $`H`$ for the Euclidean all-vertex score (Proposition 6). So for that score the equality fails at every pair in the range except possibly (2,4), …, (2,8), (3,5), (3,6) and (4,6).
+At (5,7) a different tree beats $`H`$ for the Euclidean all-vertex score (Proposition 6). So for that score the equality fails at every pair in the range except (2,4), …, (2,8), (3,5), (3,6) and (4,6), where $`H`$ wins, see [the later page](../two-mode-exact-maximum/README.md).
 
 **Remark (two vertices on the root side).** For $`n_0=2`$ and every $`n_1\ge4`$, $`H`$ beats $`T`$ in the Euclidean and maximum-normalized first-part scores and in the unit root coordinate. In the sum-normalized first-part score $`H`$ wins for $`4\le n_1\le12`$ and $`T`$ wins for $`n_1\ge13`$. Thus (c) cannot include $`n_0=2`$.
 
@@ -223,7 +223,7 @@ The entries of $`P_1`$ sum to $`\bigl(m+1+q(k+1)t\bigr)/\sqrt\mu\le\sqrt\mu\,(1+
 ```
 and the last three terms are $`O_{n_0}(1)`$ by $`t\le n_0/\sqrt{n_1}`$. $`\square`$
 
-This construction attains the stated bounded-error estimate. We do not determine the exact maximum or classify the maximizers in general.
+This construction attains the stated bounded-error estimate. We do not determine the exact maximum or classify the maximizers here, see [the later page](../two-mode-exact-maximum/README.md).
 
 ## 5. Theorem 3: the largest single score
 
@@ -292,8 +292,8 @@ Failure therefore also occurs for $`n_0=n_1`$ and $`n_0>n_1`$.
 
 `audit-opus/enumerate_graphs.py` enumerates all connected bipartite graphs for given sizes, with every root on either side, in double precision.
 
-* **Euclidean, all vertices.** At ten or fewer vertices the only failure found is (3,7). There $`T`$ is the maximizer found, and the best non-isomorphic competitor is lower by about 0.051. At every other such size $`H`$ is best, with a gap of at least 0.003. The search indicates that ten is the smallest order for Euclidean all-vertex failure. (Sizes with a part of size 1 contain only a star.)
-* **Classification for $`n_1\ge n_0+2,\ n_0\ge2`$.** With Theorem 1 and the tree at (5,7), the search suggests that $`H`$ is optimal exactly at (2,4), …, (2,8), (3,5), (3,6) and (4,6). Failure elsewhere is proved. Optimality at these eight sizes is numerical.
+* **Euclidean, all vertices.** At ten or fewer vertices the only failure found is (3,7). There $`T`$ is the maximizer found, and the best non-isomorphic competitor is lower by about 0.051. At every other such size $`H`$ is best, with a gap of at least 0.003. This is now proved by exact computation on [the later page](../two-mode-exact-maximum/README.md). (Sizes with a part of size 1 contain only a star.)
+* **Classification for $`n_1\ge n_0+2,\ n_0\ge2`$.** With Theorem 1 and the tree at (5,7), the search suggests that $`H`$ is optimal exactly at (2,4), …, (2,8), (3,5), (3,6) and (4,6). Failure elsewhere is proved. Optimality at these eight sizes is now proved by exact computation, see [the later page](../two-mode-exact-maximum/README.md).
 * **Maximum or sum, all vertices.** The smallest failures found have nine vertices, at (2,7) and (3,6). The failures are proved in Theorem 1(b), their minimality is numerical.
 * **First part only.** The smallest failure found again has ten vertices, at (3,7).
 

@@ -1,6 +1,6 @@
 # Larger numbers of sites, and one entry of a published table
 
-> **Written by the referee, not reviewed by anyone else.** This page is separate from the four-by-three theorem, which does not depend on it.
+> The referee for the four-by-three page wrote this note. The four-by-three proof does not depend on it. The [companion proof, Section 7](../binding-polynomials-every-size/proof.md#7-the-original-and-reduced-mixed-volumes) gives a separate derivation of the factorization below. The [second report](../binding-polynomials-every-size/audit/AUDIT-strict-loss.md) checks that derivation.
 
 Figure 8 of [Ren, Martini and Torres](https://doi.org/10.1007/s00285-018-1295-x) lists the mixed volume of their system for several pairs $`(n_1,n_2)`$. With the single-site constants fixed, the mixed volume is an upper bound for the generic number of decoupled molecules up to relabeling. (There are as many unknowns as coefficients, so for generic coefficients all solutions are isolated.) Fixing the margins, as in [proof.md](proof.md), splits off a factor.
 
@@ -12,7 +12,7 @@ It remains to show that the first factor is $`n_1!\,n_2!`$. With their special c
 
 ## Comparison with the table
 
-The values of $`M`$ below were computed with gfan ([program](audit-opus/mv_gfan.py), [output for the larger sizes](audit-opus/mv_gfan.out)). For $`(4,3)`$, [check.py](check.py) also computes it exactly.
+The values of $`M`$ below were computed with gfan ([program](audit-opus/mv_gfan.py), [output for the larger sizes](audit-opus/mv_gfan.out)). For $`(4,3)`$, [check.py](check.py) also computes it exactly. The [determinant formula](../binding-polynomials-every-size/proof.md) gives all three entries with one size equal to three.
 
 | Sites | $`M`$ | $`n_1!\,n_2!\,M`$ | Figure 8 |
 |---|---:|---:|---:|
@@ -21,10 +21,10 @@ The values of $`M`$ below were computed with gfan ([program](audit-opus/mv_gfan.
 | (4,4) | 91,776 | 52,862,976 | 52,862,976 |
 | (6,3) | 1,315,440 | 5,682,700,800 | 1,349,713,408 |
 
-By the proposition, each mixed volume in the table with $`n_1,n_2\ge2`$ is a multiple of $`n_1!\,n_2!`$. The entry printed for $`(6,3)`$ is not divisible by $`6!\,3!=4320`$: the remainder is 2848. So, if the proposition is right, this entry cannot be the mixed volume. The same number is printed in the [arXiv version](https://arxiv.org/pdf/1711.06865#page=14), in the journal and in the [report in Computeralgebra-Rundbrief 62](https://fachgruppe-computeralgebra.de/data/CA-Rundbrief/car62.pdf#page=11). The other nine entries with $`n_1,n_2\ge2`$ pass this test. [check_table.py](check_table.py) does the divisions.
+By the proposition, each mixed volume in the table with $`n_1,n_2\ge2`$ is a multiple of $`n_1!\,n_2!`$. The entry printed for $`(6,3)`$ leaves remainder 2,848 on division by $`6!\,3!=4320`$. The same entry appears in the [arXiv version](https://arxiv.org/pdf/1711.06865#page=14), in the journal and in the [report in Computeralgebra-Rundbrief 62](https://fachgruppe-computeralgebra.de/data/CA-Rundbrief/car62.pdf#page=11). The other nine entries with $`n_1,n_2\ge2`$ pass this test. [check_table.py](check_table.py) does the divisions.
 
-Our replacement value 5,682,700,800 rests on one program, gfan, which gave the same $`M`$ for $`(6,3)`$ and for $`(3,6)`$. We have not confirmed it with a second program in this folder. No theorem in the paper uses the printed entry.
+The [companion proof](../binding-polynomials-every-size/proof.md) gives 1,315,440 simple solutions per assignment for six and three sites. Multiplication by 4,320 gives 5,682,700,800. This agrees with gfan in both orientations. [Integer elimination](../binding-polynomials-every-size/checks/check.py) and [direct expansion](../binding-polynomials-every-size/checks/independent.py) check the determinant sum separately. The cause of the discrepancy is unknown. No theorem in the paper uses the printed entry.
 
-## What this does not show
+## Which bounds are attained?
 
-The values in the table are upper bounds. Nothing on this page shows that they are attained for $`(5,3)`$, $`(4,4)`$ or $`(6,3)`$.
+The mixed volumes in the third column are attained for (4,3), (5,3) and (6,3). Attainment for (4,4) remains undecided here. The [strict-loss theorem](../binding-polynomials-every-size/strict-loss.md) proves that the mixed volume is too large whenever both sizes are multiples of five and at least 240 each.

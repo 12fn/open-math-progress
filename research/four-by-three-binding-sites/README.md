@@ -42,7 +42,7 @@ The source is Ren, Martini and Torres, [*Decoupled molecules with binding polyno
 
 > The smallest interesting example is the case (4, 3) for which we conjecture that the number equals 162432.
 
-This settles that case. The general question, for other numbers of sites, stays open here.
+This settles the conjecture for (4,3). The [companion page](../binding-polynomials-every-size/README.md) gives a separate proof for every $`(n,3)`$ and shows that mixed volume overcounts whenever both sizes are multiples of five at least 240. The general counting question remains open.
 
 ## Why it works
 
@@ -54,13 +54,13 @@ This settles that case. The general question, for other numbers of sites, stays 
 
 **A second way to reach it.** The referee's [second proof](second-proof.md) lists 1128 different solutions of one case modulo a prime number and lifts them to complex solutions. It does not look at faces.
 
-## What is new and what is not
+## Credit and related results
 
-**Not new.** Ren, Martini and Torres computed the mixed volume 162,432, found 156,966 solutions numerically and conjectured the exact count. They proved the count for $`n`$ and 2 sites, and confirmed the one for 3 and 3 sites with a Gröbner basis. They also noted (section 5.2) that a criterion called Newton nondegeneracy would give equality, but that it was infeasible to verify for four and three sites. Matching the edge products up to permutation goes back to [Martini, Schlather and Ullmann](https://doi.org/10.1007/s10910-012-0108-5) and to Martini's dissertation.
+Ren, Martini and Torres computed the mixed volume 162,432, found 156,966 solutions numerically and conjectured the exact count. They gave the count for $`n`$ and 2 sites in Theorem 4.4 and confirmed the one for 3 and 3 sites with a Gröbner basis. The four-by-three result uses neither that theorem nor the numerical computation.
 
-**New, as far as we know.** The verification of that criterion for four and three sites. Fixing the row and column products reduces twelve unknowns to six, which makes it feasible. We found no earlier proof of the count. The search was limited, and we do not claim to be first. See [PRIOR_WORK.md](PRIOR_WORK.md).
+The authors explained in Section 5.2 how Newton nondegeneracy would give equality and why checking it for four and three sites presented a difficulty. Matching edge products up to permutation goes back to [Martini, Schlather and Ullmann](https://doi.org/10.1007/s10910-012-0108-5) and to Martini's dissertation. Here fixing row and column products reduces twelve unknowns to six, making the face check feasible. See [prior work](PRIOR_WORK.md).
 
-**A side remark on a table.** The referee also shows that, for $`n_1,n_2\ge2`$ sites, the mixed volume in the paper's Figure 8 must be a multiple of $`n_1!\,n_2!`$. The entry printed for six and three sites, 1,349,713,408, is not divisible by $`6!\cdot3!=4320`$, so by this argument it cannot be the mixed volume. One program (gfan) gives 5,682,700,800 instead. Nobody else has reviewed this. The paper's theorems do not use the entry. Details are in [larger-sizes.md](larger-sizes.md).
+**One entry in Figure 8.** For six and three sites the printed mixed volume is 1,349,713,408. The [general formula](../binding-polynomials-every-size/proof.md) gives 5,682,700,800 for both the generic count and the mixed volume, agreeing with the referee's gfan calculation in [larger-sizes.md](larger-sizes.md). The cause of the difference is unknown. The paper's theorems do not use the entry.
 
 ## Checking it
 
@@ -92,4 +92,4 @@ The referee's programs in `audit-opus/` are not part of `verify.sh`. The output 
 * **Generic coefficients only.** Special polynomials may have a different number of decoupled molecules. For one given polynomial, such as one from a measurement, the theorem does not tell whether it is special.
 * **It counts and does not construct.** There is no practical method here for finding the molecules of a given polynomial.
 * **Lean covers little.** It checks two algebraic lemmas, 285 small determinants and the five large ones. The polytope, the mixed volume, Bernstein's theorem and the count itself are not formalized. The link between the Lean statements and the proof is on paper. See [lean/faithfulness.md](lean/faithfulness.md).
-* **The proof uses published theorems**, above all Bernstein's. The referee did not compare the theorem number we cite with the original article.
+* **The proof uses published theorems**, above all Bernstein's. For the isolation and face criteria see Theorems A and B(a) in the [1975 original](https://www.mathnet.ru/eng/faa2258), as checked in the [companion report](../binding-polynomials-every-size/audit/AUDIT-n-by-three.md).

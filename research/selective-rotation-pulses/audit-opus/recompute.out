@@ -1,0 +1,10 @@
+example: constant 31.415882902636 four 22.426329452414 two 12.578588304467 Fgate 12.578588304467
+ four pulses [(1, 7.179996683776333), (-1, 4.033168042430558)]
+ two pieces [(1, 6.16117009400542), (-0.9584381003043768, 6.417418210461521)]
+ ODE gate error const 3.196065374161394e-13  lift(det) scalar -1.000000, area/2pi 0.001667
+ ODE gate error four 1.1900988007573776e-12  lift(det) scalar -1.000000, area/2pi 1.001667
+ ODE gate error two 1.2806520167246704e-13  lift(det) scalar 1.000000, area/2pi 0.001667
+random points in the rectangle
+ ok, worst gate error 1.272083783795952e-12
+random points, whole selective range
+ worst gate error 2.4869404627179363e-15 | two-piece beats constant at 34 of 3000 | four-pulse exists at 597 beats constant at 3 | area phi-2pi is the fastest constant at 1082

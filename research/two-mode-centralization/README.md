@@ -2,7 +2,7 @@
 
 > **Checking status (22 December 2026):** paper proof with exact computer arithmetic for the finite ranges; Lean checks only the ten-vertex example. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex) and extended by a separate AI referee from another vendor (Anthropic Claude), which proved the general theorems. The extension was then read by another AI referee (OpenAI GPT-6.3 Astra in a fresh session), whose corrections are applied. The first author and the last referee are the same model family, so they may share blind spots. Not yet re-checked on our other machine. **No human expert has reviewed it.**
 
-**Result.** A two-mode network links two kinds of things, for example people and the events they attended. Eigenvector centrality gives a vertex a high score when its neighbors have high scores. The centralization of a network at one vertex adds up how far every other score lies below that vertex's score. A balanced tree $`H`$ was proposed as the most centralized shape for given numbers $`n_0`$ of people and $`n_1`$ of events. One person attends every event, and the other people attend one event each, spread as evenly as possible. Krnc, Sereni, Škrekovski and Yilma restated this as Conjecture 3.1 in 2016. We prove that, among connected networks, it fails for every $`n_0\ge2`$ and $`n_1\ge n_0+2`$, except possibly at eight small pairs of sizes, for scores of unit Euclidean length summed over all vertices. An explicit tree $`T`$ beats $`H`$ in all these cases but one, where another tree does. For $`n_0\ge3`$ and $`n_1\ge\max(8,n_0+2)`$ the same $`T`$ wins under all six normalizations we consider. For fixed $`n_0`$, the shortfall of $`H`$ grows without bound as $`n_1`$ grows. A related conjecture of Borgatti and Everett from 1997, about the largest single eigenvector score, is also false whenever $`n_0\ge3`$ and $`n_1\ge\max(9,n_0+2)`$.
+**Result.** A two-mode network links two kinds of things, for example people and the events they attended. Eigenvector centrality gives a vertex a high score when its neighbors have high scores. The centralization of a network at one vertex adds up how far every other score lies below that vertex's score. A balanced tree $`H`$ was proposed as the most centralized shape for given numbers $`n_0`$ of people and $`n_1`$ of events. One person attends every event, and the other people attend one event each, spread as evenly as possible. Krnc, Sereni, Škrekovski and Yilma restated this as Conjecture 3.1 in 2016. We prove that, among connected networks, it fails for every $`n_0\ge2`$ and $`n_1\ge n_0+2`$, except at eight small pairs of sizes, where the balanced tree [does win](../two-mode-exact-maximum/README.md), for scores of unit Euclidean length summed over all vertices. An explicit tree $`T`$ beats $`H`$ in all these cases but one, where another tree does. For $`n_0\ge3`$ and $`n_1\ge\max(8,n_0+2)`$ the same $`T`$ wins under all six normalizations we consider. For fixed $`n_0`$, the shortfall of $`H`$ grows without bound as $`n_1`$ grows. A related conjecture of Borgatti and Everett from 1997, about the largest single eigenvector score, is also false whenever $`n_0\ge3`$ and $`n_1\ge\max(9,n_0+2)`$.
 
 **Links:** [proof](proof.md) · [prior work and credit](PRIOR_WORK.md) · [unproved patterns](CONJECTURES.md) · [Lean file](lean/Counterexample.lean) · [what the Lean statement says](lean/faithfulness.md) · [first referee report](audit-opus/AUDIT.md) · [second referee report](audit-codex/AUDIT.md)
 
@@ -27,7 +27,7 @@ In $`H`$, person 0 goes to all seven events. Persons 1 and 2 go to one event eac
 | people only | largest score is 1 | 1.70645560 | 1.68337521 |
 | people only | scores add to 1 | 0.43639965 | 0.41858857 |
 
-The scale always refers to the whole vector, people and events together. $`T`$ wins in every row. All six comparisons are proved by hand and in Lean. A floating-point search over all smaller connected networks found no failure for the first row, so ten vertices seems to be the smallest case there. That is numerical evidence and not a proof.
+The scale always refers to the whole vector, people and events together. $`T`$ wins in every row. All six comparisons are proved by hand and in Lean. Ten vertices is the smallest case for the first row. An [exact computation](../two-mode-exact-maximum/README.md) shows that $`H`$ wins at every pair of sizes with at most nine vertices in total.
 
 ## The setting
 
@@ -53,7 +53,7 @@ Everything in this section has a [proof](proof.md). Where a finite range is sett
 * (b) With largest score 1, or with scores adding to 1, summed over all vertices, $`T`$ beats $`H`$ except at (2,4), (2,5), (2,6), (3,5) and (4,6).
 * (c) Summed over $`P_0`$ only, with $`n_0\ge3`$ and any of the three scales, $`T`$ beats $`H`$ except at (3,5), (3,6) and (4,6).
 
-At the listed exceptions $`H`$ beats $`T`$ in the comparison concerned. At (5,7) a different tree beats $`H`$ in (a). So for (a) the conjecture fails at every pair in the range except possibly the other eight. The proof is by hand for $`n_1\ge64`$ and by exact arithmetic for the 1830 pairs with $`n_1\le63`$.
+At the listed exceptions $`H`$ beats $`T`$ in the comparison concerned. At (5,7) a different tree beats $`H`$ in (a). So for (a) the conjecture fails at every pair in the range except the other eight, where $`H`$ is [the unique winner](../two-mode-exact-maximum/README.md). The proof is by hand for $`n_1\ge64`$ and by exact arithmetic for the 1830 pairs with $`n_1\le63`$.
 
 **Theorem 2.** Fix $`n_0\ge2`$ and let $`n_1`$ grow. Then
 
@@ -61,7 +61,7 @@ At the listed exceptions $`H`$ beats $`T`$ in the comparison concerned. At (5,7)
 \sqrt2\,\max C=N-\sqrt{n_1/n_0}+O(1),\qquad \sqrt2\,C(v,H)=N-\sqrt{n_1}+O(1).
 ```
 
-So $`H`$ falls short of the true maximum by $`(1-n_0^{-1/2}+o(1))\sqrt{n_1/2}`$, which is unbounded. We do not know the exact maximum.
+So $`H`$ falls short of the true maximum by $`(1-n_0^{-1/2}+o(1))\sqrt{n_1/2}`$, which is unbounded. The exact maximum for fixed $`n_0`$ and all large $`n_1`$ is on [a later page](../two-mode-exact-maximum/README.md).
 
 **Theorem 3 (the 1997 conjecture).** Let $`n_0\ge3`$ and $`n_1\ge n_0+2`$. The single score $`y_v`$ is larger in $`T`$ than in $`H`$ except at (3,5), (3,6), (3,7), (3,8), (4,6), (4,7), (5,7) and (6,8), where it is smaller. So $`H`$ does not maximize it for any $`n_1\ge\max(9,n_0+2)`$.
 
@@ -79,7 +79,8 @@ On p. 257 of their paper, Borgatti and Everett conjecture that, for connected bi
 |---|---|
 | Hand proof | the ten-vertex example, Theorem 1 and Theorem 3 for $`n_1\ge64`$, Theorem 2, Proposition 4 from $`n_0=164`$, Proposition 5 |
 | Exact computer arithmetic | Theorem 1 and Theorem 3 for $`n_1\le63`$, Proposition 4 from 90 to 180, Proposition 6 |
-| Floating-point search only | that $`H`$ is best at the eight remaining pairs, that ten vertices is smallest, and the patterns in [CONJECTURES.md](CONJECTURES.md) |
+| Exact arithmetic on [the later page](../two-mode-exact-maximum/README.md) | that $`H`$ is best at the eight remaining pairs, and that ten vertices is smallest for (a) |
+| Floating-point search only | the patterns in [CONJECTURES.md](CONJECTURES.md) that are not marked as settled |
 
 **Lean** checks the ten-vertex example only. It proves that both graphs are connected and bipartite with parts 3 and 7, that the vectors used are the positive eigenvectors for the largest eigenvalue, that $`T`$ beats $`H`$ in all six conventions, and that the conjectured maximum is therefore false at (3,7). It uses the three standard axioms and no unproved steps. Theorems 1 to 3 and Propositions 4 to 6 are not in Lean.
 
@@ -106,4 +107,4 @@ The exact programs need Python 3.9 or later and nothing else. The Lean check nee
 
 ## What remains open
 
-The exact maximum for general sizes, the graphs that attain it, the eight remaining pairs in Theorem 1(a), and most sizes with $`n_1\le n_0+1`$ are open.
+The [later page](../two-mode-exact-maximum/README.md) finds the winner for fixed $`n_0`$ and all large $`n_1`$, for $`n_0=2`$, and at small sizes including the eight remaining pairs in Theorem 1(a). It also gives the maximum up to a vanishing error when both sides are large. Open are the sizes in between, the exact winner when both sides are large, and most sizes with $`n_1\le n_0+1`$.
