@@ -19,7 +19,7 @@ Checked 22 December 2026. "A" is arXiv:1810.11322 and "B" is arXiv:1810.07357. E
 
 ## The strip ratios
 
-Chang and Shrock tabulate the same ratios through width 8 (B Table V). We add widths 9 and 10 and certify the comparisons. We found no proof for every width.
+Chang and Shrock tabulate the same ratios through width 8 (B Table V). We add widths 9 and 10 and certify the comparisons. Our later [strip growth page](../strip-growth-log-concavity/README.md) proves the trend for every width.
 
 ## Search limits
 
