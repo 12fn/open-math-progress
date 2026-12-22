@@ -5,11 +5,11 @@
 
 **Verdict — proved for every positive integer $m$, and already solved in prior work.** For a finite word $w$ over any totally ordered alphabet,
 
-$$
+```math
 s_m(w)\text{ is weakly increasing}
 \quad\Longleftrightarrow\quad
 w\text{ avoids }231\text{ and }2^{m+1}1 .
-$$
+```
 
 The patterns are subsequences with gaps allowed. The second means $m+1$
 copies of the same value followed by a strictly smaller value. Both

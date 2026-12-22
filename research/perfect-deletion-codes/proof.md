@@ -4,15 +4,15 @@
 
 Let $S_n(q)=\mathrm{Spec}(q,n,n-2)$, the set of cardinalities of perfect codes of length $n$ correcting $n-2$ deletions on $q$ letters. All intervals below are integer intervals. Put
 
-$$
+```math
 L_n(q)=\left\lceil\frac qn\left\lceil\frac{2q}{n-1}\right\rceil\right\rceil,
 \qquad U_n(q)=q+\left\lfloor\frac qn\left\lfloor\frac{2(q-1)}{n-1}\right\rfloor\right\rfloor .
-$$
+```
 
 These are $DL,DU$ of Chee, Ge and Ling [CGL, §5](https://arxiv.org/pdf/1008.1343#page=9). Their Theorem 2.1 attributes the upper bound to Bours. Their Proposition 5.1 gives the inclusion in this interval. Their [Theorem 2.3](https://arxiv.org/pdf/1008.1343#page=3) reports [Wang's perfect maximum constructions](https://doi.org/10.1007/s10623-008-9212-8), including the one-unit reductions at length four for 9 and at length five for residues 7 and 9 modulo 10. For length five the cited existence statement has possible exceptions 13, 15, 19, 27, 34. All small and infinite maximum constructions below outside that list have prior art. In particular this includes 7 at five symbols, 8 at six, and the maxima for powers of five.
 
 **Theorem A (completion).** For every positive $q$,
-$$
+```math
 S_4(q)=
 \begin{cases}
 [4,6]&q=4,\\
@@ -20,32 +20,32 @@ S_4(q)=
 [15,19]&q=9,\\
 [L_4(q),U_4(q)]&\text{otherwise}.
 \end{cases}
-$$
+```
 
 **Theorem B (length five).** Define
-$$
+```math
 A(q)=L_5(q)+[q\bmod10\in\{4,6\}],\qquad
 B(q)=U_5(q)-[q\bmod10\in\{7,9\}],
-$$
+```
 where brackets on predicates are indicators.
 
 1. $S_5(q)\subseteq[A(q),B(q)]$ for every positive $q$. Equality holds for **all sufficiently large integers** $q$. This is an existence theorem with no numerical threshold asserted.
 2. For $1\le q\le9$ the spectra in order are
-$$
+```math
 \{1\},\ [1,2],\ [2,3],\ [3,4],\ [4,7],\ [5,8],\ [7,10],\ [8,12],\ [9,15].
-$$
+```
 3. Equality in part 1 holds for every $q=45\cdot5^a7^b9^c$, $a,b,c\ge0$. For every $q=5^j$, $j\ge1$,
-$$
+```math
 [q(q+3)/10,\ q(q+9)/10]\subseteq S_5(q).
-$$
+```
 The latter inclusion alone does not assert minimality of the left endpoint.
 
 ## 2. What must be checked
 
 In [Wei and Ge, §1 and Theorem 1.4](https://www.academia.edu/101470011/Spectrum_of_sizes_for_perfect_2_deletion_correcting_codes_of_length_4) and [CGL, p. 34](https://arxiv.org/pdf/1008.1343#page=2), a code is a set of words. The descendants of $w$ are all words obtained by deleting exactly $t$ coordinates, preserving order. Distinct codewords must have disjoint descendant sets. Perfection means these sets partition the entire received space. With two survivors, the set is
-$$
+```math
 D(w)=\{(w_i,w_j):i<j\}.
-$$
+```
 Each equal-letter pair is required. A repeated embedding contributes just one element of $D(w)$.
 
 The [Wei–Ge abstract](https://doi.org/10.1007/s10623-013-9848-x) ends, with math typeset here, “leaving the existence of $(4, 2)_{19}$-DCC of size 62 and $(4, 2)_{34}$-DCC of size 196 in doubt.” Theorem 1.4 parts 4–5 include every size from $L_4+1$ to $U_4$ at these alphabets. Its main clause and parts 1–3 settle everything else. [CGL, Lemma 7.2 and Theorem 7.28](https://arxiv.org/pdf/1008.1343#page=21) already give the answers at 4 and 6 and the interval outside those and 19 possible exceptions. Wei and Ge resolve the other cases including 9 and reduce 19 and 34 to the indicated minima. The [arXiv source](https://arxiv.org/abs/1008.1343) is CGL, a different paper.
@@ -64,9 +64,9 @@ Indeed the independent deletion checker starts with the ordered square, rejects 
 Call a word with five different letters ordinary. Each ordinary word uses ten nonloop arcs. At most $q$ words are nonordinary since each owns a loop. Each vertex occurs in at most $\lfloor(q-1)/2\rfloor$ ordinary words by counting its $2(q-1)$ incident arcs, four per occurrence. This proves $U_5$. For $q\equiv7,9\pmod {10}$ the sum of these ordinary incidence capacities is $1\pmod5$. Equality in $U_5$ would leave exactly one unused incidence, hence all but one vertex saturated. No nonloop arc can be left since each has two ends, contradicting the four unused arcs incident with the remaining vertex. This proves the stated upper adjustment independently.
 
 Let $m$ be the number of words, $p_x$ the total number of positions occupied by $x$. For a word with $r>0$ occurrences of $x$ give $x$ the deficit
-$$
+```math
 4r-2[r\ge2]-\#\{\text{distinct nonloop arcs incident with }x\text{ in this word}\}.
-$$
+```
 Absent letters have deficit zero. It is nonnegative, since a singleton covers at most four and a repeated letter at most $2(5-r)$. Each letter repeats in exactly one word, its loop owner. Thus its total deficit is $4p_x-2q$. This gives $p_x\ge\lceil q/2\rceil$, hence $m\ge L_5$.
 
 Suppose $q$ is even and $5m-q^2/2=2$. The deficits over all letters sum to eight and each total is divisible by four. At most two letters have any positive deficit. We classify the words that are still possible.
@@ -82,12 +82,12 @@ Every contributing word therefore has the **same two** positive letters and uses
 
 Every positive entry in Theorem B part 2 has a separate list, checked as in §2. For clarity, here is the full exhaustion argument for the remaining exclusions. The pairs $(q,m)$ tested are $(4,2),(5,3),(6,4),(7,6),(8,7)$, the only sizes between $L_5$ and the displayed minima, including the two also excluded by §3.
 
-Enumerate all $q^5$ words and keep their distinct descendant masks. Replacing words with the same mask by one representative preserves exact covers because no mask is empty. As $m<q$, some word owns two loops. It uses at most one further letter. Rename the doubled letters 0 and 1 and the further one, if present, 2. Try every such mask. From a remaining square subset $R$ with $s$ slots left, branch on every contained mask covering a fixed remaining pair (prefer a loop), remove the mask and recurse with $s-1$. Accept exactly at $s=0,R=\varnothing$. Every cover survives a branch at each stage.
+Enumerate all $q^5$ words and keep their distinct descendant masks. Replacing words with the same mask by one representative preserves exact covers because no mask is empty. As $`m<q`$, some word owns two loops. It uses at most one further letter. Rename the doubled letters 0 and 1 and the further one, if present, 2. Try every such mask. From a remaining square subset $R$ with $s$ slots left, branch on every contained mask covering a fixed remaining pair (prefer a loop), remove the mask and recurse with $s-1$. Accept exactly at $s=0,R=\varnothing$. Every cover survives a branch at each stage.
 
 Prune empty sets with positive slots, more than $2s$ loops or more than $10s$ pairs. Write $d_i$ for the remaining nonloop incident arc count and $b_i$ for the indicator that loop $ii$ remains. The remaining positions required are at least
-$$
+```math
 \sum_i\left(2b_i+\left\lceil\frac{\max(0,d_i-6b_i)}4\right\rceil\right).
-$$
+```
 The loop owner needs two positions and can cover at most six such arcs. Other words need one position per at most four. Prune when this sum exceeds $5s$. This proves the soundness and completeness of the standalone exhaustion in **exclude.cpp**. Its five negative runs visit respectively 20, 93, 597, 26395821 and 29683678 calls after choosing the initial mask. It also accepts positive controls at four, five and six letters. No negative conclusion is drawn from a search timeout.
 
 ## 5. Explicit infinite families
@@ -119,7 +119,7 @@ We use one external graph theorem for the eventual result. [Barber, Kühn, Lo an
 
 To correct degrees modulo four we use cliques of order 11. Each covers both directions of all its edges by translating $(0,1,6,3,10)$ modulo 11, since the forward differences are $1,6,3,10,5,2,9,8,4,7$. Removing its edges subtracts 55 edges and toggles the degree modulo four between 0 and 2 at each vertex.
 
-Here is a bounded construction toggling only one chosen vertex $v$. On labels 0 through 12 take the complete graph minus edges $01,02$ and the five disjoint pairs $\{3,4\},\ldots,\{11,12\}$ of consecutive labels starting at odd integers. Its degrees are 10 at 0 and 11 elsewhere. Associate a distinct auxiliary vertex to each of its 71 edges. At each label use the clique of its incident auxiliary vertices, adjoining $v$ at label 0. These thirteen cliques of order 11 share at most one vertex pairwise, so their edge sets are disjoint. Each auxiliary vertex occurs twice and only $v$ occurs once.
+Here is a bounded construction toggling only one chosen vertex $v$. On labels 0 through 12 take the complete graph minus edges $01,02$ and the five disjoint pairs $`\{3,4\},\ldots,\{11,12\}`$ of consecutive labels starting at odd integers. Its degrees are 10 at 0 and 11 elsewhere. Associate a distinct auxiliary vertex to each of its 71 edges. At each label use the clique of its incident auxiliary vertices, adjoining $v$ at label 0. These thirteen cliques of order 11 share at most one vertex pairwise, so their edge sets are disjoint. Each auxiliary vertex occurs twice and only $v$ occurs once.
 
 Apply this to each vertex originally of degree 2 modulo four, once. At each step choose the 71 auxiliary vertices so that together with $v$ they form a clique in the remaining graph. To see availability, never choose as auxiliary a vertex already used 142 times as auxiliary. At most $q/2$ vertices are thus barred because there are at most $71q$ such uses. Each vertex has lost at most $20\cdot142+10$ neighbors beyond the initial $M$ missing ones, even counting its possible use as target. Greedily avoiding the chosen vertices and all their missing neighbors excludes only a further constant, so the choice succeeds uniformly for large $q$.
 
@@ -128,10 +128,10 @@ The resulting graph has degree multiples of four and edge count still divisible 
 ## 7. Preparing the loops
 
 Fix the parity of the final $q$. Use partial collections covering exactly one loop at each of $h$ specified letters and both directions on a simple graph $H$ of $e$ edges, all with multiplicity one and no other pairs. There can be additional letters without loops. For $m$ words put
-$$
+```math
 d=5m-e-\alpha h,\qquad
 \alpha=\begin{cases}1&q\text{ odd},\\1/2&q\text{ even}.\end{cases}
-$$
+```
 This quantity adds over collections with disjoint loops and edges. For a full code it is $5m-Q$, where $Q=q\lceil q/2\rceil$. Suppose all loops have been assigned, $H$ has bounded maximum degree and all its degrees have the parity of $q-1$. If $d\equiv-Q\pmod5$, then $\binom q2-e=Q+d-5m$ is a multiple of five. The lemma applies to $K_q-H$. Its completion preserves $d$, with five undirected edges' worth of arcs per ordinary word in aggregate. The final size is $(Q+d)/5$.
 
 We now give the ingredients. All vertex labels in different components are disjoint unless an identification is specified.
@@ -154,9 +154,9 @@ We now give the ingredients. All vertex labels in different components are disjo
 ### Even final order
 
 * Every sufficiently large even number $2r$ of letters can have its loops assigned with $d=0$ and odd degrees. Index pairs $(x_i,y_i)$ modulo $r>16$. With $(a,b,c)=(x_{i+5},x_{i+6},x_{i+8})$ use
-$$
+```math
 x_i a b c x_i,\qquad y_i c b a y_i .
-$$
+```
 They cover two loops and both directions on nine edges, giving $10-9-1=0$. Edges from centers to leaves have cyclic distances $5,6,8$ and are unique by the indicated positive offsets. Edges among leaves have distances $1,2,3$, each from a unique pair of offsets. All indices are read modulo $r$ and these distances are less than $r/2$. Each vertex has degree three as a center and gains four for each use as a leaf, at most three such uses.
 * Two-point perfect groups contribute 3 or 8. A four-point group of size three contributes 7.
 * For $d=5$, take $(0,1,5,2,0)$ and $(1,10,1,13,9)$ and translate both by $0,4,8,12,16$ modulo 20. The ten loop letters are the residues 0 and 1 modulo 4. The graph has 40 edges and degrees $3,9,4,0$ respectively by residue modulo 4. Thus $d=50-40-5=5$. The ten remaining letters receive their loops in the zero-contribution construction. Specifically, for at most two copies choose distinct points of that construction for all such remaining letters. Every edge of the 20-point collection has an end in residue 0 or 1 modulo 4, and those points are not in the zero construction, so no edge is repeated. The added degrees there are even. No loop or edge is repeated.

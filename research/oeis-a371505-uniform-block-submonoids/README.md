@@ -15,7 +15,7 @@
 
 R. Orellana, F. Saliola, A. Schilling and M. Zabrocki, *The lattice of submonoids of the uniform block permutations containing the symmetric group*, [arXiv:2405.09710v1, §6.3, p. 14](https://arxiv.org/pdf/2405.09710#page=14), define the quantity as
 
-> the number of submonoids of $\mathcal{U}_k$ containing $\mathfrak{S}_k$ (i.e. $n_k:=\#\{M:\mathfrak{S}_k\subseteq M\subseteq\mathcal{U}_k\}$)
+> the number of submonoids of $\mathcal{U}_k$ containing $\mathfrak{S}_k$ (i.e. $`n_k:=\#\{M:\mathfrak{S}_k\subseteq M\subseteq\mathcal{U}_k\}`$)
 
 The [OEIS entry A371505](https://oeis.org/A371505) states
 

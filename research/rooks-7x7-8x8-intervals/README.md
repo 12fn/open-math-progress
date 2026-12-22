@@ -86,7 +86,7 @@ $u=n-r$, $v=n-c$, $t=rc$, $k=n^2-(b+1)t$ and $M=uc+rv$.
 | Code | Checked reason, in priority order |
 |---|---|
 | K | Only for 8×8 [0,2], $k\ge16$ already meets the lower bound. |
-| L | $k<\max(u,v)$ cannot cover the active lines. |
+| L | $`k<\max(u,v)`$ cannot cover the active lines. |
 | U | $k>uv$ cannot fit in the active rectangle. |
 | M | $M$ lies outside $[t,\min(b,2)t]$ by the mixed-square argument in (1) of the proof. |
 | X | All earlier tests pass. The checker must exhaust this case. |

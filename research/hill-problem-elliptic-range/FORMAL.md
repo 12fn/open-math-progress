@@ -103,11 +103,11 @@ the relevant identities as hypotheses.
   derivative on an open interval.
 * `multiples`, `discrepancy` and `mass` extend the inclusion–exclusion
   in [Tail.lean](base/Tail.lean) to arbitrary open real endpoints
-  $0\le a<b$. The main term is $(b-a)\varphi(q)/q$.
+  $`0\le a<b`$. The main term is $(b-a)\varphi(q)/q$.
 * `arc` combines the two estimates, counting reduced abscissae with
   no natural ordinate. For an increasing companion graph use
   $f(t)=qY(t/q)$. For a decreasing graph take
-  $f(t)=\lfloor q/2\rfloor-qY(t/q)$. Since $0<qY(t/q)<q/2$,
+  $f(t)=\lfloor q/2\rfloor-qY(t/q)$. Since $`0<qY(t/q)<q/2`$,
   integrality of the original ordinate is equivalent to the new
   ordinate being a natural number, including zero. In either case
   $t+f(t)\le q$ and the hypotheses on derivatives hold by (13).

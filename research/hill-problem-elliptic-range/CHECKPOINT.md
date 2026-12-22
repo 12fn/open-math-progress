@@ -24,7 +24,7 @@ in the quadratic data and their derivatives. Its nonidentity follows
 from the splitting. Finiteness holds even down to height zero.
 
 The companion column is used as a basis vector. Its vanishing would
-imply a forbidden return under the $q$th power. The physical argument
+imply a forbidden return under the $`q`$th power. The physical argument
 uses every C event for clearance, every shorter return count for
 minimality, and three limiting P vertices and one C point for affine
 independence. The chord count and inclusion–exclusion give (17) with

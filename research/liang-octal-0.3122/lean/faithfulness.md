@@ -9,10 +9,10 @@ Source references are to [arXiv:2611.29198v2](https://arxiv.org/pdf/2611.29198v2
 
 | Tokens taken | Guard | New size | Digit interpretation |
 |---|---|---|---|
-| 1 | $0<n$ | $n-1$ | 3 permits removal at 1 and subtraction above 1 |
+| 1 | $`0<n`$ | $n-1$ | 3 permits removal at 1 and subtraction above 1 |
 | 2 | $n=2$ | 0 | 1 permits removal only |
-| 3 | $3<n$ | $n-3$ | 2 requires a positive remainder |
-| 4 | $4<n$ | $n-4$ | 2 requires a positive remainder |
+| 3 | $`3<n`$ | $n-3$ | 2 requires a positive remainder |
+| 4 | $`4<n`$ | $n-4$ | 2 requires a positive remainder |
 
 * `loses` is the actual well-founded game recursion. True represents P. At total zero it is false, as required by the misère convention in §2.1. At positive total it negates the disjunction of finding a P option in any slot. In particular `loses 2 2 x y` represents the P indicator of the paper's $o(2,2,x,y)$.
 

@@ -5,7 +5,7 @@
 ## State
 
 * For every real $n$-party binary XOR game satisfying Miller–Shi A and B, $n\ge2$, the supremal error in the stated strategy metric satisfies $D_f(t)\asymp_f r_f(t)$, uniformly over finite dimensions. The same product isometry and junk vector handle all actions and the state. A displaced qubit strategy suffices for the lower bound.
-* The radius satisfies $r_f(t)\sim c_f t^{\alpha_f}$ with rational $0<\alpha_f\le1/2$. The coefficient and exponent are computable on algebraic input. At fixed $n$ there is an effective finite list with semialgebraic level sets. Nonsingularity gives $1/2$ and singularity gives at most $1/4$.
+* The radius satisfies $r_f(t)\sim c_f t^{\alpha_f}$ with rational $`0<\alpha_f\le1/2`$. The coefficient and exponent are computable on algebraic input. At fixed $n$ there is an effective finite list with semialgebraic level sets. Nonsingularity gives $1/2$ and singularity gives at most $1/4$.
 * In the inherited normalization $D_{383}(t)=\tfrac12(4/3)^{1/4}t^{1/4}+O(t^{3/4})$. Section 5 gives an exact small-loss radius for Euclidean chords, with $D_{383}/r_{383}\to1/4$. The other 14 exact orbits have exponent $1/2$.
 * PRIOR.md (unpublished note) records the initial short search. Miller–Shi substantially overlaps the method for the upper bound. I found no prior solution of the general singular rate. OpenAlex and Semantic Scholar citation searches returned 429. I used OpenCitations and inspected the resulting titles via OpenAlex and arXiv. Priority remains unestablished.
 

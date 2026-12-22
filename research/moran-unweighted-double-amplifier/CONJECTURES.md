@@ -39,7 +39,7 @@ argument and [README.md](README.md) for regeneration commands.
 ## 1. Eventual simultaneous amplification in this family — unproved
 
 I conjecture $B(G_\ell)>0$ for every integer $\ell\ge0$,
-$D(G_\ell)<0$ for $0\le\ell\le46$ and $D(G_\ell)>0$ for
+$`D(G_\ell)<0`$ for $0\le\ell\le46$ and $D(G_\ell)>0$ for
 all $\ell\ge47$. Both advantages appear
 to tend to zero. The last five widely separated tests all give both
 signs positive, even as each advantage decreases.
@@ -76,7 +76,7 @@ I conjecture that on $P_\ell$, $B$ is positive through 3, negative from
 I expect $D$ to be negative through 4, positive from 5, strictly
 increasing through 15 and strictly decreasing thereafter. Thus this
 control family should never have both slopes positive. I also expect
-$B(G_\ell)>B(P_\ell)$ and $D(G_\ell)<D(P_\ell)$ at every length.
+$B(G_\ell)>B(P_\ell)$ and $`D(G_\ell)<D(P_\ell)`$ at every length.
 
 Every one of these comparisons holds throughout the full common
 sample 0 to 120. The long stretch after both extrema and the opposite

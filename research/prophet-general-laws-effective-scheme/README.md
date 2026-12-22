@@ -6,7 +6,7 @@
 
 **DONE under [TARGET.md](TARGET.md).** For every integer $k\ge1$, take optimal online selection in known fixed order against the expected sum of the best $k$ realized offers. The [paper proof](proof.md) establishes the requested bound and rational witness algorithm for independent nonnegative integrable laws, including atoms and unbounded tails.
 
-For $0<\epsilon\le1$ rational, put
+For $`0<\epsilon\le1`$ rational, put
 ```math
 m=\min\{d\ge0\text{ integer}:2^{-d}\le\epsilon/8\},\quad
 B=1+\lfloor16(k+m)/\epsilon\rfloor,\quad s_*=\max(k,2).
@@ -15,7 +15,7 @@ The bounds compare as follows.
 ```math
 0\le r_{k,H,k+2}-r_k\le r_{k,B,s_*}-r_k\le3\epsilon/8.
 ```
-Here $H$ is exactly the horizon in the target. At **every** horizon $h\ge1$, restricting support to $s_*$ leaves the infimum unchanged.
+Here $H$ is exactly the horizon in the target. At **every** horizon $h\ge1$, restricting support to $`s_*`$ leaves the infimum unchanged.
 
 ## How to compute the constant
 

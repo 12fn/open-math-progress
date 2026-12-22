@@ -6,9 +6,9 @@
 
 1. With $q=k-1$, let $s(b)$ be the maximum number of disjoint groups summing to 1 modulo $q$, including singletons. Encode feasibility by the bounded group types of §4 and maximality by infeasibility at $s+1$. Construct the rational series $R(X,z)=\sum_{b\ge0}X^b z^{s(b)}$ using [Woods](https://arxiv.org/abs/1211.0020). Count each vector once regardless of how many optimal packings it admits. For $q=1$ use all cycles.
 2. Form
-$$
- H(t;A,z)=\sum_b z^{s(b)}t^{|b|}\prod_r A_r^{b_r}/b_r! .
-$$
+```math
+H(t;A,z)=\sum_b z^{s(b)}t^{|b|}\prod_r A_r^{b_r}/b_r! .
+```
 Take the constant term of $R(X,z)\exp(t\sum_r A_r/X_r)$ in the $X_r$. Equivalently use a diagonal with a separate variable per residue and then a total-degree specialization. Derive a nonzero polynomial recurrence in the index of $t$ over $\mathbb Q(A,z)$ by [effective D-finite closure](https://arxiv.org/abs/2506.22011). All elimination and finitely many symbolic initial values must depend only on $k$. Test the pairing and floor laws at $q=3,4$ before larger moduli.
 3. In [equation (7)](base/proof.md) substitute $A_r=\sum_{1\le j\le n,\ j\equiv r\bmod q}(x^j+y^j-2w^j)/(2j)$ and sum the first $n+1$ coefficients in $t$. Extract degree $n$ in the three auxiliary variables, apply $\lambda_n/(n-1)!$, then bin $s$ by $\lceil(n-s)/q\rceil$. Evaluate on a rational interpolation grid for $x,y,w,z$ in parallel. Degree $n^2$ suffices in each auxiliary variable. Handle recurrence singularities by starting beyond all index roots of a fixed nonzero coefficient of the leading polynomial. At a bad specialization perturb $(A,z)$ along a generic line and interpolate at zero. Choose a direction avoiding the top homogeneous forms for all remaining indices, e.g. by a bounded-degree Kronecker substitution depending only on $k$ and avoiding finitely many roots. Bound denominator growth by products of leading coefficients, including interpolation costs.
 

@@ -16,7 +16,7 @@ dependencies. The following maps the new results to the [paper proof](proof.md).
 * [Frames.lean](Frames.lean), `HillFrames.backward` and `endpoint`.
   Take $V=U^{-1}$, $H=H_d$ and $x,y=x_v,D_\lambda x_v$. The
   inverse action on these two vectors and their opposite signs under
-  $A$ are supplied by §3. The proof computes the $d$th inverse
+  $A$ are supplied by §3. The proof computes the $`d`$th inverse
   iterate on both rotated vectors and uses (9) to prove the signs
   under $B$, the decomposition (10), and both projected components.
   The result holds on arbitrary real modules. The separate lemma
@@ -29,7 +29,7 @@ dependencies. The following maps the new results to the [paper proof](proof.md).
   oddness of $p$ when required. Nonintegrality of $qw$ and the nonzero
   height derivative give the nonzero companion and simple zero.
   Given an analytic $f=\Phi$ with its restriction at amplitude zero
-  as an eventual equality near $(k,h)=(0,h_*)$, the proof computes
+  as an eventual equality near $`(k,h)=(0,h_*)`$, the proof computes
   the partial derivatives, proves invertibility and constructs the
   locally unique analytic solution with amplitude as free parameter.
   It uses the same finite-dimensional invertibility argument as
@@ -47,29 +47,29 @@ dependencies. The following maps the new results to the [paper proof](proof.md).
   where they are used, keeping $D$ an involution.
 * `HillParity.no_half` proves the odd obstruction using divisibility
   of the return count. An orbit-preserving $Z$ would carry the
-  initial P point to the $k$th return for some $k$. Then $q$ divides
+  initial P point to the $`k`$th return for some $k$. Then $q$ divides
   $2k$ and must divide $k$, contradicting freeness.
   `HillParity.area` verifies noncollinearity for the first three
   projected limiting vertices in (12), given an invertible horizontal
-  map and $0<\theta<\pi$.
+  map and $`0<\theta<\pi`$.
 * The inherited `HillGeneral.least`, `position_projection` and
   `clears` apply without a parity restriction. In `least` take the
   real-linear coordinate on the resonant plane sending $x_u,y_u$
-  to $1,i$, extended by zero on the companion, fixed at $h_*$.
+  to $1,i$, extended by zero on the companion, fixed at $`h_*`$.
   The hypothesis on derivatives then follows by differentiating the
   iterates in §6. See [base/FORMAL.md](base/FORMAL.md) for the
   inherited lemmas, including the two-point test `HillCounting.two`.
 
 ## Infinite tail
 
-[Tail.lean](Tail.lean) proves `HillTail.tail` for **every** $q\ge8\,000\,000$.
+[Tail.lean](Tail.lean) proves `HillTail.tail` for **every** $`q\ge8\,000\,000`$.
 Its only functional hypotheses are the first two derivative identities
-and $-4/q<f''<0$ on $qI$. Its conclusion includes the strict window,
+and $`-4/q<f''<0`$ on $qI$. Its conclusion includes the strict window,
 coprimality and avoidance of every integer value of $f$. Use
 $f(x)=qY(x/q)$. The analytic estimates and that substitution are on paper.
 
 1. `products` proves $q^5\le(3\varphi(q))^6$ and
-   $(2^{\omega(q)})^3<27q$. Lean checks the subsets of $\{2,3,5,7\}$
+   $`(2^{\omega(q)})^3<27q`$. Lean checks the subsets of $`\{2,3,5,7\}`$
    by kernel reduction. The remaining primes satisfy
    $p^5\le(p-1)^6$ and $8\le p$. The product of distinct primes
    divides $q$, and Euler's product gives the first inequality.

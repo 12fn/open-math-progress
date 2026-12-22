@@ -4,7 +4,7 @@
 
 ## Formula
 
-Start at $(1,0,\ldots,0)$. At each $j<k$ record coordinate $j$ as $t_j$, shift the tail right by the independent count $X_j$ padding with $t_j$, and average. Record the final $t_k$. With $S_j=X_1+\cdots+X_j$,
+Start at $(1,0,\ldots,0)$. At each $`j<k`$ record coordinate $j$ as $t_j$, shift the tail right by the independent count $X_j$ padding with $t_j$, and average. Record the final $t_k$. With $S_j=X_1+\cdots+X_j$,
 ```math
 \rho_k=\min\frac{\sum_{j=1}^k t_j}
 {1+k t_k+\sum_{j<k}(t_j-t_{j+1})\,\mathbb E\min(k,S_j)} .
@@ -25,7 +25,7 @@ Section 8 proves
 ```math
 0.72\le \rho_4 < 0.721596 .
 ```
-The lower certificate covers a relaxation using ordered Poisson parameters matched to cumulative probabilities. It has 323,557 leaves. The upper witness uses 6,149 offers. Independent exact Bellman and offline calculations give $0.721595546676<V/P<0.721595546677$ for that list.
+The lower certificate covers a relaxation using ordered Poisson parameters matched to cumulative probabilities. It has 323,557 leaves. The upper witness uses 6,149 offers. Independent exact Bellman and offline calculations give $`0.721595546676<V/P<0.721595546677`$ for that list.
 
 ## Verification
 

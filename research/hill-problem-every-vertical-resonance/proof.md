@@ -3,7 +3,7 @@
 **Theorem.** In the Hamiltonian and reflection convention of
 [the positive-axis theorem](../hill-problem-elliptic-range/proof.md)
 take any $h>0$, $\Gamma=2/h-h^2$. Suppose either stability index
-is $\cos(2\pi p/q)$, with $0<p/q<1/2$ reduced. The following two
+is $\cos(2\pi p/q)$, with $`0<p/q<1/2`$ reduced. The following two
 distinct local families exist, with normal crossings of nonzero
 velocity in the order shown.
 
@@ -33,7 +33,7 @@ The selected multiplier has exact order $q$, so the selected line
 always passes the linear shooting condition. If the other line fails,
 the usual simple shooting argument suffices except at the fold.
 When both lines pass, a Lagrangian projection gives two scalar equations.
-The key inequality is $4AC-B^2<0$ for the quartic averaged over two
+The key inequality is $`4AC-B^2<0`$ for the quartic averaged over two
 circles. It lets one equation have a cubic zero when the other
 determines the height shift at a loss of transverse detuning.
 At special relations the circle averages change and one may need
@@ -53,17 +53,17 @@ divided by $\sqrt h$. We use indices $0,1,2,3$ for such columns.
 Both symplectic pairs have been rescaled by the same constant
 on each energy level.
 On the phase constraint use
-$$
+```math
 2K=|v|^2+|Y|^2-1+(1-e^2)r+e^2(r^3-3rx^2)-4erL,
 \quad L=\Im(\bar B Y),\quad r=|a|^2+|B|^2,\quad x=2\Re(\bar a B).
-$$
+```
 Here $K$ denotes one half of the base regularized Hamiltonian. Changing the
 extension off the constraint only changes the phase velocity.
 
 Use $m=\cos\phi,n=\sin\phi,D^2=1+e^2(m^2+m^4)$ and the moving chart
-$$
- (a,v)=z(m,-nD)+i l(n/D,m),\qquad z>0,\qquad l=-L/z.
-$$
+```math
+(a,v)=z(m,-nD)+i l(n/D,m),\qquad z>0,\qquad l=-L/z.
+```
 The two real columns have determinant 1. For a given vertical pair nearby
 the condition that the real part lie along the first column specifies
 $\phi$ transversely since $D+mnD'=G/D$ with $G=1+2e^2m^6>0$.
@@ -78,9 +78,9 @@ phase by $-1$ to return to P.
 Set $Q=|B|^2$, $B=(X,W)$, $k=1-e^2+3e^2m^4$. Solving $2K=0$
 for $z^2$ has derivative $G$ in that variable at the orbit. Thus
 $z^2=1+d+O(4)$ with
-$$
- d=-(|Y|^2+kQ-12e^2m^4 X^2-4em^2 L)/G .
-$$
+```math
+d=-(|Y|^2+kQ-12e^2m^4 X^2-4em^2 L)/G .
+```
 The longitudinal symmetric primitive $(v\cdot da-a\cdot dv)/2$
 pulls back to $[G z^2+(1-mnD'/D)l^2]d\phi/(2D)$.
 The characteristic flow in transverse coordinates with independent
@@ -89,12 +89,12 @@ Hamiltonian, by taking the kernel of the exterior derivative together
 with the transverse primitive. Phase directions are null on the constraint
 and the normalized flow has increasing $\phi$ by continuity.
 Up to an additive constant the quadratic and quartic terms are
-$$
- 2D H_2=-Gd,\qquad
- 2D H_4=-\frac{e^2 n^2(1+2m^2)}{D^2} L^2+3e^2m^2 (m^2 d+Q)^2
- -12e^2[m^2(2m^2d+Q)X^2-2m^3(n/D)L X W]
- -4e(m^2d+Q)L.
-$$
+```math
+2D H_2=-Gd,\qquad
+2D H_4=-\frac{e^2 n^2(1+2m^2)}{D^2} L^2+3e^2m^2 (m^2 d+Q)^2
+-12e^2[m^2(2m^2d+Q)X^2-2m^3(n/D)L X W]
+-4e(m^2d+Q)L.
+```
 Indeed in $2K$ the fourth order terms apart from the new term of
 $G z^2$ are the last three terms and $(m^2+k n^2/D^2)L^2$.
 Subtracting $(1-mnD'/D)L^2$ gives the first term since
@@ -106,11 +106,11 @@ Use $\Omega(x,y)=x_B\cdot y_Y-x_Y\cdot y_B$ so
 $\Omega(X_H,y)=dH(y)$. The P to C map $\mathcal F$ and the P return
 $\mathcal M$ are odd symplectic maps by the chart above. Write
 $F,M$ for their linearizations. To cubic order,
-$$
- \mathcal F=F(I+X_U)+O(5),\qquad
- U(\xi)=\int_0^{\pi/2} H_4(\phi,\Psi(\phi)\xi)\,d\phi,\qquad
- \mathcal M=M(I+X_V)+O(5),\quad V=U+U\circ RM.
-$$
+```math
+\mathcal F=F(I+X_U)+O(5),\qquad
+U(\xi)=\int_0^{\pi/2} H_4(\phi,\Psi(\phi)\xi)\,d\phi,\qquad
+\mathcal M=M(I+X_V)+O(5),\quad V=U+U\circ RM.
+```
 Here $R=\operatorname{diag}(1,-1,-1,1)$ acts as reflection 1
 at P and reflection 3 at C. The other reflection at each section
 is $-R$. Linear variation of constants in the frame $\Psi$ integrates
@@ -118,25 +118,25 @@ the pullback Hamiltonian. Reversibility gives
 $\mathcal M=-R\mathcal F^{-1}R\mathcal F$, with $R$ antisymplectic,
 giving the second formula. In composing maps written as linear times
 near-identity, the quartics add after pullback by the preceding linear
-maps. In particular for $d$ returns one sums $V\circ M^j$, $0\le j<d$.
+maps. In particular for $d$ returns one sums $V\circ M^j$, $`0\le j<d`$.
 
 Take the source and end reversers of each entry of the table in
-the theorem. Write $A$ for the source action, $B_*$ for that
+the theorem. Write $A$ for the source action, $`B_*`$ for that
 same reverser at the end section, and $(d,\delta)=(q,1)$ for odd $q$,
 $(q/2,-1)$ otherwise. Let $\mathcal H$ consist of $d$ half transfers and
 $\mathcal P$ be the source first return. By axis (14), for $AX=X$,
-$$
- B_*\mathcal H X=\delta\mathcal H X
- \quad\Longleftrightarrow\quad \mathcal P^d X=\delta X.
-$$
+```math
+B_*\mathcal H X=\delta\mathcal H X
+\quad\Longleftrightarrow\quad \mathcal P^d X=\delta X.
+```
 When both lines are active we can replace the latter equality by the
 condition that the image belongs to $\mathrm{Fix}(A)$.
 Here are details of the projection used below. Set $L=\mathrm{Fix}(A)$,
 a Lagrangian plane. Suppose $S=D\mathcal P^d(0)$ is $\delta I$ on
 $L$ at the limiting parameter. Solve just
-$$
- \Omega(v,\delta\mathcal P^d X-X)=0\quad (v\in L,\ X\in L).
-$$
+```math
+\Omega(v,\delta\mathcal P^d X-X)=0\quad (v\in L,\ X\in L).
+```
 These equations put $Y=\delta\mathcal P^d X$ in $L$. Reversal gives
 $\delta\mathcal P^d Y=X$. The projection of $I+\delta\mathcal P^d$
 onto $L$ restricted to $L$ has derivative $2I$, hence is locally injective
@@ -159,41 +159,41 @@ We detail that case below.
 
 For two active lines use P coordinates to label the input vectors
 (take $F$ times them at C). For each simple elliptic index $v$ define
-$$
- m_0=(M_{00}+M_{33})/2,\quad g_0=(M_{00}-M_{33})/2,\quad
- a_0=M_{03},\quad b_0=M_{30},\quad
- \Delta_0=g_0^2+a_0 b_0,\quad v=m_0\pm\sqrt{\Delta_0}.
-$$
+```math
+m_0=(M_{00}+M_{33})/2,\quad g_0=(M_{00}-M_{33})/2,\quad
+a_0=M_{03},\quad b_0=M_{30},\quad
+\Delta_0=g_0^2+a_0 b_0,\quad v=m_0\pm\sqrt{\Delta_0}.
+```
 The plus and minus lines of $R$ have respective representatives
 $P=(1,0,0,k_v)$ and $N=(0,1,k_{v'})$ where
 $k_v=(v-M_{00})/a_0$ and $v'$ here denotes the other index. This
 follows from symplectic orthogonality. Write
-$$
- MP=vP+bN,\quad MN=cP+vN,\quad bc=v^2-1,\qquad
- x=\sqrt{|c|}P,\quad y=\operatorname{sgn}(b)\sqrt{|b|}N .
-$$
+```math
+MP=vP+bN,\quad MN=cP+vN,\quad bc=v^2-1,\qquad
+x=\sqrt{|c|}P,\quad y=\operatorname{sgn}(b)\sqrt{|b|}N .
+```
 Then $r(t)=x\cos t+y\sin t$ goes to $r(t+\theta)$ with
 $\theta=\arccos v$. The starting phases are $0,\pi/2,-\theta/2$
 for P1, P3, C1 respectively, since $F^{-1}(-R)F=RM$. Let
 $\ell_i$ be the resulting source vectors. With dots denoting
 $e$ derivatives put
-$$
- D_i=\dot\theta_i\Omega(x_i,y_i)
- =\frac{\operatorname{sgn}(b)}{a_0}
- [2(v-m_0)\dot m_0+\dot\Delta_0].
-$$
+```math
+D_i=\dot\theta_i\Omega(x_i,y_i)
+=\frac{\operatorname{sgn}(b)}{a_0}
+[2(v-m_0)\dot m_0+\dot\Delta_0].
+```
 This uses $\Omega(P,N)=k_{v'}-k_v$. In the projected equations divided
-by $d$, the linear coefficient to first order in $e-e_*$ is diagonal
-with entries $D_i(e-e_*)$. Indeed differentiating in moving frames
+by $d$, the linear coefficient to first order in $`e-e_*`$ is diagonal
+with entries $`D_i(e-e_*)`$. Indeed differentiating in moving frames
 cancels frame derivatives since the power is scalar. At C conjugation
 by the varying $F$ has the same cancellation.
 
-In these equations the cubic at $e_*$ on $X=\sum a_i\ell_i$ is
+In these equations the cubic at $`e_*`$ on $X=\sum a_i\ell_i$ is
 $-\nabla f(a)$, where
-$$
- f=\frac1d\sum_{j=0}^{d-1}V\left(\sum a_i r_i(t_i+j\theta_i)\right)
-   =\frac2d\sum_{j=0}^{d-1}U\left(\sum a_i r_i(t_i+j\theta_i)\right).
-$$
+```math
+f=\frac1d\sum_{j=0}^{d-1}V\left(\sum a_i r_i(t_i+j\theta_i)\right)
+=\frac2d\sum_{j=0}^{d-1}U\left(\sum a_i r_i(t_i+j\theta_i)\right).
+```
 Indeed $\Omega(\ell_i,\delta S X_H)=-dH(\ell_i)$ and any cubic
 coordinate conjugacy (passing to C) adds a difference whose pairing
 vanishes since $S$ acts by $\delta$ on the lines and the change is odd.
@@ -219,8 +219,8 @@ this, on the fixed vector the pairing of the power derivative reduces
 to $d\delta v^{d-1}\Omega(\ell,\dot M\ell)$ before division by $d$,
 since both factors move along the eigenline. Derivatives of conjugacies
 drop out by the same pairing. For $b=0$ the divided result is
-$v|c|\dot b\,\Omega(P,N)$ and for $c=0$ it is
-$-v|b|\dot c\,\Omega(P,N)$, giving the claim by differentiation of
+$`v|c|\dot b\,\Omega(P,N)`$ and for $c=0$ it is
+$`-v|b|\dot c\,\Omega(P,N)`$, giving the claim by differentiation of
 $bc$. Off-diagonal entries still vanish by differentiating the invariant
 splitting and pairing against the active vectors. The averaging formula
 uses alternating signs in place of this companion rotation.
@@ -238,22 +238,22 @@ $R$-odd terms since reversal changes the signs of both phases.
 If $T$ is the symmetric four-linear form of the even part of $U$ and
 $L_i=x_i x_i^t+y_i y_i^t$, put $T[L_i,L_j]=\sum T_{abcd}(L_i)_{ab}(L_j)_{cd}$.
 Then
-$$
- A=\tfrac34 T[L_1,L_1],\quad B=3T[L_1,L_2],\quad C=\tfrac34 T[L_2,L_2].
-$$
+```math
+A=\tfrac34 T[L_1,L_1],\quad B=3T[L_1,L_2],\quad C=\tfrac34 T[L_2,L_2].
+```
 These follow from second and fourth circular moments $1/2,3/8$
 and the binomial factors. The computation uses six times this
 contraction by summing all six assignments of two slots of each
 monomial to the first matrix.
 
 Select the first index, interchanging labels if necessary. Put
-$X=s(\ell_1+k\ell_2)$ and $e=e_*+s^2 t$. Both equations divide
+$X=s(\ell_1+k\ell_2)$ and $`e=e_*+s^2 t`$. Both equations divide
 analytically by $s^3$, even in $s$, since the maps are odd and their
-linearization vanishes at $e_*$. At $s=0$ they are
-$$
- D_1 t-4A-2B k^2=0,\qquad
- k(D_2 t-2B-4Ck^2)=0.
-$$
+linearization vanishes at $`e_*`$. At $s=0$ they are
+```math
+D_1 t-4A-2B k^2=0,\qquad
+k(D_2 t-2B-4Ck^2)=0.
+```
 If $D_1\ne0$ and $2A D_2-BD_1\ne0$, the solution
 $(4A/D_1,0)$ continues analytically by the implicit function theorem.
 This is a pure-mode tangent even at an exact simultaneous resonance.
@@ -279,7 +279,7 @@ $4AC-B^2\ne0$ since the two weights cannot both be zero.
 
 **Global determinant test.** For all heights with two distinct
 elliptic indices, the coefficients $A,B,C$ of the independent circle
-average satisfy $4AC-B^2<0$, by the scan below. This assertion concerns
+average satisfy $`4AC-B^2<0`$, by the scan below. This assertion concerns
 the independent average even at relations where the actual finite
 average requires extra terms. The sign is invariant under separate
 nonzero real rescalings of the two frames. One cannot simply require
@@ -293,7 +293,7 @@ angles at that zero.
 
 **Full band.** [band.py](band.py), using the interval construction
 below, proves simultaneous bounds on $[0.4145,0.4355]$ in the order
-$\sigma<\tau$. All entries in this display are in units of $10^{-3}$.
+$`\sigma<\tau`$. All entries in this display are in units of $10^{-3}$.
 
 | $\sigma$ | $\tau$ | $A$ | $B$ | $C$ | $4AC-B^2$ |
 |---|---|---|---|---|---|
@@ -345,10 +345,10 @@ we check the selected detuning itself.
 
 When the angles sum to $\pi$, the additional terms modify only $B$.
 Writing $x,y,z,w$ for $x_1,y_1,x_2,y_2$, it becomes
-$$
- B\ \pm\ \tfrac32\left(T(x,x,z,z)+T(y,y,w,w)-T(x,x,w,w)
- -T(y,y,z,z)-4T(x,y,z,w)\right).
-$$
+```math
+B\ \pm\ \tfrac32\left(T(x,x,z,z)+T(y,y,w,w)-T(x,x,w,w)
+-T(y,y,z,z)-4T(x,y,z,w)\right).
+```
 Indeed the sum of initial phases is $0\bmod\pi$ at P and
 $-\pi/2$ at C. For the part of bidegree $(2,2)$ average first at $(t,-t)$
 and then at $(t,-\pi/2-t)$, since the only added modes are
@@ -373,21 +373,21 @@ $q>12$ wherever this relation can hold. All quartics on this circle
 therefore average as over continuous $t$, because their frequencies
 have absolute value at most 12. In particular $R$-odd terms vanish.
 With $x,y,z,w$ now in driver order one obtains
-$$
- f=A a^4+E a^3 b+B a^2b^2+C b^4,\qquad
- E=T(x,x,x,z)-3T(x,y,y,z)
-  +h_0(3T(x,x,y,w)-T(y,y,y,w)).
-$$
+```math
+f=A a^4+E a^3 b+B a^2b^2+C b^4,\qquad
+E=T(x,x,x,z)-3T(x,y,y,z)
++h_0(3T(x,x,y,w)-T(y,y,y,w)).
+```
 Indeed $\cos^3t,\cos t\sin^2t$ have third cosine coefficients
 $1/4,-1/4$ and $\cos^2t\sin t,\sin^3t$ have third sine coefficients
 $1/4,-1/4$. The other powers give the independent moments as above.
 Here $h_0=\operatorname{sgn}(4v_1^2-1)$ by the triple sine formula.
 
-Use $a=s,b=sk,e=e_*+s^2 t'$ and divide as before. Eliminating
+Use $`a=s,b=sk,e=e_*+s^2 t'`$ and divide as before. Eliminating
 $t'=(4A+3Ek+2Bk^2)/D_1$ at zero gives
-$$
- -D_1E+(4D_2A-2D_1B)k+3D_2Ek^2+(2D_2B-4D_1C)k^3=0.
-$$
+```math
+-D_1E+(4D_2A-2D_1B)k+3D_2Ek^2+(2D_2B-4D_1C)k^3=0.
+```
 On each interval box where the relation might hold, the scan
 exhibits a real bracket with strict opposite endpoint signs and
 derivative separated from zero. Since $D_1\ne0$, the implicit
@@ -404,26 +404,26 @@ puts $\Omega(x_1,y_1)$ between $-1.209863$ and $-1.209861$
 and $A$ between $0.503902$ and $0.503904$. There are no extra
 retained fourth order modes. Use moving frames in the source.
 For simultaneous activity put
-$$
- X=s(\ell_1(e)+k\ell_2(e)),\qquad e=e_*+s t.
-$$
+```math
+X=s(\ell_1(e)+k\ell_2(e)),\qquad e=e_*+s t.
+```
 The first projected equation divides by $s^3$, the second by $s^2$.
 Indeed the exact projected linear coefficient in a moving frame is
-$\Omega(x_i,y_i)\sin(d(\theta_i(e)-\theta_i(e_*)))/d$,
+$`\Omega(x_i,y_i)\sin(d(\theta_i(e)-\theta_i(e_*)))/d`$,
 with no off-diagonal terms. At zero the equations become
-$$
- \tfrac12\Omega(x_1,y_1)\ddot\theta_1 t^2-4A-2Bk^2=0,
- \qquad D_2tk=0 .
-$$
+```math
+\tfrac12\Omega(x_1,y_1)\ddot\theta_1 t^2-4A-2Bk^2=0,
+\qquad D_2tk=0 .
+```
 Either root with $k=0$ and $t\ne0$ has invertible Jacobian.
 
 For an inactive companion use the same projected first equation,
 and the companion half-shot condition divided by $s$. These equations
 are sufficient. Indeed for $X\in L$ the defect
 $\delta\mathcal P^d X-X$ is an invertible matrix times
-$\Pi\mathcal H X$ with $\Pi=(I-\delta B_*)/2$, by taking differences
+$\Pi\mathcal H X$ with $`\Pi=(I-\delta B_*)/2`$, by taking differences
 in $\mathcal H^{-1}$ between $\mathcal H X$ and
-$\delta B_*\mathcal H X$, then applying $\delta\mathcal P^d$,
+$`\delta B_*\mathcal H X`$, then applying $\delta\mathcal P^d$,
 using (14) and oddness. The matrix at zero is, up to sign,
 $2\delta S(D\mathcal H)^{-1}$. On the selected forbidden line
 its image pairs nontrivially with $\ell_1$ because $D\mathcal H$
@@ -436,33 +436,33 @@ of the quartic to the selected line is needed, and conjugacy corrections
 pair to zero on it. Analytic implicit continuation again applies.
 
 At event 19 let $U_0$ be the source linear return. There is a
-double elliptic index $v_*$ and $S_0=(U_0+U_0^{-1})/2$ has one
+double elliptic index $`v_*`$ and $S_0=(U_0+U_0^{-1})/2$ has one
 nontrivial Jordan block on each sign subspace of the reverser by the
 permanent nonzero off-diagonals. We explain why the linear half shot
-has determinant with a simple zero in $e$ for **any** resonant $v_*$.
-Use analytic matrix functions near $v_*$, defined by convergent
+has determinant with a simple zero in $e$ for **any** resonant $`v_*`$.
+Use analytic matrix functions near $`v_*`$, defined by convergent
 Taylor series (one can scale Jordan bases so that the nilpotent
 parts are arbitrarily small). Put
-$$
- \Theta=\arccos S_0,\quad J_0=(U_0-S_0)(\sin\Theta)^{-1},
- \quad L(t)=\cos(t\Theta)+J_0\sin(t\Theta).
-$$
+```math
+\Theta=\arccos S_0,\quad J_0=(U_0-S_0)(\sin\Theta)^{-1},
+\quad L(t)=\cos(t\Theta)+J_0\sin(t\Theta).
+```
 These vary analytically with $e$, $J_0^2=-I$, and $L(1)=U_0$.
 The source reverser commutes with $S_0$ and negates $J_0$ by
 conjugation. Thus $(D\mathcal H)L(-d/2)$ intertwines the reversers
 by (14). Projecting the half shot in this identification reduces
 its linear part on the fixed subspace to
 $J_0\sin(d\Theta/2)$ for odd $q$, and $\cos(d\Theta/2)$ for even $q$.
-The scalar function of the index has a simple zero at $v_*$ by
-primitivity and $-1<v_*<1$. Factoring out $S_0-v_*I$ leaves an
+The scalar function of the index has a simple zero at $`v_*`$ by
+primitivity and $`-1<v_*<1`$. Factoring out $`S_0-v_*I`$ leaves an
 analytic invertible factor. The determinant of the latter subtraction
-on the fixed subspace is $(m_0-v_*)^2-\Delta_0$, with simple zero
+on the fixed subspace is $`(m_0-v_*)^2-\Delta_0`$, with simple zero
 by the event theorem. The rank there is one. In source coordinates
 $x+kz$ with $x$ spanning the kernel, division of the nonlinear
 half shot at $s(x+kz)$ by $s$ therefore gives an invertible
 Jacobian in $(k,e)$ at zero (differentiate the two-column determinant).
 This gives the desired analytic germ. Its tangent lies on the true
-elliptic plane $\ker(S_0-v_*I)$ where the ordinary rotation formulas
+elliptic plane $`\ker(S_0-v_*I)`$ where the ordinary rotation formulas
 still hold, since $J_0$ interchanges the two eigenlines and squares
 to $-I$. Symplectic nondegeneracy of that plane is unnecessary.
 
@@ -475,7 +475,7 @@ higher-order calculation, including why there is no unaccounted free
 resonant component.
 
 In this section let $v=\sigma$, $w=\tau$, $\theta=\arccos v$,
-$\psi=\arccos w$, $P=(1,0,0,k)$, $k=2e_*$,
+$\psi=\arccos w$, $P=(1,0,0,k)$, $`k=2e_*`$,
 $Q_1=(M-vI)P/\sin\theta$. By [events.py](events.py) we have $q>12$
 if resonant, and $w\ne\cos(j\theta)$ for $1\le j\le5$.
 The ordinary active case has $s_1\ne0$, and there is no extra retained
@@ -483,12 +483,12 @@ fourth-degree harmonic here (the scan excludes the other relations
 on this event box, or check the same polynomial tests directly).
 In both active and inactive cases the P1 branch has an analytic odd
 input parametrized by $s$ with linear term $sP$ and even parameter
-$e=e_*+s^2\alpha+O(s^4)$. Indeed this holds by uniqueness in the
+$`e=e_*+s^2\alpha+O(s^4)`$. Indeed this holds by uniqueness in the
 respective implicit equations. We may also take the first coordinate
 of the input as $s$. By the power projection on the selected line,
-$$
- \alpha=4A/(D_1 |c|).
-$$
+```math
+\alpha=4A/(D_1 |c|).
+```
 The factor $|c|$ corrects for the use of $P$ instead of $x$.
 For an inactive companion the same formula follows by pairing the
 return equation with $P$ since the unknown cubic correction maps under
@@ -498,11 +498,11 @@ At the successive P hits write the section inputs as
 $s R_j+s^3 Z_j+O(s^5)$, $R_j=P\cos j\theta+Q_1\sin j\theta$.
 They are $q$-periodic in $j$ and satisfy the exact restriction
 $X_{j+d}=\delta X_j$ and reversal $X_{-j}=RX_j$. At cubic order
-$$
- Z_{j+1}-M Z_j=G(R_j),\qquad
- G(r)=\alpha\dot M r+M X_V(r)
-$$
-at $e_*$. The right side has only frequencies $\pm1,\pm3$ in
+```math
+Z_{j+1}-M Z_j=G(R_j),\qquad
+G(r)=\alpha\dot M r+M X_V(r)
+```
+at $`e_*`$. The right side has only frequencies $\pm1,\pm3$ in
 the variable $j\theta$. By finite Fourier decomposition every
 remaining component of $Z$ is a homogeneous solution, necessarily
 in the companion plane. A component there requires $d\psi$ compatible
@@ -518,9 +518,9 @@ The right side comprises $DG(R_j)Z_j$ and terms of odd degree at most
 five in $R_j$ (height corrections included). Apart from the term
 in $\beta$, the only frequencies are $\pm1,\pm3,\pm5$, so their
 pairings sum to zero. Divided by $q$, the coefficient of $\beta$ is
-$$
- \alpha D_2-2B/|c|.
-$$
+```math
+\alpha D_2-2B/|c|.
+```
 Indeed the linear part is the paired derivative of $M^q$ divided by
 $q$, and the cubic part is the negative second derivative of the
 averaged quartic along $x_2$ at $P$. The averages over $d$ and $q$
@@ -532,10 +532,10 @@ For reproducibility let $g,h$ be the cosine and sine coefficients
 of $G(P\cos t+Q_1\sin t)$ at frequency $j=1$ or $3$. The cosine
 coefficient of $Z$ contributes to $Z_0$ through the functional
 $L_0(z)=z_3-k z_0$ by
-$$
- \frac{L_0\{M^{-1}(g\cos j\theta-h\sin j\theta)-g\}}
- {2(w-\cos j\theta)}.
-$$
+```math
+\frac{L_0\{M^{-1}(g\cos j\theta-h\sin j\theta)-g\}}
+{2(w-\cos j\theta)}.
+```
 Indeed eliminate the sine coefficient from the two shift equations
 to obtain the operator $M^2-2\cos(j\theta)M+I$, and multiply by
 $M^{-1}$ before applying $L_0$, which kills the selected plane.
@@ -547,14 +547,14 @@ in the loop include a factor four compensated in the denominator.
 At P1, $B=(s,0)$, $a=z$, $v_{\rm longitudinal}= -iL/z$. The
 momentum formula in axis §2 shows that $\dot y$ is a positive factor
 times
-$$
- Y_2-2er s+L s/z^2
-$$
+```math
+Y_2-2er s+L s/z^2
+```
 where $Y_2$ here means the second component of the pair $Y$. Its
 linear term vanishes and its cubic coefficient is
-$$
- L_0(Z_0)+k-2e_*(1+d(P))-2\alpha
-$$
+```math
+L_0(Z_0)+k-2e_*(1+d(P))-2\alpha
+```
 with $d(P)$ the quadratic expression of the moving chart at $\phi=0$.
 [events.py](events.py) gives respectively
 $-0.873510\le\alpha\le-0.873508$,
@@ -581,9 +581,9 @@ Thus the clearance and geometry arguments there apply.
 
 For the mixed case use the driver order above, with the certified
 ratio $k$. At P the tangent curve is
-$$
- X(t)=x\cos t+y\sin t+k(z\cos 3t+h_0 w\sin 3t).
-$$
+```math
+X(t)=x\cos t+y\sin t+k(z\cos 3t+h_0 w\sin 3t).
+```
 A P return increments $t$ by $\theta_1$. At P1 or P3 the applicable
 $t$ is $0$ or $\pi/2$ modulo $\pi$. Indeed at C the corresponding
 phase variable is $s'=t+\theta_1/2$ and every half transfer advances
@@ -596,20 +596,20 @@ it is component 2 plus $2e$ times component 1. These are precisely
 the linear terms from axis §8 in dimensionless units.
 
 For a mode with frame $x,y$ and angle $\theta$ put
-$$
- p=F(x\cos(\theta/2)-y\sin(\theta/2)),\qquad
- r=F(x\sin(\theta/2)+y\cos(\theta/2)).
-$$
+```math
+p=F(x\cos(\theta/2)-y\sin(\theta/2)),\qquad
+r=F(x\sin(\theta/2)+y\cos(\theta/2)).
+```
 They lie on the C1 and C3 lines respectively by reversal. Use subscripts
 for the two modes and square brackets for zero-based coordinates.
 Put $\rho=\operatorname{sgn}(2v_1-1)$, the sign of
 $\cos(3\theta_1/2)$, so that
 $3\theta_1=h_0\theta_2+2\pi j$ has $(-1)^j=\rho$.
 At C the two horizontal components of the tangent in order 1,0 are
-$$
- (P'+U'(4\cos^2s'-3))\cos s',\qquad
- (Q'+V'(4\cos^2s'-1))\sin s',
-$$
+```math
+(P'+U'(4\cos^2s'-3))\cos s',\qquad
+(Q'+V'(4\cos^2s'-1))\sin s',
+```
 where
 $P'=p_1[1], Q'=r_1[0], U'=k\rho p_2[1], V'=kh_0\rho r_2[0]$.
 The certificate checks $P'+U'\ne0$, $Q'-V'\ne0$ and either a
@@ -629,19 +629,19 @@ sufficiently small nonzero amplitudes. A collision would require
 $a=B=0$ and hence be a C hit, so the orbits are collision-free.
 Closure in the quotient gives physical closure, since the phase
 quotient agrees with the physical state space away from collision.
-No earlier return $j$, $0<j<q$, can identify the starting input,
+No earlier return $j$, $`0<j<q`$, can identify the starting input,
 because the leading vector has a nonzero component of exact order
 $q$ in a direct invariant plane. This includes the mixed case by the
 driver argument and event 19 by its true eigenplane. The section
 windows exclude every other possibility for a shorter period.
 The two endpoints are separated by half the least period for odd
 $q$ and a quarter for even $q$ by reversal and preservation of $r$.
-The time integrals give convergence to $qT(h_*)$ and the positions
+The time integrals give convergence to $`qT(h_*)`$ and the positions
 converge in normalized physical time by axis §7.
 
 To check nonplanarity, scale physical horizontal positions by $1/s$.
-The limiting P positions are at height $h_*$ with horizontal vectors
-$2h_*\operatorname{pr}_B X(t)$ in the mixed case, with phases on
+The limiting P positions are at height $`h_*`$ with horizontal vectors
+$`2h_*\operatorname{pr}_B X(t)`$ in the mixed case, with phases on
 a translated $q$-grid. These vectors are not collinear. Indeed an
 affine relation would give a trigonometric polynomial of degree at
 most three with more than six zeros. Its first harmonic coefficients
@@ -658,7 +658,7 @@ shrinking amplitudes the trace has both reflections, hence their
 product. The limiting rescaled trace would be invariant under the
 horizontal half turn by compactness and uniform convergence on each
 regularized transfer as in axis §8. On an open height interval just
-below $h_*$ this trace is a finite union of analytic graphs of horizontal
+below $`h_*`$ this trace is a finite union of analytic graphs of horizontal
 first variations over vertical height, from the two sides of each P
 hit. The negative of any descending graph must agree identically with
 one of the graphs on this interval (zeros of nonidentical analytic
@@ -666,10 +666,10 @@ functions are isolated). Use signed physical time from the corresponding
 vertical apex. Height there is even and strictly monotone on each
 side, so the agreement is either at equal times or at opposite times.
 These horizontal variations solve the linearized Hill equations
-$$
- \ddot x=2\dot y+(3-z^{-3})x,\qquad
- \ddot y=-2\dot x-z^{-3}y
-$$
+```math
+\ddot x=2\dot y+(3-z^{-3})x,\qquad
+\ddot y=-2\dot x-z^{-3}y
+```
 on the vertical arc. Time shifts from varying parameters contribute
 nothing to them since the base horizontal motion is identically
 zero. Agreement at opposite times would force both velocities to
@@ -692,9 +692,9 @@ as lemmas. Specifically we use the event table's arc and sign
 information, simple zeros, bracket endpoints, and the nonexistence of
 other heights with an index in $(-1,1)$. Thus the coverage needed for
 two real indices in $[-1,1]$ with one in the interior is contained in
-$$
- 0<e\le 47/100,\qquad 1057/1000\le e\le1071/1000.
-$$
+```math
+0<e\le 47/100,\qquad 1057/1000\le e\le1071/1000.
+```
 This follows by squaring the endpoint inequalities at events 4,
 18 and 19 using $2e^2=h^3$. Other heights with a resonant index
 and a hyperbolic companion need only the nonstationary inactive
@@ -725,30 +725,30 @@ On the first part of the quarter turn use $u=\sin\phi$ from 0 to
 $4/5$, on the second $u=\cos\phi$ from $3/5$ to 0. Subdivide and use
 $t\in[0,1]$ increasing, $u$ affine with absolute slope $l$.
 Write $f=1-u^2$, $w=m^2$ (so $w=f$ on the first part and $u^2$
-on the second), $D^2=1+e^2(w+w^2)$, $Q_*=fD^2$,
+on the second), $D^2=1+e^2(w+w^2)$, $`Q_*=fD^2`$,
 $G=1+2e^2 w^3$. Then
-$$
- d\phi/dt=l/\sqrt{Q_*},\qquad mn/D=uf/\sqrt{Q_*}.
-$$
-The polynomial matrix numerator $H$ in $\Psi'=H\Psi/\sqrt{Q_*}$
+```math
+d\phi/dt=l/\sqrt{Q_*},\qquad mn/D=uf/\sqrt{Q_*}.
+```
+The polynomial matrix numerator $H$ in $`\Psi'=H\Psi/\sqrt{Q_*}`$
 is axis (5)'s numerator times $l$. On the disk $|t|\le3$,
 the sampler checks by sums of absolute coefficients times powers of 3
 that $|u|\le2$, $|w|,|1-w|,|f|\le4$ and
-$\Re D^2,\Re G\ge1/4$, $\Re Q_*\ge1/8$. It also checks
-$\|H\|_\infty^2\le4\inf\Re Q_*$ by the row sums and the constant
+$\Re D^2,\Re G\ge1/4$, $`\Re Q_*\ge1/8`$. It also checks
+$`\|H\|_\infty^2\le4\inf\Re Q_*`$ by the row sums and the constant
 term minus the absolute variation. Failure causes bisection.
 
-With $C=\Psi/\sqrt{Q_*}$ the two recurrences are coefficient matching
-in $\Psi'=HC$, $Q_* C'=H\Psi-Q_*'C/2$. Store through degree
+With $`C=\Psi/\sqrt{Q_*}`$ the two recurrences are coefficient matching
+in $\Psi'=HC$, $`Q_* C'=H\Psi-Q_*'C/2`$. Store through degree
 124 and use Horner evaluation. At each point in $[0,1]$ and at the end,
 the Taylor tail in each entry is bounded by
-$729 b_* 3^{-124}$ where $b_*$ bounds each initial entry on this step.
+$`729 b_* 3^{-124}`$ where $`b_*`$ bounds each initial entry on this step.
 Indeed radial integration on the disk gives entry bound
-$\exp(6)b_*<405 b_*$ by Gronwall column by column. Sum Cauchy's
+$`\exp(6)b_*<405 b_*`$ by Gronwall column by column. Sum Cauchy's
 bounds for the remaining terms. This reproduces the base transfer
 proof with the additional interior evaluations.
 
-We integrate every coefficient of $H_4(\phi,\Psi\xi)\,d\phi/dt$.
+We integrate every coefficient of $`H_4(\phi,\Psi\xi)\,d\phi/dt`$.
 The implementation uses real polynomial extensions of the formulas
 (no complex conjugation of the independent variable). The two-index
 and four-index arrays give ordinary monomial coefficients in
@@ -756,17 +756,17 @@ nondecreasing index order. In [extra.hpp](extra.hpp), `wd` is
 $wd$, `s` is $wd+Q$ with $Q=|B|^2$, and `mn` stands for $mn/D$.
 The three products added are exactly the terms involving $L$,
 the square in $s$, and the $X^2$ term, with common scalar
-$l/(2\sqrt{Q_*})$ times the quadrature weight.
+$`l/(2\sqrt{Q_*})`$ times the quadrature weight.
 
 Here is an explicit bound on the disk. In a scalar majorant replace
 each transverse linear form by 1, using absolute operations on products
 before expanding. Thus $Q,|Y|^2,L$ cost at most 2 each. With
 $|e|\le1.1$ we can bound $k$ by 62,
-$d$ by $4(2+124+12\cdot1.21\cdot16+4\cdot1.1\cdot4\cdot2)<2048$,
+$d$ by $`4(2+124+12\cdot1.21\cdot16+4\cdot1.1\cdot4\cdot2)<2048`$,
 $wd+Q$ by 8194 and $mn/D$ by 24. Substitution in $2D H_4$
-and multiplication by $l/(2\sqrt{Q_*})$ costs less than $2^{32}$.
+and multiplication by $`l/(2\sqrt{Q_*})`$ costs less than $2^{32}$.
 Each quartic coefficient is consequently bounded by
-$2^{32}\cdot24(405 b_*)^4\le 2^{75} b_*^4$, since there are at most
+$`2^{32}\cdot24(405 b_*)^4\le 2^{75} b_*^4`$, since there are at most
 24 assignments of the indices to four linear forms.
 
 [quadrature.py](quadrature.py) takes 68 distinct dyadic nodes in
@@ -779,17 +779,17 @@ is at least $2^{68}$. The Cauchy interpolation formula, obtained by
 integrating $g(z)P(t)/((z-t)P(z))$ around this circle and taking
 residues, bounds the interpolation error by the disk bound times
 $(3/2)2^{6-204}$. The same bound applies after integration over unit
-length. We therefore add $2^{82-204} b_*^4$ rounded up per coefficient
+length. We therefore add $`2^{82-204} b_*^4`$ rounded up per coefficient
 and step, as in the last lines of `add_step`.
 
 ### Enclosure over parameter intervals
 
 [schedule.py](schedule.py) uses the following intervals in $e$,
 with affine parameter $x\in[-1,1]$ from left to right.
-$$
- [-1,1]/16,\ [1,3]/16,\ [3,5]/16,\ [5,7]/16,\ [7,8]/16,
- \ [1.05,1.075].
-$$
+```math
+[-1,1]/16,\ [1,3]/16,\ [3,5]/16,\ [5,7]/16,\ [7,8]/16,
+\ [1.05,1.075].
+```
 On the last interval we make the fixed symplectic substitution
 $(X,W,Y_1,Y_2)\mapsto(X,W,Y_1-W,Y_2-X)$ at P to improve conditioning.
 It commutes with $R$. Thus $F$ is right multiplied by this substitution,
@@ -808,13 +808,13 @@ The solutions and integrals are holomorphic by the uniform iterated
 integral expansion of the linear system and compactness. For
 $E\ge|e|$, $d_0\le|D|$, integration of the row sums bounds each
 entry before substitution by
-$$
- \exp\left[\frac{\pi}{2d_0}(1+E+\tfrac{35}{8}E^2)\right]
-$$
+```math
+\exp\left[\frac{\pi}{2d_0}(1+E+\tfrac{35}{8}E^2)\right]
+```
 using the means of $m^2,m^4$. This is less than 42 on the first
 disk and less than $3\cdot10^5$ on all disks, with at most a
 further factor 2 from the shear. For the scalar majorant above
-with $|m|,|n|\le1$, $1/|D|<1.2$, $1/|G|<1.4$, use
+with $|m|,|n|\le1$, $`1/|D|<1.2`$, $`1/|G|<1.4`$, use
 $|d|\le1.4(2+2(1+4E^2)+12E^2+8E)$, at most 15 on the first
 and 56 on all disks. The scalar majorant for $H_4$ itself is below
 $10^3$ and $10^5$ respectively by substitution. Multiplying by
@@ -829,19 +829,19 @@ node polynomial on $[-1,1]$ by 8192 cells. Pairing opposite-order
 nodes $u,v$ gives $|uv|+6|u+v|\le1$ by direct check. Thus the
 polynomial has modulus at least $35^{26}$ on $|x|=6$.
 The Lagrange polynomial coefficients are enclosed by multiplication
-and synthetic division. For disk bound $M_*$ the contour formula
+and synthetic division. For disk bound $`M_*`$ the contour formula
 above gives uniform error at most
-$2 M_* (64/2^{52})/35^{26}$, and the derivative error is bounded
+$`2 M_* (64/2^{52})/35^{26}`$, and the derivative error is bounded
 by this times $52^2+1$ by Markov's polynomial inequality on the
 node polynomial and differentiation of the Cauchy kernel. Derivatives
 in $e$ divide by the slab half-width.
 
 On slab zero we instead enclose the interpolation error on
-$|x|\le3/2$ by $\eta=2 M_* ((13/4)/35)^{26}$ using the same pairs.
+$|x|\le3/2$ by $`\eta=2 M_* ((13/4)/35)^{26}`$ using the same pairs.
 The Taylor coefficient errors are bounded by
 $\eta(3/2)^{-j}$. The tail from degree 52 is folded into that slot
 with bound $6\eta(3/2)^{-52}$, sufficient also for evaluation of
-the derivative on $[-1,1]$ since $\sum_{r\ge0}(1+r/52)(2/3)^r<6$.
+the derivative on $[-1,1]$ since $`\sum_{r\ge0}(1+r/52)(2/3)^r<6`$.
 For products at a fixed $x$ the folded coefficient can be chosen to
 give the exact value there. Lower coefficients still enclose their
 actual Taylor values, permitting removal of proven zero terms.
@@ -878,7 +878,7 @@ be split and both children proved, with a hard assertion on the depth.
 No box is discarded for a small divisor.
 
 * On every accepted box, including possible relations, the scan
-  proves $4AC-B^2<0$ for the independent average wherever the
+  proves $`4AC-B^2<0`$ for the independent average wherever the
   two indices are elliptic. There are 614 terminal boxes across
   the six slabs. The separate
   event checks handle the stationary and boundary cases.

@@ -15,9 +15,9 @@ The main idea is to examine the two subsequences of Staller’s selections separ
 ## 1. A length bound with an equality obstruction
 
 Write $C=(v+1)/2$. Call a list of points fresh if each has a line through it avoiding all earlier points. Such a line witnesses that step. The dual definition applies to a list of lines. The first $r$ points meet at least
-$$
- r(q+1)-\binom r2
-$$
+```math
+r(q+1)-\binom r2
+```
 lines, by counting at most $i-1$ old lines at point $i$. Equality means no three of the $r$ points are collinear. At $r=q$ this bound is $v-C+q$, and each further point meets at least one new line. Thus if $s\ge q$ points form a fresh list and $y$ lines avoid them, then $s+y\le C$ (also for any subset of the avoiding lines). In particular every fresh list has length at most $C$.
 
 **Lemma.** For $q\ge4$ no fresh list has length $C$.
@@ -29,22 +29,22 @@ Recall the elementary tangent count for any such $(q+1)$-arc $K$. Each point of 
 ## 2. Steering the game
 
 Let $S,T$ be selected points and lines, and $X,Y$ undominated points and lines. Use lower case for their cardinalities. Each selection is new. As soon as
-$$
- s+t+x+y\le v
-$$
+```math
+s+t+x+y\le v
+```
 Dominator finishes arbitrarily, since each turn removes at least one vertex. Until then we seek only indications forcing gain at least two. In such play both lists of selections are fresh, since each selection must newly dominate an opposite vertex. Put
-$$
- P=x+t,\qquad L=y+s.
-$$
+```math
+P=x+t,\qquad L=y+s.
+```
 While $s+t+x+y>v$ (over budget), $P+L\ge 2C$. If $P>C$, Dominator can use the point side as described below. If $L>C$, the dual option is available. When both are strict, either side works. If neither is strict, we have a **tie** $P=L=C$ and need only one more gain of at least two. Dominator can find an indication forcing gain at least two by checking the gains of all replies on the prescribed side. At order three the special choice in Section 3 takes priority when applicable.
 
 **Reserves.** Throughout this play before and up to the first tie or budget stop,
-$$
- v-x-s-t\ge0,\qquad v-y-s-t\ge0.
-$$
-To prove the first, the quantity is zero before the first line selection. At that selection it increases by the number of newly dominated points minus one, at least $\max(0,q-s)$ because at most $s$ points were already dominated and the gain is at least two. Further line selections never decrease it. A point selection decreases it only if the point was already dominated, in which case a line was indicated. Our strict rule then required $L>C$, hence $s<q$ by Section 1. Such decreases number at most $\max(0,q-s_0)$ where $s_0$ was the point count at the first line selection. This proves the claim and its dual. In particular, $X$ and $Y$ are both nonempty while over budget. For instance if $Y$ were empty, the first inequality would already give $s+t+x+y\le v$.
+```math
+v-x-s-t\ge0,\qquad v-y-s-t\ge0.
+```
+To prove the first, the quantity is zero before the first line selection. At that selection it increases by the number of newly dominated points minus one, at least $\max(0,q-s)$ because at most $s$ points were already dominated and the gain is at least two. Further line selections never decrease it. A point selection decreases it only if the point was already dominated, in which case a line was indicated. Our strict rule then required $L>C$, hence $`s<q`$ by Section 1. Such decreases number at most $\max(0,q-s_0)$ where $s_0$ was the point count at the first line selection. This proves the claim and its dual. In particular, $X$ and $Y$ are both nonempty while over budget. For instance if $Y$ were empty, the first inequality would already give $s+t+x+y\le v$.
 
-**Strict step.** Suppose $P>C$. Then $t<q$ by Section 1. Take a line $m\in Y$. It contains at least $q+1-t$ points of $X$ since it contains no selected point and each selected line meets it only once. For any of these points a gain-one reply must be an already dominated line meeting $X$ only in that point. Indeed selecting the point itself would also dominate $m$. If all admit such replies, append $q-t$ corresponding distinct lines to the line selections. They are fresh, witnessed by the respective points, and together cover only $q-t$ points of $X$. The length-$q$ bound gives $q+x-(q-t)\le C$, a contradiction. Thus some point forces gain at least two. This also justifies the dual rule. The reserve argument and this step apply inductively from the empty position.
+**Strict step.** Suppose $P>C$. Then $`t<q`$ by Section 1. Take a line $m\in Y$. It contains at least $q+1-t$ points of $X$ since it contains no selected point and each selected line meets it only once. For any of these points a gain-one reply must be an already dominated line meeting $X$ only in that point. Indeed selecting the point itself would also dominate $m$. If all admit such replies, append $q-t$ corresponding distinct lines to the line selections. They are fresh, witnessed by the respective points, and together cover only $q-t$ points of $X$. The length-$q$ bound gives $q+x-(q-t)\le C$, a contradiction. Thus some point forces gain at least two. This also justifies the dual rule. The reserve argument and this step apply inductively from the empty position.
 
 **Tie.** At least one of $s,t$ is at most $q$. Otherwise just before the last selection both were already at least $q$, making either strict rule impossible. Suppose $t\le q$. Every $m\in Y$ contains a point of $X$. If all line indications have gain-one replies, these must be points each incident to just its indicated line of $Y$. Appending them to the point list gives a fresh list of length $s+y=C$. For $q\ge4$ the lemma forbids this. The other orientation is dual. This completes the strategy at all orders at least four.
 
@@ -52,7 +52,7 @@ To prove the first, the quantity is zero before the first line selection. At tha
 
 Here $v=13$, $C=7$. Call a tie stalled if no indication forces gain at least two. We first characterize the necessary geometry of such a tie, then specify the choice which prevents it. Work in the orientation $s\ge t$, so $t\le3$.
 
-**First, $y>t$.** This is immediate if $s<3$, since $y=7-s$. Otherwise equality $y+s=7$ in Section 1 shows that the first three selected points form a triangle. Every later selected point meets just one line avoiding earlier points, and all lines avoiding the final point list are in $Y$. Thus each line in $T$ meets $S$. Moreover each point selection after the third must itself be undominated at selection, since at most one of its incident lines can be newly dominated.
+**First, $y>t$.** This is immediate if $`s<3`$, since $y=7-s$. Otherwise equality $y+s=7$ in Section 1 shows that the first three selected points form a triangle. Every later selected point meets just one line avoiding earlier points, and all lines avoiding the final point list are in $Y$. Thus each line in $T$ meets $S$. Moreover each point selection after the third must itself be undominated at selection, since at most one of its incident lines can be newly dominated.
 
 At the prefix ending with the third point selection let $t_0$ lines have been selected. The number of dominated unselected points is at least $2t_0$. For $t_0=1$ the line contains at most two of the triangle points. For $t_0=2,3$ the lines cover at least $7,9$ points respectively, of which at most three are selected. The case zero is immediate. Each subsequent line selection meets an already selected point, since it meets final $S$ and its points become dominated as soon as the line is selected, precluding their later selection by the preceding paragraph. Thus the line is already dominated and must newly dominate at least two points. Later point selections do not decrease the count of dominated unselected points. Hence $v-x-s\ge2t$, giving $y-1=v-x-s-t\ge t$.
 

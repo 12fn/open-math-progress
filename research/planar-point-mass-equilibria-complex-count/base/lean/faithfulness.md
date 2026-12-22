@@ -26,11 +26,11 @@ The exponent sets are formal supports. For example, a constant in a difference e
 ## Normalization
 
 `mv S` is the real number
-$$
- \sum_{T\subseteq J}(-1)^{|J|-|T|}\,\operatorname{vol}
- \left(\sum_{j\in T}\operatorname{conv}(S_j)\right),
- \qquad J=\mathrm{Axes}\ I.
-$$
+```math
+\sum_{T\subseteq J}(-1)^{|J|-|T|}\,\operatorname{vol}
+\left(\sum_{j\in T}\operatorname{conv}(S_j)\right),
+\qquad J=\mathrm{Axes}\ I.
+```
 Mathlib's `Pointwise` scope makes addition of sets Minkowski addition, with the singleton zero as the empty sum. The measure `volume` on the function type is product Lebesgue measure. The code uses `volume.real`, the real value of the measure, on compact sets of finite volume. See `lift_cp`, `proj_cp` and the explicit use of `Real.volume_Icc_pi`. There is no division by $(3n)!$. The alternating sum is the usual polarization definition of BKK mixed volume. Equivalence to the square-free coefficient convention follows by cancellation of monomials missing any variable in the homogeneous volume polynomial, as explained in [the paper proof](../proof.md). Lean uses polarization directly.
 
 ## Proof dependencies

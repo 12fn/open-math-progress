@@ -20,9 +20,9 @@ A matrix is *totally nonnegative* (TN) if all its minors are nonnegative. A TN m
 
 **Criterion.** Let s⁵ + as⁴ + bs³ + cs² + ds + e be stable with positive coefficients. Its leading 4 × 4 block is outside the Hadamard core exactly when
 
-$$
+```math
 (ab-c)(cd-be)<a^2d^2 .
-$$
+```
 
 **Smallest case.** No such failure happens for degree four or less, and no TN matrix of order two is outside the core. In every degree from five on there are examples.
 

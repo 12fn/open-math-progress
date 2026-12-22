@@ -11,21 +11,21 @@ the **set of values already in the output** at every prefix.
 Fix a positive integer $m$. For every finite word $w$ over a totally ordered
 alphabet, $s_m(w)$ is weakly increasing if and only if $w$ avoids both
 
-$$
+```math
 231 \qquad\text{and}\qquad 2^{m+1}1 .
-$$
+```
 
 Occurrences are subsequences, with arbitrary gaps and all indicated equalities.
 A $231$ is a choice of positions with values $a,c,b$ in that order and
-$b<a<c$. The other pattern is $m+1$ occurrences of one value $a$, followed
-by a value $b<a$. The exponent denotes repetition. The theorem includes the
+$`b<a<c`$. The other pattern is $m+1$ occurrences of one value $a$, followed
+by a value $`b<a`$. The exponent denotes repetition. The theorem includes the
 empty word.
 
 ## The machine
 
 We use [Definition 2.1, p. 3](https://arxiv.org/pdf/2609.05681v1#page=3).
 Read stacks from top to bottom. For a pending input letter $x$, pop the top
-$y$ to the output and retry the same $x$ if either $y<x$, or $y=x$ and
+$y$ to the output and retry the same $x$ if either $`y<x`$, or $y=x$ and
 the equal run at the top has length $m$. Otherwise push $x$ and advance,
 also pushing if the stack is empty. After the last input, append the stack
 in top-to-bottom order to the output.
@@ -43,14 +43,14 @@ only transfers an occurrence.
 
 For a prefix $p$, let $O(p)$ be the output after pushing its last letter,
 before any drain or inspection of the next letter, and $S(p)$ the stack
-then. Both are empty for $p$ empty. Write $\#_a(p)$ for the number of
+then. Both are empty for $p$ empty. Write $`\#_a(p)`$ for the number of
 occurrences of $a$ in $p$.
 
 **Prefix lemma.** A value $a$ occurs in $O(p)$ if and only if at least
 one of the following holds.
 
 1. Some occurrence of $a$ in $p$ precedes a strictly larger value $c$ in $p$.
-2. $\#_a(p)>m$.
+2. $`\#_a(p)>m`$.
 
 For necessity, consider a pop of $a$ during the scan of $p$. A strictly
 larger trigger gives the first condition. An equal trigger finds $m$ older
@@ -69,9 +69,9 @@ Write $O=O(p)$ and split $S(p)=LR$ where $L$ consists of exactly the entries
 popped while processing a new $x$. The rest is $R$. Draining at the two
 successive prefixes gives
 
-$$
+```math
 s_m(p)=OLR,\qquad s_m(px)=OLxR .
-$$
+```
 
 Every letter of $L$ is at most $x$ by the pop rule. Every letter of $R$ is
 at least $x$ by the push rule. All old letters keep their relative order.
@@ -94,8 +94,8 @@ $M$. The theorem is equivalent to the following recursion, starting with
 the empty word sortable.
 
 - Both $p$ and $q$ must be one-pass sortable.
-- If $q$ is nonempty, then $\#_M(p)+1\le m$.
-- For every $a$ in $p$ with $a<M$ and every $b$ in $q$, one must have $a\le b$.
+- If $q$ is nonempty, then $`\#_M(p)+1\le m`$.
+- For every $a$ in $p$ with $`a<M`$ and every $b$ in $q$, one must have $a\le b$.
 
 Indeed, occurrences internal to the two pieces persist. An excess of
 maxima before a nonempty $q$ gives the repeated pattern, and $a>b$ in the
@@ -108,10 +108,10 @@ This proves the recursion in both directions.
 
 To recover the paper's blocks, group consecutive maxima as
 
-$$
+```math
 w=G_0M^{c_1}G_1\cdots M^{c_\ell}G_\ell,\qquad
 C_i=\sum_{j=1}^i c_j,\qquad C_0=0 .
-$$
+```
 
 Each $c_i>0$, all letters of the gaps are below $M$, and only the outer
 gaps can be empty. Apply the last-maximum recursion repeatedly to the

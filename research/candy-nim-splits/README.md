@@ -8,10 +8,14 @@
 
 **Source.** N. Mani, R. Nelakanti, S. Rubinstein-Salzedo, A. Tholen, "P play in Candy Nim", *Games of No Chance 6*, MSRI Publications 71 (2025), [Question 10.2, p. 430](https://library.slmath.org/books/Book71/files/GONC6-17.pdf#page=26).
 
-> Suppose $G=[a,b,c]$ with $a<b<c$. Then for some $j>1$, do there exist $a_1,\ldots,a_j$ with
-> $$a=a_1+\cdots+a_j=a_1\oplus\cdots\oplus a_j$$
+> Suppose $G=[a,b,c]$ with $`a<b<c`$. Then for some $j>1$, do there exist $a_1,\ldots,a_j$ with
+> ```math
+> a=a_1+\cdots+a_j=a_1\oplus\cdots\oplus a_j
+> ```
 > such that the game
-> $$H=[a_1,a_2,\ldots,a_j,b,c]$$
+> ```math
+> H=[a_1,a_2,\ldots,a_j,b,c]
+> ```
 > satisfies $V(H)\ge V(G)$?
 
 ## Exact statement

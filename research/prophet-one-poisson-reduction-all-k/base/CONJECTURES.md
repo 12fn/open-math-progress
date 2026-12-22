@@ -4,7 +4,7 @@
 
 * Increasing order is worst for every capacity. At a price-cell vertex for interior probabilities, lower positive prices are ties at strictly increasing indices in backward time. See [§2](proof.md).
 * A single limiting rare offer suffices. The first-success comparison pays for every deficit simultaneously. See §3 and the [Lean checks](lean/README.md).
-* A finite count with $s<k$ sure successes can preserve its capped law with at most $k-s$ distinct interior probabilities, since the first nonzero coefficient fixes $s$. The compact closure and uniform shortening are in §§5–7.
+* A finite count with $`s<k`$ sure successes can preserve its capped law with at most $k-s$ distinct interior probabilities, since the first nonzero coefficient fixes $s$. The compact closure and uniform shortening are in §§5–7.
 * The matched Poisson means of successive cumulative probabilities are weakly decreasing for every finite Bernoulli sum (§8). For the last block, keeping its zero probability fixed and extending all its means by the first is sufficient for the online value and can only improve the prophet value. This gives a single Poisson there if its zero mass is positive. At zero mass the extension is the saturated count $k$.
 * The four-slot enclosure in §8 is proved. The finite ratios below are upper witnesses only.
 

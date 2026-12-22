@@ -1,10 +1,10 @@
 # Six-name diversity on ten alternatives
 
 Let $X$ be a finite set of names and $L(X)$ its strict rankings, written best first. For $D\subseteq L(X)$ let $D|_S$ be the **set** of rankings obtained by deleting all names outside $S$. A Condorcet domain (CD) has transitive strict majority on every odd list of voters from $D$, allowing repetitions. Write
-$$
+```math
 m_6(D)=\min_{S\subseteq X,\ |S|=6}\#(D|_S),\qquad
 M_6(n)=\max_{\substack{|X|=n\\D\text{ a CD on }X}}m_6(D).
-$$
+```
 This is the minimum used for $(6,s)$-abundance in [Karpov, Markström, Riis and Zhou, Definition 1](https://arxiv.org/abs/2401.11912).
 
 **Theorem.** $M_6(10)=39$. Up to relabeling, exactly one inclusion-maximal CD on ten names attains 39. It has 1,100 orders. Every CD attaining 39 on ten names has exactly four orders on each triple and has a unique inclusion-maximal CD extension on the same names. Moreover $M_6(n)\le38$ for $n\ge11$.
@@ -14,12 +14,12 @@ The equality alone follows from Sections 1–2 below and the [refereed nine-name
 ## 1. Majority and the six choices
 
 On a triple the two cyclic classes of orders are
-$$
+```math
 \{abc,bca,cab\},\qquad\{acb,cba,bac\}.
-$$
+```
 A CD must miss at least one word in each class. Three voters realizing a whole class would cause a strict cycle. Conversely, the majority tournament of an odd profile, if intransitive, has a directed triangle. If the triangle is $a>b>c>a$, the two strict majorities for its first two edges intersect, giving a voter with $abc$. The next two pairs of consecutive edges give $bca$ and $cab$. The reverse triangle gives the other class. This proves sufficiency as well.
 
-For positive abundance we may pick an order in the domain and label the names $0,1,\ldots$ in that order. For each $a<b<c$ the word $abc$ occurs. Choose one missing word from each cyclic class. Their pair is one of the following rows. Positions are counted within the triple, with 1 best.
+For positive abundance we may pick an order in the domain and label the names $0,1,\ldots$ in that order. For each $`a<b<c`$ the word $abc$ occurs. Choose one missing word from each cyclic class. Their pair is one of the following rows. Positions are counted within the triple, with 1 best.
 
 | Digit | Forbidden position | Excluded words |
 |---:|---|---|
@@ -31,16 +31,16 @@ For positive abundance we may pick an order in the domain and label the names $0
 | 5 | $c$ second | $acb,bca$ |
 
 Call the simultaneous choice $f$. Write $B_S(f)$ for all orders of $S$ satisfying the rules on triples in $S$, and $B(f)=B_X(f)$. Then
-$$
+```math
 D\subseteq B(f),\qquad D|_S\subseteq B(f)|_S\subseteq B_S(f).
-$$
+```
 Every $B(f)$ is a CD by the triple criterion. The last inclusion may be strict.
 
-Encode $f$ by visiting the largest triple entry $c$ in increasing order, then $b<c$ in increasing order, then $a<b$ in increasing order. Thus the word starts with the rules on $012,013,023,123,014,\ldots$. Deleting names preserves the induced triple order and the roles $a,b,c$.
+Encode $f$ by visiting the largest triple entry $c$ in increasing order, then $`b<c`$ in increasing order, then $`a<b`$ in increasing order. Thus the word starts with the rules on $012,013,023,123,014,\ldots$. Deleting names preserves the induced triple order and the roles $a,b,c$.
 
 ## 2. The witness and the short optimality proof
 
-On $X=\{0,\ldots,9\}$ take $F$ to be the following word, also in [rules.txt](cert/rules.txt).
+On $`X=\{0,\ldots,9\}`$ take $F$ to be the following word, also in [rules.txt](cert/rules.txt).
 
 ```text
 112212233312233333331113334434443411113334434443414444441113334444444414444114444112144444444144411114111114111211412222
@@ -60,12 +60,12 @@ Restriction to any nine names preserves the triple criterion. Every six-set insi
 ## 3. Certified ten-name upper bound
 
 Define the local relation
-$$
+```math
 R_n = \{ f:\ \#B_S(f)\ge39\ \text{for every six-set }S\},
-$$
+```
 using all six digits of §1 on each of the $\binom n3$ triples. These are labeled assignments. A single normalized domain might a priori allow many choices of $f$.
 
-**Finite lemma 1.** There are 175,160 rows in $R_6$ and 13,704 in $R_{10}$. Every row in $R_{10}$ has minimum local score $\min_S\#B_S(f)=39$.
+**Finite lemma 1.** There are 175,160 rows in $R_6$ and 13,704 in $R_{10}$. Every row in $R_{10}$ has minimum local score $`\min_S\#B_S(f)=39`$.
 
 Here is the exhaustive replay in [enumerate.cpp](enumerate.cpp).
 
@@ -81,9 +81,9 @@ The emitted list must agree byte for byte with [systems.txt](cert/systems.txt). 
 The `cross` mode of [check.sh](check.sh) runs [the base checker](base/check_upper.cpp) unchanged. This independently rebuilds the six-point relation from forbidden three-letter words and verifies all the base counts through nine. It also supplies an independent check of the premise used in §2.
 
 For a second construction of $R_{10}$, the script uses the functions of [base/search.cpp](base/search.cpp) with [a new driver](join_main.cpp). For $n>6$, membership in $R_n$ is equivalent to membership of every one-name deletion in $R_{n-1}$, since every six-set occurs in some deletion. Fix the deletion of the new greatest name. In each other deletion the rules on the remaining old names are now the initial segment of its word. An index of the preceding relation gives the possible suffixes after that prefix. On a triple involving the new name, advance only the deletions that contain this triple, requiring the digit to be available for all of them. This visits exactly the consistent extensions by the same prefix invariant as above, now on deletions. The counts from six through ten are
-$$
+```math
 175160,\quad 1220538,\quad 4216401,\quad 40016,\quad 13704.
-$$
+```
 The sorted final list agrees byte for byte. All intermediate relations of this second construction stay in memory.
 
 ## 4. Resolving the local relaxation
@@ -92,9 +92,9 @@ The sorted final list agrees byte for byte. All intermediate relations of this s
 
 * For 1,100 words, a permutation carries the rules to $F$.
 * For 12,604 words, a six-set $S$ and a name $z\notin S$ satisfy
-$$
+```math
 \#\big(B_{S\cup\{z\}}(f)|_S\big)=38.
-$$
+```
 
 The file [extensions.txt](cert/extensions.txt) has one line per line of [systems.txt](cert/systems.txt), in order. Here is the full verification procedure, implemented in [verify.cpp](verify.cpp).
 
@@ -104,7 +104,7 @@ The file [extensions.txt](cert/extensions.txt) has one line per line of [systems
 
 For example, the first word in [systems.txt](cert/systems.txt) has certificate `-0123894`. The six names $012389$ allow 40 orders by themselves. Two of them, $830192$ and $830129$, cannot accommodate 4. In both, $8$ is before $3$ before $0$. The rule on $048$ forbids $8$ first, forcing $4$ before $8$. But that puts $3$ last on $348$, also forbidden. The seven-name test confirms that the other 38 orders all extend to this seven-set.
 
-For a $(6,39)$-abundant $D$ with compatible $f$, one has $D|_S\subseteq B_{S\cup\{z\}}(f)|_S$ in each minus case. This excludes that case. In a plus case $B(f)$ is exactly a relabeling of $W$, so the case is genuine. It follows that **every** simultaneous rule choice for an optimum has 60 first-place bans and 60 last-place bans and realizes a full domain isomorphic to $W$.
+For a $(6,39)$-abundant $D$ with compatible $f$, one has $`D|_S\subseteq B_{S\cup\{z\}}(f)|_S`$ in each minus case. This excludes that case. In a plus case $B(f)$ is exactly a relabeling of $W$, so the case is genuine. It follows that **every** simultaneous rule choice for an optimum has 60 first-place bans and 60 last-place bans and realizes a full domain isomorphic to $W$.
 
 ### Uniqueness and triple projections
 
@@ -129,9 +129,9 @@ For the losing representatives, $S=012389$ works with $z=4$ or $7$. Transporting
 ## 5. The cutoff at eleven
 
 Suppose an eleven-name CD had minimum at least 39. Normalize once and choose its triple rules once. Each ten-name deletion would be $(6,39)$-abundant and would admit the inherited rules. The rank order of the remaining labels still gives an identity ranking. Thus exactly 60 triples per deletion forbid first place. If there are $q$ such triples globally, counting pairs consisting of such a triple and a deletion retaining it gives
-$$
+```math
 (11-3)q=11\cdot60=660.
-$$
+```
 The left side is divisible by 8 and the right side is not. This excludes 39 on eleven names and hence by restriction on every larger set. Conversely $W$ supplies threshold 39 on each ground-set size from six to ten by restriction.
 
 ## 6. Formal scope and reproducibility

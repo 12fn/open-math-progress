@@ -4,7 +4,7 @@
 **Standalone repository with a draft paper:** [12fn/mutual-visibility-cylinders](https://github.com/12fn/mutual-visibility-cylinders).
 Korže and Vesel, [*Mutual-visibility sets in Cartesian products of paths and cycles*, arXiv:2309.15201v1, p. 9](https://arxiv.org/pdf/2309.15201v1#page=9), [Results in Mathematics 79, 116 (2024)](https://link.springer.com/article/10.1007/s00025-024-02139-x), state
 
-> Conjecture 2.6. If $t\ge12$, then $\mu(P_s\square C_t)=\min\{3s,2t\}$.
+> Conjecture 2.6. If $t\ge12$, then $`\mu(P_s\square C_t)=\min\{3s,2t\}`$.
 
 **Verdict — proved.** This holds for every positive path order $s$. The entire requested range $t\ge18$, $3\le s\le t-2$ has a uniform proof without finite exceptions or a search. We also reprove the upper bound, cover the other heights, and certify the already reported circumferences $12$ through $17$.
 

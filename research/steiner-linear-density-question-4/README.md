@@ -13,20 +13,20 @@
 **Prior work.** The audit found no claim of convergence, of this interval, or of a series for the constant. Finite values such as L(19) and L(21) are known from later work. Our small exact values by CP-SAT are L(7) = 3, L(9) = 3, L(13) = 4 and L(15) = 5. They sit above αv, as expected at small v. This is the linear companion of our [cyclic result, limit 5/18](../steiner-cyclic-goodness-limit-5-18/README.md). Lean covers two small algebraic lemmas only. Unpublished.
 
 **Proved.** The limit in [Blackburn and Etzion, Question 4](https://arxiv.org/pdf/2001.09103#page=36) exists along all $v\equiv1,3\pmod 6$. Its exact value is given by the following signed binary series. Two integer certificates locate it within an interval of width $9/100000$.
-$$
- \boxed{\displaystyle \lim_v\frac{L(v)}v=\alpha=
- \sum_{r\ge1}\frac{e_r}{2^r}},\qquad
- \boxed{0.29439<\alpha<0.29448}.
-$$
+```math
+\boxed{\displaystyle \lim_v\frac{L(v)}v=\alpha=
+\sum_{r\ge1}\frac{e_r}{2^r}},\qquad
+\boxed{0.29439<\alpha<0.29448}.
+```
 
 For $m$ labels $0,\ldots,m-1$, use one coordinate per unordered label pair, allowing repeats. Write $E_{ij}=E_{ji}$ for a coordinate unit. Define $F(m,k)$ to be the bit testing whether
-$$
- \sum_i E_{ii}+2\sum_{i<j}E_{ij}
-$$
+```math
+\sum_i E_{ii}+2\sum_{i<j}E_{ij}
+```
 is a nonnegative linear combination of $E_{ij}+E_{il}+E_{jl}$ for $i\le j\le l$ and $l-i\ge k$. This is a finite rational test with an integer determinant formula in [Section 1](proof.md). Starting from $q_0=0$, take
-$$
- e_r=F(2^r,2q_{r-1})+F(2^r,2q_{r-1}+1)-1,\qquad q_r=2q_{r-1}+e_r .
-$$
+```math
+e_r=F(2^r,2q_{r-1})+F(2^r,2q_{r-1}+1)-1,\qquad q_r=2q_{r-1}+e_r .
+```
 The digits begin $0,1,0,1,-1,1,0$ and $|\alpha-q_r/2^r|\le 2^{-r}$. This specifies a computable real to arbitrary precision. Whether it simplifies to a rational or algebraic number is open here.
 
 ## Why the upper and lower bounds match

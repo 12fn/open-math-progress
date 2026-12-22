@@ -5,9 +5,9 @@
 **Prior work and verification (20 December 2026).** This sharpens our [earlier linear bound](../nogo-unbounded-denominators/README.md) (copy in `base/`). Small cases were known before: a reachable 5 × 5 position of value 1/2 ([Sensei's Library, Numbers in Gone](https://senseis.xmp.net/?NumbersInGone)), and reports of 1/4 and 1/8 on Go boards. Reachability of equal-count positions is due to [Burke, Davies and Tennenhouse](https://arxiv.org/abs/2611.33127). [Huntemann](https://arxiv.org/abs/1908.10182) realizes all dyadics in strong placement games, but with no embedding into NoGo boards. We found no board-size bound for general e. An independent [Opus referee](audit-opus/AUDIT.md) checked the lower-bound descent lemma line by line (it yields an actual follower equal to 2⁻ⁱ). With its own literal-board NoGo engine it confirmed G − 2⁻ᵉ = 0 for e = 0–6. It also checked the component decomposition exactly for every e ≤ 140 and sampled values up to 1024, and replayed Black-first reachability for sides up to 110. The geometry for all e is a paper proof that is machine-checked only on that range. The constants (1 against 53) are far apart. `verify.sh` needs `~/.elan/bin` on PATH for the Lean step. Unpublished.
 
 **DONE.** Let $s(e)$ be the minimum side of a legal square NoGo position with equal stone counts, reachable from empty by alternating play with Black first, whose exact normal-play game value is $2^{-e}$. For every integer $e\ge1$,
-$$
- \boxed{\quad\lceil\sqrt{e+4}\rceil\ \le\ s(e) \le\ \lceil\sqrt{53(e-1)}\rceil+21\quad}.
-$$
+```math
+\boxed{\quad\lceil\sqrt{e+4}\rceil\ \le\ s(e) \le\ \lceil\sqrt{53(e-1)}\rceil+21\quad}.
+```
 Thus $s(e)=\Theta(\sqrt e)$. The lower bound also holds at $e=0$, where a [4 by 4 board](cert/e0.json) suffices.
 
 ## Proof summary

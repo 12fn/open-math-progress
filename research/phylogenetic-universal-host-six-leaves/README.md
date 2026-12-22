@@ -13,10 +13,10 @@ Habib, Roy, Hasan, Rahman and Bayzid, [*Terraces in species tree inference from 
 > One might be interested in n(k) for k > 4 and ask how it grows with k.
 
 Here is the precise specialization settled. For a finite label set $L$ write $\mathcal B(L)$ for unrooted binary phylogenetic trees with leaf set $L$, and $T|_X$ for the minimal connecting subtree on $X$ with degree-two vertices suppressed. Then
-$$
+```math
 \min\bigl\{|L|\ \big|\ \exists T\in\mathcal B(L)\ \forall U\in\mathcal B(L)\,
 \exists X\subseteq L,\ |X|=6,\ T|_X\cong U|_X\bigr\}=19,
-$$
+```
 with label-preserving isomorphism. The six labels may depend on $U$. This resolves item 7 and the $k=6$ instance of the paper's question. The general growth question and exact values from seven onward are outside the result.
 
 Credit **The-Anh Vu-Le's [Formal Phylogenetics package](https://github.com/vltanh/phylogenetics-open-questions/tree/a657f5fb2612fcbbbffa93258edf7d03aa18b4d6/answers/packages/habib2024.7-universal-five)** for the previous $18\le n(6)\le131$, avoiding witnesses through 17, the five-leaf result and general bounds. I found no prior settlement of the six-leaf threshold in the [renewed search](PRIOR_WORK.md). The cited source for this item is the journal paper. I found versions on bioRxiv and Research Square and no corresponding arXiv posting.

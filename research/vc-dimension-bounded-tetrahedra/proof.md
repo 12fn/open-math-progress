@@ -5,11 +5,11 @@
 There is a set $X$ of 16 integer points in $\mathbb R^3$ such that for every
 $Y\subseteq X$ there are four affinely independent points $v_1,\ldots,v_4$
 with
-$$
- T=\operatorname{conv}\{v_1,v_2,v_3,v_4\},\qquad
- Y\cup\{0\}\subseteq\operatorname{int}T,\qquad
- X\cap T=Y .
-$$
+```math
+T=\operatorname{conv}\{v_1,v_2,v_3,v_4\},\qquad
+Y\cup\{0\}\subseteq\operatorname{int}T,\qquad
+X\cap T=Y .
+```
 The vertices may be taken rational. Consequently the VC dimension of
 bounded full-dimensional tetrahedra is **16**, even with the extra
 requirement that the origin be interior. In particular the first 15 points
@@ -62,9 +62,9 @@ planes for the remaining twelve points.
 Here are precise tests for the table, with a short reproducible verification.
 Write $p_i$ for its points. In any row and for each triple $abc$ form
 the matrix $M$ with rows $p_a,p_b,p_c$. Require $\det M\ne0$. Use
-$$
- b_j=|\det M|,\qquad n_j=M^{-1}(b_j,b_j,b_j)^{\mathsf T}
-$$
+```math
+b_j=|\det M|,\qquad n_j=M^{-1}(b_j,b_j,b_j)^{\mathsf T}
+```
 for the corresponding plane $j$, identifying row and column triples by
 their coordinates. Thus $n_j$ has integer entries by Cramer's rule. Write
 $s_{ji}=b_j-n_j\cdot p_i$. The finite facts used below are the following.
@@ -112,16 +112,16 @@ conditions in the kernel and covers the labels by a binary decision tree.
 
 **A boundedness criterion.** Item 2 implies $H$ is invertible and
 $\lambda_j=\det H_j/\det H>0$. By Cramer's rule applied to $H^{\mathsf T}$,
-$$
- \sum_j \lambda_j n_j=0,\qquad \sum_j\lambda_j=1 .
-$$
+```math
+\sum_j \lambda_j n_j=0,\qquad \sum_j\lambda_j=1 .
+```
 The four normals span $\mathbb R^3$, since adjoining a column of ones
 raises rank by at most one. The following argument applies to any such
 spanning normals with a positive dependence and any $b_j>0$.
 Put $S=\sum_j\lambda_j b_j>0$. The affine map
-$$
- x\longmapsto \big(\lambda_j (b_j-n_j\cdot x)/S\big)_{j=1}^4
-$$
+```math
+x\longmapsto \big(\lambda_j (b_j-n_j\cdot x)/S\big)_{j=1}^4
+```
 is injective by spanning. Its image lies in $\sum_j u_j=1$ by the
 dependence and fills that hyperplane since both have dimension three.
 Consequently it identifies the intersection $n_j\cdot x\le b_j$ with
@@ -134,9 +134,9 @@ origin is strictly inside.
 **Free labels.** Take any labeling and its row from item 3. Assign
 $e_i=-1$ at all desired positives and $e_i=1$ at all desired negatives.
 For triple $abc$ of plane $j$ solve
-$$
- M d_j=(e_a,e_b,e_c)^{\mathsf T}.
-$$
+```math
+M d_j=(e_a,e_b,e_c)^{\mathsf T}.
+```
 This is possible over the rationals by nonsingularity. Replace $n_j$ by
 $n_j(t)=n_j+t d_j$, leaving $b_j$ unchanged. At each point of that triple
 the new slack is exactly $-t e_i$, which has the desired sign for $t>0$.
@@ -162,10 +162,10 @@ It uses a separate implementation of the following formulas.
 
 For each ordered triple of point vectors $u,v,w$ put $D=u\cdot(v\times w)$
 and $K=10^9$. The checker requires $D\ne0$. Its actual inequality is
-$$
- \operatorname{sign}(D)\big[(K+e_u)(v\times w)+(K+e_v)(w\times u)
-                  +(K+e_w)(u\times v)\big]\cdot x\le K|D|.
-$$
+```math
+\operatorname{sign}(D)\big[(K+e_u)(v\times w)+(K+e_v)(w\times u)
++(K+e_w)(u\times v)\big]\cdot x\le K|D|.
+```
 The notation $e_u$ denotes the sign assigned to the index of $u$.
 The checker enumerates all eight choices per triple. It computes the exterior
 indices directly from strict violations and rejects any zero slack anywhere
@@ -175,9 +175,9 @@ actual labeling in a Boolean table and requires that every entry be marked.
 
 For each quadruple and each $j$, the checker intersects the three planes
 other than $j$. For rows $a,b,c$ with right-hand sides $r,s,t$, the vertex is
-$$
- q_j=\frac{r(b\times c)+s(c\times a)+t(a\times b)}{a\cdot(b\times c)} .
-$$
+```math
+q_j=\frac{r(b\times c)+s(c\times a)+t(a\times b)}{a\cdot(b\times c)} .
+```
 This formula follows by dotting with each row. Writing the numerator as $U$
 and denominator as $L$, the check $(b_jL-n_j\cdot U)L>0$ simultaneously
 requires $L\ne0$ and strictly positive slack at plane $j$.

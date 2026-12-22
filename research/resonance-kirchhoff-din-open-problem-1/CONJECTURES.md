@@ -5,9 +5,9 @@ Write $K(a,b,c)$ for the uniform Pauling starphene index of [proof.md](proof.md)
 ## 1. Strict increase under balancing — unproven
 
 If $a\ge b+2$, then
-$$
- K(a-1,b+1,c)>K(a,b,c).
-$$
+```math
+K(a-1,b+1,c)>K(a,b,c).
+```
 
 **Evidence.** All 70 distinct ordered transitions of sorted triples in the positive range $a+b+c\le12$ passed. The smallest increase was
 $438725704501034127487/1266434638849991520$,
@@ -18,9 +18,9 @@ from $(1,1,3)$ to $(1,2,2)$. All results are exact. This would give the balanced
 ## 2. Strict increase under extension — unproven
 
 For all positive $a,b,c$,
-$$
- K(a+1,b,c)>K(a,b,c).
-$$
+```math
+K(a+1,b,c)>K(a,b,c).
+```
 
 **Evidence.** All 95 distinct ordered transitions of sorted positive triples with both totals at most 12 passed. The smallest increase was $3766218139/3250485$, from $(1,1,1)$ to $(1,1,2)$.
 

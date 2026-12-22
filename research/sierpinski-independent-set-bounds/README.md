@@ -11,12 +11,12 @@
 
 ## Exact result
 
-Put $N=d+1$. Let $M_n$ be the number of independent sets of $SG_d(n)$. At stage $m$ write $f,g,s,t$ for the counts whose occupied sets of outer corners are exactly $\varnothing,\{i\},A\setminus\{i\},A$ respectively, for any specified label $i$ of the $N$-element corner set $A$. Then
-$$
+Put $N=d+1$. Let $M_n$ be the number of independent sets of $SG_d(n)$. At stage $m$ write $f,g,s,t$ for the counts whose occupied sets of outer corners are exactly $`\varnothing,\{i\},A\setminus\{i\},A`$ respectively, for any specified label $i$ of the $N$-element corner set $A$. Then
+```math
 \underbrace{\frac{2\ln f}{N^{m+1}}+\frac{\ln(1+(g/f)^2)}{N^m}}_{L_m}
 \quad\le\quad z_{SG_d}:=\lim_{n\to\infty}\frac{\ln M_n}{N(N^n+1)/2}\quad\le\quad
 \underbrace{\frac{2\ln f}{N^{m+1}}+\frac{\ln(1+(t/s)^2)}{N^m}}_{U_m}.
-$$
+```
 The limit exists. All pinned counts are positive at positive stages, the intervals are nested and $U_m-L_m\le\ln(2)/N^m$. In particular $z_{SG_d}=\sup_m L_m=\inf_m U_m$ over positive stages. No closed form for this constant is asserted.
 
 The exact corner convention follows from the multiplicities in preprint (3.1) and the stage-one identities in §VII. The stray $t_4$ in the sentence following (7.2) is read as $t_d$ in agreement with the display and all-corners description. The numbered Conjecture 7.1 in the **journal**, equation (47), concerns a different asymptotic expansion and is outside this result.
@@ -28,9 +28,9 @@ The key step is that at stage one the unused corner labels carry a complete-grap
 **High confidence.** [Main.lean](lean/Main.lean) proves `Gasket.chang_chen_yan` and `Gasket.accuracy` from an explicit Mathlib simple graph, including the matching count and the unrestricted limit. A clean Lean 4.33.1 build reported exactly `propext`, `Classical.choice` and `Quot.sound` for each. The [faithfulness map](lean/faithfulness.md) describes the correspondence and proof dependencies. The formal check uses the Lean kernel and prebuilt Mathlib. Interpreting the paper's recursive object remains a human check. I see no mathematical gap for the target.
 
 The [integer certificate](checks/certificate.json) is supplementary. An independent [standalone verifier](checks/verify.py) reconstructed all 20 graphs for $1\le d\le5$, $1\le m\le4$, checked all 496 exact boundary-pattern counts and certified 40 endpoint bins. Its integer log intervals and elimination algorithm are explained in [checks/README.md](checks/README.md). For instance $d=5,m=4$ gives
-$$
+```math
 0.260195221648014600148441 < z_{SG_5} < 0.260195221648014602460217.
-$$
+```
 This numerical example relies on the Python integer check. Neither the certificate nor floating-point computations are used in the Lean or paper proof.
 
 ## Reproduction

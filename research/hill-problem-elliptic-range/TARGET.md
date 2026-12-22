@@ -9,9 +9,9 @@
 | 0 modulo 4 | P1 → P3 | C1 → C3 | 1/4 |
 
 Moreover prove that the number of qualifying **height–index pairs** for each $q$ is
-$$
+```math
 \varphi(q)\sum_{\text{elliptic arcs in }J}\operatorname{Var}(u)+O_J(q^{2/3}+2^{\omega(q)}),
-$$
+```
 where $\omega$ counts distinct prime factors. Thus every interval of positive rotation variation supplies every sufficiently large denominator. This allows finitely many slope or tangency exceptions and a denominator-dependent simultaneous-resonance exclusion. It claims neither global continuation nor an exhaustive classification of asymmetric germs.
 
 **Why it can work.** The [original lead](../../grinds/hill-all-symmetry-types/base/base/ESCALATION.md) was invertibility of the collision position projection. The new proof uses only finitely many tests on the one-passage matrix. The certified band witnesses strict signs for **both** spectral roots. It can certify nonidentity of analytic products even where the two elliptic labels cease to exist. The [numerical probe](limits.log) finds indices about $(-1.3034,0.9676)$ at $h=0.8$ and a complex pair at $1.5$. Assuming two rotations everywhere would fail.

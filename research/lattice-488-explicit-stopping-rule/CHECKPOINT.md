@@ -18,4 +18,4 @@ The weighted symmetric transfer gives the sign of each endpoint error and the ex
 
 ## Next steps
 
-No unfinished obligation under the target. For an optional extension, improve the directional estimates by tracking the sign of horizontal crossings or use more of the self-avoiding walk history. The current condition $S+T<1$ does not reach the full reported mixing range. See [CONJECTURES.md](CONJECTURES.md). If priority matters, revisit the incomplete citation search and the full Mergen manuscript when available. [ESCALATION.md](ESCALATION.md) records the verdict.
+No unfinished obligation under the target. For an optional extension, improve the directional estimates by tracking the sign of horizontal crossings or use more of the self-avoiding walk history. The current condition $`S+T<1`$ does not reach the full reported mixing range. See [CONJECTURES.md](CONJECTURES.md). If priority matters, revisit the incomplete citation search and the full Mergen manuscript when available. [ESCALATION.md](ESCALATION.md) records the verdict.

@@ -1,9 +1,9 @@
 ## 6. Which four-party inequalities actually self-test?
 
 **Target.** For each of the 39 original Werner–Wolf full-correlation orbits with two binary settings per party, decide exact qubit self-testing and second-order robust self-testing in the sense of [Miller–Shi, Propositions 2–3](https://arxiv.org/pdf/1207.1819#page=3). With $P_N$ the [base Walsh polynomial](../../grinds/werner-wolf-complete-table/proof.md), classify whether
-$$
+```math
 Z_N(\theta)=\Re\big(e^{i\theta_0}P_N(e^{i\theta_1},\ldots,e^{i\theta_4})\big)
-$$
+```
 has exactly one pair of opposite maximizers modulo $2\pi$, with all four local angles outside $\pi\mathbb Z$, and whether the full Hessian there is nonsingular. This turns [the original violation table](https://arxiv.org/pdf/quant-ph/0102024#page=10) into a resource for certifying devices. [Four-player GHZ completeness](https://arxiv.org/abs/2608.11139) addresses a different question. I found no complete application of the established criterion to these orbits.
 
 1. Lift the known algebraic strategies through all signed five-slot stabilizers, square the **four physical** phases and restore the maximizing global angle. A real local phase at any maximum, or a second nonconjugate tuple, defeats the joint uniqueness and nontriviality conditions. [Numerical screening](bell.log) leaves **1, 7, 22, 23, 278, 279, 280, 283, 286, 287, 318, 319, 360, 6014** as robust candidates. Row 383 survives the phase screen but has an apparently singular Hessian. Verify exclusions algebraically.

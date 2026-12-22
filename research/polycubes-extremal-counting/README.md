@@ -11,7 +11,7 @@ The exact item in [Sascha Kurz, *Polyominoes with maximum convex hull: A diploma
 
 ## What is proved
 
-Let $N_d(n)$ count facet-connected $n$-cell polycubes maximizing convex-hull volume up to all lattice symmetries including reflections. Put $n-1=dq+r$, $0\le r<d$. The results cover every $d\ge3$, $q\ge1$, hence also the boundary $n=d+1$.
+Let $N_d(n)$ count facet-connected $n$-cell polycubes maximizing convex-hull volume up to all lattice symmetries including reflections. Put $n-1=dq+r$, $`0\le r<d`$. The results cover every $d\ge3$, $q\ge1$, hence also the boundary $n=d+1$.
 
 - **Tree formula.** Take one unlabelled tree on $n$ vertices of each shape. Partition its edges into $d$ unordered blocks of sizes $q$ and $q+1$, with exactly $r$ larger blocks. Each block must lie on a path. Draw an arrow from a block to every other block met on its minimal path. Keep the acyclic cases and count orbits under tree automorphisms. The sum is $N_d(n)$. This is Gaur's result, independently derived here. For $n=d+2$ it gives [A304067](https://oeis.org/A304067) at index $n$.
 - **Fixed-dimension formula.** [Proof §5, equation (4)](proof.md#5-a-finite-formula-in-fixed-dimension) uses only trees with at most $4d-3$ edges, regardless of $n$. For fixed $d,r$ and parity of $q$, $N_d(dq+r+1)$ is a polynomial in $q$ of degree **exactly $3d-3$** on the entire positive progression. Equivalently the count in $n$ is quasipolynomial with period dividing $2d$ from $n=d+1$. We also give the signed weighting for rotations only, with the same degree and period bound. The leading coefficient is explicit and doubles for rotations only, so the proportion of free maximizers with an improper symmetry tends to zero at fixed $d$.

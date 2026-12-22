@@ -6,11 +6,11 @@
 
 **Precise result.** Let $d\ge 1$ be finite and $G$ any finite group. Let $F$ be a group endomorphism on the full shift $G^{\mathbb Z^d}$ given by a uniform local rule with finitely many offsets. Let $c$ equal the identity outside a finite set. For every prime $\ell$ and every $\rho,r\in\mathbb N$, the array
 
-$$
- (t,m)\longmapsto
- \left(F^t(c)_{m-(\rho t+r)\mathbf{1}}\right)_\ell,
- \qquad (t,m)\in\mathbb N\times\mathbb N^d
-$$
+```math
+(t,m)\longmapsto
+\left(F^t(c)_{m-(\rho t+r)\mathbf{1}}\right)_\ell,
+\qquad (t,m)\in\mathbb N\times\mathbb N^d
+```
 
 is $\ell$-automatic under simultaneous, zero-padded, most-significant-first reading. Here $g_\ell$ is the unique factor $a$ in $g=ab$ where $a,b$ commute, the order of $a$ is a power of $\ell$, and the order of $b$ is coprime to $\ell$. If $\ell$ does not divide $|G|$, the array is constant identity. Bounds $\rho,r$ on the sup norms of the offsets and initial support, respectively, give a shear covering the full diagram in the sense of Convention 2.3. No surjectivity, abelianity or nilpotence is required.
 

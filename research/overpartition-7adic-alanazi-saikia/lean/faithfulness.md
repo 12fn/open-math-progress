@@ -36,16 +36,16 @@ The kernel induction applies the transition to the first of the remaining extrac
 ## Polynomial witness
 
 For $\mathcal D$ as in the proof put
-$$
+```math
 H=(3,2,25,1,2,2,0,54),\qquad A(X)=\prod_{d\in\mathcal D}
-  \prod_{1\le j\le71/d}(1-X^{dj})^{H_d}.
-$$
+\prod_{1\le j\le71/d}(1-X^{dj})^{H_d}.
+```
 At degrees below 72, larger indices have no effect. Multiply the difference of the two sides in the Section 7 comparison by $q^{80} A(q)$. Since $A$ has constant term 1 and the difference has no pole of order above 80, vanishing through degree 71 after multiplication is equivalent to equality at orders 80 down to 9. The unscaled comparison here uses $\sum c_{a,i}J_{a,i}$ versus $2q^{-77}-2q^{-49}$.
 
 For each row, `cleared a i` uses the eight exponents
-$$
+```math
 H+\operatorname{reverse}(r_i+a\,r(Z)).
-$$
+```
 They are nonnegative throughout the indicated range. `single` includes $c_{a,i}$ and the shift $80-(-C'_1+6a)$. Thus `comparison.poly` is the cleared polynomial difference against $2(X^3-X^{31})A(X)$. This transcription can be compared directly with the rows in Section 3. `check.py` independently checks nonnegativity, the size bound, and the original Laurent comparison without packing.
 
 `Bounds.lean` associates to each polynomial an evaluation modulo $(2^{1024})^{72}$ and a bound on how much multiplication by it increases the maximum coefficient magnitude. Each operation carries proofs of these facts. `vanishing` proves that an evaluation equal to zero modulo this modulus and a strict bound below $2^{1024}$ on coefficient magnitudes imply zero coefficients through degree 71, by successive division. `Witness.lean` applies these proofs to the specified polynomial. The mutation in `verify.sh` changes $-42$ to $-35$ in a copy, preserving the starting divisibility and breaking the packed equality.

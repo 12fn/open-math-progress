@@ -8,12 +8,12 @@ Shu-Chiuan Chang and Lung-Chi Chen, [*Dimer-monomer model on the Sierpinski gask
 
 > The asymptotic growth constant for the number of dimer-monomers on the $d$-dimensional Sierpinski gasket $SG_d$ is bounded
 >
-> $$
+> ```math
 > \frac{2\ln f_d(m)+(d+1)\ln[1+2\gamma_d(m)]}{(d+1)^{m+1}}
 > \le z_{SG_d}\le
 > \frac{2\ln f_d(m)+(d+1)\ln[1+2\alpha_d(m)]}{(d+1)^{m+1}}.
 > \tag{6.1}
-> $$
+> ```
 
 I use the displayed formula with the paper's earlier conventions. Write $N=d+1$ and let $v_m(k)$ count matchings in which the set of covered outer corners is a **fixed** $k$-subset. Then $f_d(m)=v_m(0)$, $\alpha_d(m)=v_m(1)/v_m(0)$ and $\gamma_d(m)=v_m(N)/v_m(N-1)$. There is no multiplicity for choosing the exceptional corner. See [Definition III.1 and (3.1)](https://arxiv.org/pdf/cond-mat/0702071#page=4) and [the ratios and positive-stage convention around (5.4)](https://arxiv.org/pdf/cond-mat/0702071#page=21). Equation (6.1) itself does not repeat the range of $m$. The limit uses the natural logarithm of the total number of matchings divided by the number of vertices, as in [equations (2.1) and (2.3)](https://arxiv.org/pdf/cond-mat/0702071#page=3).
 
@@ -21,10 +21,10 @@ I use the displayed formula with the paper's earlier conventions. Write $N=d+1$ 
 
 For all these $d,m$, write $L_m,U_m$ for the left and right endpoints in (6.1). The [proof](proof.md) gives existence of the limit and
 
-$$
- L_m<L_{m+1}<z_{SG_d}<U_{m+1}<U_m,\qquad
- 0<U_m-L_m\le \frac{4}{d(d+1)^m}\left(\frac14\right)^{2^{m-1}}.
-$$
+```math
+L_m<L_{m+1}<z_{SG_d}<U_{m+1}<U_m,\qquad
+0<U_m-L_m\le \frac{4}{d(d+1)^m}\left(\frac14\right)^{2^{m-1}}.
+```
 
 It also gives positivity and strict log-concavity of every positive-stage specified-corner row. The key step is a weighted allocation inequality proved by deleting a marked ball. It propagates log-concavity through gluing. The shared junction of each pair gives strictness. Only stage one requires a dimension-dependent calculation.
 

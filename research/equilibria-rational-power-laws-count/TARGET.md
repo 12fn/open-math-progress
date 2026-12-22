@@ -1,14 +1,14 @@
 ## 4. Algebraic equilibrium count for different power laws
 
 **Target.** Use the [base isotropic coordinates](../../grinds/physical-equilibria-count/proof.md), nonzero $m_i,a_i,b_i$, with the $a_i$ pairwise distinct and the $b_i$ pairwise distinct. Take arbitrary reduced rationals $e_i=p_i/q_i>1$ and $Q=\prod_i q_i$. For every $n\ge1$ count all complex tuples with $r_i\ne0$ satisfying
-$$
+```math
 r_i^{q_i}=(z-a_i)(w-b_i),\qquad
 (z,w)=\sum_i m_i r_i^{-p_i}(z-a_i,w-b_i).
-$$
+```
 Prove finite scheme length
-$$
+```math
 \boxed{Q\left[1+\left(\sum_i e_i\right)^2-\sum_i(e_i-1)^2\right]}
-$$
+```
 and generic simplicity. This counts all branches of powers of **squared** distance. Setting every $e_i=3/2$ recovers the grind. The value to algebraic geometers is a physical degree and a continuation path count across different interactions, even with dependent coefficients. [Zhou, Theorem 5.2](https://arxiv.org/pdf/2611.33570#page=12) and [Chandler, Theorem 4](https://zenodo.org/records/24700004) concern finiteness. [Recent Riesz work](https://arxiv.org/abs/2612.22234) studies real equilibria in a different setting. No mixed-exponent degree surfaced.
 
 1. Normalize the two simultaneous covers $u_i^{q_i}=z-a_i$, $v_i^{q_i}=w-b_i$. Show degree $Q$ by successive fresh branch valuations. For $l=\operatorname{lcm}_i q_i$, prove there are $Q/l$ places over infinity with ramification $l$ and $Q/q_i$ over site $i$ with ramification $q_i$. On the open set $r_i=u_iv_i$ gives a free cover of rank $Q$. Normalization matters at infinity for unequal denominators.

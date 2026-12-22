@@ -65,7 +65,7 @@ two length-16 padded units and two D's. The maximum row sum of the
 letter matrices is at most 6, and matrix units and P have row sums at
 most 1. Every entry is therefore at most $6^{34}$, and even sums of
 eight such entries plus the largest threshold fit below $2^{99}$
-(use $6^5<2^{13}$). The row additions have no carries between digits.
+(use $`6^5<2^{13}`$). The row additions have no carries between digits.
 In `traces`, shifting each row by its row index in digits aligns
 diagonal entries at positions $8s$, which the mask keeps. The unused
 positions sum at most eight entries each as well.

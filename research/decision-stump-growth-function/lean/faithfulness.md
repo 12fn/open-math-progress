@@ -20,8 +20,8 @@ lists. All local theorems below are in namespace `Stump`.
   ties. `realizable x s` asks for one such signed test with side exactly $s$.
   `side_chain` proves nesting at a fixed sign and coordinate.
 * `Growth.lean` defines `sides` by the test above and the two strict
-  nonemptiness conditions $1\le |s|<m$. `parts s` is the finite **set**
-  of two finite sets $\{s,s^c\}$. `splits` is the image of `sides` under
+  nonemptiness conditions $`1\le |s|<m`$. `parts s` is the finite **set**
+  of two finite sets $`\{s,s^c\}`$. `splits` is the image of `sides` under
   `parts`, so all repetitions and orientation are forgotten. This is
   precisely Definition 5 for $a=2$ because a nonconstant output needs
   distinct labels on the two leaves and either such assignment works.

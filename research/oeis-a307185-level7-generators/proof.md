@@ -48,12 +48,12 @@ With a single outgoing token at a hybrid, the stem is safe. If $i\to j$ is that 
 
 Let $p$ permute the colors preserving the full multiset and the forbidden family. Within a tree, write $F(m,p)$ for the count on a $p$-invariant nonempty submultiset $m$ satisfying the edge tests, fixed under color renaming. Test $m$ itself for being forbidden, returning zero if forbidden, except at the exempt top. A surviving singleton has count one. Otherwise sum over all **ordered** decompositions $m=L+R$ into nonempty multisets, once per pair of multiplicity vectors. Then
 
-$$
-  2 F(m,p) =
-   \sum_{L+R=m}
-   \left( [pL=L] F(L,p) F(R,p)
-          +[pL=R] F(L,p^2) \right).
-$$
+```math
+2 F(m,p) =
+\sum_{L+R=m}
+\left( [pL=L] F(L,p) F(R,p)
++[pL=R] F(L,p^2) \right).
+```
 
 Here and below an inapplicable term is ignored. A fixed unordered pair of children either has its children individually preserved or exchanged. In the exchange term the second child is forced from the first and consistency requires invariance under $p^2$. More precisely, count ordered children together with a choice of preserving or exchanging the two positions after applying $p$. A fixed unordered pair of distinct trees has two orders and one valid choice per order. Equal children have one order and two valid choices. This explains both the factor two and why the two tests in `trees` can both contribute. Testing the inverse permutation on multiplicity vectors has the same effect since $L,R$ are complementary in invariant $m$.
 
@@ -67,21 +67,21 @@ Give each vertex its longest directed path length from 0. The nonempty positive 
 
 Let $H$ be the product of symmetric groups of these layers. Every automorphism belongs to $H$. For a cycle type $\lambda$ of the hybrids, accumulate over all compositions and their consecutive labellings
 
-$$
- S_{\lambda,s} =
- \sum_D \frac{k!}{|H|}
-   \sum_{\substack{\pi\in H,\ \pi D=D\\
-                    \mathrm{type}(\pi)=\lambda}}
-       [\#\{i>0:T_i=\emptyset\}=s]\,W(D,\pi).
-$$
+```math
+S_{\lambda,s} =
+\sum_D \frac{k!}{|H|}
+\sum_{\substack{\pi\in H,\ \pi D=D\\
+\mathrm{type}(\pi)=\lambda}}
+[\#\{i>0:T_i=\emptyset\}=s]\,W(D,\pi).
+```
 
 There are $k!/|H|$ assignments of label sets to layers. Transport to any such assignment preserves the sum for each type by conjugation. Thus $S_{\lambda,s}$ counts all fixed labelled families summed over permutations of that type. The number of empty outputs is known from $D$ alone.
 
 For a list of cycle lengths $\lambda$ in nondecreasing order, write $m_i(\lambda)$ for its multiplicity of $i$, $|\lambda|$ for its sum, $\ell(\lambda)$ for its length, and
 
-$$
- z_\lambda=\prod_i i^{m_i(\lambda)}m_i(\lambda)! .
-$$
+```math
+z_\lambda=\prod_i i^{m_i(\lambda)}m_i(\lambda)! .
+```
 
 There are $k!/z_\lambda$ permutations of type $\lambda$, by writing down ordered cycles and dividing out rotations and reorderings of equal length cycles. All have the same fixed count. The checker actually enumerates the permutation group to obtain the class sizes. Its `fixed` entries are
 $S_{\lambda,s}/(k!/z_\lambda)$, its `sinks` entries are $\sum_\lambda S_{\lambda,s}/k!$, and `total` sums the latter. These are exact divisions, checked for zero remainder. The singleton cycle of 0 is never included in $\lambda$.
@@ -94,17 +94,17 @@ Now allow bridges and ordinary leaves. Include also the one-vertex tree consisti
 
 For hybrid and leaf permutations of types $a,b$, let $N_{a,b}(u)$ count fixed classes by weight. Write $P^a=\prod_{i\in a}P_i$ and similarly $X^b$, with repeated factors. Put
 
-$$
- N(P,X,u)=\sum_{a,b} N_{a,b}(u)\frac{P^a X^b}{z_a z_b},
- \qquad N_a(X,u)=\sum_b N_{a,b}(u)\frac{X^b}{z_b}.
-$$
+```math
+N(P,X,u)=\sum_{a,b} N_{a,b}(u)\frac{P^a X^b}{z_a z_b},
+\qquad N_a(X,u)=\sum_b N_{a,b}(u)\frac{X^b}{z_b}.
+```
 
 Let $G(P,u)$ be the analogous inventory of generators of positive level, with only hybrid labels. In particular $z_a[P^a u^s]G$ is the fixed count of §3. All series are formal with cycle variables of weight their index. A shift $F^{[i]}$ replaces each cycle variable of index $j$ by that of index $ij$ and $u$ by $u^i$.
 
 We detail two counting principles to fix normalization and the treatment of symmetries.
 
 1. Suppose a finite group $K$ forgets some auxiliary labelling by passage to orbits. A renaming $p$ that takes $K$ to itself by conjugation acts on the orbits. The fixed-orbit count is the average over $g\in K$ of the fixed counts of $gp$ **before** forgetting the labelling. Indeed a stable orbit contributes for each member $v$ exactly $|K|/|\mathrm{Orb}(v)|$ choices of $g$ carrying $pv$ to $v$. An unstable orbit contributes none. This works with invariant weights and with a nonfaithful action.
-2. Inventory multiplication allocates disjoint sets of labels to distinguished factors. A fixed allocation must allocate whole cycles. For example the factor $z_b/(z_c z_{b-c})$ for taking submultiset $c$ from $b$ is exactly $\prod_i\binom{m_i(b)}{m_i(c)}$. An $i$-cycle of positions, with identical rules at each position, filled by transported structures of inventory $F$, contributes $F^{[i]}$. Indeed a label cycle used there has to have length $ij$. There are $i$ choices of phase for it, specifying which residue class goes to a given representative position. After one turn the labels at that position form a $j$-cycle under the $i$th power. A fixed structure there determines the entire cycle of structures. Replacing $j$ by $ij$ in the normalization contributes a factor $i$ in $z$ for every cycle, precisely cancelling the phases. The weights repeat $i$ times. This applies to both label sorts, including empty allocations where allowed.
+2. Inventory multiplication allocates disjoint sets of labels to distinguished factors. A fixed allocation must allocate whole cycles. For example the factor $z_b/(z_c z_{b-c})$ for taking submultiset $c$ from $b$ is exactly $\prod_i\binom{m_i(b)}{m_i(c)}$. An $i$-cycle of positions, with identical rules at each position, filled by transported structures of inventory $F$, contributes $F^{[i]}$. Indeed a label cycle used there has to have length $ij$. There are $i$ choices of phase for it, specifying which residue class goes to a given representative position. After one turn the labels at that position form a $j$-cycle under the $`i`$th power. A fixed structure there determines the entire cycle of structures. Replacing $j$ by $ij$ in the normalization contributes a factor $i$ in $z$ for every cycle, precisely cancelling the phases. The weights repeat $i$ times. This applies to both label sorts, including empty allocations where allowed.
 
 In particular, if outer structures have additional distinctly labelled sockets, and in each socket one puts a nonempty inner structure, the composite inventory is obtained by substituting the shifted inner inventory for each socket variable. For a proof, temporarily number the sockets. A composite is an orbit of the outer object with its matching tuple of fillings under simultaneous socket renaming. Average as in principle 1 over socket permutations, using principle 2 on each cycle and allocating disjoint labels to outer and inner objects. The factor for socket cycle type $b$ becomes $1/z_b$. This proves the substitution rule even in the presence of automorphisms of the outer object.
 
@@ -112,9 +112,9 @@ In particular, if outer structures have additional distinctly labelled sockets, 
 
 With no hybrids we have the inventory $T(X)$ of nonempty unordered full binary trees. Taking the singleton or an unordered pair at the root gives
 
-$$
- T=X_1+\tfrac12\big(T^2+T^{[2]}\big).
-$$
+```math
+T=X_1+\tfrac12\big(T^2+T^{[2]}\big).
+```
 
 The two pair terms average over the identity and swap of two positions by the principles above. Thus $N_\varnothing=T$.
 
@@ -122,34 +122,34 @@ Cut inputs as in §2, now retaining ordinary leaves in the trees. Call a hybrid 
 
 For a length $i$ define the linear operator
 
-$$
- D_i=\tfrac12\left(i^2\frac{\partial^2}{\partial X_i^2}
-                    +2i\frac{\partial}{\partial X_{2i}}\right).
-$$
+```math
+D_i=\tfrac12\left(i^2\frac{\partial^2}{\partial X_i^2}
++2i\frac{\partial}{\partial X_{2i}}\right).
+```
 
 Then for nonempty $a$,
 
-$$
- N_a=\sum_{\varnothing\ne S\subseteq \mathrm{cycles}(a)}
- (-1)^{\#S-1}
- \left(\prod_{i\in S}(u^i+T^{[i]})\right)
- \left(\prod_{i\in S}D_i\right)N_{a\setminus S}.
- \tag{1}
-$$
+```math
+N_a=\sum_{\varnothing\ne S\subseteq \mathrm{cycles}(a)}
+(-1)^{\#S-1}
+\left(\prod_{i\in S}(u^i+T^{[i]})\right)
+\left(\prod_{i\in S}D_i\right)N_{a\setminus S}.
+\tag{1}
+```
 
 The cycles in the subset are individually selectable, even for equal lengths, and the products use their lengths. All derivatives act only on the last network series.
 
 To prove (1), mark a nonempty subset of terminal cycles. Given $q>0$ terminal cycles, summing the indicated signs over the choices gives $1-(1-1)^q=1$. Remove each chosen hybrid and save its output separately. Its two incoming arcs now lead to two new ordinary leaves, a pair reserved for that hybrid. The remainder is an arbitrary network on the remaining hybrid labels and its ordinary leaves including those pairs. Conversely glue each pair into the corresponding hybrid, supplying the chosen output. This creates no directed cycle since its output contains no hybrid. The old hybrids retain their outdegrees. The saved output trees are disjoint since they contain no further merges. This gives inverse operations up to swapping the two markers of each pair. The allowed outputs yield exactly the first product in (1).
 
-To see the second product, temporarily distinguish the markers in each pair. Around an $i$-cycle of removed hybrids, lifting the permutation to markers gives two $i$-cycles if the number of swaps is even, one $2i$-cycle if odd. Each case has half the lifts, independently per hybrid cycle. Principle 1 therefore requires averaging the two possibilities, even for parallel arcs. Adding a prescribed extra leaf cycle of length $j$ to a fixed-count query on the remainder is $j\partial/\partial X_j$ on its normalized series. This follows by comparing $z_{b\cup\{j\}}$ with $z_b$ and differentiating. Applying this rule once or twice gives $D_i$. The sign in (1) depends on the number of selected cycles.
+To see the second product, temporarily distinguish the markers in each pair. Around an $i$-cycle of removed hybrids, lifting the permutation to markers gives two $i$-cycles if the number of swaps is even, one $2i$-cycle if odd. Each case has half the lifts, independently per hybrid cycle. Principle 1 therefore requires averaging the two possibilities, even for parallel arcs. Adding a prescribed extra leaf cycle of length $j$ to a fixed-count query on the remainder is $j\partial/\partial X_j$ on its normalized series. This follows by comparing $`z_{b\cup\{j\}}`$ with $z_b$ and differentiating. Applying this rule once or twice gives $D_i$. The sign in (1) depends on the number of selected cycles.
 
 ## 6. Removing every bridge by inversion
 
 The following identity picks out the completely bridgeless networks.
 
-$$
- \boxed{\quad N(P,X,u)\big|_{X_i=-G^{[i]}(P,u)}=0 .\quad} \tag{2}
-$$
+```math
+\boxed{\quad N(P,X,u)\big|_{X_i=-G^{[i]}(P,u)}=0 .\quad} \tag{2}
+```
 
 There is one minus sign per leaf cycle, regardless of length.
 
@@ -157,17 +157,17 @@ Here is a proof using a unique decomposition. In a nonsingleton network delete t
 
 Keep each outgoing bridge of the root component as an edge ending at a new socket. Let $R(P,Y,u)$ inventory the resulting outer structures with socket variables $Y$ and weight $u$ per hybrid with no output, treating an edge to a socket as an output. There are no ordinary leaves within the root component. The root can be isolated in it, in which case it has two socket edges. Replacing sockets by arbitrary networks is inverse to the cut, since every attachment edge is a bridge and no internal edge of the root component becomes a bridge. Sockets in this argument are numbered only for the inventory. In particular
 
-$$
- N=X_1+R(P,(N^{[i]})_{i\ge1},u),\qquad R(P,0,u)=G(P,u).
-$$
+```math
+N=X_1+R(P,(N^{[i]})_{i\ge1},u),\qquad R(P,0,u)=G(P,u).
+```
 
 For the second equality use §1 and the fact that a nonsingleton tree has bridges. When there are no hybrids the only possible outer structure is the root with two sockets. Every other outer structure contains a hybrid.
 
 Substitute $X_i=-G^{[i]}$ and write $B$ for the resulting $N$. The substitution commutes with shifts, since a shift only reindexes the cycle variables and replaces $u$ by its power. The equations give
 
-$$
- B=R(P,(B^{[i]})_{i\ge1},u)-R(P,0,u).
-$$
+```math
+B=R(P,(B^{[i]})_{i\ge1},u)-R(P,0,u).
+```
 
 There is no constant term in $B$. If $B$ had least positive hybrid weight $d$, each term on the right would have weight at least $d+1$ from a hybrid and a socket, or at least $2d$ from two sockets. This is impossible, proving (2). All substitutions are locally finite by the positive weight of a substituted series and the degree bounds on the structures.
 
@@ -183,72 +183,72 @@ For terms through weight $K$, the queries for $N_a$ in this substitution need le
 
 Here we prove a specialization sufficient for the unrefined total. Set $u=1$ and $P_i=z^i$. Write $g(z)=G((z^i)_i,1)$. For leaf cycle type $x$ define
 
-$$
- A(n,x)=\sum_{|a|=n}\frac{n!}{z_a}N_{a,x}(1).
-$$
+```math
+A(n,x)=\sum_{|a|=n}\frac{n!}{z_a}N_{a,x}(1).
+```
 
 It is the sum over all permutations of $n$ hybrid labels of the numbers fixed with a given leaf permutation. Consequently the coefficient of $z^n X^x$ in the specialized $N$ is $A(n,x)/(n!z_x)$.
 
-**Dyadic restriction.** Any automorphism of one of these graphs has order a power of two as a permutation of vertices. It fixes the root. If its $2^d$th power fixes all vertices at directed distance at most $d$, this power acts on the at most two children of each such vertex. Squaring fixes these children too. Reachability and induction prove the assertion. A fixed labelled isomorphism class under a permutation of labels provides an automorphism on the underlying graph inducing that permutation or its inverse. Thus any nonzero fixed count uses only powers of two as cycle lengths, for both sorts of labels. With
+**Dyadic restriction.** Any automorphism of one of these graphs has order a power of two as a permutation of vertices. It fixes the root. If its $`2^d`$th power fixes all vertices at directed distance at most $d$, this power acts on the at most two children of each such vertex. Squaring fixes these children too. Reachability and induction prove the assertion. A fixed labelled isomorphism class under a permutation of labels provides an automorphism on the underlying graph inducing that permutation or its inverse. Thus any nonzero fixed count uses only powers of two as cycle lengths, for both sorts of labels. With
 
-$$
- 2n+|x|\le 14,
-$$
+```math
+2n+|x|\le 14,
+```
 
 which suffices by §7, a leaf type is represented by its four multiplicities at $1,2,4,8$. Hybrid cycle types have no 8. Use multiset notation $y\le x$, and write $\binom{x}{y}=z_x/(z_y z_{x-y})$. Write $[d]x$ for multiplying each part by $d$, and $x/d$ for dividing all parts when possible. Use $y+y$ for doubling multiplicities.
 
 **Tree row.** Put $t(x)=A(0,x)$, with $t(\varnothing)=0$. From the equation for $T$, for $x\ne\varnothing$,
 
-$$
- 2t(x)=2[|x|=1]+
- \sum_{\varnothing\ne y\lneq x}\binom{x}{y}t(y)t(x-y)
- +[2\text{ divides all parts of }x]\,2^{\ell(x)}t(x/2).
-$$
+```math
+2t(x)=2[|x|=1]+
+\sum_{\varnothing\ne y\lneq x}\binom{x}{y}t(y)t(x-y)
++[2\text{ divides all parts of }x]\,2^{\ell(x)}t(x/2).
+```
 
 Here $\lneq$ denotes proper submultiset. The shift factor is $z_x/z_{x/2}$.
 
 **Network rows.** Let $s$ be a type of selected terminal cycles, $|s|\le n$. For one such cycle of length $i$, with leaf cycles $y$ assigned to its output, use
 
-$$
- E_i(y)=
- \begin{cases}
-  1 & y=\varnothing,\\
-  i^{\ell(y)}t(y/i)& y\ne\varnothing,\ i\text{ divides every part},\\
-  0 & \text{otherwise}.
- \end{cases}
-$$
+```math
+E_i(y)=
+\begin{cases}
+1 & y=\varnothing,\\
+i^{\ell(y)}t(y/i)& y\ne\varnothing,\ i\text{ divides every part},\\
+0 & \text{otherwise}.
+\end{cases}
+```
 
 This is the phase rule of §4. Set $E(\varnothing,x)=[x=\varnothing]$. Taking one occurrence $i$ out of nonempty $s$, define
 
-$$
- E(s,x)=\sum_{y\le x}\binom{x}{y} E_i(y) E(s-\{i\},x-y).
-$$
+```math
+E(s,x)=\sum_{y\le x}\binom{x}{y} E_i(y) E(s-\{i\},x-y).
+```
 
 This allocates cycles among distinguished outputs. Define
 
-$$
- M(r,s,b)=\sum_{v\le s}\binom{s}{v}
-       A\big(r,b+v+v+[2]\bigl(s-v\bigr)\big).
-$$
+```math
+M(r,s,b)=\sum_{v\le s}\binom{s}{v}
+A\big(r,b+v+v+[2]\bigl(s-v\bigr)\big).
+```
 
 Here $v$ selects marker lifts giving two cycles each, with the remaining lifts giving double-length cycles. The denominator $2^{\ell(s)}$ is accounted for in the next formula.
 
 For $n>0$, put $r=n-|s|$ and
 
-$$
- C(n,x,s)=\frac{n!}{r!\,z_s}\, 2^{n-\ell(s)}
-  \sum_{y\le x}\binom{x}{y} E(s,y)\, M(r,s,x-y).
-$$
+```math
+C(n,x,s)=\frac{n!}{r!\,z_s}\, 2^{n-\ell(s)}
+\sum_{y\le x}\binom{x}{y} E(s,y)\, M(r,s,x-y).
+```
 
 The number of ways to choose the marked labels and the permutation on them is $\binom n{|s|}|s|!/z_s$. The remaining hybrid permutations are already summed in $A(r,\cdot)$. Including the empty selection and multiplying the signed identity (1) by $2^n$ therefore gives
 
-$$
- 2^n A(n,x)+
- \sum_{\substack{0<|s|\le n\\\ell(s)\ {\rm even}}} C(n,x,s)
- =
- \sum_{\substack{|s|\le n\\\ell(s)\ {\rm odd}}} C(n,x,s).
- \tag{3}
-$$
+```math
+2^n A(n,x)+
+\sum_{\substack{0<|s|\le n\\\ell(s)\ {\rm even}}} C(n,x,s)
+=
+\sum_{\substack{|s|\le n\\\ell(s)\ {\rm odd}}} C(n,x,s).
+\tag{3}
+```
 
 Indeed the empty selection has contribution $2^n A(n,x)$. Omitted nondyadic hybrid permutations make no contribution, since every marked fixed object would still be fixed upon forgetting the marking.
 
@@ -256,20 +256,20 @@ Every table reference in (3) besides the leading unknown has strictly smaller $n
 
 **Final extraction.** Let $p$ contain only the already computed positive degrees of $g$ below $k$. Equation (2) and §7 give
 
-$$
- k![z^k]g =
- \sum_{h=0}^k \sum_{|x|\le k-h}(-1)^{\ell(x)}
- \frac{k!}{h!\,z_x} A(h,x)
- [z^{k-h}]\prod_{i\in x}p(z^i).
- \tag{4}
-$$
+```math
+k![z^k]g =
+\sum_{h=0}^k \sum_{|x|\le k-h}(-1)^{\ell(x)}
+\frac{k!}{h!\,z_x} A(h,x)
+[z^{k-h}]\prod_{i\in x}p(z^i).
+\tag{4}
+```
 
 An empty product contributes one at degree zero only. The multiplier is integral since $z_x$ divides $|x|!$ and $h+|x|\le k$. The right side is nonnegative and divisible by $k!$ by the derivation from the orbit count. Thus natural-number subtraction of the odd sum from the even sum and natural-number division in Lean are exact here. All table references in (4) lie within the domain and have rank less than 120.
 
 The [Lean theorem](lean/Count.lean) checks existence of a table satisfying the finite equations and proves that **every** such table gives the list
 
-$$
- (1,\ 4,\ 65,\ 1993,\ 91454,\ 5539121,\ 415513391).
-$$
+```math
+(1,\ 4,\ 65,\ 1993,\ 91454,\ 5539121,\ 415513391).
+```
 
 The [mapping](lean/faithfulness.md) specifies the formal boundary. Equations (1)–(4) and the graph argument above supply the paper proof of why this computation counts generators. No assumption of asymmetry, simplicity of the graph, or correctness of any prior numerical term is needed.

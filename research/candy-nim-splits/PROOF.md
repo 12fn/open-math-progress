@@ -6,10 +6,14 @@
 
 Nitya Mani, Rajiv Nelakanti, Simon Rubinstein-Salzedo and Alexa Tholen, [*P play in Candy Nim*](https://library.slmath.org/books/Book71/files/GONC6-17.pdf#page=26), *Games of No Chance 6*, MSRI Publications 71 (2025), **Question 10.2, p. 430**.
 
-> Suppose $G=[a,b,c]$ with $a<b<c$. Then for some $j>1$, do there exist $a_1,\ldots,a_j$ with
-> $$a=a_1+\cdots+a_j=a_1\oplus\cdots\oplus a_j$$
+> Suppose $G=[a,b,c]$ with $`a<b<c`$. Then for some $j>1$, do there exist $a_1,\ldots,a_j$ with
+> ```math
+> a=a_1+\cdots+a_j=a_1\oplus\cdots\oplus a_j
+> ```
 > such that the game
-> $$H=[a_1,a_2,\ldots,a_j,b,c]$$
+> ```math
+> H=[a_1,a_2,\ldots,a_j,b,c]
+> ```
 > satisfies $V(H)\ge V(G)$?
 
 A move reduces exactly one pile by a positive integer. The last mover wins. Winning has priority over collecting candies (Definition 1.2 and Remark 1.3, p. 406). Under optimal play the value is the loser's haul minus the winner's (Definitions 2.1–2.2, p. 408). Remark 1.4, p. 407, emphasizes second-player wins, called P positions. The displayed question does not explicitly impose this restriction. We give a counterexample in P and separate the nonzero-XOR results throughout. For starts with nonzero XOR, called N positions, we keep the same payoff, loser's haul minus winner's. The paper's description of play in turns that begin with the loser, and its Lemma 2.8 ($V\ge0$), do not carry over unchanged to N positions. For instance $V([0,1,3])=-2$.
@@ -19,21 +23,23 @@ A move reduces exactly one pile by a positive integer. The last mover wins. Winn
 Definition 2.7, p. 408, allows $a_i\ge0$. **With that convention the answer is yes**. Take $j=2$ and $(a_1,a_2)=(a,0)$. The zero has no moves and changes neither score. This includes $a=0$.
 
 Call a split genuine if at least two parts are positive. Delete any zeros. For each bit $i$ let $r_i$ count the parts using it. The ordinary sum minus XOR is
-$$\sum_i 2^i\big(r_i-(r_i\bmod 2)\big).$$
+```math
+\sum_i 2^i\big(r_i-(r_i\bmod 2)\big).
+```
 Every summand is nonnegative and vanishes exactly when $r_i\le1$. Thus the possible positive parts, up to order, are precisely the partitions of the set bits of $a$ into at least two nonempty blocks, each block read as an integer. A power of two has no such split. Even restricting to splittable $a$, **the answer is no**.
 
 ## Exact evaluation · hand proof of the algorithm
 
-Write $X(S)$ for the XOR of all piles and $N(S)$ for their sum. A one-pile change from $x$ to $y<x$ changes the XOR to $X(S)\oplus x\oplus y$. From zero no move keeps it zero. From nonzero, choosing a pile containing the highest set bit of $X(S)$ and replacing it by $x\oplus X(S)$ reduces that pile and reaches zero. Induction on the sum, starting at the empty game, proves the P criterion and identifies all winning moves (also Bouton's theorem, Theorem 1.1, p. 406).
+Write $X(S)$ for the XOR of all piles and $N(S)$ for their sum. A one-pile change from $x$ to $`y<x`$ changes the XOR to $X(S)\oplus x\oplus y$. From zero no move keeps it zero. From nonzero, choosing a pile containing the highest set bit of $X(S)$ and replacing it by $x\oplus X(S)$ reduces that pile and reaches zero. Induction on the sum, starting at the empty game, proves the P criterion and identifies all winning moves (also Bouton's theorem, Theorem 1.1, p. 406).
 
 Let $W(S)$ be the future candies collected by the eventual winner. Put $W(S)=0$ whenever $N(S)=0$, that is, for the empty game and for any number of empty piles. For $N(S)>0$, over legal one-move successors $T$, use
-$$
+```math
 W(S)=
 \begin{cases}
 \min_T W(T) & X(S)=0,\ N(S)>0,\\
 \max_{T:\ X(T)=0}\big(N(S)-N(T)+W(T)\big)& X(S)\ne0.
 \end{cases}
-$$
+```
 At a nonempty P position the loser moves. The loser maximizes their own share of a fixed total by minimizing the winner's future share. Otherwise the winner must leave XOR zero and maximizes their current plus future take. Totals strictly decrease. Hence $V(S)=N(S)-2W(S)$, including on first-player wins with the same payoff convention.
 
 ## The decisive games · exact computation
@@ -65,7 +71,7 @@ assert play((4,8,20,24)) == (False,46)
 
 ## Exhaustive range and pattern · exact computation
 
-We tested every $0\le a<b<c\le63$, a complete six-bit range, and every genuine split up to permutation. This includes all games of total at most 63 satisfying the question's inequalities. The 1,953 starts with $a=0$ have no genuine split. Among positive starts, the remaining exclusions have $a$ a power of two. A failure in the next table means **every** genuine split gives a strictly lower value. Ties and gains refer to the best split.
+We tested every $`0\le a<b<c\le63`$, a complete six-bit range, and every genuine split up to permutation. This includes all games of total at most 63 satisfying the question's inequalities. The 1,953 starts with $a=0$ have no genuine split. Among positive starts, the remaining exclusions have $a$ a power of two. A failure in the next table means **every** genuine split gives a strictly lower value. Ties and gains refer to the best split.
 
 | Positive starts | All | Splittable | Splits evaluated | Failures | Ties | Gains |
 |---|---:|---:|---:|---:|---:|---:|
@@ -79,7 +85,7 @@ We tested every $0\le a<b<c\le63$, a complete six-bit range, and every genuine s
 
 ## Why some ranges continue forever · hand proof using the computed base cases
 
-Fix $a<b$ and write $d=a\oplus b$. If $c$ is at least the smallest power of two strictly above $b$, its leading bit occurs in no other pile, before or after any genuine split. The only winning move is $c\mapsto d$. The winner collects $c-d$ in both games. Thus the difference between split and original values is exactly the same as for the two positions with last pile $d$, even if $d$ is no longer the largest. In particular **every $[12,20,c]$ with $c\ge32$ fails by 2**, by the first P row. The same reasoning gives failures for all $[24,40,c]$ and $[24,41,c]$ with $c\ge64$, by 10 and 2 respectively. These extensions are N positions. We have no infinite P classification.
+Fix $`a<b`$ and write $d=a\oplus b$. If $c$ is at least the smallest power of two strictly above $b$, its leading bit occurs in no other pile, before or after any genuine split. The only winning move is $c\mapsto d$. The winner collects $c-d$ in both games. Thus the difference between split and original values is exactly the same as for the two positions with last pile $d$, even if $d$ is no longer the largest. In particular **every $[12,20,c]$ with $c\ge32$ fails by 2**, by the first P row. The same reasoning gives failures for all $[24,40,c]$ and $[24,41,c]$ with $c\ge64$, by 10 and 2 respectively. These extensions are N positions. We have no infinite P classification.
 
 ## Certificate and checks · exact computation
 

@@ -16,7 +16,9 @@ Start with M ≥ 1 chips at the origin. Let N(M) be the number of antidiagonal r
 2. **Bounds.** For every M ≥ 1, 2^(−1/3) M^(2/3) ≤ N(M) ≤ (9/2)^(1/3) M^(2/3) and T(M) ≤ (3/4) M^(5/3). For every M ≥ 2, T(M) ≥ (1/8) M^(5/3).
 3. **Limits.** N(M)/M^(2/3) → H and T(M)/M^(5/3) → B as M → ∞ through all integers, with
 
-$$(2/\pi)^{1/3}\le H\le 3(2\pi)^{-1/3},\qquad \frac{3^{2/3}}{10}\le B\le\frac{5H-(3/5)(15/2)^{2/3}}{8}.$$
+```math
+(2/\pi)^{1/3}\le H\le 3(2\pi)^{-1/3},\qquad \frac{3^{2/3}}{10}\le B\le\frac{5H-(3/5)(15/2)^{2/3}}{8}.
+```
 
 Numerically 0.860 ≤ H ≤ 1.626 and 0.208 ≤ B ≤ 0.729. For the paper's case M = 2^n, each extra doubling multiplies the height by 2^(2/3) and the firings by 2^(5/3) in the limit.
 

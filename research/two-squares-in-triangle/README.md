@@ -7,9 +7,9 @@
 **Prior work and verification (20 December 2026).** [Friedman's Squares in Triangles](https://erich-friedman.github.io/packing/squRtri/) lists 18 − 10√3 for n = 2 (Friedman's construction, June 2026). Prior proofs cover congruent squares, and an exact calculation covers unequal squares in a particular position. We found no earlier proof of the unrestricted maximum. An independent [Opus referee](audit-opus/AUDIT.md) checked the construction in exact ℚ(√3) arithmetic and the separating-direction proof line by line. It rebuilt the Lean proof (standard axioms), and found nothing better in 40,000 random-start constrained optimisations and about 108,000 exact LPs on a 3° grid. Unpublished.
 
 **Verdict — proved.** The largest sum of side lengths is
-$$
+```math
 \boxed{18-10\sqrt3}.
-$$
+```
 It lies strictly between $0.679491924311227$ and $0.679491924311228$.
 
 ## Statement settled
@@ -20,7 +20,7 @@ It lies strictly between $0.679491924311227$ and $0.679491924311228$.
 
 Friedman lists the construction as Friedman's own, in June 2026. This is [the total-perimeter family](https://erich-friedman.github.io/packing/). The decimal is supplementary. The problem inferred in shortlist item 6 is whether the displayed radical is the global maximum. There is no item-specific arXiv statement in the supplied notes. I checked the cited [Berthold et al. paper, §6.1](https://arxiv.org/pdf/2605.04850#page=16) first. Its polygon model fixes equal inner circumradii. The quotation above therefore comes from the actual record.
 
-**Precise theorem.** In a closed Euclidean equilateral triangle of side length one, take any two closed squares of positive side lengths $s,t$ with disjoint interiors. Each square is free to translate and rotate independently. Then $s+t\le18-10\sqrt3$, and equality is attained. With $q=2\sqrt3-3$, equality requires the unordered side pair $\{q,q^2\}$. Place the large square on one triangle side with the two opposite corners touching the other walls. The small square must be a largest square in the remaining equilateral triangle across the large square's opposite edge. Any of the smaller triangle's sides can support it. These choices give all maximizers.
+**Precise theorem.** In a closed Euclidean equilateral triangle of side length one, take any two closed squares of positive side lengths $s,t$ with disjoint interiors. Each square is free to translate and rotate independently. Then $s+t\le18-10\sqrt3$, and equality is attained. With $q=2\sqrt3-3$, equality requires the unordered side pair $`\{q,q^2\}`$. Place the large square on one triangle side with the two opposite corners touching the other walls. The small square must be a largest square in the remaining equilateral triangle across the large square's opposite edge. Any of the smaller triangle's sides can support it. These choices give all maximizers.
 
 The [paper proof](proof.md) treats a continuum of separating directions. A determinant bound on a triangle in each square's coordinates controls the loss from rotation. The final inequality forces a wall-parallel separator. No sampling, floating-point optimization, or unverified finite enumeration enters the proof.
 

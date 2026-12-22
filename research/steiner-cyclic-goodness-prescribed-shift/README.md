@@ -19,13 +19,13 @@
 
 **Proved for every pair in [TARGET.md](TARGET.md).** Let $v\ge37$, $v\equiv1,3\pmod6$, $s$ any positive divisor of $v$, and $U=\lfloor(5v+19)/18\rfloor$. Among Steiner triple systems invariant under addition of $s$, the greatest $K$ for which every cyclic window of length $K$ is free of whole triples is
 
-$$
+```math
 L(v,s)=\begin{cases}
 U-1 & s=1,\quad v\equiv9,15\pmod{18},\\
 U-1 & s=5,\quad v\equiv15\pmod{18},\\
 U & \text{otherwise}.
 \end{cases}
-$$
+```
 
 The [proof](proof.md) uses the supplied [base theorem](base/proof.md) and exact, solver-free checks of the [new construction tables](cert/). The short-orbit weight test detects all losses. For the other shifts the key step is a signed boundary identity allowing the same color lists to be combined at arbitrary lengths. Lengths 3 and 7 work in residue 9, lengths 3 and 10 in residue 15, with separate certificates at a few shifts and small orders.
 

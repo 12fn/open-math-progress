@@ -4,7 +4,7 @@
 
 For a finite connected graph $G$ and a specified vertex $r$, let $a_0(G,r)$ count acyclic orientations with **exactly** $r$ as source. This is the convention of Chang and Shrock, [§I, pp. 2–3, (1.3)](https://arxiv.org/pdf/1810.11322#page=3). They write $a_0(G)$ because the count is independent of $r$. In [§V, (5.5) and (5.19)](https://arxiv.org/pdf/1810.11322#page=13) the displayed statements are
 
-> $\alpha_0(\Lambda)<\alpha_{0,u,w}(\Lambda)$
+> $`\alpha_0(\Lambda)<\alpha_{0,u,w}(\Lambda)`$
 >
 > $\alpha_{0,u,w}((4\cdot8^2))=3^{1/4}\times7^{1/4}=2.140695143$.
 
@@ -42,7 +42,7 @@ We will also use a consequence for disjoint pieces. For pairwise vertex-disjoint
 
 ## 2. A forbidden pair of extreme records
 
-Truncating each vertex of the ordinary square grid leaves a cell with four ports $N,W,S,E$ in counterclockwise order, joined in that cycle. For $0\le x<m$, $0\le y<n$ use one such cell at $(x,y)$. Join $E_{x,y}$ to $W_{x+1,y}$ and $N_{x,y}$ to $S_{x,y+1}$ whenever both cells are present. These are all edges. Each old unit plaquette gives an octagon, since each corner is cut off by one square edge. Thus the bounded faces are the $mn$ squares and the $(m-1)(n-1)$ octagons. No constraint or record on the exterior face is required.
+Truncating each vertex of the ordinary square grid leaves a cell with four ports $N,W,S,E$ in counterclockwise order, joined in that cycle. For $`0\le x<m`$, $`0\le y<n`$ use one such cell at $(x,y)$. Join $E_{x,y}$ to $W_{x+1,y}$ and $N_{x,y}$ to $S_{x,y+1}$ whenever both cells are present. These are all edges. Each old unit plaquette gives an octagon, since each corner is cut off by one square edge. Thus the bounded faces are the $mn$ squares and the $(m-1)(n-1)$ octagons. No constraint or record on the exterior face is required.
 
 Use counterclockwise records throughout. Let $S_{x,y}$ now denote the square record and $O_{x,y}$ the octagon record indexed by its southwest cell. Acyclicity gives
 ```math

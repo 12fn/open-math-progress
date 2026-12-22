@@ -35,7 +35,7 @@ powers of $a$. It satisfies
 | Number of distinct moves | $122$ |
 | Maximum length | $\max(240,200n-18)$ |
 | Sum of lengths | $600n+11571$ |
-| Minimum DFA states for the winning language | $41+200n\,2^n$ |
+| Minimum DFA states for the winning language | $`41+200n\,2^n`$ |
 
 Each block of 200 heap sizes computes one step of a serial binary
 counter. Ordinary legal moves start it from zero. The win bits at

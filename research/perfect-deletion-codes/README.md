@@ -22,13 +22,13 @@ The two lists are in **cert/4-19-62** and **cert/4-34-196**. Two separate progra
 |34|196|1156|1 of size 3, 17 of size 5 and 178 of size 6|
 
 Define the usual bounds
-$$
+```math
 L_n(q)=\left\lceil\frac qn\left\lceil\frac{2q}{n-1}\right\rceil\right\rceil,
 \qquad
 U_n(q)=q+\left\lfloor\frac qn\left\lfloor\frac{2(q-1)}{n-1}\right\rfloor\right\rfloor .
-$$
+```
 All intervals below contain integers only. For every positive $q$ the completed classification is
-$$
+```math
 S_4(q)=
 \begin{cases}
 [4,6] & q=4,\\
@@ -36,7 +36,7 @@ S_4(q)=
 [15,19] & q=9,\\
 [L_4(q),U_4(q)] & \text{otherwise}.
 \end{cases}
-$$
+```
 In particular the two completed intervals are $[62,76]$ and $[196,221]$. At nine letters the row rests on Wei and Ge alone. We read their paper only through the linked copy.
 
 **Credit.** Bours gave the upper bound. [Chee, Ge and Ling](https://arxiv.org/pdf/1008.1343) gave the lower bound, the group-filling construction, the two exceptional spectra at 4 and 6, and the interval outside those and 19 possible exceptions. Wei and Ge determined the remaining cases including 9, apart from the two minima just verified. The two lists came from an earlier automated search in this project. The 34-letter list incorporates Chee–Ge–Ling's ten-point construction. The only new length-four inputs are the two witnesses.
@@ -44,15 +44,15 @@ In particular the two completed intervals are $[62,76]$ and $[196,221]$. At nine
 ## Length five
 
 Let $[P]$ equal one when $P$ holds and zero otherwise. Put
-$$
+```math
 A(q)=L_5(q)+[q\bmod10\in\{4,6\}],\qquad
 B(q)=U_5(q)-[q\bmod10\in\{7,9\}].
-$$
+```
 Then $S_5(q)\subseteq[A(q),B(q)]$ for every positive $q$, with **equality for all sufficiently large $q$**. Equality also holds explicitly for every $45\cdot5^a7^b9^c$ with $a,b,c$ nonnegative integers. The proof gives a universal obstruction to the original lower bound in residues 4 and 6. For the eventual construction, small collections first cover all loops. A degree correction and [Barber, Kühn, Lo and Osthus, Theorem 1.2](https://arxiv.org/pdf/1410.5750#page=2) then allow the remaining pairs to be covered by ordinary five-letter words.
 
 | $q$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|
-| $S_5(q)$ | $\{1\}$ | $[1,2]$ | $[2,3]$ | $[3,4]$ | $[4,7]$ | $[5,8]$ | $[7,10]$ | $[8,12]$ | $[9,15]$ |
+| $S_5(q)$ | $`\{1\}`$ | $[1,2]$ | $[2,3]$ | $[3,4]$ | $[4,7]$ | $[5,8]$ | $[7,10]$ | $[8,12]$ | $[9,15]$ |
 
 For every positive power $q$ of five the proved interval includes every size from $q(q+3)/10$ through $q(q+9)/10$. Examples include 70–85 at 25 and 1600–1675 at 125. At 45 the exact spectrum is 207–243.
 

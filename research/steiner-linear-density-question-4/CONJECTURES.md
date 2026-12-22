@@ -2,9 +2,9 @@
 
 ## Proved
 
-* **Endpoints help strictly.** The exact ordered-word certificates and lifting theorem give $0.29439<\alpha<0.29448$. The supplied cyclic formula gives $5/18$. The gap exceeds $14951/900000$.
+* **Endpoints help strictly.** The exact ordered-word certificates and lifting theorem give $`0.29439<\alpha<0.29448`$. The supplied cyclic formula gives $5/18$. The gap exceeds $14951/900000$.
 * **No asymptotic split by residue.** The positive bin construction works for every sufficiently large $v\equiv1,3\pmod6$. The only pair-count congruences needed in the proof are divisibility of the number of pairs by three and even point degrees.
-* **Bin approximation.** With $a_m$ as in [the proof](proof.md), $|a_m-m\alpha|\le1$ and $a_{2m}-2a_m\in\{-1,0,1\}$. These are all-resolution theorems.
+* **Bin approximation.** With $a_m$ as in [the proof](proof.md), $|a_m-m\alpha|\le1$ and $`a_{2m}-2a_m\in\{-1,0,1\}`$. These are all-resolution theorems.
 * **Continuous characterization.** The maximum essential lower bound on the range of three pairwise independent uniform points in the unit interval equals the same $\alpha$. This follows from the construction, compactness and binning.
 
 ## Empirical only

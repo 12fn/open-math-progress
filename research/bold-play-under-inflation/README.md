@@ -6,7 +6,7 @@ A gambler wants to reach a fixed target. Each bet pays net odds $r$ and wins wit
 
 Robert W. Chen, Larry A. Shepp, Yi-Ching Yao and Cun-Hui Zhang, *On Optimality of Bold Play for Primitive Casinos in the Presence of Inflation*, Journal of Applied Probability 42 (2005), 121–137, [§5, p. 137](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E72E029975CA4119567F7EA529BBD680/S0021900200000103a.pdf/x.pdf#page=17), write
 
-> Thus, we conjecture that the bold strategy is optimal for $0<\alpha<r<1$ and $\tfrac12<w\le 1/(1+r)$.
+> Thus, we conjecture that the bold strategy is optimal for $`0<\alpha<r<1`$ and $`\tfrac12<w\le 1/(1+r)`$.
 
 "Optimal" means that it maximizes the probability of ever reaching the target, from every starting fortune. The conjecture goes back to Chen, Shepp and Zame, [*A bold strategy is not always optimal in the presence of inflation*](https://doi.org/10.1239/jap/1082999089), J. Appl. Probab. 41 (2004), 587–592, who stated it for all $w\le1/(1+r)$ (Conjecture 1). The 2005 paper proved the part $w\le\tfrac12$ and restated the rest.
 
@@ -25,25 +25,25 @@ The effect is small. In both examples our numerical estimates put the largest po
 Put $\beta=(1+\alpha)/(1+r)$ and $d=(1-r)/r^2$, and let $B(x)$ be the probability that bold play eventually succeeds from fortune $x$.
 
 1. **An open set of failures.** In the conjectured range, bold play fails whenever
-$$
+```math
 \beta<r\quad\text{and}\quad (1+\alpha)\,w(2w-1)>(1-w)^2 d.
-$$
-2. **Fair odds.** When $w=1/(1+r)$, bold play fails for every $0<\alpha<r^2+r-1$.
-3. **An exact criterion near $w=\tfrac12$.** For every $0<a<1$ there is an explicit $\epsilon(a)>0$ such that, whenever $a\le\alpha<r<1$, $\tfrac12<w\le1/(1+r)$ and $w\le\tfrac12+\epsilon(a)$, bold play fails if and only if
-$$
+```
+2. **Fair odds.** When $w=1/(1+r)$, bold play fails for every $`0<\alpha<r^2+r-1`$.
+3. **An exact criterion near $w=\tfrac12$.** For every $`0<a<1`$ there is an explicit $\epsilon(a)>0$ such that, whenever $`a\le\alpha<r<1`$, $`\tfrac12<w\le1/(1+r)`$ and $w\le\tfrac12+\epsilon(a)$, bold play fails if and only if
+```math
 \beta<r\quad\text{and}\quad (1-w)^2 B(d)<w(2w-1).
-$$
+```
 The constant is small, about $7\times10^{-5}$ at $a=1/2$.
-4. **Two ends of the range.** For fixed $\alpha>0$ and $r$ close enough to 1, the criterion covers every $w$ in the range, and there is a single switch from optimal to not optimal. For fixed $r<1$, bold play is optimal over the whole range once inflation is close enough to $r$.
+4. **Two ends of the range.** For fixed $\alpha>0$ and $r$ close enough to 1, the criterion covers every $w$ in the range, and there is a single switch from optimal to not optimal. For fixed $`r<1`$, bold play is optimal over the whole range once inflation is close enough to $r$.
 
 The full classification is open. Proofs are in [proof.md](proof.md), open questions in [CONJECTURES.md](CONJECTURES.md).
 
 ## Prior work and credit
 
-- **The method has a precedent.** Chen, Shepp and Zame (2004) already compared a smaller first bet followed by bold play with bold play from the start, and found failures for payout $r>1$. We use the same comparison for $r<1$. The 2005 paper gives the recursion for $B$ and the one-step test that we use.
+- **The method has a precedent.** Chen, Shepp and Zame (2004) already compared a smaller first bet followed by bold play with bold play from the start, and found failures for payout $r>1$. We use the same comparison for $`r<1`$. The 2005 paper gives the recursion for $B$ and the one-step test that we use.
 - **Bold play is optimal at some fortunes.** The 2005 paper proves this for a list of special starting fortunes in the conjectured range. Our examples start elsewhere, so there is no conflict.
-- **Finite deadlines.** [Yao (2007)](https://doi.org/10.1239/jap/1175267173) shows that bold play can fail for $r<1$ with a finite deadline and no inflation. That does not decide the case without a deadline.
-- **Discounted casinos.** In a different model, where the reward shrinks with time and the fortune does not, [Chen (1977)](https://doi.org/10.1007/BF00535184) found that bold play can fail for $w>\tfrac12$, and [Chen and Zame (1979)](https://doi.org/10.1007/BF00535498) proved that it is optimal for the remaining payouts. The golden-ratio payout $(\sqrt5-1)/2$ is the boundary between the two, and the condition $\beta<r$ here also needs $r$ above it. We could not get the full text of these two papers and rely on Yao's summary of them.
+- **Finite deadlines.** [Yao (2007)](https://doi.org/10.1239/jap/1175267173) shows that bold play can fail for $`r<1`$ with a finite deadline and no inflation. That does not decide the case without a deadline.
+- **Discounted casinos.** In a different model, where the reward shrinks with time and the fortune does not, [Chen (1977)](https://doi.org/10.1007/BF00535184) found that bold play can fail for $w>\tfrac12$, and [Chen and Zame (1979)](https://doi.org/10.1007/BF00535498) proved that it is optimal for the remaining payouts. The golden-ratio payout $(\sqrt5-1)/2$ is the boundary between the two, and the condition $`\beta<r`$ here also needs $r$ above it. We could not get the full text of these two papers and rely on Yao's summary of them.
 
 We found no earlier counterexample or claim for the case settled here, but citation searches were incomplete. We make no priority claim.
 

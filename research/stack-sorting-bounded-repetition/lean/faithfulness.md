@@ -15,7 +15,7 @@ nor a requirement that all alphabet symbols occur.
 | $231$ | `Has231` asks for `[a,c,b]` with `b < a` and `a < c`. |
 | $2^{m+1}1$ | `HasRepeat m` uses `replicate (m+1) a ++ [b]` with `b < a`. Equality of the first $m+1$ values is required. |
 | Output queue and stack | The pair given to `step` has the output in chronological order first and the stack **top first** second. Both start empty. |
-| Rules (iii) and (iv) | `unload m x` returns the list of pops and the remaining stack. It pops $y$ if $y<x$ or if $y=x$ and the initial run, measured by `takeWhile (· == y)`, has length exactly $m$. It recurses on the tail with the same pending $x$. |
+| Rules (iii) and (iv) | `unload m x` returns the list of pops and the remaining stack. It pops $y$ if $`y<x`$ or if $y=x$ and the initial run, measured by `takeWhile (· == y)`, has length exactly $m$. It recurses on the tail with the same pending $x$. |
 | Rules (i), (ii) and a nonfull tie | `unload` stops. `step` appends the returned pops to the output, then puts $x$ at the head of the remaining stack. |
 | One pass $s_m$ | `scan` folds `step` left to right. `sortPass` appends the remaining stack as stored. Its head is the most recent surviving push, so this is the paper's final drain. |
 

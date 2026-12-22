@@ -1,6 +1,6 @@
 # One conjecture beyond the checked range
 
-**Conjecture.** For every integer $m\ge42$ there are no binary words $a,b$ of lengths $2m-1,2m+1$ with $C_a(k)+C_b(k)=0$ for all $1\le k<2m$. Equivalently, in light of the results here, the complete list of seed lengths $M\ge6$ even, including Golay numbers, is $6,8,12,16,20,24,28,48,56$.
+**Conjecture.** For every integer $m\ge42$ there are no binary words $a,b$ of lengths $2m-1,2m+1$ with $C_a(k)+C_b(k)=0$ for all $`1\le k<2m`$. Equivalently, in light of the results here, the complete list of seed lengths $M\ge6$ even, including Golay numbers, is $6,8,12,16,20,24,28,48,56$.
 
 **Evidence.** Both programs cover every $M=4m$ with $2\le m\le41$. In increasing order of $m$ the nonzero normalized counts are $2,4,4,2,2,4,8,4$ at $m=2,3,4,5,6,7,12,14$. Every $m=15,\ldots,41$ gives zero. The exact per-level data and every leaf are in [cert/spectrum.txt](cert/spectrum.txt). Use the following commands in the workspace root.
 

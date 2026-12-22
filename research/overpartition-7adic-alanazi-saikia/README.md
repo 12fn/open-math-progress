@@ -5,10 +5,10 @@
 [Alanazi and Saikia, *Two-Parameter Restricted Overpartitions and their Arithmetic Properties*, arXiv:2612.27900v1, p. 24](https://arxiv.org/pdf/2612.27900v1#page=24) state
 
 > **Conjecture 7.2.** For all $k\geq 1$ and all $n\geq 0$, we have
-> $$
+> ```math
 > \overline{P}_{7,4}\bigl(4\cdot7^k(n+1)-1\bigr)
 > \equiv 0\pmod{7^{1+\lfloor k/2\rfloor}}.
-> $$
+> ```
 
 Here no part is divisible by 7 and no overlined part is divisible by 4.
 
@@ -21,10 +21,10 @@ Alanazi and Saikia (December 2026) proved k = 1 in [Theorem 1.10](https://arxiv.
 After extracting the progression $4s-1$, one application of $U_7$ gives a function in a space with allowed poles only at cusp zero of $X_0(56)$. Its starting expansion is determined by 72 principal coefficients. The later spaces grow, but the same six eta quotients multiplied by successive powers of one modular function give a basis in blocks indexed by $a\ge0$.
 
 At infinity, reduction modulo 7 puts the image of each block in the span of lower blocks. At cusp zero, the principal part after applying $U_7$ is a dilation divided by 7. Using both expansions gives
-$$
+```math
 2v_7(u_{b,j})\ge b-a+1
-$$
-for every transition from block $a$ to block $b$. Together with the starting identity this gives $2v_7(d_{a,i}^{(k)})\ge k+1+a$ for every coefficient of the $k$th extraction in this basis. The integral series of the basis elements give the required divisibility.
+```
+for every transition from block $a$ to block $b$. Together with the starting identity this gives $2v_7(d_{a,i}^{(k)})\ge k+1+a$ for every coefficient of the $`k`$th extraction in this basis. The integral series of the basis elements give the required divisibility.
 
 ## Verification
 

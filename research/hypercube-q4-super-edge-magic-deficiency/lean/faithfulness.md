@@ -27,7 +27,7 @@ change only that bit.
 ## The labeling and minimum
 
 * `Numbers f lo n` gives both bounds on every value, injectivity, and a
-  preimage for every value $lo+j$ with $0\le j<n$.
+  preimage for every value $lo+j$ with $`0\le j<n`$.
 * `Super d` existentially quantifies the two label functions and the
   valence. Its ranges are $[1,16+d]$ on vertices and $[17+d,48+d]$
   on edges. These bijections combine to a bijection on the disjoint union

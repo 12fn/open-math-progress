@@ -8,7 +8,7 @@
 
 Here $V$ is the best online expected sum even with the specified order known and $P$ is the expected sum of the three largest realized values. Any guarantee against adversarial order must work on this order.
 
-**Stronger result.** The [proof](proof.md) identifies the exact infimum $\rho=1/c_*$ by the unique zero in equation (1) and proves
+**Stronger result.** The [proof](proof.md) identifies the exact infimum $`\rho=1/c_*`$ by the unique zero in equation (1) and proves
 
 ```math
 0.68523537308737325534163 < \rho < 0.68523537308737325534164 .

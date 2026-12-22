@@ -4,11 +4,11 @@ Let $U_k$ be the diagram monoid of uniform block permutations on $k$ positions, 
 
 **Theorem.** With the notation of [Orellana, Saliola, Schilling and Zabrocki, §6.3](https://arxiv.org/pdf/2405.09710#page=14),
 
-$$
+```math
 n_k=\#\{M\text{ a submonoid}: S_k\subseteq M\subseteq U_k\},
 \qquad
 n_{15}=296\,674\,841\,799,\qquad n_{16}=160\,648\,537\,149\,776.
-$$
+```
 
 This is a computer-assisted proof. Sections 1–2 give a self-contained argument for the reduction in the paper. Sections 3–5 justify the finite computations. The [replay instructions](README.md#replay) are part of the numerical proof.
 
@@ -24,11 +24,11 @@ Multiplication stacks diagrams and identifies the middle rows. Let $P,Q$ be the 
 
 Remove $1^k$ from the integer partitions of $k$. For each remaining partition $a$ let $s(a)$ be its smallest part greater than 1. Define
 
-$$
+```math
 a\preceq b \quad\Longleftrightarrow\quad
 \text{the parts of }b\text{ can be grouped to sum to the parts of }a
 \quad\text{and}\quad s(a)\ge s(b).
-$$
+```
 
 This is a partial order. Groupings compose, an unchanged grouping gives reflexivity, and a proper grouping strictly reduces the number of parts. The weak comparison is that of [Theorem 3.4](https://arxiv.org/pdf/2405.09710#page=6). The summary in Theorem 1.1 of v1 prints a strict comparison. The following proof accounts for equality even for different types.
 
@@ -59,13 +59,17 @@ Each file in [cert](cert/) contains an order, its vertex count, all lower cones,
 
 The generator computes independent-set counts $A(T)$ on induced vertex sets. With $N[x]$ the closed neighborhood, exclusion and inclusion give
 
-$$ A(\varnothing)=1,\qquad A(T)=A(T\setminus\{x\})+A(T\setminus N[x])\quad(x\in T). $$
+```math
+A(\varnothing)=1,\qquad A(T)=A(T\setminus\{x\})+A(T\setminus N[x])\quad(x\in T).
+```
 
 Components multiply since choices in different components have no cross edges. In particular each isolate contributes two. The generator caches results by full masks with equality checked, guards all count arithmetic against overflow, and compares with the direct full-graph calculation.
 
 The checker computes the **number of downsets** $D(T)$ of the induced order. With $L_x,H_x$ the inclusive lower and upper cones in the full order,
 
-$$ D(\varnothing)=1,\qquad D(T)=D(T\setminus L_x)+D(T\setminus H_x)\quad(x\in T). $$
+```math
+D(\varnothing)=1,\qquad D(T)=D(T\setminus L_x)+D(T\setminus H_x)\quad(x\in T).
+```
 
 In the first class $x$ belongs to the downset, so all of $T\cap L_x$ is forced. Adjoining those points to any downset of the remainder works because they already form a downset. In the other class no point above $x$ can belong, and the remainder is itself downward closed in $T$. Both classes are disjoint and exhaustive. An isolate in the comparability graph is freely included or omitted. The checker finds nonisolates by intersecting $T$ with the union of the open neighborhoods of its elements. The byte lookup tables compute this union by bitwise OR. The priority permutation affects only which pivot is chosen. Each recursion reduces the set strictly and uses exact Python integers.
 

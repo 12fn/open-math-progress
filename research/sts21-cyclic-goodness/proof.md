@@ -34,12 +34,12 @@ circular distance $d$.
 | $w(d)$ | −8 | −7 | −5 | −3 | −1 | 1 | 8 | 6 | 4 | 4 |
 
 Every distance occurs 21 times. For fixed $1\le d\le10$, the pairs
-$\{i,i+d\}$ as $i$ runs modulo 21 are distinct, since $2d$ is nonzero
+$`\{i,i+d\}`$ as $i$ runs modulo 21 are distinct, since $2d$ is nonzero
 modulo 21, and they exhaust the pairs of that distance. Hence the total
 weight of all pairs is
-$$
+```math
 21\sum_{d=1}^{10} w(d)=21(-1)=-21.
-$$
+```
 
 **Claim.** Every triple that fails to fit inside seven consecutive positions
 has nonnegative total weight on its three pairs.
@@ -47,19 +47,19 @@ has nonnegative total weight on its three pairs.
 For such a triple, $c\le14$ by the gap criterion. Also $c\ge7$ by
 averaging, and $b\le10$ since $a\ge1$ and $c\ge b$. The three pair
 distances are therefore
-$$
+```math
 a,\qquad b,\qquad d=\min(c,21-c)=\min(c,a+b).
-$$
+```
 In particular $7\le d\le10$ and $d\le a+b$.
 
 * If $b\ge7$, the pairs of distances $b,d$ each weigh at least 4,
   and the third weighs at least $-8$.
 * If $b\le6$, the table gives $w(t)\ge 2t-11$ for $1\le t\le6$
   and $w(t)\ge22-2t$ for $7\le t\le10$. Thus
-  $$
+  ```math
   w(a)+w(b)+w(d)\ge (2a-11)+(2b-11)+(22-2d)
-                   =2(a+b-d)\ge0.
-  $$
+  =2(a+b-d)\ge0.
+  ```
 
 This proves the claim. In a cyclically 7-good ordering every block
 would satisfy the claim. Summing over those blocks would count each
@@ -73,14 +73,14 @@ translates of the following four starters.
 
 | Starter | Shorter pair distances | Clockwise gaps |
 |---|---|---|
-| $\{0,1,10\}$ | $1,9,10$ | $1,9,11$ |
-| $\{0,2,6\}$ | $2,4,6$ | $2,4,15$ |
-| $\{0,3,8\}$ | $3,5,8$ | $3,5,13$ |
-| $\{0,7,14\}$ | $7,7,7$ | $7,7,7$ |
+| $`\{0,1,10\}`$ | $1,9,10$ | $1,9,11$ |
+| $`\{0,2,6\}`$ | $2,4,6$ | $2,4,15$ |
+| $`\{0,3,8\}`$ | $3,5,8$ | $3,5,13$ |
+| $`\{0,7,14\}`$ | $7,7,7$ | $7,7,7$ |
 
 Each distance other than 7 occurs on precisely one pair among the
 starters. Its 21 translates cover each pair of that distance once.
-The last starter gives the seven cosets of $\{0,7,14\}$, each taken
+The last starter gives the seven cosets of $`\{0,7,14\}`$, each taken
 once. Two distinct points have distance 7 exactly when they lie in
 the same coset. This proves unique pair coverage at every distance.
 

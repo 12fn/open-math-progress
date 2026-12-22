@@ -31,7 +31,7 @@ Use the following standard kind of sufficient covering proof, allowing rounding.
 ```math
 \sum_i(1-\theta_i)<1.
 ```
-For each $S\subseteq L_i$ with $w_i(S)=\sum_{p\in S}w_{ip}<\theta_i$, some deletion in part $i$ must contain $S$. Call these the **rounded** conditions. The **unrounded** conditions require all $\theta_i=1$. We consider feasible FOT systems obeying the assignment and these conditions. This includes the linear block constructions (every graph a clique), and allows different weights within a block, different numbers of deletions, nonclique blocks, and arbitrary tournaments on uncovered pairs. The theorem concerns the specified cores and assignments. It makes no assumption that every feasible FOT system admits such an assignment or certificate.
+For each $S\subseteq L_i$ with $`w_i(S)=\sum_{p\in S}w_{ip}<\theta_i`$, some deletion in part $i$ must contain $S$. Call these the **rounded** conditions. The **unrounded** conditions require all $\theta_i=1$. We consider feasible FOT systems obeying the assignment and these conditions. This includes the linear block constructions (every graph a clique), and allows different weights within a block, different numbers of deletions, nonclique blocks, and arbitrary tournaments on uncovered pairs. The theorem concerns the specified cores and assignments. It makes no assumption that every feasible FOT system admits such an assignment or certificate.
 
 Here is the exact optimization in this class. For fixed assignment and weights set
 ```math
@@ -66,7 +66,7 @@ Their lists of unordered circular distances, sorted in each row, partition $1,\l
 b(37)\le3\cdot16+34\cdot18=660<666.
 ```
 
-For 40 use the one-dimensional subspaces of $\mathbb F_3^4$, and one label per two-dimensional subspace, incident to its contained points. There are $(81-1)/2=40$ points, each pair spans its unique line of $(9-1)/2=4$ points, and the other 39 points split into 13 triples through any given point. There are $40\cdot13/4=130$ lines. With weight $1/4$, threshold 1 and three deletions throughout, the cost is $40(13+6)=760<780$. This example was already public, as a side remark in a [benchmark answer by Claude-Fable-5.2](https://huggingface.co/datasets/MathArena/arxivmath-1026_outputs/viewer/default/train?row=196). The same three exceptions as above give cost 754 in the rounded class. Both work for all $k\ge59$. Adding vertices by arcs as in §1 preserves either class. The independent checker `check_design.py` checks all pairs, all prescribed deletion patterns, their contacts, costs and the weight certificates. The two examples without exceptions also explain the tie at 39 from merely retaining 39 parts at cost 19 each. In the uniform linear case of block size $a\ge2$, replication $r\ge a-1$ and $a-1$ deletions the average saving is $r(a-3)/2-(a-1)(a-2)$ by subtracting the incidence and deletion costs from the $r(a-1)/2$ pairs per vertex on average. For $a\le3$ this cannot be positive, for $a=4$ it requires $r\ge13$, and for $a\ge5$ it requires $r>2a+4/(a-3)$, hence $r(a-1)>39$.
+For 40 use the one-dimensional subspaces of $\mathbb F_3^4$, and one label per two-dimensional subspace, incident to its contained points. There are $(81-1)/2=40$ points, each pair spans its unique line of $(9-1)/2=4$ points, and the other 39 points split into 13 triples through any given point. There are $40\cdot13/4=130$ lines. With weight $1/4$, threshold 1 and three deletions throughout, the cost is $`40(13+6)=760<780`$. This example was already public, as a side remark in a [benchmark answer by Claude-Fable-5.2](https://huggingface.co/datasets/MathArena/arxivmath-1026_outputs/viewer/default/train?row=196). The same three exceptions as above give cost 754 in the rounded class. Both work for all $k\ge59$. Adding vertices by arcs as in §1 preserves either class. The independent checker `check_design.py` checks all pairs, all prescribed deletion patterns, their contacts, costs and the weight certificates. The two examples without exceptions also explain the tie at 39 from merely retaining 39 parts at cost 19 each. In the uniform linear case of block size $a\ge2$, replication $r\ge a-1$ and $a-1$ deletions the average saving is $r(a-3)/2-(a-1)(a-2)$ by subtracting the incidence and deletion costs from the $r(a-1)/2$ pairs per vertex on average. For $a\le3$ this cannot be positive, for $a=4$ it requires $r\ge13$, and for $a\ge5$ it requires $r>2a+4/(a-3)$, hence $r(a-1)>39$.
 
 ### Reduction and local lemma
 
@@ -92,7 +92,7 @@ The first also applies to empty lists. The second implies the first in its range
 
 ### Global argument
 
-Set $\delta_i=1-\theta_i$ and $v_{ip}=\min(1,w_{ip}/\theta_i)$, well-defined since all $\delta_i<1$. Every subset with $d$-sum $>B_i$ has normalized sum at least one, even after capping. Also $\sum_i\theta_i v_{ip}\le1$ on each label. In the unrounded case $t\le39$, sum the first inequality of (3) over parts and use $A_{ip}\le a_p$. This bounds the first sum in (2) by $\sum_p a_p$.
+Set $\delta_i=1-\theta_i$ and $v_{ip}=\min(1,w_{ip}/\theta_i)$, well-defined since all $`\delta_i<1`$. Every subset with $d$-sum $>B_i$ has normalized sum at least one, even after capping. Also $\sum_i\theta_i v_{ip}\le1$ on each label. In the unrounded case $t\le39$, sum the first inequality of (3) over parts and use $A_{ip}\le a_p$. This bounds the first sum in (2) by $\sum_p a_p$.
 
 In the rounded case $t\le36$, draw a random index $J$, equal to $j$ with probability $\delta_j$, otherwise null. If $J=j$, use $D_j-2B_j\le D_j$. At each neighbor $i$ of $j$ use the second inequality of (3) marking their unique assigned label $p$. At all other vertices use the first inequality. With null index use the first everywhere. Write $N_p(i)$ only for graph neighbors, excluding arcs. Conditional on $J=j$, the $D_j$ terms at incident labels combine with the $-1$ terms at neighbors to give exactly $-1$ per label through $j$, since $d_{jp}-\deg_{G_p}(j)=-1$. Taking expectations gives
 ```math
@@ -128,7 +128,7 @@ This completes the class theorem. Equation (1) can in principle hold without eit
 
 ## 4. An unrestricted failure at 36 by parity and enlargement of one core
 
-Let $V=\{0,\dots,35\}$, with first half $A=\{0,\dots,17\}$. Partition $V$ into four consecutive intervals of length nine. Add $s$ modulo nine within each interval simultaneously for $0\le s<9$ to each starter below.
+Let $`V=\{0,\dots,35\}`$, with first half $`A=\{0,\dots,17\}`$. Partition $V$ into four consecutive intervals of length nine. Add $s$ modulo nine within each interval simultaneously for $`0\le s<9`$ to each starter below.
 ```text
  0  1  9 11        18 19 27 29
  0  2 18 21         0  3 23 35         0 12 22 26
@@ -186,7 +186,7 @@ For $r\to\infty$, $r/m\to0$,
 ```math
 \rho_{m,r}\le\alpha+O(1/r+r/m). \tag{5}
 ```
-Indeed put $x=rj/m$. For $x\ge4$ the quotient is at most $1/4<\alpha$ (test $x=2$ in the maximum). For $0<x<4$, for sufficiently large parameters the probability of no sampled occurrence is
+Indeed put $x=rj/m$. For $x\ge4$ the quotient is at most $`1/4<\alpha`$ (test $x=2$ in the maximum). For $`0<x<4`$, for sufficiently large parameters the probability of no sampled occurrence is
 $\prod_{\ell=0}^{r-1}(1-j/(m-\ell))$. Its log is $-x+O(xr/m+x^2/r)$ by the Taylor bound for $\log(1-u)$ on $0\le u\le1/2$. The ratio of the probability of one occurrence to that of zero is $rj/(m-j-r+1)\ge x$. Thus $H_{m,r}(j)\le1-(1+x)e^{-x}+O(x(r/m+1/r))$, proving (5).
 
 **Theorem.** For the original unrestricted problem,
@@ -194,13 +194,13 @@ $\prod_{\ell=0}^{r-1}(1-j/(m-\ell))$. Its log is $-x+O(xr/m+x^2/r)$ by the Taylo
 b(t)\ge \frac{2}{3^{3/4}\sqrt{\alpha}}\,t^{3/2}-O(t^{5/4}).
 \tag{6}
 ```
-The coefficient is greater than $1.60$. The maximum occurs at the positive root $u$ of $e^u=1+u+u^2$. Uniqueness follows since $(e^u-1-u)/u^2$ is strictly increasing from $1/2$ to infinity by its power series. Differentiation gives $\alpha=u/(1+u+u^2)$. In particular $u>1.79$ (sum the exponential series through degree 12 at $1.79$ and bound the remaining tail by its first term times $1/(1-1.79/14)$). Consequently $\alpha<0.299$, sufficient for the numerical claim.
+The coefficient is greater than $1.60$. The maximum occurs at the positive root $u$ of $e^u=1+u+u^2$. Uniqueness follows since $(e^u-1-u)/u^2$ is strictly increasing from $1/2$ to infinity by its power series. Differentiation gives $\alpha=u/(1+u+u^2)$. In particular $u>1.79$ (sum the exponential series through degree 12 at $1.79$ and bound the remaining tail by its first term times $1/(1-1.79/14)$). Consequently $`\alpha<0.299`$, sufficient for the numerical claim.
 
 **Proof.** Take $m=\lceil t^{3/4}\rceil$ and $c=d_m/\sqrt t$. If $c\ge2$ the last $t-m+1$ costs suffice. Otherwise, $B_m\le cm\sqrt t$. For all $d_i\le 10\sqrt t$ take $r=d_i+\lceil t^{1/4}\rceil$ in (4), permissible for sufficiently large $t$. By (5),
 ```math
 \frac it\le\alpha c\,\frac{d_i}{\sqrt t}+O(t^{-1/4})
 ```
-uniformly. If $c\le1/4$, all $i\ge 9t/10$ must have $d_i>10\sqrt t$ and all $i\ge t/2$ have $d_i>6\sqrt t$ for sufficiently large $t$, already enough. For $1/4<c<2$, we can use a larger fixed cutoff, say $20\sqrt t$, in exactly the same argument. Beyond this cutoff $d_i/\sqrt t\ge (i/t)/(\alpha c)$ is automatic since $\alpha>1/4$. Therefore for $i\ge m$ we have
+uniformly. If $c\le1/4$, all $i\ge 9t/10$ must have $d_i>10\sqrt t$ and all $i\ge t/2$ have $d_i>6\sqrt t$ for sufficiently large $t$, already enough. For $`1/4<c<2`$, we can use a larger fixed cutoff, say $20\sqrt t$, in exactly the same argument. Beyond this cutoff $d_i/\sqrt t\ge (i/t)/(\alpha c)$ is automatic since $\alpha>1/4$. Therefore for $i\ge m$ we have
 ```math
 d_i/\sqrt t\ge\max\{c,(i/t)/(\alpha c)\}-O(t^{-1/4}).
 ```
@@ -223,15 +223,15 @@ In fact for the actual $a$, every $d_i$ passes the tests. Using just a subset of
 
 ### A stronger finite inequality and computation
 
-For $z\ge0$ let $q_z$ be the number of costs at most $z$. Choose $z+2\le r\le m$, $s=r-z$ and $N=\binom mr$. For each $1\le j\le m$ put $n_0=\binom{m-j}{r}$, $n_1=j\binom{m-j}{r-1}$, $n_* =j\binom{m-j-1}{r-2}$ if $j<m$, zero otherwise. Then
+For $z\ge0$ let $q_z$ be the number of costs at most $z$. Choose $z+2\le r\le m$, $s=r-z$ and $N=\binom mr$. For each $1\le j\le m$ put $n_0=\binom{m-j}{r}$, $n_1=j\binom{m-j}{r-1}$, $`n_* =j\binom{m-j-1}{r-2}`$ if $`j<m`$, zero otherwise. Then
 ```math
 q_z\le C(m,r,z) B_m,\quad
 C(m,r,z)=\max_{1\le j\le m}
 \frac{s(N-n_0)-(s-1)(n_1-n_*)}{sjN}. \tag{8}
 ```
-Use the same $T$ as in (4). It already hits all edges of each selected low-cost part. Indeed if $X_h$ misses $T$ and $h\in R$, no other sampled petal hits $X_h$, so a surviving edge in that part would need $r-1>z$ other points. For unselected low-cost parts with a surviving edge, at least $s$ distinct points of their core have sampled petal multiplicity one. Charge $1/s$ per such point to pay for an extra core point. At a point of multiplicity $j$ among the $m$ petals, zero sampled occurrences cost nothing, at least two cost one, and one occurrence costs at most $1/s$ unless the point's core is also selected, when it costs one. At most $n_*$ selections have this last coincidence by the disjointness of the cores and the fact that a point in a core is absent from its own petal. This gives (8) by expectation and the subfamily property. For fixed $m,r$ this improves the test in (4) when $s\ge2$, and includes the petal union test at $m=r=z+2$.
+Use the same $T$ as in (4). It already hits all edges of each selected low-cost part. Indeed if $X_h$ misses $T$ and $h\in R$, no other sampled petal hits $X_h$, so a surviving edge in that part would need $r-1>z$ other points. For unselected low-cost parts with a surviving edge, at least $s$ distinct points of their core have sampled petal multiplicity one. Charge $1/s$ per such point to pay for an extra core point. At a point of multiplicity $j$ among the $m$ petals, zero sampled occurrences cost nothing, at least two cost one, and one occurrence costs at most $1/s$ unless the point's core is also selected, when it costs one. At most $`n_*`$ selections have this last coincidence by the disjointness of the cores and the fact that a point in a core is absent from its own petal. This gives (8) by expectation and the subfamily property. For fixed $m,r$ this improves the test in (4) when $s\ge2$, and includes the petal union test at $m=r=z+2$.
 
-[finite.py](finite.py) uses (8) for all such triples and the elementary constraints on sorted costs. Here are details justifying the algorithm. Test whether $B_t\le W$ is possible for a minimizing family, initially bounding $B_j$ above by $U_j=\lfloor jW/t\rfloor$ by monotonicity of averages. Take the minimum upper estimates for $q_z$ from (8) using $U_m$, rounding down, and propagate smaller upper bounds back to smaller $z$. Set $e_j$ to the least $z$ with that upper bound at least $j$, so $d_j\ge e_j$. Use $q_{t-1}=t$. Forward lower estimates for $B_j$ follow from $B_j\ge B_{j-1}+e_j$ and previously proved lower bounds for $b(j)$ when $j<t$. Also tighten each $U_j$ using
+[finite.py](finite.py) uses (8) for all such triples and the elementary constraints on sorted costs. Here are details justifying the algorithm. Test whether $B_t\le W$ is possible for a minimizing family, initially bounding $B_j$ above by $U_j=\lfloor jW/t\rfloor$ by monotonicity of averages. Take the minimum upper estimates for $q_z$ from (8) using $U_m$, rounding down, and propagate smaller upper bounds back to smaller $z$. Set $e_j$ to the least $z$ with that upper bound at least $j$, so $d_j\ge e_j$. Use $q_{t-1}=t$. Forward lower estimates for $B_j$ follow from $B_j\ge B_{j-1}+e_j$ and previously proved lower bounds for $b(j)$ when $`j<t`$. Also tighten each $U_j$ using
 ```math
 B_j\le\min\left\{U_{j+1}-e_{j+1},\ \frac{jU_{j+1}}{j+1},\
 \frac{W+(t-j)U_{j-1}}{t-j+1}\right\}.
@@ -258,7 +258,7 @@ systemd-run --user --scope -q -p MemoryMax=8G bash verify_small.sh
 
 ### Reduction and the edge oracle
 
-The upper bounds follow from §1. Two disjoint cores alone do not intersect, giving the case $t=2$. For each test of a lower bound $b(t)\ge D+1$, a counterexample may be assumed to have total cost exactly $D$. Pad cores first as in §1, then shrink designated cores without changing edges to add any needed units of cost. Reorder the costs. Every prefix of length $u<t$ must have sum at least $\binom u2$ by §1 and the preceding cases. In particular $d_t\le D-\binom{t-1}2$. This gives the profiles in the tables below.
+The upper bounds follow from §1. Two disjoint cores alone do not intersect, giving the case $t=2$. For each test of a lower bound $b(t)\ge D+1$, a counterexample may be assumed to have total cost exactly $D$. Pad cores first as in §1, then shrink designated cores without changing edges to add any needed units of cost. Reorder the costs. Every prefix of length $`u<t`$ must have sum at least $\binom u2$ by §1 and the preceding cases. In particular $d_t\le D-\binom{t-1}2$. This gives the profiles in the tables below.
 
 It suffices to give a finite branching proof. At a node we have observed some edges of the putative family, recorded as a part index and the full petal, the set of $d_i$ points outside its own core. A named point carries one of $t+1$ colors recording its core or absence from all cores. An edge of part $i$ automatically hits an observed edge from part $j$ if $i=j$ or the observed petal has a point in $X_i$. In every other case the new petal must meet the observed petal or $X_j$. This includes intersections inside a third core.
 
@@ -312,9 +312,9 @@ Here a label can do two jobs. An active part uses it to meet other active parts 
 
 ### One additional part
 
-First, a construction on 35 parts. Take 27 vertices $\mathbb F_3^3$ and seven more vertices called the hole. Form 27 blocks by translating $\{0,e_1,e_2,e_3\}$, for the standard basis vectors. Its six pairs have different directions, so the translates cover exactly the pairs of those six directions once each. Assign the remaining seven of the $(27-1)/2=13$ directions bijectively to the hole vertices. For each such direction take its nine affine lines, adjoining the assigned vertex to each. This gives 90 four-sets, each ordinary vertex on 11 blocks and each hole vertex on nine. Every pair except the hole pairs occurs once. Orient the hole pairs cyclically with outdegree three (residues $+1,+2,+3$ modulo seven).
+First, a construction on 35 parts. Take 27 vertices $\mathbb F_3^3$ and seven more vertices called the hole. Form 27 blocks by translating $`\{0,e_1,e_2,e_3\}`$, for the standard basis vectors. Its six pairs have different directions, so the translates cover exactly the pairs of those six directions once each. Assign the remaining seven of the $(27-1)/2=13$ directions bijectively to the hole vertices. For each such direction take its nine affine lines, adjoining the assigned vertex to each. This gives 90 four-sets, each ordinary vertex on 11 blocks and each hole vertex on nine. Every pair except the hole pairs occurs once. Orient the hole pairs cyclically with outdegree three (residues $+1,+2,+3$ modulo seven).
 
-Choose the untranslated block as a set $C$ of four distinguished vertices. Assign one label per block. The 41 labels of blocks meeting $C$ belong to the core of an additional part, whose only edge is its whole core of size $k$. All active cores are disjoint from all labels and from this extra core. Set $c_i=5$ on $C$, $4$ elsewhere. Use all $(c_i-1)$-subsets of the incident labels as deletions. Each edge consists of its active core, its undeleted incident labels, a free contact in every other active core on a deleted block, and one in each outgoing neighbor's core. Each part outside $C$ has four labels of the additional core by pair uniqueness and the absence of a hole vertex in $C$. Inside $C$ all 11 labels are of that core. Thus every edge meets the additional core, and the usual pair rules give intersection among active parts. The active costs are 19 on $C$, 17 on the other 23 ordinary parts, and 18 on the seven hole parts. This gives $b(35)\le593<595$ for all $k\ge54$, with each active core of size $k$ minus its cost. All cores exceed $k/2$, and the smallest is at least 35.
+Choose the untranslated block as a set $C$ of four distinguished vertices. Assign one label per block. The 41 labels of blocks meeting $C$ belong to the core of an additional part, whose only edge is its whole core of size $k$. All active cores are disjoint from all labels and from this extra core. Set $c_i=5$ on $C$, $4$ elsewhere. Use all $(c_i-1)$-subsets of the incident labels as deletions. Each edge consists of its active core, its undeleted incident labels, a free contact in every other active core on a deleted block, and one in each outgoing neighbor's core. Each part outside $C$ has four labels of the additional core by pair uniqueness and the absence of a hole vertex in $C$. Inside $C$ all 11 labels are of that core. Thus every edge meets the additional core, and the usual pair rules give intersection among active parts. The active costs are 19 on $C$, 17 on the other 23 ordinary parts, and 18 on the seven hole parts. This gives $`b(35)\le593<595`$ for all $k\ge54$, with each active core of size $k$ minus its cost. All cores exceed $k/2$, and the smallest is at least 35.
 
 For any putative cover below size 35, let $S$ be the labels it uses. An active part missed on its core needs $c_i$ labels by the free-choice argument. Thus at most $|S|$ active parts can miss their core. If $S$ hits the extra core, the bound is strict. Equality would force every label incidence into parts missed on their cores, each with exactly four hits, excluding all of $C$. But some selected label meets $C$. Hence in this case the active core points and labels alone cost at least 35. Otherwise one more point is needed for the extra core, with the same conclusion. [check35.py](check35.py) verifies the finite data.
 
@@ -358,17 +358,17 @@ Use the same two extra parts, with 32 active vertices in two intervals of size 1
 0 10 11 20    0 16 17 30    0 14 21 27    0 9 13 31    0 19 24 28
 ```
 Assign color A when the shift modulo four belongs to the corresponding pair
-$(0,1),(0,3),(0,1),(0,1),(2,3)$, and color B otherwise. The uncovered pairs are exactly the opposite pairs inside the two intervals. Orient each from the smaller endpoint to the larger. Use $C=\{1,5,10,12,13,17,20,22,24,28,30,31\}$. Every vertex has five labels of each color. The same deletion rule and proof apply, with 32 in place of 31 and the same bound of four exceptions. [check34.py](check34.py) checks these data with the preceding verifier, including all 35960 exception sets. For $k\ge53$ the cost is
-$32\cdot16+2\cdot12+16+1=553<561$.
+$(0,1),(0,3),(0,1),(0,1),(2,3)$, and color B otherwise. The uncovered pairs are exactly the opposite pairs inside the two intervals. Orient each from the smaller endpoint to the larger. Use $`C=\{1,5,10,12,13,17,20,22,24,28,30,31\}`$. Every vertex has five labels of each color. The same deletion rule and proof apply, with 32 in place of 31 and the same bound of four exceptions. [check34.py](check34.py) checks these data with the preceding verifier, including all 35960 exception sets. For $k\ge53$ the cost is
+$`32\cdot16+2\cdot12+16+1=553<561`$.
 
 ## 8. Three extra parts and a failure at 30
 
 **Theorem.** For every $k\ge48$ there is an example with 30 parts and total cost 433. In particular $t_0\le30$.
 
 Use 27 active parts indexed by $\mathbb F_3^3$, encoded as $9x+3y+z$. Use the following 63 blocks as labels, with shifts in the vector space (digitwise modulo three).
-* Color A consists of all translates of $\{0,1,3,9\}$.
-* Color B consists of all translates of $\{0,4,14,24\}$.
-* Color C consists of all distinct translates of $\{0,17,22\}$.
+* Color A consists of all translates of $`\{0,1,3,9\}`$.
+* Color B consists of all translates of $`\{0,4,14,24\}`$.
+* Color C consists of all distinct translates of $`\{0,17,22\}`$.
 
 These are respectively 27 four-sets, 27 four-sets and nine triples. Each pair of vertices occurs in precisely one block. This follows also by listing the six directions in each four-set and the one direction of the triple, all different. Each part sees four A labels, four B labels and one C label. The incidence claims are checked directly in [check30.py](check30.py).
 

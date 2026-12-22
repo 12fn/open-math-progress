@@ -20,13 +20,13 @@ Zhang, Fan and Mesnager ask in [*New Binary Cross Z-Complementary Pairs With Lar
 
 > Does there exist other constructions of optimal $(M,\frac M2-1)$-CZCPs $(\mathbf c,\mathbf d)$ satisfying the following structure
 >
-> $$
+> ```math
 > \begin{pmatrix}\mathbf c\\\mathbf d\end{pmatrix}=
 > \begin{pmatrix}
 > c_0,\ldots,c_{\frac M2-2}, & c_{\frac M2-1}, & c_{\frac M2}, & \cdots, & c_{M-1}\\
 > c_0,\ldots,c_{\frac M2-2}, & -c_{\frac M2-1}, & -c_{\frac M2}, & \cdots, & -c_{M-1}
 > \end{pmatrix},
-> $$
+> ```
 >
 > where $M$ is not a Golay number?
 

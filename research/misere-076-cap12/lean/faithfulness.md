@@ -17,7 +17,7 @@ a local library or download dependencies.
   removing two. The first case includes $u=v=0$. The second demands
   $u+v>0$. Zero and one positive entries represent zero and one surviving
   heaps, respectively. Sorting $u\le v$ omits only duplicates. Arithmetic
-  forces $1\le n\le12$ and $v<n$, so inputs to `H` outside the intended
+  forces $1\le n\le12$ and $`v<n`$, so inputs to `H` outside the intended
   range never occur in a legal replacement.
 * `Move x y` retains an arbitrary rest $r$ and replaces one $H_n$ by
   $H_u+H_v$. `mass` counts tokens. `decreases` proves the recursion

@@ -12,18 +12,18 @@ Michael Cary, [*Dominator Chromatic numbers of orientations of trees*](https://p
 
 Section 4, p. 7, specifies $m$ paths of $k$ edges each, with just their initial vertex $o$ in common. Take $m,k\ge1$. Write $n=mk+1$ and number depths on each arm from 1 to $k$, with $o$ at depth 0. Proper means adjacent vertices differ in color. A color class consists of **all** vertices of a used color.
 
-**Main convention. A sink has no obligation.** Each vertex $v$ with positive out-degree must have some nonempty color class entirely inside $N^+(v)=\{u:v\to u\}$. A sink may share a color. The construction in Lemma 11 (p. 8) shares a color among outer sinks for $k=2$, and the proof of Lemma 14 (p. 9) checks only positive out-degree vertices. Definition 1 (p. 5) literally quantifies over every vertex. We address this separately below.
+**Main convention. A sink has no obligation.** Each vertex $v$ with positive out-degree must have some nonempty color class entirely inside $`N^+(v)=\{u:v\to u\}`$. A sink may share a color. The construction in Lemma 11 (p. 8) shares a color among outer sinks for $k=2$, and the proof of Lemma 14 (p. 9) checks only positive out-degree vertices. Definition 1 (p. 5) literally quantifies over every vertex. We address this separately below.
 
 ## Correct extrema · hand theorem
 
-Let $k=4q+r$, $0\le r<4$. Define $h$ by
+Let $k=4q+r$, $`0\le r<4`$. Define $h$ by
 
 | $r$ | 0 | 1 | 2 | 3 |
 |---|---:|---:|---:|---:|
 | $h$ | $mq$ | $mq+1$ | $mq+1$ | $m(q+1)$ |
 
 Under the main convention, in which sinks are exempt, over all orientations $D$,
-$$
+```math
 \boxed{\min_D\chi_d(D)=
 \begin{cases}
 h+1 & k=1\text{ or }(m,k)\in\{(1,2),(1,5)\},\\
@@ -31,7 +31,7 @@ h+2 & \text{otherwise},
 \end{cases}
 \qquad
 \max_D\chi_d(D)=n-\max(0,m-2).}
-$$
+```
 
 In particular for $m\ge2$, $k\ge2$ the answers are $h+2$ and $m(k-1)+3$. The minimum on $GS_3^3$ is **5**, against 3 in Conjecture 1 and the upper bound of Lemma 11. Even a quick lower bound gives 4. The tail of the last edge of each arm must see a whole class confined to that arm away from the center. Those classes are distinct and the center needs another color. Paths already refute both conjectures. $GS_2^3$ is the path on seven vertices, where Cary's Theorem 2 (p. 5) gives 4 against 3 in Conjecture 1. The directed path on $2k+1$ vertices needs $2k+1$ colors (p. 5) against $2k$ in Conjecture 2 for $m=2$. For a discrepancy in the other direction, $GS_3^8$ has minimum 8 against the proposed 12. The maximum on $GS_3^2$ is **6**, against 5 in Conjecture 2.
 
@@ -44,7 +44,7 @@ Choose vertices $R$ at even depths so that every odd-depth vertex has a neighbor
 
 There are $h$ selected vertices. The two odd depths next to each listed positive depth, together with depth 1 when the center is used, cover every odd depth in the indicated cases. Orient every edge from odd to even. Give each selected vertex a fresh singleton color, all odd vertices one further color and any remaining even vertices another. Each odd vertex sees a singleton and every even vertex is a sink. This uses at most $h+2$ colors.
 
-When $k=1$ only two colors are needed. For a single arm of length 2, point both edges out of the middle and give the ends a common color. For a single arm of length 5 orient from odd to even and use the three classes $\{1,3,5\},\{0,2\},\{4\}$ in depth notation. Vertex 1 sees the pair and vertices 3 and 5 see 4.
+When $k=1$ only two colors are needed. For a single arm of length 2, point both edges out of the middle and give the ends a common color. For a single arm of length 5 orient from odd to even and use the three classes $`\{1,3,5\},\{0,2\},\{4\}`$ in depth notation. Vertex 1 sees the pair and vertices 3 and 5 see 4.
 
 ## Minimum, counting the required classes · hand proof
 
@@ -64,17 +64,21 @@ Thus $h+1$ colors are necessary, settling the exceptional upper bounds. It remai
 ## Minimum, excluding one leftover color · hand proof
 
 Suppose exactly $h+1$ colors suffice. Then $t=h$, so all vertices outside $B$ have the same color. They are independent. Hence $B$ is a vertex cover, meaning it meets every edge. Also $T$ is a vertex cover because it contains every tail. Every vertex cover has size at least
-$$L=m\lfloor k/2\rfloor+\mathbf{1}_{k\text{ odd}}.$$
+```math
+L=m\lfloor k/2\rfloor+\mathbf{1}_{k\text{ odd}}.
+```
 For even $k$, take the disjoint edges joining depths $(1,2),(3,4),\ldots$ on every arm. For odd $k$ take $(2,3),(4,5),\ldots$ on each arm and one edge from the center to depth 1. These matchings prove the bound.
 
 For each chosen class $C$, let $T_C$ be its choosers. All arcs from $T_C$ to $C$ are present. The two sets are disjoint and nonempty. They cannot both have size at least two, since that gives a four-cycle. The arcs therefore form a star, possibly one edge, and
-$$|B|+|T|=\sum_C (|C|+|T_C|)\le 3h+\max(0,m-2).$$
+```math
+|B|+|T|=\sum_C (|C|+|T_C|)\le 3h+\max(0,m-2).
+```
 Indeed, a star with at most two edges contributes at most 3. Every larger star must be centered at $o$, the only possible vertex of degree above two. Their arc sets are disjoint since each tail chooses only one class. If there are any such larger stars their total excess over 3 per star is at most $m-2$, by counting the incident edges at $o$.
 
 We now compare $2L$ with this upper bound.
 
 * For $m\ge2$ and $r=0,1,2$, the differences $2L-(3h+m-2)$ are respectively $m(q-1)+2$, $m(q-1)+1$, and $m(q+1)-1$. They are positive in all remaining cases.
-* For $m=1$ and $r=0,1,2$, the differences $2L-3h$ are $q,q-1,q-1$ respectively. After removing the exceptions already settled, only $k=6$ needs attention. Equality there would force $B$ and $T$ each to be a three-vertex cover of the path on depths 0 through 6. The only such cover is $\{1,3,5\}$, since its complement must be four nonconsecutive depths. But then no member of $T$ has a neighbor in $B$.
+* For $m=1$ and $r=0,1,2$, the differences $2L-3h$ are $q,q-1,q-1$ respectively. After removing the exceptions already settled, only $k=6$ needs attention. Equality there would force $B$ and $T$ each to be a three-vertex cover of the path on depths 0 through 6. The only such cover is $`\{1,3,5\}`$, since its complement must be four nonconsecutive depths. But then no member of $T$ has a neighbor in $B$.
 * For $r=3$, every selection of $h$ representatives must put exactly $q+1$ on each arm and none at the center. Since representatives are arbitrary, no chosen class contains the center or meets two arms. Otherwise select the center, or switch the representative of a class between arms, contradicting these counts. Thus no star in the sum can have more than two edges, even at the center. Now $2L-3h=m(q-1)+2>0$ if $q\ge1$.
 * For $k=3$ there is just one chosen class per arm. The center is outside $B$, so each depth-1 vertex belongs to $B$ to cover the first edge. The same class must meet the last edge. Its only possibility by properness is the pair at depths 1 and 3. Only depth 2 can see the pair. Neither the center nor any depth-1 vertex can see a chosen class, leaving the first edge without a possible tail.
 
@@ -101,7 +105,7 @@ Maximizers need not have either form. On $GS_3^2$ take $o\to1\to2$, $o\leftarrow
 Two possible repairs also leave both proposed formulas false.
 
 * **Only sinks may count themselves**, so each sink must be singleton and other vertices still need an open witness. The last-edge bound of 4 on $GS_3^3$ still holds. The one-outward-arm construction on $GS_3^2$ still forces and admits 6 colors because the sink is already a singleton.
-* **Every vertex may use its closed out-neighborhood** $N^+[v]=N^+(v)\cup\{v\}$. A last-edge tail on $GS_3^3$ still needs a class confined to its own arm, even when the class is its own singleton. For the maximum take $GS_3^6$. Partition the six noncentral vertices on each arm into two consecutive triples. In each triple choose the tail of one internal arc. Give the six chosen vertices at most two colors by depth parity, all 13 others distinct fresh colors. Each chosen vertex sees the singleton head of its arc and every other vertex sees itself. Thus every orientation admits such a coloring with at most 15 colors, below the proposed 17.
+* **Every vertex may use its closed out-neighborhood** $`N^+[v]=N^+(v)\cup\{v\}`$. A last-edge tail on $GS_3^3$ still needs a class confined to its own arm, even when the class is its own singleton. For the maximum take $GS_3^6$. Partition the six noncentral vertices on each arm into two consecutive triples. In each triple choose the tail of one internal arc. Give the six chosen vertices at most two colors by depth parity, all 13 others distinct fresh colors. Each chosen vertex sees the singleton head of its arc and every other vertex sees itself. Thus every orientation admits such a coloring with at most 15 colors, below the proposed 17.
 
 Only the main convention is used for the exact extrema above.
 

@@ -14,7 +14,7 @@
 
 Shortlist item 7 (unpublished note) asks
 
-> Find $w(w+2h)<1848$ with a tiling, or prove the panel minimal.
+> Find $`w(w+2h)<1848`$ with a tiling, or prove the panel minimal.
 
 The primary source is George Sicherman's [Tiling an L Shape with a Polyomino](https://sicherman.net/nl/index.html), section “Diagonal Symmetry”. The [last heptomino diagram](https://sicherman.net/nl/7lallq.png) says “264”. The article says
 

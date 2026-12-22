@@ -32,7 +32,7 @@ The list may have any finite length and any independent nonnegative integrable l
 
 ## Evaluating the answer
 
-Put $d(t)=\mathbb E(k-\operatorname{Pois}(t))^+$ and $F(t)=\Pr(\operatorname{Pois}(t)<k)$. For $C>1$ start with $v_0=d$ and use
+Put $d(t)=\mathbb E(k-\operatorname{Pois}(t))^+$ and $`F(t)=\Pr(\operatorname{Pois}(t)<k)`$. For $C>1$ start with $v_0=d$ and use
 ```math
 v_m(t)=\int_0^\infty e^{-s}[v_{m-1}(t+s)+F(t+s)-C]^+\,ds .
 ```
@@ -62,7 +62,7 @@ export FC="$HOME/lean/formal-conjectures"
 ./run python3 base/certify.py base/thresholds.json
 ```
 
-* [verify.py](verify.py) is part of the proof. It uses exact arithmetic, including directed integer rounding for Poisson probabilities. The 174 stopping grids certify scalar estimates for all $4\le k<100000$. Section 8 proves the unbounded range analytically with just two test times. The grids apply to constants only. There is no cutoff on list lengths, supports or row probabilities.
+* [verify.py](verify.py) is part of the proof. It uses exact arithmetic, including directed integer rounding for Poisson probabilities. The 174 stopping grids certify scalar estimates for all $`4\le k<100000`$. Section 8 proves the unbounded range analytically with just two test times. The grids apply to constants only. There is no cutoff on list lengths, supports or row probabilities.
 * [Lean](lean/Barrier.lean) checks the differential comparison on a continuation interval, a stopping-region interpolation, the squared positive-part estimate, the trial comparison from the analytic data, and the weighted promotion inequality. All five printed theorems use only the standard axioms. See [formal scope](lean/README.md). The full result is a paper proof with certified computation and partial formalization. It has not received independent external review.
 * [crosscheck.py](crosscheck.py) separately evaluates the stopping grids by direct floating-point summation. All extended margins were positive. It also tests 108 rational arrays by explicit histories. These diagnostics are supplementary. The last command rechecks the supplied sharp intervals.
 

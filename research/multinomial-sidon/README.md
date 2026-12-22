@@ -14,9 +14,9 @@ Here $s(n)$ is the largest size of a Sidon subset among the **distinct** values 
 ## Verdict
 
 **Exact.** The four consecutive values are
-$$
+```math
 \boxed{s(17)=96,\qquad s(18)=119,\qquad s(19)=134,\qquad s(20)=160.}
-$$
+```
 Each row has an attaining Sidon set and a checked exclusion of a set one element larger. No assertion is made for orders above 20.
 
 | $n$ | $\lvert\mathcal M_n\rvert$ | Lower bound | Upper bound | Certificates |

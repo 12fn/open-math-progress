@@ -18,14 +18,18 @@
 
 **Item 3.** For all m, n ≥ 1 the maximum with one pawn colour is
 
-$$\max\bigl(n\lceil m/2\rceil,\; m\lceil n/2\rceil\bigr).$$
+```math
+\max\bigl(n\lceil m/2\rceil,\; m\lceil n/2\rceil\bigr).
+```
 
 **Item 2.** Let C be the maximum number of pieces, A the number of arrangements reaching it, and N the number of those containing a non-pawn. Write m = 3a + r with 0 ≤ r ≤ 2, k = 2a + r and b = ⌊n/2⌋.
 
 - **Thin boards.** (C, A, N) = (1, 6, 4) on one square, (s, 3^s, 3^s − 2^s) on a line of s ≥ 2 squares, and (2n, 1, 0) for m = 2, n ≥ 2.
 - **Odd n ≥ 3, m ≥ 3.** Every optimal piece is a pawn, so N = 0. For m = 3, C = 2n + 1 and A = 2·4^(b+1). For m ≥ 4, C = kn + 2 − r and
 
-$$A=\sum_d M_m(d)\,2^{(b+1)(m-2-3d)},$$
+```math
+A=\sum_d M_m(d)\,2^{(b+1)(m-2-3d)},
+```
 
   summed over 0 ≤ d ≤ ⌊(m−2)/3⌋ when n = 3, and with the single term d = m − 2a − 2 when n ≥ 5. Here M_m(d) counts the d-element subsets of {3, …, m−2} without 4 or m−3 and with no two elements differing by 2 or 4. PROOF.md gives it in binomial coefficients.
 - **Even n, m ≥ 3.** C = kn, A = (P + E)² and N = A − P², with P and E as follows.

@@ -7,29 +7,29 @@
 **Verdict — proved, with both inequalities strict.** This is a computer-assisted mathematical proof for the ordinary unit-weight gasket, for every integer $d\ge2$ and every integer $m\ge1$.
 
 Let $N=d+1$. Let $v_m(k)$ count matchings with a **specified** set of $k$ outer corners covered and all the other outer corners uncovered. Let $M_m$ count all matchings and put
-$$
- f_m=v_m(0),\qquad
- \alpha_m=\frac{v_m(1)}{v_m(0)},\qquad
- \gamma_m=\frac{v_m(N)}{v_m(N-1)} .
-$$
+```math
+f_m=v_m(0),\qquad
+\alpha_m=\frac{v_m(1)}{v_m(0)},\qquad
+\gamma_m=\frac{v_m(N)}{v_m(N-1)} .
+```
 The growth constant $z=\lim_{m\to\infty}(\log M_m)/|V(SG_d(m))|$ exists. In the notation of [Chang and Chen, Conjecture VI.1, (6.1)](https://arxiv.org/pdf/cond-mat/0702071#page=22), the result is
-$$
- L_m=\frac{2\log f_m+N\log(1+2\gamma_m)}{N^{m+1}}
- <z<
- U_m=\frac{2\log f_m+N\log(1+2\alpha_m)}{N^{m+1}} .
-$$
-Moreover $L_m<L_{m+1}<z<U_{m+1}<U_m$ and
-$$
- 0<U_m-L_m\le\frac{4}{dN^m}(1/4)^{2^{m-1}} .
-$$
+```math
+L_m=\frac{2\log f_m+N\log(1+2\gamma_m)}{N^{m+1}}
+<z<
+U_m=\frac{2\log f_m+N\log(1+2\alpha_m)}{N^{m+1}} .
+```
+Moreover $`L_m<L_{m+1}<z<U_{m+1}<U_m`$ and
+```math
+0<U_m-L_m\le\frac{4}{dN^m}(1/4)^{2^{m-1}} .
+```
 Every row $v_m$ for $m\ge1$ is positive and strictly log-concave.
 
 ## What closes the dimension gap
 
 The [base proof](base/proof.md) gives a dimension-free induction once the first positive stage satisfies strict log-concavity and a bound on the spread of its ratios. The [new proof](proof.md) establishes both hypotheses. In fact, with $b_k=v_1(k)$, for $N\ge7$ we prove
-$$
- 0<1-\frac{b_k b_{k+2}}{b_{k+1}^2}<N^{-2}\qquad(0\le k\le N-2).
-$$
+```math
+0<1-\frac{b_k b_{k+2}}{b_{k+1}^2}<N^{-2}\qquad(0\le k\le N-2).
+```
 This controls the total drop by summing the successive drops. For $3\le N\le6$ we check the required spread directly.
 
 * **For $N\ge20$**, rescale the Gaussian moment formula for the first gluing. The common junction of two unmarked corners contributes a negative square. The competing positive square is controlled by an orthogonal expansion in independent centred variables. A separate estimate bounds the combined error from all sign patterns. The parameter $a=1/(1+2c)$ with $c(1+2c)=N-1+\delta$ lies in $(0,0.151]$. We choose $\delta=-1/4$ or $17/20$ according to whether at most half the other corners are marked or more than half are marked. The [interval computation](uniform.cpp) proves the scalar estimates over 298 closed boxes covering its whole required range, down to zero. It gives the stronger upper bound $19/(20N^2)$ in this range.

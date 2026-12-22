@@ -39,7 +39,7 @@ For every $u\ge10$, $K(u,0)>0$ and
 ```math
 K(u,10u)=-u(93224u^2-2661360u+21902400)<0
 ```
-by the negative quadratic discriminant. As $D\to+\infty$ the cubic tends to $+\infty$. There are exactly two positive roots, one on each side of $10u$, both simple (each changes sign, so any additional positive multiplicity would force degree at least four, or the remaining simple root would change the final sign). Equivalently the third root is negative by the constant term. The two roots depend smoothly on $u$ by the implicit function theorem. Between them $K<0$ and outside them on $D\ge0$ it is positive.
+by the negative quadratic discriminant. As $D\to+\infty$ the cubic tends to $+\infty$. There are exactly two positive roots, one on each side of $10u$, both simple (each changes sign, so any additional positive multiplicity would force degree at least four, or the remaining simple root would change the final sign). Equivalently the third root is negative by the constant term. The two roots depend smoothly on $u$ by the implicit function theorem. Between them $`K<0`$ and outside them on $D\ge0$ it is positive.
 
 On the two axes
 ```math
@@ -51,7 +51,7 @@ q(u)&=u^4-150u^3+4980u^2-48384u+73440.
 ```
 Write $e\in(15,16)$ for the positive root of the last quadratic in the first line. The quartic has one simple root in each of $(1,2),(14,15),(26,27),(107,108)$ by sign changes and degree. Call the last three $a,b,c$ respectively.
 
-* The lower root is below $10u\le u^2$. It lies in the quadrant domain precisely when $L<10u$ and $K(u,L)\ge0$. Since $L-10u=(u-10)(u-36)$, this means $a\le u\le b$. Its endpoints are both on $y=0$, and its interior meets neither axis.
+* The lower root is below $10u\le u^2$. It lies in the quadrant domain precisely when $`L<10u`$ and $K(u,L)\ge0$. Since $L-10u=(u-10)(u-36)$, this means $a\le u\le b$. Its endpoints are both on $y=0$, and its interior meets neither axis.
 * The upper root is at most $u^2$ precisely for $u\ge e$. It is above or equal to $L$ automatically for $u\le36$, and thereafter precisely when $K(u,L)\le0$. Thus it occurs for $e\le u\le c$. It starts on $x=0$, ends on $y=0$, and otherwise lies strictly inside the quadrant.
 
 These are simple arcs because $u$ is their parameter. Reflecting the first arc across $y=0$ gives a circle on the right, and reflecting that circle across $x=0$ gives a disjoint one on the left. The four copies of the second arc join cyclically into one circle. The strict separator $D=10u$ precludes intersections between the two types. This exhausts the plane. In the open quadrants the coordinate change is a local diffeomorphism and $K_D\ne0$ at the roots. At an axis endpoint the restriction of $K$ to that axis has a simple zero by the displayed factorizations and the nonzero derivative of $u$ there. Consequently zero is a regular value of the determinant.

@@ -12,10 +12,10 @@ The local rule adds the values at offsets $(0,0),(1,0),(0,-1)$ modulo four on th
 
 On $S_3\times S_3$ in multiplicative notation let $\tau=(0\ 1)$, let $U,V$ denote factors 0 and 1, and use
 
-$$
- U_{t+1}(i,j)=\tau V_t(i+1,j)\tau^{-1},\qquad
- V_{t+1}(i,j)=U_t(i,j-1).
-$$
+```math
+U_{t+1}(i,j)=\tau V_t(i+1,j)\tau^{-1},\qquad
+V_{t+1}(i,j)=U_t(i,j-1).
+```
 
 Each [s3x2.json](s3x2.json) row is a list of nonidentity entries $[u,i,j,g]$ in physical coordinates, with permutations written as strings of the images of $0,1,2$ in that order. The initial nonidentity entries are $U(0,0)$ with string `210` and $V(1,-1)$ with string `120`. The certificate covers times 0 through 100 inclusive.
 

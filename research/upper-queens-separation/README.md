@@ -18,9 +18,9 @@ A board of side 2k − 1 holds at most k² queens. Write B = 3k² − 4k + 1.
 
 **Theorem.** For every k ≥ 2,
 
-$$
+```math
 S_Q(k^2-1,\,2k-1)=B-2,\qquad S_Q(k^2-2,\,2k-1)=B-4 .
-$$
+```
 
 **Equality cases, for k ≥ 3.** Start with queens on all squares whose row and column are both odd.
 
@@ -35,9 +35,9 @@ $$
 
 **Upper bound.** For every k ≥ 2 and d = 0, 1, 2,
 
-$$
+```math
 S_Q(k^2-d,\,2k)\ \le\ B+2k-2-d .
-$$
+```
 
 So for every legal placement of k² − d queens on a board of side 2k, that many pawns are enough. *Not found elsewhere.*
 

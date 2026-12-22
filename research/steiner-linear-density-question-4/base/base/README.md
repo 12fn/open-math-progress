@@ -3,11 +3,11 @@
 **Proved and checked in Lean 4.33.1.** Let $L_c(v)$ be the largest
 cyclic goodness over all Steiner triple systems of order $v$ and all
 orderings. For every $v\equiv1,3\pmod6$ with $v\ge37$,
-$$
- \left\lfloor\frac{5v+19}{18}\right\rfloor-2
- \le L_c(v)\le
- \left\lfloor\frac{5v+19}{18}\right\rfloor.
-$$
+```math
+\left\lfloor\frac{5v+19}{18}\right\rfloor-2
+\le L_c(v)\le
+\left\lfloor\frac{5v+19}{18}\right\rfloor.
+```
 In particular $L_c(18t+7)=5t+3$ for every $t\ge2$, and the full limit
 through admissible orders is $5/18$. This answers
 [Blackburn and Etzion, Question 5](https://arxiv.org/pdf/2001.09103#page=36).

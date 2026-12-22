@@ -6,7 +6,7 @@
 
 **Verdict — YES.** Fourteen identical Newtonian point masses admit a planar
 central configuration whose full symmetry group is exactly
-$\{\mathrm{id},u\mapsto -u\}$ about the center of mass. There is no claim that fourteen is minimal.
+$`\{\mathrm{id},u\mapsto -u\}`$ about the center of mass. There is no claim that fourteen is minimal.
 
 **Trust level — kernel-checked theorem plus independent interval verification.**
 [Half.fourteen](lean/Main.lean) proves the physical equations, distinctness,
@@ -32,10 +32,10 @@ in the following exact excerpt
 The size fourteen is the specialization in shortlist item 1 (unpublished note).
 For fourteen equal masses the existence question has answer **yes**. Precisely, for fourteen distinct $q_i\in\mathbb R^2$ with unit
 masses the proof achieves
-$$
- \sum_i q_i=0,\qquad
- \sum_{j\ne i}(q_i-q_j)/\|q_i-q_j\|_2^3=q_i.
-$$
+```math
+\sum_i q_i=0,\qquad
+\sum_{j\ne i}(q_i-q_j)/\|q_i-q_j\|_2^3=q_i.
+```
 For any map of the plane preserving distances, its image of the unordered point
 set equals that set if and only if the map is the identity or negation. Thus the
 nontrivial symmetry is a rotation by $\pi$. The group contains no reflection.

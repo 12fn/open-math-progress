@@ -2,10 +2,10 @@
 
 **What is new and what is not.** The full odd board ($d=0$ below), with its value and its unique placement, is due to Doug Chatham. The lower bounds for $d=1,2$ follow from it by deleting corner queens. The optimality for $d=1,2$ and the lists of maximizers are the parts we claim as new, as far as we found. On even boards the general upper bound, and the upper bound for placements in $k$ rows or columns, were not found elsewhere. The lower bound for $d=0$ comes from Chatham's grid placed in a corner of the board, and for $d=1,2$ it is a short deduction from the same grid. The [README](README.md) has the references.
 
-**Odd boards.** Put $B_k=(2k-1)^2-k^2=3k^2-4k+1$. For $k\ge2$ and $d\in\{0,1,2\}$,
-$$
+**Odd boards.** Put $B_k=(2k-1)^2-k^2=3k^2-4k+1$. For $k\ge2$ and $`d\in\{0,1,2\}`$,
+```math
 \boxed{S_Q(k^2-d,2k-1)=B_k-2d.}
-$$
+```
 On the one-square board the values for one queen and the empty set are zero.
 
 ## Question and conventions (citation)
@@ -36,15 +36,15 @@ If any odd row has exactly $k-d$ queens, all the paired strips in that partition
 
 For $d=1$, some odd row must be short since the total is below $k^2$. If only one is short, each even row has a full odd neighbor and must be empty. If at least two are short, the preceding paragraph allows us to transpose so all queens lie in odd rows. Either way, after a possible transposition exactly one odd row contains $k-1$ queens and the others are full.
 
-As a count check, the description with all queens on odd rows has $k\binom{k+1}{2}$ placements. Subtracting $0,1,\ldots,k-2$ from the increasing columns of the short row gives an arbitrary $(k-1)$-subset of $\{1,\ldots,k+1\}$. The transpose description intersects it in precisely $k^2$ grid deletions. Thus there are $2k\binom{k+1}{2}-k^2=k^3$ legal sets, including at $k=2$.
+As a count check, the description with all queens on odd rows has $k\binom{k+1}{2}$ placements. Subtracting $0,1,\ldots,k-2$ from the increasing columns of the short row gives an arbitrary $(k-1)$-subset of $`\{1,\ldots,k+1\}`$. The transpose description intersects it in precisely $k^2$ grid deletions. Thus there are $2k\binom{k+1}{2}-k^2=k^3$ legal sets, including at $k=2$.
 
 ## Queens confined to odd rows or odd columns (hand proof)
 
 Transpose as necessary to use only odd rows. Each of the $k$ odd rows is nonempty. With $m=k^2-d$, put one pawn in each consecutive horizontal gap, and fill all even rows. This works at cost
-$$
+```math
 m-k+(k-1)(2k-1)=B_k-d.
-$$
-If all columns used are also odd, use instead one pawn per horizontal and vertical gap and fill the even-even squares. Each of the $k$ odd columns is nonempty as $d<k$. Every diagonal gap hits an even-even square on its first step. The cost is at most $2(m-k)+(k-1)^2=B_k-2d$.
+```
+If all columns used are also odd, use instead one pawn per horizontal and vertical gap and fill the even-even squares. Each of the $k$ odd columns is nonempty as $`d<k`$. Every diagonal gap hits an even-even square on its first step. The cost is at most $2(m-k)+(k-1)^2=B_k-2d$.
 
 Otherwise suppose a row $R$ uses an even column $c$. There is a choice of such a row adjacent in the odd-row list to a row using only odd columns. Indeed there are at most two short rows, at least one full row, and we can take a transition between the two kinds of column use. The queen at $c$ excludes $c-1,c+1$ in $R$. In the intervening even row remove all three pawns in columns $c-1,c,c+1$ from the construction of cost $B_k-d$. No attack can skip across any other even row, so only the two adjacent odd rows matter. At either removed odd column a vertical attack lacks an endpoint in $R$ and a diagonal attack would require an even column in the neighboring odd row. At $c$ a vertical attack lacks the opposite endpoint and a diagonal attack lacks its endpoint in $R$. Thus the cost is strictly below $B_k-2d$. This argument also works after transposing.
 
@@ -53,9 +53,9 @@ Otherwise suppose a row $R$ uses an even column $c$. There is a choice of such a
 It remains to handle $d=2$ when some queen is in an even row and some queen is in an even column. At most one odd row has size $k-2$, since two such rows would force odd columns throughout by rigidity. Each even row has two odd neighbors, at least one of size $\ge k-1$. The two-row strip bound then allows at most one queen in that even row.
 
 Let $e\ge1$ be the number of occupied even rows. There are $m-e$ queens on the $k$ odd rows, and each of these rows is nonempty, since it has at least $k-2\ge1$ queens. Block all horizontal gaps of those odd rows and fill every nonqueen square in even rows. This costs
-$$
+```math
 (m-e)-k+(k-1)(2k-1)-e=B_k-2-2e.
-$$
+```
 Every even row is now entirely occupied. An unblocked nonhorizontal pair can only consist of queens in two even rows at distance two. Any other nonhorizontal pair either has an intervening even row or is one step apart. There are at most $e-1$ pairs to repair since each occupied even row has just one queen and such rows must be consecutive in their occupied list. One pawn at each needed midpoint brings the cost to at most $B_k-3-e\le B_k-4$.
 
 This proves the odd-board formula without exhaustive computation.
@@ -63,9 +63,9 @@ This proves the odd-board formula without exhaustive computation.
 ## All maximizing placements on odd boards (hand proof)
 
 For $k\ge3$ there is a complete description. Start with the grid. For one vacancy delete any boundary queen. For two vacancies delete any two boundary queens except consecutive ones around the grid perimeter. These are exactly the maximizers. Writing $L=4k-4$, their counts for $d=0,1,2$ are respectively
-$$
+```math
 1,\qquad L,\qquad \binom{L}{2}-L.
-$$
+```
 
 **Excluding shifts.** The three-pawn removal above excludes every placement confined to odd rows or columns that is not on the grid.
 
@@ -86,52 +86,52 @@ For $k=2$ the one-vacancy description still holds by the three-pawn removal for 
 For $k\ge3$ the maximum of $p(Q)$ on a $2k\times2k$ board with $k^2$ queens **using just $k$ rows or just $k$ columns** is $B_k$. A row holds at most $k$ queens, so this is the fewest possible occupied rows or columns. No common choice of columns across the $k$ rows is assumed. The odd grid gives the lower bound.
 
 Transpose to use $k$ rows. These rows each have $k$ queens, and no two occupied rows are adjacent by the strip bound. Their successive distances are two except for at most one distance of three, since their span is at most $2k-1$. Likewise, the queen columns in each occupied row have the form
-$$
+```math
 C_a=\{2j-1:1\le j\le a\}\ \cup\ \{2j:a<j\le k\},\qquad 0\le a\le k.
-$$
-Indeed the $j$th column lies between $2j-1$ and $2j$ and the choices cannot switch from even back to odd. Put $k-1$ horizontal pawns on each occupied row, one in each gap. Each such row has a single remaining hole. In particular it has a pawn in at least one of columns $2a,2a+1$ for **every** $1\le a<k$. To see this, if the row's parameter equals $a$ then these are the two squares in its wide gap. Otherwise one is the midpoint of a gap of length two.
+```
+Indeed the $`j`$th column lies between $2j-1$ and $2j$ and the choices cannot switch from even back to odd. Put $k-1$ horizontal pawns on each occupied row, one in each gap. Each such row has a single remaining hole. In particular it has a pawn in at least one of columns $2a,2a+1$ for **every** $`1\le a<k`$. To see this, if the row's parameter equals $a$ then these are the two squares in its wide gap. Otherwise one is the midpoint of a gap of length two.
 
 We spend at most $2k-1$ pawns per consecutive pair of occupied rows. If there is a distance-three pair, start with that pair. Otherwise start with just the top occupied row.
 
 **Starting pair at distance three.** Reverse the order of the rows if needed so the upper and lower parameters satisfy $a\le b$ and put $h=b-a$. The rows have $k-h$ common queen columns. The number of cross-row diagonal pairs is at most
-$$
+```math
 \begin{cases}
 2 & h=0,\\
 h+1+\max(0,h-2) & h>0.
 \end{cases}
-$$
+```
 Indeed a horizontal displacement of three requires opposite column parities. An odd upper column $2j-1$ and an even lower column $2l$ require $j\le a$, $l>b$, and $l=j+1$, possible only once when $a=b$. An even upper column $2j$ and an odd lower column $2l-1$ require $j>a$, $l\le b$, and either $l=j-1$ (at most $h+1$ choices) or $l=j+2$ (at most $\max(0,h-2)$ choices). Thus the total including vertical pairs is at most $k+2$ if $h=0$, $k+1$ if $h=1$, and $k+h-1$ otherwise. Each is at most $2k-1$ for $k\ge3$. Block each pair once.
 
 **Adding a row at distance two.** Grow the processed interval outward on either side. Call the new outer occupied row $A$ and the closest already processed occupied row $D$. Fill their intervening row except for one square.
 
 * For $A$ of type $C_0$ or $C_k$, omit the edge column 1 or $2k$, respectively. The only inward ray from $A$ through that hole runs off the board on its next step.
-* For $A$ of type $C_a$ with $0<a<k$, omit either column $2a$ or $2a+1$. The first choice admits only a ray from column $2a-1$ toward column $2a+1$ of $D$. The second admits only a ray from column $2a+2$ toward column $2a$ of $D$. Choose the option aiming at a pawn, which exists by the horizontal construction.
+* For $A$ of type $C_a$ with $`0<a<k`$, omit either column $2a$ or $2a+1$. The first choice admits only a ray from column $2a-1$ toward column $2a+1$ of $D$. The second admits only a ray from column $2a+2$ toward column $2a$ of $D$. Choose the option aiming at a pawn, which exists by the horizontal construction.
 
 Thus every ray from the new row toward any earlier row is stopped or leaves the board. This also rules out attacks skipping occupied rows. The total is at most
-$$
+```math
 k(k-1)+(k-1)(2k-1)=B_k.
-$$
+```
 
 For $k=2$ on side four the four corner queens need six pawns. Each side requires one, and the two diagonal gaps are disjoint from one another and from the sides. Six is an upper bound by counting pairs, even without a restriction on occupied rows. For three or two queens the corresponding pair bounds three and one are achieved on subsets of the corners. On side two at most one queen fits.
 
 ## A bound for unrestricted placements (hand proof)
 
 For every legal placement of $m$ queens on a square of side $n\ge3$,
-$$
+```math
 p(Q)\le n^2-m-\left\lceil\frac{(n+1)^2-4m}{2}\right\rceil.
-$$
+```
 In particular for $k\ge2$, $0\le d\le2$,
-$$
+```math
 B_k-2d\le S_Q(k^2-d,2k)\le B_k+2k-2-d.
-$$
+```
 The lower bound uses the embedded witnesses. The upper bound leaves at least $2k+1+2d$ squares empty. Here “empty” excludes both queens and pawns.
 
 Sweep from top to bottom. In a row $C$, fill all squares directly or diagonally one step below queens in the preceding row $P$. Also block horizontal gaps within $C$. This blocks every nonhorizontal attack on the first step from its upper queen. The last row needs only the horizontal rule, since no ray through it can reach a further row. The first row needs only that rule as well. Compare this sweep with its bottom-to-top version.
 
 For each pair of adjacent rows, list their $t$ queen columns in order, labeling each $P$ or $C$. For $t>0$, count at either end the number of columns outside the list and between successive columns at distance $g$ count $g-2$. These numbers sum to
-$$
+```math
 E(P,C)=n+1-2t.
-$$
+```
 Count the empty squares that the sweep can leave in $C$ for this pair.
 
 * In an end interval of length $s$ we can leave $s$ empty unless the nearest listed queen is in $P$, when we can leave $\max(0,s-1)$.

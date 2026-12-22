@@ -9,15 +9,15 @@
 
 Kai Liang, *Quaternary games with infinite misère quotients*, [arXiv:2611.29198v2, p. 8](https://arxiv.org/pdf/2611.29198v2#page=8), with line breaks and mathematical typography normalized.
 
-> **Conjecture 4.1.** In 0.3122, for all $x,y\ge3$, the slice $o(2,2,x,y)$ depends only on $(x\bmod 7,\ y\bmod 7,\ [\,|x-y|\le4\,])$, a table of $7\times7\times2=98$ values.
+> **Conjecture 4.1.** In 0.3122, for all $x,y\ge3$, the slice $o(2,2,x,y)$ depends only on $`(x\bmod 7,\ y\bmod 7,\ [\,|x-y|\le4\,])`$, a table of $7\times7\times2=98$ values.
 
-[proof.md](proof.md) starts with the two complete tables. All 98 ordered keys occur and 26 give P. The only keys whose outcome changes with the distance flag have both residues in $\{0,4\}$. For these, equality of residues gives P near the diagonal and inequality gives P outside the band.
+[proof.md](proof.md) starts with the two complete tables. All 98 ordered keys occur and 26 give P. The only keys whose outcome changes with the distance flag have both residues in $`\{0,4\}`$. For these, equality of residues gives P near the diagonal and inequality gives P outside the band.
 
 The [v1 counterexample on Is it solved?](https://isitsolved.com/journal/2611.00140/a-positive-heap-counterexample-to-the-98-type-rule-for) uses $(7,2)$ and $(14,2)$. Our checks also give N and P, respectively. This shows why the common lower bound 3 is sharp. See [prior-work.md](prior-work.md) for the citation trail, other sources and search limits.
 
 ## Proof and trust level
 
-* The [paper proof](proof.md) and [certificate](certificate.txt) give a finite calculation and an unbounded argument. For each of the nine fixed pairs in $\{0,1,2\}^2$, fold the minimum starting at 13 and the gap starting at 6, both with period 7. These smaller cutoffs replace the scout's proposed 16. Check $0\le m<24$, $0\le d<17$ in both orders. Outside that rectangle a translation preserves the candidate at the parent and every corresponding option. This proves the recurrence everywhere. Uniqueness by token-count induction identifies the candidate with the actual outcome.
+* The [paper proof](proof.md) and [certificate](certificate.txt) give a finite calculation and an unbounded argument. For each of the nine fixed pairs in $`\{0,1,2\}^2`$, fold the minimum starting at 13 and the gap starting at 6, both with period 7. These smaller cutoffs replace the scout's proposed 16. Check $`0\le m<24`$, $`0\le d<17`$ in both orders. Outside that rectangle a translation preserves the candidate at the parent and every corresponding option. This proves the recurrence everywhere. Uniqueness by token-count induction identifies the candidate with the actual outcome.
 * [check.py](check.py) is a standalone Python verifier. It decodes the octal digits on labelled slots and checks local equations without calling [generate.py](generate.py), which uses memoized recursion on unordered multisets. [mutate.py](mutate.py) checks acceptance of the original and rejection of nine single-bit mask changes, fourteen individual matrix changes and a truncation.
 * [lean/Liang.lean](lean/Liang.lean) defines the game directly by well-founded recursion. `Liang.table_rule`, `Liang.conjecture_4_1` and `Liang.sharpness` all passed. Each reports precisely `propext`, `Classical.choice` and `Quot.sound`. The large computation uses `decide +kernel`. [lean/check.py](lean/check.py) also confirms that corrupting either the empty-position bit or a near-table bit makes the finite theorem fail. See [lean/faithfulness.md](lean/faithfulness.md) for the correspondence to Liang's definitions.
 

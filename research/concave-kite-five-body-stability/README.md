@@ -19,9 +19,9 @@ We treat two systems:
 
 **Theorem.** Let
 
-$$
+```math
 t=\frac{\beta-\sqrt{1+\alpha^2}}{\sqrt3-\alpha-\sqrt{1+\alpha^2}} .
-$$
+```
 
 For every 0 < α < √3/8 and 0.0001 < t < 0.011, both systems have a linearly stable equilibrium of the fifth body on the axis x = 0 below the base, that is with y < −α. All masses are positive and exactly one pair is equal.
 

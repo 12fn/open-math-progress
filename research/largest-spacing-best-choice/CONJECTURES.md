@@ -6,7 +6,7 @@ Run `python check.py certificate.json` for every range below. The integer table 
 
 ## 1. Unproven shape of the advantage
 
-I conjecture $h_{n+1}<h_n$ for every $n\ge3$, with $D^2h_n>0$ for every $n\ge5$. The first inequality holds for $3\le n\le13$, the second for $5\le n\le12$. The peak among these horizons is at 3, with $h_2=0.25$, $h_3$ about 0.26808844, $h_4$ about 0.26099376 and $h_{14}$ about 0.17113858. The steady shrinking of the decrements after the first few terms, together with the positive advantage tending to zero, motivates this conjecture.
+I conjecture $`h_{n+1}<h_n`$ for every $n\ge3$, with $D^2h_n>0$ for every $n\ge5$. The first inequality holds for $3\le n\le13$, the second for $5\le n\le12$. The peak among these horizons is at 3, with $h_2=0.25$, $h_3$ about 0.26808844, $h_4$ about 0.26099376 and $h_{14}$ about 0.17113858. The steady shrinking of the decrements after the first few terms, together with the positive advantage tending to zero, motivates this conjecture.
 
 Revealing the minimum compares the values at successive horizons, but gives no comparison of the **cost** of withholding that information in the two different games. The coupling bounds each advantage separately, with no control of its first difference. An attempt to simplify the spacing recursion by taking the first future exceedance broke down when the later fractional cut rose above the outside record. The full recursion fixes the computation but entails a changing set of polynomial pieces. I found no sign comparison there across horizons.
 

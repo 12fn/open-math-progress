@@ -4,16 +4,16 @@ I have one conjecture beyond the original goal. The notation
 and definition of safety are in [proof.md](proof.md), §1.
 
 **Conjecture.** For every integer $K\ge37$ and every prime
-$5\cdot2^K<q<(28/5)2^K$ there are an odd integer $a\ge3$
-coprime to $q$ and a rational number $0<\alpha<1$ with
-$$
-       r=-\lfloor a\alpha\rfloor,\qquad
-       a/q<\beta=a\alpha+r\le1/2
-$$
+$`5\cdot2^K<q<(28/5)2^K`$ there are an odd integer $a\ge3$
+coprime to $q$ and a rational number $`0<\alpha<1`$ with
+```math
+r=-\lfloor a\alpha\rfloor,\qquad
+a/q<\beta=a\alpha+r\le1/2
+```
 such that for **every** integer $e\ge0$, putting $n=q2^e$,
-$$
-   (a,b,n-a-b),\qquad b=a\lfloor\alpha n\rfloor+rn,
-$$
+```math
+(a,b,n-a-b),\qquad b=a\lfloor\alpha n\rfloor+rn,
+```
 is $(K+e)$-safe. Here $a,\alpha$ may depend on $K,q$.
 There is no proposed uniform bound on them. The formula puts
 $b$ in $(\beta n-a,\beta n]$ with residue $rn$ modulo $a$.
@@ -48,7 +48,7 @@ a given chain, including where the sum is nonresidual.
   by grind2 §6.1. The new rows satisfy $\beta q>a$ since
   $\beta\ge 2^{-22}$ and $a\le511$.
 * At each $42\le K\le52$ the same assertion holds for primes
-  with $0<(28/5)2^K-q\le2^{36}$. Run
+  with $`0<(28/5)2^K-q\le2^{36}`$. Run
   `python3 -B verify_bands.py 42 52 4`. The sieve counts and
   counts per strip are in §21. The 121 supplemental fractions
   are in [upper.txt](upper.txt). The input to the coverage test
@@ -108,7 +108,7 @@ at an untested prime.
    there is 1. In §§20 and 22 the first entry itself varies
    with $e$. For §20 the spacing and count require room for
    an interval of width $aY$ in $b$. Near five the test at
-   $t=2,H=1,m'=1$ needs $4\xi\nu<0.4(\nu-5)$.
+   $t=2,H=1,m'=1$ needs $`4\xi\nu<0.4(\nu-5)`$.
    The available margin depends on $\delta$, and the count
    does not secure it on all of (31). For §22 the two local
    rows only have the required missing classes at 2 and 6

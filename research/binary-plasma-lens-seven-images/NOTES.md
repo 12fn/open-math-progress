@@ -14,4 +14,4 @@
 
 19:58. Final reruns passed. Two clean rebuilds of the complete Lean proof printed only propext, Classical.choice, Quot.sound. Both Python verifiers accepted the supplied data and all ten deliberately damaged inputs were rejected. Reviewed the rendering of figure.svg and the mapping of the actual partial derivatives in Core.lean. Removed temporary downloads, dependency caches and build products. No outstanding step for the requested inequality. The remaining open directions concern classification and other exponents, as described in CONJECTURES.md and ESCALATION.md.
 
-20:20. Correction after an independent referee: the 19:51 entry is wrong for the seven-image continuation on $6\le A<6.97$. It is proved for $A\ge7$ and false for example at $A=6$, $w=25$. The three/five contour transition stands for $A\ge6$. The main example and the strip are unaffected.
+20:20. Correction after an independent referee: the 19:51 entry is wrong for the seven-image continuation on $`6\le A<6.97`$. It is proved for $A\ge7$ and false for example at $A=6$, $w=25$. The three/five contour transition stands for $A\ge6$. The main example and the strip are unaffected.

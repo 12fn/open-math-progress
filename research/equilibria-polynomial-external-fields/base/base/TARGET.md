@@ -1,9 +1,9 @@
 ## 3. Physical complex equilibrium count
 
 **Target.** For every $n\ge1$, generic distinct planar centers $c_i$ and positive masses $m_i$, count over $\mathbb C$ with multiplicity all solutions of
-$$
- X=\sum_i m_i(X-c_i)/r_i^3,\qquad r_i^2=(X-c_i)\cdot(X-c_i),\quad r_i\ne0.
-$$
+```math
+X=\sum_i m_i(X-c_i)/r_i^3,\qquad r_i^2=(X-c_i)\cdot(X-c_i),\quad r_i\ne0.
+```
 The dot product is bilinear. Count every signed sheet. **Candidate count** $2^{n-2}(9n^2-n+4)$, starting $6,38,164$. [Arustamyan et al.](https://arxiv.org/abs/2106.11416) ask about supports and real equilibria. [Zhou, Theorem 5.2](https://arxiv.org/pdf/2611.33570#page=12) addresses finiteness. The [Left to Solve entry](https://lefttosolve.com/p/arxiv-2106.11416) asks about real growth. I found no physical degree formula among [the seven citing works](https://api.openalex.org/works?filter=cites:W3174213277). The benefit is a meaningful algebraic solution count for continuation and a measure of how much the independent-coefficient bound overcounts.
 
 **Why it extends.** [Part II of the proof](../../sweeps/celestial-mixed-volume/proof.md) subtracts local intersection lengths. Independent coefficients separate directions at infinity. The physical equations instead split in isotropic coordinates, suggesting a product of curves.

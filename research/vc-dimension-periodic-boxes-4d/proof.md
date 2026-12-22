@@ -5,7 +5,7 @@
 \operatorname{VC}(\mathcal B_{\rm per}^{4})\ge 16.
 ```
 
-We use [Gillibert, Lachmann and Müllner, §2.1](https://arxiv.org/pdf/2004.13861#page=3). Represent the circle $\mathbb T$ by $[0,1)$ with endpoints of the unit interval identified. A closed arc from $a$ to $b$ for $0<a,b<1$, $a\ne b$, contains $x$ if and only if
+We use [Gillibert, Lachmann and Müllner, §2.1](https://arxiv.org/pdf/2004.13861#page=3). Represent the circle $\mathbb T$ by $[0,1)$ with endpoints of the unit interval identified. A closed arc from $a$ to $b$ for $`0<a,b<1`$, $a\ne b$, contains $x$ if and only if
 ```math
 (a<b\ \land\ a\le x\le b)
 \quad\lor\quad
@@ -19,8 +19,8 @@ Use the permutation in the supplied shortlist, item 6 (unpublished note), indexe
 ```math
 p=(1,8,2,5,3,12,6,7,9,10,11,0,13,4,15,14).
 ```
-In coordinate $j\in\{0,1,2,3\}$, the label at rank $r$ is $p_r+4j\bmod16$.
-For each $i\in U=\{0,\ldots,15\}$ define
+In coordinate $`j\in\{0,1,2,3\}`$, the label at rank $r$ is $p_r+4j\bmod16$.
+For each $`i\in U=\{0,\ldots,15\}`$ define
 ```math
 r_j(i)=p^{-1}((i-4j)\bmod16),\qquad
 X_i=(x_{ij}/64)_{j=0}^3,\qquad x_{ij}=4r_j(i)+2.
@@ -35,7 +35,7 @@ D=\{4k+1:0\le k\le 15\}\cup\{63\}.
 ```
 All cuts lie strictly between 0 and 64 and avoid all sample numerators. In particular the ordinary arc $(a,b)=(1,63)$ includes every sample value and the wrapping arc $(63,1)$ includes none. Here a pair specifies **endpoints of a closed arc**. There is no need for equal endpoints, a zero-length interval or an entire circle as a factor.
 
-Write $T_j(a,b)$ for the labels whose $j$th coordinates pass the closed-arc comparison above, using numerator units. Define
+Write $T_j(a,b)$ for the labels whose $`j`$th coordinates pass the closed-arc comparison above, using numerator units. Define
 ```math
 F_0=\{U\},\qquad
 F_{j+1}=\{S\cap T_j(a,b):S\in F_j,\ a,b\in D,\ a\ne b\}.
@@ -66,13 +66,13 @@ check F equals the set of all masks 0 through 65535
 
 Since $|F_4|=2^{16}$ and $F_4\subseteq\mathcal P(U)$, each subset is a trace. This proves shattering.
 
-For completeness, the largest finite size in the paper's definition exists here. On any $n\ge2$ points, break ties in each coordinate order arbitrarily. An arc selects a cyclically consecutive run since equal values are always selected together. The empty and full runs and at most $n$ starts for each length $1,\ldots,n-1$ give at most $n(n-1)+2\le n^2$ traces. Products have at most $n^8$ traces. At $n=64$ this is at most $2^{48}<2^{64}$. Any larger shattered set would shatter each of its 64-point subsets by restriction. Thus the supremum of finite shattered sizes is a maximum, at least 16. This coarse finiteness argument gives no sharp upper bound.
+For completeness, the largest finite size in the paper's definition exists here. On any $n\ge2$ points, break ties in each coordinate order arbitrarily. An arc selects a cyclically consecutive run since equal values are always selected together. The empty and full runs and at most $n$ starts for each length $1,\ldots,n-1$ give at most $n(n-1)+2\le n^2$ traces. Products have at most $n^8$ traces. At $n=64$ this is at most $`2^{48}<2^{64}`$. Any larger shattered set would shatter each of its 64-point subsets by restriction. Thus the supremum of finite shattered sizes is a maximum, at least 16. This coarse finiteness argument gives no sharp upper bound.
 
 ## Direct witnesses and an independent verification
 
 [cert/boxes.hex](cert/boxes.hex) gives an alternative to computing $F_j$. Row $m$ (starting with row 0) consists of eight hexadecimal bytes in the order $a_0,b_0,\ldots,a_3,b_3$. Each byte denotes the numerator of a cut with denominator 64. Bit $i$ of $m$, starting with the least significant bit, is 1 for a retained point $X_i$.
 
-To construct the rows, [make_boxes.py](make_boxes.py) enumerates excluded cyclic runs. A run starting at rank $s$ of length $1\le t<16$ is excluded by the retained closed arc
+To construct the rows, [make_boxes.py](make_boxes.py) enumerates excluded cyclic runs. A run starting at rank $s$ of length $`1\le t<16`$ is excluded by the retained closed arc
 ```math
 a=4((s+t)\bmod16)+1,\qquad b=4s+1.
 ```

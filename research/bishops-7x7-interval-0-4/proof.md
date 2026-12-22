@@ -4,7 +4,9 @@ Number rows and columns from 0 to 6. A position is a subset of the 49 squares. O
 
 Write $h_i$ for the number of vacancies attacked exactly $i$ times. We require all five counts to equal a common positive integer $t$. If there are $K$ bishops then
 
-$$K+5t=49.$$
+```math
+K+5t=49.
+```
 
 ## Attainment
 
@@ -26,7 +28,9 @@ Each digit occurs six times. There are 19 bishops. For example, the 4 at row 2, 
 
 Split the board into even and odd squares by the parity of row plus column. Both coordinates change by one at each diagonal step, preserving parity. No choice on one side of the split changes the status or the attacks of a vacancy on the other side. For each colour separately, use $k$ for its number of bishops and $h_i$ for its own counts. Define
 
-$$L=h_0+h_1,\quad W=h_3+2h_4,\quad F=h_4,\quad Z=h_0.$$
+```math
+L=h_0+h_1,\quad W=h_3+2h_4,\quad F=h_4,\quad Z=h_0.
+```
 
 On a balanced board the two colours' values of $(L,W,F,Z)$ sum componentwise to $(2t,3t,t,t)$.
 
@@ -44,7 +48,7 @@ Two implications handle the equality case.
 
 The proof of the finite lemma by exhaustive evaluation is given below. The table states sufficient bounds, with no assertion that each is best possible.
 
-Suppose now that $K<19$. Then $7\le t\le9$. For $t\ge8$, there are at most nine bishops in total, so one colour has at most four. The sum of the weights is at most $2+16=18$, less than $3t\ge24$.
+Suppose now that $`K<19`$. Then $7\le t\le9$. For $t\ge8$, there are at most nine bishops in total, so one colour has at most four. The sum of the weights is at most $2+16=18$, less than $3t\ge24$.
 
 This leaves $t=7$ and $K=14$. Each colour must have at least four bishops, since even a single $L\ge15$ exceeds the available total of 14. The following sums of bounds must accommodate a total weight of 21.
 
@@ -61,7 +65,9 @@ There are 25 even and 24 odd squares. For a fixed colour, traverse the squares i
 
 Here is how the standalone checker evaluates a leaf. For each diagonal in each direction store the minimum and maximum rows of its bishops, initially 7 and −1. Adding a bishop updates both endpoints on each of its two lines. Restore the previous endpoints after the occupied subtree. These operations preserve the endpoint invariant at every node. For each vacancy in row $r$, add the two indicators
 
-$$[\min < r]+[r<\max]$$
+```math
+[\min < r]+[r<\max]
+```
 
 on each of its two lines. These are exactly the nonempty half-lines, including the case of an empty line where both are false. Tally the result. Grouping identical profiles loses no information for the lemma since $k$ equals the size of the colour minus the sum of the five counts.
 
@@ -71,7 +77,9 @@ on each of its two lines. These are exactly the nonempty half-lines, including t
 
 Let $A(h)$ and $B(h)$ be the multiplicities of profile $h$ on even and odd squares. Define them to be zero outside their supports. Each pair of subsets gives one placement by taking its union, and restriction to the two colours is the inverse. Therefore for fixed $t$ the exact number of placements is
 
-$$\sum_h A(h) B((t,t,t,t,t)-h).$$
+```math
+\sum_h A(h) B((t,t,t,t,t)-h).
+```
 
 The certificate has 9,375 even and 6,070 odd profiles, with multiplicities adding to 33,554,432 and 16,777,216 respectively. The search loops over subset masks and tests each vacancy's four precomputed rays by bitwise intersection. It looks up the complementary profile. The checker instead traverses the Cartesian product of the two regenerated tables and tests all five sums directly.
 

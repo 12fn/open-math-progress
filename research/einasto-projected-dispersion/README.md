@@ -12,9 +12,9 @@ Take a spherical, self-gravitating Einasto model with density proportional to ex
 
 **Theorem.** There is a number n\* with
 
-$$
+```math
 0.627237841009447<n_*<0.627237841009448
-$$
+```
 
 such that
 
@@ -23,9 +23,9 @@ such that
 
 n\* is the only solution in 0 < n < 1 of
 
-$$
+```math
 \Gamma(3n)\,\Gamma(1-n)\,I_3(n)=n\,\Gamma(n)^2 I_1(n),\qquad I_k(n)=\int_0^1\frac{u^2\,du}{(1+u^{1/n})^{kn}} .
-$$
+```
 
 **Scope below n = 1/2.** There the isotropic distribution function becomes negative, so no real isotropic system has these moments. That part is a formal result about the Jeans equation. The paper treats that range in the same way, with dashed curves. The disputed range 1/2 < n ≤ n\* is physically admissible.
 

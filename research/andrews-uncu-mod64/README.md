@@ -16,27 +16,27 @@
 The main conjecture as printed on [p. 15](https://arxiv.org/pdf/2609.37920v1#page=15), with typography normalized, is
 
 > **Conjecture 6.2.** For all $n,k\geq 0$, prime $p>3$ with $p\equiv 3\pmod 4$ and $1\leq r\leq p-1$, we have
-> $$
+> ```math
 > \mathcal{EO}_u\left(2p^{2k+2}n+2p^{2k+1}r+\frac{p^{2k+2}-1}{6}\right)
 > \equiv0\pmod{64}.
-> $$
+> ```
 
 For **6.1** on the same page, with $n,k\ge0$ and $1\le r\le10$, we prove
-$$
+```math
 \mathcal{EO}_u\left(2\times11^{2k+2}n+2\times11^{2k+1}r+
 \frac{11^{2k+2}-1}{6}\right)\equiv0\pmod{16}.
-$$
+```
 For **6.3** on [p. 16](https://arxiv.org/pdf/2609.37920v1#page=16), for primes $p>3$ with $p\equiv3\pmod4$, $\lambda_p=p^2+3p+3$ and all $n,k\ge0$, we prove
-$$
+```math
 \mathcal{EO}_u\left(2p^{2k}n+\frac{p^{2k}-1}{6}\right)
 \equiv\lambda_p^k\mathcal{EO}_u(2n)\pmod{64}.
-$$
+```
 
 Here $n,k,r$ are integers and (1.3) gives $\mathcal{EO}_u(2t)=[x^t]\prod_{s\ge1}(1+x^s)^2$. Write $a(12t+1)=\mathcal{EO}_u(2t)$ and set $a$ to zero elsewhere. The key result is the simultaneous congruence
-$$
+```math
 \sum_{d\mid(m,n)}d^{15}a(mn/d^2)\equiv0\pmod{64}
 \quad(m,n\ge1,\ m\equiv7,11\bmod12).
-$$
+```
 The eta quotient $\eta(z)^{62}/\eta(2z)^{30}$ supplies an integral modular lift. Four leading terms per relevant residue class determine each Hecke transform. Checking a square through 48 and using symmetry twice reaches every prime and every column. The two terms in a prime row then give the vanishing and scaling laws. An alternative proof uses the ordinary level-288 Sturm bound 768. See [proof.md §§1–6](proof.md).
 
 ## Definition conflict

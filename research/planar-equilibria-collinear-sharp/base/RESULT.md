@@ -1,10 +1,10 @@
 # Physical complex equilibrium count — DONE
 
 For every $n\ge1$, the [signed system in the target](TARGET.md) has complex length
-$$
- \boxed{N_n=2^{n-2}(9n^2-n+4)}
- \qquad (6,38,164,576,\ldots).
-$$
+```math
+\boxed{N_n=2^{n-2}(9n^2-n+4)}
+\qquad (6,38,164,576,\ldots).
+```
 **The formula holds with multiplicity for every set of distinct real centers away from the origin and all positive masses.** The [main theorem](proof.md) also specifies a complex parameter open set. Generically all $N_n$ solutions are simple. Every distance must be nonzero, every sign is retained, and the position may be zero.
 
 ## Why this is the physical degree

@@ -10,7 +10,9 @@
 
 For distinct angles θ₀, …, θₙ₋₁ on the circle put
 
-$$h(t)=\frac{\cos(t/2)}{4\sin^2(t/2)}-\sin t\quad(0<t<2\pi),$$
+```math
+h(t)=\frac{\cos(t/2)}{4\sin^2(t/2)}-\sin t\quad(0<t<2\pi),
+```
 
 continued with period 2π.
 

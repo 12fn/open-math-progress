@@ -42,9 +42,9 @@ The section numbers below refer to [our proof](../proof.md).
   strictly negative value of $H$ at a smaller positive slope.
   `singularRestriction` combines these path arguments with the two
   equilibrium equations and the weak determinant inequality for
-  $(\dot x,\dot W)$ in $(x,r)$. Here Q and Q' are $Q_1(1,r_*)$
+  $(\dot x,\dot W)$ in $(x,r)$. Here Q and Q' are $`Q_1(1,r_*)`$
   and its slope derivative, and $H(t)=A+Bt+Ct^2$. The conclusion is
-  $A<0<B$ and $C<0$. The path predicates are weaker than full stability,
+  $`A<0<B`$ and $`C<0`$. The path predicates are weaker than full stability,
   so this implication is sufficient in the necessity direction.
 * In §3.2, `singleSource` expands the determinant for an arbitrary
   linear matrix with entries $a,b,c,d$ and the two logarithmic partials

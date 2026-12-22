@@ -4,14 +4,14 @@
 
 **Verdict: among the integer means $m>1$ for which it was stated, the printed floor rule has exactly seven exceptions.** For every integer Poisson mean $m\ge1$, the unique optimal number of arrivals to skip is
 
-$$
- M(m)=
- \begin{cases}
- 0 & 1\le m\le4,\\
- \lfloor(m-1)/2\rfloor & 5\le m\le15,\\
- \lfloor m/2\rfloor-1 & m\ge16.
- \end{cases}
-$$
+```math
+M(m)=
+\begin{cases}
+0 & 1\le m\le4,\\
+\lfloor(m-1)/2\rfloor & 5\le m\le15,\\
+\lfloor m/2\rfloor-1 & m\ge16.
+\end{cases}
+```
 
 After skipping, take the first relative maximum or minimum. If the degenerate mean zero is allowed, all cutoffs tie with success probability zero.
 
@@ -36,27 +36,27 @@ The [paper's §5, p. 102](https://www.unioviedo.es/grau/ARTICULOS%20PUBLICADOS/a
 
 No convention has been changed. The paper defines $M$ as the maximizer of $F^P(\cdot,\lambda)$ and displays $F^P(0,\lambda)$ with the singleton term. Its Figure 1 marks the first two corners of the optimal success probability near 4.8 and 6.6, in agreement with $\tau_2$ and $\tau_3$ below. One remark in the paper (after Proposition 5) uses success probability $1/k$ for accepting the first of $k\ge2$ candidates. The correct value is $2/k$, as in the paper's Proposition 2, because the first candidate is both best and worst so far. Under that remark's value the recipe would give cutoff 1 at means 3 and 4, moving the exception from 4 to 3. If cutoff 0 were forbidden, 2 and 3 would replace 4. The exceptions 5, 7, 9, 11, 13 and 15 do not depend on any of this.
 
-**The approximation symbol has no stated error tolerance.** In ratio, the conjecture holds. In vanishing absolute error, the first approximation fails and the second holds. For either $M-M^\star$ or $M-(\lambda/2-1)$ the complete set of subsequential limits at infinity is $[-1/2,1/2]$ on real means and $\{-1/2,0\}$ on integer means. These answers are independent of tie breaking. Theorem 7 already gives the surrogate shift, and Theorem 8 already gives limiting performance.
+**The approximation symbol has no stated error tolerance.** In ratio, the conjecture holds. In vanishing absolute error, the first approximation fails and the second holds. For either $M-M^\star$ or $M-(\lambda/2-1)$ the complete set of subsequential limits at infinity is $[-1/2,1/2]$ on real means and $`\{-1/2,0\}`$ on integer means. These answers are independent of tie breaking. Theorem 7 already gives the surrogate shift, and Theorem 8 already gives limiting performance.
 
 ## Exact answer at every positive real mean
 
 For $l\ge2$ let $\tau_l$ be the unique positive root in $x$ of
-$$
- \sum_{j=l}^{\infty}\frac{(j+1-2l)x^j}{j!\,j(j-1)}
-   -\mathbf 1_{\{l=2\}}\,x/2=0 .
-$$
-Cutoff zero is optimal for $0<x\le\tau_2$. Each $r\ge2$ is optimal exactly for $\tau_r\le x\le\tau_{r+1}$. Both indicated cutoffs tie at a shared endpoint, and these are all the ties. Cutoff one never wins.
+```math
+\sum_{j=l}^{\infty}\frac{(j+1-2l)x^j}{j!\,j(j-1)}
+-\mathbf 1_{\{l=2\}}\,x/2=0 .
+```
+Cutoff zero is optimal for $`0<x\le\tau_2`$. Each $r\ge2$ is optimal exactly for $\tau_r\le x\le\tau_{r+1}$. Both indicated cutoffs tie at a shared endpoint, and these are all the ties. Cutoff one never wins.
 
 The roots lie in $(2l,2l+1)$ for $2\le l\le7$ and $(2l+1,2l+2)$ thereafter. In particular $\tau_2$ lies between 4.83237962 and 4.83237963. The displacement $\tau_l-(2l+1)$ has its minimum at 3 and maximum at 15 and decreases strictly to zero after 15.
 
 With $z=2l+1$ the switch has an expansion to all algebraic orders beginning
-$$
- \tau_l=z+4/z+20/z^2+120/z^3+O(z^{-4}).
-$$
+```math
+\tau_l=z+4/z+20/z^2+120/z^3+O(z^{-4}).
+```
 At integer means, the nearest integer to $M^\star(m)$ is the exact optimum for $m=5,6,8,10,12,14$ and every $m\ge16$, and fails only at $1,2,3,4,7,9,11,13,15$. On real means it fails on infinitely many intervals. For $l\ge3$ the surrogate switch $s_l$ given by $2M^\star(s_l)=2l-1$ is late by
-$$
- s_l-\tau_l\sim\frac{4}{\sqrt{2\pi e}}\sqrt l\,(2/e)^l .
-$$
+```math
+s_l-\tau_l\sim\frac{4}{\sqrt{2\pi e}}\sqrt l\,(2/e)^l .
+```
 The written proof also gives explicit remainder bounds, the exact sign changes of the second and third differences, and a direct check of stopping optimality.
 
 ## Verification and trust

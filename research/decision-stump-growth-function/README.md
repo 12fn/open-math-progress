@@ -14,9 +14,9 @@ for all 88 cases left open by the source's three equality regimes (identified by
 Jean-Samuel Leboeuf, Frédéric LeBlanc and Mario Marchand,
 [Generalization Properties of Decision Trees on Real-valued and Categorical Features, §5.1, p. 10](https://arxiv.org/pdf/2210.10781#page=10),
 give Theorem 7, equation (4),
-$$
+```math
 \pi_T^2(m,\ell)\le\frac12\sum_{k=1}^{m-1}\min\left\{2\ell,\binom mk\right\}.
-$$
+```
 The paragraph after the proof reference states the conjecture.
 
 > We conjecture that the bound is an equality for all m, but it is not clear how this can be shown.
@@ -25,9 +25,9 @@ The paragraph after the proof reference states the conjecture.
 $\mathbb R^\ell$. It counts unordered partitions into two nonempty parts
 by one coordinate threshold. One sample attains every size bound at once for
 each given $m,\ell$. Thus the exact binary growth, with both constants, is
-$$
+```math
 \tau_T(m,\ell)=2+\sum_{k=1}^{m-1}\min\left\{2\ell,\binom mk\right\}.
-$$
+```
 For $n\ge1$ available leaf labels the count is $n+n(n-1)\pi_T^2(m,\ell)$.
 
 The authors already gave the upper bound, $m\le7$, $2\ell\le m$,

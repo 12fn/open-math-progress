@@ -1,11 +1,11 @@
 # A subcubic simultaneous amplifier
 
-**Theorem.** Take the simple unweighted graph $G$ on $\{0,\ldots,127\}$
+**Theorem.** Take the simple unweighted graph $G$ on $`\{0,\ldots,127\}`$
 with the following edges. Join 0 to 1. Take the two paths
 $(0,2,3,\ldots,62)$ and $(0,65,66,\ldots,125)$. Add all three edges
-within each of $\{62,63,64\}$ and $\{125,126,127\}$. Under uniform
-single-mutant initialization, for **each** $U\in\{\mathrm{Bd},\mathrm{dB}\}$
-and every $1<r\le 1+1/330000$,
+within each of $`\{62,63,64\}`$ and $`\{125,126,127\}`$. Under uniform
+single-mutant initialization, for **each** $`U\in\{\mathrm{Bd},\mathrm{dB}\}`$
+and every $`1<r\le 1+1/330000`$,
 ```math
 \rho^U_r(G)>\rho^U_r(K_{128}).
 ```
@@ -16,7 +16,7 @@ nonzero vertex has a smaller neighbor, so this graph is connected.
 
 Use the rules of Svoboda, Joshi, Tkadlec & Chatterjee,
 [arXiv:2401.14914, Model, pp. 3–4](https://arxiv.org/pdf/2401.14914#page=3).
-Write $n=128$, $s=r-1$, let $x_v\in\{0,1\}$ indicate a mutant,
+Write $n=128$, $s=r-1$, let $`x_v\in\{0,1\}`$ indicate a mutant,
 and write $x^{v\gets u}$ for the state after $v$ copies $u$.
 The following argument works on either graph. Let $d_v$ be the degree,
 $p_v=\sum_{u\sim v}x_u/d_v$, and put $q_{vu}=0$ off edges. Define
@@ -92,7 +92,7 @@ f_s=\frac1W\left(F+\frac{sH}{1+(B+1)s}\right).
 ```
 It has the required boundary values. Multiplying $W L_s f_s$ by
 $1+(B+1)s$ gives at least
-$s[(1+s)D_sF-A]\ge0$. Conversely if all $e_{ij}\le0$ and $Bs<1$,
+$s[(1+s)D_sF-A]\ge0$. Conversely if all $e_{ij}\le0$ and $`Bs<1`$,
 an upper bound is
 ```math
 g_s=\frac1W\left(F+\frac{sH}{1-Bs}\right).
@@ -101,11 +101,11 @@ Here $(1-Bs)W L_s g_s\le s[D_sF-A]\le0$.
 
 ## Applying the bounds
 
-For the complete graph, all $q$ on edges equal $q_*=6/(n-1)$, and
+For the complete graph, all $q$ on edges equal $`q_*=6/(n-1)`$, and
 $w_v=w$ is constant. Put $c=1$ for Bd and $c=2$ for dB. Then
-$a_{ij}=wq_*(n-c)/(n-1)$ off the diagonal (there are $n-2$ common
+$`a_{ij}=wq_*(n-c)/(n-1)`$ off the diagonal (there are $n-2$ common
 neighbors). Taking $h_{ij}=w(n-c)/(2(n-1))$ there gives $e_{ij}=0$,
-since the net outgoing term is $2q_* h_{ij}$. We can use $B_K=64$.
+since the net outgoing term is $`2q_* h_{ij}`$. We can use $B_K=64$.
 Averaging a potential over singleton states gives average $F/W=1/n$
 and average $H/W=\sum_{ij}h_{ij}/(nW)$, here $b=(n-c)/(2n)$.
 
@@ -129,7 +129,7 @@ and $11909805199/30960000000000000$. This proves both strict inequalities.
 
 At zero, fixation is $F/W$ by the same comparison. The finite mixed-state
 transition matrix $P_s$ has entries rational and regular near zero. The
-absorption bound gives $\|P_0^n\|_\infty<1$, so $I-P_0$ is invertible.
+absorption bound gives $`\|P_0^n\|_\infty<1`$, so $I-P_0$ is invertible.
 Solving the first-step equations by matrix inversion therefore gives
 analytic fixation probabilities near zero. Taking right derivatives of
 the bounds at equality gives an advantage derivative at least $m-b>0$
@@ -172,7 +172,7 @@ The decoded file for each case gives the two lower tables followed by the
 two upper tables (Bd then dB in each block), all scaled by $10^{13}$.
 Both tables for each rule are symmetric, entrywise nonnegative with
 zero diagonal, so each has some finite row bound. The verifier tests
-$Se_{ij}>0$ in the lower tables and $Se_{ij}<0$ in the upper ones.
+$Se_{ij}>0$ in the lower tables and $`Se_{ij}<0`$ in the upper ones.
 By symmetry it suffices to check $i>j$. It computes the corresponding
 two values of $\sum h_{ij}/(nW)-(n-c)/(2n)$ and rounds them outward
 to multiples of $10^{-9}$. The test script checks the transcript and

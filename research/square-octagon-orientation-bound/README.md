@@ -12,7 +12,7 @@ The proved upper bound is between 2.137032648 and 2.137032649.
 
 Chang and Shrock, [*Study of Exponential Growth Constants of Directed Heteropolygonal Archimedean Lattices*, §V, (5.5) and (5.19)](https://arxiv.org/pdf/1810.11322#page=13), state as a conjecture, first made in their companion paper [arXiv:1810.07357, (4.12)](https://arxiv.org/pdf/1810.07357#page=24),
 
-> $\alpha_0(\Lambda)<\alpha_{0,u,w}(\Lambda)$
+> $`\alpha_0(\Lambda)<\alpha_{0,u,w}(\Lambda)`$
 >
 > $\alpha_{0,u,w}((4\cdot8^2))=3^{1/4}\times7^{1/4}=2.140695143$.
 

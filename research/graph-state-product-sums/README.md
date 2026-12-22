@@ -36,9 +36,9 @@ The two entries around `<` are bounds on the base-two logarithm of product rank.
 ## How the construction works
 
 Set $F_G(x)=(-1)^{\sum_{uv\in E}x_u x_v}$. For binary parities $s,t$,
-$$
+```math
 F_G=(-1)^{st}F_G+2\,{\bf1}_{s=t=1}F_G .
-$$
+```
 Choosing the two endpoint bits of edge 01 removes that edge from the first summand and pins both bits in the second. Different independent sets give the two product expansions. Choosing two **two-bit** parities instead cancels a whole four-edge subgraph in each of the larger cases. See [proof.md](proof.md) for all five choices, the product formula, the lower bounds and the additional catalogue proof.
 
 Every linked text file above has one integer weight and one word per product. The four letters `0 1 + -` mean $(1,0),(0,1),(1,1),(1,-1)$ respectively, in vertex order from 0. The sum equals $F_G$ exactly. Multiply by $2^{-n/2}$ for the normalized state.

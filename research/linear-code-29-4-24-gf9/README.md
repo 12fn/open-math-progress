@@ -9,7 +9,9 @@
 > **Prior work and verification (audited 20 December 2026).** [Kumegawa–Okazaki–Maruta (2017), Appendix Table 2](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v24i1p50/pdf/#page=24) lists 29 ≤ n₉(4,24) ≤ 30, and codetables.de shows the matching one-unit gap. We found no earlier exclusion; a public scan covered the cell without settling it. An independent [Opus referee](audit-opus/AUDIT.md) checked the polynomial and five-good-point argument line by line, re-ran the planar exhaustion with its own code (0 solutions in about 10¹⁰ nodes), checked the [30,4,24] generator, and rebuilt all 15 Lean modules (standard axioms). Linear codes only. Unpublished; no human mathematician has checked it.
 
 **No linear [29,4,24] code over GF(9) exists.** In fact every linear code of dimension four and length 29 over this field has minimum distance at most 23. The exact answers are
-$$d_9(29,4)=23,\qquad n_9(4,24)=30.$$
+```math
+d_9(29,4)=23,\qquad n_9(4,24)=30.
+```
 
 ## Source and scope
 

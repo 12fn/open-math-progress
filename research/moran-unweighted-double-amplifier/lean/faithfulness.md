@@ -13,7 +13,7 @@ pp. 3–4](https://arxiv.org/pdf/2401.14914#page=3).
   `seed v` has a single mutant at $v$. `move x v u` copies $u$ into $v$.
 * `Net.adj` is a Boolean relation, so there is no multiplicity or edge
   weight. `Net.Valid` requires symmetry, no loops, and a positive global
-  integer $L$ with $d_v\,\mathrm{fac}(v)=L$ at every vertex. Thus no
+  integer $L$ with $`d_v\,\mathrm{fac}(v)=L`$ at every vertex. Thus no
   vertex is isolated and the factors are forced. `Net.Connected`
   requires an edge across every nontrivial cut. This is equivalent to
   connectedness since a proper connected component would violate it,

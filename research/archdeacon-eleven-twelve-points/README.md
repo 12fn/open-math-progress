@@ -12,7 +12,9 @@ What we did not find elsewhere is item 3: no optimal system on 11 points lies ou
 
 A **rotation system** on n points gives each point an arbitrary cyclic order of the other n − 1 points. Restrict it to four points. Up to renaming and reflection there are three cases: the pattern of a planar K₄, the pattern of a K₄ drawn with one crossing, and a pattern that no simple drawing has. The **score** is the number of four-sets that are not planar, so both other cases count once. Archdeacon conjectured that the score is at least
 
-$$Z(n)=\tfrac14\left\lfloor\tfrac n2\right\rfloor\left\lfloor\tfrac{n-1}2\right\rfloor\left\lfloor\tfrac{n-2}2\right\rfloor\left\lfloor\tfrac{n-3}2\right\rfloor .$$
+```math
+Z(n)=\tfrac14\left\lfloor\tfrac n2\right\rfloor\left\lfloor\tfrac{n-1}2\right\rfloor\left\lfloor\tfrac{n-2}2\right\rfloor\left\lfloor\tfrac{n-3}2\right\rfloor .
+```
 
 1. **Every rotation system on 11 points scores at least Z(11) = 100.**
 2. **Every rotation system on 12 points scores at least Z(12) = 150.** Each four-set survives 8 of the 12 one-point deletions, so 8 × score ≥ 12 × 100.

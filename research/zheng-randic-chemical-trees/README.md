@@ -22,15 +22,15 @@ The certified enclosure is
 
 > There is a conjecture that $\tilde\alpha(n)\to\alpha_1$ when $n\to\infty$.
 
-On [p. 557](https://match.pmf.kg.ac.rs/electronic_versions/Match60/n2/match60n2_555-566.pdf#page=3), $\alpha_1$ is the designated negative root of $Z(x)=3\cdot4^x+8^x-2^x-2\cdot6^x-12^x$. We prove **$Z(\beta)<0$** symbolically. Independently, $-0.747061901846804972<\alpha_1<-0.747061901846804971$.
+On [p. 557](https://match.pmf.kg.ac.rs/electronic_versions/Match60/n2/match60n2_555-566.pdf#page=3), $\alpha_1$ is the designated negative root of $Z(x)=3\cdot4^x+8^x-2^x-2\cdot6^x-12^x$. We prove **$`Z(\beta)<0`$** symbolically. Independently, $`-0.747061901846804972<\alpha_1<-0.747061901846804971`$.
 
-For each $n\ge10$, maximize $R_x(T)=\sum_{ij\in E(T)}(d_i d_j)^x$ on trees of order $n$ with maximum degree at most four. The left endpoint $\tilde\alpha(n)$ of the interval adjacent to zero in Zheng's Theorem 2.2 has the following exact interpretation for $x<0$.
+For each $n\ge10$, maximize $R_x(T)=\sum_{ij\in E(T)}(d_i d_j)^x$ on trees of order $n$ with maximum degree at most four. The left endpoint $\tilde\alpha(n)$ of the interval adjacent to zero in Zheng's Theorem 2.2 has the following exact interpretation for $`x<0`$.
 
 | Exponent | Status of $P_n$ |
 |---|---|
-| $\tilde\alpha(n)<x<0$ | Unique maximizer up to isomorphism |
+| $`\tilde\alpha(n)<x<0`$ | Unique maximizer up to isomorphism |
 | $x=\tilde\alpha(n)$ | Maximizer tied with at least one nonpath |
-| $x<\tilde\alpha(n)$ | Strictly beaten |
+| $`x<\tilde\alpha(n)`$ | Strictly beaten |
 
 Thus weak optimality includes the left endpoint. The thresholds are nondecreasing, strictly below $\beta$ at every finite order $n\ge10$, and converge to $\beta$. The [complete proof](proof.md) derives the interval behavior without relying on the intermediate value argument in the source. A rooted induction gives strict path optimality at the limiting exponent. Adding one degree-four vertex and two five-vertex forks to a chain changes the normalized advantage by exactly the function that defines the new root after normalization. Padding covers every sufficiently large order.
 

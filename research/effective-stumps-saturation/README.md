@@ -13,9 +13,9 @@ The question is due to Belanich and Ortiz ([Some Open Problems in Optimal AdaBoo
 Require a proposed antichain $F$ of errors to survive. Forbid any transition whose good polarity would give a proper subset of a member of $F$. A directed graph on labeled subsets records exactly which consecutive transitions can occur. Test that each required error lies on a complete allowed path. Each error has two orientations, exchanged by order reversal.
 
 Make an undirected graph on these $2|F|$ orientations. Join two vertices of different errors when the first can reach the reverse of the second in the directed graph. If the path test passes, the least feature count is
-$$
- |F|-\text{maximum matching size}.
-$$
+```math
+|F|-\text{maximum matching size}.
+```
 This is the formula in Fleiner's proof of the theorem on covering a symmetric poset by symmetric chains (1997), repeated by Végh. Each edge joins two required occurrences into one path. Strict growth of prefixes rules out cycles of joins. Completing the paths through allowed transitions preserves every request. A variation of the allowed family gives the least cost for output **exactly** $F$.
 
 Section 4 maximizes by including or excluding one error, deleting comparable candidates on inclusion and discarding requests whose minimum cost exceeds $d$. It suffices to try the $\lfloor m/2\rfloor$ nonconstant class sizes up to label exchange. The search runs over families of errors instead of feature orders. Testing one family takes time polynomial in $2^m$. The number of families can grow doubly exponentially in $m$, so this is an exact description and not a fast algorithm.

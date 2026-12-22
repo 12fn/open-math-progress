@@ -1,9 +1,9 @@
 # Spatial Hill resonances near one eighth
 
 **Proved by computer-assisted proof.** The open rotation interval
-$$
- I=(3/25,13/100)=(.12,.13)
-$$
+```math
+I=(3/25,13/100)=(.12,.13)
+```
 works for **every multiple of four $q\ge396$**. The cutoff is sharp
 for this interval. At $q=392$ the only candidate numerators are
 48, 49 and 50, and none is coprime to 392.
@@ -13,15 +13,15 @@ for this interval. At $q=392$ the only candidate numerators are
 For each such $q$ there is a reduced $p/q\in I$ with a unique
 crossing of the smaller index $\sigma=\cos(2\pi p/q)$ in the
 certified height interval $[.4145,.4355]$ of the upper vertical
-collision orbit. Write $h_*$ for that height and $T(h_*)$ for
+collision orbit. Write $`h_*`$ for that height and $`T(h_*)`$ for
 the primitive vertical period.
 
 Two distinct real analytic branches in regularized sections issue
 from the $q$-fold traversal. For every sufficiently small nonzero
 amplitude the physical orbits are collision-free and contained in
-no affine plane. Their **least** periods tend to $qT(h_*)$. They
+no affine plane. Their **least** periods tend to $`qT(h_*)`$. They
 cross $y=0$ and $x=0$ orthogonally with nonzero velocities a quarter
-of the least period apart. Both positions tend to $(0,0,h_*)$ on
+of the least period apart. Both positions tend to $`(0,0,h_*)`$ on
 one branch and both tend to the origin on the other. Changing the
 sign of amplitude gives a half-period shift on the same orbit.
 
@@ -37,9 +37,9 @@ The analytic construction builds on the supplied
 The [proof](proof.md) actually works at every reduced fraction in $I$
 with $4\mid q$ and $qY(p/q)\notin\mathbb Z$, where $Y$ is the
 second rotation number as a function of the first. The certificate gives
-$$
- .239<Y'<.279,\qquad -3.6<Y''<-2.8.
-$$
+```math
+.239<Y'<.279,\qquad -3.6<Y''<-2.8.
+```
 The curvature bound limits the number of possible exceptions to
 $2\lceil q^{2/3}/100\rceil$ even before restricting to reduced
 fractions. Thus the proportion covered among reduced numerators tends

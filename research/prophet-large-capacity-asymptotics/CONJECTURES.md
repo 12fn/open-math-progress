@@ -4,7 +4,7 @@
 
 * The Brownian stopping ratio proposed in [TARGET.md](TARGET.md) is the common limit of both scaled losses. It applies to the realized prophet. [Proof](proof.md) §§1–6 also gives a rate.
 * The estimate near 0.65 is now replaced by the certified interval $(0.648014,0.648348)$ in §§7–9.
-* The symmetric-walk analogue defined in §10 tends to the same constant, with two-sided errors in (14). [walk.py](walk.py) gave $327/512<w_{1024}\le655/1024$ and $659/1024<w_{4096}\le2637/4096$. These are brackets for the walk coefficients. The second one includes the rounded 0.6437 pilot value.
+* The symmetric-walk analogue defined in §10 tends to the same constant, with two-sided errors in (14). [walk.py](walk.py) gave $`327/512<w_{1024}\le655/1024`$ and $`659/1024<w_{4096}\le2637/4096`$. These are brackets for the walk coefficients. The second one includes the rounded 0.6437 pilot value.
 
 ## Open patterns
 

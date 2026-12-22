@@ -1,9 +1,9 @@
 # Three isolated vertices suffice for the four-cube
 
 **Theorem.** The super edge-magic deficiency of the four-dimensional hypercube is
-$$
+```math
 \boxed{\mu_s(Q_4)=3}.
-$$
+```
 
 This answers the case $n=4$ of [Ichishima and Oshima, Problem 5, p. 68](https://media.neliti.com/media/publications/92563-EN-on-the-super-edge-magic-deficiency-and-a.pdf#page=10).
 Their lower bound specializes to 3. We give a direct proof
@@ -22,9 +22,9 @@ Adjoin $d$ isolated vertices, giving $p=16+d$ vertices in total. By the
 a super edge-magic labeling uses $1,\ldots,p$ on the vertices and
 $p+1,\ldots,p+32$ on the edges, each exactly once. There must be a
 constant $k$ such that every edge $uv$ satisfies
-$$
+```math
 f(u)+f(v)+g(uv)=k,
-$$
+```
 where $f$ and $g$ denote the vertex and edge labels. Hence the 32
 endpoint sums must be exactly the consecutive integers from
 $k-(p+32)$ to $k-(p+1)$. Conversely, given vertex labels with these

@@ -1,13 +1,13 @@
 ## 5. Mixed power laws in polynomial external fields
 
 **Target.** Keep the [base equations and site hypotheses](../../grinds/equilibria-power-laws/proof.md), so $r_i^{q_i}=(z-a_i)(w-b_i)$, $r_i\ne0$, $e_i=p_i/q_i>1$ reduced, $Q=\prod q_i$, $E=\sum e_i$. Replace the left side $(z,w)$ by $(F(z,w),G(z,w))$ of total degrees $d\ge1$ each, retaining the same right side $\sum_i m_i r_i^{-p_i}(z-a_i,w-b_i)$. Require that the two leading forms have no common projective zero. For every $i$ put
-$$
- l_i=\deg_w F(a_i,w),\qquad h_i=\deg_z G(z,b_i),\qquad l_i,h_i\in\{d-1,d\},
-$$
+```math
+l_i=\deg_w F(a_i,w),\qquad h_i=\deg_z G(z,b_i),\qquad l_i,h_i\in\{d-1,d\},
+```
 excluding the zero polynomial. Prove finiteness and the all-sheet complex length, including multiplicities, for **every** such field, with generic simplicity on each nonempty degree pattern. Test
-$$
- Q\left[d^2+E^2-\sum_i(e_i-1)^2+\sum_i e_i(l_i+h_i)\right].
-$$
+```math
+Q\left[d^2+E^2-\sum_i(e_i-1)^2+\sum_i e_i(l_i+h_i)\right].
+```
 The identity field has $l_i=h_i=0$. A fully mixed linear field adds $2QE$ paths. This is independent of the real-maximum project.
 
 **Why it can work.** The [separated site geometry](../../grinds/equilibria-power-laws/base/base/ESCALATION.md) and [small-mass continuation](../../grinds/equilibria-power-laws/continuation.md) distinguish a site from a crossing of two different site lines. A nonlinear field introduces a third kind of limit where just one distance factor vanishes. [Eighteen modular Gröbner counts](degrees.log) for one or two sites and degrees 1 and 2 agree, including 24, 31 and 38 for exponents $3/2,2$ at degree one. An initial quadratic test with highest terms $z(z+w),w(z+w)$ gave 14 instead of 18 at one Newtonian site. These share a projective zero. The exclusion at infinity matters.

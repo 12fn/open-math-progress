@@ -15,9 +15,9 @@ This is the BKK-normalized mixed volume of the $3n$ Newton polytopes with the fo
 ## Why the formula holds
 
 The [direct proof](proof.md) divides each distance triangle by 2. A choice of heights forces every fully mixed cell to fall into four families. The key restriction is that two active distance comparisons determine both planar slope coordinates and thereby determine the two indices. The scaled volume is therefore
-$$
+```math
 1+3n+2n+9\binom n2 .
-$$
+```
 Restoring the factor $2^n$ gives the conjectured formula. [Part II](proof.md#ii-independent-computation-in-projective-space) sketches an independent count of generic complex torus roots via Bézout and Bernshtein. The three types of excess intersections have lengths $2,9,9$.
 
 **Real-count consequence (paper only, not yet separately refereed).** The [last section](proof.md#the-real-count-consequence) gives $N(n)\le (9n^2+n+2)2^{n-1}$, improving the proposed consequence by one. A rotation can keep all difference coordinates nonzero, even for an equilibrium at the origin. This bound applies to positive masses with at least one center away from the origin, with coincidences combined. If every center is at the origin, a circle of equilibria falls outside the finite-count scope. Sharpness, a linear real bound, the exact physical complex count and the different support family (8) are outside this result.

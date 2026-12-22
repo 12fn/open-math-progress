@@ -8,10 +8,10 @@ the short search (unpublished note). This work has not been externally refereed.
 For the upper vertical orbit there is one denominator-independent set
 $E$ of heights, finite even in $(0,H]$ for each finite $H$. Outside
 $E$, for either simple elliptic index with reduced rotation $p/q$,
-$q>2$, assume no companion multiplier has $q$th power one. There are
+$q>2$, assume no companion multiplier has $`q`$th power one. There are
 two distinct analytic germs in regularized sections. All sufficiently
 small nonzero amplitudes give collision-free, nonplanar orbits, of
-least physical periods tending to $qT(h_*)$. Their normal crossings
+least physical periods tending to $`qT(h_*)`$. Their normal crossings
 have nonzero velocity.
 
 | $q$ | first | second | fraction of least period |
@@ -28,9 +28,9 @@ Each odd family lacks the other reflection, even on position traces.
 Let $A_J$ be the sum of the variations of the principal rotations
 $\arccos(\lambda)/(2\pi)$ on their simple elliptic arcs in $J$.
 The qualifying height–index pair count satisfies
-$$
- |N_J(q)-\varphi(q) A_J|\le 4+m_J(2^{\omega(q)}+6q^{2/3}).
-$$
+```math
+|N_J(q)-\varphi(q) A_J|\le 4+m_J(2^{\omega(q)}+6q^{2/3}).
+```
 Here $m_J$ counts open elliptic pieces with their labels after cutting
 at $E$ and the interval endpoints. It is bounded uniformly over
 intervals in $(0,H]$ for each finite $H$. The error includes **all**

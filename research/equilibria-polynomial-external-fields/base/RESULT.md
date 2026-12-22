@@ -1,9 +1,9 @@
 # Mixed rational powers of squared distance
 
 **DONE.** For every $n\ge1$ and every reduced rational list $e_i=p_i/q_i>1$, let $Q=\prod_i q_i$. Under exactly the nonvanishing and distinctness hypotheses in [TARGET.md](TARGET.md), the complex solution scheme with all $r_i\ne0$ has length
-$$
- \boxed{Q\left[1+\left(\sum_i e_i\right)^2-\sum_i(e_i-1)^2\right]}.
-$$
+```math
+\boxed{Q\left[1+\left(\sum_i e_i\right)^2-\sum_i(e_i-1)^2\right]}.
+```
 The count includes all branches and holds with multiplicities at **every** admissible parameter, including special masses. Generic solutions are simple. Even with the sites and mass ratios prescribed, only finitely many nonzero common mass scalings can yield a multiple solution.
 
 ## Two proofs

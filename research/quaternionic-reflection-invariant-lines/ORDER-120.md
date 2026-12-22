@@ -9,13 +9,13 @@ This example is equivalent to published facts about the five-dimensional irreduc
 ## The lift (hand)
 
 Use the five-dimensional Euclidean space
-$$
- V=\left\{X=\begin{pmatrix}t&\bar z\\z&-t\end{pmatrix}: t\in\mathbb R,\ z\in\mathbb H\right\},
- \qquad \|X\|^2=t^2+|z|^2 .
-$$
-Each $X^2=\|X\|^2 I$. The unit sphere parametrizes right lines equivariantly by $X=2P_L-I$, where $P_L$ is orthogonal projection. Indeed $(I+X)/2$ is a nontrivial Hermitian idempotent for every unit $X$.
+```math
+V=\left\{X=\begin{pmatrix}t&\bar z\\z&-t\end{pmatrix}: t\in\mathbb R,\ z\in\mathbb H\right\},
+\qquad \|X\|^2=t^2+|z|^2 .
+```
+Each $`X^2=\|X\|^2 I`$. The unit sphere parametrizes right lines equivariantly by $X=2P_L-I$, where $P_L$ is orthogonal projection. Indeed $(I+X)/2$ is a nontrivial Hermitian idempotent for every unit $X$.
 
-Unitary conjugation preserves $V$ (real trace is cyclic) and its norm. Its kernel is $\{\pm I\}$, by commuting first with the diagonal direction, then all off-diagonal ones. Its image contains $SO(V)$. For unit $X$, conjugation by $X$ sends $Y$ to $2\langle X,Y\rangle X-Y$ by polarization. Products of two such maps give arbitrary plane rotations, which generate $SO(V)$ by successive elimination of coordinates.
+Unitary conjugation preserves $V$ (real trace is cyclic) and its norm. Its kernel is $`\{\pm I\}`$, by commuting first with the diagonal direction, then all off-diagonal ones. Its image contains $SO(V)$. For unit $X$, conjugation by $X$ sends $Y$ to $2\langle X,Y\rangle X-Y$ by polarization. Products of two such maps give arbitrary plane rotations, which generate $SO(V)$ by successive elimination of coordinates.
 
 Let $A_5$ act by conjugation on its six subgroups of order five. Identify $V$ isometrically with the sum-zero space in the resulting real permutation representation. This action is faithful and even by simplicity of $A_5$. Each point stabilizer has order ten, with five involutions (the normalizer of a 5-cycle subgroup, including the permutation reversing that cycle). No 3-cycle fixes a point. Each involution fixes two points by counting $6\cdot5$ incidences among 15 conjugate involutions. Each element of order five fixes just its own subgroup, since a group of order ten has a unique Sylow five. Thus the action is doubly transitive.
 
@@ -29,7 +29,7 @@ The only strict overgroups of $D$ in $A_5$ are the letter stabilizer $A_4$ and $
 
 ## Complex primitivity (hand)
 
-The orthogonal centralizer of the action on $V$ is contained in $\{\pm I_V\}$. Indeed extend a commuting operator by zero on constants. Double transitivity forces constant diagonal and constant off-diagonal, hence scalar restriction. Thus the quaternionic unitary centralizer upstairs is finite, by the kernel calculation.
+The orthogonal centralizer of the action on $V$ is contained in $`\{\pm I_V\}`$. Indeed extend a commuting operator by zero on constants. Double transitivity forces constant diagonal and constant off-diagonal, hence scalar restriction. Thus the quaternionic unitary centralizer upstairs is finite, by the kernel calculation.
 
 The centralizer in all quaternionic endomorphisms is exactly the real scalars. A commuting Hermitian part is real scalar by quaternionic irreducibility and the spectral theorem (equivalently its traceless part would be fixed in $V$). A nonzero commuting skew-Hermitian part would exponentiate to a nonconstant continuous curve in the finite unitary centralizer. On restriction to complex scalars, conjugation of endomorphisms by right multiplication by $j$ is a conjugate-linear involution preserving the complex commutant. Its fixed part is the quaternionic commutant, so every commuting complex operator is scalar by decomposing into fixed real and imaginary parts. Thus there is no nontrivial commuting complex orthogonal projection. This proves complex irreducibility. A system of imprimitivity would have two or four blocks. The permutation action factors through $A_5$, since $-I$ is scalar. Simplicity and $60>24$ make that action trivial, a contradiction.
 

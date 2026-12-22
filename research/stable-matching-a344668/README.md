@@ -9,10 +9,10 @@
 
 **Prior work and verification (audited 19–20 December 2026).** OEIS [A344668](https://oeis.org/A344668) ends at n = 4 (65,867,261,184), as do Borodin et al. (arXiv:2201.00645) and their 2024 journal version. Drgas-Burchardt asks the general counting question. We found no published or claimed value for n = 5 (Karpov and Du–Li give samples and simulation curves only). Our independent [Opus referee](audit-opus/AUDIT.md) reproduced n ≤ 4 by brute force, the exact n = 5 value with separate code, and the probability 0.48673618… by a lemma-free Monte Carlo over 4·10⁹ profiles (z = −1.38). Unpublished; no human mathematician has checked it.
 
-$$
+```math
 \frac{301374213542975416320}{120^{10}} =
 \frac{3270119504589577}{6718464000000000}.
-$$
+```
 
 ## Statement settled
 

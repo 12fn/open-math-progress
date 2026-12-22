@@ -9,23 +9,23 @@
 Break the unit interval at $n-1$ independent uniform points, which gives $n$ spacings. The player knows $n$, observes each successive length exactly and must choose one on arrival without recall. Let $p_n$ be the largest probability of choosing the longest spacing and $v_n$ the corresponding value for $n$ independent uniforms. The first index wins a tie, which has probability zero. A player still active at the last observation must take it.
 
 For $n\ge2$ and $B=2\log n$, the result is
-$$
+```math
 0<p_n-v_n\le\frac4n+\frac{2B}{n}\sum_{m=1}^{n-1}
 \left(\frac1{\sqrt m}+\frac Bm\right),\qquad 0\le v_n-v\le1/n.
-$$
+```
 Thus **both limits equal $v$**, and
-$$
+```math
 0\le p_n-v\le\frac5n+\frac{4B}{\sqrt n}
 +\frac{2B^2(1+\log n)}{n}
 =O\left(\frac{\log n}{\sqrt n}\right).
-$$
+```
 The explicit bound is meant for the limit. It is larger than the trivial bound $1-v$ until $n$ is about $10^5$, so it gives no information at the values of $n$ tabulated below.
 
-With $c>0$ determined by $\int_0^c(e^s-1)\,ds/s=1$,
-$$
+With $c>0$ determined by $`\int_0^c(e^s-1)\,ds/s=1`$,
+```math
 v=e^{-c}+(e^c-1-c)\int_c^\infty e^{-s}\,\frac{ds}{s},
 \qquad 0.5801642<v<0.5801643.
-$$
+```
 The proof also gives $p_1=p_2=1$, $p_3=20/21$ and strict decrease from $n=2$ onward. It makes no claim about Lin's separate expected-length objective or sharpness of the rate.
 
 ## Why the comparison works

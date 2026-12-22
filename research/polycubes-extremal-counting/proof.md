@@ -16,13 +16,13 @@ Partition the edges of a finite tree into nonempty **colours**. A colour is a se
 * Draw $i\to j$ for distinct colours if $P_i$ contains an edge of colour $j$.
 * Call the partition admissible if the path requirement holds and this directed graph is acyclic.
 
-**Theorem.** Let $d\ge 3$ and $n-1=dq+r$ with $q\ge 1$ and $0\le r<d$. The extremal classes correspond bijectively to the unlabelled trees on $n$ vertices with an admissible edge partition of sizes $q$ and $q+1$, with $r$ of the latter and $d-r$ of the former. In particular, writing $\mathcal A_{q,r,d}(T)$ for those partitions and taking one tree of each isomorphism type,
+**Theorem.** Let $d\ge 3$ and $n-1=dq+r$ with $q\ge 1$ and $`0\le r<d`$. The extremal classes correspond bijectively to the unlabelled trees on $n$ vertices with an admissible edge partition of sizes $q$ and $q+1$, with $r$ of the latter and $d-r$ of the former. In particular, writing $\mathcal A_{q,r,d}(T)$ for those partitions and taking one tree of each isomorphism type,
 
-$$
- N_d(n)=\sum_{T}\frac1{|\operatorname{Aut} T|}
- \sum_{\sigma\in\operatorname{Aut}T}
- \#\{A\in\mathcal A_{q,r,d}(T):\sigma A=A\}. \tag{1}
-$$
+```math
+N_d(n)=\sum_{T}\frac1{|\operatorname{Aut} T|}
+\sum_{\sigma\in\operatorname{Aut}T}
+\#\{A\in\mathcal A_{q,r,d}(T):\sigma A=A\}. \tag{1}
+```
 
 Here the blocks may be permuted. Equivalently one can construct exactly the desired trees by successive vertex expansions to monochromatic paths, in all orders, reattaching each incident edge anywhere on the new path, then taking isomorphism classes. Section 5 gives a second formula on trees with at most $4d-3$ edges **independent of $n$**. For each $r$ and parity of $q$ the answer is a polynomial in $q$ of degree exactly $3d-3$, valid starting at the first positive $q$ of the chosen parity. Section 6 gives these polynomials for $d=3$ with a finite certificate. The general formulas and degree statement use no computations.
 
@@ -31,28 +31,28 @@ Here the blocks may be permuted. Equivalently one can construct exactly the desi
 We include the relevant geometry from Kurz, Sections II.4–5 in a form that also handles edge contractions. In $k$ dimensions let $V$ be $k!$ times the volume of the convex hull of the points in question, with $V=1$ in dimension zero. We allow an abstract tree drawn by coordinate steps of specified nonnegative lengths and specified signs, including zeros, with total length $a_i$ in direction $i$.
 
 **Volume bound.** In dimension $k$,
-$$
- V\le \prod_{i=1}^k a_i. \tag{2}
-$$
+```math
+V\le \prod_{i=1}^k a_i. \tag{2}
+```
 
 Indeed, adding an edge of length $s$ to a point $z$ of an old convex polytope $K$ gives a volume increment in normalized units of at most $s$ times the normalized volume of its projection perpendicular to the edge. For $k=1$ use intervals. For full-dimensional $K$ in higher dimensions, let $u$ be the unit direction and $p=z+su$. The added region decomposes, up to boundaries, into pyramids from $p$ over the facets visible from $p$. This follows by following each ray from $p$ to its first intersection with $K$. A facet with outward unit normal $\nu$ and supporting equation $\nu\cdot x=b$ contributes
-$$
- (k-1)!\operatorname{area}(F)\,(\nu\cdot p-b)_+
- \ \le\ s (k-1)!\operatorname{area}(F)\,(\nu\cdot u)_+ .
-$$
+```math
+(k-1)!\operatorname{area}(F)\,(\nu\cdot p-b)_+
+\ \le\ s (k-1)!\operatorname{area}(F)\,(\nu\cdot u)_+ .
+```
 The right sides sum to the projection bound. Indeed the positive-facing facets project with area factors $\nu\cdot u$ and tile the projection up to null sets, by taking the top of each fibre. In particular the bound is **strict** for $s>0$ if even one positive-facing facet misses $z$. For $\dim K=k-1$ the increment is the volume of a single pyramid with the corresponding projected-base formula, and in smaller dimension it vanishes.
 
 Delete a leaf, applying this increment estimate on adding it back. Induction on dimension and then edge count bounds the old hull by the product with $a_i$ decreased by $s$, and its projection by the product omitting $i$. The projected drawing is again a tree drawing with some zero lengths. This proves (2), starting with one point in positive dimension.
 
 **The equality criterion.** Choose any spanning tree of the unit adjacencies of $C$, and use its edge counts for $a_i$. Write $\pi_I$ for coordinate projection onto $I\subseteq[d]$. Convexification gives $\operatorname{conv}P=\operatorname{conv}(C)+[0,1]^d$. Adding a unit segment to a compact convex set increases volume by the volume of the perpendicular projection, by integrating lengths of fibres. Applying this successively, also to the projections, gives
-$$
- \operatorname{vol}_d\operatorname{conv}P
- =\sum_{I\subseteq[d]} \frac{V(\pi_I C)}{|I|!}
- \le \sum_{I\subseteq[d]} \frac{\prod_{i\in I}a_i}{|I|!}.
-$$
+```math
+\operatorname{vol}_d\operatorname{conv}P
+=\sum_{I\subseteq[d]} \frac{V(\pi_I C)}{|I|!}
+\le \sum_{I\subseteq[d]} \frac{\prod_{i\in I}a_i}{|I|!}.
+```
 At fixed $\sum a_i=n-1$, a transfer of one from a larger to a smaller entry when they differ by at least two strictly increases the right side. The terms involving just one of those indices combine to a constant times their sum, and the coefficient of their product is positive. Balanced entries maximize, and a star of $d$ straight coordinate arms of the prescribed lengths attains all projection bounds by the simplex volume formula. Thus extremality is equivalent to balance and equality in (2) on **every** coordinate subset.
 
-In particular the width $w_i=\max_{x\in C}x_i-\min_{x\in C}x_i$ equals $a_i$, since $V(\pi_{\{i\}} C)=w_i$. As in Kurz, call a set tight when $\sum w_i=n-1$ and perfect when tight with all projected equalities. Tightness alone forces $w_i=a_i$ since every width is at most its edge count. We allow zero widths by ignoring unused axes, on which volume equalities are automatic.
+In particular the width $w_i=\max_{x\in C}x_i-\min_{x\in C}x_i$ equals $a_i$, since $`V(\pi_{\{i\}} C)=w_i`$. As in Kurz, call a set tight when $\sum w_i=n-1$ and perfect when tight with all projected equalities. Tightness alone forces $w_i=a_i$ since every width is at most its edge count. We allow zero widths by ignoring unused axes, on which volume equalities are automatic.
 
 In a tight drawing a path from a minimum to a maximum of coordinate $i$ must use every $i$-edge, all in the same sense. Conversely, given the path requirement, orient the $i$-edges consistently along $P_i$, assign a positive unit $i$-step in that orientation, and integrate the steps from any root. The intersection of two paths in a tree is connected when nonempty. Hence along **any** path the steps of each colour have constant sign. Tree distance equals lattice $\ell_1$ distance, giving an injection with no extra unit adjacencies. The endpoints of $P_i$ realize the entire width. Thus the adjacency graph is precisely the tree, also for any tight input. The choices of orientation differ by axis reflections and the root by translation. This proves the orbit correspondence at the level of tight sets. Projecting away colours contracts their edges, keeps all other edges and preserves the path property. The remaining minimal paths are the images of their original paths, so the dependency graph just restricts to the remaining colours.
 
@@ -60,29 +60,29 @@ In a tight drawing a path from a minimum to a maximum of coordinate $i$ must use
 
 The key point is to detect a failure using **some** projection, then shorten selected edges within that projection.
 
-**A sink can be contracted.** A sink colour $i$ occupies a single uninterrupted path, possibly with branches attached. Its segment of length $a_i$ is contained in the hull. In dimension $k$ the normalized hull volume is at least $a_i$ times the normalized volume of the projection omitting $i$. To see this, let $B$ be that projected hull, and let $y_0$ be the projection of the segment. Fibres over $(1-t)y_0+tB$ have length at least $(1-t)a_i$ by convexity. Integrating the measures of these superlevel sets gives at least $a_i\operatorname{vol}_{k-1}(B)\int_0^1 t^{k-1}\,dt$ in ordinary volume. This works also for $k=1$. Thus if the projection attains (2), so does the full drawing. Every nonempty induced subgraph of a finite acyclic digraph has a sink. Induction applied to each coordinate subset now proves perfection.
+**A sink can be contracted.** A sink colour $i$ occupies a single uninterrupted path, possibly with branches attached. Its segment of length $a_i$ is contained in the hull. In dimension $k$ the normalized hull volume is at least $a_i$ times the normalized volume of the projection omitting $i$. To see this, let $B$ be that projected hull, and let $y_0$ be the projection of the segment. Fibres over $(1-t)y_0+tB$ have length at least $(1-t)a_i$ by convexity. Integrating the measures of these superlevel sets gives at least $`a_i\operatorname{vol}_{k-1}(B)\int_0^1 t^{k-1}\,dt`$ in ordinary volume. This works also for $k=1$. Thus if the projection attains (2), so does the full drawing. Every nonempty induced subgraph of a finite acyclic digraph has a sink. Induction applied to each coordinate subset now proves perfection.
 
 **Equality survives shortening.** Fix one axis $i$ in a $k$-dimensional tree drawing and vary just the vector $x$ of lengths of its edges, keeping their signs. The normalized volume $V(x)$ is convex in $x$. Indeed all vertex positions perpendicular to $i$ are fixed and the heights are linear in $x$ after fixing the root. Above each projected point, the possible convex combinations of vertices projecting there have a fixed compact set of barycentric coefficients. The top height is the maximum of linear functions of $x$, the bottom the minimum. The difference is convex and integration preserves convexity. Moreover $V$ is positively homogeneous in $x$ by scaling one coordinate. Consequently, for $0\le y\le x$ componentwise,
-$$
- V(x)\le V(y)+V(x-y)\le
- V(y)+\Big(\sum_e(x_e-y_e)\Big)\prod_{j\ne i}a_j .
-$$
+```math
+V(x)\le V(y)+V(x-y)\le
+V(y)+\Big(\sum_e(x_e-y_e)\Big)\prod_{j\ne i}a_j .
+```
 By (2), equality in (2) at $x$ forces equality at $y$. Repeat one colour at a time. In particular we may contract arbitrary edges **while keeping the dimension fixed**. We will retain two edges per selected colour. Projection to the selected colours must come first, since contracting an entire colour in fixed dimension would give no information.
 
 **Cycle reduction.** Suppose a directed cycle exists, and choose a shortest one with colours $1,\ldots,k$ in cyclic order, $k\ge2$. Among them the only arrows go to the immediate successor, since any other arrow shortens the cycle. Project to these $k$ colours. Choose for each $i$ an edge $e_i$ of colour $i$ in $P_{i-1}$. On $P_i$, the edge $e_{i+1}$ is internal since its colour is different. Choose an edge $f_i$ of colour $i$ beyond $e_{i+1}$ as seen from $e_i$, possible because both end edges have colour $i$. Contract all except the $2k$ chosen edges.
 
 In the contracted tree the subpath from $e_i$ to $f_i$, inclusive, consists of
-$$
- e_i,\ e_{i+1},\ f_i. \tag{3}
-$$
+```math
+e_i,\ e_{i+1},\ f_i. \tag{3}
+```
 Indeed only the two colours $i,i+1$ can occur there. For $k\ge3$, if $f_{i+1}$ occurred there then so would $e_{i+2}$, between $e_{i+1}$ and $f_{i+1}$, a forbidden arrow. For $k=2$, $e_i$ separates $e_{i+1}$ from $f_{i+1}$, so the latter is on the other side of $e_i$ from $e_{i+1}$ and $f_i$. Contraction retains exactly the uncontracted edges of any connecting path. This proves (3).
 
 The consecutive $e_i$ meet pairwise in cyclic order. They all meet at one vertex. Indeed if $v_i$ is the meeting of $e_i,e_{i+1}$, we can go from $v_{i-1}$ to $v_i$ either by staying put or using $e_i$. A closed walk in a tree cannot traverse any edge just once. Thus all $v_i$ coincide. By (3), $f_i$ attaches at the other end of $e_{i+1}$. Setting the centre to zero and reflecting axes to make the inner steps positive gives the following drawing, with $u_i$ the coordinate unit vectors,
-$$
- 0,\qquad u_i,\qquad u_{i+1}-u_i\qquad(1\le i\le k).
-$$
+```math
+0,\qquad u_i,\qquad u_{i+1}-u_i\qquad(1\le i\le k).
+```
 
-**Strict loss.** Delete the last outer point $p=u_1-u_k$, leaving a full-dimensional hull $K$ since the coordinate simplex remains. The hyperplane $\sum x_j=0$ supports a facet of $K$. It contains zero and the $k-1$ independent successive differences $u_{i+1}-u_i$ for $1\le i<k$ (independence follows by reading coordinates from the first). All $u_i$ have sum one. This facet faces in the direction $-u_k$ and misses the attachment point $u_1$. The strict increment estimate of §2 applies on adding $p$. The two terms bounding the old normalized volume and its perpendicular projection are each at most $2^{k-1}$ by (2). Hence the normalized volume is strictly below $2^k$. This contradicts perfection by the shortening lemma and the required equality on the cycle projection.
+**Strict loss.** Delete the last outer point $p=u_1-u_k$, leaving a full-dimensional hull $K$ since the coordinate simplex remains. The hyperplane $\sum x_j=0$ supports a facet of $K$. It contains zero and the $k-1$ independent successive differences $u_{i+1}-u_i$ for $`1\le i<k`$ (independence follows by reading coordinates from the first). All $u_i$ have sum one. This facet faces in the direction $-u_k$ and misses the attachment point $u_1$. The strict increment estimate of §2 applies on adding $p$. The two terms bounding the old normalized volume and its perpendicular projection are each at most $2^{k-1}$ by (2). Hence the normalized volume is strictly below $2^k$. This contradicts perfection by the shortening lemma and the required equality on the cycle projection.
 
 We have proved that a tight set is perfect exactly when its dependency graph is acyclic. This is also a purely combinatorial description without balance, as asked in §II.5.
 
@@ -103,31 +103,31 @@ For $n=d+2$ the unique repeated size is two. Any pair of edges is allowed, since
 Suppress every vertex of degree two with incident edges of the same colour, merging the two edges. Equivalently replace each maximal chain with homogeneous degree-two interior by one edge of the same colour bearing its positive integer length. The result without lengths is called a **scheme**. It satisfies the path requirement and has the same dependency graph. In fact a path between edges of another colour either traverses the whole merged chain or misses its edges. Subdivision reverses this compression, so the scheme and lengths up to scheme isomorphism determine the original object exactly.
 
 Let $L,M,B$ be the numbers of leaves, degree-two vertices and branching vertices in a scheme. Each leaf is a path endpoint of its colour. At each degree-two vertex the two incident colours are distinct, and at least one of their paths ends there. Otherwise each path would use the other's incident edge, a 2-cycle. Counting endpoints gives $L+M\le 2d$. The degree sum gives $B\le L-2$. Thus the number of edges is
-$$
- E=L+M+B-1\le 4d-3.
-$$
+```math
+E=L+M+B-1\le 4d-3.
+```
 
 Let $\mathcal S_d$ contain one copy of each admissible scheme with $d$ colours. It can be found by finite enumeration up to this bound. Give the colours arbitrary names $1,\ldots,d$ in each representative. In a reduced tree every suppressed chain can be independently restored with any positive integer length, since subdivision changes neither admissibility nor the reduced tree. The group $G_S$ consists of tree automorphisms preserving the partition, allowing permutation of its blocks. Write $c(e)$ for the colour of edge $e$. For an edge orbit $O$ of the cyclic group generated by $g\in G_S$ put $X_O=\prod_{e\in O}x_{c(e)}$. Then
-$$
- N_d(dq+r+1)=\sum_{S\in\mathcal S_d}\frac{1}{|G_S|}
- \sum_{g\in G_S}
- \sum_{\substack{D\subseteq [d]\\ |D|=r}}
- [x^{q\mathbf 1+\mathbf 1_D}]
- \prod_{O}\frac{X_O}{1-X_O}. \tag{4}
-$$
+```math
+N_d(dq+r+1)=\sum_{S\in\mathcal S_d}\frac{1}{|G_S|}
+\sum_{g\in G_S}
+\sum_{\substack{D\subseteq [d]\\ |D|=r}}
+[x^{q\mathbf 1+\mathbf 1_D}]
+\prod_{O}\frac{X_O}{1-X_O}. \tag{4}
+```
 Indeed the choice of a common positive length on each orbit is exactly a fixed length assignment. Summing the indicated coefficients counts such assignments with the correct multiset of totals, each once. Orbit counting as in §4 proves (4).
 
 **Polynomial form.** For a cycle $C$ of $t$ colours under $g$, an edge orbit above $C$ meets each colour of $C$ in the same number $w$, the length of an orbit under $g^t$ in one colour. Since $g^t$ preserves the minimal path of this colour setwise, it acts there by identity or reversal. Hence $w=1$ or $2$. All totals in this colour cycle must coincide, say at $a=q$ or $q+1$. For each assignment of the larger total to colour cycles of combined size $r$, multiply over cycles the factors
-$$
- [z^a]\,\prod_{\ell=1}^m\frac{z^{w_\ell}}{1-z^{w_\ell}},
- \qquad w_\ell\in\{1,2\},
-$$
+```math
+[z^a]\,\prod_{\ell=1}^m\frac{z^{w_\ell}}{1-z^{w_\ell}},
+\qquad w_\ell\in\{1,2\},
+```
 where $m$ is the number of edge orbits over that cycle. These products sum to the fixed count in (4).
 
 Use denominator $(1-z^2)^m$, with each numerator factor either $z+z^2$ or $z^2$. A monomial $z^h$ in the new numerator contributes zero for parity mismatch and otherwise
-$$
- \binom{(a-h)/2+m-1}{m-1}.
-$$
+```math
+\binom{(a-h)/2+m-1}{m-1}.
+```
 This polynomial formula holds for **every** $a\ge1$ of matching parity. Indeed $h\le2m$ implies $(a-h)/2\ge 1-m$ when integral, so a negative difference gives an upper index between zero and $m-2$. Thus each cycle contributes degree at most $m-1$ on a fixed parity.
 
 If each colour in the cycle has $s$ edges, $m\le s$. The degree contribution is at most $m-1\le t(s-1)$, so total degree is at most $E-d\le 3d-3$. To see sharpness, start with one edge, subdivide it once and replace the new vertex by a path of three edges of a second colour. Attach the two old incident edges separately to its two internal vertices. This gives five edges, four leaves and two trivalent vertices. Thereafter replace a trivalent vertex by a path of four edges of a fresh colour, attaching the three old edges at the three distinct internal vertices. The expansion argument proves admissibility (the initial subdivision preserves admissibility), no compression is needed and the size reaches $4d-3$. For the identity symmetry, a colour with $s$ edges contributes $\binom{a-1}{s-1}$ by positive compositions. This yields a positive leading coefficient in degree $3d-3$ for any $r$ and either parity. No other term can cancel it, since each fixed count is nonnegative on its entire infinite progression and so any nonzero polynomial there has positive leading coefficient. This proves the degree assertion.
@@ -137,19 +137,19 @@ If each colour in the cycle has $s$ edges, $m\le s$. The degree contribution is 
 To justify this modification, fix a length assignment and its stabilizer $H$ in $G_S$. A symmetry of the subdivided object descends to the scheme preserving the lengths. Conversely each element of $H$ lifts uniquely by mapping each subdivided path in the specified endpoint order. Integrating the edge displacements realizes this lift by a signed permutation and translation, of determinant $\chi(g)$. All axes occur, so these determinant signs are determined by the subdivided object. The free orbit splits in two under proper motions exactly when there is no improper symmetry, by the index-two subgroup decomposition. Its contribution to the modified sum is $|H|^{-1}\sum_{g\in H}(1+\chi(g))$, which is two if all signs are positive and one otherwise, since a negative element pairs the signs. The same polynomial proof works, with the identity term doubled and no negative weights.
 
 **Leading term and symmetry.** In fact, with $s_i$ the number of edges of colour $i$ in $S$, the coefficient of $q^{3d-3}$ in the free count on either parity is
-$$
- \binom{d}{r}
- \sum_{\substack{S\in\mathcal S_d\\ |E(S)|=4d-3}}
- \frac{1}{|G_S|}\prod_{i=1}^d\frac{1}{(s_i-1)!}.
-$$
-The rotation-only count has twice this coefficient. To prove both statements, equality in the size bound forces $L=2d$ and $M=0$. Every colour path therefore has both endpoints at leaves. A singleton colour would give adjacent leaves, impossible in a tree with more than two vertices. Hence $s_i\ge2$ for every colour. In the degree estimate, any colour cycle of length $t>1$ now gives the strict inequality $m-1\le s-1<t(s-1)$. If every colour is fixed but an edge moves, some $m<s$, again giving strictness. Fixing every edge fixes the whole tree, since each vertex of degree at least two is determined by two incident edges, and then the leaves are fixed as well. Only the identity remains in top degree. Its positive-composition factors give the displayed coefficient. In particular the fraction of free classes admitting an improper symmetry tends to zero for fixed $d$ as $n$ grows, since their number equals twice the free count minus the rotation-only count.
+```math
+\binom{d}{r}
+\sum_{\substack{S\in\mathcal S_d\\ |E(S)|=4d-3}}
+\frac{1}{|G_S|}\prod_{i=1}^d\frac{1}{(s_i-1)!}.
+```
+The rotation-only count has twice this coefficient. To prove both statements, equality in the size bound forces $L=2d$ and $M=0$. Every colour path therefore has both endpoints at leaves. A singleton colour would give adjacent leaves, impossible in a tree with more than two vertices. Hence $s_i\ge2$ for every colour. In the degree estimate, any colour cycle of length $t>1$ now gives the strict inequality $`m-1\le s-1<t(s-1)`$. If every colour is fixed but an edge moves, some $`m<s`$, again giving strictness. Fixing every edge fixes the whole tree, since each vertex of degree at least two is determined by two incident edges, and then the leaves are fixed as well. Only the identity remains in top degree. Its positive-composition factors give the displayed coefficient. In particular the fraction of free classes admitting an improper symmetry tends to zero for fixed $d$ as $n$ grows, since their number equals twice the free count minus the rotation-only count.
 
 ## 6. Explicit answer in dimension three
 
-Write $n=3q+r+1$, $0\le r<3$, $q=b+2m$ with $b\in\{1,2\}$ and $m\ge0$. Then
-$$
- N_3(n)=\sum_{j=0}^6 h_j\binom{m}{j}.
-$$
+Write $n=3q+r+1$, $`0\le r<3`$, $q=b+2m$ with $`b\in\{1,2\}`$ and $m\ge0$. Then
+```math
+N_3(n)=\sum_{j=0}^6 h_j\binom{m}{j}.
+```
 
 | $r$ | $b$ | $h_0$ | $h_1$ | $h_2$ | $h_3$ | $h_4$ | $h_5$ | $h_6$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|

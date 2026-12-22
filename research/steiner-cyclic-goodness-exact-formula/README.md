@@ -5,9 +5,9 @@
 **What is new, and prior work (21 December 2026).** This sharpens our [limit result](../steiner-cyclic-goodness-limit-5-18/README.md), which answered [Blackburn–Etzion Question 5](https://arxiv.org/pdf/2001.09103v3#page=36), to the **exact value L_c(v) = ⌊(5v+19)/18⌋ for every admissible v ≥ 7**: proved on paper and in Lean for v ≥ 37, and checked by computer for 7 ≤ v ≤ 33 ([small-orders/](small-orders/README.md)). The small exact values L_c(7..19) are due to Erskine–Griggs and Stinson–Veitch, with the impossibility of 4 at v = 7 and 9 due to Kreher and Stinson. At v = 21, [Erskine and Griggs](https://arxiv.org/pdf/2204.02732#page=8) had already shown L_c(21) ≥ 6. They tested the six known 4-chromatic systems and 1000 random ones, found none cyclically 7-good, and suggested that such a system may not exist. We found no prior claim of the formula. An independent [Opus referee](audit-opus/AUDIT.md) rebuilt every construction from the prose with its own code, for every admissible v from 37 to 700, with key counts up to v = 22,000, and found zero mismatches. Each construction is a genuine STS whose natural cyclic order is exactly U(v)-good. The referee read the general arguments, including the shift-by-one obstruction at residues 9 and 15, and the Lean proof rebuilt (standard axioms only). The minimality of the shift-3 structure is a paper proof only. Unpublished.
 
 **Proved and checked in Lean 4.33.1.** For every $v\ge37$ congruent to 1 or 3 modulo 6,
-$$
+```math
 \boxed{L_c(v)=\left\lfloor\frac{5v+19}{18}\right\rfloor.}
-$$
+```
 The maximum is over all Steiner triple systems and cyclic orders. All five formerly unequal rows attain the [base upper bound](base/README.md).
 
 | $v=18t+r$, $t\ge2$ | $L_c(v)$ | Smallest possible positive shift preserving the blocks in an optimal order |

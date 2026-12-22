@@ -10,13 +10,13 @@ David Eppstein's [OEIS A331235 comment](https://oeis.org/A331235/internal) reads
 
 With $\varphi=(1+\sqrt5)/2$, the answer is
 
-$$
+```math
 a_n=\frac{\varphi^{5n}}{D n}
 \left(1+\frac{26-11\sqrt5}{10n}+O(n^{-2})\right),
 \qquad D=\pi\sqrt{\frac{445+199\sqrt5}{2}}.
-$$
+```
 
-The strict enclosure **$66.27113294<D<66.27113295$** shows that Eppstein's fitted 66 is the exact constant rounded to the nearest integer, about 0.41% low. This confirms the growth rate and the factor $1/n$ that Eppstein read off from the data. The correction term explains why the fitted denominator converges slowly.
+The strict enclosure **$`66.27113294<D<66.27113295`$** shows that Eppstein's fitted 66 is the exact constant rounded to the nearest integer, about 0.41% low. This confirms the growth rate and the factor $1/n$ that Eppstein read off from the data. The correction term explains why the fitted denominator converges slowly.
 
 ## Proof idea and credit
 
@@ -24,10 +24,10 @@ Eppstein's [original article](https://11011110.github.io/blog/2020/01/12/countin
 
 The accompanying proof derives the bijection in both directions. Choosing and interleaving the occupied gaps, then applying Vandermonde's identity, gives for $n\ge2$
 
-$$
+```math
 a_n=[x^{n-2}]\frac{(1+x)^2}{(1-x)^{2n}}
 \sum_{j=0}^{n-1}\binom{n-1}{j}^2 x^{2j}.
-$$
+```
 
 A second variable enforces equality of the two binomial indices. On the integration circles the unique maximum occurs at $x=\sqrt5-2$, $z=1$. Both angular directions have nonzero Gaussian curvature, giving the factor $1/n$. The two end contributions and the index shifts determine the multiplier. The proof bounds the tails and the integrated Taylor remainder.
 

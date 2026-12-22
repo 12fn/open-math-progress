@@ -1,9 +1,9 @@
 # Exact cyclic goodness of Steiner triple systems
 
 **Proved and checked in Lean 4.33.1.** For every $v\ge37$ congruent to 1 or 3 modulo 6,
-$$
+```math
 \boxed{L_c(v)=\left\lfloor\frac{5v+19}{18}\right\rfloor.}
-$$
+```
 The maximum is over all Steiner triple systems and cyclic orders. All five formerly unequal rows attain the [base upper bound](base/README.md).
 
 | $v=18t+r$, $t\ge2$ | $L_c(v)$ | Smallest possible positive shift preserving the blocks in an optimal order |

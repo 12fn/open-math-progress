@@ -14,7 +14,7 @@ two distinct analytic local families.
 P and C give limits at the positive apex and at collision, respectively.
 1 and 3 give orthogonal crossings of $y=0$ and $x=0$ with nonzero
 velocities. All sufficiently small nonzero amplitudes give collision-free
-orbits in no affine plane. Least physical periods tend to $qT(h_*)$.
+orbits in no affine plane. Least physical periods tend to $`qT(h_*)`$.
 Odd branches lack the other vertical reflection. Analyticity at amplitude
 zero is in regularized sections.
 

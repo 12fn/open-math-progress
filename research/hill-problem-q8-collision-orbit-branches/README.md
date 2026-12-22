@@ -16,17 +16,17 @@ conjecture part 2, p. 12](https://arxiv.org/pdf/2410.21245v2#page=12),
 [published in CMDA (2025)](https://doi.org/10.1007/s10569-025-10241-7),
 give the following location clause in the case $q=4n$.
 
-> the orbits of one family have both points near $z \approx a^*$ and the orbits of the other family have both points near the origin.
+> the orbits of one family have both points near $`z \approx a^*`$ and the orbits of the other family have both points near the origin.
 
 Here the points are the orthogonal symmetry intersections. The
 specialization proved is $p=1,q=8,k=4,n=2$ at the following isolated
-crossing of $\mathcal B_0^+$, with $a^*=h_*$.
+crossing of $\mathcal B_0^+$, with $`a^*=h_*`$.
 
 **Notation matters.** The [definitions (6), (7) and (9)](https://arxiv.org/pdf/2410.21245v2#page=7),
 Step 5 and the paragraph introducing the conjecture give the two
 vertical planes as $\rho_1$ and $\rho_3$. The conjecture prints
 $\rho_1$ and $\rho_2$. A literal $\rho_2$ fixed point must have $z=0$,
-which precludes convergence of that point to $z=h_*>0$. The theorem
+which precludes convergence of that point to $`z=h_*>0`$. The theorem
 uses the geometry. It does not affirm the incompatible subscripts.
 
 ## What is proved
@@ -34,10 +34,10 @@ uses the geometry. It does not affirm the incompatible subscripts.
 For the spatial circular Hill Hamiltonian of that paper, with
 $\Gamma=-2H$, the upper vertical collision orbit of maximum height $h$
 has exactly one crossing of the index $1/\sqrt2$ in
-$$
- 0.4253432181042\le h\le 0.4253432181044 .
-$$
-At the crossing $4.5211682274<\Gamma_*<4.5211682275$,
+```math
+0.4253432181042\le h\le 0.4253432181044 .
+```
+At the crossing $`4.5211682274<\Gamma_*<4.5211682275`$,
 the other stability index is in $(0.90736,0.90738)$, and the derivative
 of the resonant index with respect to $\Gamma$ is in $(0.1994,0.1996)$.
 
@@ -46,7 +46,7 @@ section coordinates. For every sufficiently small nonzero signed
 amplitude the physical orbit is collision-free and spatial. Its **least**
 period tends to eight times the primitive vertical period. The orbit
 crosses $y=0$ and $x=0$ orthogonally with nonzero velocities a quarter
-period apart. On one branch both points tend to $(0,0,h_*)$. On the
+period apart. On one branch both points tend to $`(0,0,h_*)`$. On the
 other both tend to $(0,0,0)$. The two signs on one branch differ by a
 half-period shift. Reversing the order of the two planes is not the
 distinction between the branches.

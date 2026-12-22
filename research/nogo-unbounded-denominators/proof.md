@@ -39,10 +39,10 @@ components inside sums. Exchanging players reverses the order.
 
 By considering the first move and using determinacy of finite play,
 
-$$
+```math
 G\ge H\quad\Longleftrightarrow\quad
 \text{no }G^R\le H\text{ and no }H^L\ge G. \tag{1}
-$$
+```
 
 For example, after Right goes to $G^R-H$, Left loses moving first
 precisely when Right wins second there, i.e. when $H\ge G^R$.
@@ -55,7 +55,7 @@ integer has just its predecessor on the left and a negative integer
 just its successor on the right. For $q$ of reduced denominator $d>1$
 the two options are $q-1/d$ and $q+1/d$. These definitions terminate by
 reducing the denominator, then the absolute integer. They respect
-ordinary order. Indeed, for $a<b$, all $a^L$ are smaller than $b$ and
+ordinary order. Indeed, for $`a<b`$, all $a^L$ are smaller than $b$ and
 all $b^R$ larger than $a$, giving $a\le b$ by (1) and induction on the
 sum of construction depths. Also $a^R\le b$ or $b^L\ge a$, since the
 finer denominator gives a step no larger than the gap. For two integers
@@ -71,8 +71,8 @@ is nonintegral (the reduced denominator of $z$ divides that denominator),
 or a positive summand if both are integers. The dual statement holds
 for a canonical right option. Thus (1) proves equality with $z$.
 
-Use $G\succeq r$ to mean $G>t$ for **every dyadic** $t<r$, and
-$G\preceq r$ for $G<t$ for every dyadic $t>r$. Write $G\approx r$ for
+Use $G\succeq r$ to mean $G>t$ for **every dyadic** $`t<r`$, and
+$G\preceq r$ for $`G<t`$ for every dyadic $t>r$. Write $G\approx r$ for
 both. These bounds add, by taking dyadics sufficiently close on the
 indicated sides and adding the strict inequalities. In particular
 $G\approx r$ allows infinitesimal differences. We will use three
@@ -80,12 +80,12 @@ immediate consequences of (1).
 
 * A Right reply to a game $\preceq r$ rules out the preceding position
   being $\ge t$ for any $t>r$. A Left reply to a game $\succeq r$ rules
-  out its being $\le t$ for any $t<r$.
+  out its being $\le t$ for any $`t<r`$.
 * To prove $G\succeq r$, it suffices that no Right option is $\le t$
-  for any $t<r$, and that there is a Left option $\succeq r$. Indeed,
+  for any $`t<r`$, and that there is a Left option $\succeq r$. Indeed,
   this Left option rules out both $G\le t$ and $G\le t^L$. The dual
   test proves $G\preceq r$.
-* The game $\ast=\{0\mid0\}$ satisfies $\ast\approx 0$.
+* The game $`\ast=\{0\mid0\}`$ satisfies $\ast\approx 0$.
 
 ## 2. A colored path with leaves
 
@@ -106,9 +106,9 @@ A-B-C-D-A-B-C-D
 ~~~
 
 We prove
-$$
+```math
 P_n=x_n,\qquad x_n=\tfrac12-2^{-(n+1)}. \tag{2}
-$$
+```
 
 ### End conditions
 
@@ -130,19 +130,21 @@ $D-A$ at the right (a single Left vertex after the separator). This is
 $H_f(k)$. In particular the left end retains condition $f$ even if
 there is only one block. For $k=0$ the conventions are
 
-$$H_F(0)=1,\qquad H_M(0)=0,\qquad H_D(0)=\ast,$$
+```math
+H_F(0)=1,\qquad H_M(0)=0,\qquad H_D(0)=\ast,
+```
 
 the games of a single Left vertex, no vertices, and a Right–Left edge.
 
 We prove (2) simultaneously with
 
-$$
+```math
 \begin{aligned}
 G_n(f,g)&\approx a_f+a_g &&(f,g\in\{F,M\}),\\
 U_n&\not\le 0,\qquad Z_n=0,\\
 H_f(n)&\succeq a_f &&(f\in\{F,M,D\}).
 \end{aligned} \tag{3}
-$$
+```
 
 At each $n$ prove the first line and the assertion about $U_n$, then
 $Z_n$, then $P_n$, then the $H$ bounds. The $k=0$ conventions and
@@ -165,10 +167,10 @@ of later blocks, so $k+j=n-1$. These are all the cuts.
   its final separator to leave $Z_k$ by reflection.
 * **Left at $A$** removes $B$ and the preceding separator if present,
   leaving the isolated Right leaf $E$. The result is
-  $$
-       J_f(k)-1+H_g(j),\qquad
-       J_f(0)=0,\quad J_f(k)=G_k(f,F)\quad(k>0).
-  $$
+  ```math
+  J_f(k)-1+H_g(j),\qquad
+  J_f(0)=0,\quad J_f(k)=G_k(f,F)\quad(k>0).
+  ```
   This move is absent when $k=0,f=M$. Left at $C$ uses the same
   formula after reflection.
 
@@ -178,7 +180,7 @@ used even when $H_g(j)$ is far from a number.
 
 ### Full and missing ends
 
-First take $f,g\in\{F,M\}$ and $r=a_f+a_g$. For one block, $G_1(F,F)$
+First take $`f,g\in\{F,M\}`$ and $r=a_f+a_g$. For one block, $G_1(F,F)$
 has Left options of value 0 and Right option 2, so equals 1.
 $G_1(F,M)$ has Left options $-1,0$ and Right option 1, so equals
 $1/2$. Finally $U_1=\ast$. These comparisons also follow directly
@@ -186,7 +188,7 @@ from (1).
 
 For $n\ge2$, an internal $D$ move leaves a sum $\approx r$ by induction.
 An $E$ move leaves a sum $\succeq r$. Thus no Right option is $\le t$
-for $t<r$ and the internal $D$ provides an option $\preceq r$.
+for $`t<r`$ and the internal $D$ provides an option $\preceq r$.
 
 For Left, a $B$ move gives at most $r$, since $I_F(k)$ is $P_k$
 and $I_M(k)=0$. For an $A$ move, $J_f(k)\preceq a_f+1/2$.
@@ -219,7 +221,7 @@ $J_M(k)\approx 1/2$. Right replies in $H_D(j)$ to zero, using $Z_j$ if $j>0$ or
 the edge if $j=0$. This leaves a negative game after the isolated
 leaf is included. For the reflected move with $f=D$, $J_D(k)=P_k$.
 If $j>0$ Right replies in $H_M(j)$ to $U_j\approx0$, again leaving
-a negative game. If $j=0$ the option itself is $P_k-1<0$.
+a negative game. If $j=0$ the option itself is $`P_k-1<0`$.
 This excludes every Left option $\ge0$, proving $Z_n=0$.
 
 ### The exact chain value
@@ -249,7 +251,7 @@ and $P_n\not\ge1/2$. Together with the exclusions, (1) proves (2).
 
 Prove $H_f(n)\succeq a_f$ for $F,M$ first and $D$ last. Left can
 take the final single Left vertex to obtain $G_n(f,F)$, which is
-$\succeq a_f$ (for $f=D$ use $P_n$). Fix a dyadic $t<a_f$.
+$\succeq a_f$ (for $f=D$ use $P_n$). Fix a dyadic $`t<a_f`$.
 
 * Right at the separator just before this single vertex leaves
   $G_n(f,M)\succeq a_f$, using $Z_n=0$ if $f=D$.
@@ -388,9 +390,9 @@ $k(x_n-x_m)$.
 
 Complete the square with $s=N-7$ rows above the caps. If there are
 currently $b_X$ stones of color X, put
-$$
+```math
 L=(N^2-h)/2-b_X
-$$
+```
 X stones in the first $L$ places of the padding in column-major order,
 top to bottom within columns, left to right. Fill the rest with O.
 The count is integral by parity. Each color needs at least
@@ -404,9 +406,9 @@ balanced and its game is unchanged.
 
 For $p>0$ replace $(p,e)$ by $(2p,e+1)$ as necessary until $e\ge3$.
 Set $k=p$, $n=e-1$, $m=e-2$. The resulting value is
-$$
+```math
 k(x_n-x_m)=k(2^{-(m+1)}-2^{-(n+1)})=p/2^e.
-$$
+```
 For a negative numerator exchange the two colors of the board for
 the corresponding positive number. For zero take $n=m=2$, $k=1$.
 In particular $k=1,n=3,m=2$ gives a $33\times33$ square of value

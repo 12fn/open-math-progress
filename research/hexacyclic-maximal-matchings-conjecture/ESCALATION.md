@@ -28,9 +28,9 @@ be a larger project.
 There is concrete evidence in both directions. Section 7 proves that
 the range contains an open neighborhood of 1. The two checked histograms
 give
-$$
- Z(F_{BBBCC},x)-Z(F_{BBBBB},x)=x^7(9-30x+8x^2).
-$$
+```math
+Z(F_{BBBCC},x)-Z(F_{BBBBB},x)=x^7(9-30x+8x^2).
+```
 Thus the range with these exact equality classes lies strictly between
 the roots $(15\pm\sqrt{153})/8$. A different word may force a much
 earlier transition. These are outer bounds, with no endpoint prediction.

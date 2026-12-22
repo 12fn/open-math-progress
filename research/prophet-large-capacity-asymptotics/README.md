@@ -47,8 +47,8 @@ systemd-run --user --scope -q -p MemoryMax=8G env OMP_NUM_THREADS=4 python3 -B c
 systemd-run --user --scope -q -p MemoryMax=8G python3 -B walk.py 64
 ```
 
-[certify.py](certify.py) defaults to full recomputation of [certificate.json](certificate.json) via [kernel.py](kernel.py) and [grid.cpp](grid.cpp). The [quick run](quick.json) gives $0.64389<c_*<0.66284$. The fine run takes about eleven minutes on the four cores used here. The optional flag `--bounds-only` checks the arithmetic conditional on the stored grid outputs.
+[certify.py](certify.py) defaults to full recomputation of [certificate.json](certificate.json) via [kernel.py](kernel.py) and [grid.cpp](grid.cpp). The [quick run](quick.json) gives $`0.64389<c_*<0.66284`$. The fine run takes about eleven minutes on the four cores used here. The optional flag `--bounds-only` checks the arithmetic conditional on the stored grid outputs.
 
-Both fine grid computations were run directly, their kernel input checked byte for byte against regeneration and the resulting bounds verified by the Python checker. The quick case passed the full wrapper. [crosscheck.py](crosscheck.py) matched ten small recursions using separate Python indexing and fee arithmetic. [walk.py](walk.py) takes $m$ for $n=m^2$ steps, with $m\ge32$. Its bound on $c_*$ is conservative at practical sizes. The walk value alone is not a certified bound on $c_*$.
+Both fine grid computations were run directly, their kernel input checked byte for byte against regeneration and the resulting bounds verified by the Python checker. The quick case passed the full wrapper. [crosscheck.py](crosscheck.py) matched ten small recursions using separate Python indexing and fee arithmetic. [walk.py](walk.py) takes $m$ for $n=m^2$ steps, with $m\ge32$. Its bound on $`c_*`$ is conservative at practical sizes. The walk value alone is not a certified bound on $`c_*`$.
 
 This is a paper proof with certified numerical computation. The new results have no external referee report or end-to-end Lean formalization. See prior-work coverage (unpublished note), [patterns](CONJECTURES.md), [status](ESCALATION.md) and [checkpoint](CHECKPOINT.md).

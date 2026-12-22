@@ -7,10 +7,10 @@
 **Prior work and verification (20 December 2026).** The packing achieving this value is public on [Friedman's Squares in Pentagons](https://erich-friedman.github.io/packing/squRpen/); the proof that it is optimal is new as far as our audit found. "Unit" means side 1 (with circumradius 1 the value would be about 1.6402). An independent [Opus referee](audit-opus/AUDIT.md) checked the construction exactly and the proof line by line. It rebuilt the Lean proof (full theorem, standard axioms; uniqueness is proved on paper only), and found nothing better in 64,800 LPs over an angle grid and 4,000 random-start optimisations. Unpublished.
 
 **Verdict — solved.** Put $r=\sqrt{5-2\sqrt5}$. The exact maximum is
-$$
- \boxed{\frac{5+r^2}{2r(2+r)}} = M,\qquad
- 1.39525645615498<M<1.39525645615499.
-$$
+```math
+\boxed{\frac{5+r^2}{2r(2+r)}} = M,\qquad
+1.39525645615498<M<1.39525645615499.
+```
 This rounds to **1.39526** at five decimal places and is strictly less than that decimal. The result is consistent with a rounded display. A literal lower bound of $1.39526$ would be false. I found no need to assign a precise meaning to the table's trailing plus sign.
 
 ## Statement settled and provenance

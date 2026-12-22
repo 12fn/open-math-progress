@@ -31,7 +31,7 @@ This is the relevant clause of a longer sentence. The paper suggests
 a research direction. The precise question settled here is the
 following excerpt from the supplied candidate (unpublished note).
 
-> Take one uniformly placed mutant, fitness $r$, resident fitness 1. Seek a connected simple graph beating the same-size complete graph for both Birth–death (Bd) and death–Birth (dB) throughout some common interval $1<r<1+\epsilon$.
+> Take one uniformly placed mutant, fitness $r$, resident fitness 1. Seek a connected simple graph beating the same-size complete graph for both Birth–death (Bd) and death–Birth (dB) throughout some common interval $`1<r<1+\epsilon`$.
 
 Their Model, pp. 3–4, defines amplification separately for each rule
 by strict improvement of eventual fixation probability. Their own

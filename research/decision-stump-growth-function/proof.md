@@ -10,9 +10,9 @@ The [result summary](README.md) quotes their conjecture verbatim.
 **Theorem.** For all positive integers $m,\ell$, the maximum number of distinct
 unordered nonempty two-part partitions of an $m$-point sample in
 $\mathbb R^\ell$ realized by one coordinate threshold is
-$$
+```math
 \pi_T^2(m,\ell)=\frac12\sum_{j=1}^{m-1}\min\left\{2\ell,\binom mj\right\}.
-$$
+```
 In fact, a single sample for each $(m,\ell)$ attains every rank bound simultaneously.
 The binary growth is $2+2\pi_T^2(m,\ell)$ and the growth with $n$ available leaf
 labels is $n+n(n-1)\pi_T^2(m,\ell)$ for $n\ge1$.
@@ -73,15 +73,19 @@ and, among ties, minimizing cardinality. For any image $B$ of $A$ under
 one of the automorphisms, either $A=B$ or $A\cap B=\varnothing$.
 To see this, suppose they overlap but differ. If the intersection is odd, so
 is the union, and
-$$c(A)+c(B)\ge c(A\cap B)+c(A\cup B).$$
+```math
+c(A)+c(B)\ge c(A\cap B)+c(A\cup B).
+```
 If the intersection is even, both differences are odd, and
-$$c(A)+c(B)\ge c(A\setminus B)+c(B\setminus A).$$
+```math
+c(A)+c(B)\ge c(A\setminus B)+c(B\setminus A).
+```
 These inequalities count respectively twice the weight between the two differences
 and twice that between the intersection and the exterior as the slack.
 In each case both terms on the right have to be minimal, including one on a
 strictly smaller odd set. This is impossible.
 
-If some automorphism moves $A$, property 1 now contradicts $c(A)<1$.
+If some automorphism moves $A$, property 1 now contradicts $`c(A)<1`$.
 Otherwise property 2 does so, since the complement is also odd and has
 the same cut weight. Thus every odd cut weighs at least one.
 Deleting any set $U$ leaves odd components whose cuts go entirely to $U$.
@@ -91,14 +95,14 @@ at most $|U|$ odd components. Tutte's 1-factor theorem gives the matching. $\squ
 ## Routing through the wider ranks
 
 First take $t\le W_r$. Choose $k$ one below the first positive rank with
-$W_{k+1}\ge t$. Thus $0\le k<r$, $W_k<t$ (also $W_0=1<t$), and $W_j\ge t$
-for $k<j\le r$, since $W_{j+1}/W_j=(m-j)/(j+1)$.
+$W_{k+1}\ge t$. Thus $`0\le k<r`$, $`W_k<t`$ (also $`W_0=1<t`$), and $W_j\ge t$
+for $`k<j\le r`$, since $W_{j+1}/W_j=(m-j)/(j+1)$.
 
 Use the following graph.
 
 * Make $t$ start vertices, regarded as outputs. Use one for every $k$-set
   and $t-W_k$ free starts.
-* For each $j$-set $S$, $k<j\le r$, make an input and an output joined by
+* For each $j$-set $S$, $`k<j\le r`$, make an input and an output joined by
   an internal edge.
 * Join each output below $r$ to all next-rank inputs whose sets contain its
   set. Join each free start to all rank $k+1$ inputs.
@@ -118,7 +122,7 @@ permutations of $X$. Each input and each output therefore has weighted degree
 one. The top rule works also when there is only one disjoint neighbor.
 
 Apply the lemma with all transpositions of $X$, acting on set labels and
-fixing the free starts. If $A$ is disjoint from its image under $(a\,b)$,
+fixing the free starts. If $A$ is disjoint from its image under $`(a\,b)`$,
 it contains no fixed vertex, so every label in $A$ contains exactly one of
 $a,b$. Color a vertex by the bit for membership of $a$ in its label, flipped
 on inputs. Containment of two such labels forces the membership bits to agree.
@@ -136,7 +140,7 @@ distinct sets at every higher rank. No two paths can merge at an input,
 and every used set traces back to a start by descending one rank at a time.
 The top matching therefore pairs the paths with disjoint ends.
 Give every free start any $k$-subset of its successor. We have covered the
-entire $k$th level and may ignore level zero if present.
+entire $`k`$th level and may ignore level zero if present.
 
 ## Saturation and downward completion
 

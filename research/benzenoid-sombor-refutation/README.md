@@ -8,7 +8,7 @@
 
 Xiaohong Chen, Baoyindureng Wu and Zhonghua Li, [*Sombor Index and Elliptic Sombor Index of Benzenoid Systems*, MATCH 94 (2025), 263–285, Conjecture 1, p. 281](https://match.pmf.kg.ac.rs/electronic_versions/Match94/n1/match94n1_263-285.pdf#page=19), with mathematical typesetting normalized, state
 
-> If $H_1\in HS_h$ with $n_i(H_1)<2h+1-\lceil\sqrt{12h-3}\rceil$, then there exists an $H_2\in HS_h$ with $n_i(H_2)>n_i(H_1)$ such that $SO(H_2)<SO(H_1)$.
+> If $H_1\in HS_h$ with $`n_i(H_1)<2h+1-\lceil\sqrt{12h-3}\rceil`$, then there exists an $H_2\in HS_h$ with $n_i(H_2)>n_i(H_1)$ such that $`SO(H_2)<SO(H_1)`$.
 
 Here $HS_h$ consists of benzenoid systems with $h\ge2$ hexagons. We use the usual finite, 2-connected plane systems of regular honeycomb hexagons with no holes. Internal vertices are those off the outer cycle. The ordinary index sums $\sqrt{d_u^2+d_v^2}$ over edges $uv$.
 
@@ -20,8 +20,8 @@ Let $2s$ be the perimeter and $b$ the number of perimeter edges joining two degr
 
 | Hexagons | Maximum interior | Challenger interior | Extra perimeter $(3,3)$ edges | Challenger SO minus maximum-interior SO |
 |---:|---:|---:|---:|---:|
-|7,905|15,503|15,502|22|$107\sqrt2-42\sqrt{13}<0$|
-|10,981|21,600|21,599|24|$117\sqrt2-46\sqrt{13}<0$|
+|7,905|15,503|15,502|22|$`107\sqrt2-42\sqrt{13}<0`$|
+|10,981|21,600|21,599|24|$`117\sqrt2-46\sqrt{13}<0`$|
 
 In each row **every** system with more interior vertices than the challenger fills the intersection of its three tight lattice strips. The proof counts the available sites and shows there is no room for an omission. A full intersection has $b=0$, so every possible improvement in interior count loses on SO.
 
@@ -29,16 +29,16 @@ For 7,905, take the radius-51 regular hexagonal patch and remove corner triangle
 
 ## What holds instead
 
-Write $S=\lceil\sqrt{12h-3}\rceil$, $C(s)=\lfloor(s^2+3)/12\rfloor$ and $B(D)=\lfloor\sqrt{12D+9}\rfloor-3$. The deficit from the maximum interior count $2h+1-S$ (Harary and Harborth, 1976) is the same for every minimizer. It is the unique integer $d\ge0$ with $220d<S$ maximizing
+Write $S=\lceil\sqrt{12h-3}\rceil$, $C(s)=\lfloor(s^2+3)/12\rfloor$ and $B(D)=\lfloor\sqrt{12D+9}\rfloor-3$. The deficit from the maximum interior count $2h+1-S$ (Harary and Harborth, 1976) is the same for every minimizer. It is the unique integer $d\ge0$ with $`220d<S`$ maximizing
 
-$$
- B(C(S+d)-h)-(11+2\sqrt{26})d.
-$$
+```math
+B(C(S+d)-h)-(11+2\sqrt{26})d.
+```
 
 At that deficit the minimizers are exactly the systems with $b=B(C(S+d)-h)$. Such systems exist, and every minimizer has contiguous rows in each lattice direction. The conjecture holds at a given size exactly when $d=0$. From 7,905 to 159,166 hexagons it fails at 91,297 sizes and holds at 59,965. [Cruz, Duque and Rada](https://doi.org/10.1016/j.amc.2021.126798) already give the maximum bay count at zero deficit. The essential step for comparing different deficits is the universal area bound
-$$
- h+\sum_{i=1}^{b}\lceil i/6\rceil\le C(s)
-$$
+```math
+h+\sum_{i=1}^{b}\lceil i/6\rceil\le C(s)
+```
 and a construction attaining its inverse at all levels that can win.
 
 For $\lambda=11+2\sqrt{26}$ the deficit is $(\lambda/\sqrt{\lambda^2-1}-1)S+O(S^{1/3})$. The error order is sharp in the worst case in each sufficiently large fixed-$S$ block. The proof also gives explicit failures at $h=3R(R+1)+1$ for every $R=3t(t+1)$ with integer $t\ge4$, and an eventual optimization rule for a larger class of degree-based indices.

@@ -26,7 +26,7 @@ For example, $K(1,1,1)=15921/14$ and $K(2,2,2)=2224382712719/278995905$. The pro
 ## Additional results
 
 * [A general finite product](general.md) on a tree of edge-fused hexagons with pairwise disjoint fusions per cell uses six states per shared edge. It allows arbitrary turns and branches, including helicene-type chains interpreted as abstract graphs.
-* **Din §7 Open Problem 1 is false.** At $h=4$ the two-turn chain with centers $(0,0),(0,2),(-3,3),(-6,2)$ in [proof.md §4](proof.md) has $K=39115379/43035<7547/8=K(A_4)$. A zigzag chain also beats the straight chain. The actual minimizers at general size remain open here.
+* **Din §7 Open Problem 1 is false.** At $h=4$ the two-turn chain with centers $(0,0),(0,2),(-3,3),(-6,2)$ in [proof.md §4](proof.md) has $`K=39115379/43035<7547/8=K(A_4)`$. A zigzag chain also beats the straight chain. The actual minimizers at general size remain open here.
 * [An eventual maximum theorem](maximum.md) (paper proof, not refereed) states that for all sufficiently large $h$ the unique maximizer up to isomorphism over catacondensed benzenoids is the balanced starphene with arms differing by at most one. The maximum is $32h^5/243+O(h^4)$. This proof does not yield an explicit threshold or resolve the maximum for every smaller $h$.
 
 ## Prior work and trust

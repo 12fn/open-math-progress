@@ -1,10 +1,10 @@
 # Six-alternative abundance
 
-For a set $X$ of $n\ge 6$ alternatives let $L(X)$ be its strict linear orders, written best first. Write $D|_S=\{w|_S:w\in D\}$, deleting names outside $S$ and counting each resulting order once. Write
-$$
-  m_6(D)=\min_{S\subseteq X,\ |S|=6}\#(D|_S),\qquad
-  M_6(n)=\max_{D\subseteq L(X),\ D\ \mathrm{Condorcet}} m_6(D).
-$$
+For a set $X$ of $n\ge 6$ alternatives let $L(X)$ be its strict linear orders, written best first. Write $`D|_S=\{w|_S:w\in D\}`$, deleting names outside $S$ and counting each resulting order once. Write
+```math
+m_6(D)=\min_{S\subseteq X,\ |S|=6}\#(D|_S),\qquad
+M_6(n)=\max_{D\subseteq L(X),\ D\ \mathrm{Condorcet}} m_6(D).
+```
 A Condorcet domain is one on which every odd profile, allowing repeated voters' orders, has transitive strict majority. Thus $m_6(D)\ge s$ is precisely $(6,s)$-abundance as in [Karpov, Markström, Riis and Zhou, §2 and Definition 1](https://arxiv.org/pdf/2401.11912#page=2).
 
 **Theorem.** $M_6(6)=45,\ M_6(7)=42,\ M_6(8)=41,\ M_6(9)=39$.
@@ -15,16 +15,16 @@ The only computer-assisted steps below are the two finite lemmas. The files and 
 ## 1. Triple test
 
 For distinct $a,b,c$, partition the six orders into
-$$
-   \{abc,bca,cab\},\qquad \{acb,cba,bac\}.
-$$
+```math
+\{abc,bca,cab\},\qquad \{acb,cba,bac\}.
+```
 A domain is Condorcet if and only if every triple projection misses at least one word in each class.
 
 Indeed, three voters realizing all three words of one class give a strict cycle, so transitivity implies the test. Conversely, majority for an odd profile is a tournament. A failure of transitivity therefore gives a directed triangle, say $a>b>c>a$ in majority. The strict majorities voting for the first two edges intersect, yielding a voter with $abc$. The same argument on the other two pairs of consecutive edges yields $bca$ and $cab$. Reversing the triangle interchanges the classes. This proves the criterion for electorates of every odd size.
 
 ## 2. The finite relaxation
 
-For a nonempty domain, relabel according to one of its orders so that the identity belongs to it. This preserves all the quantities at issue, and positive abundance ensures nonemptiness. Now on any triple with labels $a<b<c$, the missing word in the first class can be chosen from $bca,cab$, since $abc$ occurs. Choose one missing word in the second class as well. The six possible pairs are exactly the following never conditions, with the position measured **within this triple**.
+For a nonempty domain, relabel according to one of its orders so that the identity belongs to it. This preserves all the quantities at issue, and positive abundance ensures nonemptiness. Now on any triple with labels $`a<b<c`$, the missing word in the first class can be chosen from $bca,cab$, since $abc$ occurs. Choose one missing word in the second class as well. The six possible pairs are exactly the following never conditions, with the position measured **within this triple**.
 
 | digit | forbidden position | two excluded words |
 |---:|---|---|
@@ -36,10 +36,10 @@ For a nonempty domain, relabel according to one of its orders so that the identi
 | 5 | $c$ second | $acb,bca$ |
 
 Make a single such choice on each triple of the whole ground set. Denote the resulting function by $f$. For a six-set $S$, define
-$$
- B_S(f)=\{p\in L(S): p\text{ avoids the two excluded words on each triple of }S\},
- \qquad b_S(f)=|B_S(f)|.
-$$
+```math
+B_S(f)=\{p\in L(S): p\text{ avoids the two excluded words on each triple of }S\},
+\qquad b_S(f)=|B_S(f)|.
+```
 We have $D|_S\subseteq B_S(f)$, because projecting and then restricting again gives the same order on each triple. In particular, if $D$ is $(6,s)$-abundant then **one and the same** $f$ satisfies $b_S(f)\ge s$ for all $S$. There is no requirement that the words in $B_S(f)$ extend to global rankings. The inclusion is used only for upper bounds. No maximality, inheritance table or hypothesis on discordant domains enters the argument.
 
 ## 3. Finite lemma for the upper bounds
@@ -60,10 +60,10 @@ Also $R_6(46)=\varnothing$. Here is a proof by exhaustive replay, with details o
 The checker [check_upper.cpp](check_upper.cpp) represents subsets by binary integers with the least significant bit for the smallest label. Triples are in increasing mask order, i.e. ordered by largest, then middle, then smallest element. Inserting a new largest label into all slots of each smaller permutation generates each permutation exactly once, by uniqueness of its deletion and insertion slot. The checker starts with the 720 resulting words. For each triple and digit, it builds the mask of words to reject by extracting the three-letter subword and comparing against the two literal words in §2.
 
 At a partial assignment let $P$ be the word mask after all its bans. At the root it is full. For any unassigned triple $t$, the six branches have masks
-$$
-   P_d=P\setminus\mathrm{banned}(t,d), \qquad 0\le d<6.
-$$
-All extensions of branch $d$ admit only a subset of $P_d$. Discard that branch when $|P_d|<39$. Otherwise assign digit $d$ to triple $t$ and recurse. When no unassigned triple remains, output the assignment with score $|P|$.
+```math
+P_d=P\setminus\mathrm{banned}(t,d), \qquad 0\le d<6.
+```
+All extensions of branch $d$ admit only a subset of $P_d$. Discard that branch when $`|P_d|<39`$. Otherwise assign digit $d$ to triple $t$ and recurse. When no unassigned triple remains, output the assignment with score $|P|$.
 
 The checker chooses a triple minimizing the largest child size. When evaluating a candidate it can stop as soon as the running maximum reaches the best previous maximum, since it then cannot improve that best value. If the chosen maximum is below 39, all children fail. This accounts for all pruning. Induction on the number of unassigned triples proves that every qualifying complete assignment occurs once and has its exact score. The checker compares the sorted scored relation, byte for byte, with [cert/six.txt](cert/six.txt). It uses the independently reconstructed relation for the rest of the proof.
 
@@ -78,10 +78,10 @@ By induction, at a recursive entry each copy points to the prefix consisting of 
 ### Independent construction of the certificates
 
 [search.cpp](search.cpp) numbers permutations by lexicographically ordered rank vectors and tests positions by comparing the three ranks. It uses allowed masks, choosing the next triple to minimize the sum of the positive parts of $|P_d|+1-s$. The same inclusion argument proves this pruning valid. For $n>6$ it uses the identity
-$$
- f\in R_n(s)\quad\Longleftrightarrow\quad
- f|_{[n]\setminus\{i\}}\in R_{n-1}(s)\quad\text{for every }i.
-$$
+```math
+f\in R_n(s)\quad\Longleftrightarrow\quad
+f|_{[n]\setminus\{i\}}\in R_{n-1}(s)\quad\text{for every }i.
+```
 This follows since each six-set lies in at least one deletion and the local tests depend only on its internal triples. The program starts with the deletion of the last name. For each other deletion, the rules on its old names give the fixed prefix of an $(n-1)$-word. A tree keyed by that prefix supplies its possible suffixes. As the new triples are assigned in order, the program advances precisely the deletions retaining each triple. It tries every digit accepted by all those deletions. At the end all deletions belong to the previous relation. Thus this construction and the simultaneous six-set check compute the same sets by different recursions. Only the checker is needed for the upper-bound proof.
 
 ## 4. Finite lemma for the lower bounds

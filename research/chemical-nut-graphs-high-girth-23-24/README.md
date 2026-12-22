@@ -61,7 +61,7 @@ The Lean verification script compares the positive extract and the regenerated L
 
 `cert/NN-II.gz` holds up to 80,000 ASCII lines per shard. Concatenate the decompressed streams in filename order. Each line begins with a graph6 string, exact girth and number of degree-three vertices. A negative record ends there. A positive record adds the signed determinant after deleting the last row and column, then the $n$ integer kernel entries in graph6 order. The gcd is one and the last entry is positive. These decimal fields are whitespace-separated. The full census is supplied; that it is complete rests on the coverage proof and on independent programs regenerating the same list. The verifier checks both the presence and the absence of witness fields.
 
-For graph6 here the first character minus 63 is $n$. Subtract 63 from each remaining character and take six bits most significant first. The edge $(i,j)$ for $0\le i<j<n$ has zero-based bit position $j(j-1)/2+i$, with final zero padding. To extract the requested representatives alone, one graph6 string per line, use
+For graph6 here the first character minus 63 is $n$. Subtract 63 from each remaining character and take six bits most significant first. The edge $(i,j)$ for $`0\le i<j<n`$ has zero-based bit position $j(j-1)/2+i$, with final zero padding. To extract the requested representatives alone, one graph6 string per line, use
 
 ```sh
 awk 'substr($1,1,1) == "V" || substr($1,1,1) == "W" {print $1}' positives.txt

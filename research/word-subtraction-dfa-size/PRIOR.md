@@ -69,12 +69,12 @@ Here is my check of the argument in the description. With $m\ge1$
 and $\pi$ the cyclic successor on $1,\ldots,m$, the rules are
 $a^{m-j}ba^j$ and $a^{m-\pi(j)}ca^j$ for $1\le j\le m$, and
 $a^{m-j}da^j$ for $2\le j\le m$. Read inputs starting with $a^m$
-and extending by blocks $za^m$, $z\in\{b,c,d\}$. Track the win bits
+and extending by blocks $za^m$, $`z\in\{b,c,d\}`$. Track the win bits
 at the $m$ successive positive lengths in the latest run of $a$'s.
-Initially all are zero. At the $j$th bit in a new block, a rule must
+Initially all are zero. At the $`j`$th bit in a new block, a rule must
 use the latest separator, and exactly $j$ trailing letters. There is
-therefore one option to the old $j$th bit for $b$, to the old
-$\pi(j)$th bit for $c$, and to the old $j$th bit for $d$ except
+therefore one option to the old $`j`$th bit for $b$, to the old
+$`\pi(j)`$th bit for $c$, and to the old $`j`$th bit for $d$ except
 when $j=1$, which is terminal. Thus $b$ complements, $c$ complements
 and rotates, and $d$ complements except for writing zero to bit 1.
 Here each letter denotes its complete block. Applying $b$ then $c$

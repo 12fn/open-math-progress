@@ -30,7 +30,7 @@ The same claim appears earlier in Huggan, Nowakowski and Ottaway,
   Blue only, neither color, and red only mean Left win, draw, and Right win,
   respectively, with payoffs $+1,0,-1$ to Left (Definition 6.3.1). Write $N$
   for the optimal expectation. Page 94 distinguishes $N=1$ (forced win)
-  from $0<N<1$. Page 96 cautions that expectation zero alone need not mean a draw.
+  from $`0<N<1`$. Page 96 cautions that expectation zero alone need not mean a draw.
 * **Scoring play.** The conjecture occurs in §7.1.3, following Definition 7.1.8
   on p. 126. The terminal payoff is surviving blue count minus surviving red
   count. Its sign gives the terminal outcome $o_{SS}$ (Definitions 6.3.18 and
@@ -75,13 +75,13 @@ with the empty case immediate.
 Let $B(X)$ put one new blue edge below the root of $X$, grounding its lower
 end. For dyadic $y=v(X)\ge-1$ we need only
 
-$$
+```math
 v(B(X))=F(y)=
 \begin{cases}
 1+y/2 & -1\le y\le0,\\
 1+y & y\ge0 .
 \end{cases}
-$$
+```
 
 **Hand proof.** Use the canonical form of $y$ above the edge. The base cut is
 a Left option to 0. At 0 the answer is 1, at $-1$ the options are $0\mid1$,
@@ -115,7 +115,7 @@ Equivalently the edge list is $gv$ blue, $vu$ red, $vw$ blue, $wz$ red,
 with $g$ grounded. In alternating play the blue options give 0 and $1/2$.
 Removing the tip gives a blue trunk below a cancelling blue and red pair,
 worth 1. Removing the direct red gives a blue trunk below a twig, worth
-$3/2$. Hence $v=\{0,1/2\mid1,3/2\}=3/4$.
+$3/2$. Hence $`v=\{0,1/2\mid1,3/2\}=3/4`$.
 
 Here is the complete simultaneous matrix, identical for both payoffs.
 
@@ -162,33 +162,33 @@ tips gives $2T-C=2n$. There are now $2n-T$ bare blues and $n-h$ reds.
 They cancel in pairs until one side runs out, so the final score and
 extended-normal payoff are exactly
 
-$$
+```math
 D=h-C/2,\qquad \operatorname{sgn}(D).
-$$
+```
 
 For $i=n,n-1,\ldots,1$ consider the first round starting with a tip count
-in $\{2i,2i-1\}$. Every pair is visited since each decrement is 1 or 2.
+in $`\{2i,2i-1\}`$. Every pair is visited since each decrement is 1 or 2.
 Let $I_i$ indicate a single in that round. Conditional on all history before
 it, its success probability is at least $1/(2i)$. Thus $C\ge\sum_i I_i$
 and, writing $H_n=\sum_{i=1}^n 1/i$,
 
-$$
+```math
 \mathbb E C\ge H_n/2,\qquad
 \mathbb E 2^{-C}\le \prod_{i=1}^n(1-1/(4i))\le 2^{-H_n/4}.
-$$
+```
 
 Indeed the conditional mean of $2^{-I_i}$ is at most $1-1/(4i)$.
 Multiply by the product for previously visited pairs and take expectations,
 one pair at a time. This needs no independence between indicators.
 The last inequality uses $1-x\le e^{-x}\le2^{-x}$ for $x\ge0$.
 
-Each block $2^{a-1}<i\le2^a$ contributes at least $1/2$ to $H_n$, so
+Each block $`2^{a-1}<i\le2^a`$ contributes at least $1/2$ to $H_n$, so
 $H_n\ge16h$. Against any Left strategy we get
 
-$$
+```math
 \mathbb E D\le h-H_n/4\le-3h,\qquad
 \Pr(D\ge0)=\Pr(C\le2h)\le2^{2h}\mathbb E2^{-C}\le2^{-2h}.
-$$
+```
 
 The sign payoff is $-1$ outside that event and at most 1 inside. Hence
 $S\le-3h$ and $N\le2^{1-2h}-1$. These are bounds from a legal Right
@@ -260,13 +260,13 @@ normal take the sign of the corresponding function. These are nondecreasing.
 
 Define a random round count $T_0=0$, $T_1=1$ and for $k\ge2$ use the law
 
-$$
+```math
 T_k\ \sim\
 \begin{cases}
 1+T_{k-1} & \text{with probability }1/k,\\
 1+T_{k-2} & \text{with probability }(k-1)/k .
 \end{cases}
-$$
+```
 
 The minimax payoff is $\mathbb E f(s-T_k)$. While tips remain, an optimal
 pair of strategies is uniform choice of a tipped blue by Left and uniform

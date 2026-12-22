@@ -37,11 +37,11 @@ published order 34.
 Write $H_n$ for a heap of size $n$ and P for losing for the player to move.
 For positive integers $m,k$,
 
-$$
- H_1+mH_7+kH_{12}\text{ is P}\quad\Longleftrightarrow\quad k\le m.
-$$
+```math
+H_1+mH_7+kH_{12}\text{ is P}\quad\Longleftrightarrow\quad k\le m.
+```
 
-For $m<m'$ take $k=m'$. Adding $kH_{12}$ separates the rows
+For $`m<m'`$ take $k=m'$. Adding $kH_{12}$ separates the rows
 $H_1+mH_7$ and $H_1+m'H_7$. There are countably many finite sums, so the
 order is exactly countably infinite. These distinctions persist at every
 higher cap and in the full game. The proof also gives finite order at

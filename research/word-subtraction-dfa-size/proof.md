@@ -5,14 +5,14 @@
 Fix any nonempty finite alphabet and choose a letter $a$. For every integer
 $n\ge1$ there is a set $S_n$ of 122 positive powers of $a$ with
 
-$$
+```math
 \ell_n=\max_{s\in S_n}|s|=\max(240,200n-18),
 \qquad
 T_n=\sum_{s\in S_n}|s|=600n+11571.
-$$
+```
 
 The minimum number of DFA states for $L_{\mathcal N}(S_n)$ is exactly
-$41+200n\,2^n$. In particular **both polynomial bounds in Problem 2.1 fail
+$`41+200n\,2^n`$. In particular **both polynomial bounds in Problem 2.1 fail
 for every fixed alphabet**, including a binary one.
 
 The negative answers have precedents, including a closely related
@@ -27,10 +27,10 @@ Writing $M$ for the set of move lengths, let $L(h)=1$ mean that
 $a^h$ is losing. A deletion from $a^h$ leaves exactly $a^{h-s}$ for
 some $s\in M$ with $s\le h$. Consequently
 
-$$
+```math
 L(h)=1\quad\Longleftrightarrow\quad
 \text{there is no }s\in M\text{ with }s\le h\text{ and }L(h-s)=1. \tag{1}
-$$
+```
 
 This starts with $L(0)=1$ and determines every bit by induction.
 Acceptance is the complement of $L$. We will use (1) to evaluate NOR
@@ -39,7 +39,7 @@ gates. A gate is true precisely when all its inputs are false.
 ## 1. The subtraction set
 
 One block consists of the heap sizes $200t$ through $200t+199$.
-Within every block reserve the three **anchors** $H=\{0,1,4\}$ and the
+Within every block reserve the three **anchors** $`H=\{0,1,4\}`$ and the
 eight **gates** in the table. Write $U$ for the union of these eleven
 offsets. A gate letter with subscript $t$ denotes the losing bit at
 that gate in block $t$. In the table, an input $(x,d)$ to offset $y$
@@ -59,11 +59,11 @@ to read offset $x$ in block $t-d$.
 
 Also include the base lengths
 
-$$
+```math
 F=\{0,\ldots,199\}\setminus\{(v-u)\bmod 200:u,v\in U\}.
-$$
+```
 
-This defines $M=M_n$ and $S_n=\{a^s:s\in M_n\}$. All lengths are
+This defines $M=M_n$ and $`S_n=\{a^s:s\in M_n\}`$. All lengths are
 positive, including at $n=1$. The role of $F$ is to make every offset
 outside $U$ winning while leaving all computations inside $U$ alone.
 
@@ -114,7 +114,7 @@ both assertions, also in the first block.
 
 At any gate the same argument excludes every move to a losing
 position except its own listed inputs. Subtracting a listed length
-leaves exactly $200(t-d)+x$. Since $0\le x<200$, the move is legal
+leaves exactly $200(t-d)+x$. Since $`0\le x<200`$, the move is legal
 exactly when $t\ge d$. We can therefore assign the value zero to
 a reference to a negative block, simply recording absence of that
 option. All zero-delay inputs have smaller offsets. By (1) each gate
@@ -129,36 +129,38 @@ Here $P_t$ denotes the pulse at offset 88.
 Let $I_t=X_{t-n}$ be the old bit and $K_t=P_t\lor D_{t-1}$ the
 incoming carry. The table gives
 
-$$
+```math
 C_t=\neg K_t,\qquad E_t=\neg I_t,\qquad
 D_t=K_t\land I_t,\qquad G_t=\neg(K_t\lor I_t),\qquad
 X_t=\neg(D_t\lor G_t).
-$$
+```
 
 Thus $X_t$ is the exclusive OR of $I_t,K_t$. As integers,
 
-$$X_t+2D_t=I_t+K_t. \tag{2}$$
+```math
+X_t+2D_t=I_t+K_t. \tag{2}
+```
 
 Group times into frames of $n$ blocks. At $t=rn$ the carry is 1.
-For $t=rn+i$ with $0<i<n$ it is $D_{t-1}$. Define
+For $t=rn+i$ with $`0<i<n`$ it is $D_{t-1}$. Define
 
-$$
+```math
 V_r=\sum_{i=0}^{n-1}2^i I_{rn+i}.
-$$
+```
 
 All inputs of the first frame are absent, so $V_0=0$.
 The outputs of frame $r$ are exactly the inputs of frame $r+1$.
 Multiplying (2) by $2^i$ and summing over the frame cancels
 the interior carries, giving
 
-$$
+```math
 V_{r+1}+2^n D_{rn+n-1}=V_r+1.
-$$
+```
 
-Since $0\le V_r<2^n$, induction gives $V_r=r\bmod 2^n$. This
+Since $`0\le V_r<2^n`$, induction gives $V_r=r\bmod 2^n$. This
 also works for $n=1$ when there are no interior carries.
 
-Already the $2^n$ prefixes $a^{200rn}$ for $0\le r<2^n$ are pairwise
+Already the $2^n$ prefixes $a^{200rn}$ for $`0\le r<2^n`$ are pairwise
 distinguishable. Appending $200i+132$ copies of $a$ gives acceptance
 bit $1-E_{rn+i}=I_{rn+i}$. The continuations therefore read the
 binary digits of $r$. Equal DFA states would give identical answers
@@ -186,7 +188,7 @@ is false from the second block onward. Hence $L(k)=L(k+m)$ for all
 $k\ge41$. The least eventual period is $m$, and the least starting
 index for any positive period is 41.
 
-If the states after $i$ and $j$ copies of $a$ agree, $i<j$, appending
+If the states after $i$ and $j$ copies of $a$ agree, $`i<j`$, appending
 arbitrarily many copies gives a period $j-i$ starting at $i$.
 Thus $i\ge41$ and $j\ge41+m$. The states at lengths $0$ through
 $40+m$ are all distinct. The matching DFA uses

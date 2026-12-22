@@ -1,26 +1,26 @@
 # Exact values of the sieve game
 
 For a finite set $S$ of integers at least 2 let
-$$
+```math
 D_x S=\{y\in S:x\nmid y\},\qquad
 G(S)=\operatorname{mex}\{G(D_x S):x\in S\}.
-$$
+```
 Here mex is the least missing nonnegative integer, including
 $\operatorname{mex}(\varnothing)=0$. This recursion is well founded
 because $x$ itself vanishes. Each value is at most the number of
 moves. We allow arbitrary subsets with the induced divisibility order,
 even when some divisors are absent.
 
-**Theorem (computer assisted).** Put $B_n=\{2,\ldots,n\}$.
+**Theorem (computer assisted).** Put $`B_n=\{2,\ldots,n\}`$.
 The values $(G(B_n))_{n=66}^{76}$ are
-$$
+```math
 (18,19,21,16,17,16,17,16,21,6,1).
-$$
+```
 More precisely, for each $1\le n\le76$, line $n$ of
 [openings.txt](openings.txt) is
-$$
+```math
 n,\ G(B_n),\ G(D_2 B_n),\ G(D_3 B_n),\ldots,G(D_n B_n)
-$$
+```
 with no move entries for $n=1$. All winning moves in the requested
 range are listed in [extension.txt](extension.txt) after the index and
 value. Indeed a zero position has no move to zero, and a positive one
@@ -60,8 +60,8 @@ for every $j\ge0$, equivalently flip the low bit. Adding a point
 incomparable with every old point changes $g$ to $T(g)$.
 Induct on the old board size. The options now have value $g$
 (removing the new point), or $T(v)$ for old option values $v$.
-None equals $T(g)$. For $m<T(g)$ other than $g$, one has
-$T(m)<g$. For even $g$, such an $m$ is in a strictly earlier
+None equals $T(g)$. For $`m<T(g)`$ other than $g$, one has
+$`T(m)<g`$. For even $g$, such an $m$ is in a strictly earlier
 pair. For odd $g$ the same holds since $T(g)=g-1$. Thus the old
 option of value $T(m)$ supplies $m$. The conclusion follows,
 including when the old board is empty. In particular 67, 71 and 73
@@ -137,11 +137,11 @@ rows before opening the files. The following specifies its replay.
 4. Use all pairs of these lists, outer loop on remainders. Write
    $V(H,A)$ for the entry at a normalized remainder and base.
    Its recurrence is
-   $$
+   ```math
    V(H,A)=\operatorname{mex}\Big(
    \{V(R(D_y H),A): y\in H\}\ \cup
    \{V(R(D_x H),D_x A): x\in A\}\Big).
-   $$
+   ```
    In code, the first set is accumulated for a whole row using
    `lo` and `hi`. For the second, `dest[x]` selects the row and
    `s.dest` selects the earlier base index. When a base move
@@ -177,7 +177,7 @@ checker belongs to the base. Every large-prime cofactor is at most
 6 since $11\cdot7>76$. Use a six-bit profile and a 64-bit word
 with one bit for each possible profile code. Empty profiles are
 ignored. Inserting a profile toggles its bit by Section 2. A
-surviving profile $\{1\}$ is an isolated point. Record it as a
+surviving profile $`\{1\}`$ is an isolated point. Record it as a
 separate bit that applies $T$ to a lookup, storing only the
 table without that bit.
 
@@ -191,7 +191,7 @@ an earlier row.
 
 For the profile words start from all queries. For each cofactor $i$
 in a particular surviving profile $P$, a local move replaces $P$ by
-$\{j\in P:i\nmid j\}$. A base move $d\le6$ acts by that same
+$`\{j\in P:i\nmid j\}`$. A base move $d\le6$ acts by that same
 filter with $i=d$ on *every* profile, and larger base moves
 leave all profiles unchanged. In each case toggle in the resulting
 nonempty profiles and detach the isolated bit. These are exactly

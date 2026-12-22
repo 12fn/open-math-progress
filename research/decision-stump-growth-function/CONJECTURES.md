@@ -5,7 +5,7 @@ The requested fixed-feature theorem is proved. I have one further conjecture.
 **Conjecture.** For each integer $m\ge2$, let
 $L_m=\lceil\binom m{\lfloor m/2\rfloor}/2\rceil$. There is a single
 ordered list of $L_m$ permutations of $[m]$ such that, for **every**
-$1\le h\le L_m$ and $1\le j<m$, the sets of the first $j$ and last $j$
+$1\le h\le L_m$ and $`1\le j<m`$, the sets of the first $j$ and last $j$
 entries in the first $h$ permutations together have exactly
 $\min(2h,\binom mj)$ distinct values. The order of the features must
 stay the same for all $h$. The theorem in [proof.md](proof.md) allows

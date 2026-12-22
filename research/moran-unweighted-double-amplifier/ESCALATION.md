@@ -28,7 +28,7 @@ estimates of the three positive terms could lose the sign.
 **General question.** Is there a constant $\eta>0$ and a sequence of
 connected simple unweighted graphs of unbounded order such that every
 graph in the sequence beats its same-order complete graph under both
-pure rules, with uniform placement, for **every** $1<r<1+\eta$?
+pure rules, with uniform placement, for **every** $`1<r<1+\eta`$?
 
 **Rating for a one-to-two-day attempt on this machine — LOW.**
 This would give an unweighted analogue of the common fitness window

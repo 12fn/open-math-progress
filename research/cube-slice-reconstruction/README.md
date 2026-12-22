@@ -18,10 +18,10 @@ Brandenburg, Curtis, Giardino, Meroni and Padrol, [*Reconstruction of slices of 
 **CLEAR.** No earlier counterexample or active claim surfaced in either codimension. We extend our codimension-two pair to codimension three using [Brandenburg et al.’s stabilization](https://arxiv.org/pdf/2610.09939v1#page=27) (October 2026).
 
 For $p=(x,y,z,w)\in\mathbb R^4$, intersect the unit six-cube with the two image flats
-$$
+```math
 p\mapsto (p,y-z+w,(1+x+z-w)/2),\qquad
 p\mapsto (p,(x+2y+z)/2,x+z+w-1).
-$$
+```
 For the seven-cube append $1/2$ to both maps. The paper uses this stabilization in §7.1. Both flats meet the open cube. The [proof](proof.md) gives the matched vertices, proves the lists complete by interpolation, and explains how replacing two facets by one preserves every adjacency.
 
 ## Evidence and scope
@@ -52,4 +52,4 @@ python3 -I -B lean/mutate.py
 
 The last test uses the local modules produced by the preceding command. [mutate.py](mutate.py) requires rejection for both damaged vertex lists, a nonbijection, an incorrect permutation, a fake edge and two facet errors. [lean/mutate.py](lean/mutate.py) flips one tight-incidence bit in a temporary copy and requires a false-proposition diagnostic from the kernel decision test. Neither edits the valid certificate.
 
-In [pair.json](certificates/pair.json), `P2` and `Q2` store **twice** the first four coordinates in separate lexicographic orders. `image[i]` is the zero-based index in `Q2` matching index $i$ in `P2`. The proof and Lean use the matched order throughout. `edges` lists increasing pairs in P order. `Pfacets` and `Qfacets` give the coordinate bound indices $2j+b$ for coordinate $j$ at $b\in\{0,1\}$. To check a different copy run `python3 -I -B check.py path/to/pair.json`. The embedded Lean certificates are [Finite.lean](lean/Finite.lean) and [Example.lean](lean/Example.lean).
+In [pair.json](certificates/pair.json), `P2` and `Q2` store **twice** the first four coordinates in separate lexicographic orders. `image[i]` is the zero-based index in `Q2` matching index $i$ in `P2`. The proof and Lean use the matched order throughout. `edges` lists increasing pairs in P order. `Pfacets` and `Qfacets` give the coordinate bound indices $2j+b$ for coordinate $j$ at $`b\in\{0,1\}`$. To check a different copy run `python3 -I -B check.py path/to/pair.json`. The embedded Lean certificates are [Finite.lean](lean/Finite.lean) and [Example.lean](lean/Example.lean).

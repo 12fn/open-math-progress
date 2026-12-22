@@ -6,7 +6,7 @@ The reference is Gillibert, Lachmann and Müllner, [arXiv:2004.13861v1, §2.1, D
 |---|---|
 | $\mathbb T$ | `Circle` is the real subtype $[0,1)$. Each class under the identification $0\sim1$ has exactly one such representative. |
 | $\mathbb T^4$ | `Point` is `Fin 4 → Circle`. |
-| $[a,b]$ on the circle | `arc a b x` uses the ordinary closed interval when $a<b$, and the union of the two end segments when $b<a$. In the second case the part through 1 includes its representative 0. |
+| $[a,b]$ on the circle | `arc a b x` uses the ordinary closed interval when $`a<b`$, and the union of the two end segments when $`b<a`$. In the second case the part through 1 includes its representative 0. |
 | $\mathcal B_{\rm per}^4$ | `box a b` requires membership on all four axes. `boxes` requires a distinct pair of endpoints per axis. Representatives are below 1. This subfamily suffices even if the paper also permits endpoint 1, including an interval from 0 to 1. Every Lean box is a paper box. No equality of lengths is imposed. |
 | Shattered | `shatters H C` demands, for each subset $S$ of $C$, a member $B$ of $H$ with $B\cap C=S$. This is Definition 2.1 in terms of subsets. |
 | VC-dimension | `VC H` takes the supremum in the extended naturals of the sizes of finite shattered sets. For a largest such size this gives the paper's integer. The elementary finiteness argument is in [proof.md](../proof.md). Only the lower bound is formalized. |
