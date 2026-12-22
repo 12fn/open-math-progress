@@ -48,11 +48,11 @@ def tree_score(N, d, L, tail):
         for i in range(L - 1, 0, -1):
             a[i] = 1 / (lam - a[i + 1])
         return a, f
-    lo, hi = sqrt(mpf(d)), sqrt(mpf(d)) + 2
+    lo, hi = sqrt(mpf(d)) * mpf('0.9917'), sqrt(mpf(N))
     for _ in range(200):
         h = (lo + hi) / 2
         a, f = resp(h)
-        if h - mpf(d - 1) / h - a[1] > 0:
+        if min(a[1:] + f) > 0 and h - mpf(d - 1) / h - a[1] > 0:   # all ratios positive: h is above the spectrum of the branches
             hi = h
         else:
             lo = h

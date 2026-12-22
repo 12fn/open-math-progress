@@ -29,7 +29,10 @@ echo "== Theorem E, finite part"
 python3 checks/three_rows_check.py
 if command -v g++ > /dev/null; then
   g++ -O2 -std=c++17 -pthread checks/three_rows.cpp -o "$tmp/three_rows"
-  "$tmp/three_rows" 4 "$tmp/three_rows.txt"
+  "$tmp/three_rows" 4 "$tmp/three_rows.txt" | tee "$tmp/three_rows.log"
+  grep -q '^sizes 7..26: 4190107 other connected graphs' "$tmp/three_rows.log"
+  grep -q '^sizes 27..299: 198919297 graphs with w01+w02>=2' "$tmp/three_rows.log"
+  grep -q '^sizes 7..1200: 6495028 paths' "$tmp/three_rows.log"
   cmp "$tmp/three_rows.txt" checks/three_rows.txt
   echo "list of winners for n = 7 to 1200 reproduced"
 else

@@ -3,6 +3,8 @@ SOUND
 > *This report was written on an earlier draft. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
 >
 > *`EXTENSION.md` is now [extension-three-rows.md](../extension-three-rows.md). Another AI agent has since checked it and redone its finite part in interval arithmetic. The folder `base/` is our page [two-mode-centralization](../../two-mode-centralization/README.md). The author's programs and tables are in [checks](../checks/). The logs are not published. Passages in square brackets shorten the original.*
+>
+> *Correction: optional note 3 is wrong about $`(24,12)`$. The score $`31.4972`$ belongs to an eigenvector with entries of both signs. With the positive eigenvector that tree scores $`-5.74`$. The function `tree_score` in `thm2.py` did not test for this. It does now.*
 
 Audit of `two-mode-exact-maximum` by a hostile referee (Claude). I read every line of proof.md and ran only my own
 programs, except for one run of the author's `verify.sh` in a scratch copy. No author file was changed.

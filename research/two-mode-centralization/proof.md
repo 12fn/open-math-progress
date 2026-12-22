@@ -24,7 +24,7 @@ C(v,G)=\sum_{i\in V(G)}(y_v-y_i)=Ny_v-\sum_i y_i .
 | Proposition 4 for $`n_1=2`$, **even** $`n_0\ge90`$ and every $`\alpha\ge0`$ | proved for even sizes by hand from 164 and by exact arithmetic from 90 through 180 |
 | Proposition 5: the reading with disconnected graphs allowed | hand proof; the maximum was already used in software in 2001 |
 | Proposition 6: nine further size pairs, seven of them with $`n_0\ge n_1`$ | exact arithmetic |
-| Small-order optimality and minimality claims in the numerical map (Section 9) | numerical evidence from double-precision enumeration |
+| Small-order optimality and minimality claims in the numerical map (Section 9) | numerical evidence from double-precision enumeration, except where Section 9 says that exact computation has since proved them |
 
 Only Section 2 is formalized in Lean.
 
@@ -292,7 +292,7 @@ Failure therefore also occurs for $`n_0=n_1`$ and $`n_0>n_1`$.
 
 `audit-opus/enumerate_graphs.py` enumerates all connected bipartite graphs for given sizes, with every root on either side, in double precision.
 
-* **Euclidean, all vertices.** At ten or fewer vertices the only failure found is (3,7). There $`T`$ is the maximizer found, and the best non-isomorphic competitor is lower by about 0.051. At every other such size $`H`$ is best, with a gap of at least 0.003. This is now proved by exact computation on [the later page](../two-mode-exact-maximum/README.md). (Sizes with a part of size 1 contain only a star.)
+* **Euclidean, all vertices.** At ten or fewer vertices the only failure found is (3,7). There $`T`$ is the maximizer found, and the best non-isomorphic competitor is lower by about 0.051. At every other such size $`H`$ is best, with a gap of at least 0.003. Which tree wins is now proved by exact computation, the two gaps are numerical. [The later page](../two-mode-exact-maximum/README.md) covers all sizes with at most nine vertices, and (2,8), (3,7) and (4,6). For (5,5), (6,4), (7,3) and (8,2), run `python3 checks/exhaustive.py 5 5` and so on in the folder of that page. $`H`$ is the unique winner at all four. (Sizes with a part of size 1 contain only a star.)
 * **Classification for $`n_1\ge n_0+2,\ n_0\ge2`$.** With Theorem 1 and the tree at (5,7), the search suggests that $`H`$ is optimal exactly at (2,4), …, (2,8), (3,5), (3,6) and (4,6). Failure elsewhere is proved. Optimality at these eight sizes is now proved by exact computation, see [the later page](../two-mode-exact-maximum/README.md).
 * **Maximum or sum, all vertices.** The smallest failures found have nine vertices, at (2,7) and (3,6). The failures are proved in Theorem 1(b), their minimality is numerical.
 * **First part only.** The smallest failure found again has ten vertices, at (3,7).
