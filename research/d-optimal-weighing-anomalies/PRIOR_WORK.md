@@ -5,7 +5,7 @@ This is a short version of a search made on 22 December 2026 by AI agents.
 **Two papers could not be read, and they may already contain part of our results.**
 
 * Matthew Hudelson, Victor Klee and David Larman, *Largest j-simplices in d-cubes: Some relatives of the Hadamard maximum determinant problem*, *Linear Algebra and its Applications* 241–243 (1996), 519–598, [doi:10.1016/0024-3795(95)00541-2](https://doi.org/10.1016/0024-3795%2895%2900541-2). The publisher refused access. **Its tables may already contain the cases of seven objects with 10, 11 and 12 weighings.** If they list a determinant above 8192, 16384 or 32768 there, then those anomalies were known in substance since 1996.
-* Michael G. Neubauer, William Watkins and Joel Zeitlin, *Notes on D-optimal designs*, *Linear Algebra and its Applications* 280 (1998), 109–127, [doi:10.1016/S0024-3795(98)10015-0](https://doi.org/10.1016/S0024-3795%2898%2910015-0). The 2003 paper below cites its Theorem 5.2 for the remainders $`r=0,1,2,n-1`$. **If that theorem holds for all $`t`$, there are no anomalies at these remainders.** Then the case of eleven objects with $`t=1`$, $`r=2`$, which we call undecided, is settled, and some of our exclusions are not new.
+* Michael G. Neubauer, William Watkins and Joel Zeitlin, *Notes on D-optimal designs*, *Linear Algebra and its Applications* 280 (1998), 109–127, [doi:10.1016/S0024-3795(98)10015-0](https://doi.org/10.1016/S0024-3795%2898%2910015-0). The 2003 paper below cites its Theorem 5.2 for the remainders $`r=0,1,2,n-1`$. **If that theorem holds for all $`t`$, there are no anomalies at these remainders.** Then some of our exclusions are not new, among them eleven objects with $`t=1`$, $`r=2`$.
 
 We do not claim to be first.
 

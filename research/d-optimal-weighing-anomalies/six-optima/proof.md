@@ -1,6 +1,6 @@
 # Proof: six eventual maximum determinants for one-pan weighing
 
-> **Checking status:** AI-generated, read by one AI referee, no human review. The proof depends on published design theorems, on an exhaustive computer count and on paper arguments. Lean checks only the parts listed in [lean/faithfulness.md](lean/faithfulness.md).
+> **Checking status:** AI-generated, read by two AI referees, no human review. The proof depends on published design theorems, on an exhaustive computer count and on paper arguments. Lean checks only the parts listed in [lean/faithfulness.md](lean/faithfulness.md).
 
 ## Statement
 

@@ -4,7 +4,7 @@ Written by the page builder without using the referee's programs.
 """
 from pathlib import Path
 from math import comb
-assert __debug__
+if not __debug__: raise SystemExit("run without -O and without PYTHONOPTIMIZE")
 
 
 def adjacency(v, edges):

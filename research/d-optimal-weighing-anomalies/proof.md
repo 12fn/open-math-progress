@@ -1,6 +1,6 @@
 # Proof: anomalies persist
 
-> **Checking status:** AI-generated, read by one AI referee, no human review. The referee read an earlier draft. The changes made since are the referee's corrections, the larger determinants in the two tables, and links. This file has no Lean part.
+> **Checking status:** AI-generated, read by two AI referees, no human review. The first read an earlier draft. The second, on our other machine, read this text and added the case of eleven objects with $`t=1`$, $`r=2`$. This file has no Lean part.
 
 **Contents.** [Statements](#statements-and-inputs) · [One block, every dimension](#one-block-of-weighings) · [Many residues at one block](#how-many-residues-at-one-block) · [Unbounded T(n)](#a-graph-comparison-across-the-bipartiteness-threshold) · [Upper bound](#a-general-upper-bound) · [Seven and eleven objects](#exact-small-dimensions) · [Every intermediate number of blocks](#persistence-at-every-intermediate-integer) · [More on eleven objects](#extra-fixed-budget-checks-in-dimension-eleven)
 
@@ -364,7 +364,7 @@ This is positive. In detail $`U_4/4<7.501`$. For $`7\le b_0\le27`$ the three oth
 
 ## Extra fixed-budget checks in dimension eleven
 
-The residues with anomalies at $`t=2`$ are **exactly** $`3,4,5,8,9`$. At $`t=1`$ we have witnesses at $`4,5,7,8,9`$ and exclusions at $`0,1,6,10`$. Residues 2 and 3 are undecided here. Here are the additional rows of the lower-certificate table, checked in the same way with [check_witnesses.py](checks/check_witnesses.py). Again these are lower bounds that exceed $`P`$, not claimed maxima. The searches for binary arrays are not used for any negative conclusion.
+The residues with anomalies at $`t=2`$ are **exactly** $`3,4,5,8,9`$. At $`t=1`$ we have witnesses at $`4,5,7,8,9`$ and exclusions at $`0,1,2,6,10`$. Residue 3 is undecided here. Here are the additional rows of the lower-certificate table, checked in the same way with [check_witnesses.py](checks/check_witnesses.py). Again these are lower bounds that exceed $`P`$, not claimed maxima. The searches for binary arrays are not used for any negative conclusion.
 
 | $`m`$ | $`(t,r)`$ | determinant of our array | $`P(11,r,t)`$ |
 |---:|---:|---:|---:|
@@ -388,4 +388,4 @@ Let $`\lambda`$ be the largest eigenvalue of the compression of $`K`$ to $`{\bf1
  \|g\|^2={\bf1}^T K^2 {\bf1}\le4a(\lambda+4a/N),\qquad
  \lambda\le Nt+L/n+\sqrt{(n-1)(W-L^2/n)/n}.
 ```
-The last step uses Cauchy–Schwarz on the other eigenvalues as for (9). Substitute the largest allowed $`M`$, namely $`c_a`$, in $`W`$. A negative radicand rules out the branch. Otherwise use this bound on $`\sum g_i^2`$ during the row-sum enumeration. The checker clears denominators and squares only if the left side after moving the rational term is positive. A second suffix minimum for sums of squares, again relaxing the sorting condition, is valid independently of the cost minimum. Each surviving matrix is checked directly at the given $`t`$, except that at $`(r,t)=(6,1)`$ three candidates exceed $`P`$ and are excluded because $`\bigl(\sum_{i\in I}g_i\bigr)^2\le 4a\,\|\sum_{i\in I}Y_i\|^2`$ fails for some set $`I`$ of columns (for odd $`|I|`$ the last factor may be reduced by $`m-a`$). For $`t=1`$ and $`r=1,6,10`$ the counts are 0, 28764 and 1213. For $`t=2`$ and $`r=1,2,6,7,10`$ they are 0, 385, 121, 1, 7. Together with the $`r=0`$ argument and the explicit rows this proves the fixed-budget statements.
+The last step uses Cauchy–Schwarz on the other eigenvalues as for (9). Substitute the largest allowed $`M`$, namely $`c_a`$, in $`W`$. A negative radicand rules out the branch. Otherwise use this bound on $`\sum g_i^2`$ during the row-sum enumeration. The checker clears denominators and squares only if the left side after moving the rational term is positive. A second suffix minimum for sums of squares, again relaxing the sorting condition, is valid independently of the cost minimum. Each surviving matrix is checked directly at the given $`t`$, except that four candidates at $`(r,t)=(2,1)`$ and three at $`(6,1)`$ exceed $`P`$. They are excluded because $`\bigl(\sum_{i\in I}g_i\bigr)^2\le 4a\,\|\sum_{i\in I}Y_i\|^2`$ fails for some set $`I`$ of columns (for odd $`|I|`$ the last factor may be reduced by $`m-a`$). For $`t=1`$ and $`r=1,2,6,10`$ the counts are 0, 36583, 28764 and 1213. For $`t=2`$ and $`r=1,2,6,7,10`$ they are 0, 385, 121, 1, 7. Together with the $`r=0`$ argument and the explicit rows this proves the fixed-budget statements.

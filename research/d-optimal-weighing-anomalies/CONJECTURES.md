@@ -18,7 +18,7 @@ Theorem 2 assumes $`h=2^k`$ with $`k\ge16`$. In floating point, the referee foun
 
 ## 4. Eleven objects with one block
 
-At $`t=1`$ the remainders $`r=2`$ and $`r=3`$ (13 and 14 weighings) are undecided here. A heuristic search reached the formula's values, 8503056 and 18225000, and nothing larger. The case $`r=2`$ may already be settled by the 1998 paper named in [PRIOR_WORK.md](PRIOR_WORK.md).
+At $`t=1`$ the remainder $`r=3`$ (14 weighings) is undecided here. A heuristic search reached the formula's value, 18225000, and nothing larger.
 
 ## 5. What are the best plans where the formula fails?
 

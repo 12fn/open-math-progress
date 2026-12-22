@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 from math import isqrt, prod
 from functools import cache
-assert __debug__
+if not __debug__: raise SystemExit("run without -O and without PYTHONOPTIMIZE")
 
 def spectrum(N,r):
     if N==8:return [8]*r+[0]*(7-r)

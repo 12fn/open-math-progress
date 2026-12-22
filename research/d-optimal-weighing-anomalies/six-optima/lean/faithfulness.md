@@ -14,7 +14,7 @@ The four theorems use `decide +kernel`. Each statement contains its own factor l
 ```math
  k c_k+c_0 s_k+\cdots+c_{k-1}s_1=0
 ```
-for every $`1\le k\le v/2`$. The list dot product stops at the end of the reversed prefix of sums. The program also checks the sum of the factor degrees and equality with the displayed product at $`v/2`$ successive integers starting at zero. The interpretation via Newton's identities and interpolation is mathematical, external to Lean.
+for every $`1\le k\le v/2`$. The list dot product stops at the end of the reversed prefix of sums. The program also checks the sum of the factor degrees and equality with the product of the factor list in that statement at $`v/2`$ successive integers starting at zero. For $`v=34,38,40`$ that list is coarser than the factorization displayed in [proof.md](../proof.md), because some of the factors there are multiplied together. The interpretation via Newton's identities and interpolation is mathematical, external to Lean.
 
 ## Boundary
 

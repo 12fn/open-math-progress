@@ -4,7 +4,7 @@ from math import prod
 from functools import cache
 from pathlib import Path
 import json
-assert __debug__
+if not __debug__: raise SystemExit("run without -O and without PYTHONOPTIMIZE")
 
 def vectors(r,t,u,a,cut):
     # Check the PSD inequality by squaring if needed.
@@ -69,7 +69,7 @@ def verify(r,t,C):
 
 if __name__=='__main__':
     data=json.loads(Path(__file__).with_name('single.json').read_text())
-    assert [(r,t) for r,t,C,c in data]==[(1,1),(6,1),(10,1),(1,2),(2,2),(6,2),(7,2),(10,2)]
+    assert [(r,t) for r,t,C,c in data]==[(1,1),(2,1),(6,1),(10,1),(1,2),(2,2),(6,2),(7,2),(10,2)]
     for r,t,C,c in data:
         res=verify(r,t,C)
         print(11,r,t,res,flush=True)

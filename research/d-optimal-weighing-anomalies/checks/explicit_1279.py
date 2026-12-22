@@ -5,7 +5,7 @@ without using the referee's programs. A sign column is stored as an integer whos
 bits mark its negative entries, so inner products are bit counts.
 """
 from fractions import Fraction as Q
-assert __debug__
+if not __debug__: raise SystemExit("run without -O and without PYTHONOPTIMIZE")
 
 h, t = 128, 3
 v = 5*h                      # vertices of F

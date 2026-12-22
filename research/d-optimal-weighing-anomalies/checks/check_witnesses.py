@@ -3,7 +3,7 @@ from fractions import Fraction as Q
 from math import prod
 from pathlib import Path
 import json
-assert __debug__
+if not __debug__: raise SystemExit("run without -O and without PYTHONOPTIMIZE")
 
 def determinant(A):
     # Leibniz expansion by subsets of used columns, preserving row order
