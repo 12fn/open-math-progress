@@ -2,7 +2,7 @@
 
 ## Open
 
-* **Archdeacon's conjecture.** The proposed inequality is \(C+U\ge Z(n)\). Published evidence through order 10 and the reported larger small cases are discussed in PRIOR.md (unpublished note). The results here imply it for \(U=0\). The method-specific optimum in [OPTIMUM.md](OPTIMUM.md) does not give a counterexample or a lower bound on the true necessary weight.
+* **Archdeacon's conjecture.** The proposed inequality is \(C+U\ge Z(n)\). It is proved for \(n\le10\) by Chikkatur and Zeng and claimed for orders 11 and 12 in Sniper's notes. The results here imply it for \(U=0\). The method-specific optimum in [OPTIMUM.md](OPTIMUM.md) does not give a counterexample or a lower bound on the true necessary weight.
 * **Realizability of minimum systems.** At 11 points every minimizing system comes from a drawing ([separate page](../archdeacon-eleven-twelve-points/README.md)). Whether that holds at every order is open, and nothing here tests it.
 
 ## Observed only

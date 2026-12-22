@@ -1,0 +1,18 @@
+Checking CoreBW
+Checking FiniteBW
+Checking GrowthBW
+Checking LargeBW
+Checking Cutoff
+'BW.unique_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW.integer_rule' depends on axioms: [propext, Quot.sound]
+Checking RealBW
+Checking OptBW
+'BW.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW.real_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge
+'BW.three_case' depends on axioms: [propext, Quot.sound]
+'BW.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW.F_zero_printed' depends on axioms: [propext, Classical.choice, Quot.sound]

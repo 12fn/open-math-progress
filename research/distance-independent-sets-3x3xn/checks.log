@@ -1,0 +1,71 @@
+python3 check.py
+1 deg P,Q 41 41 states 380 through 421
+2 deg P,Q 78 77 states 871 through 949
+3 deg P,Q 42 41 states 598 through 640
+4 deg P,Q 48 48 states 547 through 595
+5 deg P,Q 38 32 states 396 through 434
+6 deg P,Q 37 37 states 371 through 408
+python3 identity.py
+verified determinant identity at 145 integers
+python3 mod3.py
+mod 3 common roots for m mod 80: [54]
+python3 manuscript.py
+certificate data match the stated results
+python3 samples.py
+verified 1 1 260
+verified 2 1 260
+verified 3 1 260
+verified 4 1 260
+verified 5 1 260
+verified 6 1 260
+verified 7 1 260
+verified 8 1 260
+verified 9 1 260
+verified 10 1 260
+verified 11 1 260
+verified 12 1 260
+python3 mutate.py
+1 P ValueError: coefficient mismatch r=1 n=41
+1 Q ValueError: coefficient mismatch r=1 n=42
+2 P ValueError: coefficient mismatch r=2 n=78
+2 Q ValueError: coefficient mismatch r=2 n=78
+3 P ValueError: coefficient mismatch r=3 n=42
+3 Q ValueError: coefficient mismatch r=3 n=42
+4 P ValueError: coefficient mismatch r=4 n=48
+4 Q ValueError: coefficient mismatch r=4 n=49
+5 P ValueError: coefficient mismatch r=5 n=38
+5 Q ValueError: coefficient mismatch r=5 n=33
+6 P ValueError: coefficient mismatch r=6 n=37
+6 Q ValueError: coefficient mismatch r=6 n=38
+ValueError: resultant mismatch x=2
+ValueError: modular class mismatch
+table15.txt ValueError: Table 15
+b231886.txt ValueError: OEIS
+b231887.txt ValueError: OEIS
+b231888.txt ValueError: OEIS
+bash lean/run.sh
+'Tube.formula' depends on axioms: [propext, choice, Quot.sound]
+'Tube.Ordered.characterization' depends on axioms: [propext, Quot.sound]
+	Command being timed: "make all"
+	User time (seconds): 18.94
+	System time (seconds): 1.28
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1500588
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 201931
+	Voluntary context switches: 9604
+	Involuntary context switches: 7270
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1824
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
