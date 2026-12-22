@@ -1,0 +1,36 @@
+import Std
+
+namespace Morgan
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2000000
+
+-- Read the low n bits as an incidence vector.
+def weight : Nat → Nat → Nat
+  | 0, _ => 0
+  | n+1, x => x % 2 + weight n (x / 2)
+
+-- Transpose b-bit treatment rows to v-bit column masks.
+def column : List Nat → Nat
+  | [] => 0
+  | x :: xs => x % 2 + 2 * column xs
+
+def columns : Nat → List Nat → List Nat
+  | 0, _ => []
+  | n+1, rows => column rows :: columns n (rows.map (· / 2))
+
+def distinct : List Nat → Bool
+  | [] => true
+  | x :: xs => !(xs.contains x) && distinct xs
+
+def products (b : Nat) : List Nat → List (List Nat)
+  | [] => []
+  | x :: xs => (xs.map fun y => weight b (x &&& y)) :: products b xs
+
+-- T is the strict upper triangle of target concurrences, in rows.
+def realizes (v b k r : Nat) (T : List (List Nat)) (rows : List Nat) : Bool :=
+  rows.length == v &&
+  rows.all (fun x => x < 2^b && weight b x == r) &&
+  (columns b rows).all (fun x => weight v x == k) &&
+  distinct (columns b rows) &&
+  products b rows == T
+

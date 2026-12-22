@@ -1,0 +1,11 @@
+REL c driver 1 e 0.3302818007806057 h 0.6020045325259997 rots [0.24360566828463467, 0.08120188942821156] A,B,C,E 0.5586843327560621 2.1410677917670604 -4.028952639626377 0.0014152430872289088 even check -6.402689890616933e-21 cubic [70.56056724242826, 0.06732190983090576, 34.72769416157924, -0.00023371498820932404] roots [np.float64(6.72993098969535e-06)]
+Traceback (most recent call last):
+  File "…/audit-opus/indep/third.py", line 47, in <module>
+    main(sys.argv[1])
+  File "…/audit-opus/indep/third.py", line 27, in main
+    _,p,q=best;es=find_e(dr,L(p)/q,e-L('.004') if e<1 else e-L('.0006'),e+L('.004') if e<1 else e+L('.0006'))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "…/audit-opus/indep/shoot.py", line 11, in find_e
+    a,b=L(e0),L(e1);fa,fb=f(a),f(b);assert fa*fb<0,(fa,fb)
+                                           ^^^^^^^
+AssertionError: (np.longdouble('0.00019405834314633927737926755483416604'), np.longdouble('1.929869876223873748723674821302839e-05'))

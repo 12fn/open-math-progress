@@ -1,0 +1,34 @@
+import Std
+namespace Morgan
+
+-- A list of intersection sizes for a subset of at most six treatments.
+def hits (L : List (Fin 7)) := (L.map Fin.val).sum
+def pairs (L : List (Fin 7)) := (L.map fun x => x.val * (x.val - 1) / 2).sum
+
+theorem tangent (a : Fin 4) (x : Fin 7) :
+    a.val * x.val ≤ x.val * (x.val - 1) / 2 + a.val * (a.val + 1) / 2 := by
+  revert a x
+  decide +kernel
+
+theorem bound (a : Fin 4) (L : List (Fin 7)) :
+    a.val * hits L ≤ pairs L + L.length * (a.val * (a.val + 1) / 2) := by
+  induction L with
+  | nil => simp [hits, pairs]
+  | cons x xs ih =>
+    have h := tangent a x
+    unfold hits pairs at *
+    simp only [List.map_cons, List.sum_cons, List.length_cons]
+    rw [Nat.mul_add, Nat.add_mul, Nat.one_mul]
+    omega
+
+def feasible (b slots total : Nat) : Prop :=
+  ∃ L : List (Fin 7), L.length = b ∧ hits L = slots ∧ pairs L = total
+
+theorem exclude (a : Fin 4) (b slots total : Nat)
+    (gap : total + b * (a.val * (a.val + 1) / 2) < a.val * slots) :
+    ¬ feasible b slots total := by
+  rintro ⟨L, rfl, rfl, rfl⟩
+  exact Nat.not_lt_of_ge (bound a L) gap
+
+#print axioms exclude
+

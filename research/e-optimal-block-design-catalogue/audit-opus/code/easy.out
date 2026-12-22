@@ -1,0 +1,21 @@
+(10, 6, 5, 30) G19 OPTIMAL 0.041s recount ok
+(10, 6, 5, 30) G22 OPTIMAL 0.036s recount ok
+(10, 6, 5, 30) G23 OPTIMAL 0.037s recount ok
+(10, 6, 5, 30) G25 OPTIMAL 0.038s recount ok
+(10, 6, 5, 30) G26 OPTIMAL 0.042s recount ok
+(10, 6, 5, 30) G36 OPTIMAL 0.039s recount ok
+(10, 6, 5, 30) G57 OPTIMAL 0.037s recount ok
+(10, 6, 5, 30) G62 OPTIMAL 0.041s recount ok
+(10, 6, 5, 30) G68 OPTIMAL 0.040s recount ok
+(10, 6, 5, 30) G77 OPTIMAL 0.041s recount ok
+(10, 6, 5, 30) G79 OPTIMAL 0.039s recount ok
+(10, 6, 5, 30) G82 OPTIMAL 0.039s recount ok
+(10, 6, 5, 30) G87 OPTIMAL 0.035s recount ok
+(12, 2, 5, 120) G1 OPTIMAL 0.193s recount ok
+(12, 2, 5, 120) G2 OPTIMAL 0.191s recount ok
+(13, 4, 5, 65) G1 OPTIMAL 0.409s recount ok
+(14, 3, 5, 84) G1 OPTIMAL 0.704s recount ok
+(14, 3, 6, 56) G1 UNKNOWN 45.009s -
+(14, 3, 7, 40) G1 UNKNOWN 45.013s -
+(14, 5, 6, 63) G1 OPTIMAL 2.121s recount ok
+(14, 5, 7, 58) G1 OPTIMAL 39.828s recount ok

@@ -1,0 +1,11 @@
+Adjacent F, M, derivative, quartic enclosures agree
+Direct circle moments agree on slab 2
+Direct circle moments agree on slab 3
+Direct circle moments agree on slab 5
+Eight-angle velocity check (-873512, -873506) (2812063, 2813531)
+KS test slab 0 e 0.025 largest normalized discrepancy 2.802440743826258e-09
+KS test slab 1 e 0.15 largest normalized discrepancy 9.91622626887471e-09
+KS test slab 2 e 0.275 largest normalized discrepancy 2.206793509824245e-08
+KS test slab 3 e 0.4 largest normalized discrepancy 4.3831090459754885e-08
+KS test slab 4 e 0.48125 largest normalized discrepancy 6.025154643860708e-08
+KS test slab 5 e 1.0675 largest normalized discrepancy 4.4699867940625896e-07

@@ -1,0 +1,17 @@
+none (control) | verify exit 0 (log same) | checks 0 | crosscheck 0 | 
+F entry node 26 slab 3 +2^-8 | verify exit 1 (log differs) | checks 1 | crosscheck 1 | AssertionError;AssertionError;AssertionError;
+F entry node 26 slab 3 +2^-20 | verify exit 1 (log differs) | checks 1 | crosscheck 1 | AssertionError;AssertionError;AssertionError;
+F entry node 26 slab 3 +2^-45 | verify exit 0 (log differs) | checks 1 | crosscheck 0 | AssertionError;
+quartic coeff node 26 slab 3 +2^-10 | verify exit 1 (log differs) | checks 1 | crosscheck 0 | AssertionError;AssertionError;
+quartic coeff node 26 slab 5 +2^-10 | verify exit 124 (log differs) | checks 0 | crosscheck 0 | 
+delete a row slab 2 | verify exit 1 (log differs) | checks 1 | crosscheck 1 | AssertionError;AssertionError;AssertionError;
+swap two rows slab 2 | verify exit 1 (log differs) | checks 1 | crosscheck 1 | AssertionError;AssertionError;AssertionError;
+delete slab file 4 | verify exit 1 (log differs) | checks 1 | crosscheck 1 | FileNotFoundError: [Errno 2] No such file or directory: 'data/4.txt';FileNotFoundError: [Errno 2] No such file or directory: 'data/4.txt';FileNotFoundError: [Errno 2] No such file or directory: 'data/4.txt';
+drop slab 4 from verify loop | verify exit 0 (log differs) | checks 0 | crosscheck 0 | 
+shorten slab 4 to 0.46 | verify exit 0 (log differs) | checks 0 | crosscheck 0 | 
+sign of whole quartic | verify exit 1 (log differs) | checks 1 | crosscheck 1 | AssertionError;AssertionError;AssertionError;
+sign of B | verify exit 1 (log differs) | checks 1 | crosscheck 0 | AssertionError;AssertionError;
+sign of C | verify exit 1 (log differs) | checks 1 | crosscheck 0 | AssertionError;AssertionError;
+sign h0 term in E | verify exit 0 (log differs) | checks 1 | crosscheck 0 | AssertionError;
+sign of theta-dot weight | verify exit 1 (log differs) | checks 0 | crosscheck 0 | AssertionError;
+sign of reversal in M | verify exit 1 (log differs) | checks 1 | crosscheck 0 | AssertionError;AssertionError;

@@ -1,0 +1,36 @@
+=== idx 0 11 40 h* 1.3180804493455325 h19-h* 1.0654467530457623e-08 q*comp 10.987467373839285
+(('P', 1), ('P', 3)) s 0.0001 slope -0.9814886531510104 line -0.9814896942306346 (e-es)/s^2 -37.972888051811836 res 6.081855305129588e-32 {'T_over_q': 2.1608078058077704, 'closure': 6.620854381571452e-34, 'earlier': 1.9095863051153648, 'frac': 0.25, 'sym': {'R1': 7.5e-30, 'R3': 3.7e-30, 'Z': 3.7e-30}, 'rmin': 1.6292725925499032e-07} vel -0.0003845168839338133 -0.0012424663427928408
+(('P', 1), ('P', 3)) s 0.0002 slope -0.981485529695898 line -0.9814896942306346 (e-es)/s^2 -37.970968825083055 res 1.5378703551946795e-31 {'T_over_q': 2.160810322807329, 'closure': 5.120265313085753e-33, 'earlier': 1.909447378600122, 'frac': 0.25, 'sym': {'R1': 1.8e-29, 'R3': 9.2e-30, 'Z': 9.2e-30}, 'rmin': 6.516539414814716e-07} vel -0.0007690327168700429 -0.0024849324347886066
+(('C', 1), ('C', 3)) s 0.0001 slope -0.8622391983806867 line -0.8622391367823999 (e-es)/s^2 -1.5038289054708882 res 1.4407289013449115e-31 {'T_over_q': 2.1608069999948434, 'closure': 7.629073814392405e-26, 'earlier': 0.14495027721221848, 'frac': 0.25, 'sym': {'R1': 0.0, 'R3': 0.0, 'Z': 0.0}, 'rmin': 6.410761124418738e-09} vel 12318.108905324832 17662.82640763611
+(('C', 1), ('C', 3)) s 0.0002 slope -0.8622393833423784 line -0.8622391367823999 (e-es)/s^2 -1.5038315332983503 res 5.2729885022325e-33 {'T_over_q': 2.160807099679587, 'closure': 2.3728936029048035e-26, 'earlier': 0.14495079305372352, 'frac': 0.25, 'sym': {'R1': 0.0, 'R3': 0.0, 'Z': 0.0}, 'rmin': 2.5643030107270115e-08} vel 6159.054483930781 8831.415691173115
+…/audit-opus/indep/hk.py:66: RuntimeWarning: invalid value encountered in sqrt
+  r=np.sqrt(D); vs=[m-r,m+r]; res=[]
+Traceback (most recent call last):
+  File "…/audit-opus/indep/ev19.py", line 4, in <module>
+    e19=e_of_h(L('1.318080460'));es=find_e(idx,L(p)/q,L('1.0665'),e19-L('1e-9'));md=modes(es)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "…/audit-opus/indep/shoot.py", line 17, in find_e
+    c=b-fb*(b-a)/(fb-fa);a,fa=b,fb;b=c;fb=f(b)
+                                          ^^^^
+  File "…/audit-opus/indep/shoot.py", line 10, in <lambda>
+    f=lambda e:np.arccos(modes(e)[idx][0])/(2*pi)-u
+                         ^^^^^^^^
+  File "…/audit-opus/indep/hk.py", line 64, in modes
+    if M is None: M=FM(e)[1]
+                    ^^^^^
+  File "…/audit-opus/indep/hk.py", line 59, in FM
+    def FM(e): return lin(lambda X:half(e,X,1)), lin(lambda X:half(e,X,2))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "…/audit-opus/indep/hk.py", line 57, in lin
+    c.append((8*(fn(E)-fn(-E))-(fn(2*E)-fn(-2*E)))/(12*d))
+                 ^^^^^
+  File "…/audit-opus/indep/hk.py", line 59, in <lambda>
+    def FM(e): return lin(lambda X:half(e,X,1)), lin(lambda X:half(e,X,2))
+                                   ^^^^^^^^^^^
+  File "…/audit-opus/indep/hk.py", line 52, in half
+    y,out=run(e,X,n,start); return proj(e,out[-1],start if n%2==0 else other[start])
+          ^^^^^^^^^^^^^^^^
+  File "…/audit-opus/indep/hk.py", line 47, in run
+    k=lib.passages(y,np.array([g_of(h_of_e(e))],dtype=L),n,out,0); assert k==n
+                                                                          ^^^^
+AssertionError

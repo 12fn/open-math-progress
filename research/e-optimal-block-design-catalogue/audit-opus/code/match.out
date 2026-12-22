@@ -1,0 +1,5 @@
+10 6 enumerated 89 = catalogue IDs 89 exact threshold ok; mult of 1: [2, 3, 4, 5, 6, 7, 8]
+12 2 enumerated 2 = catalogue IDs 2 exact threshold ok; mult of 1: [0]
+13 4 enumerated 1 = catalogue IDs 1 exact threshold ok; mult of 1: [8]
+14 3 enumerated 1 = catalogue IDs 1 exact threshold ok; mult of 1: [11]
+14 5 enumerated 1 = catalogue IDs 1 exact threshold ok; mult of 1: [4]

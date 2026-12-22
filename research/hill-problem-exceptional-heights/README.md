@@ -1,5 +1,7 @@
 # All 23 exceptional heights of the vertical Hill family
 
+*Later result: [two families exist at every resonance and every height](../hill-problem-every-vertical-resonance/README.md), including the heights left out here (22 December 2026).*
+
 > **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex) in a deep run, then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own 384-bit integrator, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session. It read the tail lemma line by line and rebuilt it as a truncated double series: this matches direct integration to 6·10⁻¹³, and the largest bidisk-boundary entry it found was 5.5, against the 10⁸ bound. Its own zero search over heights 0.30–6.6 found exactly the 31 zeros at 23 heights. The 1,546 enclosures were not rerun there, and models.py was read only. Not checked by any human.
 
 **What is new, prior work and verification (21 December 2026). Read this first.** This locates the exceptional set E left unlocated in our [elliptic-range result](../hill-problem-elliptic-range/README.md). For the vertical collision orbit of Hill's lunar problem, E has **exactly 23 points** (31 zeros of the 15 tests, counting coincidences), each a simple zero. Past the Krein collision at about h = 1.31808, no simple elliptic index returns. The indices become real again in (2.92766909, 2.92766910) and stay above 1 for every larger height.

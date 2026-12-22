@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+export TMPDIR="$PWD" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
+exec systemd-run --user --scope -q -p MemoryMax=8G taskset -c 0-3 "$@"
