@@ -1,4 +1,8 @@
-"""Render exact statements from catalogue and candidate data. Run from project root."""
+"""Render exact statements from targets.json and the designs. Run from project root.
+
+The eight 12-block designs are read back from Designs.lean and checked against
+their targets before they are rendered again.
+"""
 
 from pathlib import Path
 import sys
@@ -6,7 +10,7 @@ import sys
 sys.path.insert(0, ".")
 from check import *
 
-G = data()
+G = targets()
 
 
 def render(name, args, B):
@@ -30,7 +34,8 @@ names = list(cases)
 s = Path("lean/Header.txt").read_text()
 for name in names:
     s += render(name, cases[name], load(name))
-for g, B in sorted(archive(12, G[10, 6]).items()):
+for g, B in sorted(early().items()):
+    verify(B, 10, 6, 5, 12, G[10, 6][g])
     s += render(f"10-6-5-12-g{g}", (10, 6, 5, 12, G[10, 6][g]), B)
 outputs = {"Designs.lean": s + "end Morgan\n"}
 s = Path("lean/Bound.txt").read_text()

@@ -1,4 +1,7 @@
-"""Mutants are made in memory. No editing originals."""
+"""Mutants are made in memory. No editing originals.
+
+With --source the archived 30-block designs of the catalogue are mutated too.
+"""
 
 from check import *
 
@@ -31,8 +34,8 @@ def switch(B):
     raise RuntimeError("no switch")
 
 
-def run():
-    G = data()
+def run(source=False):
+    G = targets()
     total = 0
     for name, t in instances(G):
         B = load(name)
@@ -42,11 +45,11 @@ def run():
         reject(B[1:], t, "block count")
         total += 1
     print(total, "each rejected a pair switch, duplicate and deletion")
-    for b in [12, 30]:
-        old = archive(b, G[10, 6])
+    for b in [12, 30] if source else [12]:
+        old = early() if b == 12 else archive(b, G[10, 6])
         for g, B in old.items():
             reject(switch(B), (10, 6, 5, b, G[10, 6][g]), "pair", False)
-        print("archive", b, len(old), "pair switches rejected")
+        print("earlier designs", b, len(old), "pair switches rejected")
     count = 0
     for p in (ROOT / "initial/cert").glob("*.json"):
         x = json.loads(p.read_text())
@@ -69,4 +72,5 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    require(sys.argv[1:] in ([], ["--source"]), "the only option is --source")
+    run(bool(sys.argv[1:]))

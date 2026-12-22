@@ -8,3 +8,4 @@ for d in v10-q6-k5-b12-ext1.igm v10-q6-k5-b30-ext1.ig v12-q2-k5-b120-ext1.igm v1
  f=$d.txt.bz2
  curl -fsSL --retry 2 "$base/v-q-k-b-ext/$f" -o "source/$f"
 done
+(cd source && sha256sum -c SHA256SUMS)

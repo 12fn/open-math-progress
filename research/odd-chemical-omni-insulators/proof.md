@@ -72,7 +72,7 @@ For an explicit proof of existence take the undirected graph given by the follow
 
 The accompanying table **odd49.table** is a short integer proof. Each line has a vertex, its full neighbour list, and one row of $`C`$ in columns 0 through 48, using consecutive lower-case letters from a to q for the integers from −8 through 8 (i means zero). Check the lists against the edges. For each vertex $`v`$, the letter at position $`v`$ of its own row is i. Adding the two or three rows indexed by its neighbours gives 4 at position $`v`$ and zero everywhere else. This is exactly $`AC=4I`$, so $`A^{-1}=C/4`$. The tests require just integer additions. **verify.py** performs them all. The separate Lean proof uses the same graph renumbered by breadth-first traversal and independently checks the scaled product, diagonal and graph conditions.
 
-Here are additional finite data. The third column counts vertices of degree two. P indicates an included sphere embedding. A dash leaves planarity unspecified.
+Here are additional finite data. The third column counts vertices of degree two. P indicates an included sphere embedding. A dash means nonplanar according to NetworkX; no certificate is included.
 
 |Order|Edges|Twos|Determinant|Girth|Embedding|
 |---:|---:|---:|---:|---:|:---:|

@@ -1,7 +1,12 @@
-"""Offline verification, Python 3.10+. All checks use exact integers."""
+"""Offline verification, Python 3.10+. All checks use exact integers.
+
+The target matrices are read from targets.json. With --source the program
+also compares them, and the earlier designs, with the catalogue files that
+fetch.sh downloads.
+"""
 
 from pathlib import Path
-import json, bz2, re
+import json, bz2, re, sys
 import xml.etree.ElementTree as XML
 from collections import Counter
 from itertools import combinations
@@ -10,6 +15,7 @@ from spectrum import window
 from small import possible
 
 ROOT = Path(__file__).resolve().parent
+SIZES = {(10, 6): 89, (12, 2): 2, (13, 4): 1, (14, 3): 1, (14, 5): 1}
 OPEN = {19, 22, 23, 25, 26, 36, 57, 62, 68, 77, 79, 82, 87}
 NO = {38, 39, 40, 41, 42, 43, 44, 52, 63}
 EARLY = {1, 2, 5, 6, 24, 27, 31, 37}
@@ -38,7 +44,9 @@ def require(test, *why):
 
 
 def readxml(pattern):
-    (path,) = (ROOT / "source").glob(pattern + ".txt.bz2")
+    paths = list((ROOT / "source").glob(pattern + ".txt.bz2"))
+    require(len(paths) == 1, "catalogue file missing, run bash fetch.sh", pattern)
+    path = paths[0]
     root = XML.fromstring(bz2.decompress(path.read_bytes()))
     for tag in root.iter():
         tag.tag = tag.tag.split("}")[-1]
@@ -56,13 +64,35 @@ def zero(v):
     return tuple((0,) * v for _ in range(v))
 
 
+def targets():
+    """The 94 discrepancy matrices, by (v, q) and catalogue graph number."""
+    raw = json.loads((ROOT / "targets.json").read_text())
+    require(set(raw) == {f"{v}-{q}" for v, q in SIZES}, "target settings")
+    result = {}
+    for (v, q), n in SIZES.items():
+        L = raw[f"{v}-{q}"]
+        require(list(L) == [str(g) for g in range(1, n + 1)], "target numbers", v, q)
+        for g, D in L.items():
+            require(
+                len(D) == v
+                and all(len(r) == v and all(type(x) == int for x in r) for r in D)
+                and all(D[i][i] == 0 and sum(D[i]) == q for i in range(v))
+                and all(D[i][j] == D[j][i] for i in range(v) for j in range(i)),
+                "target matrix",
+                v,
+                q,
+                g,
+            )
+        result[v, q] = {int(g): tuple(map(tuple, D)) for g, D in L.items()}
+    return result
+
+
 def catalogue(v, q):
-    sizes = {(10, 6): 89, (12, 2): 2, (13, 4): 1, (14, 3): 1, (14, 5): 1}
     L = readxml(f"v{v}-q{q}-x*.ga").find("designs")
     result = {}
     for g, item in enumerate(L, 1):
         require(item.get("id") == f"v{v}-q{q}-g{g}", v, q, g)
-        if g > sizes[v, q]:
+        if g > SIZES[v, q]:
             continue
         notes = [
             x.text
@@ -83,7 +113,7 @@ def catalogue(v, q):
             A[j][i] = A[i][j]
         require(all(sum(r) == q for r in A), "graph degree")
         result[g] = tuple(map(tuple, A))
-    require(len(result) == sizes[v, q], v, q)
+    require(len(result) == SIZES[v, q], v, q)
     return result
 
 
@@ -117,6 +147,20 @@ def verify(B, v, q, k, b, D, simple=True):
     return dict(sorted(hist.items()))
 
 
+def early():
+    """The eight 12-block designs, read from the incidence rows in Designs.lean."""
+    text = (ROOT / "lean/Designs.lean").read_text()
+    found = {}
+    for g, rows in re.findall(
+        r"theorem d10_6_5_12_g(\d+) :.*?refine ⟨\[([\d, ]+)\], \?_⟩", text, re.S
+    ):
+        R = [int(x) for x in rows.split(",")]
+        require(len(R) == 10 and max(R) < 1 << 12, "early rows", g)
+        found[int(g)] = [[i for i in range(10) if R[i] >> h & 1] for h in range(12)]
+    require(set(found) == EARLY, "early list")
+    return found
+
+
 def archive(b, G):
     root = readxml(f"v10-q6-k5-b{b}-ext1.ig*")
     if b == 30:
@@ -146,15 +190,6 @@ def instances(G):
         b = base(g)
         yield f"10-6-5-{b}-g{g}", (10, 6, 5, b, D)
     for v, q, k, b in OTHER:
-        xml = readxml(f"v{v}-q{q}-k{k}-b{b}-ext1.igm")
-        require(
-            not len(xml.find("designs"))
-            and any(
-                f"({v},{q},{k},{b})" in x.text and "No design" in x.text
-                for x in xml.findall("info/note")
-            ),
-            "row",
-        )
         for g, D in G[v, q].items():
             yield f"{v}-{q}-{k}-{b}-g{g}", (v, q, k, b, D)
     for (v, k), b in PERIOD.items():
@@ -165,8 +200,35 @@ def instances(G):
         yield f"bibd-{v}-{k}", (v, 0, k, b, zero(v))
 
 
-def data():
-    return {s: catalogue(*s) for s in [(10, 6), (12, 2), (13, 4), (14, 3), (14, 5)]}
+def compare(G):
+    """Compare targets.json and our claims about the catalogue with its files."""
+    for s in SIZES:
+        require(catalogue(*s) == G[s], "targets differ from the catalogue", s)
+    print("source: 94 target matrices and their numbers agree")
+    old = archive(12, G[10, 6])
+    new = early()
+    require(
+        all({*map(tuple, old[g])} == {*map(tuple, new[g])} for g in EARLY),
+        "12-block designs",
+    )
+    print("source: the 8 designs at 12 blocks agree")
+    require(len(archive(30, G[10, 6])) == 67, "30-block designs")
+    print("source: the 67 archived designs at 30 blocks OK")
+    for v, q, k, b in OTHER:
+        xml = readxml(f"v{v}-q{q}-k{k}-b{b}-ext1.igm")
+        require(
+            not len(xml.find("designs"))
+            and any(
+                f"({v},{q},{k},{b})" in x.text and "No design" in x.text
+                for x in xml.findall("info/note")
+            ),
+            "row no longer empty",
+            v,
+            q,
+            k,
+            b,
+        )
+    print("source: 7 rows still marked No design")
 
 
 def load(name):
@@ -289,9 +351,8 @@ def slack(D, b):
 
 
 def ten(G):
-    for g, B in archive(12, G).items():
+    for g, B in early().items():
         verify(B, 10, 6, 5, 12, G[g])
-    archive(30, G)
     for b in (12, 30, 48, 66, 84):
         allowed = {g for g, D in G.items() if slack(D, b)[0] >= 0}
         if b == 12:
@@ -340,7 +401,8 @@ def verify_initial(G):
 
 
 if __name__ == "__main__":
-    G = data()
+    require(sys.argv[1:] in ([], ["--source"]), "the only option is --source")
+    G = targets()
     verify_initial(G)
     print("20 original witnesses OK")
     cases = dict(instances(G))
@@ -382,3 +444,5 @@ if __name__ == "__main__":
         "catalogue index",
     )
     print("catalogue index OK")
+    if sys.argv[1:]:
+        compare(G)

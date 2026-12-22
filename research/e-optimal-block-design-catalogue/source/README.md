@@ -1,6 +1,8 @@
 # Input files
 
-These are 14 files of the DesignTheory.org database (J. P. Morgan and colleagues, hosted by Queen Mary University of London). They belong to that project, so we do not copy them. From the folder above, run `bash fetch.sh` to download them here. We used the versions served on 22 December 2026:
+These are 14 files of the DesignTheory.org database (J. P. Morgan and colleagues, hosted by Queen Mary University of London). They belong to that project, so we do not copy them. We found no licence statement in the files or on the site pages we looked at. The ordinary checks do not need them. They use [targets.json](../targets.json), which holds only the bare integer matrices of the 94 graphs we treat, with the catalogue's graph numbers. The credit for the list and the numbering belongs to that project's [graph files](https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/database/v-q-graph/).
+
+For `python3 check.py --source`, and for the optional search programs, run `bash fetch.sh` in the folder above. It downloads the files here and checks them against [SHA256SUMS](SHA256SUMS). We used the versions served on 22 December 2026:
 
 | File | SHA-256 |
 |---|---|

@@ -1,3 +1,4 @@
+$ python3 check.py
 20 original witnesses OK
 10-6-5-84-g38 {17: 20, 20: 25}
 10-6-5-66-g39 {13: 12, 14: 8, 15: 8, 16: 17}
@@ -53,12 +54,20 @@ exact spectrum and coverage 14 3 2 representatives 1 classes
 14 5 [(0, 1), (1, 5), (2, 10), (3, 122), (4, 2704), (5, 1688), (6, 610), (7, 68), (8, 15), (9, 6), (10, 2), (11, 2), (12, 2), (13, 2), (14, 2)]
 exact spectrum and coverage 14 5 2 representatives 1 classes
 catalogue index OK
+$ python3 mutation.py
 103 each rejected a pair switch, duplicate and deletion
-archive 12 8 pair switches rejected
-archive 30 67 pair switches rejected
+earlier designs 12 8 pair switches rejected
 20 initial pair switches rejected
 10 6 [(0, 1), (1, 15), (2, 33), (3, 119), (4, 192), (5, 238), (6, 278), (7, 285), (8, 284), (9, 284), (10, 284)]
 graph substitution rejected
+$ python3 formal.py
 Designs.lean 111 axiom reports ['propext']
 Bound.lean 92 axiom reports ['Quot.sound', 'propext']
 Lean rejected a G19 pair switch
+$ bash fetch.sh && python3 check.py --source   (only the extra last lines)
+source: 94 target matrices and their numbers agree
+source: the 8 designs at 12 blocks agree
+source: the 67 archived designs at 30 blocks OK
+source: 7 rows still marked No design
+$ python3 mutation.py --source   (only the extra line)
+earlier designs 30 67 pair switches rejected

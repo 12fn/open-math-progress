@@ -10,7 +10,7 @@ Checked 22 December 2026.
 
 ## What we add
 
-Designs for the 13 unsettled classes and for seven empty rows of the table, a second class (G2) at 12 treatments, simple designs for 28 classes whose archived designs repeat blocks, and the complete lists above. We do not claim to be the first to find any particular design.
+Designs for the 13 classes that the online catalogue listed as unsettled on 22 December 2026 and for seven empty rows of its design table, a second class (G2) at 12 treatments, simple designs for 28 classes whose archived designs repeat blocks, and the complete lists above. We do not claim to be the first to find any particular design.
 
 ## Where we looked
 

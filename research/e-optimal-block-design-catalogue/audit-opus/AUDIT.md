@@ -25,9 +25,9 @@
 
 **R1. The list of gaps reads as complete, and it is not.** The design table has 22 rows with zero designs. This work fills 7. The 15 others (v-q-k-b) are 14-2-7-18, 14-5-7-32, 14-7-5-14, 14-7-7-24, 14-8-7-20, 14-9-5-70, 14-9-6-77, 14-9-7-16, 14-10-5-98, 14-10-6-35, 14-10-7-12, 14-11-5-126, 14-11-6-84, 14-11-7-34 and 15-12-6-20.
 
-In README.md, replace "The [design table](...) has the following further gaps, with spacing normalized." with:
+In README.md, replace "The [design table] (…) has the following further gaps, with spacing normalized." with:
 
-> The [design table](...) lists 22 rows with no design. This work treats the following seven, with spacing normalized. The other 15, at 14 and 15 treatments, are not addressed.
+> The [design table] (…) lists 22 rows with no design. This work treats the following seven, with spacing normalized. The other 15, at 14 and 15 treatments, are not addressed.
 
 **R2. Credit Morgan for the smaller-count exclusions and the 12-block list.** The catalogue already states or implies all four exclusions. It lists the E-optimal designs at 13 treatments/26 blocks, 14/14 and 14/6, none using G1, and it states the 14/32 exclusion in a note. Its 12-block file says "This list contains all E-optimal designs for (v,b,k) = (10,12,5) up to isomorphism of information matrices".
 
