@@ -1,0 +1,14 @@
+Conjecture 12: Right has 1, 2k and further cuts >= 2k
+  k = 1..6, four lists each, n <= 60: 1440 heaps agree
+The theorem: any Right list with 1 in it
+  all 1024 lists with further cuts from 2..11, n <= 30: 30720 heaps agree
+Wrong formulas must be refused. First heap where they fail:
+  Right 1,4, period 2 instead of 4     n = 3
+  Right 1,4, period 5 instead of 4     n = 5
+  Right 1,4, period 6 instead of 4     n = 5
+  Right 1,4, no downs at all           n = 5
+  Right 1,4, stars left out            n = 2
+Wrong hypotheses must be refused too:
+  Right 4 only (no cut 1)              n = 2
+  Left 1,2, Right 1,4                  n = 3
+ALL CHECKS PASS

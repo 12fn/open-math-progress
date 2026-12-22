@@ -1,0 +1,1 @@
+all 256 Right lists {1} u S, S in 2..9, n<=40: heaps 10240 mismatches 0

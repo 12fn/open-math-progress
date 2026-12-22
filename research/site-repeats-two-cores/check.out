@@ -1,0 +1,9 @@
+two cores, 6 sites, 939 rows: 156 graphs, 1560 thresholds agree
+two cores, 8 sites, 2179 rows: 20 graphs, 340 thresholds agree
+two cores, 10 sites, 6204 rows: 4 graphs, 104 thresholds agree
+3 cores, 9 sites: 50 yes and 16 no instances agree
+4 cores, 12 sites: 8 yes and 2 no instances agree
+3-Partition with 6 numbers, 2 cores: 12 yes and 12 no instances agree
+3-Partition with 9 numbers, 3 cores: 12 yes and 12 no instances agree
+equal columns together: 300 random alignments and trees agree
+Max Cut to Minimum Bisection: all 49 graphs with 3, 4 or 5 vertices agree

@@ -1,0 +1,11 @@
+Example 1: Figure 1 of Baar and coauthors, tree ((a,b),(c,d))
+  cores (1, 2, 5) (3, 4) loads 5 5
+  cores (1, 3) (2, 4, 5) loads 6 6
+  cores (1, 2) (3, 4, 5) loads 5 8
+  one core for everything: 10
+  smallest possible largest load for two cores: 5
+Example 2: six sites, two triangles 123 and 456 joined by the edge 34
+  rows 17
+  cores (1, 2, 3) (4, 5, 6) crossing edges 1 loads 38 38
+  cores (1, 2, 4) (3, 5, 6) crossing edges 5 loads 40 40
+  smallest possible largest load for two cores: 38

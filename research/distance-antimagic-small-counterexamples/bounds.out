@@ -1,0 +1,5 @@
+span of n elements > n(n+1)/2 - 1 for n = 33..20000, and > n(n+3)/2 - 1 for n = 38..20000
+n = 33: span at least 562 against 560 available; without the ends 557
+n = 32: span at least 523 against 527 available, so the hand proof stops at 33
+n = 32 with the computed spans of 2 to 9 elements: ends save 530 and the span is at least 529
+the counting of the kogaion project, with the best number of steps: 37 <= n <= 1000; steps at the start [9, 10, 11]

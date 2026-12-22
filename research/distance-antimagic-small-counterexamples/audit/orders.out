@@ -1,0 +1,10 @@
+order 2: extensions 2, all-labelled weight/LC == 2^1, classes 2, class weights ok, twin-free tested 1, antimagic 1, fallbacks 0
+order 3: extensions 5, all-labelled weight/LC == 2^3, classes 4, class weights ok, twin-free tested 2, antimagic 2, fallbacks 0
+order 4: extensions 16, all-labelled weight/LC == 2^6, classes 11, class weights ok, twin-free tested 5, antimagic 5, fallbacks 0
+order 5: extensions 70, all-labelled weight/LC == 2^10, classes 34, class weights ok, twin-free tested 16, antimagic 16, fallbacks 0
+order 6: extensions 348, all-labelled weight/LC == 2^15, classes 156, class weights ok, twin-free tested 78, antimagic 78, fallbacks 0
+order 7: extensions 2690, all-labelled weight/LC == 2^21, classes 1044, class weights ok, twin-free tested 588, antimagic 588, fallbacks 0
+order 8: extensions 29755, all-labelled weight/LC == 2^28, classes 12346, class weights ok, twin-free tested 8047, antimagic 8047, fallbacks 0
+order 9: extensions 605107, all-labelled weight/LC == 2^36, classes 274668, class weights ok, twin-free tested 205914, antimagic 205914, fallbacks 0
+order 10: extensions 23650063, all-labelled weight/LC == 2^45, classes 12005168, class weights ok, twin-free tested 10014882, antimagic 10014882, fallbacks 0
+order 11: extensions 1859461835, all-labelled weight/LC == 2^55, twin-free labelled count 34179798520396032 (remainder 0), twin-free tested 1669395273, antimagic 1669395273, fallbacks 0

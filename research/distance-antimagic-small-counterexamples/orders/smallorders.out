@@ -1,0 +1,10 @@
+n=1 graphs=1 distinct-open-neighbourhoods=1 (connected 1) distance-antimagic=1 exact-search-needed=0
+n=2 graphs=2 distinct-open-neighbourhoods=1 (connected 1) distance-antimagic=1 exact-search-needed=0
+n=3 graphs=4 distinct-open-neighbourhoods=2 (connected 1) distance-antimagic=2 exact-search-needed=0
+n=4 graphs=11 distinct-open-neighbourhoods=5 (connected 3) distance-antimagic=5 exact-search-needed=0
+n=5 graphs=34 distinct-open-neighbourhoods=16 (connected 11) distance-antimagic=16 exact-search-needed=0
+n=6 graphs=156 distinct-open-neighbourhoods=78 (connected 61) distance-antimagic=78 exact-search-needed=0
+n=7 graphs=1044 distinct-open-neighbourhoods=588 (connected 507) distance-antimagic=588 exact-search-needed=0
+n=8 graphs=12346 distinct-open-neighbourhoods=8047 (connected 7442) distance-antimagic=8047 exact-search-needed=0
+n=9 graphs=274668 distinct-open-neighbourhoods=205914 (connected 197772) distance-antimagic=205914 exact-search-needed=0
+n=10 graphs=12005168 distinct-open-neighbourhoods=10014882 (connected 9808209) distance-antimagic=10014882 exact-search-needed=0

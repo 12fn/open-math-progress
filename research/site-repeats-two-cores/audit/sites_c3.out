@@ -1,0 +1,2 @@
+c=3 instances {False: 12, True: 28}
+top root not counted, threshold shifted by h: ok

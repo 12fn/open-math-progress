@@ -1,0 +1,8 @@
+example: P(X>=1) = 3/4 + r/12, P(X>=2) = 1/4 - w/12, mean 1 + (r-w)/12
+Table 2 of the source: 7 rows agree
+Theorem 1: 22680 comparisons of all tails, R, W <= 5, n <= R+W+2
+Theorem 2 and the bounds of the second proof: 9500 cases
+Conjecture 5.3 and (28): 1375 cases, R, W <= 6
+four draws, red kept out, white put back: 4 red + 1 white give 33803/30000 white draws
+c(n,n,n) for n = 2, 10, 100, 300: 0.916667 0.874061 0.866518 0.865981, limit 0.865713
+ALL CHECKS PASS

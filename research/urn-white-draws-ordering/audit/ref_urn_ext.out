@@ -1,0 +1,1 @@
+cases 15325 all pass; largest a seen 36395914772479111547/23707197107306496000 (so a<=1 itself can fail; w*a<=1 is the right bound)

@@ -1,0 +1,5 @@
+complements, split graphs and paths: all statements on neighbourhoods hold for n = 3..10
+closed version of L_13: order 104 edges 4264
+regular construction, k = 8 m = 20 : order 396 degree 23 connected, closed neighbourhoods different; complement too
+regular construction, k = 8 m = 40 : order 736 degree 43 connected, closed neighbourhoods different; complement too
+regular construction, k = 10 m = 40 : order 910 degree 43 connected, closed neighbourhoods different; complement too

@@ -1,0 +1,3 @@
+P(S_k < T_(n-k+1)) = P(X >= k): 1620 exact cases, R, W <= 3, n <= R+W+1
+coupling: 20000 random pairs of urns, 201038 draws, white counts always ordered, different after 130736 draws
+ALL CHECKS PASS

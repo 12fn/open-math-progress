@@ -1,0 +1,10 @@
+k=2 span 1, so largest label >= 2 ; subdivided K_2 has 3 vertices; set: 1 2
+k=3 span 2, so largest label >= 3 ; subdivided K_3 has 6 vertices; set: 1 2 3
+k=4 span 4, so largest label >= 5 ; subdivided K_4 has 10 vertices; set: 1 2 3 5
+k=5 span 7, so largest label >= 8 ; subdivided K_5 has 15 vertices; set: 1 2 3 5 8
+k=6 span 12, so largest label >= 13 ; subdivided K_6 has 21 vertices; set: 1 2 3 5 8 13
+k=7 span 18, so largest label >= 19 ; subdivided K_7 has 28 vertices; set: 1 2 3 5 9 14 19
+k=8 span 24, so largest label >= 25 ; subdivided K_8 has 36 vertices; set: 1 2 3 5 9 15 20 25
+k=9 span 34, so largest label >= 35 ; subdivided K_9 has 45 vertices; set: 1 2 3 5 9 16 25 30 35
+k=10 span 45, so largest label >= 46 ; subdivided K_10 has 55 vertices; set: 1 2 8 11 14 22 27 42 44 46
+k=11 span 57, so largest label >= 58 ; subdivided K_11 has 66 vertices; set: 1 2 6 10 18 32 34 45 52 55 58
