@@ -1,0 +1,20 @@
+# What the Lean proofs certify
+
+References are to [Ince, Entropy 19 (2017), 318](https://www.mdpi.com/1099-4300/19/7/318), equations (29)–(31), (42), Table 3, and the discussion of separate lattices. Use the prebuilt Lean 4.33.1 Mathlib environment described in [the README](../README.md). Each main theorem prints its axiom dependencies.
+
+## Signed.lean
+
+* A table is a real function on eight cells indexed by $`4s+2a+b`$. Each flip vector exchanges the two possible values of just one coordinate. Summing along these pairs gives the three two-way marginals. A second summation gives each one-variable marginal. The sample law is named **p**.
+* **Law** means a nonnegative table of total one. **Same q p** imposes all three pair constraints in (31), with each pair tested at each compatible cell. **Fit p r** requires feasibility of the fit and strictly larger entropy than every distinct feasible law. Lean uses real natural log with $`0\log0=0`$. Changing log base multiplies entropy and each reported lattice value by the same positive constant.
+* **cross** proves the common cross-entropy identity for this particular law by grouping equal masses. All feasible tables have the same total on each of the four groups. **tangent** proves the strict supporting-line inequality, including a zero competing entry. Summation in **fit** gives strict global optimality. This specializes the argument in [the proof](../proof.md) without assuming the parity lemma.
+* **a, b, jnt, c** are the ratios $`X,Y,J,C`$ in [the proof](../proof.md), using $`C=XY/J`$ from (29). Thus log signs are tests against one on positive ratios. **selected true** tests greater than one, **selected false** less than one. **common** sums the fitted mass times the log co-information ratio where all four tests pass. **alone** sums the same triple weights times the single-source log ratio with its own test. Since the latter depends only on $`s,b`$, this equals summing with the $`SB`$ marginal. Single-source redundancy uses pointwise self-redundancy. The fit preserves this marginal.
+* **common false** and **alone false** are signed negative sums. **negative** negates each to compare magnitudes. **cp, cm, bp, bm** prove the four exact log expressions. **positive** and **negative** compare powers through monotonicity of log. **counterexample** combines both strict failures with full support and the strict fit. **local_failure** checks the strict violation of the smaller-source bound in (42) at cell 2.
+* Only one lower edge is needed. There is no formal construction of an entire PID lattice. The $`A`$ and $`AB`$ nodes are omitted. The ratio for the joint observation enters the sign tests, the overlap and the local comparison. The interpretation of the proposed split as unnormalized full expectations, and the reduction of monotonicity to this necessary inequality, are stated explicitly in [the proof](../proof.md).
+
+## Open.lean
+
+**strictTests** rules out ties at the sample. **regular, stable, gate, cont_alone, cont_common** imply continuity there of both comparisons as functions of the candidate table. **near** gives interior membership. **MaxFit q r** allows any feasible entropy maximizer. **exists_max** obtains one by compactness.
+
+The auxiliary set **bad** consists of pairs of laws $`(q,r)`$ with the same marginals, $`H(r)\ge H(q)`$ and $`r`$ outside the interior where both violations hold. Its first projection is closed by compactness. It misses **p** by strict optimality and **near**. Every maximizer relative to $`q`$ has entropy at least that of $`q`$. Hence **open_failure** says that throughout a neighborhood of **p**, for each observed law a maximum exists and every maximizer is positive and has both violations. Intersecting with the open positive orthant retains **p**.
+
+All of [the extension](../alternative-fit.md) and the paper proofs of the binary necessary condition, the general finite-alphabet jump criterion and the divergence theorem go beyond the Lean files. The earlier Table 7 example, decimal enclosures and residual signed excess are checked separately in Python.
