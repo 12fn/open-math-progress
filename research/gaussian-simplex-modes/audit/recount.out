@@ -1,0 +1,2 @@
+q 6 B 60 starts 6000 crit 63 [6, 15, 20, 15, 6, 1] expect 63
+q 6 B 60 starts 12000 crit 63 [6, 15, 20, 15, 6, 1] expect 63

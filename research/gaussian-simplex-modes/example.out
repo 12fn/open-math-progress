@@ -1,0 +1,29 @@
+width 0.375293, B = 71/20
+peak in the middle   height 1.0488
+peak near corner 1   height 1.1127   lowest point on the straight way from the middle 1.0486
+peak near corner 2   height 1.1082   lowest point on the straight way from the middle 1.0478
+peak near corner 3   height 1.1037   lowest point on the straight way from the middle 1.0470
+peak near corner 4   height 1.0993   lowest point on the straight way from the middle 1.0461
+
+width  B       peaks found by climbing  peaks by the scalar test
+0.5    2.0000  1 1
+0.395  3.2046  2 2
+0.3945 3.2127  3 3
+0.393  3.2373  4 4
+0.39   3.2873  5 5
+0.38   3.4626  5 5
+0.375  3.5556  5 5
+0.372  3.6131  5 5
+0.37   3.6523  4 4
+0.36   3.8580  4 4
+0.3    5.5556  4 4
+0.2    12.5000 4 4
+
+Values of B where the number of peaks changes, and the width
+D1  3.1988049  0.395359
+D2  3.2121769  0.394535
+D3  3.2254204  0.393724
+D4  3.2385472  0.392925
+U   3.6301810  0.371126
+C   3.6040972  (no change here)
+Equal weights: five peaks for B between 3.2187411 and 4.0000000, widths between 0.353553 and 0.394132

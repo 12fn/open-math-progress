@@ -1,0 +1,22 @@
+ydot from log y-y OK
+p OK
+zdot OK
+pdot OK
+(1+t)Tdot OK
+Hdot OK
+S slope OK
+comparison derivative OK
+N(M)= 4*t**3/27
+-N(Z)= t**9/729 + t**7/81 + t**6/27 + 4*t**4/9 + 11*t**3/27
+NZ OK
+M chord OK
+mean OK
+m4 OK
+m3 OK
+cert= t**11/243 + 20*t**9/243 + t**8/9 + 41*t**7/81 + 13*t**6/9 + 44*t**5/27 + 4*t**4 + 10*t**3/3
+cert OK
+tied series [2/3, -4/9, 44/135, -104/405, 40/189]
+untied2 OK
+untied3 OK
+untied4 OK
+quartic floor 43/270
