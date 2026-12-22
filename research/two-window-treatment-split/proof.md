@@ -10,7 +10,7 @@
 | [5](#5-three-remarks) | convexity, Lemma 2.5, trivial ties |
 | [6](#6-the-second-clause-fails) | Theorems A+ and A, two certified examples: the second clause fails |
 | [7](#7-what-is-true) | Propositions B, C and D: what is true |
-| [8](#8-why-very-unequal-ratios) | why the examples need very unequal ratios |
+| [8](#8-why-unequal-ratios-help) | a limit in which equal ratios give no example |
 
 ## 0. Setting and results
 
@@ -108,7 +108,7 @@ By induction and order preservation, the true state of **every** on/off schedule
 
 After the last window $`S`$ follows the scalar equation $`S'=rS(1-S)`$, whose flow is strictly increasing. The strict comparison at one day after the start of the last window therefore holds at every $`T`$ at or after the end of that window. With 1.4 and 1.5 this proves that every minimizer uses the full budget, is not on/off and is in case (ii). The total $`3m`$ is a multiple of 3, so exactly one fractional amount is impossible, and there are at least two. $`\square`$
 
-**2.5 Nearby coefficients.** For fixed $`N`$, $`m`$ and window length there are finitely many on/off points. The strict inequalities and the condition in 1.3 involve finitely many continuous functions and a compact set. The conclusion therefore holds on an open set of $`(r,\gamma,\alpha,\beta,K,n(0),p)`$, including unequal $`r_1\ne r_2`$, $`\gamma_1\ne\gamma_2`$ and $`p_1\neq p_2`$, a start that is not an equilibrium, and ratios $`\alpha_i/\beta_i\ne3`$. The same argument applies to Theorem 2.
+**2.5 Nearby coefficients.** For fixed $`N`$, $`m`$ and window length there are finitely many on/off points. The strict inequalities and the condition in 1.3 involve finitely many continuous functions and a compact set. For each fixed $`T`$ the conclusion therefore holds on an open set of $`(r,\gamma,\alpha,\beta,K,n(0),p)`$, including unequal $`r_1\ne r_2`$, $`\gamma_1\ne\gamma_2`$ and $`p_1\neq p_2`$, a start that is not an equilibrium, and ratios $`\alpha_i/\beta_i\ne3`$. The same argument applies to Theorem 2.
 
 ## 3. Proof of Theorem 2
 
@@ -382,6 +382,16 @@ So in all three cases every minimizer is interior and critical. A separate progr
 
 The growth, exchange and $`\alpha`$ values lie in Table 1. The cap and the start rule are the source's. The source also uses weights $`(0,1)`$, but there it samples $`.1\le\alpha_1\le1`$ and $`20<\alpha_1/\alpha_2<100`$, while here $`\alpha_1=.003`$ and $`\alpha_1/\alpha_2=.06`$. The ratios $`\alpha_i/\beta_i`$ are about $`.027`$ and $`167`$, not 3. Two windows with $`T=2`$ is not the source's schedule of 30 windows.
 
+**Ratio 3 for both types.** Take $`N=2`$, $`D_{\max}=D_{\rm tot}=3`$, the same windows, $`T=31`$, $`K=1`$, $`p=(0,1)`$, and
+
+```math
+r=(.15,.34),\quad \gamma=(.0004,.012),\quad \alpha=(.3,.99),\quad \beta=(.1,.33),\quad n(0)=\big(\tfrac{30}{31},\tfrac1{31}\big).
+```
+
+The start is the steady state, and all rates lie in the ranges of Table 1. Interval arithmetic gives $`e(1.274,1.417)\le.0216200`$ and $`e>.0217500`$ on all three edges. So every minimizer is interior and critical. In floating point the minimum is at about $`(1.27393,1.41744)`$ with $`e\approx.02161996`$, and the least value on the edges is about $`.0218492`$. A referee's separate interval program, with another method, gives $`.0216208`$ and $`.0217000`$. Here $`\alpha_1/\alpha_2\approx.30`$, outside the source's range $`20`$ to $`100`$ for these weights.
+
+With weights $`(1,1)`$ that program certifies one more case with ratio 3 for both types: $`r=(.77,.058)`$, $`\gamma=(.00001,.000017)`$, $`\alpha=(4.5,.03)`$, $`T=31`$ and the steady-state start. It gives $`e(1.223,1.154)\le.8958066`$ and $`e>.8990`$ on the edges. These rates are outside Table 1. A floating-point search inside Table 1 found no such case for weights $`(1,1)`$.
+
 ### 6.6 How the interval program works
 
 [`edge_enclosure.cpp`](audit-opus-2/edge_enclosure.cpp) uses the variables $`\ln n_1`$ and $`\ln n_2`$. It steps through each window and each gap with a Taylor polynomial of order 10. The remainder is bounded over a box that is first checked to contain the solution. Every operation is rounded outward, and the exponential function is the program's own. Each edge of the triangle $`A`$ is cut into cells. On a cell the program encloses the value at the midpoint and the derivative along the edge over the whole cell. This bounds $`e`$ from below on the cell. The result is rigorous if the program and the compiler are correct. It needs IEEE double precision with rounding to nearest, compiled without fast-math and with `-ffp-contract=off`.
@@ -390,9 +400,9 @@ One more AI session read this program line by line and found no error. Another s
 
 ### 6.7 What this does and does not say about Remark 2.8
 
-Both clauses fail, read as statements about the model of section 2 of the source for all coefficients. That section assumes $`0\le D_i\le D_{\max}`$, $`\Sigma\le D_{\rm tot}<ND_{\max}`$ and, in Theorem 2.7, that $`D_{\rm tot}/D_{\max}`$ is a natural number. It has no assumption on $`\alpha_i/\beta_i`$. The value 3 for both types is fixed in section 3 for the simulations. Theorem 1 refutes the first clause with this value. **The second clause restricted to $`\alpha_i/\beta_i=3`$ for both types, or to equal ratios, is not refuted here.**
+Both clauses fail, read as statements about the model of section 2 of the source for all coefficients. That section assumes $`0\le D_i\le D_{\max}`$, $`\Sigma\le D_{\rm tot}<ND_{\max}`$ and, in Theorem 2.7, that $`D_{\rm tot}/D_{\max}`$ is a natural number. It has no assumption on $`\alpha_i/\beta_i`$. The value 3 for both types is fixed in section 3 for the simulations. Theorem 1 refutes the first clause with this value. The last examples in section 6.5 refute the second clause with this value too, for two windows. **The second clause for the source's schedule of 30 windows with ratio 3 is not refuted here.**
 
-At the minimizers of this section some other statements of the source fail too: Remark 2.6, that a minimizer lies on the boundary of $`A`$, and the strict negativity of the first derivatives used in the proof of Theorem 2.7. The displayed conclusions of Theorem 2.7 remain true there.
+At the minimizers of this section some other statements of the source fail too: Remark 2.6, that a minimizer lies on the boundary of $`A`$, and the strict negativity of the first derivatives used in the proof of Theorem 2.7. The displayed conclusions of Theorem 2.7 remain true there. They can fail at other minimizers. Take $`N=2`$, $`D_{\max}=D_{\rm tot}=3`$, windows of $`\tfrac1{50}`$ day, $`T=31`$, $`K=1`$, $`p=(1,1)`$, $`r=(.06,.26)`$, $`\gamma=(.0001,.006)`$, $`\alpha=(.9,.003)`$, $`\beta=\alpha/3`$ and the steady-state start. In floating point the minimizer is $`(0,.8972)`$, with derivatives $`(.0135,0)`$. The gap after the first derivative is strict, but the minimizer is not on/off.
 
 ## 7. What is true
 
@@ -426,7 +436,7 @@ Here $`A`$ and $`B`$ are the averages of the path's $`\alpha`$ over the two wind
 
 There is no conflict with Proposition C. Here $`\beta`$ is fixed first, and then $`\alpha_1-\alpha_2`$ is small. There it is the other way round.
 
-## 8. Why very unequal ratios
+## 8. Why unequal ratios help
 
 This is an argument in a limit, not a theorem for the full model. Take $`\gamma=0`$, $`r_1=0`$, weights $`(0,1)`$, very short windows and very few cells of type 2. In one amount $`x=D_i`$, the derivative of $`\ln n_2(T)`$ is then
 
@@ -434,4 +444,4 @@ This is an argument in a limit, not a theorem for the full model. Take $`\gamma=
 -(\alpha_2+2\beta_2x)+c'e^{-L_1(x)}(\alpha_1+2\beta_1x),\qquad c'\ge0 .
 ```
 
-If $`\alpha_1/\beta_1\ge\alpha_2/\beta_2`$, then $`(\alpha_1+2\beta_1x)/(\alpha_2+2\beta_2x)`$ does not increase in $`x`$, and $`e^{-L_1(x)}`$ strictly decreases. So the sign can change only once, from + to −, and an interior minimum in $`x`$ is impossible. In particular, equal ratios give no interior minimum in this limit. An early search of ours used the ratio 3 for both types and found no such minimum. Whether the second clause holds in the full model for equal ratios is open.
+If $`\alpha_1/\beta_1\ge\alpha_2/\beta_2`$, then $`(\alpha_1+2\beta_1x)/(\alpha_2+2\beta_2x)`$ does not increase in $`x`$, and $`e^{-L_1(x)}`$ strictly decreases. So the sign can change only once, from + to −, and an interior minimum in $`x`$ is impossible. In particular, equal ratios give no interior minimum in this limit. Any $`\alpha_1/\beta_1<\alpha_2/\beta_2`$ is allowed by this argument, so the ratios need not be far apart. Outside the limit equal ratios do not exclude an interior minimum: section 6.5 has an example with ratio 3 for both types.

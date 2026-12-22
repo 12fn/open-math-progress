@@ -110,6 +110,7 @@ def check(rows, N, m):
     require(upper < lower, f'N={N}: no strict gap')
     shown = -(-upper.numerator*UNIT//upper.denominator)          # rounded up to 10^-7
     require(upper*UNIT < shown and lower*UNIT == int(lower*UNIT), 'printed bounds')
+    require((shown, int(lower*UNIT)) == {2: (4562476, 5056340), 30: (19640, 22683)}[N], 'stated bounds')
     print(f'N={N}, m={m}: even schedule < {shown/UNIT:.7f}; '
           f'every on/off schedule >= {int(lower*UNIT)/UNIT:.7f}. OK')
 

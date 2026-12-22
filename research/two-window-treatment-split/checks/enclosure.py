@@ -2,7 +2,7 @@
 
 ../audit-opus-2/edge_enclosure.cpp bounds the objective from above at one interior point and from below on the
 three edges of the feasible triangle. Every operation is rounded outward. This script
-  1. compiles it, reruns the four certified cases and compares the bounds with those stated on this page;
+  1. compiles it, reruns the five certified cases and compares the bounds with those stated on this page;
   2. runs it on eight altered problems, which it must refuse to certify;
   3. alters the program itself in eight places, and checks that the tests of step 1 notice.
 Needs a C++17 compiler (variable CXX, default g++) and the Python standard library.
@@ -24,6 +24,8 @@ SIDE = '4000 34000 100 10000 300 5000 11000 30 100 101 1 2'.split()
 CASES = [   # name, arguments, stated upper bound at the point, stated lower bound on the boundary, scale of the weights
     ('weights (1,1), T=31', MAIN, .8228776, .8350, 1),
     ('weights (0,1), T=2', SIDE+'500 1154 0 1 96700'.split(), .0095861, .0096790, 1),
+    ('weights (0,1), T=31, ratio 3 for both types',
+     '15000 34000 40 1200 30000 99000 10000 33000 30 31 1 31 1274 1417 0 1 217500'.split(), .0216200, .0217500, 1),
     ('weights (0.0001,1), T=2', SIDE+'500 1154 1 10000 967000000'.split(), .0096696, .0097321, 10000),
     ('weights (0.0002,1), T=2', SIDE+'538 1363 2 10000 975000000'.split(), .0097484, .0097849, 10000),
 ]

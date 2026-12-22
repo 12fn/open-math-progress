@@ -1,8 +1,8 @@
 # How should a limited dose be split over many days?
 
-> **Checking status (22 December 2026): AI-generated, read by AI referees only, no human review.** An AI agent wrote the first part (Theorems 1 and 2). A first AI referee (Anthropic Claude) checked it and added Theorem A and Propositions B to D. A second AI referee checked those, and found Theorem A+ and the example with equal weights. Another AI session then read the proof of Theorem A+ line by line, found it correct, and reproduced the example with its own program. It also checked the numbers of Theorem 1 with a separate simulation. All corrections the referees asked for have been applied, but the referees have not read the corrected text. **Lean checks only a small part**, see below.
+> **Checking status (22 December 2026): AI-generated, read by AI referees only, no human review.** An AI agent wrote the first part (Theorems 1 and 2). A first AI referee (Anthropic Claude) checked it and added Theorem A and Propositions B to D. A second AI referee checked those, and found Theorem A+ and the example with equal weights. Another AI session then read the proof of Theorem A+ line by line, found it correct, and reproduced the example with its own program. It also checked the numbers of Theorem 1 with a separate simulation. **Re-checked on our other machine by a further AI session** (also Claude): it derived every step again and confirmed all theorems and certified numbers with its own interval program. It also found that this page had been wrong about its scope: the second statement fails for equal ratios $`\alpha/\beta`$ too, which we had called open. The page now has its example, whose values we repeated with one more program. That session had no network, so it did not check the source paper or the prior work. All corrections have been applied. **Lean checks only a small part**, see below.
 
-**In a 2022 model of radiation treatment, Meaney, Kohandel and Novruzi conjectured that the best schedule is always "on/off": each day gets the full daily dose or nothing. They also conjectured that the best schedule is never a critical point of the objective. Both statements fail for some values of the model's parameters.** The first fails inside the setup of the paper's own simulations. The second fails for every choice of weights and every number of days, but our examples need two cell types that react very differently to dose size.
+**In a 2022 model of radiation treatment, Meaney, Kohandel and Novruzi conjectured that the best schedule is always "on/off": each day gets the full daily dose or nothing. They also conjectured that the best schedule is never a critical point of the objective. Both statements fail for some values of the model's parameters.** The first fails inside the setup of the paper's own simulations. For the second, there are such values for every choice of weights and every number of days. It also fails for two days with the paper's ratio 3 for both cell types and rates in the paper's ranges, with weights (0, 1).
 
 This is a statement about a mathematical model. It is **not** advice about treating patients.
 
@@ -12,7 +12,7 @@ This is a statement about a mathematical model. It is **not** advice about treat
 
 A tumour contains two types of cells. They compete for the same space, they grow, and cells can change from one type to the other. Radiation kills both types, but not equally well. There is one treatment window per day, a maximum dose per day, and a maximum dose in total. How should the total be divided over the days, so that few cells are left at the end?
 
-The paper proves that one of two things holds for a best schedule:
+Theorem 2.7 of the paper says that one of two things holds for a best schedule:
 
 * **(i)** it is on/off: some days get the daily maximum, the others get nothing; or
 * **(ii)** a certain tie occurs between the effects of a little more dose on different days.
@@ -32,9 +32,9 @@ In all the paper's numerical experiments the best schedule was of type (i). The 
 
 ## Limits, first
 
-* **The counterexamples to the second statement need very unequal cell types.** Each type has a ratio $`\alpha/\beta`$ that says how strongly it reacts to dose size. In our example the two ratios are 0.01 and 1000. The paper's simulations use 3 for both types. **For equal ratios the second statement stays open.**
+* **The counterexamples to the second statement are not the paper's own runs.** Each type has a ratio $`\alpha/\beta`$ that says how strongly it reacts to dose size. The paper's simulations use 3 for both types. With this ratio and rates in the paper's ranges we have a certified example only for two windows and weights (0, 1). For weights (1, 1) our examples need either unequal ratios or rates outside those ranges. For 30 windows with total 60 we have none.
 * When both weights are positive, Lemma 2.5 of the paper also fails at these minimizers.
-* That example has 2 windows and ends at day 31. It is not the paper's schedule of 30 windows.
+* All certified examples against the second statement have 2 windows. This is not the paper's schedule of 30 windows.
 * The authors' reported runs are not disputed. For one set of parameters read from their figures, our own search also ended at an on/off schedule.
 * We do not know the exact best schedule for 30 windows in Theorem 1, only that it is not on/off.
 
@@ -87,6 +87,14 @@ r=(0.04,\,0.34),\quad \gamma=(0.0001,\,0.01),\quad \alpha=(0.003,\,0.5),\quad \b
 
 and the steady-state start (100/101, 1/101). At the doses (1.05, 1.41) the objective is at most **0.8228776**. On the whole boundary of the feasible set it is above **0.8350**. So every best schedule uses less than the total, on both days. In floating point it is close to (1.034, 1.434).
 
+**A certified example with the paper's ratio 3 for both types.** Weights (0, 1), two windows of 1/50 day, cap and total 3, $`T=31`$, $`K=1`$,
+
+```math
+r=(0.15,\,0.34),\quad \gamma=(0.0004,\,0.012),\quad \alpha=(0.3,\,0.99),\quad \beta=\alpha/3,
+```
+
+and the steady-state start (30/31, 1/31). All rates lie in the ranges of Table 1. At the doses (1.274, 1.417) the objective is at most **0.0216200**, and on the whole boundary it is above **0.0217500**. So the second clause fails there too. The difference is small, about 1% in floating point.
+
 **When $`T`$ is the end of the last window**, Theorem A+ does not apply. Theorem A in [proof.md](proof.md#64-theorem-a-when-t-is-the-end-of-the-last-window) covers this case, but only for weights near (0, 1).
 
 ### 3. What is true
@@ -94,6 +102,8 @@ and the steady-state start (100/101, 1/101). At the doses (1.05, 1.41) the objec
 * **Proposition B.** Let all $`r_i,\gamma_i,\alpha_i>0`$, $`\beta_i\ge0`$, $`r_1`$ and $`r_2`$ at most $`\gamma_1+\gamma_2`$, $`n_i(0)>0`$ with $`n_1(0)+n_2(0)\le K`$, and $`n_i(0)\le\gamma_jK/r_i`$. Let $`T`$ be at or after the end of the last window. Then every derivative is strictly negative, for every schedule, and for nonnegative weights, not both 0, the second clause holds. With the paper's steady-state start the last condition on $`n(0)`$ follows from the one on the rates. The paper already asserts the strict inequality, but states no condition on the rates. This is a sufficient condition under which it is correct.
 * **Proposition C (a split is forced).** Let $`N=2`$, $`m=1`$, $`\gamma_1=\gamma_2>0`$, $`\alpha_i>0`$, $`\alpha_1\ne\alpha_2`$, a start $`(s,s)`$ with $`0<2s\le K`$, weights (1, 1), and $`T`$ at or after the end of the second window. If $`r_i`$ and $`\beta_i`$ are positive and small enough, no best schedule is on/off. It uses the full total and is not a critical point.
 * **Proposition D (on/off is forced).** Let both types have the same $`\alpha>0`$ and the same $`\beta>0`$, with positive switching rates, a positive start with $`n_1(0)+n_2(0)\le K`$, and nonnegative weights, not both 0. If $`r_1`$ and $`r_2`$ are positive and small enough, every best schedule is on/off with exactly $`m`$ full doses. This persists for nearby $`\alpha_i`$ and $`\beta_i`$.
+
+Theorem 2.7 of the paper needs a condition too, such as the one in Proposition B. Its proof uses that a little more dose always lowers the objective. Without this a best schedule can be in neither case: see [section 6.7](proof.md#67-what-this-does-and-does-not-say-about-remark-28) for an example in floating point.
 
 Two side results are in [section 5](proof.md#5-three-remarks) of the proofs. The objective is not convex in general, a point the paper leaves open. Lemma 2.5 of the paper needs an extra condition: with weights (0, 1) there are parameters for which the zero schedule minimizes the model's objective and both derivatives are positive.
 
@@ -108,7 +118,8 @@ Two side results are in [section 5](proof.md#5-three-remarks) of the proofs. The
 * **Theorems 1 and 2:** an AI agent, then the first AI referee, who rederived the one-day bounds, compared them with a separate program and found no error.
 * **Theorem A, Propositions B, C, D and the example with weights (0, 1):** the first referee, then the second referee.
 * **Theorem A+ and the example with weights (1, 1):** found by the second referee. A third AI session read the proof line by line, found it correct, and reproduced the example with its own program: 0.82287755 at (1.05, 1.41), and the minimum 0.82284352 at (1.03436, 1.43355), in floating point. The AI session that wrote this page read the proof again and wrote one more program, with the same result.
-* **The interval program** behind the certified numbers was written by the second referee. Its source was read by one more AI session.
+* **The examples with ratio 3 for both types** were found by a further AI referee. Two interval programs certify the one with weights (0, 1), and one program the one with weights (1, 1).
+* **The interval program** behind the certified numbers was written by the second referee. Its source was read by two more AI sessions. The last one confirmed all certified examples with its own interval program, with slightly weaker bounds.
 * **No human has read any of this.** A reader with little time should start with the one-day bounds in [proof.md](proof.md#2-proof-of-theorem-1), sections 1.3 and 2.1 to 2.3, and with the proof of Theorem A+ in section 6.1.
 
 ## What Lean proves and what it does not

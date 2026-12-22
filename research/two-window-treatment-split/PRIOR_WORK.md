@@ -34,7 +34,7 @@ That less treatment can be better, because killing one type makes room for the o
 * Optimal control of adaptive therapy: [Cunningham et al. 2018](https://doi.org/10.1016/j.jtbi.2018.09.022)† and [Gluzman, Scott and Vladimirsky 2020](https://doi.org/10.1098/rspb.2019.2454)†.
 * Radiation next to competing sensitive and resistant cells, in simulations: [Oh and Wilkie 2026](https://doi.org/10.1016/j.mbs.2026.109685) ([preprint](https://arxiv.org/abs/2511.15932), read in part).
 
-**What we did not find:** the statement for this model, that every best schedule can lie strictly inside the feasible set with part of the total unused, for every $`N`$, $`m`$ and choice of weights, and that this refutes the second clause. The extra ingredient is that one type reacts only to the square of a small dose, and the other to the dose itself.
+**What we did not find:** the statement for this model, that every best schedule can lie strictly inside the feasible set with part of the total unused, for every $`N`$, $`m`$ and choice of weights, and that this refutes the second clause. The extra ingredient in our proof is that one type reacts only to the square of a small dose, and the other to the dose itself.
 
 ## Proposition B
 

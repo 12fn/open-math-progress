@@ -2,19 +2,18 @@
 
 Nothing here is proved. Notation follows [proof.md](proof.md). The searches use floating point.
 
-## 1. The second clause for equal ratios
+## 1. The second clause for the paper's own schedule
 
-**Question.** Let $`\alpha_1/\beta_1=\alpha_2/\beta_2`$, for example 3 as in the paper's simulations. Can a minimizer be a critical point of the objective?
+**Question.** Take 30 windows, cap 3, total 60, $`T=31`$, the steady-state start and ratio 3 for both types. Can a minimizer be a critical point of the objective?
 
 **Known.**
 
-* No, under the conditions of Proposition B. With the paper's steady-state start these are $`r_1,r_2\le\gamma_1+\gamma_2`$. So only the case where some growth rate is larger is open.
-* The counterexamples in section 6 of the proofs have ratios far apart, and in a certain limit equal ratios exclude them (section 8).
+* No, under the conditions of Proposition B. With this start these are $`r_1,r_2\le\gamma_1+\gamma_2`$.
+* Yes for two windows, cap and total 3, and weights (0, 1), with all rates in the ranges of Table 1 (section 6.5 of the proofs). For weights (1, 1) we have such an example only with rates outside Table 1.
 
-**Evidence.** Weak. We drew 200,000 random coefficient sets with ratio 3, weights (0, 1) and two windows. The best grid point left part of the total unused in 16,405 of them, but never with both amounts positive. A critical point inside the feasible set needs both positive. The searched range is narrow.
+**Evidence.** None found. In a referee's floating-point search with 30 windows, 120 random coefficient sets gave no best schedule with all amounts between the limits.
 
-    cc -O2 -o explore checks/explore.c -lm
-    ./explore stem 200000 1
+**An earlier version** asked whether equal ratios exclude a critical minimizer. They do not. Our search (`./explore stem 200000 1`) missed this because it fixed $`T=2`$ and $`\alpha_1\ge\alpha_2`$.
 
 ## 2. No time after the last window
 
@@ -26,7 +25,7 @@ Theorem A+ needs $`T`$ strictly after the last window, since the free space must
 
 **Question.** For every $`N\ge2`$ and $`1\le m<N`$, is there an example as in Theorem A+ that starts in the steady state of the untreated exchange, as the paper assumes in its simulations?
 
-For $`N=2`$, $`m=1`$ the certified examples do. The construction for general $`N`$ does not start there.
+For $`N=2`$, $`m=1`$ the certified examples do. For weights at or near (0, 1) the answer is yes for every $`N`$ and $`m`$, also when $`T`$ is the end of the last window: in the proof of Theorem A take $`\mu=K-\nu`$, and at the end $`\gamma=\eta\,(\nu,K-\nu)`$ with small $`\eta>0`$. Then $`n(0)=(K-\nu,\nu)`$ is the steady state. For other weights the construction for general $`N`$ does not start there.
 
 ## 4. Splits for ratio 3 and every number of windows
 
