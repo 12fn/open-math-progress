@@ -1,0 +1,2 @@
+'Local.five' depends on axioms: [propext, Quot.sound]
+'Local.finish' depends on axioms: [propext, Quot.sound]

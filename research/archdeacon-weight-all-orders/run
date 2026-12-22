@@ -1,0 +1,4 @@
+#!/bin/bash
+export TMPDIR=$PWD OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+ulimit -f 4800
+exec systemd-run --user --scope -q -p MemoryMax=8G taskset -c 0-3 "$@"

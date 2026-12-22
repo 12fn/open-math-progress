@@ -1,0 +1,3 @@
+#!/bin/bash
+export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+exec ./run lean -j 3 "$@"

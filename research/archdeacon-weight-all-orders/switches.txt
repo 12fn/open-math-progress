@@ -1,0 +1,5 @@
+5 1296 systems, all roots, one sampled rule and edge assignment per root OK
+6 10 systems, all roots, one sampled rule and edge assignment per root OK
+7 10 systems, all roots, one sampled rule and edge assignment per root OK
+8 10 systems, all roots, one sampled rule and edge assignment per root OK
+9 10 systems, all roots, one sampled rule and edge assignment per root OK
