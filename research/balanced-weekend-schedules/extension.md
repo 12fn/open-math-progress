@@ -3,7 +3,7 @@
 > **Status (22 December 2026):** AI-generated, no human review. The parts have different histories.
 >
 > * **Eight teams (Section 3), the lookahead bound (Section 2) and the remark on other norms (Section 5)** were found by the AI referee. A second AI agent, also Anthropic Claude, proved the lookahead bound again and confirmed the value for eight teams with a separately written program.
-> * **Ten teams (Section 3).** The referee had a schedule with total deviation 36 and excluded 26 and less. The second agent excluded 28 to 34 with one program. No separate program has confirmed that last step.
+> * **Ten teams (Section 3).** The referee had a schedule with total deviation 36 and excluded 26 and less. The second agent excluded 28 to 34 with one program. Another AI referee confirmed this with a separately written program, which also ran the search with budget 36 to the end and found the minimum 36.
 > * **No cap of one slot, and the schedules for 12, 14 and 16 teams (Section 4)** are by the second agent. One more AI session read the proof of the first statement and found no error. A constraint solver agrees for 8, 10, 12 and 14 teams.
 
 Notation is that of [proof.md](proof.md): $`n=2q`$ teams, $`m=n-1`$ slots per half, $`a`$ and $`b`$ for the local slots of the two games of a pair, $`D`$ for the sum of all $`|a-b|`$, and $`x_t,y_t`$ for the normalized signs of Section 2 there.
@@ -18,7 +18,7 @@ Notation is that of [proof.md](proof.md): $`n=2q`$ teams, $`m=n-1`$ slots per ha
 | 14 | 48 | 120 | not known | 140 |
 | 16 | 64 | 152 | not known | 192 |
 
-The minima for 8 and 10 teams rest on exhaustive computer search. The schedules that reach them are [S8_D20.txt](checks/certificates/S8_D20.txt) and [S10_D36.txt](checks/certificates/S10_D36.txt). Both were found by the referee. The entries 70, 120 and 152 come from the schedules of Section 4, which the solver returned without being asked for a small total, so they can probably be improved. The last column for 14 and 16 teams is computed from Hoshino's recursion with [recursion.py](audit-opus/recursion.py).
+The minima for 8 and 10 teams rest on exhaustive computer search. The schedules that reach them are [S8_D20.txt](checks/certificates/S8_D20.txt) and [S10_D36.txt](checks/certificates/S10_D36.txt). Both were found by the referee. The entries 70, 120 and 152 come from the schedules of Section 4, which the solver returned without being asked for a small total, so they can probably be improved. The last column for 14 and 16 teams is computed from Hoshino's recursion with [recursion.py](audit-opus/recursion.py). For 14 teams it deletes team 8 from the 8-team schedule. Deleting another team gives totals from 136 to 144.
 
 ## 2. Counting by cuts
 
@@ -63,7 +63,7 @@ Since $`D`$ is even and the two schedules named above are valid,
 M(8)=20,\qquad M(10)=36 .
 ```
 
-**Self-test.** The option `follow` takes a known schedule, sets the budget to exactly its total, and checks at every slot that the search would generate the next beginning and keep it. It does so for all 8-team and 10-team schedules in [checks/certificates/](checks/certificates/) and [checks/random/](checks/random/), 16 in all, with totals from 20 to 164. This also tests Lemma 2 and the merging of equal beginnings. We did not run the search for ten teams with budget 36 to the end, because it needed more than the 4 GB of memory that we allowed.
+**Self-test.** The option `follow` takes a known schedule, sets the budget to exactly its total, and checks at every slot that the search would generate the next beginning and keep it. It does so for all 8-team and 10-team schedules in [checks/certificates/](checks/certificates/) and [checks/random/](checks/random/), 16 in all, with totals from 20 to 164. This also tests Lemma 2 and the merging of equal beginnings. We did not run this program for ten teams with budget 36 to the end, because it needed more than the 4 GB of memory that we allowed. The referee's separate program did so, and found the minimum 36.
 
 ## 4. Some pair always deviates by two slots or more
 

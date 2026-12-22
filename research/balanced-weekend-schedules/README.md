@@ -1,10 +1,10 @@
 # How evenly can a weekend league space its rematches?
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to disclosure, wording and one script, all applied. The results for small leagues came later and have [their own status](extension.md).
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to disclosure, wording and one script, all applied. **Re-checked on our other machine by a separate AI session** (also Claude): it went through every proof by hand, confirmed both computed minima with its own search program, and found two wrong sentences on this page, now corrected. It had no access to the paper by Hoshino. The results for small leagues came later and have [their own status](extension.md).
 
 **Short answer.** In a season of weekend double-headers, every two teams meet twice. Ideally all these rematches come exactly half a season after the first game. Richard Hoshino showed in 2018 that this cannot be done, and asked how small the total deviation can be. We show that for $`n`$ teams it is always at least $`n^2/4-1`$, which answers Problem 3 of that paper in the negative. We also show that this is the right size: the smallest possible total is $`n^2/4`$ plus an error that grows only like $`n`$.
 
-**This gives no usable schedule for a real league.** The construction behind the second statement needs, as written, about 8.6 billion teams. For real sizes Hoshino's schedules remain the general method. Only for 8 to 16 teams do we list better ones, found by computer.
+**This gives no usable schedule for a real league.** The construction behind the second statement needs, as written, about 8.6 billion teams. For real sizes Hoshino's schedules remain the general method. For 8 to 16 teams, and for 128, 130, 256 and 258 teams, we list better ones, found by computer.
 
 **Links:** [proof](proof.md) · [small leagues and a cap on single pairs](extension.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [Lean file](lean/Weekend.lean) · [what the Lean theorem says](lean/faithfulness.md) · [referee report](audit-opus/AUDIT.md) · [paper by Hoshino](https://doi.org/10.1609/aaai.v32i1.12076)
 
@@ -18,7 +18,7 @@ For each pair, count by how many days the rematch misses the ideal gap. Add this
 
 * For 8 teams Hoshino gives a schedule with total 32. The smallest possible total is **20**. For 10 teams Hoshino's schedule has 164, and the smallest is **36**. These two minima come from computer searches.
 * For large leagues the total must grow like the square of the number of teams. The number of pairs grows like that too. So the *average* deviation per pair cannot go to zero. The best possible average comes closer and closer to half a day.
-* Hoshino's schedules have an average deviation of less than three and a half days.
+* Hoshino's schedules have an average deviation of less than four days.
 
 Here is a best possible schedule for 8 teams. Each row is a team and each column a day. A plus sign means a home game against that team, a minus sign an away game. The bar separates the halves.
 
@@ -68,7 +68,7 @@ We read "all $`n\ge8`$" as all even $`n\ge8`$, since there are no schedules for 
 
 The proof of Theorem 3 is purely asymptotic. As written it needs about $`n\ge8.6\cdot10^9`$ teams, and its error term is about $`49{,}307\,n`$. For smaller sizes the best general upper bound here is Hoshino's $`7n^2/4`$.
 
-**Computed values.** $`M(8)=20`$ and $`M(10)=36`$. See [extension.md](extension.md) for the method and for who checked what. The value for 10 teams rests on one program.
+**Computed values.** $`M(8)=20`$ and $`M(10)=36`$. See [extension.md](extension.md) for the method and for who checked what. The value for 10 teams was found by one program and confirmed by a second one, written separately by another AI referee.
 
 **Why Theorem 1 holds.** Look at the last day of the first half. Half of the teams play at home and half away. Take two teams of the same kind. If all rematches had the ideal gap, every team would have to alternate strictly between home and away through each half. Two teams of the same kind would then always be at home on the same days, and could never play each other. Each such pair must therefore break the pattern of one of its two teams, and each break moves rematches. A signed sum over all games adds this up, and there are about $`n^2/4`$ such pairs.
 
