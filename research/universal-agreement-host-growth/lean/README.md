@@ -6,7 +6,7 @@ From the research directory run
 FC="$HOME/lean/formal-conjectures" ./lean/verify
 ```
 
-This uses Lean 4.33.1 and a checkout of formal-conjectures with Mathlib already built. The script invokes Lean directly under a systemd memory limit and fixed CPU affinity. It prints theorem dependencies. It does not build or modify the external checkout. The mathematical proof is [proof.md](../proof.md). The six sources independently formalize parts of its argument. There is no end-to-end theorem here about unrooted graph isomorphism or the asymptotic limit inequalities.
+This uses Lean 4.33.1 and a checkout of formal-conjectures with Mathlib already built. The script invokes Lean directly under a systemd memory limit and pinned to CPUs 0–3, so it needs systemd and at least four CPUs; otherwise call `lean` on the six files directly. It writes temporary files to the current folder. It prints theorem dependencies. It does not build or modify the external checkout. The mathematical proof is [proof.md](../proof.md). The six sources independently formalize parts of its argument. There is no end-to-end theorem here about unrooted graph isomorphism or the asymptotic limit inequalities.
 
 ## The opponent
 

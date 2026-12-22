@@ -1,6 +1,6 @@
 # Universal agreement hosts have subexponential thresholds
 
-> **Checking status (22 December 2026):** paper proof; Lean checks the main combinatorial lemmas, not the theorem. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof; Lean checks the main combinatorial lemmas, not the theorem. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the wording, all applied. A second AI referee on our other machine then rebuilt the argument and tested it with independent programs. It found one unjustified sentence in the proof of inequality (4), which the first referee had missed; the repair changes no statement or constant and is applied. **No human expert has reviewed it.**
 
 **Proved in [proof.md, §§2–4](proof.md#2-general-theorem-and-conventions).** For the least number of leaves of a labelled unrooted binary tree forcing agreement on $k$ labels against every opponent,
 $$

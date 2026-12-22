@@ -1,0 +1,1 @@
+Run `bash verify_lean.sh` from the project root with FC pointing to the formal-conjectures checkout. This rebuilds the modules and checks all literals, reports and four deliberately damaged claims. See `faithfulness.md` for details. For a fast consistency check against saved logs, run `python lean/literals.py`. The logs alone are not a kernel replay.

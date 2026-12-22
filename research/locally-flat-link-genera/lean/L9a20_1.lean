@@ -1,0 +1,6 @@
+import Verify
+open Annuli
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 8000
+theorem L9a20_1 : obstruction [[1, 0, 0, 0, 1], [1, -2, 1, 0, 1], [-1, 0, -1, 0, 0], [0, -1, 0, -1, 1], [0, 0, 0, 0, 1]] 3 0 = true := by decide +kernel
+#print axioms L9a20_1
