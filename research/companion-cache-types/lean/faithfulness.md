@@ -1,0 +1,25 @@
+# What the Lean proof covers
+
+The proof uses the deterministic demand model of Epstein and van Stee, §§1.2 and 3, with the number of types in §4. The project uses Lean 4.33.1 and the prebuilt Mathlib packages in the formal-conjectures checkout. Set `FC` to that checkout. From the project root run
+
+```sh
+bash lean/check.sh
+```
+
+Each invocation checks the source and creates a fresh object for the next import. The last theorems are `Companion.necessary` and `Companion.attainable`. The output of the axiom reports lists only `propext`, `choice` (Classical.choice), and `Quot.sound`. The proof is symbolic for all natural numbers n. No large finite decision is used.
+
+## Objects and operations
+
+* In Model, `Ty n` has $`n+1`$ elements. `Slot n` is the disjoint sum of this type and n shared positions. `slots` proves the cardinality. `Page n B` is a type and an arbitrary name in B. A cache is a function giving optional pages at these physical positions. `fits` restricts the left summand to the page's own type. `has` checks the entire cache. `put` overwrites exactly one slot. The initial cache is empty.
+* `Run xs c d` describes all legal offline executions with final cache c and cost d. Requests are stored newest first. The hit constructor preserves both cache and cost. The miss constructor requires absence, stores the request in a compatible slot, and adds one. These rules preserve distinctness from empty and leave no way to bypass, migrate, or prefetch. Offline choices can depend on the entire input.
+* `Policy n B M` allows arbitrary deterministic memory M with an initial value and separate hit and miss transitions. The latter returns a legal slot and new memory. The past can be stored without bound. `play` computes the result recursively on the earlier prefix before processing the newest request. `play_run` proves legality. Classical selection in `marking` fixes a choice among eligible slots. Any fixed order suffices by the proof.
+* `competitive a u v z` compares against every legal run, bounding v times the algorithm cost by u times the comparison cost plus z. For positive v this is the usual rational guarantee with cleared denominators. Comparing against every run is equivalent to comparing against the minimum, since a run exists and costs are natural numbers.
+
+## Proof map
+
+* Lazy formalizes §2 for the paths needed in §3. `Paid` bounds actual cost plus disagreement by a budget. `initial`, `lazy_service` and `change_one` account for initialization, real demand service, and a change at one virtual position. No demand semantics is assumed of the virtual path itself.
+* Lower formalizes §3. `fresh` avoids all shared tags and the main page tag of the chosen type. `absent` proves a miss for legal caches. The first component of an empty main tag is ignored. `ideal e b` puts page b at each main position and the complementary pages in shared slots according to e. The value of e on none is the omitted type. `tracks` specifies the hole. `served` and `advance_witness` give the hit and one-write invariant. Swapping the extra argument with a single shared index changes just that shared slot. `ensemble` uses separate existential runs for each slot, counted by `tick`. `lower` picks one with small cost.
+* Upper formalizes §4. `ready` gives main priority and `marking` resets on blockage. `Good` includes the property that every marked shared page has a marked main slot of its type. In `blockage`, any offline placement covering the marks would inject their slots into the very same finite set of slot indices. Surjectivity would leave no room for the additional page. `Bound` states the usual cost inequality with the number of current marks in place of the final additive allowance. It also reserves one full phase of credit if offline lacks some marked page. The invariant `advance` spends that credit at a reset, an amortized version of the disjoint-interval argument. `upper` supplies the stated bound against every run.
+* Ratio embeds both Boolean pages into any alphabet with two distinct names. `lift_run` and `lift_play` ensure that restriction commutes with service. `arbitrary_pages` gives the quantitative lower bound. `necessary` chooses a long enough finite sequence to rule out $`u < (2n+1)v`$ for any $`z`$. `attainable` gives the matching policy. For real factors the direct real inequality in §3 suffices. Equivalently a smaller real guarantee would give a smaller rational one by density and rounding up the additive allowance.
+
+The formal model uses a common alphabet, which can contain unused names. Different type-specific alphabets with two pages each can be embedded into their disjoint union for the upper bound, and restricted to two chosen names per type for the lower bound. These identifications, other initialization conventions, the unequal-capacity extension and the work-vector discussion are paper arguments. The Lean proof uses no graph or certificate. It does not cover bypassing, the examples with fewer types, or a rearranging comparator.
