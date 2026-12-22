@@ -1,6 +1,6 @@
 # Hexagonal density throughout the binary-disc gap
 
-> **Checking status (22 December 2026):** computer-assisted proof with exact interval arithmetic, not in Lean. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** computer-assisted proof with exact interval arithmetic, not in Lean. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the wording, all applied. On our other machine, a fresh session of the same model family as the author found no error: it proved the local inequality again with its own checker and no certificate, and its own enumeration gave the same 110 corona types. It did not check priority, or the neighbouring intervals taken from Fernique's paper. **No human expert has reviewed it.**
 
 This proof, its search and its checker were produced by an AI system.
 

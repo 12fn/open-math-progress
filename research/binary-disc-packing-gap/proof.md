@@ -171,7 +171,7 @@ These follow by differentiating the cosine rule and Heron's formula. Each charge
 
 To justify this calculation through corners of the piecewise functions, join the tight point to the actual point by the straight segment in gap coordinates at fixed \(r\). Both endpoints are strict triangles and the triangle inequalities are linear. Along the segment all functions are Lipschitz, and the upper derivative of each maximum is bounded by the maximum of the branch bounds, with zero also allowed for clipping. The direction has nonnegative coordinates, so the sum of the coordinatewise bounds times the respective gaps bounds the directional derivative after scaling by the same positive \(T\). Thus the difference in (2) is nondecreasing by integration, and starts at zero. No support property is needed between the endpoints.
 
-## 5. Independent finite verification
+## 5. Finite verification
 
 The accompanying `check.cpp` and `certificate.txt` are part of this proof. The checker reads nine integers per slab as tabulated, checking contiguous coverage, and then four words, in order of increasing small-vertex count. It does not use the parameter generator, floating-point tree builder or any external table. The fixed slopes, caps, thresholds and weights of Section 2 are constants in the checker. The identity \(E_0=0\) for uniform triangles is used in the proof and is not tested by the program.
 
