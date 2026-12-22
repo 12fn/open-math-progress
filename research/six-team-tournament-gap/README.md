@@ -1,6 +1,6 @@
 # With six teams, the full library of 295 line-optimal schedules can miss the best tour by 9/193, and no more
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), who recounted all schedules with their own programs, rechecked every certificate and found no error in the mathematics. Their corrections to the scope and the credit are applied. **Lean checks only part of the proof**, see below.
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), who recounted all schedules with their own programs, rechecked every certificate and found no error in the mathematics. Their corrections to the scope and the credit are applied. **Re-checked on our other machine by a separate AI session** (also Claude): it counted the schedules again with its own program, checked every certificate exactly and found no error. It did not read either 2012 paper. **Lean checks only part of the proof**, see below.
 
 **The number 9/193 is the worst loss of the full library: all 295 schedules, each tried under all 720 relabelings of the teams, as in Section 7 of Hoshino and Kawarabayashi's 2012 paper. It is not a guarantee for the line heuristic of their Section 6, which can lose more.** Take every schedule that is optimal for some six cities on a line with positive gaps, relabel its teams in every way, and keep the one with the least actual travel. On every six-city metric that travel is at most **202/193** times the optimum, a loss of at most about 4.6632%. The bound is reached, by only one metric up to relabeling and scaling. This answers the case $`n=6`$ of the paper's Problem 1.
 
@@ -79,7 +79,7 @@ A schedule's travel depends only on how often each of the 15 pairs of cities is 
 
 ## What Lean proves and what it does not
 
-Lean 4.33.1 checks that the schedule in witness.txt is legal and travels 1544, the matrix identities behind uniqueness, and the general inequality with the certificates as hypotheses. It does **not** check the enumeration, the library, the value 1616, the 287,774 certificates, or the statement $`OG_6=9/193`$. See [faithfulness.md](lean/faithfulness.md).
+Lean 4.33.1 checks that the schedule in witness.txt, copied into Witness.lean, is legal and travels 1544, the matrix identities behind uniqueness, and the general inequality with the certificates as hypotheses. It does **not** check the enumeration, the library, the value 1616, the 287,774 certificates, or the statement $`OG_6=9/193`$. See [faithfulness.md](lean/faithfulness.md).
 
 ## Credit
 

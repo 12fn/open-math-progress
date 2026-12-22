@@ -98,7 +98,7 @@ Use $`D_0`$ above with these venue lists, in team order, one digit per day.
 
 The verifier checks the metric, all game and travel rules, and $`w_0=\mathtt{644202044404424}`$, with $`w_0\cdot D_0=1544`$. The least dot product of the 42,120 library vectors with $`D_0`$ is 1616. Hence $`X\le1544`$ and (2) implies $`X\ge 193\cdot1616/202=1544`$. The gap is $`72/1544=9/193`$.
 
-Only the row for $`w_0`$ has $`202Y=193d`$. Its complete identity is below. Other weights are possible for this row. The ones shown are in [sharp-row.txt](sharp-row.txt). The weighted sum equals $`404w_0`$. Terms written as sums and differences represent triangle columns in edge notation. The weights of the other terms sum to 386.
+Only the row for $`w_0`$ has $`202Y=193d`$. Its complete identity is below. Other choices of columns are possible for this row. The ones shown are in [sharp-row.txt](sharp-row.txt). The weighted sum equals $`404w_0`$. Terms written as sums and differences represent triangle columns in edge notation. The weights of the other terms sum to 386.
 
 ```
 469  01+15-05
