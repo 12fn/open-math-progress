@@ -1,0 +1,5 @@
+2-F all signs positive: True pure-s terms num/den: 12 12
+dF/dD all signs positive: True pure-s terms num/den: 21 23
+1-F at D=2 all signs positive: True pure-s terms num/den: 1 3
+F-1 at D=4 all signs positive: True pure-s terms num/den: 8 12
+engine agreement ok; F(N->oo)= 2
