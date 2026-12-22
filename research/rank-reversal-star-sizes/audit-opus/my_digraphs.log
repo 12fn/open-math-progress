@@ -1,0 +1,3 @@
+sufficiency checks 53640 failures 0
+gap identities (tie forced + isolated coefficient) mismatches 0
+loop reading: 2-cycle hubs, add loop: scores unchanged so tie persists -> axiom false for every a

@@ -1,0 +1,8 @@
+one-condition violations 300 not broken by a witness (should be 0) 0
+strongly connected, negative weights: failures 0 of 1500
+(31, 786) notebook stop x1/x0=0.999974149 iters 62949 | tighter tol 1.000004713
+(61, 3241) notebook stop x1/x0=0.999995888 iters 294915 | tighter tol 1.000226072
+(69, 4184) notebook stop x1/x0=0.999843454 iters 389656 | tighter tol 1.000176051
+(78, 5391) notebook stop x1/x0=0.999662029 iters 513621 | tighter tol 1.000141757
+(84, 6282) notebook stop x1/x0=0.999964447 iters 606551 | tighter tol 1.000563360
+(32, 840) notebook stop x1/x0=0.994399181 iters 67868 | tighter tol 0.994432582
