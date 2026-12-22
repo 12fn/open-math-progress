@@ -51,7 +51,7 @@ Consequently $`R=2\cdot305+4=614`$. The permutation is the product of the disjoi
 ```math
  \boxed{K^*=711>614=F^*.}
 ```
-This disproves the distance-only inequality for printed (8)–(10) with either inverse convention. The question also appears on [slide 33 of the authors' talk](https://theory.stanford.edu/~sergei/slides/www10-metrics.pdf#page=33). No minimality assertion is needed.
+This disproves the distance-only inequality for printed (8)–(10) with either inverse convention. The question also appears on [slide 33 of the authors' talk](https://theory.stanford.edu/~sergei/slides/www10-metrics.pdf#page=33). A second AI referee ran floating-point linear programs over every item metric and found no failure at unit weights with five or fewer items. That is a computation, not a proof.
 
 ## 2. Printed prefixes with either inverse
 

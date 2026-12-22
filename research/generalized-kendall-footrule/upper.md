@@ -1,6 +1,6 @@
 # The sharp upper bound for directed slots
 
-> **Checking status** — written by an AI referee and checked by one more AI session. The second referee wrote this matching argument. The AI session building the page checked each step, including the two possible uses of each inversion, the reflection and the small sizes. It also wrote and ran [an independent integer check](checks/routes.py) through seven items. No human review or Lean proof.
+> **Checking status** — written by an AI referee and checked by two more AI sessions. The second referee wrote this matching argument. The AI session building the page checked each step, including the two possible uses of each inversion, the reflection and the small sizes. It also wrote and ran [an independent integer check](checks/routes.py) through seven items. No human review or Lean proof.
 
 Use the [directed slot sum](slots.md) with unit weights and any pseudometric $`d`$. The permutation $`s`$ gives ranks by item. There is no inverse averaging.
 

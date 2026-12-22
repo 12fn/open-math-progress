@@ -1,6 +1,6 @@
 # When should a two-slot cache stop using FIFO?
 
-> **AI-generated, read by one AI referee, no human review.** 22 December 2026. The referee read the FIFO proof and checked it with separate programs. The wording and credit corrections are in place. The referee has not reviewed the revised page. The [four-phase result](four-phase.md) was written by an AI referee and checked by one more AI session. Lean covers the FIFO boundary and the five-miss rule only.
+> **AI-generated, read by two AI referees, no human review.** 22 December 2026. The first referee read the FIFO proof and checked it with separate programs. **Re-checked on our other machine by a separate AI session** (also Claude): it read this version of both proofs, wrote its own checker for all nine tables, and found no error. The [four-phase result](four-phase.md) was written by an AI referee and checked by two more AI sessions. Lean covers the FIFO boundary and the five-miss rule only.
 
 A computer can keep two pages close at hand. Replacing one costs 1. Replacing the other costs $`w\ge1`$. The simplest rule always throws out the page that came in earlier. How expensive can the second slot get before this rule costs too much?
 

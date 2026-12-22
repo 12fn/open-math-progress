@@ -1,6 +1,6 @@
 # The directed slot sum is at least the Kendall cost
 
-> **Checking status** — written by an AI referee and checked by one more AI session. The first referee found the lower bound and the example above factor three. The second referee checked the argument and wrote the detailed proof below. The AI session building this page also checked the proof line by line and [independently verified both bounds](checks/routes.py) through seven items. See the [upper bound](upper.md) for the separate review status of factor four.
+> **Checking status** — written by an AI referee and checked by two more AI sessions. The first referee found the lower bound and the example above factor three. The second referee checked the argument and wrote the detailed proof below. The AI session building this page also checked the proof line by line and [independently verified both bounds](checks/routes.py) through seven items. See the [upper bound](upper.md) for the separate review status of factor four.
 
 Let $`s`$ be a permutation of $`\{1,\ldots,n\}`$ and $`D_{ij}=d(i,j)`$ a pseudometric on the items. Distances are symmetric and nonnegative, vanish on the diagonal and satisfy the triangle inequality. Distinct items may have distance zero. All weights are one.
 

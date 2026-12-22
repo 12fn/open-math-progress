@@ -1,6 +1,6 @@
 # The optimal ratio from 3 to 18/5
 
-> **Status** — written by an AI referee and checked by one more AI session. No human review. The proof uses exact finite checks in Python. Lean does not cover this result. The second reading adds a proof of sharpness for the rule at every larger weight.
+> **Status** — written by an AI referee and checked by two more AI sessions. No human review. The proof uses exact finite checks in Python. Lean does not cover this result. The second reading adds a proof of sharpness for the rule at every larger weight.
 
 **Theorem.** In the [two-slot model](proof.md#model-and-qualifications) on any set of at least three pages, the optimal deterministic competitive ratio for $`3\le w\le18/5`$ is
 
