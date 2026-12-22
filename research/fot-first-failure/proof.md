@@ -14,7 +14,7 @@ For two examples on disjoint sets with $s,t$ parts, take final uniformity $K$ su
  \Delta(s+t)\ge\Delta(s)+\Delta(t),\quad
  \Delta(t)=\binom t2-b(t).
 \]
-In particular $\Delta$ is nondecreasing since $b(1)=0$. This proves the threshold assertion, with $k$ allowed to depend on $t$, and gives the tournament bound by iteration. Equivalently orient every pair and let each edge contact the heads of its outgoing arcs with all choices available. One core point per part is necessary in covers of size below $t$ when all cores have size at least $t$.
+In particular $b(t+1)\le b(t)+t$, since $b(1)=0$, so $\Delta$ is nondecreasing. With §8 this gives $b(30+s)\le433+30s+s(s-1)/2$ for every $s\ge0$. This proves the threshold assertion, with $k$ allowed to depend on $t$, and gives the tournament bound by iteration. Equivalently orient every pair and let each edge contact the heads of its outgoing arcs with all choices available. When all cores have size at least $t$, a set of size below $t$ contains no core, so the free contacts can avoid it; hence it would have to meet every core, which needs $t$ points.
 
 ## 2. The class and the optimization
 
@@ -158,7 +158,7 @@ The same core enlargement gives a useful improvement to both design examples in 
 
 ## 5. An unrestricted lower bound by sampling representatives
 
-This section uses no pair assignments. Compare [Patkós, §2, Theorem 2.2 and the remark following it](https://arxiv.org/html/2610.28029v1#S2), with proved leading coefficient $2/3^{3/4}$ and a reported further bound with coefficient 1.09.
+This section uses no pair assignments. Some letters change meaning from §2: here $d_i$ is the cost of a part and $B_m$ a prefix sum of costs, while in §2 $d_{ip}$ is a label degree and $B_i$ a largest deletion cost. The letters $A,B,C$ also differ between sections; in §8 they are colors and the three extra parts. Compare [Patkós, §2, Theorem 2.2 and the remark following it](https://arxiv.org/html/2610.28029v1#S2), with proved leading coefficient $2/3^{3/4}$ and a reported further bound with coefficient 1.09.
 
 Sort the costs $d_1\le\dots\le d_t$ (here $d_i=b_i$), with prefix sums $B_m$. For $1\le r\le m\le t$ set
 \[
@@ -393,7 +393,7 @@ For each allowed deletion take the core and all remaining incident labels. For e
 
 ### Covering proof
 
-Suppose $T$ of size at most 29 covers. Write $S$ for its labels, $m=|S|$, and $f$ for the number of colors in $S$. The three extra cores must be hit, since any required contacts can avoid $T$. Write $S_i=S\cap L_i$. Say a vertex is counted if $S_i$ is **not** deletable. If it is deletable and $T$ misses its core, the edge deleting exactly $S_i$ can avoid $T$ by the free choices, impossible. Thus with $u$ counted vertices we have
+Suppose $T$ of size at most 29 covers. Write $S$ for its labels, $m=|S|$, and $f$ for the number of colors in $S$. Every contact and every filling point can be chosen outside $T$, since $|T|\le29$, every active core has at least $k-18\ge30$ points, the extra cores have at least $k-2\ge46$, and each pool has 50 points, of which at least 21 remain for at most 9 filling slots. Hence the three extra cores must be hit. Write $S_i=S\cap L_i$. Say a vertex is counted if $S_i$ is **not** deletable. If it is deletable and $T$ misses its core, the edge deleting exactly $S_i$ can avoid $T$ by these free choices, impossible. The points of $T$ split into the $m$ labels, points of active cores, and other points. Active cores contain no labels, so the $27-u$ or more hits on them are separate from the labels. A label lies in its color's extra core and counts as a hit on it, so only $3-f$ further points are charged for the extra cores. Thus with $u$ counted vertices we have
 \[
  29\ge m+(3-f)+(27-u),\qquad u\ge m+1-f.
 \]
