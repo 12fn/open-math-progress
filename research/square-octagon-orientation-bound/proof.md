@@ -8,7 +8,7 @@ For a finite connected graph $G$ and a specified vertex $r$, let $a_0(G,r)$ coun
 >
 > $\alpha_{0,u,w}((4\cdot8^2))=3^{1/4}\times7^{1/4}=2.140695143$.
 
-The decimal is rounded. We prove (5.5) for this lattice with the following estimate.
+The decimal is rounded. The first line is a conjecture of Chang and Shrock. For this lattice the strict inequality already follows from the periodic-tiling corollary on our square-grid page ([`tilings.md`](../acyclic-orientations-square-lattice/tilings.md)). Here we give an explicit constant and a self-contained proof.
 
 **Theorem.** For $m,n\ge1$ let $G_{m,n}$ be the free rectangle of $m$ by $n$ cells of the truncated square tiling. For every root,
 ```math
@@ -67,6 +67,14 @@ Pair the columns $0,1$ then $2,3$ and so on. For each pair $x,x+1$ and each row 
 3(3\cdot7^2-2)=435.
 ```
 If $m$ is odd the unpaired last column has only square records to store, at cost at most $3^n$. Every bounded face has been recorded, so §1 gives the first inequality of the theorem. Since $3^2\le435$ it gives the second as well. The saving is exponential in area even though only one family of local constraints was used.
+
+**The constant is not optimised.** Using (1) at every interior square of a row, and not only at every second one, gives for $m\ge2$
+
+```math
+a_0(G_{m,n})\le\bigl(9\cdot\mathbf 1^{T}M^{m-2}\mathbf 1\bigr)^{n-1}\,3^m,
+```
+
+where $M$ is the $7\times7$ matrix with all entries 3 except the two diagonal entries for a pair of equal extreme records (both 1 or both 7), which are 2. Its characteristic polynomial is $`x^4(x+1)(x^2-20x-15)`$, so $`\alpha_0\le(10+\sqrt{115})^{1/4}<2.13363`$. This variant is due to the AI referee and is not part of the Lean proof.
 
 ## 4. The limit and the ends
 

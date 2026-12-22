@@ -1,0 +1,19 @@
+m 20 start 1 final 1 m^2(mean-ref) 6.43705594 m^2(r-r*) 0.18875257
+m 20 start -1 final -1 m^2(mean-ref) -3.27877423 m^2(r-r*) -0.10044443
+m 40 start 1 final 1 m^2(mean-ref) 6.43443191 m^2(r-r*) 0.18865618
+m 40 start -1 final -1 m^2(mean-ref) -3.28292121 m^2(r-r*) -0.10054183
+m 80 start 1 final 1 m^2(mean-ref) 6.43378013 m^2(r-r*) 0.18863223
+m 80 start -1 final -1 m^2(mean-ref) -3.28396067 m^2(r-r*) -0.10056626
+m 81 start 1 final -1 m^2(mean-ref) -3.28396917 m^2(r-r*) -0.10056646
+m 81 start -1 final 1 m^2(mean-ref) 6.43377481 m^2(r-r*) 0.18863203
+stripe width deg ~ 22.5 /m
+sign 1 k0 0.0151 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['2.9983', '3.0029', '4.0248', '2.0035']
+sign 1 k0 0.007552 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['2.9992', '3.0014', '4.0124', '2.0018']
+sign 1 k0 0.003776 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['2.9996', '3.0007', '4.0062', '2.0009']
+sign 1 k0 0.001888 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['2.9998', '3.0004', '4.0031', '2.0004']
+sign 1 k0 0.000944 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['2.9999', '3.0002', '4.0015', '2.0002']
+sign -1 k0 0.01595 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['3.0018', '2.9973', '3.9882', '2.0031']
+sign -1 k0 0.007974 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['3.0009', '2.9987', '3.9943', '2.0015']
+sign -1 k0 0.003987 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['3.0004', '2.9993', '3.9972', '2.0008']
+sign -1 k0 0.001994 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['3.0002', '2.9997', '3.9986', '2.0004']
+sign -1 k0 0.0009968 orders: dk one step, dz-2k pair, dk pair, dz-k one step: ['3.0001', '2.9998', '3.9993', '2.0002']

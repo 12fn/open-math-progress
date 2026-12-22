@@ -1,6 +1,6 @@
 # Single-source acyclic orientations on the truncated square lattice
 
-> **Checking status (22 December 2026):** the bound for free rectangles and their limit is proved in Lean; other boundary conditions are on paper. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** the bound for free rectangles and their limit is proved in Lean; other boundary conditions are on paper. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the wording, all applied. Re-checked on our other machine by a second AI referee (Anthropic Claude), who recomputed small cases and strips with separate code, reran all checks and the Lean build, and asked only for changes of credit and wording. That referee is a fresh session of the same model family as the first. The [first report](audit-opus/AUDIT.md) describes the text before the corrections; it also mentions a planning file, `ESCALATION.md`, that is not included, and calls the square-grid page by its working name `grid-single-source-bound`. **No human expert has reviewed it.**
 
 **Verdict — proved.** Let $a_0(G)$ be the number of acyclic orientations of a connected graph having a specified vertex as the unique source. Let $\alpha_0$ be its limiting exponential growth factor per vertex. For the truncated square tiling,
 ```math
@@ -16,7 +16,7 @@ Chang and Shrock, [*Study of Exponential Growth Constants of Directed Heteropoly
 >
 > $\alpha_{0,u,w}((4\cdot8^2))=3^{1/4}\times7^{1/4}=2.140695143$.
 
-The radical specifies the exact threshold. This settles the indicated instance of (5.5). The gain is small. Chang and Shrock's strip data put the constant between 2.0326 and 2.0773, well below both 2.1370 and 2.1407. Those endpoints are inferred from finite strips, not proved, and this proof does not validate the inference. The non-strict bound 21^(1/4) follows at once from counting face records (Gioan 2007); the new point is that the inequality is strict.
+The radical specifies the exact threshold. This settles the indicated instance of (5.5). The gain is small. Chang and Shrock's strip data put the constant between 2.0326 and 2.0773, well below both 2.1370 and 2.1407. Those endpoints are inferred from finite strips, not proved, and this proof does not validate the inference. The non-strict bound 21^(1/4) follows at once from counting face records (Gioan 2007); the inequality here is strict. The constant is not optimised: a short variant at the end of §3 of the [proof](proof.md) gives $`(10+\sqrt{115})^{1/4}<2.13363`$ on paper.
 
 ## Why the inequality is strict
 
@@ -38,6 +38,6 @@ From this directory with Bash, Python 3, Elan and an existing built formal-conje
 bash verify.sh
 ```
 
-The script defaults to the formal-conjectures checkout under the user's home Lean directory. Set the environment variable `FC` to select another compatible checkout. It needs no network access with the dependencies installed. The full check rebuilds all seven Lean modules and performs both negative tests. The last test deliberately prints a kernel error for 144 in place of 145. A successful run ends with `PASS: kernel rejected the changed triple count` and exits zero.
+The script defaults to the formal-conjectures checkout under the user's home Lean directory. Set the environment variable `FC` to select another compatible checkout. It needs no network access with the dependencies installed. `lean` must be on `PATH` (for Elan, `$HOME/.elan/bin`). The full check rebuilds all seven Lean modules and performs both negative tests. The last test deliberately prints a kernel error for 144 in place of 145. A successful run ends with `PASS: kernel rejected the changed triple count` and exits zero.
 
 For the standalone certificate and corruption checks alone, run `python3 check.py` and `python3 mutate.py`. They use only the standard library. The first reconstructs the local geometry, checks the cancellation, enumerates the relaxed record box and verifies the integer comparisons. The second accepts a clean control and requires rejection of seven corruptions. Neither the mathematical proof nor the verification depends on a transfer search.

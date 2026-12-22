@@ -4,6 +4,8 @@
 
 At exactly **297 W/m²** the symmetric Samuelsberg–Jakobsen model has **at least 48 equilibria**. At **one fixed forcing between 297.38 and 297.41 W/m²** it has **infinitely many**. Every profile constructed here is north–south symmetric and has finitely many ice boundaries.
 
+A [second page](../climate-ice-band-count-law/README.md) counts the equilibria near that forcing and gives the exact leading size of the stripes.
+
 ## The question
 
 In [*Effects of Symmetry in a Diffusive Energy Balance Model*, p. 31](https://arxiv.org/pdf/2312.09032#page=31), Samuelsberg and Jakobsen write
