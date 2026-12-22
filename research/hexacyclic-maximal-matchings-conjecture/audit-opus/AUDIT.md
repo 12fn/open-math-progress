@@ -8,7 +8,7 @@ Date: 2026-12-21. All runs were capped at MemoryMax=4G and pinned to 2 cores.
 
 ## 1. Definitions: is the construction the paper's?
 
-I read the paper text myself (`sources/chen.pdf`, SHA-256 matches README.md; extracted to `chen.txt`), pp. 624–625:
+I read the paper text myself (`sources/chen.pdf`, SHA-256 matches README.md; read from a local text extract, not included), pp. 624–625:
 
 * A hexacyclic system is a cyclic sequence of hexagons C6^(1..h). Each hexagon shares exactly one
   edge with each of its two neighbours, and no vertex lies in more than two hexagons. Cylindrical
@@ -166,5 +166,5 @@ constant on symmetry classes, as asserted. At h = 6 the unique minimum is β⁶ 
 ## Files
 
 `audit.py`, `lemmas.py`, `lemmas_core.py`, `equiv.py`, `audit_log.txt`, `lemmas_log.txt`,
-`audit_results.json`, `lean_log.txt`, `leanmut/`, and `chen.txt` (text extract of the source).
+`audit_results.json`, `lean_log.txt`, `leanmut/`. The text extract of the source is not redistributed.
 The venv has been deleted.
