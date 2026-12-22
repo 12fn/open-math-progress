@@ -1,6 +1,6 @@
 # Growth rates of square-lattice strips are log-concave at every width
 
-> **Checking status (22 December 2026):** paper proof; Lean checks only the packing inequality. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to credit, wording and packaging, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof; Lean checks only the packing inequality. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to credit, wording and packaging, all applied. Re-checked on our other machine by a separate AI session: sound, with the bound on $`\alpha_0`$ recomputed in exact integers by another route and the growth factors to width 8 recomputed at 27 parameter points. That session did not open the cited papers. **No human expert has reviewed it.**
 
 **Result.** Give every edge of a graph a direction. The result is an acyclic orientation if no directed path returns to its start, and a source is a vertex with no edge pointing into it. Take a rectangular grid with $`w`$ rows and $`m`$ columns, and count the acyclic orientations whose only source is one chosen vertex. (The count does not depend on which vertex is chosen.) For a strip of fixed width $`w`$ that gets longer and longer, the count is multiplied by about a constant $`\lambda_w`$ for each new column. Chang and Shrock computed these growth factors up to width 8 and observed that the ratios $`\lambda_{w+1}/\lambda_w`$ go down. Their Table V prints the comparison $`\lambda_w^2/(\lambda_{w-1}\lambda_{w+1})`$ for widths 2 to 7, and every entry is above 1. From this trend they inferred upper bounds for the growth rate per vertex, $`\alpha_0`$, of the whole square lattice. What we add is a proof for every width. We prove that the ratios go down strictly at every width. In other words, $`\lambda_w^2>\lambda_{w-1}\lambda_{w+1}`$ for all $`w\ge2`$, which is called strict log-concavity, and we give an explicit size for the gap. So every one of these ratios is a proved upper bound, and we obtain $`\alpha_0<2.858099204914`$. The count is one value of the Tutte polynomial, a two-variable polynomial that also counts spanning trees, forests and other structures in a graph. For a whole region of its variables we show when strip growth is log-concave and when the inequality reverses.
 
@@ -103,7 +103,7 @@ The referee's programs run from `audit-opus/`. None of them uses our code or dat
 | `python3 packing_check.py` | the packing identity on 900 random graph and parameter pairs |
 | `python3 rates.py 1 10 90` | growth factors at $`(1,0)`$ and the bound on $`\alpha_0`$; compare `rates10.log` |
 | `python3 rates.py 2 8 90` | growth factors at $`(2,0)`$; compare `rates20.log` |
-| `python3 extra.py` | products, trees, the published forest identity, and the remark above (needs `networkx` and `sympy`); compare `extra.log` |
+| `python3 extra.py` | products, trees, the published forest identity, and the remark above (needs `networkx`, `scipy` and `sympy`); compare `extra.log` |
 
 ## What remains open and what fails
 

@@ -97,11 +97,11 @@ A §IV and B §V use the word “infer”. In particular B (4.42) uses the adjac
 | $3^3,4^2$ | A 4.21 | (3.142411228, 3.298937504) | 3.221 ± 0.078 | lower |
 | $3^2,4,3,4$ | A 4.27 | (3.142411228, 3.299213098) | 3.221 ± 0.078 | neither |
 | honeycomb | B 5.9 | (2.106218408, 2.161128567) | 2.134 ± 0.027 | neither |
-| square | B 5.10 | (2.830007782, 2.862213752) | 2.846 ± 0.016 | neither |
+| square | B 5.10 | (2.830007782, 2.862213752) | 2.846 ± 0.016 | neither on this page; the upper one on the later page |
 | triangular | B 5.11 | (3.737371971, 3.780466270) | 3.770920 | neither by our strips |
 | square with both diagonals | B 5.42 | (4.417285760, 5.127830256) | — | outside planar scope |
 
-For example the actual square ratio at widths 8 and 7 lies in $[2.862213752331,2.862213752332)$, slightly above the printed decimal. This page alone does not decide (5.10). A later page, [strip growth rates](../strip-growth-log-concavity/README.md), proves that the ratios fall at every width. With the ratios certified here it gives $`\alpha_0<2.858099204914`$, which proves the upper endpoint of (5.10) and improves the square upper bound in the table above. That later page has been read by one AI referee and is not yet re-checked on our other machine.
+For example the actual square ratio at widths 8 and 7 lies in $[2.862213752331,2.862213752332)$, slightly above the printed decimal. This page alone does not decide (5.10). A later page, [strip growth rates](../strip-growth-log-concavity/README.md), proves that the ratios fall at every width. With the ratios certified here it gives $`\alpha_0<2.858099204914`$, which proves the upper endpoint of (5.10) and improves the square upper bound in the table above. That later page has been checked by two separate AI referees.
 
 B (5.3) reports the triangular value $3^{3/2}\Gamma(1/3)^9/(2\pi)^5$ or about 3.77091969752 using [Baxter (1986)](https://doi.org/10.1088/0305-4470/19/14/019). The published value implies both triangular endpoints if accepted. Proof §7 supplies a direct negative-side limiting argument. Baxter explicitly assumes eigenvalue dominance on p. 2823. I did not find an unconditional justification of the full bulk evaluation in the works checked, so T credits the published answer without treating it as a rigorous input. B (3.8) credits [Merino and Welsh](https://doi.org/10.1007/BF01608795) with the rigorous square bounds $7/3\le\alpha_0\le3.21$.
 

@@ -193,7 +193,7 @@ Indeed each nonnegative multiplier after division increases to one, so the limit
 
 ## 5. A stronger bulk bound from a finite square
 
-Define
+Let $`q<1`$. Define
 ```math
  R_{a,s}=\frac{M(a,s)M(a-1,s-1)}{M(a-1,s)M(a,s-1)}
  \qquad(a,s\ge1).
