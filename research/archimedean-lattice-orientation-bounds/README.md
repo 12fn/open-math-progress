@@ -101,7 +101,7 @@ A §IV and B §V use the word “infer”. In particular B (4.42) uses the adjac
 | triangular | B 5.11 | (3.737371971, 3.780466270) | 3.770920 | neither by our strips |
 | square with both diagonals | B 5.42 | (4.417285760, 5.127830256) | — | outside planar scope |
 
-For example the actual square ratio at widths 8 and 7 lies in $[2.862213752331,2.862213752332)$, slightly above the printed decimal. This rounding observation says nothing decisive about (5.10). No adjacent-ratio theorem is claimed.
+For example the actual square ratio at widths 8 and 7 lies in $[2.862213752331,2.862213752332)$, slightly above the printed decimal. This rounding observation says nothing decisive about (5.10). No adjacent-ratio theorem is claimed on this page. A later page proves that the ratios fall at every width: [strip growth rates](../strip-growth-log-concavity/README.md).
 
 B (5.3) reports the triangular value $3^{3/2}\Gamma(1/3)^9/(2\pi)^5$ or about 3.77091969752 using [Baxter (1986)](https://doi.org/10.1088/0305-4470/19/14/019). The published value implies both triangular endpoints if accepted. Proof §7 supplies a direct negative-side limiting argument. Baxter explicitly assumes eigenvalue dominance on p. 2823. I did not find an unconditional justification of the full bulk evaluation in the works checked, so T credits the published answer without treating it as a rigorous input. B (3.8) credits [Merino and Welsh](https://doi.org/10.1007/BF01608795) with the rigorous square bounds $7/3\le\alpha_0\le3.21$.
 

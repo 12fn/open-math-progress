@@ -1,5 +1,7 @@
 # Unproved patterns
 
+**Update (22 December 2026):** the first conjecture below is now proved, on [a later page](../strip-growth-log-concavity/README.md). The text is kept as it was written.
+
 **Square adjacent-width ratios.** Let $\lambda_j$ be the free square-strip growth factor per unit length for width $j$ vertices (proof §8). I conjecture
 ```math
 \lambda_{j+1}^2>\lambda_j\lambda_{j+2}\quad(j\ge1).

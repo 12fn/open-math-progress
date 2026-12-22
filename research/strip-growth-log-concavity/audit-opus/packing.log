@@ -1,0 +1,6 @@
+identity (3) on all subsets: 900 graph/point pairs; (5) coefficient bounds on 753
+h_ij>=0 on 1<=i,j<=5 at 9 points
+
+real	0m2.512s
+user	0m2.494s
+sys	0m0.016s
