@@ -1,0 +1,46 @@
+--- bound of Prop 3: worst ratio |J_n|/bound
+0.001 0.69290701 rndgeo n=1 ok
+0.05 0.68127342 rnd12 n=1 ok
+0.5 0.58578644 rndgeo n=1 ok
+0.999 0.50015346 rndgeo n=1 ok
+1.0 0.66666667 rnd12 n=2 ok
+1.001 0.50034645 rndgeo n=1 ok
+1.5 0.64644661 rndgeo n=1 ok
+2.0 0.78 rndgeo n=2 ok
+3.0 0.875 rndgeo n=1 ok
+4.0 0.9375 rndgeo n=1 ok
+4.1400415254108 0.94328169 rndgeo n=1 ok
+4.1410415244108 0.94332099 rndgeo n=1 ok
+4.1410415254108 0.94332099 rndgeo n=1 ok
+--- end point: |J_n| sqrt(n) for ones and adversary (greedy maximal a in reals [1,3])
+100 1.5783458
+1000 1.6035944
+10000 1.606797
+real-digit greedy k= 5 0.44567588 bound 0.8660254
+real-digit greedy k= 50 0.15783458 bound 0.48038446
+real-digit greedy k= 300 0.065378508 bound 0.21821789
+--- Theorem B
+s= 4.141042525 u,w,v 0.31794573 0.31836569 0.318786 mu 0.9999994534 Lemma5 True sup D/mu 1.0 Prop8 worst 0.161494
+s= 4.142041525 u,w,v 0.30521046 0.31832175 0.33177708 mu 0.9994535296 Lemma5 True sup D/mu 1.0 Prop8 worst 0.16145
+s= 4.2 u,w,v 0.22483238 0.31579651 0.42665617 mu 0.968365914 Lemma5 True sup D/mu 1.0 Prop8 worst 0.158928
+s= 5.0 u,w,v 0.063770006 0.28519903 0.73411027 mu 0.6344440234 Lemma5 True sup D/mu 1.0 Prop8 worst 0.122282
+s= 10.0 u,w,v 0.0010279024 0.18427632 0.98977885 mu 0.05107861043 Lemma5 True sup D/mu 1.0 Prop8 worst 0.00954404
+s= 60.0 u,w,v 8.6736174e-19 0.050887959 1.0 mu 1.561251128e-15 Lemma5 True sup D/mu 1.0 Prop8 worst 5.20417e-17
+--- sparse 2s at s=5, 2 at places 10,100,1000,4000: spread of V_n for n>=m
+9 0.0091509
+10 0.0081573
+99 3.0938e-13
+100 2.7665e-13
+101 2.4801e-13
+999 0.0
+1000 0.0
+1001 0.0
+--- expansions: E(x) near ends of the plateau, s=5; Martin p.10 numbers
+1+u,1+v 1.06377001 1.73411027
+u-1e-9 first non-1 at 77
+u+ all ones
+mid all ones
+v- all ones
+v+ first non-1 at 84
+threshold for 7^(1/5): 4.2615881
+round trip failures 0 of 210

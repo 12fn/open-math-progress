@@ -1,0 +1,41 @@
+A. Proposition 3: length against the bound, worst ratio
+PASS s=0.05 ratio 0.68744
+PASS s=0.5 ratio 0.65914
+PASS s=0.99 ratio 0.66617
+PASS s=1.0 ratio 0.66667
+PASS s=1.01 ratio 0.66717
+PASS s=1.5 ratio 0.70765
+PASS s=2.0 ratio 0.78
+PASS s=2.01 ratio 0.78174
+PASS s=3.0 ratio 0.875
+PASS s=4.0 ratio 0.9375
+PASS s=4.1 ratio 0.94169
+PASS s=4.14 ratio 0.94328
+PASS s=4.14104 ratio 0.94332
+PASS s=4.1410415 ratio 0.94332
+   s=2.0: longest interval among the 4^6 words over 1, 2, 3, 7: (1, 1, 1, 1, 1, 1)
+   s=4.0: longest interval among the 4^6 words over 1, 2, 3, 7: (1, 1, 1, 1, 1, 1)
+   s=4.14104: longest interval among the 4^6 words over 1, 2, 3, 7: (1, 1, 1, 1, 1, 1)
+B. The end point, all ones: length times sqrt(n)
+   n = 10^2, 10^3, 10^4, 10^5: 1.578346 1.603594 1.606797 1.607183   limit 1.6072341
+PASS increasing towards the limit
+C. Proposition 8 and Lemma 6: worst ratio, and the interval after 4000 ones (it contains [1+u, 1+v])
+PASS s=4.1411 mu=0.999968 ratio 0.16149; ones: [1.30562, 1.33143]
+PASS s=4.15 mu=0.995117 ratio 0.16111; ones: [1.27981, 1.35921]
+PASS s=4.3 mu=0.91732 ratio 0.15449; ones: [1.1748, 1.50021]
+PASS s=5.0 mu=0.634444 ratio 0.12228; ones: [1.06377, 1.73411]
+PASS s=8.0 mu=0.140923 ratio 0.029489; ones: [1.0045, 1.96468]
+PASS s=30.0 mu=4.19095e-7 ratio 2.794e-8; ones: [1.0, 2.0]
+D. Digits to number and back
+PASS s=0.5: 61 digits recovered for 30 random sequences
+PASS s=1.5: 61 digits recovered for 30 random sequences
+PASS s=3.0: 61 digits recovered for 30 random sequences
+PASS s=4.14: 61 digits recovered for 30 random sequences
+PASS s=4.14104: 61 digits recovered for 30 random sequences
+PASS s=5.0: 61 digits recovered for 30 random sequences
+E. Numbers in Section 4 of Martin's paper
+PASS cube root of 3, s=3/2
+PASS periodic value 1.44225029
+PASS fifth root of 7, s=5: 200 ones
+PASS interval (1.06377, 1.73411) for s=5
+ALL PASS
