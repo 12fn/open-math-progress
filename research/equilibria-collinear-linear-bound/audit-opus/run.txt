@@ -1,0 +1,11 @@
+n= 2 N=3005579 unresolved=0 morsebad=0 badlower=0 maxroots=5 (b small 5 med 5 large 5) 3n-1=5 maxLowPerGap=2 maxOccSquares/n=2.00
+n= 3 N=1847373 unresolved=0 morsebad=0 badlower=0 maxroots=8 (b small 8 med 8 large 8) 3n-1=8 maxLowPerGap=2 maxOccSquares/n=2.33
+n= 4 N=1293294 unresolved=0 morsebad=0 badlower=0 maxroots=11 (b small 11 med 11 large 11) 3n-1=11 maxLowPerGap=1 maxOccSquares/n=2.50
+n= 5 N=902445 unresolved=0 morsebad=0 badlower=0 maxroots=14 (b small 14 med 14 large 14) 3n-1=14 maxLowPerGap=2 maxOccSquares/n=2.60
+n= 6 N=659344 unresolved=0 morsebad=0 badlower=0 maxroots=17 (b small 15 med 17 large 17) 3n-1=17 maxLowPerGap=1 maxOccSquares/n=2.67
+n= 7 N=510154 unresolved=0 morsebad=0 badlower=0 maxroots=18 (b small 16 med 18 large 18) 3n-1=20 maxLowPerGap=1 maxOccSquares/n=2.43
+n= 8 N=404205 unresolved=0 morsebad=0 badlower=0 maxroots=21 (b small 21 med 19 large 19) 3n-1=23 maxLowPerGap=2 maxOccSquares/n=2.38
+n= 9 N=318673 unresolved=0 morsebad=0 badlower=0 maxroots=24 (b small 18 med 24 large 20) 3n-1=26 maxLowPerGap=1 maxOccSquares/n=2.44
+n=10 N=287140 unresolved=0 morsebad=0 badlower=0 maxroots=27 (b small 21 med 27 large 25) 3n-1=29 maxLowPerGap=1 maxOccSquares/n=2.60
+n=11 N=242548 unresolved=0 morsebad=0 badlower=0 maxroots=26 (b small 26 med 24 large 24) 3n-1=32 maxLowPerGap=1 maxOccSquares/n=2.27
+n=12 N=205967 unresolved=0 morsebad=0 badlower=0 maxroots=33 (b small 21 med 25 large 33) 3n-1=35 maxLowPerGap=1 maxOccSquares/n=2.67

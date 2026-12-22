@@ -1,0 +1,5 @@
+samples 160 non-convergent 0
+two starts same zero, max rel diff 3.874316727389879e-16
+(83) const max 0.0013976695864136137  (52) const max 0.9561091552498453  (53) const max 0.005742462372278737
+final residual of iteration: max over all solves 5.685035733124713e-14 ; solves stuck above 1e-15: 206 of 960
+observed contraction factor: median 2.087159811488783e-06 max 0.0027424204254609327

@@ -1,0 +1,22 @@
+(1)                                      max error 4.11e-40
+(1)T                                     max error 6.29e-41
+(21)                                     max error 1.18e-38
+(28)a (quadrature, tol 1e-3)             max error 3.37e-05
+(28)b (quadrature, tol 1e-3)             max error 7.90e-05
+(40)                                     max error 2.53e-41
+(5)                                      max error 7.05e-38
+(6)                                      max error 5.88e-38
+(9)/(11)                                 max error 2.57e-38
+(HI)                                     max error 2.30e-41
+D pair sum                               max error 6.83e-38
+F1=2V_z                                  max error 3.70e-40
+F1_w=T                                   max error 1.15e-40
+F1_z                                     max error 8.60e-39
+F2=2V_w                                  max error 1.84e-40
+Lzz product rule                         max error 7.49e-39
+reverse symmetry L=i conj L              max error 0.00e+00
+vertical law Q=0                         max error 1.69e-21
+6.3 second jet: a0**2*q1 - p0**2 + p1  -> divide by p0^2: 0 (0 means p1/p0^2+q1/q0^2=1)
+nested shifted grids ok
+exponents: .99/.97-1 = 0.020618556701030855 ; s sqrt(q)/tau power 0.020000000000000018 ; s q^-5/2 power 0.72 > 2/3; wall depth power in beta 1.455
+min Re v/(d+v) for |v|>=d: 0.5001128373893403  (claimed>=.5); min interval penalty on half disk: 2.819338598168949 (claimed>=2)

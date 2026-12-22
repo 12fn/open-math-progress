@@ -1,0 +1,3 @@
+samples 160 non-convergent 31
+two starts same zero, max rel diff 3.429795970930794e-16
+(83) const max 0.0013976695864136137  (52) const max 0.9561091552498453  (53) const max 0.005742462372278737
