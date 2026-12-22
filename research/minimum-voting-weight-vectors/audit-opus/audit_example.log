@@ -1,0 +1,6 @@
+types from voter-level game: 8 [1, 1, 1, 1, 1, 4, 17, 19]
+dual certificate: total-5168 is a nonnegative combination of 5 game constraints
+profiles 57600 minimal winners 626 maximal losers 531
+ILP OPTIMAL 5168.0 5168.0
+enumeration OPTIMAL 32 32
+identical to certificate.json: True

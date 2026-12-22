@@ -13,7 +13,7 @@
 
 ## Open
 
-The bounds do not identify the next term. There is no supported numerical conjecture here about its coefficient, its sign or monotonicity. The triangular progression explains the optimal leading cost of the two constructions. No uniqueness of optimal tree shapes is asserted.
+The proved bounds do not identify the next term. The [referee report](audit-opus/AUDIT.md) sketches a sharper form of §2.2 which gives $`q(k)\ge 1/2+(0.0667+o(1))/\ln\ln k`$, so $`q(k)>1/2`$ for all large $`k`$; a second AI referee derived it again and agrees, but it is not written out in the proof here. The true coefficient and a matching upper bound are open. We make no conjecture about them or about monotonicity. The triangular progression explains the optimal leading cost of the two constructions. No uniqueness of optimal tree shapes is asserted.
 
 ## Refuted shortcuts
 

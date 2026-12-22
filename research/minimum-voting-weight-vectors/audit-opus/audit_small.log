@@ -1,0 +1,9 @@
+20 voters: types 5 OPTIMAL min 840 OPTIMAL optima [(210, 85, 125, 30, 35, 42), (210, 86, 124, 30, 35, 42), (210, 87, 123, 30, 35, 42), (210, 88, 122, 30, 35, 42), (210, 89, 121, 30, 35, 42)]
+ pad 1 n 21 types 5 min 870 870 optima 5
+ pad 2 n 22 types 5 min 900 900 optima 5
+ pad 3 n 23 types 5 min 930 930 optima 5
+ pad 10 n 30 types 5 min 1140 1140 optima 5
+checker rejected 150 {'changed': 83, 'missing': 39, 'duplicate': 28}
+max true step (44, 5, 2184, 6)
+one too many rejected: different winners
+large steps rejected: different winners

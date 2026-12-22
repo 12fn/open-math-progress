@@ -1,0 +1,11 @@
+ILP free weights (13, 21, 8) OPTIMAL min 8736 ref total 8736 OPTIMAL optima 9
+7-type: rows 1399 all same game; ranges [(5565, 5575), (6720, 6731), (11613, 11627), (15351, 15367)]
+   CP-SAT recount OPTIMAL 1399 True
+paper games
+ a,b 11 13 types 5 min 418 ref 418 OPTIMAL OPTIMAL optima 3
+ a,b 13 17 types 5 min 612 ref 612 OPTIMAL OPTIMAL optima 3
+ a,b 11 19 types 6 min 616 ref 616 OPTIMAL OPTIMAL optima 4
+ a,b 17 19 types 7 min 952 ref 952 OPTIMAL OPTIMAL optima 5
+ a,b 17 29 types 8 min 1462 ref 1462 OPTIMAL OPTIMAL optima 6
+ a,b 29 31 types 9 min 2668 ref 2668 OPTIMAL OPTIMAL optima 7
+small five-type three-block games beating 3: [(20, (7, 6, 5), 210, [86, 124], 5), (23, (9, 7, 5), 315, [121, 194], 6), (24, (9, 8, 5), 360, [146, 214], 5)]

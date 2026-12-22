@@ -1,6 +1,6 @@
 # Shared subtrees of evolutionary trees: the leading constant is one half
 
-> **Checking status (22 December 2026):** paper proof; Lean checks separate lemmas and one abstract induction, not the theorem. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then checked line by line by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to credit, wording and links, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof; Lean checks separate lemmas and one abstract induction, not the theorem. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then checked line by line by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to credit, wording and links, all applied. Re-checked on our other machine by a separate AI session: no errors found; one clarifying remark was added. **No human expert has reviewed it.**
 
 **Result.** Let $`n(k)`$ be the least number of leaves in a labelled unrooted binary tree that shares an agreement on at least $`k`$ labels with every such tree on the same labels. Then
 ```math
@@ -25,7 +25,7 @@ Call the tree we choose the *host* and the tree chosen against it the *opponent*
 
 ## Limits
 
-The constructions are asymptotic: the conditions in the proof hold only for enormous $`k`$, and they give no new exact small values. Known values are $`n(4)=6`$ (Habib et al.), $`n(5)=11`$ (Vu-Le) and $`n(6)=19`$ ([our page](../phylogenetic-universal-host-six-leaves/README.md)). The next term of the expansion is open.
+The constructions are asymptotic: the conditions in the proof hold only for enormous $`k`$ (with the parameter $`\eta=1/101`$, from about $`k=2^{2^{2100}}`$), and they give no new exact small values. Known values are $`n(4)=6`$ (Habib et al.), $`n(5)=11`$ (Vu-Le) and $`n(6)=19`$ ([our page](../phylogenetic-universal-host-six-leaves/README.md)). The next term of the expansion is open.
 
 [Lean 4.33.1](lean/README.md) checks 14 declarations, ten of them new ([log](lean/replay.log)). How the lemmas apply to trees, the constructions and the asymptotics are paper arguments.
 
