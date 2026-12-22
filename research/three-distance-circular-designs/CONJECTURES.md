@@ -1,5 +1,7 @@
 # Conjectures, all unproved
 
+The question of whether all large orders work has since been answered: [yes, at every number of distances](../circular-designs-every-distance/README.md). The question below asks for circles of a special form and is still open.
+
 ## A developed row at every order from 17 on
 
 For each integer n ≥ 17 there exists a vector c of n−1 residues with c₀ = 0 whose development as in the proof gives three-distance balance. This would imply existence at every such order, without saying anything about the minimum possible order.

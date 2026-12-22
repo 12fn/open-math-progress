@@ -2,7 +2,7 @@
 
 > **Checking status (22 December 2026):** the finite orders are checked in Lean; the infinite family is a paper proof with exact computer checks. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to one false sentence, the credit and the wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
 
-**Circular words balanced at distances one, two and three exist for every order from 18 through 33 and for every odd multiple of 243.** The infinite family is the residue class 243 modulo 486. It is built from two explicit circles on 27 letters.
+**Circular words balanced at distances one, two and three exist for every order from 18 through 33 and for every odd multiple of 243.** The infinite family is the residue class 243 modulo 486. *(Later on 22 December 2026: a [second page](../circular-designs-every-distance/README.md) proves that every order from 1,700,000 on works, and that for any number of distances all large orders work.)* It is built from two explicit circles on 27 letters.
 
 ## Question and verdict
 
@@ -10,7 +10,7 @@ R. E. L. Aldred, R. A. Bailey, B. D. McKay and I. M. Wanless, [*Circular designs
 
 > It remains an open question as to what other examples of this type exist.
 
-[Section 8, p. 955](https://users.cecs.anu.edu.au/~bdm/papers/CircularDesigns.pdf#page=13) asks again about existence at the same minimal length. The result answers that existence question with infinitely many orders. It leaves the full spectrum open.
+[Section 8, p. 955](https://users.cecs.anu.edu.au/~bdm/papers/CircularDesigns.pdf#page=13) asks again about existence at the same minimal length. The result answers that existence question with infinitely many orders. It leaves the full list of orders open.
 
 Precisely, for each order n stated above, there is a **single** cyclic word s of length L = n(n−1) on n letters. For each d in {1,2,3}, the map from positions i to (s(i), s((i+d) mod L)) is a bijection onto all ordered pairs of different letters. Thus no self-pair occurs at those distances. The theorem concerns neither larger lags nor optimality in a statistical model.
 
