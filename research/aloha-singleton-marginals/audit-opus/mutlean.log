@@ -1,0 +1,8 @@
+bound 17/80->18/80: rejected (2 errors)
+rate 33/160->31/160: rejected (2 errors)
+arrival prob 1/4->1/3 in late: rejected (4 errors)
+shared bit replaced by independent: rejected (3 errors)
+user 3 may succeed in company: rejected (2 errors)
+decoder not nested: rejected (3 errors)
+early-arrival recursion in solution: rejected (3 errors)
+coalesce without drift sign: rejected (2 errors)

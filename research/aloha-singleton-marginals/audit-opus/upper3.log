@@ -1,0 +1,5 @@
+m_3({1,2}) = 0.6316469603017214 mass 0.9999999999999459
+eps=-0.9 lambda3-m3=-0.015: mean Q3 at T/2 17.8, at T 18.3 (dl*T=-900); mean Q1,Q2 0.86,0.86
+eps=-0.9 lambda3-m3=+0.015: mean Q3 at T/2 467.6, at T 916.8 (dl*T=900); mean Q1,Q2 0.88,0.88
+eps=+0.9 lambda3-m3=-0.015: mean Q3 at T/2 18.4, at T 18.3 (dl*T=-900); mean Q1,Q2 0.86,0.84
+eps=+0.9 lambda3-m3=+0.015: mean Q3 at T/2 473.3, at T 921.7 (dl*T=900); mean Q1,Q2 0.87,0.85
