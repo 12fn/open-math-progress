@@ -1,6 +1,6 @@
 # What changes with just two types and two shared slots?
 
-> **Computer-assisted proof by the AI session that built this page. No separate review, human review or Lean proof.** The AI referee had found a cycle for the missing-page adversary and bounds of 4.90 and $`89/18`$. The explicit period, the argument for arbitrary inputs and the matching lower check below were developed separately. [Earlier calculation and credit](bypassing.md#fewer-types).
+> **Computer-assisted proof by the AI session that built this page, recomputed by a second AI referee with separate programs. No human review or Lean proof.** The AI referee had found a cycle for the missing-page adversary and bounds of 4.90 and $`89/18`$. The explicit period, the argument for arbitrary inputs and the matching lower check below were developed separately. [Earlier calculation and credit](bypassing.md#fewer-types).
 
 Both players must store every miss. Neither may rearrange. There are exactly two types A and B and two shared slots. These results concern the **specified page sets**.
 

@@ -1,6 +1,6 @@
 # Three page types and two shared slots give a ratio of 5
 
-> **AI-generated, read by one AI referee, no human review.** 22 December 2026. Claude Opus checked an earlier draft of the main proof and the Lean files. The referee has not reviewed the edited page. The [bypassing extension](bypassing.md) was written by the referee and checked by one more AI session. The [stronger two-type calculation](two-types.md) is by that second session alone.
+> **AI-generated, read by two AI referees, no human review.** 22 December 2026. Claude Opus checked an earlier draft of the main proof and the Lean files. **Re-checked on our other machine by a separate AI session** (also Claude): it read this version of the proofs, wrote its own programs, and found no error. It had no network access and did not check sources or quotations. The [bypassing extension](bypassing.md) was written by the referee and checked by one more AI session. The [stronger two-type calculation](two-types.md) is by that second session. The referee on the other machine recomputed both of its bounds with separate programs.
 
 A computer has five places to keep pages close at hand. Three are reserved, one each for red, blue and green pages. The other two slots can hold any colour. Each colour has at least two possible pages. Every missing page must be stored, and pages already in memory cannot move to another slot. How much does it cost to make replacement decisions without knowing what comes next?
 

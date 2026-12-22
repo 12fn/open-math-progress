@@ -1,6 +1,6 @@
 # Allowing a miss without storing the page
 
-> **Status — written by an AI referee and checked by one more AI session.** Claude Opus wrote the argument and ran simulations. The AI session preparing this page checked each step, made the page selection explicit for few types, and wrote [independent exact checks](checks/bypass.py). No human review or Lean proof.
+> **Status — written by an AI referee and checked by two more AI sessions.** Claude Opus wrote the argument and ran simulations. The AI session preparing this page checked each step, made the page selection explicit for few types, and wrote [independent exact checks](checks/bypass.py). No human review or Lean proof.
 
 Use the [same slots and fault costs](README.md#the-rules). Both players can now bypass. Either, both or neither may also rearrange residents for free. A load replaces at most one page. A bypass leaves the resident set unchanged.
 
@@ -60,7 +60,7 @@ The rule makes no swaps. The charge uses only the offline resident set and the f
 
 ## Fewer types
 
-When $`1\le |I|\le n`$, use $`J=I`$. The upper proof is unchanged. If those types together have at least $`L+1`$ pages, first select $`k_i+1`$ from each. This uses $`\sum_{i\in I} k_i+|I|\le L+1`$ pages. Complete the selection arbitrarily within $`I`$ to exactly $`L+1`$. Removing any one still leaves every dedicated pool fillable. The lower proof now gives equality too. If all the pages fit, a fixed placement costs only a bounded number of faults.
+When $`1\le |I|\le n`$, use $`J=I`$. The upper proof is unchanged. If those types together have at least $`L+1`$ pages, first select $`k_i+1`$ from each. This uses $`\sum_{i\in I} k_i+|I|\le L+1`$ pages. Complete the selection arbitrarily within $`I`$ to exactly $`L+1`$. Removing any one still leaves every dedicated pool fillable. The lower proof now gives equality too. If all the pages of these types fit, or if no type can overflow, a fixed placement costs only a bounded number of faults and the theorem's formula does not apply.
 
 **Without bypassing**, the upper bound $`L`$ survives by [§5 of the proof](proof.md#5-extension-to-unequal-capacities-and-more-types). With fewer than $`n+1`$ types the criterion based on the largest minimally infeasible set can already fail for a fixed page set. At $`n=2`$, with dedicated capacities $`(2,1)`$ and three pages of each type, the referee found that always asking for the missing page forces less than 5. The referee reported a cycle of 89 online faults against 18 offline and a lower bound of 4.90. For capacities $`(1,1)`$ and page counts $`(3,2)`$ the referee obtained 4. The [separate calculation](two-types.md) verifies these observations and goes further.
 
