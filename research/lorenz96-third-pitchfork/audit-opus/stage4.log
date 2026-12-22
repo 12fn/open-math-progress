@@ -1,0 +1,4 @@
+step 2 alpha,beta -0.33333333 -0.33333333 supercritical
+step 3 n 8 F* -6.6 alpha 0.3998681 beta 0.29634047 opens toward F<F* subcritical eigs>0: 3
+step 4 n 16 F* -8.0107123068277 alpha -0.37081537 beta -0.23484699 opens toward F<F* supercritical eigs>0: 6
+step 5 n 32 F* -8.43604079032886 alpha 0.77143452 beta 0.61304551 opens toward F<F* subcritical eigs>0: 13

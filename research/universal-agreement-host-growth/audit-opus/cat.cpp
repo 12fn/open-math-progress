@@ -1,0 +1,16 @@
+// Caterpillar claim: Delannoy opponents, rooted capacity by exhaustion, exact c(k) for small k, sec 1.2 joining step.
+#include "trees.h"
+long long D(int p,int q){if(!p||!q)return 1;return D(p-1,q)+D(p,q-1)+D(p-1,q-1);}
+Tree del(int p,int q,int&nx){Tree t;if(!p||!q){t.leaf(nx++);return t;}Tree A=del(p-1,q,nx),B=del(p-1,q-1,nx),C=del(p,q-1,nx);int a=t.add(A),b=t.add(B),c=t.add(C);int i=t.join(a,c);t.join(i,b);return t;}
+// longest increasing/decreasing run = rooted MAST with comb peeling largest / smallest first
+pair<int,int> runs(const Tree&t){VI L=leaves(t);sort(L.begin(),L.end());VI M(L.rbegin(),L.rend());return{Rmast(comb(M),t),Rmast(comb(L),t)};}
+int main(){Rng g(5);long bad=0;
+  for(int p=1;p<=6;p++)for(int q=1;q<=6;q++){if(D(p,q)>2000)continue;int nx=0;Tree t=del(p,q,nx);assert(nx==D(p,q));auto r=runs(t);int A=Amast(comb(iota_(nx)),t);bool ok=r.first<=p+1&&r.second<=q+1&&A<=p+q+3;bad+=!ok;printf("D(%d,%d)=%d runs=(%d,%d) unrooted A=%d <= p+q+3=%d %s\n",p,q,nx,r.first,r.second,A,p+q+3,ok?"ok":"BAD");}
+  // exhaustive capacity: max order of rooted tree with inc<=p+1, dec<=q+1 (hereditary, add largest leaf)
+  for(auto pq:vector<pair<int,int>>{{1,1},{1,2},{2,1},{1,3},{3,1},{1,4}}){int p=pq.first,q=pq.second;vector<Tree> cur(1);cur[0].leaf(0);int n=1;while(cur.size()){vector<Tree> nx;for(auto&t:cur)for(int e=0;e<t.size();e++){if(false)continue;Tree u=t;VI par(u.size(),-1);for(int x=0;x<u.size();x++)if(u.l[x]>=0)par[u.l[x]]=par[u.r[x]]=x;int x=u.leaf(n);int y=u.join(e,x);u.root=t.root;if(par[e]<0)u.root=y;else(u.l[par[e]]==e?u.l[par[e]]:u.r[par[e]])=y;auto r=runs(u);if(r.first<=p+1&&r.second<=q+1)nx.push_back(u);}if(nx.empty())break;n++;cur=nx;if(nx.size()>3000000)break;}printf("capacity(%d,%d) exhaustive=%d Delannoy=%lld %s\n",p,q,n,D(p,q),n==D(p,q)?"ok":"BAD");bad+=n!=D(p,q);}
+  // exact c(k)
+  for(int k:{4,5}){vector<Tree> cur(1);{Tree&t=cur[0];int a=t.leaf(1),b=t.leaf(2);t.join(a,b);} // unrooted trees rooted at leaf 0
+    int n=3;while(true){vector<Tree> nx;for(auto&t:cur)for(int e=0;e<t.size();e++){Tree u=t;VI par(u.size(),-1);for(int x=0;x<u.size();x++)if(u.l[x]>=0)par[u.l[x]]=par[u.r[x]]=x;int x=u.leaf(n);int y=u.join(e,x);u.root=t.root;if(par[e]<0)u.root=y;else(u.l[par[e]]==e?u.l[par[e]]:u.r[par[e]])=y;Tree w=u;int o=w.root;int z=w.leaf(0);w.join(z,o);if(Amast(comb(iota_(n+1)),w)<k)nx.push_back(u);}printf("k=%d n=%d avoiders of the ordered caterpillar: %zu\n",k,n+1,nx.size());fflush(stdout);if(nx.empty()){printf("c(%d)=%d; paper bounds: > %d, < %.0f; Vu-Le D(k-3,k-2)+2=%lld\n",k,n+1,(int)1,2.0*k*(k-1)*(k-1)*(k*k*pow(1+sqrt(2),k-3)+1),D(k-3,k-2)+2);break;}n++;cur=nx;if(nx.size()>4000000){puts("cap");break;}}}
+  // joining: inc run in clade A (smaller labels), dec run in clade B (larger labels), disjoint clades => common unrooted
+  for(int it=0;it<3000;it++){int n=4+g()%40;Tree t=uniformTree(shuf(n,g),g);VI sz(t.size(),0);int cut=1+g()%(n-1);int A=Amast(comb(iota_(n)),t);if(t.l[t.root]<0)continue;for(int s=0;s<2;s++){int a=t.l[t.root],b=t.r[t.root];if(s)swap(a,b);VI la=leaves(t,a),lb=leaves(t,b);vector<char>ka(n,0),kb(n,0);int x=0,y=0;for(int q:la)if(q<cut)ka[q]=1,x++;for(int q:lb)if(q>=cut)kb[q]=1,y++;int P=x?runs(restrict_(t,ka)).first:0,Q=y?runs(restrict_(t,kb)).second:0;if(P+Q>A){bad++;puts("BAD join");}}}
+  printf("bad=%ld\n",bad);}

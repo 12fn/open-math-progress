@@ -1,0 +1,4 @@
+packings used 100 (skipped as numerically degenerate 0) triangles 3476 small vertices 375
+max |angle sum-2pi| 2.66e-15  max |triangle area-period| 2.84e-14  max |sum E-(d V-discs)| 4.26e-14
+min local slack 1.104e-04  min vertex sum minus surplus 1.184e-02  min paired signed distance 2.765e-03  max density 0.905627 (d=0.906900)
+distinct small coronas 20, (2,2,1) seen 25

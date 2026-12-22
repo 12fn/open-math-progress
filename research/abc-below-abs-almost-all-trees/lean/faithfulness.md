@@ -1,6 +1,6 @@
 # What the kernel checks
 
-Run **bash check.sh** here with Lean 4.33.1 and Mathlib already built in the specified formal-conjectures environment. The script reads packages from FC, defaulting to the environment in the request. **python3 mutate.py** builds a temporary copy with the second root row increased by one unit. The convolution check must fail. The checked theorem is **FreeTreeSign.sign_limit**. Its reported axioms are propext, Classical.choice and Quot.sound. The closed tests use decide +kernel.
+Run **bash check.sh** here with Lean 4.33.1 and Mathlib already built in the specified formal-conjectures environment. The script reads packages from FC, defaulting to `$HOME/lean/formal-conjectures`. **python3 mutate.py** builds a temporary copy with the second root row increased by one unit. The convolution check must fail. The checked theorem is **FreeTreeSign.sign_limit**. Its reported axioms are propext, Classical.choice and Quot.sound. The closed tests use decide +kernel.
 
 This is a **conditional formalization** for the unrestricted unlabelled sign question. It does not formalize tree enumeration or the analytic theorem. It provides an independent, smaller sign certificate using just part of the numerator. It does not assert the narrow two-sided intervals of the main Python checker.
 

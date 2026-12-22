@@ -1,0 +1,6 @@
+Terminated
+
+real	15m33.853s
+user	6m51.177s
+sys	0m0.438s
+and with no error printed. Plain UBSan replay passed (replay_ubsan.log).

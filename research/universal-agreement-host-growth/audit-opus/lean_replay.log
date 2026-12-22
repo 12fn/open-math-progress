@@ -1,0 +1,21 @@
+== Bounds.lean
+'Hosts.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hosts.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hosts.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Reverse.lean
+'Hosts.reverseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Rooting.lean
+'Hosts.unrootedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Rows.lean
+'Hosts.selectRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hosts.pathMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Short.lean
+'Hosts.Short.shortTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+== Threshold.lean
+'Hosts.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

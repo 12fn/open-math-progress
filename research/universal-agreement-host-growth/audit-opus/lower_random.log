@@ -1,0 +1,11 @@
+random hosts: clade steps 163579 violations 0 max(rooted_transv-(2t-1))=0
+
+real	0m6.024s
+user	0m5.495s
+negative control, reversal removed:
+random hosts: clade steps 163579 violations 323 max(rooted_transv-(2t-1))=7
+    124 VIOLATION rt<=2*Tt-1||rt<=1 rooted transversal 10 t=5
+     78 VIOLATION rt<=2*Tt-1||rt<=1 rooted transversal 11 t=5
+     40 VIOLATION rt<=2*Tt-1||rt<=1 rooted transversal 8 t=4
+     33 VIOLATION rt<=2*Tt-1||rt<=1 rooted transversal 12 t=5
+     20 VIOLATION rt<=2*Tt-1||rt<=1 rooted transversal 13 t=5

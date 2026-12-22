@@ -1,0 +1,20 @@
+table in proof.md equals certificate headers: True
+vertex checks 67320 worst ratio (must be >=1) (1.0007889736460676, (1, 2, 2), 1, 0.45323166666666664) 221 ratio 1.0001853815348094
+r=.48 (2, 2, 1) 2pi-tight sum -0.21253363654721583
+r=.48 (1, 2, 2) 2pi-tight sum 0.22403053655564575
+r=.48 (1, 4, 0) 2pi-tight sum -0.16257230498244463
+r=.48 (3, 2, 0) 2pi-tight sum -0.6490978096500774
+r=.48 (4, 0, 0) 2pi-tight sum 0.34813840998174905
+formula (3) residual: 0
+T*d/da S residual 0
+T*d/da ti residual 0
+T*d/da tj residual 0
+T*d/da tk residual 0
+d 0.9068996821171089
+flow 8-4-1 max on gap 0.900378 at 0.4532 ends 0.900378 0.890231
+flow 8-7-3 max on gap 0.897794 at 0.4917 ends 0.887717 0.897794
+flow 9-2 max on gap 0.888800 at 0.4917 ends 0.876061 0.888800
+flow 5-1 max on gap 0.886293 at 0.4532 ends 0.886293 0.874168
+flow 9-6-1 max on gap 0.819252 at 0.4532 ends 0.819252 0.811525
+flow 9cba max on gap 0.875660 at 0.4532 ends 0.875660 0.869665
+sanity: 8-4-1 at .4142 0.920151 (known .920151)  crossing check f841(.4378)-d=2.0e-05 f873(.5165)-d=2.5e-05 9-6-1 at .3492 0.924649

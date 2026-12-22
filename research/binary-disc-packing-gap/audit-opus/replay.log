@@ -1,0 +1,16 @@
+verified 4532..4570
+verified 4570..4610
+verified 4610..4650
+verified 4650..4690
+verified 4690..4730
+verified 4730..4770
+verified 4770..4810
+verified 4810..4850
+verified 4850..4880
+verified 4880..4900
+verified 4900..4917
+PASS slabs 11 nodes 4889820 d 31663 v 2397014 x 16255
+
+real	0m42.606s
+user	0m18.668s
+sys	0m0.006s

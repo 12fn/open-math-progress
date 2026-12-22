@@ -1,0 +1,108 @@
+d=1 K=4 W=16 n=64 uniform                        R=13 A=14
+d=1 K=4 W=16 n=64 randsplit                      R=15 A=15
+d=1 K=4 W=16 n=64 balanced-shuffled              R=12 A=14
+d=1 K=4 W=16 n=64 transposed                     R=12 A=12
+d=1 K=4 W=16 n=64 reversed-comb-shuffled-rows    R=4 A=19
+d=1 K=4 W=16 n=64 balanced-positions-within-rows R=20 A=20
+d=1 K=4 W=16 n=64 bit-reversed                   R=12 A=12
+d=1 K=4 W=16 n=64 square-block-comb              R=7 A=11
+d=1 K=4 W=16 n=64 mixture-local                  R=21 A=21
+d=1 K=8 W=16 n=128 uniform                        R=17 A=19
+d=1 K=8 W=16 n=128 randsplit                      R=18 A=18
+d=1 K=8 W=16 n=128 balanced-shuffled              R=18 A=19
+d=1 K=8 W=16 n=128 transposed                     R=16 A=16
+d=1 K=8 W=16 n=128 reversed-comb-shuffled-rows    R=5 A=20
+d=1 K=8 W=16 n=128 balanced-positions-within-rows R=40 A=40
+d=1 K=8 W=16 n=128 bit-reversed                   R=16 A=16
+d=1 K=8 W=16 n=128 square-block-comb              R=8 A=13
+d=1 K=8 W=16 n=128 mixture-local                  R=27 A=27
+d=1 K=8 W=64 n=512 uniform                        R=27 A=32
+d=1 K=8 W=64 n=512 randsplit                      R=36 A=36
+d=1 K=8 W=64 n=512 balanced-shuffled              R=34 A=34
+d=1 K=8 W=64 n=512 transposed                     R=32 A=32
+d=1 K=8 W=64 n=512 reversed-comb-shuffled-rows    R=5 A=68
+d=1 K=8 W=64 n=512 balanced-positions-within-rows R=56 A=56
+d=1 K=8 W=64 n=512 bit-reversed                   R=32 A=32
+d=1 K=8 W=64 n=512 square-block-comb              R=12 A=21
+d=1 K=8 W=64 n=512 mixture-local                  R=49 A=49
+d=1 K=16 W=64 n=1024 uniform                        R=38 A=48
+d=1 K=16 W=64 n=1024 randsplit                      R=56 A=56
+d=1 K=16 W=64 n=1024 balanced-shuffled              R=55 A=55
+d=1 K=16 W=64 n=1024 transposed                     R=48 A=48
+d=1 K=16 W=64 n=1024 reversed-comb-shuffled-rows    R=6 A=70
+d=1 K=16 W=64 n=1024 balanced-positions-within-rows R=112 A=112
+d=1 K=16 W=64 n=1024 bit-reversed                   R=48 A=48
+d=1 K=16 W=64 n=1024 square-block-comb              R=13 A=23
+d=1 K=16 W=64 n=1024 mixture-local                  R=78 A=78
+d=2 K=4 W=4 n=256 uniform                        R=21 A=26
+d=2 K=4 W=4 n=256 randsplit                      R=29 A=29
+d=2 K=4 W=4 n=256 balanced-shuffled              R=27 A=28
+d=2 K=4 W=4 n=256 transposed                     R=48 A=72
+d=2 K=4 W=4 n=256 reversed-comb-shuffled-rows    R=9 A=14
+d=2 K=4 W=4 n=256 balanced-positions-within-rows R=144 A=144
+d=2 K=4 W=4 n=256 bit-reversed                   R=20 A=20
+d=2 K=4 W=4 n=256 square-block-comb              R=10 A=15
+d=2 K=4 W=4 n=256 mixture-local                  R=43 A=46
+d=2 K=4 W=8 n=1024 uniform                        R=40 A=49
+d=2 K=4 W=8 n=1024 randsplit                      R=51 A=51
+d=2 K=4 W=8 n=1024 balanced-shuffled              R=50 A=50
+d=2 K=4 W=8 n=1024 transposed                     R=128 A=128
+d=2 K=4 W=8 n=1024 reversed-comb-shuffled-rows    R=13 A=22
+d=2 K=4 W=8 n=1024 balanced-positions-within-rows R=256 A=256
+d=2 K=4 W=8 n=1024 bit-reversed                   R=32 A=32
+d=2 K=4 W=8 n=1024 square-block-comb              R=16 A=21
+d=2 K=4 W=8 n=1024 mixture-local                  R=86 A=88
+d=2 K=8 W=4 n=1024 uniform                        R=41 A=48
+d=2 K=8 W=4 n=1024 randsplit                      R=53 A=55
+d=2 K=8 W=4 n=1024 balanced-shuffled              R=56 A=57
+d=2 K=8 W=4 n=1024 transposed                     R=192 A=216
+d=2 K=8 W=4 n=1024 reversed-comb-shuffled-rows    R=11 A=19
+d=2 K=8 W=4 n=1024 balanced-positions-within-rows R=576 A=576
+d=2 K=8 W=4 n=1024 bit-reversed                   R=40 A=40
+d=2 K=8 W=4 n=1024 square-block-comb              R=12 A=19
+d=2 K=8 W=4 n=1024 mixture-local                  R=102 A=102
+d=3 K=3 W=3 n=729 uniform                        R=29 A=35
+d=3 K=3 W=3 n=729 randsplit                      R=47 A=48
+d=3 K=3 W=3 n=729 balanced-shuffled              R=48 A=48
+d=3 K=3 W=3 n=729 transposed                     R=155 A=161
+d=3 K=3 W=3 n=729 reversed-comb-shuffled-rows    R=12 A=17
+d=3 K=3 W=3 n=729 balanced-positions-within-rows R=193 A=215
+d=3 K=3 W=3 n=729 bit-reversed                   R=36 A=38
+d=3 K=3 W=3 n=729 square-block-comb              R=13 A=17
+d=3 K=3 W=3 n=729 mixture-local                  R=70 A=84
+d=3 K=2 W=5 n=1000 uniform                        R=42 A=46
+d=3 K=2 W=5 n=1000 randsplit                      R=54 A=54
+d=3 K=2 W=5 n=1000 balanced-shuffled              R=52 A=52
+d=3 K=2 W=5 n=1000 transposed                     R=172 A=177
+d=3 K=2 W=5 n=1000 reversed-comb-shuffled-rows    R=13 A=20
+d=3 K=2 W=5 n=1000 balanced-positions-within-rows R=208 A=208
+d=3 K=2 W=5 n=1000 bit-reversed                   R=41 A=41
+d=3 K=2 W=5 n=1000 square-block-comb              R=14 A=19
+d=3 K=2 W=5 n=1000 mixture-local                  R=83 A=83
+balanced m=16 hillclimbed min R=4, bound (4) gives R>=2.00
+balanced m=32 hillclimbed min R=6, bound (4) gives R>=2.16
+balanced m=64 hillclimbed min R=7, bound (4) gives R>=2.31
+balanced m=128 hillclimbed min R=9, bound (4) gives R>=2.46
+hill-climbed min A(T,V), n=64, caterpillar: 9
+hill-climbed min A(T,V), n=64, balanced: 10
+hill-climbed min A(T,V), n=64, T_1 K=4 W=16: 10
+hill-climbed min A(T,V), n=64, T_2 K=2 W=4: 10
+best cell >= D/W                              19575 checks
+candidate < 2D                                333980 checks
+combined set is a rooted agreement            6434 checks
+decomposition covers row                      40237 checks
+greedy assigns all rows                       6434 checks
+lemma (4)                                     3004 checks
+lemma (4) on index trees                      6434 checks
+lemma (4) one-step cell >= m/4t               3000 checks
+lose <=1 candidate per row                    39476 checks
+off subtree < D                               848026 checks
+path mass <= mu(D+E)                          333980 checks
+path matching M => A>=ceil(sqrt M)            1296 checks
+row count                                     40237 checks
+row meeting D has a candidate                 40237 checks
+max rows picked 16, max combined agreement 96, row-count tightness 0.973, violations 0
+
+real	0m42.273s
+user	0m27.086s
+sys	0m0.094s

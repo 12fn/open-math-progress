@@ -1,0 +1,30 @@
+PASS: geometric cancellation, record exclusions, padding, counts, strict comparison
+control accepted
+port rejected
+direction rejected
+exclusion rejected
+padding rejected
+perimeter rejected
+budget rejected
+threshold rejected
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Faces
+Checking Inject
+Checking Count
+Checking Root
+Checking Glue
+Checking Pack
+Checking Limit
+'Oct.chang_shrock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oct.root_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:13:50: error: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (Fintype.card Triple = 144) = true → decide (Fintype.card Triple = 144) = true
+PASS: kernel rejected the changed triple count
+
+real	0m49.685s
+user	0m16.682s
+sys	0m3.683s

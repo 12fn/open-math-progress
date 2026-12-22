@@ -1,0 +1,20 @@
+free 1 states 1 rate 1.316074013 
+free 2 states 2 rate 1.671497729 ratio^(1/4) 2.122908461
+free 3 states 5 rate 1.800067391 ratio^(1/4) 2.087635687
+free 4 states 14 rate 1.866134222 ratio^(1/4) 2.079242844
+free 5 states 42 rate 1.906314939 ratio^(1/4) 2.075877622
+free 6 states 132 rate 1.933318706 ratio^(1/4) 2.074184866
+free 7 states 429 rate 1.952710087 ratio^(1/4) 2.073211792
+free 8 states 1430 rate 1.967308613 ratio^(1/4) 2.072600308
+cyl 2 states 2 rate 1.895151137
+cyl 3 states 5 rate 1.993309106
+cyl 4 states 14 rate 2.027573303
+cyl 5 states 42 rate 2.043310527
+cyl 6 states 132 rate 2.051801192
+cyl 7 states 429 rate 2.056891378
+cut 1 states 2 face-record upper value 2.133273505
+cut 2 states 5 face-record upper value 2.112474419
+cut 3 states 14 face-record upper value 2.101843790
+cut 4 states 42 face-record upper value 2.095495186
+cut 5 states 132 face-record upper value 2.091290338
+cut 6 states 429 face-record upper value 2.088303659

@@ -1,0 +1,21 @@
+SURVIVED     control: comment only
+caught       bounds.txt value +1 at h=60 :: ./check.g3X2gc/recomputed.txt bounds.txt differ: byte 518, line 49
+caught       bounds.txt row dropped :: ./check.XdE7It/recomputed.txt bounds.txt differ: byte 810, line 72
+caught       DP: turns dropped (v from 1) :: run.sh: line 8: 2121656 Aborted                 (core dumped) "$work/bounds" > "$work/recomputed.txt"
+caught       DP: branches dropped (v only 0) :: ./check.NnLKsS/recomputed.txt bounds.txt differ: byte 4, line 1
+caught       DP: child length j stops at u-1 :: ./check.xYhwsi/recomputed.txt bounds.txt differ: byte 11, line 2
+caught       DP: adjacent-node doubling removed :: cc1plus: all warnings being treated as errors
+caught       DP: internal ladder l=k :: ./check.3O0bNX/recomputed.txt bounds.txt differ: byte 3, line 1
+SURVIVED     DP: final cut loses k=1
+caught       DP: cube weight 24->23 :: ./check.7f0cnz/recomputed.txt bounds.txt differ: byte 4, line 1
+caught       winner formula trace sign :: AssertionError
+caught       winner formula T=3M->2M :: AssertionError
+caught       winner unbalanced for all h :: AssertionError: (1, 1, 6, Fraction(3910841, 1080))
+caught       balanced triples not excluded :: AssertionError: (2, 3, 3, Fraction(1494019, 324))
+SURVIVED     small.py: wrong matching count
+caught       small.py: balanced flag on wrong extension :: AssertionError
+SURVIVED     star bound: B 2/3 -> 3/5 (makes bound too small)
+SURVIVED     star bound: L omitted
+SURVIVED     star bound: extreme triples skipped (x from 2)
+# rerun by hand: the first doubling mutant only died on an unused-parameter warning, which proves nothing
+SURVIVED     DP: adjacent-node doubling removed, written so that it compiles (table is byte-identical)

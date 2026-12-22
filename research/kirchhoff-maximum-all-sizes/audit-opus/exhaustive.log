@@ -1,0 +1,9 @@
+h 3 systems 2 winner is balanced True ties 1 M 5 max 12057/26 = 463.7307692307692 second (.(...).) 448.6
+h 4 systems 5 winner is balanced True ties 1 M 9 max 15921/14 = 1137.2142857142858 second ((.(...).)..) 1026.1542087542089
+h 5 systems 12 winner is balanced True ties 1 M 13 max 14925432233/6500970 = 2295.8777279390615 second (.((.(...).)..).) 2025.2902709028817
+h 6 systems 37 winner is balanced True ties 1 M 19 max 1677206797536002/385007563395 = 4356.2957120799865 second ((.(.(...).).).(...)) 4009.8698555514356
+h 7 systems 123 winner is balanced True ties 1 M 28 max 2224382712719/278995905 = 7972.814915398131 second ((.(.(...).).).(.(...).)) 7283.456233074379
+h 8 systems 446 winner is balanced True ties 1 M 37 max 21386904228015290129233/1650311474676787650 = 12959.31377572461 second ((.(.(...).).).(.(.(...).).)) 11819.075312683342
+h 9 systems 1689 winner is balanced True ties 1 M 49 max 2897391076700141173201836/140415381305693490425 = 20634.428007515293 second (.((.(.(.(...).).).).(.(...).)).) 19393.56952571151
+h 10 systems 6693 winner is balanced True ties 1 M 65 max 4229082916351594731/130708758901336 = 32355.007819666233 second (.((.(.(.(...).).).).(.(.(...).).)).) 30392.224552569813
+exit 0

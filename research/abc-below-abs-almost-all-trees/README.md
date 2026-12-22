@@ -1,13 +1,13 @@
 # Almost all trees have ABC below ABS
 
-> **Checking status (22 December 2026):** paper proof with certified numerical bounds. Lean checks only a conditional statement about the sign. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the scope of some side statements, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof with certified numerical bounds. Lean checks only a conditional statement about the sign. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and the scope of some side statements, all applied. **Re-checked on our other machine** (22 December 2026) by a separate AI referee (Anthropic Claude), who worked from the proof with their own programs, recomputed the constants and side results, and found no error. **No human expert has reviewed it.**
 
 **Verdict — the limiting proportion is one.** For unlabelled free trees,
 \[
  \boxed{\lim_{n\to\infty}\frac{t_n}{T_n}=1},\qquad
  -0.02067708147<\lim_{n\to\infty}\frac{E(ABC-ABS)}{n}<-0.02067708145 .
 \]
-The same constant is the limit in probability of the normalized difference. The fraction of exceptions is exponentially small.
+The same constant is the limit in probability of the normalized difference. The fraction of exceptions is exponentially small. The limit sets in slowly: by direct count the proportion is 0.41 at n = 20, passes one half at n = 22 and is 0.77 at n = 25.
 
 That Θ/n converges in probability to some constant is a routine consequence of known methods. Li and Li pass from fixed degree pairs to a full edge sum by truncation in their Theorem 5, and local limits and transfer theorems for unrooted trees (Stufler) with central limit theorems for additive tree functionals (Janson; Wagner; Ralaivaosaona, Šileikis and Wagner; Olsson and Wagner) point the same way. What decides the question is the sign of that constant, which we certify. The new content is the certified constants, the exponential rate, the sharp exceptional count for chemical trees and the transition between caps 29 and 30. Links are in **PRIOR_WORK.md**.
 
@@ -29,7 +29,7 @@ to \(\Theta\).
 
 **proof.md** gives the paper proof. In §§3–5, marking the edge score in planted trees yields a scalar critical equation even with infinitely many degrees. Passing to free trees cancels the first square-root term for every nearby marking. The next odd term gives linear mean and variance and an exponential concentration bound. Two distinct scores on planted trees of the same size and root degree ensure a positive variance slope. In §6 the two nonnegative scores \(1+\Theta_{\rm edge}\) and \(1-\Theta_{\rm edge}\) turn finite lower sums into rigorous bounds on both sides of the mean.
 
-Section 5 uses the statement of [Li and Li, Corollary 4](https://arxiv.org/pdf/1003.4810#page=9), for a fixed finite collection of degree pairs. We prove that statement here and do not import it. Section 2 explains why the cited arXiv proof's application of Lemma 1 to the free series leaves a gap. Sections 3–5 prove the needed result independently, including its constants. No assumption about concentration uniformly in growing degrees is made.
+Section 5 uses the statement of [Li and Li, Corollary 4](https://arxiv.org/pdf/1003.4810#page=9), for a fixed finite collection of degree pairs. We prove that statement here and do not import it. Section 2 notes one hypothesis of Lemma 1 that the arXiv version does not check for the free-tree series. We do not claim that the statement fails, and we have not read the journal version. Sections 3–5 prove the needed result independently, including its constants. No assumption about concentration uniformly in growing degrees is made.
 
 | Uniform model | Strict interval for the limiting \(\Theta/n\) |
 |---|---|

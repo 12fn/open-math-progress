@@ -1,0 +1,9 @@
+h 3 q>=2 systems 0 max charge by enumeration 0 author table None K/hi max 0.98513 lo/K min 0.68955
+h 4 q>=2 systems 2 max charge by enumeration 1205 author table None K/hi max 0.99033 lo/K min 0.68955
+h 5 q>=2 systems 8 max charge by enumeration 2377 author table None K/hi max 0.99259 lo/K min 0.68955
+h 6 q>=2 systems 32 max charge by enumeration 4346 author table 4346 K/hi max 0.99412 lo/K min 0.68955
+h 7 q>=2 systems 116 max charge by enumeration 7350 author table 7350 K/hi max 0.9952 lo/K min 0.68955
+h 8 q>=2 systems 438 max charge by enumeration 12243 author table 12243 K/hi max 0.99592 lo/K min 0.68955
+h 9 q>=2 systems 1679 max charge by enumeration 18929 author table 18929 K/hi max 0.9965 lo/K min 0.68955
+random larger trees ok
+exit 0

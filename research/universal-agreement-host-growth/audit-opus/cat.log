@@ -1,0 +1,59 @@
+D(1,1)=3 runs=(2,2) unrooted A=3 <= p+q+3=5 ok
+D(1,2)=5 runs=(2,3) unrooted A=4 <= p+q+3=6 ok
+D(1,3)=7 runs=(2,4) unrooted A=5 <= p+q+3=7 ok
+D(1,4)=9 runs=(2,5) unrooted A=6 <= p+q+3=8 ok
+D(1,5)=11 runs=(2,6) unrooted A=7 <= p+q+3=9 ok
+D(1,6)=13 runs=(2,7) unrooted A=8 <= p+q+3=10 ok
+D(2,1)=5 runs=(3,2) unrooted A=4 <= p+q+3=6 ok
+D(2,2)=13 runs=(3,3) unrooted A=5 <= p+q+3=7 ok
+D(2,3)=25 runs=(3,4) unrooted A=6 <= p+q+3=8 ok
+D(2,4)=41 runs=(3,5) unrooted A=7 <= p+q+3=9 ok
+D(2,5)=61 runs=(3,6) unrooted A=8 <= p+q+3=10 ok
+D(2,6)=85 runs=(3,7) unrooted A=9 <= p+q+3=11 ok
+D(3,1)=7 runs=(4,2) unrooted A=5 <= p+q+3=7 ok
+D(3,2)=25 runs=(4,3) unrooted A=6 <= p+q+3=8 ok
+D(3,3)=63 runs=(4,4) unrooted A=7 <= p+q+3=9 ok
+D(3,4)=129 runs=(4,5) unrooted A=8 <= p+q+3=10 ok
+D(3,5)=231 runs=(4,6) unrooted A=9 <= p+q+3=11 ok
+D(3,6)=377 runs=(4,7) unrooted A=10 <= p+q+3=12 ok
+D(4,1)=9 runs=(5,2) unrooted A=6 <= p+q+3=8 ok
+D(4,2)=41 runs=(5,3) unrooted A=7 <= p+q+3=9 ok
+D(4,3)=129 runs=(5,4) unrooted A=8 <= p+q+3=10 ok
+D(4,4)=321 runs=(5,5) unrooted A=9 <= p+q+3=11 ok
+D(4,5)=681 runs=(5,6) unrooted A=10 <= p+q+3=12 ok
+D(4,6)=1289 runs=(5,7) unrooted A=11 <= p+q+3=13 ok
+D(5,1)=11 runs=(6,2) unrooted A=7 <= p+q+3=9 ok
+D(5,2)=61 runs=(6,3) unrooted A=8 <= p+q+3=10 ok
+D(5,3)=231 runs=(6,4) unrooted A=9 <= p+q+3=11 ok
+D(5,4)=681 runs=(6,5) unrooted A=10 <= p+q+3=12 ok
+D(5,5)=1683 runs=(6,6) unrooted A=11 <= p+q+3=13 ok
+D(6,1)=13 runs=(7,2) unrooted A=8 <= p+q+3=10 ok
+D(6,2)=85 runs=(7,3) unrooted A=9 <= p+q+3=11 ok
+D(6,3)=377 runs=(7,4) unrooted A=10 <= p+q+3=12 ok
+D(6,4)=1289 runs=(7,5) unrooted A=11 <= p+q+3=13 ok
+capacity(1,1) exhaustive=3 Delannoy=3 ok
+capacity(1,2) exhaustive=5 Delannoy=5 ok
+capacity(2,1) exhaustive=5 Delannoy=5 ok
+capacity(1,3) exhaustive=7 Delannoy=7 ok
+capacity(3,1) exhaustive=7 Delannoy=7 ok
+capacity(1,4) exhaustive=9 Delannoy=9 ok
+k=4 n=4 avoiders of the ordered caterpillar: 2
+k=4 n=5 avoiders of the ordered caterpillar: 2
+k=4 n=6 avoiders of the ordered caterpillar: 0
+c(4)=6; paper bounds: > 1, < 2853; Vu-Le D(k-3,k-2)+2=7
+k=5 n=4 avoiders of the ordered caterpillar: 3
+k=5 n=5 avoiders of the ordered caterpillar: 14
+k=5 n=6 avoiders of the ordered caterpillar: 78
+k=5 n=7 avoiders of the ordered caterpillar: 422
+k=5 n=8 avoiders of the ordered caterpillar: 1768
+k=5 n=9 avoiders of the ordered caterpillar: 4920
+k=5 n=10 avoiders of the ordered caterpillar: 8168
+k=5 n=11 avoiders of the ordered caterpillar: 7040
+k=5 n=12 avoiders of the ordered caterpillar: 2520
+k=5 n=13 avoiders of the ordered caterpillar: 0
+c(5)=13; paper bounds: > 1, < 23474; Vu-Le D(k-3,k-2)+2=27
+bad=0
+
+real	0m8.749s
+user	0m5.279s
+sys	0m0.165s

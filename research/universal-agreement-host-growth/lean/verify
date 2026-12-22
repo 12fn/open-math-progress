@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+./run --version
+for src in Rooting Reverse Short Rows Threshold Bounds; do
+    printf '\n%s\n' "$src"
+    output=$(./run "$src.lean") || { printf '%s\n' "$output"; exit 1; }
+    printf '%s\n' "$output"
+    if [[ "$output" == *sorryAx* || "$output" == *"warning:"* ]]; then
+        exit 1
+    fi
+done

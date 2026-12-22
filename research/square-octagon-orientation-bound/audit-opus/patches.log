@@ -1,0 +1,10 @@
+1x1 wrap=00 V=4 E=4 T(1,0)=3 enumerated(all 4 roots)=3 distinct bounded-face records=[3] paper bound=3
+2x1 wrap=00 V=8 E=9 T(1,0)=9 enumerated(all 8 roots)=9 distinct bounded-face records=[9] paper bound=435
+2x2 wrap=00 V=16 E=20 T(1,0)=567 enumerated(all 16 roots)=567 distinct bounded-face records=[567] paper bound=189225
+3x2 wrap=00 V=24 E=31 T(1,0)=34587 enumerated(all 2 roots)=34587 distinct bounded-face records=[34587] paper bound=1703025
+2x3 wrap=00 V=24 E=31 T(1,0)=34587 enumerated(all 2 roots)=34587 distinct bounded-face records=[34587] paper bound=82312875
+4x2 wrap=00 V=32 E=42 T(1,0)=2107539 enumerated(all 2 roots)=2107539 distinct bounded-face records=[2107539] paper bound=35806100625
+2x2 wrap=10 V=16 E=22 T(1,0)=5511 enumerated(all 16 roots)=5511 distinct bounded-face records=[567] paper bound=free*seam=20412
+2x2 wrap=11 V=16 E=24 T(1,0)=47367 enumerated(all 16 roots)=47367 distinct bounded-face records=[567] paper bound=free*seam=734832
+3x2 wrap=10 V=24 E=33 T(1,0)=650322 enumerated(all 2 roots)=650322 distinct bounded-face records=[34587] paper bound=free*seam=2801547
+3x2 wrap=11 V=24 E=36 T(1,0)=14277664 enumerated(all 2 roots)=14277664 distinct bounded-face records=[34587] paper bound=free*seam=605134152

@@ -1,0 +1,45 @@
+start F=-3.01 period-4 state ['0.6406627446', '-1.526260418', '0.5947736536', '-1.721171194']
+-3.01 detE,detO/|F|^3 0.007372 2.13185 unstable 0 min|eig| 0.0066415
+-3.51 detE,detO/|F|^3 0.301669 1.47335 unstable 0 min|eig| 0.27706
+-3.91 detE,detO/|F|^3 0.461859 1.10394 unstable 4 min|eig| 0.42275
+-4.51 detE,detO/|F|^3 0.627306 0.706668 unstable 4 min|eig| 0.56888
+-5.01 detE,detO/|F|^3 0.72183 0.467629 unstable 4 min|eig| 0.65054
+-6.01 detE,detO/|F|^3 0.843274 0.137106 unstable 4 min|eig| 0.40524
+-6.51 detE,detO/|F|^3 0.88317 0.0189001 unstable 4 min|eig| 0.038003
+-6.59 detE,detO/|F|^3 0.888663 0.00206798 unstable 4 min|eig| 0.004022
+  sign change / zero of odd block between -6.59 -6.6
+-6.6 detE,detO/|F|^3 0.889334 0.0 unstable 3 min|eig| 8.4634e-51
+  sign change / zero of odd block between -6.6 -6.61
+-6.61 detE,detO/|F|^3 0.890002 -0.00206012 unstable 3 min|eig| 0.0039757
+-6.62 detE,detO/|F|^3 0.890667 -0.00411242 unstable 3 min|eig| 0.0079061
+-7.01 detE,detO/|F|^3 0.914222 -0.0784788 unstable 3 min|eig| 0.1339
+-7.51 detE,detO/|F|^3 0.93872 -0.159927 unstable 3 min|eig| 0.24649
+-9.01 detE,detO/|F|^3 0.986829 -0.339288 unstable 3 min|eig| 0.44368
+-10.0 detE,detO/|F|^3 1.00577 -0.422578 unstable 3 min|eig| 0.52118
+-26.91588 detE,detO/|F|^3 1.04412 -0.825299 unstable 3 min|eig| 0.84763
+-524.84897 detE,detO/|F|^3 1.00372 -0.992306 unstable 3 min|eig| 0.99238
+-10234.347 detE,detO/|F|^3 1.0002 -0.999609 unstable 3 min|eig| 0.99961
+-199565.69 detE,detO/|F|^3 1.00001 -0.99998 unstable 3 min|eig| 0.99998
+-3891451.7 detE,detO/|F|^3 1.0 -0.999999 unstable 3 min|eig| 1.0
+-75881762.0 detE,detO/|F|^3 1.0 -1.0 unstable 3 min|eig| 1.0
+-98161151.0 detE,detO/|F|^3 1.0 -1.0 unstable 3 min|eig| 1.0
+interior extrema of normalized even det: [('-20.3989', '1.0468')]
+interior extrema of normalized odd det: [('-10.0', '-0.42258'), ('-10.0', '-0.42258')]
+zero eigenvalue at F = -6.6  +33/5 = -1.0691e-50
+spectrum at -33/5: ['(-1.1097608e-51 + 1.2518519e-51j)', '(-0.7951865 + 2.5137189e-51j)', '(2.0543317 - 3.7538935e-51j)', '(-5.5536446 - 6.0155678e-52j)', '(1.1744155 + 7.5177721j)', '(1.1744155 - 7.5177721j)', '(-3.0271658 - 7.9419061j)', '(-3.0271658 + 7.9419061j)']
+alpha 0.3998680965762459138613294 paper 0.3998680965762459138613294
+beta  0.2963404690996113139083647 paper 0.2963404690996113139083647
+quadratic coeff 0.0
+mu -0.1 s^2/-mu 1.385533501 (alpha/beta 1.34935366) small eig parent -0.037831305 /alpha mu 0.9460946 daughter 0.080007073 /-2 alpha mu 1.0004183 unstable dims parent/daughter 3 4
+mu -0.01 s^2/-mu 1.352961268 (alpha/beta 1.34935366) small eig parent -0.0039756939 /alpha mu 0.99425135 daughter 0.0079957959 /-2 alpha mu 0.99980418 unstable dims parent/daughter 3 4
+mu -0.001 s^2/-mu 1.349714316 (alpha/beta 1.34935366) small eig parent -0.00039963667 /alpha mu 0.99942124 daughter 0.00079971851 /-2 alpha mu 0.99997788 unstable dims parent/daughter 3 4
+mu -0.0001 s^2/-mu 1.349389725 (alpha/beta 1.34935366) small eig parent -3.9984494e-5 /alpha mu 0.99994208 daughter 7.997344e-5 /-2 alpha mu 0.99999776 unstable dims parent/daughter 3 4
+mu -1.0e-5 s^2/-mu 1.349357266 (alpha/beta 1.34935366) small eig parent -3.9986578e-6 /alpha mu 0.99999421 daughter 7.9973601e-6 /-2 alpha mu 0.99999978 unstable dims parent/daughter 3 4
+mu -1.0e-6 s^2/-mu 1.349354021 (alpha/beta 1.34935366) small eig parent -3.9986786e-7 /alpha mu 0.99999942 daughter 7.9973618e-7 /-2 alpha mu 0.99999998 unstable dims parent/daughter 3 4
+mu -1.0e-7 s^2/-mu 1.349353696 (alpha/beta 1.34935366) small eig parent -3.9986807e-8 /alpha mu 0.99999994 daughter 7.9973619e-8 /-2 alpha mu 1.0 unstable dims parent/daughter 3 4
+mu -1.0e-8 s^2/-mu 1.349353664 (alpha/beta 1.34935366) small eig parent -3.9986809e-9 /alpha mu 0.99999999 daughter 7.9973619e-9 /-2 alpha mu 1.0 unstable dims parent/daughter 3 4
+F=-6.6 -0.01 distinct equilibria within 0.3 of the parent: 3
+F=-6.6 -0.001 distinct equilibria within 0.3 of the parent: 3
+F=-6.6 0 distinct equilibria within 0.3 of the parent: 1
+F=-6.6 0.001 distinct equilibria within 0.3 of the parent: 1
+F=-6.6 0.01 distinct equilibria within 0.3 of the parent: 1

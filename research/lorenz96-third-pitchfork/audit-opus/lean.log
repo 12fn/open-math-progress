@@ -1,0 +1,7 @@
+'L96.certificate' does not depend on any axioms
+'L96.realJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L96.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L96.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L96.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L96.noOtherImag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L96.direction' depends on axioms: [propext, Classical.choice, Quot.sound]

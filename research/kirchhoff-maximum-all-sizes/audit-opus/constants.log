@@ -1,0 +1,36 @@
+1.00000  (k+2)H_k/k nondecreasing
+1.00000  M* high
+1.00000  P* low
+1.00000  n/m
+1.00000  near Q
+1.00000  D>=2
+1.00000  near V 4D/3
+1.00000  M* low
+1.00000  (5)
+1.00000  K*/D0
+0.99984  P*>=26/5 m^2
+0.99812  near trace
+0.99644  sec3 cubic gap
+0.98741  near M
+0.97671  V<=m^2/289
+0.97412  near V
+0.96678  mD slack near
+0.96283  near end
+0.95573  far V
+0.95543  sec3 final
+0.95041  near z
+0.94854  near loss
+0.94390  near M gap
+0.93784  near B gap
+0.92222  far trace
+0.89481  H_s<=s/20
+0.87162  near x
+0.86152  far M gap
+0.82491  far B gap
+0.78110  (8)
+0.64433  far end
+0.61510  sec3 K* loss
+0.60000  far Q
+0.57971  second difference bound
+0.27289  far loss
+0.23389  (8) actual

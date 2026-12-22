@@ -1,0 +1,9 @@
+'Oct.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oct.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oct.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oct.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oct.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+strict : alpha ≤ 435 ^ (1 / 8) ∧ 435 ^ (1 / 8) < 21 ^ (1 / 4)
+@rectangle : ∀ {m n : ℕ} {r : V}, a₀ m n r ≤ 435 ^ (m / 2 * n) * 3 ^ (m % 2 * n)
+convergence : Filter.Tendsto (fun p => rate p.1 p.2) area (nhds alpha)
+chang_shrock : ∃ L, Filter.Tendsto (fun p => rate p.1 p.2) area (nhds L) ∧ L < 21 ^ (1 / 4)

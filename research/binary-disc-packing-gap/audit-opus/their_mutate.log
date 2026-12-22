@@ -1,0 +1,23 @@
+PASS outer diagnostics
+REJECT probe bounds at slab 0 type -1 position 0
+verified 4532..4570
+verified 4570..4610
+verified 4610..4650
+verified 4650..4690
+verified 4690..4730
+verified 4730..4770
+verified 4770..4810
+verified 4810..4850
+verified 4850..4880
+verified 4880..4900
+verified 4900..4917
+PASS slabs 11 nodes 4889820 d 31663 v 2397014 x 16255
+omit endpoint REJECT coverage at slab 4532 type -1 position 0
+underpay positive angles REJECT corona at slab 4532 type -1 position 0
+underestimate shrink REJECT 221 geometry at slab 4532 type -1 position 0
+remove gap budget REJECT transport at slab 4532 type -1 position 0
+claim impossible root REJECT unproved exclusion at slab 4532 type 0 position 1
+claim derivative on full cube REJECT edge on derivative box at slab 4532 type 0 position 1
+force value at equality REJECT value at slab 4532 type 0 position 7
+truncate tree REJECT missing node or depth at slab 4532 type 0 position 368
+outer mutation rejected

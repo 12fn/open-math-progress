@@ -1,0 +1,49 @@
+slab 4532-4570 type 0: splits 184 empty 0 value 168 deriv 17 OK
+slab 4532-4570 type 1: splits 6850 empty 371 value 6439 deriv 41 OK
+slab 4532-4570 type 2: splits 326488 empty 683 value 324321 deriv 1485 OK
+slab 4532-4570 type 3: splits 19112 empty 260 value 17671 deriv 1182 OK
+slab 4570-4610 type 0: splits 185 empty 0 value 169 deriv 17 OK
+slab 4570-4610 type 1: splits 6727 empty 356 value 6335 deriv 37 OK
+slab 4570-4610 type 2: splits 127791 empty 698 value 125411 deriv 1683 OK
+slab 4570-4610 type 3: splits 10677 empty 240 value 9595 deriv 843 OK
+slab 4610-4650 type 0: splits 185 empty 0 value 169 deriv 17 OK
+slab 4610-4650 type 1: splits 6304 empty 305 value 5962 deriv 38 OK
+slab 4610-4650 type 2: splits 95060 empty 633 value 92661 deriv 1767 OK
+slab 4610-4650 type 3: splits 6878 empty 241 value 6201 deriv 437 OK
+slab 4650-4690 type 0: splits 186 empty 0 value 170 deriv 17 OK
+slab 4650-4690 type 1: splits 6021 empty 300 value 5691 deriv 31 OK
+slab 4650-4690 type 2: splits 84729 empty 649 value 82124 deriv 1957 OK
+slab 4650-4690 type 3: splits 5399 empty 220 value 4934 deriv 246 OK
+slab 4690-4730 type 0: splits 186 empty 0 value 170 deriv 17 OK
+slab 4690-4730 type 1: splits 5653 empty 275 value 5345 deriv 34 OK
+slab 4690-4730 type 2: splits 67772 empty 546 value 65613 deriv 1614 OK
+slab 4690-4730 type 3: splits 8272 empty 375 value 7598 deriv 300 OK
+slab 4730-4770 type 0: splits 186 empty 0 value 170 deriv 17 OK
+slab 4730-4770 type 1: splits 5421 empty 291 value 5094 deriv 37 OK
+slab 4730-4770 type 2: splits 70651 empty 507 value 68184 deriv 1961 OK
+slab 4730-4770 type 3: splits 7115 empty 329 value 6610 deriv 177 OK
+slab 4770-4810 type 0: splits 186 empty 0 value 170 deriv 17 OK
+slab 4770-4810 type 1: splits 5142 empty 238 value 4867 deriv 38 OK
+slab 4770-4810 type 2: splits 82082 empty 466 value 79197 deriv 2420 OK
+slab 4770-4810 type 3: splits 6324 empty 351 value 5840 deriv 134 OK
+slab 4810-4850 type 0: splits 188 empty 0 value 172 deriv 17 OK
+slab 4810-4850 type 1: splits 4971 empty 269 value 4663 deriv 40 OK
+slab 4810-4850 type 2: splits 78745 empty 468 value 75770 deriv 2508 OK
+slab 4810-4850 type 3: splits 11110 empty 734 value 10210 deriv 167 OK
+slab 4850-4880 type 0: splits 189 empty 0 value 173 deriv 17 OK
+slab 4850-4880 type 1: splits 4001 empty 204 value 3758 deriv 40 OK
+slab 4850-4880 type 2: splits 63180 empty 295 value 61140 deriv 1746 OK
+slab 4850-4880 type 3: splits 6616 empty 399 value 6130 deriv 88 OK
+slab 4880-4900 type 0: splits 189 empty 0 value 173 deriv 17 OK
+slab 4880-4900 type 1: splits 3220 empty 134 value 3051 deriv 36 OK
+slab 4880-4900 type 2: splits 48409 empty 218 value 46706 deriv 1486 OK
+slab 4880-4900 type 3: splits 6604 empty 481 value 6079 deriv 45 OK
+slab 4900-4917 type 0: splits 189 empty 0 value 173 deriv 17 OK
+slab 4900-4917 type 1: splits 2991 empty 117 value 2837 deriv 38 OK
+slab 4900-4917 type 2: splits 50613 empty 195 value 49106 deriv 1313 OK
+slab 4900-4917 type 3: splits 5257 empty 392 value 4831 deriv 35 OK
+ALL SLABS, ALL TYPES VERIFIED
+
+real	0m7.880s
+user	0m4.979s
+sys	0m0.004s

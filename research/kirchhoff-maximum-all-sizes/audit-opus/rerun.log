@@ -1,0 +1,10 @@
+h 3 cases 3 best 12057/26 largest other 2243/5
+h 4 cases 10 best 15921/14 largest other 1523839/1485
+h 5 cases 30 best 14925432233/6500970 largest other 211124359/104244
+Unbalanced triples 47267 worst ratio below 9997156 / 10000000 at shifted lengths (39, 39, 41)
+Multiple nodes 115 sizes, worst ratio below 9976366 / 10000000 at h 6
+All strict comparisons verified
+exit 0
+Second DP with unbounded integers agrees at all 115 sizes
+Balanced values agree with six-state determinants at all 118 sizes
+exit 0

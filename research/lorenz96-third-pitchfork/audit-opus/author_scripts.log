@@ -1,0 +1,28 @@
+PASS: branch, determinants, isolation, spectrum, jets and signs
+
+real	0m0.132s
+user	0m0.128s
+sys	0m0.004s
+detPlus 5 mutations rejected
+detMinus 5 mutations rejected
+charPlus 5 mutations rejected
+charMinus 5 mutations rejected
+quartic 5 mutations rejected
+brackets 8 mutations rejected
+v 17 mutations rejected
+p 17 mutations rejected
+r 17 mutations rejected
+w 17 mutations rejected
+alpha 1 mutations rejected
+beta 1 mutations rejected
+curvature 1 mutations rejected
+PASS: all corruptions rejected and original accepted
+
+real	0m3.789s
+user	0m3.700s
+sys	0m0.006s
+1 ['1 0 0 0 0 0 0 0 0', '4 0 0 0 0 0 0 0 0', '-12 15 -8 4 0 0 0 0 0', '2 20 -36 28 -8 0 0 0 0', '-40 64 4 -52 40 -8 0 0 0']
+-1 ['1 0 0 0 0 0 0 0 0', '4 0 0 0 0 0 0 0 0', '-20 21 -12 4 0 0 0 0 0', '-38 40 -8 -12 8 0 0 0 0', '123 -223 164 -36 -16 8 0 0 0']
+[-3/2,1/2,1,0, -3/2,-1/2,4,1, -3/2,1/2,-1,0, -3/2,-1/2,-4,-1] [Fraction(1, 1), Fraction(4, 1), Fraction(237, 5), Fraction(1786, 5), Fraction(6392, 25)] [Fraction(1, 1), Fraction(4, 1), Fraction(299, 5), Fraction(-742, 5), Fraction(0, 1)] [[-371/10,33/2,11/2,-93/10, -79/10,-97/10,781/10,239/10, 267/10,-41/10,-93/2,-121/10, -19/2,107/10,347/10,53/10], [19/2,107/10,-487/10,-27/2, -371/10,-33/2,1801/10,427/10, -79/10,97/10,-939/10,-35/2, 267/10,41/10,197/10,19/10], [-267/10,41/10,-93/2,-121/10, 19/2,-107/10,347/10,53/10, -371/10,33/2,-11/2,93/10, -79/10,-97/10,-781/10,-239/10], [79/10,-97/10,-939/
+norm 2140368/25 w [3385/48504,-831/137428,-625/274856,45/3196, 3385/48504,831/137428,-34145/137428,-16105/274856, 3385/48504,-831/137428,625/274856,-45/3196, 3385/48504,831/137428,34145/137428,16105/274856] alpha 13945/34874 beta 380903/1285356
+167458 [[167458, 0, 0, 0], [56325, 49161, -181045, -26415], [-226404, 24980, -397830, -61860], [-214845, -22023, -620325, -146305]]

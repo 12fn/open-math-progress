@@ -1,0 +1,7 @@
+climb h 10 balanced 32355.00782 cases 60000 best other 23751.84724 ratio 0.734101 climb reached/balanced 1.000000 in 24/24
+climb h 15 balanced 177839.0881 cases 60000 best other 141329.1536 ratio 0.794702 climb reached/balanced 1.000000 in 24/24
+climb h 20 balanced 643841.7483 cases 60000 best other 535552.3962 ratio 0.831808 climb reached/balanced 1.000000 in 18/24
+climb h 25 balanced 1803681.594 cases 60000 best other 1529858.901 ratio 0.848187 climb reached/balanced 1.000000 in 20/24
+climb h 30 balanced 4206419.189 cases 60000 best other 3671671.392 ratio 0.872873 climb reached/balanced 1.000000 in 16/24
+climb h 40 balanced 16514267.2 cases 60000 best other 14823661.1 ratio 0.897628 climb reached/balanced 1.000000 in 13/24
+done

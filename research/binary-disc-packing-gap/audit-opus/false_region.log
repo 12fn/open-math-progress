@@ -1,0 +1,2 @@
+false region 4340 4370 {'REJECT deficits': 60}
+false region 5170 5190 {'REJECT slope order': 15, 'REJECT corona': 45}

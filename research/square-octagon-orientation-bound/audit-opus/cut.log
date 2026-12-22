@@ -1,0 +1,8 @@
+k=1 states 2 lambda 20.710289 last rel change 9.8e-12  lambda^(1/4k) = 2.133273505
+k=2 states 5 lambda 396.580786 last rel change 4.9e-12  lambda^(1/4k) = 2.112474419
+k=3 states 14 lambda 7433.703422 last rel change 5.9e-12  lambda^(1/4k) = 2.101843790
+k=4 states 42 lambda 138225.025729 last rel change 5.7e-12  lambda^(1/4k) = 2.095495186
+k=5 states 132 lambda 2560275.012965 last rel change 5.1e-12  lambda^(1/4k) = 2.091290338
+k=6 states 429 lambda 47320310.442731 last rel change 4.4e-12  lambda^(1/4k) = 2.088303659
+k=7 states 1430 lambda 873434763.384641 last rel change 8.6e-12  lambda^(1/4k) = 2.086073758
+k=8 states 4862 lambda 16107641449.243137 last rel change 6.8e-12  lambda^(1/4k) = 2.084345690
