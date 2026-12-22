@@ -1,6 +1,6 @@
 # An eleven-state seven-qubit UPB with a sharp direction of communication
 
-The array is [Sun and Chen, arXiv:2102.11553v1, p. 3, Eq. (3)](https://arxiv.org/pdf/2102.11553#page=3). See [RESULT.md](RESULT.md) for the source question and the quantifiers.
+The array is [Sun and Chen, arXiv:2102.11553v1, p. 3, Eq. (3)](https://arxiv.org/pdf/2102.11553#page=3). See [README.md](README.md) for the source question and the quantifiers.
 
 ## Theorem
 
