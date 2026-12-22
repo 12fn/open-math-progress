@@ -77,7 +77,7 @@ The proof gives no explicit value for "large" and no explicit size for the neigh
 
 ## What is new
 
-The model, the geography and the first multiple-band solutions are due to Samuelsberg and Jakobsen. Their [Slushball Earth paper](https://doi.org/10.1016/j.physd.2025.134866) saw forcing ranges shrink as ice edges are added in a related model, and proposed infinite coexistence at a single $Q$. [Díaz and Tello (2002)](https://doi.org/10.1002/mma.289) had already proved infinite multiplicity, with exactly $K$ crossings for every large $K$, over a range of solar constants in a simpler model with one threshold. [Hetzer (2001)](https://doi.org/10.1016/S0362-546X$`00`$00103-6) proved infinite multiplicity for a model with latitude-dependent diffusion.
+The model, the geography and the first multiple-band solutions are due to Samuelsberg and Jakobsen. Their [Slushball Earth paper](https://doi.org/10.1016/j.physd.2025.134866) saw forcing ranges shrink as ice edges are added in a related model, and proposed infinite coexistence at a single $Q$. [Díaz and Tello (2002)](https://doi.org/10.1002/mma.289) had already proved infinite multiplicity, with exactly $K$ crossings for every large $K$, over a range of solar constants in a simpler model with one threshold. [Hetzer (2001)](https://doi.org/10.1016/S0362-546X%2800%2900103-6) proved infinite multiplicity for a model with latitude-dependent diffusion.
 
 Two statements in Samuelsberg and Jakobsen's article differ from what we prove. They report at most seven equilibria at any one $`Q`$, and profiles with more than two ice edges only when the continent is centered (they tried shifts of 0, 0.1 and 0.5 radians). Both come from a finite numerical search, and their [preprint](https://arxiv.org/abs/2312.09032) allows that a finer one could find more. We prove that the count is unbounded near $`Q_*`$ and that small shifts keep many edges, but not infinitely many. The loss of edges under a shift is their observation. For a simpler step equation, [Arrieta, Rodríguez-Bernal and Valero (2006)](https://doi.org/10.1142/S0218127406016586) already have an exact count of two profiles for each number of zeros, with heights proportional to $`1/n^2`$.
 
@@ -92,4 +92,4 @@ python3 -B certify.py
 python3 -B constants.py
 ```
 
-`samples.py` certifies four individual equilibria and eight interval ends at $m=40,41$. `shoot.py` produces the floating-point comparison in [shooting.txt](shooting.txt). Neither is needed for the proof.
+`samples.py` certifies four individual equilibria and eight interval ends at $m=40,41$. Its contraction test would not detect every error in the Jacobian formula, so `sample_jacobian.py` compares that formula with difference quotients (21,006 entries agree, and flipping one sign makes every affected entry fail). `shoot.py` produces the floating-point comparison in [shooting.txt](shooting.txt). None of these is needed for the proof.
