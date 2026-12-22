@@ -1,0 +1,15 @@
+norm n 1 u -1
+K^th_th - A/r = 0
+K^tau_tau-(rdd+f_r/2)/A = 0
+V0 0  V1 0
+general-gamma formula residual: 0
+authors choice residual: 0
+exception: 0
+2019 eq(30): 2*sqrt(3)/9 = 2sqrt3/9 ? 0
+x^0: 0
+x^1: 0
+x^2: 0
+x^3: -(P_tt + 8*beta2 - 48)/12
+x^4: -(24*P_St - 2*P_tt*beta2 + 11*P_tt + P_ttt - 16*beta2**2 + 56*beta2 + 544)/48
+local law 1/(pi r^2): [-2*(beta2 - 5)/3, (2*beta2**2 - 5*beta2 - 76)/6]  b=5: -17/2
+constant gamma0 law    : [-2*(beta2 - 6)/3, (2*beta2**2 - 7*beta2 - 68)/6]  b=6: -19/3

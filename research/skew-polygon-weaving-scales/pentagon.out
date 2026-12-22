@@ -1,0 +1,11 @@
+edges [(0, 2, 1), (0, -2, 1), (1, 0, -2), (0, 1, 0), (-1, -1, 0)]
+C(P) holds: signed volumes {(0, 2): -4, (0, 3): -1, (1, 3): -1, (1, 4): 4, (2, 4): 2}
+edges (0, 2) content 4
+edges (0, 3) content 1
+edges (1, 3) content 1
+edges (1, 4) content 4
+edges (2, 4) content 2
+scales that break the rule on p. 260: 4/3 2 4
+X_1 is a translated vertex only for k in 4/3 4
+X_2 is a translated vertex only for k in 2
+84 rational scales tested directly; no scale passes both tests

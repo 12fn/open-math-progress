@@ -1,0 +1,168 @@
+T(0.5, 0, 0)+pyr3
+T(0.5, 0, 0)+prism3
+O(0.5, 0, 0)+pyr4
+I(0.5, 0, 0)+pyr5
+T(0.5, 0.5, 0)+cup3
+O(0.5, 0.5, 0)+cup4
+I(0.5, 0.5, 0)+cup5
+prism3+pyr4
+prism3+prism3
+prism5+pyr4
+prism5+pyr5
+prism6+pyr4
+prism6+cup3
+prism8+cup4
+prism10+cup5
+prism10+rotunda
+antiprism4+pyr4
+antiprism5+pyr5
+antiprism6+cup3
+antiprism8+cup4
+antiprism10+cup5
+antiprism10+rotunda
+pyr5+pyr5
+cup3+cup3
+cup4+cup4
+cup4+cup4
+cup5+cup5
+cup5+cup5
+cup5+rotunda
+cup5+rotunda
+rotunda+rotunda
+J63+pyr3
+J63+pyr5
+J80+cup5
+J80+cup5
+J83+cup5
+J83+cup5
+J86+pyr4
+T(0.5, 0, 0)+prism3+pyr3
+O(0.5, 0, 0)+pyr4+pyr4
+I(0.5, 0, 0)+pyr5+pyr5
+I(0.5, 0, 0)+pyr5+pyr5
+O(0.5, 0.5, 0)+cup4+cup4
+I(0.5, 0.5, 0)+cup5+cup5
+I(0.5, 0.5, 0)+cup5+cup5
+prism3+pyr4+pyr4
+prism5+pyr4+pyr4
+prism5+pyr5+pyr5
+prism6+pyr4+pyr4
+prism6+pyr4+pyr4
+prism6+cup3+cup3
+prism6+cup3+cup3
+prism8+cup4+cup4
+prism10+cup5+cup5
+prism10+cup5+cup5
+prism10+cup5+rotunda
+prism10+cup5+rotunda
+prism10+rotunda+rotunda
+prism10+rotunda+rotunda
+antiprism4+pyr4+pyr4
+antiprism6+cup3+cup3
+antiprism8+cup4+cup4
+antiprism10+cup5+cup5
+antiprism10+cup5+rotunda
+antiprism10+rotunda+rotunda
+J80+cup5+cup5
+J80+cup5+cup5
+J83+cup5+cup5
+J83+cup5+cup5
+I(0.5, 0, 0)+pyr5+pyr5+pyr5
+I(0.5, 0.5, 0)+cup5+cup5+cup5
+prism3+pyr4+pyr4+pyr4
+prism6+pyr4+pyr4+pyr4
+J83+cup5+cup5+cup5
+J83+cup5+cup5+cup5
+base 32 non-uniform found 92 big 0
+pyr4 5 {3: 4, 4: 1}
+pyr5 6 {3: 5, 5: 1}
+cup3 9 {3: 4, 4: 3, 6: 1}
+cup4 12 {3: 4, 4: 5, 8: 1}
+cup5 15 {3: 5, 4: 5, 5: 1, 10: 1}
+rotunda 20 {3: 10, 5: 6, 10: 1}
+J63 9 {3: 5, 5: 3}
+J80 50 {3: 10, 4: 20, 5: 10, 10: 2}
+J83 45 {3: 5, 4: 15, 5: 9, 10: 3}
+J84 8 {3: 12}
+J85 16 {3: 24, 4: 2}
+J86 10 {3: 12, 4: 2}
+J88 12 {3: 16, 4: 2}
+J89 14 {3: 18, 4: 3}
+J90 16 {3: 20, 4: 4}
+J91 14 {3: 8, 4: 2, 5: 4}
+J92 18 {3: 13, 4: 3, 5: 3, 6: 1}
+T(0.5, 0, 0)+pyr3 5 {3: 6}
+T(0.5, 0, 0)+prism3 7 {3: 4, 4: 3}
+O(0.5, 0, 0)+pyr4 9 {3: 4, 4: 5}
+I(0.5, 0, 0)+pyr5 21 {3: 5, 5: 11}
+T(0.5, 0.5, 0)+cup3 15 {3: 8, 4: 3, 6: 3}
+O(0.5, 0.5, 0)+cup4 28 {3: 12, 4: 5, 8: 5}
+I(0.5, 0.5, 0)+cup5 65 {3: 25, 4: 5, 5: 1, 10: 11}
+prism3+pyr4 7 {3: 6, 4: 2}
+prism3+prism3 8 {3: 4, 4: 4}
+prism5+pyr4 11 {3: 4, 4: 4, 5: 2}
+prism5+pyr5 11 {3: 5, 4: 5, 5: 1}
+prism6+pyr4 13 {3: 4, 4: 5, 6: 2}
+prism6+cup3 15 {3: 4, 4: 9, 6: 1}
+prism8+cup4 20 {3: 4, 4: 13, 8: 1}
+prism10+cup5 25 {3: 5, 4: 15, 5: 1, 10: 1}
+prism10+rotunda 30 {3: 10, 4: 10, 5: 6, 10: 1}
+antiprism4+pyr4 9 {3: 12, 4: 1}
+antiprism5+pyr5 11 {3: 15, 5: 1}
+antiprism6+cup3 15 {3: 16, 4: 3, 6: 1}
+antiprism8+cup4 20 {3: 20, 4: 5, 8: 1}
+antiprism10+cup5 25 {3: 25, 4: 5, 5: 1, 10: 1}
+antiprism10+rotunda 30 {3: 30, 5: 6, 10: 1}
+pyr5+pyr5 7 {3: 10}
+cup3+cup3 12 {3: 8, 4: 6}
+cup4+cup4 16 {3: 8, 4: 10}
+cup4+cup4 16 {3: 8, 4: 10}
+cup5+cup5 20 {3: 10, 4: 10, 5: 2}
+cup5+cup5 20 {3: 10, 4: 10, 5: 2}
+cup5+rotunda 25 {3: 15, 4: 5, 5: 7}
+cup5+rotunda 25 {3: 15, 4: 5, 5: 7}
+rotunda+rotunda 30 {3: 20, 5: 12}
+J63+pyr3 10 {3: 7, 5: 3}
+J63+pyr5 10 {3: 10, 5: 2}
+J80+cup5 55 {3: 15, 4: 25, 5: 11, 10: 1}
+J80+cup5 55 {3: 15, 4: 25, 5: 11, 10: 1}
+J83+cup5 50 {3: 10, 4: 20, 5: 10, 10: 2}
+J83+cup5 50 {3: 10, 4: 20, 5: 10, 10: 2}
+J86+pyr4 11 {3: 16, 4: 1}
+T(0.5, 0, 0)+prism3+pyr3 8 {3: 6, 4: 3}
+O(0.5, 0, 0)+pyr4+pyr4 10 {3: 8, 4: 4}
+I(0.5, 0, 0)+pyr5+pyr5 22 {3: 10, 5: 10}
+I(0.5, 0, 0)+pyr5+pyr5 22 {3: 10, 5: 10}
+O(0.5, 0.5, 0)+cup4+cup4 32 {3: 16, 4: 10, 8: 4}
+I(0.5, 0.5, 0)+cup5+cup5 70 {3: 30, 4: 10, 5: 2, 10: 10}
+I(0.5, 0.5, 0)+cup5+cup5 70 {3: 30, 4: 10, 5: 2, 10: 10}
+prism3+pyr4+pyr4 8 {3: 10, 4: 1}
+prism5+pyr4+pyr4 12 {3: 8, 4: 3, 5: 2}
+prism5+pyr5+pyr5 12 {3: 10, 4: 5}
+prism6+pyr4+pyr4 14 {3: 8, 4: 4, 6: 2}
+prism6+pyr4+pyr4 14 {3: 8, 4: 4, 6: 2}
+prism6+cup3+cup3 18 {3: 8, 4: 12}
+prism6+cup3+cup3 18 {3: 8, 4: 12}
+prism8+cup4+cup4 24 {3: 8, 4: 18}
+prism10+cup5+cup5 30 {3: 10, 4: 20, 5: 2}
+prism10+cup5+cup5 30 {3: 10, 4: 20, 5: 2}
+prism10+cup5+rotunda 35 {3: 15, 4: 15, 5: 7}
+prism10+cup5+rotunda 35 {3: 15, 4: 15, 5: 7}
+prism10+rotunda+rotunda 40 {3: 20, 4: 10, 5: 12}
+prism10+rotunda+rotunda 40 {3: 20, 4: 10, 5: 12}
+antiprism4+pyr4+pyr4 10 {3: 16}
+antiprism6+cup3+cup3 18 {3: 20, 4: 6}
+antiprism8+cup4+cup4 24 {3: 24, 4: 10}
+antiprism10+cup5+cup5 30 {3: 30, 4: 10, 5: 2}
+antiprism10+cup5+rotunda 35 {3: 35, 4: 5, 5: 7}
+antiprism10+rotunda+rotunda 40 {3: 40, 5: 12}
+J80+cup5+cup5 60 {3: 20, 4: 30, 5: 12}
+J80+cup5+cup5 60 {3: 20, 4: 30, 5: 12}
+J83+cup5+cup5 55 {3: 15, 4: 25, 5: 11, 10: 1}
+J83+cup5+cup5 55 {3: 15, 4: 25, 5: 11, 10: 1}
+I(0.5, 0, 0)+pyr5+pyr5+pyr5 23 {3: 15, 5: 9}
+I(0.5, 0.5, 0)+cup5+cup5+cup5 75 {3: 35, 4: 15, 5: 3, 10: 9}
+prism3+pyr4+pyr4+pyr4 9 {3: 14}
+prism6+pyr4+pyr4+pyr4 15 {3: 12, 4: 3, 6: 2}
+J83+cup5+cup5+cup5 60 {3: 20, 4: 30, 5: 12}
+J83+cup5+cup5+cup5 60 {3: 20, 4: 30, 5: 12}

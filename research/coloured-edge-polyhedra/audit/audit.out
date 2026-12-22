@@ -1,0 +1,19 @@
+J68 AugmentedTruncatedDodecahedron <-> I(0.5, 0.5, 0)+cup5
+J69 ParabiaugmentedTruncatedDodecahedron <-> I(0.5, 0.5, 0)+cup5+cup5
+J70 MetabiaugmentedTruncatedDodecahedron <-> I(0.5, 0.5, 0)+cup5+cup5
+J80 ParabidiminishedRhombicosidodecahedron <-> J80
+J83 TridiminishedRhombicosidodecahedron <-> J83
+J91 Bilunabirotunda <-> J91
+author solids matched one-to-one with mine: 110 faces 2833
+TruncatedCube blank (True, 0)
+TruncatedCube replace (True, 2)
+TruncatedDodecahedron blank (True, 0)
+TruncatedDodecahedron replace (True, 8)
+J68 AugmentedTruncatedDodecahedron blank (True, 0)
+J68 AugmentedTruncatedDodecahedron replace (True, 5)
+J69 ParabiaugmentedTruncatedDodecahedron blank (True, 0)
+J69 ParabiaugmentedTruncatedDodecahedron replace (True, 2)
+J70 MetabiaugmentedTruncatedDodecahedron blank (True, 0)
+J70 MetabiaugmentedTruncatedDodecahedron replace (True, 2)
+Counter({'original': 105, 'replace': 27, 'blank': 5}) size-8/10 solids 27 uncertified under replacement: []
+0.7946544722917661 0.7946544722917662 0.7946544722917666

@@ -1,0 +1,55 @@
+small-r form check 2.52e-42 2.96e-40
+NFW 5.9 R 2.01110696525479 V 1.35601487608694733
+  y=1e-3 I-V=0.0009346550032 (I-V)A^2t^2=0.49417341 remainder*t^3/log t=-0.163167 pairerr/y^2=-0.034187575 bound(3):eta>=1 n/a
+  y=1e-6 I-V=0.0003021674414 (I-V)A^2t^2=0.63905126 remainder*t^3/log t=-0.171395 pairerr/y^2=-0.034187558 bound(3):True
+  y=1e-10 I-V=0.000124459741 (I-V)A^2t^2=0.73116336 remainder*t^3/log t=-0.17811 pairerr/y^2=-0.034187558 bound(3):True
+  y=1e-18 I-V=4.288203717e-5 (I-V)A^2t^2=0.81621758 remainder*t^3/log t=-0.184579 pairerr/y^2=-21713.668 bound(3):True
+  y=1e-60 I-V=4.369240517e-6 (I-V)A^2t^2=0.92404683 remainder*t^3/log t=-0.192156 pairerr/y^2=- bound(3):True
+  y=1e-300 I-V=1.852828401e-7 (I-V)A^2t^2=0.97963262 remainder*t^3/log t=-0.194216 pairerr/y^2=- bound(3):True
+  y=1e-3000 I-V=1.886193031e-9 (I-V)A^2t^2=0.99727326 remainder*t^3/log t=-0.192289 pairerr/y^2=- bound(3):True
+  y=1e-100000 I-V=1.702023891e-12 (I-V)A^2t^2=0.99988759 remainder*t^3/log t=-0.189187 pairerr/y^2=- bound(3):True
+  y=1e-100000000 I-V=1.702214937e-18 (I-V)A^2t^2=0.99999983 remainder*t^3/log t=-0.18608 pairerr/y^2=- bound(3):True
+small-r form check 3.72e-42 -3.14e-38
+sNFW 4.5 R 1.43354164923786 V 1.24914898583755721
+  y=1e-3 I-V=0.0009655939595 (I-V)A^2t^2=0.52482677 remainder*t^3/log t=-0.149104 pairerr/y^2=-0.056480368 bound(3):eta>=1 n/a
+  y=1e-6 I-V=0.00030363829 (I-V)A^2t^2=0.66014292 remainder*t^3/log t=-0.156984 pairerr/y^2=-0.056480321 bound(3):True
+  y=1e-10 I-V=0.0001235574772 (I-V)A^2t^2=0.74618749 remainder*t^3/log t=-0.163576 pairerr/y^2=-0.056480321 bound(3):True
+  y=1e-18 I-V=4.220617734e-5 (I-V)A^2t^2=0.8258477 remainder*t^3/log t=-0.170143 pairerr/y^2=-4691.8059 bound(3):True
+  y=1e-60 I-V=4.265905392e-6 (I-V)A^2t^2=0.92745458 remainder*t^3/log t=-0.178536 pairerr/y^2=- bound(3):True
+  y=1e-300 I-V=1.803719285e-7 (I-V)A^2t^2=0.98037085 remainder*t^3/log t=-0.182078 pairerr/y^2=- bound(3):True
+  y=1e-3000 I-V=1.83495616e-9 (I-V)A^2t^2=0.99734895 remainder*t^3/log t=-0.181859 pairerr/y^2=- bound(3):True
+  y=1e-100000 I-V=1.655667935e-12 (I-V)A^2t^2=0.99988987 remainder*t^3/log t=-0.180303 pairerr/y^2=- bound(3):True
+  y=1e-100000000 I-V=1.655850008e-18 (I-V)A^2t^2=0.99999983 remainder*t^3/log t=-0.178618 pairerr/y^2=- bound(3):True
+small-r form check 5.27e-42 -2.26e-32
+Hern 3.1 R 1.13347961924629 V 1.1821745098150108
+  y=1e-3 I-V=0.0009364130344 (I-V)A^2t^2=0.54673244 remainder*t^3/log t=-0.132406 pairerr/y^2=-0.074524681 bound(3):eta>=1 n/a
+  y=1e-6 I-V=0.0002888844743 (I-V)A^2t^2=0.67467029 remainder*t^3/log t=-0.139893 pairerr/y^2=-0.074524592 bound(3):True
+  y=1e-10 I-V=0.0001165928228 (I-V)A^2t^2=0.75637419 remainder*t^3/log t=-0.146165 pairerr/y^2=-0.074524592 bound(3):True
+  y=1e-18 I-V=3.959797668e-5 (I-V)A^2t^2=0.83230574 remainder*t^3/log t=-0.152516 pairerr/y^2=1921.3569 bound(3):True
+  y=1e-60 I-V=3.980918519e-6 (I-V)A^2t^2=0.92971679 remainder*t^3/log t=-0.16102 pairerr/y^2=- bound(3):True
+  y=1e-300 I-V=1.679961177e-7 (I-V)A^2t^2=0.98085913 remainder*t^3/log t=-0.165285 pairerr/y^2=- bound(3):True
+  y=1e-3000 I-V=1.708289697e-9 (I-V)A^2t^2=0.99739897 remainder*t^3/log t=-0.166103 pairerr/y^2=- bound(3):True
+  y=1e-100000 I-V=1.541302704e-12 (I-V)A^2t^2=0.99989138 remainder*t^3/log t=-0.165552 pairerr/y^2=- bound(3):True
+  y=1e-100000000 I-V=1.54146988e-18 (I-V)A^2t^2=0.99999983 remainder*t^3/log t=-0.164808 pairerr/y^2=- bound(3):True
+small-r form check 4.28e-43 5.01e-41
+NFW 1 R 0.219083690618967 V 0.987352798235945835
+  y=1e-3 I-V=0.08297172374 (I-V)A^2t^2=1.2602425 remainder*t^3/log t=2.92222 pairerr/y^2=-619.83568 bound(3):eta>=1 n/a
+  y=1e-6 I-V=0.01645624892 (I-V)A^2t^2=0.99980396 remainder*t^3/log t=-0.00324039 pairerr/y^2=-619.5451 bound(3):True
+  y=1e-10 I-V=0.005664972119 (I-V)A^2t^2=0.95604708 remainder*t^3/log t=-1.01366 pairerr/y^2=-619.5451 bound(3):True
+  y=1e-18 I-V=0.001734841378 (I-V)A^2t^2=0.94860692 remainder*t^3/log t=-1.79674 pairerr/y^2=-27727.57 bound(3):True
+  y=1e-60 I-V=0.0001592576981 (I-V)A^2t^2=0.96757456 remainder*t^3/log t=-2.85561 pairerr/y^2=- bound(3):True
+  y=1e-300 I-V=6.510217504e-6 (I-V)A^2t^2=0.98882517 remainder*t^3/log t=-3.70933 pairerr/y^2=- bound(3):True
+  y=1e-3000 I-V=6.5720073e-8 (I-V)A^2t^2=0.99821031 remainder*t^3/log t=-4.39332 pairerr/y^2=- bound(3):True
+  y=1e-100000 I-V=5.924912255e-11 (I-V)A^2t^2=0.99991579 remainder*t^3/log t=-4.9335 pairerr/y^2=- bound(3):True
+  y=1e-100000000 I-V=5.925410363e-17 (I-V)A^2t^2=0.99999986 remainder*t^3/log t=-5.41789 pairerr/y^2=- bound(3):True
+small-r form check 4.28e-41 5.01e-39
+NFW 100 R 15.5733177854506 V 1.19714289690912621
+  y=1e-3 I-V=1.795598946e-6 (I-V)A^2t^2=0.27273028 remainder*t^3/log t=-0.000816639 pairerr/y^2=-0.0001941895 bound(3):eta>=1 n/a
+  y=1e-6 I-V=7.427924832e-7 (I-V)A^2t^2=0.45128563 remainder*t^3/log t=-0.000906991 pairerr/y^2=-0.0001941895 bound(3):eta>=1 n/a
+  y=1e-10 I-V=3.45537187e-7 (I-V)A^2t^2=0.58314465 remainder*t^3/log t=-0.000961367 pairerr/y^2=-0.0001941895 bound(3):True
+  y=1e-18 I-V=1.305500549e-7 (I-V)A^2t^2=0.71384443 remainder*t^3/log t=-0.00100042 pairerr/y^2=68174.442 bound(3):True
+  y=1e-60 I-V=1.456700993e-8 (I-V)A^2t^2=0.88502272 remainder*t^3/log t=-0.00101257 pairerr/y^2=- bound(3):True
+  y=1e-300 I-V=6.392462319e-10 (I-V)A^2t^2=0.97093955 remainder*t^3/log t=-0.000964621 pairerr/y^2=- bound(3):True
+  y=1e-3000 I-V=6.559931494e-12 (I-V)A^2t^2=0.99637614 remainder*t^3/log t=-0.000889583 pairerr/y^2=- bound(3):True
+  y=1e-100000 I-V=5.92458498e-15 (I-V)A^2t^2=0.99986056 remainder*t^3/log t=-0.000816943 pairerr/y^2=- bound(3):True
+  y=1e-100000000 I-V=5.925410035e-21 (I-V)A^2t^2=0.9999998 remainder*t^3/log t=-0.000749325 pairerr/y^2=- bound(3):True

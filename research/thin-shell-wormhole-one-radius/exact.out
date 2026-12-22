@@ -1,0 +1,10 @@
+Explicit potential vs curvature identity: 11 x 11 x 2 exact evaluations passed
+Grid cases by negative, zero, positive slope: [65, 5, 140]
+u=1/12, v=1, b=1 gives a^2 V'' = -6645/208
+flat endpoint b=  0, derivatives 0..4: 0, 0, 0, 20, -304
+flat endpoint b=  1, derivatives 0..4: 0, 0, 0, 16, -316
+flat endpoint b=  4, derivatives 0..4: 0, 0, 0, 4, -256
+flat endpoint b=  5, derivatives 0..4: 0, 0, 0, 0, -204
+flat endpoint b=  6, derivatives 0..4: 0, 0, 0, -4, -136
+flat endpoint b=100, derivatives 0..4: 0, 0, 0, -380, 77696
+Nonlinear density and changed radial terms checked

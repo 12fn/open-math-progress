@@ -1,0 +1,22 @@
+n,k (2, 0) max masked/|Y|max over q=0,1,2: 1.00e+00
+n,k (2, 1) max masked/|Y|max over q=0,1,2: 9.92e-15
+n,k (2, 2) max masked/|Y|max over q=0,1,2: 1.00e+00
+n,k (2, 3) max masked/|Y|max over q=0,1,2: 0.00e+00
+n,k (2, 4) max masked/|Y|max over q=0,1,2: 0.00e+00
+n,k (2, 5) max masked/|Y|max over q=0,1,2: 0.00e+00
+n,k (3, 0) max masked/|Y|max over q=0,1,2: 1.00e+00
+n,k (3, 1) max masked/|Y|max over q=0,1,2: 1.45e-14
+n,k (3, 2) max masked/|Y|max over q=0,1,2: 1.00e+00
+n,k (3, 3) max masked/|Y|max over q=0,1,2: 8.63e-15
+n,k (3, 4) max masked/|Y|max over q=0,1,2: 1.00e+00
+n,k (3, 5) max masked/|Y|max over q=0,1,2: 0.00e+00
+n,k (4, 0) max masked/|Y|max over q=0,1,2: 1.00e+00
+n,k (4, 1) max masked/|Y|max over q=0,1,2: 1.70e-14
+n,k (4, 2) max masked/|Y|max over q=0,1,2: 1.00e+00
+n,k (4, 3) max masked/|Y|max over q=0,1,2: 6.42e-14
+n,k (4, 4) max masked/|Y|max over q=0,1,2: 1.00e+00
+n,k (4, 5) max masked/|Y|max over q=0,1,2: 3.96e-13
+census 126 102
+[[2, 0, 0, -1], [0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, -2]] [2/3, 2/9, 2/27, 2/81]
+[[0, -1, 0, 0], [0, -1, 0, 0], [-1, 0, 1, 0], [0, -2, 0, 0]] [[0, 0, -1/2, 0], [-1/6, -1/6, 0, -1/3], [0, 0, 1/2, 0], [0, 0, 0, 0]] cube[2,3] 1/36
+k=1 square [[0, 0, 0, 0], [0, 0, -1/2, 0], [0, 0, 0, 0], [0, 0, 0, 0]] mask [(1, 2)]

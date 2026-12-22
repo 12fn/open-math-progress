@@ -1,0 +1,18 @@
+gx OK
+gy OK
+right OK
+left OK
+P coeffs asc [d**3*q, 4*d**3*q, d*(6*d**2*q - 1), 4*d*(d**2*q - 1), 3*d**2*q - 3*d*q - 6*d + q, -3*(2*d - 1), -3*(2*d - 3), -2*(2*d - 5), 5 - d, 1]
+interior OK
+Pi coeffs asc [-q*(m - 1)**3, -5*q*(m - 1)**3, -(m - 1)*(10*m**2*q - 20*m*q + 10*q - 1), -(m - 1)*(10*m**2*q - 20*m*q + 10*q - 3), -6*m**3*q + 15*m**2*q - 15*m*q + 3*m + 5*q - 3, -6*m**3*q + 3*m**2*q - 3*m*q + 3*m + q, -m*(10*m**2*q - 3), -m*(10*m**2*q - 1), -5*m**3*q, -m**3*q]
+block2 OK
+block3 OK
+block4 OK
+block5 OK
+block6 OK
+block7 OK
+h refl OK
+G ratio 2
+E_a-J over G 2*t**6*(A + 1)**2/((t + 1)**2*(A**3*t**4 - 4*A**3*t**3 + 6*A**3*t**2 - 4*A**3*t + A**3 - t**4)*(A**3*t**4 + 4*A**3*t**3 + 6*A**3*t**2 + 4*A**3*t + A**3 + t**4))
+G sub 0 min coef 2 n 39 X0Y0 0 X0Y1 2763 deg 9 3
+G sub 1 min coef 32 n 43 X0Y0 0 X0Y1 2763 deg 13 3

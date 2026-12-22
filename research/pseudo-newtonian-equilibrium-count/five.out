@@ -1,0 +1,29 @@
+mu = 1/4, eps = 32H/27 = 0.386050505471275601282572
+at the exact value                                 total  5   axis (0, 1, 2)   mirror pairs 1
+at the rounded value 0.38605                       total  7   axis (0, 1, 2)   mirror pairs 2
+at the rounded value 0.386050505                   total  7   axis (0, 1, 2)   mirror pairs 2
+at the rounded value 0.386050506                   total  3   axis (0, 1, 2)   mirror pairs 0
+at the rounded value 0.38606                       total  3   axis (0, 1, 2)   mirror pairs 0
+Newtonian value eps = 0:
+  mu = 1/4                                         total  5   axis (1, 1, 1)   mirror pairs 1
+  mu = 1/2                                         total  5   axis (1, 1, 1)   mirror pairs 1
+mu = 1/2, where mergers coincide:
+  just below 17/48                                 total 13   axis (2, 3, 2)   mirror pairs 3
+  exactly 17/48                                    total 11   axis (2, 1, 2)   mirror pairs 3
+  just above 17/48                                 total 11   axis (2, 1, 2)   mirror pairs 3
+  eps = 0.4030615                                  total 11   axis (2, 1, 2)   mirror pairs 3
+  at the double merger between (one root each side) total  9   axis (1, 1, 1)   mirror pairs 3
+  eps = 0.4030616                                  total  7   axis (0, 1, 0)   mirror pairs 3
+  just below 7/12                                  total  7   axis (0, 1, 0)   mirror pairs 3
+  exactly 7/12                                     total  7   axis (0, 1, 0)   mirror pairs 3
+  just above 7/12                                  total  9   axis (0, 1, 0)   mirror pairs 4
+  just below 8H/3 = 0.8686136373                   total  9   axis (0, 1, 0)   mirror pairs 4
+  exactly 8H/3                                     total  3   axis (0, 1, 0)   mirror pairs 1
+  just above 8H/3                                  total  1   axis (0, 1, 0)   mirror pairs 0
+Along eps = 2H/(3(1-mu)^2), grid mu = 0.005, 0.010, ..., 0.495:
+  total 5 for mu = 0.005 to 0.310, 0.370 to 0.495
+  total 7 for mu = 0.315 to 0.365
+  five changes to seven at mu0 = 0.313625904956
+  seven changes to five at mu1 = 0.368221101  (numerical: one crossing assumed)
+  there eps = 0.5440469 and the right-hand axial merger adds: total 6 at that point
+All assertions passed.

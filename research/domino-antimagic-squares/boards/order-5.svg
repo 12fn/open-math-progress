@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" role="img" aria-label="Domino antimagic square of order 5">
+<rect width="280" height="280" fill="#ffffff"/>
+<rect x="40" y="40" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="80" y="40" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="120" y="40" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="160" y="40" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="200" y="40" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="40" y="80" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="80" y="80" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="120" y="80" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="160" y="80" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="200" y="80" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="40" y="120" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="80" y="120" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="120" y="120" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="160" y="120" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="200" y="120" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="40" y="160" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="80" y="160" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="120" y="160" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="160" y="160" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="200" y="160" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="40" y="200" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="80" y="200" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="120" y="200" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="160" y="200" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="200" y="200" width="40" height="40" fill="#e9e6df" stroke="#ffffff"/>
+<rect x="42" y="42" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="80" y1="47" x2="80" y2="73" stroke="#999999"/>
+<circle cx="51" cy="51" r="3.4" fill="#333333"/>
+<circle cx="69" cy="69" r="3.4" fill="#333333"/>
+<circle cx="91" cy="51" r="3.4" fill="#333333"/>
+<circle cx="100" cy="60" r="3.4" fill="#333333"/>
+<circle cx="109" cy="69" r="3.4" fill="#333333"/>
+<rect x="122" y="42" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="160" y1="47" x2="160" y2="73" stroke="#999999"/>
+<circle cx="131" cy="51" r="3.4" fill="#333333"/>
+<circle cx="149" cy="51" r="3.4" fill="#333333"/>
+<circle cx="140" cy="60" r="3.4" fill="#333333"/>
+<circle cx="131" cy="69" r="3.4" fill="#333333"/>
+<circle cx="149" cy="69" r="3.4" fill="#333333"/>
+<circle cx="171" cy="51" r="3.4" fill="#333333"/>
+<circle cx="180" cy="51" r="3.4" fill="#333333"/>
+<circle cx="189" cy="51" r="3.4" fill="#333333"/>
+<circle cx="171" cy="69" r="3.4" fill="#333333"/>
+<circle cx="180" cy="69" r="3.4" fill="#333333"/>
+<circle cx="189" cy="69" r="3.4" fill="#333333"/>
+<rect x="202" y="42" width="36" height="76" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="207" y1="80" x2="233" y2="80" stroke="#999999"/>
+<circle cx="211" cy="51" r="3.4" fill="#333333"/>
+<circle cx="220" cy="60" r="3.4" fill="#333333"/>
+<circle cx="229" cy="69" r="3.4" fill="#333333"/>
+<circle cx="211" cy="91" r="3.4" fill="#333333"/>
+<circle cx="220" cy="100" r="3.4" fill="#333333"/>
+<circle cx="229" cy="109" r="3.4" fill="#333333"/>
+<rect x="42" y="82" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="80" y1="87" x2="80" y2="113" stroke="#999999"/>
+<circle cx="91" cy="91" r="3.4" fill="#333333"/>
+<circle cx="109" cy="91" r="3.4" fill="#333333"/>
+<circle cx="100" cy="100" r="3.4" fill="#333333"/>
+<circle cx="91" cy="109" r="3.4" fill="#333333"/>
+<circle cx="109" cy="109" r="3.4" fill="#333333"/>
+<rect x="122" y="82" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="160" y1="87" x2="160" y2="113" stroke="#999999"/>
+<circle cx="131" cy="91" r="3.4" fill="#333333"/>
+<circle cx="140" cy="100" r="3.4" fill="#333333"/>
+<circle cx="149" cy="109" r="3.4" fill="#333333"/>
+<circle cx="171" cy="91" r="3.4" fill="#333333"/>
+<circle cx="189" cy="91" r="3.4" fill="#333333"/>
+<circle cx="180" cy="100" r="3.4" fill="#333333"/>
+<circle cx="171" cy="109" r="3.4" fill="#333333"/>
+<circle cx="189" cy="109" r="3.4" fill="#333333"/>
+<rect x="42" y="122" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="80" y1="127" x2="80" y2="153" stroke="#999999"/>
+<circle cx="51" cy="131" r="3.4" fill="#333333"/>
+<circle cx="69" cy="131" r="3.4" fill="#333333"/>
+<circle cx="51" cy="149" r="3.4" fill="#333333"/>
+<circle cx="69" cy="149" r="3.4" fill="#333333"/>
+<circle cx="91" cy="131" r="3.4" fill="#333333"/>
+<circle cx="100" cy="131" r="3.4" fill="#333333"/>
+<circle cx="109" cy="131" r="3.4" fill="#333333"/>
+<circle cx="91" cy="149" r="3.4" fill="#333333"/>
+<circle cx="100" cy="149" r="3.4" fill="#333333"/>
+<circle cx="109" cy="149" r="3.4" fill="#333333"/>
+<rect x="162" y="122" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="200" y1="127" x2="200" y2="153" stroke="#999999"/>
+<rect x="42" y="162" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="80" y1="167" x2="80" y2="193" stroke="#999999"/>
+<circle cx="60" cy="180" r="3.4" fill="#333333"/>
+<circle cx="91" cy="171" r="3.4" fill="#333333"/>
+<circle cx="109" cy="171" r="3.4" fill="#333333"/>
+<circle cx="100" cy="180" r="3.4" fill="#333333"/>
+<circle cx="91" cy="189" r="3.4" fill="#333333"/>
+<circle cx="109" cy="189" r="3.4" fill="#333333"/>
+<rect x="122" y="162" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="160" y1="167" x2="160" y2="193" stroke="#999999"/>
+<circle cx="131" cy="171" r="3.4" fill="#333333"/>
+<circle cx="149" cy="189" r="3.4" fill="#333333"/>
+<circle cx="171" cy="171" r="3.4" fill="#333333"/>
+<circle cx="189" cy="171" r="3.4" fill="#333333"/>
+<circle cx="180" cy="180" r="3.4" fill="#333333"/>
+<circle cx="171" cy="189" r="3.4" fill="#333333"/>
+<circle cx="189" cy="189" r="3.4" fill="#333333"/>
+<rect x="202" y="162" width="36" height="76" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="207" y1="200" x2="233" y2="200" stroke="#999999"/>
+<circle cx="211" cy="171" r="3.4" fill="#333333"/>
+<circle cx="229" cy="189" r="3.4" fill="#333333"/>
+<circle cx="220" cy="220" r="3.4" fill="#333333"/>
+<rect x="42" y="202" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="80" y1="207" x2="80" y2="233" stroke="#999999"/>
+<circle cx="51" cy="211" r="3.4" fill="#333333"/>
+<circle cx="69" cy="211" r="3.4" fill="#333333"/>
+<circle cx="51" cy="229" r="3.4" fill="#333333"/>
+<circle cx="69" cy="229" r="3.4" fill="#333333"/>
+<circle cx="100" cy="220" r="3.4" fill="#333333"/>
+<rect x="122" y="202" width="76" height="36" rx="6" fill="#fffdf7" stroke="#333333" stroke-width="1.6"/>
+<line x1="160" y1="207" x2="160" y2="233" stroke="#999999"/>
+<circle cx="131" cy="211" r="3.4" fill="#333333"/>
+<circle cx="149" cy="211" r="3.4" fill="#333333"/>
+<circle cx="131" cy="229" r="3.4" fill="#333333"/>
+<circle cx="149" cy="229" r="3.4" fill="#333333"/>
+<circle cx="171" cy="211" r="3.4" fill="#333333"/>
+<circle cx="189" cy="229" r="3.4" fill="#333333"/>
+<text x="258" y="65" fill="#1f5f99">19</text>
+<text x="60" y="262" fill="#1f5f99">11</text>
+<text x="258" y="105" fill="#1f5f99">16</text>
+<text x="100" y="262" fill="#1f5f99">20</text>
+<text x="258" y="145" fill="#1f5f99">10</text>
+<text x="140" y="262" fill="#1f5f99">14</text>
+<text x="258" y="185" fill="#1f5f99">15</text>
+<text x="180" y="262" fill="#1f5f99">18</text>
+<text x="258" y="225" fill="#1f5f99">12</text>
+<text x="220" y="262" fill="#1f5f99">9</text>
+<text x="258" y="262" fill="#a33b2b">13</text>
+<text x="22" y="262" fill="#a33b2b">17</text>
+</svg>

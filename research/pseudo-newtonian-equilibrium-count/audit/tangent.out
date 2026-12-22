@@ -1,0 +1,6 @@
+on q=H/a^2: {5: (0.001, 0.498, 64), 7: (0.316, 0.365, 8)}
+m=1/2, q=4H: total 3
+r+s=1 at mu 0.38 pair (0, 0) eps 0.5334267592 axial residual 7.85e-45
+r+s=1 at mu 0.42 pair (0, 0) eps 0.5613328085 axial residual 1.77e-45
+r+s=1 at mu 0.45 pair (0, 0) eps 0.5747760324 axial residual 5.02e-45
+r+s=1 at mu 0.49 pair (0, 0) eps 0.5829919718 axial residual 2.7e-45

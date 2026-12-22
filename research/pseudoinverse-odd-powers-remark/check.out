@@ -1,0 +1,3 @@
+off-diagonal example (0, 0, 0, 1) (1, 0, 1, 0) ['0', '1/36', '0', '0']
+even k=2 binary pairs failing at q=1: 126 off diagonal: 102
+odd checks passed

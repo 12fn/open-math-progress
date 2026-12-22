@@ -1,0 +1,19 @@
+linear test: acceleration rdd(a+d,0)/d vs -V'' predicted, and oscillation half period
+0 3 2.0 V''= 0.1454890085  -rdd/d= 0.1454890085  after half predicted period: (r-a)/(e/w)=7.2081e-11, rd/e=-1.0
+0 4 0.5 V''= 0.1064641953  -rdd/d= 0.1064641953  after half predicted period: (r-a)/(e/w)=1.1426e-10, rd/e=-1.0
+0 2.2 30.0 V''= 4.174802764  -rdd/d= 4.174802764  after half predicted period: (r-a)/(e/w)=-3.242e-10, rd/e=-1.0
+1 8 0.3 V''= 0.03091651135  -rdd/d= 0.03091651135  after half predicted period: (r-a)/(e/w)=1.3008e-10, rd/e=-1.0
+-0.5 2.6 1.0 V''= 0.169252114  -rdd/d= 0.169252114  after half predicted period: (r-a)/(e/w)=-4.1416e-11, rd/e=-1.0
+-1 2.2 9.0 V''= 0.06518930121  -rdd/d= 0.06518930121  after half predicted period: (r-a)/(e/w)=3.255e-9, rd/e=-1.0
+-1 2.5 2.0 V''= 0.08199378876  -rdd/d= 0.08199378876  after half predicted period: (r-a)/(e/w)=-2.4045e-10, rd/e=-1.0
+-1 2.5 9.0 V''= -0.3006438921  -rdd/d= -0.3006438921 
+-1 2.25 3.0 V''= 4.53508623e-42  -rdd/d= -1.456108636e-28  after half predicted period: (r-a)/(e/w)=1.1716e+1109963, rd/e=-5.8370951e+1111335
+V at the exception from sigma ODE (taylor ode), unsquared root solve; V/x^3 and V/x^4
+local b 3 cubic(sym. part) ['1.3333993', '1.333334']  V/x^4 at +-1e-4 13321.173 -13345.507
+local b 5 cubic(sym. part) ['7.6002323e-5', '7.6000025e-7']  V/x^4 at +-1e-4 -8.4924046 -8.5076046
+local b 6 cubic(sym. part) ['-0.66659066', '-0.66666591']  V/x^4 at +-1e-4 -6672.3257 6660.9924
+local b 8 cubic(sym. part) ['-1.999938', '-1.9999994']  V/x^4 at +-1e-4 -19997.994 20001.994
+const b 3 cubic(sym. part) ['2.0000567', '2.0000006']  V/x^4 at +-1e-4 19988.172 -20011.839
+const b 5 cubic(sym. part) ['0.66673467', '0.66666735']  V/x^4 at +-1e-4 6657.8401 -6675.5068
+const b 6 cubic(sym. part) ['6.9069264e-5', '6.9066696e-7']  V/x^4 at +-1e-4 -6.3264313 -6.3402447
+const b 8 cubic(sym. part) ['-1.3332753', '-1.3333328']  V/x^4 at +-1e-4 -13332.661 13333.994

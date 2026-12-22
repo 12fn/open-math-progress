@@ -1,0 +1,8 @@
+TruncatedCube: faces {3: 8, 8: 6}, need 8, offered at most 6, certificate with 2 spaced pairs
+TruncatedDodecahedron: faces {3: 20, 10: 12}, need 20, offered at most 12, certificate with 8 spaced pairs
+J68: faces {3: 25, 4: 5, 5: 1, 10: 11}, need 20, offered at most 15, certificate with 5 spaced pairs
+J69: faces {3: 30, 4: 10, 5: 2, 10: 10}, need 20, offered at most 18, certificate with 2 spaced pairs
+J70: faces {3: 30, 4: 10, 5: 2, 10: 10}, need 20, offered at most 18, certificate with 2 spaced pairs
+2833 faces in 110 solids
+certified {'original rule': 105, 'replacement rule': 110}
+prisms and antiprisms: rule checked for 3 to 60 sides

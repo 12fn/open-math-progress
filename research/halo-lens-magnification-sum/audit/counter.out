@@ -1,0 +1,13 @@
+V 5.220243574398819621368235287405238044561e-54
+delta 0.05 C0,C1,C2 change ['1.059e-5', '0.001943', '0.6308'] min h1 0.95549 min kappa 0.45342 max kappa prime -0.64849
+   y 0.01667 I-V -5.9946e-15 central alone 0.035073
+   y 0.001 I-V -8.3416e-16 central alone 0.01351
+   y 5.0e-7 I-V -8.8134e-17 central alone 0.0035198
+delta 0.01 C0,C1,C2 change ['2.217e-7', '0.0002014', '0.3216'] min h1 0.99043 min kappa 0.49033 max kappa prime -0.83239
+   y 0.003333 I-V -1.5759e-15 central alone 0.019107
+   y 0.0002 I-V -4.3482e-16 central alone 0.0092553
+   y 1.0e-7 I-V -6.4615e-17 central alone 0.0029032
+delta 0.001 C0,C1,C2 change ['1.164e-9', '1.049e-5', '0.1655'] min h1 0.99903 min kappa 0.49902 max kappa prime -0.91636
+   y 0.0003333 I-V -5.2572e-16 central alone 0.010349
+   y 2.0e-5 I-V -2.109e-16 central alone 0.0060031
+   y 1.0e-8 I-V -4.3627e-17 central alone 0.0022714

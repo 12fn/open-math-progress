@@ -1,0 +1,19 @@
+5 tiles 12 full set False holes 1 range 9 20 diag [13, 17] rot90 True mirror True covered on diagonals (4, 4) centre hole only True fig12 False
+7 tiles 24 full set False holes 1 range 12 27 diag [14, 24] rot90 True mirror True covered on diagonals (6, 6) centre hole only True fig12 False
+8 tiles 28 full set True holes 8 range 12 29 diag [15, 18] rot90 True mirror True covered on diagonals (4, 4) centre hole only False fig12 True
+9 tiles 28 full set True holes 25 range 9 28 diag [14, 20] rot90 True mirror False covered on diagonals (4, 4) centre hole only False fig12 False
+10 tiles 28 full set True holes 44 range 6 27 diag [18, 9] rot90 True mirror False covered on diagonals (6, 6) centre hole only False fig12 False
+11 tiles 28 full set True holes 65 range 4 27 diag [17, 19] rot90 True mirror False covered on diagonals (4, 4) centre hole only False fig12 False
+12 tiles 28 full set True holes 88 range 2 27 diag [19, 22] rot90 True mirror False covered on diagonals (6, 6) centre hole only False fig12 False
+13 tiles 28 full set True holes 113 range 0 27 diag [19, 23] rot90 True mirror False covered on diagonals (6, 6) centre hole only False fig12 False
+6 area ok False n(2n-1) 66 <=336 True
+7 area ok False n(2n-1) 91 <=336 True
+8 area ok True n(2n-1) 120 <=336 True
+9 area ok True n(2n-1) 153 <=336 True
+10 area ok True n(2n-1) 190 <=336 True
+11 area ok True n(2n-1) 231 <=336 True
+12 area ok True n(2n-1) 276 <=336 True
+13 area ok True n(2n-1) 325 <=336 True
+14 area ok True n(2n-1) 378 <=336 False
+15 area ok True n(2n-1) 435 <=336 False
+16 area ok True n(2n-1) 496 <=336 False
