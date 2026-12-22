@@ -1,8 +1,8 @@
 # How tall must a star tensegrity be to hold itself stable?
 
-> **Checking status (22 December 2026):** AI-generated, read by one AI referee, no human review. Lean checks the sufficient height for all sizes. The exact critical height is a paper proof only. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to the tests, credit and wording, all applied. Not yet re-checked on our other machine.
+> **Checking status (22 December 2026):** AI-generated, read by two separate AI referees, no human review. Lean checks the sufficient height for all sizes. The exact critical height is a paper proof only. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for corrections to the tests, credit and wording, all applied. Re-checked on our other machine by a separate AI session: sound. It recomputed the critical height from full frameworks for all 63 indivisible stars with $`3\le n\le20`$ and agrees with the formula. That session did not open the cited papers.
 
-**Result.** A tensegrity is a structure of struts and tight cables in which the struts do not have to touch. Zhang, Guest, Connelly and Ohsaki studied a family of them, the dihedral stars, and conjectured in 2010 that every star that does not fall apart into separate pieces is prestress stable if it is tall enough for its radius. They had proved this for one infinite subfamily and had numerical evidence for the rest. We prove it for all of them. We also give the exact critical height by a formula: above it the star is prestress stable, and at or below it the star is not.
+**Result.** A tensegrity is a structure of struts and tight cables in which the struts do not have to touch. Zhang, Guest, Connelly and Ohsaki studied a family of them, the dihedral stars, and conjectured in 2010 that every star that does not fall apart into separate pieces is prestress stable if it is tall enough for its radius. They had proved this for one infinite subfamily and had numerical evidence for the rest. We prove it for all of them, for the basic star without a member between the two centres. We also give the exact critical height by a formula: above it the star is prestress stable, and at or below it the star is not.
 
 **Links:** [proof](proof.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [Lean file](lean/Star.lean) · [what the Lean theorem says](lean/faithfulness.md) · [referee report](audit-opus/AUDIT.md) · [referee's extension, not reviewed](audit-opus/EXTENSION.md)
 
@@ -12,7 +12,7 @@ Take two level rings of $`n`$ points each, one above the other. Put one extra po
 
 Such a structure is not stiff because of its bars alone. It has small motions that, to first order, change no length. What holds it in shape is the tension put into it. It is called *prestress stable* if this tension pushes back against every one of these motions, apart from moving the whole structure as a rigid body.
 
-A flat star fails this test, except in one special family. A tall one passes. The question is where the change happens, and whether it always happens. The answer depends only on $`n`$, $`v`$ and the ratio of height to radius.
+A very low star fails this test, except in one special family. A tall one passes. The question is where the change happens, and whether it always happens. The answer depends only on $`n`$, $`v`$ and the ratio of height to radius.
 
 **Small examples.** With three struts, every height works. With four struts the height must be more than about 0.455 times the radius. With six struts and $`v=1`$ it must be more than $`\sqrt3/2\approx0.866`$ times the radius.
 
