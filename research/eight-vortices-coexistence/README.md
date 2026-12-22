@@ -1,6 +1,6 @@
 # Eight vortices on a sphere can settle into two different stable patterns
 
-> **Checking status (22 December 2026):** computer-assisted proof. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error, asked for corrections to wording and credit (all applied), and wrote a second rigorous check of most of the interval. These parts rest on the first checker and the written proof alone: a tiny neighbourhood of the fold $`F`$ (about $`10^{-6}`$ in momentum), the stretch from 3.125 to 3.1254 around the pitchfork $`P`$ apart from two point checks (with the join of the two paths there, and the unstable path from 3.12437 on), the claim that the energies cross only once, and a few further details [listed below](#what-was-checked-and-how). Not yet re-checked on our other machine. **No human expert has reviewed it.** Nothing is in Lean.
+> **Checking status (22 December 2026):** computer-assisted proof. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error, asked for corrections to wording and credit (all applied), and wrote a second rigorous check of most of the interval. A second AI referee (also Anthropic Claude) then repeated the whole computation on another machine with a third program that uses neither the certificate nor the first two programs. It confirmed both paths, the fold $`F`$, the pitchfork $`P`$, the join of the two paths, the single energy crossing and every printed number. Very close to $`F`$ and $`P`$, and in the step from energy to stability, the result still relies on the written proof, which both referees checked by hand. **No human expert has reviewed it.** Nothing is in Lean.
 
 **Result.** Place eight equal point vortices, idealised storms, on a sphere. Some arrangements keep their shape for ever and only turn steadily about an axis. Such a pattern is stable if every small disturbance stays small. Constantineau, García-Azpeitia, García-Naranjo and Lessard proved a stretch of patterns with twofold symmetry stable (a half-turn leaves such a pattern unchanged), saw in numerical work that this stability is lost near vertical momentum $`\mu=3.12`$, and conjectured that an asymmetric pattern gains stability around there. We prove that a stable asymmetric pattern does exist near those values, and that the two do not simply swap roles at one point. For every momentum $`\mu`$ in an interval from about 3.0514 to 3.1252, a stable twofold pattern and a stable asymmetric pattern exist at the same time. Inside the interval, at $`\mu_\star\approx3.07355`$, the one with the lower energy changes: the twofold pattern below, the asymmetric pattern above.
 
@@ -76,7 +76,7 @@ The certified numbers are these. Every enclosure is an open interval with exact 
 
 This is a computer-assisted proof with an integer checker that shares no code with the search and treats its output as untrusted. The [written proof](proof.md) derives the equations, the behaviour at the fold and the pitchfork, and the step from energy to stability and instability. The [checker](check.py) then verifies 200 overlapping pieces of the two paths in exact integer arithmetic with rounding errors bounded. It uses only the Python standard library. The [certificate](cert.json) contains approximate polynomials for the paths, found by ordinary numerical computation.
 
-The AI referee read the proof and the checker line by line and wrote a second program with a different formulation and different arithmetic (Arb balls). It does not use the certificate, and it imposes no symmetry when testing stability.
+The first AI referee read the proof and the checker line by line and wrote a second program with a different formulation and different arithmetic (Arb balls). It does not use the certificate, and it imposes no symmetry when testing stability.
 
 | Part | `check.py` | Referee's rigorous program | Written proof only |
 |---|---|---|---|
@@ -90,6 +90,8 @@ The AI referee read the proof and the checker line by line and wrote a second pr
 | Smallest speed, and the pair at $`\omega=1.9`$ | yes | no (the smallest speed was recomputed numerically) | |
 | Energy order | yes | signs at 3.0735530 and 3.0735535 | only one crossing, from checked slopes |
 | Local minimum implies stable, unstable otherwise | | | yes, both |
+
+The table describes the first referee's program. The second referee's program covers every row of it except the last, and it leaves to the written proof the sign of one direction for momentum within about $`10^{-7}`$ of $`F`$ and, on the asymmetric path, within about $`10^{-4}`$ of $`P`$.
 
 There is no Lean formalization. Trust rests on the written mathematics, the checkers and the arithmetic of Python and Arb.
 

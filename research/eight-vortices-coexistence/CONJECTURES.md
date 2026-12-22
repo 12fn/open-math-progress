@@ -18,7 +18,7 @@
 | 3.120 | 4 | 60 | 0 |
 | 3.125 | 0 | 62 | 2 |
 
-The two unmatched runs at 3.125 ended about 0.00087452 above the better pattern and close in heights to the twofold one. We do not classify them. No run found a lower energy than the better of the two patterns. In a separate experiment by the referee, 60 random starts at 3.12 found only these two minima.
+The two unmatched runs at 3.125 ended about 0.00087452 above the better pattern and close in heights to the twofold one. Their energy agrees with that of the unstable asymmetric pattern, which at this momentum lies very close to the twofold one. A later search with 5,000 starts at the same momentum ended there 85 times, and found no third minimum. No run found a lower energy than the better of the two patterns. In a separate experiment by the referee, 60 random starts at 3.12 found only these two minima.
 
 **Why this is not a proof.** Random starts can miss other minima. The rigorous part of this work covers only small regions around the two paths and says nothing about the rest of the configuration space.
 
