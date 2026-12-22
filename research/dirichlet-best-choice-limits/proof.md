@@ -500,7 +500,7 @@ These transforms have an integrable uniform majorant for $\beta$ near two. Some 
 
 For $\beta=1/2$ we obtain
 \[
-               0.9056376641<V_*(1/2)<0.9772728897.             \tag{21}
+               0.9164585357<V_*(1/2)<0.9719485974.             \tag{21}
 \]
 These bounds allow for suboptimality and unavoidable losses, in addition to quadrature errors. See [half.py](half.py) and [output](half.txt). Reproduce with
 
@@ -541,11 +541,11 @@ In the region $1<r<2$ put $a=\sqrt{r-1}$ and $z=w/\sqrt r$. Conditional on $r$ t
 The substitution is $h=\sqrt{v/(r-v)}$ followed by integration by parts. The integral shows increase in $a$, and differentiation in $z$ gives $(a-1/a)P(z/a)-\pi zT(z/a)\le0$. The measure for summing over these records is
 \[
  l(w)dw\, f_w(r)dr=
- \frac{a}{1+a^2}\,zP(z)l(z\sqrt{1+a^2})\,da\,dz.
+ \frac{a}{\sqrt{1+a^2}}\,zP(z)l(z\sqrt{1+a^2})\,da\,dz.
 \]
 Integrate the lower correction and the forced loss against this measure.
 
-**Certificate details.** All three integrals require only lower bounds. Discard $z>5$. On the mesh $1/512$ in $a,z$ use monotonicity for $q$ (use $[0,1]$ at the origin), $P$ and $l$ decreasing, $a/(1+a^2)$ and the bracket in $B$ increasing. Bound each nonnegative factor separately below. For $l$ round its argument up to the next mesh point using integer square root. For $q$ enclose $P,T$ at $z/a$ between adjacent table values, using signed interval multiplication for the last term. For arguments beyond 6 both functions are below $10^{-10}$ by $P(6)$ and the exponential tangent bound $T(6)\le P(6)/(3\pi)$. With $[q_l,q_h]$ so obtained, use $(1-2q_h)_+$ and $\min(q_l,1-q_h)$ below. The sums use integer arithmetic with downward rounding in the bounds on integrals. In particular the factor $z$ and $a/(1+a^2)$ at left endpoints give the rational multiplier $(i-1)j/(N^2+(i-1)^2)$ for grid indices in the script. The omitted tail makes the lower bound for $B$ and the loss bound strict (both integrands are positive there on open sets).
+**Certificate details.** All three integrals require only lower bounds. Discard $z>5$. On the mesh $1/512$ in $a,z$ use monotonicity for $q$ (use $[0,1]$ at the origin), $P$ and $l$ decreasing, $a/\sqrt{1+a^2}$ and the bracket in $B$ increasing. Bound each nonnegative factor separately below. For $l$ round its argument up to the next mesh point using integer square root. For $q$ enclose $P,T$ at $z/a$ between adjacent table values, using signed interval multiplication for the last term. For arguments beyond 6 both functions are below $10^{-10}$ by $P(6)$ and the exponential tangent bound $T(6)\le P(6)/(3\pi)$. With $[q_l,q_h]$ so obtained, use $(1-2q_h)_+$ and $\min(q_l,1-q_h)$ below. The sums use integer arithmetic with downward rounding in the bounds on integrals. In particular the factor $z$ and $a/\sqrt{1+a^2}$ at left endpoints give the multiplier $(i-1)j/(N\sqrt{N^2+(i-1)^2})$ for grid indices in the script, with the square root rounded up. The omitted tail makes the lower bound for $B$ and the loss bound strict (both integrands are positive there on open sets).
 
 The starting tables use 90 decimal digits. Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ follows by tangent addition and the quadrant, and the 80-term alternating series has total error below $10^{-100}$. Use §6's bound for $\gamma$ at $K=131072$. Compute $P$ by exp, $T$ by subtracting the integrated series for $P$ through degree 398 from 1. The latter error through argument 6 is at most $6\cdot29^{200}/200!<10^{-70}$. The series for $D$ through term 119 has error $\le8^{120}/(120\cdot120!)<10^{-80}$ on $[0,8]$. Thus the gamma approximation costs at most $(e^8+1)/(2K^2)<10^{-7}$ in $l$ and the bracket for $B$. The tables widen these by $2\cdot10^{-7}$ and $P,T$ by $4\cdot10^{-10}$ in units $10^{-10}$ including conversion to integers. Rounding errors are negligible within these allowances. Explicitly the harmonic sum uses at most $3\cdot10^5$ operations with absolute partial sums below 20, power series have absolute sums below $10^{15}$ and fewer than 2000 elementary operations with argument magnitudes at most 29, and log inputs are at least $1/512$. The same relative rounding bound as §6, even allowing $10^6$ subsequent amplification of these errors by exp factors or arithmetic, gives absolute errors below $10^{-50}$. This verifies (21).
 

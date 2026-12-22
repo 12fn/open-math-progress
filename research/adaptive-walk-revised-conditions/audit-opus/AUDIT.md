@@ -23,7 +23,7 @@ Read from the Stanford PDF, with p. 22 also checked as a rendered image.
 
 *Condition (ii) has almost no force.* Take any fixed landscape f and a uniform random word Z. The field f(x+Z) has identical marginals, and its walk length from a uniform start has the same law as for f. The pooled adjacent covariance becomes the within-landscape covariance of f. So (ii) can be met by hiding where the pattern sits. Each realized landscape still has a planted, perfectly regular set of peaks. The positive correlation in the main example comes from one site of large effect, and that site has no influence on walk length.
 
-*Would Rosenberg reject it?* He could say it is not the kind of landscape he had in mind. His abstract calls the conditions "characteristic of more commonly studied fitness landscapes", and he mentions NK landscapes. He could not fairly say it breaks his conditions. His own refutation of Orr (Proposition 5) uses the same sort of planted pattern, a sum of letters modulo A. Section 5 of proof.md also answers most of the complaint, because there adjacent fitnesses are independent and, at lengths 2^k−1, every single closed neighborhood is i.i.d.
+*Would Rosenberg reject it?* They could say it is not the kind of landscape they had in mind. Their abstract calls the conditions "characteristic of more commonly studied fitness landscapes", and they mention NK landscapes. They could not fairly say it breaks their conditions. Their own refutation of Orr (Proposition 5) uses the same sort of planted pattern, a sum of letters modulo A. Section 5 of proof.md also answers most of the complaint, because there adjacent fitnesses are independent and, at lengths 2^k−1, every single closed neighborhood is i.i.d.
 
 *Honest framing.* Conditions (i)–(iii) are too weak to force e−1. The result says nothing against e−1 for NK or other standard models, and does not suggest that natural landscapes behave this way.
 
@@ -67,7 +67,7 @@ None.
 
 ### Must fix
 
-**M1. Credit Rosenberg for the lower bound and the shape of the example.** The step "at least one from every nonpeak, so the mean is at least 1−r" is his Lemma 2 (p. 20). His Proposition 5 example already colors words by a sum modulo A, makes one color the peak set and has every other word one step away. The new part is using many checks so that the peak fraction vanishes, plus the correlation and marginal repairs.
+**M1. Credit Rosenberg for the lower bound and the shape of the example.** The step "at least one from every nonpeak, so the mean is at least 1−r" is Rosenberg's Lemma 2 (p. 20). Rosenberg's Proposition 5 example already colors words by a sum modulo A, makes one color the peak set and has every other word one step away. The new part is using many checks so that the peak fraction vanishes, plus the correlation and marginal repairs.
 
 In README.md, replace "Conversely, no algorithm can finish in zero steps from a nonpeak, so condition (i) alone forces a liminf of at least 1." with:
 
@@ -75,7 +75,7 @@ In README.md, replace "Conversely, no algorithm can finish in zero steps from a 
 
 In README.md, replace "Rosenberg already disposed of Orr's original formulation." with:
 
-> Rosenberg already disproved Orr's original formulation. Our example extends his (Proposition 5), which colors words by the sum of their letters modulo the alphabet size and makes one color the peaks. His peak fraction stays constant. We use several such sums at once so that it tends to zero, then add a term that makes adjacent fitnesses positively correlated.
+> Rosenberg already disproved Orr's original formulation. Our example extends the one in Rosenberg's Proposition 5, which colors words by the sum of their letters modulo the alphabet size and makes one color the peaks. The peak fraction there stays constant. We use several such sums at once so that it tends to zero, then add a term that makes adjacent fitnesses positively correlated.
 
 In proof.md, replace "Every adaptive algorithm must take at least one step from every nonpeak. Consequently its conditional mean in a landscape with peak fraction \(r\) is at least \(1-r\)." with:
 

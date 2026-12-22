@@ -29,7 +29,7 @@ I tried to break it and could not. I found no mathematical error, no missing cas
 - Section 7 (p. 584) defines B_h as the catacondensed benzenoid graphs with h hexagons. It is not all benzenoids. Page 585 explicitly has angular and branched members in mind, so trees are the right class.
 - Din does not say whether non-planar helicene-type systems count. The theorem covers both readings, because the upper bound holds for abstract trees and the winner is a lattice graph.
 - Definitions 1 and 3 (pp. 565, 567) match: conductance = fraction of perfect matchings containing the edge, sum over unordered pairs.
-- Din states no conjecture for the maximum. He says the data "do not determine a unique extremal family". The result answers a question. It does not prove a conjecture of his.
+- Din states no conjecture for the maximum. Din says the data "do not determine a unique extremal family". The result answers a question. It does not prove a conjecture of Din's.
 
 ## 2. Line-by-line reading
 

@@ -1,6 +1,6 @@
 # Best choice from normalized vectors
 
-> **Checking status (22 December 2026):** paper proof with certified numerical bounds, not in Lean. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to one sentence that was too broad and the credit, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof with certified numerical bounds, not in Lean. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to one sentence that was too broad and the credit, all applied. On our other machine a second AI referee (also Claude) found all three results sound, corrected a wrong factor in one integral of section 12 (the published bounds stayed true and are now tighter), and asked for one sentence to state its hypotheses. **No human expert has reviewed it.**
 
 Numbers arrive one at a time, and you see each one only as a fraction of the final total. You must stop on the largest, and you cannot go back. How often can you succeed? If the raw numbers are independent with a known law, the classical full-information answer tends to $v\approx0.58016$ ([Gilbert and Mosteller 1966](https://doi.org/10.1080/01621459.1966.10502008); Samuels gave the exact constant; see also [Gnedin and Miretskiy](https://arxiv.org/abs/math/0510568)). Seeing fractions hides the scale but gives away the total.
 
@@ -8,7 +8,7 @@ Numbers arrive one at a time, and you see each one only as a fraction of the fin
 
 * For symmetric Dirichlet vectors of every shape, including shapes that change with the length, one curve describes the limit.
 * For general positive laws, the limit need not exist and need not be $v$. We give exact conditions for $v$ under stated hypotheses.
-* For regularly varying tails with exponent below two, the limit is strictly larger than $v$.
+* For regularly varying tails with exponent below two, the success probability stays strictly above $v$ for every continuous law. If in addition some convolution power has a density component, or the law is a lattice law, it converges to a limit strictly above $v$.
 
 The results concern exact observations and known laws. They extend our earlier page on [the largest of $n$ uniform spacings](../largest-spacing-best-choice/README.md), which is the shape-one case. **Yi-Shen Lin** ([Stochastics 93, 2021](https://doi.org/10.1080/17442508.2020.1755286)) found the optimal rule for that case at finite $n$ and conjectured the limit $v$. [PRIOR_WORK.md](PRIOR_WORK.md) says which other parts were known.
 
@@ -60,13 +60,13 @@ Here $V_*$ uses Poisson jumps of intensity $dt\,\beta x^{-1-\beta}dx$ with the c
 \[
  V_*(0+)=1,\qquad V_*(1-)=V_*(1)>v,\qquad V_*(2-)=v.
 \]
-Section 12 certifies $0.9056376641<V_*(1/2)<0.9772728897$.
+Section 12 certifies $0.9164585357<V_*(1/2)<0.9719485974$.
 
 **Open scope.** I have no proof of monotonicity for this restricted stable curve. Without the regularity hypotheses no such curve exists. The continuous criterion does not classify all singular laws or all endpoint behaviors. Section 15 explains the failed shortcuts. See [CONJECTURES.md](CONJECTURES.md) for hypotheses and evidence.
 
 ## Verification
 
-The proofs are mathematical arguments with certified numerical enclosures. There is no Lean proof. A second AI system checked the argument line by line and wrote its own numerical tests ([report](audit-opus/AUDIT.md)). It found missing credits and one sentence that was too broad, all corrected here. No human expert has reviewed it.
+The proofs are mathematical arguments with certified numerical enclosures. There is no Lean proof. A second AI system checked the argument line by line and wrote its own numerical tests ([report](audit-opus/AUDIT.md)). It found missing credits and one sentence that was too broad, all corrected here. A later reading on our other machine corrected a factor in the integral of §12. The bounds for $V_*(1/2)$ quoted in the first report are the older, weaker ones. No human expert has reviewed it.
 
 Run the following from this directory with Python 3, Bash and GNU C++17.
 

@@ -5,7 +5,7 @@ No conjecture is required to use the general recurrence. All section references 
 ## Proved
 
 * **All label sizes and feature budgets.** The minimum cost for a given nonempty survivor request is infinite if any required orientation fails the path test, and otherwise equals the request size minus an ordinary maximum matching size. The exact-output version uses a different allowed family. Evidence is the proof in §§2–4 and the [formal path partition equivalence](Chains.lean).
-* **Odd cost.** The proposed asymptotic is strengthened to $D_n=B_n$ for every $n$. Section 5 gives the exact cover and §7 shows that no other label size or survivor family can reach the same ceiling earlier.
+* **Odd cost.** $D_n=B_n$ for every $n$. Section 5 gives the exact cover and §7 shows that no other label size or survivor family can reach the same ceiling earlier.
 * **Even ceiling.** $\binom{2n}{n-1}$ is sharp, with the exact threshold and rigidity proved in §§8–9. Thus the small-case pattern about the ceiling holds for every even size.
 * **Simultaneous layer maxima for a fixed budget.** With balanced labels the odd and even target levels admit the sums of truncated widths in §§5–6 and 9. These are existence results separately for each $d$.
 * **No lost transitions.** For odd $m=2n+1$ this happens exactly when $2d\le n+1$. For even $m=2n$ with $n\ge2$ it happens exactly when $d\le n-1$ except $(n,d)=(3,2)$. At $m=2$ it happens only for $d=1$. See §10.

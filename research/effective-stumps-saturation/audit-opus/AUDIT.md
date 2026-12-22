@@ -42,13 +42,13 @@ In ESCALATION.md and CHECKPOINT.md the claim that the success rule is met is int
 
 **M3. The shadow estimate in section 8 is Katona's theorem.** Two n-subsets of a 2n-set are disjoint exactly when they are complementary. So a "family with no complementary pair" is an intersecting family, and |shadow of K| >= |K| is Katona's intersecting shadow theorem of 1964 with t=1 and shadow depth one. The cyclic interval count is Katona's cycle method. README.md calls this "the key upper bound" with no credit, and no file mentions Katona. In proof.md section 8, insert after "Equality with $K\ne\varnothing$ requires $|K|=\tfrac12\binom{2n}n$.":
 
-> Two $n$-sets here are disjoint exactly when they are complementary, so $K$ is an intersecting family. The estimate is therefore a case of Katona's shadow theorem for intersecting families (G. Katona, Intersection theorems for systems of finite sets, Acta Math. Acad. Sci. Hungar. 15 (1964), 329–337). We include a short proof by his cycle method.
+> Two $n$-sets here are disjoint exactly when they are complementary, so $K$ is an intersecting family. The estimate is therefore a case of Katona's shadow theorem for intersecting families (G. Katona, Intersection theorems for systems of finite sets, Acta Math. Acad. Sci. Hungar. 15 (1964), 329–337). We include a short proof by Katona's cycle method.
 
 In README.md replace "The $n$-subsets of large survivors therefore contain no complementary pair. A cyclic interval count bounds that family's size by the size of its lower shadow." with:
 
 > The $n$-subsets of large survivors therefore contain no complementary pair, so any two of them intersect. Katona's 1964 shadow theorem then says that this family has at least as many $(n-1)$-subsets as members.
 
-**M4. Kudriashov's share of the table and of the no-loss range is not marked.** His paper already proves the odd ceiling, attains the even value C(2n,n-1) as a lower bound and proves it exact for m=4 and 6. It also proves Q_T = d(m-1) for odd m >= 4d-1, which is exactly 2d <= n+1. In README.md insert after the saturation table:
+**M4. Kudriashov's share of the table and of the no-loss range is not marked.** That paper already proves the odd ceiling, attains the even value C(2n,n-1) as a lower bound and proves it exact for m=4 and 6. It also proves Q_T = d(m-1) for odd m >= 4d-1, which is exactly 2d <= n+1. In README.md insert after the saturation table:
 
 > The odd ceiling is due to Kudriashov, who also showed that the even value is reached and is exact for $m=4,6$. New here are the upper bound for all even samples, both feature counts, and the proof that the surviving family at the ceiling is forced.
 
@@ -58,7 +58,7 @@ In README.md replace "Section 10 determines exactly when $d(m-1)$ distinct error
 
 In proof.md section 10 replace "Sufficiency follows from §5." with:
 
-> Sufficiency is due to Kudriashov (his condition $m\ge4d-1$ is the same) and also follows from §5.
+> Sufficiency is due to Kudriashov (Kudriashov's condition $m\ge4d-1$ is the same) and also follows from §5.
 
 At the start of proof.md section 8 add after "and the full $(n-1)$-level.":
 

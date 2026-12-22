@@ -11,6 +11,8 @@ Our main results are as follows.
 $$
 D_n=\tfrac12\binom n{\lfloor n/2\rfloor}\binom{n+1}{\lceil n/2\rceil}=B_n.
 $$
+Here $D_n$ is this minimum and $B_n$ is half the size of the largest group of these $n$-sets having the same number of positive members. One feature gives at most two sets of a group, so $D_n\ge B_n$.
+
 We also obtain a sharp formula at **every** budget for the largest number of surviving $n$-sets with these labels.
 
 3. For $m=2n$ the unrestricted ceiling is $\binom{2n}{n-1}$ and the exact feature threshold is given in §9. For both parities we characterize equality at the ceiling and at the transition bound. Section 11 gives a further exact odd range, including examples where survivors on several levels are necessary to beat the balanced middle-level count.
@@ -119,7 +121,7 @@ $$
 $$
 j=\min(2i+1,2(n-i)).
 $$
-For odd $j\le n$ the inverse is $i=(j-1)/2$ and for even $j\le n$ it is $i=n-j/2$. This bijects the layers in the question with the half-order ranks $1,\ldots,n$. For each rank every $S\in\mathcal U_j$ gives a unique target
+For odd $j\le n$ the inverse is $i=(j-1)/2$ and for even $j\le n$ it is $i=n-j/2$. This matches the groups $i=0,\ldots,n-1$ of $n$-sets with $i$ positives one to one with the ranks $j=1,\ldots,n$. For each rank every $S\in\mathcal U_j$ gives a unique target
 $$
 E=\begin{cases}N\triangle S& j\text{ odd},\\P\triangle S& j\text{ even}.\end{cases}
 $$
@@ -131,11 +133,11 @@ In a negative-first alternating order both ends start negative when read inward.
 
 Two chains from ranks $1$ to $n$ whose top sets are disjoint always give one such alternating order. List the additions of the first, the remaining point, and then the additions of the second in reverse. For even $n$ the remaining point is negative and for odd $n$ it is positive, so alternation holds through the center. At the top, one class is divided exactly in half between the two sets ($P$ for even $n$, $N$ for odd $n$). This class has positive even size. Thus $W_n$ is even by complementation in that class. The graph on $\mathcal U_n$ joining disjoint sets is regular by transitivity and has positive degree by the class sizes. It is bipartite by membership of a fixed point of the exactly divided class. It has a perfect matching by regularity and Hall.
 
-**Saturation.** Use that perfect matching and extend chains down from every top vertex. Whenever all of rank $j+1$ occurs, match rank $j$ into it as above. Extend one occurrence of each matched upper set by its matched lower set. Extend all other occurrences by any allowed deletion. This covers rank $j$ and preserves the existing pairs. Hence $W_n/2$ orders suffice, and we may repeat them for any larger budget. Conversely rank $n$ requires at least $W_n/2$. Since the $W_j$ for $j\ge1$ are the $N_i$ of the question in another order, this proves
+**Saturation.** Use that perfect matching and extend chains down from every top vertex. Whenever all of rank $j+1$ occurs, match rank $j$ into it as above. Extend one occurrence of each matched upper set by its matched lower set. Extend all other occurrences by any allowed deletion. This covers rank $j$ and preserves the existing pairs. Hence $W_n/2$ orders suffice, and we may repeat them for any larger budget. Conversely rank $n$ requires at least $W_n/2$. Since the $W_j$ for $j\ge1$ are the sizes of these groups in another order, this proves
 $$
 \boxed{D_n=B_n=W_n/2.}
 $$
-In particular the requested asymptotic holds with no rounding loss. This argument for $D_n$ uses only bipartite matching.
+This argument for $D_n$ uses only bipartite matching.
 
 ## 6. Intermediate budgets
 
@@ -190,7 +192,7 @@ $$
 $$
 Equality with $K\ne\varnothing$ requires $|K|=\tfrac12\binom{2n}n$.
 
-Two $n$-sets here are disjoint exactly when they are complementary, so $K$ is an intersecting family. The estimate is therefore a case of Katona's shadow theorem for intersecting families (G. Katona, Intersection theorems for systems of finite sets, Acta Math. Acad. Sci. Hungar. 15 (1964), 329–337). We include a short proof by his cycle method.
+Two $n$-sets here are disjoint exactly when they are complementary, so $K$ is an intersecting family. The estimate is therefore a case of Katona's shadow theorem for intersecting families (G. Katona, Intersection theorems for systems of finite sets, Acta Math. Acad. Sci. Hungar. 15 (1964), 329–337). We include a short proof by Katona's cycle method.
 
 Choose a uniform cyclic ordering. Let $k$ be the number of length-$n$ intervals in $K$. Then $k\le n$ since opposite starts are complementary. For $k>0$ these intervals give at least $k+1$ length-$(n-1)$ intervals in the shadow. Their starts include the $k$ starts and their translates by one, whose union grows since a nonempty proper subset of the cycle is not translation-invariant under a single step. Hence the shadow interval count is at least $(n+1)k/n$, strictly if $0<k<n$. The expected interval count for a family at rank $j$ is $2n$ times its density at that rank, by symmetry. Taking expectations proves the estimate since $\binom{2n}{n-1}/\binom{2n}n=n/(n+1)$.
 
@@ -237,7 +239,7 @@ The two rank formulas in §§5 and 9 count specified error sizes under balanced 
 
 ## 10. Exactly when every transition can count
 
-For odd $m=2n+1$, equality $Q_T=d(m-1)$ holds precisely for $2d\le n+1$. Sufficiency is due to Kudriashov (his condition $m\ge4d-1$ is the same) and also follows from §5. Necessity follows because all orders must alternate and hence, after class naming, start and end negative. Both end transitions give errors $N\setminus\{z\}$ and their $2d$ endpoints must be distinct.
+For odd $m=2n+1$, equality $Q_T=d(m-1)$ holds precisely for $2d\le n+1$. Sufficiency is due to Kudriashov (Kudriashov's condition $m\ge4d-1$ is the same) and also follows from §5. Necessity follows because all orders must alternate and hence, after class naming, start and end negative. Both end transitions give errors $N\setminus\{z\}$ and their $2d$ endpoints must be distinct.
 
 For even $m=2n$ with $n\ge2$, equality holds precisely for $d\le n-1$, with the sole exception $(n,d)=(3,2)$. Again every order would have to alternate. Reverse if necessary to put the negatives first in the alternating pattern $b_1,a_1,\ldots,b_n,a_n$, with $b_i$ negative and $a_i$ positive. The errors at gaps $1$ and $2n-2$ are
 $$

@@ -62,12 +62,13 @@ def bounds(i,j):
 lo,loss=0,0
 previous=[bounds(0,j) for j in range(5*N+1)]
 for i in range(1,N+1):
+    root = isqrt((N*N+(i-1)**2)<<80)+1  # > 2^40 sqrt(N^2+(i-1)^2)
     current=[bounds(i,j) for j in range(5*N+1)]
     for j in range(5*N):
         # Lower weight in rectangle ((i-1)/N,i/N] x (j/N,(j+1)/N]
         m = isqrt((j+1)**2*(N*N+i*i)-1)//N+1
         assert (m*N)**2 >= (j+1)**2*(N*N+i*i)
-        weight = (i-1)*j*P[j+1][0]*L[m][0]//(N*N+(i-1)**2)
+        weight = ((i-1)*j*P[j+1][0]*L[m][0]<<40)//(N*root)
         ql,qh=previous[j+1][0],current[j][1]
         assert 0<=ql<=qh<=Q
         lo += weight*max(0,Q-2*qh)
