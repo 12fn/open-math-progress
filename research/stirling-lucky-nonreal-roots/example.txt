@@ -1,0 +1,7 @@
+n = 1 | words 1 | with 1, 2, ... lucky cars: 1
+preferences 1 1 2 2 | spots 1 2 3 4 | lucky cars 1
+preferences 1 2 2 1 | spots 1 2 3 4 | lucky cars 2
+preferences 2 2 1 1 | spots 2 3 1 4 | lucky cars 2
+n = 2 | words 3 | with 1, 2, ... lucky cars: 1 2
+n = 3 | words 15 | with 1, 2, ... lucky cars: 2 8 5
+n = 4 | words 105 | with 1, 2, ... lucky cars: 6 36 49 14

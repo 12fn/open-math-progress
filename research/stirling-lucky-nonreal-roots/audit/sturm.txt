@@ -1,0 +1,28 @@
+1 nonreal 0 slc True  mean-mu n 0.693147 var/n 0.0
+2 nonreal 0 slc True  mean-mu n 1.05296 var/n 0.111111
+3 nonreal 0 slc True  mean-mu n 1.27944 var/n 0.142222
+4 nonreal 0 slc True  mean-mu n 1.44878 var/n 0.149977
+5 nonreal 0 slc True  mean-mu n 1.58214 var/n 0.150941
+6 nonreal 0 slc True  mean-mu n 1.69299 var/n 0.149153
+7 nonreal 0 slc True  mean-mu n 1.78718 var/n 0.146506
+8 nonreal 0 slc True  mean-mu n 1.86938 var/n 0.143547
+9 nonreal 0 slc True  mean-mu n 1.942 var/n 0.140628
+10 nonreal 0 slc True  mean-mu n 2.00718 var/n 0.137825
+11 nonreal 0 slc True  mean-mu n 2.06615 var/n 0.135213
+12 nonreal 0 slc True  mean-mu n 2.12006 var/n 0.132781
+13 nonreal 0 slc True  mean-mu n 2.16964 var/n 0.13054
+14 nonreal 0 slc True [] mean-mu n 2.21557 var/n 0.128467
+15 nonreal 2 slc True ['(-34.15899 + 3.2054233j)'] mean-mu n 2.25829 var/n 0.126558
+16 nonreal 2 slc True ['(-38.273055 + 5.2431359j)'] mean-mu n 2.29826 var/n 0.124791
+17 nonreal 2 slc True ['(-42.36147 + 7.3286687j)'] mean-mu n 2.33578 var/n 0.123157
+18 nonreal 2 slc True ['(-46.422066 + 9.6885484j)'] mean-mu n 2.37114 var/n 0.12164
+19 nonreal 2 slc True ['(-50.521197 + 12.434655j)'] mean-mu n 2.40457 var/n 0.120232
+20 nonreal 2 slc True ['(-54.729248 + 15.573669j)'] mean-mu n 2.43627 var/n 0.118919
+21 nonreal 2 slc True ['(-59.05655 + 19.075306j)'] mean-mu n 2.46639 var/n 0.117695
+22 nonreal 2 slc True ['(-63.483178 + 22.930669j)'] mean-mu n 2.49511 var/n 0.116549
+23 nonreal 2 slc True ['(-67.992231 + 27.147299j)'] mean-mu n 2.52253 var/n 0.115476
+24 nonreal 4 slc True ['(-65.864367 + 2.8125248j)', '(-72.57367 + 31.734949j)'] mean-mu n 2.54877 var/n 0.114467
+25 nonreal 4 slc True ['(-71.499314 + 5.8458339j)', '(-77.219871 + 36.701436j)'] mean-mu n 2.57391 var/n 0.113519
+16228937557008120284684256 -3267309220950575255941631 1071349270463359251247908 -6711550866787406409045510900520955433419281596287
+13 True
+14 True

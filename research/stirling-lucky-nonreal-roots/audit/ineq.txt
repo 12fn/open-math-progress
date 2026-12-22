@@ -1,0 +1,5 @@
+height bound ok on all histories n<=6
+10 L_n(256)/n 1.5804004907632612
+25 L_n(256)/n 1.2750564971543992
+coefficient bounds ok n<=25
+explicit fraction 9.958034191539305e-09
