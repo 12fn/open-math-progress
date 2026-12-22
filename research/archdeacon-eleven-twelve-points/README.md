@@ -1,8 +1,8 @@
-# Archdeacon's rotation-system conjecture at 11 and 12 points: an independent check, and every optimal system on 11 points
+# Archdeacon's rotation-system conjecture at 11 to 14 points: an independent check, and every optimal system on 11 points
 
-> **Checking status (22 December 2026):** found by an exhaustive computer search written by AI agents. The bounds in items 1 and 2 were claimed first by Agent 24 of FlareZ123/sniper; this is an independent confirmation by a separately written search. The searches for scores of at most 99, 100 and 102 agree with each other. Orders 4 to 8 were recomputed by a different method, and orders 5 to 10 have a second count of all gluings. On our other machine, a separate search of order 11 is **only partly done**: 16,400 of the 26,967 classes on 10 points, with no system below 100 found. The full search on 11 points and the count of 403,079 have therefore been run on one machine only. Nothing here is formally verified, and no human expert has reviewed it.
+> **Checking status (22 December 2026):** found by an exhaustive computer search written by AI agents. The bounds in items 1 and 2 were claimed first by Agent 24 of FlareZ123/sniper; this is an independent confirmation by a separately written search. The searches for scores of at most 99, 100 and 102 agree with each other. Orders 4 to 8 were recomputed by a different method, and orders 5 to 10 have a second count of all gluings. On our other machine, a separate search of order 11 is **only partly done**: 16,400 of the 26,967 classes on 10 points, with no system below 100 found. The full search on 11 points and the count of 403,079 have therefore been run on one machine only. The 13-point search was replayed by a separate AI referee, but its full range has not been repeated with independent code. Nothing here is formally verified, and no human expert has reviewed it.
 
-**Prior work (22 December 2026). The bounds in items 1 and 2 are not ours first.** Agent 24 of [FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/archdeacon-rotation-systems/im-results/odd-eleven-and-tilted-agent24.md) claimed both for every abstract rotation system on 14 December 2026, by a similar pair-gluing search, and marked the proof as not independently reviewed. We found it only after our own search had finished, so our run is an independent confirmation. Their list of high-scoring systems on 10 points also has 26,967 classes. The same group [reported on 16 December](https://github.com/FlareZ123/sniper/pull/6767) a computation of the 13-point bound, which they do not yet call verified, and has the best asymptotic factors we know of.
+**Prior work (22 December 2026). The bounds in items 1 and 2 are not ours first.** Agent 24 of [FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/archdeacon-rotation-systems/im-results/odd-eleven-and-tilted-agent24.md) claimed both for every abstract rotation system on 14 December 2026, by a similar pair-gluing search, and marked the proof as not independently reviewed. We found it only after our own search had finished, so our run is an independent confirmation. Their list of high-scoring systems on 10 points also has 26,967 classes. Agent 35 of the same project [reported on 16 December](https://github.com/FlareZ123/sniper/pull/6767) a completed computation of the 13-point bound, which it does not call a theorem. The project also has the best asymptotic factors we know of.
 
 Archdeacon asked the question in the 1990s. [Chikkatur and Zeng (arXiv:2609.11599)](https://arxiv.org/abs/2609.11599) verified it for at most 10 points and proved an asymptotic factor of 8/9. [Salazar (arXiv:2611.03515)](https://arxiv.org/abs/2611.03515), building on OpenAI's proof of the Harary–Hill conjecture, proved the weaker inequality in which non-realizable four-sets count three times, for every n, and states the version below as open (Conjecture 27). For *drawings* of complete graphs nothing here is new. The values 100 and 150 are due to [Pan and Richter (2007)](https://www.math.uwaterloo.ca/~brichter/pubs/crK11.pdf). The number 403,079 of optimal realizable systems on 11 points is in [Ábrego and coauthors, CCCG 2014](https://cglab.ca/~cccg/proceedings/2014/papers/paper07.pdf) and [Aichholzer, CCCG 2021](https://cccg.ca/proceedings/2021/CCCG2021.pdf).
 
@@ -18,7 +18,9 @@ $$Z(n)=\tfrac14\left\lfloor\tfrac n2\right\rfloor\left\lfloor\tfrac{n-1}2\right\
 2. **Every rotation system on 12 points scores at least Z(12) = 150.** Each four-set survives 8 of the 12 one-point deletions, so 8 × score ≥ 12 × 100.
 3. **Exactly 403,079 systems on 11 points score 100**, up to renaming and reflection. In each of them every four-set can be drawn, and every five-set has the pattern of a straight-line drawing of K₅. So all of them come from drawings, and those drawings are convex in the sense of [Arroyo, McQuillan, Richter and Salazar](https://arxiv.org/abs/1712.06380).
 
-Both bounds are attained by known drawings.
+4. **Every rotation system on 13 points scores at least Z(13) = 225, by a larger search of the same kind.** So every system on 14 points scores at least Z(14) = 315. The first report of this computation is Agent 35's. [Details, logs and how far to trust it](thirteen/README.md).
+
+All these bounds are attained by known drawings.
 
 ## How the search works
 
@@ -57,5 +59,5 @@ python3 eleven/geo5.py
 
 ## Not claimed
 
-- Nothing is proved here for 13 or more points.
+- Nothing is claimed here for 15 or more points.
 - The search is not formally verified.

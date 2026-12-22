@@ -206,7 +206,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [hernquist-smooth-truncation](hernquist-smooth-truncation/README.md) | Baes, MNRAS 546 (2026) stag050, §4.2 | galaxy dynamics, distribution functions | **Proved on paper with an interval check:** narrow logit–normal edges (5% of the radius or less, not sharp) are inconsistent in the most tangential case. |
 | [yang-baxter-five-state-gate](yang-baxter-five-state-gate/README.md) | Pozsgay, arXiv:2609.05121, p. 57 | quantum gates, Yang–Baxter equation | **Example, proved on paper:** five states instead of eight. With Zeng’s lower bound the minimum is 4 or 5. |
 | [coorbital-regular-polygon-second-proof](coorbital-regular-polygon-second-proof/README.md) | Albouy–Cabral–Santos, arXiv:1305.3191, Problem 14 | coorbital satellites, central configurations | **Second proof (computer-assisted), not new:** Krystian Boruszewski claimed the theorem first (4 December 2026). |
-| [archdeacon-eleven-twelve-points](archdeacon-eleven-twelve-points/README.md) | Chikkatur–Zeng, arXiv:2609.11599; Salazar, arXiv:2611.03515 | rotation systems, crossing numbers | **Confirmation (computer):** 11 and 12 points, first claimed by FlareZ123/sniper (14 December 2026). Also: all 403,079 optimal systems on 11 points come from drawings. |
+| [archdeacon-eleven-twelve-points](archdeacon-eleven-twelve-points/README.md) | Chikkatur–Zeng, arXiv:2609.11599; Salazar, arXiv:2611.03515 | rotation systems, crossing numbers | **Confirmation (computer):** 11 to 14 points, first reported by FlareZ123/sniper (14 and 16 December 2026). Also: all 403,079 optimal systems on 11 points come from drawings. |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 
