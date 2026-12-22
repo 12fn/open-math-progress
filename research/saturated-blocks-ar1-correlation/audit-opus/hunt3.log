@@ -1,0 +1,11 @@
+k=4 starts=10454 mixed-sign admissible=2862 min margin L_s/L_c-1=7.4419e-01 rho=[1.0, 0.71604, 0.18333, 0.00062] subadditive=False
+k=5 starts=3440 mixed-sign admissible=885 min margin L_s/L_c-1=4.7241e-01 rho=[1.0, 0.99994, 0.99992, 0.99989, 0.99976] subadditive=False
+k=6 starts=17245 mixed-sign admissible=4025 min margin L_s/L_c-1=2.9234e-01 rho=[1.0, 0.99088, 0.99088, 0.98439, 0.98439, 0.96678] subadditive=False
+k=7 starts=5755 mixed-sign admissible=1236 min margin L_s/L_c-1=2.0043e-01 rho=[1.0, 0.99897, 0.99777, 0.99777, 0.99671, 0.99383, 0.99161] subadditive=False
+k=8 starts=14629 mixed-sign admissible=3010 min margin L_s/L_c-1=2.2845e-01 rho=[1.0, 0.93512, 0.92793, 0.92793, 0.88833, 0.88833, 0.79339, 0.74907] subadditive=False
+k=9 starts=8022 mixed-sign admissible=1558 min margin L_s/L_c-1=1.0759e-01 rho=[1.0, 0.99888, 0.9972, 0.99669, 0.99669, 0.99519, 0.99179, 0.98886, 0.98721] subadditive=False
+k=10 starts=3131 mixed-sign admissible=548 min margin L_s/L_c-1=1.7749e-01 rho=[1.0, 0.93911, 0.90419, 0.88416, 0.88354, 0.85568, 0.85465, 0.74683, 0.666, 0.62771] subadditive=False
+k=12 starts=2950 mixed-sign admissible=518 min margin L_s/L_c-1=1.4924e-01 rho=[1.0, 0.98688, 0.97724, 0.96874, 0.96673, 0.96525, 0.9628, 0.95997, 0.93573, 0.91439, 0.90106, 0.89484] subadditive=False
+k=14 starts=2641 mixed-sign admissible=445 min margin L_s/L_c-1=1.1087e-01 rho=[1.0, 0.98093, 0.95913, 0.92855, 0.91207, 0.90664, 0.90656, 0.88703, 0.86009, 0.80194, 0.74999, 0.69711, 0.66081, 0.63151] subadditive=False
+k=17 starts=3666 mixed-sign admissible=522 min margin L_s/L_c-1=3.5925e-02 rho=[1.0, 0.9996, 0.9994, 0.99919, 0.99897, 0.99875, 0.99866, 0.99831, 0.99831, 0.99798, 0.99729, 0.9966, 0.99608, 0.99539, 0.99482, 0.99425, 0.99354] subadditive=False
+k=20 starts=2503 mixed-sign admissible=351 min margin L_s/L_c-1=5.9654e-02 rho=[1.0, 0.99612, 0.99457, 0.99153, 0.99108, 0.98994, 0.98632, 0.9818, 0.97794, 0.97653, 0.9717, 0.96748, 0.95733, 0.9508, 0.94413, 0.93772, 0.93058, 0.92052, 0.9119, 0.90367] subadditive=False

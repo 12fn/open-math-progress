@@ -1,0 +1,7 @@
+4 starts 15452 PD 5257 nonsubadditive 782 min(L_s/L_c-1)=-8.882e-16 [1.0, 0.05558701, 0.05558701, 0.05558701] subadd True mineig 9.44e-01
+5 starts 11778 PD 3399 nonsubadditive 986 min(L_s/L_c-1)=-1.443e-15 [1.0, 0.46876757, 0.46876757, 0.46876757, 2e-08] subadd True mineig 2.29e-01
+6 starts 10854 PD 2732 nonsubadditive 912 min(L_s/L_c-1)=-1.443e-15 [1.0, 0.63843163, 0.63843163, 0.63843163, 0.63843163, 0.55661131] subadd True mineig 3.07e-01
+7 starts 6879 PD 1446 nonsubadditive 471 min(L_s/L_c-1)=-1.443e-15 [1.0, 0.32591824, 0.32591824, 0.32591824, 0.32591824, 0.07493184, 0.07493181] subadd True mineig 4.72e-01
+8 starts 8383 PD 1398 nonsubadditive 456 min(L_s/L_c-1)=-1.332e-15 [1.0, 0.06179214, 0.06179214, 0.06179214, 0.06179214, 0.06179214, 0.0206896, 1e-08] subadd True mineig 8.90e-01
+9 starts 7568 PD 1105 nonsubadditive 373 min(L_s/L_c-1)=-1.443e-15 [1.0, 0.70830232, 0.70830232, 0.70830232, 0.70830232, 0.70830232, 0.64776559, 0.62785464, 0.62785464] subadd True mineig 2.24e-01
+10 starts 10933 PD 1362 nonsubadditive 402 min(L_s/L_c-1)=-1.554e-15 [1.0, 0.41005324, 0.41005324, 0.41005324, 0.41005324, 0.41005324, 0.41005324, 0.41005324, 0.0, 0.0] subadd True mineig 1.55e-01

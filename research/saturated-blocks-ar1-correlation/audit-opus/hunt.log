@@ -1,0 +1,4 @@
+k=3: subadditive 60 trials, bad optimum 0, bad equality set 0; general covariance 25 trials, minimax mismatches 0; 0s
+k=4: subadditive 60 trials, bad optimum 0, bad equality set 0; general covariance 25 trials, minimax mismatches 0; 0s
+k=5: subadditive 60 trials, bad optimum 0, bad equality set 0; general covariance 25 trials, minimax mismatches 0; 1s
+k=6: subadditive 25 trials, bad optimum 0, bad equality set 0; general covariance 25 trials, minimax mismatches 0; 2s

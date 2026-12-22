@@ -1,0 +1,6 @@
+b=4 k=5 partitions=741285 connected=180625 stars=625 central=1
+   r=0: E*=5.0000000000 #opt=625 opt==central:False opt==stars:True best_other-E*=0.000e+00 nonstar-E*=4.472e+00
+   r=0.1: E*=4.6741777094 #opt=1 opt==central:True opt==stars:False best_other-E*=2.228e-02 nonstar-E*=4.441e+00
+   r=0.5: E*=2.8523537006 #opt=1 opt==central:True opt==stars:False best_other-E*=3.839e-01 nonstar-E*=2.921e+00
+   r=0.9: E*=0.5460742530 #opt=1 opt==central:True opt==stars:False best_other-E*=3.080e-01 nonstar-E*=6.355e-01
+   20s
