@@ -10,7 +10,7 @@ Write $`D=2N`$ for the number of gametes, $`q=1-u`$, and $`F=P_M/P_U`$ for the m
 
 **Theorem.** Let $`L=2`$. For every $`N\ge1`$ and every $`0<u<1`$ we have $`F<2`$. At each fixed $`u`$, $`F`$ increases strictly with $`N`$ and tends to 2 as $`N\to\infty`$.
 
-So the inequality of Conjecture 1 is true for two loci, and strict. The constant 2 is the best possible one even at a single mutation rate.
+So the inequality of Conjecture 1 is true for two loci, and strict. The constant 2 is the best possible one even at a single mutation rate. The population needed grows as $`u`$ falls: for small $`u`$ and large $`N`$, $`F\approx(3+16c)/(3+8c)`$ with $`c=Nu^2`$.
 
 **The equations.** Follow four ancestral lines back in time: at each locus, one line from each of the two sampled gametes. Two lines at the same locus are *finished* when they meet. The match event is that at each locus the two lines meet before a mutation occurs on either of them. What matters is only which unfinished lines sit in the same gamete. Let
 
@@ -63,7 +63,7 @@ and multiply by a power of $`1+s`$. Each of the following then becomes a quotien
 * In $`P_M`$, $`P_U`$, $`2-F`$ and $`\partial F/\partial D`$, all coefficients of the numerator have one sign, and all coefficients of the denominator have the same sign.
 * Each of these polynomials has at least one term without $`x`$.
 
-So all four are positive for all real $`x\ge0`$ and $`s>0`$, including $`x=0`$. In particular $`F<2`$, and $`F`$ increases with $`D`$. Finally, at fixed $`Q`$ the numerator and the denominator of $`F`$ have the same degree in $`D`$, and their leading coefficients have ratio 2. Hence $`F\to2`$ as $`N\to\infty`$. ∎
+So all four are positive for all real $`x\ge0`$ and $`s>0`$, including $`x=0`$. In particular $`F<2`$, and $`F`$ increases with $`D`$. Finally, at fixed $`Q`$ the numerator and the denominator of $`F`$ have the same degree in $`D`$, and their leading coefficients, which do not vanish for $`0<Q<1`$, have ratio 2. Hence $`F\to2`$ as $`N\to\infty`$. ∎
 
 This is a proof by exact computation: the polynomials have hundreds of coefficients, and a program checks their signs. The two sessions computed $`F`$ in different ways, and the two formulas agreed exactly at the six points where we compared them.
 
