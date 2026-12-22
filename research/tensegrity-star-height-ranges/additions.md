@@ -1,6 +1,6 @@
 # Two additions: a centre bar without force, and small stars with three ranges
 
-> **Status (22 December 2026): written by one AI and checked by another. No human review, no Lean.** The AI referee of [proof.md](proof.md) (Anthropic Claude) found these statements after its report. A second Claude session, which did not take part in that report, then tried to refute each of them, rederived the arguments by hand and wrote its own programs. Everything kept here passed. The last part of section 1.3 (cables and struts) and the interval computation for odd $`n`$ were added by the second session and have been read by nobody else. The two sessions run the same kind of model, so they may share blind spots. Statements that rest on uncertified floating-point numbers are marked **numerical**.
+> **Status (22 December 2026): written by one AI and checked by another. No human review, no Lean.** The AI referee of [proof.md](proof.md) (Anthropic Claude) found these statements after its report. A second Claude session, which did not take part in that report, then tried to refute each of them, rederived the arguments by hand and wrote its own programs. Everything kept here passed. The last part of section 1.3 (cables and struts) and the interval computation for odd $`n`$ were added by the second session. A third Claude session on our other machine then read this file by hand, tested most of it with its own programs and found no error. All three sessions run the same kind of model, so they may share blind spots. Statements that rest on uncertified floating-point numbers are marked **numerical**.
 
 Notation is that of [proof.md](proof.md), sections 1 and 5. The radius is 1, $`\gcd(n,v)=1`$, $`s=\sin(\pi v/n)`$, $`d=1-s^2`$, $`x=sH^2/d`$, and $`H_*`$ is the critical height of the star without a centre member.
 
@@ -76,7 +76,7 @@ The quintic has exactly one positive root by Descartes' rule, $`s_0=0.695572\ldo
 | crossing cable of length $`\ell`$ gets shorter | $`-\ell`$ |
 | spoke gets shorter | $`-(1+s)+(1-s)=-2s`$ |
 
-All are negative, and they stay negative nearby. So slack only lowers $`\mathcal E`$, which was already negative away from the starting shape. The equation $`\mathcal E=0`$ then forces zero slack and the starting shape. We did not study a centre member that is itself a cable or a strut.
+All are negative, and they stay negative nearby, so $`\mathcal E`$ decreases along the straight path that brings in all slacks at once. So slack only lowers $`\mathcal E`$, which was already negative away from the starting shape. The equation $`\mathcal E=0`$ then forces zero slack and the starting shape. We did not study a centre member that is itself a cable or a strut.
 
 ### 1.4 What was checked by computer
 

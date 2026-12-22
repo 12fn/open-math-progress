@@ -443,7 +443,7 @@ The maximum of the leading quadratic equals $`\eta q+J_0`$ where
 
 ### Sign certificate for the fourth-order term
 
-Since $`0<\eta\le1`$, it suffices to prove $`q+J_0>0`$. Substituting $`\tau=x/s,\ d=1-s^2,\ z=s+x`$ in the displayed formulas, clearing denominators and grouping by powers of $`x`$ gives
+Since $`0<\eta\le1`$ and $`J_0>0`$, we have $`\eta q+J_0\ge\min\{J_0,\,q+J_0\}`$, so it suffices to prove $`q+J_0>0`$. Substituting $`\tau=x/s,\ d=1-s^2,\ z=s+x`$ in the displayed formulas, clearing denominators and grouping by powers of $`x`$ gives
 
 ```math
  \begin{aligned}

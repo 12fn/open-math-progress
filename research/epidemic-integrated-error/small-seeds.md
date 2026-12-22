@@ -78,7 +78,7 @@ The cause is real and not only a matter of proof. The exact solution first grows
 
 So formula (20), with $`w`$ replaced by $`\lambda`$ and the same phase $`\Upsilon(0)`$, has the rate of (22) for every seed parallel to $`v_\infty`$, with no lower limit on its size. In the setting of Theorem 3, where $`|\xi(0)|=O((R_0-1)^p)`$ with $`p>1`$, the right-hand side is $`O((R_0-1)^{s-1})`$, as in (21), since $`|v_\infty|`$ has order $`R_0-1`$.
 
-*Proof.* As in [every-network.md](every-network.md), Step 0, $`a=O(\epsilon)`$, $`\omega\to x`$ and $`A\to-M`$, where $`M`$ is positive semidefinite with simple kernel spanned by $`x>0`$. So $`\lambda\to0`$ and $`y_1\to x`$, and for a constant $`\gamma>0`$ the other eigenvalues of $`A`$ are at most $`-2\gamma`$. Also $`w\ge\epsilon\min_i\delta_i`$ and $`\lambda\ge w`$, so $`a/\lambda`$ is bounded.
+*Proof.* As in [every-network.md](every-network.md), Step 0, $`a=O(\epsilon)`$, $`\omega\to x`$ and $`A\to-M`$, where $`M`$ is positive semidefinite with simple kernel spanned by $`x>0`$. So $`\lambda\to0`$ and $`y_1\to x`$, and for a constant $`\gamma>0`$ the other eigenvalues of $`A`$ are at most $`-2\gamma`$. Also $`w\ge\epsilon\min_i\delta_i`$ and $`\lambda\ge w`$, so $`a/\lambda`$ is bounded. Pairing $`A\omega=a\,\omega\circ B\omega`$ with $`y_1`$ gives $`\lambda\,y_1^\top\omega=a\,y_1^\top(\omega\circ B\omega)`$, so $`\lambda/a`$ is bounded too.
 
 *Splitting.* $`X=v/a`$ satisfies $`X'=AX-a\,X\circ BX`$ and $`0\le X\le\omega`$. Write $`X=y\,y_1+r`$ with $`r\perp y_1`$. Since $`X\ge0`$ and the entries of $`y_1`$ are bounded below, $`|X|\le Cy`$. Pairing with $`y_1`$ gives $`|y'|\le(\lambda+Ca)y\le Cay`$, so $`y(\tau)\le e^{Ca|t-\tau|}y(t)`$.
 
@@ -114,7 +114,7 @@ so $`|X-q_\lambda\omega|\le|r(0)|+Ca`$. And $`r(0)=X(0)-y(0)y_1`$ differs from $
 
 **(b) Equal curing rates.** Then $`\lambda=w`$ by section 2, and Theorem R is the bound for the original formula. So Theorem 3 holds for every seed when the curing rates are equal along the whole sequence.
 
-**(c) One logarithm is enough.** For every admissible seed with $`0<c_0<1`$,
+**(c) One logarithm is enough.** For every admissible seed with $`0<c_0<1`$, far enough along the sequence,
 
 ```math
 \sup_tE\ \le\ \frac{|\xi(0)|}{|v_\infty|}+C(R_0-1)\left(1+\log\frac1{c_0}\right).
@@ -124,7 +124,7 @@ so $`|X-q_\lambda\omega|\le|r(0)|+Ca`$. And $`r(0)=X(0)-y(0)y_1`$ differs from $
 
 In particular (21) and (22) hold if $`c_0\ge c_*>0`$. If $`1<p<2`$ and $`c_0`$ is at least a fixed power of $`R_0-1`$, (21) holds as printed, because $`(R_0-1)\log(1/c_0)`$ is then smaller than $`(R_0-1)^{p-1}`$.
 
-**(d) The logarithm is needed, and the exact size.** For seeds with $`c_0\le1/2`$,
+**(d) The logarithm is needed, and the exact size.** For seeds with $`c_0\le1/2`$, far enough along the sequence,
 
 ```math
 \left|\ \sup_tE-\tanh\left(\frac{\lambda-w}{2(\lambda+w)}\log\frac{1-c_0}{c_0}\right)\right|\ \le\ \frac{|\xi(0)|}{|v_\infty|}+C(R_0-1).
