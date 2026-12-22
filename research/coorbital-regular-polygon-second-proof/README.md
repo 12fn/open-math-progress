@@ -1,6 +1,6 @@
-# A second proof that nine or more equal coorbital satellites form a regular polygon
+# Another proof that nine or more equal coorbital satellites form a regular polygon
 
-**Krystian Boruszewski claimed the full theorem first**, for every n ≥ 9, in a [preprint of 4 December 2026](https://doi.org/10.5281/zenodo.24808033). This is only a second proof, by a different method.
+**Krystian Boruszewski claimed the full theorem first**, for every n ≥ 9, in a [preprint of 4 December 2026](https://doi.org/10.5281/zenodo.24808033). **Xiuzhi Yang** also claims the full theorem, and also before us: an archive with a Chinese manuscript has been [public on GitHub](https://github.com/HandsomeSteven666/coorbital-polygon-uniqueness) since 8 December 2026, and an English manuscript since 19 December ([Zenodo, 22 December](https://doi.org/10.5281/zenodo.25525455)). This page is only another proof, by a different method.
 
 **In plain English.** Take one heavy body and n very light bodies of equal mass that share its orbit. For which spacings can the whole pattern turn rigidly, without changing shape? In the limit where the light masses go to zero and the bodies stay apart, this is a system of n equations for n angles. Equal spacing always works. For every n ≥ 9 it is the only answer.
 
@@ -29,10 +29,11 @@ continued with period 2π.
 - **X. Huangfu, Z. Meng** ([arXiv:2610.31036](https://arxiv.org/abs/2610.31036)): every solution is symmetric for n = 5 to 8. We use their derivation of the equations and one lemma about the force, and include both proofs.
 - **E. Efe** ([Zenodo, 28 October 2026](https://doi.org/10.5281/zenodo.23728572)): claims n = 9 to 13 and n ≥ 873.
 - **K. Boruszewski** ([Zenodo, 4 December 2026](https://doi.org/10.5281/zenodo.24808033)): claims every n ≥ 9, and a classification for n ≤ 8.
+- **X. Yang** ([GitHub, 8 December 2026](https://github.com/HandsomeSteven666/coorbital-polygon-uniqueness); [Zenodo, 22 December 2026](https://doi.org/10.5281/zenodo.25525455)): claims every n ≥ 9. According to its description, computer covers treat n = 9 to 16, and Fourier moment inequalities, gap bounds and Hessian estimates treat n ≥ 17. It says that 5,518 pieces of the cover for n = 16 were not independently replayed.
 
-We have not checked whether the last two proofs are right, and ours does not depend on them. Both split the equations as we do, and both contain one of the two identities that we use for n ≥ 120. The paper lists what else is shared. We had read Efe's preprint while working. We learned of Boruszewski's preprint after our proof was complete.
+We have not checked whether the last three proofs are right, and ours does not depend on them. We learned of Yang's work only after this page was public, and have read only its descriptions, so we have not compared the methods in detail. The other two split the equations as we do, and both contain one of the two identities that we use for n ≥ 120. The paper lists what else is shared. We had read Efe's preprint while working. We learned of Boruszewski's preprint after our proof was complete.
 
-**What this adds, as far as we found:** the theorem is not new. The estimate that finishes n ≥ 120 in one step and the argument for n = 9 to 119 are different from those in the two preprints.
+**What this adds, as far as we found:** the theorem is not new. The estimate that finishes n ≥ 120 in one step and the argument for n = 9 to 119 are different from those in the preprints of Efe and Boruszewski. We have not made this comparison with Yang's manuscript.
 
 ## Why it works
 
@@ -40,7 +41,7 @@ We have not checked whether the last two proofs are right, and ours does not dep
 
 **For n = 9 to 119.** Require every arc that spans k gaps to have at least a certain length, for each k. Start with all these lengths at zero, where every pattern passes, and change them gradually to the values for equal spacing. An uneven pattern has to fail at some point. At the moment when one arc first has exactly the least allowed length, the forces at its two ends differ by a definite positive amount, so the pattern is not in equilibrium. A program checks, with whole-number arithmetic, that this amount stays positive all the way.
 
-The full proof is in [paper/paper.pdf](paper/paper.pdf) (12 pages, [source](paper/paper.tex)).
+The full proof is in [paper/paper.pdf](paper/paper.pdf) (13 pages, [source](paper/paper.tex)).
 
 ## Check it yourself
 
@@ -68,7 +69,7 @@ All of these were rerun from this folder on 22 December 2026 and passed: 393,058
 
 ## Prior-work search, 22 December 2026
 
-The audit found the three recent preprints above, by Boruszewski, Efe, and Huangfu and Meng. **Gaps:** OpenAlex answered one early search, which found Efe's preprint, and refused every later request, so the search of citing papers is incomplete, and there may be other work that we did not find. We make no priority claim. If you know of any, please open an issue.
+The audit found three of the recent preprints above, by Boruszewski, Efe, and Huangfu and Meng. It missed Yang's repository, which a later check on the same day found. **Gaps:** OpenAlex answered one early search, which found Efe's preprint, and refused every later request, so the search of citing papers is incomplete, and there may be other work that we did not find. We make no priority claim. If you know of any, please open an issue.
 
 ## What is still open
 
@@ -79,6 +80,6 @@ The audit found the three recent preprints above, by Boruszewski, Efe, and Huang
 
 ## Use of AI
 
-The proof, the programs and the text were written by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of Finnegan Norris. Please cite Boruszewski and Efe, whose claims came first, and Albouy, Cabral and Santos, and Cors, Llibre and Ollé, for the problem.
+The proof, the programs and the text were written by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of Finnegan Norris. Please cite Boruszewski, Yang and Efe, whose claims came first, and Albouy, Cabral and Santos, and Cors, Llibre and Ollé, for the problem.
 
 The paper is licensed under CC BY 4.0. The programs and data are under this repository's Apache 2.0 licence.

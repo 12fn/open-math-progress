@@ -20,6 +20,8 @@ This is a short version of a search made on 22 December 2026 by AI agents, in tw
 
 ## Related work on other questions
 
+* An anonymous deposit, [*Symmetric cyclic ptychography: exact ambiguities and one-intensity repair*](https://doi.org/10.5281/zenodo.23941966) (4 November 2026), describes positive semidefinite competitors for a full cyclic scan with hop one, and mentions parity for three-site probes. Only the description was read.
+* [Melnyk, Filbir and Krahmer](https://doi.org/10.1109/SampTA45681.2019.9030967) (2019) announce an algorithm with recovery guarantees for any fixed shift length. Only the abstract was seen.
 * Hop one: [Bendory and Eldar](https://arxiv.org/abs/1510.00920). Nonconvex recovery for larger hops: [Bendory, Eldar and Boumal](https://arxiv.org/abs/1607.08218).
 * Other algorithms or uniqueness of the signal: [Pfander and Salanevich](https://arxiv.org/abs/1611.02540), [Iwen, Preskitt, Saab and Viswanathan](https://arxiv.org/abs/1612.01182), [Preskitt and Saab](https://arxiv.org/abs/1910.03027), [Bendory, Edidin and Eldar](https://arxiv.org/abs/1808.07414), [Bojarovska and Flinth](https://arxiv.org/abs/1503.05800).
 * Convex programs for other data: [Huang and Li](https://arxiv.org/abs/2608.02450) for random masks, [Jaming and Rathmair](https://arxiv.org/abs/2310.11214) for continuous signals with a Gaussian window, [Pinilla](https://arxiv.org/abs/2612.33739) for optical gating. [Fu, Li, Zheng and Qiao](https://doi.org/10.1109/TIM.2023.3317376) weight the program against outliers. Of the last one only the abstract was seen.
@@ -30,5 +32,5 @@ This is a short version of a search made on 22 December 2026 by AI agents, in tw
 * On GitHub there was only the one search named above.
 * The journal text of the source was not available to us. Quotations were compared with arXiv version 3.
 * Lists of citing works from Semantic Scholar (120) and OpenCitations (90) were screened, about 65 papers in full text. OpenAlex reports 121 citing works but refused to list them. One tracker of solved problems (MathDB) refused access, and MathOverflow could be searched only in part.
-* The referee's rates and the [other hops](every-hop.md) were not searched for separately.
+* [Hop two](every-hop.md#hop-two-the-answer-depends-on-whether-n-is-even-or-odd) had a separate search on 22 December, without GitHub and Stack Exchange. It found nothing earlier. The rates and the other hops were not searched for separately.
 * **We do not claim to be first.**

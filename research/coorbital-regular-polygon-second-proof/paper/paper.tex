@@ -28,7 +28,7 @@
 \begin{abstract}
 Let $n$ equal masses in the plane tend to zero in the presence of one fixed mass, and suppose that they keep distinct limiting positions. The limits of central configurations then lie on a
 circle around the large body, and their angles solve a system of $n$ equations. For $n\ge9$ the regular $n$-gon is the only solution. This was asked by Albouy, Cabral and Santos (Problem~14)
-and conjectured by Cors, Llibre and Oll\'e, and is often credited to Hall. A proof for all $n\ge9$ was first claimed by Boruszewski in a preprint of 4~December 2026, after a preprint of Efe for $9\le n\le13$ and $n\ge873$.
+and conjectured by Cors, Llibre and Oll\'e, and is often credited to Hall. A proof for all $n\ge9$ was first claimed by Boruszewski in a preprint of 4~December 2026, after a preprint of Efe for $9\le n\le13$ and $n\ge873$. A manuscript of Yang, public since 8~December, claims it too.
 We give another proof, by a different method. For $n\ge120$ it is short and needs a few rational constants. For $9\le n\le119$ we compare the forces at the two ends of an arc, and a computer
 checks the resulting inequalities with integer arithmetic.
 \end{abstract}
@@ -59,7 +59,7 @@ positions form a regular $n$-gon centred at the limit of the body of mass $1$.
 
 Theorem~\ref{cor} fails without the hypothesis of distinct limits (a \emph{non-coalescent} limit). For all positive masses there are collinear central configurations \cite{Moulton}, and for $n\ge3$ some of their satellites merge in the limit.
 
-Problem~14 of Albouy, Cabral and Santos \cite{ACS}, proposed by Llibre, asks: ``If $N\ge9$, should the infinitesimal bodies form a regular polygon?'' A positive answer for all $N\ge9$ was first claimed by Boruszewski \cite{Bor}. This paper gives a second argument, found by a different route. It is computer-assisted for $9\le n\le119$.
+Problem~14 of Albouy, Cabral and Santos \cite{ACS}, proposed by Llibre, asks: ``If $N\ge9$, should the infinitesimal bodies form a regular polygon?'' A positive answer for all $N\ge9$ was first claimed by Boruszewski \cite{Bor}, and then by Yang \cite{Yang}. This paper gives another argument, found by a different route. It is computer-assisted for $9\le n\le119$.
 
 \subsection*{History and prior work}
 Table~\ref{tab:history} summarises what was proved or claimed for $n\ge9$.
@@ -74,29 +74,30 @@ very large $n$ & Hall, unpublished \cite{Hall} & as reported in \cite{ACS}\\
 $n>\e^{73}$ & Casasayas, Llibre, Nunes 1994 \cite{CLN} & analytic\\
 $9\le n\le13$, $n\ge873$ & Efe, preprint, 28 October 2026 \cite{Efe} & interval search; radial monotonicity\\
 all $n\ge9$ & Boruszewski, preprint, 4 December 2026 \cite{Bor} & interval search for $n\le12$; energy comparison in two parameters for $13\le n\le79$ and $n\ge80$\\
+all $n\ge9$ & Yang, manuscript, 8 December 2026 \cite{Yang} & computer covers for $n\le16$; Fourier moments, gap bounds and Hessian estimates for $n\ge17$ (from its description)\\
 all $n\ge9$ & this paper & one estimate for $n\ge120$; first contact for $n\le119$\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{Proofs and claimed proofs that the regular $n$-gon is unique. We have not checked the computations in the two preprints.}\label{tab:history}
+\caption{Proofs and claimed proofs that the regular $n$-gon is unique. We have not checked the computations in the preprints and the manuscript of 2026.}\label{tab:history}
 \end{table}
 
 Hall \cite{Hall} started the subject in an unpublished preprint. We have not seen it and rely on the account in \cite{ACS}. Salo and Yoder \cite{SY} computed solutions
 numerically. Casasayas, Llibre and Nunes \cite{CLN} proved uniqueness for $n>\e^{73}$. Cors, Llibre and Oll\'e \cite{CLO} studied the solutions numerically and stated uniqueness for $n\ge9$ as their Conjecture~6, which
 is often credited to Hall.
 
-Two preprints came before this one. Efe \cite{Efe} claims the cases $9\le n\le13$ and $n\ge873$. Boruszewski \cite{Bor} claims every $n\ge9$, and also a classification for $n\le8$ with a continuation of those solutions to small positive masses. We had read \cite{Efe} while working on the proof. We learned of \cite{Bor} only after our proof was complete. We have not checked whether that proof is correct, and
-nothing here depends on either preprint.
+Three recent works came before this one. Efe \cite{Efe} claims the cases $9\le n\le13$ and $n\ge873$. Boruszewski \cite{Bor} claims every $n\ge9$, and also a classification for $n\le8$ with a continuation of those solutions to small positive masses. We had read \cite{Efe} while working on the proof. We learned of \cite{Bor} only after our proof was complete. We have not checked whether that proof is correct, and
+nothing here depends on either preprint. Yang \cite{Yang} also claims every $n\ge9$. That work was put on GitHub on 8~December 2026 and on Zenodo on 22~December. We learned of it after a first version of this paper was public, and have read only its descriptions.
 
 For $n\le8$ there are other solutions, and Problem~14 also asks whether they are all symmetric. Albouy and Fu \cite{AF} settled $n=4$, and a preprint of Huangfu and Meng \cite{HM} proves symmetry for $5\le n\le8$. We take two things from \cite{HM}, with proofs included: the
 derivation of \eqref{eq} (their Lemma~2.1) and the concavity of $h'$ (their Lemma~3.1).
 
 \subsection*{What is shared and what is different}
-Both preprints split the potential into a convex part and a cosine part, as we do. Both settle the case $z=0$ by convexity (\cite[Remark~7.2]{Efe}, \cite[Lemma~2]{Bor}), and both contain the identity $P=zb$ of Section~\ref{identities} (\cite[Lemma~7.1]{Efe}, \cite[Proposition~3]{Bor}). Boruszewski also has the two midpoint sums that we use in the proof of Lemma~\ref{cosine} (Lemma~7 there), and, to bound the smallest gap,
+We compare our proof only with \cite{Efe} and \cite{Bor}, not with \cite{Yang}. Both preprints split the potential into a convex part and a cosine part, as we do. Both settle the case $z=0$ by convexity (\cite[Remark~7.2]{Efe}, \cite[Lemma~2]{Bor}), and both contain the identity $P=zb$ of Section~\ref{identities} (\cite[Lemma~7.1]{Efe}, \cite[Proposition~3]{Bor}). Boruszewski also has the two midpoint sums that we use in the proof of Lemma~\ref{cosine} (Lemma~7 there), and, to bound the smallest gap,
 a comparison of the forces at its two ends (Lemma~5 there). From there the arguments differ. For large $n$, both preprints bound the two sides of $P=zb$ against each other over a subdivision of a two-parameter region, and \cite{Bor} does this down to $n=13$. Small $n$ are treated by a search through all configurations.
 
 Here we add a second identity, $C=zA$, and one estimate that links it to the first. This excludes $z>0$ for $n\ge120$ at once, with no subdivision and no separate treatment of small $z$. For $9\le n\le119$ we do not use the identities at all. We follow a path of lower bounds for all arcs until one of them is attained, and compare the forces at the ends of that arc. We did not find either step in the two preprints.
-A search for prior work on 22~December 2026 found three recent preprints on this problem, \cite{Bor}, \cite{Efe} and \cite{HM}. We may have missed others.
+A search for prior work on 22~December 2026 found three recent preprints on this problem, \cite{Bor}, \cite{Efe} and \cite{HM}. A later check found \cite{Yang}. We may have missed others.
 
 \subsection*{Outline}
 Let $z$ be the length of $\sum_j\e^{\i\theta_j}$. If $z=0$, the cosine part of the force vanishes and convexity forces a regular polygon. For $n\ge120$ we show that $z>0$ is impossible, by
@@ -560,5 +561,6 @@ upper bound for the right side. The exact value $f(0)=0$ is used only on the fir
 \bibitem{HM} X.~Huangfu, Z.~Meng, \emph{Reflection symmetry in the equal-mass $1+N$ coorbital problem for $5\le N\le8$}, preprint, 2026. arXiv:2610.31036.
 \bibitem{Moulton} F.~R. Moulton, \emph{The straight line solutions of the problem of $N$ bodies}, Ann. of Math. (2) \textbf{12} (1910), 1--17.
 \bibitem{SY} H.~Salo, C.~F. Yoder, \emph{The dynamics of coorbital satellite systems}, Astron. Astrophys. \textbf{205} (1988), 309--327.
+\bibitem{Yang} X.~Yang, \emph{Uniqueness of the regular polygon for nine or more equal coorbital satellites}, preprint, Zenodo, 22 December 2026, doi:10.5281/zenodo.25525455. First archived on 8 December 2026 at \url{https://github.com/HandsomeSteven666/coorbital-polygon-uniqueness}.
 \end{thebibliography}
 \end{document}

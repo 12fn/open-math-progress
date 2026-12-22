@@ -16,6 +16,8 @@ Here no part is divisible by 7 and no overlined part is divisible by 4.
 
 Alanazi and Saikia (December 2026) proved k = 1 in [Theorem 1.10](https://arxiv.org/pdf/2612.27900v1#page=5) and gave k = 2 for every n in [(7.9)](https://arxiv.org/pdf/2612.27900v1#page=22) by a finite Radu–Sellers check. They tested 160, 100, 25 and 5 inputs at k = 3, 4, 5 and 6 respectively. The audit found no earlier proof for all n at any level k ≥ 3. Our induction covers every such level.
 
+**A later proof by someone else (added 22 December 2026).** Vamshi Jandhyala, [*Two conjectures of Alanazi and Saikia on restricted overpartitions modulo powers of 7 and 13*](https://doi.org/10.5281/zenodo.25525569) (22 December 2026), claims Conjecture 7.2 as well. It goes further than this page: it also claims the prime-13 Conjecture 7.1, and that neither exponent can be raised for any level. We have not checked its proofs.
+
 ## Why the proof reaches every level
 
 After extracting the progression $4s-1$, one application of $U_7$ gives a function in a space with allowed poles only at cusp zero of $X_0(56)$. Its starting expansion is determined by 72 principal coefficients. The later spaces grow, but the same six eta quotients multiplied by successive powers of one modular function give a basis in blocks indexed by $a\ge0$.

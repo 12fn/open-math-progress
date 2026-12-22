@@ -1,5 +1,7 @@
 # Prior-work check
 
+**A later proof by someone else (added 22 December 2026).** Vamshi Jandhyala, [*Two conjectures of Alanazi and Saikia on restricted overpartitions modulo powers of 7 and 13*](https://doi.org/10.5281/zenodo.25525569) (22 December 2026), claims Conjecture 7.2 as well. It goes further than this page: it also claims the prime-13 Conjecture 7.1, and that neither exponent can be raised for any level. We have not checked its proofs.
+
 Checked 19 December 2026, around 10:50–10:52 UTC. I found **no earlier resolution of Conjecture 7.2** in the material below. The preprint is very recent. Search indexing and repository visibility limit this finding.
 
 * [arXiv submission history](https://arxiv.org/abs/2612.27900) listed v1 alone. I read [the v1 paper](https://arxiv.org/pdf/2612.27900v1#page=24). The authors give the first level in Theorem 1.10 and the second in (7.9). They report numerical experiments at levels 3 through 6 and explain the failure of the stronger exponent $k$. The proof here is independent of their divisibility results.

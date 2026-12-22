@@ -27,6 +27,10 @@ So H2 says the fractional part of L(2n+1)^2/2 exceeds about L/(24 n(n+1)) for ev
 
 Paper argument only (hand calculations; no Lean, no code). Nothing here was filed or kernel-checked. The analysis is one agent's reasoning from a single automated pass over Left to Solve steps (December 2026) and has not been reviewed; treat it as a map of the obstruction, not as a theorem.
 
+## Earlier work
+
+Malcolm McBratney, [*OEIS A401168: the conjectured floor formula checked for n < 2^999997, and the missing step for a full proof*](https://doi.org/10.5281/zenodo.25107935) (11 December 2026, made with AI tools), came before this note and goes much further. It reports a computer check of the floor formula for all n < 2^999997, and explains why a full proof seems out of reach, also through continued fractions of log(2+sqrt 3)/2. It does not prove the conjecture. We have read only its description.
+
 ## What would unblock it
 
 A proof of the obstruction named above, or a different reduction of `oeis-a401168` that avoids it.

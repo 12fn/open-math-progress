@@ -19,7 +19,7 @@ The same question can be asked when $`N`$ grows and $`L`$ stays fixed. With $`L=
 
 ## 2. Does hop 2 recover almost every signal?
 
-For $`L=2`$, $`W=4`$ and the all-ones window, neither program found a second solution, in 5,000 trials at $`N=8`$, 10,000 at $`N=16`$ and 2,000 at $`N=32`$. We have no proof.
+**Settled for the all-ones window with $`W=4`$ and even $`N`$, and refuted for $`N=9`$.** See [every-hop.md](every-hop.md#hop-two-the-answer-depends-on-whether-n-is-even-or-odd). Our trials were all at even $`N`$ (8, 16 and 32), which is why they found no second solution. A referee's floating-point run found 41 in 5,000 at $`N=9`$ and 8 in 3,000 at $`N=11`$. Open: is there an open set of failures for every odd $`N\ge9`$, and what happens for other windows?
 
 ## 3. How much overlap is enough?
 

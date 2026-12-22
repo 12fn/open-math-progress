@@ -7,6 +7,7 @@ skipped=""
 "$PY" -B checks/check.py
 "$PY" -B checks/mutate.py
 "$PY" -B checks/exact_examples.py
+"$PY" -B checks/hop_two.py
 "$PY" -B checks/nearby_window.py
 if "$PY" -c 'import numpy' 2> /dev/null; then
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$PY" -B checks/random_signals.py 16 4 2000 7001 | tee /dev/stderr | "$PY" -c '

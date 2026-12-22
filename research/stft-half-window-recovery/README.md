@@ -40,7 +40,7 @@ Here $`N`$ is the length of the signal, $`W`$ the length of the window $`w`$, $`
 * For the all-ones window there is a nonempty open set of signals with at least two solutions.
 * Arbitrarily close to the all-ones window there are open sets of windows, and for them open sets of signals, where the true matrix is **strictly worse** than another one that fits the data. Then the true matrix is not a solution at all.
 
-Smaller examples, each checked in exact arithmetic, extend this to [every hop $`L\ge3`$](every-hop.md).
+Smaller examples, each checked in exact arithmetic, extend this to [every hop $`L\ge3`$](every-hop.md). At hop 2 there is an example with $`N=9`$, while for even $`N`$, $`W=4`$ and the all-ones window almost every signal is recovered.
 
 ## What this refutes, and what it does not
 
@@ -98,6 +98,7 @@ From this folder, run `bash verify.sh`. It uses `python3`, or the program named 
 | `python3 checks/check.py` | Theorem 1 in exact arithmetic: all lag sums are zero, 16 positive leading minors, the radius. Also that the numbers printed in `proof.md` are the ones checked. |
 | `python3 checks/mutate.py` | Five damaged versions of the example are rejected. |
 | `python3 checks/nearby_window.py` | One exact window close to all ones for which the true matrix is strictly worse. |
+| `python3 checks/hop_two.py` | The example for hop 2 and $`N=9`$, with its radius. |
 | `python3 checks/exact_examples.py` | The examples for hops 3, 5, 7, 11, for $`N=32`$ with $`L=4`$ and $`L=8`$, and the rule that carries them to every hop. |
 | `python3 checks/random_signals.py 16 4 2000 7001` | 2,000 random signals. Each second solution is confirmed in exact arithmetic. `verify.sh` also asks that their number lies between 40 and 80 (we get 60). |
 | `bash lean/run.sh` | Compiles the Lean files and prints the axioms. |

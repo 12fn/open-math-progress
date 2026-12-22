@@ -54,6 +54,7 @@ These are the parts we add.
 These papers ask how many equilibria are real, which is a different question.
 
 * Julia Lindberg, Alisha Zachariah, Nigel Boston and Bernard Lesieutre, [*The distribution of the number of real solutions to the power flow equations*](https://doi.org/10.1109/TPWRS.2022.3170232), *IEEE Transactions on Power Systems* 38(2), 1058–1068 (2023), [arXiv:2010.03069](https://arxiv.org/abs/2010.03069).
+* Zixuan He, [*The sharp equilibrium count for positive rank-one Kuramoto coupling*](https://doi.org/10.5281/zenodo.24795936) (3 December 2026), claims that the maximum number of real equilibria for positive rank-one coupling is 2^n − 2. We have read only its description.
 * Sungwoo Kang, [*The maximum number of equilibria of the Kuramoto model with rank-one coupling*](https://zenodo.org/records/24810650) (2026), a manuscript on real equilibria at rank one.
 
 ## Limits of the search

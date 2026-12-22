@@ -9,7 +9,7 @@
 * For the all-ones window there is a nonempty open set of non-vanishing complex signals for which program (4) has at least two solutions, one of them positive definite.
 * Arbitrarily close to the all-ones window there are open sets of windows, and for them open sets of signals, for which the true matrix is not a solution.
 
-For $`L=1`$ the opposite is true: Theorem IV.2 of the paper proves recovery of almost all signals at hop one. For $`L=2`$ we do not know, see [CONJECTURES.md](CONJECTURES.md).
+For $`L=1`$ the opposite is true: Theorem IV.2 of the paper proves recovery of almost all signals at hop one. For $`L=2`$ it depends on $`N`$: with the all-ones window almost all signals are recovered for even $`N`$, but not for $`N=9`$, see [below](#hop-two-the-answer-depends-on-whether-n-is-even-or-odd).
 
 ## The examples
 
@@ -63,3 +63,31 @@ The conjecture also allows $`N>4L`$ and $`M<N`$. The same file has an example wi
 An exact example with $`N=32`$, $`L=8`$ and a complex signal is on the page about [random signals](random-signals.md#an-exact-example-at-the-size-plotted-in-the-paper).
 
 We have no general statement for $`N>4L`$ or $`W>2L`$.
+
+## Hop two: the answer depends on whether N is even or odd
+
+*Found and proved by the second AI referee, on our other machine, then read line by line by one more AI session. No human has read it.* The example for $`N=9`$ is checked in exact arithmetic by [`checks/hop_two.py`](checks/hop_two.py). The authors proved uniqueness at this hop for almost all signals when $`x_0`$ and $`x_1`$ are known in advance (their Theorem IV.1). That the signal itself is unique for almost all signals is their Theorem III.1. We found no earlier result about the program at hop two without known entries, and no report of the difference between odd and even $`N`$. Here $`L=2`$, $`W=4`$, the window is all ones, and $`8\le M\le N`$.
+
+**N = 9 fails.** Take $`x=(9,6,-7,8,7,-9,8,8,3)`$ and $`H=K/10`$ with the symmetric matrix $`K`$ whose upper triangle is, row by row from the diagonal,
+
+```
+0 -163 0 -150 -205 175 -64 -171 -67
+-22 163 -210 0 121 -168 -127 -2
+22 116 210 -162 47 154 71
+-73 -279 234 0 -226 -141
+73 116 -234 -129 29
+-118 163 143 0
+118 -163 -143
+-109 0
+109
+```
+
+All lag sums over the sections $`\{0\},\{0,1,2\},\{1,\dots,4\},\{3,\dots,6\},\{5,\dots,8\},\{7,8\}`$ vanish, $`xx^*+H-0.7\,I`$ is positive definite, and $`\|x\|^2=497<22.4^2`$. As in [§3](proof.md#3-a-full-dimensional-ball), every complex signal within distance $`1/65`$ of $`x`$ has a second solution. So the almost-every-signal reading fails at hop two as well.
+
+**Every even N ≥ 8 works.** Let $`x`$ be non-vanishing with $`|x_0|\ne|x_2|`$. Then $`xx^*`$ is the only positive semidefinite matrix that fits the data. These are almost all signals.
+
+*Proof.* Let $`B\succeq0`$ fit the data and $`h_i=B_{ii}-|x_i|^2`$. Since $`M\ge8>7`$, all lag sums of $`B`$ and $`xx^*`$ agree. The sections are $`\{0\}`$, $`\{0,1,2\}`$, $`\{2r-3,\dots,2r\}`$ for $`2\le r\le N/2-1`$, $`\{N-3,N-2,N-1\}`$ and $`\{N-1\}`$. The lag-0 sums give $`h_0=h_{N-1}=0`$ and $`h_{2q-1}+h_{2q}=0`$ for $`1\le q\le N/2-1`$. The largest lag in a section has one pair, so $`B_{ij}=x_i\overline{x_j}`$ for $`(i,j)=(0,2)`$, $`(2r-3,2r)`$ and $`(N-3,N-1)`$. For such a pair $`B_{ii}B_{jj}\ge|x_i|^2|x_j|^2`$, so $`h_i\le0`$ implies $`h_j\ge0`$, and the same with $`i`$ and $`j`$ exchanged.
+
+Going up from $`h_0=0`$ we get $`h_2\ge0`$, $`h_1\le0`$, $`h_4\ge0`$, $`h_3\le0`$, and so on, up to $`h_{N-3}\le0`$. Going down from $`h_{N-1}=0`$ we get $`h_{N-3}\ge0`$. So $`h_{N-3}=h_{N-2}=0`$, then $`h_{N-5}\ge0`$, hence $`h_{N-5}=h_{N-4}=0`$, and so on. All $`h_i`$ vanish.
+
+So $`B_{ij}=x_i\overline{x_j}\langle u_i,u_j\rangle`$ with unit vectors $`u_i`$, and $`u_i=u_j`$ for the pairs above. Put $`g_{ij}=1-\langle u_i,u_j\rangle`$, which is zero only if $`u_i=u_j`$. Lag 1 in $`\{0,1,2\}`$ with $`u_0=u_2`$ gives $`x_0\overline{x_1}g_{01}+x_1\overline{x_2}\,\overline{g_{01}}=0`$. As $`|x_0|\ne|x_2|`$, $`g_{01}=0`$ and $`u_0=u_1=u_2`$. If $`u_{2r-3}=u_{2r-2}=u`$, then $`u_{2r}=u`$, and lag 2 in $`\{2r-3,\dots,2r\}`$ leaves $`x_{2r-3}\overline{x_{2r-1}}\,g_{2r-3,2r-1}=0`$, so $`u_{2r-1}=u`$. At the end $`u_{N-1}=u_{N-3}=u`$. Hence $`B=xx^*`$. ∎

@@ -37,7 +37,7 @@ In every row $`W=2L`$ and $`M=4L`$. Signals have independent standard Gaussian e
 
 **Sampling error.** For 2,783 in 100,000 the usual 95 percent range is 2.7 to 2.9 percent. For 215 in 10,000 it is 1.9 to 2.4 percent.
 
-**Hop 2.** No second solution was ever found.
+**Hop 2.** No second solution was found at $`N=8,16,32`$. For even $`N`$ and $`W=4`$ there is a proof that almost no signal has one. For odd $`N`$ this is false: a referee's floating-point run found 41 in 5,000 at $`N=9`$. See [every hop](every-hop.md#hop-two-the-answer-depends-on-whether-n-is-even-or-odd).
 
 ## Comparison with the paper and the survey
 
