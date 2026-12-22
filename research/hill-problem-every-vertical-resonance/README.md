@@ -1,6 +1,6 @@
 # Two orbit families at every resonance of the vertical Hill orbit
 
-> **Checking status (22 December 2026):** computer-assisted paper proof with exact interval arithmetic, not in Lean. It relies on two of our earlier AI-checked pages. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to one guard in the code, the reading of the conjecture and the scope, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** computer-assisted paper proof with exact interval arithmetic, not in Lean. It relies on two of our earlier AI-checked pages. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to one guard in the code, the reading of the conjecture and the scope, all applied. **Re-checked on our other machine** (22 December 2026) by a separate AI session, which integrated the full equations with its own code, found both families as actual orbits in the cases it tried, and asked for two stronger tests in the checkers, now added. **No human expert has reviewed it.**
 
 **Result.** In Hill's lunar problem, a satellite can fall straight down onto the Moon along the vertical axis and bounce back up. Aydin and Batkhin conjectured which periodic orbits split off from $`q`$ turns of this vertical orbit when a stability index hits a resonance $`\cos(2\pi p/q)`$. We prove the local form of their conjecture for every resonance with $`q>2`$, at every height. No resonance is excluded.
 
@@ -20,7 +20,7 @@ P means a crossing near the top of the vertical orbit and C a crossing near the 
 
 ## Scope
 
-- The paper prints reflection 2 in the conjecture. We read it as 3, in line with the paragraph before it and its closing sentence.
+- In the conjecture the paper prints “Orbits of the first family have symmetry $`\rho_1`$ – $`\rho_1`$, and orbits of the second one have symmetry $`\rho_2`$ – $`\rho_2`$” for odd $`q`$, and $`\rho_1`$ – $`\rho_2`$ and $`\rho_2`$ – $`\rho_1`$ for even $`q`$. We read $`\rho_2`$ as $`\rho_3`$. The paragraph before the conjecture and its closing sentence both use $`\rho_1`$ and $`\rho_3`$. The printed version is also impossible here, because $`\rho_2`$ turns $`z`$ into $`-z`$ and so swaps the upper vertical orbit with the lower one.
 - The theorem covers $`q>2`$ only, not the paper's remarks for $`q=1`$ and $`q=2`$.
 - It proves that the two families exist near the vertical orbit. It does not count all nearby families or follow them globally.
 - Both indices can lie strictly between $`-1`$ and 1 only below $`h\approx0.7607`$ and in a short window from about 1.3080 to 1.3181. Above $`h\approx1.31808`$ there is no such index, so the statement says nothing there.
@@ -49,8 +49,8 @@ Run from this folder on 64-bit Linux with Python 3.12, a C++17 compiler, the GMP
 ./scope bash run.sh --check  # check the stored data only
 ```
 
-The short replay trusts the supplied data. Use the full replay to test the enclosures. Both compare the data with [SHA256SUMS](SHA256SUMS) and the result with [verification.log](verification.log), which records 614 terminal boxes, the possible relation ranges and the checks at each special height.
+The short replay trusts the stored data. The full replay tests the enclosures. For the five lower height ranges [checks.py](checks.py) compares neighbouring data files, but the sixth range has no neighbour, so an error there is caught only by the checksums and the full replay. Both compare the data with [SHA256SUMS](SHA256SUMS) and the result with [verification.log](verification.log), which records the 614 terminal boxes, the possible relation ranges and the checks at each special height.
 
 [checks.py](checks.py) and [crosscheck.py](crosscheck.py) are extra tests. The second compares the cubic map with direct numerical integration, in floating point, and is not part of the proof. The status of each pattern we noticed is in [CONJECTURES.md](CONJECTURES.md).
 
-An [AI referee](audit-opus/AUDIT.md) read this proof, rebuilt the certificate, found sample orbits with separate code, and found no mathematical error.
+An [AI referee](audit-opus/AUDIT.md) read this proof, rebuilt the certificate, found sample orbits with separate code, and found no mathematical error. A second AI referee on another machine reached the same conclusion.

@@ -18,6 +18,7 @@ def check():
  certify()
  fold();vel();specials()
  print('Events use outward bounds in millionths. Harmonic x and k use trillionths.')
- for i in range(6):scan(i)
+ res=[scan(i) for i in range(6)]
+ assert [a for a,_ in res]==[limits(i) for i in range(6)] and sum(m for _,m in res)==614
  print('PASS all new interval checks')
 if __name__=='__main__':check()

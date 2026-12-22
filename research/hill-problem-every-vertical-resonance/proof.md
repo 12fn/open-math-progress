@@ -51,7 +51,8 @@ $a,B,v,Y$. The transverse column in
 real coordinates is $(\Re B,\Im B,\Re Y,\Im Y)$, the axis column
 divided by $\sqrt h$. We use indices $0,1,2,3$ for such columns.
 Both symplectic pairs have been rescaled by the same constant
-on each energy level.
+on each energy level. The letter $B$ is this position here. In the
+averages over circles below, $B$ is a quartic coefficient.
 On the phase constraint use
 ```math
 2K=|v|^2+|Y|^2-1+(1-e^2)r+e^2(r^3-3rx^2)-4erL,
@@ -165,7 +166,7 @@ a_0=M_{03},\quad b_0=M_{30},\quad
 \Delta_0=g_0^2+a_0 b_0,\quad v=m_0\pm\sqrt{\Delta_0}.
 ```
 The plus and minus lines of $R$ have respective representatives
-$P=(1,0,0,k_v)$ and $N=(0,1,k_{v'})$ where
+$P=(1,0,0,k_v)$ and $N=(0,1,k_{v'},0)$ where
 $k_v=(v-M_{00})/a_0$ and $v'$ here denotes the other index. This
 follows from symplectic orthogonality. Write
 ```math

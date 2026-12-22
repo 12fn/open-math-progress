@@ -60,5 +60,6 @@ def scan(i):
  for j,rs in ranges.items():
   for x in rs:
    print('potential relation',i,j,x,flush=True)
+ return limits(i),sum(counts.values())
 if __name__=='__main__':
  for i in list(map(int,sys.argv[1:])) or range(6):scan(i)

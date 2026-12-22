@@ -31,6 +31,10 @@ def cubic(data,modes):
  v=modes[0][0]
  h=(4*v.sq()-1).sign()
  assert h
+ # h must be the direction in which the matrix M itself turns the two modes
+ M=data[2]
+ s=omega(x,mv(M,x))/omega(x,y);r=omega(z,mv(M,z))/omega(z,w)
+ assert (s*(3-4*s.sq())).sign()*r.sign()==h
  E=T(W,x,x,x,z)-3*T(W,x,y,y,z)+h*(3*T(W,x,x,y,w)-T(W,y,y,y,w))
  d,f=[m[-1] for m in modes]
  return [-d*E,4*f*A-2*d*B,3*f*E,2*f*B-4*d*C],E,h
