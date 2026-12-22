@@ -1,0 +1,24 @@
+$ ./edge_enclosure 4000 34000 100 10000 300 5000 11000 30 100 101 1 2 500 1154 0 1 96700
+e at (0.5,1.154) in [0.009586081991,0.009586081991]; n1 in [0.8341306401,0.8341306401], n2 in [0.0095860820,0.0095860820]
+edge D1=0: e > 0.0096790649 on the whole edge (cells 48)
+edge D2=0: e > 0.0098110869 on the whole edge (cells 48)
+edge D1+D2=3: e > 0.0096792947 on the whole edge (cells 48)
+CERTIFIED: e(interior point) <= 0.0095860820 < 0.0096790649 <= e on the boundary: yes
+$ ./edge_enclosure 4000 34000 100 10000 300 5000 11000 30 100 101 1 2 500 1154 1 10000 967000000
+e at (0.5,1.154) in [96.694950545726,96.694950546871]; n1 in [0.8341306401,0.8341306401], n2 in [0.0095860820,0.0095860820]
+edge D1=0: e > 97.6363134407 on the whole edge (cells 48)
+edge D2=0: e > 99.0742301155 on the whole edge (cells 48)
+edge D1+D2=3: e > 97.3212181356 on the whole edge (cells 48)
+CERTIFIED: e(interior point) <= 96.6949505469 < 97.3212181356 <= e on the boundary: yes
+$ ./edge_enclosure 4000 34000 100 10000 300 5000 11000 30 100 101 1 2 538 1363 2 10000 975000000
+e at (0.538,1.363) in [97.483523403809,97.483523404927]; n1 in [0.7849723485,0.7849723485], n2 in [0.0095913579,0.0095913579]
+edge D1=0: e > 98.4634981859 on the whole edge (cells 48)
+edge D2=0: e > 100.0313617475 on the whole edge (cells 48)
+edge D1+D2=3: e > 97.8491915334 on the whole edge (cells 48)
+CERTIFIED: e(interior point) <= 97.4835234049 < 97.8491915334 <= e on the boundary: yes
+$ ./edge_enclosure 4000 34000 10 1000 300 50000 30000 50 100 101 1 31 1050 1410 1 1 8350000
+e at (1.05,1.41) in [0.822877550429,0.822877550455]; n1 in [0.6587316859,0.6587316859], n2 in [0.1641458645,0.1641458645]
+edge D1=0: e > 0.8350093299 on the whole edge (cells 96)
+edge D2=0: e > 0.8372362997 on the whole edge (cells 64)
+edge D1+D2=3: e > 0.8359920066 on the whole edge (cells 48)
+CERTIFIED: e(interior point) <= 0.8228775505 < 0.8350093299 <= e on the boundary: yes
