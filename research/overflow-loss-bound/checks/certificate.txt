@@ -1,0 +1,5 @@
+Upper comparison constants verified.
+Overload estimates and polynomial identity verified.
+Scaled enclosure for the limiting G=2 ratio: (993507174343335514, 993507174343618425) scale 1000000000000000000
+Small h inequalities verified.
+Passed 1199 bands. Minimum scaled gaps: [14056622964851, 647249190938507, 1932667392081149, 582820523748822]

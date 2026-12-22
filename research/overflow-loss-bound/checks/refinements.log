@@ -1,0 +1,23 @@
+Critical load, true blocking and (true blocking) / estimate:
+   N = 1 G=2: 0.4000 1.0000  G=3: 0.3462 1.0038  G=10: 0.2146 1.0276  G=100: 0.0757 1.0813
+   N = 2 G=2: 0.3107 0.9994  G=3: 0.2649 1.0042  G=10: 0.1589 1.0327  G=100: 0.0544 1.0886
+   N = 10 G=2: 0.1589 0.9973  G=3: 0.1325 1.0041  G=10: 0.0757 1.0413  G=100: 0.0248 1.1001
+   N = 100 G=2: 0.0544 0.9950  G=3: 0.0447 1.0032  G=10: 0.0248 1.0470  G=100: 0.0079 1.1075
+Load 0.9 of capacity, N = 10, G = 100: true 5.93e-05, estimate 3.7e-06, ratio 16.0
+A. G * (R/K - two-term formula), which should stay bounded:
+   N = 1 0.501 0.572 0.607 0.622 0.627  at G = 10 100 1000 10000 100000
+   N = 2 0.629 0.813 0.881 0.902 0.908  at G = 10 100 1000 10000 100000
+   N = 5 0.586 0.775 0.836 0.853 0.858  at G = 10 100 1000 10000 100000
+   N = 30 0.391 0.510 0.542 0.550  at G = 10 100 1000 10000
+   N = 1000 0.212 0.264 0.275  at G = 10 100 1000
+B. Single servers give the largest ratio for every GN from 3 to 3000. Smallest relative margin 5.63e-04.
+C. Exact expansions at heavy load agree for N = 1..9 and G = 2..8.
+D. kappa = 2.3156975497 at u = -2.2861258814
+   N = 5: rho_N = 0.06026991, (1 - rho_N) sqrt(N) = 2.1013, times gap to kappa sqrt(N) 0.479
+   N = 20: rho_N = 0.49832323, (1 - rho_N) sqrt(N) = 2.2436, times gap to kappa sqrt(N) 0.323
+   N = 100: rho_N = 0.77091599, (1 - rho_N) sqrt(N) = 2.2908, times gap to kappa sqrt(N) 0.249
+   N = 300: rho_N = 0.86705443, (1 - rho_N) sqrt(N) = 2.3027, times gap to kappa sqrt(N) 0.225
+   N = 1000: rho_N = 0.92698277, (1 - rho_N) sqrt(N) = 2.3090, times gap to kappa sqrt(N) 0.212
+   N = 3000: rho_N = 0.95778954, (1 - rho_N) sqrt(N) = 2.3120, times gap to kappa sqrt(N) 0.205
+Overload 2. Best constant 1.001232 at (N,G) = (1,8). For N >= 2 it is 1.000694 at (2,6).
+PASS refinements
