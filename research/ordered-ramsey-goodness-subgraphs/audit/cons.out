@@ -1,0 +1,38 @@
+base 011442234 [(1, 4), (2, 5), (2, 3), (2, 4)] True True True
+base 011442234 [(1, 4), (2, 5), (2, 3), (3, 4)] True True True
+base 01114422334 [(1, 5), (2, 6), (2, 3), (4, 5), (2, 5)] True True True
+example nine-vertex tree avoided by 01122343444111410 True 17
+fail 0
+('ends-leaf', 4) 6
+('ends-leaf', 5) 102
+('ends-leaf', 6) 282
+('ends-leaf', 7) 339
+('ends-leaf', 8) 389
+('ends-leaf', 9) 421
+('ends-leaf', 10) 500
+('ends-nonleaf', 3) 1
+('ends-nonleaf', 4) 30
+('ends-nonleaf', 5) 1056
+('ends-nonleaf', 6) 206
+('ends-nonleaf', 7) 210
+('ends-nonleaf', 8) 286
+('ends-nonleaf', 9) 290
+('ends-nonleaf', 10) 250
+('extreme', 6) 99
+('extreme', 7) 96
+('extreme', 8) 95
+('extreme', 9) 101
+('extreme', 10) 101
+('r<=s', 4) 10
+('r<=s', 5) 513
+('r<=s', 6) 50
+('r<=s', 7) 66
+('r<=s', 8) 82
+('r<=s', 9) 84
+('r<=s', 10) 86
+('two-int', 5) 48
+('two-int', 6) 41
+('two-int', 7) 54
+('two-int', 8) 52
+('two-int', 9) 52
+('two-int', 10) 48

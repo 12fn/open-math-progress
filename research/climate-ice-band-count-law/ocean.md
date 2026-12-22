@@ -129,7 +129,7 @@ The short expansions keep indices $0$ to $99$ at $`0<t\le0.31`$. The code checks
 ```math
 (j(j-1)+B/D)1000+400j\le1000j^2\qquad(j\ge100).
 ```
-The code checks by rational comparison that $`1000\sum_{j\ge100}j(0.31)^{j-1}<10^{-32}`$, covering the series and required derivatives. The signed $U$ tail gets a symmetric grid unit. For the logarithm, multiply by a power of two to reduce to $`0.9999<x<2.0001`$, put $v=(x-1)/(x+1)$, and sum $2\sum_{j=0}^{39}v^{2j+1}/(2j+1)$. Here $`|v|<0.334`$ and $`2(0.334)^{81}/(1-0.334^2)<10^{-32}`$. The same formula supplies $\log 2$. The reduction is only called away from $t=0$. In (6) interval enclosures of $d,k$ use midpoint values plus the interval derivative times displacement, by the mean value theorem.
+The code checks by rational comparison that $`1000\sum_{j\ge100}j(0.31)^{j-1}<10^{-32}`$, covering the series and required derivatives. The signed $U$ tail gets a symmetric grid unit. For the logarithm, multiply by a power of two to reduce to $`0.9999<x<2.0001`$, put $v=(x-1)/(x+1)$, and sum $2\sum_{j=0}^{39}v^{2j+1}/(2j+1)$. Here $`|v|<0.334`$ and $`2(0.334)^{81}/(1-0.334^2)<10^{-32}`$. The same formula supplies $\log 2$. The reduction is only called away from $t=0$. In (6) interval enclosures of $d,k$ use midpoint values plus the interval derivative times displacement, by the mean value theorem. The program takes the formula for $`d'(r)`$ from the derivation above and does not test it separately.
 
 **Constants.** In [constants.py](constants.py), cubing the integer root candidates verifies both bounds for positive cube roots. For $f=d^2/a$, the logarithm is
 ```math

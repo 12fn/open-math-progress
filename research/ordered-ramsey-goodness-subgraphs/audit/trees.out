@@ -1,0 +1,6 @@
+DONE k=5 excluded=11 not excluded=0 hosts=10 0s
+DONE k=6 excluded=167 not excluded=0 hosts=52 0s
+DONE k=7 excluded=2516 not excluded=0 hosts=125 0s
+DONE k=8 excluded=42870 not excluded=0 hosts=268 1s
+DONE k=9 excluded=831482 not excluded=0 hosts=399 23s
+DONE k=10 excluded=18187085 not excluded=0 hosts=877 762s

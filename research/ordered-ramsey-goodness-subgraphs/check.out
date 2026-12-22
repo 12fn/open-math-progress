@@ -1,0 +1,10 @@
+n k connected good noncrossing noncrossing-good end-edge end-edge-good
+3 1 1 1 1 1 0 0
+3 2 1 1 1 1 1 1
+3 3 4 3 4 3 3 2
+crossing good 3 [(1, 3), (2, 3), (2, 4)]
+3 4 38 8 23 7 24 2
+4 1 1 1 1 1 0 0
+4 2 1 1 1 1 1 1
+4 3 4 3 4 3 3 2
+4 4 38 7 23 7 24 2

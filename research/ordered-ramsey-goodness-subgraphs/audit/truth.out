@@ -1,0 +1,7 @@
+k=3 n=3 connected=4 good=3 mismatches=0 solver calls=4 hosts=1 0s
+k=4 n=3 connected=38 good=8 mismatches=0 solver calls=17 hosts=9 0s
+k=3 n=4 connected=4 good=3 mismatches=0 solver calls=4 hosts=1 0s
+k=4 n=4 connected=38 good=7 mismatches=0 solver calls=18 hosts=11 0s
+k=5 n=3 connected=728 good=21 mismatches=0 solver calls=81 hosts=60 1s
+k=6 n=3 connected=26704 good=55 mismatches=0 solver calls=461 hosts=406 14s
+k=5 n=4 connected=728 good=17 mismatches=0 solver calls=113 hosts=96 21s

@@ -1,0 +1,12 @@
+D(1,1) of order 4 is not 4-good: colouring on 10 vertices verified
+D(1,2) of order 5 is not 4-good: colouring on 13 vertices verified
+D(1,3) of order 6 is not 4-good: colouring on 16 vertices verified
+D(2,2) of order 6 is not 4-good: colouring on 16 vertices verified
+D(1,4) of order 7 is not 4-good: colouring on 19 vertices verified
+D(2,3) of order 7 is not 4-good: colouring on 19 vertices verified
+D(1,5) of order 8 is not 4-good: colouring on 22 vertices verified
+D(2,4) of order 8 is not 4-good: colouring on 22 vertices verified
+D(3,3) of order 8 is not 4-good: colouring on 22 vertices verified
+D(1,6) of order 9 is not 4-good: colouring on 25 vertices verified
+D(2,5) of order 9 is not 4-good: colouring on 25 vertices verified
+the nine-vertex tree of PROOF.md is not 3-good: colouring on 17 vertices verified

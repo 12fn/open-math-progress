@@ -1,0 +1,6 @@
+k=5 hosts=9 blue triangles=0 trees=125 doublestars=2 cand=11 NOT EXCLUDED=0
+k=6 hosts=62 blue triangles=0 trees=1296 doublestars=3 cand=167 NOT EXCLUDED=0
+k=7 hosts=285 blue triangles=0 trees=16807 doublestars=4 cand=2516 NOT EXCLUDED=0
+k=8 hosts=1229 blue triangles=0 trees=262144 doublestars=5 cand=42870 NOT EXCLUDED=0
+k=9 hosts=399 blue triangles=0 trees=4782969 doublestars=6 cand=831482 NOT EXCLUDED=0
+k=10 hosts=877 blue triangles=0 trees=100000000 doublestars=7 cand=18187085 NOT EXCLUDED=0
