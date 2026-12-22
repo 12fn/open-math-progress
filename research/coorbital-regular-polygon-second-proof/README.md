@@ -48,7 +48,7 @@ You need Python 3 and GNU C++ (for 128-bit integers and the overflow check). Run
 nice check/run.sh        # about 10 seconds; the last line should start with "PASS n=119"
 ```
 
-The certificate is stored compressed as `check/paths.txt.gz`; `run.sh` unpacks it, and the other scripts need the unpacked file. This runs the two programs that the proof needs: [constants.py](check/constants.py) (exact fractions, for n ≥ 120) and [verify.cpp](check/verify.cpp) (integers only, for n = 9 to 119). The second reads the certificate [paths.txt](check/paths.txt) (6.5 MB), which says how the least lengths change for each n.
+The certificate is stored compressed as `check/paths.txt.gz`; `run.sh` unpacks it, and the other scripts need the unpacked file. This runs the two programs that the proof needs: [constants.py](check/constants.py) (exact fractions, for n ≥ 120) and [verify.cpp](check/verify.cpp) (integers only, for n = 9 to 119). The second reads the certificate [paths.txt](check/paths.txt.gz) (6.5 MB), which says how the least lengths change for each n.
 
 The other programs are optional. Those marked with a star need NumPy (we used 1.26).
 

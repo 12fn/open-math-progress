@@ -1,0 +1,17 @@
+PASS data/all4.txt 3 min 0
+PASS data/all5.txt 50 min 1
+PASS data/all6.txt 134180 min 3
+PASS data/n4.txt 1 min 0
+PASS data/n5.txt 1 min 1
+PASS data/n6.txt 2 min 3
+PASS data/n7.txt 5 min 9
+PASS data/n8.txt 237 min 18
+PASS data/n9.txt 5211 min 36
+PASS data/n10.txt 26967 min 60
+Two deletions 5 1 < 4
+Two deletions 6 8 < 11
+Two deletions 7 30 < 33
+Two deletions 8 84 < 86
+Two deletions 9 190 < 194
+Two deletions 10 378 < 387
+Two deletions 11 693 < 700

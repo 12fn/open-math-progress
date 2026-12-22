@@ -1,0 +1,31 @@
+n=4 bound=0 total=1 histogram 0=1
+groups=1 sides=2 largest=2 pairs=3
+prep_s=2.2656e-05
+patterns=17 grids=13 hits=15 before_merge=1
+step_s=0.000694575
+n=5 bound=1 total=1 histogram 1=1
+groups=2 sides=13 largest=12 pairs=79
+prep_s=5.1232e-05
+patterns=400 grids=206 hits=168 before_merge=4
+step_s=0.000283552
+n=6 bound=4 total=2 histogram 3=1 4=1
+groups=2 sides=25 largest=24 pairs=301
+prep_s=6.7728e-05
+patterns=1872 grids=628 hits=72 before_merge=5
+step_s=0.000468896
+n=7 bound=10 total=5 histogram 9=5
+groups=5 sides=102 largest=70 pairs=2704
+prep_s=0.000229744
+patterns=18315 grids=10481 hits=8561 before_merge=501
+step_s=0.0142888
+n=8 bound=21 total=237 histogram 18=3 19=12 20=50 21=172
+groups=147 sides=2712 largest=372 pairs=262538
+prep_s=0.00799651
+patterns=1104405 grids=304751 hits=30155 before_merge=9900
+step_s=0.0563933
+n=9 bound=38 total=5211 histogram 36=421 38=4790
+groups=1264 sides=55001 largest=1346 pairs=8200175
+prep_s=0.120488
+patterns=11951948 grids=2468892 hits=274654 before_merge=123092
+step_s=0.442144
+n=10 bound=63 total=26967 histogram 60=37 61=516 62=4407 63=22007
