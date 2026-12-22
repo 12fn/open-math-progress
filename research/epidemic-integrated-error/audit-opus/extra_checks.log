@@ -1,0 +1,28 @@
+1. direct integration in v versus deviation variables, eps=0.05, 0.01
+   K2        0.05: 0.35745426 0.35745426
+   K2        0.01: 0.37089268 0.37089268
+   P3        0.05: 0.06001915 0.06001915
+   P3        0.01: 0.06004920 0.06004920
+   star6     0.05: 0.56728030 0.56728030
+   star6     0.01: 0.60273267 0.60273267
+   lollipop  0.05: 0.19066005 0.19066005
+   lollipop  0.01: 0.18817901 0.18817901
+2. (R0-1)*integral [-> 0] and integral of E^2 [parallel -> 0; other -> positive]
+   eps=0.1: eps*I(general)=3.279e-02  E^2 parallel=4.706e-04  E^2 general=0.02365
+   eps=0.01: eps*I(general)=3.460e-03  E^2 parallel=4.762e-05  E^2 general=0.02334
+   eps=0.001: eps*I(general)=3.488e-04  E^2 parallel=4.766e-06  E^2 general=0.02330
+3. K2, cures (1,2), xi(0)=0: sup_t E.  Theorem 3 claims <= sigma*eps with sigma fixed
+   predicted slope of sup E/eps in log(1/c0): s*K_f/4 = 0.013888888888888885
+   eps=0.01: sup E/eps for c0 = .3, eps, eps^2, eps^6: [0.0206 0.0581 0.1195 0.3717]
+   eps=0.001: sup E/eps for c0 = .3, eps, eps^2, eps^6: [0.0207 0.0891 0.1836 0.5662]
+   eps=0.0001: sup E/eps for c0 = .3, eps, eps^2, eps^6: [0.0207 0.1205 0.2474 0.7584]
+   eps=0.01, c0=exp(-1/eps): sup E = 0.0137, predicted limit tanh(s*K_f*1/4) = 0.0139
+   eps=0.01, c0=exp(-10/eps): sup E = 0.1367, predicted limit tanh(s*K_f*10/4) = 0.1380
+   eps=0.01, c0=exp(-100/eps): sup E = 0.8800, predicted limit tanh(s*K_f*100/4) = 0.8829
+   eps=0.001, c0=exp(-1/eps): sup E = 0.0139, predicted limit tanh(s*K_f*1/4) = 0.0139
+   eps=0.001, c0=exp(-10/eps): sup E = 0.1379, predicted limit tanh(s*K_f*10/4) = 0.1380
+   eps=0.001, c0=exp(-40/eps): sup E = 0.5043, predicted limit tanh(s*K_f*40/4) = 0.5047
+   same with equal cures on the path P3 (no drift expected)
+   0.01 [0.02145 0.02145 0.02145 0.02145]
+   0.001 [0.02145 0.02145 0.02145 0.02145]
+   0.0001 [0.02145 0.02145 0.02145 0.02145]

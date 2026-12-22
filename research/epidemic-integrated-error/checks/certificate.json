@@ -1,0 +1,13 @@
+{
+  "curing": [1, 1],
+  "adjacency": [[0, 1], [1, 0]],
+  "initial_in_endemic_units": [1, 0],
+  "equilibrium_in_endemic_units": [1, 1],
+  "phase_projection": "1/2",
+  "difference_decay_ascending": [1, 1],
+  "projection_square_coefficient": "1/4",
+  "square_remainder": [[ "1/4", [1, 1, -2] ]],
+  "threshold_transverse_area": "1/4",
+  "threshold_mean_area": "1/8",
+  "threshold_total": "3/8"
+}

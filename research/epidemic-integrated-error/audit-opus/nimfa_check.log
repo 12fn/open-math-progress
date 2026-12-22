@@ -1,0 +1,39 @@
+columns: eps = 1e-1 1e-2 1e-3 1e-4
+== two-node example, claimed 3/8 = 0.375
+K2 seed (1,0)                              0.343063 0.370893 0.374515 0.374944 | formula 0.375000 = 0.250000+0.125000
+== all-ones matrix with loops (2021 Theorem 4), claimed 1/2
+loops2 seed (1,0)                          0.475123 0.497500 0.499750 0.499975 | formula 0.500000 = 0.500000+0.000000
+== regular networks, unit cures, random seeds
+C5 random                                  0.393028 0.420954 0.424149 0.424508 | formula 0.424552 = 0.398161+0.026391
+      proof.md Part III formula: 0.424552
+C5 one node                                0.456305 0.453126 0.452519 0.452455 | formula 0.452448 = 0.452448+0.000000
+      proof.md Part III formula: 0.452448
+C6 random                                  0.560560 0.601403 0.606201 0.606780 | formula 0.606857 = 0.546831+0.060026
+      proof.md Part III formula: 0.606857
+C6 one node                                0.603338 0.596798 0.595892 0.595838 | formula 0.595838 = 0.526393+0.069444
+      proof.md Part III formula: 0.595838
+K4 random                                  0.233232 0.249288 0.251192 0.251403 | formula 0.251428 = 0.232518+0.018910
+      proof.md Part III formula: 0.251428
+K4 one node                                0.394146 0.415624 0.418181 0.418473 | formula 0.418510 = 0.324760+0.093750
+      proof.md Part III formula: 0.41851
+Petersen random                            0.299516 0.314706 0.316139 0.316281 | formula 0.316297 = 0.316294+0.000003
+      proof.md Part III formula: 0.316297
+Petersen one node                          0.414532 0.411349 0.410937 0.410906 | formula 0.410904 = 0.365904+0.045000
+      proof.md Part III formula: 0.410904
+== seeds exactly parallel to v_inf
+C6 parallel 0.3                            0.000000 0.000000 0.000000 0.000000 | formula 0.000000 = 0.000000+0.000000
+P3 unit cures parallel 0.01                0.084756 0.084927 0.084929 0.084929 | formula 0.084929 = 0.000000+0.084929
+P3 unit cures parallel 0.3                 0.059931 0.060049 0.060050 0.060051 | formula 0.060051 = 0.000000+0.060051
+P3 unit cures parallel 0.9                 0.008562 0.008578 0.008579 0.008579 | formula 0.008579 = 0.000000+0.008579
+star6 unit cures parallel 0.01             0.188870 0.189071 0.189073 0.189073 | formula 0.189073 = 0.000000+0.189073
+star6 unit cures parallel 0.3              0.133567 0.133687 0.133688 0.133688 | formula 0.133688 = 0.000000+0.133688
+star6 unit cures parallel 0.9              0.019088 0.019098 0.019098 0.019098 | formula 0.019098 = 0.000000+0.019098
+lollipop unit cures parallel 0.01          0.277778 0.266582 0.265271 0.265138 | formula 0.265124 = 0.000000+0.265124
+lollipop unit cures parallel 0.3           0.192919 0.188179 0.187535 0.187469 | formula 0.187461 = 0.000000+0.187461
+lollipop unit cures parallel 0.9           0.026698 0.026792 0.026782 0.026780 | formula 0.026780 = 0.000000+0.026780
+K2 cures (1,2) parallel 0.3                0.043327 0.046228 0.046537 0.046568 | formula 0.046572 = 0.000000+0.046572
+K2 cures (1,2) parallel 0.01               0.151014 0.161703 0.162857 0.162973 | formula 0.162986 = 0.000000+0.162986
+== irregular networks, heterogeneous cures, random seeds
+P3 random cures and seed                   0.224969 0.236525 0.237783 0.237913 | formula 0.237928 = 0.179365+0.058563
+star6 random cures and seed                0.303187 0.317420 0.319580 0.319873 | formula 0.319914 = 0.174911+0.145003
+lollipop random cures and seed             0.578824 0.676929 0.693197 0.695574 | formula 0.695935 = 0.401450+0.294485

@@ -1,0 +1,63 @@
+A2: limit approached with S=S*+sqrt(eps)D (P3w, D=(1,-1,.5)); general seed
+  I = [0.301633, 0.307687, 0.30913, 0.309532] lim 0.3097090808756035
+C1: sup E/eps for parallel seeds c0=.3,eps,eps^2,eps^4,eps^6; slope per log(1/c0); and I
+  P3w 1e-2 sup/eps ['0.0901', '0.1356', '0.2609', '0.5399', '0.8246'] slope 0.03092 pred s*Kf/4 0.03161 I ['0.2380', '0.4531', '0.8954', '1.9165', '2.9628'] | lam_max version sup/eps ['0.0930', '0.1016', '0.1019', '0.1019', '0.1019'] (lam-w)/eps^2 0.135967 f.Gf 0.137581
+  P3w 1e-3 sup/eps ['0.0905', '0.1972', '0.4036', '0.8344', '1.2689'] slope 0.03145 pred s*Kf/4 0.03161 I ['0.2392', '0.6662', '1.4161', '2.9984', '4.5956'] | lam_max version sup/eps ['0.0934', '0.1024', '0.1024', '0.1024', '0.1024'] (lam-w)/eps^2 0.137418 f.Gf 0.137581
+  P3w 1e-4 sup/eps ['0.0906', '0.2642', '0.5469', '1.1253', '1.7063'] slope 0.03154 pred s*Kf/4 0.03161 I ['0.2394', '0.9071', '1.9420', '4.0675', '6.2035'] | lam_max version sup/eps ['0.0935', '0.1024', '0.1024', '0.1024', '0.1024'] (lam-w)/eps^2 0.137565 f.Gf 0.137581
+  T4 1e-2 sup/eps ['0.0446', '0.1489', '0.3050', '0.6225', '0.9411'] slope 0.03460 pred s*Kf/4 0.03499 I ['0.1774', '0.6868', '1.4576', '3.0253', '4.5971'] | lam_max version sup/eps ['0.0374', '0.0413', '0.0414', '0.0414', '0.0414'] (lam-w)/eps^2 0.112590 f.Gf 0.113550
+  T4 1e-3 sup/eps ['0.0448', '0.2282', '0.4673', '0.9491', '1.4317'] slope 0.03493 pred s*Kf/4 0.03499 I ['0.1786', '1.0777', '2.2596', '4.6374', '7.0178'] | lam_max version sup/eps ['0.0377', '0.0417', '0.0417', '0.0417', '0.0417'] (lam-w)/eps^2 0.113453 f.Gf 0.113550
+  T4 1e-4 sup/eps ['0.0448', '0.3077', '0.6282', '1.2718', '1.9161'] slope 0.03497 pred s*Kf/4 0.03499 I ['0.1787', '1.4711', '3.0542', '6.2297', '9.4070'] | lam_max version sup/eps ['0.0377', '0.0418', '0.0418', '0.0418', '0.0418'] (lam-w)/eps^2 0.113540 f.Gf 0.113550
+  C5d 1e-2 sup/eps ['0.0232', '0.0492', '0.0923', '0.1826', '0.2740'] slope 0.00992 pred s*Kf/4 0.01007 I ['0.0807', '0.2089', '0.3973', '0.7946', '1.1960'] | lam_max version sup/eps ['0.0218', '0.0219', '0.0219', '0.0219', '0.0219'] (lam-w)/eps^2 0.036396 f.Gf 0.036721
+  C5d 1e-3 sup/eps ['0.0234', '0.0709', '0.1383', '0.2763', '0.4150'] slope 0.01004 pred s*Kf/4 0.01007 I ['0.0817', '0.3035', '0.5998', '1.2060', '1.8149'] | lam_max version sup/eps ['0.0220', '0.0222', '0.0222', '0.0222', '0.0222'] (lam-w)/eps^2 0.036689 f.Gf 0.036721
+  C5d 1e-4 sup/eps ['0.0234', '0.0932', '0.1843', '0.3690', '0.5543'] slope 0.01006 pred s*Kf/4 0.01007 I ['0.0818', '0.4010', '0.8019', '1.6132', '2.4265'] | lam_max version sup/eps ['0.0220', '0.0222', '0.0222', '0.0222', '0.0222'] (lam-w)/eps^2 0.036718 f.Gf 0.036721
+  P3e 1e-2 sup/eps ['0.0345', '0.0346', '0.0346', '0.0346', '0.0346'] slope -0.00000 pred s*Kf/4 0.00000 I ['0.0976', '0.1382', '0.1395', '0.1395', '0.1395'] | lam_max version sup/eps ['0.0345', '0.0346', '0.0346', '0.0346', '0.0346'] (lam-w)/eps^2 0.000000 f.Gf 0.000000
+  P3e 1e-3 sup/eps ['0.0345', '0.0346', '0.0346', '0.0346', '0.0346'] slope -0.00000 pred s*Kf/4 0.00000 I ['0.0976', '0.1393', '0.1395', '0.1395', '0.1395'] | lam_max version sup/eps ['0.0345', '0.0346', '0.0346', '0.0346', '0.0346'] (lam-w)/eps^2 0.000000 f.Gf 0.000000
+  P3e 1e-4 sup/eps ['0.0345', '0.0346', '0.0346', '0.0346', '0.0346'] slope -0.00000 pred s*Kf/4 0.00000 I ['0.0976', '0.1395', '0.1395', '0.1395', '0.1395'] | lam_max version sup/eps ['0.0345', '0.0346', '0.0346', '0.0346', '0.0346'] (lam-w)/eps^2 0.000000 f.Gf 0.000000
+  C5 1e-2 sup/eps ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000'] slope 0.00000 pred s*Kf/4 0.00000 I ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000'] | lam_max version sup/eps ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000'] (lam-w)/eps^2 0.000000 f.Gf 0.000000
+  C5 1e-3 sup/eps ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000'] slope 0.00000 pred s*Kf/4 0.00000 I ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000'] | lam_max version sup/eps ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000'] (lam-w)/eps^2 -0.000000 f.Gf 0.000000
+  C5 1e-4 sup/eps ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000'] slope 0.00000 pred s*Kf/4 0.00000 I ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000'] | lam_max version sup/eps ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000'] (lam-w)/eps^2 -0.000000 f.Gf 0.000000
+C2: c0=exp(-L/eps): sup|c-q| vs tanh(s Kf L/4)
+  P3w 1e-2 1 supE 0.03078 supC 0.03077 pred 0.03160  lam_max version sup/eps 0.102
+  P3w 1e-2 3 supE 0.09292 supC 0.09292 pred 0.09456  lam_max version sup/eps 0.102
+  P3w 1e-2 10 supE 0.30188 supC 0.30188 pred 0.30601  lam_max version sup/eps 0.102
+  P3w 1e-2 30 supE 0.73313 supC 0.73313 pred 0.73906  lam_max version sup/eps 0.102
+  P3w 1e-2 100 supE 0.99610 supC 0.99610 pred 0.99642  lam_max version sup/eps 0.102
+  P3w 3e-3 1 supE 0.03135 supC 0.03135 pred 0.03160  lam_max version sup/eps 0.102
+  P3w 3e-3 3 supE 0.09406 supC 0.09406 pred 0.09456  lam_max version sup/eps 0.102
+  P3w 3e-3 10 supE 0.30476 supC 0.30476 pred 0.30601  lam_max version sup/eps 0.102
+  P3w 3e-3 30 supE 0.73727 supC 0.73727 pred 0.73906  lam_max version sup/eps 0.102
+  P3w 1e-3 1 supE 0.03152 supC 0.03152 pred 0.03160  lam_max version sup/eps 0.102
+  P3w 1e-3 3 supE 0.09439 supC 0.09439 pred 0.09456  lam_max version sup/eps 0.102
+  P3w 1e-3 10 supE 0.30559 supC 0.30559 pred 0.30601  lam_max version sup/eps 0.102
+  T4 1e-2 1 supE 0.03448 supC 0.03447 pred 0.03498  lam_max version sup/eps 0.041
+  T4 1e-2 3 supE 0.10344 supC 0.10344 pred 0.10460  lam_max version sup/eps 0.041
+  T4 1e-2 10 supE 0.33323 supC 0.33323 pred 0.33632  lam_max version sup/eps 0.041
+  T4 1e-2 30 supE 0.77775 supC 0.77775 pred 0.78173  lam_max version sup/eps 0.041
+  T4 1e-2 100 supE 0.99805 supC 0.99805 pred 0.99818  lam_max version sup/eps 0.041
+  T4 3e-3 1 supE 0.03483 supC 0.03483 pred 0.03498  lam_max version sup/eps 0.042
+  T4 3e-3 3 supE 0.10425 supC 0.10425 pred 0.10460  lam_max version sup/eps 0.042
+  T4 3e-3 10 supE 0.33539 supC 0.33539 pred 0.33632  lam_max version sup/eps 0.042
+  T4 3e-3 30 supE 0.78054 supC 0.78054 pred 0.78173  lam_max version sup/eps 0.042
+  T4 1e-3 1 supE 0.03493 supC 0.03493 pred 0.03498  lam_max version sup/eps 0.042
+  T4 1e-3 3 supE 0.10448 supC 0.10448 pred 0.10460  lam_max version sup/eps 0.042
+  T4 1e-3 10 supE 0.33601 supC 0.33601 pred 0.33632  lam_max version sup/eps 0.042
+  P3e 1e-2 1 supE 0.00035 supC 0.00004 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 1e-2 3 supE 0.00035 supC 0.00004 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 1e-2 10 supE 0.00035 supC 0.00004 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 1e-2 30 supE 0.00035 supC 0.00004 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 1e-2 100 supE 0.00035 supC 0.00004 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 3e-3 1 supE 0.00010 supC 0.00001 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 3e-3 3 supE 0.00010 supC 0.00001 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 3e-3 10 supE 0.00010 supC 0.00001 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 3e-3 30 supE 0.00010 supC 0.00001 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 1e-3 1 supE 0.00003 supC 0.00000 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 1e-3 3 supE 0.00003 supC 0.00000 pred 0.00000  lam_max version sup/eps 0.035
+  P3e 1e-3 10 supE 0.00003 supC 0.00000 pred 0.00000  lam_max version sup/eps 0.035
+C3: c0=exp(-1/eps^2)
+  P3w 0.05 supE 0.530436
+  P3w 0.02 supE 0.911832
+  P3w 0.01 supE 0.996096
+  T4 0.05 supE 0.583053
+  T4 0.02 supE 0.937406
+  T4 0.01 supE 0.998048
+(the run was stopped here; the rows of C4 are in t4.log)

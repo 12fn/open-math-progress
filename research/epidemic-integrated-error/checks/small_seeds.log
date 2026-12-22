@@ -1,0 +1,82 @@
+1. lam - w: positive when the cures differ, zero when they are equal
+   path3, cures 1,1.7,0.6     R0-1=0.5: 2.280e-02 R0-1=0.1: 1.246e-03 R0-1=0.01: 1.355e-05
+   pair, cures 1,2            R0-1=0.5: 1.278e-02 R0-1=0.1: 6.801e-04 R0-1=0.01: 7.342e-06
+   weighted4, cures differ    R0-1=0.5: 1.943e-02 R0-1=0.1: 1.018e-03 R0-1=0.01: 1.094e-05
+   path3, equal cures         R0-1=0.5: -2.776e-16 R0-1=0.1: -2.776e-17 R0-1=0.01: -2.724e-16
+
+2. One fixed network, seeds c0*v_inf with c0 = e^-10, e^-50, e^-200, e^-600
+   sup of the relative error over all time
+   path3, cures 1,1.7,0.6     R0=1.5: slope w 0.1035 0.4947 0.9745 1.0000 | slope lam 0.0199 0.0199 0.0199 0.0199
+   path3, cures 1,1.7,0.6     R0=1.1: slope w 0.0288 0.1510 0.5479 0.9516 | slope lam 0.0052 0.0052 0.0052 0.0052
+   pair, cures 1,2            R0=1.5: slope w 0.0458 0.2303 0.7365 0.9930 | slope lam 0.0068 0.0068 0.0068 0.0068
+   pair, cures 1,2            R0=1.1: slope w 0.0121 0.0627 0.2480 0.6418 | slope lam 0.0020 0.0020 0.0020 0.0020
+   weighted4, cures differ    R0=1.5: slope w 0.0740 0.3653 0.9135 0.9998 | slope lam 0.0316 0.0316 0.0316 0.0316
+   weighted4, cures differ    R0=1.1: slope w 0.0198 0.1025 0.3951 0.8503 | slope lam 0.0077 0.0077 0.0077 0.0077
+   path3, equal cures         R0=1.5: slope w 0.0102 0.0102 0.0102 0.0102 | slope lam 0.0102 0.0102 0.0102 0.0102
+   path3, equal cures         R0=1.1: slope w 0.0021 0.0021 0.0021 0.0021 | slope lam 0.0021 0.0021 0.0021 0.0021
+
+3. The explicit waiting time in the disproof: t1 = log(1/c0)/lam, then T
+   v(t1) >= s0*v_inf and v(t1+T) >= 0.99*v_inf are checked in the simulation
+   path3, cures 1,1.7,0.6     s0=0.371 T=13.4; c0=e^-50: formula 0.9890, NIMFA at least 0.9985; c0=e^-200: formula 0.1128, NIMFA at least 0.9985; c0=e^-600: formula 0.0000, NIMFA at least 0.9985
+   pair, cures 1,2            s0=0.450 T=7.9; c0=e^-50: formula 0.9870, NIMFA at least 0.9949; c0=e^-200: formula 0.8190, NIMFA at least 0.9949; c0=e^-600: formula 0.0024, NIMFA at least 0.9949
+   weighted4, cures differ    s0=0.347 T=11.5; c0=e^-50: formula 0.9951, NIMFA at least 0.9986; c0=e^-200: formula 0.6493, NIMFA at least 0.9986; c0=e^-600: formula 0.0000, NIMFA at least 0.9986
+
+4. R0 -> 1.  (sup error - initial transverse part)/(R0-1), slope w and slope lam
+   path3, cures 1,1.7,0.6     parallel  R0-1=0.1    c0=.3,e,e^2,e^6: w   0.045   0.065   0.126   0.405 | lam   0.045   0.050   0.052   0.052
+   path3, cures 1,1.7,0.6     parallel  R0-1=0.01   c0=.3,e,e^2,e^6: w   0.048   0.137   0.289   0.911 | lam   0.048   0.055   0.056   0.056
+   path3, cures 1,1.7,0.6     parallel  R0-1=0.001  c0=.3,e,e^2,e^6: w   0.048   0.214   0.448   1.393 | lam   0.048   0.056   0.056   0.056
+   path3, cures 1,1.7,0.6     one node  R0-1=0.1    c0=.3,e,e^2,e^6: w  -0.000   0.000  -0.000   0.404 | lam  -0.000   0.000  -0.000   0.052
+   path3, cures 1,1.7,0.6     one node  R0-1=0.01   c0=.3,e,e^2,e^6: w   0.000  -0.000   0.271   0.914 | lam   0.000  -0.000   0.033   0.054
+   path3, cures 1,1.7,0.6     one node  R0-1=0.001  c0=.3,e,e^2,e^6: w   0.000   0.000   0.449   1.396 | lam   0.000   0.000   0.052   0.054
+   path3, cures 1,1.7,0.6     random    R0-1=0.1    c0=.3,e,e^2,e^6: w  -0.000   0.000   0.098   0.416 | lam  -0.000   0.000   0.007   0.046
+   path3, cures 1,1.7,0.6     random    R0-1=0.01   c0=.3,e,e^2,e^6: w   0.000   0.000   0.267   0.894 | lam   0.000   0.000   0.063   0.067
+   path3, cures 1,1.7,0.6     random    R0-1=0.001  c0=.3,e,e^2,e^6: w   0.000  -0.000   0.451   1.397 | lam   0.000  -0.000   0.052   0.054
+   pair, cures 1,2            parallel  R0-1=0.1    c0=.3,e,e^2,e^6: w   0.019   0.028   0.054   0.169 | lam   0.018   0.019   0.020   0.020
+   pair, cures 1,2            parallel  R0-1=0.01   c0=.3,e,e^2,e^6: w   0.021   0.058   0.119   0.372 | lam   0.020   0.022   0.022   0.022
+   pair, cures 1,2            parallel  R0-1=0.001  c0=.3,e,e^2,e^6: w   0.021   0.089   0.184   0.566 | lam   0.020   0.022   0.022   0.022
+   pair, cures 1,2            one node  R0-1=0.1    c0=.3,e,e^2,e^6: w   0.000   0.000   0.000   0.157 | lam   0.000   0.000   0.000   0.027
+   pair, cures 1,2            one node  R0-1=0.01   c0=.3,e,e^2,e^6: w   0.000   0.000   0.099   0.358 | lam   0.000   0.000   0.023   0.030
+   pair, cures 1,2            one node  R0-1=0.001  c0=.3,e,e^2,e^6: w  -0.000   0.000   0.170   0.553 | lam  -0.000   0.000   0.030   0.031
+   pair, cures 1,2            random    R0-1=0.1    c0=.3,e,e^2,e^6: w   0.000   0.000   0.050   0.168 | lam   0.000   0.000   0.016   0.020
+   pair, cures 1,2            random    R0-1=0.01   c0=.3,e,e^2,e^6: w   0.000  -0.000   0.124   0.381 | lam   0.000  -0.000   0.014   0.019
+   pair, cures 1,2            random    R0-1=0.001  c0=.3,e,e^2,e^6: w   0.000  -0.000   0.186   0.569 | lam   0.000  -0.000   0.020   0.021
+   weighted4, cures differ    parallel  R0-1=0.1    c0=.3,e,e^2,e^6: w   0.072   0.076   0.101   0.274 | lam   0.073   0.076   0.077   0.077
+   weighted4, cures differ    parallel  R0-1=0.01   c0=.3,e,e^2,e^6: w   0.076   0.109   0.198   0.607 | lam   0.077   0.081   0.081   0.081
+   weighted4, cures differ    parallel  R0-1=0.001  c0=.3,e,e^2,e^6: w   0.076   0.152   0.300   0.927 | lam   0.077   0.081   0.081   0.081
+   weighted4, cures differ    one node  R0-1=0.1    c0=.3,e,e^2,e^6: w  -0.000   0.000   0.000   0.197 | lam  -0.000   0.000   0.000   0.131
+   weighted4, cures differ    one node  R0-1=0.01   c0=.3,e,e^2,e^6: w  -0.000  -0.000   0.104   0.517 | lam  -0.000  -0.000   0.127   0.142
+   weighted4, cures differ    one node  R0-1=0.001  c0=.3,e,e^2,e^6: w   0.000   0.000   0.211   0.836 | lam   0.000   0.000   0.141   0.143
+   weighted4, cures differ    random    R0-1=0.1    c0=.3,e,e^2,e^6: w   0.000  -0.000   0.066   0.267 | lam   0.000  -0.000   0.051   0.081
+   weighted4, cures differ    random    R0-1=0.01   c0=.3,e,e^2,e^6: w   0.000   0.000   0.215   0.635 | lam   0.000   0.000   0.066   0.075
+   weighted4, cures differ    random    R0-1=0.001  c0=.3,e,e^2,e^6: w   0.000   0.000   0.316   0.944 | lam   0.000   0.000   0.076   0.076
+   path3, equal cures         parallel  R0-1=0.1    c0=.3,e,e^2,e^6: w   0.021   0.021   0.021   0.021 | lam   0.021   0.021   0.021   0.021
+   path3, equal cures         parallel  R0-1=0.01   c0=.3,e,e^2,e^6: w   0.021   0.021   0.021   0.021 | lam   0.021   0.021   0.021   0.021
+   path3, equal cures         parallel  R0-1=0.001  c0=.3,e,e^2,e^6: w   0.021   0.021   0.021   0.021 | lam   0.021   0.021   0.021   0.021
+   path3, equal cures         one node  R0-1=0.1    c0=.3,e,e^2,e^6: w   0.000   0.000  -0.000   0.030 | lam   0.000   0.000  -0.000   0.030
+   path3, equal cures         one node  R0-1=0.01   c0=.3,e,e^2,e^6: w   0.000   0.000   0.013   0.030 | lam   0.000   0.000   0.013   0.030
+   path3, equal cures         one node  R0-1=0.001  c0=.3,e,e^2,e^6: w   0.000   0.000   0.029   0.030 | lam   0.000   0.000   0.029   0.030
+   path3, equal cures         random    R0-1=0.1    c0=.3,e,e^2,e^6: w  -0.000   0.000  -0.000   0.022 | lam  -0.000   0.000  -0.000   0.022
+   path3, equal cures         random    R0-1=0.01   c0=.3,e,e^2,e^6: w   0.000  -0.000   0.020   0.030 | lam   0.000  -0.000   0.020   0.030
+   path3, equal cures         random    R0-1=0.001  c0=.3,e,e^2,e^6: w  -0.000  -0.000   0.023   0.023 | lam  -0.000  -0.000   0.023   0.023
+
+5. Seeds c0 = exp(-L/(R0-1)), R0-1 = 0.01: sup error with slope w against tanh(log(1/c0)(lam-w)/(2(lam+w)))
+   path3, cures 1,1.7,0.6     L=0.5: 0.0167/0.0170 L=1: 0.0336/0.0339 L=3: 0.1012/0.1015 L=6: 0.2005/0.2009
+   pair, cures 1,2            L=0.5: 0.0068/0.0069 L=1: 0.0137/0.0138 L=3: 0.0412/0.0413 L=6: 0.0823/0.0824
+   weighted4, cures differ    L=0.5: 0.0111/0.0114 L=1: 0.0225/0.0228 L=3: 0.0679/0.0682 L=6: 0.1355/0.1358
+
+6. Open question 2: integral I of the error for seeds c0*v_inf, minus (1/w-1/lam)*log(1/c0)
+   log(1/c0) = 5, 20, 100, 300, 680
+   path3, cures 1,1.7,0.6     R0-1=0.1    I   0.506   2.336  12.225  36.962  83.962 | difference -0.1128 -0.1381 -0.1430 -0.1435 -0.1436
+   path3, cures 1,1.7,0.6     R0-1=0.01   I   0.553   2.567  13.443  40.646  92.334 | difference -0.1274 -0.1537 -0.1587 -0.1595 -0.1597
+   path3, cures 1,1.7,0.6     R0-1=0.001  I   0.558   2.592  13.578  41.053  93.257 | difference -0.1290 -0.1554 -0.1604 -0.1612 -0.1615
+   pair, cures 1,2            R0-1=0.1    I   0.165   0.729   3.772  11.385  25.849 | difference -0.0253 -0.0327 -0.0342 -0.0344 -0.0345
+   pair, cures 1,2            R0-1=0.01   I   0.177   0.788   4.088  12.343  28.028 | difference -0.0295 -0.0377 -0.0394 -0.0397 -0.0397
+   pair, cures 1,2            R0-1=0.001  I   0.178   0.794   4.123  12.448  28.266 | difference -0.0300 -0.0383 -0.0400 -0.0402 -0.0403
+   weighted4, cures differ    R0-1=0.1    I   0.332   1.300   6.885  20.891  47.506 | difference -0.0182 -0.1004 -0.1184 -0.1208 -0.1211
+   weighted4, cures differ    R0-1=0.01   I   0.356   1.410   7.458  22.622  51.439 | difference -0.0233 -0.1068 -0.1252 -0.1280 -0.1288
+   weighted4, cures differ    R0-1=0.001  I   0.358   1.422   7.521  22.811  51.868 | difference -0.0239 -0.1075 -0.1259 -0.1287 -0.1295
+   path3, equal cures         R0-1=0.1    I   0.085   0.086   0.086   0.086   0.086 | difference +0.0850 +0.0856 +0.0856 +0.0856 +0.0856
+   path3, equal cures         R0-1=0.01   I   0.085   0.086   0.086   0.086   0.086 | difference +0.0852 +0.0858 +0.0858 +0.0858 +0.0858
+   path3, equal cures         R0-1=0.001  I   0.085   0.086   0.086   0.086   0.086 | difference +0.0852 +0.0858 +0.0858 +0.0858 +0.0858
+
+PASS small seeds: all numerical tests
