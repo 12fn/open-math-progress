@@ -1,0 +1,20 @@
+Q=288.75 smoothing=None fine=1.0: 9 symmetric solutions
+  T_eq -35.98040406  T_pole -53.582015  land crossings 0  sea crossings 0
+  T_eq -9.80456496  T_pole -13.977814  land crossings 0  sea crossings 1
+  T_eq -9.43349621  T_pole -6.124177  land crossings 0  sea crossings 0
+  T_eq -8.79748322  T_pole -5.887313  land crossings 1  sea crossings 0
+  T_eq -7.60743320  T_pole -16.366300  land crossings 1  sea crossings 1
+  T_eq -3.31708303  T_pole -34.811406  land crossings 1  sea crossings 1
+  T_eq -2.42848398  T_pole -37.981310  land crossings 1  sea crossings 1
+  T_eq 4.32965604  T_pole -42.260507  land crossings 1  sea crossings 1
+  T_eq 21.67980856  T_pole 0.170736  land crossings 0  sea crossings 0
+Q=289.0 smoothing=None fine=1.0: 9 symmetric solutions
+  T_eq -35.92746139  T_pole -53.544312  land crossings 0  sea crossings 0
+  T_eq -9.74544961  T_pole -14.130335  land crossings 0  sea crossings 1
+  T_eq -9.35756920  T_pole -6.045385  land crossings 0  sea crossings 0
+  T_eq -8.91800221  T_pole -5.880530  land crossings 1  sea crossings 0
+  T_eq -7.67748422  T_pole -16.442582  land crossings 1  sea crossings 1
+  T_eq -3.57112755  T_pole -33.981673  land crossings 1  sea crossings 1
+  T_eq -2.27884964  T_pole -38.562612  land crossings 1  sea crossings 1
+  T_eq 4.32485133  T_pole -42.253022  land crossings 1  sea crossings 1
+  T_eq 21.78267349  T_pole 0.254979  land crossings 0  sea crossings 0

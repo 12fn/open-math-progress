@@ -1,0 +1,8 @@
+Q_* = 297.3911948238502482444929  T_pole = -39.015785566082158342  ocean edge r_* = 0.61163255521298399103  sea crossings 1  residuals 1.84e-38 2.32e-37
+co-albedo needed to hold T=-1 on all land: from 0.545258 to 0.595669 (inside [0.4,0.7])
+equator warm m= 20 sea 1: |T_eq+1|=0.00551666206442  m^2*delta=2.2066648  flux mismatch 2.5e-19  T(coast)+1=0.008287 signs True
+equator icy  m= 20 sea 1: |T_eq+1|=0.0058660897177  m^2*delta=2.3464359  flux mismatch -2.4e-21  T(coast)+1=-0.004423 signs True
+equator warm m= 30 sea 1: |T_eq+1|=0.00244624378841  m^2*delta=2.2016194  flux mismatch 3.7e-19  T(coast)+1=0.003686 signs True
+(-1, 30, None)
+equator warm m= 40 sea 1: |T_eq+1|=0.00137490896862  m^2*delta=2.1998543  flux mismatch 1.2e-19  T(coast)+1=0.002074 signs True
+(-1, 40, None)

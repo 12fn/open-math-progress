@@ -1,0 +1,16 @@
+no-ice-cont B1         Q 271.3 sm 20: residual 1.2e-08, max change from step solution 0.009, area mean 6.750, positive eigenvalues 2
+no-ice-cont B1         Q 271.3 sm 100: residual 1.3e-08, max change from step solution 0.004, area mean 6.755, positive eigenvalues 2
+no-ice-cont B2         Q 271.3 sm 20: residual 2.5e-07, max change from step solution 0.024, area mean 3.303, positive eigenvalues 0
+no-ice-cont B2         Q 271.3 sm 100: residual 1.3e-08, max change from step solution 0.124, area mean 3.238, positive eigenvalues 0
+no-ice-cont B3         Q 275.5 sm 20: residual 5.8e-07, max change from step solution 0.003, area mean -8.911, positive eigenvalues 2
+no-ice-cont B3         Q 275.5 sm 100: residual 1.8e+03, max change from step solution 2.163, area mean -7.760, positive eigenvalues 1
+no-ice-cont B3         Q 277.0 sm 20: residual 3.5e-07, max change from step solution 0.002, area mean -10.056, positive eigenvalues 2
+no-ice-cont B3         Q 277.0 sm 100: residual 1.3e-08, max change from step solution 0.003, area mean -10.052, positive eigenvalues 2
+claim row 3            Q 297.0 sm 20: residual 6.2e-09, max change from step solution 0.007, area mean -4.152, positive eigenvalues 2
+claim row 3            Q 297.0 sm 100: residual 6.2e-09, max change from step solution 0.001, area mean -4.152, positive eigenvalues 3
+claim row 4            Q 297.0 sm 20: residual 1.4e-08, max change from step solution 0.002, area mean -11.758, positive eigenvalues 4
+claim row 4            Q 297.0 sm 100: residual 1.2e-08, max change from step solution 0.006, area mean -11.761, positive eigenvalues 4
+claim row 5            Q 297.0 sm 20: residual 1.2e-08, max change from step solution 0.017, area mean -10.370, positive eigenvalues 6
+claim row 5            Q 297.0 sm 100: residual 1.1e-08, max change from step solution 0.012, area mean -10.359, positive eigenvalues 6
+claim row 47           Q 297.0 sm 20: residual 7.7e-08, max change from step solution 0.001, area mean -13.071, positive eigenvalues 2
+claim row 47           Q 297.0 sm 100: residual 1.6e-08, max change from step solution 0.002, area mean -13.072, positive eigenvalues 2

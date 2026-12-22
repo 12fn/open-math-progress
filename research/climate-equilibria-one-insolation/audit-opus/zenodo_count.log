@@ -1,0 +1,79 @@
+2CL-continent-frozen-over-BRANCH1                rows   18  Q  276.500.. 292.500  dQ 1.000  order-monotone True
+2CL-continent-frozen-over-BRANCH2                rows  132  Q  299.600.. 430.000  dQ 1.000  order-monotone True
+2CL-no-ice-cont-BRANCH1                          rows  126  Q  258.500.. 271.450  dQ 0.100  order-monotone True
+2CL-no-ice-cont-BRANCH2                          rows    5  Q  271.100.. 271.450  dQ 0.100  order-monotone True
+2CL-no-ice-cont-BRANCH3                          rows   11  Q  271.100.. 280.500  dQ 1.000  order-monotone True
+2CL-no-ice-cont-asym-BRANCH1                     rows    8  Q  269.625.. 274.725  dQ 1.000  order-monotone True
+2CL-no-ice-cont-asym-BRANCH2                     rows   19  Q  269.625.. 271.400  dQ 0.100  order-monotone True
+2CL-no-ice-cont-asym-BRANCH3                     rows   22  Q  272.750.. 274.750  dQ 0.100  order-monotone True
+2CL-on-continent-icefree-oceans                  rows   25  Q  265.500.. 289.000  dQ 1.000  order-monotone True
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH1  rows   29  Q  265.500.. 292.500  dQ 1.000  order-monotone True
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH2  rows   13  Q  288.000.. 299.600  dQ 1.000  order-monotone True
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH3  rows    5  Q  288.000.. 291.150  dQ 1.000  order-monotone True
+4CL-2-on-cont-2-on-water-land-at-equator-BRANCH1 rows   47  Q  280.500.. 326.000  dQ 1.000  order-monotone True
+4CL-2-on-cont-2-on-water-land-at-equator-BRANCH2 rows  242  Q  301.850.. 326.000  dQ 0.100  order-monotone True
+6CL-ice-at-equator-BRANCH1                       rows   19  Q  291.150.. 300.950  dQ 0.525  order-monotone True
+6CL-ice-at-equator-BRANCH2                       rows    5  Q  300.600.. 300.950  dQ 0.100  order-monotone True
+6CL-land-at-equator-BRANCH1                      rows   76  Q  293.600.. 301.850  dQ 0.100  order-monotone True
+6CL-land-at-equator-BRANCH2                      rows    3  Q  293.600.. 293.640  dQ 0.020  order-monotone True
+8CL-ice-at-equator                               rows    8  Q  294.750.. 300.500  dQ 1.000  order-monotone True
+8CL-land-at-equator                              rows    8  Q  293.750.. 300.000  dQ 1.000  order-monotone True
+NoCL-continent-frozen-over                       rows   15  Q  276.500.. 289.500  dQ 1.000  order-monotone True
+no-ice-cover                                     rows   93  Q  258.500.. 350.000  dQ 1.000  order-monotone True
+snowball                                         rows  131  Q  300.000.. 430.000  dQ 1.000  order-monotone True
+max count over Q: all 8  symmetric files only 8
+from Q=255.01: all 0, excluding asym files 0
+from Q=258.51: all 2, excluding asym files 2
+from Q=265.51: all 4, excluding asym files 4
+from Q=269.66: all 6, excluding asym files 4
+from Q=271.11: all 8, excluding asym files 6
+from Q=271.41: all 7, excluding asym files 6
+from Q=271.46: all 5, excluding asym files 4
+from Q=272.76: all 6, excluding asym files 4
+from Q=274.76: all 4, excluding asym files 4
+from Q=276.51: all 6, excluding asym files 6
+from Q=288.01: all 8, excluding asym files 8
+from Q=289.01: all 7, excluding asym files 7
+from Q=289.51: all 6, excluding asym files 6
+from Q=292.51: all 4, excluding asym files 4
+from Q=293.61: all 6, excluding asym files 6
+from Q=293.66: all 5, excluding asym files 5
+from Q=293.76: all 6, excluding asym files 6
+from Q=294.76: all 7, excluding asym files 7
+from Q=300.51: all 6, excluding asym files 6
+from Q=300.61: all 7, excluding asym files 7
+from Q=300.96: all 5, excluding asym files 5
+from Q=326.01: all 3, excluding asym files 3
+from Q=350.01: all 2, excluding asym files 2
+from Q=430.01: all 0, excluding asym files 0
+Q 294.03
+   4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH2  theta-mean   -8.3467  T(equator)   -6.5985
+   4CL-2-on-cont-2-on-water-land-at-equator-BRANCH1 theta-mean  -20.7121  T(equator)    4.1943
+   6CL-ice-at-equator-BRANCH1                       theta-mean  -19.3075  T(equator)   -1.7661
+   6CL-land-at-equator-BRANCH1                      theta-mean  -17.7784  T(equator)   -0.5277
+   8CL-land-at-equator                              theta-mean  -19.0367  T(equator)   -0.6895
+   no-ice-cover                                     theta-mean   15.5768  T(equator)   23.8523
+Q 297.0123
+   4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH2  theta-mean   -8.0843  T(equator)   -7.8450
+   4CL-2-on-cont-2-on-water-land-at-equator-BRANCH1 theta-mean  -20.8306  T(equator)    4.0903
+   6CL-ice-at-equator-BRANCH1                       theta-mean  -19.0073  T(equator)   -1.7355
+   6CL-land-at-equator-BRANCH1                      theta-mean  -16.2235  T(equator)   -0.2378
+   8CL-ice-at-equator                               theta-mean  -17.4128  T(equator)   -1.2981
+   8CL-land-at-equator                              theta-mean  -18.6059  T(equator)   -0.7284
+   no-ice-cover                                     theta-mean   16.7199  T(equator)   25.0794
+Q 299.03
+   4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH2  theta-mean   -8.4698  T(equator)   -8.4016
+   4CL-2-on-cont-2-on-water-land-at-equator-BRANCH1 theta-mean  -20.9056  T(equator)    4.0107
+   6CL-ice-at-equator-BRANCH1                       theta-mean  -18.6630  T(equator)   -1.6859
+   6CL-land-at-equator-BRANCH1                      theta-mean  -15.7749  T(equator)   -0.1131
+   8CL-ice-at-equator                               theta-mean  -16.9236  T(equator)   -1.3811
+   8CL-land-at-equator                              theta-mean  -17.9929  T(equator)   -0.7705
+   no-ice-cover                                     theta-mean   17.4934  T(equator)   25.9096
+Q 300.03
+   2CL-continent-frozen-over-BRANCH2                theta-mean   -8.9786  T(equator)   -8.5467
+   4CL-2-on-cont-2-on-water-land-at-equator-BRANCH1 theta-mean  -20.9408  T(equator)    3.9687
+   6CL-ice-at-equator-BRANCH1                       theta-mean  -18.3657  T(equator)   -1.6411
+   6CL-land-at-equator-BRANCH1                      theta-mean  -15.6247  T(equator)   -0.0614
+   8CL-ice-at-equator                               theta-mean  -16.7618  T(equator)   -1.4195
+   no-ice-cover                                     theta-mean   17.8767  T(equator)   26.3211
+   snowball                                         theta-mean  -42.7609  T(equator)  -33.5916

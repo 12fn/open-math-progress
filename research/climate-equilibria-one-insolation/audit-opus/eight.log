@@ -1,0 +1,39 @@
+== Q 288.5
+2CL-continent-frozen-over-BRANCH1                seed (-9.8652,-13.8370) -> (-9.864309,-13.829241) land/sea (0, 1) converged+signs True residual 9.4e-38 exact-row False NEW
+2CL-on-continent-icefree-oceans                  seed (-8.6863,-5.9004) -> (-8.680225,-5.896216) land/sea (1, 0) converged+signs True residual 1.5e-38 exact-row False NEW
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH1  seed (-7.5401,-16.2828) -> (-7.538345,-16.287716) land/sea (1, 1) converged+signs True residual 1.4e-37 exact-row False NEW
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH2  seed (-3.1856,-35.2422) -> (-2.842951,-36.442184) land/sea (1, 1) converged+signs False residual 0.01 exact-row False NEW
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH3  seed (-2.5452,-37.5406) -> (-2.871268,-36.340587) land/sea (1, 1) converged+signs False residual 0.012 exact-row False NEW
+4CL-2-on-cont-2-on-water-land-at-equator-BRANCH1 seed (4.3336,-42.2679) -> (4.334320,-42.268004) land/sea (1, 1) converged+signs True residual 8.7e-37 exact-row False NEW
+NoCL-continent-frozen-over                       seed (-9.5091,-6.2030) -> (-9.509423,-6.202970) land/sea (0, 0) converged+signs True residual 1.2e-38 exact-row False NEW
+no-ice-cover                                     seed (21.5769,0.0865) -> (21.576944,0.086494) land/sea (0, 0) converged+signs True residual 4.7e-38 exact-row False NEW
+distinct deposited symmetric branches at Q 288.5 : 6
+== Q 288.75
+2CL-continent-frozen-over-BRANCH1                seed (-9.8051,-13.9836) -> (-9.804561,-13.977789) land/sea (0, 1) converged+signs True residual 5.0e-38 exact-row False NEW
+2CL-on-continent-icefree-oceans                  seed (-8.8020,-5.8904) -> (-8.797341,-5.887238) land/sea (1, 0) converged+signs True residual 9.4e-38 exact-row False NEW
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH1  seed (-7.6086,-16.3627) -> (-7.607299,-16.366542) land/sea (1, 1) converged+signs True residual 1.4e-37 exact-row False NEW
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH2  seed (-3.3781,-34.6118) -> (-3.317134,-34.811196) land/sea (1, 1) converged+signs True residual 8.2e-38 exact-row False NEW
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH3  seed (-2.4117,-38.0516) -> (-2.428464,-37.981380) land/sea (1, 1) converged+signs True residual 2.3e-37 exact-row False NEW
+4CL-2-on-cont-2-on-water-land-at-equator-BRANCH1 seed (4.3290,-42.2605) -> (4.329700,-42.260571) land/sea (1, 1) converged+signs True residual 4.0e-37 exact-row False NEW
+NoCL-continent-frozen-over                       seed (-9.4332,-6.1242) -> (-9.433496,-6.124177) land/sea (0, 0) converged+signs True residual 2.9e-39 exact-row False NEW
+no-ice-cover                                     seed (21.6798,0.1707) -> (21.679809,0.170736) land/sea (0, 0) converged+signs True residual 1.1e-37 exact-row False NEW
+distinct deposited symmetric branches at Q 288.75 : 8
+== Q 289
+2CL-continent-frozen-over-BRANCH1                seed (-9.7451,-14.1303) -> (-9.745446,-14.130310) land/sea (0, 1) converged+signs True residual 9.4e-38 exact-row True NEW
+2CL-on-continent-icefree-oceans                  seed (-8.9176,-5.8805) -> (-8.917946,-5.880500) land/sea (1, 0) converged+signs True residual 4.8e-38 exact-row True NEW
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH1  seed (-7.6770,-16.4426) -> (-7.677483,-16.442563) land/sea (1, 1) converged+signs True residual 3.3e-37 exact-row True NEW
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH2  seed (-3.5707,-33.9813) -> (-3.571203,-33.981322) land/sea (1, 1) converged+signs True residual 8.2e-38 exact-row True NEW
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH3  seed (-2.2783,-38.5626) -> (-2.278845,-38.562636) land/sea (1, 1) converged+signs True residual 3.2e-38 exact-row True NEW
+4CL-2-on-cont-2-on-water-land-at-equator-BRANCH1 seed (4.3245,-42.2531) -> (4.324903,-42.253106) land/sea (1, 1) converged+signs True residual 6.6e-37 exact-row True NEW
+NoCL-continent-frozen-over                       seed (-9.3572,-6.0454) -> (-9.357569,-6.045385) land/sea (0, 0) converged+signs True residual 4.7e-38 exact-row True NEW
+no-ice-cover                                     seed (21.7827,0.2550) -> (21.782673,0.254979) land/sea (0, 0) converged+signs True residual 2.4e-38 exact-row True NEW
+distinct deposited symmetric branches at Q 289.0 : 8
+== Q 297
+4CL-2-on-cont-2-on-water-ice-at-equator-BRANCH2  seed (-7.8409,-24.8704) -> (-7.841330,-24.870377) land/sea (1, 1) converged+signs True residual 2.4e-37 exact-row True NEW
+4CL-2-on-cont-2-on-water-land-at-equator-BRANCH1 seed (4.0903,-41.9939) -> (4.090806,-41.993903) land/sea (1, 1) converged+signs True residual 5.2e-37 exact-row True NEW
+6CL-ice-at-equator-BRANCH1                       seed (-1.7352,-39.8928) -> (-1.735794,-39.892768) land/sea (2, 1) converged+signs True residual 1.6e-37 exact-row True NEW
+6CL-land-at-equator-BRANCH1                      seed (-0.2392,-37.0998) -> (-0.238666,-37.099766) land/sea (2, 1) converged+signs True residual 1.5e-37 exact-row True NEW
+8CL-ice-at-equator                               seed (-1.2971,-38.3342) -> (-1.297613,-38.334187) land/sea (3, 1) converged+signs True residual 6.5e-38 exact-row True NEW
+8CL-land-at-equator                              seed (-0.7288,-39.4951) -> (-0.728228,-39.495092) land/sea (3, 1) converged+signs True residual 2.0e-37 exact-row True NEW
+no-ice-cover                                     seed (25.0743,2.9507) -> (25.074351,2.950734) land/sea (0, 0) converged+signs True residual 2.4e-38 exact-row True NEW
+distinct deposited symmetric branches at Q 297.0 : 7

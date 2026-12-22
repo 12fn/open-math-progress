@@ -90,13 +90,13 @@ Logs: replay.log, replay_ubsan.log, their_mutate.log, my_mutations.log, false_re
 
 I read v3. Corollary 2 lists the two neighbouring intervals as stated. The Figure 13 caption covers r in [0.4532, 0.4917] and conjectures that the lower bound is tight. The case was open there. The author's survey (arXiv:2305.12919) still speaks of four intervals.
 
-The same caption says that better parameters do not leave "any hope" of reaching the hexagonal value on the whole interval with his method. README.md omits this. A reader who knows the paper will ask how the new proof gets past it. The answer is that the potentials have a different form: separate slopes for increasing and decreasing angles, and a side-length term.
+The same caption says that better parameters do not leave "any hope" of reaching the hexagonal value on the whole interval with the paper's method. README.md omits this. A reader who knows the paper will ask how the new proof gets past it. The answer is that the potentials have a different form: separate slopes for increasing and decreasing angles, and a side-length term.
 
 ## 6. Required fixes
 
 **Fix 1, README.md, scope.** Fernique's paper has other gaps.
 Replace: "This covers 0.45321 and 0.4533 and resolves the entire gap."
-With: "This closes the gap between the first two intervals of Fernique's Corollary 2. His other gaps are not addressed."
+With: "This closes the gap between the first two intervals of Fernique's Corollary 2. The paper's other gaps are not addressed."
 
 **Fix 2, README.md, "Statement settled".** After the sentence "The interval in that caption is [0.4532, 0.4917]." add:
 "The caption also says that tuning the parameters of the original method leaves no hope of reaching δ₁ on the whole interval. The proof here changes the form of the potentials: increasing and decreasing angles get different slopes, and mixed triangles get a term in the length of their small-small side."

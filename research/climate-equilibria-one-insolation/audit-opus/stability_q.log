@@ -1,0 +1,17 @@
+Q 265.0    11.907640 no edges: stable
+Q 265.2    11.829024 edges   2 unstable modes   2  top eig 1.57  nearest to 1: 1.5559
+Q 271.3    13.241968 edges   2 unstable modes   2  top eig 1.03  nearest to 1: 1.0110
+Q 271.3    11.874133 edges   2 unstable modes   0  top eig 0.986  nearest to 1: 0.9862
+Q 271.5     9.022163 edges   2 unstable modes   1  top eig 1.04  nearest to 1: 0.9705
+Q 275.5     5.963245 edges   2 unstable modes   2  top eig 1.2  nearest to 1: 1.0517
+Q 289.0     4.324903 edges   4 unstable modes   2  top eig 3.19  nearest to 1: 0.5561
+Q 310.0     3.474647 edges   4 unstable modes   2  top eig 3.44  nearest to 1: 0.7398
+Q 314.0     0.774012 edges   4 unstable modes   3  top eig 4.68  nearest to 1: 0.9552
+Q 290.0    -1.967453 edges   4 unstable modes   3  top eig 6.26  nearest to 1: 0.9936
+Q 290.0    -4.310960 edges   4 unstable modes   2  top eig 2.89  nearest to 1: 0.9633
+Q 330.0    -9.655651 edges   2 unstable modes   2  top eig 1.79  nearest to 1: 1.5537
+Q 400.0    -7.573213 edges   2 unstable modes   2  top eig 5.08  nearest to 1: 3.6397
+Q 294.0    -1.766340 edges   6 unstable modes   4  top eig 11.1  nearest to 1: 1.2464
+Q 294.0    -0.532621 edges   6 unstable modes   4  top eig 15.4  nearest to 1: 0.9641
+Q 289.0    -8.917946 edges   2 unstable modes   1  top eig 1.43  nearest to 1: 0.9441
+Q 289.0    -9.745446 edges   2 unstable modes   2  top eig 1.45  nearest to 1: 1.4339

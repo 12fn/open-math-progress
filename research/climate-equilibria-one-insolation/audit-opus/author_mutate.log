@@ -1,0 +1,12 @@
+PASS: 48 separated profiles at Q=297, mean gaps > 0.0005
+PASS: limiting ocean, Q in (297.38,297.41), derivative signs
+check_297.py rejected: fixed point test
+check_297.py rejected: ordering
+check_297.py rejected: temperature label
+check_297.py rejected: missing types
+check_limit.py rejected: slope bracket
+check_limit.py rejected: sea bracket
+
+real	0m2.899s
+user	0m2.728s
+sys	0m0.103s
