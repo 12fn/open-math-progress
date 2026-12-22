@@ -1,0 +1,16 @@
+# What the Lean statements mean
+
+Run `bash lean/run.sh` and `bash lean/run.sh Region.lean`. The runner reads the toolchain and already-built dependencies of the Formal Conjectures checkout from FC. It does not build or modify that checkout. The tested toolchain is Lean 4.33.1 with Mathlib.
+
+## Bold.lean
+
+* Pages 121–122 use fortune in units of debt. The rational Game fields r, a and w stand for the net payout, inflation rate and win probability. The cast to real numbers is exact. The predicate valid asserts the strict interior parameter inequalities, a positive smaller first stake, and that bold stakes all at the starting fortune.
+* The real Rule, legal, playBold and change definitions implement admissible state-dependent bets, the page 123 bold stake, and the first-round rule of the challenger. The time dependence is in hit. After the first step both policies always use playBold. A rule may only be evaluated for a wager at a live state. Absorbed values are handled directly. At zero the only legal stake is zero.
+* The real step operator is the expectation under the two atoms on page 122. Its two denominators implement growth on every play. By conditioning, hit at horizon n is the probability of having hit by time n, starting with the utility indicator at horizon zero. eventual takes the real supremum of these probabilities. This is the probability of the increasing union of the hit events by continuity from below. This standard probability interpretation and the identification with the paper's strategy space are mathematical explanations outside Lean. A strict improvement in this subclass suffices against global optimality.
+* tree computes rational endpoints with credit 0 or 1 on live leaves. mix is the rational expectation at an interior parent. first and second check the two strict comparisons with decide +kernel. tree_exact proves agreement for the lower endpoint, tree_upper bounds **every** horizon using the upper endpoint at an arbitrary cut, and hit_unit bounds the probabilities. defeat compares real suprema and proves legality. exampleA and exampleB instantiate it with the two exact tuples given in the proof. The Python certificate format is independent of the Lean declarations.
+
+## Region.lean
+
+* Model uses arbitrary real parameters and a real function B. Its assumptions on B are the success probability upper bound one, the goal value at one, and the two identities in (1) on page 123 in inverse coordinates, with b equal to the paper's beta. They hold by first-step conditioning as shown in the paper proof. This file is a separate implication and does not construct B from an infinite probability space or from Bold.eventual.
+* bound derives the discounted fortune bound below one from those assumptions. scaled iterates the low branch. from_addition turns any strict superadditivity defect below one into Improvement, explicitly quantifying an interior fortune and a legal first stake with strictly higher expected continuation value under the paper's transitions. criterion applies the test at b/r. open_region and fair_edge prove the real-parameter failure implications. The converse, optimality regimes and asymptotic threshold estimates are paper proofs only.
+* Each file prints the axiom dependencies of its main results. The only dependencies reported are propext, Classical.choice and Quot.sound.
