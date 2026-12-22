@@ -1,0 +1,17 @@
+slope facts hold for every b coprime to 6
+9 P one cycle, 6 projections bijective, (a,d,-a)= (32, 70, 61) position of -a: 80
+q=9 b=1: 4 cuts x 6 crossing pairs bijective on all 81 states, one cycle
+q=9 b=5: 4 cuts x 6 crossing pairs bijective on all 2025 states, one cycle
+q=9 b=7: 4 cuts x 6 crossing pairs bijective on all 3969 states, one cycle
+q=9 b=11: 4 cuts x 6 crossing pairs bijective on all 9801 states, one cycle
+q=9 b=25: 4 cuts x 6 crossing pairs bijective on all 50625 states, one cycle
+q=9 b=35: 4 cuts x 6 crossing pairs bijective on all 99225 states, one cycle
+27 P one cycle, 6 projections bijective, (a,d,-a)= (416, 472, 586) position of -a: 681
+q=27 b=1: 4 cuts x 6 crossing pairs bijective on all 729 states, one cycle
+q=27 b=5: 4 cuts x 6 crossing pairs bijective on all 18225 states, one cycle
+q=27 b=7: 4 cuts x 6 crossing pairs bijective on all 35721 states, one cycle
+iteration reaches exactly 243 mod 486 up to 3000000
+
+real	0m3.606s
+user	0m3.543s
+sys	0m0.051s

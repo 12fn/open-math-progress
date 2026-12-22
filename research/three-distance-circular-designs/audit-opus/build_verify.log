@@ -1,0 +1,38 @@
+n=17 L=272 balanced at 1,2,3; 272/272 one-letter corruptions rejected
+n=18 L=306 balanced at 1,2,3; 306/306 one-letter corruptions rejected
+n=19 L=342 balanced at 1,2,3; 342/342 one-letter corruptions rejected
+n=20 L=380 balanced at 1,2,3; 380/380 one-letter corruptions rejected
+n=21 L=420 balanced at 1,2,3; 420/420 one-letter corruptions rejected
+n=22 L=462 balanced at 1,2,3; 462/462 one-letter corruptions rejected
+n=23 L=506 balanced at 1,2,3; 506/506 one-letter corruptions rejected
+n=24 L=552 balanced at 1,2,3; 552/552 one-letter corruptions rejected
+n=25 L=600 balanced at 1,2,3; 600/600 one-letter corruptions rejected
+n=26 L=650 balanced at 1,2,3; 650/650 one-letter corruptions rejected
+n=27 L=702 balanced at 1,2,3; 702/702 one-letter corruptions rejected
+n=28 L=756 balanced at 1,2,3; 756/756 one-letter corruptions rejected
+n=29 L=812 balanced at 1,2,3; 812/812 one-letter corruptions rejected
+n=30 L=870 balanced at 1,2,3; 870/870 one-letter corruptions rejected
+n=31 L=930 balanced at 1,2,3; 930/930 one-letter corruptions rejected
+n=32 L=992 balanced at 1,2,3; 992/992 one-letter corruptions rejected
+n=33 L=1056 balanced at 1,2,3; 1056/1056 one-letter corruptions rejected
+n=243 = 3^5*1: ordinary L=58806, strong L=59049, 15-letter match, corruption rejected (lag 1)
+n=729 = 3^6*1: ordinary L=530712, strong L=531441, 15-letter match, corruption rejected (lag 1)
+n=1215 = 3^5*5: ordinary L=1475010, strong L=1476225, 15-letter match, corruption rejected (lag 1)
+n=1701 = 3^5*7: ordinary L=2891700, strong L=2893401, 15-letter match, corruption rejected (lag 1)
+n=2187 = 3^7*1: ordinary L=4780782, strong L=4782969, 15-letter match, corruption rejected (lag 1)
+n=6075 = 3^5*25: ordinary L=36899550, strong L=36905625, 15-letter match, corruption rejected (lag 1)
+n=6561 = 3^8*1: ordinary L=43040160, strong L=43046721, 15-letter match, corruption rejected (lag 1)
+n=8505 = 3^5*35: ordinary L=72326520, strong L=72335025, 15-letter match, corruption rejected (lag 1)
+n=10935 = 3^7*5: ordinary L=119563290, strong L=119574225, 15-letter match, corruption rejected (lag 1)
+forbidden b=3
+  strong fail (lag 1), ordinary fail (lag 1)
+forbidden b=9
+  strong fail (lag 1), ordinary fail (lag 1)
+forbidden b=2
+  first return after 162 of 324 states
+  first return after 162 of 324 states
+  strong fail (length), ordinary fail (length)
+
+real	0m21.613s
+user	0m20.090s
+sys	0m1.497s

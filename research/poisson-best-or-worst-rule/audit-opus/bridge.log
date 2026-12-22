@@ -1,0 +1,3 @@
+'BW.three_case' depends on axioms: [propext, Quot.sound]
+'BW.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW.F_zero_printed' depends on axioms: [propext, Classical.choice, Quot.sound]

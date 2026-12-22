@@ -1,0 +1,91 @@
+{'A': 'name', 'B': 'name_anon', 'E': 'alternating', 'F': 'alternating_anon', 'G': 'name_rank', 'H': 'name_rank_anon', 'I': 'dt_name', 'J': 'dt_name_anon', 'O': 'classical_conway_name', 'P': 'classical_conway_name_anon', 'AA': 'pd_notation', 'AB': 'pd_notation_anon', 'AC': 'crossing_number', 'AD': 'crossing_number_anon', 'AE': 'tetrahedral_census_name', 'AF': 'tetrahedral_census_name_anon', 'AO': 'braid_index', 'AP': 'braid_index_anon', 'BC': 'arc_index', 'BD': 'arc_index_anon', 'EG': 'turaev_genus', 'EH': 'turaev_genus_anon', 'EY': 'positive_pd_notation', 'EZ': 'positive_pd_notation_anon', 'FK': 'almost_positive_pd_notation', 'FL': 'almost_positive_pd_notation_anon', 'GA': 'quasi_alternating', 'GB': 'quasi_alternating_anon', 'GC': 'almost_alternating', 'GD': 'almost_alternating_anon', 'IK': 'cosmetic_crossing', 'IL': 'cosmetic_crossing_anon'}
+12968 
+Counter({('13', '', ''): 5110, ('other', '', ''): 4880, ('other', 'N', '0'): 1852, ('12', '', '1'): 423, ('12', ' ', '1'): 423, ('11', 'Y', '1'): 183, ('other', 'Y', '1'): 53, ('12', '', '[1,2]'): 13, ('12', ' ', '[1,2]'): 11, ('12', 'Y', '1'): 7, ('12', '', '2'): 6, ('12', ' ', '2'): 5, ('11', 'N', '2'): 1, ('11', '', '[1,2]'): 1})
+[('12n_370', ' ', '[1,2]', '4', '10', '[[1,5,2,4],[3,11,4,10],[14,5,15,6],[18,7,19,8],[9,3,10,2],[11,21,12,20],[8,13,9,'), ('12n_488', ' ', '[1,2]', '4', '10', '[[1,5,2,4],[3,11,4,10],[5,17,6,16],[7,21,8,20],[9,3,10,2],[18,11,19,12],[22,13,2'), ('13n_1', '', '', '', '12', '[[3, 1, 4, 26], [1, 8, 2, 9], [7, 2, 8, 3], [9, 5, 10, 4], [14, 6, 15, 5], [6, 1')]
+6236 ['11n_118', '12n_285', '12n_318', '12n_328', '12n_358', '12n_370', '12n_371', '12n_407', '12n_426', '12n_439', '12n_443', '12n_451', '12n_462', '12n_487', '12n_488', '12n_591', '12n_730', '12n_749', '12n_750', '12n_801', '12n_807', '12n_809', '12n_830', '12n_835', '12n_838']
+256
+Checking 3 black vertices, minimum score -3, short-case limit 12
+interiors 1
+tested 1 passed 1
+Checking 4 black vertices, minimum score -2, short-case limit 12
+interiors 2
+tested 4 passed 14
+Checking 5 black vertices, minimum score -1, short-case limit 12
+interiors 4
+tested 23 passed 76
+Checking 6 black vertices, minimum score 0, short-case limit 12
+interiors 11
+tested 224 passed 592
+Checking 7 black vertices, minimum score 3, short-case limit 12
+interiors 33
+tested 2352 passed 3338
+Checking 8 black vertices, minimum score 2, short-case limit 12
+interiors 152
+tested 29914 passed 45694
+Checking 9 black vertices, minimum score 4, short-case limit 12
+interiors 1004
+tested 245276 passed 286547
+Checking 10 black vertices, minimum score 6, short-case limit 12
+interiors 11508
+tested 1286359 passed 654209
+Checking 11 black vertices, minimum score 9, short-case limit 12
+interiors 236677
+tested 1723948 passed 96946
+3 1 0
+4 13 28
+5 71 789
+6 564 3480
+7 3282 355
+8 45486 2283
+9 285649 6734
+10 652636 4681
+11 96672 0
+Verified 6236
+through 3 Counter()
+through 4 Counter({'different': 28})
+through 5 Counter({'different': 817})
+through 6 Counter({'different': 4170, 'nonplanar': 127})
+through 7 Counter({'different': 4494, 'nonplanar': 144, 'F': 14})
+through 8 Counter({'different': 6767, 'nonplanar': 154, 'F': 14})
+through 9 Counter({'different': 13411, 'nonplanar': 244, 'F': 14})
+through 10 Counter({'different': 18079, 'nonplanar': 257, 'F': 14})
+through 11 Counter({'different': 18079, 'nonplanar': 257, 'F': 14})
+inconclusive marked graph tests []
+Counter({'graph': 256, 'Jones': 82, 'extremal': 4, 'width': 4})
+(8, 'Y', '1', 'yes') 3
+(9, 'Y', '1', 'yes') 8
+(10, 'Y', '1', 'yes') 42
+(11, '', '[1,2]', 'no') 1
+(11, 'N', '2', 'no') 1
+(11, 'Y', '1', 'yes') 183
+(12, '', '1', 'yes') 846
+(12, '', '2', 'no') 11
+(12, '', '[1,2]', 'no') 22
+(12, '', '[1,2]', 'yes') 2
+(12, 'Y', '1', 'yes') 7
+(13, '', '', 'no') 311
+(13, '', '', 'yes') 4799
+Totals Counter({'yes': 5890, 'no': 346})
+Jablan positives ['12n_370', '12n_488']
+rejected 12n_370 missing step - no legal move
+rejected 12n_370 wrong crossing - alternation
+rejected 12n_370 permuted endpoint - wrong final PD
+rejected 12n_370 repeated strand - strand coverage
+rejected 12n_488 missing step - no legal move
+rejected 12n_488 wrong crossing - alternation
+rejected 12n_488 permuted endpoint - wrong final PD
+rejected 12n_488 repeated strand - strand coverage
+rejected foreign starting PD - start PD
+rejected cyclic triangle - no legal move
+rejected alternating bigon - no legal move
+rejected altered Jones end - Jones state sum
+rejected fake width - diagonals
+rejected fake Kh degree - missing Kh cell
+rejected missing survivor - missing differs from recorded certificate
+rejected wrong result row - incorrect results table
+rejected corrupt embedding - bad rotation
+rejected fake subdivision - not K5 or K3,3
+
+real	20m34.705s
+user	19m40.781s
+sys	0m10.964s

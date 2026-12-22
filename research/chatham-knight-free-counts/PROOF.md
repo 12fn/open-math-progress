@@ -36,9 +36,9 @@ fixing black by reversing the rows and exchanging pawn colours.
 ## 1. One pawn colour (hand proof)
 
 The maximum is
-$$
- F(m,n)=\max\{n\lceil m/2\rceil,\ m\lceil n/2\rceil\}.
-$$
+```math
+F(m,n)=\max\{n\lceil m/2\rceil,\ m\lceil n/2\rceil\}.
+```
 Fill all odd rows or all odd columns with white pawns for the two lower
 bounds. Replace each king, queen and bishop by a white pawn. This can
 only delete attacks. Keep rooks. Each rook has its row and column to
@@ -100,19 +100,19 @@ arrangements at capacity and N the number containing a non-pawn.
 * In what follows m ≥ 3, n ≥ 2. For **odd n**, N = 0.
   At m = 3, $C=2n+1$ and $A=2\cdot4^{b+1}$.
   For m ≥ 4,
-  $$
-    C=kn+2-r,\qquad
-    A=\sum_d M_m(d)\,2^{(b+1)(m-2-3d)}.
-  $$
+  ```math
+  C=kn+2-r,\qquad
+  A=\sum_d M_m(d)\,2^{(b+1)(m-2-3d)}.
+  ```
   At n = 3 sum over $0\le d\le\lfloor(m-2)/3\rfloor$.
   At n ≥ 5 take just $d=m-2a-2$.
   To obtain $M_m(d)$, list the even and odd members of
-  $\{3,\ldots,m-2\}\setminus\{4,m-3\}$ separately in order.
+  $`\{3,\ldots,m-2\}\setminus\{4,m-3\}`$ separately in order.
   For list lengths e and o put
-  $$
-     f(l,0)=1,\quad f(l,j)=\binom{l-2(j-1)}j\quad(j>0),\qquad
-     M_m(d)=\sum_{j=0}^d f(e,j) f(o,d-j).
-  $$
+  ```math
+  f(l,0)=1,\quad f(l,j)=\binom{l-2(j-1)}j\quad(j>0),\qquad
+  M_m(d)=\sum_{j=0}^d f(e,j) f(o,d-j).
+  ```
   A top argument smaller than the bottom gives zero.
 * For **even n**, $C=kn,\ A=(P+E)^2,\ N=A-P^2$.
   P counts pawn-only choices on one checkerboard colour, E additional
@@ -126,10 +126,10 @@ arrangements at capacity and N the number containing a non-pawn.
 
 For r = 0 put $G=\sum_{j=1}^{b-1}4^j$ and
 $H=\sum_{j=1}^{b-1}(j-1)4^j$, with empty sums zero. Then
-$$
- P=4^b\left[a+\binom a2 b^2-(a-1)\binom{b-1}2\right]
-       +a+1+2aG+(a-1)H.                                      \tag{1}
-$$
+```math
+P=4^b\left[a+\binom a2 b^2-(a-1)\binom{b-1}2\right]
++a+1+2aG+(a-1)H.                                      \tag{1}
+```
 The geometric sums are $(4^b-4)/3$ and $((3b-7)4^b+16)/9$
 respectively, as follows by taking successive differences.
 
@@ -191,23 +191,23 @@ $1+2(m-1)$, so exclude them in studying that bound and equality.
 Let $x_i$ record whether either outside square of row i is occupied
 and $y_i$ whether its centre is occupied, both as zero-one variables.
 With rooks and queens excluded, no occupied site can have unit diagonal neighbours
-both above and below. Thus for $1<i<m$
-$$
- y_i=1\implies x_{i-1}x_{i+1}=0,\qquad
- x_i=1\implies y_{i-1}y_{i+1}=0.                              \tag{2}
-$$
+both above and below. Thus for $`1<i<m`$
+```math
+y_i=1\implies x_{i-1}x_{i+1}=0,\qquad
+x_i=1\implies y_{i-1}y_{i+1}=0.                              \tag{2}
+```
 Every occupied internal centre needs a zero of x next to it. Each zero
-can serve at most two centres. If $D=\{i:x_i=0\}$ has d members,
+can serve at most two centres. If $`D=\{i:x_i=0\}`$ has d members,
 the piece count is at most
-$$
-      2(m-d)+2+2d=2m+2.
-$$
+```math
+2(m-d)+2+2d=2m+2.
+```
 Equality requires both outside squares at every row outside D and
 both end centres. Each zero must serve two **internal** centres,
 each served exactly once. Consequently the occupied centres are exactly
-$$
- Y=\{1,m\}\cup\bigcup_{i\in D}\{i-1,i+1\}.
-$$
+```math
+Y=\{1,m\}\cup\bigcup_{i\in D}\{i-1,i+1\}.
+```
 Here are all conditions on D.
 
 1. Its elements lie between 3 and m−2. Two cannot differ by 2, since
@@ -262,7 +262,7 @@ $2m+2+(b-1)2k=kn+2-r$. To see it is attained, repeat the three-column
 pattern, identifying the last column with the next first column.
 All odd columns have the same outside rows, all even columns the same
 centres. A pair contributes $(m-d)+(2+2d)=m+2+d$. Choose
-$d=2k-m-2=m-2a-2$, using $D=\{3,6,\ldots,3d\}$ (empty if d = 0).
+$d=2k-m-2=m-2a-2$, using $`D=\{3,6,\ldots,3d\}`$ (empty if d = 0).
 Indeed d is nonnegative, the last element when present is m−6, m−4
 or m−2 for r = 0, 1 or 2 respectively, and the spacing rules hold.
 The pawn directions are consistent since the neighbouring occupancy
@@ -297,9 +297,9 @@ In each group of three rows, in order from the top, write its shape as
 Two consecutive occupied sites force the upper pawn white and the lower
 black. Three in a row are forbidden. Thus within a strip the groups
 have the form
-$$
-               T^t X^{u-t} L^{a-u},\qquad 0\le t\le u\le a.
-$$
+```math
+T^t X^{u-t} L^{a-u},\qquad 0\le t\le u\le a.
+```
 In fact L can only be followed by L, and X cannot be followed by T.
 All the indicated strings work before considering the remaining rows.
 Consecutive X groups force the bottom of the first white and the top
@@ -310,12 +310,12 @@ group is T. This gives one arrangement, without any free site.
 
 Here is the exact rule for neighbours when r = 0. Going from a pair
 of columns to the next on its right,
-$$
- \begin{array}{ll}
- t &\text{stays or moves one step from even to odd},\\
- u &\text{stays or moves one step from odd to even}.
- \end{array}                                                   \tag{3}
-$$
+```math
+\begin{array}{ll}
+t &\text{stays or moves one step from even to odd},\\
+u &\text{stays or moves one step from odd to even}.
+\end{array}                                                   \tag{3}
+```
 Keep $0\le t\le u\le a$ in every pair. All free sites stay free.
 
 To verify this, call the two touching columns the seam. In odd-numbered
@@ -327,10 +327,10 @@ forces L there. The matching labels are compatible. For even h
 interchange left and right. Thus unequal groups must have X on the
 left in odd groups and X on the right in even groups.
 
-Write primes for the next strip. If $t<t'$, groups t+1 through t'
+Write primes for the next strip. If $`t<t'`$, groups t+1 through t'
 differ with T on the right, so all must be odd. There can be just one,
 and t is even. If $t>t'$ the differing groups must be even, again
-a single step from even t. Similarly $u<u'$ requires X on the right
+a single step from even t. Similarly $`u<u'`$ requires X on the right
 in even group u+1, and $u>u'$ requires X on the left in odd group u.
 Conversely these steps give just the allowed differences. A T facing L
 would require both boundaries to cross the same group index in the
@@ -339,12 +339,12 @@ same direction, impossible by the opposite parity rules.
 We must also check diagonal neighbours straddling **both** a seam and
 a group boundary. For h odd the only such contact is bottom right in
 group h to top left in group h+1, where right and left refer to strips.
-If both sites are occupied then $t'<h$ and $u\ge h+1$. Rule (3)
-implies $t<h$ (t = h could not decrease) and $u'\ge h+1$
+If both sites are occupied then $`t'<h`$ and $u\ge h+1$. Rule (3)
+implies $`t<h`$ (t = h could not decrease) and $u'\ge h+1$
 (u = h+1 could not decrease). Thus both strips have X in both
 groups. The touching sites are already forced white above and black
 below. For h even the contact is bottom left to top right. Then
-$t<h,\ u'\ge h+1$, so $t'<h$ (t = h−1 could not increase) and
+$`t<h,\ u'\ge h+1`$, so $`t'<h`$ (t = h−1 could not increase) and
 $u\ge h+1$ (u = h could not increase). Again the upper site is
 already white and the lower black. This proves sufficiency and independence of all the
 binary choices. Nonadjacent strips cannot interact by pawn attacks.
@@ -363,22 +363,22 @@ This gives $(ab+1)2^b$.
 ### 2.5. Evaluating the two-boundary count for r = 0 (hand proof)
 
 For clarity a direct recurrence equivalent to (1) starts at b = 1
-with weight 4 at each $t<u$ and 1 at each $t=u$. To add a strip,
+with weight 4 at each $`t<u`$ and 1 at each $t=u$. To add a strip,
 sum the weights of allowed predecessors from (3), multiplying by
 4 at a strict destination and 1 at equality. Sum the final weights.
 We now evaluate this recurrence.
 
 Each coordinate changes at most once. Let $z=b-1$. First count
-position sequences with $t<u$ throughout. Start strictly ordered
+position sequences with $`t<u`$ throughout. Start strictly ordered
 and temporarily ignore future order. At vertex i of the path
 $0,\ldots,a$ write $d_i$ for its degree. An even starting t has
 $1+zd_t$ possibilities, an odd t just one. For u interchange
 even and odd. Multiplying and summing over starting pairs gives
-$$
- \binom{a+1}2 + (a^2+\epsilon)z
-            +\left(\binom a2+\lceil a/2\rceil\right) z^2,
- \qquad \epsilon=a\bmod 2.
-$$
+```math
+\binom{a+1}2 + (a^2+\epsilon)z
++\left(\binom a2+\lceil a/2\rceil\right) z^2,
+\qquad \epsilon=a\bmod 2.
+```
 Indeed each edge with even endpoint i and odd endpoint j contributes
 $(a-i)+j$ to the linear coefficient, with j−i alternating +1,−1.
 The quadratic coefficient counts ordered edge pairs with even endpoint
@@ -398,9 +398,9 @@ a−1 choices of outward direction in total. Count one left move
 for each even start i > 0 and one right move for each i+1 < a.
 This sums to a−1. Subtract $(a-1)\binom z2$.
 The result simplifies to
-$$
-       a+\binom a2 b^2-(a-1)\binom{b-1}2 .
-$$
+```math
+a+\binom a2 b^2-(a-1)\binom{b-1}2 .
+```
 These paths have weight $4^b$.
 
 It remains to add paths with at least one equality and no reversal.

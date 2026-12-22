@@ -49,7 +49,7 @@ Thus $`t\ne2`$. Put $`H=(t+1)/(2(t-2))`$. Then $`xy=eH`$, $`x^2+y^2=2DH`$, and a
 ```
 Conversely these formulas with $`e^2=D`$ solve all equations, since $`1/r=t-1+e`$ and all the sum and difference identities reverse.
 
-For $`F<0`$ one must have $`t<-1`$, since $`H>0`$ and $`t>2`$ gives positive forcing. On $`t<-1`$ the displayed square for $`x`$ is positive, and $`F'(t)=2-3/(t-2)^2>0`$. The range is $`(-\infty,-3)`$. Each choice of signs for $`e,x`$ gives a real analytic branch. A shift sends $`(a,b,x,y)`$ to $`(b,a,y,-x)`$ and its square negates both differences. This accounts for all four choices. As $`t\uparrow-1`$, $`e\to\pm\sqrt5`$ and the differences vanish. These are exactly the alternating points at the second pitchfork, with the two signs of $`x`$ coalescing at each. In fact $`x^2`$ has a simple zero there as a function of forcing. This identifies the branches without assuming any numerical continuation.
+For $`F<0`$ one must have $`t<-1`$, since $`H>0`$ and $`t>2`$ gives positive forcing. On $`t<-1`$ the displayed square for $`x`$ is positive, since $`H>0`$ and $`D^2-(t-1)^2D=D>0`$, and $`F'(t)=2-3/(t-2)^2>0`$. The range is $`(-\infty,-3)`$. Each choice of signs for $`e,x`$ gives a real analytic branch. A shift sends $`(a,b,x,y)`$ to $`(b,a,y,-x)`$ and its square negates both differences. This accounts for all four choices. As $`t\uparrow-1`$, $`e\to\pm\sqrt5`$ and the differences vanish. These are exactly the alternating points at the second pitchfork, with the two signs of $`x`$ coalescing at each. In fact $`x^2`$ has a simple zero there as a function of forcing. This identifies the branches without assuming any numerical continuation.
 
 ## 2. Linearization
 

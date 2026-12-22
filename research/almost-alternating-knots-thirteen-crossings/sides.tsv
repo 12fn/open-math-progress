@@ -1,0 +1,513 @@
+knot	mirror	c0	c1	j0_if_possible	i_cells	v	L	congruence_rows	planar_rows	last_test_needed
+11n_118	0	2	-2					0	0	nonunit
+11n_118	1	-1	2	-19	-7	4	1	0	0	support or congruence
+12n_285	0	1	-2	-3	-2	5	2	0	0	support or congruence
+12n_285	1	2	-4					0	0	nonunit
+12n_318	0	-1	1	-15	-7	8	6	0	0	support or congruence
+12n_318	1	-1	1	-5	-3	6	4	0	0	support or congruence
+12n_328	0	1	0	7	0	9	8	0	0	support or congruence
+12n_328	1	1	-3	-27	-10	5	1	0	0	support or congruence
+12n_358	0	1	-3	-15	-6	5	1	0	0	support or congruence
+12n_358	1	2	-4					0	0	nonunit
+12n_371	0	-1	2	-5	-3	6	3	0	0	support or congruence
+12n_371	1	-1	1	-15	-7	8	6	0	0	support or congruence
+12n_407	0	2	-3					0	0	nonunit
+12n_407	1	1	-3	-21	-8	5	1	0	0	support or congruence
+12n_426	0	1	0	7	0	9	8	0	0	support or congruence
+12n_426	1	1	-2	-27	-10	5	2	0	0	support or congruence
+12n_439	0	-1	1	-15	-7	8	6	0	0	support or congruence
+12n_439	1	-1	1	-5	-3	6	4	0	0	support or congruence
+12n_443	0	-2	3					0	0	nonunit
+12n_443	1	-1	2	-7	-3	4	1	0	0	support or congruence
+12n_451	0	-2	3					0	0	nonunit
+12n_451	1	-1	3	-1	-1	4	0	0	0	support or congruence
+12n_462	0	1	-2	-9	-4	5	2	52	52	skein
+12n_462	1	1	-2	-9	-4	5	2	52	52	skein
+12n_487	0	1	0	-1	-2	7	6	0	0	support or congruence
+12n_487	1	1	-2	-19	-8	7	4	0	0	support or congruence
+12n_591	0	1	0	7	0	9	8	0	0	support or congruence
+12n_591	1	-1	1	-25	-9	4	2	0	0	support or congruence
+12n_730	0	-1	4	-1	-1	4	-1	0	0	support or congruence
+12n_730	1	-2	4					0	0	nonunit
+12n_749	0	1	0	5	0	7	6	14	14	skein
+12n_749	1	-1	1	-21	-9	8	6	0	0	support or congruence
+12n_750	0	1	1	5	0	7	7	0	0	support or congruence
+12n_750	1	1	-2	-25	-10	7	4	0	0	support or congruence
+12n_801	0	1	1	3	0	5	5	0	0	support or congruence
+12n_801	1	1	-2	-23	-10	9	6	0	0	support or congruence
+12n_807	0	3	-5					0	0	nonunit
+12n_807	1	1	-4	-21	-8	5	0	0	0	support or congruence
+12n_809	0	1	-1	-5	-4	9	7	0	0	support or congruence
+12n_809	1	2	-3					0	0	nonunit
+12n_830	0	1	1	5	0	7	7	0	0	support or congruence
+12n_830	1	1	-2	-25	-10	7	4	0	0	support or congruence
+12n_835	0	-1	1	-13	-7	10	8	0	0	support or congruence
+12n_835	1	-2	3					0	0	nonunit
+12n_838	0	2	-2					0	0	nonunit
+12n_838	1	1	-2	-17	-8	9	6	491	490	skein
+13n_225	0	-1	3	1	-1	6	2	0	0	support or congruence
+13n_225	1	1	-4	-21	-8	5	0	0	0	support or congruence
+13n_226	0	2	-3					0	0	nonunit
+13n_226	1	-1	4	-25	-9	4	-1	0	0	support or congruence
+13n_230	0	-2	5					0	0	nonunit
+13n_230	1	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_284	0	2	-3					0	0	nonunit
+13n_284	1	-1	4	-25	-9	4	-1	0	0	support or congruence
+13n_285	0	-1	3	1	-1	6	2	0	0	support or congruence
+13n_285	1	1	-4	-21	-8	5	0	0	0	support or congruence
+13n_288	0	-2	5					0	0	nonunit
+13n_288	1	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_584	0	-1	1	-19	-7	4	2	0	0	support or congruence
+13n_584	1	-1	2	1	-1	6	3	0	0	support or congruence
+13n_585	0	-1	2	-5	-3	6	3	21	21	skein
+13n_585	1	1	-3	-15	-6	5	1	5	5	skein
+13n_587	0	-2	4					0	0	nonunit
+13n_587	1	1	-3	-9	-4	5	1	0	0	support or congruence
+13n_592	0	-1	1	-13	-5	4	2	0	0	support or congruence
+13n_592	1	-1	1	-7	-5	10	8	0	0	support or congruence
+13n_593	0	1	0	5	0	7	6	6	6	skein
+13n_593	1	1	-2	-23	-10	9	6	72	72	skein
+13n_602	0	-1	3	1	-1	6	2	0	0	support or congruence
+13n_602	1	1	-3	-21	-8	5	1	0	0	support or congruence
+13n_603	0	-1	3	1	-1	6	2	0	0	support or congruence
+13n_603	1	1	-3	-21	-8	5	1	0	0	support or congruence
+13n_604	0	1	0	9	0	11	10	0	0	support or congruence
+13n_604	1	1	-2	-29	-10	3	0	0	0	support or congruence
+13n_607	0	-2	4					0	0	nonunit
+13n_607	1	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_608	0	-2	4					0	0	nonunit
+13n_608	1	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_823	0	2	-4					0	0	nonunit
+13n_823	1	-1	4	-19	-7	4	-1	0	0	support or congruence
+13n_840	0	1	-1	-11	-6	9	7	0	0	support or congruence
+13n_840	1	-2	4					0	0	nonunit
+13n_927	0	2	-3					0	0	nonunit
+13n_927	1	-1	4	-19	-7	4	-1	0	0	support or congruence
+13n_989	0	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_989	1	-2	5					0	0	nonunit
+13n_1030	0	2	-4					0	0	nonunit
+13n_1030	1	-1	4	-19	-7	4	-1	0	0	support or congruence
+13n_1192	0	-2	3					0	0	nonunit
+13n_1192	1	-1	2	1	-1	6	3	0	0	support or congruence
+13n_1426	0	1	-1	-1	-2	7	5	0	0	support or congruence
+13n_1426	1	-1	2	-21	-9	8	5	0	0	support or congruence
+13n_1445	0	-1	3	-11	-5	6	2	19	15	skein
+13n_1445	1	1	-1	-11	-6	9	7	12	12	skein
+13n_1456	0	1	-1	-1	-2	7	5	35	35	skein
+13n_1456	1	-1	2	-21	-9	8	5	397	397	skein
+13n_1460	0	1	-2	-3	-2	5	2	0	0	support or congruence
+13n_1460	1	-2	5					0	0	nonunit
+13n_1467	0	-1	2	-11	-5	6	3	0	0	support or congruence
+13n_1467	1	1	-1	-11	-6	9	7	0	0	support or congruence
+13n_1482	0	-1	3	-17	-7	6	2	52	44	skein
+13n_1482	1	2	-5					0	0	nonunit
+13n_1513	0	1	-3	-9	-4	5	1	0	0	support or congruence
+13n_1513	1	-2	5					0	0	nonunit
+13n_1528	0	1	-1	1	-2	9	7	0	0	support or congruence
+13n_1528	1	-1	2	-23	-9	6	3	0	0	support or congruence
+13n_1533	0	-1	2	-27	-11	8	5	562	560	skein
+13n_1533	1	1	0	5	0	7	6	9	9	skein
+13n_1631	0	-1	4	-5	-3	6	1	0	0	support or congruence
+13n_1631	1	2	-6					0	0	nonunit
+13n_1636	0	1	-1	1	-2	9	7	117	117	skein
+13n_1636	1	-1	2	-23	-9	6	3	56	56	skein
+13n_1642	0	1	-3	-3	-2	5	1	0	0	support or congruence
+13n_1642	1	-2	4					0	0	nonunit
+13n_1690	0	1	-2	-11	-6	9	6	140	139	skein
+13n_1690	1	-1	2	-11	-5	6	3	22	22	skein
+13n_1691	0	1	-2	-3	-2	5	2	51	51	skein
+13n_1691	1	-1	2	-17	-7	6	3	107	107	skein
+13n_1696	0	2	-3					0	0	nonunit
+13n_1696	1	-1	3	-25	-9	4	0	0	0	support or congruence
+13n_1698	0	-1	3	-5	-3	6	2	45	45	skein
+13n_1698	1	1	-3	-15	-6	5	1	49	49	skein
+13n_1700	0	1	-2	-11	-6	9	6	0	0	support or congruence
+13n_1700	1	-1	2	-11	-5	6	3	0	0	support or congruence
+13n_1702	0	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_1702	1	-2	5					0	0	nonunit
+13n_1716	0	-1	4	1	-1	6	1	0	0	support or congruence
+13n_1716	1	1	-4	-21	-8	5	0	0	0	support or congruence
+13n_1717	0	-1	1	-7	-5	10	8	0	0	support or congruence
+13n_1717	1	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_1718	0	-1	3	1	-1	6	2	0	0	support or congruence
+13n_1718	1	-2	4					0	0	nonunit
+13n_1719	0	-1	4	1	-1	6	1	0	0	support or congruence
+13n_1719	1	1	-4	-21	-8	5	0	0	0	support or congruence
+13n_1727	0	-2	5					0	0	nonunit
+13n_1727	1	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_1728	0	1	-3	-3	-2	5	1	0	0	support or congruence
+13n_1728	1	-2	4					0	0	nonunit
+13n_1733	0	-1	1	-13	-7	10	8	0	0	support or congruence
+13n_1733	1	1	-3	-9	-4	5	1	0	0	support or congruence
+13n_1735	0	-2	3					0	0	nonunit
+13n_1735	1	-1	3	1	-1	6	2	0	0	support or congruence
+13n_1752	0	1	-3	-9	-4	5	1	69	69	skein
+13n_1752	1	-1	3	-11	-5	6	2	452	448	skein
+13n_1754	0	2	-4					0	0	nonunit
+13n_1754	1	-1	4	-19	-7	4	-1	0	0	support or congruence
+13n_1756	0	1	-2	-17	-8	9	6	0	0	support or congruence
+13n_1756	1	-1	2	-5	-3	6	3	0	0	support or congruence
+13n_1761	0	1	-4	-9	-4	5	0	44	44	skein
+13n_1761	1	-2	5					0	0	nonunit
+13n_1763	0	1	-4	-9	-4	5	0	0	0	support or congruence
+13n_1763	1	-2	5					0	0	nonunit
+13n_1779	0	2	-2					0	0	nonunit
+13n_1779	1	1	-1	-25	-10	7	5	0	0	support or congruence
+13n_1781	0	-1	3	-5	-3	6	2	0	0	support or congruence
+13n_1781	1	1	-2	-17	-8	9	6	0	0	support or congruence
+13n_1786	0	-1	5	1	-1	6	0	0	0	support or congruence
+13n_1786	1	2	-6					0	0	nonunit
+13n_1817	0	1	-4	-9	-4	5	0	44	44	skein
+13n_1817	1	-2	5					0	0	nonunit
+13n_1834	0	-2	5					0	0	nonunit
+13n_1834	1	1	-3	-3	-2	5	1	0	0	support or congruence
+13n_1836	0	-1	2	-11	-5	6	3	316	316	skein
+13n_1836	1	-1	2	-7	-3	4	1	28	28	skein
+13n_1844	0	-1	3	-11	-5	6	2	46	46	skein
+13n_1844	1	1	-4	-9	-4	5	0	46	46	skein
+13n_1847	0	-1	3	-5	-3	6	2	98	98	skein
+13n_1847	1	1	-3	-15	-6	5	1	69	69	skein
+13n_1855	0	-1	3	-5	-3	6	2	44	44	skein
+13n_1855	1	1	-4	-15	-6	5	0	53	53	skein
+13n_1860	0	-1	3	-17	-7	6	2	0	0	support or congruence
+13n_1860	1	1	-3	-3	-2	5	1	0	0	support or congruence
+13n_1864	0	1	-2	-9	-4	5	2	0	0	support or congruence
+13n_1864	1	1	-1	-11	-6	9	7	0	0	support or congruence
+13n_1884	0	2	-4					0	0	nonunit
+13n_1884	1	-1	4	-13	-5	4	-1	0	0	support or congruence
+13n_1886	0	1	-1	-5	-4	9	7	68	68	skein
+13n_1886	1	-1	3	-17	-7	6	2	58	58	skein
+13n_1888	0	1	-1	-11	-6	9	7	0	0	support or congruence
+13n_1888	1	-1	3	-11	-5	6	2	0	0	support or congruence
+13n_1909	0	2	-3					0	0	nonunit
+13n_1909	1	-1	2	-27	-11	8	5	0	0	support or congruence
+13n_1916	0	2	-3					0	0	nonunit
+13n_1916	1	1	-3	-17	-6	3	-1	0	0	support or congruence
+13n_1931	0	-2	5					0	0	nonunit
+13n_1931	1	1	-5	-9	-4	5	-1	0	0	support or congruence
+13n_1940	0	1	-1	-1	-2	7	5	11	11	skein
+13n_1940	1	-1	2	-21	-9	8	5	155	154	skein
+13n_1945	0	-2	4					0	0	nonunit
+13n_1945	1	-1	3	-7	-3	4	0	0	0	support or congruence
+13n_1946	0	-1	4	-11	-5	6	1	32	27	skein
+13n_1946	1	2	-6					0	0	nonunit
+13n_1957	0	-1	1	-13	-7	10	8	0	0	support or congruence
+13n_1957	1	1	-3	-9	-4	5	1	0	0	support or congruence
+13n_1965	0	1	-2	-7	-4	7	4	0	0	support or congruence
+13n_1965	1	-1	2	-15	-7	8	5	0	0	support or congruence
+13n_2000	0	-2	5					0	0	nonunit
+13n_2000	1	1	-4	-3	-2	5	0	0	0	support or congruence
+13n_2046	0	-1	4	1	-1	6	1	0	0	support or congruence
+13n_2046	1	1	-3	-21	-8	5	1	0	0	support or congruence
+13n_2048	0	2	-4					0	0	nonunit
+13n_2048	1	-1	4	-25	-9	4	-1	0	0	support or congruence
+13n_2102	0	2	-2					0	0	nonunit
+13n_2102	1	1	-3	-23	-8	3	-1	0	0	support or congruence
+13n_2106	0	2	-3					0	0	nonunit
+13n_2106	1	-1	3	-23	-9	6	2	225	225	skein
+13n_2118	0	2	-4					0	0	nonunit
+13n_2118	1	-1	4	-11	-5	6	1	0	0	support or congruence
+13n_2120	0	2	-2					0	0	nonunit
+13n_2120	1	-1	2	-25	-11	10	7	0	0	support or congruence
+13n_2122	0	1	-1	-5	-4	9	7	0	0	support or congruence
+13n_2122	1	-1	2	-17	-7	6	3	0	0	support or congruence
+13n_2150	0	1	-2	-7	-4	7	4	0	0	support or congruence
+13n_2150	1	-1	2	-15	-7	8	5	0	0	support or congruence
+13n_2194	0	1	-1	-5	-4	9	7	0	0	support or congruence
+13n_2194	1	-2	4					0	0	nonunit
+13n_2255	0	-1	2	-9	-5	8	5	0	0	support or congruence
+13n_2255	1	1	-1	-13	-6	7	5	0	0	support or congruence
+13n_2256	0	-1	2	-21	-9	8	5	0	0	support or congruence
+13n_2256	1	1	0	-1	-2	7	6	0	0	support or congruence
+13n_2261	0	-1	4	-5	-3	6	1	0	0	support or congruence
+13n_2261	1	2	-5					0	0	nonunit
+13n_2264	0	-2	4					0	0	nonunit
+13n_2264	1	1	-4	-3	-2	5	0	0	0	support or congruence
+13n_2265	0	2	-5					0	0	nonunit
+13n_2265	1	-1	5	-1	-1	4	-2	0	0	support or congruence
+13n_2266	0	2	-3					0	0	nonunit
+13n_2266	1	-1	2	-19	-9	10	7	0	0	support or congruence
+13n_2267	0	1	-1	-11	-6	9	7	0	0	support or congruence
+13n_2267	1	-1	3	-11	-5	6	2	0	0	support or congruence
+13n_2290	0	-1	3	-11	-5	6	2	452	448	skein
+13n_2290	1	1	-3	-9	-4	5	1	69	69	skein
+13n_2291	0	-2	5					0	0	nonunit
+13n_2291	1	1	-4	-9	-4	5	0	44	44	skein
+13n_2293	0	1	-5	-15	-6	5	-1	0	0	support or congruence
+13n_2293	1	-2	6					0	0	nonunit
+13n_2302	0	-1	4	1	-1	6	1	0	0	support or congruence
+13n_2302	1	1	-4	-21	-8	5	0	0	0	support or congruence
+13n_2306	0	2	-3					0	0	nonunit
+13n_2306	1	-1	3	-25	-9	4	0	0	0	support or congruence
+13n_2308	0	1	-1	-1	-2	7	5	0	0	support or congruence
+13n_2308	1	-1	3	-21	-9	8	4	0	0	support or congruence
+13n_2328	0	1	-2	-9	-4	5	2	44	44	skein
+13n_2328	1	-1	3	-11	-5	6	2	190	190	skein
+13n_2333	0	-1	2	-15	-7	8	5	272	272	skein
+13n_2333	1	1	-1	-7	-4	7	5	56	56	skein
+13n_2346	0	-1	3	-23	-9	6	2	68	62	skein
+13n_2346	1	2	-5					0	0	nonunit
+13n_2436	0	-2	3					0	0	nonunit
+13n_2436	1	-1	2	-5	-3	6	3	0	0	support or congruence
+13n_2442	0	-1	4	1	-1	6	1	0	0	support or congruence
+13n_2442	1	1	-5	-21	-8	5	-1	0	0	support or congruence
+13n_2446	0	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_2446	1	-2	6					0	0	nonunit
+13n_2448	0	1	-3	-3	-2	5	1	0	0	support or congruence
+13n_2448	1	-2	5					0	0	nonunit
+13n_2491	0	-1	3	1	-1	6	2	0	0	support or congruence
+13n_2491	1	-1	2	-19	-7	4	1	0	0	support or congruence
+13n_2498	0	1	-2	-3	-2	5	2	75	75	skein
+13n_2498	1	-1	2	-17	-7	6	3	306	306	skein
+13n_2501	0	2	-3					0	0	nonunit
+13n_2501	1	-1	3	-19	-7	4	0	0	0	support or congruence
+13n_2522	0	-1	2	-9	-5	8	5	242	242	skein
+13n_2522	1	1	-2	-13	-6	7	4	77	77	skein
+13n_2527	0	1	-1	-11	-6	9	7	0	0	support or congruence
+13n_2527	1	1	-1	-9	-4	5	3	0	0	support or congruence
+13n_2528	0	1	-1	-1	[-2, -1]			0	0	multiple cells
+13n_2528	1	-1	2	-15	-7	8	5	515	513	skein
+13n_2539	0	1	-1	-5	-4	9	7	0	0	support or congruence
+13n_2539	1	-1	4	-17	-7	6	1	0	0	support or congruence
+13n_2550	0	2	-3					0	0	nonunit
+13n_2550	1	-1	2	-19	-7	4	1	0	0	support or congruence
+13n_2561	0	1	-1	1	-2	9	7	0	0	support or congruence
+13n_2561	1	-1	2	-23	-9	6	3	0	0	support or congruence
+13n_2568	0	1	-1	-17	-8	9	7	0	0	support or congruence
+13n_2568	1	-1	4	-5	-3	6	1	0	0	support or congruence
+13n_2587	0	2	-3					0	0	nonunit
+13n_2587	1	-1	2	-25	-11	10	7	0	0	support or congruence
+13n_2588	0	2	-4					0	0	nonunit
+13n_2588	1	-1	3	-13	-5	4	0	0	0	support or congruence
+13n_2600	0	1	-1	-5	-4	9	7	0	0	support or congruence
+13n_2600	1	-2	5					0	0	nonunit
+13n_2613	0	-1	2	-21	-9	8	5	0	0	support or congruence
+13n_2613	1	1	0	-1	-2	7	6	0	0	support or congruence
+13n_2622	0	-1	2	-15	-7	8	5	0	0	support or congruence
+13n_2622	1	1	-1	-7	-4	7	5	0	0	support or congruence
+13n_2633	0	2	-4					0	0	nonunit
+13n_2633	1	-1	4	-7	-3	4	-1	0	0	support or congruence
+13n_2671	0	-2	5					0	0	nonunit
+13n_2671	1	1	-3	-9	-4	5	1	0	0	support or congruence
+13n_2719	0	-1	2	-19	-9	10	7	1166	1164	skein
+13n_2719	1	1	-1	-3	-2	5	3	0	0	support or congruence
+13n_2735	0	1	-2	-17	-8	9	6	23	23	skein
+13n_2735	1	-1	3	-5	-3	6	2	8	8	skein
+13n_2769	0	1	-1	-5	-4	9	7	0	0	support or congruence
+13n_2769	1	1	-1	-15	-6	5	3	0	0	support or congruence
+13n_2872	0	1	-1	-3	-2	5	3	0	0	support or congruence
+13n_2872	1	1	-1	-17	-8	9	7	0	0	support or congruence
+13n_2882	0	1	-1	3	0	5	3	0	0	support or congruence
+13n_2882	1	-2	4					0	0	nonunit
+13n_2958	0	2	-3					0	0	nonunit
+13n_2958	1	-1	2	-25	-9	4	1	0	0	support or congruence
+13n_3021	0	1	-2	3	0	5	2	0	0	support or congruence
+13n_3021	1	-2	4					0	0	nonunit
+13n_3034	0	2	-3					0	0	nonunit
+13n_3034	1	-1	3	-25	-9	4	0	0	0	support or congruence
+13n_3053	0	1	-2	1	-2	9	6	58	58	skein
+13n_3053	1	-1	1	-23	-9	6	4	10	10	skein
+13n_3054	0	1	0	7	0	9	8	0	0	support or congruence
+13n_3054	1	-1	3	-29	-11	6	2	32	0	nonplanar
+13n_3082	0	1	-1	1	-2	9	7	195	195	skein
+13n_3082	1	-1	1	-13	[-3, -4]			0	0	multiple cells
+13n_3094	0	1	-1	3	0	5	3	23	23	skein
+13n_3094	1	-1	2	-23	-9	6	3	178	178	skein
+13n_3109	0	2	-4					0	0	nonunit
+13n_3109	1	-1	3	-23	-9	6	2	182	180	skein
+13n_3158	0	1	-1	-17	-8	9	7	0	0	support or congruence
+13n_3158	1	1	0	-3	-2	5	4	0	0	support or congruence
+13n_3190	0	-1	0	-15	-7	8	7	0	0	support or congruence
+13n_3190	1	1	-3	-7	-4	7	3	0	0	support or congruence
+13n_3354	0	1	0	7	0	9	8	0	0	support or congruence
+13n_3354	1	-1	4	-29	-11	6	1	16	0	nonplanar
+13n_3355	0	1	-2	1	-2	9	6	0	0	support or congruence
+13n_3355	1	-1	1	-23	-9	6	4	0	0	support or congruence
+13n_3381	0	2	-6					0	0	nonunit
+13n_3381	1	-1	4	-11	-5	6	1	32	27	skein
+13n_3393	0	-1	1	-13	-5	4	2	0	0	support or congruence
+13n_3393	1	-1	2	-7	-5	10	7	0	0	support or congruence
+13n_3431	0	1	-3	-1	-2	7	3	41	31	skein
+13n_3431	1	-1	1	-21	-9	8	6	11	11	skein
+13n_3507	0	2	-4					0	0	nonunit
+13n_3507	1	-1	5	-13	-5	4	-2	0	0	support or congruence
+13n_3527	0	2	-4					0	0	nonunit
+13n_3527	1	-1	3	-25	-9	4	0	0	0	support or congruence
+13n_3582	0	-1	1	-7	-5	10	8	0	0	support or congruence
+13n_3582	1	-1	2	-13	-5	4	1	0	0	support or congruence
+13n_3588	0	-1	0	-23	-9	6	5	0	0	support or congruence
+13n_3588	1	1	-3	1	-2	9	5	0	0	support or congruence
+13n_3589	0	2	-2					0	0	nonunit
+13n_3589	1	1	-1	-23	-10	9	7	0	0	support or congruence
+13n_3592	0	1	-3	-17	-8	9	5	742	740	skein
+13n_3592	1	-1	3	-3	-1	2	-2	0	0	v<3
+13n_3601	0	-1	0	-21	-9	8	7	0	0	support or congruence
+13n_3601	1	1	-3	-1	-2	7	3	0	0	support or congruence
+13n_3602	0	2	-2					0	0	nonunit
+13n_3602	1	1	-1	-21	-10	11	9	0	0	support or congruence
+13n_3660	0	-1	1	-13	-7	10	8	0	0	support or congruence
+13n_3660	1	2	-5					0	0	nonunit
+13n_3661	0	1	-3	-17	-8	9	5	34	34	skein
+13n_3661	1	-1	1	-5	-3	6	4	0	0	support or congruence
+13n_3662	0	-2	4					0	0	nonunit
+13n_3662	1	1	-2	-17	-8	9	6	0	0	support or congruence
+13n_3664	0	1	-4	1	0	3	-2	0	0	support or congruence
+13n_3664	1	1	-4	-23	-10	9	4	232	221	skein
+13n_3665	0	1	1	-1	-2	7	7	0	0	support or congruence
+13n_3665	1	-1	4	-21	-9	8	3	0	0	support or congruence
+13n_3815	0	2	-2					0	0	nonunit
+13n_3815	1	-1	2	-27	-11	8	5	0	0	support or congruence
+13n_3875	0	-1	1	-25	-9	4	2	0	0	support or congruence
+13n_3875	1	2	-2					0	0	nonunit
+13n_3879	0	-1	2	-23	-9	6	3	46	44	skein
+13n_3879	1	2	-4					0	0	nonunit
+13n_3951	0	1	-1	-17	-8	9	7	0	0	support or congruence
+13n_3951	1	-1	4	-5	-3	6	1	0	0	support or congruence
+13n_3955	0	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_3955	1	-2	6					0	0	nonunit
+13n_3960	0	1	-3	-25	-10	7	3	0	0	support or congruence
+13n_3960	1	1	1	5	0	7	7	0	0	support or congruence
+13n_3969	0	-3	7					0	0	nonunit
+13n_3969	1	1	-5	-9	-4	5	-1	0	0	support or congruence
+13n_3973	0	-2	6					0	0	nonunit
+13n_3973	1	1	-5	-15	-6	5	-1	0	0	support or congruence
+13n_3974	0	1	-4	-15	-6	5	0	0	0	support or congruence
+13n_3974	1	-1	4	-5	-3	6	1	126	120	skein
+13n_3979	0	-1	1	-9	-5	8	6	0	0	support or congruence
+13n_3979	1	-2	3					0	0	nonunit
+13n_3998	0	1	-1	5	0	7	5	88	88	skein
+13n_3998	1	1	-3	-23	-10	9	5	0	0	support or congruence
+13n_4011	0	3	-6					0	0	nonunit
+13n_4011	1	-1	4	-21	-9	8	3	0	0	support or congruence
+13n_4016	0	2	-5					0	0	nonunit
+13n_4016	1	-1	4	-17	-7	6	1	0	0	support or congruence
+13n_4024	0	1	-1	-3	-4	11	9	0	0	support or congruence
+13n_4024	1	1	-2	-17	-6	3	0	0	0	support or congruence
+13n_4059	0	2	-7					0	0	nonunit
+13n_4059	1	-1	5	1	-1	6	0	0	0	support or congruence
+13n_4084	0	2	-2					0	0	nonunit
+13n_4084	1	1	-1	-23	-10	9	7	0	0	support or congruence
+13n_4085	0	-1	3	-3	-3	8	4	0	0	support or congruence
+13n_4085	1	1	-1	-19	-8	7	5	0	0	support or congruence
+13n_4104	0	2	-3					0	0	nonunit
+13n_4104	1	1	-1	-9	-6	11	9	0	0	support or congruence
+13n_4105	0	1	-1	-5	-4	9	7	0	0	support or congruence
+13n_4105	1	-1	2	-17	-7	6	3	0	0	support or congruence
+13n_4106	0	-1	3	-21	-9	8	4	1	1	skein
+13n_4106	1	1	0	-1	-2	7	6	0	0	support or congruence
+13n_4124	0	2	-2					0	0	nonunit
+13n_4124	1	-1	2	-27	-11	8	5	0	0	support or congruence
+13n_4127	0	1	-1	-3	-4	11	9	0	0	support or congruence
+13n_4127	1	-1	2	-19	-7	4	1	0	0	support or congruence
+13n_4132	0	-1	3	-21	-9	8	4	0	0	support or congruence
+13n_4132	1	1	0	-1	-2	7	6	0	0	support or congruence
+13n_4134	0	-1	5	-13	-5	4	-2	0	0	support or congruence
+13n_4134	1	2	-5					0	0	nonunit
+13n_4157	0	1	0	-7	-4	7	6	0	0	support or congruence
+13n_4157	1	-1	3	-15	-7	8	4	0	0	support or congruence
+13n_4174	0	1	1	5	0	7	7	0	0	support or congruence
+13n_4174	1	-1	3	-27	-11	8	4	0	0	support or congruence
+13n_4190	0	-1	2	-21	-9	8	5	18	17	skein
+13n_4190	1	1	-2	-1	-2	7	4	14	11	skein
+13n_4247	0	-1	4	-13	-5	4	-1	0	0	support or congruence
+13n_4247	1	2	-5					0	0	nonunit
+13n_4253	0	-1	1	-21	-9	8	6	0	0	support or congruence
+13n_4253	1	1	-3	-1	-2	7	3	4	0	nonplanar
+13n_4281	0	2	-4					0	0	nonunit
+13n_4281	1	-1	3	-19	-7	4	0	0	0	support or congruence
+13n_4283	0	1	-1	-9	-6	11	9	0	0	support or congruence
+13n_4283	1	-1	3	-13	-5	4	0	0	0	support or congruence
+13n_4295	0	-1	4	-3	-1	2	-3	0	0	v<3
+13n_4295	1	1	-3	-17	-8	9	5	829	817	skein
+13n_4304	0	1	-1	-3	[-1, 0]			0	0	multiple cells
+13n_4304	1	1	-2	-11	-6	9	6	650	648	skein
+13n_4315	0	1	-4	-3	-2	5	0	0	0	support or congruence
+13n_4315	1	-2	6					0	0	nonunit
+13n_4343	0	5	-10					0	0	nonunit
+13n_4343	1	-1	5	-21	-9	8	2	0	0	support or congruence
+13n_4349	0	-3	7					0	0	nonunit
+13n_4349	1	1	-5	-3	-2	5	-1	0	0	support or congruence
+13n_4368	0	-1	2	-27	-11	8	5	0	0	support or congruence
+13n_4368	1	1	1	5	0	7	7	0	0	support or congruence
+13n_4371	0	-3	6					0	0	nonunit
+13n_4371	1	1	-4	-3	-2	5	0	0	0	support or congruence
+13n_4372	0	2	-5					0	0	nonunit
+13n_4372	1	-1	4	-17	-7	6	1	86	68	skein
+13n_4374	0	1	-2	1	-2	9	6	0	0	support or congruence
+13n_4374	1	-2	3					0	0	nonunit
+13n_4376	0	2	-5					0	0	nonunit
+13n_4376	1	-1	4	-5	-3	6	1	120	110	skein
+13n_4377	0	-1	1	-25	-11	10	8	0	0	support or congruence
+13n_4377	1	2	-4					0	0	nonunit
+13n_4383	0	3	-7					0	0	nonunit
+13n_4383	1	-1	5	-23	-9	6	0	10	9	skein
+13n_4385	0	1	-1	7	0	9	7	0	0	support or congruence
+13n_4385	1	-2	4					0	0	nonunit
+13n_4393	0	2	-5					0	0	nonunit
+13n_4393	1	-1	4	-19	-7	4	-1	0	0	support or congruence
+13n_4461	0	-1	5	-7	-3	4	-2	0	0	support or congruence
+13n_4461	1	2	-5					0	0	nonunit
+13n_4479	0	-1	0	-11	-5	6	5	0	0	support or congruence
+13n_4479	1	1	-3	-11	-6	9	5	230	226	skein
+13n_4487	0	2	-2					0	0	nonunit
+13n_4487	1	-1	2	-25	-11	10	7	0	0	support or congruence
+13n_4539	0	1	-1	-3	-2	5	3	0	0	support or congruence
+13n_4539	1	-1	2	-19	-9	10	7	608	608	skein
+13n_4548	0	3	-6					0	0	nonunit
+13n_4548	1	-1	3	-21	-9	8	4	110	106	skein
+13n_4558	0	1	-1	-9	-4	5	3	0	0	support or congruence
+13n_4558	1	-1	2	-13	-7	10	7	0	0	support or congruence
+13n_4560	0	1	-3	1	-2	9	5	7	0	nonplanar
+13n_4560	1	-2	4					0	0	nonunit
+13n_4568	0	3	-7					0	0	nonunit
+13n_4568	1	-1	4	-23	-9	6	1	25	21	skein
+13n_4570	0	3	-8					0	0	nonunit
+13n_4570	1	-1	5	-11	-5	6	0	0	0	support or congruence
+13n_4572	0	1	-2	-5	-4	9	6	0	0	support or congruence
+13n_4572	1	-2	4					0	0	nonunit
+13n_4589	0	1	-1	3	-2	11	9	0	0	support or congruence
+13n_4589	1	-1	3	-25	-9	4	0	0	0	support or congruence
+13n_4607	0	1	0	-7	-4	7	6	0	0	support or congruence
+13n_4607	1	-1	3	-15	-7	8	4	0	0	support or congruence
+13n_4613	0	-1	2	-27	-11	8	5	0	0	support or congruence
+13n_4613	1	2	-2					0	0	nonunit
+13n_4620	0	-1	2	-13	-7	10	7	0	0	support or congruence
+13n_4620	1	2	-4					0	0	nonunit
+13n_4628	0	1	-1	-5	-4	9	7	0	0	support or congruence
+13n_4628	1	-2	5					0	0	nonunit
+13n_4633	0	-1	3	-1	-3	10	6	125	121	skein
+13n_4633	1	-2	3					0	0	nonunit
+13n_4634	0	-1	1	-7	-5	10	8	0	0	support or congruence
+13n_4634	1	-2	3					0	0	nonunit
+13n_4637	0	1	-4	-5	-4	9	4	165	126	skein
+13n_4637	1	1	-5	-17	-6	3	-3	0	0	support or congruence
+13n_4638	0	1	-2	-11	-6	9	6	0	0	support or congruence
+13n_4638	1	-2	4					0	0	nonunit
+13n_4640	0	2	-2					0	0	nonunit
+13n_4640	1	1	-3	-23	-10	9	5	1074	1070	skein
+13n_4641	0	1	2	5	0	7	8	0	0	support or congruence
+13n_4641	1	-1	4	-27	-11	8	3	0	0	support or congruence
+13n_4643	0	2	-5					0	0	nonunit
+13n_4643	1	-1	2	-7	-5	10	7	0	0	support or congruence
+13n_4653	0	1	-1	-3	-4	11	9	0	0	support or congruence
+13n_4653	1	-2	5					0	0	nonunit
+13n_4658	0	-2	4					0	0	nonunit
+13n_4658	1	1	-2	-5	-4	9	6	1187	1180	skein
+13n_4659	0	-1	2	-19	-9	10	7	2700	2693	skein
+13n_4659	1	1	-1	-1	0	1	-1	0	0	v<3
+13n_4696	0	-2	4					0	0	nonunit
+13n_4696	1	1	-1	-3	-4	11	9	0	0	support or congruence
+13n_4806	0	1	-2	5	0	7	4	0	0	support or congruence
+13n_4806	1	-1	0	-27	-11	8	7	0	0	support or congruence
+13n_4951	0	3	-5					0	0	nonunit
+13n_4951	1	-1	2	-25	-11	10	7	0	0	support or congruence
+13n_5015	0	-1	3	-1	-3	10	6	82	82	skein
+13n_5015	1	-1	2	-21	-7	2	-1	0	0	v<3
+13n_5017	0	1	-2	-11	-6	9	6	0	0	support or congruence
+13n_5017	1	-2	3					0	0	nonunit
+13n_5018	0	-1	3	3	[0, 1]			0	0	multiple cells
+13n_5018	1	1	-3	-23	-10	9	5	408	408	skein
+13n_5019	0	-1	1	-7	-5	10	8	0	0	support or congruence
+13n_5019	1	1	-3	-15	-6	5	1	0	0	support or congruence
+13n_5020	0	1	2	5	0	7	8	0	0	support or congruence
+13n_5020	1	-1	4	-27	-11	8	3	0	0	support or congruence

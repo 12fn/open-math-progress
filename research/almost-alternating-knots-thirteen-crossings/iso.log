@@ -1,0 +1,7 @@
+inconclusive 8_19 The SnapPea kernel was not able to determine if the manifolds are isometric.
+inconclusive 10_124 The SnapPea kernel was not able to determine if the manifolds are isometric.
+12n_370 18 8 14 20 22 24 16 6 12 26 4 10 -2 ['0 -> 0\n[1 0]\n[0 1]\nExtends to link', '0 -> 0\n[-1  0]\n[ 0 -1]\nExtends to link']
+12n_488 16 22 -8 24 18 20 4 2 26 10 12 14 6 ['0 -> 0\n[-1  0]\n[ 0 -1]\nExtends to link', '0 -> 0\n[1 0]\n[0 1]\nExtends to link']
+inconclusive 13n_4587 The SnapPea kernel was not able to determine if the manifolds are isometric.
+inconclusive 13n_4639 The SnapPea kernel was not able to determine if the manifolds are isometric.
+oriented extending isometries 6232

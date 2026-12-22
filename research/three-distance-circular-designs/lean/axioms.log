@@ -1,0 +1,35 @@
+'order17Exists' depends on axioms: [propext, Quot.sound]
+'order18Exists' depends on axioms: [propext, Quot.sound]
+'order19Exists' depends on axioms: [propext, Quot.sound]
+'order20Exists' depends on axioms: [propext, Quot.sound]
+'order21Exists' depends on axioms: [propext, Quot.sound]
+'order22Exists' depends on axioms: [propext, Quot.sound]
+'order23Exists' depends on axioms: [propext, Quot.sound]
+'order24Exists' depends on axioms: [propext, Quot.sound]
+'order25Exists' depends on axioms: [propext, Quot.sound]
+'order26Exists' depends on axioms: [propext, Quot.sound]
+'order27Exists' depends on axioms: [propext, Quot.sound]
+'order28Exists' depends on axioms: [propext, Quot.sound]
+'order29Exists' depends on axioms: [propext, Quot.sound]
+'order30Exists' depends on axioms: [propext, Quot.sound]
+'order31Exists' depends on axioms: [propext, Quot.sound]
+'order32Exists' depends on axioms: [propext, Quot.sound]
+'order33Exists' depends on axioms: [propext, Quot.sound]
+'fullExists' depends on axioms: [propext, Quot.sound]
+'p9Cycle' does not depend on any axioms
+'p9Proj00' does not depend on any axioms
+'p9Proj10' does not depend on any axioms
+'p9Proj11' does not depend on any axioms
+'p9Proj20' does not depend on any axioms
+'p9Proj21' does not depend on any axioms
+'p9Proj22' does not depend on any axioms
+'p9Signs' does not depend on any axioms
+'p27Cycle' does not depend on any axioms
+'p27Proj00' does not depend on any axioms
+'p27Proj10' does not depend on any axioms
+'p27Proj11' does not depend on any axioms
+'p27Proj20' does not depend on any axioms
+'p27Proj21' does not depend on any axioms
+'p27Proj22' does not depend on any axioms
+'p27Signs' does not depend on any axioms
+'agreement' does not depend on any axioms

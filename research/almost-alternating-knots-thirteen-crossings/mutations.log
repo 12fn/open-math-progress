@@ -1,0 +1,20 @@
+rejected 12n_370 missing step - no legal move
+rejected 12n_370 wrong crossing - alternation
+rejected 12n_370 permuted endpoint - wrong final PD
+rejected 12n_370 repeated strand - strand coverage
+rejected 12n_488 missing step - no legal move
+rejected 12n_488 wrong crossing - alternation
+rejected 12n_488 permuted endpoint - wrong final PD
+rejected 12n_488 repeated strand - strand coverage
+rejected foreign starting PD - start PD
+rejected cyclic triangle - no legal move
+rejected alternating bigon - no legal move
+rejected altered Jones end - Jones state sum
+rejected fake width - diagonals
+rejected fake Kh degree - missing Kh cell
+rejected independent switch - dealternator mismatch
+rejected independent knot - Jones mismatch
+rejected missing survivor - missing differs from recorded certificate
+rejected wrong result row - incorrect results table
+rejected corrupt embedding - bad rotation
+rejected fake subdivision - not K5 or K3,3

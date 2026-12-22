@@ -1,0 +1,3 @@
+lean/Corrupt.lean:105:51: error: Tactic `decide` proved that the proposition
+  alt w370_6 11 = true
+is false

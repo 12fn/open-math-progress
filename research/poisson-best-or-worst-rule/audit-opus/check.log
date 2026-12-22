@@ -1,0 +1,6 @@
+PASS: surrogate comparisons and series division
+PASS: Newton coefficients and error bounds
+PASS: second and third differences through switch 203
+PASS: finite difference evidence k=0..15, 3 <= l <= 203-k
+PASS: 202 switch brackets, offset comparisons, bases, means 1..408
+exceptions [(4, 0), (5, 2), (7, 3), (9, 4), (11, 5), (13, 6), (15, 7)]

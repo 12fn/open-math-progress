@@ -1,0 +1,19 @@
+base ACCEPT
+coef 0 -1 reject: lower test point
+coef 0 1 reject: lower test point
+coef 1 -1 reject: constant coefficient
+coef 1 1 reject: constant coefficient
+coef 2 -1 reject: constant coefficient
+coef 2 1 reject: constant coefficient
+coef 3 -1 reject: constant coefficient
+coef 3 1 reject: Newton coefficient
+coef 4 -1 reject: Newton coefficient
+coef 4 1 reject: Newton coefficient
+bound 70000 reject: constant coefficient
+bound 77000 reject: constant coefficient
+bound 78000 reject: constant coefficient
+bound 80000 reject: constant coefficient
+bound 90000 ACCEPT
+bound 100000 ACCEPT
+bound 150000 ACCEPT
+single-unit row changes accepted: 0 of 404

@@ -1,0 +1,21 @@
+rows.txt order 26, two entries swapped: author check.py exit 1, auxiliary.py exit 0; referee exit 1 (REJECTED: row 26)
+strong.txt, two entries swapped: author check.py exit 0, auxiliary.py exit 1; referee exit 1 (REJECTED: strong seed lag 1)
+nine.txt, two images swapped: author check.py exit 0, auxiliary.py exit 1; referee exit 1 (REJECTED: several cycles)
+join.txt, two images swapped: author check.py exit 0, auxiliary.py exit 1; referee exit 1 (REJECTED: several cycles)
+Lean Bad1 exit 1; errors: 3
+Bad1.lean:151:67: error: Tactic `decide` proved that the proposition
+Bad1.lean:153:67: error: Tactic `decide` proved that the proposition
+Bad1.lean:155:67: error: Tactic `decide` proved that the proposition
+'order26Exists' depends on axioms: [propext, sorryAx, Quot.sound]
+Lean Bad2 exit 1; errors: 3
+Bad2.lean:23:67: error: Tactic `decide` proved that the proposition
+Bad2.lean:25:67: error: Tactic `decide` proved that the proposition
+Bad2.lean:27:67: error: Tactic `decide` proved that the proposition
+'order18Exists' depends on axioms: [propext, sorryAx, Quot.sound]
+Lean Bad3 exit 1; errors: 7
+Bad3.lean:311:3701: error: Tactic `decide` proved that the proposition
+Bad3.lean:313:1896: error: Tactic `decide` proved that the proposition
+Bad3.lean:315:1895: error: Tactic `decide` proved that the proposition
+Bad3.lean:317:1896: error: Tactic `decide` proved that the proposition
+'p27Cycle' depends on axioms: [sorryAx]
+'p27Proj00' depends on axioms: [sorryAx]

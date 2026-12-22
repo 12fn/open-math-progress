@@ -1,0 +1,38 @@
+5203 108
+3 1 0
+4 13 28
+5 71 789
+6 564 3480
+7 3282 355
+8 45486 2283
+9 285649 6734
+10 652636 4681
+11 96672 0
+Verified 6236
+through 3 Counter()
+through 4 Counter({'different': 28})
+through 5 Counter({'different': 817})
+through 6 Counter({'different': 4170, 'nonplanar': 127})
+through 7 Counter({'different': 4494, 'nonplanar': 144, 'F': 14})
+through 8 Counter({'different': 6767, 'nonplanar': 154, 'F': 14})
+through 9 Counter({'different': 13411, 'nonplanar': 244, 'F': 14})
+through 10 Counter({'different': 18079, 'nonplanar': 257, 'F': 14})
+through 11 Counter({'different': 18079, 'nonplanar': 257, 'F': 14})
+inconclusive marked graph tests []
+Counter({'graph': 256, 'Jones': 82, 'extremal': 4, 'width': 4})
+(8, 'Y', '1', 'yes') 3
+(9, 'Y', '1', 'yes') 8
+(10, 'Y', '1', 'yes') 42
+(11, '', '[1,2]', 'no') 1
+(11, 'N', '2', 'no') 1
+(11, 'Y', '1', 'yes') 183
+(12, '', '1', 'yes') 846
+(12, '', '2', 'no') 11
+(12, '', '[1,2]', 'no') 22
+(12, '', '[1,2]', 'yes') 2
+(12, 'Y', '1', 'yes') 7
+(13, '', '', 'no') 311
+(13, '', '', 'yes') 4799
+Totals Counter({'yes': 5890, 'no': 346})
+Jablan positives ['12n_370', '12n_488']
+end 71 5918
