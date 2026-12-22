@@ -9,7 +9,7 @@ Consider any finite list of independent rewards, each equal to a known nonnegati
  \lim_{k\to\infty}\sqrt{k}\,(\rho_k^{-1}-1)
  =\lim_{k\to\infty}\sqrt{k}\,(1-\rho_k)
  = c_*:=\sup_{0\le\tau\le 1,\ \mathbb E\tau>0}
- \frac{\mathbb E[W_1^+\,\mathbf{1}_{\{\tau=1\}}]}{\mathbb E\tau},        \tag{1}
+ \frac{\mathbb E[W_1^+\,\mathbf{1}_{\{\tau=1\}}]}{\mathbb E\tau},\qquad\text{(1)}
 \]
 where the supremum uses stopping times for the natural Brownian filtration. Sections 2–5 prove the limits. Section 6 also gives the error $O(k^{-1/4}(\log k)^{3/4})$ in either scaled limit and an arbitrary-accuracy algorithm for $c_*$. Sections 7–9 certify $0.648014<c_*<0.648348$. Section 10 gives a second convergent algorithm based on simple random walks.
 
@@ -31,11 +31,11 @@ Write $S_i$ for the successive arrival times, with $S_0=0$. Starting at $i=1$, s
 \]
 Then
 \[
- \lambda=\max\frac{\mathbb E X}{Q}.                              \tag{2}
+ \lambda=\max\frac{\mathbb E X}{Q}.\qquad\text{(2)}
 \]
 In fact $v_m(0)$ maximizes $\mathbb E(X-\lambda L)$ by conditioning on the first exponential wait and using backward induction. The positive part implements refusal and choosing a maximizing branch is measurable. Subtract $\lambda$ and divide by $Q$. In particular
 \[
- 1\le\mathbb E T\le Q,\qquad m\Pr(A)\le\mathbb E T.                 \tag{3}
+ 1\le\mathbb E T\le Q,\qquad m\Pr(A)\le\mathbb E T.\qquad\text{(3)}
 \]
 It is $T$, including the refusal when present, that is a stopping time for the observations. We use all $m$ random times on the probability space even when only a prefix is observed.
 
@@ -46,7 +46,7 @@ Use $a=\lceil k^{2/3}\rceil$, $b=k^{5/12}$ throughout for sufficiently large $k$
 Outside one negligible event common to every rule, we have
 \[
  \left|d(S_m)-\sum_{i=1}^m g(S_i)-(k-S_m)\right|\le 3b,\qquad
- \sum_{i=1}^{m-2a}g(S_i)\le k e^{-a^2/(3k)}.                    \tag{4}
+ \sum_{i=1}^{m-2a}g(S_i)\le k e^{-a^2/(3k)}.\qquad\text{(4)}
 \]
 For the details, sums of $n$ centered independent copies of a variable with all moments have absolute moments of order $2p$ bounded by $C_p n^p$ for integer $p\ge1$. Expand the power, discard terms with a singleton index by centering, and bound each remaining expectation by the absolute $2p$ moment using Hölder. There are at most $p$ distinct indices. Thus for the exponential waits we may impose $|S_j-j|\le a/2$ at $j=m,m-2a$ off a negligible event by Markov's inequality with arbitrarily large $p$. In particular $S_m\in[k-a,k+a]$, $S_{m-2a}\le k-a$. The exponential moment of a Poisson variable gives $g(k-a)\le \exp(k\log(1-a/k)+a)\le e^{-a^2/(2k)}$ by testing with $\log(k/(k-a))$. This proves the second assertion.
 
@@ -62,7 +62,7 @@ On a Brownian motion $B$ started at zero let
 \[
  H=\inf\{t\ge0:B_t-\min_{0\le s\le t}B_s=1\}.
 \]
-Then $H$ has all moments, $B_H$ has law $1-\operatorname{Exp}(1)$, and $\mathbb E H=1$.
+Then $H$ has all moments, $B_H$ has law $1-\mathrm{Exp}(1)$, and $\mathbb E H=1$.
 
 Indeed a Brownian increment at least one on any unit interval ensures the rise has occurred by that interval's end. Thus $H$ has a geometric tail at integer times. To compute the law of the depth $-\min_{s\le H} B_s$, partition the descent to $-x$ into $n$ equal steps of size $z=x/n<1$ for any $x>0$. From each new descending level, until hitting the next, the moving upper barrier is between $1-z$ and $1$ above that level. The probability of reaching the next level first is between $1-z$ and $1/(1+z)$, by the two fixed-barrier exit probabilities (stop the bounded martingale in the interval). By strong Markov at the level hits the probability of depth at least $x$ is between $(1-z)^n$ and $(1+z)^{-n}$, both tending to $e^{-x}$. Continuity gives the stated law of $B_H$. Optional sampling for $B_t^2-t$ at $H\wedge n$ now gives $\mathbb E H=\mathbb E B_H^2=1$, since the stopped position is bounded in modulus by one plus the final depth.
 
@@ -76,7 +76,7 @@ The time $R_T$ is a Brownian stopping time, since $\{T=i\}$ is known at $R_i$. A
 
 By optional sampling and Cauchy–Schwarz, the numerator in (1) is at most $(\mathbb E W_\tau^2\Pr(\tau=1))^{1/2}\le\mathbb E\tau$. Taking $\tau=1$ also gives $1/\sqrt{2\pi}\le c_*\le1$. By Brownian scaling, for any stopping time $\sigma\le h$,
 \[
- \mathbb E[B_h^+\mathbf{1}_{\{\sigma=h\}}]\le c_*\mathbb E\sigma/\sqrt h.     \tag{5}
+ \mathbb E[B_h^+\mathbf{1}_{\{\sigma=h\}}]\le c_*\mathbb E\sigma/\sqrt h.\qquad\text{(5)}
 \]
 
 Take the deterministic horizon $h=m-a$ and $\sigma=R_T\wedge h$. Outside a negligible event $|R_m-m|\le a/2$ by the moment estimate of §2. We may also require
@@ -90,7 +90,7 @@ by the Brownian reflection bound $4\Pr(B_{2a}>b)$ and the Gaussian tail. Thus on
 The bound is uniform. Dividing by $Q$ and multiplying by $\sqrt k$, (3) gives
 \[
  \sqrt k\,(\rho_k^{-1}-1)
- \le c_* \sqrt{k/h}+\frac{(1+4b)\sqrt k}{m}+O(k^{-3/2}).         \tag{6}
+ \le c_* \sqrt{k/h}+\frac{(1+4b)\sqrt k}{m}+O(k^{-3/2}).\qquad\text{(6)}
 \]
 This also covers rules of bounded expected length. In particular the limsup is at most $c_*$.
 
@@ -100,7 +100,7 @@ For any finite deterministic grid $0=t_0<t_1<\cdots<t_n=1$, grid stopping may us
 \[
  V_n(x)=x^+,\qquad
  V_i(x)=\left[\mathbb E V_{i+1}(x+\sqrt{t_{i+1}-t_i}\,Z)
-                    -c(t_{i+1}-t_i)\right]^+,\qquad Z\sim N(0,1).      \tag{7}
+                    -c(t_{i+1}-t_i)\right]^+,\qquad Z\sim N(0,1).\qquad\text{(7)}
 \]
 This follows by backward conditioning, since each next increment is independent of the entire past. The functions are increasing in the weak sense, convex and 1-Lipschitz by induction. Choose to continue exactly on strict positivity of the expression before the positive part. This is an upper interval, possibly empty or full. At positive decision times its boundary has probability zero by the Gaussian density.
 
@@ -126,7 +126,7 @@ Write $V(c)$ for the supremum in continuous time of expected terminal reward min
 \]
 Then
 \[
-                    c_*\le c/\sqrt{1-r}+z.                       \tag{8}
+                    c_*\le c/\sqrt{1-r}+z.\qquad\text{(8)}
 \]
 
 **Proof.** Work with payoff $(W_1-z)^+$ on completion and rate $c'=c/\sqrt{1-r}$. Fix any rule $\tau$ and let $\eta$ be the first hit of $z$ by $W$ capped at $r$. At $\eta$, the shifted position $W_\eta-z$ is nonpositive, and the remaining horizon $s=1-\eta$ is in $[1-r,1]$. Conditional on the past the optimal further net expectation is at most
@@ -176,11 +176,11 @@ Indeed the leftover additive error before scaling is $O(\lambda\log k+k^{-4})$, 
 
 The following algorithm has an a priori error bound independent of the faster certification below. Take $n$ an even square at least 100. On the uniform grid of $n$ steps let $G(c)$ be the initial value $V_0(0)$ in (7). Rounding up as in §5 gives
 \[
-                      G(c)\le V(c)\le G(c)+c/n.                  \tag{9}
+                      G(c)\le V(c)\le G(c)+c/n.\qquad\text{(9)}
 \]
 At costs $c=1/4,1/4+1/n,\ldots,1$, enclose $G(c)$ in intervals of width at most $1/n$. Take the first $c$ with upper endpoint at most $2/n$. This exists by $V(1)=0$ and is above $1/4$ by waiting to one. At the preceding cost the upper endpoint exceeds $2/n$, so $G$ is positive by the width bound. Apply (8) with $e=3/n$, $r=25/n$, $z=5/\sqrt n$ (the product on the left is $6/25$). Thus
 \[
-       c-1/n<c_*\le c/(1-25/n)+5/\sqrt n.                        \tag{10}
+       c-1/n<c_*\le c/(1-25/n)+5/\sqrt n.\qquad\text{(10)}
 \]
 Both endpoints are rational and the width tends effectively to zero.
 
@@ -198,7 +198,7 @@ Let $G_f$ be the initial Brownian grid value (7) with a deterministic nonnegativ
 * Ordinary fees $f_i=c\Delta_i$ give $G_f\le V(c)$.
 * Delayed fees $f_1=ch$, $f_i=c\Delta_{i-1}$ for $i>1$ give
 \[
-                         V(c)\le G_f+ch .                         \tag{11}
+                         V(c)\le G_f+ch .\qquad\text{(11)}
 \]
 Indeed, rounding up any $\tau>0$ to $t_i$ incurs total fees $c(h+t_{i-1})\le c(h+\tau)$. Terminal reward can only increase. Relative to ordinary fees, only the first step of each block after the initial block changes, costing one quarter as much.
 
@@ -207,7 +207,7 @@ Indeed, rounding up any $\tau>0$ to $t_i$ incurs total fees $c(h+t_{i-1})\le c(h
 Start $Y_0=0$. In block $j$ add an independent $N(0,\sigma_j^2)$ increment at each step, then round the result randomly to its two enclosing nodes on the lattice of spacing $\sigma_j/d$, with probabilities preserving its conditional mean. Take independent fresh randomness. Let $D_f$ be the optimal grid value on this chain with terminal reward $Y_{N_g}^+$, stopping early for zero and paying the step fees up to stopping. The chain in this definition has unlimited range. Put
 \[
  \gamma=1+\frac{1}{6d^2},\qquad
-                G_f\le D_f\le\gamma G_{f/\gamma}+2M\cdot10^{-20}.  \tag{12}
+                G_f\le D_f\le\gamma G_{f/\gamma}+2M\cdot10^{-20}.\qquad\text{(12)}
 \]
 For the first inequality, Jensen on the exact Brownian next value, convex by (7), and backward induction suffice.
 
@@ -242,7 +242,7 @@ Replace the transition weights by lower bounds with finite support. Suppose thei
 Finally use units $1/U$, $U=2^{59}$. Round the terminal values down, the step fees up, and each weighted sum down, always taking the positive part after subtracting the fee. Write $L_f$ for the resulting initial value in real units. Each further error propagates with factor at most one since the rows have mass at most one. Therefore
 \[
  0\le D_f-L_f\le E_g:=
-   \sqrt{2N_g 2^{-119}}+13N_g\eta+(2N_g+1)/U.                   \tag{13}
+   \sqrt{2N_g 2^{-119}}+13N_g\eta+(2N_g+1)/U.\qquad\text{(13)}
 \]
 
 These estimates separate the two certification tests.
@@ -320,7 +320,7 @@ For $0<t\le1/2$,
  \mathbb E e^{tD}\le1/\cos(\sqrt{2t})\le(1-t)^{-1},\qquad
  \mathbb E e^{-tD}\le1/\cosh(\sqrt{2t})\le(1+t)^{-1}.
 \]
-Indeed $e^{tu}\cos(\sqrt{2t}B_u)$ and $e^{-tu}\cosh(\sqrt{2t}B_u)$ are martingales by the normal increment formulas. Stop at $D$ capped at an integer, where both are nonnegative, and use Fatou. Consequently $\log\mathbb E e^{\pm t(D-1)}\le t^2$ by the log series, so $\operatorname{Var}D\le2$. Set $m=\lceil\sqrt n\rceil$, $b=\lceil\sqrt{4\lceil\log_2 n\rceil}\rceil$, $a=2bm$, and suppose $2a\le n$ and $n\ge1024$. Testing at $t=a/(2n)$ gives
+Indeed $e^{tu}\cos(\sqrt{2t}B_u)$ and $e^{-tu}\cosh(\sqrt{2t}B_u)$ are martingales by the normal increment formulas. Stop at $D$ capped at an integer, where both are nonnegative, and use Fatou. Consequently $\log\mathbb E e^{\pm t(D-1)}\le t^2$ by the log series, so $\mathrm{Var}\,D\le2$. Set $m=\lceil\sqrt n\rceil$, $b=\lceil\sqrt{4\lceil\log_2 n\rceil}\rceil$, $a=2bm$, and suppose $2a\le n$ and $n\ge1024$. Testing at $t=a/(2n)$ gives
 \[
            \Pr(\pm(R_n-n)\ge a)\le e^{-a^2/(4n)}\le n^{-4}
 \]
@@ -328,7 +328,7 @@ on each side. Given $0\le l\le w_n\le u\le1$ with $u\ge1/4$, we claim
 \[
  \frac{l(1-n^{-4})}{1+(a+2m)/n}
  \le c_* \le
- \frac{u(1+2a/(n-a))}{1-16/n}+\frac4{\sqrt n}.                     \tag{14}
+ \frac{u(1+2a/(n-a))}{1-16/n}+\frac4{\sqrt n}.\qquad\text{(14)}
 \]
 
 For the lower bound use the walk optimizer, quitting at $R_T$ if $T<n$ and continuing to horizon $h=n+a$ if $T=n$, always capping at $h$. On $T=n,R_n\le h$, conditional Jensen at $R_n$ gives at least $X_n^+$ in conditional expected reward. Independence of signs and durations therefore preserves at least $1-n^{-4}$ of the expected walk reward. The expected time is at most

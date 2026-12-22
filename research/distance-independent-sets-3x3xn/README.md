@@ -29,7 +29,7 @@ a_n=P_n-\sum_{j=1}^{\deg Q}Q_j a_{n-j}\quad(n\ge1).
 
 The last column uses only counts of positive length (equivalently $a_0=0$, as in the paper). If one sets $a_0=1$ for the empty grid, the recurrence for $\ell=6$ and for every $\ell\ge7$ also holds one step earlier.
 
-The six smaller pairs are printed in the proof's coefficient appendix. For larger distances let $m=\ell-3$, $S_j=1+x+\cdots+x^{j-1}$, $t=x^m S_m$, $u=(S_m,S_{m+1},S_{m+2})^T$, $W=\operatorname{diag}(4,4,1)$, and
+The six smaller pairs are printed in the proof's coefficient appendix. For larger distances let $m=\ell-3$, $S_j=1+x+\cdots+x^{j-1}$, $t=x^m S_m$, $u=(S_m,S_{m+1},S_{m+2})^T$, $W=\mathrm{diag}(4,4,1)$, and
 ```math
 A=\begin{pmatrix}
 (1+x^2)^2&2x(1+x^2)&x^2\\
@@ -39,7 +39,7 @@ A=\begin{pmatrix}
 ```
 Then
 ```math
-Q=\det(I-tA),\qquad P=xu^TW\operatorname{adj}(I-tA)u.
+Q=\det(I-tA),\qquad P=xu^TW\mathrm{adj}(I-tA)u.
 ```
 Only the corner, edge midpoint and center types are needed. The proof shows why consecutive gaps and the two ends suffice, and rules out cancellations for every $\ell\ge7$. It also gives two uniform finite-state recurrences valid at all distances. For any fixed nonempty finite connected cross-section the minimum order is eventually affine in the distance up to a periodic correction. The threshold 7 and the orders in the table are proved here for the 3 × 3 section only. The general theorem gives neither a slope nor a starting distance for other sections.
 

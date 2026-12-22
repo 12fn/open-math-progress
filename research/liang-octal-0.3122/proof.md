@@ -30,7 +30,7 @@ $$
 Let $U(t)$ consist of all tuples obtained by one replacement. Slots never split and the family is closed under moves. Discarding zeros and forgetting order takes these moves onto exactly the multiset options, since each legal move on a heap can be performed in any slot holding that heap. Duplicate options have no effect. Thus with $1$ for P and $0$ for N the outcome function $L$ satisfies
 
 $$
-L(t)=[a+b+x+y>0]\ \land\ \bigwedge_{u\in U(t)}\neg L(u). \tag{1}
+L(t)=[a+b+x+y>0]\ \land\ \bigwedge_{u\in U(t)}\neg L(u).\qquad\text{(1)}
 $$
 
 In particular the empty position has value $0$. Every nonempty position has a move, and every move strictly decreases the total, so (1) defines the game uniquely.
@@ -45,11 +45,11 @@ F_k(n)=
 \end{cases}
 $$
 
-In particular $F_k(n+7)=F_k(n)$ whenever $n\ge k$. Put $m=\min(x,y)$ and $d=|x-y|$. For a nonnegative integer $M$, write $\operatorname{bit}_i M=\lfloor M/2^i\rfloor\bmod 2$. Define a **candidate** on the whole family by
+In particular $F_k(n+7)=F_k(n)$ whenever $n\ge k$. Put $m=\min(x,y)$ and $d=|x-y|$. For a nonnegative integer $M$, write $\mathrm{bit}_i M=\lfloor M/2^i\rfloor\bmod 2$. Define a **candidate** on the whole family by
 
 $$
-C(a,b,x,y)=\operatorname{bit}_{13 F_{13}(m)+F_6(d)} M_{3a+b}.
-\tag{2}
+C(a,b,x,y)=\mathrm{bit}_{13 F_{13}(m)+F_6(d)} M_{3a+b}.
+\qquad\text{(2)}
 $$
 
 The index ranges from 0 to 259. The masks $M_0,\ldots,M_8$ below are hexadecimal, most significant digit first. Their derivation is immaterial to verification.

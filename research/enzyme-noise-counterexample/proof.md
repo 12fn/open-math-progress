@@ -4,7 +4,7 @@
 
 The [quoted conjecture](README.md#the-conjecture) is from Moffitt and Bustamante, [*FEBS Journal* 281 (2014), p. 508, after Fig. 4](https://febs.onlinelibrary.wiley.com/doi/full/10.1111/febs.12545). The equations are on pp. 507–508. We test the implication for a fixed choice of kinetic rates as concentration varies.
 
-Write $`x>0`$ for the substrate concentration, $`T`$ for a time between successive product releases, and $`r=\operatorname{Var}(T)/(\mathbb ET)^2`$. With $`z=x/K_M`$, the mean in Eq. 22 and the form in Eq. 23 (equivalently the reciprocal of Eq. 24) are
+Write $`x>0`$ for the substrate concentration, $`T`$ for a time between successive product releases, and $`r=\mathrm{Var}(T)/(\mathbb ET)^2`$. With $`z=x/K_M`$, the mean in Eq. 22 and the form in Eq. 23 (equivalently the reciprocal of Eq. 24) are
 
 ```math
 \mathbb ET=\frac{1+1/z}{k_{\rm cat}},\qquad
@@ -31,7 +31,7 @@ We start in $`A`$ immediately after product release. A free return from $`B`$ to
 
 ## 2. Conditioning on capture
 
-Allow rates $`a>0`$ for $`A\to B`$ and $`b>0`$ for $`B\to A`$. Set $`s=a+b`$. Let $`C_t`$ be the two-state free chain started at $`A`$. Independently draw $`H\sim\operatorname{Exp}(x)`$, with $`x`$ the rate. Run $`C`$ until $`H`$ and use $`J=C_H`$ to choose the pathway. This construction realizes the free part of the graph. At each entry into a free state, conditional on survival, the residual capture clock has rate $`x`$ and is independent of the future switching clocks. Ties have probability zero. Capture occurs almost surely.
+Allow rates $`a>0`$ for $`A\to B`$ and $`b>0`$ for $`B\to A`$. Set $`s=a+b`$. Let $`C_t`$ be the two-state free chain started at $`A`$. Independently draw $`H\sim\mathrm{Exp}(x)`$, with $`x`$ the rate. Run $`C`$ until $`H`$ and use $`J=C_H`$ to choose the pathway. This construction realizes the free part of the graph. At each entry into a free state, conditional on survival, the residual capture clock has rate $`x`$ and is independent of the future switching clocks. Ties have probability zero. Capture occurs almost surely.
 
 With $`p(t)=\Pr(C_t=B)`$, the two flow rates give $`p'=a(1-p)-bp`$ and $`p(0)=0`$. Consequently
 ```math
@@ -43,21 +43,21 @@ The conditional formula is a version obtained by integrating the independent pat
 Let $`Y`$ be the post-capture duration. Given the branch, use fresh clocks independent of the earlier history. Suppose both branch means are one and their finite variances are $`v`$ (from $`A`$) and $`w`$ (from $`B`$), with laws independent of $`x`$ given the branch. Then
 ```math
  \mathbb E[Y\mid H,J]=1,\qquad
- \operatorname{Var}(Y\mid H,J)=v+(w-v)\mathbf1_{\{J=B\}}.
+ \mathrm{Var}(Y\mid H,J)=v+(w-v)\mathbf1_{\{J=B\}}.
 ```
-In particular $`\operatorname{Cov}(H,Y)=0`$, although when $`v\ne w`$ the conditional second moment $`1+v+(w-v)p(t)`$ depends on $`t`$. Applying total expectation and total variance to $`T=H+Y`$ given $`(H,J)`$ yields
+In particular $`\mathrm{Cov}(H,Y)=0`$, although when $`v\ne w`$ the conditional second moment $`1+v+(w-v)p(t)`$ depends on $`t`$. Applying total expectation and total variance to $`T=H+Y`$ given $`(H,J)`$ yields
 ```math
  \mathbb ET=1+\frac1x,\qquad
- \operatorname{Var}(T)=\frac1{x^2}+v+\frac{a(w-v)}{x+s}. \tag{1}
+ \mathrm{Var}(T)=\frac1{x^2}+v+\frac{a(w-v)}{x+s}.\qquad\text{(1)}
 ```
 The coefficient of $`1/x`$ and the constant term in the mean force $`K_M=k_{\rm cat}=1`$. Hence
 ```math
- F(x)=(1+x)^2r(x)=x^2\operatorname{Var}(T)
-     =1+v x^2+a(w-v)\frac{x^2}{x+s}. \tag{2}
+ F(x)=(1+x)^2r(x)=x^2\mathrm{Var}(T)
+     =1+v x^2+a(w-v)\frac{x^2}{x+s}.\qquad\text{(2)}
 ```
 Since $`x^2/(x+s)=x-s+s^2/(x+s)`$,
 ```math
- F'''(x)=\frac{6a(v-w)s^2}{(x+s)^4}. \tag{3}
+ F'''(x)=\frac{6a(v-w)s^2}{(x+s)^4}.\qquad\text{(3)}
 ```
 For any positive switching rates the quadratic condition holds exactly when $`v=w`$. Either sign of the departure is possible by exchanging the downstream paths. These variances can be varied within finite Markov chains, for instance by using $`k`$ independent successive rate-$`k`$ exponentials, whose means sum to one and whose variances sum to $`1/k`$ for every positive integer $`k`$.
 

@@ -114,7 +114,7 @@ L_T=\{x\in\mathbb C^D:\langle a_j,x\rangle=0\text{ for every }j\notin T\}.
 ```
 A necessary condition is
 ```math
-a_r\in\sum_T L_T. \tag{1}
+a_r\in\sum_T L_T.\qquad\text{(1)}
 ```
 Indeed $`a_r=\sum_t E_t a_r`$. Terms with $`r`$ inactive vanish. For every other term extend the active set to a maximal allowed $`T`$. If $`j\notin T`$, then $`\langle a_j,E_t a_r\rangle=\langle E_t a_j,a_r\rangle=0`$. Grouping terms proves (1).
 
@@ -123,7 +123,7 @@ Indeed $`a_r=\sum_t E_t a_r`$. Terms with $`r`$ inactive vanish. For every other
 [direction.json](direction.json) gives, for each of the 63 smaller senders, a one-based $`r`$ and an integer vector $`v`$ in lexicographic computational order. The checked properties are
 ```math
 \langle a_r,v\rangle\ne0,\qquad
-v\in\operatorname{span}\{a_j:j\notin T\}
+v\in\mathrm{span}\,\{a_j:j\notin T\}
 \quad\text{for every allowed }T .
 ```
 These put $`v`$ perpendicular to the right-hand side of (1), a contradiction. The checker enumerates all subsets of labels receiver-orthogonal to $`r`$, adjoins $`r`$, and keeps precisely those with pairwise orthogonality. It tests membership by orthogonalizing the excluded vectors over the integers. Each step on $`x`$ with nonzero orthogonal direction $`u`$ uses
@@ -135,7 +135,7 @@ In (1) write one variable $`x_T`$ of length $`D`$ per maximal allowed set. Form 
 ```math
 \sum_T x_T+\lambda a_r=0,\qquad
 a_j^*x_T=0\quad(j\notin T).
-\tag{2}
+\qquad\text{(2)}
 ```
 The columns include the column of $`\lambda`$. Full column rank excludes (1) since a solution to (1) gives a solution of (2) with $`\lambda=-1`$.
 
@@ -161,7 +161,7 @@ Consider four distinct labels $`a,b,c,d`$ such that $`B_{ad}`$ and $`B_{bc}`$ ar
 Indeed $`2(p_a+p_d)(p_b+p_c)\le(p_a+p_d)^2+(p_b+p_c)^2`$, and the two within-pair products vanish. Summing gives the necessary inequality
 ```math
 2(|A_{ab}|+|A_{ac}|+|A_{bd}|+|A_{cd}|)
-\le A_{aa}+A_{bb}+A_{cc}+A_{dd}. \tag{3}
+\le A_{aa}+A_{bb}+A_{cc}+A_{dd}.\qquad\text{(3)}
 ```
 
 | Sender | Receiver | Ordered labels $`(a,b,c,d)`$ |

@@ -13,7 +13,7 @@ The interpretation is [Nguyen et al. v1](https://arxiv.org/pdf/2503.13747), (2.1
 
 ## Growth.reversal
 
-* `characteristic k z` is the characteristic determinant of the growth matrix, $\det(zI-(L+\operatorname{diag}(5,4,1,1)+kE))$. Column zero of E is $(-1,1,0,0)^T$. Other columns vanish. Thus 0 feeds 1, the local rates decrease, and the two downstream rates agree. `expand` proves the polynomial identity for all complex k and z.
+* `characteristic k z` is the characteristic determinant of the growth matrix, $\det(zI-(L+\mathrm{diag}(5,4,1,1)+kE))$. Column zero of E is $(-1,1,0,0)^T$. Other columns vanish. Thus 0 feeds 1, the local rates decrease, and the two downstream rates agree. `expand` proves the polynomial identity for all complex k and z.
 * `Bound k t` says t is the greatest real part among **complex** determinant roots, using the standard characteristic determinant definition of an eigenvalue. `bracket` finds four real roots by continuity. `exhaust` uses successive divided differences to prove that every complex root equals one of them. This avoids assuming reality of the spectrum after the directed change.
 * The theorem gives the strict comparison between k=0 and k=1. Its rational brackets are slightly wider than those used for Sturm verification.
 

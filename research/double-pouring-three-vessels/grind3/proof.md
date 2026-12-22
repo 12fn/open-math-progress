@@ -88,7 +88,7 @@ where $0\le m<T$, $0\le\theta\le1$ and
 $$
  W=\sum_{i=0}^{j-1}2^i X_i,\qquad
  X_i=2^{k-r_i}\left(\left\lfloor m/2^{k-r_i}\right\rfloor+\epsilon_i\right).
- \tag{1}
+\qquad\text{(1)}
 $$
 Here $r_i$ counts other-pair steps before doubling number $i$,
 numbered from zero. At an other-pair step $y$ becomes $2y$
@@ -112,7 +112,7 @@ by twice itself minus another, at most doubling the width.
 If the projected endpoints on the first axis in units $2^{-s-1}$
 are $i\le i'$, we need
 $$
- i\nu T2^{l-s}\le 2a\le i'\nu T2^{l-s}.                    \tag{2}
+ i\nu T2^{l-s}\le 2a\le i'\nu T2^{l-s}.\qquad\text{(2)}
 $$
 When $k\ge11$, this forces $i=0$. The pulled-back segment satisfies
 $0\le y\le x$ throughout, so its endpoint at $x=0$ is the origin
@@ -120,11 +120,11 @@ and $w=0$.
 
 For a line put $R\equiv Tr_0-m\pmod a$, $0\le R<a$. Necessarily
 $$
- T\theta=(T\gamma-m-w/v)\nu HT/a +m+u/v,                    \tag{3}
+ T\theta=(T\gamma-m-w/v)\nu HT/a +m+u/v,\qquad\text{(3)}
 $$
 $$
  a\mid w-vR,\quad z=(w-vR)/a,\quad
- zTH(n/U)\equiv u\pmod h,\qquad h=\operatorname{odd}(v).     \tag{4}
+ zTH(n/U)\equiv u\pmod h,\qquad h=\mathrm{odd}(v).\qquad\text{(4)}
 $$
 Indeed $y\equiv Rn\pmod a$ and $(w-vR)n-uaJ$ is divisible by
 $av$. Divide by $a$, multiply by $TH$, and cancel $U$ modulo $h$.
@@ -144,7 +144,7 @@ for an other-pair tie. For $x=y$ or a reversal write $m'=m$,
 $\rho=-y/x\in[-1,0]$. In either case
 $$
  D=T\gamma-m',\quad |D|\le2a/(5H),\qquad
- T\theta=D\nu HT/a+m'+\rho.                                 \tag{5}
+ T\theta=D\nu HT/a+m'+\rho.\qquad\text{(5)}
 $$
 The reduced denominator of $\gamma$ has an odd factor greater than
 1 by $a\nmid FC$, valid for both labels. Thus $|D|\ge1/(2d)$.
@@ -162,7 +162,7 @@ Some $i\le z_2$ then has $i+k-r_i\le z_2$. By nesting, every
 $X_i$ from index $z_2$ onwards belongs to $[L,L+2^{z_2}]$, where
 $L=2^{z_2}\lfloor m/2^{z_2}\rfloor$. Consequently
 $$
- L-T2^{z_2}/J\le T\theta\le L+2^{z_2}+T2^{z_2}/J.              \tag{6}
+ L-T2^{z_2}/J\le T\theta\le L+2^{z_2}+T2^{z_2}/J.\qquad\text{(6)}
 $$
 
 **Large $j,k$.** Suppose $k\ge43$. Now $aD=C2^{k-p}-am'$
@@ -181,7 +181,7 @@ the slope has a long doubling period. Suppose $k\ge43$, $j<100$.
 Then $k=M-j-l>2^{82}-138$. By (1) and (5),
 $$
  W/T = (b_0-F\gamma-5JH m')/a+Jm'/T+J\rho/T+FD/(aT).
- \tag{7}
+\qquad\text{(7)}
 $$
 In the list of at most 99 ranks $r_i$ there is a gap
 $(R_*,R_*+200]$, choosing among the 100 disjoint such intervals
@@ -541,7 +541,7 @@ For $Y\le x$ we have, for $m'=m$ or $m+1$ respectively,
 $$
        T\theta=(Tc-m')\nu HT/a+m'+\rho,
 \qquad \rho=-y/x\ \text{or}\ z/x .
-\tag{8}
+\qquad\text{(8)}
 $$
 In particular $|Tc-m'|H\le 2.5a/5$, since
 $|\theta|\le1$, $0\le m'\le T$, $\theta\ge-1/(2J)$ and $|\rho|\le1$.
@@ -556,7 +556,7 @@ By (2), $k=8$ would force a zero lower projection endpoint,
 hence $w=0$. Otherwise normalization as in §1 gives
 $$
  k=11+v_2(w)-v_2(v),\qquad
- 2048w\equiv\pm vTr\pmod{512\cdot 2^{v_2(v)}}.                \tag{9}
+ 2048w\equiv\pm vTr\pmod{512\cdot 2^{v_2(v)}}.\qquad\text{(9)}
 $$
 Indeed $|w|,v\le2^{15}$, so $ux$ is divisible by a strictly higher
 power of 2 than $vY$. For the congruence use $Y\equiv\pm Tb\pmod{512}$
@@ -617,7 +617,7 @@ above at lengths at most $l$. In particular its denominator divides
 $2^{l+1}$. Use $|\rho|=1$ for direct ties with $x$. Substitution gives
 $$
  W=tb-2m_2 q+J(m'+\rho),\qquad
- 10W=2th+J(5m_2+10\rho+d t H\nu).                            \tag{10}
+ 10W=2th+J(5m_2+10\rho+d t H\nu).\qquad\text{(10)}
 $$
 In particular $Jm'$ must be integral.
 
@@ -645,7 +645,7 @@ $$
        JE+b_* ,\qquad b_*=(P-1)V-PE.
 $$
 For $P=T$ this is simply $0\le W\le (J-1)T$.
-Let $\sigma=\operatorname{sign}(d)$, $\delta=q-5\cdot2^{M-11}>0$.
+Let $\sigma=\mathrm{sign}(d)$, $\delta=q-5\cdot2^{M-11}>0$.
 Take $\rho_*$ minimizing $\sigma\rho$ in the closure of the allowed
 interval. By (10) we need
 $$
@@ -690,14 +690,14 @@ $|m-Tc|<156$ and $v_2(m_2)=v_2(d)$.
 
 Set $P=\min(13,10+v_2(d))$ and $S=2^{22}$. From (10),
 $$
- W\equiv -2m_2Q+J(m'+\rho)\pmod{2^P}.                       \tag{11}
+ W\equiv -2m_2Q+J(m'+\rho)\pmod{2^P}.\qquad\text{(11)}
 $$
 Here $2^P\mid t$, and changing $Q$ to $q$ adds a multiple of
 $2^{10+v_2(m_2)}$ to the right side. All residues can be evaluated
 at $T_*$. The real equation from (10) is
 $$
  Z\nu=-2S(C+h)+\sum_{i<j}2^i S(10a X_i/T-2C)
-                +S a J(d-10\rho)/T,\qquad Z=S d JH.          \tag{12}
+                +S a J(d-10\rho)/T,\qquad Z=S d JH.\qquad\text{(12)}
 $$
 
 ### 8.1. Ranks and pruning
@@ -1233,11 +1233,11 @@ first run. The logarithm to base two of the number of distinct
 weighted sums on such a block, with weights $1,2,4,\dots$,
 is bounded by
 $$
-        1.826b+0.413 D+o(M),                                      \tag{13}
+        1.826b+0.413 D+o(M),\qquad\text{(13)}
 $$
 uniformly in all parameters. We may also use the bound
 $$
-        2.427 b+0.287 D+O(1).                                  \tag{14}
+        2.427 b+0.287 D+O(1).\qquad\text{(14)}
 $$
 Here are the details of (14). Without the reduction the
 generating function for one increment is bounded coefficientwise
@@ -1376,7 +1376,7 @@ Consequently on any contiguous block of $b$ digits with ranks
 at least $h$, $0\le h\le k$, the logarithm of the number of
 distinct sums is at most
 $$
-  1.826 b +0.413(k-h)-0.114\max(0,f-1-h)+o(M).               \tag{15}
+  1.826 b +0.413(k-h)-0.114\max(0,f-1-h)+o(M).\qquad\text{(15)}
 $$
 Split at the first rank above $f-1$, allowing polynomially many
 split positions. When $h\le f-1$, the first part has total
@@ -1487,8 +1487,8 @@ $$
 Suppose $e\ge12$, $M\ge\max(3e+18,2R)$ and $5<\nu<5.6$.
 If there is no $M$-safe triple, then either $\delta=1$ or
 $$
-  \operatorname{odd}(\delta-1)
-     \le (M+1)^2 a^2\,2^{5R+6}\binom{M}{R}.                 \tag{16}
+  \mathrm{odd}(\delta-1)
+     \le (M+1)^2 a^2\,2^{5R+6}\binom{M}{R}.\qquad\text{(16)}
 $$
 In particular the right side is polynomial in $M$ at each fixed
 valuation. Along any sequence with $e=o(M)$ it is $2^{o(M)}$,
@@ -1522,7 +1522,7 @@ $t=T/a$, with $m',\rho$ as in §6.2. At reversals $w=0$
 and $J\rho,Jm'$ are integral as before. In particular,
 $$
  t b=4q m'+W-J(m'+\rho),\qquad
- T\theta=(Tc_*-m')\nu tH+m'+\rho.                           \tag{17}
+ T\theta=(Tc_*-m')\nu tH+m'+\rho.\qquad\text{(17)}
 $$
 For fixed $k,l$ with $j<R$ there are at most $2^j\binom{k+j}j$
 choices for the nondecreasing ranks and bits $\epsilon_i$ in (1).
@@ -1800,7 +1800,7 @@ $$
  &q=5\cdot2^K+\delta,\qquad 1\le\delta<2^{27R},\\
  &q=(5+d/2^u)2^K+1,\qquad
       1\le u\le25R,\quad 0<d<0.6\cdot 2^u,\quad d\text{ odd}.
- \end{split}                                                  \tag{18}
+ \end{split}\qquad\text{(18)}
 $$
 There is no primality assumption. Thus at each fixed valuation
 the number of exceptions at any given $M$ is bounded by a
@@ -1876,7 +1876,7 @@ $$
 Let $s\ge13R$. Write $h=5b-28q$, so (10) holds without
 the old size restriction on $h$. Since $2^{s+D}\mid t$,
 $$
- 4d\,2^s Q\equiv 10W-(4-J)d-10J\rho\pmod{2^{s+D}}.           \tag{19}
+ 4d\,2^s Q\equiv 10W-(4-J)d-10J\rho\pmod{2^{s+D}}.\qquad\text{(19)}
 $$
 Consider only indices with
 $$
@@ -1923,13 +1923,13 @@ each increment. This leaves a safe triple and proves Theorem 13.
 **Theorem 14.** In the second alternative of (18) we can further
 require, with $L=5\cdot 2^u+d$,
 $$
-       L\le\tfrac65(f+u+8)^2,\qquad 2^u<(f+8)^2.             \tag{20}
+       L\le\tfrac65(f+u+8)^2,\qquad 2^u<(f+8)^2.\qquad\text{(20)}
 $$
 In particular, for $K\ge55R$ the only possible exceptions
 above $5U+2^{e+27R}$ are on at most $O(e^2)$ affine families,
 all with intercept $2^e$. For every exception with $K\ge55R$,
 $$
-                5.6U-n>\frac{U}{5(f+8)^2}.               \tag{21}
+                5.6U-n>\frac{U}{5(f+8)^2}.\qquad\text{(21)}
 $$
 
 Suppose the first alternative fails, and take $L,u$ as in the
@@ -1982,7 +1982,7 @@ and the early digits are. The right side has magnitude below
 $20 J2^b<2^{c_1}$, so it is zero. Dividing by $t$ gives
 $$
  S=10\sum_{i<p}2^i X_i/t
-        =2h+14\cdot 2^p + L d_* 2^{j+l-u}.                   \tag{22}
+        =2h+14\cdot 2^p + L d_* 2^{j+l-u}.\qquad\text{(22)}
 $$
 Since $S$ is ten times a dyadic rational, it is zero
 modulo 5. On the right of (22) use $2h\equiv-56q$,
@@ -1990,7 +1990,7 @@ $d_*\equiv14t$, $L2^{j+l-u}=4(q-1)/t$. This gives
 $14(2^p-4)\equiv0\pmod5$, forcing $p=2$.
 Substitution into (22) now gives the exact equation
 $$
- S'=X_0/t+2X_1/t=b_0-4(q-1)m'/t.                           \tag{23}
+ S'=X_0/t+2X_1/t=b_0-4(q-1)m'/t.\qquad\text{(23)}
 $$
 In particular $S'$ is a multiple of $2^{-u}$ since
 $4(q-1)/t=L2^{j+l-u}$ and $j\ge2$. We have
@@ -2083,13 +2083,13 @@ $$
  \begin{split}
  Z&=tr-D(m+w/v),\\
  p W&=Zq+t(b-rq)+pJ(m+u/v),\\
- T\theta&=(tB-m-w/v)/X+m+u/v.                              \tag{24}
+ T\theta&=(tB-m-w/v)/X+m+u/v.\qquad\text{(24)}
  \end{split}
 $$
 Here $y/n=tB-m(1-X)-T\theta X$. Whenever either other label
 is at most $x$, we can also use
 $$
- T\theta=(tB-m')/X+m'+\rho                                \tag{25}
+ T\theta=(tB-m')/X+m'+\rho\qquad\text{(25)}
 $$
 with $m'=m$ or $m+1$ and $\rho=-y/x$ or the third label
 divided by $x$, as appropriate. Use $m'=m+1/2$, $\rho=0$ for
@@ -2165,7 +2165,7 @@ the reversing label is the second or third. We have
 $Z=tr-Dm'-Dw_*/v$. Since $0\le T\theta$, (25) gives
 $m'\le(tB+X)/(1-X)$. Hence $m'=0$ except possibly in the
 second row at $t=2$ where also $m'=1$ is allowed.
-With $v_o=\operatorname{odd}(v)$, again $v_o Z$ is an integer
+With $v_o=\mathrm{odd}(v)$, again $v_o Z$ is an integer
 divisible by $p$ by (24).
 
 First suppose $Z\ne0$. As in §15.1 let $P=\gcd(T,v_o Z)$.
@@ -2198,7 +2198,7 @@ the same projected length argument as in §15.1 applies.
 
 We have $t\ge1$ and in these cases (24) reads
 $$
-  pW=t b-Dm'q+pJ(m'+\rho),\qquad Z=tr-Dm'.                 \tag{26}
+  pW=t b-Dm'q+pJ(m'+\rho),\qquad Z=tr-Dm'.\qquad\text{(26)}
 $$
 Here $pJ\rho$ and $pJm'$ are integral. For the former use
 divisibility of the two other entries by $a$ and for the latter
@@ -2238,7 +2238,7 @@ $j=K+h-\log_2(tH)>4F+100$, so (24) implies, writing $v_o$
 for the odd part,
 $$
   z=vZ\equiv0\pmod p,\qquad v_o Z\in\mathbb Z,\qquad
-   (z/p)S tH\equiv-Du\pmod{v_o},                            \tag{27}
+   (z/p)S tH\equiv-Du\pmod{v_o},\qquad\text{(27)}
 $$
 where now $S=q/2^K$ by modular division at each odd modulus.
 Indeed multiply (24) by $v$ and reduce modulo $p$, or divide out
@@ -2252,7 +2252,7 @@ $P=2^{45}$ as a numerical upper cutoff in the angular test.
 Write $L=P\lfloor m/P\rfloor$. Test whether
 $$
        m+u/v+(t\beta-m-w/v)\nu tH/p
-       \in [L-2^{-16},L+P+2^{-16}]                         \tag{28}
+       \in [L-2^{-16},L+P+2^{-16}]\qquad\text{(28)}
 $$
 is possible at $5\le\nu\le5+2^{-40}$, checking both extrema by
 integer scaling. For $z\ne0$, $P<T$, we have $v_2(W)=\log_2 P$
@@ -2501,7 +2501,7 @@ Now $12R\le s<27R$, $b_*\le11R$, $Q=(q-p)/2^s$ odd.
 Then $v_2(t)>s+b_*$ and $s-j\ge b_*$. By (26),
 $$
  DA_* 2^s Q\equiv
-  2dpW-p(D-J)A_*-2dpJ\rho\pmod{2^{s+b_*}}.                 \tag{29}
+  2dpW-p(D-J)A_*-2dpJ\rho\pmod{2^{s+b_*}}.\qquad\text{(29)}
 $$
 Keep the indices with $s-j\le g_i=k-r_i<s+b_*$.
 Digits above this window vanish in the congruence. For those
@@ -2586,7 +2586,7 @@ $$
 More precisely for any counterexample sum with $\nu\ge5.5999$,
 writing $E=2^e$ and $D=5.6U-n$, we must have
 $$
-                D\ge 2^{23} E,\qquad D>0.11958\,U/E.         \tag{30}
+                D\ge 2^{23} E,\qquad D>0.11958\,U/E.\qquad\text{(30)}
 $$
 
 Keep the first inequality from Corollary 4. This alone implies
@@ -2680,7 +2680,7 @@ $R=e-2+2\lceil\log_2 e\rceil+30$ and $P_*=\lceil22R/5\rceil$. Any exceptional re
 sum must have
 $$
       q=5\cdot2^K+\delta,\qquad 1\le\delta<2^{R+P_*},
-      \qquad \delta\text{ odd}.                     \tag{31}
+      \qquad \delta\text{ odd}.\qquad\text{(31)}
 $$
 Thus at every fixed valuation the candidates are confined to a
 bounded interval **in integer units** above $5U$. In particular
@@ -2770,7 +2770,7 @@ Let $k\ge e$. All reversal lines have $w_0=0$ in the
 reversing label by (2). We have
 $$
  W=tb-qm'+J(m'+\rho),\qquad
- T\theta=(tB-m')\nu tH+m'+\rho.                              \tag{32}
+ T\theta=(tB-m')\nu tH+m'+\rho.\qquad\text{(32)}
 $$
 Here $J\rho,2H\rho$ are integral as in §15.3, and
 $|tB-m'|\le a/H$. At $j\ge1$ a pair tie is impossible
@@ -2902,7 +2902,7 @@ It remains to consider $p_0=0$ when $s>R$. In this case
 $$
       tb=(q-1)m'+E_*,\qquad
       E_*=\sum_{i<j}2^i(X_i-m')-J\rho,\qquad
-      |E_*|<2^{b_*+j+1}.                                     \tag{33}
+      |E_*|<2^{b_*+j+1}.\qquad\text{(33)}
 $$
 Indeed $|X_i-m'|\le2^{g_i}+1$ and $g_i<b_*$. Set
 $L=(q-1)/2^s$. Since $5\cdot2^K\le q-1<5.6\cdot2^K$ we

@@ -20,7 +20,7 @@ Let \(k\) be the number of internal vertices labeled 1. Then \(a_{10}+a_{11}=2k\
 \]
 The ones are closed under taking ancestors. For \(k=0\) the whole tree is zero and we write \(Z=D(0,0)\). Otherwise the ones contain the root. If \(\ell\) leaves are labeled 1 then there are \(k+\ell-1\) edges of type 11, one entering each nonroot one. Consequently
 \[
- y=k+1-\ell. \tag{1}
+ y=k+1-\ell.\qquad\text{(1)}
 \]
 Conversely, every ancestor-closed choice of ones gives such a labeling.
 

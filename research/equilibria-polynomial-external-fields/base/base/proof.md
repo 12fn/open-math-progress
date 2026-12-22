@@ -12,20 +12,20 @@ Both changes of coordinates are invertible. Let $E$ be the scheme of solutions o
 r_i^2=(z-a_i)(w-b_i),\qquad
 z=\sum_i m_i\frac{z-a_i}{r_i^3},\qquad
 w=\sum_i m_i\frac{w-b_i}{r_i^3}
-\tag{1}
+\qquad\text{(1)}
 ```
 in $\mathbb A^2\times(\mathbb G_m)^n$. This is the specified bilinear distance system after the same invertible linear combination of the two force equations. For a finite solution scheme one may equivalently clear the denominators and saturate by $\prod_i r_i$, as explained in §4. A point consists of the position **and** all the signed distances. Its multiplicity is the dimension of its local algebra over $\mathbb C$ when isolated.
 
 **Theorem.** Suppose
 ```math
 \Delta=\prod_i(m_i a_i b_i)\prod_{i<j}(a_i-a_j)(b_i-b_j)\ne0.
-\tag{2}
+\qquad\text{(2)}
 ```
 Then $E$ is finite and
 ```math
-\boxed{\displaystyle \operatorname{length}(E)=
+\boxed{\displaystyle \mathrm{length}(E)=
 2^{n-2}(9n^2-n+4).}
-\tag{3}
+\qquad\text{(3)}
 ```
 For $n=1$ the factor $2^{-1}$ means $1/2$. The first counts are $6,38,164,576$. Generically all the points are simple.
 
@@ -57,7 +57,7 @@ On $P^\circ$ set $r_i=u_iv_i$. On the distance scheme of (1), every $z-a_i$ and 
 ```math
 f=z-\sum_i\frac{m_i}{u_i v_i^3},\qquad
 g=w-\sum_i\frac{m_i}{u_i^3 v_i}.
-\tag{4}
+\qquad\text{(4)}
 ```
 The pullback of $E$ is cut out by $f,g$. Its coordinate ring is free of rank $2^n$ over that of $E$ by the same construction even if $E$ is nonreduced. Thus a finite length upstairs is divided by exactly $2^n$ downstairs. This division preserves the distinction between different signs of the $r_i$.
 
@@ -71,7 +71,7 @@ F&=Z\prod_i(U_iV_i^3)
 G&=W\prod_i(U_i^3V_i)
 -T^3 S^3\sum_j m_j\prod_{i\ne j}(U_i^3V_i).
 \end{aligned}
-\tag{5}
+\qquad\text{(5)}
 ```
 Empty products are one. In the chart $T=S=1$ these are (4) cleared by $\prod u_i v_i^3$ and $\prod u_i^3v_i$, respectively, both units on $P^\circ$. The two bidegrees in projective coordinates are
 ```math
@@ -103,7 +103,7 @@ A&=1+a_jt^2-t^3\sum_{k\ne j}\frac{m_k}{U_kv_k^3},\\
 G'&=q B-m_j t^3,&
 B&=b_j+q^2-t^3\sum_{k\ne j}\frac{m_k}{U_k^3 v_k}.
 \end{aligned}
-\tag{6}
+\qquad\text{(6)}
 ```
 Now $G'-F'=q(B-q^2 A)$, and the parenthesis has residue $b_j\ne0$. Hence $q$ belongs to the ideal, and so does $t^3$ since $m_j\ne0$. The reverse inclusion is immediate. The ideal $(q,t^3)$ has **length three** with basis $1,t,t^2$ in the quotient. There are $nD^2$ points of this type.
 
@@ -127,14 +127,14 @@ C(i,j)-C(i-1,j)=D\,\chi(B,\mathcal O_B(j)),
 ```
 since the divisor is $D$ disjoint copies of $B$ and the first bundle restricts trivially on each copy. Cutting on $B$ by $S=0$ shows the right side is $D(\chi(B,\mathcal O_B)+Dj)$ for every integer $j$. Cutting by $S=0$ on $P$ gives $C(0,j)=C(0,0)+jD\chi(A,\mathcal O_A)$. These differences use only the section exact sequence for a Cartier divisor and additivity of Euler characteristic. Thus $C(i,j)$ is $D^2ij$ plus an affine linear function. Since $Y$ is finite, $\chi(\mathcal O_Y)$ is its length. Taking the alternating sum gives
 ```math
-\operatorname{length}(Y)
+\mathrm{length}(Y)
 =C(0,0)-C(-h,-k)-C(-l,-d)+C(-h-l,-k-d)
 =D^2(hd+kl).
 ```
 Subtracting the boundary lengths and using the free cover of §1 yields
 ```math
 \begin{aligned}
-2^n\operatorname{length}(E)
+2^n\mathrm{length}(E)
 &=D^2\big((n+2)^2+9n^2-n(n-1)-6n\big)\\
 &=2^{2n-2}(9n^2-n+4).
 \end{aligned}
@@ -175,13 +175,13 @@ This section is an extension. The preceding theorem does not need it. Take disti
 **Proposition.** The signed scheme is finite. Its length is at most
 ```math
 N_n-18\cdot 2^{n-2},
-\tag{7}
+\qquad\text{(7)}
 ```
 with equality for generic positive masses at any such fixed centers. More precisely, for each of the $2D^2$ boundary points over the central index with exactly one factor at infinity, define $e_P$ below. Then
 ```math
-\operatorname{length}(E)=N_n-18\cdot 2^{n-2}
+\mathrm{length}(E)=N_n-18\cdot 2^{n-2}
 -2^{-n}\sum_P e_P.
-\tag{8}
+\qquad\text{(8)}
 ```
 
 First, no irreducible projective curve in the intersection can project nontrivially to $A$. Its image would be all of $A$ by properness and irreducibility, so it would meet the fiber of a branch point $u_i=0$ for any chosen $i\ne j$. Every intersection there has already been shown isolated, including when $S=0$, since $a_i\ne0$. The same reasoning works for $B$. Both projections cannot be constant on a curve. Hence the intersection is still proper. This argument also supplies finiteness in this case without appealing to external finiteness results.

@@ -10,7 +10,7 @@ Write $N$ for the number of crossings and $s_A,s_B$ for the numbers of circuits 
 ```math
 g(D)=(2+N-s_A-s_B)/2.
 ```
-The minimum $g_T$ is zero exactly for alternating knots. Indeed the link has an alternating projection on its Turaev surface, and a closed genus-zero surface in the three-sphere is a standard sphere. Conversely an alternating projection has the checkerboard regions for the two sets of caps. A crossing change exchanges the smoothings there, changing each circuit count by one in absolute value. Hence $g_T\leq\operatorname{dalt}$, the minimum number of changes needed to make a **diagram** alternating, minimized over diagrams. On a nonalternating knot, almost alternating means exactly $\operatorname{dalt}=1$. We do not compute the alternation number, which allows isotopy after the changes.
+The minimum $g_T$ is zero exactly for alternating knots. Indeed the link has an alternating projection on its Turaev surface, and a closed genus-zero surface in the three-sphere is a standard sphere. Conversely an alternating projection has the checkerboard regions for the two sets of caps. A crossing change exchanges the smoothings there, changing each circuit count by one in absolute value. Hence $g_T\leq\mathrm{dalt}\,$, the minimum number of changes needed to make a **diagram** alternating, minimized over diagrams. On a nonalternating knot, almost alternating means exactly $\mathrm{dalt}\,=1$. We do not compute the alternation number, which allows isotopy after the changes.
 
 An additional nonalternation check takes the input PD with $n$ crossings. The two state counts sum to at most $n$ in every row. In the Kauffman bracket the greatest possible degree is $n+2s_A-2$ and the least is $-n-2s_B+2$, by switching one smoothing at a time. The Jones span in $t=A^{-4}$ is thus at most $n-1$. The alternating span theorem of Kauffman, Murasugi and Thistlethwaite gives span equal to crossing number for alternating knots. This contradicts the input crossing number if the knot is alternating.
 
@@ -164,7 +164,7 @@ Here $P$ starts with $-t$ and $|c_0|=1$.
 
 **Opposite end.** Let $b$ be the number of common neighbors of 0 and 1 in the simple support. If $b\ne1$ then
 ```math
-m=\operatorname{span}_t J+2.
+m=\mathrm{span}_t J+2.
 ```
 In fact repeat the expansion after mirroring and exchanging colors. Now ordinary cuts have size at least two, also for separating cuts, since the original black mark has no parallel. Thus $d\ge k$. Together contributes nothing to the constant of $R+1$, and separated equality now gives rank two spanning the mark in the opposite dual. These sets are nonempty choices on both edges of a length-two path, by absence of mark parallels. Each path contributes $+1$, so the opposite constant of $R$ is $-1+b$. If nonzero, both actual Jones ends lie exactly one step inward from their all-A and all-B estimates. The two raw least exponents (one for the mirror) sum to $(v+(N+2-v)-3N)/2=1-N$ by Euler's formula. The span is therefore $N-3$. This is also consistent with the end formulas of [Lowrance–Spyropoulos, Theorem 3.1](https://nyjm.albany.edu/j/2017/23-71v.pdf). We impose **no** such bound when $b=1$.
 
@@ -177,7 +177,7 @@ There are at least $L$ independent binary cut vectors of the specified types in 
 
 ## 6. Exhausting the simple supports
 
-The following gives the completeness argument for `supportcheck.cpp`. For each forced $v$ let the goal be the minimum $L$ among its targets and the limit be the maximum of $\operatorname{span}_t J+2$. Bounds using these extrema relax each individual test.
+The following gives the completeness argument for `supportcheck.cpp`. For each forced $v$ let the goal be the minimum $L$ among its targets and the limit be the maximum of $\mathrm{span}_t J+2$. Bounds using these extrema relax each individual test.
 
 1. Delete the two terminals. Generate simple graphs on the remaining $v-2$ vertices inductively by adjoining a vertex with every subset of the preceding vertices as neighbors. The planar simple graph edge bound $3n-6$ for $n\ge3$ applies also to every intermediate induced graph. At any deduplication the stored integer is the actual edge set in some vertex order, so equality can only identify isomorphic graphs. The labeling routine selects vertices by degree and adjacency to the ordered prefix and tries ties. It treats the unordered marked pair first when present. Completeness needs only that the displayed labeling is a permutation. Extending any representative by all subsets covers every extension up to isomorphism.
 2. Reinsert the terminals with their mutual marked edge and every possible pair of nonempty neighbor sets $a,b'$ in the interior, ordered by cardinality by symmetry. Impose simple minimum degree two, the planar edge bound and connectivity after each single vertex deletion (including the terminals). If the common-neighbor count is different from one, the ordinary simple edge count cannot exceed the limit.

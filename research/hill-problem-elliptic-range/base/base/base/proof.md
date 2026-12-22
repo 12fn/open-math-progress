@@ -93,7 +93,7 @@ quotient flow, by a common phase rotation depending on time. Direct
 differentiation gives, with $D_0=\Gamma+3r^2-3x^2-2L$,
 $$
  a'=v,\quad b'=c-2irb,\quad
- v'=-D_0 a+6rx b,\quad c'=-D_0 b+6rx a-2ir c .                 \tag{1}
+ v'=-D_0 a+6rx b,\quad c'=-D_0 b+6rx a-2ir c .\qquad\text{(1)}
 $$
 The lifts of $R_1$ and $Z$ are respectively
 $(u,w)\mapsto(\bar u,-\bar w)$ and
@@ -113,7 +113,7 @@ turns. For $A=\sqrt h\cos\phi$ on this arc,
 $$
  \phi' = D(\phi)=\sqrt{2/h+h^2(\cos^2\phi+\cos^4\phi)},\qquad
  T(h)=\int_0^\pi 2h\cos^2\phi\,d\phi/D(\phi).
-                                                               \tag{2}
+\qquad\text{(2)}
 $$
 These expressions follow by factoring $V^2$ and extend to the turns.
 In particular $T_*=T(h_*)$.
@@ -129,14 +129,14 @@ Work at fixed $g(h)$ with two local sections in the quotient.
   real and set $\Re a=0$. The section derivative is $-\sqrt2$.
   Solve for $\Im a,v$ with diagonal derivatives $\sqrt2,-\sqrt2$
   and cross derivatives zero there. In particular
-  $$ a=i\eta,\qquad \eta=\Im(\bar b c)/v .                    \tag{3} $$
+  $$ a=i\eta,\qquad \eta=\Im(\bar b c)/v .\qquad\text{(3)} $$
 
 Phase adjustment differentiates to a purely imaginary change on the
 real vertical variables and leaves the stated real derivatives unchanged.
 The analytic implicit function theorem gives coordinates
 $X=(\Re b,\Im b,\Re c,\Im c)$ on each section. The solved variables have
 zero first variation in $X$ by $Z$ symmetry. On both sections $Z=-I$.
-With $R=\operatorname{diag}(1,-1,-1,1)$, $R_1$ acts by $R$ at $P$
+With $R=\mathrm{diag}(1,-1,-1,1)$, $R_1$ acts by $R$ at $P$
 and $-R$ at $C$ (an extra phase $-1$ restores the sign of $v$).
 $R_3$ acts by the opposite matrix in each case.
 
@@ -158,7 +158,7 @@ Along the vertical orbit in (1), the transverse variations
 $(B,W)=(\delta b,\delta c)$ satisfy a closed system given by
 $$
  B'=W-2i A^2 B,\qquad
- W'=-(g+3A^4)B+12 A^4\Re B-2i A^2 W .                       \tag{4}
+ W'=-(g+3A^4)B+12 A^4\Re B-2i A^2 W .\qquad\text{(4)}
 $$
 Corrections to event time and phase have no transverse effect at first
 order since the vertical transverse variables vanish identically.
@@ -167,7 +167,7 @@ the real order of $X$. No sign adjustment is needed on this first
 passage. The next passage has derivative $-R F^{-1}R$ by time reversal
 with the two section actions. Put
 $$
- G=R F^{-1}R,\qquad M=-GF,\qquad N=-FG=F M F^{-1}.             \tag{5}
+ G=R F^{-1}R,\qquad M=-GF,\qquad N=-FG=F M F^{-1}.\qquad\text{(5)}
 $$
 Thus $M,N$ are the first return derivatives at $P,C$ respectively.
 Equivalently, $G$ is the transfer along the upward segment starting
@@ -219,7 +219,7 @@ $\sigma$ pair is primitive of order eight and the $\tau$ pair is not an
 eighth root pair. On either symmetry space $E$ with projection $\Pi_E$
 along the other, writing $D_E=S_U|_E$, we have
 $$
- \Pi_E U^2|_E=2D_E^2-I                                         \tag{6}
+ \Pi_E U^2|_E=2D_E^2-I\qquad\text{(6)}
 $$
 by averaging $U^2$ with $U^{-2}=RU^2R$.
 
@@ -521,7 +521,7 @@ in the extended data and parameter with rational coefficients.
 For a step of length $\Delta=1/64$, let $X_0$ be the incoming box.
 For the extended field $f$, the code enlarges a trial box $B_0$ until
 $$
- X_0+[0,\Delta]f(B_0)\subset\operatorname{int} B_0.
+ X_0+[0,\Delta]f(B_0)\subset\mathrm{int}\, B_0.
 $$
 Failure aborts. The integral equation rules out a first exit, and
 boundedness allows continuation throughout the step. For any
@@ -559,7 +559,7 @@ $F=R H_0 R$ and $dF/d\Gamma=-R H_0(dG/d\Gamma)H_0 R$.
 Multiplication by $g'$ gives the derivative for the certificate.
 
 For the plus block $D_+$ of $M$, write $p(x)=x^2-lx+m$ with
-$l=\operatorname{tr}D_+$ and $m=\det D_+$. Signs at
+$l=\mathrm{tr}\,D_+$ and $m=\det D_+$. Signs at
 $.70710,.70711,.90736,.90738$ isolate the two roots and
 $$
  d\sigma/d\Gamma=(\sigma\,dl/d\Gamma-dm/d\Gamma)/(2\sigma-l).

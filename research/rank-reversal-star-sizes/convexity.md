@@ -24,7 +24,7 @@ On all finite digraphs the weights are rank monotone **if and only if**
 
 ```math
 a_i\ge0,\qquad b_i\ge0,\qquad D_i\ge0\quad(i\ge1),
-\qquad D_1>0.                                             \tag{1}
+\qquad D_1>0.\qquad\text{(1)}
 ```
 
 Here $`b_1>0`$ follows from $`D_1>0`$ and $`b_2\ge0`$. On the strongly connected digraphs alone, the same equivalence holds with the condition $`a_i\ge0`$ dropped.

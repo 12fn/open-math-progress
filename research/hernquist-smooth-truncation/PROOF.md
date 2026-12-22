@@ -53,13 +53,13 @@ $`(1-a)\Psi\le w^2\Psi<T`$. Hence $`|v|^2/2\le(\Psi-Q)/a<\Psi`$. For $\lambda\ge
 Scale both tangential velocity components by $\sqrt a$. Integrating in spherical coordinates in the new velocities gives the augmented density
 ```math
 D(P)=a\rho(r)=4\pi\sqrt{2}\int_T^P f(q)\sqrt{P-q}\,dq,
-\qquad P=\Psi(r). \tag{1}
+\qquad P=\Psi(r).\qquad\text{(1)}
 ```
 Below the threshold the preceding full-velocity argument uses $D(T+)=0$. For inversion let $`\mathcal A h(P)=\int_T^P h(q)/\sqrt{P-q}\,dq`$. Two applications give $\mathcal A^2 h=\pi\int_T^P h$ by swapping integrals and using $\int_0^1 du/\sqrt{u(1-u)}=\pi$ via $u=\sin^2\theta$. These operations hold for locally integrable densities including integrability at $T$, forced for nonnegative $f$ by (1) at a larger $P$. Differentiating (1) gives $`D'=2\pi\sqrt{2}\,\mathcal A f`$ almost everywhere, equivalently by integrating this identity first and using Fubini. Apply $\mathcal A$ and differentiate again, expanding $D'(P)=D'(T+)+\int_T^P D''$. This yields the unique solution almost everywhere,
 ```math
 f(Q)=\frac{1}{\sqrt8\,\pi^2}
 \left[\frac{D'(T+)}{\sqrt{Q-T}}+
-\int_T^Q\frac{D''(P)}{\sqrt{Q-P}}\,dP\right]. \tag{2}
+\int_T^Q\frac{D''(P)}{\sqrt{Q-P}}\,dP\right].\qquad\text{(2)}
 ```
 Conversely the double-integral identity recovers (1) since $D(T+)=0$. For a smooth edge $D'(T+)=0$. Indeed $S'$ and its successive derivatives vanish at the endpoints by Gaussian decay in $\ell$ against any fixed power of $1/[y(1-y)]$, and the force at the edge is nonzero. The right side is continuous in the open energy range (use $P=Q-s^2$). A negative value therefore excludes a nonnegative representative even up to changes on null sets.
 
@@ -77,7 +77,7 @@ m(y)=M(Rw)/M_0(R),\qquad g(y)=m(y)/w^2.
 Then $d\Psi/dy=L_0g$. For $0\le y\le z$,
 ```math
 \frac{(1-d)^2}{(1-pd)^2}\le m(y)\le w^2/v^2 .
-\tag{3}
+\qquad\text{(3)}
 ```
 The lower bound uses the intact core, the upper bound the parent. Also $M(r)\ge S(y)M_0(r)$ by monotonicity of the taper inward. Thus $0\le M'(r)/M(r)\le 2/[r(1+r)]$, where this derivative is radial. From now on primes denote $y$ derivatives. With
 ```math
@@ -92,7 +92,7 @@ D=C(d B_1 F_1+\eta B_2 F_2),\qquad
 \begin{array}{lll}
 F_1=yS,& B_1=(1+w)/(wv^3),& b_1=B_1'/B_1=u+3k-j,\\
 F_2=S,& B_2=w/v^3,& b_2=B_2'/B_2=-u+3k.
-\end{array} \tag{4}
+\end{array}\qquad\text{(4)}
 ```
 It suffices to prove both contributions negative at the same $`Q_*`$. This argument needs no monotonicity assumption in $\lambda$.
 
@@ -103,7 +103,7 @@ K=\sqrt{g_z/\bar g},\qquad W=\frac{B}{B_z}\frac{g_z}{g}K.
 All ratios extend smoothly to $y=z$, with $K_z=W_z=1$. Applying $d/dP=(L_0g)^{-1}d/dy$ twice in (2), using $`Q_*-P=L_0x\bar g`$, gives
 ```math
 f(Q_*)=\frac{C}{\sqrt8\,\pi^2(L_0 g_z)^{3/2}}
-\left[d B_{1,z}J_1+\eta B_{2,z}J_2\right], \tag{5}
+\left[d B_{1,z}J_1+\eta B_{2,z}J_2\right],\qquad\text{(5)}
 ```
 ```math
 J=\int_0^z W\big[F''+(2b-h)F'+(b^2+b'-bh)F\big]\frac{dy}{\sqrt{x}}.
@@ -111,14 +111,14 @@ J=\int_0^z W\big[F''+(2b-h)F'+(b^2+b'-bh)F\big]\frac{dy}{\sqrt{x}}.
 The important estimate compares $J$ to two integrals of the fixed taper,
 ```math
 I=\int_0^z F''\frac{dy}{\sqrt{x}},\qquad
-A=\int_0^z F'\frac{dy}{\sqrt{x}}=2\int_0^z F''\sqrt{x}\,dy. \tag{6}
+A=\int_0^z F'\frac{dy}{\sqrt{x}}=2\int_0^z F''\sqrt{x}\,dy.\qquad\text{(6)}
 ```
 The last equality follows by parts since $F'(0)=0$. In $J-I$ integrate the term $(W-1)F''/\sqrt{x}$ by parts. Its boundary term vanishes since $W-1=O(x)$ at $z$. Now $W'/W=b-h+K'/K$ and $K'/K=(g/\bar g-1)/(2x)$. Combining the terms gives
 ```math
 J-I=\int_0^z\left[
 \left(W b+\frac{1-(B/B_z)K^3}{2x}\right)F'
 +W(b^2+b'-bh)F
-\right]\frac{dy}{\sqrt{x}} . \tag{7}
+\right]\frac{dy}{\sqrt{x}} .\qquad\text{(7)}
 ```
 In particular only positive functions $F,F'$ multiply the error coefficients on the open interval.
 
@@ -130,7 +130,7 @@ Here are explicit bounds for (7).
 
 Using $0\le F\le1$, $`\int_0^z dy/\sqrt{x}=2\sqrt z<2`$, we conclude
 ```math
-\boxed{|J-I|\le (63/10)U_* A+(85/2)U_*^2.} \tag{8}
+\boxed{|J-I|\le (63/10)U_* A+(85/2)U_*^2.}\qquad\text{(8)}
 ```
 This estimate controls the entire range of masses and potentials at once, including arbitrarily small positive widths.
 

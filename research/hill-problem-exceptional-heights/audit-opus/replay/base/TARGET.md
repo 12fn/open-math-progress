@@ -10,7 +10,7 @@
 
 Moreover prove that the number of qualifying **height–index pairs** for each $q$ is
 $$
-\varphi(q)\sum_{\text{elliptic arcs in }J}\operatorname{Var}(u)+O_J(q^{2/3}+2^{\omega(q)}),
+\varphi(q)\sum_{\text{elliptic arcs in }J}\mathrm{Var}(u)+O_J(q^{2/3}+2^{\omega(q)}),
 $$
 where $\omega$ counts distinct prime factors. Thus every interval of positive rotation variation supplies every sufficiently large denominator. This allows finitely many slope or tangency exceptions and a denominator-dependent simultaneous-resonance exclusion. It claims neither global continuation nor an exhaustive classification of asymmetric germs.
 

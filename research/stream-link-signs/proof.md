@@ -5,7 +5,7 @@ We use [Nguyen, Tang, Veprauskas, Wu and Zhou, arXiv:2503.13747v1](https://arxiv
 Normalize by the common carrying capacity $K>0$. Thus $x=u/K$, actual biomass is $K M$ with $M=\sum x_i$, and all signs are unchanged. For $Q=L+kE$ put
 ```math
 F(x,k)=Qx+r\circ x\circ(1-x),\qquad
-\rho(k)=s(Q+\operatorname{diag}r),\qquad k\ge0.
+\rho(k)=s(Q+\mathrm{diag}\,r),\qquad k\ge0.
 ```
 Here $s$ is the maximum real part among eigenvalues and $r\ge0$ is nonzero. Write $b=e_j-e_i$. For $i\to j$, $E=b e_i^T$. For $i\leftrightarrow j$, $E=b(e_i-e_j)^T$. In both cases $Ex=b t$, with $t=x_i$ or $x_i-x_j$, respectively.
 
@@ -19,18 +19,18 @@ At a contact coordinate $x_i=cy_i$ the difference $F_i(cy,k)-F_i(x,k)$ is a sum 
 
 At equilibrium put
 ```math
-J=Q-\operatorname{diag}(h),\quad h_i=r_i(2x_i-1),\qquad v=-J^{-T}\mathbf1 .
+J=Q-\mathrm{diag}(h),\quad h_i=r_i(2x_i-1),\qquad v=-J^{-T}\mathbf1 .
 ```
 Since $Jx=-r\circ x^2\le0$ with a strict entry, multiplication by a positive left Perron vector gives $`s(J)<0`$. Thus $`-J^{-1}=\int_0^\infty e^{sJ}\,ds`$ is entrywise positive (shift and use the exponential series). In particular $v>0$. The implicit function theorem and uniqueness give a smooth branch at each finite $k$, with right derivatives at zero. Differentiation gives
 ```math
-x'=-J^{-1}Ex,\qquad M'=v^TEx=t(v_j-v_i). \tag{1}
+x'=-J^{-1}Ex,\qquad M'=v^TEx=t(v_j-v_i).\qquad\text{(1)}
 ```
 
 **Shape of a single-link response.** If $t=0$ anywhere for a symmetric link, that equilibrium solves every member of the family and is constant by uniqueness. Otherwise $t$ never vanishes. A second differentiation gives
 ```math
 Jx''+2Ex'-2r\circ(x')^2=0,\qquad
 \left(\frac{M'}{t^2}\right)'=
--\frac{2}{t^2}\sum_l v_l r_l(x_l')^2\le0 . \tag{2}
+-\frac{2}{t^2}\sum_l v_l r_l(x_l')^2\le0 .\qquad\text{(2)}
 ```
 Indeed $v^TEx'=t'(v_j-v_i)$. For positive rates the inequality is strict since $Jx'=-bt\ne0$. Consequently a negative initial derivative stays negative. For positive rates any interior stationary point of a nonconstant response is a strict maximum and there is at most one.
 
@@ -80,7 +80,7 @@ Call two same-level vertices **twins** if their unmodified neighbor sets coincid
 
 **Level bounds.** With symmetric additions (including $k=0$), put $P_l=(a/d)^{f(l)}$, where $f$ is the level. Detailed balance $Q_{lm}P_m=Q_{ml}P_l$ holds. Thus $(Qx)_l$ is a sum of $Q_{lm}P_m(x_m/P_m-x_l/P_l)$ over $m\ne l$. At a minimum of $x/P$ it is nonnegative. If the minimum is less than $(d/a)^H$, the minimizing coordinate is below one, so the equilibrium equation forces zero growth rate there and equality at every neighbor. Propagating gives a contradiction. The maximum argument is identical with reversed inequalities above 1. Hence
 ```math
-(d/a)^{H-f(l)}\le x_l\le (a/d)^{f(l)}. \tag{3}
+(d/a)^{H-f(l)}\le x_l\le (a/d)^{f(l)}.\qquad\text{(3)}
 ```
 If the lower extreme of $x/P$ is attained at $(d/a)^H$, the same propagation forces $x=P(d/a)^H$ and growth rates supported only at level $H$. Conversely that profile then solves the equation. Equality at the upper extreme works the same way with growth supported only at level zero. In particular, with all rates positive and $H\ge1$, all bottom patches are strict sinks and all top patches strict sources.
 
@@ -132,7 +132,7 @@ First send all growth rates to infinity as $r_l=R_l/\epsilon$ with $R_l>0$ fixed
 ```math
 x_l=1+\epsilon F_l/R_l+o(\epsilon),\qquad
 v_l=\epsilon G_l/R_l+o(\epsilon),\qquad
-F_l=m_l g,\quad G_l=1. \tag{4}
+F_l=m_l g,\quad G_l=1.\qquad\text{(4)}
 ```
 We will also use the variant where one vertex $p$ adjacent to $i$ but not $j$ (relabel if needed) retains a finite rate $s>0$. Write $C_p=\sum_{l\ne p}L_{pl}$, $D_p=-L_{pp}$. Let $y$ be the unique positive root of $C_p-D_p y+s y(1-y)=0$, and put
 ```math
@@ -140,7 +140,7 @@ V=1/[D_p+s(2y-1)]>0.
 ```
 Now (4) holds with
 ```math
-F_i=m_i g+c(y-1),\quad F_j=m_jg,\qquad G_i=1+b_0 V,\quad G_j=1. \tag{5}
+F_i=m_i g+c(y-1),\quad F_j=m_jg,\qquad G_i=1+b_0 V,\quad G_j=1.\qquad\text{(5)}
 ```
 
 To justify both expansions, multiply equilibrium equations at the large-rate sites by $\epsilon$. At zero the solution of interest has ones there, and $y$ at the exceptional site if present. The derivative matrix in these variables is triangular with diagonal $-R_l$ and, if present, $-1/V$ (the negative slope at the positive root, since $D_p+s(2y-1)=C_p/y+sy$). Apply the implicit function theorem and positivity and uniqueness. Differentiation at zero gives $(Lx(0))_l/R_l$ at large-rate sites, as claimed. Likewise multiply the adjoint equations at those sites by $\epsilon$. At zero they force $v_l=0$ there and $v_p=V$ if present, with invertible triangular coefficient matrix. Differentiating gives $(1+L_{pl}V)/R_l$ when $p$ is present and $1/R_l$ otherwise. No limit of singular inverses is assumed.
@@ -157,7 +157,7 @@ The left side is $c[C_p-D_p+s(y-1)^2]$ by the root equation. Since $y-1=(C_p-D_p
 
 Return to the four-patch $L$ of §2, this time with **different** rates $r=(5,4,1,1)$. Add $0\to1$. The string is a single edge, as in G.3–G.6. The upstream level has no other patches, and **all** adjacent patches on the receiving level have equal intrinsic rate. Even if both directions of the original streams count as feeding the level, that set is still $`\{2,3\}`$.
 
-Write $A(k)=L+\operatorname{diag}r+kE$. Expansion in the first column gives
+Write $A(k)=L+\mathrm{diag}\,r+kE$. Expansion in the first column gives
 ```math
 \begin{aligned}
 p_k(z)&=\det\begin{pmatrix}
@@ -178,16 +178,16 @@ In fact $\rho'(k)>0$ at **every** finite $k\ge0$. At the largest old root $z_0$ 
 
 Fix a set $S$ of at least two vertices at a common level. Hold the movement matrix and all intrinsic rates on its complement $T$ fixed. Allow the rates on $S$ to vary freely subject to A1. A string is a directed simple path on any subset of $S$ with at least one edge, each added at the same rate $k$. The result below also works for fixed positive multiples of $k$ on the edges.
 
-Let $W=\operatorname{diag}((d/a)^{f(l)/2})$. The matrix $W L W^{-1}$ is symmetric by detailed balance. In $S,T$ order write
+Let $W=\mathrm{diag}((d/a)^{f(l)/2})$. The matrix $W L W^{-1}$ is symmetric by detailed balance. In $S,T$ order write
 ```math
 W A(k) W^{-1}=
 \begin{pmatrix}
-D+\operatorname{diag}r_S+k E_S & U\\
+D+\mathrm{diag}\,r_S+k E_S & U\\
 U^T & B
 \end{pmatrix},\qquad
 C(z)=D+U(zI-B)^{-1}U^T .
 ```
-Here $A(k)$ denotes the growth matrix for the current problem. $D$ is the diagonal of unmodified movement on $S$, $E_S$ is unchanged by the similarity, and $B$ includes the rates on $T$. For $z>s(B)$ the inverse is entrywise nonnegative by the shifted exponential integral, strictly positive within each connected component of $T$. Every such component touches $S$. At the Perron root $z=\rho(k)$ we indeed have $z>s(B)$, by strict Perron comparison with a proper principal submatrix after a large shift. Eliminating $T$ from the left and right eigenvector equations gives the reduced matrix $C(z)+\operatorname{diag}r_S+kE_S$ at eigenvalue $z$. The graph of the off-diagonal entries of $C(z)$ on $S$ is connected, since paths between consecutive visits to $S$ have their interiors in single components of $T$.
+Here $A(k)$ denotes the growth matrix for the current problem. $D$ is the diagonal of unmodified movement on $S$, $E_S$ is unchanged by the similarity, and $B$ includes the rates on $T$. For $z>s(B)$ the inverse is entrywise nonnegative by the shifted exponential integral, strictly positive within each connected component of $T$. Every such component touches $S$. At the Perron root $z=\rho(k)$ we indeed have $z>s(B)$, by strict Perron comparison with a proper principal submatrix after a large shift. Eliminating $T$ from the left and right eigenvector equations gives the reduced matrix $C(z)+\mathrm{diag}\,r_S+kE_S$ at eigenvalue $z$. The graph of the off-diagonal entries of $C(z)$ on $S$ is connected, since paths between consecutive visits to $S$ have their interiors in single components of $T$.
 
 **Criterion.** The following are equivalent.
 
@@ -199,7 +199,7 @@ The test is equality of all diagonal entries and equality of all off-diagonal en
 
 Let $x,y$ now denote positive right and left eigenvectors of the full transformed matrix. Differentiating the eigenvalue equation and multiplying by $y^T$ yields
 ```math
-\rho'=\frac{\sum_{l\to m} c_l x_l (y_m-y_l)}{y^Tx}, \tag{6}
+\rho'=\frac{\sum_{l\to m} c_l x_l (y_m-y_l)}{y^Tx},\qquad\text{(6)}
 ```
 where the actual edge rate is $kc_l$, with $c_l>0$.
 
@@ -216,7 +216,7 @@ D_m y_m=P,\qquad
 ```
 All displayed coefficients of $y_l$ on the left are positive by the right sides. Working backwards, $D_{l+1}y_{l+1}\le P$ implies $`D_l y_{l+1}<P`$, hence $y_l>y_{l+1}$ and $D_l y_l\le P$. Formula (6) is strictly negative. The last assertion implies the first by taking one edge at zero. This proves the criterion. Its necessity concerns the family including all subpaths, not a single prescribed path in isolation.
 
-**Applications to Table 1.** The table certificate uses one-based labels. Each pair of digits in an edge list denotes an upstream and a downstream endpoint. Each permutation word lists the images of the vertices in order. Preserving the graph, levels and exterior rates preserves the reduction, since the exterior permutation commutes with $B$ and the two permutations together preserve $U$. In G.1 and G.2 choose the three leaves for $S$, and in G.5 and G.6 the two linked leaves. The common parent gives equal rows of $U$ and scalar $D$. For example in the G.1 star $D=-aI$, $B=(r_4-3d)$ and $\beta=ad/(z+3d-r_4)$. Equivalently, for the right eigenvector the hub equation is $(z+3d-r_4)x_4=\sqrt{ad}\sum_{l\in S}x_l$. The backwards comparison proves the sign without differentiating its scalar reduction. For G.3 and G.4 choose the linked pair. In [Figure 5](https://arxiv.org/pdf/2503.13747#page=16) swapping the two arms exchanges that pair, the two intermediates have equal rates by hypothesis, and the remaining hub is fixed. Thus $C(z)$ is invariant under the swap, as required for two vertices. This proves strict decrease for **all six** illustrated growth configurations. In §5's example $D=\operatorname{diag}(-8,-4)$ for $`S=\{0,1\}`$, so even the limit of the reduction at infinity lacks this symmetry. Equal growth downstream alone cannot repair the difference.
+**Applications to Table 1.** The table certificate uses one-based labels. Each pair of digits in an edge list denotes an upstream and a downstream endpoint. Each permutation word lists the images of the vertices in order. Preserving the graph, levels and exterior rates preserves the reduction, since the exterior permutation commutes with $B$ and the two permutations together preserve $U$. In G.1 and G.2 choose the three leaves for $S$, and in G.5 and G.6 the two linked leaves. The common parent gives equal rows of $U$ and scalar $D$. For example in the G.1 star $D=-aI$, $B=(r_4-3d)$ and $\beta=ad/(z+3d-r_4)$. Equivalently, for the right eigenvector the hub equation is $(z+3d-r_4)x_4=\sqrt{ad}\sum_{l\in S}x_l$. The backwards comparison proves the sign without differentiating its scalar reduction. For G.3 and G.4 choose the linked pair. In [Figure 5](https://arxiv.org/pdf/2503.13747#page=16) swapping the two arms exchanges that pair, the two intermediates have equal rates by hypothesis, and the remaining hub is fixed. Thus $C(z)$ is invariant under the swap, as required for two vertices. This proves strict decrease for **all six** illustrated growth configurations. In §5's example $D=\mathrm{diag}(-8,-4)$ for $`S=\{0,1\}`$, so even the limit of the reduction at infinity lacks this symmetry. Equal growth downstream alone cannot repair the difference.
 
 ## 7. Global increase for the symmetric counterexample
 

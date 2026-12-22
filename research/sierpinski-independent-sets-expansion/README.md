@@ -23,7 +23,7 @@ The following is the display and its introduction in Chang, Chen and Yan, [*Asym
 > ```math
 > z_{SG_d}\sim \frac{\ln(d+1)-1}{d+1}+\frac{2}{(d+1)^{3/2}}
 > +\frac{1/2-\ln 2}{(d+1)^2}-\frac{5}{12(d+1)^{5/2}}
-> +\frac{17}{48(d+1)^3}.\tag{47}
+> +\frac{17}{48(d+1)^3}.\qquad\text{(47)}
 > ```
 
 The literal ratio equivalence is true. The stronger reading with remainder $o(N^{-3})$ is false. The paper does not explicitly assert the scaled residual limit. It is the additional test requested in item 3. The [arXiv version, §VII](https://arxiv.org/pdf/1103.2203#page=19) has a different conjecture in (7.1). This result neither assumes nor settles the general all-stage bounds.

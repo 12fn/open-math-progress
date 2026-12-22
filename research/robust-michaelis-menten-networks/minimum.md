@@ -37,7 +37,7 @@ Merge arrows with the same tail, head and label. Their sum still ranges freely o
 
 [The independent program](checks/minimum.py) uses the following exact computation.
 
-1. Set all constants to one. Form $`D=\det M`$ and $`F=\operatorname{adj}M`$ as in [Section 2](proof.md#2-tree-identities-and-the-necessity-of-one-tree-degree). Reject $`D=0`$, since some state cannot reach product. For the support indicator row $`s`$, require every entry of $`sF`$ positive so that every state is reachable. Smaller pruned graphs are checked separately.
+1. Set all constants to one. Form $`D=\det M`$ and $`F=\mathrm{adj}\,M`$ as in [Section 2](proof.md#2-tree-identities-and-the-necessity-of-one-tree-degree). Reject $`D=0`$, since some state cannot reach product. For the support indicator row $`s`$, require every entry of $`sF`$ positive so that every state is reachable. Smaller pruned graphs are checked separately.
 2. Read the powers in $`D`$, $`sF\mathbf1`$ and $`sF^2\mathbf1`$. Each is a positive sum over trees, forests or pairs of forests, so no power can disappear when constants or positive support weights change. Evaluation at $`x=65536`$ encodes the coefficients as digits. Each row offers at most six edges. The tree count is at most $`6^3`$, each cofactor counts at most $`6^2`$ forests, and even the pair sum is at most $`3^3 6^4=34992`$. There are no carries.
 3. Require a single degree $`d`$ in $`D`$ and degrees in $`\{d,d-1\}`$ in $`sF\mathbf1`$, by Theorem 1. For these graphs a power outside $`\{2d,2d-1,2d-2\}`$ in $`sF^2\mathbf1`$ is exactly a failure by the raw second moment formula. Test every possible free set containing the start support on every failure.
 

@@ -30,7 +30,7 @@ One may construct the equilibrium comparisons by tracing copies backwards to the
 Let $`A_X`$ be the probability that at each locus the **transmitting parental gamete labels** agree as multisets across the two groups. No mutations are included in $`A_X`$. Then
 
 ```math
-0\le P_X/q^{mL}-A_X\le Lp^2q^2. \tag{1}
+0\le P_X/q^{mL}-A_X\le Lp^2q^2.\qquad\text{(1)}
 ```
 
 Indeed a mutation on any sampled copy makes a match impossible, since the copies at that locus are distinct and a new type cannot occur on the other side. Conditioning on the absence of all these mutations divides by $`q^{mL}`$ and leaves the pedigree and earlier generations unchanged. Label agreement suffices. If a match occurs without label agreement, at some locus some cross-group comparison must be an allele equality between distinct parental gametes. Conditional on the first-step draws and transmissions, each such equality requires absence of mutations on both those parental copies in their own generation. Its conditional probability is at most $`q^2`$. There are $`Lp^2`$ possible comparisons. This argument requires no independence among the comparisons. Since $`A_U>0`$ (all slots can be the same), (1) proves the quotient limit at fixed $`N`$.
@@ -40,7 +40,7 @@ Indeed a mutation on any sampled copy makes a match impossible, since the copies
 Use $`(d)_k=\prod_{i=0}^{k-1}(d-i)`$, zero for integers $`0\le d<k`$. Set $`(d,s)=(D,2m)`$ for U and $`(N,m)`$ for M. The $`s`$ independent draws have equality partition $`\pi`$. A specified partition with $`k`$ blocks has probability $`(d)_k/d^s`$ by injectively labelling its blocks. Let $`c(\pi)`$ be the number of successful one-locus bit strings among $`2^m`$. In U the selected block is the transmitted label, and in M the label is the ordered pair (block, bit), because different couples are disjoint. Loci are independent conditional on these draws. Hence with $`v_X(k,c)`$ the number of such partitions,
 
 ```math
-A_X=\frac{\sum_{k,c>0} v_X(k,c)(d)_k c^L}{d^s 2^{mL}}. \tag{2}
+A_X=\frac{\sum_{k,c>0} v_X(k,c)(d)_k c^L}{d^s 2^{mL}}.\qquad\text{(2)}
 ```
 
 Here are the complete positive rows, with entries $`(c,v)`$.
@@ -107,7 +107,7 @@ The two quotients give the displayed theorem. For the genotype the difference be
 Condition separately in each model on immediate label success at the first locus. Write $`C_X`$ for the count $`c`$ of successful bit strings for the resulting random parental draws. This conditioning weights the original draws in proportion to $`c`$. The conditioning event has the same probability in both models, $`1/D`$ or $`(2D-1)/D^3`$, by uniform independent transmission. With $`t=L-1`$,
 
 ```math
-\frac{A_M}{A_U}=\frac{\mathbb E[C_M^t]}{\mathbb E[C_U^t]}. \tag{3}
+\frac{A_M}{A_U}=\frac{\mathbb E[C_M^t]}{\mathbb E[C_U^t]}.\qquad\text{(3)}
 ```
 
 Indeed the other $`t`$ words are independent given the draws and each succeeds with probability $`c/2^m`$. For $`t=0`$ the ratio is 1.
@@ -147,7 +147,7 @@ For each $`q_0<1`$ with $`q_0>0`$, uniformly in $`0<q\le q_0`$, we claim
 
 ```math
 D^p\frac{P_X}{q^{2pL}}
- = p!\left(\frac{b_X}{1-a^2q^{2L}}\right)^p + O_{p,L,q_0}(D^{-1}). \tag{4}
+ = p!\left(\frac{b_X}{1-a^2q^{2L}}\right)^p + O_{p,L,q_0}(D^{-1}).\qquad\text{(4)}
 ```
 
 Consequently $`F\to 2^{p(L-1)}`$ at each fixed $`0<u<1`$ and also jointly as $`N\to\infty`$, $`u\uparrow1`$. The two iterated limits agree. The point of the finite correction is that increasing mutation alone at fixed population does not attain the claimed values.

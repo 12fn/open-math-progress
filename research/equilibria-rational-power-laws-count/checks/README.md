@@ -27,11 +27,11 @@ The original algebra is isomorphic to the quotient by $F_1,F_2$ with $L$ inverte
 
 Let $d_i^*=2p_i+q_i$. Each $F_i$ has total degree and $x$-degree $d_i^*$ with nonzero constant leading coefficient in $x$ by the coordinate differences. Compute
 $$
- P(L)=\operatorname{Res}_x(F_1,F_2).
+ P(L)=\mathrm{Res}_x(F_1,F_2).
 $$
 The quotient by $F_1$ alone is free over the polynomial ring in $L$ by monic division after a constant rescaling. Multiplication by $F_2$ presents the quotient by both. Its determinant agrees with $P$ up to a nonzero constant, by the univariate resultant formula (equivalently, over the fraction field, multiply the values of $F_2$ at all roots of $F_1$ with multiplicities). When $P\ne0$, Smith normal form over the polynomial ring shows the length after inverting $L$ equals
 $$
- \deg P-\operatorname{ord}_0 P .
+ \deg P-\mathrm{ord}_0 P .
 $$
 Indeed the cokernel is a direct sum of cyclic modules with product of invariant factors equal to the determinant up to units. Inverting $L$ removes the powers of $L$ in each factor. Over the algebraic closure, the order at each nonzero $L$ value is the sum of the local lengths there. This works even if different solutions have the same projection.
 
@@ -43,7 +43,7 @@ Indeed the cokernel is a direct sum of cyclic modules with product of invariant 
 * The bound $\deg P\le D$ follows directly from the Sylvester matrix. In a row shifted $k$ columns (zero-based) the entry at column $j$ has $L$-degree at most $j-k$ because the coefficients run from highest $x$ power down. In any determinant term the sum of column numbers minus the sum of shifts equals $D$.
 * [Verification](verify.py) imports only the inputs from the computation. It reconstructs the specialized equations by binomial expansion and uses Euclidean remainders over the field. For $m=\deg f,n=\deg g$, $u=f\bmod g\ne0$, the rule is
   $$
-  \operatorname{Res}(f,g)=(-1)^{mn}\operatorname{lc}(g)^{m-\deg u}\operatorname{Res}(g,u),
+  \mathrm{Res}(f,g)=(-1)^{mn}\mathrm{lc}(g)^{m-\deg u}\mathrm{Res}(g,u),
   $$
   by swapping the polynomials and evaluating $f$ on the roots of $g$. The constant and zero-remainder cases terminate the recursion. It tests the polynomial at $-1,\ldots,-D-1$. These are $D+1$ distinct points in each field, and the degree bound is checked, so agreement certifies the entire polynomial. The verifier also checks primality by trial division, input hypotheses, degree, order, the target length and a singular witness. It rejects two modified certificates that leave the leading degree and initial order unchanged.
 
@@ -95,4 +95,4 @@ Here $A,B$ are the same linear forms. At $T=0$ the leading products are nonzero 
 
 The two intersections at infinity are isolated, excluding a common component since every projective plane curve meets the line at infinity. Bézout gives finite-chart length $D-2q_1q_2$, equal to $\deg P$ by the same determinant presentation before localization.
 
-At $L=0$ in the affine chart both $h_i$ must be nonzero, since either endpoint would violate the other equation. The two possible points are $A=0$ and $B=0$ on that line, distinct by the extra determinant assumption. Near the first, $A,L$ are coordinates since $a_1\ne a_2$, and $B$ is a unit. The lowest terms of the equations are nonzero constants times $(A+a_i L)^{p_i}$, coprime. Near the other point use $B,L$ and the $b_i$. Each contributes $p_1p_2$, giving $\operatorname{ord}_0P=2p_1p_2$.
+At $L=0$ in the affine chart both $h_i$ must be nonzero, since either endpoint would violate the other equation. The two possible points are $A=0$ and $B=0$ on that line, distinct by the extra determinant assumption. Near the first, $A,L$ are coordinates since $a_1\ne a_2$, and $B$ is a unit. The lowest terms of the equations are nonzero constants times $(A+a_i L)^{p_i}$, coprime. Near the other point use $B,L$ and the $b_i$. Each contributes $p_1p_2$, giving $\mathrm{ord}_0P=2p_1p_2$.

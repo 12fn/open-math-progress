@@ -123,14 +123,14 @@ In particular, only the more weakly correlated source in absolute value can suff
 **Proof.** In the fit, the conditional odds ratio of $`S,B`$ given $`A=a`$ is constant in $`a`$. Indeed the $`SA`$ and $`AB`$ terms cancel in the four-cell log contrast in Section 2. In a positive two-by-two probability table the covariance equals its determinant, so its sign is the sign of the log odds ratio. The conditional covariances thus have one common sign, equal to that of their average. By total covariance this average is
 
 ```math
- \operatorname{Cov}(S,B)-
- \frac{\operatorname{Cov}(S,A)\operatorname{Cov}(A,B)}
-      {\operatorname{Var}(A)} .
+ \mathrm{Cov}(S,B)-
+ \frac{\mathrm{Cov}(S,A)\mathrm{Cov}(A,B)}
+      {\mathrm{Var}(A)} .
 ```
 
 Here the two conditional means are affine in the binary variable $`A`$, with slopes given by covariance divided by its variance. Dividing by the standard deviations of $`S`$ and $`B`$ gives the second factor of the stated product. The pair moments agree with those of the observations.
 
-For a cell $`s,b`$, the sign of $`y`$ is that of $`\operatorname{Cov}(S,B)`$ for $`s=b`$ and its opposite for $`s\ne b`$. This follows by subtracting the product law, whose residual table has zero row and column sums. The same rule applied conditionally gives the sign of $`j-x`$ from the conditional covariance. If the product in the proposition is nonnegative, either $`y`$ vanishes throughout, or on each selected cell $`d(j-x)\ge0`$. Hence $`dc=dy-d(j-x)\le dy`$. Summation over the subset of cells with $`dy>0`$ proves $`R_d\le B_d`$. Finally the strict reversal implies $`0<|\rho_{SB}|<|\rho_{SA}\rho_{AB}|\le|\rho_{SA}|`$. Interchanging sources proves the last assertion. $`\square`$
+For a cell $`s,b`$, the sign of $`y`$ is that of $`\mathrm{Cov}(S,B)`$ for $`s=b`$ and its opposite for $`s\ne b`$. This follows by subtracting the product law, whose residual table has zero row and column sums. The same rule applied conditionally gives the sign of $`j-x`$ from the conditional covariance. If the product in the proposition is nonnegative, either $`y`$ vanishes throughout, or on each selected cell $`d(j-x)\ge0`$. Hence $`dc=dy-d(j-x)\le dy`$. Summation over the subset of cells with $`dy>0`$ proves $`R_d\le B_d`$. Finally the strict reversal implies $`0<|\rho_{SB}|<|\rho_{SA}\rho_{AB}|\le|\rho_{SA}|`$. Interchanging sources proves the last assertion. $`\square`$
 
 ## 5. Where can the split jump?
 
@@ -200,7 +200,7 @@ The outer expressions each average to $`m=q(s_*)`$ using their own $`q(a\mid b)`
 
 In both cases, take the observed path $`P_t`$ of Theorem 3. Each selected cell contributes a strictly positive limiting magnitude. Each single-source magnitude is positive for $`t>0`$ sufficiently small and tends to zero by continuity of the positive and negative parts. The strict comparisons persist on open neighborhoods by lower semicontinuity of $`R_d`$ and continuity of $`B_d`$. $`\square`$
 
-**Existence even for three bits.** For bits, $`M(1,1)-P(S=1)P(B=1)`$ equals $`\operatorname{Cov}(S,A)\operatorname{Cov}(A,B)/\operatorname{Var}(A)`$ by the same affine regression as in Proposition 2. Take independent fair $`S,B`$ and let
+**Existence even for three bits.** For bits, $`M(1,1)-P(S=1)P(B=1)`$ equals $`\mathrm{Cov}(S,A)\mathrm{Cov}(A,B)/\mathrm{Var}(A)`$ by the same affine regression as in Proposition 2. Take independent fair $`S,B`$ and let
 
 ```math
  P(A=1\mid s,b)=\tfrac12+\epsilon(s+b-1),\qquad 0<\epsilon<\tfrac12 .

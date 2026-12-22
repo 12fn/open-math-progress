@@ -51,7 +51,7 @@ All are strictly positive. Using one-based indices, set $`u_1=0`$, $`u_g=h(A_{g-
 u_{g+1}=u_g+p_g,\qquad \widehat B=h p_G,\qquad
  R_{N,G}=\frac{q_G}{\sqrt G\,J(h/\sqrt G)},\qquad
  J(1/\sqrt m)=\frac{1}{\sqrt m\,E(m,m)}.
- \tag{1}
+\qquad\text{(1)}
 ```
 
 Here and below $`c=\sqrt{\pi/2}`$. For real $`h\ge0`$ extend the notation by
@@ -68,13 +68,13 @@ $`\phi_h(t)=(ht-\log(1+ht))/h^2`$ for $`h>0`$. In particular
 
 ```math
 p_h(u)=1/I_h(u)-u,\qquad q_1=J(h).
- \tag{2}
+\qquad\text{(2)}
 ```
 
 We will use
 
 ```math
-c+2h/3\le J(h)\le c+h. \tag{3}
+c+2h/3\le J(h)\le c+h.\qquad\text{(3)}
 ```
 
 Indeed, with $`s=\sqrt{2\phi_h(t)}`$ the Jacobian is $`s/t+hs`$, lying between $`1+2hs/3`$ and $`1+hs`$. The upper estimate follows from $`s\le t`$. For the lower one, $`s\ge t/(1+ht/3)`$ follows by integrating
@@ -101,19 +101,19 @@ In fact one sums $`(N-i)(\binom{i}{k}+\binom{i}{k+1})w_i`$ and uses $`i\binom{i}
 
 ```math
 r_k=\frac{1-kh^2}{u+(2k+2)h+(k+2)r_{k+1}}\quad(0\le k<N),
- \qquad q=y+2r_1,\qquad y\le q\le y+2p. \tag{4}
+ \qquad q=y+2r_1,\qquad y\le q\le y+2p.\qquad\text{(4)}
 ```
 
 All $`r_k`$, in particular $`p`$ and $`r_1`$, are nonincreasing in $`u`$. Indeed $`(k+1)r_k/h`$ is the mean of $`i-k`$ under weights $`\binom{i}{k}w_i`$, whose derivative in $`A`$ is minus the variance divided by $`A`$. Thus
 
 ```math
-p\le 1/(c+2h/3)<4/5,\qquad q_{g+1}\le q_g+1/q_g. \tag{5}
+p\le 1/(c+2h/3)<4/5,\qquad q_{g+1}\le q_g+1/q_g.\qquad\text{(5)}
 ```
 
 When $`0<h\le 3/10`$, we also have
 
 ```math
-q\ge y+p. \tag{6}
+q\ge y+p.\qquad\text{(6)}
 ```
 
 Indeed (4) and $`r_2\le r_1`$ give
@@ -129,7 +129,7 @@ If $`r_1<p/2`$, this implies $`1<2h^2+2hp+p^2/2\le 98/100`$, a contradiction.
 We show for $`g\ge2`$ that
 
 ```math
-q_g\le T_g=\sqrt{2g}+3h/4. \tag{7}
+q_g\le T_g=\sqrt{2g}+3h/4.\qquad\text{(7)}
 ```
 
 This suffices since $`(2/\sqrt\pi)\sqrt g J(h/\sqrt g)\ge\sqrt{2g}+4h/(3\sqrt\pi)>T_g`$ by (3). At $`G=1`$ the estimate is exact. The elementary constants used here follow from $`3.14<\pi<22/7`$, in particular $`5/4<c<627/500`$.
@@ -187,7 +187,7 @@ If $`h\to0`$, $`u\to U`$ with $`u\ge0`$, the integrand in $`I_h(u)`$ is dominate
 ```math
 R_{\infty,G}:=\lim_{N\to\infty}R_{N,G}
  =\frac{1}{c\sqrt G\,(U_{G+1}-U_G)}.
- \tag{8}
+\qquad\text{(8)}
 ```
 
 The uniform error estimate passes to these limits, so both iterated limits equal $`2/\sqrt\pi`$.
@@ -199,7 +199,7 @@ The uniform error estimate passes to these limits, so both iterated limits equal
 ```math
 R_{N,G}> L=R_{\infty,2}
  =\frac{1}{\sqrt\pi\left(1/I_0(1/c)-1/c\right)},\qquad
- 0.9935071743<L<0.9935071744. \tag{9}
+ 0.9935071743<L<0.9935071744.\qquad\text{(9)}
 ```
 
 It is approached at $`G=2`$, $`N\to\infty`$. For instance at $`G=N=2`$, (22) gives $`A_1=14/5`$, (21) gives $`60/193`$, and $`E(4,4)=32/103`$, so the ratio is $`1544/1545`$. At $`N=1,G=2`$ the final load is $`3/2`$ and both probabilities are $`2/5`$.
@@ -211,7 +211,7 @@ This part of the proof uses [certify.py](checks/certify.py), a finite verificati
 We will use
 
 ```math
-J(h)\le c+2h/3+c h^2/9,\qquad J(h)-J(b)\ge2(h-b)/3\quad(0\le b\le h). \tag{10}
+J(h)\le c+2h/3+c h^2/9,\qquad J(h)-J(b)\ge2(h-b)/3\quad(0\le b\le h).\qquad\text{(10)}
 ```
 
 To see both, write $`x(v)`$ for the inverse of $`x\mapsto\sqrt{2(x-\log(1+x))}`$ on the nonnegative axis. The Jacobian in §2 is $`f(hs)`$, where $`f(v)=x'(v)=v+v/x(v)`$, extended by $`f(0)=1`$. By §2, $`f(v)\ge1+2v/3`$, so $`x(v)\ge v+v^2/3`$. Consequently
@@ -238,7 +238,7 @@ Here $`a=1-h^2`$ and $`z_g=\sqrt g J(h/\sqrt g)`$. Section 8 gives the full cert
  &R_{N,2}<1\ (N\ge2),\qquad R_{N,3}>1,\qquad
  R_{N,g+1}>R_{N,g}\quad(2\le g<25),\\
  &y_{25}\ge6,\qquad y_{25}^2+6a+1/2\le 50+5h.
- \end{split} \tag{11}
+ \end{split}\qquad\text{(11)}
 ```
 
 They give the numerical enclosure in (9), and $`R_{N,2}>L`$ for $`N\le 10^6`$. Section 9 proves this last inequality for all remaining $`N`$. Thus only the continuation in $`G`$ needs proof here.
@@ -248,7 +248,7 @@ They give the numerical enclosure in (9), and $`R_{N,2}>L`$ for $`N\le 10^6`$. S
 First, for $`g\ge25`$ we have
 
 ```math
-y_g\ge6,\qquad y_g^2+6a+1/2\le 2g+h\sqrt g. \tag{12}
+y_g\ge6,\qquad y_g^2+6a+1/2\le 2g+h\sqrt g.\qquad\text{(12)}
 ```
 
 Indeed $`y_g`$ increases. For $`N\ge2`$ and $`y\ge6`$, (4) gives
@@ -365,13 +365,13 @@ u_1=e,\qquad u_{g+1}=u_g+e+p_h(u_g),\qquad
 At $`G=g`$ put $`H=h/\sqrt g`$, $`s=e\sqrt g`$. The pooled mean number idle is $`\sqrt{gN}\,p_H(s)`$. Subtract the carried load from the input in both the exact and estimated systems to get
 
 ```math
-R_{N,g}(\rho)=\frac{s+p_H(s)}{s+\sqrt g\,p_h(u_g)}. \tag{13}
+R_{N,g}(\rho)=\frac{s+p_H(s)}{s+\sqrt g\,p_h(u_g)}.\qquad\text{(13)}
 ```
 
 For the numerator we claim
 
 ```math
-q_H(s)\ge D:=c+2H/3+.57s. \tag{14}
+q_H(s)\ge D:=c+2H/3+.57s.\qquad\text{(14)}
 ```
 
 In fact the variance formula in §3 gives
@@ -398,7 +398,7 @@ The needed estimate for the orbit, with $`g\ge2`$, is
 
 ```math
 q_h(u_g)/\sqrt g\le T:=\sqrt2+.75H+\alpha s,\qquad
- \alpha=\begin{cases}.865+.24H & s\le1/2,\\1 & s>1/2.\end{cases} \tag{15}
+ \alpha=\begin{cases}.865+.24H & s\le1/2,\\1 & s>1/2.\end{cases}\qquad\text{(15)}
 ```
 
 We prove it in §11. Given (14)–(15), it suffices by (13) to show
@@ -490,7 +490,7 @@ For $`\rho>1`$, (4) gives $`p_H(s)\le1/s`$. Also $`u_g\ge ge`$ so $`\sqrt g\,p_h
 ```math
 (1+1/s^2)^{-1}\le R_{N,g}(\rho)\le 1+1/s^2,\qquad
  s^2=Ng(\rho-1)^2.
- \tag{16}
+\qquad\text{(16)}
 ```
 
 In particular the ratio tends to 1 as the total capacity tends to infinity.
@@ -681,7 +681,7 @@ At a point where $`H=1`$, $`V=m d(1+d)/(N+d^2)`$. Consequently at any such point
 ```math
 \mathcal D\log H
  =1+d-\frac{2V}{m}-\left(\frac1d+\frac{2d}{N+d^2}\right)V
- =\frac{d(1+d)^2(d^2-N)}{(N+d^2)^2}. \tag{17}
+ =\frac{d(1+d)^2(d^2-N)}{(N+d^2)^2}.\qquad\text{(17)}
 ```
 
 For large $`A`$, the idle weights of §2 give $`d=N/A+O(A^{-2})`$ and $`V=N/A+O(A^{-2})`$ for fixed $`N`$ (only weight 1 at index zero and weight $`N/A`$ at index one matter to first order). Thus

@@ -57,7 +57,7 @@ Here $`s`$ is odd, $`s\le h`$ and $`\gcd(s,h)=1`$. As in Section 2, $`tK=sn\pm1`
 Let $`F`$ be the odds increasing followed by the evens decreasing, indexed from zero. Take $`\pi_i=F(iu\bmod n)`$ where $`u=\pm t`$ is chosen so $`Ku=an-1`$ with $`a=\pm s`$. This is a permutation. From $`2hu\equiv-1\pmod n`$ we get $`hu\equiv m\pmod n`$. For $`0\le x<n`$, the two formulas for $`F`$ are $`2x+1`$ for $`x\le m`$ and $`2(n-x)`$ otherwise. They give
 
 ```math
- F(x)+F(x+m)-(n+1)=f(x),\qquad f(x)=\operatorname{sgn}\sin(2\pi x/n)
+ F(x)+F(x+m)-(n+1)=f(x),\qquad f(x)=\mathrm{sgn}\,\sin(2\pi x/n)
 ```
 
 at integers, with cyclic indexing and $`f(0)=0`$. Pair the halves of a $`K`$-window. Its deviation is $`\sum_{j=0}^{h-1} f(x+ju)`$, with every integral starting residue $`x`$ represented.

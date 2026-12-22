@@ -21,14 +21,14 @@ A Downright node is a history of unit steps down or right from the top-left box.
 ```math
 D(\lambda)=\sum_{i=0}^{r-1}\sum_{j=0}^{w_i-1}\binom{i+j}{i}
 =\sum_{i=0}^{r-1}\binom{i+w_i}{i+1}.
-\tag{1}
+\qquad\text{(1)}
 ```
 The inner sum telescopes by Pascal's identity.
 
 In LCTR, after deleting $i$ top rows and $j$ left columns the remainder is nonempty exactly when $(i,j)$ is a box. Consequently the internal nodes are in bijection with Downright histories. Each internal node has two children, one per move, including when both moves empty the diagram. The latter convention is explicit in [the proof of Lemma 25, p. 22](https://arxiv.org/pdf/2207.05599v2#page=22). Counting edges yields
 ```math
 L(\lambda)-1=2D(\lambda).
-\tag{2}
+\qquad\text{(2)}
 ```
 
 ## 2. A convex combination of rectangles
@@ -44,7 +44,7 @@ P_h(x)=\prod_{j=1}^{h}\left(1+\frac{x}{j}\right),\qquad P_0(x)=1.
 Since $P_{i+1}(x)-P_i(x)=P_i(x)x/(i+1)=f_i(x)$,
 ```math
 1+\sum_{i=0}^{h-1} f_i(x)=P_h(x).
-\tag{3}
+\qquad\text{(3)}
 ```
 This works even at nonintegral widths.
 
@@ -59,7 +59,7 @@ These numbers are nonnegative. Summation gives $\sum_{h=1}^r h(w_{h-1}-w_h)=\sum
 Apply the finite convexity inequality to $f_i$ at this average, then sum over $i$ and use (3). This gives
 ```math
 1+D(\lambda)\le \sum_{h=1}^r a_h P_h(x_h).
-\tag{4}
+\qquad\text{(4)}
 ```
 
 ## 3. Comparing equal-area rectangles
@@ -73,7 +73,7 @@ It starts at $P_h(x)$ and tends to $1$ as $k\to\infty$, since $h$ is fixed. Canc
 \frac{P_h(x;k)}{P_h(x;k+1)}
 =\frac{(t+x)(t+h)}{t(t+h+x)}
 =1+\frac{n^2}{t(t+h+x)}.
-\tag{5}
+\qquad\text{(5)}
 ```
 If $h\ne n$ then $h+x-2n=(h-n)^2/h>0$. Thus the ratio (5) is strictly smaller than the corresponding ratio with $h=x=n$. It follows, by positivity, that
 ```math
@@ -84,7 +84,7 @@ But $Q_k\to1$, so $`Q_0<Q_1\le1`$. For $h=n$ we have $x=n$. We have proved
 ```math
 P_h(x)\le P_n(n)=\binom{2n}{n},
 \qquad\text{with equality exactly when } h=n.
-\tag{6}
+\qquad\text{(6)}
 ```
 
 ## 4. Attainment and uniqueness

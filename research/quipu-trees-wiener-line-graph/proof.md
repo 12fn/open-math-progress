@@ -29,7 +29,7 @@ $B(f,g)=\sum_{v,x}f_v g_x d_T(v,x)$ with ordered summation.
 
 We use the following form of the weighted identity in [Tony Newton, Theorem 2.1](https://zenodo.org/records/24402574). In the notation there, $r_v(r_v-1)=6\binom{d_v}{4}$. We give a derivation to specify all conventions.
 ```math
-\boxed{F(T)=\sum_v r_v\tau_v+\tfrac12 B(r,r)+R(R-1)-(N-1)^2.} \tag{1}
+\boxed{F(T)=\sum_v r_v\tau_v+\tfrac12 B(r,r)+R(R-1)-(N-1)^2.}\qquad\text{(1)}
 ```
 
 A vertex of $L^2(T)$ is an unordered pair of incident edges, with a unique center $v$. There are $q_v$ such pairs. Two pairs are adjacent precisely when they share a tree edge.
@@ -38,7 +38,7 @@ For distinct centers $u,v$, the distance of two such pairs equals $d_T(u,v)$ plu
 
 Exactly $r_v$ pairs at $v$ omit a specified edge. The total extra distance for distinct centers is therefore $\sum_v r_v(Q-q_v)$. At the same center two pairs have distance equal to the number of edges in the first absent from the second. This is zero, one, or two, the last case using an intermediate pair with one edge from each. Thus for each fixed first pair the sum over second pairs is $2r_v$, and the unordered contribution at $v$ is $q_v r_v$. It follows that
 ```math
-2W(L^2(T))=B(q,q)+2RQ. \tag{2}
+2W(L^2(T))=B(q,q)+2RQ.\qquad\text{(2)}
 ```
 
 Root $T$ at $y$. The number of children at $v$ is $d_v-1+\mathbf1_{v=y}$. Summing the parents' depths over all nonroot vertices gives
@@ -59,7 +59,7 @@ c=\sum_{u\in P} r_u\sum_{v\in P}d_P(u,v)
 where the second sum uses two-element sets. Each new path contributes $l_jw_j+R l_j(l_j+1)/2$ to the weighted transmission sum, by summing its depths. The other positive terms of (1) do not change. Hence
 ```math
 F=c+\sum_j\left(w_j l_j+R\binom{l_j+1}{2}\right)
--\left(a+\sum_j l_j\right)^2. \tag{3}
+-\left(a+\sum_j l_j\right)^2.\qquad\text{(3)}
 ```
 
 ## 2. Prescribing the maximum degree
@@ -83,7 +83,7 @@ Start with every length equal to $H$. Replace the first two by $H+x,H-x$. At sit
 2F_0&=2[c-a^2+(R-2)x+Rx^2]+bH-mH^2,\\
 b&=2\sum_j w_j +Rm-4am,\\
 F&=F_0+R\sum_{i=1}^4p_i^2 .
-\end{aligned} \tag{4}
+\end{aligned}\qquad\text{(4)}
 ```
 Here the coefficient of $H^2$ in $2F_0$ is $Rm-2m^2=-m$.
 
@@ -99,7 +99,7 @@ Suppressing every degree-two vertex of a tree with a branch vertex gives its red
 
 **Theorem 2.** A finite tree $S$ with a branch vertex and no degree-two vertices has an admissible subdivision if and only if
 ```math
-3\le R<2\ell. \tag{5}
+3\le R<2\ell.\qquad\text{(5)}
 ```
 Whenever (5) holds, there are such subdivisions with all leaf-edge lengths simultaneously arbitrarily large.
 
@@ -124,7 +124,7 @@ Indeed the base transmissions sum to $a(a+1)$, the weighted pair term is $a$, an
 
 For every integer $K\ge0$ there are five integers $z_i$ with
 ```math
-\sum z_i=0,\qquad \sum z_i^2=2K. \tag{6}
+\sum z_i=0,\qquad \sum z_i^2=2K.\qquad\text{(6)}
 ```
 For zero use all zeros. Otherwise $8K-5\equiv3\pmod8$ is positive. By [Legendre's three-square theorem](https://isa-afp.org/entries/Three_Squares.html) it is $u^2+v^2+w^2$ with $u,v,w$ odd. Choose signs so that $1+u+v+w\equiv0\pmod4$, possible since one sign flip changes the even sum by two modulo four. Take the first four integers to be
 ```math
@@ -153,7 +153,7 @@ The handshaking identity $\ell-2=\sum_{d_v\ge3}(d_v-2)$ leaves just four possibi
 
 Use the following initial lengths. A vertical bar separates successive branch vertices on the base path. To each row add $x$ to the very first length and $y$ to every other length. We give the coefficients of the resulting **doubled** defect
 ```math
-2F=A x^2+2Bxy+C y^2+F_1x+G_1y. \tag{7}
+2F=A x^2+2Bxy+C y^2+F_1x+G_1y.\qquad\text{(7)}
 ```
 
 | Seed | Leaf lengths | $R$ | $A$ | $B$ | $C$ | $F_1$ | $G_1$ |

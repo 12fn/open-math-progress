@@ -42,7 +42,7 @@ At E take $`P=P_e`$ and let R be the north pleat. Measured from the positive hor
 
 Fix the convention that at a valley the face-down sheet goes above the face-up sheet (reverse all orders for the opposite convention). Then the two choices for e are exactly
 ```math
-A<P_e<B,\quad P_e<D\text{ at both bevels},                 \tag{+}
+A<P_e<B,\quad P_e<D\text{ at both bevels},\qquad\text{(+)}
 ```
 or all inequalities reversed (−), with only the existing bevel used at the boundary. The rule says which sheet goes above at a crease. It does not require disjoint faces to be comparable. Every crease belongs to one such group, so the independent binary choices give $`m(n-1)+n(m-1)+2m+2n=2mn+m+n`$ bits. This is Hull's count in [Theorem 3.5](https://arxiv.org/pdf/1601.02727#page=4), where the connected pieces of the origami line graph play the part of the pleats. For the single twist the count of 16 is already given by [Greenberg, Gong, Magleby and Howell (2011), Figs. 6–8](https://ms.copernicus.org/articles/2/217/2011/ms-2-217-2011.pdf#page=7).
 
@@ -62,7 +62,7 @@ In each coordinate separate the developed center lines by placing a band of widt
 * A box with owner A receives layers across the available sides **parallel** to the direction of extension of A. Across such a side the neighboring owner B extends into A. Write e for the corresponding pleat. At distance $`0<t<1`$ into A from the side, include $`P_e,B`$. Near either finite endpoint of that side, let u denote distance along the side from that end. Also include $`P_f,D`$ if
 
   ```math
-  ku+t<1, \tag{1}
+  ku+t<1,\qquad\text{(1)}
   ```
 
   where f is the perpendicular pleat along that end of B's box, directed from B to its neighbor in the sense “long side to short side”. D is the square of that twist. Both ends and both receiving sides are tested independently.
@@ -133,7 +133,7 @@ The same-chirality case has parallelograms in place of trapezoids. The layer ord
 ```math
 0<\theta\le \tfrac12\min(\alpha,\beta),\qquad
 \alpha=\pi-2\pi/n,\quad \beta=\pi-2\pi/r,
-\tag{2}
+\qquad\text{(2)}
 ```
 every locally valid choice of the pleat signs folds, for the whole periodic pattern with arbitrary, even nonperiodic, signs. This gives finite folds by restriction. The bounds 45° and 30° are sharp for an assertion uniform in both lengths. [Witham](PRIOR_WORK.md) already gives the cyclic obstructions for a square and a triangle. For a hexagon alone that argument gives 60°. Here both kinds of polygon must fit together. The secondary polygons rotate by $`2\theta`$, with pleat width c $`\sin\theta`$ and length $`\ell`$.
 
@@ -162,7 +162,7 @@ Keep Q's orientation fixed again. The changed transverse displacement is exactly
 ```
 Thus the maps glue and every crease is fully bent. The new multiplier of z is nonzero because $`\cos\theta>0`$. Again the developed map differs by a bounded amount from a direct similarity. At every generic point p the finite numbers of covering faces satisfy
 ```math
-\#\{Q,D\}-\#\{P\}=1.                          \tag{3}
+\#\{Q,D\}-\#\{P\}=1.\qquad\text{(3)}
 ```
 Indeed use the same winding number argument. A covering face contributes +1 or $`-1`$ according to orientation. More explicitly, sum the boundary windings of all pieces of a large disk cut by the creases. Interior arcs cancel, and a piece contributes its orientation sign exactly when its interior maps over p. The disk can be taken to contain all preimages. This also proves local finiteness of the image arrangement by properness and periodicity.
 

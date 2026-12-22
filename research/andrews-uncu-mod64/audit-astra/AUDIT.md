@@ -66,7 +66,7 @@ $$
 
 These four rows have even weights and square products of arguments, hence trivial character. In particular $12^{62}/24^{30}=2^{34}3^{32}$. For $F$ the ratio of the two gcds $\gcd(c,24)/\gcd(c,12)$ is 1 or 2. The sum in the order formula is at least $(4/24)\gcd(c,12)^2$. The orders are 1 when $8\mid c$ and 47 otherwise. All cusps are covered. Even minimality can be checked. By [eta inversion](https://dlmf.nist.gov/23.18#E5), $F|_{16}S$ starts at $q^{47/288}$, so a period $N$ at zero for a $\Gamma_0(N)$ form with Dirichlet character requires $288\mid N$.
 
-$H$ itself has a nontrivial multiplier on $\Gamma_0(2)$. Since $H^{12}=\Delta(z)^{31}/\Delta(2z)^{15}$ is invariant under the weight-192 action, the ratio $(H|_{16}\gamma)/H$ takes values in twelfth roots of unity. The denominator never vanishes on the upper half-plane. By connectedness the ratio is a constant $\nu(\gamma)$. The right action implies multiplicativity, and the leading power gives $\nu(T)=e^{2\pi i/12}$ for translation by 1. The positive cusp orders of the twelfth power give decay for $H$. For $\gamma\in K$ (upper right divisible by 12, lower left by 24), conjugation by $\operatorname{diag}(1,12)$ gives entries $a,b/12,12c,d$ and lower left divisible by 288. Evaluating the transformation of $F$ at $z/12$ proves $\nu(\gamma)=1$.
+$H$ itself has a nontrivial multiplier on $\Gamma_0(2)$. Since $H^{12}=\Delta(z)^{31}/\Delta(2z)^{15}$ is invariant under the weight-192 action, the ratio $(H|_{16}\gamma)/H$ takes values in twelfth roots of unity. The denominator never vanishes on the upper half-plane. By connectedness the ratio is a constant $\nu(\gamma)$. The right action implies multiplicativity, and the leading power gives $\nu(T)=e^{2\pi i/12}$ for translation by 1. The positive cusp orders of the twelfth power give decay for $H$. For $\gamma\in K$ (upper right divisible by 12, lower left by 24), conjugation by $\mathrm{diag}(1,12)$ gives entries $a,b/12,12c,d$ and lower left divisible by 288. Evaluating the transformation of $F$ at $z/12$ proves $\nu(\gamma)=1$.
 
 ### Lines 79–110. The nonstandard Hecke sum
 
@@ -137,7 +137,7 @@ M_b U^p M_b^{-1}
 =\gamma_b.
 $$
 
-Here $\gamma_b U^{-1}\in K$, since the lower left entry is $2(p^2-1)+48bp$. Therefore every summand in the numerator transforms under $U^p$ by $\nu(U)$. The denominator does too, since $\operatorname{diag}(p,1)U^p=U\operatorname{diag}(p,1)$. Hence $J$ is invariant under $U^p\in\Gamma_0(2p)$. The omitted term cannot be invariant. This would require $|q^{7/12}|$ to be unchanged, yet as $z=iy$ tends to $i\infty$ this modulus tends to 0 at $z$ and to 1 at $U^p z$. Tang's prefactor is a product of powers of $\Delta(z)$ and $B(pz)$, modular and nonvanishing on the upper half-plane. Multiplying by it cannot restore the lost transformation law.
+Here $\gamma_b U^{-1}\in K$, since the lower left entry is $2(p^2-1)+48bp$. Therefore every summand in the numerator transforms under $U^p$ by $\nu(U)$. The denominator does too, since $\mathrm{diag}(p,1)U^p=U\mathrm{diag}(p,1)$. Hence $J$ is invariant under $U^p\in\Gamma_0(2p)$. The omitted term cannot be invariant. This would require $|q^{7/12}|$ to be unchanged, yet as $z=iy$ tends to $i\infty$ this modulus tends to 0 at $z$ and to 1 at $U^p z$. Tang's prefactor is a product of powers of $\Delta(z)$ and $B(pz)$, modular and nonvanishing on the upper half-plane. Multiplying by it cannot restore the lost transformation law.
 
 ### Independent repair for every triple used in §8
 

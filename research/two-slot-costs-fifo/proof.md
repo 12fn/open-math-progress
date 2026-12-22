@@ -64,7 +64,7 @@ Each certificate entry is $`[x,y,u,v]`$, with labels $`x,y`$ described below and
 ```math
  (u_{\rm old}-u_{\rm new},v_{\rm old}-v_{\rm new})
                \ \ge\ 12\,\mathcal C(D)
- \tag{1}
+\qquad\text{(1)}
 ```
 componentwise. Crucially, the **same** transition must pass both tests.
 

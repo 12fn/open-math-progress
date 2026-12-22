@@ -179,7 +179,7 @@ As $`m(S+1)-m(S)\le S\theta^S/(1-\theta)`$,
 At $`S=S_0`$ the last term is $`O(h^2)`$, so the difference is positive. Let $`t\ge S_0+1`$. Under the targets $`S_0`$ and $`S_0+1`$ a cycle is the same up to its first regular order, which happens with the same positive probability. From there the expected costs are $`\alpha(S_0)`$ and $`\alpha(S_0+1)`$. Hence
 
 ```math
-C(0,S_0+1,t,T)>C(0,S_0,t,T)\qquad(t\ge S_0+1).\tag{1}
+C(0,S_0+1,t,T)>C(0,S_0,t,T)\qquad(t\ge S_0+1).\qquad\text{(1)}
 ```
 
 *A lower bound.* Let $`d=T-t`$. The fall from $`T`$ to $`t`$ takes mean time $`d`$ and holds at least $`d+(d-1)+\dots+1\ge d^2/2`$. The rest of the cycle has mean length at most $`D`$. With $`x=d+D`$ the cost is at least

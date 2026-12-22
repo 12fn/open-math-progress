@@ -19,9 +19,9 @@ Partition the edges of a finite tree into nonempty **colours**. A colour is a se
 **Theorem.** Let $d\ge 3$ and $n-1=dq+r$ with $q\ge 1$ and $`0\le r<d`$. The extremal classes correspond bijectively to the unlabelled trees on $n$ vertices with an admissible edge partition of sizes $q$ and $q+1$, with $r$ of the latter and $d-r$ of the former. In particular, writing $\mathcal A_{q,r,d}(T)$ for those partitions and taking one tree of each isomorphism type,
 
 ```math
-N_d(n)=\sum_{T}\frac1{|\operatorname{Aut} T|}
-\sum_{\sigma\in\operatorname{Aut}T}
-\#\{A\in\mathcal A_{q,r,d}(T):\sigma A=A\}. \tag{1}
+N_d(n)=\sum_{T}\frac1{|\mathrm{Aut}\, T|}
+\sum_{\sigma\in\mathrm{Aut}\,T}
+\#\{A\in\mathcal A_{q,r,d}(T):\sigma A=A\}.\qquad\text{(1)}
 ```
 
 Here the blocks may be permuted. Equivalently one can construct exactly the desired trees by successive vertex expansions to monochromatic paths, in all orders, reattaching each incident edge anywhere on the new path, then taking isomorphism classes. Section 5 gives a second formula on trees with at most $4d-3$ edges **independent of $`n`$**. For each $`r`$ and parity of $`q`$ the answer is a polynomial in $`q`$ of degree exactly $3d-3$, valid starting at the first positive $`q`$ of the chosen parity. Section 6 gives these polynomials for $`d=3`$ with a finite certificate. The general formulas and degree statement use no computations.
@@ -32,21 +32,21 @@ We include the relevant geometry from Kurz, Sections II.4–5 in a form that als
 
 **Volume bound.** In dimension $k$,
 ```math
-V\le \prod_{i=1}^k a_i. \tag{2}
+V\le \prod_{i=1}^k a_i.\qquad\text{(2)}
 ```
 
 Indeed, adding an edge of length $s$ to a point $z$ of an old convex polytope $K$ gives a volume increment in normalized units of at most $s$ times the normalized volume of its projection perpendicular to the edge. For $k=1$ use intervals. For full-dimensional $K$ in higher dimensions, let $u$ be the unit direction and $p=z+su$. The added region decomposes, up to boundaries, into pyramids from $p$ over the facets visible from $p$. This follows by following each ray from $p$ to its first intersection with $K$. A facet with outward unit normal $\nu$ and supporting equation $\nu\cdot x=b$ contributes
 ```math
-(k-1)!\operatorname{area}(F)\,(\nu\cdot p-b)_+
-\ \le\ s (k-1)!\operatorname{area}(F)\,(\nu\cdot u)_+ .
+(k-1)!\mathrm{area}(F)\,(\nu\cdot p-b)_+
+\ \le\ s (k-1)!\mathrm{area}(F)\,(\nu\cdot u)_+ .
 ```
 The right sides sum to the projection bound. Indeed the positive-facing facets project with area factors $\nu\cdot u$ and tile the projection up to null sets, by taking the top of each fibre. In particular the bound is **strict** for $s>0$ if even one positive-facing facet misses $z$. For $\dim K=k-1$ the increment is the volume of a single pyramid with the corresponding projected-base formula, and in smaller dimension it vanishes.
 
 Delete a leaf, applying this increment estimate on adding it back. Induction on dimension and then edge count bounds the old hull by the product with $a_i$ decreased by $s$, and its projection by the product omitting $i$. The projected drawing is again a tree drawing with some zero lengths. This proves (2), starting with one point in positive dimension.
 
-**The equality criterion.** Choose any spanning tree of the unit adjacencies of $C$, and use its edge counts for $a_i$. Write $\pi_I$ for coordinate projection onto $I\subseteq[d]$. Convexification gives $\operatorname{conv}P=\operatorname{conv}(C)+[0,1]^d$. Adding a unit segment to a compact convex set increases volume by the volume of the perpendicular projection, by integrating lengths of fibres. Applying this successively, also to the projections, gives
+**The equality criterion.** Choose any spanning tree of the unit adjacencies of $C$, and use its edge counts for $a_i$. Write $\pi_I$ for coordinate projection onto $I\subseteq[d]$. Convexification gives $\mathrm{conv}\,P=\mathrm{conv}(C)+[0,1]^d$. Adding a unit segment to a compact convex set increases volume by the volume of the perpendicular projection, by integrating lengths of fibres. Applying this successively, also to the projections, gives
 ```math
-\operatorname{vol}_d\operatorname{conv}P
+\mathrm{vol}_d\mathrm{conv}\,P
 =\sum_{I\subseteq[d]} \frac{V(\pi_I C)}{|I|!}
 \le \sum_{I\subseteq[d]} \frac{\prod_{i\in I}a_i}{|I|!}.
 ```
@@ -60,7 +60,7 @@ In a tight drawing a path from a minimum to a maximum of coordinate $i$ must use
 
 The key point is to detect a failure using **some** projection, then shorten selected edges within that projection.
 
-**A sink can be contracted.** A sink colour $i$ occupies a single uninterrupted path, possibly with branches attached. Its segment of length $a_i$ is contained in the hull. In dimension $k$ the normalized hull volume is at least $a_i$ times the normalized volume of the projection omitting $i$. To see this, let $B$ be that projected hull, and let $y_0$ be the projection of the segment. Fibres over $(1-t)y_0+tB$ have length at least $(1-t)a_i$ by convexity. Integrating the measures of these superlevel sets gives at least $`a_i\operatorname{vol}_{k-1}(B)\int_0^1 t^{k-1}\,dt`$ in ordinary volume. This works also for $k=1$. Thus if the projection attains (2), so does the full drawing. Every nonempty induced subgraph of a finite acyclic digraph has a sink. Induction applied to each coordinate subset now proves perfection.
+**A sink can be contracted.** A sink colour $i$ occupies a single uninterrupted path, possibly with branches attached. Its segment of length $a_i$ is contained in the hull. In dimension $k$ the normalized hull volume is at least $a_i$ times the normalized volume of the projection omitting $i$. To see this, let $B$ be that projected hull, and let $y_0$ be the projection of the segment. Fibres over $(1-t)y_0+tB$ have length at least $(1-t)a_i$ by convexity. Integrating the measures of these superlevel sets gives at least $`a_i\mathrm{vol}_{k-1}(B)\int_0^1 t^{k-1}\,dt`$ in ordinary volume. This works also for $k=1$. Thus if the projection attains (2), so does the full drawing. Every nonempty induced subgraph of a finite acyclic digraph has a sink. Induction applied to each coordinate subset now proves perfection.
 
 **Equality survives shortening.** Fix one axis $i$ in a $k$-dimensional tree drawing and vary just the vector $x$ of lengths of its edges, keeping their signs. The normalized volume $V(x)$ is convex in $x$. Indeed all vertex positions perpendicular to $i$ are fixed and the heights are linear in $x$ after fixing the root. Above each projected point, the possible convex combinations of vertices projecting there have a fixed compact set of barycentric coefficients. The top height is the maximum of linear functions of $x$, the bottom the minimum. The difference is convex and integration preserves convexity. Moreover $V$ is positively homogeneous in $x$ by scaling one coordinate. Consequently, for $0\le y\le x$ componentwise,
 ```math
@@ -73,7 +73,7 @@ By (2), equality in (2) at $x$ forces equality at $y$. Repeat one colour at a ti
 
 In the contracted tree the subpath from $e_i$ to $f_i$, inclusive, consists of
 ```math
-e_i,\ e_{i+1},\ f_i. \tag{3}
+e_i,\ e_{i+1},\ f_i.\qquad\text{(3)}
 ```
 Indeed only the two colours $i,i+1$ can occur there. For $k\ge3$, if $f_{i+1}$ occurred there then so would $e_{i+2}$, between $e_{i+1}$ and $f_{i+1}$, a forbidden arrow. For $k=2$, $e_i$ separates $e_{i+1}$ from $f_{i+1}$, so the latter is on the other side of $e_i$ from $e_{i+1}$ and $f_i$. Contraction retains exactly the uncontracted edges of any connecting path. This proves (3).
 
@@ -113,7 +113,7 @@ N_d(dq+r+1)=\sum_{S\in\mathcal S_d}\frac{1}{|G_S|}
 \sum_{g\in G_S}
 \sum_{\substack{D\subseteq [d]\\ |D|=r}}
 [x^{q\mathbf 1+\mathbf 1_D}]
-\prod_{O}\frac{X_O}{1-X_O}. \tag{4}
+\prod_{O}\frac{X_O}{1-X_O}.\qquad\text{(4)}
 ```
 Indeed the choice of a common positive length on each orbit is exactly a fixed length assignment. Summing the indicated coefficients counts such assignments with the correct multiset of totals, each once. Orbit counting as in §4 proves (4).
 

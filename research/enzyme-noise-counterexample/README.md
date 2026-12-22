@@ -27,7 +27,7 @@ J. R. Moffitt and C. Bustamante, [*FEBS Journal* 281 (2014), p. 508, after Fig. 
 
 > every kinetic model that produces a mean cycle completion time that obeys the Michaelis–Menten equation will have a randomness parameter that obeys Eqn 23.
 
-Write $`T`$ for a gap and $`r=\operatorname{Var}(T)/(\mathbb ET)^2`$. The mean law is $`\mathbb ET=(1+K_M/x)/k_{\rm cat}`$. Eq. 23 on p. 507 requires $`(1+x/K_M)^2r`$ to be a polynomial of degree at most two in $`x`$, with coefficients fixed as concentration varies. We test the conjecture for a fixed choice of rates. The review's results for linear chains and for a single free state with a complex bound network remain intact.
+Write $`T`$ for a gap and $`r=\mathrm{Var}(T)/(\mathbb ET)^2`$. The mean law is $`\mathbb ET=(1+K_M/x)/k_{\rm cat}`$. Eq. 23 on p. 507 requires $`(1+x/K_M)^2r`$ to be a polynomial of degree at most two in $`x`$, with coefficients fixed as concentration varies. We test the conjecture for a fixed choice of rates. The review's results for linear chains and for a single free state with a complex bound network remain intact.
 
 ## The counterexample
 
@@ -35,7 +35,7 @@ The chance of being in B at time $`t`$ on the free trajectory is $`(1-e^{-2t})/2
 
 ```math
  \mathbb ET=1+\frac1x,\qquad
- F(x)=(1+x)^2r=x^2\operatorname{Var}(T)
+ F(x)=(1+x)^2r=x^2\mathrm{Var}(T)
  =1+x^2-\frac{x^2}{2(x+2)}.
 ```
 

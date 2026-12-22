@@ -47,7 +47,7 @@ The lower bound follows from the required deletions and $d_{ip}\ge0$. To realize
 For comparison, without weights the exact cover test in the free-choice model with prescribed nonempty lists of deletions is
 ```math
 \#\{i:S\cap L_i\text{ is contained in no listed deletion of }i\}\le |S|
-\quad\text{for every set of labels } S. \tag{1}
+\quad\text{for every set of labels } S.\qquad\text{(1)}
 ```
 If it fails, take those labels and one core point per remaining part. Conversely any cover of size below $t$ has to hit every core outside the displayed set for its chosen labels. This test is used to distinguish restrictions of the theorem from restrictions of the original problem.
 
@@ -77,7 +77,7 @@ a_p=|V(G_p)|\ge4,\quad 1\le d_{ip}\le a_p-2,\qquad
 ```
 For these data put $D_i=\sum_{p\in L_i}d_{ip}$. Twice the saving of the formula over core contacts only is
 ```math
-2\Delta_{\rm data}=\sum_i(D_i-2B_i)-\sum_p a_p. \tag{2}
+2\Delta_{\rm data}=\sum_i(D_i-2B_i)-\sum_p a_p.\qquad\text{(2)}
 ```
 Indeed each assigned pair contributes two to the degree sum and each incident label costs one at each endpoint using it.
 
@@ -86,7 +86,7 @@ Indeed each assigned pair contributes two to the degree sum and each incident la
 \begin{array}{ll}
 D-2B\le\sum_h A_hv_h & (n\le38),\\
 D-2B\le\sum_h A_hv_h-1+v_q & (n\le35,\ 1\le q\le r).
-\end{array} \tag{3}
+\end{array}\qquad\text{(3)}
 ```
 The first also applies to empty lists. The second implies the first in its range when the list is nonempty.
 
@@ -169,7 +169,7 @@ H_{m,r}(j)=1-\frac{\binom{m-j}{r}+j\binom{m-j}{r-1}}{\binom mr},
 Use zero for out-of-range binomial coefficients. Whenever $r>d_i$ and $m\ge2$, the finite bound is
 ```math
 i\le r+\frac{rB_m}{m}
-\left(\rho_{m,r}+\frac{r-1}{m-1}+\frac{1}{r-d_i}\right). \tag{4}
+\left(\rho_{m,r}+\frac{r-1}{m-1}+\frac{1}{r-d_i}\right).\qquad\text{(4)}
 ```
 
 **Proof.** Fix one edge $E_a=X_a\cup P_a$ from each of the first $m$ parts, with $P_a$ outside its own core. Choose $R$ uniformly among $r$ of these indices. Let $T$ consist of the points belonging to at least two sampled **full edges**. Points repeated among the petals $P_a$ have expected count at most $\rho_{m,r}rB_m/m$, by summing $H_{m,r}(j)$ over the points of petal multiplicity $j$. Every other point of $T$ lies in a sampled petal and in another sampled core. There are at most $B_m$ petal incidences with another of the first $m$ cores, each selected with probability $r(r-1)/(m(m-1))$. This gives the first two contributions inside parentheses.
@@ -184,7 +184,7 @@ Let
 ```
 For $r\to\infty$, $r/m\to0$,
 ```math
-\rho_{m,r}\le\alpha+O(1/r+r/m). \tag{5}
+\rho_{m,r}\le\alpha+O(1/r+r/m).\qquad\text{(5)}
 ```
 Indeed put $x=rj/m$. For $x\ge4$ the quotient is at most $`1/4<\alpha`$ (test $x=2$ in the maximum). For $`0<x<4`$, for sufficiently large parameters the probability of no sampled occurrence is
 $\prod_{\ell=0}^{r-1}(1-j/(m-\ell))$. Its log is $-x+O(xr/m+x^2/r)$ by the Taylor bound for $\log(1-u)$ on $0\le u\le1/2$. The ratio of the probability of one occurrence to that of zero is $rj/(m-j-r+1)\ge x$. Thus $H_{m,r}(j)\le1-(1+x)e^{-x}+O(x(r/m+1/r))$, proving (5).
@@ -192,7 +192,7 @@ $\prod_{\ell=0}^{r-1}(1-j/(m-\ell))$. Its log is $-x+O(xr/m+x^2/r)$ by the Taylo
 **Theorem.** For the original unrestricted problem,
 ```math
 b(t)\ge \frac{2}{3^{3/4}\sqrt{\alpha}}\,t^{3/2}-O(t^{5/4}).
-\tag{6}
+\qquad\text{(6)}
 ```
 The coefficient is greater than $1.60$. The maximum occurs at the positive root $u$ of $e^u=1+u+u^2$. Uniqueness follows since $(e^u-1-u)/u^2$ is strictly increasing from $1/2$ to infinity by its power series. Differentiation gives $\alpha=u/(1+u+u^2)$. In particular $u>1.79$ (sum the exponential series through degree 12 at $1.79$ and bound the remaining tail by its first term times $`1/(1-1.79/14)`$). Consequently $`\alpha<0.299`$, sufficient for the numerical claim.
 
@@ -216,7 +216,7 @@ i\le r+ra\left(\rho_{m,r}+\frac{r-1}{m-1}+\frac1{r-z}\right)
 Assign infinity if none exists. In addition, if $(z+2)\le m$, require $i\le(z+2)a$. Indeed the union of one petal from each of the first $z+2$ parts hits every edge of the first $i$ parts when $d_i=z$, since otherwise that edge would meet $z+2$ distinct cores (the argument of [Patkós, Lemma 2.1](https://arxiv.org/html/2610.28029v1#S2)). We may require $z\ge a$ for $i\ge m$ and $z\le a$ for $i\le m$. Then
 ```math
 \Delta(t)\le\binom t2-\max_{2\le m\le t}\min_{0\le a<t}\sum_{i=1}^t l_i(m,a).
-\tag{7}
+\qquad\text{(7)}
 ```
 In fact for the actual $a$, every $d_i$ passes the tests. Using just a subset of $m$'s also works. The algorithm below gives another bound using prefix information. One may take the better of the two. No optimality among possible lower bounds is claimed.
 
@@ -227,7 +227,7 @@ For $z\ge0$ let $q_z$ be the number of costs at most $z$. Choose $z+2\le r\le m$
 ```math
 q_z\le C(m,r,z) B_m,\quad
 C(m,r,z)=\max_{1\le j\le m}
-\frac{s(N-n_0)-(s-1)(n_1-n_*)}{sjN}. \tag{8}
+\frac{s(N-n_0)-(s-1)(n_1-n_*)}{sjN}.\qquad\text{(8)}
 ```
 Use the same $T$ as in (4). It already hits all edges of each selected low-cost part. Indeed if $X_h$ misses $T$ and $h\in R$, no other sampled petal hits $X_h$, so a surviving edge in that part would need $r-1>z$ other points. For unselected low-cost parts with a surviving edge, at least $s$ distinct points of their core have sampled petal multiplicity one. Charge $1/s$ per such point to pay for an extra core point. At a point of multiplicity $j$ among the $m$ petals, zero sampled occurrences cost nothing, at least two cost one, and one occurrence costs at most $1/s$ unless the point's core is also selected, when it costs one. At most $`n_*`$ selections have this last coincidence by the disjointness of the cores and the fact that a point in a core is absent from its own petal. This gives (8) by expectation and the subfamily property. For fixed $m,r$ this improves the test in (4) when $s\ge2$, and includes the petal union test at $m=r=z+2$.
 

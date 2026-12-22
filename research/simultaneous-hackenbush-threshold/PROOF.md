@@ -163,7 +163,7 @@ They cancel in pairs until one side runs out, so the final score and
 extended-normal payoff are exactly
 
 ```math
-D=h-C/2,\qquad \operatorname{sgn}(D).
+D=h-C/2,\qquad \mathrm{sgn}(D).
 ```
 
 For $i=n,n-1,\ldots,1$ consider the first round starting with a tip count

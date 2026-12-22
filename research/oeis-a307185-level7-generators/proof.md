@@ -134,7 +134,7 @@ N_a=\sum_{\varnothing\ne S\subseteq \mathrm{cycles}(a)}
 (-1)^{\#S-1}
 \left(\prod_{i\in S}(u^i+T^{[i]})\right)
 \left(\prod_{i\in S}D_i\right)N_{a\setminus S}.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 The cycles in the subset are individually selectable, even for equal lengths, and the products use their lengths. All derivatives act only on the last network series.
@@ -148,7 +148,7 @@ To see the second product, temporarily distinguish the markers in each pair. Aro
 The following identity picks out the completely bridgeless networks.
 
 ```math
-\boxed{\quad N(P,X,u)\big|_{X_i=-G^{[i]}(P,u)}=0 .\quad} \tag{2}
+\boxed{\quad N(P,X,u)\big|_{X_i=-G^{[i]}(P,u)}=0 .\quad}\qquad\text{(2)}
 ```
 
 There is one minus sign per leaf cycle, regardless of length.
@@ -247,7 +247,7 @@ The number of ways to choose the marked labels and the permutation on them is $\
 \sum_{\substack{0<|s|\le n\\\ell(s)\ {\rm even}}} C(n,x,s)
 =
 \sum_{\substack{|s|\le n\\\ell(s)\ {\rm odd}}} C(n,x,s).
-\tag{3}
+\qquad\text{(3)}
 ```
 
 Indeed the empty selection has contribution $2^n A(n,x)$. Omitted nondyadic hybrid permutations make no contribution, since every marked fixed object would still be fixed upon forgetting the marking.
@@ -261,7 +261,7 @@ k![z^k]g =
 \sum_{h=0}^k \sum_{|x|\le k-h}(-1)^{\ell(x)}
 \frac{k!}{h!\,z_x} A(h,x)
 [z^{k-h}]\prod_{i\in x}p(z^i).
-\tag{4}
+\qquad\text{(4)}
 ```
 
 An empty product contributes one at degree zero only. The multiplier is integral since $z_x$ divides $|x|!$ and $h+|x|\le k$. The right side is nonnegative and divisible by $k!$ by the derivation from the orbit count. Thus natural-number subtraction of the odd sum from the even sum and natural-number division in Lean are exact here. All table references in (4) lie within the domain and have rank less than 120.

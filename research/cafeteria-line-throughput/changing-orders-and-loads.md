@@ -53,7 +53,7 @@ The number of skips is $`KM-n`$, and equals the total fall of the label plus the
 and therefore
 
 ```math
-3n\ \le\ K(2M+1)-Z+M-1. \tag{E1}
+3n\ \le\ K(2M+1)-Z+M-1.\qquad\text{(E1)}
 ```
 
 **Odd $`M`$.** Since $`Z\ge0`$, $`n\le K(2M+1)/3+O(1)`$. This is the claim.

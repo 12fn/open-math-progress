@@ -23,7 +23,7 @@ A rooted comb on an ordered list peels off singletons in that order until the fi
 
 We use the inequality of [§3.1 of the earlier proof](../universal-agreement-host-growth/proof.md#31-the-cost-of-changing-the-root). Let the opponent be grafted on $h$ groups, with an arbitrary rooted host. Suppose the rooted agreement size on a transversal (at most one per group) is at most $f$. Within each group suppose the two scores are bounded by $r,u$, respectively. Then
 ```math
-R\le fr,\qquad A\le u+(h-1)r. \tag{1}
+R\le fr,\qquad A\le u+(h-1)r.\qquad\text{(1)}
 ```
 The rooted assertion follows by restriction to representatives and to individual groups. For an unrooted agreement meeting at least two groups, each group is pendant in the common restriction by the opponent grafting. The spans of its nonsingleton groups are pairwise disjoint. Insert the root of the host restriction on the corresponding edge of this unrooted tree. At most one span can contain that point. For each other span the host root approaches it from the unique outside direction, giving exactly the rooting seen from the rest in the opponent. Thus its selected labels agree rootedly. Singleton groups agree automatically and at most one group needs the $u$ bound. An agreement in just one group also satisfies (1). The groups need not be clades in the host.
 
@@ -31,7 +31,7 @@ The rooted assertion follows by restriction to representatives and to individual
 
 We use [inequality (4) of the earlier proof](../universal-agreement-host-growth/proof.md#41-agreement-with-a-short-rooted-tree). If a rooted host of height at most $H\ge1$ and any rooted opponent share $m\ge1$ labels, restricting both to them gives
 ```math
-m\le(4H)^{R-1}. \tag{2}
+m\le(4H)^{R-1}.\qquad\text{(2)}
 ```
 For $m>1$ follow larger children in the restricted host until at most half the labels remain. Some fork shed at least $m/(2H)$ labels, so both its children have at least that many. Restrict the opponent to this fork's clade and split at its root. In the two-by-two intersection table both rows and both columns are nonempty. A largest cell has more than $m/8$ labels since the clade still had more than $m/2$. For $H\ge2$ this suffices for $m/(4H)$, and $H=1$ is immediate with $m=2$. If its opposite is empty, the other two cells are both nonempty and the one in the other row contains that whole row. Thus some cell of size $m'\ge m/(4H)$ has a nonempty opposite. Its rooted agreement extends by one opposite leaf at the two forks. Since $`m'<m`$, induction from $m=1$ proves (2).
 
@@ -68,7 +68,7 @@ Start with one leaf. At step $i$ use §2.1 with $m=N_{i-1}, B=B_i$ and graft the
 At $i=D$ the unrooted bound is below $K$. Rooting any proposed host and forgetting the constructed opponent root now gives $n(K)>N_D$. Rounding each $B_i$ down loses at most one bit. Thus
 ```math
 \log N_D=D(t-\log(2D))-\frac{D(D-1)}{2}\log F+O(D)
-=\left(\frac12+o(1)\right)\frac{t^2}{\log t}. \tag{3}
+=\left(\frac12+o(1)\right)\frac{t^2}{\log t}.\qquad\text{(3)}
 ```
 
 
@@ -78,7 +78,7 @@ A partition used below is fixed in an **ambient** rooted opponent $V$. Mark betw
 
 We need the following elementary refinement of the monotone subsequence argument. Consider a relation between positions and parts on **one** path, both linearly ordered. In a chain take strictly increasing positions and strictly increasing (respectively strictly decreasing) parts. Suppose the two maximum lengths are at most $p,q$, positive reals. Then
 ```math
-\#\{\text{positions incident to more than }p\text{ parts}\}\le pq. \tag{4}
+\#\{\text{positions incident to more than }p\text{ parts}\}\le pq.\qquad\text{(4)}
 ```
 Give each edge its longest increasing chain length ending there, an integer from $1$ to $\lfloor p\rfloor$. Among edges of one color, all parts at an earlier position are weakly later than all parts at a later position. At positions with two or more edges of this color the largest such parts therefore strictly decrease. There are at most $\lfloor q\rfloor$ such positions per color. More than $p$ edges at a position force a repeated color, proving (4). Over the whole partition, at most $Cpq$ positions have more than $Cp$ incident parts, by the union bound.
 
@@ -101,7 +101,7 @@ Use periods of $s=\lceil\eta d\rceil$ levels, with the first $w=\lceil 3ad/\eta\
 W_j=\begin{cases}
 K^4 & j\text{ wide},\\
 \lceil K^{1+10\eta}/b^j\rceil &\text{otherwise}.
-\end{cases} \tag{5}
+\end{cases}\qquad\text{(5)}
 ```
 Every width is at least $K^{1+10\eta}/b^j$. Let $T_0$ be one leaf. Build $T_j$ using a complete binary tree of height $H$ indexing $M$ rows. Each row is a rooted comb of width $W_j$, and each position carries a separate copy of $T_{j-1}$, called a cell. All labels are distinct.
 
@@ -109,13 +109,13 @@ For any nonempty subset $X$ of a copy of $T_i$, write $\rho=|X|/|T_i|$. Compare 
 ```math
 \rho\ge K^{-a(d-i)},\quad A<K
 \quad\Longrightarrow\quad R\ge b^i\rho^\delta .
-\tag{6}
+\qquad\text{(6)}
 ```
 The density condition leaves room to lose a factor $K^a$ per descent. Wide levels will also let us use single labels to count incidences, after enough descents to pay for that step.
 
 We prove (6) by strong induction, the case $i=0$ being immediate. Fix $i>0$ and a counterexample, and call its opponent $V$. Hence throughout all restrictions
 ```math
-A<K,\qquad R<b^i\rho^\delta . \tag{7}
+A<K,\qquad R<b^i\rho^\delta .\qquad\text{(7)}
 ```
 If a cell has density at least $G\rho$, the induction hypothesis inside it gives $R\ge b^{i-1}(G\rho)^\delta=b^i\rho^\delta$. Hence every cell has density less than $G\rho$. There are at least $M/(2G)\ge C$ rows with average cell density at least $\rho/2$, since the others contribute at most half of $X$. Call these rows eligible.
 
@@ -143,11 +143,11 @@ L_j(\sigma)=b^{j-1}\sigma^\delta b^{-3/\eta}
 
 Starting with $Y=X$ at $j=i$, descend one level at a time. Write $n=i-j$ for the number of descents. Each step will either give a contradiction or pass to a subset of one cell with density at least $\sigma/8$. Some steps instead guarantee an increase to at least $G\sigma$. At all stages
 ```math
-\sigma\ge\rho\,8^{-n}. \tag{8}
+\sigma\ge\rho\,8^{-n}.\qquad\text{(8)}
 ```
 At positive depth $n$ we also maintain
 ```math
-R(Y\cap P)<L_j(\sigma)\quad\text{for every part }P. \tag{9}
+R(Y\cap P)<L_j(\sigma)\quad\text{for every part }P.\qquad\text{(9)}
 ```
 The first step uses the failure of the claim in place of (9). Reaching $j=0$ at positive depth is impossible, since its one leaf lies in a part and $`L_0(1)<1`$.
 
@@ -159,13 +159,13 @@ If $n>0$ and a cell has density $\sigma'\ge G\sigma$ in $Y$, keep all its retain
 
 Otherwise every cell has density less than $G\sigma$, also true at $n=0$. At $n=0$ use the fixed eligible row. At $n>0$ choose any row with average cell density at least $\sigma/2$, possible by averaging. At least
 ```math
-W_j/(4G) \tag{10}
+W_j/(4G)\qquad\text{(10)}
 ```
 positions in that row have density at least $\sigma/4$, by the cap and the row average.
 
 Set $`\lambda_n=\min\{3,a(n+1)/2\}`$. In each position of this row the labels in any one part have density in the cell strictly below
 ```math
-\sigma K^{-\lambda_n}. \tag{11}
+\sigma K^{-\lambda_n}.\qquad\text{(11)}
 ```
 At zero depth this follows from the assumed failure, since $\lambda_0\le a$. At positive depth, a violation would give a subset of $T_{j-1}$ of density at least
 ```math
@@ -193,7 +193,7 @@ Take $p=b^i\rho^\delta/z,\ q=K/z$. The chain bounds hold by §3 and (7). The fol
 ```math
 p\le b^{n+2+3/\eta}8^{(n+1)\delta}
 \le\min\{K^{3\eta},K^{a(n+1)/8}\},
-\qquad q\le K^{1+\eta}/b^j . \tag{12}
+\qquad q\le K^{1+\eta}/b^j .\qquad\text{(12)}
 ```
 Indeed the first inequality uses (8). For the second, the base-$`K`$ logarithm of the middle expression is
 ```math
@@ -208,7 +208,7 @@ whose base-$`K`$ logarithm is at most $a/\eta+o(1)=\eta^3+o(1)$, using $d\log b/
 
 It follows that
 ```math
-Cpq<W_j/(4G),\qquad CpK^{-\lambda_n}<1/8. \tag{13}
+Cpq<W_j/(4G),\qquad CpK^{-\lambda_n}<1/8.\qquad\text{(13)}
 ```
 For the first, $4GCpq\le 8K^{1+5\eta+a/8}/b^j$. For the second, when $`\lambda_n<3`$ the exponent after allowing a factor two is at most $a/8+a(n+1)/8-a(n+1)/2\le-a/4$. When $\lambda_n=3$ use $`a/8+3\eta-3<0`$.
 

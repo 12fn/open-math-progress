@@ -78,7 +78,7 @@ N=aA-\binom{l+1}{2}-\binom{u+1}{2},\qquad
 12N=p^2+3-2[(a-A)^2+(A-F)^2+(F-a)^2]-3(l-u)^2.
 ```
 
-Hence $h\le N\le C(p)$, so $S\le p\le s$. Write $d=s-S$, giving $0\le e\le d$. Also $N=\operatorname{area}(P)+(p-3)/2+1$ by Pick's theorem or by subtracting the continuous triangles of legs $l,u$ from the rectangle of sides $a-1,A-1$. This remains true for a segment.
+Hence $h\le N\le C(p)$, so $S\le p\le s$. Write $d=s-S$, giving $0\le e\le d$. Also $N=\mathrm{area}(P)+(p-3)/2+1$ by Pick's theorem or by subtracting the continuous triangles of legs $l,u$ from the rectangle of sides $a-1,A-1$. This remains true for a segment.
 
 ## 3. Direct refutations
 
@@ -109,7 +109,7 @@ In each pair an improvement in interior count from the second row forces the fir
 **Lemma.** With $z_+=\max(z,0)$,
 
 ```math
-T((b-4e)_+)\le N-h+e/2+e^2. \tag{1}
+T((b-4e)_+)\le N-h+e/2+e^2.\qquad\text{(1)}
 ```
 
 **Proof.** Follow the perimeter counterclockwise, writing for each successive edge its incident cell center. Suppress cyclic consecutive duplicates. This closed walk $W$ takes one unit step across a pair of adjacent cells at each degree-three perimeter vertex, so has length $s-3$. Its signed area is $n_i/2=h-1-(s-3)/2$. To see this, draw the positively oriented unit center triangle at each interior molecular vertex (three incident cells). On an edge joining two adjacent centers there is one such triangle on each side for which the corresponding end of the shared cell side is internal. Two cancel. With one triangle, the remaining directed edge is exactly the traversal at the other, external end, since the triangle is to the left. With zero triangles there are two opposite traversals. Summing signed areas proves the assertion even for repeated edges. Each perimeter $(3,3)$ edge gives a right turn of $60^\circ$ in $W$. Indeed the two neighboring cells across its flanking sides lie in directions separated by $120^\circ$ about its incident center, with the missing neighbor between them on the exterior. The edge is a one-edge run of this cell, so these marked turns are distinct.
@@ -133,7 +133,7 @@ Summing, the six nonnegative arguments of the triangular costs total at least $(
 **Competitive levels.** Put $D=C(s)-h$. If $e=0$, (1) gives $b\le B(D)$. If $e>0$ and $b>21d$, we claim the stronger $b+1\le B(D)$. For $j=6v+r$, $`0\le r<6`$,
 
 ```math
-12T(j)=j^2+6j+r(6-r),\qquad B(D)=\lfloor\sqrt{12D+9}\rfloor-3. \tag{2}
+12T(j)=j^2+6j+r(6-r),\qquad B(D)=\lfloor\sqrt{12D+9}\rfloor-3.\qquad\text{(2)}
 ```
 
 Indeed $T(j)=\lceil(j^2+6j)/12\rceil$. By (1), $`e\le d<b/21`$ and $12h>(S-1)^2+3$,
@@ -158,7 +158,7 @@ The last inequality follows from $s/6>13e/12+5b/6+11/2$, immediate from the prec
 
 In fact **every** benzenoid satisfies
 ```math
-h+T(b)\le C(s). \tag{4}
+h+T(b)\le C(s).\qquad\text{(4)}
 ```
 This alternative argument makes the optimum value and the transition results independent of the gap estimate (1). We retain (1) for the assertion that all minimizers have $e=0$.
 
@@ -210,7 +210,7 @@ Suppose $M(d)\ge j_0$ with $d\ge1$. Then $B(C(S+d)-h)\ge j_0+21d+1$. Since $C(S)
 ```math
 \frac{2Sd+d^2+7}{12}\ge C(S+d)-C(S)
 \ge T(j_0+21d+1)-T(j_0+1)+1\ge T(21d+1).
-\tag{3}
+\qquad\text{(3)}
 ```
 
 Using (2), $2Sd+d^2+7\ge441d^2+168d+7$, proving $`220d<S`$. No two levels have equal scores by irrationality. This proves the optimization formula. If the winner is zero, a minimizer beats every system with fewer interior vertices. Otherwise a minimizer itself violates the conjecture.

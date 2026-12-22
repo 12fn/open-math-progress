@@ -32,7 +32,7 @@ For completeness, when $`r=0`$ and all $`b_i\ne0`$ the torus has no solutions. I
 Let $`Z`$ be the scheme in $`M`$ cut out by
 ```math
 x_i y_i=0\quad(1\le i\le n),\qquad V^t x=V^t y=0.
-\tag{7}
+\qquad\text{(7)}
 ```
 Every point of $`Z`$ is a boundary zero of $`f`$. Conversely, at a boundary zero the supports $`S,T`$ of $`x,y`$ are disjoint, nonempty, and the vectors on them are full-support null vectors on opposite sides of $`K_{S,T}`$. By the block rank condition $`|S|,|T|\ge r+1`$, and $`V_S,V_T`$ have column rank $`r`$. Consequently $`V^t x=V^t y=0`$. This proves equality as sets. The boundary is empty if $`n<2r+2`$.
 
@@ -72,7 +72,7 @@ with $`P_2`$ representing $`\bar P`$. A limiting zero at the boundary must have 
 On each component the lost count is consequently
 ```math
 \int_{Z_{S,T}} c_m(Q)
-=[h^a k^{b'}]\frac{(1+h+k)^{n-2}}{(1+h)^r(1+k)^r},           \tag{8}
+=[h^a k^{b'}]\frac{(1+h+k)^{n-2}}{(1+h)^r(1+k)^r},\qquad\text{(8)}
 ```
 by the exact sequence defining $`Q`$. The exponent is $`2d-n=n-2`$.
 

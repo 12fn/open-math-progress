@@ -23,7 +23,7 @@ This counts all sheets and includes local multiplicities at every admissible par
 
 ## Two proofs
 
-[The intersection proof](proof.md) computes the length separately on every fiber. It uses the product of two normalized root curves, clearing both field poles with the same allowance on each factor. At two infinities the coprime initial forms give length $(dL)^2$ per point for $L=\operatorname{lcm}_i q_i$. At one infinity opposite site $i$, a restricted degree drop adds $Lp_i$ to the boundary length per point. The affine part upstairs is a free cover of rank $Q$ of the requested scheme.
+[The intersection proof](proof.md) computes the length separately on every fiber. It uses the product of two normalized root curves, clearing both field poles with the same allowance on each factor. At two infinities the coprime initial forms give length $(dL)^2$ per point for $L=\mathrm{lcm}_i q_i$. At one infinity opposite site $i$, a restricted degree drop adds $Lp_i$ to the boundary length per point. The affine part upstairs is a free cover of rank $Q$ of the requested scheme.
 
 [The scaling proof](continuation.md) proves properness by valuations and local freeness by the complete-intersection property. For generic constant terms, scaling any fixed nonzero masses by $\varepsilon\to0$ gives exactly the following simple branches. Only finitely many nonzero common scalings can then give multiple solutions.
 

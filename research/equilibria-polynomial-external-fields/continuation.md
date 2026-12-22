@@ -14,7 +14,7 @@ In the exceptional case $w$ is integral and $j$ is unique. We have
 ```math
 G-\frac{w-b_j}{z-a_j}F
 =\sum_{i\ne j} H_i\left(w-b_i-\frac{z-a_i}{z-a_j}(w-b_j)\right).
-\tag{3}
+\qquad\text{(3)}
 ```
 For $i\ne j$, $w-b_i$ is a unit and $z-a_i$ has the same pole as $z-a_j$. Thus the bracket is integral and $H_i$ is in the maximal ideal, so every right-hand summand is in the maximal ideal. Divide by $z^{h_j}$. Since $\deg_z G\le h_j$ over $V$ (the pure degree-$`d`$ coefficient is required to vanish if $h_j=d-1$), the first term reduces to the nonzero leading coefficient of $G(z,b_j)$. The second reduces to zero, since $F/z^d$ and $z/(z-a_j)$ are integral, $d-h_j\le1$, and $w-b_j$ is in the maximal ideal. This is a contradiction. This entire argument at infinity also works when the masses are merely integral.
 
@@ -22,9 +22,9 @@ Now all $r_i$ are integral. At most two are nonunits by site separation. If just
 
 The valuative criterion proves properness. An affine proper morphism is finite, so $\mathcal X$ is finite over $U$.
 
-**Local freeness.** Write $U=\operatorname{Spec} A$, $\mathcal X=\operatorname{Spec} B$ and $b=\dim U$. At any closed point of $U$ take the regular local ring $R=A_{\mathfrak m}$ with regular parameters $t_1,\ldots,t_b$, and set $M=B\otimes_A R$. This is a finite $R$-module. At any maximal ideal of $M$ the ambient local ring in $U\times\mathbb A^2\times(\mathbb G_m)^n$ is regular of dimension $b+n+2$, since the maximal ideals lie over the closed point by finiteness. There the $n+2$ equations of (1), followed by $t_1,\ldots,t_b$, form a system of parameters since the fiber is finite. Regular local rings are Cohen–Macaulay, so this is a regular sequence. In particular the $t_i$ are regular in each such localization of $M$.
+**Local freeness.** Write $U=\mathrm{Spec}\, A$, $\mathcal X=\mathrm{Spec}\, B$ and $b=\dim U$. At any closed point of $U$ take the regular local ring $R=A_{\mathfrak m}$ with regular parameters $t_1,\ldots,t_b$, and set $M=B\otimes_A R$. This is a finite $R$-module. At any maximal ideal of $M$ the ambient local ring in $U\times\mathbb A^2\times(\mathbb G_m)^n$ is regular of dimension $b+n+2$, since the maximal ideals lie over the closed point by finiteness. There the $n+2$ equations of (1), followed by $t_1,\ldots,t_b$, form a system of parameters since the fiber is finite. Regular local rings are Cohen–Macaulay, so this is a regular sequence. In particular the $t_i$ are regular in each such localization of $M$.
 
-The Koszul resolution over $R$ of its residue field $k$ on these parameters therefore has no positive homology after tensoring with $M$, as can be tested at each maximal ideal of $M$. This includes $M=0$. Thus $\operatorname{Tor}_1^R(k,M)=0$. Lifting a basis of $M/\mathfrak m M$ gives a surjection $R^r\to M$ by Nakayama. The kernel reduces to zero modulo $\mathfrak m$ by the Tor vanishing and the basis property, so it vanishes by Nakayama and Noetherianity. This gives local freeness, since $B$ is finitely presented over $A$ and freeness at each maximal ideal spreads to a neighborhood. Its rank is constant by irreducibility. This justifies specialization of length even at repeated roots and special masses.
+The Koszul resolution over $R$ of its residue field $k$ on these parameters therefore has no positive homology after tensoring with $M$, as can be tested at each maximal ideal of $M$. This includes $M=0$. Thus $\mathrm{Tor}_1^R(k,M)=0$. Lifting a basis of $M/\mathfrak m M$ gives a surjection $R^r\to M$ by Nakayama. The kernel reduces to zero modulo $\mathfrak m$ by the Tor vanishing and the basis property, so it vanishes by Nakayama and Noetherianity. This gives local freeness, since $B$ is finitely presented over $A$ and freeness at each maximal ideal spreads to a neighborhood. Its rank is constant by irreducibility. This justifies specialization of length even at repeated roots and special masses.
 
 ## 2. Choice of field
 
@@ -40,7 +40,7 @@ The first two conditions exclude finitely many values of each shift by evaluatio
 
 Fix such a field. Replace $m_i$ by $\varepsilon m_i$, and use one common parameter $\tau$ with
 ```math
-M_0=\operatorname{lcm}_{i}\{p_i,2p_i-q_i\},\qquad \varepsilon=\tau^{M_0}.
+M_0=\mathrm{lcm}_{i}\{p_i,2p_i-q_i\},\qquad \varepsilon=\tau^{M_0}.
 ```
 For each nonzero $\varepsilon$ fix **one** choice of $\tau$. Write $H_i=\varepsilon m_i/r_i^{p_i}$ from now on.
 
@@ -67,7 +67,7 @@ For nonzero parameter and root the equations give the same local ideal as the or
 
 ### A crossing $(a_i,b_j)$ with $i\ne j$
 
-Both $r_i,r_j$ vanish in the limit. The map to $((z-a_i)(w-b_i),(z-a_j)(w-b_j))$ has derivative $\operatorname{diag}(b_j-b_i,a_i-a_j)$. Solve for $z,w$ in terms of $r_i^{q_i},r_j^{q_j}$ locally. The two force columns are independent at the limit. Solving their linear system with right-hand side $(A,B)$ gives holomorphic $`H_i^*,H_j^*`$ with respective nonzero limits
+Both $r_i,r_j$ vanish in the limit. The map to $((z-a_i)(w-b_i),(z-a_j)(w-b_j))$ has derivative $\mathrm{diag}(b_j-b_i,a_i-a_j)$. Solve for $z,w$ in terms of $r_i^{q_i},r_j^{q_j}$ locally. The two force columns are independent at the limit. Solving their linear system with right-hand side $(A,B)$ gives holomorphic $`H_i^*,H_j^*`$ with respective nonzero limits
 ```math
 G_* /(b_j-b_i),\qquad F_* /(a_i-a_j).
 ```

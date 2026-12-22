@@ -4,7 +4,7 @@
 ```math
 \boxed{\displaystyle
 \rho_k=\min_{\mu_1,\ldots,\mu_{k-1}\in[0,\infty]}\frac{B}{D},
-\qquad X_j=\min(k,\operatorname{Pois}(\mu_j)) .}
+\qquad X_j=\min(k,\mathrm{Pois}(\mu_j)) .}
 ```
 The counts are independent. With $S_j$ their prefix sums, $T$ is the first $`j<k`$ with $`S_j<j`$, default $k$. Here $B=\mathbb E T$, $D=k+1-\mathbb E d_T$ with deterministic $d_j=\mathbb E(k-S_j)^+$ for $`j<k`$ and $d_k=0$. At $k=1$ the value is $1/2$. For $k\ge2$ the minimizing means are **unique, strictly positive and finite**. In the compact count family of the [supplied reduction](base/proof.md), the minimizing vector of capped laws is unique too. Attainment here concerns the count formula.
 

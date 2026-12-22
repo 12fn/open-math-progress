@@ -13,7 +13,7 @@ Fix an integer $k\ge1$. A list consists of finitely many independent, nonnegativ
 Then
 \[
  r_{k,h,s_*}=r_{k,h}\quad(h\ge1),\qquad
- 0\le r_{k,B,s_*}-r_k\le 3\epsilon/8.                       \tag{1}
+ 0\le r_{k,B,s_*}-r_k\le 3\epsilon/8.\qquad\text{(1)}
 \]
 In particular, for the natural logarithm, $L=\lceil8(k+\log(8/\epsilon))\rceil$ and $H=\lceil32L/\epsilon\rceil+2$ as in [the target](TARGET.md),
 \[
@@ -27,7 +27,7 @@ For any suffix let $v_j$ be the optimum for $j$ places, $v_0=0$, with $a_j=v_j-v
 \[
  v'_j=\mathbb E\max\{v_j,X+v_{j-1}\}=v_j+\mathbb E(X-a_j)^+,
  \quad
- a'_j=\mathbb E\min\{a_{j-1},\max(a_j,X)\},\quad a_0=+\infty. \tag{2}
+ a'_j=\mathbb E\min\{a_{j-1},\max(a_j,X)\},\quad a_0=+\infty.\qquad\text{(2)}
 \]
 Indeed, after any past and present observation the suffix remains independent, and induction bounds either action and attains the better one by a measurable threshold decision. Independent private randomization cannot improve the bound. The marginal formula follows by subtraction, starting with zero marginals at the empty suffix. The clamp preserves weakly decreasing nonnegative marginals (each new marginal is between the corresponding old one and its predecessor). All expectations are finite by the bound by the sum of all rewards. The max formula is monotone in both continuation values and the observation. Always $0\le V\le P$. Both functionals scale linearly under common positive rescaling.
 
@@ -49,7 +49,7 @@ In either case write $p_i=\Pr(Y_i>0)$. When cutting, put $q=\Pr(N<k)$. Independe
 \]
 On $N\ge k$ the prophet loses nothing, even if some discarded observations equal $t$. On $N<k$ the loss is at most $kt$, from at most $k$ discarded values. As $P\ge kt(1-q)$, the relative loss is at most $q/(1-q)\le \epsilon/8$. Including the case without cutting, we have
 \[
- \sum_i p_i\le R,\qquad P_Y\ge(1-\epsilon/8)P.             \tag{3}
+ \sum_i p_i\le R,\qquad P_Y\ge(1-\epsilon/8)P.\qquad\text{(3)}
 \]
 
 ### Keeping only the first positive per block
@@ -69,7 +69,7 @@ In particular $P_Z>0$. Since $V_Z\le P_Z$ and the coupled realized sum for $Z$ n
 \[
  \frac{V_Z}{P_Z}-\frac VP
  = \frac{V_Z}{P_Z}\frac{P-P_Z}{P}+\frac{V_Z-V}{P}
- \le\frac{P-P_Z}{P}\le\epsilon/8+\delta=3\epsilon/8 .        \tag{4}
+ \le\frac{P-P_Z}{P}\le\epsilon/8+\delta=3\epsilon/8 .\qquad\text{(4)}
 \]
 The compressed list is admissible for $r_{k,B}$, so $r_{k,B}-3\epsilon/8$ lower bounds every original ratio. The other direction follows by inclusion. Since $\log 2\ge1/2$ (integrate $1/x$ on $[1,2]$), $m\le 1+2\log(8/\epsilon)$, so $R\le L$ and $B\le H$. The integer construction never needs a decision about rounding a real logarithm.
 
@@ -82,19 +82,19 @@ Fix $h\ge1$. Pad a shorter list with zeros to length $h$. Use $v_{i,j}$ for the 
 \]
 Here $1=u_1\ge\dots\ge u_{h+1}=0$, $\sum e_i=1$, $W_h=0$ and all the $W_i$ lie in $[0,1]$. For any list $U$ write $P_j(U)$ for its prophet expectation with $j$ places, $P_0(U)=0$. Dropping $W_h$, write $W=(W_1,\ldots,W_{h-1})$. Evaluate the capped list, including its last zero, on the indices selected by the original prophet on each outcome. This shows that the original top sum exceeds the capped one by at most the sum of the excesses. Hence
 \[
-                     P\le1+P_k(W).                           \tag{5}
+                     P\le1+P_k(W).\qquad\text{(5)}
 \]
 
 Replace the last position by an independent offer $T_J$ paying $J$ with probability $1/J$, zero otherwise, $J\ge1$. The one-place and all higher positive-capacity values for $T_J$ alone equal 1. In the list $(W,T_J)$, for $1\le i\le h$ and $1\le j\le k$,
 \[
-             \widetilde v_{i,j}=v_{i,j}+1-u_i.               \tag{6}
+             \widetilde v_{i,j}=v_{i,j}+1-u_i.\qquad\text{(6)}
 \]
 At $i=h$ this says $1=\mathbb E X_h+1-u_h$. In a backwards step, the one-place value stays 1 since $W_i\le1$. For $j\ge2$ both continuation values in the max receive the common shift $1-u_{i+1}$. The original threshold $v_{i+1,j}-v_{i+1,j-1}$ is at most $u_{i+1}$ by (2). Capping at $u_{i+1}$ therefore decreases the expected max by **exactly** $e_i$. The net shift is $1-u_i$, proving (6). In particular all initial values agree exactly. This computation handles unbounded tails with finite first moments. Merely truncating at a fixed finite amount without compensating the excess would lack a uniform relative bound.
 
 For any list $U$ of independent ordinary offers in $[0,1]$ independent of $T_J$,
 \[
  P_k(U,T_J)=1+P_k(U)-\frac{P_k(U)-P_{k-1}(U)}J,
- \qquad 0\le P_k(U)-P_{k-1}(U)\le1 .                       \tag{7}
+ \qquad 0\le P_k(U)-P_{k-1}(U)\le1 .\qquad\text{(7)}
 \]
 On success the terminal offer may always be included. Call $D(U)=1+P_k(U)$ the limiting benchmark. The online value is independent of $J$ and at most $P_k(U,T_J)$. In particular $P_k(W,T_J)\ge P-1/J$ with exactly the original online optimum.
 
@@ -107,11 +107,11 @@ Let $n=h-1$. Process the $n$ ordinary positions **backwards**, starting with mar
 The ordinary offer takes the **old** value $a_\ell$ with probability $q_\ell-q_{\ell-1}$ for $1\le\ell\le k$. All draws are independent. Keep labels even if values coincide. Simultaneously update
 \[
  a'_1=1,\qquad a'_j=(1-q_{j-1})a_j+q_{j-1}a_{j-1}
-                 \quad(2\le j\le k).                         \tag{8}
+                 \quad(2\le j\le k).\qquad\text{(8)}
 \]
 This is (2), since on labels less than $j$ the clamp returns $a_{j-1}$ and otherwise it returns $a_j$. The row and the continuation vector are deterministic, with no dependence on realized future draws. Write $U(q)$ for the ordinary list in chronological order, $A(q)$ for the sum of the final marginals, and $D(q)=D(U(q))$. Then
 \[
- \boxed{\displaystyle r_{k,h}=r_{k,h,s_*}=\min_q A(q)/D(q).} \tag{9}
+ \boxed{\displaystyle r_{k,h}=r_{k,h,s_*}=\min_q A(q)/D(q).}\qquad\text{(9)}
 \]
 The empty array is allowed when $h=1$. The row at $k=1$ has no free parameter.
 
@@ -145,18 +145,18 @@ Round every free $q_\ell$ upwards to a multiple of $1/M$ for an integer $M\ge1$,
 
 Couple label draws by independent uniforms, one at each position, using the first label whose cumulative mass reaches the uniform. The rounded label is weakly smaller, and the old prices used to construct that offer are coordinatewise higher and weakly decreasing in label. Thus the rounded offers are weakly higher pathwise, so $D(\bar q)\ge D(q)$. Also $A(\bar q)\le A(q)+kn/M$. Applying the rounding to a minimizer of (9) gives $g\le(A(q)+kn/M)/D(q)$ for the finite grid minimum $g$. Conversely grid arrays are admissible in (9). Thus
 \[
-        g-kn/M\le r_{k,h}\le g .                               \tag{10}
+        g-kn/M\le r_{k,h}\le g .\qquad\text{(10)}
 \]
 Only $D(q)\ge1$ is needed for the error bound. A grid minimizer with finite terminal prize $J$ has actual ratio $w$ satisfying
 \[
          0\le w-g=\frac{A}{P_k(U,T_J)}\frac{D-P_k(U,T_J)}{D}
-                     \le 1/J                                  \tag{11}
+                     \le 1/J\qquad\text{(11)}
 \]
 by (7) and feasibility.
 
 Use $h=B$, $n=B-1$, $M=\max(1,\lceil4kn/\epsilon\rceil)$ and $J=\lceil4/\epsilon\rceil$. Enumerate every array of $n$ rows of weakly increasing integers from 0 through $M$ in the $k-1$ free entries, dividing by $M$. Evaluate (8) and compute the prophet by summing over independent label tuples, or by §6 below. Retain a minimizer, reverse the generated ordinary offers into chronological order, and append $T_J$. Return this rational list and
 \[
-   \boxed{\left[\max(0,g-kn/M-3\epsilon/8),\ w\right]}.         \tag{12}
+   \boxed{\left[\max(0,g-kn/M-3\epsilon/8),\ w\right]}.\qquad\text{(12)}
 \]
 Equations (1), (10) and (11) prove coverage and width at most $7\epsilon/8$. The lower endpoint is valid for the unrestricted infimum. All loops are finite, all probabilities and values rational, and the denominator is positive. A requested tolerance greater than one can be replaced by one. In particular this is an effective procedure with no oracle for exact real coefficients or for the original laws.
 

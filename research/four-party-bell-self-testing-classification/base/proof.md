@@ -8,7 +8,7 @@ This is a paper proof with small exact certificates. The [checker](check.py) use
 
 Let $u=\sum_{j=0}^3 2^j u_j$, and likewise for $s$. Put
 $$
- f_N(u)=(-1)^{\operatorname{bit}_u(N)},\qquad
+ f_N(u)=(-1)^{\mathrm{bit}_u(N)},\qquad
  \beta_s=2^{-4}\sum_{u=0}^{15}f_N(u)(-1)^{s\cdot u},\qquad
  P_N(z)=\sum_{s=0}^{15}\beta_s\prod_{j=0}^3 z_j^{s_j}.
 $$
@@ -86,7 +86,7 @@ For seed 25 divide each $t_i$ by $\sqrt3$ to work with $\sqrt{33}$ and account f
 For $j=0,1$ let $L_j$ be the increasing list of $0\le u<16$ with $|u|\equiv j\pmod 2$. Define the column $m_j$ with entries $\prod_{i<4}v_i[u_i]$ for $u\in L_j$, and $q_j$ with entries $C_n(u+16j)$ in the same order. Maximizing over the last vector gives squared norm $\sum_j(q_j^t m_j)^2$. The certificate for seed $n$ is the exact polynomial identity
 $$
  T\prod_{i<4}\|v_i\|^2-\sum_j(q_j^t m_j)^2
- =\frac{1}{d}\sum_j m_j^t G_j m_j,\qquad G_j\succeq0. \tag{1}
+ =\frac{1}{d}\sum_j m_j^t G_j m_j,\qquad G_j\succeq0.\qquad\text{(1)}
 $$
 [grams.json](grams.json) gives $[d,\text{rows}]$ with $d>0$ and the eight rows of $G_0$ followed by the eight of $G_1$. The denominators are 9 for 3, 25 and 301 and 1 otherwise. The checker performs the following finite tests for every matrix.
 

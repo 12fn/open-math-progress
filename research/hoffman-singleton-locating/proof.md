@@ -59,7 +59,7 @@ retaining multiplicities. The cost $h$ occurs $\binom jh 2^{5-j}$ times. If a cl
 $$
  \sum_{i\in J}m_i\ \ge\
  \sum_{a=0}^5 L(n_a, |J\setminus\{a\}|),
- \qquad (n_i,m_i)=T(C_i). \tag{1}
+ \qquad (n_i,m_i)=T(C_i).\qquad\text{(1)}
 $$
 The left side counts the same ones by columns. The Lean theorem `profile_bound` proves the threshold version of (1). Indeed, if $t$ is the $n$-th smallest price in a multiset, then $nt$ less the sum of $(t-p)_+$ over all its prices $p$ is exactly the sum of its $n$ smallest prices. Prices below $t$ each contribute their full discount and the remaining slots cost $t$. This holds even if many bit patterns cannot be realised in $H$.
 

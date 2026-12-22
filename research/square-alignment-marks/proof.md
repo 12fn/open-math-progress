@@ -69,7 +69,7 @@ The first letter in each line of an order's .bound file specifies the following 
 * U supplies a constant $`U`$. The two index fields are zero.
 * L supplies $`a,b,\lambda_{ab}`$, with $`\lambda_{ab}\ge0`$. Missing weights are zero. Put $`W=\sum\lambda_{ab}>0`$.
 * B supplies $`a,b,\beta_{ab}`$. For a pixel $`i`$, the distances to the nearer horizontal and nearer vertical edges, in decreasing order, specify its $`a,b`$. Write $`\beta_i=\beta_{ab}`$. Missing values are zero.
-* C supplies $`w\ge0`$ followed by an odd list of signed indices $`v`$ from $`\{\pm1,\ldots,\pm(N+1)\}`$. Repetitions are allowed. Put $`l_v(y)=\sum_{j\in v}\operatorname{sgn}(j)y_{|j|}`$. Average over the eight rotations and reflections $`g`$ of the square, fixing the constant coordinate. Transform each occurrence in the list, counting all eight group elements even for symmetric lists.
+* C supplies $`w\ge0`$ followed by an odd list of signed indices $`v`$ from $`\{\pm1,\ldots,\pm(N+1)\}`$. Repetitions are allowed. Put $`l_v(y)=\sum_{j\in v}\mathrm{sgn}(j)y_{|j|}`$. Average over the eight rotations and reflections $`g`$ of the square, fixing the constant coordinate. Transform each occurrence in the list, counting all eight group elements even for symmetric lists.
 
 Form the homogeneous quadratic
 ```math

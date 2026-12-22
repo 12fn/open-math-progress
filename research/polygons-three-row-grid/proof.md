@@ -45,7 +45,7 @@ Use $\binom{i+j}i=\sum_k\binom ik\binom jk$ by selecting $i$ objects from groups
 $\sum_i\binom mi\binom ik t^i=\binom mk t^k(1+t)^{m-k}$ by choosing the marked $k$ first. Substitution yields
 $$
  a_n=[x^{n-2}]\frac{(1+x)^2}{(1-x)^{2n}}
- \sum_{k=0}^{n-1}\binom{n-1}k^2 x^{2k}. \tag{1}
+ \sum_{k=0}^{n-1}\binom{n-1}k^2 x^{2k}.\qquad\text{(1)}
 $$
 The sum is the constant Laurent coefficient in $z$ of $P^{n-1}$ with
 $P=(1+xz)(1+x/z)$. Set
@@ -77,7 +77,7 @@ $$
  K_3&=A u^3+Buv^2,\qquad A=2(b+e),\quad B=6b,\\
  K_4&=2(c+f)u^4+12cu^2v^2+2cv^4,\\
  J(hW)&=2ihu+h^2 av^2+O_W(h^3).
-\end{aligned} \tag{2}
+\end{aligned}\qquad\text{(2)}
 $$
 For the last line the two copies of $\log(1+x)$ cancel the pure $\theta$ terms of $\log P$.
 

@@ -44,7 +44,7 @@ For positive $x,y\le H$, write a row $(x,y)$ for the triple $\{0,x,x+y\}$. Its d
 For $r=9,15$ we also use individual rows developed by translations congruent to $i$ modulo three, called color $i$. A pair has key $(d,p\bmod3)$ when its unique shorter clockwise arc starts at $p$ and has length $d$. Adding $i+3j$ for $0\le j<v/3$ to the start of an arc runs once through its translated residue class, since $3\mid v$. Thus each starter pair covers every pair of its translated key exactly once. The keys of a row of color $i$ are, with second coordinates reduced modulo three,
 $$
 (x,i),\quad(y,i+x),\quad
-\begin{cases}(z,i)&x+y=z,\\ (z,i+x+y)&x+y+z=v.\end{cases} \tag{1}
+\begin{cases}(z,i)&x+y=z,\\ (z,i+x+y)&x+y+z=v.\end{cases}\qquad\text{(1)}
 $$
 This follows by orienting the last pair from $0$ or from $x+y$ as appropriate. An ordinary row contributes all three colors at each distance. Using every key exactly once covers every pair exactly once, and also rules out repeated developed triples.
 
@@ -88,7 +88,7 @@ Use $e=1$ for type C and zero otherwise, except where specified. A middle row ha
 
 Each of $j,l,m$ runs through $[0,2t]$ once. For $e=0$, $j+l-t$ runs through the evens from $0$ to $2t$ then the odds from $1$ to $2t-1$. For $e=1$ the pairs $(j,l)$ are interchanged because $t+1\equiv-t\pmod{2t+1}$. As $j+l+m=3t$, the full multiset of entries $x,y,x+y$ is
 $$
- F=[X,X+2t]+[Y,Y+2t]+[Z,Z+2t],\qquad Z=X+Y+t, \tag{2}
+ F=[X,X+2t]+[Y,Y+2t]+[Z,Z+2t],\qquad Z=X+Y+t,\qquad\text{(2)}
 $$
 where $+$ means multiset union. We delete whole rows before use. In all the new cases $Z\ge U$, and coverage below ensures retained sums do not exceed $H$.
 

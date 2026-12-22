@@ -83,14 +83,14 @@ Set $`H=\max(1,k-1)`$. For $`h\ge H`$ take a common matrix $`B_h=B`$ and use $`R
 
 ```math
 B_h=z(R_h+B_{h+1}J)E_h\qquad(h\ge1).
-\tag{1}
+\qquad\text{(1)}
 ```
 
 At the top this is a single quadratic matrix equation with unique zero-constant solution, since the right side has a factor $`z`$. For lower heights it is linear in $`B_h`$ with invertible constant coefficient. Now put $`J_0`$ equal to the first $`s`$ columns of $`J`$. Then
 
 ```math
 F_k(z,q)=\mathbf1^\top[I-z(I+B_1)J_0]^{-1}e.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 To verify the construction, set $`a_0=[I-z(I+B_1)J_0]^{-1}e`$, $`d_0=0`$, and recursively set $`d_h=zJv_{h-1},\ a_h=B_hd_h`$ for positive heights. These columns vanish to order at least $`h`$. Equation (1) gives $`a_h=zR_hv_h+a_{h+1}`$ using the chosen top convention. At zero the equation is $`a_0=e+zJv_0+a_1`$. Telescoping recovers the suffix equations with the top convention. Those equations determine each degree from the preceding degree, and the actual path columns also satisfy them. Hence the constructed columns are the path columns. This avoids assuming that an arbitrary artificial boundary word is realizable.
@@ -141,7 +141,7 @@ Here $`H=1`$. Write $`E=\binom B I`$, $`C=zJE`$, and $`b_i`$ for the sum of colu
 
 ```math
 C=z\begin{pmatrix}b_1&b_2\\1&1\end{pmatrix},\qquad
-F_2=\frac{1}{1-z(1+b_1)}=\frac{1}{1-\operatorname{tr}C}.
+F_2=\frac{1}{1-z(1+b_1)}=\frac{1}{1-\mathrm{tr}\,C}.
 ```
 
 The first fraction for the series follows by summing $`a_0=e+z(I+B)J_0a_0`$, since $`J_0a_0=e\,\mathbf1^\top a_0`$.

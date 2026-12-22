@@ -57,7 +57,7 @@ Indeed insert the integral for $g$, apply Tonelli again and set $v=(1+u^{1/n})s^
 ```math
 \boxed{S'(0+)=\frac{J_3\Gamma(1-n)/D(0)-J_1}{2D(0)}
 =\frac{I_1(n)}2\,[F(n)-1]},\qquad
-F(n)=\frac{\Gamma(3n)\Gamma(1-n)}{n\Gamma(n)^2}\frac{I_3(n)}{I_1(n)} . \tag{1}
+F(n)=\frac{\Gamma(3n)\Gamma(1-n)}{n\Gamma(n)^2}\frac{I_3(n)}{I_1(n)} .\qquad\text{(1)}
 ```
 Thus $\sigma_{\rm los}(R)=\sqrt{S(0)}+R^2 S'(0+)/(2\sqrt{S(0)})+o(R^2)$ in this range.
 
@@ -74,13 +74,13 @@ h(x)=q(x)/w(x)=x^{1-a}g(x)/(2a),\quad x>0.
 Since $`p(\sqrt x)=\int_x^\infty q(v)\,dv`$ and $`f(x)=\int_x^\infty w(v)\,dv`$ (also at zero by limits), integration first in $z$ by Tonelli gives
 ```math
 P(t)=\int_0^\infty y^{1/2}q(t+y)\,dy,\qquad
-D(t)=\int_0^\infty y^{1/2}w(t+y)\,dy. \tag{2}
+D(t)=\int_0^\infty y^{1/2}w(t+y)\,dy.\qquad\text{(2)}
 ```
 Here $y=v-t$ and the allowed $z$ interval has length $\sqrt y$. The first derivatives in §2, by the substitution $y=z^2$, are $-1/2$ times the corresponding integrals with $y^{-1/2}$ replacing $y^{1/2}$ wherever finite.
 
 In particular $S(t)$ is a weighted average of $h(t+y)$. Since $g(x)\le m(\infty)x^{-3/2}$ this gives $`0<S(t)\le m(\infty)t^{-1/2-a}/(2a)`$ for $t>0$. Also, for the probability measure with density $y^{1/2} w(t+y)/D(t)$, we have
 ```math
-S'(t)=-\tfrac12\operatorname{Cov}\big(h(t+y),1/y\big). \tag{3}
+S'(t)=-\tfrac12\mathrm{Cov}\,\big(h(t+y),1/y\big).\qquad\text{(3)}
 ```
 We use this at $t>0$ or at $t=0$ for $`n<1`$. All moments appearing here are finite by Sections 1–2. Where $h$ strictly decreases throughout $(t,\infty)$ the covariance is strictly positive. Indeed twice the covariance is the expectation of the product of differences of the two functions on two independent draws. Expansion is integrable by the same moments and independence, and the product is positive off the diagonal.
 
@@ -94,7 +94,7 @@ Now $`g/f=\int_0^1 u^2\exp[(1-u^{1/n})x^a]\,du`$ increases strictly from $1/3$ t
 
 The equation is
 ```math
-\boxed{\Gamma(3n)\Gamma(1-n) I_3(n)=n\Gamma(n)^2 I_1(n)},\qquad 0<n<1. \tag{4}
+\boxed{\Gamma(3n)\Gamma(1-n) I_3(n)=n\Gamma(n)^2 I_1(n)},\qquad 0<n<1.\qquad\text{(4)}
 ```
 Section 3 excludes solutions through $1/2$. For $`1/2\le n<1`$, let $\psi=(\log\Gamma)'$. We need only that $\psi$ increases and $\psi(x+1)=\psi(x)+1/x$. Indeed, on compact positive parameter intervals the gamma integral may be differentiated twice by domination with endpoint powers of its variable times $e^{-v}(1+|\log v|^2)$. The second derivative of $\log\Gamma$ is the positive variance of $\log v$ under the normalized gamma density. Integration by parts gives the gamma recurrence, hence the stated identity.
 
@@ -141,7 +141,7 @@ It remains to handle $`a<1`$ globally. Averages of peaked functions need justifi
 Fix such a $t$, let $\lambda=S(t)$ and put $k(x)=q(x)-\lambda w(x)=w(x)(h(x)-\lambda)$. From (2) and its first derivative, $H=P-\lambda D$ has $H(t)=H'(t)=0$, so
 ```math
 \int_0^\infty y^{1/2}k(t+y)\,dy
-=\int_0^\infty y^{-1/2}k(t+y)\,dy=0. \tag{5}
+=\int_0^\infty y^{-1/2}k(t+y)\,dy=0.\qquad\text{(5)}
 ```
 These are absolutely convergent. The single peak of $h$ and $\lambda>0$ allow at most two sign changes, with negative eventual sign. A constant sign is impossible. A single change from positive to negative at $b$ would make the integral of $(y-b)y^{-1/2}k(t+y)$ strictly negative, contradicting (5). Hence there are two crossings $`0<c<b`$, with signs $-,+,-$ in order. In particular $`h(t)<\lambda`$ and $h$ increases up to the first crossing. Since $w$ decreases for $`a<1`$, $k(t+y)>k(t)$ for $`0<y\le c`$.
 
@@ -152,7 +152,7 @@ The second identity in (5) implies $`\int_c^\infty y^{-1/2}k(t+y)\,dy>0`$. The p
 ```
 This and $`k(t)<0`$ yield
 ```math
-\int_0^\infty y^{-3/2}\big[k(t+y)-k(t)\big]\,dy>0 . \tag{6}
+\int_0^\infty y^{-3/2}\big[k(t+y)-k(t)\big]\,dy>0 .\qquad\text{(6)}
 ```
 The subtraction makes the integral convergent at zero by smoothness and leaves an integrable tail at infinity.
 

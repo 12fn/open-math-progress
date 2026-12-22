@@ -142,7 +142,7 @@ This agrees with the earlier criterion. Equality fails strict positivity. At $`g
 Fix $`g\ne0`$ and let
 
 ```math
- \epsilon=\operatorname{sign}g,\qquad U=d/g^2,\qquad
+ \epsilon=\mathrm{sign}\,g,\qquad U=d/g^2,\qquad
  K=H/|g|+\epsilon,\qquad T=K-\epsilon,\qquad W=K+\epsilon.
 ```
 
@@ -258,8 +258,8 @@ Here is a finite **height-free sign test** for precisely which parameters give g
 For any real polynomial $`S`$ of positive degree $`m`$ let $`X`$ be the matrix of multiplication by $`x`$ modulo $`S`$ in the basis $`1,x,\ldots,x^{m-1}`$. For any polynomial $`h`$ form
 
 ```math
- \mathcal T_S(h)=\operatorname{sig}
- \left[\operatorname{tr}\left(h(X)X^{i+j}\right)\right]_{0\le i,j<m},
+ \mathcal T_S(h)=\mathrm{sig}\,
+ \left[\mathrm{tr}\,\left(h(X)X^{i+j}\right)\right]_{0\le i,j<m},
  \qquad
  C_S(h)=\frac{\mathcal T_S(h)+\mathcal T_S(xh)}2,
 ```
@@ -285,7 +285,7 @@ Thus the regions of one, two or three stable ranges are exactly $`w+i=0,1,2`$ re
 
 **Proof of the test.** Over the complex numbers $`X`$ has characteristic polynomial $`S`$ divided by its leading coefficient, by the companion matrix form. Triangularization gives the trace form on a real polynomial $`z`$ of degree $`<m`$ as
 $`\sum_{\rho} m_\rho h(\rho) z(\rho)^2`$,
-with distinct roots $`\rho`$ and multiplicities $`m_\rho`$. Interpolation at the distinct roots is surjective onto the real values and arbitrary conjugate-paired complex values, by uniqueness of the interpolant of degree less than the number of distinct roots and conjugation. Nonreal pairs contribute zero signature, since a nonzero multiple inside the real part of a complex square gives one positive and one negative square. Each real root contributes $`\operatorname{sign}h(\rho)`$, counted once. Thus $`C_S(h)`$ sums these signs just on the positive roots when $`S(0)\ne0`$, as holds here.
+with distinct roots $`\rho`$ and multiplicities $`m_\rho`$. Interpolation at the distinct roots is surjective onto the real values and arbitrary conjugate-paired complex values, by uniqueness of the interpolant of degree less than the number of distinct roots and conjugation. Nonreal pairs contribute zero signature, since a nonzero multiple inside the real part of a complex square gives one positive and one negative square. Each real root contributes $`\mathrm{sign}\,h(\rho)`$, counted once. Thus $`C_S(h)`$ sums these signs just on the positive roots when $`S(0)\ne0`$, as holds here.
 
 A root of multiplicity $`j`$ is present in $`S_j`$ and has $`h_j\ne0`$. Higher multiplicities contribute zero there, and lower ones are absent. Hence $`N_j`$ counts exactly the positive roots of multiplicity $`j`$. Each positive-width gap has two odd endpoints, and every odd root is such an endpoint, since the ends of the domain are stable. An even root is isolated in the excluded set precisely when its first nonzero derivative is positive, giving the stated half-sums. This proves the characterization.
 

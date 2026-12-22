@@ -67,7 +67,7 @@ The short seed is the concatenation, in increasing $j$, of
 $0^j1^{b-j}$ for $1\le j<n$. After left padding to length $k$ it is
 
 $$
-\prod_{j=0}^{n-1}\big(1^{n-j}0^j1^{3n}\big) \tag{1}
+\prod_{j=0}^{n-1}\big(1^{n-j}0^j1^{3n}\big)\qquad\text{(1)}
 $$
 
 where the product denotes concatenation. Indeed, the number of ones after the
@@ -158,7 +158,7 @@ an eventual period. Restricting the latter shift to each column
 shows that $p$ is a period there, eventually. Hence $p$ is divisible
 by all $u_j=2jb+1$ for $1\le j\le n$.
 
-Let $D=\operatorname{lcm}(u_1,\ldots,u_n)$. For each prime dividing
+Let $D=\mathrm{lcm}(u_1,\ldots,u_n)$. For each prime dividing
 the product, choose $j$ at which its valuation in $u_j$ is maximal.
 For $h\ne j$ its power in $u_h$ also divides $u_j$, hence divides
 $2b(h-j)$. It is coprime to $2b$, so that power divides $|h-j|$.

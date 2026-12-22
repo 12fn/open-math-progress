@@ -31,7 +31,7 @@ Fix $`d\ge2`$. Consider real row vectors satisfying, for $`u\ge0`$,
 
 ```math
  v_u=\sum_{j=0}^{u+d}p_{uj}v_j,\qquad
- p_{uj}\ge0,\quad \sum_j p_{uj}\le 1,\quad a_u=p_{u,u+d}>0. \tag{1}
+ p_{uj}\ge0,\quad \sum_j p_{uj}\le 1,\quad a_u=p_{u,u+d}>0.\qquad\text{(1)}
 ```
 
 The sums run only over the indicated indices. The first $`d`$ rows determine all subsequent rows by solving for the last term. Use zero-based unit rows $`e_i`$.
@@ -42,13 +42,13 @@ The sums run only over the indicated indices. The first $`d`$ rows determine all
 In both cases
 
 ```math
- F_{n+1}=(-1)^{d-1} r_n F_n,\qquad 1\le r_n\le 1/a_n. \tag{2}
+ F_{n+1}=(-1)^{d-1} r_n F_n,\qquad 1\le r_n\le 1/a_n.\qquad\text{(2)}
 ```
 
 The initial determinants are $`1`$ for full rows and
 
 ```math
- F_0=(-1)^{d-1}\frac{\sum_{i=0}^{d-1}\ell_i}{\ell_{d-1}} \tag{3}
+ F_0=(-1)^{d-1}\frac{\sum_{i=0}^{d-1}\ell_i}{\ell_{d-1}}\qquad\text{(3)}
 ```
 
 for differences.
@@ -59,7 +59,7 @@ In (1) at $`u=n`$, reserve the term $`a_n v_{n+d}`$ and put the missing probabil
 
 ```math
  v_n=a_n v_{n+d}+b_0v_n+\sum_{i=1}^{d-1}b_i v_{n+i}+b_*\mathbf 0,
- \qquad b_i,b_*\ge0,\quad b_*+\sum_{i=0}^{d-1} b_i=1-a_n. \tag{4}
+ \qquad b_i,b_*\ge0,\quad b_*+\sum_{i=0}^{d-1} b_i=1-a_n.\qquad\text{(4)}
 ```
 
 Here $`b_*=0`$ in the difference case, since even zero was expanded in current rows. In particular $`a_n\le1-b_0\le1`$. Move $`b_0 v_n`$ to the left and divide by $`1-b_0`$. This expresses $`v_n`$ in $`K_{n+1}`$. The other defining vertices are retained, so $`K_n\subseteq K_{n+1}`$, proving the induction.
@@ -104,7 +104,7 @@ At reserve $`u`$, retain a pair of claims $`(i,k)`$ with weight $`x_i y_k`$ prec
 
 ```math
  s_m v_r=v_{r-d}-\sum_{j=1}^{r-1}s_{r+m-j}v_j
- +(x_{r+m-1}y_0+x_{r+m-2}y_1)v_1+x_{r+m-2}y_0v_2. \tag{5}
+ +(x_{r+m-1}y_0+x_{r+m-2}y_1)v_1+x_{r+m-2}y_0v_2.\qquad\text{(5)}
 ```
 
 For $`m=0`$ the corrections act on unit rows 1 and 2. For $`m=1`$ they act on $`(0,1)`$ and $`(\bar\alpha_2,\bar\beta_2)`$ respectively, giving both barred recursions including the $`x_{r-1}y_0v_2`$ term. Thus (5) reproduces the actual definitions on pp. 5–6. The matrices on pp. 6–7 use the differences in exactly the order of the lemma.

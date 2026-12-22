@@ -30,7 +30,7 @@ Throughout, $`J`$ denotes an all-ones matrix and $`{\bf1}`$ an all-ones column, 
 
 For a $`D`$ of degree $`d<z`$, the adjacency eigenvalues lie in $`[-d,d]`$ by the maximum row sum norm. Expansion on each eigenvalue gives
 ```math
- \log(c_D(z)/z^{|D|})=-\sum_{j\ge1}\frac{{\rm tr}\,A_D^j}{jz^j}. \tag{1}
+ \log(c_D(z)/z^{|D|})=-\sum_{j\ge1}\frac{{\rm tr}\,A_D^j}{jz^j}.\qquad\text{(1)}
 ```
 All traces are nonnegative by counting closed walks.
 
@@ -84,7 +84,7 @@ Both graphs are $`d`$-regular and have equal first and second traces. Using $`{\
 ```math
  z^4\log\frac{c_F(z)}{c_D(z)}
  \ \ge\ \frac{2d^4}4-5h^2 z
- -\frac{30h^4+20h^3+60h^2+5h}{4(1-d/z)}. \tag{2}
+ -\frac{30h^4+20h^3+60h^2+5h}{4(1-d/z)}.\qquad\text{(2)}
 ```
 For $`t=h/32`$, we have $`d/z<1/1000`$, $`5z/h^2<0.4`$ and $`(30+20/h+60/h^2+5/h^3)/(4(1-d/z))<7.6`$, directly from $`h\ge65536`$. The first term is at least $`8h^4`$, so the comparison is strict. More generally if $`t=\lfloor ch\rfloor`$ with fixed $`0<c<1/25`$, the right side divided by $`h^4`$ tends to $`1/2-25c/2>0`$.
 
@@ -94,13 +94,13 @@ The triangle count is what disqualifies $`F`$ in the eventual polynomial. Its sa
 
 Use two copies of $`F`$, and write $`b=({\bf1}_v,-{\bf1}_v)^T`$ with the two blocks stacked. We seek a sign matrix $`Y`$ with $`N`$ columns whose rows each sum to zero and whose Gram matrix is
 ```math
- K=(Nt+4d)I-tJ+bb^T-4{\rm diag}(A_F,A_F). \tag{3}
+ K=(Nt+4d)I-tJ+bb^T-4{\rm diag}(A_F,A_F).\qquad\text{(3)}
 ```
 Its diagonal is $`(N-1)t+4d+1=m`$. Multiply individual rows by signs so the first column is positive. Encode negative entries in the remaining columns by 1 and positive entries by 0. Equivalently, $`X=YU/2`$ after the sign changes, with columns of $`U`$ given by $`e_0-e_j`$, $`1\le j<N`$. These form a basis of $`{\bf1}^\perp`$, with $`\det U^TU=N`$. Hence
 ```math
  \det X^TX=N\det\big((K/4)|_{{\bf1}^\perp}\big)
  =N p(t+1)\left(\frac{c_F(z)}{pt}\right)^2
- =\frac{4(t+1)}{t^2}c_F(z)^2. \tag{4}
+ =\frac{4(t+1)}{t^2}c_F(z)^2.\qquad\text{(4)}
 ```
 Indeed on $`b`$ the eigenvalue of $`K/4`$ is $`pt+p`$, and on the sum-zero subspace of each block one uses $`zI-A_F`$ with the constant factor $`z-d=pt`$ removed. Theorem 1.2 and (2) now give the desired anomaly once (3) has been realized.
 
@@ -126,7 +126,7 @@ This is (3) with $`t=2`$, degree $`2h`$ and the matchings omitted.
 
 Order the $`N`$ columns in $`v`$ pairs according to the two copies of the matching, and let $`M_*`$ interchange the two entries of every pair. We will add
 ```math
- (Ns+4)I_N-sJ_N-4M_* . \tag{5}
+ (Ns+4)I_N-sJ_N-4M_* .\qquad\text{(5)}
 ```
 An order-$`v`$ Hadamard exists by doubling order 20 (use $`q=19`$). Take $`s`$ copies with the all-ones row deleted in each, and duplicate every column into its pair. Also take $`v`$ orthogonal sign columns of length $`vs+4`$, replacing every entry $`x`$ by $`(x,-x)`$. All the rows are balanced. Their combined Gram is
 ```math
@@ -158,17 +158,17 @@ Given any binary design take $`Y=[{\bf1},J-2X]`$, let $`K=Y^TY`$, $`H=I-J/N`$, a
 ```
 Thus $`S_{ii}=r`$, and if the sign rows have sums $`2w_l`$, then $`a=\sum w_l^2`$ and $`g_i=2\sum_l w_lY_{li}`$. In particular $`a`$ is a nonnegative integer vanishing exactly for balanced rows. The change of basis used in (4) works even without balance, since $`HU=U`$. Thus
 ```math
- \det X^TX=\frac{N}{4^n}\det\big(Nt I_n+(HSH)|_{{\bf1}^\perp}\big).  \tag{6}
+ \det X^TX=\frac{N}{4^n}\det\big(Nt I_n+(HSH)|_{{\bf1}^\perp}\big).\qquad\text{(6)}
 ```
 The indicated matrix is positive semidefinite. The first two power sums of its shifts from $`Nt`$ are
 ```math
- L=Nr-4a/N,\qquad W=\|S\|_F^2-2\|g\|^2/N+(4a/N)^2, \tag{7}
+ L=Nr-4a/N,\qquad W=\|S\|_F^2-2\|g\|^2/N+(4a/N)^2,\qquad\text{(7)}
 ```
 by expanding the traces with $`H^2=H`$.
 
 There is a partition into two classes, possibly with one empty, such that entries of $`S`$ are $`r\bmod4`$ within classes and $`r+2\bmod4`$ across. Indeed $`S_{ij}=m-2{\rm dist}(Y_i,Y_j)+t`$ off the diagonal for sign columns $`Y_i`$. Take classes according to parity of the number of negatives. Moreover
 ```math
- |g_i|\le2a,\quad g_i\equiv2a\pmod4,\quad \sum g_i=4a. \tag{8}
+ |g_i|\le2a,\quad g_i\equiv2a\pmod4,\quad \sum g_i=4a.\qquad\text{(8)}
 ```
 The first uses $`|w_l|\le w_l^2`$ and the second uses $`w_l\equiv w_l^2\bmod2`$. Summing the congruences in a row gives $`g_i\equiv2u\bmod4`$, with $`u`$ the size of either class, so $`u\equiv a\bmod2`$.
 
@@ -271,7 +271,7 @@ For the 37-row certificate use twelve sign positions in parts of five and seven.
 
 For $`n`$ nonnegative eigenvalues with mean $`x`$ and variance sum at least $`n(n-1)y^2`$, $`0\le y\le x`$, the product is bounded above by
 ```math
- (x+(n-1)y)(x-y)^{n-1}. \tag{9}
+ (x+(n-1)y)(x-y)^{n-1}.\qquad\text{(9)}
 ```
 For the actual variance use equality in the variance specification. The corresponding $`y`$ is at most $`x`$ by nonnegativity, and every eigenvalue is at most $`x+(n-1)y`$ by Cauchy–Schwarz applied to the other deviations. If the product vanishes or the variance is zero the result is immediate. Otherwise $`0<y<x`$. Interpolate $`\log u`$ by the quadratic agreeing to first order at $`x-y`$ and in value at $`x+(n-1)y`$. This quadratic majorizes the log up to the latter point, since the Hermite remainder is a positive third derivative divided by six times $`(u-x+y)^2(u-x-(n-1)y)`$. Equivalently the remainder follows by three applications of Rolle's theorem after subtracting a multiple of this cubic to create an additional zero at $`u`$. Summing uses only the first two moments, giving the bound with equality for the displayed two-point distribution. The right side decreases in $`y`$ by differentiation, so any lower bound on the variance suffices.
 

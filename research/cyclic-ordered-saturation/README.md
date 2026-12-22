@@ -42,9 +42,9 @@ Vladimir Bošković and Balázs Keszegh, *Saturation of Ordered Graphs*, SIAM Jo
 
 Here $`\Gamma_{\{1,1,0\}}`$ is the pattern of our example. [On p. 30](https://arxiv.org/pdf/2203.05307#page=30) they ask:
 
-> **Problem 42.** Is it true for every ordered graph $`G`$ that $`\operatorname{sat}_{\circ}(n,G)=O(\operatorname{sat}_{<}(n,G))`$?
+> **Problem 42.** Is it true for every ordered graph $`G`$ that $`\mathrm{sat}_{\circ}(n,G)=O(\mathrm{sat}_{<}(n,G))`$?
 
-The symbol $`\operatorname{sat}_{<}`$ is the smallest number of edges of a saturated graph on n points on a line, and $`\operatorname{sat}_{\circ}`$ is the same on a circle (the source uses a small circular arrow). By Theorems 3 and 30 of the authors both are either *bounded* (at most a fixed number) or grow like n.
+The symbol $`\mathrm{sat}_{<}`$ is the smallest number of edges of a saturated graph on n points on a line, and $`\mathrm{sat}_{\circ}`$ is the same on a circle (the source uses a small circular arrow). By Theorems 3 and 30 of the authors both are either *bounded* (at most a fixed number) or grow like n.
 
 **What stands.** Everything the authors prove. They asked a question and made no conjecture here, so nothing is contradicted.
 

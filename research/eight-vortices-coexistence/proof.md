@@ -42,14 +42,14 @@ q_i=(1+|p_i|^2)^{-1},\quad v_i=(2q_i p_i,2q_i-1),\qquad
 ```
 Consequently the planar gradients of $`H-wZ`$ are
 ```math
-g_i=(7q_i+4wq_i^2)p_i-\sum_{j\ne i}(p_i-p_j)/|p_i-p_j|^2 . \tag{1}
+g_i=(7q_i+4wq_i^2)p_i-\sum_{j\ne i}(p_i-p_j)/|p_i-p_j|^2 .\qquad\text{(1)}
 ```
 In complex calculations all squares are bilinear continuations.
 
 Use the local gauge $`y_0=y_1,\ x_0>x_1`$, transverse to rotation since the derivative of $`y_0-y_1`$ along rotation is $`x_0-x_1`$. Put $`d=-(x_0+x_1)/2`$. The configurations used are
 ```math
 (s-d,0),\quad(-s-d,0),\quad
-(a+db,\ \pm(y+dc)),\quad(-a+db,\ \pm(y-dc)),\quad(de,\ \pm h), \tag{2}
+(a+db,\ \pm(y+dc)),\quad(-a+db,\ \pm(y-dc)),\quad(de,\ \pm h),\qquad\text{(2)}
 ```
 in the order written, plus sign first. Reflection in the horizontal coordinate line of the chart, with the last three pairs swapped internally, fixes these points as a labelled configuration. Reflection in the other coordinate line, with the first two labels interchanged and the middle two pairs exchanged, sends $`d`$ to $`-d`$. Both transformations preserve H, Z and the gauge.
 
@@ -60,9 +60,9 @@ For A put $`t=100d^2`$, taking $`d\ge0`$. Write rational expressions as even plu
 The system for A is
 ```math
 g_{0x}^+=g_{2x}^+=g_{2y}^+=g_{6y}^+
-=g_{2x}^-=g_{2y}^-=g_{6x}^-=g_{0x}^-=0,\qquad Z-m=0. \tag{3}
+=g_{2x}^-=g_{2y}^-=g_{6x}^-=g_{0x}^-=0,\qquad Z-m=0.\qquad\text{(3)}
 ```
-The last expression uses $`Z=(4q_0+8q_2+4q_6)^+-8`$. This follows by summing the heights using both reflections. At nonzero d these equations imply all gradients vanish. In fact $`g_{1x}(d)=-g_{0x}(-d)`$, $`g_4(d)=\operatorname{diag}(-1,1)g_2(-d)`$, $`g_{6x}`$ is odd and $`g_{6y}`$ even, and the remaining components follow by the first reflection. At zero only the even equations are needed for stationarity.
+The last expression uses $`Z=(4q_0+8q_2+4q_6)^+-8`$. This follows by summing the heights using both reflections. At nonzero d these equations imply all gradients vanish. In fact $`g_{1x}(d)=-g_{0x}(-d)`$, $`g_4(d)=\mathrm{diag}(-1,1)g_2(-d)`$, $`g_{6x}`$ is odd and $`g_{6y}`$ even, and the remaining components follow by the first reflection. At zero only the even equations are needed for stationarity.
 
 For S set $`d^2=0`$ in the coefficient arithmetic, use a separate parameter $`u\in[0,1.1]`$, and replace the equation $`g_{0x}^-=0`$ by $`m=3.04+u/10`$. The three remaining odd equations determine auxiliary slopes. Denote the speed on S by $`w_S(m)`$.
 
@@ -82,7 +82,7 @@ by Taylor's formula. In particular the remaining Hessian sign at a critical poin
 
 The first reflection and local uniqueness force the complementary critical graph to be mirror symmetric. Its coordinates take the form (2), initially with $`db,dc,de`$ treated as independent displacements. A multiplier w for Z exists uniquely at fixed d by $`Z_s\ne0`$. The independent variations of s and the three pairs imply $`g_{0x}-g_{1x}=0`$ and $`g_2=g_4=g_6=0`$ there. The envelope identities are
 ```math
-E_m=w,\qquad E_d=-(g_{0x}+g_{1x})=d R,\qquad R=-2g_{0x}^- . \tag{4}
+E_m=w,\qquad E_d=-(g_{0x}+g_{1x})=d R,\qquad R=-2g_{0x}^- .\qquad\text{(4)}
 ```
 The d derivative here holds m fixed, and the pair variations give zero contribution. Near S the second reflection makes E even and the three displacements odd in d, so their quotients by d extend analytically. In particular R is analytic in $`(t,m)`$ near $`t=0`$, and also locally for $`d>0`$. At zero the odd equations of S exactly give the slopes of the critical graph. Indeed differentiation of the pair equations at zero gives these three equations, while the even variables have zero derivative. The linear system for the slopes is nonsingular since the even and momentum equations there are independent of the slopes and the full S Jacobian is invertible (§6). Thus (4) at zero uses precisely the certified auxiliary values.
 

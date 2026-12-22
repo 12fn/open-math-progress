@@ -11,7 +11,7 @@ U_0=1,\quad U_1=a+1,\quad U_2=a(a+2),\quad U_3=aU_2+bU_1+1,
 ```
 
 ```math
-U_n=aU_{n-1}+bU_{n-2}+aU_{n-4}\qquad(n\ge4). \tag{1}
+U_n=aU_{n-1}+bU_{n-2}+aU_{n-4}\qquad(n\ge4).\qquad\text{(1)}
 ```
 
 For $`a=3`$ these are the numbers 1, 4, 15, 54, 195, … of equation (4), p. 8, in Massuir, Peltomäki and Rigo ([authors' manuscript](https://orbi.uliege.be/bitstream/2268/234073/1/parry-automatic-FINAL.pdf#page=8)). Two facts are used below.
@@ -43,7 +43,7 @@ U_{m+6}-aU_{m+5}=ab\,U_{m+3}+(a+b^2)\,U_{m+2}+ab\,U_m .
 Here $`a+b^2=ab+1`$. Subtract $`U_{m+2}-aU_{m+1}`$ and divide by a:
 
 ```math
-D_{m+4}-D_m=b\,U_{m+3}+b\,U_{m+2}+U_{m+1}+b\,U_m . \tag{2}
+D_{m+4}-D_m=b\,U_{m+3}+b\,U_{m+2}+U_{m+1}+b\,U_m .\qquad\text{(2)}
 ```
 
 The right side is the value of the digits b, b, 1, b at the places m + 3, …, m. The first m + 4 letters of $`(bb1b)(bb1b)\cdots`$ are these four, followed by its first m letters. Hence $`v_{m+4}-v_m`$ is the same number.
@@ -76,7 +76,7 @@ For $`w_n`$ the last digit is at most a, since $`2\le a`$, and $`a<U_1`$. All ot
 By induction every condition holds. So $`w_n`$ is the greedy representation of $`U_n/a`$, and
 
 ```math
-\mathrm{rep}_U\{U_n/a : a\mid U_n\}=\{11\}\ \cup\ 10\,(bb1b)^*\{a,\ ba,\ bb2,\ bb1a\}. \tag{3}
+\mathrm{rep}_U\{U_n/a : a\mid U_n\}=\{11\}\ \cup\ 10\,(bb1b)^*\{a,\ ba,\ bb2,\ bb1a\}.\qquad\text{(3)}
 ```
 
 There is exactly one word of each length $`n\ge2`$ on both sides, so both inclusions hold. For a = 3 this is the conjecture of the authors.

@@ -35,7 +35,7 @@ U_{i,H}(r)=\min_{p\text{ partial vertex through }H}
 ```
 This finite nonnegative number exists by the empty test, also for $`H=0`$. It is the largest $`u`$ such that
 ```math
-A_i(p)+uD(p)\le r                       \tag{1}
+A_i(p)+uD(p)\le r\qquad\text{(1)}
 ```
 for **all** tests through $`H`$, by the affine test rule, including the full tests. In particular the bounds are nonincreasing in $`H`$ along a word. Define $`B_H`$ by minimizing $`r`$ over allowed prefixes of length $`H\ge L`$ and shares $`f_i\ge0,\ \sum f_i=1`$, requiring (1) with $`u=f_i`$ for each machine. This is the stated $`B_{m,H}`$ for $`L=0`$. It is a finite rational optimization, by the vertex rule with $`0\le r\le m`$ (any shares work at $`m`$). Equivalently, once all loads are at most $`r`$, feasibility for the prefix means $`\sum_i U_{i,H}(r)\ge1`$. Scale the upper bounds down proportionally for sufficiency. Restriction shows $`B_H`$ is nondecreasing.
 
@@ -45,7 +45,7 @@ u_i=\inf_{H\ge0} U_{i,H}(r).
 ```
 Equation (1) holds on every finite test at $`u_i`$. We also have
 ```math
-\limsup_{k\to\infty} C_i(k)/k\le u_i,\qquad \sum_i u_i\ge1.       \tag{2}
+\limsup_{k\to\infty} C_i(k)/k\le u_i,\qquad \sum_i u_i\ge1.\qquad\text{(2)}
 ```
 Indeed fix any partial test of endpoint $`h`$. For large $`k>h`$ append $`k-h`$ jobs of size $`t=D/(k-h+m)`$, small enough to preserve order. They fit by successive insertion, since before each insertion there is at least $`mt`$ of free volume. Hence $`A_i+(C_i(k)-C_i(h))t\le r`$. Subtract $`A_i`$ and divide by $`kt`$. Since $`kt\to D>0`$ and $`C_i(h)/k\to0`$, the upper limit is at most $`(r-A_i)/D`$. Take the infimum of these upper bounds over tests. Summing uses $`\sum_i C_i(k)=k`$ and finiteness of $`m`$. Consequently $`B_H\le R`$ for all $`H`$.
 
@@ -67,7 +67,7 @@ As $`m-P_0=D+P_1`$, addition gives $`A+vD\le A+v_sD\le r`$. This holds for every
 
 **Exact count bounds.** Take a minimizing partial vertex for each machine at a horizon from the gap lemma. Let $`h_i`$ be its endpoint. Then $`U_{i,h_i}(r)=u_i`$, and for every $`k>h_i`$,
 ```math
-C_i(k)\le C_i(h_i)+u_i(k-h_i).                  \tag{3}
+C_i(k)\le C_i(h_i)+u_i(k-h_i).\qquad\text{(3)}
 ```
 In fact the chosen test satisfies $`A_i+u_iD=r`$. Append $`k-h_i`$ equal jobs of some size $`t>0`$ so small that they fit in a bin with free space and preserve order. The empty test needs no order condition. Apply (1) with $`u_i`$ to the longer test. Subtract the equality and divide by $`t`$ to get (3). It is essential to charge the remaining capacity again after this insertion.
 
@@ -77,7 +77,7 @@ E_i(k)=C_i(\min(k,h_i))+u_i(k-h_i)_+ .
 ```
 They dominate the counts and are nondecreasing. They also satisfy
 ```math
-\sum_k E_i(k)y_k\le r                    \tag{4}
+\sum_k E_i(k)y_k\le r\qquad\text{(4)}
 ```
 on every packable test. The left side equals the actual load on the first $`h_i`$ jobs plus $`u_i`$ times the volume beyond them, by telescoping. Apply (1) to the first $`h_i`$ jobs, whose residual is at least that volume. This argument proves (4) for **any** proposed finite cuts and nonnegative slopes satisfying the respective finite tests (1). It does not require a known infinite continuation.
 

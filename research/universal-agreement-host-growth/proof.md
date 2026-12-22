@@ -80,7 +80,7 @@ We graft rooted trees onto an index tree by replacing each leaf by the correspon
 
 Suppose $U$ is grafted on a partition into groups $G$ and $T$ is arbitrary. Suppose every agreeing transversal has size at most $r$ in the rooted sense and at most $a$ in the unrooted sense. Write $`R_*,A_*`$ for upper bounds on the respective agreement sizes within each group, comparing $T|_G$ with the graft on $G$. Then
 ```math
-R(T,U)\le rR_*,\qquad A(T,U)\le A_*+(a-1)R_* . \tag{1}
+R(T,U)\le rR_*,\qquad A(T,U)\le A_*+(a-1)R_* .\qquad\text{(1)}
 ```
 Here $r,a\ge1$. Selecting one representative of each touched group bounds their number, and the rooted bound follows by heredity.
 
@@ -104,7 +104,7 @@ Now order the groups as follows. Inside one path, the unfollowed **large** child
 
 The unrooted bound for transversals of the groups at this top step is $B$ by counting groups. The **rooted** transversal bound is only
 ```math
-F=2t+1. \tag{2}
+F=2t+1.\qquad\text{(2)}
 ```
 To verify it, consider a rooted agreeing transversal and one path with its descendants. At most two unfollowed large children along it can have selected descendants. Three would yield a triple with the topmost one peeled first in the host and the bottommost one peeled first in the opponent. Also at most one such child can have two or more selected descendants. Two such children would give two disjoint nonsingleton clades in a rooted comb, whose nonsingleton clades are nested. Apart from the child contributing most, this leaves at most one other label in child lists and one from the current path's own group. Descend to the most populated child whenever there is one. Each descent takes us to a clade with at most half the leaf count at the start of the current path, since we descend to an unfollowed child. After $t$ descents the size would be at most $N/2^t$, impossible for a large vertex. At the last path at most one label remains. There are at most $t-1$ descents, so in fact at most $2t-1$ labels occur. This proves (2), including the case in which some groups are missed by the transversal.
 
@@ -116,7 +116,7 @@ P=FJ,\qquad Q=BJ .
 ```
 For all such clades the constructed opponent satisfies
 ```math
-R\le P^j,\qquad A\le 1+Q\sum_{i=0}^{j-1}P^i . \tag{3}
+R\le P^j,\qquad A\le 1+Q\sum_{i=0}^{j-1}P^i .\qquad\text{(3)}
 ```
 The singleton base case is immediate. Use (1) within the groups, then again on the top comb. Given child bounds $`R_*,A_*`$ the group bounds are $`JR_*, A_*+(J-1)R_*`$. Thus the new bounds are $`PR_*`$ and $`A_*+(BJ-1)R_*`$, proving (3). The expensive factor $B$ occurs additively against the previous **rooted** bound. Multiplying the unrooted bounds at all levels would lose the gain.
 
@@ -138,7 +138,7 @@ Both sides can be multiplied by $\ln 2$. Since $L=(1+o(1))\ln n/\ln 2$ and $\log
 
 In particular take $n=n(k)$, so $n\ge k$ and some $T$ has $a(T)\ge k$. Put $x=\ln k$, $y=\ln n$. We have $x^2\le(6+o(1))y\ln y$. If $y\ge x^2$ then $y\ln x/x^2\ge \ln x$. Otherwise $\ln y\le 2\ln x$. Hence
 ```math
-\liminf_{k\to\infty}\frac{\ln n(k)\,\ln\ln k}{(\ln k)^2}\ge\frac1{12}. \tag{3a}
+\liminf_{k\to\infty}\frac{\ln n(k)\,\ln\ln k}{(\ln k)^2}\ge\frac1{12}.\qquad\text{(3a)}
 ```
 
 ## 4. Hosts forcing large agreement
@@ -147,7 +147,7 @@ In particular take $n=n(k)$, so $n\ge k$ and some $T$ has $a(T)\ge k$. Put $x=\l
 
 If $S,V$ are rooted trees on $m$ common labels and $S$ has height at most $t\ge1$, then
 ```math
-m\le (4t)^{R(S,V)-1}. \tag{4}
+m\le (4t)^{R(S,V)-1}.\qquad\text{(4)}
 ```
 For $m>1$, follow a larger child in $S$ until reaching size at most $m/2$. At most $t$ steps have shed at least $m/2$ labels in total. At one fork the smaller child has at least $m/(2t)$ leaves, and so does the larger. Restrict $V$ to the leaves below this fork and split it at its root. In the $2\times2$ intersection matrix find opposite nonempty cells, one of size at least $m/(4t)$. If $t=1$ then $m=2$ and (4) is immediate. Let $t\ge2$. The clade below this fork has more than $m/2$ leaves, since the walk had not yet reached size $m/2$. So a largest cell has more than $m/8\ge m/(4t)$ leaves. Take such a cell. If its opposite is empty, the two other cells are nonempty by the margins, and the one in the other row contains that entire row of size at least $m/(2t)$. Use a rooted agreement in the large chosen cell and one leaf opposite it. These join at the two forks. If the chosen cell has size $m'$ and rooted maximum $R'$, then $`m'<m`$ and $R'\le R(S,V)-1$. Induction from $m=1$ gives $m\le 4t m'\le (4t)^{R'}\le(4t)^{R(S,V)-1}$, proving (4).
 
@@ -161,7 +161,7 @@ In particular $b\ge2$, because $t/(4\log_2(4t))$ exceeds $2^9$ at $2^{18}$ and i
 
 Fix any nonempty label subset $X$ of $T_d$ and a rooted binary tree $V$ on $X$. Suppose
 ```math
-A(T_d|_X,V)<K . \tag{5}
+A(T_d|_X,V)<K .\qquad\text{(5)}
 ```
 In any fixed row and along any downward path in $V$, consider subtrees hanging off the path, one at each step (the sibling of the next vertex). Form a bipartite graph between these subtrees and the $W$ positions, with an edge for a label in their intersection in that row. Every matching has size at most $(K-1)^2$. Otherwise read distinct matched positions along the path. As in §1.2 a monotone subsequence of length $K$ gives, by one label per matched edge, two identical unrooted caterpillars. In the host this follows by restricting to the single row and one representative per chosen position. In the opponent the chosen representatives branch off the same path at distinct steps. The possible reversal of path order is harmless for this unrooted conclusion. This contradicts (5).
 
@@ -191,7 +191,7 @@ Each eligible row therefore has at least $K$ candidates. Pick a smallest candida
 
 For every integer $h\ge0$, whenever $\rho=|X|/|T_d|\ge K^{-h/2}$ and (5) holds, we claim
 ```math
-b^h R(T_d|_X,V)\ge b^d . \tag{6}
+b^h R(T_d|_X,V)\ge b^d .\qquad\text{(6)}
 ```
 For $d=0$ this holds trivially. All restrictions to a nonempty subset of a cell inherit (5), with that copy of $T_{d-1}$ as host. We induct on $d$ for all $h$ simultaneously.
 

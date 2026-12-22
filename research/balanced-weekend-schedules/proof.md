@@ -32,7 +32,7 @@ Sum over teams. A pair on the same side of the partition by $`B`$ cancels. For a
 ```math
  \frac{nm}{2}=\sum_{\mathrm{cross}} s_{ij}\big(a-b+P(a)-P(z)\big)
  \le\sum_{\mathrm{cross}}|a-b|+q^2\le D+q^2 .
- \tag{1}
+\qquad\text{(1)}
 ```
 Thus $`D\ge q(q-1)=n(n-2)/4`$. No step requires No-Repeat. Since $`D\ge n^2/8`$ for $`n\ge 8`$, for any real $`c`$ and $`r<2`$ the strict inequality $`D<c n^r`$ fails for every sufficiently large even $`n`$ (take $`n^{2-r}\ge 8c`$).
 
@@ -101,7 +101,7 @@ Except at switches, mirror every meeting. A game on one side requires opposite s
 For a set of labels switched on at odd slot $`l`$ and off at odd slot $`r`$, use two fresh cross perfect matchings between its two copies, one at each slot. Interchange those matchings in the second record. This works because the parities agree and the after-state at either end equals the before-state at the other. A label in multiple intervals uses this prescription separately on each. Only these swaps contribute to $`D`$. An interval on $`s`$ labels costs $`2s(r-l)`$, so
 ```math
  D=2\sum_{t=1}^m \#\{\text{labels on just after the switch opportunity at }t\}.
- \tag{2}
+\qquad\text{(2)}
 ```
 
 We build the first half, always reserving fresh cross edges. Exchanging the indicated matchings then defines the second. We use the following elementary matching facts. In a bipartite graph with equal parts of size $`N`$, minimum degree at least $`N/2`$ gives a perfect matching. A nonempty set of at most $`N/2`$ left vertices has at least $`N/2`$ neighbors, and a larger set meets the neighborhood of every right vertex. Also a positive regular bipartite graph with equal parts has a perfect matching by counting edges from any subset to its neighbors. In both cases the neighborhood inequalities suffice by Hall's theorem. To see this directly, start at an unmatched left vertex of a maximum matching and follow unmatched edges right and matched edges left. Reaching an unmatched right vertex would permit augmentation. Otherwise every neighbor of the reached left set is matched back into that set, missing at least the starting vertex, a contradiction. Repeated removal decomposes a regular graph into perfect matchings.

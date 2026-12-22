@@ -12,7 +12,7 @@ Use labels $0,\ldots,m-1$. Put $d=m(m+1)/2$. Rows are unordered pairs of labels,
 
 Put $F(m,k)=1$ if $A(m,k)x=b$ has a nonnegative solution, and $0$ otherwise. Set $F(m,k)=0$ for $k\ge m$. These bits have a formula using integers only. For each choice of $1\le s\le d$ columns $C$ (regarded as a matrix), form
 $$
-D=\det(C^TC),\qquad z=\operatorname{adj}(C^TC)C^Tb .
+D=\det(C^TC),\qquad z=\mathrm{adj}(C^TC)C^Tb .
 $$
 The bit is 1 exactly when at least one choice has $D>0$, $z\ge0$ and $Cz=Db$. Indeed a solution with minimal support has independent columns, since one can move along any dependence to delete at least one positive entry. The converse uses $z/D$. For efficient evaluation one can instead use rational linear programming.
 
@@ -43,7 +43,7 @@ Refining each label independently to one of two equal sublabels gives $a_{2m}\ge
 
 The main step will be to prove
 $$
- \liminf_v L(v)/v\ge (a_m-1)/m. \tag{1}
+ \liminf_v L(v)/v\ge (a_m-1)/m.\qquad\text{(1)}
 $$
 Together with the upper bound this proves the series formula. For a two-sided enclosure use $(q_r-1)/2^r$ as the lower endpoint and $(q_r+1)/2^r$ as the upper endpoint.
 
@@ -83,7 +83,7 @@ Write $r_i(T)$ for the multiplicity of $i$ in type $T$. For a fixed label $i$, m
 For each point $u$ in bin $i$ we require integer counts $t_{u,T}$ of incident triangles of each type containing $i$, with
 $$
  M_i t_u=(n_j-\mathbf1_{j=i})_j,\qquad
- \sum_{u\text{ in }i} t_{u,T}= r_i(T)t_T . \tag{2}
+ \sum_{u\text{ in }i} t_{u,T}= r_i(T)t_T .\qquad\text{(2)}
 $$
 The common average $y_T=r_i(T)t_T/n_i$ solves the first equation. Indeed $At=B$ counts the cross pairs once and an internal pair has two ends in bin $i$. Since $v-1$ is even the rounding fact gives one solution $z$ within $O(1)$ of $y$. To arrange the totals, expand $n_i(y-z)$ in a fixed integer basis of $\ker M_i\cap\mathbb Z^s$, where $s$ is the number of its columns. Such a basis exists by the subgroup theorem for free abelian groups and is real-linearly independent by rational elimination. Its coefficients are integers of size $O(n_i)$. Split each coefficient as evenly as possible among the $n_i$ points and add the corresponding combinations of basis vectors to $z$. This proves (2) with $t_{u,T}=y_T+O(1)$, positive for large $v$.
 
@@ -156,7 +156,7 @@ Equivalently, $\alpha$ is the maximum possible almost sure lower bound on the ra
 
 One can also transfer *directly* from a single finite system to the continuous problem, paying a square-root error for the missing diagonal. For $v\ge256$ admissible an earlier version claimed
 $$
- \boxed{L(v)\le\alpha v+2\left\lceil\frac{v}{\lfloor\sqrt v\rfloor-3}\right\rceil.} \tag{3}
+ \boxed{L(v)\le\alpha v+2\left\lceil\frac{v}{\lfloor\sqrt v\rfloor-3}\right\rceil.}\qquad\text{(3)}
 $$
 
 Set $m=\lfloor\sqrt v\rfloor-3$, $n=\lfloor v/m\rfloor$. Partition the points in order into $m$ bins with sizes $n_i\in\{n,n+1\}$, indexed from zero, and put $p_i=n_i/v$. Use the corresponding partition into intervals of these lengths on $[0,1]$, with midpoints $s_i$. In particular position $x$ lies in its bin when represented by $x/v$. We have
@@ -175,7 +175,7 @@ $$
  \quad C_{ij}=4s_{\min(i,j)}(1-s_{\max(i,j)}).
 $$
 Under the single-label distribution $p$, $H_i$ has mean $s_i$ and
-$4\operatorname{Cov}(H_i,H_j)=C_{ij}-\mathbf1_{i=j}p_i$.
+$4\mathrm{Cov}(H_i,H_j)=C_{ij}-\mathbf1_{i=j}p_i$.
 This follows from $H_i H_j=H_i$ when $i<j$ and $H_i^2=H_i-\tfrac14\mathbf1_{a=i}$.
 
 Choose conditional sign correlations at a pair of labels $i,j$ to be
@@ -198,7 +198,7 @@ $$
 $$
 These are nonnegative by the inequalities just proved. Summing over the signs gives mass one, fair marginals and the stated pair correlations.
 
-For any two outputs, consider the event that their labels are at most $i,j$ respectively. The conditional mean of the first indicator is $H_i(a)$ for its initial label $a$, and its centered value is $\tfrac12\sigma\mathbf1_{a=i}$. With independent signs the event would have probability $s_i s_j-\operatorname{Cov}_p(H_i,H_j)/(v-1)$ by sampling two distinct points. The extra term from our signs is precisely $P_{ij}\rho_{ij}/4=\operatorname{Cov}_p(H_i,H_j)/(v-1)$. Hence the joint cumulative probabilities factor, proving pairwise independence.
+For any two outputs, consider the event that their labels are at most $i,j$ respectively. The conditional mean of the first indicator is $H_i(a)$ for its initial label $a$, and its centered value is $\tfrac12\sigma\mathbf1_{a=i}$. With independent signs the event would have probability $s_i s_j-\mathrm{Cov}_p(H_i,H_j)/(v-1)$ by sampling two distinct points. The extra term from our signs is precisely $P_{ij}\rho_{ij}/4=\mathrm{Cov}_p(H_i,H_j)/(v-1)$. Hence the joint cumulative probabilities factor, proving pairwise independence.
 
 Finally sample independent uniform locations in the three selected output intervals conditional on the outputs. These are now pairwise independent uniforms on $[0,1]$. Each has moved at most $\max_i p_i$ from its original position divided by $v$, since the new interval runs between neighboring midpoints or to an endpoint. The range is at least $L(v)/v-2\max_i p_i$. The characterization at the end of Section 4 gives (3).
 

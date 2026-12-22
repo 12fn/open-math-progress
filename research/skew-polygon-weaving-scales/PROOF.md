@@ -15,14 +15,14 @@ Use the formal definition on p. 260. The polygon is nonplanar with nonzero edges
 Number vertices $p_i$ cyclically starting at zero and put $d_i=p_{i+1}-p_i$, $L_i=p_i+\mathbb R d_i$. The available translations are exactly $kG$ for $G=\sum_i\mathbb Z d_i$, since either sign of every step is allowed. Distinct copies of the same line are parallel. Fix nonconsecutive $i,j$ and form
 
 ```math
-q:\mathbb R^3\to\mathbb R^3/\operatorname{span}_{\mathbb R}(d_i,d_j),\qquad
+q:\mathbb R^3\to\mathbb R^3/\mathrm{span}_{\mathbb R}(d_i,d_j),\qquad
 H=q(G),\qquad u=q(p_j-p_i).
 ```
 
 Walking around the polygon shows $u\in H$, and $C(P)$ gives $u\ne0$. Some two copies have a common point exactly when
 
 ```math
-u\in kH. \tag{1}
+u\in kH.\qquad\text{(1)}
 ```
 
 Indeed subtract one translation from both lines. A meeting means $p_j-p_i-kg$ is a real linear combination of the two directions for some $g\in G$. Conversely such a combination supplies the two line parameters.

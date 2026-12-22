@@ -20,7 +20,7 @@ Theorem 1 suffices to refute the almost-everywhere or generic assertion. Theorem
 
 ## 1. The measurement map and trace
 
-Extend the window by zero outside $`0,\ldots,W-1`$. Set $`R=\lceil(N+W-1)/L\rceil`$, $`0\le r<R`$, $`w_{ri}=w[rL-i]`$, $`W_r=\operatorname{diag}(w_{ri})`$, and
+Extend the window by zero outside $`0,\ldots,W-1`$. Set $`R=\lceil(N+W-1)/L\rceil`$, $`0\le r<R`$, $`w_{ri}=w[rL-i]`$, $`W_r=\mathrm{diag}(w_{ri})`$, and
 
 ```math
 J_r=\{0\le i<N:0\le rL-i<W\}.
@@ -31,7 +31,7 @@ Write $`\zeta=e^{2\pi\mathrm i/N}`$, $`f_m[i]=\zeta^{mi}`$. We use the unnormali
 ```math
 \begin{aligned}
 \mathcal A_{rm}(B)
- &=\operatorname{tr}(W_r^* f_m f_m^* W_r B)
+ &=\mathrm{tr}(W_r^* f_m f_m^* W_r B)
  =f_m^* W_r B W_r^* f_m\\
  &=\sum_{i,j\in J_r} B_{ij}w_{ri}\overline{w_{rj}}\zeta^{m(j-i)} .
 \end{aligned}
@@ -43,7 +43,7 @@ For a Hermitian perturbation $`H`$, sufficient conditions for invisibility are
 
 ```math
 \sum_{i,i+d\in J_r} w_{ri}\overline{w_{r,i+d}} H_{i,i+d}=0
-\qquad(0\le d<W,\ 0\le r<R).\tag{1}
+\qquad(0\le d<W,\ 0\le r<R).\qquad\text{(1)}
 ```
 
 Indeed these are the coefficients at nonnegative lags, and those at negative lags are their conjugates. This implication needs no inversion or dimension count.
@@ -51,7 +51,7 @@ Indeed these are the coefficients at nonnegative lags, and those at negative lag
 In both theorems $`R=6`$. Put $`G_q=\{i:0\le i<4L,\ \lceil i/L\rceil=q\}`$ for $`0\le q\le4`$, with other groups empty. Thus $`G_0=\{0\}`$, $`G_q=[(q-1)L+1,qL]`$ for $`1\le q\le3`$, and $`G_4=[3L+1,4L-1]`$, using integer intervals. Each index in $`G_q`$ occurs precisely for $`r=q,q+1`$, since these are the two integers in $`[i/L,i/L+2)`$. Consequently $`J_r=G_{r-1}\cup G_r`$. For the rectangular window
 
 ```math
-\sum_{r=0}^{5}\sum_{m=1}^{N}\mathcal A_{rm}(B)=2N\operatorname{tr} B.\tag{2}
+\sum_{r=0}^{5}\sum_{m=1}^{N}\mathcal A_{rm}(B)=2N\mathrm{tr}\, B.\qquad\text{(2)}
 ```
 
 In fact $`\sum_m\zeta^{m(j-i)}`$ is $`N`$ at $`i=j`$ and zero otherwise by the geometric sum. Thus every feasible matrix is optimal here.
@@ -93,13 +93,13 @@ Set $`H=P/100000`$. The sections are
 
 The exact finite facts used are as follows.
 
-* The sums in (1) vanish, and $`\operatorname{tr} P=0`$. In particular $`P\ne0`$ since $`P_{11}=160393`$ with zero-based indices.
+* The sums in (1) vanish, and $`\mathrm{tr}\, P=0`$. In particular $`P\ne0`$ since $`P_{11}=160393`$ with zero-based indices.
 * All leading principal minors of $`B_0=100000xx^T+P-500I`$ are positive.
 * $`\|x\|_2^2=184`$, and for Theorem 2 we use $`\sum_{i=0}^{15}iP_{ii}=-527363`$.
 
 [check.py](checks/check.py) verifies these facts independently with integers and rational numbers. To reproduce the determinant computation, start with $`B_0`$, record the top left entry $`p`$, then replace the current matrix by its trailing block minus the outer product of the remaining first column and row divided by $`p`$. At each stage $`p>0`$. Subtracting multiples of the first row to clear the first column in any leading submatrix shows its determinant is $`p`$ times the corresponding smaller determinant after the step. Thus the successive products printed by the checker are the leading minors. The checker also reports that the 32 nonempty nonnegative-lag equations plus trace have rank 31 on real symmetric upper triangles. This rank is incidental.
 
-There is a second certificate in [Lean](lean/Data.lean). It verifies an integer identity $`C B_0=U\operatorname{diag}(D)U^T`$ with $`C>0`$ and all $`D_j>0`$ by kernel evaluation. Positive semidefiniteness of $`B_0`$ alone would suffice below.
+There is a second certificate in [Lean](lean/Data.lean). It verifies an integer identity $`C B_0=U\mathrm{diag}(D)U^T`$ with $`C>0`$ and all $`D_j>0`$ by kernel evaluation. Positive semidefiniteness of $`B_0`$ alone would suffice below.
 
 ## 3. A full-dimensional ball
 
@@ -170,7 +170,7 @@ Summing the original six diagonal equations gives
 
 ```math
 0=\sum_i(2+2t s_i)h_i(t),
-\qquad \operatorname{tr}K(t)=-t\sum_i s_i h_i(t)<0
+\qquad \mathrm{tr}\,K(t)=-t\sum_i s_i h_i(t)<0
 ```
 
 for sufficiently small positive $`t`$. Thus the competing matrix strictly improves trace. For each such fixed $`t`$, the original diagonal system has full row rank by the invertible row operation. The same inverse-minor argument now applies at $`w_t`$ to the original equations for arbitrary nearby complex windows, since their coefficients are continuous in real and imaginary parts. Retain the original zero pattern outside the window. Strict trace decrease and positive definiteness persist on a product of open neighborhoods of $`w_t`$ and $`x'`$. Shrink the window neighborhood to stay non-vanishing and as close to the rectangle as desired, and intersect the signal neighborhood with the non-vanishing locus as in §4. This proves Theorem 2.

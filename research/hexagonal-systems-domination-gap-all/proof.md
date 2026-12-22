@@ -11,7 +11,7 @@ A hexagonal system is a finite 2-connected plane graph whose bounded faces are c
 \]
 In fact, writing $\Delta=i-\gamma$, we have both
 \[
- 7\Delta\le n-1,\qquad 8\Delta+3b\le 2(n-1).                      \tag{1}
+ 7\Delta\le n-1,\qquad 8\Delta+3b\le 2(n-1).\qquad\text{(1)}
 \]
 For $n=7r+1$ the largest possible $b$ among maximizers is exactly $2r$. For $n=7r+1+d$, $0\le d<7$, there are maximizers with $b=0$ and with $b=2r$, both having
 \[
@@ -61,7 +61,7 @@ Here the tag $x$ means selected, $c$ means unselected and already covered, and $
 
 In one cell choose any subset $J$ of $\{a,b,c,d\}$. Add the selected entering endpoints to make $W$. In independent mode reject $W$ containing both ends of a cycle edge. Mark $W$, all its neighbors on this cycle and the entering endpoints tagged $c$. Reject the choice if any unmarked vertex is outside the exit pairs. On each exit give a vertex tag $x$ if selected, $c$ if otherwise marked and $u$ otherwise. Denoting the resulting child states by $s_j$, minimize
 \[
-                  |J|+\sum_j V_m(t_j)_{s_j}                         \tag{2}
+                  |J|+\sum_j V_m(t_j)_{s_j}\qquad\text{(2)}
 \]
 over the remaining choices in each entering state.
 
@@ -74,13 +74,13 @@ Write
 \]
 The child constants simply add in (2). Applying (2) to the child **normalized** vectors gives a row $w$, whose minimum on $cc,xc,cx$ we call the charge $e_m$. Hence
 \[
- B_m(t)=\sum_j B_m(t_j)+e_m,\qquad v_m(t)=w-e_m\mathbf 1.             \tag{3}
+ B_m(t)=\sum_j B_m(t_j)+e_m,\qquad v_m(t)=w-e_m\mathbf 1.\qquad\text{(3)}
 \]
 At $E$ the row $w$ is $(2,2,2,2,1,1,1)$ in ordinary mode and $(2,2,2,2,1,1)$ in independent mode. Its charge is one and its state label below is $0$ in both modes.
 
 To close at the root there are no previously chosen neighbors off the root cell. The extra cost over $B_m$ is
 \[
- f(v)=\min\{v_{uu},1+v_{xc},1+v_{cx},2+v_{xx}\},                   \tag{4}
+ f(v)=\min\{v_{uu},1+v_{xc},1+v_{cx},2+v_{xx}\},\qquad\text{(4)}
 \]
 again omitting the last term for independence. This counts the two initial endpoints exactly once.
 

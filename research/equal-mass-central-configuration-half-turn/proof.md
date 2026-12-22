@@ -4,7 +4,7 @@
 $\sum_i q_i=0$ and
 $$
 \sum_{j\ne i}\frac{q_i-q_j}{\|q_i-q_j\|_2^3}=q_i
-\qquad\text{for every } i. \tag{1}
+\qquad\text{for every } i.\qquad\text{(1)}
 $$
 The only distance-preserving maps of the plane taking the point set onto itself are
 $u\mapsto u$ and $u\mapsto -u$.
@@ -186,8 +186,8 @@ Here are sufficient implementation details to reproduce or audit the interval ar
    With interval magnitude the maximum absolute endpoint, the checker verifies
    for each row $i$ that
    $$
-     \sum_j \operatorname{mag}((I-CJ)_{ij}) < 1/4,\qquad
-     \operatorname{mag}((Cg)_i)<\rho/4.
+     \sum_j \mathrm{mag}((I-CJ)_{ij}) < 1/4,\qquad
+     \mathrm{mag}((Cg)_i)<\rho/4.
    $$
 
 The derivative of $x-CG(x)$ therefore has norm at most $1/4$ everywhere in this convex

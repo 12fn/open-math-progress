@@ -40,7 +40,7 @@ On a regular ocean with an icy polar segment, suppose the first threshold, movin
 ```math
 k=\kappa(r),\quad d=m_s(r)-kR(r),\quad
 Y=P_s(c)+H(c)d,\quad
-v=P_s'(c)+H'(c)d+\frac{k}{p(c)H(c)} . \tag{6}
+v=P_s'(c)+H'(c)d+\frac{k}{p(c)H(c)} .\qquad\text{(6)}
 ```
 The derivative for interval evaluation is
 ```math

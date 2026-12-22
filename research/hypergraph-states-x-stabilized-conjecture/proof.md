@@ -6,14 +6,14 @@ Jan Nöller, Otfried Gühne and Mariami Gachechiladze, [*Symmetric hypergraph st
 
 > We conjecture that the geometric entanglement measure of $`(2^{r-1}+1)`$-uniform complete hypergraph states which are stabilized by local Pauli-X satisfies the lower bound
 > ```math
-> \frac34-\lambda_N-\lambda_N^2\le E_G(|H_N^{2^{r-1}+1}\rangle) \tag{28}
+> \frac34-\lambda_N-\lambda_N^2\le E_G(|H_N^{2^{r-1}+1}\rangle)\qquad\text{(28)}
 > 
 > ```
 > with
 > ```math
 > \lambda_N:=\frac{2}{2^r}\sum_{\substack{j=1\\j\ \mathrm{odd}}}^{2^r-1}
-> \operatorname{sgn}\left(\cos\left(\frac{\pi j}{2^r}\right)\right)
-> \frac{\cos^N(\frac\pi4-\frac{\pi j}{2^r})}{|\cos(\frac{2\pi j}{2^r})|}. \tag{29}
+> \mathrm{sgn}\,\left(\cos\left(\frac{\pi j}{2^r}\right)\right)
+> \frac{\cos^N(\frac\pi4-\frac{\pi j}{2^r})}{|\cos(\frac{2\pi j}{2^r})|}.\qquad\text{(29)}
 > 
 > ```
 
@@ -54,7 +54,7 @@ Let $`C_m`$ be the coefficient of **one** X string with $`m`$ minuses. Odd $`m`$
 ```math
 C_{2v}=\tfrac12(\mathbf1_{v=0}+\mathbf1_{u=0})
 +(-1)^{\ell+v}\sum_{j\in J}(-1)^{(j-1)/2}w_j
-(\cos a_j)^{2u}(\sin a_j)^{2v}. \tag{1}
+(\cos a_j)^{2u}(\sin a_j)^{2v}.\qquad\text{(1)}
 ```
 In particular $`C_0=1/2+(-1)^\ell\Delta`$ and $`C_N=1/2-(-1)^\ell\Delta`$, since $`N/2`$ is even and $`j\mapsto h-j`$ reverses the alternating sign.
 
@@ -69,7 +69,7 @@ The differences are strictly positive and strictly decreasing in this order. Ind
 
 Let $`P_n=\prod_{j=1}^n(2j-1)`$, with $`P_0=1`$. For positive integers $`u,v`$ and $`x,y\ge0`$, $`x+y=1`$, we claim
 ```math
-x^u y^v\le\frac34\frac{P_uP_v}{P_{u+v}}. \tag{2}
+x^u y^v\le\frac34\frac{P_uP_v}{P_{u+v}}.\qquad\text{(2)}
 ```
 For $`n=u+v`$, the maximum on the left occurs at $`(u/n,v/n)`$ by differentiation (or weighted AM–GM). Multiplying that maximum by $`P_n/(P_uP_v)`$ gives $`H_n/(H_u H_v)`$ with $`H_t=P_t/t^t`$. The consecutive ratio
 ```math
@@ -85,7 +85,7 @@ They form a unimodal sequence, since the derivative of the log as a function of 
 
 Now $`w_j\le w_1\le1/(4\sin(\pi/8))<2/3`$. The middle inequality follows from the decrease of $`\sin z/z`$ on $`(0,\pi/2]`$ by concavity, with $`2\pi/D\le\pi/8`$. For the last use $`\sin^2(\pi/8)=(2-\sqrt2)/4>9/64`$. Apply (2) with $`x=\cos^2 a_j`$, $`y=\sin^2 a_j`$. Since $`T_j=w_j x^u y^v`$ and $`(2/3)(3/4)=1/2`$,
 ```math
-|C_{2v}|\le\max_j T_j<\tfrac12\frac{P_uP_v}{P_n}\quad(u,v>0). \tag{3}
+|C_{2v}|\le\max_j T_j<\tfrac12\frac{P_uP_v}{P_n}\quad(u,v>0).\qquad\text{(3)}
 ```
 For nine alone one can skip unimodality. The sum is $`(T_1-T_7)-(T_3-T_5)`$. Both differences have the same weak sign by comparison of $`u,v`$, so its modulus is bounded by the largest term.
 

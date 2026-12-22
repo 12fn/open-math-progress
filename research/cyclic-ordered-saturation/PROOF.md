@@ -16,7 +16,7 @@ Vladimir Bošković and Balázs Keszegh, [Saturation of Ordered Graphs](https://
 
 [Problem 42, p. 30](https://arxiv.org/pdf/2203.05307#page=30), with a circle subscript for the cyclic symbol, asks
 
-> Is it true for every ordered graph $`G`$ that $`\operatorname{sat}_{\circ}(n,G)=O(\operatorname{sat}_{<}(n,G))`$?
+> Is it true for every ordered graph $`G`$ that $`\mathrm{sat}_{\circ}(n,G)=O(\mathrm{sat}_{<}(n,G))`$?
 
 By pp. 2–3 and 23, the host must avoid the pattern as an order-preserving subgraph and every missing edge must create a copy. Minimize its edge count. We use simple graphs and clockwise order, allowing rotations of the selected vertices. Copies may have extra edges. Reflection of both pattern and host preserves the answer.
 

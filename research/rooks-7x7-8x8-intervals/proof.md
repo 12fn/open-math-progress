@@ -38,14 +38,14 @@ Here a single, double or triple attack denotes a vacancy of that count.
 All $k$ rooks are in the active rectangle. Counting its occupied
 squares and its distinct vacancies gives
 ```math
-\max(u,v)\le k,\qquad k+N_3\le uv,\qquad N_1\le M\le N_1+N_2. \tag{1}
+\max(u,v)\le k,\qquad k+N_3\le uv,\qquad N_1\le M\le N_1+N_2.\qquad\text{(1)}
 ```
 The first inequality holds since each active line needs a rook.
 When $N_0,N_1>0$, there is a rook somewhere and there is at least one
 empty line of each kind. Thus $1\le r,c\le n-1$. For balance,
 partitioning the board gives
 ```math
-t=rc,\qquad k=n^2-(b+1)rc. \tag{2}
+t=rc,\qquad k=n^2-(b+1)rc.\qquad\text{(2)}
 ```
 
 ## No four equally frequent counts starting at zero
@@ -78,7 +78,7 @@ Here $n/r+n/c\le4$ by (1), so $r>n/3$ since $`c<n`$.
 Also $`3r^2\le3rc<n^2`$ by (2) and $k>0$.
 We will use
 ```math
-N_1\ \ge\ c\max(0,2u-k)+r\max(0,2v-k). \tag{3}
+N_1\ \ge\ c\max(0,2u-k)+r\max(0,2v-k).\qquad\text{(3)}
 ```
 Indeed, if $s$ active rows have just one rook, counting by row gives
 $k\ge s+2(u-s)$. Each such row supplies a single attack in each empty

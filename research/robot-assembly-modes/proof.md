@@ -6,7 +6,7 @@ Proofs of Theorems 1 and 2 of the [main page](README.md). "Generic" means outsid
 
 Write $`D(v)=v_x^2+v_y^2`$, using the bilinear Euclidean form even over $`\mathbb C`$. Put $`C_i=P_i`$ and $`X_i=P_{n+i}`$ in [Marchi et al., §3.2](https://doi.org/10.3390/machines9010007). The pins $`C_i`$ are fixed after actuation. A configuration is an ordered list of complex plane points $`X_1,\ldots,X_n`$ satisfying, with cyclic indices,
 ```math
-D(X_i-C_i)=r_i,\qquad D(X_i-X_{i+1})=t_i.                    \tag{1}
+D(X_i-C_i)=r_i,\qquad D(X_i-X_{i+1})=t_i.\qquad\text{(1)}
 ```
 Here $`r_i=d_i^2`$ and $`t_i=l_i^2`$ are squared lengths. All labels are retained. We take no quotient by motions or reflections, impose no collision, convexity or crossing filter, and prescribe no diagonals. In particular both triangle orientations count for $`n=3`$. For larger $`n`$ the platform is a hinged polygon. We count joint locations, with no extra choices of angle representatives or sheet of a radical. The scalar tested below is exactly
 ```math
@@ -32,7 +32,7 @@ X_i=(a_i+z_i,b_i+r_i/z_i).
 ```
 For $`j=i+1`$, write $`A_i=a_i-a_j, B_i=b_i-b_j`$. The side equation after multiplication by $`z_i z_j`$ becomes
 ```math
-F_i=(A_i+z_i-z_j)(B_i z_i z_j+r_i z_j-r_j z_i)-t_i z_i z_j=0.       \tag{2}
+F_i=(A_i+z_i-z_j)(B_i z_i z_j+r_i z_j-r_j z_i)-t_i z_i z_j=0.\qquad\text{(2)}
 ```
 Bihomogenize to degree two in each of the two variables on $`Y=(\mathbb P^1)^n`$. Multiplication by a unit on the torus and the preceding isomorphism preserve local solution schemes.
 
@@ -40,7 +40,7 @@ Only the two constant corners $`0^n,\infty^n`$ occur on the boundary generically
 
 Otherwise take a maximal run of $`k`$ torus sites between boundary sites, possibly with the same boundary site at both ends. For $`k\ge2`$ its two endpoint variables are fixed by the neighbors. With pins and radii fixed, the $`k-1`$ internal squared lengths are functions of just $`k-2`$ free coordinates, so their image has proper Zariski closure. For $`k=1`$ the neighbors are distinct. Two zeros or two infinities prescribe inconsistent coordinates. A zero at $`h`$ and infinity at $`m`$ would force
 ```math
-r_j=(a_h-a_j)(b_m-b_j).                  \tag{3}
+r_j=(a_h-a_j)(b_m-b_j).\qquad\text{(3)}
 ```
 Exclude these finitely many values. There are only finitely many boundary patterns, proving the claim. This argument also works with radii fixed outside (3) and zero, for generic sides.
 
@@ -51,7 +51,7 @@ Compute the local length at $`0^n`$. Put $`z_i=r_i u_i`$ and divide row $`i`$ by
 ```
 The first $`n-1`$ equations solve successively in formal series for $`u_2,\ldots,u_n`$ with $`u_i=u_1+O(u_1^2)`$, since each linear part is $`u_j-u_i`$. Replace the last row by the sum. Its linear terms cancel identically and its coefficient of $`u_1^2`$ after substitution is
 ```math
-\sum_i (B_i-t_i/A_i)=-\sum_i t_i/A_i\ne0            \tag{4}
+\sum_i (B_i-t_i/A_i)=-\sum_i t_i/A_i\ne0\qquad\text{(4)}
 ```
 generically. Thus the completed local ring has length two, and so does the local ring (completion preserves finite length and dimension). Swapping the isotropic coordinates replaces $`z_i`$ by $`r_i/z_i`$ and interchanges $`A_i,B_i`$, giving length two at $`\infty^n`$ by the same proof.
 
@@ -71,7 +71,7 @@ We prove the stronger statement with pins and radii fixed as in §2 and generic 
 
 Suppose $`Y_i`$ is a second solution with the same $`s`$, allowing equality of solutions for now. We return to Cartesian coordinates. Two circles of nonzero squared radii intersect in a finite set unless identical, by subtraction and irreducibility. The square $`s`$ is generically nonzero, since distance squared to the distinct pin $`C_2`$ is nonconstant on the first circle. The pair of pins $`C_1,C_2`$ thus makes $`Y_1`$ algebraic over $`X_1`$ (fixed constants understood). Successively for $`2\le i\le n-1`$, the two circles centered at $`C_i,Y_{i-1}`$ with squared radii $`r_i,t_{i-1}`$ give
 ```math
-Y_i\text{ algebraic over } X_1,\ldots,X_i.          \tag{5}
+Y_i\text{ algebraic over } X_1,\ldots,X_i.\qquad\text{(5)}
 ```
 They cannot be identical since $`t_{i-1}`$ is generic. In particular these choices do not use $`X_n`$.
 
@@ -114,14 +114,14 @@ Identify the real plane with $`\mathbb C`$ for this construction. Choose nonzero
 Thus each step is either the identity or
 ```math
 T_i(z)=\frac{z+d_i}{1+\overline d_i z},\qquad
-M_i=\begin{pmatrix}1&d_i\\\overline d_i&1\end{pmatrix}.       \tag{6}
+M_i=\begin{pmatrix}1&d_i\\\overline d_i&1\end{pmatrix}.\qquad\text{(6)}
 ```
 These fractional linear maps preserve the unit circle and have no pole there. The two choices meet precisely at the two fixed points $`\pm d_i/|d_i|`$ of $`T_i`$.
 
 A word selects a subset of indices for the nonidentity steps, taken in traversal order. Its product matrix $`M`$ (later steps on the left) has form
 $`\left(\begin{smallmatrix}u&v\\\bar v&\bar u\end{smallmatrix}\right)`$ and positive determinant. We seek displacements with
 ```math
-(\mathrm{tr} M)^2>4\det M                      \tag{7}
+(\mathrm{tr} M)^2>4\det M\qquad\text{(7)}
 ```
 for every nonempty word. This gives two simple fixed points, both on the unit circle. Indeed the eigenvalues are real distinct with distinct absolute values. For $`J=\mathrm{diag}(1,-1)`$, one has $`M^*JM=(\det M)J`$. Neither eigenvalue has square equal to the determinant, so both eigenlines are null for $`J`$, as claimed. The corresponding fractional linear derivatives are ratios of distinct eigenvalues and are different from one.
 
@@ -162,7 +162,7 @@ Perturb the squared sides to $`t_i=|d_i|^2+\lambda h_i`$ with real $`h_i`$. At a
 The derivative of the composed return map is the sum of these expressions, since the unperturbed steps are identity maps on these neighborhoods. Subtract the input and divide by $`\lambda`$. The difference quotient extends analytically to zero, with value
 ```math
 -z^2\frac{L_h(z)}{\prod_j(\overline d_j z^2-d_j)},\qquad
-L_h(z)=\sum_i h_i\prod_{j\ne i}(\overline d_j z^2-d_j).   \tag{8}
+L_h(z)=\sum_i h_i\prod_{j\ne i}(\overline d_j z^2-d_j).\qquad\text{(8)}
 ```
 
 At $`h=(1,0,\ldots,0)`$ the numerator polynomial $`L_h`$ has $`2n-2`$ distinct unit roots. For real $`h`$ near this choice they stay simple and on the circle. In fact $`L_h(z)/z^{n-1}`$ on the circle takes values in $`\mathrm i^{n-1}\mathbb R`$, since each factor divided by $`z`$ is purely imaginary. Thus the real implicit function theorem in the angle applies at each simple root. Take all $`h_i\ne0`$ so none is now a pole, by pairwise nonparallelism. Fix this $`h`$ before choosing $`\lambda`$.

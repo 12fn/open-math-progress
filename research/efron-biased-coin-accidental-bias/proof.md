@@ -13,11 +13,11 @@ This proves the conjecture in [Markaryan and Rosenberger, §4.3](https://arxiv.o
 
 ## 1. A sum of squares
 
-Write $`q=1-p`$, $`a=2p-1`$, and $`\sigma(s)=\operatorname{sgn}(s)`$, with $`\sigma(0)=0`$. Reflection of a path preserves its probability, so $`\mathbb E T_i=0`$. The conditional mean of $`T_j`$ is $`-a\sigma(S_{j-1})`$. Thus
+Write $`q=1-p`$, $`a=2p-1`$, and $`\sigma(s)=\mathrm{sgn}(s)`$, with $`\sigma(0)=0`$. Reflection of a path preserves its probability, so $`\mathbb E T_i=0`$. The conditional mean of $`T_j`$ is $`-a\sigma(S_{j-1})`$. Thus
 ```math
 2pI-\Sigma_n=aK,\qquad K_{ii}=1,\qquad
 K_{ij}=K_{ji}=\mathbb E[T_i\sigma(S_{j-1})]\quad (i<j).
-\tag{1}
+\qquad\text{(1)}
 ```
 In particular $`|K_{ij}|\le1`$. This definition avoids dividing by $`a`$.
 
@@ -36,7 +36,7 @@ The intervals in this sum are exactly those containing both indices. By symmetry
 z^\top(2pI-\Sigma_n)z
 = a\sum_{1\le i\le j\le n} w_{ij}
 \left(\sum_{r=i}^j z_r\right)^2.
-\tag{2}
+\qquad\text{(2)}
 ```
 It remains to prove $`w_{ij}\ge0`$.
 
@@ -54,7 +54,7 @@ m_1=1,\qquad m_i=pa\,\Pr(|S_{i-2}|=1)\quad(i\ge2).
 ```
 We claim
 ```math
-D_{ij}=m_i f_{j-i-1}\qquad(i<j). \tag{3}
+D_{ij}=m_i f_{j-i-1}\qquad(i<j).\qquad\text{(3)}
 ```
 For $`i=1`$ this follows by conditioning on the fair first sign. For $`i\ge2`$ the expectation for $`D_{ij}`$ contains the factor $`T_i-T_{i-1}`$. Starting at $`S_{i-2}=s`$, equal steps contribute zero. The two opposite-step paths return to $`s`$, so both have the same expected subsequent sign $`g_{j-i-1}(s)`$. At $`|s|\ge2`$ the paths have identical probability $`pq`$, and at $`s=0`$ the subsequent expectation is zero. At $`s=1`$, the path $`(-1,+1)`$ has probability $`p/2`$ and difference $`2`$. The path $`(+1,-1)`$ has probability $`qp`$ and difference $`-2`$. Their combined contribution is
 ```math
@@ -92,7 +92,7 @@ Equation (2) proves the upper bound. Also $`K_{12}=\mathbb E[T_1\sigma(T_1)]=1=K
 This section is a paper corollary, independent of the formal verification of the theorem. Order eigenvalues with multiplicities. For $`n\ge4`$,
 ```math
 \lambda_2(\Sigma_n)=2p-2pq(2p-1).
-\tag{4}
+\qquad\text{(4)}
 ```
 In fact the largest eigenvalue is simple for $`1/2<p<1`$ and every $`n\ge2`$.
 

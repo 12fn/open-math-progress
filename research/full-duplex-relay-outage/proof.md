@@ -42,7 +42,7 @@ S(q)=
 \displaystyle\frac{m e^{-T/m}-z e^{-T/z}}{m-z},&z>0,\ m\ne z,\\[4pt]
 (1+T/m)e^{-T/m},&z=m>0,\\[3pt]
 \displaystyle\frac{m e^{-T/m}}{m-z},&z\le0,\ m>0 .
-\end{cases} \tag{1}
+\end{cases}\qquad\text{(1)}
 ```
 For the last branch the conditional success integral runs to infinity with $`z/m-1<0`$. For any fixed $`q>0`$ the event boundary has zero probability, so the outage is continuous under continuous variation of $`(m,z,T)`$ with $`m,T>0`$, by dominated convergence. This also gives continuity from below at $`q=1`$.
 
@@ -132,11 +132,11 @@ The case $`C\le T`$ below is an immediate corollary of (14) and the second branc
 
 Set $`H=B\max(0,(C-T)/(1+C))`$. If $`C\le T`$ then $`F`$ is nonincreasing throughout. If $`C>T`$, a sufficient condition for the same conclusion is
 ```math
-\boxed{H\left(1+\frac{C-T}{D}\right)\le T.} \tag{2}
+\boxed{H\left(1+\frac{C-T}{D}\right)\le T.}\qquad\text{(2)}
 ```
 More locally, for $`0<q_0<1`$ the condition
 ```math
-H\left(1+\frac{T(1-q_0)}{Dq_0}\right)\le T \tag{3}
+H\left(1+\frac{T(1-q_0)}{Dq_0}\right)\le T\qquad\text{(3)}
 ```
 suffices for $`F`$ to be nonincreasing on $`[q_0,1]`$. These conditions hold uniformly over the allowed residual parameters.
 

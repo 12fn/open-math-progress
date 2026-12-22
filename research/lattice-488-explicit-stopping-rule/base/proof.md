@@ -37,13 +37,13 @@ Fix a grid column. A state chooses neither, the first, or the second port on eac
 The endpoints cannot both be occupied, and a set bit forbids its corresponding endpoint. Different levels are conditionally independent. Thus Zhang's symmetric three-step matrix is
 \[
  T_m(q,q')=\prod_i K_{s(q)_i,s(q')_i},\qquad
- f(m,n)=\mathbf{1}^t T_m^n \mathbf{1}.                     \tag{1}
+ f(m,n)=\mathbf{1}^t T_m^n \mathbf{1}.\qquad\text{(1)}
 \]
 Indeed these states are exactly Zhang's $Q_m$, and the two intermediate columns of horizontal ports are Zhang's $P_m,P_m$, with disjoint occupied masks. Formula (1) counts once by fixing the vertical states then choosing horizontal edges.
 
 Let $Z_m(w)$ count on a cylinder with $w$ grid columns arranged cyclically and $m$ vertical edges per column, $w\in\{22,24\}$. Closing the sequence of states imposes equality at the seam and includes the horizontal edges across it. There is one fixed origin and no division by rotations. Consequently
 \[
- Z_m(w)=\operatorname{tr}(T_m^w)=\mathbf{1}^t B_w^m\mathbf{1}.   \tag{2}
+ Z_m(w)=\mathrm{tr}(T_m^w)=\mathbf{1}^t B_w^m\mathbf{1}.\qquad\text{(2)}
 \]
 For the second equality take rows, now states on $w$ horizontal edges of a cycle. They are again three choices per edge. Write $s$ for the occupied horizontal port mask on the $w$ grid points. The same formula with $w$ factors of $K$ defines $B_w$ on full states. The $m+1$ rows have $m$ transitions. This is the trace-to-cylinder argument of Zhang, Lemma 2.2, in explicit coordinates.
 
@@ -52,7 +52,7 @@ For the second equality take rows, now states on $w$ horizontal edges of a cycle
 Write $r_m$ for the largest absolute eigenvalue of $T_m$, strictly positive by symmetry and nonzero entries. Let $D_m=3^m$. For $F=T_m^n$, the spectral theorem gives
 \[
  r_m^{2n}\le \sum_{ij}F_{ij}^2
- =\operatorname{tr}(T_m^{2n})\le D_m r_m^{2n}.
+ =\mathrm{tr}(T_m^{2n})\le D_m r_m^{2n}.
 \]
 Since entries are nonnegative the sum of squares is at most the square of the sum. In the other direction Cauchy–Schwarz gives $(\sum F_{ij})^2\le D_m^2\sum F_{ij}^2$. In particular $r_m^n\le f(m,n)\le D_m^2 r_m^n$. Set $a_m=\log(r_m)/m$. Then
 \[
@@ -60,20 +60,20 @@ Since entries are nonnegative the sum of squares is at most the square of the su
 \]
 Rotation gives $a_m-a_n\le (2\log 3)/m$ and the reverse bound with $m,n$ swapped. Thus $a_m$ is Cauchy. If its limit is $p$, the middle expression tends jointly to $p$. The per-vertex exponent divides this by $4+2/m+2/n$, proving existence and
 \[
- \eta=\exp(p/4),\qquad r_m^{1/m}\longrightarrow\eta^4.     \tag{3}
+ \eta=\exp(p/4),\qquad r_m^{1/m}\longrightarrow\eta^4.\qquad\text{(3)}
 \]
 
 ## 3. Two cylindrical widths suffice
 
 We use the symmetric-strip method of Calkin and Wilf as developed for this lattice by Zhang. In place of a free strip ratio we can take a ratio of **even traces**. For every fixed $m$, summing even powers of the real eigenvalues in (2) gives
 \[
- r_m^{24}\le Z_m(24)\le r_m^2 Z_m(22).                  \tag{4}
+ r_m^{24}\le Z_m(24)\le r_m^2 Z_m(22).\qquad\text{(4)}
 \]
 The first inequality keeps a term of maximum modulus. The second bounds each factor of degree two separately. No positivity of individual eigenvalues is required.
 
 Let $a,b,c>0$ be numbers and suppose strictly positive vectors on the two row state spaces satisfy
 \[
- B_{22}v\le av,\qquad bu\le B_{24}u\le cu              \tag{5}
+ B_{22}v\le av,\qquad bu\le B_{24}u\le cu\qquad\text{(5)}
 \]
 componentwise. For any nonnegative matrix $B$ and $Bv\le av$, normalize $v$ to minimum 1. Then $B^m\mathbf{1}\le a^m v$ by induction. For the lower comparison normalize the corresponding vector to maximum 1, so its sum is at least 1 and $B^m\mathbf{1}$ dominates $b^m$ times that vector. Using (2) gives constants $C_1,C_2>0$ independent of $m$ with
 \[
@@ -81,7 +81,7 @@ componentwise. For any nonnegative matrix $B$ and $Bv\le av$, normalize $v$ to m
 \]
 Combine with (4), take $m$-th roots and use (3). This proves
 \[
- b\le \eta^8 a,\qquad \eta^{96}\le c.                 \tag{6}
+ b\le \eta^8 a,\qquad \eta^{96}\le c.\qquad\text{(6)}
 \]
 These arguments also show that the cylinder gives the same bulk limit if both dimensions diverge. Indeed for general $w\ge3$ the cylinder adds a wrap edge with two new ports at each grid level to the free graph of size $m$ by $w-1$. Every free choice extends by leaving these ports empty and has at most $3^{m+1}$ extensions. The resulting change of log count and vertex count divided by $mw$ vanishes. Closing the other direction too adds $w$ such edges and gives the same conclusion for tori.
 
@@ -91,7 +91,7 @@ For a cyclic row let $g(s)$ be the number of horizontal states giving mask $s$. 
 
 Lift a vector $z$ on masks to the full state space by giving every state of mask $s$ the value $z_s$. On these vectors $B_w$ acts by the lift of
 \[
- M_w=K^{\otimes w}\operatorname{diag}(g).
+ M_w=K^{\otimes w}\mathrm{diag}(g).
 \]
 This follows by grouping the sum over the next state by its mask. Hence it suffices to check (5) with $M_w$. Both the kernel and $g$ respect cyclic rotations and reflections, so for invariant vectors it suffices to check one representative per orbit.
 
@@ -120,9 +120,9 @@ With (6) and positivity these prove Theorem 1, strictly. All decimal endpoints a
 
 ## 5. Two free counts and a kernel computation
 
-For (1) let $g_m(s)$ count the $Q_m$ states with mask $s$ on the $m+1$ points of a **path**. Let $P=K^{\otimes(m+1)}$ and $G=\operatorname{diag}(g_m)$. Grouping all the column states by masks gives
+For (1) let $g_m(s)$ count the $Q_m$ states with mask $s$ on the $m+1$ points of a **path**. Let $P=K^{\otimes(m+1)}$ and $G=\mathrm{diag}(g_m)$. Grouping all the column states by masks gives
 \[
- f(m,n)=g_m^t(PG)^n\mathbf{1}.                          \tag{7}
+ f(m,n)=g_m^t(PG)^n\mathbf{1}.\qquad\text{(7)}
 \]
 The initial state has weight $g_m$ and each new one contributes a kernel and a weight. In [table.py](table.py), $m,n$ are interchanged by rotation. The program forms the initial column of weights by looping over the three endpoint choices on each path edge and marking their union. Then it iterates $v\mapsto GPv$ and sums the result, the transpose form of (7).
 
@@ -146,7 +146,7 @@ because a bit squares to itself. Thus $e^tJe=0$ modulo 2, and the same argument 
 
 Write $\Delta_d=f(m,n+d)-f(m,n)=g^t M^n(M^d-I)e$. It follows that $\Delta_2$ is divisible by 8 and
 \[
- \Delta_4=2\Delta_2+16g^tM^n J^2e\equiv2\Delta_2\pmod{32}.   \tag{8}
+ \Delta_4=2\Delta_2+16g^tM^n J^2e\equiv2\Delta_2\pmod{32}.\qquad\text{(8)}
 \]
 In particular the values modulo 16 have period dividing 4 in $n$, hence by rotation also in $m$. The needed base square, verified in §5, is
 \[

@@ -29,7 +29,7 @@ For fixed \(B\), the number of \(G\)'s of type \(p\) is
 \]
 Indeed first block the labeled edges of \(B\), then make one cycle per block. Multiply this by \(D_u(p)\) to count weighted pairs \((G,J)\). Choosing \(J\) first instead gives \(L_n C_u(p)\), since for each such \(J\) there is a relabeling taking \((B,J)\) to \((B,I)\), preserving the type and carrying the exponent to the desired chromosome count. Thus
 \[
- C_u(p)=\frac{2n}{2^\ell z_p}D_u(p). \tag{1}
+ C_u(p)=\frac{2n}{2^\ell z_p}D_u(p).\qquad\text{(1)}
 \]
 
 ### One contraction
@@ -39,7 +39,7 @@ We have \(D_u((1))=u\). For \(n>1\), distinguish any occurrence \(j\) with remai
  D_u(p)=(j-1+u)D_u(S,j-1)
        +\sum_{a=1}^{j-2}D_u(S,a,j-1-a)
        +\sum_{l\in S}2l D_u(S\setminus\{l\},j+l-1).
- \tag{2}
+\qquad\text{(2)}
 \]
 The last sum uses occurrences, and empty sums vanish.
 
@@ -62,14 +62,14 @@ This is polynomial division in \(t_i\) with remainder discarded. Write \(\partia
  T_u f=
  \sum_i\left(\frac{2}{\rho_i}t_i\partial_i^2 f+(\rho_i+u)\partial_i f\right)
  +2\sum_{i<l}Q_{il}\!\left(\rho_l t_i\partial_i f-\rho_i t_l\partial_l f\right).
- \tag{3}
+\qquad\text{(3)}
 \]
 It lowers auxiliary degree by one and preserves integer coefficients. The numerator operator inside \(Q_{il}\) is a derivation and on \(R_j\) gives \(j\rho_i\rho_l(t_i^j-t_l^j)\). Its diagonal restriction therefore vanishes on products of the \(R_j\). On those products the quotient term obeys the first-order product rule. The choice of remainder in (3) is needed when computing on arbitrary monomials.
 
 For \(j\ge1\),
 \[
  T_u R_j=j(j-1+u)R_{j-1}
-           +j\sum_{a=0}^{j-1}R_a R_{j-1-a}. \tag{4}
+           +j\sum_{a=0}^{j-1}R_a R_{j-1-a}.\qquad\text{(4)}
 \]
 Indeed the \(u\) contribution is \(u j R_{j-1}\), which vanishes at \(j=1\) as required. In the split sum the two orders of each cross term give
 \(2j\rho_i\rho_l(t_i^j-t_l^j)/(t_i-t_l)\).
@@ -77,7 +77,7 @@ For each \(i\), the diagonal contribution together with the shortening at \(u=0\
 
 When two distinct occurrences of sizes \(j,l\) are differentiated, the extra term per unordered pair is
 \[
- \sum_i\frac4{\rho_i}t_i(\partial_i R_j)(\partial_i R_l)=4jl R_{j+l-1}. \tag{5}
+ \sum_i\frac4{\rho_i}t_i(\partial_i R_j)(\partial_i R_l)=4jl R_{j+l-1}.\qquad\text{(5)}
 \]
 Equations (4) and (5), multiplied by untouched factors, exhaust the product rule. They give precisely the right side of (2) with \(R\) products substituted for \(D_u\), summed over distinguished occurrences **with weight \(j\)**. Each unordered pair receives \(2jl\) in each direction, also for two parts of equal size.
 
@@ -88,7 +88,7 @@ Define linear functionals on homogeneous polynomials of auxiliary degree \(m\) b
 Then for every \(p\vdash n\)
 \[
  \lambda_n R_p=2 n! D_u(p),\qquad
- C_u(p)=\frac{\lambda_n R_p}{(n-1)!\,2^\ell z_p}. \tag{6}
+ C_u(p)=\frac{\lambda_n R_p}{(n-1)!\,2^\ell z_p}.\qquad\text{(6)}
 \]
 The first identity starts at \(2u\). Inductively every smaller product supplies \(2(n-1)!\) times the corresponding \(D_u\), including zero on products with a zero part. The weighted distinguished choices contribute \(\sum_{j\in p} j D_u(p)=nD_u(p)\). Apply (1) for the second identity. Linear independence of the products is unnecessary.
 
@@ -102,7 +102,7 @@ For now let \(P_j\) be any monomial of coefficient one in commuting marks. In fo
 The expansion takes the \(m_j\)-th term of the exponential for \(j\), a finite operation at fixed degree. Apply (6) coefficientwise to obtain
 \[
  A_n(u,P):=\sum_G u^{c(I,G)}\prod_{j\in p(B,G)}P_j
-        =\frac{\lambda_n[K]_n}{(n-1)!}. \tag{7}
+        =\frac{\lambda_n[K]_n}{(n-1)!}.\qquad\text{(7)}
 \]
 There are just three univariate factors. For \(v\in\{1,-2\}\) set
 \[
@@ -110,7 +110,7 @@ There are just three univariate factors. For \(v\in\{1,-2\}\) set
 \]
 Formal differentiation gives \(F_0^{(v)}=1\) and
 \[
- F_m^{(v)}=v\sum_{j=1}^m 2^{j-1}\frac{(m-1)!}{(m-j)!}\,P_j F_{m-j}^{(v)}. \tag{8}
+ F_m^{(v)}=v\sum_{j=1}^m 2^{j-1}\frac{(m-1)!}{(m-j)!}\,P_j F_{m-j}^{(v)}.\qquad\text{(8)}
 \]
 All scalars are integers. Write \(W_m(e)=\lambda_m(t^e)\) for nonnegative triples of sum \(m\). Start with \(0,0,-u\) on \(x,y,z\). With \(\epsilon_i\) the coordinate vectors, (3) gives
 \[
@@ -120,7 +120,7 @@ All scalars are integers. Write \(W_m(e)=\lambda_m(t^e)\) for nonnegative triple
  W_{m-1}(e-\epsilon_i)\\
  &+2\sum_{i<l}(\rho_l e_i-\rho_i e_l)
  \sum_{r=0}^{e_i-1}W_{m-1}(e-(r+1)\epsilon_i+r\epsilon_l).
-\end{aligned} \tag{9}
+\end{aligned}\qquad\text{(9)}
 \]
 Indeed the quotient of \(t_i^{e_i}-t_l^{e_i}\) gives the displayed geometric sum. The inner sum \(S_{il}(e)\) is zero at \(e_i=0\), and otherwise equals \(W_{m-1}(e-\epsilon_i)+S_{il}(e-\epsilon_i+\epsilon_l)\). Increasing lexicographic order computes the latter first. The \(W_m\) are integer polynomials of degree at most \(m\) in \(u\).
 
@@ -129,7 +129,7 @@ Substitute the product of the series into (7) to obtain
  \boxed{A_n(u,P)=
   \frac{\sum_{a+b+c=n}\binom n{a,b,c} W_n(a,b,c)
        F_a^{(1)}F_b^{(1)}F_c^{(-2)}}
-       {2^n n!(n-1)!}.} \tag{10}
+       {2^n n!(n-1)!}.}\qquad\text{(10)}
 \]
 The division is exact coefficient by coefficient because (7) counts matchings. The signed terms can cancel before division. For any fixed modulus \(q\ge1\), take \(P_j=p_{j\bmod q}\) with \(q\) separate variables. Then the exponent vector is the complete histogram of half-length residues, jointly with the chromosome count in \(u\).
 
@@ -137,7 +137,7 @@ The division is exact coefficient by coefficient because (7) counts matchings. T
 
 Set \(q=k-1\). Call a nonempty set of cycle occurrences good if the sum of its half-lengths is \(1\bmod q\). Let \(s\) be the maximum number of pairwise disjoint good sets. No coverage condition is imposed. For \(q=1\) every singleton is good, so \(s\) is the total number of cycles. The published duality specializes to the following formula for the distance.
 \[
- d_k=\left\lceil\frac{n-s}{q}\right\rceil. \tag{11}
+ d_k=\left\lceil\frac{n-s}{q}\right\rceil.\qquad\text{(11)}
 \]
 
 **Lower bound.** Consider a step cutting \(r\le k\) gray edges. All old cycles meeting a cut form the affected region. Outside it nothing changes. Inside it, cutting leaves paths, so each resulting cycle uses a reinserted edge and there are at most \(r\) such cycles. Take an optimal packing after the move. If at most \(q\) sets meet the region, deleting those sets gives a packing before the move with loss at most \(q\). Otherwise exactly \(k=q+1\) sets meet the region and exhaust its new cycles, one per set. Pool these sets, retaining their outside occurrences and replacing all inside cycles by the old affected cycles. The sum is unchanged since the black edges inside are the same. It is \(k\equiv1\bmod q\), giving one good set before the move, again with loss \(q\). Thus \(s\) increases by at most \(q\). At the target \(s=n\), proving the bound.
@@ -152,7 +152,7 @@ Only the residue vector matters. For \(q=1\) use \(s=b_0\). For \(q>1\) a residu
 
 Any good set on these remaining residues contains an inclusion-minimal one of length at most \(q-1\). Order a minimal set arbitrarily. Its partial sums, including the empty sum, are distinct modulo \(q\). A repetition would allow deletion of a nonempty zero-sum block, which cannot be the whole set. There are only \(q\) residue classes. It suffices to generate all vectors \(g\) on these coordinates with \(1\le |g|_1\le q-1\) and \(\sum r g_r\equiv1\bmod q\). Redundant candidates are harmless. For each \(b\), compute
 \[
- f(b)=\max\big(\{0\}\cup\{1+f(b-g):g\le b\text{ a candidate}\}\big). \tag{12}
+ f(b)=\max\big(\{0\}\cup\{1+f(b-g):g\le b\text{ a candidate}\}\big).\qquad\text{(12)}
 \]
 Indeed any nonempty optimal packing can start with a shortened set, and any indicated choice with a packing of the remainder is feasible. The zero option allows unused parts. Increasing total count, or increasing encoded index in any positive positional basis without borrow, computes all dependencies first. For \(q=2\) there are no residual coordinates and \(f=0\). Now \(s=b_1+f(b)\).
 
@@ -162,7 +162,7 @@ Read the coefficient at \(u^h\) and each mark vector in (10), and add it to row 
 
 Here and below the box bounds need only be upper bounds. For the distance problem one can handle \(k\ge n\) directly. All matchings other than the reference are at distance one, and the chromosome polynomial is
 \[
- \sum_G u^{c(I,G)}=\prod_{i=0}^{n-1}(u+2i). \tag{13}
+ \sum_G u^{c(I,G)}=\prod_{i=0}^{n-1}(u+2i).\qquad\text{(13)}
 \]
 Indeed add the last gene as its own chromosome or insert it into any existing adjacency in either direction. Its two labeled extremities make the directions distinct. Deleting the gene inverts the choice. Start from the empty matching. Put one reference at \((h,d)=(1,0)\), subtract it from the coefficient of \(u\) for column one and omit column one at \(n=1\). In particular the total mass is \((2n-1)!!\). For the remaining distance algorithm \(1\le q<n\). The full residue histogram algorithm can use any fixed \(q\).
 
@@ -178,7 +178,7 @@ Consequently (8) shortens to
 \[
  F_m^{(v)}=
  v\sum_{j=1}^{\min(q,m)}2^{j-1}\frac{(m-1)!}{(m-j)!}P_j F_{m-j}^{(v)}
- +\mathbf{1}_{m>q}\,2^q\frac{(m-1)!}{(m-q-1)!}F_{m-q}^{(v)}. \tag{14}
+ +\mathbf{1}_{m>q}\,2^q\frac{(m-1)!}{(m-q-1)!}F_{m-q}^{(v)}.\qquad\text{(14)}
 \]
 The last term is omitted unless \(m>q\). Its scalar is obtained by continuing the same sequence \(1,2(m-1),2^2(m-1)(m-2),\ldots\). No coefficient division is used.
 
@@ -251,12 +251,12 @@ A second polynomial-time implementation can dispense with exponentials. Order th
 ways, by the single-cycle count from §1. This determines all gray edges on those vertices. Repeating on the complement decomposes every \(G\) in exactly one order. Hence
 \[
  Z_0=1,\qquad Z_m=\sum_{j=1}^m B_{mj}P_j R_j Z_{m-j},
- \qquad Z_n=\sum_G R_{p(B,G)}\prod_{j\in p(B,G)}P_j=2^n n!\,[K]_n. \tag{15}
+ \qquad Z_n=\sum_G R_{p(B,G)}\prod_{j\in p(B,G)}P_j=2^n n!\,[K]_n.\qquad\text{(15)}
 \]
 The last equality follows also from the type multiplicities in §1. By (6) and the weighted pair count,
 \[
  \lambda_n Z_n = 2 n! L_n A_n(u,P)
- = 2^n n!(n-1)!\, A_n(u,P). \tag{16}
+ = 2^n n!(n-1)!\, A_n(u,P).\qquad\text{(16)}
 \]
 In (15) each multiplication by \(P_j R_j\) is three shifts, with coefficients \(1,1,-2\). Each layer has at most \(\binom{m+2}2 U\) entries for the mark box of §5. Thus \(O(N^4 U)\) integer operations suffice, including (16). The norm, even summing the absolute contributions of all expansion paths at size \(m\), is at most \((2m-1)!!\,4^m\) because each matching has at most \(m\) cycles. Combining with the §5 bound on \(W_n\) proves the same bit-length estimate. [audit.py](audit.py) uses (15) directly, with the exponent of \(z\) implicit.
 
@@ -268,7 +268,7 @@ For the precise link to Lean, let \(\mu_j\) encode the mark increment for length
  V(0,r,e)&=A(r)w(e),\\
  V(m,r,e)&=\sum_{j=1}^m B_{mj}
         \sum_{i=1}^3 \rho_i V(m-j,r+\mu_j,e+j\epsilon_i).
- \end{aligned} \tag{17}
+ \end{aligned}\qquad\text{(17)}
 \]
 This pushes the shifts of (15) onto the terminal function. Expanding one chosen cycle at a time gives precisely its three terms. Equivalently, induction on \(m\) identifies (17) with summing the terminal functional over products of all remaining cycle factors, with the terminal mark weight. Starting at \((n,0,0)\), by (16) the result for an indicator is \(2^n n!(n-1)!\) times the accepted count. Memoization needs only states with \(\sum e_i=n-m\), \(r<U\). All chromosome coordinates can be propagated together. All distance columns can also be propagated as vectors, or one can use (15) and project once. Even the extra factor \(N^2\) from explicit \((h,d)\) indices preserves the theorem. For indicators the same absolute expansion bound applies to every reachable subproblem, using the remaining \(m\) and the final bound on \(W_n\).
 

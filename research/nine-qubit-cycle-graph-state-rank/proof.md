@@ -36,11 +36,11 @@ For every listed cut, both four-site flattenings have 16 orthogonal rows of squa
 
 ## 2. A slice and two projections
 
-Fix a signed ray at 0 and let M be the set of indices using that ray, of size k. Consider any listed cut with its letter at 0 on that axis. For the duration of the analysis of this group, rescale the products so the factor at 0 is the same unit vector u on M, absorbing scalars in other sites. Let U,V be the \(16\times r\) matrices of products on A,B. Let \(e_A,e_B\) be the dimensions of the restrictions to coordinates M of \(\ker U,\ker V\). The **correct** projector on A selects the eigenspace of the A part of the word that, together with u, has T's eigenvalue. Write \(C_A,W_A\) for the matrices of correct and opposite (wrong) projections of the M columns of U, and \(d_A=\operatorname{rank}W_A\). Likewise on B. Call a term good on a side when its wrong projection vanishes, and bad otherwise. Relations and matrix transposes in the proof are over \(\mathbb C\), without conjugating the coefficients.
+Fix a signed ray at 0 and let M be the set of indices using that ray, of size k. Consider any listed cut with its letter at 0 on that axis. For the duration of the analysis of this group, rescale the products so the factor at 0 is the same unit vector u on M, absorbing scalars in other sites. Let U,V be the \(16\times r\) matrices of products on A,B. Let \(e_A,e_B\) be the dimensions of the restrictions to coordinates M of \(\ker U,\ker V\). The **correct** projector on A selects the eigenspace of the A part of the word that, together with u, has T's eigenvalue. Write \(C_A,W_A\) for the matrices of correct and opposite (wrong) projections of the M columns of U, and \(d_A=\mathrm{rank}\,W_A\). Likewise on B. Call a term good on a side when its wrong projection vanishes, and bad otherwise. Relations and matrix transposes in the proof are over \(\mathbb C\), without conjugating the coefficients.
 
 As in [the base proof](base/proof.md) §2,
 \[
- e_A+e_B\le k-q,\qquad d_A\le e_B,\qquad d_B\le e_A.                 \tag{1}
+ e_A+e_B\le k-q,\qquad d_A\le e_B,\qquad d_B\le e_A.\qquad\text{(1)}
 \]
 Indeed U,V have rank 16 because the respective full flattenings factor through them. Contracting at 0 to kill u leaves a matrix of rank at most 8 by the other parity on A. The nonzero functional killing u can be taken to be the adjoint of a vector on the opposite ray. Each side parity space has dimension eight by trace zero of its nonidentity Pauli word. It is the product of the surviving U, an invertible diagonal and the transpose of the surviving V. Deleting M leaves U of rank \(16-k+e_A\) by rank-nullity on its relations, and similarly V. Thus the product has rank at least \(32-k+e_A+e_B-r\). Also, contracting at 0 with \(u^*\) and projecting A to wrong parity gives zero. Each row of \(W_A\) is consequently a restriction of a relation on V. Similarly the rows of \(W_B\) are restrictions of relations on U.
 
@@ -57,8 +57,8 @@ For each cut define a matrix H on M with entries
 where the subscripts denote columns and site order is understood. Then
 \[
  D=I_k-H,\quad D_{jj}=\beta_j,\qquad
- \operatorname{rank}D\le\min(e_A,e_B),\quad
- \operatorname{rank} C_A,\operatorname{rank} C_B\ge k-\operatorname{rank}D.    \tag{2}
+ \mathrm{rank}\,D\le\min(e_A,e_B),\quad
+ \mathrm{rank}\, C_A,\mathrm{rank}\, C_B\ge k-\mathrm{rank}\,D.\qquad\text{(2)}
 \]
 In fact the columns of D are in the restricted relation space of V and the transposed rows in that of U. To see the latter, flatten T on A as \(F=U L^t\), where L collects the complementary products including site 0. Since T is real and \(FF^t=32 I\),
 \(U(I_r-L^t F^t U/32)=0\).
@@ -72,10 +72,10 @@ also valid when D is zero. Redistribution of nonzero scalars between the two sid
 
 Two consequences will be useful.
 
-* If a subset of M matches some one axis at p conflicting with the A word there, its correct and wrong A projections have equal ranks on that subset. Indeed the Pauli of the matched axis at p anticommutes with the A check, interchanges the projectors and acts by an invertible diagonal of signs on these columns. Thus the subset has size at most \(d_A+\operatorname{rank}D\le e_B+e_A\le k-q\), by (2), since removing columns cannot increase the nullity of the correct matrix. In particular, at any position where two available words conflict, **each of those letters is missed by at least q terms**, by using the other word. Neither side containing such a position can have zero wrong rank. Here a product in correct parity necessarily matches every active letter, by uniqueness of the rays of the factors in a nonzero product.
+* If a subset of M matches some one axis at p conflicting with the A word there, its correct and wrong A projections have equal ranks on that subset. Indeed the Pauli of the matched axis at p anticommutes with the A check, interchanges the projectors and acts by an invertible diagonal of signs on these columns. Thus the subset has size at most \(d_A+\mathrm{rank}\,D\le e_B+e_A\le k-q\), by (2), since removing columns cannot increase the nullity of the correct matrix. In particular, at any position where two available words conflict, **each of those letters is missed by at least q terms**, by using the other word. Neither side containing such a position can have zero wrong rank. Here a product in correct parity necessarily matches every active letter, by uniqueness of the rays of the factors in a nonzero product.
 * Suppose \(d_A=e_B=1\), and two indices i,j match a common axis conflicting with the A word at a position. Their wrong projections are nonzero and proportional, and so are their correct projections by the same anticommutation. Let z be a row relation on these correct columns with support exactly \(\{i,j\}\). Then \(zD=z\). By (2) D has rank one, so its row space is spanned by z. Its column space is spanned by the transpose of a nonzero row of \(W_A\), since both lie in the same one-dimensional restricted relation space of V. In particular
 \[
-             \{h\in M:\beta_h\ne 0\}=\{i,j\}.                    \tag{3}
+             \{h\in M:\beta_h\ne 0\}=\{i,j\}.\qquad\text{(3)}
 \]
 More generally, the same conclusion holds for any two proportional nonzero correct projections if both wrong projections are nonzero. Whenever \(d_A=e_B=1\), any index with nonzero \(\beta\) must have nonzero wrong projection on A, even without the pair hypothesis.
 
@@ -235,9 +235,9 @@ In fact, in **any** signed X group of size four at length 23,
 \]
 By §7, E is nonempty. Every D has rank one, both e's are positive and both are at most two.
 
-Suppose first the trace is different from one. Then every H is invertible since \(D^2=(\operatorname{tr}D)D\). All correct columns are independent. As in §6, P and P' have wrong rank two and their partners R and L are light. Also the wrong rank of the side with YY at 2,3 is at most two, now just by positivity of both e's. Thus at least two terms miss each of X at 2 and Z at 3. As in the central-check argument there, L's wrong support cannot be a singleton or have three free bits. It follows that **exactly two** terms are bad on L (their correct columns lie in dimension at most two), both miss 2 and 3 and they agree on 6,8. Similarly two are bad on R, both miss 6 and 7 and they agree on 1,3. The bad sets both contain E. Therefore the L-bad pair have the same non-Z ray at 6 and both must be R-bad. Hence they agree at 3 too. Since their site 3 factor is unmatched, proportional wrong projections on L now imply proportional full columns on 2368 by injectivity. This contradicts independence.
+Suppose first the trace is different from one. Then every H is invertible since \(D^2=(\mathrm{tr}\,D)D\). All correct columns are independent. As in §6, P and P' have wrong rank two and their partners R and L are light. Also the wrong rank of the side with YY at 2,3 is at most two, now just by positivity of both e's. Thus at least two terms miss each of X at 2 and Z at 3. As in the central-check argument there, L's wrong support cannot be a singleton or have three free bits. It follows that **exactly two** terms are bad on L (their correct columns lie in dimension at most two), both miss 2 and 3 and they agree on 6,8. Similarly two are bad on R, both miss 6 and 7 and they agree on 1,3. The bad sets both contain E. Therefore the L-bad pair have the same non-Z ray at 6 and both must be R-bad. Hence they agree at 3 too. Since their site 3 factor is unmatched, proportional wrong projections on L now imply proportional full columns on 2368 by injectivity. This contradicts independence.
 
-Thus \(\operatorname{tr}D=1\). To analyze the principal minors, write \(D=vw^t\). Then \(w^tv=1\), and for \(j\in E\) the corresponding sum without j is \(1-\beta_j\). So \(I-v_{\hat j}w_{\hat j}^t\) is invertible. In particular every relation on correct columns contains all of E in its support. At any conflicting position, a sole miss of one letter must be outside E. Indeed if the other three terms all match that letter, on the conflicting side their correct projections span dimension at most two by anticommutation.
+Thus \(\mathrm{tr}\,D=1\). To analyze the principal minors, write \(D=vw^t\). Then \(w^tv=1\), and for \(j\in E\) the corresponding sum without j is \(1-\beta_j\). So \(I-v_{\hat j}w_{\hat j}^t\) is invertible. In particular every relation on correct columns contains all of E in its support. At any conflicting position, a sole miss of one letter must be outside E. Indeed if the other three terms all match that letter, on the conflicting side their correct projections span dimension at most two by anticommutation.
 
 Suppose \(|E|\ge3\). Neither P nor P' can be light. Otherwise there are at least three bad columns there, containing E. With nonsingleton wrong support the common free positions include the three conflicts and all those bad columns have proportional correct projections by §3. With singleton support at least two of the three conflicting positions have a sole miss, given at most four misses in total. Their two distinct missing indices must both lie outside E. Both alternatives are impossible. Consequently L on 2368 and R on 1367 are light. All indices of E are bad at both and agree at 3 by the idle factor on R. They must match Z at 3, else their correct columns on L are proportional by injectivity. At least one other index misses Z at 3. Thus all four terms are bad on L, with a singleton wrong support (one position is fixed for some but free for another). No correct column can vanish since a single index cannot support a relation. Each term therefore has precisely one free active site on L. Two terms have the same such site by pigeonhole, hence proportional correct projections, again impossible. This proves the restriction.
 
@@ -251,7 +251,7 @@ Use bits for signs. In order from site 1 to 8 use the bases
 \]
 After contracting site 0 at bit 0, T has exactly the following support, with the indicated sign up to a common factor.
 \[
-      (a,a,x,a+x,b+y,y,b,b),\qquad (-1)^{(a+x)(b+y)}.                  \tag{4}
+      (a,a,x,a+x,b+y,y,b,b),\qquad (-1)^{(a+x)(b+y)}.\qquad\text{(4)}
 \]
 This follows by summing over the X-basis sites. Denote the checks centered at 1 and 8 by \(K_1,K_8\), and now write L and R for the words on 0134 and 0568, as in the middle cut of §5. F and F' still denote the longer Z words from §4. By reflection take L on 1347 light, since at least one of the two middle sides is light. Thus R on 2568 has wrong rank at most two.
 
@@ -396,7 +396,7 @@ On 1246 the two sides now have, apart from the common outer factors, products \(
 \]
 Consequently N has rank three, \(N^3=N^2\), and \(N^2\) has rank two, using the idempotency and rank of H.
 
-Group rows and columns of N by the second bit y. Each \(2\times2\) diagonal block is \(I_2/2\). Indeed in \(VU^t\) the entries in this block are sums over i of \(r_i(y)s_i(y)\) times \(1,\lambda z_i,z_i,\lambda z_i^2\) respectively. The off-diagonal sums vanish by \(Cz=0\), and the other two sums come from row y of \(CB=J/2\). Multiplication by Q cancels the signs. Hence conjugating by \(\operatorname{diag}(I_2,-I_2)\) takes N to \(I_4-N\). But \(I_4-N\) has nullity at least two since it kills the image of \(N^2\), while N has nullity one. This contradiction excludes three.
+Group rows and columns of N by the second bit y. Each \(2\times2\) diagonal block is \(I_2/2\). Indeed in \(VU^t\) the entries in this block are sums over i of \(r_i(y)s_i(y)\) times \(1,\lambda z_i,z_i,\lambda z_i^2\) respectively. The off-diagonal sums vanish by \(Cz=0\), and the other two sums come from row y of \(CB=J/2\). Multiplication by Q cancels the signs. Hence conjugating by \(\mathrm{diag}(I_2,-I_2)\) takes N to \(I_4-N\). But \(I_4-N\) has nullity at least two since it kills the image of \(N^2\), while N has nullity one. This contradiction excludes three.
 
 Since at least two members of E are L-bad, there are now exactly two L-bad terms and they constitute E. The remaining two terms are regular and satisfy L. In particular both have nonzero original overlaps, since on the pair each \(\alpha\) equals the other \(\beta\).
 
@@ -413,7 +413,7 @@ On side 3468 the check F' has wrong rank two, with its wrong space spanned by th
 
 For precision, decompose the 3468 space by the parity of the original bits at 3,4 and the original bit at 8. These labels are the eigenvalue bits of \(X_3 Z_4\) and \(X_8\). Both operators commute with the F' check \(Z_3 X_4 X_6 X_8\) on this side. Each regular term lies in the component labeled by its own outer pair, and its wrong projection does too. In the distinguished component, the check flips the two relabeled bits at 3,4 and multiplies by \((-1)^y\) for relabeled bit y at 6. This follows because \(Z_3\) flips the X basis, \(X_4\) flips the Z basis, and the signs at 6 and 8 multiply to \((-1)^y\). The 3,4 bits in this component are equal. In their two-dimensional coordinate space let \(J_0\) interchange the two coordinates. For a term h from the distinguished block the component of its wrong projection at bit y is, up to the common basis factors,
 \[
-                  r_h(y)\,\frac{I-(-1)^y J_0}{2}\,B_h^t.         \tag{5}
+                  r_h(y)\,\frac{I-(-1)^y J_0}{2}\,B_h^t.\qquad\text{(5)}
 \]
 This formula applies to a regular term in this block with \(B_h\) replaced by the corresponding coordinate vector.
 

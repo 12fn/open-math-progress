@@ -23,7 +23,7 @@ By the Walsh expansion in base §1,
 $$
  F_N(v)=Z_N(Lt),\qquad
  Lt=\big(-\textstyle\sum_{i=0}^4 t_i,\,2t_0,2t_1,2t_2,2t_3\big).
- \tag{1}
+\qquad\text{(1)}
 $$
 Indeed the factors $(1\pm h_i^2)/2$ are $h_i\cos t_i$ and $-i h_i\sin t_i$, and taking the real part after including $\bar h_4$ selects precisely $E$. The matrix $L$ is invertible over the reals. Write $M=\max Z_N=\max |F_N|\ge1$ since Walsh inversion gives $P_N((-1)^{u_i})=f_N(u)$.
 
@@ -40,7 +40,7 @@ $$
 This is independent of representative signs. It is positive semidefinite, with the same rank as the full Hessian of $Z_N$ by (1) after choosing positive representatives. Put $R(c,s)=(-s,c)$. For arbitrary nonzero representatives, even unnormalized ones, write $F_{ij}$ for evaluation with slots $i,j$ rotated by $R$ once each. Then
 $$
  K_{ii}=1,\qquad K_{ij}=-F_{ij}/F_N\quad(i\ne j).
- \tag{2}
+\qquad\text{(2)}
 $$
 This follows by differentiation and multilinearity.
 
@@ -92,7 +92,7 @@ We use base §§3–4, including the strict comparisons and root isolation there
 
 Here $U=c^2m^2$, $V=(a-d)^2/4+b^2$. The winning root has $0<y<1$, $UV>0$, $U'V'<0$ and $b\ne0$. Thus exactly one eigenvalue has largest absolute value. The pair line must be its eigenline, which has both components nonzero. Differentiating $\sqrt U+\sqrt V$ at this interior maximum gives $\sqrt V/\sqrt U=-V'/U'$. The eigenvalue of larger magnitude is
 $$
- \lambda=cm+\operatorname{sgn}(cm)\sqrt V=cm(1-V'/U').
+ \lambda=cm+\mathrm{sgn}(cm)\sqrt V=cm(1-V'/U').
 $$
 A representative is $(b,\lambda-a)$, used below. This fixes the pair uniquely after the triple was chosen.
 

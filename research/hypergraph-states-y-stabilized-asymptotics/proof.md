@@ -48,12 +48,12 @@ For odd frequencies \(e^{iNja}=(-1)^\ell\). Let \(\sigma=(-1)^{\ell+1}\). Evalua
  P(z)=\frac{1+z^N}{2}+
  \sum_{j\in J}\frac{2i}{D\sin(2ja)}
  \big[(c_j-i s_j z)^N-(c_j+i s_j z)^N\big].
- \tag{1}
+\qquad\text{(1)}
 \]
 Indeed the coordinate sign cancels the common Fourier sign. The coefficient of \(z^{2v+1}\) is
 \[
  (-1)^v\binom N{2v+1}\frac2D\sum_{j\in J}c_j^{N-2-2v}s_j^{2v},
- \qquad 0\le v\le N/2-1. \tag{2}
+ \qquad 0\le v\le N/2-1.\qquad\text{(2)}
 \]
 In particular \(P(0)=1/2,\ P'(0)=NB>0\). Reflection \(j\mapsto h-j\) exchanges sine and cosine. Since \(N/2\) is even, opposite odd coefficients are negatives, whence \(z^NP(-1/z)=P(z)\). Thus \(F(-1/z)=F(z)\) and we can restrict to \(|z|\le1\). Also \(M_N>1/2\) by the derivative along the positive real axis, for every allowed length.
 
@@ -110,7 +110,7 @@ Use the following coefficient and radius table, with terminating decimals exact.
 There is exactly one root \(t_*\in(0,R)\) of \(H\). In fact it is the smallest positive root. Then
 \[
  \boxed{ M_N=\frac{Q(t_*)}{(1+t_*^2/N)^{N/2}},\qquad
- \tfrac12<M_N<\tfrac12+NB_N^2<\tfrac12+\lambda_N. } \tag{3}
+ \tfrac12<M_N<\tfrac12+NB_N^2<\tfrac12+\lambda_N. }\qquad\text{(3)}
 \]
 In particular the Y extension suggested on [p. 11 of the source](https://arxiv.org/pdf/2302.01695#page=11) holds strictly,
 \[
@@ -135,7 +135,7 @@ All \(a_m\) for odd \(1\le m<N\) are positive by (2). Let \(W\) have the absolut
 This uses (1)–(2) and the two endpoint coefficients of magnitude \(1/2\). As \(N/2\) is even, the lower half has squared norm \(1/4\) and every \(v_m\le1/2\). In particular
 \[
  b^2+6d^2\le v_1^2+v_3^2\le1/4,\qquad
- a_m\le\frac{1}{2\sqrt{m!}}.\tag{4}
+ a_m\le\frac{1}{2\sqrt{m!}}.\qquad\text{(4)}
 \]
 Hence \(0<d<.205\) and \(e<.046\).
 
@@ -147,7 +147,7 @@ By inversion restrict to \(x\le\sqrt N\). We show \(G(w)<1/2\) for \(x\ge1.7\). 
 \]
 Project \(U_\theta\) onto odd weights and average with its coordinate swap (interchanging plus and minus on every site). These operations commute since \(N\) is even and fix \(W\). The squared norm of the odd part is \((1-\cos^N(2\theta))/2\) by the binomial theorem, and its inner product with the swapped odd part is \(\sin^N(2\theta)/2\), since every odd string contributes \((\cos\theta\sin\theta)^N\). Cauchy–Schwarz gives
 \[
- \langle W,U_\theta\rangle\le\sqrt{(1-\cos^N(2\theta)+\sin^N(2\theta))/8}.\tag{5}
+ \langle W,U_\theta\rangle\le\sqrt{(1-\cos^N(2\theta)+\sin^N(2\theta))/8}.\qquad\text{(5)}
 \]
 
 Here are upper bounds, rounded up. In the fourth row put \(\delta=\pi/4-\theta\).
@@ -185,7 +185,7 @@ We claim
 \[
  G(w)\le
  \frac{K(p,q)+.103 x^5\sqrt{1/4-b^2-6d^2}+.0003}
- {(1+x^2/16)^8}.\tag{6}
+ {(1+x^2/16)^8}.\qquad\text{(6)}
 \]
 For the tail of odd degrees from five on, group each pair of mirrored degrees under \(m\leftrightarrow N-m\). Write \(u_m=\sqrt{\binom Nm}(x/\sqrt N)^m\). For the pairs with smaller index \(m\ge5\) the sum of absolute contributions is
 \[
@@ -206,7 +206,7 @@ Indeed \(x/\sqrt N\le.425\), and each summand decreases from \(N=16\) since the 
 
 For the lower bound take any real \(0\le t\le.75\) and \(y=t^2/2\). We have
 \[
- M_N\ge \max\{1/2,\ (1/2+bt-dt^3-.008t^7)(1-y+y^2/2-y^3/6)\}.\tag{7}
+ M_N\ge \max\{1/2,\ (1/2+bt-dt^3-.008t^7)(1-y+y^2/2-y^3/6)\}.\qquad\text{(7)}
 \]
 Indeed the degree-five and degree-\(N\) terms are nonnegative. By (4) the terms from odd degree seven onward total at most \(t^7/(2\sqrt{7!}(1-.75^2/\sqrt{72}))<.008t^7\) for \(t>0\). The retained numerator is positive by the parameter ranges. The inverse normalization is at least \(e^{-y}\), bounded below by its cubic Taylor polynomial.
 
@@ -222,7 +222,7 @@ Here is the computation proving this lemma. [checks/boxes.py](checks/boxes.py) i
 
 For a subbox write \(x_0,x_1\) for the left and right endpoints and similarly for \(b,d\). Discard if \(E=1/4-b_0^2-6d_0^2<0\). Use (7) at \(b_0,d_1\) for a common lower bound \(L\). A sufficient test for the entire subbox is
 \[
- K(p,q)< L(1+x_0^2/16)^8-.103 x_1^5\sqrt E-.0003\tag{8}
+ K(p,q)< L(1+x_0^2/16)^8-.103 x_1^5\sqrt E-.0003\qquad\text{(8)}
 \]
 at the four corners of
 \([b_0x_0,b_1x_1]\times[d_0x_0^3,d_1x_1^3]\).
@@ -251,7 +251,7 @@ There is also an [independent rational verification](checks/read.py) of the [sub
 
 It remains to maximize inside \(x<R\) in the reduced disk. At a maximum, \(Q(w)\ne0\), and stationarity of \(|Q(w)|^2/(1+|w|^2/N)^N\) in the two real coordinates gives
 \[
- (1+|w|^2/N)Q'(w)-\bar w Q(w)=0.\tag{9}
+ (1+|w|^2/N)Q'(w)-\bar w Q(w)=0.\qquad\text{(9)}
 \]
 This follows by applying \((\partial_{\Re w}-i\partial_{\Im w})/2\) and canceling \(\overline{Q(w)}\) and the normalization. Suppose \(w=xe^{i\alpha}\) is nonreal. Divide the imaginary part of (9) by \(\Im w\). The constant contributes \(1/2\), the linear term zero, and each monomial \(q_m w^m\) of degree \(m\ge2\) contributes
 \[
@@ -302,13 +302,13 @@ At \(0<t=t_*<.75\), dropping the negative cubic gives
 \]
 The last inequality follows by dividing the last three terms by \(t^4\) and setting \(t=.75\). Half the normalization is at least \(1/2+t^2/4+(N-2)t^4/(16N)\), with fourth coefficient at least \(7/128\). Subtracting and using \(M_N>1/2\) gives
 \[
- M_N-1/2<bt-t^2/4\le b^2=NB_N^2.\tag{10}
+ M_N-1/2<bt-t^2/4\le b^2=NB_N^2.\qquad\text{(10)}
 \]
 
 For clarity, [Eq. (29)](https://arxiv.org/pdf/2302.01695#page=10) and its paired form are
 \[
  \lambda_N=\frac2D\sum_{1\le j<D,\ j\text{ odd}}
- \operatorname{sgn}(\cos(ja))\frac{\cos^N(\pi/4-ja)}{|\cos(2ja)|}
+ \mathrm{sgn}(\cos(ja))\frac{\cos^N(\pi/4-ja)}{|\cos(2ja)|}
  =\sum_{j\in J,\ j<D/4}\frac{4(c_j^N-s_j^N)}{D\sin(2ja)} .
 \]
 Indeed group the four indices \(D/4\pm j,3D/4\pm j\) for each index in the latter sum. Their denominators agree and the negative pair has powers \(s_j^N\) since \(N\) is even. This is the same regrouping as in [the X proof](base/proof.md). All differences are positive. Write \(W_1=4/(D\sin(2a))\). Thus
@@ -343,7 +343,7 @@ As a consequence of Theorem 2, the leading equivalent even holds along varying \
 Then in this joint limit
 \[
  \boxed{M_N=\tfrac12+q^2-\big(\tfrac43+o(1)\big)u q^4,\qquad
- t_*=2q-(4+o(1))u q^3.}\tag{11}
+ t_*=2q-(4+o(1))u q^3.}\qquad\text{(11)}
 \]
 In particular the proposed leading correction eventually overestimates the gain at each fixed \(r\). This corollary uses the certificate. The equivalent at fixed \(r\) in Theorem 1 does not.
 

@@ -8,7 +8,7 @@ Use [the model and formula (1)](proof.md) with $`n=N-1`$, $`T_0=Nn`$, $`r_i=g_i/
 ```
 Both are positive in all mixed states. The identity we use repeatedly is
 ```math
- \frac1{N\lambda_i q_i}=\frac1{(N-i)q_i}+\frac1{i q_{i-1}} . \tag{2}
+ \frac1{N\lambda_i q_i}=\frac1{(N-i)q_i}+\frac1{i q_{i-1}} .\qquad\text{(2)}
 ```
 
 ## 1. The first conjecture
@@ -88,7 +88,7 @@ If negative entries are admitted subject to positive interior fitnesses, the int
  \Delta h_{i+1}=r_i\Delta h_i,\qquad
  \Delta v_{i+1}=r_i\Delta v_i-h_i/\lambda_i.
 ```
-Thus $`h/h_N`$ gives the success probabilities, and $`(v-v_N h/h_N)/h_N`$ solves the time-weighted first-step equations with both boundary values zero. At state one their quotient is $`-v_N/h_N`$. The code clears denominators by multiplying by the running product of $`f_i`$ and, for $`v`$, also by $`\operatorname{lcm}(1,\ldots,n)`$. It differentiates these updates at fixed $`b,c,d`$ as an independent check on the sign above.
+Thus $`h/h_N`$ gives the success probabilities, and $`(v-v_N h/h_N)/h_N`$ solves the time-weighted first-step equations with both boundary values zero. At state one their quotient is $`-v_N/h_N`$. The code clears denominators by multiplying by the running product of $`f_i`$ and, for $`v`$, also by $`\mathrm{lcm}(1,\ldots,n)`$. It differentiates these updates at fixed $`b,c,d`$ as an independent check on the sign above.
 
 ## 3. Failure by an arbitrary factor at every sufficiently large size
 
@@ -114,7 +114,7 @@ Indeed $`u^N\to\exp(-\varepsilon)`$ and $`\log(1+\eta/k)\ge\eta/[(1+\eta)k]`$.
 ```
 The quadratic log remainders sum to $`O(1/N)`$ since $`k`$ is bounded below by a positive multiple of $`N`$. This estimate is local away from $`1`$. For all $`0\le i\le j\le n`$, use $`\log(u+\eta/k)\le\eta/k`$ and compare the harmonic sum after its first term to an integral. This gives
 ```math
- q_j/q_i\le \exp(\eta)\left(\frac{N-i}{N-j}\right)^\eta . \tag{4}
+ q_j/q_i\le \exp(\eta)\left(\frac{N-i}{N-j}\right)^\eta .\qquad\text{(4)}
 ```
 Put $`Q(t)=\exp(-\varepsilon t)(1-t)^{-\eta}`$, $`I=\int_0^1 Q`$, $`P(x)=\int_0^x Q`$. We first give the bounds needed for the time limit.
 
@@ -139,13 +139,13 @@ In particular $`D/N\to I`$, and the left and right sums divided by $`N`$ tend to
  \lim_{N\to\infty}\frac{T}{T_0}
  =\lim_{N\to\infty}\frac{T}{N^2}
  =C(\varepsilon,\eta)=\frac1I\int_0^1
- \frac{P(x)(I-P(x))}{x(1-x)Q(x)}\,dx . \tag{5}
+ \frac{P(x)(I-P(x))}{x(1-x)Q(x)}\,dx .\qquad\text{(5)}
 ```
 The uniform bound just proved gives $`C(\varepsilon,\eta)\to C(\varepsilon,0)`$ as $`\eta\downarrow0`$.
 
 **Parameter choice.** Define $`\psi(t)=\int_0^1\exp(-ty)\,dy`$, equal to $`(1-\exp(-t))/t`$ for $`t\ne0`$. At $`\eta=0`$, (5) becomes
 ```math
- C(\varepsilon,0)=\int_0^1\frac{\psi(\varepsilon x)\psi(\varepsilon(1-x))}{\psi(\varepsilon)}\,dx . \tag{6}
+ C(\varepsilon,0)=\int_0^1\frac{\psi(\varepsilon x)\psi(\varepsilon(1-x))}{\psi(\varepsilon)}\,dx .\qquad\text{(6)}
 ```
 By strict Hölder for distinct exponential parameters, $`\psi`$ is strictly log-convex. Since $`\psi(0)=1`$, interpolation between $`0`$ and $`\varepsilon`$ bounds the ratio by one, strictly inside the interval. For fixed interior $`x`$ it is at most $`1/[\varepsilon x(1-x)(1-\exp(-\varepsilon))]`$, which tends to zero as $`\varepsilon\to\infty`$. The dominating function is one. Thus $`C(\varepsilon,0)\to0`$.
 
@@ -165,14 +165,14 @@ Indeed $`\int_0^1 x^m(1-x)^l dx=m!l!/(m+l+1)!`$ by integration by parts, and sum
 
 For $`N=2`$ the two probabilities sum to one, so the strict premises cannot both hold. For $`N\ge3`$ they say
 ```math
- q_0>D/N,\qquad q_n>D/N . \tag{7}
+ q_0>D/N,\qquad q_n>D/N .\qquad\text{(7)}
 ```
 In (7) and below the products can be multiplied by a common positive factor. Reversal exchanges the endpoint tests and preserves the time. For later use define $`S_j=\sum_{i<j}q_i`$, $`U_j=\sum_{i>j}q_i`$ on indices $`0,\ldots,n`$. By collecting denominators $`q_j`$ in (2),
 ```math
  G:=D(T/N-n)=\sum_{j=1}^{n-1}
  \frac{1}{q_j}\left[
  \frac{S_j(U_j-(n-j)q_j)}{N-j}
- +\frac{U_j(S_j-jq_j)}{j+1}\right]. \tag{8}
+ +\frac{U_j(S_j-jq_j)}{j+1}\right].\qquad\text{(8)}
 ```
 Indeed the first numerator uses $`L_j=S_j`$, $`R_j=U_j+q_j`$ and subtracts $`S_j`$ after division. The second uses $`R_{j+1}=U_j`$, $`L_{j+1}=S_j+q_j`$ and subtracts $`U_j`$. The end terms at $`j=0,n`$ vanish after subtraction, and all subtractions sum to $`nD`$.
 
@@ -211,7 +211,7 @@ Then $`q_0\ge L,q_n\ge R`$ by convexity and minimality. By (7), $`nq_0>S+q_n\ge 
 ```
 Use $`A=\mathbf1_{\{m>1,\ (n,m)\ne(13,2)\}}`$ and $`B=\mathbf1_{\{m<n-1\}}`$. Each choice either uses the strict lower bound alone or averages it with the extrapolated bound. At $`(13,2)`$ the strict bound alone for the left endpoint avoids negative coefficients in this expansion. For either choice, subtracting the indicated lower bound from the true scaled endpoint leaves strictly positive slack.
 
-Substitute $`W`$ for $`q`$ in (8), which scales $`G`$ by $`2n`$. Multiply by $`H\prod_{j=1}^{n-1}W_j`$ where $`H=\operatorname{lcm}(1,\ldots,n)`$. All factors are positive. The resulting homogeneous polynomial has degree $`n`$. To specify the entire finite calculation, let $`E_j`$ be $`H`$ times the bracket in (8) evaluated at $`W`$. Start with $`(P,F)=(1,0)`$ and for $`j=1,\ldots,n-1`$ update simultaneously
+Substitute $`W`$ for $`q`$ in (8), which scales $`G`$ by $`2n`$. Multiply by $`H\prod_{j=1}^{n-1}W_j`$ where $`H=\mathrm{lcm}(1,\ldots,n)`$. All factors are positive. The resulting homogeneous polynomial has degree $`n`$. To specify the entire finite calculation, let $`E_j`$ be $`H`$ times the bracket in (8) evaluated at $`W`$. Start with $`(P,F)=(1,0)`$ and for $`j=1,\ldots,n-1`$ update simultaneously
 ```math
  (P,F)\ \gets\ (P W_j,\ F W_j+P E_j).
 ```

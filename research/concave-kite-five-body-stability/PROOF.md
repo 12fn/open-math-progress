@@ -126,7 +126,7 @@ Z=\frac{2/s^3+v/(b-y)^3+m/(-y)^3}{w},
 
 There are no collisions on a closed bracket below the base. $`F(L)<0<F(R)`$ gives a root by continuity. The strict Hessian bounds apply throughout each bracket, including the root. In each case $F'=Y>0$ there.
 
-[point.py](point.py) uses rational intervals. Sums use endpoint sums, products take all four corners, reciprocals reverse endpoints away from zero. At each nonnegative rational endpoint $z$, $n=\operatorname{isqrt}(\lfloor10^{50}z\rfloor)$ gives $`n/10^{25}\le\sqrt z<(n+1)/10^{25}`$. The displayed intervals in [point.out](point.out) round outward. The following are weaker bounds for the proposed pair. Here $v\in(0.25128310,0.25128311)$, $m\in(130.72528,130.72530)$ and in N, $d\in(0.00039699,0.00039700)$, $w\in(129.11444,129.11445)$.
+[point.py](point.py) uses rational intervals. Sums use endpoint sums, products take all four corners, reciprocals reverse endpoints away from zero. At each nonnegative rational endpoint $z$, $n=\mathrm{isqrt}(\lfloor10^{50}z\rfloor)$ gives $`n/10^{25}\le\sqrt z<(n+1)/10^{25}`$. The displayed intervals in [point.out](point.out) round outward. The following are weaker bounds for the proposed pair. Here $v\in(0.25128310,0.25128311)$, $m\in(130.72528,130.72530)$ and in N, $d\in(0.00039699,0.00039700)$, $w\in(129.11444,129.11445)$.
 
 | System | $[L,R]$ | $10^6 F(L)$ | $10^6 F(R)$ | $B>$ | $C>$ | $\Delta>$ |
 |---|---|---|---|---|---|---|

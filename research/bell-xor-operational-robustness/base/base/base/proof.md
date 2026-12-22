@@ -17,7 +17,7 @@ In particular $M_{279}=(128/3)^{1/4}$. We also prove the upper bounds for operat
 
 Write $s=\sum_{i=0}^3 2^i s_i$ and similarly for $j$, with digits in $\{0,1\}$. Define
 $$
- f(j)=(-1)^{\operatorname{bit}_j(N)},\qquad
+ f(j)=(-1)^{\mathrm{bit}_j(N)},\qquad
  \beta_s=\tfrac1{16}\sum_{j=0}^{15} f(j)(-1)^{\sum_i j_i s_i},
  \qquad P_N(z)=\sum_s\beta_s\prod_i z_i^{s_i}.
 $$
@@ -38,7 +38,7 @@ $$
  |\psi\rangle=(|0000\rangle+\tau|1111\rangle)/\sqrt2,\qquad
  \tau=P_N(z)/|P_N(z)|
 $$
-gives expectation $\operatorname{Re}(\bar\tau P_N(z))=|P_N(z)|$ (use $\tau=1$ at zero). This is the GHZ construction of Werner and Wolf up to local phase conventions. It attains the upper bound at a maximizing tuple. We specify one such tuple below.
+gives expectation $\mathrm{Re}(\bar\tau P_N(z))=|P_N(z)|$ (use $\tau=1$ at zero). This is the GHZ construction of Werner and Wolf up to local phase conventions. It attains the upper bound at a maximizing tuple. We specify one such tuple below.
 
 ## 2. Reducing a symmetric block
 
@@ -63,9 +63,9 @@ This is polynomial, the change of variables bijects the tori and the factor $wt$
 |319| $(1,3,3,1)$ | $(5,3,-9,1)$ | $1+3x+3x^2+x^3$ | $25-9x-21x^2+5x^3$ |
 |360| $(4,0,0,-4)$ | $(-2,6,6,-2)$ | $4+12x-16x^3$ | $16-12x^2+4x^3$ |
 
-For $|z|=1,\ x=\operatorname{Re}z$, the last two columns satisfy $|A(z)|^2=8a(x)$ and $|B(z)|^2=8b(x)$. For instance, for real coefficients $C_j$ expand
+For $|z|=1,\ x=\mathrm{Re}\,z$, the last two columns satisfy $|A(z)|^2=8a(x)$ and $|B(z)|^2=8b(x)$. For instance, for real coefficients $C_j$ expand
 $$
- |C(z)|^2=\sum_j C_j^2+2\sum_{k=1}^3 \operatorname{Re}(z^k)\sum_{j=0}^{3-k} C_j C_{j+k}.
+ |C(z)|^2=\sum_j C_j^2+2\sum_{k=1}^3 \mathrm{Re}(z^k)\sum_{j=0}^{3-k} C_j C_{j+k}.
 $$
 The three real parts are $x,2x^2-1,4x^3-3x$. The checker instead interpolates at the four distinct real parts of $(1+im)/(1-im)$ for $m=0,1,2,3$. The coefficients of $F$ are checked directly from the binary Walsh transform. Maximizing over $t$ aligns the two summands. Since every $x\in[-1,1]$ occurs, the exact problem is now to maximize
 $$

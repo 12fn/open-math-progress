@@ -15,7 +15,7 @@ y_i=L_i(x_i)=b_i+\frac{r}{x_i-a_i}.
 For nonzero r this identifies the compactified circle with a projective line. The torus excludes $`x_i=a_i,\infty`$. With $`j=i+1`$ the cleared equations are
 ```math
 (x_i-x_j)\left[B_i(x_i-a_i)(x_j-a_j)+r(x_j-a_j)-r(x_i-a_i)\right]
-                       -t(x_i-a_i)(x_j-a_j)=0,                 \tag{9}
+                       -t(x_i-a_i)(x_j-a_j)=0,\qquad\text{(9)}
 ```
 where $`B_i=b_i-b_j`$. As before, take bidegree (2,2) closures. We first fix sufficiently small positive r, then take t near zero.
 
@@ -31,7 +31,7 @@ These expressions are analytic even at $`r=0`$ in the stated neighborhood. The i
 
 More explicitly, in the forward orbit the limiting x at any site is the a-coordinate of the destination of the most recently traversed Y edge, and limiting y is the b-coordinate of the destination of the most recently traversed X edge. The first assertion follows from the run formulas, the second from them and $`L_l`$ on each X step (there x stays away from $`a_l`$). The backward orbit has the same description in reverse traversal. For nonzero small r both coordinates stay finite throughout by these formulas. Every Y step changes the limiting x because there is another Y step, and every X step changes the limiting y for the same reason. Thus no step belongs to both graphs. The two fixed points give simple solutions of the full system by local successive substitution, as in §5 of the main proof. The number off the diagonals is therefore
 ```math
-2(2^n-2-2n).                           \tag{10}
+2(2^n-2-2n).\qquad\text{(10)}
 ```
 
 ## 2. Leaving the common-x diagonal
@@ -46,7 +46,7 @@ $`a_i a_{i+1}/(a_i-a_{i+1})`$ and $`a_{i-1}a_i/(a_i-a_{i-1})`$, distinct since $
 
 At finite common x with every $`D_i(x)\ne0`$, (9) solves locally for the next x near the identity, with first derivative $`-Q_i(x)/D_i(x)`$ in t. The return minus the input, divided by t, is analytic with value at zero
 ```math
--S(x)=-\sum_i \frac{Q_i(x)}{D_i(x)}.        \tag{11}
+-S(x)=-\sum_i \frac{Q_i(x)}{D_i(x)}.\qquad\text{(11)}
 ```
 At a root of just one $`D_i`$, solve the other $`n-1`$ steps starting at site j. Substitute into edge i. The residual vanishes identically in the initial variable at $`t=0`$, and after division by t its value at this root is $`-Q_i(x)\ne0`$, because both $`x_i-x_j`$ and the bracket in (9) vanish there. Thus no solutions approach such a point as $`t\to0`$ through nonzero t.
 

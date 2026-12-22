@@ -40,7 +40,7 @@ a(s)=\begin{cases}A((s-1)/12)&s\equiv1\pmod{12},\\0&\text{otherwise}.\end{cases}
 For $m,n\ge1$ define
 ```math
 C(m,n)=\sum_{d\mid (m,n)}d^{15}a(mn/d^2).
-\tag{1}
+\qquad\text{(1)}
 ```
 This is symmetric. For $m$ prime to 6, every $d\mid m$ has $d^2\equiv1\pmod{12}$, since an odd square is 1 mod 4 and a nonzero square is 1 mod 3. Thus $C(m,n)=0$ unless $n\equiv m\pmod{12}$.
 
@@ -54,7 +54,7 @@ H(z)=\frac{\eta(z)^{62}}{\eta(2z)^{30}}
 Factoring out $q^{1/12}f_2^2/f_1^2$ leaves $(f_1^2/f_2)^{32}$. The series $f_1^2/f_2$ is 1 mod 2 by reducing each factor. Squaring a series $1+2^j V$ gives a series congruent to 1 mod $2^{j+1}$ for $j\ge1$. Five squarings therefore give
 ```math
 b(s)\equiv a(s)\pmod{64}.
-\tag{2}
+\qquad\text{(2)}
 ```
 All coefficients are integral by the product expansions.
 
@@ -86,7 +86,7 @@ In each inner sum, summing $e^{2\pi i sb/d}$ retains just the terms with $d\mid 
 G_m=\sum_{n\ge1}D(m,n)q^{n/12},\qquad
 D(m,n)=\sum_{t\mid(m,n)}t^{15} b(mn/t^2)
 \equiv C(m,n)\pmod{64}.
-\tag{3}
+\qquad\text{(3)}
 ```
 In particular $D$ is integral and is supported on $n\equiv m\pmod{12}$ by the same argument as for $C$, since $b$ is supported on $1\bmod12$.
 
@@ -127,7 +127,7 @@ has weight 4, trivial character, orders $1,0$ at $\infty,0$ by the same criterio
 \big(64\mid C(m,n)\text{ for }1\le n\le48\big)
 \quad\Longrightarrow\quad
 \big(64\mid C(m,n)\text{ for every }n\ge1\big).
-\tag{4}
+\qquad\text{(4)}
 ```
 
 Here is the exact uniqueness statement used in the Lean files. Extend the product definition of $P_j$ to all $1\le j\le48$. If $G_m$ and $\sum_{j=1}^{48}c_jP_j$ agree through index 48, they agree everywhere. Indeed the four-term expansion just proved supplies one such vector with the unused entries zero. It is the unique matching vector since the leading terms are $q^{j/12}$ with coefficient 1. Equivalently, at a first index where two vectors differ their expansions must differ.
@@ -153,7 +153,7 @@ By (4), each of the eight rows vanishes modulo 64 everywhere. Now take **any** $
 ```math
 C(m,n)\equiv0\pmod{64}
 \quad(m\equiv7,11\bmod12,\ n\ge1).
-\tag{5}
+\qquad\text{(5)}
 ```
 In particular this is uniform in the prime.
 

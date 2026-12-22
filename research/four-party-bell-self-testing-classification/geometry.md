@@ -63,7 +63,7 @@ M^2-F^2=F_4^2+\frac1d\sum_{j=0,1}m_j^tG_jm_j .
 ```
 Indeed $F^2+F_4^2$ is the squared norm of the coefficient vector in the last slot. At a maximum all squared terms vanish, including the components of $G_j^{1/2}m_j$ since $G_j$ is positive semidefinite. The left Hessian equals $2M^2 K$. The right is twice a sum of outer products of gradients. The row spaces of $G_j^{1/2}$ and $G_j$ coincide. Since $\partial_{t_4} F_4=-F\ne0$ while the other equations ignore slot 4, we get
 ```math
-\operatorname{rank} K=1+\operatorname{rank}D(G_0 m_0,G_1 m_1).
+\mathrm{rank}\, K=1+\mathrm{rank}\,D(G_0 m_0,G_1 m_1).
 ```
 Conversely every simultaneous zero of these Gram equations gives a maximum by taking the forced last line, depending smoothly on the first four. In the equation lists below, a bit mask specifies a multilinear monomial (bit 1 chooses sine). The verifier checks equality of the proposed and Gram row spaces by rational elimination on 16 columns, comparing the ranks of each and their union. Thus the zero sets and the differential ranks agree. Passing to affine charts multiplies homogeneous equations by smooth nonzero factors, harmless on the zero set.
 

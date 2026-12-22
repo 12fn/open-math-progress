@@ -34,7 +34,7 @@ In particular, the [GenShifts construction of DiVincenzo et al., §V A, Eq. (5.2
 
 ## 2. Two measurements in row coordinates
 
-Let \(S=\operatorname{span}\{w_r\}\), of dimension \(d=n+1\). For an operator \(T\) on the full space write
+Let \(S=\mathrm{span}\,\{w_r\}\), of dimension \(d=n+1\). For an operator \(T\) on the full space write
 \[
  C(T)_{rs}=\langle w_r,Tw_s\rangle.
 \]
@@ -75,7 +75,7 @@ This follows by writing \(u=(1,0)\) in an orthonormal frame and multiplying. If 
 \[
  e_r+e_s=2(1-|\langle u_{ri},u_{si}\rangle|^2)<2,
 \]
-since \(\operatorname{tr} E=2\) and the rays are nonorthogonal at \(i\). But \(e_r+e_{mr}=2\) on each first-party edge by the same trace. The two matchings partition the same cycle into equally many pairs. Summing gives a contradiction. \(\square\)
+since \(\mathrm{tr}\, E=2\) and the rays are nonorthogonal at \(i\). But \(e_r+e_{mr}=2\) on each first-party edge by the same trace. The two matchings partition the same cycle into equally many pairs. Summing gives a contradiction. \(\square\)
 
 ## 3. Generic extension
 
@@ -86,13 +86,13 @@ For a pair of columns with only four-cycles, select one such cycle. Number its v
 \]
 We claim that commutation requires \(R_{12}=R_{34}\).
 
-Indeed, the eigenray and trace arguments above exclude both second links vanishing, and the single-entry calculation excludes just one surviving. With both surviving the cross block is \(L=\operatorname{diag}(B_{13},B_{24})\), invertible. Writing the two blocks of \(A\) as \(A_1,A_2\), we have \(A_1L=LA_2\). This equates corresponding diagonals and equates the products of the two off-diagonal entries in the respective blocks. The latter gives \(|A_{12}|^2=|A_{34}|^2\). Neither can vanish, since two blocks cannot split. As \(X^2=I\), the squared magnitude of its off-diagonal in the local basis of the first edge is \(1-A_{11}^2\), and similarly \(1-A_{33}^2\) in the second. They are equal and positive. Cancelling these factors proves the claim.
+Indeed, the eigenray and trace arguments above exclude both second links vanishing, and the single-entry calculation excludes just one surviving. With both surviving the cross block is \(L=\mathrm{diag}(B_{13},B_{24})\), invertible. Writing the two blocks of \(A\) as \(A_1,A_2\), we have \(A_1L=LA_2\). This equates corresponding diagonals and equates the products of the two off-diagonal entries in the respective blocks. The latter gives \(|A_{12}|^2=|A_{34}|^2\). Neither can vanish, since two blocks cannot split. As \(X^2=I\), the squared magnitude of its off-diagonal in the local basis of the first edge is \(1-A_{11}^2\), and similarly \(1-A_{33}^2\) in the second. They are equal and positive. Cancelling these factors proves the claim.
 
 Each squared overlap is the trace of a product of rank-one projectors. The projectors on one endpoint of each matching edge are independent points of the Bloch sphere and the other projectors are their complements. The equality is polynomial and proper. In fact among the \(n-2\) remaining columns at most two use an internal edge of this quartet (only \(14,23\) remain). There is a column with all four partners external. Varying the ray of row 1 there, with its external partner, changes \(R_{12}\) nontrivially and leaves \(R_{34}\) fixed. This variation works in every open neighborhood of distinct rays, since a qubit overlap with a fixed ray is nonconstant on every open patch. Thus each equality cuts out a closed set with empty relative interior. Excluding one such equality for each ordered pair having only four-cycles removes a finite union of proper sets, still proper by successively intersecting the open dense complements. The exceptional union is real algebraic by taking a product of the polynomials. We have proved for all cases of the theorem the single condition
 \[
- \tag{*}
+\qquad\text{(*)}
  [C(X_i), C((I+tX)_i Y_j)]\ne0
- \quad(i\ne j,\ \|X\|=\|Y\|=1,\ \operatorname{tr}X=\operatorname{tr}Y=0,\
+ \quad(i\ne j,\ \|X\|=\|Y\|=1,\ \mathrm{tr}\,X=\mathrm{tr}\,Y=0,\
  X=X^\dagger,\ Y=Y^\dagger,\ 0\le t\le1).
 \]
 
@@ -104,17 +104,17 @@ This step uses no special property of the rows besides (*) and orthonormality. I
 
 Use the usual local measurement tree. On a fixed history, the cumulative effect on the original input is a positive product \(F=\bigotimes_i F_i\). Indeed, composing the local maps along that history gives one trace-nonincreasing completely positive map per party. Acting by their adjoints on the local output identities gives the \(F_i\). Local memories can be included in the outputs. At a step by \(j\) only \(F_j\) changes, and its children sum to \(F_j\) by completeness. Independent simultaneous actions can be sequentialized, and public randomness can be conditioned upon or generated locally. We may append rank-one refinements at all terminal nodes without changing the guess. For instance refine each cumulative local map into individual Kraus operators and measure its output in an orthonormal basis. Equivalently split each remaining \(F_i\) spectrally in the effect tree, which is sufficient for the argument. This last refinement is only a mathematical subdivision of probabilities.
 
-Give each node its probability \(\operatorname{tr} F/D_0\) on the maximally mixed input, where \(D_0=2^n\), and ignore zero weights. In the following expectations the tree uses this probability. Normalize each factor to trace two,
+Give each node its probability \(\mathrm{tr}\, F/D_0\) on the maximally mixed input, where \(D_0=2^n\), and ignore zero weights. In the following expectations the tree uses this probability. Normalize each factor to trace two,
 \[
- \frac{2F_i}{\operatorname{tr}F_i}=I+x_i\cdot\sigma,\qquad
+ \frac{2F_i}{\mathrm{tr}\,F_i}=I+x_i\cdot\sigma,\qquad
  x_i\in\mathbb R^3,\quad |x_i|\le1 .
 \]
-Here \(\sigma\) denotes the three Pauli matrices. Explicitly \(x\cdot\sigma\) has rows \((x_3,x_1-\mathrm i x_2)\) and \((x_1+\mathrm i x_2,-x_3)\), so it is traceless Hermitian with eigenvalues \(\pm|x|\). At the root all \(x_i=0\). The children have conditional weights \(\operatorname{tr}F'_j/\operatorname{tr}F_j\), so each coordinate has conditional mean equal to its parent value. We refer to this property as the martingale property. At the refined leaves every \(|x_i|=1\).
+Here \(\sigma\) denotes the three Pauli matrices. Explicitly \(x\cdot\sigma\) has rows \((x_3,x_1-\mathrm i x_2)\) and \((x_1+\mathrm i x_2,-x_3)\), so it is traceless Hermitian with eigenvalues \(\pm|x|\). At the root all \(x_i=0\). The children have conditional weights \(\mathrm{tr}\,F'_j/\mathrm{tr}\,F_j\), so each coordinate has conditional mean equal to its parent value. We refer to this property as the martingale property. At the refined leaves every \(|x_i|=1\).
 
 Fix an arbitrary orthonormal basis of \(S\), and let \(U\) have its coordinates as columns in the row basis. Set
 \[
  M(x)=U^\dagger C\left(\bigotimes_i (I+x_i\cdot\sigma)\right)U,\qquad
- Z(x)=\operatorname{offdiag} M(x)
+ Z(x)=\mathrm{offdiag}\, M(x)
 \]
 where the diagonal is replaced by zeros. Use the Frobenius norm on matrices. By separate affinity and the one-party steps, \(Z\) also has the martingale property and starts at zero. Write \(L_j(x)v\) for the change in \(Z\) when \(x_j\) is replaced by \(x_j+v\). It is linear in \(v\), independent of \(x_j\), and continuous in \(x\).
 
@@ -132,7 +132,7 @@ each \(L_j(x)\), \(j\ne i\), is injective. At the origin this is how \(i\) was c
 
 Consequently there are constants \(0<\delta<1\) and \(c>0\) such that
 \[
- \tag{1}
+\qquad\text{(1)}
  R(x)<\delta,\quad \|Z(x)\|<\delta
  \quad\Longrightarrow\quad
  \|L_j(x)v\|\ge c|v|\quad (j\ne i).
@@ -152,7 +152,7 @@ On a step by \(i\) the right side is zero. Freeze the variables after stopping. 
 \]
 Here the first inequality follows by continuing \(Z\) instead of freezing it. Since \(\|Z_\tau\|^2+R_\tau^2\ge\delta^2\) on each path,
 \[
- \tag{2}
+\qquad\text{(2)}
  \mathbb E\|Z_{\rm leaf}\|^2\ge \frac{c^2\delta^2}{1+c^2}.
 \]
 
@@ -185,7 +185,7 @@ The following independent estimate on the commutator makes the conclusion effect
 \]
 We first show \(\|[A,B]\|_{\rm op}\ge\gamma\) for the operators in Section 2.
 
-For rank-one qubit projectors write \(d(P,Q)=\|P-Q\|_{\rm op}=\sqrt{1-\operatorname{tr}(PQ)}\), by the two eigenvalues of their traceless difference. If \(X\) is as in Section 2, the distance of \(P\) to the nearer eigenprojector of \(X\) is at most the magnitude of the off-diagonal of \(X\) in the frame \(P,I-P\). Indeed if the squared overlap with that eigenray is \(q\ge1/2\), the two quantities are \(\sqrt{1-q}\) and \(2\sqrt{q(1-q)}\).
+For rank-one qubit projectors write \(d(P,Q)=\|P-Q\|_{\rm op}=\sqrt{1-\mathrm{tr}(PQ)}\), by the two eigenvalues of their traceless difference. If \(X\) is as in Section 2, the distance of \(P\) to the nearer eigenprojector of \(X\) is at most the magnitude of the off-diagonal of \(X\) in the frame \(P,I-P\). Indeed if the squared overlap with that eigenray is \(q\ge1/2\), the two quantities are \(\sqrt{1-q}\) and \(2\sqrt{q(1-q)}\).
 
 Choose on a long cycle a \(J\)-edge \(r,s\) with \(e_r+e_s\ge2\), by averaging. Write \(u=u_{ri}\), \(v=u_{si}\). The trace identity in Section 2 gives
 \[
@@ -213,7 +213,7 @@ We now give constants for (1). In the chosen basis on \(S\) denote the Frobenius
 \[
  \gamma\le4o(A)+2o(B),
 \]
-since \(\|B\|_{\rm op}\le2\), \(\|\operatorname{diag} A\|_{\rm op}\le1\) in this basis. At the origin at most one party has a unit direction with \(o(C(X_i))<\gamma/8\), by taking \(t=0\). Choose this party as \(i\), or choose any one if none qualifies. Set
+since \(\|B\|_{\rm op}\le2\), \(\|\mathrm{diag}\, A\|_{\rm op}\le1\) in this basis. At the origin at most one party has a unit direction with \(o(C(X_i))<\gamma/8\), by taking \(t=0\). Choose this party as \(i\), or choose any one if none qualifies. Set
 \[
  K=nD_0\sqrt d,\qquad \eta=\frac{\gamma}{16\sqrt d},\qquad
  \delta=\frac{\gamma^2}{128\sqrt d(1+K)},\qquad c=\frac{\gamma}{32}.

@@ -21,7 +21,7 @@ between affine spaces of dimension $`m=4n`$. Write $`q=(C,r_1,\ldots,r_{n-1},t)`
 Write $`p_i=X_i-C_i`$, and let J rotate by 90 degrees. Apart from the common row factors 2 the Jacobian determinant of F is, up to sign,
 ```math
 \Delta=\prod_i \alpha_i-\prod_i \beta_i,\qquad
-\alpha_i=e_i^T Jp_i,\quad \beta_i=e_{i-1}^T Jp_i.           \tag{12}
+\alpha_i=e_i^T Jp_i,\quad \beta_i=e_{i-1}^T Jp_i.\qquad\text{(12)}
 ```
 Indeed the pin output fixes the pin differentials. In each moving plane take the basis $`(p_i/D(p_i),Jp_i)`$, of determinant one. The spoke rows select the first components and the remaining cyclic matrix has row entries $`\alpha_i,-\beta_{i+1}`$ at columns $`i,i+1`$.
 
@@ -35,7 +35,7 @@ On the remaining critical set Z all factors are nonzero, so (12) has nonzero dif
 A nonzero covector annihilating the image of the differential of F has components $`(u_i,\lambda_i,\mu_i)`$ on the pin coordinates, spoke squares and side squares, respectively. Its equations are
 ```math
 u_i=2\lambda_i p_i,\qquad
-\lambda_i p_i+\mu_i e_i-\mu_{i-1}e_{i-1}=0.                  \tag{13}
+\lambda_i p_i+\mu_i e_i-\mu_{i-1}e_{i-1}=0.\qquad\text{(13)}
 ```
 All $`\lambda_i\ne0`$. Indeed taking dot products with $`Jp_i`$ gives $`\mu_i\alpha_i=\mu_{i-1}\beta_i`$, so all $`\mu_i`$ are nonzero (or the whole covector would be zero). Independence of consecutive edges then forces the claim. In particular the image hyperplane determines the entire configuration for given pins, via $`X_i=C_i+u_i/(2\lambda_i)`$.
 

@@ -12,7 +12,7 @@ Then $B=\mathbb E T$ and $D=k+1-\mathbb E d_T$. In particular $d_j$ is determini
 **Theorem.** For every integer $k\ge1$,
 \[
  \rho_k=\min_{\mu_1,\ldots,\mu_{k-1}\in[0,\infty]} B/D
- \qquad\text{with } X_j=\min(k,\operatorname{Pois}(\mu_j)),
+ \qquad\text{with } X_j=\min(k,\mathrm{Pois}(\mu_j)),
 \]
 where infinity gives the constant $k$. A minimizer with all means finite exists.
 
@@ -20,7 +20,7 @@ We use the reduction in [base/proof.md](base/proof.md) §§1–6, in particular 
 
 Fix $C>1$. We will **maximize** the quantity
 \[
- R=\mathbb E[C(k-T)-d_T],\qquad D-CB=k+1-Ck+R.                 \tag{1}
+ R=\mathbb E[C(k-T)-d_T],\qquad D-CB=k+1-Ck+R.\qquad\text{(1)}
 \]
 We show there is a single vector of finite Poisson means, depending only on $k,C$, that gives $R$ at least as large as every finite Bernoulli construction. This directly compares the true two-copy expression.
 
@@ -41,7 +41,7 @@ Define
 \[
  v_0(t)=d(t),\qquad
  v_m(t)=\int_0^\infty e^{-u}\,[v_{m-1}(t+u)-a(t+u)]^+\,du,\qquad
- U_m(t)=Cm-d(t)+v_m(t)                                         \tag{2}
+ U_m(t)=Cm-d(t)+v_m(t)\qquad\text{(2)}
 \]
 for $1\le m\le k-1$, with the last definition also at $m=0$, so $U_0=0$. All $v_m$ are continuous, nonnegative and weakly decreasing in time by induction and dominated convergence. They decrease weakly in $m$ as well, since $v_1(t)\le d(t)$ and the integral preserves order. The set $v_{m-1}>a$ is a bounded initial interval $[0,\theta_m)$, possibly empty ($\theta_m=0$), with
 \[
@@ -52,13 +52,13 @@ Here and below all times are relative to the end of the prefix. The equality $v_
 Differentiating (2) after writing the integral as $e^t\int_t^\infty e^{-s}[v_{m-1}(s)-a(s)]^+ds$ gives
 \[
  U_m'=F+v_m-[v_{m-1}-a]^+,\qquad
- U_m-U_{m-1}-U_m'=[a-v_{m-1}]^+\ge0.                         \tag{3}
+ U_m-U_{m-1}-U_m'=[a-v_{m-1}]^+\ge0.\qquad\text{(3)}
 \]
 In particular $U_m'=U_m-U_{m-1}$ before $\theta_m$, and $U_m=Cm-d$ at and after it.
 
 For a path at time $t$ in state $m>0$, wait until $\theta_m$ (stop immediately if already there or later), unless a fresh arrival first reduces the state by one. In that case repeat at the new time and state. On stopping receive $Cm_{\rm stop}-d(t_{\rm stop})$, with zero instead on exhaustion at state 0. The process driving this path has independent rate-one increments. The deficit function uses a separate copy. To see that $U_m(t)$ is exactly this rule's expectation, integrate the equality in (3) up to $b=\max(t,\theta_m)$ to get
 \[
- U_m(t)=e^{t-b}(Cm-d(b))+\int_t^b e^{t-s}U_{m-1}(s)\,ds.        \tag{4}
+ U_m(t)=e^{t-b}(Cm-d(b))+\int_t^b e^{t-s}U_{m-1}(s)\,ds.\qquad\text{(4)}
 \]
 This is conditioning on the first arrival, with the state 0 identity starting induction. We will use both this realization and $U_m\ge Cm-d$ for $m>0$. No optimal stopping theorem is needed.
 
@@ -70,11 +70,11 @@ Suppose $Y=S+I_p$, with $S$ a fixed prefix count and $I_p$ an independent Bernou
 \]
 Thus $F=(1-p)f+pg$ and $\partial_p d=-f$. For each $p$ use (2) and its own thresholds. For any bounded continuous function $h$, denote by $L_m(h;t)$ the expectation of $h$ at the absolute stopping time in (4) starting at $t$, counting zero on exhaustion. In particular $L_0=0$. With $p$ fixed,
 \[
- L_m(h;t)=e^{t-b}h(b)+\int_t^b e^{t-s}L_{m-1}(h;s)\,ds.         \tag{5}
+ L_m(h;t)=e^{t-b}h(b)+\int_t^b e^{t-s}L_{m-1}(h;s)\,ds.\qquad\text{(5)}
 \]
 We claim
 \[
- U_m'(t)=L_m(F;t),\qquad \partial_p U_m(t)=L_m(f;t)           \tag{6}
+ U_m'(t)=L_m(F;t),\qquad \partial_p U_m(t)=L_m(f;t)\qquad\text{(6)}
 \]
 for $0<p<1$, with the time derivative from the right at zero. For the first identity, $U_m'=F$ from $\theta_m$ onward, including the boundary by (3). Before it, differentiate $U_m'=U_m-U_{m-1}$ once more and integrate the resulting equation for $U_m'$ as in (4). This gives (5) with $h=F$ by induction.
 
@@ -94,12 +94,12 @@ The same unconditional $Y$ is used in both terms. By (3) and (6),
  \begin{aligned}
  W_m'(p)&=-(U_m(0)-U_{m-1}(0))+(1-p)A_m+pA_{m-1}\\
  &\le -[(1-p)A_m+pE_m]+(1-p)A_m+pA_{m-1}\\
- &=-p(E_m-A_{m-1}).                                           \tag{7}
+ &=-p(E_m-A_{m-1}).\qquad\text{(7)}
  \end{aligned}
 \]
 The remaining task is to prove the sign of the weighted sum of the differences in (7).
 
-**Why averaging is necessary.** In fact $W_m'(p)$ need not be nonpositive in every state. Take $k\ge3$, $C=11/10$, $S\sim\operatorname{Bin}(k-1,1-\epsilon)$ with no earlier tests, and take $p=\epsilon>0$ small. In the limit at zero, $d(t)=F(t)=e^{-t}$ and
+**Why averaging is necessary.** In fact $W_m'(p)$ need not be nonpositive in every state. Take $k\ge3$, $C=11/10$, $S\sim\mathrm{Bin}(k-1,1-\epsilon)$ with no earlier tests, and take $p=\epsilon>0$ small. In the limit at zero, $d(t)=F(t)=e^{-t}$ and
 \[
  v_1(0)=\int_0^\infty e^{-u}(2e^{-u}-C)^+du=(1-C/2)^2>C-1.
 \]
@@ -111,7 +111,7 @@ Fix any thresholds as in §2. For the comparison below only their finiteness, no
 
 **Comparison on each diagonal.** For nonnegative integers $i,j,l$ with $i\le j\le l-i$,
 \[
-                  Q_t(i,l-i)\le Q_t(j,l-j).                   \tag{8}
+                  Q_t(i,l-i)\le Q_t(j,l-j).\qquad\text{(8)}
 \]
 This assertion only compares points up to and including the reflection of the first point.
 
@@ -142,14 +142,14 @@ The shift by one is because $g$ requires strictly fewer than $k-1$ successes. Th
 \[
  H:=\sum_{m\ge1} w_m(E_m-A_{m-1})
    =\sum_{m\ge1,\ r\ge0}s_m c_m c_r
-          \big[Q(m,r-1)-Q(m-1,r)\big].                         \tag{9}
+          \big[Q(m,r-1)-Q(m-1,r)\big].\qquad\text{(9)}
 \]
 Terms outside the finite support can be dropped.
 
 **Sign lemma.** $H\ge0$. Fix $l=m+r-1\ge0$. Put $q_i=Q(i,l-i)$ for $0\le i\le l$ and $q_{l+1}=0$, so also $q_0=0$. The contribution is
 \[
             \sum_{i=1}^{l+1} s_i a_i(q_i-q_{i-1}),
-            \qquad a_i=c_i c_{l+1-i}.                          \tag{10}
+            \qquad a_i=c_i c_{l+1-i}.\qquad\text{(10)}
 \]
 The sequence $a_i$ on $0,\ldots,l+1$ is symmetric and weakly increasing up to its center. Indeed moving two supported outer indices closer together weakly increases the product by the ratio criterion for log-concavity, and a zero outer product poses no constraint. Thus $a_i$ is a nonnegative linear combination of indicators of intervals $[b,l+1-b]$ with $0\le 2b\le l+1$, using its successive increments up to the center. Similarly $s_i$ on $1,\ldots,l+1$ is a nonnegative linear combination of indicators of prefixes. For each product the nonempty intersection is an interval $[u,v]$, where $u=\max(1,b)$ and $v\le l+1-b$. Its sum is $q_v-q_{u-1}$. If $u=1$ this is nonnegative. Otherwise $u-1\le v\le l-(u-1)$, and (8) gives the sign. This proves (10) is nonnegative on every diagonal and proves the lemma.
 
@@ -162,7 +162,7 @@ Start with any finite Bernoulli blocks. Attach (2) after all their tests, which 
 
 After finitely many steps we obtain
 \[
-               R\le U_{k-1}(0)\quad\text{for }Y=0.              \tag{11}
+               R\le U_{k-1}(0)\quad\text{for }Y=0.\qquad\text{(11)}
 \]
 Conversely, use the thresholds for $Y=0$, setting $x_0=0$ and
 \[
@@ -182,13 +182,13 @@ $k+1-Ck+U_{k-1}(0)$ with $Y=0$. Indeed for each $C>1$ the construction and the s
 
 Take the sharp $C$ in §6 and start with $Y=0$. Since $k+1-Ck+U_{k-1}(0)=0$, (2) gives $v_{k-1}(0)=C-1>0$. Hence $\theta_{k-1}>0$. At a positive $\theta_m$, $v_{m-1}(\theta_m)=a(\theta_m)>0$. For $m>1$ this forces $\theta_{m-1}>\theta_m$. All the means in §6 are therefore strictly positive.
 
-First consider a prefix of pure finite Poisson blocks, followed after its tests by (2) with the unconditional prefix count law. This includes a full vector of finite Poisson blocks since no positive state survives its last test. Run on a single Poisson process from zero. Using (2) at a cut at time $x$ with $Y$ of law $\operatorname{Pois}(x)$ just translates the functions from $Y=0$ by $x$, by independent increments and (2).
+First consider a prefix of pure finite Poisson blocks, followed after its tests by (2) with the unconditional prefix count law. This includes a full vector of finite Poisson blocks since no positive state survives its last test. Run on a single Poisson process from zero. Using (2) at a cut at time $x$ with $Y$ of law $\mathrm{Pois}(x)$ just translates the functions from $Y=0$ by $x$, by independent increments and (2).
 
 The value at such a cut is at most $U_{k-1}(0)$, and equality requires every tested time $x_j$ of this prefix to be $\theta_{k-j}$. To prove this, use the following identity between successive deterministic test times $s\le t$, with $U$ evaluated for $Y=0$ throughout. Let $M(u)$ be the remaining state begun at $m$ at $s$ and decreased on each arrival down to zero with no tests in between. Then
 \[
  U_m(s)-\mathbb E U_{M(t)}(t)
    =\int_s^t \mathbb E L_{M(u)}(u)\,du,\qquad
- L_i(u)=[a(u)-v_{i-1}(u)]^+\ (i>0),\qquad L_0=0.              \tag{12}
+ L_i(u)=[a(u)-v_{i-1}(u)]^+\ (i>0),\qquad L_0=0.\qquad\text{(12)}
 \]
 Indeed the derivative of $\mathbb E U_{M(u)}(u)$ is the expected value of $U'_i+U_{i-1}-U_i$ on positive states and zero on state 0, by differentiating the finite sum over increments $0,\ldots,m-1$ and using $U_0=0$. Apply (3). At a test stopping in state $i>0$, the further loss relative to $U_i(t)$ is $v_i(t)$. Summing these nonnegative losses over the successive intervals and tests, with each new interval weighted by the probabilities of its surviving states, proves the bound.
 
@@ -219,11 +219,11 @@ For $Y=0$ the continuation gives an efficient way to evaluate the maximum withou
 Then $d=e^{-t}P$ and $d+F=e^{-t}H$. On $[0,\theta_m]$ write $U_m(t)=e^t R_m(t)$, starting with $R_0=0$ everywhere. The $R_m$ are polynomials. Indeed put $J_{m-1}(t)=\int_0^t R_{m-1}(s)\,ds$. From (4),
 \[
  R_m(t)=e^{-\theta_m}(mC-e^{-\theta_m}P(\theta_m))
-        + J_{m-1}(\theta_m)-J_{m-1}(t).                        \tag{13}
+        + J_{m-1}(\theta_m)-J_{m-1}(t).\qquad\text{(13)}
 \]
 For a candidate positive deadline within the preceding polynomial's validity interval, the sign of $v_{m-1}(t)-a(t)$ is the sign of
 \[
-       R_{m-1}(t)+ e^{-t}(e^{-t}H(t)-mC).                       \tag{14}
+       R_{m-1}(t)+ e^{-t}(e^{-t}H(t)-mC).\qquad\text{(14)}
 \]
 This uses $e^{-t}>0$. The sign changes from positive to negative at a positive deadline by §2. All deadlines at the sharp constant are positive and separated by §7.
 
@@ -253,7 +253,7 @@ Use $c_n,w_m=s_m c_m$ from §5 for the prefix just before this block. These prop
  CD\,\dot{(B/D)}=C\dot B-\dot D=
  \sum_{0\le i\le b<h}\pi_i\pi_h
   \sum_{m\ge1,n\ge0} s_m c_m c_n
-   [Q(m-i,n-h)-Q(m-h,n-i)].                                   \tag{15}
+   [Q(m-i,n-h)-Q(m-h,n-i)].\qquad\text{(15)}
 \]
 To verify this, differentiate the negative of the reward in (1) separately in the two copies.
 
@@ -283,6 +283,6 @@ with $d_j$ from the unconditional Poisson law of mean $x_j$. Check $B-rD$ strict
 For an independent calculation of the derivative at the sharp point write $r=\rho_k$. Use backward values $V_j(z)$ after block $j$ on a path still in play before that block, equal to $j+r d_j$ if $z<j$, and otherwise the expectation of $V_{j+1}$ after the next increment. Use $k$ for the default and for totals $z\ge k-1$. These values account for $B-rD$ up to a constant. For a transfer at cutoff $i$ the derivative of $B-rD$ per unit of transferred mass is
 \[
  \sum_z w^{(j)}(z) [V_j(z+i+1)-V_j(z+i)]
-   -r\sum_{l=j}^{k-1} f_l\Pr(\operatorname{Pois}(x_l-\mu_j)<k-i),
+   -r\sum_{l=j}^{k-1} f_l\Pr(\mathrm{Pois}(x_l-\mu_j)<k-i),
 \]
 where $w^{(j)}(z)$ is the stored live mass before block $j$. The two terms are path and independent-copy changes respectively. Sum with weights $\pi_i$ through each proper prefix and divide by $D$ for the ratio derivative. For the common change sum through $k-1$ and check inclusion of zero. The code also checks that the last increment is strictly largest at each tested capacity greater than two, by subtracting consecutive deadline intervals, and verifies rejection of six altered certificates. For the 15 included capacities, all 1,237 proper prefixes pass strict interval checks. In particular the minimum ratio derivative at $k=12$ is in $[1.91482,1.91483]\cdot 10^{-8}$.

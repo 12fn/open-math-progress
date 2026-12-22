@@ -20,7 +20,7 @@ Write $f_d=\prod_{j\ge1}(1-q^{dj})$. By [equation (1.2), p. 3](https://arxiv.org
 $$
 B=\sum_{i\ge0}\bar b^k_{r,s}(i)q^i
 =\frac{f_2^{3sk} f_4^{rk}}{f_1^{2sk} f_2^{2rk} f_4^{sk}}.
-\tag{1}
+\qquad\text{(1)}
 $$
 
 Indeed, one color in one component contributes $(1+q^j)/(1-q^j)$ for size $j$, since each positive multiplicity has two choices for the first occurrence. The product for all sizes is $f_2/f_1^2$ and for the even sizes it is $f_4/f_2^2$. Taking $sk$ copies for odd sizes and $rk$ for even sizes gives (1).
@@ -35,7 +35,7 @@ $$
 A finite proof of the product identity is in the appendix. Both series are units. Substituting $Ea=f_2^2/f_4$ into (1) gives
 
 $$
- B=a^{-sk}(Ea)^{(s-r)k}=a^{-rk}u^{(s-r)k}. \tag{2}
+ B=a^{-sk}(Ea)^{(s-r)k}=a^{-rk}u^{(s-r)k}.\qquad\text{(2)}
 $$
 
 For $H=\sum h_iq^i$ let $U_5 H=\sum h_{5i}q^i$. Frobenius gives $H^5=H(q^5)$, by applying the binomial theorem to each finite truncation. Since $1-i^4$ in $\mathbb F_5$ is the indicator of $5\mid i$,
@@ -47,7 +47,7 @@ $$
 Consequently, if $F,G\in R$ and $c=1$ or $-1$ satisfy
 
 $$
- F-D^4F=G^5,\qquad D^3G=cDG, \tag{3}
+ F-D^4F=G^5,\qquad D^3G=cDG,\qquad\text{(3)}
 $$
 
 then $G=U_5 F$ by comparison at every exponent $5i$. Moreover $(FV^{25},GV^5)$ also satisfies (3) for any $V\in R$, because $D$ kills fifth powers. For the resulting input $H=FV^{25}$, the coefficient $[q^{5i}]H=[q^i](GV^5)$ is annihilated by $i^3-ci$. For $c=1$ this factor is nonzero at $i\equiv 2,3\pmod5$, and for $c=-1$ at $i\equiv 4,1\pmod5$. These are exactly the two pairs of indices in the theorem after multiplication by $5$.
@@ -65,7 +65,7 @@ In $aC$ the terms with $i+j$ odd cancel under interchange of $i,j$. In $a^2+C^2$
 Thus $C=au^2$, and substitution in the second formula gives
 
 $$
- Ea=au,\qquad 2u^2 E(u^4)=1+u^4. \tag{4}
+ Ea=au,\qquad 2u^2 E(u^4)=1+u^4.\qquad\text{(4)}
 $$
 
 Also $a=1-2q+O(q^2)$ and $u=1+2q+O(q^2)$.
@@ -75,7 +75,7 @@ Also $a=1-2q+O(q^2)$ and $u=1+2q+O(q^2)$.
 Let $z=u^8$ and $P(Z)=1-Z+Z^2$. We claim
 
 $$
- a^8P(z)=1. \tag{5}
+ a^8P(z)=1.\qquad\text{(5)}
 $$
 
 Indeed, put $x=u^4$ and $v=E(u^4)$. By (4) and reduction modulo $5$,
@@ -91,7 +91,7 @@ Multiplying by $a^8$ shows that $a^8P(z)$ is fixed by $E$. A nonconstant series 
 For $L=(Du)/u$ we have
 
 $$
- 4(1+x) EL=(x-1)L. \tag{6}
+ 4(1+x) EL=(x-1)L.\qquad\text{(6)}
 $$
 
 To see this, logarithmically differentiate the second identity in (4), using $DE=2ED$. This gives $2L+8EL=4xL/(1+x)$. The series $M=2a^4(z-1)$ satisfies (6) as well. In fact $4xE(z)=(1+x)^2$, so that
@@ -106,7 +106,7 @@ $$
  \boxed{\begin{aligned}
  Da &=2a^{13}(z-1)z(1-2z),\\
  Du &=2a^{12}u(z-1)P(z).
- \end{aligned}} \tag{7}
+ \end{aligned}}\qquad\text{(7)}
 $$
 
 The second equality uses (5) to multiply $uM$ by $a^8P(z)=1$. This common increment of 12 in the exponent of $a$ simplifies the finite calculation.
@@ -154,7 +154,7 @@ $v=(m+48-5t)/8$ and $w=(5d-b)/8$ are nonnegative integers.
 
 $$
  P^6-p_4=P^v Z^w g^5,\qquad
- g_3=cP^3g_1. \tag{8}
+ g_3=cP^3g_1.\qquad\text{(8)}
 $$
 
 The pairs $(v,w)$ in row order are

@@ -1,6 +1,6 @@
 # Accidental bias of imbalance coins
 
-Write $`b_k=2p_k-1,\ q_k=1-p_k,\ M=\sup b_k`$, and use $`b(s)=\operatorname{sgn}(s)b_{|s|}`$, zero at zero. Start the integer chain $`D`$ at zero and put $`T_i=D_i-D_{i-1}`$. At $`k>0`$ take a step down with probability $`p_k`$ and up with probability $`q_k`$, reflect this law at negative $`k`$, and use a fair sign at zero. Thus the one-step mean is $`-b(s)`$. Write $`P`$ for the transition operator and $`C_n`$ for the covariance of the first $`n`$ steps. Reflection centers each step. Use only the states through the first barrier $`B`$ with $`p_B=1`$, or set $`B=\infty`$.
+Write $`b_k=2p_k-1,\ q_k=1-p_k,\ M=\sup b_k`$, and use $`b(s)=\mathrm{sgn}(s)b_{|s|}`$, zero at zero. Start the integer chain $`D`$ at zero and put $`T_i=D_i-D_{i-1}`$. At $`k>0`$ take a step down with probability $`p_k`$ and up with probability $`q_k`$, reflect this law at negative $`k`$, and use a fair sign at zero. Thus the one-step mean is $`-b(s)`$. Write $`P`$ for the transition operator and $`C_n`$ for the covariance of the first $`n`$ steps. Reflection centers each step. Use only the states through the first barrier $`B`$ with $`p_B=1`$, or set $`B=\infty`$.
 
 ## Main result
 
@@ -31,7 +31,7 @@ Finite path probabilities are polynomials in the finitely many used probabilitie
 
 There is a constant $`\eta>0`$ such that **for every sufficiently small $`M>0`$** some monotone profile of ceiling $`M`$ has a finite trial and a unit contrast with variance at least $`1+\eta`$. In particular no uniform bound tending to 1 with $`M`$ is possible, even with strict monotonicity by the preceding perturbation (reduce $`\eta`$ if necessary).
 
-Take even $`n`$, $`K=\lceil\sqrt n\rceil`$, $`f(s)=\operatorname{sgn}(s)1_{\{|s|\ge K\}}`$ and $`b=Mf`$. Put $`x_i=1`$ through $`n/2`$ and $`-1`$ thereafter, $`U_t=\sum_{i\le t}x_iT_i`$ and $`L_t=\sum_{i\le t}x_i=\min(t,n-t)`$. A subscript on expectation specifies the ceiling, so $`E_0`$ uses fair independent signs. Expansion one step at a time gives
+Take even $`n`$, $`K=\lceil\sqrt n\rceil`$, $`f(s)=\mathrm{sgn}(s)1_{\{|s|\ge K\}}`$ and $`b=Mf`$. Put $`x_i=1`$ through $`n/2`$ and $`-1`$ thereafter, $`U_t=\sum_{i\le t}x_iT_i`$ and $`L_t=\sum_{i\le t}x_i=\min(t,n-t)`$. A subscript on expectation specifies the ceiling, so $`E_0`$ uses fair independent signs. Expansion one step at a time gives
 ```math
 Q=1-\frac{2M}{n}\sum_{t=1}^{n-1} x_{t+1} E_M[U_t f(D_t)].
 ```
@@ -79,7 +79,7 @@ d_i=\sum_{j=1}^n C_{ij}=\sum_s a_i(s)(P^{n-i}\mathrm{id})(s)\ge0 .
 ```
 With $`A_{ij}=-C_{ij}`$ off the diagonal and zero on it, this gives
 ```math
-x^\top(2I-C_n)x=\sum_i d_i x_i^2+\sum_{i<j} A_{ij}(x_i+x_j)^2. \tag{1}
+x^\top(2I-C_n)x=\sum_i d_i x_i^2+\sum_{i<j} A_{ij}(x_i+x_j)^2.\qquad\text{(1)}
 ```
 Indeed the coefficient of $`x_i^2`$ is $`d_i+\sum_{j\ne i}A_{ij}=1`$, since $`C_{ii}=1`$, and the cross terms agree. All covariates are allowed.
 
@@ -90,7 +90,7 @@ For $`B\ge2`$ the inequality is strict for every nonzero vector. Indeed $`P^t\ma
 Suppose the weights have finite total $`Z`$ and finite second moment after normalization to $`\pi=m/Z`$. This holds at a finite barrier or if $`b_k`$ is eventually bounded below by some positive number. The stationary start uses $`\pi`$. We also consider starting with $`\pi`$ conditioned on either parity, as in a late block of the original chain. For $`1\le k\le B`$ put
 ```math
 r_k=\frac{\sum_{j\ge k}(-1)^{j-k}(c_{j-1}-c_j)}{c_{k-1}},
-\qquad R=\frac{\sum_{k\ge1} c_{k-1}r_k^2}{\sum_{k\ge1}c_{k-1}}. \tag{2}
+\qquad R=\frac{\sum_{k\ge1} c_{k-1}r_k^2}{\sum_{k\ge1}c_{k-1}}.\qquad\text{(2)}
 ```
 Stop all sums at the barrier. We claim the stationary largest eigenvalue tends to $`1+R`$, for all three starting laws.
 

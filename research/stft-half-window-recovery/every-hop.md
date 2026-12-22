@@ -54,7 +54,7 @@ It also uses $`\sum_i s_ih_i>0`$. Since the diagonal of $`H`$ sums to zero in ea
 |w_t[s]|^2=1+t(-s+b_s),\qquad |w_t[L+s]|^2=1+t(-s-b_s).
 ```
 
-Then $`\operatorname{tr}K(t)=t\sum_i s_ih_i(t)`$, which is again negative. Nothing else changes.
+Then $`\mathrm{tr}\,K(t)=t\sum_i s_ih_i(t)`$, which is again negative. Nothing else changes.
 
 ## Longer signals and fewer frequencies
 

@@ -29,7 +29,7 @@ some $s\in M$ with $s\le h$. Consequently
 
 ```math
 L(h)=1\quad\Longleftrightarrow\quad
-\text{there is no }s\in M\text{ with }s\le h\text{ and }L(h-s)=1. \tag{1}
+\text{there is no }s\in M\text{ with }s\le h\text{ and }L(h-s)=1.\qquad\text{(1)}
 ```
 
 This starts with $L(0)=1$ and determines every bit by induction.
@@ -138,7 +138,7 @@ X_t=\neg(D_t\lor G_t).
 Thus $X_t$ is the exclusive OR of $I_t,K_t$. As integers,
 
 ```math
-X_t+2D_t=I_t+K_t. \tag{2}
+X_t+2D_t=I_t+K_t.\qquad\text{(2)}
 ```
 
 Group times into frames of $n$ blocks. At $t=rn$ the carry is 1.

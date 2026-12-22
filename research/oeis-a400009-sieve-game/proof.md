@@ -3,10 +3,10 @@
 For a finite set $S$ of integers at least 2 let
 ```math
 D_x S=\{y\in S:x\nmid y\},\qquad
-G(S)=\operatorname{mex}\{G(D_x S):x\in S\}.
+G(S)=\mathrm{mex}\,\{G(D_x S):x\in S\}.
 ```
 Here mex is the least missing nonnegative integer, including
-$\operatorname{mex}(\varnothing)=0$. This recursion is well founded
+$\mathrm{mex}(\varnothing)=0$. This recursion is well founded
 because $x$ itself vanishes. Each value is at most the number of
 moves. We allow arbitrary subsets with the induced divisibility order,
 even when some divisors are absent.
@@ -138,7 +138,7 @@ rows before opening the files. The following specifies its replay.
    $V(H,A)$ for the entry at a normalized remainder and base.
    Its recurrence is
    ```math
-   V(H,A)=\operatorname{mex}\Big(
+   V(H,A)=\mathrm{mex}\,\Big(
    \{V(R(D_y H),A): y\in H\}\ \cup
    \{V(R(D_x H),D_x A): x\in A\}\Big).
    ```

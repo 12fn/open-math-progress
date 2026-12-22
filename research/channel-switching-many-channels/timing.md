@@ -30,7 +30,7 @@ $`h_0\ge S`$. Write $`\partial=\partial_u+\partial_v`$ for flow
 differentiation, and $`\Delta=h_1-h_0`$. Then
 ```math
 \partial h_1=a(g-1)+b\Delta,\qquad
-\partial h_0\le a(g-\Delta).                                  \tag{10}
+\partial h_0\le a(g-\Delta).\qquad\text{(10)}
 ```
 Equalities along flow segments are understood in integrated form, so
 the equality for good has a continuous right side and holds classically
@@ -52,7 +52,7 @@ that
 \begin{array}{ll}
 \partial h_0=a(g-\Delta) &\text{along }(y+t,t),\quad 0<t<m(y),\\
 h_0=S &\text{at }(y+t,t),\quad t\ge m(y).
-\end{array}                                                 \tag{11}
+\end{array}\qquad\text{(11)}
 ```
 Here is a support argument justifying pointwise use of these equalities.
 One may start with two previous durations at least $`s`$, i.e. give
@@ -95,7 +95,7 @@ The other term in the flow derivative, $`a e^{-u}D(v)`$, is continuous.
 Thus the left derivative cannot exceed the right derivative, and
 both are equal. In particular at these boundaries
 ```math
-R(u,v):=\partial S(u,v)+a(h_1(u,v)-S(u,v)-g)=0.              \tag{12}
+R(u,v):=\partial S(u,v)+a(h_1(u,v)-S(u,v)-g)=0.\qquad\text{(12)}
 ```
 Because both mixture weights are positive, the two sections $`F_i`$
 are differentiable at every such positive $`v`$. Convexity in belief
@@ -106,7 +106,7 @@ Whenever the whole forward ray is in the second part of (11), integration
 of the good equation with bounded terminal value gives
 ```math
 h_1(u,v)=a(1-g)/b+\int_0^\infty b e^{-bt}S(u+t,v+t)\,dt,
-\qquad J(v)=\int_0^\infty b e^{-(1+b)t}D(v+t)\,dt.            \tag{13}
+\qquad J(v)=\int_0^\infty b e^{-(1+b)t}D(v+t)\,dt.\qquad\text{(13)}
 ```
 Thus as a function of the older belief on such a region $`h_1`$ has
 slope $`J(v)`$. The formulas also hold at the boundary by continuity.
@@ -147,7 +147,7 @@ B(v)=h_1(s,v)-S(s,v),\quad w(v)=F_0(v)+Q D(v)\quad(0\le v\le s),
 Use $`w`$'s formula also beyond $`s`$. From (11) and (13), for $`y\ge s`$
 ```math
 F_0(y)=F_0(0)+p(y)D(0)-c,\quad
-D(y)=D(s)-K(p(y)-Q),\quad D_0=D(0),\quad K=D_0-J(0).       \tag{14}
+D(y)=D(s)-K(p(y)-Q),\quad D_0=D(0),\quad K=D_0-J(0).\qquad\text{(14)}
 ```
 Indeed the slope of $`F_1`$ is $`J(0)`$. We need no sign assumption on
 $`K`$. Define
@@ -156,7 +156,7 @@ W=\frac{D_0-aK}{1+b}+\frac{2arK}{2+b},\qquad x=-X/a.
 ```
 For $`v\uparrow s`$, the derivative of $`B`$ is
 ```math
-B'(s-)=-arW.                           \tag{15}
+B'(s-)=-arW.\qquad\text{(15)}
 ```
 We justify this and the needed endpoint regularity. On $`0<v<s`$,
 (12) says $`w'=a(g-B-rD)`$, extending to one-sided derivatives
@@ -165,7 +165,7 @@ gives, with $`z=e^{-(s-v)}`$,
 ```math
 \begin{split}
 D(v)&=a+z(B(s-v)-a),\\
-F_0(v)&=w(s-v)-c-aL(s-v)+a(B(s-v)-a)(1-z).                \tag{16}
+F_0(v)&=w(s-v)-c-aL(s-v)+a(B(s-v)-a)(1-z).\qquad\text{(16)}
 \end{split}
 ```
 In particular $`D_0=a+rX>0`$ since $`0\le B\le a`$, and
@@ -193,11 +193,11 @@ Subtract $`D_0-QK`$ and multiply by $`ar`$ to get (15).
 
 Three identities follow. First, (12) at the limiting corner gives
 ```math
-L=X+r(a+Y+D_0-QK).                          \tag{17}
+L=X+r(a+Y+D_0-QK).\qquad\text{(17)}
 ```
 Second, substituting the affine sections in (13) at the corner,
 ```math
-X=-\frac{aL}{2b}-\frac{a^2r^2 K}{2+b}.                     \tag{18}
+X=-\frac{aL}{2b}-\frac{a^2r^2 K}{2+b}.\qquad\text{(18)}
 ```
 Indeed the change in $`S`$ on the diagonal is
 $`(a+Y+D_0-QK)j-Kj^2`$ with $`j=ar(1-e^{-t})`$. The first two
@@ -205,7 +205,7 @@ moments of $`1-e^{-t}`$ under the density $`be^{-bt}`$ are
 $`1/(1+b)`$ and $`2/((1+b)(2+b))`$. Apply (17) and $`1+b+a=2`$.
 Third,
 ```math
-Y=r^2X-rQK-ar(1-r^2)W.                                    \tag{19}
+Y=r^2X-rQK-ar(1-r^2)W.\qquad\text{(19)}
 ```
 For detail, (16) implies
 ```math
@@ -220,7 +220,7 @@ Eliminating $`Y,L`$ in (17)–(19) therefore gives
 ```math
 \begin{split}
 E x &=r[2D_0-a(1-r^2)(K+rW)]+2ab r^2K/(2+b),\\
-E&=1+b-ar^2(1-r)>0 .                                      \tag{20}
+E&=1+b-ar^2(1-r)>0 .\qquad\text{(20)}
 \end{split}
 ```
 
@@ -260,7 +260,7 @@ $`O(\delta^2)`$ there. Therefore with a superscript + indicating
 the affine extensions in belief,
 ```math
 w(s-\delta)-w^+(s-\delta)
-=\tfrac12(1-Q)a^2rM\delta^2+o(\delta^2).                 \tag{21}
+=\tfrac12(1-Q)a^2rM\delta^2+o(\delta^2).\qquad\text{(21)}
 ```
 
 Now compute (12) with the affine sections (14) extended in the
@@ -279,14 +279,14 @@ As $`R(s,s-\delta)=0`$,
 Integrating and comparing with (21) requires $`N=(1-Q)M`$.
 Substituting $`D'(0+)=ar(-x+rW)`$ gives
 ```math
-(1-r)(D_0-(1+b)K)+W+r(b+ar)(rW-x)=0.                     \tag{22}
+(1-r)(D_0-(1+b)K)+W+r(b+ar)(rW-x)=0.\qquad\text{(22)}
 ```
 
 Finally the Lipschitz and monotonicity bounds of the order proof imply
 $`D(t)\ge D_0-a p(t)`$. Integration in $`J(0)`$ gives
 ```math
 K\le \frac{D_0}{1+b}+\frac{b a^2}{(1+b)(2+b)},\qquad
-a=D_0+arx.                             \tag{23}
+a=D_0+arx.\qquad\text{(23)}
 ```
 
 Here is the exact sign certificate finishing the contradiction. Regard
@@ -338,7 +338,7 @@ with $`Z`$ independent of $`I`$. This follows by waiting to the minimum
 and testing the current state there. The next pair is $`(y,l)`$. Use
 this transition to define
 ```math
-A_s(m)= a+\frac{a\,\mathbb E p(z+y)-c}{a\,\mathbb E l},       \tag{24}
+A_s(m)= a+\frac{a\,\mathbb E p(z+y)-c}{a\,\mathbb E l},\qquad\text{(24)}
 ```
 where expectations use its invariant probability on the support
 $`z+y\ge s`$ (both durations at least $`s`$ for call-gapping).

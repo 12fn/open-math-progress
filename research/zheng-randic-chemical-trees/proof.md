@@ -85,7 +85,7 @@ d & X(p)\\ \hline
 2 &X_1(1)\\
 3 &A-(p-v)a+X_1(w)+X_2(w)\\
 4 &B-(p-v)b+X_1(v)+X_2(v)+X_3(v).
-\end{array} \tag{1}
+\end{array}\qquad\text{(1)}
 ```
 Indeed, with first weight $z$ the incoming edge contributes $pz-1$ to $G$, and each child limb contributes $X_i(z)+(z-1)+q$. Subtract $(p-1)+q$ to get the table. Ordering children in any way has no effect. Conversely, assembling disjoint child limbs at a new vertex creates exactly the indicated degrees and no cycle. For brevity, a two, three or four means a vertex of that degree. A limb is called branched if it contains a first or descendant vertex of degree three or four. A full tree of order at least three is a nonpath exactly when its limb is branched.
 
@@ -93,14 +93,14 @@ Indeed, with first weight $z$ the incoming edge contributes $pz-1$ to $G$, and e
 
 Fix $`0<t\le r`$ and put $L=\max(0,A)$. The key inequalities are
 ```math
-A\le L,\qquad B+2L\le0,\qquad 0\le L<(w-v)a. \tag{2}
+A\le L,\qquad B+2L\le0,\qquad 0\le L<(w-v)a.\qquad\text{(2)}
 ```
 The middle one follows from $`B<0`$ and $2A+B=F\le0$. For the last one use $`A-(w-v)a=C<0`$ and $(w-v)a>0$.
 
 For every limb we prove simultaneously
 ```math
 X(v)\le L,\quad X(w)\le0,\quad X(1)\le0,
-\quad\text{and if branched, } X(p)<0\text{ for every }p\ge w. \tag{3}
+\quad\text{and if branched, } X(p)<0\text{ for every }p\ge w.\qquad\text{(3)}
 ```
 Use induction on the number of edges. For a leaf the first row of (1) suffices. Degree two just passes on the child value at $1$, including strictness if branched. For degree three the child terms sum to at most zero. At $p=v$ the result is at most $A\le L$. At $p\ge w$ it is at most $`A-(w-v)a<0`$. For degree four the child terms sum to at most $3L$. At $p=v$ this gives $B+3L\le L$. At $p\ge w$ the bound is $`L-(w-v)b<0`$ by (2) and $b>a$. This proves (3). At the root $p=u>w$, so **every nonpath loses strictly**, even at $t=r$.
 
@@ -110,7 +110,7 @@ Let an arm be a limb consisting of a two followed by a leaf. Its excess is zero 
 
 Start with a fork and iterate the following operation $j$ times. Make a four the new first vertex, with the old limb and two fresh forks as children. At parent weight $v$, the excess increases by $B+2A=F$ and the size increases by $11$. For $j\ge1$ the first vertex is a four. Attach this limb to a two whose other neighbor is the root leaf. Changing the incoming parent weight from $v$ to $1$ subtracts $b^2$ in (1). The extra two passes this value to the root. Insert $m\ge0$ further twos between the root leaf and the first four without changing the excess. This gives
 ```math
-n=7+11j+m,\qquad H_T(t)=jF(t)+A(t)-b^2. \tag{4}
+n=7+11j+m,\qquad H_T(t)=jF(t)+A(t)-b^2.\qquad\text{(4)}
 ```
 For each fixed $t>r$ we have $F(t)>0$, so choose a positive integer $j$ making (4) positive. Varying $m$ proves strict defeat of the path at **every sufficiently large order** for that $t$.
 
@@ -138,11 +138,11 @@ uw=(4/3)^t<1+t/3,\quad w<1-t/3,\quad v<1-t/2.
 Thus $`qw=uw-w<2a`$, and also $`qw<a+t/3<5b/3`$. Since $`b<1/2`$ this yields
 ```math
 A-\lambda=qw-3a+ab<0,\qquad
-B-2\lambda=2qw-4b+b^2<0. \tag{5}
+B-2\lambda=2qw-4b+b^2<0.\qquad\text{(5)}
 ```
 For a limb with parent weight $`p\in\{1,w,v\}`$, induction in (1) now gives
 ```math
-X(p)\le (M-1)\lambda,\quad\text{strictly if branched}. \tag{6}
+X(p)\le (M-1)\lambda,\quad\text{strictly if branched}.\qquad\text{(6)}
 ```
 For a leaf and $p=1$, $M=1$ and $X=0$. For the other two parent weights $M=0$ and $X\le-aq$. A two passes on the inequality with $M$ unchanged. For a three or four the incoming edge adds nothing to $M$, so the children contribute at most $(M-2)\lambda$ or $(M-3)\lambda$. Add at most $A$ or $B$, respectively, and use (5).
 

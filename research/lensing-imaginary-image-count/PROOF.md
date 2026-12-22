@@ -86,7 +86,7 @@ is holomorphic in t near zero on compact u-sets away from zero, with convergence
 ```math
 u_j^{m+1}=ma,\qquad V_j=(1+1/m)u_j .
 ```
-They are simple critical points with distinct values. The implicit function theorem gives $s_j=p+t u_j+O(t^2)$ and $v_j=p+t V_j+O(t^2)$, with convergent series. This accounts for every saddle. Lower clusters have negative h, upper ones positive h. The limiting regular polygon for $m\ge2$ has no three collinear vertices, so all its vertices and their cyclic order persist. All real coordinate comparisons are analytic in a common positive root of ε (take the root of order $\operatorname{lcm}_p(m_p+1)$).
+They are simple critical points with distinct values. The implicit function theorem gives $s_j=p+t u_j+O(t^2)$ and $v_j=p+t V_j+O(t^2)$, with convergent series. This accounts for every saddle. Lower clusters have negative h, upper ones positive h. The limiting regular polygon for $m\ge2$ has no three collinear vertices, so all its vertices and their cyclic order persist. All real coordinate comparisons are analytic in a common positive root of ε (take the root of order $\mathrm{lcm}_p(m_p+1)$).
 
 **Hand proof that ties break, even to arbitrarily high initial order.** Suppose two different lower critical values had identical real parts as germs for real large β. Set $T_s(\beta)=\beta s-F(s)=\beta g(s)$. Then $T_s'=s$, since $F'(s)=\beta$. Adding conjugates and differentiating gives the analytic identity
 ```math

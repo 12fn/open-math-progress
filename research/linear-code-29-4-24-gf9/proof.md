@@ -28,7 +28,7 @@ b_2=3k-6f,\qquad b_3=8f-3k,\qquad b_4=63+k-3f.
 ```
 Through a point of $T$ the sum of $4-j$ over the ten lines is $40-(28+9)=3$. Hence a point is on at most one tangent or 2-secant in total. It follows that $b_1+2b_2\le28$, giving
 ```math
-2f\le k\le 12f/5. \tag{1}
+2f\le k\le 12f/5.\qquad\text{(1)}
 ```
 In particular $f=0$ is equivalent to goodness.
 
@@ -38,7 +38,7 @@ H(x)=\sum_{v\in T} x(v)^8.
 ```
 Its values on projective points are well defined, since nonzero elements have eighth power one. On the dual point of a $j$-secant it is $28-j=1-j$ in characteristic three. Thus the numbers of $+1$ and $-1$ values are
 ```math
-p=f+b_3=9f-3k,\qquad m=b_2=3k-6f. \tag{2}
+p=f+b_3=9f-3k,\qquad m=b_2=3k-6f.\qquad\text{(2)}
 ```
 The support size is $3f$, and $p>m$ when $f>0$ by (1). The sum of $H$ over any dual line is zero in $K$. For each summand its restriction is either identically zero or one at nine points and zero at one.
 
@@ -70,7 +70,7 @@ Use coefficients $10,-6,3,-1$ in that order. This gives
 ```
 With $F=\sum_{P\in S} f_P$ and $D=\sum_{P\in S} k_P$ we have $a_1=F$ and $2a_2=812-D$ by the definitions of $f,k$. Thus
 ```math
-10a_0=486-4F+D/2\le486-14F/5. \tag{3}
+10a_0=486-4F+D/2\le486-14F/5.\qquad\text{(3)}
 ```
 It follows that $F\le173$. By Section 3 at most 24 points are bad. At least five are good.
 

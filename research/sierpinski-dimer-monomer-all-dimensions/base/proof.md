@@ -15,7 +15,7 @@ $$
 $$
  \frac{2\log f_m+N\log(1+2\gamma_m)}{N^{m+1}}
  < z <
- \frac{2\log f_m+N\log(1+2\alpha_m)}{N^{m+1}}. \tag{1}
+ \frac{2\log f_m+N\log(1+2\alpha_m)}{N^{m+1}}.\qquad\text{(1)}
 $$
 
 The lower endpoints $L_m$ increase strictly and the upper endpoints $U_m$ decrease strictly. Both tend to $z$, with
@@ -32,7 +32,7 @@ The edge sets of different copies are disjoint. At a junction $ij$ a matching ca
 
 $$
  v_{n+1}(|T|)=\sum_\omega \prod_{i=1}^N
- v_n\big(x_i(\omega)+{\bf1}_{i\in T}\big). \tag{2}
+ v_n\big(x_i(\omega)+{\bf1}_{i\in T}\big).\qquad\text{(2)}
 $$
 
 Here $x_i\le N-1$. This bound will allow sequence extensions in the proof without changing any counts.
@@ -51,7 +51,7 @@ $$
 If $F(x)=\prod_i w_i(x_i)$ with each $w_i$ positive and log-concave on $\mathbb N_0$, then for every $i,j$, including $i=j$,
 
 $$
- Z_B(S_j S_i F)\, Z_B(F)\ \le\ Z_B(S_i F)\, Z_B(S_j F). \tag{3}
+ Z_B(S_j S_i F)\, Z_B(F)\ \le\ Z_B(S_i F)\, Z_B(S_j F).\qquad\text{(3)}
 $$
 
 In fact the proof only needs $F>0$ and $S_i F(x)=r_i(x_i)F(x)$ for positive nonincreasing sequences $r_i$.
@@ -65,7 +65,7 @@ $$
 Thus the second count includes a compulsory extra ball in bin $j$, including in the test for load $k$ at $i$. Write $P,Q$ for the full list. For a ball $b$ in $B$ with destinations $a,c$ put $L=B-b$. Adding $b$ acts on the weight by $1+S_a+S_c$. Applying the induction hypothesis with the cut on $L$ to $(j,a)$ and $(j,c)$ and adding the common skip term gives
 
 $$
- Q(k) P_L(k)\le Q_L(k) P(k). \tag{4}
+ Q(k) P_L(k)\le Q_L(k) P(k).\qquad\text{(4)}
 $$
 
 Let $D$ list the deletions $B-b$ over all choices of a destination of $b$ equal to $i$, with multiplicity. Mark one of the $k+1$ balls in bin $i$, then remove the marked ball. Its weight factor upon reinsertion is $r_i(k)$. This proves

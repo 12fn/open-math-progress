@@ -6,8 +6,8 @@ This file has the short derivations behind the credits in the [README](README.md
 
 * **Even k, n ≡ ±1 (mod k).** Corollary 12: $`D=k/2`$.
 * **k = 2** is Theorem 3, and **k = 3** (with $`n`$ prime to 3) is Theorems 4 and 11 with parity: $`3/2`$ for even $`n`$ and 2 for odd $`n`$.
-* **Odd multiples k of 3, even n ≡ ±1 (mod k).** Here $`n`$ is prime to 3, so $`D(n,3)=3/2`$. Proposition 5, $`\operatorname{disc}(n,pq)\le p\operatorname{disc}(n,q)`$, gives $`D(n,k)\le(k/3)(3/2)=k/2`$, and Theorem 11 gives $`D\ge k/2`$. For example, this covers length 9 with even $`n\equiv\pm1\pmod9`$.
-* **n = 2k + 1 with odd k.** The complementary length $`k+1`$ is even, so Corollary 6, $`\operatorname{disc}(n,k)\le k/2`$ for even $`k`$, gives $`D(n,k)=D(n,k+1)\le(k+1)/2`$. Theorem 11 gives $`D\ge k/2`$, and $`D`$ is an integer. So $`D=(k+1)/2`$.
+* **Odd multiples k of 3, even n ≡ ±1 (mod k).** Here $`n`$ is prime to 3, so $`D(n,3)=3/2`$. Proposition 5, $`\mathrm{disc}(n,pq)\le p\mathrm{disc}(n,q)`$, gives $`D(n,k)\le(k/3)(3/2)=k/2`$, and Theorem 11 gives $`D\ge k/2`$. For example, this covers length 9 with even $`n\equiv\pm1\pmod9`$.
+* **n = 2k + 1 with odd k.** The complementary length $`k+1`$ is even, so Corollary 6, $`\mathrm{disc}(n,k)\le k/2`$ for even $`k`$, gives $`D(n,k)=D(n,k+1)\le(k+1)/2`$. Theorem 11 gives $`D\ge k/2`$, and $`D`$ is an integer. So $`D=(k+1)/2`$.
 
 ## 2. The results of Yang and Zhang on the range
 
@@ -33,23 +33,23 @@ Proposition 5 carries the second case a little further. If $`k`$ is odd, $`n=k^2
 The *one-sided* problem asks only that no sum is far **above** the mean. Its optimum is
 
 ```math
-\operatorname{msum}(n,k)=\min_\pi\max_i\Bigl(\text{the i-th sum}-\frac{k(n+1)}2\Bigr)\ \le\ D(n,k).
+\mathrm{msum}(n,k)=\min_\pi\max_i\Bigl(\text{the i-th sum}-\frac{k(n+1)}2\Bigr)\ \le\ D(n,k).
 ```
 
-Replacing each entry $`v`$ by $`n+1-v`$ and passing to the complementary blocks gives $`\operatorname{msum}(n,k)=\operatorname{msum}(n,n-k)`$ (Higashitani and Kurimoto, Proposition 2.1).
+Replacing each entry $`v`$ by $`n+1-v`$ and passing to the complementary blocks gives $`\mathrm{msum}(n,k)=\mathrm{msum}(n,n-k)`$ (Higashitani and Kurimoto, Proposition 2.1).
 
-**Residues ±1.** Akihiro Higashitani and Kazuki Kurimoto, [arXiv:1801.00416](https://arxiv.org/abs/1801.00416), Theorem 1.1, determine $`\operatorname{msum}`$ for $`n\equiv\pm1\pmod k`$. The value is $`k/2`$, or $`(k+1)/2`$ if $`k`$ and $`n`$ are both odd, the same number as our $`D`$. Their lower bound carries over to $`D`$, but Theorem 11 gives it already. Their arrangements do not carry over: in the 243 cases evaluated in the prior-work audit, the smallest sum is too far below the mean.
+**Residues ±1.** Akihiro Higashitani and Kazuki Kurimoto, [arXiv:1801.00416](https://arxiv.org/abs/1801.00416), Theorem 1.1, determine $`\mathrm{msum}\,`$ for $`n\equiv\pm1\pmod k`$. The value is $`k/2`$, or $`(k+1)/2`$ if $`k`$ and $`n`$ are both odd, the same number as our $`D`$. Their lower bound carries over to $`D`$, but Theorem 11 gives it already. Their arrangements do not carry over: in the 243 cases evaluated in the prior-work audit, the smallest sum is too far below the mean.
 
 **The repository clockface-ksums.** Victor Nidal Bassem Nagib, [*clockface-ksums*](https://github.com/victornagib2/clockface-ksums) (public repository, 30 October 2026), states for the one-sided problem
 
-* $`\operatorname{msum}(n,k)\ge2`$ for odd $`k`$ and odd $`n>(k+3)\gcd(n,k)`$,
-* $`\operatorname{msum}(n,k)\ge3/2`$ for odd $`k`$ and even $`n\ne2k`$,
+* $`\mathrm{msum}(n,k)\ge2`$ for odd $`k`$ and odd $`n>(k+3)\gcd(n,k)`$,
+* $`\mathrm{msum}(n,k)\ge3/2`$ for odd $`k`$ and even $`n\ne2k`$,
 * exact values for $`n=mk`$.
 
 We cite these statements as the prior-work audit reports them. We have not checked their proofs. **Do they imply any of our results?**
 
-1. **Lower bounds: yes in part, but nothing that Theorem 11 does not give.** Since $`D\ge\operatorname{msum}`$, they give $`D\ge2`$ for odd $`n`$ and $`D\ge3/2`$ for even $`n`$, for every coprime pair with $`3\le k<n/2`$. (For odd $`n`$ and even $`k\ge4`$ use the length $`n-k`$, which is odd and satisfies $`n>(n-k)+3`$.) On the other hand $`B\ge2`$, respectively $`B\ge3/2`$, for all these pairs: the least inverse $`b`$ is at most $`k/2`$, and equality with $`\gcd(b,k)=1`$ forces $`k=2`$. So $`k/(2b)>1`$, and rounding gives the claim. Hence these bounds are never above $`B`$. They equal $`B`$ exactly where $`B=2`$ or $`B=3/2`$, and there they are a second source for the lower bound.
-2. **Exact values: not without an arrangement.** Where $`B=2`$ or $`3/2`$, the one-sided bound together with an arrangement of that discrepancy gives the exact value of $`D`$, just as Theorem 11 does. The arrangements for whole families are what we add. Conversely, our arrangements give one-sided values, and for this Theorem 11 is enough. By Section 2 of PROOF.md some run of $`t`$ deviations adds up to $`(n-1)/2`$, so some sum is at least $`B`$ **above** the mean. Hence $`\operatorname{msum}(n,k)\ge B`$ for every coprime pair, and $`\operatorname{msum}(n,k)=B`$ wherever $`D=B`$. For example $`\operatorname{msum}(n,8)=2`$ for $`n\equiv\pm3\pmod8`$, $`n>16`$. We have not searched for earlier sources of these one-sided values.
+1. **Lower bounds: yes in part, but nothing that Theorem 11 does not give.** Since $`D\ge\mathrm{msum}\,`$, they give $`D\ge2`$ for odd $`n`$ and $`D\ge3/2`$ for even $`n`$, for every coprime pair with $`3\le k<n/2`$. (For odd $`n`$ and even $`k\ge4`$ use the length $`n-k`$, which is odd and satisfies $`n>(n-k)+3`$.) On the other hand $`B\ge2`$, respectively $`B\ge3/2`$, for all these pairs: the least inverse $`b`$ is at most $`k/2`$, and equality with $`\gcd(b,k)=1`$ forces $`k=2`$. So $`k/(2b)>1`$, and rounding gives the claim. Hence these bounds are never above $`B`$. They equal $`B`$ exactly where $`B=2`$ or $`B=3/2`$, and there they are a second source for the lower bound.
+2. **Exact values: not without an arrangement.** Where $`B=2`$ or $`3/2`$, the one-sided bound together with an arrangement of that discrepancy gives the exact value of $`D`$, just as Theorem 11 does. The arrangements for whole families are what we add. Conversely, our arrangements give one-sided values, and for this Theorem 11 is enough. By Section 2 of PROOF.md some run of $`t`$ deviations adds up to $`(n-1)/2`$, so some sum is at least $`B`$ **above** the mean. Hence $`\mathrm{msum}(n,k)\ge B`$ for every coprime pair, and $`\mathrm{msum}(n,k)=B`$ wherever $`D=B`$. For example $`\mathrm{msum}(n,8)=2`$ for $`n\equiv\pm3\pmod8`$, $`n>16`$. We have not searched for earlier sources of these one-sided values.
 3. **The three minima 5/2 at (30,11), (34,13), (36,11): no.** The bound gives $`3/2`$ there. **And no one-sided bound can give more,** because at each of these pairs there is an arrangement in which no sum is more than $`3/2`$ above the mean. They are listed in [one_sided.py](one_sided.py) and checked by direct addition. In the first of them,
 
    ```math

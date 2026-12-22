@@ -25,7 +25,7 @@ An arm has even order, so a perfect matching uses both joins incident to it or n
 On arm $i$ put $l=a_i$, $u=P_i/M=1/(l+1+1/P_i)$. Each rung has conductance $u$, and every join has conductance $1/M$. Both rail edges from column $j$ to $j+1$ have conductance $p_j$ given by
 $$
  p_{2k}=(l-k)u,\qquad p_{2k+1}=1-(l-k)u \qquad(0\le k<l).
- \tag{1}
+\qquad\text{(1)}
 $$
 Indeed the first edge requires the chosen rung strictly farther out than $2k$, and at the odd vertex the second is complementary. In particular the exceptional matching with all joins affects the second edge. Every conductance is positive, so the graph is resonance-connected.
 
@@ -40,7 +40,7 @@ $$
  \binom{F_i(t)}{H_i(t)}
  =\left(\prod_{j=0}^{m}
  \begin{pmatrix}d_j+t&-p_j^2\\1&0\end{pmatrix}\right)\binom{1}{0},
- \tag{2}
+\qquad\text{(2)}
 $$
 in increasing order from left to right. Only constant and linear coefficients are needed, so one may multiply modulo $t^2$. Define
 $$
@@ -59,7 +59,7 @@ $$
  K=\sum_i\left[L_i+n\left(g_i+\frac{r'_i}{T}\right)\right]
  +\sum_{i<k}n_i n_k
  \left[D_{ik}-\frac{D_{ik}^2}{T}-\frac{r_i+r_k}{4}\right].}
- \tag{3}
+\qquad\text{(3)}
 $$
 Every object on the right is a scalar or a product of two-by-two matrices specified by the lengths. [formula.py](formula.py) evaluates it in $O(1+a+b+c)$ rational arithmetic operations with a bounded number of running scalars. This operation count does not assume bounded bit length.
 
@@ -68,7 +68,7 @@ Every object on the right is a scalar or a product of two-by-two matrices specif
 Use a load $b$ of total zero. Its resistance quadratic form is
 $$
  b^T L_p^+ b=\max_V \left(2b^TV-\sum_{e=xy}p_e(V_x-V_y)^2\right).
- \tag{4}
+\qquad\text{(4)}
 $$
 Indeed $L_p$ has kernel exactly the constants by connectedness and the edge energy. On their orthogonal complement complete the square about $L_p^+b$. In particular use $b=e_x-e_y$ for a pair.
 
@@ -81,7 +81,7 @@ where $A$ has diagonal $d_j$ and successive off-diagonal entries $-p_j$. Thus $v
 The suffix determinants of $A+tI$ satisfy $f_j=(d_j+t)f_{j+1}-p_j^2 f_{j+2}$ by expanding the first row, with $f_{m+1}=1$, $f_{m+2}=0$. Thus $F=f_0$, $H=f_1$. The diagonal cofactor formula, differentiation of the determinant in its diagonal, and differentiation of $(A+tI)^{-1}(A+tI)=I$ give
 $$
  g=\mathrm{tr}\,G,\qquad r=2e^T G e,\qquad r'=-2e^T G^2 e.
- \tag{5}
+\qquad\text{(5)}
 $$
 All denominators in (2)–(3) that arise after division are positive.
 
@@ -95,7 +95,7 @@ $$
  +\mathcal E(J,z),\qquad
  \mathcal E=M\sum_i J_i^2+
  \tfrac12\sum_i(z_i+(J_i+J_{i-1})e)^TG_i(z_i+(J_i+J_{i-1})e).
- \tag{6}
+\qquad\text{(6)}
 $$
 Here $j$ in the first sum ranges over rail steps. The load paired with increment $x_{i,j+1}-x_{ij}$ is the suffix sum, and the maximizing $v_i=G_i(z_i+(J_i+J_{i-1})e)/2$.
 
@@ -147,7 +147,7 @@ $$
 $$
  R(x,y)=M\sum_i J_i^2+
  \sum_i\left(C_i+\frac{(t_i+J_{i-1}+J_i)^2}{2k_i}\right).
- \tag{7}
+\qquad\text{(7)}
 $$
 
 **Proof.** With the last column fixed at mean $x$ and half-difference $v$, the maximum of twice the load pairing minus the arm energy up to that column is

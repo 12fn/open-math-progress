@@ -24,7 +24,7 @@ The eight-vector $`D`$ is the sum of $`(d,ld)`$ over these pairs, with entries n
 
 We seek a local bound on every five-set of the form
 ```math
-p\cdot v + H(D)\le 2cu. \tag{7}
+p\cdot v + H(D)\le 2cu.\qquad\text{(7)}
 ```
 Here $`H`$ may be any sum of nonnegative multiples of the following linear forms, for arbitrary real $`s,t`$ and $`i=0,4`$,
 ```math

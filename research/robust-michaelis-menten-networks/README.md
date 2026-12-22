@@ -12,10 +12,10 @@ Watch a single enzyme make one product after another. Time the gap $`T`$ between
 
 Call a network robustly Michaelis–Menten if its mean cycle time is A + B/x for every choice of positive rate constants. This is our term. The source authors conjectured their noise formula, [Eq. 23](https://doi.org/10.1111/febs.12545), in 2014, and an equivalent form for $`1/r`$ [in 2010](https://doi.org/10.1073/pnas.1006997107), for any kinetic model with a Michaelis–Menten mean, and did not ask for all rate choices. We characterize the robust networks by their trees and forests. Even this stronger assumption does not force Eq. 23. It does force it when every cycle uses exactly one substrate edge, so that binding is never undone ([Section 6](proof.md#6-more-concentration-powers-and-higher-moments)). The failure needs the number of substrate edges used to vary from cycle to cycle. The authors' proved result for linear nearest-neighbour models is not affected.
 
-Here $`x>0`$ is substrate concentration. The constants $`A,B`$ may change with the rates. Noise is the variance divided by the squared mean, $`r=\operatorname{Var}(T)/(\mathbb E T)^2`$. Eq. 23 requires
+Here $`x>0`$ is substrate concentration. The constants $`A,B`$ may change with the rates. Noise is the variance divided by the squared mean, $`r=\mathrm{Var}(T)/(\mathbb E T)^2`$. Eq. 23 requires
 
 ```math
- (Ax+B)^2r=x^2\operatorname{Var}(T)
+ (Ax+B)^2r=x^2\mathrm{Var}(T)
 ```
 
 to be a polynomial of degree at most two in $`x`$. The cubic term in the opening example rules that out.

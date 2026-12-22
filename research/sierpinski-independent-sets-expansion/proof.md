@@ -9,7 +9,7 @@ Let $N=d+1$, $d\ge2$, and let $z_N=z_{SG_d}$ be the limit of the natural logarit
 z_N=\frac{\log N-1}{N}+\frac{2}{N^{3/2}}
 +\frac{1/2-\log 2}{N^2}-\frac5{12N^{5/2}}
 +\frac{17}{24N^3}-\frac{803}{960N^{7/2}}+O(N^{-4}).
-\tag{1}
+\qquad\text{(1)}
 ```
 In particular $z_N/F_N\to1$ and
 ```math
@@ -28,7 +28,7 @@ Consequently $V_0=N$, $V_{s+1}=NV_s-\binom N2$, hence $V_s=(N^{s+1}+N)/2$. For t
 At stage one the $N$ copies of $K_N$ contain one outer corner each and a vertex for each pair of copies. Once a **specified** set of $k$ outer corners is occupied and the rest empty, the selected pair vertices form a matching of the complete graph on the remaining $N-k$ labels, and every such matching works. Its count is $I_{N-k}$, where $I_m$ counts involutions, pairing the transposed labels and fixing the rest. In particular
 ```math
 I_0=I_1=1,\qquad I_m=I_{m-1}+(m-1)I_{m-2}\quad(m\ge2)
-\tag{2}
+\qquad\text{(2)}
 ```
 by considering the partner of a specified label.
 
@@ -39,7 +39,7 @@ For $s\ge1$, a stage-$`s`$ graph consists of $N^{s-1}$ stage-one blocks. Block c
 Indeed, deleting outer vertices has fibers of size at most $2^N$, and compatible restrictions on the two copies are in bijection with the new sets. Since $2V_s/B\to N^2/2$, this yields
 ```math
 \lim_{s\to\infty}\frac{2\log Z_s}{B}=N^2 z_N .
-\tag{3}
+\qquad\text{(3)}
 ```
 
 ## 2. One-block comparison
@@ -64,7 +64,7 @@ To see this, fix all but one bit and apply Cauchy–Schwarz in that bit to its t
 2\mathbb E h(D)
 \ \le\ N^2z_N-2\log I_N-N\log(1+r^2)
 \ \le\ \log\mathbb E e^{2h(D)}.
-\tag{4}
+\qquad\text{(4)}
 ```
 In particular the comparison is uniform in stage, and we need only the marginal law even though the block counts are dependent.
 
@@ -76,7 +76,7 @@ The local coefficients also appear in [Ekhad, Kauers and Zeilberger, p. 1](https
 +a u+b u^2+c u^3+O(u^4),
 \quad
 (a,b,c)=\left(\frac7{24},-\frac7{48},\frac{37}{1920}\right).
-\tag{5}
+\qquad\text{(5)}
 ```
 Integration by parts gives (2) with the same initial values for
 $`(2\pi)^{-1/2}\int_{\mathbb R}x^m e^{-(x-1)^2/2}\,dx`$.
@@ -113,7 +113,7 @@ Put $t=N^{-1/2}$ and choose $r=t e^{-t/2}$. The exponential factor cancels the l
 ```math
 h(k)=\frac{k^2}4t^2+\left(\frac{7k}{48}-\frac{k^2}{8}\right)t^3
 +O((1+k)^3t^4).
-\tag{6}
+\qquad\text{(6)}
 ```
 In detail, the change from $N$ to $N-k$ in $x(\log x-1)/2$ is
 $-k\log N/2+k^2t^2/4+O(k^3t^4)$ by Taylor's formula on $[N/2,N]$. The change in the square root is $-kt/2-k^2t^3/8+O(k^3t^5)$, and that in $a/\sqrt x$ is $ak t^3/2+O(k^2t^5)$. The next two terms change by $O(kt^4)$ by the mean value theorem. Both remainders in (5) are $O(t^4)$ here. Subtracting $k\log r$ gives (6).
@@ -133,14 +133,14 @@ P_k\le\frac1{k!},\qquad
 P_k e^{2h(k)}
 = \frac{\binom Nk}{(1+r^2)^N}\left(\frac{I_{N-k}}{I_N}\right)^2
 \le\frac1{k!}.
-\tag{7}
+\qquad\text{(7)}
 ```
 The first inequality uses $Nr^2\le1$. Also $|h(k)|\le Ck(1+\log N)$ from the ratio bounds and the value of $r$. For any fixed nonnegative integer $j$ the tail $\sum_{k>K}(1+k)^j/k!$ is smaller than every fixed inverse power of $N$. The ratio of successive terms is eventually at most $1/2$, and $(K+1)!\ge ((K+1)/2)^{(K+1)/2}$ for large $K$ by keeping the largest factors. This handles the extra logarithm as well.
 
 On $k\le K$, (6) implies $|h(k)|\le C(1+k)^2 t^2=o(1)$ uniformly. Hence $e^{2h(k)}=1+2h(k)+O((1+k)^4t^4)$ there. After summation the error is $O(t^4)$ by (7), and the omitted tails of all terms are negligible by the preceding bounds. We have $\mathbb E h(D)=O(t^2)$, so
 ```math
 \log\mathbb E e^{2h(D)}=2\mathbb E h(D)+O(t^4).
-\tag{8}
+\qquad\text{(8)}
 ```
 This is where correlations are controlled. In particular no unproved independence of distinct blocks or interchange of the two limits is needed.
 
@@ -163,7 +163,7 @@ N\log(1+r^2)=e^{-t}-\tfrac12t^2e^{-2t}+O(t^4)
 It follows from (4) and (8) that
 ```math
 N^2 z_N=2\log I_N+1-t+t^2-\tfrac78t^3+O(t^4).
-\tag{9}
+\qquad\text{(9)}
 ```
 Using (5), the coefficients after $N(\log N-1)+2\sqrt N$ in this scaled entropy are
 ```math

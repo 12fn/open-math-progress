@@ -9,7 +9,7 @@ A Latin tableau here has each row $i$ a permutation of $`[n_i]=\{1,\ldots,n_i\}`
 If there is no input tableau the inequality is immediate. Otherwise take an input $U$. For every $j\ge 1$,
 
 ```math
-\#\{i:n_i<j\}\le j-1. \tag{1}
+\#\{i:n_i<j\}\le j-1.\qquad\text{(1)}
 ```
 
 Indeed the first entries of these rows in $U$ are distinct elements of $[j-1]$.

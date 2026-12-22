@@ -25,18 +25,18 @@ Write \(T_n\) for the symmetric zero-one transfer on tile paths of length \(n\) 
 
 * For any finite nonnegative symmetric matrix \(A\) of positive spectral radius \(\rho\), there is a nonnegative unit eigenvector \(p\) at \(\rho\). Indeed, take the entrywise absolute value of a real unit eigenvector at an eigenvalue of modulus \(\rho\). Its Rayleigh quotient is at least \(\rho\), hence equal by the spectral theorem, which also puts it in the top eigenspace.
 * For a strictly positive vector \(v\), \(v^t A^k v\) is bounded above by \(\|v\|^2\rho^k\) and below by \(c^2\rho^k\) for some \(c>0\), since \(v\ge cp\) coordinatewise. This proves the exponential rate even for odd powers or reducible matrices. If \(l v\le Av\le u v\), multiplication by \(p^t\) gives \(l\le\rho\le u\). Also \(v^t Av/(v^t v)\le\rho\).
-* For any real matrix \(B\), \(BB^t\) has nonnegative eigenvalues, so \(\rho(BB^t)^j\le\operatorname{tr}((BB^t)^j)\) for every positive integer \(j\).
+* For any real matrix \(B\), \(BB^t\) has nonnegative eigenvalues, so \(\rho(BB^t)^j\le\mathrm{tr}((BB^t)^j)\) for every positive integer \(j\).
 
 In particular \(\rho(T_n)\ge W^{3n}\) and
 \[
- \lim_{n\to\infty}\frac{\log\rho(T_n)}n=3\log W. \tag{1}
+ \lim_{n\to\infty}\frac{\log\rho(T_n)}n=3\log W.\qquad\text{(1)}
 \]
 Here and below transfers of tile paths have positive radius as cycling the three layers gives a compatible path.
 
 ### Boundary conditions and odd lengths
 
-With either free or cyclic paths as transverse states, let \(T\) be the corresponding unweighted transfer. Cycling the layer coordinates of every tile maps a state \(r\) to \(Sr\), and \(r,Sr,S^2r,r\) is a three-step closed walk. For even \(m\), \(\operatorname{tr} T^m\ge \rho(T)^m\) by symmetry. For odd \(m\ge3\), prepend the specified walk at each starting state to get
-\(\operatorname{tr}T^m\ge\operatorname{tr}T^{m-3}\ge\rho(T)^{m-3}\). Together with the upper bound \(\dim(T)\rho(T)^m\), this proves the fixed-width rate with a cyclic long direction.
+With either free or cyclic paths as transverse states, let \(T\) be the corresponding unweighted transfer. Cycling the layer coordinates of every tile maps a state \(r\) to \(Sr\), and \(r,Sr,S^2r,r\) is a three-step closed walk. For even \(m\), \(\mathrm{tr}\, T^m\ge \rho(T)^m\) by symmetry. For odd \(m\ge3\), prepend the specified walk at each starting state to get
+\(\mathrm{tr}\,T^m\ge\mathrm{tr}\,T^{m-3}\ge\rho(T)^{m-3}\). Together with the upper bound \(\dim(T)\rho(T)^m\), this proves the fixed-width rate with a cyclic long direction.
 
 Put \(d(j)=j\) for even \(j\), \(j-3\) for odd \(j\), using lengths at least three for cycles. With just the second direction cyclic, the count is at least \(\rho(T_m)^{d(n)}\ge W^{3m d(n)}\). Letting \(m\) grow shows that the radius of the cyclic transverse transfer of width \(n\) is at least \(W^{3d(n)}\). Closing the first direction too therefore gives at least \(W^{3d(m)d(n)}\) colourings. The free count bounds all these counts above. Taking roots proves both joint and iterated limit claims. This also addresses the parity issue in passing from a trace to a rate.
 
@@ -63,7 +63,7 @@ For \(j\ge2\) let \(A_j\) be \(T_j\) with each allowed entry \(x,y\) multiplied 
 All entries of \(f_n\) are positive. Since \(\|T_n\|_2=\rho(T_n)\), \(M_4(n)\le\rho(T_n)^2 M_3(n)\).
 Taking logs divided by \(n\) and passing to the limit by (1) gives
 \[
-                    W^6\ge \alpha_9/\alpha_7.                 \tag{2}
+                    W^6\ge \alpha_9/\alpha_7.\qquad\text{(2)}
 \]
 Equivalently the log moments are convex in \(k\) by Cauchy–Schwarz applied to \(T_n^k f_n,T_n^{k+2} f_n\). Their forward differences are bounded by their limiting slope \(2\log\rho(T_n)\). This is the route checked in Lean. The use of weights is only in the trial vector for the ordinary unweighted \(T_n\).
 
@@ -100,7 +100,7 @@ Rows of fixed \(u\) have \(n\) tiles each, with no internal edges. The transfer 
 The reverse parity step is \(B_n^t\). For \(R_n=B_n B_n^t\) the count is
 \(\mathbf1^t R_n^{m-1} B_n\mathbf1\), bounded above by \(\|\mathbf1\|\|B_n\mathbf1\|\rho(R_n)^{m-1}\). Fix \(n\), take \(m\)-th roots and let \(m\) tend to infinity. The resulting inequalities are
 \[
-              W^{42n}\le \rho(R_n)^7\le \operatorname{tr}(R_n^7).       \tag{3}
+              W^{42n}\le \rho(R_n)^7\le \mathrm{tr}(R_n^7).\qquad\text{(3)}
 \]
 
 The trace identifies the ends in \(u\) with period 14. Read this same graph in increasing \(v\). Each even \(v\) has seven tiles at \(u=2i\), followed by seven odd tiles at \(u=2i+1\). The latter each touch the two even ones indexed by \(i,i+1\bmod 7\). Thus define
@@ -109,8 +109,8 @@ The trace identifies the ends in \(u\) with period 14. Read this same graph in i
 \]
 In this convention odd words index the rows, even words the columns. Reading from the even end gives first \(D^t\), then \(D\), alternately. Reading from the **odd** end instead gives the scalar identity
 \[
-             \operatorname{tr}(R_n^7)=
-             \mathbf1^t(DD^t)^{n-1}D\mathbf1.                 \tag{4}
+             \mathrm{tr}(R_n^7)=
+             \mathbf1^t(DD^t)^{n-1}D\mathbf1.\qquad\text{(4)}
 \]
 There is no division by rotations, and there are \(2n-1\) transfers. There is no periodic seam in \(v\).
 

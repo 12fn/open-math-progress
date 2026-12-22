@@ -10,7 +10,7 @@ $$
 All angles are modulo $2\pi$. We assume [Miller–Shi A and B, Proposition 2](https://arxiv.org/pdf/1207.1819#page=3). There is a maximum of $Z$ with all physical angles outside $\pi\mathbb Z$, and every maximum agrees with that tuple or its negative. In particular $M>0$, since $M=0$ would make $Z$ constant. Optimizing in $\theta_0$ gives $|P|$, with the unique choice $e^{i\theta_0}=\overline{P(z)}/|P(z)|$ if $P(z)\ne0$. Since $f$ is real, our assumptions are thus equivalent, for $M>0$, to
 $$
  S=\arg\max |P|=\{a,\bar a\},\qquad m:=\min_i|\Im a_i|>0.
- \tag{1}
+\qquad\text{(1)}
 $$
 Use Euclidean chordal distance $d(z,S)=\min_{b\in S}(\sum_i|z_i-b_i|^2)^{1/2}$ and
 $$
@@ -40,7 +40,7 @@ We regroup tensor factors and suppress identities on the other parties. Let $D_f
 $$
  r_f(t)\sim c_f t^{\alpha_f},\qquad
  D_f(t)\asymp_f r_f(t)\quad(t\downarrow0).
- \tag{2}
+\qquad\text{(2)}
 $$
 The comparison constants are independent of the device dimensions. The exponent and $c_f$ are computable for algebraic $f$. For each fixed $n$ the possible exponents form an effectively computable finite set, with semialgebraic level sets. The exponent is $1/2$ exactly for nonsingular full Hessian of $Z$ at the maxima. Otherwise it is at most $1/4$.
 
@@ -75,13 +75,13 @@ Collect all slopes in $(0,1/2]$ from pairs of monomials in $t,r$ of each polynom
 $$
  \exists A,B>0,\ 0<\eta<M\quad \forall\,0<t<\eta\quad
  A t^p\le r_f(t)^q\le B t^p,
- \tag{3}
+\qquad\text{(3)}
 $$
 using the graph formula. This is an effective real closed field test. Exactly one candidate passes since distinct powers cannot be comparable near zero. Elimination in (3) also describes each level set in $f$ and decides its nonemptiness. For algebraic input, use defining polynomials and isolating intervals for the coefficients. The positive limit $c_f$ is specified uniquely by the ordinary first-order limit test applied to $r_f(t)^q/t^p\to c_f^q$. Eliminate and isolate this singleton by real root isolation. Thus $c_f$ is algebraic in this case. The algorithm asserts termination, with no efficiency claim.
 
 ### Curvature test
 
-Near either maximizer let $F(\theta)=|P(e^{i\theta})|$. In local coordinates $(u,\theta)$ with $u=\theta_0+\arg P(e^{i\theta})$ centered at $u=0$, we have $Z=F\cos u$. This is a smooth invertible change there. At a critical point the negative Hessians transform by congruence, and in these coordinates the matrix is $\operatorname{diag}(M,-\nabla^2 F)$. Nonsingularity gives a positive definite physical loss Hessian and hence a local quadratic lower bound by Taylor's theorem. Chords are locally equivalent to angles, the two charts are conjugate, and compactness excludes the rest for small loss. Thus $\alpha_f=1/2$.
+Near either maximizer let $F(\theta)=|P(e^{i\theta})|$. In local coordinates $(u,\theta)$ with $u=\theta_0+\arg P(e^{i\theta})$ centered at $u=0$, we have $Z=F\cos u$. This is a smooth invertible change there. At a critical point the negative Hessians transform by congruence, and in these coordinates the matrix is $\mathrm{diag}(M,-\nabla^2 F)$. Nonsingularity gives a positive definite physical loss Hessian and hence a local quadratic lower bound by Taylor's theorem. Chords are locally equivalent to angles, the two charts are conjugate, and compactness excludes the rest for small loss. Thus $\alpha_f=1/2$.
 
 If the full Hessian is singular, take a unit physical null vector of $-\nabla^2 F$. On the corresponding straight line the loss has zero constant, linear and quadratic terms. The cubic term also vanishes by nonnegativity on both sides. Smoothness gives loss $O(h^4)$ at physical distance comparable to $|h|$, so $\alpha_f\le1/4$. This proves the asserted dichotomy without attributing a physical displacement to the auxiliary phase.
 
@@ -102,7 +102,7 @@ The complementary pair thus has eigenvalues $\pm |P(z^{[u]})|$. This also proves
 For a mixed bit string $u$ (both bits occur), $\{z^{[u]}:z\in T\}$ is compact and misses both $a$ and $\bar a$. A flipped coordinate excludes $a$ and an unflipped one excludes $\bar a$ by (1). Thus
 $$
  \gamma=\min\left\{M,\ M-\max_{z\in T,\ u\ {\rm mixed}} |P(z^{[u]})|\right\}>0.
- \tag{4}
+\qquad\text{(4)}
 $$
 On $g(z)^\perp$ all eigenvalues are at most $M-\gamma$, **uniformly on all blocks**. We need no assertion that $g(z)$ wins its block far from the maximum.
 
@@ -117,14 +117,14 @@ On padded blocks this is a decomposition in the full output space, which is allo
 $$
  \sum_b |c_b|^2\ell_b+\gamma\sum_b\|e_b\|^2\le t,\qquad
  p:=\sum_b |c_b|^2=1-\sum_b\|e_b\|^2.
- \tag{5}
+\qquad\text{(5)}
 $$
 For $t<\gamma/2$ take $\xi=p^{-1/2}\sum_b c_b |b\rangle$. This retains the relative phases and can be entangled across the parties.
 
 For $z\in T$, we have $d(z,S)=\|z-a\|_2$, since $|z_i-\bar a_i|^2-|z_i-a_i|^2=4\Im z_i\Im a_i\ge0$. Section 2 gives a constant $K$ such that on all of $T$,
 $$
  d(z,S)\le r_f(M-|P(z)|)\le K(M-|P(z)|)^{\alpha_f}.
- \tag{6}
+\qquad\text{(6)}
 $$
 For losses away from zero use $r_f\le2\sqrt n$, and at zero use (1). We have, with $L=\sum_s |f(s)|\sqrt{\sum_i s_i}$,
 $$
@@ -144,7 +144,7 @@ $$
 Indeed add weight $1-p$ at zero loss and apply Jensen's inequality to the concave function $x^{2\alpha_f}$, using (5). The very same isometries and junk thus give
 $$
  E(V,\xi)\le CK t^{\alpha_f}+\sqrt{t/\gamma}+t/\gamma.
- \tag{7}
+\qquad\text{(7)}
 $$
 This proves the upper bound and gives exact extraction at zero. The auxiliary dimensions used are finite. For algebraic input even admissible constants in (7) can be obtained by real quantifier elimination, using (4), (6) and (1) with a choice of one of the two signs.
 
@@ -159,7 +159,7 @@ In fact the Hermitian part of $X(1)X(z_i)$ is $(\Re z_i)I$. The first inner prod
 $$
  2 E(V,\xi)\ \ge\ |\Re z_i-\Re b_i|
      =\tfrac12 |z_i-b_i|\,|z_i-\bar b_i|.
- \tag{8}
+\qquad\text{(8)}
 $$
 The identity follows by factoring $2z_i(\Re z_i-\Re b_i)$. Choose the nearer $b$ and take $t$ small enough that $r_f(t)\le m$. Then $|z_i-\bar b_i|\ge2m-|z_i-b_i|\ge m$. Some coordinate has $|z_i-b_i|\ge r_f(t)/\sqrt n$. Taking the infimum and supremum gives
 $$
@@ -171,7 +171,7 @@ Together with (7) and §2 this proves (2). The argument detects changes of physi
 
 Use the [base normalization](base/proof.md), with the first physical party at bit 0. For a sign word $N$ the game coefficients are
 $$
- f_N(s)=\frac1{16}\sum_{u=0}^{15}(-1)^{\operatorname{bit}_u(N)+s\cdot u}.
+ f_N(s)=\frac1{16}\sum_{u=0}^{15}(-1)^{\mathrm{bit}_u(N)+s\cdot u}.
 $$
 Here the bit dot product is read modulo two. We write $P_N$ for the polynomial with these coefficients. For $383$ we prove the stronger statements, for all sufficiently small $t>0$,
 $$
@@ -179,7 +179,7 @@ $$
  r_{383}(t)&=\left[8\left(1-\sqrt{1-\sqrt{(4t-t^2)/3}}\right)\right]^{1/2},\\
  D_{383}(t)&=\tfrac12(4/3)^{1/4}t^{1/4}+O(t^{3/4}).
  \end{aligned}
- \tag{9}
+\qquad\text{(9)}
 $$
 In particular $D_{383}/r_{383}\to1/4$ for Euclidean chords. The proof of (9) is independent of the inherited maximum and rank certificates.
 
@@ -202,7 +202,7 @@ $$
    &=e^{-ih_4}\left(3+\sum_{j<k} e^{i(h_j+h_k)}-e^{4iH}\right)\\
    &=2e^{i(2H-h_4)}(C+\cos 2H-2i\sin 2H).
  \end{aligned}
- \tag{10}
+\qquad\text{(10)}
 $$
 In the second line pair each two-element subset with its complement. With $c=\cos 2H$ this gives
 $$
@@ -214,14 +214,14 @@ Equality at $|P_{383}|=2$ requires $|c|=1$ and $C=3c$. Thus every $e^{ix_k}=c=e^
 Subtract the squared modulus from 4 using (10) to obtain
 $$
  4-|P_{383}|^2=3\sin^4 H+\frac{(3-C)(3+C+2\cos 2H)}4 .
- \tag{11}
+\qquad\text{(11)}
 $$
 In a sufficiently small chart at either maximum the last term is bounded above and below by positive multiples of $\|v\|_2^2$, since $1-\cos x\sim x^2/2$ and the other factor tends to 2 after division by 4. The loss Hessian in physical settings has exactly the one null direction $(1,1,1,-1)$ in the original angles.
 
 On $h_j=h$ for all $j$, (10) reads
 $$
  \rho P_{383}=3\cos h-\cos^3h+i\sin^3h .
- \tag{12}
+\qquad\text{(12)}
 $$
 Keeping the ideal state $g(a)$ fixed gives score $\Re(\rho P_{383})$ and loss
 $(1-\cos h)^2(2+\cos h)$. Optimizing the phase gives loss $2-\sqrt{4-3\sin^4 h}$. Both are $3h^4/4+O(h^6)$. This distinguishes the fixed-phase witness from the physical optimum. The identity holds at both signs.
@@ -245,7 +245,7 @@ $$
 
 For the sharp upper constant use the embedding of §3 with $a=(\rho,\rho,\rho,\rho)$. All settings in $T$ have unique lifts $h_j\in[-\pi/2,\pi/2]$ in (10). Postcompose **only the fourth** local embedding with the unitary
 $$
- U_4(h_4)=\operatorname{diag}(e^{-ih_4/2},e^{ih_4/2})
+ U_4(h_4)=\mathrm{diag}(e^{-ih_4/2},e^{ih_4/2})
 $$
 controlled by its own local label. This step is local even on superpositions of blocks. Write $U$ for this operation in a block. It conjugates both fourth-party settings by multiplying their lower-left entries by $e^{ih_4}$, so the first becomes $X(e^{ih_4})$ and the second becomes $X(\rho)$. The following direct vector comparison accounts for both.
 
@@ -275,7 +275,7 @@ $$
  \|U R(z)g(z)-R(a)g(a)\|
  \le F(u)+B_2\sqrt{\ell-u},\qquad
  F(u)=A u^{1/4}+B_1 u^{3/4}.
- \tag{13}
+\qquad\text{(13)}
 $$
 Choose the small-loss cutoff $\delta>0$ so this holds when $\ell<\delta$ and $F^2$ is concave on $[0,\delta]$. Indeed $(F^2)''=(-A^2+3B_1^2 u)/(4u^{3/2})$ for $u>0$, and $F^2$ extends continuously to zero. For $\ell\ge\delta$ put $u=0$ and increase $B_2$ if necessary to at least $2/\sqrt\delta$. This extends (13) to every block without changing $F$.
 
@@ -306,7 +306,7 @@ The full five-angle Hessian has rank five on this list except for 383, where it 
 
 The generators on sign words are those of [the value proof, §1](base/base/proof.md). By the Walsh formula, translating the sign word's argument by one bit multiplies the game coefficients by the corresponding input sign $(-1)^{s_j}$, multiplying the word by a bit character swaps that site's two inputs, and negation negates every coefficient. There are also site permutations. On the torus, these operations respectively negate a coordinate, invert a coordinate with an overall unit monomial factor on $P$, negate $P$, or permute coordinates. Thus they give isometric changes of the physical problem, preserving $r_f$.
 
-On strategies use the corresponding sign change of one observable, swap the two observables, change the signs of both at one party, or permute parties. These reversible changes preserve the score when changing the game, and preserve all vector errors if applied to the ideal as well. To see that the transformed ideal is a canonical one up to local unitary equivalence, write its pair at each site as $X(b_i),X(d_i)$. Conjugate there by $\operatorname{diag}(1,\bar b_i)$ to obtain $X(1),X(d_i\bar b_i)$. The transformed state remains on the $0^n,1^n$ pair. Attainment of $M>0$ forces those physical settings to maximize the new modulus and the state to lie in the unique positive top line of that pair. Either conjugate choice of maximum gives the same metric by §1. Composing the comparison isometries with these local basis changes and using reversibility proves invariance of $D_f$. This argument concerns only the original orbit symmetries. An enlarged five-slot permutation exchanging a physical and auxiliary slot need not preserve A and B.
+On strategies use the corresponding sign change of one observable, swap the two observables, change the signs of both at one party, or permute parties. These reversible changes preserve the score when changing the game, and preserve all vector errors if applied to the ideal as well. To see that the transformed ideal is a canonical one up to local unitary equivalence, write its pair at each site as $X(b_i),X(d_i)$. Conjugate there by $\mathrm{diag}(1,\bar b_i)$ to obtain $X(1),X(d_i\bar b_i)$. The transformed state remains on the $0^n,1^n$ pair. Attainment of $M>0$ forces those physical settings to maximize the new modulus and the state to lie in the unique positive top line of that pair. Either conjugate choice of maximum gives the same metric by §1. Composing the comparison isometries with these local basis changes and using reversibility proves invariance of $D_f$. This argument concerns only the original orbit symmetries. An enlarged five-slot permutation exchanging a physical and auxiliary slot need not preserve A and B.
 
 ### Arithmetic checks and dependencies
 

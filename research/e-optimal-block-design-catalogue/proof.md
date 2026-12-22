@@ -40,7 +40,7 @@ The two 12-treatment lines describe the same setting. At smaller admissible coun
 
 ## Reduction to a finite graph problem
 
-Let $N$ count occurrences of each treatment in each block, $r_i$ its row sums, and $C=\operatorname{diag}(r_i)-NN^t/k$. Under the additive fixed block model this is the information matrix after eliminating block effects. E maximizes the minimum Rayleigh quotient on $\mathbf1^\perp$, with disconnected designs scoring zero. The row sums of $C$ vanish.
+Let $N$ count occurrences of each treatment in each block, $r_i$ its row sums, and $C=\mathrm{diag}(r_i)-NN^t/k$. Under the additive fixed block model this is the information matrix after eliminating block effects. E maximizes the minimum Rayleigh quotient on $\mathbf1^\perp$, with disconnected designs scoring zero. The row sums of $C$ vanish.
 
 In a binary equireplicate design define $D$ to have diagonal zero and $D_{ij}=(NN^t)_{ij}-\lambda$ off the diagonal. Its row sums are $q$, and
 ```math
@@ -92,7 +92,7 @@ For comparison, `canonical` independently computes a minimal word. Keep ordered 
 
 The checker requires set equality and distinct catalogue words. The stored matrices were made from the graph files as follows, and `check.py --source` repeats this. XML edges are size-two blocks with multiplicity. If the individual note specifies an $m$-complement, the off-diagonal is $m$ minus that multiplicity, otherwise it is the multiplicity. This includes the 1-complements for both signed 14-treatment G1s. Later records outside the E-best portion of a file are unnecessary because the search is independent.
 
-To check equality at the threshold, remove the factor $x-q$ for the constant vector from each characteristic polynomial. At $t=1$ the remainder always has factor $x-1$. For 12 treatments it has factor $(x^2-3)^2$, and after division the monic quotient has all coefficients nonnegative under $x=y+17/10$. Thus it has no root above $`17/10<\sqrt3<26/15`$. The checker uses the exact Faddeev–LeVerrier recurrence. Indeed in $\det(I-zD)=\sum c_j z^j$, logarithmic differentiation using the eigenvalues gives $j c_j=-\sum_{i=1}^j c_{j-i}\operatorname{tr}(D^i)$, with $c_0=1$. The matrices accumulated after adding $c_jI$ are $\sum_{i=0}^j c_{j-i}D^i$. These coefficients in descending order give $\det(xI-D)$. Integer polynomial division and the binomial theorem suffice for the remaining tests. Every survivor therefore has precisely the claimed score and every omitted matrix is worse.
+To check equality at the threshold, remove the factor $x-q$ for the constant vector from each characteristic polynomial. At $t=1$ the remainder always has factor $x-1$. For 12 treatments it has factor $(x^2-3)^2$, and after division the monic quotient has all coefficients nonnegative under $x=y+17/10$. Thus it has no root above $`17/10<\sqrt3<26/15`$. The checker uses the exact Faddeev–LeVerrier recurrence. Indeed in $\det(I-zD)=\sum c_j z^j$, logarithmic differentiation using the eigenvalues gives $j c_j=-\sum_{i=1}^j c_{j-i}\mathrm{tr}(D^i)$, with $c_0=1$. The matrices accumulated after adding $c_jI$ are $\sum_{i=0}^j c_{j-i}D^i$. These coefficients in descending order give $\det(xI-D)$. Integer polynomial division and the binomial theorem suffice for the remaining tests. Every survivor therefore has precisely the claimed score and every omitted matrix is worse.
 
 ## Realizations
 
@@ -110,7 +110,7 @@ These are discovery aids only. The certificate verification neither uses the tra
 For a treatment subset $S$ of size $s$, let $x_h$ count its members in block $h$. For any nonnegative integer $a$,
 ```math
 \sum_{\{i,j\}\subset S}(\lambda+D_{ij})=\sum_h {x_h\choose 2}
-\ \ge\ a r s-b{a+1\choose 2}. \tag{1}
+\ \ge\ a r s-b{a+1\choose 2}.\qquad\text{(1)}
 ```
 This is the subset-counting method of Morgan's Appendix B. Indeed the difference per block from $a x_h-\binom{a+1}2$ is $(x_h-a)(x_h-a-1)/2\ge0$, and $\sum x_h=rs$. This argument allows repeated blocks.
 

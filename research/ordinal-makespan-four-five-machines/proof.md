@@ -19,7 +19,7 @@ This uses the ordinal model of [Liu, Sidney and van Vliet](https://repub.eur.nl/
 Normalize a nonzero input by $`\mathrm{OPT}`$, so it packs in $`m`$ unit bins. The zero input is immediate. Append zeros forever and put $`V=\sum_j p_j\le m`$. Write $`C_i(k)`$ for the number of assignments to machine $`i`$ in ranks 1 through $`k`$, and $`L_i`$ for its load. Then
 ```math
 L_i=\sum_{k\ge1} C_i(k)(p_k-p_{k+1}).
-\tag{1}
+\qquad\text{(1)}
 ```
 Each assigned job contributes its size by telescoping. In any pointwise upper bound on $`C_i(k)`$ we can therefore replace $`k`$ by $`V`$ and $`I_t(k)={\bf1}_{k\ge t}`$ by $`p_t`$, coefficient by coefficient, even for signed coefficients. All differences are nonnegative.
 
@@ -87,7 +87,7 @@ For machine 1 the expression $`k+9I_1+I_{10}+I_{19}+2I_{27}`$ takes values $`10,
 
 **Packing inequality.** We claim
 ```math
-9a+x+y+2z\le48/5. \tag{2}
+9a+x+y+2z\le48/5.\qquad\text{(2)}
 ```
 Suppose otherwise. From $`a+9x+9y+8z\le V\le5`$ and nine times the strict reverse of (2), we get $`80a+10z>407/5`$. Thus $`z>7/50`$ and $`a+z>1`$ using $`a\le1`$. The first job is alone among the first 27 in its bin. Each other bin takes at most seven of jobs 2 through 27. The four counts sum to 26, so their sorted values are either $`7,7,7,5`$ or $`7,7,6,6`$. In particular $`7z\le1`$.
 
@@ -137,7 +137,7 @@ Fill through rank $`k`$ with jobs of size $`1/q`$. The number of slots left equa
 
 For a proposed count $`u\le C_i(k)`$, a lower bound on the machine load is
 ```math
-A+\frac{u-h}{q}+\frac{r(G_i-u)}{qN}.                 \tag{3}
+A+\frac{u-h}{q}+\frac{r(G_i-u)}{qN}.\qquad\text{(3)}
 ```
 Indeed extra head jobs can only raise the load, and the expression is nondecreasing in both the prefix count and the total count. Each cap $`b`$ in the tables follows by substituting $`u=b+1`$, which gives at least $`R`$. Equivalently check the single integer comparison
 ```math

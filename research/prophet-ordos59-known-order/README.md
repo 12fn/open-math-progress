@@ -32,7 +32,7 @@ The list may have any finite length and any independent nonnegative integrable l
 
 ## Evaluating the answer
 
-Put $d(t)=\mathbb E(k-\operatorname{Pois}(t))^+$ and $`F(t)=\Pr(\operatorname{Pois}(t)<k)`$. For $C>1$ start with $v_0=d$ and use
+Put $d(t)=\mathbb E(k-\mathrm{Pois}(t))^+$ and $`F(t)=\Pr(\mathrm{Pois}(t)<k)`$. For $C>1$ start with $v_0=d$ and use
 ```math
 v_m(t)=\int_0^\infty e^{-s}[v_{m-1}(t+s)+F(t+s)-C]^+\,ds .
 ```

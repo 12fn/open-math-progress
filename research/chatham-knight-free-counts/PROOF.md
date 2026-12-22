@@ -128,7 +128,7 @@ For r = 0 put $G=\sum_{j=1}^{b-1}4^j$ and
 $H=\sum_{j=1}^{b-1}(j-1)4^j$, with empty sums zero. Then
 ```math
 P=4^b\left[a+\binom a2 b^2-(a-1)\binom{b-1}2\right]
-+a+1+2aG+(a-1)H.                                      \tag{1}
++a+1+2aG+(a-1)H.\qquad\text{(1)}
 ```
 The geometric sums are $(4^b-4)/3$ and $((3b-7)4^b+16)/9$
 respectively, as follows by taking successive differences.
@@ -194,7 +194,7 @@ With rooks and queens excluded, no occupied site can have unit diagonal neighbou
 both above and below. Thus for $`1<i<m`$
 ```math
 y_i=1\implies x_{i-1}x_{i+1}=0,\qquad
-x_i=1\implies y_{i-1}y_{i+1}=0.                              \tag{2}
+x_i=1\implies y_{i-1}y_{i+1}=0.\qquad\text{(2)}
 ```
 Every occupied internal centre needs a zero of x next to it. Each zero
 can serve at most two centres. If $`D=\{i:x_i=0\}`$ has d members,
@@ -314,7 +314,7 @@ of columns to the next on its right,
 \begin{array}{ll}
 t &\text{stays or moves one step from even to odd},\\
 u &\text{stays or moves one step from odd to even}.
-\end{array}                                                   \tag{3}
+\end{array}\qquad\text{(3)}
 ```
 Keep $0\le t\le u\le a$ in every pair. All free sites stay free.
 

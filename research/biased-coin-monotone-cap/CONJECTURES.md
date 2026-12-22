@@ -10,7 +10,7 @@
 
 ## Discarded routes
 
-* **False.** For $`i<j`$ put $`H_{ij}=E[T_i\operatorname{sgn}(D_{j-1})1_{\{|D_{j-1}|\ge K\}}]`$, reflect symmetrically and use unit diagonal. Positivity for every threshold would prove the proposed bound by weighting with increments of $`b_k`$. A small floating-point search at length 30 found no failure, but the single-jump counterexample has $`(1+M)I-C_n=M H`$, disproving positivity.
+* **False.** For $`i<j`$ put $`H_{ij}=E[T_i\mathrm{sgn}(D_{j-1})1_{\{|D_{j-1}|\ge K\}}]`$, reflect symmetrically and use unit diagonal. Positivity for every threshold would prove the proposed bound by weighting with increments of $`b_k`$. A small floating-point search at length 30 found no failure, but the single-jump counterexample has $`(1+M)I-C_n=M H`$, disproving positivity.
 * **False.** Full covariance matrices cannot be ordered strictly by the positive semidefinite order as the probabilities increase. The difference has zero trace, and $`C_{12}=-(2p_1-1)`$ can change. Even monotonicity of the largest eigenvalue under coordinatewise increases fails. Raising every level of the §A profile to its maximum gives the constant coin with $`p=101/200`$, whose maximum is exactly 1.01 and so strictly smaller.
 
 ## Open questions

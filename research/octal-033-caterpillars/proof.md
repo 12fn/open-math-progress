@@ -23,7 +23,7 @@ Attaching leaves to a path gives a tree with every vertex at distance at most on
 Use [§§2.1 and 2.3, especially Definition 5](https://arxiv.org/pdf/1612.05772#page=4). Both nonzero digits equal $`1+2`$. From a connected graph one removes a singleton or the endpoints of an edge, leaving the induced graph on the remaining vertices either empty or connected. Play is normal. Write $`G(S)`$ for the value on the subset $`S`$ with all its induced edges. The empty position has value zero. For nonempty connected $`S`$, let $`D(S)`$ contain exactly those legal deletions. Then
 
 ```math
-G(S)=\operatorname{mex}\{G(S\setminus d): d\in D(S)\}.
+G(S)=\mathrm{mex}\,\{G(S\setminus d): d\in D(S)\}.
 ```
 
 Here mex is the least missing nonnegative integer. This equation has a unique solution by induction on cardinality.

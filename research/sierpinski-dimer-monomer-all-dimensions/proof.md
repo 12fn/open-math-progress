@@ -28,13 +28,13 @@ Every positive-stage row is positive and strictly log-concave.
 We use the dimension-free induction in the [base proof](base/proof.md), reviewed in §8 below. Its precise hypotheses on $b_k=v_1(k)$ are
 $$
  b_k>0,\qquad b_k b_{k+2}< b_{k+1}^2,\qquad
- (N-1)b_1 b_{N-1}\le N b_0 b_N . \tag{1}
+ (N-1)b_1 b_{N-1}\le N b_0 b_N .\qquad\text{(1)}
 $$
 Throughout, a condition on consecutive entries applies whenever all indices are between $0$ and $N$. Positivity follows by putting the labels on a directed cycle and matching each required outer corner to the junction with its successor. These junctions are distinct.
 
 The new estimate, proved below for $N\ge20$, is
 $$
- 0<1-\frac{b_k b_{k+2}}{b_{k+1}^2}<\frac{1}{N^2}. \tag{2}
+ 0<1-\frac{b_k b_{k+2}}{b_{k+1}^2}<\frac{1}{N^2}.\qquad\text{(2)}
 $$
 In terms of $r_k=b_{k+1}/b_k$ it gives $0<r_k-r_{k+1}<r_0/N^2$. Summing $N-1$ times gives $r_{N-1}>(1-1/N)r_0$, proving (1). Section 7 verifies (1) for $3\le N\le19$ by exact counting and also (2) for $7\le N\le19$.
 
@@ -44,7 +44,7 @@ The main issue is the first gluing. The input clique has zero counts at odd indi
 
 For independent standard normals $X_i$ and a set $T$ of size $k$,
 $$
- b_k=\mathbb E\left[\prod_{i<j}(1+X_i+X_j)\prod_{i\in T}X_i\right]. \tag{3}
+ b_k=\mathbb E\left[\prod_{i<j}(1+X_i+X_j)\prod_{i\in T}X_i\right].\qquad\text{(3)}
 $$
 Indeed a junction can be unused or covered by either incident clique. Expanding selects one such option at each junction. The normal moment of degree $s$ is the number of perfect pairings of $s$ labelled items, by integration by parts with initial values $1,0$. This pairs the selected junctions and any required outer corner within each clique. Pairings in distinct cliques combine uniquely.
 
@@ -92,7 +92,7 @@ $$
 In particular
 $$
  b_k=C_* Z,\qquad \frac{b_{k+1}}{b_k}=r+\lambda H_1/Z,\qquad
- \frac{b_{k+2}}{b_k}=r^2+2r\lambda H_1/Z+\lambda^2 H_2/Z . \tag{4}
+ \frac{b_{k+2}}{b_k}=r^2+2r\lambda H_1/Z+\lambda^2 H_2/Z .\qquad\text{(4)}
 $$
 
 ## 3. The main integrals
@@ -111,7 +111,7 @@ The common junction between the distinguished indices gives the following three 
 $$
  \mathbb E W(C^2-E^2),\qquad
  \mathbb E W(CA-EB),\qquad
- \mathbb E W(A^2-B^2). \tag{5}
+ \mathbb E W(A^2-B^2).\qquad\text{(5)}
 $$
 We will bound the errors in (5) against $Z,H_1,H_2$ by $\eta_0,\eta_1,\eta_2$, respectively.
 
@@ -128,7 +128,7 @@ $$
 $$
 where the product includes the exponentials. Since $1-z^2\le(1-z)e^z\le1$ for $|z|\le1$, we get $0\le W\le1$ and
 $$
- w=\mathbb E W\ \ge\ \exp(-(V+J^2)/2)-V^2/2=:w_0^2>0. \tag{6}
+ w=\mathbb E W\ \ge\ \exp(-(V+J^2)/2)-V^2/2=:w_0^2>0.\qquad\text{(6)}
 $$
 Indeed we lose at most $\sum_{i<j}s_i s_j$ in the product, and apply Jensen's inequality to $e^{-S^2/2}$ as a function of $S^2$, using $\mathbb E S^2\le V+J^2$.
 
@@ -216,7 +216,7 @@ $$
  &+ 2X_* I(L_1)+X_*^2 m J_-(L_1)\\
  &+\tfrac12\big(2 I(L_2)+Y_* m J_-(L_2)\big)^2,\qquad
  \eta_j=R^j\eta\quad(j=0,1,2).
-\end{aligned} \tag{7}
+\end{aligned}\qquad\text{(7)}
 $$
 
 To see this, sum the following three contributions in absolute value.
@@ -236,7 +236,7 @@ Every unselected distinguished site costs at most $Y_*$. Thus before the powers 
 
 In these bounds undo the normalization of $j$ tests by multiplying by $\rho^j R^j$. The first line is for up to two such tests and requires care with the cap. In fact, for the all-plus correction one needs
 $$
- S_-\ \ge\ \rho^4\int p\max(0,-x) . \tag{8}
+ S_-\ \ge\ \rho^4\int p\max(0,-x) .\qquad\text{(8)}
 $$
 This covers both $\rho^j$ and $m_*/m\le\rho^2$. For the other two lines one selected minus contributes a factor at most $\rho^{-7}$ and two contribute a factor at most $\rho^{-14}$. These more than cover $\rho^j$ and up to two factors $\rho^2$ from site choices. This proves (7) with (8).
 
@@ -257,7 +257,7 @@ $$
 $$
 The computation in §6 proves $c_0,b_0'<1$, $Z_0>0$, $1-R_0 T_0/n_0>0$, and
 $$
- \mathcal M>1/6,\qquad \mathcal G<19/20. \tag{9}
+ \mathcal M>1/6,\qquad \mathcal G<19/20.\qquad\text{(9)}
 $$
 
 From (5) and (7) we have $Z/w\ge Z_0$, $H_2/w\le-\mathcal M$, and $|\theta|\le T_0$ for $\theta=H_1/Z$, by Cauchy–Schwarz. For a sharp upper bound use the exact combination
@@ -336,7 +336,7 @@ $$
 $$
 Here $\mathcal L\ge0$ and $|\delta|a<0.13$. When $x<0$ we have $1/a<1+2H'$ and hence $\rho^4\le (H')^4$. On the grid $x<0$ is impossible if $a\le1/50$. Thus the grid sum for `small` with its upper tail allowance encloses the right side of (8) from above, using $\rho=1$ wherever this grid integrand can be nonzero. The first pass accumulates $g$ times $1,h,hu,u^2$, the correction to $R_g$, $p$ times $hu, |x|^j, |x|^ju^2$, the small negative part, and $q_b$ times $1,x_-$. These tail integrands are bounded in absolute value by
 $$
- 10^4 (H')^4 \exp(-(H')^2/2+1.13 H'). \tag{10}
+ 10^4 (H')^4 \exp(-(H')^2/2+1.13 H').\qquad\text{(10)}
 $$
 For the small part use $\max(0,-x)\le a$ on the allowed domain. The first pass establishes $\ell>1/2,\ |\bar h|<1,\ m\Delta/2\le1$. This also gives (10) for the second pass. Indeed $|Ft|\le4(H'+1)H'$, $f_+\le2(H'+1)$, $f_-\le 100(1+H')$, and $L_1,L_2\le e$. The remaining factors have absolute value at most one, apart from the densities and the $x_-$ already bounded. These estimates hold for the true integrals independently of cell overestimation.
 
@@ -386,14 +386,14 @@ Sum over the subsets, using multiplicity $\binom gu$ when $u$ of a group of $g$ 
 
 For completeness we recall the argument from the [refereed base proof](base/proof.md), including its allocation lemma. At a gluing, allocate each unordered pair as a ball which may go to either endpoint or be skipped. Write $x_i$ for the number allocated to $i$. A matching restricts to a matching in each copy and the allocation records which copy, if any, covers each junction. Conversely these data give a matching by union because no junction is used twice. Hence for a row $v$ and its successor $v'$,
 $$
- v'(|T|)=\sum_{\text{allocations}}\prod_i v(x_i+{\bf1}_{i\in T}). \tag{11}
+ v'(|T|)=\sum_{\text{allocations}}\prod_i v(x_i+{\bf1}_{i\in T}).\qquad\text{(11)}
 $$
 
 ### Allocation comparison
 
 For any sublist $B$ of balls allow also forbidden destinations, keeping the skip option. Write $Z_B(F)=\sum F(x)$ over allocations, $S_iF(x)=F(x+e_i)$. For positive product weights $F(x)=\prod_i w_i(x_i)$ with nonincreasing successive ratios $r_i(k)=w_i(k+1)/w_i(k)$,
 $$
- Z_B(S_j S_i F)Z_B(F)\le Z_B(S_i F)Z_B(S_j F) . \tag{12}
+ Z_B(S_j S_i F)Z_B(F)\le Z_B(S_i F)Z_B(S_j F) .\qquad\text{(12)}
 $$
 This includes $i=j$.
 

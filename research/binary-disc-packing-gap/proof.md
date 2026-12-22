@@ -102,7 +102,7 @@ For $`3\le n\le10`$ with positive loss, except $`(2,2,1)`$, the checker verifies
 
 Write $`D=-D_*>0`$. There is just one all-small wedge. Both wedges immediately beside it are mixed, since neither can be all-small and each shares a small neighbour with it. Write $`g_1,g_2`$ for the two shared gaps, $`b=2r`$, and $`v_0`$ for the decrease in the all-small wedge. We claim
 ```math
-\min(v_0,D)\le K(g_1+g_2).                                      \tag{1}
+\min(v_0,D)\le K(g_1+g_2).\qquad\text{(1)}
 ```
 Indeed the two incident lengths are $`b+g_1,b+g_2`$, and the opposite side is at least $`b`$. For fixed sum of incident lengths their product is least when one gap vanishes. By the cosine rule, writing the cosine as the squared sum of incident lengths less the squared opposite length, all divided by twice the product, then subtracting one, gives
 $`\cos\theta\le (b+g_1+g_2)/(2b)`$.
@@ -128,7 +128,7 @@ Here the last inequality uses $`\sum v\ge D`$. This proves nonnegativity around 
 The finite assertion needed is
 ```math
 E-E_0\ \ge\ \sum_{\text{small corners}}J+
-\sum_{\text{edges}}\text{edge potential}.          \tag{2}
+\sum_{\text{edges}}\text{edge potential}.\qquad\text{(2)}
 ```
 Here is the reduction to the checks, including the formulas used by the replay.
 
@@ -140,11 +140,11 @@ The support centre's signed distance $`D_i`$ satisfies
 ```math
 2T D_i=a\left[
 b^2+c^2-a^2+y^2+z^2-2x^2+2s(l-2x)
-+(l+2s)\frac{(y-z)(b^2-c^2)}{a^2}\right].                     \tag{3}
++(l+2s)\frac{(y-z)(b^2-c^2)}{a^2}\right].\qquad\text{(3)}
 ```
 Indeed place $`j,k`$ at $`(0,0),(a,0)`$ and $`i`$ above, at abscissa $`(a^2+c^2-b^2)/(2a)`$ and height $`T/(2a)`$. The support abscissa is $`(a^2+(y-z)(l+2s))/(2a)`$. Subtract the squared distance equations to $`i,j`$ to obtain (3). Moreover
 ```math
-4D_i^2\le (l+2r)^2-a^2,                                         \tag{4}
+4D_i^2\le (l+2r)^2-a^2,\qquad\text{(4)}
 ```
 since reflecting one endpoint in the parallel to the edge through the support centre and applying the triangle inequality gives $`\sqrt{a^2+4D_i^2}\le l+2s`$.
 

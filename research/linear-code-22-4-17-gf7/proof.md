@@ -28,7 +28,7 @@ D_t=(U_t,V_t)=(1,t)\quad(t\in F),\qquad D_\infty=(0,1).
 $$
 The other 20 points have unique representatives $(D_t,h)$ with $h\in H_t\subset F$. The group sizes $p_t=|H_t|$ sum to 20 and are at most three, by the lines through $O$. On lines missing $O$ the remaining condition is precisely
 $$
-\#\{t:A U_t+B V_t\in H_t\}\le4\qquad(A,B\in F). \tag{1}
+\#\{t:A U_t+B V_t\in H_t\}\le4\qquad(A,B\in F).\qquad\text{(1)}
 $$
 
 **Direction normalization.** The deficits $3-p_t$ sum to four, so at least four groups are full. The invertible two-by-two matrices acting on the first two coordinates permute directions, with renormalization of the point representatives understood. In each orbit take the lexicographically greatest size vector among those with both end groups full. This is possible since two distinct directions are independent. The checker's `shapes` constructs all eight-tuples with entries 0 through 3 and sum 20 by base-four expansion. For an unprocessed tuple it applies every two-by-two matrix with entries 0 through 6 and nonzero determinant modulo seven, removes the resulting orbit, and takes the indicated maximum. The action is a group action, so all removed tuples reach the same maximum. This accounts also for the two inequivalent placements with four groups of size two.
@@ -76,7 +76,7 @@ It remains to consider the bijections $Y_t\to X_t$ with those three assignments 
    $$
 2. For $s=1,\ldots,6$ and $A,B\in F$, at most five of the 20 columns may satisfy
    $$
-   x=A U_t+B V_t+s y. \tag{2}
+   x=A U_t+B V_t+s y.\qquad\text{(2)}
    $$
    These are planes missing both $P$ and $Q$. Each matched point contributes one hit to each of seven parameter pairs per slope. Multiple hits from the same group must all be counted.
 

@@ -22,7 +22,7 @@ with respective conditional probabilities $`w,q`$. Success means reaching at lea
 **Theorem 1.** Bold play maximizes success probability at every initial fortune, among all strategies including measurable randomized history-dependent strategies, if and only if
 
 ```math
- \boxed{\displaystyle b\ge r\quad\text{or}\quad q^2 B_w(d)\ge w(2w-1).} \tag{T}
+ \boxed{\displaystyle b\ge r\quad\text{or}\quad q^2 B_w(d)\ge w(2w-1).}\qquad\text{(T)}
 ```
 
 If both alternatives fail, changing just the first stake can improve on bold play.
@@ -35,7 +35,7 @@ Conditioning gives $`B(0)=0`$, $`B(x)=1`$ for $`x\ge1`$, and
 
 ```math
  B(bz)=wB(z)\quad(0\le z\le1),\qquad
- B(b+rbz)=w+qB(z)\quad(0\le z<t). \tag{1}
+ B(b+rbz)=w+qB(z)\quad(0\le z<t).\qquad\text{(1)}
 ```
 
 The formulas coincide at $`b`$. The bold children below one are $`\min(f/b,1)`$ and $`\max((f-b)/(rb),0)`$, both nondecreasing. Iterating from the goal indicator gives monotonicity of every finite-horizon bold probability, hence of its limit. A single continuing branch of mass at most $`w`$ remains at each application of (1). Thus the truncation error after $`n`$ steps is at most $`w^n`$, and the bounded solution with the stated boundary values is unique. These facts apply also at zero inflation with $`t=1`$.
@@ -45,7 +45,7 @@ $`(f+((1+r)w-1)s)/(1+\alpha)\le f/(1+\alpha)`$.
 Freeze the fortune at absorption. Expectations after the first step can only decrease, and dominate the probability of hitting by the given step. Take increasing limits. In particular
 
 ```math
- (1+\alpha)B(x)\le x\quad(0\le x<1). \tag{2}
+ (1+\alpha)B(x)\le x\quad(0\le x<1).\qquad\text{(2)}
 ```
 
 For ordered children $`0\le y\le x`$ the parent and stake are
@@ -57,7 +57,7 @@ For ordered children $`0\le y\le x`$ the parent and stake are
 They are feasible whenever $`f<1`$. Global optimality is equivalent to
 
 ```math
- wB(x)+qB(y)\le B(f). \tag{3}
+ wB(x)+qB(y)\le B(f).\qquad\text{(3)}
 ```
 
 A reverse strict inequality gives the promised improvement. Conversely (3) bounds the conditional expected next bold value by the current one. Iteration and passage from finite hit probabilities to eventual success prove optimality. If $`x\ge1`$, a bold win also hits and the bold loss leaves at least as much as $`y`$. It suffices to consider $`x<1`$.
@@ -76,7 +76,7 @@ In the mixed case write $`x=b+rb u,y=bv`$, where $`0\le u<t,0\le v<1`$, and set 
  wq\begin{cases}
  B(u)+B(v)-B(S), & S<t,\\
  B(u)+B(v)-1-B(S-t), & S\ge t.
- \end{cases} \tag{4}
+ \end{cases}\qquad\text{(4)}
 ```
 
 Indeed $`f=b(b+rb S)=b+rb\,b(S-t)`$, and in the second case $`0\le S-t<1`$, $`b(S-t)<t`$ by feasibility. If all mixed excesses are nonpositive, then $`E\le wE`$, giving (3).
@@ -88,7 +88,7 @@ Let $`A,C,D`$ denote the suprema of zero and the respective bounded expressions
  A:& B(x)+B(y)-B(x+y),\qquad x,y\ge0,\ x+y<1,\\
  C:& wB(rz)-qB(z),\qquad 0\le z<1,\\
  D:& B(x)+B(y)-1-B(x+y-1),\qquad 0\le x,y<1,\ x+y\ge1.
-\end{array} \tag{5}
+\end{array}\qquad\text{(5)}
 ```
 
 Thus $`A=D=0`$ suffices for (3), using $`S-t\ge S-1`$ for $`S\ge1`$ and $`B(S)\le1`$ for $`t\le S<1`$.
@@ -108,7 +108,7 @@ which is (T). The two scalings just described, in reverse order starting from $`
 **Lemma 2 (fair odds).** With $`L=\max(1,b/r)`$, for $`0\le x<1`$,
 
 ```math
- x-\alpha L\le(1+\alpha)P(x)\le x. \tag{6}
+ x-\alpha L\le(1+\alpha)P(x)\le x.\qquad\text{(6)}
 ```
 
 In particular the loss term is at most $`\alpha`$ when $`b\le r`$, and at most $`\alpha/r`$ everywhere.
@@ -153,7 +153,7 @@ where $`q\ge Q`$ and (2) were used. Multiply by $`w^2`$ and apply (1). $`\square
 Take the **zero-inflation** bold probability $`H`$ for payout $`r`$ and win probability $`w`$. Its split is at $`p`$. The zero-inflation theorem of Dubins and Savage applies since $`w\le p`$, the stake can range up to the entire fortune and there is no deadline. By its one-step consequence,
 
 ```math
- H(pX+QY)\ge w H(X)+q H(Y)\qquad(0\le Y\le X\le1). \tag{7}
+ H(pX+QY)\ge w H(X)+q H(Y)\qquad(0\le Y\le X\le1).\qquad\text{(7)}
 ```
 
 Indeed these are precisely the children of the stake $`p(X-Y)`$ in that game, with the trivial endpoint $`X=Y=1`$ included. Also $`H`$ is nondecreasing by §2.
@@ -162,7 +162,7 @@ Two consequences are useful.
 **Composition.** The identities $`H(pv)=wH(v)`$ and $`H(p+Qv)=w+qH(v)`$ hold on the entire closed unit interval, including $`v=1`$. Substituting these identities into (1) for $`P`$ shows that $`H\circ P`$ satisfies (1) for $`B`$, including the boundary values. Uniqueness gives
 
 ```math
- B=H\circ P. \tag{8}
+ B=H\circ P.\qquad\text{(8)}
 ```
 
 Hence any one-step inequality for $`P`$ transfers to $`B`$ by applying $`H`$, then (7) at $`X=P(x),Y=P(y)`$.
@@ -170,7 +170,7 @@ Hence any one-step inequality for $`P`$ transfers to $`B`$ by applying $`H`$, th
 **Overflow.** For $`u,v\in[0,1]`$ with $`u+v\ge1`$,
 
 ```math
- H(u)+H(v)\le 1+H(u+v-1). \tag{9}
+ H(u)+H(v)\le 1+H(u+v-1).\qquad\text{(9)}
 ```
 
 To see this use (7) with $`X=p+Qu,Y=pv`$. Its parent is $`p+Qp(u+v-1)`$. Expand the three occurrences of $`H`$ and cancel $`wq`$. If $`D=0`$ holds for $`P`$, it therefore holds for $`B`$. Indeed for $`x+y\ge1`$, if $`P(x)+P(y)\le1`$, use $`H(P(x))+H(P(y))\le P(x)+P(y)`$ by (2) at zero inflation and the goal value. Otherwise apply (9) and use $`P(x)+P(y)-1\le P(x+y-1)`$ and monotonicity.
@@ -197,7 +197,7 @@ We record the three cases for $`A`$ explicitly. For $`x\ge y\ge0`$ and $`x+y<1`$
 3. Otherwise $`x,y<b\le x+y`$. Put $`X=x/b,Y=y/b,z=(X+Y-1)/r\in[0,t)`$. The defect is
 
 ```math
- w[B(X)+B(Y)-1]-qB(z). \tag{10}
+ w[B(X)+B(Y)-1]-qB(z).\qquad\text{(10)}
 ```
 
 **Case I, $`b\ge r`$.** We first prove optimality at $`w=p`$. For $`z<b`$ the dilation defect in (5) is bounded by $`pC`$ by scaling, and for $`z\ge b`$ it is nonpositive by Lemma 3 since $`rz<b`$. Thus $`C=0`$. In (10), (6) with $`rL\le1`$ gives
@@ -272,7 +272,7 @@ Write $`V(f)`$ for the supremal eventual hit probability, $`G(f)=V(f)-B(f)`$, an
 ```math
  w^{2m+1}q\,\Delta\le G_*\le
  \frac{(1+\alpha)wq}{\alpha b^2(2w-1)}\,\Delta.
- \tag{11}
+\qquad\text{(11)}
 ```
 
 The upper bound times $`f`$ bounds $`G(f)`$ below the goal. In particular for fixed $`r,\alpha`$ the supremal gain has order $`w-w_c`$ as $`w\downarrow w_c`$ from above. The lower bound in (11) can be realized or exceeded by changing only the first bet.

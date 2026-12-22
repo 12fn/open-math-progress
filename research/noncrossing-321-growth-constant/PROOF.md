@@ -119,7 +119,7 @@ For $`0\le t\le1`$, set $`y=z/(1-t/2)`$. The C row satisfies
 ```math
  C_h(t):=\sum_{d\ge0}C_{hd}t^d
  =z2^h\sum_{b\ge h} z^b\sum_{j\ge1} w_{bj}y^j
- \ \le\ z(2z/X)^h W(X,y). \tag{1}
+ \ \le\ z(2z/X)^h W(X,y).\qquad\text{(1)}
 ```
 
 This sums the gap series and uses $`z^b\le X^b(z/X)^h`$ for $`X\ge z`$ where $`W`$ converges. Use $`X=0.35`$ at $`t=1`$, and $`X=0.41`$ at $`t=4/5`$. In both cases $`2z<X`$ and $`X/(1-y)+y/(1-X)<1`$ even at $`z=0.155`$, by substitution. Thus all row sums are finite and uniformly bounded.
@@ -148,7 +148,7 @@ then $`P(z)\ge L`$. To see this, restrict $`T_*`$ further to positive indices to
 \delta\left(\frac{4z}{1-2z}+z(2z/0.35)^N W(0.35,2z)\right)\\
 &+\frac{2z}{1-z} e_{N-1}+\frac z{1-z}\sum_{d<N}(2z)^{N-d} e_d\\
 &+20z(2z/0.41)^N W(0.41,5z/3). 
-\end{aligned}\tag{2}
+\end{aligned}\qquad\text{(2)}
 ```
 
 The first line bounds the constant part by row sums and (1). A can reach below $`N`$ only from $`N`$ to $`N-1`$, with weight $`2z/(1-z)`$. The B bound uses $`h\ge N>d`$. Finally weight the C columns by $`20(4/5)^d`$ and use (1). Both geometric powers in (1) decrease with $`h`$.

@@ -20,7 +20,7 @@ Empty coordinates give the singleton empty vector in both sets. With independent
  (X_2-m)/\sqrt m &\ \Rightarrow\ Z_0 && (q=1),\\
  (X_k-qm/2)/\sqrt m &\ \Rightarrow\
  L_q:= Z_1+\min_{y\in Y_q}\sum_{r\in R}y_r Z_r && (q>1).
- \end{aligned}\quad} \tag{1}
+ \end{aligned}\quad}\qquad\text{(1)}
 \]
 Here \(L_1=Z_0\). These limits are Gaussian **exactly for \(k=2,3,4\)**. All positive absolute moments and all nonnegative integer moments converge as well.
 
@@ -42,14 +42,14 @@ Indeed, partition the \(n\) labeled edges of \(C\) into blocks. In each block st
 \]
 the type law on these multiplicities is
 \[
- \Pr(C_j=a_j\ \forall j)=a(n)^{-1}\prod_j\frac{w_j^{a_j}}{a_j!}. \tag{2}
+ \Pr(C_j=a_j\ \forall j)=a(n)^{-1}\prod_j\frac{w_j^{a_j}}{a_j!}.\qquad\text{(2)}
 \]
 This is the Ewens law with parameter \(1/2\) in cycle counts. The distribution of \(H=c(C,U)\) has generating function
 \[
  \mathbb E u^H
  =\frac{[x^n]\exp(\sum_{j\ge1}u w_j x^j)}{a(n)}
  =\frac{[x^n](1-x)^{-u/2}}{a(n)}
- =\prod_{i=0}^{n-1}\frac{2i+u}{2i+1}. \tag{3}
+ =\prod_{i=0}^{n-1}\frac{2i+u}{2i+1}.\qquad\text{(3)}
 \]
 In particular \(H\) has the law of a sum of independent Bernoulli variables with probabilities \(1/(2i+1)\). For each fixed integer \(d\ge1\),
 \(\mathbb E H^d=O_d((1+\log n)^d)\), by expanding into falling factorials, whose expectations of order \(j\) are at most \((\sum_i 1/(2i+1))^j\).
@@ -58,7 +58,7 @@ Put \(p_h=\Pr(H=h)\). By Stirling's formula \(a(n)\sim 1/\sqrt{\pi n}\) and
 \[
  p_1=\frac{1}{2n a(n)}\sim\frac{\sqrt\pi}{2\sqrt n},\qquad
  \frac{p_h}{p_1}=[u^{h-1}]\prod_{i=1}^{n-1}(1+u/(2i))
- \sim\frac{(\tfrac12\log n)^{h-1}}{(h-1)!}. \tag{4}
+ \sim\frac{(\tfrac12\log n)^{h-1}}{(h-1)!}.\qquad\text{(4)}
 \]
 For the second equivalence, write \(d=h-1\) and \(S=\sum_{i=1}^{n-1}1/(2i)=\tfrac12\log n+O(1)\). In \(S^d\) the distinct-index terms give \(d!\) times that coefficient. For \(d\ge2\) the others contribute at most \(\binom d2 S^{d-2}\sum_i(2i)^{-2}\). For \(d=0,1\) there are no repeated indices.
 
@@ -72,7 +72,7 @@ It commutes with relabeling by the entire symmetric group on the extremities. Wr
 \[
  |\mathbb E_h F(p(B,A))-\mathbb E_U F(p(B,U))|
  \ \le\ \epsilon_{n,h}\,(\mathbb E_U F(p(B,U))^2)^{1/2},\qquad
- \epsilon_{n,h}=\sqrt{\frac{(p_1^{-1}-1)(p_h^{-1}-1)}{\binom n2}}. \tag{5}
+ \epsilon_{n,h}=\sqrt{\frac{(p_1^{-1}-1)(p_h^{-1}-1)}{\binom n2}}.\qquad\text{(5)}
 \]
 Here \(n\ge2\). In particular total variation between type laws is at most \(\epsilon_{n,h}/2=O_h(n^{-1/2}(\log n)^{-(h-1)/2})\), by testing the sign of the probability difference and using (4).
 
@@ -112,7 +112,7 @@ Let \(b_r\) count parts of \(p(B,A)\) congruent to \(r\bmod q\) for \(0\le r<q\)
 \[
  W_n=\big((b_r-m)/\sqrt m\big)_{0\le r<q}
  \ \Rightarrow\ (Z_r)_{0\le r<q},\qquad
- \mathbb E\|W_n\|^d=O_{q,h,d}(1)\quad(d\ge1\text{ fixed}). \tag{6}
+ \mathbb E\|W_n\|^d=O_{q,h,d}(1)\quad(d\ge1\text{ fixed}).\qquad\text{(6)}
 \]
 The bound is for \(n\to\infty\), with the dependence on \(h\) omitted under unrestricted sampling.
 
@@ -121,7 +121,7 @@ The bound is for \(n\to\infty\), with the dependence on \(h\) omitted under unre
 Use (2) with \(C=B\). Write \(x^{\underline d}=x(x-1)\cdots(x-d+1)\) and \(x^{\underline0}=1\). Given any ordered list of lengths \(j_1,\ldots,j_d\) with multiplicities \(\ell_j\) and sum \(s\), the expected number of ordered selections of distinct cycles of those lengths is
 \[
  \mathbb E_U\prod_j C_j^{\underline{\ell_j}}
- =\frac{a(n-s)}{a(n)}\prod_{i=1}^d w_{j_i}, \tag{7}
+ =\frac{a(n-s)}{a(n)}\prod_{i=1}^d w_{j_i},\qquad\text{(7)}
 \]
 where \(a(l)=0\) for \(l<0\). Cancel the falling factorials against the denominators in (2) and sum over the residual multiplicities of weight \(n-s\).
 
@@ -141,7 +141,7 @@ For fixed \(d\) and \(s\le dJ\), uniformly for large \(n\),
 Indeed \(dJ\le n/2\) eventually and the log of the product lies between zero and \(O(s/n)\). Sum (7) over all ordered lengths for \(d_r\) slots of residue \(r\) up to \(J\), with \(\sum d_r=d\). This gives
 \[
  \mathbb E_U\prod_r S_r^{\underline{d_r}}
- =(1+O_d(e^{-t}))\prod_r\lambda_r^{d_r}. \tag{8}
+ =(1+O_d(e^{-t}))\prod_r\lambda_r^{d_r}.\qquad\text{(8)}
 \]
 The product on the right is the joint factorial moment of independent Poisson variables \(V_r\) with means \(\lambda_r\), by cancellation of factorials in the Poisson mass functions. After centering each coordinate by \(m\) and dividing by \(\sqrt m\), every fixed mixed ordinary moment differs between \(S\) and \(V\) by \(o(1)\). Indeed, for degree \(d\), the binomial expansion followed by the power-to-falling-factorial expansion uses only orders up to \(d\). An order \(j\) error before scaling is bounded by \(O_{q,d}(e^{-t}(1+\log n)^d)\), since the coefficient has degree at most \(d-j\) in \(m\). This vanishes even before scaling.
 
@@ -171,7 +171,7 @@ For fixed \(h\), (5) transfers weak convergence, since total variation cannot in
 Call a nonempty group of occurrences of parts of \(p(B,A)\) good if its sum is \(1\bmod q\). Let \(s\) be the maximum number of disjoint good groups, with uncovered occurrences allowed. The [multi-break duality](https://www.sciencedirect.com/science/article/pii/S0304397508000352) in the present conventions is
 \[
  d_k=\left\lceil\frac{n-s}{q}\right\rceil,\qquad
- 0\le s-X_k\le q-1. \tag{9}
+ 0\le s-X_k\le q-1.\qquad\text{(9)}
 \]
 We supply the [base argument](base/proof.md) for clarity about moves and rounding.
 
@@ -183,7 +183,7 @@ For \(q=1\), \(s=b_0\), proving (1) in that case by (6). Suppose \(q>1\). Zero r
 \[
  s=b_1+f(b),\qquad
  f(b)=\max\left\{\sum_{g\in\mathcal G}x_g:
-     x_g\in\mathbb Z_{\ge0},\quad\sum_g x_g g\le b\right\}. \tag{10}
+     x_g\in\mathbb Z_{\ge0},\quad\sum_g x_g g\le b\right\}.\qquad\text{(10)}
 \]
 Conversely, any such packing can use distinct occurrences since these are precisely the supply constraints.
 
@@ -192,13 +192,13 @@ Conversely, any such packing can use distinct occurrences since these are precis
 For \(q>1\) let \(\bar r=1-r\bmod q\), an involution preserving \(R\). Each pair \((r,\bar r)\) on \(R\) is minimal good, including repeats. Thus every \(y\in D_q\) satisfies \(y_r+y_{\bar r}\ge1\). Summing gives \(2\sum_r y_r\ge q-2\). The constant vector \(y^0_r=1/2\) is feasible since every group has length at least two. Equality holds in the sum exactly when every pair constraint is tight. Therefore
 \[
  Y_q=\{y\in D_q:y_r+y_{\bar r}=1\ (r\in R)\}\subseteq [0,1]^R,
- \qquad \mathbf1\cdot y=(q-2)/2\quad(y\in Y_q). \tag{11}
+ \qquad \mathbf1\cdot y=(q-2)/2\quad(y\in Y_q).\qquad\text{(11)}
 \]
 This is a nonempty compact polytope.
 
 **Claim.** Every \(z\in D_q\) dominates some \(y\in Y_q\) coordinatewise. Moreover, extending \(y\) by \(y_0=0,y_1=1\), membership in \(Y_q\) is equivalent to nonnegativity, the pair equalities in (11), and
 \[
- y_{a+b}\le y_a+y_b\qquad(a,b\in\mathbb Z/q\mathbb Z). \tag{12}
+ y_{a+b}\le y_a+y_b\qquad(a,b\in\mathbb Z/q\mathbb Z).\qquad\text{(12)}
 \]
 
 For the first assertion choose a minimizer of \(\sum y_r\) on the nonempty compact set \(D_q\cap[0,z]\). It is coordinatewise minimal in \(D_q\), since any further decrease with no increases would remain in the box and strictly lower the sum. Any element of \(Y_q\) is also coordinatewise minimal there. We show that any such minimal \(y\) has the required properties.
@@ -209,13 +209,13 @@ If a pair has cost \(K=y_r+y_{\bar r}>1\), choose its order so \(y_r>0\). Every 
 
 Let \(F(b)\) be the optimum in (10) with nonnegative real variables and allow any real supply \(b\ge0\) here. Its feasible region is nonempty and compact, since \(\sum_g x_g\le\sum_r b_r/2\). Finite-dimensional linear programming duality and the claim imply, for every \(b\ge0\),
 \[
- F(b)=\min_{y\in D_q}b\cdot y=\min_{y\in Y_q}b\cdot y. \tag{13}
+ F(b)=\min_{y\in D_q}b\cdot y=\min_{y\in Y_q}b\cdot y.\qquad\text{(13)}
 \]
 Indeed for any dual feasible \(z\), the claim gives \(y\in Y_q\) with \(b\cdot y\le b\cdot z\), and \(Y_q\subseteq D_q\). For \(q=2\) both sides are zero by convention.
 
 For integer supply, \(0\le F(b)-f(b)\le q-2\). To see this, take a real optimum with fewest positive entries. Its positive columns \(g\) are linearly independent. Otherwise a dependence supported there permits perturbations of both signs preserving the used supply. The objective must be constant in this direction by optimality. Moving until the first positive variable vanishes then contradicts the choice of optimum. Thus there are at most \(|R|=q-2\) positive entries. Rounding them down preserves feasibility because all columns are nonnegative and loses at most \(q-2\). Combining with (9) gives the uniform estimate
 \[
- 0\le b_1+\min_{y\in Y_q}b\cdot y-X_k\le 2q-3. \tag{14}
+ 0\le b_1+\min_{y\in Y_q}b\cdot y-X_k\le 2q-3.\qquad\text{(14)}
 \]
 No restriction to supplies near the equal-supply ray is needed.
 
@@ -225,7 +225,7 @@ By (11), substituting \(b_r=m+\sqrt m\,W_{n,r}\) in (14) gives
 \[
  \frac{X_k-qm/2}{\sqrt m}
  = W_{n,1}+\min_{y\in Y_q}\sum_{r\in R}y_r W_{n,r}+\delta_n,
- \qquad -\frac{2q-3}{\sqrt m}\le\delta_n\le0 . \tag{15}
+ \qquad -\frac{2q-3}{\sqrt m}\le\delta_n\le0 .\qquad\text{(15)}
 \]
 The function of \(W_n\) here is 1-Lipschitz in the sum norm, since all coefficient vectors belong to the unit cube and the difference of two minima is bounded in absolute value by the largest absolute difference at a common price. It vanishes at zero. Equation (6), continuous mapping and Slutsky's theorem give (1). For all \(q\), (6) and the linear growth bound give bounded moments of arbitrarily high order of the normalized statistic. Uniform integrability (bound the tail of a power by a higher power divided by a growing threshold) gives the stated moment convergence.
 
@@ -265,7 +265,7 @@ Here is a refinement of the conditioning step. It also explains the scale in the
 \(\chi^2(\nu_h,\nu)=\mathbb E_\nu[(d\nu_h/d\nu-1)^2]\). For **every fixed \(h\ge1\)**,
 \[
  \|\nu_h-\nu\|_{\rm TV}\sim\frac{e^{-1/2}}{4n},\qquad
- \chi^2(\nu_h,\nu)\sim\frac{1}{8n^2}. \tag{16}
+ \chi^2(\nu_h,\nu)\sim\frac{1}{8n^2}.\qquad\text{(16)}
 \]
 We show that the first-order difference comes entirely from shared edges of \(B,A\). Throughout the appendix take \(n\ge4\).
 
@@ -312,14 +312,14 @@ Let \(K\) be orthogonal projection onto \(E\). It commutes with relabeling becau
  P_1P_h=\Pi+\lambda_1\lambda_h K+R_1R_h,\qquad
  \|R_1R_h\|_F^2
  \le\frac{(p_1^{-1}-1)(p_h^{-1}-1)}{\binom n4}
- =O_h(n^{-3}). \tag{17}
+ =O_h(n^{-3}).\qquad\text{(17)}
 \]
 Indeed \(\|R_i\|_F^2\le p_i^{-1}-1\) by orthogonality of the blocks. A nonzero eigenvalue of maximum absolute value for \(R_1\) has multiplicity at least \(\binom n4\) by the preceding bound. Apply the same column estimate as in §2.
 
 Write \(C_1=|A\cap B|\), and under the uniform law let
 \[
  u=\mathbb E C_1=\frac{n}{2n-1},\qquad
- v=\operatorname{Var}(C_1)
+ v=\mathrm{Var}(C_1)
  =u+\frac{n(n-1)}{(2n-1)(2n-3)}-u^2\longrightarrow\frac12 .
 \]
 The second factorial moment counts ordered pairs of prescribed edges. The function \(A\mapsto N K(B,A)\) belongs to \(E\) by symmetry of \(K\), and is invariant under the stabilizer of \(B\). Averaging its edge-indicator expansion over this stabilizer gives equal coefficients on each of the two edge orbits, those in \(B\) and those outside. Since \(\sum_e f_e=0\) and \(\sum_{e\in B}f_e=C_1-u\), it is a multiple of \(C_1-u\). Pairing with \(C_1-u\) in uniform measure gives \(n-u\), because projection preserves this function and its value at \(B\) is \(n-u\). Hence the multiple is \((n-u)/v\).
@@ -329,7 +329,7 @@ The stabilizer of \(B\) is transitive on matchings of a given type by color-pres
  \frac{d\nu_h}{d\nu}-1
  =\beta_{n,h}(C_1-u)+\rho,\qquad
  \beta_{n,h}=\lambda_1\lambda_h\frac{n-u}{v}\sim\frac{1}{2n},\qquad
- \mathbb E_\nu\rho^2=\|R_1R_h\|_F^2. \tag{18}
+ \mathbb E_\nu\rho^2=\|R_1R_h\|_F^2.\qquad\text{(18)}
 \]
 The last equality uses the common squared row norm of \(R_1R_h\) as in §2. This remainder is orthogonal to \(C_1-u\) since \(R_h\) kills \(E\). Thus \(\chi^2=\beta_{n,h}^2v+O_h(n^{-3})\), proving the second part of (16).
 

@@ -15,13 +15,13 @@ Their display for a positive integer $m$ is
 &\le z_{SG_d}\\
 &\le \frac{2}{(d+1)^{m+1}}\ln[f_d(m)]
 +\frac{1}{(d+1)^m}\ln[1+\zeta_d^2(m)].
-\end{aligned}\tag{7.1}
+\end{aligned}\qquad\text{(7.1)}
 ```
 
 For a positive integer $n$ the definitions are
 ```math
 \alpha_d(n)=\frac{g_d(n)}{f_d(n)},\qquad
-\zeta_d(n)=\frac{t_d(n)}{s_d(n)}.\tag{7.2}
+\zeta_d(n)=\frac{t_d(n)}{s_d(n)}.\qquad\text{(7.2)}
 ```
 
 The [journal version, *Filomat* 27 (2013), p. 36](https://www.pmf.ni.ac.rs/filomat-content/2013/27-1/F27-1-4.pdf#page=14) prints these as (42)–(43). We use the all-occupied count for $t_d$, as specified by the formula and description, which has a stray subscript 4 in the prose. As in the paper's boundary recursions, $g_d$ specifies one particular occupied corner with every other corner empty. In particular $g_d(1)=f_{d-1}(1)$ under this convention, with the paper’s formal $f_0(1)=1$. All logs are natural.
@@ -48,7 +48,7 @@ Here $R_i$ gives precisely the occupied corners of copy $i$. After fixing $S,T$,
 
 Call a positive weight $w$ log-supermodular if
 ```math
-w(S)w(U)\le w(S\cap U)w(S\cup U). \tag{1}
+w(S)w(U)\le w(S\cap U)w(S\cup U).\qquad\text{(1)}
 ```
 We prove this property starting at stage one.
 
@@ -63,7 +63,7 @@ In particular all entries are positive. Set $r_n=I_{n+1}/I_n$. Then $r_0=1$ and 
 
 We claim
 ```math
-n+r_n\le r_n^2\le n+1+r_n. \tag{2}
+n+r_n\le r_n^2\le n+1+r_n.\qquad\text{(2)}
 ```
 This holds at zero. Write $r=r_n$. Since
 ```math
@@ -91,7 +91,7 @@ Positivity and monotonicity under inclusion are preserved as well, by the produc
 
 Let $w=w_m$, $\alpha=g/f$, $\zeta=t/s$ at a positive stage. For $i\notin S$, use (1) first on $`S,\{i\}`$ and then on $`S\cup\{i\},A\setminus\{i\}`$. Division by positive entries gives
 ```math
-0<\alpha\le \frac{w(S\cup\{i\})}{w(S)}\le \zeta\le 1. \tag{3}
+0<\alpha\le \frac{w(S\cup\{i\})}{w(S)}\le \zeta\le 1.\qquad\text{(3)}
 ```
 The last inequality follows from decrease under inclusion. When $S$ is changed to $`S\cup\{i\}`$ in $Gw$, only the factor for copy $i$ changes for each fixed $T$. Applying (3) to that factor and summing gives the same two ratio bounds for $Gw$ with the **old** endpoints. In particular $\alpha_{m+1}\ge\alpha_m$ and $\zeta_{m+1}\le\zeta_m$, where the subscript here denotes stage at fixed $d$.
 

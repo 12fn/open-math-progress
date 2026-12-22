@@ -44,7 +44,7 @@ At degrees below 72, larger indices have no effect. Multiply the difference of t
 
 For each row, `cleared a i` uses the eight exponents
 ```math
-H+\operatorname{reverse}(r_i+a\,r(Z)).
+H+\mathrm{reverse}(r_i+a\,r(Z)).
 ```
 They are nonnegative throughout the indicated range. `single` includes $c_{a,i}$ and the shift $80-(-C'_1+6a)$. Thus `comparison.poly` is the cleared polynomial difference against $2(X^3-X^{31})A(X)$. This transcription can be compared directly with the rows in Section 3. `check.py` independently checks nonnegativity, the size bound, and the original Laurent comparison without packing.
 

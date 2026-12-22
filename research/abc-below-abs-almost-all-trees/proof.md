@@ -11,7 +11,7 @@ Both radicals are in $`[0,1]`$. These are the ABC and ABS summands respectively.
 
 **Theorem 1.** In each model there are constants $`\mu<0,\ v>0`$ such that
 ```math
-E\Theta=n\mu+O(1),\quad \operatorname{Var}\Theta=nv+O(1),\qquad
+E\Theta=n\mu+O(1),\quad \mathrm{Var}\,\Theta=nv+O(1),\qquad
 \sup_x\left|\Pr\left\{\frac{\Theta-n\mu}{\sqrt{nv}}\le x\right\}-\Phi_{\rm N}(x)\right|
 =O(n^{-1/2}),
 ```
@@ -51,12 +51,12 @@ The free series is $`G(x,Y,s)`$ where
 ```math
 G=x+\sum_i x[z^i]E_i(z)-\tfrac12\sum_{i,j}e^{sw(i,j)}y_i y_j
 +\tfrac12{\bf1}_{\rm U}\sum_i e^{sw(i,i)}Y_i(x^2,2s).
-\tag{1}
+\qquad\text{(1)}
 ```
 Indeed the first two terms count a distinguished vertex. Add trees with a distinguished unoriented edge and subtract those with a distinguished directed edge. Cutting gives two planted halves, with the diagonal correction for unordered equal halves in U. The identity follows equivariantly by subdividing all edges. The resulting vertices represent vertices and edges, the incidences represent directed edges, and every vertex other than the canonical center (an original vertex or edge midpoint) corresponds to the first incidence towards it. This preserves the score and works on orbits too. Importantly
 ```math
 G_{y_j}=\sum_i e^{sw(i,j)}(F_i-y_i).
-\tag{2}
+\qquad\text{(2)}
 ```
 
 ### Unmarked singularity
@@ -71,7 +71,7 @@ By Pringsheim's theorem and the implicit function theorem,
 ```math
 \tau=\phi(\rho,\tau),\qquad 1=\phi_t(\rho,\tau),\qquad
 \phi_x,\phi_{tt}>0\quad\text{there}.
-\tag{3}
+\qquad\text{(3)}
 ```
 Inside the positive interval $`\phi_t(x,P(x))<1`$ by differentiation. At other points of the boundary $`|P(x)|<\tau`$ by strict triangle inequality, since all sizes occur. Consequently $`|\phi_t(x,P(x))|<1`$, by domination and the strictly increasing derivative at positive $`t`$. At $`s=0,\ F_y`$ is the rank-one map $`v S`$, $`v_i=\partial_t F_i`$, $`S v=\phi_t`$. Thus $`I-F_y`$ is invertible everywhere on the closed disk except at $`\rho`$ (inside use domination). The boundary values of $`Y`$ exist continuously in norm by absolute convergence.
 
@@ -101,7 +101,7 @@ By singularity transfer ([Flajolet–Sedgewick, *Analytic Combinatorics*, VI.1, 
 ```math
 [x^n]G(x,Y,s)=C(s)n^{-5/2}\rho(s)^{-n}(1+O(n^{-1})),
 \qquad C(s)=g_3(s)/\Gamma(-3/2).
-\tag{4}
+\qquad\text{(4)}
 ```
 Indeed even powers are polynomials, the cubic term uses the binomial expansion, and the remainder costs $`O(n^{-7/2})`$ in the scaled coordinate. Uniformity also follows directly on the transfer contour from a circle of radius $`1/n`$ about 1 and two outward rays at angles between $`\alpha`$ and $`\pi/2`$, where the integral bound uses $`\int_0^\eta r^{5/2}e^{-cnr}\,dr`$, with the remaining arc exponentially small. $`C(0)>0`$.
 
@@ -111,7 +111,7 @@ Dividing (4) by its value at zero gives
 ```math
 \log E e^{sX_w}=n L(s)+J(s)+O(n^{-1}),\quad
 L=\log(\rho/\rho(s)),\quad J=\log(C(s)/C(0)).
-\tag{5}
+\qquad\text{(5)}
 ```
 Take local logarithms through zero. The error is analytic and zero at zero, hence $`O(|s|/n)`$ on a smaller disk by Cauchy estimates, and its fixed derivatives at zero are $`O(n^{-1})`$. Thus the slopes are $`\mu_w=L'(0),\,v_w=L''(0)\ge0`$ (nonnegativity refers only to variance). For each fixed $`\epsilon>0`$, Markov's inequality at small fixed $`s>0`$ with $`L(s)-s\mu_w<s\epsilon/2`$ gives an exponentially small upper tail at $`n(\mu_w+\epsilon)`$. Use $`-w`$ for the other tail. This is the concentration theorem used here.
 
@@ -123,7 +123,7 @@ For small fixed $`\delta`$, the cubic error is bounded by $`t^2/4`$, the linear 
 
 **Nondegeneracy test.** Suppose two planted shapes of the same order and same root degree have different scores. Fix arbitrarily small real $`\theta\ne0`$ so their phases differ. At $`s=i\theta`$ the series converge absolutely on $`|x|\le\rho`$. Everywhere on $`|x|=\rho`$,
 $`\sum_j|Y_j(x,i\theta)|<\tau`$ by strict cancellation in that degree, as the size phases are identical. In the derivative matrix the entry in row $`i`$, column $`j`$ is
-$`x e^{i\theta w(i,j)}[z^{i-2}]E_i(z)`$ (zero for row 1). Its modulus is at most the unmarked entry at $`\rho`$, and row 3 gains at least $`\rho(\tau-\sum_j |Y_j|)>0`$ in **every** column. The unmarked column sums equal 1. Hence the $`\ell^1`$ operator norm is strictly below 1. The implicit function theorem extends the solution across the entire circle, by uniqueness and continuity from inside, so (1) has radius strictly larger than $`\rho`$ there. By (4) at zero and Cauchy's estimate, $`E e^{i\theta X_w}\to0`$. If $`v_w=0`$, variances are bounded by (5) and the modulus is at least $`1-\theta^2\operatorname{Var}(X_w)/2`$ by centering and taking real parts. This contradicts decay for sufficiently small $`\theta`$.
+$`x e^{i\theta w(i,j)}[z^{i-2}]E_i(z)`$ (zero for row 1). Its modulus is at most the unmarked entry at $`\rho`$, and row 3 gains at least $`\rho(\tau-\sum_j |Y_j|)>0`$ in **every** column. The unmarked column sums equal 1. Hence the $`\ell^1`$ operator norm is strictly below 1. The implicit function theorem extends the solution across the entire circle, by uniqueness and continuity from inside, so (1) has radius strictly larger than $`\rho`$ there. By (4) at zero and Cauchy's estimate, $`E e^{i\theta X_w}\to0`$. If $`v_w=0`$, variances are bounded by (5) and the modulus is at least $`1-\theta^2\mathrm{Var}(X_w)/2`$ by centering and taking real parts. This contradicts decay for sufficiently small $`\theta`$.
 
 For $`f`$ take a four-vertex planted chain rooted at an end and a planted unary root over a fork with two leaves. Both root degrees are 2, and
 $`2 f(2,2)+f(1,2)<f(2,3)+2f(1,3)`$ by the radical check in §6.
@@ -146,11 +146,11 @@ The two roles of the endpoints are ordered here. Differentiating the child expon
 \begin{split}
 (1-C_1)B_w(x)&=H_w(x)+\sum_{h\in\mathcal H,\ h\ge2} C_h(x)B_w(x^h),\\
 (1-C_1)D(x)&=P(x)+\sum_{h\in\mathcal H,\ h\ge2} C_h(x)D(x^h).
-\end{split} \tag{6}
+\end{split}\qquad\text{(6)}
 ```
 Here $`C_1=\phi_t(x,P(x))`$. Define $`N_w,Q`$ as the respective right sides at $`\rho`$. These are finite by the exponential decay in the auxiliary $`z`$ coordinate, $`|B_w|\le W D`$ at positive subcritical points, and $`D(\rho^h)=O(\rho^h)`$. At criticality differentiate the vector equation for $`V(\rho(s),\tau(s),s)`$ and sum. The critical identity $`S F_y=S`$ cancels the unknown vector derivative. The partial derivative $`S F_s=N_w`$ includes derivatives of the higher powers only in addition to the incident edges, and $`\rho S F_x=Q`$. Thus
 ```math
-\mu_w=-\rho'(0)/\rho=N_w/Q. \tag{7}
+\mu_w=-\rho'(0)/\rho=N_w/Q.\qquad\text{(7)}
 ```
 For $`w\equiv1`$, $`X_w=n-1`$, so $`N_1=Q`$.
 
@@ -201,7 +201,7 @@ No numerical tail guess for large degrees is needed. This finishes Theorem 1. Th
 
 ## 7. The logarithmic rate without a cap
 
-For U use $`h(T)=1`$, for L use $`h(T)=1/|\operatorname{Aut}(T)|`$, always summing over shapes. Define
+For U use $`h(T)=1`$, for L use $`h(T)=1/|\mathrm{Aut}(T)|`$, always summing over shapes. Define
 ```math
 Z_m(t)=\sum_{|T|=m}h(T)e^{t\Theta(T)},\quad
 p_m(t)=m^{-1}\log Z_m(t),\quad
@@ -272,7 +272,7 @@ Here are strict brackets for $`10^5 c_{ir}`$ from the checker.
 Write $`x,y,z`$ for the counts with $`r=2,3,4`$. There are $`2+y+2z`$ ends by the degree sum. Nonnegative score requires
 ```math
 2558x+3755y+10772z+4000p<32982.
-\tag{8}
+\qquad\text{(8)}
 ```
 In particular there are only boundedly many branching vertices. The number of variable lengths (positive numbers of inserted degree-two vertices) is at most
 ```math

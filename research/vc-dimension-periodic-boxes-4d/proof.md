@@ -2,7 +2,7 @@
 
 **Theorem.** There is a set of 16 points in $\mathbb T^4$ shattered by axis-parallel periodic boxes. In particular
 ```math
-\operatorname{VC}(\mathcal B_{\rm per}^{4})\ge 16.
+\mathrm{VC}(\mathcal B_{\rm per}^{4})\ge 16.
 ```
 
 We use [Gillibert, Lachmann and Müllner, §2.1](https://arxiv.org/pdf/2004.13861#page=3). Represent the circle $\mathbb T$ by $[0,1)$ with endpoints of the unit interval identified. A closed arc from $a$ to $b$ for $`0<a,b<1`$, $a\ne b$, contains $x$ if and only if

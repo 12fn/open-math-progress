@@ -15,7 +15,7 @@ There are no edges between different rows. We need a bijection to $`\{1,\dots,N\
 As in Theorem 5.1 of Diefenderfer and coauthors, label $`c_i`$ by i. For each row r choose a permutation $`x=(x_1,\dots,x_m)`$ of 1, …, m, and label $`v_{r,i}`$ by $`mr+x_i`$. Row r then uses exactly the labels mr + 1, …, mr + m. So all labels from 1 to N are used once, and the spine is fine because it carries consecutive numbers. What is left to check for row r is
 
 ```math
-\gcd(i,\,mr+x_i)=1\quad(1\le i\le m),\qquad \gcd(mr+x_i,\,mr+x_{i+1})=1\quad(1\le i<m). \tag{1}
+\gcd(i,\,mr+x_i)=1\quad(1\le i\le m),\qquad \gcd(mr+x_i,\,mr+x_{i+1})=1\quad(1\le i<m).\qquad\text{(1)}
 ```
 
 ## 2. Only small primes matter

@@ -39,12 +39,12 @@ Contract c by a nonzero functional killing the chosen ray. The resulting matrix 
 
 After deleting M, U has rank $`R-k+e_A`$. Its space of relations is exactly the kernel of restriction on $`\ker U`$, of dimension $`r-R-e_A`$. Likewise for V. The remaining diagonal is invertible, so rank of the product is at least the sum of these two ranks minus $`r-k`$, by bounding the dimension lost in the kernel of the left map. Therefore
 ```math
-k\ge q+e_A+e_B.                 \tag{1}
+k\ge q+e_A+e_B.\qquad\text{(1)}
 ```
 
 In the chosen ray at c, each check specifies a correct parity on its own half. Let $`d_A,d_B`$ be the dimensions spanned by the **wrong** parity projections of the M columns on A,B respectively. Then
 ```math
-d_A\le e_B,\qquad d_B\le e_A.    \tag{2}
+d_A\le e_B,\qquad d_B\le e_A.\qquad\text{(2)}
 ```
 Indeed contract c by the coordinate functional selecting the chosen ray, then project A onto wrong parity. The result is zero. Hence the rows of the projected A matrix weighted by that functional's local values belong to $`\ker V`$ (view rows as coefficient vectors). On M the weights are all nonzero. Swap A,B for the other inequality.
 
@@ -55,7 +55,7 @@ Consequences used below follow for *every* such cut with this same ray group.
 
 In particular two conflicting sides with wrong dimensions d and d' for this group satisfy
 ```math
-d+d'\ge(q-t)/2,\qquad t=k-q,    \tag{3}
+d+d'\ge(q-t)/2,\qquad t=k-q,\qquad\text{(3)}
 ```
 by disjointness at a conflicting position. Two sides paired to one another satisfy $`d+d'\le t`$.
 
@@ -63,7 +63,7 @@ by disjointness at a conflicting position. Two sides paired to one another satis
 
 A site with all three axes available and h of them admitting conflicting pairs gives
 ```math
-r\ge6q+2h,\qquad 7r\ge9R+2h              \tag{4}
+r\ge6q+2h,\qquad 7r\ge9R+2h\qquad\text{(4)}
 ```
 when $`q>0`$, by counting the six disjoint ray groups. If $`q\le0`$ the target lower bounds already hold for the sizes considered. With fewer axes, sum $`2q`$ or $`2(q+1)`$ only for the available axes.
 
@@ -117,7 +117,7 @@ Indeed each positive contribution to $`\sum y_i(y_{i+1}-y_{i+2})`$ starts a patt
 Across all sites there are at least $`2N(q+\lceil aq\rceil)`$ X occurrences and at least $`2N(q+\lceil bq\rceil)`$ Z occurrences. Adding these and L, bounding the sum by Nr and taking an integer ceiling after division by N gives, when $`q>0`$,
 ```math
 r\ \ge\ 4q+2\lceil aq\rceil+2\lceil bq\rceil+\lceil16q/7\rceil
-\ \ge\ D_m q.                                             \tag{5}
+\ \ge\ D_m q.\qquad\text{(5)}
 ```
 Rearrange to get the claimed family bound. If $`q\le0`$ the rational bound is immediate. For nine sites, $`r\le21`$ gives $`q\ge3`$ and the right side of the integer bound is at least 23. This proves $`r\ge22`$.
 
@@ -147,7 +147,7 @@ If two different unhit axes occur at a site, the two local factors there are eig
 
 For each of 39, 41, 45, vertex 0 is a leaf, adjacent to vertex 1, 4, 6 respectively. A Hadamard on the leaf makes the state, up to a nonzero scalar,
 ```math
-|00\rangle A + |11\rangle B.             \tag{6}
+|00\rangle A + |11\rangle B.\qquad\text{(6)}
 ```
 The two displayed sites are the leaf and its neighbor. This follows by summing the two leaf signs. The remaining sites are listed in increasing order. A is their induced graph state and B differs by local Z factors on the remaining neighbors of the second displayed vertex.
 
@@ -165,7 +165,7 @@ Take a nonzero functional on P killing those mixed columns. On the 00 slice of (
 
 Partition the mixed core products into nonempty blocks whose spans form a direct sum, splitting further until no block can be partitioned into two nonempty parts with disjoint spans. Denote a block size by s. Its core columns are dependent, since the off-diagonal cancellation already holds separately in each block, with the functional above giving a relation with all coefficients nonzero. So the core span has dimension at most $`s-1`$.
 
-The following dimension fact is the qubit case of [Lovitz and Petrov, Theorem 4](https://arxiv.org/pdf/2103.15633#page=5). We give a direct proof. In an indecomposable block in this sense, if d sites have varying local rays, its span has dimension at least $`d+1`$. More generally each newly added varying site raises the span dimension by at least one, starting from dimension one on the empty set. For proof, at any intermediate subset of sites its columns still cannot split as a direct sum. Such a splitting would persist on tensoring each column with its remaining factors. At the next varying site choose a coordinate system so each factor is proportional to $`(1,z_j)`$, possible by avoiding finitely many rays. Disregard individual nonzero column scalars. If W is the previous row space in $`\mathbb C^s`$, the new one is $`W+W\operatorname{diag}(z_j)`$. If there were no increase, W would be invariant under this diagonal and hence under all its spectral projectors, which are polynomials in the diagonal by interpolation. Then W splits across the distinct values of $`z_j`$. Its dimension would be the sum of the ranks of the corresponding column groups, giving a forbidden direct sum. This proves the dimension assertion. In particular $`d\le s-2`$.
+The following dimension fact is the qubit case of [Lovitz and Petrov, Theorem 4](https://arxiv.org/pdf/2103.15633#page=5). We give a direct proof. In an indecomposable block in this sense, if d sites have varying local rays, its span has dimension at least $`d+1`$. More generally each newly added varying site raises the span dimension by at least one, starting from dimension one on the empty set. For proof, at any intermediate subset of sites its columns still cannot split as a direct sum. Such a splitting would persist on tensoring each column with its remaining factors. At the next varying site choose a coordinate system so each factor is proportional to $`(1,z_j)`$, possible by avoiding finitely many rays. Disregard individual nonzero column scalars. If W is the previous row space in $`\mathbb C^s`$, the new one is $`W+W\mathrm{diag}(z_j)`$. If there were no increase, W would be invariant under this diagonal and hence under all its spectral projectors, which are polynomials in the diagonal by interpolation. Then W splits across the distinct values of $`z_j`$. Its dimension would be the sum of the ranks of the corresponding column groups, giving a forbidden direct sum. This proves the dimension assertion. In particular $`d\le s-2`$.
 
 Each block alone represents a sum supported on 00 and 11. For $`s\le3`$, at most one core factor varies, so each of the two diagonal slices costs at most one product. For $`s=4`$, at most two vary, and each costs at most two by matrix rank. A dependent block has $`s\ge2`$. Consequently in all these cases the block could be replaced with at most s aligned terms, contradicting the two minimizations. All blocks have size at least five. Since $`c\le7`$ there is exactly one, with $`5\le c\le7`$.
 

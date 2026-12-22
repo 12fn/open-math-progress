@@ -29,7 +29,7 @@ All offsets within a stage are taken in an interval shorter than $`q-1`$. Thus a
 
 A switch at a given boundary in a group permutes the continuations of the nodes there. We space boundaries using disjoint intervals of $`2k`$ letters each, cutting between the halves. For any left and right offsets $`i,j`$ in the interval with $`j-i\le k`$, it suffices that
 ```math
-z\mapsto (H_i(z),H_j(Pz))                     \tag{1}
+z\mapsto (H_i(z),H_j(Pz))\qquad\text{(1)}
 ```
 be bijective on $`F^2`$ for the permutation $`P`$ used at that boundary. Indeed, this reproduces the list of ordered pairs crossing there. The cutting rule at the start of §1 of [proof-every-distance.md](proof-every-distance.md) gives this, as no such pair crosses two cuts. We may omit nodes on which the permutation is the identity, subtracting identical contributions on both sides of (1).
 

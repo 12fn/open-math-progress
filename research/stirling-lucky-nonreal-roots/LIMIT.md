@@ -27,7 +27,7 @@ For $`x\in[0,1]`$ let $`S_i(h,x)`$ mean that all the first $`h`$ partial sums in
 
 ```math
 \left\|\sum_{i=1}^n |I_i-Y_i|\right\|_2=O(n^{1/3}\log n).
-\tag{1}
+\qquad\text{(1)}
 ```
 
 ## 2. Controlling the comparison

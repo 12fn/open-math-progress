@@ -37,7 +37,7 @@ gives \(z/\|z\|\) up to phase, by the change-of-basis determinant.
 For \(z_{12}\ne0\) the only simplicity tests needed are
 \[
  z_{12}z_{uv}-z_{1u}z_{2v}+z_{1v}z_{2u}=0\qquad(3\le u<v\le m).
- \tag{1}
+\qquad\text{(1)}
 \]
 Indeed take \(a=(1,0,(-z_{2u}/z_{12})_{u\ge3})\),
 \(b=(0,z_{12},(z_{1u})_{u\ge3})\) and expand. These formulas also
@@ -122,7 +122,7 @@ Rescale the construction using
  t=(3-s)/2,\qquad c=(s-1)/2=t/s=1-t .
 \]
 Let \(\omega=\exp(2\pi i/3)\) and let \(T\) be the exterior square of
-\(\operatorname{diag}(1,1,\omega,\omega,\omega^2)\). The coordinate
+\(\mathrm{diag}(1,1,\omega,\omega,\omega^2)\). The coordinate
 spaces on which \(T\) acts by \(\omega^a\) are
 \[
  \begin{array}{c|l}
@@ -143,7 +143,7 @@ projections onto these spaces. They must satisfy (1) and have nonzero
 0&t&c&\delta_{jk}-1/3+t/3\\
 1&1&0&\delta_{jk}-1/3+2t/3\\
 2&1&0&\delta_{jk}-1/3 .
-\end{array} \tag{2}
+\end{array}\qquad\text{(2)}
 \]
 The constant parts here separate a tetrahedral set of four centres
 from the three-point simplex within each group.
@@ -167,7 +167,7 @@ leading \(n_a\)-by-\(n_a\) submatrix of each (2), where
 \((n_0,n_1,n_2)=(3,4,3)\), and impose
 \[
  \sum_{j=1}^3 Z_{j0}=sZ_{00},\qquad \sum_{j=1}^3 Z_{j2}=0 .
- \tag{3}
+\qquad\text{(3)}
 \]
 These recover all omitted entries. In fact for \(a=0,2\), set
 \(b_a=s,0\) respectively. In the prescribed matrix the sum of

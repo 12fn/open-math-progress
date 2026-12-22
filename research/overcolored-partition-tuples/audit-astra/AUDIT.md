@@ -14,7 +14,7 @@ With $f_d=(q^d;q^d)_\infty=\prod_{j\ge1}(1-q^{dj})$, [the paper's equation (1.2)
 
 $$
 \bar B^k_{r,s}(q):=\sum_{n=0}^\infty\bar b^k_{r,s}(n)q^n
-=\frac{f_2^{(3s-2r)k}}{f_1^{2sk} f_4^{(s-r)k}}. \tag{1.2}
+=\frac{f_2^{(3s-2r)k}}{f_1^{2sk} f_4^{(s-r)k}}.\qquad\text{(1.2)}
 $$
 
 The exact two mathematical clauses of [Conjecture 7.1, p. 29](https://arxiv.org/pdf/2609.03926v4#page=29), with $n\ge0$ in both, are

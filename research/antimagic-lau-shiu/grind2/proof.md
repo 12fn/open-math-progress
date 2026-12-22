@@ -591,7 +591,7 @@ For each column $j$ let $M_j$ be the total in the block assigned
 to side $u$. We prescribe integer totals $A_{ij}$ for the $b$ labels
 of this block in copy $i$. Require column totals $M_j$ and row
 totals $b(U_i-p_i)$. Start with
-$$A'_{ij}=M_j/a+\frac{b}{m}(U_i-p_i-\operatorname{mean}_h(U_h-p_h)).$$
+$$A'_{ij}=M_j/a+\frac{b}{m}(U_i-p_i-\mathrm{mean}_h(U_h-p_h)).$$
 These margins agree by construction. Round every entry to its floor
 or ceiling preserving margins. To justify this, draw a bipartite
 edge for each fractional entry between its row and column. Nonisolated

@@ -6,9 +6,9 @@ Hand proof, using published identities of Pressman and Penrose. Nothing is check
 
 Irwin S. Pressman, [*Generalized Commutators and the Moore–Penrose Inverse*](https://doi.org/10.13001/ela.2021.4991), Electronic Journal of Linear Algebra 37 (2021), 598–612. For n × n matrices put
 ```math
-[A_1|\cdots|A_s]=\sum_{\pi\in S_s}\operatorname{sgn}(\pi)\,A_{\pi(1)}\cdots A_{\pi(s)},\qquad M\operatorname{vec}X=\operatorname{vec}[A_1|\cdots|A_k|X],
+[A_1|\cdots|A_s]=\sum_{\pi\in S_s}\mathrm{sgn}(\pi)\,A_{\pi(1)}\cdots A_{\pi(s)},\qquad M\mathrm{vec}\,X=\mathrm{vec}[A_1|\cdots|A_k|X],
 ```
-where vec stacks the columns of a matrix, so $E_{ij}$ has index $i+n(j-1)$. Let $P=P^\diamond$ be the permutation matrix with $P\operatorname{vec}X=\operatorname{vec}(X^T)$. Then $P=P^T=P^{-1}$. The symbol $\circ$ is the entrywise product, and $M^+$ is the Moore–Penrose inverse.
+where vec stacks the columns of a matrix, so $E_{ij}$ has index $i+n(j-1)$. Let $P=P^\diamond$ be the permutation matrix with $P\mathrm{vec}\,X=\mathrm{vec}(X^T)$. Then $P=P^T=P^{-1}$. The symbol $\circ$ is the entrywise product, and $M^+$ is the Moore–Penrose inverse.
 
 The conjecture is on p. 607, unnumbered, directly after Theorem 4.4:
 
@@ -39,7 +39,7 @@ This is not an error in the paper. For even $k$ the pattern already fails for $M
 
 *Example.* Let $n=k=2$, $A_1=E_{12}$, $A_2=E_{21}$. Expanding the six terms gives
 ```math
-[A_1|A_2|X]=\operatorname{diag}(2x_{11}-x_{22},\;x_{11}-2x_{22}).
+[A_1|A_2|X]=\mathrm{diag}(2x_{11}-x_{22},\;x_{11}-2x_{22}).
 ```
 So $M$ has the entry 2 at position (1,1), which $P$ selects. On the diagonal matrices, $M$ acts as $`B=\left(\begin{smallmatrix}2&-1\\1&-2\end{smallmatrix}\right)`$ with $B^2=3I$, and it is zero on the complement. Hence $M^+$ acts as $B/3$, and the (1,1) entry of $(M^+)^{2q+1}$ is $2/3^{q+1}$.
 

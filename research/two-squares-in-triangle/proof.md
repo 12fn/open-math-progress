@@ -25,7 +25,7 @@ in this frame. The maximum and minimum of $v\cdot p$ on the square of center $o$
 
 For the wall normals in any order $a,b,c$ we claim
 ```math
-L(a)+L(b)+L(c)\ge 2+r. \tag{1}
+L(a)+L(b)+L(c)\ge 2+r.\qquad\text{(1)}
 ```
 Equality holds precisely when some wall is parallel to a square edge.
 
@@ -57,7 +57,7 @@ F(u,v;y)=L(u)+yL(v)+L(u+yv),\qquad 0\le y\le1.
 ```
 Write $P=F_A(a,b;x)$ and $Q=F_B(c,b;1-x)$. We have
 ```math
-sP+tQ\le r. \tag{2}
+sP+tQ\le r.\qquad\text{(2)}
 ```
 Indeed, add the $a$ and $b$ wall constraints of $A$ with weights $1,x$ and subtract the half-width in direction $d$. The result is
 ```math
@@ -99,7 +99,7 @@ For instance $`173/100<r<26/15`$ by squaring, whence $`q<7/15`$. For $y\ge x$ an
 ```
 This proves **both** $P,Q\ge 2+Mx$. We also need a bound for $Q$ sharp at $x=0$. In the frame of $B$, the triangle inequality and $L(b)\le\sqrt2$ give
 ```math
-Q\ge F_B(c,b;1)-2xL_B(b)\ge 2+r-Dx, \tag{3}
+Q\ge F_B(c,b;1)-2xL_B(b)\ge 2+r-Dx,\qquad\text{(3)}
 ```
 because $c+b=-a$ and (1) applies.
 

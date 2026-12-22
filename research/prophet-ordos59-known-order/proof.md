@@ -58,7 +58,7 @@ Indeed the bottom fraction pays at least the mean promotion cost for the updated
 There is an equivalent test of the universal ratio. Take any independent finite types, one draw at each time, and any offline rule selecting at most $k$. Write $d_i$ for the random conditional probability of selection given type $i$ (i.e. given just the draw at time $i$). Then $d_i\in[0,1]$. Start $u_1=\cdots=u_k=0$. For each time in chronological order update simultaneously by
 \[
  u'_1=u_1+\mathbb E d_i,\qquad
- u'_{j+1}=u_{j+1}+\mathbb E(d_i-C+u_j-u_{j+1})^+\quad(1\le j<k).       \tag{1}
+ u'_{j+1}=u_{j+1}+\mathbb E(d_i-C+u_j-u_{j+1})^+\quad(1\le j<k).\qquad\text{(1)}
 \]
 The universal inequality $P\le CV_k$ holds if and only if every such test ends with $u_k\le C-1$.
 
@@ -68,7 +68,7 @@ Conversely for a finite type space consider the compact convex hull of the vecto
 
 If $R_i(p)$ denotes the integral of the highest $p$ fraction of $d_i$ (using fractions of atoms), the increment in (1) at $j+1$ is the maximum of $R_i(p)-p(C-u_j+u_{j+1})$ over $[0,1]$. For arbitrary $p_i$,
 \[
- \sum_i R_i(p_i)\le\mathbb E\min(k,\textstyle\sum I_{p_i})                \tag{2}
+ \sum_i R_i(p_i)\le\mathbb E\min(k,\textstyle\sum I_{p_i})\qquad\text{(2)}
 \]
 with independent Bernoullis. Indeed flag each type in its highest fraction using fresh coins. The expected number selected among flags is the left side. This inequality makes the two-copy obstruction explicit.
 
@@ -77,7 +77,7 @@ with independent Bernoullis. Indeed flag each type in its highest fraction using
 Put $d(t)=\mathbb E(k-N(t))^+$, $F(t)=\Pr(N(t)<k)$ for a rate-one Poisson process. If $S$ is a sum of independent Bernoullis of probabilities $p_i$, $t=\sum p_i$, then
 \[
  \mathbb E(k-S)^+\ \ge\ d(t)-\lambda\sum p_i^2,\qquad
- \lambda=\lambda_k=\frac{4^{k-1}}{k\binom{2k}k}.                         \tag{3}
+ \lambda=\lambda_k=\frac{4^{k-1}}{k\binom{2k}k}.\qquad\text{(3)}
 \]
 We will use slightly smaller valid coefficients for $k=4,5$. Here are details of the Poisson Stein argument, including the constants.
 
@@ -104,7 +104,7 @@ It remains to bound $L$. Multiplying the two series for $d,h$ gives
 \[
  L(t)=e^{-t}\sum_{n\ge0} c(k,n+1)\frac{t^n}{n!},\qquad
  c(a,b)=\sum_{0\le i<\min(a,b)}
- (a-i)(b-i)\frac{(a-1)!(b-1)!}{i!(a+b-i)!}.                       \tag{4}
+ (a-i)(b-i)\frac{(a-1)!(b-1)!}{i!(a+b-i)!}.\qquad\text{(4)}
 \]
 
 We show $c(a,b)$ is maximized at $b=a$ for fixed positive integer $a$. Write $N=a+b$, $M=\max(a,b)$, $m=\min(a,b)$, $z=M-m$, $r=a-i$, $s=b-i$, $w_i=(a-1)!(b-1)!/[i!(N-i)!]$, $W=\sum_{i<m}w_i$, $c=c(a,b)$. All unmarked sums here run from $i=0$ to $m-1$. The telescoping rule
@@ -134,8 +134,8 @@ by the same lower bound (after clearing the denominator the numerator is $4N+4z$
 
 For any integer $M_0\ge1$, multiplication of the series in (4) by $e^{(M_0-1)t}$ inside $e^{-M_0t}$ also bounds $L$ by
 \[
- \sup_{n\ge0}\mathbb E c(k,1+\operatorname{Bin}(n,1/M_0)).
-                                                                    \tag{5}
+ \sup_{n\ge0}\mathbb E c(k,1+\mathrm{Bin}(n,1/M_0)).
+\qquad\text{(5)}
 \]
 We can cap the argument of $c$ at any $b_0\ge k$ to upper bound it. Once the probability of being below the cap is small, all subsequent bounds follow by monotone coupling of the binomials.
 
@@ -149,31 +149,31 @@ using all past probabilities at that threshold. The actual deficit is at least $
 \[
  v_0(t,b)=d(t)-b,\qquad
  v_m(t,b)=\int_0^\infty e^{-s}[v_{m-1}(t+s,b)-a(t+s)]^+\,ds,
- \qquad U_m=Cm-d+b+v_m.                                      \tag{6}
+ \qquad U_m=Cm-d+b+v_m.\qquad\text{(6)}
 \]
 Here $0\le m\le k-1$ and the recursion starts at 1. Thus $U_0=0$, even when $v_0<0$. For $m>0$ we have $U_m\ge Cm-d(t)+b\ge Cm-\mathbb E(k-Y(x))^+$ by (3). For $m=0$ the last quantity is nonpositive, so the integral bound holds there too. We will choose $C$ so the initial value $k+1-Ck+U_{k-1}(0,0)$ is zero, as in [the supplied proof](base/proof.md) §6.
 
 For this choice of $C$ we use the following estimates in §§6–7. They are verified in §§8–9. Write $T$ for the root $d(T)+F(T)=C$, which exists by the supplied result. There is a cutoff $0<L\le T$ such that
 \[
  \lambda\le 1/4,\quad \varepsilon>\lambda,\quad F(T)\ge2\lambda,
- \quad 2\lambda/F(t)+\lambda/a(t)\le1 \quad(0\le t\le L),     \tag{7}
+ \quad 2\lambda/F(t)+\lambda/a(t)\le1 \quad(0\le t\le L),\qquad\text{(7)}
 \]
 and if $L<T$ then $v_1(L,0)<\varepsilon-\lambda$. We will also have at least one of the bounds
 \[
  \text{(i) } \varepsilon\ge11\lambda/8,\qquad
- \text{(ii) } \lambda/\varepsilon+6\lambda/(1-2\lambda)\le1 .             \tag{8}
+ \text{(ii) } \lambda/\varepsilon+6\lambda/(1-2\lambda)\le1 .\qquad\text{(8)}
 \]
 
 Here are the analytic facts needed for (6). Put $R_m=-\partial_t v_m$ and $H_m=\partial_b U_m$. Then $R_0=F$, $H_0=0$. For $m>0$ the function $v_m$ decreases weakly in $t,b$ and is nonnegative, directly by induction. Also $v_1\le v_0^+$ and $v_{m+1}\le v_m$ for $m\ge1$, using $a>0$. For fixed $b$ the set $v_{m-1}>a$ is a bounded initial interval $[0,\theta_m)$, possibly empty. These deadlines decrease weakly with $m$ and for the root parameter are bounded by $T$ since $F$ strictly decreases and $d'=-F$. On and beyond the deadline $v_m=0$. Writing the integral as $\exp(t)\int_t^\infty \exp(-s)[v_{m-1}(s,b)-a(s)]^+\,ds$ and differentiating gives
 \[
  R_m=[v_{m-1}-a]^+-v_m,\qquad
  \partial_t U_m=F-R_m,\qquad
- U_m-U_{m-1}=\partial_t U_m+[a-v_{m-1}]^+.                     \tag{9}
+ U_m-U_{m-1}=\partial_t U_m+[a-v_{m-1}]^+.\qquad\text{(9)}
 \]
 The derivatives are continuous, including at deadlines. For the bonus derivative, each $v_m$ is 1-Lipschitz in $b$ and the positive part has at most one exceptional integration point, so dominated convergence gives the derivative and its continuity inductively. Endpoint derivatives are one-sided. For $m>0$, both $H_m$ and $\partial_t U_m$ have the form
 \[
  Z_m(t)=e^{t-u}h(u)+\int_t^u e^{t-s}Z_{m-1}(s)\,ds,
- \qquad u=\max(t,\theta_m),\quad Z_0=0,                    \tag{10}
+ \qquad u=\max(t,\theta_m),\quad Z_0=0,\qquad\text{(10)}
 \]
 with $h=1,F$ respectively. For $H_m$ this follows by differentiating (6). For the time derivative, differentiate (9) again in the continuation interval and solve the resulting linear equation with terminal value $F$. Thus both quantities increase weakly with $m$. Indeed (10) is expectation of $h$ at the deadline stop of §2 with these fixed deadlines and zero on exhaustion. The same path comparison applies. In detail, run the states with the same Poisson jumps, decreasing by one on a jump and stopping when absolute time first reaches or passes the current deadline. With no jumps up to $u$ the stop from $m$ is at $u$. Conditioning on an earlier first jump gives the integral in (10). Until either path stops the larger state has an earlier or equal deadline, and if the smaller stops positively the larger cannot have been exhausted first. This gives the claimed order since $h$ is nonnegative and nonincreasing. In particular the promotion cost $U_m-U_{m-1}$ increases weakly with **both** $t$ and $b$.
 
@@ -196,11 +196,11 @@ To see the finite Bernoulli realization, approximate each count by $n$ independe
 For positive $a,F$ define the increasing function $r(v;a,F)$ for $v\ge0$ by its inverse
 \[
  y(x)=\frac{A x^2}{1-x/F},\qquad A=\frac1{4a}+\frac1{2F},
- \qquad 0\le x<F.                                              \tag{11}
+ \qquad 0\le x<F.\qquad\text{(11)}
 \]
 We claim that for every $m\ge1$,
 \[
- R_m(t,b)\ge r(v_m(t,b);a(t),F(t)).                             \tag{12}
+ R_m(t,b)\ge r(v_m(t,b);a(t),F(t)).\qquad\text{(12)}
 \]
 For $m=0$ this holds wherever $v_0\ge0$ since $R_0=F$.
 
@@ -212,7 +212,7 @@ Two facts give the comparison. First $\partial_F r(v;C-F,F)\le1$ for $v>0$. At f
 \]
 since $A'/A\ge-1/F$. Second for $v>0$, $x=r(v)$,
 \[
- r(v+x+a)\ge x+x/y'(x).                                      \tag{13}
+ r(v+x+a)\ge x+x/y'(x).\qquad\text{(13)}
 \]
 In fact $q=x/y'(x)=(1-z)^2/[A(2-z)]$ is strictly less than $F-x$ since $A>1/(2F)$. Substitution gives
 \[
@@ -235,11 +235,11 @@ For the middle inequality interpolate in $R_m$ between 0 and $x$ using (13). For
 
 In particular at any positive deadline
 \[
- R_{m-1}(\theta_m,b)\ge2\lambda .                             \tag{14}
+ R_{m-1}(\theta_m,b)\ge2\lambda .\qquad\text{(14)}
 \]
 For $m=1$ use $F(T)$ in (7). Otherwise $v_{m-1}=a\ge \varepsilon$ implies $t\le L$ since $v_1(t,0)\ge v_{m-1}$. There $y(2\lambda)\le a$ by (7). To see this equivalence multiply through by $a(1-2\lambda/F)$ and cancel the factor $a+\lambda$. More generally (14) holds wherever $v_{m-1}\ge a$. On the continuation interval (including its right endpoint if positive) this yields the stronger comparison
 \[
- \partial_t U_m-\partial_t U_{m-1}=R_{m-1}-R_m\ge2\lambda H_m.  \tag{15}
+ \partial_t U_m-\partial_t U_{m-1}=R_{m-1}-R_m\ge2\lambda H_m.\qquad\text{(15)}
 \]
 Indeed subtract (10) for the two consecutive states, integrating only up to $\theta_m$ where the difference is at least $2\lambda$ by (14) and $R_m=0$. The source is the preceding difference for $m>1$ because $\theta_{m-1}\ge\theta_m$, and is zero for $m=1$. Induct using (10) with $h=1$. A zero deadline with equality at time zero uses (14) directly.
 
@@ -248,7 +248,7 @@ Indeed subtract (10) for the two consecutive states, integrating only up to $\th
 For $m>0$ we claim
 \[
  W(p)=(1-p)U_m(t+p,b+\lambda p^2)+pU_{m-1}(t+p,b+\lambda p^2)
-          \le W(0)\qquad(0\le p\le1).                         \tag{16}
+          \le W(0)\qquad(0\le p\le1).\qquad\text{(16)}
 \]
 Evaluate unmarked functions at the updated arguments, write $v=v_{m-1}$, and put $\delta=a-v$. By (9) and monotonicity of $H_m$ in $m$,
 \[
@@ -256,13 +256,13 @@ Evaluate unmarked functions at the updated arguments, write $v=v_{m-1}$, and put
 \]
 For $\delta\le0$ use (15). For $\delta>0$ we have $R_m=0$, $H_m=1$. As $p\le1$, it suffices that
 \[
-                   \delta+R_{m-1}\ge2\lambda .                 \tag{17}
+                   \delta+R_{m-1}\ge2\lambda .\qquad\text{(17)}
 \]
 For $m=1$ this follows since $\delta+F=C-v_0$ is nondecreasing along the update and at the first crossing gives at least $F(T)$ (if already stopped at the start, $v_0(t,b)\le d(T)$ for $t\ge T$ and $\delta+F\ge F(T)$ for $t<T$).
 
 Now take $m>1$. We only need the derivative sign at $0<p<1$ with $W(p)>W(0)$. For $\delta>0$ the exact difference is
 \[
- W(p)-W(0)=p v+\lambda p^2-\int_0^p a(t+s)\,ds-v_m(t,b).       \tag{18}
+ W(p)-W(0)=p v+\lambda p^2-\int_0^p a(t+s)\,ds-v_m(t,b).\qquad\text{(18)}
 \]
 Thus $v>\varepsilon-\lambda$ and the updated time lies in $[0,L]$ by (7). If $a\ge2\lambda$, (17) follows by concavity of $r$ between $0$ and $a$ and $r(a)\ge2\lambda$. Now take $a<2\lambda$. In case (8)(i) we have $F>1-5\lambda/8\ge3\lambda$. Using (7) gives
 \[

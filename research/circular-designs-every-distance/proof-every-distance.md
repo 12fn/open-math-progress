@@ -20,7 +20,7 @@ A collection of circles *covers* a set of ordered pairs when at each required la
 
 Use disjoint windows of $`2k`$ positions on the original circles. At a simultaneous cut, one such window per index $`z`$ is divided into halves $`L_1,\ldots,L_k\mid R_1,\ldots,R_k`$. Route the left half at $`z`$ to the right half at $`Pz`$, for a permutation $`P`$. It suffices that
 ```math
-[(L_i(z), R_j(Pz))]_z=[(L_i(z),R_j(z))]_z\qquad (1\le j\le i\le k) . \tag{1}
+[(L_i(z), R_j(Pz))]_z=[(L_i(z),R_j(z))]_z\qquad (1\le j\le i\le k) .\qquad\text{(1)}
 ```
 Indeed the distance across the cut is $`k+j-i`$. The segments between cuts have at least $`k`$ positions, so no pair at distance at most $`k`$ crosses two cuts, before or after routing. All other pairs in the segments are unchanged. One may omit fixed indices, since their contributions on the two sides of (1) agree. This proof applies simultaneously to different sets of cuts satisfying (1).
 
@@ -38,7 +38,7 @@ f(Ma)=0,\qquad g(Ma)=g(a).
 ```
 For a displacement $`a`$, and a specified pair of cut boundaries, take
 ```math
-W(a)=\operatorname{span}_{\mathbb F_p}\{a,\ M(f,g)a\text{ for the comparisons at the two boundaries}\}.
+W(a)=\mathrm{span}_{\mathbb F_p}\{a,\ M(f,g)a\text{ for the comparisons at the two boundaries}\}.
 ```
 Write $`W_{r,s}(a)`$ when the chosen boundaries are numbered $`r,s`$. There are at most $`B_p=p^{1+k(k+1)}`$ vectors, each $`Ma`$ for an operator from the corresponding prime-field span of $`I`$ and the comparison operators. Translation by $`\pm a`$ on $`x+W(a)`$, identity off it, satisfies (1) at either boundary. On the coset the new compared values at $`z`$ are the old ones at $`z\pm M(f,g)a`$, a reindexing of the same coset. Consequently it suffices to have the stated letters on the participating cosets alone.
 
@@ -50,7 +50,7 @@ The net routing is $`(x,\ x+a,\ x+b)`$. Following those three inputs gives the d
 
 **Arbitrary triples.** With 16 successive boundaries as above, for $`q`$ sufficiently large at fixed $`p,k`$, any specified 3-cycle on distinct indices $`x,y,z`$ can be made. One may additionally avoid all indices whose second coordinate lies in a set $`E`$ excluding the three given second coordinates, provided
 ```math
-7/q^2+4(B_p^2+2B_p|E|)/q<1. \tag{2}
+7/q^2+4(B_p^2+2B_p|E|)/q<1.\qquad\text{(2)}
 ```
 In fact, with $`A_w=(w,u,v)`$ use
 ```math
@@ -81,7 +81,7 @@ Fix a sufficiently large power $`b`$ of 3. It will stay fixed. Suppose the field
 a set of size $`b+1`$. For each $`t\in J^*`$ use the state
 ```math
  z_t=(t^{-1},t^{b-1}),\qquad
- D_i(t)=(\lambda_i t-t^b)^{-1}, \tag{3}
+ D_i(t)=(\lambda_i t-t^b)^{-1},\qquad\text{(3)}
 ```
 where inversion of zero denotes direction infinity. Require a window on the main circle of this state with the selected points in directions $`D_i(t)`$ in order. These directions are distinct at each state, and all belong to $`J\cup\{\infty\}`$. The states are distinct by their first coordinate.
 
@@ -94,7 +94,7 @@ A four-cut operation centered at zero is possible. Independent uniform displacem
 Choose integers $`d,e`$ sufficiently large with $`e`$ odd, and take
 ```math
  K=\{2^d,2^{d+1},3^e\},\qquad \min K-1>u( b^2+v+w+5).
- \tag{4}
+\qquad\text{(4)}
 ```
 We use [Wilson's asymptotic PBD theorem](https://doi.org/10.1016/0097-3165%2875%2990067-9) in its [index-one form](https://encyclopediaofmath.org/wiki/Pairwise_balanced_design). For fixed finite block sizes $`K\subset\{2,3,\ldots\}`$, every sufficiently large $`m`$ with
 ```math
@@ -128,7 +128,7 @@ Each extra circle can supply a simple window of length $`u`$ avoiding the last g
 We choose the finite directions of the groups without preassignments to have the following additional property. Write $`\pi(x,y)=y`$. For either of the two spans of operators used in any four-cut operation on a list of $`u`$ distinct such groups, the map
 ```math
  M\longmapsto\pi M
- \tag{5}
+\qquad\text{(5)}
 ```
 is injective on the span over $`\mathbb F_3`$. Here we include $`I`$ as in §1. The property will apply both to extra lists and to the first eight common boundaries.
 
@@ -158,7 +158,7 @@ Tracing only from main entrances to main exits through these operations, the fir
 On the first eight boundaries of the common window we ask for the very same permutation. This takes two four-cut operations since
 ```math
  (p_1\,p_2)(p_3\,p_4)=(p_1,p_3,p_2)(p_1,p_3,p_4).
- \tag{6}
+\qquad\text{(6)}
 ```
 Use the right factor first. Each factor is centered at $`p_1`$ with the displayed two differences as displacements. These common windows are on the main circles throughout.
 
@@ -230,7 +230,7 @@ For any fixed lower bounds on $`i,j`$ and any $`\rho>1`$, every sufficiently lar
 
 Consequently for fixed $`a,h`$ and any fixed reals $`0<\alpha<\beta\le L`$, every sufficiently large $`n`$ has a splitting
 ```math
-n=haD+r,\qquad \alpha D\le r\le\beta D, \tag{7}
+n=haD+r,\qquad \alpha D\le r\le\beta D,\qquad\text{(7)}
 ```
 by taking $`D`$ in $`[n/(ha+\beta),n/(ha+\alpha)]`$. All $`h+1`$ group sizes tend to infinity with $`n`$.
 
@@ -242,7 +242,7 @@ We claim that at every order $`m'\ge m_0`$ there is a collection covering all un
 ```math
  \text{part size}\le H:=uT_0,\qquad
  \text{each chosen window lies within one part},\qquad
- \#\text{singleton parts}\ge m'/T_0 . \tag{8}
+ \#\text{singleton parts}\ge m'/T_0 .\qquad\text{(8)}
 ```
 Here a window lies in a part when all its letters belong to that part. Different windows may use the same letters.
 
@@ -258,7 +258,7 @@ a>HT_0 .
 ```
 This is possible by taking large extensions of $`J`$. Apply (7) with $`\alpha=H/2,\ \beta=H`$. For all sufficiently large $`n`$ the assembly lemma applies, each group size is at least $`m_0`$, and we can require
 ```math
-D>(h+1)\max(a,L)^2 . \tag{9}
+D>(h+1)\max(a,L)^2 .\qquad\text{(9)}
 ```
 Use (8) independently within every group.
 

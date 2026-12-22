@@ -181,7 +181,7 @@ Both score on the second step and only the independent mode scores on the last. 
 
 We first identify a necessary word exclusion. Every occurrence of one of
 \[
- ARSSAR,\quad ARSSRA,\quad RASSAR,\quad RASSRA \tag{1}
+ ARSSAR,\quad ARSSRA,\quad RASSAR,\quad RASSRA\qquad\text{(1)}
 \]
 gives one of the Figure 30 graphs up to reflection, on the eight consecutive cells including a terminal cell at each end of the six letters. The induced-subgraph observation in §5 applies. Thus an $\mathcal F$-free chain avoids all four words.
 
@@ -202,7 +202,7 @@ pair   p7  p8       pair   p7  p8       pair   p7  p8
 
 For a move $P\to Q$, put $d=$ independent mark minus ordinary mark. The rows are closed under moves, and
 \[
- p_k(P)+1-kd-p_k(Q)\ \ge\ 0 \tag{2}
+ p_k(P)+1-kd-p_k(Q)\ \ge\ 0\qquad\text{(2)}
 \]
 except for $k=8$ on $0A\xrightarrow{R}BC$ and its reflection. There the left hand side is $-1$. To verify these finite inequalities take each displayed pair, read the two destinations in each of the three columns of §6, and subtract the destination potential as in (2). For example $0A$ on $R$ gives $5+1-k-(-1)=7-k$. The entire equality-predecessor list needed for $k=8$ is below. Each entry $P,z$ means that from $P$ the input $z$ reaches the specified pair with equality in (2). Use also the reflected rows.
 
@@ -230,7 +230,7 @@ Every listed potential is at least $-1$. Taking $j=n-2$ gives $k\Delta\le n-1$, 
 
 Consequently even an ordinary subgraph embedding of a hexagonal system into a chain maps its cells to distinct cells. Shared edges stay shared, so the images form a connected interval in the host path. The source has connected cell adjacency by the disk argument of §5, which applies also if it has internal vertices. Its adjacency graph, a connected subgraph of a path, must itself be a path with all the consecutive links. Every edge lies on a bounded face by 2-connectivity. Thus the copy is the entire union of an interval. In particular $B(8)$ cannot embed. A straight or angular internal position is intrinsic to the copy, since opposite versus nonopposite shared edges of a six-cycle are preserved. So any Figure 30 copy must have the pattern
 \[
- \text{turn, turn, straight, straight, turn, turn} \tag{3}
+ \text{turn, turn, straight, straight, turn, turn}\qquad\text{(3)}
 \]
 on its internal positions, in either traversal direction.
 

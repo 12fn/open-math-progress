@@ -18,14 +18,14 @@ In particular $`0<s<1`$ and $`c>0`$, since equality $`2v=n`$ would violate copri
 **Theorem.** Every such star is prestress stable if
 
 ```math
-                         h>c/\sqrt{s}.                                      \tag{1}
+                         h>c/\sqrt{s}.\qquad\text{(1)}
 ```
 
 In fact, set $`A=s^2`$ and $`B=\sin^2(\pi\lfloor n/2\rfloor/n)`$. The exact condition is
 
 ```math
  \boxed{\quad h>h_*,\qquad
- h_* = c\sqrt{\frac{\sqrt{1+B(B/A-1)}-1}{B}}\ .\quad}                       \tag{2}
+ h_* = c\sqrt{\frac{\sqrt{1+B(B/A-1)}-1}{B}}\ .\quad}\qquad\text{(2)}
 ```
 
 When $`h_*>0`$, the height $`h=h_*`$ itself fails the test. In the case $`A=B`$, which is $`n`$ odd and $`v=(n-1)/2`$, every height works. The authors proved this case already (§4.2, equation (35)), in the stronger form of super stability. Nothing is said here about nonlinear behaviour at $`h=h_*`$.
@@ -48,7 +48,7 @@ $`(\cos(2\phi)-1+2s,\sin(2\phi))=2s(1-s,c)`$.
 Its angle is $`\pi/4+\phi/2`$, since $`c/(1-s)=\tan(\pi/4+\phi/2)`$. Reflection in the horizontal $`x`$-axis in plan gives the lower strut direction. Subtracting the upper angle from both gives precisely the displayed offset. Equivalently,
 
 ```math
- w_i=-s u_i-cJu_i,\qquad w_{i+v}=s u_i-cJu_i.                              \tag{3}
+ w_i=-s u_i-cJu_i,\qquad w_{i+v}=s u_i-cJu_i.\qquad\text{(3)}
 ```
 
 Use force densities $`2s,-1,1`$ on radial cables, struts and crossing cables respectively, as in (9), (11) with unit crossing density. At the upper node the horizontal force is $`-2s u_i + w_{i+v}-w_i=0`$ and the vertical forces cancel. At lower $`j`$, $`u_{j-v}-u_j=2s w_j`$ by the same angles. At each centre the forces cancel because the vertices of a regular polygon sum to zero. Thus the stress is in equilibrium and strictly signed.
@@ -86,7 +86,7 @@ $`(u_i-w_j)\cdot Ju_i=(u_i-w_j)\cdot Jw_j=c`$.
 Thus each of the two inter-ring equations is
 
 ```math
-                   h(z_i-y_j)=-c(a_i-b_j).                                \tag{4}
+                   h(z_i-y_j)=-c(a_i-b_j).\qquad\text{(4)}
 ```
 
 In particular the sign is the same for both matchings.
@@ -109,7 +109,7 @@ The horizontal stress energy equals
 Here $`Ju_i\cdot Jw_j=u_i\cdot w_j=\mp s`$ for strut and crossing respectively, and the shifted squares sum to the same total. The vertical energy from (4) gives, with $`r=c^2/h^2`$,
 
 ```math
-                 Q=(s-r)S+(s+r)C+2sP.                                     \tag{5}
+                 Q=(s-r)S+(s+r)C+2sP.\qquad\text{(5)}
 ```
 
 Under (1) every coefficient is positive. Zero energy forces $`a_i=b_i=b_{i+v}`$ everywhere, hence one common speed by coprimality. Equation (4) gives one common boundary vertical speed and $`P=0`$ gives that speed at both centres. These are precisely the two remaining rigid motions. This proves the conjecture.
@@ -119,7 +119,7 @@ Under (1) every coefficient is positive. Zero energy forces $`a_i=b_i=b_{i+v}`$ 
 To establish necessity as well, set $`k=c/h`$. Equation (4) identifies $`z_i+k a_i`$ with $`y_j+k b_j`$ across every inter-ring edge. Connectivity gives one real number $`d`$, so
 
 ```math
-                     z_i=d-k a_i,\qquad y_i=d-k b_i.                       \tag{6}
+                     z_i=d-k a_i,\qquad y_i=d-k b_i.\qquad\text{(6)}
 ```
 
 Conversely arbitrary real arrays $`a,b`$ and numbers $`d,U,L`$ give a motion by (6), since all the first-order equations have been accounted for.
@@ -127,14 +127,14 @@ Conversely arbitrary real arrays $`a,b`$ and numbers $`d,U,L`$ give a motion by 
 Write $`a_i=\alpha+f_i,\ b_i=\beta+g_i`$, where the arrays $`f,g`$ have zero mean. In (5), cross terms with constants sum to zero. The constant contribution is
 
 ```math
-       2ns\big[(\alpha-\beta)^2+(d-k\alpha-U)^2+(d-k\beta-L)^2\big].          \tag{7}
+       2ns\big[(\alpha-\beta)^2+(d-k\alpha-U)^2+(d-k\beta-L)^2\big].\qquad\text{(7)}
 ```
 
 Its kernel among constant motions consists precisely of rigid motions. Define the shift by $`(Tg)_i=g_{i+v}`$. The zero-mean contribution is
 
 ```math
   2s(1+r)(\|f\|^2+\|g\|^2)
-       +2\langle f,[(r-s)I-(r+s)T]g\rangle.                               \tag{8}
+       +2\langle f,[(r-s)I-(r+s)T]g\rangle.\qquad\text{(8)}
 ```
 
 Indeed the radial term adds $`2sr(\|f\|^2+\|g\|^2)`$ and the two shift norms agree. Thus (8) must be positive definite, and that suffices.
@@ -159,7 +159,7 @@ These blocks test the sign of the form. Their eigenvalues need not be the eigenv
 Coprimality permutes all nonzero residues. Consequently $`0<t\le B`$ and $`B`$ occurs. The determinant divided by four is affine in $`t`$ and at $`t=0`$ equals $`A(2r+r^2)>0`$. Therefore all blocks are positive definite exactly when
 
 ```math
-                          AB+2Ar+(A-B)r^2>0.                               \tag{9}
+                          AB+2Ar+(A-B)r^2>0.\qquad\text{(9)}
 ```
 
 If (9) fails, the block at $`B`$ has a nonpositive eigenvalue. Taking a nonzero real or imaginary part with nonpositive energy gives a real nonzero zero-mean pair. Set $`\alpha=\beta=d=U=L=0`$ in (6)–(7). The motion is nonrigid and obstructs every proper stress by uniqueness. At equality this gives a genuine zero mode.
@@ -169,7 +169,7 @@ If (9) fails, the block at $`B`$ has a nonpositive eigenvalue. Taking a nonzero 
 Divide (9) by $`Ar^2>0`$ and put $`X=h^2/c^2=1/r`$. The condition becomes
 
 ```math
-                      BX^2+2X>B/A-1 .                                      \tag{10}
+                      BX^2+2X>B/A-1 .\qquad\text{(10)}
 ```
 
 Since $`0<A\le B`$, the left side increases strictly from zero on the nonnegative axis and solving for the nonnegative root gives (2). The family with $`A=B`$ is exactly odd $`n`$, $`v=(n-1)/2`$, for which $`h_*=0`$.

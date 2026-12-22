@@ -43,7 +43,7 @@ For each fixed $`x`$, the argument $`x+Z`$ is uniform and independent of the fai
 
 For a fixed edge $`x,y=x+e_j`$, put $`A=B(x+Z)`$ and $`A'=B(y+Z)`$. Both have mean $`\mu\le 2p+1/100\le 26/100`$, and the pair is independent of $`(T(x),T(y))`$. These fair bits are complementary when $`I=j`$ and identical otherwise. Since $`AA'\ge0`$,
 ```math
-\operatorname{Cov}(F(x),F(y))
+\mathrm{Cov}(F(x),F(y))
 \ \ge\ -\mu^2+\frac{1-2/n}{4}
 \ \ge\ - (26/100)^2 + 5/28 >0 .
 ```
@@ -55,7 +55,7 @@ Also $`\mathbb E[T(U)T(W)]=(1-1/n)/2`$. Consequently
 ```math
 \mathbb E R(U)=2p+1/2,\quad
 \mathbb E[R(U)R(W)]=2p+(1-1/n)/2,\quad
-\operatorname{Cov}(R(U),R(W))=\frac{1-2/n}{4}-4p^2.
+\mathrm{Cov}(R(U),R(W))=\frac{1-2/n}{4}-4p^2.
 ```
 The raw covariance is at least $`5/28-1/16=13/112`$ for $`n\ge7`$. Adding the offsets cannot lower the product expectation, and increases the square of the mean by at most
 $`2(3/4)/100+1/10000`$, strictly less than $`13/112`$. Hence spatial correlation is positive too. Spatial variance is positive by injectivity.
@@ -90,7 +90,7 @@ The certificates use the untranslated code, the first bit with no complement and
 ```math
 (1-2/n)\left(\frac{1}{200D}+\frac{D^2-1}{12(100D)^2}\right).
 ```
-Indeed the code indicator at either endpoint is uncorrelated with each individual bit at the other, as in §3. Bits in different coordinates across an edge have zero covariance by conditioning on its direction. The same coordinate across the edge has covariance $`(1-2/n)/4`$. Bilinearity now gives the increase as $`(1-2/n)`$ times $`2\operatorname{Cov}(U_1,d(U))+\operatorname{Var}(d(U))`$. Independence of the bits gives the first term $`1/(200D)`$ including the factor two, and the second is $`\sum_{i=1}^n4^{i-1}/[4(100D)^2]`$, as claimed.
+Indeed the code indicator at either endpoint is uncorrelated with each individual bit at the other, as in §3. Bits in different coordinates across an edge have zero covariance by conditioning on its direction. The same coordinate across the edge has covariance $`(1-2/n)/4`$. Bilinearity now gives the increase as $`(1-2/n)`$ times $`2\mathrm{Cov}(U_1,d(U))+\mathrm{Var}(d(U))`$. Independence of the bits gives the first term $`1/(200D)`$ including the factor two, and the second is $`\sum_{i=1}^n4^{i-1}/[4(100D)^2]`$, as claimed.
 
 ## Appendix. Independent fitnesses with a rule that sees the whole landscape
 

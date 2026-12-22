@@ -45,14 +45,14 @@ L<s<\min(U,P).
 Put $`m=\sqrt k`$ and $`B=k^2-k^{3/2}-\sqrt k/2`$. For every $`k\ge36`$,
 
 ```math
-B-1/2<L<B<U<B+1/2.                         \tag{1}
+B-1/2<L<B<U<B+1/2.\qquad\text{(1)}
 ```
 
 So $`B`$ itself is a size that works. The only integer that can work is the one nearest to $`B`$, and neither works if there are two nearest ones. For $`k=m^2`$ with an integer $`m\ge6`$, an integer size exists exactly when $`m`$ is even, and it is $`s=m^4-m^3-m/2`$. Moreover,
 
 ```math
 L=B-\tfrac12+\frac{13}{8m}+O(m^{-2}),\qquad
-U=B+\frac{17}{8m}+O(m^{-2}).                              \tag{2}
+U=B+\frac{17}{8m}+O(m^{-2}).\qquad\text{(2)}
 ```
 
 The set of positive integers $`k`$ for which an integer size exists has natural density $`1/2`$.
@@ -121,7 +121,7 @@ The program also checks that $`U-L<1`$ for $`4\le k<36`$ and that neither $`L`$ 
 Let $`m\ge6`$ be real, $`k=m^2`$, and $`t=l`$ or $`u`$. Write $`\delta=t-k`$. Then
 
 ```math
-1<m^3\delta<1+\frac{3}{2m}\le\frac54.                      \tag{3}
+1<m^3\delta<1+\frac{3}{2m}\le\frac54.\qquad\text{(3)}
 ```
 
 Indeed $`d(1+Y)\ge1+m`$, while $`t(t+1)<m^4(1+2/m^2)`$. This gives the lower bound by $`\delta t(t+1)=d(1+Y)`$. For the upper bound $`1+Y< m+1+1/m=:A`$ by $`t<k+1/4`$. Hence $`\delta<A/(m^4+m^2-A)<A/m^4`$, as required.
@@ -142,7 +142,7 @@ since $`2\sqrt{k+5/4}<(2/5)k`$. By (3),
 
 ```math
 \frac{8}{5m}< F(t)-B<\frac{27}{10m}\le0.45
-\qquad(t=l,u).                                             \tag{4}
+\qquad(t=l,u).\qquad\text{(4)}
 ```
 
 For $`1\le v\le d(l)<1.01`$,

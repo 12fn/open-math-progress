@@ -31,7 +31,7 @@ $`A`$, rooted at 0. Subdivide each edge once using distinct vertices of
 $`B`$. Give each $`i`$ private neighbors in $`B`$ to bring its total degree to
 ```math
  d_0=\frac{n+q+\sum_{i=1}^q s_i}{m},\qquad
- d_i=d_0-s_i\quad(1\le i\le q).                                      \tag{1}
+ d_i=d_0-s_i\quad(1\le i\le q).\qquad\text{(1)}
 ```
 The gaps $`s_i`$ are chosen by the rule below. The path already uses
 $`q`$ vertices of $`B`$ and contributes $`2q`$ to the total degrees in $`A`$,
@@ -42,7 +42,7 @@ with 1 on the two adjacent diagonals, 0 elsewhere. Take its top
 eigenvalue $`\mu`$ and positive eigenvector $`t`$ scaled to $`t_0=1`$. Use
 ```math
  D(s)=\frac{N-\sum_{i=0}^q (1+d_i/\sqrt\mu)t_i}{\sqrt{\sum_{i=0}^q t_i^2}}.
-                                                                    \tag{2}
+\qquad\text{(2)}
 ```
 All uses of this formula for real gaps are at positive degrees. For integer candidates the actual score is $`D(s)/\sqrt2`$.
 Let $`p`$ be the unique continuous maximizer of (2) on
@@ -70,7 +70,7 @@ For the winning gaps $`s_i\sim c_i L_i`$. In particular,
  -\begin{cases}
   \dfrac{c_2}{m\sqrt R}+O_m(R^{-3/4}) & (m\ge3),\\[4pt]
   O_m(R^{-1}) & (m=2).
- \end{cases}                                                        \tag{3}
+ \end{cases}\qquad\text{(3)}
 ```
 Here and through Section 7, limits are for fixed $`m`$. We prove the
 claims with an effective threshold, without estimating its practical
@@ -106,7 +106,7 @@ We have $`E\ge0`$, $`d_i\ge w_{0i}`$ for $`i>0`$ and
 ```math
  g_i t_i=\sum_{j\ne i}w_{ij}t_j,\qquad
  m(\mu-R^2)=E+\sum_{i=0}^q g_i,\qquad
- D=\frac{N-1-\lambda-U}{\sqrt{1+T}}.                               \tag{4}
+ D=\frac{N-1-\lambda-U}{\sqrt{1+T}}.\qquad\text{(4)}
 ```
 In particular $`g_i>0`$, $`\lambda\ge R`$ and $`U\ge0`$. The last identity
 uses the root row of $`Jt=\mu t`$. These formulas also hold for the
@@ -129,7 +129,7 @@ each common column contributes at least one excess incidence.
 Using $`N=mR^2+m`$, (4) now gives uniformly
 ```math
  \Phi= E+\sum_{i=0}^q g_i+
-       2mR^2\sum_{i>0}t_i + m^2 R^3\sum_{i>0}t_i^2+O(1).           \tag{5}
+       2mR^2\sum_{i>0}t_i + m^2 R^3\sum_{i>0}t_i^2+O(1).\qquad\text{(5)}
 ```
 To see the error directly, multiply
 $`\lambda-R+U+D(\sqrt{1+T}-1)`$ by $`2mR`$.
@@ -149,7 +149,7 @@ For positive coordinates $`s`$ write $`P_i=s_1\cdots s_i`$ and define
 On the real path (1), uniformly for $`z_i=s_i/L_i`$ in a fixed compact
 box inside the positive orthant, we have
 ```math
- \Phi(s)= F(s)+B_R(z),\qquad \|B_R\|_{C^2}=O(1).                  \tag{6}
+ \Phi(s)= F(s)+B_R(z),\qquad \|B_R\|_{C^2}=O(1).\qquad\text{(6)}
 ```
 Thus the bound holds also for first and second derivatives in **scaled**
 coordinates. Notice that $`R^2/P_i=L_i/(z_1\cdots z_i)`$, so each
@@ -172,7 +172,7 @@ is positive, so it gives the Perron vector. Consequently
  t_i=P_i^{-1}
  \left(1+O\left(\sum_{h\le i}
    \left(\frac1{R L_h}+\frac{\mathbf1_{h<q}}{L_h L_{h+1}}\right)
- \right)\right).                                                   \tag{7}
+ \right)\right).\qquad\text{(7)}
 ```
 This follows by multiplying the formulas for $`s_h r_h`$, and the
 error inside the parentheses is valid through two $`z`$ derivatives.
@@ -222,14 +222,14 @@ Using (5), keeping the first square at level 1 and dropping unnecessary
 nonnegative terms, yields
 ```math
  \Phi\ \ge\ \sum_{i<k} F_i(g)+
- L_k\sum_{v\text{ at level }k} f_k(g_v/L_k,w_v)-O(1).               \tag{8}
+ L_k\sum_{v\text{ at level }k} f_k(g_v/L_k,w_v)-O(1).\qquad\text{(8)}
 ```
 Here and below the prefix sums start at 1. Use a comparison path
 with prescribed real gaps $`s_i=g_i`$ for $`i<k`$ and $`s_i=c_i L_i`$ for
 $`i\ge k`$, then round as in Section 3. Its loss bounds the optimal
 loss above by
 ```math
- \sum_{i<k}F_i(g)+L_k f_k(c_k,1)+o(L_k).                           \tag{9}
+ \sum_{i<k}F_i(g)+L_k f_k(c_k,1)+o(L_k).\qquad\text{(9)}
 ```
 Indeed each subsequent $`L_i=o(L_k)`$ and the rounding and expansion
 errors are bounded. Thus previously chosen terms cancel without
@@ -288,7 +288,7 @@ Whenever $`s_i/L_i\to c_i`$ for all $`i`$, row scaling gives
   a& j=i=1,\\
   2& j=i>1,\\
   1& j>i .
- \end{cases}                                                       \tag{10}
+ \end{cases}\qquad\text{(10)}
 ```
 For $`i<j`$ the only surviving term comes from
 $`(2mR^2/P_j)/(s_i s_j)`$ since $`2mR^2/P_j\sim s_j`$. The other
@@ -302,7 +302,7 @@ valid trees for large $`R`$. Taylor's formula along both signs of each
 move and (10) give
 ```math
  c_1 L_1|\partial_1\Phi(s)|\le ma/2+o(1),\qquad
- c_i L_i|\partial_i\Phi(s)|\le1+o(1)\quad(i>1).                    \tag{11}
+ c_i L_i|\partial_i\Phi(s)|\le1+o(1)\quad(i>1).\qquad\text{(11)}
 ```
 For the second inequality the first bound absorbs the term
 $`\partial_1\Phi`$ since $`L_i/L_1\to0`$, and in the second directional
@@ -313,7 +313,7 @@ invertible triangular matrix $`K`$, so (11) first implies
 $`h=s-p=O(1)`$ and then
 ```math
  |a h_1+\sum_{j>1}h_j|\le ma/2+o(1),\qquad
- |2h_i+\sum_{j>i}h_j|\le1+o(1)\quad(i>1).                          \tag{12}
+ |2h_i+\sum_{j>i}h_j|\le1+o(1)\quad(i>1).\qquad\text{(12)}
 ```
 Thus the distance to each indicated rounding center is strictly
 less than the spacing of the corresponding progression. This
@@ -328,7 +328,7 @@ Write $`b(z)=z+2m/z+m^2/z^2`$. By (6),
 Here $`b'(c_1)=0`$ and $`c_1 b''(c_1)=a`$. For $`q\ge2`$ the leading
 term on the right is $`(c_2/c_1)R^{-1/2}(1+o(1))`$. Hence
 ```math
- s_1=c_1R+(c_2/a)\sqrt R+o(\sqrt R)\quad(q\ge2),                    \tag{13}
+ s_1=c_1R+(c_2/a)\sqrt R+o(\sqrt R)\quad(q\ge2),\qquad\text{(13)}
 ```
 and $`s_1=c_1R+O(1)`$ for $`q=1`$. To verify (3), (6) now gives
 $`F_1=Rb(c_1)+O(1)`$ and for $`q\ge2`$
@@ -359,7 +359,7 @@ eigenvalue estimate.
 
 For every nonempty proper subset $`I`$ of indices we claim
 ```math
- 0<\left|\sum_{i\in I}(\theta_i-d_i)\right|<1                       \tag{14}
+ 0<\left|\sum_{i\in I}(\theta_i-d_i)\right|<1\qquad\text{(14)}
 ```
 eventually. Reduce all edges crossing the cut to a common weight
 $`t\in[0,1]`$, and let $`P`$ be the orthogonal projection onto the
@@ -407,7 +407,7 @@ $`d_j/\sqrt{\theta_i}=R+O(1)`$. For $`i>0`$ we need greater precision.
 The coordinate at 0 satisfies
 ```math
  u^{(i)}_0=-\frac{1+o(1)}{s_1\cdots s_i}.
-                                                                    \tag{15}
+\qquad\text{(15)}
 ```
 Indeed solve the left segment of the tridiagonal equations by
 $`u_j/u_{j+1}=(\theta_i-d_j-u_{j-1}/u_j)^{-1}`$ starting at $`j=0`$
@@ -420,7 +420,7 @@ asymptotic to $`-s_i`$ for $`j>i`$. In particular for $`i=1`$ all
 entries away from 1 are $`O(1/R)`$, $`u_1=1+O(R^{-2})`$ and
 $`u_0=-1/s_1+O(R^{-2})`$. Thus
 ```math
- Z_{1,\epsilon}=R\,|mR/s_1+\epsilon|+O(1).                         \tag{16}
+ Z_{1,\epsilon}=R\,|mR/s_1+\epsilon|+O(1).\qquad\text{(16)}
 ```
 
 For $`i\ge2`$ the ratios give
@@ -429,7 +429,7 @@ For $`i\ge2`$ the ratios give
  \begin{cases}
   1-(1+o(1))/s_i & i<q,\\
   1+(1+o(1))/s_{q-1} & i=q.
- \end{cases}                                                       \tag{17}
+ \end{cases}\qquad\text{(17)}
 ```
 For the first row the right neighbor gives the displayed correction,
 the left neighbor contributes $`O(1/s_{i-1})=o(1/s_i)`$, and entries
@@ -449,7 +449,7 @@ with leading term $`-\epsilon R`$. Consequently
   (-\mathbf1_{2<q}+\epsilon k)\sqrt R/c_2+o(\sqrt R) & i=2,\\
   -(1+o(1))R/s_i & 3\le i<q,\\
   (1+o(1))R/s_{q-1} & i=q\ge3 .
- \end{cases}                                                       \tag{18}
+ \end{cases}\qquad\text{(18)}
 ```
 In the last line $`L_q=o(R/L_{q-1})`$ for $`q\ge3`$.
 For $`q\ge4`$ the indices from 3 onwards are distinguished by the
@@ -594,7 +594,7 @@ $`2b-O(N^{3/5})`$ edges. In the units of Section 1,
  D_\infty(d)&=\left(N-1-x-\frac1{x-1}\right)\sqrt{1-x^{-4}},
                  \qquad x=\sqrt{d-2},\\
  \max D &= N-1-\tfrac54 A_* - A_*^{-1}- A_*^{-2}+O(A_*^{-3}).
- \end{split}                                                       \tag{19}
+ \end{split}\qquad\text{(19)}
 ```
 To get $`d`$, maximize the middle expression first over real
 $`x\in[A_*/2,2A_*]`$. The unique maximizer $`x_*`$ has
@@ -625,7 +625,7 @@ For every integer $`d`$ with $`A_*/2\le\sqrt{d-2}\le2A_*`$ we can
 realize a finite tree with
 ```math
  |D-D_\infty(d)|\le C N^2 r_d^L,\qquad
- L=2\lfloor b-200N^{3/5}\rfloor .                                  \tag{20}
+ L=2\lfloor b-200N^{3/5}\rfloor .\qquad\text{(20)}
 ```
 Start with the root, $`d-1`$ leaves and a path of $`L`$ edges at the
 root, ending in $`A`$. Each remaining count
@@ -719,7 +719,7 @@ $`\Delta\ge\lambda^2-\lambda_d^2`$ by the root equation.
 The prefix and the two vertices at level $`j`$ give
 ```math
  U\ \ge\ \frac{r^2}{1-r}+\Delta+\tfrac12 r^j,\qquad
- T\ \ge\ \frac{r^4}{1-r^4}+r^2\Delta .                            \tag{21}
+ T\ \ge\ \frac{r^4}{1-r^4}+r^2\Delta .\qquad\text{(21)}
 ```
 For the first inequality the two entries contribute at least
 $`2r^j/(1+r^2)`$, exceeding $`r^j/(1-r)+r^j/2`$ for small $`r`$.
@@ -808,7 +808,7 @@ one positive unknown $`v_1`$, form
  v_{i+1}=v_i+\gamma_i-\gamma_{i+1}
           -\frac{2n}{v_1\cdots v_i}
           -\mathbf1_{i=1}\frac{2m^2R^3}{v_1^2}\quad (1\le i\le q).
-                                                                    \tag{22}
+\qquad\text{(22)}
 ```
 Require $`v_i>0`$ through $`q`$ and $`v_{q+1}=0`$. There is a unique
 solution. On the ray where all preceding iterates are positive the
@@ -825,7 +825,7 @@ the scaled box, including one derivative,
  B_R(z)=q-\frac{z_1^2}{4m}+\frac{2m}{z_1}+1-2m
               -\frac{m}{z_1^2}
               +\mathbf1_{q\ge2}\frac{m^2}{z_1^2z_2^2}+o(1)
-          =:B(z)+o(1),                                              \tag{23}
+          =:B(z)+o(1),\qquad\text{(23)}
 ```
 where the last summand is omitted entirely for $`q=1`$. To verify
 this, in the calculation of (5) use

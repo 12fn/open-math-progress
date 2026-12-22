@@ -42,7 +42,7 @@ Use two-sided i.i.d. slot innovations indexed by $`\mathbb Z`$. The shift is erg
 Here is the strict-drift argument, including the late-arrival convention. For a jointly stationary ergodic pair $`(A,S)`$ of bit processes with $`\mathbb EA<\mathbb ES`$, put
 ```math
 H(t)=\sup_{n\ge0}\left\{A(t-1-n)+
-\sum_{u=t-n}^{t-1}(A(u)-S(u))\right\}. \tag{1}
+\sum_{u=t-n}^{t-1}(A(u)-S(u))\right\}.\qquad\text{(1)}
 ```
 By the pointwise ergodic theorem applied backwards, the sum divided by $`n`$ has strictly negative limit, so this is a finite nonnegative integer almost surely, simultaneously at all times. The $`n=0`$ term at $`t+1`$ is $`A(t)`$, and the other terms have supremum $`H(t)+A(t)-S(t)`$. This proves the recursion. The construction is measurable, causal and shift-equivariant. If instead $`\mathbb EA>\mathbb ES`$, every finite initial queue driven by this pair tends to infinity almost surely, by the lower bound $`Q(0)+\sum_{u=0}^{t-1}(A(u)-S(u))`$ and the forward ergodic theorem.
 
@@ -76,7 +76,7 @@ g_0=(1-a)z,\quad g_1=(1-a)(z+h),\qquad
 Here the state just before that bit is independent of it, and zero after the slot requires no late arrival. The inequality is conditional Jensen. At the test point $`g_0=3/8`$, $`g_1=5/8`$, hence
 ```math
 \mu_I=\frac15 < \frac{33}{160} < \frac{17}{80}
-=\frac45\,\frac{(3/8)^2+(5/8)^2}{2}\le\mu_C . \tag{2}
+=\frac45\,\frac{(3/8)^2+(5/8)^2}{2}\le\mu_C .\qquad\text{(2)}
 ```
 The two displayed strict gaps each equal $`1/160`$.
 
@@ -119,7 +119,7 @@ For viable $`J\ne M`$ run its stationary version and let $`m_i(J)`$ be the mean 
 
 Test a rate vector by starting with $`J=\varnothing`$ and adjoining one $`i\notin J`$ at a time subject to
 ```math
-\lambda_i < m_i(J). \tag{3}
+\lambda_i < m_i(J).\qquad\text{(3)}
 ```
 Let $`L`$ be the vectors for which some order reaches $`M`$.
 
@@ -138,7 +138,7 @@ Hence $`\lambda\in L`$ by induction. Every stable interior $`v`$ can be approxim
 Let $`m=N-1\ge2`$. For users $`1,\ldots,m`$ draw a vector $`B\in\{0,1\}^m`$ fresh each slot. Compare the uniform law with
 ```math
 P_\epsilon(B=u)=2^{-m}\left(1+\epsilon\prod_{i=1}^m(2u_i-1)\right),
-\qquad 0<\epsilon<1. \tag{4}
+\qquad 0<\epsilon<1.\qquad\text{(4)}
 ```
 All masses are positive and summing over even one coordinate cancels the second term. Hence all proper subvectors are uniform. Use the corresponding bit for each transmitting user among the first $`m`$, regardless of company. The last user succeeds only alone with independent probability $`4/5`$. These laws agree through order $`m-1`$ for **every** transmitting set, including those containing the last user. They have nested coupling by the same marks, and the irreducibility paths of §2 still work by requiring all access coins on. For $`m=2`$ the endpoint $`\epsilon=1`$ is also permitted and gives channel C, with positive all-zero and all-one atoms.
 
@@ -153,7 +153,7 @@ Let $`f_i(q)=1-p_i\mathbf1_{\{q>0\}}`$. Given the present queues, $`\prod_i f_i(
 We claim that under (4)
 ```math
 \mu_\epsilon \ \ge\
-\mu_0+c\epsilon\,2^{-m}\prod_{i=1}^m\left[p_i^2(1-a_i)h_i\right]. \tag{5}
+\mu_0+c\epsilon\,2^{-m}\prod_{i=1}^m\left[p_i^2(1-a_i)h_i\right].\qquad\text{(5)}
 ```
 
 To prove it, start the first $`m`$ queues in independent stationary individual laws. At a fixed positive horizon $`t`$, replace the uniform slot laws by (4) one at a time, **most recent slot first**. For a replacement in slot $`s<t`$, freeze the initial lengths, all arrivals and attempts, and all other service vectors through $`t-1`$. The observable $`\prod_i f_i(Q_i(t))`$ is then a product $`\prod_i F_i(B_i(s))`$, each factor nondecreasing in its bit by the scalar recursion. The change in conditional expectation under this replacement is exactly

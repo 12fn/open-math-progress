@@ -65,12 +65,12 @@ Let $h(D)$ be the smallest size of a set meeting every **nonempty** $N^+(v)$. Le
 ```math
 h(D)\le c(D)\le h(D)+\chi(G),\qquad
 \min_D h(D)=\iota(G),\qquad
-\iota(G)\le m(G)\le\iota(G)+\chi(G). \tag{1}
+\iota(G)\le m(G)\le\iota(G)+\chi(G).\qquad\text{(1)}
 ```
 
 Choose one class seen by each nonsink. One representative from each distinct chosen class gives a hitting set. Conversely colour the members of a hitting set individually, with fresh colours for an ordinary colouring of the rest. A hitting set isolates since every edge has a tail. For the reverse direction start with an isolating set $S$. Direct edges crossing into $S$ towards $S$ and orient edges inside $S$ arbitrarily. In $G-S$ direct each edge from an endpoint adjacent to $S$, breaking ties arbitrarily. Every nonsink now sees a member of $S$. In particular
 ```math
-m(G)\le |S|+\chi(G-S),\quad \chi(\varnothing)=0. \tag{2}
+m(G)\le |S|+\chi(G-S),\quad \chi(\varnothing)=0.\qquad\text{(2)}
 ```
 If there is a source, no chosen class contains it, so $c(D)\ge h(D)+1$. A source exists in every nonempty oriented tree by following incoming arcs backwards. Thus on trees each cost is just one or two more than the corresponding cover size.
 
@@ -117,7 +117,7 @@ The resulting gaps for $n=3k+s$ are $k-1,k,k$ respectively. For $k=1,s=1$ the ex
 
 **Hand proof.** Put $f=|V(F)|$. Since $m(G)\ge\chi(G)\ge\chi(F)$, it suffices to prove
 ```math
-m(F)-\chi(F)\le \lfloor(f-1)/3\rfloor . \tag{3}
+m(F)-\chi(F)\le \lfloor(f-1)/3\rfloor .\qquad\text{(3)}
 ```
 It holds trivially for $K_1,K_2$. Two vertices at distance two on $C_5$ dominate it and leave a bipartite remainder. Hence (2) gives at most four colours, enough since $\chi(C_5)=3$. In fact three suffice as shown below. Otherwise (1) and BG Theorem 1 suffice unless $f=3k$ and $\iota(F)=k$.
 
@@ -214,7 +214,7 @@ Use three roles for vertices and mark an arbitrary subset of the oriented edges.
 
 Every nonsink must have an arc to $S$ or send at least one marked arc. The desired number is
 ```math
-\min\bigl(\#S+\#\{\text{vertices sending marks}\}+b\bigr). \tag{4}
+\min\bigl(\#S+\#\{\text{vertices sending marks}\}+b\bigr).\qquad\text{(4)}
 ```
 Minimise over valid roles, marks and budgets, and over directions only for the free question.
 

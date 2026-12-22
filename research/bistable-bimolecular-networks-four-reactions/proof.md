@@ -268,7 +268,7 @@ At a common zero $T=a/x>0$ and $\lambda r-a=xS$. The determinant
 of $(G,K)$ with respect to $(x,r)$ at the zero is
 \[
  T\lambda-xTS'+xT'S
-     =\lambda T+(\lambda r-a)T'-aS' .                 \tag{1}
+     =\lambda T+(\lambda r-a)T'-aS' .\qquad\text{(1)}
 \]
 It must be **nonpositive** since the weight transformation has determinant
 $-1$ and all other transformations preserve determinant sign.

@@ -30,11 +30,11 @@ Indeed, in this ring all $P_i,V_i$ are units. Put $U_i=m_it/P_i$. Then $U_i^{q_i
 
 The total and $x$ degrees of $H_i$ are $D_i=(d+1)q_i+2p_i$, since the $x$ leading coefficient is $((-1)^i\lambda)^{q_i}$, a nonzero constant. In particular after rescaling, $H_0$ is monic in $x$. Its quotient ring is free over $\mathbb Q[t]$ of rank $D_0$. Multiplication by $H_1$ has cokernel the quotient by the two equations and determinant equal up to a nonzero constant to
 $$
- R(t)=\operatorname{Res}_x(H_0,H_1).
+ R(t)=\mathrm{Res}_x(H_0,H_1).
 $$
 This follows by taking the product of $H_1$ at the roots of $H_0$ over an algebraic closure of the fraction field with multiplicities, or by triangularizing multiplication by $x$ there. Each certificate has $R\ne0$. By Smith normal form over the PID $\mathbb Q[t]$, the total dimension after inverting $t$ is
 $$
- \deg R-\operatorname{ord}_0 R.
+ \deg R-\mathrm{ord}_0 R.
 $$
 Indeed the invariant factors multiply to $R$ up to a constant, and localization removes every factor of $t$ in them. After extension to $\mathbb C$, the order at each nonzero projected value is the sum of the corresponding local lengths.
 
@@ -45,7 +45,7 @@ The degree bound $D=D_0 D_1$ follows by the Sylvester determinant. In a row shif
 * The generator specializes $t=0,\ldots,D$, expands $H_i$ by binomial coefficients and convolution, evaluates the Sylvester determinant by fraction-free Bareiss elimination with pivoting, and interpolates in $t$ by forward differences. Each JSON list gives all coefficients in ascending order, including the initial zeros.
 * [The verifier](verify.py) uses the inputs and the certificate only. It checks the hypotheses and degree bounds, then evaluates at $t=-1,\ldots,-D-1$. It reconstructs each specialized $H_i$ by Lagrange interpolation in $x$ from integer values, and uses Euclidean remainders for the resultant. For $m=\deg f\ge n=\deg g>0$ and nonzero scaled remainder $r=s(f\bmod g)$,
   $$
-  \operatorname{Res}(f,g)=(-1)^{mn}\operatorname{lc}(g)^{m-\deg r}\operatorname{Res}(g,r)/s^n
+  \mathrm{Res}(f,g)=(-1)^{mn}\mathrm{lc}(g)^{m-\deg r}\mathrm{Res}(g,r)/s^n
   $$
   by swapping arguments and evaluating on the roots of $g$. The verifier updates the scale exactly after each leading-term cancellation and content division. Agreement at $D+1$ distinct points proves equality of the whole polynomial. The verifier rejects an alteration preserving the degree, initial order and the vanishing to order at least two at the singular projection.
 

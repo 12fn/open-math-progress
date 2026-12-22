@@ -27,7 +27,7 @@ F=q\sum_{n\ge0}\overline P_{7,4}(n)q^n
 Write $U_m f=m^{-1}\sum_{j=0}^{m-1}f((z+j)/m)$, extracting the coefficients with indices divisible by $m$ and dividing those indices by $m$. Put
 ```math
 G=U_4 F,\qquad U=U_7,\qquad
-U^k G=\sum_{s\ge1}\overline P_{7,4}(4\cdot7^ks-1)q^s. \tag{1}
+U^k G=\sum_{s\ge1}\overline P_{7,4}(4\cdot7^ks-1)q^s.\qquad\text{(1)}
 ```
 
 ### Modular facts and conventions
@@ -35,7 +35,7 @@ U^k G=\sum_{s\ge1}\overline P_{7,4}(4\cdot7^ks-1)q^s. \tag{1}
 We recall the standard [eta quotient theorem (Savitt, Theorem 1.1)](https://arxiv.org/pdf/2507.16225#page=2) and [Ligozat cusp order formula (as in Rouse and Webb, p. 2)](https://arxiv.org/pdf/1311.1460#page=2). For indices dividing $N$, if $w=\frac12\sum r_d$ is integral and $\sum d r_d$ and $\sum (N/d)r_d$ are both multiples of 24, the quotient has weight $w$ on $\Gamma_0(N)$ and character given by the Kronecker symbol with numerator $(-1)^w\prod d^{r_d}$ up to squares. The quotient is meromorphic at cusps and has no interior zeros or poles. At a reduced cusp $a/c$ its order in the parameter of width $w_N(c)=N/\gcd(N,c^2)$ is
 ```math
 \frac1{24}\sum_d r_d\,s_N(c,d),\qquad
-s_N(c,d)=w_N(c)\frac{\gcd(c,d)^2}{d}.                         \tag{2}
+s_N(c,d)=w_N(c)\frac{\gcd(c,d)^2}{d}.\qquad\text{(2)}
 ```
 Moreover the exponents beyond the leading one differ from it by nonnegative integral combinations of the $s_N(c,d)$. Indeed, after a matrix taking infinity to $a/c$, the matrix giving $dz$ in the eta argument has determinant $d$ and first column of gcd $\gcd(c,d)$. Factoring off an integral unimodular matrix on the left gives upper triangular diagonal entries $\gcd(c,d),d/\gcd(c,d)$. The eta transformation law now gives the stated steps from the Euler factors, with roots of unity in the coefficients. The weight factor cancels in the slash operation.
 
@@ -56,7 +56,7 @@ c&1&2&4&8&16&32&7&14&28&56&112&224\\ \hline
 ```
 When computing $U_m$ at $1/c$, the $j$-term uses denominator $d=mc/g$, $g=\gcd(1+jc,m)$. Its exponents at level $N$ in the input are scaled by
 ```math
-\frac{g^2 w_{56}(c)}{m w_N(d)}.                                \tag{3}
+\frac{g^2 w_{56}(c)}{m w_N(d)}.\qquad\text{(3)}
 ```
 This follows by the same triangular factorization, now with determinant $m$ and first-column gcd $g$. For $U_4$ the resulting minimum bounds, before using integrality, are
 ```math
@@ -71,14 +71,14 @@ For $U$ at any $7\mid c$ all terms have label $c$ and scale $1/7$. At $7\nmid c$
 
 Let $V(M)$ be the space of weight-zero functions of level 56 and character $\chi$, holomorphic in the upper half-plane, vanishing at these four labels, with no poles except possibly one of order at most $M$ at label 1. Constants at labels $2,4,8$ are allowed. We have proved
 ```math
-UG\in V(77),\qquad UV(M)\subseteq V(7M)\quad(M\ge0).           \tag{4}
+UG\in V(77),\qquad UV(M)\subseteq V(7M)\quad(M\ge0).\qquad\text{(4)}
 ```
 
-Write $W_N f(z)=f(-1/(Nz))$ and $W=W_{56}$, and use $\operatorname{pp}$ for the strictly negative powers of $q$. For $f\in V(M)$,
+Write $W_N f(z)=f(-1/(Nz))$ and $W=W_{56}$, and use $\mathrm{pp}\,$ for the strictly negative powers of $q$. For $f\in V(M)$,
 ```math
-\operatorname{pp} WUf=\tfrac17 \operatorname{pp} (Wf)(7z).     \tag{5}
+\mathrm{pp}\, WUf=\tfrac17 \mathrm{pp}\, (Wf)(7z).\qquad\text{(5)}
 ```
-The $j=0$ summand gives the displayed expression and the rest approach $j/7$, where $f$ is holomorphic. With $f=G$ the same equality holds for pole orders $\ge2$ since those other terms have at most a simple pole by (3) at $0/1$ (replace $1+jc$ there by $0+jc$ in the gcd). Similarly $\operatorname{pp} WG=\tfrac14\operatorname{pp} W_{224}F$, since the other terms approach cusps of denominator 2 or 4 where $F$ vanishes.
+The $j=0$ summand gives the displayed expression and the rest approach $j/7$, where $f$ is holomorphic. With $f=G$ the same equality holds for pole orders $\ge2$ since those other terms have at most a simple pole by (3) at $0/1$ (replace $1+jc$ there by $0+jc$ in the gcd). Similarly $\mathrm{pp}\, WG=\tfrac14\mathrm{pp}\, W_{224}F$, since the other terms approach cusps of denominator 2 or 4 where $F$ vanishes.
 
 
 ## 2. A coordinate at level 8
@@ -103,14 +103,14 @@ T_2/T=1+8x,\qquad T_4/T=1+4x.
 ```
 Writing $`D=q\,d/dq`$ and $S(X)=X(1+8X)(1+4X)$, we have
 ```math
-Dx=T^2 S(x).                                                    \tag{6}
+Dx=T^2 S(x).\qquad\text{(6)}
 ```
 Indeed $Dx$ has weight two and trivial character. In a cusp parameter its weight-two transform is $`w^{-1}u\,d(x\circ\sigma)/du`$, where $\sigma$ takes infinity to the cusp, $w$ is the width, and $u=e^{2\pi iz/w}$. This follows by the chain rule. It vanishes at the three cusps where $x$ is finite and has a simple pole at the fourth. Consequently $(Dx)/T^2$ is a polynomial of degree at most three vanishing at the roots of $S$. Their linear coefficients agree at $x=0$.
 
 The normalized Eisenstein series $E_6=1-504\sum_{n\ge1}\sigma_5(n)q^n$ gives a polynomial $E_6/T^6$ of degree at most six in $x$. Its coefficients are integral by successively comparing $q^0,\ldots,q^6$, as $T=1+O(q)$ and $x=q+\cdots$. Reducing the same comparison modulo 7 gives
 ```math
 T^{-6}=E(x),\qquad E(X)=1+3X+6X^2+4X^4+X^5+6X^6
-\quad\text{in characteristic }7.                               \tag{7}
+\quad\text{in characteristic }7.\qquad\text{(7)}
 ```
 In particular $E$ has degree six. With $R(Y)=Y^6 E(1/Y)$ we also have $L^{-6}=R(y)$, and $R$ is monic of degree six.
 
@@ -150,7 +150,7 @@ For the other cusp set
 ```math
 J_{a,i}=7^{3/2+a} W B_{a,i}.
 ```
-This is exactly the eta quotient for $[r_i] Z^a$ with its eight exponents reversed, with no scalar multiplier. In fact $`\eta(-1/z)=\sqrt{-iz}\,\eta(z)`$ gives in weight zero the scalar $\prod_d d^{-r_d/2}$ and replaces $d$ by $56/d$. The sums of the exponents weighted by $\operatorname{ord}_2(d),\operatorname{ord}_7(d)$ for $[r_i]Z^a$ are $2e_i,3+2a$. Both $J_{a,i}$ and $B_{a,i}$ have integral Laurent expansions, the latter with only positive powers.
+This is exactly the eta quotient for $[r_i] Z^a$ with its eight exponents reversed, with no scalar multiplier. In fact $`\eta(-1/z)=\sqrt{-iz}\,\eta(z)`$ gives in weight zero the scalar $\prod_d d^{-r_d/2}$ and replaces $d$ by $56/d$. The sums of the exponents weighted by $\mathrm{ord}_2(d),\mathrm{ord}_7(d)$ for $[r_i]Z^a$ are $2e_i,3+2a$. Both $J_{a,i}$ and $B_{a,i}$ have integral Laurent expansions, the latter with only positive powers.
 
 ### The two reductions
 
@@ -167,7 +167,7 @@ Modulo 7 the expansions are
 ```math
 \begin{aligned}
 B_{a,i} &\equiv 2^{e_i} T^9 S(x) P_i(x) E(x)^{-a},\\
-J_{a,i} &\equiv L^{-9} Q_i(y) R(y)^a.                         \tag{8}
+J_{a,i} &\equiv L^{-9} Q_i(y) R(y)^a.\qquad\text{(8)}
 \end{aligned}
 ```
 Here $\eta_{7d}\equiv\eta_d^7$ follows by Frobenius with the same initial fractional power. For an eight-vector $r$ this replaces the exponents by $(r_d+7r_{7d})_{d=1,2,4,8}$. For $r_i$ the new vector is the combination of the four rows in Section 2 with coefficients $A_i$. For the reversed $r_i$ the combination has coefficients $C_i$ in reverse order. These equalities can also be checked by multiplying out the rows. The sums of the coefficients are $9$ and $-9$ respectively. Divide the four level-8 forms by $T$ in the first case and by $L$ in the second, then use (7) for $Z\equiv T^6$ and its reversal $\equiv L^{-6}$. This proves (8).
@@ -178,9 +178,9 @@ Each family in (8) is linearly independent modulo 7. For the $J$ family even its
 
 For $M=14+6h$ with $h\ge0$, $V(M)$ has dimension $M-8$. Indeed divide by $B_{0,1}$ to obtain ordinary meromorphic functions on $X_0(56)$ with divisor plus
 ```math
-M[1]-\sum_{c=7,14,28,56}[c]+\operatorname{div}(B_{0,1})
+M[1]-\sum_{c=7,14,28,56}[c]+\mathrm{div}(B_{0,1})
 ```
-nonnegative, where $[c]$ denotes a cusp. The order table gives $\deg\operatorname{div}(B_{0,1})=0$, and all orders are integral. Conversely multiplication by $B_{0,1}$ recovers $V(M)$. The displayed divisor has degree $M-4>2\cdot5-2$, so the dimension follows by Riemann–Roch.
+nonnegative, where $[c]$ denotes a cusp. The order table gives $\deg\mathrm{div}(B_{0,1})=0$, and all orders are integral. Conversely multiplication by $B_{0,1}$ recovers $V(M)$. The displayed divisor has degree $M-4>2\cdot5-2$, so the dimension follows by Riemann–Roch.
 
 There are exactly $M-8=6(h+1)$ functions $B_{a,i}$ with $0\le a\le h$. Their $J$ principal coefficient matrix of orders 9 through $M$ is integral and invertible modulo 7 by (8), hence invertible over $\mathbb Z_{(7)}$. Rescaling columns proves independence over $\mathbb C$ for the $B$'s. Thus these functions form a basis, and matching these principal coefficients of the Fricke transform suffices for equality in $V(M)$. This dimension argument justifies the finite comparison including its lower cutoff at order 9.
 
@@ -189,13 +189,13 @@ There are exactly $M-8=6(h+1)$ functions $B_{a,i}$ with $0\le a\le h$. Their $J$
 
 Fix $a,i$. Write the finite expansion
 ```math
-UB_{a,i}=\sum_{b,j} u_{b,j} B_{b,j}.                            \tag{9}
+UB_{a,i}=\sum_{b,j} u_{b,j} B_{b,j}.\qquad\text{(9)}
 ```
 It exists by (4) and Section 3, taking the pole cutoff sufficiently large. The coefficients are rational and in $\mathbb Z_{(7)}$. Indeed independence modulo 7 of the finitely many $B$ expansions at infinity gives a square minor with determinant a 7-unit among their coefficient rows. (The rows span the full dual space over $\mathbb F_7$ since their common kernel is zero.) The left side has integral $q$-expansion. Solving on this minor proves the assertion.
 
 We claim
 ```math
-u_{b,j}\equiv0\pmod7 \qquad(b\ge a).                           \tag{10}
+u_{b,j}\equiv0\pmod7 \qquad(b\ge a).\qquad\text{(10)}
 ```
 We give the details of the coefficient extraction over $\mathbb F_7$. For power series over this field, $U(H^7 K)=H U(K)$ and $U(DK)=0$. For $m\ge0$,
 ```math
@@ -203,7 +203,7 @@ U(x^m Dx)=
 \begin{cases}
 x^d Dx&m=7d+6,\\
 0&\text{otherwise}.
-\end{cases}                                                     \tag{11}
+\end{cases}\qquad\text{(11)}
 ```
 If $7\nmid m+1$, take the derivative of $x^{m+1}/(m+1)$. For the other case, $U(Dx/x)=Dx/x$. To verify this lift $x=q\prod_{n\ge1}(1-q^n)^{h_n}$ using the integer exponents from $L/T$. Then
 ```math
@@ -226,17 +226,17 @@ allowing $H=0$. The polynomials $E^rP_i$ with $`0\le r<s`$ form a basis through 
 
 Applying (5) to (9) and clearing the normalizations gives
 ```math
-\sum_{b,j} 7^{a+1-b}u_{b,j}\operatorname{pp} J_{b,j}
-=\operatorname{pp} J_{a,i}(7z).                                \tag{12}
+\sum_{b,j} 7^{a+1-b}u_{b,j}\mathrm{pp}\, J_{b,j}
+=\mathrm{pp}\, J_{a,i}(7z).\qquad\text{(12)}
 ```
 The right side is integral. The invertibility of the $J$ principal coefficient matrix in Section 3 implies
 ```math
-v(u_{b,j})\ge b-a-1.                                           \tag{13}
+v(u_{b,j})\ge b-a-1.\qquad\text{(13)}
 ```
 We need a one-unit improvement in (13) when $b=a+2$. Reduce (12) modulo 7. As Laurent series, (8) gives
 ```math
 J_{a,i}(7z)\equiv J_{a,i}(z)^7
-\equiv L^{-9} R(y)^{9+7a} Q_i(y)^7.                            \tag{14}
+\equiv L^{-9} R(y)^{9+7a} Q_i(y)^7.\qquad\text{(14)}
 ```
 Here $L^{-63}=L^{-9}(L^{-6})^9$. Any polynomial in $y$, in particular $Q_i(y)^7$, is a finite linear combination of $R^r Q_j$ with $r\ge0$. Thus (14) is a combination of reduced $J$ expansions with indices at least $9+7a$. Taking principal parts preserves their independence, and one may enlarge the finite set of blocks to contain both expressions. It follows that
 ```math
@@ -246,7 +246,7 @@ In particular $v(u_{a+2,j})\ge2$.
 
 Together these bounds give the key inequality
 ```math
-\boxed{\quad 2v(u_{b,j})\ \ge\ b-a+1.\quad}                    \tag{15}
+\boxed{\quad 2v(u_{b,j})\ \ge\ b-a+1.\quad}\qquad\text{(15)}
 ```
 For $`b<a`$ use integrality. For $b=a,a+1$ use (10), for $b=a+2$ use (14), and for $b\ge a+3$ use (13). This argument controls every block regardless of the growing pole orders.
 
@@ -254,7 +254,7 @@ For $`b<a`$ use integrality. For $b=a,a+1$ use (10), for $b=a+2$ use (14), and f
 
 Use the integers $c_{a,i}$ of Section 7, with $0\le a\le11$. We have the exact identity
 ```math
-UG=\frac18\sum_{a=0}^{11}\sum_{i=1}^6 7^a c_{a,i} B_{a,i}.     \tag{16}
+UG=\frac18\sum_{a=0}^{11}\sum_{i=1}^6 7^a c_{a,i} B_{a,i}.\qquad\text{(16)}
 ```
 Indeed both sides lie in $V(80)$ by (4) and the order table. Apply $8\cdot7^{3/2}W$. The right side becomes $\sum c_{a,i} J_{a,i}$. For the left side, Section 1 shows that at pole orders $\ge9$ the result is given by
 ```math
@@ -268,7 +268,7 @@ where $r(F)$ is the input vector in Section 1. At pole orders from 9 to 80 this 
 
 Every entry for $a=0,1$ is divisible by 7. For $a\ge2$ one has $a\ge1+\lceil a/2\rceil$. Thus the coefficients of block $a$ in (16) have valuation at least $1+\lceil a/2\rceil$. More generally, in the expansion of $U^kG$ every coefficient $d_{a,i}^{(k)}$ satisfies
 ```math
-2v(d_{a,i}^{(k)})\ \ge\ k+1+a\qquad (k\ge1).                  \tag{17}
+2v(d_{a,i}^{(k)})\ \ge\ k+1+a\qquad (k\ge1).\qquad\text{(17)}
 ```
 We have proved the base case. Multiplying by a transition coefficient in (9) gives at least $k+1+a+(b-a+1)=k+2+b$ for twice the valuation. The same bound survives the finite sum at each output index. This proves (17) by induction.
 

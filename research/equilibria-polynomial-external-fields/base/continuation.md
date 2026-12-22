@@ -26,13 +26,13 @@ Thus all $r_i$ are units. The lift to $V$ exists and is unique, proving properne
 
 At every maximal ideal of $M$ the ambient local ring of $U\times\mathbb A^2\times(\mathbb G_m)^n$ is regular of dimension $3n+2+n$. Indeed maximal ideals of the finite $R$-algebra lie over the closed point and correspond to closed solution points. The $n+2$ equations (2), followed by the $3n$ parameters $t_j$, cut out a zero-dimensional local quotient there by finiteness of the fiber. They form a system of parameters, hence a regular sequence by the Cohen–Macaulay property of the ambient ring. In particular $t_1,\dots,t_{3n}$ are regular on each such localized solution ring. The Koszul complex on the $t_j$ tensored with $M$ therefore has zero positive homology, as can be tested at all maximal ideals of $M$. This holds also for $M=0$.
 
-Over $R$ that Koszul complex before tensoring resolves the residue field $\kappa$. Hence $\operatorname{Tor}_1^R(\kappa,M)=0$. Lift a basis of $M/\mathfrak m_R M$ to get a surjection $R^r\to M$ by Nakayama's lemma. Tensor the kernel sequence with $\kappa$. The Tor vanishing and the basis property give zero reduction of the kernel, which is finite over $R$ and thus zero by Nakayama. This proves freeness over $R$. Since $B$ is finitely presented as an $A$-module, freeness at each maximal ideal gives an open cover with local bases. The rank is constant because $U$ is irreducible. In particular all complex fiber lengths coincide.
+Over $R$ that Koszul complex before tensoring resolves the residue field $\kappa$. Hence $\mathrm{Tor}_1^R(\kappa,M)=0$. Lift a basis of $M/\mathfrak m_R M$ to get a surjection $R^r\to M$ by Nakayama's lemma. Tensor the kernel sequence with $\kappa$. The Tor vanishing and the basis property give zero reduction of the kernel, which is finite over $R$ and thus zero by Nakayama. This proves freeness over $R$. Since $B$ is finitely presented as an $A$-module, freeness at each maximal ideal gives an open cover with local bases. The rank is constant because $U$ is irreducible. In particular all complex fiber lengths coincide.
 
 ## 2. Exhausting the small-mass limits
 
 Fix any parameters in $U$ and replace the masses by $\varepsilon m_i$. Below, $m_i$ denote the original unscaled masses. For a single simultaneous scaling parameter set
 ```math
-M_0=\operatorname{lcm}_{1\le i\le n}\{p_i,2p_i-q_i\},
+M_0=\mathrm{lcm}_{1\le i\le n}\{p_i,2p_i-q_i\},
 \qquad \varepsilon=\tau^{M_0}.
 ```
 Choose one $\tau$ for each nonzero $\varepsilon$. Different choices need not be counted separately.
@@ -73,7 +73,7 @@ The map
 ```math
 (z,w)\mapsto\big((z-a_i)(w-b_i),(z-a_j)(w-b_j)\big)
 ```
-has derivative $\operatorname{diag}(b_j-b_i,a_i-a_j)$ at the limit. Solve the two distance equations locally for $z,w$ as holomorphic functions of $r_i^{q_i},r_j^{q_j}$. The columns $(z-a_i,w-b_i)^t,(z-a_j,w-b_j)^t$ are also independent there. Move the remaining summands to the left and solve this linear force system for $h_i,h_j$, obtaining holomorphic $`h_i^*,h_j^*`$ with limiting values
+has derivative $\mathrm{diag}(b_j-b_i,a_i-a_j)$ at the limit. Solve the two distance equations locally for $z,w$ as holomorphic functions of $r_i^{q_i},r_j^{q_j}$. The columns $(z-a_i,w-b_i)^t,(z-a_j,w-b_j)^t$ are also independent there. Move the remaining summands to the left and solve this linear force system for $h_i,h_j$, obtaining holomorphic $`h_i^*,h_j^*`$ with limiting values
 ```math
 H_i=b_j/(b_j-b_i),\qquad H_j=a_i/(a_i-a_j),
 ```

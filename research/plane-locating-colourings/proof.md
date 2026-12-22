@@ -104,17 +104,17 @@ This proof gives a finite procedure by enumeration, or by sampling and verifying
 
 For a locating colouring with $k$ colours we prove
 ```math
-n\le 2^{k-2}+64kq. \tag{1}
+n\le 2^{k-2}+64kq.\qquad\text{(1)}
 ```
 A refinement, for $n>5000kq$, is
 ```math
-n\le 2^{k-2}+ kq\frac{n+72kq}{n-72kq}+4q. \tag{2}
+n\le 2^{k-2}+ kq\frac{n+72kq}{n-72kq}+4q.\qquad\text{(2)}
 ```
 The important point is that the multiplicative factor $k$ from a naive signature count no longer multiplies the exponential.
 
 For $x$ vertices on one side let $H$ be the number of vertices hit on the other side. Their incidence multiplicities $d_v$ have sum $(q+1)x$ and sum of squares $x(q+x)$, by counting ordered pairs with a common neighbour. Cauchy–Schwarz gives
 ```math
-H\ge \frac{(q+1)^2x}{q+x},\qquad n-H\le \frac{q(n-x)}{q+x}. \tag{3}
+H\ge \frac{(q+1)^2x}{q+x},\qquad n-H\le \frac{q(n-x)}{q+x}.\qquad\text{(3)}
 ```
 
 Call a colour large on a given side if used there at least $32q$ times. Write $a,b$ for the numbers large on the point and line sides respectively, interchanging the sides so $a\ge b$. At most $32kq$ vertices on either side have nonlarge own colour there. Every large point colour is missing at fewer than $n/33$ lines, and dually.
@@ -142,7 +142,7 @@ Taking $k=\chi_L(G)=O(\log q)$ from §2, (1) yields $k\ge L+2-O((\log q)/q)$ by 
 
 We detail the counting arguments so that the finite checks can also be reproduced from the formulas. A simple bound for both parameters is
 ```math
-n\le 3k2^{k-4}\quad(k\ge3). \tag{4}
+n\le 3k2^{k-4}\quad(k\ge3).\qquad\text{(4)}
 ```
 If every colour is mixed then for one own colour the two sides give disjoint intersecting families on $k-1$ symbols. Each family has increasing closure of density at most $1/2$, since closure preserves intersection. Two increasing families of densities $p,r$ have intersection density at least $pr$. For completeness, induct on the number of bits, conditioning on the last bit. The average of the two conditional products exceeds or equals the product of the averages since the difference is $(p_1-p_0)(r_1-r_0)/4\ge0$. The zero-bit case is immediate. Thus the union has density at most $p+r-pr\le3/4$. Sum over $k$ colours and divide by two. This recovers the source's Theorem 6 count for NL.
 
@@ -156,7 +156,7 @@ If $s\ge1$ colours are point-only, points see at most $k-s$ symbols, or $k-s-1$ 
 For any $x$ vertices on one side use the multiplicities from (3). For every $1\le j\le q+1$ sum $(d_v-j)(d_v-j-1)\ge0$ over hit vertices. We obtain
 ```math
 H\ge f(x)=\max_{1\le j\le q+1}
-\left\lceil\frac{2j(q+1)x-x(x-1)}{j(j+1)}\right\rceil. \tag{5}
+\left\lceil\frac{2j(q+1)x-x(x-1)}{j(j+1)}\right\rceil.\qquad\text{(5)}
 ```
 Write $W_d(x)$ for the sum of the largest $x$ subset sizes on $d$ symbols, with multiplicities $\binom di$. For size profiles $(x_i)$ and $(y_i)$ of point and line classes, the total $\sum_v |S(v)|$ is at least $\sum_i(f(x_i)+f(y_i))$ by counting each symbol's hits. If all colours are mixed, signatures for each own colour are distinct across the sides. Thus the total is at most the sum of the largest $2n$ entries among $k$ copies of the subset-size list on $k-1$ symbols.
 
@@ -198,7 +198,7 @@ For $q=2$ the small checker also includes an exhaustive verification of the sour
 Fix $k\ge3$ and nonnegative integer weights $w_1\ge\cdots\ge w_k$. For each $i$ let $U_i(b)$ be the sum of the $b$ largest subset weights after deleting index $i$, including the empty subset in the list. Equal weights on different subsets give separate entries. Define
 ```math
 D(z)=\sum_{i=1}^k \left[w_i f(z_i)-U_{k+1-i}(z_i)\right],
-\quad 2^{k-2}\ge z_1\ge\cdots\ge z_k\ge0,\quad\sum_i z_i=n. \tag{6}
+\quad 2^{k-2}\ge z_1\ge\cdots\ge z_k\ge0,\quad\sum_i z_i=n.\qquad\text{(6)}
 ```
 A locating colouring requires $\min D\le0$.
 

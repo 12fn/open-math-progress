@@ -1,6 +1,6 @@
 # Failure of diameter additivity on the icosahedron
 
-Write $D(i,j)=\operatorname{diam}(G_{i,j})$ in the notation of Silva, Nicodemos, Ponciano and Dantas, [MATCH 96 (2026), 669–691](https://match.pmf.kg.ac.rs/electronic_versions/Match96/n2/match96n2_669-691.pdf). The exact statement of Conjecture 3 (p. 690) is transcribed in [README.md](README.md).
+Write $D(i,j)=\mathrm{diam}(G_{i,j})$ in the notation of Silva, Nicodemos, Ponciano and Dantas, [MATCH 96 (2026), 669–691](https://match.pmf.kg.ac.rs/electronic_versions/Match96/n2/match96n2_669-691.pdf). The exact statement of Conjecture 3 (p. 690) is transcribed in [README.md](README.md).
 
 **Theorem.** Conjecture 3 is false. In fact, for every integer $n\ge3$, at least one of four specified decompositions of $(n,4n-2)$ and $(n,4n+2)$ fails. In each the two slopes are distinct integers at least 2 and the total slope is nonintegral. Also, for $(5,11)$ no decomposition of the stated type with positive first indices works.
 

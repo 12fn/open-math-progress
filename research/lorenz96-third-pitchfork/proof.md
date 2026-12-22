@@ -45,7 +45,7 @@ e(t+1)=x^2-y^2-2xy=2(t-2)xy.
 Thus $`t\ne2`$. Put $`H=(t+1)/(2(t-2))`$. Then $`xy=eH`$, $`x^2+y^2=2DH`$, and adding the half-sums gives $`2F=t-D+2DH`$. In particular
 ```math
 \boxed{F=2t+3/(t-2),\quad a=(t+e)/2,\quad b=(t-e)/2,
-\quad x^2=H(D+(t-1)e),\quad y=(1-t+e)x.} \tag{1}
+\quad x^2=H(D+(t-1)e),\quad y=(1-t+e)x.}\qquad\text{(1)}
 ```
 Conversely these formulas with $`e^2=D`$ solve all equations, since $`1/r=t-1+e`$ and all the sum and difference identities reverse.
 
@@ -67,7 +67,7 @@ Expansion and (1) give
 \begin{aligned}
 (t-2)^2\det J_+&=(t+1)(-40+104t-100t^2+48t^3-8t^4),\\
 (t-2)^2\det J_-&=(t+3)(41-88t+84t^2-40t^3+8t^4).
-\end{aligned}\tag{2}
+\end{aligned}\qquad\text{(2)}
 ```
 For a reproducible algebraic check of (2), expand by permutations after replacing $`y`$ by $`rx`$. Replace pairs of $`x`$'s using (1), then pairs of $`e`$'s by $`D`$. Collect in $`h=t-2`$, allowing negative powers. This is the polynomial identity test in the verifier. It requires no assumption that the radicals generate a field of a particular degree.
 
@@ -84,7 +84,7 @@ The characteristic polynomials at the critical point are
 \begin{aligned}
 P_+(\lambda)&=\lambda^4+4\lambda^3+\tfrac{237}5\lambda^2+\tfrac{1786}5\lambda+\tfrac{6392}{25},\\
 P_-(\lambda)&=\lambda(\lambda^3+4\lambda^2+\tfrac{299}5\lambda-\tfrac{742}5).
-\end{aligned}\tag{3}
+\end{aligned}\qquad\text{(3)}
 ```
 Thus zero is simple. A nonzero imaginary root $`i\omega`$ would require $`4\omega^2`$ to equal the linear coefficient. This is impossible for $`P_-`$. For $`P_+`$ it gives $`\omega^2>237/5`$, making the real part strictly positive. The cubic in $`P_-`$ has a positive real root by its values at zero and at large positive arguments. Instability therefore persists at all nearby equilibria by continuity of the spectrum. Differentiating the simple root using (2) and (3) gives the independent crossing check
 ```math
@@ -109,7 +109,7 @@ J_+r_0=-\mathbf1,\qquad N J_+w=-q(v).
 The resulting scalar identities are
 ```math
 \alpha=p^T c(r_0,v)=\frac{13945}{34874},\qquad
-\beta=p^T c(w,v)=\frac{380903}{1285356}. \tag{4}
+\beta=p^T c(w,v)=\frac{380903}{1285356}.\qquad\text{(4)}
 ```
 
 Here are complete witnesses. In each array apply each row to $`(1,e,x,ex)^T`$ and divide by the common denominator indicated. They work for all four choices of signs.
@@ -180,4 +180,4 @@ Its derivative in $`\lambda`$ at the critical point is $`-1`$. Its value at zero
 
 ## 6. Repetition
 
-For $`n=8k`$, $`k\ge1`$, repeat the eight coordinates $`k`$ times. This linear isomorphism onto $`\operatorname{Fix}(S^8)`$ intertwines the vector fields component by component. The theorem therefore holds there with the same parameters and direction, as in the invariant-space argument of [van Kekem and Sterk, Proposition 2](https://arxiv.org/pdf/1712.05730). It supplies no exclusion of transverse eigenvalues in higher dimensions. In particular this does not settle the general cascade conjecture.
+For $`n=8k`$, $`k\ge1`$, repeat the eight coordinates $`k`$ times. This linear isomorphism onto $`\mathrm{Fix}(S^8)`$ intertwines the vector fields component by component. The theorem therefore holds there with the same parameters and direction, as in the invariant-space argument of [van Kekem and Sterk, Proposition 2](https://arxiv.org/pdf/1712.05730). It supplies no exclusion of transverse eigenvalues in higher dimensions. In particular this does not settle the general cascade conjecture.

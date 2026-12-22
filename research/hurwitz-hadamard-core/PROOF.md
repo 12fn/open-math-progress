@@ -6,7 +6,7 @@ This is a short note on a remark in the source paper. Much of it follows from ea
 $p(s)=s^5+a s^4+b s^3+c s^2+d s+e$, with positive coefficients.
 If it is Hurwitz, its leading block of order four belongs to the Hadamard core exactly when
 ```math
-(ab-c)(cd-be)\ \ge\ a^2d^2.                     \tag{1}
+(ab-c)(cd-be)\ \ge\ a^2d^2.\qquad\text{(1)}
 ```
 Failure first occurs in degree five and can already occur at order three.
 
@@ -41,7 +41,7 @@ Expansion gives
 ```
 Consequently stability is equivalent to
 ```math
-0<x,z<1,\qquad 0<y<U:=\frac{(1-x)(1-z)}{(1-xz)^2}.             \tag{2}
+0<x,z<1,\qquad 0<y<U:=\frac{(1-x)(1-z)}{(1-xz)^2}.\qquad\text{(2)}
 ```
 Indeed $e/(ad)=xz$, and division of $\Delta_4$ by $abcd$ gives the upper bound once $\Delta_2>0$ and $\Delta_4>0$ give $`x,z<1`$. Conversely (2) gives $`y(1-xz)<1-x`$, hence $\Delta_3>0$, and all the other signs.
 

@@ -13,15 +13,15 @@
 
 Schatzki, Ma, Solomonik and Chitambar, *Tensor Rank and Other Multipartite Entanglement Measures of Graph States*, [arXiv:2209.06320v2, Theorem II.1, Eq. (15)](https://arxiv.org/pdf/2209.06320#page=3), give
 ```math
-2^n+1\le \operatorname{rank}(|R_{2n+1}\rangle)\le 3\cdot 2^{n-1}.
+2^n+1\le \mathrm{rank}(|R_{2n+1}\rangle)\le 3\cdot 2^{n-1}.
 ```
 Their [§IV, p. 9](https://arxiv.org/pdf/2209.06320#page=9) reads, with mathematical typography transcribed,
 
-> Based on numerical CP decomposition, we suspect $`\operatorname{rank}(|R_{2n+1}\rangle)=3\cdot 2^n`$, but the question remains open.
+> Based on numerical CP decomposition, we suspect $`\mathrm{rank}(|R_{2n+1}\rangle)=3\cdot 2^n`$, but the question remains open.
 
-The printed exponent in this sentence conflicts with Eq. (15). For $`n=2`$ it would give 12. The precise problem settled here is which endpoint of **$`5\le \operatorname{rank}(|R_5\rangle)\le6`$** holds, using CP rank as in Eq. (1) and the graph in Fig. 2. The theorem proved is
+The printed exponent in this sentence conflicts with Eq. (15). For $`n=2`$ it would give 12. The precise problem settled here is which endpoint of **$`5\le \mathrm{rank}(|R_5\rangle)\le6`$** holds, using CP rank as in Eq. (1) and the graph in Fig. 2. The theorem proved is
 ```math
-\operatorname{rank}_{\mathbb C}
+\mathrm{rank}_{\mathbb C}
 \left(2^{-5/2}\sum_{a,b,c,d,e\in\{0,1\}}
 (-1)^{ab+bc+cd+de+ea}|abcde\rangle\right)=6 .
 ```

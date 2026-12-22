@@ -21,7 +21,7 @@ Their superscript denotes a distance parameter. Write $a_n=b^\ell(3,3,n)$, for i
 |$\ge7$|$6\ell-9$|$6\ell-9$|$6\ell-8$| see §3 |
 
 * For $1\le\ell\le6$, use the $\ell$th pair in the [coefficient appendix](cert/small.json), also printed at the end. Section 2 gives a uniform construction without the appendix.
-* For $\ell\ge7$, set $m=\ell-3$, $S_j=\sum_{h=0}^{j-1}x^h$, $t=x^m S_m$, $u=(S_m,S_{m+1},S_{m+2})^T$, $W=\operatorname{diag}(4,4,1)$. Put
+* For $\ell\ge7$, set $m=\ell-3$, $S_j=\sum_{h=0}^{j-1}x^h$, $t=x^m S_m$, $u=(S_m,S_{m+1},S_{m+2})^T$, $W=\mathrm{diag}(4,4,1)$. Put
 
 $$
  B=\begin{pmatrix}a&b\\c&d_0\end{pmatrix}
@@ -36,7 +36,7 @@ $$
 
 Then the answer is
 $$
- \boxed{Q=\det(I-tA),\qquad P=xu^TW\operatorname{adj}(I-tA)u.}
+ \boxed{Q=\det(I-tA),\qquad P=xu^TW\mathrm{adj}(I-tA)u.}
 $$
 
 For every distance, set $a_j=0$ for $j\le0$ as a series convention. **All initial values and all later terms** follow from
@@ -85,7 +85,7 @@ The same checker verifies coprimality by polynomial division modulo 65537. It te
 
 First let $H$ be any nonempty finite connected graph of diameter $D$, with its own shortest-path distance $d$. Use $H\mathbin{\square}P_n$, whose distance is again the sum of the factor distances. Assume $\ell\ge\max(1,2D-1)$. At most one center (selected vertex) fits per layer. A maximal selection is nonempty. List its centers by increasing layer.
 
-Write $E_i=\sum_{j=0}^{\ell-\operatorname{ecc}(i)}x^j$ where eccentricity is the largest distance from $i$. For consecutive sites $i,j$ define
+Write $E_i=\sum_{j=0}^{\ell-\mathrm{ecc}(i)}x^j$ where eccentricity is the largest distance from $i$. For consecutive sites $i,j$ define
 $$
  L_{ij}=\ell+1-d(i,j),\qquad
  R_{ij}=2\ell+1-\max_{u\in H}(d(i,u)+d(j,u)),\qquad
@@ -106,13 +106,13 @@ $$
 $$
 Here $m\ge4$ ensures the upper exponent is at least the lower. Since $j\mapsto\bar j$ permutes each target type, summing over it gives $t$ times the type sum of $x^{4-d(i,j)}$. This last monomial factors coordinatewise. In one coordinate, aggregating $x^{2-|a-b|}$ over outside values and the middle gives the two rows of $B$. Multiplying two coordinate contributions and collecting by target type gives exactly $A$. Thus the induced matrix is $tA$. The initial sum over sites supplies $W$, proving the displayed formula for $P,Q$.
 
-For clarity on evaluation, let $\delta=\det B=x^4-x^2$ and $T_0=\operatorname{tr}A$. Expansion gives
+For clarity on evaluation, let $\delta=\det B=x^4-x^2$ and $T_0=\mathrm{tr}\,A$. Expansion gives
 $$
  Q=1-tT_0+t^2\delta T_0-t^3\delta^3.
 $$
 Indeed $A$ acts on symmetric tensors of degree two, with eigenvalues $\lambda^2,\lambda\mu,\mu^2$ if $B$ has eigenvalues $\lambda,\mu$ (triangularize over an algebraic closure). Their product is $\delta^3$ and the sum of pair products is $\delta T_0$. Multiplication by $I-tA$ or Cayley–Hamilton yields
 $$
- \operatorname{adj}(I-tA)=(1-tT_0+t^2\delta T_0)I+t(1-tT_0)A+t^2A^2.
+ \mathrm{adj}(I-tA)=(1-tT_0+t^2\delta T_0)I+t(1-tT_0)A+t^2A^2.
 $$
 As $WA$ is symmetric by the site sum, the $A^2$ term can be evaluated using $(Au)^TW(Au)$.
 
@@ -127,13 +127,13 @@ $$
  v=(1,x,x^2)^T,\qquad w=\mathbf 1-zv,\qquad M=(1-x)I-z(1-z)A,
 $$
 $$
- C(x,z)=\det M,\qquad H(x,z)=w^TW\operatorname{adj}(M)w.
+ C(x,z)=\det M,\qquad H(x,z)=w^TW\mathrm{adj}(M)w.
 $$
 Here $H(x,z)$ denotes a polynomial. On putting $z=x^m$ we get
 $$
  C(x,x^m)=(1-x)^3 Q,\qquad x H(x,x^m)=(1-x)^4 P.
 $$
-Both polynomials have degrees at most 6 in $z$ and at most 12 in $x$ separately, since entries of $M$ have degrees at most 2 and 4 respectively, and entries of $w$ at most 1 and 2. Both coefficients of $z^6$ equal $\delta^3$. For $C$ this follows from $\det A=\delta^3$. For $H$ the coefficient is $v^TW\operatorname{adj}(A)v$. The last column of $A$ equals $x^2v$ and $v^TW(0,0,1)^T=x^2$, giving the claim by multiplying through by $x^2$. Hence for $m\ge4$ the term at degree $6m+12$ after substitution comes only from $z^6$, with coefficient 1. This proves the claimed degrees $6m+9$ and leading coefficients $-1$ for $Q$ and $1$ for $P$.
+Both polynomials have degrees at most 6 in $z$ and at most 12 in $x$ separately, since entries of $M$ have degrees at most 2 and 4 respectively, and entries of $w$ at most 1 and 2. Both coefficients of $z^6$ equal $\delta^3$. For $C$ this follows from $\det A=\delta^3$. For $H$ the coefficient is $v^TW\mathrm{adj}(A)v$. The last column of $A$ equals $x^2v$ and $v^TW(0,0,1)^T=x^2$, giving the claim by multiplying through by $x^2$. Hence for $m\ge4$ the term at degree $6m+12$ after substitution comes only from $z^6$, with coefficient 1. This proves the claimed degrees $6m+9$ and leading coefficients $-1$ for $Q$ and $1$ for $P$.
 
 Write $S$ for the $12\times12$ matrix formed by the six coefficient rows of $z^jH$ followed by the six of $z^jC$, $j=0,\ldots,5$ in each group, in increasing powers $z^0,\ldots,z^{11}$. The needed finite polynomial identity is
 $$
@@ -165,9 +165,9 @@ Indeed shifting past the first layer reduces each ball radius by one. The new fo
 
 For any nonempty finite connected section $K$, let $s$ be the number of vertex orbits under its automorphisms. Let $q_\ell$ be the minimum eventual homogeneous order for the corresponding count on $K\mathbin{\square}P_n$ at distance $\ell$. Then **there are an integer $0\le a\le 2s$ and a periodic integer sequence $c_\ell$ such that $q_\ell=a\ell+c_\ell$ for all sufficiently large $\ell$**. We give a proof since it explains why elimination is useful beyond the square.
 
-Write $D=\operatorname{diam}K$, $m=\ell+1-D$ and $z=x^m$. In §3, after multiplication by $1-x$, the end weights and gap entries become
+Write $D=\mathrm{diam}\,K$, $m=\ell+1-D$ and $z=x^m$. In §3, after multiplication by $1-x$, the end weights and gap entries become
 $$
- 1-zx^{D-\operatorname{ecc}(i)},\qquad
+ 1-zx^{D-\mathrm{ecc}(i)},\qquad
  zx^{D-d(i,j)}-z^2x^{2D-\max_u(d(i,u)+d(j,u))}.
 $$
 These formulas apply in the same large-distance range as §3 and have no negative exponents. As before the end vector is constant on orbits, and the induced gap matrix is obtained by summing over each target orbit for one source representative. The multiplicities at the start are the orbit sizes. Clearing denominators in the inverse-matrix formula gives a rational function of $x,z$ whose denominator is $1-x$ times the determinant of $(1-x)I$ minus the matrix of cleared gap entries (that is, the determinant is taken after subtraction). Hence the denominator has $z$-degree at most $2s$ and constant term 1. Cancel all bivariate common factors over $\mathbb Q$ and call the reduced pair $U,V$. Normalize $V(0,0)=1$. For large $m$ the degree of $V(x,x^m)$ is $am+b$ where $a=\deg_z V$ and $b$ is the $x$-degree of its leading $z$-coefficient. This follows by comparing finitely many monomials. The numerator is nonzero since the counts are positive.

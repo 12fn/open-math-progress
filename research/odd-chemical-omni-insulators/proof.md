@@ -15,7 +15,7 @@ The answers are **yes** and **false**, respectively.
 The base graph here is finite, undirected, simple and connected. Both papers impose maximum degree at most three (MATCH §§3–4 and the definition of chemical graph, Croat. Chem. Acta p. 449). All edges have unit weight. Let $`A`$ be its ordinary zero-one adjacency matrix. In MATCH a loop at $`i`$ in the conduction graph represents conduction at the Fermi level when both contacts are at $`i`$. The ipso omni-insulation condition is absence of all these loops. By Theorem 3 this requires nullity zero. By Theorem 2 in that case booleanising the inverse places a loop exactly when the corresponding diagonal entry is nonzero. Thus the test is
 ```math
 \det A\ne0,\qquad (A^{-1})_{ii}=0\quad\text{for every }i.
-\tag{1}
+\qquad\text{(1)}
 ```
 Equivalently, by the cofactor formula, every principal submatrix obtained by deleting one row and the corresponding column has zero determinant while the whole matrix is nonsingular. Those submatrices are the adjacency matrices of the cards in the deck. This is precisely NSSD (2016, p. 450). Interlacing gives nullity one on each card, also agreeing directly with the insulating ipso row of MATCH Table 1.
 

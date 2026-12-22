@@ -10,20 +10,20 @@ E=\sum_i e_i,\quad S=\sum_i s_i,\quad Q=\prod_i q_i.
 Take complex data satisfying
 ```math
 \Delta=\prod_i (m_i a_i b_i)\prod_{i<j}(a_i-a_j)(b_i-b_j)\ne0.
-\tag{1}
+\qquad\text{(1)}
 ```
 In $\mathbb A^2\times(\mathbb G_m)^n$ consider the scheme $X$ cut out by
 ```math
 r_i^{q_i}=(z-a_i)(w-b_i),\qquad
 (z,w)=\sum_i m_i r_i^{-p_i}(z-a_i,w-b_i).
-\tag{2}
+\qquad\text{(2)}
 ```
 Here $z,w$ are independent isotropic coordinates. The variables $r_i$ run through all branches, and zero position coordinates are allowed.
 
 **Then $`X`$ is finite of length**
 ```math
 \boxed{N=Q\left[1+E^2-\sum_i s_i^2\right].}
-\tag{3}
+\qquad\text{(3)}
 ```
 Length is the dimension of the coordinate algebra over $\mathbb C$, equivalently the sum of the dimensions of the local algebras. The formula holds for every parameter in (1). For each exponent list, the points are simple on a nonempty Zariski open set of parameters. In fact, with any such data fixed, replacing $m_i$ by $\varepsilon m_i$ gives only simple points for all but finitely many $`\varepsilon\in\mathbb C^*`$, including all sufficiently small nonzero scalars.
 
@@ -41,14 +41,14 @@ We verify the degree, the finite chart and the places at infinity. We use the st
 
 Inductively the chart is integral. Start with the affine line. Before adjoining $u_i$, any point over $a_i$ has $z-a_i$ as uniformizer by the previous paragraph and distinctness of the sites. Hence $T^{q_i}-(z-a_i)$ is Eisenstein there for $q_i>1$ and is linear for $q_i=1$. The generic algebra remains a field, of degree multiplied by $q_i$. The affine algebra injects into it by freeness. This proves the induction. The full smooth chart is normal and finite over the affine line, hence is exactly its normalization in this field. Thus $A$ has degree $Q$ over the line, with $Q/q_i$ points of index $q_i$ over $a_i$ by independent choices of the other roots. We call all these fibers site fibers even in the unramified case.
 
-**Infinity.** Write $\ell=\operatorname{lcm}_i q_i$ and $\lambda_i=\ell/q_i$. At a place over infinity let $h$ be the pole order of $z$. Then $q_i\operatorname{ord}(u_i)=-h$, so $\ell\mid h$. For the opposite bound, in the completed base field $\mathbb C((x))$, $x=1/z$, all roots are in $\mathbb C((x^{1/\ell}))$ since they have the form
+**Infinity.** Write $\ell=\mathrm{lcm}_i q_i$ and $\lambda_i=\ell/q_i$. At a place over infinity let $h$ be the pole order of $z$. Then $q_i\mathrm{ord}(u_i)=-h$, so $\ell\mid h$. For the opposite bound, in the completed base field $\mathbb C((x))$, $x=1/z$, all roots are in $\mathbb C((x^{1/\ell}))$ since they have the form
 ```math
 \zeta_i x^{-1/q_i}(1-a_i x)^{1/q_i},\qquad \zeta_i^{q_i}=1
 ```
 with the binomial series of constant term one. The completed field at each place is generated over the completed base by the images of the $u_i$ (the resulting finite subextension is complete and contains the dense original field). Embedded in an algebraic closure of the completed base, it is therefore a subfield of this degree-$`\ell`$ extension. Its ramification index $h$ is at most $\ell$. Consequently every index is $\ell$. The fiber has $Q/\ell$ points since the sum of the indices is the degree, all residue fields being $\mathbb C$. For any uniformizer $t$ there we have
 ```math
 z=t^{-\ell}Z,\qquad u_i=t^{-\lambda_i}U_i
-\tag{4}
+\qquad\text{(4)}
 ```
 with $Z,U_i$ units. This computation avoids using singular points of a naive projective closure.
 
@@ -58,7 +58,7 @@ Define $B$ in the same way with $w,b_i,v_i$ in place of $z,a_i,u_i$. Denote the 
 ```math
 f=z-\sum_i m_i u_i^{-d_i}v_i^{-p_i},\qquad
 g=w-\sum_i m_i u_i^{-p_i}v_i^{-d_i}.
-\tag{5}
+\qquad\text{(5)}
 ```
 The coordinate algebra cut out by $f,g$ on $P^\circ$ is still free of rank $Q$ over that of $X$, by base change. In particular finite dimension upstairs implies finite dimension downstairs and the lengths differ by exactly $Q$, including at special masses.
 
@@ -74,7 +74,7 @@ and likewise define $D_B,H_B$. The rational functions $f,g$ give regular section
 D&=\deg D_A=\deg D_B=\ell\,Q/\ell+\sum_i d_i Q/q_i=Q(1+S),\\
 H&=\deg H_A=\deg H_B=\sum_i p_i Q/q_i=QE .
 \end{aligned}
-\tag{6}
+\qquad\text{(6)}
 ```
 Let $Y$ be the common zero scheme of $F,G$. It restricts to the two equations (5) on $P^\circ$.
 
@@ -92,7 +92,7 @@ Suppose the vanishing roots are $x=u_i$ and $y=v_j$ with $i\ne j$. Using regular
 F&=x^{d_i}y^{p_j}R-m_i v_i^{-p_i}y^{p_j}-m_j u_j^{-d_j}x^{d_i},\\
 G&=x^{p_i}y^{d_j}T-m_i v_i^{-d_i}y^{d_j}-m_j u_j^{-p_j}x^{p_i}.
 \end{aligned}
-\tag{7}
+\qquad\text{(7)}
 ```
 In the coefficient matrix on $(x^{d_i},y^{d_j})^t$, absorb the first term of $F$ into the first column and the first term of $G$ into the second. The off-diagonal entries are divisible by $y^{q_j}$ and $x^{q_i}$ respectively. The diagonal residues are those of $-m_j u_j^{-d_j},-m_i v_i^{-d_i}$, both nonzero. The matrix is invertible. The ideal is $(x^{d_i},y^{d_j})$, of length $d_i d_j$.
 
@@ -106,7 +106,7 @@ C&=Z-\sum_{i\ne j}m_i t^{k_i} U_i^{-d_i}v_i^{-p_i},\\
 G&=y^{d_j}D'-m_j U_j^{-p_j}t^{k_j},&
 D'&=w-\sum_{i\ne j}m_i t^{k_i} U_i^{-p_i}v_i^{-d_i}.
 \end{aligned}
-\tag{8}
+\qquad\text{(8)}
 ```
 All coefficients are regular. On $(t^{k_j},y^{d_j})^t$ the matrix is
 ```math
@@ -135,7 +135,7 @@ For effective divisors $I,J$ of degrees $i,j$ on the respective curves,
 ```
 Indeed subtracting a point from a line bundle on a curve decreases Euler characteristic by one by the restriction exact sequence. Starting on the product, subtract the $j$ horizontal fibers one at a time. Each restriction is trivial on $A$ since a pullback from $B$ restricts to a constant line. Then subtract the $i$ vertical fibers, each restriction giving $\mathcal O_B(-J)$ up to a constant line. This works with repeated points as well. Taking Euler characteristics in the resolution cancels the constant and linear terms. Since a finite scheme has Euler characteristic equal to length, we obtain
 ```math
-\operatorname{length} Y=(D+H)(H+D)-DH-HD=D^2+H^2 .
+\mathrm{length}\, Y=(D+H)(H+D)-DH-HD=D^2+H^2 .
 ```
 
 For each ordered $i\ne j$ there are $(Q/q_i)(Q/q_j)$ finite crossings of type (7). For each $j$ there are $(Q/\ell)(Q/q_j)$ crossings of type (8) in each orientation. Their respective total lengths are
@@ -145,7 +145,7 @@ Q^2\sum_{i\ne j}s_i s_j,\qquad 2Q^2\sum_j e_j s_j .
 Subtracting them and applying the rank-$`Q`$ cover now gives
 ```math
 \begin{aligned}
-Q\operatorname{length} X
+Q\mathrm{length}\, X
 &=Q^2\left((1+S)^2+E^2-\sum_{i\ne j}s_i s_j-2\sum_i e_i s_i\right)\\
 &=Q^2\left(1+E^2-\sum_i s_i^2\right),
 \end{aligned}
@@ -154,7 +154,7 @@ since $\sum_{i\ne j}s_i s_j=S^2-\sum_i s_i^2$ and $e_i s_i=s_i+s_i^2$. This prov
 ```math
 N=Q+\sum_i (2p_i-q_i)\frac Q{q_i}
 +\sum_{i\ne j}p_i p_j\frac Q{q_i q_j}.
-\tag{9}
+\qquad\text{(9)}
 ```
 The last expression exhibits integrality, positivity and the convention for $n=1$, when $N=2p_1$. At $e_i=3/2$ throughout it gives $2^{n-2}(9n^2-n+4)$.
 

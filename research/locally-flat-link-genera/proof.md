@@ -20,11 +20,11 @@ In [*On classical upper bounds for slice genera*, arXiv:1611.02679v3](https://ar
 
 The definition immediately above it specifies oriented, connected, properly embedded, locally flat, with oriented boundary and infinite cyclic complement group. See also Definition 19 and the proof on pp. 15–16. The later knot-only discussion in parts of the introduction does not restrict this theorem. In §2 their Seifert surfaces are connected. For such a surface of genus $`g`$ with $`r`$ boundary circles, write $`n=2g+r-1`$, and let $`V`$ be its Seifert matrix. Our certificates use basis vectors as **rows** of an integral matrix $`B`$ of height $`2k`$. Put $`A=BVB^T`$. If
 ```math
-\det(tA-A^T)=t^k,                                      \tag{1}
+\det(tA-A^T)=t^k,\qquad\text{(1)}
 ```
 then $`A-A^T`$ is unimodular by evaluation at 1. This gives independence and a retraction onto the row span, by pairing against the rows with the skew form and applying its restricted inverse. Thus one can complete these rows to an integral basis. The block definition on p. 1, equivalently §2 Definition 5 and (2), gives
 ```math
-g_t\le g_{\mathbb Z}\le g_{\rm alg}\le g-k.                       \tag{2}
+g_t\le g_{\mathbb Z}\le g_{\rm alg}\le g-k.\qquad\text{(2)}
 ```
 Changing the push-off convention by transposing or changing overall sign preserves (1). The empty block has determinant one. In the full-rank case $`k=g`$ and $`r=2`$, the result has genus zero with two boundary circles, hence is an annulus. In the geometric proof a disk for a knot of Alexander polynomial one receives exactly one band in this case.
 
@@ -33,9 +33,9 @@ Changing the push-off convention by transposing or changing overall sign preserv
 Here is a derivation of the matrix algorithm, so the topology does not depend on trusting the source of the workbook matrices.
 
 1. Use [LinkInfo PD order](https://knotinfo.org/linkinfo/descriptions/pd_notation_vector.html), counterclockwise starting at the incoming underpass. The labels increase along each component and wrap in its own consecutive interval. For $`(a,b,c,d)`$ the underpass is $`a\to c`$. Write $`x\to y`$ for the overpass, and put $`s=+1`$ for $`d\to b`$, $`-1`$ for $`b\to d`$. This is the sign of the ordered pair (over tangent, under tangent) in the projection plane. The search finds label intervals by following opposite ports. The verifier uses the independent release crossing signs, checks every successor, the label intervals, the entire signed linking matrix by half crossing sums, the component count, orientation suffix and the Euler test for the rotation system. It also checks the zero-based release PD against the workbook. In particular even a linking number of zero does not leave a component reversal to guess.
-2. Smooth $`a\to y, x\to c`$. Record a positive port $`+j`$ at $`a`$, a negative port $`-j`$ at $`x`$, with $`j`$ the crossing number in input order starting at one. The ports run in oriented boundary order on each Seifert disk. Direct the band core from the positive to the negative port. The side on which it attaches is left for $`s\operatorname{sign}(\text{port})=+1`$, right otherwise. Indeed with the underpass running east and the positive crossing overpass south, the incoming underpass turns south and the band is on its left. Reversing the overpass interchanges the sides.
+2. Smooth $`a\to y, x\to c`$. Record a positive port $`+j`$ at $`a`$, a negative port $`-j`$ at $`x`$, with $`j`$ the crossing number in input order starting at one. The ports run in oriented boundary order on each Seifert disk. Direct the band core from the positive to the negative port. The side on which it attaches is left for $`s\mathrm{sign}(\text{port})=+1`$, right otherwise. Indeed with the underpass running east and the positive crossing overpass south, the incoming underpass turns south and the band is on its left. Reversing the overpass interchanges the sides.
 3. The surface retracts to the disk and band graph. Its incidence matrix has columns with entries $`+1,-1`$ at the two ports. Deleting one row and eliminating columns in input order gives a pivot tree (full row rank is checked). Each free edge with coefficient one, the other free edges zero, determines its unique integral fundamental cycle. This follows also by solving on the tree from its leaves. These cycles in free-edge order form our basis. The search used forest paths, the checker uses integral row operations. Each cycle visits each disk at most once.
-4. For two basis circulations $`u,v`$, draw oriented chords from incoming to outgoing port in the disks. At each disk traversed by both, count the incoming end of $`v`$ with weight $`+1`$, its outgoing end with weight $`-1`$, when strictly between the start and finish of the $`u`$ chord in positive boundary order. Give endpoints at ties half weight. Sum to get $`I`$. This is oriented intersection. For distinct endpoints the formula is the signed interleaving test in an oriented disk. For shared bands push the second curve within the surface to either side, parallel in every band, and average the two intersection counts. Both perturbations give the same algebraic intersection, and a shared endpoint moves to opposite sides in the two counts. With $`V(u,v)=\operatorname{lk}(u^+,v)`$, $`V(u,v)-V(v,u)=I`$, by moving the first push-off across the surface. In coordinates with positive normal up, the swept strip is oriented by (up, first tangent).
+4. For two basis circulations $`u,v`$, draw oriented chords from incoming to outgoing port in the disks. At each disk traversed by both, count the incoming end of $`v`$ with weight $`+1`$, its outgoing end with weight $`-1`$, when strictly between the start and finish of the $`u`$ chord in positive boundary order. Give endpoints at ties half weight. Sum to get $`I`$. This is oriented intersection. For distinct endpoints the formula is the signed interleaving test in an oriented disk. For shared bands push the second curve within the surface to either side, parallel in every band, and average the two intersection counts. Both perturbations give the same algebraic intersection, and a shared endpoint moves to opposite sides in the two counts. With $`V(u,v)=\mathrm{lk}(u^+,v)`$, $`V(u,v)-V(v,u)=I`$, by moving the first push-off across the surface. In coordinates with positive normal up, the swept strip is oriented by (up, first tangent).
 5. If the cycles use the same complementary region of the smoothed circles, set
 ```math
 V(u,v)=\frac{I-\sum_j s_j u_jv_j}{2}.
@@ -70,7 +70,7 @@ The nine kernels written in the workbook's own coordinates also pass (1). For an
 
 ## Obstructions
 
-Write $`H=V+V^T`$, $`s=\operatorname{sign}H`$, $`z=\operatorname{null}_{\mathbb Q}H`$, $`D=|\det H|`$. We give the arguments also for singular forms, since ignoring nullity loses rows.
+Write $`H=V+V^T`$, $`s=\mathrm{sign}\,H`$, $`z=\mathrm{null}_{\mathbb Q}H`$, $`D=|\det H|`$. We give the arguments also for singular forms, since ignoring nullity loses rows.
 
 ### Branched covers and rank
 
@@ -87,22 +87,22 @@ By Gordon–Litherland, *On the signature of a link*, Invent. Math. **47** (1978
 
 Glue $`X`$ and $`-W`$. The closed cover has signature zero by [Geske–Kjuchukova–Shaneson, Theorem 1](https://arxiv.org/pdf/1901.05858v3). The closed oriented branch surface in the four-sphere has self-intersection zero, and the normal Euler number upstairs is also zero because squaring normal fibers doubles it downstairs. By signature additivity $`W`$ has signature $`s`$. Consequently
 ```math
-|s|+z\le 2h+r-1.                                   \tag{3}
+|s|+z\le 2h+r-1.\qquad\text{(3)}
 ```
 This proves the lower bounds marked **sharp** and **sig** by exact rational inertia.
 
 If $`z=b`$, there is a further test. The closed cover has rational second Betti number $`n+b`$ by Euler characteristic or Mayer–Vietoris. The form on $`X`$ embeds over the rationals in this closed form, since $`H_2(Y)\to H_2(W)`$ is injective over the rationals. Choose a nondegenerate complement to its radical inside $`H_2(X)`$. Its orthogonal complement in the closed space has dimension $`2b`$ and contains the $`b`$-dimensional radical as a totally isotropic subspace. Such a nonsingular form has determinant $`(-1)^b`$ times a square, by completing an isotropic basis. The closed form is integrally unimodular on free homology. Hence every nonzero principal minor of size $`n-b`$ of $`H`$ has square absolute value (a rational square that is an integer is an integral square). For **singular**, both orientations of L11n247 have $`z=1`$ and such a minor of value $`-17`$, excluding an annulus.
 
-If the exterior group is infinite cyclic then $`\pi_1 W=1`$. In the unbranched cover of the exterior the meridian square generates, and filling kills it and introduces no generators since the vertical circle bundle surjects on the disk bundle group. The pair sequence now gives an integral presentation of $`H_1(Y)`$ by the free intersection matrix $`Q`$ of $`W`$, of size $`b`$. In detail $`H_2(W,Y)\cong H^2(W)\cong\operatorname{Hom}(H_2(W),\mathbb Z)`$, so torsion in the domain is immaterial. For any prime $`p`$,
+If the exterior group is infinite cyclic then $`\pi_1 W=1`$. In the unbranched cover of the exterior the meridian square generates, and filling kills it and introduces no generators since the vertical circle bundle surjects on the disk bundle group. The pair sequence now gives an integral presentation of $`H_1(Y)`$ by the free intersection matrix $`Q`$ of $`W`$, of size $`b`$. In detail $`H_2(W,Y)\cong H^2(W)\cong\mathrm{Hom}(H_2(W),\mathbb Z)`$, so torsion in the domain is immaterial. For any prime $`p`$,
 ```math
-\dim_{\mathbb F_p}\ker(H\bmod p)\le 2h+r-1.               \tag{4}
+\dim_{\mathbb F_p}\ker(H\bmod p)\le 2h+r-1.\qquad\text{(4)}
 ```
 
 ### Two-component minor tests
 
 Let $`r=2`$ and $`p`$ be an odd prime dividing $`D\ne0`$. Denote by $`m_i`$ the principal minor deleting position $`i`$. The following condition obstructs a cyclic-complement annulus, and when $`v_p(D)`$ is odd it obstructs **any** locally flat annulus. The test is
 ```math
-(-1)^g m_i\text{ is a nonsquare unit modulo }p.      \tag{5}
+(-1)^g m_i\text{ is a nonsquare unit modulo }p.\qquad\text{(5)}
 ```
 This is a local case of the isotropy bound of Florens and Orevkov cited below. Here is a direct proof. The boundary linking pairing of a four-manifold whose intersection matrix presents boundary homology is represented by minus the inverse, modulo integers, with simultaneous sign reversal harmless. For the more general use here, localize at $`p`$, over $`R=\mathbb Z_{(p)}`$. With $`Y`$ a rational homology sphere and $`T`$ the image of torsion in $`H^2(W;R)\to H^2(Y;R)`$, one has
 ```math
@@ -114,7 +114,7 @@ For an annulus $`Q`$ has size one and signature $`s=\pm1`$. At each prime the or
 ```math
 p^{2a}m_i/\det H \equiv s u^2 v^2/D \pmod R
 ```
-for a local unit $`v`$. Multiply by $`D/p^{2a}`$ and reduce modulo $`p`$. Since $`\operatorname{sign}(\det H)=(-1)^g s`$, we get $`(-1)^g m_i\equiv (u v/p^a)^2`$, as claimed. Thus (5) forces $`e=2a`$, impossible for odd $`e`$ or for a cyclic exterior (where $`T=0`$).
+for a local unit $`v`$. Multiply by $`D/p^{2a}`$ and reduce modulo $`p`$. Since $`\mathrm{sign}(\det H)=(-1)^g s`$, we get $`(-1)^g m_i\equiv (u v/p^a)^2`$, as claimed. Thus (5) forces $`e=2a`$, impossible for odd $`e`$ or for a cyclic exterior (where $`T=0`$).
 
 There is also a short independent proof for odd $`e`$ that avoids linking pairings altogether. By [Florens–Orevkov, proof of Theorem 5.6](https://arxiv.org/pdf/2405.14076v2#page=21), an annulus gives a totally isotropic rational $`g`$-plane for $`H`$ (the kernel has dimension at least $`(2g+1)-(g+1)`$). If the minor is a unit, diagonalize by blocks over the local ring into the principal block of determinant $`m_i`$ and the scalar $`\det H/m_i`$. Divide the last basis vector by $`p^{(e-1)/2}`$, a rational change making the scalar have valuation one. Intersect the plane with the new local lattice. The intersection is saturated, hence reduces to dimension $`g`$. No primitive isotropic vector can have first block divisible by $`p`$, since the last term of its norm would have valuation one and the other terms valuation at least two. Thus the reduction projects to a totally isotropic half-dimensional subspace of the nonsingular principal block. A basis starting with that subspace exhibits the determinant as $`(-1)^g`$ times a square, a contradiction. This proves the ordinary obstruction without any splitting theorem.
 
@@ -143,7 +143,7 @@ Then no planar surface exists. By [Florens–Orevkov v2, Theorem 5.6 and its pro
 For **arf**, use [Florens–Orevkov, §6.2, Theorem 6.7](https://arxiv.org/pdf/2405.14076v2#page=27), crediting Robertello. Proper means that each component has even linking with the union of the others. LinkInfo's [description](https://knotinfo.org/linkinfo/descriptions/arf_invariant.html) uses the more restrictive wording “all linking numbers even”. Even with an undefined table entry, we can apply the implication
 ```math
 \sum_{x\in\mathbb F_2^n}(-1)^{x^TVx} < 0
-\quad\Longrightarrow\quad g_t\ge1 .                      \tag{6}
+\quad\Longrightarrow\quad g_t\ge1 .\qquad\text{(6)}
 ```
 For clarity, here is a proof avoiding any ambiguity over the kernel in the quadratic-form convention. The polar form is the mod-two intersection form, with radical $`R_0`$ generated by the boundary classes. The quadratic function on such a generator is the total linking with the other components modulo two, since the entire boundary pairs to zero. A negative sum forces the quadratic function to vanish on the radical by translation. On the symplectic quotient this is precisely Arf one.
 
@@ -155,7 +155,7 @@ A movie starts at the oriented PD diagram. Every saddle is an oriented surgery. 
 
 The lists in the certificates use Regina 7.3.1.1 indices, starting at zero in the current diagram. Operations 0, 1, 2 and 4 take a crossing and mean oriented resolution, Reidemeister I removal, Reidemeister II removal and crossing change. Operation 3 is Reidemeister III at a crossing and side. Operation 5 adds a Reidemeister II pair and specifies the upper and lower arcs by crossing, strand and side. The verifier asks Regina to check legality, and checks the PD read-back on input.
 
-Operation 6 is an oriented band. Its arguments are $`u,s,\text{path},v,k`$. An arc is labeled by its initial visit $`2i+j`$ with $`j=0`$ under and $`1`$ over. The band leaves arc $`u`$ on side $`s`$ (left is positive). Each path triple specifies a crossed arc, the side approached and whether the band passes over (positive) or under. It ends at $`v`$ with $`|k|`$ half twists of crossing sign $`\operatorname{sign}k`$. The checker verifies distinct traversed faces and follows clockwise turns at vertices to enumerate arcs around the same face, keeping that face on the left. Used arcs must be distinct. For these certificates the path has at most one intermediate crossing, and if present it goes to a different face. Thus one can draw an embedded strip by joining the indicated points in the faces, widening slightly and putting all twists at the end.
+Operation 6 is an oriented band. Its arguments are $`u,s,\text{path},v,k`$. An arc is labeled by its initial visit $`2i+j`$ with $`j=0`$ under and $`1`$ over. The band leaves arc $`u`$ on side $`s`$ (left is positive). Each path triple specifies a crossed arc, the side approached and whether the band passes over (positive) or under. It ends at $`v`$ with $`|k|`$ half twists of crossing sign $`\mathrm{sign}\,k`$. The checker verifies distinct traversed faces and follows clockwise turns at vertices to enumerate arcs around the same face, keeping that face on the left. Used arcs must be distinct. For these certificates the path has at most one intermediate crossing, and if present it goes to a different face. Thus one can draw an embedded strip by joining the indicated points in the faces, widening slightly and putting all twists at the end.
 
 For the local crossing rule, look along the strip from its start. The outgoing boundary strand is on the left for $`s=1`$, right otherwise. On approach to an arc from side $`h`$, the traversed arc meets that strand first exactly when $`hs=-1`$. The signs of the outgoing and returning crossings are $`ho,-ho`$ with $`o=1`$ for passage over, by the determinant convention above. At a twist the outgoing strand is over exactly when the required sign is minus its current side sign, and side changes after each twist. The ending side must equal $`(-1)^{|k|}s`$. This explains the direct splicing of the two oriented traversals in the verifier. The checker rebuilds the link from the new signed visit sequences before continuing. The movies for L10a69{1} and L10a79{0} each use a merge and a split with two final disks, showing that the cyclic restriction in (5) at repeated primes matters.
 

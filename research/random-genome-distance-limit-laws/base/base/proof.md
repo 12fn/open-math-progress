@@ -29,7 +29,7 @@ For fixed \(B\), distribute its \(n\) labeled edges into blocks of sizes \(p\), 
 \]
 choices of \(G\). Multiply by \(D(p)\) to count pairs \((G,J)\). Choosing \(J\) first gives \(L_n C(p)\), since the colored cycle \((J,B)\) can be mapped to \((I,B)\) by relabeling the vertices. Consequently
 \[
- C(p)=\frac{2n}{2^\ell z_p}D(p). \tag{1}
+ C(p)=\frac{2n}{2^\ell z_p}D(p).\qquad\text{(1)}
 \]
 
 ### Contraction
@@ -38,7 +38,7 @@ We have \(D((1))=1\). At weight \(n>1\), select any occurrence of a part \(j\) a
 \[
  D(p)=(j-1)D(S,j-1)
      +\sum_{a=1}^{j-2}D(S,a,j-1-a)
-     +\sum_{k\in S}2k D(S\setminus\{k\},j+k-1). \tag{2}
+     +\sum_{k\in S}2k D(S\setminus\{k\},j+k-1).\qquad\text{(2)}
 \]
 Omit the first term when \(j=1\). Each occurrence in the last sum is used separately.
 
@@ -59,13 +59,13 @@ This linear extension is important when computing on individual monomials. Defin
 \[
  T f=\sum_i\left(\frac{2}{h_i}t_i\partial_i^2 f+h_i\partial_i f\right)
    +2\sum_{i<k}Q_{ik}\left(h_k t_i\partial_i f-h_i t_k\partial_k f\right).
- \tag{3}
+\qquad\text{(3)}
 \]
 It lowers total degree by one and has integer matrix entries. The numerator inside each quotient on \(R_j\) is \(j h_i h_k(t_i^j-t_k^j)\), divisible by \(t_i-t_k\). By the product rule for the numerator this remains true on products of the \(R_j\). On such products the entire quotient term acts by the ordinary first-order product rule.
 
 **Single factor.** For \(j\ge1\),
 \[
- T R_j=j(j-1)R_{j-1}+j\sum_{a=0}^{j-1} R_a R_{j-1-a}. \tag{4}
+ T R_j=j(j-1)R_{j-1}+j\sum_{a=0}^{j-1} R_a R_{j-1-a}.\qquad\text{(4)}
 \]
 To check this, expand the right-hand sum. For each pair \(i<k\) the two orders of the cross term give
 \[
@@ -82,7 +82,7 @@ as \(h_i+h_i^2=2\). This is precisely the first sum in (3) applied to \(R_j\). T
 **Two distinct factors.** The additional terms obtained by differentiating two occurrences, of lengths \(j,k\), give per unordered pair
 \[
  \sum_i 2\frac{2}{h_i} t_i(\partial_i R_j)(\partial_i R_k)
-    =4jk R_{j+k-1}. \tag{5}
+    =4jk R_{j+k-1}.\qquad\text{(5)}
 \]
 The untouched factors multiply (4) and (5). This accounts for every term, including equal lengths at different occurrences.
 
@@ -94,13 +94,13 @@ Define functionals on homogeneous polynomials by
 \]
 Then for every \(p\vdash n\),
 \[
- \boxed{\lambda_n R_p=2\,n!\,D(p).} \tag{6}
+ \boxed{\lambda_n R_p=2\,n!\,D(p).}\qquad\text{(6)}
 \]
 The initial value on \(R_1\) is 2. In the inductive step the smaller terms each supply the common factor \(2(n-1)!\). The weighted sum (2) supplies \(n D(p)\). There is no need to assume linear independence of the products \(R_p\).
 
 For one specified type we can therefore expand just \(R_p\) and compute
 \[
- C(p)=\frac{\lambda_n R_p}{(n-1)!\,2^\ell z_p}. \tag{7}
+ C(p)=\frac{\lambda_n R_p}{(n-1)!\,2^\ell z_p}.\qquad\text{(7)}
 \]
 The key to all the marked counts is to do the summation over types before applying this functional.
 
@@ -119,7 +119,7 @@ Let \([\,\cdot\,]_n\) select total degree \(n\) in \(t\) only. In the formal ser
 the identity follows by taking the \(m_j\)-th term in each exponential. Every fixed degree is a finite calculation. Extend \(\lambda_n\) coefficientwise over the marks. By (7) the desired polynomial is
 \[
  H_n(P)=\sum_{p\vdash n} C(p)\prod_{j\in p}P_j
-       =\frac{\lambda_n [K]_n}{(n-1)!}. \tag{8}
+       =\frac{\lambda_n [K]_n}{(n-1)!}.\qquad\text{(8)}
 \]
 In particular \(H_n(1)=L_n\).
 
@@ -132,7 +132,7 @@ Only three univariate series are needed since \(K\) is their product. For \(h=1,
 Formal differentiation and coefficient comparison give \(F_0^{(h)}=1\) and
 \[
  F_m^{(h)}=h\sum_{j=1}^m 2^{j-1}
-          \frac{(m-1)!}{(m-j)!}\,P_j F_{m-j}^{(h)}. \tag{9}
+          \frac{(m-1)!}{(m-j)!}\,P_j F_{m-j}^{(h)}.\qquad\text{(9)}
 \]
 All scalars are integers. For successive \(j\) the scalar starts at \(h\) and is multiplied by \(2(m-j)\).
 
@@ -143,7 +143,7 @@ Compute \(W_n(e)=\lambda_n(t^e)\) for nonnegative triples \(e\) of sum \(n\). St
                   W_{n-1}(e-b_i)\\
           &+2\sum_{i<k}(h_k e_i-h_i e_k)
                 \sum_{r=0}^{e_i-1} W_{n-1}\big(e-(r+1)b_i+r b_k\big).
-\end{aligned} \tag{10}
+\end{aligned}\qquad\text{(10)}
 \]
 Indeed \(Q_{ik}\) replaces \(t_i^{e_i}\) by the quotient of \(t_i^{e_i}-t_k^{e_i}\) by \(t_i-t_k\). Denote the inner sum by \(S_{ik}(e)\). It is zero when \(e_i=0\), and otherwise
 \[
@@ -157,7 +157,7 @@ Substitute the series and these weights into (8). The final formula is
   \frac{\displaystyle\sum_{a+b+c=n}
    W_n(a,b,c)\binom{n}{a,b,c}
    F_a^{(1)}F_b^{(1)}F_c^{(-2)}}
-       {2^n n!(n-1)!}.} \tag{11}
+       {2^n n!(n-1)!}.}\qquad\text{(11)}
 \]
 It involves no divisions on polynomials until the final coefficientwise exact division. The \(W_n\) need not be symmetric in \(a,b\). One can combine the two weights for \(a\ne b\) because the other factors are symmetric. In [signed.py](signed.py), `moments` implements (10), `factors` implements (9) and `evaluate` uses \(\binom n c\binom{n-c}a\) in (11), grouping the terms at fixed \(c\) before multiplying by \(F_c^{(-2)}\). All divisions, signs of final coefficients and totals are checked.
 
@@ -175,7 +175,7 @@ The minimum distances are
  d_4&=\lceil g/2\rceil
      =\sum_{j\in p}\lfloor j/3\rfloor+\lceil r_2/2\rceil
      =\left\lceil\frac{n-r_1-\lfloor r_2/2\rfloor}{3}\right\rceil .
- \end{aligned} \tag{12}
+ \end{aligned}\qquad\text{(12)}
 \]
 The last equality follows by writing \(n=3\sum\lfloor j/3\rfloor+r_1+2r_2\) and taking the two parities of \(r_2\).
 

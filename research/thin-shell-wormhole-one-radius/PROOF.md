@@ -60,7 +60,7 @@ S_s=-g/t,\qquad P_s=(g'+g/t)/2,\qquad tS_s'=-2(S_s+P_s).
 The static comparison curve need not obey the chosen equation of state. Choose $S(1)=S_s(1)$ and $P(1)=P_s(1)$. Their density difference $E=S-S_s$ satisfies
 
 ```math
-tE'=-2(E+P-P_s),\qquad E(1)=E'(1)=0. \tag{1}
+tE'=-2(E+P-P_s),\qquad E(1)=E'(1)=0.\qquad\text{(1)}
 ```
 
 The energy normalization in (16) is $\dot r^2/2+V=0$. Thus the first junction condition gives the unsquared equation
@@ -72,7 +72,7 @@ F(t,V)=\sum_i\sqrt{z_i(t)^2-2V}+tS(t)=0.
 Here $F(t,0)=tE(t)$, and $F_V(1,0)=-L$, where $L=1/u+1/v>0$. The radicands are strictly positive nearby. The implicit function theorem gives the local branch $V(1)=0$. More explicitly, rationalizing each square-root difference gives
 
 ```math
-tE=V\sum_i\frac{2}{z_i+\sqrt{z_i^2-2V}}. \tag{2}
+tE=V\sum_i\frac{2}{z_i+\sqrt{z_i^2-2V}}.\qquad\text{(2)}
 ```
 
 The multiplier of $V$ tends to $L$. Thus $V'(1)=0$, $LV''(1)=E''(1)$, and at any higher first nonzero order the same rule relates the leading Taylor coefficients. This derivation uses neither the lengthy expression (23) nor a division by the response coefficient.
@@ -96,7 +96,7 @@ D=g'(1)-g(1)=\tfrac12(1/u+1/v-3u-3v)
 Then $S'(1)=-D$ and $P'(1)=-bD-4$. Differentiating (1) gives $E''(1)=-2(P'(1)-P_s'(1))$, so
 
 ```math
-\boxed{L a^2 V_{\rm eff}''(a)=8-H+2bD.} \tag{3}
+\boxed{L a^2 V_{\rm eff}''(a)=8-H+2bD.}\qquad\text{(3)}
 ```
 
 For general equilibrium $\gamma$ the 8 is $8\pi a^2\gamma$. Increasing $\gamma$ at fixed geometry and response strictly raises the curvature. The slope of $a^2 V_{\rm eff}''$ with respect to $b$ is $1-3uv$ and can have either sign.

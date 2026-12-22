@@ -29,7 +29,7 @@ L_0,L_1,L_2\mid R_0,R_1,R_2 .
 ```
 Distinct cuts on the same circle must be at least three steps apart cyclically. Each circle involved has length greater than six. Index cuts by $`i`$. For a permutation $`P`$ replace the successor at cut $`i`$ by the beginning of the right side of cut $`P(i)`$. This operation reorders intact segments and preserves the pair counts if for every $`0\le b\le a\le2`$
 ```math
-[(L_a(i),R_b(P(i)))]_i=[(L_a(i),R_b(i))]_i             \tag{1}
+[(L_a(i),R_b(P(i)))]_i=[(L_a(i),R_b(i))]_i\qquad\text{(1)}
 ```
 as multisets. Indeed a pair at distance at most three crosses at most one cut, including after the change since every segment has length at least three. The distance across the cut is $`3+b-a`$. All other pairs stay in their segments. If $`S`$ maps each cut to the next cut on its original circle, the new successor on cut indices is $`S\circ P`$, since one follows the segment starting just after $`P(i)`$. Its cycles correspond exactly to the new circles among those cut. In particular with one cut per circle a cyclic permutation of all cuts joins them all.
 
@@ -45,7 +45,7 @@ Two different directions determine the state uniquely by linear equations, so th
 
 Let $`d_0,\dots,d_5\in\mathbb F_q`$ be different directions. We want a permutation $`P`$ of $`\mathbb F_q^2`$ that is one cycle of length $`q^2`$ and for which
 ```math
-k\longmapsto\bigl(H_{d_a}(k),\,H_{d_{3+b}}(Pk)\bigr)\quad\text{is bijective for all }0\le b\le a\le 2. \tag{2}
+k\longmapsto\bigl(H_{d_a}(k),\,H_{d_{3+b}}(Pk)\bigr)\quad\text{is bijective for all }0\le b\le a\le 2.\qquad\text{(2)}
 ```
 ### The table for the field of order 25
 
@@ -97,7 +97,7 @@ The circle may have other letters outside these 26 groups. We can attach it to t
 All arithmetic below is in $`\mathbb F_{25}`$ with the preceding codes. For each $`t\ne0`$ use the block and direction list
 ```math
           k_t=(t^{-1},t^4),\qquad
-          D_t=\big((\lambda t-t^5)^{-1}:\lambda\in\Lambda\big), \tag{3}
+          D_t=\big((\lambda t-t^5)^{-1}:\lambda\in\Lambda\big),\qquad\text{(3)}
 ```
 where the inverse of zero as a direction denotes infinity. These are 24 different nonzero blocks. In each, request a distinct window with the six points in directions $`D_t`$, in that order, disjoint in positions from the window for the transversal join. In block zero request the second prescribed window, also disjoint from the fast window. All these requests are possible on $`B_{26}`$, by the finite test described next and, for block zero, by the two windows of $`B_{26}`$ with twelve different letters.
 

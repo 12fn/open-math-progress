@@ -38,7 +38,7 @@ This is their **proved** identity for the unnormalized second moment of the stab
 Use coordinates $r=x+y,\ d=y-x$. At row r we work on **all** integers $d\equiv r\pmod 2$, with zeros outside the quadrant. Write $u_r(d)$ for the firing count there and $m=\lfloor M/2\rfloor$. One firing consumes two chips and sends one to each child at $(r+1,d\pm1)$. Processing in row order gives
 ```math
 u_0(d)=m\mathbf1_{d=0},\qquad
-u_{r+1}(d)=\left\lfloor\frac{u_r(d-1)+u_r(d+1)}2\right\rfloor.       \tag{1}
+u_{r+1}(d)=\left\lfloor\frac{u_r(d-1)+u_r(d+1)}2\right\rfloor.\qquad\text{(1)}
 ```
 Indeed the numerator is the total received. At most one chip remains. By induction on r, no sequence of legal firings can exceed these counts at any site, since its parents can send at most the counts in (1). Once finite support in space-time is shown, this proves termination for every order. Any play continued to stability must attain all the counts by induction from the root. This extends the paper's Lemmas 2.2–2.3.
 
@@ -48,7 +48,7 @@ Put $c_j=u_{2j}(0)$. Then $c_{j+1}=u_{2j+1}(1)=\lfloor(c_j+u_{2j}(2))/2\rfloor$,
 
 For $M\ge2$, let h be the first index with $c_h=0$. The last firing row is $2h-2$, since $u_{2h-1}(1)=0$ and this is a maximum. Its children receive chips, so the last visited row is $2h-1$. Consequently
 ```math
-N=2h,\qquad N\le 2j+2c_j\quad(j\ge0).                         \tag{2}
+N=2h,\qquad N\le 2j+2c_j\quad(j\ge0).\qquad\text{(2)}
 ```
 For $M=1$, $(N,T)=(1,0)$. For zero mass both statistics are zero under the empty convention.
 
@@ -56,7 +56,7 @@ For $M=1$, $(N,T)=(1,0)$. For zero mass both statistics are zero under the empty
 
 Let $p_r(d)=2^{-r}\binom r{(r+d)/2}$ on the parity grid, zero for out-of-range indices. This is simple symmetric walk from zero. The floor in (1) loses either zero or one half. Induction using the same averaging rule without rounding gives
 ```math
-m p_r(d)-r/2\ \le\ u_r(d)\ \le\ m p_r(d).                         \tag{3}
+m p_r(d)-r/2\ \le\ u_r(d)\ \le\ m p_r(d).\qquad\text{(3)}
 ```
 Write $b_j=p_{2j}(0)$. Then
 ```math
@@ -81,7 +81,7 @@ The case $M=1$ also satisfies both bounds.
 Sum over the M settled chips. Every firing increases both the sum of row indices and the sum of squared signed distances by two, since
 $(d-1)^2+(d+1)^2-2d^2=2$. Both sums start at zero. Thus
 ```math
-\sum r=\sum d^2=2T.                                               \tag{4}
+\sum r=\sum d^2=2T.\qquad\text{(4)}
 ```
 This includes the quoted identity for all masses.
 
@@ -96,7 +96,7 @@ $Q=(3aM/2)^{2/3}$. Indeed, multiplying the actual density minus this filled dens
 For $(j,a)=(r,2)$ and $(N-1-r,5)$, respectively, (4) now gives
 ```math
 \frac{6T}{M}+\frac43\ge\frac35(3M)^{2/3},\qquad
-5N-\frac{13}6-\frac{8T}{M}\ge\frac35(15M/2)^{2/3}.              \tag{5}
+5N-\frac{13}6-\frac{8T}{M}\ge\frac35(15M/2)^{2/3}.\qquad\text{(5)}
 ```
 Thus $T/M^{5/3}\ge 3^{2/3}/10-2/(9M^{2/3})$, which for $M\ge6$ exceeds $1/5-2/27>1/8$. For $M=2,3,4,5$ the respective counts are $1,1,5,5$ by (1), which suffice by cubing. For the upper bound use $`(9/2)^{1/3}<413/250`$ and $(15/2)^{2/3}>19/5$ by cubing. Then $`8T/M^{5/3}<5(413/250)-(3/5)(19/5)<6`$. This completes the elementary part.
 
@@ -108,14 +108,14 @@ U_M(t,z)=L^{-2}u_r(d),\qquad (t,z)=(r/L^2,d/L),\quad d\equiv r\pmod 2.
 ```
 Write $G(t,z)=(2\pi t)^{-1/2}\exp(-z^2/(2t))$ for $t>0$. We will show local uniform convergence on positive times to the unique continuous function U with
 ```math
-\max(0,G-t/2)\le U\le G,\qquad U=0\text{ for }t\ge2,          \tag{6}
+\max(0,G-t/2)\le U\le G,\qquad U=0\text{ for }t\ge2,\qquad\text{(6)}
 ```
 and the following test conditions at every point of $(0,\infty)\times\mathbb R$, for all integers k and all twice continuously differentiable test functions $\phi(t,z)$.
 ```math
 \begin{array}{lll}
 \phi\text{ touches from above},&\phi_{zz}<k+1 &\Longrightarrow\quad \phi_t\le k/2,\\
 \phi\text{ touches from below},&\phi_{zz}>k   &\Longrightarrow\quad \phi_t\ge k/2 .
-\end{array}                                                       \tag{7}
+\end{array}\qquad\text{(7)}
 ```
 Touching from above means equality at the point and local domination, and conversely for below. At smooth points with nonintegral curvature this says $2U_t=\lfloor U_{zz}\rfloor$. At integer curvature j it allows $j-1\le 2U_t\le j$. We use only (7), without assuming differentiability or a continuous rounding function.
 
@@ -143,7 +143,7 @@ Both are integers, even for negative k. Each is an exact solution of the update 
 After division by $L^2$ the two solutions have time slope $k/2$ and spatial curvatures k and $k+1$ respectively. They approximate **any** polynomial
 ```math
 D(t,z)=b+p(z-z_0)+\tfrac a2(z-z_0)^2+\tfrac k2(t-t_0),\qquad
-a\in\{k,k+1\},                                                  \tag{8}
+a\in\{k,k+1\},\qquad\text{(8)}
 ```
 uniformly on compact sets. Use $P_k$ for k and $Q_k$ for $k+1$, and round $L(p-a z_0)$ and $L^2(b-p z_0+a z_0^2/2-k t_0/2)$ to obtain A and C. The extra linear term of $Q_k/L^2$ is $-z/(2L)$ and tends uniformly to zero there.
 
@@ -194,7 +194,7 @@ H=\sup\{t>0: U(t,0)>0\}.
 ```
 By (6), $H\le2$ and $H\ge (2/\pi)^{1/3}$, since $G(t,0)>t/2$ below the latter time. For fixed $t>0$, choose $j=\lfloor tL^2/2\rfloor$. We have $c_j/L^2\to U(t,0)$. If this limit is positive, row $2j$ fires eventually, so $\liminf N/L^2\ge t$. Taking the supremum gives the lower bound H. Conversely (2) yields
 ```math
-\limsup N/L^2\le t+2U(t,0)\qquad(t>0).                           \tag{9}
+\limsup N/L^2\le t+2U(t,0)\qquad(t>0).\qquad\text{(9)}
 ```
 Use any $t>H$, then let it decrease to H. This proves convergence, including control of rows with only microscopic activity. In particular (9) forces positivity at the center for every $`0<t<H`$. The upper bound for H follows from (9) and $U\le G$ at $t=(2\pi)^{-1/3}$.
 

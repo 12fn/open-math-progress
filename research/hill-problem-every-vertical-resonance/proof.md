@@ -112,7 +112,7 @@ $F,M$ for their linearizations. To cubic order,
 U(\xi)=\int_0^{\pi/2} H_4(\phi,\Psi(\phi)\xi)\,d\phi,\qquad
 \mathcal M=M(I+X_V)+O(5),\quad V=U+U\circ RM.
 ```
-Here $R=\operatorname{diag}(1,-1,-1,1)$ acts as reflection 1
+Here $R=\mathrm{diag}(1,-1,-1,1)$ acts as reflection 1
 at P and reflection 3 at C. The other reflection at each section
 is $-R$. Linear variation of constants in the frame $\Psi$ integrates
 the pullback Hamiltonian. Reversibility gives
@@ -171,7 +171,7 @@ $k_v=(v-M_{00})/a_0$ and $v'$ here denotes the other index. This
 follows from symplectic orthogonality. Write
 ```math
 MP=vP+bN,\quad MN=cP+vN,\quad bc=v^2-1,\qquad
-x=\sqrt{|c|}P,\quad y=\operatorname{sgn}(b)\sqrt{|b|}N .
+x=\sqrt{|c|}P,\quad y=\mathrm{sgn}(b)\sqrt{|b|}N .
 ```
 Then $r(t)=x\cos t+y\sin t$ goes to $r(t+\theta)$ with
 $\theta=\arccos v$. The starting phases are $0,\pi/2,-\theta/2$
@@ -180,7 +180,7 @@ $\ell_i$ be the resulting source vectors. With dots denoting
 $e$ derivatives put
 ```math
 D_i=\dot\theta_i\Omega(x_i,y_i)
-=\frac{\operatorname{sgn}(b)}{a_0}
+=\frac{\mathrm{sgn}(b)}{a_0}
 [2(v-m_0)\dot m_0+\dot\Delta_0].
 ```
 This uses $\Omega(P,N)=k_{v'}-k_v$. In the projected equations divided
@@ -382,7 +382,7 @@ E=T(x,x,x,z)-3T(x,y,y,z)
 Indeed $\cos^3t,\cos t\sin^2t$ have third cosine coefficients
 $1/4,-1/4$ and $\cos^2t\sin t,\sin^3t$ have third sine coefficients
 $1/4,-1/4$. The other powers give the independent moments as above.
-Here $h_0=\operatorname{sgn}(4v_1^2-1)$ by the triple sine formula.
+Here $h_0=\mathrm{sgn}(4v_1^2-1)$ by the triple sine formula.
 
 Use $`a=s,b=sk,e=e_*+s^2 t'`$ and divide as before. Eliminating
 $t'=(4A+3Ek+2Bk^2)/D_1$ at zero gives
@@ -603,7 +603,7 @@ r=F(x\sin(\theta/2)+y\cos(\theta/2)).
 ```
 They lie on the C1 and C3 lines respectively by reversal. Use subscripts
 for the two modes and square brackets for zero-based coordinates.
-Put $\rho=\operatorname{sgn}(2v_1-1)$, the sign of
+Put $\rho=\mathrm{sgn}(2v_1-1)$, the sign of
 $\cos(3\theta_1/2)$, so that
 $3\theta_1=h_0\theta_2+2\pi j$ has $(-1)^j=\rho$.
 At C the two horizontal components of the tangent in order 1,0 are
@@ -642,7 +642,7 @@ converge in normalized physical time by axis §7.
 
 To check nonplanarity, scale physical horizontal positions by $1/s$.
 The limiting P positions are at height $`h_*`$ with horizontal vectors
-$`2h_*\operatorname{pr}_B X(t)`$ in the mixed case, with phases on
+$`2h_*\mathrm{pr}_B X(t)`$ in the mixed case, with phases on
 a translated $q$-grid. These vectors are not collinear. Indeed an
 affine relation would give a trigonometric polynomial of degree at
 most three with more than six zeros. Its first harmonic coefficients
@@ -871,7 +871,7 @@ as $4v^3-3v=v-4v(1-v^2)$.
 [pieces.py](pieces.py) implements the formulas for the two frames,
 weights and quartic contractions. Square roots of $\Delta_0$ need
 only enclose the real-index part of a box, so the radicand is clipped
-at zero. The sign of $b-c$ supplies $\operatorname{sgn}(b)$ in the
+at zero. The sign of $b-c$ supplies $\mathrm{sgn}(b)$ in the
 elliptic interior and its continuous limiting sign where needed.
 [scan.py](scan.py) covers the two closed ranges specified above, with
 the right limit at zero, by subdivision. A box that cannot pass must

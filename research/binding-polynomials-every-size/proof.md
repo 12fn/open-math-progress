@@ -35,12 +35,12 @@ Set $`d_i=1/(g_i^2 r_i)`$, $`e_j=1/(h_j^2 c_j)`$, and $`K=g_Rh_C\prod_i r_i`$. T
 Indeed $`w_{I^c,J^c}=(\prod_i r_i)w_{I,J}/(r_I c_J)`$. For $`m=3`$ take $`J=\{j\}`$ and put $`t_{ij}=g_i w_{ij}`$, $`T_{Ij}=\prod_{i\in I}t_{ij}`$. The equations at each $`1\le k<n`$, after dividing the second one by $`K`$, become
 ```math
  \sum_{|I|=k,j} h_j T_{Ij}=y_{k1},\qquad
- \sum_{|I|=k,j} h_j d_I e_j T_{Ij}=y_{n-k,2}/K. \tag{1}
+ \sum_{|I|=k,j} h_j d_I e_j T_{Ij}=y_{n-k,2}/K.\qquad\text{(1)}
 ```
 Any two distinct term columns $`h_j(1,d_Ie_j)^t`$ are independent generically. Indeed varying $`g,h`$ alone with margins fixed separates the monomials for any different indices. We impose all these finitely many open conditions. The products in the new array are
 ```math
  \prod_j t_{ij}=p_i=g_i^3 r_i=g_i/d_i,\qquad
- \prod_i t_{ij}=q_j=g_R c_j. \tag{2}
+ \prod_i t_{ij}=q_j=g_R c_j.\qquad\text{(2)}
 ```
 When $`n=1`$ the empty reduced system has count 1, giving the formula. Assume $`n\ge2`$.
 
@@ -69,7 +69,7 @@ For each fixed constructible condition on the irreducible ordered target, either
 For any array $`t`$ satisfying (2) let $`B`$ be its weights. Then the column sums are zero and the row sums are $`\lambda`$. At every interior rank the maximum in $`B`$ is positive since some column is nonconstant. For a solution of (1), at least three indices must attain the maximum at each rank. Otherwise the leading equations would annihilate a vector of one or two nonzero monomials, contradicting independence. By the lemma we can write
 ```math
  B_{\cdot j}=P_j z,\qquad z\in H,\qquad
- \lambda=(P_1+P_2+P_3)z, \tag{3}
+ \lambda=(P_1+P_2+P_3)z,\qquad\text{(3)}
 ```
 with $`z`$ decreasing. By choice of $`\lambda`$, the restriction of the sum to $`H`$ is invertible and $`z`$ is strictly decreasing.
 

@@ -12,7 +12,7 @@ The proof has three parts. Section 2 bounds the shape of the cusp of a hyperboli
 
 Let $`N`$ be a complete orientable finite-volume hyperbolic three-manifold with one torus end, $`C`$ an embedded open horocusp, $`T`$ its intrinsic boundary torus, $`X`$ the compact core obtained by truncation. In our applications the closed cusp embeds as well. Fix a translation basis $`m,l`$ on $`T`$ and put
 ```math
- H=\frac{\operatorname{area}(T)}{|m|}.
+ H=\frac{\mathrm{area}(T)}{|m|}.
 ```
 The signed $`l`$ coefficient of a boundary loop is defined up to sign if we forget orientation. Modulo two, summing it makes sense without orienting the surface. Every class $`am+bl`$ has Euclidean length at least $`|b|H`$ by orthogonal projection.
 
@@ -106,13 +106,13 @@ All indices start at zero. Face $`f`$ is opposite $`f`$. A record $`[j,p]`$ pair
 
 Use upper half-space. For the edge pairs represented by 01, 02, 03 in order set
 ```math
- Z=(z,1/(1-z),1-1/z),\qquad \operatorname{Im}z>0.
+ Z=(z,1/(1-z),1-1/z),\qquad \mathrm{Im}\,z>0.
 ```
 The index of edge $`va`$ is $`(v\mathbin{\mathrm{xor}} a)-1`$. In even order $`(v,a,b,c)`$ put the vertices at $`\infty,0,1,Z_{va}`$. Cyclically changing the first finite vertex sends the ratio to $`1/(1-Z_{va})`$, and opposite edges have the same parameter, so these chart prescriptions agree. Around a vertical edge the ratio from one incident third vertex to the next is the edge parameter in the positive direction. Impose product one on all but the last edge. The omitted equation follows since the product of the three parameters is $`-1`$ and each occurs twice per tetrahedron. Each edge angle is then a positive multiple of $`2\pi`$, with sum $`2\pi n`$, hence each is $`2\pi`$. There is no residual shift or branching.
 
 Develop link triangles $`X_{iv}`$ in the complex plane by breadth first traversal from $`(0,0)`$ in increasing face order. Take $`a`$ smallest in the normalization above. Match points across each tree side by direct similarity. On returning to a triangle, the matching similarity from its stored chart to the continued chart is the holonomy around the associated tree loop. For `loop` impose equality of directed shared side vectors (the last complex equation), and check nonzero difference of corresponding point positions. The resulting similarity is a nonzero translation. The torus has abelian holonomy and only translations among direct similarities commute with it. Thus every transition is a translation. The induced flat metric is complete by compactness and develops universally onto the plane. High horizontal levels now glue to a complete finite-volume torus end, with compact remainder. This proves completeness and finite volume and identifies the universal cover with hyperbolic space by the space form theorem.
 
-A seam from $`(i,v)`$ to $`(j,p(v))`$ has translation $`X_{iv}(a)-X_{j,p(v)}(p(a))`$ for either remaining label $`a`$. Sum these against the signed crossings of each chain, using each paired side once. This sums the changes of chart around the loop, since within-chart displacements telescope after accounting for the seams. Write $`m,l`$ for the periods, $`[x,y]=\operatorname{Im}(\bar x y)`$, $`A=|[m,l]|`$. If $`A_0`$ is the total area of the link triangles, $`A/A_0`$ is the lattice index. The check $`0<A<2A_0`$ proves $`A=A_0`$.
+A seam from $`(i,v)`$ to $`(j,p(v))`$ has translation $`X_{iv}(a)-X_{j,p(v)}(p(a))`$ for either remaining label $`a`$. Sum these against the signed crossings of each chain, using each paired side once. This sums the changes of chart around the loop, since within-chart displacements telescope after accounting for the seams. Write $`m,l`$ for the periods, $`[x,y]=\mathrm{Im}(\bar x y)`$, $`A=|[m,l]|`$. If $`A_0`$ is the total area of the link triangles, $`A/A_0`$ is the lattice index. The check $`0<A<2A_0`$ proves $`A=A_0`$.
 
 ### 4.3 Interval proof that a solution exists
 
@@ -163,7 +163,7 @@ These are the PD codes from [KnotInfo](https://knotinfo.org/homelinks/database_d
 
 ### 5.1 Face and shape conventions
 
-In tetrahedron $`i`$ the entry at face $`f`$ opposite vertex $`f`$ is $`[j,p]`$, pairing to face $`p(f)`$ of tetrahedron $`j`$ by the indicated permutation of vertex labels. Indices start at 0. The checker verifies inverse pairings without a face paired to itself, connectedness, and consistent orientations $`o_j=-\operatorname{sgn}(p)o_i`$ with $`o_0=1`$. It tracks the endpoints of an ordered local edge through both incident faces, verifying no edge is reversed and counting exactly $`n`$ edge classes for $`n`$ tetrahedra. The local sectors at each edge therefore form a cycle with ordinary edge neighborhood. The vertex link triangles are connected by the traversal below, so there is one ideal vertex. Their glued sides form a closed orientable surface with $`4n`$ triangles, $`6n`$ sides and $`2n`$ vertices (one per edge end). Thus the link is a torus.
+In tetrahedron $`i`$ the entry at face $`f`$ opposite vertex $`f`$ is $`[j,p]`$, pairing to face $`p(f)`$ of tetrahedron $`j`$ by the indicated permutation of vertex labels. Indices start at 0. The checker verifies inverse pairings without a face paired to itself, connectedness, and consistent orientations $`o_j=-\mathrm{sgn}(p)o_i`$ with $`o_0=1`$. It tracks the endpoints of an ordered local edge through both incident faces, verifying no edge is reversed and counting exactly $`n`$ edge classes for $`n`$ tetrahedra. The local sectors at each edge therefore form a cycle with ordinary edge neighborhood. The vertex link triangles are connected by the traversal below, so there is one ideal vertex. Their glued sides form a closed orientable surface with $`4n`$ triangles, $`6n`$ sides and $`2n`$ vertices (one per edge end). Thus the link is a torus.
 
 Assign to the opposite edge pairs represented by 01, 02, 03 respectively
 ```math
@@ -194,7 +194,7 @@ Integration along radial segments shows that $`z\mapsto z-BF(z)`$ takes the box 
 
 ### 5.3 Size and embedding
 
-Write $`[x,y]=\operatorname{Im}(\bar x y)`$. The check $`0<A=[m,l]<2A_0`$ proves that $`m,l`$ form a lattice basis since $`A/A_0`$ is a positive integer. The program uses twice the area of each positively oriented triangle $`(a,b,c)`$, namely $`D=[b-a,c-a]`$. It verifies for every such triangle
+Write $`[x,y]=\mathrm{Im}(\bar x y)`$. The check $`0<A=[m,l]<2A_0`$ proves that $`m,l`$ form a lattice basis since $`A/A_0`$ is a positive integer. The program uses twice the area of each positively oriented triangle $`(a,b,c)`$, namely $`D=[b-a,c-a]`$. It verifies for every such triangle
 ```math
  |(a-b)(b-c)(c-a)|^2 < 4D^2 h^2.
 ```

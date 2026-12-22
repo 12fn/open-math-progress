@@ -65,7 +65,7 @@ P_X(L)=\mathbb E_X K_{ij}^L,\qquad i\ne j,\quad X\in\{M,U\}.
 The conditional independence observation is standard in pedigree models, as discussed in [PRIOR_WORK.md](PRIOR_WORK.md). Here it follows directly because bits and mutations are independent across loci. Write $`P_i`$ for the two slots of gamete $`i`$ and use primes for the parental generation. For $`i\ne j`$,
 
 ```math
-K_{ij}=\frac r4\sum_{a\in P_i,\ b\in P_j}K'_{ab}. \tag{1}
+K_{ij}=\frac r4\sum_{a\in P_i,\ b\in P_j}K'_{ab}.\qquad\text{(1)}
 ```
 
 All sums over slots count multiplicity. The pedigree above these slots is independent of their draw.
@@ -87,7 +87,7 @@ x=\frac h{1-h}=\frac{rc}{1-r},\qquad Z_{ij}=\frac{K_{ij}-h}{1-h},\qquad W_{ij}=x
 Then $`-x\le Z\le1`$, $`Z_{ii}=1`$, and off diagonal $`\mathbb E Z=0`$. Equation (1) implies
 
 ```math
-Z_{ij}=r\left(\frac14\sum_{a\in P_i,\ b\in P_j} Z'_{ab}-c\right) \quad(i\ne j). \tag{2}
+Z_{ij}=r\left(\frac14\sum_{a\in P_i,\ b\in P_j} Z'_{ab}-c\right) \quad(i\ne j).\qquad\text{(2)}
 ```
 
 ## 2. Removing the terms that repeat one comparison
@@ -113,7 +113,7 @@ Use $`w`$ for the four parental entries $`W'_{ab}`$ from (1). In U, $`U=\mathbb 
 [1-(1-c)b]U &= 4c(1+x)^L+\mathbb E_U\Delta(w),\\
 [1-(1-2c)b]M &= 4c\,\mathbb E_M(1+2x+Z)^L
                        +2(1-2c)\mathbb E_d[2^{-L}\Delta(w)] .
-\end{aligned} \tag{3}
+\end{aligned}\qquad\text{(3)}
 ```
 
 Indeed an off-diagonal $`W'`$ has $`L`$th moment $`(r/4)^L U`$ in U and $`(r/2)^L M/2`$ in M. The multiplier of $`M`$ on the left is larger than that of $`U`$, both positive. We will strictly order the right sides by proving
@@ -121,7 +121,7 @@ Indeed an off-diagonal $`W'`$ has $`L`$th moment $`(r/4)^L U`$ in U and $`(r/2)^
 ```math
 \underbrace{\mathbb E_U\Delta(w)}_{\mathcal U}>
 \underbrace{4c\left[\mathbb E_M(1+2x+Z)^L-(1+x)^L\right]
-+2(1-2c)\mathbb E_d[2^{-L}\Delta(w)]}_{\mathcal M}. \tag{4}
++2(1-2c)\mathbb E_d[2^{-L}\Delta(w)]}_{\mathcal M}.\qquad\text{(4)}
 ```
 
 ## 3. A product lower bound in U
@@ -129,7 +129,7 @@ Indeed an off-diagonal $`W'`$ has $`L`$th moment $`(r/4)^L U`$ in U and $`(r/2)^
 For any list of $`s\le L`$ pairs of distinct labels in U, with repetitions and shared vertices allowed,
 
 ```math
-\mathbb E_U\prod_{e} K_e\ \ge\ h^s. \tag{5}
+\mathbb E_U\prod_{e} K_e\ \ge\ h^s.\qquad\text{(5)}
 ```
 
 To prove it let $`m`$ be the minimum of the left side divided by $`h^s`$ over these lists including the empty one. It exists by finiteness. Suppose $`m<1`$ and take a minimizing list. Expand (1) separately for each edge using independent slot choices for each occurrence. Given the resulting labels, let $`I_e`$ indicate a diagonal. For all surviving off-diagonal factors the bound defining $`m`$ applies to the earlier independent pedigree. It is strict for the empty list, an event of positive probability because all the slots can coincide. Thus the minimizing expectation is strictly greater than
@@ -158,7 +158,7 @@ Throughout, list the coefficients multiplying $`\binom Lk x^{L-k}`$, with $`y=2^
 
 ```math
 U_0=4^L-4,\qquad
-U_k=4c(y^2-1)+6c^2y^2(2^k-2)\quad (k\ge1). \tag{6}
+U_k=4c(y^2-1)+6c^2y^2(2^k-2)\quad (k\ge1).\qquad\text{(6)}
 ```
 
 ## 4. A quadratic upper bound in M
@@ -171,7 +171,7 @@ A=\mathbb E Z^2&\le \tfrac34 c, &
 |\mathbb E ZV|&\le 3r^2 c^2,\\
 |\mathbb E Z^2V|&\le \tfrac12 c^2, &
 \mathbb E Z^2 V^2&\le c^2 .
-\end{aligned} \tag{7}
+\end{aligned}\qquad\text{(7)}
 ```
 
 The bound on the cubic moment applies also after exchanging $`Z,V`$.
@@ -179,7 +179,7 @@ The bound on the cubic moment applies also after exchanging $`Z,V`$.
 Define $`f_0(z)=1,\ f_1(z)=z,\ f_j(z)=z^2`$ for $`j\ge2`$. For $`x\ge0`$ and $`-x\le z\le1`$,
 
 ```math
-0\le(x+z)^n\le Q_n(x,z)=\sum_{j=0}^n\binom nj x^{n-j}f_j(z). \tag{8}
+0\le(x+z)^n\le Q_n(x,z)=\sum_{j=0}^n\binom nj x^{n-j}f_j(z).\qquad\text{(8)}
 ```
 
 For $`n=0,1`$ this is equality. For $`n\ge2`$ the remainder after constant and linear terms is
@@ -234,7 +234,7 @@ M_0 &=4c(y-1)+3(y-2),\\
 M_1 &=4c(y-1),\\
 M_k &=\tfrac{17}{2}c(y-1)+3yc^2(2^k-1-k+D_k) &&(k\ge2),\\
 D_2 &=6r^2,\qquad D_k=2^k-2-k &&(k\ge3).
-\end{aligned} \tag{9}
+\end{aligned}\qquad\text{(9)}
 ```
 
 Here $`17/2=4+3\cdot 2\cdot(3/4)`$. Although $`x,c,r`$ are related, these are valid termwise estimates at their actual values. No independence of the centered entries was used.
@@ -262,7 +262,7 @@ Here is a finite rational certificate for (7). The data are the 120 integers in 
 There are 3, 8 and 23 rows at orders 2, 3 and 4. Keep only graphs with at most $`2N`$ vertices. In fact closure of the listed rows suffices. For $`k`$ edges, (2) gives
 
 ```math
-m_g=r^k\sum_h R_{gh}(c)m_h. \tag{10}
+m_g=r^k\sum_h R_{gh}(c)m_h.\qquad\text{(10)}
 ```
 
 To compute $`R`$, independently choose a bit for each of the $`2k`$ edge endpoints, using one common couple draw per vertex. These independent choices expand the product of the averages in (2), even with repeated edges. For each edge the selected labels $`i,j`$ give the factor $`Z'_{ij}-c`$. A loop gives $`1-c`$. For each ordinary edge retain it or delete it with factor $`-c`$, by distributivity, and discard isolated vertices. The resulting graph is $`h`$. Average the resulting weights over the choices of couples and bits. The pedigree of the preceding generation is independent and exchangeable, justifying the use of $`m_h`$. Only the retention of every edge with no loops can give another graph of order $`k`$. In particular $`R_{gg}\ge0`$.
@@ -280,7 +280,7 @@ Use the expansion in (10) after sampling all the endpoints. For graph identifica
 **Certificate inequalities.** Write $`a_g=1`$ when $`g`$ uses two vertices, $`a_g=2`$ otherwise for a listed nonempty graph, and $`a_\varnothing=0`$. Let $`w_g`$ be the supplied integer divided by $`10^6`$, let $`w_\varnothing=1`$, and omit the single edge. Put $`b_g=w_g c^{a_g}`$. We check $`w_g>0`$ and
 
 ```math
-R_{gg}b_g+\sum_{h\ne g}|R_{gh}|b_h < b_g. \tag{11}
+R_{gg}b_g+\sum_{h\ne g}|R_{gh}|b_h < b_g.\qquad\text{(11)}
 ```
 
 The empty graph occurs only as a column. Take the maximum of $`|m_g|/b_g`$ over the rows and this column. If it exceeds 1, it is attained at a row, and (10) and (11) bound that value strictly below itself. Thus $`|m_g|\le b_g`$ throughout. Reapplying (10) gives $`|m_g|\le r^k b_g`$ as well. The weights satisfy the caps

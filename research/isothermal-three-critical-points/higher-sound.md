@@ -6,12 +6,12 @@ For both models, if $`1/20\le s\le1/3`$ and $`0<L<27`$, there is **one simple ro
 
 ## Proof
 
-Write $`\operatorname{disc}_r P=L^2Q(s,L)`$ as in the main proof. The referee's [calculation](audit-opus/ref_ext.py) subdivides the closed rectangle into nine pieces for constant height and five for conical flow. All Bernstein coefficients on each piece are nonpositive and the four corner coefficients are negative. The basis functions are nonnegative, and at least one corner basis function is positive even on the boundary. Hence $`Q<0`$.
+Write $`\mathrm{disc}_r P=L^2Q(s,L)`$ as in the main proof. The referee's [calculation](audit-opus/ref_ext.py) subdivides the closed rectangle into nine pieces for constant height and five for conical flow. All Bernstein coefficients on each piece are nonpositive and the four corner coefficients are negative. The basis functions are nonnegative, and at least one corner basis function is positive even on the boundary. Hence $`Q<0`$.
 
 Here is an independent finite check with a fixed partition. [higher_sound.py](checks/higher_sound.py) gives two integer arrays for $`Q`$, of degrees at most six in $`s`$ and three in $`L`$. It verifies
 
 ```math
-\operatorname{Res}_r(P,P')=ksL^2Q
+\mathrm{Res}_r(P,P')=ksL^2Q
 ```
 
 at all pairs from $`\{1,\ldots,8\}^2`$. This proves the identity by interpolation. The determinant has seven rows with entries of degree at most one in each variable. The other side also has degree at most seven in each. The leading coefficient of the quartic is $`ks`$, so these are the required arrays.

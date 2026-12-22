@@ -2,7 +2,7 @@
 
 > **Checking status** — written by an AI referee and checked by one more AI session. No human review. No Lean proof. [Independent symbolic checks](checks/independent.py) cover the formulas and examples. The general realization argument is a paper proof.
 
-The [main example](proof.md) binds just once and always restarts in A. We relax these assumptions separately. Finally we describe all possible scaled randomness curves for one capture with equal branch means. In each case $`T`$ is the time between product releases and $`r=\operatorname{Var}(T)/(\mathbb ET)^2`$. We call a polynomial of degree at most two quadratic.
+The [main example](proof.md) binds just once and always restarts in A. We relax these assumptions separately. Finally we describe all possible scaled randomness curves for one capture with equal branch means. In each case $`T`$ is the time between product releases and $`r=\mathrm{Var}(T)/(\mathbb ET)^2`$. We call a polynomial of degree at most two quadratic.
 
 ## 1. Reversible binding and internal steps
 
@@ -117,7 +117,7 @@ Let $`I_i`$ be the branch captured in interval $`i`$ and start with a preceding 
  \mathbb E M_J^2=\mathbb E\sum_{i=1}^J V(I_{i-1})=\bar V\mathbb EJ+O(1).
 ```
 
-For the last equality, if $`P_0`$ is the two-state transition matrix of captures, solve $`(I-P_0)h=V-\bar V\mathbf1`$. This is possible because its range is the one-dimensional subspace of stationary mean zero. The expected sum of the centered terms telescopes to $`\mathbb E[h(I_0)-h(I_J)]`$. Now $`mJ=t+(S_J-t)-M_J`$ gives $`\mathbb EJ=t/m+O(1)`$. The overshoot contributes at most $`O(\sqrt t)`$ to the variance including covariance. Hence $`\operatorname{Var}N(t)/\mathbb EN(t)\to\bar V/m^2=r`$.
+For the last equality, if $`P_0`$ is the two-state transition matrix of captures, solve $`(I-P_0)h=V-\bar V\mathbf1`$. This is possible because its range is the one-dimensional subspace of stationary mean zero. The expected sum of the centered terms telescopes to $`\mathbb E[h(I_0)-h(I_J)]`$. Now $`mJ=t+(S_J-t)-M_J`$ gives $`\mathbb EJ=t/m+O(1)`$. The overshoot contributes at most $`O(\sqrt t)`$ to the variance including covariance. Hence $`\mathrm{Var}\,N(t)/\mathbb EN(t)\to\bar V/m^2=r`$.
 
 ## 3. All possible numerators with equal branch means
 

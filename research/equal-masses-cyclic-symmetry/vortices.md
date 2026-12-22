@@ -91,7 +91,7 @@ The energy after substitution, up to a constant independent of $`Y`$,
 has the form
 ```math
  \sum_{p\in Y} W(|p|)-\sum_{p<q\text{ in }Y}\log|p-q|+H_N(Y),
- \qquad W(r)=\lambda r^2/2-N\log r,                       \tag{11}
+ \qquad W(r)=\lambda r^2/2-N\log r,\qquad\text{(11)}
 ```
 where the second sum is over unordered labelled pairs.
 The remainder $`H_N`$ is uniformly bounded through two derivatives,

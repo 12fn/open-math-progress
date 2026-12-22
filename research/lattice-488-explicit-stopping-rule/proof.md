@@ -21,13 +21,13 @@ To give error bounds, choose $\beta$ satisfying
 \[
  0<\beta\le 27/50,\qquad
  0\le\lambda\le\Lambda\le \frac{27\beta}{(2-\beta)^3}.
- \tag{1}
+\qquad\text{(1)}
 \]
 Define
 \[
  S=2\beta^3,\quad T=2\beta^2+\beta^4,\quad a=\frac{T}{1-S},
  \quad Q=S+Ta,\qquad D_j=\sqrt{6\Lambda(\beta+Q)Q^{j-2}} .
- \tag{2}
+\qquad\text{(2)}
 \]
 Here $S,T>0$, and $S+T<1$ by substitution at $27/50$ and monotonicity. Thus $0<a<1$ and $0<Q<1$. Then
 \[
@@ -36,7 +36,7 @@ Here $S,T>0$, and $S+T<1$ by substitution at $27/50$ and monotonicity. Thus $0<a
  0\le P-L_w&\le D_w/8,\qquad
  0\le U_w-P\le D_{w+2}/(4(w+2)),\\
  0\le U_w-L_w&\le D_w/8.
- \end{split} \tag{3}
+ \end{split}\qquad\text{(3)}
 \]
 For $\Lambda>0$ the last expression is $C e^{-cw}$ with
 $C=\sqrt{6\Lambda(\beta+Q)}/(8Q)$ and $c=\tfrac12\log(1/Q)$.
@@ -58,7 +58,7 @@ At $\lambda=0$ every partition function is one, both limits and both endpoints a
 \]
 A horizontal edge contributes one for neither endpoint, plus $\lambda$ for each allowed single endpoint. The choices on these edges are conditionally independent since there are no between-edge adjacencies among horizontal ports. Interior states receive two half weights. Thus
 \[
- F(m,n)=d^t T_m^n d,\qquad Z_m(w)=\operatorname{tr}(T_m^w).
+ F(m,n)=d^t T_m^n d,\qquad Z_m(w)=\mathrm{tr}(T_m^w).
 \]
 The trace closes all horizontal edges, with no quotient by rotation. Taking cyclic row states on the $w$ horizontal edges instead gives $Z_m(w)=e^t B_w^m e$, where $e$ gives the corresponding half weights and $B_w$ uses the same rule with $w$ grid points around the cycle. In particular both free ends receive their full weight. The matrices are real symmetric and strictly positive. By Perron–Frobenius and the nonzero projection of $e$ onto the positive Perron vector, $b_w=\log\rho(B_w)$. At activity one this is exactly the base matrix.
 
@@ -75,7 +75,7 @@ Rotation gives $|p_m-p_n|\le K_0(1/m+1/n)$, so $p_m$ converges. The joint limit 
 For even $w$ the real eigenvalues, raised to even powers, give
 \[
  r_m^{w+2}\le Z_m(w+2)\le r_m^2 Z_m(w),\qquad r_m^w\le Z_m(w).
- \tag{4}
+\qquad\text{(4)}
 \]
 Taking logs, dividing by $m$ and passing to the limit proves the bracket and nonnegativity of $\delta_w=b_w-4wP$. It remains to bound $\delta_w$ from above.
 
@@ -88,26 +88,26 @@ In any residual induced graph $G$ let $R(G,v)$ be the total weight with $v$ occu
 Then
 \[
  \log Z(G)-\log Z(G-v)=\log(1+R(G,v)),\qquad
- R(G,v)=\lambda\prod_{i=1}^d(1+R_i)^{-1}. \tag{5}
+ R(G,v)=\lambda\prod_{i=1}^d(1+R_i)^{-1}.\qquad\text{(5)}
 \]
 In fact the ratio is $\lambda Z(G-N[v])/Z(G-v)$, and deletion of the neighbors in order telescopes. This recursion terminates since a vertex is removed at every step. The graph has maximum degree three and the parent has been removed at every nonroot call, so there are at most two children there.
 
-Use the standard potential $x=\operatorname{arsinh}\sqrt R$. Every message belongs to $[0,\sqrt\lambda]$ by (5) and $\sinh x\ge x$ for $x\ge0$. Compare two calls with the same number and matching order of children, denoting their message differences by $\Delta$ and $\Delta_i$. We claim
+Use the standard potential $x=\mathrm{arsinh}\,\sqrt R$. Every message belongs to $[0,\sqrt\lambda]$ by (5) and $\sinh x\ge x$ for $x\ge0$. Compare two calls with the same number and matching order of children, denoting their message differences by $\Delta$ and $\Delta_i$. We claim
 \[
  \begin{array}{ll}
  \Delta^2\le\beta\sum_i\Delta_i^2 & (d\le2),\\[2mm]
  \big(\Delta\log(1+R)\big)^2\le6\beta\sum_i\Delta_i^2 & (d\le3).
- \end{array} \tag{6}
+ \end{array}\qquad\text{(6)}
 \]
 Here $\Delta\log(1+R)$ means the difference of the two log factors. One may pad with zero input messages.
 
 Indeed the update on input messages $x_i$ is
 \[
- f(x_1,\dots,x_d)=\operatorname{arsinh}\left(\sqrt\lambda\prod_i(\cosh x_i)^{-1}\right).
+ f(x_1,\dots,x_d)=\mathrm{arsinh}\,\left(\sqrt\lambda\prod_i(\cosh x_i)^{-1}\right).
 \]
 Its partial derivatives are $-\tanh f\,\tanh x_i$. Put $p=\tanh^2 f=R/(1+R)$ and $p_i=\tanh^2 x_i$. For any pair take $s=\sqrt{(1-p_i)(1-p_j)}$. Then $0\le s\le1$, $p_i+p_j\le 2(1-s)$ by AM–GM and $R\le\Lambda s^2$. Therefore
 \[
- p(p_i+p_j)\le\frac{2\Lambda s^2(1-s)}{1+\Lambda s^2}\le\beta . \tag{7}
+ p(p_i+p_j)\le\frac{2\Lambda s^2(1-s)}{1+\Lambda s^2}\le\beta .\qquad\text{(7)}
 \]
 The last inequality is equivalent to $\Lambda s^2(2-\beta-2s)\le\beta$. With $u=(2-\beta)/3$, use
 $u^3-s^2(3u-2s)=(s-u)^2(2s+u)\ge0$ and (1).
@@ -140,7 +140,7 @@ Thus the total coefficients for the same and perpendicular orientations are boun
 
 Let $n$ be the remaining number of horizontal steps until stopping, including any next horizontal crossing. For H arrivals with $n\ge0$ and V arrivals with $n\ge1$ the squared errors are bounded respectively by
 \[
- H_n=\Lambda Q^n,\qquad V_n=\Lambda a Q^{n-1}. \tag{8}
+ H_n=\Lambda Q^n,\qquad V_n=\Lambda a Q^{n-1}.\qquad\text{(8)}
 \]
 For a proof use induction from the leaves of the finite comparison tree, or on the number of vertices remaining in the base call. At $n=0$ the arrival is H and $H_0=\Lambda$ suffices. At $n\ge1$ every next arrival has a smaller residual graph, even when $n$ is unchanged. For H and V the respective bounds follow from
 \[
@@ -151,14 +151,14 @@ The second identity uses $a=T+Sa$.
 
 The marked root is a horizontal port. Its direct crossing child, if present, has squared error at most $H_{w-2}$. For its internal children expand as above, leaving out the first factor $\beta$ because we are bounding the **sum of child errors squared** before applying the root inequality. The same count of internal paths applies since the root cannot be revisited. This part of the sum is at most $(S H_{w-2}+T V_{w-1})/\beta=H_{w-1}/\beta$. Thus (6) bounds the square of the difference of the two root log factors by
 \[
- 6\beta(H_{w-2}+H_{w-1}/\beta)=6\Lambda(\beta+Q)Q^{w-2}=D_w^2. \tag{9}
+ 6\beta(H_{w-2}+H_{w-1}/\beta)=6\Lambda(\beta+Q)Q^{w-2}=D_w^2.\qquad\text{(9)}
 \]
 
 ## 6. From one deletion to the ratio
 
 After all marked ports have been deleted the large graph is the disjoint union of $k$ copies of the remaining small graph. Indeed every edge across a cut has lost its east port, and its west port belongs to the block on its own side of the cut. Each block has $w$ columns and exactly the internal edges and surviving ports of the cut base cylinder. The partition functions therefore multiply. Add (5) over the deletions, matching each small-graph log factor with the average of the $k$ corresponding factors. By (9)
 \[
- \left|\log Z_m(w)-k^{-1}\log Z_m(kw)\right|\le (m+1)D_w. \tag{10}
+ \left|\log Z_m(w)-k^{-1}\log Z_m(kw)\right|\le (m+1)D_w.\qquad\text{(10)}
 \]
 In particular there is no factor $w$ from summing over all vertices.
 

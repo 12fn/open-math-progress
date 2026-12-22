@@ -120,7 +120,7 @@ Take a real root $`e\in(0,1)`$. Factor
 We have $`v\ge ac> 3(-u)`$ since $`a>6b`$, hence $`M>1`$. The sign at 1 implies $`W<(1-M)^2<(e-M)^2`$, so $`e`$ is simple and any remaining real roots are above 1. Expansion yields
 
 ```math
- \operatorname{disc}_x H
+ \mathrm{disc}_x H
  =4u^4((e-M)^2-W)^2 W
  =4(1-s)(1-(k+1)s)^2 T_k(s).
 ```

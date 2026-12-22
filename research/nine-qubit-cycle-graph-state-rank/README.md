@@ -6,7 +6,7 @@
 
 **Verdict — exact.** For nine separate qubits,
 \[
-  \operatorname{rank}_{\mathbb C}
+  \mathrm{rank}_{\mathbb C}
    \left(\sum_{x\in\{0,1\}^9}(-1)^{\sum_{i\bmod9}x_ix_{i+1}}|x\rangle\right)=24 .
 \]
 The result also holds for the normalized graph state. It allows arbitrary complex one-qubit vectors in each summand. It concerns exact tensor rank only. I make no claim about border rank or the general odd-cycle problem.

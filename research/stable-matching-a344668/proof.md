@@ -40,11 +40,11 @@ by finiteness. For $i\in L$, woman $p(i)$ is willing since $p(i)\in J$. His poin
 For a permutation $p$ write $`D_p=\{i:p(i)\ne i\}`$. A selected family of disjoint men's cycles is encoded by a permutation $p$ on $V$ whose fixed points are unused. Require each $i\in D_p$ to point to $p(i)$. Similarly encode women's cycles by $q$, with $q(j)$ the **man** pointed to by woman $j$ on its support. Let $N(p,q)$ count profiles satisfying all these requirements with $I$ stable. Define
 ```math
 e(p)=(-1)^{\#\text{ nontrivial cycles of }p}
-=\operatorname{sgn}(p)(-1)^{|D_p|}.
+=\mathrm{sgn}(p)(-1)^{|D_p|}.
 ```
 Indeed a cycle of length $d\ge2$ is a product of $d-1$ transpositions. For any profile cycles in a given graph are disjoint, since continuations are unique. The permissible permutations are therefore in bijection with subsets of the actual cycles. For a stable identity the sum over the two families gives $(1-1)^c$ with $c$ the total number of cycles, equal to one for $c=0$ and zero otherwise. By the lemma,
 ```math
-F_n=\sum_{p,q} e(p)e(q) N(p,q). \tag{1}
+F_n=\sum_{p,q} e(p)e(q) N(p,q).\qquad\text{(1)}
 ```
 
 The Lean proof uses an equivalent cancellation. Take the integer matrix with column $i$ equal to unit vector $i$ minus the unit vector of its pointer, omitting the subtraction for a missing pointer. The permutation expansion of its determinant selects exactly the allowed $p$ with weights $e(p)$. If the graph is acyclic the only term is the identity. Otherwise the columns on a cycle sum to zero, making the determinant zero.
@@ -67,19 +67,19 @@ On a free edge consider two events.
 
 For a fixed profile obeying the base comparisons the local acceptance indicator is
 ```math
-1-\mathbf1_B+\mathbf1_T. \tag{2}
+1-\mathbf1_B+\mathbf1_T.\qquad\text{(2)}
 ```
 Indeed a violation occurs if one endpoint prefers the other to its partner and the other ranks this endpoint before its threshold. For an inactive other endpoint this is blocking. For an active one it beats the prescribed choice of willing partner. Both situations imply $B$. Under $B$ they are avoided precisely when neither endpoint prefers the other to its partner, which is $T$ by strictness and freeness. The removed edges cannot violate the test. On a selected edge the sender ranks the receiver exactly at threshold and below the partner. On the diagonal neither prefers the other to its partner. This proves necessity and sufficiency, including the case where **both** people have an outgoing arc but prefer their partners to one another.
 
 Expand the product of (2) over all free edges. Mark an edge blank, ordinary ($-\mathbf1_B$), or special ($+\mathbf1_T$). For each vertex let $b$ count all incident nonblank marks, $t$ the special ones. For fixed marks the constraints factor over lists, because each event is a conjunction of the two separate comparisons. Let $H_v$ be the number of allowed orders of the list at $v$. Then
 ```math
-N(p,q)=\sum_{\text{markings}}(-1)^{\#\mathrm{ordinary}}\prod_v H_v .\tag{3}
+N(p,q)=\sum_{\text{markings}}(-1)^{\#\mathrm{ordinary}}\prod_v H_v .\qquad\text{(3)}
 ```
 In the checker, $H_v$ is computed by testing the $n!$ actual rank permutations, using distinct names for the partner, outgoing target, incoming sender, special neighbours and ordinary neighbours. Unconstrained candidates fill the remaining places. Such renaming preserves the number of orders.
 
 An equivalent closed form, used by the packed calculations, is
 ```math
-H_v=\frac{n!}{(n-m+b)(t+1)(t+2)^{ar}}.\tag{4}
+H_v=\frac{n!}{(n-m+b)(t+1)(t+2)^{ar}}.\qquad\text{(4)}
 ```
 For $a=0$ we require $t=0$. The partner must be last among $1+r+b$ distinct people. For $a=1$ the target must be last among $2+r+b$ people consisting of itself, partner, incoming sender if present and marked neighbours. Each of these people is equally often last. Conditional on that, all relative orders of the others are equally frequent. If $r=0$ the partner must be first among itself and the $t$ special neighbours. If $r=1$ the sender and partner must occur first and second, respectively, among themselves and those $t$ neighbours. This gives exactly (4), with integral value by the counting argument.
 
@@ -170,7 +170,7 @@ R(S)=\prod_i\max(1,d_i).
 Let $G(S)$ be the number of acyclic functions obtained by choosing one destination from each nonempty row of $S$ and leaving empty rows undefined. For fixed compatible $X,Y$ there are $C(X)C(Y)$ profiles. Indeed each person's partner separates a specified set above from a specified set below, and both sets can be ordered arbitrarily. Under the uniform distribution on these profiles the lists are independent. All of man $i$'s candidates in row $i$ of $X$ lie below his partner by compatibility. Each is equally likely to be earliest there by permuting these candidates within the list. The corresponding women's choices use row $j$ of $Y$ and the women's own lists. Hence **all** these choices are conditionally independent, including across sides. The two probabilities of acyclicity are $G(X)/R(X)$ and $G(Y)/R(Y)$. This gives the second formula
 ```math
 F_n=\sum_{S\subseteq U} w(S)\sum_{T\subseteq U\setminus S^{\mathsf T}}w(T),\qquad
-w(S)=C(S)G(S)/R(S).\tag{5}
+w(S)=C(S)G(S)/R(S).\qquad\text{(5)}
 ```
 
-The program multiplies each weight by $L^n$ with $L=\operatorname{lcm}(1,\ldots,n-1)$, taking $L=1$ for an empty list. Each denominator factor divides $L$. It enumerates all row choices with $-1$ for undefined, following each path until it ends, joins a previously cleared path, or repeats on the current path. The last case alone detects a cycle. Masks without an empty row have no acyclic choice. The off-diagonal bits are row-major, and adding one in a three-bit field per column incidence cannot carry since $n-1\le4$. To compute all inner sums it starts with the scaled weights and processes bits one at a time, adding the entry without the bit into the entry with it. Inductively the entry sums over all ways to clear any processed bits while retaining the other bits. At completion this is precisely the subset sum required in (5). Division by $L^{2n}$ is exact and the remainder is checked. This independent calculation gives the same [counts](cert/counts.txt).
+The program multiplies each weight by $L^n$ with $L=\mathrm{lcm}(1,\ldots,n-1)$, taking $L=1$ for an empty list. Each denominator factor divides $L$. It enumerates all row choices with $-1$ for undefined, following each path until it ends, joins a previously cleared path, or repeats on the current path. The last case alone detects a cycle. Masks without an empty row have no acyclic choice. The off-diagonal bits are row-major, and adding one in a three-bit field per column incidence cannot carry since $n-1\le4$. To compute all inner sums it starts with the scaled weights and processes bits one at a time, adding the entry without the bit into the entry with it. Inductively the entry sums over all ways to clear any processed bits while retaining the other bits. At completion this is precisely the subset sum required in (5). Division by $L^{2n}$ is exact and the remainder is checked. This independent calculation gives the same [counts](cert/counts.txt).

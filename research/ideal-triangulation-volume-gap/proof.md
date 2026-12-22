@@ -163,7 +163,7 @@ with the free coordinates $`x`$ included unchanged. The verifier checks the affi
 At $`\theta=\pi y`$ with $`0<\theta_j<\pi`$, define
 ```math
 H(x)=B^t\log(2\sin\theta),\qquad
-J(x)=B^t\operatorname{diag}(\pi\cot\theta)B.
+J(x)=B^t\mathrm{diag}(\pi\cot\theta)B.
 ```
 Scalar functions on vectors act componentwise. These are the volume gradient up to the factor $`-\pi`$, and the derivative of $`H`$, respectively. The point sought has $`H=0`$.
 
@@ -187,7 +187,7 @@ by row sums of absolute interval bounds. Hence $`x\mapsto x-AH(x)`$ contracts th
 
 Lastly
 ```math
-\Lambda(t)=\tfrac12\operatorname{Im}\operatorname{Li}_2(e^{2it})
+\Lambda(t)=\tfrac12\mathrm{Im}\,\mathrm{Li}_2(e^{2it})
 \qquad(0<t<\pi).
 ```
 Indeed differentiation gives $`-\log|1-e^{2it}|`$, and the imaginary part tends to zero at zero by absolute convergence of the dilogarithm series on the circle. The principal branch is regular along this open arc. Arb encloses this expression on every angle ball, including the fixed arguments defining $`v,\delta`$. Strict comparisons use the entire balls.

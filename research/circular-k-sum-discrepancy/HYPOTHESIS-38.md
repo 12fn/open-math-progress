@@ -1,6 +1,6 @@
 # Sums of eight neighbours: a proof of Stefanović's Hypothesis 38
 
-**Theorem (hand proof).** Let $`n=8m+3`$ or $`n=8m+5`$ with $`m\ge1`$. Then $`\operatorname{disc}(n,8)=2`$.
+**Theorem (hand proof).** Let $`n=8m+3`$ or $`n=8m+5`$ with $`m\ge1`$. Then $`\mathrm{disc}(n,8)=2`$.
 
 In words: the numbers 1 to n can be placed on a circle so that every sum of eight neighbours differs from the mean $`4(n+1)`$ by at most 2, and no arrangement does better.
 

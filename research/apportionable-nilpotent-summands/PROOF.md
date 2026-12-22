@@ -20,7 +20,7 @@ $$
 $$
 where group components of $y$ are columns. All row products are complex linear, without conjugation. Then $VU=I_n$, and
 $$
- \mathbb C^{\sum q_j}=\operatorname{im} U\oplus\ker V,\qquad
+ \mathbb C^{\sum q_j}=\mathrm{im}\, U\oplus\ker V,\qquad
  (UBV)_{ij}=b_{ij}\mathbf1_{q_i}v^{(j)}
 $$
 in block notation. Indeed $y=UVy+(y-UVy)$, and $Uz\in\ker V$ implies $z=0$. Thus $UBV$ is uniform, acts by $B$ in the basis of columns of $U$, and kills $\ker V$.
@@ -41,7 +41,7 @@ $$
 where $|t|=1$. The entry calculation holds for every such $t$. Later we also take $t\ne\pm1$, which is needed only so that the chain links $t-v_i$ in §§3–5 are nonzero. Set $d_i=e_i^\top-e_{i+1}^\top$ for $1\le i<q$. For any zero-one columns $y_2,\ldots,y_{q-1}$ of length $q$, put
 $$
  D=\sum_{i=1}^{q-2}(t-v_i)y_{i+1}d_i,\qquad
- H=\mathbf1_qv+D. \tag{1}
+ H=\mathbf1_qv+D.\qquad\text{(1)}
 $$
 Then $D\mathbf1_q=0$, and every entry of $H$ has modulus one.
 

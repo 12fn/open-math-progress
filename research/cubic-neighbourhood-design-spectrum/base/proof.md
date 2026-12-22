@@ -131,7 +131,7 @@ To prove completeness, prescribe the rooted tree on labels 0 to 21 in breadth-fi
 The program also enumerates every isomorphism between pairs of input graphs and every automorphism by extending a partial bijection one vertex at a time, testing all earlier adjacencies and nonadjacencies. It rejects isomorphic entries. A graph $G$ accounts for
 
 $$
- \frac{28\cdot 3!\cdot 2^9\cdot 6!}{|\operatorname{Aut}G|}
+ \frac{28\cdot 3!\cdot 2^9\cdot 6!}{|\mathrm{Aut}\,G|}
 $$
 
 completions. Choose the root, order its three neighbours, order the two children at each of the next nine internal vertices and assign the last six labels. Exactly the automorphisms identify such labellings. The sum equals the direct count, proving completeness. The unrestricted block check rejects every one of these graphs.
@@ -143,7 +143,7 @@ Read [cert/bip.txt](cert/bip.txt) as incidence matrices. Each row of the file su
 For a graph with $c$ components, its contribution to the number of unordered linear triple systems on 14 labelled points is
 
 $$
- 2^c\cdot14!\,/\,|\operatorname{Aut}G|.
+ 2^c\cdot14!\,/\,|\mathrm{Aut}\,G|.
 $$
 
 There are two choices for the point side in each component, followed by the labelling. The action of the automorphism group on these choices is free since fixing all labelled points fixes each distinct triple. Two choices yield the same system precisely when related by an automorphism.

@@ -3,7 +3,7 @@
 Fix the number $`n`$ of reachable enzyme states in the [model](proof.md#1-setting-and-main-results). Require the mean and noise laws for every choice of rates, with $`A,B>0`$. At a chosen assignment write $`t=1/x`$ and
 
 ```math
- \operatorname{Var}(T)=\frac{A^2}{N_S}+
+ \mathrm{Var}(T)=\frac{A^2}{N_S}+
  \frac{2\alpha AB}{N_LN_S}t+\frac{B^2}{N_L}t^2 .
 ```
 

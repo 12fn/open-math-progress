@@ -58,6 +58,6 @@ The determinant is nonzero in every test. By Smith normal form over $\mathbb Q[t
 
 [The norm checker](norm.py) uses no code from the generator. It fixes the input list, checks the lengths and compares the proposed degree-at-most-81 polynomial against 82 evaluations on the disjoint grid $-85,\ldots,-4$. In place of matrix elimination it takes three successive cubic norms, using
 $$
- \operatorname{Norm}_{e^3=d}(a+b e+c e^2)=a^3+d b^3+d^2 c^3-3dabc.
+ \mathrm{Norm}_{e^3=d}(a+b e+c e^2)=a^3+d b^3+d^2 c^3-3dabc.
 $$
 This is the determinant of multiplication in basis $1,e,e^2$. The formula can be iterated here since over the algebraic closure at each of the grid values the three cubics have distinct roots. Both iterated norms and the full determinant equal the product over the 27 triples of roots. The checker uses integer arithmetic in the remaining cubic algebras, then checks the pole orders by rational Taylor shifts. It also rejects four deliberate corruptions, changing one determinant coefficient, one removed order, an axis degree or a total length. The gcd diagnostics are recomputed only by the main checker and are unnecessary for the length.

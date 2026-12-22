@@ -41,7 +41,7 @@ By considering the first move and using determinacy of finite play,
 
 ```math
 G\ge H\quad\Longleftrightarrow\quad
-\text{no }G^R\le H\text{ and no }H^L\ge G. \tag{1}
+\text{no }G^R\le H\text{ and no }H^L\ge G.\qquad\text{(1)}
 ```
 
 For example, after Right goes to $G^R-H$, Left loses moving first
@@ -107,7 +107,7 @@ A-B-C-D-A-B-C-D
 
 We prove
 ```math
-P_n=x_n,\qquad x_n=\tfrac12-2^{-(n+1)}. \tag{2}
+P_n=x_n,\qquad x_n=\tfrac12-2^{-(n+1)}.\qquad\text{(2)}
 ```
 
 ### End conditions
@@ -143,7 +143,7 @@ We prove (2) simultaneously with
 G_n(f,g)&\approx a_f+a_g &&(f,g\in\{F,M\}),\\
 U_n&\not\le 0,\qquad Z_n=0,\\
 H_f(n)&\succeq a_f &&(f\in\{F,M,D\}).
-\end{aligned} \tag{3}
+\end{aligned}\qquad\text{(3)}
 ```
 
 At each $n$ prove the first line and the assertion about $U_n$, then

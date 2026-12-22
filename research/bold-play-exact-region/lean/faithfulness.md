@@ -7,7 +7,7 @@ Run `bash verify.sh` from the page folder. [run.sh](run.sh) compiles in a tempor
 [Criterion.lean](Criterion.lean) ends with `Global.criterion`. In mathematical notation it proves
 
 ```math
- \neg\operatorname{Improvement}(\alpha,r,w,B)
+ \neg\mathrm{Improvement}(\alpha,r,w,B)
  \quad\longleftrightarrow\quad
  b\ge r\ \lor\ (1-w)^2 B((1-r)/r^2)\ge w(2w-1).
 ```

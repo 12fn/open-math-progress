@@ -40,13 +40,13 @@ For any $`0<u<1`$, write $`p`$ for the common one-locus match probability. Then
 
 ```math
 p\ge B^{m-1},\qquad |P_X(L)-p^L|\le\epsilon\quad(X=M,U).
-\tag{1}
+\qquad\text{(1)}
 ```
 
 When $`D\ge m\theta`$ and $`\epsilon\le(1+m\theta)^{-(m-1)L}/2`$, we have
 
 ```math
-|F-1|\le 4(1+m\theta)^{(m-1)L}\epsilon. \tag{2}
+|F-1|\le 4(1+m\theta)^{(m-1)L}\epsilon.\qquad\text{(2)}
 ```
 
 In particular the error is $`O_{m,L,\theta}(1/N)`$. The constants are very large: at $`\theta=4`$ and $`L=2`$ the conditions for (2) first hold near $`N=3.9\times10^3`$ for haplotypes and $`N=6\times10^{10}`$ for genotypes. This estimate only concerns the stated scale and makes no prediction of practical effects.

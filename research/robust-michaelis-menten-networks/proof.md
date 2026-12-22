@@ -31,9 +31,9 @@ For $`A,B>0`$, the [noise formula](https://doi.org/10.1111/febs.12545) asks that
 
 The component equality alone implies both robust identities. In this case every raw moment of order $`q\ge1`$ is a polynomial in $`t`$ of degree at most $`q`$ from every start, with nonnegative coefficients. Section 5 gives an internally reversible counterexample to the implication from the robust mean alone.
 
-Indeed, with $`m=\mathbb{E} T=A+Bt`$ and $`r=\operatorname{Var}(T)/m^2`$,
+Indeed, with $`m=\mathbb{E} T=A+Bt`$ and $`r=\mathrm{Var}(T)/m^2`$,
 ```math
- (Ax+B)^2r=x^2\operatorname{Var}(T).
+ (Ax+B)^2r=x^2\mathrm{Var}(T).
 ```
 Thus the desired identity is equivalent to $`\mathbb{E} T^2`$ being a polynomial in $`t`$ of degree at most two. The same equivalence uses degree $`2p`$ for the variance and second raw moment if the mean has degree at most $`p`$.
 
@@ -96,15 +96,15 @@ Consequently $`uh\ge c zL\sum_S u_i`$ grows at least as a positive constant time
 
 ## 4. Why the component count works
 
-For the killed matrix $`M_a`$ of one label, $`\dim\ker M_a=c_a`$. Indeed a harmonic vector with cemetery value zero is constant on each closed component by the maximum principle. Every other state hits a closed component almost surely by the finite path argument, and its value is uniquely the expected boundary value. This also extends arbitrary component values to a harmonic vector. Hence $`\operatorname{rank} M_a=n-c_a`$ at every positive assignment.
+For the killed matrix $`M_a`$ of one label, $`\dim\ker M_a=c_a`$. Indeed a harmonic vector with cemetery value zero is constant on each closed component by the maximum principle. Every other state hits a closed component almost surely by the finite path argument, and its value is uniquely the expected boundary value. This also extends arbitrary component values to a harmonic vector. Hence $`\mathrm{rank}\, M_a=n-c_a`$ at every positive assignment.
 
 Suppose $`G=C+tE`$. Comparing coefficients in $`MG=I`$ gives
 ```math
  M_1 C=0,\qquad M_0 E=0,\qquad M_0 C+M_1 E=I.
 ```
-As $`C+E`$ is invertible, $`n\le c_1+c_0`$. Invertibility of $`M_0+M_1`$ also gives $`\operatorname{rank} M_0+\operatorname{rank} M_1\ge n`$, proving equality. Conversely, under equality the two kernels have zero intersection and span the space. Split $`(M_0+M_1)^{-1}v=w_1+w_0`$ with $`w_a\in\ker M_a`$. Then $`Gv=w_1+t w_0`$ by direct multiplication. This works for every rate assignment, and the two coefficient matrices are nonnegative by the endpoint limits.
+As $`C+E`$ is invertible, $`n\le c_1+c_0`$. Invertibility of $`M_0+M_1`$ also gives $`\mathrm{rank}\, M_0+\mathrm{rank}\, M_1\ge n`$, proving equality. Conversely, under equality the two kernels have zero intersection and span the space. Split $`(M_0+M_1)^{-1}v=w_1+w_0`$ with $`w_a\in\ker M_a`$. Then $`Gv=w_1+t w_0`$ by direct multiplication. This works for every rate assignment, and the two coefficient matrices are nonnegative by the endpoint limits.
 
-These implications and Section 3 prove Theorem 2. In particular if every starting mean is affine, the original mean is robust and the nonnegative Laurent expansion of each row forces $`G=C+tE`$. Conversely this matrix identity gives the moment claims by multiplication. Column multilinearity of the determinant shows its only possible degree under the rank equality is $`\operatorname{rank}M_1=c_0`$ (a term using too many columns of either matrix vanishes). Thus $`d=c_0`$ and $`n-d=c_1`$.
+These implications and Section 3 prove Theorem 2. In particular if every starting mean is affine, the original mean is robust and the nonnegative Laurent expansion of each row forces $`G=C+tE`$. Conversely this matrix identity gives the moment claims by multiplication. Column multilinearity of the determinant shows its only possible degree under the rank equality is $`\mathrm{rank}\,M_1=c_0`$ (a term using too many columns of either matrix vanishes). Thus $`d=c_0`$ and $`n-d=c_1`$.
 
 ## 5. Counterexample with reversible internal edges
 
@@ -134,7 +134,7 @@ Indeed the two equations for the side branch are $`b(H_B-H_S)+cx(H_B-H_C)=1`$ an
 At all constants one the result is
 ```math
  m=3+4t,\qquad
- \operatorname{Var}(T)=19+24t+16t^2+4x,\qquad
+ \mathrm{Var}(T)=19+24t+16t^2+4x,\qquad
  (3x+4)^2r=4x^3+19x^2+24x+16 .
 ```
 Indeed $`u=(2t,2t,2,1)`$ and $`H=(m,m+1+x,m+2+x,(1+m)/2)^T`$, yielding the formula by $`2uH-m^2`$. The first jump from $`S`$ chooses the side branch with probability $`1/(1+x)`$ at these rates. Its expected return time is $`1+x`$. This compensation in the mean leaves a growing second moment.
@@ -145,7 +145,7 @@ Only $`u_C H_C`$ contributes a positive power of $`x`$ to $`uH`$. Thus at arbitr
 
 ## 6. More concentration powers and higher moments
 
-Let $`F=\operatorname{adj}M`$ and let $`D`$ have one degree $`d`$ as in Theorem 1. For every $`q\ge1`$,
+Let $`F=\mathrm{adj}\,M`$ and let $`D`$ have one degree $`d`$ as in Theorem 1. For every $`q\ge1`$,
 ```math
  \mathbb{E}_\rho T^q/q!=\frac{\rho F^q\mathbf{1}}{D(1)^q x^{qd}} .
 ```
@@ -190,7 +190,7 @@ For several disjoint closed classes with releases, these tests apply per class. 
 
 Assume joint robustness and $`A,B>0`$. Normalize by writing
 ```math
- \operatorname{Var}(T)=v A^2+2\gamma ABt+w B^2t^2,\qquad
+ \mathrm{Var}(T)=v A^2+2\gamma ABt+w B^2t^2,\qquad
  v=1/N_S,\quad w=1/N_L,\quad \gamma=\alpha/(N_LN_S).
 ```
 This is [PNAS Eq. 4](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/eb45/2936640/11720f3ffcf6/pnas.1006997107eq4.jpg) inverted, with $`K_M=B/A`$. The following are bounds for the graph model in Section 1, also valid for the event-stationary setting of Section 7 with the indicated restart law.
@@ -203,7 +203,7 @@ This is [PNAS Eq. 4](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/eb45/2936640/11720f3
 
 We include a proof of the classical [Aldous–Shepp phase-count inequality](https://doi.org/10.1080/15326348708807067) used below. For any killed finite chain on $`s`$ transient states, allow also initial mass at the cemetery. Let $`l_i`$ be its mean time from state $`i`$, $`l_0=0`$. The variance is
 ```math
- \operatorname{Var}_{\mathrm{start}}(l_i)
+ \mathrm{Var}_{\mathrm{start}}(l_i)
  +\mathbb{E}\sum_{\text{jumps }i\to j}(l_i-l_j)^2 .
 ```
 Indeed the expected sum is obtained by multiplying each edge rate by expected occupation of its tail. Summing the identity
@@ -233,7 +233,7 @@ First prepare finitely supported nonnegative random variables $`U,V`$ of means o
  U'=a+\lambda_v(U-1),\qquad
  \lambda_v=\sqrt{\frac{v-\varepsilon^2-a^2/r}{v(1+1/r)}} ,
 ```
-and define $`V'`$ using $`V,w`$ in place of $`U,v`$. Take $`\varepsilon=r^{-2}`$ and $`r`$ sufficiently large. Then $`0<\lambda_v,\lambda_w<a`$ since $`v(1-a^2)<\varepsilon^2+(1+v)a^2/r`$ eventually, and likewise for $`w`$. Both means are positive. Conditional on the route the two sets of stages are independent. Their variance coefficients are $`\lambda_v^2 v+(a^2+\lambda_v^2 v)/r=v-\varepsilon^2`$ and $`w-\varepsilon^2`$ by total variance. Their mixed coefficient in half the variance is $`\gamma_0=\lambda_v\lambda_w\operatorname{Cov}(U,V)`$, strictly below the prescribed $`\gamma`$ for sufficiently large $`r`$.
+and define $`V'`$ using $`V,w`$ in place of $`U,v`$. Take $`\varepsilon=r^{-2}`$ and $`r`$ sufficiently large. Then $`0<\lambda_v,\lambda_w<a`$ since $`v(1-a^2)<\varepsilon^2+(1+v)a^2/r`$ eventually, and likewise for $`w`$. Both means are positive. Conditional on the route the two sets of stages are independent. Their variance coefficients are $`\lambda_v^2 v+(a^2+\lambda_v^2 v)/r=v-\varepsilon^2`$ and $`w-\varepsilon^2`$ by total variance. Their mixed coefficient in half the variance is $`\gamma_0=\lambda_v\lambda_w\mathrm{Cov}(U,V)`$, strictly below the prescribed $`\gamma`$ for sufficiently large $`r`$.
 
 **3. Excursion.** In the final state release at rate $`\lambda x`$ or take a constant-rate excursion at rate $`\eta`$ to one state that returns at rate $`\delta`$. Its mean is $`(1+\eta/\delta)t/\lambda`$ and its variance is the square of that mean plus $`2\eta t/(\lambda\delta^2)`$. Indeed the occupations are $`t/\lambda,\eta t/(\lambda\delta)`$ and the remaining mean on excursion exceeds the starting mean by $`1/\delta`$. Set $`\lambda=2/\varepsilon`$, $`\eta=\delta=\varepsilon/(2(\gamma-\gamma_0))`$. This gives mean $`\varepsilon t`$ and adds exactly $`\gamma-\gamma_0`$ to the mixed coefficient in half the variance.
 
@@ -249,7 +249,7 @@ Here is an explicit thermodynamic variant with fixed restart law. Pair all nonre
 ```
 For a release from $`i`$ to the cemetery put $`d_e=h_i+\ell_e`$. Use positive state factors $`w_i`$ and independent positive conductances $`g_e`$, with directed rates $`g_e x^{d_e}/(w_i x^{h_i})`$ from tail $`i`$. This is internal detailed balance with weights $`w_i x^{h_i}`$ for every $`x`$, with all consistent prefactors free. Conversely the pairwise balance equations for those weights give exactly this parametrization. A common shift makes all heights nonnegative without affecting any rate. In the usual one-substrate model free states have height zero, bound states height one, binding has label one and dissociation label zero. For releases of degree one resetting to free states, the reverse of the branch to $`j`$ can have rate $`g_e(p_e)_j[P]/(K w_j)`$ at product concentration $`[P]`$. Pairwise equilibrium then holds at $`[P]=Kx`$ and only the forward branches remain at zero product. More generally the same formula works when $`d_e=h_j+1`$. Additional algebraic restrictions on constants require their own quantifier. This section concerns all the displayed positive parameters.
 
-Regard releases as undirected edges to ground $`0`$ for conductance calculations only. Write $`W=\operatorname{diag}(w_i x^{h_i})`$,
+Regard releases as undirected edges to ground $`0`$ for conductance calculations only. Write $`W=\mathrm{diag}(w_i x^{h_i})`$,
 ```math
  L=WM=\sum_e g_e x^{d_e} b_e b_e^T,\qquad
  V=L^{-1}\rho^T,\qquad u_i=w_i x^{h_i} V_i .
@@ -295,7 +295,7 @@ There is also a sharp extent to the possible extra powers, independent of graph 
 ```math
  [-p(q-1),\quad pq+q-1].
 ```
-In particular for $`p=1`$, $`x^2\operatorname{Var}(T)`$ can have only powers $`-1,0,1,2,3`$ in $`x`$. Only the two extreme coefficients can obstruct Eq. 23, and each is nonnegative.
+In particular for $`p=1`$, $`x^2\mathrm{Var}(T)`$ can have only powers $`-1,0,1,2,3`$ in $`x`$. Only the two extreme coefficients can obstruct Eq. 23, and each is nonnegative.
 
 For the bound at high $`x`$, each occupation is at least a positive constant times $`x^{-p}`$ by Section 2. If some remaining means grow faster than $`x^p`$, take precisely those states for $`S`$ in Section 3. Their minimum is at least of order $`x^{p+1}`$ while the complement is $`O(x^p)`$. Entering mass is at least of order $`x^{-p}`$. The cut identity forces $`\sum_S u_i`$ at least of order $`x`$, contradicting $`m=O(1)`$. At large $`t`$ all occupations are bounded below by positive constants. If some remaining means grow faster than $`t^{p+1}`$, the same cut gives inflow at least of order $`1/t`$ and gap at least of order $`t^{p+2}`$, contradicting $`m=O(t^p)`$. Now $`\rho G^q\mathbf{1}\le m(\max_i h_i)^{q-1}`$ by nonnegativity. The claimed powers follow from Section 6.
 
@@ -306,6 +306,6 @@ Both bounds are attained. Use unit constants in the following two constructions.
 
 Using only the diagonal repetition term $`u_jG_{jj}^{q-1}`$ or $`u_bG_{bb}^{q-1}`$ proves attainment. A series connection as in Section 6 attains both bounds in one graph, since each stage time is nonnegative. For example at $`p=1`$ the two stages in series give
 ```math
- x^2\operatorname{Var}(T)=2x^3+16x^2+18x+13+2/x.
+ x^2\mathrm{Var}(T)=2x^3+16x^2+18x+13+2/x.
 ```
 The [referee calculation](audit-opus/cross_own.py) also evaluates this example.

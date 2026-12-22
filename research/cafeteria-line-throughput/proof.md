@@ -13,7 +13,7 @@ D_i(j)=
  \begin{cases}
  D_{i-1}(j+1) & j<k,\\
  \max\{D_{i-1}(j+1),D_{i-1}(k)+1\}&j\ge k .
- \end{cases} \tag{1}
+ \end{cases}\qquad\text{(1)}
 ```
 
 Indeed, the customer enters station 1 as soon as its predecessor leaves it. At a station the customer must finish the local work and wait until the predecessor frees the next station. Before $`k`$ all work is zero, so induction using the nondecreasing previous row gives the first line. Service starts at $`D_{i-1}(k)`$, also when $`k=1`$. After service the largest downstream release encountered so far suffices. At the exit the preceding customer's departure is already a lower bound. This proves (1), including the constant extension.
@@ -21,7 +21,7 @@ Indeed, the customer enters station 1 as soon as its predecessor leaves it. At a
 The row increments from station 2 onward are zero or one. Indeed, before and after the service position this follows by induction from (1), and at the service position the two bounds are at most one above the service start. The same holds for the time spent at station 1 measured from entrance. Also
 
 ```math
-T_i-T_{i-1}=\mathbf1\{D_{i-1}(k)=T_{i-1}\}. \tag{2}
+T_i-T_{i-1}=\mathbf1\{D_{i-1}(k)=T_{i-1}\}.\qquad\text{(2)}
 ```
 
 For a nonempty previous row this means its last unit stop is at or before $`k`$, exactly the last-stop rule on p. 902.
@@ -79,7 +79,7 @@ For completeness, the state after any three requests is independent of the start
 
 ```math
 \Lambda^{-1}=a+(q+r)b+r(c+d)
- =1-pq-pr-qr-p^2r^2. \tag{3}
+ =1-pq-pr-qr-p^2r^2.\qquad\text{(3)}
 ```
 
 This formula is due to Weber and Weiss, §3, Proposition 2, p. 900, who obtained it via the probability of simultaneous departure.
@@ -149,7 +149,7 @@ t_{i+1}-t_i\ge 1+(v_i-v_{i+1})_+ .
 The sum of downward jumps around a closed walk is at least its range $`w=\max_i v_i-\min_i v_i`$, by following the walk from a maximum to a minimum, wrapping if necessary. Thus
 
 ```math
-kN\ge\ell+w . \tag{4}
+kN\ge\ell+w .\qquad\text{(4)}
 ```
 
 This includes a one-phase loop with $`w=0`$.
@@ -157,7 +157,7 @@ This includes a one-phase loop with $`w=0`$.
 **Removal and end effects.** Delete the $`\ell`$ entries from $`t_0`$ through $`t_{\ell-1}`$ and translate the suffix starting at $`t_\ell`$ back by $`kN`$. All suffix keys decrease by the same amount, and the first becomes the old key at $`t_0`$. This is a valid chain on a prefix shorter by $`kN`$. Repeat until at most $`N`$ entries of distinct phases remain. Consequently if every such segment has $`\ell\le kC`$, then
 
 ```math
-T_n\le C n/N + N . \tag{5}
+T_n\le C n/N + N .\qquad\text{(5)}
 ```
 
 Indeed the sum of the removed index spans is at most $`n`$, and the terminal remainder contributes at most $`N`$. No selection at either endpoint of the prefix is required.
@@ -187,7 +187,7 @@ Prescribe nonnegative counts $`n_j`$ of the station labels, with $`N=\sum_{j=1}^
 
 ```math
 C=\max_{1\le a\le b\le M}
-      \min\left\{\sum_{j=a}^b n_j,\ N-(b-a)\right\}. \tag{6}
+      \min\left\{\sum_{j=a}^b n_j,\ N-(b-a)\right\}.\qquad\text{(6)}
 ```
 
 In particular the minimum throughput is $`N/C`$, achieved by the nondecreasing order. Formula (6) assigns at least one by using a singleton of positive count and at most $`N`$.

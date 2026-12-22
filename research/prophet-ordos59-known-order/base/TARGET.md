@@ -2,7 +2,7 @@
 
 **Target.** In [the weighted Bernoulli formula, Eq. 1](../../grinds/prophet-all-k/proof.md), prove or refute
 ```math
-\rho_k=\min_{\mu_1,\ldots,\mu_{k-1}\in[0,\infty]} B/D,\qquad X_j=\min(k,\operatorname{Pois}(\mu_j)),
+\rho_k=\min_{\mu_1,\ldots,\mu_{k-1}\in[0,\infty]} B/D,\qquad X_j=\min(k,\mathrm{Pois}(\mu_j)),
 ```
 with independent counts, interpreting infinity as saturation. Here $T$ is the first $`j<k`$ with $`S_j=\sum_{i\le j}X_i<j`$, default $k$, $B=\mathbb E T$, $D=1+\mathbb E[\min(k,\widetilde S_T)]$ using an independent copy and setting $\widetilde S_k=k$. This would reduce the true-prophet Bernoulli search to $k-1$ real parameters. [Jiang–Ma–Zhang](https://arxiv.org/abs/2107.02058) give a two-unit obstruction and an ex-ante comparison. [Jiang](https://arxiv.org/abs/2608.12073) starts with Poisson arrivals. Neither implies this extremal claim, which appears open in the [grind](../../grinds/prophet-all-k/CONJECTURES.md) and in this screen.
 

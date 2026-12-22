@@ -33,7 +33,7 @@ with an empty sum equal to zero. Write $C_{x,y}$ for the version with $y_{j+k}$ 
 In Definition 3 the positive lags are $1,\ldots,n-1$ and $n+1,\ldots,2n-1$ for C1, and just the latter interval for C2. Same-block products in C1 add twice and different-block products cancel. At every lag above $n$ only different-block products occur, and they also cancel in C2. Therefore the necessary and sufficient conditions are
 
 ```math
-C_a(k)+C_b(k)=0\quad(1\le k<n). \tag{1}
+C_a(k)+C_b(k)=0\quad(1\le k<n).\qquad\text{(1)}
 ```
 
 The summed autocorrelation at $n$ is $2e$, where $e=b_0 b_n$. In particular the pair itself cannot have width $n$.
@@ -56,7 +56,7 @@ Let $R_k$ be the product of all the individual sign products in the two sums in 
 
 ```math
 P_i Q_i = R_iR_{i+1} =
-\begin{cases}(-1)^{n-1}& i=0,\\ -1&1\le i\le n-2.\end{cases} \tag{2}
+\begin{cases}(-1)^{n-1}& i=0,\\ -1&1\le i\le n-2.\end{cases}\qquad\text{(2)}
 ```
 
 At lag $n-1$, the two terms $b_0b_{n-1}$ and $b_1 b_n$ are opposite, giving $Q_1=-e$. Comparing indices $0,n-2$ in (2) yields $Q_2=(-1)^n e$. Comparing $i,n-2-i$ for $1\le i\le n-3$ yields $Q_{i+2}=Q_i$. Thus the following relations are forced.
@@ -64,7 +64,7 @@ At lag $n-1$, the two terms $b_0b_{n-1}$ and $b_1 b_n$ are opposite, giving $Q_1
 * For odd $n$, $P_i=e$ throughout, and $Q_i=-e$ for $`1\le i<n`$.
 * For even $n=2m$,
   ```math
-  Q_i=e(-1)^i,\qquad P_i=-e(-1)^i,\qquad e=(-1)^m. \tag{3}
+  Q_i=e(-1)^i,\qquad P_i=-e(-1)^i,\qquad e=(-1)^m.\qquad\text{(3)}
   ```
   The last equality follows from $Q_m=b_m^2=1$.
 
@@ -102,7 +102,7 @@ Set $k=n-2i$ for $`1\le i<m`$. There are $2i+1$ terms from $b$ and $2i-1$ from $
 ```math
 \big(b_j b_{j+k}\big)_{0\le j\le i}
 \quad\text{followed by}\quad
-\big(a_j a_{j+k}\big)_{0\le j<i-1}. \tag{4}
+\big(a_j a_{j+k}\big)_{0\le j<i-1}.\qquad\text{(4)}
 ```
 
 The row has $2i$ terms and must have exactly $i$ negatives. Their product is $(-1)^i$. This is a linear condition on sign bits, with $+1$ represented by zero and $-1$ by one.

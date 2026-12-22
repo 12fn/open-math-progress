@@ -5,7 +5,7 @@
 Let $`b,k\ge2`$ and $`v=b(k-1)+1`$. In the fixed-effects model
 ```math
 \mathbb E Y_{pi}=\mu+\beta_p+\tau_{D(p,i)},\qquad
-\operatorname{Cov}(Y)=\sigma^2 I_b\otimes R,
+\mathrm{Cov}(Y)=\sigma^2 I_b\otimes R,
 \qquad R_{ij}=\rho_{|i-j|},
 ```
 assume $`\sigma^2>0`$, $`R`$ is positive definite and
@@ -24,7 +24,7 @@ Indeed these coefficients sum to zero and the intercept cancels as well. Connect
 ```math
 E(D)=\max_{x\ne0,\ \sum_i x_{pi}=0\ \forall p}
 \frac{\sum_p Q(x_p)}{\sum_a m_a^2}.
-\tag{1}
+\qquad\text{(1)}
 ```
 The numerator uses the zero cross-block covariances. To see the eigenvalue interpretation explicitly, fix an orthonormal basis of the treatment contrast space and let $`V`$ be the covariance of the estimators of these basis contrasts in the chosen variance units. The inverse weights map is linear. Thus for a contrast with basis coordinates $`u`$, the numerator of (1) is $`u^\top V u`$ and the denominator is $`u^\top u`$. The maximum exists on the unit sphere and equals the largest eigenvalue of $`V`$ by the spectral theorem. It is the reciprocal of the least nonzero eigenvalue of the information matrix, so this is the usual E-criterion.
 
@@ -38,7 +38,7 @@ L_s=\max_{\mathbf 1^\top z=0,\ z\ne0}\frac{Q(z)}{F_s(z)}.
 The entries off $`s`$ are free and $`z_s=-\sum_{i\ne s}z_i`$. Consequently $`F_s`$ is positive on nonzero balanced vectors, and $`L_s`$ is the top eigenvalue of the difference covariance
 ```math
 \Gamma_s(i,j)=R_{ij}-R_{is}-R_{sj}+R_{ss},\qquad i,j\ne s.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 The next step sharpens Jin and Morgan's method of two linked blocks (their Lemma 5.3 and Theorem 5.4) by allowing a different worst vector in each block.
@@ -46,7 +46,7 @@ For blocks sharing a treatment in plots $`s,t`$, choose maximizers $`z,w`$ with 
 ```math
 E(D)\ \ge\ \frac{\alpha^2 L_s+\beta^2 L_t}{\alpha^2+\beta^2}
 \ \ge\ \min_j L_j .
-\tag{3}
+\qquad\text{(3)}
 ```
 For a star with common treatment at plots $`s_p`$, differences from it estimate all contrasts and
 ```math
@@ -55,7 +55,7 @@ For a star with common treatment at plots $`s_p`$, differences from it estimate 
 Choosing all $`s_p`$ among minimizers gives $`E(D)\le\min_j L_j`$. Moreover a uniform choice $`s_p=s`$ gives exactly $`L_s`$ by (3). This proves $`\min_D E(D)=\min_s L_s`$. Already for $`b=2`$ the central assertion is equivalent to
 ```math
 L_c\le L_s\quad(0\le s<k).
-\tag{4}
+\qquad\text{(4)}
 ```
 The same inequality suffices for every $`b`$. Reversing a vector preserves $`Q`$ and balance and reverses the anchor in $`F`$, so $`L_s=L_{k-1-s}`$.
 
@@ -65,7 +65,7 @@ The new step is a change of the free coefficients at $`c`$. It achieves
 ```math
 \sum_i w_i=0,\quad F_c(w)=F_c(z),\quad Q(w)\ge Q(z),
 \qquad w_c\le0,\quad w_j\ge0\quad(j>c)
-\tag{5}
+\qquad\text{(5)}
 ```
 for every balanced $`z`$. No sign is imposed on the left side.
 
@@ -82,7 +82,7 @@ For the sum take the vector $`h=e_0-e_a-e_b+e_{a+b}`$ in one block. Direct expan
 ```math
 0\le Q(h)=4\rho_0-4\rho_a-4\rho_b+2\rho_{|a-b|}+2\rho_{a+b}
 =2(A_{ab}+B_{ab}).
-\tag{6}
+\qquad\text{(6)}
 ```
 This includes $`a=b`$, with coefficient $`-2`$ at the repeated index.
 
@@ -98,7 +98,7 @@ Q(z)={}&2\sum_{a,b=1}^{c}
 &+2t\sum_{a=1}^c\big[(A_{ar}+B_{ar})p_a+(A_{ar}-B_{ar})q_a\big]
 +2d(r)t^2 .
 \end{aligned}
-\tag{7}
+\qquad\text{(7)}
 ```
 For two pairs the parallel products sum to $`2(p_ap_b+q_aq_b)`$ and the crossed products to $`2(p_ap_b-q_aq_b)`$, giving the first line. The extra plot sees $`p_a+q_a`$ on its own side and $`p_a-q_a`$ across the anchor. All sums of distances needed in (7) are at most $`k-1`$, including $`a+r`$. The extra plot's diagonal only uses $`r`$.
 
@@ -110,7 +110,7 @@ It suffices by reversal to take $`0\le s\le c`$. Starting with $`w`$ from (5), r
 ```math
 y_s=\min(w_s,w_c)\le w_c\le0,
 \qquad F_s(y)\le F_c(w).
-\tag{8}
+\qquad\text{(8)}
 ```
 For $`s=c`$ the midpoint $`c`$ stays fixed. The inequality in (8) is useful precisely because a left coefficient may be more negative than the anchor.
 
@@ -132,7 +132,7 @@ Both orders give the same change. Thus for every balanced nonzero $`z`$ there is
 The proof gives the stronger ordering
 ```math
 L_0\ge L_1\ge\cdots\ge L_c.
-\tag{9}
+\qquad\text{(9)}
 ```
 Thus, for $`k\ge3`$, among stars using one fixed noncentral position throughout, a nearest noncentral position is best. The positions reflected across the middle have the same value. This statement allows ties.
 

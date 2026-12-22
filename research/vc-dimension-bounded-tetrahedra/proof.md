@@ -6,8 +6,8 @@ There is a set $X$ of 16 integer points in $\mathbb R^3$ such that for every
 $Y\subseteq X$ there are four affinely independent points $v_1,\ldots,v_4$
 with
 ```math
-T=\operatorname{conv}\{v_1,v_2,v_3,v_4\},\qquad
-Y\cup\{0\}\subseteq\operatorname{int}T,\qquad
+T=\mathrm{conv}\,\{v_1,v_2,v_3,v_4\},\qquad
+Y\cup\{0\}\subseteq\mathrm{int}\,T,\qquad
 X\cap T=Y .
 ```
 The vertices may be taken rational. Consequently the VC dimension of
@@ -163,7 +163,7 @@ It uses a separate implementation of the following formulas.
 For each ordered triple of point vectors $u,v,w$ put $D=u\cdot(v\times w)$
 and $K=10^9$. The checker requires $D\ne0$. Its actual inequality is
 ```math
-\operatorname{sign}(D)\big[(K+e_u)(v\times w)+(K+e_v)(w\times u)
+\mathrm{sign}(D)\big[(K+e_u)(v\times w)+(K+e_v)(w\times u)
 +(K+e_w)(u\times v)\big]\cdot x\le K|D|.
 ```
 The notation $e_u$ denotes the sign assigned to the index of $u$.

@@ -3,7 +3,7 @@
 **Target.** For each of the 39 four-site full-correlation orbits with two dichotomic settings per site, compute and isolate exactly
 ```math
 M_N=\max_{|z_j|=1}\left|\sum_{s\in\{0,1\}^4}
-2^{-4}\sum_{u\in\{0,1\}^4}(-1)^{\operatorname{bit}_u(N)+s\cdot u}\prod_{j=0}^3 z_j^{s_j}\right|.
+2^{-4}\sum_{u\in\{0,1\}^4}(-1)^{\mathrm{bit}_u(N)+s\cdot u}\prod_{j=0}^3 z_j^{s_j}\right|.
 ```
 Use binary indexing as in the base. Classify equality of maxima across orbits, including 7/22, 280/319 and 287/360. [Werner–Wolf, Appendix 2 and note 28](https://arxiv.org/pdf/quant-ph/0102024#page=10) report numerical values. [Yang–Qian §11](https://arxiv.org/pdf/2612.25647#page=56) use a different classification with lower-order terms. I found no full exact table in a [partial citation screen](https://api.openalex.org/works?filter=cites:W2043508110&sort=publication_date:desc). A complete answer would provide benchmarks and distinguish accidental rounding from true degeneracies.
 

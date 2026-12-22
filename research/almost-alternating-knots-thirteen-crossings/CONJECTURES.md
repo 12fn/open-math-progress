@@ -27,11 +27,11 @@ These are **unproved**. I do not infer a crossing bound from a failed move searc
 
 No selected positive endpoint required excess four, even when search passes allowed intermediate diagrams up to five crossings larger. This stable upper bound through four successive crossing numbers with many examples at excess three suggests testing the next crossing number. Search order strongly favors smaller diagrams. The many already known crossing-preserving pairs at 13 and 14 are relevant prior work, see [PRIOR_WORK.md](PRIOR_WORK.md).
 
-**Where the argument stops.** For common-neighbor count different from one, Section 5 gives $N=\operatorname{span}J+3\le c(K)+2$ for the reduced A-almost alternating representative of the knot up to mirror, taking the knot itself when already almost alternating. With exactly one common neighbor the opposite leading term vanishes. The ensuing cancellations are uncontrolled by that identity. The modular exhaustion can rule out entire families for specified targets but does not turn an arbitrarily large witness for a surviving family into a smaller one. A bound on the queue height would also miss paths that need larger intermediates. I have no evidence supporting a uniform excess bound in arbitrarily high crossing number.
+**Where the argument stops.** For common-neighbor count different from one, Section 5 gives $N=\mathrm{span}\,J+3\le c(K)+2$ for the reduced A-almost alternating representative of the knot up to mirror, taking the knot itself when already almost alternating. With exactly one common neighbor the opposite leading term vanishes. The ensuing cancellations are uncontrolled by that identity. The modular exhaustion can rule out entire families for specified targets but does not turn an arbitrarily large witness for a surviving family into a smaller one. A bound on the queue height would also miss paths that need larger intermediates. I have no evidence supporting a uniform excess bound in arbitrarily high crossing number.
 
 ## 3. Equality of the two numerical invariants
 
-**Conjecture for the next census.** For every prime knot of crossing number 14, $g_T(K)=\operatorname{dalt}(K)$.
+**Conjecture for the next census.** For every prime knot of crossing number 14, $g_T(K)=\mathrm{dalt}(K)$.
 
 **Evidence.** Besides the genus-one evidence, the same construction and exclusions give equality at two on 2, 33 and 311 nonalternating primes of crossing numbers 11, 12 and 13, respectively. In that group, the concrete two-switch upper bounds meet independent genus lower bounds on every row. This suggests testing equality for one more crossing number. I make no prediction that two will remain the maximum.
 

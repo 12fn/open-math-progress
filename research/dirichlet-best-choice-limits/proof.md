@@ -62,7 +62,7 @@ again independent of the winning coordinate before conditioning, with the same c
 \[
  \Pr(I\ne K)\le \frac2R+
  \frac2n\sum_{m=1}^n \min\left(1,\frac{4+2Hd}{ma}+\frac{4H}{\sqrt{ma}}\right).
- \tag{1}
+\qquad\text{(1)}
 \]
 For $m\le n/R$ use 1. For the remainder the reciprocal sum is at most $1+\log R$ and the inverse square root sum at most $2\sqrt n$. Since $H,d=O(\sqrt{\max(1,a)}\log R)$ and $T=R\max(1,a)$, the bound is $O(1/R+\log^3 R/R+\log R/\sqrt R)$, as claimed.
 
@@ -88,7 +88,7 @@ For parameter $s>0$ write $M_s$ for the largest normalized size, and set
 \]
 The expected number of masses in $dz$ is
 \[
- s(1-z)^{s-1}\,dz/z,\qquad 0<z<1.                 \tag{2}
+ s(1-z)^{s-1}\,dz/z,\qquad 0<z<1.\qquad\text{(2)}
 \]
 Indeed insert a jump $x$, take the rest total $Y\sim\Gamma(s)$, and change variables to $z=x/(x+Y)$ and $x+Y$. Conditional in this intensity formula on $z$, the other masses are an independent normalized gamma process multiplied by $1-z$, with the inserted time uniform. This proves atomlessness of $M_s$. Its law charges every open subinterval of $(0,1)$. Prescribe one positive mass in the interval and split the rest into finitely many smaller positive masses. Insist on the indicated counts in small neighborhoods of those raw sizes, no other jumps above a sufficiently small cutoff, and a sufficiently small sum below it. This has positive probability by independence, finite intensities and the vanishing expectation of the small sum. In particular $A_s$ is strictly increasing there.
 
@@ -102,7 +102,7 @@ Here is an explicit integral equation. Set $A_\theta(r)=1$, $U_\theta(r)=0$ for 
 Then
 \[
   A_\theta(r)=1-{\cal K}_{\theta,r}(1),\qquad
-  U_\theta(r)={\cal K}_{\theta,r}(\max(A,U)).              \tag{3}
+  U_\theta(r)={\cal K}_{\theta,r}(\max(A,U)).\qquad\text{(3)}
 \]
 The joint law needed for $P$ is fully specified by the Poisson intensity. For instance $\mathbb E[e^{-\lambda L}{\bf1}_{B\le b}]=\exp[-\theta t(E_1(b)+\int_0^b(1-e^{-\lambda x})\nu(dx))]$ for $b>0$. The indicator singles out the first atom above the outside level. Stopping wins with conditional probability $A_s(x/Y)$, passing gives $U_s(x/Y)$ by the conditional argument in §3. The player can compute $x/Y$ from the current fraction and the residual mass after it. Since $x/Y>r/(1-r)$, reciprocal levels drop by more than one. Thus (3) is a finite-depth recursion at every $r>0$, proving measurability, optimality and uniqueness there by induction. Also $0\le W(\theta)-U_\theta(r)\le A_\theta(r)$ by comparing any fixed rule in the two games.
 
@@ -120,7 +120,7 @@ Indeed $U_s$ is nonincreasing by using fixed policies, positive below one by tak
 
 An optimal rule takes the first record satisfying
 \[
-                    x\ \ge\ q(\theta(1-t))\,Y.            \tag{4}
+                    x\ \ge\ q(\theta(1-t))\,Y.\qquad\text{(4)}
 \]
 For a positive outside record also require it be beaten. This follows from (3). For zero, eligible atoms are almost surely finite. In the first half the remaining sum is bounded below by the second-half sum, and in the second half records must beat the first-half maximum. There is no equality in (4) by insertion. Hence as the imposed record decreases to zero, the first qualifying record (or absence of one) eventually agrees with the zero-level rule. Bounded convergence proves optimality.
 
@@ -151,7 +151,7 @@ Then $\partial_w x_w=x_w l(x_w)$, $l$ is strictly decreasing and $|x l'(x)|=1-xl
 For an inserted point at $t$, the test in the common $y$ coordinate is $y\le C_w$ where
 \[
  C_w=e^w E_1(b(t)Y_w),\qquad
- C'_w=e^w e^{-b(t)Y_w}\Big[l(b(t)Y_w)-\sum_j p_j l(Y_w p_j)\Big].      \tag{5}
+ C'_w=e^w e^{-b(t)Y_w}\Big[l(b(t)Y_w)-\sum_j p_j l(Y_w p_j)\Big].\qquad\text{(5)}
 \]
 On a compact $w$ interval the absolute derivative is bounded by a constant times $1+\sum p_j|\log p_j|$ since $b$ stays bounded away from zero. This bound has uniformly bounded second moment over $w$ and $t<1$. Indeed Jensen and (2) bound the squared entropy in expectation by
 $\int_0^1 \log^2 z\,s(1-z)^{s-1}\,dz$, $s=e^w(1-t)$. Split at $1/2$, bounding the density on the left by $2s$ and the logarithm on the right by $\log 2$. Thus $(C_{u+h}-C_u)/h$ has uniformly bounded $L^2$ norm on the product of time and probability, by averaging the derivative.
@@ -163,13 +163,13 @@ Here is the differentiation of the payoff. At the insertion time consider the fo
 
 One has the signed-integral identity
 \[
- F(u+h)-F(u)=\int_0^1\mathbb E\int_{C_u}^{C_{u+h}}D_h(t,y)Z(t,y)\,dy\,dt.       \tag{6}
+ F(u+h)-F(u)=\int_0^1\mathbb E\int_{C_u}^{C_{u+h}}D_h(t,y)Z(t,y)\,dy\,dt.\qquad\text{(6)}
 \]
 Indeed on each path replace the old tests by the new ones from earliest to latest. Only records qualifying in at least one policy need be considered, a finite set by the two-half argument. Each change contributes the difference of the two acceptance indicators times the factors above, since earlier tests are new and later tests old. Apply insertion to the sum. Absolute integrability follows from (5) since the expected count of changed tests even without the record condition is at most $\int_0^1\mathbb E|C_{u+h}-C_u|\,dt$.
 
 At $y=C_u$, the inserted size is $b(t)Y_u$. For almost every configuration and time, the two factors converge to $D_0(t,C_u)$ and $Z(t,C_u)$ as $(h,y)\to(0,C_u)$. To verify this, the past has no size equal to the inserted size and no exact test tie after inserting that point. For the latter use insertion again for an earlier atom, whose size has a density and whose later sum including the distinguished point is fixed independently of that earlier size. Only finitely many earlier atoms could qualify locally, since the inserted size bounds their later totals below and the sizes are summably dominated. For the future, no proportion equals $b(t)$ by (2), and changes of the outside record nearby affect only comparisons with finitely many positive sizes. Subsequent tests use no earlier sizes. These arguments also cover the possibility of no acceptance. Divide (6) by $h$, parametrizing the inner segment linearly. Almost sure convergence and the $L^2$ bound give
 \[
- F'(u)=\int_0^1\mathbb E[D_0(t,C_u)\, Z(t,C_u)\, C'_u]\,dt.             \tag{7}
+ F'(u)=\int_0^1\mathbb E[D_0(t,C_u)\, Z(t,C_u)\, C'_u]\,dt.\qquad\text{(7)}
 \]
 
 **The conditional sign.** Fix $t\in(0,1)$ and condition on the past and $Y=Y_u$. Now $D_0$ is fixed and the future proportions have the normalized law of parameter $s=\theta(1-t)$. Put $r=b(t)=q(s)$. The future policy in $Z=Z(t,C_u)$ is optimal with outside level $r$, since the cut uses the remaining duration. Thus
@@ -178,7 +178,7 @@ At $y=C_u$, the inserted size is $b(t)Y_u$. For almost every configuration and t
 \]
 The key strict inequality under this same conditioning is
 \[
- \mathbb E\left[ Z\sum_j p_j l(Yp_j)\mid P,Y\right]>0.             \tag{8}
+ \mathbb E\left[ Z\sum_j p_j l(Yp_j)\mid P,Y\right]>0.\qquad\text{(8)}
 \]
 Subtract $l(Yr)$ inside the weighted average, which does not change the expectation. Use (2), distinguishing a mass $z$ at a uniform time with all other masses distributed as $(1-z)$ times a fresh normalized process of the same parameter $s$.
 
@@ -207,7 +207,7 @@ The default run of [check.sh](check.sh) gives [these outward bounds](checked.txt
 Write $s=\theta(1-t)$, $k=\theta-s$, $r=Y/x$ (the **reciprocal** of the argument in (3)). Let $G_s(r)=(A_s(1/r)-U_s(1/r))_+$. Unroll the maximum in (3) as continuation plus the positive gain. For a positive outside level this gives the expected sum of gains at all records above that level on the **unstopped** path. Indeed the remaining continuation applies exactly the same recursion to the next record with the new outside constraint, terminating in finitely many steps. Let the outside level decrease to zero and apply monotone convergence. Under insertion a jump $x$ is a record with probability $\exp(-k E_1(x))$ independently of its future, giving
 \[
  W(\theta)=\int_0^\theta ds\int_0^\infty \frac{e^{-x-k E_1(x)}}{x}\,
- \mathbb E_{Y\sim\Gamma(s)}G_s(Y/x)\,dx.                       \tag{9}
+ \mathbb E_{Y\sim\Gamma(s)}G_s(Y/x)\,dx.\qquad\text{(9)}
 \]
 
 For $0<s\le 3/2$ the gain equals 1 on $[0,1]$, vanishes on $[2,\infty)$, and on $1<r\le2$ is
@@ -221,7 +221,7 @@ Indeed $h_s$ is the probability of a jump above $1/r$ by (2) in the at-most-one 
 Set $D(x)=\int_0^x(1-e^{-u})\,du/u$. Use $E_1(x)=D(x)-\gamma-\log x$, where $\gamma$ is Euler's constant. For example integration by parts gives $\Gamma'(1)=\lim_{x\downarrow0}(\log x+E_1(x))=-\gamma$ by the Euler gamma product, and differentiation gives the identity. Set $J_\theta(s)=e^{\gamma(\theta-s)}/\Gamma(1+s)$. Substituting $Y=xr$ in (9) gives for these parameters
 \[
  \int_0^\theta J_\theta(s)\,ds\int_0^\infty x^{\theta-1}dx
- \int_0^2 e^{-(1+r)x-kD(x)}G_s(r)\,d(r^s).                    \tag{10}
+ \int_0^2 e^{-(1+r)x-kD(x)}G_s(r)\,d(r^s).\qquad\text{(10)}
 \]
 Here $d(r^s)=s r^{s-1}dr$ for $s>0$. The product
 \[
@@ -287,21 +287,21 @@ Let $X>0$ have continuous distribution function $F$, write $\bar F=1-F$ and $H(x
 * **Scale regularity.** For all finite $B,C>0$,
 \[
  \sup_{x>0,\ |h|\le B/\sqrt n}
- |(n\bar F((1+h)x)\wedge C)-(n\bar F(x)\wedge C)|\to0.             \tag{11}
+ |(n\bar F((1+h)x)\wedge C)-(n\bar F(x)\wedge C)|\to0.\qquad\text{(11)}
 \]
 Here $\wedge$ means minimum. This asks for stability only in the extreme tail. Regular variation with any strictly negative index implies (11). Indeed for large $x$ squeeze the tail ratios by fixed multipliers $1\pm\delta$, then send $\delta$ to zero. Bounded $x$ play no role in that case.
 
 **Theorem C.** Under these two hypotheses,
 \[
        p_n\to v\quad\Longleftrightarrow\quad
-       x^2\bar F(x)/H(x)\longrightarrow0.                       \tag{12}
+       x^2\bar F(x)/H(x)\longrightarrow0.\qquad\text{(12)}
 \]
 The upper bound in the sufficient direction needs only smoothing and continuity, and holds even with raw observations and the total announced at the start. The converse needs only (11) and continuity. In particular among absolutely continuous regularly varying laws of tail exponent $\beta>0$, the exact range for the classical limit is $\beta\ge2$, including the possibly infinite-variance boundary. Sections 10–12 identify the other limits under smoothing.
 
 The tail condition is the usual normal-attraction criterion in this setting. We give the arguments needed here. Finite second moment implies it by bounding the numerator by the omitted second moment. For $\beta>2$ the second moment is finite by geometric tail comparison. At $\beta=2$, each fixed band $(2^{-j-1}x,2^{-j}x]$ contributes at least $(3/4+o(1))x^2\bar F(x)$ to $H(x)$ as $x\to\infty$. Use arbitrarily many fixed bands. For $0<\beta<2$, choose $\beta<\rho<2$. For large $x$ one has $\bar F(x/2)\le 2^\rho\bar F(x)$. Summing the resulting geometric bound on the same bands gives $H(x)=O(x^2\bar F(x))$, since $x^2\bar F(x)\to\infty$ by the reverse iteration up to a fixed starting interval. More generally, iterating fixed factor-two bounds and interpolating by monotonicity gives, for every small $\eta>0$ and $x\ge y$ sufficiently large,
 \[
  C_\eta^{-1}(x/y)^{\beta-\eta}\le\bar F(y)/\bar F(x)
-            \le C_\eta(x/y)^{\beta+\eta}.                      \tag{13}
+            \le C_\eta(x/y)^{\beta+\eta}.\qquad\text{(13)}
 \]
 
 ### Recovering sufficient accuracy from shares
@@ -323,13 +323,13 @@ Suppose along $a\to\infty$ that $H(a)\le C_0 a^2\bar F(a)$. Necessarily $\mathbb
 \[
  n\bar F(a)\to\lambda_0,\quad n H(a)=O(a^2),\qquad
  \sqrt n\,\mu_a=o(a),\quad \mu_a=\mathbb E[X{\bf1}_{X\le a}].
- \tag{14}
+\qquad\text{(14)}
 \]
 For the last relation $\mu_a/\sqrt{H(a)}\to0$ by splitting at a large fixed $K$ and applying Cauchy–Schwarz above $K$, then letting $K$ tend to infinity.
 
 First allow the raw observations and announced total. Run the independent rule until it first stops. Consider a stop at a record $x$ with $n/4\le i\le n/2$ and
 \[
-               c-\epsilon\ \le m\bar F(x)\le c-\epsilon/2,      \tag{15}
+               c-\epsilon\ \le m\bar F(x)\le c-\epsilon/2,\qquad\text{(15)}
 \]
 where $0<\epsilon<c/4$ will be fixed small. For large $n$ these scores are strictly in the stopping region and $x\le a$. With $Y$ the later sum, change the decision to passing with probability
 \[
@@ -342,7 +342,7 @@ Here is a uniform gain estimate conditional on a qualifying prefix (before consu
 \[
  \sum_{k\ge1}P_k G_k/k-P_0G_0
  =G_0\left(\sum_{k\ge1}P_k/k-P_0\right)
-   +\sum_{k\ge1}P_k(G_k-G_0)/k.                               \tag{16}
+   +\sum_{k\ge1}P_k(G_k-G_0)/k.\qquad\text{(16)}
 \]
 The $G_k$ are nondecreasing. Couple by replacing $k$ of $m$ independent draws conditioned to be $\le x$ by independent draws conditioned to be $>x$.
 
@@ -360,7 +360,7 @@ Give the player the raw total and raw observations. Divide the indices into $d$ 
 \]
 so that smaller is better and the $u_i$ are independent uniforms on $(0,n)$. Fix $K>0$ and a finite partition of $(0,K]$ into intervals of maximum length $\Delta$. Label a block by the interval containing its smallest $u_i$, with a worse null label if no such $u_i$ lies in $(0,K]$. Use as objective picking the earliest block of best nonnull label, losing if all are null. This changes any win probability by at most
 \[
-                 e^{-K}+K\Delta/2                              \tag{17}
+                 e^{-K}+K\Delta/2\qquad\text{(17)}
 \]
 for $n>K$. Indeed the chances of no points and of a pair in the same interval are bounded by $(1-K/n)^n$ and $\binom n2\sum |I|^2/n^2$. For this objective the **block sum and label** are sufficient observations. Conditional on the list of such pairs the interiors are independently simulable using the corresponding conditional laws, even given the total since it is a function of the list. This uses just regular conditional probabilities on standard Borel spaces. The player can simulate on arrival. Any deterministic common rescaling and deterministic block centering of sums are reversible with the same adjustment to the announced total.
 
@@ -370,7 +370,7 @@ We establish joint convergence in total variation for those pairs. Total variati
 * **Stable case.** Suppose $\bar F$ varies regularly with exponent $-\beta$, $0<\beta<2$. Take $\bar F(a_n)=1/n$, and center by $m\mu_n$ with $\mu_n=\mathbb E[X{\bf1}_{X\le a_n}]$, dividing by $a_n$. Use a Poisson process of intensity $dt\,du$ on time and positive marks $u$, with sizes $x=u^{-1/\beta}$, or equivalently intensity $dt\,\nu_\beta(dx)$ with $\nu_\beta(dx)=\beta x^{-1-\beta}dx$. The limiting sum over an interval of length $t$ is
 \[
  L_t=\sum_{x>1}x+\lim_{\epsilon\downarrow0}
-       \left(\sum_{\epsilon<x\le1}x-t\int_\epsilon^1 x\,\nu_\beta(dx)\right).     \tag{18}
+       \left(\sum_{\epsilon<x\le1}x-t\int_\epsilon^1 x\,\nu_\beta(dx)\right).\qquad\text{(18)}
 \]
 The small-jump compensated term converges in $L^2$ since $\int_0^1 x^2\nu_\beta(dx)<\infty$, and can be taken almost surely along dyadic cutoffs by summable variances of independent bands. The compensated sums may also be taken simultaneously at all times, since the expected sup norm of a centered dyadic band process is at most twice its terminal standard deviation by the martingale maximal inequality, and those deviations are geometrically summable. The label comes from the smallest $u$ of this **same** process on the interval.
 
@@ -390,7 +390,7 @@ for $n$ large at fixed $\epsilon$ by (13) and §8, choosing $\eta<2-\beta$. Thus
 
 **Upgrade under smoothing.** We give details because weak convergence of the announced sum would alone give no upper comparison. It suffices by differences to treat the sublaw with no $u_i\le b$ in one block, including $b=0$. Let $\phi_{n,b}$ be the one-draw characteristic function with that restriction, without renormalizing. It differs from $\phi$ by at most $b/n$. At small nonzero $w$,
 \[
-       1-|\phi(w)|\ \ge\ c_1 w^2 H(1/|w|)                     \tag{19}
+       1-|\phi(w)|\ \ge\ c_1 w^2 H(1/|w|)\qquad\text{(19)}
 \]
 for some $c_1>0$. Use $1-|\phi(w)|^2=\mathbb E[1-\cos(w(X-X'))]$ for an independent copy, restricting both inputs to $\le1/|w|$. There $1-\cos z\ge z^2/4$. The truncated squared difference has expectation $2(F(x)H(x)-(\mathbb E[X{\bf1}_{X\le x}])^2)$ at truncation $x$, bounded below by a positive multiple of $H(x)$ for large $x$ by positive variance or the Cauchy–Schwarz split in (14).
 
@@ -429,7 +429,7 @@ Use the Poisson points $(t,u)$ of §9, aiming for the smallest mark. For $\beta<
 
 Consider the limiting game, and the relaxed game choosing the winning time block after seeing each whole block, including all its jumps. Both use the announced $L_1$. Let $B_d$ be the latter value for $d$ equal intervals. The block containing any actual stop can be selected, so $B_d\ge V_*(\beta)$. We show
 \[
-                         B_{2^j}\downarrow V_*(\beta).          \tag{20}
+                         B_{2^j}\downarrow V_*(\beta).\qquad\text{(20)}
 \]
 Coarsening can only help by simulation. Restrict attention to marks $\le K$ and at most the first $N$ of these in time order. The probability that the winner is omitted is at most $e^{-K}+\Pr({\rm Pois}(K)>N)$. Write $\tau_i$ for these $N$ arrival times, setting absent times to 1 with an absence flag. At each index $i$ let $H_i$ be the indicator this candidate exists and is the global winner. Consider a delayed decision game where the decision at $\tau_i$ may use all points through its rounded-up grid time $T_i^j=2^{-j}\lceil 2^j\tau_i\rceil$, as well as the total. The fields $\mathcal G_i^j$ of these data increase with $i$ and decrease with $j$. A block rule can be simulated for these rewards, taking the minimum mark of its chosen block if represented among the retained candidates, and forfeiting otherwise. At a candidate one can tell from the stopped data whether its block was selected and it was the minimum there. Thus the delayed value bounds $B_{2^j}$ above up to the omission probability.
 
@@ -500,7 +500,7 @@ These transforms have an integrable uniform majorant for $\beta$ near two. Some 
 
 For $\beta=1/2$ we obtain
 \[
-               0.9164585357<V_*(1/2)<0.9719485974.             \tag{21}
+               0.9164585357<V_*(1/2)<0.9719485974.\qquad\text{(21)}
 \]
 These bounds allow for suboptimality and unavoidable losses, in addition to quadrature errors. See [half.py](half.py) and [output](half.txt). Reproduce with
 
@@ -556,7 +556,7 @@ The starting tables use 90 decimal digits. Machin's identity $\pi=16\arctan(1/5)
  p_n\to v\quad\Longleftrightarrow\quad
  \frac{x^2\bar F(x)}{H(x)}\to0
  \quad\text{and}\quad
- \frac{\Pr(X=x)}{\Pr(X\ge x)}\to0\quad (x\to\infty).               \tag{22}
+ \frac{\Pr(X=x)}{\Pr(X\ge x)}\to0\quad (x\to\infty).\qquad\text{(22)}
 \]
 For regularly varying lattice tails of exponent $-\beta$, the limits are $V_*(\beta)$ for $0<\beta<2$ and $v$ for $\beta\ge2$. In these regularly varying cases, and generally under the second condition of (22) for unbounded support, the limits or subsequential limits are unchanged if only the first maximizer counts.
 

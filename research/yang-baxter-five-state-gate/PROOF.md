@@ -23,7 +23,7 @@ where $r:X^2\to X^2$ is a bijection with $r_{12}r_{23}r_{12}=r_{23}r_{12}r_{23}$
 Thus we exclude monomiality of
 ```math
 (V_1^*\otimes V_2^*)R(V_1\otimes V_2)\qquad (V_1,V_2\in U(D))
-\tag{1}
+\qquad\text{(1)}
 ```
 even with **any permutation support**. Distinct bases need not preserve the braid equation. This includes equal bases, reordering and rephasing on each side. A global phase has no effect. The input and output on each site use the same basis as in (E.2). Four unrelated input and output unitaries and nonlocal equivalence of symmetric-group representations are outside (E.2). Whenever a common basis gives monomiality, its support automatically braids by comparing nonzero output positions. Section 5 uses only the matrix test in (E.2).
 
@@ -33,12 +33,12 @@ Let $`K=\mathbb F_4=\{0,1,\alpha,\alpha^2\}`$ with $\alpha^2=\alpha+1$. Put $\ch
 ```math
 H_{ij}=\tfrac12\chi(ij),\qquad
 p(i,j)=(\alpha i+j^2,\ \alpha^2(i^2+j)),\qquad
-W=(I\otimes H)P_p(I\otimes H), \tag{2}
+W=(I\otimes H)P_p(I\otimes H),\qquad\text{(2)}
 ```
 where $P_p|i,j\rangle=|p(i,j)\rangle$. The character table $H$ is a real symmetric involution by character orthogonality. For $D\ge5$ take $V=A\oplus B$ with $\dim B=D-4$. Use the following gate
 ```math
 R|_{A\otimes A}=W,\quad R|_{B\otimes B}=-F,\qquad
-R|_{A\otimes B}=F,\quad R|_{B\otimes A}=F . \tag{3}
+R|_{A\otimes B}=F,\quad R|_{B\otimes A}=F .\qquad\text{(3)}
 ```
 **Credits for this construction.** The permutation $p$ is not new. A. S. Donahue, [Zenodo 10.5281/zenodo.25245861](https://doi.org/10.5281/zenodo.25245861) (15 December 2026; first public on 4 December 2026), Theorem 5.2(4), equation (7) at $m=1$, gives this four-state permutation with its involutive, braid and 2-unitary (dual-unitary) properties. Joining sectors by plain flips, as in (3), is the box sum of Lechner, Pennig and Wood, [arXiv:1707.00196](https://arxiv.org/abs/1707.00196), Definition 4.1 to Proposition 4.3. Pozsgay's eight-state gate also uses $-F$ on its second sector. We keep the direct checks below so that the proof is self-contained.
 
@@ -73,10 +73,10 @@ Under (1) the two traces change by conjugation by $V_1$ and $V_2$ separately. Th
 
 ### Detecting an arbitrary common basis by the Pauli expansion
 
-For $v=(x,z)\in K^2$ put $P_v|j\rangle=\chi(zj)|j+x\rangle$. These sixteen matrices are an orthogonal basis of $\operatorname{End}(A)$ by the shift support and character orthogonality. Up to signs, the two conjugation laws for (2) are
+For $v=(x,z)\in K^2$ put $P_v|j\rangle=\chi(zj)|j+x\rangle$. These sixteen matrices are an orthogonal basis of $\mathrm{End}(A)$ by the shift support and character orthogonality. Up to signs, the two conjugation laws for (2) are
 ```math
 W(P_v\otimes I)W^*=\pm P_{a v}\otimes P_{c v},\qquad
-W(I\otimes P_v)W^*=\pm P_{b v}\otimes P_{d v},\tag{4}
+W(I\otimes P_v)W^*=\pm P_{b v}\otimes P_{d v},\qquad\text{(4)}
 ```
 where
 ```math
@@ -111,7 +111,7 @@ We checked the use of Theorem 26 against its proof. In particular it addresses t
 
 A four-state gate cannot satisfy the obstruction if it normalizes the Pauli operators up to phases in a common two-qubit realization of each four-state site. This includes $W$. Here we use only ordinary unitarity, involutivity and dual unitarity.
 
-Identify one-site Pauli labels modulo phases with $E=\mathbb F_2^4$ with its nondegenerate alternating commutation form $\langle\ ,\ \rangle$. For example the labels above have pairing $\operatorname{Tr}_{K/\mathbb F_2}(xz'+x'z)$. Conjugation gives a linear map on the additive labels (multiplication modulo phases) preserving commutation, hence a symplectic involution
+Identify one-site Pauli labels modulo phases with $E=\mathbb F_2^4$ with its nondegenerate alternating commutation form $\langle\ ,\ \rangle$. For example the labels above have pairing $\mathrm{Tr}_{K/\mathbb F_2}(xz'+x'z)$. Conjugation gives a linear map on the additive labels (multiplication modulo phases) preserving commutation, hence a symplectic involution
 ```math
 S=\begin{pmatrix}a&b\\ c&d\end{pmatrix}
 \quad\text{on }E\oplus E .

@@ -53,7 +53,7 @@ Indeed each selected row or column adds at most one, complementation on one side
 
 Write a size pair as $`a=kL+x, b=lL+y`$, $`0\le x,y<L`$. For $`k=l`$ and $`x,y>0`$ the maximum $`M`$-sum is
 ```math
- kL^2+xy+f_5(x,y). \tag{4}
+ kL^2+xy+f_5(x,y).\qquad\text{(4)}
 ```
 It is attained by $`k`$ full matching groups and one common partial group 0, or by an ordinary partial group whenever $`f_4=f_5`$. If $`\bar x,\bar y\ge5`$, **every** maximizing rectangle consists of $`k`$ full matching groups and the partial group 0 with all five cycles contributing $`+1`$.
 
@@ -65,7 +65,7 @@ For strictness in the stated interior range, consider the last transfer if any. 
 
 The other sizes are conveniently described by $`a`$ selected rows and $`b'`$ **omitted** columns. If
 ```math
- \alpha=\lceil a/L\rceil,\quad \beta=\lceil b'/L\rceil,\qquad \alpha+\beta\le5, \tag{5}
+ \alpha=\lceil a/L\rceil,\quad \beta=\lceil b'/L\rceil,\qquad \alpha+\beta\le5,\qquad\text{(5)}
 ```
 the maximum for $`(a,N-b')`$ is $`La`$, attained whenever the excluded rectangle of size $`a\times b'`$ lies in zeros of $`M`$. In particular disjoint groups work. In the margin fiber the monomial is a fixed row product divided by the excluded rectangle monomial. Its complementary equation at $`(N-a,b')`$ has the same maximizing indices after double complementation and the same exponent differences. Count two equations per (5) when $`a+b'<N`$, one per ordered pair when $`a+b'=N`$ (then both are multiples of $`L`$). Including the complementary equations, these are precisely all sizes outside the open diagonal squares $`k=l,\ x,y>0`$, since (5) says $`\lceil a/L\rceil\le\lfloor(N-b')/L\rfloor`$. The reversed inequalities are covered by complementation. Additionally the diagonal sizes $`x=1,y=L-1`$ and their complements $`x=L-1,y=1`$ attain saturation via a single internal zero, as used below.
 

@@ -56,7 +56,7 @@ D_\alpha(p)=
 (\alpha-1)(a-1)D_\alpha(R,a-1)
 +\sum_{i=1}^{a-2}D_\alpha(R,i,a-1-i)
 +\sum_{b\in R}\alpha b\,D_\alpha(R\setminus\{b\},a+b-1).
-\tag{1}
+\qquad\text{(1)}
 \]
 Omit the first term for \(a=1\), count every occurrence of \(b\), and interpret empty sums as zero.
 
@@ -67,7 +67,7 @@ Omit the first term for \(a=1\), count every occurrence of \(b\), and interpret 
 In particular, rooting at a unit part gives
 \[
 D_\alpha(1,R)=\alpha(n-1)D_\alpha(R)\qquad(n>1).
-\tag{2}
+\qquad\text{(2)}
 \]
 
 ### Changing which matching is fixed
@@ -81,7 +81,7 @@ choices of \(G\) of type \(p\). Partition the \(n\) labeled black edges into blo
 Now count pairs \((G,J)\) for this fixed \(B\), type \(p\) and both connectivity conditions above. Choosing \(G\) first gives the last display times \(D_\alpha(p)\). Choosing \(J\) first gives \(L_\alpha(n)C_\alpha(p)\), since \((J,B)\) is a single alternating cycle and can be identified with \((I,B)\) by a permutation preserving \(B\) as a matching. Hence
 \[
 \boxed{C_\alpha(p)=\frac{n D_\alpha(p)}{z(p)\alpha^{l-1}}.}
-\tag{3}
+\qquad\text{(3)}
 \]
 This also proves that adjoining \(q\) ones to a type \(p\) with no ones of weight \(m>0\) multiplies \(C_\alpha\) by \(\binom{m+q}m\), by (2) and (3). The all-ones case has count one directly. Neither distance changes.
 

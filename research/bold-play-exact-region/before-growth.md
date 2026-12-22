@@ -30,7 +30,7 @@ For every first bet, $`F=b(x+ry)`$ with $`0\le y\le x`$. By Theorem 1 the best c
 
 ```math
  wB(x)+qB(y)\le w+qB(z).
- \tag{A}
+\qquad\text{(A)}
 ```
 
 **A win hits.** If $`x\ge1`$, the parent identity gives $`y\le z`$. Apply monotonicity.

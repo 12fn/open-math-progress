@@ -81,13 +81,13 @@ Sh_x(p)=(1-p)h_0(x)+p h_1(x).
 ```
 It suffices for an upper bound $`\rho`$ to show
 ```math
-x+Lh_x(p)\le\rho,\qquad Sh_x(p)-c\le h_x(p). \tag{V}
+x+Lh_x(p)\le\rho,\qquad Sh_x(p)-c\le h_x(p).\qquad\text{(V)}
 ```
 In fact, writing $`B`$ for current bias, one has
 ```math
 \mathbb E[R_T+B_T-B_{\rm in}]
 =\mathbb E\int_0^T (I_s+Lh_{I_s}(p_s))\,ds
-+\mathbb E\sum_{\ell\le N_T}(Sh_{x_\ell}(p_\ell)-h_{x_\ell}(p_\ell)-c), \tag{3}
++\mathbb E\sum_{\ell\le N_T}(Sh_{x_\ell}(p_\ell)-h_{x_\ell}(p_\ell)-c),\qquad\text{(3)}
 ```
 where intervention arguments are immediately before each change, after any natural jump.
 
@@ -125,7 +125,7 @@ q=a(1-r),\quad k=\frac{a}{m+a r^2},\quad H=mk,\quad \rho=a+2bkr.
 ```
 We will use
 ```math
-c=ak[m-2r+a r^2+2b r\log r]. \tag{4}
+c=ak[m-2r+a r^2+2b r\log r].\qquad\text{(4)}
 ```
 
 ### 2.3. An explicit bias

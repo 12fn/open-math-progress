@@ -48,7 +48,7 @@ For a finite alphabet $C$, call $f:L\to C$ **finite-state** if there is a map $s
 ```math
 s(x)=s(y)\ \Longrightarrow
 f(x)=f(y)\quad\text{and}\quad s(px+a)=s(py+a)\ \text{for every digit }a.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 This is a condition on all integer arguments. Its restriction to nonnegative arguments gives the desired automaton. Use states in the image of $s$, start at $s(0)$, send $s(x)$ to $s(px+a)$ on digit $a$, and output $f(x)$ at $s(x)$. Equation (1) makes the functions well-defined. By induction a word gives the state of its numerical tuple, including any leading zeros. All nonnegative tuples have such words by ordinary simultaneous division by $p$.
@@ -65,7 +65,7 @@ For any $v\in L$ with $`\|v\|_\infty\le(p-1)R`$,
 
 ```math
 s_R(x)=s_R(y)\ \Longrightarrow\ s_R(px+v)=s_R(py+v).
-\tag{2}
+\qquad\text{(2)}
 ```
 
 Indeed for $u\in B_R$, divide $v+u=pw+a$ coordinatewise with nonnegative remainders. Since each coordinate lies in $[-pR,pR]$, the floor quotient $w$ belongs to $B_R$. Apply (1) at $x+w,y+w$. This handles negative offsets as well.
@@ -82,7 +82,7 @@ Fix $o\in C$ and prescribe the value $o$ at every negative time $`x_0<0`$. A del
 
 ```math
 \Delta(S_a g)=S_a(E(\Delta g)).
-\tag{3}
+\qquad\text{(3)}
 ```
 
 If $f$ has the prescribed past and $\Delta f$ is finite-state, then $f$ is finite-state.
@@ -106,7 +106,7 @@ Let $C$ be a finite abelian group, written additively. Let $X_i:L\to C$ for fini
 
 ```math
 X_i=B_i+\sum_{(j,v)\in M_i}\tau_v X_j ,
-\tag{4}
+\qquad\text{(4)}
 ```
 
 where the $B_i$ are finite-state and the $M_i$ are finite lists allowing repetitions, all $v$ delays. Assume a uniform $n\ge0$ with $p^n X_i=0$ for every $i$. We prove that every $X_i$ is finite-state.
@@ -186,7 +186,7 @@ The local map $\phi$ is a group homomorphism. Every neighbourhood tuple at the o
 ```math
 \phi((g_j)_j)=\prod_{j\in N}h_j(g_j),\qquad
 [h_j(G),h_k(G)]=1\quad(j\ne k),
-\tag{5}
+\qquad\text{(5)}
 ```
 
 because the coordinate factors generate the product and distinct factors commute elementwise. The empty product is $1$.
@@ -195,7 +195,7 @@ Extend $D_p$ to $D:L\to G$ by $1$ for negative times. Set $B(0,i)=(c_i)_p$ and $
 
 ```math
 D(x)=B(x)\prod_{j\in N}h_j\big(D(x+v_j)\big),\qquad D(x)^{p^n}=1 .
-\tag{6}
+\qquad\text{(6)}
 ```
 
 At positive times this follows since $\phi$ takes the $e$-th power of a tuple to the $e$-th power of its value. At time zero the product is $1$, and at negative times every term is $1$. In particular there is no need for $g\mapsto g_p$ to be multiplicative on arbitrary pairs in $G$.
@@ -212,7 +212,7 @@ We prove by strong induction on $|H|$ that $X_u$ is finite-state for all $u\in I
 
 ```math
 X_u(x)=u(B(x))\prod_{j\in N} X_{u\circ h_j}(x+v_j).
-\tag{7}
+\qquad\text{(7)}
 ```
 
 All the indices on the right still belong to $I_H$. This uses only $u(h_j(G))\subseteq u(G)$. No invariance of $H$ under the local maps is necessary.
@@ -223,7 +223,7 @@ All the indices on the right still belong to $I_H$. This uses only $u(h_j(G))\su
 
 ```math
 X_u(x)=A_u(x)X_{w}(x+v)
-\tag{8}
+\qquad\text{(8)}
 ```
 
 with $w\in I_H$, $v$ a delay and $A_u$ finite-state, being the product of $u(B)$ with the other translated factors.

@@ -19,7 +19,7 @@ Thus $`L_w`$ is per added column and $`\alpha`$ is per vertex. Logs are natural.
 When $`q<1`$, put $`b=x+x^2+x^3+y`$. Then for $`m\ge2`$,
 ```math
  \log\frac{A_{w,m}^2}{A_{w-1,m}A_{w+1,m}}
- \ \ge\ (m-2)\frac{(1-q)x^{2w-1}(1+x)}{b^{2w}}.  \tag{1}
+ \ \ge\ (m-2)\frac{(1-q)x^{2w-1}(1+x)}{b^{2w}}.\qquad\text{(1)}
 ```
 For $`q<1,m=2`$ the finite log difference is positive if $`y>0`$ and zero if $`y=0`$. For $`m=1`$ the finite log difference is zero. For $`q>1`$ it is strictly negative for every $`m\ge2`$. For $`q=1`$ it vanishes.
 
@@ -60,13 +60,13 @@ A piece $`B`$ is a connected nonempty edge set in $`D[V]`$ together with its inc
  (q-1)(x-1)^{k-2}y^{k-1}, &\ell=k-1,\\
  (q-1)(x-1)^{\ell-k}x^{k-1}
  T_B\big((x-1)y/x,1+x\big), &\ell\ge k .
- \end{cases}  \tag{2}
+ \end{cases}\qquad\text{(2)}
 ```
 Zeroth powers equal one, including at zero. Then
 ```math
  F(S)=\sum_{\mathcal P}
  \prod_{B\in\mathcal P} W_B
- \prod_{i\in S\setminus\bigcup_{B\in\mathcal P}V(B)} b_i,  \tag{3}
+ \prod_{i\in S\setminus\bigcup_{B\in\mathcal P}V(B)} b_i,\qquad\text{(3)}
 ```
 over all collections of pairwise vertex-disjoint pieces in $`S`$, including the empty collection. In particular, the weights do not depend on the size or boundary shape of $`S`$.
 
@@ -111,7 +111,7 @@ We prove by induction on $`|W|`$ that $`1-r_i`$ has nonnegative coefficients the
 ```math
  1-r_i(S)=\sum_{\substack{i\in U\subseteq W\cup\{i\}\\ |U|\ge2}}
  a_U h_{U\setminus\{i\}}(S)\,
- \frac{Z(S\setminus U)}{Z(S)}.  \tag{4}
+ \frac{Z(S\setminus U)}{Z(S)}.\qquad\text{(4)}
 ```
 This is zero for $`W=\varnothing`$. Fix an ordering $`j_1,\ldots,j_t`$ of $`U\setminus\{i\}`$. On sets containing all those vertices the last ratio telescopes as
 ```math
@@ -127,7 +127,7 @@ In the unique expansion of $`-\log Z`$, the coefficient $`c_U`$ for $`i\in U`$ e
  \log T_{D_S}(y,x)=\sum_{i\in S}\log b_i-\sum_{\substack{U\subseteq S\\ |U|\ge2}}\gamma_U ,
  \qquad
  \gamma_U\ge {\bf1}_{|U|=2}e(U)\log x+
- \sum_{B:\,V(B)=U}\frac{-W_B}{\prod_{i\in U}b_i}\ \ge0.  \tag{5}
+ \sum_{B:\,V(B)=U}\frac{-W_B}{\prod_{i\in U}b_i}\ \ge0.\qquad\text{(5)}
 ```
 In particular for sets $`I,J\subseteq V`$,
 ```math
@@ -149,17 +149,17 @@ Use face dimensions $`a=w-1`$, $`s=m-1`$ and put $`M(a,s)=A_{a+1,s+1}`$. For $`a
 For each $`i,j\ge1`$ let $`g_{ij}`$ be the sum of the coefficients $`\gamma_U`$ over subsets of the $`i`$ by $`j`$ face rectangle of size at least two whose smallest axis-aligned bounding rectangle is that whole rectangle. Locality makes the coefficients invariant under translation and independent of the surrounding size. In particular $`g_{ij}=g_{ji}\ge0`$. Counting translations in (5) yields, with $`t_+=\max(0,t)`$,
 ```math
  \log M(a,s)
- =as\log b-\sum_{i,j\ge1}(a-i+1)_+(s-j+1)_+\,g_{ij}.  \tag{6}
+ =as\log b-\sum_{i,j\ge1}(a-i+1)_+(s-j+1)_+\,g_{ij}.\qquad\text{(6)}
 ```
 When $`a=0`$ or $`s=0`$ the actual value of $`M`$ is $`x^{a+s}`$ because the primal is a path. Thus (6) needs the additional term
 ```math
- {\bf1}_{a=0}s\log x+{\bf1}_{s=0}a\log x  \tag{7}
+ {\bf1}_{a=0}s\log x+{\bf1}_{s=0}a\log x\qquad\text{(7)}
 ```
 on the axes. This distinction also follows from the dual loops of a path.
 
 For $`s=m-1\ge1`$, the second log difference in (1) is therefore exactly the expression below, since $`t\mapsto(t-i+1)_+`$ has unit discrete second difference at $`t=i-1`$ and zero elsewhere.
 ```math
- \sum_j (s-j+1)_+g_{wj}-{\bf1}_{w=2}s\log x.  \tag{8}
+ \sum_j (s-j+1)_+g_{wj}-{\bf1}_{w=2}s\log x.\qquad\text{(8)}
 ```
 The pair term in (5) gives $`g_{21}\ge\log x`$, covering the subtraction even for $`w=2`$. For each $`w\ge2`$ the perimeter of a $`w`$ by $`2`$ array of faces is a cycle in the graph of faces, using all $`2w`$ vertices. Retain just this edge set in (5). The Tutte polynomial of a cycle of length $`k`$ is $`Y+\sum_{r=1}^{k-1}X^r`$ by deletion and contraction. Hence
 ```math
@@ -180,15 +180,15 @@ For later use, define $`h_{ij}=g_{ij}`$ except that we subtract $`\log x`$ at $`
 incorporates the boundary terms of (7). In particular for **all** $`a,s\ge0`$,
 ```math
  \log M(a,s)=as\log(b/x^2)+(a+s)\log x
- -\sum_{i,j\ge1}(a-i+1)_+(s-j+1)_+\,h_{ij}.  \tag{9}
+ -\sum_{i,j\ge1}(a-i+1)_+(s-j+1)_+\,h_{ij}.\qquad\text{(9)}
 ```
 Dividing by $`as`$ and sending both variables to infinity gives
 ```math
- \log\alpha=\log(b/x^2)-\sum_{i,j\ge1} h_{ij}.  \tag{10}
+ \log\alpha=\log(b/x^2)-\sum_{i,j\ge1} h_{ij}.\qquad\text{(10)}
 ```
 Indeed each nonnegative multiplier after division increases to one, so the limit gives the full sum by first testing finite subsums. The left side has the stated limit because $`(a+1)(s+1)/(as)\to1`$. Finiteness follows from $`\alpha\ge1`$. Dividing (9) by $`s+1`$ and taking the length limit similarly gives, for $`n\ge1`$,
 ```math
- \log r_n:=\log(L_{n+1}/L_n)=\log(b/x^2)-\sum_{i\le n,j\ge1}h_{ij}. \tag{11}
+ \log r_n:=\log(L_{n+1}/L_n)=\log(b/x^2)-\sum_{i\le n,j\ge1}h_{ij}.\qquad\text{(11)}
 ```
 
 ## 5. A stronger bulk bound from a finite square
@@ -204,7 +204,7 @@ Taking the mixed first difference of (9) gives
 ```
 Subtract the two strips in (11) and use symmetry and (10). The exact error is
 ```math
- \log\frac{r_a r_s}{R_{a,s}\alpha}=\sum_{i>a,j>s}h_{ij}>0.  \tag{12}
+ \log\frac{r_a r_s}{R_{a,s}\alpha}=\sum_{i>a,j>s}h_{ij}>0.\qquad\text{(12)}
 ```
 For strictness one may take the perimeter cycle of any rectangle of face dimensions $`i>a,j>s`$ with $`i,j\ge2`$ in (5). It need only meet all four sides. In particular $`\alpha< r_n^2/R_{n,n}\le r_n`$. Thus a bound obtained with a strip of fixed width can be sharpened with counts no larger than the corresponding square. In fact $`R_{n,n}>r_n`$ for $`n\ge2`$ since the difference of their logs includes $`h_{2,n+1}>0`$. Section 8 gives an exact example.
 
@@ -229,7 +229,7 @@ For distinct missing edges $`e,f`$ of $`G`$ write $`p_e(F)=q^{k(F+e)-k(F)}`$ and
  &=1+\frac{z^2(\mathbb E p_{ef}-\mathbb E p_e\,\mathbb E p_f)}
  {(1+z\mathbb E p_e)(1+z\mathbb E p_f)}\\
  &\ge 1+\frac{z^2(q-1)}{(1+z)^2q^2}\Pr(E_{ef}).
- \end{aligned} \tag{13}
+ \end{aligned}\qquad\text{(13)}
 ```
 
 Take any finite connected simple $`H`$ of maximum degree $`\Delta`$ and the product $`P_{w+1}\square H`$. Begin with the middle $`w-1`$ layers and all vertices in the two outer layers, with their matching edges to the middle. The two lists of missing edges $`L,R`$ are the copies of $`E(H)`$ within those outer layers. Add arbitrary prefixes of the two lists. With $`e,f`$ the next edges, (13) applies to the resulting graph $`G`$. For each aligned pair, the copies of one edge $`uv`$ of $`H`$, force present both full paths along $`P_{w+1}`$ at $`u,v`$ and absent all other currently available edges incident to those paths. This suffices for $`E_{ef}`$ and specifies at most $`2(w+1)(\Delta+2)`$ edges. Its probability is at least $`\epsilon^{2(w+1)(\Delta+2)}`$ by successive conditioning.

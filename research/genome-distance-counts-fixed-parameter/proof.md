@@ -12,7 +12,7 @@ We use two results of the supplied [base proof](base/proof.md). The inventory is
 
 * Let \(q=k-1\) and let \(b_r\) count cycles of \(B\cup G\) whose number of black (\(B\)) edges is congruent to \(r\pmod q\). Let \(s(b)\) be the maximum number of disjoint nonempty groups of these occurrences with sum congruent to 1, allowing leftovers. By [base §4](base/proof.md#4-from-residues-to-the-minimum-number-of-moves),
   \[
-  d=\left\lceil (n-s(b))/q\right\rceil. \tag{1}
+  d=\left\lceil (n-s(b))/q\right\rceil.\qquad\text{(1)}
   \]
   The proof bounds the gain in \(s\) in a move by \(q\), pooling the affected groups if \(q+1\) meet the new cycles. Sorting each optimal group separately and then the leftovers attains the bound.
 * Write \(X=(x,y,w)\), \(R_j=x^j+y^j-2w^j\), and
@@ -22,7 +22,7 @@ We use two results of the supplied [base proof](base/proof.md). The inventory is
   Write \([\ ]_n\) for the degree-\(n\) part in \(X\). By [base (7)](base/proof.md#3-summing-types-without-listing-them), for commuting indeterminates \(p_r\),
   \[
   \sum_G u^{c(I,G)}p^{b(G)}
-    =\frac{\lambda_n}{(n-1)!}\left[\exp\Big(\sum_r p_r L_r\Big)\right]_n. \tag{2}
+    =\frac{\lambda_n}{(n-1)!}\left[\exp\Big(\sum_r p_r L_r\Big)\right]_n.\qquad\text{(2)}
   \]
   Here \(\lambda_n(X^e)=W_n(e)\) is the integer polynomial in \(u\) of base (9). That recurrence starts with \(0,0,-u\) on \(x,y,w\). For clarity, with \(\rho=(1,1,-2)\) and unit vectors \(E_i\), it uses
   \[
@@ -38,7 +38,7 @@ We use two results of the supplied [base proof](base/proof.md). The inventory is
 Apply the **linear** map \(p^b\mapsto z^{s(b)}\) to (2). The polynomial needed before applying \(\lambda_n/(n-1)!\) is
 \[
  \left[\sum_{m=0}^n\frac{P_m(L,z)}{m!}\right]_n,\qquad
- P_m(A,z)=\sum_{|b|=m}\binom{m}{b} z^{s(b)} A^b. \tag{3}
+ P_m(A,z)=\sum_{|b|=m}\binom{m}{b} z^{s(b)} A^b.\qquad\text{(3)}
 \]
 Here and below \(|b|\) denotes the coordinate sum and \(A\) consists of independent indeterminates. All \(L_r\) have zero constant term, so the cutoffs are exact. The map need not preserve multiplication. In particular a sum over packing witnesses would generally give a wrong answer.
 
@@ -58,7 +58,7 @@ Since the new left side is irreducible under the old rules, no old left side is 
 
 Irreducibles are the complement of the union of the orthants starting at left sides. In each coordinate take singletons below the largest left-side entry (default zero) and the ray from that threshold. Each product box is wholly kept or wholly removed. A recursive split can discard covered boxes earlier. In a kept box the inventory and score have the form
 \[
- b=b^0+G l,\qquad s=s^0+\sigma l,\qquad l\in\mathbb N^d, \tag{4}
+ b=b^0+G l,\qquad s=s^0+\sigma l,\qquad l\in\mathbb N^d,\qquad\text{(4)}
 \]
 where the free columns constitute \(G\) and \(\sigma\) lists their scores. Distinct parameters, even across boxes, have distinct inventories by uniqueness. In particular \(G\) has independent columns over \(\mathbb Q\), since a nonzero integral kernel vector would identify its positive and negative parts. Summing
 \[
@@ -89,7 +89,7 @@ Let \(U_m^{<c}\) mean restriction to \(l\not\ge c\), i.e. some coordinate \(l_i<
 \begin{aligned}
  z^{e_-}A^b (U_m-U_m^{<c})[p(l)v(l)^{\underline a}]
   ={}&m^{\underline D} z^{e_+}A^a
- (U_{m-D}-U_{m-D}^{<-c})[p(l+c)v(l)^{\underline b}]. \tag{5}
+ (U_{m-D}-U_{m-D}^{<-c})[p(l+c)v(l)^{\underline b}].\qquad\text{(5)}
 \end{aligned}
 \]
 Equation (5) is a contiguity relation for an \(A\)-hypergeometric sum, with the face terms accounting for the restricted summation domains. Takayama, §4.6.1 (N. Takayama's notes on A-hypergeometric functions, 18 December 2016 version, on the author's page at Kobe University)
@@ -98,7 +98,7 @@ Indeed replace \(l\) on the left by \(l'+c\), bijecting the two allowed domains.
 
 Each excluded domain is a disjoint finite union of lower-dimensional boxes. Specify the first violating coordinate, fix its value in \([0,c_i)\), and shift earlier coordinates by their required nonnegative lower bounds. Use \(-c\) for the other restriction. Substitute these affine expressions into both the data (4) and the moment polynomial. Thus the restricted terms can all be computed first by induction on dimension, with no loss of the original score. The other equations are
 \[
- (m-|b^0|)U_m[p]=\sum_i |G_i| U_m[l_i p]. \tag{6}
+ (m-|b^0|)U_m[p]=\sum_i |G_i| U_m[l_i p].\qquad\text{(6)}
 \]
 
 ### A full-rank leading system
@@ -114,7 +114,7 @@ Here is an elementary finite degree bound. Choose one linear factor from each \(
 Take (5) for \(p=l^\alpha\) with \(|\alpha|=M-|a|\), skipping negative degrees. Move current unrestricted moments to the left. At degree \(M\) their rows are the coefficients in \(l\) of
 \[
  l^\alpha\left(z^{e_-}A^b Y^a-
-   \mathbf1_{D=0} z^{e_+}A^a Y^b\right). \tag{7}
+   \mathbf1_{D=0} z^{e_+}A^a Y^b\right).\qquad\text{(7)}
 \]
 These rows have full column rank at some positive integer \(A=A^*\), \(z=1\). To see it, specialize \(A_i=\epsilon^{w_i}\) with positive integer weights decreasing so rapidly that \(w\cdot(a-b)>0\) for every tied row. Lexicographic orientation and finiteness allow this, choosing from last to first. Divide each row by \(A^b\) and set \(\epsilon=0\). The limiting rows span by the preceding argument. A full minor is thus a nonzero polynomial before specialization at zero, so some positive integer \(\epsilon\) works. A single point works for finitely many systems by avoiding the roots of the product. One may search for a smaller \(M\) by checking ranks directly, as long as it covers the requested degrees. Termination is guaranteed, for example by trying \(M\) and positive integer points in increasing boxes. Equivalently one may first select independent limiting rows by rational elimination, construct all descendants, and then find a common point making these selected minors nonzero.
 
@@ -126,7 +126,7 @@ At such indices simply enumerate the defining sum, since \(|l|\le m\). This incl
 
 Use two further indeterminates \(T,Z\), substituting
 \[
- A=A^*+T L,\qquad z=1+Z. \tag{8}
+ A=A^*+T L,\qquad z=1+Z.\qquad\text{(8)}
 \]
 Since each moment is homogeneous of degree \(m\) in \(A\), its coefficient of \(T^m\) is exactly its value at \((L,1+Z)\). Use only degrees at most \(n\) in each of \(T,Z\) and total degree at most \(n\) in \(X\). This is a quotient by a monomial ideal. All the operations on the polynomial recurrence respect the quotient. In particular no differentiation takes place after (8).
 
@@ -134,13 +134,13 @@ At a regular index solve in increasing lexicographic order of the exponents of \
 
 Store the coefficient at auxiliary degree \(j\) multiplied by \(S_j=2^j j!\). Multiplication by one term \(R_i/(2i)\) from degree \(j\) then uses the integer
 \[
- \frac{S_{j+i}}{2i S_j}=2^{i-1}\binom{j+i}{i}(i-1)! \tag{9}
+ \frac{S_{j+i}}{2i S_j}=2^{i-1}\binom{j+i}{i}(i-1)!\qquad\text{(9)}
 \]
 times the three signed shifts. All stored moments after substitution are integral in this representation by their multinomial definitions, since every multiplication by an \(A_r\) uses only (9) and integer constants. Use the adjugate of the numeric matrix and divide by its nonzero determinant. Every resulting division is exact by the uniqueness just proved. In particular previous denominators never have to be accumulated.
 
 Sum the \(T^m\) layers in degree \(n\) over boxes and \(0\le m\le n\) with multipliers \(n!/m!\). Undo the shift by expanding \(Z^j=(z-1)^j\). This gives (3) scaled by \(S_n n!\). Apply the displayed \(W_n\) table to coefficients in \(X\) and divide by
 \[
- S_n n!(n-1)!. \tag{10}
+ S_n n!(n-1)!.\qquad\text{(10)}
 \]
 For each \(u^h z^s\) this is an exact nonnegative integer by (2) and (3). Add to the cell given by (1). There is no assumption \(k\le n\). If desired for \(k\ge n\) put the reference alone at distance zero and all other matchings at distance one, using \(\prod_{i=0}^{n-1}(u+2i)\) for the chromosome marginal. Inserting each new gene either as a separate circle or in an existing adjacency in either direction proves that product. Omit distance one for \(n=1\).
 
@@ -187,7 +187,7 @@ A box with each exponent below \(DL\) has \((DL)^{q+1}<L^{q+2}\) slots. Solve th
 Choose an occurring \(\alpha=\beta\) of least total order with some nonzero coefficient. Extract \(V^{-\mathbf 1-\alpha}\) in the relation. For every other occurring \(\beta\) some \(\beta_i>\alpha_i\), so the pre-derivative exponent there would have been \(\beta_i-1-\alpha_i\) in \([0,\beta_i)\), killed by differentiation. For \(\beta=\alpha\) the multiplier is \((-1)^{|\alpha|}\prod_i\alpha_i!\), a nonzero constant. Divide by this and take the coefficient of \(t^{l+L}\) for each \(l\ge0\). The input exponent is \(l+r\), giving
 \[
  \sum_{r=0}^{L-1} p_r(l+r)P_{l+r}=0,\qquad
- p_r(m)=\sum_{j=0}^{L-1} c_{\alpha r j} m^{\underline j}. \tag{11}
+ p_r(m)=\sum_{j=0}^{L-1} c_{\alpha r j} m^{\underline j}.\qquad\text{(11)}
 \]
 If \(l+r<j\) the falling factorial is zero as required. For the largest \(r\) with some \(c_{\alpha r j}\ne0\), \(p_r\ne0\) since the falling factorials have distinct degrees. Choose positive integer values \((A^*,z^*)\) making its leading-in-\(m\) coefficient nonzero, for instance on a grid with more points per coordinate than its degree (induct by univariate root counting). Start (11) at \(m=l+r\ge r\) beyond the index roots at that point, using \(1+\sum_{i<d}|a_i/a_d|\) as the root bound for the specialized polynomial \(\sum_{i=0}^d a_i m^i\), by dominance of its leading term. Compute the finitely many initials directly from (3), using §2 or exhaustive search for the scores.
 

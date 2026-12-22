@@ -14,7 +14,7 @@ The remaining probability is a holding step. Put
 ```
 Starting from one A, the probability of hitting $`N`$ before zero and the mean number of updates conditional on this event are
 ```math
- \rho=1/D,\qquad T=\frac1D\sum_{i=1}^{N-1}\frac{L_i R_i}{\lambda_i q_i}. \tag{1}
+ \rho=1/D,\qquad T=\frac1D\sum_{i=1}^{N-1}\frac{L_i R_i}{\lambda_i q_i}.\qquad\text{(1)}
 ```
 These are AS Eqs. 9, 24–25 and PB Eqs. 8, 32.
 
@@ -47,7 +47,7 @@ The gap $`D(N-1-T/N)`$ equals
 ```math
  \sum_{0\le a<i\le r<N}\left[
  \frac{q_a}{N-i}\left(1-\frac{q_r}{q_i}\right)+
- \frac{q_r}{i}\left(1-\frac{q_a}{q_{i-1}}\right)\right]. \tag{2}
+ \frac{q_r}{i}\left(1-\frac{q_a}{q_{i-1}}\right)\right].\qquad\text{(2)}
 ```
 Indeed the two positive summands at each $`i`$ sum to $`L_i+R_i=D`$.
 
@@ -58,14 +58,14 @@ For each lag $`d\in\{0,\ldots,N-2\}`$ put $`m=N-1-d`$ and $`r_x=q_{x+d}/q_x`$ fo
 In the first term of (2) take $`d=r-i`$. In the second take $`d=i-1-a`$ and use the pair $`(a,r-d)`$. Each parametrization covers the triangle exactly once at each lag. Thus the contribution is
 ```math
  \sum_{a<i\le m}\big[h(i)X(a,i)+h(m-a)Y(a,i)\big],\qquad
- h(0)=0,\quad h(k)=1/(N-k)\quad(1\le k\le m). \tag{3}
+ h(0)=0,\quad h(k)=1/(N-k)\quad(1\le k\le m).\qquad\text{(3)}
 ```
 
 ### The pair inequality
 
 We claim
 ```math
- X(a,i)+Y(b,j)\ge0\qquad(b\le a\le j\le i,\ a<i,\ b<j). \tag{4}
+ X(a,i)+Y(b,j)\ge0\qquad(b\le a\le j\le i,\ a<i,\ b<j).\qquad\text{(4)}
 ```
 Write $`p=q_a`$, $`t=q_{j+d}`$, $`r=r_i`$, $`u=r_b`$, so $`0<r\le u`$. Decreasing successive ratios imply that $`q`$ is unimodal, with no interior dip below both endpoints of an interval. Once $`q_y<q_x`$ with $`x<y`$, it decreases thereafter.
 
@@ -84,7 +84,7 @@ Write $`h(i)=\sum_{k=1}^i[h(k)-h(k-1)]`$. In layer $`1\le k\le m`$, match each $
  (m-i,a)&a+k>m,\\
  (a,m-i)&a+k\le m,\ i+k>m,\ a+i<m,\\
  (a,i)&\text{otherwise}.
- \end{cases} \tag{5}
+ \end{cases}\qquad\text{(5)}
 ```
 In the first case $`m-i\le m-k<a`$. In the second, $`a<m-i<k\le i`$. The last case has $`a+k\le m`$. Thus (4) applies and the image condition holds. Among the pairs indexing the second sum, the first branch reaches exactly those with $`j+k>m`$ and $`b+j<m`$ (inverse $`(j,m-b)`$). The second branch reaches exactly those with $`j<k`$ and $`j+k\le m`$ (inverse $`(b,m-j)`$). For the latter, $`b<j`$ ensures $`b+(m-j)<m`$. The remaining pairs have $`j\ge k`$ because $`j<k`$ and $`j+k>m`$ imply $`b+j<m`$ by $`b\le m-k`$. They are fixed. This proves bijectivity.
 
@@ -105,14 +105,14 @@ These hypotheses describe strict anti-coordination. Define
 **Theorem 2.** Suppose $`\alpha>\beta`$, or $`\alpha=\beta`$ and $`a\ge d`$. For all sufficiently small $`w>0`$ the sequence $`\rho_N`$ on integers $`N\ge2`$ strictly decreases up to its global minimum and strictly increases afterwards, allowing a tie of two adjacent minimizers. For every choice of minimizer,
 ```math
  N_{\min}=s_*/w+O(1),\qquad \rho_{N_{\min}}/w\longrightarrow 1/H(s_*),
- \qquad H'(s_*)=\int_0^1(1-s_* F)Q_{s_*}\,dx=0, \tag{6}
+ \qquad H'(s_*)=\int_0^1(1-s_* F)Q_{s_*}\,dx=0,\qquad\text{(6)}
 ```
 where $`s_*>0`$ is unique. Writing $`P_s(x)=\int_0^x Q_s(t)\,dt`$, the conditional time there satisfies
 ```math
  \frac{T}{N_{\min}^2}\longrightarrow C(s_*)=
  \frac1{I_{s_*}}\int_0^1
  \frac{P_{s_*}(x)(I_{s_*}-P_{s_*}(x))}
- {x(1-x)Q_{s_*}(x)}\,dx . \tag{7}
+ {x(1-x)Q_{s_*}(x)}\,dx .\qquad\text{(7)}
 ```
 In particular $`w^2 T\to s_*^2 C(s_*)`$. For the remaining strict anti-coordination games there is no finite global minimizer for sufficiently small positive $`w`$.
 
@@ -138,7 +138,7 @@ Write $`n=N-1`$, $`s=nw`$ and $`D_n=\sum_{j=0}^n q_{j,n}`$, making the size depe
 ```
 All fitnesses are positive uniformly for small $`w`$. The exclusion of self-interaction is important here. In fact
 ```math
- \log q_{j,n}=\sum_{l=1}^j[V(l/n)-U((l-1)/n)] . \tag{8}
+ \log q_{j,n}=\sum_{l=1}^j[V(l/n)-U((l-1)/n)] .\qquad\text{(8)}
 ```
 Let $`L(w)=\int_0^1(V-U)`$. The first order term is $`-wE`$. If $`\alpha=\beta`$, $`A`$ and $`B`$ have the same mean and slopes $`a-d-\alpha`$ and $`a-d+\alpha`$. The second order term of $`L`$ is $`-w^2\alpha(a-d)/6`$ by integrating the squares. For $`a=d`$ in this case the two functions are reflections so $`L=0`$. Consequently $`L\le0`$ for small $`w`$ in the theorem's minimizing cases. Otherwise $`L>0`$ and (8) gives $`\log q_{n,n}=nL+O(w)`$ by the rectangle rule, so $`\rho_N\to0`$ at fixed small $`w`$. Positivity rules out a finite minimizer there.
 
@@ -146,7 +146,7 @@ Let $`L(w)=\int_0^1(V-U)`$. The first order term is $`-wE`$. If $`\alpha=\beta`$
 
 On every compact subinterval of $`(0,\infty)`$ one has smooth functions $`G_1,G_2`$ such that
 ```math
- wD_n=H(s)+wG_1(s)+w^2G_2(s)+O(w^3) . \tag{9}
+ wD_n=H(s)+wG_1(s)+w^2G_2(s)+O(w^3) .\qquad\text{(9)}
 ```
 We give details because mere convergence of the values does not control the discrete turns. For $`x=j/n`$ the Euler–Maclaurin formula applied to (8) gives
 ```math
@@ -158,7 +158,7 @@ The error is uniform even for partial sums by the fourth derivative remainder an
 With forward differences in $`n`$ at fixed $`w`$, (9) gives
 ```math
  \Delta D_n=H'(s)+O(w),\qquad
- \Delta^2 D_n=wH''(s)+O(w^2). \tag{10}
+ \Delta^2 D_n=wH''(s)+O(w^2).\qquad\text{(10)}
 ```
 Indeed each remainder in $`D_n`$ is $`O(w^2)`$ even before differencing. The compact estimates may be used on slightly enlarged intervals.
 
@@ -228,7 +228,7 @@ Let $`H=\mathrm{lcm}(1,\ldots,N-1)`$, $`c_i=H/(N-i)`$, $`e_i=H/i`$. Check every 
 ```
 Write a word as a product with one letter per position, using the corresponding linear form there. The positive part is $`(N-1)H`$ times the sum of one-cut words $`G^*F^*`$ (all cuts, including both ends). By (1) the negative part is a sum over $`0\le a<i\le r<N`$ of
 ```math
- G^a F^{i-1-a}(c_iF_i+e_iG_i)G^{r-i}F^{N-1-r}. \tag{11}
+ G^a F^{i-1-a}(c_iF_i+e_iG_i)G^{r-i}F^{N-1-r}.\qquad\text{(11)}
 ```
 Indeed the two denominators $`q_i,q_{i-1}`$ cancel the prefix of $`q_r`$ through $`i`$ or $`i-1`$, leaving disjoint products with $`q_a`$.
 

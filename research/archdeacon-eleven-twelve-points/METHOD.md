@@ -112,10 +112,10 @@ For a fixed core row the distance from the other symbol to a tip in the parent c
 For each score, divide the number of successful ordered completions on each canonical core by the order of its automorphism group, then sum. Independently sum over the reported classes $`X`$ at that score the quantities
 
 ```math
-\frac{r_X(r_X-1)}{|\operatorname{Aut}(X)|},
+\frac{r_X(r_X-1)}{|\mathrm{Aut}(X)|},
 \qquad r_X=\#\{v:d_v(X)\le T_{m-1}\}.
 ```
 
-The group includes global reversal. The automorphism order equals the number of frames attaining one fixed normalized image, since those maps form a coset of the stabilizer. To prove the identity, take a fixed representative of $`X`$, choose an ordered pair of distinct qualifying tips, and map its remaining core to the chosen canonical image. There are exactly $`|\operatorname{Aut}(C)|`$ such maps. Two choices give the same labelled completion exactly when related by an automorphism of $`X`$. The action on these choices is free because they specify the full labelling and direction. Dividing by the two automorphism orders gives the claimed equality, also when different choices have different core types.
+The group includes global reversal. The automorphism order equals the number of frames attaining one fixed normalized image, since those maps form a coset of the stabilizer. To prove the identity, take a fixed representative of $`X`$, choose an ordered pair of distinct qualifying tips, and map its remaining core to the chosen canonical image. There are exactly $`|\mathrm{Aut}(C)|`$ such maps. Two choices give the same labelled completion exactly when related by an automorphism of $`X`$. The action on these choices is free because they specify the full labelling and direction. Dividing by the two automorphism orders gives the claimed equality, also when different choices have different core types.
 
 Every target contributes positive weight since $`r_X\ge2`$. Given complete parent files and valid distinct output classes, equality of these exact rational sums checks completeness for the next order. This test shares the mathematical decomposition. The row-product test is independent of that decomposition.

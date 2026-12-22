@@ -43,7 +43,7 @@ As in the [extension of the earlier page](../channel-switching-optimal-policies/
 $`(c/a)x`$ gives
 ```math
 G-\mathbb E R_T/T=k w_T+c z_T+O(1/T),
-\qquad \nu_T=\nu_*+z_T-w_T/a^2+O(1/T).                     \tag{25}
+\qquad \nu_T=\nu_*+z_T-w_T/a^2+O(1/T).\qquad\text{(25)}
 ```
 The second identity follows also by subtracting the definition of
 reward. There is no hidden positive-excess term since all beliefs
@@ -85,7 +85,7 @@ squared $`Z`$'s. Conditioning successively from the last factor back,
 and using the index shift just explained,
 ```math
 w_T\le \sigma e^{2\sigma/a}R_2^{m-1}\nu_T+o_T(1).
-\tag{26}
+\qquad\text{(26)}
 ```
 The initial visit is harmless. Also $`q\mathbb E N\le 1+dT`$
 by counting successful entries and subsequent failures.
@@ -106,7 +106,7 @@ conditional moment estimates. This gives
 ```math
 z_T\le \left[r^m+(1-r)\sum_{l=0}^{m-1}
 r^{m-1-l} R_1^{m-l} R_2^l\right]\nu_T+o_T(1).
-\tag{27}
+\qquad\text{(27)}
 ```
 For the initial conditioning in the expansion use windows starting
 by $`T`$, so the inclusion event is already known. In particular no
@@ -117,7 +117,7 @@ than $`r^m`$. By the uniform bound on $`\nu_T`$ and (25)–(27),
 $`\limsup_T|\nu_T-\nu_*|=O(r^m)`$. Thus for some $`\xi_1<r`$
 absorbing polynomial factors and $`r^{2m}`$, the cool-off rule proves
 ```math
-G-g_n\le c\nu_* r^m+O(\xi_1^m).             \tag{28}
+G-g_n\le c\nu_* r^m+O(\xi_1^m).\qquad\text{(28)}
 ```
 
 ## 3. Lower bound on loss
@@ -143,7 +143,7 @@ has mean $`1/d`$. To include the final unfinished visit bound the
 remaining duration by the residual bound of §1, with constants
 allowed to depend on $`n`$. Hence
 ```math
-\mathbb E\sum_{i=1}^{N} C_i/T\le (1+1/d) w_T+o_T(1).    \tag{29}
+\mathbb E\sum_{i=1}^{N} C_i/T\le (1+1/d) w_T+o_T(1).\qquad\text{(29)}
 ```
 
 For each length-$`m`$ window let $`U=\prod e^{-Y_i/a}`$ over it.

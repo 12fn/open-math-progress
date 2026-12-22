@@ -82,7 +82,7 @@ The last indicator uses the folded case. These formulas follow immediately by su
 For a list of length parameter $p$ all starts $c$ are in $[0,p-1]$. We first check that the keys, reduced in their second coordinate modulo $p$, occur exactly once, allowing missing keys only at $q$. Adjoin each missing key as a singleton with start in $[0,p-1]$. Let $T_p$ be the multiset of all resulting keys **before** reduction, so some second coordinates may be negative or at least $p$. Write $I_p$ for all indices paired with $[0,p-1]$ and $\tau_a$ for shifting second coordinates by $a$.
 
 **Gluing lemma.** Suppose all lists to be joined have the same distinguished distances, offsets and integers $m_i$. Suppose there is one finite signed multiset $B$ of keys such that for each list
-$$T_p=I_p+\tau_p B-B. \tag{1}$$
+$$T_p=I_p+\tau_p B-B.\qquad\text{(1)}$$
 Then for any sum $s$ of the lengths, with repetitions allowed, place the corresponding lists consecutively by increasing each start by the total length of the preceding lists. They give an exact cover modulo $s$, including singletons.
 
 Indeed each start change shifts all three keys by the same amount. For successive lengths $p,p'$ we get
@@ -151,7 +151,7 @@ Set $N=7t+7$ and $H=N+2t$. Use [complete0](cert/complete0.json) or [complete1](c
 For the endpoints write $t=4a+b$. Each entry consists of runs and single triples, all packed at $P=50$ and evaluated at $a$ by the formula in residue 9. A run $(x,y,L)$ represents
 $$(x+i,y-i,y-x-2i),\qquad 0\le i<L.$$
 For each triple $(x',y',d)$ take the row $(d,N+x')$. Check $x'<y'$ and either $x'+d=y'$ or $x'+y'+d=4t+1$, which gives upper distances $N+x',N+y'$ since $v-2N=4t+1$. The triples use exactly the differences and positions
-$$[2,t-1],\qquad [1+e,t-2+e]\ \cup\ [t+2+e,2t-1+e] \tag{2}$$
+$$[2,t-1],\qquad [1+e,t-2+e]\ \cup\ [t+2+e,2t-1+e]\qquad\text{(2)}$$
 respectively. For detail, each run contributes step-one position intervals starting at $x$ and $y-L+1$ of length $L$, and a step-two difference interval starting at $y-x-2L+2$ of length $L$. Check $L\ge0$ and this last start positive. Add the single triples, then subtract the target intervals, splitting the differences into progressions starting at 2 and 3 of lengths $2a+\lfloor(b-1)/2\rfloor$ and $2a+\lfloor b/2\rfloor-1$. All first differences vanish. This coefficient calculation starts at $a=2$ except for mode 0 with $b\ne0$, where it starts at 3. At $t=9,10,11$ in mode 0 use the following direct triples in place of all runs and singles. They give (2) by inspection.
 
 | $t$ | Triples |

@@ -14,7 +14,7 @@ with a tensor product of \(N\) separately chosen complex unit vectors in \(\math
 **Theorem.** For \(k=2\), \(M_N=C=1/\sqrt2\) for every \(N\ge2\). For **every** \(k>2\) and every class,
 \[
                      M_N-C\sim aN^b\lambda^N.
- \tag{1}
+\qquad\text{(1)}
 \]
 There are no other eventual plateaus. Use the following two cases.
 
@@ -59,7 +59,7 @@ Over \(\mathbb F_2\), \((1+X)^t\) is the product of \(1+X^{2^i}\) over the set b
 \[
               H_N=\sum_{j\bmod D} c_j u_j^{\otimes N},
               \qquad u_j=(1,\zeta^j)/\sqrt2 .
- \tag{2}
+\qquad\text{(2)}
 \]
 These are distinct one-site rays. Their pairwise inner products have moduli at most \(\rho<1\) for different indices. The argument through §4 uses only (2) with fixed nonzero coefficient vector and \(D\) a power of two at least four.
 
@@ -68,7 +68,7 @@ These are distinct one-site rays. Their pairwise inner products have moduli at m
 Let \(L=\sum_j|c_j|\), \(J=\{j:|c_j|=C\}\) and \(g=C-\max_{j\notin J}|c_j|\), taking the submaximum to be zero for an empty set. In particular \(C,g>0\). Write \(q=\sqrt{(1+\rho)/2}<1\). For clarity, the following sufficient conditions hold for all sufficiently large \(N\):
 \[
  N\ge2,\qquad 2Lq^N<\min(g,C/(4N^2)),\qquad E:=16L\rho^N\le C/(64N).
- \tag{3}
+\qquad\text{(3)}
 \]
 These cutoffs are effective. For each comparison of \(N^d b^N\) with a positive constant for \(0<b<1\), increase \(N\) until the inequality holds and the consecutive ratio \(b(1+1/N)^d\) is below one. The ratio stays below one thereafter.
 
@@ -96,7 +96,7 @@ The two kets are orthonormal. Up to phase this covers every bra with nonzero eva
 Here and below \(A,B,P,S\) depend on \(j,N\). We maximize \(S\) to get \(M_{j,N}^2\). Throughout the disk,
 \[
  |P-c_j|\le E,\qquad |P'|\le NE,\qquad |P''|\le N^2E.
- \tag{4}
+\qquad\text{(4)}
 \]
 Indeed the term \(d=0\) is constant and all other bases have modulus at most \(\rho+1/N\). For \(0\le l\le2\),
 \((\rho+1/N)^{N-l}\le\rho^N\rho^{-l}\exp(1/\rho)\le16\rho^N\)
@@ -115,13 +115,13 @@ by differentiating \(P'/P\) and using (3)–(4). The least directional second de
 Taylor's theorem along the segment from zero, applied to \(|P|^2\), gives
 \[
  \left||P(z)|^2-u-2N\Re(\overline A Bz)\right|\le NT |z|^2.
- \tag{5}
+\qquad\text{(5)}
 \]
 Indeed half the absolute directional second derivative is at most
 \(|P'|^2+|P||P''|\le NT\). Put \(r_z=|z|\). Wherever \(S(z)\ge u\), use \((1+r_z^2)^N\ge1+Nr_z^2\) to obtain
 \[
  0\le S(z)-u\le N\{2\sqrt{uv}\,r_z-(u-T)r_z^2\}.
- \tag{6}
+\qquad\text{(6)}
 \]
 For the upper bound, multiply \(S-u\) by the denominator, which can only increase this nonnegative quantity, and use (5). Thus \(r_z\le 4|B|/|A|<1/N\) at every maximum. If \(B=0\) the center is the exact optimizer. Completing the square in (6) bounds the gain by \(Nuv/(u-T)\).
 
@@ -132,7 +132,7 @@ In the opposite direction test \(z=\overline{B/A}\), in the disk by (3)–(4). T
 \]
 Together with \(2Nv\le T\le u/2\) this proves
 \[
- \boxed{\left|M_{j,N}^2-u-Nv\right|\le 2NvT/u.} \tag{7}
+ \boxed{\left|M_{j,N}^2-u-Nv\right|\le 2NvT/u.}\qquad\text{(7)}
 \]
 In particular the error is \(O_D(N^2\rho^N|B|^2)\) for the sign problem. Here the constants may be taken to depend on \(D\) alone since only finitely many \(k\) have that \(D\). The estimate uses no lower bound on a nonzero slope.
 
@@ -142,7 +142,7 @@ Choose a residue \(n\bmod 2D\). Write \(t_d=\cos(d\theta)>0\) for \(-h<d<h\). Th
 \[
  A=\sum_{-h<d<h} c_{j+d}e^{ind\theta}t_d^N,\qquad
  B=\sum_{-h<d<h}(-i\tan(d\theta))c_{j+d}e^{ind\theta}t_d^N .
- \tag{8}
+\qquad\text{(8)}
 \]
 For each \(j\in J\) expand \(U=|A|^2-C^2\) and \(V=|B|^2\). Group by the positive base \(t_dt_e\), summing coefficients exactly, and discard zero totals. The constant base cancels in \(U\) and is absent in \(V\). Both lists are finite with real algebraic coefficients. For example all comparisons in these lists for the sign problem can use the basis \(1,\xi,\ldots,\xi^{D-1}\) with \(\xi=e^{i\theta}\). Indeed \(\xi^D=-1\) and \((X+1)^D+1\) is Eisenstein at 2, since in characteristic two the middle terms vanish. Field inversion is polynomial Euclidean division with Bézout coefficients. After exact zero testing, refine rational intervals for nonzero real differences until they exclude zero. Nested positive half-angle square roots suffice to enclose the embedding. For general algebraic coefficients the same operations are available by real algebraic arithmetic.
 
@@ -168,7 +168,7 @@ Use \(w,F,p\) from §1, also allowing \(w=1\). The residues of negative sign are
  -\frac2D\zeta^{-jk}\prod_{f\in F}(1+\zeta^{-jf})
  =\mathbf{1}_{j\equiv0\bmod D}
  -p\,e^{-ij(D+k-1)\theta}\prod_{f\in F}\cos(jf\theta).
- \tag{9}
+\qquad\text{(9)}
 \]
 Indeed \(\sum_{f\in F}f=D-1-k\) and \(2^{1+|F|}/D=p\). In particular \(c_{-j}=\overline{c_j}\), \(c_0=1-p\), \(c_1=Re^{-i(k-1)\theta}\).
 
@@ -179,7 +179,7 @@ For \(w=1\) the signs are positive on the first half-period and negative on the 
  c_j=0\quad(j\text{ even}),\qquad
  c_j=\frac{4}{D(1-\zeta^{-j})}=\frac{-2i e^{ij\theta}}{D\sin(j\theta)}
  \quad(j\text{ odd}).
- \tag{10}
+\qquad\text{(10)}
 \]
 Thus \(J=\{1,-1\}\) and \(C=2/(D\sin\theta)\), including \(D=4\).
 
@@ -189,7 +189,7 @@ At \(j=0\), conjugate terms in (8) pair up. Both \(A_0,B_0\) are real and
 \[
  A_0=C+2R\cos x\,\rho^N+O_D(t_2^N),\qquad
  B_0=2R\tan\theta\sin x\,\rho^N+O_D(t_2^N),
- \tag{11}
+\qquad\text{(11)}
 \]
 where \(t_2=\cos(2\theta)\) is taken as zero at \(D=4\). This follows by retaining \(d=\pm1\), since the next possible modulus is \(t_2\). In particular \(0\le t_2<\rho^2\).
 
@@ -203,7 +203,7 @@ It remains to resolve ties when \(k=h+1\). All negative signs then occur at odd 
 \[
  c_{h+d}=\mathbf{1}_{d=0}+\mathbf{1}_{d=h}-c_d,\qquad
  A_h=1-A_0,\qquad B_h=-B_0 ,
- \tag{12}
+\qquad\text{(12)}
 \]
 with the indicators modulo \(D\). Hence for \(\cos x\ne0\) the larger peak is eventually at the disk of \(0\) if \(\cos x>0\) and of \(h\) if \(\cos x<0\). This explains the absolute value in §1. For \(\cos x=0\) the two positive corrections agree. In fact the disks have equal peak values. Here \(N\equiv0\bmod D\). The negative residues are the odd residues above \(h\), so \(s(N-t)=(-1)^t s(t)\). The single-site unitary \(Y\) given by \(Y|0\rangle=i|1\rangle,\ Y|1\rangle=-i|0\rangle\) satisfies \(Y^{\otimes N}H_N=H_N\), since \(4\mid N\). It exchanges the two center rays and therefore the two disks, each defined by a lower bound on the absolute one-site inner product with its center.
 
@@ -226,7 +226,7 @@ Use \(t,y,m\) from §1 and \(t_4=\cos(4\theta)\), so \(0\le t_4<t^2\). By (8) an
 \[
  \frac{A_1}{c_1}=1+(m e^{iy}-e^{-iy})t^N+O_D(t_4^N),\qquad
  \frac{B_1}{c_1}=-i\tan(2\theta)(m e^{iy}+e^{-iy})t^N+O_D(t_4^N).
- \tag{13}
+\qquad\text{(13)}
 \]
 In particular the leading slope is nonzero, since \(m<1\). The radial part of the first perturbation is \(-(1-m)\cos y\). When this is nonzero, \(|A_1|^2-C^2\) has leading coefficient \(-2C^2(1-m)\cos y\) at \(t^N\), and the slope gain is smaller. When \(\cos y=0\), the first perturbation is purely imaginary. Its square contributes at order \(t^{2N}\), while
 \[
@@ -282,12 +282,12 @@ evaluating the table at the actual \(k,N\). Logarithms are natural.
  \sup_{\substack{h\le k<D\\ N\ge\max(k,L_D)}}|Q(k,N)-1|\ \longrightarrow\ 0
  \quad\Longleftrightarrow\quad
  \frac{\pi^2 L_D}{2D^2}-\log D-\log\log D\ \longrightarrow\ +\infty.
- \tag{14}
+\qquad\text{(14)}
 \]
 The supremum ranges over integers. In fact, for \(k=h+1,\ N\equiv1\bmod 2D\) and fixed \(z\in\mathbb R\), if \(s_N/2-\log D-\log\log D\to z\) then
 \[
  Q(k,N)\longrightarrow 1+\frac4{\pi^2}e^{-z}.
- \tag{15}
+\qquad\text{(15)}
 \]
 We prove the uniform estimates next. All constants below are absolute.
 
@@ -317,7 +317,7 @@ for large \(s\), using \(1-\cos u_d\ge2u_d^2/\pi^2\) and \(u_d\sqrt N\ge\sqrt s\
  N^{-l}|(P-c_j)^{(l)}(z)|
  \le 2\theta^l\sum_{d\ge1}d^l\exp[-s d^2/(2\pi^2)]
  =O(\theta^l e^{-s/(2\pi^2)}).
- \tag{16}
+\qquad\text{(16)}
 \]
 Indeed \(N-l\ge N/2\) eventually, and the sum after factoring out the first exponential is uniformly bounded for \(s\ge1\). In particular \(|A|\ge1/2-o(1)\), and \(\sqrt N|B|=o(1)\). In (5) we can take
 \[
@@ -327,7 +327,7 @@ Indeed \(N-l\ge N/2\) eventually, and the sum after factoring out the first expo
 The trial point lies in this disk and \(2N|B|^2\le T\le |A|^2/2\) eventually. Thus the same comparison (5)–(7) gives
 \[
  \widehat M_{j,N}^2=|A|^2+N|B|^2(1+o(1)).
- \tag{17}
+\qquad\text{(17)}
 \]
 The error here and below is uniform, including exact zero slopes.
 
@@ -337,7 +337,7 @@ Let \(t=\rho\) for non-powers and \(t=\cos(2\theta)\) for powers, and put \(\tau
 \[
  A=c_j+H\tau+O(P_*\tau^4),\qquad
  B=K\tau+O(P_*\theta\tau^4).
- \tag{18}
+\qquad\text{(18)}
 \]
 Here \(H,K\) are exactly the coefficients of \(t^N\) in (11)–(13), with signs exchanged or complex conjugation at the other center as appropriate. In particular \(H=O(P_*)\) and \(K=O(P_*\theta)\).
 
@@ -352,7 +352,7 @@ For non-powers the missing-bit product obeys
 by repeated doubling of sine. Also \(P_*\ge2/D\). We show sufficiency under
 \[
  s\to\infty,\qquad D s\rho^N\to0.
- \tag{19}
+\qquad\text{(19)}
 \]
 
 * For \(b=0\), \(|\Re(\overline{c_j}H)|\) is at least a positive constant times \(P_*/D\). This follows from §§6–7 since any nonzero cosine of an integral multiple of \(\theta\) has modulus at least \(\sin\theta\ge 2/D\). Equations (17)–(18) give

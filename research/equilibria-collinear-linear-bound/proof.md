@@ -22,7 +22,7 @@ All powers use separate principal branches, with upper values in $z$ and lower v
 ```math
 V=\frac{\kappa}{2}(zw-1)+\beta(y-1)+
 \int\left[\frac{(1+a^2)^{3/2}}{\sqrt{z-a}\sqrt{w-a}}-(1+a^2)-ax\right]d\lambda(a).
-\tag{37}
+\qquad\text{(37)}
 ```
 This is zero at $(i,-i)$. Define $F_1=2V_z$, $F_2=2V_w$. Thus
 ```math
@@ -45,13 +45,13 @@ The integrand for $S$ has value 1 at infinity. Subtraction gives
 ```math
 F_1-F_2=d_{zw}(S-\kappa)-2i\beta,\qquad
 T=\tfrac32\kappa+i\beta/d_{zw}+(F_1-F_2)/(2d_{zw}).
-\tag{1}
+\qquad\text{(1)}
 ```
 Write $`L=\sqrt{d_{zw}}\,V`$ with the upper branch. Since the cross derivative of the square root is $1/(4d_{zw}^{3/2})$, the terms involving $F_1-F_2$ cancel and
 ```math
 L_{zw}=\frac{\sqrt{d_{zw}}}{2}\left(\frac32\kappa+\frac{i\beta}{d_{zw}}\right)
 +\frac{L}{4d_{zw}^2}.
-\tag{40}
+\qquad\text{(40)}
 ```
 
 **Local lemma.** Consider a sequence with finitely supported probabilities on the finite line, converging weakly on $\widehat{\mathbb R}$, and with converging coefficients. Fix distinct real $`a_*,b_*`$. Assume $`V_0(a_*+i0,b_*-i0)=0`$ and either of the following conditions.
@@ -69,24 +69,24 @@ Let $R$ be sufficiently small and fixed. For each index take compact sets $E_z,E
 Whenever $\ell(x_1)/10\le d\le10H_0$, there is a real $x'$ with
 ```math
 |x'-x_1|\le d/10,\qquad |x'-a|\ge c_g h\quad\text{for every site }a .
-\tag{69}
+\qquad\text{(69)}
 ```
 Here $c_g>0$ is fixed. Smallness of $R$ may depend on $M,q_0$ and the limit. The gap constant may be fixed afterwards.
 
 We describe the conclusion in $z$. Use $t=h+\Im z$ at $z\in E_z$ and $u=h-\Im w$ at $w\in E_w$. On a union of disks $B(z,c t)$ and on the open region
 ```math
 \ell(x_1)/100<v<100H_0,\qquad z=x_1+iv,
-\tag{68}
+\qquad\text{(68)}
 ```
 there is a single function $\mathfrak d_z=e^{\psi_z}H_z$, where $H_z$ is holomorphic and
 ```math
 |\psi_z|\le C,\qquad |\psi_z(\zeta)-\psi_z(\zeta')|\le C|\zeta-\zeta'|^{1/2}.
-\tag{84}
+\qquad\text{(84)}
 ```
 Subscripts on these three functions are names. On each disk $|\mathfrak d_z|\le C t^{-3/2}$ and for $w\in E_w$
 ```math
 |\mathfrak d_z-L_{zz}|\le C t^{-1/2}|L_z|.
-\tag{83}
+\qquad\text{(83)}
 ```
 There are corresponding conclusions in $w$ with $u$ and $L_{ww},L_w$. Empty projections require no estimates. The construction will give additional extension estimates (50)–(53).
 
@@ -98,14 +98,14 @@ We will prove
 ```math
 \sup_{B(z_0,d/3)} |H_z|\le C M_0,\qquad
 \sup_{B(z_0,d/5)} |H_z|\ge c M_0 e^{-C d/h}.
-\tag{87}
+\qquad\text{(87)}
 ```
 At depth at most $4h$ in $E_z$ the corresponding upper and lower bounds on sufficiently small fixed multiples of $h$ are $CM_0$ and $c M_0$, with $M_0$ evaluated at that point.
 
 For either holomorphic function $H$ use a constant parameter $v>0$ to form
 ```math
 {\cal W}_v=(h^{20},H^2,vHH',v^2(H')^2,v^2HH'').
-\tag{85}
+\qquad\text{(85)}
 ```
 For a nonvanishing holomorphic vector $Q$ write
 ```math
@@ -114,7 +114,7 @@ For a nonvanishing holomorphic vector $Q$ write
 In $z$ put $`d\mu_z={\cal E}({\cal W}_v)|_{v=h+\Im z}\,dA`$, substituting **after** differentiation, and in $w$ use $v=h-\Im w$. On unions $\mathcal D_z,\mathcal D_w$ of disks of sufficiently small fixed radii times $t,u$ centered on the projections,
 ```math
 \mu_z(\mathcal D_z)+\mu_w(\mathcal D_w)\le C/h .
-\tag{86}
+\qquad\text{(86)}
 ```
 All assertions are for sufficiently late indices.
 
@@ -143,7 +143,7 @@ and any prescribed small $\epsilon_1>0$ we obtain
 ```math
 |L_{zw}-c_0|\le\epsilon_1,\qquad
 |L_z|+|L_{zzw}|\le C t^{-1/2},\qquad |L_{zz}|\le C t^{-3/2}.
-\tag{50}
+\qquad\text{(50)}
 ```
 Use $t=v$ in (68). The first estimate is (40), the pure derivatives follow by the shell bounds and the last mixed derivative by differentiating (40). In particular these estimates hold on small products of the projection disks. The estimates with variables reversed use $u$ instead.
 
@@ -158,13 +158,13 @@ This is holomorphic in $z$ for each $w$, with $A_z$ a convex combination of the 
 \begin{aligned}
 |A(z,w)-A(z,w')-c_0(w-w')|&\le |c_0|\,|w-w'|/4,\\
 |A_z(z,w)-A_z(z,w')|&\le Ct^{-1/2}|w-w'|.
-\end{aligned}\tag{51}
+\end{aligned}\qquad\text{(51)}
 ```
 In particular $w\mapsto w-A(z,w)/c_0$ is a contraction on the complete plane. Its iterates converge by a geometric series to a unique fixed point $f(z)$. Put $\mathfrak d_z(z)=A_z(z,f(z))$. The same operator and uniqueness give literal agreement on overlaps. From (51)
 ```math
 |f(z)-w|\le C |L_z(z,w)|\quad(w\in E_w^+),\qquad
 \limsup_{\zeta\to z}\frac{|f(\zeta)-f(z)|}{|\zeta-z|}\le C|\mathfrak d_z(z)|.
-\tag{52}
+\qquad\text{(52)}
 ```
 For the second bound compare the two equations at $\zeta$ using $A(\zeta,f(z))$. This argument with locally uniform derivative bounds gives local Lipschitz continuity. The bound on $A_z$ from convexity and (50) and the second part of (51) now give (83) and the asserted size bound.
 
@@ -172,7 +172,7 @@ The function $\mathfrak d_z$ is locally Lipschitz by (51) and local Cauchy bound
 ```math
 |\bar\partial\mathfrak d_z|\le C t^{-1/2}|\mathfrak d_z|\quad\text{a.e.},\qquad
 \bar\partial=(\partial_{x_1}+i\partial_v)/2 .
-\tag{53}
+\qquad\text{(53)}
 ```
 
 On the entire union of the disks and (68), extend $g=\bar\partial\mathfrak d_z/\mathfrak d_z$ by zero on zeros and outside. It is bounded for each fixed index and $|g|\le C(h+|v|)^{-1/2}$, since $v\ge h/100$ in (68). Take
@@ -207,7 +207,7 @@ leaves only powers at worst $-3/2$ in $J$ after this replacement. Their integral
 ```math
 \mathfrak d_z(z)=3iK(z)/4+O(M_0^{3/5}),\qquad
 |\mathfrak d_z(z)|\le C M_0 .
-\tag{70}
+\qquad\text{(70)}
 ```
 This proves the upper part of (87).
 
@@ -230,7 +230,7 @@ We claim
 ```math
 |\widetilde H(z')|\ge c(1+M'),\qquad
 \sup_{D'}\left|\widetilde H(z)\left(\frac h{z-x'+ih}\right)^3\right|\le C(1+M').
-\tag{2}
+\qquad\text{(2)}
 ```
 For the upper bound use
 ```math
@@ -291,11 +291,11 @@ For a holomorphic vector of dimension five, norm $\le M_1$ and norm $\ge M_1 e^{
 At $z_0,d$ of (87) take $Q=\mathcal W_d$. Cauchy's estimate $|H^{(j)}(\zeta)|\le j! \sup_{B(\zeta,\rho)}|H|/\rho^j$ gives $|Q|\le C M_0^2$ on radius $d/4$. Its $H^2$ component supplies a lower bound $cM_0^2\exp(-Cd/h)$ somewhere in radius $d/5$ by (87). Rescale radius $d/4$ to one. The bound just proved gives
 ```math
 \int_{B(z_0,d/50)} |Q'|/|Q|\,dA\le C d(1+d/h).
-\tag{88}
+\qquad\text{(88)}
 ```
 At depth $\le4h$ take $Q=\mathcal W_h$ on a sufficiently small fixed disk times $h$, using the bottom estimates on a larger disk for Cauchy and a smaller one for the lower bound. This gives $C h$ on a fixed smaller disk. At a projection point of depth $>H_0$ use $Q=\mathcal W_t$. By (50), (84) and Cauchy on nested projection disks its norm is bounded by $C t^{-3}$, and it is everywhere at least $h^{20}$. This gives $C t\log(1/h)$ on a small fixed disk times $t$.
 
-In (68) write $z=x_1+iy_1$ and put $P(z)=\log|\mathcal W_{h+y_1}(z)|$. Here the parameter varies. To check the mixed derivative let $\Phi(z,\rho)=\log|\mathcal W_{e^\rho}(z)|$ and $N=\operatorname{diag}(0,0,1,2,2)$. For the constant-parameter vector $Q$ we have
+In (68) write $z=x_1+iy_1$ and put $P(z)=\log|\mathcal W_{h+y_1}(z)|$. Here the parameter varies. To check the mixed derivative let $\Phi(z,\rho)=\log|\mathcal W_{e^\rho}(z)|$ and $N=\mathrm{diag}(0,0,1,2,2)$. For the constant-parameter vector $Q$ we have
 ```math
 \Phi_\rho=\langle NQ,Q\rangle/|Q|^2=:m,\quad
 0\le m\le2,\qquad
@@ -312,7 +312,7 @@ The second slot is orthogonal to $Q$ and has norm $\le2|Q|$. As $\partial_j Q$ i
 \Phi_{\rho\rho}|\nabla\rho|^2+m\Delta\rho\\
 &\ge 2E_1-2C\sqrt{E_1}/v-2/v^2\\
 &\ge E_1-(C^2+2)/v^2 ,
-\end{aligned}\tag{89}
+\end{aligned}\qquad\text{(89)}
 ```
 using $(\sqrt{E_1}-C/v)^2\ge0$. On the disk in (88), $v\asymp d$ so comparison of the diagonal factors at fixed parameters gives $|\nabla P|\le C(|Q'|/|Q|+1/d)$ with $Q=\mathcal W_d$.
 
@@ -366,18 +366,18 @@ In this section $C_x$ denotes the value of $P_x$. On any branch $P(\xi(u),u)=0$ 
 ```math
 \xi'=-3B_1/(2C_x),\qquad
 S'=\frac{3}{2C_x}((S-1)A-3D).
-\tag{5}
+\qquad\text{(5)}
 ```
 Consequently for $H=y(S-1)$ on the branch,
 ```math
 \frac{dH}{dy}=\frac{1+2S}{y C_x}\left(H-\frac{9y^3D}{1+2S}\right).
-\tag{6}
+\qquad\text{(6)}
 ```
 
 Consider the low strip
 ```math
 0<10y\le d_0,\qquad d_0=\min_i |x-a_i|.
-\tag{7}
+\qquad\text{(7)}
 ```
 Then $C_x\ge1+S$ since $uA\le S/100$, $|\xi'|\le3/(2d_0)$ and $|d\xi/dy|\le3/10$. Descending in $y$ increases $d_0-10y$ strictly by the Lipschitz property of distance. Thus the branch continues to height zero in the gap. Indeed speed is bounded and any lower endpoint after a positive descent stays away from the sites with $C_x>0$, so the implicit function extends there. All such branches per gap agree on their common height ranges by uniqueness starting at the one axis root of $P$. They constitute one graph over an interval. In the variable $u$,
 ```math
@@ -402,12 +402,12 @@ Fix a cluster, take any one of its sites $p$ as origin, and now write $X=(x,y)$ 
 l(1-1/K)\le s\le(2+1/K)l,\quad d_c/s\le3/K,\quad
 s/R_c\le4/K,\quad y\ge s/(3\sqrt{101}).
 ```
-Write $v$ for the force at $p$ omitting the cluster, $S_e$ for the exterior inverse-cube sum there, $B_e=\operatorname{diag}(1+2S_e,1-S_e)$ and $T_e=2+S_e$. Then
+Write $v$ for the force at $p$ omitting the cluster, $S_e$ for the exterior inverse-cube sum there, $B_e=\mathrm{diag}(1+2S_e,1-S_e)$ and $T_e=2+S_e$. Then
 ```math
 F(p+X)=v+B_e X-M_c X/s^3+
 O\left(T_e s(s/R_c+g d_c/s)\right),\quad
 g=M_c/(T_e s^3),\quad f=|v|/(T_e s).
-\tag{3}
+\qquad\text{(3)}
 ```
 Here $F$ is the physical force. The first and second derivatives of $X/|X|^3$ have norms at most $C/|X|^3,C/|X|^4$ by homogeneity and smoothness on the unit circle. Taylor remainders for the exterior sum thus cost $C S_e s^2/R_c$, and moving inner sites to $p$ costs $CM_c d_c/s^3$. This proves (3) and also gives the corresponding exterior first derivative error $C S_e s/R_c$.
 
@@ -422,7 +422,7 @@ by using the two extreme heights. For $|x|\le y/2$ the same derivative estimates
 On that branch $S=1+o(1)$ and
 ```math
 D=(1+o(1))(D_e+M_c/y^5),
-\tag{4}
+\qquad\text{(4)}
 ```
 where $D_e$ is the exterior pair sum at $p$. All exterior distances are uniformly asymptotic to those at $p$. Inner distances are asymptotic to $y$. Cross-pair separations are asymptotic to the exterior distances at $p$, giving $(1+o(1))M_c S_e/y^5$ in total. Inner pairs cost $O(M_c^2d_c^2/y^{10})=o(M_c/y^5)$. These positive-term comparisons prove (4) also if $D_e=0$.
 
@@ -446,7 +446,7 @@ This is a probability. The force in the new coordinates is
 P&=\kappa x+\int[(a-x)K_a-a]\,d\lambda(a),\\
 Q&=\kappa y+\beta-yS,\qquad
 K_a=\left(\frac{1+a^2}{(x-a)^2+y^2}\right)^{3/2},\quad S=\int K_a\,d\lambda(a).
-\end{split}\tag{8}
+\end{split}\qquad\text{(8)}
 ```
 The horizontal constant uses $P(0,1)=0$. With $z=x+iy,w=x-iy$ these are the equations $F_1=P-iQ,F_2=P+iQ$ of §1. At physical points $w=\bar z$ the branch product gives exactly the positive real distances. The limiting parameters lie in the compact metrizable product of $[0,1]$ and probabilities on $\widehat{\mathbb R}$ in the weak topology. We use the weak compactness theorem for probabilities on a compact metric space, namely that this space is compact metrizable for convergence on every continuous test function. The metric on the line can be taken as
 ```math
@@ -463,12 +463,12 @@ where $L_a$ here denotes a kernel distinct from $L$ in (40). Put
 ```math
 D=\tfrac12\iint d_*(a,c)^2 L_a L_c\,d\lambda(a)d\lambda(c),
 \qquad D_* = D(i,-i)=\tfrac12\iint d_*(a,c)^2\,d\lambda(a)d\lambda(c).
-\tag{11}
+\qquad\text{(11)}
 ```
 For finite arrays, cancelling the factors $1+a^2$ gives exactly the pair sum of §2 with masses $`\nu_i=m_i/(Y^3 S_*)`$. In the physical Hessian the scalar part is $(\kappa-S)I$ and the remaining part is three times the sum of the orthogonal projections onto the site directions with weights $\lambda_i K_{a_i}$. This sum has trace $S$ and determinant $y^2D$, since each pair contributes the product of its weights times the square of the sine between the directions, $y^2(a_i-a_j)^2/(r_i^2r_j^2)$. Hence
 ```math
 T^2-F_{1,z}F_{2,w}=(\kappa-S)(\kappa+2S)+9y^2D.
-\tag{9}
+\qquad\text{(9)}
 ```
 Indeed the left side is the real Hessian determinant complexified, as the changes $(x,y)\mapsto(z,w)$ and $(P,Q)\mapsto(F_1,F_2)$ have determinants $-2i$ and $2i$. The formula continues to the product of half-planes by the identity theorem, first in each of $x,y$ about a real open patch and then on the connected domain. It passes to weak limits by the continuous kernels on compacta (continuous functions of two compact variables are uniformly approximable by finite sums of products, for instance by partitions of unity). All these identities continue also on local disks across real gaps.
 
@@ -483,7 +483,7 @@ These coordinates identify the two half-planes with unit disks and $w=\bar z$ wi
 At every common zero in the product,
 ```math
 T=\tfrac32\kappa+i\beta/(z-w),\qquad \Re T>0 .
-\tag{20}
+\qquad\text{(20)}
 ```
 This follows from (1) and $\Im(z-w)>0$. In particular at the mark $T=\kappa+1/2$. The holomorphic implicit function theorem gives a unique graph $w=f(z)$ solving $F_1=0$ near the mark. We use the following simple-root argument repeatedly. If a holomorphic equation vanishes on a graph with derivative in the dependent variable bounded below in modulus on a compact graph piece, and second derivatives bounded in a neighborhood, then on small fixed circles about the graph values the linear term dominates the Taylor remainder. Rouché's theorem (a perturbation smaller in modulus than a holomorphic function on the circle preserves its number of interior zeros counted with multiplicity) gives a single simple zero for each sufficiently uniformly close equation. The same argument on smaller circles gives uniform convergence. The implicit functions glue locally by uniqueness, since the centers vary continuously and the zeros stay strictly inside the circles. We use simple-root contours within the domains of the equations.
 
@@ -497,12 +497,12 @@ by differentiating both equations. For $z$ in a compact part of the upper half-p
 ```math
 \mathcal B(z,w)=\frac32\left(\kappa w-i\beta-
 \int\left[(1+a^2)^{3/2}(z-a)^{-5/2}(w-a)^{1/2}+a\right]d\lambda(a)\right)
-\tag{21}
+\qquad\text{(21)}
 ```
 is continuous up to bounded portions of the closed lower half-plane. The expansion at infinity and continuity of the square root from below give this assertion. It is $O(1+|w|)$ there even without the boundedness restriction. Indeed start at $w=-i$ and use the difference of squares to bound the change of square root by $|w+i|/|-i-a|^{1/2}$, since the two roots are in the same closed quadrant. The remaining multiplier times $|-i-a|^{-1/2}$ is bounded including at infinity. On the graph, adding $3F_1/2$ to $(z-w)F_{1,z}$ gives (21), so
 ```math
 f'=-\mathcal B(z,f(z))/\left(3\kappa(z-f(z))/2+i\beta\right).
-\tag{22}
+\qquad\text{(22)}
 ```
 The denominator has imaginary part at least $\beta$.
 
@@ -525,7 +525,7 @@ In $F_2=0$ replace $(Z_b(w)-a)^{-1/2}$ by $(Z_b(w)-w)^{-1/2}$. Along the segment
 For $`\Im v<0`$ the half integral is
 ```math
 \int_0^\infty u^{-1/2}(v-iu)^{-3/2}\,du=2e^{i\pi/4}/v .
-\tag{HI}
+\qquad\text{(HI)}
 ```
 For $v=-is$, $s>0$, scale by $s$ and use $\int_0^\infty t^{-1/2}(1+t)^{-3/2}dt=2$ by $t=r^2/(1-r^2)$. The identity theorem gives (HI), since the integral converges uniformly on compacta with integrable majorants. Apply it under $\nu|_{J_1}$ at $w=x_1-is$, using $u^{-1/2}(s+u)^{-3/2}$ for absolute integrability. Over a smaller diameter and at small depths the preceding bound holds until a fixed positive depth, and above it the trivial bound $C(s+u)^{-3/2}$ suffices. Hence the local Cauchy integral is bounded. Its imaginary part is at least $\nu([x_1-s,x_1+s])/(2s)$. This proves a linear mass bound on all sufficiently small intervals there, and thus domination by a constant times length by covering open sets with intervals. Fix a closed interval $I$ of positive length in this smaller interval. It has positive mass and no endpoint atoms.
 
@@ -534,7 +534,7 @@ For $v=-is$, $s>0$, scale by $s$ and use $\int_0^\infty t^{-1/2}(1+t)^{-3/2}dt=2
 We claim that on some neighborhood of these limiting data there are $\rho_1>0$ and $C$ such that if a finite selection has $k$ roots within normalized distance $\rho_1$ of the mark, then
 ```math
 k\,\nu(\{a_0\})\le C\qquad(a_0\in I).
-\tag{17}
+\qquad\text{(17)}
 ```
 Here the measure is that of the approximating array. Otherwise choose arrays tending to the limiting datum, $k$ distinct roots in disks shrinking to the mark, and sites $a_0\in I$ with $`k\nu_j(\{a_0\})\to\infty`$, where $j$ indexes arrays. Pass to $a_0$ convergent. We have $k\to\infty$ by bounded local mass. Choose a closed interval $J_2$ in the limiting density range with $I$ in its interior, and $R_1>0$ so small that the $4R_1$-neighborhood of $I$ lies inside $J_2$ and the disks of centers $a_0-iR_1$ and radii $R_1$ lie within the inverse half-disk except for tangency to the diameter. The restrictions of $\nu_j$ to $J_2$ converge weakly by the zero endpoint masses.
 
@@ -589,7 +589,7 @@ For a semicircle of center $p$ and radius $R_c$ move the mark to its apex, trans
 ```math
 \int(1-qx)^{-3/2}d\lambda=\kappa+\beta(1-x^2)^{-1/2},\qquad
 \tfrac32\int u(1-qx)^{-5/2}d\lambda=\beta(1-x^2)^{-3/2}.
-\tag{28}
+\qquad\text{(28)}
 ```
 The second equation differentiates $\int a((1-qx)^{-3/2}-1)d\lambda=\beta x/\sqrt{1-x^2}$ obtained from $P=0$. Differentiation is dominated on compact subintervals since $u$ is bounded.
 
@@ -628,7 +628,7 @@ For any positive integer $l$ split further by the exponent of $r$ modulo $l$. In
 Indeed there are $O(n)$ occupied squares. Within one forest each child is counted at most once, and each site outside children belongs to the smallest assigned node containing it, so is counted at most once before allowing the bounded node multiplicities. There are $2l$ forests. Choose positive weights $b_{j,l}$ with $`\sum b_{j,l} C_{j,l}<\infty`$, for example $2^{-j-l}/(1+C_{j,l})$. The maximum of $k_B/(1+\sum b_{j,l}N_B(j,l))$ is at least the ratio of the sums of numerator and denominator. We can therefore choose one square in each selection with
 ```math
 k=k_B\longrightarrow\infty,\qquad N_B(j,l)=o(k)\quad\text{for every fixed }j,l .
-\tag{80}
+\qquad\text{(80)}
 ```
 Pass to convergent marked data for those squares. The limit has common graph $W=\alpha Z$. All remaining arguments concern this one sequence. No selected roots have been discarded according to the size of $\beta>0$.
 
@@ -649,7 +649,7 @@ w'=a,\quad G'=TJ_1,\quad V'=aG/2,
 ```math
 S-\kappa=(2i\beta-G)/(z-w),\qquad
 T^2J_1=(\kappa-S)(\kappa+2S)+9y^2D,\qquad y=(z-w)/(2i).
-\tag{98}
+\qquad\text{(98)}
 ```
 
 For any fixed $`r<1`$, on $|Z|\le r$ the limiting graph has $T$ bounded away from zero by (20). Simple-root contours from §3.2 give a unique nearby graph on this compact subdisk for late indices, converging uniformly to $\alpha Z$ with derivatives on smaller subdisks. These graphs agree on fixed smaller disks by uniqueness. We call this the central graph. At $Z=0$ it passes through the mark and on $|Z|\le r_0$ it is in the uniform uniqueness region of §4.1. Hence all $k$ physical roots in the square lie on it. When using small compact disks we can always work first on one containing $|Z|\le r_0$ in its interior.
@@ -661,7 +661,7 @@ On the central graph on fixed compact subdisks, $`|D|\le C D_*`$ by (11), and $S
 by (98), $S=1$, $G=0$, $y=1$ and $G'=TJ_1$. Absorbing the term in $`D_*`$ gives $`D_*=O(\beta)`$ without a lower bound on $\beta$. Integrate $V'=aG/2$ from the mark where $V=0$, and apply Cauchy's estimate on successively smaller disks to $G$ and $J_1=G'/T$. On every fixed compact subdisk this gives
 ```math
 |G|+|V|+|J_1|+|J_1'|+|J_1''|\le C\beta e^{-ck}.
-\tag{81}
+\qquad\text{(81)}
 ```
 If $\beta\to0$ the limit is a unit atom. On any fixed compact real intervals away from that atom we also have $\nu$-mass $O(\beta)$. Indeed the chordal distance to a small neighborhood of the atom is bounded below there, and that neighborhood has mass tending to one. Use these cross terms in (11) at the mark.
 
@@ -677,7 +677,7 @@ Each restriction on either coordinate excludes only finitely many circle points.
 Choose disjoint small fixed closed intervals $I_z,I_w$ about the centers with positive interior margins, avoiding the excluded positions. They serve as $J$ in §1 for their respective variables. For small fixed $\delta>0$ the box
 ```math
 |Z-p_1|<\delta,\qquad |W-\alpha p_1|<\delta
-\tag{34}
+\qquad\text{(34)}
 ```
 lies in the product of the two half-disks of radius $R=C_0\delta$ about $`a_*,b_*`$, by the bounded derivatives of the two inverse maps there. Fix $C_0$ independent of small $\delta$, large enough for this also on the closure. Take $100R$ neighborhoods inside the chosen intervals. We will specify below how small $\delta$ has to be.
 
@@ -722,7 +722,7 @@ S(X,\tau)=\kappa+\beta/\tau.
 We first prove a uniform estimate for all sufficiently small such heights at late indices,
 ```math
 \tau\le C\beta^{3/2}.
-\tag{65}
+\qquad\text{(65)}
 ```
 For $\beta$ bounded below this follows from bounded heights. If $\beta\to0$, along any sequence with $\tau\to0$ pass to $X\to X_0$ in the windows. Off a small fixed interval about $X_0$ inside the atom-free region the compensated horizontal terms at $(X,\tau)$, together with $\kappa X$, tend to the nonzero limiting axis field at $X_0$, by compactification. The compensator inside costs $O(\beta)$ by §4.2. Thus the absolute sum of the local singular terms is at least some $c>0$. By Hölder it is at most
 ```math
@@ -736,7 +736,7 @@ Let $s_\tau=\tau^{97/100}$. Fix $`0<e<1`$. For the first window we have, wheneve
 |\Re z-X|\le5s_\tau,\quad e s_\tau\le\Im z\le5s_\tau
 \quad\Longrightarrow\quad
 \Im F_1\le-\beta/2-\kappa|\Im w|.
-\tag{47}
+\qquad\text{(47)}
 ```
 To prove this compare site terms to the real upper boundary at $\Re z$. There each nonsingular negative mass term has nonpositive imaginary part. The power $-3/2$ there is positive real or has phase $i$, and the lower inverse square root has nonnegative real and imaginary parts. Compensators are real. In $|a-X|\le12s_\tau$ do not make the comparison, bounding the terms directly. The $\nu$-mass is at most $C s_\tau^3 S(X,\tau)$ by the inverse-cube sum. The $w$ factor is bounded by separation, giving cost $C_e s_\tau^{3/2} S(X,\tau)$. For $`12s_\tau<|a-X|<q=\tau^{1/10}`$ the vertical change is at most $C s_\tau |a-X|^{-5/2}$ times the mass. Its integral is at most $`C s_\tau\sqrt q\, S(X,\tau)`$ by comparison with the inverse cube. For $|a-X|\ge q$ the change costs at most $C s_\tau q^{-5/2}$ by separation from $X$, the bounded integral of $|w-a|^{-1/2}$ locally at $w$ by the density restriction, and the bounded compensated tail derivative. At a real gap the same bounds follow by limits. The background imaginary part is $-\beta-\kappa|\Im w|$. For clarity, dividing the three error bounds by $\beta$ gives the respective bounds
 ```math
@@ -751,14 +751,14 @@ The three errors are $o(\beta)$ since $\tau S(X,\tau)=\beta+O(\tau)$, $s_\tau^{3
 Select a disjoint subfamily of the real intervals of centers $X$ and radii $s_\tau$ for kept children, in decreasing size. Its fivefold enlargements in maximum norm cover every rectangle of horizontal and vertical radii $s_\tau$ at the corresponding real point, since an omitted interval meets a selected one of at least its size. Require the maximum $s_\tau$ sufficiently small compared to $R$. The selected radii then sum to $O(R)$ by disjointness. In both coordinates delete the closed rectangles of horizontal and vertical radii $5s_\tau$ at the **selected** centers. Add penalties in both variables of radii $2e s_\tau$ at $X\pm5s_\tau$ for those centers. These cost $O(eR)$ at the central disk. Choose $e$ small enough for cost $`<c_*\delta/32`$, then take $l$ sufficiently large for (65), (47), for $2L_c\tau\le s_\tau$, and for the enlarged rectangles to miss the entire compact tube in each projection. The last is possible by its positive minimum depths. All small-height requirements are uniform for late indices by the sequential proofs above. Outside the rectangles, for every kept child, the coordinates satisfy
 ```math
 \max(|\Re\zeta-X|,|\Im\zeta|)\ge s_\tau .
-\tag{66}
+\qquad\text{(66)}
 ```
 On a selected wall reachable with $`P_0<1`$, the vertical sides at depth $\le e s_\tau$ have been excluded by the penalties, so (47) or its reverse holds. These statements also hold by limits from the allowed region, with the side-disk distance exclusions retained.
 
 Use one representative $X$ for each kept child and one at every site in the radius-$2R$ windows outside the children. Let $\xi$ be their counting measure and $N$ their number. Then $N\le N_B(j,l)=o(k)$ for the fixed choices. Take
 ```math
 h=\frac{\varepsilon R}{1+N+\sqrt k},\qquad H_0=h^{99/100}.
-\tag{82}
+\qquad\text{(82)}
 ```
 Here $\varepsilon>0$ is fixed small. Thus $h\to0$ and $1/h=o(k)$, since $(1+N+\sqrt k)/k\to0$ for this fixed $\varepsilon R>0$. Add penalties of radii $2h$ at child representatives and $h$ at the individual sites in both variables. Their cost is $O(Nh)\le C\varepsilon R$. Add the interval penalties of §4.4 for $\xi$ in place of $\lambda$ with threshold $M_2(1+N)/R$ in place of $M$, on the same range of centers and radii. The disjoint radii sum to at most $R/M_2$, so cost is $O(R/M_2)$. Choose $\varepsilon$ small and $M_2$ large enough that each of these costs is $`<c_*\delta/32`$. With the earlier costs this gives $`P_0\le c_*\delta/8`$ on the central disk. These are all the penalties used.
 
@@ -766,7 +766,7 @@ Take the allowed set in the open box in the product of the half-planes where $`P
 ```math
 \xi([\Re\zeta-q,\Re\zeta+q])\le C(1+N)q/R\le C' q/h
 \qquad (|\Im\zeta|\le q\le5R).
-\tag{67}
+\qquad\text{(67)}
 ```
 The first inequality follows because otherwise the point is inside an excluded half-disk. In passing to limits use a slightly larger radius at nearby centers before decreasing it, using the original range through $10R$. The same argument applies to the mass restrictions of §1, reducing $q_0$ if needed. All distances to sites are $\ge h$. Indeed for a kept child of length $\le h$ the $2h$ representative exclusion suffices. For a longer child use (66) and $s_\tau-L_c\tau\ge L_c\tau\ge h$. Individual representatives have their own exclusions, and sites outside the radius-$2R$ windows have distance at least $R$ in the corresponding projection.
 
@@ -784,12 +784,12 @@ In what follows write $t=h+\Im z$, $u=h-\Im w$ at the projections. Restrict the 
 M_z=\int_{I_z}|z-x|^{-5/2}d\nu(x),\qquad
 M_w=\int_{I_w}|w-x|^{-5/2}d\nu(x),\qquad
 B=\min(1,\beta+M_z+M_w).
-\tag{90}
+\qquad\text{(90)}
 ```
 These quantities are evaluated at actual points, and $B\ge\beta>0$. The integral sizes change by at most fixed factors on the small projection disks by comparability of distances. If $B$ at the center is sufficiently small then on their product
 ```math
 |D|\le C(\beta+M_z+M_w).
-\tag{91}
+\qquad\text{(91)}
 ```
 Indeed in (11) pairs outside both intervals cost $`C D_*=O(\beta)`$ since both $L_a$ are bounded there. For sites in one interval the weighted modulus $`|L_a|\,d\lambda(a)`$ is bounded by $C$ times the integrand with measure in the corresponding $M$, by separation and bounded real positions. Using $`d_*\le1`$, pairs meeting the intervals thus cost $C(M_z+M_w)(1+M_z+M_w)$. This proves (91) with the central quantities, including on continued disks.
 
@@ -804,13 +804,13 @@ Define $r_w$ the same way with cap $\gamma u$. These positive radii are continuo
 On $S_1$ with coordinates in $E_z,E_w$ and $a,H_z,H_w$ nonzero put
 ```math
 A=|a|,\qquad r=\min(r_z,r_w/A),\qquad s=A r .
-\tag{92}
+\qquad\text{(92)}
 ```
 Call such a point eligible when
 ```math
 |G|\le\eta B r,\quad |V|\le\eta B rs,\quad
 |J_1|+r|J_1'|+r^2|J_1''|\le\eta B .
-\tag{93}
+\qquad\text{(93)}
 ```
 Here $\eta>0$ will be small and fixed. We will also use limits from these sets on real gaps, by local continuation. All estimates below up to a specified choice of $\eta$ hold uniformly for sufficiently small $\eta$.
 
@@ -818,7 +818,7 @@ At eligible points
 ```math
 |T|\asymp1,\qquad |\mathfrak d_z|\asymp A,\quad
 |\mathfrak d_w|\asymp A^{-1},\qquad c h^{3/2}\le A\le C h^{-3/2}.
-\tag{94}
+\qquad\text{(94)}
 ```
 Indeed $T=\tfrac32\kappa+i\beta/(z-w)-G/(2(z-w))$ by (1), bounded away from zero by the window choice and (93). Also $|a b_1|=|1-J_1|\asymp1$. Product differentiation using $F_1=0$ gives
 ```math
@@ -838,7 +838,7 @@ At an eligible point $(z,w)$ take product disks of radii small fixed multiples o
 |L_z|+|F_1|&\le C s,\qquad |L_w|+|F_2|\le C r,\qquad |V|\le C rs,\\
 |L_{zz}-\mathfrak d_z|&\le C s/\sqrt t,\qquad
 |L_{ww}-\mathfrak d_w|\le C r/\sqrt u .
-\end{split}\tag{95}
+\end{split}\qquad\text{(95)}
 ```
 For the first coordinate keep $w$ fixed at the central value. By the definition of $r_z$, (84) and (94), $|\mathfrak d_z|\le C A$ on the first disk. Thus the zero $f$ of the extension moves by $\le CA r=Cs$ from its central value by (52). To justify integration on a segment, the locally Lipschitz restriction is absolutely continuous on the compact segment and its derivative there is bounded almost everywhere by the upper local slope. At the center $|f(z)-w|\le C\eta B rs$ by (52). So (51) gives $|L_z|\le Cs$ and $|L_{zz}-\mathfrak d_z|\le C s/\sqrt t$ with the second argument fixed, using agreement on $E_w^+$. To vary that argument inside its disk integrate the actual $L_{zw}$ and $L_{zzw}$ from (50) along the segment. This step does not assert equality of the extension and the actual derivative off $E_w^+$. In the reverse direction use $|\mathfrak d_w|\le C/A$ on the second disk, the initial bound $|L_w|\le C\eta B r$, and vary by $C s/A=C r$ before integrating the actual $L_{wz},L_{wwz}$ along the first segment. This proves both pairs of $L$ estimates. Integrating $L_z,L_w$ from the center now yields $|L|\le C rs$, and division by $\sqrt{z-w}$ and the product rule give the remaining estimates.
 
@@ -847,7 +847,7 @@ By (1), (95) and separation, on the product
 |T|\asymp1,\quad
 F_{1,z}=2\mathfrak d_z/\sqrt{z-w}+O(s/\sqrt t),\quad
 F_{2,w}=2\mathfrak d_w/\sqrt{z-w}+O(r/\sqrt u).
-\tag{96}
+\qquad\text{(96)}
 ```
 The errors relative to $A,1/A$ are at most $C r/\sqrt t,C s/\sqrt u$, respectively. We can decrease $\gamma$ to make them small. In scaled coordinates $\zeta=(z'-z)/r,\ \omega=(w'-w)/s$ the function $F_1(z',w')/s$ is uniformly bounded on a fixed bidisk, is zero at zero, and has $\omega$ derivative bounded below in modulus there at the center. The ratio of the two central derivatives has modulus one. By Cauchy estimates we may take a fixed smaller bidisk so the differential differs as little as desired from the central one. On a fixed small $\omega$ circle, for $|\zeta|$ sufficiently smaller, the linear $\omega$ term dominates the linear $\zeta$ term and the quadratic remainder. Rouché gives just one graph there. Its derivative differs by at most $1/4$ from its central unit slope by the differential bound. Integration on segments gives upper and lower Lipschitz bounds in the scaled coordinates, and comparison with the central linear function on a smaller $\zeta$ circle gives by Rouché that the image covers a fixed disk in $\omega$. Thus both projections are injective there, and there is uniqueness in a fixed smaller product around the center. We use such graphs also on portions continued beyond the original half-planes.
 
@@ -855,7 +855,7 @@ On a fixed smaller graph disk we have
 ```math
 |G|\le C B r,\quad |V|\le C B rs,\quad
 |J_1|+r|J_1'|+r^2|J_1''|+r^3|J_1'''|\le C B .
-\tag{97}
+\qquad\text{(97)}
 ```
 If $B$ is bounded below, (95), (96) and Cauchy's estimate for $G$ and then $J_1=G'/T$ suffice. Otherwise (91), (98) and $|T|\asymp1$ give $|G'|\le C(B+|G|)$, since $S=2(T-\kappa)$ is bounded. Integration over segments of length $O(r)$ with initial size $\eta B r$ gives $|G|\le C B r$ by the integral inequality in §4.2. Integrate $V'=aG/2$ with slope bounded by $C A$, then use Cauchy on smaller disks for the derivative bounds as before.
 
@@ -875,14 +875,14 @@ Both opposite arguments belong to the fixed extension set. The lower Lipschitz b
 For some $C_1>1$, $c_1,\delta_1>0$ and sufficiently small fixed $\eta>0$, every eligible point at every late index satisfies either
 ```math
 r\ge c_1 t\quad\text{or}\quad s\ge c_1 u,
-\tag{99}
+\qquad\text{(99)}
 ```
 or at least one of
 ```math
 \begin{aligned}
 \mu_z(B(z,C_1r)\setminus B(q,\delta_1 r))&\ge c_1\quad\text{for every }q\in\mathbb C,\\
 \mu_w(B(w,C_1s)\setminus B(q,\delta_1 s))&\ge c_1\quad\text{for every }q\in\mathbb C .
-\end{aligned}\tag{100}
+\end{aligned}\qquad\text{(100)}
 ```
 We prove this by contradiction. If no such choices work, we can take $\eta\downarrow0,C_1\to\infty,c_1,\delta_1\downarrow0$ and successively later failing points. Then $r/t,s/u\to0$. In **each** rescaled plane $\zeta=(z'-z)/r$, $\omega=(w'-w)/s$, the energy on every fixed disk outside one disk of radius tending to zero tends to zero. This follows by choosing a failing $q$ separately in each inequality of (100). Pass to limits of their rescaled centers in the extended plane. Each fixed disk is eventually inside the rescaled energy domain because $r/t,s/u\to0$. There the measures are comparable to the projective energies for the holomorphic vectors with constant parameters $t,u$ composed with the rescaling, by diagonal comparison. The squared derivative factor in composition exactly accounts for the area change.
 
@@ -900,7 +900,7 @@ Use $\widetilde U_1,q$ and $u/s$ in the other projection. These are sequences. O
 ```math
 \left(h^{20}/H_z(z)^2,\ U_1^2,\ L_0 U_1 U_1',\
 L_0^2(U_1')^2,\ L_0^2 U_1 U_1''\right).
-\tag{101}
+\qquad\text{(101)}
 ```
 The first entry tends to zero by (84), (94), while the second is bounded away from zero on the unit disk. Testing at an interior point away from the exceptional point shows that the constant projective limit has first entry zero. The third entry squared equals the second times the fourth. We list the exhaustive possibilities, writing $p_\infty=U_\infty'/U_\infty$ on the open unit disk.
 
@@ -909,7 +909,7 @@ The first entry tends to zero by (84), (94), while the second is bounded away fr
 ```math
 p_\infty(0)\ne0,\qquad
 p_\infty'(0)/p_\infty(0)^2=-m\in(-\infty,0].
-\tag{102}
+\qquad\text{(102)}
 ```
 * If the second and fourth are zero, the fifth is nonzero. Thus $U_1 U_1''$ is eventually nonzero on compact subdomains off the point and $(U_1')^2/(U_1 U_1'')\to0$. Since $U_1''/U_1=p'+p^2$, this gives $|p|^2\le o(1)|p'|$ uniformly there by absorption. On a closed disk off the point maximize boundary distance times $|p|$. At a positive maximum with distance $d$ the modulus on the half-distance disk is at most twice the maximizing modulus. Cauchy gives $|p'|\le4|p|/d$ at its center. Therefore the maximum product tends to zero, proving $p\to0$ on compact subsets off the point.
 
@@ -950,7 +950,7 @@ For centers charged by the first inequality of (100) take a dyadic side length b
 For each grid split levels modulo $g$. In each class retain all squares of mass $\ge m_1$ between the largest charged level and the smallest descendant level used, with parent at the next larger level in that class. This is a finite forest since mass is finite, squares at any level are disjoint, and every intervening ancestor has at least the descendant mass. Leaves are disjoint across levels by nesting and have mass $\ge m_1$. There are at most $\mu_z(\mathbb C)/m_1$ leaves, and the number of nodes with two or more children is at most the number of leaves by counting edges. Every charged square branches. Equation (86) therefore gives $O(1/h)$ such centers. The second projection uses $s,\lambda_2,\mu_w$ with the same proof. This proves a covering by $O(1/h)$ graphs for any sufficiently small fixed choice of $\lambda_1$. In the local $z$ area, counted on the surface, it also gives
 ```math
 \int_{\text{eligible set}}\frac{dA(z)}{r^2}\le C/h ,
-\tag{106}
+\qquad\text{(106)}
 ```
 since each graph projects injectively onto a disk of area $O(r_{\rm center}^2)$ and all eligible points covered there have comparable radii by §5.3.
 
@@ -961,12 +961,12 @@ We need the exclusion for limits of eligible points in the allowed box, with $P_
 In the first projection the sign contradicts $F_1=0$. In the second it gives
 ```math
 \beta/2+\kappa\Im z\le |G|\le\eta B r\le\eta B\gamma(h+\Im z).
-\tag{103}
+\qquad\text{(103)}
 ```
 If no small fixed $\eta$ excluded all such points for late indices, take $\eta\to0$ along a failing sequence with index tending to infinity. Bounded depths and $B\le1$ force $\beta\to0$, so $\kappa\to1$. Moving the $\eta B\gamma\Im z$ term to the left now gives $\beta+\Im z=o(Bh)$. In the second coordinate either the depth is zero or it is $\le5s_\tau\le C\beta^{(3/2)(97/100)}$ by (65). The exponent exceeds one, so
 ```math
 \beta+\Im z=o(Bh),\qquad |\Im w|=o(h).
-\tag{104}
+\qquad\text{(104)}
 ```
 We give the remaining phase argument since $\beta$ can be arbitrarily small compared to $h$.
 
@@ -984,7 +984,7 @@ The two pure derivative integrals restricted to the complement of the intervals 
 Now $B=\beta+M$ eventually and (104) implies $\beta=o(B)$, hence $B\sim M$ and $\beta=o(M)$. We claim
 ```math
 |D|\ge c M .
-\tag{107}
+\qquad\text{(107)}
 ```
 In (11) pairs outside $I_z\cup I_w$ contribute $O(\beta)$ and those both inside contribute $O(M^2)$ by the bounds used for (91). For the cross terms restrict the outside variable to a small fixed neighborhood of the limiting atom disjoint from the intervals and the segment between the windows. Its kernel $L_a$ has modulus bounded above and below, including near infinity, and phase uniformly $o(1)$ from 1 by the boundary arguments for $-5/2$ in both variables. Its chordal distance to every inside site is bounded below and the neighborhood has mass tending to one. The inside kernel has phase within $o(1)$ of 1 or of the same $i$ or $-i$ as before. Its weighted modulus is comparable to the corresponding integrand of $M_z$ or $M_w$, including the measure. Projection on the bisector gives a lower bound $cM$ for this restricted cross sum. The rest of the outside variables have bounded kernels by the margins and mass tending to zero, giving $o(M)$. This proves (107). But $S-\kappa=(2i\beta-G)/(z-w)=o(M)$ by (93), $T^2J_1=o(M)$ and $|y|=|z-w|/2$ is bounded below. Equation (98) yields $D=o(M)$, a contradiction.
 
@@ -1004,7 +1004,7 @@ We construct a smooth function $E\le0$ on $\mathcal O$ such that
 ```math
 E\le-ck\ \text{on the central disk},\qquad
 \int_{\mathcal O}(\Delta E)_-\,dA\le C/h .
-\tag{105}
+\qquad\text{(105)}
 ```
 Here the negative part is the magnitude where negative, zero elsewhere. The measure $`\Delta E\,dA`$ is invariant under holomorphic coordinate changes by the chain rule and area change. We use $z$ as a local coordinate, counting area on each sheet separately.
 
@@ -1019,7 +1019,7 @@ using the central values $d_j$. On eligible points $\Theta\ge1$ by the fivefold 
 \widehat d\asymp d,\qquad
 |\nabla\log\widehat d|\le C/r,\qquad
 |\nabla^2\log\widehat d|\le C/r^2\quad(d=r,s,B).
-\tag{108}
+\qquad\text{(108)}
 ```
 The construction is smooth in an open neighborhood of the eligible set on $S_1$, with these estimates needed only at eligible points. At points of $\mathcal O$ in the allowed box, strict eligibility (all three inequalities strict and defining quantities nonzero) is open relative to that region. In fact the coordinate restrictions there already hold on an open neighborhood from the strict box, penalty and deletion conditions, and the radii are continuous on the projections.
 

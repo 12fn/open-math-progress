@@ -33,7 +33,7 @@ rK'=2(\kappa-K),\quad g=f'=1+K-2\kappa .
 ```
 The vector map multiplies the image vector by $1-K$, so every image is on the source axis. Its radial and tangential eigenvalues are $g$ and $1-K$. Thus
 ```math
-y=\operatorname{sgn}(x)f(r),\qquad
+y=\mathrm{sgn}(x)f(r),\qquad
 \mu(x)=\frac{1}{(1-K)g}=\frac{x}{y g(r)} .
 ```
 These are signed inverse determinants. Alignment, the Einstein ring itself and the radial caustic are excluded. For a function on the open region use $\Delta=\sup I-\inf I$, whether or not extrema are attained.
@@ -55,7 +55,7 @@ V=2\sum_i q_i'(0)=2\sum_i\frac{g(R_i)-R_i f''(R_i)}{g(R_i)^3}.
 Then
 ```math
 I(y)=\frac{1}{H(w)J(w)}+\sum_i\frac{q_i(y)-q_i(-y)}{y},\qquad
-\left|I(y)-V-\frac1{H(w)J(w)}\right|\le E(y).                 \tag{1}
+\left|I(y)-V-\frac1{H(w)J(w)}\right|\le E(y).\qquad\text{(1)}
 ```
 One may take
 ```math
@@ -63,7 +63,7 @@ E(y)=\sum_i\sup_{0\le z\le y}|q_i'(z)+q_i'(-z)-2q_i'(0)|
 ```
 by integration. For $C^4$ rings Taylor's theorem allows instead
 ```math
-E(y)=\tfrac13 y^2\sum_i\sup_{|z|\le y}|q_i'''(z)|.             \tag{2}
+E(y)=\tfrac13 y^2\sum_i\sup_{|z|\le y}|q_i'''(z)|.\qquad\text{(2)}
 ```
 If $HJ\to\infty$ and $E(y)H(w)J(w)\to0$, then $I\to V$ strictly from above. Each such test source gives $\Delta\ge 1/(HJ)-E$ on any region containing that source and arbitrarily small positive sources. The result concerns the local image count unless maximality is established separately.
 
@@ -88,14 +88,14 @@ Use $t\ge\log(1/\rho)$ and $`\eta<1`$, possible since $B(u)=o(u)$. Both $H$ and 
 ```math
 \frac{1}{A^2t^2(1+\eta)^2}-E(y)
 \le I(y)-V\le
-\frac{1}{A^2t^2(1-\eta)^2}+E(y).                             \tag{3}
+\frac{1}{A^2t^2(1-\eta)^2}+E(y).\qquad\text{(3)}
 ```
 This proves the stated expansion for bounded remainder and smooth rings and supplies a two-sided error even for unbounded sublogarithmic remainders.
 
 The hypothesis on $\kappa$ also follows for many three-dimensional cusps. In dimensionless units write the projection as $`\int_r^\infty a(s)\,ds/\sqrt{s^2-r^2}`$, so $a(s)$ is proportional to $s$ times the spatial density. If $a(s)\to A$ at zero and $`\int_\delta^\infty |a(s)|ds/s<\infty`$ for every $\delta>0$, then for $`r<\delta/2`$
 ```math
-|\kappa(r)-A\operatorname{arcosh}(\delta/r)|
-\le \sup_{0<s\le\delta}|a(s)-A|\operatorname{arcosh}(\delta/r)
+|\kappa(r)-A\mathrm{arcosh}(\delta/r)|
+\le \sup_{0<s\le\delta}|a(s)-A|\mathrm{arcosh}(\delta/r)
 +\frac{2}{\sqrt3}\int_\delta^\infty |a(s)|\,ds/s .
 ```
 This follows by splitting at $\delta$. Divide by $L$, let $r\to0$ and then $\delta\to0$. Continuity and the off-center hypotheses in §2.1 are still required.
@@ -138,7 +138,7 @@ Again the sum approaches its limit from above. This result requires the stated r
 \kappa(r)=A F_p(r),\qquad A=\frac{(n-2)\phi_0}{2\pi G r_0\Sigma_{\rm cr}}
 =\frac{\kappa_0\Gamma(p)}{\sqrt{\pi}},\qquad
 F_p(r)=\int_r^\infty\frac{(1+s)^{-p}\,ds}{\sqrt{s^2-r^2}}
-=\int_0^\infty(1+r\cosh v)^{-p}dv .                    \tag{4}
+=\int_0^\infty(1+r\cosh v)^{-p}dv .\qquad\text{(4)}
 ```
 Indeed the two sides of the line of sight supply $2r_0$, the factor $s$ in the projection cancels the density's $1/s$, and $s=r\cosh v$. Thus $A/\kappa_0$ is $1/\sqrt{\pi},3/4,2/\sqrt{\pi}$ for $p=2,5/2,3$ respectively.
 
@@ -168,7 +168,7 @@ Their signs of magnification in order $u,v,w$ are $+,-,+$. The sum is analytic o
 **Hand proof.** Define $\lambda=g(R)$, $`B_*=A/\lambda`$, $P=\max(1,(p+1)/4)$ and $`T=15+3\log(B_*P)`$. Then
 ```math
 \boxed{\displaystyle
-\Delta\ \ge\ I(A R T e^{-T})-V\ >\ \frac{0.9}{A^2 T^2}.}       \tag{5}
+\Delta\ \ge\ I(A R T e^{-T})-V\ >\ \frac{0.9}{A^2 T^2}.}\qquad\text{(5)}
 ```
 Only the unique Einstein radius and its slope are needed besides the inputs. This is a density-dependent guarantee. The numerical results below are sharper at the densities of interest.
 
@@ -201,7 +201,7 @@ At $`r_*=R e^{-T}`$, $`H(r_*)=\int_{r_*}^R 2\gamma(s)\,ds/s\le AT`$, so $`r_*H(r
 
 One can eliminate even $R$ and $\lambda$ from the guarantee. Since $\sqrt{r^2+x^2}\le r+x$, we have $D(R)\ge A(1+R)^{-p}$. Also $(1+r\cosh v)^{-p}\le1/(r\cosh v)$ gives $\kappa(r)\le A\pi/(2r)$, hence $1=K(R)\le A\pi/R$. So $`B_*\le (1+\pi A)^p`$. For the three requested lenses $P=1$ and
 ```math
-\boxed{\displaystyle \Delta>\frac{0.9}{A^2[15+3p\log(1+\pi A)]^2}.}     \tag{6}
+\boxed{\displaystyle \Delta>\frac{0.9}{A^2[15+3p\log(1+\pi A)]^2}.}\qquad\text{(6)}
 ```
 For general $p>1$ add $3\log P$ inside the square brackets.
 

@@ -53,12 +53,12 @@ Suppose a symmetric form $`H`$ has zero mixed block, $`H_{++}\ge c I`$,
 $`H_{--}\le-c I`$ for $`c>0`$, and
 ```math
  \|\partial_z E(a,0)\|\le cB/100,\qquad
- \|\partial^2_z E(a,z)-H\|\le c/100.                 \tag{1}
+ \|\partial^2_z E(a,z)-H\|\le c/100.\qquad\text{(1)}
 ```
 Norms on derivatives are operator norms. Assume
 ```math
  \min_{a\text{ on boundary}}E(a,0)>
- \min_a E(a,0)+cB^2/10.                             \tag{2}
+ \min_a E(a,0)+cB^2/10.\qquad\text{(2)}
 ```
 An empty boundary is allowed. There is an interior critical point.
 
@@ -81,7 +81,7 @@ Put $`\theta_j=2\pi j/N`$ for $`0\le j<N`$, $`d_j=2\sin(\pi j/N)`$ for
 $`1\le j<N`$, and $`\lambda=\frac12\sum_{j=1}^{N-1} d_j^{-1}`$.
 Our energy for all the bodies is
 ```math
- E=\frac{\lambda}{2}\sum |q_i|^2+\sum_{i<j}|q_i-q_j|^{-1}.    \tag{3}
+ E=\frac{\lambda}{2}\sum |q_i|^2+\sum_{i<j}|q_i-q_j|^{-1}.\qquad\text{(3)}
 ```
 At $`q_j=e^{i\theta_j}`$ the inner-only energy is stationary, by summing
 radial projections and cancelling opposite tangential components. We have
@@ -94,13 +94,13 @@ $`v_j=x_j+i y_j`$, $`v_{j+N/k}=v_j`$ and $`\sum y_j=0`$. The latter condition
 fixes rotation. Use the squared norm
 ```math
  Q(v)=\lambda\sum |v_j|^2+
- \sum_{i<j}d_{j-i}^{-3}|v_i-v_j|^2.                     \tag{4}
+ \sum_{i<j}d_{j-i}^{-3}|v_i-v_j|^2.\qquad\text{(4)}
 ```
 If $`u_j=e^{i\theta_j}v_j`$, then
 ```math
  \max |v_j|\le 30 Q(v)^{1/2}/N,\quad
  \max_{i<j}\frac{|u_i-u_j|}{d_{j-i}}\le 30 Q(v)^{1/2}/\sqrt N,
- \quad \sum_{i<j}d_{j-i}^{-3}|u_i-u_j|^2\le 6Q(v).         \tag{5}
+ \quad \sum_{i<j}d_{j-i}^{-3}|u_i-u_j|^2\le 6Q(v).\qquad\text{(5)}
 ```
 In fact the sum of squared nearest differences is at most
 $`(2\pi/N)^3 Q`$. From a site of at most root mean square size telescope
@@ -145,7 +145,7 @@ diagonal blocks of $`H_0`$ have symbols
  H_{xx}(l)&=3\lambda-\sum_{j>0}d_j^{-3}(1+b_j^2)(1-\cos(l\theta_j)),\\
  H_{yy}(l)&=\sum_{j>0}d_j^{-3}(2-b_j^2)(1-\cos(l\theta_j)),
  \qquad b_j=d_j/2.
- \end{split}                                                   \tag{6}
+ \end{split}\qquad\text{(6)}
 ```
 Indeed the Hessian of $`|z|^{-1}`$ on a vector is $`|z|^{-3}`$ times twice
 the squared parallel component minus the squared perpendicular component.
@@ -205,7 +205,7 @@ Gaps are at least 1 and diameters less than 3. At angle $`\alpha`$ put
 the satellites of this cluster at
 ```math
  q_i=e^{i\alpha}\big(R+h X_i+\sigma(\xi_i+i\eta_i)\big),\qquad
- \sum_{i\text{ in cluster}}\eta_i=0.                         \tag{7}
+ \sum_{i\text{ in cluster}}\eta_i=0.\qquad\text{(7)}
 ```
 The imaginary unit in (7) multiplies the real tangent coordinate.
 All copies repeat by rotation. The cluster angle is the argument of the
@@ -222,7 +222,7 @@ Add to $`H_0`$ one form per cluster,
 ```math
  \sum_i \xi_i^2+
  \sum_{i<j\text{ in cluster}}
- \frac{2(\xi_i-\xi_j)^2-(\eta_i-\eta_j)^2}{|X_i-X_j|^3}.       \tag{8}
+ \frac{2(\xi_i-\xi_j)^2-(\eta_i-\eta_j)^2}{|X_i-X_j|^3}.\qquad\text{(8)}
 ```
 This defines $`H`$. The radial part is at least the identity,
 and on mean-free tangent coordinates the negative of the tangent part
@@ -260,7 +260,7 @@ derivative norm at $`z=0`$ and $`J`$ for an upper bound on the second
 derivative error throughout this region. They are summed over the
 following terms. The elementary inequality
 ```math
- 10^{15} L^6\le N^{1/100}                                    \tag{9}
+ 10^{15} L^6\le N^{1/100}\qquad\text{(9)}
 ```
 holds at $`L=10000`$ and thereafter by logarithmic differentiation.
 

@@ -155,7 +155,7 @@ $`z=(x,y)`$ of all groups tend to zero. We hold the mean phases $`\alpha`$
 free. In the normalized energy two distinct rings interact by
 ```math
  \frac1k\sum_{j=0}^{k-1}
- |r-r'\exp(i(\phi-\phi'+2\pi j)/k)|^{-1}.                  \tag{12}
+ |r-r'\exp(i(\phi-\phi'+2\pi j)/k)|^{-1}.\qquad\text{(12)}
 ```
 Take as background $`E_0(z)`$ all terms except the nonconstant angular
 Fourier harmonics of (12) **between distinct groups**. Its gradient
@@ -191,7 +191,7 @@ template the coefficient of $`\cos(n(\phi-\phi'))`$ in (12) is
 ```math
  C_n=\frac{2}{R_{\rm large}}e^{-nD}
        \sum_{j\ge0}a_j a_{j+nk}e^{-2jD/k},
- \qquad a_j=4^{-j}\binom{2j}{j}.                           \tag{13}
+ \qquad a_j=4^{-j}\binom{2j}{j}.\qquad\text{(13)}
 ```
 This follows by the two binomial expansions used in Section 4 of
 proof.md and discrete averaging. Uniformly for $`D\to\infty`$, $`D=O(k)`$,
@@ -238,7 +238,7 @@ single-edge changes is $`O(\sum_{e<e'} f_e f_{e'})`$ in $`C^2`$, by
 integrating mixed parameter derivatives (add one edge at a time and
 compare its increment with its increment from zero). At the template,
 summing the phases of the regular groups of sizes $`p,q`$ kills all
-harmonics except multiples of $`\ell=\operatorname{lcm}(p,q)`$, multiplying
+harmonics except multiples of $`\ell=\mathrm{lcm}(p,q)`$, multiplying
 those retained by $`pq`$.
 
 For all subsets the reduced energy is invariant under common phase
@@ -249,7 +249,7 @@ negating the $`y`$ displacements. These operations respect the internal
 equations, and uniqueness transports their solution. If the mean phases
 satisfy
 ```math
- 2\alpha_i=\beta\pmod{2\pi/p_i}\quad\text{for all groups }i,       \tag{14}
+ 2\alpha_i=\beta\pmod{2\pi/p_i}\quad\text{for all groups }i,\qquad\text{(14)}
 ```
 reflection acting by $`\phi\mapsto\beta-\phi`$ preserves the full ring
 configuration by the same uniqueness. This is a physical axis of

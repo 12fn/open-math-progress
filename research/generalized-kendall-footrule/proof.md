@@ -70,7 +70,7 @@ Taking $`q=m`$ and dividing numerator and denominator by $`m^2`$ shows $`K/F\to3
 The two prefixes in (12) select items in different orders. Cancel their intersection. An inversion $`i<j,\ s(i)>s(j)`$ contributes $`c_{ij}=a_i a_jD_{ij}`$ to $`b_i`$ and $`-c_{ij}`$ to $`b_j`$. Every pair in the same order contributes zero to both differences. Thus exactly
 ```math
  b_i=\sum_{j>i,\ s(j)<s(i)} c_{ij}
-       -\sum_{j<i,\ s(j)>s(i)} c_{ji}. \tag{A}
+       -\sum_{j<i,\ s(j)>s(i)} c_{ji}.\qquad\text{(A)}
 ```
 In particular $`R\le2K`$ for nonnegative effective weights by the triangle inequality for absolute values. This conclusion concerns a single direction.
 
@@ -89,7 +89,7 @@ The directed slot sum $`T`$ follows the worked diagram on slide 32 of the author
 
 Let $`h`$ be the length of a longest strictly decreasing subsequence of $`s(1),\ldots,s(n)`$. For any nonnegative pair costs in (A),
 ```math
- 2K\le (h-1)R. \tag{B}
+ 2K\le (h-1)R.\qquad\text{(B)}
 ```
 Indeed, let $`l_i`$ be the length of a longest decreasing subsequence starting at $`i`$, minus one. Each inversion $`i<j`$ has $`l_i\ge l_j+1`$ by prepending $`i`$. Equation (A) implies $`\sum_i b_i=0`$, whence
 ```math

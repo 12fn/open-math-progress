@@ -233,7 +233,7 @@ $$
 $$
 This uses $|m-Tc|\le |d|/10+1$. The final $P$ ranks have exact offsets. I use the actual dyadic interval to bound completions before the middle run, and the minimum-rank restriction of §10.3 within the exact parts. This is valid because all representations of the same $W$ at fixed $m$ give the same necessary equation. At the two transitions no positive jump length restriction is needed. Late positive increments still use the new midpoint.
 
-At an exact leaf, the phase change multiplies the high term by a power of 16. The low power of two, modulo 5, and odd gcd conditions follow directly. In particular $\gcd(Y,\operatorname{odd}(d))=\gcd(b',\operatorname{odd}(d))$ is necessary. I enclose $nU_*/U$ using the interval between zero and $b'$ for its rescaled offset, retain the most recent exact equation when available, and process choices in file order. This version does not use the submitted root exclusion or the submitted event banks.
+At an exact leaf, the phase change multiplies the high term by a power of 16. The low power of two, modulo 5, and odd gcd conditions follow directly. In particular $\gcd(Y,\mathrm{odd}(d))=\gcd(b',\mathrm{odd}(d))$ is necessary. I enclose $nU_*/U$ using the interval between zero and $b'$ for its rescaled offset, retain the most recent exact equation when available, and process choices in file order. This version does not use the submitted root exclusion or the submitted event banks.
 
 All 12,288 intersections became empty after allowing the listed cases. This required 54,623 of the 54,795 available choices in this ordering. Removing the formula at $(1,0)$ left three survivors at each valuation. See [powers.log](powers.log), [long.log](long.log) and [controls.log](controls.log).
 

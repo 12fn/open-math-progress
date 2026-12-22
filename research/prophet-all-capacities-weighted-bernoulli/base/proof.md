@@ -27,7 +27,7 @@ For $1.459\le c\le1.46$ set
 \]
 \[
  M(c)=4-3c+\max_{0\le x\le a,\ 2\le l\le3}
-              [A_c(x)+xB_c(l)] .                                      \tag{1}
+              [A_c(x)+xB_c(l)] .\qquad\text{(1)}
 \]
 Then $c_*$ is the unique zero of $M$ in this range. All terminating decimals used in inequalities are rationals.
 
@@ -38,7 +38,7 @@ We first give the hard instances. For the reverse inequality we prove that a wor
 For a suffix let $V_j$ be the optimum with $j$ slots, $V_0=0$, and $t_j=V_j-V_{j-1}$, for $1\le j\le3$. Prepending an independent value $W$ gives
 \[
  V'_j=V_j+\mathbb E(W-t_j)^+,\qquad
- t'_j=\mathbb E\min(t_{j-1},\max(t_j,W)),\quad t_0=+\infty .          \tag{2}
+ t'_j=\mathbb E\min(t_{j-1},\max(t_j,W)),\quad t_0=+\infty .\qquad\text{(2)}
 \]
 Indeed, conditioning on the first observation gives a choice between $V_j$ and $W+V_{j-1}$. This proves optimality by induction for all history-dependent policies, including randomized ones. The second formula follows by subtraction. Starting with zero marginals, the clamp formula proves inductively that they are nonnegative, nonincreasing in $j$, and each is nondecreasing as we prepend offers. The update of the vector of **values** is monotone in each continuation value, by the max formula.
 
@@ -63,7 +63,7 @@ Write $d_j(N)=\mathbb E(j-N)^+$ for an integer count, and $d=d_3$. Without the j
 \]
 Indeed all $j$ places earn at least $B$, the first $\min(j,X+Y)$ earn an additional $A-B$, and the first $\min(j,X)$ another $1-A$. The full prophet earns
 \[
- P=1+(1-1/J)P_3+P_2/J .                                                \tag{3}
+ P=1+(1-1/J)P_3+P_2/J .\qquad\text{(3)}
 \]
 The deterministic offers, random block and rare last offer in the two-choice construction are due to [Jiang, Ma and Zhang, Proposition 1 and Appendix B.7](https://arxiv.org/pdf/2107.02058#page=57). The two-block three-choice lead and its prices were in `scout/SHORTLIST.md` item 7.
 
@@ -76,7 +76,7 @@ $h_{k,i}=\binom{k}{i}(D_0-1)^{k-i}$ for $0\le i<3$, with $h_{k,3}=D_0^k-\sum_{i<
 
 **Limits.** For any $0\le x\le l<\infty$, take two blocks of length $N$ with probabilities $x/N,(l-x)/N$ respectively for $X,Y$, and $J=N$, with $N$ large. For a block of intensity $u$, probabilities at $i=0,1,2$ converge to $e^{-u}u^i/i!$ by the binomial formula, including the degenerate case $u=0$. Convolution gives the corresponding limits at $l$ for the sum. Hence $z\to Z(x)$, $vr\to xZ(l)$, $d(X)\to D(x)$ and $d(X+Y)\to D(l)$. Equation (3) gives
 \[
- \lim (P-cV)=4-3c+A_c(x)+xB_c(l).                                    \tag{4}
+ \lim (P-cV)=4-3c+A_c(x)+xB_c(l).\qquad\text{(4)}
 \]
 The rectangle in (1) lies inside $x\le l$ and the maximum is attained by compactness. Taking a maximizer at $c_*$ proves the claimed upper bound since $V\ge1$ and $P\ge V$. Deterministic offers may also be approximated by probabilities strictly below one, by continuity for each finite list.
 
@@ -112,7 +112,7 @@ Let $J_0$ count successes in the highest block, $q=\Pr(J_0\ge1)>0$, $u=\Pr(J_0\g
 Indeed the 1-block shifts the vector at each success as in §2. After this block the second marginal is $1-z$, and its gap to the third is the expression in parentheses. The next block multiplies the gap by $r$. Marginal 3 stays fixed in its own block. Price layers, including the sure bottom offers, give
 \[
  V=3-2z-t,\qquad
- P=3+(1-q)(1+u+w)-z\,d(J_0+X)-t\,d(J_0+X+Y).                       \tag{5}
+ P=3+(1-q)(1+u+w)-z\,d(J_0+X)-t\,d(J_0+X+Y).\qquad\text{(5)}
 \]
 Here the premium above 1 contributes $(1/q-1)\mathbb E\min(3,J_0)$.
 
@@ -131,11 +131,11 @@ This holds pointwise since adding $N\ge0$ can only shorten the difference of the
 \]
 In (5), write the two deficit terms using the averages of $z_i,t_i$. Replacing each unconditional deficit there by its suffix counterpart costs at most $\sum_i\lambda_i(z_i+t_i)\delta_i$ in the upper bound. The preceding inequality pays that cost from the difference between 1 and the jackpot premium. Thus
 \[
- P-cV\le\sum_i\lambda_i\{4-3c+z_i(2c-d(X_i))+t_i(c-d(X_i+Y))\}.        \tag{6}
+ P-cV\le\sum_i\lambda_i\{4-3c+z_i(2c-d(X_i))+t_i(c-d(X_i+Y))\}.\qquad\text{(6)}
 \]
 In particular we only have to prove, for arbitrary independent Bernoulli sums $X,Y$ (empty allowed), that
 \[
- T_c=z(2c-d(X))+vr(c-d(X+Y))\le3c-4,\qquad c=c_* ,                   \tag{7}
+ T_c=z(2c-d(X))+vr(c-d(X+Y))\le3c-4,\qquad c=c_* ,\qquad\text{(7)}
 \]
 where $z=\Pr(X=0),\ v=\Pr(X=1),\ r=\Pr(Y=0)$. We have $z,r>0$.
 
@@ -147,11 +147,11 @@ Write $x=-\log z,\ y=-\log r,\ l=x+y$. Splitting a single Bernoulli into two ind
 Replace each original trial with failure probability $e^{-u}$ by $m$ such trials with failure probability $e^{-u/m}$ using successive splits. The count from that trial has limiting probabilities $e^{-u}u^i/i!$ for $i=0,1,2$ as in §2, since $m(1-e^{-u/m})\to u$. Convolving the finitely many blocks gives the Poisson probabilities with parameter the sum of the $u$'s at those indices. Applying this argument to $X$ and to the combined count gives
 \[
  v\ge xz,\qquad d(X)\ge D(x)+v-xz=zC(x)+v,\quad
- C(x)=3+x+x^2/2,\qquad d(X+Y)\ge D(l).                               \tag{8}
+ C(x)=3+x+x^2/2,\qquad d(X+Y)\ge D(l).\qquad\text{(8)}
 \]
 Splitting only $Y$ and conditioning on its limiting count gives the additional inequality
 \[
- d(X+Y)\ge r\left[d(X)+y(2z+v)+\tfrac12y^2 z\right].                 \tag{9}
+ d(X+Y)\ge r\left[d(X)+y(2z+v)+\tfrac12y^2 z\right].\qquad\text{(9)}
 \]
 For example the coefficient of $yr$ is the deficit with two slots after $X$. The coarser estimate $d(X)\ge3z+2v$ follows from its definition.
 

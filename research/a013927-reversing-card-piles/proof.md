@@ -11,7 +11,7 @@ A pile is an unordered pair with repetitions. A move exchanges one card from eac
 
 Here is a version of Winkler's lower bound for even \(n\), using a correction to the potential of [Strehler, Definition 1 and Theorem 3](https://arxiv.org/pdf/2612.11309v1#page=2). It applies to every choice of the exchanged cards.
 
-Write \(s(u,v)=\operatorname{sgn}(u-v)\). Set \(H_i(u,v)=0\) for \(u\ne v\). For a homogeneous pile put \(H_i(u,u)=1\) if \(u\ne i\), and \(H_i(i,i)=-1\). Define
+Write \(s(u,v)=\mathrm{sgn}(u-v)\). Set \(H_i(u,v)=0\) for \(u\ne v\). For a homogeneous pile put \(H_i(u,u)=1\) if \(u\ne i\), and \(H_i(i,i)=-1\). Define
 \[
 F(B)=\sum_{i<j}\sum_{u\in B_i,\ v\in B_j}s(u,v)
       +\sum_i H_i(B_i),

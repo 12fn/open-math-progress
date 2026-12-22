@@ -52,7 +52,7 @@ The smooth dependence on $b$ follows from the same implicit function theorem. Th
 
 Write $y=T-h$, $w=a y'$, with
 ```math
-y'=w/a,\qquad w'=B y-\sigma b_\sigma,\qquad \sigma=\operatorname{sign}y.
+y'=w/a,\qquad w'=B y-\sigma b_\sigma,\qquad \sigma=\mathrm{sign}\,y.
 ```
 On the whole land interval (containing $0$) and slightly beyond assume smooth coefficients in position and the forcing parameter $Q$ near $`Q_*`$, with $a,b_+,b_->0$ and $B\ge0$. For this model $b_+=0.7QS-203+B$ and $b_-=203-B-0.4QS$, strictly positive near the stated parameters. Let $E$ solve $(aE')'=BE$ with data $E(0)=1,E'(0)=0$, so $E\ge1$ by integration up to any first zero. Set
 ```math
@@ -118,14 +118,14 @@ z'=z+k+O(k^2),\qquad k'=k+O(k^2).
 
 A pair of turn steps has the more accurate form
 ```math
-z'=z+2k+O(k^3),\qquad k'=k+O(k^4). \tag{1}
+z'=z+2k+O(k^3),\qquad k'=k+O(k^4).\qquad\text{(1)}
 ```
 To see this, conjugate by the turn-to-next-zero map just derived, which is a local diffeomorphism up to and through $k=0$. The two-zero map already gives $z'=z+2k+O(k^2)$, $k'=k+O(k^3)$ in turn coordinates too. In the second component this uses that the conjugacy has second component $k+C(z)k^2+O(k^3)$, with $z$ changing by $O(k)$. If the indicated quadratic and cubic coefficients in the turn pair are $A(z),B_1(z)$ respectively, its inverse has coefficients $-A,-B_1$ after replacing the linear displacement by $-2k$. But this inverse is exactly conjugation of the pair by $(z,k)\mapsto(z,-k)$, by traversing the same two arcs backwards from rest. That conjugation gives coefficients $A,B_1$, proving both vanish. Moreover the individual step has $k'=k+O(k^3)$. If its quadratic coefficients for the two departure signs are $a_+,a_-$, their sum vanishes by (1). The inverse of a step from $+$ is a step from $-$ conjugated by the same sign flip of $k$, so $-a_+=-a_-$ and both vanish. All expansions are for smooth maps with the parameter $Q$ included.
 
 For $k=K/N$ in a compact positive rescaled range, $j\le N$ turn steps therefore give
 ```math
 z_j=z_0+j k+O(N^{-2}),\qquad
-k_j=k+O(N^{-3}). \tag{2}
+k_j=k+O(N^{-3}).\qquad\text{(2)}
 ```
 These errors hold in $C^1$ with respect to $(z_0,K,Q)$ on ranges where the leading path stays in the extended interval. Indeed in $(z,K)$ a pair differs from $(z+2K/N,K)$ by $O(N^{-3})$ with first derivatives. Including $Q$ as a constant coordinate the derivative norm is at most $1+C/N$. Derivatives of all iterates are uniformly bounded by the product estimate. Summing the errors transported by the bounded powers of the linear shear gives $O(N^{-2})$ in value and first derivative. One extra step has $O(N^{-2})$ position and $O(N^{-2})$ rescaled speed errors. These estimates first apply up to any exit from a slightly larger compact range and then exclude that exit for paths with a fixed buffer. For actual solutions the energy bounds already provide the compact ranges, and the same value estimates apply.
 
@@ -146,7 +146,7 @@ Let $\sigma_L$ be the first land sign and $\sigma_R=(-1)^N\sigma_L$. Extend the 
 z_{\rm end}&=z_j+\theta_\sigma s k_j+O(k_j^2),\\
 y_{\rm end}&=\sigma M_\sigma (1-s^2)k_j^2+O(k_j^3),\\
 w_{\rm end}&=-\sigma d s k_j+O(k_j^2).
-\end{aligned} \tag{3}
+\end{aligned}\qquad\text{(3)}
 ```
 Indeed the zero locations have the opposite leading displacements from the turn. Taylor expansion about rest with acceleration $-\sigma F_\sigma$ gives these formulas, using $w=(u_t+aE'y)/E$. Coefficients can be evaluated at the turn or at the end at this order. The expansions are smooth with uniform derivatives on any fixed bounded $s$ range, using the same forced arc analytically or smoothly extended beyond its zeros. The physical range is $`-1<s<1`$. The exact turn can differ from $s=0$ by $O(k_j)$.
 
@@ -159,13 +159,13 @@ by (2). Thus there is exactly one solution near $(Z_L,\Lambda)$, differing by $O
 Now use $`\lambda=N(Q-Q_*)`$ and $`\mu_i=N(q_i-Q_*)`$. Initially take these in any fixed bounded ranges with $b_i-c=O(1/N)$, including the centered case. Match $w_L=-\Phi(y_L,Q,b_L)$ and $w_R=\Phi(y_R,Q,b_R)$. Multiply by $N$ and use (2) and (3). The equations have the form
 ```math
 s_L=\sigma_L(\lambda-\mu_L)/R+O_{C^1}(N^{-1}),\qquad
-s_R=-\sigma_R(\lambda-\mu_R)/R+O_{C^1}(N^{-1}). \tag{4}
+s_R=-\sigma_R(\lambda-\mu_R)/R+O_{C^1}(N^{-1}).\qquad\text{(4)}
 ```
 The errors here are functions of $s_L,s_R,\lambda$ and the bounded rescaled coast offsets $N(b_i-c)$, with the stated derivatives by Taylor expansion of $\Phi$. In particular $`N\Phi(0,Q,b_i)=P_*(\lambda-\mu_i)+O_{C^1}(N^{-1})`$ and the $y$ correction is $O_{C^1}(1/N)$. The same contraction argument on a fixed ball about the leading pair solves (4) uniquely, with the stated errors also after substitution. Use an extended arc range large enough to include those balls. All physical pairs lie there for large $N$.
 
 Both coordinates are strictly monotone in $\lambda$, with the signs of their leading slopes. Their simultaneous physical range is the intersection of two open intervals with respective endpoints
 ```math
-\mu_i-R+O(1/N),\qquad \mu_i+R+O(1/N). \tag{5}
+\mu_i-R+O(1/N),\qquad \mu_i+R+O(1/N).\qquad\text{(5)}
 ```
 Indeed one may choose a fixed $\lambda$ range containing the a priori bound and all those endpoints with a margin. Conversely every physical pair gives a true solution with the prescribed $N$ and signs by concatenation of the arcs and the unique oceans. This proves the interval and count claims for the centered case. Reflection fixes each even-$`N`$ type, so uniqueness gives evenness. For odd $N$ reflection swaps the two types and their intervals coincide.
 

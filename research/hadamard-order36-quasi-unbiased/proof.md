@@ -207,7 +207,7 @@ theory. Count pairs of a word and a $j$-set of coordinates where it
 vanishes. For $0\le j\le8$,
 $$
  \sum_w A_w {36-w\choose j}
- =3^{18-j}\sum_{w\le j} A_w {36-w\choose j-w}.                 \tag{1}
+ =3^{18-j}\sum_{w\le j} A_w {36-w\choose j-w}.\qquad\text{(1)}
 $$
 Indeed for a fixed set $J$ of $j$ positions let the projection of
 $C$ onto $J$ have rank $r$. The kernel has size $3^{18-r}$.
@@ -230,7 +230,7 @@ $\sum_{j=0}^8 c_j 3^{8-j}{36\choose j}=1053$ and
 $9\cdot468-3\cdot90\cdot30+9{30\choose2}=27$.
 Using $A_0=1$ gives
 $$
- A_{36}=888+18A_6-A_9.                                        \tag{2}
+ A_{36}=888+18A_6-A_9.\qquad\text{(2)}
 $$
 [check_moments.py](check_moments.py) checks the combined coefficients
 directly on every possible weight using [moments.txt](moments.txt).

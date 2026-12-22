@@ -27,19 +27,19 @@ Write \(B(f)\) for its eventual success probability. Global optimality means opt
    \[
       b<r,\qquad (1+\alpha)w(2w-1)>q^2 d,\qquad
       0<\alpha<r<1,\quad 1/2<w<1/(1+r).
-      \tag{F}
+\qquad\text{(F)}
    \]
    It also fails on the whole fair face \(w=1/(1+r)\) with \(0<\alpha<r^2+r-1\).
 2. For every \(0<a<1\) there is an explicit \(\epsilon(a)>0\) such that whenever \(\alpha\ge a\) and \(w\le 1/2+\epsilon(a)\), the exact global optimality criterion is
    \[
        b\ge r\quad\text{or}\quad [b<r\text{ and } B(d)\ge K(w)].
-       \tag{T}
+\qquad\text{(T)}
    \]
    For fixed \(0<\alpha<1\) and all \(r<1\) sufficiently close to one, there is a unique threshold \(w_c\) strictly between \(1/2\) and \(1/(1+r)\). Bold is optimal up to and including \(w_c\) and fails above it within the conjectured range. In fact
    \[
       w_c-1/2\sim \tfrac14 B_{1/2}(d),\qquad
       w_c-1/2=\Theta_\alpha\!\left((1-r)^{\log(1/2)/\log((1+\alpha)/2)}\right).
-      \tag{R}
+\qquad\text{(R)}
    \]
    The subscript specifies the win probability at the same \(r,\alpha\).
 3. At every fixed \(0<r<1\), bold is optimal simultaneously for all the stated \(w\) when \(\alpha<r\) is sufficiently close to \(r\). Explicit sufficient inequalities are given below.
@@ -63,7 +63,7 @@ By conditioning on the first bold play we have \(B(0)=0\), \(B(x)=1\) for \(x\ge
 \[
  B(bz)=wB(z)\quad(0\le z\le1),\qquad
  B(b+rbz)=w+qB(z)\quad(0\le z<t).
- \tag{1}
+\qquad\text{(1)}
 \]
 The formulas agree at \(b\). The probability of hitting by time \(n\) is increasing in fortune in the weak sense, by induction from the goal indicator using the two branches and their common value at \(b\). Taking increasing limits gives monotonicity of \(B\). Each live step in (1) leaves at most one undecided branch of weight at most \(w\), so truncation after \(n\) steps has uncertainty at most \(w^n\).
 
@@ -72,18 +72,18 @@ For any strategy the success probability is bounded by the initial fortune. Inde
 After absorption keep the fortune fixed. Iterating the expectation bound and using the fact that a hit by time \(n\) implies fortune at least one then, followed by passage to the increasing limit, gives in particular
 \[
              B(z)\le z/(1+\alpha)\qquad(0\le z<1).
-             \tag{2}
+\qquad\text{(2)}
 \]
 
 For prescribed children \(0\le y\le x\) the parent and stake are
 \[
              f=b(x+r y),\qquad s=b(x-y).
-             \tag{3}
+\qquad\text{(3)}
 \]
 These are feasible if \(f<1\). Optimality is equivalent to
 \[
            wB(x)+qB(y)\le B(f)
-           \tag{4}
+\qquad\text{(4)}
 \]
 for all such pairs. A strict reversal is a one-play improvement. Conversely (4) bounds conditional expected next \(B\) by current \(B\), even for history-dependent or randomized bets. Iteration bounds all finite hit probabilities, hence eventual success. If \(x\ge1\), the bold bet already hits on a win and retains at least as much on a loss. Thus only \(x<1\) needs testing.
 
@@ -93,21 +93,21 @@ The key pair has \(x=b+rb u\), \(y=b v\), with \(0\le u<t,\ 0\le v<1\). Write \(
  B(u)+B(v)-B(S),& S<t,\\
  B(u)+B(v)-1-B(S-t),& S\ge t.
  \end{cases}
- \tag{5}
+\qquad\text{(5)}
 \]
 Indeed \(f=b(b+rbS)\), and in the second line \(f=b+rb\,b(S-t)\) with \(0\le S-t<1\) and \(b(S-t)<t\), as \(f<1\). At equality \(S=t\) the parent is exactly \(b\).
 
 It follows that optimality forces superadditivity
 \[
  B(u)+B(v)\le B(u+v)\quad(u,v\ge0,\ u+v<1).
- \tag{6}
+\qquad\text{(6)}
 \]
 For a violation, multiply both arguments by \(b^n\) until their sum is below \(t\). The defect is multiplied by \(w^n>0\) by (1), and (5) supplies the bet.
 
 Taking summands \(b,rbz\) in (6) gives \(wB(rz)\le qB(z)\) for \(0\le z<t\). Again scaling \(z\) by powers of \(b\) shows necessity for **all** \(0\le z<1\). When \(b<r\), take \(z=b/r=b+rb d<1\), so \(0<d<t\). Necessity becomes
 \[
                w^2\le q(w+qB(d)),\quad\text{i.e.}\quad B(d)\ge K(w).
-               \tag{7}
+\qquad\text{(7)}
 \]
 This proves part 1 using (2) and the identity \(K(1/(1+r))=d\). The proof is constructive. For strict failure of (7), first shrink \(z=b/r\) to \(z'=b^m z<t\), then shrink the two summands \(b,rbz'\) together as above and apply (3), (5). These geometric choices terminate for every allowed triple. No continuity in the parameters of \(B\) is needed for (F).
 
@@ -140,7 +140,7 @@ Suppose now (T) holds. For the first sufficient regime assume
 \[
  w/(1+\alpha)\le q,\qquad
  B(Y)-B(X)\ge 2(w-q)\quad(0\le X\le Y\le1,\ Y-X\ge\alpha).
- \tag{8}
+\qquad\text{(8)}
 \]
 
 **Dilation.** For \(z<b\) the defect is at most \(wC\) by scaling. If \(z\ge b>rz\), it is nonpositive by \(B(z)\ge w\), \(B(rz)=wB(rz/b)\le w/(1+\alpha)\). Otherwise write \(z=b+rb u,\ rz=b+rb v\). This requires \(r>b\), and \(u=d+v/r<t\). Then
@@ -152,7 +152,7 @@ Suppose now (T) holds. For the first sufficient regime assume
 By (7) the first two terms sum to at most zero. Hence \(C\le\max(wC,qC+q^2 A)\) and
 \[
                    C\le(q^2/w) A.
-                   \tag{9}
+\qquad\text{(9)}
 \]
 
 **Overflow.** We prove \(D\le qA\). Write \(h=x+y-1\ge0\) and take \(x\ge y\).
@@ -185,7 +185,7 @@ since \(X+Y-1=rz\). Thus \(A\le\max(wA,qA+C)\). By (9),
 \[
  t\le b^k,\qquad 1/(2b)\le b^k,\qquad
  M+w^k\le1,\quad M=w+qw^k.
- \tag{10}
+\qquad\text{(10)}
 \]
 Also require either \(w M\le q\) or both \(r\le b^k\) and \(w^{k+1}\le q\).
 

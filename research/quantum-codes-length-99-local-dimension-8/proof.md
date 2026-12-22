@@ -64,7 +64,7 @@ Indeed, trace is invariant under squaring and $z^{128}=z$. The trace pairing is 
 \[
   \sum_{x\in D}a_x x^e=0\quad(0\le e\le18),\qquad
   \sum_{x\in D}b_x x^e=0\quad(0\le e\le30).
-  \tag{1}
+\qquad\text{(1)}
 \]
 Here $0^0=1$. These finite statements are verified by [Certificate.lean](lean/Certificate.lean), with arithmetic justified in [Field128.lean](lean/Field128.lean). They also have the following short independent verification algorithm. Multiply by binary polynomial convolution, clearing each term $T^j$ for $j\ge7$ in descending order by adding $T^{j-7}(T^7+T+1)$. Expand the triples as above and check distinctness. At each triple test $B_x(v,T^i)$ for $0\le i<7$ and all 128 inputs $v$. Exactly the first two inputs give seven zero bits. Accumulate the two arrays in (1) by XOR, starting each site's power at one and multiplying it by $x$ after each use. All 50 entries are zero. This is implemented in [check.py](check.py). [binary.py](binary.py) independently uses exponent arithmetic and $L_x$.
 
@@ -75,7 +75,7 @@ Consequently the quotient $W_x=K/\mathbb F_2$ by the additive subspace $\{0,1\}$
 For each row of the theorem use the evaluations modulo $\mathbb F_2$ of
 \[
  f(X)=\sum_{j=0}^{r-1} c_j X^j + c_r X^r,
- \qquad c_r\in\operatorname{span}_{\mathbb F_2}\{T^i:0\le i<t\}.
+ \qquad c_r\in\mathrm{span}_{\mathbb F_2}\{T^i:0\le i<t\}.
 \]
 All lower coefficients are free in $K$ except that the constant is represented with low bit zero. The empty span is zero. Normalizing the constant does not affect any quotient label. These are prefixes of one binary basis ordered by degree then increasing bit, omitting the constant 1.
 
@@ -111,8 +111,8 @@ We give the argument to make optimality independent of the website. This is a sp
 
 Suppose a subspace of dimension $N=8^k$ detects all operators of weight at most $d$. Put $n=99$, let $P$ be its projector, and let $\rho=P/N$. For any set $S$ write $\rho_S$ for the reduced state and define
 \[
- H(S)=8^{|S|}\operatorname{Tr}(\rho_S^2)
- =\sum_{\operatorname{supp} E\subseteq S}|\operatorname{Tr}(\rho E)|^2.
+ H(S)=8^{|S|}\mathrm{Tr}(\rho_S^2)
+ =\sum_{\mathrm{supp}\, E\subseteq S}|\mathrm{Tr}(\rho E)|^2.
 \]
 The sum takes one Hermitian Pauli per label on the grouped qubits, including the identity. The equality is Parseval in the orthogonal Pauli basis on $S$, each element having squared Hilbert–Schmidt norm $8^{|S|}$. Let $u_i$ be the average over $i$-sets $T$ of the sum of these squared expectations on **exact** support $T$. Thus $u_i\ge0$ and $u_0=1$. Averaging $H(S)$ over $s$-sets gives
 \[
@@ -122,11 +122,11 @@ Indeed every $s$-set contains $\binom{s}{i}$ subsets of size $i$, and each such 
 
 Purify $\rho$ by $N^{-1/2}\sum_{a=1}^N |a\rangle_R|\psi_a\rangle$ with an orthonormal code basis. For $|S|\le d$, matrix elements of each operator on $S$ between $\psi_b$ and $\psi_a$ are a scalar times $\delta_{ab}$ by detectability. Tracing the basis outer products over $S^c$ therefore gives zero off the diagonal and $\rho_S$ on the diagonal. Hence $\rho_{RS}=I_R/N\otimes\rho_S$. Complementary marginals of a pure state have identical nonzero spectra by the Schmidt decomposition. Thus
 \[
- \operatorname{Tr}(\rho_{S^c}^2)=\operatorname{Tr}(\rho_S^2)/N.
+ \mathrm{Tr}(\rho_{S^c}^2)=\mathrm{Tr}(\rho_S^2)/N.
 \]
 Averaging at $|S|=d-j$ for $j=0,1,2$ gives the three necessary identities
 \[
-  8^{k+2d}F(99-d+j)=8^{99}64^j F(d-j).                 \tag{2}
+  8^{k+2d}F(99-d+j)=8^{99}64^j F(d-j).\qquad\text{(2)}
 \]
 
 Set $h=99-d$. In every row $k+2d\ge99$ and $91\le h\le95$. The first identity implies $F(h)\le F(d)$. Yet $h>d$ and $\binom hi>\binom di$ for $1\le i\le h$. Nonnegativity forces $u_i=0$ throughout that range. Hence $F(s)=1$ for $s\le h$ and (2) requires $k+2d=99$. This already excludes the first two cases. In the equality case the remaining two identities give

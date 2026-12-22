@@ -38,7 +38,7 @@ is analytic with positive derivative and its image contains $I$ in
 its interior. For **every** $q=4n\ge396$ there is an integer $p$
 with
 $$
- \gcd(p,q)=1,\qquad p/q\in I,\qquad qY(p/q)\notin\mathbb Z.       \tag{A}
+ \gcd(p,q)=1,\qquad p/q\in I,\qquad qY(p/q)\notin\mathbb Z.\qquad\text{(A)}
 $$
 For any positive $q=4n$ and any $p$ satisfying (A), let $h_*$ be the unique
 height in $L$ with $\xi(h_*)=p/q$. There are two distinct real
@@ -113,7 +113,7 @@ quotient flow, by a common phase rotation depending on time. Direct
 differentiation gives, with $D_0=\Gamma+3r^2-3x^2-2\ell$,
 $$
  a'=v,\quad b'=c-2irb,\quad
- v'=-D_0 a+6rx b,\quad c'=-D_0 b+6rx a-2ir c .                 \tag{1}
+ v'=-D_0 a+6rx b,\quad c'=-D_0 b+6rx a-2ir c .\qquad\text{(1)}
 $$
 The lifts of $R_1$ and $Z$ are respectively
 $(u,w)\mapsto(\bar u,-\bar w)$ and
@@ -133,7 +133,7 @@ turns. For $A=\sqrt h\cos\phi$ on this arc,
 $$
  \phi' = D(\phi)=\sqrt{2/h+h^2(\cos^2\phi+\cos^4\phi)},\qquad
  T(h)=\int_0^\pi 2h\cos^2\phi\,d\phi/D(\phi).
-                                                               \tag{2}
+\qquad\text{(2)}
 $$
 These expressions follow by factoring $V^2$ and extend to the turns.
 
@@ -148,7 +148,7 @@ Work at fixed $g(h)$ with two local sections in the quotient.
   real and set $\Re a=0$. The section derivative is $-\sqrt2$.
   Solve for $\Im a,v$ with diagonal derivatives $\sqrt2,-\sqrt2$
   and cross derivatives zero there. In particular
-  $$ a=i\eta,\qquad \eta=\Im(\bar b c)/v .                    \tag{3} $$
+  $$ a=i\eta,\qquad \eta=\Im(\bar b c)/v .\qquad\text{(3)} $$
 
 Phase adjustment differentiates to a purely imaginary change on the
 real vertical variables and leaves the stated real derivatives unchanged.
@@ -157,7 +157,7 @@ complex coordinate divided by its modulus to choose the phase.
 The analytic implicit function theorem gives coordinates
 $X=(\Re b,\Im b,\Re c,\Im c)$ on each section. The solved variables have
 zero first variation in $X$ by $Z$ symmetry. On both sections $Z=-I$.
-With $R=\operatorname{diag}(1,-1,-1,1)$, $R_1$ acts by $R$ at $P$
+With $R=\mathrm{diag}(1,-1,-1,1)$, $R_1$ acts by $R$ at $P$
 and $-R$ at $C$ (an extra phase $-1$ restores the sign of $v$).
 $R_3$ acts by the opposite matrix in each case.
 
@@ -186,7 +186,7 @@ Along the vertical orbit in (1), the transverse variations
 $(B,W)=(\delta b,\delta c)$ satisfy a closed system given by
 $$
  B'=W-2i A^2 B,\qquad
- W'=-(g+3A^4)B+12 A^4\Re B-2i A^2 W .                       \tag{4}
+ W'=-(g+3A^4)B+12 A^4\Re B-2i A^2 W .\qquad\text{(4)}
 $$
 Corrections to event time and phase have no transverse effect at first
 order since the vertical transverse variables vanish identically.
@@ -196,7 +196,7 @@ passage. By time reversal the next passage is the inverse of the
 first conjugated by the two section actions. Its derivative is
 $R F^{-1}(-R)=-R F^{-1}R$. Put
 $$
- G=R F^{-1}R,\qquad M=-GF,\qquad N=-FG=F M F^{-1}.             \tag{5}
+ G=R F^{-1}R,\qquad M=-GF,\qquad N=-FG=F M F^{-1}.\qquad\text{(5)}
 $$
 Thus $M,N$ are the first return derivatives at $P,C$ respectively.
 Equivalently, $G$ is the transfer along the upward segment starting
@@ -250,7 +250,7 @@ Let $E$ be either symmetry space, $\Pi_E$ projection along the other,
 and $D_E=S_U|_E$. For all integers $m\ge0$,
 $$
  \Pi_E U^m|_E=T_m(D_E),\qquad T_m(\cos\theta)=\cos(m\theta).
-                                                               \tag{6}
+\qquad\text{(6)}
 $$
 Indeed $R U^m R=U^{-m}$, so the left side is the restriction of
 $(U^m+U^{-m})/2$ to $E$. These averages start with $I,S_U$ and
@@ -268,7 +268,7 @@ $$
  .68&<\sigma<.74, &.90&<\tau<.92,\\
  -2.6&<\sigma_h<-2.2,&-.38&<\tau_h<-.35,\\
  \sigma(.4145)&>.731,&\sigma(.4355)&<.683 .
- \end{aligned}                                                 \tag{7}
+ \end{aligned}\qquad\text{(7)}
 $$
 These indices are analytic by the quadratic formula with positive
 discriminant, and $\xi_h=-\sigma_h/(2\pi\sqrt{1-\sigma^2})>0$.
@@ -279,11 +279,11 @@ Thus every $\xi\in I$ occurs exactly once in $L$, in its interior.
 Analytic inversion defines $Y$ on a neighborhood of $\xi(L)$.
 The additional certified estimates are
 $$
- .239<Y'<.279,\qquad -3.6<Y''<-2.8,                             \tag{8}
+ .239<Y'<.279,\qquad -3.6<Y''<-2.8,\qquad\text{(8)}
 $$
 and
 $$
- .06904<Y(1/8)<.06905,\qquad .258<Y'(1/8)<.259 .                \tag{9}
+ .06904<Y(1/8)<.06905,\qquad .258<Y'(1/8)<.259 .\qquad\text{(9)}
 $$
 
 For each block with ordered indices $(i,j)$ the following table holds
@@ -376,8 +376,8 @@ assumes irrationality of the second rotation number.
 
 Fix (A) with $q=4n$. For either choice of section let $\mathcal P_h$
 be its analytic first return, $U$ its derivative at zero and $R_s$
-the section action of $R_1$. Take $E=\operatorname{Fix}R_s$ and
-$E'=\operatorname{Fix}(ZR_s)$. Thus $E=E_+$ at $P$ and $E=E_-$
+the section action of $R_1$. Take $E=\mathrm{Fix}\,R_s$ and
+$E'=\mathrm{Fix}(ZR_s)$. Thus $E=E_+$ at $P$ and $E=E_-$
 at $C$. Shooting from $R_1$ to $R_3$ means solving
 $$
  f_h(X)=\Pi_E\mathcal P_h^n(X)=0,\qquad X\in E .
@@ -430,7 +430,7 @@ conditions give $R_sX=X$ and $R_sY_s=ZY_s$. Since $Z$ commutes with
 $\mathcal P$ and squares to the identity,
 $$
  Z\mathcal P^{2n}X=\mathcal P^n R_s\mathcal P^n X=X,
- \qquad \mathcal P^{2n}X=ZX,\qquad \mathcal P^q X=X.             \tag{10}
+ \qquad \mathcal P^{2n}X=ZX,\qquad \mathcal P^q X=X.\qquad\text{(10)}
 $$
 The half shift is the point at amplitude $-e$. Reflection at $Y_s$
 makes the first and second $n$-return arcs equal in duration, and $Z$
@@ -588,7 +588,7 @@ in the extended data and parameter with rational coefficients.
 For a step of length $\Delta=1/64$, let $X_0$ be the incoming box.
 For the extended field $f$, the code enlarges a trial box $B_0$ until
 $$
- X_0+[0,\Delta]f(B_0)\subset\operatorname{int} B_0.
+ X_0+[0,\Delta]f(B_0)\subset\mathrm{int}\, B_0.
 $$
 Failure aborts. The integral equation rules out a first exit, and
 boundedness allows continuation throughout the step. For any
@@ -747,7 +747,7 @@ $\sup|f^{(16)}|/(16-k)!$, since the polynomial $P$ drops out.
 At a zero the error is already zero. As $|L|=.021$ we obtain
 $$
  |f^{(k)}-P^{(k)}|\le
- 3000\,5^{16}\frac{16!}{(16-k)!}(.021)^{16-k}.                  \tag{11}
+ 3000\,5^{16}\frac{16!}{(16-k)!}(.021)^{16-k}.\qquad\text{(11)}
 $$
 This argument bounds the derivatives directly, without differentiating
 a pointwise remainder with an unknown intermediate argument.

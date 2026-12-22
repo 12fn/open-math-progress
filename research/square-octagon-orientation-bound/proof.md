@@ -52,7 +52,7 @@ since both extremes $0$ and the full face length would be directed cycles.
 
 Consider the square at $(x+1,y)$ and the octagons at $(x,y)$ and $(x+1,y)$ when both exist. They meet at the north port of the square. The octagons share the vertical link there, and each shares one of the two square edges incident there. These are all three shared edges. Each contributes once to the sum of the three records, whichever way it points. The other $4+8+8-2\cdot3=14$ edges form the outer boundary, traversed consistently. Indeed, removing the two sides incident at the common port from each face leaves three paths connecting the three neighbors of that port in a ring. The boundary cannot be directed in either sense. Hence
 ```math
-3<S_{x+1,y}+O_{x,y}+O_{x+1,y}<17. \tag{1}
+3<S_{x+1,y}+O_{x,y}+O_{x+1,y}<17.\qquad\text{(1)}
 ```
 Equivalently, the two triples $(1,1,1)$ and $(3,7,7)$ are excluded from the box of $3\cdot7^2$ potential records. This gives **at most** 145 triples. No sufficiency assertion about local constraints is needed.
 

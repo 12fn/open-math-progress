@@ -12,14 +12,14 @@ f_i=\#\{K<j\le H:a_j=i\}/N.
 ```
 There is an explicit period of length $`N`$ to append forever such that the resulting word has normalized load on each machine $`i`$ at most
 ```math
-r+\frac{m}{K+1}+ f_i\frac{m(K+m-1)}{H+m-1}. \tag{1}
+r+\frac{m}{K+1}+ f_i\frac{m(K+m-1)}{H+m-1}.\qquad\text{(1)}
 ```
 In particular
 ```math
 0\le R_m-R_{m,H}
 \le \frac{m}{K+1}+\min\left\{\frac{m(K+m-1)}{H+m-1},
 \frac{R_{m,H}(K+m-1)}{H-K}\right\}
-\le \frac{m}{K+1}+\frac{m(K+m)}{H-K+m}. \tag{2}
+\le \frac{m}{K+1}+\frac{m(K+m)}{H-K+m}.\qquad\text{(2)}
 ```
 The finite optimum, word and period are all computable exactly. The second entry of the minimum allows $`H=O(m/\epsilon^2)`$ for error $`0<\epsilon\le1`$. Section 6 gives a different finite optimization requiring only $`O(m/\epsilon)`$ explicit ranks.
 
@@ -43,7 +43,7 @@ P+(H-1)d=m-md .
 Some bin thus has space at least $`d`$. This proves true offline packability, including when $`\ell=0`$ or $`\ell=K`$. The sorted test dominates the original first $`K`$ coordinates, so
 ```math
 A_i+N f_i d\le r,\qquad
-A_i+ f_i D\le r+f_i(K+m-1)d. \tag{3}
+A_i+ f_i D\le r+f_i(K+m-1)d.\qquad\text{(3)}
 ```
 This proof avoids any assumption that the new jobs are smaller than the old ones. A test that simply appends small jobs without checking the order could change which machine receives each size.
 

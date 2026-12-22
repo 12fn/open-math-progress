@@ -136,7 +136,7 @@ For a proposed bit $`b(w)`$ on each valid word, check
 
 ```math
 b(w)=[w=I_n]\ \lor\ \bigvee_{w\to v} b(v).
-\tag{1}
+\qquad\text{(1)}
 ```
 
 Any actual path to the identity forces its starting bit to be one by

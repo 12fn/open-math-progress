@@ -10,7 +10,7 @@ Let \(P\) assign an arbitrary cyclic order of the other vertices to each vertex 
 
 **Theorem.** For every such system with \(n\ge 4\),
 \[
- 8050n (Z(n)-C) \le (22107n-32970)U. \tag{1}
+ 8050n (Z(n)-C) \le (22107n-32970)U.\qquad\text{(1)}
 \]
 In particular \(C+(22107/8050)U\ge Z(n)\) for all orders, including the trivial smaller orders.
 
@@ -61,11 +61,11 @@ Thus direct support counting charges every odd four-set three times. We will rep
 
 Write \(O(Q)\) for the indicator that \(Q\) is odd. For each unordered triple \(T\) choose a bit \(t_T\) such that
 \[
- \sum_{T\subset Q,\ |T|=3}t_T\equiv O(Q)\pmod 2. \tag{2}
+ \sum_{T\subset Q,\ |T|=3}t_T\equiv O(Q)\pmod 2.\qquad\text{(2)}
 \]
 For every edge \(ab\) of \(T=abc\) take \(w_{ab,c}=0\) if \(t_T=0\), and otherwise choose any sign \(w_{ab,c}\in\{-1,1\}\), subject only to \(w_{ba,c}=-w_{ab,c}\). Define
 \[
- L'(ab,cd)=L(ab,cd)+2(w_{ab,c}-w_{ab,d}-w_{cd,a}+w_{cd,b}). \tag{3}
+ L'(ab,cd)=L(ab,cd)+2(w_{ab,c}-w_{ab,d}-w_{cd,a}+w_{cd,b}).\qquad\text{(3)}
 \]
 Then \(L'/4\) is integral by (2) and the table. Its parity is independent of edge directions and order.
 
@@ -115,13 +115,13 @@ Every rule is skew in \(a,b\). The deterministic entries are chosen to cancel th
 
 For a four-set \(Q\), let \(W_r(Q)\) be the expected number of odd integers \(L'/4\) among its pairings under this mixture. Put \(C_Q=1\) if \(Q\) is crossing and 0 otherwise. The lemma gives
 \[
- n(Z(n)-C)\le\sum_r\sum_Q (W_r(Q)-C_Q). \tag{4}
+ n(Z(n)-C)\le\sum_r\sum_Q (W_r(Q)-C_Q).\qquad\text{(4)}
 \]
 We first account for \(r\in Q\). If \(Q\) is even, no correction occurs. If it is odd, across its four possible roots there are 12 coordinates. Write each pairing with the root last. The minority vertex belongs to the first pair six times, is the third vertex three times and is the root three times. A deterministic entry gives zero, while a random one gives expected parity \(1/2\). Hence the numbers of random entries by rule are \(12,0,6,9\), and
 \[
  \sum_Q\sum_{r\in Q}(W_r(Q)-C_Q)
  =\frac{106\cdot12+2\cdot0+6\cdot6+9}{230}U
- =\frac{1317}{230}U. \tag{5}
+ =\frac{1317}{230}U.\qquad\text{(5)}
 \]
 
 ## 4. Local five-set certificate
@@ -146,7 +146,7 @@ When both minority vertices are in \(T\), the last inner product is \(3[ j_x=j_y
 **Local inequality.** For every rotation system on \(Y\),
 \[
  8050\sum_{r\in Y}\big(W_r(Y\setminus\{r\})-C_{Y\setminus\{r\}}\big)+B(Y)
- \ \le\ 22107 U_Y. \tag{6}
+ \ \le\ 22107 U_Y.\qquad\text{(6)}
 \]
 
 **Proof by finite enumeration.** The entire left side depends only on the induced five-set rotations. For each vertex place its smallest neighbor first and permute the three remaining neighbors. This enumerates exactly \(6^5=7776\) independent assignments. All expressions are invariant under relabelling, since the reversal of an edge sign only changes the convention for a fair bit. For every assignment run the following integer calculation, implemented in [certify.py](certify.py).

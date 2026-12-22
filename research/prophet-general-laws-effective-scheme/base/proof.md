@@ -19,7 +19,7 @@ Use the old vector on the entire right side. Set $t_k=a_k$. For $S_j=X_1+\cdots+
 \]
 Then
 \[
- \boxed{\displaystyle \rho_k=\min B/D.} \tag{1}
+ \boxed{\displaystyle \rho_k=\min B/D.}\qquad\text{(1)}
 \]
 The minimum exists on this domain of capped laws. Section 7 gives a finite rational enclosure and a finite list within any prescribed positive rational error, uniformly in the original length. For $k=1$ the empty parameter list gives $1/2$.
 
@@ -31,7 +31,7 @@ Write $V_r$ for the optimal continuation value with $r$ slots and $a_r=V_r-V_{r-
 \[
  V'_r=(1-p)V_r+p\max(V_r,w+V_{r-1})=V_r+p(w-a_r)^+,
  \qquad
- a'_r=(1-p)a_r+p\min(a_{r-1},\max(a_r,w)).                  \tag{2}
+ a'_r=(1-p)a_r+p\min(a_{r-1},\max(a_r,w)).\qquad\text{(2)}
 \]
 Indeed the suffix law is unchanged after either decision. Conditional optimization, attainable by choosing the better alternative and then continuing optimally, bounds even randomized history-dependent policies. Subtraction gives the second formula inductively from the zero vector. On success the clamp inserts $w$ in decreasing order and truncates. Thus the marginals stay decreasing in the weak sense, nonnegative and coordinatewise nondecreasing as offers are prepended. The value recursion is monotone in the entire continuation value vector.
 
@@ -63,7 +63,7 @@ by taking every success up to capacity. In particular $b_1=1$. Call the subseque
 \[
  V=\sum_j t_j,\qquad
  P=k+(1-q)A-\sum_{j<k}\Delta_j d(H+S_j),
- \qquad A=\mathbb E\min(k,H)/q.                                    \tag{3}
+ \qquad A=\mathbb E\min(k,H)/q.\qquad\text{(3)}
 \]
 Indeed all $k$ places earn at least $t_k$. Each layer from $t_{j+1}$ to $t_j$ is paid on $\min(k,H+S_j)$ places, and above 1 the extra is $(1/q-1)\min(k,H)$. Telescope using $t_1=1$. Counts in this section may always be left uncapped until evaluation.
 
@@ -88,13 +88,13 @@ For each fixed $i$ couple $R_i$ with the **unconditional** $H$ by taking its act
 By the first-success mixture,
 \[
  \sum_i\lambda_i\delta_i=qA-\mathbb E[\min(k,H-1)\mid H>0]
- \le qA-(A-1)=1-(1-q)A .                                         \tag{4}
+ \le qA-(A-1)=1-(1-q)A .\qquad\text{(4)}
 \]
 The inequality uses $\min(k,h-1)\ge\min(k,h)-1$ for $h\ge1$. Since $\Delta_{ij}\ge0$ and $\sum_{j<k}\Delta_{ij}=1-t_{ik}\le1$, subtracting (3) yields
 \[
  \sum_i\lambda_i D_i-P
  =1-(1-q)A-\sum_i\lambda_i\sum_{j<k}\Delta_{ij}
-                 [d(R_i+S_j)-d(H+S_j)]\ \ge 0 .                     \tag{5}
+                 [d(R_i+S_j)-d(H+S_j)]\ \ge 0 .\qquad\text{(5)}
 \]
 The same allowance in (4) pays for all layers together. In particular if $c$ is the infimum of $B/D$ for finite Bernoulli sums, then $V=\sum_i\lambda_i B_i\ge c\sum_i\lambda_i D_i\ge cP$. By §2 this applies before augmentation, to all cells, all probabilities and all orders. This proves $\rho_k\ge c$.
 
@@ -106,7 +106,7 @@ Conversely fix any finite Bernoulli sums and use the §1 prices. Present in chro
 \]
 In particular $P_k^0-P_{k-1}^0=t_k+\sum_{j<k}(t_j-t_{j+1})\Pr(S_j\ge k)$ by subtracting the layers at the two capacities. All earlier prices are at most 1. As $P_J\ge B\ge1$ by offline feasibility,
 \[
- 0\le B/P_J-B/D\le 1/J .                                           \tag{6}
+ 0\le B/P_J-B/D\le 1/J .\qquad\text{(6)}
 \]
 Consequently $\rho_k=c$. In particular $1\le B\le D\le k+1$ on the finite domain. These inequalities extend to its closure by continuity since all evaluations use finite sums and products of capped masses. There are no division-by-zero exceptions.
 
@@ -148,7 +148,7 @@ Execute the shifts with sampled counts and no averaging, starting at $e_1$. The 
  \min(k,\widetilde S_T)&T<k,\\
  k&T=k .
  \end{cases}
- \qquad B=\mathbb E T,\qquad D=1+\mathbb E U .                        \tag{7}
+ \qquad B=\mathbb E T,\qquad D=1+\mathbb E U .\qquad\text{(7)}
 \]
 Using the same path for both roles could correlate the two factors in a layer and is not justified.
 
@@ -156,7 +156,7 @@ Suppose two models can be coupled so that their entire sequences of capped prefi
 \[
  \left|\frac BD-\frac{B'}{D'}\right|
  \le \frac{|B-B'|+(B'/D')|D-D'|}{D}
- \le (3k-1)\delta .                                                  \tag{8}
+ \le (3k-1)\delta .\qquad\text{(8)}
 \]
 
 ## 7. An explicit finite grid with no mean cutoff
@@ -168,7 +168,7 @@ Take positive integers $N,H$. Use all shifts $0,\ldots,k$ and at most $k$ binomi
 Write $g_{N,H}$ for the finite minimum of $B/D$ on this grid. Then
 \[
  \boxed{\displaystyle
- g_{N,H}-(3k-1)k(k-1)(1/N+1/H)\ \le\ \rho_k\ \le\ g_{N,H}.}          \tag{9}
+ g_{N,H}-(3k-1)k(k-1)(1/N+1/H)\ \le\ \rho_k\ \le\ g_{N,H}.}\qquad\text{(9)}
 \]
 
 **Uniform shortening.** Replace all Poissons and all binomials of size $n>N$ by size $N$ binomials. For a binomial with $p<1$ put $\mu=-n\log(1-p)$. For a Poisson use its given mean $\mu$. Use replacement probability $1-e^{-\mu/N}$. A size $n>N$ binomial with $p=1$ can first be absorbed into the shift, capped at $k$.
@@ -197,7 +197,7 @@ Every model point, even if not minimizing, admits finite approximants with this 
 
 This section is optional for (1) and (9). It gives a separate way to prove numerical lower bounds at small $k$ without enumerating the grid. It uses a relaxation, with no claim that the relaxation is exact. We obtain
 \[
-                       0.72\ \le\ \rho_4\ <\ 0.721596 .               \tag{10}
+                       0.72\ \le\ \rho_4\ <\ 0.721596 .\qquad\text{(10)}
 \]
 
 ### A monotonicity lemma
@@ -209,7 +209,7 @@ For any finite Bernoulli sum $X$ let $F_i=\Pr(X\le i)$. Define $\lambda_i$ by
 \]
 There is a unique solution in $[0,\infty]$ since $C_i(0)=1$, $C_i$ tends to zero and $C'_i(u)=-e^{-u}u^i/i!<0$ for $u>0$. Then
 \[
-                 \lambda_0\ge\lambda_1\ge\lambda_2\ge\cdots.            \tag{11}
+                 \lambda_0\ge\lambda_1\ge\lambda_2\ge\cdots.\qquad\text{(11)}
 \]
 
 To prove it, write $p_r=\Pr(X=r)$ and $G$ for the probability generating polynomial. The positive coefficients have consecutive indices, by the independent factors. The sequence $r!p_r$ is log-concave. Indeed each nonzero derivative $g=G^{(r-1)}$ for $r\ge1$ has only real roots by Rolle's theorem, counting repeated roots with their reduced multiplicities. The inequality $g'^2\ge gg''$ follows off the roots by logarithmic differentiation of the product, giving $g'^2-gg''=g^2\sum_a (z-a)^{-2}$ over roots with multiplicity, and on the roots by continuity. Evaluation at zero proves the asserted log-concavity, also trivial for zero derivatives.
@@ -223,7 +223,7 @@ Take a nonnegative proposed lower bound $c$. In block $j$ retain only parameters
 In a coordinate box, evaluate a small law at the lower parameter endpoints and a large law at the upper endpoints. Increasing the parameters stochastically increases the counts. Consequently $t_j=\Pr(T\ge j)$ is between its values for the small and large laws. In the second copy bound each $\mathbb E\min(k,S_j)$ from above by $m_j$ computed for the large laws. Put $m_k=k$. Since the price drops are nonnegative, telescoping yields
 \[
  B-cD\ \ge\ 1-c(1+m_1)+
- \sum_{j=1}^{k-1}\big[1-c(m_{j+1}-m_j)\big]\,t_{j+1}.               \tag{12}
+ \sum_{j=1}^{k-1}\big[1-c(m_{j+1}-m_j)\big]\,t_{j+1}.\qquad\text{(12)}
 \]
 The lower bound used at a leaf takes the smaller of the two endpoint products for each summand separately. This also works if the stochastic endpoints themselves have been rounded outwards.
 

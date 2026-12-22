@@ -105,6 +105,6 @@ fix the centroid and preserve each polygon. The rotations are precisely
 the prescribed group. The first representative is on the positive
 real axis at the root, so any reflection of its polygon has axis angle
 $`j\pi/k`$. A further polygon on representative $`z`$ can have such an axis
-only if $`\operatorname{Im}(z^k)=0`$. The checker verifies a nonzero
+only if $`\mathrm{Im}(z^k)=0`$. The checker verifies a nonzero
 imaginary part on at least one whole representative box using repeated
 complex interval multiplication. This rules out all reflections.

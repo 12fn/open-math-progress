@@ -67,7 +67,7 @@ Consequently pruning may reduce intermediate counts, but never deletes either hi
 
 At $`r=W-3`$, the current table is exactly the retained short profiles, on $`d=2,1,0,-1`$. Keep this table. Advance one more line from each entry, with no new pruning, yielding long profiles on $`d=1,0,-1,-2`$. If $`H`$ is the four-mask sequence of long blanks and $`C`$ is the sequence of full short lines, look up
 ```math
-C\mathbin{\mathrm{xor}}\operatorname{reverse}(H).
+C\mathbin{\mathrm{xor}}\mathrm{reverse}(H).
 ```
 Indeed, the short blanks must equal the occupied cells of the long part after reflection. For each such transition add the product of its source weight and the weight at the lookup key, using zero for absence. This counts ordered pairs of compatible histories. By the unique split, each board partition contributes exactly once, even though a reflected partition can be different. An empty table at any earlier step gives count zero.
 

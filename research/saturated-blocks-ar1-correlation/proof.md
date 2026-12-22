@@ -17,7 +17,7 @@ Call a design a *star* if one treatment occurs once in every block and all remai
 **Extension.** Suppose $`R_{ij}=\rho_{|i-j|}`$ satisfies (3)–(5) of Jin and Morgan, so $`1=\rho_0>\rho_1\ge\cdots\ge\rho_{k-1}\ge0`$. The central stars minimize whenever $`d(h)=1-\rho_h`$ satisfies
 ```math
 d(a+b)\le d(a)+d(b)\quad(a,b\ge0,\ a+b<k).
-\tag{1}
+\qquad\text{(1)}
 ```
 We also give the equality rule in this class. The centre assertion for the full family (3)–(5) is proved on a [later page](../saturated-blocks-central-treatment/proof.md).
 
@@ -31,7 +31,7 @@ Indeed the block sums remove the nuisance effects and summing the coefficients o
 ```math
 E(D)=\max_{x\ne0,\ \sum_i x_{pi}=0\ (\forall p)}
 \frac{\sum_p Q(x_p)}{\sum_a m_a^2},\qquad Q(z)=z^T Rz .
-\tag{2}
+\qquad\text{(2)}
 ```
 The numerator uses zero cross-block covariances. The maximum exists by compactness on the unit sphere in the contrast space and invertibility. Without injectivity a high variance of a particular estimator would not give this lower bound.
 
@@ -43,19 +43,19 @@ For position $`s`$ define
 ```math
 F_s(z)=\sum_{i\ne s}z_i^2,\qquad
 L_s=\max_{\mathbf1^Tz=0,\ z\ne0}Q(z)/F_s(z).
-\tag{3}
+\qquad\text{(3)}
 ```
 The free entries $`z_i`$ for $`i\ne s`$ determine $`z_s=-\sum_{i\ne s}z_i`$. Thus $`F_s>0`$ on nonzero contrasts and $`L_s=\lambda_{\max}(\Gamma_s)`$, where
 ```math
 (\Gamma_s)_{ij}=R_{ij}-R_{is}-R_{sj}+R_{ss},\qquad i,j\ne s .
-\tag{4}
+\qquad\text{(4)}
 ```
 This is the scaled covariance of differences from position $`s`$, with no further normalization. Maxima exist on the free unit sphere.
 
 In fact, for **any common positive definite block matrix** $`R`$,
 ```math
 \min_D E(D)=\min_s L_s=:L_*.
-\tag{5}
+\qquad\text{(5)}
 ```
 For a star with anchors $`s_p`$, every free observation has a unique treatment. Hence
 ```math
@@ -66,7 +66,7 @@ Choosing every $`s_p`$ among minimizers gives $`E(D)\le L_*`$.
 Conversely choose any two blocks sharing one treatment, at positions $`s,t`$. Take maximizers $`z,w`$ in (3) with $`F_s(z)=F_t(w)=1`$. Choose real $`A,B`$, not both zero, satisfying $`Az_s+Bw_t=0`$. Such a pair always exists, including when both entries vanish. Use $`Az,Bw`$ there and zero elsewhere. The shared coefficient vanishes. The remaining positions in those two blocks carry distinct labels, so (2) gives
 ```math
 E(D)\ge\frac{A^2 L_s+B^2 L_t}{A^2+B^2}\ge L_* .
-\tag{6}
+\qquad\text{(6)}
 ```
 This proves (5). A star with the same anchor $`s`$ everywhere has value exactly $`L_s`$ by the same reasoning. This recovers Theorem 5.2 at the centre and shows precisely what this argument leaves of the wider conjecture, which is proved on a [later page](../saturated-blocks-central-treatment/proof.md). Unlike the sufficient condition in Theorem 5.4, (6) permits separate maximizing vectors.
 

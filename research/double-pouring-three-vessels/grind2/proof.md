@@ -74,7 +74,7 @@ After $j$ doublings of $x$ and $k$ pours between the other two vessels,
 put $T=2^k$. For some integer $0\le m<T$ and $0\le\theta\le1$,
 $$
  x=a2^j,\qquad y=Tc n-m(n-x)-Tx\theta,\qquad
- y\equiv T b_0-mn\pmod a.                                      \tag{1}
+ y\equiv T b_0-mn\pmod a.\qquad\text{(1)}
 $$
 Indeed this starts with $m=0$. A doubling of $x$ which subtracts $d x$
 from $y$, $d=0$ or $1$, averages $\theta$ with $(m+d)/T$.
@@ -85,13 +85,13 @@ $\theta$ unchanged. These rules also give the congruence.
 Write $l=M-j-k$, $H=2^l$ and $\lambda=a/H$, so $x=\lambda U/T$.
 At a reversal with $0<y<x$ we must have
 $$
- -m/T < (Tc-m)\nu/\lambda < 1+(1-m)/T.                          \tag{2}
+ -m/T < (Tc-m)\nu/\lambda < 1+(1-m)/T.\qquad\text{(2)}
 $$
 This follows from $\theta=(Tc-m)\nu/\lambda+(m-y/x)/T$.
 More generally, a necessary condition for a line $ux+vy=wn$ with $v>0$
 is
 $$
- 0\le (Tc-m-w/v)\nu H/a+(m+u/v)/T\le1.                         \tag{3}
+ 0\le (Tc-m-w/v)\nu H/a+(m+u/v)/T\le1.\qquad\text{(3)}
 $$
 
 ## 2. The proper divisor and the possible reversal times
@@ -110,7 +110,7 @@ at most $l$ including that reversal. Starting from some permutation
 of $(0,1,-1)$, a pour doubling vessel $i$ and subtracting it from
 vessel $j$ acts on a row of coefficients by
 $$
- C_i\leftarrow 2C_i-C_j.                                      \tag{4}
+ C_i\leftarrow 2C_i-C_j.\qquad\text{(4)}
 $$
 Other coefficients stay fixed. The width (maximum minus minimum)
 at most doubles each time. With the row now in order $x,y,z$,
@@ -133,7 +133,7 @@ We now arrange that $l=t$ is the only possibility. Thus the suffix must
 use all $t$ steps, and after choosing the sign, $v=p$. For each
 $(c,k,m)$ and suffix row the equation then forces
 $$
- y=w(n/p)-u2^j, \qquad T b_0\equiv w(n/p)-u2^j\pmod p.         \tag{5}
+ y=w(n/p)-u2^j, \qquad T b_0\equiv w(n/p)-u2^j\pmod p.\qquad\text{(5)}
 $$
 It excludes at most one residue of $b$, since $j=M-t-k$ is fixed.
 Impossible negative $j$ can simply be dropped.
@@ -260,7 +260,7 @@ distinct (a tie would force $W=1$). The retained transitions on
 $(X,W)$ are the following six, dropping any output failing the tests.
 $$
  (2X,W+X),\quad(W+X,2W),\quad(X,2W-X),\quad(X,2W),\quad
- (W,2X),\quad(W-2X,2W-2X).                                  \tag{6}
+ (W,2X),\quad(W-2X,2W-2X).\qquad\text{(6)}
 $$
 These are obtained by updating the minimum with the middle or the
 maximum as the subtracted entry, the maximum with the middle or the
@@ -291,7 +291,7 @@ then through the next $g$ moves, obtaining $D$. Here a variation is
 just a column vector to which we apply the same linear pouring maps.
 The total coefficient of this variation in the final equality is
 $$
-                         C\cdot D=p.                            \tag{7}
+                         C\cdot D=p.\qquad\text{(7)}
 $$
 
 The column calculation uses exactly the same process (4). Indeed write
@@ -406,7 +406,7 @@ For $h>13$ an upper bound for suffixes, **including** the phase count,
 is therefore
 $$
  B_i(t)=(4\text{ if }t\text{ even, else }2)\,
- (1\text{ if }i=0,\text{ else }L_t)\,F_i(h) I_i(g).          \tag{8}
+ (1\text{ if }i=0,\text{ else }L_t)\,F_i(h) I_i(g).\qquad\text{(8)}
 $$
 For $h\le13$ use the exact depth $h$ counts grouped by width bin $j$.
 For each $j$ multiply the count by the maximum depth $g$ multiplicity
@@ -516,7 +516,7 @@ The remaining cases are a direct equality $x=y$ before a reversal or a
 first reversal doubling $y$ at the expense of $x$, followed by equality
 within the remaining steps. Both require $0<y\le x$. Thus, by (1),
 $$
- -m/T\le (Tc-m)\nu H/a \le 1+(1-m)/T.                         \tag{9}
+ -m/T\le (Tc-m)\nu H/a \le 1+(1-m)/T.\qquad\text{(9)}
 $$
 In particular $-1\le (Tc-m)\nu H/a\le2$. If (9) holds for
 $l\ge11$ it holds at $l=11$ with the same $k,m$, since the interval
@@ -553,7 +553,7 @@ Ignore $i=j$ by the dyadic argument of Section 2. Divide through by
 the gcd with sign chosen to give $v>0$. For a candidate on the segment
 we require
 $$
-          \min(i,j)\nu T\le 2a\le\max(i,j)\nu T.               \tag{10}
+          \min(i,j)\nu T\le 2a\le\max(i,j)\nu T.\qquad\text{(10)}
 $$
 This uses $x/n=a/(TH\nu)$. For the direct equality use endpoints 0
 and $H$ for this test. We can also discard $x\ge n$.
@@ -570,7 +570,7 @@ Put $z=(w-vR)/a$ and let $h$ be the odd part of $v$. Reducing
 $zn-u2^j$ modulo $h$, multiplying by $TH$, and cancelling $2^e$
 gives
 $$
-                     zTH q\equiv uB\pmod h.                    \tag{11}
+                     zTH q\equiv uB\pmod h.\qquad\text{(11)}
 $$
 Only $R\bmod a$ is needed to find $z\bmod h$, as a change by $a$
 changes $z$ by $-v$. A common prime of $z$ and $h$ would divide
@@ -778,7 +778,7 @@ $$
  5U+8&M\text{ odd}\\
  11U/2+8&M\text{ odd}\\
  21U/4+8&4\mid M
-\end{array}                                                     \tag{12}
+\end{array}\qquad\text{(12)}
 $$
 
 ### 8.1. Tracking the second vessel
@@ -793,12 +793,12 @@ $$
  d_i=(m_{r_i}+\epsilon_i)/2^{r_i},\quad \epsilon_i\in\{0,1\},
  \qquad
  \theta=2^{-j}\left(\theta_0+\sum_{i<j}2^i d_i\right),\quad
- -0.3/2^j\le\theta\le1.                                        \tag{13}
+ -0.3/2^j\le\theta\le1.\qquad\text{(13)}
 $$
 All decimals here denote exact rationals. The $r_i$ are
 nondecreasing. The important additional information is
 $$
- W=T\sum_{i<j}2^i d_i=\frac{Tb-m(n-x)-y}{2}.                   \tag{14}
+ W=T\sum_{i<j}2^i d_i=\frac{Tb-m(n-x)-y}{2}.\qquad\text{(14)}
 $$
 This follows by substituting (13) in (1), or tracking the individual
 subtractions. Each summand on the left is divisible by
@@ -819,7 +819,7 @@ For $k\ge1$ an equality with $x$ or a reversal needs one of the
 other vessels at most $x$. From (1) this requires
 $$
  \theta=0.3+D(\nu H/2-1/T)+\rho/T,\quad
- D=0.3T-m',\qquad |\rho|\le1,                                  \tag{15}
+ D=0.3T-m',\qquad |\rho|\le1,\qquad\text{(15)}
 $$
 where $m'=m$ and $\rho=-y/x$ if $y\le x$, or $m'=m+1$ and
 $\rho=z/x$ if $z\le x$. Equality $y=z$ instead requires the same
@@ -858,7 +858,7 @@ $$
  x=y\text{ or }x=z & 2 & 1 & 0.3+\nu/10+ (\rho-0.2)/T,\quad \rho=\pm1\\
  y=z & 1 & 1,2 & 0.3+\nu H/20-0.1/T\\
  y=z & 3 & 1 & 0.3-\nu/20+0.1/T.
-\end{array}                                                     \tag{16}
+\end{array}\qquad\text{(16)}
 $$
 
 ### 8.2. Equality with the first vessel
@@ -925,7 +925,7 @@ Finally let $j=2$, $D_*=(n-8)/T$. Substitution of $x=8$ in (14)
 gives
 $$
  20d_0+40d_1=2h+24\pm D_*,
- \qquad 20H\le D_*<22.4H,                                     \tag{17}
+ \qquad 20H\le D_*<22.4H,\qquad\text{(17)}
 $$
 where the sign is positive at $k\equiv1$ and negative at
 $k\equiv3\pmod4$. Here $5(2m+1)=3T\mp1$.
@@ -1013,7 +1013,7 @@ impossible.
 At $k\ge2$ the necessary test (15) for a vessel at most $x$ becomes
 $$
  \theta=c+D(\nu H/4-1/T)+\rho/T,\qquad
- D=Tc-m',\qquad |\rho|\le1.                                   \tag{18}
+ D=Tc-m',\qquad |\rho|\le1.\qquad\text{(18)}
 $$
 As before $m'=m$ or $m+1$ for a possible reversal. Then $|D|\ge0.2$.
 If $l\ge2$ and $j\ge1$, the right side is either greater than 1
@@ -1036,7 +1036,7 @@ in (18) for $x=y,y=z,x=z$ respectively, and write $m_2=2m'$,
 $J=2^j$. Substitution in (1) gives the exact identity
 $$
  W=T\sum_{i<j}2^i d_i=
- T b/4-2m_2 q+(m_2+2\rho)J/2.                                 \tag{19}
+ T b/4-2m_2 q+(m_2+2\rho)J/2.\qquad\text{(19)}
 $$
 Here $|D|\ge0.1$ since $k\ge2$. We need only $|D|\le2$ and
 $l\le3$. Otherwise $|D|(\nu H/4-1/T)-1/T>1.5$, but
@@ -1072,7 +1072,7 @@ take $E$ to be the maximum possible $T d_i$ if $z_0>0$, the minimum
 if $z_0<0$. Bounding all remaining terms of (13) by this extreme gives
 $$
  \Delta\le \frac{E/T-F}{z_0}U
-       + \frac{H(T\theta_0+S-2^t E)}{z_0}.                     \tag{20}
+       + \frac{H(T\theta_0+S-2^t E)}{z_0}.\qquad\text{(20)}
 $$
 The checker verifies that every surviving coefficient of $U$ here
 is nonpositive, and substitutes $2^{30}$ on the right. It verifies
@@ -1123,7 +1123,7 @@ of error bounds. Equation (18) now implies
 $$
  |n-\lambda U-B|\le\eta U,\qquad
  \lambda=(V/J-c)/z_0,\quad
- B=4J(E/J-\rho+D)/D,\quad \eta=R/(J|z_0|).                    \tag{21}
+ B=4J(E/J-\rho+D)/D,\quad \eta=R/(J|z_0|).\qquad\text{(21)}
 $$
 
 The checker uses the following further necessary conditions.
@@ -1352,7 +1352,7 @@ At most one entry can change in the fourth pullback.
 
 For $k\ge3$ use
 $$
- \theta=c+D(\nu H/8-1/T)+\rho/T,\qquad D=Tc-m'.               \tag{22}
+ \theta=c+D(\nu H/8-1/T)+\rho/T,\qquad D=Tc-m'.\qquad\text{(22)}
 $$
 As in (15), for a reversal, $m'=m$ or $m+1$ and $|\rho|\le1$.
 The fractional parts of $Tc$ cycle through $0.6,0.2,0.4,0.8$
@@ -1386,7 +1386,7 @@ for direct equalities, or $(m,-1/2),(m+1,1/2)$ at $l=2$.
 Write $m_2=2m'$, $J=2^j$. The counterpart of (19) is
 $$
  W=T\sum_{i<j}2^i d_i
-     =Tb/8-2m_2q+(m_2+2\rho)J/2.                              \tag{23}
+     =Tb/8-2m_2q+(m_2+2\rho)J/2.\qquad\text{(23)}
 $$
 Here $0.1\le|D|\le4$ and $l\le4$. In fact $|\theta-c|\le1.65$,
 whereas $|D|>4$ or $H\ge32$ would give
@@ -1610,7 +1610,7 @@ $(m',\rho)=(m,-1),(m+1/2,0),(m+1,1)$. For a reversal use
 $(m,-Y/x)$ if $Y=y$ and $(m+1,Y/x)$ if $Y=z$. As in Section 11,
 $$
  \theta=c+D(\nu H/16-1/T)+\rho/T,\qquad
- m_2=2m',\quad d=10D=6(T/16)-5m_2.                           \tag{24}
+ m_2=2m',\quad d=10D=6(T/16)-5m_2.\qquad\text{(24)}
 $$
 Here $d\ne0$ and at a reversal $|d|\ge2$. At $j=0$ a reversal is
 impossible since both other entries are positive multiples of 16.
@@ -1634,7 +1634,7 @@ beginning at $2^{f_i}\lfloor m/2^{f_i}\rfloor$. It contains
 $[m,m+1]$, and subsequent intervals are nested. We have
 $$
  W=\sum_{i<j}2^iX_i=Tb/16-2m_2q+(m_2/2+\rho)J,\qquad
- J\theta=-h/80+W/T .                                        \tag{25}
+ J\theta=-h/80+W/T .\qquad\text{(25)}
 $$
 The integer scaling and separate extrema below adapt the referee's
 [phase calculation](audit-astra/phases.py).
@@ -1697,7 +1697,7 @@ the residue and $P$ throughout the group.
 The scaled equality is
 $$
    20480 J(\theta-c)=z\nu+B_0/T,\qquad
-   z=128dJH,\quad B_0=256(80\rho-8d)J.                        \tag{26}
+   z=128dJH,\quad B_0=256(80\rho-8d)J.\qquad\text{(26)}
 $$
 For the initial range test use $-159\le-h\le79$ and the digit
 bounds $[0,1]$. The right side is affine in $1/T$. For this test
@@ -1878,7 +1878,7 @@ $$
   d=10D=2C(T/a)-5m_2,\\
  W&=Tb/a-2m_2q+(m_2/2+\rho)J,\qquad
  J\theta=-h/(5a)+W/T .
- \end{aligned}                                                \tag{27}
+ \end{aligned}\qquad\text{(27)}
 $$
 The offset $d$ is nonzero and $|d|\ge2$ at a reversal. Such a
 reversal requires $j\ge1$ by divisibility, so $l\ge6$ is impossible

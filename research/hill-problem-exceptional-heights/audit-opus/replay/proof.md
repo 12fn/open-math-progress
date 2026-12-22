@@ -92,7 +92,7 @@ $$
  -2m_0^2 L_0&I\\(1-t)I+m_0^4 D_0&-2m_0^2 L_0
  \end{pmatrix}F,\qquad m_0=\cos\phi,
 $$
-with $L_0$ the base quarter-turn and $D_0=\operatorname{diag}(9,-3)$.
+with $L_0$ the base quarter-turn and $D_0=\mathrm{diag}(9,-3)$.
 The scaled transfer sampled in this chart is $\widehat F=\sqrt t F$.
 This diagonal change of coordinates is conformally symplectic. Hence
 the usual symplectic inverse is still valid for $F$. Using the linear
@@ -176,7 +176,7 @@ $$
  \le \log(3/\delta)+1+2+6.
 $$
 Indeed in the first term integrate in $m_0$, first with weight one
-(giving $\operatorname{arsinh}(1/\delta)$), then bound the excess by
+(giving $\mathrm{arsinh}(1/\delta)$), then bound the excess by
 $\int_0^1((1-y^2)^{-1/2}-1)dy/y=\log2$. These estimates give the
 table by the exponential bound. Analyticity follows from uniform
 convergence of iterated integrals on slightly smaller disks, with
@@ -285,7 +285,7 @@ of the numerator of the transfer equation divided by $2A$.
 Thus the generator $J$ on $Z$ is
 $$
  \begin{pmatrix}E I&0\\0&-E I\end{pmatrix}
- +\frac{M_2}{A}\operatorname{diag}(L_0,L_0)
+ +\frac{M_2}{A}\mathrm{diag}(L_0,L_0)
  +\frac{M_2^2}{4 k_0 A}
   \begin{pmatrix}-D_0&-X D_0\\X^{-1}D_0&D_0\end{pmatrix},
  \qquad E=(1-k_0/A)/2 .
@@ -449,7 +449,7 @@ $$
  \nabla^2 q=(D_0-I)q/4.
 $$
 For the last equality use $d^2m_0/ds^2=-(1+m_0^4)/(4m_0^3)$.
-Thus $q''+2L_0q'=\operatorname{diag}(3,0)q$ with $q(0)=B(0)$,
+Thus $q''+2L_0q'=\mathrm{diag}(3,0)q$ with $q(0)=B(0)$,
 $q'(0)=C(0)/2-L_0B(0)$. For position and velocity data $x,y,p,r$
 the solution is
 $$
@@ -473,7 +473,7 @@ since $J(G-I)$ has $X$ degree at least two. In the top row of
 blocks this is $(-\gamma L_0/2,0)$, since $k_0$ and $A$ have the
 same $XY$ term. Differentiating the frame exponential at the origin
 therefore gives
-$C_{11}=(\gamma/2)\operatorname{diag}(L_0,L_0)C_{00}$.
+$C_{11}=(\gamma/2)\mathrm{diag}(L_0,L_0)C_{00}$.
 Since $\gamma w\log(1/w)=t\log(1/t)+O(t)$, substitution into
 the C block of the scaled product gives
 $$

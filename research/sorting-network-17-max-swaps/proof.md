@@ -46,7 +46,7 @@ Fix a permutation $`p`$ and put $`S_r=\{j:p(j)<r\}`$, for $`0\le r\le17`$. Each 
 Consider one comparison with original inputs $`u,v`$ just before it executes. Its flag belongs to $`F(S_r)`$ exactly if $`v<r\le u`$. Thus it is present at threshold $`r+1`$ and absent at threshold $`r`$ exactly if $`v=r<u`$. A swap contributes once, at the rank of its smaller key. A comparison without a swap never contributes. Summing proves
 
 ```math
-\operatorname{swaps}(p)=\sum_{r=0}^{16}w(S_r,S_{r+1}).
+\mathrm{swaps}(p)=\sum_{r=0}^{16}w(S_r,S_{r+1}).
 ```
 
 This argument does not require that the network sort correctly. In particular, testing sorting on binary inputs alone would not establish the theorem.
@@ -63,7 +63,7 @@ Identify $`S`$ with the integer $`m(S)=\sum_{i\in S}2^i`$. Byte $`m(S)`$, counti
 
 The checker builds one flag set per binary input, then visits each target mask and removes each of its set bits in turn. The resulting source mask is smaller, so its flag set is already available. This visits every directed insertion exactly once, giving $`17\cdot2^{16}=1114112`$ inequalities. Flag sets are Python integers, with one bit per comparator. The computation of $`w`$ uses the population count of the target flags AND the complement of the source flags. The target masks off every bit beyond the finite trace.
 
-The checks pass. Adding the inequalities along the chain of any permutation cancels intermediate potentials, giving $`\operatorname{swaps}(p)\le P(I)-P(\varnothing)=53`$. Together with attainment, this proves the claim. A separate [Lean proof](lean/Result.lean) verifies a slightly different sufficient condition, bounding **every** potential by 53. It proves the entire implication from checked inequalities to the stated maximum.
+The checks pass. Adding the inequalities along the chain of any permutation cancels intermediate potentials, giving $`\mathrm{swaps}(p)\le P(I)-P(\varnothing)=53`$. Together with attainment, this proves the claim. A separate [Lean proof](lean/Result.lean) verifies a slightly different sufficient condition, bounding **every** potential by 53. It proves the entire implication from checked inequalities to the stated maximum.
 
 ### How the certificate was found
 

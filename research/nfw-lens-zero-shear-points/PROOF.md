@@ -20,20 +20,20 @@ K(a)=\kappa(a)=2\kappa_s k(a),\qquad
 k(a)=\int_a^\infty\frac{dr}{(1+r)^2\sqrt{r^2-a^2}}
 =\int_0^\infty\frac{du}{(1+a\cosh u)^2}.
 ```
-Here $r=a\cosh u$. To check (15), (16), (21), put $F(a)=\int_0^\infty(1+a\cosh u)^{-1}du$. With $w=\tanh(u/2)$ this becomes $2\int_0^1[1+a+(a-1)w^2]^{-1}dw$. Integration and the double-angle identities give $\operatorname{artanh}\sqrt{1-a^2}/\sqrt{1-a^2}$ below 1, 1 at 1 and $\arctan\sqrt{a^2-1}/\sqrt{a^2-1}$ above 1. Differentiation gives $k=F+aF'$ and $(1-a^2)k=F-1$. At 1 the $w$ integral for $k$ is $\int_0^1(1-w^2)dw/2=1/3$.
+Here $r=a\cosh u$. To check (15), (16), (21), put $F(a)=\int_0^\infty(1+a\cosh u)^{-1}du$. With $w=\tanh(u/2)$ this becomes $2\int_0^1[1+a+(a-1)w^2]^{-1}dw$. Integration and the double-angle identities give $\mathrm{artanh}\,\sqrt{1-a^2}/\sqrt{1-a^2}$ below 1, 1 at 1 and $\arctan\sqrt{a^2-1}/\sqrt{a^2-1}$ above 1. Differentiation gives $k=F+aF'$ and $(1-a^2)k=F-1$. At 1 the $w$ integral for $k$ is $\int_0^1(1-w^2)dw/2=1/3$.
 
-On compact positive $a$ intervals the integrands for $F$ and $k$ and their first two $a$ derivatives are bounded by constant multiples of $\operatorname{sech} u$ and $\operatorname{sech}^2 u$, respectively. In particular $`k'<0`$ and $`0<-ak'<2k`$ by differentiating the squared denominator. As $a\downarrow0$, $F=\log[(1+\sqrt{1-a^2})/a]/\sqrt{1-a^2}$ gives $k(a)=\log(2/a)-1+o(1)$. As $a\to\infty$, $`a^2 k(a)\to\int_0^\infty\operatorname{sech}^2 u\,du=1`$ by domination. Thus the center has divergent convergence.
+On compact positive $a$ intervals the integrands for $F$ and $k$ and their first two $a$ derivatives are bounded by constant multiples of $\mathrm{sech}\, u$ and $\mathrm{sech}^2 u$, respectively. In particular $`k'<0`$ and $`0<-ak'<2k`$ by differentiating the squared denominator. As $a\downarrow0$, $F=\log[(1+\sqrt{1-a^2})/a]/\sqrt{1-a^2}$ gives $k(a)=\log(2/a)-1+o(1)$. As $a\to\infty$, $`a^2 k(a)\to\int_0^\infty\mathrm{sech}^2 u\,du=1`$ by domination. Thus the center has divergent convergence.
 
 ## 2. From the complex kernel to the Hessian
 
 **Citation.** For now let $K$ be any positive $C^1$ radial convergence with $`K'<0`$ and
 ```math
-K(r)+r|K'(r)|=O(r^{-b})\quad(r\downarrow0),\qquad 0\le b<2. \tag{A}
+K(r)+r|K'(r)|=O(r^{-b})\quad(r\downarrow0),\qquad 0\le b<2.\qquad\text{(A)}
 ```
 Use the elliptical lens integral HK (12)–(13), (24) with $\Sigma=\Sigma_{\rm cr}K$ and their reduction (27). This integral specifies the deflection convention even for infinite profiles. Put $z=x+iy$, $A=\alpha_{01}-i\alpha_{02}$. The minus sign accounts for the conjugation in (12). The factor $2\pi\tilde a_s q\Sigma_{\rm cr}$ multiplied by $4G D_{ls}D_l/(c^2 D_s\tilde a_s)$ equals $2q$ by (20). Hence
 ```math
 A=2q\int_0^a\frac{K(r)r\,dr}{R(r)},\qquad
-R(r)=z\sqrt{1-dr^2/z^2},\quad R(0)=z. \tag{B}
+R(r)=z\sqrt{1-dr^2/z^2},\quad R(0)=z.\qquad\text{(B)}
 ```
 
 **Hand proof.** In (B) set $D=1-du$ and
@@ -53,7 +53,7 @@ H_{ij}=\partial_{x_j}\alpha_{0i}.
 Since $r_x=ux/r$ and $r_y=uy/(Dr)$,
 ```math
 H_{11}=q(I_0+x^2B_0),\qquad H_{22}=q(I_1+y^2B_2),\qquad
-H_{12}=H_{21}=qxy B_1. \tag{C}
+H_{12}=H_{21}=qxy B_1.\qquad\text{(C)}
 ```
 Locally away from the origin $r$ is bounded above and below by positive multiples of $\sqrt u$, and $D\ge q^2$. All integrands here and the first deflection derivatives are dominated by $C u^{-b/2}$ by (A), justifying differentiation. This agrees with [Keeton (2002 version), p. 5, (7)–(15)](https://arxiv.org/pdf/astro-ph/0102341#page=5), where $J_n=I_n$ and $K_n=B_n/2$ because the derivative is in $r^2$.
 
@@ -84,7 +84,7 @@ On the minor axis $a=|y|/q$, $r/a=t=q\sqrt{u/D}$, so $u=t^2/(q^2+dt^2)$, $D=q^2/
 ```math
 J_q(a)=\frac{H_{11}}{K(a)}
 =\int_0^1 W_q(t)\frac{K(at)}{K(a)}dt,\qquad
-W_q(t)=\frac{2q^2t}{(q^2+dt^2)^{3/2}}. \tag{D}
+W_q(t)=\frac{2q^2t}{(q^2+dt^2)^{3/2}}.\qquad\text{(D)}
 ```
 Its mass is $`(2q^2/d)(1/q-1)=2q/(1+q)<1`$. Here $\gamma_1=K(a)(J_q(a)-1)$. Both axis weights include the derivative transverse to the axis. Differentiating only the axial deflection would give the other diagonal entry. The appendix checks (D) against (46).
 
@@ -98,7 +98,7 @@ Here is the marginal argument, also valid on the whole line in the integration v
 ```math
 T'(u)=\frac{h_0(u)m_1}{m_0 h_1(T(u))}>0.
 ```
-The map $U=(1-\lambda)\operatorname{id}+\lambda T$ is also increasing onto the interval, by its endpoint limits. Changing variables and using strict log-concavity together with $U^\prime=(1-\lambda)+\lambda T^\prime\ge(T^\prime)^\lambda$ gives
+The map $U=(1-\lambda)\mathrm{id}\,+\lambda T$ is also increasing onto the interval, by its endpoint limits. Changing variables and using strict log-concavity together with $U^\prime=(1-\lambda)+\lambda T^\prime\ge(T^\prime)^\lambda$ gives
 ```math
 m_\lambda=\int h_\lambda(U)U'\,du
 >\int h_0(u)^{1-\lambda} h_1(T)^\lambda (T')^\lambda du
@@ -108,7 +108,7 @@ The first inequality is strict at every interior $u$ because the two $s$ coordin
 
 For a differentiable concave function the derivative is nonincreasing by the secant inequalities. Equal derivatives at two distinct points would force a constant derivative on the intervening interval, contradicting strict concavity. Hence the positive logarithmic slope $p(a)=-L'(\log a)=-aK'(a)/K(a)$ is strictly increasing. For every $`0<t<1`$,
 ```math
-\frac{d}{d\log a}\log\frac{K(at)}{K(a)}=p(a)-p(at)>0. \tag{E}
+\frac{d}{d\log a}\log\frac{K(at)}{K(a)}=p(a)-p(at)>0.\qquad\text{(E)}
 ```
 By (A) and $W_q(t)\le 2t/q$, differentiation in (D) on compact positive $a$ intervals has integrable majorant $Ct^{1-b}$. Thus $J_q'(a)>0$ everywhere.
 
@@ -133,7 +133,7 @@ For fixed $`0<p<1`$ this increases strictly with $q$ from 0 to $2/(2-p)>1$, by p
 
 Suppose $p(a)=-aK'(a)/K(a)$ is nondecreasing. Write $p_0,p_\infty$ for its endpoint limits, allowing $p_\infty=\infty$. Then **there is exactly one pair if and only if**
 ```math
-p_0<c_q<p_\infty. \tag{F}
+p_0<c_q<p_\infty.\qquad\text{(F)}
 ```
 Indeed,
 ```math
@@ -170,7 +170,7 @@ K(a)=\int_0^\infty \rho(\sqrt{a^2+z^2})\,dz.
 ```
 This follows by $r^2=a^2+z^2$ in the Abel integral. Then $p$ is nondecreasing and
 ```math
-p_0=\max(\alpha-1,0),\qquad p_\infty=\beta-1. \tag{G}
+p_0=\max(\alpha-1,0),\qquad p_\infty=\beta-1.\qquad\text{(G)}
 ```
 
 To see this, integrate the slope bounds. For any sufficiently small $\epsilon>0$ and suitable positive constants, near 0 one has
@@ -247,7 +247,7 @@ Thus $N_z=\ell+f_0+qF/2$, valid also at $a=1$. Differentiating $N/C$ gives
 ```math
 \gamma_1-i\gamma_2=\frac{4\kappa_s q}{C^2}
 \left[C f_0 + V f_1 -(z^2+d)(f_2-i f_3)\right],\qquad
-V=\frac{q^2 C}{2}-2qzB. \tag{H}
+V=\frac{q^2 C}{2}-2qzB.\qquad\text{(H)}
 ```
 For an explicit coefficient check of (35)–(36), write $V=v+iw$ with
 $v=2d(X-1)-(3+d)P/2,\ w=(d-3)U/2$.

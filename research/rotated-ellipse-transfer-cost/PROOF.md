@@ -39,7 +39,7 @@ Use $`\sigma=+1`$ first, then $`-1`$. Their eccentricity vectors are $`(b,-\sigm
 ```math
 q=1+s_\sigma\cdot t=L^2+L S\cdot t,
 \qquad D=S-s_\sigma+(L-1)t.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 The second actual jump has opposite sign to this convention. Write $`C=|D_+|+|D_-|`$, and let $`C_*`$ be its infimum. Equation (1) suffices for contact. A nondegenerate ellipse with a specified sense of motion visits both directions in the required order, adding a revolution if necessary. No rendezvous, coast-time, minimum-altitude or perturbation constraint is imposed.
@@ -49,7 +49,7 @@ For the simple solutions of (30), p. 11, take $`t_\sigma=(\eta\sigma,0)`$, $`S=(
 ```math
 B_\eta=2|1+\eta a-\sqrt{1+\eta a}|
       =\frac{2a\sqrt{1+\eta a}}{1+\sqrt{1+\eta a}}.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 This computes the cost from the stated **positive** $`L`$ on both branches. In reading the linked signs on the printed cost line, the velocity calculation fixes the subtraction of the root even for $`1+a`$. The next line on p. 11 prints $`|s_{0x}|>f_1`$, where $`2|s_{0x}|>f_1`$ is meant. The conclusion there, that these transfers beat (29), is right. The plus branch is always elliptic. The minus branch is cheaper by monotonicity of $`z/(1+z)`$ for $`z>0`$, and elliptic exactly when $`b^2<1-a`$. Define $`B`$ as the cheaper admissible cost, and $`R=B/C_*`$. Both formulas have $`B_\eta/a\to1`$ as $`a\to0`$. Neither is the single intersection burn (29), which costs $`2a`$.
@@ -61,7 +61,7 @@ Taking the scalar product in (1) gives
 ```math
 D\cdot t=q(1/L-1),\qquad
 S-s_\sigma=D+\frac{L}{q}(D\cdot t)t .
-\tag{3}
+\qquad\text{(3)}
 ```
 
 Write $`x=\sqrt{1-b^2}`$, so $`0<a<x`$. For $`t=(u,v)`$, Cauchy–Schwarz applied to $`(x,-b)`$ and $`(|u|,v)`$ gives $`1+bv\ge x|u|`$. Consequently
@@ -69,7 +69,7 @@ Write $`x=\sqrt{1-b^2}`$, so $`0<a<x`$. For $`t=(u,v)`$, Cauchy–Schwarz applie
 ```math
 q\ge 1-e>0,\qquad q\ge(x-a)|u|,\qquad
 |S_x-\sigma a|\le \left(1+\frac{|L|}{x-a}\right)|D|.
-\tag{4}
+\qquad\text{(4)}
 ```
 
 At the cheaper burn, $`|D|\le C/2`$. If $`C\le T<2(1-e)`$, then
@@ -77,14 +77,14 @@ At the cheaper burn, $`|D|\le C/2`$. If $`C\le T<2(1-e)`$, then
 ```math
 |1/L-1|\le\epsilon:=\frac{T}{2(1-e)}<1,
 \qquad 0<L\le\frac1{1-\epsilon}.
-\tag{5}
+\qquad\text{(5)}
 ```
 
 Thus retrograde competitors were included. Summing (4) and using $`|S_x-a|+|S_x+a|\ge 2a`$ yields
 
 ```math
 C_*\ge \min\left\{T,\frac{2a}{1+1/((1-\epsilon)(x-a))}\right\}.
-\tag{6}
+\qquad\text{(6)}
 ```
 
 Indeed any more expensive transfer already costs more than $`T`$. Taking $`T=1-e`$ proves strict positivity for each nontrivial pair. The argument covers coincident or antipodal directions and makes no stationary-point or symmetry assumption.
@@ -98,7 +98,7 @@ e=\sqrt{1-x^2+x^6}\to1,\qquad
 \alpha=2\arctan(x^3/b)\sim2x^3,\qquad
 C_*\sim2x^4,\qquad
 R\sim\frac1{2x}\sim\frac1{2\sqrt{2(1-e)}} .
-\tag{7}
+\qquad\text{(7)}
 ```
 
 Here and below asymptotics are for positive parameters tending to zero, and angles in asymptotic expressions are in radians. The endpoints are elliptic since $`x^6<x^2`$. Both branches of (2) are elliptic since $`x^3<x^2`$.
@@ -171,14 +171,14 @@ The map has a finite left edge for every fixed $`0<e<1`$. Define for $`0\le c<1`
 
 ```math
 M(c)^2=\max_{-1\le v\le1}\left[1+(1-v^2)\left(\frac2{1+cv}+\frac1{(1+cv)^2}\right)\right].
-\tag{8}
+\qquad\text{(8)}
 ```
 
 Then $`\lim_{\alpha\downarrow0} R=M(e)/2`$. A useful finite-angle certificate, when $`\epsilon=B/[2(1-e)]<1`$, is
 
 ```math
 1\le R\le \max\left\{1,\frac{B M(b)}{2a(1-\epsilon)(1-a/x)}\right\}.
-\tag{9}
+\qquad\text{(9)}
 ```
 
 Indeed the horizontal component in (3) is the scalar product of $`D`$ with $`(1,0)+(Lu/q)t`$, whose squared norm is $`1+u^2(2L/q+L^2/q^2)`$. For $`C\le B`$, (5) and $`q\ge(1-a/x)(1+bv)`$ bound its norm by $`M(b)/[(1-\epsilon)(1-a/x)]`$. Sum as in (6). Cost above $`B`$ needs no bound. This proves (9), and continuity of (8) gives the desired upper limit.

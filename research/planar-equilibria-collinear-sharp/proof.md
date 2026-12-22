@@ -37,7 +37,7 @@ D^2G[(h,k),(h,k)]=\frac34\sum_i m_i L_i^{-5/2}(k-2a_i h)^2 .
 ```
 For equality to zero both $k=2a_1 h$ and $k=2a_2 h$ must hold, forcing $h=k=0$. Thus $G$ has at most one stationary point, since along any nonconstant segment its directional derivative increases strictly. Differentiating $G$ in $s$ and $x$ gives the stationary equations
 ```math
-\sum_i m_i L_i^{-3/2}=1,\qquad \sum_i a_i m_i L_i^{-3/2}=0. \tag{1}
+\sum_i m_i L_i^{-3/2}=1,\qquad \sum_i a_i m_i L_i^{-3/2}=0.\qquad\text{(1)}
 ```
 
 The map $(x,y)\mapsto (x,x^2+y^2)$ pulls $G$ back to $V$ and has determinant $2y$. Every off-axis zero therefore comes from a stationary point with $s>x^2$, which gives precisely the pair $(x,\pm\sqrt{s-x^2})$. At each, the Hessian of $V$ is a congruence of the positive definite Hessian of $G$, since the first derivatives of $G$ vanish there. These zeros are simple.
@@ -55,7 +55,7 @@ d_i=b-a_i\ne0,\qquad w_i=\frac{m_i}{|d_i|^3}>0,\qquad
 ```
 By (1), $\sum_i w_i=1$ and $\sum_i a_i w_i=0$. In particular
 ```math
-\nu-\mu^2=\sum_i w_i(1/d_i-\mu)^2>0 \tag{2}
+\nu-\mu^2=\sum_i w_i(1/d_i-\mu)^2>0\qquad\text{(2)}
 ```
 because the nonzero $d_i$ are distinct and there are at least two.
 
@@ -77,7 +77,7 @@ Since $A>0$, the implicit function theorem solves $H_x=0$ uniquely nearby as $x=
 For $u=y^2$, the force components are $H_x$ and $2yH_u$. Thus on the graph $x=\xi(y^2)$ where the first component vanishes, the second component is
 ```math
 h(y,p_0)=2yK'(y^2)=\tfrac32(\nu-\mu^2)y^3+O(y^5).
-\tag{3}
+\qquad\text{(3)}
 ```
 In particular $\partial_y^3 h(0,p_0)=9(\nu-\mu^2)>0$. This is a zero of order exactly three after eliminating one regular equation. Equivalently, in local analytic coordinates $(F_{p_0,1},y)$, quotienting by the first equation leaves one equation equal to $y^3$ times an analytic unit, of local length three.
 
@@ -132,7 +132,7 @@ h(y,p(t,v))=v+(y-v)Q((y-v)^2,t)
 because writing $z=y-v$ leaves the first equation unchanged from height $z$ at $v=0$ and adds $v$ to the second component. Consequently the derivatives at $t=v=0$ satisfy
 ```math
 \partial_t h(0,p(t,v))=0,\quad \partial_v h(0,p(t,v))=1,\quad
-\partial_t h_y(0,p(t,v))=-\gamma. \tag{4}
+\partial_t h_y(0,p(t,v))=-\gamma.\qquad\text{(4)}
 ```
 
 By (3) the real analytic germ $h$ is regular of order three in $y$. Preparation gives

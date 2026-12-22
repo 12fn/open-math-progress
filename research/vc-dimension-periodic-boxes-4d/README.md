@@ -6,10 +6,10 @@
 
 **Verdict — proved, including a Lean 4 kernel check.** There exists a set $C\subset\mathbb T^4$ of size 16 such that for every $S\subseteq C$ some product $B$ of four closed circular intervals, each having two distinct endpoints, satisfies $B\cap C=S$. Thus
 ```math
-\boxed{\operatorname{VC}(\mathcal B_{\rm per}^4)\ge 16.}
+\boxed{\mathrm{VC}(\mathcal B_{\rm per}^4)\ge 16.}
 ```
 
-**Exact target.** NOVELTY.md, item 6 (unpublished note) calls for “A four-axis periodic box construction attaining 16.” The [source paper, p. 2, remark following Theorem 1.1](https://arxiv.org/pdf/2004.13861#page=2) reports “the lower bound $\operatorname{VC}(\mathcal B_{\rm per}^{4})\ge 15$” (formula typeset here). Pierre Gillibert, Thomas Lachmann and Clemens Müllner credit the computer-assisted bounds there to **Manfred Scheucher** by personal communication. The paper gives the baseline. The specific 16-point target comes from the shortlist.
+**Exact target.** NOVELTY.md, item 6 (unpublished note) calls for “A four-axis periodic box construction attaining 16.” The [source paper, p. 2, remark following Theorem 1.1](https://arxiv.org/pdf/2004.13861#page=2) reports “the lower bound $\mathrm{VC}(\mathcal B_{\rm per}^{4})\ge 15$” (formula typeset here). Pierre Gillibert, Thomas Lachmann and Clemens Müllner credit the computer-assisted bounds there to **Manfred Scheucher** by personal communication. The paper gives the baseline. The specific 16-point target comes from the shortlist.
 
 **Construction.** Take the permutation supplied in SHORTLIST.md, item 6 (unpublished note).
 

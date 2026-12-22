@@ -77,19 +77,19 @@ assume $`0<c\le k`$ for this construction.
    in each belief, and $`0\le U_1-U_0\le k`$.
 2. For arbitrary remaining list $`S`$ and $`0\le q\le p\le1`$,
    ```math
-   M_p U(q,S)\ \ge\ M_q U(p,S).                         \tag{I}
+   M_p U(q,S)\ \ge\ M_q U(p,S).\qquad\text{(I)}
    ```
 3. For $`0\le l\le p\le1`$, arbitrary $`S`$,
    $`0\le t\le1`$, $`m=(1-t)l+tp`$ and either component,
    ```math
-   U_x(m,S)\ge (1-t)(U_x(l,S)-c)+t U_x(p,S).              \tag{C}
+   U_x(m,S)\ge (1-t)(U_x(l,S)-c)+t U_x(p,S).\qquad\text{(C)}
    ```
    Thus a chord may overestimate
    the value, with a one-fee allowance at its lower end.
 
 4. At the endpoint,
    ```math
-   U_0(1,S)=U_1(0,S)-c.                                \tag{K}
+   U_0(1,S)=U_1(0,S)-c.\qquad\text{(K)}
    ```
 
 For (C) it suffices to check the full chord $`l=0,p=1`$.
@@ -102,7 +102,7 @@ the remainder at $`m`$.
 
 By convexity, to prove (I) it suffices to check
 ```math
-U_1(q,S)\ge M_q U(1,S).                              \tag{E}
+U_1(q,S)\ge M_q U(1,S).\qquad\text{(E)}
 ```
 Indeed the left side of (I) minus its right side is concave in $`p`$,
 zero at $`q`$ and nonnegative at 1.
@@ -111,7 +111,7 @@ Consider one forced wait of duration $`h>0`$, rate $`\lambda\ge0`$,
 $`\beta=e^{-\lambda h}`$. Its output is
 ```math
 W_x(P)=r_x+\beta M_{F_h(x)}U(F_h P),\qquad
-r_x=\int_0^h e^{-\lambda s}F_s(x)\,ds.                    \tag{1}
+r_x=\int_0^h e^{-\lambda s}F_s(x)\,ds.\qquad\text{(1)}
 ```
 Property 1 follows by composition and averaging. In particular
 ```math
@@ -124,7 +124,7 @@ and the allowance becomes $`\beta c\le c`$.
 
 Finally (K) gives the **one-sided** endpoint comparison for the wait
 ```math
-W_1(0,S)-W_0(1,S)\ge c.                       \tag{W}
+W_1(0,S)-W_0(1,S)\ge c.\qquad\text{(W)}
 ```
 In fact write $`u=F_h(0),s=F_h(1),S'=F_h S`$. In the first
 continuation decrease $`u`$ to 0 and bound the cost of a bad selected
@@ -150,7 +150,7 @@ A zero probe in a list can be omitted, since it just exchanges known bad
 channels and costs a fee. Thus for a possible first belief $`p`$, with
 others $`S`$, the option is
 ```math
-L_S(p)-c,\qquad L_S(p)=M_p V(0,S).                      \tag{2}
+L_S(p)-c,\qquad L_S(p)=M_p V(0,S).\qquad\text{(2)}
 ```
 After failure the discarded channel has zero belief, so allowing it in
 the remaining list makes no improvement. In particular
@@ -174,7 +174,7 @@ Here and below remove only the specified occurrence. That remaining
 list has fewer positives, so (E) already implies the required comparison.
 When there are no positives the comparison is unnecessary. Consequently
 ```math
-V_0(1,S)=\max\{W_0(1,S),\ W_1(0,S)-c\}.                  \tag{3}
+V_0(1,S)=\max\{W_0(1,S),\ W_1(0,S)-c\}.\qquad\text{(3)}
 ```
 The first term in (3) gives (E) by (E) for $`W`$, the second by (C)
 for $`W_1`$ with endpoints 0 and 1 and weight $`q`$.
@@ -228,7 +228,7 @@ $`1-\beta\le\lambda h`$. Equicontinuity on the compact state space
 gives a uniformly converging subsequence with converging scalars.
 Passing through the finite maximum and (1) gives
 ```math
-g_h h+H^h=T_h H^h                            \tag{5}
+g_h h+H^h=T_h H^h\qquad\text{(5)}
 ```
 at zero discount, $`H^h(s_*)=0`$. Every list uses exactly one
 continuation. All four properties survive centering and the limit.
@@ -283,7 +283,7 @@ assumptions on an obstacle. Use $`D^h=H_1^h-H_0^h`$. For $`x=0,1`$ put $`e_0=1,e
 rearranges to
 ```math
 H^h_x(F_hP)-H^h_x(P)\le
-h\{g_h+\lambda H^h_x(P)-x-e_xD^h(P)\}+O(h^2).             \tag{6}
+h\{g_h+\lambda H^h_x(P)-x-e_xD^h(P)\}+O(h^2).\qquad\text{(6)}
 ```
 The expansion is uniform by the coordinate Lipschitz and uniform
 bounds, $`r_x=h x+O(h^2)`$ and $`F_h(x)-x=h e_x+O(h^2)`$.
@@ -298,7 +298,7 @@ Thus along each flow the Lipschitz functions have a.e. derivatives
 satisfying
 ```math
 x+\partial_t H_x(F_tP)+ e_x D(F_tP)-\lambda H_x(F_tP)
-\le g,                                                \tag{7}
+\le g,\qquad\text{(7)}
 ```
 with equality for good and in strict continuation. This uses only
 absolute continuity along time.
@@ -320,7 +320,7 @@ flow term and a deterministic discount factor. We get
 \mathbb E\left[\int_0^T e^{-\lambda t}(x_t-g)\,dt
 -\sum_{s\le T}e^{-\lambda s}c+e^{-\lambda T}B_T\right]
 \le B_{\rm in}-c\,\mathbb E\sum_{s\le T,\,\text{leaving good}}
-e^{-\lambda s}.                       \tag{8}
+e^{-\lambda s}.\qquad\text{(8)}
 ```
 The first sum counts interventions with multiplicity. The identity
 before discarding slack subtracts the integrated deficit in (7) and
@@ -337,7 +337,7 @@ H_0(P)\ge H_0(0,P\setminus p),\qquad pD(0,P\setminus p)\ge c.
 Hence $`p\ge c/a`$. In the low-cost case the time away after any
 bad departure must be at least
 ```math
-\eta=-a\log(1-c/a^2)>0                  \tag{9}
+\eta=-a\log(1-c/a^2)>0\qquad\text{(9)}
 ```
 before reentry. For $`c\ge a^2`$ such reentry is impossible in finite
 time. Counts are therefore locally bounded deterministically.
@@ -390,7 +390,7 @@ Use zero discount and write $`A_{h,j}=(T_h^j U)(s_*)/(jh)`$.
 Then, with $`C=1+na\max(1,d)+a\max(1,d)`$,
 ```math
 A_{h,j}-\frac{a+na}{jh}\le g\le
-A_{h,j}+\frac{a+na}{jh}+\frac{C h}{c}.                     \tag{9a}
+A_{h,j}+\frac{a+na}{jh}+\frac{C h}{c}.\qquad\text{(9a)}
 ```
 In particular choosing $`h=1/m,j=m^2`$ gives explicit shrinking
 intervals using just finite recursions. Affine transitions and the

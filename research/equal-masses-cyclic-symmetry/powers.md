@@ -43,9 +43,9 @@ to be examined by monotonicity. For fixed $`l`$ the Hessian divided by
 $`\lambda`$ has the limiting form on trigonometric modes $`x,y`$ of frequency
 $`l`$ (averaging over the sites for the inner product)
 ```math
- \operatorname{avg}\big[x^2+y^2+(s+1)(y'+x)^2-(x'-y)^2\big]
+ \mathrm{avg}\,\big[x^2+y^2+(s+1)(y'+x)^2-(x'-y)^2\big]
  =
- \operatorname{avg}\big[(s+2)x^2-(x')^2+(s+1)(y')^2+2sxy'\big].
+ \mathrm{avg}\,\big[(s+2)x^2-(x')^2+(s+1)(y')^2+2sxy'\big].
 ```
 Indeed divide the two components of the displacement difference in
 Section 3 by the chord length. At a short step the limits up to a common
@@ -63,7 +63,7 @@ large $`s`$ where the radial block by itself need not be negative.
 For $`Q(v)\le1`$ we will use
 ```math
  \sup |v_j|\lesssim U=N^{-(1+\max(1,s))/2},\qquad
- \sup_{i<j}|u_i-u_j|/d_{j-i}\lesssim N^{-s/2}+U.          \tag{10}
+ \sup_{i<j}|u_i-u_j|/d_{j-i}\lesssim N^{-s/2}+U.\qquad\text{(10)}
 ```
 For $`s\ge1`$ the first bound follows by telescoping as in (5), and
 the second follows for all $`s`$ from individual nearest differences

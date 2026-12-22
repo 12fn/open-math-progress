@@ -79,7 +79,7 @@ Every use of the triangle inequality below is one such term.
 
 **B.** Let $`q=r_k`$. Deleting row $`k`$ loses $`d(q,\ell_a)`$ for each $`a>k`$. Each old row $`a>k`$ now has index $`a-1`$, so gains precisely $`d(r_a,\ell_a)`$. Appending $`p`$ contributes zero. Therefore
 ```math
-c_x+\Delta\Psi=-d(p,q)+\sum_{a=k+1}^m H(r_a,\ell_a;q)\le0. \tag{2}
+c_x+\Delta\Psi=-d(p,q)+\sum_{a=k+1}^m H(r_a,\ell_a;q)\le0.\qquad\text{(2)}
 ```
 
 **C.** Let $`p=\ell_k`$. Deleting column $`k`$ loses $`d(r_a,p)`$ for $`a<k`$. Each old column $`b>k`$ now has index $`b-1`$ and loses just $`d(r_{b-1},\ell_b)`$. The new column for $`q`$ adds $`d(r_a,q)`$ for $`a<m`$. Combining with the charge leaves

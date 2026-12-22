@@ -31,7 +31,7 @@ All decimals are rational. Put $L=[.4145,.4355]$ and $I=(.12,.13)$.
 positive derivatives. Take either ordering $(u,w)$ of the two rotations.
 At every $h_*\in L$ with
 $$
- u(h_*)=p/q,\quad (p,q)=1,\quad q>2,\qquad q w(h_*)\notin\mathbb Z,       \tag{1}
+ u(h_*)=p/q,\quad (p,q)=1,\quad q>2,\qquad q w(h_*)\notin\mathbb Z,\qquad\text{(1)}
 $$
 there are two distinct real analytic local families through the
 $q$-fold traversal. Analyticity is in regularized section coordinates.
@@ -107,7 +107,7 @@ field. This only changes representatives. With
 $D_0=\Gamma+3r^2-3x^2-2\ell_0$ the resulting equations are
 $$
  a'=v,\quad b'=c-2irb,\qquad
- v'=-D_0 a+6rx b,\quad c'=-D_0 b+6rx a-2ir c .                   \tag{2}
+ v'=-D_0 a+6rx b,\quad c'=-D_0 b+6rx a-2ir c .\qquad\text{(2)}
 $$
 They follow by differentiating $K$ in real coordinates. The lifts of
 $R_1,Z$ take $(u_0,w_0)$ to $(\bar u_0,-\bar w_0)$ and $(a,-b,v,-c)$
@@ -138,7 +138,7 @@ Use the following two local sections at fixed $\Gamma=g(h)$.
   derivative is $-\sqrt2$. Solve for $\Im a,v$ with diagonal
   entries $\sqrt2,-\sqrt2$. In particular
   $$
-   a=i\eta,\qquad \eta=\Im(\bar b c)/v .                         \tag{3}
+   a=i\eta,\qquad \eta=\Im(\bar b c)/v .\qquad\text{(3)}
   $$
 
 Phase choice is analytic by division by the modulus of a nonvanishing
@@ -146,7 +146,7 @@ coordinate. Infinitesimal phase changes are imaginary on the real
 vertical variables, leaving the stated section derivatives unchanged.
 By the analytic implicit function theorem each section has coordinates
 $X=(\Re b,\Im b,\Re c,\Im c)$. The solved variables are even in $X$
-since $Z$ acts by $-I$. With $R=\operatorname{diag}(1,-1,-1,1)$
+since $Z$ acts by $-I$. With $R=\mathrm{diag}(1,-1,-1,1)$
 the actions of $R_1$ at P and C are $R,-R$ respectively. The extra
 minus restores the sign of $v$ at C. Those of $R_3$ are the opposite
 ones.
@@ -171,7 +171,7 @@ endpoints of $L$.
 Write $(B,W)=(\delta b,\delta c)$. Linearizing (2) along the vertical arc gives
 $$
  B'=W-2iA^2 B,\qquad
- W'=-(g+3A^4)B+12A^4\Re B-2i A^2 W .                            \tag{4}
+ W'=-(g+3A^4)B+12A^4\Re B-2i A^2 W .\qquad\text{(4)}
 $$
 Time and phase corrections contribute zero since $b=c=0$ identically
 along the arc. Let $F$ be the fundamental matrix from P to C in the
@@ -179,7 +179,7 @@ order of $X$. That arc needs no phase correction. By reversal the next
 passage has derivative $-R F^{-1} R$. Thus with $G=R F^{-1}R$ the
 derivatives of first returns to P and C are
 $$
- M=-GF,\qquad N=-FG=FMF^{-1}.                                   \tag{5}
+ M=-GF,\qquad N=-FG=FMF^{-1}.\qquad\text{(5)}
 $$
 At P the fixed-energy section in physical variables is transverse.
 The multipliers here are therefore the reduced multipliers. In
@@ -232,7 +232,7 @@ $$
  .68&<\sigma<.74,& .90&<\tau<.92,\\
  -2.6&<\sigma_h<-2.2,& -.38&<\tau_h<-.35,\\
  \sigma(.4145)&>.731,&\sigma(.4355)&<.683 .
-\end{aligned}                                                    \tag{6}
+\end{aligned}\qquad\text{(6)}
 $$
 The positive discriminant gives analytic roots by the quadratic
 formula, since the return entries are analytic in height.
@@ -240,12 +240,12 @@ Thus both rotations are analytic with
 $u_\lambda'=-\lambda_h/(2\pi\sqrt{1-\lambda^2})>0$.
 Moreover $\cos(\pi/4\pm\pi/100)$ lies strictly between .683
 and .731 by $\pi/100<.032$, $1-t^2/2\le\cos t\le1$ and
-$|\sin t|\le|t|$. This proves $I\subset\operatorname{int}\xi(L)$
+$|\sin t|\le|t|$. This proves $I\subset\mathrm{int}\,\xi(L)$
 and uniqueness of each corresponding height. By analytic inversion
 $Y$ is defined near $\xi(L)$, and the same lemma gives
 $$
  .239<Y'<.279,\qquad -3.6<Y''<-2.8,
- \quad .06904<Y(1/8)<.06905,\quad .258<Y'(1/8)<.259 .            \tag{7}
+ \quad .06904<Y(1/8)<.06905,\quad .258<Y'(1/8)<.259 .\qquad\text{(7)}
 $$
 
 For each ordered block $(i,j)$ the first-row off-diagonal $U_{ij}$
@@ -291,7 +291,7 @@ $$
  \begin{cases}
  (q,+1)&q\text{ odd},\\
  (q/2,-1)&q\text{ even}.
- \end{cases}                                                    \tag{8}
+ \end{cases}\qquad\text{(8)}
 $$
 In the first two rows $d$ is odd and the source is P, so the target
 is C. In the third row $d$ is even and the target equals the source.
@@ -308,7 +308,7 @@ ends gives the backward shot. Taking $d$ returns backwards and then
 $d$ transfers forwards gives that same backward shot. Hence as germs
 $$
  B\mathcal H_h A=\mathcal H_h\mathcal P_h^{-d},\qquad
- B H_d=H_d U^{-d} A.                                          \tag{9}
+ B H_d=H_d U^{-d} A.\qquad\text{(9)}
 $$
 For example if $d=2m+1$ then $H_d=FM^m$ and
 $B F M^m x=F M^m M^{-(2m+1)}x$ for $Ax=x$. This agrees with
@@ -340,7 +340,7 @@ signs $+,-$ respectively. They form a basis of the target plane.
 Applying $H_d L_\lambda(-\alpha_v)$ to
 $L_\lambda(\alpha_v)x_v$ now gives
 $$
- H_d x_v=\cos\alpha_v\, b_v^+ + \sin\alpha_v\, b_v^- .          \tag{10}
+ H_d x_v=\cos\alpha_v\, b_v^+ + \sin\alpha_v\, b_v^- .\qquad\text{(10)}
 $$
 In particular the two vectors $b_w^{-\delta}, b_u^{-\delta}$ are a
 basis of the forbidden target eigenspace. Along the source fixed space
@@ -356,7 +356,7 @@ $$
  \begin{cases}
  \sin(\pi q v(h)) & q\text{ odd},\\
  \cos(\pi q v(h)/2) & q\text{ even}.
- \end{cases}                                                    \tag{11}
+ \end{cases}\qquad\text{(11)}
 $$
 For $4\mid q$ this is also the same-section Chebyshev projection
 of [base (6)](base/proof.md).
@@ -496,10 +496,10 @@ the invertible linear rescaling $(x,y,z)\mapsto(x/e,y/e,z)$.
 Start counting at any P hit and let $v_P\ne0$ be its section
 variation at zero. The $q$ consecutive rescaled P positions tend to
 $$
- \big(2\sqrt{h_*}\,\operatorname{pr}_B M^j v_P,\ h_*\big),
-       \qquad 0\le j<q,                                         \tag{12}
+ \big(2\sqrt{h_*}\,\mathrm{pr}_B M^j v_P,\ h_*\big),
+       \qquad 0\le j<q,\qquad\text{(12)}
 $$
-where $\operatorname{pr}_B$ extracts the first two real coordinates.
+where $\mathrm{pr}_B$ extracts the first two real coordinates.
 By §3 and (1) the vectors $M^j v_P$ in the basis
 $v_P,D_\lambda v_P$ are the vertices of a regular $q$-gon in
 some order. By §4 the horizontal map is invertible on that plane.
@@ -538,7 +538,7 @@ For completeness, a vertical-plane time reflection through the
 vertical axis must be one of these two on a nonplanar orbit.
 In position form the Hill equation is
 $$
- \ddot Q+2e_z\times\dot Q=-Q/r^3+\operatorname{diag}(3,0,-1)Q .
+ \ddot Q+2e_z\times\dot Q=-Q/r^3+\mathrm{diag}(3,0,-1)Q .
 $$
 A vertical reflection anticommutes with $e_z\times$. Substituting
 the reflected time-reversed solution forces the reflection to

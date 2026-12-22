@@ -30,7 +30,7 @@ Indeed these are the two costs of earning one on a single chore. A mixture has t
 
 ```math
  t\text{ clears}\quad\Longleftrightarrow\quad
- \#\{i:nU_i<t\}\ \le t\le\ \#\{i:nU_i\le t\}.                 \tag{1}
+ \#\{i:nU_i<t\}\ \le t\le\ \#\{i:nU_i\le t\}.\qquad\text{(1)}
 ```
 
 For sufficiency, distribute the residual first-chore earnings among indifferent agents within their capacities, completing each agent's earnings to one on the second chore. Dividing the respective earnings by the two prices gives nonnegative quantities summing to one on each chore. This derives the needed form of the paper's Lemma 6 directly.
@@ -95,7 +95,7 @@ For the moment only assume independent atomless $`U_i`$. Almost surely no pair t
 
 ```math
  S_{k-1}< k\le S_k
- \quad\Longleftrightarrow\quad W_{k-1}\le0\le W_k.            \tag{2}
+ \quad\Longleftrightarrow\quad W_{k-1}\le0\le W_k.\qquad\text{(2)}
 ```
 
 This gives precisely one strict split in that bin when (2) holds, regardless of the bin's occupancy.
@@ -109,7 +109,7 @@ Let $`J=\#\{k:1\le k\le n, W_k=0\}`$, including the compulsory final return. Sin
 Summing between any two consecutive zeros, starting with time zero, gives exactly one, even for a single step. There are $`J`$ splits and $`J-1`$ cuts. The profile argument in §1 now gives the pointwise identity
 
 ```math
- M=2J-1.                                                     \tag{3}
+ M=2J-1.\qquad\text{(3)}
 ```
 
 ## 4. Counting the returns

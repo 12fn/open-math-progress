@@ -136,7 +136,7 @@ prevents either vertex from selecting a forward edge.
 Use $A=T_2,B=T_1,C=T_3$ also for the letter matrices and $M(w)$
 for the ordered product, with empty product $I$. Then
 $$
-                           z(w)=\operatorname{tr} M(w).
+                           z(w)=\mathrm{tr}\, M(w).
 $$
 In fact, fixing the state on the initial rung and returning to it
 counts all compatible tile choices. Every perimeter edge and every rung
@@ -251,7 +251,7 @@ to BB. Thus every word containing A admits a strict decrease.
 as $P^{e_i} B P^{e_i}$, with $e_i=0$ at B and $e_i=1$ at C.
 Cycling the initial power of $P$ to the end gives
 $$
-             z(w)=\operatorname{tr}\prod_{i=1}^{h}
+             z(w)=\mathrm{tr}\,\prod_{i=1}^{h}
                     (B P^{e_i\mathbin{\mathrm{xor}} e_{i+1}}),
              \qquad e_{h+1}=e_1.
 $$
@@ -323,11 +323,11 @@ Only the final trace needs to correspond to a B,C word. It remains to
 compare configurations with exactly two changes.
 
 These configurations have traces
-$\operatorname{tr}(D B^p D B^q)$, with $p+q=h-2$. We show that if
+$\mathrm{tr}(D B^p D B^q)$, with $p+q=h-2$. We show that if
 $p,q\ge1$ this is strictly larger than
-$\operatorname{tr}(DD B^{p+q})$. Define
+$\mathrm{tr}(DD B^{p+q})$. Define
 $$
- f(X,Y)=\operatorname{tr}(D X D Y)-\operatorname{tr}(D D X Y),
+ f(X,Y)=\mathrm{tr}(D X D Y)-\mathrm{tr}(D D X Y),
  \qquad L=B^8.
 $$
 For powers of B the expression is symmetric in its arguments by cyclicity

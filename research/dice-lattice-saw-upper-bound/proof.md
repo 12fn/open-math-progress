@@ -96,13 +96,13 @@ coordinates. No assertion that the rest of the lattice is vacant is made.
 * Otherwise the successor must be a row $`j`$ with
   ```math
   F_{u,v}(S_j)\subseteq S_i\cup\{0\}.
-  \tag{1}
+\qquad\text{(1)}
   ```
 * Write $`M_{ij}`$ for the number of moves with successor $`j`$.
   For fixed positive integers $`P,Q`$ check at every row
   ```math
   Q\sum_j M_{ij} w_j\le P w_i .
-  \tag{2}
+\qquad\text{(2)}
   ```
   This is a sum over individual moves even when their successors coincide.
 
@@ -120,7 +120,7 @@ In particular for $`m\ge0`$,
 E_{m+1}\le 12 (M^m\mathbf{1})_1
 \le 12 (M^m w)_1
 \le 12 w_1 (P/Q)^m .
-\tag{3}
+\qquad\text{(3)}
 ```
 Here $`\mathbf{1}\le w`$ and multiplication by a nonnegative matrix
 preserves entrywise inequalities, so the last inequality follows by

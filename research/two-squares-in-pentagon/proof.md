@@ -22,14 +22,14 @@ $$
 $$
 Use the midpoint of a horizontal base as origin and the inward normal as positive vertical. The center is $(0,R)$ since half an edge has length $R\tan36^\circ$. The five half-planes of $P$ are
 $$
- -y\le0,\qquad \pm x-py\le\tfrac12,\qquad \pm r x+y\le H. \tag{1}
+ -y\le0,\qquad \pm x-py\le\tfrac12,\qquad \pm r x+y\le H.\qquad\text{(1)}
 $$
 The lower side lines meet the base at its endpoints and have outward normals at $108^\circ$ from the upward vertical. The roof normals are at $36^\circ$ from that vertical and their length in (1) is $G$, giving offset $GR$ from the center.
 
 We will use
 $$
  M=\frac{2H+r}{K},\qquad .72<r<.73,\quad 0<p<1/3,\quad
- 1.39525645615498<M<1.39525645615499. \tag{2}
+ 1.39525645615498<M<1.39525645615499.\qquad\text{(2)}
 $$
 The first equality follows from $2r(2H+r)=5+r^2$. Here and below finite decimals denote rationals. To check the bounds, squaring gives
 $2.23606797749978969<\sqrt5<2.23606797749978970$.
@@ -75,13 +75,13 @@ Add that inequality to the following multiples of the support inequalities from 
 These are positive by (2). The three normals weighted for $A$ sum to $(-t,-1)$ and the two for $B$ sum to $(t,1)$. Both centers therefore cancel. Let $A(t,z)$ be $W_z(n)$ plus the weighted $W_z$'s of the first three rows and $B(t,z)$ the corresponding expression for the last two. We used $W_z(-n)=W_z(n)$. With separate orientation variables for the squares, the inequality becomes
 $$
  \frac{L_A}{2h_A}A(t,z_A)+\frac{L_B}{2h_B}B(t,z_B)
- \ \le\ H+\frac{r-t}{2}. \tag{3}
+ \ \le\ H+\frac{r-t}{2}.\qquad\text{(3)}
 $$
 
 We prove the following uniform estimates in §3, writing $b=7/10$.
 $$
  A(t,z),\ B(t,z)\ \ge\ (K-bt)\sqrt{1+z^2}
- \qquad (0\le t\le1/3,\ |z|\le1). \tag{4}
+ \qquad (0\le t\le1/3,\ |z|\le1).\qquad\text{(4)}
 $$
 At $t=0$, each inequality is strict if $z\ne0$. Substitution into (3) yields
 $$
@@ -95,12 +95,12 @@ Indeed $bM<1$ by (2), so the last inequality is strict for $t>0$. The factor on 
 
 Set $k=|z|$. Since $h-1=k^2/(h+1)$, we have
 $$
- K(h-1)\le 1.365 k^2,\qquad K(h-1)\le1.15k. \tag{5}
+ K(h-1)\le 1.365 k^2,\qquad K(h-1)\le1.15k.\qquad\text{(5)}
 $$
 For the second bound, $h\le1+.42k$ follows on squaring for $0\le k\le1$, and $2.73\cdot.42<1.15$. We will also use
 $$
  K(h-1)\le k \quad (k\le .73),\qquad
- K(h-1)<2k-r\quad (.73\le k\le1). \tag{6}
+ K(h-1)<2k-r\quad (.73\le k\le1).\qquad\text{(6)}
 $$
 The first follows from (5), strictly for $k>0$. For the second, the convex function $2.73(\sqrt{1+k^2}-1)-2k+.73$ is negative at both endpoints by (5) with coefficient $2.73$ in place of $K$. Convexity follows from the triangle inequality for the norm of $(1,k)$.
 
@@ -114,7 +114,7 @@ $$
 $$
 It remains to show
 $$
- .75k+(2-p)tz+|t-z|-.3t\ \ge\ K(h-1). \tag{7}
+ .75k+(2-p)tz+|t-z|-.3t\ \ge\ K(h-1).\qquad\text{(7)}
 $$
 * If $z\le0$, the left side is at least $1.75k+.7t-2tk$. Using $k\le1,\ t\le1/3$, this is at least $1.75k-1.3tk\ge(1.75-1.3/3)k$, enough by (5).
 * If $0\le z\le1/2$, write $d=|t-z|$. We have $t\le k+d$ and $k^2\le tk+kd$. The left side is at least $.45k+1.5tk+.7d$, which dominates $1.365k^2$ since $1.365k\le .6825$.
@@ -132,7 +132,7 @@ $$
 where $x_+=\max(x,0)$. This follows by expanding $W_z$ and using $1\pm rz>0$. Thus it suffices to show
 $$
  bt+(2t-m)z+|t-z|+(1+m)(z-r)_++(1-m)(-z-r)_+
- \ \ge\ K(h-1). \tag{8}
+ \ \ge\ K(h-1).\qquad\text{(8)}
 $$
 * If $z\ge0$ and $k\le1/2$, then $2t-m\ge.6t$, and $bt+|t-z|\ge bk$. Use $1.365k^2\le .6825k$.
 * If $z\ge0$ and $k\ge1/2$, the first three terms are at least $k+(.6k-.3)t\ge k$. Adding the fourth gives at least $k+(k-r)_+$. Apply (6).

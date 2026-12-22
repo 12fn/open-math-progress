@@ -134,7 +134,7 @@ Let \(R(t)\) be the continuous function affine on \([0,T]\) and \([T,1]\) with
 \]
 It is positive. The following inequalities hold for **any** independently chosen references and every \(t\) in the unit interval.
 \[
- \boxed{\quad P\ge 1+(d_A-K)R(t),\qquad Q\ge d_B R(t).\quad} \tag{1}
+ \boxed{\quad P\ge 1+(d_A-K)R(t),\qquad Q\ge d_B R(t).\quad}\qquad\text{(1)}
 \]
 We prove them in §6. To see why these are useful, \(Q>0\) and the cost order give
 \[
@@ -213,7 +213,7 @@ For a row of role \(p\) form the weighted projection \(W=(mL_i^p+(100-m)L_j^p)/1
 \begin{array}{ll}
  A & W(n/8,t)-1+(K-H_n)R(t)\ \ge0,\\
  B & W(n/8,t)-H_n R(t)\ \ge0 .
-\end{array} \tag{2}
+\end{array}\qquad\text{(2)}
 \]
 The check gives 70 strictly positive differences and 14 zeros. For instance the row with \(m=33\) uses A vertices 1 and 2. At \(z=1/2,t=T\) both vertices give \((1+T)/2\). Thus its corner difference reduces to \((T-1)/2+(K-q/2)r=0\). The same test permits nonzero weights on two vertices even when neither alone gives the bound over the entire rectangle.
 

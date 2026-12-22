@@ -31,7 +31,7 @@ L_f=1+R_1R_2R_3,\qquad X_f=s_1 s_2 s_3
 using the three incident segments. By the cell calculation each of the three unshared edges at $f$ has resistance $L_f$. We have
 ```math
 \sum_f (L_f-X_f)=O(h^2).
-\tag{M1}
+\qquad\text{(M1)}
 ```
 Indeed, expand with $R_i\le s_i+2$. Any pair of distinct segments occurs together at most once, each segment has at most two ends, and there are at most $h$ cells.
 
@@ -47,7 +47,7 @@ For a branch $f$ let $N_f$ count vertex pairs whose assigned path includes $f$. 
 ```math
 K\le \tfrac23\sum_f N_f L_f + O(h^4)
 \le \tfrac23(n^2/3+6n)\sum_f L_f+O(h^4).
-\tag{M2}
+\qquad\text{(M2)}
 ```
 
 ## 3. Concentration of the cubic sum
@@ -66,7 +66,7 @@ Conversely, in any starphene contracting each entire arm (including its root pai
 ```math
 K\ge B(a,b,c):=\tfrac23 M\sum_{i<j} n_i n_j,\qquad
 n_i=4a_i+2,\quad M=1+\prod_i(a_i+1).
-\tag{M3}
+\qquad\text{(M3)}
 ```
 Indeed a triangle has resistance $2M/3$ per pair. For balanced arms the lower bound is $32h^5/243+O(h^4)$ and the upper bound has the same leading term. Hence for any sequence of maximizers as $h\to\infty$, $F\to1/27$ and there is a branch $f$ with three incident lengths $s_i=h/3+o(h)$.
 
@@ -85,7 +85,7 @@ All shared edges in the three long segments including the end interfaces number 
 Unshared straight-cell costs remain $O(h\log(h+1))$. For the other nonsuppressed cells except $f$, at most one incident segment per cell is among the three long ones, since the suppressed tree is simple. The sum of the remaining segment lengths is at most $d$. The sum over those cells of products of incident $(s_e+2)$ is $O(h(d+1)^2)$. Indeed for the three far endpoints of the long segments use $O(h)$ times two factors at most $d+2$ each (absent factors count as one). Elsewhere the sum of all incident factors is $O(d+1)$ by counting endpoints, so products of up to three factors sum to $O((d+1)^3)$. These estimates include leaves and turns. Thus
 ```math
 K\le \tfrac23(n^2/3)L_f + O\big(h^3\log(h+1)+h^3(d+1)^2\big).
-\tag{M4}
+\qquad\text{(M4)}
 ```
 
 By AM–GM, $L_f\le1+((h+2-d)/3)^3$. In the balanced starphene $`M_*=1+((h+2)/3)^3+O(h)`$, by rounding with deviations summing to zero, and $\sum n_i n_j$ over $`i<j`$ equals $n^2/3-O(1)$. Hence $`M_*-L_f\ge c_0 d h^2`$ for some absolute $c_0>0$ eventually, by expanding the cubes and using $d=o(h)$. The error in (M4) is $o(dh^4)$, as is the rounding loss $O(h^3)$ from the pair count in (M3). This contradicts maximality. Every sufficiently large maximizer is therefore a starphene.
@@ -97,14 +97,14 @@ The preceding argument gives $a_i=h/3+o(h)$ for a sequence of maximizing stars. 
 Use the notation of the [main formula](proof.md), with root index 0. Here $M\asymp h^3$, $P_i\asymp h^2$. For one arm of length $l$ put $x=l+1$, $z=2l+1$, $\epsilon=1/P_i$, $H_l=\sum_{k=1}^l 1/k$. Its longitudinal sum satisfies
 ```math
 L(l)=x\{8l^2+z(n-2z)H_l\}+O(h+\log h).
-\tag{M5}
+\qquad\text{(M5)}
 ```
 Indeed the two reciprocal rail conductances in step $j$ are $(x+\epsilon)/(l-j)$ and $(x+\epsilon)/(j+1+\epsilon)$, $`0\le j<l`$. Replacing $\epsilon$ by 0 costs at most $O(h^2\epsilon(H_l+x\sum_{k\le l} k^{-2}))$, using the $O(h^2)$ numerators. The even terms after division by $x$ sum to $2nl-4l(l+1)$. For the odd ones expand $(z-2k)(n-2z+4k)/k$ with $k=j+1$. This gives (M5).
 
 For the transverse matrix $A$ of this arm write $G=A^{-1}$, $r=2G_{00}$ and $r'=-2\sum_j G_{0j}^2$. We record
 ```math
 \mathrm{tr}\,G=o(h^2),\qquad r/h\longrightarrow \gamma
-\tag{M6}
+\qquad\text{(M6)}
 ```
 with the *same* constant for every such near-balanced sequence. For the first assertion, view $A$ as the grounded Laplacian of the column path with conductances $2/(x+\epsilon)$ to ground at even positions. The diagonal $G_{jj}$ is resistance to ground, by completing the square. It is $O(h)$ everywhere, by moving at most one step to an even site and then to ground. Away from the first and last $\lceil h^{2/3}\rceil$ columns, spread one unit evenly to $\lfloor h^{1/3}\rfloor$ consecutive even sites nearby and then to ground. They may all be taken to the right within $2\lfloor h^{1/3}\rfloor$ steps. All rail resistances used are $O(h^{1/3})$ by the displayed reciprocals above, currents on the path are at most one and the ground-edge cost is $O(h^{2/3})$ in total. This proves even $`\mathrm{tr}\,G=O(h^{5/3})`$. Also $`|r'|\le 2(\mathrm{tr}\,G)^2`$ by positive definiteness.
 

@@ -19,14 +19,14 @@ are nonzero, with both degrees in $`\{d-1,d\}`$. In $\mathbb A^2\times(\mathbb G
 ```math
 r_i^{q_i}=(z-a_i)(w-b_i),\qquad
 (F,G)=\sum_i m_i r_i^{-p_i}(z-a_i,w-b_i).
-\tag{1}
+\qquad\text{(1)}
 ```
 In particular $z,w$ are independent and may be zero. All choices of the distance variables count.
 
 **Theorem.** For every allowed input the scheme is finite and its length, the dimension of its coordinate algebra or equivalently the sum of its local lengths, is
 ```math
 \boxed{N=Q\left[d^2+E^2-\sum_i s_i^2+\sum_i e_i(l_i+h_i)\right].}
-\tag{2}
+\qquad\text{(2)}
 ```
 On each nonempty degree pattern the generic fiber is simple. In fact at any admissible input a generic change of the two constant coefficients alone gives $N$ distinct points. The family is finite locally free on each pattern, as shown in [a second proof by scaling](continuation.md).
 
@@ -43,14 +43,14 @@ We give a direct intersection proof on each individual fiber. The construction f
 
 Let $A$ be the smooth projective curve obtained by normalizing the $z$-line $\mathbb P^1$ after adjoining $u_i^{q_i}=z-a_i$ for all $i$. The finite chart with these relations is free of rank $Q$ by successive monic division. It is smooth since away from the site fibers the root derivatives are units, and over $a_i$ one uses $u_i$ as parameter and solves for all other roots with unit derivatives. The same facts hold for each initial segment of the list. Inductively the chart is integral. Before adding $u_i$, at any point above $a_i$ the function $z-a_i$ is a uniformizer, so the next extension has degree $q_i$ by Eisenstein (or is trivial for $q_i=1$). Freeness embeds the affine ring in the resulting generic field. Hence this smooth chart is exactly the normalization over the affine line. Write $A_i$ for the reduced fiber over $a_i$. It has $Q/q_i$ points, each of index $q_i$, including when $q_i=1$.
 
-Put $L=\operatorname{lcm}_i q_i$, $\lambda_i=L/q_i$. At any point above infinity the pole order of $z$ is divisible by every $q_i$. It is at most $L$, since over the completed base $\mathbb C((x))$, $x=1/z$, all roots lie in $\mathbb C((x^{1/L}))$ by the expansions
+Put $L=\mathrm{lcm}_i q_i$, $\lambda_i=L/q_i$. At any point above infinity the pole order of $z$ is divisible by every $q_i$. It is at most $L$, since over the completed base $\mathbb C((x))$, $x=1/z$, all roots lie in $\mathbb C((x^{1/L}))$ by the expansions
 ```math
 u_i=\zeta_i x^{-1/q_i}(1-a_i x)^{1/q_i},\qquad \zeta_i^{q_i}=1.
 ```
 Indeed the completion at that point is generated over the completed base by the images of the roots, since the generated finite extension is complete and contains the dense function field. Thus the index is $L$. The sum of the indices is $Q$ since the residue fields are complex, so $A_\infty$ reduced has $Q/L$ points. At any such point choose a parameter $t$ and write
 ```math
 z=t^{-L}Z,\qquad u_i=t^{-\lambda_i}U_i
-\tag{3}
+\qquad\text{(3)}
 ```
 with units $Z,U_i$. Use the analogous curve $B$ with $w,b_i,v_i$, and write $P=A\times B$. Remove the site and infinity fibers on both factors to get the affine open $P^\circ$.
 
@@ -58,9 +58,9 @@ On this open set $r_i=u_i v_i$ realizes the distance relations. Conversely on th
 ```math
 f=F-\sum_i m_i u_i^{-c_i}v_i^{-p_i}=0,\qquad
 g=G-\sum_i m_i u_i^{-p_i}v_i^{-c_i}=0.
-\tag{4}
+\qquad\text{(4)}
 ```
-The coordinate algebra upstairs is a free module of rank $Q$ over that of $X$. Thus finite dimension upstairs implies finite dimension downstairs, and the upstairs length is $Q\operatorname{length}(X)$ even for nonreduced algebras.
+The coordinate algebra upstairs is a free module of rank $Q$ over that of $X$. Thus finite dimension upstairs implies finite dimension downstairs, and the upstairs length is $Q\mathrm{length}(X)$ even for nonreduced algebras.
 
 ## 2. Compactification
 
@@ -101,7 +101,7 @@ Since $\lambda_j p=k+L-dL$, the representatives after multiplication by $t^{dL}y
 f_0=y^p C-A_0 t^k,\qquad
 g_0=t^{\delta L}\big(y^c D_0-B_0 t^{k+(1-\delta)L}\big)
 =t^{\delta L}g_1.
-\tag{5}
+\qquad\text{(5)}
 ```
 Here $A_0=m_j U_j^{-c}, B_0=m_j U_j^{-p}$ are units, and $C,D_0$ are the remainders of (4) with index $j$ omitted, multiplied by $t^{dL},t^{h_j L}$ respectively. To see regularity of $D_0$ when $h_j=d-1$, note that the coefficient of $z^d$ in $G$ is identically zero. Thus $\deg_z G\le h_j$ in either case. The other force terms after omission vanish at $t=0$, even for $h_j=0$. The residue of $D_0$ is $Z(0)^{h_j}$ times the nonzero coefficient of $z^{h_j}$ in $G(z,b_j)$. Similarly $C$ is regular, with residue $Z(0)^d F_d(1,0)$, a unit when $\delta=1$ by the leading-form hypothesis.
 
@@ -120,7 +120,7 @@ Its determinant is a unit. This gives length $kc$ if $\delta=0$. If $\delta=1$, 
 The last quotient has length $Lp$ since $k\ge L$ and $C$ is a unit, so $(f_0,t^L)=(y^p,t^L)$. Thus at each point the length is
 ```math
 kc+(d-h_j)Lp_j.
-\tag{6}
+\qquad\text{(6)}
 ```
 Swapping $z,w$, the two equations and the site coordinates gives $kc+(d-l_j)Lp_j$ at $A_j\times B_\infty$, with no other intersection at a single infinity.
 
@@ -150,17 +150,17 @@ For effective $I,J$ of degrees $i,j$ on $A,B$ respectively,
 ```
 Indeed subtract the horizontal fibers for $J$ one at a time, with restriction a trivial line on $A$, then the vertical fibers for $I$, with restriction $\mathcal O_B(-J)$ up to a constant line. Use the restriction exact sequences, including for repeated fibers, and the decrease by one in curve Euler characteristic upon subtracting a point. Taking the alternating sum gives
 ```math
-\operatorname{length}Y=\chi(\mathcal O_Y)=(D+H)^2-2DH=D^2+H^2.
+\mathrm{length}\,Y=\chi(\mathcal O_Y)=(D+H)^2-2DH=D^2+H^2.
 ```
 For finite crossings the number of points per ordered pair $i\ne j$ is $(Q/q_i)(Q/q_j)$. For a single infinity and index $i$ it is $(Q/L)(Q/q_i)$ in each orientation. For two infinities it is $(Q/L)^2$. Therefore the three boundary totals **divided by** $Q^2$ are respectively
 ```math
 S^2-\sum_i s_i^2,\qquad
 \sum_i\big[2(d+s_i)s_i+(2d-l_i-h_i)e_i\big],\qquad d^2 .
 ```
-The remaining length upstairs equals $Q\operatorname{length} X$ by the free cover. Consequently
+The remaining length upstairs equals $Q\mathrm{length}\, X$ by the free cover. Consequently
 ```math
 \begin{aligned}
-\operatorname{length} X/Q
+\mathrm{length}\, X/Q
 &=(d+S)^2+(d+E)^2-(S^2-\textstyle\sum_i s_i^2)\\
 &\quad -\sum_i\big[2(d+s_i)s_i+(2d-l_i-h_i)e_i\big]-d^2\\
 &=d^2+E^2-\sum_i s_i^2+\sum_i e_i(l_i+h_i).

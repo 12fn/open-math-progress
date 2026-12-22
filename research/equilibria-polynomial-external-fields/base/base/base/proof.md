@@ -46,7 +46,7 @@ Only $`0<h_1<\cdots<h_n\le L`$, $`L<c_1`$, gaps $c_{i+1}-c_i>L$, $c_n\le C$ and 
 &(0,A_i+W_i,B_i+h_i+W_i) &&(i\le n),\\
 &(0,X,F_1,\ldots,F_n),\quad (0,Y,G_1,\ldots,G_n),\\
 &F_i=T+A_i+3W_i,\qquad G_i=T+2h_i+B_i+3W_i.
-\end{aligned} \tag{1}
+\end{aligned}\qquad\text{(1)}
 ```
 
 ### Restrictions on ties
@@ -55,12 +55,12 @@ For $`i<n`$, $A_i=\min(X,c_i)$ if $X\ne c_i$, and $A_i\ge c_i$ otherwise. The sa
 
 If $A_i,B_i$ are not both greater than $C$, put $m=\min(A_i,B_i+h_i)\le C+L$. At $W_i=-m$ both force costs are at least $T-2m>0$. A distance tie requires $W_i\le-m$. Thus an active index of this kind must satisfy
 ```math
-A_i=B_i+h_i,\quad A_i+W_i<0,\quad G_i=F_i+h_i. \tag{2}
+A_i=B_i+h_i,\quad A_i+W_i<0,\quad G_i=F_i+h_i.\qquad\text{(2)}
 ```
 
 We record a geometry fact even for indices with no activity. If $A_i=B_i+h_i$ and $A_j=B_j+h_j$ with $`i<j`$, then
 ```math
-Y=c_i-h_i,\qquad X=c_i-h_i+h_j. \tag{3}
+Y=c_i-h_i,\qquad X=c_i-h_i+h_j.\qquad\text{(3)}
 ```
 In fact $`i<n`$, and at least one of $X,Y$ is $\le c_i$, since otherwise $A_i=B_i=c_i$. If $X\ge c_j$ then $Y\le c_i$, $B_j=Y$ and $A_j\ge c_j>Y+h_j$, impossible. Likewise $Y\ge c_j$ would give $X\le c_i$, $A_j=X$ and $B_j\ge c_j$, impossible. Hence $X=Y+h_j$. Now $Y\ge c_i$ would give $X>c_i$, $A_i=c_i\le B_i$, impossible. So $B_i=Y$ and $`A_i=Y+h_i<X`$, forcing $X>c_i$ and $A_i=c_i$. This proves (3). There is no third such index. Indeed $c_i-h_i$ strictly increases with $i$, and $h_j$ strictly increases with $j$, so (3) determines the ordered pair.
 

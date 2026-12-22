@@ -13,10 +13,10 @@
 For the spherical fullerene graphs of Silva, Nicodemos, Ponciano and Dantas,
 
 ```math
-\boxed{\operatorname{diam}(G_{2,4})=28\ne 14+14+1=29.}
+\boxed{\mathrm{diam}(G_{2,4})=28\ne 14+14+1=29.}
 ```
 
-Both summands are $G_{1,2}$, of diameter 14. Even knowing just that $D(2,4)$ is even would suffice, since $2D(1,2)+1$ is odd. Here and below $D(i,j)=\operatorname{diam}(G_{i,j})$.
+Both summands are $G_{1,2}$, of diameter 14. Even knowing just that $D(2,4)$ is even would suffice, since $2D(1,2)+1$ is odd. Here and below $D(i,j)=\mathrm{diam}(G_{i,j})$.
 
 ## Exact statement settled
 
@@ -25,7 +25,7 @@ The citation in the scout file (unpublished note) leads to the publisher's paper
 > **Conjecture 3.** If $G_{i,j}$ is a fullerene graph with icosahedral symmetry such that $i=i_1+i_2$ and $j=k_1i_1+k_2i_2$, with $`k_1,k_2\in\mathbb N^*`$, then
 >
 > ```math
-> \operatorname{diam}(G_{i,j})=\operatorname{diam}(G_{i_1,k_1i_1})+\operatorname{diam}(G_{i_2,k_2i_2})+1.
+> \mathrm{diam}(G_{i,j})=\mathrm{diam}(G_{i_1,k_1i_1})+\mathrm{diam}(G_{i_2,k_2i_2})+1.
 > ```
 
 The graphs are the carbon-vertex graphs of pp. 673–675. The included angle at the two-step bend is $120^\circ$, giving $60^\circ$ between forward lattice vectors, consistent with Figure 3 and Corollary 1. All counterexamples have positive first indices. The restriction $k>2$ in Theorem 4 does not appear in Conjecture 3.

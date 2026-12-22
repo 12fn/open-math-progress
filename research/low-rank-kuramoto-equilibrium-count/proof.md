@@ -10,7 +10,7 @@ Let $`n\ge2`$ and let $`r\ge 0`$ be an integer. Take a generic pair consisting o
 \boxed{\displaystyle
 C(n,r)=\sum_{p=1}^{n-1}\binom np\,D_r(p,n-p),
 \qquad D_r(p,q)=\sum_{j=0}^{r-1}\binom{p-1}{j}\binom{q-1}{j}.}
-\tag{1}
+\qquad\text{(1)}
 ```
 
 Binomials with nonnegative upper argument vanish outside their usual range. Generic means on a nonempty Zariski open subset. The same result holds for generic real input data with the solutions still counted over $`\mathbb C`$. For a single oscillator the quotient consists of one point, including at rank zero. For $`n\ge2`$, rank zero gives the empty generic fiber, as in (1). In the proof assume $`1\le r\le n`$. Larger bounds are equivalent to $`r=n`$, both for the data and in (1).
@@ -26,7 +26,7 @@ Use the scaling $`b_i=2\mathrm i n\omega_i`$ from [Coss, Hauenstein, Hong and Mo
 ```math
 F_i(z)=\sum_j K_{ij}(z_i/z_j-z_j/z_i)=b_i,\qquad
 b\in W=\{b:\textstyle\sum_i b_i=0\}.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 Indeed the complex circle $`c_i^2+s_i^2=1`$ has coordinate $`z_i=c_i+\mathrm i s_i`$ with inverse $`c_i-\mathrm i s_i`$ in its coordinate ring. The complexified common rotation acts freely by scalar multiplication. Fixing any one coordinate to 1 gives its geometric quotient, a torus of dimension $`n-1`$. Symmetry makes the sum of the left sides identically zero, so we may drop any one equation. All simplicity assertions use the square system on this quotient.
@@ -44,7 +44,7 @@ Fix an index $`h`$ and real $`a\in W`$ with $`a_i>0`$ for all $`i\ne h`$. Every 
 Use homogeneous coordinates $`([x],[y])=([z],[z^{-1}])`$ in $`\mathbb P^{n-1}\times\mathbb P^{n-1}`$, with inversion coordinatewise. Write
 ```math
 x_i y_i=t=\varepsilon s,\qquad
-x_i(Ky)_i-y_i(Kx)_i=a_i s.                    \tag{3}
+x_i(Ky)_i-y_i(Kx)_i=a_i s.\qquad\text{(3)}
 ```
 For representatives $`x,y`$, the scalars $`t,s`$ rescale by the product of the two scalings. For $`\varepsilon s\ne0`$ these equations are precisely (2) in these coordinates.
 
@@ -78,7 +78,7 @@ L_j(x)=\sum_{i\in S} K_{ij} x_i,\quad j\in T,\qquad x_h=1.
 ```
 At $`\varepsilon=0`$, the equations for $`j\in T`$ are $`-y_j L_j(x)=a_j`$. Thus $`L_j\ne0`$, and we can eliminate $`y_j=-a_j/L_j`$. For $`i\in S\setminus\{h\}`$, the equations reduce to
 ```math
-\frac{a_i}{x_i}+\sum_{j\in T}\frac{a_j K_{ij}}{L_j(x)}=0.              \tag{4}
+\frac{a_i}{x_i}+\sum_{j\in T}\frac{a_j K_{ij}}{L_j(x)}=0.\qquad\text{(4)}
 ```
 The omitted equation for $`h`$ follows from the sum. If $`h\in T`$, first exchange $`x,y`$ and replace $`a`$ by $`-a`$ in (3), keeping $`s`$ fixed. This is an isomorphism of the original system with the sign-reversed one. Now $`h`$ belongs to the first set. The common sign change in (4) has no effect after multiplying all its rows by $`-1`$, so the same positive weights can be used. We will obtain a count symmetric in $`p,q`$.
 
@@ -100,7 +100,7 @@ The holomorphic implicit function theorem gives one simple branch through each l
 
 We give the combinatorial argument to include the degeneracies caused by low rank. Formula (5) is the bounded-region theorem of Zaslavsky (1975) in Whitney's subset form, and the count of critical points in §3 is the real case of Varchenko's theorem (1995). For a finite list of affine hyperplanes in $`\mathbb R^d`$ whose normals span, the bounded count is
 ```math
-(-1)^d\sum_{I:\ \bigcap_{i\in I} H_i\ne\varnothing} (-1)^{|I|}.       \tag{5}
+(-1)^d\sum_{I:\ \bigcap_{i\in I} H_i\ne\varnothing} (-1)^{|I|}.\qquad\text{(5)}
 ```
 The empty intersection of constraints means the whole space. Empty hyperplanes from nonzero constant forms may be discarded. Repetitions can be consolidated by inclusion-exclusion.
 
@@ -136,7 +136,7 @@ B(n)=\sum_{p=1}^{n-1}\binom np\binom{n-2}{p-1}=\binom{2n-2}{n-1}.
 ```
 The increment from rank $`r`$ to $`r+1`$ is
 ```math
-\sum_{p=1}^{n-1}\binom np\binom{p-1}r\binom{n-p-1}r,               \tag{6}
+\sum_{p=1}^{n-1}\binom np\binom{p-1}r\binom{n-p-1}r,\qquad\text{(6)}
 ```
 positive exactly for $`n\ge2r+2`$. Thus $`C(n,r)=B(n)`$ through $`2r+1`$. The deficit for any larger $`n`$ is the sum over ordered partitions of the terms with $`j\ge r`$ omitted from (1). For the first three such sizes it is
 ```math

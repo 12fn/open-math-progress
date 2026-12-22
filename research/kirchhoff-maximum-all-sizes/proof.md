@@ -39,7 +39,7 @@ Orient a ladder from a node. At an internal ladder's far end use the correspondi
 $$
  p_{2d}=\frac{l-d+\beta}{U},\qquad
  p_{2d+1}=\frac{d+1+\alpha}{U}\qquad(0\le d<l).
- \tag{1}
+\qquad\text{(1)}
 $$
 Indeed the cell in that step pair has opposite weights $d+1+\alpha$ on the left and $l-d+\beta$ on the right, using one at the final unshared tip. The first rail edges belong to the right class. The shared-edge rule gives the rung assertion, and the unshared tip or dummy rung follows by the alternating-class rule. In particular $U\le k+2$. These formulas work as well for a designated star center with two unused ports.
 
@@ -68,8 +68,8 @@ $$
 
 **Comparison lemma.**
 $$
- B+L\ \le K\ \le B+L+n\sum_{\rm ladders}\operatorname{tr}G+\sum_f Q_f .
- \tag{2}
+ B+L\ \le K\ \le B+L+n\sum_{\rm ladders}\mathrm{tr}\,G+\sum_f Q_f .
+\qquad\text{(2)}
 $$
 
 For a pair put $b=e_x-e_y$. Its resistance is the maximum over voltages of twice the load pairing $2b^TV$ minus the conductance-weighted sum of squared drops. This follows by completing the square on the orthogonal complement of constants in the Laplacian form.
@@ -89,7 +89,7 @@ The vector $w$ is supported on even columns. Hence $w^TGw\le (U/2)\|w\|^2$, by d
 
 We will use
 $$
- \operatorname{tr}G\le(2l+1)U/2+l. \tag{3}
+ \mathrm{tr}\,G\le(2l+1)U/2+l.\qquad\text{(3)}
 $$
 Even diagonal entries are at most $U/2$ as above. An odd site is connected to two even neighbors with conductances summing to one. Completing the square in its voltage eliminates it, putting the product of the two conductances between its neighbors. In the inverse its own diagonal is one plus the inverse form on the even sites evaluated on the vector of those two conductances. This follows by including a unit linear load there in the square completion. That form is at most $U/2$ since the vector has norm at most one. More precisely, convexity bounds it by the larger neighboring diagonal of the inverse on the even sites. These diagonals agree with the corresponding full inverse entries by the same elimination with loads supported on even sites. This proves (3).
 
@@ -103,7 +103,7 @@ Since $P_f\le n^2/3$, (2) gives
 $$
  \frac{B+\sum_f Q_f}{D_0}
  \le\sum_f\left(1+\prod_{i=1}^3(k_i+1)\right)
-    +\frac16\sum_{\rm ports} W_i. \tag{4}
+    +\frac16\sum_{\rm ports} W_i.\qquad\text{(4)}
 $$
 The last sum before division by six is at most $2H+12q$. Count each length at most twice, add two per port, and add at most six per internal segment for doubling.
 
@@ -112,7 +112,7 @@ Set $X=H-E$ and distribute this excess among real segments as $x_e=k_e-1$. For t
 At this node the product is at most $((H+4-q)/3)^3$. For a branch use AM–GM on three factors of sum $X+6\le H+4-q$ because $b_3\ge1$. For a turn their sum including the dummy is $X+5\le H+4-q$. Every other node has at most one incident positive excess. There its product plus one is at most nine plus four times that excess, and each excess is counted at most once outside the chosen node. Thus the right side of (4) is at most
 $$
  \frac{(H+4-q)^3}{27}+1+9(q-1)+4X+\frac H3+2q
- \ \le\ \frac{(H+2)^3}{27}+\frac{13H}3+14. \tag{5}
+ \ \le\ \frac{(H+2)^3}{27}+\frac{13H}3+14.\qquad\text{(5)}
 $$
 For the last step use $X\le H-q-1$ and
 $(H+2)^3-(H+4-q)^3\ge(q-2)H^2$ for $q\ge2$, which absorbs $7(q-2)$ after division by 27.
@@ -123,7 +123,7 @@ On a segment of positive length the sum of reciprocal rail conductances, countin
 $$
  \frac L{D_0}\le\frac98(H+2)\mathcal H_H.
 $$
-By (3), $\sum\operatorname{tr}G\le H^2+11H/2$. Indeed each real segment costs at most $k^2+7k/2+1$, each dummy at most one, and $E,q\le H$.
+By (3), $\sum\mathrm{tr}\,G\le H^2+11H/2$. Indeed each real segment costs at most $k^2+7k/2+1$, each dummy at most one, and $E,q\le H$.
 
 For the balanced star put $t=(H+3)/3$, and denote its quantities by stars. Its join resistance $M_*=1+(a+1)(b+1)(c+1)$ lies between $t^3-t/3$ and $t^3+1$ by the three residue classes. Also $P_*\ge n^2/3-16/3$ since $\sum(a_i-H/3)^2\le2/3$. Consequently
 $$
@@ -156,13 +156,13 @@ For any unbalanced triple, $D\ge2$ and $V_*\le2/3$. Indeed moving a unit from la
 For an arm let $F(x)$ be its contribution to $L$ with $\epsilon$ replaced by zero. Then
 $$
  F(x)=x\{8(x-1)^2+(2x-1)(n-4x+2)\mathcal H_{x-1}\}.
- \tag{6}
+\qquad\text{(6)}
 $$
 In fact the number of columns after step $j$ is $2l-j$, each with two vertices. Dividing the even-step sum by $x$ gives $\sum_{k=1}^l 2(n-4k)$, using $k=l-j/2$. For odd steps the corresponding sum is
 $\sum_{k=1}^l (2l+1-2k)(n-2(2l+1)+4k)/k$, using $k=(j+1)/2$. Expansion gives (6). For the true arm contribution $L_i$,
 $$
  -\frac{n^2}4 x\epsilon\ \le L_i-F(x)
-       \ \le \frac{n^2}8\epsilon\mathcal H_{x-1}. \tag{7}
+       \ \le \frac{n^2}8\epsilon\mathcal H_{x-1}.\qquad\text{(7)}
 $$
 Each step numerator $d_j(n-d_j)/2$ is at most $n^2/8$. Even-step reciprocals increase by $\epsilon/k$, while odd ones decrease by $\epsilon(x-k)/(k(k+\epsilon))\le x\epsilon/k^2$. Use $\sum_{k=1}^l k^{-2}\le2$ by telescoping $1/(k(k-1))$ from two on.
 
@@ -175,7 +175,7 @@ This follows by replacing $\mathcal H_x,\mathcal H_{x-2}$ by $\mathcal H_{x-1}+1
 $$
  \sum F(x_i)-\sum F(x_{i*})
  \le n(2\mathcal H_m+7/2)D
- < \frac1{200}m^3D. \tag{8}
+ < \frac1{200}m^3D.\qquad\text{(8)}
 $$
 The last inequality uses $m\ge120$ and $\mathcal H_m\le m/20$. No parameter of the inverse matrices is held fixed in the comparison below.
 
@@ -183,7 +183,7 @@ The last inequality uses $m\ge120$ and $\mathcal H_m\le m/20$. No parameter of t
 
 We sharpen (3) on a star arm to
 $$
- \operatorname{tr}G\le 2xU/3+U+x. \tag{9}
+ \mathrm{tr}\,G\le 2xU/3+U+x.\qquad\text{(9)}
 $$
 Eliminating the odd sites leaves ground conductance $2/U$ at each even site. In units $1/U$ each edge between consecutive even sites has conductance
 $$
@@ -193,9 +193,9 @@ The fraction increases in $\epsilon$ and $(l-j)(j+1)\ge l$. For $x\ge3$ an inter
 
 Since $U_i\le x_i+1$ and $P\le n^2/3$, (9) and the definition of $Q$ for the single center give
 $$
- n\sum\operatorname{tr}G\le
+ n\sum\mathrm{tr}\,G\le
  4m\left(\frac29m^2+\frac23 V+3m\right),\qquad
- Q\le\frac4{27}m^2(m+6+3\max x_i). \tag{10}
+ Q\le\frac4{27}m^2(m+6+3\max x_i).\qquad\text{(10)}
 $$
 Here $\sum x_i^2=m^2/3+V$ and $(8/3)m+3\le3m$.
 
@@ -207,7 +207,7 @@ $$
 $$
 $$
  B_*-B=\tfrac23\{P_*(M_*-M)+8DM\},\qquad P_*\ge (26/5)m^2.
- \tag{11}
+\qquad\text{(11)}
 $$
 The last bound follows from $n/m\ge79/20$ and $V_*\le2/3$. Also
 $$
@@ -244,9 +244,9 @@ $$
 The exact maximum specified in the theorem can thus be written
 $$
  \boxed{\displaystyle
- L+n\sum_i(\operatorname{tr}G_i+r_i'/T)
+ L+n\sum_i(\mathrm{tr}\,G_i+r_i'/T)
  +\sum_{i<j}N_iN_j\left(D_{ij}-D_{ij}^2/T-(r_i+r_j)/4\right)}
- \tag{12}
+\qquad\text{(12)}
 $$
 at the balanced triple, including the empty arm at three rings.
 
@@ -305,7 +305,7 @@ $$
 Here $1\le j\le u$, and $1\le i\le v$ for positive $v$, with $i=0$ for $v=0$. The last option is exactly a turn. The other options cover every branching, including either order of the two children since the charge is symmetric. All recursive calls have smaller first argument and valid indices because each child mass is at most $s<H$. This proves the bound by induction. Finally take
 $$
  \max_{\substack{s+k+u=H\\s,k,u\ge1}}
-   \{S(s,k)+J(k+u,k)+S(u,k)\}. \tag{13}
+   \{S(s,k)+J(k+u,k)+S(u,k)\}.\qquad\text{(13)}
 $$
 Any tree with at least two nodes has an internal segment. Cutting it gives one of these splits. The two orientations of fusions and the spatial realizability of a tree cannot invalidate this upper bound. All currents used in (2) were bounded independently of those choices.
 
@@ -315,7 +315,7 @@ The columns of [bounds.txt](bounds.txt) give $h$ and (13). The upper bound divid
 
 [small.py](small.py) directly constructs all cases, with repetition allowed. For a path start by attaching on edge zero and always number the entering edge zero in each new cell. Each further attachment is on edge two, three or four since the fusions must be disjoint. At $h=3$ the two turning choices give the balanced graph. A branch requires at least four cells, and two branches at least six by the leaf count. The four-cell branch uses edges zero, two and four. At five cells with a branch, the extra cell extends one of the three equivalent sides by the same three choices, with three giving the balanced graph. These words include even abstract gluings, so no test for lattice overlap is needed. This yields respectively $3,10,30$ words.
 
-For each graph the program counts perfect matchings recursively by the unique partner of the least remaining vertex, with one matching on the empty graph. Deleting the endpoints of each edge gives its multiplicity. Ground the last vertex in the Laplacian of these integer weights, and compute the rational inverse $Z$, verified by matrix multiplication. For matching count $M$ the index is $M(n\operatorname{tr}Z-\sum Z_{ij})$ by the pair-load identity in §2, padding the inverse with a zero row and column at ground. The three maxima are $12057/26$, $15921/14$ and $14925432233/6500970$ respectively. All designated balanced words give equality, and all others give strict inequality.
+For each graph the program counts perfect matchings recursively by the unique partner of the least remaining vertex, with one matching on the empty graph. Deleting the endpoints of each edge gives its multiplicity. Ground the last vertex in the Laplacian of these integer weights, and compute the rational inverse $Z$, verified by matrix multiplication. For matching count $M$ the index is $M(n\mathrm{tr}\,Z-\sum Z_{ij})$ by the pair-load identity in §2, padding the inverse with a zero row and column at ground. The three maxima are $12057/26$, $15921/14$ and $14925432233/6500970$ respectively. All designated balanced words give equality, and all others give strict inequality.
 
 ### Reproduction and cross-checks
 

@@ -13,7 +13,7 @@
 
 The source is [Schatzki, Ma, Solomonik and Chitambar, arXiv:2209.06320v2, §IV, p. 9](https://arxiv.org/pdf/2209.06320#page=9). The exact sentence, typeset with its printed exponent, is
 
-> Based on numerical CP decomposition, we suspect $`\operatorname{rank}(|R_{2n+1}\rangle)=3\cdot2^n`$, but the question remains open.
+> Based on numerical CP decomposition, we suspect $`\mathrm{rank}(|R_{2n+1}\rangle)=3\cdot2^n`$, but the question remains open.
 
 Their own [Theorem II.1 and Proposition II.2](https://arxiv.org/pdf/2209.06320#page=3) give an upper bound of $`3\cdot 2^{n-1}`$, so the literal guess is already contradicted there. I take the substantive question to be the rank within the proved interval. I establish equality with **the upper bound** for five and seven sites, and improve the lower bound for all larger odd rings. The catalogue target comes from the shortlist, §4 (unpublished note), not a conjecture stated by those authors.
 

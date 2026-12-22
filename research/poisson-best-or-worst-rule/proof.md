@@ -29,7 +29,7 @@ Use the ordered list $0,2,3,\ldots$. Write $a_2=0$ and $a_l=l-1$ for $l\ge3$. De
 
 ```math
 D_l(x)=(F_l-F_{a_l})/2
-=\sum_{j\ge l}(j+1-2l)b_j-\mathbf1_{l=2}p_1/2 . \tag{1}
+=\sum_{j\ge l}(j+1-2l)b_j-\mathbf1_{l=2}p_1/2 .\qquad\text{(1)}
 ```
 
 Indeed subtraction for $l$ and $l-1$ gives the displayed coefficients, including $1-l$ at $j=l$. The singleton adjustment then gives (1).
@@ -52,7 +52,7 @@ M(m)=
 0&1\le m\le4,\\
 \lfloor(m-1)/2\rfloor&5\le m\le15,\\
 \lfloor m/2\rfloor-1&m\ge16 .
-\end{cases} \tag{2}
+\end{cases}\qquad\text{(2)}
 ```
 At mean zero, if included, all cutoffs tie at zero success.
 
@@ -66,13 +66,13 @@ At mean zero, if included, all cutoffs tie at zero success.
 For $l\ge3$ let $B_l=\sum_{j\ge l}b_j$. The identity
 $x b_{j-1}=j^2b_j/(j-2)=(j+2+4/(j-2))b_j$ gives
 ```math
-D_l(x)=(x-2l-1)B_l+(l+2)b_l-4\sum_{j>l}\frac{b_j}{j-2}. \tag{3}
+D_l(x)=(x-2l-1)B_l+(l+2)b_l-4\sum_{j>l}\frac{b_j}{j-2}.\qquad\text{(3)}
 ```
 This follows by shifting $xB_l$ one place and keeping the boundary term. At $x=2l+2$ we get strict positivity for $l\ge5$, since $4/(j-2)\le1$ in that sum. At $x=2l+1$ the main term vanishes. To prove negativity we compare the one summand at $2l$ with the boundary.
 
 Set $H_l=(2l)^l l!/(2l)!$. We will use
 ```math
-H_l>4l^2\quad(l\ge28),\qquad H_l>10l^3\quad(l\ge50). \tag{4}
+H_l>4l^2\quad(l\ge28),\qquad H_l>10l^3\quad(l\ge50).\qquad\text{(4)}
 ```
 The bases are direct integer comparisons in `check.py`. To propagate either one,
 ```math
@@ -95,7 +95,7 @@ a/Q<\tau_l<(a+1)/Q,\qquad Q=10^{32} .
 ```
 The rows cover $2\le l\le203$, overlapping (4). For example the first switch is in $(4.83237962,4.83237963)$ and the switches into 7 and 8 lie respectively in $(14.99376280,14.99376281)$ and $(17.03544729,17.03544730)$.
 
-Here is the full checking argument. At $x=A/Q$ let $g_k$ be the conditional success probability for cutoff $l$ minus that for $a_l$, given $k$ arrivals. Evaluate each directly by §1, using zero when the cutoff is at least $k$. The probabilities are in $[0,1]$ (for positive cutoffs use $2r(k-r)\le k^2/2\le k(k-1)$ when $k\ge2$). Take $N=\max(300,4l+200)$ and $C=\operatorname{lcm}(1,\ldots,1050)$. For $k\le N$, $Cg_k$ is integral since $k,k-1$ are coprime. Starting at $T_0=0$ compute
+Here is the full checking argument. At $x=A/Q$ let $g_k$ be the conditional success probability for cutoff $l$ minus that for $a_l$, given $k$ arrivals. Evaluate each directly by §1, using zero when the cutoff is at least $k$. The probabilities are in $[0,1]$ (for positive cutoffs use $2r(k-r)\le k^2/2\le k(k-1)$ when $k\ge2$). Take $N=\max(300,4l+200)$ and $C=\mathrm{lcm}(1,\ldots,1050)$. For $k\le N$, $Cg_k$ is integral since $k,k-1$ are coprime. Starting at $T_0=0$ compute
 ```math
 T_k=kQ T_{k-1}+A^k(Cg_k).
 ```
@@ -147,7 +147,7 @@ f^\star(r,x)=2r(A-rB),\quad A=\sum_{j\ge2}j b_j,\quad B=B_2,\qquad
 2M^\star(x)=R(x)=A/B .
 ```
 Thus the switch for nearest-integer rounding of $M^\star$ into $l\ge2$ solves $R(s_l)=2l-1$. The law with mass $b_j/B$ has mean $R$ and
-$R'(x)=\operatorname{Var}(J)/x>0$ by differentiation (the power series after removing $e^{-x}$ are entire). Also $R(0+)=2$ by the leading term and $R\to\infty$, since the mass up to any fixed index is dominated by the next power as $x\to\infty$. These switches exist uniquely.
+$R'(x)=\mathrm{Var}(J)/x>0$ by differentiation (the power series after removing $e^{-x}$ are entire). Also $R(0+)=2$ by the leading term and $R\to\infty$, since the mass up to any fixed index is dominated by the next power as $x\to\infty$. These switches exist uniquely.
 
 At $s_2$, (1) gives $`D_2=-p_1/2<0`$, so $`s_2<\tau_2`$. For $l\ge3$ the removed terms in (1) are strictly negative, giving $`\tau_l<s_l`$. More precisely,
 ```math
@@ -220,7 +220,7 @@ P(z)=4/z+20/z^2+120/z^3+872/z^4+7536/z^5.
 ```
 For $l\ge200$ and $z=2l+1$ we have
 ```math
-|d_l-P(z)|<200000/z^6. \tag{5}
+|d_l-P(z)|<200000/z^6.\qquad\text{(5)}
 ```
 This leads to a further exact shape theorem. Let $K_l=d_{l-1}-2d_l+d_{l+1}$ for $l\ge3$, the change in consecutive switch spacings. Then
 
