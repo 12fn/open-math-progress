@@ -1,6 +1,6 @@
 # Crosscap numbers from the height of the cusp
 
-> **Checking status (22 December 2026):** computer-assisted proof with interval arithmetic. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which recomputed all heights with its own code, found no mathematical error and asked for corrections to credit, wording and the files shipped, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** computer-assisted proof with interval arithmetic. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which recomputed all heights with its own code, found no mathematical error and asked for corrections to credit, wording and the files shipped, all applied. **Re-checked on our other machine by a separate AI session** (Anthropic Claude) with its own programs: all 573 heights, the link between diagram and cusp for the 22 knots, and all 22 upper bounds, the last without Regina. **No human expert has reviewed it.**
 
 We determine the crosscap numbers of 22 knots with 11 or 12 crossings. In the [KnotInfo](https://knotinfo.org/) tables of 16 December 2026 each of them is only known to lie in a range. The same method raises the lower end of 572 of the 573 crosscap ranges in those tables.
 
@@ -53,7 +53,7 @@ These are 572 improved KnotInfo entries, not 572 bounds that nobody knew. Seong-
 
 ## Consistency tests
 
-- **Known values.** KnotInfo gives a single crosscap number for 2,397 hyperbolic knots. The bound contradicts none and equals the value 528 times. In 131 of these rows the bound is only 2, which holds for every hyperbolic knot. The other 2,266 rows test a bound of at least 3, and 469 of those are equalities. If the constant 6 were replaced by 5, 28 rows would fail.
+- **Known values.** KnotInfo gives a single crosscap number for 2,397 hyperbolic knots. The bound contradicts none and equals the value 528 times. In 131 of these rows the bound is only 2, which holds for every hyperbolic knot. The other 2,266 rows test a bound of at least 3, and 469 of those are equalities. If the constant 6 were replaced by 5, 25 rows would contradict the crosscap number, and 3 more would contradict twice the genus.
 - **Alternating knots with 13 crossings.** We compared the bound with the crosscap numbers of 4,877 hyperbolic knots, computed from state surfaces. There is no contradiction, and there are 336 equalities, 5 of them with a bound of only 2. The table of these crosscap numbers is not new. Bahena, Kindred and Parsley ([arXiv:2512.09887](https://arxiv.org/abs/2512.09887)) published it earlier.
 
 ## How to check it
@@ -94,11 +94,11 @@ One comparison needs two data files by Thomas Kindred that are not included here
 ## Limits
 
 - The proof relies on published theorems of Agol, Böröczky, and Gordon and Luecke, among others.
-- Except for the second proof for 11n_179 and 12n_669, the lower bounds rely on SnapPy and Spherogram to build the knot exterior from the diagram, and on the ball arithmetic of FLINT/Arb. The thirteen normal surfaces rely on Regina.
+- Our own proof of the lower bounds, except the second proof for 11n_179 and 12n_669, relies on SnapPy and Spherogram to build the knot exterior from the diagram, and on the ball arithmetic of FLINT/Arb. The thirteen normal surfaces rely on Regina. The second check on another machine used none of these programs for the 22 knots. It mapped each knot group to the certified manifold numerically, with relations holding to 118 decimals, and found state surfaces for the thirteen knots after 1 to 15 Reidemeister moves. For 15 of the 573 ranges the step from diagram to cusp still rests on SnapPy alone.
 - The other 551 ranges stay open. Their upper ends and all genera are quoted from KnotInfo and were not checked.
 - The results concern surfaces in the three-sphere, not in the four-ball.
 - We found no earlier determination of the 22 values, but some sources could not be searched. [PRIOR_WORK.md](PRIOR_WORK.md) says which.
-- The AI reviews were made on two earlier drafts, one for two knots and one for twenty. This merged text has not been reviewed again.
+- The AI reviews were made on two earlier drafts, one for two knots and one for twenty. The merged text was then reviewed once more by an AI session, which found no mathematical error. It could not open the cited papers.
 
 ## Use of AI
 

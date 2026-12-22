@@ -242,6 +242,8 @@ The product $`W`$ centralizes the starting translation by the now proved relatio
 
 ## 6. Upper bounds
 
+All 22 upper bounds were known (see [PRIOR_WORK.md](PRIOR_WORK.md)). We give explicit surfaces so that the proof does not depend on the tables.
+
 ### 6.1 State surfaces
 
 Nine knots are treated this way: 11n_179, 12n_669, 12n_671, 12n_682, 12n_698, 12n_788, 12n_847, 12n_865 and 12n_882.
