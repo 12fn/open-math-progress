@@ -4,7 +4,7 @@
 
 **Result.** A tensegrity is a structure of struts and tight cables in which the struts do not have to touch. Zhang, Guest, Connelly and Ohsaki studied a family of them, the dihedral stars, and conjectured in 2010 that every star that does not fall apart into separate pieces is prestress stable if it is tall enough for its radius. They had proved this for one infinite subfamily and had numerical evidence for the rest. We prove it for all of them, for the basic star without a member between the two centres. We also give the exact critical height by a formula: above it the star is prestress stable, and at or below it the star is not.
 
-**Links:** [proof](proof.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [Lean file](lean/Star.lean) · [what the Lean theorem says](lean/faithfulness.md) · [referee report](audit-opus/AUDIT.md) · [referee's extension, not reviewed](audit-opus/EXTENSION.md)
+**Links:** [proof](proof.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [Lean file](lean/Star.lean) · [what the Lean theorem says](lean/faithfulness.md) · [referee report](audit-opus/AUDIT.md) · [referee's extension, since rederived on a later page](audit-opus/EXTENSION.md)
 
 ## In plain words
 
@@ -112,12 +112,12 @@ Our search for earlier answers was limited, and we do not claim to be first. See
 
 ## An extension by the referee
 
-The authors also discuss a star with one more member, which joins the two centres. The referee added an exact criterion for it, in [audit-opus/EXTENSION.md](audit-opus/EXTENSION.md). If the distance of the centres from their rings is kept fixed, these stars also become prestress stable once they are tall enough. If that distance grows in proportion to the height, this can fail. **This part is proved by the referee and was not independently reviewed.**
+The authors also discuss a star with one more member, which joins the two centres. The referee added an exact criterion for it, in [audit-opus/EXTENSION.md](audit-opus/EXTENSION.md). If the distance of the centres from their rings is kept fixed, these stars also become prestress stable once they are tall enough. If that distance grows in proportion to the height, this can fail. The criterion has since been derived again and refereed on a [later page](../tensegrity-star-height-ranges/README.md), which also shows that there are at most three separate ranges of stable heights.
 
 ## Limits
 
 * The result is about ideal structures with point joints, in the exact symmetric shape and without loads. It is a statement about small motions. It gives no strength, no safe load and no margin for a real structure.
-* It does not say what happens at $`h=h_*`$ beyond first and second order. The structure could still be stable there for other reasons.
+* This page treats only first and second order. A [later page](../tensegrity-star-height-ranges/README.md) shows that at every positive height up to $`h_*`$ the star has a finite motion.
 * Prestress stability is weaker than super stability. A star that passes the test here can still have other stable shapes with the same members.
 * The main theorem is for the star without a member between the centres.
 

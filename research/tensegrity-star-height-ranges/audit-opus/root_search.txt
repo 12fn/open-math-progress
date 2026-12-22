@@ -1,0 +1,5 @@
+continuous eps 1 #roots K>1 histogram [ 980207  626333 2165367    3562  224531       0       0       0] near-real [ 980198    1840 2789865       0  228097       0       0       0]
+continuous eps -1 #roots K>1 histogram [1009435 1408222 1582343       0       0       0       0       0] near-real [1009434  176670 2813896       0       0       0       0       0]
+polygons n<=120 eps 1 [412180      0 462019      0   2601      0      0      0]
+polygons n<=120 eps -1 [407976  10651 458173      0      0      0      0      0]
+first n (v=1) with three ranges on a g-grid 28 g from 0.7304325216260814 to 0.7371558577928897

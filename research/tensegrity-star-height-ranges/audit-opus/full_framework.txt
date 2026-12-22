@@ -1,0 +1,18 @@
+random equal offsets: unstable,stable [365, 1135] mismatch 0 no unique proper stress 0 too close 0
+endpoint tests 1376 mismatch 0 (sign g, #roots):cases {(-1, 0): 196, (1, 0): 222, (-1, 2): 182, (1, 2): 156, (1, 4): 3}
+isolated n=4 g=-0.237289 H*=0.565351 ['4.306e-04', '4.173e-06', '4.214e-16', '4.144e-06', '4.020e-04'] g just below -2.055e-04
+isolated n=4 g=+0.237289 H*=0.090774 ['2.961e-03', '2.623e-05', '-9.598e-16', '2.557e-05', '2.295e-03'] g just below -1.276e-03
+g=0 4 1 H*=0.45509 ['-5.86e-05', '-5.86e-05', '5.86e-05', '5.86e-05']
+g=0 5 1 H*=0.64198 ['-7.44e-05', '-7.44e-05', '7.44e-05', '7.44e-05']
+g=0 7 1 H*=1.01315 ['-1.09e-04', '-1.09e-04', '1.09e-04', '1.09e-04']
+g=0 7 2 H*=0.31062 ['-3.94e-05', '-3.94e-05', '3.94e-05', '3.94e-05']
+g=0 8 3 H*=0.10985 ['-1.52e-05', '-1.52e-05', '1.52e-05', '1.52e-05']
+g=0 10 3 H*=0.28559 ['-3.82e-05', '-3.82e-05', '3.82e-05', '3.82e-05']
+g=0 5 2 H*=0.00000 ['3.83e-01', '1.74e-03', '3.90e-01', '3.90e-01']
+g=0 3 1 H*=0.00000 ['1.00e+00', '6.00e-04', '8.51e-01', '8.14e-01']
+offsets 4 1 0.2 0.5 1 least equilibrium residual 1.385e-02
+offsets 5 1 -0.1 0.1 1 least equilibrium residual 1.880e-02
+offsets 5 2 0.3 0 0.7 least equilibrium residual 2.211e-02
+offsets 6 1 -0.2 -0.3 1.2 least equilibrium residual 4.810e-03
+offsets 7 2 0.4 0.41 1 least equilibrium residual 2.966e-04
+offsets 4 1 0.3 0.3 1 least equilibrium residual 0.000e+00

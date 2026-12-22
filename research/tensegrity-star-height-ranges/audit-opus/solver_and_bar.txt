@@ -1,0 +1,22 @@
+heights.py random inputs 150 bad 0
+n=4 g=-.21 ['0.452246263001', '0.603470288103']
+n=64 ['0.00717297109402', '0.499527291572', '1.01309737577', '11.9261523424']
+paper Table 1 minus H_*: {(4, 1): '0.0049', (5, 1): '0.008', (6, 1): '0.004', (7, 1): '0.0068', (8, 1): '0.0066', (9, 1): '0.0053', (10, 1): '0.0078', (7, 2): '0.0094', (9, 2): '0.0097', (8, 3): '0.00015', (10, 3): '0.0044'}
+centre bar, g=0, H=H_*: reduced quartic coefficient (positive: flexes, negative: rigid)
+4 1 x=0.2929 no-response -1.67767 reduced -0.066352299 null dim 1 gradient on null 9.4e-10
+5 1 x=0.3701 no-response -3.02843 reduced 3.1679693 null dim 2 gradient on null 4.0e-8
+6 1 x=0.5 no-response -3.83333 reduced 3.2777778 null dim 1 gradient on null 3.8e-8
+7 1 x=0.5487 no-response -6.56473 reduced 13.106792 null dim 2 gradient on null 1.4e-7
+7 2 x=0.1941 no-response -1.32879 reduced -0.30744072 null dim 2 gradient on null 3.3e-9
+8 1 x=0.6173 no-response -6.07214 reduced 11.001955 null dim 1 gradient on null 1.1e-7
+8 3 x=0.07612 no-response -0.3601 reduced -0.26651648 null dim 1 gradient on null 2.7e-9
+9 1 x=0.6492 no-response -10.1244 reduced 31.351205 null dim 2 gradient on null 3.0e-7
+9 2 x=0.3438 no-response -2.98725 reduced 0.88230017 null dim 2 gradient on null 8.3e-9
+10 1 x=0.691 no-response -8.3779 reduced 24.516019 null dim 1 gradient on null 2.2e-7
+10 3 x=0.191 no-response -0.989357 reduced -0.36768677 null dim 1 gradient on null 3.3e-9
+11 1 x=0.7133 no-response -13.7259 reduced 60.18287 null dim 2 gradient on null 5.1e-7
+11 2 x=0.4513 no-response -4.6586 reduced 3.5447555 null dim 2 gradient on null 3.0e-8
+11 3 x=0.2346 no-response -1.81405 reduced -0.31576513 null dim 2 gradient on null 2.7e-9
+11 4 x=0.08026 no-response -0.505403 reduced -0.3529384 null dim 2 gradient on null 3.0e-9
+12 1 x=0.7412 no-response -10.7344 reduced 45.351814 null dim 1 gradient on null 3.7e-7
+12 5 x=0.03407 no-response -0.156665 reduced -0.13805431 null dim 1 gradient on null 1.1e-9

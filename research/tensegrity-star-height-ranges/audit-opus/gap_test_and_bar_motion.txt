@@ -1,0 +1,4 @@
+gap formulas on 44 prescribed cases, wrong: 0
+(6,1) H=H_*, centres fixed, t 0.01 shift/t^2 0.49436783 length error 4.67e-61 nonmember change 0.02033 centre distance change 0.0
+(6,1) H=H_*, centres fixed, t 0.001 shift/t^2 0.49432956 length error 3.11e-61 nonmember change 0.002003 centre distance change 0.0
+(4,1) H=H_*, centres fixed: largest closure/t^4 in 20000 samples near the null wave -2.30167 (predicted sup -0.375345 )

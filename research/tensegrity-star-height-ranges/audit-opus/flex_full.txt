@@ -1,0 +1,58 @@
+PART 1
+4 1 H/H*= 1.0 | t=0.01 h=-2.89e-5 maxlenerr=1.556e-61 maxnonmember=0.02045 | t=0.001 h=-2.889e-7 maxlenerr=3.112e-61 maxnonmember=0.002044
+4 1 H/H*= 0.999 | t=0.01 h=0.0001256 maxlenerr=3.112e-61 maxnonmember=0.02044 | t=0.001 h=2.664e-5 maxlenerr=3.889e-61 maxnonmember=0.002043
+4 1 H/H*= 0.5 | t=0.01 h=0.005461 maxlenerr=1.556e-61 maxnonmember=0.01176 | t=0.001 h=0.0005563 maxlenerr=7.779e-62 maxnonmember=0.001144
+4 1 H/H*= 0.05 | t=0.01 h=0.006413 maxlenerr=4.667e-61 maxnonmember=0.01283 | t=0.001 h=0.0006427 maxlenerr=2.334e-61 maxnonmember=0.001285
+5 1 H/H*= 1.0 | t=0.01 h=-5.76e-5 maxlenerr=4.667e-61 maxnonmember=0.0312 | t=0.001 h=-5.77e-7 maxlenerr=6.223e-61 maxnonmember=0.003117
+5 1 H/H*= 0.999 | t=0.01 h=0.0001469 maxlenerr=4.667e-61 maxnonmember=0.03119 | t=0.001 h=3.235e-5 maxlenerr=4.667e-61 maxnonmember=0.003116
+5 1 H/H*= 0.5 | t=0.01 h=0.006662 maxlenerr=1.556e-61 maxnonmember=0.02429 | t=0.001 h=0.0006779 maxlenerr=1.556e-61 maxnonmember=0.002404
+5 1 H/H*= 0.05 | t=0.01 h=0.007835 maxlenerr=4.667e-61 maxnonmember=0.01567 | t=0.001 h=0.000785 maxlenerr=4.667e-61 maxnonmember=0.00157
+6 1 H/H*= 1.0 | t=0.01 h=-6.065e-5 maxlenerr=3.112e-61 maxnonmember=0.02022 | t=0.001 h=-6.064e-7 maxlenerr=3.112e-61 maxnonmember=0.002002
+6 1 H/H*= 0.999 | t=0.01 h=0.0001843 maxlenerr=4.667e-61 maxnonmember=0.02022 | t=0.001 h=4.134e-5 maxlenerr=3.112e-61 maxnonmember=0.002002
+6 1 H/H*= 0.5 | t=0.01 h=0.008484 maxlenerr=6.223e-61 maxnonmember=0.02011 | t=0.001 h=0.0008643 maxlenerr=6.223e-61 maxnonmember=0.002001
+6 1 H/H*= 0.05 | t=0.01 h=0.009965 maxlenerr=6.223e-61 maxnonmember=0.02001 | t=0.001 h=0.0009986 maxlenerr=4.667e-61 maxnonmember=0.002
+7 1 H/H*= 1.0 | t=0.01 h=-0.0001098 maxlenerr=3.112e-61 maxnonmember=0.02768 | t=0.001 h=-1.097e-6 maxlenerr=3.112e-61 maxnonmember=0.002791
+7 1 H/H*= 0.999 | t=0.01 h=0.0001748 maxlenerr=4.667e-61 maxnonmember=0.02766 | t=0.001 h=4.567e-5 maxlenerr=3.112e-61 maxnonmember=0.002789
+7 1 H/H*= 0.5 | t=0.01 h=0.009448 maxlenerr=3.112e-61 maxnonmember=0.0189 | t=0.001 h=0.0009633 maxlenerr=3.112e-61 maxnonmember=0.001927
+7 1 H/H*= 0.05 | t=0.01 h=0.01113 maxlenerr=4.667e-61 maxnonmember=0.02225 | t=0.001 h=0.001115 maxlenerr=3.112e-61 maxnonmember=0.00223
+7 2 H/H*= 1.0 | t=0.01 h=-2.562e-5 maxlenerr=3.112e-61 maxnonmember=0.02597 | t=0.001 h=-2.562e-7 maxlenerr=4.667e-61 maxnonmember=0.002598
+7 2 H/H*= 0.999 | t=0.01 h=9.074e-5 maxlenerr=4.667e-61 maxnonmember=0.02597 | t=0.001 h=2.043e-5 maxlenerr=3.112e-61 maxnonmember=0.002597
+7 2 H/H*= 0.5 | t=0.01 h=0.004209 maxlenerr=3.112e-61 maxnonmember=0.01813 | t=0.001 h=0.0004292 maxlenerr=5.445e-61 maxnonmember=0.001842
+7 2 H/H*= 0.05 | t=0.01 h=0.004951 maxlenerr=6.223e-61 maxnonmember=0.009902 | t=0.001 h=0.0004963 maxlenerr=6.223e-61 maxnonmember=0.0009925
+8 3 H/H*= 1.0 | t=0.01 h=-6.369e-6 maxlenerr=3.5e-61 maxnonmember=0.01118 | t=0.001 h=-6.368e-8 maxlenerr=4.667e-61 maxnonmember=0.001087
+8 3 H/H*= 0.999 | t=0.01 h=4.11e-5 maxlenerr=4.667e-61 maxnonmember=0.01117 | t=0.001 h=1.136e-5 maxlenerr=3.112e-61 maxnonmember=0.001087
+8 3 H/H*= 0.5 | t=0.01 h=0.002405 maxlenerr=3.112e-61 maxnonmember=0.006248 | t=0.001 h=0.0002478 maxlenerr=4.667e-61 maxnonmember=0.0005644
+8 3 H/H*= 0.05 | t=0.01 h=0.002855 maxlenerr=3.112e-61 maxnonmember=0.005709 | t=0.001 h=0.0002866 maxlenerr=3.112e-61 maxnonmember=0.0005732
+9 2 H/H*= 1.0 | t=0.01 h=-5.45e-5 maxlenerr=3.112e-61 maxnonmember=0.03297 | t=0.001 h=-5.449e-7 maxlenerr=3.112e-61 maxnonmember=0.003306
+9 2 H/H*= 0.999 | t=0.01 h=0.0001343 maxlenerr=4.667e-61 maxnonmember=0.03297 | t=0.001 h=3.018e-5 maxlenerr=9.335e-61 maxnonmember=0.003305
+9 2 H/H*= 0.5 | t=0.01 h=0.00619 maxlenerr=6.223e-61 maxnonmember=0.02168 | t=0.001 h=0.0006301 maxlenerr=4.667e-61 maxnonmember=0.002128
+9 2 H/H*= 0.05 | t=0.01 h=0.007269 maxlenerr=6.223e-61 maxnonmember=0.01454 | t=0.001 h=0.0007284 maxlenerr=7.779e-61 maxnonmember=0.001457
+10 3 H/H*= 1.0 | t=0.01 h=-1.736e-5 maxlenerr=6.223e-61 maxnonmember=0.02015 | t=0.001 h=-1.736e-7 maxlenerr=1.089e-60 maxnonmember=0.002002
+10 3 H/H*= 0.999 | t=0.01 h=8.951e-5 maxlenerr=3.112e-61 maxnonmember=0.02015 | t=0.001 h=1.994e-5 maxlenerr=1.4e-60 maxnonmember=0.002002
+10 3 H/H*= 0.5 | t=0.01 h=0.004113 maxlenerr=6.223e-61 maxnonmember=0.02008 | t=0.001 h=0.0004198 maxlenerr=4.667e-61 maxnonmember=0.002001
+10 3 H/H*= 0.05 | t=0.01 h=0.00484 maxlenerr=2.334e-61 maxnonmember=0.02001 | t=0.001 h=0.0004852 maxlenerr=3.112e-61 maxnonmember=0.002
+11 4 H/H*= 1.0 | t=0.01 h=-9.622e-6 maxlenerr=5.056e-61 maxnonmember=0.02141 | t=0.001 h=-9.621e-8 maxlenerr=3.112e-61 maxnonmember=0.002182
+11 4 H/H*= 0.999 | t=0.01 h=4.342e-5 maxlenerr=4.667e-61 maxnonmember=0.0214 | t=0.001 h=1.185e-5 maxlenerr=4.278e-61 maxnonmember=0.002181
+11 4 H/H*= 0.5 | t=0.01 h=0.002494 maxlenerr=5.834e-61 maxnonmember=0.01409 | t=0.001 h=0.0002564 maxlenerr=5.445e-61 maxnonmember=0.001313
+11 4 H/H*= 0.05 | t=0.01 h=0.002954 maxlenerr=5.056e-61 maxnonmember=0.005908 | t=0.001 h=0.0002965 maxlenerr=3.5e-61 maxnonmember=0.0005929
+12 5 H/H*= 1.0 | t=0.01 h=-2.771e-6 maxlenerr=1.556e-60 maxnonmember=0.007956 | t=0.001 h=-2.771e-8 maxlenerr=7.779e-61 maxnonmember=0.0007388
+12 5 H/H*= 0.999 | t=0.01 h=1.981e-5 maxlenerr=4.667e-61 maxnonmember=0.007953 | t=0.001 h=7.046e-6 maxlenerr=9.335e-61 maxnonmember=0.0007382
+12 5 H/H*= 0.5 | t=0.01 h=0.00155 maxlenerr=5.445e-61 maxnonmember=0.004648 | t=0.001 h=0.0001619 maxlenerr=6.223e-61 maxnonmember=0.0003804
+12 5 H/H*= 0.05 | t=0.01 h=0.001863 maxlenerr=1.128e-60 maxnonmember=0.003725 | t=0.001 h=0.0001875 maxlenerr=1.089e-60 maxnonmember=0.000375
+21 4 H/H*= 1.0 | t=0.01 h=-7.734e-5 maxlenerr=1.089e-60 maxnonmember=0.03411 | t=0.001 h=-7.731e-7 maxlenerr=4.667e-61 maxnonmember=0.003408
+21 4 H/H*= 0.999 | t=0.01 h=0.0001541 maxlenerr=7.779e-61 maxnonmember=0.03411 | t=0.001 h=3.634e-5 maxlenerr=4.667e-61 maxnonmember=0.003408
+21 4 H/H*= 0.5 | t=0.01 h=0.007449 maxlenerr=1.245e-60 maxnonmember=0.03062 | t=0.001 h=0.0007585 maxlenerr=1.089e-60 maxnonmember=0.003033
+21 4 H/H*= 0.05 | t=0.01 h=0.008746 maxlenerr=6.223e-61 maxnonmember=0.01749 | t=0.001 h=0.0008764 maxlenerr=7.779e-61 maxnonmember=0.001753
+64 1 H/H*= 1.0 | t=0.0001 h=-4.194e-8 maxlenerr=6.845e-60 maxnonmember=0.0008796 | t=1.0e-5 h=-4.194e-10 maxlenerr=1.058e-59 maxnonmember=8.794e-5
+64 1 H/H*= 0.999 | t=0.0001 h=1.876e-5 maxlenerr=1.867e-60 maxnonmember=0.0008787 | t=1.0e-5 h=1.959e-6 maxlenerr=3.112e-60 maxnonmember=8.785e-5
+64 1 H/H*= 0.5 | t=0.0001 h=0.0003808 maxlenerr=3.112e-61 maxnonmember=0.0007616 | t=1.0e-5 h=3.812e-5 maxlenerr=5.601e-60 maxnonmember=7.624e-5
+64 1 H/H*= 0.05 | t=0.0001 h=0.0004396 maxlenerr=6.845e-60 maxnonmember=0.0008793 | t=1.0e-5 h=4.397e-5 maxlenerr=3.423e-60 maxnonmember=8.793e-5
+PART 2
+4 1 H/H* 1.0 iterations 5 length error 2.366e-35 nonmember distance change 0.002044
+5 1 H/H* 1.0 iterations 5 length error 3.048e-36 nonmember distance change 0.003117
+6 1 H/H* 1.0 iterations 5 length error 3.507e-38 nonmember distance change 0.002002
+7 2 H/H* 1.0 iterations 5 length error 1.241e-35 nonmember distance change 0.002598
+5 1 H/H* 0.6 iterations 4 length error 8.621e-39 nonmember distance change 0.002619
+4 1 H/H* 0.6 iterations 4 length error 2.525e-38 nonmember distance change 0.001347
+PART 3
+pairs 225 max rel error of t^4 coefficient at t=1e-9: 1.429e-10  min of (max over lambda)/x: 9

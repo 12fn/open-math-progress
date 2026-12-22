@@ -1,0 +1,15 @@
+1 P = a T^6 Phi: True
+1 expansion: True
+1 p6,p5: a*b 6*a*b  p4: True
+1 p0 factor -4*a*(U + a)*(a - 1)
+-1 P = a T^6 Phi: True
+-1 expansion: True
+-1 p6,p5: a*b 6*a*b  p4: True
+-1 p0 factor -4*a**2*(-U + a - 1)
+p3 True 2p2-p1 True
+partial fractions True
+derivative True
+quartic certificate identity True
+J0 True
+coefs [16, 116, 354, 608, 674, 512, 260, 80, 12]
+min of poly/z^2 on triangle 10.342145650115757
