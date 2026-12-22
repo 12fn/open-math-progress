@@ -1,6 +1,6 @@
 # When does a Michaelis–Menten mean predict enzyme noise?
 
-> **Checking status (22 December 2026)** — AI-generated, read by one AI referee, no human review. The referee read an earlier draft. All five corrections are in place. The [minimum-size result](minimum.md) was written by the referee and checked by one more AI session.
+> **Checking status (22 December 2026)** — AI-generated, read by two AI referees, no human review. The first referee read an earlier draft. All five corrections are in place. **Re-checked on our other machine by a separate AI session** (also Claude): it rederived both tests and compared them with the definitions on every network with up to three states and on millions of four-state networks, with no mismatch. It had no network access, so it did not check the quotations or the prior work. The [minimum-size result](minimum.md) was written by the referee and checked by one more AI session.
 
 **A four-state enzyme has a Michaelis–Menten mean cycle time for every choice of its seven rate constants, yet the 2014 noise formula fails for every one of those choices.** With all constants equal to one, $`\mathbb E T=3+4/x`$ and $`(3x+4)^2r=4x^3+19x^2+24x+16`$.
 
@@ -10,7 +10,7 @@
 
 Watch a single enzyme make one product after another. Time the gap $`T`$ between releases. More substrate usually shortens the average gap. How much do the individual gaps vary? Moffitt and Bustamante (2014) asked whether the shape of the average curve determines the form of this noise curve.
 
-Call a network robustly Michaelis–Menten if its mean cycle time is A + B/x for every choice of positive rate constants. This is our term. The source authors conjectured their noise formula, [Eq. 23](https://doi.org/10.1111/febs.12545), for any kinetic model with a Michaelis–Menten mean, and did not ask for all rate choices. We characterize the robust networks by their trees and forests. Even this stronger assumption does not force Eq. 23. The authors' proved result for linear nearest-neighbour models is not affected.
+Call a network robustly Michaelis–Menten if its mean cycle time is A + B/x for every choice of positive rate constants. This is our term. The source authors conjectured their noise formula, [Eq. 23](https://doi.org/10.1111/febs.12545), in 2014, and an equivalent form for $`1/r`$ [in 2010](https://doi.org/10.1073/pnas.1006997107), for any kinetic model with a Michaelis–Menten mean, and did not ask for all rate choices. We characterize the robust networks by their trees and forests. Even this stronger assumption does not force Eq. 23. It does force it when every cycle uses exactly one substrate edge, so that binding is never undone ([Section 6](proof.md#6-more-concentration-powers-and-higher-moments)). The failure needs the number of substrate edges used to vary from cycle to cycle. The authors' proved result for linear nearest-neighbour models is not affected.
 
 Here $`x>0`$ is substrate concentration. The constants $`A,B`$ may change with the rates. Noise is the variance divided by the squared mean, $`r=\operatorname{Var}(T)/(\mathbb E T)^2`$. Eq. 23 requires
 
@@ -71,7 +71,7 @@ Nam and Gunawardena (2023) counted substrate powers on linear chains and posed t
 * [Section 8](proof.md#8-coefficient-bounds-and-their-sharp-range) gives the range of the mixed coefficient $`\alpha`$ across finite sizes. There is no finite upper bound on $`\alpha`$ even with the two endpoint parameters fixed. The 2010 paper proposed $`\alpha\le\max(N_L,N_S)`$ for linear models and conjectured that such constraints extend to general ones. Our example has an off-pathway state, so it refutes the extension and says nothing about linear models.
 * [Section 11](proof.md#11-how-far-the-noise-can-depart-from-eq-23) shows that only $`x^3`$ and $`x^{-1}`$ can occur outside the quadratic for a robust mean, and both can occur together.
 
-The [minimum-size proof](minimum.md) gives three states in the general model and four if binding always leads from free to bound, no constant step does so, the enzyme starts free and release is constant from a bound state.
+The [minimum-size proof](minimum.md) gives three states for a fixed start law and four if binding always leads from free to bound, no constant step does so, the enzyme starts free and release is constant from a bound state.
 
 The exact range of noise parameters at a **fixed** number of states remains [open here](CONJECTURES.md).
 

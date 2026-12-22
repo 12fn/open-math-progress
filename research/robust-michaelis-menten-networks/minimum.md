@@ -4,7 +4,7 @@
 
 Use the [fixed restart model](proof.md#1-setting-and-main-results). Count reachable enzyme states only, excluding product. A failure means that the mean is $`A+B/x`$ for all positive rates but the noise test fails. By Theorem 2 it then fails for all positive rates.
 
-**Three states suffice and fewer cannot work.** If binding and release must be separate in the following sense, **four are necessary and sufficient**. Call a graph free/bound when its states split into free and bound sets, every possible start is free, every substrate edge runs from free to bound, no constant edge runs from free to bound, and every release is constant from a bound state. This includes the [four-state example](proof.md#5-counterexample-with-reversible-internal-edges).
+**For a fixed restart law, three states suffice and fewer cannot work.** (Restarts that depend on the last release are a different setting. There two switching states with release rates $`fx,gx`$, each keeping its state at release, already have a robust mean $`B/x`$ and, for $`f\ne g`$, a noise curve outside Eq. 23.) If binding and release must be separate in the following sense, **four are necessary and sufficient**. Call a graph free/bound when its states split into free and bound sets, every possible start is free, every substrate edge runs from free to bound, no constant edge runs from free to bound, and every release is constant from a bound state. This includes the [four-state example](proof.md#5-counterexample-with-reversible-internal-edges).
 
 ## A three-state example
 

@@ -2,7 +2,7 @@
 
 ## What if the mean law needs no tuning?
 
-**Answered.** With a fixed reset and independently variable positive rate constants, a Michaelis–Menten mean for every choice of rates still does not force quadratic scaled randomness. A [four-state example and two graph tests](../robust-michaelis-menten-networks/README.md) settle this version.
+**Answered.** With a fixed reset and independently variable positive rate constants, a Michaelis–Menten mean for every choice of rates still does not force quadratic scaled randomness. A [four-state example and two graph tests](../robust-michaelis-menten-networks/README.md) settle this version. In that example the enzyme can bind and unbind repeatedly within a cycle. If every cycle has exactly one irreversible capture, as in the main example here, the answer is the opposite: a Michaelis–Menten mean for every choice of rates does force the quadratic form ([Section 6](../robust-michaelis-menten-networks/proof.md#6-more-concentration-powers-and-higher-moments)). So the tuning in this page's main example cannot be avoided.
 
 ## Which other curves are possible?
 

@@ -6,7 +6,7 @@
 
 J. R. Moffitt and C. Bustamante, [*FEBS Journal* 281 (2014), 498–517](https://doi.org/10.1111/febs.12545), give Eq. 23 on p. 507, its reciprocal as Eq. 24 and the [quoted conjecture](README.md#the-conjecture) on p. 508 after Fig. 4. The [journal text](https://febs.onlinelibrary.wiley.com/doi/full/10.1111/febs.12545) distinguishes the conjecture from the linear case and the single free state in Eqs. 29–31. We checked the equations and pagination against a [copy of the printed pages](https://www.academia.edu/13811467/Extracting_signal_from_noise_kinetic_mechanisms_from_a_Michaelis_Menten_like_expression_for_enzymatic_fluctuations).
 
-The related paper by J. R. Moffitt, Y. R. Chemla and C. Bustamante, [*PNAS* 107 (2010), 15739–15744](https://doi.org/10.1073/pnas.1006997107), discusses inverse randomness. Our reading of that paper was limited to the [abstract](https://pubmed.ncbi.nlm.nih.gov/20729471/).
+The related paper by J. R. Moffitt, Y. R. Chemla and C. Bustamante, [*PNAS* 107 (2010), 15739–15744](https://doi.org/10.1073/pnas.1006997107), discusses inverse randomness. It proves the formula for linear nearest-neighbour models and conjectures the same substrate dependence for any kinetic model with a Michaelis–Menten mean, so the conjecture goes back to 2010. See the [open article](https://pmc.ncbi.nlm.nih.gov/articles/PMC2936640/) and the [later page](../robust-michaelis-menten-networks/PRIOR_WORK.md).
 
 ## Four states, two choices of rates
 

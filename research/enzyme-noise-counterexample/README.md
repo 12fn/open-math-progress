@@ -1,6 +1,6 @@
 # Does a Michaelis–Menten mean force the same noise formula?
 
-> **Checking status (22 December 2026)** — AI-generated, read by one AI referee, no human review. The referee read an earlier draft. The corrections are in place. The [further results](further-results.md) were written by the referee and checked by one more AI session. Lean checks the algebra described below.
+> **Checking status (22 December 2026)** — AI-generated, read by two AI referees, no human review. The first referee read an earlier draft. The corrections are in place. **Re-checked on our other machine by a separate AI session** (also Claude): it recomputed the example and the further results from the definitions and found the mathematics right. Its wording corrections are applied. It had no network access, so it did not check the quotations or the prior work. The [further results](further-results.md) were written by the referee and checked by one more AI session. Lean checks the algebra described below.
 
 **No.** Watch a single enzyme and time the gaps between products. As more substrate becomes available, the average gap can follow the Michaelis–Menten law exactly while the variation from gap to gap falls outside the formula conjectured by Moffitt and Bustamante. This happens even when every cycle starts in the same state and the gaps are independent.
 
@@ -23,7 +23,7 @@ For example, at $`x=2`$ the wait to bind has mean $`1/2`$ and variance $`1/4`$. 
 
 ## The conjecture
 
-J. R. Moffitt and C. Bustamante, [*FEBS Journal* 281 (2014), p. 508, after Fig. 4](https://febs.onlinelibrary.wiley.com/doi/full/10.1111/febs.12545), conjectured (we quote the 2014 review; for the related 2010 paper by Moffitt, Chemla and Bustamante we read only the abstract) that
+J. R. Moffitt and C. Bustamante, [*FEBS Journal* 281 (2014), p. 508, after Fig. 4](https://febs.onlinelibrary.wiley.com/doi/full/10.1111/febs.12545), conjectured (we quote the 2014 review; the [2010 paper by Moffitt, Chemla and Bustamante](https://doi.org/10.1073/pnas.1006997107) already states a version for the inverse of $`r`$) that
 
 > every kinetic model that produces a mean cycle completion time that obeys the Michaelis–Menten equation will have a randomness parameter that obeys Eqn 23.
 
@@ -45,11 +45,11 @@ Here $`K_M=k_{\rm cat}=1`$. **No real quadratic fits.** Once K_M is known from t
 |---|---:|---:|---:|---:|
 | $`F(x)`$ | 11/6 | 9/2 | 91/10 | 47/3 |
 
-Every quadratic has zero third difference. Here $`F(4)-3F(3)+3F(2)-F(1)=1/30`$. These are exact values for a model. No measured enzyme is being described. A test on noisy data would need its own error analysis.
+Every quadratic has zero third difference. Here $`F(4)-3F(3)+3F(2)-F(1)=1/30`$. These are exact values for a model. The departure is small: the best quadratic reproduces $`r`$ within about 2% at every concentration from $`10^{-4}`$ to $`10^4`$. No measured enzyme is being described. A test on noisy data would need its own error analysis.
 
 The same obstruction holds for any positive switching rates with this reset and unequal branch variances at equal mean.
 
-Two features are essential. The two branch means are tuned to be equal, which keeps the mean exactly Michaelis-Menten. Product release also returns the enzyme to A, away from the equilibrium of the free conformations. If each cycle instead starts from that equilibrium, the extra term vanishes and Eqn 23 holds for this graph.
+Two features matter in this example. The two branch means are tuned to be equal, which keeps the mean exactly Michaelis-Menten. Product release also returns the enzyme to A, away from the equilibrium of the free conformations. If each cycle instead starts from that equilibrium, the extra term vanishes and Eqn 23 holds for this graph.
 
 ## When does the formula hold?
 
