@@ -1,5 +1,7 @@
 # Referee report: many equilibria at one insolation (Samuelsberg–Jakobsen, ε = 0)
 
+> *This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
+
 ## Verdict: SOUND WITH FIXES
 
 The mathematics holds. I found no error in either theorem, the interval code or the certificates. An independent solver reproduces all 48 profiles and Q_*. There are two must-fix items, both in the write-up:

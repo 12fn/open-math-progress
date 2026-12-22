@@ -1,0 +1,10 @@
+k=2 odd: kernels 1 parity patterns 3 full tests 0 examples 0
+k=4 odd: kernels 2 parity patterns 52 full tests 32 examples 0
+k=6 odd: kernels 5 parity patterns 1095 full tests 2944 examples 0
+k=8 odd: kernels 16 parity patterns 29056 full tests 223360 examples 0
+k=2 even control: kernels 1 parity patterns 4 full tests 16 examples 4
+k=4 even control: kernels 2 parity patterns 62 full tests 496 examples 34
+k=6 even control: kernels 5 parity patterns 1235 full tests 19760 examples 697
+control n=49 nonsingular=1 singular cards=49
+control n=51 nonsingular=1 singular cards=51
+control n=61 nonsingular=1 singular cards=61

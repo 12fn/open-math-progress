@@ -1,0 +1,7 @@
+order 3 hypothesis hits 30
+order 5 hypothesis hits 46
+order 7 hypothesis hits 57
+order 9 hypothesis hits 21
+total 39789 hits 154 min v2(det) under hypothesis 5 | v2<5 when hypothesis fails: 33614
+odd49.edges walk steps 150 det -3070471107232407748608 mod 32 0 max entry 432
+even-order control: K2 det -1

@@ -1,0 +1,20 @@
+girth/odd61.edges {'n': 61, 'm': 78, 'V0': True, 'conn': True, 'bicon': True, 'maxdeg': 3, 'mindeg': 2, 'threes': 34, 'planar': False, 'girth': 7, 'det': '-512', 'ipso': True}
+odd49.edges {'n': 49, 'm': 61, 'V0': True, 'conn': True, 'bicon': True, 'maxdeg': 3, 'mindeg': 2, 'threes': 24, 'planar': False, 'girth': 3, 'det': '-32', 'ipso': True}
+odd51.edges {'n': 51, 'm': 65, 'V0': True, 'conn': True, 'bicon': True, 'maxdeg': 3, 'mindeg': 2, 'threes': 28, 'planar': False, 'girth': 3, 'det': '32', 'ipso': True}
+odd59.edges {'n': 59, 'm': 75, 'V0': True, 'conn': True, 'bicon': True, 'maxdeg': 3, 'mindeg': 2, 'threes': 32, 'planar': False, 'girth': 7, 'det': '512', 'ipso': True}
+odd61.edges {'n': 61, 'm': 79, 'V0': True, 'conn': True, 'bicon': True, 'maxdeg': 3, 'mindeg': 2, 'threes': 36, 'planar': True, 'girth': 3, 'det': '-32', 'ipso': True}
+odd63.edges {'n': 63, 'm': 81, 'V0': True, 'conn': True, 'bicon': True, 'maxdeg': 3, 'mindeg': 2, 'threes': 36, 'planar': True, 'girth': 3, 'det': '32', 'ipso': True}
+odd71.edges {'n': 71, 'm': 89, 'V0': True, 'conn': True, 'bicon': True, 'maxdeg': 3, 'mindeg': 2, 'threes': 36, 'planar': True, 'girth': 4, 'det': '32', 'ipso': True}
+odd73.edges {'n': 73, 'm': 91, 'V0': True, 'conn': True, 'bicon': True, 'maxdeg': 3, 'mindeg': 2, 'threes': 36, 'planar': True, 'girth': 4, 'det': '-32', 'ipso': True}
+odd97.edges {'n': 97, 'm': 122, 'V0': True, 'conn': True, 'bicon': True, 'maxdeg': 3, 'mindeg': 2, 'threes': 50, 'planar': False, 'girth': 4, 'det': '512', 'ipso': True}
+proof.md list equals odd49.edges: True
+Lean rows 49 symmetric True isomorphic to odd49: True
+2conn orders [49, 51, 53, 55, 57, 59, 61, 63, 65, 67] consecutive odd: True
+girth7 orders [59, 61, 63, 65, 67, 69, 71, 73, 75, 77] consecutive odd: True
+planar orders [61, 63, 65, 67, 69, 71, 73, 75, 77, 79] consecutive odd: True
+planar tri-free orders [71, 73, 75, 77, 79, 81, 83, 85, 87, 89] consecutive odd: True
+odd71.edges all edges +4: n 427 girth 20 was 4 planar True bicon True
+odd73.edges all edges +4: n 437 girth 20 was 4 planar True bicon True
+four-subdivision iff: random [279, 19]
+two subdivisions keep property on 0 of 61 edges of 49
+crossing gadget ok (determinant changes sign) 12 of 892 eligible

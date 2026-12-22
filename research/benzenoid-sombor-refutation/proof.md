@@ -171,18 +171,18 @@ Replace each run by its directed chord. A diagonal means the sum of two consecut
 
 Among closed walks with the prescribed chord vectors, putting the vectors in counterclockwise direction order maximizes signed area. Here is a proof. In any maximizing permutation, interchanging two consecutive blocks with displacements $U,V$ cannot improve the area. The old minus new area is $\det(U,V)$ by the pair-sum formula. This works also across the cyclic origin. Hence every cyclic triple of vertices has nonnegative orientation. If all are collinear the assertion is immediate. Otherwise every directed edge supports the hull with the hull on its left. The walk therefore travels forward on its boundary. It cannot traverse twice, since one could select three noncollinear hull corners in reversed order over two circuits. Thus the order is the stated one, allowing ties.
 
-In this sorted walk replace each group of $n_i$ diagonals in direction $i$ (one of six intermediate directions) by $n_i$ copies of the preceding unit direction followed by $n_i$ of the following one. This adds $n_i^2/2$ to the area, by the same determinant formula. The resulting polygon is convex, possibly degenerate, with the six lattice directions and length $L'$. Its area is at most $L'^2/12$ and also at most $C(L'+3)-1-L'/2$. Indeed it is the intersection of its supporting strips, so both follow from §2 applied to its lattice vertices and all enclosed sites. A segment just has area zero.
+In this sorted walk replace each group of $\delta_i$ diagonals in direction $i$ (one of six intermediate directions) by $\delta_i$ copies of the preceding unit direction followed by $\delta_i$ of the following one. This adds $\delta_i^2/2$ to the area, by the same determinant formula. The resulting polygon is convex, possibly degenerate, with the six lattice directions and length $L'$. Its area is at most $L'^2/12$ and also at most $C(L'+3)-1-L'/2$. Indeed it is the intersection of its supporting strips, so both follow from §2 applied to its lattice vertices and all enclosed sites. A segment just has area zero.
 
 If $c=k=0$, then $L'=L$ and $K=b$. Using the rounded bound gives
 $$
- h+\sum_{i=1}^6 \binom{n_i+1}{2}\le C(s).
+ h+\sum_{i=1}^6 \binom{\delta_i+1}{2}\le C(s).
 $$
-Balance the six counts to get (4). Otherwise use $\sum n_i^2\ge K^2/6$ and the unrounded bound to get
+Balance the six counts to get (4). Otherwise use $\sum \delta_i^2\ge K^2/6$ and the unrounded bound to get
 $$
  12 h\le s^2+3-b^2-6b-\Delta,\qquad
  \Delta=(2L-E)E+K^2-b^2+6c+12k .
 $$
-Since $L\ge2K+3c+2k$ and $b=K+2(c+k)$, the first three terms of $\Delta$ together are at least $4Kk+c^2+4ck$. Thus $\Delta\ge7$. In passing from $s^2+3$ to $12C(s)$ we lose at most seven, and $12T(b)-(b^2+6b)\le9$ by (2). Hence $12(h+T(b)-C(s))\le9$, proving (4) by divisibility.
+Since $L\ge2K+3c+2k$ and $b=K+2(c+k)$, the first three terms of $\Delta$ together are at least $4Kk+c^2+4ck$. Thus $\Delta\ge7$: if $c\ge1$ then $c^2+6c\ge7$, and if $k\ge1$ then $12k\ge12$. In passing from $s^2+3$ to $12C(s)$ we lose at most seven, and $12T(b)-(b^2+6b)\le9$ by (2). Hence $12(h+T(b)-C(s))\le9$, proving (4) by divisibility.
 
 ## 5. Attainment where it matters
 
@@ -273,7 +273,7 @@ Run `python3 check.py` and `python3 mutate.py` with the supplied certificates. N
 
 ## 9. Extension to other edge weights
 
-Here is one consequence beyond ordinary SO. Let $f_{22},f_{23},f_{33}$ be fixed real edge weights, $q_f=2f_{23}-f_{22}-f_{33}>0$, and $\rho=1+f_{22}/q_f>2$. For every sufficiently large $h$ (depending on the weights), the exact minimizing semiperimeters for this index are **all** the maximizers of
+Here is one consequence beyond ordinary SO. Let $f_{22},f_{23},f_{33}$ be fixed real edge weights, $q_f=2f_{23}-f_{22}-f_{33}>0$, and $\rho=1+f_{22}/q_f>2$. For every sufficiently large $h$ (depending on the weights, with a threshold that grows as $\rho$ approaches 2), the exact minimizing semiperimeters for this index are **all** the maximizers of
 $$
  B(C(s)-h)-\rho s,\qquad s\in\mathbb Z,\quad s\ge S,
 $$

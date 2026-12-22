@@ -1,5 +1,7 @@
 # Referee report: Rosenberg's revised adaptive-walk bound
 
+> *This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
+
 **Verdict: SOUND WITH FIXES.** The mathematics is correct. I found no fatal issue and no error in any step of proof.md. The Lean compiles and says what it is claimed to say. The fixes concern credit and framing in README.md, plus two sentences in proof.md.
 
 ## 1. Source and fairness

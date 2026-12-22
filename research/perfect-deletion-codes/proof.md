@@ -88,7 +88,7 @@ Prune empty sets with positive slots, more than $2s$ loops or more than $10s$ pa
 $$
 \sum_i\left(2b_i+\left\lceil\frac{\max(0,d_i-6b_i)}4\right\rceil\right).
 $$
-The loop owner needs two positions and can cover at most six such arcs. Other words need one position per at most four. Prune when this sum exceeds $5s$. This proves the soundness and completeness of the standalone exhaustion in **exclude.cpp**. Its five negative runs visit respectively 20, 93, 597, 26395821 and 29683678 calls after choosing the initial mask. It also accepts positive controls. No negative conclusion is drawn from a search timeout.
+The loop owner needs two positions and can cover at most six such arcs. Other words need one position per at most four. Prune when this sum exceeds $5s$. This proves the soundness and completeness of the standalone exhaustion in **exclude.cpp**. Its five negative runs visit respectively 20, 93, 597, 26395821 and 29683678 calls after choosing the initial mask. It also accepts positive controls at four, five and six letters. No negative conclusion is drawn from a search timeout.
 
 ## 5. Explicit infinite families
 
@@ -113,7 +113,7 @@ If the full interval holds for $g=45\cdot5^a7^b9^c$, pass to $ug$ for $u=5,7,9$.
 
 ## 6. Completion of a bounded-degree leave
 
-We use one external graph theorem for the eventual result. [Barber, Kühn, Lo and Osthus, *Edge-decompositions of graphs with high minimum degree*, Theorem 1.2](https://arxiv.org/pdf/1410.5750#page=2) implies that for a constant $\eta>0$ every sufficiently large simple graph of minimum degree at least $(1-\eta)q$ on $q$ vertices, with all degrees divisible by four and edge count divisible by ten, decomposes into copies of $K_5$. These are precisely the $K_5$ divisibility hypotheses. Take their $\varepsilon=1/(2t)$ for their fixed $t$ at $F=K_5$.
+We use one external graph theorem for the eventual result. [Barber, Kühn, Lo and Osthus, *Edge-decompositions of graphs with high minimum degree*, Theorem 1.2](https://arxiv.org/pdf/1410.5750#page=2) implies that for a constant $\eta>0$ every sufficiently large simple graph of minimum degree at least $(1-\eta)q$ on $q$ vertices, with all degrees divisible by four and edge count divisible by ten, decomposes into copies of $K_5$. These are precisely the $K_5$ divisibility hypotheses. In their theorem the size threshold depends only on $K_5$ and $\varepsilon$, which gives the uniform threshold used in section 8. Take their $\varepsilon=1/(2t)$ for their fixed $t$ at $F=K_5$.
 
 **Lemma.** For any fixed $M$, if a simple graph $G$ on sufficiently many vertices has minimum degree at least $q-1-M$, all degrees even and edge count divisible by five, then both directions of all its edges can be partitioned into descendant sets of ordinary words.
 

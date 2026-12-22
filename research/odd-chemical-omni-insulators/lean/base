@@ -1,0 +1,64 @@
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Data.Real.Basic
+
+namespace OddChemical
+variable {n : ℕ}
+abbrev Graph (n : ℕ) := Fin n → List (Fin n)
+def Edge (G : Graph n) (i j : Fin n) := j ∈ G i
+
+def Chemical (G : Graph n) : Prop :=
+  (∀ i, (G i).Nodup ∧ i ∉ G i ∧ (G i).length ≤ 3) ∧
+  (∀ i j, Edge G i j → Edge G j i) ∧
+  ∀ i j, Relation.ReflTransGen (Edge G) i j
+
+def adjacency (G : Graph n) : Matrix (Fin n) (Fin n) ℝ :=
+  Matrix.of fun i j => if j ∈ G i then 1 else 0
+def Ipso (G : Graph n) : Prop :=
+  (adjacency G).det ≠ 0 ∧ ∀ i, (adjacency G)⁻¹ i i = 0
+
+def LocalOK (G : Graph n) (i : Fin n) : Prop :=
+  ((G i).Nodup ∧ i ∉ G i ∧ (G i).length ≤ 3) ∧
+  (∀ j ∈ G i, i ∈ G j) ∧ (i.val = 0 ∨ ∃ j ∈ G i, j.val < i.val)
+instance (G : Graph n) (i) : Decidable (LocalOK G i) := by unfold LocalOK; infer_instance
+
+theorem chemical (G : Graph n) (h : ∀ i, LocalOK G i) : Chemical G := by
+  refine ⟨fun i => (h i).1, fun i j e => (h i).2.1 j e, ?_⟩
+  intro i j
+  let z : Fin n := ⟨0, Nat.zero_lt_of_lt i.isLt⟩
+  have aux (x : Fin n) : Relation.ReflTransGen (Edge G) x z ∧
+      Relation.ReflTransGen (Edge G) z x := by
+    induction x using WellFoundedLT.induction with
+    | ind x ih =>
+      rcases (h x).2.2 with he|⟨y,hy,lt⟩
+      · have eq : x = z := Fin.ext he
+        rw [eq]
+        exact ⟨.refl, .refl⟩
+      · exact ⟨.head hy (ih y lt).1, .tail (ih y lt).2 ((h x).2.1 y hy)⟩
+  exact (aux i).1.trans (aux j).2
+
+def RowOK (G : Graph n) (C : Fin n → Fin n → ℤ) (i : Fin n) : Prop :=
+  C i i = 0 ∧ ∀ j ∈ List.finRange n,
+    ((G i).map fun k => C k j).sum = if i = j then 4 else 0
+instance (G : Graph n) (C : Fin n → Fin n → ℤ) (i) : Decidable (RowOK G C i) := by
+  unfold RowOK
+  infer_instance
+
+theorem ipso (G : Graph n) (C : Fin n → Fin n → ℤ)
+    (hg : Chemical G) (hc : ∀ i, RowOK G C i) : Ipso G := by
+  let D : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j => (C i j : ℝ) * (4:ℝ)⁻¹
+  have prod : adjacency G * D = 1 := by
+    ext i j
+    rw [Matrix.mul_apply, Matrix.one_apply]
+    simp only [adjacency, Matrix.of_apply, ite_mul, one_mul, zero_mul]
+    rw [← Finset.sum_filter]
+    have hs : Finset.univ.filter (fun k => k ∈ G i) = (G i).toFinset := by ext; simp
+    rw [hs, List.sum_toFinset _ (hg.1 i).1]
+    change (List.map (fun k => (C k j : ℝ) * (4:ℝ)⁻¹) (G i)).sum = _
+    rw [List.sum_map_mul_right]
+    have H := congrArg (Int.cast : ℤ → ℝ) ((hc i).2 j (List.mem_finRange j))
+    simp only [Int.cast_list_sum, List.map_map, Function.comp_def] at H
+    rw [H]
+    split <;> norm_num
+  refine ⟨Matrix.det_ne_zero_of_right_inverse prod, fun i => ?_⟩
+  rw [Matrix.inv_eq_right_inv prod]
+  simp [D, (hc i).1]

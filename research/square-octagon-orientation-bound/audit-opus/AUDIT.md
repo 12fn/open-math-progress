@@ -1,5 +1,7 @@
 # Hostile audit: single-source acyclic orientations on the 4.8.8 lattice
 
+> *This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
+
 22 December 2026. Referee: Claude Opus (fresh, not the author). All checks below were written from scratch; nothing was imported from `check.py`.
 
 ## Verdict: SOUND WITH FIXES

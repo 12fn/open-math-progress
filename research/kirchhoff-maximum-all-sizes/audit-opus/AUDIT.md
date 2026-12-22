@@ -1,5 +1,7 @@
 # Hostile audit: balanced starphene maximises Din's index at every h >= 3
 
+> *This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
+
 Auditor: Opus, 22 December 2026. Independent code, no imports from the author's folder.
 
 ## Verdict: SOUND WITH FIXES

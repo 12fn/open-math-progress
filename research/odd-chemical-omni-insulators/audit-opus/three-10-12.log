@@ -1,0 +1,14 @@
+k=10 odd: kernels 66 parity patterns 984258 full tests 19061504 examples 0
+
+real	4m4.413s
+user	3m24.311s
+sys	0m0.393s
+k=12 kernel 7: kernels 1 parity patterns 121670 full tests 7013632 examples 0
+k=12 kernel 31: kernels 1 parity patterns 121670 full tests 6588928 examples 0
+k=12 kernel 55: kernels 1 parity patterns 121670 full tests 7725056 examples 0
+k=12 kernel 79: kernels 1 parity patterns 121670 full tests 6707200 examples 0
+k=12 kernel 103: kernels 1 parity patterns 121670 full tests 5369344 examples 0
+k=12 kernel 127: kernels 1 parity patterns 121670 full tests 6093312 examples 0
+k=12 kernel 151: kernels 1 parity patterns 121670 full tests 4402432 examples 0
+k=12 kernel 175: kernels 1 parity patterns 121670 full tests 5757952 examples 0
+k=12 kernel 199: kernels 1 parity patterns 121670 full tests 6715392 examples 0

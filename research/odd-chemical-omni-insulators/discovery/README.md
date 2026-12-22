@@ -1,0 +1,9 @@
+# Optional discovery replay
+
+The proof checkers do not import any code from here. From the distribution root run `python3 discovery/seeds.py` to reproduce four smaller edge sets from signed matrices. The words give the strict lower triangle by rows, encoding −1, 0 and 1 by 0, 1 and 2. The script compares labelled edges ignoring line order. Tested with NetworkX 3.7, SymPy 1.14.0 and NumPy 2.5.3.
+
+`python3 discovery/reduce.py` replays an exploratory search using congruences, heuristic deduplication and signed splits. The lines beginning with “ok” in fig.out record a working transcription of Figure 2 of Gutman et al., using zero-based row and column in the figure and the same word format. The signed order-nine input is from an early annealing experiment. These inputs are discovery aids, with no graph identification or exhaustive-search claim attached. Different processing orders can change which solutions appear.
+
+For the planar examples the two crossed pairs for order 61 are found on the 49-vertex graph on the paths (0,11,12) with (6,25,26), and (3,15,16) with (32,40). Use the first edge of each path, orienting the second edge so the required entries vanish. See the crossing lemma in the proof. Order 63 used a different signed seed of order 51 with word 1111112121211201210111012020211212102111221111121211212. Removing triangles by four subdivisions on one edge each gave orders 73 and 71 respectively. The edge lists and rotation systems are the certificates.
+
+To regenerate the kernel candidates, compile kernels.cpp with g++ -std=c++17 -O3 and run the executable with argument 20 inside a fresh subdirectory. It writes k2 through k20. The proof checker instead uses the distributed compressed versions. Its independent mass and isomorphism tests establish completeness without relying on generation details.

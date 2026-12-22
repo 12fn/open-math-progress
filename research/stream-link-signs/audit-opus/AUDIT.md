@@ -1,5 +1,7 @@
 # Referee audit: link signs in homogeneous streams
 
+> *This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
+
 Referee: an AI reviewer (Claude), 22 December 2026. Target: README.md, proof.md and the certificates in the parent folder, against Nguyen, Tang, Veprauskas, Wu and Zhou, arXiv:2503.13747v1. The author's files were not edited.
 
 ## Verdict: SOUND WITH FIXES

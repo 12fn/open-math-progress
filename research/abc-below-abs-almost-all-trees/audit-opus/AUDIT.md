@@ -1,5 +1,7 @@
 # Hostile referee report: "Almost all trees have ABC below ABS"
 
+> *This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
+
 22 December 2026. Files audited: README.md, proof.md, PRIOR_WORK.md, NOTES.md, CONJECTURES.md, ESCALATION.md, all checkers and lean/. No author file was changed.
 
 ## Verdict: SOUND WITH FIXES

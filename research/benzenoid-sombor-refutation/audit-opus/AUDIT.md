@@ -1,5 +1,7 @@
 # Hostile referee report: benzenoid Sombor refutation
 
+> *This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
+
 **Verdict: SOUND WITH FIXES.** The mathematics survives. I found no fatal issue and no wrong step in proof.md §§2–7 or §9. The required fixes are to wording, credit and what gets shipped. No formula, number or theorem changes.
 
 I read every step of the proof by hand and wrote my own code for every numerical claim. My scripts import nothing from the author's code. They read the author's certificate and Lean source only to compare patches.
@@ -23,7 +25,7 @@ None.
    - P. 281 says the conjecture would mean that the minimiser is anacondensed (maximum interior). P. 282 adds "we guess that U_h ... attains the minimum Sombor index", where U_h is the best anacondensed system.
    - By the author's own criterion, that guess is true at h exactly when d=0. It therefore first fails at 7,905 and last holds at 159,166. Say this in one or two sentences and credit the problem.
 4. **"The supplied scout" means nothing to an outside reader.** It is used as a credit in RESULT.md ("came from the supplied scout", "The supplied prior-work audit") and in proof.md §3 and §6. State who or what produced the 10,981 example (for example, "an earlier automated search in this project"), or use a neutral name for the patch.
-5. **Do not ship the working files.** The folder holds `.sweep-prompt.txt`, `NOTES.md`, `ESCALATION.md`, `sources/` and `scout/`. `scout/SHORTLIST.md` describes five unrelated unpublished targets. RESULT.md speaks of a "distribution root", so define the release as RESULT.md, proof.md, PRIOR_WORK.md, CONJECTURES.md, check.py, mutate.py, generate.py, recheck.py, certificates/ and lean/. PRIOR_WORK.md points to "the original audit" and "the supplied shortlist", so those phrases must go or be explained.
+5. **Do not ship the working files.** The folder holds `.sweep-prompt.txt`, `NOTES.md`, `ESCALATION.md`, `sources/` and `scout/`. RESULT.md speaks of a "distribution root", so define the release as RESULT.md, proof.md, PRIOR_WORK.md, CONJECTURES.md, check.py, mutate.py, generate.py, recheck.py, certificates/ and lean/. PRIOR_WORK.md points to "the original audit" and "the supplied shortlist", so those phrases must go or be explained.
 
 ### Optional
 

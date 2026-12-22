@@ -1,5 +1,7 @@
 # Referee audit: distinct effective decision stumps
 
+> *This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
+
 Referee: Claude Opus 5.6, 22 December 2026. Files audited: README.md, proof.md, VERIFICATION.md, PRIOR_WORK.md, CONJECTURES.md, Chains.lean and the Python code.
 
 ## Verdict: SOUND WITH FIXES

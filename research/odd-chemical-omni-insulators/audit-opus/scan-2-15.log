@@ -1,0 +1,14 @@
+SCAN n=2 tested=1 NSSD=1 bipartite=1 nonbipartite=0 cpu=0.0
+SCAN n=3 tested=2 NSSD=0 bipartite=0 nonbipartite=0 cpu=0.0
+SCAN n=4 tested=6 NSSD=1 bipartite=1 nonbipartite=0 cpu=0.0
+SCAN n=5 tested=10 NSSD=0 bipartite=0 nonbipartite=0 cpu=0.0
+SCAN n=6 tested=29 NSSD=6 bipartite=5 nonbipartite=1 cpu=0.0
+SCAN n=7 tested=64 NSSD=0 bipartite=0 nonbipartite=0 cpu=0.0
+SCAN n=8 tested=194 NSSD=24 bipartite=20 nonbipartite=4 cpu=0.0
+SCAN n=9 tested=531 NSSD=0 bipartite=0 nonbipartite=0 cpu=0.0
+SCAN n=10 tested=1733 NSSD=132 bipartite=100 nonbipartite=32 cpu=0.0
+SCAN n=11 tested=5524 NSSD=0 bipartite=0 nonbipartite=0 cpu=0.0
+SCAN n=12 tested=19430 NSSD=902 bipartite=616 nonbipartite=286 cpu=0.2
+SCAN n=13 tested=69322 NSSD=0 bipartite=0 nonbipartite=0 cpu=0.3
+SCAN n=14 tested=262044 NSSD=7669 bipartite=4738 nonbipartite=2931 cpu=1.6
+SCAN n=15 tested=1016740 NSSD=0 bipartite=0 nonbipartite=0 cpu=5.2

@@ -1,0 +1,10 @@
+'OddChemical.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean/MutantnIWx2O.lean:173:53: error: Tactic `decide` proved that the proposition
+is false
+lean/MutantnIWx2O.lean:177:56: error: Tactic `decide` proved that the proposition
+is false
+Lean negative control passed
+
+real	0m9.144s
+user	0m5.888s
+sys	0m1.072s

@@ -1,0 +1,37 @@
+Rebuilt the scout graph exactly
+cert/odd49 (49, 61, 25, -32, 3) girth 3 
+cert/odd51 (51, 65, 23, 32, 2) girth 3 
+cert/odd59 (59, 75, 27, 512, 0) girth 7 
+cert/girth/odd61 (61, 78, 27, -512, 0) girth 7 
+cert/odd61 (61, 79, 25, -32, 3) girth 3 rotation
+cert/odd63 (63, 81, 27, 32, 2) girth 3 rotation
+cert/odd71 (71, 89, 35, 32, 0) girth 4 rotation
+cert/odd73 (73, 91, 37, -32, 0) girth 4 rotation
+scout/odd97 (97, 122, 47, 512, 0) girth 4 
+1882391298 385428968 185190227
+rejected deletion cert/odd49 [0, 11] nonzero inverse diagonal
+rejected deletion cert/odd51 [0, 11] nonzero inverse diagonal
+rejected deletion cert/odd59 [0, 11] nonzero inverse diagonal
+rejected deletion cert/girth/odd61 [0, 11] nonzero inverse diagonal
+rejected deletion cert/odd61 [0, 20] nonzero inverse diagonal
+rejected deletion cert/odd63 [0, 24] nonzero inverse diagonal
+rejected deletion cert/odd71 [0, 36] nonzero inverse diagonal
+rejected deletion cert/odd73 [0, 20] nonzero inverse diagonal
+rejected deletion scout/odd97 [0, 15] nonzero inverse diagonal
+all mutations rejected
+2 1 6
+4 2 3240
+6 5 10264320
+8 16 95057867520
+10 66 1905522605199360
+12 365 69979182864895180800
+2 0 0 0
+4 12 0 0
+6 465 496 0
+8 16384 32872 0
+10 653928 3199208 0
+12 32793790 369692656 20056
+
+real	0m46.459s
+user	0m40.427s
+sys	0m0.375s

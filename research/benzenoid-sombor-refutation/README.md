@@ -1,6 +1,6 @@
 # The first failure of the benzenoid Sombor conjecture is at 7,905 hexagons
 
-> **Checking status (22 December 2026):** paper proof. Two explicit counterexamples are checked in Lean; the exact transition sizes are not. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof. Two explicit counterexamples are checked in Lean; the exact transition sizes are not. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and wording, all applied. A second AI referee on our other machine then rebuilt the claims with independent programs and found no mathematical error; wording suggestions applied. **No human expert has reviewed it.**
 
 **Verdict — false.** The last hexagon count at which the conjecture holds is **159,166**. Both transition points have mathematical proofs. The arithmetic after the area bound and the attainment lemma is checked separately by computer. The proposed 10,981-cell example works and in fact attains the global minimum.
 
