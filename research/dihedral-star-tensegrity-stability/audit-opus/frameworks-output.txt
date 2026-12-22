@@ -1,0 +1,15 @@
+(4, 1) bisection 0.455090 formula 0.455090 table 0.46 ceil .01: True
+(5, 1) bisection 0.641981 formula 0.641981 table 0.65 ceil .01: True
+(6, 1) bisection 0.866025 formula 0.866025 table 0.87 ceil .01: True
+(7, 1) bisection 1.013151 formula 1.013151 table 1.02 ceil .01: True
+(7, 2) bisection 0.310622 formula 0.310622 table 0.32 ceil .01: True
+(8, 1) bisection 1.173409 formula 1.173409 table 1.18 ceil .01: True
+(8, 3) bisection 0.109846 formula 0.109846 table 0.11 ceil .01: True
+(9, 1) bisection 1.294660 formula 1.294660 table 1.30 ceil .01: True
+(9, 2) bisection 0.560262 formula 0.560262 table 0.57 ceil .01: True
+(10, 1) bisection 1.422161 formula 1.422161 table 1.43 ceil .01: True
+(10, 3) bisection 0.285586 formula 0.285586 table 0.29 ceil .01: True
+89 pairs for 3 <= n <= 24, 11 with h*=0, worst |bisection-formula| = 2.26e-13
+64 pairs for 25 <= n <= 31, 4 with h*=0, worst |bisection-formula| = 2.60e-13
+44 pairs for 32 <= n <= 36, 2 with h*=0, worst |bisection-formula| = 2.10e-13
+47 pairs for 37 <= n <= 40, 2 with h*=0, worst |bisection-formula| = 2.02e-13

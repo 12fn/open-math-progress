@@ -1,0 +1,16 @@
+framework sign = closed form sign: 600 stable, 280 unstable
+(4, 1) min over g/H at H=1e4: 5.778e-01 largest tested H with some bad g: 0.5948892077934335  c/sqrt s=0.841
+(7, 1) min over g/H at H=1e4: 3.815e-01 largest tested H with some bad g: 2.667258838387405  c/sqrt s=1.368
+(7, 2) min over g/H at H=1e4: 4.998e-01 largest tested H with some bad g: 0.37491674433988875  c/sqrt s=0.705
+(10, 1) min over g/H at H=1e4: -1.614e+03 largest tested H with some bad g: 100.0  c/sqrt s=1.711
+(10, 3) min over g/H at H=1e4: 4.698e-01 largest tested H with some bad g: 0.3418492146175929  c/sqrt s=0.653
+(41, 1) min over g/H at H=1e4: -3.082e+10 largest tested H with some bad g: 100.0  c/sqrt s=3.604
+(41, 7) min over g/H at H=1e4: 5.478e-01 largest tested H with some bad g: 1.5685151643735478  c/sqrt s=1.202
+(40, 19) min over g/H at H=1e4: 6.393e-03 largest tested H with some bad g: 0  c/sqrt s=0.079
+(7, 3) min over g/H at H=1e4: 5.227e-02 largest tested H with some bad g: 0  c/sqrt s=0.225
+closed form vs direct, worst relative error 1.5808780517088522e-13
+(10,1), g/H = 1.0 [(0.3, np.float64(-1.41694), -1515.174), (0.6, np.float64(1.02799), 143.715), (1, np.float64(1.00075), 79.713), (2, np.float64(0.12479), 8.637), (2.3, np.float64(0.02473), 1.71), (2.5, np.float64(-0.02387), -1.65), (3, np.float64(-0.10709), -7.396), (5, np.float64(-0.2314), -15.951), (20, np.float64(-0.29857), -20.558), (100, np.float64(-0.3029), -20.855)]
+(10,1), g/H = -0.4 [(0.3, np.float64(-0.87756), -197.577), (0.6, np.float64(-0.81479), -13.546), (1, np.float64(-0.70456), -2.146), (2, np.float64(-0.47666), -0.275), (2.3, np.float64(-0.43254), -0.199), (2.5, np.float64(-0.40814), -0.167), (3, np.float64(-0.36076), -0.119), (5, np.float64(-0.27298), -0.063), (20, np.float64(-0.21413), -0.04), (100, np.float64(-0.20999), -0.038)]
+(10,1), g = 1 fixed [(1, np.float64(1.00075)), (2, np.float64(0.49215)), (3, np.float64(0.3355)), (5, np.float64(0.20946)), (10, np.float64(0.1294)), (20, np.float64(0.1023)), (50, np.float64(0.09272))]
+super stability classification mismatches: 0
+pairs n<=14 with a bad fixed ratio at all large H: [(9, 1), (10, 1), (11, 1), (12, 1), (13, 1), (14, 1)]
