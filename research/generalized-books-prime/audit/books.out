@@ -1,0 +1,13 @@
+m 8 orders 11 period 105 uncovered residues 0 | full graph n = 213 edges 3202 and n=1..7 ok True
+m 9 orders 9 period 70 uncovered residues 0 | full graph n = 143 edges 2439 and n=1..7 ok True
+m 10 orders 6 period 21 uncovered residues 0 | full graph n = 45 edges 864 and n=1..7 ok True
+m 11 orders 26 period 210 uncovered residues 0 | full graph n = 423 edges 8893 and n=1..7 ok True
+m 12 orders 4 period 385 uncovered residues 0 | full graph n = 773 edges 17790 and n=1..7 ok True
+m 13 orders 57 period 2310 uncovered residues 0 | full graph n = 2813 edges 70337 and n=1..7 ok True
+m 14 orders 26 period 2145 uncovered residues 0 | full graph n = 2648 edges 71509 and n=1..7 ok True
+m 15 orders 19 period 2002 uncovered residues 0 | full graph n = 2505 edges 72659 and n=1..7 ok True
+m 16 orders 81 period 15015 uncovered residues 0 | full graph n = 15518 edges 481073 and n=1..7 ok True
+(2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 12, 11) {2: {1}, 3: {1, 2}, 5: {1}, 7: {1}, 11: {1}}
+(6, 7, 10, 9, 8, 5, 12, 11, 2, 3, 4, 1) {2: {1}, 3: {1, 2}, 5: {3}, 7: {5}, 11: {4}}
+(12, 11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1) {2: {1}, 3: {1, 2}, 5: {4}, 7: {6}, 11: {10}}
+(12, 11, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7) {2: {1}, 3: {1, 2}, 5: {0}, 7: {2}, 11: {6}}

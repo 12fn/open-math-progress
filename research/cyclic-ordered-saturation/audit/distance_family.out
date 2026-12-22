@@ -1,0 +1,37 @@
+target word OK
+G(1,1,0) core 10 n=10 edges 35: SATURATED
+   reflected: SATURATED
+G(1,1,0) core 10 n=11 edges 35: SATURATED
+   reflected: SATURATED
+G(1,1,0) core 10 n=12 edges 35: SATURATED
+   reflected: SATURATED
+G(1,1,0) core 10 n=13 edges 35: SATURATED
+   reflected: SATURATED
+G(1,1,0) core 10 n=14 edges 35: SATURATED
+   reflected: SATURATED
+G(1,1,0) core 10 n=15 edges 35: SATURATED
+   reflected: SATURATED
+G(1,1,0) core 10 n=16 edges 35: SATURATED
+   reflected: SATURATED
+G(2,2,0) core 16 n=16 edges 72: SATURATED
+   reflected: SATURATED
+G(2,2,0) core 16 n=17 edges 72: SATURATED
+   reflected: SATURATED
+G(2,2,0) core 16 n=18 edges 72: SATURATED
+   reflected: SATURATED
+G(2,2,0) core 16 n=19 edges 72: SATURATED
+   reflected: SATURATED
+G(2,2,0) core 16 n=20 edges 72: SATURATED
+   reflected: SATURATED
+G(2,2,0) core 16 n=21 edges 72: SATURATED
+   reflected: SATURATED
+G(2,2,0) core 16 n=22 edges 72: SATURATED
+   reflected: SATURATED
+G(3,3,0) core 22 n=22 edges 121: SATURATED
+G(3,3,0) core 22 n=23 edges 121: SATURATED
+G(3,3,0) core 22 n=24 edges 121: SATURATED
+G(3,3,0) core 22 n=25 edges 121: SATURATED
+G(4,4,0) core 28 n=28 edges 182: SATURATED
+G(4,4,0) core 28 n=29 edges 182: SATURATED
+G(4,4,0) core 28 n=30 edges 182: SATURATED
+G(4,4,0) core 28 n=31 edges 182: SATURATED

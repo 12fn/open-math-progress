@@ -1,0 +1,3 @@
+automaton agrees with x[3k] for k < 200000, ones at 5 18 65 235 850 3074 11117 40204 145396
+polynomial identity holds
+prefix formula and residues hold for a = 2..40, n < 80

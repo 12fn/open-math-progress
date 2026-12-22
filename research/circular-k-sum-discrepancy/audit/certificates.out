@@ -1,0 +1,2 @@
+rows 316 complete True distinct True
+odd,even 220 96 exceptions [(30, 11, 11, 4, 2.5), (34, 13, 13, 5, 2.5), (36, 11, 13, 4, 2.5)] lifts 1..3 of every row OK

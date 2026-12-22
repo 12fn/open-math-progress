@@ -1,0 +1,15 @@
+width 8 period 105 rows 11 uncovered 0
+width 9 period 70 rows 9 uncovered 0
+width 10 period 21 rows 6 uncovered 0
+width 11 period 210 rows 26 uncovered 0
+12 offset classes {5: 1, 7: 1, 11: 1}
+12 offset classes {5: 3, 7: 5, 11: 4}
+12 offset classes {5: 4, 7: 6, 11: 10}
+12 offset classes {5: 0, 7: 2, 11: 6}
+width 12 period 385 rows 4 uncovered 0
+width 13 period 2310 rows 57 uncovered 0
+width 14 period 2145 rows 26 uncovered 0
+width 15 period 2002 rows 19 uncovered 0
+width 16 period 15015 rows 81 uncovered 0
+total row residues 22263
+cycle pendant stars reconstructed 189

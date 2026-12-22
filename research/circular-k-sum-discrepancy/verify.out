@@ -1,0 +1,14 @@
+n,k,t,2*disc 30 11 11 5
+1 23 16 7 29 10 13 26 4 19 20 3 25 14 9 30 8 15 24 2 21 18 5 27 12 11 28 6 17 22
+n,k,t,2*disc 34 13 13 5
+1 27 16 11 32 6 21 22 5 31 12 15 28 2 25 18 9 34 8 19 24 3 29 14 13 30 4 23 20 7 33 10 17 26
+n,k,t,2*disc 36 11 13 5
+1 28 20 7 33 14 13 35 8 18 27 3 25 22 5 31 16 11 36 9 17 30 4 23 24 2 29 19 10 34 12 15 32 6 21 26
+all seeds checked and lifted twice. odd 220 even 96
+all permutations up to rotation, coprime reduced pairs through 9 6
+folded pairs through 201 4041
+19 8 folded discrepancy 2
+23 10 folded discrepancy 3
+2171 402 folded discrepancy 41
+507 127 folded discrepancy 64
+2017 402 folded discrepancy 31

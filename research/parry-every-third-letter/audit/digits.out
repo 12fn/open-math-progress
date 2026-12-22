@@ -1,0 +1,7 @@
+a=2..40, n=2..129, digits, greediness, Parry canonical: failures 0
+[1, 4, 15, 54, 195, 705, 2550, 9222]
+x[3k] against the regular expression, k<400000: failures 0
+converse: failures 0
+D1..D4: [0, 0, 0, 0]
+step m>=2: 0
+step m=1: 0

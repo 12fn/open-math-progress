@@ -1,0 +1,12 @@
+n=10 pairs=45 copies=10
+found missing=6 edges=39
+found missing=7 edges=38
+found missing=8 edges=37
+found missing=9 edges=36
+found missing=10 edges=35
+nodes=49229  max missing=10 => min edges=35
+missing: 0,2 0,4 0,6 0,8 1,3 1,7 1,9 2,4 2,8 3,9
+n=11 pairs=55 copies=110
+found missing=24 edges=31
+nodes=2037157  max missing=24 => min edges=31
+missing: 0,1 0,2 0,6 0,9 1,3 1,4 1,5 1,7 1,8 1,10 2,4 2,6 3,6 3,7 3,9 4,6 4,8 4,10 5,7 5,8 6,10 7,9 7,10 8,10
