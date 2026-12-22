@@ -25,6 +25,8 @@ The idea is to write the difference between $`2pI`$ and the covariance as a sum 
 
 **Additional paper result.** The maximum is simple when $`1/2<p<1`$. For $`n\ge4`$ the second eigenvalue, counting multiplicity, is $`2p-2p(1-p)(2p-1)`$. The contrast of the third and fourth assignments attains it. At $`p=1/2`$ the covariance is the identity. At $`p=1`$ the maximum has multiplicity $`\lfloor n/2\rfloor`$. That such pair contrasts are eigenvectors follows at once from Proposition 3.1 of the source. The new part is that the second pair gives the second-largest eigenvalue.
 
+The same bound fails for coins whose bias grows with the imbalance. See [what holds there instead](../biased-coin-monotone-cap/README.md).
+
 ## Trust and scope
 
 * **Main theorem — kernel checked.** Lean 4.33.1 with Mathlib proves both the quadratic bound and the greatest real eigenvalue statement. The covariance is defined using means and products evaluated under the step-by-step path probabilities. Both results report only propext, Classical.choice and Quot.sound. The remaining human check is the correspondence between these definitions and the trial design, documented in [lean/faithfulness.md](lean/faithfulness.md).

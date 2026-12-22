@@ -1,0 +1,12 @@
+240: Q 1.0101219095242342 lam 1.0107402855697856
+  contrast max 1.0102433838155314
+800: Q 1.0113044915439011 lam 1.017911145573488
+random: max lam 2.0 max offdiag 0.0 min row sum -1.6954892707026924e-16
+DP = enumeration ok
+12: 97395731/51200000
+odd-level M 0.1 first n breaking 20 1.102707208013127
+odd-level M 0.3 first n breaking 16 1.3058339071131628
+odd-level M 0.5 first n breaking 14 1.5099320509677747
+odd-level M 0.7 first n breaking 12 1.7028955724104176
+odd-level M 0.9 first n breaking 12 1.9074076500635804
+odd-level M 0.99 first n breaking 12 1.9911211607269779

@@ -1,0 +1,49 @@
+bigstick 1 1+R=2.00000000
+   n=50 stat 1.998103 even 2.000000 odd 2.000000 | balance 2.000000
+   n=200 stat 1.999878 even 2.000000 odd 2.000000 | balance 2.000000
+   n=800 stat 1.999992 even 2.000000 odd 2.000000 | balance 2.000000
+bigstick 2 1+R=2.00000000
+   n=50 stat 1.973662 even 1.985714 odd 1.986732 | balance 1.996227
+   n=200 stat 1.998022 even 1.999034 odd 1.999053 | balance 1.999756
+   n=800 stat 1.999871 even 1.999939 odd 1.999939 | balance 1.999985
+bigstick 3 1+R=2.00000000
+   n=50 stat 1.904849 even 1.939429 odd 1.935453 | balance 1.953126
+   n=200 stat 1.990770 even 1.994803 odd 1.994703 | balance 1.995292
+   n=800 stat 1.999357 even 1.999651 odd 1.999650 | balance 1.999661
+bigstick 5 1+R=2.00000000
+   n=50 stat 1.698805 even 1.759998 odd 1.750161 | balance 1.783956
+   n=200 stat 1.945947 even 1.964734 odd 1.964127 | balance 1.968008
+   n=800 stat 1.995358 even 1.997266 odd 1.997253 | balance 1.997350
+chen B=2 p=0.750 1+R=1.33333333
+   n=50 stat 1.333189 even 1.333189 odd 1.333189 | balance 1.500000
+   n=200 stat 1.333324 even 1.333324 odd 1.333324 | balance 1.500000
+   n=800 stat 1.333333 even 1.333333 odd 1.333333 | balance 1.500000
+chen B=3 p=0.667 1+R=1.28571429
+   n=50 stat 1.279958 even 1.285061 odd 1.285026 | balance 1.333333
+   n=200 stat 1.285269 even 1.285671 odd 1.285670 | balance 1.333333
+   n=800 stat 1.285685 even 1.285712 odd 1.285712 | balance 1.333333
+chen B=4 p=0.600 1+R=1.22962963
+   n=50 stat 1.217523 even 1.226725 odd 1.226893 | balance 1.225979
+   n=200 stat 1.228470 even 1.229433 odd 1.229436 | balance 1.229421
+   n=800 stat 1.229549 even 1.229617 odd 1.229617 | balance 1.229617
+chen B=5 p=0.900 1+R=1.64004945
+   n=50 stat 1.638535 even 1.640049 odd 1.640049 | balance 1.800000
+   n=200 stat 1.639950 even 1.640049 odd 1.640049 | balance 1.800000
+   n=800 stat 1.640043 even 1.640049 odd 1.640049 | balance 1.800000
+ABCD a=0.25 1+R=1.02019588
+   n=50 stat 1.020050 even 1.020163 odd 1.020164 | balance 1.071670
+   n=200 stat 1.020169 even 1.020193 odd 1.020193 | balance 1.071670
+   n=800 stat 1.020193 even 1.020196 odd 1.020196 | balance 1.071670
+ABCD a=1 1+R=1.12180003
+   n=50 stat 1.119143 even 1.121157 odd 1.121203 | balance 1.260336
+   n=200 stat 1.121555 even 1.121757 odd 1.121758 | balance 1.260336
+   n=800 stat 1.121783 even 1.121797 odd 1.121797 | balance 1.260336
+ABCD a=2 1+R=1.34629341
+   n=50 stat 1.336315 even 1.342883 odd 1.343125 | balance 1.479825
+   n=200 stat 1.345488 even 1.346067 odd 1.346071 | balance 1.479825
+   n=800 stat 1.346240 even 1.346279 odd 1.346279 | balance 1.479825
+ABCD a=5 1+R=1.88099900
+   n=50 stat 1.857000 even 1.868651 odd 1.869531 | balance 1.888055
+   n=200 stat 1.879183 even 1.880165 odd 1.880182 | balance 1.888353
+   n=800 stat 1.880880 even 1.880946 odd 1.880946 | balance 1.888353
+max R/M^2 over random monotone 0.9202472833818571
