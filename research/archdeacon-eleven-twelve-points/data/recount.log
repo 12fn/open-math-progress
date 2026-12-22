@@ -1,0 +1,7 @@
+recount data/n4.txt 1 {0: 1} seconds 0.0
+recount data/n5.txt 1 {1: 1} seconds 0.0
+recount data/n6.txt 2 {3: 1, 4: 1} seconds 0.0
+recount data/n7.txt 5 {9: 5} seconds 0.002
+recount data/n8.txt 237 {18: 3, 19: 12, 20: 50, 21: 172} seconds 0.065
+recount data/n9.txt 5211 {36: 421, 38: 4790} seconds 2.368
+recount data/n10.txt 26967 {60: 37, 61: 516, 62: 4407, 63: 22007} seconds 19.515

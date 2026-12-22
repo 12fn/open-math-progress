@@ -1,0 +1,5 @@
+walk vs Gaussian, max absolute sampled errors {16: 0.009053704034565513, 32: 0.002236082281677154, 64: 0.0005551345618153292, 128: 0.00013827119449527636, 256: 3.4502129128810566e-05, 512: 8.617224047657857e-06}
+signed floors, scaled polynomials and discrete boxes OK
+backward gap and shifted barriers OK
+jump endpoints, perturbation, matrix and localization tests OK
+height, time/space tails and parity quadrature OK

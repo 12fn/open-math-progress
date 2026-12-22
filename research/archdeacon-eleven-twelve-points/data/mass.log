@@ -1,0 +1,30 @@
+order 5 cores 1 sides 2
+ordered labelled completions 162 seconds 0.002
+weighted join counts {1: '3/2'}
+weighted output counts {1: '3/2'}
+PASS 5 total seconds 0.002
+order 6 cores 2 sides 13
+ordered labelled completions 9472 seconds 0.002
+weighted join counts {3: '5/2', 4: '10'}
+weighted output counts {3: '5/2', 4: '10'}
+PASS 6 total seconds 0.003
+order 7 cores 2 sides 25
+ordered labelled completions 73600 seconds 0.005
+weighted join counts {9: '69'}
+weighted output counts {9: '69'}
+PASS 7 total seconds 0.006
+order 8 cores 5 sides 102
+ordered labelled completions 1083672 seconds 0.047
+weighted join counts {18: '91/2', 19: '555/2', 20: '682', 21: '1121'}
+weighted output counts {18: '91/2', 19: '555/2', 20: '682', 21: '1121'}
+PASS 8 total seconds 0.107
+order 9 cores 147 sides 2712
+ordered labelled completions 191347646 seconds 1.895
+weighted join counts {36: '24505', 38: '140702'}
+weighted output counts {36: '24505', 38: '140702'}
+PASS 9 total seconds 3.898
+order 10 cores 1264 sides 55001
+ordered labelled completions 9447820928 seconds 118.972
+weighted join counts {60: '2427', 61: '45855', 62: '656391/2', 63: '1222333'}
+weighted output counts {60: '2427', 61: '45855', 62: '656391/2', 63: '1222333'}
+PASS 10 total seconds 134.748

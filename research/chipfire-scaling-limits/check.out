@@ -1,0 +1,16 @@
+M, N, T 0 0 0
+M, N, T 1 1 0
+M, N, T 2 2 1
+M, N, T 3 2 1
+M, N, T 4 4 5
+M, N, T 5 4 5
+M, N, T 6 4 6
+M, N, T 7 4 6
+M, N, T 8 6 15
+M, N, T 9 6 15
+M, N, T 10 6 16
+All legal orders checked for M=0..10 by merging identical configurations
+M=0..128 passed in three legal orders, including site-level comparisons
+Paper tables passed, n=15 gives N, T 1430 11929798
+Nine additional non-powers passed
+Exact polynomial checks 30996

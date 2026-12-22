@@ -1,0 +1,19 @@
+groups=1264 sides=55001 largest=1346 pairs=8200175
+Setup seconds 0.173153096 starting 13 cases
+Covered 13/256 cases and 413247/8200175 pairs, raw hits 11926
+Serial case seconds min, median, mean, max, sample SD 0.00231161 0.00337261 0.00376179 0.0060243 0.0011676
+Prep seconds 0.173153096 full serial projection incl. prep (s) 1.13617 estimated SE of search total (s) 0.08077
+Wall seconds 0.23494
+groups=1264 sides=55001 largest=1346 pairs=8200175
+Setup seconds 0.173532487 starting 243 cases
+Covered 256/256 cases and 8200175/8200175 pairs, raw hits 274654
+Serial case seconds min, median, mean, max, sample SD 0.00095608 0.00422509 0.00433836 0.00829996 0.00123655
+Prep seconds 0.173153096 full serial projection incl. prep (s) 1.28377 estimated SE of search total (s) 0.0
+Wall seconds 1.34919
+Covered 256/256 cases and 8200175/8200175 pairs, raw hits 274654
+Serial case seconds min, median, mean, max, sample SD 0.00095608 0.00422509 0.00433836 0.00829996 0.00123655
+Prep seconds 0.173153096 full serial projection incl. prep (s) 1.28377 estimated SE of search total (s) 0.0
+Recounted 26967 distinct classes
+Exact match to order-10 monolithic run
+PASS full coverage
+Wall seconds 21.38495

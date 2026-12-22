@@ -1,0 +1,21 @@
+base 4 0 found
+base 5 1 found
+base 6 3 found
+base 7 9 found
+base 8 18 found
+base 9 36 found
+base 10 60 found
+base 11 100 recount only
+change 6 (0, 2) score 4 found
+change 8 (0, 2) score 21 found
+change 9 (0, 7) score 38 found
+change 10 (0, 2) score 63 found
+above 10 score 64 not present at 63, deletion scores [36, 42, 40, 38, 36, 36, 42, 40, 38, 36]
+recount data/parents9.txt 1 {36: 1} seconds 0.001
+groups=7 sides=17 largest=8 pairs=48
+prep_s=6.1136e-05
+patterns=4392 grids=1118 hits=198 before_merge=67
+step_s=0.0011217
+n=10 bound=64 total=61 histogram 60=1 61=1 62=5 63=17 64=37
+recount data/recovered10.txt 61 {60: 1, 61: 1, 62: 5, 63: 17, 64: 37} seconds 0.044
+above 10 recovered at 64 in isolated test

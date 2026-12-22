@@ -1,0 +1,11 @@
+(3, 4, 7) (False, 10) V 6
+(1, 2, 4, 7) (False, 11) V 8
+(12, 20, 24) (False, 47) V 38
+(4, 8, 20, 24) (False, 46) V 36
+(17, 18, 20) (True, 25) V 5
+(1, 16, 18, 20) (True, 27) V 1
+(24, 40, 48) (False, 101) V 90
+(8, 16, 40, 48) (False, 96) V 80
+(24, 41, 49) (False, 102) V 90
+(8, 16, 41, 49) (False, 101) V 88
+CacheInfo(hits=6637408, misses=97289, maxsize=None, currsize=97289)

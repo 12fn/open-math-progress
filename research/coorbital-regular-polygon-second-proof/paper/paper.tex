@@ -1,0 +1,564 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\renewcommand{\i}{\mathrm i}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title[Nine or more equal coorbital satellites]{Another proof that nine or more equal\\ coorbital satellites form a regular polygon}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. The programs and the certificate accompany this paper in the folder \texttt{check}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+
+\begin{abstract}
+Let $n$ equal masses in the plane tend to zero in the presence of one fixed mass, and suppose that they keep distinct limiting positions. The limits of central configurations then lie on a
+circle around the large body, and their angles solve a system of $n$ equations. For $n\ge9$ the regular $n$-gon is the only solution. This was asked by Albouy, Cabral and Santos (Problem~14)
+and conjectured by Cors, Llibre and Oll\'e, and is often credited to Hall. A proof for all $n\ge9$ was first claimed by Boruszewski in a preprint of 4~December 2026, after a preprint of Efe for $9\le n\le13$ and $n\ge873$.
+We give another proof, by a different method. For $n\ge120$ it is short and needs a few rational constants. For $9\le n\le119$ we compare the forces at the two ends of an arc, and a computer
+checks the resulting inequalities with integer arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{central configuration} is an arrangement of point masses in which every acceleration points to the centre of mass and is proportional to the distance from it. In the plane, these
+are the shapes that can rotate rigidly under gravity. Consider one body of mass $1$ and $n$ bodies, the \emph{satellites}, of equal mass $\eps$. Let $\eps\to0$ and suppose that
+the satellites have distinct limiting positions. Such limits are called non-coalescent. After scaling, the satellites then lie on the unit circle around the large body, and their angles
+satisfy
+\begin{equation}\label{eq}
+ T_i:=\sum_{j\ne i}h(\theta_i-\theta_j)=0\qquad(0\le i<n),\qquad\quad
+ h(t)=\frac{\cos(t/2)}{4\sin^2(t/2)}-\sin t .
+\end{equation}
+The formula defines $h$ for $0<t<2\pi$, and we extend it with period $2\pi$. Then $h$ is odd. Section~\ref{limit} recalls why \eqref{eq} holds. We call $\theta_0,\dots,\theta_{n-1}$ a \emph{solution} if the angles are distinct
+modulo $2\pi$ and satisfy \eqref{eq}. The regular $n$-gon is a solution for every $n$, because the terms cancel in pairs.
+
+\begin{theorem}\label{main}
+Let $n\ge9$. If $\theta_0,\dots,\theta_{n-1}$ are distinct modulo $2\pi$ and satisfy \eqref{eq}, then they form a regular $n$-gon.
+\end{theorem}
+
+\begin{theorem}\label{cor}
+Let $n\ge9$, and let $\eps_\nu>0$ be a sequence with $\eps_\nu\to0$. For each $\nu$ take a planar central configuration of masses $1,\eps_\nu,\dots,\eps_\nu$, and suppose that these configurations converge and that the limiting positions of the $n$ satellites are pairwise distinct. Then the limiting
+positions form a regular $n$-gon centred at the limit of the body of mass $1$.
+\end{theorem}
+
+Theorem~\ref{cor} fails without the hypothesis of distinct limits (a \emph{non-coalescent} limit). For all positive masses there are collinear central configurations \cite{Moulton}, and for $n\ge3$ some of their satellites merge in the limit.
+
+Problem~14 of Albouy, Cabral and Santos \cite{ACS}, proposed by Llibre, asks: ``If $N\ge9$, should the infinitesimal bodies form a regular polygon?'' A positive answer for all $N\ge9$ was first claimed by Boruszewski \cite{Bor}. This paper gives a second argument, found by a different route. It is computer-assisted for $9\le n\le119$.
+
+\subsection*{History and prior work}
+Table~\ref{tab:history} summarises what was proved or claimed for $n\ge9$.
+
+\begin{table}[ht]
+\small\centering
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Range & Source & Method\\
+\midrule
+very large $n$ & Hall, unpublished \cite{Hall} & as reported in \cite{ACS}\\
+$n>\e^{73}$ & Casasayas, Llibre, Nunes 1994 \cite{CLN} & analytic\\
+$9\le n\le13$, $n\ge873$ & Efe, preprint, 28 October 2026 \cite{Efe} & interval search; radial monotonicity\\
+all $n\ge9$ & Boruszewski, preprint, 4 December 2026 \cite{Bor} & interval search for $n\le12$; energy comparison in two parameters for $13\le n\le79$ and $n\ge80$\\
+all $n\ge9$ & this paper & one estimate for $n\ge120$; first contact for $n\le119$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Proofs and claimed proofs that the regular $n$-gon is unique. We have not checked the computations in the two preprints.}\label{tab:history}
+\end{table}
+
+Hall \cite{Hall} started the subject in an unpublished preprint. We have not seen it and rely on the account in \cite{ACS}. Salo and Yoder \cite{SY} computed solutions
+numerically. Casasayas, Llibre and Nunes \cite{CLN} proved uniqueness for $n>\e^{73}$. Cors, Llibre and Oll\'e \cite{CLO} studied the solutions numerically and stated uniqueness for $n\ge9$ as their Conjecture~6, which
+is often credited to Hall.
+
+Two preprints came before this one. Efe \cite{Efe} claims the cases $9\le n\le13$ and $n\ge873$. Boruszewski \cite{Bor} claims every $n\ge9$, and also a classification for $n\le8$ with a continuation of those solutions to small positive masses. We had read \cite{Efe} while working on the proof. We learned of \cite{Bor} only after our proof was complete. We have not checked whether that proof is correct, and
+nothing here depends on either preprint.
+
+For $n\le8$ there are other solutions, and Problem~14 also asks whether they are all symmetric. Albouy and Fu \cite{AF} settled $n=4$, and a preprint of Huangfu and Meng \cite{HM} proves symmetry for $5\le n\le8$. We take two things from \cite{HM}, with proofs included: the
+derivation of \eqref{eq} (their Lemma~2.1) and the concavity of $h'$ (their Lemma~3.1).
+
+\subsection*{What is shared and what is different}
+Both preprints split the potential into a convex part and a cosine part, as we do. Both settle the case $z=0$ by convexity (\cite[Remark~7.2]{Efe}, \cite[Lemma~2]{Bor}), and both contain the identity $P=zb$ of Section~\ref{identities} (\cite[Lemma~7.1]{Efe}, \cite[Proposition~3]{Bor}). Boruszewski also has the two midpoint sums that we use in the proof of Lemma~\ref{cosine} (Lemma~7 there), and, to bound the smallest gap,
+a comparison of the forces at its two ends (Lemma~5 there). From there the arguments differ. For large $n$, both preprints bound the two sides of $P=zb$ against each other over a subdivision of a two-parameter region, and \cite{Bor} does this down to $n=13$. Small $n$ are treated by a search through all configurations.
+
+Here we add a second identity, $C=zA$, and one estimate that links it to the first. This excludes $z>0$ for $n\ge120$ at once, with no subdivision and no separate treatment of small $z$. For $9\le n\le119$ we do not use the identities at all. We follow a path of lower bounds for all arcs until one of them is attained, and compare the forces at the ends of that arc. We did not find either step in the two preprints.
+A search for prior work on 22~December 2026 found three recent preprints on this problem, \cite{Bor}, \cite{Efe} and \cite{HM}. We may have missed others.
+
+\subsection*{Outline}
+Let $z$ be the length of $\sum_j\e^{\i\theta_j}$. If $z=0$, the cosine part of the force vanishes and convexity forces a regular polygon. For $n\ge120$ we show that $z>0$ is impossible, by
+combining two identities for solutions with one estimate that holds for all configurations (Section~\ref{large}). For smaller $n$ we use a different argument. Choose lower bounds $m_1,\dots,m_{n-1}$ for the arcs that span $1,\dots,n-1$ consecutive gaps. Let the bounds
+move from zero to their values at the regular polygon. An irregular configuration must violate the final bounds, so at some moment one of them is attained for the first time. At that moment the forces at the two ends of the arc differ by at least an explicit
+number $J_k(m)$ (Section~\ref{contact}). If $J_k(m)>0$ along the way, the configuration is not a solution. A path along which this holds is given for each $n$ from $9$ to $119$ and checked with integer arithmetic (Section~\ref{certificate}).
+
+\section{Where the equations come from}\label{limit}
+
+This section derives Theorem~\ref{cor} from Theorem~\ref{main}. It follows Huangfu and Meng, who give a full proof under the same hypothesis \cite[Lemma~2.1]{HM}. We omit the index $\nu$. Let $r_i$ be the positions of the satellites relative to the body of mass $1$. The limiting positions are distinct, so at most one satellite tends to that body. The largest $|r_i|$ therefore has a positive limit, and we may
+scale so that $\max|r_i|=1$. The limit does not change if we pass to a subsequence, so we may also assume that the maximum is always attained by the same satellite. Subtracting the acceleration of the large body from that of satellite $i$ gives
+\begin{equation}\label{cc}
+ -\frac{r_i}{|r_i|^3}+\eps\sum_{j\ne i}\frac{r_j-r_i}{|r_j-r_i|^3}-\eps\sum_j\frac{r_j}{|r_j|^3}=-\lambda r_i .
+\end{equation}
+
+\emph{No satellite tends to the large body.} Suppose $\rho=|r_i|\to0$ for one $i$. All other radii and all distances between satellites stay away from zero. The scalar product of \eqref{cc} with $r_i/|r_i|^2$ gives $\lambda\rho^3\to1$. The equation for any other
+satellite gives $\lambda=O(1+\eps/\rho^2)$, hence $\lambda\rho^3\to0$, a contradiction.
+
+\emph{All limiting radii are $1$.} All terms with the factor $\eps$ in \eqref{cc} now tend to zero. The satellite with $|r_i|=1$ gives $\lambda\to1$, and then every other satellite gives $|r_i|\to1$.
+
+\emph{The angles.} Take the planar cross product of \eqref{cc} with $r_i$. The radial terms vanish. Divide by $\eps$ and let $\eps\to0$. Since $|r_j-r_i|\to2|\sin((\theta_j-\theta_i)/2)|$, the limit is
+\[
+ \sum_{j\ne i}\sin(\theta_j-\theta_i)\left(\frac1{8|\sin((\theta_j-\theta_i)/2)|^3}-1\right)=0 ,
+\]
+which is $-T_i=0$. The limiting angles are distinct, because the limiting positions are distinct and lie on one circle. So Theorem~\ref{main} applies and gives Theorem~\ref{cor}. Only this direction is used. We do not claim that a solution of \eqref{eq} extends to positive~$\eps$.
+
+\section{Two identities}\label{identities}
+
+Write $q(t)=\cos(t/2)/(4\sin^2(t/2))$, so that $h(t)=q(t)-\sin t$. On $(0,2\pi)$ we have $q=-W'$ with $W(t)=1/(2\sin(t/2))$, and
+\begin{equation}\label{qprime}
+ q'(t)=-\frac{1+\cos^2(t/2)}{8\sin^3(t/2)}<0 .
+\end{equation}
+So \eqref{eq} describes the critical points of the sum of $W(t)-\cos t$ over all pairs, with $W$ convex.
+
+Take $n$ distinct points on the circle. Rotate them so that $\sum_i\e^{\i\theta_i}=z\ge0$ is real, and choose representatives $-\pi\le\theta_0<\dots<\theta_{n-1}<\pi$. Continue the labels by $\theta_{i+n}=\theta_i+2\pi$. Put
+\[
+ \alpha_i=-\pi+\frac{2\pi(i+\frac12)}n,\qquad u_i=\theta_i-\alpha_i,\qquad
+ b=-\sum_iu_i\sin\theta_i,\qquad A=\sum_i\sin^2\theta_i .
+\]
+Here and below, sums over $i$ run over $0,\dots,n-1$. The sequence $u_i$ has period $n$. For $1\le k<n$ let
+\[
+ t_{ik}=\theta_{i+k}-\theta_i\in(0,2\pi),\qquad a_k=\frac{2\pi k}n .
+\]
+Then $t_{ik}-a_k=u_{i+k}-u_i$, so $\sum_i(t_{ik}-a_k)=0$. Finally put
+\[
+ C=\sum_i\cos\theta_i\sum_{k=1}^{n-1}\frac1{4\sin(t_{ik}/2)},\qquad
+ P=\frac12\sum_i\sum_{k=1}^{n-1}(t_{ik}-a_k)\bigl(q(a_k)-q(t_{ik})\bigr).
+\]
+Since $q$ is strictly decreasing, every term of $P$ is nonnegative, and $P=0$ holds only for the regular polygon.
+
+\begin{lemma}\label{ids}
+For every solution of \eqref{eq},
+\begin{equation}\label{identity}
+ C=zA\qquad\text{and}\qquad P=zb .
+\end{equation}
+In particular, a solution with $z=0$ is a regular polygon.
+\end{lemma}
+
+\begin{proof}
+Since $\sum_j\e^{\i\theta_j}=z$ is real, $\sum_j\sin(\theta_i-\theta_j)=z\sin\theta_i$. So \eqref{eq} says
+\begin{equation}\label{field}
+ \sum_{j\ne i}q(\theta_i-\theta_j)=z\sin\theta_i .
+\end{equation}
+
+Multiply \eqref{field} by $\sin\theta_i$ and sum over $i$. The right side is $zA$. On the left, consider a pair with $\theta_i-\theta_j=2x\in(0,2\pi)$ and midpoint $m=(\theta_i+\theta_j)/2$. Because $q$ is odd, the pair contributes
+\[
+ q(2x)(\sin\theta_i-\sin\theta_j)=\frac{\cos x}{4\sin^2x}\cdot2\cos m\sin x=\frac{\cos\theta_i+\cos\theta_j}{4\sin x} .
+\]
+The sum over all pairs is $C$.
+
+Now multiply \eqref{field} by $-u_i$ and sum. The right side is $zb$. On the left, the pair $\theta_i,\theta_{i+k}$ contributes $-(u_{i+k}-u_i)q(t_{ik})=-(t_{ik}-a_k)q(t_{ik})$. The sum over $i$ and $k$ counts every pair twice, so the left side is
+$-\frac12\sum_{i,k}(t_{ik}-a_k)q(t_{ik})$. Adding $\frac12\sum_{k}q(a_k)\sum_i(t_{ik}-a_k)=0$ gives $P$.
+\end{proof}
+
+\section{The proof for \texorpdfstring{$n\ge120$}{n >= 120}}\label{large}
+
+\subsection{An estimate for all configurations}
+Put
+\[
+ L(n)=\frac14\sum_{k=1}^{n-1}\left(\frac2{\sin(\pi k/n)}-\sin\frac{\pi k}n\right).
+\]
+
+\begin{lemma}\label{cosine}
+For every configuration of $n$ distinct points, normalised as in Section~\ref{identities},
+\begin{equation}\label{cosineineq}
+ |C-L(n)z|\le\tfrac65P .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $x,y\in(0,\pi)$ let $p(y)=\cos y/\sin^2y$, so $q(2y)=p(y)/4$. Let
+\[
+ B_y(x)=\cot y\,\cos(x-y)-\frac{\sin(x-y)}{\sin^2y}
+\]
+be the combination of $\cos x$ and $\sin x$ that agrees with $\cot x$ to first order at $x=y$. The difference $f=\cot-B_y$ satisfies $f(y)=f'(y)=0$ and $f''+f=\cot''+\cot$, so
+\[
+ \cot x-B_y(x)=\int_y^x\sin(x-v)\,\bigl(\cot''v+\cot v\bigr)\,dv .
+\]
+We have
+\[
+ \cot''v+\cot v=\frac{\cos v\,(2+\sin^2v)}{\sin^3v},\qquad
+ -p'(v)=\frac{2-\sin^2v}{\sin^3v} .
+\]
+With $c=|\cos v|\in[0,1]$, the ratio of the absolute values is $c(3-c^2)/(1+c^2)$. This is at most $6/5$, because the polynomial $5c^3+6c^2-15c+6$ is convex for $c\ge0$ and its tangent at $c=\frac23$, which is $\frac4{27}-\frac13(c-\frac23)$, is positive on
+$[0,1]$. Since $|\sin(x-v)|\le|x-y|$ for $v$ between $x$ and $y$, and $p$ is decreasing,
+\begin{equation}\label{kernel}
+ |\cot x-B_y(x)|\le\tfrac65\,(x-y)\bigl(p(y)-p(x)\bigr).
+\end{equation}
+
+Apply this with $x=t_{ik}/2$ and $y=a_k/2=\pi k/n$, and let $m=\theta_i+x$ be the midpoint of the arc. As in the proof of Lemma~\ref{ids}, the terms of $C$ that belong to a pair add up to $\frac12\cos m\cot x$. The two arcs of a pair give the same value, since passing to the other arc changes the sign of both factors. So
+\[
+ C=\frac14\sum_{i,k}\cos m\,\cot x .
+\]
+For fixed $k$,
+\[
+ \sum_i\cos m\cos x=\frac12\sum_i(\cos\theta_i+\cos\theta_{i+k})=z,\qquad
+ \sum_i\cos m\sin x=\frac12\sum_i(\sin\theta_{i+k}-\sin\theta_i)=0 .
+\]
+The coefficient of $\cos x$ in $B_y(x)$ is $\cot y\cos y+1/\sin y=2/\sin y-\sin y$. So replacing $\cot x$ by $B_y(x)$ in the formula for $C$ gives exactly $L(n)z$. By \eqref{kernel} the error is at most
+$\frac65\cdot\frac14\sum_{i,k}(x-y)(p(y)-p(x))=\frac65P$.
+\end{proof}
+
+\subsection{Two numerical bounds}
+
+\begin{lemma}\label{average}
+For every configuration normalised as in Section~\ref{identities}, $A+\frac65b<1.37\,n$.
+\end{lemma}
+
+\begin{proof}
+We have $A+\frac65b=\sum_i\bigl(\sin^2\theta_i+\frac65(\alpha_i-\theta_i)\sin\theta_i\bigr)\le\sum_iM(\alpha_i)$, where
+\[
+ M(\alpha)=\max_{-\pi\le t\le\pi}\Bigl\{\sin^2t+\tfrac65(\alpha-t)\sin t\Bigr\}.
+\]
+The function $M$ is even, by the substitution $t\mapsto-t$, and convex, as a maximum of affine functions of $\alpha$. The numbers $\alpha_i$ are the midpoints of $n$ equal intervals that fill $[-\pi,\pi]$. By convexity,
+\[
+ \frac1n\sum_iM(\alpha_i)\le\frac1{2\pi}\int_{-\pi}^{\pi}M(\alpha)\,d\alpha=\frac1\pi\int_0^\pi M(\alpha)\,d\alpha .
+\]
+Again by convexity, the last average is at most its trapezoidal approximation with $32$ equal intervals. For $\alpha\ge0$ the maximum is attained for some $t\in[0,\pi/2]$, since replacing a negative $t$ by $-t$, and then a $t>\pi/2$ by $\pi-t$, does not decrease the
+expression. There its second derivative in $t$ is at most $2+\frac65(2+\pi)<9$ in absolute value. So $M(\alpha)$ is at most the maximum over the grid $t=j\pi/128$, $0\le j\le64$, plus $\frac98(\pi/128)^2$. An evaluation with rational
+bounds at the $33$ nodes $\alpha=i\pi/32$ gives an average below $1.37$. (The true value is about $1.357$.)
+\end{proof}
+
+\begin{lemma}\label{monotone}
+$L(n)/n$ is strictly increasing in $n$, and $L(120)/120>1.40$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a positive convex function on $(0,1)$. The point $k/n$ lies between $k/(n+1)$ and $(k+1)/(n+1)$, and equals their weighted mean with weight $k/n$ on the second. So
+\[
+ f\Bigl(\frac kn\Bigr)\le\Bigl(1-\frac kn\Bigr)f\Bigl(\frac k{n+1}\Bigr)+\frac kn\,f\Bigl(\frac{k+1}{n+1}\Bigr)\qquad(1\le k<n).
+\]
+Summing over $k$, every value $f(j/(n+1))$ with $1\le j\le n$ gets the total weight $\frac{n-j}n+\frac{j-1}n=\frac{n-1}n$. Since $(n-1)/n^2<1/(n+1)$,
+\[
+ \frac1n\sum_{k=1}^{n-1}f\Bigl(\frac kn\Bigr)\le\frac{n-1}{n^2}\sum_{j=1}^nf\Bigl(\frac j{n+1}\Bigr)<\frac1{n+1}\sum_{j=1}^nf\Bigl(\frac j{n+1}\Bigr).
+\]
+Take $f(x)=2/\sin(\pi x)-\sin(\pi x)$, which is positive and convex. The value of $L(120)/120$ is $1.4047\ldots$, and the bound $1.40$ is checked with rational arithmetic.
+\end{proof}
+
+\begin{proposition}\label{large120}
+Theorem~\ref{main} holds for $n\ge120$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{ids} it is enough to exclude solutions with $z>0$. For such a solution, \eqref{cosineineq} and \eqref{identity} give
+$zA=C\ge L(n)z-\frac65P=L(n)z-\frac65zb$. Divide by $z$ and use Lemmas~\ref{average} and~\ref{monotone}:
+\[
+ 1.40\,n<L(n)\le A+\tfrac65b<1.37\,n ,
+\]
+a contradiction.
+\end{proof}
+
+The only facts taken from the computer in this part are the two bounds $1.37$ and $1.40$. The program \texttt{constants.py} proves them with exact fractions, as explained in Appendix~\ref{rational}.
+
+\begin{remark}
+The error term in Lemma~\ref{cosine} cannot be dropped. Put seven points symmetrically in $(-0.1,0.1)$ and two at $\pi\pm\delta$. As $\delta\to0$, $z$ stays near $5$ but $C\to-\infty$. So an inequality $C\ge\kappa z$ with fixed $\kappa>0$ fails for general
+configurations, and the identity $P=zb$, which holds only at solutions, is needed.
+\end{remark}
+
+\section{Forces at the ends of an arc}\label{contact}
+
+For the remaining $n$ we use \eqref{eq} directly. This part does not use Sections~\ref{identities} and~\ref{large}.
+
+\subsection{Concavity}
+Write $s=\sin(t/2)$ and $c=\cos(t/2)$. Differentiating $h$ gives, for $0<t<2\pi$,
+\begin{equation}\label{derivatives}
+\begin{gathered}
+ h'=-\frac{2-s^2}{8s^3}-\cos t,\qquad
+ h'''=\frac{-24+20s^2-s^4}{32s^5}+\cos t,\\
+ h^{(4)}=\frac{(120-60s^2+s^4)\,c}{64s^6}-\sin t .
+\end{gathered}
+\end{equation}
+
+\begin{lemma}[{\cite[Lemma~3.1]{HM}}]\label{concave}
+$h'''<0$ on $(0,2\pi)$. So $h''$ is strictly decreasing, and $h''(2\pi-t)=-h''(t)$.
+\end{lemma}
+\begin{proof}
+The fraction in $h'''$ is negative. If $\cos t\le0$ we are done. If $\cos t>0$, then $s^2<\frac12$, and the fraction is less than $-1$, because its numerator is below $-14$ and its denominator below $6$. The symmetry follows from $h(2\pi-t)=-h(t)$.
+\end{proof}
+
+\subsection{The setting}
+Let $0=m_0<m_1<\dots<m_{n-1}<2\pi$. Suppose that a configuration of $n$ distinct points satisfies
+\begin{equation}\label{bounds}
+ \theta_{i+k}-\theta_i\ge m_k\qquad\text{for all }i\text{ and all }1\le k<n ,
+\end{equation}
+with equality for at least one pair $(i,k)$. We fix such a $k$, put $d=m_k$, and relabel and rotate so that the arc in question runs from $\theta_0=0$ to $\theta_k=d$. We look for a lower bound for $T_k-T_0$ that depends only on $m$. No symmetry of the configuration and no
+ordering of the gaps is assumed.
+
+The points $\theta_0$ and $\theta_k$ themselves contribute $2h(d)$ to $T_k-T_0$. A point at $x\in(0,d)$ contributes $H(x)=h(x)+h(d-x)$. A point at $d+x$ with $0<x<2\pi-d$ contributes $G(x)=h(d+x)-h(x)$. We treat the $k-1$ inner and the $r:=n-k-1$ outer points separately.
+
+\subsection{Points inside the arc}
+The function $H$ is symmetric about $d/2$. It is strictly convex, because $d-x<2\pi-x$ gives $h''(d-x)>h''(2\pi-x)=-h''(x)$. For $1\le i<k/2$ consider the points $\theta_i$ and $\theta_{k-i}$ together. By \eqref{bounds} their distance is at least $m_{k-2i}$. For a fixed distance, the sum of the two values of $H$ is least when the pair is centred at $d/2$, and this
+least value increases with the distance. If $k$ is even, the middle point contributes at least $H(d/2)=2h(d/2)$. Together with the term $2h(d)$, the inner part is therefore at least
+\begin{equation}\label{inside}
+ I_k(m)=2h(d)+2\sum_{i=1}^{k-1}h\left(\frac{d+\sgn(k-2i)\,m_{|k-2i|}}2\right).
+\end{equation}
+
+\subsection{Points outside the arc}
+Put $\ell=2\pi-d$ and $E_j=m_{k+j}-d$ for $0\le j\le r$, so $E_0=0$. We assume in addition that
+\begin{equation}\label{extra}
+ \sum_{i=1}^j(E_{2i-1}-E_{2i-2})\ge E_j\qquad\text{whenever }1\le2j-1\le r .
+\end{equation}
+These are linear conditions on $m$, one family for each $k$. The function $G$ is symmetric about $\ell/2$, since $G(\ell-x)=h(2\pi-x)-h(\ell-x)=-h(x)+h(d+x)$. It is strictly concave by Lemma~\ref{concave}. So it increases on $(0,\ell/2]$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=2.05]
+\draw[black!45] (0,0) circle (1);
+\draw[line width=1.6pt,blue!55!black] (0:1) arc (0:95:1);
+\foreach \a in {0,95} \fill[blue!55!black] (\a:1) circle (1.6pt);
+\foreach \a in {22,48,71} \fill[black!60] (\a:1) circle (1.2pt);
+\foreach \a in {128,165,205} \fill[orange!85!black] (\a:1) circle (1.2pt);
+\foreach \a in {-28,-72} \fill[green!45!black] (\a:1) circle (1.2pt);
+\node[right] at (0:1.03) {$\theta_0=0$};
+\node[above right] at (95:1.03) {$\theta_k=d$};
+\node[right] at (47:1.08) {length $d=m_k$};
+\draw[orange!85!black,->] (97:1.12) arc (97:127:1.12); \node[orange!75!black] at (113:1.32) {$X_1$};
+\draw[orange!85!black,->] (97:0.86) arc (97:164:0.86); \node[orange!75!black] at (135:0.68) {$X_2$};
+\draw[green!45!black,->] (-2:1.12) arc (-2:-27:1.12); \node[green!35!black] at (-15:1.33) {$Y_1$};
+\draw[green!45!black,->] (-2:0.86) arc (-2:-71:0.86); \node[green!35!black] at (-38:0.66) {$Y_2$};
+\end{tikzpicture}
+\caption{The moment of first contact, here with $k=4$ and $n=10$. The heavy arc spans $k$ gaps and has the least allowed length. Outer points are measured from the nearer end of the arc. Here the $X_i$ are measured from $\theta_k$ and the $Y_j$ from $\theta_0$.}
+\label{fig}
+\end{figure}
+
+For an outer point at $d+x$, let its distance be $\min(x,\ell-x)$, measured along the outer arc to the nearer end. Let $v_1\le\dots\le v_r$ be these distances in increasing order. By symmetry the outer part of $T_k-T_0$ is $\sum_iG(v_i)$. We compare it with the list
+\begin{equation}\label{w}
+ w_{2j-1}=E_j,\qquad w_{2j}=E_{2j}-E_j\qquad(\text{indices at most }r).
+\end{equation}
+All $w_i$ lie in $(0,\ell)$.
+
+\begin{lemma}\label{prefix}
+$v_1+\dots+v_a\ge w_1+\dots+w_a$ for $1\le a\le r$.
+\end{lemma}
+
+\begin{proof}
+First we show
+\begin{equation}\label{step2}
+ v_1+\dots+v_a\ge E_a+E_{a-2}+E_{a-4}+\cdots ,
+\end{equation}
+where the sum stops at index $1$ or $2$. Take the $a$ nearest outer points and assign each to its nearer end, breaking a tie at the midpoint in either way. Let $X_1<\dots<X_p$ be the distances of those assigned to the end with more of them, and $Y_1<\dots<Y_q$ the distances of those assigned to the other end, so $q\le p$ and $p+q=a$. If the numbers are equal, let $X$ belong to $\theta_k$. Going away from an end, distances increase up to the midpoint, so these are the first $p$ outer points from the $X$ end and the first $q$ from the $Y$ end. Then
+\[
+ X_i\ge E_i,\qquad X_i+Y_j\ge E_{i+j},
+\]
+by \eqref{bounds}. Indeed, the arc from the $Y$ end through the $X$ end to the $i$th point on the $X$ side has length $d+X_i$ and spans $k+i$ gaps. The arc from the $j$th point on the $Y$ side to the $i$th point on the $X$ side, through both ends, has length $d+X_i+Y_j$ and spans $k+i+j$ gaps (Figure~\ref{fig}). Pair $X_{p-q+j}$ with $Y_j$ for $1\le j\le q$. These sums are at least $E_{p-q+2},E_{p-q+4},\dots,E_{p+q}$. The remaining $X_1,\dots,X_{p-q}$ are at least $E_1,\dots,E_{p-q}$, and among these are the
+missing terms $E_{p-q},E_{p-q-2},\dots$ of \eqref{step2}. The others are positive.
+
+If $a=2j$, then $w_1+\dots+w_a=E_2+E_4+\dots+E_{2j}$, and \eqref{step2} is the claim. If $a=2j-1$, then $w_1+\dots+w_a=E_2+E_4+\dots+E_{2j-2}+E_j$, while the right side of \eqref{step2} is $E_1+E_3+\dots+E_{2j-1}$. The difference is nonnegative by \eqref{extra}.
+\end{proof}
+
+\begin{lemma}\label{outside}
+$\sum_iG(v_i)\ge\sum_iG(w_i)$.
+\end{lemma}
+
+\begin{proof}
+Replace each $w_i$ by $\min(w_i,\ell-w_i)$ and sort the results increasingly. Call the new list $w_1^*\le\dots\le w_r^*$. The sum of the values of $G$ is unchanged. The sum of the first $a$ entries does not increase, so by Lemma~\ref{prefix}
+\[
+ D_a:=\sum_{i\le a}(v_i-w_i^*)\ge0\qquad(1\le a\le r).
+\]
+Put $g_i=G'(v_i)$. Since $0<v_1\le\dots\le v_r\le\ell/2$ and $G$ is concave with $G'(\ell/2)=0$, we have $g_1\ge\dots\ge g_r\ge0$. The tangent to $G$ at $v_i$ gives $G(w_i^*)\le G(v_i)+g_i(w_i^*-v_i)$. Hence
+\[
+ \sum_i\bigl(G(v_i)-G(w_i^*)\bigr)\ge\sum_ig_i(v_i-w_i^*)=\sum_{a=1}^{r-1}(g_a-g_{a+1})D_a+g_rD_r\ge0. \qedhere
+\]
+\end{proof}
+
+It would not be enough to pair the outer points and to estimate each pair, because several of the nearest points may lie at the same end.
+
+\subsection{The contact inequality}
+We have proved the following.
+
+\begin{proposition}\label{contactprop}
+Suppose \eqref{bounds} holds with equality for some pair $(i,k)$, and suppose \eqref{extra} holds for this $k$. Then, with the labels above,
+\begin{equation}\label{J}
+ T_k-T_0\ \ge\ J_k(m):=I_k(m)+\sum_{i=1}^{r}\bigl(h(d+w_i)-h(w_i)\bigr).
+\end{equation}
+\end{proposition}
+
+Let $a=(a_1,\dots,a_{n-1})$ with $a_k=2\pi k/n$ be the bounds that the regular polygon attains. Condition \eqref{extra} is an equality for $m=a$. For the regular polygon all steps above are equalities: the inner points form centred pairs at the least distances, and the list \eqref{w} is
+$\frac{2\pi}n(1,1,2,2,3,3,\dots)$ with $r$ entries, which are the distances of the outer points. Since $T_k=T_0=0$ there,
+\begin{equation}\label{zero}
+ J_k(a)=0\qquad(1\le k<n)
+\end{equation}
+exactly.
+
+\section{The path and its certificate}\label{certificate}
+
+\begin{proposition}\label{path}
+Let $n\ge3$. Suppose there is a continuous path $m(\tau)$, $0\le\tau\le1$, from $m(0)=(0,\dots,0)$ to $m(1)=a$, such that for $0<\tau<1$ the entries satisfy $0<m_1<\dots<m_{n-1}<2\pi$, conditions \eqref{extra} hold for every $k$, and $J_k(m(\tau))>0$ for every $k$. Then every solution of \eqref{eq} with $n$ points is a regular
+$n$-gon.
+\end{proposition}
+
+\begin{proof}
+Take an irregular configuration. At $\tau=0$ all the inequalities \eqref{bounds} hold strictly. At $\tau=1$ one of them fails, because the smallest gap is less than $2\pi/n=a_1$. The smallest slack $\min_{i,k}(\theta_{i+k}-\theta_i-m_k(\tau))$ is continuous in $\tau$, so there is a first $\tau$ at which it is zero, and $0<\tau<1$. At this moment \eqref{bounds} holds with equality for some pair. By Proposition~\ref{contactprop},
+$T_k-T_0\ge J_k(m(\tau))>0$ after relabelling, so \eqref{eq} fails.
+\end{proof}
+
+The entries of $m(\tau)$ need not increase with $\tau$.
+
+\begin{proposition}[computer-assisted]\label{finite}
+For each $9\le n\le119$ there is a path as in Proposition~\ref{path}.
+\end{proposition}
+
+Propositions~\ref{large120}, \ref{path} and~\ref{finite} prove Theorem~\ref{main}. The rest of this section proves Proposition~\ref{finite}.
+
+\subsection{The certificate}
+The file \texttt{paths.txt} contains, for each $n$ from $9$ to $119$, a list of vertices, each given by $n-1$ integers. Divided by $2^{50}$, these are angles $m_1,\dots,m_{n-1}$ in radians. There are $85$ vertices for each $n\le13$ and $56$ for each $n\ge14$. The path starts at $a$ (it is stored in reverse), runs
+through the listed vertices in straight segments, and ends at $0$. The order conditions $0<m_1<\dots<m_{n-1}<2\pi$ and conditions \eqref{extra} are linear in $m$. If they hold at both ends of a straight segment, they hold on all of it. So it is enough to check them at the vertices of the path. At $a$ and $0$ condition \eqref{extra} is an equality. On the last segment, all entries are multiples $\lambda m_k$ of those at the last vertex, so their order is preserved for $\lambda>0$.
+
+How the vertices were found does not matter for the proof. For $n\le13$ they follow approximate solutions of $J_k(m)=2p\sin(\pi k/n)$, $1\le k<n$, with prescribed $m_{n-1}$ and an unknown number $p$. For $n\ge14$ they approximately solve $m_k+2t\sin(m_k/2)\bigl(1-\beta_t\cos(m_k/2)\bigr)=a_k$ with
+$\beta_t=0.08\min(t/0.6,1)$, for $56$ values $t>0$.
+
+It remains to show $J_k>0$ on each segment.
+
+\subsection{Segments between two nonzero points}
+Let the segment be $m(u)$ with $0\le u\le1$, fix $k$, and put $f(u)=J_k(m(u))$. By \eqref{inside}, \eqref{w} and \eqref{J}, $f$ is a sum $\sum\omega\,h(x)$ with coefficients $\omega\in\{2,1,-1\}$ and arguments $x$ that are affine in $u$. The arguments and coefficients are
+\begin{equation}\label{terms}
+\begin{array}{lll}
+ m_k &(\omega=2),\\[2pt]
+ \frac12\bigl(m_k+\sgn(k-2i)m_{|k-2i|}\bigr) &(\omega=2), & 1\le i<k,\\[2pt]
+ d+w_i\ (\omega=1)\ \text{ and }\ w_i &(\omega=-1), & 1\le i\le r,
+\end{array}
+\end{equation}
+where $d+w_{2j-1}=m_{k+j}$ and $d+w_{2j}=m_{k+2j}-m_{k+j}+m_k$. All arguments lie in $(0,2\pi)$.
+
+For one term let $\Delta=x(1)-x(0)$, and let $s_*>0$ be a lower bound for $\sin(x/2)$ at both ends of the segment. Since the sine is concave on $[0,\pi]$, the bound holds on the whole segment. By \eqref{derivatives},
+$|h^{(4)}|\le\frac{120}{64}s^{-6}+1\le3s^{-6}$, so
+\[
+ |f^{(4)}(u)|\le M:=\sum|\omega|\,\frac{3\Delta^4}{s_*^6} .
+\]
+The cubic with the same values and first derivatives as $f$ at $u=0$ and $u=1$ is
+\[
+ f(0)(1-u)^3+\bigl(3f(0)+f'(0)\bigr)u(1-u)^2+\bigl(3f(1)-f'(1)\bigr)u^2(1-u)+f(1)u^3 .
+\]
+It differs from $f$ by at most $\frac M{24}u^2(1-u)^2\le\frac M{96}u(1-u)$. Suppose that $f(0)\ge0$, $f(1)>0$ and
+\begin{equation}\label{margin}
+ \min\bigl(3f(0)+f'(0),\,3f(1)-f'(1)\bigr)>\frac M{96} .
+\end{equation}
+The two middle terms of the cubic are then more than $\frac M{96}\bigl(u(1-u)^2+u^2(1-u)\bigr)=\frac M{96}u(1-u)$ for $0<u<1$, so $f>0$ on $(0,1]$.
+
+The program \texttt{verify.cpp} checks \eqref{margin} for every segment and every $k$, together with $f(1)>0$ and, except on the first segment, $f(0)>0$. On the first segment $f(0)=J_k(a)=0$ exactly, by \eqref{zero}.
+
+\subsection{The segment that ends at zero}
+Let $m$ be the last vertex. The segment is $\lambda m$ with $0<\lambda\le1$. The certificate has $m_{n-1}<1$, so all arguments in \eqref{terms} are at most $1$. Let $J_k^0(m)$ be the sum \eqref{terms} with $h(x)$ replaced by $x^{-2}$. The program checks
+\begin{equation}\label{tail}
+ J_k^0(m)>4k+2n\,m_k\qquad(1\le k<n).
+\end{equation}
+
+\begin{lemma}\label{remainder}
+For $0<x\le1$ the function $e(x)=h(x)-x^{-2}$ satisfies $e(x)\ge-2$ and $e'(x)\ge-2$.
+\end{lemma}
+\begin{proof}
+Put $v=x/2\le\frac12$. From $\sin v\le v$ and $\cos v\ge1-v^2/2$ we get $h(x)\ge\frac{1-v^2/2}{4v^2}-1=x^{-2}-\frac18-1$, which proves the first bound. For the second, let $s=\sin v\ge v(1-v^2/6)$. Then $2-s^2\le2-v^2+v^4/3$ and
+$2(1-v^2/6)^3\ge2-v^2$, so
+\[
+ \frac{2-s^2}{8s^3}\le\frac{2(1-v^2/6)^3+v^4/3}{8v^3(1-v^2/6)^3}=\frac2{x^3}+\frac v{24(1-v^2/6)^3}<\frac2{x^3}+1 .
+\]
+By \eqref{derivatives}, $e'(x)=h'(x)+2x^{-3}>-1-\cos x\ge-2$.
+\end{proof}
+
+By homogeneity, $J_k(\lambda m)=\lambda^{-2}J_k^0(m)+R$, where $R$ is the sum \eqref{terms} for $\lambda m$ with $h$ replaced by $e$. The first two lines of \eqref{terms} have total weight $2k$ and contribute at least $-4k$ to $R$. Each of the $r<n$ differences $e(d+w_i)-e(w_i)$, now with $d=\lambda m_k$, is at least $-2\lambda m_k$. With \eqref{tail},
+\[
+ J_k(\lambda m)\ge\lambda^{-2}J_k^0(m)-4k-2n\lambda m_k>0\qquad(0<\lambda\le1).
+\]
+This covers configurations with arbitrarily small gaps. No lower bound for the gaps of a solution is needed.
+
+\subsection{Result}
+The program accepts the certificate for all $n$ from $9$ to $119$. It checks $393\,058$ combinations of a segment and an index $k$, and also the vertex conditions and the last segments. The smallest lower bound that it finds for the quantities $f(1)$, $f(0)$ (where required to be positive) and the margin in \eqref{margin} is
+$23\,791\,295/2^{32}\approx0.0055$. This proves Proposition~\ref{finite}, given the rounding analysis in Appendix~\ref{rounding}. \qed
+
+\section{How it was checked}\label{checked}
+
+The programs and the certificate are in the folder \texttt{check} of the accompanying repository.
+\begin{itemize}
+\item \texttt{constants.py} proves the bounds in Section~\ref{large} with exact fractions. \texttt{verify.cpp} uses only integers. It is compiled with assertions on and with a check that stops the program if an integer overflows. Together they take about ten seconds on one core.
+\item \texttt{nonagon\_check.py} repeats the certificate check for $n=9$ with rational intervals and separate code.
+\item \texttt{independent\_check.py} was written from the formulas, without use of \texttt{verify.cpp}. It evaluates all conditions for all $n$ from $9$ to $119$, including \eqref{extra}, \eqref{margin} and \eqref{tail}, and estimates the two constants of Section~\ref{large}. It finds the same number of combinations and the same smallest margin, $0.0055$. It
+uses floating-point numbers without error bounds, so it is a test and not a second proof.
+\item \texttt{random\_tests.py} tests Lemma~\ref{cosine}, Lemma~\ref{prefix} and Proposition~\ref{contactprop} on random, clustered and nearly regular configurations. In these tests the largest value of $|C-L(n)z|/P$ was about $0.33$, well below the proved bound $1.2$.
+\end{itemize}
+In addition, a separate machine replayed the whole certificate twice, with programs written from the text alone, once in ball arithmetic (Arb, 80~bits). The smallest margin was again $0.0055$. These programs are not included here.
+
+The proof is computer-assisted. It has not been checked in Lean or another proof assistant, and no human expert has checked it.
+
+Two AI referees checked the proof separately in December 2026, and both judged it sound. The changes of wording that they asked for have been made. One of them rederived the argument from the text, verified every finite check with its own programs, and then read and reran ours. It did not judge priority, and it did not verify compilers or hardware.
+
+\section{What is not claimed}
+
+\begin{itemize}
+\item We do not claim to be the first to prove Theorem~\ref{main}, and we take no position on the correctness of \cite{Bor} or \cite{Efe}.
+\item The theorems are about the limit $\eps\to0$ with distinct limiting positions. For positive masses the regular polygon is never the only central configuration \cite{Moulton}. We say nothing about unequal masses.
+\item We do not show that the regular polygon is a nondegenerate solution. So we do not claim uniqueness for small positive $\eps$ even among configurations whose satellites stay apart.
+\item We do not show that the potential increases along rays from the regular polygon, as \cite{Efe} does for $n\ge873$. For $n=9$ this is false: for the angles $0,\pm0.465,\pm0.943,\pm1.453,\pm2.036$ the derivative along the ray from the regular polygon lies between $-0.33$ and $-0.30$ (\texttt{radial\_example.py}, with rational arithmetic). These angles are not a
+solution of \eqref{eq}.
+\item We say nothing new about $n\le8$, where other solutions exist.
+\end{itemize}
+
+It would be good to have a proof for $9\le n\le119$ without a certificate.
+
+\subsection*{Use of AI} The proof, the programs and the text were written by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of the author, who takes responsibility for the content. 
+
+\appendix
+
+\section{Rounding}
+
+\subsection{Rational bounds in \texttt{constants.py}}\label{rational}
+Let $U=2^{59}$ and $P_0=1811004864519280710$. Machin's identity $\pi=16\arctan\frac15-4\arctan\frac1{239}$, with $20$ terms of each alternating series and the next term as error bound, gives $P_0<U\pi<P_0+1$. The program also checks
+\begin{equation}\label{taylor}
+ \frac{1.6^{26}}{26!}<\frac1U\qquad\text{and}\qquad\frac{1.6^{27}}{27!}<\frac1U .
+\end{equation}
+
+A value $\sin(\pi i/N)$ is computed from the argument $\frac{P_0}U\cdot\frac{\min(i,N-i)}N\le\frac\pi2$ with the Taylor polynomial of degree $25$. The replacement of $\pi$ and the Taylor remainder each cost less than $1/U$. The result is rounded down to a multiple of $10^{-15}$. Subtracting $10^{-15}$ gives a lower bound and adding $2\cdot10^{-15}$ an upper
+bound. All other operations are exact operations with fractions, and each bound is used on the side that makes the final inequality safe. The program also repeats the bound $6/5$ in the proof of Lemma~\ref{cosine} on $256$ intervals. It contains a few further checks, marked as not used, which belong to an earlier and weaker version of the argument.
+
+\subsection{Integer bounds in \texttt{verify.cpp}}\label{rounding}
+All quantities are signed integers of $64$ or $128$ bits. Assertions guard the ranges of the intermediate values, and the program is compiled so that any signed overflow stops it. Division truncates toward zero.
+
+\emph{Angles.} Angles are in units of $1/U$. A vertex entry is a multiple of $2^{-50}$ and is converted exactly. The endpoint $a_k$ is replaced by $\lfloor2P_0k/n\rfloor$, with an error below $3$ units. An argument in \eqref{terms} combines at most three coordinates with coefficients of size at most $1$, and at most one halving is truncated. So its error is below $16$ units, and the error of a difference of two arguments is below $32$ units.
+
+\emph{Sine and cosine.} The program evaluates them at the half angle $x/2$, or at $(2\pi-x)/2$ with the opposite sign for the cosine if $x>\pi$. This is valid even if rounding affects the decision near $\pi$. The error of this reduced argument is at most $10$ units, including the error of $P_0$ and truncation, and sine and cosine are $1$-Lipschitz. The reduced argument $y$ is in $[0,1.6]$. The Taylor polynomials of
+degree $25$ and $24$ have remainders below one unit by \eqref{taylor}. They are evaluated in nested form: start with $F=1$ and replace $F$ by $1-y^2F/(j(j\pm1))$ for $j=24,22,\dots,2$, with the sign $+$ for the sine and $-$ for the cosine. The exact values of $F$ have absolute value at most $1$, because $y^2/2\le1.28$ and all values before $j=2$ lie in $[0,1]$. If $F$ has an
+error of $e$ units, the next value has an error of at most $1+(2+2.56\,e)/(j(j-1))$ units, which includes the rounding of $y^2$, of the product and of the quotient. So the error stays below $3$ units down to $j=4$ and below $6$ at $j=2$. The last multiplication by $y$ for the sine gives at most $1+1.6\cdot6$ units. The program widens both values by $64$ units, which covers all these
+errors.
+
+\emph{Values of $h$ and $h'$.} These are in units of $1/V$ with $V=2^{32}$. With $s=\sin(x/2)$ and $c=\cos(x/2)$,
+\[
+ h=c\left(\frac1{4s^2}-2s\right),\qquad h'=-\frac{2-s^2}{8s^3}-1+2s^2 .
+\]
+Quotients are computed by repeated division at scale $2^{46}$ and then reduced to scale $V$. Truncation gives a lower bound, and adding one unit at each stage gives an upper bound. The bracket in $h$ decreases with $s$, so the two bounds for $s$ give two bounds for it. They are multiplied by the computed cosine, put in order, and widened by $64$ times the larger absolute value of the bracket, which covers the
+error of the cosine. The expression for $h'$ increases with $s$ and is treated in the same way. Wherever a signed quotient is truncated, one more unit is added outward.
+
+\emph{The inequalities.} The lower bound for $f'(0)$ multiplies the interval for $h'(x)$ by the integer difference of the arguments and widens the product by $32$ angle units times the larger absolute value of $h'$. The bound for $-f'(1)$ uses the opposite direction. Each term $|\omega|\Delta^4/(32s_*^6)$ of $M/96$ is rounded up at every step, with $32$ units added to $|\Delta|$. So the program compares lower bounds for the left side of \eqref{margin} with an
+upper bound for the right side. The exact value $f(0)=0$ is used only on the first segment. Condition \eqref{extra} at the listed vertices needs only additions of integers. In \eqref{tail} the half sums are exact, because the vertex entries are multiples of $2^9$ units, and each $x^{-2}$ is rounded in the direction that its coefficient requires.
+
+\begin{thebibliography}{99}
+\bibitem{ACS} A.~Albouy, H.~E. Cabral, A.~A. Santos, \emph{Some problems on the classical $n$-body problem}, Celestial Mech. Dynam. Astronom. \textbf{113} (2012), 369--375. arXiv:1305.3191.
+\bibitem{AF} A.~Albouy, Y.~Fu, \emph{Relative equilibria of four identical satellites}, Proc. R. Soc. A \textbf{465} (2009), 2633--2645. arXiv:0902.3215.
+\bibitem{Bor} K.~Boruszewski, \emph{Complete unconditional resolution of Albouy--Cabral--Santos Problem 14: uniqueness of the regular polygon for all $N\ge9$ and complete classification for $N\le8$}, preprint, Zenodo, 4 December 2026, doi:10.5281/zenodo.24808033.
+\bibitem{CLN} J.~Casasayas, J.~Llibre, A.~Nunes, \emph{Central configurations of the planar $1+N$ body problem}, Celestial Mech. Dynam. Astronom. \textbf{60} (1994), 273--288. doi:10.1007/BF00693325.
+\bibitem{CLO} J.~M. Cors, J.~Llibre, M.~Oll\'e, \emph{Central configurations of the planar coorbital satellite problem}, Celestial Mech. Dynam. Astronom. \textbf{89} (2004), 319--342. doi:10.1023/B:CELE.0000043569.25307.ab.
+\bibitem{Efe} E.~Efe, \emph{Hall's conjecture for the $1+N$ coorbital problem: $N=9,\dots,13$ and all $N\ge873$}, preprint, Zenodo, 28 October 2026, doi:10.5281/zenodo.23728572. (The PDF prints the name as Efe Eren.)
+\bibitem{Hall} G.~R. Hall, \emph{Central configurations in the planar $1+n$ body problem}, unpublished preprint, Boston University, 1987 or 1988 (the sources differ). Cited after \cite{ACS} and \cite{Efe}.
+\bibitem{HM} X.~Huangfu, Z.~Meng, \emph{Reflection symmetry in the equal-mass $1+N$ coorbital problem for $5\le N\le8$}, preprint, 2026. arXiv:2610.31036.
+\bibitem{Moulton} F.~R. Moulton, \emph{The straight line solutions of the problem of $N$ bodies}, Ann. of Math. (2) \textbf{12} (1910), 1--17.
+\bibitem{SY} H.~Salo, C.~F. Yoder, \emph{The dynamics of coorbital satellite systems}, Astron. Astrophys. \textbf{205} (1988), 309--327.
+\end{thebibliography}
+\end{document}

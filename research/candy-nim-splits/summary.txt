@@ -1,0 +1,50 @@
+P total 651 eligible 522 cuts 3054 lose 3 tie 60 gain 459
+smallest [(12, 1), (24, 2)]
+bits [(2, 3)]
+drop [(2, 2), (10, 1)]
+least total {'a': 12, 'b': 20, 'c': 24, 'xor': 0, 'V': 38, 'splits': 1, 'bestV': 36, 'bestSplit': '4+8', 'worse': 1, 'equal': 0, 'better': 0}
+least c {'a': 12, 'b': 20, 'c': 24, 'xor': 0, 'V': 38, 'splits': 1, 'bestV': 36, 'bestSplit': '4+8', 'worse': 1, 'equal': 0, 'better': 0}
+max drop {'a': 24, 'b': 40, 'c': 48, 'xor': 0, 'V': 90, 'splits': 1, 'bestV': 80, 'bestSplit': '8+16', 'worse': 1, 'equal': 0, 'better': 0}
+all failures by a,b and ranges of c
+12 20 24
+24 40 48
+24 41 49
+N positive total 39060 eligible 30726 cuts 155139 lose 264 tie 2809 gain 27653
+smallest [(12, 77), (17, 47), (18, 1), (20, 2), (24, 58), (25, 1), (26, 1), (28, 1), (33, 52), (34, 24)]
+bits [(2, 261), (3, 3)]
+drop [(2, 160), (4, 45), (6, 1), (8, 2), (10, 28), (12, 28)]
+least total {'a': 17, 'b': 18, 'c': 20, 'xor': 23, 'V': 5, 'splits': 1, 'bestV': 1, 'bestSplit': '1+16', 'worse': 1, 'equal': 0, 'better': 0}
+least c {'a': 17, 'b': 18, 'c': 20, 'xor': 23, 'V': 5, 'splits': 1, 'bestV': 1, 'bestSplit': '1+16', 'worse': 1, 'equal': 0, 'better': 0}
+max drop {'a': 33, 'b': 34, 'c': 36, 'xor': 39, 'V': 13, 'splits': 1, 'bestV': 1, 'bestSplit': '1+32', 'worse': 1, 'equal': 0, 'better': 0}
+all failures by a,b and ranges of c
+12 20 25-27,29-63
+12 21 24
+12 22 24
+12 23 24
+12 24 28-63
+17 18 20-63
+17 36 41
+17 38 41
+17 39 41
+18 34 41
+20 36 41-42
+24 38 48
+24 39 48
+24 40 49-55,57-63
+24 41 48,50-55,58-63
+24 42 48-49
+24 43 48-49
+24 44 48-49
+24 45 48-49
+24 46 48-49
+24 47 48-49
+24 48 55-63
+24 49 56-63
+25 39 48
+26 39 48
+28 52 57
+33 34 36-63
+33 38 40-63
+34 37 40-63
+zero pile total 1953 eligible 0 cuts 0 lose 0 tie 0 gain 0
+Remark 10.3 {'a': 31, 'b': 42, 'c': 53, 'xor': 0, 'V': 96, 'splits': 51, 'bestV': 102, 'bestSplit': '15+16', 'worse': 18, 'equal': 17, 'better': 16}

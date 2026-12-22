@@ -1,0 +1,8 @@
+row product 4 bound 1 row trials [0, 2, 4, 8] complete histogram {0: 1, 1: 7}
+exact class match 4 1
+row product 5 bound 5 row trials [0, 6, 36, 216, 1296] complete histogram {1: 5, 2: 20, 3: 180, 4: 370, 5: 721}
+exact class match 5 1
+row product 6 bound 15 row trials [0, 24, 576, 13824, 331776, 7962624] complete histogram {3: 5, 4: 30, 5: 216, 6: 1620, 7: 7575, 8: 29700, 9: 108630, 10: 291708, 11: 707445, 12: 1315030, 13: 1909890, 14: 1939320, 15: 1651455}
+exact class match 6 2
+row product 7 bound 10 row trials [0, 120, 14400, 557640, 960000, 190680, 49800] complete histogram {9: 210}
+exact class match 7 5
