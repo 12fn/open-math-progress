@@ -266,7 +266,7 @@ int main(int argc,char**argv){
   for(auto&s:mo.species){ B v=aff(s.second,W,true); auto&p=rg.r[s.first]; p.first=min(p.first,lower(v)); p.second=max(p.second,upper(v)); }
   Mat VT=mul(VW,F.V),DF=derivative(VT,E,field(W)),Z=mul(DF,toMat(A)); double q=0; bool ok=true;
   for(int i=0;i<n;i++){ double s=0; for(int j=0;j<n;j++)s+=mag(B(M(i==j?1:0))-Z[i][j]); s*=UP; q=max(q,s); if(!((mag(F0[i])+s*rho)*UP<rho))ok=false; }
-  printf("system %s, %d steps, period in %.17g +- %.2e\n",d["system"][0].c_str(),F.steps,(double)F.T0.m,delta);
+  printf("system %s, %d steps, period in %s +- %.2e\n",d["system"][0].c_str(),F.steps,str(F.T0.m,30).c_str(),delta*1.01+1e-26);
   printf("Krawczyk: |F(z0)| <= %.3e, |I - DF A| <= %.4f, box radius %.3e : %s\n",base,q,rho,ok?"INCLUDED":"NOT INCLUDED");
   if(!ok){puts("FAIL: the test is inconclusive");return 1;}
   if(!(q<1)){puts("FAIL");return 1;}
@@ -274,7 +274,7 @@ int main(int argc,char**argv){
   Vec f0=field(s0); bool nz=false; for(auto&z:f0)if(mig(z)>0)nz=true;
   if(!nz||!(lower(F.T0)>delta)){puts("FAIL: orbit might be constant");return 1;}
   puts("Exactly one periodic orbit with its starting point and period in this box. It is not constant.");
-  double worst=1e300; for(auto&p:rg.r){ printf("  %s between %.6g and %.6g\n",p.first.c_str(),p.second.first,p.second.second); worst=min(worst,p.second.first);}
+  double worst=1e300; for(auto&p:rg.r){ printf("  %s between %.6g and %.6g\n",p.first.c_str(),p.second.first*(1-1e-5),p.second.second*(1+1e-5)); worst=min(worst,p.second.first);}
   if(!(worst>0)){puts("FAIL: positivity");return 1;} puts("All concentrations stay positive on the whole orbit.");
 
   // Floquet multipliers. V has the eigenvalue 1. Take P0 = (two leading eigenvectors, complement) and use Gershgorin discs.
@@ -299,7 +299,7 @@ int main(int argc,char**argv){
         bool done=false; for(double sc:{1.0,1e-3,1e3,1e-6,1e6}){ vector<double> rad(n); for(int i=0;i<n;i++){ double s=0; for(int j=0;j<n;j++)if(j!=i)s+=mag(G[i][j])*((j>=2?sc:1)/(i>=2?sc:1))*UP; rad[i]=s*UP*UP; }
           double rest=0; for(int i=2;i<n;i++)rest=max(rest,mag(G[i][i])+rad[i]); double c0=(double)G[0][0].m,r00=(rad[0]+G[0][0].r)*UP+1e-14,c1=(double)G[1][1].m,r11=(rad[1]+G[1][1].r)*UP+1e-14;
           bool sep=fabs(c0-c1)>(r00+r11)*UP&&fabs(1-c1)>r11&&rest<fabs(c1)-r11&&rest<c0-r00&&rest<1;
-          if(sep){ printf("Multipliers: 1 (simple), one in %.10g +- %.1e, the others of modulus at most %.3g.\n",c1,r11,rest*1.0000001);
+          if(sep){ printf("Multipliers: 1 (simple), one in %.16g +- %.1e, the others of modulus at most %.3g.\n",c1,r11*1.06+1e-15,rest*1.01);
             puts(c1-r11>1?"The orbit is UNSTABLE.":(c1+r11<1&&c1-r11>-1?"The orbit is ATTRACTING (exponentially, with asymptotic phase).":"No statement on stability.")); done=true; break; } }
         if(!done)puts("Multipliers: no statement."); } else puts("Multipliers: no statement."); } }
 
@@ -312,7 +312,7 @@ int main(int argc,char**argv){
   if(!isfull&&d.count("driven")){ // linearised equations for x7,x8,x9 at given x5
     Model md=limit(k,tot[0],tot[1],true); vector<M> y=x0; y.resize(8,M(0)); PM C1=C0; C1.resize(8,vector<M>(n,M(0)));
     Flow G=run(md,y,C1,w,T,nullptr,nullptr,nullptr); vector<M> dummy; Mat I8=zeros(8,8); for(int i=0;i<8;i++)I8[i][i]=B(M(1));
-    Jet J8=taylor(md,G.X,&I8,ORDER); Step a,b; if(!rough(md,J8,delta,a)||!rough(md,J8,-delta,b)){puts("FAIL: end step");return 1;}
+    Jet J8=taylor(md,G.X,&I8,ORDER); Step a,b; double dd=(delta+dabs(G.T0.m-F.T0.m)+F.T0.r+G.T0.r)*UP+1e-25; if(!rough(md,J8,dd,a)||!rough(md,J8,-dd,b)){puts("FAIL: end step");return 1;}
     Mat H=zeros(8,8); for(int i=0;i<8;i++)for(int j=0;j<8;j++)H[i][j]=hull(a.VW[i][j],b.VW[i][j]); H=mul(H,G.V);
     Mat U=zeros(3,3); for(int i=0;i<3;i++)for(int j=0;j<3;j++)U[i][j]=H[5+i][5+j]-B(M(i==j?1:0));
     PM Ui=pinverse(mids(U)); Mat Y=mul(U,toMat(Ui)); double e=0; for(int i=0;i<3;i++){double s=0;for(int j=0;j<3;j++)s+=mag(B(M(i==j?1:0))-Y[i][j]);e=max(e,s*UP);} 

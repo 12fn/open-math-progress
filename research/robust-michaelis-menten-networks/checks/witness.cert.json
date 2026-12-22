@@ -1,0 +1,39 @@
+{
+  "states": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "counts": [
+    1,
+    2
+  ],
+  "trees": [
+    0,
+    1
+  ],
+  "visible": [
+    4,
+    3
+  ],
+  "pairs": [
+    16,
+    24,
+    14,
+    2
+  ],
+  "mean_t": [
+    0,
+    1
+  ],
+  "second_t": [
+    -1,
+    0,
+    1,
+    2
+  ],
+  "robust_mean": true,
+  "both_positive": true,
+  "joint": false
+}

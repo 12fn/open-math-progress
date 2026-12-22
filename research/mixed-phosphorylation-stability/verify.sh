@@ -24,6 +24,10 @@ else
     echo "--- orbit $n"
     "$tmp/orbit" prove "checks/orbits/$n.dat" | tee "$tmp/log"
     if [ "$(tail -n 1 "$tmp/log")" != "PROVED" ]; then echo "FAIL: orbit $n"; exit 1; fi
+    case "$n" in *unstable) want="The orbit is UNSTABLE." ;; *) want="The orbit is ATTRACTING" ;; esac
+    grep -q "^$want" "$tmp/log" || { echo "FAIL: orbit $n, stability not proved"; exit 1; }
+    grep -q "^x5 exceeds .* less than half the period" "$tmp/log" || { echo "FAIL: orbit $n, least period not proved"; exit 1; }
+    if [ "$n" = limit ] && ! grep -q "^Driven equations .* so U-I is invertible" "$tmp/log"; then echo "FAIL: driven equations"; exit 1; fi
   done
   if [ "${1:-}" != "--long" ]; then echo "The long orbit proofs were not run. Use --long for them."; fi
 fi

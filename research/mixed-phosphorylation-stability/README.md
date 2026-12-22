@@ -1,6 +1,6 @@
 # Does a stable rest state rule out lasting oscillations in a phosphorylation model?
 
-> **Checking status (22 December 2026): AI-generated, no human review.** The parts have been checked to different degrees. **Theorems A and B** were written by an AI agent (OpenAI GPT-6.3 Astra, via Codex) and read by one AI referee from another vendor (Anthropic Claude), who redid the calculations, found no mathematical error and asked for small additions, all applied since. **The explicit orbits** were first proved by that referee and then proved again by a second Claude session with a different method and separate code. The oscillations that attract nearby trajectories are proved by the second session's program alone. **Theorem D** (large kinase totals) is the referee's argument, reworked by the second session. **Lean checks only the steady-state part of Theorem B.** Nobody has re-read the final text.
+> **Checking status (22 December 2026): AI-generated, no human review.** The parts have been checked to different degrees. **Theorems A and B** were written by an AI agent (OpenAI GPT-6.3 Astra, via Codex) and read by one AI referee from another vendor (Anthropic Claude), who redid the calculations, found no mathematical error and asked for small additions, all applied since. **The explicit orbits** were first proved by that referee and then proved again by a second Claude session with a different method and separate code. The oscillations that attract nearby trajectories are proved by the second session's program alone. **Re-checked on our other machine by a separate AI session** (also Claude): it read that program line by line, tested it with deliberate errors, reran all seven proofs and reproduced the orbits of the main example with separate non-rigorous high-precision code. **Theorem D** (large kinase totals) is the referee's argument, reworked by the second session. **Lean checks only the steady-state part of Theorem B.** Nobody has re-read the final text.
 
 **No.** Conradi, Mincheva and Shiu asked in 2019 whether, in their nine-species model, a locally stable steady state always attracts every trajectory. We give explicit rates, all within a factor of two of the ones in their paper, for which it does not. The steady state is stable, and with the same total amounts of all substances there is also a self-sustaining oscillation that attracts nearby trajectories. Where the system ends up depends on where it starts. We also prove the first part of their Conjecture 6.2 and part of the second.
 
@@ -35,7 +35,7 @@ The totals are $`121/15`$ (kinase), $`611/375`$ (phosphatase) and $`61821/700`$ 
 | smaller oscillation | from 0.621 to 1.942 | 15.9586 | move away |
 | larger oscillation | from 0.189 to 3.741 | 20.1595 | approach it |
 
-**All three rows are proved.** The first uses exact fractions. The other two are computer-assisted proofs with rigorous error bounds. The smaller oscillation was proved by two separate programs, and it alone answers the question: a trajectory on it never reaches the steady state. That the smaller one repels and the larger one exists and attracts rests on one program.
+**All three rows are proved.** The first uses exact fractions. The other two are computer-assisted proofs with rigorous error bounds. The smaller oscillation was proved by two separate programs, and it alone answers the question: a trajectory on it never reaches the steady state. That the smaller one repels and the larger one exists and attracts rests on one rigorous program, which a third AI session has read line by line and rerun.
 
 **What a simulation shows** (illustration only). Start at the steady state and move an amount $`d`$ of substrate from the form $`x_8`$ to the form $`x_1`$. With $`d=2`$ the system returns to rest. With $`d=5`$ it settles on the larger oscillation.
 
@@ -50,6 +50,8 @@ The last question of §6 ([p. 20](https://arxiv.org/pdf/1809.02886#page=20)) rea
 > "Consider the mixed-mechanism network, and any choice of rate constants and total amounts. If the unique steady state x* in P is locally stable, does it always follow that x* is globally stable?"
 
 **How we read it.** The paper does not define "globally stable" formally. We read it as convergence to $`x^*`$ of every trajectory that starts in the positive part of $`\mathcal P`$. Any weaker reading that still excludes a second periodic orbit in $`\mathcal P`$ is refuted as well. The paper adds that the answer is yes in the Michaelis–Menten limit. That is a smaller, simplified system, so there is no contradiction.
+
+**Answer.** No. There are rate constants and total amounts for which the unique steady state $`x^*`$ in $`\mathcal P`$ is locally exponentially stable within $`\mathcal P`$ but not globally stable: the positive part of $`\mathcal P`$ also contains a nonconstant periodic orbit. In Example 1 the steady state and both orbits are hyperbolic within $`\mathcal P`$, so the same holds for all rates and totals close enough to these. We do not determine for which rates and totals local stability implies global stability.
 
 **Theorem A.** There is a one-parameter family of rates and totals, given explicitly in [proof.md](proof.md), with a critical value $`u_*`$ between $`0.07273570772295`$ and $`0.07273570772296`$. The steady state is stable for every $`u>u_*`$ and unstable for every $`u<u_*`$. For all $`u>u_*`$ close enough to $`u_*`$, an unstable periodic orbit lies in the positive part of the same class.
 
@@ -69,7 +71,7 @@ Conjecture 6.2, part 1 ([p. 19](https://arxiv.org/pdf/1809.02886#page=19)) reads
 
 Part 2 of the conjecture says that for such totals and large $`K_{\rm tot}`$ there is a periodic orbit whose $`x_5`$ curve does not depend on $`K_{\rm tot}`$.
 
-**Theorem D (partial answer to part 2).** At the totals of Theorem B there is an attracting periodic orbit for every sufficiently large $`K_{\rm tot}`$. Its $`x_5`$ curve converges to a fixed curve of period $`4.858439\ldots`$, with error of order $`1/K_{\rm tot}`$. But two different large values of $`K_{\rm tot}`$ never give exactly the same curve in this family.
+**Theorem D (partial answer to part 2).** At the totals of Theorem B there is an attracting periodic orbit for every sufficiently large $`K_{\rm tot}`$. After a suitable shift in time, its $`x_5`$ curve converges, uniformly over one period, to a fixed curve of period $`4.858439\ldots`$, with error of order $`1/K_{\rm tot}`$. But two different large values of $`K_{\rm tot}`$ never give exactly the same curve in this family.
 
 So the oscillation exists and becomes independent of the kinase total in the limit, but not exactly. We do not exclude some other orbit that is exactly independent.
 

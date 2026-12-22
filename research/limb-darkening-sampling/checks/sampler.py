@@ -3,6 +3,7 @@ import itertools
 import math
 from fractions import Fraction
 import sing
+from certified import direction
 
 
 class Stream:
@@ -36,6 +37,13 @@ for point in itertools.product(directions, edge, edge):
     if w == 0:
         assert max(map(abs, out)) < 1e-12
     count += 1
+# Bisection against rational brackets across the whole vertex branch. The first
+# steps 3/4 (from the left) and 1/2 (from the right) meet 1+x*y = 0 in _integral.
+for k in range(7, 64):
+    _, lo, hi = direction(Fraction(k, 64))
+    a, b = map(Fraction, sing._vertex_bracket(k/64))
+    assert max(abs(a-lo), abs(b-hi)) < Fraction(1, 2**44), k
+
 out = verify((1.5/sing.D, .125, .25))
 assert math.dist(out, (.875, -.25, -.125)) < 1e-14
 for bad in [-math.ulp(0.), math.nextafter(1., 2.), math.nan, math.inf, -math.inf]:

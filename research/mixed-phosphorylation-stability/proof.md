@@ -1,6 +1,6 @@
 # Proofs of Theorems A and B
 
-> *Written by an AI agent and read by one AI referee, who found no mathematical error and asked for small additions. Those are marked "referee" below. No human has reviewed this. The proofs of the explicit periodic orbits are in [orbits.md](orbits.md).*
+> *Written by an AI agent and read by one AI referee, who found no mathematical error and asked for small additions. Those are marked "referee" below. A second AI referee recomputed the main numbers and agreed. No human has reviewed this. The proofs of the explicit periodic orbits are in [orbits.md](orbits.md).*
 
 We use the species and rate numbering in [Conradi, Mincheva and Shiu (CMS), arXiv:1809.02886v2](https://arxiv.org/pdf/1809.02886), especially Table 3 and (1)–(4). The questions quoted in [README.md](README.md) are in §6 of that paper. All terminating decimals in this proof are rationals.
 

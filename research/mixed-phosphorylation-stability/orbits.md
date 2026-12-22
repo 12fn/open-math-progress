@@ -1,6 +1,6 @@
 # Explicit periodic orbits, and Conjecture 6.2(2)
 
-> *Status. The orbits marked "two programs" were first proved by the AI referee and then proved again by a second AI session, with a different method and separate code. The orbits marked "one program" rest on the second session's program alone. Section 4 is the referee's argument, reworked by the second session. No human has reviewed any of this. Nothing here is in Lean.*
+> *Status. The orbits marked "two programs" were first proved by the AI referee and then proved again by a second AI session, with a different method and separate code. The orbits marked "one program" rest on the second session's program alone. Section 4 is the referee's argument, reworked by the second session. A third AI session, on our other machine, has since read that program line by line, rerun all seven proofs and checked section 4. No human has reviewed any of this. Nothing here is in Lean.*
 
 The model is equation (2) of Conradi, Mincheva and Shiu, [arXiv:1809.02886v2](https://arxiv.org/pdf/1809.02886). Species and rates are numbered as there. Totals are listed as $`(K,P,S)`$: kinase, phosphatase, substrate.
 
@@ -52,7 +52,7 @@ x^*&=(37/500,\ 1/100,\ 2,\ 10,\ 2/5,\ 1/1000,\ 2,\ 60,\ 1/100).
 | Example 3 | attracting | 49.087458 | 0.39068 | 0.40730 | 0.95183 | one program |
 | Limit system | attracting | 4.858440 | 0.3683 | 1.8042 | 0.88234 | two programs |
 
-The numbers are rounded. The program prints an enclosure for each of them. "Multiplier" is the largest Floquet multiplier in absolute value, apart from the trivial multiplier 1. It says by what factor a small disturbance changes in one period. Below 1 the orbit attracts all trajectories that start close to it. Above 1 it is unstable. In every case the multiplier 1 is simple. "Two programs" refers to existence, period and positivity. The multipliers, and with them the words "unstable" and "attracting", come from the second program alone.
+Periods and multipliers are rounded to the digits shown. The ranges of $`x_5`$ are rounded outwards. The program prints an enclosure for each of them. "Multiplier" is the largest Floquet multiplier in absolute value, apart from the trivial multiplier 1. It says by what factor a small disturbance changes in one period. Below 1 the orbit attracts all trajectories that start close to it and have the same totals. Above 1 it is unstable. In every case the multiplier 1 is simple. "Two programs" refers to existence, period and positivity. The multipliers, and with them the words "unstable" and "attracting", come from the second program alone.
 
 So in all three examples a stable steady state and an attracting cycle exist side by side with the same totals. One periodic orbit is already enough to answer the question of the paper.
 
@@ -88,10 +88,10 @@ The conjecture (pp. 19–20 of the paper) continues part 1:
 
 **Theorem D.** Take the Table 1 rates and the totals $`P=2063/450`$, $`S=6029/225`$ of Theorem B. There are a number $`K_1`$ and a family of positive, attracting, nonconstant periodic orbits, one for each $`K>K_1`$, with these two properties.
 
-1. As $`K`$ grows, the period and the curve $`x_5(t)`$ converge to those of the limit system (L), with error $`O(1/K)`$. The limit period is $`4.858439\ldots`$
+1. As $`K`$ grows, the period converges to that of the limit system (L), with error $`O(1/K)`$. After a suitable shift in time, the curve $`x_5(t)`$ converges to that of (L), uniformly over one period, also with error $`O(1/K)`$. The limit period is $`4.858439\ldots`$
 2. For two different values of $`K`$ above $`K_1`$, the curves $`x_5(t)`$ of these two orbits are different, even after a shift in time.
 
-So at these totals the orbit asked for exists, and it becomes independent of $`K`$ in the limit. In this family it is never exactly independent. This is a **partial** answer to 6.2(2). The argument gives no value for $`K_1`$. It does not exclude another periodic orbit in the same class that behaves differently, and it says nothing about other totals, such as those of Figure 5(C). The word "attracting" rests on route 2 alone. The rest needs only facts that both programs prove.
+So at these totals the orbit asked for exists, and it becomes independent of $`K`$ in the limit. In this family it is never exactly independent. This is a **partial** answer to 6.2(2). The argument gives no value for $`K_1`$. It does not exclude another periodic orbit in the same class that behaves differently, and it says nothing about other totals, such as those of Figure 5(C). The word "attracting" rests on route 2 alone. The rest needs only facts that both programs prove. Route 1 gives them as follows: its linearised problem with free period is invertible, so the multiplier 1 is simple, and the first Fourier coefficient of $`x_5`$ is not zero, so $`T`$ is its least period.
 
 ### Existence and convergence
 
@@ -114,7 +114,7 @@ x_9'&=3x_6x_8-101x_9, & &
 
 with $`x_6=P-x_7-x_9`$ and $`x_8=S-x_3-x_4-x_5-x_7-x_9`$.
 
-By Theorem C this system has a positive periodic orbit whose multiplier 1 is simple, and its other multipliers are smaller than 1 in absolute value. In the fast time $`t/\varepsilon`$ the variable $`y`$ is attracted to $`x_3+100x_9`$ at rate 1. By Fenichel's theorem, near the orbit and for small $`\varepsilon`$ the full system has an attracting invariant surface close to $`y=x_3+100x_9`$. The flow on it is a smooth perturbation of (L) of size $`O(\varepsilon)`$. The implicit function theorem for the return map then gives one periodic orbit near the limit orbit for each small $`\varepsilon`$, with error $`O(\varepsilon)`$. It attracts within the surface because the multipliers depend continuously on $`\varepsilon`$, and the surface itself attracts.
+By Theorem C this system has a positive periodic orbit whose multiplier 1 is simple, and its other multipliers are smaller than 1 in absolute value. Let $`N`$ be a compact neighbourhood of this orbit in the space of $`(x_3,x_4,x_5,x_7,x_9)`$. In the fast time $`t/\varepsilon`$, at $`\varepsilon=0`$, the points $`y=x_3+100x_9`$ over $`N`$ are equilibria, and the derivative in the $`y`$ direction is $`-1`$ at every one of them. So this surface is normally hyperbolic and attracting, uniformly over $`N`$. The equations are polynomial in all variables and in $`\varepsilon`$. By Fenichel's theorem, for any finite $`r`$ and all small $`\varepsilon\ge0`$ there is a locally invariant attracting surface $`y=h(x_3,x_4,x_5,x_7,x_9,\varepsilon)`$ over $`N`$, with $`h`$ of class $`C^r`$ also in $`\varepsilon`$, and $`h=x_3+100x_9`$ at $`\varepsilon=0`$. The flow on it is therefore a $`C^r`$ perturbation of (L) of size $`O(\varepsilon)`$. The multiplier 1 of the limit orbit is simple, so the implicit function theorem for the return map gives, for each small $`\varepsilon`$, exactly one periodic orbit near the limit orbit, with error $`O(\varepsilon)`$. Its multipliers within the surface depend continuously on $`\varepsilon`$, so they stay smaller than 1 in absolute value. The remaining multiplier, across the surface, is of size $`e^{-T/\varepsilon}`$ up to a factor in the exponent close to 1. So the orbit attracts.
 
 Positivity: $`x_3,\ldots,x_9`$ stay close to positive limits, $`x_1=\varepsilon y`$ with $`y`$ close to $`x_3+100x_9>0`$, and $`x_2=K-x_3-x_4>0`$.
 

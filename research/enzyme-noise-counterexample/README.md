@@ -60,7 +60,7 @@ Imagine binding at a prescribed time $`t`$. Average over the shape at that time.
 * The mean gap is $`1+1/x`$ for every concentration exactly when the mean remaining wait is one at every $`t`$.
 * Given that mean, $`F`$ is quadratic exactly when the mean **square** of the remaining wait is constant in $`t`$.
 
-The [further results](further-results.md) cover reversible binding and internal steps at zero product concentration, resets that depend on the route, and the full set of possible curves for equal branch means and one common capture rate. We leave [open](CONJECTURES.md) what a mean law valid for every choice of rates forces in a network with a fixed reset.
+The [further results](further-results.md) cover reversible binding and internal steps at zero product concentration, resets that depend on the route, and the full set of possible curves for equal branch means and one common capture rate. The [all-rates result](../robust-michaelis-menten-networks/README.md) shows that even with a fixed reset and a Michaelis–Menten mean for every choice of rates, the noise formula can fail for every choice.
 
 ## What Lean proves and what it does not
 

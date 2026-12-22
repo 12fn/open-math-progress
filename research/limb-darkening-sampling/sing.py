@@ -21,6 +21,9 @@ def _unit(x, power=1):
 
 def physical(c2, c3, c4):
     """Check the strict inequalities exactly on the represented numbers."""
+    c2, c3, c4 = float(c2), float(c3), float(c4)
+    if not all(map(math.isfinite, (c2, c3, c4))):
+        return False
     a, b, c = Fraction(c2), -3 * Fraction(c3) / 4, 2 * Fraction(c4)
     return (b > 0 and a - 4*b/3 + c/2 < 1 and
             (a - 2*b + c > 0 if c <= b else a*c > b*b))
