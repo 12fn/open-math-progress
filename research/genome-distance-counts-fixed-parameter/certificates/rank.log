@@ -1,0 +1,6 @@
+q=3  2 root boxes, 6 columns, max 3, full ranks at 0 and 2
+q=4  4 root boxes, 90 columns, max 28, full ranks at 0 and 2
+q=5  19 root boxes, 5208 columns, max 455, full ranks at 0 and 2
+q=6  9 two-column faces with tied shifts, 405 columns, full ranks at 0 and 2
+q=6 restricted moments {'point': (0, 0, 0, 1, 0), 'systems': 20, 'lag': 3, 'regular': 44, 'singular': 20}
+PASS

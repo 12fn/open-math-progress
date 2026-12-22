@@ -1,0 +1,31 @@
+drop last box -> ArithmeticError chromosome marginal
+duplicate one box -> ArithmeticError chromosome marginal
+score off by one in a box -> True
+unmutated -> True
+Box(start=(0, 0), score=0, cols=((1, 1), (0, 3)), scores=(1, 1))
+Box(start=(0, 1), score=0, cols=((1, 1), (0, 3)), scores=(1, 1))
+Box(start=(0, 2), score=0, cols=((1, 1), (0, 3)), scores=(1, 1))
+Box(start=(1, 0), score=0, cols=((1, 0), (1, 1)), scores=(0, 1))
+4 ['IndexError', 'same', 'same', 'same']
+5 ['IndexError', 'same', 'same', 'same']
+6 ['IndexError', 'same', 'same', 'same']
+7 ['IndexError', 'same', 'same', 'same']
+8 ['IndexError', 'same', 'same', 'same']
+9 ['IndexError', 'same', 'same', 'same']
+10 ['IndexError', 'same', 'same', 'same']
+11 ['IndexError', 'same', 'same', 'same']
+12 ['IndexError', 'same', 'same', 'same']
+13 ['IndexError', 'same', 'same', 'same']
+14 ['IndexError', 'same', 'same', 'same']
+15 ['IndexError', 'same', 'same', 'same']
+16 ['IndexError', 'same', 'same', 'same']
+Box(start=(0, 0), score=0, cols=((1, 1), (0, 3)), scores=(1, 1))
+Box(start=(0, 1), score=0, cols=((1, 1), (0, 3)), scores=(1, 1))
+Box(start=(0, 2), score=0, cols=((1, 1), (0, 3)), scores=(1, 1))
+Box(start=(1, 0), score=0, cols=((1, 0), (1, 1)), scores=(0, 1))
+9 -1 ['DIFF', 'same', 'same', 'same']
+9 2 ['IndexError', 'same', 'DIFF', 'DIFF']
+12 -1 ['ArithmeticError', 'same', 'same', 'same']
+12 2 ['IndexError', 'same', 'DIFF', 'DIFF']
+16 -1 ['ArithmeticError', 'same', 'same', 'same']
+16 2 ['IndexError', 'same', 'DIFF', 'DIFF']

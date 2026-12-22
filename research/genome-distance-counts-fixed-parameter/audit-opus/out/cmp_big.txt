@@ -1,0 +1,19 @@
+16 6 center None force True OK {'point': (0, 1, 0, 0), 'systems': 79, 'lag': 4, 'regular': 210, 'singular': 86} 1.0s 0.0s
+20 3 center None force True OK {} 0.0s 0.0s
+20 4 center None force True OK {'point': (0, 0), 'systems': 2, 'lag': 2, 'regular': 18, 'singular': 3} 0.0s 0.0s
+20 5 center None force True OK {'point': (0, 0, 0), 'systems': 8, 'lag': 3, 'regular': 70, 'singular': 10} 0.1s 0.0s
+20 6 center None force True OK {'point': (0, 1, 0, 0), 'systems': 79, 'lag': 4, 'regular': 329, 'singular': 94} 2.6s 0.0s
+24 2 center None force True OK {} 0.0s 0.1s
+24 4 center None force True OK {'point': (0, 0), 'systems': 2, 'lag': 2, 'regular': 22, 'singular': 3} 0.1s 0.0s
+24 5 center None force True OK {'point': (0, 0, 0), 'systems': 8, 'lag': 3, 'regular': 86, 'singular': 10} 0.2s 0.0s
+28 5 center None force True OK {'point': (0, 0, 0), 'systems': 8, 'lag': 3, 'regular': 102, 'singular': 10} 0.5s 0.3s
+30 4 center None force True OK {'point': (0, 0), 'systems': 2, 'lag': 2, 'regular': 28, 'singular': 3} 0.2s 0.3s
+30 5 center None force True OK {'point': (0, 0, 0), 'systems': 8, 'lag': 3, 'regular': 110, 'singular': 10} 0.7s 0.2s
+24 6 center None force True OK {'point': (0, 1, 0, 0), 'systems': 79, 'lag': 4, 'regular': 464, 'singular': 101} 7.7s 0.1s
+14 4 center (1, 1) force True OK {'point': (1, 1), 'systems': 2, 'lag': 2, 'regular': 12, 'singular': 3} 0.0s 0.0s
+14 5 center (1, 1, 1) force True OK {'point': (1, 1, 1), 'systems': 8, 'lag': 3, 'regular': 46, 'singular': 10} 0.2s 0.0s
+14 4 center (2, 3) force True OK {'point': (2, 3), 'systems': 2, 'lag': 2, 'regular': 12, 'singular': 3} 0.0s 0.0s
+12 5 center (2, 1, 3) force True OK {'point': (2, 1, 3), 'systems': 8, 'lag': 3, 'regular': 38, 'singular': 10} 0.1s 0.0s
+10 6 center (1, 1, 1, 1) force True OK {'point': (1, 1, 1, 1), 'systems': 79, 'lag': 4, 'regular': 62, 'singular': 71} 0.3s 0.0s
+28 6 center None force True OK {'point': (0, 1, 0, 0), 'systems': 79, 'lag': 4, 'regular': 614, 'singular': 106} 22.2s 0.3s
+BAD 0

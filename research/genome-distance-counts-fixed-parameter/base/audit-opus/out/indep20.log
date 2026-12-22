@@ -1,0 +1,82 @@
+BFS n=1 k=2: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=2 k=2: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=2 k=3: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=3 k=2: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=3 k=3: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=3 k=4: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=4 k=2: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=4 k=3: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=4 k=4: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=4 k=5: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=5 k=2: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=5 k=3: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=5 k=4: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=5 k=5: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=5 k=6: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=6 k=2: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=6 k=3: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=6 k=4: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=6 k=5: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=6 k=6: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=6 k=7: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=7 k=2: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=7 k=3: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=7 k=4: joint==insertion True, d function of cycle type True, formula table==BFS True
+BFS n=8 k=2: joint==insertion True, d function of cycle type True, formula table==BFS True
+rows.tsv n=8 k=2: match True
+rows.tsv n=8 k=3: match True
+rows.tsv n=8 k=4: match True
+rows.tsv n=8 k=5: match True
+rows.tsv n=8 k=6: match True
+rows.tsv n=8 k=7: match True
+rows.tsv n=8 k=8: match True
+rows.tsv n=8 k=9: match True
+rows.tsv n=12 k=2: match True
+rows.tsv n=12 k=3: match True
+rows.tsv n=12 k=4: match True
+rows.tsv n=12 k=5: match True
+rows.tsv n=12 k=6: match True
+rows.tsv n=12 k=7: match True
+rows.tsv n=12 k=8: match True
+rows.tsv n=12 k=9: match True
+rows.tsv n=12 k=10: match True
+rows.tsv n=12 k=11: match True
+rows.tsv n=12 k=12: match True
+rows.tsv n=12 k=13: match True
+rows.tsv n=16 k=2: match True
+rows.tsv n=16 k=3: match True
+rows.tsv n=16 k=4: match True
+rows.tsv n=16 k=5: match True
+rows.tsv n=16 k=6: match True
+rows.tsv n=16 k=7: match True
+rows.tsv n=16 k=8: match True
+rows.tsv n=16 k=9: match True
+rows.tsv n=16 k=10: match True
+rows.tsv n=16 k=11: match True
+rows.tsv n=16 k=12: match True
+rows.tsv n=16 k=13: match True
+rows.tsv n=16 k=14: match True
+rows.tsv n=16 k=15: match True
+rows.tsv n=16 k=16: match True
+rows.tsv n=16 k=17: match True
+rows.tsv n=20 k=2: match True
+rows.tsv n=20 k=3: match True
+rows.tsv n=20 k=4: match True
+rows.tsv n=20 k=5: match True
+rows.tsv n=20 k=6: match True
+rows.tsv n=20 k=7: match True
+rows.tsv n=20 k=8: match True
+rows.tsv n=20 k=9: match True
+rows.tsv n=20 k=10: match True
+rows.tsv n=20 k=11: match True
+rows.tsv n=20 k=12: match True
+rows.tsv n=20 k=13: match True
+rows.tsv n=20 k=14: match True
+rows.tsv n=20 k=15: match True
+rows.tsv n=20 k=16: match True
+rows.tsv n=20 k=17: match True
+rows.tsv n=20 k=18: match True
+rows.tsv n=20 k=19: match True
+rows.tsv n=20 k=20: match True
+rows.tsv n=20 k=21: match True
+FAILS 0

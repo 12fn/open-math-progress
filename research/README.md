@@ -163,6 +163,7 @@ Work on published open problems, most of them not (yet) listed on Left to Solve.
 | [hexacyclic-maximal-matchings-conjecture](hexacyclic-maximal-matchings-conjecture/README.md) | Chen–Huang–Lei MATCH 2027 | chemical graph theory | **Counterexample at h = 5; true for h ≥ 6** |
 | [resonance-kirchhoff-din-open-problem-1](resonance-kirchhoff-din-open-problem-1/README.md) | Din MATCH 2027 | chemical graph theory | **Open Problem 1 false; starphene formula** |
 | [binary-plasma-lens-seven-images](binary-plasma-lens-seven-images/README.md) | Rogers–Er 2019 §3.2 | gravitational and plasma lensing | **Seven images with three critical curves; sharp maximum of seven for two diverging cored lenses at h = 1** |
+| [genome-distance-counts-fixed-parameter](genome-distance-counts-fixed-parameter/README.md) | Alexeev–Pologova–Alekseyev, arXiv:1503.05285; Alekseyev–Pevzner (2008) | genome rearrangement, k-break distance, fixed-parameter algorithm, computational biology | **Proved on paper:** the whole distance table in 2^{O(k² log 2k)}(n+1)^10 bit operations. Prior work already computes the tables; only the running-time bound was not found elsewhere (audit 2026-12-22). |
 
 See [HIGHLIGHTS-2026-12.md](HIGHLIGHTS-2026-12.md) for the summary with verification details.
 

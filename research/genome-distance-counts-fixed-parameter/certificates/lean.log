@@ -1,0 +1,4 @@
+'Projection.boxProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerLift.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerLift.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerLift.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
