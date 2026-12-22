@@ -1,0 +1,9 @@
+feasible samples 14051169 min of C(1+|L|/(x-a))/(2a) = 1.013841070431172
+e=0.2000 1 deg: ratio with DE optimum 1.006870, contacts 1.7064 -1.7064; bound(9) 1.009315; best retrograde cost 1.81655 vs prograde 0.001733
+e=0.5000 1 deg: ratio with DE optimum 1.048365, contacts 4.3380 1.9452; bound(9) 1.059676; best retrograde cost 1.13537 vs prograde 0.004157
+e=0.7240 1 deg: ratio with DE optimum 1.142435, contacts 4.0664 2.2168; bound(9) 1.169249; best retrograde cost 0.62676 vs prograde 0.005522
+e=0.9084 1 deg: ratio with DE optimum 1.477977, contacts 3.6346 2.6486; bound(9) 1.581737; best retrograde cost 0.20806 vs prograde 0.005353
+e=0.9500 5 deg: ratio with DE optimum 1.851995, contacts 2.7611 -2.7611; bound(9) 3.503403; best retrograde cost 0.11514 vs prograde 0.022138
+e=0.9000 45 deg: ratio with DE optimum 1.851997, contacts 2.3871 -2.3871; bound(9) inf; best retrograde cost 0.35117 vs prograde 0.199704
+e=0.9900 1 deg: ratio with DE optimum 3.653674, contacts 2.9889 -2.9889; bound(9) 6.804657; best retrograde cost 0.02277 vs prograde 0.002359
+e=0.9900 60 deg: ratio with DE optimum 3.548337, contacts 2.3254 -2.3254; bound(9) inf; best retrograde cost 0.13197 vs prograde 0.153479

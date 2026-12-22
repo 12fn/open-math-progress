@@ -1,0 +1,9 @@
+k=4 hosts<=4 clauses 6 survivors 4096
+k=4 hosts<=5 clauses 28 survivors 44
+k=4 hosts<=6 clauses 130 survivors 44
+k=4 hosts<=7 clauses 668 survivors 44
+k=4 hosts<=8 clauses 2399 survivors 44
+k=5 hosts<=6 clauses 142 survivors 78950
+k=5 hosts<=7 clauses 854 survivors 12334
+k=5 hosts<=8 clauses 5674 survivors 11082
+k=5 hosts<=9 clauses 43958 survivors 11082

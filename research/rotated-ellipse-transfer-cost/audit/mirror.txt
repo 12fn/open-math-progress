@@ -1,0 +1,5 @@
+[0, 0, 0, 0]
+[0, 0, 0, 0]
+x 0.2 e 0.979829 endpoint ra km 724151 rp: endpoint 7378, printed 6816 mirror 8013 simple m/s 41.706 construction m/s 17.061 ratio 2.445
+x 0.1 e 0.994988 endpoint ra km 2936721 rp: endpoint 7378, printed 7232 mirror 7528 simple m/s 5.203 construction m/s 1.046 ratio 4.974
+x 0.02 e 0.9998 endpoint ra km 73765255 rp: endpoint 7378, printed 7372 mirror 7384 simple m/s 0.042 construction m/s 0.002 ratio 24.995

@@ -1,0 +1,17 @@
+recursion vs brute n<=10,k<=7 (both patterns): mismatches 0
+general matrix system (1),(2) vs recursion: True
+k=2 radical, symbolic q, n<=13: True
+det identity: True
+k=3 printed formula n<=13: True
+k=1 vs A091156 formula: True
+k=3 first rows [[1], [1], [2], [5], [10, 4], [22, 16, 4]]
+q=0, k= 1 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+q=0, k= 2 [1, 1, 2, 3, 6, 10, 20, 35, 70, 126, 252, 462, 924, 1716]
+q=0, k= 3 [1, 1, 2, 5, 10, 22, 53, 117, 264, 622, 1412, 3220, 7503, 17197]
+q=0, k= 4 [1, 1, 2, 5, 14, 34, 84, 215, 574, 1480, 3798, 9802, 25680, 66714]
+q=0, k= 5 [1, 1, 2, 5, 14, 42, 116, 317, 874, 2450, 7019, 19870, 55949, 157284]
+q=0 k 1 Hankel ranks (shift 3) [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+q=0 k 2 Hankel ranks (shift 3) [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+q=0 k 3 Hankel ranks (shift 3) [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+q=0 k 4 Hankel ranks (shift 3) [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+q=0 k 5 Hankel ranks (shift 3) [2, 3, 4, 5, 6, 7, 8, 9]

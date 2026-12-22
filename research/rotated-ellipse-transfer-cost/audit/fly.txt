@@ -1,0 +1,6 @@
+Molniya-like simple(-): dv 17.680+17.680=35.361 m/s, miss 0.0001 m, coast/T0 0.9361, transfer rp 7395 ra 46634 km, final e 0.7240000 rot err 6.1e-11 deg, burn radii 12765 12765, T0 12.03 h, single burn 2a = 70.83 m/s
+Molniya-like best: dv 15.398+15.398=30.797 m/s, miss 1.32e-05 m, coast/T0 0.8041, transfer rp 7429 ra 46316 km, final e 0.7240000 rot err -3.3e-11 deg, burn radii 22654 22654, T0 12.03 h, single burn 2a = 70.83 m/s
+MMS 2B-like simple(-): dv 20.664+20.664=41.329 m/s, miss 0.00129 m, coast/T0 1.0549, transfer rp 7700 ra 167275 km, final e 0.9083969 rot err -1.0e-11 deg, burn radii 14723 14723, T0 66.76 h, single burn 2a = 82.82 m/s
+MMS 2B-like best: dv 13.852+13.852=27.703 m/s, miss 4.39e-05 m, coast/T0 0.8454, transfer rp 7855 ra 160887 km, final e 0.9083969 rot err 4.3e-12 deg, burn radii 72950 72950, T0 66.76 h, single burn 2a = 82.82 m/s
+path x=0.2: dv 8.530+8.530=17.061 m/s, miss 0.00115 m, coast/T0 0.1749, transfer rp 6816 ra 724762 km, final e 0.9798286 rot err 2.5e-11 deg, burn radii 351134 351134, T0 611.52 h, single burn 2a = 83.58 m/s
+path x=0.1: dv 0.523+0.523=1.046 m/s, miss 0.0322 m, coast/T0 0.1801, transfer rp 7232 ra 2936869 km, final e 0.9949879 rot err 1.3e-10 deg, burn radii 1457329 1457329, T0 4937.33 h, single burn 2a = 10.41 m/s

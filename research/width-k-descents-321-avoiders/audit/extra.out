@@ -1,0 +1,2 @@
+F_1 = 1+z(1+(q-1)z)F_1^2, n<=16: True
+F_2 at q=0 is binom(n,floor(n/2)), n<=16: True

@@ -1,0 +1,17 @@
+k=2: all 4 sets, 3 unavoidable; every failing set has a built circle within 2db; no circle n<=7 avoids a passing one
+k=3: all 64 sets, 46 unavoidable; every failing set has a built circle within 2db; no circle n<=8 avoids a passing one
+k=4 random sets {False: 26589, True: 3411} longest built circle 19
+k=5 random sets {False: 2994, True: 6} longest built circle 31
+k=4: criterion on all 4096 codes gives exactly the 44; all 4052 others have built circles
+k=5: all 11082 survivors certified individually
+k=5 random transversals {False: 4000}
+k=5: all 1252 survivors of length 7 only fail the criterion
+k 4 orbit sizes {4: 9, 2: 4}
+  author file classes4.txt 13 orbits, union equals my list, all certificates valid
+k 5 orbit sizes {4: 2741, 2: 59}
+  author file classes5.txt 2800 orbits, union equals my list, all certificates valid
+first/last digit matrix [[2, 0, 2, 3], [6, 2, 2, 3], [3, 3, 3, 2], [2, 2, 6, 3]]
+component sizes Counter({(5, 1): 20, (4, 1, 1): 12, (6,): 6, (3, 3): 6})
+comp signs (3,3): Counter({(-1, 1): 6})
+k 4 Thm 6.1 sets 8 True = orbits True
+k 5 Thm 6.1 sets 10 True = orbits 
