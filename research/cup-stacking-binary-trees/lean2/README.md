@@ -35,9 +35,9 @@ The only prebuilt Lean dependencies needed are those of the installed Lean and M
 
 ## Proof map
 
-Start with `Cup.of_exports` in [Closure.lean](Closure.lean). A uniform solution through depth D and one export for each m,c with D+2 ≤ c ≤ m+2 suffice. Here D is 100. [Columns.lean](Columns.lean) supplies the depth part. The export part is split at 725 and 2,701. [Reduction.lean](Reduction.lean) supplies the last two ranges. [All.lean](All.lean) uses the verified low columns to discharge the first one. There is no separate premise covering leaves.
+Start with `Cup.of_exports` in [Closure.lean](Closure.lean). A uniform solution through depth D and one export for each m,c with D+2 ≤ c ≤ m+2 suffice. Here D is 100. Columns.lean (written by [gen.py](gen.py), not stored here) supplies the depth part. The export part is split at 725 and 2,701. [Reduction.lean](Reduction.lean) supplies the last two ranges. [All.lean](All.lean) uses the verified low columns to discharge the first one. There is no separate premise covering leaves.
 
-For an example of a generated proof, start with `lowCol102` in [LowTable0.lean](LowTable0.lean). Follow its four arguments back through the named shaving steps to direct plays. A typical later column starts with a single export and reaches the four residue classes by using a few seven-layer bands among the four-layer bands. The lemmas `Rows.span` and `Rows.climb` handle arbitrarily long runs of four-layer steps within their intervals. The infinite extension uses `shortBands` and induction.
+For an example of a generated proof, start with `lowCol102` in LowTable0.lean (written by [low_close.py](low_close.py), not stored here). Follow its four arguments back through the named shaving steps to direct plays. A typical later column starts with a single export and reaches the four residue classes by using a few seven-layer bands among the four-layer bands. The lemmas `Rows.span` and `Rows.climb` handle arbitrarily long runs of four-layer steps within their intervals. The infinite extension uses `shortBands` and induction.
 
 ### Generated inputs
 
