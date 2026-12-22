@@ -1,6 +1,6 @@
 # Adding a resident when several mutants are present
 
-> **Status** — written by an AI referee and checked by one more AI session. No human review. These results are outside the [Lean proof](lean/faithfulness.md). The checking session shortened one inequality in the linear case.
+> **Status** — written by an AI referee, then checked by one more AI session and by another on a second machine. No human review. These results are outside the [Lean proof](lean/faithfulness.md). The checking session shortened one inequality in the linear case.
 
 Suppose there are $`k`$ mutants. Add one resident and keep the number of mutants fixed. The starting *fraction* of mutants goes down. Does their chance of taking over go down too?
 

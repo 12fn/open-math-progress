@@ -30,6 +30,11 @@ def check(path):
     if cert != dict(values=VALUES, sizes=[2, 40], orders="a<=c,b<=d",
                     comparisons=len(pairs)**2*sum(range(1, 40)), failures=0):
         raise ValueError("wrong extension totals")
+    # Published values from the README and fixed-counts.md, computed there by hand.
+    known = [(3, (3, 1, 4, 2), Fraction(1, 10)), (4, (3, 1, 4, 2), Fraction(7, 127)),
+             (5, (2, 4, 3, 1), Fraction(56, 111))]
+    if any(solve(n, *game)[1] != value for n, game, value in known):
+        raise ValueError("recursion disagrees with the worked examples")
     count = 0
     for (a, c), (b, d) in product(pairs, repeat=2):
         old = solve(2, a, b, c, d)

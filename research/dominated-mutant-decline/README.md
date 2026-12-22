@@ -1,6 +1,6 @@
 # Does adding one resident make a mutant less likely to take over?
 
-> **AI-generated, read by one AI referee, no human review.** The [referee](audit-opus/AUDIT.md) checked the [single-mutant proof](proof.md) and the Lean file. The corrections to scope and credit have been applied. The referee has not read the revised page. The [extensions](fixed-counts.md) were written by an AI referee and checked by one more AI session.
+> **AI-generated, read by two AI referees, no human review.** The [referee](audit-opus/AUDIT.md) checked the [single-mutant proof](proof.md) and the Lean file. The corrections to scope and credit have been applied. The referee has not read the revised page. The [extensions](fixed-counts.md) were written by an AI referee and checked by one more AI session. **Re-checked on our other machine by a separate AI session** (also Claude): it derived every step again, including the extensions, and compared 61,240 cases in exact arithmetic with its own programs. It found no error and asked for one extra program check, which has been added. It had no network, so it did not compare the page with the 2022 paper or check the prior work.
 
 **Yes, if the mutant earns no more than the resident against either type of opponent.** Its chance of taking over falls strictly every time we add one resident, even if payoffs tie. This extends the two published sufficient conditions of Diogo L. Pires and Mark Broom (2022) for the birth–death Moran process. Reversing the order of birth and death can reverse the answer.
 
@@ -81,7 +81,7 @@ Run `bash verify.sh` here, offline. The exact Python checks need Python 3.8 or l
 
 - `python3 checks/independent.py` checks the coverage, worked examples, and both fitness models with exact fractions. `python3 checks/check_extension.py` checks 343,980 comparisons from fixed counts.
 - `python3 checks/check_counts.py` recomputes coefficient counts for starting sizes 2–23. These support only the separate conjecture in CONJECTURES.md §2 and are not used in the proof.
-- The [referee program](audit-opus/ref_check.py) uses SymPy and mpmath. The Lean step needs the local toolchain and built Mathlib in a [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) checkout identified by `FC`. Both Lean theorems use only `propext`, `Classical.choice` and `Quot.sound`. The script also checks rejection of two false counts and, with Lean, a reversed sign.
+- The [referee program](audit-opus/ref_check.py) uses SymPy and mpmath. The Lean step needs the local toolchain and built Mathlib in a [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) checkout identified by `FC`. Both Lean theorems use only `propext`, `Classical.choice` and `Quot.sound`. The script also checks rejection of a false count, a false failure record and, with Lean, a reversed sign.
 
 ## Which update rule matters?
 
