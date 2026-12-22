@@ -1,0 +1,18 @@
+# What the Lean theorems mean
+
+The Lean files treat one case of the setting of [Jaganathan, Eldar and Hassibi, §§II and IV, arXiv v3](https://arxiv.org/pdf/1508.02820v3). No entries of the unknown signal are assumed to be known. The files were compiled again by the AI referee.
+
+| Paper or proof | Formal definition and interpretation |
+|---|---|
+| Parameters | The fixed choice is N = M = 16, L = 4, W = 8. Thus 2L = W = N/2 and 4L = M = N. R = ceil(23/4) = 6. These substitutions are in the types and window formula. |
+| Signal, window | `Idx` is Fin 16. `Signal` is Idx → ℂ. `Nonvanishing` excludes each coordinate hyperplane. For r in Fin 6, `window r i` tests i ≤ 4r < i+8, the support of w[4r−i] for w equal to one on 0 through 7 and zero elsewhere. |
+| (1) and (4) | `ζ` is exp(2πi/16). `g r m` is the windowed vector Wᵣ* fₘ with frequency m.val+1. `stft` takes its conjugate dot product with the signal. `data` takes the trace of the rank-one coefficient times the candidate. `paper_feasible` proves equivalence to PSD plus the squared-magnitude constraints. |
+| Lag representation | `lag i j` encodes j−i as 15+j−i in Fin 31. `fourier` uses its value plus one as exponent before raising to the bin number. This adds a full period. `phase`, `expansion` and `intensity` in Paper.lean prove the identities. `observe` also works for arbitrary functions of the encoded lag. |
+| Objective | `lift y` is yy*. `Feasible fourier` uses Mathlib's complex Hermitian PosSemidef. `Minimizes` compares the real parts of traces, equivalent to comparing traces on PSD matrices. `Recovers` says the true lift minimizes and every minimizer equals it. `all_sum` and `fixed_trace` prove trace is fixed in this instance. |
+| Integer evidence | `center` is x and Lean's integer `H` is P in the paper proof. `Δ` is P/100000. `total_eq` connects a recursive finite sum with Mathlib's sum. `kernel`, `tr`, `changed`, `nonzero`, `moment`, `gram`, `ds` and `cs` use kernel decisions. `generate.py` computes auxiliary Gram factors by rational elimination. Lean checks the integer identity independently of how the factors were found. |
+| Positivity | `definite` proves strict positivity of the alternative at the center via the Gram decomposition plus 500I before division. `nearby` uses continuity on a compact unit sphere, with the standard finite product topology and sup norm. This yields the same notion of open set as the Euclidean norm. |
+| Failure | `open_failure` proves failure on a neighborhood even for arbitrary lag weights. `two_optima` supplies two distinct minimizers for the actual Fourier weights. `not_ae` rules out almost-everywhere recovery for any measure positive on nonempty opens. Lebesgue measure has this property by the box argument in the paper proof. |
+
+Proved in Lean: at this one size there is a nonempty open set of signals for which the program has two different solutions. Not in Lean: the explicit radius, the separate determinant and rank checks, the Baire and Zariski remarks, Theorem 2, nearby windows, the [other hops](../every-hop.md) and all [rates](../random-signals.md). They are covered in the written proofs and, where finite, by the Python checks.
+
+Run `bash lean/run.sh` from the main folder with Lean 4.33.1 and a checkout of formal-conjectures whose Mathlib is built. Its place is read from the variable `FC`, and the default is `~/lean/formal-conjectures`. The script compiles in a temporary folder and prints the axioms of the main results. Only `propext`, `Classical.choice` and `Quot.sound` appear. `bash lean/run.sh --damaged` alters one number of the factorization and checks that Lean rejects it. `python3 lean/generate.py` rebuilds `Data.lean`.
