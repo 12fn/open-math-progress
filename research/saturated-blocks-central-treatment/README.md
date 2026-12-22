@@ -1,6 +1,6 @@
 # The Jin–Morgan conjecture: in a saturated block design the common treatment goes in the middle
 
-> **Checking status (22 December 2026):** paper proof; Lean checks the optimality theorem, but not its translation from the linear model or the strict ordering in §4. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for changes to scope, credit and wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof; Lean checks the optimality theorem, but not its translation from the linear model or the strict ordering in §4. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no mathematical error and asked for changes to scope, credit and wording, all applied. Re-checked on our other machine by a separate AI session: it rederived the proof, enumerated all layouts in small cases by a different method and rebuilt the Lean files, and found no error. It did not open the source papers. **No human expert has reviewed it.**
 
 **Result.** Jin and Morgan's 2008 conjecture on E-optimal saturated block designs is true. For every number of blocks $`b\ge2`$, every block size $`k\ge2`$ and every positive definite within-block correlation with $`1>\rho_1\ge\dots\ge\rho_{k-1}\ge0`$, putting one common treatment at the centre of every block minimizes the largest variance over treatment contrasts of unit length, among all connected designs with $`v=b(k-1)+1`$ treatments. For even $`k`$, either middle plot may be used, chosen separately in each block.
 
@@ -36,7 +36,7 @@ The main Lean theorem is `Centre.jin_morgan_max` in [Maximum.lean](lean/Maximum.
 FC=/path/to/formal-conjectures lean/verify
 ```
 
-The [referee](audit-opus/AUDIT.md) rebuilt the Lean files, restated the theorem in the preprint's own terms, and compared 3.7 million pairs of design and correlation over all connected layouts in small cases (up to $`b=2,k=10`$; $`b=3,k=6`$; $`b=4,k=4`$; $`b=5,k=3`$) without finding a counterexample.
+The [referee](audit-opus/AUDIT.md) rebuilt the Lean files, restated the theorem in the preprint's own terms, and compared 3.7 million pairs of design and correlation over all connected layouts in small cases, up to relabelling blocks and treatments (up to $`b=2,k=10`$; $`b=3,k=6`$; $`b=4,k=4`$; $`b=5,k=3`$) without finding a counterexample.
 
 ## Credit
 

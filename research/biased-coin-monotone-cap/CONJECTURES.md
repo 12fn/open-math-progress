@@ -2,7 +2,7 @@
 
 ## Resolved
 
-* **Refuted, Lean and exact arithmetic.** The proposed monotone $`1+M`$ cap fails with a fair initial segment and a single upward jump. See [§A](proof.md) and [Example.lean](lean/Example.lean). The same two examples refute domination of the full trial by the stationary maximum. The latter is exactly $`1+M^2`$ on this family.
+* **Refuted, Lean and exact arithmetic.** The $`1+M`$ cap, which we had asked about for nondecreasing coins, fails with a fair initial segment and a single upward jump. See [§A](proof.md) and [Example.lean](lean/Example.lean). The same two examples refute domination of the full trial by the stationary maximum. The latter is exactly $`1+M^2`$ on this family.
 * **Refuted, paper.** A uniform upper bound tending to 1 as $`M\downarrow0`$ is impossible. Section B proves a positive gap for every sufficiently small positive ceiling. Strictly increasing perturbations also violate the proposed inequality.
 * **Proved, Lean.** Off-diagonal covariances are nonpositive and row sums nonnegative for all profiles. Thus 2 bounds every finite length, including the big stick, Chen's design and the power family. See [Cap.lean](lean/Cap.lean).
 * **Proved, paper.** A finite trial can attain 2 only for a barrier at 1. Under the stationary moment hypotheses the supremum from balance is 2 exactly when all accessible positive biases occur on one parity of levels. For monotone coins this characterizes big stick. Among nondecreasing profiles with $`0<M<1`$, stationary equality at $`1+M^2`$ characterizes a fair initial segment followed by constant bias $`M`$. See §§1–4.

@@ -4,7 +4,7 @@ Write $`b_k=2p_k-1,\ q_k=1-p_k,\ M=\sup b_k`$, and use $`b(s)=\operatorname{sgn}
 
 ## Main result
 
-**The proposed monotone bound is false.** In §A an exact example uses $`n=240,\ M=1/100`$ and just one increase in the balancing probability. Section B proves that the worst eigenvalue over monotone profiles of ceiling $`M`$ stays bounded away from 1 as $`M\downarrow0`$. The exact stationary limit is at most $`1+M^2`$ for monotone profiles. From balance, 2 is an all-length bound even without monotonicity, and it equals $`1+M`$ for the big stick, Chen's design and the power family, since each has $`M=1`$. Sections 1–4 prove these claims and determine sharpness at 2.
+**The bound $`1+M`$ does not extend from constant to nondecreasing coins.** (Asking for this extension was our idea. Markaryan and Rosenberger conjectured the bound only for the constant coin.) In §A an exact example uses $`n=240,\ M=1/100`$ and just one increase in the balancing probability. Section B proves that the worst eigenvalue over monotone profiles of ceiling $`M`$ stays bounded away from 1 as $`M\downarrow0`$. The exact stationary limit is at most $`1+M^2`$ for monotone profiles. From balance, 2 is an all-length bound even without monotonicity, and it equals $`1+M`$ for the big stick, Chen's design and the power family, since each has $`M=1`$. Sections 1–4 prove these claims and determine sharpness at 2.
 
 ## A. Two certified counterexamples to the monotone bound
 

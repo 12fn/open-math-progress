@@ -26,7 +26,7 @@ E(D)=\max_{x\ne0,\ \sum_i x_{pi}=0\ \forall p}
 \frac{\sum_p Q(x_p)}{\sum_a m_a^2}.
 \tag{1}
 ```
-The numerator uses the zero cross-block covariances. To see the eigenvalue interpretation explicitly, fix an orthonormal basis of the treatment contrast space and let $`V`$ be the covariance of the estimators of these basis contrasts in the chosen variance units. The inverse weights map is linear. Thus for a contrast with basis coordinates $`u`$, the numerator of (1) is $`u^\top V u`$ and the denominator is $`u^\top u`$. The maximum exists on the unit sphere and equals the largest eigenvalue of $`V`$ by the spectral theorem.
+The numerator uses the zero cross-block covariances. To see the eigenvalue interpretation explicitly, fix an orthonormal basis of the treatment contrast space and let $`V`$ be the covariance of the estimators of these basis contrasts in the chosen variance units. The inverse weights map is linear. Thus for a contrast with basis coordinates $`u`$, the numerator of (1) is $`u^\top V u`$ and the denominator is $`u^\top u`$. The maximum exists on the unit sphere and equals the largest eigenvalue of $`V`$ by the spectral theorem. It is the reciprocal of the least nonzero eigenvalue of the information matrix, so this is the usual E-criterion.
 
 The bipartite incidence multigraph with blocks and treatments as vertices and observations as edges is connected. Otherwise the treatment coefficients would sum to zero separately on each component, preventing estimation of a difference between components. There are $`bk=b+v-1`$ edges, so the graph is a tree. In particular, plots in a block have distinct treatments, two blocks have at most one treatment in common, and some pair shares a treatment.
 

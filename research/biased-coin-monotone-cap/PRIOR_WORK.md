@@ -10,4 +10,4 @@ Checked 22 December 2026. The search was incomplete and we make no claim of prio
 
 We took the definitions of Chen's design and of the 2004 class from later papers, including [Atkinson's survey](https://arxiv.org/abs/1405.5051).
 
-We found no earlier statement of the bound 2 for every inward coin in finite trials, of the general stationary formula, or of the failure of $`1+M`$. We could not read Smith (1984), Chen (1999) or Baldi Antognini and Giovagnoli (2004) in full, and any of them could contain part of this.
+We found no earlier statement of the bound 2 for every inward coin in finite trials, of the general stationary formula, or of the failure of $`1+M`$. We could not read Smith (1984), Chen (1999), Baldi Antognini and Giovagnoli (2004) or Shao's 2015 dissertation in full, and any of them could contain part of this.

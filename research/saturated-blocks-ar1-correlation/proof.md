@@ -68,7 +68,7 @@ Conversely choose any two blocks sharing one treatment, at positions $`s,t`$. Ta
 E(D)\ge\frac{A^2 L_s+B^2 L_t}{A^2+B^2}\ge L_* .
 \tag{6}
 ```
-This proves (5). A star with the same anchor $`s`$ everywhere has value exactly $`L_s`$ by the same reasoning. This recovers Theorem 5.2 at the centre and shows precisely what remains of the wider conjecture. Unlike the sufficient condition in Theorem 5.4, (6) permits separate maximizing vectors.
+This proves (5). A star with the same anchor $`s`$ everywhere has value exactly $`L_s`$ by the same reasoning. This recovers Theorem 5.2 at the centre and shows precisely what this argument leaves of the wider conjecture, which is proved on a [later page](../saturated-blocks-central-treatment/proof.md). Unlike the sufficient condition in Theorem 5.4, (6) permits separate maximizing vectors.
 
 ## 3. Reflection places a minimizing anchor at the centre
 

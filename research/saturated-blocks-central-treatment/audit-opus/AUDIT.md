@@ -55,7 +55,7 @@ The conjecture says nothing about uniqueness. Unequal block sizes (p. 22, "We ar
 
 ## What I computed
 
-* **Every connected layout, up to relabelling treatments**, for b=2, k=3–10; b=3, k=3–6; b=4, k=3–4; b=5, k=3. This is 3,731,420 design and correlation pairs, many of them at the edge of positive definiteness or with steps, and many with B < 0. No design beat the centre; the worst relative margin was −1.8e−13, which is rounding (`stable.py`).
+* **Every connected layout, up to relabelling blocks and treatments**, for b=2, k=3–10; b=3, k=3–6; b=4, k=3–4; b=5, k=3. This is 3,731,420 design and correlation pairs, many of them at the edge of positive definiteness or with steps, and many with B < 0. No design beat the centre; the worst relative margin was −1.8e−13, which is rounding (`stable.py`).
 * A first version (`gls.py`) inverts the correlation matrix. Near singular matrices it shows margins down to −1.1e−7. Central designs that must tie differ there by up to 8.6e−6, so this is rounding. On well-conditioned matrices the two methods agree to 1.5e−12.
 * **Optimisation** against the single-block inequality for k = 4–8, 10, 12, 15 found nothing below −1.3e−15 (`hunt.py`).
 * **Pointwise** tests of (5)–(8) on 40,000 random vectors all passed, with 100,846 position pairs having B < 0.
