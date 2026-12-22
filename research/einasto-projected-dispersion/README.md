@@ -101,4 +101,4 @@ A first search covered DataCite, Zenodo, arXiv, zbMATH Open, MathWorld, Left to 
 
 ## Use of AI
 
-The proof and its two programs were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Baes for the model study and the dynamical formulas.
+The proof and its two programs were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris. Please cite Baes for the model study and the dynamical formulas.

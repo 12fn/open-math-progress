@@ -89,4 +89,4 @@ We searched DataCite, Zenodo, arXiv, zbMATH Open, MathWorld, Left to Solve, OEIS
 
 ## Use of AI
 
-The proof and the two main programs were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Huggan, Nowakowski and Ottaway for the game and the conjecture.
+The proof and the two main programs were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris. Please cite Huggan, Nowakowski and Ottaway for the game and the conjecture.

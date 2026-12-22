@@ -116,4 +116,4 @@ A first search covered DataCite, Zenodo, arXiv, zbMATH Open, MathWorld, Left to 
 
 ## Use of AI
 
-The proof, its programs and the numerical search were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Kashif and Shoaib for the problem and the mass formulas, and Muhammad, Duraihem, Chen and Zotos for the earlier claim of stable points.
+The proof, its programs and the numerical search were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris. Please cite Kashif and Shoaib for the problem and the mass formulas, and Muhammad, Duraihem, Chen and Zotos for the earlier claim of stable points.

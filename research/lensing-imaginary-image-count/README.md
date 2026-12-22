@@ -116,4 +116,4 @@ Two audits covered DataCite, Zenodo, arXiv, zbMATH Open, INSPIRE, Left to Solve,
 
 ## Use of AI
 
-The proof, `contours.py`, `plot.py` and [NUMERICS.md](NUMERICS.md) were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Shi for the observation, and Jow, Pen and Feldbrugge for the earlier diagram.
+The proof, `contours.py`, `plot.py` and [NUMERICS.md](NUMERICS.md) were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris. Please cite Shi for the observation, and Jow, Pen and Feldbrugge for the earlier diagram.

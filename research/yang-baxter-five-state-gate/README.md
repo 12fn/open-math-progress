@@ -71,4 +71,4 @@ Two searches covered arXiv, Hexagon, Zenodo, zbMATH Open, OEIS, MathWorld, Left 
 
 ## Use of AI
 
-The proof and `five.py` were written by an AI system (OpenAI's GPT-6.3 Astra), and this page was written by another (Anthropic's Claude), under the direction of Finnegan Norris, who takes responsibility for the content. Please cite Pozsgay for the question, Zeng for the lower bound, Donahue for the four-state permutation, and Lechner, Pennig and Wood for the box sum.
+The proof and `five.py` were written by an AI system (OpenAI's GPT-6.3 Astra), and this page was written by another (Anthropic's Claude), under the direction of Finnegan Norris. Please cite Pozsgay for the question, Zeng for the lower bound, Donahue for the four-state permutation, and Lechner, Pennig and Wood for the box sum.

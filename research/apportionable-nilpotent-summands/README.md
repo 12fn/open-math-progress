@@ -72,4 +72,4 @@ Two audits covered DataCite, Zenodo, zbMATH Open, arXiv, Semantic Scholar, MathD
 
 ## Use of AI
 
-The proof and the two main programs were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Baker, Curtis, Miller and Pungello for the question and the special cases.
+The proof and the two main programs were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes. The work was directed by Finnegan Norris. Please cite Baker, Curtis, Miller and Pungello for the question and the special cases.

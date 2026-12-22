@@ -80,4 +80,4 @@ Two searches covered arXiv, zbMATH Open, MathWorld, Left to Solve, Zenodo and th
 
 ## Use of AI
 
-The proof and its two programs were written by an AI system (OpenAI's GPT-6.3 Astra). This page and `critical_sharpness.py` were written by another (Anthropic's Claude). The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Baes for the models and the numerical survey.
+The proof and its two programs were written by an AI system (OpenAI's GPT-6.3 Astra). This page and `critical_sharpness.py` were written by another (Anthropic's Claude). The work was directed by Finnegan Norris. Please cite Baes for the models and the numerical survey.

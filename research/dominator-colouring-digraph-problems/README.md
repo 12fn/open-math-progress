@@ -110,4 +110,4 @@ Three audits covered DataCite, Zenodo, arXiv, zbMATH Open, MathWorld, Left to So
 
 ## Use of AI
 
-The notes and the programs outside `audit/` were written by an AI system (OpenAI's GPT-6.3 Astra), except `reversal.py`. The counterexample, the programs in `audit/`, `reversal.py` and this page come from another (Anthropic's Claude), which also applied the referee's fixes and rearranged the proof. The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Cary for the problems and the earlier results, and Boyer and Goddard, Caro and Hansberg, and Żyliński for the isolation bound.
+The notes and the programs outside `audit/` were written by an AI system (OpenAI's GPT-6.3 Astra), except `reversal.py`. The counterexample, the programs in `audit/`, `reversal.py` and this page come from another (Anthropic's Claude), which also applied the referee's fixes and rearranged the proof. The work was directed by Finnegan Norris. Please cite Cary for the problems and the earlier results, and Boyer and Goddard, Caro and Hansberg, and Żyliński for the isolation bound.

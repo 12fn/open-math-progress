@@ -105,4 +105,4 @@ We searched DataCite, Zenodo, zbMATH Open, arXiv, MathWorld, Left to Solve, OEIS
 
 ## Use of AI
 
-The proof and the main programs were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/`, the repair and this page come from another (Anthropic's Claude). The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Chatham, Fricke and Skaggs for the problem, and Chatham for the full odd board.
+The proof and the main programs were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/`, the repair and this page come from another (Anthropic's Claude). The work was directed by Finnegan Norris. Please cite Chatham, Fricke and Skaggs for the problem, and Chatham for the full odd board.

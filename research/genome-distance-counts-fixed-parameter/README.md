@@ -45,4 +45,4 @@ Each output line of `fpt.py` begins with $`n,k,h`$, followed by the counts for d
 
 ## Use of AI
 
-The proof and programs were written by an AI system (OpenAI's GPT-6.3 Astra) and edited by another OpenAI model. The status note was written by Anthropic's Claude. The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Alexeev, Pologova and Alekseyev for the genome inventory, and Alekseyev and Pevzner for the distance theorem.
+The proof and programs were written by an AI system (OpenAI's GPT-6.3 Astra) and edited by another OpenAI model. The status note was written by Anthropic's Claude. The work was directed by Finnegan Norris. Please cite Alexeev, Pologova and Alekseyev for the genome inventory, and Alekseyev and Pevzner for the distance theorem.

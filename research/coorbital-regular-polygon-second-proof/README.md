@@ -79,6 +79,6 @@ The audit found the three recent preprints above, by Boruszewski, Efe, and Huang
 
 ## Use of AI
 
-The proof, the programs and the text were written by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of Finnegan Norris, who takes responsibility for the content. Please cite Boruszewski and Efe, whose claims came first, and Albouy, Cabral and Santos, and Cors, Llibre and Ollé, for the problem.
+The proof, the programs and the text were written by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of Finnegan Norris. Please cite Boruszewski and Efe, whose claims came first, and Albouy, Cabral and Santos, and Cors, Llibre and Ollé, for the problem.
 
 The paper is licensed under CC BY 4.0. The programs and data are under this repository's Apache 2.0 licence.

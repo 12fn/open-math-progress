@@ -72,4 +72,4 @@ Two searches covered arXiv, zbMATH Open, MathWorld, Left to Solve, Zenodo and th
 
 ## Use of AI
 
-The proof and the programs were written by an AI system (OpenAI's GPT-6.3 Astra), and this page was written by another (Anthropic's Claude), under the direction of Finnegan Norris, who takes responsibility for the content. Please cite Alvarez-Ramírez, Lino Cornelio and Cors for the question and the numerical solution.
+The proof and the programs were written by an AI system (OpenAI's GPT-6.3 Astra), and this page was written by another (Anthropic's Claude), under the direction of Finnegan Norris. Please cite Alvarez-Ramírez, Lino Cornelio and Cors for the question and the numerical solution.

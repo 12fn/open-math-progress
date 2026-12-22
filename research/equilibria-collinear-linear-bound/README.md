@@ -43,4 +43,4 @@ The second referee wrote its own root counter and searched 9,676,722 configurati
 
 ## Use of AI
 
-The proof was found and written by an AI system (OpenAI's GPT-6.3 Astra). Anthropic's Claude refereed it and wrote this page. The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Arustamyan, Cox, Lundberg, Perry and Rosen for the problem, and Zzzaurak for the case of a line through $`O`$.
+The proof was found and written by an AI system (OpenAI's GPT-6.3 Astra). Anthropic's Claude refereed it and wrote this page. The work was directed by Finnegan Norris. Please cite Arustamyan, Cox, Lundberg, Perry and Rosen for the problem, and Zzzaurak for the case of a line through $`O`$.

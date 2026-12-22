@@ -86,4 +86,4 @@ Two audits covered DataCite, Zenodo, arXiv, zbMATH Open, Crossref, Semantic Scho
 
 ## Use of AI
 
-The proofs and `check.py` were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes and rearranged the proofs. The work was directed by Finnegan Norris, who takes responsibility for the content. Please cite Buckley and Waldron for the conjecture, and Taylor, Waldron, Cohen and Matthews for the earlier results.
+The proofs and `check.py` were written by an AI system (OpenAI's GPT-6.3 Astra). The programs in `audit/` and this page were written by another (Anthropic's Claude), which also applied the referee's fixes and rearranged the proofs. The work was directed by Finnegan Norris. Please cite Buckley and Waldron for the conjecture, and Taylor, Waldron, Cohen and Matthews for the earlier results.
