@@ -6,13 +6,13 @@ Marco Faella and Luigi Sauro reached eight players. In [§6.2, just after Theore
 
 **Verdict — partial.** Strongly relevant schedules exist for **9, 10 and 11 players**. Whether they exist for arbitrarily large numbers of players, the question asked in the paper, is **still open**. We do not know the answer for 12: our searches there were incomplete. We also prove a general restriction on what schedules for large fields could look like.
 
-> **Checking status (22 December 2026). AI-generated, read by one AI referee, no human review.** The [referee report](audit-opus/AUDIT.md) concerns an earlier draft. The wording corrections are applied. The referee wrote the [two refinements](refinements.md). A further AI session checked them separately and replaced a numerical step with exact enumeration.
+> **Checking status (22 December 2026). AI-generated, read by two AI referees, no human review.** The [referee report](audit-opus/AUDIT.md) concerns an earlier draft. The wording corrections are applied. The referee wrote the [two refinements](refinements.md). A further AI session checked them separately and replaced a numerical step with exact enumeration. **Re-checked on our other machine by a separate AI session** (also Claude): it accepted all three schedules with its own checker, confirmed the maximum by exhaustive search up to eight players and rebuilt Lean. Its one correction, about byes in odd fields, is applied.
 
 [Schedule proof](proof.md) · [Maximum count](extremal.md) · [Fixed and adaptive orders](formats.md) · [Prior work](PRIOR_WORK.md) · [Open questions](CONJECTURES.md)
 
 ## What counts as a stake?
 
-A player has a **stake** if winning instead of losing could improve that player's final standing relative to someone, with all other results held fixed. Moving into or out of a tie counts. A schedule is **strongly relevant** if both participants have a stake before every match on every possible path.
+A player has a **stake** if winning instead of losing could improve that player's final standing relative to someone, with all other results held fixed. Moving into or out of a tie counts. Every rank counts, not only first place. A schedule is **strongly relevant** if both participants have a stake before every match on every possible path.
 
 Faella and Sauro give a simple test. A player with 3 wins and 2 games left can finish anywhere from 3 to 5. Count the match about to start. The player has a stake exactly when this interval overlaps someone else's, even at one point. A finished player's score counts as a one-point interval.
 

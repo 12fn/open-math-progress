@@ -20,5 +20,5 @@ scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 export LEAN_PATH=$(printf '%s:' "$FC"/.lake/packages/*/.lake/build/lib/lean)"$scratch"
 for unit in Count Model Shape Classify Threshold Multiplicity Rank Main; do
-    "$compiler" -j2 -M2100 -o "$scratch/$unit.olean" "$unit.lean"
+    "$compiler" -j2 -M4000 -o "$scratch/$unit.olean" "$unit.lean"
 done

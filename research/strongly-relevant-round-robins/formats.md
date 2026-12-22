@@ -20,7 +20,7 @@ Suppose that along every path at every time the difference between the largest a
 2\max(0,\lfloor(p-B-1)/2\rfloor)
 ```
 
-bad appearances. In particular a strongly relevant policy must allow a difference of at least $`p-2`$. With rounds as in the paper one can take $`B=1`$, forcing at least $`n/2-O(1)`$ bad appearances, with at most one duplication in counting distinct matches.
+bad appearances. In particular a strongly relevant policy must allow a difference of at least $`p-2`$. With full rounds one can take $`B=1`$ for even $`n`$, and $`B=2`$ for odd $`n`$, where each round has a bye, forcing at least $`n/2-O(1)`$ bad appearances, with at most one duplication in counting distinct matches.
 
 Indeed fix a player to lose out and a second to win out, with the others balanced within their group as above, now for the entire tournament. The middle players finish with at least $`p`$ wins and $`p`$ losses. These outcomes are compatible with any adaptive policy. When the losing player has $`r>0`$ games left, the others have at most $`r+B`$. Every other player has at least $`p-r-B`$ wins already. If $`2r+B<p`$, the loser is isolated. This accounts for the indicated number of final games of that player, and reflection gives the same for the winner along the same path.
 

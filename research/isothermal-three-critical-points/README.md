@@ -2,7 +2,7 @@
 
 **The three-point region starts at specific angular momentum 3.3512 for a constant-height disc and 3.3747 for a conical disc**, in units of $`GM/c`$. [Figure 5](https://arxiv.org/pdf/2111.13592v2#page=20) and [Figure 6](https://arxiv.org/pdf/2111.13592v2#page=22) start it near 3.38 and 3.39. The exact calculation differs from the drawn curves here. Most of the left edge is drawn about 0.015 too far right.
 
-> **AI-generated, read by one AI referee, no human review.** The referee read the earlier draft. A second AI session checked the [extension](higher-sound.md) and measured the curves again.
+> **AI-generated, read by two AI referees, no human review.** The first referee read the earlier draft. Another AI session checked the [extension](higher-sound.md) and measured the curves again. **Re-checked on our other machine by a separate AI session** (also Claude): it derived both quartics from the flow equations, recomputed the boundaries and confirmed the extension with its own exact certificate. It did not check the readings from the published figures.
 
 [Proof](proof.md) · [Prior work](PRIOR_WORK.md) · [Open questions](CONJECTURES.md) · [Lean](lean/faithfulness.md) · [Referee report](audit-opus/AUDIT.md)
 
@@ -52,7 +52,7 @@ Figures 5 and 6 draw the wedge starting at $`\lambda\approx3.38`$ and $`3.39`$. 
 
 The printed left edges also move. The paper gives the ranges 3.48–3.63 (constant height, $`1.4\times10^{11}`$ K) and 3.50–3.67 (conical, $`7\times10^{10}`$ K). If the upper values are right to two decimals, the exact lower values are about 3.46 and 3.48. The drawn right edges agree with the exact curves for $`\mu=1/2`$. The drawn left edges sit about 0.015 too far right along most of their length. We do not know why. The shape and the paper's qualitative description are unchanged.
 
-Equation 55 gives $`T=C_Ts`$ with $`C_T=\mu m_Hc_{\rm light}^2/k_B`$. The paper does not print the molecular weight $`\mu`$. The right edges drawn in its Figs. 5 and 6 match the exact upper fold with $`\mu=1/2`$, that is $`C_T\approx5.44\times10^{12}`$ K. We use that value only for comparison. The test slices at $`s=1/50`$ and $`1/100`$ are convenient rational values. They are not the paper's example temperatures. The lower entries of [Table 2](https://arxiv.org/pdf/2111.13592v2#page=27) are the foot of the drawn left edge, not the smallest angular momentum of the wedge.
+Equation 55 gives $`T=C_Ts`$ with $`C_T=\mu m_Hc_{\rm light}^2/k_B`$. We take the proton mass for $`m_H`$. The paper does not print the molecular weight $`\mu`$. The right edges drawn in its Figs. 5 and 6 match the exact upper fold with $`\mu=1/2`$, that is $`C_T\approx5.44\times10^{12}`$ K. We use that value only for comparison. The test slices at $`s=1/50`$ and $`1/100`$ are convenient rational values. They are not the paper's example temperatures. The lower entries of [Table 2](https://arxiv.org/pdf/2111.13592v2#page=27) are the foot of the drawn left edge, not the smallest angular momentum of the wedge.
 
 We infer this mean molecular weight from the curves. See the [measurements and checks](higher-sound.md#reading-the-curves).
 
