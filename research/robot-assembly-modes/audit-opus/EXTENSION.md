@@ -86,7 +86,7 @@ This removes the word "distinct" from the hypothesis in `../extensions.md` §3.
 
 ## Checks
 
-* `code/t2.py`: homotopy continuation for all 71 coincidence patterns with `n=3,4,5`. Every count and every number of `s` values agrees.
+* `code/t2.py`: homotopy continuation for all 72 coincidence patterns with `n=3,4,5`. Every count and every number of `s` values agrees.
 * `code/mult.py`: local lengths by Macaulay nullities modulo a prime. All zero-type boundary points have the predicted length in 16 patterns. The resulting configuration counts include `abab` 16, `ababab` 90 and `aabbcc` 112.
 * `code/catchk.py`: every applicable splitting of every Laman graph with at most 10 vertices in Zenodo 1245517. There are 3,225 splittings with pairwise distinct neighbours and 34,028 with a shared neighbour. No mismatch.
 

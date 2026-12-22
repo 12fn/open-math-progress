@@ -1,8 +1,8 @@
 # The best quadratic heat-transport bound for an eight-mode convection model
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** The proof was found and written by an AI agent (Anthropic Claude) and attacked by a separate AI referee session from the same vendor. The referee found the main theorem correct and asked for seven corrections: wrong equation numbers, three wrong descriptions of the paper, one gap in a side claim, and two small omissions. All are applied, and the referee has not read the corrected text. One further AI session also read the whole proof and compared the theorem with its own solver. **Lean checks the core of the main theorem, not everything**, see below.
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** The proof was found and written by an AI agent (Anthropic Claude) and attacked by a separate AI referee session from the same vendor. The referee found the main theorem correct and asked for seven corrections: wrong equation numbers, three wrong descriptions of the paper, one gap in a side claim, and two small omissions. All are applied. **Re-checked on our other machine by a separate AI session** (also Claude): it read the corrected text, derived the model itself, compared the theorem with its own solver, and found no error in the mathematics. It asked for small corrections, which are applied. That session had no network, so it did not check the source paper, the quotations or the prior work. One further AI session also read the whole proof and compared the theorem with its own solver. **Lean checks the core of the main theorem, not everything**, see below.
 
-**For HK8, a system of eight equations that imitates a fluid layer heated from below, we give the best upper bound on heat transport that a quadratic auxiliary function can prove, in the one parameter regime where it was unknown.** Olson, Goluskin, Schultz and Doering (2020) had reduced this problem to two unknowns and saw numerically that nothing seemed to be lost. We prove that nothing is lost, and solve the reduced problem in terms of one root of a quartic.
+**For HK8, a system of eight equations that imitates a fluid layer heated from below, we give the best upper bound on heat transport that a quadratic auxiliary function can prove, in the one parameter regime where no formula for it was known.** Olson, Goluskin, Schultz and Doering (2020) had reduced this problem to two unknowns and saw numerically that nothing seemed to be lost. We prove that nothing is lost, and solve the reduced problem in terms of one root of a quartic.
 
 **This is not the true maximum of HK8, and it says nothing about a real fluid.** It is the exact limit of one method of proof.
 
@@ -87,7 +87,7 @@ Three further results for the last regime, all in [section 8](proof.md#8-consequ
 * For large $`R`$ the bound tends to 5, as the paper already states. We add the next term, of order $`1/R`$.
 * No formula using only the four operations and square roots of $`k`$, $`R`$ and rational constants gives the bound throughout. The formulas in the other three regimes are of that kind.
 
-A [remark](proof.md#9-remark-what-symmetry-does-and-does-not-remove) at the end of the proof looks at a side question about symmetry. It has the weakest checking on this page: proposed by the referee, corrected by one more AI session, and not read since.
+A [remark](proof.md#9-remark-what-symmetry-does-and-does-not-remove) at the end of the proof looks at a side question about symmetry. It was proposed by the referee, corrected by one more AI session, and then read and recomputed by a second AI referee session.
 
 ## Why it works
 
@@ -110,6 +110,7 @@ Lean 4 with Mathlib checks [lean/HK8.lean](lean/HK8.lean). Only the axioms `prop
 * **The author agent:** the proof, the Lean file, exact certificates at 201 points of the last regime, and 375 deliberately damaged certificates, which are all rejected.
 * **The referee:** compared the model and the formulas with the paper, re-derived every section, and minimized over all 44 coefficients of $`V`$ with its own solver, without using symmetry. At 14 points of the last regime the results agree with the theorem to $`10^{-9}`$. It also compared 6 points of the third regime and 7 points with $`R\le R'`$.
 * **A further AI session:** read the whole proof and built its own solver from the printed equations. It matches the theorem to about $`10^{-10}`$ at five points $`(k,\sigma,R)`$: (2, 10, 147), (1.5, 3, 60), (1.1, 10, 90), (3, 2, 500), (1.25, 0.5, 200). A sixth run, at (2, 1, 300), did not converge. That was a numerical failure of the solver and tests nothing.
+* **The second referee, on our other machine:** derived the eight equations itself, minimized over all 44 coefficients of $`V`$ with a solver of its own (agreement to about $`1.5\times10^{-11}`$), and built the Lean file again.
 * **The AI session that built this page:** compared the equation numbers and quotations with arXiv v2, checked the corrections, wrote `other_regimes.py` and `cubic_sectors.py`, and ran the Lean file and the referee's programs again.
 
 All of them are AI systems of the same vendor, so they may share blind spots. No specialist has read any of this.

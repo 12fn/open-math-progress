@@ -9,7 +9,7 @@ Checked 22 December 2026. We found no earlier example in which every optimal cod
 * the model, the question ([§5, p. 1830](https://www.numdam.org/item/10.1051/ro/2022066.pdf#page=8)) and the conjecture that three levels suffice ([§7, p. 1838](https://www.numdam.org/item/10.1051/ro/2022066.pdf#page=16)),
 * Theorem 4.1, an exact algorithm for the best tree with two levels. It already gives 525 at 71 symbols, and §6.1 reports a comparison with a lower bound for sizes up to 4096. Where that bound is smaller, as at 71 symbols, the paper does not decide whether three levels can be better,
 * Theorem 5.2: the levels of an optimal tree differ by at most four, and some optimal tree has a difference of at most three,
-* the search in [§6.3, p. 1836](https://www.numdam.org/item/10.1051/ro/2022066.pdf#page=14). Up to 38 symbols some optimal tree has at most two levels, and "for ℓ = 38, there is also an optimal tree with three levels". That is a tie. It does not contradict the two-level conjecture, which only asks that *some* optimum has two levels.
+* the search in [§6.3, p. 1836](https://www.numdam.org/item/10.1051/ro/2022066.pdf#page=14). Up to 38 symbols some optimal tree has at most two levels, and "for ℓ = 38, there is also an optimal tree with three levels". That would be a tie. Counting levels of symbols only, we find none at 38 (250 with two lengths, 251 with three), but one at 37 (242). A tie does not contradict the two-level conjecture, which only asks that *some* optimum has two levels.
 
 The paper takes the size of the smallest neighbourhoods from Katona and from Körner and Wei. Our main proof uses a simpler bound instead. [refinements.md](refinements.md) uses the theorem of L. H. Harper, *Optimal numberings and isoperimetric problems on graphs*, *Journal of Combinatorial Theory* 1(3) (1966), 385–393, [doi:10.1016/S0021-9800(66)80059-5](https://doi.org/10.1016/S0021-9800%2866%2980059-5).
 
@@ -30,7 +30,7 @@ The paper takes the size of the smallest neighbourhoods from Katona and from Kö
 | Part | Known before | Added here |
 |---|---|---|
 | Best total with two lengths | An exact algorithm, which gives 525 at 71 symbols | The closed form $`hN+4h`$ for $`N=2^{h-1}+h`$, with proof |
-| Three lengths | A tie at 38 symbols | Codes that are strictly better, from 71 symbols on |
+| Three lengths | A tie, reported at 38 symbols | Codes that are strictly better, from 71 symbols on |
 | Exact optimum ([refinements](refinements.md)) | Up to 38 symbols, by search | For $`2^{h-1}+q`$ symbols with $`1\le q\le h`$ and $`h\ge7`$ |
 | Two lengths suffice ([refinements](refinements.md)) | Up to 38, and the experiments of 2015 up to 64 | Up to 70, with proof |
 

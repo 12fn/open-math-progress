@@ -43,7 +43,7 @@ for sec, mons in sorted(groups.items(), reverse=True):
     free = [' '.join(m) for i, m in enumerate(mons) if i not in used]
     if not left:
         print(f"sector {sec}: {len(mons)} coefficients, solution space of dimension {len(free)} for every k > 0")
-        bad += len(free) != (4 if sec == (1, 1) else 0)
+        bad += len(free) != (4 if sec == (1, 1) else 0) or sec == (-1, 1)   # this sector must show the exception
     else:
         g = 0
         for e in left: g = gcd(g, fraction(e)[0])

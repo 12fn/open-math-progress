@@ -1,0 +1,8 @@
+p=1152921504605991121
+regular n=5 ord0=6 ordinf=6 length=52 distinct_z1=52 distinct_s=52
+regular n=6 ord0=7 ordinf=7 length=114 distinct_z1=114 distinct_s=114
+regular n=7 ord0=8 ordinf=8 length=240 distinct_z1=240 distinct_s=240
+regular n=8 ord0=9 ordinf=9 length=494 distinct_z1=494 distinct_s=494
+regular n=9 ord0=10 ordinf=10 length=1004 distinct_z1=1004 distinct_s=1004
+p=1152921504605991121
+regular n=10 ord0=11 ordinf=11 length=2026 distinct_z1=2026 distinct_s=2026

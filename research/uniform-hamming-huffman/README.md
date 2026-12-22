@@ -1,6 +1,6 @@
 # With 71 equally likely symbols, a Hamming–Huffman code can need three word lengths
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** The theorem was found and proved by an AI agent (OpenAI GPT-6.3 Astra, via Codex). A separate AI referee from another vendor (Anthropic Claude) checked every step and found no error in the mathematics. Their four corrections to scope and credit are applied. Lean also checks the theorem. **The exact optimum at 71 symbols and the claim that 71 is the smallest such size have had fewer checks**, see [refinements.md](refinements.md).
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** The theorem was found and proved by an AI agent (OpenAI GPT-6.3 Astra, via Codex). A separate AI referee from another vendor (Anthropic Claude) checked every step and found no error in the mathematics. Their four corrections to scope and credit are applied. Lean also checks the theorem. **The exact optimum at 71 symbols and the claim that 71 is the smallest such size have had fewer checks**, see [refinements.md](refinements.md).
 
 **Take 71 equally likely symbols. The best code with at most two word lengths has a total length of 525 bits, all 71 codewords together. A code with three lengths has 524.** So no code with at most two lengths is optimal. The same happens for $`2^{h-1}+h`$ symbols, for every whole number $`h\ge7`$.
 
@@ -49,12 +49,12 @@ Let $`h\ge7`$ be a whole number and $`N=2^{h-1}+h`$.
 
 **Why two lengths cannot do better.** Pair the possible beginnings of long words that differ only in their first bit. If both words of a pair are used, that pair and all neighbouring pairs contain no short codeword. Counting the loss gives the bound, for any two lengths.
 
-**Weaker status:** the [refinements](refinements.md) show that these three-length codes are optimal among all codes, so 524 is the exact optimum for 71 symbols. They also show that 71 is the smallest size where two lengths fail. The referee wrote the first proof and one other AI agent checked it. The proof of the second was written by that agent, and nobody else has read it.
+**Weaker status:** the [refinements](refinements.md) show that these three-length codes are optimal among all codes, so 524 is the exact optimum for 71 symbols. They also show that 71 is the smallest size where two lengths fail. The referee wrote the first proof and one other AI agent checked it. The proof of the second was written by that agent. A second AI referee then read both proofs, repeated the computations with other programs, and found no error.
 
 ## What is and is not new
 
 * **The authors' own algorithm already gives 525.** Theorem 4.1 of the 2022 paper finds the best code with two lengths exactly, and the authors report running it for sizes up to 4096.
-* **The authors already found a tie at 38 symbols.** There, a tree with three levels is as good as the best with two. They report that two levels suffice up to 38. What they did not have is a size where three lengths are strictly better.
+* **The authors already report a tie.** They say that at 38 symbols a tree with three levels is as good as the best with two. If only the levels of symbols are counted, we cannot confirm this size: at 38 every optimal code has exactly two lengths (total 250, and 251 with three). At 37 symbols there is such a tie, with total 242. They report that two levels suffice up to 38. What they did not have is a size where three lengths are strictly better.
 * **The conjecture is older than the poster.** Moysés da Silva Sampaio Júnior stated it in a dissertation of 2015, with experiments up to 64 symbols.
 * **New here, as far as we could find:** the codes with three lengths that beat every code with two, the closed form $`hN+4h`$ and its proof. [PRIOR_WORK.md](PRIOR_WORK.md) says how we searched. Not finding an earlier answer does not prove there is none.
 

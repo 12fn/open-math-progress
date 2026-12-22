@@ -1,6 +1,6 @@
 # Two symbol lengths can be strictly suboptimal
 
-> Checked by one AI referee, see [audit-opus/AUDIT.md](audit-opus/AUDIT.md). No human review. An HHT is a Hamming–Huffman tree.
+> Checked by two AI referees, see [audit-opus/AUDIT.md](audit-opus/AUDIT.md) for the first report. No human review. An HHT is a Hamming–Huffman tree.
 
 ## Theorem
 

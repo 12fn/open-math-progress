@@ -21,4 +21,4 @@ In our family the loss is exactly one bit in total. Is there a size where it is 
 
 * *As with ordinary Huffman codes, two lengths always suffice for equally likely symbols.* They fail at 71.
 * *The example works for every $`h`$.* For $`h=6`$ and 38 symbols the best total with two lengths is 250, below $`hN+4h=252`$. The code with three lengths has 251.
-* *Every optimal code up to 70 symbols has at most two lengths.* The authors found an optimal tree with three levels at 38. Only *some* optimal code has at most two.
+* *Every optimal code up to 70 symbols has at most two lengths.* At 37 symbols there is an optimal code with 26 words of length 6, two of length 7 and nine of length 8, total 242: the 26 words of length 6 with three or five 1s, `1000000` and `0100000`, `00000010`, and `v00` and `v11` for each of the other four words `v` of length 6 with a single 1. Only *some* optimal code has at most two.

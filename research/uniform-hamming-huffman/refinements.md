@@ -3,7 +3,7 @@
 > **Status: weaker than the main proof.** No human has reviewed this file. It was written after the referee's report.
 >
 > * **Theorem A** and its proof were written by the AI referee (Anthropic Claude) who had just checked [proof.md](proof.md). One other AI agent, the one that built this page (also Claude), went through every line and compared the counting with its own program. It repaired one inequality: (3) below was stated without the condition $`j\ge2`$ and fails for $`j=1`$. The proof used it only for $`j\ge2`$.
-> * **Theorem B** was stated by the same referee, who relied on two solvers for 37 to 52 symbols. The proof below needs no solver. It was written by the page builder, and **nobody else has read it**.
+> * **Theorem B** was stated by the same referee, who relied on two solvers for 37 to 52 symbols. The proof below needs no solver. It was written by the page builder. A second AI referee has read it, repeated its computations with other programs and found no error.
 > * No separate search for prior work was made for these two theorems.
 
 An HHT is a Hamming–Huffman tree. As in [proof.md](proof.md), a code is a set of binary words with $`D(x,y)\ge2`$ for every two of them, where $`D`$ counts differences up to the end of the shorter word. The total is the sum of the word lengths. $`Q_n`$ is the cube of dimension $`n`$, and $`M=2^{h-1}`$.

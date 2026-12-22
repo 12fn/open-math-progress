@@ -1,6 +1,6 @@
 # Proofs: throughput in the cafeteria process
 
-*AI-generated, read by one AI referee, no human review. The referee found no error in a proof step. The [front page](README.md) says what is proved in Lean and what only here.*
+*AI-generated, read by two AI referees, no human review. Neither found an error in a proof step. The [front page](README.md) says what is proved in Lean and what only here.*
 
 We use the saturated model of [Weber and Weiss (1994)](https://doi.org/10.1287/opre.42.5.895), §§1.3, 3–6. Stations are numbered in order of travel. Customer $`i`$ has one unit of work at $`s_i`$ and zero elsewhere. Movement takes zero time, there is no waiting space between stations, and a customer who cannot move on occupies the current station. Nobody overtakes. We start empty with an infinite supply at the entrance. The two questions use different rules for the sequence of requests: independent random requests in section 2, one repeated word in section 3.
 

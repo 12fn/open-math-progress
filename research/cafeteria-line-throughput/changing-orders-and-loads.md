@@ -1,6 +1,6 @@
 # Changing orders, and what survives of the concavity conjecture
 
-> **Checking status (22 December 2026): AI-generated, no human review.** Everything on this page was written by the AI referee (Anthropic Claude) of the [main result](README.md), and checked by one more AI session (also Claude), which went through the proofs line by line, wrote its own test programs and prepared this page. It found no error. Nothing here is in Lean. The search for earlier work was short, see [below](#credit-and-search).
+> **Checking status (22 December 2026): AI-generated, no human review.** Everything on this page was written by the AI referee (Anthropic Claude) of the [main result](README.md), and checked by one more AI session (also Claude), which went through the proofs line by line, wrote its own test programs and prepared this page. It found no error, and neither did a second AI referee, who read the finished page. Nothing here is in Lean. The search for earlier work was short, see [below](#credit-and-search).
 
 **The answers.** If the order of the stations may change from cycle to cycle, the least throughput is $`3M/(2M+1)`$ for odd $`M`$ and $`3/2`$ for even $`M\ge6`$. This is worse than repeating the ascending order. As for the loads, a weaker property than concavity, quasi-concavity, holds for up to three stations and fails from four stations on.
 

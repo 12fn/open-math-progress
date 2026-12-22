@@ -1,6 +1,6 @@
 # Which orders slow a cafeteria line down most, and is its throughput concave?
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** The two main results ([proof.md](proof.md)) were written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee found no error in a proof step and asked for corrections to scope and quotation. These have been applied, and the referee has not read the corrected text. The further results in [changing-orders-and-loads.md](changing-orders-and-loads.md) were written by the referee and checked by one more AI session. **Lean checks the core of both main results, not everything**, see below.
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** The two main results ([proof.md](proof.md)) were written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee found no error in a proof step and asked for corrections to scope and quotation. These have been applied. A second AI referee (also Anthropic Claude) then read the corrected text without seeing the first report, rederived every step, and found no error. The further results in [changing-orders-and-loads.md](changing-orders-and-loads.md) were written by the first referee and checked by one more AI session and by the second referee. **Lean checks the core of both main results, not everything**, see below.
 
 **Throughput is not concave. Among schedules that repeat one permutation, the ascending one minimizes throughput.** The first statement refutes a conjecture of Weber and Weiss (1994) for every line of three or more stations. The second proves another conjecture of theirs, read as a statement about one repeated order. If the order may change from cycle to cycle, it is false.
 
@@ -73,7 +73,7 @@ Lean 4 with Mathlib checks two files. Only the axioms `propext`, `Classical.choi
 * **Loads, three stations:** the table of transitions, that the balance equations have exactly one solution, the formula for its mean, and the failure of the midpoint inequality.
 * **Schedules:** starting from the recurrence for departure times, every repeated permutation has a limiting throughput along whole cycles, and it is at least that of the ascending order, which is $`M/\lceil M/2\rceil`$.
 
-**Not in Lean:** that the recurrence describes the physical line, the probability limit, more than three stations, the step from whole cycles to all times, general counts, ties, the curvature statement, and everything in [changing-orders-and-loads.md](changing-orders-and-loads.md). See [lean/faithfulness.md](lean/faithfulness.md).
+**Not in Lean:** that the recurrence describes the physical line, that the balance equations and the mean are those of the table (compared by eye), the probability limit, more than three stations, the step from whole cycles to all times, general counts, ties, the curvature statement, and everything in [changing-orders-and-loads.md](changing-orders-and-loads.md). See [lean/faithfulness.md](lean/faithfulness.md).
 
 ## Credit
 
@@ -105,4 +105,4 @@ From this folder, run `bash verify.sh`. The first part needs only Python 3 and t
 
 Not part of `verify.sh`: `checks/reproduce.py` repeats the search over orders with another method, and `checks/count_minimizers.c` counts the worst orders for up to 13 stations.
 
-The programs in `audit-opus/programs/` are the referee's own, with their output. Run them from that folder. Sizes 1 to 13 were run again for the log of `count_minimisers.c`. `extension_checks.py` prints a negative second difference for symmetric loads. It belongs to other loads than those on our page, whose value is checked in `checks/quasiconcave.py`.
+The programs in `audit-opus/programs/` are the referee's own, with their output. Run them from that folder. Sizes 2 to 13 were run again for the log of `count_minimisers.c`. `extension_checks.py` prints a negative second difference for symmetric loads. It belongs to other loads than those on our page, whose value is checked in `checks/quasiconcave.py`.

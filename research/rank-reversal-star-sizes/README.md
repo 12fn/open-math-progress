@@ -1,6 +1,6 @@
 # When a new link must raise your rank, and when it can lower it
 
-> **Checking status (22 December 2026):** written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which re-derived every step, found no error in the mathematics and asked for two corrections to credit, both applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which re-derived every step, found no error in the mathematics and asked for two corrections to credit, both applied. **Re-checked on our other machine by a separate AI session** (also Claude): it found every statement and proof correct and asked for two changes of wording, which are applied. **No human expert has reviewed it.**
 
 **Many importance scores for networks add up points that depend only on distance. For directed networks we determine exactly which of these scores reward a new incoming link with a better rank.** Boldi, Furia and Prezioso gave sufficient conditions and conjectured that they are also necessary. Theorem 1 proves this conjecture. A second result concerns eigenvector centrality, another common score, where a new link can lower a rank. For one family of graphs from a paper by Boldi, Furia and Vigna we determine every case in which this happens to the less important of the two linked nodes.
 
@@ -83,7 +83,7 @@ For a real $`s`$, the seven eigenvector equations of the graph still make sense,
 **Theorem 2.**
 
 1. For $`k\le3`$ no $`s`$ gives a bottom reversal. For each $`k\ge4`$ the real values that give a strict one form an open interval, whose ends are given by explicit equations in [star-sizes.md](star-sizes.md#theorem). At most one integer lies in it.
-2. For every $`k\ge4`$ the value $`B(k)=k^2-k^{3/2}-\frac12\sqrt k`$ lies in the interval. In a reversal, node 1 drops by exactly $`k`$ places.
+2. For every $`k\ge4`$ the value $`B(k)=k^2-k^{3/2}-\frac12\sqrt k`$ lies in the interval. In a bottom reversal, node 1 drops by exactly $`k`$ places.
 3. For $`k\ge36`$ the interval lies within distance $`1/2`$ of $`B(k)`$. For large $`k`$ it is close to the interval from $`B(k)-\frac12`$ to $`B(k)`$. For $`k\ge5`$ its length decreases strictly to $`1/2`$.
 4. If $`k=m^2`$ with an integer $`m\ge6`$, an integer size exists exactly when $`m`$ is even, and it is $`s=m^4-m^3-\frac m2`$. So there are infinitely many actual graphs of this kind. The restriction on $`m`$ matters, since $`k=9`$, $`s=53`$ works.
 5. The integers $`k`$ for which an integer size exists have natural density $`1/2`$.
@@ -115,7 +115,7 @@ These slips do not affect the authors' theory. Bottom reversals do exist, as the
 Lean 4 with Mathlib checks these parts:
 
 * **Theorem 1, the conjectured direction.** For all finite directed graphs, with distances defined through walks: rank monotone weights have nonnegative second differences, and the first one is positive.
-* **Theorem 2, on the level of the equations.** The seven equations reduce to one equation for the largest eigenvalue. For $`k\ge6`$ and the reduced equations, Lean proves the interval criterion. It also proves that $`B(k)`$ works for every real $`k\ge36`$, and so do the sizes in part 4 for even $`m\ge6`$.
+* **Theorem 2, on the level of the equations.** Lean starts from the single equation for the largest eigenvalue that is left after eliminating the other six unknowns on paper. For $`k\ge6`$ and the reduced equations, Lean proves the interval criterion. It also proves that $`B(k)`$ works for every real $`k\ge36`$, and so do the sizes in part 4 for even $`m\ge6`$.
 
 These steps are proved on paper only: the rest of Theorem 1 (the other conditions, sufficiency, strongly connected graphs), the passage from the graph to the reduced equations, the cases $`k<6`$, the bounds in part 3, ties and other rivals, the statement that no size exists for odd $`m`$, and the density. See [lean/faithfulness.md](lean/faithfulness.md).
 

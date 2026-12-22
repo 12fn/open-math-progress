@@ -35,7 +35,7 @@ Repeat one order of $`m`$ stations forever. The ascending order gives the least 
 
 The bound $`2\ell\le kM+1`$ in [the proof](proof.md#the-permutation-theorem) suggests why odd and even sizes differ. For odd $`m`$ a tie needs a tight chain within one period. For even $`m`$ there is one unit to spare, and chains over two periods also count. We could not turn this into a proof, because one order can have several such chains.
 
-*Sources of the counts.* Up to 9: `checks/check.py`. Sizes 10 to 14 are due to the AI referee (`audit-opus/programs/count_minimisers.c`). Those up to 13 were confirmed with a separately written program, `checks/count_minimizers.c`. The count for 14 rests on the referee's program alone, and we did not repeat that run.
+*Sources of the counts.* Up to 9: `checks/check.py`. Sizes 10 to 14 are due to the AI referee (`audit-opus/programs/count_minimisers.c`). Those up to 13 were confirmed with a separately written program, `checks/count_minimizers.c`. The count for 14 was confirmed by a second referee with a separately written program.
 
 ## 4. The least throughput when both counts and orders may vary
 

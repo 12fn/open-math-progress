@@ -1,6 +1,6 @@
 # How many ways can an n-legged planar robot be put together?
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee followed every proof, recomputed the counts with separate programs, and [found no error](audit-opus/AUDIT.md). Three optional wording edits have been applied since. No outside expert has refereed the proofs, and nothing is formalized in Lean. **One part has a weaker status:** the [count for coincident pins](#theorem-e-pins-that-coincide) was written by the referee and checked only by the AI session that built this page.
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee followed every proof, recomputed the counts with separate programs, and [found no error](audit-opus/AUDIT.md). Three optional wording edits have been applied since. **Re-checked on our other machine by a separate AI session** (also Claude): it read all proofs line by line, found no error, and asked for four corrections of wording, which are applied. It also extended the check of the regular design to nine pins, and we ran its program for ten. No outside expert has refereed the proofs, and nothing is formalized in Lean. **One part has a weaker status:** the [count for coincident pins](#theorem-e-pins-that-coincide) was written by the first referee. The AI session that built this page and the second referee checked it, but it was not part of the prior-work audit.
 
 **A planar robot with $`n`$ legs and a hinged platform, with all its motors locked, can be put together in exactly $`2^{n+1}-4`$ ways over the complex numbers, for almost every design and every $`n\ge3`$.** This proves, for generic designs, a conjecture of Marchi, Mottola, Porta, Thomas and Carricato (2021). All these ways can be real at once, and every even number from 0 up to the maximum occurs.
 
@@ -40,7 +40,7 @@ The count holds for **any** fixed distinct real pins with generic lengths. No tw
 
 ### The conjecture does not say "generic", and it needs to
 
-Read literally for every design, the quoted sentence is false. Two kinds of special design have a smaller degree:
+Read literally for every design, the quoted sentence is false. For two kinds of special design the smallest polynomial satisfied by the unknown has a smaller degree:
 
 * **All pins on one line.** For generic lengths there are still $`2^{n+1}-4`$ modes, but $`s`$ takes only half as many values.
 * **The regular square** ($`n=4`$) with equal legs and equal platform sides. There are 22 modes and 12 values of $`s`$, instead of 28 and 28.
@@ -83,11 +83,11 @@ Take any graph instead of one loop. Each vertex is a moving point with one bar t
 \prod_j 2^{\,v_j-k_j}\left(2^{\,k_j+1}-4\right).
 ```
 
-If the pins are themselves joints of a rigid framework with $`B`$ realizations, multiply by $`B`$. The [same page](extensions.md) also covers legs with a sliding joint (RPR), once the slides are locked.
+If the pins are themselves different joints of a minimally rigid framework with generic lengths, multiply by its number $`B`$ of realizations, counted up to moving the whole plane and with mirror images counted separately. The [same page](extensions.md) also covers legs with a sliding joint (RPR), once the slides are locked.
 
 ### Theorem E: pins that coincide
 
-> *Weaker status: [written by the AI referee](audit-opus/EXTENSION.md), checked by one more AI session. It was not part of the prior-work audit.*
+> *Weaker status: [written by the AI referee](audit-opus/EXTENSION.md), checked by one more AI session and by the second referee, who computed all 275 patterns up to $`n=6`$ again. It was not part of the prior-work audit.*
 
 Suppose some of the $`n`$ pins may be at the same place. Let $`m`$ be the number of neighbouring pairs $`C_i=C_{i+1}`$ around the loop. Let $`S`$ be the set of places $`j`$ with $`C_{j-1}=C_{j+1}\ne C_j`$, and let $`I`$ be the number of subsets of $`S`$ without two neighbours, counting the empty one. For generic lengths the number of modes is
 
@@ -102,7 +102,7 @@ where $`[m=0]`$ is 1 if $`m=0`$ and 0 otherwise. So the full count $`2^{n+1}-4`$
 * **Counting.** Each corner lies on a circle, and a complex circle becomes a projective line once its points at infinity are added. The $`n`$ side equations then have $`2^{n+1}`$ common solutions in total. Exactly two of them lie at infinity for a generic design, and each counts double. That leaves $`2^{n+1}-4`$.
 * **Telling the modes apart.** Suppose two modes have the same $`s`$. Let the last corner slide along its circle. The loop can only keep closing if one mode is the image of the other under a motion or reflection of the whole plane. The legs force this motion to fix every pin. Unless the pins are on one line, only the identity does.
 * **Making all real.** Start with a special robot whose equations factor. Most of its modes are already real and isolated, and the rest form a family that can flex. A small change of the sides breaks this family into exactly $`2n-2`$ real modes.
-* **Every even number.** Lengthen one leg until the loop cannot be closed. On a generic path the modes disappear in pairs, one pair at a time.
+* **Every even number.** Lengthen one leg until the loop cannot be closed. On a generic path modes appear or disappear only in pairs, one pair at a time, so the count passes every even number on its way to zero.
 
 ## Credit
 
@@ -122,7 +122,7 @@ The search was limited, and we do not claim to be first.
 * **Nothing about a particular robot.** A given design may be special, and for real robots Theorem 1 gives only an upper bound. How many modes a typical design has is not studied.
 * **No collisions, joint limits or paths.** Whether a robot can move from one mode to another without passing a singular position is not treated.
 * **No fast solver.** The degree says how large the smallest polynomial in $`s`$ is. It does not say how best to solve the equations.
-* **Regular design.** For $`n\ge9`$ we do not know whether $`s`$ still tells all modes apart, see [CONJECTURES.md](CONJECTURES.md).
+* **Regular design.** For $`n\ge11`$ we do not know whether $`s`$ still tells all modes apart, see [CONJECTURES.md](CONJECTURES.md).
 * **Legs of other types.** Apart from the locked RPR leg, other chains are not covered.
 
 ## Running the checks
@@ -138,6 +138,8 @@ From this folder, run `bash verify.sh`. It needs Python 3.10 or later and nothin
 | `bash verify.sh` | All of the above, compared with the saved outputs. |
 
 These programs test finite cases. The theorems rest on the written proofs.
+
+`regular_pins.cpp` is optional too, and takes a few minutes. It treats the regular design for $`n=5`$ to $`10`$ modulo a 60-bit prime. The second referee wrote it. Build and run it with `g++ -O2 -o regular_pins regular_pins.cpp && ./regular_pins 5 10`. Our output is in [regular-pins.txt](regular-pins.txt).
 
 `check_catalogue.py` is optional and not part of `verify.sh`. It looks up the counts for $`n=3`$ to $`12`$ in the public tables, which you have to [download](PRIOR_WORK.md#checksums) yourself.
 

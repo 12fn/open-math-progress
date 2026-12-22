@@ -1,18 +1,33 @@
 # Proof
 
-Everything below is elementary algebra. The identities behind sections 2 to 7, 8(b) and 8(d) are also checked symbolically by `checks/check_identities.py`, starting from the differential equations. Sections 2 to 6 are checked in Lean as well ([lean/HK8.lean](lean/HK8.lean)), except the uniqueness of the root in section 4. Equation numbers are those of arXiv v2.
+Everything below is elementary algebra. The identities behind sections 2 to 7, 8(b) and 8(d) are also checked symbolically by `checks/check_identities.py`, starting from the differential equations. Sections 2 to 6 are checked in Lean as well ([lean/HK8.lean](lean/HK8.lean)), except the uniqueness of the root in section 4 and the infeasible case $`c_8=0`$ at the end of section 6. Equation numbers are those of arXiv v2.
 
 **Contents:** [0. Setting](#0-setting-and-notation) · [1. Statement](#1-statement) · [2. Admissible V](#2-what-an-admissible-quadratic-v-looks-like) · [3. Lower bound](#3-lower-bound) · [4. The quartic](#4-the-quartic) · [5. Upper bound](#5-upper-bound-a-v-that-attains-it) · [6. The reduced problem](#6-the-reduced-problem-of-appendix-d) · [7. Parametric form](#7-parametric-form) · [8. Consequences](#8-consequences) · [9. Remark on symmetry](#9-remark-what-symmetry-does-and-does-not-remove)
 
 ## 0. Setting and notation
 
-The HK8 model (Olson, Goluskin, Schultz, Doering, [Physica D 415 (2020) 132748](https://doi.org/10.1016/j.physd.2020.132748), Eq. (10)) is a system of eight ordinary differential equations $`x'=f(x)`$ in the variables $`\psi_{11},\psi_{01},\psi_{12},\theta_{11},\theta_{02},\theta_{12},\psi_{03},\theta_{04}`$, with parameters $`k,\sigma,R>0`$. The heat transport is the time average of
+The HK8 model (Olson, Goluskin, Schultz, Doering, [Physica D 415 (2020) 132748](https://doi.org/10.1016/j.physd.2020.132748), Eq. (10)) is a system of eight ordinary differential equations $`x'=f(x)`$ in the variables $`\psi_{11},\psi_{01},\psi_{12},\theta_{11},\theta_{02},\theta_{12},\psi_{03},\theta_{04}`$, with parameters $`k,\sigma,R>0`$. With $`x=k^2`$, $`A=x+1`$, $`B=x+4`$ it reads
+
+```math
+\begin{aligned}
+\psi_{11}'&=-\sigma A\psi_{11}+\tfrac{\sigma k}{A}\theta_{11}+\tfrac{k(x+3)}{2A}\psi_{01}\psi_{12}-\tfrac{3k(x-5)}{2A}\psi_{12}\psi_{03},\\
+\psi_{01}'&=-\sigma\psi_{01}-\tfrac{3k}4\psi_{11}\psi_{12},\\
+\psi_{12}'&=-\sigma B\psi_{12}-\tfrac{\sigma k}{B}\theta_{12}-\tfrac{k^3}{2B}\psi_{11}\psi_{01}+\tfrac{3k(x-8)}{2B}\psi_{11}\psi_{03},\\
+\theta_{11}'&=-A\theta_{11}+Rk\psi_{11}-k\psi_{11}\theta_{02}-\tfrac k2\psi_{01}\theta_{12}+\tfrac{3k}2\theta_{12}\psi_{03},\\
+\theta_{02}'&=-4\theta_{02}+\tfrac k2\psi_{11}\theta_{11},\\
+\theta_{12}'&=-B\theta_{12}-Rk\psi_{12}+\tfrac k2\psi_{01}\theta_{11}-\tfrac{3k}2\psi_{03}\theta_{11}+2k\psi_{12}\theta_{04},\\
+\psi_{03}'&=-9\sigma\psi_{03}+\tfrac k4\psi_{11}\psi_{12},\\
+\theta_{04}'&=-16\theta_{04}-k\psi_{12}\theta_{12}.
+\end{aligned}
+```
+
+The heat transport is the time average of
 
 ```math
 \Phi=1+\frac{2\theta_{02}+4\theta_{04}}{R}.
 ```
 
-If $`V`$ is a polynomial and $`S=U-\Phi-f\cdot\nabla V`$ is nonnegative everywhere, then every bounded trajectory has mean heat transport at most $`U`$. Let $`U_2^*`$ be the infimum of the $`U`$ obtainable with $`V`$ of degree at most 2.
+If $`V`$ is a polynomial and $`S=U-\Phi-f\cdot\nabla V`$ is nonnegative everywhere, then every bounded trajectory has mean heat transport at most $`U`$. All trajectories are bounded forward in time: for $`W=(k^2+1)\psi_{11}^2+2\psi_{01}^2+(k^2+4)\psi_{12}^2+18\psi_{03}^2+\theta_{11}^2+\theta_{12}^2+2\theta_{02}^2+2\theta_{04}^2-4(R+\sigma)\theta_{02}-2(R+\sigma)\theta_{04}`$ the derivative $`f\cdot\nabla W`$ is a negative definite quadratic form plus linear terms. Let $`U_2^*`$ be the infimum of the $`U`$ obtainable with $`V`$ of degree at most 2.
 
 Write $`x=k^2`$, $`A=x+1`$, $`B=x+4`$, $`L_1=A^3/x`$, $`L_2=B^3/x`$ (the paper's $`R_{L1}`$, $`R_{L2}`$), and
 
@@ -257,7 +272,7 @@ For fixed $`k>k'`$, $`m_*\to1`$ and
 U_2^*=5-\frac{2(r+\rho)^2L_1}{(1+r^2)R}+O(R^{-2}).
 ```
 
-The limit 5 is already in the paper (section 7.4). Only the $`1/R`$ term is added here.
+The limit 5 is already in the paper (section 7.4). Only the $`1/R`$ term is added here. Section 7 gives $`m_*\to1`$. Write $`g=G_0-\ell G_1`$ with $`G_0=(1+m)^2/(1+m^2)`$. Since $`G_0(1)=2`$, $`G_0'(1)=0`$ and $`G_0''(1)=-1`$, we get $`m_*=1+O(\ell)`$ and $`g(m_*)=2-\ell G_1(1)+O(\ell^2)`$, where $`G_1(1)=(r+\rho)^2/(1+r^2)`$.
 
 ### (d) The third regime
 
@@ -286,11 +301,11 @@ $`Q_2`$ is the form with matrix entries $`(c_9+\alpha)\sigma/3`$, $`5\sigma c_9`
 \end{aligned}
 ```
 
-The first is exactly $`k\le k'`$. The second holds because $`x<21/5`$ there, $`36-5x>21-5x>0`$ and $`L_2>L_1`$.
+The first is exactly $`k\le k'`$. For the other blocks take $`c_8=1/(4Rn)`$, $`c_1=-4P_0c_8`$ and $`c_2=-2Q_0c_8`$. Then $`Q_1`$ and $`Q_3`$ are the squares of section 5 with $`u=v=1`$, and $`Q_4\ge0`$ holds with $`U-1=\bigl[(1+2P_0/n)^2+(1+2Q_0/n)^2\bigr]n/(4R)=(P_0+Q_0+n)/R`$. The second inequality above holds because $`x<21/5`$ there, $`36-5x>21-5x>0`$ and $`L_2>L_1`$.
 
 ### (e) All four regimes
 
-For $`L_1<R\le R'`$ the optimum is $`3-2L_1/R`$: the paper gives a quadratic $`V`$, and the $`L_1`$ equilibria attain the value. For $`R<L_1`$ the optimum is 1, attained by the zero equilibrium. The paper supports the bound 1 by the global attraction of that equilibrium and displays no quadratic $`V`$. One with $`U=1`$ is
+For $`L_1<R\le R'`$ the optimum is $`3-2L_1/R`$: the paper gives a quadratic $`V`$, and the $`L_1`$ equilibria attain the value. In the notation below, one such $`V`$ has $`c_1=-1/(2R)`$, $`c_2=1/(4R)`$, $`c_8=1/(8R(R-L_1))`$ and the same rule for $`c_3,c_5,c_9`$. Then $`Q_1`$ is a perfect square, and $`Q_3\ge0`$ says $`2R\le L_1+L_2v(2-v)=2R'`$. For $`R<L_1`$ the optimum is 1, attained by the zero equilibrium. The paper supports the bound 1 by the global attraction of that equilibrium and displays no quadratic $`V`$. One with $`U=1`$ is
 
 ```math
 c_1=\frac1{2R},\quad c_2=\frac1{4R},\quad c_8=\frac1{8R(L_1-R)},\quad c_3=\frac{AL_1c_8}\sigma,\quad c_5=\frac{BL_2v^2c_8}\sigma,
@@ -316,7 +331,7 @@ $`U_2^*`$ is not in $`K`$. Otherwise $`g(m)=(U_2^*-1)/2`$ becomes, after clearin
 
 ## 9. Remark: what symmetry does and does not remove
 
-> **Status:** this remark was proposed by the AI referee for generic $`k`$ and corrected and completed by one more AI session. Nobody has read it since. The theorem does not use it.
+> **Status:** this remark was proposed by the AI referee for generic $`k`$ and corrected and completed by one more AI session. A second AI referee session has since read it and repeated every line with its own derivation of the model. No human has read it. The theorem does not use it.
 
 Section 2 first averages $`V`$ and then uses that the cubic part of $`S`$ vanishes. How much does the second step give alone?
 
