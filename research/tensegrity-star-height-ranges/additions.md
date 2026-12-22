@@ -1,6 +1,6 @@
-# Two additions: a centre bar without force, and small stars with three ranges
+# Three additions: a centre bar without force, small stars with three ranges, and motions with a centre member under force
 
-> **Status (22 December 2026): written by one AI and checked by another. No human review, no Lean.** The AI referee of [proof.md](proof.md) (Anthropic Claude) found these statements after its report. A second Claude session, which did not take part in that report, then tried to refute each of them, rederived the arguments by hand and wrote its own programs. Everything kept here passed. The last part of section 1.3 (cables and struts) and the interval computation for odd $`n`$ were added by the second session. A third Claude session on our other machine then read this file by hand, tested most of it with its own programs and found no error. All three sessions run the same kind of model, so they may share blind spots. Statements that rest on uncertified floating-point numbers are marked **numerical**.
+> **Status (22 December 2026): written by one AI and checked by another. No human review, no Lean.** The AI referee of [proof.md](proof.md) (Anthropic Claude) found these statements after its report. A second Claude session, which did not take part in that report, then tried to refute each of them, rederived the arguments by hand and wrote its own programs. Everything kept here passed. The last part of section 1.3 (cables and struts) and the interval computation for odd $`n`$ were added by the second session. A third Claude session on our other machine then read this file by hand, tested most of it with its own programs and found no error. All three sessions run the same kind of model, so they may share blind spots. Statements that rest on uncertified floating-point numbers are marked **numerical**. Section 3 was added later. It was written by one AI referee and checked by one more AI session; no human review. The checks described above do not cover it.
 
 Notation is that of [proof.md](proof.md), sections 1 and 5. The radius is 1, $`\gcd(n,v)=1`$, $`s=\sin(\pi v/n)`$, $`d=1-s^2`$, $`x=sH^2/d`$, and $`H_*`$ is the critical height of the star without a centre member.
 
@@ -112,3 +112,60 @@ The exact solver prints certified brackets for these four numbers with `python3 
 | 33 | 0.6612 | 0.7625 |
 
 **Numerical.** For all indivisible stars with $`n\le27`$ and any $`v`$, the program [checks/small_star_scan.py](checks/small_star_scan.py) found no offset with three ranges. So 28 may well be the smallest possible number, but we have not proved this.
+
+## 3. Stars with a centre member under force move where the test fails
+
+*Written by one AI referee and checked by one more AI session; no human review.*
+
+**Yes, they move.** Let $`\gcd(n,v)=1`$ and $`g\ne0`$, with equal offsets and the balancing twist, and let $`K>1`$ and $`P(K)`$ be as in [proof.md](proof.md), section 3. **At every height with $`P(K)<0`$ the star has a real analytic motion that keeps the length of every member exactly, the centre member included, and changes the shape from the first moment.** This holds even if every member is a bar.
+
+Together with proof.md, section 7, which also applies with a centre member, this decides local rigidity for every $`g\ne0`$: the star is locally rigid if $`P(K)>0`$ and moves if $`P(K)<0`$. Only the heights with $`P(K)=0`$ remain, at most four for each star and offset.
+
+For the example $`n=4`$, $`v=1`$, $`g=-0.21`$ of the [README](README.md), the star moves at every height between $`H_1\approx0.45224626`$ and $`H_2\approx0.60347028`$.
+
+*The mechanism is known.* X. Li, M. Leonte, C. D. Santangelo and M. Holmes-Cerfon, [arXiv:2503.14807](https://arxiv.org/abs/2503.14807), Theorem 1, show that a bar framework is flexible at a nondegenerate saddle point of one length under the other constraints, if those are independent. We check what is needed for these stars. We also use a little less: one positive and one negative direction are enough, so a further zero direction does no harm.
+
+### Proof
+
+**Step 1. All length equations but one.** Let $`\omega`$ be the balanced stress of proof.md, section 1. It is unique up to a factor, and here every member carries force. For a displacement $`V`$ of the points let $`\Delta(V)`$ be the list of changes of the squared lengths, one for each member:
+
+```math
+\Delta_{ij}(V)=2(P_i-P_j)\cdot(V_i-V_j)+|V_i-V_j|^2 .
+```
+
+Let $`R`$ be the linear part. A list of numbers is orthogonal to the image of $`R`$ exactly when it is a balanced stress. So the image of $`R`$ is the hyperplane $`\omega^\perp`$. By balance the linear part cancels in the weighted sum, and
+
+```math
+\sum_{ij}\omega_{ij}\Delta_{ij}(V)=Q(V)\qquad\text{for every displacement }V.\qquad\text{(1)}
+```
+
+Choose a complement $`Z`$ of $`\ker R`$. Then $`R`$ maps $`Z`$ one to one onto $`\omega^\perp`$. By the implicit function theorem, for each small $`k\in\ker R`$ there is exactly one small $`\psi(k)\in Z`$ for which the part of $`\Delta(k+\psi(k))`$ in $`\omega^\perp`$ is zero. The map $`\psi`$ is analytic, and $`\psi(k)=O(|k|^2)`$ since $`Rk=0`$. What is left of $`\Delta`$ is a multiple of $`\omega`$. By (1) it is zero exactly when
+
+```math
+\mathcal F(k):=Q(k+\psi(k))=Q(k)+O(|k|^3)=0.\qquad\text{(2)}
+```
+
+**Step 2. The form takes both signs on $`\ker R`$.** Take the velocities of proof.md, section 2, with zero-mean angular parts $`\alpha,\beta`$ and vertical parts $`k\alpha,k\beta`$ (there $`k`$ is a number). All of them are in $`\ker R`$. On each wave $`Q`$ is given by a 2 by 2 Hermitian block with diagonal $`D>0`$.
+
+* *Negative.* We have $`P(K)=aT^6\Phi`$, and $`\Phi`$ is $`L^2`$ times the determinant of the block at $`t=b`$, with $`L,T>0`$ (here $`t`$ is the frequency variable of proof.md, not time). So $`P(K)<0`$ says that this determinant is negative. The block then has a negative direction. The Hermitian energy is the sum of the energies of the real and imaginary parts, so one of these is a real $`k_-`$ with $`Q(k_-)<0`$.
+* *Positive.* Take $`\beta=0`$ and any $`\alpha\ne0`$ with mean zero. This gives $`k_+`$ with $`Q(k_+)=D\sum\alpha_i^2>0`$.
+
+**Step 3. A null direction with a simple root.** The function $`\mu\mapsto Q(k_-+\mu k_+)`$ is a quadratic polynomial with positive leading and negative constant coefficient. So it has a simple real root $`\mu_0`$. Put $`k_0=k_-+\mu_0k_+`$. Then
+
+```math
+Q(k_0)=0,\qquad Q(k_0,k_+)\ne0 ,
+```
+
+where $`Q(\cdot,\cdot)`$ is the polarized form. The second fact says that the root is simple. Rigid velocities pair to zero with every velocity (proof.md, section 1). So $`k_0`$ is not a rigid velocity.
+
+**Step 4. The motion.** Put $`k=t(k_0+\mu k_+)`$ in (2) and divide by $`t^2`$. The quotient is analytic in $`(t,\mu)`$ and equals
+
+```math
+2\mu\,Q(k_0,k_+)+\mu^2Q(k_+)+O(t).
+```
+
+At $`t=0`$ it has a simple root at $`\mu=0`$. By the implicit function theorem there is an analytic $`\mu(t)`$ with $`\mu(0)=0`$ that solves (2) for all small $`t`$. With $`k(t)=t(k_0+\mu(t)k_+)`$, the displacement $`k(t)+\psi(k(t))`$ keeps every length. Its velocity at $`t=0`$ is $`k_0`$. A motion that only moves the star as a whole starts with a rigid velocity, so this one changes the shape. ∎
+
+**What this does not cover.** At a height with $`P(K)=0`$ the form has no negative direction in the critical waves, only a zero direction, and the argument stops. This happens at the ends of a gap and at an isolated excluded height such as the one for $`n=4`$, $`|g|=g_0`$. A finite answer there needs terms of higher order, as in section 1.3.
+
+**Numerical.** The checking session built such shapes from raw coordinates with every member a bar, at ten heights with $`P(K)<0`$ for the stars (4,1), (5,1), (7,2), (9,2), (16,3) and (28,1). All squared lengths agree to $`4\cdot10^{-15}`$ while another squared distance changes by at least 0.0027. At seven heights with $`P(K)>0`$ the same program finds no such shape. The program is [second-reading/star_motions.py](second-reading/star_motions.py).

@@ -1,6 +1,6 @@
 # Three channels require more than either timer
 
-*Written by an AI agent and read by one AI referee. No human has reviewed it. The loss proved here is strict but, for the best cool-off, very small. Numbers are in [README.md](README.md#how-much-do-the-timers-lose).*
+*Written by an AI agent and read by two AI referees from one other vendor. No human has reviewed it. The loss proved here is strict but, for the best cool-off, very small. Numbers are in [README.md](README.md#how-much-do-the-timers-lose).*
 
 We use the value and bias in [the order proof](proof.md). Throughout
 this file $`n=3,\ 0<c<a^2`$ and the objective is the average. The

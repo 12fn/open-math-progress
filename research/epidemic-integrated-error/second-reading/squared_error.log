@@ -1,0 +1,30 @@
+Integral of E^2. Columns: R_0-1 = 1e-02, 1e-03, 1e-04, 1e-05, then the limit
+path, curing rates 1, 1.7, 0.6
+  k = 1  parallel   0.002565 0.002953 0.003083 0.003125  limit 0.003145  outside 7e-13
+  k = 1  first node 0.002612 0.002971 0.003089 0.003127  limit 0.003145  outside 7e-13
+  k = 9  parallel   0.025975 0.027667 0.028114 0.028245  limit 0.028304  outside 6e-12
+  k = 9  first node 0.026124 0.027723 0.028132 0.028251  limit 0.028304  outside 6e-12
+pair, curing rates 1, 2
+  k = 1  parallel   0.000329 0.000367 0.000380 0.000384  limit 0.000386  outside 8e-14
+  k = 1  first node 0.000265 0.000344 0.000372 0.000381  limit 0.000386  outside 8e-14
+  k = 9  parallel   0.003237 0.003408 0.003453 0.003466  limit 0.003472  outside 8e-13
+  k = 9  first node 0.003026 0.003338 0.003431 0.003459  limit 0.003472  outside 8e-13
+4-cycle, one self-loop, rates 1, 1, 2, 0.5
+  k = 1  parallel   0.003152 0.003419 0.003512 0.003542  limit 0.003556  outside 8e-13
+  k = 1  first node 0.004486 0.003841 0.003645 0.003584  limit 0.003556  outside 8e-13
+  k = 9  parallel   0.030174 0.031529 0.031864 0.031960  limit 0.032002  outside 7e-12
+  k = 9  first node 0.034094 0.032787 0.032261 0.032085  limit 0.032002  outside 7e-12
+random, 5 nodes
+  k = 1  parallel   0.001054 0.001069 0.001087 0.001094  limit 0.001097  outside 2e-13
+  k = 1  first node 0.000088 0.000550 0.000902 0.001033  limit 0.001097  outside 2e-13
+  k = 9  parallel   0.009465 0.009763 0.009843 0.009866  limit 0.009877  outside 2e-12
+  k = 9  first node 0.004703 0.008015 0.009268 0.009682  limit 0.009877  outside 2e-12
+star, 3 leaves, equal curing rates
+  k = 1  parallel   0.000030 0.000003 0.000000 0.000000  limit 0.000000  outside 4e-16
+  k = 1  first node 0.000059 0.000006 0.000001 0.000000  limit 0.000000  outside 4e-16
+  k = 9  parallel   0.000030 0.000003 0.000000 0.000000  limit 0.000000  outside 4e-16
+  k = 9  first node 0.000059 0.000006 0.000001 0.000000  limit 0.000000  outside 4e-16
+Path, with (R_0-1) log^2(1/c_0) = (R_0-1)^(-1/2), which tends to infinity:
+  R_0-1 = 1e-02  integral of E^2 = 0.028954
+  R_0-1 = 1e-03  integral of E^2 = 0.098146
+  R_0-1 = 1e-04  integral of E^2 = 0.313802

@@ -1,6 +1,6 @@
 # Optimal order and timing for identical Markov channels
 
-*Written by an AI agent and read by one AI referee. No human has reviewed it. Results are stated in plain words in [README.md](README.md). "The earlier proof" is the one on the [page for two channels](../channel-switching-optimal-policies/README.md).*
+*Written by an AI agent and read by two AI referees from one other vendor. No human has reviewed it. Results are stated in plain words in [README.md](README.md). "The earlier proof" is the one on the [page for two channels](../channel-switching-optimal-policies/README.md).*
 
 ## 1. The result
 

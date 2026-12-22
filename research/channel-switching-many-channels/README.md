@@ -1,6 +1,6 @@
 # Many unreliable channels, one visible: where to switch, and when
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee followed every proof, compared the claims with separate numerical programs, found no gap and asked for corrections to wording and scope, all applied since. The referee has not read the corrected text. **One part has a weaker status:** the [proposition on largest-belief rules](#the-choice-of-destination-fails-by-itself) was written by the referee and checked only by the AI agent that built this page. **Lean checks only the algebra behind the choice of channel,** see [below](#what-lean-proves-and-what-it-does-not).
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee followed every proof, compared the claims with separate numerical programs, found no gap and asked for corrections to wording and scope, all applied since. **Re-checked on our other machine by a separate AI session:** a second referee, also Claude, read the corrected text, went through every proof again and found one false sentence outside the theorems and some wording to correct, applied since. The [proposition on largest-belief rules](#the-choice-of-destination-fails-by-itself) was written by the first referee, and the second one proved it separately before reading that proof. **Lean checks only the algebra behind the choice of channel,** see [below](#what-lean-proves-and-what-it-does-not).
 
 **You use one of several channels that turn good and bad at random. You see only the one you use, and every change costs something.** We prove that with any number of identical channels some best rule never leaves a good channel and, on leaving a bad one, always takes the channel most likely to be good. That means visiting them in a fixed cycle. The best moment to leave is less simple: with three channels, neither of the two natural timers is optimal, though one of them comes very close. If the channels change at different speeds, going to the most likely channel can be the wrong choice.
 
@@ -51,7 +51,7 @@ For $`n=3`$ and every $`0<c<\gamma^2`$, the best cool-off and the best call gap 
 
 #### How much do the timers lose?
 
-Very little, for the cool-off. Theorem 3 only proves that the loss is positive. The numbers here are the referee's, in floating point and **not certified**. Over 35 pairs $`(\gamma,c)`$ the best cool-off lost at most about $`2.5\cdot10^{-4}`$, and the best call gap at most about $`0.010`$. For $`\gamma=1/2`$, where staying earns 0.5:
+Very little, for the cool-off. Theorem 3 only proves that the loss is positive. The numbers here are the referee's, in floating point and **not certified**. Over 35 pairs $`(\gamma,c)`$ the best cool-off lost at most about $`2.5\cdot10^{-4}`$, and the best call gap at most about $`0.010`$. A finer scan by the second referee found about $`2.7\cdot10^{-4}`$ for the cool-off, near $`\gamma=0.36,\ c=0.039`$, also uncertified. For $`\gamma=1/2`$, where staying earns 0.5:
 
 | Cost of a change | Best with two channels | Three: best call gap | Three: best cool-off | Three: optimum | Upper limit $`G`$ for any number |
 |---|---|---|---|---|---|
@@ -88,13 +88,13 @@ Now let channel $`i`$ recover at rate $`u_i`$ and fail at rate $`v_i`$, and put 
 
 **The largest belief can mislead.** Take three channels with rates $`(u,v)=(1,1),(1,1),(10,10)`$ and $`c=1/5`$. Each is good half of the time. Every rule that always goes to the largest belief earns at most $`1/2`$, which staying earns as well. Alternating between the two slow channels earns at least $`1/2+1/140`$.
 
-The reason is speed. The belief of the fast channel recovers first, so it is always next in line. But a fast channel, once found good, soon turns bad again, and the fee is hardly repaid.
+The reason is speed. The belief of the fast channel recovers first, so a rule that follows the largest belief cannot keep alternating between the two slow channels: among any three changes in a row, one goes to the fast channel or is a change that gains nothing. But a fast channel, once found good, soon turns bad again, and the fee is hardly repaid.
 
 #### The choice of destination fails by itself
 
 The written proof of the example assumes that the rule never leaves a good channel. The referee removed this assumption and found a family of examples.
 
-> **Proposition** (written by the referee, checked only by the page builder, also an AI agent). Let $`n\ge3`$, let all channels be good the same fraction $`a`$ of the time, and let $`k_1=k_2=k>\kappa=k_3\ge\cdots\ge k_n`$. If
+> **Proposition** (written by the first referee, proved again by the second). Let $`n\ge3`$, let all channels be good the same fraction $`a`$ of the time, and let $`k_1=k_2=k>\kappa=k_3\ge\cdots\ge k_n`$. If
 >
 > ```math
 > \frac{a(2k+\kappa)}3\ \le\ c\ <\ ak,

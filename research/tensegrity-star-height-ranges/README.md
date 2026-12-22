@@ -1,10 +1,10 @@
 # At which heights does a star tensegrity hold itself in shape?
 
-> **Checking status (22 December 2026):** AI-generated, read by two AI referees, no human review. The proofs were written by an AI agent (OpenAI GPT-6.3 Astra, via Codex) and refereed by a separate Claude session, which found no error in the formulas and asked for corrections to scope and wording, all applied. **Re-checked on our other machine by a separate AI session:** it went through the proofs here and in the two additions by hand, tested them with its own programs, found no mathematical error and asked for two wording changes, both applied. It did not read the cited papers. **There is no Lean proof of any result on this page.**
+> **Checking status (22 December 2026):** AI-generated, read by two AI referees, no human review. The proofs were written by an AI agent (OpenAI GPT-6.3 Astra, via Codex) and refereed by a separate Claude session, which found no error in the formulas and asked for corrections to scope and wording, all applied. **Re-checked on our other machine by a separate AI session:** it went through the proofs here and in the first two additions by hand, tested them with its own programs, found no mathematical error and asked for two wording changes, both applied. It did not read the cited papers. The third addition was written after these checks and carries its own status. **There is no Lean proof of any result on this page.**
 
 **For a star tensegrity with a member between its two centres we give the exact set of heights at which it is prestress stable. This set can have gaps: up to three separate ranges of heights occur, and never more. For the star without that member we prove that it is locally rigid exactly above a critical height, and that at or below that height it can really move.** Prestress stable is a technical term for an ideal model. It holds for a small enough tension and is not a safety criterion (see [below](#what-stable-means-here)).
 
-**Links:** [proof](proof.md) · [two additions](additions.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [referee report](audit-opus/AUDIT.md) · [solver](heights.py) · earlier page: [how tall must a star tensegrity be?](../dihedral-star-tensegrity-stability/README.md)
+**Links:** [proof](proof.md) · [three additions](additions.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [referee report](audit-opus/AUDIT.md) · [solver](heights.py) · earlier page: [how tall must a star tensegrity be?](../dihedral-star-tensegrity-stability/README.md)
 
 ## In plain words
 
@@ -16,7 +16,7 @@ One may add **one more member between the two centres**. It carries a force only
 
 **Why does the height matter?** The lengths of the members alone do not fix such a structure. It has small motions that, to first order, change no length. Only the tension can push back against them, and whether it does depends on the shape. Without a centre member there is one critical height: the test fails up to it and passes above it. One could expect the same with a centre member. In fact a star can pass, then fail when it is made taller, and then pass again.
 
-**What happens when the test fails?** Failing it does not prove that a structure can move, because effects of higher order might still hold it. For the star without a centre member we show that it does move. It has a continuous motion that keeps every length exactly.
+**What happens when the test fails?** Failing it does not prove that a structure can move, because effects of higher order might still hold it. For the star without a centre member we show that it does move. It has a continuous motion that keeps every length exactly. With a centre member under force it moves too, at every height where the test fails, except possibly at the few heights where the two sides of the test are exactly equal.
 
 ## A worked example
 
@@ -91,12 +91,13 @@ The difference of the two sides is a polynomial of degree six in $`K`$. For $`g=
 
 If $`H_*=0`$, which happens exactly for odd $`n`$ and $`v=(n-1)/2`$, the star is locally rigid at every height.
 
-## Two additions, less checked
+## Three additions, less checked
 
-The referee added two results, and a second Claude session checked them. They are in a separate file, [additions.md](additions.md), and are not covered by the referee report.
+Three results were added later, each written by one AI session and checked by another. They are in a separate file, [additions.md](additions.md), and are not covered by the referee report.
 
 * **A bar between the centres at zero offset.** Below $`H_*`$ the star still moves, now with the centres at a fixed distance. Exactly at $`H_*`$ it depends on the star. For even $`n`$ it moves if $`v/n<0.244849\ldots`$ and is locally rigid if $`v/n`$ is larger.
 * **Three ranges for smaller stars.** They occur already for $`n=28`$, $`v=1`$, $`g=0.734`$. A numerical scan found none for $`n\le27`$.
+* **A centre member under force.** Where the test of Theorem A fails with a strict inequality, the star has a finite motion that keeps every length. So the gaps are real: there the star can move. Written by one AI referee and checked by one more AI session; no human review. The mechanism is due to Li, Leonte, Santangelo and Holmes-Cerfon ([arXiv:2503.14807](https://arxiv.org/abs/2503.14807), Theorem 1).
 
 ## Why it works
 
@@ -116,6 +117,7 @@ The paper proves the super-stability condition for the star without a centre mem
 * **Partly known for the star with a centre member.** Jingyao Zhang's 2007 thesis, [*Structural Morphology and Stability of Tensegrity Structures*](https://hdl.handle.net/2433/49132), chapter 8, already has the forces for equal offsets with the sign of the force in the centre member, the case where $`n`$ and $`v`$ have a common factor, and numerical results for $`n=4`$ at offset zero and at one fixed height.
 * **Partly known for the star without one.** The motions for a common factor and the family with $`H_*=0`$ are in the thesis and the 2010 paper. That prestress stable structures are rigid is a theorem of [R. Connelly and W. Whiteley](https://doi.org/10.1137/S0895480192229236) (1996).
 * **One paper seems to say the opposite of Theorem B.** [K. Kawaguchi and T. Kawata](https://doi.org/10.3130/aijs.73.1561) (2008) report no finite mechanisms for stars with $`v=1`$. We think that their test, which looks for null vectors of a matrix, misses the motions of low stars. [PRIOR_WORK.md](PRIOR_WORK.md) explains this. We have not asked the authors.
+* **The mechanism behind the motions with a centre member under force** is Theorem 1 of X. Li, M. Leonte, C. D. Santangelo and M. Holmes-Cerfon, [arXiv:2503.14807](https://arxiv.org/abs/2503.14807) (2025). We check its conditions for these stars.
 * **From our own [earlier page](../dihedral-star-tensegrity-stability/README.md):** the formula for $`H_*`$, the determinant behind Theorem A (in a referee's note), and a first numerical version of the example with $`g=-0.21`$.
 * **What we did not find elsewhere:** the exact set of stable heights at a fixed nonzero offset, the bounds of three and two ranges with examples that reach them, and the motions of every indivisible star at all heights up to and including $`H_*`$.
 
@@ -124,7 +126,7 @@ Our search was limited, and we do not claim to be first.
 ## Limits
 
 * The model is ideal, as described under [what stable means here](#what-stable-means-here). Nothing is said about collisions between members, strength or loads.
-* The results on prestress stability do not classify finite motions of centre-linked stars, either in the gaps or at $`g=0`$, $`H\le H_*`$. The second case is treated only in [additions.md](additions.md).
+* For a star with a centre member under force, finite motions are shown where the test fails strictly. Nothing is shown at the at most four heights where $`P(K)=0`$. The case $`g=0`$, $`H\le H_*`$ with a centre bar is treated in [additions.md](additions.md).
 * The offset $`g`$ is held fixed while the height changes. If it changes with the height, the ranges are different.
 * Stars with several members between the rings at each point, and the largest tension a star can carry, are not treated.
 * The programs check identities, signs and examples. The general statements rest on the written proofs.
@@ -137,7 +139,7 @@ From this folder, run `bash verify.sh`. The main checks need only the standard l
 |---|---|
 | `python3 heights.py 4 1 -0.21` | Prints certified ranges for $`n=4`$, $`v=1`$, $`g=-0.21`$. |
 | `python3 heights.py 64 1 0.5 --square` | The same for $`n=64`$, $`v=1`$ and offset $`\sqrt{0.5}`$. |
-| `bash verify.sh` | Runs all checks below except the scan. |
+| `bash verify.sh` | Runs all checks below except the last two. |
 | `checks/algebra.py` | The identities behind Theorem A, in exact arithmetic. |
 | `checks/ranges.py` | The test of section 4 against a second method at 200 choices of parameters, and the numbers for $`n=4`$ and $`n=64`$. |
 | `checks/framework.py` | 21 complete structures built from coordinates, in exact arithmetic. |
@@ -149,5 +151,6 @@ From this folder, run `bash verify.sh`. The main checks need only the standard l
 | `checks/centre_bar_shapes.py` | Optional. The same with shapes built from coordinates, floating point. |
 | `checks/null_vectors.py` | Optional. Compares our test with that of a 2008 paper, floating point. |
 | `checks/small_star_scan.py` | Not run by the script. The numerical scan for $`n\le30`$, about a minute. |
+| `second-reading/star_motions.py` | Not run by the script. Builds stars with a centre member under force from coordinates and finds shapes with the same lengths where the test fails ([additions.md](additions.md), section 3). Floating point, needs numpy, about 20 seconds. |
 
-The referee's programs and their outputs are in `audit-opus/`. They need numpy, scipy, sympy and mpmath, are started from inside that folder, and are not part of `verify.sh`. With `OMP_NUM_THREADS=1` set, `full_framework.py` takes about half a minute. With many threads it can take far longer.
+The last program was written by the session that checked section 3 of [additions.md](additions.md), and tidied for this page. Its output is in [second-reading/star_motions.log](second-reading/star_motions.log). The referee's programs and their outputs are in `audit-opus/`. They need numpy, scipy, sympy and mpmath, are started from inside that folder, and are not part of `verify.sh`. With `OMP_NUM_THREADS=1` set, `full_framework.py` takes about half a minute. With many threads it can take far longer.

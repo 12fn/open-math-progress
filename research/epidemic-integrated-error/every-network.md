@@ -1,6 +1,6 @@
 # The limit of the integrated error on every network
 
-**Status.** Written by the first AI referee (Anthropic Claude) and checked line by line, and with separate code, by a second AI referee in another session. Not in Lean, and not read by a human. Prior work is in [PRIOR_WORK.md](PRIOR_WORK.md).
+**Status.** Written by the first AI referee (Anthropic Claude) and checked line by line, and with separate code, by a second AI referee in another session. The sentence under Theorem D on the limit $`sK_f^2k/6`$ was added later. Its proof and its status are in [small-seeds.md](small-seeds.md), 5(g). Not in Lean, and not read by a human. Prior work is in [PRIOR_WORK.md](PRIOR_WORK.md).
 
 "The 2020 paper" is Prasse and Van Mieghem, [*J. Math. Biol.* 81 (2020), 1299–1355](https://doi.org/10.1007/s00285-020-01542-6). Its Assumptions 1 to 3 hold throughout, and $`N\ge2`$.
 
@@ -91,7 +91,7 @@ I\ \ge\ k\min\{1/(R_0-1),\ \log(1/c(0))\}\ \to\ \infty .
 
 **(ii)** If $`(R_0-1)(1+\log(1/c(0)))^2\to0`$, then $`\int_0^\infty E^2\,dt\to0`$ if and only if $`|\xi(0)|/|v_\infty|\to0`$.
 
-For unequal cures the condition in (ii) cannot be weakened to boundedness. By the proof of Theorem C, $`E\ge k\epsilon\log(1/c(0))`$ on a time window of length $`2/w`$ when $`\epsilon\log(1/c(0))\le1`$. So the integral of $`E^2`$ is at least a constant times $`\epsilon\log^2(1/c(0))`$.
+For unequal cures the condition in (ii) cannot be weakened to boundedness. By the proof of Theorem C, $`E\ge k\epsilon\log(1/c(0))`$ on a time window of length $`2/w`$ when $`\epsilon\log(1/c(0))\le1`$. So the integral of $`E^2`$ is at least a constant times $`\epsilon\log^2(1/c(0))`$. If $`\epsilon\log^2(1/c(0))\to k`$ with $`0<k<\infty`$, the integral tends to $`sK_f^2k/6`$, see [small-seeds.md](small-seeds.md), 5(g).
 
 **The statistic in Section 6 of the 2020 paper** is a componentwise version of the average in (i). The paper stops averaging at the absolute tolerance $`|v_i-v_{\infty,i}|\le0.01`$, while part (i) uses a relative tolerance. For the range where $`v_\infty`$ is well above 0.01 the two are comparable. With a relative tolerance the averaging time grows like $`1/(R_0-1)`$, so a linear decrease of the average is what one expects when $`I`$ tends to a *positive* constant.
 

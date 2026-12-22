@@ -34,7 +34,7 @@ What we did not find in earlier work is the exact set of stable heights at a fix
 * **The critical height** $`H_*`$ and prestress stability above it are from our [earlier page](../dihedral-star-tensegrity-stability/README.md). Numerical thresholds were published by the authors of the 2010 paper.
 * **Rigidity above it** then follows from general theory. R. Connelly and W. Whiteley, [*Second-Order Rigidity and Prestress Stability for Tensegrity Frameworks*](https://doi.org/10.1137/S0895480192229236), *SIAM Journal on Discrete Mathematics* 9(3) (1996), 453–491, prove that prestress stable structures are second-order rigid (Theorem 4.4.1) and that these are rigid (Theorem 4.3.1).
 * **Loss of rigidity was known to be possible.** R. Connelly, [*Tensegrities and Global Rigidity*](https://doi.org/10.1007/978-0-387-92714-5_21), in *Shaping Space* (2012), p. 277, says that after replacing the ring cables of a prism with four or more points per ring by spokes, the result "may not be super stable or even rigid". No height and no motion is given there.
-* **A general route to motions below $`H_*`$.** X. Li, M. Leonte, C. D. Santangelo and M. Holmes-Cerfon, [arXiv:2503.14807](https://arxiv.org/abs/2503.14807) (2025), Theorem 1, show that a bar framework at a nondegenerate saddle point of one length under the other constraints is flexible, if those constraints are independent. This might also give the motions below $`H_*`$. We did not check its conditions for the stars. It does not cover the height $`H_*`$ itself, where the saddle is degenerate.
+* **A general route to motions below $`H_*`$.** X. Li, M. Leonte, C. D. Santangelo and M. Holmes-Cerfon, [arXiv:2503.14807](https://arxiv.org/abs/2503.14807) (2025), Theorem 1, show that a bar framework at a nondegenerate saddle point of one length under the other constraints is flexible, if those constraints are independent. [additions.md](additions.md), section 3, uses this mechanism for stars with a centre member under force, and checks the conditions there. It needs only one positive and one negative direction, so it also covers heights where the saddle has a further zero direction. The theorem might also give the motions below $`H_*`$ without a centre member. It does not cover $`H_*`$ itself or the ends of the gaps, where the saddle is degenerate.
 
 What we did not find in earlier work is a decision for every indivisible star at every height, and in particular the motion at $`H_*`$ itself.
 
@@ -70,6 +70,7 @@ The determinant behind Theorem A was first found by an AI referee of the earlier
 
 ## Limits of the search
 
+* We made no new literature search for section 3 of [additions.md](additions.md). For that section we read only arXiv:2503.14807, as far as its Theorem 1 and the conditions there.
 * OpenAlex counts 45 works that cite the 2010 paper, but did not give us the list. We used the lists of Semantic Scholar and OpenCitations instead, which are not complete.
 * Several papers were available only as abstracts.
 * Searches were in English, Chinese and Japanese. Theses and reports that are not indexed, or that use other names for these structures, would be missed.

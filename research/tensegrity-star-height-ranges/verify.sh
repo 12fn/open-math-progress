@@ -33,6 +33,6 @@ else
   skipped=1
   echo "SKIPPED checks/null_vectors.py (PRIOR_WORK.md, the test of the 2008 paper): needs numpy and scipy."
 fi
-echo "NOT RUN HERE: checks/small_star_scan.py (numerical, about a minute) and the referee's programs in audit-opus/."
+echo "NOT RUN HERE: checks/small_star_scan.py (numerical, about a minute), second-reading/star_motions.py (numerical, needs numpy) and the referee's programs in audit-opus/."
 echo "There is no Lean step. No result on this page has a Lean proof."
 if [ "$skipped" = 0 ]; then echo "ALL CHECKS PASSED"; else echo "PASSED, with the optional steps above skipped."; fi

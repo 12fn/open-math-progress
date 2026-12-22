@@ -9,6 +9,10 @@ This note is about Theorem 3 of Prasse and Van Mieghem, [*J. Math. Biol.* 81 (20
 | The failure for vanishing seeds (Theorem C in [every-network.md](every-network.md)) | first AI referee | second AI referee, by hand and with separate code |
 | Section 2, short argument, and section 4, repair | second AI referee | derived again line by line, and tested with new code, by the AI agent that prepared this page. Then read line by line by one more AI session |
 | Section 5, consequences (b) to (e) in this form | the AI agent that prepared this page | one more AI session, by hand, which found no error. Consequences (b) to (d) also agree with what the second referee states |
+| Section 5, (f), size of the integral | third AI referee, as a sketch | one more AI session, which completed the proof and tested it with its own code |
+| Section 5, (g), limit of the squared error | third AI referee | one more AI session, which wrote out the proof and tested it with its own code |
+
+The third AI referee is the session on our other machine that the [README](README.md) mentions. It also read the rest of this file by hand, before (f) and (g) were added. The session named in the last two rows is a later one, not the one in the rows above.
 
 Nothing in this file is in Lean, and no human has reviewed it.
 
@@ -143,6 +147,150 @@ By (a), the argument of the tanh is $`\frac14(sK_f+o(1))(R_0-1)\log\frac{1-c_0}{
 *Upper bound.* If $`m\le0`$, then $`d\le d_0`$ and $`\phi\le\tanh(d_0/2)`$. If $`0<m\le4(d_0+1)`$, then by concavity $`\phi\le\tanh\frac{d_0}2+\frac{bm}2\mathrm{sech}^2\frac{d_0}2\le\tanh\frac{d_0}2+2bm\,e^{-d_0}\le\tanh\frac{d_0}2+8b`$. If $`m>4(d_0+1)`$ and $`b\le1/4`$, then $`d\le m/2`$. There $`\partial\phi/\partial d\le2e^{-(m-d)}\le2e^{-m/2}`$, so $`\phi(m,d)\le\phi(m,d_0)+2bm\,e^{-m/2}\le\tanh\frac{d_0}2+2b`$. ∎
 
 **(e) The dividing line.** Let the limiting curing rates be unequal and let $`v(0)=c_0v_\infty`$ with $`c_0\le1/2`$. By (d), $`\sup_tE=O(R_0-1)`$ if and only if $`c_0`$ is bounded below, and $`\sup_tE\to0`$ if and only if $`(R_0-1)\log(1/c_0)\to0`$.
+
+**(f) The size of the integral.** *Sketched by one AI referee, completed and checked by one more AI session; no human review.* There is a constant $`C`$, depending only on the sequence of networks, such that far enough along the sequence, for every admissible seed with $`0<c_0<1`$,
+
+```math
+\left|\ I-\left(\frac1w-\frac1\lambda\right)\log\frac1{c_0}\ \right|\ \le\ C .
+```
+
+The main term is the integral of the difference between the two logistic curves. For unequal limiting curing rates $`1/w-1/\lambda\to K_f>0`$. For equal curing rates $`w=\lambda`$ and the main term is zero.
+
+*Proof.* We use the notation of section 4 and of [every-network.md](every-network.md). In particular $`X=c\,\omega+\zeta`$, $`X=y\,y_1+r`$ and $`a=O(R_0-1)`$, and both $`a/\lambda`$ and $`\lambda/a`$ are bounded. We write $`\varsigma(m)=1/(1+e^{-m})`$ and $`C`$ for constants that may change from line to line.
+
+*Reduction.* From $`1-q_\mu=\frac{(1-c_0)e^{-\mu t}}{c_0+(1-c_0)e^{-\mu t}}`$ we get $`\int_0^\infty(1-q_\mu)\,dt=\frac1\mu\log\frac1{c_0}`$. As $`\lambda\ge w`$, $`q_\lambda\ge q_w`$, and so $`\int(q_\lambda-q_w)\,dt`$ is exactly the main term. Since $`E=|X-q_w\omega|`$ and $`|\omega|=1`$,
+
+```math
+\big|E-(q_\lambda-q_w)\big|\le|X-q_\lambda\omega|\le|\zeta|+|c-q_\lambda| .
+```
+
+By (7) and (10) of [every-network.md](every-network.md), $`\int|\zeta|\,dt\le C`$. It remains to show
+
+```math
+\int_0^\infty|c-q_\lambda|\,dt\le C.\qquad\text{(1)}
+```
+
+*Step 1. The shape.* Let $`\hat y=y/y_\infty`$. Then $`0<\hat y<1`$, because $`0\le X\le\omega`$, $`X\ne0,\omega`$ and $`y_1>0`$. Let $`z=r/y`$, $`z_\infty=r_\infty/y_\infty`$ and $`\Delta=z-z_\infty`$. We claim
+
+```math
+|\Delta|\le C(1-\hat y)\qquad\text{at all times.}\qquad\text{(2)}
+```
+
+As $`\omega-X\ge0`$ and the entries of $`y_1`$ are bounded below, $`|\omega-X|\le C\,y_1^\top(\omega-X)\le C(1-\hat y)`$. If $`\hat y\ge1/2`$, then (2) follows from $`\Delta=(r-r_\infty)/y+r_\infty(1/y-1/y_\infty)`$. If $`\hat y<1/2`$, then $`|z|\le|X|/y\le C`$, so $`|\Delta|\le C\le2C(1-\hat y)`$.
+
+*Step 2. The log-odds of $`\hat y`$.* Put
+
+```math
+\mathcal N(z)=(y_1+z)\circ B(y_1+z),\qquad n(z)=y_1^\top\mathcal N(z),\qquad \Phi(z)=\mathcal N(z)-n(z)\,(y_1+z).
+```
+
+Note that $`\Phi(z)\perp y_1`$. Then $`X\circ BX=y^2\mathcal N(z)`$, and the equation for $`X`$ becomes
+
+```math
+y'=\lambda y-a\,y^2n(z),\qquad z'=(A-\lambda)z-a\,y\,\Phi(z).
+```
+
+The steady state gives $`\lambda=a\,y_\infty n(z_\infty)`$ and $`(A-\lambda)z_\infty=a\,y_\infty\Phi(z_\infty)`$. As $`z`$ stays bounded, $`n`$ and $`\Phi`$ are Lipschitz where we need them. For $`\hat\Lambda=\log\frac{\hat y}{1-\hat y}`$ the first equation gives
+
+```math
+\hat\Lambda'=\lambda-a\,y_\infty\,\big(n(z)-n(z_\infty)\big)\,\frac{\hat y}{1-\hat y}.\qquad\text{(3)}
+```
+
+By (2), $`|\hat\Lambda'|\le Ca`$. Since $`(\log(1-\hat y))'=-\hat y\,\hat\Lambda'`$, we get $`1-\hat y(\tau)\le e^{Ca|t-\tau|}(1-\hat y(t))`$ for all $`t,\tau\ge0`$.
+
+*Step 3. The shape settles.* Subtract the two equations for $`z`$ and $`z_\infty`$:
+
+```math
+\Delta'=(A-\lambda)\Delta-a\,y\,\big(\Phi(z)-\Phi(z_\infty)\big)+a\,y_\infty(1-\hat y)\,\Phi(z_\infty).
+```
+
+On $`y_1^\perp`$ the matrix $`A-\lambda`$ is at most $`-2\gamma`$. So $`|\Delta|'\le-\gamma|\Delta|+Ca(1-\hat y)`$ for small $`a`$. Start from (2) at time 0, and use step 2 to compare $`1-\hat y`$ at different times:
+
+```math
+|\Delta(t)|\le C\,(1-\hat y(t))\,(e^{-\gamma t/2}+a).
+```
+
+*Step 4. Integrate.* Put this in (3). Then $`|\hat\Lambda'-\lambda|\le Ca\,\hat y\,(e^{-\gamma t/2}+a)`$, so
+
+```math
+\left|\hat\Lambda(t)-\hat\Lambda(0)-\lambda t\right|\le Ca+Ca^2\int_0^t\hat y\,d\tau .
+```
+
+*Step 5. From $`\hat y`$ back to $`c`$.* Both $`X`$ and $`\omega-X`$ have nonnegative entries, the entries of $`\omega`$ are bounded below, $`|y_1-\omega|=O(a)`$ and $`y_\infty=1+O(a^2)`$. Hence
+
+```math
+\frac{\hat y}c=\frac{y_1^\top X}{y_\infty\,\omega^\top X}=1+O(a),\qquad
+\frac{1-\hat y}{1-c}=\frac{y_1^\top(\omega-X)}{y_\infty\,\omega^\top(\omega-X)}=1+O(a)
+```
+
+at every time. So $`\hat\Lambda`$ and $`\Lambda=\log\frac c{1-c}`$ differ by $`O(a)`$, also at time 0.
+
+*Step 6. The time integral of $`\hat y`$.* Let $`L=\log\frac{1-c_0}{c_0}=-\Lambda(0)`$, $`m=\lambda t-L`$ and $`m_+=\max(m,0)`$. By the proof of Theorem R, $`\hat y\le Cq_\lambda`$. Moreover
+
+```math
+\int_0^tq_\lambda\,d\tau=\frac1\lambda\log\big(1+c_0(e^{\lambda t}-1)\big)\le\frac1\lambda\log(1+e^m)\le\frac1\lambda(1+m_+).\qquad\text{(4)}
+```
+
+Steps 4 and 5 now give, for all $`t\ge0`$ and all seeds,
+
+```math
+|\Lambda(t)-m|\le Ca(1+m_+).\qquad\text{(5)}
+```
+
+*Step 7. The end.* The log-odds of $`c`$ and $`q_\lambda`$ are $`\Lambda`$ and $`m`$. For small $`a`$ the right-hand side of (5) is at most $`1+|m|/2`$. So every number between $`m`$ and $`\Lambda`$ has absolute value at least $`|m|/2-1`$. With $`\varsigma'(x)\le e^{-|x|}`$ the mean value theorem gives
+
+```math
+|c-q_\lambda|\le Ca(1+|m|)e^{-|m|/2}.\qquad\text{(6)}
+```
+
+As $`dt=dm/\lambda`$ and $`a/\lambda`$ is bounded, (1) follows. ∎
+
+The programs [size_of_integral.py](second-reading/size_of_integral.py) and [log_odds.py](second-reading/log_odds.py) test the statement and estimate (5) in floating point, on five networks.
+
+**(g) The squared error for smaller seeds.** *Written by one AI referee and checked by one more AI session; no human review.* If $`(R_0-1)\log^2(1/c_0)\to k`$ with $`0<k<\infty`$, then for all admissible seeds, on every network,
+
+```math
+\int_0^\infty E^2\,dt\ \longrightarrow\ \frac{s\,K_f^2}6\,k ,
+```
+
+with $`s`$ and $`K_f`$ as in [every-network.md](every-network.md). The limit is positive exactly when the limiting curing rates are unequal.
+
+*Proof.* Let $`\epsilon=R_0-1`$ and $`\ell=\log(1/c_0)`$. As $`\epsilon\ell^2\to k>0`$, we have $`\ell\to\infty`$, $`c_0\to0`$ and $`\epsilon\ell\to0`$. Also $`L=\log\frac{1-c_0}{c_0}=\ell+o(1)`$.
+
+*Step 1. $`E`$ may be replaced by $`q_\lambda-q_w`$, at all times together.* As in (f), $`|E-(q_\lambda-q_w)|\le|X-q_\lambda\omega|`$. So by the triangle inequality in $`L^2(0,\infty)`$ the square roots of $`\int E^2`$ and $`\int(q_\lambda-q_w)^2`$ differ by at most the square root of
+
+```math
+\int_0^\infty|X-q_\lambda\omega|^2dt\ \le\ \sup_t|X-q_\lambda\omega|\cdot\int_0^\infty|X-q_\lambda\omega|\,dt .
+```
+
+The integral on the right is bounded by the proof of (f). The supremum is at most $`|\zeta(0)|+Ca`$ by Theorem R, and $`|\zeta(0)|\le Cc_0`$ by (5) of [every-network.md](every-network.md). So the product tends to 0.
+
+*Step 2. The two logistic curves.* Put $`\nu=(\lambda-w)/\lambda`$ and $`m=\lambda t-L`$. By (a) and $`\lambda/\epsilon\to s`$, $`\nu=\epsilon(sK_f+o(1))`$. So $`\nu L\to0`$. The log-odds of $`q_\lambda`$ and $`q_w`$ are $`m`$ and $`wt-L=m-\nu(m+L)`$. By the mean value theorem
+
+```math
+q_\lambda-q_w=\nu\,(m+L)\,\varsigma'(m^*),\qquad m-\nu(m+L)\le m^*\le m .
+```
+
+Suppose first that $`K_f>0`$. For fixed $`m`$ this difference divided by $`\nu L`$ tends to $`\varsigma'(m)`$. For $`\nu\le1/2`$, $`\nu L\le1`$ and $`L\ge1`$ we have $`|m^*|\ge|m|/2-1`$. So the quotient is at most $`C(1+|m|)e^{-|m|/2}`$ for all $`m\ge-L`$. This bound has an integrable square, so by dominated convergence, with $`dt=dm/\lambda`$,
+
+```math
+\int_0^\infty(q_\lambda-q_w)^2dt=\frac{\nu^2L^2}\lambda\left(\int_{-\infty}^\infty\varsigma'(m)^2dm+o(1)\right),\qquad
+\int_{-\infty}^\infty\varsigma'(m)^2dm=\int_0^1q(1-q)\,dq=\frac16 .
+```
+
+Finally $`\nu^2L^2/\lambda=(s^2K_f^2+o(1))\,\epsilon^2\ell^2/(\epsilon s)\to s\,K_f^2\,k`$.
+
+If $`K_f=0`$, then $`\nu=o(\epsilon)`$. The same bound shows that the integral is at most $`C\nu^2L^2/\lambda\to0`$. ∎
+
+The bound in step 2 also shows where the integral comes from. The times with $`|m|>M`$ contribute at most $`C\int_{|m|>M}(1+|m|)^2e^{-|m|}dm+o(1)`$, which is small for large $`M`$. So only the window in which the epidemic takes off matters.
+
+**The whole range for unequal limiting curing rates and $`c_0\to0`$.** Put $`k=\lim(R_0-1)\log^2(1/c_0)`$. If $`k=0`$ the integral of $`E^2`$ tends to 0, by Theorem D. If $`0<k<\infty`$ it tends to $`sK_f^2k/6`$. If $`k=\infty`$ it tends to infinity: by the proof of Theorem C, $`E`$ is at least a constant times $`\min\{1,(R_0-1)\log(1/c_0)\}`$ on a time window of length $`2/w`$.
+
+**Numbers** from [second-reading/squared_error.py](second-reading/squared_error.py). Path on three nodes, curing rates 1, 1.7, 0.6, parallel seeds with $`(R_0-1)\log^2(1/c_0)=1`$:
+
+| $`R_0-1`$ | 0.01 | 0.001 | 0.0001 | 0.00001 | limit |
+|---|---|---|---|---|---|
+| integral of $`E^2`$ | 0.002565 | 0.002953 | 0.003083 | 0.003125 | 0.003145 |
 
 ## 6. Numbers
 

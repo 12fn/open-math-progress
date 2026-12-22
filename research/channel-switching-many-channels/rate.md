@@ -1,6 +1,6 @@
 # Sharp approach to the infinite-supply value
 
-*Written by an AI agent and read by one AI referee. No human has reviewed it. The parameters are fixed and $`n\to\infty`$. The formula is not an estimate for small $`n`$, see [README.md](README.md#theorem-4-how-fast-more-channels-help).*
+*Written by an AI agent and read by two AI referees from one other vendor. No human has reviewed it. The parameters are fixed and $`n\to\infty`$. The formula is not an estimate for small $`n`$, see [README.md](README.md#theorem-4-how-fast-more-channels-help).*
 
 **Theorem 4.** For fixed $`0<a<1,\ b=1-a,\ 0<c<a^2`$, put
 $`m=n-1,\ r=2b/(1+b)`$, and let $`g_n`$ be the optimal average.
@@ -11,8 +11,10 @@ G(c)-g_n \sim \frac{bc}{a^2}\, r^{n-1},
 ```
 In fact the remainder after the leading term is $`O(\xi^{n-1})`$
 for some $`\xi<r`$ depending on the fixed parameters. The proof
-gives both bounds. At and above the cutoff the difference is zero,
-and at zero fee it is $`b^n`$ by the best-channel bound and scans
+gives both bounds. At the cutoff $`c=a^2`$ both sides equal $`a`$ and
+the difference is zero. Above it staying is optimal and $`g_n=a`$ for
+every $`n`$, and the formula for $`G(c)`$ no longer applies. At zero fee
+the difference is $`b^n`$ by the best-channel bound and scans
 on increasingly fine grids (at each grid time scan until good or
 all channels have been checked, with missed occupation bounded by
 the grid width times the expected total natural jump count).

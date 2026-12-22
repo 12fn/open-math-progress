@@ -1,0 +1,10 @@
+path, curing rates 1, 1.7, 0.6               R_0-1 = 1e-02  largest value 0.138
+path, curing rates 1, 1.7, 0.6               R_0-1 = 1e-03  largest value 0.130
+pair, curing rates 1, 2                      R_0-1 = 1e-02  largest value 0.110
+pair, curing rates 1, 2                      R_0-1 = 1e-03  largest value 0.111
+4-cycle, one self-loop, rates 1, 1, 2, 0.5   R_0-1 = 1e-02  largest value 0.098
+4-cycle, one self-loop, rates 1, 1, 2, 0.5   R_0-1 = 1e-03  largest value 0.097
+random, 5 nodes                              R_0-1 = 1e-02  largest value 0.130
+random, 5 nodes                              R_0-1 = 1e-03  largest value 0.093
+star, 3 leaves, equal curing rates           R_0-1 = 1e-02  largest value 0.073
+star, 3 leaves, equal curing rates           R_0-1 = 1e-03  largest value 0.074

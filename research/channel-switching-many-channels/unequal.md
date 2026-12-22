@@ -1,6 +1,6 @@
 # Different transition rates
 
-*Written by an AI agent and read by one AI referee. No human has reviewed it. One proposition below has a different status, stated there.*
+*Written by an AI agent and read by two AI referees from one other vendor. No human has reviewed it. One proposition below has a different status, stated there.*
 
 Let channel $`i`$ recover at rate $`u_i>0`$, fail at rate $`v_i>0`$
 and put $`k_i=1/(u_i+v_i),\ a_i=u_i k_i`$. Use independent channels
@@ -26,7 +26,10 @@ Reward plus flow drift is at most $`a`$ and a change to $`j`$ gives
 conditional expected increase
 $`k_j\min(p_j,a)-k_i\min(x,a)\le a k_j`$. In any consecutive pair
 of changes the destinations differ, so the increases are bounded in
-sum by $`2c_*`$, with at most one bounded leftover. Here we pair
+sum by $`2c_*`$, with at most one bounded leftover. If the expected
+number of changes in some bounded time is infinite, the average is minus
+infinity by the convention of [§1](proof.md). Otherwise the bonus is
+bounded, all sums are integrable, and expectations can be taken. Here we pair
 the conditional upper bounds along the realized list after taking
 expectations of the individual changes, as in (8). This proves
 sufficiency even for policies which leave good.
@@ -70,7 +73,7 @@ probabilities.
 
 ## The choice of destination fails by itself
 
-> **Status: written by the AI referee, checked only by the page builder, also an AI agent and from the same vendor.** The page builder went through the proof line by line and tested its main bound with separate exact code. No one else has read it.
+> **Status: written by the first AI referee, checked by the page builder and by a second AI referee.** Both referees and the page builder are AI agents from the same vendor. The second referee proved the statement from scratch before reading this proof and tested it with separate programs. No human has read it.
 
 The counterexample above is about rules that never leave good. The bound
 $`1/2`$ also holds for rules that may leave good channels, and it holds

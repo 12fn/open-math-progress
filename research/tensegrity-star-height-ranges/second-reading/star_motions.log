@@ -1,0 +1,71 @@
+Heights with P(K) < 0
+(4,1) g = -0.21, H = 0.455: P(K) = -9.44e-01, stresses 1, first-order motions 8, energies -0.0023 to +4.2912
+   t = 0.02: squared lengths kept to 8.9e-16, another squared distance changes by 0.01327
+   t = 0.01: squared lengths kept to 1.8e-15, another squared distance changes by 0.00659
+   t = 0.005: squared lengths kept to 8.9e-16, another squared distance changes by 0.00328
+(4,1) g = -0.21, H = 0.55: P(K) = -1.73e+01, stresses 1, first-order motions 8, energies -0.0206 to +4.3200
+   t = 0.02: squared lengths kept to 1.8e-15, another squared distance changes by 0.01746
+   t = 0.01: squared lengths kept to 1.8e-15, another squared distance changes by 0.00869
+   t = 0.005: squared lengths kept to 8.9e-16, another squared distance changes by 0.00433
+(4,1) g = -0.21, H = 0.6: P(K) = -2.02e+00, stresses 1, first-order motions 8, energies -0.0017 to +4.3315
+   t = 0.02: squared lengths kept to 8.9e-16, another squared distance changes by 0.01947
+   t = 0.01: squared lengths kept to 8.9e-16, another squared distance changes by 0.00970
+   t = 0.005: squared lengths kept to 4.4e-16, another squared distance changes by 0.00484
+(5,1) g = -0.1, H = 0.35: P(K) = -1.12e+04, stresses 1, first-order motions 10, energies -0.2978 to +5.7412
+   t = 0.02: squared lengths kept to 1.3e-15, another squared distance changes by 0.01356
+   t = 0.01: squared lengths kept to 1.3e-15, another squared distance changes by 0.00679
+   t = 0.005: squared lengths kept to 8.9e-16, another squared distance changes by 0.00340
+(5,1) g = 0.05, H = 0.3: P(K) = -1.32e+06, stresses 1, first-order motions 10, energies -0.4028 to +5.9458
+   t = 0.02: squared lengths kept to 4.4e-16, another squared distance changes by 0.01695
+   t = 0.01: squared lengths kept to 4.4e-16, another squared distance changes by 0.00847
+   t = 0.005: squared lengths kept to 4.4e-16, another squared distance changes by 0.00423
+(7,2) g = 0.05, H = 0.2: P(K) = -7.82e+04, stresses 1, first-order motions 14, energies -0.0946 to +7.8922
+   t = 0.02: squared lengths kept to 8.9e-16, another squared distance changes by 0.01608
+   t = 0.01: squared lengths kept to 8.9e-16, another squared distance changes by 0.00807
+   t = 0.005: squared lengths kept to 4.4e-16, another squared distance changes by 0.00404
+(9,2) g = 0.1, H = 0.3: P(K) = -1.36e+04, stresses 1, first-order motions 18, energies -0.2261 to +9.3333
+   t = 0.02: squared lengths kept to 4.4e-16, another squared distance changes by 0.01861
+   t = 0.01: squared lengths kept to 4.4e-16, another squared distance changes by 0.00928
+   t = 0.005: squared lengths kept to 8.9e-16, another squared distance changes by 0.00464
+(16,3) g = -0.1, H = 0.5: P(K) = -4.07e+04, stresses 1, first-order motions 32, energies -0.3691 to +14.7624
+   t = 0.02: squared lengths kept to 1.3e-15, another squared distance changes by 0.01098
+   t = 0.01: squared lengths kept to 8.9e-16, another squared distance changes by 0.00549
+   t = 0.005: squared lengths kept to 8.9e-16, another squared distance changes by 0.00274
+(28,1) g = 0.734, H = 0.13: P(K) = -7.03e-03, stresses 1, first-order motions 56, energies -0.1286 to +14.2372
+   t = 0.02: squared lengths kept to 4.4e-16, another squared distance changes by 0.01389
+   t = 0.01: squared lengths kept to 6.7e-16, another squared distance changes by 0.00694
+   t = 0.005: squared lengths kept to 6.7e-16, another squared distance changes by 0.00347
+(28,1) g = 0.734, H = 2.5: P(K) = -1.90e+00, stresses 1, first-order motions 56, energies -0.0111 to +4.5612
+   t = 0.02: squared lengths kept to 3.6e-15, another squared distance changes by 0.02068
+   t = 0.01: squared lengths kept to 3.6e-15, another squared distance changes by 0.01034
+   t = 0.005: squared lengths kept to 3.6e-15, another squared distance changes by 0.00517
+Heights with P(K) > 0
+(4,1) g = -0.21, H = 0.44: P(K) = +4.35e+00, stresses 1, first-order motions 8, energies +0.0122 to +4.2856
+   t = 0.02: no shape found, least length error / t^2 = 0.00474
+   t = 0.01: no shape found, least length error / t^2 = 0.00434
+   t = 0.005: no shape found, least length error / t^2 = 0.00434
+(4,1) g = -0.21, H = 0.62: P(K) = +1.17e+01, stresses 1, first-order motions 8, energies +0.0089 to +4.3356
+   t = 0.02: no shape found, least length error / t^2 = 0.00313
+   t = 0.01: no shape found, least length error / t^2 = 0.00334
+   t = 0.005: no shape found, least length error / t^2 = 0.00313
+(5,1) g = -0.1, H = 1.5: P(K) = +3.54e+06, stresses 1, first-order motions 10, energies +0.4253 to +5.7660
+   t = 0.02: no shape found, least length error / t^2 = 0.14535
+   t = 0.01: no shape found, least length error / t^2 = 0.14489
+   t = 0.005: no shape found, least length error / t^2 = 0.14418
+(7,2) g = 0.05, H = 1.2: P(K) = +2.10e+08, stresses 1, first-order motions 14, energies +0.2743 to +7.8840
+   t = 0.02: no shape found, least length error / t^2 = 0.07575
+   t = 0.01: no shape found, least length error / t^2 = 0.07596
+   t = 0.005: no shape found, least length error / t^2 = 0.07589
+(28,1) g = 0.734, H = 0.05: P(K) = +3.04e-02, stresses 1, first-order motions 56, energies +2.0109 to +31.2180
+   t = 0.02: no shape found, least length error / t^2 = 0.03910
+   t = 0.01: no shape found, least length error / t^2 = 0.04000
+   t = 0.005: no shape found, least length error / t^2 = 0.04214
+(28,1) g = 0.734, H = 1.0: P(K) = +2.83e+00, stresses 1, first-order motions 56, energies +0.7153 to +5.1703
+   t = 0.02: no shape found, least length error / t^2 = 0.07548
+   t = 0.01: no shape found, least length error / t^2 = 0.07672
+   t = 0.005: no shape found, least length error / t^2 = 0.07817
+(28,1) g = 0.734, H = 3.2: P(K) = +1.71e+01, stresses 1, first-order motions 56, energies +0.0316 to +4.4476
+   t = 0.02: no shape found, least length error / t^2 = 0.00307
+   t = 0.01: no shape found, least length error / t^2 = 0.00346
+   t = 0.005: no shape found, least length error / t^2 = 0.00329
+312 random stars with 3 to 16 points per ring: one stress, 2n first-order motions, and the least energy has the sign of P(K) every time

@@ -2,7 +2,7 @@
 
 > *This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
 >
-> *`EXTENSION.md` is now [additions.md](../additions.md). A second AI session has checked it since. Passages in square brackets shorten the original.*
+> *`EXTENSION.md` is now sections 1 and 2 of [additions.md](../additions.md). A second AI session has checked them since. Section 3 there was added later and is not covered by this report. Passages in square brackets shorten the original.*
 
 Referee: Claude (Opus), 22 December 2026. AI review, not a human review.
 

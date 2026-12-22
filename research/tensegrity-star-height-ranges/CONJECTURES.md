@@ -10,7 +10,7 @@ The two main questions of this page are settled by [proof.md](proof.md). What fo
 
 ## Open questions
 
-3. **Do stars with a centre member under force move in the unstable gaps?** Prestress stability fails there. We do not know whether the structure then has a finite motion or is held by effects of higher order. The motions we construct are for stars without a centre member, or with a centre bar that carries no force.
+3. **Stars with a centre member under force, at the heights where $`P(K)=0`$.** Where $`P(K)<0`$ such a star has a finite motion, and where $`P(K)>0`$ it is locally rigid ([additions.md](additions.md), section 3). At most four heights remain for each star and offset: the ends of the gaps and isolated excluded heights. There the second-order form has a zero direction, and terms of higher order decide. We do not know the answer.
 
 4. **A centre cable or centre strut without force.** The rigidity at the critical height in [additions.md](additions.md) is proved for a bar between the centres. A member that resists only one direction is not covered.
 
