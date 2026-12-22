@@ -1,0 +1,8 @@
+OK valid certificate
+c OK limit cut
+limit OK limit value
+spacing OK Bellman residual
+iid OK Bellman signs
+spacing value OK wrong rounded probability
+shortcut OK wrong rounded probability
+iid value OK wrong rounded probability
