@@ -2,7 +2,7 @@
 
 The proof has three parts. Sections 1–5 give the sharp upper bound at critical load by comparing the reciprocal of a mean idle count with a square root. Sections 6–9 give the sharp lower bound and locate the sign change in the error. Sections 10–15 treat other loads. The first part is self-contained and suffices for Chan and Wong's conjecture.
 
-This text was written by an AI, read by one AI referee and corrected afterwards. No human has reviewed it. See [README.md](README.md) for the result in plain words.
+This text was written by an AI, read by two AI referees and corrected afterwards. No human has reviewed it. See [README.md](README.md) for the result in plain words.
 
 ## 1. Statement and identification of the model
 
@@ -148,7 +148,7 @@ By (6), $`y_{g+1}(y_{g+1}-y_g)\le 1`$. Thus $`y_{g+1}\le(y_g+\sqrt{y_g^2+4})/2`$
 Y(v)(Y(v)-Y(t))\ge 1.
 ```
 
-Using $`Y(v)=t^2/v`$ and $`Y(v)-Y(t)=2(1+2/(tv))/(v+t)`$, this is equivalent to $`2(t/v)^2\ge1`$, true since $`t^2\ge 2`$. Hence the positive root at $`Y(t)`$ is at most $`Y(v)`$, completing induction.
+Using $`Y(v)=t^2/v`$ and $`Y(v)-Y(t)=2(1+2/(tv))/(v+t)`$, the left side is $`2t(tv+2)/(v^2(v+t))`$. As $`v^2=t^2+2`$, we have $`2t(tv+2)-v^2(v+t)=(t^2-2)(v-t)`$, which is nonnegative since $`t^2\ge2`$. Hence the positive root at $`Y(t)`$ is at most $`Y(v)`$, completing induction.
 
 **Case $`3/10\le h\le1`$.** Put $`f(x)=x+1/x`$, increasing and convex for $`x\ge1`$. By (3) and (5), $`q_g\le f^{\circ(g-1)}(627/500+h)`$. For $`g=2,3`$, subtract $`3h/4`$ from this last bound. The result is convex in $`h`$, so its maximum is bounded using just the two endpoints. The entries below are rational upper bounds obtained by substitution and cross multiplication.
 

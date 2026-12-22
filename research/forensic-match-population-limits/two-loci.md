@@ -2,7 +2,9 @@
 
 > **Added by the AI referee, checked by one further AI session.** Both are Anthropic Claude. No human has reviewed this page. The second session wrote its own programs from the description of the mating model ([checks/two_loci.py](checks/two_loci.py) and [checks/fixed_population.py](checks/fixed_population.py)). They share no code with the referee's programs in [audit-opus/](audit-opus/). Nothing on this page is in Lean.
 
-The [main page](README.md) explains the terms. Conjectures 1 and 2 of Song and Slatkin contain, besides the limits as $`u\uparrow1`$, the claim that the ratios stay below $`2^{L-1}`$ and $`2^{2L-2}`$ for **every** mutation rate. Here is what we can prove of that claim.
+> **Update, 22 December 2026.** Later results now cover every case in part B. The haplotype bound holds for all $`L`$ and $`N`$ ([all-rates.md](all-rates.md)), and the genotype bound at two loci for all $`N`$ ([genotypes-two-loci.md](genotypes-two-loci.md)). This page stays because its proofs are independent of those, and because it has been checked differently.
+
+The [main page](README.md) explains the terms. Conjectures 1 and 2 of Song and Slatkin contain, besides the limits as $`u\uparrow1`$, the claim that the ratios stay below $`2^{L-1}`$ and $`2^{2L-2}`$ for **every** mutation rate. Here is what we proved first.
 
 Write $`D=2N`$ for the number of gametes, $`q=1-u`$, and $`F=P_M/P_U`$ for the match probability under monogamy divided by the one under random mating. It equals the paper's $`R^M/R^U`$, because the one-locus factors cancel.
 
@@ -71,7 +73,7 @@ This is a proof by exact computation: the polynomials have hundreds of coefficie
 
 ## B. Fixed populations, every rate
 
-For more loci, and for genotypes, we have certificates for single population sizes.
+For more loci, and for genotypes, these are certificates for single population sizes. They are now special cases of the results named at the top, and serve as an independent check of them.
 
 **Lemma.** Let $`p=1`$ for haplotypes and $`p=2`$ for genotypes. For either mating pattern X, the function $`g_X(q)=P_X/q^{2pL}`$ does not decrease when $`q`$ grows.
 
@@ -99,6 +101,6 @@ As a control, the program is asked to certify 3.998 instead of 4 for haplotypes 
 
 ## C. What remains
 
-The bounds for all $`N`$ when $`L\ge3`$ (haplotypes) or $`L\ge2`$ (genotypes) are open, see [CONJECTURES.md](CONJECTURES.md).
+The haplotype bound is no longer open. The genotype bound is open for $`L\ge3`$, see [CONJECTURES.md](CONJECTURES.md).
 
-One tempting route is closed. The ratio $`F`$ is not always largest as $`u\uparrow1`$. For haplotypes with $`L=3`$ and $`N=2`$ it is about $`1.1109`$ at $`u=0.5`$, and its limit is $`32/29\approx1.1034`$. So the exact limits on the main page do not bound $`F`$ at other mutation rates.
+One tempting route to it is closed. The ratio $`F`$ is not always largest as $`u\uparrow1`$. For haplotypes with $`L=3`$ and $`N=2`$ it is about $`1.1109`$ at $`u=0.5`$, and its limit is $`32/29\approx1.1034`$. So the exact limits on the main page do not bound $`F`$ at other mutation rates.

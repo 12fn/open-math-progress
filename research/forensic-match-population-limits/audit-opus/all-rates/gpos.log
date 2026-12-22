@@ -1,0 +1,5 @@
+  denominator D0 4 terms 73756 positive 0 negative 73756
+  bound*den-num D0 4 terms 73421 positive 0 negative 73421
+  => F < 4 for all D >= 4 : True
+  den^2 dF/dc D0 4 terms 291740 positive 0 negative 291740
+  => F strictly increasing in N for D >= 4 : True

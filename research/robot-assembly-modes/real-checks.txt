@@ -1,0 +1,7 @@
+n certified real solutions with distinct s
+3 12 PASS
+4 28 PASS
+5 60 PASS
+6 124 PASS
+7 252 PASS
+8 508 PASS

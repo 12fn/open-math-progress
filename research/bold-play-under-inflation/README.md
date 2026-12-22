@@ -1,6 +1,6 @@
 # Bold play under inflation is not always optimal
 
-> **Checking status (22 December 2026):** both counterexamples are checked in exact arithmetic and in Lean. Lean also checks the open region of failures and the fair-odds case, for any function satisfying the paper's recursion. The exact criterion near w = 1/2 and the results at the two ends of the range are on paper only. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which confirmed the counterexamples with its own program, found one missing step in the proof (now filled in) and asked for credit and wording changes. On our other machine, the first counterexample was recomputed exactly with a separate program and the Lean files were rebuilt. The wider parameter results were not checked there. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** both counterexamples are checked in exact arithmetic and in Lean. Lean also checks the open region of failures and the fair-odds case, for any function satisfying the paper's recursion. The optimality half of the criterion near w = 1/2 and the results at the two ends of the range are on paper only. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which confirmed the counterexamples with its own program, found one missing step in the proof (now filled in) and asked for credit and wording changes. **Re-checked on our other machine by a separate AI session** (also Anthropic Claude): it went through the whole written proof, found no error, confirmed the predicted failure exactly at 345 grid points, and found no failure in numerical tests where none is predicted. **No human expert has reviewed it.**
 
 A gambler wants to reach a target. Each bet pays net odds $r$ and wins with probability $w$. **After each bet, won or lost, the target grows by a factor $1+\alpha$, and only then is success checked: the gambler must reach the grown target.** *Bold play* always stakes everything, or just enough to reach the grown target with a win if that is less. With the fortune $f<1$ measured as a fraction of the current target, that stake is $`\min\{f,(1+\alpha-f)/r\}`$.
 
@@ -33,8 +33,8 @@ Put $\beta=(1+\alpha)/(1+r)$ and $d=(1-r)/r^2$, and let $B(x)$ be the probabilit
 ```math
 \beta<r\quad\text{and}\quad (1-w)^2 B(d)<w(2w-1).
 ```
-The constant is small, about $7\times10^{-5}$ at $a=1/2$.
-4. **Two ends of the range.** For fixed $\alpha>0$ and $r$ close enough to 1, the criterion covers every $w$ in the range, and there is a single switch from optimal to not optimal. For fixed $`r<1`$, bold play is optimal over the whole range once inflation is close enough to $r$.
+The "if" part holds throughout the conjectured range. Only the "only if" part needs $w$ close to $`\tfrac12`$. The constant is small, about $7\times10^{-5}$ at $a=1/2$.
+4. **Two ends of the range.** For fixed $\alpha>0$ and $r$ close enough to 1, the criterion covers every $w$ in the range, and there is a single switch from optimal to not optimal. For fixed $`r<1`$, bold play is optimal over the whole range once inflation is close enough to $r$. For fixed $\alpha$, the share of the $w$-range on which bold play is optimal tends to 0 as $r$ tends to 1, so near even payouts the conjecture fails on almost the whole range of $w$.
 
 The full classification is open. Proofs are in [proof.md](proof.md), open questions in [CONJECTURES.md](CONJECTURES.md).
 
@@ -50,8 +50,8 @@ We found no earlier counterexample or claim for the case settled here, but citat
 ## What is checked
 
 - `check.py` verifies both counterexamples in exact arithmetic, and `mutate.py` confirms that altered numbers are rejected. Both need only Python 3.
-- Lean 4 (4.33.1 with Mathlib) checks both counterexamples. It also proves that any function bounded by one, equal to one at the goal and satisfying the paper's bold recurrence admits a strictly better legal first bet throughout the open set and at fair odds. That the bold success probability is such a function is a paper argument. See [lean/faithfulness.md](lean/faithfulness.md).
-- The exact criterion, the results at the two ends of the range and the asymptotics have written proofs only.
+- Lean 4 (4.33.1 with Mathlib) checks both counterexamples, with the success probability defined as the limit of the finite-horizon recursion. That this limit is the probability of ever reaching the target is a standard argument given in words. It also proves that any function bounded by one, equal to one at the goal and satisfying the paper's bold recurrence admits a strictly better legal first bet throughout the open set and at fair odds. That the bold success probability is such a function is a paper argument. See [lean/faithfulness.md](lean/faithfulness.md).
+- Lean also proves the failure half of the criterion in item 3, for all parameters in the conjectured range. The optimality half, the results at the two ends of the range and the asymptotics have written proofs only.
 
 ```sh
 python3 check.py

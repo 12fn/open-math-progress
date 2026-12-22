@@ -1,14 +1,14 @@
 # Four refinements
 
-> **Status: weaker than the main proof.** These four statements and their proofs were written by the AI referee (Anthropic Claude), who had just checked [proof.md](proof.md). One more AI session, the one that built this page (also Claude), rechecked every step by hand and compared the statements with its own program, [refinements.py](checks/refinements.py). It added the argument for two groups in C and a missing step in D. Nobody else has read this file. No human has reviewed it, and no separate search for prior work was made for it.
+> **Status.** These four statements and their proofs were written by the AI referee (Anthropic Claude), who had just checked [proof.md](proof.md). One more AI session, the one that built this page (also Claude), rechecked every step by hand and compared the statements with its own program, [refinements.py](checks/refinements.py). It added the argument for two groups in C and a missing step in D. A second AI referee (also Claude, in a separate session on our other machine) then rederived all four and asked only for two changes of wording, which are applied. No human has reviewed it, and no separate search for prior work was made for it.
 
 Notation is that of [proof.md](proof.md). There are $`G`$ groups of $`N`$ servers, and $`R_{N,G}`$ is the true blocking probability divided by the IESA estimate. Put $`h=N^{-1/2}`$, $`c=\sqrt{\pi/2}`$, $`K=2/\sqrt\pi`$, $`a=1-1/N`$ and $`H_n=1+\tfrac12+\cdots+\tfrac1n`$. The load per server is $`\rho`$, and $`\rho=1`$ is critical load.
 
 In words:
 
 * **A.** How fast the ratio approaches its limit $`K`$ as groups are added.
-* **B.** For a large fixed total number of servers, groups of one server are the worst case.
-* **C.** Under heavy overload the estimate is slightly too low with three or more groups, and slightly too high with two.
+* **B.** At critical load, for a large fixed total number of servers, groups of one server are the worst case: the ratio is largest there.
+* **C.** Under heavy overload the estimate is slightly too low with three or more groups, and slightly too high with two groups of at least two servers. With two groups of one server it is exact at every load.
 * **D.** With large groups, where the load lies at which the behaviour below capacity changes.
 
 ## A. The second term at critical load

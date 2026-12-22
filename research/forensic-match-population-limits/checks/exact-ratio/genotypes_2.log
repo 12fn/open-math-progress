@@ -1,0 +1,39 @@
+M class of 1 solved 0 s 1 3
+M class of 1 solved 0 s 1 3
+M class of 1 solved 0 s 3 10
+M class of 1 solved 0 s 14 32
+M class of 3 solved 0 s 25 40
+M class of 3 solved 0 s 25 40
+M class of 3 solved 0 s 25 40
+M class of 5 solved 0 s 257 350
+M class of 5 solved 0 s 257 350
+M class of 4 solved 1 s 1044 1263
+M class of 4 solved 1 s 1044 1263
+M class of 10 solved 1 s 887 1077
+M class of 9 solved 4 s 3570 4027
+M class of 9 solved 16 s 10915 11611
+U class of 1 solved 16 s 1 3
+U class of 1 solved 16 s 1 3
+U class of 1 solved 16 s 3 10
+U class of 1 solved 16 s 14 32
+U class of 3 solved 16 s 29 40
+U class of 3 solved 16 s 29 40
+U class of 3 solved 16 s 29 40
+U class of 5 solved 16 s 271 350
+U class of 5 solved 16 s 271 350
+U class of 4 solved 16 s 1072 1266
+U class of 4 solved 16 s 1072 1266
+U class of 10 solved 17 s 948 1077
+U class of 9 solved 20 s 3688 4028
+U class of 9 solved 31 s 11206 11611
+F has 42648 and 43223 terms, degrees in (q,D) (349, 210) (349, 210)
+symbolic F equals separate exact solutions at 18 points 122 s
+variable q
+L=2 p=2 denominator: terms 73756, positive 0, negative 73756, free of x 350  (122 s)
+L=2 p=2 numerator: terms 73756, positive 0, negative 73756, free of x 350  (123 s)
+L=2 p=2 4*den-num: terms 73421, positive 0, negative 73421, free of x 350  (123 s)
+F -> bound as D grows: leading coefficients agree
+Wronskian terms 170835
+L=2 p=2 (dF/dD) den^2: terms 291740, positive 291740, negative 0, free of x 697  (126 s)
+limit as u tends to 1 agrees with the main page for 60 values of D
+PASS: F < 4 and F increases with N, for every 0<u<1 and N >= 2

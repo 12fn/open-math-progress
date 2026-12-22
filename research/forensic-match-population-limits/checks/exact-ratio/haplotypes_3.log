@@ -1,0 +1,17 @@
+M class of 1 solved 0 s 1 3
+M class of 3 solved 0 s 25 40
+M class of 8 solved 0 s 517 609
+U class of 1 solved 0 s 1 3
+U class of 3 solved 0 s 29 40
+U class of 8 solved 0 s 562 609
+F has 2104 and 2193 terms, degrees in (q,D) (116, 58) (116, 58)
+symbolic F equals separate exact solutions at 18 points 2 s
+variable q^2
+L=3 p=1 denominator: terms 3469, positive 3469, negative 0, free of x 59  (2 s)
+L=3 p=1 numerator: terms 3469, positive 3469, negative 0, free of x 59  (2 s)
+L=3 p=1 4*den-num: terms 3415, positive 3415, negative 0, free of x 59  (2 s)
+F -> bound as D grows: leading coefficients agree
+Wronskian terms 8324
+L=3 p=1 (dF/dD) den^2: terms 13203, positive 13203, negative 0, free of x 115  (2 s)
+limit as u tends to 1 agrees with the main page for 60 values of D
+PASS: F < 4 and F increases with N, for every 0<u<1 and N >= 1

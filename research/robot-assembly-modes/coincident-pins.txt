@@ -1,0 +1,4 @@
+n = 3: 5 patterns agree, 1 with the full count 12, 1 with all assemblies told apart by s
+n = 4: 15 patterns agree, 5 with the full count 28, 6 with all assemblies told apart by s
+n = 5: 52 patterns agree, 6 with the full count 60, 29 with all assemblies told apart by s
+PASS 72 patterns

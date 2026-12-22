@@ -1,0 +1,14 @@
+characteristic 65537
+n = 3
+  x degree 14 zero order 2 torus 12 s degree 12 both squarefree endpoint gcd tests 4
+  catalogue rank 4 delete [1] to [4, 5] count 24 base 2
+n = 4
+  x degree 30 zero order 2 torus 28 s degree 28 both squarefree endpoint gcd tests 6
+  catalogue rank 380 delete [5, 6] to [7, 8] count 112 base 4
+n = 5
+  x degree 62 zero order 2 torus 60 s degree 60 both squarefree endpoint gcd tests 8
+  catalogue rank 100585 delete [6, 7, 8] to [9, 10] count 480 base 8
+n = 6
+  x degree 126 zero order 2 torus 124 s degree 124 both squarefree endpoint gcd tests 10
+  catalogue rank 10055787 delete [7, 8, 11, 9] to [10, 12] count 1984 base 16
+PASS

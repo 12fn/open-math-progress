@@ -1,0 +1,6 @@
+rows 34 nonzero entries 728 max degree 7
+weights 120 [('0', '1/16', 34), ('1/16', '1/8', 34), ('1/6', '1/6', 32), ('1/4', '1/4', 20)]
+caps hold; row sets complete
+direct rational check N=2..400 and 10^3..10^12: min relative slack (2.3287715184213806e-17, 1000000000000, ((0, 1), (2, 3)))
+Sturm: strict on all of [0,1/16] after dividing by the power of c; 34 rows
+Sturm: strict on all of [1/16,1/8] after dividing by the power of c; 34 rows

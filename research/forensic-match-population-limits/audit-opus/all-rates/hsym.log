@@ -1,0 +1,33 @@
+L 2 F degrees (r,c) (11, 12) (11, 12) 94 102
+  denominator D0 2 terms 152 positive 152 negative 0
+  bound*den-num D0 2 terms 143 positive 143 negative 0
+  => F < 2 for all D >= 2 : True
+  den^2 dF/dc D0 2 terms 480 positive 0 negative 480
+  => F strictly increasing in N for D >= 2 : True
+  denominator D0 4 terms 152 positive 152 negative 0
+  bound*den-num D0 4 terms 143 positive 143 negative 0
+  => F < 2 for all D >= 4 : True
+  den^2 dF/dc D0 4 terms 480 positive 0 negative 480
+  => F strictly increasing in N for D >= 4 : True
+L 3 F degrees (r,c) (58, 58) (58, 58) 2104 2193
+  denominator D0 2 terms 3469 positive 3469 negative 0
+  bound*den-num D0 2 terms 3415 positive 3415 negative 0
+  => F < 4 for all D >= 2 : True
+  den^2 dF/dc D0 2 terms 13203 positive 0 negative 13203
+  => F strictly increasing in N for D >= 2 : True
+  denominator D0 4 terms 3469 positive 3469 negative 0
+  bound*den-num D0 4 terms 3415 positive 3415 negative 0
+  => F < 4 for all D >= 4 : True
+  den^2 dF/dc D0 4 terms 13203 positive 0 negative 13203
+  => F strictly increasing in N for D >= 4 : True
+L 4 F degrees (r,c) (241, 228) (241, 228) 33337 33766
+  denominator D0 2 terms 55394 positive 0 negative 55394
+  bound*den-num D0 2 terms 55159 positive 0 negative 55159
+  => F < 8 for all D >= 2 : True
+  den^2 dF/dc D0 2 terms 218798 positive 0 negative 218798
+  => F strictly increasing in N for D >= 2 : True
+  denominator D0 4 terms 55394 positive 0 negative 55394
+  bound*den-num D0 4 terms 55159 positive 0 negative 55159
+  => F < 8 for all D >= 4 : True
+  den^2 dF/dc D0 4 terms 218798 positive 0 negative 218798
+  => F strictly increasing in N for D >= 4 : True

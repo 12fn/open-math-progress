@@ -13,6 +13,24 @@ Y. S. Song and M. Slatkin, [*A graphical approach to multi-locus match probabili
 * The inclusion–exclusion for genotypes at two loci (§5.2). Fig. 17 shows the genotype ratio approaching 4.
 * An expansion in powers of $`1/N`$, used to shorten numerical calculations (§5.3).
 * The two conjectures (§5.6), with the remark that they are independent of $`N`$, that the approach is faster for larger $`N`$, and that a simple combinatorial explanation may exist.
+* The equality of the one-locus match probabilities under both mating patterns (opening of §5). So for $`L=1`$ every ratio on this page is exactly 1, and that is the authors' result.
+* The statement that monogamy does not lower the two-locus haplotype match probability (§5.1). For $`N=1`$ this fails in the exact model, see [two-loci.md](two-loci.md). The paper assumes that $`N`$ is large.
+* Numerical tests of the bounds at $`N=10\,000`$: Table 4 for haplotypes and Table 5 for genotypes. For example, it prints 1.995 and 3.992 for haplotypes at two and three loci with $`u=0.1`$.
+
+## What was known about the bounds at every mutation rate
+
+The two inequalities are conjectures of Song and Slatkin, in non-strict form. We found no earlier proof or counterexample, for any range of mutation rates, and no earlier statement that the ratio grows with $`N`$ at a fixed rate. The earlier evidence is numerical: the tables of the 2007 paper, and [slide 33](https://archive.dimacs.rutgers.edu/Workshops/HumanPopulation/Slides/Song.pdf#page=89) of Song's 2009 talk, which goes up to nine loci. Fig. 17 of the paper plots the genotype ratio at two loci for $`N=10\,000`$ and $`100\,000`$.
+
+That the loci are independent once the pedigree is known is a standard observation. See J. Wakeley's [lecture at CIRM in 2024](https://www.cirm-math.fr/RepOrga/3000/Slides/2024-05-21_Wakeley.pdf#page=15), p. 15, and [arXiv:2505.15481](https://arxiv.org/abs/2505.15481).
+
+## What was known at fixed 4Nu
+
+Write $`\theta=4Nu`$. The haplotype limit can be put together from earlier work. The combination is our inference, and we did not find it written down.
+
+* **Random mating.** [Slide 27](https://archive.dimacs.rutgers.edu/Workshops/HumanPopulation/Slides/Song.pdf#page=73) of Song's 2009 talk states the limit $`(1+\theta)^{-L}`$ for the haplotype match probability in the Wright–Fisher and Moran models. Bhaskar and Song (2009), [§8.2](https://pmc.ncbi.nlm.nih.gov/articles/PMC2687981/#SEC8.2), derive the limits for one locus and check several loci numerically. Their paper leaves out monogamy ([§9](https://pmc.ncbi.nlm.nih.gov/articles/PMC2687981/#SEC9)).
+* **Monogamy.** [Slide 31](https://archive.dimacs.rutgers.edu/Workshops/HumanPopulation/Slides/Song.pdf#page=86) identifies perfect monogamy with a model of diploids that have two parents each. For that kind of model D. Diamantidis, W.-T. Fan, M. Birkner and J. Wakeley, [*Bursts of coalescence within population pedigrees whenever big families occur*](https://doi.org/10.1093/genetics/iyae030), *Genetics* 227 (2024), iyae030, Theorem 1 with Remarks 2 and A1, give the limit law of the coalescence time of two gene copies given the pedigree. Their paper has no mutation. Adding it gives $`(1+\theta)^{-L}`$ again, so the haplotype ratio tends to 1.
+* **The rate.** For fixed $`L`$ the ratio is a rational function of $`N`$, so once the limit is known an error $`O(1/N)`$ is implicit. Both papers of Song also shorten their equations by powers of $`1/N`$ (§5.3 in 2007, [§7.3](https://pmc.ncbi.nlm.nih.gov/articles/PMC2687981/#SEC7.3) in 2009), without a bound on the error of the ratio at this scale.
+* **What we did not find** is the rate stated for $`L\ge2`$, or any version for genotypes. A genotype match involves four gametes, and the results above concern two.
 
 ## Related work
 
@@ -32,6 +50,8 @@ These works cite the 2007 paper as background or for related questions. We found
 
 An earlier AI literature search for this project had already found the two numerical counterexamples at $`N=10\,000`$, the method of counting equality patterns, the two-locus haplotype formula and a sketch of how to remove mutation. The AI agent received these with the problem statement. It proved the reduction, checked the counts independently, derived the genotype formula, and proved the general comparisons and limits. The 2009 talk was found by the AI referee and by a separate AI check of earlier work. The referee also added the results in [two-loci.md](two-loci.md).
 
+The results at every mutation rate and at fixed $`4Nu`$ ([all-rates.md](all-rates.md), [fixed-theta.md](fixed-theta.md)) came from a later run of the AI agent, which started from this page. Its referee, another AI agent, then found the extension in [genotypes-two-loci.md](genotypes-two-loci.md).
+
 ## The search and its gaps
 
 Two AI searches were made on 22 December 2026. They used the title, the DOI, the authors and terms such as monogamy, haplotypic match, genotypic match, unlinked loci, Wright–Fisher, erratum and counterexample. They covered
@@ -41,4 +61,6 @@ Two AI searches were made on 22 December 2026. They used the title, the DOI, the
 * Zenodo, DataCite, arXiv, MathOverflow, OEIS and Crossref, which lists no correction to the paper;
 * public repositories and trackers of AI-generated mathematics, including Left to Solve and Is It Solved.
 
-Gaps: some queries timed out or were refused by rate limits, among them the OpenAlex list of citing works and GitHub's global search. The citing works were not all read in full. Whether the statements about growth in $`N`$ and $`L`$ in Sections 7 and 8 of the proof, or the results in [two-loci.md](two-loci.md), were known before was not examined separately.
+Gaps: some queries timed out or were refused by rate limits, among them the OpenAlex list of citing works and GitHub's global search. The citing works were not all read in full. Whether the statements about growth of the limits in $`N`$ and $`L`$ in Sections 7 and 8 of the proof were known before was not examined separately.
+
+Two more AI searches were made on the same day, one for the new part and one for the extension. They repeated the search of the citing works, public repositories, deposits and trackers with new terms, and found no earlier proof, counterexample or claim for the inequalities or for the growth with $`N`$. They had gaps as well. The OpenAlex list of citing works was again refused, and the eight works were recovered from other indexes. GitHub's global code search, MathDB and parts of MathOverflow could not be searched directly. New or unindexed work can be missed.

@@ -1,0 +1,8 @@
+characteristic 65521
+n 3 omega 16673 order 4 torus length 8 distinct z1 8 distinct s 8
+n 4 omega 24297 order 5 torus length 22 distinct z1 12 distinct s 12
+n 5 omega 21009 order 6 torus length 52 distinct z1 52 distinct s 52
+n 6 omega 16674 order 7 torus length 114 distinct z1 114 distinct s 114
+n 7 omega 5862 order 8 torus length 240 distinct z1 240 distinct s 240
+n 8 omega 7669 order 9 torus length 494 distinct z1 494 distinct s 494
+PASS

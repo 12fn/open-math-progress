@@ -1,0 +1,3 @@
+literal enumeration agrees on 75 transition rows
+symbolic F = direct rational solve at 18 points, incl. N=2,3 with only the states on <= 2N gametes
+shift identity checked; sign of all 73421 coefficients: {False} ; terms free of x: 350

@@ -16,7 +16,8 @@ Measure fortune and stake in units of the current target. After a stake \(0\le s
 \[
  x=(f+rs)/(1+\alpha),\qquad y=(f-s)/(1+\alpha)
 \]
-with probabilities \(w,q\). Success means reaching at least one at any finite time, including time zero. The goal is absorbing, as is ruin. Bold stakes
+with probabilities \(w,q\). If success is instead checked before the target grows, multiplying fortunes and stakes by \(1+\alpha\) turns that game into this one, for starting fortunes below \(1/(1+\alpha)\). All failures below therefore occur in that version too.
+Success means reaching at least one at any finite time, including time zero. The goal is absorbing, as is ruin. Bold stakes
 \(s_B(f)=\min(f,(1+\alpha-f)/r)\) below one, zero at and above one.
 Write \(B(f)\) for its eventual success probability. Global optimality means optimality for **every** initial fortune. Failure will always be witnessed by changing just the first bet at some fortune.
 
@@ -190,7 +191,7 @@ Also require either \(w M\le q\) or both \(r\le b^k\) and \(w^{k+1}\le q\).
 
 Indeed \(B(z)\le M\) for \(z<1\) by (1), since \(B(t)\le B(b^k)=w^k\). In the first alternative, (9) still follows since the crossing case uses \(B(rz/b)\le M\). In the second, \(B(rz)\le w^k B(z)\) and \(C=0\). In the addition case \(x,y<b\le x+y<1\), the smaller of \(X,Y\) is below \(1/(2b)\), so \(B(X)+B(Y)\le1\) and the defect is nonpositive. Thus the same contraction proves \(A=0\) without using \(D\). In (5) one has \(B(u)+B(v)\le w^k+M\le1\), so the second line is also nonpositive. The argument for \(E\) now applies.
 
-For part 3, put \(p=1/(1+r)\) and take \(k\) so large that \(2p^k\le1-p\). For \(b\) close enough to one we have \(b^k\ge\max(r,t,1/(2b))\) and \(b>r\), since \(t\to0\). Then (10) and its second alternative hold uniformly for \(w\le p\) in our range.
+For part 3, put \(p=1/(1+r)\) and take \(k\) so large that \(2p^k\le1-p\). For \(b\) close enough to one we have \(b^k\ge\max(r,t,1/(2b))\) and \(b>r\), since \(t\to0\). Then (10) and its second alternative hold uniformly for \(w\le p\) in our range. In this alternative \(C=0\) was obtained without (7), so bold is optimal with no condition on \(B(d)\).
 
 **Uniform neighborhood of one half.** Choose an integer \(N\ge1\) with \((1-a/5)^N<a\) and take
 \[
