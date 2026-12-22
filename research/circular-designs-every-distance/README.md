@@ -68,7 +68,7 @@ The source is Aldred, Bailey, McKay and Wanless, [*Circular designs balanced for
 * These are existence theorems. The circles have $`n(n-1)`$ plots, which is about $`2.9\cdot10^{12}`$ for $`n=1\,700\,000`$. They are not designs that anyone would plant. For practical sizes see orders 17 to 33 on the [earlier page](../three-distance-circular-designs/README.md).
 * We say nothing about statistical optimality at three or more distances. The source paper discusses optimality for its own designs.
 * The version with many circles instead of one is **not new**. It follows from work of Lamken and Wilson, of Hartmann, and of an earlier Zhang. We claim only the single circle. See [prior work](PRIOR_WORK.md).
-* One paper that cites the source, by [Xiande Zhang](https://doi.org/10.1002/jcd.21711) (2020), has a section on "k-difference sequences" that we could not read. So we cannot exclude an overlap.
+* One paper that cites the source, by [Xiande Zhang](https://doi.org/10.1002/jcd.21711) (2020), has a section on "k-difference sequences" that we could not read. It is the closest work we have not checked, so we cannot exclude an overlap.
 
 ## Credit
 

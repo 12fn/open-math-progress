@@ -16,7 +16,7 @@ Precisely, for each order n stated above, there is a **single** cyclic word s of
 
 ## How the proof works
 
-* **Short witnesses.** A row of n−1 residues, with one special symbol prepended, is developed by translation as in the authors’ Proposition 1. The complete circles pass separate pair counts at all three distances. Order 17 reproduces the paper. The rows for 18–33 were found by computer search. Order 18 can also be read off public tables made for another purpose (see below). We found no earlier example for 19–33.
+* **Short witnesses.** A row of n−1 residues, with one special symbol prepended, is developed by translation as in Proposition 1 of Aldred, Bailey, McKay and Wanless. The complete circles pass separate pair counts at all three distances. Order 17 reproduces the paper. The rows for 18–33 were found by computer search. Order 18 can also be read off public tables made for another purpose (see below). We found no earlier example for 19–33.
 * **Multiplication.** At 27 there is also a circle that includes each self-pair once at each lag. The two circles have matching stretches of 15 letters after relabelling. This lets us join copies at four cuts. Added coordinates distinguish the copies, and the return permutation runs through all states in a single cycle. The proof gives both kinds of circle again, with a new common stretch, at multipliers 9b and 27b for every positive b coprime to 6. Iteration gives the stated progression.
 
 The full argument and exact finite tests are in **proof.md**. The input data are **rows.txt**, **strong.txt**, **nine.txt** and **join.txt**. The last two files are permutation tables. No search program is needed to establish the result.
