@@ -1,0 +1,26 @@
+q,L,U,A,B [(1, 1, 1, 1, 1), (2, 1, 2, 1, 2), (3, 2, 3, 2, 3), (4, 2, 4, 3, 4), (5, 3, 7, 3, 7), (6, 4, 8, 5, 8), (7, 6, 11, 6, 10), (8, 7, 12, 7, 12), (9, 9, 16, 9, 15), (10, 10, 18, 10, 18)]
+table words differing proof.md vs cert/odd: {(0, 0, 6, 0, 2)} {(0, 0, 6, 8, 5)}
+odd table AS PRINTED in proof.md words 10 dup [(6, 2), (6, 0)] one-way [(8, 0), (0, 2), (8, 6), (5, 6), (5, 0), (5, 8)] loops 10 edges 39 d 1 deg [7, 6, 9, 8, 8, 8, 8, 8, 8, 8]
+PRINTED ok? False
+odd table in cert/odd words 10 dup [] one-way [] loops 10 edges 38 d 2 deg [6, 6, 8, 8, 8, 8, 8, 8, 8, 8]
+CERT ok? True
+even words 10 dup [] one-way [] loops 10 edges 40 d 5.0 deg [3, 9, 4, 0, 3, 9, 4, 0, 3, 9, 4, 0, 3, 9, 4, 0, 3, 9, 4, 0]
+even d=5 ok? True
+odd zero pairs=3 words 3 dup [] one-way [] loops 6 edges 9 d 0 deg [4, 2, 4, 2, 4, 2]
+odd zero pairs=4 words 4 dup [] one-way [] loops 8 edges 12 d 0 deg [4, 2, 4, 2, 4, 2, 4, 2]
+odd zero pairs=5 words 5 dup [] one-way [] loops 10 edges 15 d 0 deg [4, 2, 4, 2, 4, 2, 4, 2, 4, 2]
+odd zero pairs=6 words 6 dup [] one-way [] loops 12 edges 18 d 0 deg [4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2]
+odd zero pairs=7 words 7 dup [] one-way [] loops 14 edges 21 d 0 deg [4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2]
+odd zero pairs=8 words 8 dup [] one-way [] loops 16 edges 24 d 0 deg [4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2]
+even zero r=17 words 34 dup [] one-way [] loops 34 edges 153 d 0.0 deg [3, 15]
+even zero r=18 words 36 dup [] one-way [] loops 36 edges 162 d 0.0 deg [3, 15]
+even zero r=19 words 38 dup [] one-way [] loops 38 edges 171 d 0.0 deg [3, 15]
+even zero r=23 words 46 dup [] one-way [] loops 46 edges 207 d 0.0 deg [3, 15]
+even zero r=40 words 80 dup [] one-way [] loops 80 edges 360 d 0.0 deg [3, 15]
+glued words 520 dup [] one-way [] loops 520 edges 2330 d 10.0 deg [3, 9, 15, 19]
+all loops True all odd True q 520
+K11 True
+group design 7 True
+group design 9 True
+gadget 71 {11} max edge mult 1 deg v 10 {20}
+seams meet for every q in 10..5999 above 78 (last failure)

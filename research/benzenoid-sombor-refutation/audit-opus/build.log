@@ -1,0 +1,12 @@
+so: levels built 12146, bad 0, last bad h 0 (h 2..12000 step 1)
+  h=7905 s=308 ni=15503 b=0 ok=1
+  h=7905 s=309 ni=15502 b=22 ok=1
+  h=10981 s=363 ni=21600 b=0 ok=1
+  h=10981 s=364 ni=21599 b=24 ok=1
+so: levels built 995, bad 0, last bad h 0 (h 12001..213333 step 501)
+rho: levels built 854, bad 0, last bad h 0 (h 25..6000 step 7)
+rho: levels built 854, bad 0, last bad h 0 (h 25..6000 step 7)
+rho: levels built 1000, bad 0, last bad h 0 (h 25..6000 step 7)
+rho: levels built 2276, bad 0, last bad h 0 (h 25..6000 step 7)
+rho: levels built 4312, bad 0, last bad h 0 (h 25..6000 step 7)
+rho: levels built 2045, bad 0, last bad h 0 (h 25..6000 step 7)

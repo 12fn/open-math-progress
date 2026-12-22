@@ -1,0 +1,16 @@
+n=7 m=8 hamming=True seeds=1792 FULL mean=7/8 min spatial cov=0.115665 marginals identical at all 128 words; min fixed-edge cov over all 448 edges=0.115289
+n=8 m=8 hamming=False seeds=4096 FULL mean=7/8 min spatial cov=0.124717 marginals identical at all 256 words; min fixed-edge cov over all 1024 edges=0.124764
+n=9 m=8 hamming=False seeds=9216 FULL mean=7/8 min spatial cov=0.131794 marginals identical at all 512 words; min fixed-edge cov over all 2304 edges=0.131554
+n=10 m=8 hamming=False seeds=20480 FULL mean=7/8 min spatial cov=0.137355 marginals identical at all 1024 words; min fixed-edge cov over all 5120 edges=0.137383
+n=11 m=8 hamming=False seeds=45056 FULL mean=7/8 min spatial cov=0.141922 marginals identical at all 2048 words; min fixed-edge cov over all 11264 edges=0.141854
+n=12 m=8 hamming=False seeds=12 sample mean=7/8 min spatial cov=0.145744
+n=13 m=8 hamming=False seeds=12 sample mean=7/8 min spatial cov=0.149014
+n=14 m=8 hamming=False seeds=12 sample mean=7/8 min spatial cov=0.151767
+./audit-opus/audit_check.py:30: RuntimeWarning: overflow encountered in scalar multiply
+  f=f.astype(object) if f.max()**2*N.size>2**62 else f.astype(np.int64)
+n=15 m=16 hamming=True seeds=12 sample mean=15/16 min spatial cov=0.201012
+FAIL spatial covariance
+
+real	1m3.633s
+user	0m38.270s
+sys	0m15.964s

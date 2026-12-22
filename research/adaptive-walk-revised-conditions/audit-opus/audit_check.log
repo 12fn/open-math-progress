@@ -1,0 +1,41 @@
+n=7 m=8 hamming=True seeds=1792 FULL mean=7/8 min spatial cov=0.115665 marginals identical at all 128 words; min fixed-edge cov over all 448 edges=0.115289
+n=8 m=8 hamming=False seeds=4096 FULL mean=7/8 min spatial cov=0.124717 marginals identical at all 256 words; min fixed-edge cov over all 1024 edges=0.124764
+n=9 m=8 hamming=False seeds=9216 FULL mean=7/8 min spatial cov=0.131794 marginals identical at all 512 words; min fixed-edge cov over all 2304 edges=0.131554
+n=10 m=8 hamming=False seeds=20480 FULL mean=7/8 min spatial cov=0.137355 marginals identical at all 1024 words; min fixed-edge cov over all 5120 edges=0.137383
+n=11 m=8 hamming=False seeds=45056 FULL mean=7/8 min spatial cov=0.141922 marginals identical at all 2048 words; min fixed-edge cov over all 11264 edges=0.141854
+n=12 m=8 hamming=False seeds=12 sample mean=7/8 min spatial cov=0.145744
+n=13 m=8 hamming=False seeds=12 sample mean=7/8 min spatial cov=0.149014
+n=14 m=8 hamming=False seeds=12 sample mean=7/8 min spatial cov=0.151767
+n=15 m=16 hamming=True seeds=12 sample mean=15/16 min spatial cov=0.201012
+n=16 m=16 hamming=False seeds=12 sample mean=15/16 min spatial cov=0.203112
+n=18 m=16 hamming=False seeds=12 sample mean=15/16 min spatial cov=0.206595
+n=3 raw cov=-1/6 appendix increment ok, m=4
+n=4 raw cov=-1/8 appendix increment ok, m=4
+n=5 raw cov=-1/10 appendix increment ok, m=4
+n=6 raw cov=-1/12 appendix increment ok, m=4
+n=7 raw cov=13/112 appendix increment ok, m=8
+n=8 raw cov=1/8 appendix increment ok, m=8
+n=10 raw cov=11/80 appendix increment ok, m=8
+n=12 raw cov=7/48 appendix increment ok, m=8
+n=15 raw cov=193/960 appendix increment ok, m=16
+n=16 raw cov=13/64 appendix increment ok, m=16
+section 4, n=7: marginals identical, every fixed edge has raw covariance 13/112 exactly
+section 5 lemma: M=2 colours, first 4 digits exactly i.i.d. uniform
+section 5 lemma: M=3 colours, first 3 digits exactly i.i.d. uniform
+section 5 lemma: M=4 colours, first 2 digits exactly i.i.d. uniform
+section 5 q=2 n=3 M=4 columns=3 mean=3/4; within-landscape covs [-0.0026, -0.0037, -0.0242, -0.0234, -0.0267]
+section 5 q=2 n=7 M=8 columns=7 mean=7/8; within-landscape covs [-0.0059, -0.0096, -0.0117, -0.0124, -0.0072]
+section 5 q=2 n=10 M=8 columns=7 mean=7/8; within-landscape covs [-0.0122, -0.0133, -0.021, -0.0152, -0.012]
+section 5 q=3 n=2 M=3 columns=2 mean=2/3; within-landscape covs [-0.0224, -0.0774, -0.0494, -0.0577, -0.0062]
+section 5 q=3 n=5 M=3 columns=2 mean=2/3; within-landscape covs [-0.0538, -0.0003, -0.003, -0.0543, -0.0202]
+section 5 q=3 n=8 M=9 columns=8 mean=8/9; within-landscape covs [-0.0112, -0.0097, -0.0078, -0.0143, -0.0073]
+section 5 q=3 n=9 M=9 columns=8 mean=8/9; within-landscape covs [-0.0033, -0.0116, -0.0044, -0.0068, -0.0043]
+section 5 q=4 n=3 M=4 columns=2 mean=3/4; within-landscape covs [-0.0241, -0.0082, -0.0132, -0.0401, -0.003]
+section 5 q=4 n=6 M=4 columns=2 mean=3/4; within-landscape covs [-0.0031, -0.0065, -0.0296, -0.0195, -0.0028]
+section 5 q=6 n=5 M=6 columns=2 mean=5/6; within-landscape covs [-0.0175, -0.0131, -0.0047, -0.0187, -0.0118]
+section 5 q=6 n=6 M=6 columns=2 mean=5/6; within-landscape covs [-0.0239, -0.008, -0.0068, -0.0117, -0.0118]
+ALL AUDIT CHECKS PASSED
+
+real	1m12.841s
+user	0m38.318s
+sys	0m26.795s

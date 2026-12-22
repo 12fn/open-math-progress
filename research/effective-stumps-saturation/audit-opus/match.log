@@ -1,0 +1,9 @@
+m=2 p=1 tests=2 infeasible=0 mismatches=0 matching-size histogram: 0:2
+m=3 p=1 tests=8 infeasible=2 mismatches=0 matching-size histogram: 0:4 1:2
+m=4 p=1 tests=36 infeasible=14 mismatches=0 matching-size histogram: 0:16 1:6
+m=4 p=2 tests=94 infeasible=50 mismatches=0 matching-size histogram: 0:10 1:24 2:10
+m=5 p=1 tests=332 infeasible=154 mismatches=0 matching-size histogram: 0:126 1:38 2:12 3:2
+m=5 p=2 tests=3214 infeasible=2153 mismatches=0 matching-size histogram: 0:83 1:315 2:348 3:192 4:94 5:27 6:2
+m=6 p=1 tests=11546 infeasible=3870 mismatches=0 matching-size histogram: 0:6467 1:966 2:192 3:51
+m=6 p=2 tests=11826 infeasible=5125 mismatches=0 matching-size histogram: 0:1425 1:2293 2:2143 3:681 4:142 5:17
+m=6 p=3 tests=11628 infeasible=5285 mismatches=0 matching-size histogram: 0:1071 1:1827 2:1853 3:1138 4:414 5:40

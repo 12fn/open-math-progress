@@ -1,0 +1,14 @@
+m=2 p=1 generators=1 states=2  best size by d: 1
+Q_T(2,d): 1
+m=3 p=1 generators=2 states=3  best size by d: 2
+Q_T(3,d): 2
+m=4 p=1 generators=4 states=9  best size by d: 2 2 3
+m=4 p=2 generators=7 states=13  best size by d: 3 4
+Q_T(4,d): 3 4 4
+m=5 p=1 generators=8 states=58  best size by d: 2 4 6 6
+m=5 p=2 generators=23 states=209  best size by d: 4 7 9 9
+Q_T(5,d): 4 7 9 9
+m=6 p=1 generators=16 states=1706  best size by d: 2 4 6 8 8 8 8 8 9 10
+m=6 p=2 generators=73 states=30976  best size by d: 4 8 10 12 12 12 14
+m=6 p=3 generators=115 states=42889  best size by d: 5 9 11 12 13 13 13 14 15
+Q_T(6,d): 5 9 11 12 13 13 14 14 15 15

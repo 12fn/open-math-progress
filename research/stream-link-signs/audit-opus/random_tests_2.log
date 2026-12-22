@@ -1,0 +1,36 @@
+degenerate lhs 3.18e-45 rhs 0.0 growing patches: [2] their |x_l-1|: ['0.0'] their |x_l'|: ['0.0']
+degenerate lhs -2.38e-48 rhs -2.43e-91 growing patches: [0] their |x_l-1|: ['0.0'] their |x_l'|: ['6.4e-49']
+degenerate lhs -6.16e-39 rhs -1.96e-86 growing patches: [0, 1, 4] their |x_l-1|: ['1.0', '0.03', '0.7'] their |x_l'|: ['9.2e-47', '0.0', '0.0']
+degenerate lhs -1.53e-45 rhs 0.0 growing patches: [2, 3] their |x_l-1|: ['0.96', '0.0027'] their |x_l'|: ['0.0', '0.0']
+degenerate lhs -6.55e-61 rhs 0.0 growing patches: [1, 3, 4, 5] their |x_l-1|: ['0.29', '0.044', '0.0072', '0.0018'] their |x_l'|: ['0.0', '0.0', '0.0', '0.0']
+{'level bounds': 150, 'formulas (1),(2)': 270, 'formula (2) degenerate, both sides zero to roundoff': 5}
+{'level bounds': 150, 'formulas (1),(2)': 270, 'formula (2) degenerate, both sides zero to roundoff': 5, 'bottom twins signs': 500, 'top twins signs': 500, 'unique max sign patterns 1 change(s)': 120}
+{'level bounds': 150, 'formulas (1),(2)': 270, 'formula (2) degenerate, both sides zero to roundoff': 5, 'bottom twins signs': 500, 'top twins signs': 500, 'unique max sign patterns 1 change(s)': 120, 'necessity bottom item 2': 120, 'necessity bottom item 3': 120, 'necessity top item 2': 120, 'necessity top item 3': 120}
+{'level bounds': 150, 'formulas (1),(2)': 270, 'formula (2) degenerate, both sides zero to roundoff': 5, 'bottom twins signs': 500, 'top twins signs': 500, 'unique max sign patterns 1 change(s)': 120, 'necessity bottom item 2': 120, 'necessity bottom item 3': 120, 'necessity top item 2': 120, 'necessity top item 3': 120, 'growth sufficiency strings': 1512, 'growth necessity sets': 28}
+B.1 120
+B.2 120
+B.3 120
+B.4 120
+B.5 120
+B.6 120
+B.7 120
+B.8 120
+G.1 120
+G.2 120
+G.3 120
+G.4 120
+G.5 120
+G.6 120
+bottom twins signs 500
+formula (2) degenerate, both sides zero to roundoff 5
+formulas (1),(2) 270
+growth necessity sets 28
+growth sufficiency strings 1512
+level bounds 150
+necessity bottom item 2 120
+necessity bottom item 3 120
+necessity top item 2 120
+necessity top item 3 120
+top twins signs 500
+unique max sign patterns 1 change(s) 120
+NO FAILURES

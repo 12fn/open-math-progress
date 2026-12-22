@@ -1,0 +1,8 @@
+'Stumps.exact_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stumps.realize_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stumps.path_matching_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m14.880s
+user	0m8.212s
+sys	0m4.072s
+exit 0

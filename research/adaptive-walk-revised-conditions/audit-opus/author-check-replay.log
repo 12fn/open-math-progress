@@ -1,0 +1,22 @@
+5 1/4 3/4 -1/10 -20459777/204800000
+7 1/8 7/8 13/112 106527061/917504000
+8 1/8 7/8 1/8 262187827/2097152000
+10 1/8 7/8 11/80 288380573/2097152000
+12 1/8 7/8 7/48 7829794907/53687091200
+15 1/16 15/16 193/960 129524845598033/644245094400000
+16 1/16 15/16 13/64 55836597516151/274877906944000
+ACCEPT
+REJECT n=7 bad n
+REJECT n=7 bad m
+REJECT n=7 bad columns
+REJECT n=7 bad peaks
+REJECT n=7 bad directed
+REJECT n=7 bad walks
+REJECT n=7 bad density
+REJECT n=7 bad length
+REJECT n=7 bad covariance
+REJECT n=7 bad ranked_covariance
+REJECT bad case count
+'Walk.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Walk.raw_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

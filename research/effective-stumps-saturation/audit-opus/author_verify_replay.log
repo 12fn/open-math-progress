@@ -1,0 +1,27 @@
+Direct evaluation passed on 16 small cases and 407 other systems.
+{'odd': 9, 'even': 9, 'rank': 138, 'sparse': 19, 'mixed': 232}
+m=2 p=1   tested 1 orbits (1 requests)
+curve 2 1
+m=3 p=1   tested 3 orbits (4 requests)
+curve 3 2
+m=4 p=1   tested 7 orbits (17 requests)
+m=4 p=2   tested 18 orbits (42 requests)
+curve 4 3 4
+m=5 p=1   tested 25 orbits (155 requests)
+m=5 p=2   tested 184 orbits (1315 requests)
+curve 5 4 7 9
+m=6 p=1   tested 164 orbits (6270 requests)
+m=6 p=2   tested 7779 orbits (276863 requests)
+m=6 p=3   tested 23175 orbits (685060 requests)
+m=6 fixed positive counts 1, 2, 3 [[2, 4, 6, 8, 8, 8, 8, 8, 9], [4, 8, 10, 12, 12, 12, 14, 14, 14], [5, 9, 11, 12, 13, 13, 13, 14, 15]]
+curve 6 5 9 11 12 13 13 14 14 15
+All curves agree.
+All constructed systems reproduced.
+Calculator checks passed.
+'Stumps.exact_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stumps.realize_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stumps.path_matching_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m15.268s
+user	0m14.990s
+sys	0m0.396s

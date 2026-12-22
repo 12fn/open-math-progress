@@ -1,0 +1,5 @@
+== BiomassX
+'Biomass.F_is_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Biomass.cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+== GrowthX
+'Growth.char_is_model' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+source two-way links [(0, 1), (1, 0)] u*10^4= [7850, 8301, 10112, 10751] r= ['844/6751', '3170000/4701133', '11875/1264', '980000/8074001'] M'(0)= -66671193202281229451860201/3148469925517212031427320000 -0.021175744021543697
+source fast->slow links [(1, 0)] u*10^4= [7634, 7728, 10057, 10236] r= ['482500/4515511', '10625/91448', '3650000/573249', '20000/150981'] M'(0)= -21101672495098351435504351/39225043798645391197107125 -0.5379642812744821
+1-2-2 with extra 3-4 edge, r2=r3, 4->5, r4>r5 (1-based, the entries of row G.3): growth certified to rise in 134 of 3614 integer samples; first (0-based) (8, 9, [1, 1, 1, 9, 8], [(3, 4)], 6.206646765765934, 6.251643129181581)
+2-2 path, r,d,q uniform on [0,10], initial signs (floating point): two-way sink link raises biomass 29.9%, fast->slow sink link lowers it 8.3%, 0->1 with r0>r1,r2=r3 raises growth 14.6% (skipped 0)

@@ -1,0 +1,6 @@
+'Walk.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Walk.raw_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m13.352s
+user	0m9.165s
+sys	0m2.510s

@@ -1,0 +1,6 @@
+1000 pred 1.11 d range 0 1 max|err|/S^(1/3) 0.111 max|err|/S^(1/2) 0.0352
+3000 pred 3.34 d range 2 3 max|err|/S^(1/3) 0.093 max|err|/S^(1/2) 0.0245
+10000 pred 11.15 d range 9 11 max|err|/S^(1/3) 0.1 max|err|/S^(1/2) 0.0215
+100000 pred 111.46 d range 109 113 max|err|/S^(1/3) 0.053 max|err|/S^(1/2) 0.0078
+1000000 pred 1114.56 d range 1112 1120 max|err|/S^(1/3) 0.054 max|err|/S^(1/2) 0.0054
+10000000 pred 11145.62 d range 11142 11163 max|err|/S^(1/3) 0.081 max|err|/S^(1/2) 0.0055

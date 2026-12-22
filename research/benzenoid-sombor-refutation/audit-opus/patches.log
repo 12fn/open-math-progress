@@ -1,0 +1,13 @@
+7905 boxes of semiperimeter <=S with room for h: [(102, 103, 50, 51, 7905), (102, 103, 51, 50, 7905), (103, 102, 50, 51, 7905), (103, 102, 51, 50, 7905), (103, 103, 51, 52, 7905), (103, 103, 52, 51, 7905)]
+ max-interior (15503, 0, (6, 610, 23407), 101523.8474041826) 
+ challenger  (15502, 22, (28, 568, 23428), 101523.73510178704) 
+ SO diff -0.11230239555879962
+ equals certificate row data: False
+10981 boxes of semiperimeter <=S with room for h: [(121, 121, 60, 60, 10981)]
+ max-interior (21600, 0, (6, 720, 32580), 140838.20106742883) 
+ challenger  (21599, 24, (30, 674, 32603), 140837.80869555517) 
+ SO diff -0.3923718736623414
+ equals certificate row data: True
+Lean extended same cells up to translation: True 10981 60
+Lean first same cells up to translation: False 7905 52
+7905 certificate/Lean patch congruent to mine: True True

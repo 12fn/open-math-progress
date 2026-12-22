@@ -1,0 +1,29 @@
+UA verified -0.02067708147 -0.02067708145
+U4 verified -0.01907920691 -0.01907920689
+LA verified -0.02054577993 -0.02054577991
+L4 verified -0.01910354215 -0.01910354213
+local inequalities verified
+through cap 29 verified charges
+LA verified -0.02054577993 -0.02054577991
+L all caps >= 30 verified Q < 1001/1000 < H
+UA verified -0.02067708147 -0.02067708145
+U all caps >= 30 verified Q < 609/500 < H
+finite evidence verified through degree 50
+UA verified -0.02067708147 -0.02067708145
+U4 verified -0.01907920691 -0.01907920689
+LA verified -0.02054577993 -0.02054577991
+L4 verified -0.01910354215 -0.01910354213
+local inequalities verified
+rejected radius too large in UA
+rejected wrong critical height in U4
+rejected lower bound too high in LA
+rejected upper bound too low in L4
+rejected threshold mutation terminalCharge
+rejected threshold mutation positiveGain
+rejected threshold mutation LA
+rejected pattern mutation linkImprovementLower
+rejected pattern mutation endIncrementLower
+rejected false chemical charge bracket
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'FreeTreeSign.sign_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel rejected inflated degree-two row

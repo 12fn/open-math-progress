@@ -1,0 +1,9 @@
+beta=unif scale=300 n=2: value in [1.00000,1.00000] dropped=0.00000  ratio(value|kept)=1.00000  vs v_n~0.71891
+beta=unif scale=300 n=3: value in [0.91833,0.91833] dropped=-0.00000  ratio(value|kept)=0.91833  vs v_n~0.67266
+beta=unif scale=300 n=5: value in [0.81301,0.81301] dropped=-0.00000  ratio(value|kept)=0.81301  vs v_n~0.63566
+beta=unif scale=300 n=10: value in [0.70661,0.70661] dropped=0.00000  ratio(value|kept)=0.70661  vs v_n~0.60791
+beta=exp scale=60 n=2: value in [1.00000,1.00000] dropped=0.00000  ratio(value|kept)=1.00000  vs v_n~0.71891
+beta=exp scale=60 n=3: value in [0.95510,0.95510] dropped=0.00000  ratio(value|kept)=0.95510  vs v_n~0.67266
+beta=exp scale=60 n=5: value in [0.89201,0.89201] dropped=0.00000  ratio(value|kept)=0.89201  vs v_n~0.63566
+beta=exp scale=60 n=10: value in [0.81001,0.81001] dropped=0.00000  ratio(value|kept)=0.81001  vs v_n~0.60791
+beta=exp scale=60 n=20: value in [0.74138,0.74142] dropped=0.00003  ratio(value|kept)=0.74141  vs v_n~0.59404

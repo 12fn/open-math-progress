@@ -1,0 +1,35 @@
+degenerate lhs 3.58e-43 rhs -2.01e-84 growing patches: [1] their |x_l-1|: ['0.0'] their |x_l'|: ['3.7e-45']
+degenerate lhs 0.0 rhs -1.46e-92 growing patches: [1, 3, 4, 6] their |x_l-1|: ['2.8e-5', '4.7e-5', '0.0013', '0.0027'] their |x_l'|: ['0.0', '0.0', '0.0', '7.4e-46']
+degenerate lhs 0.0 rhs 0.0 growing patches: [2] their |x_l-1|: ['0.0'] their |x_l'|: ['0.0']
+degenerate lhs 0.0 rhs -6.88e-93 growing patches: [2, 3, 4, 5] their |x_l-1|: ['0.93', '0.0026', '0.92', '4.2'] their |x_l'|: ['0.0', '0.0', '1.2e-49', '0.0']
+{'level bounds': 150, 'formulas (1),(2)': 283, 'formula (2) degenerate, both sides zero to roundoff': 4}
+{'level bounds': 150, 'formulas (1),(2)': 283, 'formula (2) degenerate, both sides zero to roundoff': 4, 'bottom twins signs': 500, 'top twins signs': 500, 'unique max sign patterns 1 change(s)': 120}
+{'level bounds': 150, 'formulas (1),(2)': 283, 'formula (2) degenerate, both sides zero to roundoff': 4, 'bottom twins signs': 500, 'top twins signs': 500, 'unique max sign patterns 1 change(s)': 120, 'necessity bottom item 2': 120, 'necessity bottom item 3': 120, 'necessity top item 2': 120, 'necessity top item 3': 120}
+{'level bounds': 150, 'formulas (1),(2)': 283, 'formula (2) degenerate, both sides zero to roundoff': 4, 'bottom twins signs': 500, 'top twins signs': 500, 'unique max sign patterns 1 change(s)': 120, 'necessity bottom item 2': 120, 'necessity bottom item 3': 120, 'necessity top item 2': 120, 'necessity top item 3': 120, 'growth sufficiency strings': 1308, 'growth necessity sets': 37}
+B.1 120
+B.2 120
+B.3 120
+B.4 120
+B.5 120
+B.6 120
+B.7 120
+B.8 120
+G.1 120
+G.2 120
+G.3 120
+G.4 120
+G.5 120
+G.6 120
+bottom twins signs 500
+formula (2) degenerate, both sides zero to roundoff 4
+formulas (1),(2) 283
+growth necessity sets 37
+growth sufficiency strings 1308
+level bounds 150
+necessity bottom item 2 120
+necessity bottom item 3 120
+necessity top item 2 120
+necessity top item 3 120
+top twins signs 500
+unique max sign patterns 1 change(s) 120
+NO FAILURES

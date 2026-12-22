@@ -1,0 +1,45 @@
+h=1 fixed polyhexes 1 hole-free 1
+h=2 fixed polyhexes 3 hole-free 3
+  s=5 maxb=0 B=0*;
+  minimiser s=5 (S=5) b=0 formula 0, count 3 e in[0,0]
+h=3 fixed polyhexes 11 hole-free 11
+  s=6 maxb=0 B=0*;  s=7 maxb=1 B=1*;
+  minimiser s=6 (S=6) b=0 formula 0, count 2 e in[0,0]
+h=4 fixed polyhexes 44 hole-free 44
+  s=7 maxb=0 B=0*;  s=8 maxb=1 B=1*;  s=9 maxb=3 B=3*;
+  minimiser s=7 (S=7) b=0 formula 0, count 3 e in[0,0]
+h=5 fixed polyhexes 186 hole-free 186
+  s=8 maxb=0 B=0*;  s=9 maxb=2 B=2*;  s=10 maxb=2 B=3;  s=11 maxb=4 B=5;
+  minimiser s=8 (S=8) b=0 formula 0, count 6 e in[0,0]
+h=6 fixed polyhexes 814 hole-free 813
+  s=9 maxb=1 B=1*;  s=10 maxb=2 B=2*;  s=11 maxb=4 B=4*;  s=12 maxb=4 B=6;  s=13 maxb=6 B=7;
+  minimiser s=9 (S=9) b=1 formula 1, count 6 e in[0,0]
+h=7 fixed polyhexes 3652 hole-free 3640
+  s=9 maxb=0 B=0*;  s=10 maxb=1 B=1*;  s=11 maxb=3 B=3*;  s=12 maxb=4 B=5;  s=13 maxb=5 B=6;  s=14 maxb=5 B=7;  s=15 maxb=7 B=9;
+  minimiser s=9 (S=9) b=0 formula 0, count 1 e in[0,0]
+h=8 fixed polyhexes 16689 hole-free 16590
+  s=10 maxb=0 B=0*;  s=11 maxb=2 B=2*;  s=12 maxb=3 B=4;  s=13 maxb=5 B=6;  s=14 maxb=6 B=7;  s=15 maxb=7 B=8;  s=16 maxb=7 B=9;  s=17 maxb=9 B=11;
+  minimiser s=10 (S=10) b=0 formula 0, count 6 e in[0,0]
+h=9 fixed polyhexes 77359 hole-free 76663
+  s=11 maxb=1 B=1*;  s=12 maxb=3 B=3*;  s=13 maxb=4 B=5;  s=14 maxb=5 B=6;  s=15 maxb=7 B=8;  s=16 maxb=7 B=9;  s=17 maxb=8 B=10;  s=18 maxb=8 B=12;  s=19 maxb=10 B=13;
+  minimiser s=11 (S=11) b=1 formula 1, count 18 e in[0,0]
+h=10 fixed polyhexes 362671 hole-free 358195
+  s=11 maxb=0 B=0*;  s=12 maxb=2 B=2*;  s=13 maxb=4 B=4*;  s=14 maxb=5 B=6;  s=15 maxb=6 B=7;  s=16 maxb=7 B=8;  s=17 maxb=8 B=10;  s=18 maxb=9 B=11;  s=19 maxb=10 B=12;  s=20 maxb=10 B=13;  s=21 maxb=12 B=15;
+  minimiser s=11 (S=11) b=0 formula 0, count 3 e in[0,0]
+h=11 fixed polyhexes 1716033 hole-free 1688784
+  s=12 maxb=1 B=1*;  s=13 maxb=3 B=3*;  s=14 maxb=4 B=5;  s=15 maxb=6 B=7;  s=16 maxb=7 B=8;  s=17 maxb=8 B=9;  s=18 maxb=9 B=11;  s=19 maxb=10 B=12;  s=20 maxb=10 B=13;  s=21 maxb=11 B=14;  s=22 maxb=11 B=15;  s=23 maxb=13 B=17;
+  minimiser s=12 (S=12) b=1 formula 1, count 12 e in[0,0]
+h=12 fixed polyhexes 8182213 hole-free 8022273
+  s=12 maxb=0 B=0*;  s=13 maxb=2 B=2*;  s=14 maxb=4 B=4*;  s=15 maxb=5 B=6;  s=16 maxb=6 B=7;  s=17 maxb=8 B=9;  s=18 maxb=9 B=10;  s=19 maxb=10 B=12;  s=20 maxb=10 B=13;  s=21 maxb=11 B=14;  s=22 maxb=12 B=15;  s=23 maxb=13 B=16;  s=24 maxb=13 B=18;  s=25 maxb=15 B=19;
+  minimiser s=12 (S=12) b=0 formula 0, count 2 e in[0,0]
+h=13 fixed polyhexes 39267086 hole-free 38351973
+  s=13 maxb=1 B=1*;  s=14 maxb=3 B=3*;  s=15 maxb=6 B=6*;  s=16 maxb=6 B=7;  s=17 maxb=7 B=8;  s=18 maxb=8 B=10;  s=19 maxb=9 B=11;  s=20 maxb=10 B=12;  s=21 maxb=12 B=14;  s=22 maxb=12 B=15;  s=23 maxb=13 B=16;  s=24 maxb=13 B=17;  s=25 maxb=14 B=18;  s=26 maxb=14 B=19;  s=27 maxb=16 B=21;
+  minimiser s=13 (S=13) b=1 formula 1, count 18 e in[0,0]
+h=14 fixed polyhexes 189492795 hole-free 184353219
+  s=13 maxb=0 B=0*;  s=14 maxb=2 B=2*;  s=15 maxb=5 B=5*;  s=16 maxb=6 B=6*;  s=17 maxb=7 B=8;  s=18 maxb=8 B=9;  s=19 maxb=9 B=11;  s=20 maxb=10 B=12;  s=21 maxb=11 B=13;  s=22 maxb=12 B=14;  s=23 maxb=13 B=16;  s=24 maxb=13 B=17;  s=25 maxb=14 B=18;  s=26 maxb=15 B=19;  s=27 maxb=16 B=20;  s=28 maxb=16 B=21;  s=29 maxb=18 B=23;
+  minimiser s=13 (S=13) b=0 formula 0, count 3 e in[0,0]
+violations: (4) 0, (1) 0, 12h<=..-Delta 0, ni 0, runs 0; equality in (4) 517; systems with coves/fjords 223830097 min Delta 9
+
+real	1m25.423s
+user	1m21.022s
+sys	0m0.538s

@@ -1,0 +1,9 @@
+m=2 p=1 requests=1 feasible=1 largest by cost: 1:1
+m=3 p=1 requests=4 feasible=4 largest by cost: 1:2
+m=4 p=1 requests=17 feasible=14 largest by cost: 1:2 2:2 3:3
+m=4 p=2 requests=41 feasible=32 largest by cost: 1:3 2:4
+m=5 p=1 requests=148 feasible=121 largest by cost: 1:2 2:4 3:6 4:6
+m=5 p=2 requests=1120 feasible=853 largest by cost: 1:4 2:7 3:9 4:9
+m=6 p=1 requests=5427 feasible=4435 largest by cost: 1:2 2:4 3:6 4:8 5:8 6:8 7:8 8:8 9:9 10:10
+m=6 p=2 requests=202058 feasible=139279 largest by cost: 1:4 2:8 3:10 4:12 5:12 6:12 7:14
+m=6 p=3 requests=438203 feasible=299974 largest by cost: 1:5 2:9 3:11 4:12 5:13 6:13 7:13 8:14 9:15

@@ -1,0 +1,37 @@
+degenerate lhs -6.62e-47 rhs 0.0 growing patches: [0, 1, 4, 5] their |x_l-1|: ['0.00022', '0.0034', '0.00083', '0.092'] their |x_l'|: ['0.0', '0.0', '0.0', '0.0']
+degenerate lhs -6.75e-52 rhs -1.32e-94 growing patches: [0, 2, 5] their |x_l-1|: ['0.022', '0.99', '0.28'] their |x_l'|: ['0.0', '2.7e-51', '6.9e-49']
+degenerate lhs 0.0 rhs 0.0 growing patches: [2] their |x_l-1|: ['0.0'] their |x_l'|: ['0.0']
+degenerate lhs 2.73e-62 rhs 0.0 growing patches: [0, 1, 2, 5, 6] their |x_l-1|: ['0.86', '0.94', '0.067', '0.021', '0.71'] their |x_l'|: ['0.0', '0.0', '0.0', '0.0', '0.0']
+degenerate lhs -2.96e-45 rhs 0.0 growing patches: [0, 1, 2, 5, 6] their |x_l-1|: ['0.048', '0.82', '0.0042', '1.1', '0.043'] their |x_l'|: ['0.0', '0.0', '0.0', '0.0', '0.0']
+degenerate lhs -3.03e-43 rhs 0.0 growing patches: [2, 3, 4, 5] their |x_l-1|: ['0.0016', '2.0e-7', '0.0011', '0.0035'] their |x_l'|: ['0.0', '0.0', '0.0', '0.0']
+{'level bounds': 150, 'formulas (1),(2)': 263, 'formula (2) degenerate, both sides zero to roundoff': 6}
+{'level bounds': 150, 'formulas (1),(2)': 263, 'formula (2) degenerate, both sides zero to roundoff': 6, 'bottom twins signs': 500, 'top twins signs': 500, 'unique max sign patterns 1 change(s)': 120}
+{'level bounds': 150, 'formulas (1),(2)': 263, 'formula (2) degenerate, both sides zero to roundoff': 6, 'bottom twins signs': 500, 'top twins signs': 500, 'unique max sign patterns 1 change(s)': 120, 'necessity bottom item 2': 120, 'necessity bottom item 3': 120, 'necessity top item 2': 120, 'necessity top item 3': 120}
+{'level bounds': 150, 'formulas (1),(2)': 263, 'formula (2) degenerate, both sides zero to roundoff': 6, 'bottom twins signs': 500, 'top twins signs': 500, 'unique max sign patterns 1 change(s)': 120, 'necessity bottom item 2': 120, 'necessity bottom item 3': 120, 'necessity top item 2': 120, 'necessity top item 3': 120, 'growth sufficiency strings': 1320, 'growth necessity sets': 40}
+B.1 120
+B.2 120
+B.3 120
+B.4 120
+B.5 120
+B.6 120
+B.7 120
+B.8 120
+G.1 120
+G.2 120
+G.3 120
+G.4 120
+G.5 120
+G.6 120
+bottom twins signs 500
+formula (2) degenerate, both sides zero to roundoff 6
+formulas (1),(2) 263
+growth necessity sets 40
+growth sufficiency strings 1320
+level bounds 150
+necessity bottom item 2 120
+necessity bottom item 3 120
+necessity top item 2 120
+necessity top item 3 120
+top twins signs 500
+unique max sign patterns 1 change(s) 120
+NO FAILURES

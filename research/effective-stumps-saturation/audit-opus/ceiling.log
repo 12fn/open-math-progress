@@ -1,0 +1,14 @@
+m=3 p=1 width of allowed errors=2 claimed bound=2 ceiling=2 ceiling antichain unique (middle level minus P): True
+m=5 p=1 width of allowed errors=6 claimed bound=6 ceiling=9
+m=5 p=2 width of allowed errors=9 claimed bound=9 ceiling=9 ceiling antichain unique (middle level minus P): True
+m=7 p=1 width of allowed errors=20 claimed bound=20 ceiling=34
+m=7 p=2 width of allowed errors=30 claimed bound=30 ceiling=34
+m=7 p=3 width of allowed errors=34 claimed bound=34 ceiling=34 ceiling antichain unique (middle level minus P): True
+m=5: most errors of the widest layer(s) (0, 1) one feature can give = 2, layer total=6, so at least 3 features
+m=7: most errors of the widest layer(s) (1,) one feature can give = 2, layer total=18, so at least 9 features
+m=6: most errors of the widest layer(s) (1,) one feature can give = 1, layer total=9, so at least 9 features
+m=8: most errors of the widest layer(s) (1, 2) one feature can give = 2, layer total=48, so at least 24 features
+n=2: |shadow|>=|K| for all 27 families: True; sizes at equality {3}; half the level=3
+n=3: |shadow|>=|K| for all 59049 families: True; sizes at equality {10}; half the level=10
+n=4: 300 random families, least |shadow|-|K| = 3; all n-sets missing one point: 0
+n=5: 300 random families, least |shadow|-|K| = 4; all n-sets missing one point: 0

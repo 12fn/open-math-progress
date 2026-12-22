@@ -1,0 +1,9 @@
+excluded 4 2 nodes 20
+positive control 4 3 nodes 1087
+excluded 5 3 nodes 93
+positive control 5 4 nodes 48672
+excluded 6 4 nodes 597
+positive control 6 5 nodes 838536
+excluded 7 6 nodes 26395821
+excluded 8 7 nodes 29683678
+excluded 10 10 by links

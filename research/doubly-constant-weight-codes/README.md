@@ -1,6 +1,6 @@
 # Two-by-two constant-weight codes of odd lengths: the exact size for every pair
 
-> **Checking status (22 December 2026):** the theorem for all lengths is a computer-assisted paper proof. Lean checks 638 finite codes and the upper bound for every odd length, but not the induction. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the theorem, asked for changes to the credit and wording, and showed that lengths 61 and 63 also needed a proof. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** the theorem for all lengths is a computer-assisted paper proof. Lean checks 638 finite codes and the upper bound for every odd length, but not the induction. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the theorem, asked for changes to the credit and wording, and showed that lengths 61 and 63 also needed a proof. On our other machine a second AI referee (also Claude) read the induction and found it sound, and the Lean files were rebuilt and pass. **No human expert has reviewed it.**
 
 **Theorem.** For every positive odd \(v,s\) with \(v\le s\le2v-1\),
 \[

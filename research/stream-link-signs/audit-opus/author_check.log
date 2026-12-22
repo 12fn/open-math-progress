@@ -1,0 +1,27 @@
+PASS  M' directed < 0 < M' symmetric. Growth increases. Top brackets [(Fraction(116, 41), Fraction(1061, 375)), (Fraction(278, 97), Fraction(321, 112))]
+barriers [0, 0, 0] REJECT barrier
+barriers [1, 1, 2] REJECT barrier
+merged [0, 0] REJECT merged residual
+merged [1, 2] REJECT merged residual
+L [3, 0] REJECT L
+u [2] REJECT sinks
+r [1] REJECT equilibrium
+adjoint [0] REJECT adjoint
+directed [] REJECT directed
+symmetric [] REJECT symmetric
+growth [3] REJECT growth
+polynomials [0, 1] REJECT determinant
+polynomials [1, 4] REJECT determinant
+intervals [0, 3, 0] REJECT isolation
+intervals [1, 3, 1] REJECT isolation
+REJECT altered G.3
+REJECT altered G.4
+REJECT altered B.1
+PASS  Table 1 symmetry witnesses
+'Biomass.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m18.253s
+user	0m10.207s
+sys	0m8.713s
+exit 0
