@@ -1,6 +1,6 @@
 # Efron's biased coin has worst accidental bias $`2p`$
 
-> **Checking status (22 December 2026):** paper proof; the main theorem is also proved in Lean, but simplicity and the second eigenvalue are not. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and some wording, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof; the main theorem is also proved in Lean, but simplicity and the second eigenvalue are not. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the credit and some wording, all applied. Re-checked on our other machine by a separate AI session with its own code: it rederived the proof, recomputed the covariance exactly for every n up to 12 and rebuilt the Lean files, and found no error. It did not open the source papers. **No human expert has reviewed it.**
 
 **Verdict — proved for every $`n\ge2`$ and every real $`p\in[1/2,1]`$.** The upper bound has a paper proof and a Lean 4 proof from the finite path law.
 

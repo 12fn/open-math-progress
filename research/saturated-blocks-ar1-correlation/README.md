@@ -1,8 +1,8 @@
 # Centre the common treatment in saturated blocks with nonnegative AR(1) correlation
 
-> **Checking status (22 December 2026):** paper proof; Lean checks optimality, but not the list of all optima or the link to the linear model. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the scope, one credit sentence and the title, all applied. Not yet re-checked on our other machine. **No human expert has reviewed it.**
+> **Checking status (22 December 2026):** paper proof; Lean checks optimality, but not the list of all optima or the link to the linear model. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to the scope, one credit sentence and the title, all applied. Re-checked on our other machine by a separate AI session with its own code: it rederived the proof, enumerated every layout in small cases and rebuilt the Lean files, and found no error. It did not open the source papers. **No human expert has reviewed it.**
 
-**Result.** Jin and Morgan's conjecture on E-optimal saturated block designs holds for AR(1) correlation, for every block size and every $`0\le r<1`$. Their conjecture for all nonincreasing nonnegative correlations remains open for $`k\ge4`$. For $`0<r<1`$ we also show that these layouts are the only optima, which Jin and Morgan did not conjecture.
+**Result.** Jin and Morgan's conjecture on E-optimal saturated block designs holds for AR(1) correlation, for every block size and every $`0\le r<1`$. As far as we know, their conjecture for all nonincreasing nonnegative correlations remains open for $`k\ge4`$. For $`0<r<1`$ we also show that these layouts are the only optima, which Jin and Morgan did not conjecture. When $`r`$ is small and the blocks are long, positions near the centre are almost as good.
 
 ## The question and the case settled
 

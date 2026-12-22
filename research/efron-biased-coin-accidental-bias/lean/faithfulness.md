@@ -22,7 +22,7 @@ The declaration **Coin.maximum_eigenvalue** states, for a natural number $`n`$ w
 | Positive semidefiniteness | **Good** is nonnegativity of the double sum for every real vector. **rank_one**, **good_sum**, **psd** prove it by summing interval outer products. |
 | Final step | **same** proves column equality for the symmetric kernel. **attain** uses the difference of the first two coordinate vectors. **bound** and positivity of the squared norm give the upper bound on any eigenvalue in **maximum_eigenvalue**. |
 
-Only the main theorem and quadratic inequality are claimed as formalized. The parity alternative, the second eigenvalue corollary and the discussion of adjustable probabilities are paper arguments. No sampled parameters enter the Lean development.
+Only the main theorem and quadratic inequality are claimed as formalized. The parity alternative, the simplicity of the maximum and the second eigenvalue corollary are paper arguments. No sampled parameters enter the Lean development.
 
 ## Build
 

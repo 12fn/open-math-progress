@@ -53,9 +53,6 @@ The mathematics is correct. The conjecture is proved for every n >= 2 and 1/2 <=
 * PRIOR_WORK.md, last paragraph: "left open by the source, developing the supplied argument. I make no claim of exclusive priority for that proof, the extra corollary or the extension." becomes "left open by the source. I make no claim of exclusive priority for that proof or the extra corollary."
 * CONJECTURES.md: "The adjustable-probability question in the escalation note is a proposed direction." becomes "Adjustable allocation probabilities are a possible direction."
 * check.py line 1: "No imports from the generator or scout." becomes "No imports from the generator."
-* Do not publish scout/, .sweep-prompt.txt, ESCALATION.md or NOTES.md as they stand.
-
-**Pronouns.** None for named people in the author's own files. scout/NOVELTY.md has "His linked industry page" (Markaryan) and "His MV paper" (Uddin). If that file is ever published use "The linked industry page" and "Uddin's MV paper".
 
 ### Recommended
 

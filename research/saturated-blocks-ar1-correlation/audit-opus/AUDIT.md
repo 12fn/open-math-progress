@@ -62,7 +62,6 @@ Optional sentence for README.md:
 * PRIOR_WORK.md, "The read-only scripts in the audit directory" → "The read-only scripts in the search-scripts directory" (and rename the directory), or drop the paragraph and scripts.
 * CERTIFICATES.md, title → "# Exact integer verification on a finite grid"; "or the original probe" → delete.
 * CONJECTURES.md points to ESCALATION.md. Move the open question into CONJECTURES.md.
-* Do not publish `scout/`, `audit/`, `NOTES.md`, `ESCALATION.md` or `.sweep-prompt.txt`.
 
 **L2. README.md wording for even blocks.** "Either middle position can be chosen independently for each even block." → "When k is even, either of the two middle positions may be used, chosen separately in each block."
 
@@ -70,7 +69,7 @@ Optional sentence for README.md:
 
 **L4. AI disclosure.** README.md does not say the work was produced by an AI agent. Add a line naming the system used and stating what was checked by whom.
 
-No gendered pronouns for named people in the public files (`scout/NOVELTY.md` has "His" for Uddin; another reason to drop it). The bibliographic data checked are right: JSPI 138 (2008) 3299–3308, Bailey, the Handbook, both Uddin abstracts. The odd "vining-geoffrey1" URL really is J. P. Morgan's page.
+The bibliographic data checked are right: JSPI 138 (2008) 3299–3308, Bailey, the Handbook, both Uddin abstracts. The odd "vining-geoffrey1" URL really is J. P. Morgan's page.
 
 ## The proof, attacked step by step
 
