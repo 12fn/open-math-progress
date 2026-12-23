@@ -9,7 +9,7 @@ This is a short version of searches made by AI agents on 22 December 2026. No hu
 * The conclusion speaks of "the conjectured bound x²z ≤ β(r − 1)² in the Lorenz system at the standard parameters". (A bar over x²z, for the time mean, is lost in this plain-text quotation.)
 * At $`r=28`$ the paper proves the bound up to a factor of 1.0000003.
 * Section 4.2.1 says: "at some different values of β and σ we have found that quartic V gives sharp bounds on x²z". The values are not given.
-* **The identity** $`\mathrm{mean}(x^2z)=\beta(1+\sigma)(r-1)\,\mathrm{mean}(z)-\beta\sigma\,\mathrm{mean}(z^2)`$ is in Appendix B, last lines of Table 5. An earlier draft of our proof did not credit it. It is our identity (I).
+* **The identity** $`\mathrm{mean}(x^2z)=\beta(1+\sigma)(r-1)\,\mathrm{mean}(z)-\beta\sigma\,\mathrm{mean}(z^2)`$ is in Appendix B, in the text just below Table 5 (arXiv version 3). An earlier draft of our proof did not credit it. It is our identity (I).
 * Section 4.3 explains that the sum of squares vanishes on every trajectory that attains a sharp bound. Our Theorem 3 uses this idea.
 
 **Yue Ma (2026)**, problem [PC-90417](https://openrsi.foundation/openrsi-physics/commons/p/PC-090417/) in Physics Commons, 19 December 2026, claimed the sharp bound at $`\sigma=10`$, $`\beta=8/3`$, $`r=28`$ first. The page says that there is an exact certificate proving the bound. When we looked, the page still listed the problem as provisionally open, and named no other $`r`$. We have not read the certificate, and we do not know whether later versions treat other $`r`$.

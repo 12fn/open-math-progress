@@ -49,7 +49,7 @@ Substituting,
 M(x^2z)=\beta\bigl[(1+\sigma)(r-1)M(z)-\sigma M(z^2)\bigr]+o(1).\qquad\text{(I)}
 ```
 
-**The identity (I) is Goluskin's.** It is stated in the last lines of Table 5 in Appendix B of [arXiv:1610.05335](https://arxiv.org/abs/1610.05335). With $`Z=z/q`$ and $`N_T=M_T(x^2z)/(\beta q^2)`$ it reads
+**The identity (I) is Goluskin's.** It is stated in the text just below Table 5 in Appendix B of [arXiv:1610.05335](https://arxiv.org/abs/1610.05335). With $`Z=z/q`$ and $`N_T=M_T(x^2z)/(\beta q^2)`$ it reads
 
 ```math
 1-N_T=M_T\bigl[(1-Z)(1-\sigma Z)\bigr]+o(1).\qquad\text{(I′)}
