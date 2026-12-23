@@ -9,10 +9,12 @@ both check out, along with every other number the sweep uses. So Conjecture 3 *a
 false. There are no mathematical errors. The gaps are about scope and provenance:
 
 1. **Every counterexample needs a slope of 1 or 2.** That holds for the headline, (2,6), (2,7), (5,11), (4,7) and the
-   infinite family, whose first row uses (1,2). The paper's Theorem 4 assumes k>2. Its formula
+   infinite family, whose first row uses (1,2). [Correction, 23 December 2026: the infinite family does not
+   say which of its splits fails, and three of its four splits have both slopes at least 3.] The paper's Theorem 4 assumes k>2. Its formula
    D(i,ki)=6ki+2i-1 for k>=3, extended to rational slopes >=3 (unproved, but it matches every one of the 16 computed values with
    j>=3i in my independent table), makes the additivity *identity automatic* when both slopes are >=3. So the refutation
-   hits the literal statement but very likely not what the authors meant. README.md does say "no verdict for slopes
+   hits the literal statement but very likely not what the authors meant. [Correction, 23 December 2026: p. 690
+   proposes the rule for "all graphs", since "every pair (i, j) can be decomposed", so the full range is the stated one.] README.md does say "no verdict for slopes
    strictly greater than 2", but that's buried. Any write-up or email to the authors has to say up front that this is a
    boundary-case (k in {1,2}) refutation, or it'll read as overclaiming.
 2. **I couldn't check the convention and the verbatim quote against the PDF myself** (no network). The evidence that

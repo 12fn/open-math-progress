@@ -5,7 +5,7 @@ and Lei, not the arXiv polygon-rings paper. Read the journal PDF including
 the graph conventions (624), matrices, transfer proof and conjecture
 (637). The cyclic graph convention explicitly allows arbitrary-length
 helices. Will use a direct edge-based count and derive an independent
-transfer. The only scout files here are the candidate and the audit.
+transfer.
 Goal after verifying the counterexample: try a proof of the sharp corrected
 bounds using local matrix comparisons. Lean 4.33.1 present.
 

@@ -8,7 +8,7 @@ Call a tree admissible if $F(T)=0$. We work with trees of order at least three, 
 
 Ghebleh, Kanso and Stevanović, [MATCH 76 (2016), 731–744, §4, p. 741](https://match.pmf.kg.ac.rs/electronic_versions/Match76/n3/match76n3_731-744.pdf#page=11), give the following research direction, quoted from the conclusion.
 
-> there exist admissible quipu-like trees with arbitrarily large vertex degrees, which we leave as a topic for further research.
+> it is very likely that there exist admissible quipu-like trees with arbitrarily large vertex degrees, which we leave as a topic for further research.
 
 We use exactly the construction of their §3. A main string is a path. Each internal site carries one or more new paths called cords, disjoint except at their attachments. Both edges at the ends of the main string stay single edges.
 
@@ -196,4 +196,4 @@ In fact put $k=D-2$ and write $j_v=d_v-2$ at each branch vertex. The strict uppe
 
 The classification proof above uses only the displayed arithmetic for its four small cases. The directory `certificates/` supplies those seeds and three illustrative quipus. The BFS checker builds $T$, $L(T)$ and $L^2(T)$ literally. The cut checker assigns masses 1 and $q_v$ at each tree vertex. Each edge contributes the product of the masses on opposite sides to the corresponding unordered weighted sum, since a tree path crosses exactly the edges separating its endpoints. For the quadratic graph it also adds $\binom{q_v}{2}+3\binom{d_v}{4}$ at each center and $(Q-q_v)r_v$ for omissions toward other centers, as in §1. The same-center term counts an extra unit for each partition of four incident edges into two pairs.
 
-The Lean development proves Theorem 1, including the graph distance and counting steps. Theorem 2 and the sharp minimum are paper results. See [RESULT.md](RESULT.md) for reproduction and [PRIOR.md](PRIOR.md) for the scope of the literature search.
+The Lean development proves Theorem 1, including the graph distance and counting steps. Theorem 2 and the sharp minimum are paper results. See [README.md](README.md) for reproduction and [PRIOR.md](PRIOR.md) for the scope of the literature search.

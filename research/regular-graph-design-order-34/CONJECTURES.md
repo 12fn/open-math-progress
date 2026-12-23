@@ -1,3 +1,5 @@
+*Update, 21 December 2026: order 28 has since been excluded by computer search, see [cubic neighbourhood design spectrum](../cubic-neighbourhood-design-spectrum/README.md). The text below is the record from 20 December.*
+
 # One conjecture
 
 **There is no simple cubic graph on 28 vertices of girth at least five for which the complement of its square decomposes into copies of the complete graph on four vertices.**

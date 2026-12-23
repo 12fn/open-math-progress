@@ -1,12 +1,14 @@
 # Maximal matchings of hexacyclic systems: the helical minimum fails at five hexagons and holds from six on
 
-> **Checking status (21 December 2026):** found and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own graphs and three enumerators, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI session: its own graphs confirm 813 against 826 with the same size histograms; its own transfer matrices match direct counts on 387 words; exhaustive search over all words of lengths 5–12 confirms the extremes, second values and ties; and it read the proof in full, including §7, although it computed no stability interval. Not checked by any human.
+> **Checking status (21 December 2026):** found and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent, deliberately hostile AI referee from a different vendor (Anthropic Claude) with its own graphs and three enumerators, plus a web prior-work audit. **Re-checked on our other machine** (21 December 2026) by a separate AI run: its own graphs confirm 813 against 826 with the same size histograms; its own transfer matrices match direct counts on 387 words; exhaustive search over all words of lengths 5–12 confirms the extremes, second values and ties; and it read the proof in full, including §7, although it computed no stability interval. Not checked by any human.
 
-**What this shows (21 December 2026).** Conjecture 3.1 of [Chen, Huang and Lei (MATCH 97 (2027) 621–638, p. 637)](https://match.pmf.kg.ac.rs/electronic_versions/Match97/n2/match97n2_621-638.pdf#page=17) reads: "Among all hexacyclic systems with h ≥ 5 hexagons, the linear hexacyclic system F_{αα…α} attains the maximum number of maximal matchings and the helical hexacyclic system F_{ββ…β} attains the minimum number of maximal matchings, respectively." **The minimum part fails at h = 5.** F_{βββγγ} has **813** maximal matchings against **826** for F_{β⁵}, and the paper's own trace formula (Theorem 2.2) gives the same numbers. At h = 5, β⁵ ranks only fifth of the 22 classes, and βββγγ is the unique minimum.
+**What this shows (21 December 2026).** Conjecture 3.1 of [Chen, Huang and Lei (MATCH 97 (2027) 621–638, p. 637)](https://match.pmf.kg.ac.rs/electronic_versions/Match97/n2/match97n2_621-638.pdf#page=17) reads: "Among all hexacyclic systems with h ≥ 5 hexagons, the linear hexacyclic system F_{αα…α} attains the maximum number of maximal matchings and the helical hexacyclic system F_{ββ…β} attains the minimum number of maximal matchings, respectively." **The minimum part fails at h = 5.** F_{βββγγ} has **813** maximal matchings against **826** for F_{β⁵}, and the paper's own trace formula (Theorem 2.2) gives the same numbers. At h = 5, β⁵ ranks only fifth of the 22 classes (up to rotation, reversal and exchanging β and γ; 26 classes without reversal), and βββγγ is the unique minimum.
 
-**What holds.** Our corrected theorem: for every length h, α^h is the unique maximum, and for every h ≥ 6, β^h is the unique minimum, so the conjecture holds from six hexagons on. The referee confirmed the finite lemmas and the extremes by exhaustive search up to h = 12, and checked the logic for h ≥ 11 by hand. Lean covers h = 5 end to end.
+**What holds.** Our corrected theorem: for every length h ≥ 5, α^h is the unique maximum, and for every h ≥ 6, β^h is the unique minimum, so the conjecture holds from six hexagons on. The referee confirmed the finite lemmas and the extremes by exhaustive search up to h = 12, and checked the logic for h ≥ 11 by hand. At h = 5, Lean proves the two graph counts (813 and 826) and the failure of the minimum clause. The maximum and the uniqueness of the minimiser at h = 5 rest on the exhaustive count and the written transfer argument.
 
-**Prior work.** The audit found no earlier counterexample or proof. An independent [Opus referee](audit-opus/AUDIT.md) built the rings from the paper's definitions (20 vertices and 25 edges at h = 5), counted them with three enumerators, transcribed the paper's 9×9 matrices by hand to reproduce all five published example polynomials, and checked that Lean rejects wrong counts. Unpublished.
+**Which systems are meant.** The class here is all cyclic words. The source describes hexacyclic systems as embedded in a planar hexagonal lattice or on a cylindrical lattice (p. 624). Neither the counterexample nor β⁵ embeds in a planar or cylindrical hexagonal lattice, because both contain odd cycles. The source's conjecture names β^h for every h ≥ 5, so it needs this wider class. We claim nothing about lattice-embedded systems alone, planar or cylindrical.
+
+**Prior work.** The audit found no earlier counterexample or proof. An independent [Opus referee](audit-opus/AUDIT.md) built the rings from the paper's definitions (20 vertices and 25 edges at h = 5), counted them with three enumerators, transcribed the paper's 9×9 matrices by hand to reproduce all five published example polynomials, and checked that Lean rejects wrong counts. A second AI reader (Claude) checked the page again on 23 December 2026: it recounted both graphs, recomputed the finite tables and read the whole proof, including Section 7. Its corrections are included.
 
 Hanlin Chen, Guihua Huang and Sijia Lei, [*The Maximal Matching Polynomial
 of Hexacyclic Systems*](https://match.pmf.kg.ac.rs/electronic_versions/Match97/n2/match97n2_621-638.pdf#page=17),
@@ -49,7 +51,9 @@ neighborhood of weight one.
   fresh enumeration. The graph constructor follows pp. 624–625,
   including the arbitrary-length helix. The identification with that
   terminology and the cylindrical drawing are explained on paper.
-  There is no assumption of a planar regular honeycomb realization.
+  The class is all cyclic words. Neither the counterexample nor
+  $\beta^5$ embeds in a planar or cylindrical hexagonal lattice, because
+  both contain odd cycles (see above).
 * **All-length results, computer-assisted paper proof.** The finite
   lemmas have independent integer checkers. An additional Lean file
   verifies the packed arithmetic for their margins, values and
@@ -59,8 +63,8 @@ neighborhood of weight one.
   [Faithfulness and verification scope](lean/faithfulness.md) describes
   the boundary precisely. The printed axiom dependencies are contained
   in `propext`, `Classical.choice`, `Quot.sound`.
-* **Prior work.** The actual primary source is the MATCH article,
-  available locally (unpublished note). The related [arXiv polygon-ring
+* **Prior work.** The primary source is the published
+  open-access MATCH article linked above. The related [arXiv polygon-ring
   paper](https://arxiv.org/abs/2506.08687) gives a counting method.
   I found no earlier resolution of the cyclic question. Chain results
   have different terminal conditions. [PRIOR-WORK.md](PRIOR-WORK.md)

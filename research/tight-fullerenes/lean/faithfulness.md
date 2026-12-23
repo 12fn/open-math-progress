@@ -1,6 +1,6 @@
 # What the Lean theorem proves
 
-Run from the workspace root with `FC=~/lean/formal-conjectures systemd-run --user --scope -q -p MemoryMax=6G bash lean/run.sh`. This imports Mathlib using the prebuilt libraries and compiles the local module in a fresh directory below `lean/`. The final declarations print their axioms.
+Run from the page directory with `FC=~/lean/formal-conjectures systemd-run --user --scope -q -p MemoryMax=6G bash lean/run.sh`. This imports Mathlib using the prebuilt libraries and compiles the local module in a fresh directory below `lean/`. The final declarations print their axioms.
 
 The reference is [Deza–Dutour, §§1, 3, 7](https://arxiv.org/pdf/math/0212352v2). The declaration in [Tight.lean](Tight.lean) is
 

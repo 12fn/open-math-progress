@@ -6,7 +6,7 @@ coverage limits below. It does not certify priority.
 
 ## Source and version history
 
-* The candidate's primary source is the [MATCH journal
+* The primary source is the [MATCH journal
   record](https://match.pmf.kg.ac.rs/issues/m97n2/m97n2_14426.html),
   with [full text, especially p. 624](https://match.pmf.kg.ac.rs/electronic_versions/Match97/n2/match97n2_621-638.pdf#page=4)
   and [Conjecture 3.1 on p. 637](https://match.pmf.kg.ac.rs/electronic_versions/Match97/n2/match97n2_621-638.pdf#page=17).

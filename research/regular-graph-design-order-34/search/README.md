@@ -1,6 +1,6 @@
 # Discovery programs
 
-Run all commands from the parent project directory. The discovery code here is untrusted. None is imported into a checker. Use the independent audit described in [RESULT.md](../RESULT.md) for verification.
+Run all commands from the parent project directory. The discovery code here is untrusted. None is imported into a checker. Use the independent audit described in [README.md](../README.md) for verification.
 
 ## Order 34
 

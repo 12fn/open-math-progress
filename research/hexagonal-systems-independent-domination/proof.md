@@ -10,26 +10,26 @@ Here freeness excludes induced copies (§1 of the paper). A dominating set meets
 
 **Results.** The conjecture is false. Sections 2–4 exhibit an eight-cell counterexample $K$ with $(\gamma,i)=(10,11)$ and give a short proof independent of the census. Section 5 certifies minimality by exhaustive computation. Up to lattice symmetry, the only strict gaps through size eight occur on $H_1,H_2,B(8),K$. Even chains (systems with cell adjacency a path) give counterexamples, starting at nine cells. For every $n\ge1$ we prove
 
-\[
+```math
  \max_{\text{chains of size }n}\Delta=\left\lfloor\frac{n-1}{7}\right\rfloor,\qquad
  \max_{\mathcal F\text{-free chains of size }n}\Delta=\left\lfloor\frac{n-1}{8}\right\rfloor .
-\]
+```
 
 There are arbitrarily large chains with a strict gap and no proper hexagonal subsystem with a strict gap. Sections 6–9 prove these infinite statements.
 
 ## 2. Geometry and the example
 
 Use axial coordinates, with unit basis vectors at angles $0^\circ,60^\circ$. Adjacent centers differ by one of
-\[
+```math
  d_0=(1,0),\ d_1=(0,1),\ d_2=(-1,1),\
  d_3=(-1,0),\ d_4=(0,-1),\ d_5=(1,-1).
-\]
+```
 The vertices at center $p$, in cyclic order, are $p+(d_{j-1}+d_j)/3$ with indices modulo six. Take the union of the six sides of each cell. Every pair of distinct tiles that meet shares a side, since the three tiles at any tiling vertex are pairwise adjacent.
 
 Take these centers for $K$, in order from cell 1 to cell 8,
-\[
+```math
  (0,0),\ (1,0),\ (1,1),\ (2,1),\ (3,1),\ (4,1),\ (4,2),\ (5,0).
-\]
+```
 The first six form a path and the last two are both leaves on cell 6. This follows by subtracting the listed centers. Attaching a new hexagon along just one existing boundary edge replaces that edge on the perimeter by a five-edge path with four new vertices. This preserves a simple perimeter through every vertex, hence 2-connectivity, and adds just that bounded face. Thus $K$ is catacondensed and has 34 vertices and 41 edges. It has one branching cell.
 
 Here is a labeling for checking the result by hand. Each row gives one cyclic boundary including the closing edge. The same labels index the corners in `eight.json`, given there in thirds of a basis unit.
@@ -46,10 +46,10 @@ Here is a labeling for checking the result by hand. Each row gives one cyclic bo
 ~~~
 
 Reading neighbors in the rows gives the following dominating set $D$ and independent dominating set $I$.
-\[
+```math
  D=\{0,4,7,11,15,16,22,25,28,31\},\qquad
  I=\{0,4,6,8,12,16,18,23,25,27,31\}.
-\]
+```
 
 ## 3. Excluding the forbidden graphs
 
@@ -66,9 +66,9 @@ In $K$, the subgraph on $U_0$ consists of the path $4,3,6,7,13,12$, the edge $15
 ## 4. Exact lower bounds on $K$
 
 We give the small local calculation explicitly. It will also serve to prove the chain formulas. On a shared edge with ordered endpoints $(x,y)$ record each endpoint as $u$ (unselected and uncovered), $c$ (unselected and covered), or $x$ in the state alphabet (selected). Coverage here uses the part processed so far, including the shared edge. The order of states is
-\[
+```math
  uu,\ uc,\ cu,\ cc,\ xc,\ cx,\ xx.
-\]
+```
 Independence deletes the last state. Each step processes one hexagon $(x,a,b,c,d,y)$ in cyclic order, with $a,b,c,d$ fresh. For $A,S,R$ the next ordered edge is respectively $(a,b),(b,c),(c,d)$. For example, on entering from the west, take $x$ to be the upper western endpoint and go around the upper side first. Rotating this convention with the step gives the stated ordering at the next cell.
 
 Let $M_z(s,t)$ be the minimum number of fresh selections from state $s$ to state $t$ for letter $z$. Require every vertex outside the outgoing pair to be covered, and in independent mode reject any selected edge. If no choice works the entry is infinite. Here are the matrices, written as rows of single digits with a dash for infinity.
@@ -88,17 +88,17 @@ xx         --11212  0112112
 For $R$ reverse both endpoint orders in $A$, exchanging $uc,cu$ and $xc,cx$ in both rows and columns. For clarity, the following exhaustive rule derives every entry. For each row start all entries at infinity. Try each of the sixteen subsets $J$ of $\{a,b,c,d\}$. Put $W=J$ together with the selected incoming endpoints. In independent mode skip $W$ if it contains two consecutive vertices of the cycle. Mark $W$, all its cycle neighbors and the incoming endpoints tagged $c$. Skip if any unmarked vertex lies outside the outgoing pair. The outgoing tags are selected for members of $W$, covered for other marked vertices, uncovered otherwise. Minimize the corresponding entry with $|J|$. For example in row $uu$ of $A$, both $a$ and $d$ are forced, so $(a,b)$ is $xc$ at cost two or $xx$ at cost three, the latter only without independence.
 
 The first cap (one hexagon with only an outgoing edge) costs
-\[
+```math
  L_\gamma=(2,2,2,2,2,2,3),\qquad L_i=(\infty,2,2,2,2,2).
-\]
+```
 The last cap (only an incoming edge, cost counts the four fresh vertices) costs
-\[
+```math
  V_\gamma=(2,2,2,2,1,1,1),\qquad V_i=(2,2,2,2,1,1).
-\]
+```
 Use the same marking rule, trying all six bits with no incoming data for the first cap, or requiring all marks with no outgoing pair for the last. For a column $v$ of remaining costs, adjoining a preceding cell replaces $v$ by
-\[
+```math
  (M_z v)_s=\min_t\big(M_z(s,t)+v_t\big).
-\]
+```
 This is exact on chains. At a cut the two pieces share only the endpoints and their edge. Every uncovered endpoint must receive coverage from the remaining piece. All other past vertices have no future neighbors, and compatibility for independence only requires the selections on the shared endpoints. Thus each feasible set splits into consistent local choices and conversely they glue, counting each vertex once.
 
 For $K$ process cells 1–5 only. Each of cells 7 and 8 must contain at least two chosen vertices because its four nonshared vertices have no neighbors outside that cell and one selection in the cell covers at most three of them. These two entire cells are disjoint from each other and together constitute the twelve vertices outside cells 1–5. We may relax all further requirements at the last cut and start the remaining cost at four for every state. Computing backwards gives the following lower bounds.
@@ -114,6 +114,8 @@ minimum after adding L            10        11
 ~~~
 
 Together with $D,I$ these give $\gamma(K)=10$ and $i(K)=11$. This already disproves Conjecture 2.
+
+The bound $\gamma(K)\ge10$ also follows from a theorem of Bermudo, Higuita and Rada ([J. Math. Chem. 59 (2021), 1348–1367](https://doi.org/10.1007/s10910-021-01243-5), quoted as Theorem 1 in the source): $`\gamma\ge n+1+\lceil a_3/2\rceil`$ when no two of the $a_3$ branching cells are adjacent. Here $n=8$ and $a_3=1$.
 
 ## 5. An exhaustive certificate through eight cells
 
@@ -140,12 +142,14 @@ Here are the verification details.
 
 ## 6. A word calculation for both minima
 
+Earlier work on $\gamma$ for chains is due to Bermudo, Higuita and Rada ([Domination in hexagonal chains, Appl. Math. Comput. 369 (2020), 124817](https://doi.org/10.1016/j.amc.2019.124817)); the source quotes their exact value for zigzag chains as Proposition 1. Theorem 6 of the source gives $\gamma=i$ on linear, zigzag and relaxed zigzag chains.
+
 For $n=1$ opposite vertices dominate independently and no singleton dominates. Assume $n\ge2$. The weak dual is a path. The two edges shared by an internal cell must be disjoint because a triple meeting would give an internal vertex. Hence the three letters of §3 are exhaustive.
 
 Use the matrices of §4 on a suffix column. For mode $m$ (ordinary or independent) set
-\[
+```math
  b(v)=\min_s(L_m(s)+v_s)-2.
-\]
+```
 Write $v=b(v)\mathbf 1+r$. The possible normalized vectors $r$ needed for the calculation are in the next table. The state labels in the left column name groups of vectors. In the vector column the final minus sign means **minus one**. For independence omit $T$ and the second vector at $D$, then delete the last coordinate of all retained vectors. Use the same moves with the single change that $C$ on $S$ goes to $0$ in independent mode.
 
 | State | Ordinary vectors | $S$ | $A$ | $R$ |
@@ -160,29 +164,29 @@ Write $v=b(v)\mathbf 1+r$. The possible normalized vectors $r$ needed for the ca
 | $D$ | 1110000, 2110000 | 0 | 0 | 0 |
 
 Each move adds one to $b$, with a further one for a marked move (a plus sign). Here are explicit verification instructions for the table, also implemented independently of the search in `check_tables.py`. Every displayed vector in its mode has $\min_s(L_m(s)+r_s)=2$. For each vector and each column $z$, let $e$ be 1 for a plus sign and 0 otherwise. The list
-\[
+```math
  \left(\min_t(M_z(s,t)+r_t)-1-e\right)_s
-\]
+```
 is one of the vectors of the indicated destination. These componentwise identities follow by row minima in §4. For example, ordinary $C$ on $S$ gives row minima $(2,2,2,2,1,1,0)$ and subtracting one yields $T$. The independent row minima are $(2,2,2,2,1,1)$, giving state $0$. This difference is what permits a gap.
 
 The last cap has $b=1$ and the first vector at state $0$. Since a constant added to a column passes unchanged through the minima, induction proves that the answer after adding the first cap is $3+(n-2)$ plus the number of marked moves. This computes from right to left. We may equivalently feed the word **from left to right** into the same machine. Indeed reversing traversal interchanges $A,R$ and reverses the word. Reflecting the drawing then interchanges $A,R$ again. Thus the reversed word represents an isomorphic graph.
 
 In particular start both states at $00$, ordinary first. If $g$ and $h$ count their respective marks, then
-\[
+```math
  \gamma=n+1+g,\qquad i=n+1+h,\qquad \Delta=h-g.
-\]
+```
 For $ARSSASA$ the states after successive letters are
-\[
+```math
  AA,\ CC,\ T0,\ D0,\ 0A,\ 0B,\ AC.
-\]
+```
 Both score on the second step and only the independent mode scores on the last. This gives $(11,12)$ on nine cells. Its geometry and freeness also follow from §8. The finite witness in `witness.json` is independently checked by branching and in Lean.
 
 ## 7. Sharp upper bounds
 
 We first identify a necessary word exclusion. Every occurrence of one of
-\[
+```math
  ARSSAR,\quad ARSSRA,\quad RASSAR,\quad RASSRA\qquad\text{(1)}
-\]
+```
 gives one of the Figure 30 graphs up to reflection, on the eight consecutive cells including a terminal cell at each end of the six letters. The induced-subgraph observation in §5 applies. Thus an $\mathcal F$-free chain avoids all four words.
 
 For $k=7,8$ use the following integer potential $p_k$ on pairs of states. The table is completed by simultaneously exchanging $A,B$ and $L,R$ in state names. This symmetry corresponds to exchanging **input letters** $A,R$. Read each group of three columns separately.
@@ -201,9 +205,9 @@ pair   p7  p8       pair   p7  p8       pair   p7  p8
 ~~~
 
 For a move $P\to Q$, put $d=$ independent mark minus ordinary mark. The rows are closed under moves, and
-\[
+```math
  p_k(P)+1-kd-p_k(Q)\ \ge\ 0\qquad\text{(2)}
-\]
+```
 except for $k=8$ on $0A\xrightarrow{R}BC$ and its reflection. There the left hand side is $-1$. To verify these finite inequalities take each displayed pair, read the two destinations in each of the three columns of §6, and subtract the destination potential as in (2). For example $0A$ on $R$ gives $5+1-k-(-1)=7-k$. The entire equality-predecessor list needed for $k=8$ is below. Each entry $P,z$ means that from $P$ the input $z$ reaches the specified pair with equality in (2). Use also the reflected rows.
 
 | Destination | All equality predecessors and letters |
@@ -217,9 +221,9 @@ except for $k=8$ on $0A\xrightarrow{R}BC$ and its reflection. There the left han
 These checks are direct substitutions in the two small tables. `check_tables.py` checks closure, inequalities and exact predecessor lists, including the reflections.
 
 After $j$ inputs, with current pair $P$ and running difference $\delta=h-g$, claim
-\[
+```math
  j-k\delta\ \ge\ p_k(P).
-\]
+```
 For 7 this follows immediately by induction from (2) and the initial potential zero. For 8 assume (1) is avoided. At a first violation only an exceptional move is possible, and integrality forces equality in the claim immediately before the move. Suppose this is at $0A$. Tracing back an equality at any of the destinations in the predecessor list forces a tight move and equality at the preceding pair. Indeed none of those destinations receives an exceptional move and no earlier claim failed. None is initial either. Thus the last five letters reaching $0A$ must be $ARSSA$ or $RASSA$. Appending $R$ violates (1). The reflected exception is excluded in the same manner. This proves the claim.
 
 Every listed potential is at least $-1$. Taking $j=n-2$ gives $k\Delta\le n-1$, proving both upper bounds.
@@ -229,9 +233,9 @@ Every listed potential is at least $-1$. Taking $j=n-2$ gives $k\Delta\le n-1$, 
 **Window lemma.** In a catacondensed system the only simple six-cycles are cell boundaries. To see this, attach a leaf as in §2. A simple six-cycle using any new edge must use the entire five-edge new path, so must close along the shared edge. All other six-cycles are in the old graph. Induct from a single hexagon.
 
 Consequently even an ordinary subgraph embedding of a hexagonal system into a chain maps its cells to distinct cells. Shared edges stay shared, so the images form a connected interval in the host path. The source has connected cell adjacency by the disk argument of §5, which applies also if it has internal vertices. Its adjacency graph, a connected subgraph of a path, must itself be a path with all the consecutive links. Every edge lies on a bounded face by 2-connectivity. Thus the copy is the entire union of an interval. In particular $B(8)$ cannot embed. A straight or angular internal position is intrinsic to the copy, since opposite versus nonopposite shared edges of a six-cycle are preserved. So any Figure 30 copy must have the pattern
-\[
+```math
  \text{turn, turn, straight, straight, turn, turn}\qquad\text{(3)}
-\]
+```
 on its internal positions, in either traversal direction.
 
 **Attainment.** Let $r=\lfloor(n-1)/k\rfloor$. For $r=0$ use a straight chain, treating the single cell separately. For $r\ge1$ concatenate $r$ blocks of length $k-1$, putting a single $S$ between every two blocks and padding on the right by $n-1-kr$ copies of $S$. This gives word length $n-2$.
@@ -246,14 +250,14 @@ For 7 the first block sends $00$ to $BC$. Each further $S\,ARSSAR$ sends $BC$ ba
 ## 9. No finite list of strict-gap hexagonal systems suffices
 
 For every $t\ge0$ take the chain with code
-\[
+```math
  ARSSA\, S^t X_t,\qquad X_t=
  \begin{cases}
  R & t\text{ even},\\
  A & t\text{ odd}.
  \end{cases}
-\]
-It has $n=8+t$ cells. Again directions stay in $0,1,2$, so §8 proves realizability. The first five inputs give $0A$ with one mark in each mode. Each subsequent $S$ interchanges $0A,0B$ without scoring. The stated final input scores only in independent mode. Thus $(\gamma,i)=(n+2,n+3)$. For $t>0$ the chain avoids (3), since it has just four turns and the last two are separated. This includes the nine-cell witness at $t=1$.
+```
+It has $n=8+t$ cells. Again directions stay in $0,1,2$, so §8 proves realizability. The first five inputs give $0A$ with one mark in each mode. Each subsequent $S$ interchanges $0A,0B$ without scoring. The stated final input scores only in independent mode. Thus $(\gamma,i)=(n+2,n+3)$. For $t>0$ the chain avoids (3), since it has just four turns and the last two are separated. This includes the nine-cell witness at $t=1$. The proof of Theorem 7 of the source already has a system with these two values for every $n\ge8$, namely the branching system $B(n)$. What the present examples add is that they are chains, are $\mathcal F$-free for $n\ge9$, and have no proper hexagonal subsystem with a strict gap.
 
 Every code with at most three turns gives equality. Indeed until the first mark only $00,AA,BB$ can occur, and the first mark needs two turns and occurs simultaneously in both modes, giving $CC$. With at most one turn remaining, a straight from $CC$ gives $T0$, a second straight $D0$, a third $00$. A turn from $CC$ gives $LL$ or $RR$, from $T0$ or $00$ gives $AA$ or $BB$, and from $D0$ gives $0A$ or $0B$. None of these moves scores, and any further straights cannot score. This proves the assertion.
 

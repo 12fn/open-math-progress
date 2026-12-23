@@ -7,7 +7,7 @@
 
 **A minimum counterexample has eight hexagons, 34 vertices, $`\gamma=10`$ and $`i=11`$.** It has one branching hexagon. The counterexample is unique at this size up to lattice symmetries. The minimum size within chains is nine.
 
-**Prior work and verification (audited 20 December 2026).** We found no earlier counterexample, proof or claim. The excluded graphs H₁, H₂ and B(8) already have 34 vertices and the same (10, 11) gap. An independent [Opus referee](audit-opus/AUDIT.md) rebuilt the counterexample and computed γ = 10 and i = 11 with two separate exact solvers. It also reconstructed H₁, H₂ and B(8) from the paper's figures, checked that none is an induced subgraph, and reproduced the minimality census (1, 1, 2, 5, 12, 36, 118, 411, 1489 systems for 1–9 hexagons). Unpublished.
+**Prior work and verification (audited 20 December 2026).** We found no earlier counterexample, proof or claim. The excluded graphs H₁, H₂ and B(8) already have 34 vertices and the same (10, 11) gap. An independent [Opus referee](audit-opus/AUDIT.md) rebuilt the counterexample and computed γ = 10 and i = 11 with two separate exact solvers. It also reconstructed H₁, H₂ and B(8) from the paper's figures, checked that none is an induced subgraph, and reproduced the minimality census (1, 1, 2, 5, 12, 36, 118, 411, 1489 systems for 1–9 hexagons). A second AI reader (Claude) checked the page again on 23 December 2026: it reread the source and the whole proof and recomputed the witness, the census, the chain formulas and the infinite family with its own programs. Its corrections are included.
 
 ## Exact statement settled
 
@@ -15,7 +15,7 @@ Norah Almalki and Pawaton Kaemawichanurat, [*Domination and Independent Dominati
 
 > Let $`\mathcal F=\{H_1,H_2,B(8)\}`$ and $H$ a catacondensed hexagonal system. If $H$ is $\mathcal F$-free, then $\gamma(H)=i(H)$.
 
-Freeness refers to induced subgraphs. The cited source is the publication, also saved locally (unpublished note). I found no arXiv version. This work addresses item 4 and leaves the separate grid conjecture untouched.
+Freeness refers to induced subgraphs. The cited source is the publication. I found no arXiv version. This work leaves the source's separate grid conjecture untouched.
 
 ## Witness and proof
 
@@ -31,7 +31,7 @@ The first six cells form a path. Both remaining cells are leaves on the sixth. A
 
 * [Section 5](proof.md) checks all 586 lattice symmetry classes from one through eight cells. The four strict-gap classes are the three forbidden graphs and the example above. No smaller system has a strict gap.
 * [Sections 6–8](proof.md) give an exact word calculation. For $n\ge1$, the largest $i-\gamma$ among $n$-cell chains is $\lfloor(n-1)/7\rfloor$. Among $\mathcal F$-free $n$-cell chains it is $\lfloor(n-1)/8\rfloor$. These bounds concern chains only.
-* [Section 9](proof.md) constructs a chain with $(\gamma,i)=(n+2,n+3)$ for every $n\ge8$, with equality of the two numbers on every proper hexagonal subsystem. For $n\ge9$ the constructed chain is $\mathcal F$-free. In particular **no finite family of hexagonal systems each having a strict gap** can suffice as a list of forbidden induced subgraphs guaranteeing equality.
+* [Section 9](proof.md) constructs a chain with $(\gamma,i)=(n+2,n+3)$ for every $n\ge8$, with equality of the two numbers on every proper hexagonal subsystem. The proof of Theorem 7 of the source already gives a catacondensed system with these same two values for every $n\ge8$, the branching system $B(n)$. For $n\ge9$ it contains $B(8)$, so it is not $`\mathcal F`$-free. For $n\ge9$ the constructed chain is $\mathcal F$-free. In particular **no finite family of hexagonal systems each having a strict gap** can suffice as a list of forbidden induced subgraphs guaranteeing equality.
 
 ## Reproduction
 

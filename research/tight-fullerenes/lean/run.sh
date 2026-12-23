@@ -1,5 +1,5 @@
 #!/bin/bash
-# Invoke from the workspace root. Only read the installed toolchain and libraries.
+# Invoke from the page directory. Only read the installed toolchain and libraries.
 set -eu
 : "${FC:=$HOME/lean/formal-conjectures}"
 export ELAN_TOOLCHAIN="$(cat "$FC/lean-toolchain")"

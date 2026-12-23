@@ -59,11 +59,20 @@ four. The two perimeters fix their pairing. This gives precisely the three
 possibilities above. The construction uses the cyclic graph convention,
 including the arbitrary-length helices specifically allowed on p. 624,
 the cut to an open chain there, and the $4h$ vertices in Theorem 2.3.
-There are no extra identifications, contacts or edges. No requirement of
-congruent regular hexagons in the Euclidean honeycomb is imposed. Such a
-requirement would even exclude the proposed all-B graph at length five
-because of its 5-cycle. We make no extremal claim for the subclass of
-lattice coronoids.
+There are no extra identifications, contacts or edges.
+
+No embedding in a hexagonal lattice is required. The source describes
+hexacyclic systems as embedded in a planar hexagonal lattice or on a
+cylindrical lattice (p. 624). A hexagonal lattice is bipartite, in the
+plane and when rolled up into a cylinder. The all-B graph at length five
+has perimeters of lengths 5 and 15, and BBBCC has perimeters of lengths
+9 and 11, so neither graph lies in either lattice. That strict reading
+would exclude the conjecture's own candidate $`B^h`$ at every odd $`h`$,
+since one of its perimeters has length $`h`$. The source calls the
+helical type valid for arbitrary $`h`$ (p. 624), and its trace formula
+covers every word, so we take the class to be all cyclic words. We make
+no extremal claim for the subclass of systems embedded in a planar or
+cylindrical hexagonal lattice.
 
 For explicit labels let $u_i=i, v_i=i+h, x_i=2h+2i,y_i=x_i+1$.
 The internal vertices on a length-three path in forward order are

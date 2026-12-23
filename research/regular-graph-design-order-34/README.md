@@ -1,18 +1,20 @@
 # A cubic neighbourhood design exists at order 34
 
-> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own checker, plus a web prior-work audit. **Re-checked on our other machine** by a separate AI session with independently written code. It checked the order-34 design from the definition and rebuilt the Lean proof clean. It reproduced all three order-28 exclusions: both graph lists are complete, there is no completion for the girth-7 or bipartite graphs, and there is no invariant completion in any of the 16 symmetry cases. The referee did not re-verify the order-28 exclusions. Not checked by any human.
+> **Checking status (21 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own checker, plus a web prior-work audit. **Re-checked on our other machine** by a separate AI run with independently written code. It checked the order-34 design from the definition and rebuilt the Lean proof clean. It reproduced all three order-28 exclusions: both graph lists are complete, there is no completion for the girth-7 or bipartite graphs, and there is no invariant completion in any of the 16 symmetry cases. The referee did not re-verify the order-28 exclusions. Not checked by any human.
 
 **Definition (verbatim from Forbes and Rutherford, arXiv:2409.10159v2, §1).** "Suppose G is a δ-regular graph with vertex set V of cardinality n. A regular-graph design for G with point set V and parameters k, r, λ is a collection B of blocks, subsets of V, such that: (i) Each block contains the same number of points, k; (ii) Each point occurs in the same number of blocks, r; (iii) Each pair of points that is not an edge of G occurs in precisely λ blocks; (iv) Each pair of points that is an edge of G occurs in precisely λ + 1 blocks." Their Theorem 5.2 concerns 3-regular graphs of girth at least 5 with λ = 1, and calls such an object "a design of order n".
 
-**Prior work and verification (20 December 2026).** The prior-work audit found no settlement of order 34 for this exact problem. A cyclic family without a girth bound (Ahmed, Shehzad, Jamil and Rasheed, 2020) does not apply. An independent [Opus referee](audit-opus/AUDIT.md) checked the certificate against the definition with its own checker. The graph is connected, cubic, of girth 5. Every point lies in 12 of the 102 blocks, every one of the 51 edges in exactly 2, and every other pair in exactly 1. The checker rejected every corrupted certificate it was given, and the Lean proof re-checked. Order 28 was open when this page was written; see the update below. Unpublished.
+**Prior work and verification (20 December 2026).** The prior-work audit found no settlement of order 34 for this exact problem. A cyclic family without a girth bound (Ahmed, Shehzad, Jamil and Rasheed, 2020) does not apply. An independent [Opus referee](audit-opus/AUDIT.md) checked the certificate against the definition with its own checker. The graph is connected, cubic, of girth 5. Every point lies in 12 of the 102 blocks, every one of the 51 edges in exactly 2, and every other pair in exactly 1. The checker rejected every corrupted certificate it was given, and the Lean proof re-checked. Order 28 was open when this page was written; see the update below. A second AI reader (Claude) checked the page again on 23 December 2026: it reread the source and recomputed the order-34 design, both order-28 graph lists and the order-28 cover searches (except symmetries of order two and three) with its own programs. Its corrections are included.
 
 **Update (21 December 2026).** Order 28 has since been ruled out for this construction by an exhaustive computer search, reproduced on our other machine: see [cubic neighbourhood design spectrum](../cubic-neighbourhood-design-spectrum/README.md). The order-28 statements below record what was known before that.
 
-**Verdict.** Order **34 is settled positively**. Order **28 remains unresolved**, with three exhaustive exclusions for neighbourhood designs below.
+**Verdict.** Order **34 is settled positively**. For order **28**, this page proves three partial exclusions for neighbourhood designs. The full exclusion of 28 came later, by computer search, on the [companion page](../cubic-neighbourhood-design-spectrum/README.md).
 
 In [Forbes and Rutherford, *A construction for regular-graph designs*, arXiv:2409.10159v2, Theorem 5.2, p. 9](https://arxiv.org/pdf/2409.10159v2#page=9), the exact exception clause is
 
 > except for n ∈ {16, 22} and except possibly for n ∈ {28, 34}.
+
+Published version: A. D. Forbes and C. G. Rutherford, *A construction for regular-graph designs*, J. Combin. Des. 33 (2025), no. 11, 409–417, [doi:10.1002/jcd.21997](https://doi.org/10.1002/jcd.21997).
 
 This removes 34 from the possible exceptions for the construction of §2. I make no independent claim here about the other orders in that theorem.
 
@@ -26,6 +28,8 @@ This removes 34 from the possible exceptions for the construction of §2. I make
 | Symmetry of the completion | All possible prime-order actions, including fixed points | No invariant completion |
 | Girth at least seven | All 21 graph types, unrestricted blocks | No completion |
 | Bipartite | All 11,416 graph types including disconnected graphs | 11,228 eliminated by integer inequalities, 188 by exhaustive cover |
+
+Both lists agree with earlier counts. [Meringer's table](https://www.mathe2.uni-bayreuth.de/markus/reggraphs.html) gives 21 connected cubic graphs of girth at least 7 on 28 vertices. The bipartite graphs are the incidence graphs of the symmetric configurations $`14_3`$, taken up to duality. The list here gives 21,399 configurations, the known number (OEIS A001403; see A. Betten, G. Brinkmann and T. Pisanski, *Counting symmetric configurations v3*, Discrete Appl. Math. 99 (2000), 331–338, [doi:10.1016/S0166-218X(99)00143-2](https://doi.org/10.1016/S0166-218X%2899%2900143-2)). The proofs do not use these counts.
 
 ## Trust and limits
 
@@ -72,6 +76,6 @@ To repeat discovery with the original search programs, run
 
 This optional serial pass compares generated certificates and repeats the discovery-side searches. See [search details](search/README.md) and the [successful run log](searchrun.log). It is slower than verifying the positive result. The seeded randomized lift search, ordering of representatives and heuristic computation of separating weights may depend on the standard library and machine arithmetic. The saved certificates are sufficient for every proof. The price generator uses real-valued iteration to propose weights, but the verifier tests only the resulting integers. The gzip stream need never be written out uncompressed.
 
-## Prior work and open case
+## Prior work
 
-I found no earlier solution in the [prior-work recheck](PRIOR.md). The [arXiv history](https://arxiv.org/abs/2409.10159) still showed v2. Several index endpoints were inaccessible or rate-limited. The search does not establish priority. [NOTES.md](NOTES.md), [CONJECTURES.md](CONJECTURES.md) and [ESCALATION.md](ESCALATION.md) record the work, the unresolved conjecture and the next lead.
+I found no earlier solution in the [prior-work recheck](PRIOR.md). The [arXiv history](https://arxiv.org/abs/2409.10159) still showed v2. Several index endpoints were inaccessible or rate-limited. The search does not establish priority. [NOTES.md](NOTES.md), [CONJECTURES.md](CONJECTURES.md) and [ESCALATION.md](ESCALATION.md) record the work as of 20 December 2026. The conjecture stated there, that no such graph exists at order 28, has since been confirmed by the computer search on the companion page.

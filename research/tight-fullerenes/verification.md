@@ -1,6 +1,6 @@
 # Certificate formats and why the checks work
 
-Run commands from [RESULT.md](RESULT.md) at the workspace root. Both checkers use only the Python standard library. Neither imports the generator, relies on a graph library or uses Python assertions that optimization can turn off.
+Run the commands in [README.md](README.md) from this directory. Both checkers use only the Python standard library. Neither imports the generator, relies on a graph library or uses Python assertions that optimization can turn off.
 
 ## Positive witnesses
 

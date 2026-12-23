@@ -135,7 +135,7 @@ x(t+\tfrac p2)=-x(t),\quad y(t+\tfrac p2)=-y(t),\quad z(t+\tfrac p2)=z(t)\quad\t
 
 **So (B) is false for every such $`r`$, in particular for every $`r\ge35.8645`$.**
 
-*Who did what.* The proof and the program for $`r\ge411471769/11471769\approx35.8683`$ are the AI author's. The step down to $`35.8645`$ was found by the AI referee with a separate program. The session that built this page then added one box to the author's certificate, and the author's program accepts it. So the whole range is checked by two programs. That failure occurs for all sufficiently large $`r`$ already follows from published work, see Section 6. We found no earlier explicit threshold.
+*Who did what.* The proof and the program for $`r\ge411471769/11471769\approx35.8682`$ are the AI author's. The step down to $`35.8645`$ was found by the AI referee with a separate program. The session that built this page then added one box to the author's certificate, and the author's program accepts it. So the whole range is checked by two programs. That failure occurs for all sufficiently large $`r`$ already follows from published work, see Section 6. We found no earlier explicit threshold.
 
 *Regular form at infinity.* Let $`\varepsilon=(r-1)^{-1/2}`$, $`x=a/\varepsilon`$, $`y=b/\varepsilon^2`$, $`z=c/\varepsilon^2`$, and new time $`\tau=t/\varepsilon`$. Then
 

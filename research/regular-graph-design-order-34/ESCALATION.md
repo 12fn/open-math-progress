@@ -1,8 +1,10 @@
+*Update, 21 December 2026: order 28 has since been excluded by computer search, see [cubic neighbourhood design spectrum](../cubic-neighbourhood-design-spectrum/README.md). The text below is the record from 20 December.*
+
 # Assessment
 
 **PARTIAL-PROMISING for the two orders together. DONE at 34.**
 
-The shortlist asked for an example at either missing order. The connected order-34 example reaches that target, and the positive verification is short. I do not think the missing negative or positive answer at 28 is close on this hardware. The remaining graph class includes graphs with many different local structures. Losing every nontrivial block symmetry removes the compression that found the construction at 34.
+The question asked for an example at either missing order. The connected order-34 example reaches that target, and the positive verification is short. I do not think the missing negative or positive answer at 28 is close on this hardware. The remaining graph class includes graphs with many different local structures. Losing every nontrivial block symmetry removes the compression that found the construction at 34.
 
 ## Single best lead for 28
 

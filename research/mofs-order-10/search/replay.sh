@@ -1,5 +1,5 @@
 #!/bin/bash
-# Invoke from the workspace as search/launch search/replay.sh.
+# Invoke from the page directory as search/launch search/replay.sh.
 # Optional discovery replay, writes only into an isolated temporary directory.
 set -euo pipefail
 cd "$(dirname "$0")"/..

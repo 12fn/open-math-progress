@@ -2,7 +2,7 @@
 
 ## 11:26
 
-Read Deza–Dutour arXiv math/0212352v2, in particular §§1, 3 and 7. Target is the existence sentence on p. 29, allowing zigzags of all kinds but excluding even self-intersecting railroads. Only the three Markdown files are present in scout. The proposed "cannot" statement about continuing along the seam fails locally at 4+4-2 = 6 (three face sectors on each side). Reconstructed a cap independently using an inner hexagon with one ear and a wheel on five vertices. A simpler route is to use a consecutive interval of vertices with differences 1,5,6 in the dual. Extremal indices forbid straight circuits. Investigating how far the ends can overlap to reduce small cases.
+Read Deza–Dutour arXiv math/0212352v2, in particular §§1, 3 and 7. Target is the existence sentence on p. 29, allowing zigzags of all kinds but excluding even self-intersecting railroads. The proposed "cannot" statement about continuing along the seam fails locally at 4+4-2 = 6 (three face sectors on each side). Reconstructed a cap independently using an inner hexagon with one ear and a wheel on five vertices. A simpler route is to use a consecutive interval of vertices with differences 1,5,6 in the dual. Extremal indices forbid straight circuits. Investigating how far the ends can overlap to reduce small cases.
 
 ## 11:27
 

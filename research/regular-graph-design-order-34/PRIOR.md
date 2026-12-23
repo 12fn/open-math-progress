@@ -1,6 +1,6 @@
 # Prior-work recheck
 
-Checked 20 December 2026 (workspace date). I found no earlier settlement of either order, or of the three order-28 exclusions here. This is a report of a search with coverage limitations.
+Checked 20 December 2026. I found no earlier settlement of either order, or of the three order-28 exclusions here. This is a report of a search with coverage limitations.
 
 ## Source and citations
 

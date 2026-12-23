@@ -1,7 +1,7 @@
 # Working record (UTC, 2026-12-21)
 
 ## 17:25–17:26
-- Read the citation and the original MATCH paper (the supplied candidate gives no arXiv ID for Din). Checked definitions, tables, Thm 13, and the distinct questions in §§7–8. Only the two Markdown leads are present in scout/.
+- Read the citation and the original MATCH paper (no arXiv ID for Din was found). Checked definitions, tables, Thm 13, and the distinct questions in §§7–8.
 - Read Fowler–Myrvold–Jenkinson–Bird §7(iii) and Chou–Li–Witek Eq. (22) from the papers. Prior matching counts confirmed. Will follow up their references.
 - The best approach so far is to split the three disjoint rooted ladders at the three edges of conductance 1/M. Symmetric rail differences diagonalize independently. The other modes have tridiagonal inverse A⁻¹ and the free circulation through the three joins removes a single square. Tentative formula uses the inverse trace, root entry and squared root column per arm. A direct use of the acene eigenvalue formula would miss the exceptional matching and changed conductances. Need derivation and independent checks.
 

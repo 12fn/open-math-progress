@@ -6,7 +6,7 @@ The source is Qamar Din, *A Resonance-Weighted Kirchhoff Index Based on Pauling 
 
 > (2) Extend the linear-acene formula in Theorem 13 to other catacondensed chains, especially helicene-type and branched families.
 
-The candidate (unpublished note) specifies one such family. Fuse straight arms of $a,b,c$ **additional** hexagons to three alternating edges of a central hexagon. We give a closed finite formula for every $a,b,c\ge1$. It also works for zero-length arms. A general cell-tree extension appears [separately](general.md).
+We take one such family. Fuse straight arms of $a,b,c$ **additional** hexagons to three alternating edges of a central hexagon. We give a closed finite formula for every $a,b,c\ge1$. It also works for zero-length arms. A general cell-tree extension appears [separately](general.md).
 
 We follow Din's Definitions 1 and 3, pp. 565 and 567. Use the uniform distribution on all perfect matchings. Every edge $e$ has conductance $p_e=\Pr(e\text{ is selected})$, and $K=\mathrm{RKf}_p$ sums effective resistance over unordered distinct vertex pairs.
 

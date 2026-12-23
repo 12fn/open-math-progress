@@ -12,7 +12,7 @@ We address their construction in §§1–2 and 5. A design here includes all clo
 
 **Theorem B.** If such a design exists on 28 points, its graph is connected, nonbipartite and of girth five or six. The design has trivial automorphism group. This last condition is on the full block set. It does not imply that the cubic graph itself has trivial automorphism group.
 
-Theorem A settles the 34 case. Theorem B is a necessary condition. The existence question at 28 remains.
+Theorem A settles the 34 case. Theorem B is a necessary condition. It does not by itself decide order 28. That order was later excluded by computer search, see [cubic neighbourhood design spectrum](../cubic-neighbourhood-design-spectrum/README.md).
 
 ## Reduction
 

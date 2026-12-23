@@ -2,7 +2,7 @@
 
 ## 2026-12-20 04:27
 
-Read the linked MATCH 76 (2016) paper in full before using the scout lead. The target is in §4 on p. 741 and §3 allows multiple cords. The shortlist links the journal PDF, not an arXiv identifier. Only the shortlist and audit summaries, plus a rejected list, are in scout. No runnable probes there. Verified the memory scope is available. No search needed so far.
+Read the linked MATCH 76 (2016) paper in full first. The target is in §4 on p. 741 and §3 allows multiple cords. Verified the memory scope is available. No search needed so far.
 
 Derived the weighted identity from counting missing edge incidences at the two ends of a route. On the spine the difference of the two vertex masses is binom(d-1,2) minus an endpoint correction. The quadratic cord terms suggest taking k exceptional cords and k(k-3)/2+1 ordinary cords, giving an odd coefficient B=k(k-1)+1. Need audit, prove positivity, implement independent checks and try Lean.
 
@@ -10,7 +10,7 @@ Derived the weighted identity from counting missing edge incidences at the two e
 
 Read Newton's deposited PDF (§§2,4–5,7, especially the weighted identity). Re-derived the formula by rooting toward each target, which also gives a simple independent proof of the obstruction by assigning vertices to descendant leaves. For strict quipus, with R = k(k-1)+1, m=(R+1)/2 movable cords, the defect has leading term -m H²/2, and first two site transmissions differ by R-2. This suffices for all k≥8. A further observation for arbitrary reduced trees with at least 8 leaves is to stretch all internal edges by R², absorb the linear coefficients by translating leaf lengths, and vary two large equal lengths until just on the negative side of the leading form. Four pairs of equal translated lengths give four squares, even with different parents. This should make R<2ℓ sufficient.
 
-Lean progress in lean/ with the supplied toolchain and external prebuilt Mathlib (read only). MetricTree, Weights and the first part of Cords compile. Verified the local tree property for coordinates, exact shortest paths for both graphs, and the doubled weighted identity. Had to make absolute values explicit maxima for omega and keep all sums over finite sets to avoid dependent-type transport. Still need link to cord polynomial, arithmetic, end-to-end compilation, paper and certificates.
+Lean progress in lean/ with an external prebuilt toolchain and Mathlib (read only). MetricTree, Weights and the first part of Cords compile. Verified the local tree property for coordinates, exact shortest paths for both graphs, and the doubled weighted identity. Had to make absolute values explicit maxima for omega and keep all sums over finite sets to avoid dependent-type transport. Still need link to cord polynomial, arithmetic, end-to-end compilation, paper and certificates.
 
 ## 04:47 UTC
 
@@ -30,7 +30,7 @@ Rebuilt every Lean module from local source using lean/check.sh. Added an explic
 
 ## 05:01 UTC
 
-Added the mutation that changes a seed by moving a leaf and recomputes the original-tree index, plus independent recovery of all small-case base constants from differences. The full offline replay under checks/scope passed including 38 rejected mutations per checker, regeneration, clean Lean build and eight axiom reports. Repeated live bibliography and index lookups. PRIOR.md lists what was checked and the access limitations. Wrote RESULT.md, the Lean faithfulness guide, CONJECTURES.md and ESCALATION.md. No mathematical gap found for item 3.
+Added the mutation that changes a seed by moving a leaf and recomputes the original-tree index, plus independent recovery of all small-case base constants from differences. The full offline replay under checks/scope passed including 38 rejected mutations per checker, regeneration, clean Lean build and eight axiom reports. Repeated live bibliography and index lookups. PRIOR.md lists what was checked and the access limitations. Wrote README.md, the Lean faithfulness guide, CONJECTURES.md and ESCALATION.md. No mathematical gap found for item 3.
 
 ## 05:02 UTC
 

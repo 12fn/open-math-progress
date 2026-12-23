@@ -51,7 +51,7 @@ For a trajectory let $`\mathrm{mean}(x^2z)=\limsup_{T\to\infty}\frac1T\int_0^Tx(
 | $`35.5<r<35.8645`$ | **open** | numerically it changes near 35.86448 |
 | $`r\ge35.8645`$ | **false for every such $`r`$** | one periodic orbit, followed with safe rounding up to $`r=\infty`$ |
 
-The exact threshold in the last row is $`1028682470881/28682470881=35.86449979\ldots`$ The author had proved failure from 35.8683 on. The referee found the better threshold with a separate program. The author's program, given one more box of data, confirms it. A third program, written for the check on our other machine, confirms it too.
+The exact threshold in the last row is $`1028682470881/28682470881=35.86449979\ldots`$ The author had proved failure from 35.8682 on. The referee found the better threshold with a separate program. The author's program, given one more box of data, confirms it. A third program, written for the check on our other machine, confirms it too.
 
 **When is the maximum attained (Theorem 3)?** Let $`1<r\le35.5`$. The averages of $`x^2z`$ over times $`T_n\to\infty`$ tend to $`\beta(r-1)^2`$ exactly when the fraction of time that the trajectory spends away from the two steady states tends to 0. No nonconstant periodic orbit attains the maximum.
 

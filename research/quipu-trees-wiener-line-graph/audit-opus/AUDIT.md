@@ -8,7 +8,7 @@ Theorem 1 holds. For every D ≥ 10 the §2 pattern gives admissible quipu-like 
 
 ## 1. Definitions against the source
 
-I checked against the paper text at `../../../scouts/H-chem-graphs/papers/quad.txt`, which is the MATCH 76 PDF already extracted on this machine.
+I checked against the paper text [extracted from the MATCH 76 PDF; not included here].
 
 - **Main string.** §2 of the paper defines it for quartic quipus as a path u0 u1 … u_{n+1}. Cords are paths attached at the internal vertices u1…un. The end vertices u0 and u_{n+1} are leaves, so the end edges are single edges. proof.md uses exactly this: sites 0…t+2, cords at internal sites only, and end edges of length 1.
 - **Quipu-like and several cords per site.** §3 (p. 741) says the trees are "constructed similarly to quipus, by attaching cords to internal vertices of the main string. The difference is that the vertices on the main string may now have different numbers of cords attached to them." So several cords at one site are allowed. Table 5's T7 has five cords at one vertex. The construction also puts at least one cord on every internal site, so it satisfies even a strict reading of the definition.

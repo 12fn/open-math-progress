@@ -1,6 +1,6 @@
 # DONE
 
-The three-arm question has a closed scalar formula and an all-length proof. The pair-sum version passed Lean. The six-state extension covers general cell trees. The large-size maximum and the four-ring disproof of the proposed minimum are separate results. The status here refers to the candidate. The onset of the maximum theorem and the true minimizing family remain undetermined.
+The three-arm question has a closed scalar formula and an all-length proof. The pair-sum version passed Lean. The six-state extension covers general cell trees. The large-size maximum and the four-ring disproof of the proposed minimum are separate results. The status here refers to the three-arm question. The onset of the maximum theorem and the true minimizing family remain undetermined.
 
 **Single best lead.** Each trivalent cell contributes a cost governed by the product of three incident matching ratios. The leading cubic sum in the suppressed cell tree forces one dominant junction for maximizers. Its sharp stability and the lower-order estimates are in [maximum.md](maximum.md).
 
