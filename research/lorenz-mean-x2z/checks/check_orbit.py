@@ -27,6 +27,39 @@ def total(it):
     for x in it: s += x
     return s
 
+def derivative_test(e, w, a, b, c, ext, cols):
+    """F is quadratic, so F(u+h) - F(u-h) = 2 DF(u)h exactly.  F is written out again here from the text above,
+    with l1 and l2, and compared with the columns of DF for one h with nonzero integer entries in every mode."""
+    zero = acb_poly([]); one = acb_poly([1]); be = acb(BETA)
+    def conv(u, v):
+        R = {}
+        for i, x in u.items():
+            for j, y in v.items(): R[i + j] = R.get(i + j, zero) + x * y
+        return R
+    def F(w, l1, l2, a, b, c):
+        mean = lambda u: sum((u[k] * u[-k] for k in u if -k in u), zero)
+        ac, ab = conv(a, c), conv(a, b)
+        G = {("w", 0): I1 * (a[1] - a[-1]), ("l1", 0): mean(a) - be * c[0],
+             ("l2", 0): mean(b) + be * mean(c) - be * (one + e * e) * c[0]}
+        for k in ac:
+            x, y = a.get(k, zero), b.get(k, zero)
+            G["a", k] = I1 * k * w * x - 10 * (y - e * x)
+            G["b", k] = I1 * k * w * y - (one + e * e) * x + (e + l1) * y + ac[k]
+        for k in ab:
+            z = c.get(k, zero)
+            G["c", k] = I1 * k * w * z - ab[k] + be * e * z + (l2 if k == 0 else zero)
+        return G
+    h = {x: acb_poly([acb((7 * i) % 11 - 5 or 6, (5 * i) % 13 - 6 or 7)]) for i, x in enumerate(ext)}
+    def shifted(s):
+        S = {q: {k: (u.get(k, zero) + s * h[q, k]) for p, k in ext if p == q} for q, u in (("a", a), ("b", b), ("c", c))}
+        return F(w + s * h["w", 0], s * h["l1", 0], s * h["l2", 0], S["a"], S["b"], S["c"])
+    plus, minus, lin = shifted(1), shifted(-1), {}
+    for x, D in zip(ext, cols):
+        for y, p in D.items(): lin[y] = lin.get(y, zero) + p * h[x]
+    for y in set(plus) | set(lin):
+        for z in (plus.get(y, zero) - minus.get(y, zero) - 2 * lin.get(y, zero)).coeffs():
+            assert abs(z).abs_upper() < 1e-20, "derivative formula does not match F at %s" % (y,)
+
 def run_box(bx, K):
     mid, rad = Fraction(bx["eps_mid"]), Fraction(bx["eps_rad"])
     assert rad > 0 and mid - rad >= 0
@@ -93,6 +126,7 @@ def run_box(bx, K):
             for j in a: D["b", k + j] = a[j]
         return D
     cols = [column(q, k) for q, k in ext]
+    derivative_test(e, w, a, b, c, ext, cols)
     # proposed inverse
     J = np.zeros((n, n), complex)
     for j, x in enumerate(ext):
