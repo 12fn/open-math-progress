@@ -6,3 +6,5 @@ regular n=8 ord0=9 ordinf=9 length=494 distinct_z1=494 distinct_s=494
 regular n=9 ord0=10 ordinf=10 length=1004 distinct_z1=1004 distinct_s=1004
 p=1152921504605991121
 regular n=10 ord0=11 ordinf=11 length=2026 distinct_z1=2026 distinct_s=2026
+p=1152921504605991121
+regular n=11 ord0=12 ordinf=12 length=4072 distinct_z1=4072 distinct_s=4072

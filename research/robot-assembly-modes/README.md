@@ -1,6 +1,6 @@
 # How many ways can an n-legged planar robot be put together?
 
-> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee followed every proof, recomputed the counts with separate programs, and [found no error](audit-opus/AUDIT.md). Three optional wording edits have been applied since. **Re-checked on our other machine by a separate AI session** (also Claude): it read all proofs line by line, found no error, and asked for four corrections of wording, which are applied. It also extended the check of the regular design to nine pins, and we ran its program for ten. No outside expert has refereed the proofs, and nothing is formalized in Lean. **One part has a weaker status:** the [count for coincident pins](#theorem-e-pins-that-coincide) was written by the first referee. The AI session that built this page and the second referee checked it, but it was not part of the prior-work audit.
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude). The referee followed every proof, recomputed the counts with separate programs, and [found no error](audit-opus/AUDIT.md). Three optional wording edits have been applied since. **Re-checked on our other machine by a separate AI session** (also Claude): it read all proofs line by line, found no error, and asked for four corrections of wording, which are applied. It also extended the check of the regular design to nine pins, and we ran its program for ten and eleven. No outside expert has refereed the proofs, and nothing is formalized in Lean. **One part has a weaker status:** the [count for coincident pins](#theorem-e-pins-that-coincide) was written by the first referee. The AI session that built this page and the second referee checked it, but it was not part of the prior-work audit.
 
 **A planar robot with $`n`$ legs and a hinged platform, with all its motors locked, can be put together in exactly $`2^{n+1}-4`$ ways over the complex numbers, for almost every design and every $`n\ge3`$.** This proves, for generic designs, a conjecture of Marchi, Mottola, Porta, Thomas and Carricato (2021). All these ways can be real at once, and every even number from 0 up to the maximum occurs.
 
@@ -122,7 +122,7 @@ The search was limited, and we do not claim to be first.
 * **Nothing about a particular robot.** A given design may be special, and for real robots Theorem 1 gives only an upper bound. How many modes a typical design has is not studied.
 * **No collisions, joint limits or paths.** Whether a robot can move from one mode to another without passing a singular position is not treated.
 * **No fast solver.** The degree says how large the smallest polynomial in $`s`$ is. It does not say how best to solve the equations.
-* **Regular design.** For $`n\ge11`$ we do not know whether $`s`$ still tells all modes apart, see [CONJECTURES.md](CONJECTURES.md).
+* **Regular design.** For $`n\ge12`$ we do not know whether $`s`$ still tells all modes apart, see [CONJECTURES.md](CONJECTURES.md).
 * **Legs of other types.** Apart from the locked RPR leg, other chains are not covered.
 
 ## Running the checks
@@ -139,7 +139,7 @@ From this folder, run `bash verify.sh`. It needs Python 3.10 or later and nothin
 
 These programs test finite cases. The theorems rest on the written proofs.
 
-`regular_pins.cpp` is optional too, and takes a few minutes. It treats the regular design for $`n=5`$ to $`10`$ modulo a 60-bit prime. The second referee wrote it. Build and run it with `g++ -O2 -o regular_pins regular_pins.cpp && ./regular_pins 5 10`. Our output is in [regular-pins.txt](regular-pins.txt).
+`regular_pins.cpp` is optional too. It takes a few minutes for $`n=5`$ to $`10`$, and about an hour more for $`n=11`$. It treats the regular design modulo a 60-bit prime. The second referee wrote it. Build and run it with `g++ -O2 -o regular_pins regular_pins.cpp && ./regular_pins 5 11`. Our output is in [regular-pins.txt](regular-pins.txt).
 
 `check_catalogue.py` is optional and not part of `verify.sh`. It looks up the counts for $`n=3`$ to $`12`$ in the public tables, which you have to [download](PRIOR_WORK.md#checksums) yourself.
 

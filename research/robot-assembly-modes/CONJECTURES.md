@@ -18,8 +18,9 @@ Notation is that of [README.md](README.md).
 | 8 | 494 | 494 | proved |
 | 9 | 1004 | 1004 | proved |
 | 10 | 2026 | 2026 | proved |
+| 11 | 4072 | 4072 | proved |
 
-The proofs for $`n=3`$ to $`10`$ combine an exact computation modulo a prime with a [specialization argument](symmetry.md#4-the-exceptional-projection-of-the-symmetric-square). For $`n=9`$ and $`10`$ the computation is [regular_pins.cpp](regular_pins.cpp). The square fails partly because opposite corners of its platform can coincide. The argument for generic lengths does not carry over, because here all sides share one length.
+The proofs for $`n=3`$ to $`11`$ combine an exact computation modulo a prime with a [specialization argument](symmetry.md#4-the-exceptional-projection-of-the-symmetric-square). For $`n=9`$, $`10`$ and $`11`$ the computation is [regular_pins.cpp](regular_pins.cpp). The square fails partly because opposite corners of its platform can coincide. The argument for generic lengths does not carry over, because here all sides share one length.
 
 ## Not studied
 
