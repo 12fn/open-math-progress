@@ -46,8 +46,9 @@ and the kernel-checked examples in [lean/Cdr.lean](lean/Cdr.lean).
 
 * [proof.md](proof.md) proves the move rules, both verification procedures,
   and the contraction recurrence used for the initial search.
-* [truth.bin](truth.bin) gives a decision bit for every signed input
-  through length ten (489,087,897 bytes, with row padding at small sizes).
+* `truth.bin` holds a decision bit for every signed input through length
+  ten (489,087,897 bytes, with row padding at small sizes). It is too large
+  to publish here. `search.cpp` writes it again in about a minute.
   [counts.txt](counts.txt) partitions the positives by the first two
   magnitudes and number of negatives, with a total at every length.
 * [search.cpp](search.cpp) works forward by trying legal first moves
@@ -86,10 +87,13 @@ Python 3.12.3 with only the standard library, and the requested FC tree.
 restricts affinity to CPUs 0–3. The enumerators are single-threaded.
 Temporary files stay in this directory.
 
-To check the delivered certificates without running the search, use
+To write `truth.bin` and check everything against the published `counts.txt`, use
 
 ```sh
+./run g++ -std=c++20 -O3 -Wall -Wextra -pedantic search.cpp -o search
 ./run g++ -std=c++17 -O3 -Wall -Wextra -pedantic check.cpp -o check
+./run ./search truth.bin > regenerated.txt
+cmp counts.txt regenerated.txt
 ./run ./check counts.txt truth.bin
 ./run python3 local.py counts.txt truth.bin
 ./run python3 mutate.py truth.bin
@@ -108,10 +112,7 @@ mutation tests, use
 ```
 
 The complete replay took about eight minutes here. Allow about 0.5 GB
-of additional temporary disk space. If the large binary is absent the
-replay still regenerates and tests it. To keep a fresh copy, after building,
-use `./run ./search truth.bin > regenerated.txt` and
-`cmp counts.txt regenerated.txt`. For the extra undefined-behavior
+of additional temporary disk space. For the extra undefined-behavior
 sanitizer run, use `./run ./sanitize.sh`. This rebuilds both C++ programs,
 compares regenerated files and tests independent counts-only mode.
 That run also passed with no sanitizer diagnostics.
