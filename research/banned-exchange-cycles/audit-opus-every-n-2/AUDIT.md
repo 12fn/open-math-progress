@@ -138,7 +138,7 @@ A working file. Old: `No second person or AI has read the argument.` New: `A sec
 
 One sentence that is safe:
 
-> For every number of agents: if every ordered pair of agents lies on an allowed trading cycle of length at most 6, then the strong core respects improvements (in the strong sense defined here) only when nothing is banned or the allowed cycles are exactly those through one fixed agent. (Computer-assisted proof by an AI; a second AI checked the argument and re-checked the certificates with its own program; no human has checked it.)
+> For every number of agents [from four on; the words were added after the report, since the sentence is false for three agents]: if every ordered pair of agents lies on an allowed trading cycle of length at most 6, then the strong core respects improvements (in the strong sense defined here) only when nothing is banned or the allowed cycles are exactly those through one fixed agent. (Computer-assisted proof by an AI; a second AI checked the argument and re-checked the certificates with its own program; no human has checked it.)
 
 Do not say:
 

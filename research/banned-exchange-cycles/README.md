@@ -112,7 +112,7 @@ In all of the following n ≥ 4, and every ordered pair lies in some legal cycle
 
 In one sentence:
 
-> For every number of agents: if every ordered pair of agents lies on an allowed trading cycle of length at most 6, then the strong core respects improvements (in the strong sense defined here) only when nothing is banned or the allowed cycles are exactly those through one fixed agent. (Computer-assisted proof by an AI; a second AI checked the argument and re-checked the certificates with its own program; no human has checked it.)
+> For every number of agents from four on: if every ordered pair of agents lies on an allowed trading cycle of length at most 6, then the strong core respects improvements (in the strong sense defined here) only when nothing is banned or the allowed cycles are exactly those through one fixed agent. (Computer-assisted proof by an AI; a second AI checked the argument and re-checked the certificates with its own program; no human has checked it.)
 
 As everywhere on this page, blocking groups may not use banned cycles either.
 
