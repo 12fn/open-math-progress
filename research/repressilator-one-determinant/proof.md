@@ -193,7 +193,7 @@ For $`h=3`$ and $`p=4`$: $`260/65=4`$ is steady, and the slope is $`-3\cdot64/65
 
 Why it fails, in one sentence: the sign of $`D_{2n-1}`$ records only whether the number of eigenvalue pairs on the right is even or odd.
 
-**Müller et al.'s criterion and $`R_1`$** (added when this page was built; no referee has read it). For system (1) and odd $`n`$ the rates are 1 and $`\beta`$, $`n`$ times each, and $`K=(\beta S)^n`$ with $`S=-\alpha f'(E_C)>0`$. The phase condition $`\theta(w)=\pi`$ says that $`(1+iw)(\beta+iw)`$ has argument $`\pi/n`$, and $`K=R_1`$ says that its absolute value is $`\beta S`$. So $`\beta-w^2=\beta S\cos(\pi/n)`$ and $`(1+\beta)w=\beta S\sin(\pi/n)`$. Eliminating $`w`$ gives
+**Müller et al.'s criterion and $`R_1`$** (added when this page was built; an AI referee redid the calculation but did not compare it with the paper). For system (1) and odd $`n`$ the rates are 1 and $`\beta`$, $`n`$ times each, and $`K=(\beta S)^n`$ with $`S=-\alpha f'(E_C)>0`$. The phase condition $`\theta(w)=\pi`$ says that $`(1+iw)(\beta+iw)`$ has argument $`\pi/n`$, and $`K=R_1`$ says that its absolute value is $`\beta S`$. So $`\beta-w^2=\beta S\cos(\pi/n)`$ and $`(1+\beta)w=\beta S\sin(\pi/n)`$. Eliminating $`w`$ gives
 
 ```math
 \frac{\beta}{(1+\beta)^2}=\frac{1-S\cos(\pi/n)}{S^2\sin^2(\pi/n)}.

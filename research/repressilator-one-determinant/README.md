@@ -1,6 +1,6 @@
 # Can one number tell whether a ring of genes is stable?
 
-> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). One fresh AI referee (Claude) read them, and a separate AI audit looked for prior work. Then a second AI session of the same model family, on our other machine, redid the proofs with its own programs and found nothing to correct in proof.md. The [extension](extension.md) was found by the referees; its Proposition D has had no separate referee. **Lean checks the example with five genes and two with seven, not the general theorem**, see below.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). One fresh AI referee (Claude) read them, and a separate AI audit looked for prior work. Then a second AI session of the same model family, on our other machine, redid the proofs with its own programs and found nothing to correct in proof.md. The [extension](extension.md) was found by the referees; its Proposition D was found by the second referee and then checked by a further AI referee. **Lean checks the example with five genes and two with seven, not the general theorem**, see below.
 
 **No, not for rings with an odd number of genes from five on. For three genes, yes.** Tyler, Shiu and Walton conjectured in 2019 that the sign of one determinant decides stability for every odd ring. They proved it for three genes. For every odd number from five on it is false. The determinant can be positive although the steady state is unstable.
 
@@ -107,7 +107,7 @@ Page and Perez-Carrasco (2018): **the steady state is stable if and only if $`K<
 
 ## Which sets of determinants do decide?
 
-This part is in [extension.md](extension.md). It was found by the AI referees, and no search for prior work was made for it. For odd $`n`$:
+This part is in [extension.md](extension.md). It was found by the AI referees, and no search for prior work was made for it. For odd $`n\ge3`$:
 
 * **No single determinant decides** if $`n\ge5`$, and neither does the pair $`D_{2n-1},D_{2n}`$. Every deciding set contains $`2n-1`$ or $`2n`$.
 * **The odd set $`\{n+2,n+4,\ldots,2n-1\}`$ decides.** This follows from the authors' Theorem 8 and the Liénard–Chipart criterion. We give a second proof. For $`n\ge7`$ none of its last three members can be dropped.
@@ -129,7 +129,7 @@ Lean 4 with Mathlib checks two files. Only the axioms `propext`, `Classical.choi
 * **The conjecture, the case of three genes (Corollary 9), "stable implies all determinants positive" and the reduction to $`D_{n+2},\ldots,D_{2n-1}`$ (Theorem 8), and the caution:** Jonathan Tyler, Anne Shiu and Jay Walton, [*J. Math. Biol.* 78 (2019), 2341–2368](https://doi.org/10.1007/s00285-019-01346-3), [arXiv:1808.00595](https://arxiv.org/abs/1808.00595v2).
 * **The correct test for unequal rates, and the count of unstable pairs:** Karen M. Page and Ruben Perez-Carrasco, [*J. R. Soc. Interface* 15 (2018), 20180157](https://doi.org/10.1098/rsif.2018.0157).
 * **A stability criterion for the ring with equal genes:** Stefan Müller and co-authors (2006), as quoted by Tyler, Shiu and Walton.
-* **What we add**, as far as a limited search shows: the conjecture is false for every odd $`n\ge5`$, the exact set where the test errs, the explicit examples, and the statements about sets of determinants.
+* **What we add**, as far as a limited search shows: the conjecture is false for every odd $`n\ge5`$, the exact set where the test errs, and the explicit examples. We also prove the statements about sets of determinants in [extension.md](extension.md). That the odd set decides was known; for the others we made no search.
 
 We found no earlier refutation, but we do not claim to be first. More names are in [PRIOR_WORK.md](PRIOR_WORK.md).
 
@@ -139,7 +139,7 @@ We found no earlier refutation, but we do not claim to be first. More names are 
 * "Stable" means, as in the paper, that all eigenvalues have negative real part. At $`K=R_1`$ this says nothing about the full nonlinear system.
 * The paper's theorems are not affected. Only the step from three genes to all odd numbers fails.
 * We compared the wording with the arXiv version, not with the journal version.
-* The final page with its programs has not been run on our other machine yet. The second referee worked there with its own programs and did not compile the Lean file.
+* On our other machine the main mode of `verify.sh` (in a copy without its clean-up line) and `audit/own.py` passed. The Lean files were not compiled there.
 
 ## Running the checks
 

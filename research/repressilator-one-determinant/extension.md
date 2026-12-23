@@ -1,6 +1,6 @@
 # Which Hurwitz determinants decide stability of an odd ring?
 
-> **Status.** AI-generated, no human check. *Propositions A and C and Lemma B* were found by the first AI referee of [proof.md](proof.md). The supervising AI session redid their proofs. A second AI referee redid them again and recomputed all signs with its own program. This was a second AI session of the same model family, on our other machine. It found no wrong step and asked for clearer wording, which is now in the text. *Proposition D* was found by that second referee. The supervising session checked its indices by hand, and the session that built this page checked proof and signs; no separate referee has read it. No search for prior work was made for any statement on this page. Lean checks only the two examples for seven genes in Proposition C, see [lean/faithfulness.md](lean/faithfulness.md).
+> **Status.** AI-generated, no human check. *Propositions A and C and Lemma B* were found by the first AI referee of [proof.md](proof.md). The supervising AI session redid their proofs. A second AI referee redid them again and recomputed all signs with its own program. This was a second AI session of the same model family, on our other machine. It found no wrong step and asked for clearer wording, which is now in the text. *Proposition D* was found by that second referee. The supervising session checked its indices by hand, and the session that built this page checked proof and signs. A further AI referee then redid the proof and tested it with its own exact program in 1114 cases, $`n=3,5,7,9,11`$. That referee also gave the direct proof that $`M\ge0`$. No search for prior work was made for any statement on this page. Lean checks only the two examples for seven genes in Proposition C, see [lean/faithfulness.md](lean/faithfulness.md).
 
 The setting and notation are those of [proof.md](proof.md): $`P=Q+K`$, $`N=2n`$, $`n`$ odd, positive rates.
 
@@ -69,7 +69,7 @@ For larger odd $`n`$ apply Lemma B $`2(n-7)`$ times, each new rate chosen after 
 D_{n+1}(K)=D_{n+1}(0)+(-1)^{n+3}K\,M,
 ```
 
-where $`M`$ is the minor of the Hurwitz matrix of $`Q`$ with rows $`1,\ldots,n`$ and columns $`1,3,4,\ldots,n+1`$. All roots of $`Q`$ are negative. The Hurwitz matrix of a polynomial with all roots on the left is totally nonnegative (Asner 1970), so $`M\ge0`$. As $`n`$ is odd, $`D_{n+1}(K)\ge D_{n+1}(0)`$. At $`K=0`$ all determinants are positive by Routh–Hurwitz.
+where $`M`$ is the minor of the Hurwitz matrix of $`Q`$ with rows $`1,\ldots,n`$ and columns $`1,3,4,\ldots,n+1`$. All roots of $`Q`$ are negative. The Hurwitz matrix of a real polynomial with positive leading coefficient and all roots on the left is totally nonnegative (Asner 1970), so $`M\ge0`$. For real negative roots this can be seen directly. Let $`H(Q)=(c_{2i-j})`$ with rows $`1,\ldots,n`$ and columns $`1,\ldots,2n`$. Multiplying a polynomial by $`z+a`$ changes $`c_m`$ to $`c_m+a\,c_{m-1}`$, that is, it adds $`a`$ times column $`j+1`$ to column $`j`$ (column $`2n+1`$ is zero in these rows). So $`H(Q)=E\,B(a_1)\cdots B(a_{2n})`$. Here $`E`$ has the entry 1 at the places $`(i,2i)`$ and 0 elsewhere, and $`B(a)`$ has 1 on the diagonal, $`a`$ directly below it and 0 elsewhere. All minors of $`E`$ and of $`B(a)`$ are $`\ge0`$, so by the Cauchy–Binet formula all minors of $`H(Q)`$ are $`\ge0`$. As $`n`$ is odd, $`D_{n+1}(K)\ge D_{n+1}(0)`$. At $`K=0`$ all determinants are positive by Routh–Hurwitz.
 
 2. All coefficients of $`P`$ are positive. Then, by Liénard and Chipart, all roots are on the left if and only if the determinants with odd index are positive, and also if and only if those with even index are positive. By part 1 those with index at most $`n+1`$ are always positive. Since $`n+1`$ is even, the remaining odd indices are $`n+2,\ldots,2n-1`$ and the remaining even ones $`n+3,\ldots,2n`$.
 
@@ -90,4 +90,4 @@ The step in Proposition A (one simple pair on the axis and all other roots on th
 
 ## Reference
 
-* B. A. Asner, Jr., *On the total nonnegativity of the Hurwitz matrix*, SIAM J. Appl. Math. 18(2) (1970), 407–414, [doi:10.1137/0118035](https://doi.org/10.1137/0118035). We did not open it; the theorem is cited as known. In the 20 rate vectors tested, $`M\ge0`$.
+* B. A. Asner, Jr., *On the total nonnegativity of the Hurwitz matrix*, SIAM J. Appl. Math. 18(2) (1970), 407–414, [doi:10.1137/0118035](https://doi.org/10.1137/0118035). We did not open it, and the proof above does not need it. In the 20 rate vectors tested, $`M\ge0`$.
