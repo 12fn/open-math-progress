@@ -144,7 +144,7 @@ In each direction all inversions incident to any one item have the same sign in 
 ```
 This diverges for $`q=n`$. At $`n=4,q=5`$ we get $`K=7`$, $`F=22>21`$. At $`n=5,q=101`$ the values are $`K=104`$, $`K(s^{-1})=404`$, $`F=508>312`$. This also explains the issue with asserting inverse invariance of (11) for a fixed table. If instead one transports each effective weight and both indices of the distance matrix by $`s`$ for the inverse, corresponding inverted pairs have the same costs and the two endpoint signs reverse. Then $`R`$ is unchanged by (A), and the examples in Sections 5–6 do not establish those stronger conclusions for that convention.
 
-**Scope.** No proof of a uniform upper bound for $`K/F`$ with unrestricted $`h`$ is given here. The failure of a step in Lemma 13 by itself would not refute that lemma. The six-item disproof uses neither the validity of Theorem 17 nor the separate fixed-label examples.
+**Scope.** No proof of a uniform upper bound for $`K/F`$ with unrestricted $`h`$ is given here. A [later page](../metric-kendall-footrule-constant/README.md) proves $`K\le2.53\,R`$, so $`K\le5.06\,F`$. The failure of a step in Lemma 13 by itself would not refute that lemma. The six-item disproof uses neither the validity of Theorem 17 nor the separate fixed-label examples.
 
 ## 7. Reduction for fixed-label prefixes
 
