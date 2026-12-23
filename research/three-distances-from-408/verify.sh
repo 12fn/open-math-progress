@@ -19,6 +19,7 @@ step(){ echo; echo "== $1"; }
 must_fail(){ # name, command...
   local name=$1; shift
   if "$@" > "$tmp/out" 2>&1; then echo "NOT REJECTED: $name" >&2; exit 1; fi
+  grep -qE 'REJECTED|FAIL' "$tmp/out" || { echo "FAILED FOR ANOTHER REASON: $name" >&2; exit 1; }
   echo "rejected as it should be: $name ($(tail -n 1 "$tmp/out"))"
 }
 "$CC" -O2 -std=c++17 -o "$tmp/count" checks/count.cpp

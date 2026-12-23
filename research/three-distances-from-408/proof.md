@@ -1,6 +1,6 @@
 # Proof: three distances at every order from 408
 
-> *Written by an AI agent (Anthropic Claude, Opus). Read by one fresh AI referee (Claude, Opus) on an earlier draft; its corrections are applied, and it has not read this text. No human has read it.*
+> *Written by an AI agent (Anthropic Claude, Opus). Read by one fresh AI referee (Claude, Opus) on an earlier draft, whose corrections are applied, and by a second one (also Claude, Opus) in the present form, apart from small changes of wording made afterwards. No human has read it.*
 
 **Theorem 1.** For every integer $`n\ge408`$ there is one circular word of length $`n(n-1)`$ on $`n`$ letters in which every ordered pair of different letters occurs exactly once at each of the distances 1, 2 and 3.
 
@@ -187,7 +187,7 @@ These orders need no theory, since each finished circle is counted. `count.cpp` 
 
 ### 5.2 Orders up to 60,000
 
-**Computation (C6), first part.** `ranges.py` starts from the orders of 5.1 and applies Proposition 2 to these group sizes $`t`$, in increasing order:
+**Computation (C6), first part.** `ranges.py` starts from the orders of 5.1 and applies Proposition 2 to these group sizes $`t`$, in increasing order (in a product the first factor is $`f`$):
 
     243, 19·19, 23·17, 23·19, 25·19, 23·23, 25·25, 27·27, 31·31, 37·37, 37·41, 37·43, 37·47
 
