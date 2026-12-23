@@ -61,4 +61,4 @@ For one window and $`r_2=10^5`$ the computed minimizer agrees:
 | 0.708 | 1.1487 | 1.1487 | 1.4124 |
 | 0.9 | 1.0408 | 1.0407 | 1.1111 |
 
-The last column is there because an earlier draft gave $`1/q`$, which is wrong. The table was made with the referee's program [dose_size.py](audit-opus/dose_size.py) and agrees with ours. For windows before the last, floating point cannot resolve the amounts. What is proved is only the bound $`4\ell r_2`$ for large $`r_2`$, for the choice of $`q`$ made there.
+The last column is there because an earlier draft gave $`1/q`$, which is wrong. The table was made with the referee's program [dose_size.py](audit-opus/dose_size.py) and agrees with ours. For windows before the last, the amounts are lost in rounding if $`G`$ itself is minimized. If the derivative in each $`u_h`$ is scaled by its own size near window $`h`$, they can be computed. For $`N\le3`$ and $`r_2`$ up to 12800 an AI referee found nearly the same ratio $`v`$ in all windows. What is proved is only the bound $`4\ell r_2`$ for large $`r_2`$, for the choice of $`q`$ made there.

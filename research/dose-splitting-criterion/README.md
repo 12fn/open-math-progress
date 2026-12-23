@@ -1,6 +1,6 @@
 # When is an on/off schedule optimal in a two-type treatment model?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** One AI agent (Anthropic Claude) wrote the results. One AI referee (also Claude, in a separate session) read every step of the proofs, found no error in them, and certified the five numerical examples with its own program. The referee asked for seven changes, one of them a wrong constant in a remark. All are applied. The referee has not read the corrected text. This page has not been re-checked on our other machine yet. **One file has a weaker status:** the [one-variable form](one-variable-form.md) was written by the referee and checked by one more AI session. Nothing on this page is in Lean.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** One AI agent (Anthropic Claude) wrote the results. A first AI referee (also Claude, in a separate session) read every step of the proofs, found no error in them, and certified the five numerical examples with its own program. This referee asked for seven changes, one of them a wrong constant in a remark. All are applied. **Re-checked on our other machine by a separate AI session** (also Claude): it derived every theorem again and certified the five examples with one more program of its own. It found one sentence about the scope of (C) that was wrong, some imprecise wording and gaps in the tests, all now corrected. It also added the remark on one fixed exchange rate in section 1.2 of the proofs, which one more AI session has read. It opened none of the sources and made no search for earlier work. **One file has a weaker status:** the [one-variable form](one-variable-form.md) was written by the referee and checked by one more AI session. Nothing on this page is in Lean.
 
 This is mathematics about a published model. It is **not** advice about treating people, and nothing here should be read that way.
 
@@ -37,7 +37,7 @@ Take no growth and the limit of short windows, in which each window acts as an i
 
 In words: for no mixture is there an amount below the largest one that has more effect per unit, where effect means $`-\ln\varphi_w`$.
 
-This is a condition on the coefficients for **all** exchange rates at once. For one given exchange rate, number of windows and start, (C) is sufficient but not necessary.
+This is a condition on the coefficients for **all** exchange rates at once. For one given exchange rate, number of windows and start, (C) is sufficient but not necessary. If only the exchange rate is given, and the number of windows, the start and the weights may be anything, (C) can be necessary too. For equal $`\beta`$ this is so whenever the two exchange rates are equal, at any speed ([remark in section 1.2 of the proofs](proof.md#12-if-c-fails)). An AI referee found this.
 
 ## The closed form for equal $`\beta`$
 
@@ -104,7 +104,7 @@ The source uses Table 1 for weights (1,1) and 30 windows, not for this case. R1 
 
 If (C) holds, look at one window and keep the others fixed. The logarithm of the objective lies above the straight line between "nothing" and "full amount". Do this for all windows. The result is a function that is linear in each amount. Cells that are of one type at one window are more likely to be of the same type at another, and this gives the function mixed differences of one sign. So shifting an amount between two windows, in one of the two directions, does not raise it. After finitely many shifts the schedule is on/off.
 
-If (C) fails for a share $`w`$ and an amount $`x`$, take exchange so fast that the mixture $`w`$ is restored before every window. Then equal amounts $`x`$ leave fewer cells than any on/off schedule with the same total.
+If (C) fails for a share $`w`$ and an amount $`x`$, take exchange so fast that the mixture $`w`$ is restored before every window. We may take $`x=D_{\max}m/N`$, since (C) also fails for nearby $`x`$. Then $`N`$ equal amounts $`x`$ leave fewer cells than any on/off schedule with the same total.
 
 For equal $`\beta`$ the worst case is half the largest amount, in a mixture where this amount leaves equally many cells of both types. That gives the closed form.
 
@@ -112,7 +112,7 @@ For equal $`\beta`$ the worst case is half the largest amount, in a mixture wher
 
 * **The criterion is uniform over exchange rates.** For one given exchange rate, number of windows and start, on/off can be optimal although (C) fails.
 * **It is for no growth and instantaneous windows.** For windows of finite length we have it only for equal $`\beta`$, and only in the direction that (C) is enough. With growth there is only Corollary 3, without a bound on how slow is slow enough.
-* **Growth can change the picture.** The minimizers of Theorem 3 and of the five examples need fast growth. (C) fails in all five examples, in floating point. That is consistent, but it does not explain why the minimizers of the model leave part of the total unused there.
+* **Growth can change the picture.** The minimizers of Theorem 3 and of the five examples are critical points. In this model, with the steady-state start, that needs a growth rate above $`\gamma_1+\gamma_2`$ ([Proposition B](../two-window-treatment-split/proof.md#71-proposition-b-a-condition-for-the-second-clause)). (C) fails in all five examples, in floating point. That is consistent, but it does not explain why the minimizers of the model leave part of the total unused there.
 * **Theorems 2 and 3 say that such coefficients exist.** They do not say that they are typical. Those in the proofs are extreme. We have no certified example for 30 windows.
 * **Weights (1,1) with equal ratios:** minimizers strictly inside the limits are certified for two windows only.
 * We do not dispute the authors' reported runs.
@@ -134,7 +134,7 @@ From this folder, run `bash verify.sh`. It takes about two minutes. It needs Pyt
 
 | Program | What it does | Kind |
 |---|---|---|
-| [second_check.py](checks/second_check.py), [test_second_check.py](checks/test_second_check.py) | Certifies all five examples. The tests plant 12 errors in the problems and 16 in the program. | rigorous (ball arithmetic) |
+| [second_check.py](checks/second_check.py), [test_second_check.py](checks/test_second_check.py) | Certifies all five examples. The tests plant 12 errors in the problems and 18 in the program. | rigorous (ball arithmetic) |
 | [tm_check.cpp](audit-opus/tm_check.cpp) | The referee's program. Certifies all five. | rigorous (rounded outward) |
 | [edge_enclosure.cpp](checks/edge_enclosure.cpp) | The program of the earlier page. Certifies E2 and R1. | rigorous (intervals) |
 | [check_criterion.py](checks/check_criterion.py) | Theorem 1 and Corollaries 1 and 2 on random cases. | floating point |

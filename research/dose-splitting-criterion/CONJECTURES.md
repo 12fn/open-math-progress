@@ -22,11 +22,11 @@ Nothing here is proved. AI-generated. Notation follows [proof.md](proof.md). The
 
 **Conjecture.** In the limit problem of Theorem 3 the best amounts, measured by $`L_1(D_h)`$, seem to be asymptotic to $`v\,\ell r_2`$ as $`r_2\to\infty`$ with $`q`$ fixed, where $`v`$ solves $`v\,(1-(1-q)e^{-qv})=1`$.
 
-**Evidence.** Floating point for the last window and a heuristic balance ([dose_size.py](audit-opus/dose_size.py), [one-variable-form.md](one-variable-form.md)). An earlier version said $`\ell r_2/q`$, which is wrong. Proved: at most $`4\ell r_2`$ for large $`r_2`$, for the $`q`$ chosen in the proof.
+**Evidence.** Floating point (for the last window, and by a later AI referee for all windows with $`N\le3`$) and a heuristic balance ([dose_size.py](audit-opus/dose_size.py), [one-variable-form.md](one-variable-form.md)). An earlier version said $`\ell r_2/q`$, which is wrong. Proved: at most $`4\ell r_2`$ for large $`r_2`$, for the $`q`$ chosen in the proof.
 
 ## 5. One given exchange rate
 
-**Question.** For fixed $`\gamma`$, number of windows and start, only some shares $`w`$ matter in the criterion. What is the sharp condition then? Known only for complete mixing ([remark in section 1.2](proof.md#12-if-c-fails)).
+**Question.** For fixed $`\gamma`$, number of windows and start, only some shares $`w`$ matter in the criterion. What is the sharp condition then? Known for complete mixing. For fixed $`\gamma`$ but free $`N`$, start and weights, and equal $`\beta`$, the condition is still (C) if the steady-state share of the type with the larger $`\alpha`$ is at most $`1/(1+e^{-\lvert\alpha_1-\alpha_2\rvert D_{\max}/2})`$ ([remarks in section 1.2](proof.md#12-if-c-fails)).
 
 ## 6. A uniform range for slow growth
 

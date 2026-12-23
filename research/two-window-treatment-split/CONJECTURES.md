@@ -55,7 +55,7 @@ With two windows and random window lengths, a strict split was best on a grid in
 
 **Question.** Give an explicit bound that separates Propositions C and D: how large must $`\beta`$ be, compared with the difference of the two values of $`\alpha`$, so that on/off is best?
 
-**Answered without growth, uniformly over the switching rates.** For equal $`\beta`$ the border is $`\beta=\frac4{D_{\max}^2}\ln\cosh\frac{\lvert\alpha_1-\alpha_2\rvert D_{\max}}4`$. At or above it some on/off schedule is optimal for all switching rates, starts and weights. Below it there are, for every $`N>m\ge1`$, switching rates for which none is. See [dose-splitting-criterion](../dose-splitting-criterion/README.md), also for unequal $`\beta`$ and slow growth. Still open: the border for one given switching rate.
+**Answered without growth, uniformly over the switching rates.** For equal $`\beta`$ the border is $`\beta=\frac4{D_{\max}^2}\ln\cosh\frac{\lvert\alpha_1-\alpha_2\rvert D_{\max}}4`$. At or above it some on/off schedule is optimal for all switching rates, starts and weights. Below it there are, for every $`N>m\ge1`$, switching rates for which none is. See [dose-splitting-criterion](../dose-splitting-criterion/README.md), also for unequal $`\beta`$ and slow growth. For equal $`\beta`$ and equal switching rates the border is the same for each single rate, if the number of windows, the start and the weights are free. Still open: the border for one given switching rate, number of windows and start.
 
 ## 7. Uniqueness
 

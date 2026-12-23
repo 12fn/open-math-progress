@@ -64,6 +64,26 @@ def rigorous(M):
             ref=fl(c[:3]+((n0[0]*(1+a/1e3),n0[1]*(1+b/1e3),1),)+c[4:],D)
             if any(abs(ref[i]-float(n[i].mid()))>float(n[i].rad())+1e-10 for i in (0,1)): return False
     return True
+def covers(M):
+    """The jobs must cover [0,3] on all three edges, and a cell must be handed over with its whole range of amounts."""
+    arb,pool,cell=M.arb,M.Pool,M.cell; jobs=[]; got=[]
+    class Fake:
+        def __enter__(self): return self
+        def __exit__(self,*a): return False
+        def imap_unordered(self,f,j): jobs.extend(j); return iter(())
+    M.Pool=lambda n:Fake()
+    try:
+        M.certify(M.CASES['E2'],1,False); M.cell=lambda q,Dc,D,dD,w,NW=32: got.append((D,w))
+        for ed,at in ((0,lambda u:(0,u)),(1,lambda u:(u,0)),(2,lambda u:(u,3-u))):
+            end=0
+            for u,l in sorted((u,l) for _,e,u,l in jobs if e==ed):
+                if u>end: return False
+                end=max(end,u+l)
+            if end<3: return False
+            M.edge_cell(M.setup(M.CASES['E2']),ed,.5,.25); D,w=got[-1]
+            if w<.125 or not all(D[i].contains(arb(at(u)[i])) for u in (.5,.625,.75) for i in (0,1)): return False
+    finally: M.Pool,M.cell=pool,cell
+    return True
 def alt(case,**kw):
     names=['r','g','al','n0','T','pt','p','bd']; c=list(S.CASES[case])
     for a,v in kw.items(): c[names.index(a)]=v
@@ -79,8 +99,10 @@ PROG=[("sc*(r[i]-g[i])","sc*(r[i]-g[1-i])"),
 RIGOUR=[("if all(B[i].contains(N[i]) for i in range(n)): break","break"),   # no check of the a priori box
  ("H=arb(h/2,h/2)","H=arb(h/2,h/4)"),                                     # the box covers only part of the step
  ("e=[m[i]-c[i] for i in (0,1)]","e=[arb(0),arb(0)]")]                    # the centring error is dropped
+COVER=[("for i in range(48) for ed","for i in range(40) for ed"),          # the end of each edge is left out
+ ("U=arb(u+w,w)","U=arb(u+w,w/2)")]                                         # only half of each cell is enclosed
 if __name__=='__main__':
-    assert agrees(S); print('second_check.py agrees with DOP853 at',3*len(S.CASES),'points and on as many cells')
+    assert covers(S); assert agrees(S); print('second_check.py agrees with DOP853 at',3*len(S.CASES),'points and on as many cells')
     assert rigorous(S); print('second_check.py passes the two tests of rigour')
     for k in S.CASES:
         print(k); assert S.certify(S.CASES[k])
@@ -95,4 +117,8 @@ if __name__=='__main__':
         assert SRC.count(a)==1,a
         M=types.ModuleType('alt'); exec(compile(SRC.replace(a,b),'alt','exec'),M.__dict__)
         assert not rigorous(M),('NOT NOTICED',a,b); print('noticed:',a,'->',b)
-    print('ALL TESTS PASSED:',len(S.CASES),'certified,',len(BAD),'altered problems refused,',len(PROG)+len(RIGOUR),'altered programs noticed')
+    for a,b in COVER:
+        assert SRC.count(a)==1,a
+        M=types.ModuleType('alt'); exec(compile(SRC.replace(a,b),'alt','exec'),M.__dict__)
+        assert not covers(M),('NOT NOTICED',a,b); print('noticed:',a,'->',b)
+    print('ALL TESTS PASSED:',len(S.CASES),'certified,',len(BAD),'altered problems refused,',len(PROG)+len(RIGOUR)+len(COVER),'altered programs noticed')

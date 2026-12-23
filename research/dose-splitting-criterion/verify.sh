@@ -39,6 +39,10 @@ if command -v "$CXX" >/dev/null 2>&1; then
   must_refuse "E2 with a bound below the value at the point" "$tmp/tm" 140000 345000 50 11000 270000 990000 1100 5 1105 31 1287 1409 0 1 28400
   must_refuse "E2 with the weights of the types exchanged" "$tmp/tm" 140000 345000 50 11000 270000 990000 1100 5 1105 31 1287 1409 1 0 28600
   must_refuse "E1 with both amounts 1.5, on the edge" "$tmp/tm" 346000 32000 10 30 3900000 36000 3 1 4 51 1500 1500 1 1 8760000
+  must_refuse "E1 with a bound above the true minimum on the edge sum=3" "$tmp/tm" 346000 32000 10 30 3900000 36000 3 1 4 51 1230 1350 1 1 8787000
+  same_value()  { local v=$1; shift; "$@" >"$tmp/out" || true; grep -qF "point e in [$v" "$tmp/out" || { cat "$tmp/out"; echo "WRONG VALUE, expected $v"; exit 1; }; echo "same value as second_check.py: $v"; }
+  same_value 0.87499844 "$tmp/tm" 346000 32000 10 30 3900000 36000 3 1 4 51 1230 1350 1 1 8760000
+  same_value 0.002841992 "$tmp/tm" 140000 345000 50 11000 270000 990000 1100 5 1105 31 1287 1409 0 1 28600
   must_pass "E2, edge_enclosure" "$tmp/edge" 14000 34500 5 1100 27000 99000 9000 33000 1100 1105 5 31 1287 1409 0 1 28600
   must_pass "R1, edge_enclosure" "$tmp/edge" 15000 34000 40 1200 30000 99000 10000 33000 30 31 1 31 1274 1417 0 1 217500
   must_refuse "E2 with a wrong ratio, edge_enclosure" "$tmp/edge" 14000 34500 5 1100 27000 99000 18000 66000 1100 1105 5 31 1287 1409 0 1 28600
