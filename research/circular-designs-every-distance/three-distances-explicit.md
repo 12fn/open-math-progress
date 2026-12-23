@@ -6,7 +6,7 @@
 ```
 contains every ordered pair of different letters exactly once. In particular it contains no equal pair.
 
-This is the directed problem without self-pairs of [Aldred, Bailey, McKay and Wanless](https://doi.org/10.1093/biomet/asu036). The number 1,700,000 is what this argument gives. It is not claimed to be the true threshold.
+This is the directed problem without self-pairs of [Aldred, Bailey, McKay and Wanless](https://doi.org/10.1093/biomet/asu036). The number 1,700,000 is what this argument gives. It is not the true threshold: a [later proof](../three-distances-from-408/proof.md) gives every order from 408.
 
 **What is on paper and what is computed.** The argument is on paper, but it uses finite computations: the listed words of orders 17 to 33, one permutation table for the field of order 25, the join permutations of 67 field orders, and a table of bounds together with the range $`1\,700\,000\le n\le8\,000\,000`$ in §6. They are listed in §8 with the programs that repeat them. One fact is taken from the [earlier page](../three-distance-circular-designs/README.md): its multiplication lemma, which gives circles at all odd multiples of 243.
 

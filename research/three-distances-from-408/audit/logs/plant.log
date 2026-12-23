@@ -1,0 +1,40 @@
+19.17.3.txt change_state | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22', '3'] | author: reject AssertionError: pairs not kept
+19.17.3.txt swap_two_letters | referee: ['2:11', '2:21'] | author: reject AssertionError: pairs not kept
+19.17.3.txt swap_images | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22', '3'] | author: reject AssertionError: pairs not kept
+19.17.3.txt change_group_label | referee: ['2:22'] | author: reject AssertionError: pairs not kept
+19.17.3.txt group_twice | referee: ['1', '2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: every group circle has exactly one cut
+19.17.3.txt join_param | referee: ['join'] | author: reject AssertionError: join property fails
+19.17.3.txt swap_directions | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: pairs not kept
+19.17.3.txt drop_switch | referee: ['1', '3'] | author: reject AssertionError
+19.17.3.txt two_cycles | referee: ['3'] | author: reject AssertionError: more than one circle
+19.17.3.txt free_L0 | referee: ACCEPT | author: ACCEPT
+27.17.1.txt change_state | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: pairs not kept
+27.17.1.txt swap_two_letters | referee: ['2:11', '2:21'] | author: reject AssertionError: pairs not kept
+27.17.1.txt swap_images | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22', '3'] | author: reject AssertionError: pairs not kept
+27.17.1.txt change_group_label | referee: ['2:22'] | author: reject AssertionError: pairs not kept
+27.17.1.txt group_twice | referee: ['1', '2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: every group circle has exactly one cut
+27.17.1.txt join_param | referee: ['join'] | author: reject AssertionError: not one cycle
+27.17.1.txt swap_directions | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: pairs not kept
+27.17.1.txt drop_switch | referee: ['1'] | author: reject AssertionError
+27.17.1.txt two_cycles | referee: ['3'] | author: reject AssertionError: more than one circle
+27.17.1.txt free_L0 | referee: ACCEPT | author: ACCEPT
+37.33.3.txt change_state | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: pairs not kept
+37.33.3.txt swap_two_letters | referee: ['2:11', '2:21'] | author: reject AssertionError: pairs not kept
+37.33.3.txt swap_images | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22', '3'] | author: reject AssertionError: pairs not kept
+37.33.3.txt change_group_label | referee: ['2:22'] | author: reject AssertionError: pairs not kept
+37.33.3.txt group_twice | referee: ['1', '2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: every group circle has exactly one cut
+37.33.3.txt join_param | referee: ['join'] | author: reject MemoryError
+37.33.3.txt swap_directions | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: pairs not kept
+37.33.3.txt drop_switch | referee: ['1', '3'] | author: reject AssertionError
+37.33.3.txt two_cycles | referee: ['3'] | author: reject AssertionError: more than one circle
+37.33.3.txt free_L0 | referee: ACCEPT | author: ACCEPT
+243.18.6.txt change_state | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: pairs not kept
+243.18.6.txt swap_two_letters | referee: ['2:11', '2:21'] | author: reject AssertionError: pairs not kept
+243.18.6.txt swap_images | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22', '3'] | author: reject AssertionError: pairs not kept
+243.18.6.txt change_group_label | referee: ['2:22'] | author: reject AssertionError: pairs not kept
+243.18.6.txt group_twice | referee: ['1', '2:00', '2:10', '2:11', '2:20', '2:21', '2:22', '4'] | author: reject AssertionError: every group circle has exactly one cut
+243.18.6.txt join_param | referee: ['join'] | author: reject AssertionError: join property fails
+243.18.6.txt swap_directions | referee: ['2:00', '2:10', '2:11', '2:20', '2:21', '2:22'] | author: reject AssertionError: pairs not kept
+243.18.6.txt drop_switch | referee: ['1'] | author: reject AssertionError
+243.18.6.txt two_cycles | referee: ['3'] | author: reject AssertionError: more than one circle
+243.18.6.txt free_L0 | referee: ACCEPT | author: ACCEPT

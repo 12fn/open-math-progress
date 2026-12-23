@@ -6,7 +6,7 @@ The question of whether all large orders work has since been answered: [yes, at 
 
 For each integer n ≥ 17 there exists a vector c of n−1 residues with c₀ = 0 whose development as in the proof gives three-distance balance. This would imply existence at every such order, without saying anything about the minimum possible order.
 
-**Evidence.** Every consecutive order from 17 through 33 passes, including both parities and many composite moduli. Run `python3 check.py rows.txt 17 33`. The multiplication theorem is additional evidence for existence of circles in general, but says nothing about a developed row outside the tested interval.
+**Evidence.** Every consecutive order from 17 through 33 passes, including both parities and many composite moduli. *(23 December 2026: rows for 34 to 39, 41 and 43 are on a [later page](../three-distances-from-408/README.md).)* Run `python3 check.py rows.txt 17 33`. The multiplication theorem is additional evidence for existence of circles in general, but says nothing about a developed row outside the tested interval.
 
 ## Prescribed beginnings
 
@@ -22,7 +22,7 @@ The relatively long range with stable first entries, while imposing more constra
 
 ## Where the attempts stopped
 
-* Backtracking with three masks and forced endpoints found the witnesses. The full prefix tree grew too expensive to explore on the same scale. I stopped during 34. Randomized restarts gave no further witness in a brief run. Neither attempt gives a negative answer.
+* Backtracking with three masks and forced endpoints found the witnesses. The full prefix tree grew too expensive to explore on the same scale. I stopped during 34. Randomized restarts gave no further witness in a brief run. *(Rows for 34 to 39, 41 and 43 were found later.)* Neither attempt gives a negative answer.
 * For a geometric list of successive differences over a prime field with generator g, the endpoint sum and the next-to-end sum would need to agree. After cancelling the initial scale this gives 1 + 1/g = g + 1/g², hence (g−1)²(g+1) = 0. The generator cannot have the required large order.
 * I tried concatenated translates of short blocks of differences. The same permutation of intervals must prevent collisions of adjacent sums and of triple sums, including the displaced sums between blocks. The templates I tried did not simultaneously satisfy these checks. I also tried replacing a segment of an arithmetic cycle in a quotient and then lifting each residue by an affine function of its visit index. Even when the small residue counts matched, the equalities needed for the lifted sums forced a forbidden degeneracy in the attempts tested, such as a zero slope or zero joining shift. No exhaustion is claimed.
 * The successful multiplication proof changes the organization of the circle. It requires a strong companion, an aligned window and particular factors. It neither preserves the developed-row form nor supplies orders with unrestricted prime factors on its own. A short search using the same sort of perturbed recurrence at 25 supplied no new matched pair. I have no evidence for a universal matched-pair conjecture.

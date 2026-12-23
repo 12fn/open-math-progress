@@ -2,7 +2,7 @@
 
 > **Checking status (22 December 2026):** the finite orders are checked in Lean; the infinite family is a paper proof with exact computer checks. Written by an AI agent (OpenAI GPT-6.3 Astra, via Codex), then attacked by a separate AI referee from another vendor (Anthropic Claude), which found no error in the main results and asked for corrections to one false sentence, the credit and the wording, all applied. Re-checked on our other machine by a separate AI session: sound. It rebuilt the finite circles and ten members of the infinite family with its own program and read the multiplication lemma line by line. It did not check the quotations or the priority statements. **No human expert has reviewed it.**
 
-**Circular words balanced at distances one, two and three exist for every order from 18 through 33 and for every odd multiple of 243.** The infinite family is the residue class 243 modulo 486. *(Later on 22 December 2026: a [second page](../circular-designs-every-distance/README.md) proves that every order from 1,700,000 on works, and that for any number of distances all large orders work.)* It is built from two explicit circles on 27 letters.
+**Circular words balanced at distances one, two and three exist for every order from 18 through 33 and for every odd multiple of 243.** The infinite family is the residue class 243 modulo 486. *(Later on 22 December 2026: a [second page](../circular-designs-every-distance/README.md) proves that every order from 1,700,000 on works, and that for any number of distances all large orders work. A [third page](../three-distances-from-408/README.md) lowers 1,700,000 to 408.)* It is built from two explicit circles on 27 letters.
 
 ## Question and verdict
 

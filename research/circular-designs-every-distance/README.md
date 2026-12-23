@@ -2,9 +2,9 @@
 
 > **Checking status (22 December 2026): AI-generated, read by AI referees only, no human review.** Most of the mathematics was written by an AI agent (OpenAI GPT-6.3 Astra, via Codex). Theorems 1 and 3, and the construction behind Theorem 2, were then attacked by separate AI referees from another vendor (Anthropic Claude), which found no error in the mathematics. One of these referees also lowered the bound in Theorem 2 to 1,700,000. That improvement was refereed by a separate Codex session. It belongs to the same model family as the main author, so this is a weaker check. It found two gaps in the proof and gave repairs, which have been applied. A further AI referee (Anthropic Claude, in a separate session on our other machine) then read the final text of all three proofs, including the corrected lemmas, recomputed every number used for Theorem 2 with its own programs, and built complete circles of orders 17,532 and 17,550. It found no error in the theorems and asked for small corrections to the text, which have been made. **Lean checks only finite data and local lemmas.** None of the three theorems is proved in Lean.
 
-**Yes, for every k, once the number of treatments is large enough.** Aldred, Bailey, McKay and Wanless asked in 2014 whether such circles exist beyond two distances, apart from one example with 17 treatments. We prove that for each $`k`$ there is a number $`N(k)`$ such that every order $`n\ge N(k)`$ has a single circle balanced at all distances $`1,\ldots,k`$. For three distances we show that $`N(3)=1\,700\,000`$ is enough. For four or more distances we have no explicit value of $`N(k)`$.
+**Yes, for every k, once the number of treatments is large enough.** Aldred, Bailey, McKay and Wanless asked in 2014 whether such circles exist beyond two distances, apart from one example with 17 treatments. We prove that for each $`k`$ there is a number $`N(k)`$ such that every order $`n\ge N(k)`$ has a single circle balanced at all distances $`1,\ldots,k`$. For three distances we show here that $`N(3)=1\,700\,000`$ is enough. *(23 December 2026: a [later page](../three-distances-from-408/README.md) lowers this to 408.)* For four or more distances we have no explicit value of $`N(k)`$.
 
-**Links:** [proof for every k](proof-every-distance.md) and its [seed lemma](seed.md) · [three distances from 1,700,000](three-distances-explicit.md) · [prime-power orders](prime-power-orders.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [scope of the Lean files](lean/README.md) · referee reports [on every k](audit/referee-every-distance.md), [on prime-power orders](audit/referee-large-orders-and-prime-powers.md), [on three distances](audit/referee-three-distances-explicit.md)
+**Links:** [proof for every k](proof-every-distance.md) and its [seed lemma](seed.md) · [three distances from 1,700,000](three-distances-explicit.md) · [later page: three distances from 408](../three-distances-from-408/README.md) · [prime-power orders](prime-power-orders.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [scope of the Lean files](lean/README.md) · referee reports [on every k](audit/referee-every-distance.md), [on prime-power orders](audit/referee-large-orders-and-prime-powers.md), [on three distances](audit/referee-three-distances-explicit.md)
 
 ## In plain words
 
@@ -28,7 +28,7 @@ A *circle of order $`n`$* is a cyclic word $`s`$ of length $`n(n-1)`$ on $`n`$ l
 
 **Theorem 1.** For every $`k\ge1`$ there is a finite $`N(k)`$ such that for every integer $`n\ge N(k)`$ there is one circle of order $`n`$ that is balanced at each of the distances $`1,\ldots,k`$. ([proof](proof-every-distance.md))
 
-**Theorem 2.** For $`k=3`$ this holds for every $`n\ge1\,700\,000`$. ([proof](three-distances-explicit.md))
+**Theorem 2.** For $`k=3`$ this holds for every $`n\ge1\,700\,000`$. ([proof](three-distances-explicit.md); a [later proof](../three-distances-from-408/proof.md) gives every $`n\ge408`$.)
 
 **Theorem 3.** For every $`k\ge1`$, every odd prime $`p`$ and every $`d\ge100(k+1)^2`$, there is one circle of order $`n=p^{2d}`$ that is balanced at each of the distances $`1,\ldots,k`$. ([proof](prime-power-orders.md))
 
@@ -50,9 +50,10 @@ The source is Aldred, Bailey, McKay and Wanless, [*Circular designs balanced for
 | 1, 2, 3 | 17,443, 17,532, 17,540 and 17,550 | complete circles built by two referees' programs |
 | 1, 2, 3 | 116,376 to 190,304; 407,065 to 508,950; 557,698 to 796,250; 912,987 to 1,151,928; 1,168,537 to 1,560,650; 1,697,376 to 1,699,999; and many orders between these runs | same proof as Theorem 2, see [§7](three-distances-explicit.md#7-remarks) |
 | 1, 2, 3 | every $`n\ge1\,700\,000`$ | Theorem 2 |
+| 1, 2, 3 | 34 to 39, 41, 43, 59 orders from 273 to 398, and every $`n\ge408`$ | [later page](../three-distances-from-408/README.md) |
 | 1 to k, for each fixed k | every $`n\ge N(k)`$, and the orders in Theorem 3 | Theorems 1 and 3 |
 
-* **Three distances, orders 34 to 1,699,999.** Lemma 3 of the proof and the odd multiples of 243 settle 1,131,507 of these 1,699,966 orders. The others are open, apart from the complete circles in the table.
+* **Three distances, orders 34 to 1,699,999.** Lemma 3 of the proof and the odd multiples of 243 settle 1,131,507 of these 1,699,966 orders. The [later page](../three-distances-from-408/README.md) settles all of them except 306 orders between 40 and 407, which are open as far as we know.
 * **Three distances, orders 9 to 16.** Not settled here. Orders up to 5 are impossible, because they already fail for two distances. Orders 6, 7 and 8 are impossible as well. Two separately written exhaustive computer searches agree on this ([one of them](checks/small_orders.cpp)); there is no hand proof.
 * **Four or more distances.** We do not know any explicit $`N(k)`$, nor the smallest order that works.
 
@@ -65,7 +66,7 @@ The source is Aldred, Bailey, McKay and Wanless, [*Circular designs balanced for
 
 ## Limits
 
-* These are existence theorems. The circles have $`n(n-1)`$ plots, which is about $`2.9\cdot10^{12}`$ for $`n=1\,700\,000`$. They are not designs that anyone would plant. For practical sizes see orders 17 to 33 on the [earlier page](../three-distance-circular-designs/README.md).
+* These are existence theorems. The circles have $`n(n-1)`$ plots, which is about $`2.9\cdot10^{12}`$ for $`n=1\,700\,000`$. They are not designs that anyone would plant. For small sizes see orders 17 to 33 on the [earlier page](../three-distance-circular-designs/README.md), and orders 34 to 39, 41 and 43 on the [later page](../three-distances-from-408/README.md).
 * We say nothing about statistical optimality at three or more distances. The source paper discusses optimality for its own designs.
 * The version with many circles instead of one is **not new**. It follows from work of Lamken and Wilson, of Hartmann, and of an earlier Zhang. We claim only the single circle. See [prior work](PRIOR_WORK.md).
 * One paper that cites the source, by [Xiande Zhang](https://doi.org/10.1002/jcd.21711) (2020), has a section on "k-difference sequences" that we could not read. It is the closest work we have not checked, so we cannot exclude an overlap.

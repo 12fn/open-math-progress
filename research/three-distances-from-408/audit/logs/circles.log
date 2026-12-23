@@ -1,0 +1,16 @@
+n=6664 t=23*17 a=17 e=1 small groups 17 | length 44402232 of 44402232, repeated 0, equal 0, blocks entered at W 152881 of 152881, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=8097 t=23*19 a=17 e=3 small groups 17 243 408 | length 65553312 of 65553312, repeated 0, equal 0, blocks entered at W 190969 of 190969, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=8126 t=25*19 a=17 e=3 small groups 17 17 17 | length 66023750 of 66023750, repeated 0, equal 0, blocks entered at W 225625 of 225625, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=11879 t=23*23 a=21 e=3 small groups 18 361 391 | length 141098762 of 141098762, repeated 0, equal 0, blocks entered at W 279841 of 279841, distinct window at 3: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=14955 t=25*25 a=23 e=3 small groups 17 34 529 | length 223637070 of 223637070, repeated 0, equal 0, blocks entered at W 390625 of 390625, distinct window at 2: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=10710 t=37*17 a=17 e=1 small groups 17 | length 114693390 of 114693390, repeated 0, equal 0, blocks entered at W 395641 of 395641, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=7894 t=243*1 a=31 e=5 small groups 17 43 17 41 243 | length 62307342 of 62307342, repeated 0, equal 0, blocks entered at W 59049 of 59049, distinct window at 3: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=6296 t=243*1 a=25 e=13 small groups 17 17 17 17 17 17 17 17 17 17 17 17 17 | length 39633320 of 39633320, repeated 0, equal 0, blocks entered at W 59049 of 59049, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=18984 t=27*27 a=25 e=3 small groups 17 39 703 | length 360373272 of 360373272, repeated 0, equal 0, blocks entered at W 531441 of 531441, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=28873 t=31*31 a=29 e=3 small groups 17 26 961 | length 833621256 of 833621256, repeated 0, equal 0, blocks entered at W 923521 of 923521, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=46066 t=37*37 a=33 e=3 small groups 17 243 629 | length 2122030290 of 2122030290, repeated 0, equal 0, blocks entered at W 1874161 of 1874161, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=6545 t=19*19 a=17 e=3 small groups 17 30 361 | length 42830480 of 42830480, repeated 0, equal 0, blocks entered at W 130321 of 130321, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=4489 t=243*1 a=18 e=6 small groups 17 17 18 19 17 27 | length 20146632 of 20146632, repeated 0, equal 0, blocks entered at W 59049 of 59049, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+negative control: unchanged job, then the same job with two images of A exchanged (must fail)
+n=6545 t=19*19 a=17 e=3 small groups 17 30 361 | length 42830480 of 42830480, repeated 0, equal 0, blocks entered at W 130321 of 130321, distinct window at 1: ONE CIRCLE, ALL PAIRS ONCE AT 1,2,3
+n=6545 t=19*19 a=17 e=3 small groups 17 30 361 | length 41602853 of 42830480, repeated 2, equal 0, blocks entered at W 130150 of 130321, distinct window at 1: FAIL
