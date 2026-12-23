@@ -27,7 +27,7 @@ Search date: 23 December 2026. Done by separate AI sessions (Claude, Anthropic).
 | DataCite, web search | nothing found |
 | Some public lists of results by other AI-assisted projects, copies of December 2026 | nothing found |
 
-**Not read, and it could matter:** [arXiv 2210.11527](https://arxiv.org/abs/2210.11527), the longer version of the paper by the same authors. arXiv could not be used on the day of the search. An extract of the abstract, shown by a web search, says "we conjecture that these numbers are invariant under twisting". So it seems to have no proof.
+**Not read in full, and it could matter:** [arXiv 2210.11527](https://arxiv.org/abs/2210.11527) (version 1, 20 October 2022), the longer version of the paper by the same authors. It states the same conjecture as its Conjecture 1, and the abstract says "we conjecture that these numbers are invariant under twisting". Another session searched the text for key words. It found no proof for the Klein bottle; Section 4 proves some statements for the torus.
 
 ## Not possible
 

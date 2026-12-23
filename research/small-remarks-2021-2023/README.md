@@ -7,7 +7,7 @@ Two short, separate remarks. Each one shows that a conjecture in a published pap
 
 > **Checking status (23 December 2026):** short hand proofs, with computer tests. The notes behind both remarks were refereed once, by separate AI sessions. They found the proofs right and corrected details of the statements. These corrections were proved again when this page was written. Another separate AI session then read this page and both proofs line by line, compared the quotations with the papers, and counted the numbers for m = 4 with its own program. It found no error. Nothing is checked in Lean. There has been no peer review, and no human expert has checked it.
 
-> **Prior work (23 December 2026):** we found no earlier proof of either conjecture in the places where we looked. See [audit/PRIOR_WORK.md](audit/PRIOR_WORK.md). In particular we did not read the longer preprint [arXiv 2210.11527](https://arxiv.org/abs/2210.11527) of the second paper.
+> **Prior work (23 December 2026):** we found no earlier proof of either conjecture in the places where we looked. See [audit/PRIOR_WORK.md](audit/PRIOR_WORK.md). The longer preprint [arXiv 2210.11527](https://arxiv.org/abs/2210.11527) of the second paper was searched for key words, not read in full.
 
 ---
 
@@ -96,7 +96,7 @@ The second line agrees with page 15 of the paper, also in the next three values 
 
 **What was known, and by whom.** The question, the numbers and the method of transfer matrices are due to Đokić, Doroslovački and Bodroža-Pantić. For the torus they proved a similar statement with a trace argument (Theorem 7 of the paper).
 
-**What is not proved.** We did not show that the two parities differ for every even m and every n. **We did not read the longer version of the paper, arXiv 2210.11527.** By an extract of its abstract it states the conjecture too. It may still contain this remark.
+**What is not proved.** We did not show that the two parities differ for every even m and every n. **We did not read the longer version of the paper, arXiv 2210.11527, in full.** It states the same conjecture as its Conjecture 1. A search for key words found no proof for the Klein bottle, but it may still contain this remark.
 
 ---
 
