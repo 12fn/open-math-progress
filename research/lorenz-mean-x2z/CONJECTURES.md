@@ -1,12 +1,12 @@
 # Open questions
 
-**Everything here is unproven.** Notation as in [proof.md](proof.md). For a trajectory, $`N`$ is the limsup of the time average of $`x^2z`$, divided by $`\beta(r-1)^2`$. "The bound" means $`N\le1`$ for every trajectory. The two nonzero steady states $`E_\pm`$ have $`N=1`$. They are linearly stable for all $`r`$ if $`\sigma\le\beta+1`$, and for $`r<r_H=\sigma(\sigma+\beta+3)/(\sigma-\beta-1)`$ if $`\sigma>\beta+1`$. The number $`\sigma^*(\beta)`$ is defined in Corollary 5.
+**Everything here is unproven, except where a part is marked as shown.** Notation as in [proof.md](proof.md). For a trajectory, $`N`$ is the limsup of the time average of $`x^2z`$, divided by $`\beta(r-1)^2`$. "The bound" means $`N\le1`$ for every trajectory. The two nonzero steady states $`E_\pm`$ have $`N=1`$. They are linearly stable for all $`r`$ if $`\sigma\le\beta+1`$, and for $`r<r_H=\sigma(\sigma+\beta+3)/(\sigma-\beta-1)`$ if $`\sigma>\beta+1`$. The number $`\sigma^*(\beta)`$ is defined in Corollary 5.
 
 ## Conjecture 1. Linear stability implies the bound
 
 *For all $`\sigma,\beta>0`$ and $`r>1`$: if $`E_\pm`$ are linearly stable, or $`r=r_H`$, then the bound holds.*
 
-**Shown so far:** $`\sigma\le1`$ for all $`\beta`$ and $`r`$ (Remark 1), and $`\sigma=10`$, $`\beta=8/3`$, $`r\le r_H\approx24.74`$ (part of Theorem 2).
+**Shown so far:** $`\sigma\le1`$ for all $`\beta`$ and $`r`$ (Remark 1), and $`\sigma=10`$, $`\beta=8/3`$, $`r\le r_H\approx24.74`$ (part of Theorem 2). [A later page](../lorenz-mean-stability-range/README.md) proves the whole case $`\sigma\le\beta+1`$, for every $`r>1`$. For $`\sigma>\beta+1`$ it proves the bound up to $`r_H`$ in eight ranges, for example $`\beta\ge1/10`$ with $`\sigma\le\frac{12}5(\beta+1)`$. The other parameters are open.
 
 **Evidence, in floating point:**
 
@@ -14,7 +14,7 @@
 * At (100, 2) and (300, 1) degree 4 is slightly off at $`r_H`$ (by about $`10^{-6}`$), but degree 6 is sharp there within rounding. Program: `checks/numerics/scan6.py`.
 * The obstruction in Section 4 of the proof appears exactly at $`r_H`$. No other obstruction appeared in these tests.
 
-**Tried without success:** one closed formula for a degree-4 $`V`$ in $`\sigma,\beta,r`$. The tests at large $`\sigma`$ suggest that degree 4 is not enough for all parameters. For $`1<\sigma\le\beta+1`$ the identity (I′) with Jensen's inequality gives only $`N\le(1+\sigma)^2/(4\sigma)`$.
+**On degree 4:** the later page has closed formulas for a degree-4 $`V`$ in its ranges. The tests at large $`\sigma`$ suggest that degree 4 is not enough for all parameters.
 
 ## Conjecture 2. The exact threshold at σ = 10, β = 8/3
 
@@ -34,7 +34,7 @@
 
 *For fixed $`\sigma`$ and $`\beta`$ the bound holds for all $`r>1`$ if and only if $`\sigma\le\sigma^*(\beta)`$.*
 
-**Shown so far:** "only if" (Corollary 5, which uses a published existence theorem), and "if" for $`\sigma\le1`$.
+**Shown so far:** "only if" (Corollary 5, which uses a published existence theorem), and "if" for $`\sigma\le\beta+1`$, proved on [a later page](../lorenz-mean-stability-range/README.md). Open is $`\beta+1<\sigma\le\sigma^*(\beta)`$, where the later page reaches only $`r\le r_H`$.
 
 **Evidence, simulation only** (`checks/numerics/between.py`, output in [between.log](checks/numerics/between.log)): 24 random starts per case, $`r=50,150,400,1000`$.
 

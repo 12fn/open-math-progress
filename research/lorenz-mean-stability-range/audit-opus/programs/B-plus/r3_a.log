@@ -1,0 +1,10 @@
+cell 5 PROVED (quantity, terms, tiles): [('H', 64, 49), ('H', 77, 56), ('H-b2p2', 691, 2762), ('H-bR2', 110, 75), ('G', 311, 170)] 5s
+cell 7 PROVED (quantity, terms, tiles): [('H', 74, 233), ('H', 77, 117), ('H-b2p2', 709, 29485), ('H-bR2', 134, 1737), ('G', 325, 477)] 57s
+cell 8 PROVED (quantity, terms, tiles): [('H', 66, 541), ('H', 68, 501), ('H-b2p2', 646, 31597), ('H-bR2', 122, 4081), ('G', 214, 1105)] 55s
+cell 10 PROVED (quantity, terms, tiles): [('H', 69, 87), ('H', 77, 156), ('H-b2p2', 693, 5738), ('H-bR2', 111, 137), ('G', 325, 492)] 10s
+cell 11 PROVED (quantity, terms, tiles): [('H', 69, 129), ('H', 77, 258), ('H-b2p2', 692, 7746), ('H-bR2', 110, 275), ('G', 325, 796)] 13s
+cell 12 PROVED (quantity, terms, tiles): [('H', 69, 63), ('H', 77, 136), ('H-b2p2', 692, 5196), ('H-bR2', 111, 177), ('G', 325, 406)] 9s
+cell 13 PROVED (quantity, terms, tiles): [('H', 69, 63), ('H', 77, 138), ('H-b2p2', 693, 8558), ('H-bR2', 111, 275), ('G', 325, 422)] 14s
+cell 4 PROVED (quantity, terms, tiles): [('H', 60, 513), ('H', 67, 552), ('H-b2p2', 627, 27616), ('H-bR2', 100, 2195), ('G', 201, 1090)] 40s
+cell 3 PROVED (quantity, terms, tiles): [('H', 69, 1587), ('H', 77, 1412), ('H-b2p2', 690, 167810), ('H-bR2', 111, 3139), ('G', 316, 7082)] 297s
+ALL True

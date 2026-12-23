@@ -58,7 +58,7 @@ The exact threshold in the last row is $`1028682470881/28682470881=35.86449979\l
 **Two consequences of earlier work.**
 
 * **Small $`\sigma`$ (Remark 1).** If $`\sigma\le1`$, the bound holds for all $`\beta>0`$ and $`r>1`$. This is a short corollary of an identity of Goluskin and a bound of Malkus.
-* **Strong heating, other parameters (Corollary 5).** For every $`\beta>0`$ let $`\sigma^*(\beta)`$ be the unique root $`\sigma>(2\beta+1)/3`$ of the equation $`c\bar Z=1`$ in [Section 6 of the proof](proof.md#6-corollary-5-large-r-for-general-parameters). Then $`\sigma^*(\beta)>\beta+1`$, and for every $`\sigma>\sigma^*(\beta)`$ the bound fails for all sufficiently large $`r`$, on an open set of initial conditions. We do not prove that the bound holds for $`1<\sigma\le\sigma^*(\beta)`$ (Conjecture 3). Numerically $`\sigma^*(8/3)\approx4.076`$. This follows from the periodic orbits and averages of Ovsyannikov, Rademacher, Welter and Lu (2023) with Goluskin's identity. Only the worked-out threshold is ours.
+* **Strong heating, other parameters (Corollary 5).** For every $`\beta>0`$ let $`\sigma^*(\beta)`$ be the unique root $`\sigma>(2\beta+1)/3`$ of the equation $`c\bar Z=1`$ in [Section 6 of the proof](proof.md#6-corollary-5-large-r-for-general-parameters). Then $`\sigma^*(\beta)>\beta+1`$, and for every $`\sigma>\sigma^*(\beta)`$ the bound fails for all sufficiently large $`r`$, on an open set of initial conditions. For $`\sigma\le\beta+1`$ the bound holds for every $`r>1`$, see [our page on general $`\sigma`$ and $`\beta`$](../lorenz-mean-stability-range/README.md). For $`\beta+1<\sigma\le\sigma^*(\beta)`$ we do not prove it for every $`r>1`$ (Conjecture 3). Numerically $`\sigma^*(8/3)\approx4.076`$. This follows from the periodic orbits and averages of Ovsyannikov, Rademacher, Welter and Lu (2023) with Goluskin's identity. Only the worked-out threshold is ours.
 
 ## Why it works
 
@@ -88,7 +88,7 @@ The search was limited, and we do not claim to be first. Details are in [PRIOR_W
 ## Limits
 
 * The interval $`35.5<r<35.8645`$ at $`\sigma=10`$, $`\beta=8/3`$ is open.
-* For $`\sigma>1`$ and other parameter pairs, only the failure for large $`r`$ and a weaker bound, larger by the factor $`(1+\sigma)^2/(4\sigma)`$, are shown.
+* For $`\sigma>1`$ and other parameter pairs, this page shows only the failure for large $`r`$ and a weaker bound, larger by the factor $`(1+\sigma)^2/(4\sigma)`$. [Another page](../lorenz-mean-stability-range/README.md) proves the bound itself for $`\sigma\le\beta+1`$ and every $`r>1`$, and in some ranges with $`\sigma>\beta+1`$ for $`r\le r_H`$.
 * Theorem 4 does not say which trajectories maximise the average once the bound fails. Numerically the orbit of Theorem 4 is unstable for $`r`$ below about 313, so near $`r=36`$ typical trajectories do not show the violation. Theorem 4 needs only that the orbit exists.
 * The Lorenz equations are a very rough model. Nothing here is a statement about a real fluid.
 

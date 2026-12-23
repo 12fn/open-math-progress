@@ -1,0 +1,31 @@
+step 1: nonzero residual coefficients at monomials [(0, 0, 1), (0, 2, 0), (0, 2, 1), (2, 2, 0)]
+coverage (a): 184 grid pieces no gap
+coverage (b): 270 grid pieces no gap
+coverage (c): 272 grid pieces no gap
+coverage (d): 70 grid pieces no gap
+coverage (e): 18 grid pieces no gap
+coverage (f): 36 grid pieces no gap
+coverage (g): 30 grid pieces no gap
+coverage (h): 40 grid pieces no gap
+coverage (a): 176 grid pieces GAP
+coverage (b): 258 grid pieces GAP
+coverage (c): 240 grid pieces GAP
+coverage (d): 70 grid pieces no gap
+coverage (e): 18 grid pieces no gap
+coverage (f): 36 grid pieces no gap
+coverage (g): 30 grid pieces no gap
+coverage (h): 40 grid pieces no gap
+(second coverage run: cell 1 removed on purpose, gap found as it should be)
+b in (99/1000,1/4], m in (0,7/5], a=1/2 c=1 rho=(-2*b - 2)/(b + 6): PROVED H:ok(77 terms,8 boxes) H-b^2p^2:ok(691 terms,8 boxes) H-bR^2:ok(110 terms,7 boxes) G:ok(311 terms,9 boxes) 19s
+b in (99/1000,3/20], m in (7/5,15], a=1/2 c=3 rho=-83*b/500 - 19/50: PROVED H:ok(77 terms,7 boxes) H-b^2p^2:ok(709 terms,7 boxes) H-bR^2:ok(134 terms,6 boxes) G:ok(325 terms,8 boxes) 21s
+b in (3/20,1/3], m in (7/5,15], a=1/2 c=5/2 rho=-83*b/500 - 19/50: PROVED H:ok(77 terms,7 boxes) H-b^2p^2:ok(709 terms,7 boxes) H-bR^2:ok(134 terms,6 boxes) G:ok(325 terms,8 boxes) 22s
+b in (1/3,8/3], m in (7/5,15], a=0 c=2 rho=-83*b/500 - 19/50: PROVED H:ok(68 terms,7 boxes) H-b^2p^2:ok(646 terms,7 boxes) H-bR^2:ok(122 terms,6 boxes) G:ok(214 terms,24 boxes) 19s
+b = 8/3, m in (0,169/11], a=0 c=1 rho=-102/125: PROVED H:ok(15 terms,4 boxes) H-b^2p^2:ok(63 terms,4 boxes) H-bR^2:ok(19 terms,3 boxes) G:ok(33 terms,5 boxes) 2s
+b in (38,75], m in (0,2], a=-1/2 c=-3/4 rho=-5/2: PROVED H:ok(77 terms,7 boxes) H-b^2p^2:ok(693 terms,7 boxes) H-bR^2:ok(111 terms,6 boxes) G:ok(325 terms,8 boxes) 21s
+b in (70,190], m in (0,2], a=-1/2 c=-3/4 rho=-6: PROVED H:ok(77 terms,7 boxes) H-b^2p^2:ok(692 terms,7 boxes) H-bR^2:ok(110 terms,6 boxes) G:ok(325 terms,8 boxes) 20s
+b in (188,307], m in (0,2], a=-1/2 c=-3/4 rho=-10: PROVED H:ok(77 terms,7 boxes) H-b^2p^2:ok(692 terms,7 boxes) H-bR^2:ok(111 terms,6 boxes) G:ok(325 terms,8 boxes) 19s
+b in (306,500], m in (0,2], a=-1/2 c=-3/4 rho=-29/2: PROVED H:ok(77 terms,7 boxes) H-b^2p^2:ok(693 terms,7 boxes) H-bR^2:ok(111 terms,6 boxes) G:ok(325 terms,8 boxes) 19s
+b in (599/100,10], m in (0,7], a=1/2 c=0 rho=-b/10 - 3/4: PROVED H:ok(73 terms,7 boxes) H-b^2p^2:ok(654 terms,7 boxes) H-bR^2:ok(116 terms,6 boxes) G:ok(305 terms,8 boxes) 18s
+b in (10,20], m in (0,5], a=1/2 c=0 rho=-b/10 - 3/4: PROVED H:ok(73 terms,7 boxes) H-b^2p^2:ok(654 terms,7 boxes) H-bR^2:ok(116 terms,6 boxes) G:ok(305 terms,8 boxes) 7s
+b in (20,40], m in (0,4], a=1/2 c=0 rho=-2*b/25 - 1: PROVED H:ok(73 terms,7 boxes) H-b^2p^2:ok(651 terms,7 boxes) H-bR^2:ok(116 terms,6 boxes) G:ok(305 terms,8 boxes) 18s
+ALL PROVED

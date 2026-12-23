@@ -75,7 +75,7 @@ The equilibria are $`(\pm1,\pm1,1)`$, and $`x^2z=\beta q^2\cdot X^2Z`$. So (B) s
 
 and $`\liminf(1-M_T(Z))\ge0`$ by 0.4. ∎
 
-For every $`\sigma\ge1`$, take times as in 0.4 and let $`N`$ be the limit of $`N_{T_n}`$. By (I) and $`m(Z^2)\ge m(Z)^2`$, $`N\le(1+\sigma)m(Z)-\sigma m(Z)^2\le(1+\sigma)^2/(4\sigma)`$. So $`\limsup M_T(x^2z)\le\beta(r-1)^2(1+\sigma)^2/(4\sigma)`$. This is weaker than (B) for $`\sigma>1`$.
+For every $`\sigma\ge1`$, take times as in 0.4 and let $`N`$ be the limit of $`N_{T_n}`$. By (I) and $`m(Z^2)\ge m(Z)^2`$, $`N\le(1+\sigma)m(Z)-\sigma m(Z)^2\le(1+\sigma)^2/(4\sigma)`$. So $`\limsup M_T(x^2z)\le\beta(r-1)^2(1+\sigma)^2/(4\sigma)`$. This is weaker than (B) for $`\sigma>1`$. For $`1<\sigma\le\beta+1`$ the bound (B) itself is proved on [a later page](../lorenz-mean-stability-range/README.md).
 
 ## 2. Theorem 2: σ = 10, β = 8/3, 1 < r ≤ 71/2
 

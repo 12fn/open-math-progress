@@ -1,0 +1,4 @@
+cell 1 PROVED (quantity, terms, tiles): [('H', 69, 817), ('H', 77, 705), ('H-b2p2', 690, 25165), ('H-bR2', 111, 1651), ('G', 316, 3119)] 42s
+cell 6 PROVED (quantity, terms, tiles): [('H', 74, 97), ('H', 77, 41), ('H-b2p2', 709, 20127), ('H-bR2', 134, 675), ('G', 325, 139)] 38s
+cell 9 PROVED (quantity, terms, tiles): [('H', 61, 27), ('H', 67, 32), ('H-b2p2', 632, 312), ('H-bR2', 100, 109), ('G', 202, 58)] 0s
+ALL True

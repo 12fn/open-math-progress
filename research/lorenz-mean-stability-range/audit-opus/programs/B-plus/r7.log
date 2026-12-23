@@ -1,0 +1,9 @@
+X1a NOT PROVED ('H', 67, ('NOT POSITIVE at exact point b=287/64 u=14281/2048 (Sturm)', 12)) 0s
+X1b NOT PROVED ('H', 77, ('NOT POSITIVE at exact point b=19/4 u=393/64 (Sturm)', 3)) 0s
+X1c NOT PROVED ('H', 73, ('NOT POSITIVE at exact point b=649/128 u=57289/8192 (Sturm)', 21)) 0s
+X2 PROVED [('H', 60, 221), ('H', 73, 182), ('H-b2p2', 654, 15622), ('H-bR2', 116, 1837), ('G', 305, 522)] 23s
+   40 end-to-end points exact
+X3 PROVED [('H', 60, 303), ('H', 73, 224), ('H-b2p2', 654, 21232), ('H-bR2', 116, 2107), ('G', 305, 636)] 33s
+   40 end-to-end points exact
+X4 PROVED [('H', 60, 303), ('H', 73, 204), ('H-b2p2', 651, 33088), ('H-bR2', 116, 2301), ('G', 305, 584)] 50s
+   40 end-to-end points exact

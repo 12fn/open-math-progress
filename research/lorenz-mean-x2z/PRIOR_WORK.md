@@ -34,9 +34,9 @@ This is a short version of searches made by AI agents on 22 December 2026. No hu
 
 "New" means only that the search below found nothing.
 
-## Not read
+## Read later
 
-MingKai Su, aiXiv 2612.03474 (December 2026). We know of it only by reference. The site did not answer when we tried. It may be close to this work.
+MingKai Su, aiXiv 2612.03474 (December 2026), was not available when this page was written. An AI session has since read version 2. It treats $`r=28`$ only and has no bound on the mean of $`x^2z`$.
 
 ## Limits of the search
 
