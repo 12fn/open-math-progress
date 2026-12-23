@@ -1,0 +1,7 @@
+example: values of the cubic at -1, 0, 1/4, 4/15, 1 are -840, 73, -25/64, -749/135, 128
+   so its zeros lie in (-1, 0), (0, 1/4), (4/15, 1), and 1/4 and 4/15 lie in the same gap
+table: 1152 parameter sets with 0 < t < 2: the extra point fails in 19 (0 more with a common zero)
+t = 0, 1, 2: the extra point is right for all these parameters
+differential equation and Q1 - Q2: 300 random points agree
+theorem (alpha >= -t/2): 250 random parameter sets agree
+open range (-1 < alpha < -t/2): 250 random parameter sets, the zeros lie in different gaps in all of them

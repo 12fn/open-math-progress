@@ -1,0 +1,20 @@
+1. Hexagons: the bottom and the top side of the regular hexagon move up by sqrt3
+   n =   7: area   25.8564    n - 1 =   6: area   22.3923 = 12 + 6*sqrt3
+   n =  19: area   69.0333    n - 1 =  18: area   65.5692 = 24 + 24*sqrt3
+   n =  37: area  132.9948    n - 1 =  36: area  129.5307 = 36 + 54*sqrt3
+   n =  61: area  217.7410    n - 1 =  60: area  214.2769 = 48 + 96*sqrt3
+   n =  91: area  323.2717    n - 1 =  90: area  319.8076 = 60 + 150*sqrt3
+   n = 127: area  449.5871    n - 1 = 126: area  446.1230 = 72 + 216*sqrt3
+   n = 169: area  596.6870    n - 1 = 168: area  593.2229 = 84 + 294*sqrt3
+   n = 217: area  764.5716    n - 1 = 216: area  761.1075 = 96 + 384*sqrt3
+   n = 271: area  953.2408    n - 1 = 270: area  949.7767 = 108 + 486*sqrt3
+   the bound in Theorem 4 of the paper equals both areas, for m = 2 to 300
+2. Oler's inequality n <= A/(2 sqrt3) + P/4 + 1 for distances >= 2 (tested, not proved)
+   equality for the triangles and regular hexagons, m = 1 to 59; true for 300 random lattice polygons
+3. Triangles
+   formulas agree for m = 1 to 300; the disks are placed for m = 1 to 11
+   736 triangles of other shapes that satisfy Oler's inequality: area and perimeter always larger, least area ratio 1.0007
+4. Containers with at most six sides
+   formulas agree for m = 1 to 300, and for 400 random polygons, 204 of them with inner sides of length 0
+5. Perimeter: six disks in a hexagon of perimeter below 18.86773, seven need 18.92820
+ALL TESTS PASS

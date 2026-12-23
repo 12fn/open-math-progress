@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="black">
+<title>Seven disks in the regular hexagon, and six disks in a smaller hexagon</title>
+<rect width="880" height="440" fill="white"/>
+<polygon points="141.13,386.60 298.87,386.60 377.74,250.00 298.87,113.40 141.13,113.40 62.26,250.00" fill="none" stroke="black" stroke-width="2.0" stroke-linejoin="round"/>
+<circle cx="170.00" cy="336.60" r="50.00" fill="#cfcfcf" stroke="black" stroke-width="1.4"/>
+<circle cx="170.00" cy="336.60" r="2.2" fill="black"/>
+<circle cx="270.00" cy="336.60" r="50.00" fill="#cfcfcf" stroke="black" stroke-width="1.4"/>
+<circle cx="270.00" cy="336.60" r="2.2" fill="black"/>
+<circle cx="120.00" cy="250.00" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="120.00" cy="250.00" r="2.2" fill="black"/>
+<circle cx="220.00" cy="250.00" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="220.00" cy="250.00" r="2.2" fill="black"/>
+<circle cx="320.00" cy="250.00" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="320.00" cy="250.00" r="2.2" fill="black"/>
+<circle cx="170.00" cy="163.40" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="170.00" cy="163.40" r="2.2" fill="black"/>
+<circle cx="270.00" cy="163.40" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="270.00" cy="163.40" r="2.2" fill="black"/>
+<text x="220.00" y="420.60" text-anchor="middle">7 disks, area 12 + 8√3 ≈ 25.86</text>
+<polygon points="531.13,300.00 788.87,300.00 817.74,250.00 688.87,26.79 631.13,26.79 502.26,250.00" fill="none" stroke="black" stroke-width="2.0" stroke-linejoin="round"/>
+<circle cx="560.00" cy="250.00" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="560.00" cy="250.00" r="2.2" fill="black"/>
+<circle cx="660.00" cy="250.00" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="660.00" cy="250.00" r="2.2" fill="black"/>
+<circle cx="760.00" cy="250.00" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="760.00" cy="250.00" r="2.2" fill="black"/>
+<circle cx="610.00" cy="163.40" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="610.00" cy="163.40" r="2.2" fill="black"/>
+<circle cx="710.00" cy="163.40" r="50.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="710.00" cy="163.40" r="2.2" fill="black"/>
+<circle cx="660.00" cy="76.79" r="50.00" fill="#cfcfcf" stroke="black" stroke-width="1.4"/>
+<circle cx="660.00" cy="76.79" r="2.2" fill="black"/>
+<polygon points="581.13,386.60 738.87,386.60 817.74,250.00 738.87,113.40 581.13,113.40 502.26,250.00" fill="none" stroke="black" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6,5"/>
+<text x="660.00" y="420.60" text-anchor="middle">6 disks, area 12 + 6√3 ≈ 22.39</text>
+</svg>

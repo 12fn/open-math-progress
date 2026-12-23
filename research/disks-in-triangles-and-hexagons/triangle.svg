@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="black">
+<title>Ten disks in an equilateral triangle, with the triangle of their centres</title>
+<rect width="560" height="440" fill="white"/>
+<polygon points="62.33,386.00 497.67,386.00 280.00,8.98" fill="none" stroke="black" stroke-width="2.0" stroke-linejoin="round"/>
+<circle cx="142.00" cy="340.00" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="142.00" cy="340.00" r="2.2" fill="black"/>
+<circle cx="234.00" cy="340.00" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="234.00" cy="340.00" r="2.2" fill="black"/>
+<circle cx="326.00" cy="340.00" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="326.00" cy="340.00" r="2.2" fill="black"/>
+<circle cx="418.00" cy="340.00" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="418.00" cy="340.00" r="2.2" fill="black"/>
+<circle cx="188.00" cy="260.33" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="188.00" cy="260.33" r="2.2" fill="black"/>
+<circle cx="280.00" cy="260.33" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="280.00" cy="260.33" r="2.2" fill="black"/>
+<circle cx="372.00" cy="260.33" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="372.00" cy="260.33" r="2.2" fill="black"/>
+<circle cx="234.00" cy="180.65" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="234.00" cy="180.65" r="2.2" fill="black"/>
+<circle cx="326.00" cy="180.65" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="326.00" cy="180.65" r="2.2" fill="black"/>
+<circle cx="280.00" cy="100.98" r="46.00" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="280.00" cy="100.98" r="2.2" fill="black"/>
+<polygon points="142.00,340.00 418.00,340.00 280.00,100.98" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<text x="280.00" y="420.00" text-anchor="middle">10 disks, side 6 + 2√3 ≈ 9.46, area 18 + 12√3 ≈ 38.78</text>
+</svg>
