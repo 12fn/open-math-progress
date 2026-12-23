@@ -1,0 +1,6 @@
+# The graph H with 10 vertices and 16 edges. G is its complement.
+# First name: this page. Second name: the vertex number in Figure 4.6 (right) of Arends 2009.
+names u=1 w=6 x1=4 x2=5 x3=10 x4=7 x5=2 x6=3 x7=8 x8=9
+edges x1-x2 x2-x3 x3-x4 x4-x5 x5-x6 x6-x7 x7-x8 x8-x1
+edges u-x1 u-x2 u-x5 u-x6
+edges w-x3 w-x4 w-x7 w-x8

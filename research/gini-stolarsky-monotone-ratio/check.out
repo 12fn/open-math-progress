@@ -1,0 +1,18 @@
+fifth derivative for s/t = 17, p = q: 1/81    for s/t = 18, p = q: -1/1444
+printed bounds:  0.059017 16.9443
+correct bounds:  0.0557281 17.9443
+a_1 = a_3 = 0, a_5 = 4 (9 - E)(4 + E - 5D), closed form of a_n: exact
+B_7 >= 222.3 on [0.894, 0.93] and >= 21.2 on [0.93, 0.96]
+a_n >= 0 at all grid points of the region, 5 <= n < 60
+e > 3: coefficients 0 for n = 1, 3 and positive for 5 <= n < 60
+G/E for p = q: increasing for s/t = 17, not increasing for s/t = 18 (numerical)
+random parameters: 400 tests against the condition, mismatches: 0
+remark 5.3: b_3 = -16 d^3 and r_n increasing from n = 5 on, for 199 values of d
+x = 100, sign of the derivative in d: d=0.1: + d=0.5: + d=0.7: - d=0.9: -
+d = 0.01: negative for x below 31.0644, positive above
+d = 0.3: negative for x below 38.6547, positive above
+d = 0.5: negative for x below 65.1129, positive above
+d = 0.7: negative for x below 276.873, positive above
+d = 0.9: negative for x below 1.07009e+6, positive above
+formulas for the logarithmic derivatives agree with difference quotients
+ALL CHECKS PASS

@@ -1,0 +1,6 @@
+H is the right-hand graph of Figure 4.6 in Arends 2009
+G has 10 vertices and 29 edges, is connected, has no duplicate vertices, and its complement H has no 4-cycle
+OS(G) = 3
+Gram matrix of the ten vectors: rank 4 and its graph is G
+after one round of the 8-cycle t becomes t/c^4: exact for c = 3/5 and c = 5/13
+ALL CHECKS PASS

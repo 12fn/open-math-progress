@@ -1,0 +1,17 @@
+Delta_6 without v3: the labelling in the README is correct
+Delta_1 and Delta_3: labellings with pairs are correct
+Delta_i for odd i = 5 to 199: the construction is correct
+complete search, Delta_1: labellable
+complete search, Delta_2: not labellable
+complete search, Delta_3: labellable
+complete search, Delta_4: not labellable
+complete search, Delta_5: labellable
+complete search, Delta_6: not labellable
+complete search, Delta_7: labellable
+complete search, Delta_8: not labellable
+Delta_2 is graph (iii) of Theorem 3.3, and Delta_4 without v5 (or v2) is graph (ii) of Claim 3.6
+complete search, i = 2: vertices whose removal does not help: none
+complete search, i = 4: vertices whose removal does not help: 2 5
+complete search, i = 6: vertices whose removal does not help: none
+Delta_i for even i = 6 to 98: every graph with one vertex removed has a correct labelling
+ALL CHECKS PASS
