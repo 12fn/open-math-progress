@@ -30,7 +30,7 @@ New: `By (0.2), wherever its mean at+k-l is positive, it is > 0 for at < n + l, 
 
 ## Optional
 - RESULT.md, table note: the entries at n = 1600 of rows 2 and 3 are no longer from program A only. My program gives n^2(width - delta) = -93.390 and -356.576, and T_1600 = 1105.039046979761289, 1097.224332507219790, equal to program A in all printed digits. The n = 6400 column and (1,3,2,1) at n = 1600 remain program A only.
-- CONJECTURES.md C1: say that the approach is slow when lam2/lam1 is small (rho near 1). For (5,1/2,4,3), n^2(width - delta) is 1407 at n = 2000 and 2338 at n = 4000, so it has not settled there. This does not contradict C1; the evidence quoted for C1 is from lam2/lam1 >= 1 in the table.
+- CONJECTURES.md C1: say that the approach is slow when lam2/lam1 is small (rho near 1). For (5,1/2,4,3), n^2(width - delta) is 1407 at n = 2000 and 2338 at n = 4000, so it has not settled there. This does not contradict C1; the evidence quoted for C1 is from lam2/lam1 >= 1 in the table. (Correction, 23 December 2026: the value at n = 4000 is 2335, not 2338, by program A and by another referee's program.)
 - CONJECTURES.md C2 is proved in several-fares.md (unrefereed at the time of this report).
 
 ## What was checked, in the order of the brief
