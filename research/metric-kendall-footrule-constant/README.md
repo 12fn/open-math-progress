@@ -1,6 +1,6 @@
 # Two ways to measure how far apart two rankings are: how different can they be?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** One AI agent (Claude) wrote the proofs and the Lean files. A fresh AI referee (Claude) read the proof of the bound 2.53, repeated its exact computer check in full, and proved the decisive inequality a second time in interval arithmetic. One more AI session (Claude) reread the counting argument and maximized the decisive expression with its own program. The largest value it found was 5.0337, and 5.06 is allowed. It also ran the referee's interval program again. A further session (Claude) wrote this page from that material and added a third program for the same inequality. Nobody has yet repeated the checks on a second machine.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** One AI agent (Claude) wrote the proofs and the Lean files. A fresh AI referee (Claude) read the proof of the bound 2.53, repeated its exact computer check in full, and proved the decisive inequality a second time in interval arithmetic. One more AI session (Claude) reread the counting argument and maximized the decisive expression with its own program. The largest value it found was 5.0337, and 5.06 is allowed. It also ran the referee's interval program again. A further session (Claude) wrote this page from that material and added a third program for the same inequality. **Re-checked on our other machine by a separate AI session** (also Claude): it rederived the proof by hand, proved the decisive inequality with a fourth program and repeated the quick checks. It found no gap in the proof and three sentences about scope and citation that needed correcting, which has been done. It did not repeat the check in exact fractions or the full Lean build.
 
 **For every metric and every pair of rankings, $`K\le2.53\,R`$, and no constant below 3/2 works.** So the best constant $`C`$ in $`K\le C\,R`$ satisfies
 
@@ -11,7 +11,7 @@
 The slightly weaker bound $`C\le\frac{13}5`$ is checked completely in Lean. Two remarks belong next to this result:
 
 * **The number 3 was there before.** Kumar and Vassilvitskii already state $`K\le3R`$ in their 2010 paper (Lemma 13 and Theorem 17). The proof printed there bounds $`K`$ by three times a different sum: the distances from each item to all items in the stretch of ranks that it crosses. That sum can be larger than $`R`$, see [below](#what-the-2010-proof-bounds).
-* **2.53 is for the one-direction sum $`R`$.** The paper's footrule $`F^*`$ is the average of $`R`$ for a permutation and for its inverse. If every item keeps its own distances when the permutation is inverted, our result gives only $`K\le5.06\,F^*`$. The factor 3 that the paper states for $`F^*`$ is then **neither improved nor proved** here.
+* **2.53 is for the one-direction sum $`R`$.** The paper's footrule $`F^*`$ is the average of $`R`$ for a permutation and for its inverse. If the table of distances stays fixed when the permutation is inverted, our result gives only $`K\le5.06\,F^*`$. The factor 3 that the paper states for $`F^*`$ is then **neither improved nor proved** here.
 
 **Links:** [proof of 2.53](proof.md) · [kinds of distances where 3/2 is enough](special-classes.md) · [a remark on 2.52](constant-252.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [scope of the Lean proof](lean/faithfulness.md) · [referee report](audit-opus/AUDIT.md) · [our earlier page on this paper](../generalized-kendall-footrule/README.md)
 
@@ -79,7 +79,7 @@ In the example, J1 moves from first to last place. The 2010 proof charges pairs 
 The paper's averaged footrule is $`F^*(s)=\frac12(R(s)+R(s^{-1}))`$, and what the inverse means for the distances matters:
 
 * *The distances travel with the items.* Then both halves are equal, $`F^*=R`$, and $`K\le2.53\,F^*`$. In this reading the stated factor 3 is proved and improved.
-* *The table of distances stays fixed.* Then we only know $`R\le2F^*`$, and $`K\le2.53\,R\le5.06\,F^*`$ follows. The best constant is exactly twice $`C`$ here ([proof](../generalized-kendall-footrule/proof.md)), so it is at least 3 and at most 5.06.
+* *The table of distances stays fixed.* Then we only know $`R\le2F^*`$, and $`K\le2.53\,R\le5.06\,F^*`$ follows. If items may also carry weights, as in the paper, the best constant is exactly twice $`C`$ here ([proof](../generalized-kendall-footrule/proof.md)), so it is at least 3 and at most 5.06. With all weights equal to one we know only that it is between $`\frac32`$ and 5.06.
 
 ## Why it works
 

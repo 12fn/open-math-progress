@@ -6,7 +6,7 @@ This is a short version of a search made on 23 December 2026 by AI agents. No hu
 
 **Ravi Kumar and Sergei Vassilvitskii**, [Generalized distances between rankings](https://doi.org/10.1145/1772690.1772749), *Proceedings of the 19th International Conference on World Wide Web* (WWW 2010), 571–580 ([open copy](https://theory.stanford.edu/~sergei/papers/www10-metrics.pdf), definitions and theorem on PDF page 6), are the source of the question.
 
-* They define $`K`$ and $`R`$, called $`K'^*`$ and $`F'^*`$ there, in equations (8) and (9), and then average each over a permutation and its inverse.
+* They define $`K`$ and $`R`$ in equations (8) and (9), and in (10) they average the footrule over a permutation and its inverse. Equations (11) and (12) are the versions with all weights, called $`K^*`$ and $`F'^*`$ there.
 * **They state the constant 3.** Lemma 13 reads "For all σ and metrics D, K_D(σ) ≤ 3F_D(σ)." Theorem 17 states $`\frac13F^*\le K^*\le3F^*`$. So 2.53 is not the first constant for this comparison. The printed proof of Lemma 13 charges pairs in opposite order to the distances from an item to the items in the ranks it crosses. This bounds $`K`$ by three times the sum of those distances, a different quantity from the prefix formula in equation (9).
 * They conjecture $`K^*\le F^*`$. Our [earlier page](../generalized-kendall-footrule/README.md) shows that this is false for the prefix formula. The examples behind the lower bound 3/2 are from that page.
 

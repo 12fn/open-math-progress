@@ -8,7 +8,7 @@ mode=${1:-quick}
 case $mode in quick|full) ;; *) echo "usage: bash verify.sh [full]"; exit 2;; esac
 PY=${PYTHON:-python3}
 CXX=${CXX:-g++}
-export JOBS=${JOBS:-3} PYTHONDONTWRITEBYTECODE=1
+export JOBS=${JOBS:-3} PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE=
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 skipped=0

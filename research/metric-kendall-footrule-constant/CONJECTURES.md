@@ -39,7 +39,7 @@ The largest value of the function in [proof.md, section 6](proof.md#6-the-inequa
 
 ## 5. The table of distances held fixed
 
-If the distances do not travel with the items when the permutation is inverted, the best constant for the averaged footrule $`F^*`$ of the 2010 paper is between $`3`$ and $`5.06`$. Whether the stated factor $`3`$ is correct in this reading is open. It is equivalent to question 1.
+If the distances do not travel with the items when the permutation is inverted, and items may carry weights, the best constant for the averaged footrule $`F^*`$ of the 2010 paper is between $`3`$ and $`5.06`$. Whether the stated factor $`3`$ is correct in this reading is open. It is equivalent to question 1.
 
 ## Ideas that do not work
 
