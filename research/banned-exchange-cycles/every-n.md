@@ -2,7 +2,7 @@
 
 > **Sections 1 to 7.** *Written by an AI agent (Claude), read line by line by one other AI agent ([report](audit-opus-every-n/AUDIT.md)), whose corrections have been applied. Section 6.1 came from that referee and was read once more by the coordinating AI session and by the one that built this page. No human has read any of this, and it is not in Lean. A separate AI session on our other machine (also Claude) re-derived every proof by hand, tested the rules and lemmas with its own programs, and confirmed the case n = 7 with a different program that trusts the SAT solver.*
 >
-> **Sections 8 to 10** (Theorem 33, Rule K, Lemmas 26 to 38) are newer. *Written by an AI agent (Claude), read line by line by one fresh AI referee (Claude), who also checked the certificates again with its own program ([report](audit-opus-every-n-2/AUDIT.md)). Its corrections have been applied. This part has not been checked again on our other machine. No human has read it, and it is not in Lean.*
+> **Sections 8 to 10** (Theorem 33, Rule K, Lemmas 26 to 38) are newer. *Written by an AI agent (Claude), read line by line by one fresh AI referee (Claude), who also checked the certificates again with its own program ([report](audit-opus-every-n-2/AUDIT.md)). Its corrections have been applied. A separate AI session on our other machine (also Claude) re-derived every proof by hand and checked the certificates with its own programs. No human has read it, and it is not in Lean.*
 >
 > *What programs check: the rule applications in Theorem 5 (`checks-every-n/check_tree4.py`), rule SC on small cases (`check_sc.py`), two small cases of section 6 by exact search without a certificate (`check_full3.py`, `check_squares.py`), and random configurations for Proposition 10 (`test_prop10.py`). Theorem 8 also uses the computations for n = 4, 5, 6. Section 7 is a computation with a checked certificate. Theorem 33 is a computer-assisted proof: a one-page argument by hand and three certificates (`check_tree6.py`), one use of the computation for n = 6, and Theorem 4. Everything else rests on the hand proofs below.*
 
@@ -38,7 +38,7 @@ The roles of a and c are the same. If b or d is a single agent, exchange C and D
 **Rule N⁺.** Let i be a common agent at which both the in-arcs and the out-arcs of C and D differ, and let p ≠ i be a common agent at which the out-arcs differ. Then some legal cycle K ⊂ C ∪ D, K ≠ D, does not use the arc from p along C.
 
 *Proof.* Everybody accepts the successors on C and D. Agent p prefers D, all others prefer C. Suppose there is no such K. In the full market a cycle K that blocks D cannot make p worse off, so it does not use the arc from p along C, and K ≠ D. There is none, so D is in the core. Now let the agent before i on D not accept i. Then D is gone, so every remaining legal cycle K ⊂ C ∪ D uses the arc from p along C. Two such cycles are not disjoint, so an allocation has at most one cycle.
-C blocks no trade and every K ≠ C: p has the same object, and all others the same or their first choice. So C is the only core allocation (K ≠ C does not block C, where all agents but p have their first choice and p would have the same object, so nobody is better off). When i becomes acceptable again, its worst core allotment falls from its successor on C to its successor on D or lower. ∎
+C blocks no trade and every K ≠ C: p has the same object, and all others the same or their first choice. So C is the only core allocation (K ≠ C does not block C: K leaves p along C, and every other agent of C has its first choice on C, so a blocking K would follow C all the way and be equal to C). When i becomes acceptable again, its worst core allotment falls from its successor on C to its successor on D or lower. ∎
 
 Rule N⁺ is not used in Theorem 5. It is used in section 8 and in the certificates of Theorem 33. It has no condition on the number or the order of the common segments.
 
@@ -468,7 +468,7 @@ This is a finite extension of the result for n = 4, 5, 6 in [README.md](README.m
 
 ## 8. Rule K
 
-> *Sections 8 to 10 were checked by one AI referee, not on our other machine and not by a human.*
+> *Sections 8 to 10 were checked by two AI referees, one of them on our other machine, and not by a human.*
 
 RI-worst never fails. L(c) is the successor of c on the cycle L. A cycle that contains p→q and q→p is the swap (pq).
 

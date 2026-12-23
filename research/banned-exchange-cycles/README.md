@@ -6,7 +6,7 @@
 >
 > **[Every number of agents](#every-number-of-agents), older part** (Theorems 5, 7, 8, 9 and 20 and Proposition 22). An AI agent (Claude) wrote the proofs and one fresh AI referee (Claude) [read them](audit-opus-every-n/AUDIT.md). A separate AI audit looked for prior work. A separate AI session on our other machine (also Claude) re-derived every proof, tested them with its own programs, and confirmed the case n = 7 with a different program.
 >
-> **Every number of agents, newest part** (Theorem 33, Rule K and the two families with seven agents). An AI agent (Claude) wrote it. One fresh AI referee (Claude) [read it](audit-opus-every-n-2/AUDIT.md) and checked the certificates again with its own program. **It has not been re-checked on our other machine yet.** No separate audit of prior work was made for it; the one for the older part covers the same question.
+> **Every number of agents, newest part** (Theorem 33, Rule K and the two families with seven agents). An AI agent (Claude) wrote it. One fresh AI referee (Claude) [read it](audit-opus-every-n-2/AUDIT.md) and checked the certificates again with its own program. **Re-checked on our other machine by a separate AI session** (also Claude): it re-derived every proof of this part and checked the certificates and both families with programs of its own. It found one sentence on this page that was false for three agents, now corrected. No separate audit of prior work was made for it; the one for the older part covers the same question.
 >
 > **Lean checks only the four-agent examples and one statement about three agents.** Nothing about every number of agents is in Lean.
 
@@ -112,7 +112,7 @@ In all of the following n ≥ 4, and every ordered pair lies in some legal cycle
 
 In one sentence:
 
-> For every number of agents from four on: if every ordered pair of agents lies on an allowed trading cycle of length at most 6, then the strong core respects improvements (in the strong sense defined here) only when nothing is banned or the allowed cycles are exactly those through one fixed agent. (Computer-assisted proof by an AI; a second AI checked the argument and re-checked the certificates with its own program; no human has checked it.)
+> For every number of agents from four on: if every ordered pair of agents lies on an allowed trading cycle of length at most 6, then the strong core respects improvements (in the strong sense defined here) only when nothing is banned or the allowed cycles are exactly those through one fixed agent. (Computer-assisted proof by an AI; two other AI sessions checked the argument and re-checked the certificates with their own programs; no human has checked it.)
 
 As everywhere on this page, blocking groups may not use banned cycles either.
 
@@ -182,8 +182,9 @@ For this reading, and for the classes of bans in results 1, 3 and 4 and in Theor
 
 * **An AI agent (Claude)** wrote the proofs, the certificates and the programs.
 * **One fresh AI referee (Claude)** read every line of the proofs. It wrote its own checker before it read the author's, and this checker accepted the certificates. It also confirmed both families with its own programs, and for the first one it went through all 268,435,456 preference profiles. It found no wrong theorem. It found an incomplete reason, a case that the text treated in two ways, a wrong sentence among the open questions, and two weak points of the author's checker. [All of these](audit-opus-every-n-2/AUDIT.md) have been corrected. The referee has not read the corrected text.
-* **The AI session that added this newest part to the page** split the largest certificate into two parts, made the checker stricter, and wrote the program `families7.py`. No other session has read these changes.
-* **Not done:** a check on our other machine, a separate audit of prior work, a test of the rows D1 to D7 and K⁺ in [CONJECTURES.md](CONJECTURES.md) by a second program.
+* **The AI session that added this newest part to the page** split the largest certificate into two parts, made the checker stricter, and wrote the program `families7.py`. The referee on our other machine has read these changes.
+* **A second AI referee, on our other machine,** re-derived every proof by hand and wrote its own tree checker and its own test of every rule instance before it read the author's programs. All three trees passed. It also read `check_tree6.py` and `families7.py` line by line. It found no wrong theorem, one summary sentence that was false for three agents, and one incomplete reason in the proof of rule N⁺.
+* **Not done:** a separate audit of prior work, a test of the rows D1 to D7 and K⁺ in [CONJECTURES.md](CONJECTURES.md) by a second program.
 
 No human has read any of this page.
 
