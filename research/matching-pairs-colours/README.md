@@ -110,7 +110,7 @@ We found no earlier proof of these conjectures as of 23 December 2026. Some of t
 |---|---|---|
 | Conjectures 1, 2, 3 | Proof by hand, read by two AI referees. Tested on 242,098 pairs of a drawer and a set of colours without a violation. | No human has read it. |
 | Conjecture 4 | Two proofs, one by hand with the bound 161/162. | The same. |
-| Conjecture 5 | Proof by hand plus two computations, each certified by two programs here, one of them written by the referee, and by a third program of the second referee. | Both programs here for Lemma S6 use the same library for exact error bounds (Arb); the third does not. All three rely on an expansion done by hand, the referee's program only where $`t>6`$. Both referees rederived that expansion. |
+| Conjecture 5 | Proof by hand plus two computations, each certified by two programs here, one of them written by the referee, and by a third program of the second referee. | Both programs here for Lemma S6 use the same library for exact error bounds (Arb); the third does not. All three compare a sum with an integral by the same estimate, and rely on an expansion done by hand (the referee's program only where $`t>6`$). Both referees rederived these steps. |
 | Theorem A7 and the fair-coin version | Proof by hand, and [tests](checks/second_reading.py) written for this page. | No human has read it. |
 
 ## Limits

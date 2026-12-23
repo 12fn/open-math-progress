@@ -14,6 +14,8 @@ Checked 23 December 2026 by a separate AI audit. We found no earlier proof of th
 | Shoes with different laws for left and right | A sketch that the error can come arbitrarily close to 1 | nothing |
 | Fair coin for left or right | Not studied as a conjecture. A footnote mentions coin flips in other shoe rules | The version, and its solution |
 
+The two limits of the paper already show that neither constant can be smaller. The argument for the exact error of $`p(n,x)`$ when $`x>1/(n+1)`$ is the paper's display (19).
+
 The paper's Lemma 1 and its use of random arrival times (Poissonization) are part of our proof. The question came from a sampling method in which one needs pairs that match, [arXiv:1110.3856](https://arxiv.org/abs/1110.3856).
 
 ## Standard tools
@@ -32,6 +34,6 @@ These are the nearest neighbours we know of. We have seen only the title.
 
 ## Searched and not searched
 
-**Searched, nothing found:** Crossref (it lists no citations of the paper), Semantic Scholar, DataCite, Europe PMC, and six later papers by DeSalvo, by keyword. Three public lists of AI results were checked only for an address that would fit. On GitHub, a code search by topic and an issue search by the arXiv number found no claim.
+**Searched, nothing found:** Crossref (it lists no citations of the paper), Semantic Scholar, DataCite, Europe PMC, and six later papers by DeSalvo, by keyword. Three public lists of AI results were checked only for an address that would fit. On GitHub, a code search by topic and an issue search by the arXiv number found no claim. A few keyword searches of MathOverflow and Mathematics Stack Exchange, made later the same day, found nothing relevant.
 
-**Not searched:** Google Scholar, zbMATH, IEEE Xplore, OpenAlex, Zenodo, Hugging Face, OEIS, MathOverflow and Stack Exchange, the general web, the authors' homepages, DeSalvo's dissertation of 2012, and public trackers of solved problems. Coverage was thin for Sidorenko-type inequalities, for extremal distributions of the form "one special, the rest equal", and for sampling in cryptography.
+**Not searched:** Google Scholar, zbMATH, IEEE Xplore, OpenAlex, Zenodo, Hugging Face, OEIS, the general web, the authors' homepages, DeSalvo's dissertation of 2012, and public trackers of solved problems. Coverage was thin for Sidorenko-type inequalities, for extremal distributions of the form "one special, the rest equal", and for sampling in cryptography.

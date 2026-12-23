@@ -276,7 +276,7 @@ The $`10^{-8}`$ covers all that lies beyond $`t=6`$: there $`|R|+|G''|+|R'|+h\le
 
 Hence $`\hat D=l(c)-(Y-\tilde Y(c))<l^*`$. (In boxes where $`l^*-l(c)`$ gets no credit, this uses only $`l(c)\le l^*`$.) ∎
 
-**Second programs.** The referee certified both lemmas again with programs written from the statements: [ref_s5b.cpp](audit-opus/ref_s5b.cpp) for S5 (C++ with directed rounding, no Arb) and [ref_s6b.py](audit-opus/ref_s6b.py) for S6 (automatic Taylor expansion in Arb for $`t\le6`$; for $`t>6`$ it relies on the expansion by hand above).
+**Second programs.** The referee certified both lemmas again with programs written from the statements: [ref_s5b.cpp](audit-opus/ref_s5b.cpp) for S5 (C++ with directed rounding, no Arb) and [ref_s6b.py](audit-opus/ref_s6b.py) for S6 (automatic Taylor expansion in Arb for $`t\le6`$; for $`t>6`$ it relies on the expansion by hand above; for all $`t`$ it uses the comparison of sum and integral above).
 
 ## B3. The bound is reached in the limit
 

@@ -2,7 +2,7 @@
 
 None of these is proved. The notation is that of [proof.md](proof.md).
 
-1. **The worst drawer for shoes with a given number of colours.** For alternating draws and every $`n`$, $`D(p,p)`$ is maximised over distributions on $`n+1`$ colours by some $`p(n,x)`$.
+1. **The worst drawer for shoes with a given number of colours.** For alternating draws and every $`n`$, $`D(p,p)`$ is maximised over distributions on $`n+1`$ colours by some $`p(n,x)`$. Arratia and DeSalvo mention this analogue of their Conjecture 2 for shoes and say they have no evidence for it.
    * *Evidence:* free numerical optimisation always returned this shape ([ref_shoes.py](audit-opus/ref_shoes.py)). The maxima are 0.0669805, 0.0832111, 0.0942996, 0.1025300, 0.1089720 and 0.1142033 for 3, 4, 5, 6, 7 and 8 colours.
    * *What is missing:* the reduction to one special colour, (B1), loses a little for a finite number of colours. The loss vanishes in the limit. If a fair coin picks left or right, the statement is proved (Section B5).
 
