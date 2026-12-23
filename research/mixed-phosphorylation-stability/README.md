@@ -2,7 +2,7 @@
 
 > **Checking status (22 December 2026): AI-generated, no human review.** The parts have been checked to different degrees. **Theorems A and B** were written by an AI agent (OpenAI GPT-6.3 Astra, via Codex) and read by one AI referee from another vendor (Anthropic Claude), who redid the calculations, found no mathematical error and asked for small additions, all applied since. **The explicit orbits** were first proved by that referee and then proved again by a second Claude session with a different method and separate code. The oscillations that attract nearby trajectories are proved by the second session's program alone. **Re-checked on our other machine by a separate AI session** (also Claude): it read that program line by line, tested it with deliberate errors, reran all seven proofs and reproduced the orbits of the main example with separate non-rigorous high-precision code. **Theorem D** (large kinase totals) is the referee's argument, reworked by the second session. **Lean checks only the steady-state part of Theorem B.** Nobody has re-read the final text.
 
-**No.** Conradi, Mincheva and Shiu asked in 2019 whether, in their nine-species model, a locally stable steady state always attracts every trajectory. We give explicit rates, all within a factor of two of the ones in their paper, for which it does not. The steady state is stable, and with the same total amounts of all substances there is also a self-sustaining oscillation that attracts nearby trajectories. Where the system ends up depends on where it starts. We also prove the first part of their Conjecture 6.2 and part of the second.
+**No.** Conradi, Mincheva and Shiu asked in 2019 whether, in their nine-species model, a locally stable steady state always attracts every trajectory. We give explicit rates, all within a factor of two of the ones in their paper, for which it does not. The steady state is stable, and with the same total amounts of all substances there is also a self-sustaining oscillation that attracts nearby trajectories. Where the system ends up depends on where it starts. We also prove the first part of their Conjecture 6.2 and part of the second. **On Conjecture 6.2 we were not first:** a [public repository](https://github.com/ArtificialZeng/AI-Biology-Lab/tree/main/projects/mixed-phosphorylation) had both kinds of result two months earlier, at other totals (see [Credit](#credit)).
 
 **Links:** [Theorems A and B with proofs](proof.md) · [explicit orbits and Theorem D](orbits.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [scope of the Lean proof](lean/faithfulness.md) · [referee report](audit-opus/AUDIT.md)
 
@@ -67,7 +67,7 @@ Conjecture 6.2, part 1 ([p. 19](https://arxiv.org/pdf/1809.02886#page=19)) reads
 
 > "Consider the mixed-mechanism network with rate constants as in Table 1. Then there exist values of Ptot and Stot such that for Ktot arbitrarily large, the unique steady state in P is unstable."
 
-**Theorem B. This is true.** With the Table 1 rates, $`P_{\rm tot}=2063/450`$ and $`S_{\rm tot}=6029/225`$, the steady state is unstable for every $`K_{\rm tot}\ge11.7`$. It changes from stable to unstable exactly once, at $`K_{\rm tot}=11.69663268941954\ldots`$
+**Theorem B. This is true** (first shown in [ArtificialZeng's repository](https://github.com/ArtificialZeng/AI-Biology-Lab/tree/main/projects/mixed-phosphorylation), at other totals). With the Table 1 rates, $`P_{\rm tot}=2063/450`$ and $`S_{\rm tot}=6029/225`$, the steady state is unstable for every $`K_{\rm tot}\ge11.7`$. It changes from stable to unstable exactly once, at $`K_{\rm tot}=11.69663268941954\ldots`$
 
 Part 2 of the conjecture says that for such totals and large $`K_{\rm tot}`$ there is a periodic orbit whose $`x_5`$ curve does not depend on $`K_{\rm tot}`$.
 
@@ -80,15 +80,16 @@ So the oscillation exists and becomes independent of the kinase total in the lim
 | Question in the paper | Answer here |
 |---|---|
 | Does local stability imply global stability? (p. 20) | No, with explicit examples |
-| Conjecture 6.2, part 1 (p. 19) | True, for every kinase total from 11.7 on |
-| Conjecture 6.2, part 2 (pp. 19–20) | Partial: true in the limit for one choice of totals, and not exactly true for the family of orbits we found |
+| Conjecture 6.2, part 1 (p. 19) | True. Not new: shown earlier by ArtificialZeng at other totals. Ours adds a second choice of totals, the exact threshold there (about 11.7), and Lean |
+| Conjecture 6.2, part 2 (pp. 19–20) | Partial: true in the limit for one choice of totals, and not exactly true for the family of orbits we found. ArtificialZeng had a similar result earlier at other totals |
 | Conjecture 6.1: an unstable steady state forces a stable oscillation (p. 18) | Open. We found no counterexample |
 
-"New" means that we found no earlier public answer. See the next section.
+For the global-stability question we found no earlier public answer. See the next section.
 
 ## Credit
 
 * **The question, the model and its basic theory** are from Conradi, Mincheva and Shiu. The network and its first oscillations are from [Suwanmajo and Krishnan](https://doi.org/10.1098/rsif.2014.1405) (2015).
+* **Conjecture 6.2 was treated first in the public repository [AI-Biology-Lab](https://github.com/ArtificialZeng/AI-Biology-Lab/tree/main/projects/mixed-phosphorylation) by the GitHub user ArtificialZeng** (dated 25 and 26 October 2026, AI-assisted). At the Table 1 rates and totals $`P=8`$, $`S=40`$ it gives a proof of part 1 for every $`K\ge 4660166/209569`$ (about 22.2). It also gives a computer-assisted proof that an attracting periodic orbit exists for every sufficiently large $`K`$, with a period that still depends on $`K`$. We found it only on 23 December 2026, after this page was public. We have read its statements and not checked its proofs. Our Theorems B and D were obtained separately and use other totals.
 * **Kim-Joao Grasse, partly with Carsten Conradi, has presented work on how these oscillations respond to changes in the total kinase** (Berlin 2023, Göttingen 2025, and a related abstract in Sofia 2025). This overlaps with Theorems B and D. We found no public theorem, only titles and an abstract, so we cannot say how far that work goes. The links are in [PRIOR_WORK.md](PRIOR_WORK.md).
 * [Joshi and Nguyen](https://arxiv.org/abs/2611.02523) (2026) prove uniqueness of the steady state and persistence for this network. [Rao](https://doi.org/10.1016/j.mbs.2018.05.001) and [Tung](https://arxiv.org/abs/1712.03594) treat the Michaelis–Menten reduction.
 * Subcritical Hopf bifurcations were already certified in other phosphorylation networks, by [Park](https://doi.org/10.5281/zenodo.25010689) and [Mislan](https://doi.org/10.5281/zenodo.23438810).

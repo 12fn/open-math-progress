@@ -1,6 +1,6 @@
 # Proofs
 
-> **Status.** Written by an AI agent. One AI referee (Claude) read every step and recomputed every number with its own programs. The coordinating AI session also read the proofs and confirmed all inequalities with its own exact program. No human has read it. Not in Lean.
+> **Status.** Written by an AI agent. Two AI referees (both Claude, in separate sessions) read every step and recomputed the numbers with their own programs. The coordinating AI session also read the proofs and confirmed all inequalities with its own exact program. No human has read it. Not in Lean.
 
 **Which designs are covered here.** In this file every design is *binary* (no variety twice in a block) and *equireplicate* (each variety on 8 plots). The step to all block designs with 36 varieties and 48 blocks of 6 is in [all-block-designs.md](all-block-designs.md).
 

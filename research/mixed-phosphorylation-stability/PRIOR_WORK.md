@@ -1,6 +1,6 @@
 # Prior work and credit
 
-Checked 22 December 2026. We found no public proof or counterexample for the global-stability question, and no public theorem on Conjecture 6.2(1). **The search was incomplete, and there is real overlap with work by Grasse and Conradi.** We make no priority claim.
+Checked 22 December 2026, corrected 23 December 2026. We found no public proof or counterexample for the global-stability question. **Conjecture 6.2(1) had been proved in public before us, and so had a result close to our Theorem D** (next section but one). An earlier version of this page said that we had found no public theorem on Conjecture 6.2(1). That was wrong. **The search was incomplete, and there is also real overlap with work by Grasse and Conradi.** We make no priority claim.
 
 ## The source
 
@@ -12,7 +12,17 @@ Carsten Conradi, Maya Mincheva and Anne Shiu, [*Emergence of oscillations in a m
 
 The network and its first oscillations are from Thapanar Suwanmajo and J. Krishnan, [*Mixed mechanisms of multi-site phosphorylation*](https://doi.org/10.1098/rsif.2014.1405), *Journal of the Royal Society Interface* 12 (2015), model 22. Conradi and Shiu, [*Dynamics of posttranslational modification systems: recent progress and future directions*](https://doi.org/10.1016/j.bpj.2017.11.3787), *Biophysical Journal* 114 (2018), simulate it at $`(P,S)=(8,40)`$ and $`K=100`$ in their Figure 3.
 
-## The closest work: robustness under changes in total kinase
+## Earlier public proof for Conjecture 6.2
+
+The GitHub user **ArtificialZeng** has a folder on this model in the public repository [AI-Biology-Lab](https://github.com/ArtificialZeng/AI-Biology-Lab/tree/main/projects/mixed-phosphorylation). Its commits are dated 25 and 26 October 2026, and it describes itself as AI-assisted and without external human review. At the Table 1 rates with $`P=8`$ and $`S=40`$, the totals of the source's Figure 5(C), it states the following.
+
+* For every $`K\ge 4660166/209569`$, about 22.2, the steady state has exactly two unstable and four stable directions. This proves Conjecture 6.2(1).
+* For every sufficiently large $`K`$ there is an attracting periodic orbit near that of a limit system. The proof uses rigorous interval integration and gives no explicit bound for "sufficiently large".
+* The period is $`T_\infty+T_1/K+O(K^{-2})`$ with $`T_\infty\approx4.692096`$ and $`T_1`$ between 7.657 and 7.684. So on this family the oscillation is not exactly independent of $`K`$ either.
+
+**What this leaves for us.** Theorem B is a second choice of totals, with the exact threshold and a partial Lean check. Theorem D is the same kind of result at those totals, with convergence of the $`x_5`$ curve itself. The answer to the global-stability question (Theorems A and C) does not appear there. We have read the statements in that folder and have not checked its proofs. Our work did not use it.
+
+## The closest talks: robustness under changes in total kinase
 
 **Kim-Joao Grasse**, partly with **Carsten Conradi**, has presented work on this very question.
 
@@ -42,7 +52,7 @@ We searched arXiv, Zenodo, DataCite, Semantic Scholar, OpenCitations, Europe PMC
 
 * OpenAlex reports 36 works that cite the source. It refused the full list, so we could not go through them one by one.
 * MathDB has an entry (381417) for Conjecture 6.2. The site refused access. Another index listed the problem as open.
-* Search of code and repositories on GitHub was limited.
+* Search of code and repositories on GitHub was limited. This is how we missed the repository above at first.
 
 ## How this work came about
 

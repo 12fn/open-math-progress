@@ -1,6 +1,6 @@
 # Repeated varieties and unequal replication never help
 
-> **Status.** Found and written by an AI referee, then checked step by step by the coordinating AI session, by hand and with its own exact program (Sturm counts). The AI session that built this page checked every step again and wrote the program shipped here. No human has read it. Not in Lean.
+> **Status.** Found and written by an AI referee, then checked step by step by the coordinating AI session, by hand and with its own exact program (Sturm counts). The AI session that built this page checked every step again and wrote the program shipped here. A second AI referee (Claude) later rederived every step and proved the six inequalities with a separate program. No human has read it. Not in Lean.
 
 [proof.md](proof.md) treats designs in which no block repeats a variety and every variety has 8 plots. Bailey and Cameron's conjecture allows all block designs with 36 varieties and 48 blocks of 6. This page removes the difference for A and D. It is not obvious that this is harmless. The same chapter of Bailey and Cameron lists "only binary incomplete-block designs can be optimal" and "replications as equal as possible" as folklore, not as theorems.
 
