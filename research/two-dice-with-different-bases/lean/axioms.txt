@@ -1,0 +1,7 @@
+'TwoDice.singular_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDice.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDice.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDice.criterion_needs_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDice.equal_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDice.equal_cases_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDice.example_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]

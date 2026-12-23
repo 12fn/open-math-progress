@@ -1,0 +1,10 @@
+1. W against a simulation of the coin: 5 acute, 5 obtuse, 5 tumbling cases, 7 decimals
+2. 200 random coins: W increasing below b, decreasing above b, limits as stated
+3. Half dollar (6.68, 7.35, 13.24): W > 2.1273 acute and obtuse, W > 4.7054 tumbling
+4. Coin 2 : 3 : 5, phi_0 = 0, theta_0 = 28.18 degrees: W = 5/2, and after 2 wobbles and 5 turns
+   the coin is back in its first position
+5. Source, (27), (30), (31): the corrected forms are exact identities; the printed quartic
+   is negative on the whole range of integration for the half dollar and e = c + 0.6(b - c)
+6. The angle phi is not uniform: for the coin 2 : 3 : 5 and e = c + 0.6(b - c) the mean of
+   cos(2 phi) over the time is -0.2708 and not 0
+ALL TESTS PASS
