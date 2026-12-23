@@ -24,7 +24,7 @@ For every graph, maximal or not, the rank of $`dc`$ at a generic point without l
 
 ## Open question 3: a graph rule for models that are not maximal
 
-Theorem 1 is a computation. Can the leak sets that keep the full dimension be read off the graph? Can $`d(L)`$? This includes finding $`d(V)`$ from the graph, which is a known hard problem.
+Theorem 1 is a computation. Can the leak sets that keep the full dimension be read off the graph? Can $`d(L)`$? This includes finding $`d(V)`$ from the graph, and we know of no rule for that in general.
 
 ## False statements
 
