@@ -29,5 +29,5 @@ Checked 23 December 2026. We found no earlier proof of the general statement. No
 
 * Not read: Alahmadi et al. (2015), as said above. J. G. Oxley, *On the numbers of bases and circuits in simple binary matroids*, *European J. Combin.* 4 (1983), 169–178, [doi:10.1016/S0195-6698(83)80047-X](https://doi.org/10.1016/S0195-6698%2883%2980047-X), is known to us by its title only.
 * Read in part: the 1995 paper, the journal version of the 2015 paper by Szalkai and Tuza (the arXiv version was read in full), and the dissertation.
-* Not searched: OpenAlex, OEIS, MathOverflow and Hugging Face. The lists of works citing the 1998 to 2015 papers come from OpenCitations only.
+* Not searched: MathSciNet, zbMATH, Google Scholar, OpenAlex, OEIS, MathOverflow and Hugging Face. The lists of works citing the 1998 to 2015 papers come from OpenCitations only.
 * GitHub searches, 23 December 2026: a code search for "minimum number of circuits" with matroid, "Laflamme" with "Szalkai", "counting simplexes", "minimal reactions" with simplexes, and 10.18514/MMN.2013.479, and an issue search for "minimum number of circuits". They found no work on this conjecture. GitHub's search covers only part of its code.

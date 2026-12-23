@@ -1,6 +1,6 @@
 # All optimal configurations for odd rank and at least 2n points
 
-> **Status (23 December 2026): AI-generated, no human review.** Written by an AI referee and checked by one more AI session, which read the proof line by line and wrote its own program. It has not been re-checked on our other machine. Not formalised in Lean.
+> **Status (23 December 2026): AI-generated, no human review.** Written by an AI referee and checked by two more AI sessions, one of them on our other machine. Each read the proof line by line and wrote its own program. Not formalised in Lean.
 
 [Back to the overview](README.md) · [proof of the main results](proof.md)
 
@@ -65,7 +65,7 @@ Rank 0 and rank 2 are clear. In higher rank use Proposition 11. Case (I) gives $
 
 *Let $`q=5`$ and $`m=5t+2+j`$ with $`0\le j<t`$.* Among all simple matroids the least value of $`S_5`$ is 4, and only $`Q=F_7`$ gives it. Without $`F_7`$-minors the least value is 7, and $`Q`$ is one of the other five planes. For $`K_4`$ the lines must hold $`m-6=5(t-1)+j+1`$ points. That is possible only for $`j+1\le t-1`$, which is $`m\le6t=3n-3`$.
 
-*Let $`q=6`$ and $`m=6t+2+j`$ with $`0\le j<t`$.* For $`j\le t-2`$ the least value of $`S_6`$ is 14, and only $`Q=F_7`$ gives it. For $`j=t-1`$ we have $`m=7t+1`$. Then $`F_7`$ with $`t-1`$ lines of at most 7 points has at most $`7t`$ points, so the only $`M`$ with $`S_6(M)\le16`$ is $`P_8`$ plus lines of 7 points. This is the configuration of 1998. In both cases the number of lines of each size is determined by $`m`$. ∎
+*Let $`q=6`$ and $`m=6t+2+j`$ with $`0\le j<t`$.* For $`j\le t-2`$ the least value of $`S_6`$ is 14, and only $`Q=F_7`$ gives it. For $`j=t-1`$ we have $`m=7t+1`$. Then $`F_7`$ with $`t-1`$ lines of at most 7 points has at most $`7t`$ points, so the only $`M`$ with $`S_6(M)\le16`$ is $`P_8`$ plus lines of 7 points. This is the configuration of 1998. In both cases the number of lines of each size is determined by $`m`$. Different planes $`Q`$ give non-isomorphic matroids, because each of these planes and each line with at least 3 points is connected, and the decomposition of a matroid into connected components is unique. ∎
 
 ## What the programs add
 

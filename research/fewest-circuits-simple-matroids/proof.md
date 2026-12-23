@@ -338,7 +338,7 @@ For $`s\ge1`$ it is $`\le A^2\bigl(s-\binom s2\bigr)\le A^2`$. For $`s=0`$ it is
 
 * For $`q\ge6`$ this is positive.
 * For $`q=5`$ we have $`A=2`$, and (2) says $`E_j\le1`$ or $`b_j\le2`$. So all $`E_j=1`$ and $`\Lambda\le2a-\binom a2\le3<4=R`$.
-* In the second case of (3), $`h\le z:=(q-3)/2`$, so $`b_1\le q`$. By Lemma 5 and (\*), $`\lambda_1\le qE_1-\binom{b_1+1}3-2E_1=h(h+1)(3q-8-h)/6`$. This increases in $`h`$ on $`[0,z]`$, because both $`h(h+1)`$ and $`h(3q-8-h)`$ do. With $`q=2z+3`$ it is therefore $`\le z(z+1)(5z+1)/6`$, while $`R=z(8z^2+12z+4)/6`$. The difference is $`z(3z^2+6z+3)/6>0`$.
+* In the second case of (3), $`h\le z:=(q-3)/2`$, so $`b_1\le q`$. By Lemma 5 and (\*), $`\lambda_1\le qE_1-\binom{b_1+1}3-2E_1=h(h+1)(3q-8-h)/6`$. This increases in $`h`$ on $`[0,z]`$, because both $`h+1`$ and $`h(3q-8-h)`$ do, and neither is negative there. With $`q=2z+3`$ it is therefore $`\le z(z+1)(5z+1)/6`$, while $`R=z(8z^2+12z+4)/6`$. The difference is $`z(3z^2+6z+3)/6>0`$.
 
 **The case $`k\ge4`$.** Then $`M`$ has no 3-point line.
 
