@@ -240,7 +240,7 @@ So Conjecture 1 is equivalent to: *if every arc is usable, strong RI holds and s
 
 **Theorem 8 (a smallest counterexample).** Let n be the smallest number for which Conjecture 1 fails, and let the family be a counterexample. Then every agent v **dominates** some arc: there is an arc a→b with a, b ≠ v such that all legal cycles through a→b pass v.
 
-*Proof.* The computation for n = 4, 5, 6 ([README.md](README.md), result 5) gives n ≥ 7. Suppose v dominates no arc. Then in the family of legal cycles that avoid v (on n − 1 ≥ 6 agents) every arc is usable, and RI-worst does not fail there. So this family is full, or it consists of all cycles through some agent h.
+*Proof.* The computation for n = 4, 5, 6 ([README.md](README.md), result 5) gives n ≥ 7. Suppose v dominates no arc. Then in the family of legal cycles that avoid v (on n − 1 ≥ 6 agents) every arc is usable, and strong RI holds there (padding, [proof.md](proof.md), section 0). So this family is full, or it consists of all cycles through some agent h.
 *Full.* Let S be the set of the other agents, |S| ≥ 6. We show that everything is legal. Let T be the set of pairs (x,y) of agents of S such that a legal cycle contains x→v→y; (x,x) stands for the swap (xv). As the arcs at v are usable, every x is the first and every y the second entry of some pair in T.
 (1) If (x,y) ∈ T and x ≠ y, then x→v→y closed by any path from y to x in S is legal (excursion reduction below).
 (2) If (x,c), (c,y) ∈ T and x ≠ y, then (x,y) ∈ T. This is clear if c = x or c = y. Otherwise apply rule SC to (c v y), which contains c→v, and (x v c), which contains v→c. What is left are the arcs x→v, v→y, y→c, c→x. They form only one cycle, and it contains x→v→y.
