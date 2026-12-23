@@ -1,0 +1,17 @@
+1. Diagonal matrices, all choices of k items out of n (exact)
+   n = 4, W positive definite, B semidefinite:     4095 pairs (k, k+1),   635 with r = s
+   n = 5, W positive definite, B semidefinite:    17472 pairs (k, k+1),  2474 with r = s
+   n = 4, B with negative entries, denominators:   9180 pairs (k, k+1),  1100 with r = s
+   n = 5, W singular, k > dim ker W:              10248 pairs (k, k+1),   814 with r = s
+2. Random matrices with n = 2 to 5 (50 digits): 300 pairs (k, k+1), every step of the proof holds
+   B semidefinite: 240 pairs, smallest quotient of the numerators 1.000136
+3. r = s, matrices that are not diagonal (exact): 300 pairs, the two chains work in every one
+   (for two maximisers chosen at random the numerators are in the wrong order in 2 of them)
+4. The examples
+   k = 1: P    gain  5, cost  3, ratio 1.667
+   k = 2: PS   gain  7, cost  5, ratio 1.400
+   k = 3: PQR  gain 17, cost 13, ratio 1.308
+   k = 4: PQRS gain 19, cost 15, ratio 1.267
+   B = diag(20, 2, 2), W = diag(10, 1, 1): V_1 = e1 gives 20/10, V_2 = (e2, e3) gives 4/2
+   B = diag(3, -1), W = 1: numerators 3 and 2.  B = diag(1, 0), W = 1: numerators 1 and 1
+ALL TESTS PASS

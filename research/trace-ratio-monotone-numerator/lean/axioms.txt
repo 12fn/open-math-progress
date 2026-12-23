@@ -1,0 +1,7 @@
+'TraceRatio.conjecture8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRatio.strongForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRatio.chainDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRatio.chainUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRatio.exists_isMaximiser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRatio.ratio_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceRatio.uniquenessNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]

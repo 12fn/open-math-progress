@@ -1,0 +1,10 @@
+1. Members of U with a_2 = 0 (exact)
+   s from polynomials: 150 functions, 1800 determinants, all at most 1
+   s from Blaschke products: 60 functions, 720 determinants, all at most 1
+2. The example: a_n = 1, 0, 1/2, 1/4, 1/4, 1/4, 3/16, 3/16
+   a_n a_(n+2) - a_(n+1)^2 = 1/2, -1/4, 1/16, 0, -1/64, 3/256
+3. Formulas (2) and (3) for 60 measures: exact, 480 determinants with |H_q(n)| <= T_q <= 1
+4. Equality for z/(1 - c z^2); the examples z/(1 - z^q) and z/((1 - z)(1 - bz)): as stated
+5. Floating point: 500 Blaschke products, n = 1 to 40, 20000 determinants, all at most 1
+6. Search with a_2 >= 0.1: 4500 trials, no |H_2(n)| above 1 (a small search, no proof)
+ALL TESTS PASS
