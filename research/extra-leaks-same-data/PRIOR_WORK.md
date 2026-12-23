@@ -8,7 +8,7 @@ Each entry says how much was read. $`T`$ is the set of all input and output comp
 |---|---|---|
 | Conjecture 5.7 | The case of maximal dimension (Bortner and Meshkat 2022, Theorem 5.8) | The other cases |
 | Theorem A | The effect in two-compartment models. Similarity transformations as the standard method | The statement for every directed graph and any outputs, with equal sets of equations for positive rates |
-| Theorem B | One leak anywhere in an identifiable cycle model. Leaks exactly at the inputs and outputs, for maximal dimension | A rule for where the leaks may go on general directed graphs. For two-way paths and some two-way trees, 2026 results came first, see below |
+| Theorem B | One leak anywhere in an identifiable cycle model. Leaks exactly at the inputs and outputs, for maximal dimension | A rule for where the leaks may go on general directed graphs. For directed cycles, two-way paths and some two-way trees, 2026 results came first, see below |
 | Theorem C (Conjecture 10.1) | Input and output in one compartment, strongly connected graph (Meshkat and Sullivant 2014, Theorem 1.2) | Input and output in different compartments, several inputs or outputs, graphs that are not strongly connected |
 
 ## The source
@@ -22,6 +22,16 @@ Each entry says how much was read. $`T`$ is the set of all input and output comp
 * **Cashous Bortner and Nicolette Meshkat**, *Graph-Based Sufficient Conditions for the Indistinguishability of Linear Compartmental Models*, *SIAM Journal on Applied Dynamical Systems* 23(3) (2024), 2179–2207, [doi:10.1137/23m1614663](https://doi.org/10.1137/23m1614663), [arXiv:2309.10861](https://arxiv.org/abs/2309.10861). Theorem A, part 2, is an indistinguishability statement in their sense (Remark 3.3: equal images of the coefficient maps), here over positive rates. Their Theorem 4.2 moves one leak along a path. Its leak sets do not contain $`T`$, so the two results are different. *Read: in part.* A related paper is [arXiv:2412.01135](https://arxiv.org/abs/2412.01135). *Read: abstract.*
 * **Jasmijn Baaijens and Jan Draisma**, *On the existence of identifiable reparametrizations for linear compartment models*, *SIAM Journal on Applied Mathematics* 76(4) (2016), 1577–1605, [doi:10.1137/15m1038013](https://doi.org/10.1137/15m1038013), [arXiv:1509.02551](https://arxiv.org/abs/1509.02551), study which graphs reach the expected dimension when input and output share a compartment and all compartments leak. *Read: the relevant sections.*
 
+## Directed cycles: overlap with Theorem B
+
+Ahmed, Crepeau, Dessauer, Edozie, Garcia-Lopez, Grimsley, Lopez Garcia, Neri and Shiu, *Identifiability of Directed-Cycle and Catenary Linear Compartmental Models*, *SIAM Journal on Applied Dynamical Systems* 25(1) (2026), 304–350, [doi:10.1137/25M1728636](https://doi.org/10.1137/25M1728636), [arXiv:2412.05283](https://arxiv.org/abs/2412.05283). Theorem 3.6: a directed-cycle model with at least three compartments and any inputs, outputs and leaks is generically locally identifiable if and only if it is "leak-interlacing". Apart from one exceptional family, this means: going round the cycle, the stretch after one leak up to and including the next one always contains an input or output.
+
+* **It came first on cycles, and says more there**, because it also covers fewer leaks than inputs and outputs.
+* **With exactly $`|T|`$ leaks the interlacing condition is equivalent to (H).** By Lemma 3 in [proof.md](proof.md), (H) says that $`|T|`$ paths without a common vertex join $`T`$ to the leaks. If every stretch contains an input or output, walk to each leak from one in its own stretch. Conversely, a path to a leak cannot pass the leak before it, which lies on another path, so it starts in that leak's own stretch. With one leak there is nothing to check.
+* **It covers only directed cycles**, and does not address Conjectures 5.7 and 10.1.
+
+*Read in the arXiv version: the definitions and Theorem 3.6, not the whole proof.*
+
 ## Two-way paths and trees: overlap with Theorem B
 
 An anonymous paper, *A placement criterion for catenary compartment models* (23 September 2026), [doi:10.5281/zenodo.22909459](https://doi.org/10.5281/zenodo.22909459), treats paths with edges in both directions. It gives a complete criterion for generic local identifiability with any inputs, outputs and leaks. The paper is unrefereed and calls itself a candidate.
@@ -30,7 +40,7 @@ An anonymous paper, *A placement criterion for catenary compartment models* (23 
 * **Its condition on the leaks looks the same as (H).** With exactly $`|T|`$ leaks, the two agreed in all 17,567 cases on paths of up to 8 compartments. This is a computer comparison, not a proof.
 * **It does not treat other graphs**, and does not address Conjectures 5.7 and 10.1 in general.
 
-It takes the question from Ahmed, Crepeau, Dessauer, Edozie, Garcia-Lopez, Grimsley, Lopez Garcia, Neri and Shiu, *Identifiability of Directed-Cycle and Catenary Linear Compartmental Models*, *SIAM Journal on Applied Dynamical Systems* 25(1) (2026), 304–350, [doi:10.1137/25M1728636](https://doi.org/10.1137/25M1728636). *Read: the statement and the first part of the proof of the anonymous paper. The 2026 journal paper was not opened.*
+It takes the question from the paper of Ahmed and others above, section 6. *Read: the statement and the first part of the proof of the anonymous paper.*
 
 For trees with edges in both directions, the project [*tree-sensor-linkages*](https://github.com/ArtificialZeng/AI-Biology-Lab/tree/main/projects/tree-sensor-linkages) in ArtificialZeng/AI-Biology-Lab (AI-assisted, dated 26 October 2026, no human review) has one input, which is also an output, and any further outputs and leaks. It proves that the model is generically locally identifiable exactly when every leak can be joined to its own output by paths that share no vertex, and it gives the dimension in all cases.
 
