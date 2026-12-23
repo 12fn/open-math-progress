@@ -1,10 +1,10 @@
 # How much can data reveal when some compartments do not leak?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Anthropic Claude) wrote the proofs. One fresh AI referee (also Claude) read every step, found no error in the theorems for the coefficient map as defined in the proofs, closed three small gaps in Theorem 4, and asked for corrections. The main one is a convention for outputs that no input reaches. The corrections have been applied; nobody has read the corrected text as a whole. A separate AI audit looked for prior work. **It has not been re-checked on our other machine yet.** Nothing here is in Lean.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Anthropic Claude) wrote the proofs. One fresh AI referee (also Claude) read every step, found no error in the theorems for the coefficient map as defined in the proofs, closed three small gaps in Theorem 4, and asked for corrections. The main one is a convention for outputs that no input reaches. The corrections have been applied. A separate AI audit looked for prior work. **Re-checked on our other machine by a separate AI session** (also Claude): it derived the proofs again by hand, tested them with its own programs, and found no error in the theorems. It found a missing sentence on identifiability and one example that did not fit our convention, both corrected. It did not compare the definitions and quotations with the papers, and it did not run the *full* tests. Its report is not in this folder. Nothing here is in Lean.
 
 **Count the flows. Then count the leaks that can be joined to different input or output compartments by paths that share no compartment. The sum is the number of independent quantities that the data determine.** This holds when two conditions are met: the model with leaks everywhere is as informative as it can be, and at most one "sink" of the model has no leak.
 
-The formula was known for some families of models, among them all directed cycles in the case that matters most, see [Credit](#credit). We found no earlier version of the bound or the formula for general graphs. Special cases were known, including all directed cycles, and we could not read much of the literature from 1976 to 1999.
+For some families of models the answer was known before, among them the rule for identifiability on all directed cycles, see [Credit](#credit). We found no earlier version of the bound or the formula for general graphs, but we could not read much of the literature from 1976 to 1999.
 
 **Links:** [proofs](proof.md) · [prior work and credit](PRIOR_WORK.md) · [open questions and false statements](CONJECTURES.md) · [referee report](audit-opus/AUDIT.md) · companion page: [Can input-output data reveal a hidden leak?](../extra-leaks-same-data/README.md)
 
@@ -73,7 +73,7 @@ The script `checks/example.py` confirms all of this in exact fractions, for all 
 
 ## What holds more generally
 
-"Dimension" always refers to the coefficient map of the 2022 paper. Its coefficients are taken as they stand, **not divided by common factors**. Outputs that no input reaches are removed at the start, because the paper has no equation for them. We also assume that every compartment has a path to an output. [Section 1 of the proofs](proof.md#1-setting) reduces the general case to this. $`|E|`$, $`T`$, $`\nu(L)`$ and "maximal" then refer to the reduced model, in which a flow to a removed compartment counts as a leak.
+"Dimension" always refers to the coefficient map of the 2022 paper. Its coefficients are taken as they stand, **not divided by common factors**. Outputs that no input reaches are removed at the start, because the paper has no equation for them. We also assume that every compartment has a path to an output. [Section 1 of the proofs](proof.md#1-setting) reduces the general case to this. $`|E|`$, $`T`$, $`\nu(L)`$ and "maximal" then refer to the reduced model, in which a flow to a removed compartment counts as a leak. The dimension is the same for both models. Identifiability can be lost on the way back: if a compartment has two such exits, only the sum of their rates is determined.
 
 **Theorem 2 (every graph, every leak set).** The dimension is never larger than $`|E|+\nu(L)`$, and never larger than the dimension with leaks everywhere. So an identifiable model always has $`\nu(L)=|L|`$, and never has more leaks than input and output compartments.
 
@@ -85,7 +85,7 @@ The script `checks/example.py` confirms all of this in exact fractions, for all 
 
 **Theorem 4 (partial progress).** The formula of Theorem 3 also holds for some leak sets that leave several sinks without a leak. We need a technical condition, called (∗) in [the proofs](proof.md#5-several-missed-sinks). It holds, for example, if all but one of these sinks receive their inflow at a single compartment. It always holds if there are at most four compartments. The condition comes from the method of proof and is probably not natural.
 
-The referee also wrote three additions, among them one on equations divided by common factors. Nobody else has checked them, so they are kept apart in [extensions.md](extensions.md).
+The referee also wrote three additions, among them one on equations divided by common factors. A second AI referee checked them by hand and by computer. They are kept apart in [extensions.md](extensions.md).
 
 ## What is not known
 
@@ -118,17 +118,17 @@ More neighbours, and what we could not read, are in [PRIOR_WORK.md](PRIOR_WORK.m
 
 ## Running the checks
 
-From this folder, run `bash verify.sh`. It took about 40 seconds on our machine, on one core. `bash verify.sh full` adds the tests marked *full* and took about 8 minutes. Everything needs only Python 3 and its standard library, except two programs of the referee, which need `sympy`. They are skipped with a message if it is missing. To use another Python, set the variable `PYTHON`. No proof depends on these runs.
+From this folder, run `bash verify.sh`. It took about 40 seconds on our machine, on one core. `bash verify.sh full` adds the tests marked *full* and took about 8 minutes. Everything needs only Python 3.8 or later and its standard library, except two programs of the referee, which need `sympy`. They are skipped with a message if it is missing. To use another Python, set the variable `PYTHON`. No proof depends on these runs.
 
 | Program | What it checks | Arithmetic |
 |---|---|---|
 | `checks/example.py` | The worked example, all 16 leak sets. `--altered` forgets that paths must not share a compartment. This must fail, and does. | exact |
 | `checks/convention.py` | The two-compartment example. `--altered` uses Theorem 1 on the paper's map without the convention. This must fail, and does. | exact |
 | `checks/check_theorems.py` | Theorems 1 to 4, Lemmas 2 and 3, Corollary 3 and the reduction. All models with 2 and 3 compartments, up to relabelling (52 and 3,040 cases of model and leak set for Theorem 1), and random ones. Three altered statements must fail, and do. *full*: more random models. | modulo a prime |
-| `checks/count_exceptions.py` | Theorem 1 in the 35,122 cases with four compartments where the simple condition of the companion page fails. The dimension is kept in 12,405, and Theorem 1 finds exactly these. | modulo a prime |
+| `checks/count_exceptions.py` | Theorem 1 in the 35,122 cases with four compartments, one output that all of them reach, a dimension below the maximum, and a leak set for which the simple condition of the companion page fails (models up to relabelling). The dimension is kept in 12,405, and Theorem 1 finds exactly these. | modulo a prime |
 | `checks/check_cycles.py` | Directed cycles: the two conditions agree in 21,576 cases (cycles of 3 to 7). Theorem 3.6 of Ahmed and others against 7,256 computed dimensions (cycles of 3 to 5). | exact; modulo a prime |
 | `checks/check_steps.py` | Two steps in the proof of Theorem 4, on random examples and all small sinks. | modulo a prime |
 | `checks/run_referee.py` | Runs the referee's programs in `audit-opus/code/` and compares their numbers. Theorems 1 to 3 in 4,348 cases (*full*: 10,126). Six large models that are not maximal. *full*: eight large maximal models with 384 leak sets where (∗) fails. | exact, at random points |
-| the same, with `sympy` | The counterexamples in [CONJECTURES.md](CONJECTURES.md). | symbolic, one at random points |
+| the same, with `sympy` | The counterexamples in [CONJECTURES.md](CONJECTURES.md) that are marked symbolic, and the one at random points. | symbolic, one at random points |
 
 `checks/leaks.py` holds the shared functions. Apart from the symbolic ones, dimensions are ranks at random points, or at one fixed point in the example. Such a rank is a lower bound. That it is not too small is very likely but not certified, except in the worked example, where Theorem 2 gives the upper bound.

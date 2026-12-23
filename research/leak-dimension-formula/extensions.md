@@ -1,6 +1,6 @@
-# Three additions by the referee, not checked by anyone else
+# Three additions by the referee
 
-> **The AI referee (Claude Opus) wrote these statements and proofs on 23 December 2026. Nobody else has checked them.** They are not among the results of this page. Notation of [proof.md](proof.md), including its convention for outputs. Every vertex has a path to an output unless stated otherwise.
+> **The AI referee (Claude Opus) wrote these statements and proofs on 23 December 2026. A second AI referee, on another machine, derived them again and found no error. No human has checked them.** They are not among the results of this page. Notation of [proof.md](proof.md), including its convention for outputs. Every vertex has a path to an output unless stated otherwise.
 
 ## A. The drop formula when L misses one sink
 
@@ -16,7 +16,7 @@ By (S2) one may instead take A generic in S, λ an eigenvalue of A_C, and d with
 
 Let W be the set of vertices that can be reached from In (including In). Here G need not satisfy any path condition.
 
-**Claim.** Divide, for each output, the coefficients of its equation by their greatest common factor. The dimension of the image of this divided map for (G, In, Out, L) is the *undivided* dimension d for the induced graph on W with inputs In, outputs Out ∩ W and leaks L ∩ W.
+**Claim.** Divide, for each output o, the polynomials det(s − A_{H_o}) and N_oi in s by their monic greatest common divisor, and take the coefficients of the quotients. The dimension of the image of this divided map for (G, In, Out, L) is the *undivided* dimension d for the induced graph on W with inputs In, outputs Out ∩ W and leaks L ∩ W.
 
 *Proof.* No edge leaves W. So the columns of (s − A)⁻¹ in W are those of (s − A_W)⁻¹, and the transfer functions from In to Out depend on A_W only. Its column sums are column sums of A. An output outside W has no equation. So we may assume V = W. It remains to show that for each output o, with H = H_o, the polynomials p_H = det(s − A_H) and N_oi, i ∈ In ∩ H, have no common zero for generic A ∈ Λ_L.
 

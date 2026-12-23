@@ -18,7 +18,7 @@ For every graph, maximal or not, the rank of $`dc`$ at a generic point without l
 * Eight maximal models with 17 to 22 compartments in which (∗) fails: $`d(L)=|E|+\nu(L)`$ for all 384 leak sets tested. Computed from the definition in rational arithmetic at random points (`checks/run_referee.py maximal`, only with `verify.sh full`).
 * Six models with 17 to 26 compartments that are not maximal and in which (∗) fails: no drop of the rank in 30 cases (`checks/run_referee.py cross`, same arithmetic).
 
-**How much this shows:** less than the numbers suggest. A sink can cause a drop only if its characteristic polynomial is determined by its covectors in the upstream variables (the referee's [Extension C](extensions.md), unreviewed). The [referee report](audit-opus/AUDIT.md) says that this is extremely rare among random sinks fed by at most four compartments. It also reports larger searches, all without a drop. Those search programs are not in this folder, and `verify.sh` does not reproduce their counts.
+**How much this shows:** less than the numbers suggest. A sink can cause a drop only if its characteristic polynomial is determined by its covectors in the upstream variables (the referee's [Extension C](extensions.md), checked by a second AI referee). The [referee report](audit-opus/AUDIT.md) says that this is extremely rare among random sinks fed by at most four compartments. It also reports larger searches, all without a drop. Those search programs are not in this folder, and `verify.sh` does not reproduce their counts.
 
 **Risk.** For three or more sinks, the degree argument in the proof alone would allow a drop. A counterexample, if there is one, would probably have several larger sinks with few flows leaving the output.
 
@@ -32,7 +32,7 @@ Compartments are numbered from 0. "0→1" is a flow.
 
 | Statement | Counterexample | How checked |
 |---|---|---|
-| The dimension is always the smaller of the two bounds in Theorem 2, also for models that are not maximal | Flows 0→1, 1→2; input 1; outputs 0, 2; leak 0. The dimension is 2, the bounds are 3 and 4 | symbolic |
+| The dimension is always the smaller of the two bounds in Theorem 2, also for models that are not maximal | Flows 2→0, 2→1; inputs 0, 1; outputs 0, 1; no leaks. The dimension is 1, the bounds are 2 and 3. For the map of proof.md only, because no input reaches the output 0: flows 0→1, 1→2; input 1; outputs 0, 2; leak 0, with dimension 2 and bounds 3 and 4 | first by hand, second symbolic |
 | One more leak raises the dimension by at most 1 | Flows 0→1, 0→2, 1→0, 1→2, 2→0; inputs 0, 2; output 0. The dimension is 4 without leaks and 6 with a leak at 2 | symbolic |
 | The dimension can be found from the Jacobian at a generic point without leaks | The same model with a leak at 2: the Jacobian has rank 5 there, the dimension is 6 | symbolic |
 | The dimension is submodular as a function of the leak set | Flows 1→4, 5→1, 5→3, 1→2, 4→0, 2→5, 3→2, 1→3, 2→3, 3→4, 0→3, 2→0, 0→2, 0→1, 5→2; inputs 0, 2, 4; outputs 2, 5. The dimension is 15, 16, 15, 17 for the leak sets {2}, {2, 4}, {2, 5}, {2, 4, 5} | rational arithmetic at three random points |
