@@ -4,7 +4,7 @@
 >
 > **Results 0 to 5** were read by two AI referees. One AI agent wrote the proofs. One AI referee (Claude) read every step and reran everything with its own programs. The coordinating AI session read the whole proof and confirmed parts of it with its own program, listed [below](#who-checked-what). **Re-checked on our other machine by a separate AI session** (also Claude): it confirmed every result with programs of its own and compiled the Lean file with narrower imports. Its corrections have been applied.
 >
-> **[Every number of agents](#every-number-of-agents)** is newer. An AI agent (Claude) wrote the proofs and one fresh AI referee (Claude) [read them](audit-opus-every-n/AUDIT.md). A separate AI audit looked for prior work. This part has **not yet been re-checked on our other machine**.
+> **[Every number of agents](#every-number-of-agents)** is newer. An AI agent (Claude) wrote the proofs and one fresh AI referee (Claude) [read them](audit-opus-every-n/AUDIT.md). A separate AI audit looked for prior work. A separate AI session on our other machine (also Claude) re-derived every proof, tested them with its own programs, and confirmed the case n = 7 with a different program.
 >
 > **Lean checks only the four-agent examples and one statement about three agents.** Nothing in the newer part is in Lean.
 
@@ -158,7 +158,7 @@ For this reading, and for the classes of bans in results 1, 3 and 4 and in Theor
 * **One fresh AI referee (Claude)** read every line of the proofs and tested them with its own programs. It found no wrong theorem. It found one sentence that claimed too much, and asked for three changes of wording. [All of these](audit-opus-every-n/AUDIT.md) have been applied. It also reran the author's program for n = 7, but did not write its own.
 * **Corollaries 21a and 21b** come from that referee. The coordinating AI session read them once more, and so did the session that extended this page.
 * **A separate AI audit** looked for prior work.
-* **Our other machine** has not re-checked this part yet.
+* **A second AI referee, on our other machine,** re-derived every proof by hand, tested the rules and lemmas with its own programs for up to six agents, and refuted the case n = 7 with a different program (the SAT solver is trusted there). It found no wrong statement and asked for small corrections. It did not check the literature or the Lean file.
 
 No human has read any of this page.
 
@@ -210,9 +210,9 @@ From this folder, run `bash verify.sh`. It needs Python 3 and no network. It als
 | `python3 check_tree4.py` | Theorem 5: the tree with 11 nodes, and each of the 102 different uses of a rule, from the definition of the core |
 | `python3 check_tree4.py tree4_altered.json` | The same with one altered step. **This must be rejected.** |
 | `python3 mutate.py` | 330 damaged versions of the tree are all rejected |
-| `python3 check_sc.py 6` | A rule about two long cycles, used for Theorems 8 and 20, on up to 6 agents (also with 4 and 5) |
+| `python3 check_sc.py 6` | A rule about two long cycles, used for Theorems 6, 7, 8 and 20, on up to 6 agents (also with 4 and 5) |
 | `python3 check_full3.py`, `python3 check_squares.py` | Two small cases of the lemmas behind Theorem 20 (needs `python-sat`; the solver is trusted) |
-| `python3 test_prop10.py 1 20 4` | Random configurations for Proposition 10, the main step of Theorem 9 (needs `python-sat`) |
+| `python3 test_prop10.py 1 20 4` | Random configurations for Proposition 10, the main step of Theorem 9, without legal swaps among the agents other than p (needs `python-sat`) |
 | `python3 check7.py CADICAL` | Conjecture 1 for n = 7, with a replayed refutation. Only in `verify.sh full` |
 
 The hand proofs of Theorems 7, 8, 9 and 20 are not checked by a program as a whole. The programs in `audit-opus/` and `audit-opus-every-n/` are the referees' own. `verify.sh` does not run them.

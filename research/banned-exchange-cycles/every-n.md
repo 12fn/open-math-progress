@@ -1,10 +1,10 @@
 # Proofs for every number of agents
 
-> *Written by an AI agent (Claude), read line by line by one other AI agent ([report](audit-opus-every-n/AUDIT.md)), whose corrections have been applied. Section 6.1 came from that referee and was read once more by the coordinating AI session and by the one that built this page. No human has read any of this, it has not been re-checked on our other machine yet, and it is not in Lean.*
+> *Written by an AI agent (Claude), read line by line by one other AI agent ([report](audit-opus-every-n/AUDIT.md)), whose corrections have been applied. Section 6.1 came from that referee and was read once more by the coordinating AI session and by the one that built this page. No human has read any of this, and it is not in Lean. A separate AI session on our other machine (also Claude) re-derived every proof by hand, tested the rules and lemmas with its own programs, and confirmed the case n = 7 with a different program that trusts the SAT solver.*
 >
 > *What programs check: the rule applications in Theorem 5 (`checks-every-n/check_tree4.py`), rule SC on small cases (`check_sc.py`), two small cases of section 6 by exact search without a certificate (`check_full3.py`, `check_squares.py`), and random configurations for Proposition 10 (`test_prop10.py`). Theorem 8 also uses the computations for n = 4, 5, 6. Section 7 is a computation with a checked certificate. Everything else rests on the hand proofs below.*
 
-Definitions are those of [proof.md](proof.md): agents 0,…,n−1, strict preferences, a set of banned trading cycles, the other cycles *legal*, the strong core, strong RI, the *hub family* (the legal cycles are exactly those through one fixed agent). Theorems 1 to 4 and rule M are in that file; the numbers here start with 5. "Conjecture 1" is in [CONJECTURES.md](CONJECTURES.md). "RI-worst never fails" is the hypothesis that for every improvement with both cores nonempty the worst allotment of the owner does not fall. A cycle is written as a string of agents: 0123 is 0→1→2→3→0.
+Definitions are those of [proof.md](proof.md): agents 0,…,n−1, strict preferences, a set of banned trading cycles, the other cycles *legal*, the strong core, strong RI, the *hub family* (the legal cycles are exactly those through one fixed agent). That strong RI holds if nothing is banned is due to Biró, Klijn, Klimentova and Viana. That it holds for the hub family is known in substance, from Takamiya (2003) and Ehlers (2026); see [PRIOR_WORK.md](PRIOR_WORK.md). Theorems 1 to 4 and rule M are in that file; the numbers here start with 5. "Conjecture 1" is in [CONJECTURES.md](CONJECTURES.md). "RI-worst never fails" is the hypothesis that for every improvement with both cores nonempty the worst allotment of the owner does not fall. A cycle is written as a string of agents: 0123 is 0→1→2→3→0.
 
 ## 1. Rules for two legal cycles
 
@@ -215,7 +215,7 @@ Throughout, RI-worst never fails. A digraph is **legal-free** if it contains no 
 
 *Proof.* Suppose it is legal-free and call it B. Every agent accepts its successors on D and on E. Agent a likes b least, agent b likes a least, and every other agent with two different successors prefers the one on E. The acceptable arcs are those of D ∪ E, so every acceptable legal cycle uses a→b or b→a. It passes both a and b, and an allocation is one legal cycle or no trade. As D and E are not swaps, a prefers its successor on E to b, and b prefers its successor on D to a.
 
-*E is in the core of every market that has all arcs of E and these orders.* Let K block E. If K does not use b→a, it uses a→b, and a is worse off. If K uses b→a, all its agents except b have their first choice on E, so they keep it, and K = E.
+*E is in the core of every market that has all arcs of E and these orders.* Let K block E. If K does not use b→a, it uses a→b, and a is worse off. If K uses b→a, follow K from a. Every agent of E except b has its first choice on E, so K follows E until it reaches b, and K = E.
 
 *Some y ∋ a→b, y ≠ (ab), is in the core.* Start at b and compare legal cycles that use a→b and not b→a by the choice of b, then by the choice of the next agent, and so on. D is such a cycle. Let y be the best one. Let K block y. Agent b does not have its last choice on y, so K does not use b→a. So K uses a→b. At the first agent after b where K and y differ, K is worse for that agent, because y is best. So nothing blocks y.
 
@@ -456,7 +456,7 @@ So about √n legal swaps per agent are enough when Γ is connected. Corollary 2
 **Proposition 22 (computer proof).** Conjecture 1 is true for n = 7.
 
 *Proof.* "If" is Theorem 2 of [proof.md](proof.md). For "only if" take a family in which every arc is usable, and an arc whose shortest legal cycle is as long as possible, of length L. If L ≤ 3, Theorem 4 of [proof.md](proof.md) applies. Otherwise name the arc 0→1 and the cycle 0→1→…→L−1→0. No shorter legal cycle contains 0→1. For each L = 4, 5, 6, 7 these conditions, the condition that the family is none of the eight exceptions, and 2,034 necessary conditions for RI-worst in all their relabellings contradict each other. `python3 checks-every-n/check7.py CADICAL` checks this in three steps:
-1. `make7.py` proves the 2,034 conditions from the definitions of the core and of an improvement. 1,310 of its inputs are single pairs of markets in the format of `checks/check_usable.py`. The other 725 conditions are each derived from a few pairs of markets, 2,687 in all. (One of the conditions occurs twice.)
+1. `make7.py` proves the 2,034 conditions from the definitions of the core and of an improvement. 1,310 of its inputs are single pairs of markets in the format of `checks/check_usable.py`. The other 725 conditions are each derived from a few pairs of markets, 2,687 in all. (One of the conditions occurs twice. Up to renaming the agents there are 1,713 different ones.)
 2. `n7.cpp` writes the four formulas with 2,365 variables (one for each cycle) and about 8.3 million clauses.
 3. CaDiCaL refutes them, and `n7.cpp` replays the LRAT proofs step by step. The solver is not trusted. ∎
 
