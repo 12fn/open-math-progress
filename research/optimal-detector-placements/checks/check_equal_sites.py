@@ -4,7 +4,7 @@ Not part of the proof, which is on paper.  Integer arithmetic only, standard lib
      compared with the closed forms used in the proof (N=M and N=M+1)
   B  the three statements of Proposition 1 for M<=16, by listing all placements, ties included
   C  the steps of the proof: the difference q(1-q^(M-1)), the monotone function H, and tails 1^(M-2)
-  D  the discounted recursion of Conjecture D in CONJECTURES.md, by listing all placements (evidence only)
+  D  the discounted recursion, by listing all placements (a test; the proof is in discounts-and-large-numbers.md, Corollary 2)
 usage: check_equal_sites.py            all four parts
        check_equal_sites.py --plant    four altered statements; every one must be caught (exit status 0 if so)"""
 import sys
@@ -119,7 +119,7 @@ def part_d():
                 assert before is None or all(dominates(x, y) for x in now for y in before), ("discount", bn, bd, M, a, b)
                 before = now
                 n += 1
-    print(f"D. discounted recursion (evidence for Conjecture D, no proof): ordered in {n} exact cases, 5 discounts, M = 1..12")
+    print(f"D. discounted recursion (a test of Corollary 2 in discounts-and-large-numbers.md): ordered in {n} exact cases, 5 discounts, M = 1..12")
 
 def plant():
     tests = {"1^M kept as an optimum for N=M": lambda: part_b(first_ok=True, top=6),

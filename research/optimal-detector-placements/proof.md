@@ -1,6 +1,6 @@
 # Detector placements and majorization: proof
 
-This page proves the statements of the [README](README.md). Sections 3 to 6 settle the conjecture. Section 7 treats perfect detection, which is a known problem in other words. Section 8 gives the examples with one parameter fixed. The case of as many sites as detectors under perfect detection is on [its own page](equal-sites.md).
+This page proves the statements of the [README](README.md). Sections 3 to 6 settle the conjecture. Section 7 treats perfect detection, which is a known problem in other words. Section 8 gives the examples with one parameter fixed. The case of as many sites as detectors under perfect detection is on [its own page](equal-sites.md). A later page, [discounts-and-large-numbers.md](discounts-and-large-numbers.md), extends section 7 to discounts and to any number of sites, and section 8 to all very large $`M`$.
 
 ## 1. Setting
 
@@ -238,7 +238,7 @@ The conjecture fails for $`M\ge9`$, but the failure uses different values of $`P
 
 **Theorem 7.1.** Let $`N>M\ge1`$, $`P_D=1`$ and $`0<f_1<f_2<1`$. Then every optimal placement at $`P_F=f_2`$ majorizes every optimal placement at $`P_F=f_1`$.
 
-So on this edge the optimal placements are totally ordered, and concentrate as the false alarm rate grows. (At $`f=0`$ only $`1^M`$ is optimal, at $`f=1`$ all placements tie.) The case $`N=M`$ is in [equal-sites.md](equal-sites.md).
+So on this edge the optimal placements are totally ordered, and concentrate as the false alarm rate grows. (At $`f=0`$ only $`1^M`$ is optimal, at $`f=1`$ all placements tie.) The case $`N=M`$ is in [equal-sites.md](equal-sites.md), and every $`N\ge2`$, including $`N<M`$, in Corollary 3 of [discounts-and-large-numbers.md](discounts-and-large-numbers.md).
 
 **7.1 Recursion.** By (6.1) and the remark after it, the best value is the maximum over all *ordered* sequences of positive integers with sum $`M`$ of $`S(v)=\sum_j\prod_{i\le j}(1-f^{v_i})`$. For two neighbours $`x<y`$, the order $`(y,x)`$ gives a strictly larger $`S`$ than $`(x,y)`$. So optimal sequences are nonincreasing, that is, they are the optimal placements. Write $`B_n`$ for the best value with $`n`$ detectors, $`B_0=1`$. Then
 
@@ -250,7 +250,7 @@ where $`r`$ is the number of detectors left after the first site. $`B_n`$ is str
 
 **7.2 More detectors.** *If $`r\in A(n,f)`$ and $`r'\in A(n+1,f)`$, then $`r'\ge r`$.* Indeed the increase of $`(1-f^{n-r})B_r`$ from $`n`$ to $`n+1`$ is $`(1-f)f^{n-r}B_r`$, which is strictly increasing in $`r`$. If $`r'<r`$, adding the two optimality inequalities would contradict this. By induction the statement holds for any $`n<n'`$ in place of $`n,n+1`$.
 
-This is the property that the amount held back increases with the stock. For the discrete bomber problem it goes back to Samuel (1970), according to Bartroff, Goldstein, Rinott and Samuel-Cahn, [arXiv:1103.0308](https://arxiv.org/abs/1103.0308). Theorem 2 of Krieger and Samuel-Cahn (2013), [doi:10.1239/jap/1371648949](https://doi.org/10.1239/jap/1371648949), covers it for the fighter problem in the offline setting.
+This is the property that the amount held back increases with the stock. For the discrete bomber problem it goes back to Samuel (1970), according to Bartroff, Goldstein, Rinott and Samuel-Cahn, [arXiv:1103.0308](https://arxiv.org/abs/1103.0308). It is also Theorem 2 of Krieger and Samuel-Cahn (2013), [doi:10.1239/jap/1371648949](https://doi.org/10.1239/jap/1371648949), on the fighter problem in the offline setting. Our problem is a case of theirs ([translation](discounts-and-large-numbers.md#the-same-problem-in-the-literature)). They state it for one optimal allocation, chosen by a rule.
 
 The first part itself need not increase with $`n`$: at $`f=1/5`$ it is 3 for $`n=22`$ and 2 for $`n=23`$. This is a known effect. Weber (1985) found it for whole missiles (at miss probability 1/2 the first allocation is 3, 4, 3, 4 for a stock of 9 to 12), and Shepp, Simons and Yao (1991), [doi:10.2307/1427626](https://doi.org/10.2307/1427626), for continuous ammunition.
 
@@ -348,4 +348,4 @@ So just to the right of $`f_0`$ only the least element of $`A(n,f_0)`$ can be op
 
 *Proof.* Exact fractions over all partitions, [check_fixed_lines.py](checks/check_fixed_lines.py). Partial sums: 4, 7, 9, 11, 12, 13 against 3, 6, 9, 11, 13, and 6, 10, 13, 15, 16 against 5, 10, 14, 16. ∎
 
-So Theorem 7.1 does not extend to every fixed $`P_D<1`$.
+So Theorem 7.1 does not extend to every fixed $`P_D<1`$. For $`P_D=18/25`$ and every $`M\ge50{,}000{,}000`$, see Theorem 4 in [discounts-and-large-numbers.md](discounts-and-large-numbers.md).

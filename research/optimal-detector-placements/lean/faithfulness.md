@@ -31,4 +31,4 @@ Axioms of all three: `propext`, `Classical.choice`, `Quot.sound`. `Main.lean` pr
 
 ## Not formalised
 
-$`M\le8`$, all $`M\ge10`$, Proposition 3.2, sections 7 and 8 of [proof.md](../proof.md), and [equal-sites.md](../equal-sites.md).
+$`M\le8`$, all $`M\ge10`$, Proposition 3.2, sections 7 and 8 of [proof.md](../proof.md), [equal-sites.md](../equal-sites.md), and [discounts-and-large-numbers.md](../discounts-and-large-numbers.md).

@@ -2,7 +2,7 @@
 
 > **Checking status (23 December 2026): AI-generated, no human review.** This page was written by the AI referee and checked by one more AI session, which read every step and tested the statement with [its own program](checks/check_equal_sites.py). It is not in Lean.
 
-[Theorem 7.1](proof.md) says that under perfect detection ($`P_D=1`$) the optimal placements are ordered when there are more sites than detectors, $`N>M`$. This page adds the case $`N=M`$. As there, the problem is a known one (Weber 1985), and we do not claim that the ordering is new. Notation and numbered formulas are those of [proof.md](proof.md).
+[Theorem 7.1](proof.md) says that under perfect detection ($`P_D=1`$) the optimal placements are ordered when there are more sites than detectors, $`N>M`$. This page adds the case $`N=M`$. A later page treats every $`N\ge2`$ by one argument (Corollary 3 of [discounts-and-large-numbers.md](discounts-and-large-numbers.md)); it gives the order for $`N=M`$ again, but not the comparison with $`N>M`$ below. As there, the problem is a known one (Weber 1985), and we do not claim that the ordering is new. Notation and numbered formulas are those of [proof.md](proof.md).
 
 **Proposition 1.** Let $`P_D=1`$, $`N=M\ge2`$ and $`0<f_1<f_2<1`$. Then every optimal placement at $`P_F=f_2`$ majorizes every optimal placement at $`P_F=f_1`$. More precisely, at each $`f=P_F`$:
 

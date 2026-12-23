@@ -1,4 +1,4 @@
-"""Referee program 4 (tests for ../equal-sites.md and Conjecture D of ../CONJECTURES.md).
+"""Referee program 4 (tests for ../equal-sites.md and for Conjecture D of ../CONJECTURES.md, now Corollary 2 in ../discounts-and-large-numbers.md).
 (1) N=M: the closed formula for V(2,1^(M-2))-V(1^M), against the definition.
 (2) discounted recursion B_n = 1 + beta max (1-f^(n-r)) B_r: order in f, exact fractions.   (3) first part can fall when n grows (Weber 1985)."""
 import random
