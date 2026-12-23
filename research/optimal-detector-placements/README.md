@@ -81,7 +81,7 @@ The two placements for 13 detectors cannot be compared, and neither can the two 
 
 *Up to eight.* For fixed $`M`$ the triangle of all $`(P_F,P_D)`$ splits into finitely many regions. In each, the chance of success of a placement is one polynomial with integer coefficients. For every placement off the ladder, exact integer certificates show that some placement on the ladder is at least as good. The certificates cover the whole triangle, not a grid of points.
 
-*From nine on.* Two situations pull in different directions. If the detectors are almost useless ($`P_D`$ just above $`P_F=1/M`$), the best placement has one place with three or more detectors *and* many places with a single one. If they never miss ($`P_D=1`$) and $`P_F`$ is suitably small, the best placement has at most two detectors anywhere, on fewer places. The first is ahead at the start and behind at the end, so the two cannot be compared. This is proved for every $`M\ge13`$. For $`M=9`$ to $`14`$ there are explicit exact examples.
+*From nine on.* For $`M=9`$ to $`14`$ there are explicit exact examples. For every $`M\ge13`$ there is a proof, in which two situations pull in different directions. If the detectors are almost useless ($`P_D`$ just above $`P_F=1/M`$), the best placement has at least one place with three or more detectors *and* many places with a single one. If they never miss ($`P_D=1`$) and $`P_F`$ is suitably small, the best placement has at most two detectors anywhere, on fewer places. The first is ahead at the start and behind at the end, so the two cannot be compared. For $`M=9`$ to $`12`$ this argument does not work: just above $`P_F=1/M`$ the best placement has no place with three detectors. There the examples are needed.
 
 ## What was already known, and credit
 
