@@ -4,6 +4,7 @@ them in all 5040 ways and adds "every arc is usable", "not one of the 8 exceptio
 and n7.cpp replays its LRAT proof. The solver is not trusted. Needs g++, about 2 GB of memory and 1 GB of temporary disk space, and 3 minutes.
 Usage: python3 check7.py path/to/cadical [temporary directory]"""
 import sys, os, subprocess, tempfile
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 H = os.path.dirname(os.path.abspath(__file__)); cad = sys.argv[1]
 ok = True
 with tempfile.TemporaryDirectory(dir=sys.argv[2] if len(sys.argv) > 2 else None) as d:

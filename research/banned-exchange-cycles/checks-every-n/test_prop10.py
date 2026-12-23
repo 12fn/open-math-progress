@@ -1,5 +1,6 @@
 # star world test: v=0; C1: 0 y T x ; C2: 0 x T' z ; no legal 0->y..z->0 in C1uC2; p with all swaps, no legal cycle p+arc of G. contradiction expected
 import sys,random,time
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from ri import RI
 from loc import st
 def cfg(C,D,usep=True):
@@ -24,4 +25,4 @@ if __name__=="__main__":
         if (C,D) in seen: continue
         seen.add((C,D)); r=cfg(C,D)
         if r is not None: bad+=1; print('CONSISTENT',st([C]),st([D]),st(r),flush=True)
-    print('tot',len(seen),'bad',bad)
+    print('tot',len(seen),'bad',bad); assert len(seen)>=100 and bad==0

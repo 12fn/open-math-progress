@@ -3,6 +3,7 @@ A: rules X, T, M: the profile pairs of proof.md are checked from the definitions
 B: n=4,5,6: rules + 'every arc lies in a legal cycle of length 2 or 3' + 'not an exception' is unsatisfiable (LRAT replayed).
 usage: check_rules.py path/to/cadical"""
 import sys, itertools, subprocess, tempfile, os
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from model import *
 from check_usable import check_lrat, norm
 
@@ -61,6 +62,7 @@ if __name__ == "__main__":
     for l in itertools.product(range(3), repeat=4):
         if l[0] == l[2] == 0 or l[1] == l[3] == 0: continue      # a shared arc
         rule_X(*l); k += 1
+    assert k == 64, k
     print("rule X: ", k, "shapes OK"); rule_T(); print("rule T: OK")
     for m in (4, 6, 8): rule_M(m)
     print("rule M: rings 4, 6, 8 OK")

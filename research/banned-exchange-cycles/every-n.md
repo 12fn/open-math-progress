@@ -1,8 +1,10 @@
 # Proofs for every number of agents
 
-> *Written by an AI agent (Claude), read line by line by one other AI agent ([report](audit-opus-every-n/AUDIT.md)), whose corrections have been applied. Section 6.1 came from that referee and was read once more by the coordinating AI session and by the one that built this page. No human has read any of this, and it is not in Lean. A separate AI session on our other machine (also Claude) re-derived every proof by hand, tested the rules and lemmas with its own programs, and confirmed the case n = 7 with a different program that trusts the SAT solver.*
+> **Sections 1 to 7.** *Written by an AI agent (Claude), read line by line by one other AI agent ([report](audit-opus-every-n/AUDIT.md)), whose corrections have been applied. Section 6.1 came from that referee and was read once more by the coordinating AI session and by the one that built this page. No human has read any of this, and it is not in Lean. A separate AI session on our other machine (also Claude) re-derived every proof by hand, tested the rules and lemmas with its own programs, and confirmed the case n = 7 with a different program that trusts the SAT solver.*
 >
-> *What programs check: the rule applications in Theorem 5 (`checks-every-n/check_tree4.py`), rule SC on small cases (`check_sc.py`), two small cases of section 6 by exact search without a certificate (`check_full3.py`, `check_squares.py`), and random configurations for Proposition 10 (`test_prop10.py`). Theorem 8 also uses the computations for n = 4, 5, 6. Section 7 is a computation with a checked certificate. Everything else rests on the hand proofs below.*
+> **Sections 8 to 10** (Theorem 33, Rule K, Lemmas 26 to 38) are newer. *Written by an AI agent (Claude), read line by line by one fresh AI referee (Claude), who also checked the certificates again with its own program ([report](audit-opus-every-n-2/AUDIT.md)). Its corrections have been applied. This part has not been checked again on our other machine. No human has read it, and it is not in Lean.*
+>
+> *What programs check: the rule applications in Theorem 5 (`checks-every-n/check_tree4.py`), rule SC on small cases (`check_sc.py`), two small cases of section 6 by exact search without a certificate (`check_full3.py`, `check_squares.py`), and random configurations for Proposition 10 (`test_prop10.py`). Theorem 8 also uses the computations for n = 4, 5, 6. Section 7 is a computation with a checked certificate. Theorem 33 is a computer-assisted proof: a one-page argument by hand and three certificates (`check_tree6.py`), one use of the computation for n = 6, and Theorem 4. Everything else rests on the hand proofs below.*
 
 Definitions are those of [proof.md](proof.md): agents 0,…,n−1, strict preferences, a set of banned trading cycles, the other cycles *legal*, the strong core, strong RI, the *hub family* (the legal cycles are exactly those through one fixed agent). That strong RI holds if nothing is banned is due to Biró, Klijn, Klimentova and Viana. That it holds for the hub family is known in substance, from Takamiya (2003) and Ehlers (2026); see [PRIOR_WORK.md](PRIOR_WORK.md). Theorems 1 to 4 and rule M are in that file; the numbers here start with 5. "Conjecture 1" is in [CONJECTURES.md](CONJECTURES.md). "RI-worst never fails" is the hypothesis that for every improvement with both cores nonempty the worst allotment of the owner does not fall. A cycle is written as a string of agents: 0123 is 0→1→2→3→0.
 
@@ -38,11 +40,13 @@ The roles of a and c are the same. If b or d is a single agent, exchange C and D
 *Proof.* Everybody accepts the successors on C and D. Agent p prefers D, all others prefer C. Suppose there is no such K. In the full market a cycle K that blocks D cannot make p worse off, so it does not use the arc from p along C, and K ≠ D. There is none, so D is in the core. Now let the agent before i on D not accept i. Then D is gone, so every remaining legal cycle K ⊂ C ∪ D uses the arc from p along C. Two such cycles are not disjoint, so an allocation has at most one cycle.
 C blocks no trade and every K ≠ C: p has the same object, and all others the same or their first choice. So C is the only core allocation (K ≠ C does not block C, where all agents but p have their first choice and p would have the same object, so nobody is better off). When i becomes acceptable again, its worst core allotment falls from its successor on C to its successor on D or lower. ∎
 
-Rule N⁺ is not used in Theorem 5. It has no condition on the number or the order of the common segments.
+Rule N⁺ is not used in Theorem 5. It is used in section 8 and in the certificates of Theorem 33. It has no condition on the number or the order of the common segments.
 
 ## 2. Theorem 5: every arc in a legal cycle of length at most 4
 
 **Theorem 5.** Let n ≥ 4 and suppose that for every ordered pair (b,c) some legal cycle of length 2, 3 or 4 contains the arc b→c. Then strong RI holds if and only if nothing is banned or the legal cycles are exactly the cycles through one fixed agent. In all other cases RI-worst fails.
+
+This is contained in Theorem 33 (section 9), which allows length 6. It is kept because its proof can be read by hand.
 
 *Proof.* "If" is Theorem 2 of [proof.md](proof.md). For "only if" assume that RI-worst never fails. If every arc lies in a legal cycle of length 2 or 3, the conclusion is Theorem 4 of [proof.md](proof.md). Suppose some arc does not. Name it 0→1. It lies in a legal cycle of length 4, which we name 0123. So
 
@@ -460,4 +464,200 @@ So about √n legal swaps per agent are enough when Γ is connected. Corollary 2
 2. `n7.cpp` writes the four formulas with 2,365 variables (one for each cycle) and about 8.3 million clauses.
 3. CaDiCaL refutes them, and `n7.cpp` replays the LRAT proofs step by step. The solver is not trusted. ∎
 
-This is a finite extension of the result for n = 4, 5, 6 in [README.md](README.md), result 5. It does not help with general n.
+This is a finite extension of the result for n = 4, 5, 6 in [README.md](README.md), result 5. It does not help with general n, except that Corollary 34 uses it.
+
+## 8. Rule K
+
+> *Sections 8 to 10 were checked by one AI referee, not on our other machine and not by a human.*
+
+RI-worst never fails. L(c) is the successor of c on the cycle L. A cycle that contains p→q and q→p is the swap (pq).
+
+**Rule K.** Let L and D be legal cycles, L through p→q and D through q→p, and let the swap (pq) be banned. Then for every arc e of L that is not on D there is a legal cycle in (L ∪ D) − {e, q→p}.
+
+For e = p→q this is rule SC. (Rule SC allows (pq) to be legal, as long as neither L nor D is this swap.) The new part is that a second arc e, anywhere on L, can be avoided.
+
+*Proof.* For e = p→q use rule SC. Let e = a→b ≠ p→q, and suppose that there is no such cycle:
+
+ (0) every legal cycle in L ∪ D that does not contain q→p contains e.
+
+Among all pairs of legal cycles (L′, D′) with arcs in L ∪ D, p→q on L′, q→p on D′ and e not on D′, take one for which L′ ∪ D′ has as few arcs as possible, and call it (L, D) again. Statement (0) still holds. L does not contain q→p, because (pq) is banned, so L contains e. Let G = L ∪ D.
+
+(1) *The only legal cycle in G through p→q is L.* Let C be one. (C, D) is a possible pair, so C ∪ D = G, and C contains all arcs of L that are not on D. Follow C from p→q. If C arrives at an agent c of L, then either L(c) = D(c) or c is not on D, and c has only one arc in G; or c→L(c) is an arc of L that is not on D, and so it is on C. In all cases C(c) = L(c). So C = L.
+
+(2) *The only legal cycle in G that contains q→p and not e is D.* The same argument with the pairs (L, C).
+
+(3) So every legal cycle in G except D contains e.
+
+Let c\* be the first agent of D that is met when L is followed backwards from a, where a itself counts. It exists, because p is on L and D.
+*D(c\*) ≠ L(c\*).* If c\* = a, then L(a) = b and e is not on D. If c\* ≠ a, then L(c\*) is not on D.
+*c\* ≠ p.* Otherwise a = p, which means e = p→q, or q is an agent of D on L between p and a (or a itself).
+*Every cycle in G through e contains the arc c\*→L(c\*).* An agent on L after c\* and up to a is not on D, so the only arc of G that enters it comes from L. Hence the cycle, followed backwards from a, follows L up to c\*.
+
+Consider these markets. Every agent accepts its successors on L and on D. Agent c\* prefers D(c\*) to L(c\*). All other agents with two different successors prefer the one on L. In the first market q does not accept p, in the second market it does.
+
+*First market.* No acceptable cycle contains q→p, so all acceptable legal cycles contain e by (0). Two of them are never disjoint, and an allocation is one legal cycle or no trade. L blocks no trade. L blocks every other legal cycle K: an agent of L that is on K has the same object as on L or a worse one, because c\* has L(c\*) on K and all others prefer L; an agent of L that is not on K has nothing. Nothing blocks L: let K do so. Agent c\* has L(c\*) on K, and all other agents have their first choice on L. So all agents of L that are on K keep their object. As a is one of them, K follows L all the way and K = L. So the core is {L}, and p has q.
+
+*Second market.* D is in the core: let K ≠ D be an acceptable legal cycle. By (3) it contains e, so it contains c\*→L(c\*), and c\* would be worse off than on D. On D agent p has D(p), and D(p) ≠ q because (pq) is banned.
+
+From the first to the second market the object p improves (for q), and the worst core allotment of p falls from q to D(p) or lower. This contradicts RI-worst. ∎
+
+**Tests.** The author's program, not published here, ran through all pairs L, D on up to 6 agents and all e (up to names, 995 cases). It let the exact search of `checks-every-n/ri.py` look for a family on L ∪ D that violates rule K and in which RI-worst never fails. There is none. The referee tested rule K again with [`rules2.py`](audit-opus-every-n-2/rules2.py) and [`clause.cpp`](audit-opus-every-n-2/clause.cpp), from the definition of the core.
+
+### 8.1 Consequences
+
+**Corollary 23 (local form of Theorem 7).** Let L and D be legal, L through h→s and D through s→h, and let every legal cycle in L ∪ D pass h. Then the swap (hs) is legal.
+*Proof.* Let (hs) be banned. Then s is not the last agent x of L, so the arc x→h is on L. It is not on D, because D arrives at h from s. By rule K some legal cycle in L ∪ D avoids x→h and s→h. But these are the only arcs into h in L ∪ D. ∎
+
+So in *any* family in which RI-worst never fails and all legal cycles pass one agent h: if h→s and s→h are both usable, then h~s. Theorem 7 needed that all arcs are usable.
+
+**Corollary 24 (trees).** Let T be an undirected tree on some of the agents. For an arc e = a→b between agents of T that are not neighbours in T, let C(e) be the cycle formed by e and the path from b to a in T. If C(e) and C(f) are legal and run through some edges of T in opposite directions, then the swap of at least one of these edges is legal.
+*Proof.* Clearly e ≠ f. Suppose all these swaps are banned, and let p→q be on C(e) and q→p on C(f), {p,q} an edge of T. By rule K some legal cycle N uses arcs of C(e) ∪ C(f), but neither e nor q→p. If N does not contain f, it runs inside T, so it is a swap, and both its arcs belong to C(e) ∪ C(f), so C(e) and C(f) run through this edge in opposite directions, a contradiction. If N contains f, it is C(f), because T has only one path between two agents. But C(f) contains q→p. ∎
+
+**Corollary 25.** Suppose no swap is legal. Let L be a legal cycle, e an arc of L, and X a legal-free digraph that contains all arcs of L except e. Then X together with the reverses of all arcs of L − e is legal-free. In particular, if B is an inclusion-maximal legal-free digraph and a legal cycle has exactly one arc that is missing in B, then the reverses of all its other arcs are in B.
+*Proof.* First let B be maximal legal-free, let e be the only arc of L that is missing in B, and let p→q be another arc of L with q→p missing in B. By maximality there is a legal cycle D in B + (q→p), and it contains q→p, but not e. Rule K gives a legal cycle in (L ∪ D) − {e, q→p}, which is a part of B. Contradiction. For the general statement extend X to a maximal legal-free B. It does not contain e. ∎
+
+### 8.2 A shorter proof of rule K
+
+After steps (1) to (3) and the choice of c\*, the two markets can be replaced by rule N⁺ (section 1) with C = L, i = p and with c\* in the place of its "p". At p both the in-arcs and the out-arcs of L and D differ, because (pq) is banned: L leaves p towards q and D arrives from q. At c\* ≠ p the out-arcs differ. So some legal cycle K ⊂ L ∪ D, K ≠ D, does not use c\*→L(c\*). Then K avoids e, which contradicts (3).
+
+### 8.3 Families without a legal swap
+
+In this section RI-worst never fails and no swap is legal.
+
+**Lemma 26 (theta).** Let P₁, P₂, P₃ be three paths between two agents s and t that have no other common agents. Let C₁₂ be the cycle that goes from s to t along P₁ and back along P₂, and define C₂₃ and C₃₁ in the same way. At most one of C₁₂, C₂₃, C₃₁ is legal.
+*Proof.* Let C₁₂ and C₂₃ be legal (the other cases are the same up to names). Take an edge {p,q} of P₂, so that C₁₂ runs through it as p→q and C₂₃ as q→p, and an arc e of C₁₂ on P₁. By rule K a legal cycle N in C₁₂ ∪ C₂₃ avoids e and q→p. Without swaps N consists of two of the three paths. The available arcs are P₁ from s to t without e, P₂ from t to s, P₂ from s to t without q→p, and P₃ from t to s. No path from s to t is left. ∎
+
+The same kind of argument shows that a cycle and its reverse are never both legal (take p→q and any other arc e in rule K).
+
+**Lemma 27 (triangles).** Let (v a z) be legal and let D be a legal cycle through v→z. Then D = v z P a Q v with non-empty paths P and Q, and the cycles (z P a) and (a Q v) are legal.
+*Proof.* Apply rule K with L = (v a z), p→q = z→v. For e = v→a the new cycle has no arc out of v, so it avoids v. It is not part of D, so it uses a→z, and it is a→z followed by the path of D from z to a. For e = a→z the new cycle has no arc into z, and it consists of v→a and the path of D from a to v. As swaps are banned, both paths have inner agents. ∎
+
+**Lemma 28 (minimal opposite pairs).** Among all pairs (L, D) of legal cycles such that L contains p→q and D contains q→p for some p, q, take one for which L ∪ D has as few arcs as possible. Then L is the only legal cycle in L ∪ D that contains an arc p→q of L with q→p on D, D is the only one that contains the reverse of such an arc, and every other legal cycle in L ∪ D contains no arc whose reverse is in L ∪ D.
+*Proof.* Let C ⊂ L ∪ D be legal and contain p→q. Then (C, D) is another such pair, so C ∪ D = L ∪ D, and C = L as in step (1) of the proof of rule K. The second statement is the same. For the third let K contain u→v with v→u in L ∪ D. No legal cycle contains both, so one of the two arcs is on L and the other one on D, and K is L or D. ∎
+
+**Lemma 29.** Let B be an inclusion-maximal legal-free digraph, M the set of its missing arcs, and call a pair {x,y} *two-way* if both arcs are in B.
+(a) B contains at least one arc of every pair.
+(b) The graph H of the two-way pairs is connected.
+(c) One can choose for every m ∈ M a legal cycle D_m such that m is its only arc in M, all its other arcs belong to two-way pairs, and no two-way pair is used in both directions by the cycles D_m together.
+*Proof.* (a) If both arcs of {x,y} were missing, there would be legal cycles L in B + (x→y) and D in B + (y→x), and rule SC would give a legal cycle in B.
+(b) Let U be a set of agents with 0 < |U| < n and no two-way pair between U and its complement. By (a) some arc m between U and its complement is missing. By Corollary 25 the legal cycle that m closes with B has only two-way arcs besides m. It crosses the border of U a second time, a contradiction.
+(c) Treat the two-way pairs one after the other. At each step let B′ be B without the arcs that were removed before, and suppose that every m ∈ M closes a legal cycle with B′. For the next pair {p,q} either every m still closes a legal cycle with B′ − (p→q), or every m does so with B′ − (q→p): otherwise there are m, m′ ∈ M such that every legal cycle in B′ + m contains p→q and every legal cycle in B′ + m′ contains q→p. Let L and D be such cycles. By rule K some legal cycle lies in (L ∪ D) − {m, q→p} (note m ≠ m′, or no legal cycle in B′ + m could exist, as it would contain both arcs). It is contained in B′ + m′ and does not contain q→p, a contradiction. Remove the arc that can be removed. ∎
+
+So the arcs of M together with the chosen direction of every two-way pair form a tournament T such that the reverse of T is legal-free, T − M is legal-free, and every arc of M lies in a legal cycle of T that contains no other arc of M.
+
+**Lemma 30.** Let S be a set of agents that contains no legal cycle, u ≠ v two agents outside S, and x ≠ y agents in S. Let U = u→y P x→u and V = v→x Q y→v be cycles with P and Q inside S. Then U and V are not both legal.
+*Proof.* Suppose both are legal. All agents accept only their successors on U and V. Agent y prefers its successor on U to v, x prefers its successor on V to u, and all others have any fixed order. An acceptable legal cycle contains u or v. The only arc into u comes from x, the only arc into v comes from y. So an acceptable legal cycle either contains u→y and x→u but not v (type U), or v→x and y→v but not u (type V), or it is u y v x (it contains y→v and x→u, hence u→y→v→x→u). All of them contain x and y, so an allocation has at most one cycle.
+Let q be the agent before y on V. *First market:* q does not accept y. Then the only arc into y is u→y, so type V disappears. Among the legal cycles of type U let U\* be the one that is found by following the cycle from y and keeping at each agent only the cycles with the best object of this agent. No cycle K of type U blocks U\*: at the first agent (from y on) where K leaves U\* this agent is worse off on K. The cycle u y v x does not block U\*, because y gets v. So U\* is in the core. U\* blocks no trade, and it blocks u y v x (u and x have the same objects on both, y a better one, v and the other agents have nothing better). So in every core allocation y gets its successor on U.
+*Second market:* q accepts y. Let V\* be the legal cycle of type V that is found in the same way starting at x. A cycle of type U and the cycle u y v x give x the object u, which is worse, and a cycle of type V does not block V\* for the same reason as above. So V\* is in the core, and y gets v there. The object y has improved and the worst core allotment of y has fallen, a contradiction. ∎
+
+### 8.4 The splitting rule
+
+**Lemma 31 (splitting).** Let D be a legal cycle that contains k→i→a, and let i→b be an arc with b on D, b ≠ i, a. So D = k i a ⇝ b ⇝ k, and we assume b ≠ k. Let x′→x be an arc of D on the segment b ⇝ k with x ≠ k (x′ = b is allowed). Suppose that
+
+  P = (i→b ⇝ x′→i) and Q = (x ⇝ k→x)
+
+are legal, where ⇝ are segments of D. Then the shortened cycle H = (i→b ⇝ k→i) is legal. (If x = k, the same holds with P alone: in market 1 agent k accepts nothing, only P and possibly D′ remain, P blocks every allocation without P, and the core is {{P}}. Market 2 is unchanged.)
+
+*Proof.* Suppose H is banned. Agent i accepts b and a and prefers b. Agent x′ accepts x and i and prefers x. Agent k accepts i and x and prefers i. Every other agent of D accepts only its successor on D, and nobody else accepts anything. The acceptable cycles are determined by the choices of i, x′ and k. A cycle through i goes to a or to b. From b it reaches x′ and goes back to i or on to x and k, and from k to i or to x. So the acceptable cycles are D, H, P, Q, and the cycle D′ = (i→a ⇝ x′→i), legal or not.
+*Market 2, as described.* D is in the core: the agents other than i have their first choice in D, so a blocking cycle keeps x′→x and k→i for its agents, and it needs i→b. That is H, which is banned. So i has a in some core allotment.
+*Market 1, k does not accept i.* Then D and H are gone, and P, Q and possibly D′ remain. P and Q are disjoint. In Q every agent has its first acceptable choice. So Q blocks every allocation without Q. In {P, Q} agent i has its first choice, x′ has i, and x′ could only improve with x; a cycle through x′→x contains k→x, so it is Q, which does not contain x′. So {P, Q} is in the core. {Q} alone is blocked by P, and {Q, D′} by P (i improves, everybody else on P has the same object). So the core is {{P, Q}} and i gets b.
+From market 1 to market 2 the object i improves for k, and the worst core allotment of i falls from b to a. ∎
+
+*Use.* Let B be a digraph in which every cycle is legal, and D a legal cycle with exactly one arc k→i outside B, i→k ∈ B. By Lemma 31, if i has an arc of B into D at b and some later arc x′→x of D has x′→i ∈ B and k→x ∈ B, the shortened cycle is legal too, and so on until no such place is left. In the computations this is the reason why "all cycles of a strongly connected tournament T are legal" is compatible with only a few reversed arcs.
+
+### 8.5 Contraction of an arc
+
+For an arc x→y let F/(x→y) be this family on the agents N − {x,y} + z: take the legal cycles that use x→y or avoid both x and y, and replace x→y by z.
+
+**Lemma 32 (contraction, one half).** If RI-worst never fails for F, then for F/(x→y) it can fail only for the object z.
+*Proof.* Take a market for F/(x→y), and an agent i ≠ z whose worst core allotment falls when the object i improves for an agent k. Make a market for F: x accepts only y, y has the list of z, and x stands in the lists of all other agents where z stood. Nobody but x accepts y. An acceptable legal cycle that contains x or y contains x→y, so the acceptable legal cycles of the two markets correspond to each other, and so do the allocations. Agent x never has a choice, so the same cycles block. The change for k (k = z becomes k = y) is an improvement of the object i in F. So the worst core allotment of i falls in F. ∎
+
+So let G be a family for which RI-worst fails at the object i. If all legal cycles of F inside some digraph arise from G by replacing agents *other than i* by paths, then RI-worst fails for F. This is why each of the rules X, T′, R asks for one segment that is a single agent.
+
+**The other half is false.** F = {(0 1 3 4 5 2), (0 1 4 5)} never violates RI-worst, but F/(4→5) = {(0 1 3 4 2), (0 1 4)} does, at the object 4. *Why F is harmless:* both cycles contain 0, 1, 4 and 5, so an allocation is one cycle or no trade, and any acceptable cycle blocks no trade. The objects 1 and 5 are wanted by one agent each (0 and 4). If 1 or 5 becomes acceptable there, no cycle was acceptable before, so nobody can fall. Agents 0 and 4 have one possible object each, and they get it in every core allotment as soon as a cycle is acceptable; an improvement keeps acceptable cycles acceptable. Agents 3 and 2 trade only in the long cycle. Suppose 3 moves up for 1, or 2 moves up for 5, and before that the core was only the long cycle. Then the short cycle was unacceptable or blocked by the long one, and this stays so, because 1 or 5 now likes the long cycle at least as much as before. In F/(4→5) the agent 4 can improve for 1 and has itself a choice between 2 and 0. A program that is not published here ran through all preference profiles from the definitions and confirmed both statements. The referee confirmed them with [`exact.py`](audit-opus-every-n-2/exact.py) (option `contr`). This disproves the guess (supported by 29,493 contractions with n ≤ 6 in F, without an exception) that the families without failure are closed under contraction.
+
+## 9. Every arc in a legal cycle of length at most 6 (computer-assisted, every n)
+
+**Theorem 33.** Let n ≥ 4 and suppose that every ordered pair (b,c) lies on a legal cycle of length at most 6 that contains the arc b→c. Then strong RI holds if and only if nothing is banned or the legal cycles are exactly the cycles through one fixed agent. In all other cases RI-worst fails.
+
+This is Theorem 5 with 6 in the place of 4. There is no bound on n, but the bound 6 on the length is needed for this proof: Conjecture 1, without it, stays open for every n ≥ 8. Two consequences:
+
+* **Corollary 34.** A counterexample to Conjecture 1 has n ≥ 8 agents and an arc whose shortest legal cycle has length at least 7. (For n = 7 this uses Proposition 22.)
+* **Corollary 35.** *Step C* is the statement that the graph Γ of the legal swaps is connected if every arc is usable and RI-worst never fails. Its first half says that some swap is legal. Under a bound on the length it is true: if every arc lies on a legal cycle of length at most 6 and RI-worst never fails, then Γ is connected. In particular some swap is legal. (In both families of the theorem Γ is connected.)
+
+*Proof.* "If" is Theorem 2 of [proof.md](proof.md). For "only if" let RI-worst never fail. Write d(e) for the length of the shortest legal cycle through the arc e, and let L ≤ 6 be the largest value of d. If L ≤ 3, use Theorem 4 of [proof.md](proof.md). Otherwise name an arc with d = L by 0→1 and a shortest legal cycle through it 01…(L−1). So
+
+ (∗) 01…(L−1) is legal, and every cycle through 0→1 with fewer than L agents is banned,
+
+and every arc lies on a legal cycle with at most L agents. We derive a contradiction for L = 4, 5, 6 with a finite tree of cases for each L.
+
+**What a node is.** A node has a finite set K of *named* agents, a set of cycles on K that are known to be legal, and a set of banned *patterns*. A pattern is a cycle in which some places hold named agents and the other places hold wildcards. "The pattern is banned" means: every cycle that arises when the wildcards are replaced by different agents that do not occur by name in the pattern is banned. At the root K = {0,…,L−1}, and the knowledge is (∗).
+
+**What happens at a node.** The certificate names an arc e between two named agents. Some legal cycle with at most L agents contains e. Up to the names of the agents outside K it is one of finitely many *witness types*: e, followed by a list of at most L−2 places, each one a named agent or "new". The types are treated one after the other, and a type with r new agents comes after all types with fewer new agents that arise from it when a new place gets the name of an agent in K. For each type there are three possibilities.
+
+1. It is an instance of a banned pattern.
+2. It is *refuted*: if it were legal, instances of rules X, T′, R, N⁺ or K, together with the banned patterns, would give a contradiction.
+3. It becomes a child of the node. There the witness is legal, its new agents have names, and all types treated earlier at this node are banned patterns. A child may forget a named agent. Then all facts that mention this agent are dropped.
+
+*Why a treated type may be used as a banned pattern.* Let a type with new places be refuted, or be excluded because its child is contradictory. The argument holds for every choice of agents outside K. If one of the places is held by an agent of K, we have a type with fewer new places, and that one is banned already. So the type is banned for all agents that do not occur in it by name. That is what the pattern says. This also covers agents that were forgotten, because a refutation uses only facts that are still listed.
+
+*Why there is no bound on n.* The new agents are arbitrary different agents outside K. If n is small and they do not exist, the case is empty.
+
+If every type at every node is excluded, no legal cycle with at most L agents contains the arc e of the root, a contradiction.
+
+**One leaf ends differently.** In the tree for L = 6 there is a node with K = {0,…,5} at which every one of the 30 arcs between named agents lies on a known legal cycle inside K. (The cycles 012345, 051243, 034125, 053421, 021435, 043215, 054312, 052134 cover all 30.) Restrict the family to the legal cycles inside K. RI-worst still never fails (let the agents of K accept only agents of K), and every arc inside K is usable. By Conjecture 1 for six agents, which is a certified computation (`checks/check_usable.py 6`, result 5 in [README.md](README.md)), the restricted family is full or a hub family. Then 0→1 lies on a legal cycle with at most 3 agents, against (∗). So for L = 6 the theorem rests on that computation for n = 6 too. The trees for L = 4 and L = 5 do not need it.
+
+**The certificates.** They were found by a search program that is not published here. It is not trusted and not needed for the check.
+
+| L | file | nodes | refuted types | different rule instances | families tried for them |
+|---|---|---|---|---|---|
+| 4 | `c4.json` | 11 | 102 | 111 | 226 |
+| 5 | `c5.json` | 41 | 2,652 | 1,445 | 4,420 |
+| 6 | `c6-1.jsonl.xz`, `c6-2.jsonl.xz` | 349 | 227,184 | 24,180 | 162,570 |
+
+The files are in `checks-every-n/`. There, `python3 check_tree6.py FILE` checks a tree. The tree for length 6 is in two parts, and both must be given in order: `python3 check_tree6.py c6-1.jsonl.xz c6-2.jsonl.xz` (about 14 minutes with 4 processes on a quiet machine). The program refuses missing, repeated or exchanged parts, and it compares the numbers in the table with the numbers it finds. It uses only the standard library and takes nothing from the prover but the certificate. It does the following.
+
+* It lists all witness types of length 2 to L for the arc of each node by itself and compares.
+* It checks the order condition above by looking up every replacement of a wildcard by a named agent among the bans.
+* It checks every rule instance *from the definition of the strong core*, not from the proofs in sections 1 and 8. An instance is a clause "these cycles legal ⇒ one of those is legal". For every family of legal cycles on the union digraph that contradicts the clause, the program looks through the preference profiles on the union digraph until it finds two markets that differ by one improvement and lower the worst core allotment. So for Theorem 33 rules X, T′, R, N⁺ and K do not have to be trusted for every n: only the instances matter.
+* It derives each contradiction again by unit propagation and case splits.
+
+*The smallest tree, for a reader.* For L = 5, *if no swap is legal*, a tree with five nodes is enough, and no new agents get a name. It is shown only as an illustration, and its certificate is not published here. The proof of Theorem 33 uses the tree with 41 nodes. Each line gives the witness types that survive; all others are refuted.
+
+| Node | known legal | arc | surviving types |
+|---|---|---|---|
+| 1 | 01234 | 4→2 | 423 → node 2 |
+| 2 | 01234, 423 | 0→2 | 0231 → node 3, 0234 → node 4 |
+| 3 | 01234, 423, 0231 | 3→2 | none |
+| 4 | 01234, 423, 0234 | 0→3 | 034 → node 5 |
+| 5 | 01234, 423, 0234, 034 | 4→3 | none |
+
+*Test of the checker.* `python3 mutate6.py c4.json` damages the certificate for L = 4. All 128 removals of a witness type, 112 false claims that a type is already banned, 102 removals of all rule instances of a type, 594 removals of a conclusion of a rule instance and 10 removals of a child are rejected. 107 of 362 removals of a *single* rule instance are rejected. The others are harmless, because the certificates contain redundant instances: in the same run every verdict of the routine that derives contradictions was compared with a plain enumeration of all truth values (110,225 times, always equal).
+
+A rejection counts only if the checker itself gives a reason. A crash does not count.
+
+## 10. A transversal of two agents
+
+**Lemma 36.** Let RI-worst never fail, let no swap be legal, and let u ≠ v be two agents such that S = N − {u,v} contains no legal cycle and all arcs between u and S are usable. Suppose that some legal cycle avoids v. Let A be the set of all s ∈ S such that u→s lies on a legal cycle that avoids v, and Z the set of all s ∈ S such that s→u lies on such a cycle.
+(a) A ∩ Z = ∅.
+(b) Let x→u→b lie on a legal cycle L. If x ∈ A, then b ∈ A. If b ∈ Z, then x ∈ Z.
+(c) |A| ≥ 2 and |Z| ≥ 2. In particular n ≥ 6.
+
+*Proof.* A and Z are not empty, because a legal cycle that avoids v passes u (S contains none).
+(a) Let s ∈ A ∩ Z. Take a legal cycle through u→s and one through s→u, both without v. Every legal cycle in their union passes u. By Corollary 23 the swap (us) is legal, a contradiction.
+(b) Let x ∈ A, and let D be a legal cycle through u→x that avoids v. If L avoids v, then b ∈ A by definition. Otherwise let e be the arc of L that leaves v. It is not on D. Rule K for L (through x→u) and D (through u→x) gives a legal cycle in (L ∪ D) − {e, u→x}. No arc of this digraph leaves v, so the cycle avoids v. It is not inside S, so it passes u, and the only arc that is left from u is u→b. So b ≠ v and b ∈ A. For the second statement let b ∈ Z, and let D be a legal cycle through b→u that avoids v. If L avoids v, then x ∈ Z. Otherwise rule K for L (through u→b), D (through b→u) and the same e gives a legal cycle that avoids v and b→u. It passes u, and the only arc into u that is left is x→u. So x ≠ v and x ∈ Z.
+(c) Let s ∈ A. As s→u is usable, some legal cycle contains s→u→b, and b ∈ A by (b). As no swap is legal, b ≠ s. The same argument with (b), second part, gives |Z| ≥ 2. ∎
+
+It would be useful to know that this situation is impossible, that is: *under the hypotheses on S and u, every legal cycle passes v* (then Theorem 7 or Corollary 23 applies at v). A solver refutes the negation for n = 5, 6, 7. For every n this is open, see D3 in [CONJECTURES.md](CONJECTURES.md).
+
+**Lemma 37 (swaps on a shortest cycle).** Let RI-worst never fail, let C be a shortest legal cycle through an arc e, and let a, b be two agents of C that are not neighbours on C. Then the swap (ab) is banned.
+
+*Proof.* Suppose (ab) is legal. It meets C in the two single agents a and b. Write C = a P b Q a with non-empty paths P and Q. Rule X makes (a P b) and (b Q a) legal. One of them contains e, because e is an arc of C, and it is shorter than C. ∎
+
+*Use.* By Corollary 34 a counterexample to Conjecture 1 has a legal cycle with at least 7 agents on which only neighbours can have a legal swap.
+
+**Lemma 38 (domination; Theorem 8 for families without legal swaps).** This is the argument of Theorem 8, applied to the first half of Step C alone. Let n ≥ 4 be the smallest number for which there is a family of legal cycles on n agents with all arcs usable, no legal swap, and RI-worst never failing. Then for every agent v there is an arc a→b with a, b ≠ v such that every legal cycle through a→b passes v.
+
+*Proof.* n ≥ 8, because Conjecture 1 holds for n = 4 to 7 (result 5 in [README.md](README.md) and Proposition 22). So n − 1 ≥ 4. Restrict the family to the legal cycles that avoid v. RI-worst still never fails (let v accept only itself, and let nobody accept v), and no swap is legal. By the choice of n some arc a→b between two agents of N − {v} is not usable in the restricted family. It is usable in the whole family. ∎
+
+*Use.* If two agents whose arcs are all usable can never dominate in this way, no such family exists, and the first half of Step C follows for every n. See D7 in [CONJECTURES.md](CONJECTURES.md).

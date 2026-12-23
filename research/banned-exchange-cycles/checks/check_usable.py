@@ -8,6 +8,7 @@ Step 2  each witness, relabelled in all n! ways, gives one clause that a family 
 Step 3  the solver's LRAT refutation is replayed by the small checker below. The solver itself is not trusted.
 usage: check_usable.py n path/to/cadical [witness file]"""
 import sys, json, itertools, subprocess, tempfile, os
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from model import *
 def norm(c): k = c.index(min(c)); return tuple(c[k:]+c[:k])
 
@@ -94,4 +95,5 @@ if __name__ == "__main__":
     n = int(sys.argv[1]); w = json.load(open(sys.argv[3] if len(sys.argv) > 3 else f"witnesses{n}.json"))
     ok, V, m = run(n, w, sys.argv[2])
     print(f"n={n}: {len(w)} witnesses verified, {V} cycles, {m} clauses, refutation", "VERIFIED" if ok else "NOT OBTAINED")
+    assert (len(w), V, m) == {4: (8, 20, 125), 5: (42, 84, 4466), 6: (168, 409, 110617)}[n], "size differs"
     sys.exit(not ok)

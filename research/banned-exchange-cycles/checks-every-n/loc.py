@@ -1,5 +1,6 @@
 # local SV solver on a digraph: legal family on the cycles of G; CEGAR over two-core profiles
 import itertools,random,sys,time
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from pysat.solvers import Minisat22
 def norm(c): k=c.index(min(c)); return tuple(c[k:]+c[:k])
 def cycles(adj,n):

@@ -4,6 +4,7 @@ corruption below is one that must make the statement false, except the random on
 compared with an independent evaluation by the C++ program's method (single-cycle blocking).
 usage: mutation.py path/to/cadical"""
 import sys, json, copy, random, itertools, subprocess, tempfile, os
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from model import *
 import check_certs, check_usable, check_rules
 from check_usable import build, check_lrat, witness_clause

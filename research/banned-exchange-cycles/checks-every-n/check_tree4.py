@@ -8,8 +8,10 @@ Agents are digits, a cycle is a string. Pool: 7 agents, 0..6. For every node of 
     the market in the proof of the rule does fail RI-worst: both strong cores are listed for every status of the other cycles;
  3. that the rules refute the witness by unit propagation (with case splits on a rule's alternatives if necessary)."""
 import json, os, sys
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from itertools import permutations
 W = 7
+SIZE = (11, 106, 102)      # nodes, refuted witnesses, different rule instances of tree4.json
 def norm(c):
     k = c.index(min(c)); return c[k:] + c[:k]
 def arcs(c): return {c[i]: c[(i + 1) % len(c)] for i in range(len(c))}
@@ -123,7 +125,7 @@ def refuted(true, false, rules):
     if split is None: return False
     return all(refuted(true | {x}, false, rules) for x in split)
 
-def main(path):
+def main(path, check_size=False):
     nodes = {x['path']: x for x in json.load(open(path))}; seen = set(); count = [0, 0]
     pool = '0123456'
     def go(path, k, true, false):
@@ -152,7 +154,8 @@ def main(path):
         for w, k2, t, f in kids: go(path + ' ' + w, k2, t, f)
     go('0123', 4, {'0123'}, {'01'} | {norm('01' + v) for v in '23456'})
     assert seen == set(nodes)
+    if check_size: assert (len(seen), count[0], len(OK)) == SIZE, "size differs"
     print("rules: %d different instances of X, T', R used, each confirmed by listing cores" % len(OK))
     print("tree: %d nodes, %d witnesses refuted with %d uses of rules, all correct" % (len(seen), count[0], count[1]))
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tree4.json'))
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tree4.json'), True)

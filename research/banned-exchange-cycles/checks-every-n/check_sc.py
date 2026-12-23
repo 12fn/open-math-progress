@@ -3,6 +3,7 @@
 a->b and b->a: the two markets of the proof are built, their cores are computed by brute force over all allocations,
 and RI-worst must fail for a. Usage: python3 check_sc.py 6"""
 import sys, itertools
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 n = int(sys.argv[1])
 def cycles(arcs):
     out = []
@@ -49,4 +50,5 @@ for D in A:
                 assert big and sm, (D, E, X)
                 w = lambda c: max(rk(0, z.get(0, 0)) for z in c)
                 assert w(big) > w(sm), (D, E, X)
+assert (pairs, fam) == {4: (8, 16), 5: (45, 114), 6: (256, 1002)}[n], (pairs, fam)
 print("n", n, "pairs", pairs, "families", fam, "RI-worst fails in all of them")

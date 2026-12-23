@@ -1,5 +1,6 @@
 """Writes certificates.json (hand-entered data plus the mechanical subdivision). Not trusted: check_certs.py re-checks it."""
 import json
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 def norm(c):
     k = c.index(min(c)); return list(c[k:]+c[:k])
 def cert(name, before, after, i, banned=(), allowed=(), rest="free", kind="unique", **kw):

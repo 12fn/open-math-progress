@@ -5,6 +5,7 @@ by Theorem 2 of proof.md, so 4 cannot be replaced by 5.)
 usage: python3 small_bans.py
 """
 import itertools
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 import random
 from other_readings import all_cycles, best_worst, core, improves, lists, norm, raised, rank
 

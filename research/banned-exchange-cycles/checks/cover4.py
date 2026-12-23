@@ -1,6 +1,7 @@
 """n=4: every one of the 2^14 families of banned cycles of length >= 3, except 'none' and 'all', contains a relabelled copy of
 the situation required by P1 or P2 (whose failure check_certs.py verifies for every status of the remaining cycles)."""
 import itertools
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from model import all_cycles
 def norm(c): k = c.index(min(c)); return c[k:]+c[:k]
 long = [c for c in all_cycles(4) if len(c) > 2]; idx = {c: k for k, c in enumerate(long)}

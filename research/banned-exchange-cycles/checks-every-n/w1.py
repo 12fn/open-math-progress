@@ -1,5 +1,6 @@
 # core families on {0,1,2,3} that satisfy RI-worst + swap constraints, then test each witness pattern (excursions = single extra agents)
 import sys,time,itertools
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from ri import RI
 from loc import st,norm
 core=[(a,b) for a in range(4) for b in range(4) if a!=b]

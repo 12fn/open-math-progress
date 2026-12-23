@@ -8,6 +8,7 @@ the group is the set of agents that move in w.
 usage: python3 other_readings.py
 """
 import itertools
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 import random
 
 

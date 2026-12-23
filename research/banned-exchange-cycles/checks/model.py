@@ -4,6 +4,7 @@ agents 0..n-1; lists[a] = objects agent a strictly prefers to its own, best firs
 unacceptable ones). An allocation is a tuple z, z[a] = object received. `legal(c)` says whether trading cycle c is legal.
 Cycles are written as tuples starting at their smallest agent: (0,3,2,1) is 0->3->2->1->0."""
 import itertools
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 
 def cycles_of(z, members=None):
     left = set(range(len(z)) if members is None else members); out = []

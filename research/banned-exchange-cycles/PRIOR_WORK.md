@@ -47,7 +47,7 @@ For "all other bans fail" in results 1 and 4, and for one banned swap in result 
 
 ## The theorems for every number of agents
 
-For "all other bans fail" in Theorems 5, 9 and 20 and their corollaries, and for the case of seven agents, nothing was found on 23 December 2026. The places searched were arXiv, DataCite (by the DOI of the source and by words), the ten works that OpenCitations lists as citing the source (Crossref counts twelve), and the address lists of mathdiscoveries.org, aiproofwatch.com and lefttosolve.com.
+For "all other bans fail" in Theorems 33, 9 and 20 and their corollaries, and for the case of seven agents, nothing was found on 23 December 2026. The places searched were arXiv, DataCite (by the DOI of the source and by words), the ten works that OpenCitations lists as citing the source (Crossref counts twelve), and the address lists of mathdiscoveries.org, aiproofwatch.com and lefttosolve.com.
 
 ## Limits of the search
 
@@ -61,4 +61,4 @@ For "all other bans fail" in Theorems 5, 9 and 20 and their corollaries, and for
 
 **Not searched for the theorems for every number of agents:** GitHub beyond the short searches above, the list of citing works at Semantic Scholar (it refused access), OpenAlex, MathOverflow and Stack Exchange, OEIS, the contents of Zenodo files, isitsolved.com, mathdb.com, the general web and theses. Another working paper by Pápai, *Balanced Exchange in a Multi-Unit Shapley-Scarf Market*, is known to us only by its title.
 
-There was no separate search for [other-readings.md](other-readings.md).
+There was no separate search for [other-readings.md](other-readings.md). There was also none for the newest part, Theorem 33 and sections 8 to 10 of [every-n.md](every-n.md). When the search of 23 December 2026 was made, the statement was known only for cycles of length at most 4 (Theorem 5). The question is the same, so that search covers it, but nobody looked for Rule K or for the two families with seven agents.

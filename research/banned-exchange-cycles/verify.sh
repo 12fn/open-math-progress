@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 # Runs the checks from this folder, without network. It names every part that it skips.
-# usage: bash verify.sh [full]        "full" adds the search over all 2^20 bans at n = 4 (about 12 minutes)
-#                                   and the proof for n = 7 (about 3 minutes, 2 GB of memory, 1 GB of temporary disk space)
+# usage: bash verify.sh [full]        "full" adds the search over all 2^20 bans at n = 4 (about 12 minutes),
+#                                   the proof for n = 7 (about 3 minutes, 2 GB of memory, 1 GB of temporary disk space)
+#                                   and the tree of Theorem 33 for length 6 (about 14 minutes with 4 processes)
 # needs: Python 3. Optional: g++, the Python package python-sat, a CaDiCaL 2.x that writes LRAT proofs (variable CADICAL),
 #        Lean with a built Mathlib project (variable FC, default ~/lean/formal-conjectures).
 set -euo pipefail
+if [ $# -gt 1 ] || { [ $# -eq 1 ] && [ "$1" != full ]; }; then
+  echo "usage: bash verify.sh [full]" >&2; exit 2
+fi
 cd "$(dirname "$0")"
 here="$PWD"
 PY="${PYTHON:-python3}"
@@ -27,10 +31,25 @@ cd "$here/checks-every-n"
 if "$PY" check_tree4.py tree4_altered.json > "$tmp/altered" 2>&1; then
   echo "FAILED: the altered tree was accepted"; exit 1
 fi
-grep -q '^AssertionError' "$tmp/altered"      # rejected for the right reason, not because a file is missing
+grep -q '^AssertionError: (\[' "$tmp/altered"      # rejected for the right reason, not because a file is missing
 echo "the altered tree is rejected"
 "$PY" mutate.py
 for n in 4 5 6; do "$PY" check_sc.py $n | tee "$tmp/sc"; grep -q 'fails in all of them' "$tmp/sc"; done
+
+echo "== Every number of agents: Theorem 33"
+"$PY" check_tree6.py c4.json
+"$PY" check_tree6.py c5.json
+"$PY" mutate6.py c5.json "$tmp/c5_damaged.json"
+rc=0; "$PY" check_tree6.py "$tmp/c5_damaged.json" > "$tmp/c5_out" 2>&1 || rc=$?
+test "$rc" -eq 3      # 3 means: rejected by the checker itself. A crash or a missing file gives another code.
+grep '^REJECTED: the listed rule clauses do not refute type' "$tmp/c5_out"
+echo "the damaged tree for length 5 is rejected"
+"$PY" mutate6.py c4.json
+if [ "${1:-}" = full ]; then
+  "$PY" check_tree6.py c6-1.jsonl.xz c6-2.jsonl.xz
+else
+  skipped+=("the tree of Theorem 33 for length 6 (run: bash verify.sh full)")
+fi
 
 echo "== Every number of agents: small cases with python-sat"
 if "$PY" -c 'import pysat' 2> /dev/null; then
@@ -69,11 +88,14 @@ if [ -n "$cad" ]; then
   "$PY" check_rules.py "$cad"
   for n in 4 5 6; do "$PY" check_usable.py $n "$cad"; done
   "$PY" mutation.py "$cad"
+  echo "== Two families with seven agents"
+  "$PY" "$here/checks-every-n/families7.py" "$cad"
 else
   skipped+=("rules X, T, M, the refutations at n = 4, 5, 6 and the mutation test: no cadical, set CADICAL")
+  skipped+=("the two families with seven agents (C2, C11, C12): no cadical, set CADICAL")
 fi
 
-echo "== Seven agents"
+echo "== Conjecture 1 for seven agents"
 if [ "${1:-}" != full ]; then
   skipped+=("Conjecture 1 for n = 7 (run: bash verify.sh full)")
 elif [ -z "$cad" ]; then

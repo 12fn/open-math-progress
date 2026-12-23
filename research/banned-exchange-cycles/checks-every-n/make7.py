@@ -5,6 +5,7 @@
     refuted() then checks by exhaustive case splitting that these clauses imply the lemma.
 Usage: python3 make7.py [output file]      (default: clauses7.txt next to this program)"""
 import sys, json, os
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'checks'))
 from check_usable import witness_clause
 from model import allocations, blocked, is_improvement, rank
@@ -48,4 +49,5 @@ if __name__ == "__main__":
         assert not set(A) & set(B) and refuted(cl, {**{c: True for c in A}, **{c: False for c in B}})
         out.add(line(A, B))
     open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'clauses7.txt'), 'w').write('\n'.join(sorted(out)) + '\n')
+    assert (len(W), len(K), nm, len(out)) == (1310, 725, 2687, 2034)
     print(len(W), 'witnesses and', len(K), 'lemmas with', nm, 'markets checked,', len(out), 'clauses')

@@ -1,6 +1,7 @@
 """Checks every certificate in certificates.json from the definitions. For rest="free" every cycle of the two digraphs that the
 certificate does not mention (swaps are always allowed) is tried both ways. Exit code 0 iff everything holds."""
 import json, sys, itertools
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from model import *
 
 def check(c):
@@ -32,7 +33,8 @@ def check(c):
     return None
 
 if __name__ == "__main__":
-    bad = 0
+    bad = k = 0
     for c in json.load(open("certificates.json")):
-        e = check(c); print("OK  " if e is None else "FAIL", c["name"], e or ""); bad += e is not None
+        e = check(c); print("OK  " if e is None else "FAIL", c["name"], e or ""); bad += e is not None; k += 1
+    assert k == 19, "certificates are missing"
     sys.exit(bad > 0)

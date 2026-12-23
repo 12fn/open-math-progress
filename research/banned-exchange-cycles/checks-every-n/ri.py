@@ -1,5 +1,6 @@
 # exact RI-worst on a digraph: CEGAR over legal families on the cycles of G. violation = (profile, k raises i, worst core allotment of i falls, both cores nonempty)
 import itertools,random,sys,time
+if not __debug__: raise SystemExit('run without -O')      # the checks are asserts
 from pysat.solvers import Glucose3, Minisat22
 from loc import norm,cycles,st
 class RI:
