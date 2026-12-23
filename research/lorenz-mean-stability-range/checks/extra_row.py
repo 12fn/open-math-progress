@@ -7,3 +7,4 @@ lam, th, conds = derive()
 assert compare(lam, th, conds) is not False
 result = cell_check('extra', th, conds, (4, 6, 0, Q(23, 4), Q(1, 2), Q(1, 2), r2))
 print('extra row, m <= 23/4:', result)
+raise SystemExit(0 if result is True else 1)
