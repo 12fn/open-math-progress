@@ -41,7 +41,7 @@ The thesis (pp. 101 and 103) uses the word in a third way: the normal forces on 
 
 **Periodic orbit.** A timelike geodesic $`c`$ of $`S`$ with $`c(\tau+P)=T\,c(\tau)`$ for an isometry $`T`$ of $`M`$ that preserves $`S`$ (for a static spacetime, a time translation).
 
-**Readings of transversal stability of $`c`$.** "Close" is measured in the tangent bundle, modulo $`T`$ and proper time.
+**Readings of transversal stability of $`c`$.** We mean stability of the orbit as a set, not of the motion in time. A geodesic is "close to $`c`$" at a given moment if its position and velocity are close, in the tangent bundle, to those of *some* point of $`c`$, modulo $`T`$. If $`M`$ has time translations that preserve $`S`$, as in all examples below, the distance is taken modulo all of them. (Otherwise an orbit with a slightly different speed would count as leaving $`c`$, because it slowly gets out of step.) *Stable inside $`S`$* means that geodesics of $`S`$ starting close to $`c`$ stay close to $`c`$ for ever in this sense. In (R2) the comparison with the $`S`$-geodesic flow is at equal proper time.
 
 * (R1) *Restoring force.* Just off $`S`$, the normal acceleration of every geodesic with velocity close to that of $`c`$ points to $`S`$. This is the working criterion of the source, and also of the thesis (pp. 103–104).
 * (R2) *Finite time.* For each $`T_0`$ and $`\varepsilon`$ there is $`\delta`$ such that a geodesic $`\delta`$-close to $`c`$ stays $`\varepsilon`$-close to the $`S`$-geodesic flow, and to $`S`$, up to proper time $`T_0`$.
@@ -225,7 +225,7 @@ and the circular orbit at $`r=12`$ ($`q=13`$) with $`\text{energy}^2=5013/4325>1
 
 ## 7. Stable inside the layer, yet the orbit drifts along it
 
-**Theorem 7.** (R4) can fail, without passing to a symmetry quotient, for a periodic orbit that is stable inside $`S`$ on a layer satisfying strict SEC and DEC.
+**Theorem 7.** (R4) can fail, modulo time translations only, for a periodic orbit that is stable inside $`S`$ on a layer satisfying strict SEC and DEC.
 
 *Example.* $`S=\mathbb R\times`$ (unit round sphere), $`h=-dt^2+d\Omega^2`$, and on each side, for small $`\lvert l\rvert`$,
 
@@ -233,7 +233,7 @@ and the circular orbit at $`r=12`$ ($`q=13`$) with $`\text{energy}^2=5013/4325>1
 g=dl^2-(1+\lvert l\rvert)^2dt^2+(1-\kappa\lvert l\rvert)^2d\Omega^2,\qquad \kappa=1+\cos^2\theta .
 ```
 
-Then in the orthonormal frame $`K^+=\mathrm{diag}(-1,-\kappa,-\kappa)`$, $`8\pi\sigma=4\kappa`$ and $`8\pi P=2(1-\kappa)`$, so SEC is strict and DEC holds. (The bulk is not vacuum.) Every geodesic of $`S`$ runs round a great circle at constant speed, so every orbit is stable inside $`S`$. Let $`c`$ be a great circle of inclination $`0<i<\pi/2`$ with speed parameter 1.
+Then in the orthonormal frame $`K^+=\mathrm{diag}(-1,-\kappa,-\kappa)`$, $`8\pi\sigma=4\kappa`$ and $`8\pi P=2(1-\kappa)`$, so SEC is strict and DEC holds. (The bulk is not vacuum.) Every geodesic of $`S`$ runs round a great circle at constant speed, so every orbit is stable inside $`S`$ (as a set, modulo time translations, see Section 0). Let $`c`$ be a great circle of inclination $`0<i<\pi/2`$ with speed parameter 1.
 
 **Claim.** There are $`c_1>0`$ and $`d>0`$ such that every perturbation of $`c`$ off $`S`$ with small transversal energy $`e`$ and the same tangential direction has its orbital plane turned by at least $`d`$ at time $`c_1/e`$, while $`\lvert l\rvert=O(e)`$.
 
@@ -276,4 +276,4 @@ $`S`$ is invariant in sense (I), and the energy condition refers to the velociti
 | (R1) restoring force | true (Theorem 1) | not implied, the force can point away (Theorem 5) |
 | (R2) finite time | true (Theorem 2a); distance to the layer also controlled for a long time (Theorem 2c) | not implied ([Theorem B](two-sided-and-equality.md)) |
 | (R3) all time, distance to the layer | true under Theorem 3 or 4; false for some orbits unstable inside the layer (Theorem 6); open for general orbits stable inside it | not implied (Theorem 5) |
-| (R4) all time, distance to the orbit | true modulo symmetry under Theorem 3 or 4; false without the quotient even if stable inside the layer (Theorem 7) | not implied (Theorem 5) |
+| (R4) all time, distance to the orbit | true modulo symmetry under Theorem 3 or 4; false modulo time translations only, even if stable inside the layer (Theorem 7) | not implied (Theorem 5) |
