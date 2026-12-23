@@ -21,6 +21,8 @@ They are the first lines of the file. Whoever wants to know what is proved has t
 * `IsValid k L`: every call in `L` has exactly `k` people.
 * `IsGreedy k L`: moreover, no other call of `k` people in the same place would give a larger total right after it.
 * `CanComplete V k m`: some valid list of `m` calls ends with everybody knowing everything.
+  The conjecture speaks of `m` less than the minimal number of calls needed. For `2 <= k <= n` that is the same as
+  `¬ CanComplete V k m`, because a complete list stays complete when more calls are added. (This remark is not a Lean theorem here.)
 
 ## Not in the file as theorems
 
