@@ -7,7 +7,7 @@ PY=${PYTHON:-python3}; skipped=0
 have() { "$PY" -c "import $1" > /dev/null 2>&1; }
 skip() { echo "SKIPPED: $1"; skipped=1; }
 echo "== the bound for 1 < r <= 35.5, exact arithmetic"
-"$PY" checks/check_sos.py checks/cert/[A-J].json
+"$PY" checks/check_sos.py checks/cert/{A,B,C,D,E,F,G,H,I,J}.json
 echo "== the failure for r >= 35.8645, safe rounding"
 if have numpy,flint; then "$PY" checks/check_orbit.py checks/cert/orbit.json 0.169359
 else skip "check_orbit.py (Theorem 4) needs numpy and python-flint."; fi

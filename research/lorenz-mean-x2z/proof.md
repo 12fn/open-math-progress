@@ -169,7 +169,7 @@ Insert $`m(ab)=\beta\varepsilon m(c)`$: $`\ell_1m(b^2)=\varepsilon[\beta(1+\vare
 
 *Newton–Kantorovich argument.* The range $`0\le\varepsilon\le0.169359`$ is split into 11 boxes $`\varepsilon=\varepsilon_0+\rho s`$ with $`\lvert s\rvert\le1`$. On each box we have:
 
-- $`\bar u(s)`$, a polynomial in $`s`$ of degree 6 with coefficients supported on $`\lvert k\rvert\le K=50`$;
+- $`\bar u(s)`$, a polynomial in $`s`$ of degree 6 with coefficients supported on $`\lvert k\rvert\le K=50`$, and with $`\bar\ell_1=\bar\ell_2=0`$;
 - a linear operator $`A`$ independent of $`s`$: a matrix on the modes $`\lvert k\rvert\le K`$, and multiplication by $`1/(i\bar wk)`$ on every mode $`\lvert k\rvert>K`$, with $`\bar w=\bar w(0)`$.
 
 The checker computes, in ball arithmetic, numbers $`Y,Z,L`$ (here $`Y`$ and $`Z`$ are not the variables of (S)) such that for all $`\lvert s\rvert\le1`$

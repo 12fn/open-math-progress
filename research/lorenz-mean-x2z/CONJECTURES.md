@@ -25,7 +25,7 @@
 **Evidence:**
 
 * On that orbit $`N`$ is 0.96777 at $`r=28`$, 0.99746 at 35, 0.99982 at 35.8, 1.00038 at 36, and crosses 1 near 35.86448 (floating point, `checks/shoot.py`).
-* The referee's program shows with safe rounding that $`N<1`$ on this orbit for $`r`$ between 35.8600 and 35.8640. **This was checked by one program only**, `audit-opus/programs/val.py`. With Theorem 4 it means that $`N-1`$ changes sign on the orbit between 35.8640 and 35.8645. It says nothing about other trajectories there.
+* The referee's program shows with safe rounding that $`N<1`$ on this orbit for $`r`$ between 35.8600 and 35.8640. Two separate programs show this: the referee's `audit-opus/programs/val.py`, and one written for the check on our other machine, which is not published here. With Theorem 4 it means that $`N-1`$ changes sign on the orbit between 35.8640 and 35.8645. It says nothing about other trajectories there.
 * In floating-point runs whose programs are not published here, a $`V`$ of degree 10 exists at $`r=35.5`$, and none was found at 35.8. On the interval from 35.5 to 35.6 one still seemed to exist, with a tiny margin of about $`3\cdot10^{-7}`$.
 
 **Why it is hard:** near $`r^*`$ the margin must shrink to 0, because at $`r^*`$ the sum of squares would have to vanish on a whole periodic orbit. A higher degree should shorten the gap. It cannot close it without a construction that uses the orbit.
