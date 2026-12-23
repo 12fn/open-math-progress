@@ -1,0 +1,13 @@
+genpos True valid True classes 6 max convex 9
+9 in tri 0,2,6: 1 1 1
+ray condition: True
+sgn 1 s 5 n 15 genpos True valid True colours 10 apexes distinct True m 12 predicted 11
+sgn 1 s 6 n 21 genpos True valid True colours 15 apexes distinct True m 18 predicted 16
+sgn 1 s 7 n 28 genpos True valid True colours 21 apexes distinct True m 25 predicted 22
+sgn 1 s 8 n 36 genpos True valid True colours 28 apexes distinct True m 33 predicted 29
+sgn 1 s 9 n 45 genpos True valid True colours 36 apexes distinct True m 42 predicted 37
+sgn -1 s 5 n 15 genpos True valid True colours 10 apexes distinct True m 12 predicted 11
+sgn -1 s 6 n 21 genpos True valid True colours 15 apexes distinct True m 18 predicted 16
+sgn -1 s 7 n 28 genpos True valid True colours 21 apexes distinct True m 25 predicted 22
+sgn -1 s 8 n 36 genpos True valid True colours 28 apexes distinct True m 33 predicted 29
+sgn -1 s 9 n 45 genpos True valid True colours 36 apexes distinct True m 42 predicted 37

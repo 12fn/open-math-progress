@@ -1,0 +1,27 @@
+4 points: 2 order types, rule wrong for 0
+  largest convex subset 3, rule 2, least number of colours 2: 1 types
+  largest convex subset 4, rule 2, least number of colours 2: 1 types
+5 points: 3 order types, rule wrong for 0
+  largest convex subset 4, rule 3, least number of colours 3: 2 types
+  largest convex subset 5, rule 3, least number of colours 3: 1 types
+6 points: 16 order types, rule wrong for 0
+  largest convex subset 4, rule 4, least number of colours 4: 9 types
+  largest convex subset 5, rule 4, least number of colours 4: 6 types
+  largest convex subset 6, rule 3, least number of colours 3: 1 types
+7 points: 135 order types, rule wrong for 0
+  largest convex subset 4, rule 5, least number of colours 5: 30 types
+  largest convex subset 5, rule 5, least number of colours 5: 93 types
+  largest convex subset 6, rule 4, least number of colours 4: 11 types
+  largest convex subset 7, rule 4, least number of colours 4: 1 types
+8 points: 3315 order types, rule wrong for 0
+  largest convex subset 4, rule 6, least number of colours 6: 77 types
+  largest convex subset 5, rule 6, least number of colours 6: 2529 types
+  largest convex subset 6, rule 5, least number of colours 5: 684 types
+  largest convex subset 7, rule 5, least number of colours 5: 24 types
+  largest convex subset 8, rule 5, least number of colours 5: 1 types
+9 points: 158830 order types, rule wrong for 0
+  largest convex subset 5, rule 7, least number of colours 7: 88433 types
+  largest convex subset 6, rule 6, least number of colours 6: 66643 types
+  largest convex subset 7, rule 6, least number of colours 6: 3710 types
+  largest convex subset 8, rule 6, least number of colours 6: 43 types
+  largest convex subset 9, rule 6, least number of colours 6: 1 types

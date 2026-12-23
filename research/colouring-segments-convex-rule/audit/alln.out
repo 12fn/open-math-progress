@@ -1,0 +1,39 @@
+genpos True valid True classes 6 max convex 9
+9 in tri 0,2,6: 1 1 1
+ray condition: True
+min number of hull points strictly on a side of a line 9-q: 3
+n 10 s 4 k 0 small side 4 genpos True valid True colours 6 m 9 predicted 7 REFUTES
+n 11 s 4 k 1 small side 4 genpos True valid True colours 7 m 9 predicted 8 REFUTES
+n 12 s 4 k 2 small side 4 genpos True valid True colours 8 m 9 predicted 9 REFUTES
+n 13 s 4 k 3 small side 4 genpos True valid True colours 9 m 9 predicted 10 REFUTES
+n 14 s 4 k 4 small side 4 genpos True valid True colours 10 m 9 predicted 11 REFUTES
+n 15 s 5 k 0 small side 7 genpos True valid True colours 10 m 12 predicted 11 REFUTES
+n 16 s 5 k 1 small side 7 genpos True valid True colours 11 m 12 predicted 12 REFUTES
+n 17 s 5 k 2 small side 7 genpos True valid True colours 12 m 12 predicted 13 REFUTES
+n 18 s 5 k 3 small side 7 genpos True valid True colours 13 m 12 predicted 14 REFUTES
+n 19 s 5 k 4 small side 7 genpos True valid True colours 14 m 12 predicted 15 REFUTES
+n 20 s 5 k 5 small side 7 genpos True valid True colours 15 m 12 predicted 16 REFUTES
+n 21 s 6 k 0 small side 10 genpos True valid True colours 15 m 18 predicted 16 REFUTES
+n 22 s 6 k 1 small side 10 genpos True valid True colours 16 m 18 predicted 17 REFUTES
+n 23 s 6 k 2 small side 10 genpos True valid True colours 17 m 18 predicted 18 REFUTES
+n 24 s 6 k 3 small side 10 genpos True valid True colours 18 m 18 predicted 19 REFUTES
+n 25 s 6 k 4 small side 10 genpos True valid True colours 19 m 18 predicted 20 REFUTES
+n 26 s 6 k 5 small side 10 genpos True valid True colours 20 m 18 predicted 21 REFUTES
+n 27 s 6 k 6 small side 10 genpos True valid True colours 21 m 18 predicted 22 REFUTES
+n 28 s 7 k 0 small side 13 genpos True valid True colours 21 m 25 predicted 22 REFUTES
+n 29 s 7 k 1 small side 13 genpos True valid True colours 22 m 25 predicted 23 REFUTES
+n 30 s 7 k 2 small side 13 genpos True valid True colours 23 m 25 predicted 24 REFUTES
+n 31 s 7 k 3 small side 13 genpos True valid True colours 24 m 25 predicted 25 REFUTES
+n 32 s 7 k 4 small side 13 genpos True valid True colours 25 m 25 predicted 26 REFUTES
+n 33 s 7 k 5 small side 13 genpos True valid True colours 26 m 25 predicted 27 REFUTES
+n 34 s 7 k 6 small side 13 genpos True valid True colours 27 m 25 predicted 28 REFUTES
+n 35 s 7 k 7 small side 13 genpos True valid True colours 28 m 25 predicted 29 REFUTES
+n 36 s 8 k 0 small side 17 genpos True valid True colours 28 m 33 predicted 29 REFUTES
+n 37 s 8 k 1 small side 17 genpos True valid True colours 29 m 33 predicted 30 REFUTES
+n 38 s 8 k 2 small side 17 genpos True valid True colours 30 m 33 predicted 31 REFUTES
+n 39 s 8 k 3 small side 17 genpos True valid True colours 31 m 33 predicted 32 REFUTES
+n 40 s 8 k 4 small side 17 genpos True valid True colours 32 m 33 predicted 33 REFUTES
+n 41 s 8 k 5 small side 17 genpos True valid True colours 33 m 33 predicted 34 REFUTES
+n 42 s 8 k 6 small side 17 genpos True valid True colours 34 m 33 predicted 35 REFUTES
+n 43 s 8 k 7 small side 17 genpos True valid True colours 35 m 33 predicted 36 REFUTES
+n 44 s 8 k 8 small side 17 genpos True valid True colours 36 m 33 predicted 37 REFUTES

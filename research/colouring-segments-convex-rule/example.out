@@ -1,0 +1,14 @@
+the six classes contain each of the 45 segments once
+two segments of one class always meet; the pairs that use the position of point 9:
+  class A: 39 crosses 14, 39 crosses 24, 49 crosses 35, 49 crosses 36
+  class B: 29 crosses 13
+  class C: 89 crosses 07
+  class D: 59 crosses 46
+  class E: 19 crosses 02, 19 crosses 03, 19 crosses 04, 09 crosses 16, 09 crosses 17
+  class F: 79 crosses 06, 69 crosses 37, 69 crosses 47, 79 crosses 68
+  number of these pairs: 16
+grid set: no three on a line, 0 to 8 convex, 9 in the triangle, table valid with 6 colours; largest convex subset 9, the rule gives 7
+regular nonagon with centre: no three on a line, 0 to 8 convex, 9 in the triangle, table valid with 6 colours; largest convex subset 9, the rule gives 7
+set of the notes: no three on a line, 0 to 8 convex, 9 in the triangle, table valid with 6 colours; largest convex subset 9, the rule gives 7
+grid set and set of the notes have the same orientation of all 120 triples: True
+five colours cover at most 35 of the 36 segments between nine points in convex position

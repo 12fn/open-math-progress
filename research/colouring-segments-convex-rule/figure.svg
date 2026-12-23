@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Regular nonagon with its centre; six panels show the segments of the six colours">
+<rect width="900" height="640" fill="#fff"/>
+<polygon points="150.0,45.0 82.5,69.6 46.6,131.8 59.1,202.5 114.1,248.7 185.9,248.7 240.9,202.5 253.4,131.8 217.5,69.6" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<line x1="82.5" y1="69.6" x2="114.1" y2="248.7" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="46.6" y1="131.8" x2="114.1" y2="248.7" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="59.1" y1="202.5" x2="114.1" y2="248.7" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="59.1" y1="202.5" x2="185.9" y2="248.7" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="59.1" y1="202.5" x2="240.9" y2="202.5" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="59.1" y1="202.5" x2="150.0" y2="150.0" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="114.1" y1="248.7" x2="150.0" y2="150.0" stroke="#1f5fa8" stroke-width="2.2"/>
+<circle cx="150.0" cy="45.0" r="3.6" fill="#222"/>
+<text x="150.0" y="35.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">0</text>
+<circle cx="82.5" cy="69.6" r="3.6" fill="#222"/>
+<text x="72.9" y="63.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">1</text>
+<circle cx="46.6" cy="131.8" r="3.6" fill="#222"/>
+<text x="31.8" y="134.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">2</text>
+<circle cx="59.1" cy="202.5" r="3.6" fill="#222"/>
+<text x="46.1" y="215.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">3</text>
+<circle cx="114.1" cy="248.7" r="3.6" fill="#222"/>
+<text x="109.0" y="267.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">4</text>
+<circle cx="185.9" cy="248.7" r="3.6" fill="#222"/>
+<text x="191.0" y="267.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">5</text>
+<circle cx="240.9" cy="202.5" r="3.6" fill="#222"/>
+<text x="253.9" y="215.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">6</text>
+<circle cx="253.4" cy="131.8" r="3.6" fill="#222"/>
+<text x="268.2" y="134.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">7</text>
+<circle cx="217.5" cy="69.6" r="3.6" fill="#222"/>
+<text x="227.1" y="63.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">8</text>
+<circle cx="150.0" cy="150.0" r="3.6" fill="#222"/>
+<text x="163.0" y="167.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">9</text>
+<text x="150.0" y="297.0" text-anchor="middle" font-size="16" fill="#1f5fa8" font-weight="bold">A: 7 segments</text>
+<polygon points="450.0,45.0 382.5,69.6 346.6,131.8 359.1,202.5 414.1,248.7 485.9,248.7 540.9,202.5 553.4,131.8 517.5,69.6" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<line x1="382.5" y1="69.6" x2="346.6" y2="131.8" stroke="#b3470f" stroke-width="2.2"/>
+<line x1="382.5" y1="69.6" x2="359.1" y2="202.5" stroke="#b3470f" stroke-width="2.2"/>
+<line x1="346.6" y1="131.8" x2="359.1" y2="202.5" stroke="#b3470f" stroke-width="2.2"/>
+<line x1="346.6" y1="131.8" x2="540.9" y2="202.5" stroke="#b3470f" stroke-width="2.2"/>
+<line x1="346.6" y1="131.8" x2="553.4" y2="131.8" stroke="#b3470f" stroke-width="2.2"/>
+<line x1="346.6" y1="131.8" x2="450.0" y2="150.0" stroke="#b3470f" stroke-width="2.2"/>
+<circle cx="450.0" cy="45.0" r="3.6" fill="#222"/>
+<text x="450.0" y="35.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">0</text>
+<circle cx="382.5" cy="69.6" r="3.6" fill="#222"/>
+<text x="372.9" y="63.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">1</text>
+<circle cx="346.6" cy="131.8" r="3.6" fill="#222"/>
+<text x="331.8" y="134.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">2</text>
+<circle cx="359.1" cy="202.5" r="3.6" fill="#222"/>
+<text x="346.1" y="215.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">3</text>
+<circle cx="414.1" cy="248.7" r="3.6" fill="#222"/>
+<text x="409.0" y="267.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">4</text>
+<circle cx="485.9" cy="248.7" r="3.6" fill="#222"/>
+<text x="491.0" y="267.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">5</text>
+<circle cx="540.9" cy="202.5" r="3.6" fill="#222"/>
+<text x="553.9" y="215.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">6</text>
+<circle cx="553.4" cy="131.8" r="3.6" fill="#222"/>
+<text x="568.2" y="134.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">7</text>
+<circle cx="517.5" cy="69.6" r="3.6" fill="#222"/>
+<text x="527.1" y="63.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">8</text>
+<circle cx="450.0" cy="150.0" r="3.6" fill="#222"/>
+<text x="463.0" y="167.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">9</text>
+<text x="450.0" y="297.0" text-anchor="middle" font-size="16" fill="#b3470f" font-weight="bold">B: 6 segments</text>
+<polygon points="750.0,45.0 682.5,69.6 646.6,131.8 659.1,202.5 714.1,248.7 785.9,248.7 840.9,202.5 853.4,131.8 817.5,69.6" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<line x1="750.0" y1="45.0" x2="853.4" y2="131.8" stroke="#1b7a4b" stroke-width="2.2"/>
+<line x1="750.0" y1="45.0" x2="817.5" y2="69.6" stroke="#1b7a4b" stroke-width="2.2"/>
+<line x1="682.5" y1="69.6" x2="817.5" y2="69.6" stroke="#1b7a4b" stroke-width="2.2"/>
+<line x1="646.6" y1="131.8" x2="817.5" y2="69.6" stroke="#1b7a4b" stroke-width="2.2"/>
+<line x1="659.1" y1="202.5" x2="817.5" y2="69.6" stroke="#1b7a4b" stroke-width="2.2"/>
+<line x1="714.1" y1="248.7" x2="817.5" y2="69.6" stroke="#1b7a4b" stroke-width="2.2"/>
+<line x1="853.4" y1="131.8" x2="817.5" y2="69.6" stroke="#1b7a4b" stroke-width="2.2"/>
+<line x1="817.5" y1="69.6" x2="750.0" y2="150.0" stroke="#1b7a4b" stroke-width="2.2"/>
+<circle cx="750.0" cy="45.0" r="3.6" fill="#222"/>
+<text x="750.0" y="35.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">0</text>
+<circle cx="682.5" cy="69.6" r="3.6" fill="#222"/>
+<text x="672.9" y="63.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">1</text>
+<circle cx="646.6" cy="131.8" r="3.6" fill="#222"/>
+<text x="631.8" y="134.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">2</text>
+<circle cx="659.1" cy="202.5" r="3.6" fill="#222"/>
+<text x="646.1" y="215.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">3</text>
+<circle cx="714.1" cy="248.7" r="3.6" fill="#222"/>
+<text x="709.0" y="267.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">4</text>
+<circle cx="785.9" cy="248.7" r="3.6" fill="#222"/>
+<text x="791.0" y="267.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">5</text>
+<circle cx="840.9" cy="202.5" r="3.6" fill="#222"/>
+<text x="853.9" y="215.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">6</text>
+<circle cx="853.4" cy="131.8" r="3.6" fill="#222"/>
+<text x="868.2" y="134.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">7</text>
+<circle cx="817.5" cy="69.6" r="3.6" fill="#222"/>
+<text x="827.1" y="63.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">8</text>
+<circle cx="750.0" cy="150.0" r="3.6" fill="#222"/>
+<text x="763.0" y="167.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">9</text>
+<text x="750.0" y="297.0" text-anchor="middle" font-size="16" fill="#1b7a4b" font-weight="bold">C: 8 segments</text>
+<polygon points="150.0,355.0 82.5,379.6 46.6,441.8 59.1,512.5 114.1,558.7 185.9,558.7 240.9,512.5 253.4,441.8 217.5,379.6" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<line x1="150.0" y1="355.0" x2="185.9" y2="558.7" stroke="#8a2f7c" stroke-width="2.2"/>
+<line x1="82.5" y1="379.6" x2="185.9" y2="558.7" stroke="#8a2f7c" stroke-width="2.2"/>
+<line x1="46.6" y1="441.8" x2="185.9" y2="558.7" stroke="#8a2f7c" stroke-width="2.2"/>
+<line x1="114.1" y1="558.7" x2="185.9" y2="558.7" stroke="#8a2f7c" stroke-width="2.2"/>
+<line x1="114.1" y1="558.7" x2="240.9" y2="512.5" stroke="#8a2f7c" stroke-width="2.2"/>
+<line x1="185.9" y1="558.7" x2="240.9" y2="512.5" stroke="#8a2f7c" stroke-width="2.2"/>
+<line x1="185.9" y1="558.7" x2="253.4" y2="441.8" stroke="#8a2f7c" stroke-width="2.2"/>
+<line x1="185.9" y1="558.7" x2="217.5" y2="379.6" stroke="#8a2f7c" stroke-width="2.2"/>
+<line x1="185.9" y1="558.7" x2="150.0" y2="460.0" stroke="#8a2f7c" stroke-width="2.2"/>
+<circle cx="150.0" cy="355.0" r="3.6" fill="#222"/>
+<text x="150.0" y="345.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">0</text>
+<circle cx="82.5" cy="379.6" r="3.6" fill="#222"/>
+<text x="72.9" y="373.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">1</text>
+<circle cx="46.6" cy="441.8" r="3.6" fill="#222"/>
+<text x="31.8" y="444.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">2</text>
+<circle cx="59.1" cy="512.5" r="3.6" fill="#222"/>
+<text x="46.1" y="525.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">3</text>
+<circle cx="114.1" cy="558.7" r="3.6" fill="#222"/>
+<text x="109.0" y="577.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">4</text>
+<circle cx="185.9" cy="558.7" r="3.6" fill="#222"/>
+<text x="191.0" y="577.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">5</text>
+<circle cx="240.9" cy="512.5" r="3.6" fill="#222"/>
+<text x="253.9" y="525.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">6</text>
+<circle cx="253.4" cy="441.8" r="3.6" fill="#222"/>
+<text x="268.2" y="444.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">7</text>
+<circle cx="217.5" cy="379.6" r="3.6" fill="#222"/>
+<text x="227.1" y="373.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">8</text>
+<circle cx="150.0" cy="460.0" r="3.6" fill="#222"/>
+<text x="163.0" y="477.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">9</text>
+<text x="150.0" y="607.0" text-anchor="middle" font-size="16" fill="#8a2f7c" font-weight="bold">D: 9 segments</text>
+<polygon points="450.0,355.0 382.5,379.6 346.6,441.8 359.1,512.5 414.1,558.7 485.9,558.7 540.9,512.5 553.4,441.8 517.5,379.6" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<line x1="450.0" y1="355.0" x2="382.5" y2="379.6" stroke="#8c6a00" stroke-width="2.2"/>
+<line x1="450.0" y1="355.0" x2="346.6" y2="441.8" stroke="#8c6a00" stroke-width="2.2"/>
+<line x1="450.0" y1="355.0" x2="359.1" y2="512.5" stroke="#8c6a00" stroke-width="2.2"/>
+<line x1="450.0" y1="355.0" x2="414.1" y2="558.7" stroke="#8c6a00" stroke-width="2.2"/>
+<line x1="450.0" y1="355.0" x2="450.0" y2="460.0" stroke="#8c6a00" stroke-width="2.2"/>
+<line x1="382.5" y1="379.6" x2="540.9" y2="512.5" stroke="#8c6a00" stroke-width="2.2"/>
+<line x1="382.5" y1="379.6" x2="553.4" y2="441.8" stroke="#8c6a00" stroke-width="2.2"/>
+<line x1="382.5" y1="379.6" x2="450.0" y2="460.0" stroke="#8c6a00" stroke-width="2.2"/>
+<circle cx="450.0" cy="355.0" r="3.6" fill="#222"/>
+<text x="450.0" y="345.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">0</text>
+<circle cx="382.5" cy="379.6" r="3.6" fill="#222"/>
+<text x="372.9" y="373.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">1</text>
+<circle cx="346.6" cy="441.8" r="3.6" fill="#222"/>
+<text x="331.8" y="444.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">2</text>
+<circle cx="359.1" cy="512.5" r="3.6" fill="#222"/>
+<text x="346.1" y="525.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">3</text>
+<circle cx="414.1" cy="558.7" r="3.6" fill="#222"/>
+<text x="409.0" y="577.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">4</text>
+<circle cx="485.9" cy="558.7" r="3.6" fill="#222"/>
+<text x="491.0" y="577.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">5</text>
+<circle cx="540.9" cy="512.5" r="3.6" fill="#222"/>
+<text x="553.9" y="525.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">6</text>
+<circle cx="553.4" cy="441.8" r="3.6" fill="#222"/>
+<text x="568.2" y="444.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">7</text>
+<circle cx="517.5" cy="379.6" r="3.6" fill="#222"/>
+<text x="527.1" y="373.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">8</text>
+<circle cx="450.0" cy="460.0" r="3.6" fill="#222"/>
+<text x="463.0" y="477.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">9</text>
+<text x="450.0" y="607.0" text-anchor="middle" font-size="16" fill="#8c6a00" font-weight="bold">E: 8 segments</text>
+<polygon points="750.0,355.0 682.5,379.6 646.6,441.8 659.1,512.5 714.1,558.7 785.9,558.7 840.9,512.5 853.4,441.8 817.5,379.6" fill="none" stroke="#d5d5d5" stroke-width="1"/>
+<line x1="750.0" y1="355.0" x2="840.9" y2="512.5" stroke="#b01e3c" stroke-width="2.2"/>
+<line x1="659.1" y1="512.5" x2="853.4" y2="441.8" stroke="#b01e3c" stroke-width="2.2"/>
+<line x1="714.1" y1="558.7" x2="853.4" y2="441.8" stroke="#b01e3c" stroke-width="2.2"/>
+<line x1="840.9" y1="512.5" x2="853.4" y2="441.8" stroke="#b01e3c" stroke-width="2.2"/>
+<line x1="840.9" y1="512.5" x2="817.5" y2="379.6" stroke="#b01e3c" stroke-width="2.2"/>
+<line x1="840.9" y1="512.5" x2="750.0" y2="460.0" stroke="#b01e3c" stroke-width="2.2"/>
+<line x1="853.4" y1="441.8" x2="750.0" y2="460.0" stroke="#b01e3c" stroke-width="2.2"/>
+<circle cx="750.0" cy="355.0" r="3.6" fill="#222"/>
+<text x="750.0" y="345.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">0</text>
+<circle cx="682.5" cy="379.6" r="3.6" fill="#222"/>
+<text x="672.9" y="373.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">1</text>
+<circle cx="646.6" cy="441.8" r="3.6" fill="#222"/>
+<text x="631.8" y="444.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">2</text>
+<circle cx="659.1" cy="512.5" r="3.6" fill="#222"/>
+<text x="646.1" y="525.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">3</text>
+<circle cx="714.1" cy="558.7" r="3.6" fill="#222"/>
+<text x="709.0" y="577.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">4</text>
+<circle cx="785.9" cy="558.7" r="3.6" fill="#222"/>
+<text x="791.0" y="577.8" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">5</text>
+<circle cx="840.9" cy="512.5" r="3.6" fill="#222"/>
+<text x="853.9" y="525.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">6</text>
+<circle cx="853.4" cy="441.8" r="3.6" fill="#222"/>
+<text x="868.2" y="444.2" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">7</text>
+<circle cx="817.5" cy="379.6" r="3.6" fill="#222"/>
+<text x="827.1" y="373.1" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">8</text>
+<circle cx="750.0" cy="460.0" r="3.6" fill="#222"/>
+<text x="763.0" y="477.0" text-anchor="middle" font-size="14" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">9</text>
+<text x="750.0" y="607.0" text-anchor="middle" font-size="16" fill="#b01e3c" font-weight="bold">F: 7 segments</text>
+</svg>
