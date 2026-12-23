@@ -4,7 +4,7 @@
 
 Among nondegenerate grid L shapes with reflection symmetry across a diagonal, the minimum number of congruent **free** Y hexominoes in an exact tiling is **280**, of area **1680**. The tile consists of the five cells `(0,0), …, (4,0)` and the cell `(1,1)`. Copies may be translated, rotated by multiples of 90 degrees and reflected. Symmetry is required of the region. Copies may cross either extension of the notch sides, and no invariance of the partition is required.
 
-The lower bound uses exhaustive computation. The text below proves the reduction and gives the algorithms and their correctness arguments. The finite checks, including the list of negative cases and the upper bound, are reproducible by the commands in [RESULT.md](RESULT.md).
+The lower bound uses exhaustive computation. The text below proves the reduction and gives the algorithms and their correctness arguments. The finite checks, including the list of negative cases and the upper bound, are reproducible by the commands in [README.md](README.md).
 
 ## Shape and upper bound
 

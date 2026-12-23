@@ -1,7 +1,7 @@
 # Assessment
 
 **DONE.** The requested threshold was 23. The two labelled trees in
-[RESULT.md](RESULT.md) have a checked path of length 24 and the lower
+[README.md](README.md) have a checked path of length 24 and the lower
 bound 24 was certified from both ends. I regard the pair question as
 fully settled by computation. The 66-shape check also settles the diameter,
 radius and classification of the extremal pairs. The main remaining trust issue is that the

@@ -86,7 +86,7 @@ z_\lambda=\prod_i i^{m_i(\lambda)}m_i(\lambda)! .
 There are $k!/z_\lambda$ permutations of type $\lambda$, by writing down ordered cycles and dividing out rotations and reorderings of equal length cycles. All have the same fixed count. The checker actually enumerates the permutation group to obtain the class sizes. Its `fixed` entries are
 $S_{\lambda,s}/(k!/z_\lambda)$, its `sinks` entries are $\sum_\lambda S_{\lambda,s}/k!$, and `total` sums the latter. These are exact divisions, checked for zero remainder. The singleton cycle of 0 is never included in $\lambda$.
 
-This gives a standalone finite algorithm with no generated parent sets, order-dependent pruning or graph hashes. [check.py](check.py) recomputes every field of [the certificate](certificates/counts.json) for $k=1,\ldots,7$. Sections 1–3 prove coverage, the bridge test and all multiplicities. The last row gives the theorem by addition. See [RESULT.md](RESULT.md) for the verification commands.
+This gives a standalone finite algorithm with no generated parent sets, order-dependent pruning or graph hashes. [check.py](check.py) recomputes every field of [the certificate](certificates/counts.json) for $k=1,\ldots,7$. Sections 1–3 prove coverage, the bridge test and all multiplicities. The last row gives the theorem by addition. See [README.md](README.md) for the verification commands.
 
 ## 4. A second count using arbitrary networks
 

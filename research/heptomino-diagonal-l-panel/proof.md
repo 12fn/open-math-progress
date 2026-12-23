@@ -16,7 +16,7 @@ The side of the removed square is $`h=W-w`$. This is the diagonal case of a rect
 
 **Theorem.** The least number of copies is **135**. The only attaining parameters are $`W=33,w=21`$. There are 24 partitions of this fixed board, forming 12 pairs under the reflection $`S(x,y)=(y,x)`$.
 
-The source and precise question are in [RESULT.md](RESULT.md). The following is a computer-assisted proof. All computation used in the proof is reproduced by `check_tiles.py` and `check_lower.cpp`. In particular no rectangle-order theorem or presumed lower bound is used.
+The source and precise question are in [README.md](README.md). The following is a computer-assisted proof. All computation used in the proof is reproduced by `check_tiles.py` and `check_lower.cpp`. In particular no rectangle-order theorem or presumed lower bound is used.
 
 ## Construction
 

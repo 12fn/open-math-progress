@@ -227,7 +227,7 @@ partition the words. Both checkers reject missing or extra data.
 
 The following is the output of the exhaustive counts, with the size of
 the input space alongside. Both independent checks accepted the entire
-bit table and all histogram cells. See [RESULT.md](RESULT.md) for replay.
+bit table and all histogram cells. See [README.md](README.md) for replay.
 
 | $`n`$ | $`2^n n!`$ | $`a(n)`$ |
 |---:|---:|---:|

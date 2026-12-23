@@ -1,6 +1,6 @@
 # Replaying and reviewing the evidence
 
-Start with [RESULT.md](RESULT.md). All computations use integer grid cells. Only the optional comparison to Sicherman's drawing needs the network or Pillow.
+Start with [README.md](README.md). All computations use integer grid cells. Only the optional comparison to Sicherman's drawing needs the network or Pillow.
 
 | Claim | Primary check | Separate check |
 |---|---|---|

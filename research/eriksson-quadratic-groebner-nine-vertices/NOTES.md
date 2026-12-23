@@ -1,6 +1,6 @@
 # Discovery and reproduction
 
-The exact verification in [RESULT.md](RESULT.md) is independent of the search. The approach extends [the base search](base/NOTES.md). A search on the distinct columns uses at most 66 variables for any of the three trees.
+The exact verification in [README.md](README.md) is independent of the search. The approach extends [the base search](base/NOTES.md). A search on the distinct columns uses at most 66 variables for any of the three trees.
 
 ## Finding the orders
 

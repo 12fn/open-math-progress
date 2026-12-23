@@ -1,6 +1,6 @@
 # Scope of the Lean checks
 
-Run from the task root. Use Lean 4.33.1 and the installed Mathlib via the FC environment variable as in [RESULT.md](../RESULT.md). No package update or build of the upstream checkout is needed. The two Lean files to check are Bounds.lean and Cases.lean. The latter includes the text of Cuts.lean, then literal instances. The printer uses the inputs and certificates, with no imports of the search code. Re-render and compare before checking to audit that translation.
+Run from the task root. Use Lean 4.33.1 and the installed Mathlib via the FC environment variable as in [README.md](../README.md). No package update or build of the upstream checkout is needed. The two Lean files to check are Bounds.lean and Cases.lean. The latter includes the text of Cuts.lean, then literal instances. The printer uses the inputs and certificates, with no imports of the search code. Re-render and compare before checking to audit that translation.
 
 ## Linear algebra
 

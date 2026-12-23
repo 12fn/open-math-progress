@@ -19,4 +19,4 @@ The reference is Schatzki, Ma, Solomonik and Chitambar, [arXiv:2209.06320v2](htt
 | Count.lean | `zeros` is $`I`$. `cover_bound` uses an injection, `missed` compares uncovered rows after applying the decoder, `few` bounds the nonzero scalars. `demand` proves the per-triple inequality. |
 | Pentagon.lean | `single` bounds the five rotations of one term. `impossible` combines the rotated inequalities. `exact_ring` gives the unnormalized statement, `exact_scaled` handles any nonzero complex multiple, and `rank_R5` specializes. |
 
-The formal statement is in coordinates. It does not require a library definition of graph states, a general construction of the tensor product, a numerical rank computation, or the JSON certificate. See [RESULT.md](../RESULT.md) for the clean verification command.
+The formal statement is in coordinates. It does not require a library definition of graph states, a general construction of the tensor product, a numerical rank computation, or the JSON certificate. See [README.md](../README.md) for the clean verification command.

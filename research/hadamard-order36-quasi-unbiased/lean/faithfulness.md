@@ -42,6 +42,6 @@ relation in the family gives the column counts as well.
   `[propext, Classical.choice, Quot.sound]`. No executable evaluator
   supplies evidence to the kernel.
 
-Run the commands in [RESULT.md](../RESULT.md) from the project root.
+Run the commands in [README.md](../README.md) from the project root.
 The fixed-matrix optimization and the general upper bound are separate
 results outside the Lean formalization.

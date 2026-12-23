@@ -40,7 +40,7 @@ reduction on [the binary transcription](lean/Data.lean) and proves
 the implication to the matrix statement. [check.py](check.py) gives
 a standalone second verification using integer dot products on the
 original signs, also testing the rescaled matrices directly.
-[RESULT.md](RESULT.md) gives the replay and transcription checks.
+[README.md](README.md) gives the replay and transcription checks.
 
 Indeed $u\cdot v=36-2d(u,v)$. Each row has squared length 36, so
 the first test gives $HH^{\mathsf T}=36I$. It follows that

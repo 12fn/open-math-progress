@@ -168,7 +168,7 @@ the option lists, beyond what their mexes alone imply. Run
 `make verify` for this computation and the independent Python audit.
 The latter also evaluates the unreduced recursion through 27, checks
 the mex of every row, and tests that the summary selects exactly
-the zero-valued options. For the mutation test see [RESULT.md](RESULT.md).
+the zero-valued options. For the mutation test see [README.md](README.md).
 
 ## 4. Separate computation that produced the certificate
 

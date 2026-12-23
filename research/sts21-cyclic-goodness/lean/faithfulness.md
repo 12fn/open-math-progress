@@ -48,4 +48,4 @@ and [Horsley and Ó Catháin, §1](https://doi.org/10.1007/s10623-022-01085-5).
   `propext`, `Classical.choice`, `Quot.sound`. The computations use
   prebuilt dependencies from the supplied Mathlib installation.
 
-Run the commands in [RESULT.md](../RESULT.md) to reproduce the checks.
+Run the commands in [README.md](../README.md) to reproduce the checks.

@@ -17,7 +17,7 @@ S = ((((((1,2),3),4),5),6),(((((7,8),9),10),11),12))
 T = (((((6,(7,2)),11),4),(((12,(8,1)),5),10)),(9,3))
 ```
 
-Both the existence and the optimality assertions below are computer-assisted. We give the mathematical reductions, the finite tests and their justification. The rerun commands are in [RESULT.md](RESULT.md).
+Both the existence and the optimality assertions below are computer-assisted. We give the mathematical reductions, the finite tests and their justification. The rerun commands are in [README.md](README.md).
 
 ## The path
 

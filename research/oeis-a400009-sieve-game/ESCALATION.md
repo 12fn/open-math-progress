@@ -3,7 +3,7 @@
 All eleven requested nimbers and the complete lists of winning first
 moves are verified by independent replay. I regard the finite numerical
 question as settled. The remaining trust in executed code is explicit
-in [RESULT.md](RESULT.md).
+in [README.md](README.md).
 
 The natural harder follow-up is to certify the next block beginning
 with 77 under the same memory limit. The best lead is to keep 7 in

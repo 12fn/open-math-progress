@@ -1,6 +1,6 @@
 # What the Lean theorems say
 
-The reference is Larson and Van Cleemput, [*Forcing Independence*, 2013](https://hrcak.srce.hr/file/166555). See [the exact conjecture](../RESULT.md) and [the paper proof](../proof.md). Project declarations below are in namespace `Forcing`.
+The reference is Larson and Van Cleemput, [*Forcing Independence*, 2013](https://hrcak.srce.hr/file/166555). See [the exact conjecture](../README.md) and [the paper proof](../proof.md). Project declarations below are in namespace `Forcing`.
 
 ## Definitions
 

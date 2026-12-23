@@ -4,7 +4,7 @@ The four specified lengths are fully settled at the level of a
 computer-assisted proof. The two enumerations agreed state by state, and
 a third program checked all local equations. I see no remaining numerical
 case within scope. The residual trust in the execution of ordinary programs
-is described in [RESULT.md](RESULT.md).
+is described in [README.md](README.md).
 
 **Best lead for going further.** The contraction in §4 of
 [proof.md](proof.md) makes a successful first move depend only on one

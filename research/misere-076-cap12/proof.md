@@ -316,4 +316,4 @@ nonempty sorted list has a unique prefix obtained by dropping its last
 term. The checker compares the data of every visited position to those
 of the 56 listed rows together with $5H_7$. All are covered. Sufficiency
 of the invariant proves the upper bound even with arbitrary added contexts.
-See [RESULT.md](RESULT.md) for the replay and negative controls.
+See [README.md](README.md) for the replay and negative controls.
