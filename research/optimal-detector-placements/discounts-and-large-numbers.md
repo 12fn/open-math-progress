@@ -1,6 +1,6 @@
 # Discounts, and very many detectors: proofs
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** One AI agent (Anthropic Claude) wrote sections 1 to 10. One fresh AI referee (also Claude) read them, found no mathematical error, and asked for [six corrections](audit-opus-discounts/AUDIT.md) to wording and one missing sentence, all applied. Section 11 was found by that referee, checked line by line by a second AI session, and derived once more by the session that wrote this page. None of it is in Lean, and it has not been checked on our other machine.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** One AI agent (Anthropic Claude) wrote sections 1 to 10. One fresh AI referee (also Claude) read them, found no mathematical error, and asked for [six corrections](audit-opus-discounts/AUDIT.md) to wording and one missing sentence, all applied. Section 11 was found by that referee, read step by step by the AI session that coordinates this project, and derived once more by the session that wrote this page. Neither of these two left a written report. A separate AI session on our other machine then derived sections 1 to 11 again by hand, with its own programs, and found no gap; it is the first written check of section 11. None of it is in Lean.
 
 This page has two independent parts.
 

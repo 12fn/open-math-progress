@@ -28,4 +28,6 @@ for cl in c["claims"]:
     target=wr-err-(w-sum((x*G[s] for s,x in a.items()),arb(0)))+sg*lam*t
     good=all(bool(G[s]+sg*lam*arb(max(s-k0,0))/s<target) for s in range(1,N+1)) and bool(lam+arb(1)/N<target)
     ok&=good; print(cl["point"],cl["T"],cl["wrong"],"ok" if good else "FAILS")
+need={("P","T1","<="),("P","T3",">="),("Q","T1",">="),("Q","T3","<=")}
+ok&=need=={(x["point"],x["T"],x["wrong"]) for x in c["claims"]} and all(not x["lam"].startswith("-") for x in c["claims"])
 print("VERIFIED" if ok else "REJECTED"); sys.exit(not ok)

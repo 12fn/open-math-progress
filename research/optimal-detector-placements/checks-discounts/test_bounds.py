@@ -5,7 +5,7 @@
 import random,sys
 from fractions import Fraction as Q
 from itertools import product
-from math import comb,exp,sqrt,log,floor
+from math import comb,exp,sqrt,log,log1p,expm1,floor
 from collections import Counter
 def V_def(v,f,d):
     t=Q(0)
@@ -31,6 +31,13 @@ def V(cnt,f,d):                       # cnt: size -> number of sites; one empty 
         for s,n in cnt.items(): now*=below[s]**n
         tot+=l*(prev-now); prev=now
     return tot+prev
+def Vp(cnt,f,d):                      # the same in floats without cancellation; needed for large sites, where f^a is below 1e-16
+    ev=sorted((((d/f)**a*((1-d)/(1-f))**(s-a),s,comb(s,a)*f**a*(1-f)**(s-a)) for s in cnt for a in range(s+1)),reverse=True)
+    gone=dict.fromkeys(cnt,0.0); low=tot=0.0
+    for l,s,w in ev:
+        if l<=1: break
+        step=cnt[s]*log1p(-w/(1-gone[s])); gone[s]+=w; tot+=l*exp(low)*-expm1(step); low+=step
+    return tot+exp(low)
 def W(al,d,nu,S=80):
     p=1-d; L=0; r=0
     g=lambda s:1-sum(comb(s,j)*d**j*p**(s-j) for j in range(min(s,2)+1))
@@ -57,11 +64,11 @@ def main():
                     if left: c[rng.choice([1,left])if left<=60 else 1]+=0
                     if left: c[1]+=left
                     c=Counter({s:k for s,k in c.items() if k}); al={s:s*k/M for s,k in c.items()}
-                    sl=(W(al,d,nu)+eU-V(c,f,d)/M)*sqrt(M); assert sl>-1e-6,(M,d,nu,c,sl); worst[0]=min(worst[0],sl); n+=1
+                    sl=(W(al,d,nu)+eU-Vp(c,f,d)/M)*sqrt(M); assert sl>-1e-6,(M,d,nu,c,sl); worst[0]=min(worst[0],sl); n+=1
                 for _ in range(10):
                     x=sorted([rng.random(),rng.random()]); al={2:x[0],3:x[1]-x[0],4:1-x[1]}
                     c=Counter({s:floor(al[s]*M/s) for s in al}); c[1]=M-sum(s*k for s,k in c.items()); c=Counter({s:k for s,k in c.items() if k})
                     eL=2*d*d*f*sum(al[s]*(s-1)/2 for s in al)+nu**3/sqrt(M)*(al[3]/3+al[4])*(.5+9/M)+3/M
-                    sl=(V(c,f,d)/M-W(al,d,nu)+eL)*sqrt(M); assert sl>-1e-6,("L",M,d,nu,al,sl); worst[1]=min(worst[1],sl); n+=1
+                    sl=(Vp(c,f,d)/M-W(al,d,nu)+eL)*sqrt(M); assert sl>-1e-6,("L",M,d,nu,al,sl); worst[1]=min(worst[1],sl); n+=1
     print("2. bounds hold in",n,"cases; least slack times sqrt(M): U %.3g, L %.3g"%tuple(worst))
 if __name__=="__main__": main()

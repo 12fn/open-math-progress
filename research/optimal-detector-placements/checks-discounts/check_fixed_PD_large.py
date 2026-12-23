@@ -54,7 +54,7 @@ def check(c,verbose=True):
         need.discard((cl["point"],cl["T"],cl["wrong"]))
     return not need
 if __name__=="__main__":
-    c=json.load(open(sys.argv[1])); ok=check(c); print("VERIFIED for all M >=" if ok else "REJECTED",c["M0"])
+    c=json.load(open(sys.argv[1])); ok=check(c); print(f"P_D = {c['PD']}, nu = {c['points']['P']['nu']} and {c['points']['Q']['nu']}:","VERIFIED for all M >=" if ok else "REJECTED",c["M0"])
     if "--plant" in sys.argv:
         import copy; n=0
         def bad(fn):
