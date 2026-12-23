@@ -17,7 +17,7 @@ Searched up to 23 December 2026. We found no earlier proof or refutation of the 
 | The icosahedron is the only 12-point set with exactly three distances | Shinohara, [arXiv:1309.2047](https://arxiv.org/abs/1309.2047): Theorem 1.1(ii) on the sphere, quoted from the author's PhD thesis, and Theorem 1.2 in all of space, a preprint, using computer calculations. It settles a conjecture of Einhorn and Schoenberg. Obtained independently by computer by Szöllősi and Östergård, [arXiv:1804.06040](https://arxiv.org/abs/1804.06040), Theorem 4.5. |
 | Bound for equal distances among many points | [Guth and Katz (2015)](https://doi.org/10.4007/annals.2015.181.1.2). For the sphere [Rudnev and Selig (2016)](https://doi.org/10.1137/16m1059412), [arXiv:1412.2909](https://arxiv.org/abs/1412.2909), who credit the observation to T. Tao. |
 
-The first two facts are proved or computed again on our page, only as a check. The last two are used without a new proof.
+The first two facts are proved or computed again on our page only for points on a sphere, and only as a check. The last two are used without a new proof.
 
 ## Neighbouring questions
 

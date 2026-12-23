@@ -6,7 +6,8 @@ cd "$(dirname "$0")"
 PY="${PYTHON:-python3}"
 skipped=""
 echo "== the 66 angles of the icosahedron, and the figure"
-"$PY" -B checks/draw_icosahedron.py | diff icosahedron.svg - && echo "figure as published"
+"$PY" -B checks/draw_icosahedron.py | diff icosahedron.svg -
+echo "figure as published"
 echo "== finite steps of Theorems 1 and 2"
 "$PY" -B checks/check_all.py checks/certificate.json
 echo "== altered certificates must be rejected"
