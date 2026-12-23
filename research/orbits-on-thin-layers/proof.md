@@ -1,6 +1,6 @@
 # Proofs: orbits on a thin gravitating layer
 
-> Written by an AI agent (Claude) and read by one AI referee (Claude). The referee's corrections have been applied. No human has read this. For the plain-language version see [README.md](README.md). Items 1 to 9 there are Theorem 1 (item 1), Theorem 2 (items 2 and 3), and Theorems 3, 4, 5, 6, 7, 8 (items 4 to 9).
+> Written by an AI agent (Claude) and read by two AI referees (both also Claude), the second on our other machine. Their corrections have been applied. No human has read this. For the plain-language version see [README.md](README.md). Items 1 to 9 there are Theorem 1 (item 1), Theorem 2 (items 2 and 3), and Theorems 3, 4, 5, 6, 7, 8 (items 4 to 9).
 
 The question is the conjecture in the Conclusions of R. S. S. Vieira, J. Ramos-Caro and A. Saa, "Vertical stability of circular orbits in relativistic razor-thin disks", [Phys. Rev. D 94, 104016 (2016)](https://doi.org/10.1103/PhysRevD.94.104016), [arXiv:1610.02369v2](https://arxiv.org/abs/1610.02369v2), p. 11, called "the source" below:
 
@@ -83,7 +83,7 @@ E=-\tfrac12-h_0(z)=\tfrac12l'^2+a\lvert l\rvert+O(l^2). \qquad\text{(1.2)}
 
 ## 2. Strict energy condition: finite and long times
 
-We use bounds on the derivatives of $`h`$ up to third order on each side. They are uniform on sets compact modulo isometries.
+We use bounds on the derivatives of $`h`$ up to fourth order on each side (the fourth order only in part (c), for the derivative of $`w'`$ along the flow). They are uniform on sets compact modulo isometries.
 
 **Theorem 2.** Let $`S`$ be invariant in sense (I).
 
@@ -251,7 +251,7 @@ J(c_1/e)-J(0)=-\tfrac23\lvert J\rvert^2a(0)^{-2/3}\,c_1\left(\left\langle a^{-1/
 
 where $`\langle\cdot\rangle`$ is the average over the great circle. With $`n=\cos s\,e_1+\sin s\,e_2`$ and $`e_1`$ the horizontal node direction we have $`n_z=\sin i\,\sin s`$ and $`\kappa'=2n_z`$. The average is $`2\sin i\cos i\,\langle a^{-1/3}\sin^2s\rangle\,e_1`$, which is not zero. The other horizontal component vanishes by symmetry. Choose $`c_1`$ small, then $`e`$ small. ∎
 
-So transversal pushes make the orbit precess at a rate proportional to $`e`$, like the nodes of a satellite orbit. The orbit stays near $`S`$ and is stable modulo rotations, which is all that Theorems 3 and 4 claim. Numerical integration agrees with the predicted shift of the node, for $`c_1=2`$ and energy squared 2:
+So transversal pushes make the orbit precess at a rate proportional to $`e`$, like the nodes of a satellite orbit. The orbit stays near $`S`$ and is stable modulo rotations, which is all that Theorems 3 and 4 claim. Numerical integration agrees with the predicted shift of the node, for $`c_1=2`$, energy squared 2, inclination $`i=45^\circ`$ and a start at the node ($`a(0)=3`$):
 
 | push speed | bounces | turn of the node at time 2/e | predicted limit |
 |---|---|---|---|

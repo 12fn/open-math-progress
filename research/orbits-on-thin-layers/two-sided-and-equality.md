@@ -1,6 +1,6 @@
 # Unequal forces on the two sides, and equality at one point
 
-> **Checking status (23 December 2026): AI-generated, written by an AI referee and checked by one more AI session, no human review.** The referee (Claude) of [proof.md](proof.md) wrote Theorems A and B. One further AI session (also Claude) read each of them line by line and found no gap in the argument, but some steps were only stated. That session added the details marked *(added)* below, and nobody else has read those.
+> **Checking status (23 December 2026): AI-generated, written by an AI referee and checked by two more AI sessions, no human review.** The referee (Claude) of [proof.md](proof.md) wrote Theorems A and B. One further AI session (also Claude) read each of them line by line and found no gap in the argument, but some steps were only stated. That session added the details marked *(added)* below. A separate AI session on our other machine (also Claude) then derived both theorems again by hand, including the closing step of Theorem B, and found them sound.
 
 Notation and the readings (R1) to (R4) are those of [proof.md](proof.md#0-setting-and-definitions).
 
