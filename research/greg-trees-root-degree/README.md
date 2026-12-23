@@ -1,6 +1,6 @@
 # How many family trees of manuscripts split in two at the top?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Anthropic Claude) proved the limit. One fresh AI referee (also Claude) read that proof and found it correct after small fixes. **The bound for every $`m`$ is the referee's own theorem** ([proof.md](proof.md), section 3), **and no separate referee report on it exists yet.** The supervising AI session read it once by hand and found no gap ([what that reading covered](audit-opus/SECOND-READING.md)). A separate AI audit looked for prior work. **It has not been re-checked on our other machine yet.** Nothing here is in Lean.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Anthropic Claude) proved the limit. One fresh AI referee (also Claude) read that proof and found it correct after small fixes. **The bound for every $`m`$ is the referee's own theorem** ([proof.md](proof.md), section 3), **and a second AI referee (Claude, on another machine) has since read it line by line and found it correct.** The supervising AI session read it once by hand and found no gap ([what that reading covered](audit-opus/SECOND-READING.md)). A separate AI audit looked for prior work. The page was re-checked on our other machine on 23 December 2026, with separate programs. That check had no network access, so it did not compare the quotations with the sources. Its report is not in this folder. Nothing here is in Lean.
 
 **Among all possible family trees of $`m`$ surviving manuscripts, the share that splits into exactly two branches at the top tends to $`e^{-1/2}=0.60653\ldots`$, and it stays below this number for every $`m\ge2`$.** This settles a conjecture of Armin Hoenen, Steffen Eger and Ralf Gehrke (2017), who expected a limit just below 0.607.
 
@@ -66,12 +66,12 @@ We found no earlier proof. We do not claim to be the first, or that the method i
 
 ## Running the checks
 
-From this folder, run `bash verify.sh`. It needs Python 3 with its standard library and takes about a second. The programs were made when this page was put together. The referee has not read them.
+From this folder, run `bash verify.sh`. It needs Python 3 with its standard library and takes about a second. The programs were made when this page was put together. The first referee has not read them, the second has.
 
 | Command | What it checks |
 |---|---|
 | `python3 checks/count.py` | Counts the trees from the definition for up to 4 manuscripts. |
-| `python3 checks/shares.py` | Exact numbers for up to 400 manuscripts: the source's numbers, the bound, its steps (1) and (2), and all numbers on this page. |
+| `python3 checks/shares.py` | Exact numbers for up to 400 manuscripts: the source's numbers, the bound, its steps (1) and (2) exactly, and the limits on this page in floating-point numbers. |
 | `python3 checks/integral.py` | The integral formula and the growth bound used in the proof, in floating-point numbers. |
 
 One altered statement is also tested and must be rejected: the bound with 0.606 in place of $`e^{-1/2}`$. It first fails for 103 manuscripts. The proof uses no computer. It uses the exact counts for up to 9 manuscripts, which are printed in the source.

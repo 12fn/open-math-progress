@@ -27,7 +27,7 @@ echo "== Trees counted from the definition"
 echo "== Exact shares, the bound, and the numbers on the page"
 "$PY" -B checks/shares.py
 echo "== Altered statement: the bound 0.606"
-must_fail "is not below 0.606000" "$PY" -B checks/shares.py --altered
+must_fail "R_2(103) = 0.606001 is not below 0.606000" "$PY" -B checks/shares.py --altered
 echo "== The integral of Step 2 and the growth bound of Step 3"
 "$PY" -B checks/integral.py
 echo "ALL CHECKS PASSED"

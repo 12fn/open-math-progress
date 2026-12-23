@@ -1,6 +1,6 @@
 # How rare are real polynomial Gram matrices without a real spectral factor?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Anthropic Claude) wrote the proof of the main theorem. One fresh AI referee (also Claude) read it and found it correct. The referee found that one side remark used a statement that is not true, and replaced it by a **new proposition with its own proof** ([proof.md](proof.md), section 4). **No separate referee report on that proposition exists yet.** The supervising AI session read it once by hand and found no gap ([what that reading covered](audit-opus/SECOND-READING.md)). A separate AI audit looked for prior work. **It has not been re-checked on our other machine yet.** Nothing here is in Lean.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Anthropic Claude) wrote the proof of the main theorem. One fresh AI referee (also Claude) read it and found it correct. The referee found that one side remark used a statement that is not true, and replaced it by a **new proposition with its own proof** ([proof.md](proof.md), section 4). A second AI referee (Claude, on another machine) has since read that proposition line by line and found it correct. The supervising AI session read it once by hand and found no gap ([what that reading covered](audit-opus/SECOND-READING.md)). A separate AI audit looked for prior work. The page was re-checked on our other machine on 23 December 2026, with separate programs. That check had no network access, so it did not compare the definitions and quotations with the sources. Its report is not in this folder. Nothing here is in Lean.
 
 **Among real $`N\times N`$ polynomial Gram matrices of rank $`d<N`$, those without a real $`d\times N`$ spectral factor form a set of codimension exactly $`N-d-1`$.** So they have measure zero if $`N>d+1`$. This proves Conjecture 1 of Puoya Tabaghi and Ivan Dokmanić (2019). For $`N=d+1`$ the statement fails.
 
@@ -25,7 +25,7 @@ So the exceptions form a smaller set, like a surface in space. Tabaghi and Dokma
 
 Fix $`1\le d<N`$ and $`P\ge1`$. Let $`\mathcal G`$ be the set of real $`N\times N`$ matrices $`G(t)`$ of polynomials of degree at most $`2P`$ that are positive semidefinite for every real $`t`$ and satisfy $`\max_t\mathrm{rank}\,G(t)=\mathrm{rank}\,G(0)=d`$.
 
-A *spectral factor* is a $`d\times N`$ matrix $`X(t)`$ of polynomials with $`G(t)=X(t)^HX(t)`$ for real $`t`$. There is always one with complex coefficients. Let $`\mathcal G_{\mathbb C}`$ be the set of all $`G\in\mathcal G`$ that have no factor with *real* coefficients. Put
+A *spectral factor* is a $`d\times N`$ matrix $`X(t)`$ of polynomials with $`G(t)=X(t)^HX(t)`$ for real $`t`$. There is always one with complex coefficients. *Codimension* here is the difference of the two dimensions. Let $`\mathcal G_{\mathbb C}`$ be the set of all $`G\in\mathcal G`$ that have no factor with *real* coefficients. Put
 
 ```math
 \mathrm{top}=Nd(P+1)-\frac{d(d-1)}2 .
@@ -67,12 +67,12 @@ We found no earlier proof of the conjecture. We make no claim to be first.
 
 ## Running the checks
 
-From this folder, run `bash verify.sh`. It needs Python 3 with its standard library and takes about a second. The programs were made when this page was put together. The referee has not read them.
+From this folder, run `bash verify.sh`. It needs Python 3 with its standard library and takes about a second. The programs were made when this page was put together. The first referee has not read them, the second has.
 
 | Command | What it checks |
 |---|---|
 | `python3 checks/strata.py` | The dimension of all 75 pieces for $`d\le3`$, $`N\le5`$, $`P\le2`$, by exact ranks modulo a large prime. |
-| `python3 checks/parameter_space.py` | The dimension count of section 4 at 34 points of $`\mathcal H`$, by exact ranks modulo a large prime. |
+| `python3 checks/parameter_space.py` | The dimension count of section 4 at 34 points of $`\mathcal H`$ with diagonal $`\Theta`$, by exact ranks modulo a large prime. |
 | `python3 checks/examples.py` | The examples on this page and in the proof, in whole numbers. |
 
 One altered statement is also tested and must be rejected: codimension $`N-d`$ in place of $`N-d-1`$. The proof does not use a computer.

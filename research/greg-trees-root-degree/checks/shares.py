@@ -2,7 +2,7 @@
 
 usage: python3 shares.py [--altered]
 --altered replaces the bound e^(-1/2) = 0.60653... by 0.606; the check must fail.
-Standard library only; everything but the last block is exact."""
+Standard library only; everything but the last two blocks (limits, speed) is exact."""
 import sys
 from fractions import Fraction as F
 from math import comb, exp, factorial

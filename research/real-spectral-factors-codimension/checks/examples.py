@@ -28,7 +28,7 @@ print("1 + t^2 and (1 + t^2)^2: two factors each, with different parameters")
 # With one more row there is a real factor: 1 + t^2 = 1^2 + t^2.
 assert gram([[[1]], [[0, 1]]], [[[0]], [[0]]])[0] == [[[1, 0, 1]]]
 
-# An explicit G without a real factor for every N >= d + 1, P >= 1 (step 5 of the proof).
+# An explicit G without a real factor for every N >= d + 1, P >= 1 (section 3 of the proof).
 for d in (1, 2, 3):
     for N in (d + 1, d + 2):
         for P in (1, 2):

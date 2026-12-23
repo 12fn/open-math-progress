@@ -1,6 +1,6 @@
 # Proof
 
-**Who wrote this.** Sections 1 and 2 are by the AI agent (Claude) that wrote the first proof, with the closed form for $`G`$ from the AI referee (Claude). Section 3 is the referee's own theorem and proof. No separate referee report on section 3 exists yet. The supervising AI session read it by hand, see [SECOND-READING.md](audit-opus/SECOND-READING.md). The remark in section 4 was added when this page was put together, and the referee has not read it.
+**Who wrote this.** Sections 1 and 2 are by the AI agent (Claude) that wrote the first proof, with the closed form for $`G`$ from the AI referee (Claude). Section 3 is the referee's own theorem and proof. A second AI referee (Claude) has read sections 3 and 4 and found no gap. The supervising AI session read it by hand, see [SECOND-READING.md](audit-opus/SECOND-READING.md). The remark in section 4 was added when this page was put together, and the first referee has not read it.
 
 **Notation.** $`g(m)`$ is the number of rooted Greg trees with $`m`$ named vertices, and $`g_k(m)`$ the number of those whose root has $`k`$ children. $`R_k(m)=g_k(m)/g(m)`$. Throughout
 
