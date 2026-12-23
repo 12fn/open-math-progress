@@ -1,0 +1,10 @@
+example: x = 3, 2, 3/2, 7/3, 9/4, 172/103
+example: V = 21, 41/2, 430/21, 853/42, 1073407/53148 ; V at the equilibrium = 20
+identity: exact in 20000 random cases, zeros among gamma, A, C included
+#15, Conjecture 4.3  : 60 runs of 1200 steps, V never rises, all end within 10^-6 of the equilibrium
+#18, Conjecture 7.1  : 60 runs of 1200 steps, V never rises, all end within 10^-6 of the equilibrium
+#25, Conjecture 14.1 : 60 runs of 1200 steps, V never rises, all end within 10^-6 of the equilibrium
+A = gamma = 0: V stays at 13/2 for 8 steps
+A = gamma = C = 0: the values 2, 3, 1/6 repeat
+alpha = C = 0, gamma = 2, A = B = 1: the values 2, 1/2 repeat
+ALL TESTS PASSED

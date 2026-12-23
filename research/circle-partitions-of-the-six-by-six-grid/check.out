@@ -1,0 +1,43 @@
+5 x 5 into 4 circles: 0, up to symmetry 0
+5 x 5 into 5 circles: 8, up to symmetry 1
+6 x 5 into 5 circles: 2, up to symmetry 1
+6 x 6 into 5 circles: 0, up to symmetry 0
+6 x 6: circles with at least 3 grid points: 3402 of sizes 3:2780 4:547 5:24 6:36 8:15
+6 x 6 into 6 circles: 45, up to symmetry 18
+ 1. abccbd bceacb dcffce dfccfe bfeafb abffbd   sizes 888444, 4 positions
+     (3/2, 5/2) 5/2; (5/2, 5/6) 125/18; (5/2, 5/2) 17/2; (5/2, 31/10) 493/50; (5/2, 19/6) 65/18; (7/2, 5/2) 5/2
+ 2. abccba bdeedb ceffec ceffec bdeedb abccba   sizes 888444, 1 position
+     (5/2, 5/2) 1/2; (5/2, 5/2) 5/2; (5/2, 5/2) 9/2; (5/2, 5/2) 13/2; (5/2, 5/2) 17/2; (5/2, 5/2) 25/2
+ 3. abccba bdeedb ceaaec ceffec bdeedb fbccbf   sizes 888444, 2 positions
+     (-1/2, 5/2) 13/2; (5/2, 5/2) 5/2; (5/2, 5/2) 9/2; (5/2, 5/2) 13/2; (5/2, 5/2) 17/2; (11/2, 5/2) 13/2
+ 4. abccba bcdecb ecffcd efccfd bfdefb abffba   sizes 888444, 2 positions
+     (3/2, 5/2) 5/2; (5/2, 11/6) 65/18; (5/2, 5/2) 17/2; (5/2, 5/2) 25/2; (5/2, 19/6) 65/18; (7/2, 5/2) 5/2
+ 5. abccba bcddcb dceecd feccef beffeb abeeba   sizes 888444, 2 positions
+     (1/2, 5/2) 25/2; (3/2, 5/2) 5/2; (5/2, 5/2) 17/2; (5/2, 5/2) 25/2; (7/2, 5/2) 5/2; (9/2, 5/2) 25/2
+ 6. abccba bcddcb aceeca feccef beffeb dbeebd   sizes 888444, 4 positions
+     (1/2, 5/2) 25/2; (1, 5/2) 29/4; (3/2, 5/2) 5/2; (5/2, 5/2) 17/2; (7/2, 5/2) 5/2; (15/4, 5/2) 125/16
+ 7. abccba baddab cdeedc cdeedc bfddfb fbccbf   sizes 888444, 2 positions
+     (-3/2, 5/2) 17/2; (5/2, 5/2) 1/2; (5/2, 5/2) 5/2; (5/2, 5/2) 13/2; (5/2, 5/2) 17/2; (13/2, 5/2) 17/2
+ 8. abccda adeeba ceffec ceaaec fdeebf fbccdf   sizes 886644, 2 positions
+     (1/2, 5/2) 13/2; (5/2, 11/6) 125/18; (5/2, 5/2) 5/2; (5/2, 5/2) 13/2; (5/2, 19/6) 125/18; (9/2, 5/2) 13/2
+ 9. abccbd dbeeba cebbec ceffec dfeefa afccfd   sizes 886644, 2 positions
+     (1/2, 5/2) 5/2; (5/2, 21/10) 533/50; (5/2, 5/2) 5/2; (5/2, 5/2) 13/2; (5/2, 29/10) 533/50; (9/2, 5/2) 5/2
+10. abccba dceecd dcffcd efccfe efddfe baffab   sizes 886644, 2 positions
+     (3/2, 5/2) 5/2; (3/2, 5/2) 13/2; (21/10, 5/2) 533/50; (29/10, 5/2) 533/50; (7/2, 5/2) 5/2; (7/2, 5/2) 13/2
+11. abccba dbeebd cebbec ceffec afeefa dfccfd   sizes 886644, 2 positions
+     (1/2, 5/2) 5/2; (2, 5/2) 41/4; (5/2, 5/2) 5/2; (5/2, 5/2) 13/2; (3, 5/2) 41/4; (9/2, 5/2) 5/2
+12. abccba bdeedb decced aeffea baeeab dbffbd   sizes 886644, 2 positions
+     (1, 5/2) 5/4; (3/2, 5/2) 17/2; (5/2, 5/2) 5/2; (5/2, 5/2) 17/2; (7/2, 5/2) 17/2; (4, 5/2) 5/4
+13. abccab dceecd dcffcd efccfe efddfe abffab   sizes 886644, 2 positions
+     (3/2, 5/2) 5/2; (3/2, 5/2) 13/2; (5/2, 2) 41/4; (5/2, 3) 41/4; (7/2, 5/2) 5/2; (7/2, 5/2) 13/2
+14. abccab abddab cdeedc cdffdc efddfe efccfe   sizes 886644, 4 positions
+     (1/2, 2) 17/4; (1/2, 3) 17/4; (5/2, 5/2) 5/2; (5/2, 5/2) 13/2; (9/2, 5/2) 5/2; (9/2, 5/2) 13/2
+15. abcabc bcddab edffde fdeedf bcddab abcabc   sizes 886644, 2 positions
+     (-1/2, 5/2) 25/2; (5/2, 3/2) 17/2; (5/2, 5/2) 5/2; (5/2, 5/2) 17/2; (5/2, 7/2) 17/2; (11/2, 5/2) 25/2
+16. aabbcc aaddcc bdeedb bdffdb efddfe efbbfe   sizes 886644, 4 positions
+     (1/2, 1/2) 1/2; (1/2, 9/2) 1/2; (5/2, 5/2) 5/2; (5/2, 5/2) 13/2; (9/2, 5/2) 5/2; (9/2, 5/2) 13/2
+17. aabbcc bdcadb deeffd ecfeaf ecfeaf deeffd   sizes 886554, 4 positions
+     (7/2, 1/2) 25/2; (7/2, 3/2) 5/2; (7/2, 5/2) 17/2; (7/2, 5/2) 25/2; (7/2, 7/2) 5/2; (7/2, 9/2) 25/2
+18. abcabc adcadc baaccb deeffd ebfebf edfedf   sizes 666666, 2 positions
+     (1/2, 3/2) 5/2; (1/2, 7/2) 5/2; (2, 5/2) 25/4; (3, 5/2) 25/4; (9/2, 3/2) 5/2; (9/2, 7/2) 5/2
+ALL TESTS PASSED

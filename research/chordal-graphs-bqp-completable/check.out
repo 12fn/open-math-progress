@@ -1,0 +1,10 @@
+given entries: 11:1/2 12:1/4 13:1/4 14:1/4 15:0 22:1/2 23:1/4 24:1/4 25:0 33:1/2 34:1/4 35:0 44:1/4 55:1/4
+f: smallest value on the 32 points of the cube is 0, value on the partial matrix is -1/4
+f = 0 at 14 points, which are affinely independent; the projected polytope has dimension 14
+n = 1: 1 chordal graphs on numbered nodes, the two descriptions agree
+n = 2: 2 chordal graphs on numbered nodes, the two descriptions agree
+n = 3: 8 chordal graphs on numbered nodes, the two descriptions agree
+n = 4: 61 chordal graphs on numbered nodes, the two descriptions agree
+n = 5: 822 chordal graphs on numbered nodes, the two descriptions agree
+n = 6: 18154 chordal graphs on numbered nodes, the two descriptions agree
+ALL TESTS PASSED

@@ -1,0 +1,9 @@
+four towns, distances 1, 0, 3:    S = 2, ST = 4/3, gap 3/2, conjectured bound 4/3
+four towns, distances 10, 1, 100: S = 7/4, ST = 110/101, gap 707/440 = 1.6068
+n = 4  gap for M = 1, 2, 3, n, 1000: 1, 4/3, 3/2, 8/5, 2000/1001 ; conjectured bound 4/3
+n = 5  gap for M = 1, 2, 3, n, 1000: 6/5, 12/7, 2, 30/13, 6000/2003 ; conjectured bound 3/2
+n = 6  gap for M = 1, 2, 3, n, 1000: 4/3, 2, 12/5, 3, 2000/501 ; conjectured bound 9/5
+n = 7  gap for M = 1, 2, 3, n, 1000: 10/7, 20/9, 30/11, 70/19, 2000/401 ; conjectured bound 2
+example (7) of the authors: gap k(n-k)/(n-1) for n = 3 to 7
+random matrices: 1500 with n = 3 to 6; always 1 <= d < n - 2 for n >= 4 and d = 1 for n = 3
+ALL TESTS PASSED
