@@ -1,0 +1,42 @@
+k=2 m=7 graphs=148839: ok, all incomplete n equal greedy
+k=2 m=8 graphs=2603524: n6:complete(greedy short 1) ok, all incomplete n equal greedy
+k=3 m=6 graphs=223262: n8:complete(greedy short 1) n9:complete(greedy short 4) ok, all incomplete n equal greedy
+k=3 m=7 graphs=8798914: ok, all incomplete n equal greedy
+k=4 m=5 graphs=46190: ok, all incomplete n equal greedy
+k=4 m=6 graphs=2833334: n11:complete(greedy short 1) n12:complete(greedy short 4) ok, all incomplete n equal greedy
+k=5 m=5 graphs=209270: ok, all incomplete n equal greedy
+k=5 m=6 graphs=24656463: n14:complete(greedy short 1) n15:complete(greedy short 4) ok, all incomplete n equal greedy
+k=6 m=5 graphs=775582: ok, all incomplete n equal greedy
+k=7 m=4 graphs=14610: n14:complete(greedy short 1) ok, all incomplete n equal greedy
+k=8 m=4 graphs=27819: n16:complete(greedy short 1) ok, all incomplete n equal greedy
+k=2 m=5 graphs=871: n5(J1,r1):3>=3 ok
+k=2 m=6 graphs=10240: n5(J0,r1):0,1>=1 ok
+k=2 m=7 graphs=148839: n6(J1,r1):3>=3 ok
+k=3 m=5 graphs=7745: n8(J1,r1):5>=5 n9(J1,r2):12>=12 ok
+k=3 m=6 graphs=223262: n8(J0,r1):0,1>=1 n9(J0,r2):0,4>=4 ok
+k=3 m=7 graphs=8798914: n10(J1,r1):5>=5 n11(J1,r2):12>=12 ok
+k=4 m=5 graphs=46190: n11(J1,r1):7>=7 n12(J1,r2):16>=16 n13(J1,r3):27>=27 ok
+k=4 m=6 graphs=2833334: n11(J0,r1):0,1>=1 n12(J0,r2):0,4>=4 n13(J0,r3):9>=9 ok
+k=5 m=5 graphs=209270: n14(J1,r1):9>=9 n15(J1,r2):20>=20 n16(J1,r3):33>=33 n17(J1,r4):48>=48 ok
+k=6 m=5 graphs=775582: n17(J1,r1):11>=11 n18(J1,r2):24>=24 n19(J1,r3):39>=39 n20(J1,r4):56>=56 n21(J1,r5):75>=75 ok
+k=2 m=2 schedules 1, with r^2 missing pairs 1: ok
+k=2 m=4 schedules 27, with r^2 missing pairs 1: ok
+k=2 m=6 schedules 1633, with r^2 missing pairs 21: ok
+k=2 m=8 schedules 272354, with r^2 missing pairs 286: ok
+k=3 m=2 schedules 2, with r^2 missing pairs 2: ok
+k=3 m=4 schedules 178, with r^2 missing pairs 3: ok
+k=3 m=6 schedules 82130, with r^2 missing pairs 56: ok
+k=4 m=4 schedules 680, with r^2 missing pairs 6: ok
+k=4 m=6 schedules 1425295, with r^2 missing pairs 220: ok
+k=5 m=4 schedules 1970, with r^2 missing pairs 10: ok
+k=6 m=4 schedules 4794, with r^2 missing pairs 15: ok
+k=7 m=2 schedules 6, with r^2 missing pairs 6: ok
+k2 n4 m3 J1 r1 schedules 36: min nonzero 3, zero 0, greedy 3 (1 value), formula 3
+k2 n4 m4 J0 r1 schedules 216: min nonzero 1, zero 1, greedy 1 (1 value), formula 1
+k2 n5 m5 J1 r1 schedules 10000: min nonzero 3, zero 0, greedy 3 (1 value), formula 3
+k3 n5 m3 J-1 r2 schedules 100: min nonzero 2, zero 1, greedy 0 (1 value), formula 0
+k3 n6 m3 J1 r1 schedules 400: min nonzero 5, zero 0, greedy 5 (1 value), formula 5
+k3 n6 m4 J0 r1 schedules 8000: min nonzero 1, zero 1, greedy 1 (1 value), formula 1
+k4 n7 m3 J-1 r3 schedules 1225: min nonzero 3, zero 1, greedy 0 (1 value), formula 0
+k4 n8 m4 J0 r1 schedules 343000: min nonzero 1, zero 1, greedy 1 (1 value), formula 1
+ok

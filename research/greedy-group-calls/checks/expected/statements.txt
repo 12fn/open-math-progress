@@ -1,0 +1,4 @@
+examples ok
+least number of calls: agrees with the published formula in 293702 cases
+exactly k people {'cases': 46, 'schedules': 1465129, 'greedy': 19882, 'complete': 15, 'lost': 3} greedy behind (n,k,m,best,greedy): [(4, 2, 4, 16, 15), (5, 2, 6, 25, 24), (6, 3, 4, 36, 35)]
+at most k people {'cases': 19, 'schedules': 286382, 'greedy': 3745, 'complete': 6, 'lost': 0}

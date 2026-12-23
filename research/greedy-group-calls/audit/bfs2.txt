@@ -1,0 +1,38 @@
+n=7 k=2 g=6 r=1
+ m=1 J=9 best=9 formula=9 greedy={9 } Dg=40 minposD=40 minposD_allcalled=-1 states=1 greedy-ok opt-ok
+ m=2 J=8 best=12 formula=12 greedy={12 } Dg=37 minposD=37 minposD_allcalled=-1 states=1 greedy-ok opt-ok
+ m=3 J=7 best=16 formula=16 greedy={16 } Dg=33 minposD=33 minposD_allcalled=-1 states=2 greedy-ok opt-ok
+ m=4 J=6 best=21 formula=21 greedy={21 } Dg=28 minposD=28 minposD_allcalled=33 states=7 greedy-ok opt-ok
+ m=5 J=5 best=27 formula=27 greedy={27 } Dg=22 minposD=22 minposD_allcalled=26 states=25 greedy-ok opt-ok
+ m=6 J=4 best=34 formula=34 greedy={34 } Dg=15 minposD=15 minposD_allcalled=15 states=121 greedy-ok opt-ok
+ m=7 J=3 best=39 formula=39 greedy={39 } Dg=10 minposD=10 minposD_allcalled=10 states=671 greedy-ok opt-ok
+ m=8 J=2 best=43 formula=43 greedy={43 } Dg=6 minposD=6 minposD_allcalled=6 states=3566 greedy-ok opt-ok
+ m=9 J=1 best=46 formula=46 greedy={46 } Dg=3 minposD=3 minposD_allcalled=3 states=14292 greedy-ok opt-ok
+ m=10 J=0 best=49 formula=48 greedy={48 } Dg=1 minposD=1 minposD_allcalled=1 states=33735 greedy-ok completes 
+ m=11 J=-1 best=49 formula=49 greedy={49 } Dg=0 minposD=1 minposD_allcalled=1 states=39349 greedy-ok completes 
+n=8 k=3 g=4 r=1
+ m=1 J=5 best=14 formula=14 greedy={14 } Dg=50 minposD=50 minposD_allcalled=-1 states=1 greedy-ok opt-ok
+ m=2 J=4 best=24 formula=24 greedy={24 } Dg=40 minposD=40 minposD_allcalled=-1 states=1 greedy-ok opt-ok
+ m=3 J=3 best=38 formula=38 greedy={38 } Dg=26 minposD=26 minposD_allcalled=34 states=3 greedy-ok opt-ok
+ m=4 J=2 best=51 formula=51 greedy={51 } Dg=13 minposD=13 minposD_allcalled=13 states=20 greedy-ok opt-ok
+ m=5 J=1 best=59 formula=59 greedy={59 } Dg=5 minposD=5 minposD_allcalled=5 states=196 greedy-ok opt-ok
+ m=6 J=0 best=64 formula=63 greedy={63 } Dg=1 minposD=1 minposD_allcalled=1 states=1518 greedy-ok completes 
+ m=7 J=-1 best=64 formula=64 greedy={64 } Dg=0 minposD=1 minposD_allcalled=1 states=5608 greedy-ok completes 
+n=9 k=4 g=3 r=2
+ m=1 J=3 best=21 formula=21 greedy={21 } Dg=60 minposD=60 minposD_allcalled=-1 states=1 greedy-ok opt-ok
+ m=2 J=2 best=42 formula=42 greedy={42 } Dg=39 minposD=39 minposD_allcalled=-1 states=1 greedy-ok opt-ok
+ m=3 J=1 best=65 formula=65 greedy={65 } Dg=16 minposD=16 minposD_allcalled=16 states=4 greedy-ok opt-ok
+ m=4 J=0 best=77 formula=77 greedy={77 } Dg=4 minposD=4 minposD_allcalled=4 states=44 greedy-ok opt-ok
+ m=5 J=-1 best=81 formula=81 greedy={81 } Dg=0 minposD=2 minposD_allcalled=2 states=457 greedy-ok completes 
+n=10 k=4 g=3 r=3
+ m=1 J=3 best=22 formula=22 greedy={22 } Dg=78 minposD=78 minposD_allcalled=-1 states=1 greedy-ok opt-ok
+ m=2 J=2 best=43 formula=43 greedy={43 } Dg=57 minposD=57 minposD_allcalled=-1 states=1 greedy-ok opt-ok
+ m=3 J=1 best=73 formula=73 greedy={73 } Dg=27 minposD=27 minposD_allcalled=27 states=4 greedy-ok opt-ok
+ m=4 J=0 best=91 formula=91 greedy={91 } Dg=9 minposD=9 minposD_allcalled=9 states=49 greedy-ok opt-ok
+ m=5 J=-1 best=100 formula=100 greedy={100 } Dg=0 minposD=3 minposD_allcalled=3 states=814 greedy-ok completes 
+n=10 k=5 g=3 r=1
+ m=1 J=3 best=30 formula=30 greedy={30 } Dg=70 minposD=70 minposD_allcalled=-1 states=1 greedy-ok opt-ok
+ m=2 J=2 best=66 formula=66 greedy={66 } Dg=34 minposD=34 minposD_allcalled=50 states=1 greedy-ok opt-ok
+ m=3 J=1 best=91 formula=91 greedy={91 } Dg=9 minposD=9 minposD_allcalled=9 states=5 greedy-ok opt-ok
+ m=4 J=0 best=100 formula=99 greedy={99 } Dg=1 minposD=1 minposD_allcalled=1 states=68 greedy-ok completes 
+ m=5 J=-1 best=100 formula=100 greedy={100 } Dg=0 minposD=1 minposD_allcalled=1 states=512 greedy-ok completes 
