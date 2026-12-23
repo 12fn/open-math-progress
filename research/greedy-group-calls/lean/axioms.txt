@@ -1,0 +1,12 @@
+@GG.greedy_optimal : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k m : ℕ),
+  2 ≤ k →
+    k ≤ Fintype.card V →
+      ¬GG.CanComplete V k m →
+        ∀ (A : List (Finset V)),
+          GG.IsGreedy k A →
+            A.length = m →
+              ∀ (L : List (Finset V)), GG.IsValid k L → L.length = m → GG.total (GG.run L) ≤ GG.total (GG.run A)
+'GG.greedy_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GG.mainStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GG.exists_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GG.example_four' depends on axioms: [propext, Classical.choice, Quot.sound]

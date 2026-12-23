@@ -29,7 +29,7 @@ We read only the abstracts, and the formula as the thesis of Williams quotes it.
 | Greedy is best while $`m`$ calls are too few to inform everybody, every $`k`$ | Conjectured by Williams. Known for $`k=2`$ and for $`m(k-1)\le n-1`$. We found no earlier proof for the rest. |
 | Formula for the largest total | For $`k=2`$ in the paper of Williams. For $`k\ge3`$ nothing earlier found. |
 | At $`m=2g-2`$ a schedule informs everybody or misses at least $`r^2`$ pairs | Nothing earlier found. |
-| The same for calls of at most $`k`$ people | Nothing earlier found. It follows from the theorem in a few lines. |
+| Greedy is best also if calls of at most $`k`$ people are allowed, while $`m`$ calls are too few to inform everybody | Nothing earlier found. It follows from the theorem in a few lines. |
 | $`2g-2`$ calls suffice if $`g\ge r+2`$ | **Known:** Lebensold; Kleitman and Shearer. We give a construction. |
 | The final state of the best plans at $`m=2g-2`$ | **No separate search was made** for $`k\ge3`$. |
 

@@ -1,6 +1,6 @@
 SOUND WITH FIXES
 
-*This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`.*
+*This report was written on an earlier draft. Its required corrections have been applied since. Some files it names were working files and are not published here; `RESULT.md` is now `README.md`; of `EXTENSION.md`, E2 is now `equality.md` and E3 is section 7 of `proof.md`.*
 
 The Main theorem of proof.md is correct as far as I can tell. I went through every line by hand looking for a gap and found none; no fix below repairs a mathematical
 gap. The fixes are one literal misstatement in Lemma 3, superfluous conditions, missing credit, and one statement about the source that the arXiv version does not support.

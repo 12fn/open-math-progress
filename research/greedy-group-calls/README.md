@@ -1,6 +1,6 @@
 # Whom should you connect if there are too few group calls to tell everybody everything?
 
-> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). Two AI referees in separate sessions of the same model family read them line by line. One of them worked on our other machine. Each wrote programs of its own before opening ours. Neither found a mathematical gap; the corrections they asked for are included. A separate AI audit looked for prior work. **Nothing on this page is checked in Lean yet.**
+> **Checking status (23 December 2026): AI-generated, main theorem checked in Lean, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). Two AI referees in separate sessions of the same model family read them line by line. One of them worked on our other machine. Each wrote programs of its own before opening ours. Neither found a mathematical gap; the corrections they asked for are included. A third AI session read the proofs again in their present wording, with [equality.md](equality.md), and found no gap. A separate AI audit looked for prior work. Later another AI session proved the theorem in [Lean](lean/README.md), for all $`n`$, $`k`$ and $`m`$ that it covers. The formula for the largest total, the gap, and the statement on smaller calls are not Lean theorems.
 
 There are $`n`$ people, and each knows one piece of news. In a group call of $`k`$ people everybody shares everything they know. Only $`m`$ calls are possible. Whom should you connect?
 
@@ -8,7 +8,7 @@ There are $`n`$ people, and each knows one piece of news. In a group call of $`k
 
 "Best" means the most knowledge in total after $`m`$ calls. It does not mean the fewest calls until everybody knows everything. For that aim the greedy rule can lose, see [the limits](#the-limits).
 
-**Links:** [proofs](proof.md) · [all best plans at one length](equality.md) · [prior work and credit](PRIOR_WORK.md) · [open points](CONJECTURES.md) · [first referee report](audit/AUDIT.md) · [second reading, in short](audit/SECOND-READING.md)
+**Links:** [proofs](proof.md) · [Lean proof](lean/README.md) · [how the best plans end at one length](equality.md) · [prior work and credit](PRIOR_WORK.md) · [open points](CONJECTURES.md) · [first referee report](audit/AUDIT.md) · [second reading, in short](audit/SECOND-READING.md)
 
 ## An example: nine people, calls of three
 
@@ -85,7 +85,7 @@ Details, and what we could not read, are in [PRIOR_WORK.md](PRIOR_WORK.md).
 
 * **The total is only one possible aim.** How many people know everything, or how much the worst informed person knows, are different questions.
 * **It is a model.** Everybody can call everybody, one call after the other, and in a call everything is shared. The page says nothing about real communication networks.
-* **No human has read the proof.**
+* **No human has read the proof.** Lean checks that the proof is correct. Whether the statement in Lean is the one that Williams meant is for a reader to judge; the definitions are short.
 
 ## Running the checks
 
@@ -103,4 +103,6 @@ The short run
 * runs programs of both referees;
 * changes statements on purpose, for example "greedy is best for every $`m`$", and requires that the programs reject them.
 
-These runs support the proof. They do not replace it. What each program does is written at its top; ours are in [checks/](checks), those of the referees in [audit/](audit).
+For the Lean proof run `FC=/path/to/project ./check.sh` in [lean/](lean/README.md) (Lean 4.33.1 with Mathlib, about one minute, up to 6 GB).
+
+The runs of `verify.sh` support the proof. They do not replace it. What each program does is written at its top; ours are in [checks/](checks), those of the referees in [audit/](audit).

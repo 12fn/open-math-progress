@@ -5,7 +5,7 @@
 # Exit 0: everything passed. 1: a check failed. 64: unknown argument. 77: Python 3.10+ or g++ is missing.
 set -euo pipefail
 cd "$(dirname "$0")"
-export PYTHONOPTIMIZE= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4 LC_ALL=C.UTF-8
+export PYTHONOPTIMIZE= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 LC_ALL=C.UTF-8
 MODE=${1:-default}
 if [ $# -gt 1 ] || { [ "$MODE" != default ] && [ "$MODE" != full ]; }; then echo "usage: bash verify.sh [full]" >&2; exit 64; fi
 PY=${PYTHON:-python3}; CXX=${CXX:-g++}
