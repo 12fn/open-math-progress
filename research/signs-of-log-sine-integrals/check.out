@@ -1,0 +1,5 @@
+1. I_0 = pi/2, and I_1 to I_8 agree with the values printed in the paper
+2. Both parts for j = 0 to 4 agree with a direct integration
+3. All bounds of the proof hold for j = 1 to 60; the smallest J_j/j! is 0.9067
+4. The series of the second proof gives the same numbers for j = 1 to 30
+ALL TESTS PASS

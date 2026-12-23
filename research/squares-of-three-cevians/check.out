@@ -1,0 +1,5 @@
+1. Example: x/K = 289045/58806 = 4.9152, 7 sqrt 2/2 = 4.9497, 2 sqrt 6 = 4.8990
+2. 4000 random triangles and points, in fractions: every step of the proof, and x > 2 sqrt 6 K
+3. Base 2, height sqrt(2/3), P near the top: x/K - 2 sqrt 6 = 9.7e-02, 8.3e-03, 8.2e-05, 8.2e-09, 8.2e-17
+4. The example of the paper: x/K = 4.9503
+ALL TESTS PASS

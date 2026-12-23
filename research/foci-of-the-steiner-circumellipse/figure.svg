@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#111">
+<title>Left: a focus P of the Steiner circumellipse gives six points on a circle. Right: the same for the vertices of three hyperbolas</title>
+<rect width="1000" height="530" fill="white"/>
+<circle cx="223.0" cy="250.0" r="206.4" fill="none" stroke="#b8470f" stroke-width="2.2"/>
+<ellipse cx="275.0" cy="250.0" rx="130.0" ry="78.0" transform="rotate(-0.00 275.0 250.0)" fill="none" stroke="#1f5fa8" stroke-width="1.8"/>
+<polyline points="405.0,250.0 429.1,259.6" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polyline points="405.0,250.0 429.1,240.4" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polyline points="210.0,182.5 28.0,182.5" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polyline points="210.0,182.5 379.0,114.9" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polyline points="210.0,317.5 28.0,317.5" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polyline points="210.0,317.5 379.0,385.1" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polyline points="379.0,250.0 405.0,250.0" fill="none" stroke="#111" stroke-width="1.1" stroke-linejoin="round"/>
+<polyline points="379.0,250.0 210.0,182.5" fill="none" stroke="#111" stroke-width="1.1" stroke-linejoin="round"/>
+<polyline points="379.0,250.0 210.0,317.5" fill="none" stroke="#111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="405.0,250.0 210.0,182.5 210.0,317.5" fill="none" stroke="#111" stroke-width="2.0" stroke-linejoin="round"/>
+<circle cx="429.1" cy="259.6" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="429.1" cy="240.4" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="28.0" cy="182.5" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="379.0" cy="114.9" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="28.0" cy="317.5" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="379.0" cy="385.1" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="379.0" cy="250.0" r="4.0" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="171.0" cy="250.0" r="4.0" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="223.0" cy="250.0" r="3" fill="#b8470f" stroke="#b8470f" stroke-width="1.6"/>
+<text x="366.0" y="256.0" text-anchor="middle" fill="#1f5fa8">P</text>
+<text x="158.0" y="256.0" text-anchor="middle" fill="#1f5fa8">Q</text>
+<text x="406.0" y="274.0" text-anchor="middle" fill="#111">A</text>
+<text x="202.0" y="172.5" text-anchor="middle" fill="#111">B</text>
+<text x="202.0" y="337.5" text-anchor="middle" fill="#111">C</text>
+<text x="299.5" y="209.2" text-anchor="middle" fill="#111">7</text>
+<text x="299.5" y="301.8" text-anchor="middle" fill="#111">7</text>
+<text x="392.0" y="238.0" text-anchor="middle" fill="#111">1</text>
+<text x="240" y="512" text-anchor="middle">PA = 1, PB = PC = 7: the six points lie on a circle.</text>
+<polyline points="605.7,53.1 608.2,62.1 610.6,70.8 612.8,79.4 614.9,87.8 617.0,96.1 618.9,104.2 620.7,112.2 622.5,120.2 624.1,128.0 625.7,135.9 627.2,143.7 628.6,151.5 630.0,159.3 631.3,167.1 632.5,175.0 633.7,183.0 634.8,191.0 635.8,199.2 636.8,207.5 637.8,215.9 638.7,224.6 639.6,233.4 640.4,242.4 641.2,251.7 641.9,261.2 642.6,271.0 643.3,281.2 643.9,291.7 644.6,302.5 645.1,313.7 645.7,325.4 646.2,337.5 646.7,350.0 647.2,363.1 647.6,376.7 648.1,390.9 648.5,405.7 648.9,421.2" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="671.7,41.3 672.5,50.6 673.3,59.6 674.2,68.4 675.1,77.1 676.0,85.5 677.1,93.8 678.1,102.0 679.2,110.0 680.4,118.0 681.6,125.9 682.9,133.7 684.3,141.5 685.7,149.3 687.2,157.1 688.8,165.0 690.4,172.8 692.2,180.8 694.0,188.8 695.9,196.9 697.9,205.2 700.1,213.6 702.3,222.2 704.7,230.9 707.1,239.9 709.7,249.1 712.5,258.6 715.3,268.3 718.4,278.4 721.5,288.8 724.9,299.5 728.4,310.6 732.1,322.1 735.9,334.1 740.0,346.5 744.3,359.5 748.8,372.9 753.5,387.0 758.5,401.6" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="552.5,390.0 558.8,383.2 565.1,376.6 571.2,370.2 577.3,364.0 583.3,357.9 589.2,352.1 595.1,346.3 601.0,340.7 606.9,335.2 612.7,329.8 618.6,324.5 624.6,319.2 630.6,314.0 636.6,308.9 642.7,303.8 649.0,298.7 655.3,293.6 661.8,288.5 668.4,283.4 675.2,278.2 682.1,273.0 689.3,267.8 696.6,262.4 704.2,257.0 712.0,251.5 720.1,245.9 728.5,240.2 737.2,234.3 746.3,228.3 755.7,222.1 765.4,215.7 775.6,209.1 786.2,202.3 797.3,195.2 808.8,187.9 820.9,180.4 833.4,172.5 846.6,164.3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="504.5,335.2 512.1,329.8 519.4,324.5 526.6,319.3 533.5,314.1 540.3,308.9 546.9,303.8 553.4,298.7 559.7,293.6 566.0,288.5 572.1,283.4 578.1,278.3 584.1,273.1 590.1,267.8 596.0,262.5 601.8,257.1 607.7,251.6 613.6,246.0 619.5,240.2 625.4,234.3 631.4,228.3 637.5,222.1 643.6,215.7 649.9,209.1 656.2,202.3 662.7,195.3 669.4,188.0 676.2,180.4 683.1,172.5 690.3,164.4 697.7,155.9 705.3,147.0 713.2,137.8 721.3,128.2 729.8,118.2 738.5,107.7 747.6,96.8 757.1,85.3 766.9,73.3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="859.0,298.3 850.2,295.3 841.7,292.4 833.3,289.6 825.1,286.8 817.1,284.0 809.2,281.3 801.4,278.7 793.7,276.0 786.1,273.4 778.6,270.8 771.1,268.2 763.6,265.6 756.1,263.0 748.6,260.4 741.1,257.7 733.5,255.1 725.8,252.4 718.1,249.6 710.2,246.8 702.2,244.0 694.0,241.1 685.7,238.2 677.2,235.1 668.5,232.0 659.5,228.8 650.3,225.5 640.8,222.1 631.0,218.6 620.8,214.9 610.3,211.1 599.5,207.2 588.2,203.1 576.5,198.9 564.3,194.5 551.6,189.9 538.4,185.1 524.6,180.1 510.2,174.9 495.2,169.5" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="857.1,303.8 848.4,300.6 839.9,297.6 831.5,294.7 823.4,291.8 815.4,288.9 807.5,286.1 799.8,283.4 792.1,280.7 784.5,278.0 777.0,275.4 769.5,272.8 762.0,270.2 754.5,267.6 747.0,265.0 739.5,262.4 731.8,259.7 724.2,257.1 716.4,254.4 708.5,251.7 700.5,249.0 692.3,246.2 683.9,243.3 675.4,240.4 666.6,237.4 657.6,234.4 648.3,231.3 638.7,228.0 628.8,224.7 618.6,221.3 608.0,217.7 597.1,214.0 585.7,210.2 573.9,206.3 561.6,202.1 548.8,197.9 535.5,193.4 521.6,188.8 507.1,183.9 491.9,178.9" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-linejoin="round"/>
+<ellipse cx="674.5" cy="236.8" rx="187.1" ry="182.9" transform="rotate(23.37 674.5 236.8)" fill="none" stroke="#1f5fa8" stroke-width="1.8"/>
+<circle cx="672.5" cy="236.5" r="95.6" fill="none" stroke="#b8470f" stroke-width="2.2"/>
+<polygon points="647.4,95.8 560.0,335.0 955.6,335.0" fill="none" stroke="#8a8a8a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<polygon points="710.7,417.5 814.9,118.2 498.0,174.8" fill="none" stroke="#111" stroke-width="2.0" stroke-linejoin="round"/>
+<circle cx="684.3" cy="141.5" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="628.6" cy="151.5" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="624.6" cy="319.2" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="584.1" cy="273.1" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="762.0" cy="270.2" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="763.6" cy="265.6" r="4.5" fill="white" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="672.5" cy="236.5" r="3" fill="#b8470f" stroke="#b8470f" stroke-width="1.6"/>
+<circle cx="710.7" cy="252.5" r="4.0" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="638.4" cy="221.2" r="4.0" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="722.7" y="243.5" text-anchor="middle" fill="#1f5fa8">P</text>
+<text x="650.4" y="239.2" text-anchor="middle" fill="#1f5fa8">Q</text>
+<text x="712.7" y="438.5" text-anchor="middle" fill="#111">A′</text>
+<text x="828.9" y="116.2" text-anchor="middle" fill="#111">B′</text>
+<text x="484.0" y="172.8" text-anchor="middle" fill="#111">C′</text>
+<text x="647.4" y="87.8" text-anchor="middle" fill="#8a8a8a">A</text>
+<text x="548.0" y="343.0" text-anchor="middle" fill="#8a8a8a">B</text>
+<text x="968.6" y="343.0" text-anchor="middle" fill="#8a8a8a">C</text>
+<text x="745" y="512" text-anchor="middle">P = X55 of the dashed triangle ABC, reflected in its sides.</text>
+</svg>

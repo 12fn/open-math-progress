@@ -1,0 +1,5 @@
+'LogSine.intervalIntegrable_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogSine.tendsto_partialIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogSine.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogSine.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LogSine.sign_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

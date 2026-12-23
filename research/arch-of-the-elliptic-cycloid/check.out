@@ -1,0 +1,13 @@
+1. Length from the rolling motion = Theorem 1 = Theorem 2 for 52 choices of (s, a, b), error below 1e-20
+   s = 0, s = pi/2, s + pi and the circle (8r): agree
+   polygons with 4000 and 8000 corners on the arch: agree to 9 digits
+2. The parabola X(u), |PC|, the speed of P: 300 random cases; the curve of the feet F has the length of the arch
+3. The main identities in the proof of Theorem 2: 300 random cases
+4. Controls: 4 wrong formulas are noticed
+5. Arch lengths for a = 1 (the circle b = 1 gives 8)
+   s           b = 1.2           b = 2             b = 5
+   0           9.001491866529    13.47346111468    31.78504680450
+   pi/4        8.841417044691    12.75469786608    30.02163197110
+   pi/2        8.685352145551    12.12355233192    28.90656729743
+   3 pi/4      8.841417044691    12.75469786608    30.02163197110
+ALL TESTS PASS

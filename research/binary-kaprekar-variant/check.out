@@ -1,0 +1,6 @@
+1. Lists of rearrangements: from the definition for 2 to 7 digits
+2. Example: 010000 - 000010 = 001110; 110100 - 001011 = 101001; 110100 - 001011 = 101001
+3. The conjecture: true for every number with 6 to 16 digits except 11...1, after at most m - 1 steps
+4. The formula and the four rows of the table: 6 to 60 digits, rows used [28, 54, 1568, 110]
+5. Four digits: fixed points 0010 and 0101. If zeros in front are dropped: L + 1 exceptions for L = 6 to 13
+ALL TESTS PASS

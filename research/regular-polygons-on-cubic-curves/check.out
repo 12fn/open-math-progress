@@ -1,0 +1,6 @@
+1. splitting (0) to (3): n = 5 to 12, 40 random cubics each: ok
+2. (x - 1)(4x^2 - 3) - 2y^2: centre 0, radius 1 is the only solution: ok
+3. step 3, F_y is harmonic and A is not: 100 random cubics with p = 1: ok
+4. the calculations of the list, n = 5 and 6: ok
+5. circle and line (n = 5 to 12), parallel and concurrent lines (n = 5, 6): ok
+6. moved or turned polygons are rejected: ok

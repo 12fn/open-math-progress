@@ -1,0 +1,7 @@
+1. 1000 random triangles, both foci, in fractions: the three numbers are 3n^2, the six points are on the circle
+2. The example: squares of the sides 27, 63, 63, distances 1, 7, 7 and 9, 3, 3
+3. Search from 1600 starting points: over 200 runs end at each focus, none elsewhere. Theorems 1 and 2: 300 random triangles
+4. Theorem 3 (Conjecture 1 of 2022): 300 random triangles
+5. Theorem 4: 1500 random triangles; number of solutions 0, 1, 2 in 1293, 183, 24 cases
+   isosceles with base and height 2, 1: none; 3, 4: one; 5, 4: two
+ALL TESTS PASS
