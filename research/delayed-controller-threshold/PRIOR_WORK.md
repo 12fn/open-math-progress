@@ -23,7 +23,7 @@ The paper calls a rigorous proof "an important open problem". It states the conj
 | Threshold $`g(\beta)`$ for the constant history | For $`\beta=1`$ the value $`1/\mathrm e`$ is classical (Győri and Ladas 1991). For $`\beta>1`$ we found nothing earlier. |
 | Larger gain, larger $`u`$, at every time | $`t\le2`$: the authors. For $`\beta=1`$, before the crossing, it is probably covered by comparison theorems for linear equations (Kwong and Patula 1987, not read by us). |
 | Order in $`\beta`$ at the threshold | Nothing earlier found. Fixed points of this type are a classical tool. In other words, (3) in the proof is a known fact about stochastic orders. |
-| Decay at the threshold | **The double-exponential scale is known** (Olach 2004; Tang 2002). The sharp form $`-\log(1-u)=\beta^t(P(t)+o(1))`$ for this history is ours as far as we found. Two papers that might contain it are unread, see below. |
+| Decay at the threshold | **The double-exponential scale is known** (Olach 2004; Tang 2002). We found the sharp form $`-\log(1-u)=\beta^t(P(t)+o(1))`$ for this history in no work that we read. Two papers that might contain it are unread, see below. |
 | Decay below the threshold | The rate is that of the ordinary equation $`v'=-wv^\beta`$. Its proof for the delay equation may be routine. |
 | $`g`$ is close to $`\beta/(\beta+1)`$ | Nothing earlier found. |
 | General feedback $`F`$ | The threshold for general monotone histories: nothing earlier found. The cases of a linear bound ($`g>0`$) and of sublinear feedback ($`g=0`$) are close to known results. |

@@ -72,7 +72,8 @@ step "floating-point tests of the claims"
 if [ $NUMPY = yes ]; then
   ok "$PY" checks/check_claims.py
   ok "$PY" checks/check_general.py
-else skip "check_claims.py and check_general.py (numpy is missing)"; fi
+  ok "$PY" checks/variation.py
+else skip "check_claims.py, check_general.py and variation.py (numpy is missing)"; fi
 
 step "altered statements that must be rejected"
 rejects "^REJECTED: g\(2\) >=.*overshoots" "$PY" checks/exact.py 2 0.662924181547571518 0.662924181547571519

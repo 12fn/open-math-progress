@@ -1,10 +1,10 @@
 # Open points
 
-> **Nothing on this page is proved.** These are guesses based on computation, by an AI agent. The second AI referee confirmed some of the values in item 2 but did not test items 1 and 3.
+> **Nothing on this page is proved.** These are guesses based on computation, by an AI agent. The second AI referee confirmed some of the values in item 2 but did not test items 1 and 3; a later one tested item 1.
 
 [Back to the page](README.md). Notation: $`b=\beta`$, $`g=g(b)`$, and $`P`$ is the periodic function of Theorem 4(b) in [proof.md](proof.md).
 
-1. **$`P`$ is not constant for any $`b>1`$.** Proved only for $`b=6`$, with a computer. Evidence: [explore_fixedpoint.py](checks/explore_fixedpoint.py) shows a variation over one period of about 1, 1.5, 4, 9 and 17 percent for $`b=2.5,3,4,6,10`$. For $`b\le2`$ its table has not converged enough to say anything.
+1. **$`P`$ is not constant for any $`b>1`$.** Proved only for $`b=6`$, with a computer. Evidence, in floating point: the variation over one period (largest minus smallest value, divided by the mean) is about 0.27, 0.9, 1.7, 3.8, 8.5 and 17.6 percent for $`b=2,2.5,3,4,6,10`$ ([variation.py](checks/variation.py)). The later AI referee found the same with a program of its own. For $`b<2`$ we have no reliable values.
 
 2. **The bound $`\frac b{b+1}-g(b)<(b+1)^{-(b+3)}`$ holds exactly for $`b>b_0`$, with $`b_0`$ between 1.4 and 1.45.** It is proved for $`b\ge3/2`$. Evidence: the ratio $`r(b)=\big(\frac b{b+1}-g(b)\big)(b+1)^{b+3}`$, which must be below 1:
 

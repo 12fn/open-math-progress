@@ -1,6 +1,6 @@
 # When does a controller with a delay run past its goal?
 
-> **Checking status (23 December 2026): AI-generated, read line by line by two AI referees in separate sessions, no human review.** The proofs were written by an AI agent (Claude). The first referee followed every step, certified the computer part again with another method and asked for seven corrections of wording and scope. The second worked on another machine with programs of its own and asked for ten small ones. Neither found an error in a proof. All corrections are applied, and the new wording has not been read again. **Writer and referees are the same model family, so this is not a vendor-independent check.** Nothing here is in Lean.
+> **Checking status (23 December 2026): AI-generated, read line by line by two AI referees in separate sessions, no human review.** The proofs were written by an AI agent (Claude). The first referee followed every step, certified the computer part again with another method and asked for seven corrections: one remark was false as literally stated, the other six were wording and scope. The second worked on another machine with programs of its own and asked for ten small ones. Neither found an error in a proof. All corrections are applied. A further AI session then refereed a paper version of this text and read this page; it found no error in a proof, and its small corrections to the page are applied too. **Writer and referees are the same model family, so this is not a vendor-independent check.** Nothing here is in Lean.
 
 **Conjecture 3.3 of Kimura, Kuma, Liu, Matsui, Yamamoto and Yang is true in all three parts, for every $`\beta\ge1`$: there is a sharp threshold for the gain, above it the controller overshoots and up to it the controller never does.**
 
@@ -62,7 +62,7 @@ Proofs are in [proof.md](proof.md). The paper states the conjecture for gains in
   * for $`0<w\le g(\beta)`$, $`u<1`$ for ever and $`u\to1`$;
   * $`w<\tilde w`$ implies $`u_w(t)<u_{\tilde w}(t)`$ for all $`t>0`$, also after the overshoot;
   * $`\beta<\tilde\beta`$ implies that $`u`$ at the threshold is smaller for $`\beta`$ than for $`\tilde\beta`$, for all $`t>0`$. So $`g`$ is strictly increasing.
-* **Three regimes (Theorem 4), $`\beta>1`$.** Above $`g`$: overshoot. At $`g`$: $`-\log(1-u)=\beta^t(P(t)+o(1))`$ with a positive function $`P`$ of period 1. Below $`g`$: $`1-u\sim((\beta-1)wt)^{-1/(\beta-1)}`$, much slower. The threshold $`g`$ is continuous. The scale $`\beta^t`$ was known; the sharp form at the threshold is ours as far as we found.
+* **Three regimes (Theorem 4), $`\beta>1`$.** Above $`g`$: overshoot. At $`g`$: $`-\log(1-u)=\beta^t(P(t)+o(1))`$ with a positive function $`P`$ of period 1. Below $`g`$: $`1-u\sim((\beta-1)wt)^{-1/(\beta-1)}`$, much slower. The threshold $`g`$ is continuous. The scale $`\beta^t`$ was known; we found the sharp form at the threshold in no work that we read, but two papers that may contain it are unread.
 * **Error bound (Theorem 7).** The bound above for $`\beta\ge2`$, on paper. The ratio of its two sides tends to 1. By computer it also holds on $`[3/2,2]`$, and with an extra factor 2.2 on $`[1,3/2]`$.
 * **Other feedback laws (Theorem 8).** A threshold and the order in the gain exist for every continuous non-decreasing feedback $`F`$ with $`F(0)=0`$ and $`F>0`$ elsewhere, and every continuous, positive, non-increasing history of $`1-u`$. The threshold can be 0 when $`F`$ is steep at 0, for example a power below 1.
 * **That last hypothesis cannot be dropped (Proposition 9).** For $`\beta=2`$ and a history with a short spike, the gain $`5/3`$ overshoots, $`14/5`$ does not, and 4 does again.
@@ -114,7 +114,7 @@ So the second is faster at every height, and it reaches every height earlier. Th
 
 ## Running the checks
 
-From this folder, run `bash verify.sh`. It takes 4 to 7 minutes, one job at a time, and uses no network. It needs g++ and Python 3 with python-flint; two checks also need numpy. `bash verify.sh full` adds the first referee's other programs, 12 to 18 minutes in all.
+From this folder, run `bash verify.sh`. It takes 4 to 7 minutes, one job at a time, and uses no network. It needs g++ and Python 3 with python-flint; three checks also need numpy. `bash verify.sh full` adds the first referee's other programs, 12 to 18 minutes in all.
 
 | Command | What it checks |
 |---|---|
@@ -123,7 +123,7 @@ From this folder, run `bash verify.sh`. It takes 4 to 7 minutes, one job at a ti
 | `python3 checks/certify_bound.py` | The error bound on $`[1,2]`$, 900 cells, and an exact test of the integrator |
 | `python3 checks/check_history.py` | The spiked history, exact |
 | `python3 checks/check_threshold.py` | The order in $`\beta`$ at sample times, $`P`$ for $`\beta=6`$, and the constants of Theorem 7 |
-| `python3 checks/check_claims.py`, `check_general.py`, `explore_fixedpoint.py` | Floating-point tests of the theorems, and the search that first gave the numbers. No proof uses them. |
+| `python3 checks/check_claims.py`, `check_general.py`, `explore_fixedpoint.py`, `variation.py` | Floating-point tests of the theorems, and the search that first gave the numbers. No proof uses them. |
 | `audit/env.cpp`, `audit/prop9.py` | The first referee's own check of the error bound and of the spiked history |
 | `audit/my.cpp`, `t1.cpp` to `t4.cpp`, `gen.py` | The first referee's other tests, in floating point (mode `full`) |
 

@@ -1,6 +1,6 @@
 # The overshoot threshold of a delayed controller: proof of Conjecture 3.3 of arXiv:2508.07268
 
-> **Status (23 December 2026): AI-generated, no human review.** Written by an AI agent (Claude). Read line by line by two AI referees in separate sessions, the second on another machine with programs of its own. Both found the proof sound. Their corrections of wording and scope are applied, and the new wording has not been read again. All sessions used the same model family. Nothing here is in Lean.
+> **Status (23 December 2026): AI-generated, no human review.** Written by an AI agent (Claude). Read line by line by two AI referees in separate sessions, the second on another machine with programs of its own. Both found the proof sound. Their corrections (one false remark, otherwise wording and scope) are applied, and a further AI session read the corrected text. All sessions used the same model family. Nothing here is in Lean.
 
 [Back to the page](README.md)
 
@@ -215,7 +215,7 @@ since $`Bb-B+1=b^2`$, $`Bb-2B=B^2-3B\ge0`$ and $`b(b-1)=B^2-3B+2\le2(B^2-3B+1)`$
 
 as $`(B+1)N=B^3+1`$ and $`1-B/b=-1/b`$. Next, $`NB^{1-B}/b`$ and $`N\mathrm eB^{1-2B}`$ decrease for $`B\ge3`$. Their logarithmic derivatives are $`(2B-1)/N-\ln B-(B-1)/B-1/b<0`$ and $`(2B-1)/N-2\ln B-2+1/B<0`$. At $`B=3`$ they are $`7/18`$ and $`7\mathrm e/243`$, with sum $`0.4672<1/2`$. So $`v(3)\ge\eta/(2N)`$.
 
-*One more unit.* $`v(2)=B^{-B-1}\big(\frac1B+(1+B^{-B-1})^B\big)\le1.371\,B^{-B-1}`$. Both terms decrease in $`B`$, the second because, with $`y=B^{-B-1}`$, $`\frac d{dB}[B\ln(1+y)]`$ is at most $`y-By(\ln B+1+1/B)/(1+y)<0`$. At $`B=3`$ the value is $`0.33334+1.03750=1.37084`$. So $`w^*v(2)^b/\eta\le(1-\frac1B)\,1.371^{B-1}B^{-(B^2-B-3)}`$. Times $`N`$ this is $`0.32489`$ at $`B=3`$. It decreases, since its logarithmic derivative is at most
+*One more unit.* $`v(2)=B^{-B-1}\big(\frac1B+(1+B^{-B-1})^B\big)\le1.371\,B^{-B-1}`$. Both terms decrease in $`B`$, the second because, with $`y=B^{-B-1}`$, $`\frac d{dB}[B\ln(1+y)]`$ is at most $`y-By(\ln B+1+1/B)/(1+y)<0`$. At $`B=3`$ the value is $`1.37083`$ to five places. So $`w^*v(2)^b/\eta\le(1-\frac1B)\,1.371^{B-1}B^{-(B^2-B-3)}`$. Times $`N`$ this is $`0.32488`$ at $`B=3`$. It decreases, since its logarithmic derivative is at most
 
 ```math
 \frac1{B^2-B}+\ln1.371+\frac{2B-1}N-(2B-1)\ln B-\frac{B^2-B-3}B\le0.167+0.316+0.715-5.49-1<0.
