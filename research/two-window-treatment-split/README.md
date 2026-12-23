@@ -32,7 +32,7 @@ In all the paper's numerical experiments the best schedule was of type (i). The 
 
 ## Limits, first
 
-* **The counterexamples to the second statement are not the paper's own runs.** Each type has a ratio $`\alpha/\beta`$ that says how strongly it reacts to dose size. The paper's simulations use 3 for both types. With this ratio and rates in the paper's ranges we have a certified example only for two windows and weights (0, 1). For weights (1, 1) our examples need either unequal ratios or rates outside those ranges. For 30 windows with total 60 we have none.
+* **The counterexamples to the second statement are not the paper's own runs.** Each type has a ratio $`\alpha/\beta`$ that says how strongly it reacts to dose size. The paper's simulations use 3 for both types. With this ratio and rates in the paper's ranges we have a certified example only for two windows and weights (0, 1). For weights (1, 1) our examples need either unequal ratios or rates outside those ranges. For 30 windows with total 60 we have no certified example. A later page proves that suitable coefficients exist there for weights (1, 0) and (0, 1), far outside the paper's ranges: see [When is an on/off schedule optimal?](../dose-splitting-criterion/README.md)
 * When both weights are positive, Lemma 2.5 of the paper also fails at these minimizers.
 * All certified examples against the second statement have 2 windows. This is not the paper's schedule of 30 windows.
 * The authors' reported runs are not disputed. For one set of parameters read from their figures, our own search also ended at an on/off schedule.
