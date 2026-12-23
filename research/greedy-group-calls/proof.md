@@ -1,6 +1,6 @@
 # Greedy group calls: proofs
 
-Status: AI-generated. Two AI referees in separate sessions read every line of an earlier wording, each with own programs. A third AI session read the text as it now stands, section 7 included. No human has read it. The Main theorem is also proved in [Lean](lean/README.md), with simpler arguments in some places. The closed form, the Corollary in section 7 and the remark on completion are not Lean theorems.
+Status: AI-generated. Two AI referees in separate sessions read every line of an earlier wording, each with own programs. A third AI session read the text as it now stands, section 7 included. No human has read it. The Main theorem, the closed form, Theorem 3 and the Corollary in section 7 are also proved in [Lean](lean/README.md), with other arguments in some places. So is the remark on completion for $`2g-2`$ calls. That $`2g-3`$ calls never inform everybody is quoted, and not a Lean theorem.
 
 There are $`n`$ people, each with one item of news. In a *call* exactly $`k`$ people take part, and afterwards each of them knows everything that any of them knew. A *schedule* is a sequence of $`m`$ calls. Its *total* is the sum, over the people, of the number of items known at the end (the own item counts). Its *deficit* $`D`$ is $`n^2`$ minus the total, that is, the number of pairs (person, item) with the item unknown to the person. A schedule *completes* if $`D=0`$. A schedule is *greedy* if every call raises the total by the largest amount possible at that moment; ties may be broken in any way.
 

@@ -1,6 +1,6 @@
 # Whom should you connect if there are too few group calls to tell everybody everything?
 
-> **Checking status (23 December 2026): AI-generated, main theorem checked in Lean, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). Two AI referees in separate sessions of the same model family read them line by line. One of them worked on our other machine. Each wrote programs of its own before opening ours. Neither found a mathematical gap; the corrections they asked for are included. A third AI session read the proofs again in their present wording, with [equality.md](equality.md), and found no gap. A separate AI audit looked for prior work. Later another AI session proved the theorem in [Lean](lean/README.md), for all $`n`$, $`k`$ and $`m`$ that it covers. The formula for the largest total, the gap, and the statement on smaller calls are not Lean theorems.
+> **Checking status (23 December 2026): AI-generated, main theorem checked in Lean, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). Two AI referees in separate sessions of the same model family read them line by line. One of them worked on our other machine. Each wrote programs of its own before opening ours. Neither found a mathematical gap; the corrections they asked for are included. A third AI session read the proofs again in their present wording, with [equality.md](equality.md), and found no gap. A separate AI audit looked for prior work. Later another AI session proved the theorem in [Lean](lean/README.md), for all $`n`$, $`k`$ and $`m`$ that it covers, and also the formula for the largest total, the gap, the statement on smaller calls and the counterexamples. One known fact quoted below is not proved in Lean: fewer than $`2g-2`$ calls never inform everybody.
 
 There are $`n`$ people, and each knows one piece of news. In a group call of $`k`$ people everybody shares everything they know. Only $`m`$ calls are possible. Whom should you connect?
 
@@ -52,7 +52,7 @@ where $`M=n-1-(m-g+1)q`$ is the number of people who do not know everything. In 
 
 **When does the condition hold?** The least number of calls that informs everybody has long been known: $`2g-2`$ if $`g\ge r+2`$, and $`2g-1`$ otherwise (Lebensold 1973; Kleitman and Shearer 1980; written here in our letters). The theorem is about every smaller $`m`$.
 
-**A gap.** Let $`m=2g-2`$ and $`g\ge r+2`$. Then $`m`$ calls can inform everybody. A schedule of $`m`$ calls either does so, or at least $`r^2`$ pairs (person, item) are missing. Greedy misses exactly $`r^2`$. In the example these are the $`4=81-77`$ missing pairs after six calls.
+**A gap.** Let $`m=2g-2`$ and $`g\ge r+2`$. Then $`m`$ calls can inform everybody. A schedule of $`m`$ calls either does so, or at least $`r^2`$ pairs (person, item) are missing. Greedy misses exactly $`r^2`$. The gap stays the same if smaller calls are allowed. In the example these are the $`4=81-77`$ missing pairs after six calls.
 
 **Calls of at most $`k`$ people.** The theorem stays true, for all $`m`$ that are too small to inform everybody, if smaller calls are allowed too. The largest total is the same, and every greedy call then has exactly $`k`$ people.
 
@@ -82,6 +82,8 @@ Details, and what we could not read, are in [PRIOR_WORK.md](PRIOR_WORK.md).
 | 4 | 2 | 4 | 16 | 15 |
 | 5 | 2 | 6 | 25 | 24 |
 | 6 | 3 | 4 | 36 | 35 |
+
+  This happens whenever $`g\ge r+2`$: then $`2g-2`$ calls can inform everybody, and no greedy plan with $`2g-2`$ calls does.
 
 * **The total is only one possible aim.** How many people know everything, or how much the worst informed person knows, are different questions.
 * **It is a model.** Everybody can call everybody, one call after the other, and in a call everything is shared. The page says nothing about real communication networks.

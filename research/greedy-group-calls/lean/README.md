@@ -1,6 +1,6 @@
 # The Lean proof
 
-[GreedyCalls.lean](GreedyCalls.lean) proves the theorem of the [page](../README.md) in Lean 4 with Mathlib, for every number of people $`n`$, every group size $`2\le k\le n`$ and every $`m`$.
+[GreedyCalls.lean](GreedyCalls.lean) proves the theorem of the [page](../README.md) in Lean 4 with Mathlib, for every number of people $`n`$, every group size $`2\le k\le n`$ and every $`m`$. It also proves the formula for the total and the other statements in the second table.
 
 No `sorry`, no `native_decide`. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -11,28 +11,40 @@ No `sorry`, no `native_decide`. Axioms: `propext`, `Classical.choice`, `Quot.sou
 | `GG.exists_greedy` | For `k ≤ n` there is a greedy list of every length. So the theorem is not empty. |
 | `GG.example_four` | Three calls of two people cannot inform all of four people. So its last condition can be met. |
 
+Further theorems, always for $`2\le k\le n`$. Here `gOf n k` is $`g=\lceil(n-1)/(k-1)\rceil`$, `rOf n k` is $`r=n-1-(g-1)(k-1)`$, and `closedForm n k m` is the formula of the page.
+
+| Theorem | Statement |
+|---|---|
+| `GG.greedy_total` | Every greedy list of `m` calls has the total `closedForm n k m`, for every `m`, also if `m` calls can inform everybody. |
+| `GG.greedy_ties` | Two greedy lists of the same length have the same total. |
+| `GG.best_total` | If `m` calls cannot inform everybody, `closedForm n k m` is the largest total, and it is reached. |
+| `GG.greedyLe_optimal` | The theorem for calls of at most `k` people. Every greedy call then has exactly `k` people, and the total is the same. |
+| `GG.canCompleteLe_iff` | `m` calls of at most `k` people can inform everybody if and only if `m` calls of exactly `k` people can. |
+| `GG.gap` | For $`g\ge2`$ and `m = 2g − 2` calls of at most `k` people: nothing is missing, or at least $`r^2`$ pairs (person, item) are missing. |
+| `GG.end_state` | [Proposition 12](../equality.md): if exactly $`r^2`$ pairs are missing, then `r` people miss the same `r` items, and everybody else knows everything. |
+| `GG.canComplete_iff` | For $`g\ge2`$: `2g − 2` calls can inform everybody if and only if $`g\ge r+2`$. |
+| `GG.greedy_fails` | For $`g\ge r+2`$: some list of `2g − 2` calls informs everybody, and no greedy list of that length does. So the condition on `m` is needed. |
+| `GG.counterexample_4_2_4`, `_5_2_6`, `_6_3_4` | The three rows of the table on the page. |
+
 ## Definitions
 
-They are the first lines of the file. Whoever wants to know what is proved has to read only these.
+They are in the first two parts of the file, before the first proof. Whoever wants to know what is proved has to read only these and the statements.
 
 * An item is named after the person who knows it at the start. A state gives for every person the set of known items.
 * `start`: everybody knows only the own item. `call K c`: everybody in `c` now knows what the people in `c` knew together. `run L`: the state after the calls of the list `L`.
 * `total`: the sum of the numbers of known items over all people.
 * `IsValid k L`: every call in `L` has exactly `k` people.
 * `IsGreedy k L`: moreover, no other call of `k` people in the same place would give a larger total right after it.
+* `IsValidLe`, `IsGreedyLe`, `CanCompleteLe`: the same three notions with "at most `k`" in place of "exactly `k`". A greedy call is then compared with all calls of at most `k` people.
 * `CanComplete V k m`: some valid list of `m` calls ends with everybody knowing everything.
   The conjecture speaks of `m` less than the minimal number of calls needed. For `2 <= k <= n` that is the same as
   `¬ CanComplete V k m`, because a complete list stays complete when more calls are added. (This remark is not a Lean theorem here.)
 
-## Not in the file as theorems
+## Not in the file as a theorem
 
-* the formula for the largest total;
-* the statement on calls of at most `k` people;
-* which `m` are too small to inform everybody;
-* the gap at `2g − 2` calls, and [equality.md](../equality.md);
-* the counterexamples for larger `m`.
+* that `2g − 3` calls never inform everybody. This is known (Lebensold; Kleitman and Shearer). No theorem in the file uses it.
 
-The proof follows [proof.md](../proof.md), with simpler arguments in some places. No step of proof.md turned out to be wrong or to need a further condition.
+The proof follows [proof.md](../proof.md), with other arguments in some places. No step of proof.md or equality.md turned out to be wrong or to need a further condition.
 
 ## Check it yourself
 
@@ -42,4 +54,4 @@ FC=/path/to/project ./check.sh
 
 `FC` is a Lean 4.33.1 project with a built Mathlib v4.33.1 (commit `0df444a360eaa60ab8c11dca51a86af692955474`). The check takes about one minute, needs up to 6 GB, and ends with `LEAN CHECK PASSED`.
 
-The Lean proof was written by a Claude model (Anthropic). The supervising AI session compared the definitions with the conjecture as Williams states it. No human expert has checked it.
+The Lean proof was written by a Claude model (Anthropic). The supervising AI session compared the definitions with the conjecture as Williams states it. So did another AI session on our other machine, for the definitions behind `greedy_optimal`; it also compiled that part of the file, but did not read all of the proof. No human expert has checked it.

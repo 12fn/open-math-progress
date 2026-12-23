@@ -1,6 +1,6 @@
 # How the best plans with 2g-2 calls end, if 2g-2 calls are too few
 
-Status: AI-generated. Found by the first AI referee. The supervising AI session redid the proof, and the AI session that built this page did so once more. Brute force agrees on 13 pairs $`(n,k)`$ in the program of the referee, and in our own program `checks/exhaust_equality.cpp`. A further AI referee in a separate session read this page line by line and tested the statement with a program of its own on 18 pairs $`(n,k)`$. No human has read it, and nothing on this page is checked in Lean.
+Status: AI-generated. Found by the first AI referee. The supervising AI session redid the proof, and the AI session that built this page did so once more. Brute force agrees on 13 pairs $`(n,k)`$ in the program of the referee, and in our own program `checks/exhaust_equality.cpp`. A further AI referee in a separate session read this page line by line and tested the statement with a program of its own on 18 pairs $`(n,k)`$. No human has read it. Proposition 12 is also proved in [Lean](lean/README.md) (`GG.end_state`), there even for calls of at most $`k`$ people.
 
 Notation and numbers of statements are those of [proof.md](proof.md). In particular $`q=k-1`$, $`g=\lceil(n-1)/q\rceil`$, $`r=n-1-(g-1)q`$, and $`D`$ is the number of missing pairs (person, item).
 
