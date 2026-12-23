@@ -1,0 +1,18 @@
+example, olives on 2, 3, 6, 8 of 8 slices: Alice gets 3, Bob gets 1
+ k   k/2+m/2      C_k   k/2+m      D_k  bound
+ 1    1.0000   1.0000  1.5000   0.0000  -
+ 2    1.5000   1.5000  2.0000   0.5000  0.5000
+ 3    2.2500   2.2500  3.0000   0.0000  -
+ 4    2.7500   2.8750  3.5000   0.2500  0.3750
+ 5    3.4375   3.5000  4.3750   0.0000  -
+ 6    3.9375   4.0938  4.8750   0.1875  0.3125
+ 7    4.5938   4.7031  5.6875   0.0000  -
+ 8    5.0938   5.2891  6.1875   0.1406  0.2734
+ 9    5.7305   5.8867  6.9609   0.0000  -
+10    6.2305   6.4648  7.4609   0.1094  0.2461
+11    6.8535   7.0518  8.2070   0.0000  -
+12    7.3535   7.6235  8.7070   0.0889  0.2256
+k <= 6 agrees with Table 1 of the source
+all rows with 2, 4, ..., 12 slices: the two strategies and the bounds for the averages hold
+all rows with 5, 7, ..., 13 slices and an even number of olives: the bound for the chance holds
+ALL TESTS PASS

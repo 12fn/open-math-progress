@@ -1,0 +1,9 @@
+rooted trees with 1 to 10 vertices: 1 1 2 4 9 20 48 115 286 719
+Lemmas 1 and 2: 3718 pairs of factorisations P.X = Q.Z with at most 10 vertices, no failure
+mult-prime trees with 2 to 10 vertices: 1 2 3 9 16 48 108 282 701 (the recursion agrees)
+X^2 + Y^2 = Z^2 with 4, 7, 8 vertices: 192 pairs (X, Y), 0 solutions
+X^2 + Y^2 = Z^2 with 5, 5, 7 vertices: 81 pairs (X, Y), 0 solutions
+sums of 2 nontrivial powers whose size is the size of a power: 293 tested, none is a power
+sums of 3 nontrivial powers whose size is the size of a power: 10688 tested, none is a power
+near miss: X + Y^2 = Z^2 with 13, 2 and 4 vertices is true (X has exponent 1)
+ALL TESTS PASS

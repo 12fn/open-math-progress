@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The solid for n = 3 seen from the side, a pointed body on three feet, and seen from below, where three kites form a hollow. On the right a dart with sides 2.80 and 1.07 and a kite with sides 1.07 and 0.41.">
+<rect width="720" height="350" fill="#fff"/>
+<polygon points="115.0,217.1 82.3,231.7 48.1,275.6 122.1,224.8" fill="#a16d3f" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="115.0,217.1 122.1,224.8 200.6,280.6 140.5,233.7" fill="#845a34" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="115.0,52.3 48.1,275.6 82.3,231.7 96.3,298.8" fill="#3d5a77" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="115.0,52.3 96.3,298.8 140.5,233.7 200.6,280.6" fill="#6fa3d7" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="335.0,79.2 223.0,160.0 313.6,105.3 391.0,66.8" fill="#405e7c" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="335.0,136.4 313.6,176.5 391.0,253.2 377.8,140.9" fill="#e29958" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="335.0,136.4 313.6,105.3 223.0,160.0 313.6,176.5" fill="#eca05d" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="335.0,136.4 377.8,140.9 391.0,66.8 313.6,105.3" fill="#a97342" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="540.0,35.0 616.2,269.6 540.0,214.2 463.8,269.6" fill="#6fa3d8" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="587.1" y="152.3" font-size="14" fill="#222" text-anchor="start">2.80</text>
+<text x="569.1" y="263.9" font-size="14" fill="#222" text-anchor="middle">1.07</text>
+<polygon points="660.0,170.0 689.1,191.1 660.0,280.7 630.9,191.1" fill="#f0a35e" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="683.6" y="180.6" font-size="14" fill="#222" text-anchor="start">0.41</text>
+<text x="683.6" y="235.9" font-size="14" fill="#222" text-anchor="start">1.07</text>
+<text x="115" y="340" text-anchor="middle" font-size="15" fill="#222">from the side</text>
+<text x="340" y="340" text-anchor="middle" font-size="15" fill="#222">from below</text>
+<text x="540" y="340" text-anchor="middle" font-size="15" fill="#222">dart</text>
+<text x="660" y="340" text-anchor="middle" font-size="15" fill="#222">kite</text>
+</svg>

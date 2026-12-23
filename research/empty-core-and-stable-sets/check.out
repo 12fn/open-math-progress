@@ -1,0 +1,8 @@
+4 players: superadditive, core empty; of 4845 imputations with denominator 16, 9 are in Z and 4836 are strongly dominated by Z
+5 players: superadditive, core empty; of 1287 imputations with denominator 8, 5 are in Z and 1282 are strongly dominated by Z
+6 players: superadditive, core empty; of 924 imputations with denominator 6, 4 are in Z and 920 are strongly dominated by Z
+family: 256 games, core empty in 186 of them, always as the rule says
+  triples 1 1 1/2 1/2 : 1813 imputations outside Z, all strongly dominated by Z
+  triples 4/5 4/5 4/5 4/5 : 1813 imputations outside Z, all strongly dominated by Z
+three players without superadditivity: no x with x(S) >= v(S) for all S, 442 imputations outside the segment dominated by it
+ALL TESTS PASS

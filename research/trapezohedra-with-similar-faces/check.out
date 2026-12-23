@@ -1,0 +1,9 @@
+elimination identity: exact, on 9 x 9 rational points, which proves it (degree at most 8)
+n = 3, exact: radii 1 and 0.381966, heights P 0, Q 0.618034, B 0.763932, A 2.618034
+  dart: sides 2.8025 1.0705, cross diagonal 1.7321, other diagonal 2.0361
+  kite: sides 1.0705 0.4089, cross diagonal 0.6616, other diagonal 1.2584
+  ratios: sides and cross diagonal 0.381966, other diagonal 0.618034, so the faces are not similar
+scan of 3999 values u < 1 for each n from 3 to 150: both formulas for K^2 are positive only for n = 3
+twisted solids: of the 8 ways to match the faces, 6 force ratio 1 and 2 force c1 = c2
+star form with a five-pointed star: u = 0.34601, all six distances have this ratio (rounded to 12 digits)
+ALL TESTS PASS

@@ -1,0 +1,15 @@
+  Black 3 -> -1 leaves [-1, 6, 7], value *
+  Black 3 -> 1 leaves [0, 1, 6, 7], value 0
+  Black 7 -> 5 leaves [0, 2, 3, 5], value *2
+  White 2 -> 4 leaves [0, 4, 6, 7], value 1up*
+  White 6 -> 8 leaves [0, 2, 3, 8], value 1up*
+S(1,2.,2) = 2up, but S(1,2) + S(2) = 1up
+positions of the proof: Lemma 2 in 112 cases, Lemma 3 in 144, Lemma 4 in 102 (equality in 45)
+Lemma 1: in 1764 positions White jumps only to the right and Black only to the left
+known values used: n(up + *) for n <= 12, S(1,2j) and S(2k) for j, k <= 8
+all 1329 triples (k, m, n) with at most 18 stones: S(k, m., n) is not S(k, m) + S(n) for
+  28 triples (1, 2j, 2k), always with the value (j+k)(up + *)
+  the exceptions named in the source: (2, 2, 2) (2, 2, 4) (2, 2, 6) (2, 2, 8) (2, 2, 10) (6, 6, 2) (2, 2, 12) (6, 6, 4) (2, 2, 14) (6, 6, 6)
+  others: (3, 4, 6) (3, 4, 8) (3, 4, 10)
+S(8,6,14) = S(4,2,10), and S(2,2,8) has another value
+ALL TESTS PASS

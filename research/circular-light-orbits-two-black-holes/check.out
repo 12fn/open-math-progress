@@ -1,0 +1,11 @@
+identities of the proof: exact
+example with equal masses and d = M: four orbits, the one at rho^2 = 3 is stable
+boundary at s = 3.0000: 2M1/d = 2.598076, 2M2/d = 2.598076
+boundary at s = 4.6667: 2M1/d = 2.000000, 2M2/d = 1.539601
+boundary at s = 6.0000: 2M1/d = 1.837117, 2M2/d = 1.837117
+critical ratio M2/M1 = 0.769800, (M1-M2)/(M1+M2) = 0.130071
+mass ratio 0.9: four orbits for half distances between 0.4679 and 0.5198 (larger mass 1)
+300 random pairs of masses near the region: 277 with two orbits, 23 with four, as predicted
+100 pairs of masses just inside or outside the boundary: four and two orbits, as predicted
+60 random pairs of masses between 0.007 and 148: as predicted
+ALL TESTS PASS
