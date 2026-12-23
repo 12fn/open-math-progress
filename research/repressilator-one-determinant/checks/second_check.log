@@ -1,0 +1,11 @@
+Proposition C (a), n=7, h=10, K=78125: ++++++++--++++, D_9, D_11, D_13 as printed, 4 unstable roots
+Proposition C (b), n=7, h=4, K=128: ++++++++++--++, D_9, D_11, D_13 as printed, 4 unstable roots
+n=7, gain 9/5 per gene (h=2, a=30/(1+p^2), steady state 3): the word of example (b), 4 unstable roots
+n=5, K=243: D_1..D_10 as printed, ++++++--++, 4 unstable roots
+table of gains per gene: n = 3 5 7 9 11 13
+Lemma B: both examples carried to n=8 and n=9, sign words and 4 unstable roots as claimed
+Proposition A at K=R_1, n=3: P=(z^2+1/3)G, D_i(P)=D_i(G)>0 for i<=4, D_5=D_6=0
+Proposition A: 16 random rate vectors, n=3,5,7,9; just below R_1 all determinants are positive
+Proposition D: 92 cases with n=3,5,7,9; both sets always decide; for n=5 and n=7 no member can be dropped
+illustration: started 1% off the steady state, protein 1 keeps moving between 0.045 and 1.993
+ALL STATEMENTS CONFIRMED

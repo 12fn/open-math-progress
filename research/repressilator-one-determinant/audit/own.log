@@ -1,0 +1,11 @@
+3 systems 30 unstable counts [0, 2] test wrong 0
+4 systems 30 unstable counts [0, 1, 3] test wrong 0
+5 systems 30 unstable counts [0, 2, 4] test wrong 4
+6 systems 30 unstable counts [0, 1, 3, 5] test wrong 0
+7 systems 30 unstable counts [0, 2, 4] test wrong 9
+8 systems 30 unstable counts [0, 1, 3, 5] test wrong 0
+9 systems 14 unstable counts [0, 2, 4, 6] test wrong 2
+10 systems 14 unstable counts [0, 1, 3, 5, 7] test wrong 0
+11 systems 14 unstable counts [0, 2, 4, 6, 8] test wrong 2
+12 systems 14 unstable counts [0, 1, 3, 7] test wrong 0
+13 systems 14 unstable counts [0, 2, 4, 6, 8] test wrong 3

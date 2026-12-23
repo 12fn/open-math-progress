@@ -1,0 +1,6 @@
+n=5: wrong for gain per gene in (2.8944,inf); no-leak integer (h, s, gain): [(3, 4, '192/65'), (3, 5, '125/42'), (4, 2, '64/17'), (4, 3, '162/41'), (4, 4, '1024/257')]; family gain 74/25
+n=7: wrong for gain per gene in (1.6360,5.3119); no-leak integer (h, s, gain): [(2, 3, '9/5'), (2, 4, '32/17'), (2, 5, '25/13'), (3, 2, '8/3'), (3, 3, '81/28')]; family gain 2
+n=9: wrong for gain per gene in (1.3333,2.4203); no-leak integer (h, s, gain): [(2, 2, '8/5'), (2, 3, '9/5'), (2, 4, '32/17'), (2, 5, '25/13'), (3, 1, '3/2')]; family gain 130/81
+n=11: wrong for gain per gene in (1.2086,1.7508); no-leak integer (h, s, gain): [(2, 2, '8/5'), (3, 1, '3/2')]; family gain 170/121
+n=13: wrong for gain per gene in (1.1438,1.4764); no-leak integer (h, s, gain): []; family gain 218/169
+n=15: wrong for gain per gene in (1.1056,1.3333); no-leak integer (h, s, gain): []; family gain 274/225

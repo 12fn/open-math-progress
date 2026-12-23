@@ -1,0 +1,22 @@
+n=5, a(p)=2/(1+p^6): signs ++++++--++ roots to the right 4 max real part >= 0.6472782070926638
+   D1..D10 = ['10', '330', '21120', '1812096', '154632192', '14454485760', '-3566730365440', '-523269821209520', '30502945385685152', '7442718674107177088']
+n=5, h=3, a(p)=260/(1+p^3), s=4: also accepted; max real part >= 0.6345577216906058
+family n=5: alpha=149/75, delta=1/149, D_9>0, 4 roots to the right, max real part >= 0.63626
+family n=7: alpha=5/3, delta=1/5, D_13>0, 4 roots to the right, max real part >= 0.37876
+family n=9: alpha=373/243, delta=113/373, D_17>0, 4 roots to the right, max real part >= 0.24762
+family n=11: alpha=533/363, delta=193/533, D_21>0, 4 roots to the right, max real part >= 0.17324
+family n=13: alpha=725/507, delta=289/725, D_25>0, 4 roots to the right, max real part >= 0.12747
+family n=15: alpha=949/675, delta=401/949, D_29>0, 4 roots to the right, max real part >= 0.09748
+family n=17: alpha=1205/867, delta=529/1205, D_33>0, 4 roots to the right, max real part >= 0.07684
+family n=19: alpha=1493/1083, delta=673/1493, D_37>0, 4 roots to the right, max real part >= 0.06207
+rejected: wrong steady state -- not a steady state (mRNA)
+rejected: h=5 (gain 5/2, below the second threshold) -- D_{2n-1} is not positive
+rejected: h=2 (stable) -- the steady state is stable
+rejected: n=3 (conjecture true) -- D_{2n-1} is not positive
+rejected: n=7 with h=12 (between R_5 and infinity) -- D_{2n-1} is not positive
+rejected: even n -- parameter range
+formula and root count: 168 cases with n=3,5,7,9; 48 where the test is wrong, all where predicted
+n=3, K=(4/3)^3: D_5=0 exactly, signs on the two sides +0-
+n=9, K=(4/3)^9: D_17=0 exactly, signs on the two sides -0+
+n=15, K=(4/3)^15: D_29=0 exactly, signs on the two sides +0-
+ALL CHECKS PASSED

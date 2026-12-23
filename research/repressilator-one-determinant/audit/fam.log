@@ -1,0 +1,12 @@
+n5 h6 sign ++++++--++ unstable 4 on axis 0
+n5 h3 sign ++++++--++ unstable 4 on axis 0
+n7 h2, a=30/(1+p^2), s=3 sign ++++++++++--++ unstable 4 on axis 0
+fam 5 sign ++++++--++ unstable 4 on axis 0
+fam 7 sign ++++++++++--++ unstable 4 on axis 0
+fam 9 sign ++++++++++++-+--++ unstable 4 on axis 0
+fam 11 sign ++++++++++++++++-+--++ unstable 4 on axis 0
+fam 13 sign ++++++++++++++++++++-+--++ unstable 4 on axis 0
+fam 15 sign ++++++++++++++++++++++++----++ unstable 4 on axis 0
+fam 17 sign ++++++++++++++++++++++++++++----++ unstable 4 on axis 0
+fam 19 sign ++++++++++++++++++++++++++++++-+----++ unstable 4 on axis 0
+fam 21 sign ++++++++++++++++++++++++++++++++++-+----++ unstable 4 on axis 0
