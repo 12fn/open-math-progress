@@ -1,0 +1,2 @@
+avg-mean counterexample k: 3/4 TU/BU for x=1,m=1,n=2
+mean two-sided widths 0.588503651754566 0.5819832011367436 max gain 0.03667411208152771

@@ -1,0 +1,24 @@
+Part A: max over cells of P(K<=K0)-K0, exact; must be <= 0
+ n 1 largest excess inside (K<1): ~-4.167e-03 at theta 119/120 cell (0, 1) Delta -9/10
+ n 2 largest excess inside (K<1): ~-3.993e-04 at theta 119/120 cell (0, 2) Delta 9/10
+ n 3 largest excess inside (K<1): ~-2.872e-05 at theta 119/120 cell (0, 3) Delta 9/10
+ n 4 largest excess inside (K<1): ~-1.837e-06 at theta 119/120 cell (0, 4) Delta 9/10
+ n 5 largest excess inside (K<1): ~-1.102e-07 at theta 119/120 cell (0, 5) Delta 9/10
+ n 6 largest excess inside (K<1): ~-6.355e-09 at theta 119/120 cell (0, 6) Delta 9/10
+ n 7 largest excess inside (K<1): ~-3.564e-10 at theta 119/120 cell (0, 7) Delta 9/10
+ n 8 largest excess inside (K<1): ~-1.959e-11 at theta 119/120 cell (0, 8) Delta 9/10
+ n 9 largest excess inside (K<1): ~-1.061e-12 at theta 119/120 cell (0, 9) Delta 9/10
+ n 10 largest excess inside (K<1): ~-5.675e-14 at theta 119/120 cell (0, 10) Delta 9/10
+ n 11 largest excess inside (K<1): ~-3.008e-15 at theta 119/120 cell (0, 11) Delta 9/10
+ n 12 largest excess inside (K<1): ~-1.582e-16 at theta 119/120 cell (0, 12) Delta 9/10
+ n 13 largest excess inside (K<1): ~-8.268e-18 at theta 119/120 cell (0, 13) Delta 9/10
+ n 14 largest excess inside (K<1): ~-4.298e-19 at theta 119/120 cell (0, 14) Delta 9/10
+ n 15 largest excess inside (K<1): ~-2.224e-20 at theta 119/120 cell (0, 15) Delta 9/10
+ n 16 largest excess inside (K<1): ~-1.147e-21 at theta 119/120 cell (0, 16) Delta 9/10
+violations 0 comparisons 238128
+Part B: insertion lemma on random systems, all chains
+ chains 330 equalities 1278 strict 242
+Part C: negative controls, max excess with weaker p-values (should be > 0 somewhere)
+ n 2 no extra unit: excess ~0.5878 at Delta 1/5
+ n 4 no extra unit: excess ~0.3455 at Delta 1/5
+ n 6 no extra unit: excess ~0.2966 at Delta -1/2

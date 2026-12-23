@@ -1,0 +1,18 @@
+n 1 done
+n 2 done
+n 3 done
+n 4 done
+n 5 done
+n 6 done
+n 7 done
+n 8 done
+n 9 done
+n 10 done
+n 11 done
+n 12 done
+n 13 done
+n 14 done
+n 15 done
+n 16 done
+violations 0 Lemma1 equalities 10293 iid 12784 non-identical 4512 Lemma2 10293
+Lemma 4 identity (7) exact on 16074 steps; negative steps (unsorted a only): 2890

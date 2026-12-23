@@ -1,0 +1,6 @@
+20 pairs, 9 differ, 8 of them from no to yes. Estimate +0.35
+exact sign test: one-sided p = 0.0195, two-sided p = 0.0391
+Fay and Lumbard: 95% interval +0.0139 to +0.6158
+never switching: 95% interval +0.0156 to +0.6158
+Fay and Lumbard: truth +0.20 (30% yes before, 50% after): covered with probability 0.9865, above the interval 0.0129, below it 0.0006
+never switching: truth +0.20 (30% yes before, 50% after): covered with probability 0.9849, above the interval 0.0129, below it 0.0022
