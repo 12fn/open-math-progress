@@ -1,0 +1,6 @@
+alpha = 1/2, n = 2, x = (0,0,1): Gamma, Hoelder, Cesaro = 0.546918 0.577350 0.585786
+(I)-(IX): 16 values of alpha, rows n <= 14, differences up to order 23: true
+C(a, b) against C(c, d): 5 cases, exact: true
+Problem 4: hypotheses hold up to order 39 and the third difference of rho at 3 is -11/18350080
+row 8, x_k = max(k-4, 0): 16907/16384 > 33/32
+ALL TESTS PASSED

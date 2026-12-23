@@ -1,0 +1,6 @@
+cyclic sum, m = 3: (1/100, 1/2, 4) gives 1.17646, (1/10000, 1/2, 10) gives 1.01121; the conjecture asks for more than 1.5
+a = 1/10000, b = 1/2: a^b = 0.0100, a^a = 0.9991, b^b = 0.7071
+lower bound: 100000 random cases, none below
+cycle types up to m = 7 with cycles of length <= 4 for which the conjecture fails: (3,) (3, 1) (4,) (3, 1, 1) (4, 1) (3, 2) (4, 1, 1) (3, 2, 1) (4, 2) (3, 3) (4, 1, 1, 1) (3, 2, 1, 1) (4, 2, 1) (3, 3, 1) (3, 2, 2) (4, 3)
+with a cycle longer than 2 for which it holds: (3, 1, 1, 1) (3, 1, 1, 1, 1)
+ALL TESTS PASSED
