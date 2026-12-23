@@ -1,0 +1,9 @@
+example [12; 7,6,6,4,4,4,3,2]: the weights 3 and 2 can be exchanged
+with the weights 7,6,6,4,4,4,2,2 a losing group has 11 and a winning group has 11
+representations with total at most 36: [7, 6, 6, 4, 4, 4, 3, 2] and [7, 6, 6, 4, 4, 4, 2, 3]
+quota 12: 54 games of the list tested, 3 and 2 can be exchanged, 10 can be written for 11
+quota 2: 1 rows, 5 cases, no case is missing, every row is right
+quota 3: 2 rows, 45 cases, no case is missing, every row is right
+quota 4: 6 rows, 336 cases, no case is missing, every row is right
+quota 5: 9 rows, 2389 cases, no case is missing, every row is right
+ALL TESTS PASSED

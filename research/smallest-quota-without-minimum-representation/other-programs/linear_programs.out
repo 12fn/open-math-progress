@@ -1,0 +1,55 @@
+q=2 part 0/1 vectors=3 locally_minimal=1 LPs=1 reduced=0 candidates=0 time=0.0
+q=3 part 0/1 vectors=12 locally_minimal=6 LPs=11 reduced=1 candidates=0 time=0.0
+q=4 part 0/1 vectors=45 locally_minimal=26 LPs=65 reduced=4 candidates=0 time=0.0
+q=5 part 0/1 vectors=216 locally_minimal=157 LPs=503 reduced=26 candidates=0 time=0.0
+q=6 part 0/1 vectors=756 locally_minimal=581 LPs=2248 reduced=75 candidates=0 time=0.0
+q=7 part 0/1 vectors=4320 locally_minimal=3660 LPs=16799 reduced=325 candidates=0 time=0.1
+q=8 part 0/1 vectors=14580 locally_minimal=12631 LPs=66350 reduced=859 candidates=0 time=0.4
+q=9 part 0/1 vectors=77760 locally_minimal=69751 LPs=418856 reduced=3061 candidates=0 time=3.7
+q=10 part 0/1 vectors=320760 locally_minimal=291919 LPs=1959936 reduced=7625 candidates=0 time=25.5
+q=11 part 0/1 vectors=1632960 locally_minimal=1508109 LPs=11275401 reduced=24910 candidates=0 time=221.1
+CAND q=12 n=8 [2 3 4 4 4 6 6 7 ] w=3 LP=2/1
+CAND q=12 n=9 [2 3 4 4 4 6 6 7 7 ] w=3 LP=2/1
+CAND q=12 n=9 [2 3 4 4 4 6 6 7 8 ] w=3 LP=2/1
+CAND q=12 n=10 [2 3 4 4 4 6 6 7 7 8 ] w=3 LP=2/1
+CAND q=12 n=10 [2 3 4 4 4 6 6 7 8 8 ] w=3 LP=2/1
+CAND q=12 n=11 [2 3 4 4 4 6 6 7 7 8 8 ] w=3 LP=2/1
+q=12 part 0/27 vectors=196560 locally_minimal=191990 LPs=1177217 reduced=3159 candidates=6 time=19.5
+q=12 part 1/27 vectors=196560 locally_minimal=180567 LPs=1294323 reduced=2743 candidates=0 time=26.0
+q=12 part 2/27 vectors=196560 locally_minimal=180609 LPs=1294465 reduced=2785 candidates=0 time=28.1
+CAND q=12 n=9 [2 3 4 4 4 6 6 7 10 ] w=3 LP=2/1
+CAND q=12 n=10 [2 3 4 4 4 6 6 7 7 10 ] w=3 LP=2/1
+CAND q=12 n=10 [2 3 4 4 4 6 6 7 8 10 ] w=3 LP=2/1
+CAND q=12 n=11 [2 3 4 4 4 6 6 7 7 8 10 ] w=3 LP=2/1
+CAND q=12 n=11 [2 3 4 4 4 6 6 7 8 8 10 ] w=3 LP=2/1
+CAND q=12 n=12 [2 3 4 4 4 6 6 7 7 8 8 10 ] w=3 LP=2/1
+q=12 part 3/27 vectors=196560 locally_minimal=189813 LPs=1354423 reduced=2648 candidates=6 time=27.6
+q=12 part 4/27 vectors=196560 locally_minimal=178850 LPs=1461728 reduced=2107 candidates=0 time=34.5
+q=12 part 5/27 vectors=196560 locally_minimal=178850 LPs=1461728 reduced=2107 candidates=0 time=38.8
+CAND q=12 n=10 [2 3 4 4 4 6 6 7 10 10 ] w=3 LP=2/1
+CAND q=12 n=11 [2 3 4 4 4 6 6 7 7 10 10 ] w=3 LP=2/1
+CAND q=12 n=11 [2 3 4 4 4 6 6 7 8 10 10 ] w=3 LP=2/1
+CAND q=12 n=12 [2 3 4 4 4 6 6 7 7 8 10 10 ] w=3 LP=2/1
+CAND q=12 n=12 [2 3 4 4 4 6 6 7 8 8 10 10 ] w=3 LP=2/1
+CAND q=12 n=13 [2 3 4 4 4 6 6 7 7 8 8 10 10 ] w=3 LP=2/1
+q=12 part 6/27 vectors=196560 locally_minimal=189853 LPs=1354545 reduced=2688 candidates=6 time=30.6
+q=12 part 7/27 vectors=196560 locally_minimal=178850 LPs=1461728 reduced=2107 candidates=0 time=35.7
+q=12 part 8/27 vectors=196560 locally_minimal=178850 LPs=1461728 reduced=2107 candidates=0 time=41.2
+q=12 part 9/27 vectors=196560 locally_minimal=190858 LPs=1361397 reduced=2663 candidates=0 time=27.8
+q=12 part 10/27 vectors=196560 locally_minimal=180150 LPs=1471805 reduced=2106 candidates=0 time=34.7
+q=12 part 11/27 vectors=196560 locally_minimal=180162 LPs=1471862 reduced=2118 candidates=0 time=38.6
+q=12 part 12/27 vectors=196560 locally_minimal=188503 LPs=1534611 reduced=1937 candidates=0 time=39.2
+q=12 part 13/27 vectors=196560 locally_minimal=178556 LPs=1638242 reduced=1573 candidates=0 time=46.2
+q=12 part 14/27 vectors=196560 locally_minimal=178556 LPs=1638242 reduced=1573 candidates=0 time=55.1
+q=12 part 15/27 vectors=196560 locally_minimal=188503 LPs=1534611 reduced=1937 candidates=0 time=44.2
+q=12 part 16/27 vectors=196560 locally_minimal=178556 LPs=1638242 reduced=1573 candidates=0 time=47.1
+q=12 part 17/27 vectors=196560 locally_minimal=178556 LPs=1638242 reduced=1573 candidates=0 time=57.3
+q=12 part 18/27 vectors=196560 locally_minimal=190910 LPs=1361560 reduced=2715 candidates=0 time=31.5
+q=12 part 19/27 vectors=196560 locally_minimal=180150 LPs=1471805 reduced=2106 candidates=0 time=36.2
+q=12 part 20/27 vectors=196560 locally_minimal=180162 LPs=1471862 reduced=2118 candidates=0 time=42.0
+q=12 part 21/27 vectors=196560 locally_minimal=188510 LPs=1534642 reduced=1944 candidates=0 time=42.3
+q=12 part 22/27 vectors=196560 locally_minimal=178556 LPs=1638242 reduced=1573 candidates=0 time=48.4
+q=12 part 23/27 vectors=196560 locally_minimal=178556 LPs=1638242 reduced=1573 candidates=0 time=55.7
+q=12 part 24/27 vectors=196560 locally_minimal=188510 LPs=1534642 reduced=1944 candidates=0 time=46.1
+q=12 part 25/27 vectors=196560 locally_minimal=178556 LPs=1638242 reduced=1573 candidates=0 time=49.4
+q=12 part 26/27 vectors=196560 locally_minimal=178556 LPs=1638242 reduced=1573 candidates=0 time=58.0

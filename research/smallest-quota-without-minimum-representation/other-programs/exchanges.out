@@ -1,0 +1,11 @@
+q=2 extra=0 nmax=99 games_vectors=1 tight=1 propagated=0 differences=0 triples=0 rest=0 time=0.0
+q=3 extra=0 nmax=99 games_vectors=8 tight=5 propagated=3 differences=0 triples=0 rest=0 time=0.0
+q=4 extra=0 nmax=99 games_vectors=38 tight=22 propagated=16 differences=0 triples=0 rest=0 time=0.0
+q=5 extra=0 nmax=99 games_vectors=204 tight=131 propagated=73 differences=0 triples=0 rest=0 time=0.0
+q=6 extra=0 nmax=99 games_vectors=737 tight=503 propagated=225 differences=9 triples=0 rest=0 time=0.0
+q=7 extra=0 nmax=99 games_vectors=4290 tight=3263 propagated=859 differences=168 triples=0 rest=0 time=0.0
+q=8 extra=0 nmax=99 games_vectors=14535 tight=11592 propagated=2358 differences=585 triples=0 rest=0 time=0.0
+q=9 extra=0 nmax=99 games_vectors=77693 tight=65151 propagated=8054 differences=4380 triples=108 rest=0 time=0.1
+q=10 extra=0 nmax=99 games_vectors=320663 tight=277859 propagated=20841 differences=21648 triples=153 rest=162 time=0.6
+q=11 extra=0 nmax=99 games_vectors=1632821 tight=1447226 propagated=65415 differences=117912 triples=2268 rest=0 time=4.7
+q=12 extra=0 nmax=99 games_vectors=5306925 tight=4770581 propagated=151756 differences=378315 triples=5247 rest=1026 time=20.9
