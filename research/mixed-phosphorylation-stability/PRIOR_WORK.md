@@ -14,7 +14,7 @@ The network and its first oscillations are from Thapanar Suwanmajo and J. Krishn
 
 ## Earlier public proof for Conjecture 6.2
 
-The GitHub user **ArtificialZeng** has a folder on this model in the public repository [AI-Biology-Lab](https://github.com/ArtificialZeng/AI-Biology-Lab/tree/main/projects/mixed-phosphorylation). Its commits are dated 25 and 26 October 2026, and it describes itself as AI-assisted and without external human review. At the Table 1 rates with $`P=8`$ and $`S=40`$, the totals of the source's Figure 5(C), it states the following.
+**Shawn Zeng (Zijian Zeng)**, GitHub user ArtificialZeng, has a folder on this model in the public repository [AI-Biology-Lab](https://github.com/ArtificialZeng/AI-Biology-Lab/tree/main/projects/mixed-phosphorylation). Its commits are dated 25 and 26 October 2026, and it describes itself as AI-assisted and without external human review. At the Table 1 rates with $`P=8`$ and $`S=40`$, the totals of the source's Figure 5(C), it states the following.
 
 * For every $`K\ge 4660166/209569`$, about 22.2, the steady state has exactly two unstable and four stable directions. This proves Conjecture 6.2(1).
 * For every sufficiently large $`K`$ there is an attracting periodic orbit near that of a limit system. The proof uses rigorous interval integration and gives no explicit bound for "sufficiently large".
