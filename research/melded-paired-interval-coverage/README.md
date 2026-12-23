@@ -1,6 +1,6 @@
 # Does this interval for before-and-after answers cover the truth as often as it says?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Claude) wrote the proofs. One fresh AI referee (also Claude) read every step, wrote separate programs and found no mathematical error. The referee's six corrections, all about wording and disclosure, are applied, but the referee has not read the corrected text or this page. A separate AI audit looked for prior work. The checks have not been rerun on our second machine yet. **One file has a different history:** [pairs that are not alike](pairs-not-alike.md) was written by the referee and checked by further AI sessions. Nothing here is in Lean by us.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Claude) wrote the proofs. One fresh AI referee (also Claude) read every step, wrote separate programs and found no mathematical error. The referee's six corrections, all about wording and disclosure, are applied, but the referee has not read the corrected text or this page. A separate AI audit looked for prior work. **Re-checked on our other machine by a separate AI session** (also Claude): it derived every step again by hand, tested the result with its own programs, and ran all checks. It found no wrong proof step. It showed that our warning about the average of unlike pairs was too weak, and asked for clearer limits; both are corrected. It did not compare the quotations with the papers. **One file has a different history:** [pairs that are not alike](pairs-not-alike.md) was written by the first referee, extended by the second, and checked by further AI sessions. Nothing here is in Lean by us.
 
 The same people answer yes or no twice: before and after something, or by two methods on one sample. We want a range for the change in the share of yes. An *exact* 95 percent interval must contain the truth at least 95 percent of the time, whatever the truth is. Michael P. Fay and Keith Lumbard (2021) proposed such an interval that agrees with the usual exact test. They checked it numerically for up to 100 pairs and wrote that the guarantee is "not yet proven". **The guarantee holds, for every number of pairs and every level.**
 
@@ -35,7 +35,7 @@ The numbers come from [example.py](checks/example.py), in floating point.
 B\sim\mathrm{Beta}(x+1,m-x),\qquad T\sim\mathrm{Beta}(m+1,n-m),
 ```
 
-except that $`T\sim\mathrm{Beta}(m,n-m+1)`$ is used when the one-sided sign test rejects at level $`\alpha`$. We call this exception *the switch*. The lower limit $`L`$ is the mirror image. The two-sided interval puts $`\alpha/2`$ on each side.
+except that $`T\sim\mathrm{Beta}(m,n-m+1)`$ is used when the one-sided sign test rejects $`\beta\ge\frac12`$ at level $`\alpha`$, that is, when $`P(\mathrm{Bin}(m,\frac12)\le x)\le\alpha`$. Here $`\mathrm{Beta}(c,0)`$ means the constant 1. We call this exception *the switch*. The lower limit $`L`$ is the mirror image. The two-sided interval puts $`\alpha/2`$ on each side.
 
 **Theorem 1 (the guarantee).** For every $`n\ge1`$, every $`0<\alpha<1`$ and all $`\theta,\beta\in[0,1]`$,
 
@@ -49,7 +49,7 @@ So the two-sided interval at level $`\alpha`$ covers $`\Delta`$ with probability
 
 *This second interval is not new.* It is Gaffke's interval (2005) for the values $`-1`$, 0 and 1. Louis Abraham ([arXiv:2611.29512](https://arxiv.org/abs/2611.29512)) gives it for any known finite set of values, with software. What we add is the comparison with the interval of Fay and Lumbard and with the sign test.
 
-Gaffke's interval is not the shortest valid one. Ming, Ramdas, Shen, Wang and Waudby-Smith ([arXiv:2607.18661](https://arxiv.org/abs/2607.18661)) prove that it can be improved for bounded data in general. Their explicit improvements leave our three-valued limits unchanged at the usual levels, but an example of theirs shows that the interval used here can be shortened for some outcomes if all pairs follow the same law. The shorter limits may no longer agree with the sign test.
+Gaffke's interval is not the shortest valid one. Ming, Ramdas, Shen, Wang and Waudby-Smith ([arXiv:2607.18661](https://arxiv.org/abs/2607.18661)) prove that it can be improved for bounded data in general. Their explicit improvements leave our three-valued limits unchanged at the usual levels ([why](PRIOR_WORK.md#gaffkes-statistic)), but an example of theirs shows that the interval used here can be shortened for some outcomes if all pairs follow the same law. A small case shows the room: with two pairs, one change against and none in favour, the upper limit at $`\alpha=0.025`$ is 0.776, but for $`\Delta`$ just above it the error is at most 0.0167. The shorter limits may no longer agree with the sign test.
 
 **Proposition 3 (the one-sided level is sharp).** For every $`n`$ and $`\alpha`$, the largest possible value of $`P(\Delta>U)`$, as a supremum over $`\theta`$ and $`\beta`$, is exactly $`\alpha`$. The same holds without the switch. *Sharp* means that for some parameters the error comes as close to $`\alpha`$ as you like. It does not mean that the interval cannot be shortened. Abraham saw this numerically: "some one-sided coverages are equal to $`1-\alpha/2`$, so the bound cannot be improved in general".
 
@@ -59,7 +59,7 @@ Gaffke's interval is not the shortest valid one. Ming, Ramdas, Shen, Wang and Wa
 P(U<\min_iD_i)\le\alpha,\qquad P(L>\max_iD_i)\le\alpha .
 ```
 
-This is an immediate corollary of the theorem of Vlassis and Thomas in the generality in which they state it. It came from the referee and is in [its own file](pairs-not-alike.md), with an example showing that the *average* of the $`D_i`$ is not always covered at very high $`\alpha`$.
+This is an immediate corollary of the theorem of Vlassis and Thomas in the generality in which they state it. It came from the referee and is in [its own file](pairs-not-alike.md), with an example showing that the one-sided guarantee fails for the *average* of the $`D_i`$, at every level and for every $`n\ge2`$. The excess in that example is small at usual levels (0.0251 instead of 0.025).
 
 ## Why it works
 
@@ -84,6 +84,8 @@ We found no earlier proof of the proposition and no earlier text linking it to G
 * The result is about the exact limits as defined in the paper. It does not cover the rounding in the R package exact2x2, which finds them numerically.
 * It is not a recommendation of this interval over others. Fay and Lumbard report that Wang's interval (2012) is narrower than theirs in every case at $`n=26`$.
 * The pairs must be independent.
+* The guarantee is an average over all samples. It does not hold given the number of pairs that change. In the example above the interval covers with probability 0.987 overall, but only 0.83 among samples in which exactly one pair changes (these are 0.7 percent of all samples).
+* It is about the exact interval as published, not about mid-p versions.
 * It is no advice about patients, trials or treatments.
 
 ## Running the checks
@@ -96,7 +98,7 @@ From this folder, run `bash verify.sh`. Plain Python 3 is enough for the first f
 | `python3 checks/example.py` | The example above, from the paper's definition. Output in [example.txt](checks/example.txt). |
 | `python3 checks/not_alike.py` | Pairs that are not alike, in exact fractions, up to 12 pairs. |
 | `python3 checks/not_alike.py --altered` | The same statement with a wrong beta law. It must be rejected, and is. |
-| `python3 checks/verify_definition.py 1 2 3 6 12 26` | Theorems 1 and 2 from the paper's definition, without the link, at ten levels. Needs numpy and scipy. Output in [results-definition.txt](checks/results-definition.txt). |
+| `python3 checks/verify_definition.py 1 2 3 6 12 26` | From the paper's definition, without the link, at ten levels: the guarantee for both upper limits, and that the one without the switch is never the larger. The lower limits and the agreement with the sign test are not tested here. Needs numpy and scipy. `verify.sh` runs it but does not compare the output with the stored file. Output in [results-definition.txt](checks/results-definition.txt). |
 | `ref_definition.py`, `ref_gaffke.py`, `ref_width_n26.py` in `audit-opus/` | The referee's own programs, written without the author's. They need mpmath. Outputs are in the `results-` files next to them. |
 
-`example.py` and `not_alike.py` were written by the AI agent that built this page. The referee has not read them.
+`example.py` and `not_alike.py` were written by the AI agent that built this page. The first referee has not read them.

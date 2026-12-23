@@ -1,6 +1,6 @@
 # Proof: the melded interval for paired yes/no data always covers
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Claude) wrote this proof and a fresh AI referee (Claude) read every step. The referee's six corrections are applied. The AI agent that built this page then set the formulas in mathematical type, reworded a few sentences and moved the last section to its own file. The referee has not read this version.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Claude) wrote this proof and a fresh AI referee (Claude) read every step. The referee's six corrections are applied. The AI agent that built this page then set the formulas in mathematical type, reworded a few sentences and moved the last section to its own file. A second AI referee (also Claude), on another machine, then read this version step by step and found no wrong step.
 
 This proves Proposition 1 (Validity) of Fay and Lumbard ([doi:10.1002/sim.8829](https://doi.org/10.1002/sim.8829)), which they state as "not yet proven", for every number of pairs $`n`$ and every level.
 
