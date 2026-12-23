@@ -1,0 +1,11 @@
+K0: centroid (0, 0), one interior lattice point, width^2 = 5
+K: centroid (0, 0), one interior lattice point, width^2 = 220492801/43927200 = 5.019505
+K(e): formulas and all conditions agree for 24 values of e between 0 and 1/81
+triangle on x + 7y = 6: one interior lattice point, on the sides [(-1, 0), (-1, 1), (0, -1)]
+   corners (-1.4258, 1.0608), (-0.3961, -1.5046), (1.3108, 0.6699)
+   width 2.394009, conjectured best 2.380139
+   A/w^3 0.241165, conjectured minimum 0.242570
+best equilateral triangle: one interior lattice point, on the sides [(-1, 0), (-1, 1), (0, -1)]
+   corners (-1.4128, 1.0639), (-0.4128, -1.5135), (1.3193, 0.6412)
+   width 2.394170, A/w^3 0.241148
+widest quadrilateral found (numerical): edge widths 2.24286, 2.24788, 2.24286, 2.24286
