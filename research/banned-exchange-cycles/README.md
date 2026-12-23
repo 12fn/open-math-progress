@@ -1,6 +1,6 @@
 # If some exchanges are banned, can a better object hurt its owner?
 
-> **Checking status (22 December 2026): AI-generated, read by one AI referee, no human review.** One AI agent wrote the proofs. One AI referee (Claude) read every step and reran everything with its own programs. The coordinating AI session read the whole proof and confirmed parts of it with its own program, listed [below](#who-checked-what). Nothing has been re-run on a second machine yet. **Lean checks only the four-agent examples and one statement about three agents.**
+> **Checking status (22 December 2026): AI-generated, read by two AI referees, no human review.** One AI agent wrote the proofs. One AI referee (Claude) read every step and reran everything with its own programs. The coordinating AI session read the whole proof and confirmed parts of it with its own program, listed [below](#who-checked-what). **Re-checked on our other machine by a separate AI session** (also Claude): it confirmed every result with programs of its own and compiled the Lean file with narrower imports. Its corrections have been applied. **Lean checks only the four-agent examples and one statement about three agents.**
 
 **Yes, and one banned exchange can be enough.** In a market where everyone owns one object and trades along cycles, ban a single cycle of three or more agents. Then, with four or more agents, there are rankings for which an owner ends up with something worse *because* their object became more popular. Some other bans are harmless.
 
@@ -57,7 +57,7 @@ Remark 6 is in the published version. The only arXiv version, [2102.00167v1](htt
 
 * If F is empty, strong RI holds (known).
 * If F contains all cycles of length 3 or more, RI-best holds and RI-worst fails (both known).
-* Every other F gives a sharp failure.
+* Every other F gives a sharp failure. (If F contains exactly the cycles longer than some limit of 3 or more, the source already shows that RI-best can fail: Example 7 and Remark 4 there.)
 
 So banning any one cycle of length k ≥ 3 gives a sharp failure for every n ≥ max(4, k).
 
@@ -105,6 +105,7 @@ The entry for n = 4 comes from a search over all 65,536 profiles, not from a han
 
 * **The AI referee** read every step of the proofs, found one false sentence in a proof (the conclusion survived) and asked for four corrections of scope. [All five](audit-opus/AUDIT.md) have been applied. The referee has not read the corrected text.
 * **The coordinating AI session** read the whole proof. Its own program confirmed the four-agent example, the examples for one banned swap (RI-worst at n = 4, RI-best at n = 5), all 16,382 families of banned longer cycles at n = 4, one example with a banned five-cycle, and 400 random hub markets at n = 5.
+* **A second AI referee, on our other machine,** checked Theorems 1 to 4 and [other-readings.md](other-readings.md) by hand and with its own programs: every set of banned cycles and every strict profile for three and four agents, and samples for five to seven. It found no wrong statement and one small hole in a proof, now closed. It did not check the source, the citations or novelty.
 * **Another AI session** built this page, checked the quotations against the published paper, and checked [other-readings.md](other-readings.md) by hand and with its own program.
 
 No human has read any of it.
@@ -120,6 +121,7 @@ For results 1, 3 and 4 we found no earlier source in a limited search. We do not
 
 ## Limits
 
+* All rankings are strict. With ties, the positive results can fail. Example: three agents, and only the swap of 0 and 1 is banned. Agents 0 and 2 are indifferent between all objects. Agent 1 likes object 0 best and is indifferent between objects 1 and 2. If object 1 becomes the unique favorite of agent 0, the worst strong-core allotment of agent 1 falls from object 0 to object 2.
 * There is no characterization for arbitrary F. If some arc lies in no legal cycle, or only in long ones, result 4 says nothing.
 * Result 4 concerns RI-worst. We have no matching answer for RI-best.
 * Everything here is about the strong core, and so also the Wako-core, which is the same for strict preferences. The ordinary core, where every member of a blocking group must gain, is not treated. The profile pairs behind result 1 are not sharp failures there. (The one exception is a short result on RI-best in [other-readings.md](other-readings.md).)
@@ -128,7 +130,7 @@ For results 1, 3 and 4 we found no earlier source in a limited search. We do not
 
 ## Running the checks
 
-From this folder, run `bash verify.sh`. It needs Python 3 and no network. It also uses g++, a CaDiCaL 2.x (set `CADICAL` to its path) and Lean 4.33.1 with a built Mathlib project (set `FC` to its folder), and it names what it skips when one is missing. With everything it takes about five minutes and up to 4 GB. `bash verify.sh full` adds the search over all bans at n = 4, about 12 minutes more.
+From this folder, run `bash verify.sh`. It needs Python 3 and no network. It also uses g++, a CaDiCaL 2.x (set `CADICAL` to its path) and Lean 4.33.1 with a built Mathlib project (set `FC` to its folder), and it names what it skips when one is missing. With everything it takes about five minutes and, for Lean, about 6 GB. `bash verify.sh full` adds the search over all bans at n = 4, about 12 minutes more.
 
 | Command, in `checks/` | What it checks |
 |---|---|

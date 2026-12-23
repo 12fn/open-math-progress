@@ -10,7 +10,7 @@ Everything here is **unproven** beyond the stated ranges. "Legal" cycles are the
 
 **Where the attempts broke.**
 
-1. *Short rules.* Rule X (two cycles meeting in two agents), its extension to more common segments in opposite cyclic order, and rule M (even rings) are enough for n = 4 and 5. At n = 6 the family {05241, 13524, 015342, 021453, 023154, 032514, 043125} obeys all of them. So another rule is needed.
+1. *Short rules.* Rule X (two cycles meeting in two agents), its extension to more common segments in opposite cyclic order, and rule M (even rings) are enough for n = 4 and 5. At n = 6 the family whose legal cycles are exactly {05241, 13524, 015342, 021453, 023154, 032514, 043125} obeys all of them. So another rule is needed.
 2. *Smallest union.* To show that some swap is legal, one can take two cycles with the smallest union. This ends in a configuration like a hub, and not in a contradiction.
 3. *Deleting an agent.* Induction needs an agent whose deletion leaves every arc usable. We could not prove that one exists.
 4. *Local hubs.* Let the swap (bc) be banned, and let D contain b→c and E contain c→b, both legal. We hoped that the legal cycles inside D ∪ E share an agent. This is false: the ring D = 0123, E = 0321 with the legal swaps (03), (12), (23) is an exception. (Found with search code that is not published here.) So arcs outside D ∪ E must be used.
@@ -32,5 +32,5 @@ For n ≥ 4 we can only prove that bans of at most n − 2 cycles fail (corollar
 
 ## Observations with no conjecture attached
 
-* At n = 4 strong RI is equivalent to "no profile has two core allocations" (all 44,832 classes, `exhaust_all.cpp`). At n = 5 the second does not imply the first (last entry of `checks/certificates.json`). At n = 6 the converse fails too, by a search and a hand argument that are not published here. So no general equivalence should be conjectured.
+* At n = 4 strong RI is equivalent to "no profile has two core allocations" (all 44,832 classes, `exhaust_all.cpp`). At n = 5 the second does not imply the first (last entry of `checks/certificates.json`; `check_certs.py` tests only that RI fails there. That no profile has two core allocations was counted separately by a second referee: only 3,125 profiles matter, 3,121 have one core allocation and 4 have none). At n = 6 the converse fails too, by a search and a hand argument that are not published here. So no general equivalence should be conjectured.
 * No pattern is claimed for RI-best when several swaps are banned.

@@ -1,6 +1,6 @@
 # Proofs
 
-> *Written by an AI agent, read step by step by one AI referee, whose correction in Section 4 has been applied, and read once more by the coordinating AI session. No human has read it. Results have the same numbers as in [README.md](README.md), where the parts are called "results". Theorem 2 is known in substance, see the note there.*
+> *Written by an AI agent, read step by step by one AI referee, whose correction in Section 4 has been applied, read once more by the coordinating AI session, and checked step by step by a second AI referee, who found a small hole in the proof of part 1 of Theorem 3 (now closed). No human has read it. Results have the same numbers as in [README.md](README.md), where the parts are called "results". Theorem 2 is known in substance, see the note there.*
 
 ## 0. Setting
 
@@ -22,7 +22,7 @@ When both cores are nonempty, write best and worst for agent i's best and worst 
   This breaks RI-best and RI-worst together.
 
 Notation: 0321 is the cycle 0→3→2→1→0, and (03)(12) is the allocation made of two swaps.
-A cycle with an arc is acceptable if all its arcs are.
+An arc a→b is acceptable if b is on the list of a, and a cycle is acceptable if all its arcs are.
 
 **Padding.** Adding agents who accept nothing, and whose objects nobody accepts, changes no core and no comparison. So a failure on a
 subset of the agents gives a failure on N with the same F.
@@ -209,7 +209,7 @@ The same holds for C_b, C₂ and b. Finally, z cannot give a object b and b obje
  * *α ∈ S_b, β ∈ S_a.* If z does not give a object b, it contains C₁. If it does, it does not give b object a, so it contains C₂.
 
 Conversely, let z contain the listed cycles, and let E be a legal cycle that touches one of them and weakly blocks z. Every agent of the listed cycles other than a and b already has its first choice in S. So does b in C₁ and a in C₂. Hence E follows the listed cycle, and is equal to it and blocks nothing, unless it contains a→b or b→a.
-Suppose it contains a→b; the other case is the same with a and b exchanged. This is an improvement for a, so z contains C_a or C₁. If z contains C₁, then b keeps its first choice a and E is the banned swap. If z contains C_a and C_b, then b must get β or a. Object a would again give the banned swap, and after b→β the cycle runs along C_b back to b without visiting a. Both are impossible.
+Suppose it contains a→b; the other case is the same with a and b exchanged. If z contains C₂, then a already has object b, and b must get β or a. Object a would give the banned swap, and after b→β the cycle E follows C₂, so it is equal to C₂ and blocks nothing. Otherwise a→b is an improvement for a, so z contains C_a or C₁. If z contains C₁, then b keeps its first choice a and E is the banned swap. If z contains C_a and C_b, then b must get β or a. Object a would again give the banned swap, and after b→β the cycle runs along C_b back to b without visiting a. Both are impossible.
 So the listed cycles are never touched by a blocking cycle. Remove them. Both a and b are then gone, so the rest is an unrestricted market with exactly one core allocation. The core has one element in the first two cases and exactly two in the third. ∎
 
 *Proof of 2.* With n = 3 the legal cycles are exactly those through the third agent. This is the hub family, and Theorem 2 applies.
