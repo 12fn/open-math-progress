@@ -1,6 +1,6 @@
 # Proofs: extra leaks in linear compartmental models
 
-> Written by an AI agent (Anthropic Claude) and read by one fresh AI referee (also Claude). The referee's required corrections are applied. The referee has not read the corrected text. No human review. Only part 2 of Theorem A is in Lean, see [lean/faithfulness.md](lean/faithfulness.md). See [README.md](README.md) for a plain account and [audit-opus/AUDIT.md](audit-opus/AUDIT.md) for the report.
+> Written by an AI agent (Anthropic Claude) and read by two fresh AI referees (also Claude), the second on another machine. Their required corrections are applied. The second referee read the text with the first one's corrections in it. Lemma 3 was written by the second referee and checked by one more AI session. No human review. Only part 2 of Theorem A is in Lean, see [lean/faithfulness.md](lean/faithfulness.md). See [README.md](README.md) for a plain account and [audit-opus/AUDIT.md](audit-opus/AUDIT.md) for the report.
 
 Source of the conjecture: Bortner and Meshkat, Bull. Math. Biol. 2022, [doi:10.1007/s11538-022-01007-5](https://doi.org/10.1007/s11538-022-01007-5), [arXiv:2010.07203](https://arxiv.org/abs/2010.07203). Numbers refer to the journal version. In arXiv version 2 the results cited here as Theorem 2.9, Definition 2.11 and Propositions 2.13 and 2.17 are numbered 2.8, 2.10, 2.11 and 2.15. Sections 3 to 10 are numbered alike.
 
@@ -92,11 +92,17 @@ If T ⊆ L and every vertex can reach L, then (H) holds: X avoids T, and some ed
 
 *D gives (H).* Suppose (H) fails and let X be a minimal nonempty subset of V \ L with |N[X]| ≤ |X|. Nonempty proper subsets X' have |N[X']| > |X'|. Dropping one element of X gives |N[X]| ≥ |X| (for |X| = 1, because N[X] is nonempty). So |N[X]| = |X|, Hall's condition holds inside X, and the square matrix Q[N[X], X] is generically invertible. All other entries in the columns X are zero, so dQ = 0 forces d = 0 on the nonempty set N[X]. So no d has all entries nonzero. ∎
 
+**Lemma 3.** Suppose every vertex has a path to T. Then (H) holds if and only if there are |T| directed paths, each from a vertex of T to a vertex of L, no two of which share a vertex (a path may be a single vertex of T ∩ L).
+
+*Proof.* Let X ⊆ V \ L be nonempty and let N(X) be X together with the heads of edges from X, without contraction. If N(X) meets T, then |N[X]| = |N(X) \ T| + 1, so |N[X]| ≥ |X| + 1 means |N(X) \ T| ≥ |X|. If N(X) does not meet T, then a path from X to T leaves X, so |N[X]| = |N(X) \ T| ≥ |X| + 1, and both inequalities hold. So (H) says exactly that |N(X) \ T| ≥ |X| for all X. By Hall's theorem this means that there is an injective map f from V \ L to V \ T with f(v) = v or v → f(v) an edge. Given f, start at each t ∈ T and apply f until L is reached. Since f is injective and T is not in its image, these walks never repeat a vertex and never meet, so they are the required paths. Given the paths, cut each at its first vertex in L. Every vertex of T is the start of one of them. Let f(v) be the next vertex on the path of v, and f(v) = v for vertices of V \ L on no path. ∎
+
 *Proof of Theorem B.* *Part 1.* By Lemma 2 a generic A ∈ S is carried into Λ_L without changing c.
 
 *Part 2.* Consider points of S with all edge weights nonzero. If D fixes such a point, then d_i = d_j along each edge, and since each vertex has a path to T, D = I. So torus orbits there have dimension |V \ T|, and c is constant on them. This gives dim c(S) ≤ |E| + n − |V \ T| = |E| + |T|. If (H) holds, use Part 1. Conversely let dim c(Λ_L) = |E| + |T|. Work over C, and let Z be the closure of the union of the torus orbits of Λ_L. It is irreducible, its image under c has dimension |E| + |T|, and the generic fibres of c on Z contain orbits of dimension |V \ T|. So dim Z ≥ |E| + n = dim S, that is Z = S. So a generic A ∈ S is torus-equivalent to a point of Λ_L, and (H) follows from Lemma 2.
 
 *Part 3.* Identifiable means dim c(Λ_L) = |E| + |L| = |E| + |T| (Proposition 2.13). As dim c(Λ_L) ≤ dim c(S) ≤ |E| + |T|, this forces dim c(S) = |E| + |T|. Now use Part 2. ∎
+
+In Part 2 the hypothesis that every vertex has a path to T cannot be dropped. Take two compartments without edges and In = Out = L = {1}. The full model has dimension 1 = |E| + |T| and the dimension is kept, but (H) fails for X = {2}.
 
 When dim c(S) < |E| + |T|, condition (H) is sufficient but not necessary. A smallest example with one output that every compartment can reach has edges 1→2 and 2→1, Out = {1}, In = {2}, L = {1}: both dimensions are 3, and (H) fails for X = {2}.
 
@@ -137,6 +143,7 @@ None of the proofs depends on these runs.
 | Theorems A and B by ranks, without using the rescaling: all models with up to 4 compartments and output 1, up to relabelling, every leak set | `checks/check_ranks.py` | n = 4: 32,864 tests of A, 56,522 of B1, 38,400 of the equivalence B2 (criterion false in 27,937), no failure |
 | Same, random models with 5 and 6 compartments, one or two outputs | `checks/check_ranks.py` | 61,281 tests of A, no failure |
 | Theorem C, exact arithmetic: rescaled entries are identifiable exactly when the dimension is maximal; path/cycle rank | `checks/check_scaling.py` | all models with 2 and 3 compartments that meet the hypothesis (one output, or strongly connected with one input), a 12% sample with 4, no failure |
+| Lemma 3: (H) against vertex-disjoint paths, exact | `checks/check_linkages.py` | 66,661 cases, among them all 44,195 choices with \|L\| = \|T\| on two-way trees with up to 7 compartments, no failure |
 | Rank code against a determinant code, `checks/compartment_leaks.py` | `checks/cross_check.py` | 4,514 models agree |
 | Theorem A by ranks, a separate program by another AI session: random models with 3 to 6 compartments, one output | `checks/own_rank_check.py` | 600 models, 493 of them not of maximal dimension, no failure |
 | Altered statement: leaks everywhere except at the output | `checks/own_rank_check.py --leaks miss-output` | fails, as it should, in 115 of 600 models |

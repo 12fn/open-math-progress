@@ -8,7 +8,7 @@ Each entry says how much was read. $`T`$ is the set of all input and output comp
 |---|---|---|
 | Conjecture 5.7 | The case of maximal dimension (Bortner and Meshkat 2022, Theorem 5.8) | The other cases |
 | Theorem A | The effect in two-compartment models. Similarity transformations as the standard method | The statement for every directed graph and any outputs, with equal sets of equations for positive rates |
-| Theorem B | One leak anywhere in an identifiable cycle model. Leaks exactly at the inputs and outputs, for maximal dimension | A rule for where the leaks may go |
+| Theorem B | One leak anywhere in an identifiable cycle model. Leaks exactly at the inputs and outputs, for maximal dimension | A rule for where the leaks may go on general directed graphs. For two-way paths and some two-way trees, 2026 results came first, see below |
 | Theorem C (Conjecture 10.1) | Input and output in one compartment, strongly connected graph (Meshkat and Sullivant 2014, Theorem 1.2) | Input and output in different compartments, several inputs or outputs, graphs that are not strongly connected |
 
 ## The source
@@ -35,7 +35,7 @@ It takes the question from Ahmed, Crepeau, Dessauer, Edozie, Garcia-Lopez, Grims
 For trees with edges in both directions, the project [*tree-sensor-linkages*](https://github.com/ArtificialZeng/AI-Biology-Lab/tree/main/projects/tree-sensor-linkages) in ArtificialZeng/AI-Biology-Lab (AI-assisted, dated 26 October 2026, no human review) has one input, which is also an output, and any further outputs and leaks. It proves that the model is generically locally identifiable exactly when every leak can be joined to its own output by paths that share no vertex, and it gives the dimension in all cases.
 
 * **It came first on these trees, and says more there**, because it also covers fewer leaks and the dimension when identifiability fails.
-* **With exactly $`|T|`$ leaks** its condition and (H) agreed on all 44,195 choices of leaks and outputs in trees of up to 7 compartments. This is a computer comparison, not a proof.
+* **With exactly $`|T|`$ leaks** its condition and (H) agree: Lemma 3 in [proof.md](proof.md) proves that they are equivalent. So on these trees (H) is not new. A program also found agreement on all 44,195 choices of leaks and outputs in trees of up to 7 compartments.
 * **It covers only these trees.** Theorem B allows any directed graph and any inputs.
 
 *Read: its README and its literature notes, not its proof.*

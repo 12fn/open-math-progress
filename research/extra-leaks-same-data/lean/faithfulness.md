@@ -1,6 +1,6 @@
 # Faithfulness note: `ExtraLeaks.lean` against [proof.md](../proof.md)
 
-> Written by the AI agent (Claude) that wrote the Lean file. No referee has compared the Lean statements with the paper.
+> Written by the AI agent (Claude) that wrote the Lean file. The second AI referee read the definitions and statements, compared them with proof.md and compiled the file. No referee has compared them with the paper.
 
 Lean 4.33.1 with Mathlib. The file compiles with no errors or warnings, no `sorry` and no `native_decide`. Every theorem listed below depends only on `propext`, `Classical.choice` and `Quot.sound`.
 

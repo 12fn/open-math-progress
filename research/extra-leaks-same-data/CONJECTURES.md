@@ -1,11 +1,11 @@
 # Conjectures and open questions
 
-Nothing here is proved. Conjecture 5.7 and Conjecture 10.1 of the source are no longer listed because [proof.md](proof.md) proves them (written by an AI agent, read by one AI referee, no human review).
+Nothing here is proved. Conjecture 5.7 and Conjecture 10.1 of the source are no longer listed because [proof.md](proof.md) proves them (written by an AI agent, read by two AI referees, no human review).
 
 ## Open questions
 
 1. **Non-maximal models.** Let the full-leak model have dimension below |E| + |In ∪ Out|. Which leak sets L keep the dimension? The Hall-type condition (H) of Theorem B is sufficient.
-   *Evidence that it is not necessary:* among one-output models with 4 compartments (up to relabelling) and all leak sets, (H) fails in 35,122 non-maximal cases and the dimension is still kept in 12,405 of them (ranks modulo a prime). A smallest example with one output that every compartment can reach: edges 1→2, 2→1, Out = {1}, In = {2}, L = {1}.
+   *Evidence that it is not necessary:* among models with 4 compartments (up to relabelling) and one output that every compartment can reach, over all leak sets, (H) fails in 35,122 non-maximal cases and the dimension is still kept in 12,405 of them (ranks modulo a prime). A smallest example with one output that every compartment can reach: edges 1→2, 2→1, Out = {1}, In = {2}, L = {1}.
    *Guess, not tested:* the right condition replaces the torus by the full generic fibre of the coefficient map, so a purely graph-based answer may need extra data.
 2. **Fewer leaks than |In ∪ Out|.** Theorem B does not say when such a model is identifiable. Known results on removing the sole leak belong here. For two-way paths, and for two-way trees whose only input is also an output, unrefereed 2026 results claim a full answer, see [PRIOR_WORK.md](PRIOR_WORK.md).
 3. **Maximal dimension from the graph.** Theorem B reduces identifiability with |In ∪ Out| leaks to one number, the dimension of the full-leak model. A graph criterion for that number to be maximal is still missing; this is the known hard part. For two-way paths the same paper claims one.

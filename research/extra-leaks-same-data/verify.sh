@@ -25,6 +25,11 @@ echo "== Worked examples"
 echo "== Altered example: one leak rate changed"
 must_fail "DIFFERENT" "$PY" -B checks/example.py --altered
 
+echo "== Lemma 3: condition (H) and vertex-disjoint paths"
+"$PY" -B checks/check_linkages.py
+echo "== Altered condition: without the +1"
+must_fail "FAIL: the two conditions differ" "$PY" -B checks/check_linkages.py --altered
+
 echo "== Theorem A by ranks"
 "$PY" -B checks/own_rank_check.py --models 600 --seed 5
 echo "== Altered statement: leaks everywhere except at the output"

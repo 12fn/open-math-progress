@@ -8,6 +8,17 @@ three compartments: with extra leak [1 9 24 18] y = [1 2] u; without [1 9 24 18]
 two compartments: with extra leak [1 5 4] y = [1 2] u; without [1 501/100 201/50] y = [1 2] u; DIFFERENT
 three compartments: with extra leak [1 9 24 18] y = [1 2] u; without [1 901/100 481/20 903/50] y = [1 2] u; DIFFERENT
    rejected, as it should be
+== Lemma 3: condition (H) and vertex-disjoint paths
+all digraphs with up to 3 vertices: 2466 cases
+two-way trees with up to 7 vertices: 25 trees, 44195 cases
+random digraphs with 5 and 6 vertices: 20000 cases
+PASS: (H) agrees with vertex-disjoint paths in every case
+== Altered condition: without the +1
+all digraphs with up to 3 vertices: 2466 cases
+two-way trees with up to 7 vertices: 25 trees, 44195 cases
+random digraphs with 5 and 6 vertices: 20000 cases
+FAIL: the two conditions differ in 29963 cases
+   rejected, as it should be
 == Theorem A by ranks
 own_rank_check: leaks=contain models=600 non-maximal=493 violations=0
 == Altered statement: leaks everywhere except at the output
@@ -152,7 +163,7 @@ n 3 ['all', '1', 'exact'] 0.1 s
      yet dimension kept 104
   examples {'kept': ([(0, 1), (1, 0), (2, 0)], (1,), (0,), (0,), 4, 4)}
    violations 0
-n 4 ['all', '1', 'mod'] 13.8 s
+n 4 ['all', '1', 'mod'] 13.9 s
    models 10704
    output connectable, one output 6312
      of these non-maximal 3912
