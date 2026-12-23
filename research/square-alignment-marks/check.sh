@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run this script inside the requested systemd user scope, see RESULT.md.
+# Run this script inside the requested systemd user scope, see README.md.
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 verify_grid.py

@@ -7,7 +7,7 @@
         <Date year="2026" month="12" day="20" />
         <SolutionMethod>A</SolutionMethod>
         <ObjectiveValue infeasibility="0" objective="10" />
-        <Remarks>Exact enumeration. Score and pattern approach anticipated by the supplied scout.</Remarks>
+        <Remarks>Exact enumeration.</Remarks>
     </MetaData>
     <Games>
         <ScheduledMatch home="4" away="3" slot="0" />

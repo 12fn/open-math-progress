@@ -10,7 +10,9 @@ A Condorcet domain is one on which every odd profile, allowing repeated voters' 
 **Theorem.** $M_6(6)=45,\ M_6(7)=42,\ M_6(8)=41,\ M_6(9)=39$.
 For all $n\ge 8$, $M_6(n)\le 41$. For all $n\ge 9$, $M_6(n)\le 39$.
 
-The only computer-assisted steps below are the two finite lemmas. The files and exact commands are listed in [RESULT.md](RESULT.md).
+The values at $n=6,7$ and the bound $M_6(8)\ge 41$ are already in Theorem 5(4–6) of that paper and its proof. They are proved again here.
+
+The only computer-assisted steps below are the two finite lemmas. The files and exact commands are listed in [README.md](README.md).
 
 ## 1. Triple test
 

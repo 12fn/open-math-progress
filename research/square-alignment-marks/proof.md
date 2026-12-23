@@ -6,7 +6,9 @@ Jerod Michel, [arXiv:1609.04530v1, §6, problem 2, p. 14](https://arxiv.org/pdf/
 
 > Find new ways of constructing square binary matrices with good aperiodic autocorrelation properties.
 
-Here is a quantitative answer using the five unstarred comparisons in Table 1, followed by a construction for arbitrarily large orders. The five targets come from the shortlist's interpretation of the question. The question itself sets no numerical threshold.
+The criterion is due to [Skirlo, Lu and Soljačić, arXiv:1408.6915](https://arxiv.org/abs/1408.6915), who found the optimal square matrices up to order 7 by exhaustive search and gave two upper bounds in their section V. Michel's problem 1 on the same page asks for a tight general upper bound or an improvement of theirs. Our upper bounds 58, 66, 75, 95 and 116 speak to that problem at five orders only; the two bounds of Skirlo et al., combined and maximised over the number of ones, give 83, 96, 110, 140 and 174 there. The converse in Theorem 3 gives $`n^2/4+O(n^{4/3})`$ for all orders.
+
+Here is a quantitative answer using the five unstarred comparisons in Table 1, followed by a construction for arbitrarily large orders. The five targets are our choice. The question itself sets no numerical threshold.
 
 For $`n\ge 2`$, let $`S=\{0,\ldots,n-1\}^2`$ and let $`R`$ be a binary function on $`S`$, zero elsewhere. With the convention of (1) and p. 2 of the paper, put
 ```math
@@ -201,7 +203,7 @@ This is a polynomial-time deterministic algorithm in $`n`$. The product formula 
 
 ### Converse at the scale of the second term
 
-Use the standard constant-weight code averaging argument on translates (the observation suggested in the shortlist's item 2). Take the $`k=t^2`$ distinct offset labels in $`\{0,\ldots,t-1\}^2`$ with $`t\ge2`$ and translate the whole support by each offset into an $`(n+t-1)`$-square. For any two different labels the number of points of the first translate missing from the second is at least $`Q`$. A cell covered by $`c`$ labels contributes $`c(k-c)\le k^2/4`$ to the sum over ordered label pairs. Thus
+Use the standard constant-weight code averaging argument on translates. Take the $`k=t^2`$ distinct offset labels in $`\{0,\ldots,t-1\}^2`$ with $`t\ge2`$ and translate the whole support by each offset into an $`(n+t-1)`$-square. For any two different labels the number of points of the first translate missing from the second is at least $`Q`$. A cell covered by $`c`$ labels contributes $`c(k-c)\le k^2/4`$ to the sum over ordered label pairs. Thus
 ```math
 k(k-1)Q\le (n+t-1)^2k^2/4 .
 ```

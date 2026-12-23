@@ -1,6 +1,8 @@
 # Five improved square alignment marks
 
-**Verdict — DONE for shortlist item 4.** All five printed distances are strictly improved. The new primary distances at orders 14, 15 and 19 are globally optimal, even allowing asymmetric marks.
+**Update.** This folder is a copy of an earlier page, kept for the verifier. The order-13 question it leaves open is settled by the page above it: the optimum is 58 ([README](../README.md)).
+
+**Verdict.** All five printed distances are strictly improved. The new primary distances at orders 14, 15 and 19 are globally optimal, even allowing asymmetric marks.
 
 [View all five marks and their spectra](MARKS.md) · [Proof](proof.md) · [Certificates](certificates/) · [Verification log](checks.log) · [Prior work](PRIOR_WORK.md)
 
@@ -10,7 +12,7 @@ Jerod Michel, [Experimental Constructions of Binary Matrices with Good Peak-Side
 
 > Find new ways of constructing square binary matrices with good aperiodic autocorrelation properties.
 
-I use the quantitative task specified in shortlist item 4 (unpublished note). For each of the five unstarred orders in Table 1, construct a square 0/1 matrix with strictly greater peak–sidelobe distance than the printed value. Equation (1) counts overlap with a translated copy using zero padding. The distance is the weight minus the largest overlap at any nonzero shift. Each supplied matrix is symmetric across its main diagonal.
+I use a quantitative version of the question. For each of the five unstarred orders in Table 1, construct a square 0/1 matrix with strictly greater peak–sidelobe distance than the printed value. Equation (1) counts overlap with a translated copy using zero padding. The distance is the weight minus the largest overlap at any nonzero shift. Each matrix is symmetric across its main diagonal.
 
 | Grid | Printed | Weight | Max overlap | Distance | Gain | Unrestricted optimum |
 |---|---:|---:|---:|---:|---:|---:|

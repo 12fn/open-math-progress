@@ -7,7 +7,7 @@
 
 **Verdict — 53 swaps.** The upper bound holds for every permutation. This input attains it, with ranks listed on wires 0 through 16.
 
-**Prior work and verification (audited 20 December 2026).** [Dobbelaere's table](https://bertdobbelaere.github.io/sorting_networks_avgswaps.html#N17L71D12) lists the trivial bound ≤ 71 for this network, which is from Bendkule's preprint. Exact maxima are public for the smaller rows, but we found none for this network. An independent [Opus referee](audit-opus/AUDIT.md) recomputed the maximum by an exact dynamic program over all 2¹⁷ subsets, with two different edge-cost methods (both give 53), checked that the network sorts, and rebuilt the Lean proof. The Lean proof covers the swap bound; sortedness is checked by program. Unpublished.
+**Prior work and verification (audited 20 December 2026).** [Dobbelaere's table](https://bertdobbelaere.github.io/sorting_networks_avgswaps.html#N17L71D12) lists the trivial bound ≤ 71 for this network, which is from Bendkule's preprint. Exact maxima are public for the smaller rows, but we found none for this network. An independent [Opus referee](audit-opus/AUDIT.md) recomputed the maximum by an exact dynamic program over all 2¹⁷ subsets, with two different edge-cost methods (both give 53), checked that the network sorts, and rebuilt the Lean proof. The Lean proof covers the swap bound; sortedness is checked by program. A second AI reader (Claude) checked the page again on 23 December 2026: it recomputed the maximum over all 2¹⁷ subsets with its own program and matched every entry of the stored certificate. Its corrections are included.
 
 ```text
 14 7 11 16 3 12 9 5 1 13 10 6 2 15 8 4 0
@@ -15,13 +15,11 @@
 
 ## Statement settled
 
-Item 7 of the shortlist (unpublished note) asks
-
-> Determine the exact maximum swap count of **this specific network** over permutations.
+The question is the exact maximum swap count of **this specific network** over permutations.
 
 The [Dobbelaere average-swap table](https://bertdobbelaere.github.io/sorting_networks_avgswaps.html#N17L71D12), dated 12 December 2026, gives the row “17 71 12 24.90392940 ≤ 71”. The last column of numbers is the maximum-swap bound. For this row it can be replaced by **53**.
 
-The paper behind the construction is Shlok Bendkule's [Figshare preprint](https://doi.org/10.6084/m9.figshare.35306311.v1), [§4.1 and Table 4, p. 6](https://ndownloader.figshare.com/files/72524062). The table's witness file is [Sort_LS_17_71_12.json](sources/Sort_LS_17_71_12.json), extracted from the [certificate bundle](https://ndownloader.figshare.com/files/72524065). Its SHA-256 is `c4e768f51a1dbef8abd0d323f894ff1839713abce65df62d073ee5e1cbc2b59e`. The ordered pairs match the [archived catalogue rows](sources/row.html). The paper gives a mean. The quoted question is the shortlist's follow-up. Item 7 supplies no arXiv ID, and I found no arXiv edition. A related [aiXiv v2 paper](https://aixiv.online/abs/2612.03872) also reports a mean.
+The paper behind the construction is Shlok Bendkule's [Figshare preprint](https://doi.org/10.6084/m9.figshare.35306311.v1), [§4.1 and Table 4, p. 6](https://ndownloader.figshare.com/files/72524062). The table's witness file is [Sort_LS_17_71_12.json](sources/Sort_LS_17_71_12.json), extracted from the [certificate bundle](https://ndownloader.figshare.com/files/72524065). Its SHA-256 is `c4e768f51a1dbef8abd0d323f894ff1839713abce65df62d073ee5e1cbc2b59e`. The ordered pairs match the [archived catalogue rows](sources/row.html). The paper gives a mean, not a maximum. I found no arXiv edition. A related [aiXiv v2 paper](https://aixiv.online/abs/2612.03872) by Bendkule also reports a mean. Its §2.1 already contains the decomposition used here: for each rank, split the keys into those below, equal to and above it, and count a swap at the rank of its smaller key. Bendkule averages these counts to get the mean. This page maximises their sum over chains of subsets.
 
 Precisely, for this fixed sequence of 71 ascending comparators in 12 layers, count one swap when the value at the first endpoint exceeds the value at the second immediately before the comparison. Maximize the sum over bijections from the 17 input positions to the 17 ranks. I make no optimality claim across networks and do not certify the displayed mean.
 
@@ -37,7 +35,7 @@ The formal theorem refers to the concrete comparator list in [Data17.lean](lean/
 
 Run from this directory. The [scope wrapper](scope) uses `systemd-run --user --scope -q -p MemoryMax=6G` and binds to CPUs 0–3. The offline checks used Python 3.12.3 with the standard library, Bash, and Lean 4.33.1 with the built Mathlib under the specified FC checkout. No package downloads are needed.
 
-**Verify the supplied files without searching.**
+**Verify the stored files without searching.**
 
 ```bash
 sha256sum -c SHA256SUMS

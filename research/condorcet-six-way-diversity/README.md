@@ -7,7 +7,7 @@
 
 **Verdict — settled by a computer-assisted proof.** The largest possible minimum number of distinct rankings across all six-alternative restrictions of a Condorcet domain is **41 on eight alternatives** and **39 on nine**. Thus both exclusions in Theorem 5(5–6) hold unconditionally. At nine the stronger exclusion of 40 also holds.
 
-**Prior work and verification (audited 20 December 2026).** Karpov, Markström, Riis and Zhou proved both exclusions conditionally on their Problem 1, and gave the witnesses' context. We found no unconditional proof or claim. An independent [Opus referee](audit-opus/AUDIT.md) reproduced all 28 search counts with its own search code, matched the six-point table byte for byte, confirmed the witnesses with its own Condorcet checker, and recovered the known values M₄(4) = 9, M₅(5) = 20 and M₆(6) = 45. Computer-assisted; the finite upper bounds are not fully kernel-checked. Unpublished; no human mathematician has checked it.
+**Prior work and verification (audited 20 December 2026).** Karpov, Markström, Riis and Zhou proved both exclusions conditionally on their Problem 1. The values at six and seven (45 and 42) and the lower bound 41 at eight are already theirs, unconditionally: see Theorem 5(4–6) and its proof, where Fishburn's alternating domain attains 42 at seven and two maximal domains of 219 orders attain 41 at eight. New here are the unconditional upper bounds 41 at eight and 39 at nine, and a nine-alternative domain attaining 39. The table below recomputes the rest. We found no earlier unconditional proof or claim of these bounds. An independent [Opus referee](audit-opus/AUDIT.md) reproduced all 28 search counts with its own search code, matched the six-point table byte for byte, confirmed the witnesses with its own Condorcet checker, and recovered the known values M₄(4) = 9, M₅(5) = 20 and M₆(6) = 45. Computer-assisted; the finite upper bounds are not fully kernel-checked. No human mathematician has checked it. A second AI reader (Claude) checked the page again on 23 December 2026: it recomputed the upper bounds with its own program, which glues each system from two one-name deletions, and rebuilt the source's domains with minima 45, 42 and 41. Its corrections are included.
 
 ## Exact target
 
@@ -33,7 +33,7 @@ For $n\ge 6$, let $M_6(n)$ be the maximum, over all Condorcet domains on $n$ nam
 
 Each threshold in the last column stays impossible on larger ground sets by restriction. Equivalently, for $n\ge 6$, threshold 42 is attainable exactly for $n=6,7$, and each of 41 and 40 exactly for $n=6,7,8$.
 
-The [proof](proof.md) enlarges each projected domain to all permutations obeying a shared choice of triple bans. Even this relaxation has no solutions at the excluded thresholds. It covers nonmaximal restrictions. For existence the ranking files are checked directly. No exact value for $n>9$, classification of extremizers, or solution to the maximum **total size** problem at nine is asserted.
+The [proof](proof.md) enlarges each projected domain to all permutations obeying a shared choice of triple bans. Even this relaxation has no solutions at the excluded thresholds. It covers nonmaximal restrictions. For existence the ranking files are checked directly. No exact value for $n>9$, classification of extremizers, or solution to the maximum **total size** problem at nine is asserted. A later page treats [ten and more names](../condorcet-six-name-diversity-ten/README.md).
 
 ## Trust level and files
 
@@ -62,7 +62,7 @@ g++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all 
 work/ubsan cert
 ```
 
-To rerun the construction and compare all six files byte for byte with the supplied certificates, use
+To rerun the construction and compare all six files byte for byte with the stored certificates, use
 
 ```bash
 bash regenerate.sh
@@ -70,7 +70,7 @@ bash regenerate.sh
 
 This runs [the search](search.cpp) and [witness construction](witness.py). It needs roughly 400 MB of scratch disk for the intermediate relations. See [generation log](logs/regenerate.txt) and [sanitizer log](logs/ubsan.txt).
 
-For Lean, use the prebuilt Mathlib packages in FC. The first command regenerates the supplied case sources from the ranking files. The second builds local objects and reports dependencies. The third expects a kernel failure on purpose and checks the diagnostic.
+For Lean, use the prebuilt Mathlib packages in FC. The first command regenerates the case sources from the ranking files. The second builds local objects and reports dependencies. The third expects a kernel failure on purpose and checks the diagnostic.
 
 ```bash
 python3 lean/encode.py

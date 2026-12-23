@@ -31,6 +31,8 @@ These thresholds are nondecreasing, all strictly below their limit $\beta$. The 
 ```
 Moreover $`Z(\beta)<0`$, disproving the conjecture. In particular the two possible maximum conventions give the same limiting endpoint.
 
+**Earlier work.** The threshold is not new. Vukičević (Discrete Appl. Math. 158 (2010) 2056–2065) determined it, and it also follows from Balister, Bollobás and Gerke (J. Graph Theory 56 (2007) 270–286). The proof below is independent of both.
+
 ## 1. Normalization and the three local quantities
 
 Write $t=-x>0$ and set

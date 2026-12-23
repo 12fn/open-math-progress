@@ -1,6 +1,6 @@
 # Discovery code
 
-Use [the independent verifiers](../RESULT.md) to check the conclusions. Repeating heuristic search is optional. From the project root on the same system, run each separately with GCC 13 or compatible and Python 3.
+Use [the independent verifiers](../README.md) to check the conclusions. Repeating heuristic search is optional. From the project root on the same system, run each separately with GCC 13 or compatible and Python 3.
 
 ```sh
 ./scope search/replay upper

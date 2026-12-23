@@ -8,7 +8,7 @@ bash search/replay.sh
 
 The script compiles [find.cpp](find.cpp) with C++20 and uses [the strip certificate](../certificates/strips). It does not read the grid until the final byte comparison. Job 263 was identified after finding the grid. This replay examined 6,570,756,933 recursive nodes and 4,757,069 complete grids passing the weighted filter before returning the witness, including the witness itself. See [replay.log](replay.log).
 
-The original multi-worker search screened short shifts, printed this survivor and crashed during shutdown. It called process exit while other workers could still be reading the tables. The supplied version searches serially, checks all nonzero shifts in the box and returns normally when successful. It can also search from the beginning by omitting the job index. This takes considerably longer.
+The original multi-worker search screened short shifts, printed this survivor and crashed during shutdown. It called process exit while other workers could still be reading the tables. The stored version searches serially, checks all nonzero shifts in the box and returns normally when successful. It can also search from the beginning by omitting the job index. This takes considerably longer.
 
 ## How a weighted upper bound helps find a mark
 
@@ -39,4 +39,4 @@ mkdir -p work
 ./scope bash -c 'g++ -Ofast -mcpu=native search/fit.cpp -o work/fit && work/fit work/shares < search/weights && python3 -B search/round.py work/shares search/weights >work/strips && python3 -B independent.py work/strips'
 ```
 
-Even minor changes in floating point can change the output. The independent checker includes checks on the specific totals for the supplied certificate.
+Even minor changes in floating point can change the output. The independent checker includes checks on the specific totals for the stored certificate.

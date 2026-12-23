@@ -1,5 +1,7 @@
 # Adversarial audit: five improved square binary marks (Michel, arXiv:1609.04530)
 
+[Note added on 23 December 2026: `RESULT.md`, named below, is now `README.md`.]
+
 Auditor: Opus 5.5 (independent referee), 2026-12-19. I used the local copy of the arXiv text
 (`novelty/prepub-fields3/audit/1609.04530.txt`) for definitions and Table 1.
 

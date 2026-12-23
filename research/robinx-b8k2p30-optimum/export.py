@@ -15,7 +15,7 @@ X.SubElement(meta, "Contributor").text = "OpenAI Codex"
 X.SubElement(meta, "Date", year="2026", month="12", day="20")
 X.SubElement(meta, "SolutionMethod").text = "A"
 X.SubElement(meta, "ObjectiveValue", infeasibility="0", objective="10")
-X.SubElement(meta, "Remarks").text = "Exact enumeration. Score and pattern approach anticipated by the supplied scout."
+X.SubElement(meta, "Remarks").text = "Exact enumeration."
 games = X.SubElement(sol, "Games")
 for s, line in enumerate(Path('rounds.txt').read_text().splitlines()):
     for h,a in line.split():

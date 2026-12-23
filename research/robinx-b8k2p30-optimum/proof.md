@@ -68,6 +68,8 @@ No word contains a constant triple and every token is at least four rows from it
 
 ## Exclusion of all improvements
 
+The two-stage method below (home-away patterns first, then showing that the games cannot be assigned) is standard; see Rasmussen and Trick, European Journal of Operational Research 177 (2007), 198–213, [doi:10.1016/j.ejor.2005.10.063](https://doi.org/10.1016/j.ejor.2005.10.063).
+
 Suppose $`P<10`$. Integrality and $`B-6\le\max(0,B-6)`$ imply
 
 ```math
@@ -106,4 +108,4 @@ Thus a hypothetical improvement has a matrix in the forest and cannot complete t
 
 ## Independent kernel proof
 
-[Lean](lean/faithfulness.md) checks the same theorem by another enumeration. It visits columns, branches on the eight roles, and bounds the remaining price by minima in eight binary trees. It even permits equal words through to the game test. The certificate only suggests which pair to split on. The proof of soundness and all sixteen closed computations are checked by Lean's kernel. Neither enumeration relies on a timeout, a solver status or the scout's results.
+[Lean](lean/faithfulness.md) checks the same theorem by another enumeration. It visits columns, branches on the eight roles, and bounds the remaining price by minima in eight binary trees. It even permits equal words through to the game test. The certificate only suggests which pair to split on. The proof of soundness and all sixteen closed computations are checked by Lean's kernel. Neither enumeration relies on a timeout or a solver status.

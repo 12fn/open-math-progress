@@ -1,5 +1,7 @@
 # Referee audit: max (i − γ) over catacondensed hexagonal systems = ⌊(n−1)/7⌋
 
+[Note added on 23 December 2026: `RESULT.md`, named below, is now `README.md`.]
+
 **Verdict: SOUND.** I tried to break it three ways: by reading the proof, by re-deriving the finite certificate with my own code, and by brute-force enumeration with my own generator and solvers. Nothing broke. The upper bound covers arbitrary branching and even covers formal "helicene" gluings that collide in the plane. The lower-bound families embed in the lattice and hit the bound exactly.
 
 Referee: Opus, 2026-12-20. Everything is in this folder. No git, no network except pip, at most 4 cores, with heavy runs under `systemd-run --user --scope -p MemoryMax=6G`.

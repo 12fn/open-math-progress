@@ -39,7 +39,7 @@ See [the full table](certificates/overlap.txt), with both axes indexed from −1
 
 [Witness.lean](Witness.lean) uses the finite definitions and bit-counting lemmas from [the base formalization](base/lean/Marks.lean) and proves the new score by kernel evaluation. The predicate `square` checks the row count and that each numeral fits 13 bits. `corr_eq` equates the direct product sum and the aligned row intersections. The 25 line maxima are proved separately, then combined and transferred to the direct definition. `Marks.check58` includes the exact score. `Marks.integer_shifts` additionally gives peak 100, an upper bound of 42 at **every** nonzero integer translation and equality at a unit shift. It uses Mathlib finite sums and proves vanishing outside the search box. Bit zero is on the right, which negates the horizontal shift relative to the text file. The set of tested shifts is invariant under this reflection. The Python checker matches the binary numerals to the file.
 
-## The upper bound from the supplied result
+## The upper bound from the earlier result
 
 The [base quadratic bound](base/proof.md#proof-of-the-upper-bounds) applies to every mark, regardless of weight or symmetry. Its [order-13 certificate](base/certificates/13.bound) gives
 \[

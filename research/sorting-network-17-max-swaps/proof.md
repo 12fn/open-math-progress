@@ -49,7 +49,7 @@ Consider one comparison with original inputs $`u,v`$ just before it executes. It
 \mathrm{swaps}(p)=\sum_{r=0}^{16}w(S_r,S_{r+1}).
 ```
 
-This argument does not require that the network sort correctly. In particular, testing sorting on binary inputs alone would not establish the theorem.
+This per-rank count of swaps is not new: Bendkule, [aiXiv 2612.03872v2](https://aixiv.online/abs/2612.03872), §2.1, uses it in three-valued form (keys below, equal to and above a given rank) to compute the average number of swaps. What is added here is the maximisation over chains of subsets and the certificate. The argument does not require that the network sort correctly. In particular, testing sorting on binary inputs alone would not establish the theorem.
 
 ### The certificate
 
@@ -69,4 +69,4 @@ The checks pass. Adding the inequalities along the chain of any permutation canc
 
 Every maximal chain from the empty set to $`I`$ gives a permutation by assigning successive ranks to the positions as they enter. Hence one may compute the longest path ending at each target $`T`$ by taking the maximum of $`P(T\setminus\{i\})+w(T\setminus\{i\},T)`$ over $`i\in T`$, starting at zero. Each path has one of these last edges. Storing maximizing choices allows backtracking.
 
-[search.py](search.py) computes an edge cost by following one distinguished key, keeping a mask of the keys smaller than it and treating all others as larger. The three classes remain correct after every comparison because collapsing ranks to the three ordered classes commutes with minimum and maximum. Each swap of the distinguished key from the second wire to the first contributes one to its cost. The checkers use the two-threshold identity instead. Neither the recurrence nor the correctness of the search program is needed to trust the supplied certificate.
+[search.py](search.py) computes an edge cost by following one distinguished key, keeping a mask of the keys smaller than it and treating all others as larger. The three classes remain correct after every comparison because collapsing ranks to the three ordered classes commutes with minimum and maximum. Each swap of the distinguished key from the second wire to the first contributes one to its cost. The checkers use the two-threshold identity instead. Neither the recurrence nor the correctness of the search program is needed to trust the stored certificate.

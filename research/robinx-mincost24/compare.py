@@ -9,7 +9,10 @@ from xml.dom.minidom import parse
 ROOT = Path(__file__).resolve().parent
 
 def original():
-    with zipfile.ZipFile(ROOT/'sources/srrmvp.zip') as archive:
+    path = ROOT/'sources/srrmvp.zip'
+    if not path.exists():
+        sys.exit('sources/srrmvp.zip is missing. README.md says how to download it.')
+    with zipfile.ZipFile(path) as archive:
         raw = archive.read('cost24').decode('ascii')
     rows = {}
     for line in raw.splitlines():

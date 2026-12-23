@@ -28,7 +28,7 @@ Assign an integer $`u_i`$ to every row. For any odd set $`S`$ of rows define $`b
 \sum_{g\in A} b_S(g)\le \lfloor |S|/2\rfloor .
 ```
 
-Indeed each counted game uses at least two different rows of the set, and different games cannot use the same row. This includes the case that one game uses three rows of the set, in which case it still counts once.
+Indeed each counted game uses at least two different rows of the set, and different games cannot use the same row. This includes the case that one game uses three rows of the set, in which case it still counts once. These are standard inequalities: halving and adding the row equations of $`S`$ and rounding down gives a $`\{0,1/2\}`$-Chvátal–Gomory cut (Caprara and Fischetti, *Mathematical Programming* 74 (1996), 221–235, [doi:10.1007/BF02592196](https://doi.org/10.1007/BF02592196)). When $`S`$ is an odd set of teams in one round, it is the odd-cut inequality for matchings, which van Doornmalen, Hojny, Lambers and Spieksma add to the traditional formulation in [§4.2, inequality (6)](https://arxiv.org/pdf/2210.08292). Only the particular sets and multipliers are from this work.
 
 Let $`D>0`$ be integral and let $`w_S\le0`$ be an integer for each of a supplied list of such sets. Suppose for every possible directed game with distinct teams we have
 

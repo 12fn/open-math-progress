@@ -1,5 +1,7 @@
 # Adversarial audit: static Mastermind g(7,3) = 5
 
+[Note added on 23 December 2026: `RESULT.md`, named below, is now `README.md`.]
+
 Auditor: Opus 5.5 (independent referee), 2026-12-19. I wrote everything in this folder from the
 definitions alone. I did not reuse the auditee's search, checker or certificate code.
 

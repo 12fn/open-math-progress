@@ -1,4 +1,4 @@
-# DONE for shortlist item 4
+# DONE
 
 All five improvements are certified. Three primary optima are also certified over all marks. A separate construction reaches the correct order of the positive second term even with transpose symmetry.
 

@@ -1,5 +1,7 @@
 # Adversarial audit: Zheng's chemical-tree Randić limit (Opus, 2026-12-19)
 
+[Note added on 23 December 2026: `RESULT.md`, named below, is now `README.md`.]
+
 **Verdict: SOUND WITH GAPS.** The mathematics holds up under line-by-line checking and fully independent computation. The gaps are about source fidelity, which I couldn't check offline, and about formal or graph faithfulness, not the math.
 
 Claim audited: for chemical trees (max degree <= 4), the left endpoint alpha~(n) of the path's optimality interval for R_alpha (alpha<0) converges to beta ~ -0.79262973968, the negative root of D(x)=4·2^x-11·4^x+4·6^x+2·12^x+16^x. It does not converge to alpha_1 ~ -0.74706 (the root of Zheng's Z). Also Z(beta)<0.

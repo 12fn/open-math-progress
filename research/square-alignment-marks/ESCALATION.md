@@ -1,4 +1,6 @@
-# DONE for shortlist item 4
+# DONE
+
+**Update.** The order-13 question below has since been settled: 58 is attained ([square-alignment-mark-13](../square-alignment-mark-13/README.md)).
 
 All five improvements are certified. Three primary optima are also certified over all marks. A separate construction reaches the correct order of the positive second term even with transpose symmetry.
 

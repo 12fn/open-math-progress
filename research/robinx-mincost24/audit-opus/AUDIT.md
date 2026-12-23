@@ -1,5 +1,7 @@
 # Adversarial audit: RobinX MinCost24 (Opus, 2026-12-19)
 
+[Note added on 23 December 2026: `RESULT.md`, named below, is now `README.md`.]
+
 **Verdict: SOUND** (with minor, already-disclosed scope caveats).
 
 Claim audited: feasible schedule `certificates/MinCost24.xml` with cost 9,837 (< listed 12,494), and lower bound OPT >= 8,873 via `certificates/lower.dual`.

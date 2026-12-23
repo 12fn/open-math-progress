@@ -1,5 +1,7 @@
 # Referee audit: six-way Condorcet diversity, M_6(8) = 41 and M_6(9) = 39
 
+[Note added on 23 December 2026: `RESULT.md`, named below, is now `README.md`.]
+
 **Verdict: SOUND.** I found nothing that breaks it. I independently recomputed every number in `cert/counts.txt` and reproduced `cert/six.txt` byte for byte, using a search engine written from scratch. I re-verified all four witnesses with my own checker. The reduction argument in proof.md is correct. The remaining caveats concern the trust boundary and checks I could not do offline. None of them is a mathematical gap.
 
 Referee: Opus, 2026-12-19. Everything I wrote is in this folder. No git, no network, at most 4 threads, at most 6 GB `ulimit -v`.

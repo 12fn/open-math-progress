@@ -8,7 +8,7 @@ Norah Almalki and Pawaton Kaemawichanurat, [*Domination and Independent Dominati
 
 > Let $`\mathcal F=\{H_1,H_2,B(8)\}`$ and $H$ a catacondensed hexagonal system. If $H$ is $\mathcal F$-free, then $\gamma(H)=i(H)$.
 
-Freeness refers to induced subgraphs. The cited source is the publication, also saved locally (unpublished note). I found no arXiv version. This work addresses item 4 and leaves the separate grid conjecture untouched.
+Freeness refers to induced subgraphs. The cited source is the publication. I found no arXiv version. This work leaves the separate grid conjecture untouched.
 
 ## Witness and proof
 

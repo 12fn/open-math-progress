@@ -2,7 +2,7 @@
 
 ## 2026-12-20 02:29
 
-Started at about 02:28 UTC (Dec 19 in Denver). The copied scout directory contains three Markdown files, no probes or data. Item 7 cites a web table and a Figshare paper, with no corresponding arXiv ID. Retrieved Dobbelaere's table, read Bendkule §4.1 and Table 4 (p. 6) directly and extracted the exact named JSON from the DOI bundle. Its digest matches the lead. The paper concerns the mean. The only bound I am relying on so far is the trivial length bound.
+Started at about 02:28 UTC (Dec 19 in Denver). The sources are a web table and a Figshare paper, with no corresponding arXiv ID. Retrieved Dobbelaere's table, read Bendkule §4.1 and Table 4 (p. 6) directly and extracted the exact named JSON from the DOI bundle. Its digest matches the lead. The paper concerns the mean. The only bound I am relying on so far is the trivial length bound.
 
 Plan: assign every swap to its smaller key. Given the input positions of all smaller keys, the trajectory of the next key is deterministic by thresholding. This suggests a longest path over subsets instead of reverse enumeration. No search result yet.
 

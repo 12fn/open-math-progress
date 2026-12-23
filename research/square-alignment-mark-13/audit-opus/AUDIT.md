@@ -1,5 +1,7 @@
 # Adversarial audit: optimal 13×13 binary alignment mark, distance 58
 
+[Note added on 23 December 2026: `RESULT.md`, named below, is now `README.md`.]
+
 Auditor: Opus 5.5 (independent referee), 2026-12-20. Target: `grinds/square-mark-13/`
 (RESULT.md, proof.md, certificates/13.grid, certificates/strips, base/).
 

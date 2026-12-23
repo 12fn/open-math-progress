@@ -33,7 +33,7 @@ def spectrum(freq):
 
 def witness():
     lines = (CERT / "13.grid").read_text(encoding="ascii").splitlines()
-    for doc in ("RESULT.md", "proof.md"):
+    for doc in ("README.md", "proof.md"):
         printed = (ROOT / doc).read_text().split("```text\n", 1)[1].split("```")[0]
         require(printed.splitlines() == lines, f"grid in {doc}")
     src = (ROOT / "Witness.lean").read_text().split("def mark : List Nat :=")[1].split("]")[0]

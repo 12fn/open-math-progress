@@ -1,5 +1,7 @@
 # Adversarial audit: max swap count of Sort_LS_17_71_12 (Opus referee, 2026-12-19)
 
+[Note added on 23 December 2026: `RESULT.md`, named below, is now `README.md`.]
+
 ## Verdict: SOUND
 
 The claim holds: the fixed 17-wire, 71-comparator, depth-12 network has maximum swap count exactly 53 over all 17! inputs, and the stated witness attains it. I tried to break it and could not. My own exact computation reproduces 53 independently of the authors' certificate and checker.

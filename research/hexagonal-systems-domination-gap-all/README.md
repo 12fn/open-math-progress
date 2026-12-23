@@ -1,19 +1,19 @@
 # Branching can tie the chain maximum
 
-> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Re-checked on our other machine (a separate AI session, 2026-12-20: own cut-DP re-derivation of all 8,009 certificate tests, independent census n ≤ 15 matching all 220 bins, constructions r ≤ 5, Lean rebuild); not checked by any human.
+> **Checking status (20 December 2026):** solved and self-checked by one AI agent (OpenAI GPT, via Codex), then attacked by an independent AI referee from a different vendor (Anthropic Claude) that wrote its own code, plus a web prior-work audit. Re-checked by a separate AI agent (2026-12-20: own cut-DP re-derivation of all 8,009 certificate tests, independent census n ≤ 15 matching all 220 bins, constructions r ≤ 5, Lean rebuild); not checked by any human.
 
-**Prior work and verification (20 December 2026).** This extends our [chain result](../hexagonal-systems-independent-domination/README.md). [Almalki and Kaemawichanurat (Mathematics 10 (2022) 67), Theorem 7 and §4.5](https://www.mdpi.com/2227-7390/10/1/67) already give branched systems with gap 1 for every n ≥ 8. Their "big-bat hockey stick" B(8) attains equality in our branching inequality, and supplies extremal examples for 8 ≤ n ≤ 14. We found no prior upper bound or exact maximum. An independent [Opus referee](audit-opus/AUDIT.md) rebuilt the finite cut-DP certificate from scratch (all 8,009 potential tests pass), read the branching proof for gaps, and enumerated every catacondensed system up to 12 hexagons with its own generator. The class counts match the census, and the maximum and the branching inequality show no violation. Unpublished.
+**Prior work and verification (20 December 2026).** This extends our [chain result](../hexagonal-systems-independent-domination/README.md). [Almalki and Kaemawichanurat (Mathematics 10 (2022) 67), Theorem 7 and §4.5](https://www.mdpi.com/2227-7390/10/1/67) already give branched systems with gap 1 for every n ≥ 8. Their "big-bat hockey stick" B(8) attains equality in our branching inequality, and supplies extremal examples for 8 ≤ n ≤ 14. We found no earlier exact maximum and no earlier upper bound specific to hexagonal systems. Since these graphs are bipartite with maximum degree at most 3, the much weaker bound $`i\le 3\gamma/2`$ already follows from S. Wang and B. Wei, who show $`i/\gamma\le\Delta/2`$ for bipartite graphs of maximum degree $`\Delta`$ (Czechoslovak Math. J. 67 (2017), 533–536, [doi:10.21136/CMJ.2017.0068-16](https://doi.org/10.21136/CMJ.2017.0068-16), [arXiv:1606.05599](https://arxiv.org/abs/1606.05599); abstract read only). An independent [Opus referee](audit-opus/AUDIT.md) rebuilt the finite cut-DP certificate from scratch (all 8,009 potential tests pass), read the branching proof for gaps, and enumerated every catacondensed system up to 12 hexagons with its own generator. The class counts match the census, and the maximum and the branching inequality show no violation. A second AI reader (Claude) checked the page again on 23 December 2026: it derived the 12 and 34 cost vectors and the whole census through 15 hexagons again with its own programs. Its corrections are included.
 
 **Verdict — proved for every positive integer $n$.** Among all catacondensed hexagonal systems $H$ with $n$ hexagons,
-\[
+```math
  \boxed{\displaystyle\max_H\{i(H)-\gamma(H)\}=\left\lfloor\frac{n-1}{7}\right\rfloor.}
-\]
+```
 Here $\gamma$ is the domination number and $i$ the independent domination number, both on the vertices of the hexagonal system.
 
 There is also a sharp restriction on branching. Write $b$ for the number of hexagons with three neighboring hexagons. Every such system satisfies
-\[
+```math
  8(i-\gamma)+3b\le 2(n-1).
-\]
+```
 For $n=7r+1$ a maximizer can have **at most $2r$ branching hexagons**, and the bound is attained. More generally at $n=7r+1+d$, $0\le d<7$, both a chain and a system with $2r$ branching hexagons achieve $(\gamma,i)=(8r+d+2,9r+d+2)$.
 
 ## Proof in brief

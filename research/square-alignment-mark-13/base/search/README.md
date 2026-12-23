@@ -1,6 +1,6 @@
 # Optional discovery programs
 
-The root checkers need only the supplied certificates. To repeat the final search invocations from the project root on this machine, use
+The root checkers need only the stored certificates. To repeat the final search invocations from the project root on this machine, use
 
 ```sh
 systemd-run --user --scope -q -p MemoryMax=6G taskset -c 7 bash search/replay.sh
