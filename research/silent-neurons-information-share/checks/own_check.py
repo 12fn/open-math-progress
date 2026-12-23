@@ -113,12 +113,16 @@ def rows(name, columns):
 def agrees(text, value):
     places = len(text.split(".")[1])
     return abs(D(text) - value) <= D(5) * D(10) ** -(places + 1)
+def outward(text, value, up):   # the printed limit must be true as printed, and the closest such number
+    step = D(10) ** -len(text.split(".")[1])
+    return 0 <= (D(text) - value if up else value - D(text)) < step
 n = 0
 for x, half, a, b in rows("README.md", 4):
     rho = F(x)
     if alter == "table" and x == "0.5": a = "27.88%"
-    for text, value in ((half, dec(rho) / 2), (a, lower(rho)), (b, upper(rho))):
-        need(text.endswith("%") and agrees(text[:-1], 100 * value), "README table, rho = %s: %s" % (x, text))
+    need(half.endswith("%") and D(half[:-1]) == 50 * dec(rho), "README table, rho = %s: %s" % (x, half))
+    for text, value, up in ((a, lower(rho), False), (b, upper(rho), True)):
+        need(text.endswith("%") and outward(text[:-1], 100 * value, up), "README table, rho = %s: %s" % (x, text))
     print("rho %-5s conjectured %s  lower %.4f%%  upper %.4f%%" % (x, half, 100 * lower(rho), 100 * upper(rho)))
     n += 1
 need(n == 6, "README table has 6 rows")

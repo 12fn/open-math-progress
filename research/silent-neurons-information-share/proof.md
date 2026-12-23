@@ -1,6 +1,6 @@
 # The share of information carried by silence: proof
 
-Written by an AI agent and read by one AI referee; no human has read it. Sections 2 to 4 up to the two sharp limits are also in [Lean](lean/faithfulness.md). The end of Section 4 (all values between), the expansion to second order and the bound on the total are on paper only.
+Written by an AI agent and read by two AI referees; no human has read it. Sections 2 to 4 up to the two sharp limits are also in [Lean](lean/faithfulness.md). The end of Section 4 (all values between), the expansion to second order and the bound on the total are on paper only.
 
 **Setting.** Let 0 < ρ < 1 and let Q₁, Q₀ be probability measures on any measurable space (the stimulus law given a spike, given silence). Put P = ρQ₁ + (1−ρ)Q₀, and
 
@@ -68,4 +68,4 @@ Hence **c(ρ) < share ≤ c(ρ) + ρδ/L < c(ρ) + δ**, and δ → 0 gives the 
 
 ## Credit
 
-Williamson, Sahani and Pillow (2015) proved the bound in the limit of rare spiking, conjectured it for all ρ, and plotted the minimum for binary stimuli found by a numerical search (their Fig. 6). The proof uses the functional-domination method for f-divergence inequalities of Sason and Verdú (IEEE Trans. Inf. Theory 2016, Theorem 1), including their two-point sharpness idea. As far as our search found, the new content is the proof for every ρ and the explicit constant 1 + ρ/ln(1−ρ); the upper constant is the same formula with the roles exchanged.
+Williamson, Sahani and Pillow (2015) showed the bound in the limit of rare spiking for two fixed laws Q₀, Q₁, conjectured it for all ρ, and plotted the minimum for binary stimuli found by a numerical search (their Fig. 6). The proof uses the functional-domination method for f-divergence inequalities of Sason and Verdú (IEEE Trans. Inf. Theory 2016, Theorem 1), including their two-point sharpness idea. As far as our search found, the new content is the proof for every ρ and the explicit constant 1 + ρ/ln(1−ρ); the upper constant is the same formula with the roles exchanged.

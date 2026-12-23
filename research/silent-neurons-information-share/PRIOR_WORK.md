@@ -8,7 +8,7 @@ R. S. Williamson, M. Sahani, J. W. Pillow, *The Equivalence of Information-Theor
 
 What the authors already had:
 
-* the bound ρ/2 in the limit ρ → 0, equations (21) and (48) to (52), and that it is tight there;
+* the bound ρ/2 in the limit ρ → 0 for two fixed laws Q₀, Q₁, equations (21) and (48) to (52), and that it is tight there;
 * the remark that it is far from tight when spikes are common;
 * **the curve of the true minimum for binary stimuli**, found by a numerical search (Fig. 6). By eye it agrees with our lower formula.
 
@@ -16,7 +16,7 @@ After equation (52) they write:
 
 > We conjecture that the bound holds for all values of ρ. [...] We have been unable to find any counter-examples to this (or to the more general conjecture), but have so far been unable to find a general proof.
 
-**Equation (53)**, the case ρ = 1/2, appears to be misprinted in the PDF we read. It shows Q₁ in all three places, which would make the ratio exactly 1/2. By (48) and (52), one of the two terms in the denominator must have Q₀. With that reading our theorem gives 1 − 1/(2 ln 2) = 0.2787 (rounded) in place of 1/4. We have not seen whether the corrected file of 2019 differs.
+**Equation (53)**, the case ρ = 1/2, appears to be misprinted in the PDF we read, and in the same way on the journal's web page. It shows Q₁ in all three places, which would make the ratio exactly 1/2. By (48) and (52), one of the two terms in the denominator must have Q₀. With that reading our theorem gives 1 − 1/(2 ln 2) = 0.2787 (rounded) in place of 1/4. We have not seen whether the corrected file of 2019 differs.
 
 ## The method
 

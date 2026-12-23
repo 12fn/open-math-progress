@@ -1,6 +1,6 @@
 # How much does a silent neuron tell you?
 
-> **Status (23 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Claude) wrote the proofs, one fresh AI referee (also Claude) read them, and a separate AI audit looked for prior work. The referee asked for five corrections of wording, which have been made, and found no error in the mathematics. No human has read it, and it has not been re-checked on our other machine yet. The main bounds are proved in Lean 4.
+> **Status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Claude) wrote the proofs, two fresh AI referees (also Claude) read them, and a separate AI audit looked for prior work. The first referee asked for five corrections of wording. The second, on our other machine, derived the result again before reading the proof, wrote its own program, and asked for more small corrections; it did not run Lean. Neither found an error in the mathematics, and the corrections have been made. No human has read it. The main bounds are proved in Lean 4.
 
 A neuron that stays silent also tells you something about the stimulus. The usual *single-spike information* leaves that part out. **How large is that part?**
 
@@ -15,15 +15,15 @@ Both limits are the best possible for every $`\rho`$, even with only two stimuli
 | ρ | conjectured, ρ/2 | silence carries more than | and less than |
 |---|---|---|---|
 | 0.01 | 0.50% | 0.50% | 21.50% |
-| 0.05 | 2.50% | 2.52% | 31.71% |
-| 0.1 | 5.00% | 5.09% | 39.09% |
+| 0.05 | 2.50% | 2.52% | 31.72% |
+| 0.1 | 5.00% | 5.08% | 39.09% |
 | 0.2 | 10.00% | 10.37% | 49.71% |
-| 0.5 | 25.00% | 27.87% | 72.13% |
-| 0.9 | 45.00% | 60.91% | 94.91% |
+| 0.5 | 25.00% | 27.86% | 72.14% |
+| 0.9 | 45.00% | 60.91% | 94.92% |
 
-Percentages are rounded to two decimals; the exact limits are the formulas.
+The limits are rounded outwards to two decimals (lower limits down, upper limits up). The exact limits are the formulas.
 
-**This is a small result, and the method is standard.** It is the method of Igal Sason and Sergio Verdú (2016) for comparing two measures of information. The 2015 authors had already proved the limit $`\rho\to0`$, and had plotted the minimum for binary stimuli found by a numerical search. What we add is a proof for every $`\rho`$ and the formulas.
+**This is a small result, and the method is standard.** It is the method of Igal Sason and Sergio Verdú (2016) for comparing two measures of information. The 2015 authors had already shown the bound in the limit $`\rho\to0`$ for two fixed laws of the stimulus, and had plotted the minimum for binary stimuli found by a numerical search. What we add is a proof for every $`\rho`$ and the formulas.
 
 **Links:** [proof](proof.md) · [bounded firing probabilities](bounded-rates.md) (separate, weaker status) · [prior work](PRIOR_WORK.md) · [several spikes per bin](CONJECTURES.md) · [Lean notes](lean/faithfulness.md) · [referee report](audit-opus/AUDIT.md)
 
@@ -33,6 +33,8 @@ A light is on in half of the time bins. In the dark the model neuron never fires
 
 The lower limit is approached when a stimulus that *never* elicits a spike becomes rare and all other stimuli share one spike probability. For the upper limit, the rare stimulus *always* elicits a spike.
 
+There is a simple picture behind this. Each stimulus has its own share of silence, which grows with the probability that it elicits a spike. The total share is the average of these, weighted by how much each stimulus contributes to the information (see [bounded-rates.md](bounded-rates.md)).
+
 ## Exact statement
 
 Let $`Q_1`$ and $`Q_0`$ be the laws of the stimulus given a spike and given silence, and $`P=\rho Q_1+(1-\rho)Q_0`$. One bin carries the information $`\rho D(Q_1\Vert P)+(1-\rho)D(Q_0\Vert P)`$, where $`D`$ is the Kullback–Leibler divergence. The share of silence is the second term divided by the sum, $`I_0/(I_0+I_{ss})`$ in the 2015 paper.
@@ -41,9 +43,9 @@ Let $`Q_1`$ and $`Q_0`$ be the laws of the stimulus given a spike and given sile
 
 * **Proved in Lean 4 and on paper:** both limits and ρ/2, on any measurable space, and that no better limits hold, already with two stimuli.
 * **On paper only:** that every value in between occurs, and that the total is at most the entropy of the response.
-* **A separate item, on paper only:** [bounded-rates.md](bounded-rates.md) gives closer limits when the spike probability always stays between two known values. The AI referee wrote it, and one more AI session checked it and repaired one step.
+* **A separate item, on paper only:** [bounded-rates.md](bounded-rates.md) gives closer limits when the spike probability always stays between two known values. The first AI referee wrote it, one more AI session repaired one step, and the second referee checked the result.
 
-**Limits.** The result is about exact probabilities in a model with at most one spike per bin. It is not about estimates from recordings, and it says nothing about brains or patients. The share is not the loss from choosing a wrong stimulus filter. With several spikes per bin there is no positive lower limit, see [CONJECTURES.md](CONJECTURES.md).
+**Limits.** The result is about exact probabilities in a model with at most one spike per bin. The same limits hold for the plug-in (histogram) estimates of the 2015 paper, with $`\rho`$ replaced by the observed fraction of bins with a spike. The result does not say how close such estimates are to the true share, and it says nothing about brains or patients. The share is not the loss from choosing a wrong stimulus filter. With several spikes per bin there is no positive lower limit, see [CONJECTURES.md](CONJECTURES.md).
 
 ## Credit
 
@@ -56,4 +58,4 @@ We found no earlier proof. We do not claim to be first, see [PRIOR_WORK.md](PRIO
 
 `bash verify.sh` takes about half a minute without Lean and 45 seconds with it. The Lean step uses up to 5 GB of memory. It needs Python 3. Two of the programs also need `mpmath` and are skipped without it. The Lean step needs Lean 4.33.1 and a built Mathlib; set `FC` to a project that has it. If Lean is missing, the script says so and ends with exit code 77.
 
-The programs test the theorem on random models and close to both limits, and recompute the table and the example. Five altered statements must be rejected, for example the lower limit raised by one part in a million. The proofs do not depend on these runs.
+The programs test the theorem on random models and close to both limits, and recompute the table and the example. Four altered statements must be rejected, and a fifth by Lean if it runs, for example the lower limit raised by one part in a million. The proofs do not depend on these runs.

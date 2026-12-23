@@ -1,6 +1,6 @@
 # When the spike probability is bounded
 
-> **Status: written by an AI referee and checked by one more AI session. No human review.** The referee of [proof.md](proof.md) wrote this note. The AI session that built this page read it line by line, repaired step 4 (see the end) and tested it with its own program. Nobody else has read the repaired step. Proved by hand, not in Lean. It is a routine calculation, and its tool is known: Theorem 6 of Sason and Verdú (2016) bounds the ratio of two f-divergences when the densities are bounded. We did not search the literature for this statement and do not claim that it is new.
+> **Status: written by an AI referee and checked by two more AI sessions. No human review.** The referee of [proof.md](proof.md) wrote this note. The AI session that built this page read it line by line, repaired step 4 (see the end) and tested it with its own program. The second AI referee, on our other machine, read the whole note with the repaired step and found it sound. Proved by hand, not in Lean. It is a routine calculation, and its tool is known: Theorem 6 of Sason and Verdú (2016) bounds the ratio of two f-divergences when the densities are bounded. We did not search the literature for this statement and do not claim that it is new.
 
 **Setting.** As in proof.md: f(s) = P(spike | s), with mean ρ, not almost surely constant. Let m and M be the essential infimum and supremum of f, so 0 ≤ m < ρ < M ≤ 1. Let d(f‖ρ) = f ln(f/ρ) + (1−f) ln((1−f)/(1−ρ)), and for f ≠ ρ
 
