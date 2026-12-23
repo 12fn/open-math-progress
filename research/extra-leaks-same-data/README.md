@@ -103,8 +103,8 @@ In an *identifiable path/cycle model*, the product of the rates along each cycle
 
 ## What is not known
 
-* **Dimension below the maximum.** If the model with leaks everywhere does not have dimension $`|E|+|T|`$, condition (H) is enough but not needed. We do not know the right condition.
-* **Fewer leaks than $`|T|`$.** Theorem B does not say when such models are identifiable. For directed cycles this is known (Ahmed and others 2026, see Credit). For two-way paths and some two-way trees, the two unrefereed 2026 results listed there claim an answer.
+* **Dimension below the maximum.** If the model with leaks everywhere does not have dimension $`|E|+|T|`$, condition (H) is enough but not needed. [A later page](../leak-dimension-formula/README.md) gives an exact test by linear algebra at one generic matrix. We do not know a condition that can be read off the graph.
+* **Fewer leaks than $`|T|`$.** Theorem B does not say when such models are identifiable. For directed cycles this is known (Ahmed and others 2026, see Credit). For two-way paths and some two-way trees, the two unrefereed 2026 results listed there claim an answer. [A later page](../leak-dimension-formula/README.md) answers it when the dimension with leaks everywhere is $`|E|+|T|`$ and at most one sink has no leak: every leak needs a path of its own from an input or output.
 * **The maximal dimension itself.** Theorem B needs to know whether the dimension with leaks everywhere is $`|E|+|T|`$. We have no rule for reading this off a general graph. For two-way paths, the 2026 paper claims one.
 
 See [CONJECTURES.md](CONJECTURES.md).
