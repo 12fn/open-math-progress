@@ -1,0 +1,27 @@
+('1', '1', '2', '1') min S_m (m<=40,60,100,200) = 0.6137 l_up 448 l_low 92 | max|T_n-delta n|/delta over n<=60: 0.208
+    A and B agree on T_1..T_150 to 5.0e-16; Q-(T_n) to 4.2e-14; Q+ of A in B's bracket of relative width 3.9e-25 width-delta at n=150: 2.881e-04
+   (next set: explicit sub solution not evaluated: l > 600; only its conclusion on T_n is checked)
+('1', '1', '10', '1') min S_m (m<=40,60,100,200) = 0.6137 l_up 6 l_low 7387 | max|T_n-delta n|/delta over n<=60: 4.491
+    A and B agree on T_1..T_150 to 5.0e-16; Q-(T_n) to 3.2e-15; Q+ of A in B's bracket of relative width 5.6e-27 width-delta at n=150: -2.573e-03
+   (next set: explicit super solution not evaluated: l > 600; only its conclusion on T_n is checked)
+('1', '1', '11/10', '1') min S_m (m<=40,60,100,200) = 0.6137 l_up 44726 l_low 1 | max|T_n-delta n|/delta over n<=60: 4.981
+    A and B agree on T_1..T_150 to 1.9e-15; Q-(T_n) to 6.2e-13; Q+ of A in B's bracket of relative width 3.9e-23 width-delta at n=150: 3.096e-03
+   (next set: explicit sub solution not evaluated: l > 600; only its conclusion on T_n is checked)
+('1', '1', '101', '1') min S_m (m<=40,60,100,200) = 0.6137 l_up 1 l_low 911894 | max|T_n-delta n|/delta over n<=60: 8.797
+    A and B agree on T_1..T_150 to 5.0e-16; Q-(T_n) to 8.7e-17; Q+ of A in B's bracket of relative width 9.6e-29 width-delta at n=150: -6.011e-03
+('1', '3', '2', '1') min S_m (m<=40,60,100,200) = 0.5012 l_up 146 l_low 13 | max|T_n-delta n|/delta over n<=60: 0.219
+    A and B agree on T_1..T_150 to 5.0e-16; Q-(T_n) to 1.6e-13; Q+ of A in B's bracket of relative width 1.7e-24 width-delta at n=150: 6.969e-05
+('1', '20', '3', '1') min S_m (m<=40,60,100,200) = 0.2561 l_up 82 l_low 16 | max|T_n-delta n|/delta over n<=60: 0.237
+    program B at 1000 bits, order 110
+    A and B agree on T_1..T_150 to 4.9e-16; Q-(T_n) to 1.8e-13; Q+ of A in B's bracket of relative width 4.7e-07 width-delta at n=150: 1.057e-06
+   (next set: explicit super sub solution not evaluated: l > 600; only its conclusion on T_n is checked)
+('1', '3/10', '2', '1') min S_m (m<=40,60,100,200) = 0.6802 l_up 7800 l_low 2808 | max|T_n-delta n|/delta over n<=60: 0.267
+    A and B agree on T_1..T_150 to 9.6e-16; Q-(T_n) to 8.4e-15; Q+ of A in B's bracket of relative width 1.3e-25 width-delta at n=150: 6.480e-04
+   (next set: explicit sub solution not evaluated: l > 600; only its conclusion on T_n is checked)
+('2', '1', '5', '1') min S_m (m<=40,60,100,200) = 0.6586 l_up 121 l_low 9148 | max|T_n-delta n|/delta over n<=60: 3.922
+    A and B agree on T_1..T_150 to 5.0e-16; Q-(T_n) to 3.5e-15; Q+ of A in B's bracket of relative width 2.8e-27 width-delta at n=150: -2.509e-03
+   (next set: explicit super sub solution not evaluated: l > 600; only its conclusion on T_n is checked)
+('5', '1/2', '4', '3') min S_m (m<=40,60,100,200) = 0.7047 l_up 2704413 l_low 15097 | max|T_n-delta n|/delta over n<=60: 4.513
+    A and B agree on T_1..T_150 to 5.0e-16; Q-(T_n) to 4.9e-16; Q+ of A in B's bracket of relative width 2.1e-23 width-delta at n=150: 3.610e-03
+inequality (7.1) and the d->infinity comparison (m=3, eps=1/2, d=1e12) hold for n<=40
+ALL CHECKS PASSED

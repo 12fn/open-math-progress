@@ -1,0 +1,9 @@
+steps 12430 t=372
+fare 2 x 0.4621 y 1.8484 rho 0.7913 kap 0.4621 kap' 0.5000 sigma 0.2953 sigma' 0.8341 l_up 420 l_low 18 range of T_n-delta n: 0.030 0.246
+fare 3 x 0.4621 y 1.8484 rho 0.7913 kap 0.0000 kap' 0.5410 sigma 0.4962 sigma' 0.7425 l_up 149 l_low 91 range of T_n-delta n: -0.026 0.001
+S1 points 76051 with u<-g-: 14893 violations 0 min ub/g+ at left end 2.0153 min -ul/d at right end 1.3468
+steps 25055 t=379
+fare 2 x 0.5493 y 1.6479 rho 0.8621 kap 0.5493 kap' 0.5000 sigma 0.2828 sigma' 0.7995 l_up 1094 l_low 80 range of T_n-delta n: -0.013 0.025
+fare 3 x 0.5493 y 1.6479 rho 0.8621 kap 0.5493 kap' 0.6068 sigma 0.2828 sigma' 0.6600 l_up 1094 l_low 292 range of T_n-delta n: -0.013 0.086
+fare 4 x 0.5493 y 1.6479 rho 0.8621 kap 0.0000 kap' 0.6068 sigma 0.5428 sigma' 0.6600 l_up 69 l_low 1305 range of T_n-delta n: -0.064 -0.030
+S2 points 95355 with u<-g-: 40817 violations 0 min ub/g+ at left end 1.8425 min -ul/d at right end 1.5152
