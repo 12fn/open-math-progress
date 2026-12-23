@@ -1,0 +1,202 @@
+== Worked examples
+two compartments: with extra leak [1 5 4] y = [1 2] u; without [1 5 4] y = [1 2] u; EQUAL
+   scale factor 1/2; the rescaling of the proof gives exactly the second rate set: True
+three compartments: with extra leak [1 9 24 18] y = [1 2] u; without [1 9 24 18] y = [1 2] u; EQUAL
+   scale factor 1/2; the rescaling of the proof gives exactly the second rate set: True
+   (s+2)/((s+1)(s+4)) = (1/3)/(s+1) + (2/3)/(s+4): True
+== Altered example: one leak rate changed
+two compartments: with extra leak [1 5 4] y = [1 2] u; without [1 501/100 201/50] y = [1 2] u; DIFFERENT
+three compartments: with extra leak [1 9 24 18] y = [1 2] u; without [1 901/100 481/20 903/50] y = [1 2] u; DIFFERENT
+   rejected, as it should be
+== Theorem A by ranks
+own_rank_check: leaks=contain models=600 non-maximal=493 violations=0
+== Altered statement: leaks everywhere except at the output
+own_rank_check: leaks=miss-output models=600 non-maximal=480 violations=115
+   rejected, as it should be
+== Referee's rank program
+n 1 ['all', '1']
+   models 2
+   conjecture hypotheses met 2
+     and not maximal 0
+   B2 tested 4
+   B2 tested, H false 2
+   A tested 2
+   A tested, conj 5.7 non-maximal 0
+   B1 tested 2
+   B1 tested, T not in L 0
+   B3 tested 2
+   C: b<->c tested 2
+   C: maximal 2
+   C: c<->d tested 2
+   C: d true 2
+   VIOLATIONS 0 []
+   small kept []
+n 2 ['all', '1']
+   models 68
+   conjecture hypotheses met 24
+     and not maximal 4
+   A tested 84
+   A tested, conj 5.7 non-maximal 4
+   B1 tested 84
+   B1 tested, T not in L 8
+   non-maximal, H false 66
+      dimension kept anyway 38
+   B3 tested 68
+   C: b<->c tested 60
+   C: maximal 38
+   B2 tested 152
+   B2 tested, H false 102
+   C: maximal, outside 10.1 hypotheses 18
+   C: c<->d tested 24
+   C: d true 20
+   VIOLATIONS 0 []
+   small kept [([], (0,), (1,), (1,), 1), ([], (0,), (0, 1), (0,), 1), ([], (1,), (0,), (0,), 1), ([], (1,), (0, 1), (1,), 1), ([], (0, 1), (0,), (0,), 1), ([], (0, 1), (0,), (0,), 1)]
+n 3 ['all', '1']
+   models 6032
+   conjecture hypotheses met 1344
+     and not maximal 606
+   A tested 9728
+   A tested, conj 5.7 non-maximal 1302
+   B1 tested 11960
+   B1 tested, T not in L 3240
+   non-maximal, H false 15225
+      dimension kept anyway 7290
+   B3 tested 9440
+   C: b<->c tested 5216
+   C: maximal 2687
+   B2 tested 21496
+   B2 tested, H false 16451
+   C: maximal, outside 10.1 hypotheses 1769
+   C: c<->d tested 1548
+   C: d true 918
+   VIOLATIONS 0 []
+   small kept []
+n 4 ['1500', '5']
+   models 1500
+   conjecture hypotheses met 622
+     and not maximal 559
+   non-maximal, H false 7267
+      dimension kept anyway 4332
+   B1 tested 9624
+   B1 tested, T not in L 4909
+   B3 tested 5155
+   A tested 5877
+   A tested, conj 5.7 non-maximal 2426
+   C: b<->c tested 1019
+   C: maximal 119
+   C: c<->d tested 652
+   C: d true 58
+   B2 tested 1904
+   B2 tested, H false 1177
+   C: maximal, outside 10.1 hypotheses 61
+   VIOLATIONS 0 []
+   small kept []
+n 5 ['600', '8']
+   models 600
+   conjecture hypotheses met 184
+     and not maximal 170
+   A tested 1891
+   A tested, conj 5.7 non-maximal 583
+   B1 tested 1843
+   B1 tested, T not in L 642
+   B3 tested 992
+   non-maximal, H false 748
+      dimension kept anyway 388
+   C: b<->c tested 336
+   C: maximal 26
+   C: c<->d tested 167
+   C: d true 12
+   B2 tested 182
+   B2 tested, H false 68
+   C: maximal, outside 10.1 hypotheses 14
+   VIOLATIONS 0 []
+   small kept []
+== Referee's exact checks
+Theorem A part 2, exact, both directions: 250 models, 82 with C nonempty, failures 0
+Ex 3.21 first In 1 Out 2 full dim 7 {(1, 2): (7, True), (1, 3): (6, False), (1, 4): (6, False), (2, 3): (7, True), (2, 4): (7, True), (3, 4): (6, False)}
+Ex 3.21 first In 2 Out 1 full dim 3 {(1, 2): (3, True), (1, 3): (3, False), (1, 4): (3, False), (2, 3): (3, True), (2, 4): (3, True), (3, 4): (3, False)}
+Ex 3.21 second In 1 Out 2 full dim 7 {(1, 2): (7, True), (1, 3): (6, False), (1, 4): (7, True), (2, 3): (7, True), (2, 4): (6, False), (3, 4): (7, True)}
+Ex 3.21 second In 2 Out 1 full dim 6 {(1, 2): (6, True), (1, 3): (6, False), (1, 4): (6, True), (2, 3): (6, True), (2, 4): (6, False), (3, 4): (6, True)}
+Ex 5.3 unreduced dim 4 max 4
+E empty, In 1 Out 2: dims 1 1 max 2, H False
+stated example dims 3 3 max 4, H False
+Ex 5.3 after cancelling (s-a33): dim 3
+== Theorem A in exact fractions
+all identities exact; {'trials': 2998, 'not_output_connectable': 1297, 'multi_output': 778, 'proper_L': 2191, 'singular': 2} largest n 8
+== Theorem C
+n 2 {('one output', 'tested'): 6, ('one output', 'maximal'): 5, ('one output', 'maximal, not strongly io connected'): 1, ('one output', 'path/cycle rank tested'): 5, ('one input', 'tested'): 1, ('one input', 'maximal'): 1, ('one input', 'maximal, not strongly io connected'): 0, ('one input', 'path/cycle rank tested'): 1} no failure
+n 3 {('one output', 'tested'): 224, ('one output', 'maximal'): 123, ('one output', 'maximal, not strongly io connected'): 19, ('one output', 'path/cycle rank tested'): 186, ('one input', 'tested'): 72, ('one input', 'maximal'): 49, ('one input', 'maximal, not strongly io connected'): 0, ('one input', 'path/cycle rank tested'): 72} no failure
+n 4 {('one output', 'tested'): 4443, ('one output', 'maximal'): 1632, ('one output', 'maximal, not strongly io connected'): 137, ('one output', 'path/cycle rank tested'): 3820, ('one input', 'tested'): 2129, ('one input', 'maximal'): 1006, ('one input', 'maximal, not strongly io connected'): 0, ('one input', 'path/cycle rank tested'): 2129} no failure
+== Theorems A and B by ranks
+n 2 ['all', '1', 'exact'] 0.0 s
+   models 12
+   output connectable, one output 6
+     of these non-maximal 1
+   A tested 16
+   B sufficiency tested 16
+   B equivalence tested 20
+     criterion false 12
+   non-maximal, criterion fails 3
+     yet dimension kept 2
+  examples {'kept': ([(0, 1), (1, 0)], (1,), (0,), (0,), 3, 3)}
+   violations 0
+n 3 ['all', '1', 'exact'] 0.1 s
+   models 236
+   output connectable, one output 118
+     of these non-maximal 52
+   A tested 472
+   B sufficiency tested 593
+   B equivalence tested 528
+     criterion false 354
+   non-maximal, criterion fails 246
+     yet dimension kept 104
+  examples {'kept': ([(0, 1), (1, 0), (2, 0)], (1,), (0,), (0,), 4, 4)}
+   violations 0
+n 4 ['all', '1', 'mod'] 13.8 s
+   models 10704
+   output connectable, one output 6312
+     of these non-maximal 3912
+   A tested 32864
+   B sufficiency tested 56522
+   B equivalence tested 38400
+     criterion false 27937
+   non-maximal, criterion fails 35122
+     yet dimension kept 12405
+  examples {'kept': ([(0, 1), (1, 0), (2, 0), (3, 0)], (1,), (0,), (0,), 5, 5)}
+   violations 0
+n 5 ['random', '15000', '5', 'mod'] 12.1 s
+   models 15000
+   output connectable, one output 4415
+     of these non-maximal 3928
+   A tested 39722
+   B sufficiency tested 40084
+   non-maximal, criterion fails 8359
+     yet dimension kept 2688
+   B equivalence tested 2922
+     criterion false 1144
+  examples {'kept': ([(2, 4), (4, 0), (0, 1), (3, 2), (1, 4), (2, 3), (4, 1), (0, 3)], (2,), (1,), (4,), 8, 8)}
+   violations 0
+n 6 ['random', '8000', '6', 'mod'] 8.0 s
+   models 8000
+   output connectable, one output 1777
+     of these non-maximal 1586
+   A tested 21559
+   B sufficiency tested 19419
+   non-maximal, criterion fails 3129
+     yet dimension kept 963
+   B equivalence tested 1146
+     criterion false 416
+  examples {'kept': ([(2, 1), (0, 4), (4, 2), (4, 3), (3, 2), (1, 2), (5, 4), (4, 0), (2, 4), (2, 0)], (1,), (0,), (2,), 9, 9)}
+   violations 0
+== Two rank programs compared
+ranks agree on 4514 models
+== Lean: part 2 of Theorem A
+'ExtraLeaks.coeffPoly_eq_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtraLeaks.theoremA_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtraLeaks.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtraLeaks.theoremA_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtraLeaks.theoremA_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtraLeaks.theoremA_general_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtraLeaks.theoremA_two_leak_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtraLeaks.params_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL CHECKS PASSED
