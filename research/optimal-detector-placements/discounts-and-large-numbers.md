@@ -308,7 +308,7 @@ The smallest margin is only $`1.5\cdot10^{-5}`$, after error terms of about $`3\
 
 ## 10. Proof of the addendum
 
-The four inequalities are strict at $`M_0`$ and both sides are continuous in $`(d,\nu)`$. So they hold for $`d`$ in an interval $`I`$ and $`\nu`$ in intervals $`J_1,J_2`$ around $`1/4`$ and $`1`$, for all $`M\ge M_0`$. Fix $`M`$. By proof.md, section 2, the triangle has finitely many cells, and on each of them $`V(v)`$ is a polynomial in $`(f,d)`$, for $`v\ne1^M`$ or with an empty site. Here $`1^M`$ is not optimal, because $`T_1>0`$.
+The four inequalities are strict at $`M_0`$ and both sides are continuous in $`(d,\nu)`$. So they hold for $`d`$ in an interval $`I`$ and $`\nu`$ in intervals $`J_1,J_2`$ around $`1/4`$ and $`1`$, for all $`M\ge M_0`$. Fix $`M`$. By proof.md, section 2, the triangle has finitely many cells, and on each of them $`V(v)`$ is a polynomial in $`(f,d)`$, for $`v\ne1^M`$ or with an empty site. Here $`1^M`$, which has $`T_1=T_3=0`$, is not optimal: near $`\nu=1/4`$ an optimal placement has $`T_1>t_1`$, and near $`\nu=1`$ it has $`T_3>t_3`$.
 
 **Different partitions have different polynomials on each cell.** Put $`f=0`$ formally in the polynomial of a cell with ratio $`t`$ strictly inside. With no alarms anywhere the empty site is named and contributes 1. Otherwise a term survives only if all alarms are at one site $`i`$ and $`i`$ is named, that is $`a>t(v_i-a)`$ for its number $`a`$ of alarms. So the value is $`1+\sum_ih(v_i)`$ with
 
