@@ -26,7 +26,7 @@ Nothing here is proved. AI-generated. Notation follows [proof.md](proof.md). The
 
 ## 5. One given exchange rate
 
-**Question.** For fixed $`\gamma`$ and start, only some shares $`w`$ matter in the criterion. What is the sharp condition then? Known only for complete mixing ([remark in section 1.2](proof.md#12-if-c-fails)).
+**Question.** For fixed $`\gamma`$, number of windows and start, only some shares $`w`$ matter in the criterion. What is the sharp condition then? Known only for complete mixing ([remark in section 1.2](proof.md#12-if-c-fails)).
 
 ## 6. A uniform range for slow growth
 

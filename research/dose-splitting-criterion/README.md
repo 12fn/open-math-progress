@@ -37,7 +37,7 @@ Take no growth and the limit of short windows, in which each window acts as an i
 
 In words: for no mixture is there an amount below the largest one that has more effect per unit, where effect means $`-\ln\varphi_w`$.
 
-This is a condition on the coefficients for **all** exchange rates at once. For one given exchange rate, (C) is sufficient but not necessary.
+This is a condition on the coefficients for **all** exchange rates at once. For one given exchange rate, number of windows and start, (C) is sufficient but not necessary.
 
 ## The closed form for equal $`\beta`$
 
@@ -110,7 +110,7 @@ For equal $`\beta`$ the worst case is half the largest amount, in a mixture wher
 
 ## What this does not say
 
-* **The criterion is uniform over exchange rates.** For one given exchange rate, on/off can be optimal although (C) fails.
+* **The criterion is uniform over exchange rates.** For one given exchange rate, number of windows and start, on/off can be optimal although (C) fails.
 * **It is for no growth and instantaneous windows.** For windows of finite length we have it only for equal $`\beta`$, and only in the direction that (C) is enough. With growth there is only Corollary 3, without a bound on how slow is slow enough.
 * **Growth can change the picture.** The minimizers of Theorem 3 and of the five examples need fast growth. (C) fails in all five examples, in floating point. That is consistent, but it does not explain why the minimizers of the model leave part of the total unused there.
 * **Theorems 2 and 3 say that such coefficients exist.** They do not say that they are typical. Those in the proofs are extreme. We have no certified example for 30 windows.
