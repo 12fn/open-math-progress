@@ -91,7 +91,7 @@ moves to the other.
 - **Three piles.** For odd m the position ((m−1)/2, (m−1)/2, 0) violates (i), so the formula is false for
   every odd m. For m ≡ 2 (mod 4) condition (ii) fails and the computer search finds mismatches
   (`check_n3.out`, piles ≤ 30, m ≤ 41: zero mismatches exactly for 4 | m; an earlier survey run with piles ≤ 40,
-  m ≤ 40 agrees). For m ≡ 3 (mod 4) there are only 1 to 5 mismatches in that range; that case is open here.
+  m ≤ 40 agrees). For m ≡ 3 (mod 4) there are only 1 to 5 mismatches in that range; we did not settle that case. The README names a later study that does.
 - **Four or more piles.** For odd m, ((m−1)/2, (m−1)/2, 0, 0, …) violates (i), so the formula is false.
   For even m ≥ 2, (1, 1, a, a, 0, …) with 2a + 2 = m violates (ii), so the proof does not apply, and the
   computer search finds mismatches for every 1 ≤ m ≤ 25 with four piles ≤ 14 and every 1 ≤ m ≤ 17 with

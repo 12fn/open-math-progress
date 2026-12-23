@@ -25,7 +25,7 @@ For m = 4k (k ≥ 0) the P-positions of three-pile Nim with one pass, allowed on
       'PassNim.outcome_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 - `faithfulness.md` compares the paper's text with the Lean definitions.
-- Paper-only extras (`proof.md` §4, with brute force outside Lean): for **two** piles the same formula holds exactly for m ≡ 0, 3 (mod 4); for three piles it fails for odd m and for m ≡ 2 (mod 4), while m ≡ 3 (mod 4) shows only 1–5 mismatches in range and is open here; for four or more piles it fails (example: four piles, m = 4, (1,1,1,2) with the pass is a P-position with nim-sum 3). Whether the prior solution covers the two-pile case was not checked.
+- Paper-only extras (`proof.md` §4, with brute force outside Lean): for **two** piles the same formula holds exactly for m ≡ 0, 3 (mod 4); for three piles it fails for odd m and for m ≡ 2 (mod 4), while m ≡ 3 (mod 4) shows only 1–5 mismatches in range and was left open here. That case is settled elsewhere: the study [nim-total-pass-threshold](https://github.com/richcfno1/formal-math-studies/tree/main/studies/nim-total-pass-threshold) (search record dated 20 December 2026) states, with a Lean proof that we have not rerun, that for three piles the formula holds exactly at the positive thresholds divisible by four, and classifies the positive thresholds for every number of piles; for four or more piles it fails (example: four piles, m = 4, (1,1,1,2) with the pass is a P-position with nim-sum 3). Whether the prior solution covers the two-pile case was not checked.
 
 ## Reproduce
 
