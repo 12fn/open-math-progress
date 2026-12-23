@@ -352,7 +352,7 @@ H>0,\quad H-\beta^2\hat p^2>0,\quad H-\beta R^2>0,\quad\omega^2\Theta-\Lambda=(1
 
 Each quantity in (7) is a quotient of integer polynomials in $`(\beta,m,x)`$. The programs factor numerators and denominators, and show that every factor has one strict sign on the cell.
 
-*Method of `check_B.py` (cells 1 to 4) and `check_Bplus.py` (cells 5 to 16).* Lower ends 1/10, 1/5, 1/3 and 1 in $`\beta`$ are replaced by slightly smaller numbers, so that closed ranges are covered. Cut the cell into finitely many boxes. On each one replace a variable $`v`$ in $`(l,h]`$ by $`v=l+(h-l)/(1+t)`$, and $`v\ge l`$ by $`v=l+t`$, with $`t\ge0`$, and clear denominators. The polynomial in the new variables has only nonnegative coefficients and a positive constant term, so it is positive. The largest polynomial has 709 terms.
+*Method of `check_B.py` (cells 1 to 4) and `check_Bplus.py` (cells 5 to 16).* Lower ends 1/10, 1/5, 1/3, 1 and 6 in $`\beta`$ are replaced by slightly smaller numbers, so that closed ranges are covered. Cut the cell into finitely many boxes. On each one replace a variable $`v`$ in $`(l,h]`$ by $`v=l+(h-l)/(1+t)`$, and $`v\ge l`$ by $`v=l+t`$, with $`t\ge0`$, and clear denominators. The polynomial in the new variables has only nonnegative coefficients and a positive constant term, so it is positive. The largest polynomial has 709 terms.
 
 *Method of `second_reading.py`.* This is a separate program with Bernstein coefficients in whole numbers, see the comments in the file.
 

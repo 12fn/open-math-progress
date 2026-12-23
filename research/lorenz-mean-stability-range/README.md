@@ -1,6 +1,6 @@
 # In the Lorenz system, when does a steady state have the largest average of x²z?
 
-> **Checking status (22 December 2026): AI-generated, read by AI referees, no human review.** The theorems were written by an AI agent (Anthropic Claude). One separate AI referee read Theorem A. Two others read Theorem B, one after the other, and the second read the larger ranges (a) to (e). The last three ranges, (f) to (h), were written by that second referee and checked by one more AI session with its own program. No further referee has read them. All referees are Claude too. Nobody has repeated the checks on a second computer yet. **Lean checks the bound in Theorem A and a part of Theorem B, not everything**, see below.
+> **Checking status (23 December 2026): AI-generated, read by AI referees, no human review.** The theorems were written by an AI agent (Anthropic Claude). One separate AI referee read Theorem A. Two others read Theorem B, one after the other, and the second read the larger ranges (a) to (e). The last three ranges, (f) to (h), were written by that second referee and checked by one more AI session with its own program. **Re-checked on our other machine by a separate AI session** (also Claude): it read the whole proof, derived identity (5) again, proved the inequalities in all 16 cells with its own programs and another method, and compiled the Lean files again. It found no wrong theorem and no gap, and corrected a few sentences here. It opened no sources and made no search for earlier work. **Lean checks the bound in Theorem A and a part of Theorem B, not everything**, see below.
 
 **For $`\sigma\le\beta+1`$ the steady states $`C_\pm`$ always have the largest long-time average of $`x^2z`$, for every $`r>1`$.** For larger $`\sigma`$ the same holds in the eight ranges of parameters listed below, for all $`r`$ up to the value where the steady states lose their stability. The first statement also covers parameters where stable oscillations exist next to the stable steady states.
 
@@ -25,7 +25,7 @@ David Goluskin asked this in 2018 for the classical values $`\sigma=10`$, $`\bet
 | Start $`(x,y,z)`$ | What happens | Average of $`x^2z`$ |
 |---|---|---|
 | $`(4,\ 2.7,\ 199)`$ | settles in a steady state | 39601 |
-| $`(1,\ 2,\ 139.3)`$ | oscillates forever, as far as we can see | about 37950 |
+| $`(1,\ 2,\ 139.3)`$ | oscillates forever, as far as we can see | about 37940 |
 
 So here not every motion seems to settle down. Theorem A says that none of them can exceed 39601, however it moves. The table is an illustration, not a proof.
 
@@ -63,7 +63,7 @@ r_H=\frac{\sigma(\sigma+\beta+3)}{\sigma-\beta-1}.
 | $`\beta<1/10`$ | every $`\sigma>\beta+1`$ |
 | $`1/10\le\beta\le8/3`$ | $`\sigma>16(\beta+1)`$, but for $`\beta=8/3`$ only $`\sigma>60`$ |
 | $`8/3<\beta\le4`$ | $`\sigma>13(\beta+1)`$ |
-| $`4<\beta<6`$ | $`\sigma>3(\beta+1)`$, so for example all $`\sigma`$ from there to $`8(\beta+1)`$ |
+| $`4<\beta<6`$ | $`\sigma>3(\beta+1)`$. Up to $`\sigma=\frac{27}4(\beta+1)`$ a later addition closes this gap, see [CONJECTURES.md](CONJECTURES.md) |
 | $`6\le\beta\le10`$ | $`\sigma>8(\beta+1)`$ |
 | $`10<\beta\le20`$ | $`\sigma>6(\beta+1)`$ |
 | $`20<\beta\le40`$ | $`\sigma>5(\beta+1)`$ |
@@ -75,9 +75,9 @@ r_H=\frac{\sigma(\sigma+\beta+3)}{\sigma-\beta-1}.
 ## Where Theorem A says something new to us, and where it does not
 
 * **The strip $`(2\beta+1)/3<\sigma\le\beta+1`$ is the main point.** Ovsyannikov, Rademacher, Welter and Lu (2023) show that here, for all large $`r`$, a stable periodic motion exists. The steady states are stable too. So not every motion converges to a steady state, and no theorem on convergence can give the bound. The number $`(2\beta+1)/3`$ also appears in work of X. Chen (1996) on orbits that leave the origin and return to it.
-* **Easy or known parts.** For $`\sigma\le1`$ the bound follows from known facts (an identity in Goluskin's Table 5 and Malkus's bound on the mean of $`z`$), and for $`\beta\ge2\sigma`$ every trajectory converges to an equilibrium. Every trajectory also converges for $`r<(\beta+1)(\beta+\sigma)/\sigma`$, by a result of Leonov and others, as quoted by Parker. The substantive range is $`1<\sigma\le\beta+1`$ with $`\beta<2\sigma`$. Numerically, periodic and apparently chaotic motion exists in part of that range.
+* **Easy or known parts.** For $`\sigma\le1`$ the bound follows from known facts (an identity in Goluskin's Table 5 and Malkus's bound on the mean of $`z`$), and for $`\beta\ge2\sigma`$ every trajectory converges to an equilibrium. Every trajectory also converges for $`r<(\beta+1)(\beta+\sigma)/\sigma`$, by a result of Leonov and others, as quoted by Parker. (The original theorem has further conditions on the parameters, see [PRIOR_WORK.md](PRIOR_WORK.md).) The substantive range is $`1<\sigma\le\beta+1`$ with $`\beta<2\sigma`$. Numerically, periodic and apparently chaotic motion exists in part of that range.
 * **The proof is short once found.** It is a few lines of algebra from known identities. We make no claim that it is deep.
-* **Goluskin's conjecture is not settled here.** Goluskin (arXiv:1610.05335, section 3.3 and conclusion) conjectures the bound mean(x²z) ≤ β(r−1)² at the standard parameters (β, σ, r) = (8/3, 10, 28), and proves it there up to a factor 1.0000003. We prove the sharp bound in a different parameter range, σ ≤ β+1 with every r > 1. The standard parameters are outside this range, so the conjecture itself remains open here. Theorem B does not reach them either, since $`r_H\approx24.74`$.
+* **Goluskin's conjecture is not settled here.** Goluskin (arXiv:1610.05335, section 3.3 and conclusion) conjectures the bound mean(x²z) ≤ β(r−1)² at the standard parameters (β, σ, r) = (8/3, 10, 28), and proves it there up to a factor 1.0000003. We prove the sharp bound in a different parameter range, σ ≤ β+1 with every r > 1. The standard parameters are outside this range, and Theorem B does not reach them either, since $`r_H\approx24.74`$. They are treated on our [earlier page](../lorenz-mean-x2z/README.md), which proves the bound for $`r\le35.5`$. The case $`r=28`$ was claimed first by Yue Ma, see [PRIOR_WORK.md](PRIOR_WORK.md).
 * **Possible overlap.** Goluskin already reports, without giving parameter values or a proof, that quartic auxiliary functions give the sharp bound at some other values of β and σ. The certificate here is quartic and makes this explicit for all σ ≤ β+1.
 * **The classical case is only a check.** Theorem B contains $`\sigma=10`$, $`\beta=8/3`$, $`r\le24.7368`$. That is already on our earlier page.
 
@@ -97,7 +97,7 @@ The derivative of a bounded quantity averages to zero over a long time. So it is
 
 The first two terms are not negative exactly because $`\sigma\le\beta+1`$. For $`\beta\ge2\sigma`$ every motion settles in a steady state, which is a separate short argument. For $`\sigma>1`$ the hidden step is a *lower* bound on the average of $`w^2`$. The upper bound on the fluctuation of $`z`$ known since Knobloch (1979) points the other way.
 
-*Theorem B.* For $`\sigma>\beta+1`$ the bound can be restated: a certain combination $`\varphi`$ of $`x^2`$ and $`z`$ must not oscillate faster, on average, than the frequency at which the steady states start to oscillate at $`r_H`$. This is a statement about invariant measures, or on one motion about one limsup of a difference. The proof uses a quartic $`V`$ with five free constants. A table with 16 cells fixes them. What remains are inequalities between polynomials in three variables, which computer programs prove with whole numbers only.
+*Theorem B.* For $`\sigma>\beta+1`$ the bound can be restated: a certain combination $`\varphi`$ of $`x^2`$ and $`z`$ must not oscillate faster, on average, than the frequency at which the steady states start to oscillate at $`r_H`$. This is a statement about invariant measures, or on one motion about one limsup of a difference. The proof uses a quartic $`V`$ with five constants. A table with 16 cells gives three of them, and two linear equations give the others. What remains are inequalities between polynomials in three variables, which computer programs prove in exact rational arithmetic.
 
 ## What Lean proves and what it does not
 

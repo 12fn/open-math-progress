@@ -83,4 +83,4 @@ if [ "$LEANOUT" -ne 0 ]; then
   echo "FAILED: Lean"
   exit 1
 fi
-echo "VERIFY FINISHED: every check that was run has passed."
+echo "VERIFY FINISHED: every check that was run has passed. Parts marked SKIPPED above were not run."
