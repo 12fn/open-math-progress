@@ -1,0 +1,25 @@
+1. All identities of PROOF.md hold as identities between polynomials
+2. uvw = 1:  2000 random configurations, all three vertices on AK, BL, CM in every one
+   uvw != 1: 2000 random configurations, no vertex on its line in any of them
+3. The special cases (product 1, D = K, D = K and E = L, a vertex at infinity) are as described
+4. Example: A = (0,1), B = (0,0), C = (1,0), ratios 2, 2, 3 and 1, 1, 1
+   D        (2/3, 0)
+   E        (1/3, 2/3)
+   F        (0, 1/4)
+   K        (1/2, 0)
+   L        (1/2, 1/2)
+   M        (0, 1/2)
+   H        (1/3, 1/3)
+   N        (3/13, 7/13)
+   Q        (2/11, 2/11)
+   P        (5/9, 2/9)
+   R        (8/29, 14/29)
+   S        (1/5, 6/25)
+   T        (15/31, 7/31)
+   G1       (1/9, 2/9)
+   G2       (3/5, 1/10)
+   G3       (2/7, 4/7)
+   G2T.G3R  (3/11, 5/11)
+   G1S.G3R  (1/4, 1/4)
+   G1S.G2T  (3/7, 2/7)
+ALL TESTS PASS
