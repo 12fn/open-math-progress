@@ -1,0 +1,19 @@
+1. Formulas of Steps 0 and 2 to 5: exact, 200 random choices
+2. Table A: 12 rows, every printed number right, largest V(a)R(b) - U(b) = -0.0144
+   Table B: 11 rows, every printed number right, largest S(b) - 10.3 x(a) = -0.0350
+3. Step 4: 6(1 - rc + rho) at r = 0.95 is 1.6260 < 1.7, and 2 ln 2 - 1 > 1/4
+4. Equality for z/((1 - xz)(1 - yz)), and T_33 = -208 for z/(1 - iz)^2: exact
+5. Floating point: 40000 random functions of U, a_2 free: |H_2(1)|, |H_2(2)|, |H_2(3)| <= 1,
+   no negative pivot of the 4 x 4 matrix, (1), (2) and |T_33| <= 208 hold (up to rounding)
+   smallest room in (2) divided by 1 - r: 1.09 (the proof has 0.01)
+   no negative pivot of the 12 x 12 matrix of c_0, ..., c_11 for 5000 functions (an open question, no proof)
+6. Planted errors
+   a wrong constant in sigma_2: caught (c_3)
+   a row of table A left out: caught (table A)
+   a row of table B left out: caught (table B)
+   table B stops too early: caught (table B)
+   a changed digit in table A: caught (printed number 0.2145)
+   more room than there is: caught (table A)
+   11.9 in place of 12 in (1): caught ((1))
+   a_2 outside the permitted set: caught (|T_33| <= 208)
+ALL TESTS PASS

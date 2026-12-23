@@ -36,6 +36,7 @@ Notation: f(z) = z + a₂z² + … is analytic in the disk |z| < 1, and a_n is `
 ## What is not proved
 
 * The bound for Hankel determinants of every order (Theorem 3 of the page).
+* Part 2 of the page: the bound for |a₃a₅ − a₄²| without the condition a₂ = 0, and what follows from it ([proof by hand](../whole-class-n3.md)).
 * The remarks of the page. In particular nothing is said about functions in U with a₂ ≠ 0, and nothing about whether the result is new.
 
 ## How to check it
