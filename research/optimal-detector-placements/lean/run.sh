@@ -2,12 +2,12 @@
 # Compiles the 14 Lean files in a temporary folder, checks the axioms, replays the result with leanchecker,
 # and confirms that two altered versions are rejected.
 # Needs Lean 4.33.1 and a built Mathlib. Set FC to a checkout of formal-conjectures (or any Lake project with that Mathlib).
-# Exit status: 0 passed, 2 not run (no Lean or no Mathlib), 1 failed.
+# Exit status: 0 passed, 77 not run (no Lean or no Mathlib), 1 failed.
 set -euo pipefail
 cd "$(dirname "$0")"
 FC=${FC:-$HOME/lean/formal-conjectures}
-command -v lean > /dev/null || { echo "LEAN NOT RUN: lean is not on the path."; exit 2; }
-ls -d "$FC"/.lake/packages/mathlib > /dev/null 2>&1 || { echo "LEAN NOT RUN: no built Mathlib found. Set FC to its project."; exit 2; }
+command -v lean > /dev/null || { echo "LEAN NOT RUN: lean is not on the path."; exit 77; }
+ls -d "$FC"/.lake/packages/mathlib > /dev/null 2>&1 || { echo "LEAN NOT RUN: no built Mathlib found. Set FC to its project."; exit 77; }
 if grep -nE '\b(sorry|admit|native_decide|axiom|implemented_by|extern)\b' ./*.lean; then
   echo "A Lean file uses a forbidden word." >&2; exit 1
 fi
@@ -29,7 +29,7 @@ if command -v leanchecker > /dev/null; then
   leanchecker $names
   echo "leanchecker accepts all 14 files"
 else
-  echo "leanchecker not found: replay SKIPPED"
+  echo "leanchecker not found. It comes with the Lean toolchain." >&2; exit 1
 fi
 
 reject() {  # file, sed command, description

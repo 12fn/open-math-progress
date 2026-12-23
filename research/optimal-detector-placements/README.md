@@ -1,6 +1,6 @@
 # Can the best detector placements always be put in order? Only up to eight detectors
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** One AI agent (Anthropic Claude) wrote the proofs and programs. One fresh AI referee (also Claude) read them, proved the case of up to eight detectors again with a separate program, found no mathematical error, and asked for six corrections to credit and wording, all applied. A separate AI audit looked for prior work. The part on [as many sites as detectors](equal-sites.md) was written by the AI referee and checked by one more AI session. **Lean covers only the failure for nine detectors**, on any number of places from nine on. Nothing has been re-checked on a second computer yet.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** One AI agent (Anthropic Claude) wrote the proofs and programs. One fresh AI referee (also Claude) read them, proved the case of up to eight detectors again with a separate program, found no mathematical error, and asked for six corrections to credit and wording, all applied. A separate AI audit looked for prior work. The part on [as many sites as detectors](equal-sites.md) was written by the AI referee and checked by one more AI session. **Lean covers only the failure for nine detectors**, on any number of places from nine on. **Re-checked on our other machine by a separate AI session** (also Claude): it went through the proofs by hand, ran all checks, and used its own programs for the case of up to eight detectors and for the examples. It found no gap, and one wrong sentence on this page, which has been corrected. It did not check the quotations or the statements about other papers.
 
 **The conjecture that the optimal placements of $`M`$ detectors can always be put in order, from spread out to concentrated, is true for every $`M\le8`$ and false for every $`M\ge9`$.** Both hold for every number of places $`N\ge M`$. W. A. Malik, N. C. Martins and A. Swami made the conjecture in 2011.
 
@@ -116,7 +116,7 @@ Lean does not cover $`M\le8`$, any $`M\ge10`$, the forced ladders, the examples 
 * Fewer places than detectors, $`N<M`$, is not treated.
 * The leads in the examples are small. The conjecture fails as an exact statement. How much is lost by keeping to a ladder was not studied.
 * The certificates for $`M\le8`$ are not meant to be read by hand.
-* Whether one fixed error rate is enough for $`M=9`$ to $`12`$ is open. See [CONJECTURES.md](CONJECTURES.md).
+* Whether one fixed error rate is enough for $`M=9`$ to $`12`$ and for $`M=14`$ is open. See [CONJECTURES.md](CONJECTURES.md).
 
 ## Running the checks
 

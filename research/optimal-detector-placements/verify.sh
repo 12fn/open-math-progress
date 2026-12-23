@@ -69,7 +69,7 @@ echo "== The referee's programs"
 echo "== Lean"
 status=0
 bash lean/run.sh || status=$?
-if [ "$status" -eq 2 ]; then
+if [ "$status" -eq 77 ]; then
   echo "SKIPPED: Lean"
   skipped="$skipped Lean"
 elif [ "$status" -ne 0 ]; then

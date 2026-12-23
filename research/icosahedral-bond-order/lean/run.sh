@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Compiles the six Lean files in a temporary folder and checks the axioms they use.
-# Needs Lean 4.33.1 and a built Mathlib. Set FC to a checkout of formal-conjectures (or any Lake project with that Mathlib).
+# Needs Lean 4.33.1 and a built Mathlib. Exit status 77 means "not run". Set FC to a checkout of formal-conjectures (or any Lake project with that Mathlib).
 set -euo pipefail
 cd "$(dirname "$0")"
 FC=${FC:-$HOME/lean/formal-conjectures}
-command -v lean > /dev/null || { echo "LEAN NOT RUN: lean is not on the path."; exit 2; }
-ls -d "$FC"/.lake/packages/mathlib > /dev/null 2>&1 || { echo "LEAN NOT RUN: no built Mathlib found. Set FC to its project."; exit 2; }
+command -v lean > /dev/null || { echo "LEAN NOT RUN: lean is not on the path."; exit 77; }
+ls -d "$FC"/.lake/packages/mathlib > /dev/null 2>&1 || { echo "LEAN NOT RUN: no built Mathlib found. Set FC to its project."; exit 77; }
 if grep -nE '\b(sorry|admit|native_decide|axiom|implemented_by|extern)\b' ./*.lean; then
   echo "A Lean file uses a forbidden word." >&2; exit 1
 fi
