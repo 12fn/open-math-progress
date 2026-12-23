@@ -59,6 +59,7 @@ if __name__ == "__main__":
     print("ten colours, red 37%%, nine others 7%% each: method 1 %.4f  socks %.4f  shoes %.4f" % (X, Y, Z))
     print("   errors: socks %.4f  shoes %.4f" % (X-Y, X-Z))
     print("   exact: method 1 =", X, " socks =", Y)
+    assert "%.3f %.3f %.3f" % (X, Y, Z) == "0.756 0.628 0.635"
     print("worst drawers with n+1 colours (socks: proved; shoes: best of the family p(n,x) only)")
     print("%6s | %8s %8s %8s %9s | %8s %8s %8s %9s" % ("n", "x", "method 1", "method 2", "error", "x", "method 1", "method 2", "error"))
     for n in (1, 2, 9, 99, 999, 9999):
@@ -72,3 +73,6 @@ if __name__ == "__main__":
             x, d = best(lambda z: method1(1, z)-shoes(1, z), 0.5, 0.999, 1e-5)
             row += " | %8.5f %8.5f %8.5f %9.6f" % (x, method1(1, x), shoes(1, x), d)
         print(row, flush=True)
+        assert " ".join(row.split()[2:6]) == {1: "0.69666 0.84063 0.77978 0.060847", 2: "0.58201 0.79498 0.71069 0.084294",
+            9: "0.35650 0.73421 0.60569 0.128522", 99: "0.13450 0.70507 0.53985 0.165227",
+            999: "0.04597 0.69876 0.52135 0.177409", 9999: "0.01494 0.69702 0.51566 0.181357"}[n]

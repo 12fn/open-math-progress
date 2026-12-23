@@ -15,10 +15,10 @@ def Yenum(x,be,N=60):
             if l<=m: tot+=w*sum(comb(m-l,j)*q**j*x**(m-l-j)*(1-be)**(m*(l+j)) for j in range(m-l+1))
             else: tot+=w*sum(comb(l-1-m,j)*q**j*x**(l-1-m-j)*(1-be)**(l*(m+j)) for j in range(l-m))
     return tot
-x=mp.mpf('0.3');e=mp.mpf('0.4'); s=x/(1-x); print(Yenum(x,e*e),Y(s/e,e))
+x=mp.mpf('0.3');e=mp.mpf('0.4'); s=x/(1-x); print(Yenum(x,e*e),Y(s/e,e)); assert abs(Yenum(x,e*e)-Y(s/e,e))<1e-12
 # pointwise conjecture Y>=Yt
 J=lambda a:mp.sqrt(mp.pi)/2*mp.exp(a*a/4)*mp.erfc(a/2)
 Yt=lambda c:2*c*(J(c)-J(2*c))
 mp.mp.dps=50
 worst=min(((Y(c,e)-Yt(c))/(e*Yt(c)*(1-Yt(c))),c,e) for c in [mp.mpf(10)**(mp.mpf(i)/6) for i in range(-9,10)] for e in [mp.mpf(1),mp.mpf('.9'),mp.mpf('.7'),mp.mpf('.5'),mp.mpf('.3'),mp.mpf('.1'),mp.mpf('.03'),mp.mpf('.01')])
-print("pointwise worst normalised gap",mp.nstr(worst[0],6),mp.nstr(worst[1],5),mp.nstr(worst[2],4))
+print("pointwise worst normalised gap",mp.nstr(worst[0],6),mp.nstr(worst[1],5),mp.nstr(worst[2],4)); assert abs(worst[0]-0.453)<0.001

@@ -1,6 +1,6 @@
 # Proofs of the five conjectures
 
-**Status.** Written by an AI agent (Claude) and read by one fresh AI referee (Claude, [report](audit-opus/AUDIT.md)), who found one gap in an extra (B5) and none in the proofs of the conjectures. Theorem A7 and the replacement for Lemma 1 in B5 were written by the referee. They were checked by the coordinating AI session and once more by the AI session that built this page, not by a second referee. No human has read any of this, and nothing is in Lean.
+**Status.** Written by an AI agent (Claude) and read by one fresh AI referee (Claude, [report](audit-opus/AUDIT.md)), who found one gap in an extra (B5) and none in the proofs of the conjectures. Theorem A7 and the replacement for Lemma 1 in B5 were written by the referee. A second AI referee (also Claude) then rederived every step of this file, these two parts included, and found no error. No human has read any of this, and nothing is in Lean.
 
 Part A (socks: Conjectures 1, 2, 3) is a proof on paper with no computation, apart from the decimals of the constant. Part B (shoes: Conjectures 4, 5) is a proof on paper plus two certified computations (Lemmas S5 and S6). "The paper" is Arratia and DeSalvo, [arXiv:1211.6486v2](https://arxiv.org/abs/1211.6486v2). Numbers of equations refer to that version.
 
@@ -56,7 +56,7 @@ l(c)=\frac{c^2}{1+c^2}-\int_0^\infty c^2te^{-ct}e^{-t^2/2}\,dt\qquad\text{(the p
 
 **Theorem A4 (Conjecture 2, every $`n`$).** Among all distributions on $`n+1`$ colours, $`D`$ is maximised by some $`p(n,x_n)`$.
 
-*Proof.* $`n=0`$ is trivial. Let $`n\ge1`$, $`D(p)>0`$ and $`S=\{X_i>Y_i\}`$. $`S`$ is not empty, so its complement has at most $`n`$ colours, and $`D(p)=X(S)-Y(S)\le f_n(c)=X(0)-Y(0)`$ computed for $`p(n,x)`$, $`x=c/(c+\sqrt n)`$. Hence $`D(p)\le D(p(n,x))`$. Here $`x>1/(n+1)`$: otherwise the special colour is a least likely one, the paper's Lemma 1 gives $`X(0)\le Y(0)`$, and $`D(p)\le0`$. Finally $`f_n`$ is continuous, $`f_n(c)\to0`$ as $`c\to0`$ or $`\infty`$, and $`f_n>0`$ for $`c>1/\sqrt n`$ (paper, Section 6), so a maximiser exists. ∎
+*Proof.* $`n=0`$ is trivial. Let $`n\ge1`$, $`D(p)>0`$ and $`S=\{X_i>Y_i\}`$. $`S`$ is not empty, so its complement has at most $`n`$ colours, and $`D(p)=X(S)-Y(S)\le f_n(c)=X(0)-Y(0)`$ computed for $`p(n,x)`$, $`x=c/(c+\sqrt n)`$. Hence $`D(p)\le D(p(n,x))`$. Here $`x>1/(n+1)`$: otherwise the special colour is a least likely one, the paper's Lemma 1 gives $`X(0)\le Y(0)`$, and $`D(p)\le0`$. (Directly: $`Y_i/p_i^2=\int_0^\infty\frac t{1+p_it}\prod_j(1+p_jt)e^{-p_jt}\,dt`$ strictly decreases in $`p_i`$. This also gives $`f_n(c)>0`$ for $`c>1/\sqrt n`$.) Finally $`f_n`$ is continuous, $`f_n(c)\to0`$ as $`c\to0`$ or $`\infty`$, and $`f_n>0`$ for $`c>1/\sqrt n`$ (paper, Section 6), so a maximiser exists. ∎
 
 **Theorem A5 (Conjecture 1 with the sharp constant).** $`\sup_pD(p)=l_0:=\max_cl(c)=0.18320006240871060603982\ldots`$, over finite and countable colour sets, and $`D(p)<l_0`$ for every $`p`$.
 
@@ -308,4 +308,4 @@ The paper's Lemma 1 (socks) is replaced as follows. With $`g(u)=2e^{-u}-e^{-2u}`
 \frac{Y_i}{p_i^2}=\int_0^\infty t\cdot\frac{\varphi(p_it)}{p_it}\prod_jg(p_jt)\,dt,
 ```
 
-which strictly decreases in $`p_i`$ because $`\varphi(u)/u`$ does. So $`X(0)>Y(0)`$ for $`p(n,x)`$ if $`x>1/(n+1)`$, and $`X(0)\le Y(0)`$ if $`x\le1/(n+1)`$. With this, the proofs of A2 to A5 apply: for every $`n`$ a maximiser on $`n+1`$ colours has the form $`p(n,x)`$, and the supremum is the same $`l^*`$. (Uniqueness of $`x`$ is not claimed.)
+which strictly decreases in $`p_i`$ because $`\varphi(u)/u`$ does. So $`X(0)>Y(0)`$ for $`p(n,x)`$ if $`x>1/(n+1)`$, and $`X(0)\le Y(0)`$ if $`x\le1/(n+1)`$. With this, the proofs of A2 to A5 apply: for every $`n`$ a maximiser on $`n+1`$ colours has the form $`p(n,x)`$, and the supremum is the same $`l^*`$. Step 4 of Theorem A6 up to its last sentence applies too, because the logarithm is strictly convex and $`T'`$, $`V'`$ have positive densities. So every maximiser on $`n+1`$ colours has this form, up to the names of the colours. (Uniqueness of $`x`$ is not claimed.)

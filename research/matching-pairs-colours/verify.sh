@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONOPTIMIZE=
 PY="${PYTHON:-python3}"
 mode="${1:-quick}"
+case "$mode" in quick|full) ;; *) echo "usage: bash verify.sh [full]" >&2; exit 2 ;; esac
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 skipped=0

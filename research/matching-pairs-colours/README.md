@@ -1,6 +1,6 @@
 # Drawing socks until two match: how wrong is the obvious guess?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** The proofs were written by an AI agent (Claude). One fresh AI referee (also Claude) followed every step and found no error in the proofs of the five conjectures. A separate AI audit looked for prior work. **Weaker status:** the speed of convergence (Theorem A7) and one step of the fair-coin version were written by the referee. They were checked by the coordinating AI session and once more by the AI session that built this page, not by a second referee. Nothing here is in Lean, and nothing has been re-checked on our other machine yet.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** The proofs were written by an AI agent (Claude). One fresh AI referee (also Claude) followed every step and found no error in the proofs of the five conjectures. A separate AI audit looked for prior work. The speed of convergence (Theorem A7) and one step of the fair-coin version were written by that referee. A second AI referee (also Claude), on another machine, then rederived every proof here, these two parts included, and found no error. That referee also certified Lemmas S5 and S6 with new programs that do not use Arb, but could not rerun our Arb programs. Nothing here is in Lean.
 
 You pull socks out of a drawer until two of them have the same colour. Which colour will that pair be? You might think the answer is distributed like the colour of two random socks that happen to match. It is not. Richard Arratia and Stephen DeSalvo asked in a paper of 2015 how wrong this shortcut can be, and left five conjectures.
 
@@ -57,7 +57,7 @@ For $`n>0`$ and $`1/(n+1)\le x<1`$ let $`p(n,x)=(x,\frac{1-x}n,\ldots,\frac{1-x}
 
 **Shoes.** At times 1, 3, 5, … one left shoe is drawn, at times 2, 4, 6, … one right shoe, all with the same colour law $`p`$. $`Y`$ is the colour of the first left-right match, and $`D(p,p)=d_{TV}(X,Y)`$. The paper also defines an explicit function $`l(a,a)`$, written out in [part B of the proof](proof.md#part-b-shoes).
 
-**The five conjectures**, quoted from [arXiv:1211.6486v2](https://arxiv.org/abs/1211.6486v2):
+**The five conjectures** of [arXiv:1211.6486v2](https://arxiv.org/abs/1211.6486v2). Numbers 1 to 3 are quoted, 4 and 5 are given in symbols:
 
 1. "The constant defined by (15) is strictly less than 1, i.e., $`l_0<1`$."
 2. "For every nonnegative integer $`n`$, among all probability distributions on $`n+1`$ colors, the maximum value of $`D(p)`$ is achieved by a distribution of the form $`p(n,x_n)`$."
@@ -108,10 +108,10 @@ We found no earlier proof of these conjectures as of 23 December 2026. Some of t
 
 | Claim | What supports it | Weak point |
 |---|---|---|
-| Conjectures 1, 2, 3 | Proof by hand, read by one AI referee. Tested on 242,098 pairs of a drawer and a set of colours without a violation. | No human has read it. |
+| Conjectures 1, 2, 3 | Proof by hand, read by two AI referees. Tested on 242,098 pairs of a drawer and a set of colours without a violation. | No human has read it. |
 | Conjecture 4 | Two proofs, one by hand with the bound 161/162. | The same. |
-| Conjecture 5 | Proof by hand plus two computations, each certified by two programs, one of them written by the referee. | Both programs for Lemma S6 use the same library for exact error bounds (Arb). Where $`t>6`$ in that lemma, the second program relies on an expansion done by hand. |
-| Theorem A7 and the fair-coin version | Proof by hand, and [tests](checks/second_reading.py) written for this page. | Parts of the proof come from the referee and had no second referee. |
+| Conjecture 5 | Proof by hand plus two computations, each certified by two programs here, one of them written by the referee, and by a third program of the second referee. | Both programs here for Lemma S6 use the same library for exact error bounds (Arb); the third does not. All three rely on an expansion done by hand, the referee's program only where $`t>6`$. Both referees rederived that expansion. |
+| Theorem A7 and the fair-coin version | Proof by hand, and [tests](checks/second_reading.py) written for this page. | No human has read it. |
 
 ## Limits
 
@@ -122,7 +122,7 @@ We found no earlier proof of these conjectures as of 23 December 2026. Some of t
 
 ## Running the checks
 
-Run `bash verify.sh` from this folder. It takes about two minutes. `bash verify.sh full` adds the long searches for a counterexample and takes about five. Python 3 is enough for the worked example. The other programs need `mpmath`, `numpy`, `scipy` and `python-flint` (which contains Arb), and one needs `g++`. The script says what it skips. To choose another Python, set `PYTHON`.
+Run `bash verify.sh` from this folder. It takes about two minutes. `bash verify.sh full` adds the long searches for a counterexample and takes about five. Python 3 is enough for the worked example. The other programs need `mpmath`, `numpy`, `scipy` and `python-flint` (which contains Arb), and one needs `g++`. The script says what it skips; it then ends with "PASSED WHAT WAS RUN" and still returns exit code 0. Without `python-flint` the computer part of Conjecture 5 is not fully checked. To choose another Python, set `PYTHON`.
 
 | Program | What it checks |
 |---|---|
@@ -133,4 +133,4 @@ Run `bash verify.sh` from this folder. It takes about two minutes. `bash verify.
 | [ref_s5b.cpp](audit-opus/ref_s5b.cpp), [ref_s6b.py](audit-opus/ref_s6b.py) | The referee's own programs for Lemmas S5 and S6. |
 | [check_socks.py](checks/check_socks.py), [check_shoes.py](checks/check_shoes.py), [check_lemmas.py](checks/check_lemmas.py) | Tests of the statements and lemmas on random drawers. No proof uses them. |
 | [second_reading.py](checks/second_reading.py) | Tests of Theorem A7 and the fair-coin version. Three altered statements must be rejected. |
-| other `ref_*.py` in [audit-opus](audit-opus) | The referee's tests. `ref_socks.py` and `ref_shoes.py` run only with `full`. |
+| other `ref_*.py` in [audit-opus](audit-opus) | The referee's tests. The second referee added the lines that make them stop at a wrong value. `ref_socks.py` and `ref_shoes.py` run only with `full`. |

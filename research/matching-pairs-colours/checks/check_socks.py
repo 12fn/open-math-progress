@@ -72,4 +72,5 @@ if __name__=="__main__":
             R=m[0]/2; mu=m[1]/m[0]; var=m[2]/m[0]-mu**2; g2=(mu*mu/4-var/2)/mp.sqrt(R)-2
             worst=max(worst,g2); wk=min(wk,var/mu**2); wr=max(wr,mu*mu/mp.sqrt(R))
     print("max g''",mp.nstr(worst,8),"(claimed <= sqrt3-2 =",mp.nstr(mp.sqrt(3)-2,8),") min Var/mean^2",mp.nstr(wk,6),"(claimed >=1/8) max mu^2/sqrt r",mp.nstr(wr,8),"(claimed <=16/sqrt3)",mp.nstr(16/mp.sqrt(3),8))
-    print("table check n=1,2,9:",[mp.nstr(max(fn(n,F(k,200)) for k in range(1,1200)),12) for n in (1,2,9)])
+    tops=[max(fn(n,F(k,200)) for k in range(1,1200)) for n in (1,2,9)]
+    print("table check n=1,2,9:",[mp.nstr(z,12) for z in tops]); assert all(abs(z-w)<1e-6 for z,w in zip(tops,(.0608468,.0842942,.1285222)))

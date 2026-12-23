@@ -4,7 +4,7 @@ mp.mp.dps=25
 c=mp.mpf('1.562239440914717547390505')
 R=lambda t:2*c*(mp.exp(-c*t-t*t)*(c*c*t/2-c+c*t*t-t/2)-mp.exp(-2*c*t-t*t)*(c*c*t-c-(t+c)/2))
 print("kappa_shoes",mp.quad(R,[0,1,3,8]))
-cs=mp.mpf('1.51399407213240039508'); ks=cs**2/3*mp.quad(lambda t:t**4*mp.exp(-cs*t-t*t/2),[0,1,3,6,12]); print("kappa_socks",ks)
+cs=mp.mpf('1.51399407213240039508'); ks=cs**2/3*mp.quad(lambda t:t**4*mp.exp(-cs*t-t*t/2),[0,1,3,6,12]); print("kappa_socks",ks); assert abs(ks-mp.mpf("0.184909205667"))<1e-12
 def Dsocks(n,c):
     from scipy.integrate import quad
     g=lambda t:c*c*t*np.exp(-c*t+n*np.log1p(t/n**.5)-t*n**.5)

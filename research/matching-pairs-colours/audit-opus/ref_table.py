@@ -8,7 +8,7 @@ for n,(a,b) in enumerate(P,1):
     g=lambda x:mp.diff(lambda z:f(n,z),x)
     x=mp.findroot(g,mp.mpf(a)); N=400; pts=[mp.mpf(i)/N for i in range(1,N)]
     vals=[f(n,t) for t in pts]; ch=sum(1 for i in range(1,N-2) if (vals[i]-vals[i-1])*(vals[i+1]-vals[i])<0)
-    print(n,mp.nstr(x,19),mp.nstr(f(n,x),19),"dx",mp.nstr(x-mp.mpf(a),3),"dD",mp.nstr(f(n,x)-mp.mpf(b),3),"turning pts",ch)
+    print(n,mp.nstr(x,19),mp.nstr(f(n,x),19),"dx",mp.nstr(x-mp.mpf(a),3),"dD",mp.nstr(f(n,x)-mp.mpf(b),3),"turning pts",ch); assert abs(x-mp.mpf(a))<1e-18 and abs(f(n,x)-mp.mpf(b))<1e-18 and ch==2
 l=lambda c:c*c/(1+c*c)-mp.quad(lambda t:c*c*t*mp.exp(-c*t-t*t/2),[0,1,2,4,8,16])
 c=mp.findroot(lambda c:mp.diff(l,c),1.514); print("socks",mp.nstr(c,25),mp.nstr(l(c),30))
 s=lambda c:c*c/(1+c*c)-mp.quad(lambda t:2*c*(mp.exp(-c*t)-mp.exp(-2*c*t))*mp.exp(-t*t),[0,1,2,4,8,12])
