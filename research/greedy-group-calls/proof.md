@@ -228,7 +228,7 @@ Here $`h`$ is a multiple of $`q`$. If some $`s_t`$ is not in $`\{0,q\}`$, then a
 
 Write $`n,m,g,F,D`$ for the new values. Now $`\delta=Fq-r`$, so $`F=1`$ or $`r=1`$. We show that this is impossible.
 
-Let $`I_v`$ be the set of calls with a path to the last call of $`v`$, and $`O_v`$ the set of calls with a path from the first call of $`v`$; both contain the calls of $`v`$. Let $`d_v`$ be the number of calls of $`v`$, and $`c_v`$ the number of calls in neither set. As nobody hears the own item, $`I_v`$ and $`O_v`$ share exactly the calls of $`v`$, so $`|I_v|+|O_v|=m+d_v-c_v`$. With $`i=g-1-|I_v|`$ and $`j=g-1-|O_v|`$ this says
+The quantities $`c_v`$ and $`d_v`$ below extend the proof of Lemma 4 in the preprint of Williams. Let $`I_v`$ be the set of calls with a path to the last call of $`v`$, and $`O_v`$ the set of calls with a path from the first call of $`v`$; both contain the calls of $`v`$. Let $`d_v`$ be the number of calls of $`v`$, and $`c_v`$ the number of calls in neither set. As nobody hears the own item, $`I_v`$ and $`O_v`$ share exactly the calls of $`v`$, so $`|I_v|+|O_v|=m+d_v-c_v`$. With $`i=g-1-|I_v|`$ and $`j=g-1-|O_v|`$ this says
 
 ```math
 i+j=2-d_v+c_v .
