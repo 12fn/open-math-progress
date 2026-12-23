@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-112.0 -232.5 546.0 305.6" width="546" height="306" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>The corners of the honeycomb with the labels 0, 1, 2, 3</title>
+<rect x="-112.0" y="-232.5" width="546.0" height="305.6" fill="white"/>
+<polygon points="46.0,-26.6 0.0,-53.1 -46.0,-26.6 -46.0,26.6 0.0,53.1 46.0,26.6" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="138.0,-26.6 92.0,-53.1 46.0,-26.6 46.0,26.6 92.0,53.1 138.0,26.6" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="230.0,-26.6 184.0,-53.1 138.0,-26.6 138.0,26.6 184.0,53.1 230.0,26.6" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="322.0,-26.6 276.0,-53.1 230.0,-26.6 230.0,26.6 276.0,53.1 322.0,26.6" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="414.0,-26.6 368.0,-53.1 322.0,-26.6 322.0,26.6 368.0,53.1 414.0,26.6" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,-106.2 -46.0,-132.8 -92.0,-106.2 -92.0,-53.1 -46.0,-26.6 0.0,-53.1" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="92.0,-106.2 46.0,-132.8 0.0,-106.2 0.0,-53.1 46.0,-26.6 92.0,-53.1" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="184.0,-106.2 138.0,-132.8 92.0,-106.2 92.0,-53.1 138.0,-26.6 184.0,-53.1" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="276.0,-106.2 230.0,-132.8 184.0,-106.2 184.0,-53.1 230.0,-26.6 276.0,-53.1" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="368.0,-106.2 322.0,-132.8 276.0,-106.2 276.0,-53.1 322.0,-26.6 368.0,-53.1" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="46.0,-185.9 0.0,-212.5 -46.0,-185.9 -46.0,-132.8 0.0,-106.2 46.0,-132.8" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="138.0,-185.9 92.0,-212.5 46.0,-185.9 46.0,-132.8 92.0,-106.2 138.0,-132.8" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="230.0,-185.9 184.0,-212.5 138.0,-185.9 138.0,-132.8 184.0,-106.2 230.0,-132.8" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="322.0,-185.9 276.0,-212.5 230.0,-185.9 230.0,-132.8 276.0,-106.2 322.0,-132.8" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="414.0,-185.9 368.0,-212.5 322.0,-185.9 322.0,-132.8 368.0,-106.2 414.0,-132.8" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="-92.0" cy="-53.1" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="-92.0" y="-47.6" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="-92.0" cy="-106.2" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="-92.0" y="-100.7" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="-46.0" cy="-132.8" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="-46.0" y="-127.3" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="-46.0" cy="-185.9" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="-46.0" y="-180.4" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="0.0" cy="-212.5" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="0.0" y="-207.0" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="-46.0" cy="26.6" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="-46.0" y="32.1" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="-46.0" cy="-26.6" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="-46.0" y="-21.1" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="0.0" cy="-53.1" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="0.0" y="-47.6" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="0.0" cy="-106.2" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="0.0" y="-100.7" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="46.0" cy="-132.8" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="46.0" y="-127.3" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="46.0" cy="-185.9" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="46.0" y="-180.4" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="92.0" cy="-212.5" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="92.0" y="-207.0" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="0.0" cy="53.1" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="0.0" y="58.6" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="46.0" cy="26.6" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="46.0" y="32.1" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="46.0" cy="-26.6" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="46.0" y="-21.1" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="92.0" cy="-53.1" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="92.0" y="-47.6" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="92.0" cy="-106.2" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="92.0" y="-100.7" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="138.0" cy="-132.8" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="138.0" y="-127.3" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="138.0" cy="-185.9" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="138.0" y="-180.4" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="184.0" cy="-212.5" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="184.0" y="-207.0" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="92.0" cy="53.1" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="92.0" y="58.6" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="138.0" cy="26.6" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="138.0" y="32.1" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="138.0" cy="-26.6" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="138.0" y="-21.1" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="184.0" cy="-53.1" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="184.0" y="-47.6" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="184.0" cy="-106.2" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="184.0" y="-100.7" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="230.0" cy="-132.8" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="230.0" y="-127.3" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="230.0" cy="-185.9" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="230.0" y="-180.4" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="276.0" cy="-212.5" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="276.0" y="-207.0" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="184.0" cy="53.1" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="184.0" y="58.6" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="230.0" cy="26.6" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="230.0" y="32.1" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="230.0" cy="-26.6" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="230.0" y="-21.1" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="276.0" cy="-53.1" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="276.0" y="-47.6" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="276.0" cy="-106.2" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="276.0" y="-100.7" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="322.0" cy="-132.8" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="322.0" y="-127.3" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="322.0" cy="-185.9" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="322.0" y="-180.4" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="368.0" cy="-212.5" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="368.0" y="-207.0" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="276.0" cy="53.1" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="276.0" y="58.6" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="322.0" cy="26.6" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="322.0" y="32.1" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="322.0" cy="-26.6" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="322.0" y="-21.1" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="368.0" cy="-53.1" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="368.0" y="-47.6" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="368.0" cy="-106.2" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="368.0" y="-100.7" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="414.0" cy="-132.8" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="414.0" y="-127.3" font-size="16" text-anchor="middle" fill="white">0</text>
+<circle cx="414.0" cy="-185.9" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="414.0" y="-180.4" font-size="16" text-anchor="middle" fill="black">3</text>
+<circle cx="368.0" cy="53.1" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="368.0" y="58.6" font-size="16" text-anchor="middle" fill="black">2</text>
+<circle cx="414.0" cy="26.6" r="12" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="414.0" y="32.1" font-size="16" text-anchor="middle" fill="black">1</text>
+<circle cx="414.0" cy="-26.6" r="12" fill="black" stroke="black" stroke-width="1.5"/>
+<text x="414.0" y="-21.1" font-size="16" text-anchor="middle" fill="white">0</text>
+</svg>

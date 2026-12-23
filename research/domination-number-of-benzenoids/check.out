@@ -1,0 +1,34 @@
+1. The labels
+   labelling 1: a corner and its three neighbours always have four different labels; opposite corners: pair 3 differs, the two others agree
+   labelling 2: a corner and its three neighbours always have four different labels; opposite corners: pair 1 differs, the two others agree
+   labelling 3: a corner and its three neighbours always have four different labels; opposite corners: pair 2 differs, the two others agree
+2. All benzenoids with at most 7 hexagons: exact domination number
+   h = 1: 1 benzenoids, the theorem holds, equality: [(2, 'also m/2 - h')]
+   h = 2: 1 benzenoids, the theorem holds, equality: none
+   h = 3: 3 benzenoids, the theorem holds, equality: none
+   h = 4: 7 benzenoids, the theorem holds, equality: [(6, 'not m/2 - h')]
+   h = 5: 22 benzenoids, the theorem holds, equality: none
+   h = 6: 81 benzenoids, the theorem holds, equality: none
+   h = 7: 331 benzenoids, the theorem holds, equality: [(10, 'not m/2 - h')]
+   446 benzenoids, numbers 1 to 5 of the list hold for all of them
+   an example with 10 hexagons: domination number 14 = m/2 - h - e/6
+3. The construction for random sets of hexagons, also with holes and in several parts
+   268 benzenoids, 32 connected sets with holes, 300 sets in several parts: the sum of the twelve sizes is always 12(m/2 - h - e/6)
+4. Numbers 3 and 5 of the list: the zigzag spine with s hexagons hung on
+   h = 4: n = 18, m = 21, e = 3, n23 = 6, domination number 6 (by hand at least 6), no. 3 says 7.5, no. 5 says 7
+   h = 6: n = 26, m = 31, e = 6, n23 = 8, domination number 8 (by hand at least 8), no. 3 says 9.5, no. 5 says 9
+   h = 8: n = 34, m = 41, e = 9, n23 = 10, domination number 10 (by hand at least 10), no. 3 says 11.5, no. 5 says 11
+   h = 10: n = 42, m = 51, e = 12, n23 = 12, domination number 12 (by hand at least 12), no. 3 says 13.5, no. 5 says 13
+   h = 12: n = 50, m = 61, e = 15, n23 = 14, domination number 15 (by hand at least 15), no. 3 says 15.5, no. 5 says 15
+   h = 14: n = 58, m = 71, e = 18, n23 = 16, domination number 17 (by hand at least 17), no. 3 says 17.5, no. 5 says 17
+   h = 16: n = 66, m = 81, e = 21, n23 = 18, domination number 19 (by hand at least 19), no. 3 says 19.5, no. 5 says 19
+   h = 18: n = 74, m = 91, e = 24, n23 = 20, domination number 22 (by hand at least 21), no. 3 says 21.5, no. 5 says 21 no. 3 false no. 5 false
+   h = 20: n = 82, m = 101, e = 27, n23 = 22, domination number 24 (by hand at least 24), no. 3 says 23.5, no. 5 says 23 no. 3 false no. 5 false
+   h = 22: n = 90, m = 111, e = 30, n23 = 24, domination number 26 (by hand at least 26), no. 3 says 25.5, no. 5 says 25 no. 3 false no. 5 false
+   h = 24: n = 98, m = 121, e = 33, n23 = 26, domination number 29 (by hand at least 28), no. 3 says 27.5, no. 5 says 27 no. 3 false no. 5 false
+   h = 26: n = 106, m = 131, e = 36, n23 = 28, domination number 31 (by hand at least 30), no. 3 says 29.5, no. 5 says 29 no. 3 false no. 5 false
+5. Number 4 of the list
+   the example: h = 323, n = 720, n2 = 76, n23 = 70, no. 4 says 178.0, but at least n/4, so 180, are needed: false
+   17 rings around a hexagon: h = 919, n = 1944, n2 = 108, n23 = 204, no. 4 says 462.0, but at least n/4, so 486, are needed: false
+   16 rings around a hexagon: h = 817, n = 1734, n2 = 102, n23 = 192, no. 4 says 435.0, but at least n/4, so 434, are needed: not decided by n/4
+ALL CHECKS PASS

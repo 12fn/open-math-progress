@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-63.3 -139.0 907.8 319.0" width="908" height="319" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>22 hexagons with 90 corners, 26 of them chosen</title>
+<rect x="-63.3" y="-139.0" width="907.8" height="319.0" fill="white"/>
+<polygon points="47.3,0.0 23.7,-41.0 -23.7,-41.0 -47.3,0.0 -23.7,41.0 23.7,41.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="118.4,41.0 94.7,0.0 47.3,0.0 23.7,41.0 47.3,82.0 94.7,82.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="189.4,0.0 165.7,-41.0 118.4,-41.0 94.7,0.0 118.4,41.0 165.7,41.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="260.4,41.0 236.7,0.0 189.4,0.0 165.7,41.0 189.4,82.0 236.7,82.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="331.4,0.0 307.7,-41.0 260.4,-41.0 236.7,0.0 260.4,41.0 307.7,41.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="402.4,41.0 378.7,0.0 331.4,0.0 307.7,41.0 331.4,82.0 378.7,82.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="473.4,0.0 449.8,-41.0 402.4,-41.0 378.7,0.0 402.4,41.0 449.8,41.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="544.4,41.0 520.8,0.0 473.4,0.0 449.8,41.0 473.4,82.0 520.8,82.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="615.5,0.0 591.8,-41.0 544.4,-41.0 520.8,0.0 544.4,41.0 591.8,41.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="686.5,41.0 662.8,0.0 615.5,0.0 591.8,41.0 615.5,82.0 662.8,82.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="757.5,0.0 733.8,-41.0 686.5,-41.0 662.8,0.0 686.5,41.0 733.8,41.0" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="828.5,41.0 804.8,0.0 757.5,0.0 733.8,41.0 757.5,82.0 804.8,82.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="118.4,123.0 94.7,82.0 47.3,82.0 23.7,123.0 47.3,164.0 94.7,164.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="189.4,-82.0 165.7,-123.0 118.4,-123.0 94.7,-82.0 118.4,-41.0 165.7,-41.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="260.4,123.0 236.7,82.0 189.4,82.0 165.7,123.0 189.4,164.0 236.7,164.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="331.4,-82.0 307.7,-123.0 260.4,-123.0 236.7,-82.0 260.4,-41.0 307.7,-41.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="402.4,123.0 378.7,82.0 331.4,82.0 307.7,123.0 331.4,164.0 378.7,164.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="473.4,-82.0 449.8,-123.0 402.4,-123.0 378.7,-82.0 402.4,-41.0 449.8,-41.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="544.4,123.0 520.8,82.0 473.4,82.0 449.8,123.0 473.4,164.0 520.8,164.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="615.5,-82.0 591.8,-123.0 544.4,-123.0 520.8,-82.0 544.4,-41.0 591.8,-41.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="686.5,123.0 662.8,82.0 615.5,82.0 591.8,123.0 615.5,164.0 662.8,164.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="757.5,-82.0 733.8,-123.0 686.5,-123.0 662.8,-82.0 686.5,-41.0 733.8,-41.0" fill="#dcdcdc" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="-47.3" cy="0.0" r="8.5"/>
+<circle cx="118.4" cy="-123.0" r="8.5"/>
+<circle cx="47.3" cy="0.0" r="8.5"/>
+<circle cx="165.7" cy="-41.0" r="8.5"/>
+<circle cx="260.4" cy="-123.0" r="8.5"/>
+<circle cx="94.7" cy="82.0" r="8.5"/>
+<circle cx="307.7" cy="-41.0" r="8.5"/>
+<circle cx="449.8" cy="-123.0" r="8.5"/>
+<circle cx="47.3" cy="164.0" r="8.5"/>
+<circle cx="189.4" cy="82.0" r="8.5"/>
+<circle cx="260.4" cy="41.0" r="8.5"/>
+<circle cx="402.4" cy="-41.0" r="8.5"/>
+<circle cx="544.4" cy="-123.0" r="8.5"/>
+<circle cx="236.7" cy="164.0" r="8.5"/>
+<circle cx="378.7" cy="82.0" r="8.5"/>
+<circle cx="520.8" cy="0.0" r="8.5"/>
+<circle cx="591.8" cy="-41.0" r="8.5"/>
+<circle cx="733.8" cy="-123.0" r="8.5"/>
+<circle cx="331.4" cy="164.0" r="8.5"/>
+<circle cx="473.4" cy="82.0" r="8.5"/>
+<circle cx="686.5" cy="-41.0" r="8.5"/>
+<circle cx="520.8" cy="164.0" r="8.5"/>
+<circle cx="615.5" cy="82.0" r="8.5"/>
+<circle cx="733.8" cy="41.0" r="8.5"/>
+<circle cx="662.8" cy="164.0" r="8.5"/>
+<circle cx="828.5" cy="41.0" r="8.5"/>
+</svg>
