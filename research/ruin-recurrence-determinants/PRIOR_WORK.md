@@ -19,7 +19,7 @@ Checked 22 December 2026. **Several parts of this result were known in special c
 
 ## The closest overlap: ricnov, 28 November 2026
 
-[MathOverflow 217457](https://mathoverflow.net/questions/217457) asks about determinants of adjacent rows for three seasons, following [arXiv:1601.01153](https://arxiv.org/abs/1601.01153). In two [notes on Left to Solve](https://lefttosolve.com/api/desk/board?problem=mo-217457) (129243 and 129661) ricnov reports a Lean proof for independent claims with a positive chance of a zero total. The determinants are positive and never decrease. The strict version fails in a degenerate case. The approach differs from ours: it uses passage probabilities from one level to the next. We read the notes and a [public review](https://expositions.dev/proofs/mo-217457/), not the Lean file.
+[MathOverflow 217457](https://mathoverflow.net/questions/217457) asks about determinants of adjacent rows for three seasons, following [arXiv:1601.01153](https://arxiv.org/abs/1601.01153). In two [notes on Left to Solve](https://lefttosolve.com/p/mo-217457) (129243 and 129661) ricnov reports a Lean proof for independent claims with a positive chance of a zero total. The determinants are positive and never decrease. The strict version fails in a degenerate case. The approach differs from ours: it uses passage probabilities from one level to the next. We read the notes and a [public review](https://expositions.dev/proofs/mo-217457/), not the Lean file.
 
 The rows of our system (9) are a special case of those three seasons, in the order used there:
 

@@ -21,7 +21,7 @@ The error at step $`n`$ is at most $`\varphi(n+d-1)-\varphi(n)`$ ([convergence.m
 
 Conjecture 2 of [Grigutis and Šiaulys (2020)](https://doi.org/10.3390/sym12122111) also asks, for premium three, whether $`0<\dot D_n<\dot D_{n+1}`$ and $`\ddot D_{n+1}<\ddot D_n<0`$. Here $`\dot D_n`$ is the determinant of the coefficient rows $`n,n+1`$, and $`\ddot D_n`$ that of the rows $`n,n+2`$.
 
-* **Reported by ricnov:** $`0<\dot D_n\le\dot D_{n+1}`$. The rows are those of [MathOverflow 217457](https://mathoverflow.net/questions/217457) with zero claims in the first two seasons and claims $`Z`$ in the third, so the [note of 28 November 2026](https://lefttosolve.com/api/desk/board?problem=mo-217457) applies. Our lemma gives the determinant of the differences, not this.
+* **Reported by ricnov:** $`0<\dot D_n\le\dot D_{n+1}`$. The rows are those of [MathOverflow 217457](https://mathoverflow.net/questions/217457) with zero claims in the first two seasons and claims $`Z`$ in the third, so the [note of 28 November 2026](https://lefttosolve.com/p/mo-217457) applies. Our lemma gives the determinant of the differences, not this.
 * **What fails:** strictness for zero claims, where $`\dot D_n=1`$ and $`\ddot D_n=-1`$ for every $`n`$.
 * **Open here:** for which laws the strict inequalities hold, and any statement about $`\ddot D_n`$. We have not searched for later work on this.
 

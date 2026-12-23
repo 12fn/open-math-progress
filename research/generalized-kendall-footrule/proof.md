@@ -4,7 +4,7 @@
 
 Ravi Kumar and Sergei Vassilvitskii, [Generalized Distances between Rankings](https://archives.iw3c2.org/www2010/proceedings/www/p571.pdf#page=6), WWW 2010, p. 576, immediately after Theorem 17, write
 
-> On the other hand we conjecture that $`K^* \le F^*`$, but proving that remains an open problem.
+> We conjecture that $`K^* \le F^*`$, but proving that remains an open problem.
 
 **The printed prefix formula fails this comparison under either reading of the inverse.** It already fails with unit effective weights and a two-class item metric on a complete ranking. Sections 1–2 give the disproof and an infinite family. Section 3 audits the charging step. Sections 4–8 give additional results, with the dependence on the inverse convention made explicit.
 

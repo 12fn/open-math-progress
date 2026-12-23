@@ -63,7 +63,7 @@ This concerns arXiv version 1. We could not access the journal version and do no
 
 > 1 ⩽ Dn ⩽ Dn+1 for all n ∈ N0.
 
-This holds whichever of the two claims has minimum one. **Closely related work came first:** a [note by ricnov](https://lefttosolve.com/api/desk/board?problem=mo-217457) of 28 November 2026 reports a proof of the same kind of growth for *adjacent* determinants of the same coefficient rows. The matrix in (9) needs one more term, see [Credit](#credit).
+This holds whichever of the two claims has minimum one. **Closely related work came first:** a [note by ricnov](https://lefttosolve.com/p/mo-217457) of 28 November 2026 reports a proof of the same kind of growth for *adjacent* determinants of the same coefficient rows. The matrix in (9) needs one more term, see [Credit](#credit).
 
 The determinant inequalities in 2 and 3 do not need $`E(X+Y)<4`$. The link to survival probabilities does.
 
