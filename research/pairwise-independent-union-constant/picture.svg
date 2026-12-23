@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 470" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">The smallest possible ratio as a function of the expected number of events</title>
+<desc id="d">The ratio starts at 1 for S = 0. It has local minima at S = 1 with 0.7910, at S = 2 with
+0.7710, at S = 3 with 0.7893 and at S = 4 with 0.8149. The lowest point is at S = 2.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.grid{stroke:#c2c2c2}.ref{stroke:#666}
+.s1{stroke:#257de0}.f1{fill:#257de0}.dot{stroke:#fff}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#9c9c9c}
+.grid{stroke:#474747}.ref{stroke:#9c9c9c}.s1{stroke:#338ced}.f1{fill:#338ced}.dot{stroke:#191919}}
+</style>
+<rect class="bg" width="740" height="470"/>
+<text class="ink" x="80" y="28" font-size="16" font-weight="600">The worst case: on average two events, and they come in threes</text>
+<text class="sub" x="80" y="49">Smallest chance of at least one event, divided by the chance under full independence;</text>
+<text class="sub" x="80" y="67">pairwise independent events, very many of them, equal small probabilities</text>
+<path class="grid" d="M80 390.0H680"/>
+<text class="sub" x="70" y="395.0" text-anchor="end">0.70</text>
+<path class="grid" d="M80 340.0H680"/>
+<text class="sub" x="70" y="345.0" text-anchor="end">0.75</text>
+<path class="grid" d="M80 290.0H680"/>
+<text class="sub" x="70" y="295.0" text-anchor="end">0.80</text>
+<path class="grid" d="M80 240.0H680"/>
+<text class="sub" x="70" y="245.0" text-anchor="end">0.85</text>
+<path class="grid" d="M80 190.0H680"/>
+<text class="sub" x="70" y="195.0" text-anchor="end">0.90</text>
+<path class="grid" d="M80 140.0H680"/>
+<text class="sub" x="70" y="145.0" text-anchor="end">0.95</text>
+<path class="grid" d="M80 90.0H680"/>
+<text class="sub" x="70" y="95.0" text-anchor="end">1.00</text>
+<text class="sub" x="80.0" y="411" text-anchor="middle">0</text>
+<text class="sub" x="200.0" y="411" text-anchor="middle">1</text>
+<text class="sub" x="320.0" y="411" text-anchor="middle">2</text>
+<text class="sub" x="440.0" y="411" text-anchor="middle">3</text>
+<text class="sub" x="560.0" y="411" text-anchor="middle">4</text>
+<text class="sub" x="680.0" y="411" text-anchor="middle">5</text>
+<text class="sub" x="380" y="440" text-anchor="middle">S = expected number of events that happen</text>
+<path class="ref" stroke-width="1.5" stroke-dasharray="6 4" d="M80 319.0H680"/>
+<text class="ink" x="688" y="324.0">c</text>
+<path class="s1" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M80.0 90.0L83.0 90.1L86.0 90.4L89.0 91.0L92.0 91.7L95.0 92.7L98.0 93.9L101.0 95.3L104.0 97.0L107.0 98.9L110.0 101.1L113.0 103.5L116.0 106.1L119.0 109.0L122.0 112.2L125.0 115.7L128.0 119.4L131.0 123.3L134.0 127.6L137.0 132.1L140.0 136.9L143.0 142.0L146.0 147.4L149.0 153.1L152.0 159.1L155.0 165.4L158.0 172.0L161.0 178.9L164.0 186.2L167.0 193.7L170.0 201.6L173.0 209.8L176.0 218.3L179.0 227.2L182.0 236.4L185.0 246.0L188.0 255.9L191.0 266.1L194.0 276.7L197.0 287.7L200.0 299.0L203.0 297.4L206.0 295.8L209.0 294.4L212.0 293.1L215.0 291.8L218.0 290.6L221.0 289.6L224.0 288.6L227.0 287.8L230.0 287.0L233.0 286.4L236.0 285.8L239.0 285.4L242.0 285.1L245.0 284.9L248.0 284.8L251.0 284.8L254.0 284.9L257.0 285.1L260.0 285.5L263.0 286.0L266.0 286.6L269.0 287.3L272.0 288.1L275.0 289.1L278.0 290.1L281.0 291.3L284.0 292.7L287.0 294.1L290.0 295.7L293.0 297.4L296.0 299.3L299.0 301.3L302.0 303.4L305.0 305.7L308.0 308.0L311.0 310.6L314.0 313.2L317.0 316.0L320.0 319.0L323.0 317.2L326.0 315.5L329.0 313.9L332.0 312.3L335.0 310.7L338.0 309.3L341.0 307.9L344.0 306.5L347.0 305.2L350.0 304.0L353.0 302.9L356.0 301.8L359.0 300.8L362.0 299.9L365.0 299.0L368.0 298.2L371.0 297.4L374.0 296.8L377.0 296.2L380.0 295.6L383.0 295.2L386.0 294.8L389.0 294.5L392.0 294.2L395.0 294.1L398.0 294.0L401.0 293.9L404.0 294.0L407.0 294.1L410.0 294.3L413.0 294.6L416.0 295.0L419.0 295.4L422.0 295.9L425.0 296.5L428.0 297.2L431.0 298.0L434.0 298.8L437.0 299.7L440.0 300.7L443.0 299.1L446.0 297.6L449.0 296.1L452.0 294.7L455.0 293.3L458.0 291.9L461.0 290.6L464.0 289.4L467.0 288.2L470.0 287.0L473.0 285.9L476.0 284.8L479.0 283.8L482.0 282.8L485.0 281.9L488.0 281.0L491.0 280.2L494.0 279.4L497.0 278.7L500.0 278.0L503.0 277.3L506.0 276.8L509.0 276.2L512.0 275.8L515.0 275.3L518.0 274.9L521.0 274.6L524.0 274.3L527.0 274.1L530.0 273.9L533.0 273.8L536.0 273.7L539.0 273.7L542.0 273.8L545.0 273.8L548.0 274.0L551.0 274.2L554.0 274.4L557.0 274.7L560.0 275.1L563.0 273.8L566.0 272.5L569.0 271.3L572.0 270.1L575.0 268.9L578.0 267.8L581.0 266.7L584.0 265.6L587.0 264.6L590.0 263.6L593.0 262.7L596.0 261.8L599.0 260.9L602.0 260.0L605.0 259.2L608.0 258.5L611.0 257.7L614.0 257.0L617.0 256.4L620.0 255.7L623.0 255.1L626.0 254.6L629.0 254.1L632.0 253.6L635.0 253.1L638.0 252.7L641.0 252.4L644.0 252.0L647.0 251.8L650.0 251.5L653.0 251.3L656.0 251.1L659.0 251.0L662.0 250.8L665.0 250.8L668.0 250.8L671.0 250.8L674.0 250.8L677.0 250.9L680.0 251.0"/>
+<circle class="f1 dot" stroke-width="2" cx="200.0" cy="299.0" r="5.5"/>
+<path class="grid" d="M200.0 308.0V343.0"/>
+<text class="ink" x="200.0" y="358.0" text-anchor="middle">twos</text>
+<text class="sub" x="200.0" y="376.0" text-anchor="middle">0.7910</text>
+<circle class="f1 dot" stroke-width="2" cx="320.0" cy="319.0" r="5.5"/>
+<path class="grid" d="M320.0 328.0V343.0"/>
+<text class="ink" x="320.0" y="358.0" text-anchor="middle">threes</text>
+<text class="sub" x="320.0" y="376.0" text-anchor="middle">0.7710</text>
+<circle class="f1 dot" stroke-width="2" cx="440.0" cy="300.7" r="5.5"/>
+<path class="grid" d="M440.0 309.7V343.0"/>
+<text class="ink" x="440.0" y="358.0" text-anchor="middle">fours</text>
+<text class="sub" x="440.0" y="376.0" text-anchor="middle">0.7893</text>
+<circle class="f1 dot" stroke-width="2" cx="560.0" cy="275.1" r="5.5"/>
+<path class="grid" d="M560.0 284.1V343.0"/>
+<text class="ink" x="560.0" y="358.0" text-anchor="middle">fives</text>
+<text class="sub" x="560.0" y="376.0" text-anchor="middle">0.8149</text>
+</svg>

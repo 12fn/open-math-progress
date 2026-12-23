@@ -1,0 +1,25 @@
+1. the twelve-sided die: 5/6 against 31/32, ratio 0.8602
+2. ratio, sets of two and of three, float:
+   n =    3   0.85714   1.00000
+   n =    5   0.81946   0.86022
+   n =   10   0.80276   0.80604
+   n =   11   0.80153   0.80225
+   n =   12   0.80053   0.79919
+   n =   20   0.79641   0.78683
+   n =   50   0.79306   0.77699
+   n = 1000   0.79109   0.77130
+   sets of three are better from n = 12 on (exact to 399, float to 19999)
+3. three-wise independent, n = 5 to 12 exact; float, n = 100000: ratio 0.77102
+4. equal probabilities, n = 3 to 18, grid of 72 values: the exact minimum of P(union)
+   is the bound of step 2; the smallest ratio is at p = 1/(n-1) up to n = 11,
+   and at p = 2/(n-1) from n = 12 on
+   three events, 3000 random triples of probabilities: exact minimum above c
+5. steps 1 and 2: right, and the range of kappa cannot be larger
+6. float: L > 0 on 40000 points of (0, 4], except L = 0 at S = 2
+   smallest L / min(S, |S - 2|) for k = 1 to 4: 0.0126 0.0068 0.0174 0.0174
+   all 18 numerical inequalities of step 5: right, the smallest margin is 0.0002
+   float: 20000 random cases with up to 40 events, smallest ratio 0.7803
+7. k/((k+1)(1-exp(-k))), k = 1 to 5: 0.79099 0.77101 0.78930 0.81493 0.83899
+8. expected maximum of four variables, 3000 cases: smallest ratio 0.8792
+9. sizes 0, 2, 5 with 1/5, 2/3, 2/15: ratio, float, 0.9252
+ALL TESTS PASS
