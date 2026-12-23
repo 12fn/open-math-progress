@@ -229,3 +229,5 @@ These statements rest on programs only:
 * For n = 3, strong RI holds for every set of banned 3-cycles (all 125 profiles; this one is also proved in Lean).
 * For n = 4, among all 2²⁰ sets of banned cycles, strong RI holds exactly when no profile has two core allocations (245 of the 44,832 relabelling classes).
 * For n = 4, 5, 6, the conclusion of Theorem 4 holds under the weaker assumption that every arc lies in some legal cycle of any length.
+
+Theorems 5 to 22, which extend Theorem 4, and the computation for n = 7 are in [every-n.md](every-n.md).

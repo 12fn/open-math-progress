@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Runs the checks from this folder, without network. It names every part that it skips.
 # usage: bash verify.sh [full]        "full" adds the search over all 2^20 bans at n = 4 (about 12 minutes)
-# needs: Python 3. Optional: g++, a CaDiCaL 2.x that writes LRAT proofs (variable CADICAL),
+#                                   and the proof for n = 7 (about 3 minutes, 2 GB of memory, 1 GB of temporary disk space)
+# needs: Python 3. Optional: g++, the Python package python-sat, a CaDiCaL 2.x that writes LRAT proofs (variable CADICAL),
 #        Lean with a built Mathlib project (variable FC, default ~/lean/formal-conjectures).
 set -euo pipefail
 cd "$(dirname "$0")"
 here="$PWD"
 PY="${PYTHON:-python3}"
 export PYTHONDONTWRITEBYTECODE=1
+export PYTHONOPTIMIZE=          # the checks use assert
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 skipped=()
@@ -19,6 +21,30 @@ cd "$here/checks"
 "$PY" other_readings.py
 "$PY" small_bans.py
 
+echo "== Every number of agents: Theorem 5 and rule SC"
+cd "$here/checks-every-n"
+"$PY" check_tree4.py
+if "$PY" check_tree4.py tree4_altered.json > "$tmp/altered" 2>&1; then
+  echo "FAILED: the altered tree was accepted"; exit 1
+fi
+grep -q '^AssertionError' "$tmp/altered"      # rejected for the right reason, not because a file is missing
+echo "the altered tree is rejected"
+"$PY" mutate.py
+for n in 4 5 6; do "$PY" check_sc.py $n | tee "$tmp/sc"; grep -q 'fails in all of them' "$tmp/sc"; done
+
+echo "== Every number of agents: small cases with python-sat"
+if "$PY" -c 'import pysat' 2> /dev/null; then
+  for c in check_full3 check_squares; do
+    "$PY" $c.py | tee "$tmp/small"
+    test "$(tail -n 1 "$tmp/small")" = "(3, 2) 0"      # no family is left
+  done
+  "$PY" test_prop10.py 1 20 4 | tee "$tmp/p10"
+  grep -q ' bad 0$' "$tmp/p10"
+else
+  skipped+=("small cases of Lemmas 15 and 19 and random tests of Proposition 10: no python-sat")
+fi
+
+cd "$here/checks"
 echo "== Exhaustive searches (g++)"
 if command -v g++ > /dev/null; then
   g++ -O2 -std=c++17 -o "$tmp/exhaust" exhaust.cpp
@@ -45,6 +71,19 @@ if [ -n "$cad" ]; then
   "$PY" mutation.py "$cad"
 else
   skipped+=("rules X, T, M, the refutations at n = 4, 5, 6 and the mutation test: no cadical, set CADICAL")
+fi
+
+echo "== Seven agents"
+if [ "${1:-}" != full ]; then
+  skipped+=("Conjecture 1 for n = 7 (run: bash verify.sh full)")
+elif [ -z "$cad" ]; then
+  skipped+=("Conjecture 1 for n = 7: no cadical, set CADICAL")
+elif ! command -v g++ > /dev/null; then
+  skipped+=("Conjecture 1 for n = 7: no g++")
+else
+  "$PY" "$here/checks-every-n/make7.py" "$tmp/clauses7.txt"
+  cmp "$tmp/clauses7.txt" "$here/checks-every-n/clauses7.txt"
+  "$PY" "$here/checks-every-n/check7.py" "$cad" "$tmp"
 fi
 
 echo "== Lean"

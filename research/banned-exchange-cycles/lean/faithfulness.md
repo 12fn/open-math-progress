@@ -20,4 +20,4 @@ Points to check by eye:
 * `NeverWorse` compares every pair of core allocations. "The best and the worst allotment never fall" (called strong RI in [README.md](../README.md) and [proof.md](../proof.md)) is weaker in general: `NeverWorse` says that the best allotment before is no better than the worst one after. For `three_agents` this stronger statement is what is proved, so it implies the paper's version. For the failure, `SharpFailure` has single cores, where all versions coincide.
 
 Theorems: `four_agents_one_ban` (the example), `P1` and `P2` (Lemmas 1 and 2 of `proof.md`, for every status of the other long cycles that occur in the profiles), `three_agents` (minimality), `four_agents_not_neverWorse`.
-Not formalised: every statement for general n, everything about a banned swap, the strong core of a market with a hub, and all of [other-readings.md](../other-readings.md).
+Not formalised: every statement for general n, everything about a banned swap, the strong core of a market with a hub, all of [every-n.md](../every-n.md), and all of [other-readings.md](../other-readings.md).
