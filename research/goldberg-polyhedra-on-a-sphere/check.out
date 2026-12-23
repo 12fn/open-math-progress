@@ -1,0 +1,23 @@
+1. Example: 32 points, 6 squares and 12 hexagons, edges 2 (24 times) and 2 sqrt 3 (24 times), exact
+2. Icosahedral and octahedral types with T <= 49 (21 each): every 3-cycle of the dual graph is a face
+   T <= 21: the numbers of orbits of edges and corners are as stated; equal only for T = 1 and 4
+   The condition in Lemma 2 is needed: two octahedra glued along a face have one 3-cycle too many
+3. Tetrahedral types with 3 <= T <= 49: 3-cycles are the faces and the four links; for T >= 7 the numbers d work
+   Type (2,0): the 12 joining edges are the edges at the four other corners
+4. Coordinates. Every polyhedron below has flat faces and corners on the unit sphere up to 1e-9 and is convex
+   gp21.csv, icosahedral (2,1): 140 corners, faces {5: 12, 6: 60}, rotations 60, reflections 0, other corners at least 0.086 below each face
+      edges: 0.2292508 (60 times), 0.2753150 (150 times)
+   goldberg.py, I(2,1): 140 corners, faces {5: 12, 6: 60}, rotations 60, reflections 0, other corners at least 0.086 below each face
+      edges: 0.2292508 (60 times), 0.2753150 (150 times)
+   goldberg.py, I(3,0): 180 corners, faces {5: 12, 6: 80}, rotations 60, reflections 60, other corners at least 0.064 below each face
+      edges: 0.1968827 (60 times), 0.2378814 (90 times), 0.2431780 (120 times)
+   goldberg.py, O(2,1): 56 corners, faces {4: 6, 6: 24}, rotations 24, reflections 0, other corners at least 0.132 below each face
+      edges: 0.2516783 (24 times), 0.4629085 (60 times)
+   goldberg.py, T(2,1): 28 corners, faces {3: 4, 6: 12}, rotations 12, reflections 0, other corners at least 0.107 below each face
+      edges: 0.1921205 (12 times), 0.5609069 (12 times), 0.7055115 (12 times), 0.8295822 (6 times)
+   goldberg.py, T(3,0): 36 corners, faces {3: 4, 6: 16}, rotations 12, reflections 12, other corners at least 0.056 below each face
+      edges: 0.1317894 (12 times), 0.3963204 (18 times), 0.6858973 (24 times)
+5. Type (2,1) from one equation
+   icosahedral: eta = 30.9316886 degrees, long edges 0.275314949, short edges 0.229250781
+   octahedral: eta = 32.5939628 degrees, long edges 0.462908551, short edges 0.251678293
+ALL CHECKS PASS
