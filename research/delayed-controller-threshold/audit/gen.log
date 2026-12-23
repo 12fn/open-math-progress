@@ -1,0 +1,13 @@
+Theorem 1 random: 1500 pairs 1301 with overshoot; violations beyond trapezoid error 0 worst rel diff 3.5e-08
+x^2/(1+x)^2 (2-2x/(1+x))       w F(1)=0.525772
+x^2                            w F(1)=0.662924
+x^3/(1+x^2)                    w F(1)=0.692343
+x^3                            w F(1)=0.749773
+x(1+x)  e=1+x/(1+x) incr       w F(1)=0.546774
+x^2/(1+x)^2 (2-2x/(1+x)) <= x^2 min(v1-v2)=0.0e+00
+x^2 <= x^3/(1+x^2) min(v1-v2)=0.0e+00
+x^3/(1+x^2) <= x^3 min(v1-v2)=-4.0e-14
+x^2/(1+x)^2 (2-2x/(1+x)) <= x^3/(1+x^2) min(v1-v2)=0.0e+00
+x^2 <= x^3 min(v1-v2)=0.0e+00
+B=3: ['0.3888889', '0.07830441', '0.3248762', '1.370829', '0.345679', '1.090264'] 0.467193
+Theorem 7 constants, monotone and within bounds on 3<=B<63: True

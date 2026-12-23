@@ -1,0 +1,25 @@
+proved exactly: 0.662924181547570518 <= g(2) < 0.662924181547570519   (decided at t = 6 and t = 5)
+proved exactly: 0.749773456616801427 <= g(3) < 0.749773456616801428   (decided at t = 5 and t = 4)
+beta 2: limit of sigma = c = 0.9399508320, 1/g = 1.508468, rho increasing at all sample times
+   w = g + 1e-4: T* = 2.822111, v_g(T*)/(w-g) = 0.9510473650
+   w = g + 1e-8: T* = 3.621494, v_g(T*)/(w-g) = 0.9400246401
+   w = g + 1e-12: T* = 4.119097, v_g(T*)/(w-g) = 0.9399514514
+   w = g + 1e-16: T* = 4.490341, v_g(T*)/(w-g) = 0.9399508374
+   w = g + 1e-20: T* = 4.779529, v_g(T*)/(w-g) = 0.9399508320
+   w = g + 1e-5: T* = 3.067840, explicit formula 2.620497, difference +0.447343
+   w = g + 1e-10: T* = 3.891201, explicit formula 3.620497, difference +0.270705
+   w = g + 1e-20: T* = 4.779529, explicit formula 4.620497, difference +0.159033
+   w = g + 1e-40: T* = 5.711690, explicit formula 5.620497, difference +0.091193
+   w = g + 1e-70: T* = 6.486351, explicit formula 6.428383, difference +0.057968
+beta 3: limit of sigma = c = 0.9947660885, 1/g = 1.333736, rho increasing at all sample times
+   w = g + 1e-4: T* = 2.233004, v_g(T*)/(w-g) = 0.9988572765
+   w = g + 1e-8: T* = 2.797727, v_g(T*)/(w-g) = 0.9947727825
+   w = g + 1e-12: T* = 3.120721, v_g(T*)/(w-g) = 0.9947661010
+   w = g + 1e-16: T* = 3.370903, v_g(T*)/(w-g) = 0.9947660885
+   w = g + 1e-20: T* = 3.570334, v_g(T*)/(w-g) = 0.9947660885
+   w = g + 1e-5: T* = 2.412531, explicit formula 2.240157, difference +0.172374
+   w = g + 1e-10: T* = 2.972460, explicit formula 2.878533, difference +0.093927
+   w = g + 1e-20: T* = 3.570334, explicit formula 3.512065, difference +0.058269
+   w = g + 1e-40: T* = 4.163267, explicit formula 4.131180, difference +0.032088
+   w = g + 1e-70: T* = 4.675741, explicit formula 4.655756, difference +0.019985
+exact.py: all assertions passed

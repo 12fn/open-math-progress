@@ -1,0 +1,4 @@
+integrator: exact value v(2)=5/24 met to 1e-20
+proved on [1,3/2] with c=11/5, 400 cells
+proved on [3/2,2] with c=1, 500 cells
+isolated cross-checks passed

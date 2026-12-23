@@ -1,0 +1,5 @@
+b=1 g=0.3678794411714423216: 95984 comparisons, violations 0, min (v_w-v_w')/(w'-w)=0.00172 at t=13.998 w'=0.368247, mesh noise 9.4e-33
+b=1.3 g=0.53563878012258152769: 95984 comparisons, violations 0, min (v_w-v_w')/(w'-w)=0.002333 at t=0.002 w'=0.535639, mesh noise 1.5e-25
+b=2 g=0.66292418154757051845: 95984 comparisons, violations 0, min (v_w-v_w')/(w'-w)=0.002167 at t=0.002 w'=0.999000, mesh noise 1.1e-29
+b=2.7 g=0.72919936922785594926: 95984 comparisons, violations 0, min (v_w-v_w')/(w'-w)=0.002333 at t=0.002 w'=0.729199, mesh noise 4.2e-27
+b=5 g=0.83333275714995160261: 95984 comparisons, violations 0, min (v_w-v_w')/(w'-w)=0.002333 at t=0.002 w'=0.833333, mesh noise 9.2e-33

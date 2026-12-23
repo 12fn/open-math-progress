@@ -1,0 +1,10 @@
+x^1.5          threshold initial speed wF(1)=0.5843092625
+x^2/(1+x)      threshold initial speed wF(1)=0.6049524694
+x^2            threshold initial speed wF(1)=0.6629241815
+x^2+x^3/3      threshold initial speed wF(1)=0.6849419347
+x^3/(1+x)      threshold initial speed wF(1)=0.7190579052
+x^3            threshold initial speed wF(1)=0.7497734566
+x^3/(1+3x^2)   threshold initial speed wF(1)=0.6390282343
+sinh(x)-x      threshold initial speed wF(1)=0.7539022507
+22 ordered pairs with elasticity e_a<=e_b, one of them non-increasing: threshold speeds and curves ordered as claimed
+amplitude form: up-set in A; all assertions passed

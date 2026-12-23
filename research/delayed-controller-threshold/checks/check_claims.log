@@ -1,0 +1,12 @@
+Theorem 1: 189 ordered pairs, 76 overshooting solutions, largest relative error estimate 5.0e-15
+speed order at equal level: passed
+  algebraic law beta=1.5 w=0.50 g: v(t)((b-1)wt)^(1/(b-1)) = [0.90158 0.94388 0.96871 0.98282]
+  algebraic law beta=1.5 w=0.80 g: v(t)((b-1)wt)^(1/(b-1)) = [0.89697 0.94141 0.96743 0.98217]
+  algebraic law beta=1.5 w=0.95 g: v(t)((b-1)wt)^(1/(b-1)) = [0.86132 0.922   0.95726 0.97694]
+  algebraic law beta=2 w=0.50 g: v(t)((b-1)wt)^(1/(b-1)) = [0.96401 0.97991 0.98896 0.99399]
+  algebraic law beta=2 w=0.80 g: v(t)((b-1)wt)^(1/(b-1)) = [0.95141 0.97337 0.98562 0.9923 ]
+  algebraic law beta=2 w=0.95 g: v(t)((b-1)wt)^(1/(b-1)) = [0.87679 0.9328  0.96439 0.98143]
+  algebraic law beta=3 w=0.50 g: v(t)((b-1)wt)^(1/(b-1)) = [0.98343 0.99094 0.9951  0.99737]
+  algebraic law beta=3 w=0.80 g: v(t)((b-1)wt)^(1/(b-1)) = [0.95153 0.97423 0.98654 0.99303]
+  algebraic law beta=3 w=0.95 g: v(t)((b-1)wt)^(1/(b-1)) = [0.65314 0.77297 0.86467 0.92483]
+all assertions passed
