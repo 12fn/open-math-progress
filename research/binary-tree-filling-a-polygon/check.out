@@ -1,0 +1,17 @@
+1/3 of a full turn, n = 30: 136 different end points, distance from nP at most 1.000
+1/4 of a full turn, n = 30: 256 different end points, distance from nP at most 1.000
+1/5 of a full turn, n = 14: 302 different end points, distance from nP at most 1.000
+2/5 of a full turn, n = 14: 302 different end points, distance from nP at most 0.809
+1/6 of a full turn, n = 24: 456 different end points, distance from nP at most 1.000
+1/7 of a full turn, n = 11: 369 different end points, distance from nP at most 0.901
+2/7 of a full turn, n = 11: 369 different end points, distance from nP at most 0.623
+3/7 of a full turn, n = 11: 369 different end points, distance from nP at most 0.223
+1/8 of a full turn, n = 12: 449 different end points, distance from nP at most 1.000
+3/8 of a full turn, n = 12: 449 different end points, distance from nP at most 0.707
+walks of the proof: 1500 - all end within 2q + 11 of the goal (at most 0.39 times this bound)
+position: a corner points in the direction of the trunk for even p, a side faces it for odd p (0 < p < q/2, q < 40)
+q = 1: the only end point is n + 1; q = 2: it is 1 or 0
+right angles, n = 20: the end points are the 121 points of a square grid; the middle one is reached by 63504 of the 1048576 branches
+mean square distance from the point 1: formula and bound agree for n = 12 and four angles
+angle of 1 radian, n = 15: 4208 different end points, largest distance 14.041, bound n cos(1/2) + 2 = 15.164
+ALL TESTS PASSED

@@ -1,0 +1,10 @@
+example: x = 1, 2, 3, 13/4, 265/96 ...
+example: V = 1.5000, 1.4299, 1.3987, 1.3763, 1.3615 ... at rest 1.3466
+change of V: exact in 20000 random cases
+a < 1/4       : 60 runs of 1500 steps, V never rises, all end within 10^-6 of 1/(1-a)
+1/4 <= a < 1  : 60 runs of 1500 steps, V never rises, all end within 10^-6 of 1/(1-a)
+sets S_k: 300 random starts, each in some S_k; largest k = 37
+a = 1/5, start 5/4, 5/4: x_2 = 5/4 < 3.618 , so in S_2 and not in S_3 as printed
+a = 0.99, start 1, 10: largest term x_230 = 1.46E+116; last term more than 1% away from the limit 100: x_1934
+the same solution at n = 20000: within 10^-30 of 100
+ALL TESTS PASSED

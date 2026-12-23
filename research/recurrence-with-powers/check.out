@@ -1,0 +1,10 @@
+k = 1/2: 1, 1, 2, 2.414, 1.806, 1.508, 1.658, 1.863, 1.836, 1.726, 1.707, 1.756 ... after 60 steps 1.7549
+k = 1  : 1, 1, 2, 3, 2, 1, 1, 2, 3, 2, 1, 1
+k = 2  : 1, 1, 2, 5, 13/2, 173/100, 0.09451, 0.3371, 124.7, 1.368e+05, 1.204e+06, 77.44, 4.138e-09, 0.0001667
+map T: exact in 30000 random cases for k < 1 and for k > 1
+map T: the factors k(2-k) and min(k, k/(k-1)) are attained for all k tested
+equation: both inequalities hold in 100000 random cases for k < 1 and for k > 1
+k < 1: 60 runs of 6000 steps from starts between e^-200 and e^200 end inside the proved interval
+k > 1: 60 runs from starts just outside the threshold R all pass e^(1000000 (1 + R))
+k >= 4: the condition of the remark is inherited in 20000 random cases
+ALL TESTS PASSED

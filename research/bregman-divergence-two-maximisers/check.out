@@ -1,0 +1,8 @@
+exact bounds: B(1/2, 1/2, 0) = 0.493428, B(7/10, 3/10, 0) >= 0.506531, with Q = (14/25, 4/25, 7/25)
+climbing in the example ends at (0.2392, 0.7608, 0.0000) with B = 0.519237
+climbing in the example ends at (0.7608, 0.2392, 0.0000) with B = 0.519237
+one-sided slopes of the best value when u is turned: at least 0.446 on both sides
+random families with decreasing second derivative: 60 - all starts lead to one maximiser each,
+  and its support is the set where u > 0
+second differences of V: 325 - all negative
+ALL TESTS PASSED

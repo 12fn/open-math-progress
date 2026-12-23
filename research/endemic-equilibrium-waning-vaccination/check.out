@@ -1,0 +1,15 @@
+example: endemic state r0, r1, r2, s, i = 1/3 2/9 1/9 2/9 1/9
+  disease-free state r0, r1, r2, s = 1/5 3/20 1/10 11/20  mean susceptibility 2/3
+  F at 0, 1, ..., 6: 2/3 325/633 557/1304 10/27 85/258 181/607 575/2104
+  beta = 27  R0 = 27/10  R_eta = 9/5  endemic equilibria: 1
+  beta = 15  R0 = 3/2  R_eta = 1  endemic equilibria: 0
+  beta = 14  R0 = 7/5  R_eta = 14/15  endemic equilibria: 0
+random models with 1 to 6 steps: 240; states compared with a direct solution: 898
+  R_eta > 1: 480 cases, always 1 endemic equilibrium;  R_eta = 1: 240 and R_eta < 1: 240 cases, always 0
+susceptibilities 0, 1, 1/20, 1, no vaccination, R0 = 5/2: endemic equilibria: 3
+  force of infection between 6 and 7, 86 and 87, 606 and 607
+  lam = 6.2668, infected share 0.002507
+  lam = 86.8976, infected share 0.034759
+  lam = 606.5856, infected share 0.242634
+1/(1+phi) at 0, 3, 6: 9009/3268009 819/194819 91/16091
+  sum of the outer values 0.0084121, twice the middle value 0.0084078

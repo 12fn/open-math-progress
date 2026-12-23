@@ -1,0 +1,18 @@
+cos = 3/5: squared distance of v1 from the centre after rounds 1 and 2: 200/9 and 68/9
+cos = -1/4: the eigenvalues are w^(-2) and w^4 with w = exp(i alpha), so the square of one times the other is 1
+formula for the positions: 300 random pairs of angles agree
+angles (90, 90): N = 2, 8 ellipses
+angles (90, -90): N = 1, 4 ellipses
+angles (90, 45): N = 8, 32 ellipses
+angles (30, 30): N = 6, 24 ellipses
+angles (100, 53): N = 40, 160 ellipses
+angles (90, 90, 90) on the three sides of the triangle: N = 4, 8 ellipses (the bound 2rN is 24)
+angle 147.3501, v1 after step 1: four circles of radius 5.566, their centres at distance 2.960 from the centre of mass
+angle 147.3501, v2 after step 1: four circles of radius 6.979, their centres at distance 2.265 from the centre of mass
+angle 147.3501, v2 after step 2: four circles of radius 6.979, their centres at distance 2.265 from the centre of mass
+angle 147.3501, v3 after step 2: four circles of radius 5.566, their centres at distance 2.960 from the centre of mass
+cos = 3/5, v1 after step 1: ring from 2.749 to 9.274, 30000 points hit all 800 cells
+cos = 3/5, v2 after step 1: ring from 4.714 to 7.570, 30000 points hit all 800 cells
+cos = 3/5, v2 after step 2: ring from 4.714 to 7.570, 30000 points hit all 800 cells
+cos = 3/5, v3 after step 2: ring from 2.749 to 9.274, 30000 points hit all 800 cells
+ALL TESTS PASSED
