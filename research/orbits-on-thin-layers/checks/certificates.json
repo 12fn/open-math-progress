@@ -1,0 +1,9 @@
+{
+ "_about": "Parameters and claimed values for the explicit spacetimes in proof.md. Work by Anthropic Claude.",
+ "tip": {"a": "1", "beta": "4", "c": "1", "R_max": "1/20",
+  "k": "-6*R**6 + 72*R**4*z**2 + 12*R**4*z + R**4/4 - 72*R**2*z**4 - 24*R**2*z**3 - 2*R**2*z**2",
+  "sigma_times_pi_at_tip": "1", "P_times_pi_at_tip": "-1/2"},
+ "disk": {"m": "13/2", "a": "5", "r0": "12", "E2": "5013/4325", "L2": "135000/173"},
+ "taub": {"p": "1/3", "two_pi_sigma": "1/3", "eight_pi_P": "-1/3"},
+ "precession": {"k0": "1", "kappa0": "1", "kappa1": "1", "speed2": "1"}
+}

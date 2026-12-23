@@ -1,0 +1,8 @@
+precession: orbit started eps off the layer, run for time c/E0, c = 2
+  eps=0.200 bounces=776 node angle=-0.30808 predicted=-0.30227 max|l|/eps^2=0.1684
+  eps=0.100 bounces=6298 node angle=-0.30338 predicted=-0.30227 max|l|/eps^2=0.1674
+  eps=0.050 bounces=50557 node angle=-0.30256 predicted=-0.30227 max|l|/eps^2=0.1668
+disk: circular orbit r=12, E^2=5013/4325, started at r=12, z=0 with vertical ray speed eps, radial 3 eps
+  eps=0.020 bounces=146 first max z=1.02e-03, at s=4.0e+05: r=1.599e+05 z=2.781e+01, z/r=0.0002
+  eps=0.005 bounces=823 first max z=6.54e-05, at s=4.0e+05: r=1.599e+05 z=8.306e-01, z/r=0.0000
+  eps=0.001 bounces=5523 first max z=2.47e-06, at s=4.0e+05: r=1.599e+05 z=6.745e-02, z/r=0.0000
