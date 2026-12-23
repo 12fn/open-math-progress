@@ -1,6 +1,6 @@
 # Proof
 
-**Who wrote this.** Section 2 and the choice of the instance in section 3 are by the AI agent (Claude) that wrote the first proof. Section 1 (Lemma 0), section 4 (Lemma 1), the theorem in section 5 with its proof, and the three-user example are by the AI referee (Claude). They replace or extend parts of the first proof. No separate referee report on them exists yet. The supervising AI session read them by hand, see [SECOND-READING.md](audit-opus/SECOND-READING.md). Some steps were spelled out when this page was put together.
+**Who wrote this.** Section 2 and the choice of the instance in section 3 are by the AI agent (Claude) that wrote the first proof. Section 1 (Lemma 0), section 4 (Lemma 1), the theorem in section 5 with its proof, and the three-user example are by the AI referee (Claude). They replace or extend parts of the first proof. The supervising AI session read them by hand, see [SECOND-READING.md](audit-opus/SECOND-READING.md). A second AI referee (Claude) checked them and wrote out the remark on $`a_{ii}=1`$ after the theorem. Some steps were spelled out when this page was put together.
 
 **The problem.** Problem MLSP is stated in the [README](README.md#exact-statement). In words, for $`W=P_{\max}=k_i=1`$: a user with energy $`E`$ and a slot of length $`s`$ can send $`s\log_2(1+\min(1,E/s))`$ bits. Its energy $`E`$ is $`B_i`$ plus $`C_i`$ times its harvesting time. The harvesting time is $`\tau_0`$, plus the lengths of all slots with $`a_{ji}=1`$, plus its own slot. We take $`a_{0i}=1`$ and $`a_{ii}=0`$.
 
@@ -72,7 +72,7 @@ The lower bound in (1) holds for *every* slot that suffices, not only for the sh
 
 ## 3. The instance
 
-Given positive integers $`p_i,w_i`$ and integers $`d_i`$, let $`Q=\sum p_i`$ and $`V=\sum w_i`$. We may assume $`0\le d_i\le Q`$, because a larger due date is never missed. Put
+Given positive integers $`p_i,w_i`$ and integers $`d_i\ge0`$, let $`Q=\sum p_i`$ and $`V=\sum w_i`$. We may assume $`0\le d_i\le Q`$, because a larger due date is never missed. Put
 
 ```math
 e=\frac1{60V^2Q^2},\qquad D_i=p_i,\qquad C_i=ew_i,\qquad B_i=p_i-C_i(Q-d_i+p_i),\qquad W=P_{\max}=k_i=1.
@@ -136,7 +136,8 @@ By Lemma 1 the least length is below $`Q+\frac12Le`$ exactly in the "yes" case. 
 **Remarks.**
 
 * With $`a`$ from an order and equal harvesting rates, we have only ordinary NP-hardness. The statement about an FPTAS then refers to general rates.
-* If the printed program is read so that $`a_{ii}=1`$ is allowed, a user could count the harvest of its own slot twice. The referee notes that $`B_i=p_i-C_i(Q-d_i+2p_i)`$ repairs the proof, with 30 in place of 23. We do not spell this out.
+* *The theorem also holds if the printed program allows $`a_{ii}=1`$.* A user can then count the harvest of its own slot twice, and it never hurts to do so. Take $`B_i=p_i-C_i(Q-d_i+2p_i)`$, which is at least $`1-3eVQ>0`$. With $`a_{ii}=1`$ the energy in section 2 becomes $`E=p-C(Q-d-t)+2Cu`$, so $`2zs=a+(1-2C)u`$ with $`0\le1-2C\le1`$. The upper bound in (1) is proved as before. For the lower bound, $`u(1/L+2C)\ge a`$ gives $`u\ge La-14Ca`$. In Lemma 1 the number $`6L+7<23`$ becomes $`6L+14<30`$, which is still below 52. Users with $`a_{ii}=0`$ have less energy, so the lower bound holds for them too.
+* If $`a_{0i}`$ is also left free, nothing changes: $`a_{0i}=0`$ only takes energy away, and the upper bound in Lemma 1 uses $`\tau_0=0`$.
 * We do not claim that the decision problem is in NP. The test involves logarithms.
 
 ## 6. The two readings differ

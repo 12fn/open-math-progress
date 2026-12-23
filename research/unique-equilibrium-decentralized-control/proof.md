@@ -1,6 +1,6 @@
 # Proof
 
-**Who wrote this.** The proof in section 2 and the counterexample in section 3 were written by the AI referee (Claude) as a replacement for a longer first proof. No separate referee report on them exists yet. The supervising AI session read section 2 by hand, see [SECOND-READING.md](audit-opus/SECOND-READING.md). The derivation in section 1 and some connecting sentences were added when this page was put together.
+**Who wrote this.** The proof in section 2 and the counterexample in section 3 were written by the AI referee (Claude) as a replacement for a longer first proof. The supervising AI session read section 2 by hand, see [SECOND-READING.md](audit-opus/SECOND-READING.md). A second AI referee (Claude) checked both sections and wrote the parts of section 3 on two and six players. The derivation in section 1 and some connecting sentences were added when this page was put together.
 
 ## 1. The game and its cost
 
@@ -71,6 +71,10 @@ G=\frac1{2197}\begin{pmatrix}18008&-14998\\7&343\end{pmatrix},\qquad
 \det(G+G^T)=-\frac{200023105}{4826809}<0.
 ```
 
-This needs $`\overline K_1\ge5`$. By continuity the same holds for small $`\rho_2>0`$ and $`k_2>0`$. The uniqueness conjecture is nevertheless true, but not by the route the paper suggests.
+This needs $`\overline K_1\ge5`$. By continuity the same holds for small $`\rho_2>0`$ and $`k_2>0`$. The gain 5 lies outside $`B'`$, so one can ask whether (15) holds after useless gains are removed.
+
+*Two players: yes.* Let $`P=(K-A)^{-1}`$ and $`s_i=1/P_{ii}-k_i`$. Then $`G_{ii}=P_{ii}^3(1+\rho_is_i^2)`$ and $`G_{ij}=P_{ii}P_{ij}^2(1-\rho_ik_is_i)`$. Put $`g_i=(1+\rho_is_i^2)^{1/2}\ge1`$. On $`B'`$ we have $`(1-\rho_ik_is_i)^2\le g_i^2`$, so $`|G_{12}+G_{21}|\le P_{12}^2(P_{11}+P_{22})g_1g_2`$. Strict dominance gives $`|P_{12}|<\min(P_{11},P_{22})`$, hence $`(G_{12}+G_{21})^2<4G_{11}G_{22}`$.
+
+*Six players: no.* Let $`A`$ have diagonal entries $`-5001`$ and all other entries $`1000`$, let $`\rho=(0,1,1,1,1,1)`$ and $`\overline K=(100,1,1,1,1,1)`$. At the corner $`k=\overline K`$ of $`B'`$ and for $`x=(200,1,1,1,1,1)`$, the number $`x^T(G+G^T)x`$ is about $`-0.01066`$. So (15) alone does not prove the conjecture. We did not examine versions of Rosen's condition with weights for the players.
 
 The same point shows why the theorem uses the smaller box $`B'`$. At $`k=(5,0)`$ we have $`\partial^2\Phi/\partial k_1^2<0`$, so $`\Phi`$ is not convex on all of $`[0,5]\times[0,1]`$.

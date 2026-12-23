@@ -123,6 +123,25 @@ if altered == "rosen" and not D > 0:
     print("FAIL: Rosen's condition does not always hold under strict diagonal dominance")
     sys.exit(1)
 
+
+def second_matrix(A, rho, k):                # all second derivatives, by the closed form of proof.md, section 3
+    n, P = len(k), inverse(kminus(A, k))
+    s = [1 / P[i][i] - k[i] for i in range(n)]
+    return [[P[i][i] ** 3 * (1 + rho[i] * s[i] ** 2) if i == j
+             else P[i][i] * P[i][j] ** 2 * (1 - rho[i] * k[i] * s[i]) for j in range(n)] for i in range(n)]
+
+
+assert second_matrix(A2, rho, k) == G        # the closed form agrees with the derivatives above
+# six players: the condition also fails when no gain is above rho_i^(-1/2)
+A6 = [[F(-5001) if i == j else F(1000) for j in range(6)] for i in range(6)]
+assert all(-A6[i][i] > sum(abs(A6[i][j]) for j in range(6) if j != i) for i in range(6))
+rho6, k6, x6 = [F(0)] + [F(1)] * 5, [F(100)] + [F(1)] * 5, [200] + [1] * 5
+assert all(r * t * t <= 1 for r, t in zip(rho6, k6))
+G6 = second_matrix(A6, rho6, k6)
+q6 = sum(x6[i] * (G6[i][j] + G6[j][i]) * x6[j] for i in range(6) for j in range(6))
+assert F(-1067, 100000) < q6 < F(-1065, 100000)
+print("six players, only useful gains: x^T (G + G^T) x =", round(float(q6), 5), "< 0")
+
 # ---- 3. Phi is not convex on the whole box: d^2 Phi / dk_1^2 at the same point
 m11 = inverse(kminus(A2, k))[0][0]
 curv = 2 * rho[0] * (1 - rho[0] * 25) / (1 + rho[0] * 25) ** 2 + m11**2
@@ -182,4 +201,18 @@ for lo, hi in ((F(1811, 10000), F(1813, 10000)), (F(6235, 10000), F(6245, 10000)
     found.append((round(float((a + b) / 2), 3), round(float((lo + hi) / 2), 4)))
 assert found[0][0] > 1.4 and found[2][0] < 0.19 and abs(found[1][0] - found[1][1]) < 0.002
 print("indefinite example: three equilibria (k1, k2) near", found)
+
+# ---- 6. the same matrix and penalties, both gains in [1/2, 3/4]: every choice is stabilising, three equilibria.
+# For a fixed gain of the other player, the slope of J_i has the sign of 10k^2 + 20sk - 1.  This is convex in k.
+half, most = F(1, 2), F(3, 4)
+assert (1 + half) ** 2 > 2
+s1, s2 = 1 - 2 / (1 + most), 1 - 2 / (1 + half)
+assert (s1, s2) == (F(-1, 7), F(-1, 3))
+assert 10 * half**2 + 20 * s1 * half - 1 == F(1, 14) and 20 * half + 20 * s1 > 0   # rising: player 1 stays at 1/2
+assert 10 * most**2 + 20 * s2 * most - 1 == F(-3, 8) and 20 * half + 20 * s2 > 0   # negative up to 3/4: player 2 stays there
+lo, hi = F(6235, 10000), F(6245, 10000)      # k_1 = k_2 = k: one sign change of 10k^2 + 20(1 - 2/(1+k))k - 1
+assert half < lo < hi < most
+assert [(10 * t * t + 20 * (1 - 2 / (1 + t)) * t - 1 > 0) for t in (lo, hi)] == [False, True]
+assert 20 * half + 20 * (1 - 2 / (1 + half)) > 0   # so at the zero the slope changes from minus to plus: a minimum
+print("box [1/2, 3/4]^2: equilibria (1/2, 3/4), (3/4, 1/2) and one near (0.624, 0.624)")
 print("exact.py: all assertions hold")

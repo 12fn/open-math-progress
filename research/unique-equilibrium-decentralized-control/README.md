@@ -1,6 +1,6 @@
 # If every station tunes its own controller, is there only one stable outcome?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Anthropic Claude) wrote the first proof. One fresh AI referee (also Claude) read it, found it correct, and wrote a shorter proof that replaces it. **The proof on this page is the referee's own, and no separate referee report on it exists yet.** The supervising AI session read it once by hand and found no gap ([what that reading covered](audit-opus/SECOND-READING.md)). A separate AI audit looked for prior work. **It has not been re-checked on our other machine yet.** Nothing here is in Lean.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Anthropic Claude) wrote the first proof. One fresh AI referee (also Claude) read it, found it correct, and wrote a shorter proof that replaces it. The proof on this page is that referee's. The supervising AI session read it once by hand and found no gap ([what that reading covered](audit-opus/SECOND-READING.md)). A separate AI audit looked for prior work. A second AI referee (also Claude) re-checked the page on our other machine on 23 December 2026, with separate programs. It confirmed the theorem and the proof, corrected what we said about the route suggested in the paper, and answered two of our open questions. That check had no network access, so it did not compare the quotations with the paper. Its report is not in this folder. Nothing here is in Lean.
 
 **Each station tunes its own constant feedback gain to minimise its own cost, and there is exactly one stable outcome.** "Stable" means that no station can lower its cost by changing its own gain alone, a *Nash equilibrium*. This holds for every symmetric negative definite system, any number of stations and any control penalties. It proves Conjecture 1 of Yan Jiang, Wenqi Cui, Baosen Zhang and Jorge Cortés (2023), who asked for it when the system is also strictly diagonally dominant.
 
@@ -52,7 +52,7 @@ Such a matrix is negative definite, so the theorem covers it. The paper itself p
 
 The logarithm of $`2J_i`$ equals $`\Phi`$ plus a term that does not depend on $`k_i`$. So each player, looking only at its own cost, in fact minimises the same function $`\Phi`$. Games of this kind are called potential games. No player ever wants a gain above $`\rho_i^{-1/2}`$, and below that value $`\Phi`$ is strictly convex. The full argument is in [proof.md](proof.md).
 
-**Scope.** The paper suggests a different route: a condition of Rosen, called (15) there, that would imply uniqueness. The authors report that it always held in their numerical tests under strict diagonal dominance. With nonzero control penalties this is not always so. For the matrix $`A`$ above, penalties $`(1000,0)`$ and gains $`(5,0)`$, a determinant that would have to be positive is $`-200023105/4826809`$. The conjecture is nevertheless true, but not by that route. Details are in [proof.md, section 3](proof.md#3-rosens-condition).
+**Scope.** The paper suggests a different route: a condition of Rosen, called (15) there, that would imply uniqueness. The authors report that it always held in their numerical tests under strict diagonal dominance. With nonzero control penalties this is not always so. For the matrix $`A`$ above, penalties $`(1000,0)`$ and gains $`(5,0)`$, a determinant that would have to be positive is $`-200023105/4826809`$. The gain 5 is far above what this player would ever choose. If only gains up to $`\rho_i^{-1/2}`$ are allowed, (15) does hold for two players under strict diagonal dominance, but it can still fail for six. So (15) alone does not prove the conjecture. Details are in [proof.md, section 3](proof.md#3-rosens-condition).
 
 ## Credit
 
@@ -65,17 +65,18 @@ We found no earlier proof, but the search was limited, and we do not claim to be
 ## Limits
 
 * **Constant decentralized gains only.** Nothing is said about controllers that use the state of other stations, that have a memory or that are nonlinear.
+* **Equal, unrelated disturbances.** The starting state has $`\mathrm{E}[x(0)x(0)^T]=I`$, as in the paper. We did not examine other starting distributions.
 * **One outcome is not the best outcome.** The equilibrium need not minimise the total cost.
-* **Nothing is said about how to get there.** Whether a learning rule reaches the equilibrium, and how fast, is a separate question, see [CONJECTURES.md](CONJECTURES.md).
-* If $`A`$ is symmetric but not negative definite, there can be several equilibria. [CONJECTURES.md](CONJECTURES.md) has an example with three.
+* **Nothing is said about how to get there.** Whether a learning rule reaches the equilibrium, and how fast, is a separate question. [CONJECTURES.md](CONJECTURES.md) has a short argument for small steps.
+* If $`A`$ is symmetric but not negative definite, there can be several equilibria. [CONJECTURES.md](CONJECTURES.md) has two examples with three.
 
 ## Running the checks
 
-From this folder, run `bash verify.sh`. It needs Python 3 with its standard library and takes a few seconds. The programs and the small example were made when this page was put together. The referee has not read them.
+From this folder, run `bash verify.sh`. It needs Python 3 with its standard library and takes a few seconds. The programs and the small example were made when this page was put together. The first referee has not read them, the second has.
 
 | Command | What it checks |
 |---|---|
-| `python3 checks/exact.py` | In exact fractions: the example above, the determinant in the Scope paragraph, the link between costs and $`\Phi`$ in 200 random games, and the three equilibria for the indefinite matrix. |
+| `python3 checks/exact.py` | In exact fractions: the example above, the determinant in the Scope paragraph, the link between costs and $`\Phi`$ in 200 random games, the six-player example of proof.md, section 3, and the equilibria in both examples for the indefinite matrix. |
 | `python3 checks/random_games.py` | In floating point, as an illustration: 150 random games with 2 to 5 players, eight starting points each, always the same equilibrium. |
 
 Two altered statements are also tested and must be rejected: that Rosen's condition always holds, and that $`\Phi`$ is convex on the whole gain box.

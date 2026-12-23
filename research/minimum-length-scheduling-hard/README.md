@@ -1,8 +1,8 @@
 # In which order should battery-poor sensors send? Finding the best order is hard
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Anthropic Claude) wrote the first proof. One fresh AI referee (also Claude) read it and found it correct for schedules that follow an order. The referee also found that it did not cover the optimisation problem exactly as printed in the source, and closed that gap. **So parts of the proof on this page are the referee's own** ([proof.md](proof.md) says which), **and no separate referee report on them exists yet.** The supervising AI session read them once by hand and found no gap ([what that reading covered](audit-opus/SECOND-READING.md)). A separate AI audit looked for prior work. **It has not been re-checked on our other machine yet.** Nothing here is in Lean.
+> **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Anthropic Claude) wrote the first proof. One fresh AI referee (also Claude) read it and found it correct for schedules that follow an order. The referee also found that it did not cover the optimisation problem exactly as printed in the source, and closed that gap. So parts of the proof on this page are that referee's ([proof.md](proof.md) says which). The supervising AI session read them once by hand and found no gap ([what that reading covered](audit-opus/SECOND-READING.md)). A separate AI audit looked for prior work. A second AI referee (also Claude) re-checked the page on our other machine on 23 December 2026, with separate programs, and confirmed the theorem in both readings. That check had no network access, so it did not compare the quotations with the paper. Its report is not in this folder. Nothing here is in Lean.
 
-**Finding the shortest schedule for sensors that harvest energy while they wait is strongly NP-hard.** This proves Conjecture 1 of Muhammad Shahid Iqbal, Yalcin Sadi and Sinem Coleri (2020). Unless P = NP, no method solves every case exactly in a time that grows like a power of the size of the input. Nor is there a method that gets within one percent, or one thousandth, or any other wanted precision $`\varepsilon`$, in a time that grows like a power of the input size and of $`1/\varepsilon`$.
+**Finding the shortest schedule for sensors that harvest energy while they wait is strongly NP-hard.** This proves Conjecture 1 of Muhammad Shahid Iqbal, Yalcin Sadi and Sinem Coleri (2020). Unless P = NP, no method solves every case exactly in a time that grows like a power of the size of the input. Nor is there a single method that accepts every wanted precision $`\varepsilon`$ and reaches it in a time that grows like a power of the input size and of $`1/\varepsilon`$. A fast method for one fixed precision, such as one percent, is not ruled out.
 
 This is a short result with a routine method: harvesting is made so weak that the problem turns into a classical one about late jobs.
 
@@ -34,7 +34,7 @@ B_i+C_i\sum_{j=0}^Na_{ji}\tau_j+(C_i-P_i)\tau_i&\ge0, & a_{ij}+a_{ji}&=1\quad(i<
 \end{aligned}
 ```
 
-This is problem (3a)–(3f) of the paper, called MLSP. Here $`a_{ij}=1`$ means that user $`i`$ sends before user $`j`$. The paper does not define $`a_{0i}`$ and $`a_{ii}`$. We take $`a_{0i}=1`$ and $`a_{ii}=0`$.
+This is problem (3a)–(3f) of the paper, called MLSP. Here $`a_{ij}=1`$ means that user $`i`$ sends before user $`j`$. The paper does not define $`a_{0i}`$ and $`a_{ii}`$. We take $`a_{0i}=1`$ and $`a_{ii}=0`$. The theorem also holds if the program may choose them freely, see the remarks at the end of section 5 of [proof.md](proof.md).
 
 * **Reading 1, an order:** the $`a_{ij}`$ come from an order of the users. This is what the paper means.
 * **Reading 2, as printed:** the $`a_{ij}`$ satisfy only $`a_{ij}+a_{ji}=1`$, so circles are allowed.
@@ -76,13 +76,13 @@ Read the schedule backwards, and "too early" becomes "too late". This is the cla
 
 ## Running the checks
 
-From this folder, run `bash verify.sh`. It needs Python 3 with its standard library and takes about ten seconds. The programs were made when this page was put together. The referee has not read them.
+From this folder, run `bash verify.sh`. It needs Python 3 with its standard library and takes about ten seconds. The programs were made when this page was put together. The first referee has not read them, the second has.
 
 | Command | What it checks |
 |---|---|
 | `python3 checks/example.py` | The three-user example and the numerical constants of the proof. |
 | `python3 checks/lemma0.py` | Lemma 0 on 32 small instances, in whole numbers. |
-| `python3 checks/lemma1.py` | The error bound of Lemma 1 on 60 random instances, orders and circles, with 50 digits. |
-| `python3 checks/cycles.py` | The reduction for reading 2 on 42 small instances, in whole numbers. For 13 of them all 32,768 choices are tried. |
+| `python3 checks/lemma1.py` | The error bound of Lemma 1 on 60 random instances, with 50 digits. For orders the shortest schedule is computed. For circles only one feasible schedule is, so the lower bound is not tested there. |
+| `python3 checks/cycles.py` | The reduction for reading 2 on 42 small instances with three bins, in whole numbers. For 13 of them all 32,768 choices are tried. |
 
 Two altered statements are also tested and must be rejected: Lemma 0 with another weight, and Lemma 1 without reading the schedule backwards. The proof does not use a computer.
