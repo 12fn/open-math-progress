@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite B. Rassouli, M. Varasteh and D. Gündüz for the question and the reduction for two users."
+title: "Time division for many users and a one-bit receiver"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. K transmitters with average power constraints share a channel with Gaussian
+  noise, and the receiver keeps only the sign (threshold zero). A computer-assisted proof shows that time division with
+  silent idle users reaches the sum capacity for all powers if K <= 102328. For every K >= 102329 there is a total power at
+  which K users with equal powers can do better. The case of two users was conjectured by B. Rassouli, M. Varasteh and
+  D. Gündüz and may be contained in a paper of 2022 that was not accessible; only K >= 3 is claimed.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/one-bit-receiver-many-users"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/one-bit-receiver-many-users"
+license: Apache-2.0
+keywords:
+  - multiple-access channel
+  - one-bit quantizer
+  - sum capacity
+  - time division
+  - interval arithmetic
+references:
+  - type: article
+    authors:
+      - family-names: Rassouli
+        given-names: Borzoo
+      - family-names: Varasteh
+        given-names: Morteza
+      - family-names: Gündüz
+        given-names: Deniz
+    title: "Gaussian Multiple Access Channels with One-Bit Quantizer at the Receiver"
+    journal: "Entropy"
+    volume: 20
+    year: 2018
+    start: 686
+    doi: 10.3390/e20090686
+    url: "https://arxiv.org/abs/1703.02324v1"

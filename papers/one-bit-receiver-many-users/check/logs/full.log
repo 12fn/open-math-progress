@@ -1,0 +1,79 @@
+== Theorem 1(b): exact rational arithmetic. This is a proof
+K=102328: total power 0.010776618329, I = 3.421917603272e-03 nats, I - g = -7.295231e-11 nats = -1.052479e-10 bits
+K=102329: total power 0.010776618027, I = 3.421917603272e-03 nats, I - g = 2.274132e-11 nats = 3.280879e-11 bits
+PROVED: K = 102329 users do better than time division with silent idle users at this power
+== the lemmas and the critical number, 45 digits. Tests, not proofs
+ok      Lemma 1: M decreases on (0,9], and Phi(s)Phi(-s) > psi phi/s
+ok      Lemma 2: D_v(s) >= rho_v(s)^2
+ok      Lemma 4: s^2 D_v(s) >= B* rho_v(s)^2 for v <= 8, and B* is best possible
+ok      planted: Lemma 4 with a constant larger by 0.1% is refuted
+ok      Lemma 5: k convex, a_0 decreasing, -k'/k >= 2 nu/mu and >= 0.45
+ok      Lemma 7: the pair (0, 0.79/v) for 8 <= v <= 30
+ok      planted: the pair (0, 0.1/v) is refuted
+ok      identity (4) for 400 random laws with 2, 3 or 4 atoms
+ok      dual bound (12) for the same laws and random multipliers
+ok      I <= g(V + m^2/K) for K = 102328 and the same laws
+        critical number of the law of Section 6: 102328.762351
+ok      it lies between 102328 and 102329
+ok      changing one of the three numbers by 0.1% makes it larger
+ALL TESTS PASS
+ok   figure/rates.tikz
+ok   figure/rates.svg
+== Lemma 5 for p <= 24, and Lemma 7. Parts of the proof
+PROVED on [0,24], 730 cells; least lower bounds: (i) 0.1898, (ii) 0.11693, (iii) 0.450002, (iv) 3.302e-06; k(8) >= 0.024574
+PROVED for u <= 5.7, 8 <= v <= 14, 34200 cells, least difference 0.1493; a_0(8) + 0.869 < 0.99533
+== the main program: its enclosures against values with 45 digits
+        enclosures tested {'P': 300, 'C': 517, 'L': 40, 'M': 60} wrong {'P': 0, 'C': 0, 'L': 0, 'M': 0}
+ok      all values lie in the enclosures of the program
+== K = 1000, full range, and K = 102328 near the critical law; every 10th and every 1000th rectangle is tested
+CERTIFIED K=1000 for the full range: rectangles tried 10728, proved 6587, outside the region 584, depth 2
+        659 rectangles, 2636 corners, wrong 0, least relative room 1.77e-5
+ok      direct maximisation confirms the sampled rectangles
+CERTIFIED K=102328 for a part of the range: rectangles tried 84553, proved 42265, outside the region 96, depth 19
+        43 rectangles, 172 corners, wrong 0, least relative room 2.50e-9
+ok      direct maximisation confirms the sampled rectangles
+== K = 102329 must fail near the critical law
+FAIL K=102329 at v = 0.010785296, m = 1.776165
+== planted errors in the main program (-DPLANT=n). Who notices them?
+error 1, noticed by values: psi too large by the factor 1 + 1e-8
+error 2, noticed by values: g too small by the factor 1 - 1e-7
+error 3, noticed by values: wrong coefficient in the series of a'
+error 4, noticed by values: k too large by the factor 1 + 1e-6
+error 5, noticed by program: T = 1 + 1/K
+error 6, noticed by values: G'' too small by 0.05
+error 7, noticed by rectangles: only the right end v'' of a rectangle is used
+error 8, noticed by nobody: B at the wrong end in the check of the pairs
+error 9, noticed by values: B* too large by 1 percent
+error 10, noticed by program: T for K + 1 users
+error 11, noticed by values: ln cosh too small by the factor 1/1.000005
+error 12, noticed by values: s phi(s), upper end taken at the wrong ends
+error 13, noticed by values: G'', upper end with -k' at the wrong end
+Error 8 is not noticed. So the word CERTIFIED alone is weak evidence; see Section 7 of the paper.
+== K = 102328, full range, main program. This is the main part of the proof of Theorem 1(a)
+K=102328: B* >= 8.1803 for v <= 7.64e-10; rectangles for 7.58e-10 <= v <= 30.627
+small mean: 246 better pairs, 64540 cells; min M*(v)/v = 0.0016296 at v = 0.014011
+m >= 15: min g(v)/h(d) = 1.273
+  done up to v = 4.14e-08, rectangles tried 16560
+  done up to v = 2.26e-06, rectangles tried 65376
+  done up to v = 0.0001234, rectangles tried 146503
+  done up to v = 0.006738, rectangles tried 342466
+  done up to v = 0.3679, rectangles tried 1010923
+  done up to v = 20.09, rectangles tried 1011686
+CERTIFIED K=102328 for the full range: rectangles tried 1011762, proved 508325, outside the region 3422, depth 19
+== second program, by the AI session that refereed the proof
+cells 480 largest remainder of G 4.3077e-22
+records 511747 tested 508325 NOT CONFIRMED 0, subcalls 6799839
+smallest slack: absolute 7.921e-16 at v [0.0112399459,0.0112839378] m [0.00671167824,0.00672479979]; relative to g 1.985e-13
+records 511747 {0: 508325, 1: 1478, 2: 402, 3: 1542}
+slabs 196 top boxes 8310 tiled exactly; ln v from -21.0 to 3.421875 ; type 2 checked 402 type 3 1542
+pairs proved 246 cells 64540 smallest relative margin 8.62e-7
+boxes below the small-m line checked 1674 True v-cells 113624
+B* for v<=v0 >= [8.18028136090076830831623367313990275643555858791157686, 8.1802813609007683083162336731399027
+a0(v_end)*K [0.9079634153736201031712955424859939151063779248427871654, 0.907963415373620103171295542485993915
+m>=15: smallest ratio [1.272739549826517939090429789154108647828965462116975257, 1.272739549826517939090429789
+large8: smallest margin [0.149513659898946686194809863390284320937790842538716689, 0.1495136598989466861948098
+v>=14: [4.65887145950018275264865159423047482515358204250856569, 4.6588714595001827526486515942304748251535820
+ALL OK
+== the same list with K = 102329 must be rejected, every 20th rectangle
+records 511747 tested 25419 NOT CONFIRMED 115, subcalls 344491
+ALL CHECKS PASS

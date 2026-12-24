@@ -1,0 +1,387 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Csum}{C_{\mathrm{sum}}}
+% The critical number and its successor. They are used wherever the exact value is stated.
+\newcommand{\Kmax}{102328}
+\newcommand{\Kfail}{102329}
+
+\title[One-bit receiver, many users]{Time division for many users and a one-bit receiver}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/one-bit-receiver-many-users}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+$K$ transmitters with average power constraints share a channel with Gaussian noise. The receiver keeps only the sign of what it gets. In time division with silent idle users, one user at a time sends and the others send $0$. We show that this reaches the sum capacity for all powers if $K\le\Kmax$. For every $K\ge\Kfail$ there is a total power at which $K$ users with equal powers can do better, because the idle users can shift the threshold of the receiver a little. For $K=\Kfail$ our scheme gains only $3.3\cdot10^{-11}$ bits per channel use. The proof for $K\le\Kmax$ is \emph{computer-assisted}: it reduces the claim by hand to a finite check with interval arithmetic, which was done by a program and repeated by a second one with other formulas. For two users the statement was conjectured by B.~Rassouli, M.~Varasteh and D.~G\"und\"uz, who also gave the reduction to one variable that we extend. A paper of 2022 by S.~Banik and co-authors, which we could not read, may contain the case of two users. So we claim only the case $K\ge3$.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+
+\emph{The channel.} There are $K$ transmitters, also called users. In each use of the channel, user $j$ sends a real number $X_j$. The receiver gets
+\[
+Y=\text{the sign of }X_1+\dots+X_K+Z ,
+\]
+where $Z$ is a standard normal variable, independent of everything else. So the receiver has a \emph{one-bit quantizer} with threshold zero. User $j$ has the average power $P_j>0$. The \emph{sum capacity}, the largest total rate, is
+\begin{equation}\label{csum}
+\Csum(P_1,\dots,P_K)=\sup I(X_1,\dots,X_K;Y\mid U),
+\end{equation}
+where the supremum is over all laws for which $X_1,\dots,X_K$ are independent given the time-sharing variable $U$, and $\EE X_j^2\le P_j$ for all $j$. We use natural logarithms. Rates in bits are obtained on division by $\ln2$.
+
+\emph{Notation.} Let $\Phi$ and $\varphi$ be the distribution function and the density of the standard normal law, $h(q)=-q\ln q-(1-q)\ln(1-q)$, and
+\[
+\psi(s)=\Phi(s)-\tfrac12,\qquad G(s)=\ln2-h(\Phi(s)),\qquad g(P)=G(\sqrt P).
+\]
+A single user with power $P$ can send $\pm\sqrt P$ with probability $\frac12$ each. This gives the rate $g(P)$, and it is known that this is the capacity for $K=1$ \cite{SDM}. It also follows from Lemma~\ref{valid} below.
+
+\emph{Time division with silent idle users.} User $j$ is active during a share $t_j$ of the time, with power $P_j/t_j$. All other users send $0$ during this time. We show in Section~\ref{sec:normal} that $g$ is increasing and concave, and $g(0)=0$. So the sum rate satisfies $\sum t_jg(P_j/t_j)\le g(\sum P_j)$, with equality if $t_j$ is proportional to $P_j$. Hence the best sum rate of this scheme is $g(P_1+\dots+P_K)$.
+
+\begin{theorem}[computer-assisted]\label{main}
+\textup{(a)} Let $K\le\Kmax$. Then $\Csum(P_1,\dots,P_K)=g(P_1+\dots+P_K)$ for all $P_1,\dots,P_K>0$. So time division with silent idle users is optimal for the sum rate at all powers.
+
+\textup{(b)} For every $K\ge\Kfail$ there is a total power $P$ such that $K$ users with \emph{equal} powers $P/K$ have a sum capacity larger than $g(P)$.
+\end{theorem}
+
+Part (a) rests on a finite computation with $508\,325$ rectangles, which nobody can check by hand. Section~\ref{sec:computer} says what it does and what the reader has to trust. Part (b) is one explicit law, checked in exact rational arithmetic. In (b) the power depends on $K$. We say nothing about unequal powers for $K\ge\Kfail$.
+
+\emph{Why the number of users matters.} If all users are silent except one, the idle users do not help. But they know that they are idle, and each of them can send a small constant. The sum of $K-1$ constants of size $\varepsilon$ is $(K-1)\varepsilon$, but their total power is only $(K-1)\varepsilon^2$. So many idle users can shift the signal by a fixed amount almost for free. This has the same effect as a shift of the threshold of the receiver. At low power a quantizer with a suitable threshold other than zero is better than a symmetric one; see T.~Koch and A.~Lapidoth \cite{KL}. So it is not surprising that time division with silent idle users fails for very many users. The question is when. Figure~\ref{fig} shows the size of the effect. For a million users the largest gain is about $1.2$ percent, at low power. (The better scheme is also a kind of time division, but its idle users are not silent.)
+
+\begin{figure}[ht]
+\centering\input{../figure/rates.tikz}
+\caption{Left: the sum rate of $K$ equal users, divided by the total power. For $K\to\infty$ the idle users can choose the threshold for free. For powers above $0.03$ the curves cannot be told apart. Right: for each total power, the number of users from which on something is better than time division with silent idle users. The minimum is at $P\approx0.01078$. Computed values from laws with two atoms. The shaded region is Theorem~\ref{main}(a).}\label{fig}
+\end{figure}
+
+\emph{What was known.} For $K=2$ the question is due to B.~Rassouli, M.~Varasteh and D.~G\"und\"uz. The first arXiv version of their paper \cite[Section V]{RVG1} states the formula $\Csum=g(P_1+P_2)$. The argument there reduces the problem to one real variable $S=X_1+X_2$ with the constraint $\EE S^2-\frac12(\EE S)^2\le P$, and averages over $U$ with the convexity of $h(\Phi(-\sqrt P))$. The remaining maximum over two parameters was not proved, but illustrated with a plot for $P=1$. The second version does not contain this section. The journal version \cite[Section 5]{RVG} proves the upper bound for inputs that have mean zero given $U$, reports numerical results for some pairs of powers, and states the formula as a conjecture. S.~Banik, M.~H.~Rahman, M.~Ranjbar, N.~H.~Tran and K.~Pham \cite{BRRTP} and the thesis of S.~Banik \cite{B} also treat two users and a one-bit receiver. We could not read these two texts. They may contain a proof for $K=2$. Therefore we claim only the case $K\ge3$, although the proof below includes $K=2$. We did not find a statement about more than two users; Section~\ref{sec:status} says where we searched. Proposition~\ref{red} below is the reduction of \cite{RVG1} with $K$ in place of $2$. The duality bound of Section~\ref{sec:dual} is a standard tool for channel capacity with a cost constraint.
+
+\emph{The plan.} Section~\ref{sec:red} reduces the theorem to an inequality $(A_K)$ for one real random variable. Section~\ref{sec:normal} has facts about the normal distribution. Section~\ref{sec:small} proves $(A_K)$ if the mean is small, and in some other parts of the range. Section~\ref{sec:dual} treats the rest with the duality bound. Section~\ref{sec:fail} proves (b).
+
+\section{Reduction to one random variable}\label{sec:red}
+
+Let $S$ be a real random variable with $\EE S^2<\infty$, and let $Y$ be the sign of $S+Z$. Then $\PP(Y=+1\mid S)=\Phi(S)$. We consider the inequality
+\begin{equation}\tag*{$(A_K)$}
+I(S;Y)\le g\bigl(\Var S+\tfrac1K(\EE S)^2\bigr)\qquad\text{for all real $S$ with finite second moment.}
+\end{equation}
+
+\begin{proposition}\label{red}
+\textup{(i)} $(A_{K+1})$ implies $(A_K)$.
+
+\textup{(ii)} If $(A_K)$ holds, then $\Csum(P_1,\dots,P_K)=g(P_1+\dots+P_K)$ for all powers.
+
+\textup{(iii)} Let $I(S;Y)>g(P)$ for some $S$, where $P=\Var S+\frac1K(\EE S)^2$. Then $K$ users with powers $P/K$ have a sum capacity larger than $g(P)$.
+\end{proposition}
+\begin{proof}
+(i) holds since $g$ is increasing.
+
+(ii) Time division gives ``$\ge$''. For ``$\le$'' let $S=X_1+\dots+X_K$. As $Y$ depends on the inputs only through $S$, we have $I(X_1,\dots,X_K;Y\mid U=u)=I(S;Y\mid U=u)$. For almost all $u$ the second moments given $U=u$ are finite. Let $m_j$ be the conditional means. Given $U=u$, the $X_j$ are independent, so by the inequality of Cauchy and Schwarz
+\[
+\sum_j\EE[X_j^2\mid u]=\sum_j\Var(X_j\mid u)+\sum_jm_j^2\ge\Var(S\mid u)+\tfrac1K\,\EE[S\mid u]^2 .
+\]
+By $(A_K)$, $I(S;Y\mid U=u)\le g(\sum_j\EE[X_j^2\mid u])$. We average over $u$. Since $g$ is concave and increasing, the result is at most $g(\sum_jP_j)$.
+
+(iii) Let $m=\EE S$. Let $U$ be uniform on $\{1,\dots,K\}$. If $U=j$, user $j$ sends $S-m+\frac mK$, and every other user sends the constant $\frac mK$. The sum is $S$, so the rate is $I(S;Y)$. The second moments of the active and of an idle user are $\Var S+m^2/K^2$ and $m^2/K^2$. So the average power of each user is $\frac1K(\Var S+\frac1Km^2)=P/K$.
+\end{proof}
+
+So there is one critical number of users, possibly infinite. Theorem~\ref{main} says that it is $\Kmax$: we have to prove $(A_K)$ for $K=\Kmax$ and to refute it for $K=\Kfail$. If a law refutes $(A_K)$, it refutes $(A_{K'})$ for all $K'\ge K$. As $K\to\infty$, the constraint in $(A_K)$ becomes $\Var S\le P$. This is the problem of a single user whose receiver may choose its threshold.
+
+\section{Facts about the normal distribution}\label{sec:normal}
+
+\emph{Functions of $s$ and of $p=s^2$.} Let $L(s)=\ln\frac{\Phi(s)}{\Phi(-s)}$ and $W=\Phi(s)\Phi(-s)=\frac14-\psi^2$. We have $\psi'=\varphi$, $\varphi'=-s\varphi$, $L'=\varphi/W$ and $G'=\varphi L$. For $p\ge0$ let
+\[
+M_n(p)=\int_0^1t^{2n}e^{-pt^2/2}\,dt,\qquad \mu=M_0,\qquad \nu=-\mu'=\tfrac12M_1,\qquad k(p)=\pi g'(p)=\frac{\pi\,\varphi(s)L(s)}{2s}\quad(s=\sqrt p).
+\]
+A prime at a function of $p$ means $d/dp$. We have $\psi(s)=\varphi(0)\,s\,\mu(s^2)$, $\mu(0)=k(0)=1$, $\mu>0$ and $\nu>0$. Finally let
+\[
+a_0(v)=k(v)/\mu(v)^2 .
+\]
+
+\begin{lemma}\label{mono}
+For $s>0$ we have $W>\psi\varphi/s$, and $M(s)=\dfrac{L(s)}{s+\psi(s)/\varphi(s)}$ is strictly decreasing. The function $g$ is increasing and strictly concave, that is, $k>0$ is strictly decreasing.
+\end{lemma}
+\begin{proof}
+Let $V=W-\psi\varphi/s$. Then $V\to0$ as $s\to\infty$, and $V'=-\frac{\varphi}{s^2}(s^2\psi+s\varphi-\psi)$. The bracket is $0$ at $s=0$ and has the derivative $2s\psi>0$. So $V'<0$ and $V>0$.
+
+As $(s+\psi/\varphi)'=2+s\psi/\varphi$, the claim $M'<0$ is equivalent to $T>0$, where $T=L-\frac{\varphi}W\frac ND$, $N=s\varphi+\psi$ and $D=2\varphi+s\psi$. We have $T\to0$ as $s\to0$. With $N'=(2-s^2)\varphi$, $D'=\psi-s\varphi$ and $(\ln\frac\varphi W)'=-s+\frac{2\psi\varphi}W$ one finds
+\[
+T'=\frac\varphi W\cdot\frac N{D^2}\Bigl(3s\varphi+\psi+2s^2\psi-\frac{2\psi\varphi D}W\Bigr).
+\]
+Put $q=\psi/\varphi$. The bracket is positive if $W>2\psi\varphi\,\frac{2+sq}{3s+(1+2s^2)q}$. The fraction decreases in $q$, since its derivative has the sign of $3s^2-2(1+2s^2)<0$. As $\varphi$ decreases, $q\ge s$. So the fraction is at most $\frac{2+s^2}{4s+2s^3}=\frac1{2s}$, and $W>\psi\varphi/s$ is enough. Hence $T'>0$ and $T>0$.
+
+Finally $g'(p)=\frac{\varphi L}{2s}=\frac12M(s)\bigl(\varphi(s)+\psi(s)/s\bigr)$ is a product of positive decreasing functions of $s$.
+\end{proof}
+
+\emph{Two functions.} Fix $v>0$. For real $s$ let
+\begin{equation}\label{defD}
+D_v(s)=\int_v^{s^2}\Bigl(1-\frac{k(p)}{k(v)}\Bigr)dp=\frac{\pi}{k(v)}\bigl(g(v)-G(s)\bigr)+s^2-v,\qquad
+\rho_v(s)=s\Bigl(1-\frac{\mu(s^2)}{\mu(v)}\Bigr)=s-\frac{\sqrt v}{\psi(\sqrt v)}\,\psi(s).
+\end{equation}
+Since $k$ decreases, $D_v\ge0$. We call a pair $(\alpha,\beta)$ of numbers $\ge0$, not both zero, \emph{valid} for $v$ if
+\[
+(\alpha+\beta s^2)\,D_v(s)\ge\rho_v(s)^2\qquad\text{for all real }s .
+\]
+
+\begin{lemma}\label{one}
+The pair $(1,0)$ is valid for every $v>0$.
+\end{lemma}
+\begin{proof}
+Both sides are even in $s$. Let $s\ge0$, $r=\sqrt v$ and $c=\psi(r)/r$. We use $y=\psi(s)\in[0,\frac12)$ as variable; so $ds/dy=1/\varphi(s)$ and $dG/dy=L(s)$. Let $\Delta(y)=D_v(s)-\rho_v(s)^2=\frac\pi{k(v)}(g(v)-G(s))-v+\frac{2sy}c-\frac{y^2}{c^2}$. Then
+\[
+\frac{d\Delta}{dy}=\Bigl(s+\frac y{\varphi(s)}\Bigr)\Bigl(\frac2c-R(s)\Bigr),\qquad R(s)=\frac\pi{k(v)}M(s)+\frac2{c^2}\Bigl(\frac s{\psi(s)}+\frac1{\varphi(s)}\Bigr)^{-1}.
+\]
+By Lemma~\ref{mono} and since $s/\psi(s)$ and $1/\varphi(s)$ increase, $R$ is strictly decreasing. At $s=r$, $D_v$ has a minimum with value $0$, and $\rho_v=0$. So $\Delta=0$ and $d\Delta/dy=0$ there, which means $R(r)=2/c$. Hence $\Delta$ decreases for $s<r$ and increases for $s>r$, and $\Delta\ge0$.
+\end{proof}
+
+\begin{lemma}\label{valid}
+Let $S$ be real with finite second moment, $m=\EE S$, and $v=\Var S+\frac1Km^2>0$, where $K\ge1$. If a pair $(\alpha,\beta)$ is valid for $v$ and
+\begin{equation}\label{room}
+\Bigl(1-\frac1K\Bigr)\bigl(a_0(v)+\alpha+\beta(v+m^2)\bigr)\le1,
+\end{equation}
+then $I(S;Y)\le g(v)$.
+\end{lemma}
+\begin{proof}
+Let $T=1-\frac1K$ and $z=\EE\psi(S)$. We have $\EE S^2=v+Tm^2$ and $I(S;Y)=h(\frac12+z)-\ln2+\EE G(S)$. With \eqref{defD} this gives the identity
+\begin{equation}\label{identity}
+\frac\pi{k(v)}\bigl(g(v)-I(S;Y)\bigr)=\frac\pi{k(v)}\bigl(\ln2-h(\tfrac12+z)\bigr)+\EE D_v(S)-Tm^2 .
+\end{equation}
+Let $c=\psi(\sqrt v)/\sqrt v=\mu(v)/\sqrt{2\pi}$. By $\ln2-h(\frac12+z)\ge2z^2$ (Pinsker's inequality) the first term on the right is at least $2\pi z^2/k(v)=(z/c)^2/a_0$. Next, $m=\frac zc+\EE\rho_v(S)$. Since the pair is valid, and $\rho_v(0)=0$, the inequality of Cauchy and Schwarz gives
+\[
+\Bigl(m-\frac zc\Bigr)^2\le\EE\Bigl[\frac{\rho_v(S)^2}{\alpha+\beta S^2}\Bigr]\,\EE[\alpha+\beta S^2]\le w\,\EE D_v(S),\qquad w=\alpha+\beta(v+Tm^2).
+\]
+So the right side of \eqref{identity} is at least $\frac{(z/c)^2}{a_0}+\frac{(m-z/c)^2}w-Tm^2\ge\frac{m^2}{a_0+w}-Tm^2$, by $\frac{x^2}a+\frac{y^2}b\ge\frac{(x+y)^2}{a+b}$. This is $\ge0$ by \eqref{room}.
+\end{proof}
+
+For $K=1$ the condition \eqref{room} always holds. This is the known result for one user. For $K=2$ and the pair $(1,0)$ the condition is $a_0(v)\le1$, and this is true by Lemma~\ref{facts}(ii). So $(A_2)$ follows without rectangles.
+
+\begin{lemma}\label{sharp}
+Let $0<v\le8$. Assume that $k(8)$ satisfies \eqref{convex} below. Then the pair $(0,1/B^*(v))$ is valid, where
+\[
+B^*(v)=\Bigl(\frac{\pi g(v)}{k(v)}-v\Bigr)\Big/\Bigl(\frac1{\mu(v)}-1\Bigr)^2 .
+\]
+\end{lemma}
+\begin{proof}
+With $u=s^2$ the claim is $F(u)\ge0$ for $u\ge0$, where $F(u)=\int_v^u(1-\frac{k(p)}{k(v)})\,dp-B^*(1-\frac{\mu(u)}{\mu(v)})^2$. We have $F(v)=0$, and $F(0)=0$ by the choice of $B^*$. (So $B^*$ is the largest possible constant.) Further
+\[
+F'(u)=\nu(u)Z(u),\qquad Z(u)=\frac1{\nu(u)}\Bigl(1-\frac{k(u)}{k(v)}\Bigr)-\frac{2B^*}{\mu(v)}\Bigl(1-\frac{\mu(u)}{\mu(v)}\Bigr).
+\]
+We look at $Z$ as a function of $x=\mu(u)$, which decreases from $1$ to $0$. The second term is linear in $x$. Let $y=1/\nu$. As $d/dx=-y\,d/du$, the first term is strictly convex in $x$ if
+\[
+(yy')'>\frac{((ky)'y)'}{k(v)} .
+\]
+With $\lambda=y'/y=\frac{M_2}{2M_1}$ and $\tau=(yy')'/y^2=3\lambda^2-\frac{M_3}{4M_1}$, and after division by $y^2$, this reads
+\begin{equation}\label{convex}
+(k^*-k)\,\tau+3(-k')\lambda-k''>0\qquad\text{on }[0,\infty),
+\end{equation}
+with $k^*=k(v)$. Integration by parts gives $3M_1-5M_2=\int_0^1(t^3-t^5)'e^{-pt^2/2}dt=p(M_2-M_3)\ge0$, and with $pM_{n+1}=(2n+1)M_n-e^{-p/2}$ this is the same as $3M_1M_3\le5M_2^2$. So
+\begin{equation}\label{tau}
+\tau\ge\tfrac43\lambda^2>0 .
+\end{equation}
+Hence \eqref{convex} for $k^*=k(8)$ implies it for $k^*=k(v)\ge k(8)$. So $Z$ is strictly convex in $x$ and has at most two zeros. One is $u=v$. Since $F(0)=F(v)=0$, there is another one, $u_0\in(0,v)$. So $Z>0$ outside $[u_0,v]$ and $Z<0$ inside. Therefore $F$ increases from $0$ on $[0,u_0]$, decreases to $0$ on $[u_0,v]$, and increases again.
+\end{proof}
+
+\begin{lemma}[computer-assisted]\label{facts}
+On $[0,\infty)$ we have\quad \textup{(i)} $k''>0$;\quad \textup{(ii)} $-k'/k>2\nu/\mu$, that is, $a_0$ is strictly decreasing, from $a_0(0)=1$;\quad \textup{(iii)} $-k'/k\ge0.45$;\quad \textup{(iv)} the inequality \eqref{convex} for $k^*=k(8)$.
+\end{lemma}
+\begin{proof}
+\emph{For $0\le p\le24$} the program \file{check/facts.cpp} proves all four with interval arithmetic. It halves an interval if a test fails; it tries $730$ intervals, and the $413$ accepted ones cover $[0,24]$. It uses $k=e^{-p/2}\mu\,a(X)$ with $X=4\psi^2=\frac2\pi p\mu^2$ and $a(X)=\sum_{j\ge0}\frac{X^j}{2j+1}$. So $X'=\frac2\pi\mu e^{-p/2}$, and $q=-k'/k$ satisfies
+\[
+q=\frac12+\frac\nu\mu-\frac{a'(X)}{a(X)}X',\qquad q'=-\frac{M_2}{4\mu}+\frac{\nu^2}{\mu^2}-\Bigl(\frac{a''}a-\frac{a'^2}{a^2}\Bigr)X'^2-\frac{a'}aX'',\qquad\frac{k''}k=q^2-q'.
+\]
+On an interval $[p_1,p_2]$ the functions $e^{-p/2}$, $M_n$ and $k$ decrease, and $X$, $a$, $a'$, $a''$ increase. So each of them lies between its values at the ends. The bounds are not tight: the program finds $k''/k>0.18$ and $q-2\nu/\mu>0.11$.
+
+\emph{For $p\ge24$} let $s=\sqrt p$ and $f=\varphi(s)/(2s)$. Then $k=\pi fL$, $f'=-(\frac12+\frac1{2p})f$ and $L'=f/W$. By Lemma~\ref{mono}, $f/W<\frac1{2\psi}<1.0001$. From $\Phi(-s)<\varphi(s)/s$ we get $L>\frac p2+\ln(s\sqrt{2\pi}\,\Phi(s))>\frac p2+2.5$.
+
+(iii) $q=\frac12+\frac1{2p}-\frac f{WL}>\frac12+\frac1{2p}-\frac{2.0002}{p+5}$. The right side increases for $p\ge24$, and at $p=24$ it is larger than $0.4518$.
+
+(i) With $W'=-2\psi f$ and $f''=\bigl((\frac12+\frac1{2p})^2+\frac1{2p^2}\bigr)f>\frac14f$ we get
+\begin{equation}\label{ktwo}
+\frac{k''}\pi=f''L+\frac{3ff'}W+\frac{2\psi f^3}{W^2}>f\Bigl(\frac L4-\frac32\bigl(1+\tfrac1p\bigr)\frac fW\Bigr)>f\,(3.6-1.6)>0 .
+\end{equation}
+
+(ii) We have $a_0=s\varphi L/(4\psi^2)$. By Lemma~\ref{mono}, $dL/ds=\varphi/W<s/\psi$, and $L>s^2/2$. So $\frac d{ds}\ln a_0<\frac1s-s+\frac2{\psi s}<\frac{5.1}s-s<0$. (Also $(\ln a_0)'=\frac{2\nu}\mu-q$, which explains the equivalence.)
+
+(iv) In \eqref{ktwo} the last two terms have a negative sum, since $3f'/f<-\frac32$ and $2\psi f/W<1.0001$. So $k''/k\le f''/f\le\frac14+\frac1{2p}+\frac3{4p^2}<0.273$. Further $\lambda=\frac1{2p}(3-e^{-p/2}/M_1)\ge1.4/p$, because $M_1e^{p/2}=\int_0^1t^2e^{p(1-t^2)/2}dt$ increases in $p$ and is larger than $5$ at $p=24$. With \eqref{tau},
+\[
+\frac{k''}\tau+k\le k\Bigl(1+0.273\cdot\frac{3p^2}{4\cdot1.4^2}\Bigr)<k\,(1+0.105\,p^2).
+\]
+By (iii) the right side decreases for $p\ge24$. At $p=24$ it is less than $0.0008$, and $k(8)>0.0245$. So $(k(8)-k)\tau>k''$.
+\end{proof}
+
+\section{Small mean, large mean, small and large power}\label{sec:small}
+
+From now on $K=\Kmax$, $T=1-\frac1K$ and $m=\EE S>0$. (Replace $S$ by $-S$ if $m<0$. If $m=0$, the right side of \eqref{identity} is $\ge0$.) We have to prove $I(S;Y)\le g(v)$ for all $v>0$ and $0<m^2\le Kv$. In this section we use Lemma~\ref{valid}. The condition \eqref{room} is the same as
+\begin{equation}\label{room2}
+a_0(v)+\alpha+\beta(v+m^2)\le1+\frac1{K-1}.
+\end{equation}
+
+\emph{Large $v$.} Let $v_1=e^{3.421875}=30.627\ldots$. The program verifies $Ka_0(v_1)\le1$. (The value is $0.908$.) So \eqref{room2} holds for $v\ge v_1$ with the pair $(1,0)$, by Lemma~\ref{facts}(ii).
+
+\emph{Small $v$.} Let $0<v\le v_0=\frac8{K(K+1)}$. We have $\frac{\pi g(v)}{k(v)}-v=\frac1{k(v)}\int_0^v(k(p)-k(v))\,dp\ge\frac{v^2}2(-k'(v))$, because $k(v)\le1$ and $-k'$ decreases, and $\frac1\mu-1\le\frac v{6\mu}$. Hence $B^*(v)\ge18(-k'(v_0))\mu(v_0)^2>8$. (The value is $8.18$; in the limit it is $12-\frac{12}\pi$.) By Lemma~\ref{facts}(ii) and Lemma~\ref{sharp}, \eqref{room2} holds if $v+m^2\le\frac8{K-1}$. This is true for all $m^2\le Kv$, as $(K+1)v\le\frac8K$.
+
+\emph{Small $m$, $v_0\le v\le8$.} By Lemma~\ref{sharp}, \eqref{room2} holds if $m^2\le B^*(v)\bigl(1+\frac1{K-1}-a_0(v)\bigr)-v$. The right side is positive except in a short range near $v=0.018$, where it is slightly negative. There we need other pairs.
+
+\begin{lemma}[computer-assisted]\label{pairs}
+For each of $246$ consecutive intervals from $v=0.0015$ to $v=0.07$ (rounded) the program found $\alpha,\beta>0$ such that $(\alpha,\beta)$ is valid for all $v$ in the interval. With $M^*(v)$ defined as the larger one of the two numbers
+\[
+B^*(v)\Bigl(1+\frac1{K-1}-a_0(v)\Bigr)-v,\qquad\frac1\beta\Bigl(1+\frac1{K-1}-a_0(v)-\alpha\Bigr)-v
+\]
+\textup{(}the second one only for $v$ in these intervals\textup{)}, we have $M^*(v)>0.0016\,v$ for $v_0\le v\le8$.
+\end{lemma}
+\begin{proof}
+Let $u=s^2$. By Taylor's formula $D_v(s)=(u-v)^2A/k(v)$ and $1-\frac{\mu(u)}{\mu(v)}=(u-v)\frac B{\mu(v)}$, where
+\[
+A(u,v)=\int_0^1(1-x)(-k')(v+x(u-v))\,dx,\qquad B(u,v)=\int_0^1\nu(v+x(u-v))\,dx .
+\]
+Both decrease in $u$ and in $v$, by Lemma~\ref{facts}(i) and since $\nu$ decreases. The factor $\mu(v)^2/k(v)=1/a_0(v)$ increases. So the pair is valid for all $u\in[u_1,u_2]$ and $v\in[v_1',v_2']$ if
+\begin{equation}\label{cellpair}
+A(u_2,v_2')\Bigl(\frac\alpha{u_2}+\beta\Bigr)\frac{\mu(v_1')^2}{k(v_1')}>B(u_1,v_1')^2 .
+\end{equation}
+For $u\ge(1-\alpha)/\beta$ we have $\alpha+\beta u\ge1$, and Lemma~\ref{one} is enough. The program uses $A=\bigl(\pi(g(v)-g(u))+k(v)(u-v)\bigr)/(u-v)^2$ and $B=(\mu(v)-\mu(u))/(u-v)$. If $|u-v|<10^{-5}$, it uses $A\ge\frac12(-k')(\max(u,v))$ and $B\le\nu(\min(u,v))$. It tries $64\,540$ cells and halves those on which a test fails. It proves \eqref{cellpair} on the other $63\,758$, which cover everything. The least relative difference of the two sides is $8.6\cdot10^{-7}$. For $M^*$ the range of $\ln v$ is cut into pieces of length $2^{-13}$. In $B^*$ the numerator increases with $v$, since its derivative is $\frac{\pi g}k\cdot\frac{-k'}k$, and so does $\frac1\mu-1$. So a lower bound of $M^*$ on a piece uses the numerator and $a_0$ at the left end, and $\frac1\mu-1$ and the last $v$ at the right end.
+\end{proof}
+
+\begin{lemma}[computer-assisted]\label{tenth}
+Let $8\le v\le v_1$ and $m^2\le v/10$. Then $I(S;Y)\le g(v)$.
+\end{lemma}
+\begin{proof}
+We use the pair $(0,0.79/v)$. The condition \eqref{room2} holds since $a_0(8)+0.79\cdot1.1<0.996$. We show that the pair is valid. Let $u=s^2$, $d=|u-v|$ and $\delta=D_v(s)$. We need
+\begin{equation}\label{need}
+\Bigl(1-\frac{\mu(u)}{\mu(v)}\Bigr)^2\le\frac{0.79}v\,\delta .
+\end{equation}
+Since $p\mu(p)^2=2\pi\psi(\sqrt p)^2$ increases, $\mu(u)/\mu(v)$ lies between $1$ and $\sqrt{v/u}$. By Lemma~\ref{facts}(iii), $k(p)e^{0.45p}$ decreases.
+
+\emph{$u>v$.} Here $\delta\ge\int_0^d(1-e^{-0.45x})dx\ge\frac{0.45d^2}{2+0.45d}$, by $y-1+e^{-y}\ge\frac{y^2}{2+y}$. The left side of \eqref{need} is at most $(1-\sqrt{v/u})^2=\frac{d^2}{u(\sqrt u+\sqrt v)^2}\le\frac{d^2}{u(d+4v)}$. So it suffices that $\frac{4.45+d}{d+4v}\cdot\frac vu\le0.79$. If $d\le0.27v$, the first factor is below $0.2$. If $d>0.27v$, then the first factor is at most $1$ and $\frac vu<\frac1{1.27}<0.79$.
+
+\emph{$5.63\le u<v$.} Here $\delta\ge\int_0^d(e^{0.45x}-1)dx\ge0.225\,d^2$ and $\sqrt{v/u}-1\le\frac d{\sqrt{uv}}$. So it suffices that $\frac1{0.225\,uv}\le\frac{0.79}v$, and this holds for $u\ge5.63$.
+
+\emph{$u\le5.7$, $v\ge14$.} Now $\delta\ge\delta_0:=\frac{e^{0.45d}-1}{0.45}-d$ with $d=v-u$, and the left side of \eqref{need} is at most $(\frac1{\mu(v)}-1)^2$. The number $\delta_0$ is smallest for $u=5.7$. There, at $v=14$, we have $\frac{0.79}{14}\delta_0>4.6$ and $(\frac1\mu-1)^2<3.95$. For larger $v$ the inequality stays true: the logarithmic derivative of $\frac{\delta_0}v$ is at least $0.45-\frac1{14}$, and that of $(\frac1\mu-1)^2$ is $\frac{2\nu/\mu}{1-\mu}\le\frac1{v(1-\mu)}<0.11$, since $\frac{2\nu}\mu\le\frac1v$.
+
+\emph{$u\le5.7$, $8\le v\le14$.} The program \file{check/pair8.cpp} proves \eqref{need} on $34\,200$ cells. The number $\delta$ decreases in $u<v$ and increases in $v$, and $\mu(u)/\mu(v)$ also decreases in $u$ and increases in $v$. So on a cell $[u_1,u_2]\times[v_1',v_2']$ it takes $\delta$ at $(u_2,v_1')$, the ratio at $(u_1,v_2')$, and $\frac{0.79}v$ at $v_2'$.
+\end{proof}
+
+\begin{lemma}[computer-assisted]\label{large}
+Let $m\ge15$ and $m^2/K\le v\le v_1$. Then $I(S;Y)<g(v)$.
+\end{lemma}
+\begin{proof}
+By the one-sided inequality of Chebyshev (Cantelli's inequality) and $\Var S\le v$,
+\[
+\PP(Y=-1)\le\PP\bigl(S\le\tfrac m3\bigr)+\Phi\bigl(-\tfrac m3\bigr)\le\frac v{v+\frac49m^2}+\Phi\bigl(-\tfrac m3\bigr).
+\]
+For given $v$ the right side is largest at $m=15$. Call it $d(v)$. If $d(v)<\frac12$, then $I(S;Y)\le h(\PP(Y=-1))\le h(d(v))$. The program verifies $d(v)<\frac12$ and $g(v)/h(d(v))>1.27$ for $\frac{225}K\le v\le v_1$, on pieces of length $\frac1{256}$ in $\ln v$, with $g$ at the left end and $d$ at the right end.
+\end{proof}
+
+What is left is the bounded region
+\begin{equation}\label{rest}
+v_0\le v\le v_1,\qquad M^*(v)\le m^2\le Kv,\qquad0<m\le15,\qquad\text{where }M^*(v)=\tfrac v{10}\text{ for }v\ge8 .
+\end{equation}
+
+\section{The duality bound}\label{sec:dual}
+
+Let $l,l_1,l_2$ be real and $F(s)=G(s)-l\psi(s)-l_1s-l_2s^2$. Then for all $S$, with $m=\EE S$ and $v=\Var S+\frac1Km^2$,
+\begin{equation}\label{dual}
+I(S;Y)\le\ln\cosh\frac l2+\sup_{s\in\mathbb R}F(s)+l_1m+l_2(v+Tm^2).
+\end{equation}
+Indeed, for each $q\in(0,1)$ the information $I(S;Y)$ is at most the mean of the Kullback--Leibler divergence between the laws $(\Phi(S),\Phi(-S))$ and $(q,1-q)$. For $q=e^l/(1+e^l)$ this divergence is $G(S)-l\psi(S)+\ln\cosh\frac l2$. Now use $\EE S^2=v+Tm^2$. Bounds of this kind are standard. For the best $l,l_1,l_2$ one expects equality with the largest $I(S;Y)$ for given $m$ and $v$. This is the reason why the method can come so close to the critical number, but the proof does not use it.
+
+\emph{One triple proves a rectangle.} Let $l_2>0$, and let $0<v'\le v\le v''$ and $0<m'\le m\le m''$. The function $g(v)-l_2v$ is concave in $v$, and $l_1m+l_2Tm^2$ is convex in $m$. So the inequality
+\begin{equation}\label{rectangle}
+\sup_{s\in\mathbb R}F(s)\le\min_{v\in\{v',v''\}}\bigl(g(v)-l_2v\bigr)-\max_{m\in\{m',m''\}}\bigl(l_1m+l_2Tm^2\bigr)-\ln\cosh\frac l2
+\end{equation}
+implies $I(S;Y)\le g(v)$ for all $S$ with $(v,m)$ in the rectangle. This is a statement about one function of one variable and four numbers.
+
+\begin{lemma}[computer-assisted]\label{rects}
+Let $K=\Kmax$. The region \eqref{rest} is covered by $508\,325$ rectangles, for each of which the program gives $l,l_1,l_2$ with \eqref{rectangle}.
+\end{lemma}
+
+With Section~\ref{sec:small} this proves $(A_{\Kmax})$, and Proposition~\ref{red} gives Theorem~\ref{main}(a) for all $K\le\Kmax$.
+
+\emph{How the program proves \eqref{rectangle}.} It starts with squares of side $\frac18$ in the plane of $\ln v$ and $\ln m$ (the last strip in $\ln v$ is narrower). In floating point it takes the best law with two atoms at the centre, and $l,l_1,l_2$ such that $F'=0$ at both atoms and $F$ has the same value there. No proof depends on this choice. If \eqref{rectangle} cannot be proved, the rectangle is halved. The program tried $1\,011\,762$ rectangles and proved $508\,325$ of them; the others were halved. It also met $3422$ rectangles outside the region \eqref{rest}. The smallest rectangles arise after $19$ halvings. They lie near the critical law of Section~\ref{sec:fail}.
+
+For the supremum of $F$ the line $0\le s\le22$ is cut into $517$ cells, and into smaller ones if necessary. The case $s<0$ is the same with $-l,-l_1$. On a cell with centre $c$ and half width $\eta$, let $F''\le B$. Then
+\[
+F(s)\le\begin{cases}F(c)+F'(c)^2/(2|B|)&\text{if }B<0\text{ and }|F'(c)|\le|B|\eta,\\[2pt]F(c)+|F'(c)|\eta+\frac12B\eta^2&\text{otherwise.}\end{cases}
+\]
+Here $F''(s)=G''(s)+l\,s\varphi(s)-2l_2$ and $G''(s)=\frac2\pi\bigl(k(p)+2pk'(p)\bigr)$ with $p=s^2$. For $|s|\ge22$ the program requires $|l_1|<44\,l_2$ and uses $G\le\ln2$. Then the bound $\ln2-l\psi(s)-l_1s-l_2s^2$, with $|\psi(s)|\in[\psi(22),\frac12]$, is largest at $|s|=22$.
+
+\section{Failure for \texorpdfstring{$\Kfail$}{102329} users}\label{sec:fail}
+
+Let $S$ take two values:
+\[
+S=\begin{cases}\phantom{-}0.4620263&\text{with probability }0.00213584719,\\-1.7833888&\text{otherwise.}\end{cases}
+\]
+The mean is $m=-1.778592\ldots$ and the variance is $0.010745704\ldots$. For $K=\Kfail$ we get $P=\Var S+\frac1Km^2=0.010776618\ldots$. The program \file{check/law.py} computes $I(S;Y)$ and $g(P)$ with rational intervals of width less than $2^{-160}$, using only integers. The result is
+\[
+I(S;Y)=0.003421917603\ldots,\qquad I(S;Y)-g(P)=2.274\ldots\cdot10^{-11}\text{ nats}=3.280\ldots\cdot10^{-11}\text{ bits}.
+\]
+So $(A_{\Kfail})$ fails. For $K\ge\Kfail$ the same law works, since $\Var S+\frac1Km^2$ decreases in $K$. Proposition~\ref{red}(iii) gives Theorem~\ref{main}(b).\qed
+
+In the scheme of Proposition~\ref{red}(iii) each idle user sends the constant $m/K\approx-0.0000174$. The active user sends about $-0.0048$ most of the time and about $2.24$ in one of $468$ cases. All constants together shift the signal by $-1.78$. They cost less than $0.3$ percent of the total power. The relative gain is $7\cdot10^{-9}$. So this is a statement about the exact border, and not a proposal for a system.
+
+For $K=\Kmax$ the same law gives $I(S;Y)-g(P)=-7.3\cdot10^{-11}$ nats, with the $P$ of this $K$. The number $K$ for which it gives equality is $102328.7624$, and numerically no law with two, three or four atoms gives a smaller one.
+
+\section{What the computer does, and what has to be trusted}\label{sec:computer}
+
+\emph{Arithmetic.} The main program \file{check/dual.cpp} (with \file{iv.h}) works with intervals. Their ends have a mantissa of $64$ bits. Each basic operation is widened by the relative amount $2^{-63}$ on both sides. The functions $\exp$, $\ln$, $\ln(1+x)$ and the square root of the C library are widened by $2^{-60}$. \emph{This assumes that their error is below eight units in the last place.} The functions $\mu$ and $\nu$ come from series with positive terms, $a(X)$ and $g$ from series for small $X$ and from logarithms otherwise. Above $p=64$ the bounds $\frac{\varphi(s)}s(1-\frac1p)\le\Phi(-s)\le\frac{\varphi(s)}s$ and $0\le-k'\le k$ are used.
+
+\emph{Rule for the ends.} Interval arithmetic alone would be too coarse. So the program uses that many factors are monotone and takes each one at the correct end of a cell. An error here gives a wrong proof without any warning. Table~\ref{ends} is the complete list.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{l|l}
+quantity, and the cell & where each factor is taken\\\hline
+\eqref{rectangle} on $[v',v'']\times[m',m'']$ & $g(v)-l_2v$ at both $v$, smaller value, rounded down;\\
+& $l_1m+l_2Tm^2$ at both $m$, larger value, rounded up; $\ln\cosh\frac l2$ rounded up\\
+$G''$ on $[s_1,s_2]$, $p_i=s_i^2$, lower end & $\frac2\pi\bigl(k(p_2)-2p_2\,(-k'(p_1))\bigr)$\\
+$G''$, upper end & $\frac2\pi\bigl(k(p_1)-2p_1\,(-k'(p_2))\bigr)$\\
+$s\varphi(s)$ on $[s_1,s_2]$ & between $s_1\varphi(s_2)$ and $s_2\varphi(s_1)$\\
+\eqref{cellpair} on $[u_1,u_2]\times[v_1',v_2']$ & $A(u_2,v_2')$ rounded down, $\alpha/u_2$, $\mu^2/k$ at $v_1'$; $B(u_1,v_1')$ rounded up\\
+$M^*(v)$ on $[v_1',v_2']$ & $a_0$ and $\pi g/k-v$ at $v_1'$; $\frac1\mu-1$ and the last $v$ at $v_2'$\\
+Lemma~\ref{tenth} & $\delta(u_2,v_1')$, $\mu(u_1)/\mu(v_2')$, $0.79/v_2'$\\
+Lemma~\ref{large} & $g$ at $v_1'$, $d$ at $v_2'$\\
+Lemma~\ref{facts} & hull of the values at both ends for $e^{-p/2},M_n,k,X,a,a',a''$
+\end{tabular}
+\caption{The rule for the ends. The monotonicity used is in Lemmas \ref{mono} and \ref{facts} and in the proofs of Lemmas \ref{pairs} and \ref{tenth}.}\label{ends}
+\end{table}
+
+\emph{How close it is.} At the critical point the distance between $I$ and $g$ for $K=\Kmax$ is $7.3\cdot10^{-11}$ nats, or $2\cdot10^{-8}$ of $g$. But the program accepts a rectangle with any positive margin, and so some margins are small by accident. The smallest one is $7.9\cdot10^{-16}$ nats. This is several hundred times the error of the arithmetic with $64$ bits. Ordinary double precision would be too close.
+
+\emph{Second program.} An AI session that refereed the proof wrote its own programs, in \file{check/second}. They take from the main program only the list of rectangles with their multipliers and the list of the $246$ pairs. The program \file{verify.cpp} uses Taylor polynomials of $G$ and $\psi$ at $480$ centres, computed with \file{mpmath} from $\varphi'=-s\varphi$, $L'=\varphi/W$ and $G'=\varphi L$. It uses the directed rounding of the processor and its own exponential and logarithm. It does not use that $k$ is convex. It confirms \eqref{rectangle} for all $508\,325$ rectangles. If the same list is tested with $K=\Kfail$, it rejects some of them, as it must: $115$ in a sample of $25\,419$. The program \file{cover.py} checks in integers that the rectangles leave no gap. The program \file{small.py} repeats Lemmas \ref{pairs}, \ref{tenth} and \ref{large} and the bounds for $v_0$ and $v_1$ with \file{mpmath}. For $p\le24$, parts (i), (ii) and (iv) of Lemma~\ref{facts} were also proved by an earlier program of another session, and all four parts by a program of the session that refereed this text. Both use \file{mpmath} and are not included here.
+
+\emph{Planted errors.} \emph{The message} \file{CERTIFIED} \emph{of the main program alone is weak evidence.} The referee session planted $16$ errors in it, one at a time, and let it run near the critical law. It printed \file{CERTIFIED} for all $16$. Three of these versions even certified the false value $K=\Kfail$: the larger instead of the smaller value over $v',v''$; $\ln\cosh$ too small by the factor $1-10^{-8}$; small rectangles skipped. The second program notices these three and six more. The other seven are not noticed by any test: $k$ at the wrong end in $G''$; the term $\frac12B\eta^2$ left out; the wrong sign of $s\varphi(s)$ in $F''$; $B$ or $\alpha/u$ at the wrong end in \eqref{cellpair}; only $s\ge0$ searched for the maximum; no outward rounding. With each of these seven the program still tries the same rectangles, and these are true statements. So the tests of the output have nothing to find, but the program would not be a proof. Our script plants $13$ errors, partly the same ones. The main program itself notices two of them. Direct tests of the enclosures and of sampled rectangles with $45$ digits notice ten more. One is not noticed: $B$ at the wrong end in \eqref{cellpair}. The weight is carried by the second program and by reading the formulas and the rule for the ends.
+
+\emph{What the reader has to trust.} The compilers, the processor, the Python library \file{mpmath}, and the reading of the programs by us. For the main program, also the C library. The program \file{verify.cpp} needs the C library only to read decimal numbers and for square roots, which it checks by squaring. The second program shares with the first one the lists and the proof by hand. There is no formal proof. The main program takes about $90$ seconds, the second one about two minutes, each on one processor core (x86-64, \file{g++} 13 with \file{-O2 -ffp-contract=off}, glibc 2.39). Theorem~\ref{main}(b) needs only the integers of Python.
+
+\section{Remarks, searches and status}\label{sec:status}
+
+\emph{Numerical observations, not proved.} They come from laws with two atoms and double precision (\file{figure/compute.py}). (1) As $P\to0$, equal users can do better than time division with silent idle users from about $K=1.54\cdot10^5$ on. (2) For total powers above about $0.027$ we found no better scheme for any $K$. (3) For $K=10^6$ the relative gain is about $1.16$ percent as $P\to0$. It is largest near $P=0.0016$, about $1.19$ percent. In the limit $K\to\infty$ it is about $5$ percent at $P=10^{-5}$, and it grows as $P\to0$.
+
+\emph{Open points.} (1) A proof without a computer, even for a smaller number such as $K=100$. Lemma~\ref{valid} with the pair $(1,0)$ gives only $K=2$. (2) The set of all powers, equal or not, at which time division with silent idle users is optimal for a given $K\ge\Kfail$. (3) The threshold zero is essential here. If the receiver may choose its threshold, the comparison is a different one. (4) The rest of the capacity region. M.~Min, J.-I.~Kong and T.-K.~Kim \cite{MKK} study two users and a receiver that adapts its threshold to a signal that it has already decoded. This is another model, but it uses the same effect of a shifted threshold.
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, the web (four extended searches), and public lists of recent proofs made with AI. We found nothing on the sum capacity for more than two users with a one-bit receiver and average power constraints. Of \cite{KL} we have seen only the title and, through the search index, parts of the abstract. We read \cite{RVG1} and Section 5 of \cite{RVG}. We did not search GitHub and Google Scholar. The texts \cite{BRRTP,B} were not accessible to us.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proofs and wrote the text and the programs. One AI session studied two users, proved the case $K=3$, and found that very many users can do better. A second session refereed this, extended it to $50$ users and found the law of Section~\ref{sec:fail}. A third one refereed that, and closed the gap up to $\Kmax$ with the duality bound. A fourth one refereed the proof for $\Kmax$, found it sound with fixes, and wrote the second program. It also found a rounding in the wrong direction in one line of the main program, in the computation of $B$ in \eqref{cellpair}. The line is corrected here; the effect was about $6\cdot10^{-15}$, and the corrected program finds exactly the same rectangles. When this text was written, every step by hand was proved again, and the main program was put into a more readable form that produces the same list. A further AI session refereed the present text on 24 December 2026. It proved every step by hand again, read the programs line by line and ran them, and found no gap in the proof. It planted ten more errors in the main program; three of them were noticed by nobody. It corrected one numerical remark, some counts of cells and some wording; these corrections are included. No human expert has checked the text, and it is not peer reviewed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{B} S. Banik, \emph{Signaling schemes and fundamental limits of a 2-user static Gaussian multiple-access channel with 1-bit analog-to-digital converter}, Master's thesis, University of Akron, 2022. Not read by us.
+\bibitem{BRRTP} S. Banik, M. H. Rahman, M. Ranjbar, N. H. Tran, K. Pham, \emph{Sum-capacity achieving schemes of a 2-user Gaussian multiple-access channel with 1-bit ADC}, Proc. IEEE Military Communications Conference (MILCOM) 2022, 901--906, \href{https://doi.org/10.1109/milcom55135.2022.10017986}{doi:10.1109/milcom55135.2022.10017986}. Not read by us.
+\bibitem{KL} T. Koch, A. Lapidoth, \emph{At low SNR, asymmetric quantizers are better}, IEEE Trans. Inform. Theory \textbf{59} (2013), 5498--5512, \href{https://arxiv.org/abs/1201.2523}{arXiv:1201.2523}. Only the title and parts of the abstract were seen by us.
+\bibitem{MKK} M. Min, J.-I. Kong, T.-K. Kim, \emph{Non-orthogonal multiple access with one-bit analog-to-digital converters using threshold adaptation}, Sensors \textbf{23} (2023), 6004, \href{https://doi.org/10.3390/s23136004}{doi:10.3390/s23136004}.
+\bibitem{RVG1} B. Rassouli, M. Varasteh, D. G\"und\"uz, \emph{Gaussian multiple access channels with one-bit quantizer at the receiver}, \href{https://arxiv.org/abs/1703.02324v1}{arXiv:1703.02324v1} (2017), first version.
+\bibitem{RVG} B. Rassouli, M. Varasteh, D. G\"und\"uz, \emph{Gaussian multiple access channels with one-bit quantizer at the receiver}, Entropy \textbf{20} (2018), 686, \href{https://doi.org/10.3390/e20090686}{doi:10.3390/e20090686}.
+\bibitem{SDM} J. Singh, O. Dabeer, U. Madhow, \emph{On the limits of communication with low-precision analog-to-digital conversion at the receiver}, IEEE Trans. Commun. \textbf{57} (2009), 3629--3639. Cited after \cite{RVG1}.
+\end{thebibliography}
+\end{document}

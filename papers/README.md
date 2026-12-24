@@ -72,6 +72,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [Baccara: is there only one optimal way to play?](baccara-equilibrium-uniqueness/) (computer-assisted)
 - [How far is a normal pair from independence, if we count the work of moving probability?](earth-movers-correlation-normal/) (**partly Lean**)
 - [How far from the binomial law are data that vary too little? Quadratic bounds for the information divergence](divergence-orthogonal-polynomials/) (main theorem in **Lean**, one part computer-assisted)
+- [Many transmitters and a receiver that hears only plus or minus: taking turns is optimal for up to 102328 transmitters, not for 102329](one-bit-receiver-many-users/) (computer-assisted)
 
 ## Analysis, polynomials and recurrences
 
