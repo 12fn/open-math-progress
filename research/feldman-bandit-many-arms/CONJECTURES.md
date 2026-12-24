@@ -2,8 +2,8 @@
 
 We state no conjecture here. These questions came up and are not answered on this page.
 
-1. **Stopping allowed.** If the player may stop after any play, the rule can fail (19/27 against 20/27, [proof.md](proof.md), section 4.3). For which pay-off laws and utilities does it hold? For pay-offs 0 and 1 and a nondecreasing utility it does, because stopping early never helps.
-2. **Which priors work?** Priors of type (P) of [proof.md](proof.md) are enough. Arbitrary priors on pairs are not (section 4.1). For which priors on the set of good arms is the rule best for all pay-off laws and all goals? The addition below describes (P) in another way, but does not answer this.
+1. **Stopping allowed.** If the player may stop after any play, the rule can fail (19/27 against 20/27, [proof.md](proof.md), section 4.3). For which pay-off laws and utilities does it hold? For pay-offs 0 and 1 and a nondecreasing utility it does, because stopping early never helps. *Added on 24 December 2026:* independent arms with linear or exponential utility are treated on [the page on priors](../bandit-which-priors/).
+2. **Which priors work?** Priors of type (P) of [proof.md](proof.md) are enough. Arbitrary priors on pairs are not (section 4.1). For which priors on the set of good arms is the rule best for all pay-off laws and all goals? The addition below describes (P) in another way, but does not answer this. *Added on 24 December 2026:* for three arms and strictly positive weights [the page on priors](../bandit-which-priors/) gives an exact answer.
 3. **More than two kinds of arms.** Here every arm has one of two pay-off laws. What is true for three or more possible laws?
 
 ## An addition: which priors keep any two arms comparable

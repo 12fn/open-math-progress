@@ -116,8 +116,8 @@ We found no earlier proof for three or more arms beyond the cases above. We coul
 
 ## What is open
 
-* Stopping allowed: for which pay-off laws and utilities does the rule hold?
-* Which priors on the set of good arms make the rule best?
+* Stopping allowed: for which pay-off laws and utilities does the rule hold? *Added on 24 December 2026:* for independent arms with linear or exponential utility the rule with a stopping threshold is best, and examples with other utilities fail; see [the page on priors](../bandit-which-priors/).
+* Which priors on the set of good arms make the rule best? *Added on 24 December 2026:* for three arms and strictly positive weights this is now answered exactly, and for more arms there is a necessary condition; see [the page on priors](../bandit-which-priors/).
 * Arms with more than two possible pay-off laws.
 
 [CONJECTURES.md](CONJECTURES.md) says a little more. It also contains a description of the priors in the theorem, written by the referee.
