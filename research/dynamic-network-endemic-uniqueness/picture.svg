@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Helvetica,Arial,sans-serif" font-size="13" role="img" aria-label="Left: infected fraction against R0, zero up to 1 and rising after it. Right: two curves that cross once.">
+<rect width="860" height="400" fill="#ffffff"/>
+<!-- written by checks/example.py; n = 2, mu = 1, sigma = 1, rho = 6, no recovery -->
+<text x="60" y="36" font-size="15" fill="#222">One steady level above R0 = 1 (n = 2)</text>
+<path d="M87.5 330v-270" stroke="#e8e8e8"/><text x="87.5" y="348" text-anchor="middle" fill="#444">0.75</text>
+<path d="M133.3 330v-270" stroke="#e8e8e8"/><text x="133.3" y="348" text-anchor="middle" fill="#444">1</text>
+<path d="M179.2 330v-270" stroke="#e8e8e8"/><text x="179.2" y="348" text-anchor="middle" fill="#444">1.25</text>
+<path d="M225.0 330v-270" stroke="#e8e8e8"/><text x="225.0" y="348" text-anchor="middle" fill="#444">1.5</text>
+<path d="M270.8 330v-270" stroke="#e8e8e8"/><text x="270.8" y="348" text-anchor="middle" fill="#444">1.75</text>
+<path d="M316.7 330v-270" stroke="#e8e8e8"/><text x="316.7" y="348" text-anchor="middle" fill="#444">2</text>
+<path d="M362.5 330v-270" stroke="#e8e8e8"/><text x="362.5" y="348" text-anchor="middle" fill="#444">2.25</text>
+<path d="M60 330.0h330" stroke="#e8e8e8"/><text x="54" y="334.0" text-anchor="end" fill="#444">0</text>
+<path d="M60 262.5h330" stroke="#e8e8e8"/><text x="54" y="266.5" text-anchor="end" fill="#444">0.2</text>
+<path d="M60 195.0h330" stroke="#e8e8e8"/><text x="54" y="199.0" text-anchor="end" fill="#444">0.4</text>
+<path d="M60 127.5h330" stroke="#e8e8e8"/><text x="54" y="131.5" text-anchor="end" fill="#444">0.6</text>
+<path d="M60 60.0h330" stroke="#e8e8e8"/><text x="54" y="64.0" text-anchor="end" fill="#444">0.8</text>
+<path d="M60 60V330H390" fill="none" stroke="#444"/><text x="225" y="372" text-anchor="middle" fill="#222">threshold number R0</text><text transform="translate(22 195) rotate(-90)" text-anchor="middle" fill="#222">infected fraction at rest</text>
+<path d="M60.0 330.0L390.0 330.0" fill="none" stroke="#1b6ca8" stroke-width="2.5" />
+<path d="M133.3 330.0L133.5 329.7L133.5 329.7L133.5 329.6L133.5 329.5L133.6 329.4L133.7 329.3L133.7 329.1L133.8 328.9L133.9 328.7L134.1 328.4L134.2 328.0L134.4 327.6L134.7 327.1L135.0 326.4L135.4 325.6L135.8 324.7L136.4 323.5L137.1 322.0L137.9 320.3L138.9 318.2L140.1 315.7L141.6 312.7L143.4 309.0L145.6 304.8L148.3 299.7L151.5 293.8L155.3 287.0L159.9 279.1L165.3 270.3L171.7 260.3L179.2 249.5L187.8 237.7L197.7 225.2L208.8 212.1L221.2 198.8L234.8 185.5L239.4 181.3L249.5 172.4L265.0 159.8L281.0 147.9L297.3 136.8L313.5 126.6L329.2 117.4L344.3 109.2L358.3 102.0L371.3 95.7" fill="none" stroke="#c0392b" stroke-width="2.5" />
+<circle cx="239.4" cy="181.3" r="5" fill="#222"/><text x="248.4" y="195.3" fill="#222">beta = 4</text>
+<text x="265.3" y="322.0" fill="#1b6ca8">no infection</text>
+<text x="500" y="36" font-size="15" fill="#222">The two conditions at beta = 4 meet once</text>
+<path d="M500.0 330v-270" stroke="#e8e8e8"/><text x="500.0" y="348" text-anchor="middle" fill="#444">0</text>
+<path d="M582.5 330v-270" stroke="#e8e8e8"/><text x="582.5" y="348" text-anchor="middle" fill="#444">0.1</text>
+<path d="M665.0 330v-270" stroke="#e8e8e8"/><text x="665.0" y="348" text-anchor="middle" fill="#444">0.2</text>
+<path d="M747.5 330v-270" stroke="#e8e8e8"/><text x="747.5" y="348" text-anchor="middle" fill="#444">0.3</text>
+<path d="M830.0 330v-270" stroke="#e8e8e8"/><text x="830.0" y="348" text-anchor="middle" fill="#444">0.4</text>
+<path d="M500 330.0h330" stroke="#e8e8e8"/><text x="494" y="334.0" text-anchor="end" fill="#444">0</text>
+<path d="M500 240.0h330" stroke="#e8e8e8"/><text x="494" y="244.0" text-anchor="end" fill="#444">0.5</text>
+<path d="M500 150.0h330" stroke="#e8e8e8"/><text x="494" y="154.0" text-anchor="end" fill="#444">1</text>
+<path d="M500 60.0h330" stroke="#e8e8e8"/><text x="494" y="64.0" text-anchor="end" fill="#444">1.5</text>
+<path d="M500 60V330H830" fill="none" stroke="#444"/><text x="665" y="372" text-anchor="middle" fill="#222">F+ (free sites of infected hosts)</text><text transform="translate(462 195) rotate(-90)" text-anchor="middle" fill="#222">k = beta L</text>
+<path d="M584.3 330.0L584.3 330.0L584.3 329.9L584.4 329.9L584.4 329.9L584.4 329.9L584.4 329.9L584.4 329.9L584.4 329.9L584.4 329.9L584.4 329.9L584.4 329.9L584.4 329.9L584.5 329.9L584.5 329.9L584.5 329.9L584.5 329.9L584.5 329.9L584.5 329.8L584.6 329.8L584.6 329.8L584.6 329.8L584.6 329.8L584.7 329.8L584.7 329.8L584.7 329.8L584.8 329.7L584.8 329.7L584.8 329.7L584.9 329.7L584.9 329.7L585.0 329.6L585.0 329.6L585.1 329.6L585.1 329.5L585.2 329.5L585.3 329.5L585.3 329.4L585.4 329.4L585.5 329.4L585.6 329.3L585.7 329.3L585.8 329.2L585.9 329.2L586.0 329.1L586.1 329.0L586.2 329.0L586.4 328.9L586.5 328.8L586.7 328.7L586.8 328.6L587.0 328.5L587.2 328.4L587.4 328.3L587.6 328.2L587.9 328.0L588.1 327.9L588.4 327.7L588.6 327.6L588.9 327.4L589.3 327.2L589.6 327.0L589.9 326.8L590.3 326.5L590.7 326.3L591.2 326.0L591.6 325.7L592.1 325.3L592.6 325.0L593.2 324.6L593.8 324.2L594.4 323.7L595.1 323.2L595.8 322.7L596.5 322.1L597.3 321.4L598.1 320.7L599.0 320.0L600.0 319.2L600.9 318.3L602.0 317.3L603.1 316.2L604.2 315.0L605.4 313.7L606.7 312.3L608.1 310.7L609.4 309.0L610.9 307.2L612.4 305.1L614.0 302.9L615.7 300.4L617.4 297.7L619.2 294.7L621.1 291.4L623.0 287.8L625.0 283.9L627.0 279.5L629.1 274.7L631.2 269.4L633.4 263.6L635.6 257.2L637.9 250.2L640.2 242.5L642.5 234.1L644.9 224.8L647.2 214.7L649.6 203.5L651.9 191.4L654.3 178.0L656.7 163.5L659.0 147.6L661.3 130.3L663.6 111.4L665.8 90.8L668.1 68.5" fill="none" stroke="#7b3fa0" stroke-width="2.5" />
+<path d="M500.0 330.0L503.5 328.0L506.9 326.0L510.4 324.1L513.9 322.1L517.3 320.1L520.8 318.1L524.3 316.1L527.7 314.1L531.2 312.1L534.7 310.1L538.1 308.2L541.6 306.2L545.1 304.2L548.5 302.2L552.0 300.2L555.5 298.2L558.9 296.2L562.4 294.2L565.8 292.2L569.3 290.2L572.8 288.2L576.2 286.2L579.7 284.2L583.2 282.2L586.6 280.2L590.1 278.2L593.6 276.1L597.0 274.1L600.5 272.1L604.0 270.1L607.4 268.1L610.9 266.1L614.4 264.1L617.8 262.1L621.3 260.1L624.8 258.1L628.2 256.1L631.7 254.1L635.2 252.0L638.6 250.0L642.1 248.0L645.6 246.0L649.0 244.0L652.5 242.0L656.0 240.0L659.4 238.0L662.9 236.0L666.4 233.9L669.8 231.9L673.3 229.9L676.8 227.9L680.2 225.9L683.7 223.9L687.1 221.9L690.6 219.9L694.1 217.9L697.5 215.9L701.0 213.8L704.5 211.8L707.9 209.8L711.4 207.8L714.9 205.8L718.3 203.8L721.8 201.8L725.3 199.8L728.7 197.8L732.2 195.8L735.7 193.8L739.1 191.8L742.6 189.8L746.1 187.7L749.5 185.7L753.0 183.7L756.5 181.7L759.9 179.7L763.4 177.7L766.9 175.7L770.3 173.7L773.8 171.7L777.3 169.7L780.7 167.7L784.2 165.7L787.7 163.7L791.1 161.7L794.6 159.7L798.0 157.7L801.5 155.7L805.0 153.7L808.4 151.7L811.9 149.7L815.4 147.7L818.8 145.7L822.3 143.7L825.8 141.8L829.2 139.8" fill="none" stroke="#2e8b57" stroke-width="2.5" />
+<circle cx="637.8" cy="250.5" r="5" fill="#222"/>
+<text x="677.4" y="96.0" fill="#7b3fa0">condition (I)</text>
+<text x="731.0" y="254.4" fill="#2e8b57">condition (II)</text></svg>
