@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite F. Ball, L. Critcher, P. Neal and D. Sirl for the question, the model and the first cases, and K. Anand for household sizes up to seven."
+title: "Disease-induced and vaccine-induced herd immunity in households of equal size"
+type: software
+abstract: >-
+  Draft paper with tests, not peer reviewed. F. Ball, L. Critcher, P. Neal and D. Sirl compared two herd immunity levels
+  in an epidemic model with households: the vaccine-induced level and an approximation of the disease-induced level. They
+  proved for household sizes 2 and 3 that the second one is larger, and conjectured it for every common household size.
+  K. Anand published certificates for computer-assisted proofs for sizes up to seven, and for some families of infectious
+  periods up to larger sizes. The paper proves the conjecture for every size from two on and every law of the infectious
+  period with finite mean; the part that starts from the formulas for the epidemic is also checked in Lean. It is about
+  the approximate level, as the conjecture is, and it is no advice on vaccination.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/household-herd-immunity"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/household-herd-immunity"
+license: Apache-2.0
+keywords:
+  - epidemic model
+  - households
+  - herd immunity
+  - final size
+  - susceptibility set
+references:
+  - type: article
+    authors:
+      - family-names: Ball
+        given-names: Frank
+      - family-names: Critcher
+        given-names: Liam
+      - family-names: Neal
+        given-names: Peter
+      - family-names: Sirl
+        given-names: David
+    title: "The impact of household structure on disease-induced herd immunity"
+    journal: "Journal of Mathematical Biology"
+    volume: 87
+    year: 2023
+    start: 83
+    doi: 10.1007/s00285-023-02010-7
+  - type: software
+    authors:
+      - family-names: Anand
+        given-names: Karan
+    title: "Certificates and verification programs for herd immunity in the households model"
+    year: 2026
+    doi: 10.5281/zenodo.24176799

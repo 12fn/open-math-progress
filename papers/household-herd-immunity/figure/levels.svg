@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="sans-serif" font-size="14">
+<rect width="760" height="350" fill="#ffffff"/>
+<text x="40" y="24">part of the population that has to be immune</text>
+<path d="M62 290H586" stroke="#e2e2e2"/>
+<text x="54" y="295" text-anchor="end">30 %</text>
+<path d="M62 230H586" stroke="#e2e2e2"/>
+<text x="54" y="235" text-anchor="end">40 %</text>
+<path d="M62 170H586" stroke="#e2e2e2"/>
+<text x="54" y="175" text-anchor="end">50 %</text>
+<path d="M62 110H586" stroke="#e2e2e2"/>
+<text x="54" y="115" text-anchor="end">60 %</text>
+<path d="M62 50H586" stroke="#e2e2e2"/>
+<text x="54" y="55" text-anchor="end">70 %</text>
+<text x="84" y="312" text-anchor="middle">1</text>
+<text x="128" y="312" text-anchor="middle">2</text>
+<text x="172" y="312" text-anchor="middle">3</text>
+<text x="216" y="312" text-anchor="middle">4</text>
+<text x="260" y="312" text-anchor="middle">5</text>
+<text x="304" y="312" text-anchor="middle">6</text>
+<text x="348" y="312" text-anchor="middle">7</text>
+<text x="392" y="312" text-anchor="middle">8</text>
+<text x="436" y="312" text-anchor="middle">9</text>
+<text x="480" y="312" text-anchor="middle">10</text>
+<text x="524" y="312" text-anchor="middle">11</text>
+<text x="568" y="312" text-anchor="middle">12</text>
+<text x="326" y="336" text-anchor="middle">household size</text>
+<polyline points="84,70.0 128,94.8 172,111.4 216,119.0 260,119.4 304,115.2 348,108.6 392,101.5 436,94.8 480,89.0 524,84.4 568,80.8" fill="none" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="84" cy="70.0" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="128" cy="94.8" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="172" cy="111.4" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="216" cy="119.0" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="260" cy="119.4" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="304" cy="115.2" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="348" cy="108.6" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="392" cy="101.5" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="436" cy="94.8" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="480" cy="89.0" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="524" cy="84.4" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<circle cx="568" cy="80.8" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
+<text x="586" y="78.8" fill="#1f3f8f">after an epidemic,</text>
+<text x="586" y="96.8" fill="#1f3f8f">level h̃<tspan font-size="10" dy="4">D</tspan></text>
+<polyline points="84,70.0 128,105.8 172,139.1 216,167.1 260,188.9 304,204.9 348,216.1 392,223.6 436,228.3 480,231.0 524,232.2 568,232.5" fill="none" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="84" cy="70.0" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="128" cy="105.8" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="172" cy="139.1" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="216" cy="167.1" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="260" cy="188.9" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="304" cy="204.9" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="348" cy="216.1" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="392" cy="223.6" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="436" cy="228.3" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="480" cy="231.0" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="524" cy="232.2" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="568" cy="232.5" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
+<text x="586" y="230.5" fill="#a61b1b">by vaccination,</text>
+<text x="586" y="248.5" fill="#a61b1b">level h<tspan font-size="10" dy="4">C</tspan></text>
+</svg>

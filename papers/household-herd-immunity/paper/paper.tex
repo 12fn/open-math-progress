@@ -1,0 +1,238 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.75in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\hD}{\tilde h_D}
+\newcommand{\hC}{h_C}
+\newcommand{\RD}{R_{DI}}
+\newcommand{\RU}{R_U}
+
+\title[Herd immunity in households of equal size]{Disease-induced and vaccine-induced herd immunity in households of equal size}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/household-herd-immunity}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+In an epidemic model with households, infection spreads quickly inside the households and slowly in the population. Herd immunity can be reached by vaccinating persons at random (level $\hC$), or because an epidemic has made people immune. F.~Ball, L.~Critcher, P.~Neal and D.~Sirl (J.~Math.\ Biol.\ 87, 2023) approximate the second level by a number $\hD$. They prove $\hD>\hC$ if all households have size $2$ or $3$, and conjecture it for every common size $n\ge2$. K.~Anand (2026) has published certificates for computer-assisted proofs for all sizes up to seven, and for some families of infectious periods up to larger sizes. We prove the conjecture for every $n\ge2$ and every law of the infectious period with finite mean, by hand; the part of the proof that starts from the formulas of these four authors is also checked in Lean. The proof expands both quantities in the same positive weights and shows that the difference of the coefficients changes its sign once. The theorem is about the approximate level $\hD$, as the conjecture is. Nothing is claimed about the exact disease-induced level, about households of unequal size, or about real vaccination policy.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+
+\subsection*{In plain words}
+Suppose that every household has two persons, and that an infected person infects the other one with probability $\frac12$. An epidemic goes through the population and stops. Now look at $64$ typical households. If a person escapes infection from outside with probability $\frac12$, then in $16$ of them both persons are still susceptible, in $16$ one is, and in $32$ nobody. Together $48$ of $128$ persons are susceptible, and $62.5\%$ are immune.
+
+Now vaccinate $62.5\%$ of the persons at random instead. Then in $9$ of $64$ households both are susceptible, in $30$ one is, and in $25$ nobody. These are again $48$ persons. But the epidemic leaves them more in pairs, and pairs are worse: a new case infects $1.5$ persons on average in a household with two susceptibles (counting the case), and $1$ if it is alone. Weighted with the chance to be hit, the sums are $16\cdot2\cdot1.5+16\cdot1=64$ after the epidemic and $9\cdot2\cdot1.5+30\cdot1=57$ after vaccination. So the same number of immune persons protects less if an epidemic has chosen them. If each infected person makes $2$ contacts outside on average, then immunity from the epidemic is just enough at $62.5\%$, and random vaccination is enough at $2-\sqrt2\approx58.6\%$. The conjecture says that this order is the same for every common household size. All this is about a mathematical model.
+
+\subsection*{The model}
+We follow \cite{B}. All households have $n$ persons. An infected person has an infectious period distributed as $T$, where $T\ge0$ has a finite mean and $\P(T>0)>0$; the periods of different persons are independent. During this time the person infects each other member of the household at rate $\lambda_L>0$, and makes contacts with the whole population at rate $\lambda_G>0$. Infected persons become immune. A latent period does not change the quantities below. Let
+\begin{equation}\label{phi}
+\phi_k=\E e^{-\lambda_L kT}\quad(k=0,1,2,\dots),\qquad\text{so } \phi_0=1,\quad 0<\phi_k<1\ (k\ge1).
+\end{equation}
+This is the probability that one infected person infects none of $k$ given members. Let $\mu_s$ be the mean size, with the first case, of an outbreak that one case starts among $s$ susceptible persons (including the case) by infection inside the household only, and $\mu_0=0$. Put $c=\lambda_G\E T$. The threshold parameter is $R_*=c\mu_n$, and we assume $R_*>1$.
+
+\emph{Vaccination.} A fraction $z$ of the persons, chosen at random, is immune. The number $B$ of susceptible persons in a household is binomial with parameters $n$ and $1-z$. \emph{First epidemic.} An epidemic with global rate $\kappa\lambda_G$, $\kappa\le1$, runs to its end and infects the fraction $z$ of the population. In the limit of many households, the persons of a household escape infection from outside independently with probability
+\begin{equation}\label{pi}
+\pi=e^{-\kappa cz},
+\end{equation}
+and those infected from outside start an outbreak in the household. Let $S$ be the number of survivors in a household, that is, of persons who are never infected. Then $\E S=n(1-z)$. A contact in the next epidemic hits a susceptible member with probability $s/n$ if there are $s$ of them, and then causes $\mu_s$ cases. So the threshold parameters for the next epidemic, with the full rate $\lambda_G$, are \cite[(3.1) and proof of Theorem 4.11]{B}
+\begin{equation}\label{R}
+\RU=\frac cn\,\E[B\mu_B],\qquad \RD=\frac cn\,\E[S\mu_S].
+\end{equation}
+The level $\hC$ is the solution $z$ of $\RU(z)=1$. The function $\RU$ is continuous and strictly decreasing \cite[Sect.~3.1]{B}, from $R_*$ at $z=0$ to $0$ at $z=1$. The level $\hD$ is the value of $z$ for the factor $\hat\kappa$ with $\RD=1$. That there is exactly one such $\hat\kappa$ is Lemma~\ref{exist} below; there $\RD$ decreases in $\kappa$, so $\hat\kappa$ is the smallest $\kappa$ with $\RD\le1$, as in the definition of \cite[Sect.~3.2.2]{B}. In \cite{B} $\hD$ is an approximation of the disease-induced level $h_D$, for which the epidemic is stopped as soon as herd immunity is reached. The approximation is tested there by computations, and the authors suspect that $\hD>h_D$ for every common size $n\ge2$ \cite[Sect.~3.2.3]{B}. So our theorem does not give the order of $h_D$ and $\hC$.
+
+\begin{theorem}\label{main}
+For every household size $n\ge2$, every law of $T$ as above, and all $\lambda_L,\lambda_G>0$ with $R_*>1$ we have $\hD>\hC$.
+\end{theorem}
+
+This is Conjecture 4.12 of \cite{B}: ``For any common household size $n>1$, and for any $\lambda_G$ and $\lambda_L$ such that $R_*>1$, we have $\hD>\hC$.'' It follows from an inequality for one household.
+
+\begin{theorem}\label{house}
+Let $n\ge2$, $\lambda_L>0$ and $0<\pi<1$, with any law of $T$ as above. Let $S$ be the number of survivors in a household of $n$ persons who escape infection from outside independently with probability $\pi$, and let $B$ be binomial with parameters $n$ and $q=\E S/n$. Then $\E[S\mu_S]>\E[B\mu_B]$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering\input{../figure/levels.tikz}
+\caption{Both levels for household sizes $1$ to $12$. The infectious period is exponential with mean $1$, $\lambda_L=\frac12$, and for every $n$ the rate $\lambda_G$ is chosen such that $R_*=3$. For $n=1$ there are no households in effect, and both levels are $1-1/R_*$.}\label{fig}
+\end{figure}
+
+\subsection*{Earlier work}
+\emph{Karan Anand} published ``Certificates and verification programs for herd immunity in the households model'' on Zenodo on 12 November 2026 \cite{A}. The description reads:
+\begin{quote}
+``Certificates, verification programs, manifests and logs for the computer-assisted proofs of the article `Disease-induced versus vaccine-induced herd immunity in the households model: a convex-order reduction and computer-assisted proofs for households of up to seven'. Three independent programs check the certificates of Theorem 2 (households of up to seven, every infectious-period distribution), and three independent programs compute and compare the coefficient lists of Theorem 3 (constant, exponential and Erlang infectious periods), all in exact arithmetic. [\dots]''
+\end{quote}
+We have read the documentation in the files, but we have not run the programs, and we did not find the article. According to the files, the article proves for general $n$ that $S$ is larger than $B$ in the convex order (Theorem~1 there). This reduces the conjecture for a size $n$ to the convexity of $s\mu_s$ in $s$. That is proved with computer help for every $T$ if $n\le7$ (Theorem~2), and for constant, exponential and Erlang periods (two to five stages) up to $n=150$, $80$ and $40$ (Theorem~3). So in these cases the result was obtained before, by another method. The files do not claim general $n$. They also name a slope identity, Lemma~14, which is our formula \eqref{deriv}; our Lemma~\ref{exist} rests on it.
+
+\emph{The authors of \cite{B}} prove $\hD>\hC$ for $n=2$ and $n=3$ (Theorem~4.11), for every common size if $\lambda_L$ is small enough (Corollary~4.10, for $T$ with finite variance), and in the limit $\lambda_L\to\infty$ (Theorem~4.1). For households of unequal size the order can be reversed (Corollary~4.9). So the condition of equal sizes cannot be dropped. In the thesis of L.~Critcher \cite{C} of 2025 the question is still open: Conjecture~2.16 there has the same words, and $n=2,3$ are the sizes proved for all $\lambda_L$ (Theorem~2.15). We have read Sections 2.4.4 and 6.2.1 of the thesis and searched the rest by keywords. The conjecture is also on the list of open problems of the site Left to Solve, which on 24 December 2026 showed no contribution.
+
+\emph{The tools are not new.} The law of $S$ is described by a triangular system of equations, \cite[(2.5)]{B}, quoted there from Addy, Longini and Haber \cite{ALH}. Our identity \eqref{ES} is that system in another order. The authors of \cite{B} also quote a formula for $\mu_n$, (2.2), from Ball \cite{Ba}, and one for $n-\E S$ from Ball, Mollison and Scalia-Tomba \cite{BMS}. With $\beta_k=ka_k$ for the numbers $\beta_k$ of \cite{B}, the first follows from \eqref{s} and \eqref{smu}, and the second is the formula for $\E S$ in \eqref{means}. Susceptibility sets are a standard tool, see Ball and Lyne \cite{BL}, Ball and Neal \cite{BN}, and Ball, Britton and Neal \cite{BBN}, who write $\E S$ and $R_*$ by the size of such a set. They prove that the final size increases with the household size if a certain generating function is log-convex, and give counterexamples without this condition; compare \eqref{lyap} and Remark~1 below. The polynomials behind these formulas are those of Lef\`evre and Picard \cite{LP}. We have not read \cite{ALH,Ba,BL,BMS,BN,LP}. We give short proofs of all that we use. A comparison of two sums with equal mean by one change of sign is standard as well.
+
+\section{Expansions in common weights}\label{sec:exp}
+
+\subsection*{The graph}
+Consider $s$ persons in a household. Give every person $w$ a period $T_w$, and draw an arrow from $w$ to each other person $v$ with probability $1-e^{-\lambda_LT_w}$, independently given $T_w$. The arrows from $w$, together with $T_w$, are called the \emph{row} of $w$. Rows of different persons are independent. An arrow $w\to v$ means that $w$ infects $v$ if $w$ is ever infected and $v$ is still susceptible. So an outbreak that starts with a set $I$ of cases infects exactly the persons who can be reached from $I$ along arrows (every person can reach itself). The probability that the row of $w$ has no arrow into a given set of $k$ other persons is $\E e^{-\lambda_LkT_w}=\phi_k$.
+
+Let $a_k$ be the probability that in a household of exactly $k$ persons a given person can be reached from all others. Then $a_k>0$, because $\phi_1<1$ and so all arrows are present with positive probability. For integers $k\ge1$, $s\ge0$ put
+\[
+f_k(s)=\binom sk\phi_k^{\,s-k}\quad(k\le s),\qquad f_k(s)=0\quad(k>s).
+\]
+
+\begin{lemma}\label{two}
+For $s\ge0$ we have
+\begin{align}
+s&=\sum_{k\ge1}k\,a_k\,f_k(s),\label{s}\\
+s\mu_s&=\sum_{k\ge1}k^2a_k\,f_k(s).\label{smu}
+\end{align}
+\end{lemma}
+\begin{proof}
+For a person $v$ let $C(v)$ be the set of all persons who can reach $v$ (the susceptibility set). Let $A$ be a set of $k$ persons with $v\in A$. Then $C(v)=A$ if and only if all persons of $A$ can reach $v$ inside $A$, and no person outside $A$ has an arrow into $A$. Indeed, let $C(v)=A$. An arrow from $w\notin A$ into $A$ would give $w\in C(v)$. A path from a person of $A$ to $v$ contains only persons who can reach $v$, so it stays in $A$. The converse is clear. The first condition depends on the rows of $A$ and has probability $a_k$. The second depends on the other $s-k$ rows and has probability $\phi_k^{s-k}$. So $\P(C(v)=A)=a_k\phi_k^{s-k}$.
+
+Sum over $v$ and $A$. There are $\binom sk$ sets with $k$ elements, and $k$ choices of $v$ in each. This gives $s=\sum_v\sum_A\P(C(v)=A)$, which is \eqref{s}, and $\E\sum_v|C(v)|=\sum_kk\cdot k\binom ska_k\phi_k^{s-k}$, the right side of \eqref{smu}. But $\sum_v|C(v)|$ is the number of pairs $(u,v)$ such that $u$ can reach $v$. Counted by $u$, its mean is $s\mu_s$.
+\end{proof}
+
+\begin{lemma}\label{avg}
+With $S$, $B$, $\pi$, $q$ as in Theorem~\ref{house} and $1\le k\le n$,
+\begin{align}
+\E f_k(S)&=\binom nk\phi_k^{\,n-k}\pi^k,\label{ES}\\
+\E f_k(B)&=\binom nk q^k\,(1-q+q\phi_k)^{n-k}.\label{EB}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{ES} let $G$ be the random set of persons infected from outside; it is independent of the rows. Fix a set $A$ of $k$ persons and let $O$ be the set of the $n-k$ others. Let $J$ be the set of persons who can be reached from $G\cap O$ along arrows inside $O$. We claim: all persons of $A$ survive if and only if $G\cap A=\emptyset$ and no person of $J$ has an arrow into $A$; and then $J$ is the set of all infected persons. If $A$ survives, both conditions hold. If they hold, the infection never enters $A$, so it stays in $O$ and reaches exactly $J$. This proves the claim. In this case the number of survivors outside $A$ is $n-k-|J|$.
+
+For a fixed set $j\subseteq O$ the event $J=j$ depends only on $G$ and on the rows of the persons in $j$: it says that $G\cap O\subseteq j$, that all of $j$ can be reached from $G\cap O$ inside $j$, and that no arrow leads from $j$ to $O\setminus j$. The rows of the $n-k-|j|$ persons of $O\setminus j$ are independent of this, and $\phi_k^{\,n-k-|j|}$ is the probability that they have no arrow into $A$. Hence
+\begin{align*}
+\E\bigl[\mathbf 1(A\text{ survives})\,\phi_k^{\,S-k}\bigr]
+&=\P(G\cap A=\emptyset)\sum_{j\subseteq O}\P(J=j,\text{ no arrow from }j\text{ into }A)\;\phi_k^{\,n-k-|j|}\\
+&=\pi^k\sum_{j\subseteq O}\P(J=j,\text{ no arrow from }O\text{ into }A)
+=\pi^k\,\phi_k^{\,n-k}.
+\end{align*}
+The sum over all $A$ is $\E f_k(S)$, because $\binom Sk$ sets of $k$ persons survive.
+
+For \eqref{EB} let every person be susceptible with probability $q$, independently. For a fixed $A$ we get $\E[\mathbf 1(A\text{ susceptible})\phi_k^{B-k}]=q^k(1-q+q\phi_k)^{n-k}$. Sum over $A$.
+\end{proof}
+
+Put $w_k=k\,a_k\binom nk>0$ for $1\le k\le n$. From \eqref{s}--\eqref{EB} we get
+\begin{align}
+n&=\sum_{k=1}^nw_k\phi_k^{\,n-k},&nq=\E S&=\sum_{k=1}^nw_k\phi_k^{\,n-k}\pi^k,&nq=\E B&=\sum_{k=1}^nw_kq^k(1-q+q\phi_k)^{n-k},\label{means}\\
+&&\E[S\mu_S]&=\sum_{k=1}^nk\,w_k\phi_k^{\,n-k}\pi^k,&\E[B\mu_B]&=\sum_{k=1}^nk\,w_kq^k(1-q+q\phi_k)^{n-k}.\label{second}
+\end{align}
+The first equation in \eqref{means} is \eqref{s} for $s=n$.
+
+\section{One change of sign}\label{sec:sign}
+
+The rest of the proof needs no probability. It is an inequality for sequences.
+
+\begin{proposition}\label{seq}
+Let $n\ge2$, $0<\pi<1$, and let $w_1,\dots,w_n$ and $\phi_1,\dots,\phi_n$ be positive numbers such that
+\begin{equation}\label{lyap}
+\phi_j^{\,1/j}\le\phi_k^{\,1/k}\qquad(1\le j<k\le n-1).
+\end{equation}
+Define $q$ by $q\sum w_k\phi_k^{n-k}=\sum w_k\phi_k^{n-k}\pi^k$, and suppose $\sum w_kq^k(1-q+q\phi_k)^{n-k}=\sum w_k\phi_k^{n-k}\pi^k$. Then
+\[
+\sum_{k=1}^nk\,w_k\,\phi_k^{\,n-k}\pi^k>\sum_{k=1}^nk\,w_k\,q^k(1-q+q\phi_k)^{n-k}.
+\]
+\end{proposition}
+\begin{proof}
+\emph{Step 1: $0<q<\pi$.} We have $\pi^k\le\pi$, with strict inequality for $k=n\ge2$, and all terms are positive. So $q<\pi$. Let $L=\ln(\pi/q)>0$, and
+\[
+d_k=\phi_k^{\,n-k}\pi^k-q^k(1-q+q\phi_k)^{n-k}\qquad(1\le k\le n).
+\]
+In particular $d_n=\pi^n-q^n>0$.
+
+\emph{Step 2: the claim.} If $1\le j<k\le n$ and $d_j\ge0$, then $d_k\ge0$. For $k=n$ this is Step 1. Let $k<n$. Divide $d_k\ge0$ by $q^k\phi_k^{n-k}$ and take the $(n-k)$-th root. With $u(x)=Lx/(n-x)$ we get
+\[
+d_k\ge0\iff e^{u(k)}\ge\frac{1-q}{\phi_k}+q\iff G(k)\ge-\ln\phi_k,\qquad G(x):=\ln\frac{e^{u(x)}-q}{1-q}\quad(0\le x<n).
+\]
+Note that $G(0)=0$. By \eqref{lyap} the numbers $-\frac1k\ln\phi_k$ do not increase in $k$. So the claim follows if $G(x)/x$ increases, and for this it is enough that $G$ is convex on $[0,n)$.
+
+\emph{Step 3: $G$ is convex.} We have $G'=u'e^u/(e^u-q)$ and
+\[
+G''=\frac{e^u}{(e^u-q)^2}\Bigl(u''\,(e^u-q)-q\,u'^2\Bigr).
+\]
+Here $u'=Ln/(n-x)^2$ and $u''=2Ln/(n-x)^3$, so $u'^2/u''=\frac12\cdot\frac{Ln}{n-x}=\frac12(u+L)$. So $G''>0$ is equivalent to
+\begin{equation}\label{conv}
+e^u>q\Bigl(1+\frac{u+L}2\Bigr).
+\end{equation}
+Now $q=\pi e^{-L}<e^{-L}$ and $1+y\le e^y$. So the right side of \eqref{conv} is smaller than $e^{-L}e^{(u+L)/2}=e^{(u-L)/2}\le e^u$, since $u\ge0$ and $L>0$.
+
+\emph{Step 4: the comparison.} Let $k_0$ be the smallest $k$ with $d_k\ge0$. It exists, as $d_n>0$. By Step~2, $d_k<0$ for $k<k_0$ and $d_k\ge0$ for $k\ge k_0$. By assumption $\sum w_kd_k=0$. Hence
+\[
+\sum_{k=1}^nk\,w_kd_k=\sum_{k=1}^n(k-k_0)\,w_kd_k ,
+\]
+and no term on the right is negative. If $k_0<n$, the term with $k=n$ is positive. If $k_0=n$, the term with $k=1$ is positive, because $d_1<0$ and $1<n$. So the sum is positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{house}]
+By \eqref{means} and \eqref{second} this is Proposition~\ref{seq} for the $\phi_k$ in \eqref{phi} and $w_k=ka_k\binom nk$. Condition \eqref{lyap} is Lyapunov's inequality: for $X=e^{-\lambda_LT}\ge0$ the norm $\phi_k^{1/k}=(\E X^k)^{1/k}$ does not decrease in $k$.
+\end{proof}
+
+\section{From one household to the levels}\label{sec:levels}
+
+\begin{lemma}\label{exist}
+Let $R_*>1$. There is exactly one factor $\hat\kappa\in(0,1]$ for which the first epidemic infects a positive fraction of the population and leads to $\RD=1$. It satisfies $1/R_*<\hat\kappa<1$. For $\kappa\in(1/R_*,1]$ the parameter $\RD$ is a strictly decreasing function of $\kappa$.
+\end{lemma}
+\begin{proof}
+For $t\ge0$ and $\pi=e^{-t}$ let
+\[
+z(t)=1-\frac{\E S}n=1-\frac1n\sum_{k=1}^nw_k\phi_k^{\,n-k}e^{-kt}.
+\]
+Then $z(0)=0$ by \eqref{means}, and by \eqref{second}
+\begin{equation}\label{deriv}
+\RD=\frac cn\,\E[S\mu_S]=c\,z'(t).
+\end{equation}
+The weights are positive, so $z$ is strictly increasing and strictly concave. The derivative $z'$ falls strictly from $z'(0)=\mu_n$ to $0$. By \eqref{pi} the first epidemic satisfies $t=\kappa c\,z(t)$. As $z(t)/t$ falls strictly from $\mu_n$ to $0$, there is a solution $t>0$ exactly for $\kappa>1/(c\mu_n)=1/R_*$. It is unique, and it increases strictly with $\kappa$. So $\RD=cz'(t)$ falls strictly in $\kappa$. Since $c\mu_n>1$, there is exactly one $\hat t>0$ with $cz'(\hat t)=1$. Strict concavity gives $\hat tz'(\hat t)<z(\hat t)<\hat tz'(0)$, that is $\hat t<cz(\hat t)<\hat tR_*$. So $\hat\kappa=\hat t/(cz(\hat t))$ lies between $1/R_*$ and $1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take the first epidemic with the factor $\hat\kappa$. Then $z=\hD\in(0,1)$, $\pi=e^{-\hat t}\in(0,1)$, $\RD=1$ and $\E S/n=1-\hD$. Theorem~\ref{house} and \eqref{R} give
+\[
+\RU(\hD)<\RD=1=\RU(\hC).
+\]
+As $\RU$ is strictly decreasing, $\hD>\hC$. (The same last step is used in \cite{B}.)
+\end{proof}
+
+\emph{Remarks.} 1. The infectious period enters the comparison only through $a_k>0$ and \eqref{lyap}. The second condition is needed in some form: for $n=3$, $\pi=\frac12$, $\phi_1=\frac9{10}$, $\phi_2=\frac3{100}$ and $w_k=ka_k\binom3k$ with $a_k$ computed from \eqref{s}, all weights are positive, but the inequality of Proposition~\ref{seq} is reversed. No infectious period has these $\phi_k$, since $\phi_2<\phi_1^2$.
+
+2. For unequal sizes the proof does not apply, because after the epidemic the part of the survivors depends on the size of the household. The order can then be reversed. For example, let half of the persons live alone and the others in households of four, with $\lambda_L\to\infty$ and $\lambda_G\E T=\frac{10}3$. The formulas (4.2), (4.6), (4.7) of \cite{B} give $\hD=0.758<\hC=0.776$.
+
+3. The files of \cite{A} give the name ``BMST 1997 conjecture'', after \cite{BMS}, to the statement that all second differences of $s\mu_s$ in $s$ are at least $2(1-\phi_1)$. Together with the convex order, this is another way to the inequality of Theorem~\ref{house}. We have not proved this convexity, and do not need it.
+
+\section{Programs, searches and status}\label{sec:status}
+
+\emph{Programs.} The script \file{check/run.sh} takes a few seconds. With exact fractions it computes the laws of the epidemics from the definition of the model, by listing all graphs with up to four persons, and all generations of cases for up to six persons. From these it tests \eqref{s}--\eqref{second}, the formulas (2.2) and (2.5) of \cite{B}, the signs of $d_k$ and Theorem~\ref{house}. With $50$ digits it tests the signs, the convexity of $G$, Theorem~\ref{main} and Lemma~\ref{exist} for random laws and sizes up to $20$, and the closed forms of \cite{B} for $\lambda_L\to\infty$. Wrong formulas are planted and have to be noticed. These are tests, not proofs. The proof by hand does not use the computer.
+
+\emph{Lean.} The file \file{lean/HouseholdHerdImmunity.lean} (Lean 4 with Mathlib) contains the analytic part of the proof, without \texttt{sorry} and with the three standard axioms only. There $\phi_k=\E e^{-\lambda_LkT}$ for a random variable $T\ge0$ that is not almost surely $0$. The numbers $\mu_n$, the law of the number of infected persons, $\RU$ and $\RD$ are \emph{defined} by the formulas (2.2), (2.5), (3.1) and the formula for $\RD$ in \cite{B}, and the two levels as in Section~\ref{sec:intro}. From these definitions Lean derives the identities \eqref{s}--\eqref{second} by algebra. It proves Proposition~\ref{seq} in a slightly stronger form, $\hD>\hC$ for all $n\ge2$, and that both levels exist if $R_*>1$ and the mean of $T$ is finite; $\hD$ is unique. \emph{Not} in Lean is that these formulas describe the epidemic: the graph and the susceptibility sets, that (2.2) is the mean size of an outbreak and (2.5) the law of the final size, the meaning of $\RU$ and $\RD$, and the limit of many households. For (2.2) and (2.5), Section~\ref{sec:exp} gives a proof by hand in an equivalent form; for the rest we follow \cite{B}.
+
+\emph{Searches.} We found no earlier proof for general $n$ in the places searched on 24 December 2026: DataCite by names, by subject and for works that cite \cite{B}, zbMATH, OpenCitations, extended web searches (in plain words, with the title of \cite{B} and with the title of Anand's article), the preprint \cite{BBN}, the thesis \cite{C} as described above, and public lists of proofs made with AI. OpenCitations lists one article that cites \cite{B}; it is about networks and does not treat this question (PNAS 2025, \href{https://doi.org/10.1073/pnas.2421460122}{doi:10.1073/pnas.2421460122}). The web search found one more, by Ball and Critcher, on households with several types of persons \cite{BMT}. We have searched its text by keywords: it does not treat the conjecture, but it announces a manuscript in preparation on disease-induced herd immunity with households and activity levels. GitHub was not searched.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proof and wrote the text and the programs. The notes behind this paper were refereed by a second AI session. It started from \cite{B} alone and found the same proof before it read the notes. When this text was written, every step was proved again, and the proof of \eqref{ES} was replaced by a simpler one. A third AI session refereed the text: it proved every statement again and compared the formulas and both levels with programs of its own. All these sessions used Claude models, so they are not fully independent. No human expert has checked the paper, and it is not peer reviewed. The analytic part is in Lean, as described above; the second and the third session did not referee the Lean proof, but the third compared its definitions with the formulas of \cite{B}.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ALH} C. L. Addy, I. M. Longini, M. Haber, \emph{A generalized stochastic model for the analysis of infectious disease final size data}, Biometrics \textbf{47} (1991), 961--974. Not read here.
+\bibitem{A} K. Anand, \emph{Certificates and verification programs for herd immunity in the households model}, version 1.0.0, Zenodo, 12 November 2026, \href{https://doi.org/10.5281/zenodo.24176799}{doi:10.5281/zenodo.24176799}. Description and documentation read.
+\bibitem{Ba} F. Ball, \emph{A unified approach to the distribution of total size and total area under the trajectory of infectives in epidemic models}, Adv. Appl. Probab. \textbf{18} (1986), 289--310. Not read here.
+\bibitem{B} F. Ball, L. Critcher, P. Neal, D. Sirl, \emph{The impact of household structure on disease-induced herd immunity}, J. Math. Biol. \textbf{87} (2023), 83, \href{https://doi.org/10.1007/s00285-023-02010-7}{doi:10.1007/s00285-023-02010-7}.
+\bibitem{BBN} F. Ball, T. Britton, P. Neal, \emph{Household epidemic models revisited}, preprint, 2025, \href{https://arxiv.org/abs/2505.17890}{arXiv:2505.17890}.
+\bibitem{BMT} F. Ball, L. Critcher, \emph{Multitype SIR epidemics among a population partitioned into households with proportionate global mixing}, J. Math. Biol. \textbf{92} (2026), 77, \href{https://doi.org/10.1007/s00285-026-02359-5}{doi:10.1007/s00285-026-02359-5}. Searched by keywords.
+\bibitem{BL} F. Ball, O. D. Lyne, \emph{Stochastic multitype SIR epidemics among a population partitioned into households}, Adv. Appl. Probab. \textbf{33} (2001), 99--123. Not read here.
+\bibitem{BMS} F. Ball, D. Mollison, G. Scalia-Tomba, \emph{Epidemics with two levels of mixing}, Ann. Appl. Probab. \textbf{7} (1997), 46--89. Not read here.
+\bibitem{BN} F. Ball, P. Neal, \emph{A general model for stochastic SIR epidemics with two levels of mixing}, Math. Biosci. \textbf{180} (2002), 73--102. Not read here.
+\bibitem{C} L. Critcher, \emph{Disease-induced herd immunity and household epidemic models}, PhD thesis, University of Nottingham, 2025, \href{https://repository.nottingham.ac.uk/handle/123456789/52562}{repository.nottingham.ac.uk/handle/123456789/52562}. Read in part.
+\bibitem{LP} C. Lef\`evre, P. Picard, \emph{A non-standard family of polynomials and the final size distribution of Reed--Frost epidemic processes}, Adv. Appl. Probab. \textbf{22} (1990), 25--48. Not read here.
+\end{thebibliography}
+\end{document}

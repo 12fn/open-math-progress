@@ -1,0 +1,24 @@
+ok   example: after the epidemic 16, 16, 32 of 64 households have 2, 1, 0 susceptible persons
+ok   example: after vaccination 9, 30, 25 of 64
+ok   example: mu_1 = 1, mu_2 = 3/2, and the sums are 64 and 57
+ok   example: levels 0.6250 and 0.5858, that is 5/8 and 2 - sqrt 2
+ok   law of the susceptibility set, a_k and mu_n, three models, all graphs with up to four persons
+ok   planted: phi_1^k instead of phi_k: noticed
+ok   exact models, n = 2..6: (4) and (5), the expansions of s and s mu_s
+ok   exact models, n = 2..6: (6), E f_k(S)
+ok   exact models, n = 2..6: (7), E f_k(B)
+ok   exact models, n = 2..6: E S = nq, E S mu_S and E B mu_B from the weights
+ok   exact models, n = 2..6: 0 < q < pi, d_n > 0, and one change of sign in d_1, ..., d_n
+ok   exact models, n = 2..6: the theorem: E S mu_S > E B mu_B
+ok   exact models, n = 2..6: formula (2.2) of the source for mu_n
+ok   exact models, n = 2..6: equations (2.5) of the source for the law of S
+ok   planted: q instead of pi in (6): noticed
+ok   400 laws, n up to 20: 0 < q < pi and all weights are positive
+ok   400 laws: the signs of d_k are those of G(k) + ln phi_k and change once; G is convex
+ok   400 laws: E S mu_S > E B mu_B
+ok   100 laws: disease-induced level > vaccine-induced level
+ok   100 laws: the factor of the first epidemic lies between 1/R_* and 1 (Lemma 6)
+ok   lambda_L to infinity: the closed forms (4.8) and (4.9) of the source
+ok   planted: a decreasing sequence phi that is not log-convex (it belongs to no infectious period): noticed
+ok   planted: households of unequal size, levels 0.758 and 0.776: noticed
+ALL TESTS PASS

@@ -64,6 +64,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [Will a favourable mutation survive the first n generations? Bounds for generalized Poisson offspring](survival-bounds-generalized-poisson/)
 - [Constrained-degree percolation on regular trees: exact critical time and monotonicity](constrained-degree-percolation-trees/)
 - [The partition function of the two-species open exclusion process at roots of unity](asep-partition-function-roots-of-unity/)
+- [Herd immunity in a model with households: an epidemic needs more immune people than vaccination at random](household-herd-immunity/) (**Lean**)
 
 ## Analysis, polynomials and recurrences
 

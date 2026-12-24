@@ -1,0 +1,8 @@
+'HouseholdHerdImmunity.beta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdHerdImmunity.P_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdHerdImmunity.one_sign_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdHerdImmunity.beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdHerdImmunity.RU_add_gap_le_RDI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdHerdImmunity.admissible_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdHerdImmunity.herd_immunity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouseholdHerdImmunity.levels_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
