@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" role="img" aria-labelledby="t d">
+<title id="t">The same five workers in two orders</title>
+<desc id="d">Positions against time for 12 items, from the same start. Top: speeds 1, 4, 8, 9, 10 from the start of the line. The hand-over points settle on fixed places. Bottom: speeds 4, 1, 9, 8, 10. The pattern repeats every three items, and the first worker is stuck behind the second on two of the three.</desc>
+<style>
+text{font:14px sans-serif;fill:#1f2328}.h{font-weight:bold;font-size:15px}.s{font-size:12.5px;fill:#57606a}
+.bg{fill:#fff}.line{fill:none;stroke:#8c959f}.reset{stroke:#d0d7de;fill:none}.bal{stroke:#8c959f;stroke-dasharray:2 4;fill:none}
+polyline{fill:none;stroke-width:2.2}.blocked{stroke:#ff8182;stroke-width:9;stroke-opacity:.55}
+.a{stroke:#cf222e}.b{stroke:#0969da}.c{stroke:#1a7f37}.d{stroke:#8250df}.e{stroke:#9a6700}
+@media (prefers-color-scheme:dark){text{fill:#e6edf3}.s{fill:#9198a1}.bg{fill:#0d1117}.line,.bal{stroke:#656c76}.reset{stroke:#30363d}
+.blocked{stroke:#da3633}.a{stroke:#ff7b72}.b{stroke:#58a6ff}.c{stroke:#3fb950}.d{stroke:#bc8cff}.e{stroke:#d29922}}
+</style>
+<rect class="bg" width="860" height="600"/>
+<text class="h" x="60" y="24">Order 1, 4, 8, 9, 10: the line balances itself</text>
+<text class="s" x="60" y="46">Each colour is one worker. At a vertical line an item is finished and everybody walks back.</text>
+<rect class="line" x="60" y="62" width="780" height="190"/>
+<path class="bal" d="M60 246.1H840"/>
+<path class="bal" d="M60 222.3H840"/>
+<path class="bal" d="M60 174.8H840"/>
+<path class="bal" d="M60 121.4H840"/>
+<path class="reset" d="M150.0 62v190"/>
+<polyline class="a" points="60.0,252.0 150.0,243.6"/>
+<polyline class="b" points="60.0,240.7 150.0,207.0"/>
+<polyline class="c" points="60.0,222.4 150.0,154.9"/>
+<polyline class="d" points="60.0,199.9 150.0,123.9"/>
+<polyline class="e" points="60.0,146.4 150.0,62.0"/>
+<path class="reset" d="M216.0 62v190"/>
+<polyline class="a" points="150.0,252.0 216.0,245.8"/>
+<polyline class="b" points="150.0,243.6 216.0,218.8"/>
+<polyline class="c" points="150.0,207.0 216.0,157.4"/>
+<polyline class="d" points="150.0,154.9 216.0,99.2"/>
+<polyline class="e" points="150.0,123.9 216.0,62.0"/>
+<path class="reset" d="M255.6 62v190"/>
+<polyline class="a" points="216.0,252.0 255.6,248.3"/>
+<polyline class="b" points="216.0,245.8 255.6,230.9"/>
+<polyline class="c" points="216.0,218.8 255.6,189.1"/>
+<polyline class="d" points="216.0,157.4 255.6,124.0"/>
+<polyline class="e" points="216.0,99.2 255.6,62.0"/>
+<path class="reset" d="M321.7 62v190"/>
+<polyline class="a" points="255.6,252.0 321.7,245.8"/>
+<polyline class="b" points="255.6,248.3 321.7,223.5"/>
+<polyline class="c" points="255.6,230.9 321.7,181.4"/>
+<polyline class="d" points="255.6,189.1 321.7,133.3"/>
+<polyline class="e" points="255.6,124.0 321.7,62.0"/>
+<path class="reset" d="M397.6 62v190"/>
+<polyline class="a" points="321.7,252.0 397.6,244.9"/>
+<polyline class="b" points="321.7,245.8 397.6,217.3"/>
+<polyline class="c" points="321.7,223.5 397.6,166.5"/>
+<polyline class="d" points="321.7,181.4 397.6,117.2"/>
+<polyline class="e" points="321.7,133.3 397.6,62.0"/>
+<path class="reset" d="M456.5 62v190"/>
+<polyline class="a" points="397.6,252.0 456.5,246.5"/>
+<polyline class="b" points="397.6,244.9 456.5,222.8"/>
+<polyline class="c" points="397.6,217.3 456.5,173.1"/>
+<polyline class="d" points="397.6,166.5 456.5,116.8"/>
+<polyline class="e" points="397.6,117.2 456.5,62.0"/>
+<path class="reset" d="M514.9 62v190"/>
+<polyline class="a" points="456.5,252.0 514.9,246.5"/>
+<polyline class="b" points="456.5,246.5 514.9,224.6"/>
+<polyline class="c" points="456.5,222.8 514.9,179.0"/>
+<polyline class="d" points="456.5,173.1 514.9,123.8"/>
+<polyline class="e" points="456.5,116.8 514.9,62.0"/>
+<path class="reset" d="M580.7 62v190"/>
+<polyline class="a" points="514.9,252.0 580.7,245.8"/>
+<polyline class="b" points="514.9,246.5 580.7,221.8"/>
+<polyline class="c" points="514.9,224.6 580.7,175.1"/>
+<polyline class="d" points="514.9,179.0 580.7,123.3"/>
+<polyline class="e" points="514.9,123.8 580.7,62.0"/>
+<path class="reset" d="M646.1 62v190"/>
+<polyline class="a" points="580.7,252.0 646.1,245.9"/>
+<polyline class="b" points="580.7,245.8 646.1,221.3"/>
+<polyline class="c" points="580.7,221.8 646.1,172.7"/>
+<polyline class="d" points="580.7,175.1 646.1,119.9"/>
+<polyline class="e" points="580.7,123.3 646.1,62.0"/>
+<path class="reset" d="M707.8 62v190"/>
+<polyline class="a" points="646.1,252.0 707.8,246.2"/>
+<polyline class="b" points="646.1,245.9 707.8,222.7"/>
+<polyline class="c" points="646.1,221.3 707.8,175.0"/>
+<polyline class="d" points="646.1,172.7 707.8,120.6"/>
+<polyline class="e" points="646.1,119.9 707.8,62.0"/>
+<path class="reset" d="M770.3 62v190"/>
+<polyline class="a" points="707.8,252.0 770.3,246.1"/>
+<polyline class="b" points="707.8,246.2 770.3,222.8"/>
+<polyline class="c" points="707.8,222.7 770.3,175.8"/>
+<polyline class="d" points="707.8,175.0 770.3,122.2"/>
+<polyline class="e" points="707.8,120.6 770.3,62.0"/>
+<path class="reset" d="M834.5 62v190"/>
+<polyline class="a" points="770.3,252.0 834.5,246.0"/>
+<polyline class="b" points="770.3,246.1 834.5,222.1"/>
+<polyline class="c" points="770.3,222.8 834.5,174.6"/>
+<polyline class="d" points="770.3,175.8 834.5,121.6"/>
+<polyline class="e" points="770.3,122.2 834.5,62.0"/>
+<text class="h" x="60" y="304">Order 4, 1, 9, 8, 10: trapped in a pattern of three items</text>
+<text class="s" x="60" y="326">Pink: the worker of speed 4 is stuck behind the worker of speed 1.</text>
+<rect class="line" x="60" y="342" width="780" height="190"/>
+<path class="bal" d="M60 508.2H840"/>
+<path class="bal" d="M60 502.3H840"/>
+<path class="bal" d="M60 448.9H840"/>
+<path class="bal" d="M60 401.4H840"/>
+<path class="reset" d="M150.0 342v190"/>
+<polyline class="blocked" points="100.0,517.0 150.0,512.3"/>
+<polyline class="b" points="60.0,532.0 100.0,517.0 150.0,512.3"/>
+<polyline class="a" points="60.0,520.7 150.0,512.3"/>
+<polyline class="d" points="60.0,502.4 150.0,426.4"/>
+<polyline class="c" points="60.0,479.9 150.0,412.4"/>
+<polyline class="e" points="60.0,426.4 150.0,342.0"/>
+<path class="reset" d="M225.0 342v190"/>
+<polyline class="blocked" points="220.0,505.7 225.0,505.3"/>
+<polyline class="b" points="150.0,532.0 220.0,505.7 225.0,505.3"/>
+<polyline class="a" points="150.0,512.3 225.0,505.3"/>
+<polyline class="d" points="150.0,512.3 225.0,449.0"/>
+<polyline class="c" points="150.0,426.4 225.0,370.1"/>
+<polyline class="e" points="150.0,412.4 225.0,342.0"/>
+<path class="reset" d="M255.0 342v190"/>
+<polyline class="b" points="225.0,532.0 255.0,520.7"/>
+<polyline class="a" points="225.0,505.3 255.0,502.4"/>
+<polyline class="d" points="225.0,505.3 255.0,479.9"/>
+<polyline class="c" points="225.0,449.0 255.0,426.4"/>
+<polyline class="e" points="225.0,370.1 255.0,342.0"/>
+<path class="reset" d="M345.0 342v190"/>
+<polyline class="blocked" points="295.0,517.0 345.0,512.3"/>
+<polyline class="b" points="255.0,532.0 295.0,517.0 345.0,512.3"/>
+<polyline class="a" points="255.0,520.7 345.0,512.3"/>
+<polyline class="d" points="255.0,502.4 345.0,426.4"/>
+<polyline class="c" points="255.0,479.9 345.0,412.4"/>
+<polyline class="e" points="255.0,426.4 345.0,342.0"/>
+<path class="reset" d="M420.0 342v190"/>
+<polyline class="blocked" points="415.0,505.7 420.0,505.3"/>
+<polyline class="b" points="345.0,532.0 415.0,505.7 420.0,505.3"/>
+<polyline class="a" points="345.0,512.3 420.0,505.3"/>
+<polyline class="d" points="345.0,512.3 420.0,449.0"/>
+<polyline class="c" points="345.0,426.4 420.0,370.1"/>
+<polyline class="e" points="345.0,412.4 420.0,342.0"/>
+<path class="reset" d="M450.0 342v190"/>
+<polyline class="b" points="420.0,532.0 450.0,520.7"/>
+<polyline class="a" points="420.0,505.3 450.0,502.4"/>
+<polyline class="d" points="420.0,505.3 450.0,479.9"/>
+<polyline class="c" points="420.0,449.0 450.0,426.4"/>
+<polyline class="e" points="420.0,370.1 450.0,342.0"/>
+<path class="reset" d="M540.0 342v190"/>
+<polyline class="blocked" points="490.0,517.0 540.0,512.3"/>
+<polyline class="b" points="450.0,532.0 490.0,517.0 540.0,512.3"/>
+<polyline class="a" points="450.0,520.7 540.0,512.3"/>
+<polyline class="d" points="450.0,502.4 540.0,426.4"/>
+<polyline class="c" points="450.0,479.9 540.0,412.4"/>
+<polyline class="e" points="450.0,426.4 540.0,342.0"/>
+<path class="reset" d="M615.0 342v190"/>
+<polyline class="blocked" points="610.0,505.7 615.0,505.3"/>
+<polyline class="b" points="540.0,532.0 610.0,505.7 615.0,505.3"/>
+<polyline class="a" points="540.0,512.3 615.0,505.3"/>
+<polyline class="d" points="540.0,512.3 615.0,449.0"/>
+<polyline class="c" points="540.0,426.4 615.0,370.1"/>
+<polyline class="e" points="540.0,412.4 615.0,342.0"/>
+<path class="reset" d="M645.0 342v190"/>
+<polyline class="b" points="615.0,532.0 645.0,520.7"/>
+<polyline class="a" points="615.0,505.3 645.0,502.4"/>
+<polyline class="d" points="615.0,505.3 645.0,479.9"/>
+<polyline class="c" points="615.0,449.0 645.0,426.4"/>
+<polyline class="e" points="615.0,370.1 645.0,342.0"/>
+<path class="reset" d="M735.0 342v190"/>
+<polyline class="blocked" points="685.0,517.0 735.0,512.3"/>
+<polyline class="b" points="645.0,532.0 685.0,517.0 735.0,512.3"/>
+<polyline class="a" points="645.0,520.7 735.0,512.3"/>
+<polyline class="d" points="645.0,502.4 735.0,426.4"/>
+<polyline class="c" points="645.0,479.9 735.0,412.4"/>
+<polyline class="e" points="645.0,426.4 735.0,342.0"/>
+<path class="reset" d="M810.0 342v190"/>
+<polyline class="blocked" points="805.0,505.7 810.0,505.3"/>
+<polyline class="b" points="735.0,532.0 805.0,505.7 810.0,505.3"/>
+<polyline class="a" points="735.0,512.3 810.0,505.3"/>
+<polyline class="d" points="735.0,512.3 810.0,449.0"/>
+<polyline class="c" points="735.0,426.4 810.0,370.1"/>
+<polyline class="e" points="735.0,412.4 810.0,342.0"/>
+<path class="reset" d="M840.0 342v190"/>
+<polyline class="b" points="810.0,532.0 840.0,520.7"/>
+<polyline class="a" points="810.0,505.3 840.0,502.4"/>
+<polyline class="d" points="810.0,505.3 840.0,479.9"/>
+<polyline class="c" points="810.0,449.0 840.0,426.4"/>
+<polyline class="e" points="810.0,370.1 840.0,342.0"/>
+<text class="s" x="52" y="72" text-anchor="end">end</text>
+<text class="s" x="52" y="252" text-anchor="end">start</text>
+<text class="s" x="52" y="352" text-anchor="end">end</text>
+<text class="s" x="52" y="532" text-anchor="end">start</text>
+<text class="s" x="60" y="560">Speed of the worker:</text>
+<polyline class="a" points="200,556 234,556"/>
+<text class="s" x="240" y="560">1</text>
+<polyline class="b" points="280,556 314,556"/>
+<text class="s" x="320" y="560">4</text>
+<polyline class="c" points="360,556 394,556"/>
+<text class="s" x="400" y="560">8</text>
+<polyline class="d" points="440,556 474,556"/>
+<text class="s" x="480" y="560">9</text>
+<polyline class="e" points="520,556 554,556"/>
+<text class="s" x="560" y="560">10</text>
+<text class="s" x="840" y="560" text-anchor="end">time runs to the right</text>
+<text class="s" x="60" y="584">Dotted: where each worker takes over when the line is balanced.</text>
+</svg>
