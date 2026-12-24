@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 470" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">The conjectured bound and the true values, for 2 to 14 nodes</title>
+<desc id="d">The conjecture says that all points lie below the dashed line at 0.8225. All points lie
+above it. For two nodes the value is 0.9669, and the values fall towards the line.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.grid{stroke:#c2c2c2}.ref{stroke:#666}
+.s1{stroke:#257de0}.f1{fill:#257de0}.dot{stroke:#fff}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#9c9c9c}
+.grid{stroke:#474747}.ref{stroke:#9c9c9c}.s1{stroke:#338ced}.f1{fill:#338ced}.dot{stroke:#191919}}
+</style>
+<rect class="bg" width="740" height="470"/>
+<text class="ink" x="80" y="28" font-size="16" font-weight="600">Every point should lie below the dashed line. None does.</text>
+<text class="sub" x="80" y="49">Relative distance x/z − 1 at the smallest positive node, times (n + 1/2)²</text>
+<path class="grid" d="M80 390.0H680"/>
+<text class="sub" x="70" y="395.0" text-anchor="end">0.80</text>
+<path class="grid" d="M80 323.3H680"/>
+<text class="sub" x="70" y="328.3" text-anchor="end">0.84</text>
+<path class="grid" d="M80 256.7H680"/>
+<text class="sub" x="70" y="261.7" text-anchor="end">0.88</text>
+<path class="grid" d="M80 190.0H680"/>
+<text class="sub" x="70" y="195.0" text-anchor="end">0.92</text>
+<path class="grid" d="M80 123.3H680"/>
+<text class="sub" x="70" y="128.3" text-anchor="end">0.96</text>
+<text class="sub" x="126.2" y="411" text-anchor="middle">2</text>
+<text class="sub" x="172.3" y="411" text-anchor="middle">3</text>
+<text class="sub" x="218.5" y="411" text-anchor="middle">4</text>
+<text class="sub" x="264.6" y="411" text-anchor="middle">5</text>
+<text class="sub" x="310.8" y="411" text-anchor="middle">6</text>
+<text class="sub" x="356.9" y="411" text-anchor="middle">7</text>
+<text class="sub" x="403.1" y="411" text-anchor="middle">8</text>
+<text class="sub" x="449.2" y="411" text-anchor="middle">9</text>
+<text class="sub" x="495.4" y="411" text-anchor="middle">10</text>
+<text class="sub" x="541.5" y="411" text-anchor="middle">11</text>
+<text class="sub" x="587.7" y="411" text-anchor="middle">12</text>
+<text class="sub" x="633.8" y="411" text-anchor="middle">13</text>
+<text class="sub" x="680.0" y="411" text-anchor="middle">14</text>
+<text class="sub" x="380" y="440" text-anchor="middle">n = number of nodes</text>
+<path class="ref" stroke-width="1.5" stroke-dasharray="6 4" d="M80 352.6H680"/>
+<text class="ink" x="88" y="372.6">conjectured upper bound: π²/12 = 0.8225</text>
+<circle class="f1 dot" stroke-width="2" cx="126.2" cy="111.9" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="172.3" cy="242.7" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="218.5" cy="283.7" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="264.6" cy="307.3" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="310.8" cy="320.1" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="356.9" cy="328.3" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="403.1" cy="333.7" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="449.2" cy="337.5" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="495.4" cy="340.2" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="541.5" cy="342.3" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="587.7" cy="343.9" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="633.8" cy="345.1" r="4.5"/>
+<circle class="f1 dot" stroke-width="2" cx="680.0" cy="346.1" r="4.5"/>
+<text class="ink" x="137.2" y="116.9">n = 2: 0.9669</text>
+<text class="ink" x="183.3" y="247.7">n = 3: 0.8884</text>
+<text class="ink" x="229.5" y="288.7">n = 4: 0.8638</text>
+</svg>
