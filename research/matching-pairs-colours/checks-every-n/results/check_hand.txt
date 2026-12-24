@@ -1,0 +1,4 @@
+s 0.02 M to 500 OK: min a/b 0.9942 min bound/tau 3.444 min increment/bound 1.066
+s 0.01429 M to 980 OK: min a/b 0.9959 min bound/tau 3.584 min increment/bound 1.045
+s 0.005 M to 6000 OK: min a/b 0.9986 min bound/tau 3.814 min increment/bound 1.015
+s 0.001 M to 30000 OK: min a/b 0.9997 min bound/tau 3.915 min increment/bound 1.003

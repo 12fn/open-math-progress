@@ -1,0 +1,3 @@
+OK n=0 d=0.193432 bmin=0.00100001 cmax=4.00 boxes=278389 [X 106, triv 687, rho 13168, sum 0, Y 98085, split 27179]
+certS: 1 of 1 done, 0 failed
+ALL OK

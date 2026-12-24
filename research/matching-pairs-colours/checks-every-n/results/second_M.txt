@@ -1,0 +1,3 @@
+OK   Y increases with eps at fixed c: eps [0.1,1], c [0.26,6.8], boxes 17979
+OK   Y increases with eps at fixed c: eps [0.018,0.1], c [0.45,4.5], boxes 48193
+ALL OK

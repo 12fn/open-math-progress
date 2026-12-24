@@ -1,0 +1,4 @@
+chain [0.57518696 0.2230688  0.15466276 0.04708148] simulation [0.57185 0.22575 0.15395 0.04845]
+largest (true Y_ww)/(bound): 0.2398815915220392
+checks done: {'Y0 formula': 60, 'Jensen': 60, 'Yone': 60, 'Yone div': 60, 'merged pair': 44, 'Blanking': 44, 'rho': 175, 'Y_ww bound': 60, 'Z': 20, 'Dunif': 20}
+ALL OK

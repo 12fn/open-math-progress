@@ -1,0 +1,6 @@
+OK Y_s>0 on eps [.1,1] c [.26,6.8], boxes 19474, min bound/eps 0.0001
+certM: 1 of 1 done, 0 failed
+ALL OK
+OK Y_s>0 on eps [.018,.1] c [.45,4.5], boxes 60852, min bound/eps 0.0001
+certM: 1 of 1 done, 0 failed
+ALL OK

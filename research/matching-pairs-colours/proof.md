@@ -218,6 +218,8 @@ Indeed $`D(p,p)=X(S)-Y(S)\le\hat D<l^*`$.
 
 ## B2. Proof of (B2)
 
+*A second proof of (B2), added later, is in [shoes-every-n.md](shoes-every-n.md#10-the-second-question-theorem-4), Section 10. It does not use Lemmas S5 and S6. It needs only a short computation in one variable.*
+
 Write $`\varepsilon=\sqrt\beta`$ and $`s=x/q=c\varepsilon`$.
 
 **$`c\le0.49`$:** $`\hat D\le c^2/(1+c^2)\le0.1937`$.

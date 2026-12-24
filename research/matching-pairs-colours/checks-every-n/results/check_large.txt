@@ -1,0 +1,17 @@
+YU al=1.5 xi=0 b=0.004: true 0.49395 bound 0.48026
+YU al=1.2 xi=0.6 b=0.004: true 0.36224 bound 0.34981
+YU al=0.6 xi=1.2 b=0.004: true 0.12037 bound 0.11382
+YU al=0.2 xi=1.5 b=0.004: true 0.01672 bound 0.01448
+YU al=1 xi=1 b=0.01: true 0.25975 bound 0.23704
+YU al=2.3 xi=0 b=0.01: true 0.66777 bound 0.62315
+Lemma L n=60: Y_ww -248.7 bound 8979 needed below 3820
+Lemma L n=200: Y_ww -2930 bound 1.761e+04 needed below 3.941e+04
+Lemma L n=400: Y_ww -1.132e+04 bound 2.951e+04 needed below 1.039e+05
+Lemma L n=400: Y_ww -9798 bound 2.689e+04 needed below 5.986e+04
+Z m=30 c=1.3: 0.011547 0.011547  Z sqrt(m)=0.0632
+Z m=30 c=1.6: 0.014622 0.014622  Z sqrt(m)=0.0801
+Z m=30 c=2.1: 0.018040 0.018040  Z sqrt(m)=0.0988
+Z m=100 c=1.3: 0.006982 0.006982  Z sqrt(m)=0.0698
+Z m=100 c=1.6: 0.008894 0.008894  Z sqrt(m)=0.0889
+Z m=100 c=2.1: 0.011146 0.011146  Z sqrt(m)=0.1115
+ALL OK

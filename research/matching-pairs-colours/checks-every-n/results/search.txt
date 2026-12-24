@@ -1,0 +1,16 @@
+free search 3 colours, 60 starts: best 0.066980548  family 0.066980548 at x=0.566039  difference 3.33e-16  p=[0.56604 0.21698 0.21698]
+free search 4 colours, 40 starts: best 0.083211060  family 0.083211060 at x=0.501216  difference 6.66e-16  p=[0.50122 0.16626 0.16626 0.16626]
+free search 5 colours, 16 starts: best 0.094299611  family 0.094299611 at x=0.457720  difference 4.44e-16  p=[0.45772 0.13557 0.13557 0.13557 0.13557]
+free search 6 colours, 5 starts: best 0.102530009  family 0.102530009 at x=0.425604  difference 1.11e-16  p=[0.4256  0.11488 0.11488 0.11488 0.11488 0.11488]
+2 free colours + 2 equal: best 0.083211060  family on 4 colours 0.083211060  difference -1.55e-15  free weights [0.50122 0.16626] equal weight 0.16626
+2 free colours + 3 equal: best 0.094299611  family on 5 colours 0.094299611  difference -1.11e-15  free weights [0.45772 0.13557] equal weight 0.13557
+2 free colours + 5 equal: best 0.108971984  family on 7 colours 0.108971984  difference -1.33e-15  free weights [0.40046 0.09992] equal weight 0.09992
+2 free colours + 8 equal: best 0.122286489  family on 10 colours 0.122286489  difference -6.66e-16  free weights [0.34812 0.07243] equal weight 0.07243
+2 free colours + 12 equal: best 0.133087730  family on 14 colours 0.133087730  difference -1.11e-16  free weights [0.30495 0.05347] equal weight 0.05347
+2 free colours + 20 equal: best 0.145352497  family on 22 colours 0.145352497  difference -4.44e-16  free weights [0.25467 0.03549] equal weight 0.03549
+2 free colours + 30 equal: best 0.153871493  family on 32 colours 0.153871493  difference 0.00e+00  free weights [0.21868 0.0252 ] equal weight 0.02520
+3 free colours + 2 equal: best 0.094299611  family on 5 colours 0.094299611  difference -1.67e-15  free weights [0.45772 0.13557 0.13557] equal weight 0.13557
+3 free colours + 4 equal: best 0.108971984  family on 7 colours 0.108971984  difference -1.33e-15  free weights [0.40046 0.09992 0.09992] equal weight 0.09992
+3 free colours + 7 equal: best 0.122286489  family on 10 colours 0.122286489  difference -4.44e-16  free weights [0.34812 0.07243 0.07243] equal weight 0.07243
+3 free colours + 12 equal: best 0.135116228  family on 15 colours 0.135116228  difference 0.00e+00  free weights [0.29674 0.05023 0.05023] equal weight 0.05023
+largest (found - family): 6.66e-16

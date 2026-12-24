@@ -1,0 +1,2 @@
+OK   scale derivative m=2..3086, min lower bound*sqrt(m) 0.0000, boxes 150638
+ALL OK

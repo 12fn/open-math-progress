@@ -60,19 +60,21 @@ if __name__ == "__main__":
     print("   errors: socks %.4f  shoes %.4f" % (X-Y, X-Z))
     print("   exact: method 1 =", X, " socks =", Y)
     assert "%.3f %.3f %.3f" % (X, Y, Z) == "0.756 0.628 0.635"
-    print("worst drawers with n+1 colours (socks: proved; shoes: best of the family p(n,x) only)")
+    print("worst drawers with n+1 colours (left: socks; right: shoes; 1000 colours of shoes: checks-every-n/shoe_table.py)")
     print("%6s | %8s %8s %8s %9s | %8s %8s %8s %9s" % ("n", "x", "method 1", "method 2", "error", "x", "method 1", "method 2", "error"))
     for n in (1, 2, 9, 99, 999, 9999):
         lo, hi = 1.0/(n+1), min(0.999, 5/sqrt(n))
         x, d = best(lambda z: method1(n, z)-socks(n, z), lo, hi, 1e-7)
         row = "%6d | %8.5f %8.5f %8.5f %9.6f" % (n, x, method1(n, x), socks(n, x), d)
         if n > 1 and n < 100:
-            x, d = best(lambda z: method1(n, z)-shoes(n, z), lo, min(0.95, 4/sqrt(n)), 1e-5)
+            x, d = best(lambda z: method1(n, z)-shoes(n, z), lo, min(0.95, 4/sqrt(n)), 1e-7)
             row += " | %8.5f %8.5f %8.5f %9.6f" % (x, method1(n, x), shoes(n, x), d)
         elif n == 1:
-            x, d = best(lambda z: method1(1, z)-shoes(1, z), 0.5, 0.999, 1e-5)
+            x, d = best(lambda z: method1(1, z)-shoes(1, z), 0.5, 0.999, 1e-7)
             row += " | %8.5f %8.5f %8.5f %9.6f" % (x, method1(1, x), shoes(1, x), d)
         print(row, flush=True)
         assert " ".join(row.split()[2:6]) == {1: "0.69666 0.84063 0.77978 0.060847", 2: "0.58201 0.79498 0.71069 0.084294",
             9: "0.35650 0.73421 0.60569 0.128522", 99: "0.13450 0.70507 0.53985 0.165227",
             999: "0.04597 0.69876 0.52135 0.177409", 9999: "0.01494 0.69702 0.51566 0.181357"}[n]
+        assert " ".join(row.split()[7:]) == {1: "0.68832 0.82985 0.79119 0.038656", 2: "0.56604 0.77287 0.70588 0.066981",
+            9: "0.34812 0.71963 0.59734 0.122286", 99: "0.13489 0.70647 0.53375 0.172713"}.get(n, "")

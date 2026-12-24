@@ -1,4 +1,4 @@
-"""Direct tests of the hand-derived steps used by the shoes certificate, and evidence for CONJECTURES.md, item 1. usage: check_lemmas.py"""
+"""Direct tests of the hand-derived steps used by the shoes certificate, and numerical evidence for item 1 of CONJECTURES.md (now Theorem 1 of shoes-every-n.md). usage: check_lemmas.py"""
 import mpmath as mp, random, itertools, numpy as np
 from scipy.optimize import minimize
 from check_shoes_lib import altf

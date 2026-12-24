@@ -1,0 +1,5 @@
+OK   c-window [1.13,2.35] for n>=3000, d=0.194585
+OK   |S|>=2 for n>=2000 and b<=.001, d=0.193431, boxes 7941
+OK   Lemma L for n>=3000, ratio 0.4499
+OK   scale derivative for m>=10^4, Z*sqrt(m)>=0.0065
+ALL OK

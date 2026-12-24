@@ -1,0 +1,8 @@
+D_2000>=0.193431669 D_3000>=0.194585661 D_10050>=0.196936914
+U1 eps<=.0184: OK cells 8347
+U2 b0=0.00100001: OK boxes 3001 [X 4, c>=4 28, Y 1203, rho 97, split 169]
+U0 m=1, D_2>=0.066981: OK cells 43
+U3 b0=0.0184: OK ratio 0.3856
+U4: OK min Z/eps >= 0.0044
+certU, parts U0 to U4: 5 of 5 done, 0 failed
+ALL OK

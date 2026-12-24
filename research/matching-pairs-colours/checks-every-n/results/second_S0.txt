@@ -1,0 +1,6 @@
+  |S|>=2 excluded n=0 d=0.180344 b>=0.005 boxes 699313
+OK   |S|>=2, every n>=200, b>=.005, d=0.180344
+ALL OK
+  |S|>=2 excluded n=0 d=0.193431 b>=0.001 boxes 634541
+OK   |S|>=2, every n>=2000, b>=.001, d=0.193431
+ALL OK

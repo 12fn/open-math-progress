@@ -1,0 +1,12 @@
+OK   pair convexity n=2..150 worst ratio 1.0000
+ALL OK
+OK   pair convexity n=151..520 worst ratio 0.9999
+ALL OK
+OK   pair convexity n=521..860 worst ratio 0.9999
+ALL OK
+OK   pair convexity n=861..1150 worst ratio 0.9998
+ALL OK
+OK   pair convexity n=1151..1700 worst ratio 0.8756
+ALL OK
+OK   pair convexity n=1701..3000 worst ratio 0.5857
+ALL OK

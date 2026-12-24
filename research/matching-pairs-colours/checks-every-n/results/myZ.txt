@@ -1,0 +1,1 @@
+OK m=2..10100 done 10099 of 10099, c-windows in [1.301,2.325], boxes 710101, smallest accepted bound*sqrt(m) 0.00000 at m=3905

@@ -1,0 +1,8 @@
+alternating order is best among all balanced orders, exact fractions: OK
+corner inequality for s>=1, violations: 0
+s 0.05 min over N of (E(N-MM')^+ - S(N))/s^2 0.9036 at N 1 ; at the end 23.409 >= T/s^2 - tail 21.4511
+s 0.1 min over N of (E(N-MM')^+ - S(N))/s^2 0.8143 at N 1 ; at the end 10.9679 >= T/s^2 - tail 10.4782
+s 0.3 min over N of (E(N-MM')^+ - S(N))/s^2 0.5264 at N 1 ; at the end 2.7981 >= T/s^2 - tail 2.7339
+s 0.6 min over N of (E(N-MM')^+ - S(N))/s^2 0.2636 at N 1 ; at the end 0.8905 >= T/s^2 - tail 0.8485
+s 1.0 min over N of (E(N-MM')^+ - S(N))/s^2 0.1004 at N 1 ; at the end 0.23 >= T/s^2 - tail 0.1617
+Y>Ytilde on the grid, smallest (Y-Ytilde)/(eps min(1,Ytilde)): 0.00043
