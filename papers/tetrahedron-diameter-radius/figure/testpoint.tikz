@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=3.5cm,y=3.5cm,line join=round,font=\small]
+\definecolor{hot}{HTML}{C23B22}\definecolor{cool}{HTML}{1F5F8B}
+\draw[draw=black!50,fill=black!8] (0.0000,0.0000) -- (0.8290,0.5592) -- (-0.0698,0.9976) -- cycle;
+\draw[black!80] (0.0000,0.0000) -- (0.8290,0.5592) -- (1.6581,0.0000);
+\draw[black!40,dotted] (0.0000,0.0000) -- (1.6581,0.0000);
+\draw[cool,dashed] (0.6943,0.4304) arc[start angle=155.936,end angle=189.167,radius=1.0555];
+\draw[black!45,thin] (0.8290,0.5592) -- (-0.0349,0.4988);
+\draw[black!45,thin] (0.8290,0.5592) -- (0.8290,0.2000);
+\draw[black!45,thin] (0.8290,0.5592) -- (0.6217,0.2000);
+\draw[hot,very thick] (-0.0349,0.4988) -- (0.8290,0.2000);
+\draw[cool,very thick] (-0.0698,0.9976) -- (0.6217,0.2000);
+\draw[cool,very thick] (0.6217,0.2000) -- (1.6581,0.0000);
+\node[hot] at (0.1725,0.3421) {$\sqrt F$};
+\node[cool] at (0.1674,0.8221) {$K$};
+\node[cool] at (1.1399,0.1700) {$K$};
+\draw[black!70,->] (0.1600,0.0000) arc[start angle=0.000,end angle=94.000,radius=0.16];\node[black!70,font=\footnotesize] at (0.0817,0.1989) {$\omega$};
+\fill[black] (0.0000,0.0000) circle[radius=1.4pt] node[left,black] {$a'$};
+\fill[black] (1.6581,0.0000) circle[radius=1.4pt] node[right,black] {$b$};
+\fill[black] (0.8290,0.5592) circle[radius=1.4pt] node[above right,black] {$c$};
+\fill[black] (-0.0698,0.9976) circle[radius=1.4pt] node[left,black] {$b_1$};
+\fill[hot] (-0.0349,0.4988) circle[radius=1.4pt] node[left,hot] {$o_1$};
+\fill[hot] (0.8290,0.2000) circle[radius=1.4pt] node[right=1pt,hot] {$y$};
+\fill[cool] (0.6217,0.2000) circle[radius=1.4pt] node[below left=-1pt and 1pt,cool] {$X_b$};
+\end{tikzpicture}

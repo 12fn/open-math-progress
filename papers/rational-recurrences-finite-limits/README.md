@@ -124,6 +124,7 @@ lean/check.sh                # about half a minute, should end with LEAN CHECK P
 **Not seen or not checked:**
 
 - C. M. Kent and H. Sedaghat, two papers on global attractivity in rational difference equations with quadratic terms and delay, J. Difference Equ. Appl. 15 (2009), 913–925, and 17 (2011), 457–466. By a summary of the second one, the denominators there are linear in the two old numbers. The denominators here contain their product, so these are other equations.
+- four more papers with close titles, which may contain special cases: H. Sedaghat, *Global behaviours of rational difference equations of orders two and three with quadratic terms*, J. Difference Equ. Appl. 15 (2009), [doi:10.1080/10236190802054126](https://doi.org/10.1080/10236190802054126); M. Dehghan, C. M. Kent, R. Mazrooei-Sebdani, N. Ortiz and H. Sedaghat, *Dynamics of rational difference equations containing quadratic terms*, J. Difference Equ. Appl. 14 (2008), [doi:10.1080/10236190701565636](https://doi.org/10.1080/10236190701565636); Y. Kostrov and Z. Kudlak, *On a second-order rational difference equation with quadratic terms. II* (2020); L.-X. Hu and H.-M. Xia, Appl. Math. Comput. 233 (2014), 377–382
 - the book of Camouzis and Ladas, *Dynamics of third-order rational difference equations with open problems and conjectures* (2008), and its open problems
 - a paper of E. Drymonis of 2014, by its review on another equation
 - lists of papers that cite the source, and MathSciNet

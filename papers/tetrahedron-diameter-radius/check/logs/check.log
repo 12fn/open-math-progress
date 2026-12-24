@@ -1,0 +1,64 @@
+1. Exact identities (polynomials over Q(sqrt3) modulo sin^2 + cos^2 = 1) and constants
+  ok      (9): f(C1, w) = 3/4 (k1^2 + v^2)
+  ok      (9): 2 C1 - k1 = cos w + (sin w + v)/sqrt3
+  ok      P in terms of C, k, w, v
+  ok      level curve: df/dC = J/2
+  ok      dP/dC along the level curve
+  ok      P = 0 at (C1, k1)
+  ok      numerator of dt/du
+  ok      derivative of 2t + u
+  ok      derivative of cos g
+  ok      length of a median
+  ok      cos S + sin S/sqrt3 = (2/sqrt3) sin(60 - A)
+  ok      cos A + sin A/sqrt3 = (2/sqrt3) sin(60 + A)
+  ok      (F/3 - 1/4)^2/F = 1/9 at F = 9/4
+  ok      1/0.94 > 3/(2 sqrt2)
+  ok      0.94 sqrt2 > 1.3
+  ok      sqrt(0.94^2 - 3/4) > 0.36
+  ok      sqrt3/2 + 0.36 sqrt2 > 1.3
+  ok      K/4 + 1/(4K) = 1/sqrt3 at K = sqrt3
+  ok      cos 54 > 1/sqrt3, from cos^2 54 = (5 - sqrt5)/8
+  ok      2 sin 27 >= 2 (27/30) sin 30 = 0.9 > sqrt3/2
+2. The distance function
+  ok      4800 pairs of points on 400 tetrahedra with equal opposite edges, against the lattice formula: difference < 1e-9
+  ok      700 distances from a vertex to a point of the opposite face, against the least distance of three images: < 1e-9
+  ok      3000 pairs of points on tetrahedra of all kinds, against shortest paths in a graph: never longer, less than 0.05 shorter
+  ok      regular tetrahedron with edge 1: Diam = 2/sqrt3, midpoints of opposite edges at distance 1
+  ok      regular tetrahedron: from each of 40 random points some point at distance > 0.999
+3. The theorem: largest rho(o, y)/Diam found, o the midpoint of a longest edge; the bound is sqrt3/2 = 0.866025
+  ok      any           200 tetrahedra, 59 points each: 0.8239
+  ok      flat          200 tetrahedra, 59 points each: 0.8207
+  ok      thin          200 tetrahedra, 59 points each: 0.7586
+  ok      near regular  200 tetrahedra, 59 points each: 0.8659
+  ok      near E3       200 tetrahedra, 59 points each: 0.8654
+  ok      near E1       200 tetrahedra, 59 points each: 0.8660
+  ok      obtuse        200 tetrahedra, 59 points each: 0.7724
+4. The steps of the proof
+  ok      2 phi + psi <= 3S              for 30000 plane figures
+  ok      phi + 2 psi <= 3S              for 30000 plane figures
+  ok      phi >= w(x), psi >= w(l - x)   for 30000 plane figures
+  ok      w(u) >= 60 + T(u)              for 30000 plane figures
+  ok      cos j >= 1/2                   for 30000 plane figures
+  ok      h > 0                          for 30000 plane figures
+  ok      h(u2) <= 2 h(u1)               for 30000 plane figures
+  ok      w(C) <= S                      for 30000 plane figures
+  ok      v/sqrt3 <= X <= x              for 30000 plane figures
+  ok      |B X_b| >= K                   for 30000 plane figures
+  ok      |b_1 X_b| >= K                 for 30000 plane figures
+  ok      |b_2 X_b| >= K                 for 30000 plane figures
+  ok      2 sin phi >= sqrt3/2           for 30000 plane figures
+  ok      6002 positions on real tetrahedra: the test point is on the surface, at distance >= K from b or a
+5. Equality rho(o, y) = (sqrt3/2) Diam for other tetrahedra
+  ok      ca = cb = da = db = 1, |cd| = 2 sin A, A = 1, ..., 30 degrees: Diam = (2/sqrt3) sin(60 + A), rho(o, mid cd) = sin(60 + A)
+  ok      abc equilateral with edge 1, d close to its centre, 300 cases: Diam = 1, rho(o, c) = sqrt3/2
+6. Planted errors
+  ok      caught: 0.86 in place of sqrt3/2
+  ok      caught: the midpoint of the edge ac, not a longest one
+  ok      caught: paths that cross at most two faces
+  ok      caught: segments that do not cross the common edges
+  ok      caught: |a'b| < 1 allowed (then 2 phi + psi <= 3S fails)
+  ok      caught: S smaller by one degree
+  ok      caught: h(u2) <= h(u1) in place of h(u2) <= 2 h(u1)
+  ok      caught: test point 2 percent too far from b
+  ok      caught: a wrong sign in (9)
+ALL TESTS PASS

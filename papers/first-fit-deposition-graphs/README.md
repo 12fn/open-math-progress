@@ -95,7 +95,7 @@ The checks need Python 3.10 or later and no packages. The variable `PYTHON` sele
 - **The parking model and the question:** S. Fleurke, A. C. D. van Enter, *Analytical results for a small multiple-layer parking system*, [arXiv:1306.1054](https://arxiv.org/abs/1306.1054).
 - **Points and frequencies:** S. Fleurke, H. Dehling, *The sequential frequency assignment process*, 12th WSEAS Conference on Applied Mathematics, Cairo 2007, 280–285.
 - **Local pooling:** A. Dimakis, J. Walrand, *Sufficient conditions for stability of longest-queue-first scheduling*, Advances in Applied Probability 38 (2006), 505–521, [doi:10.1239/aap/1151337082](https://doi.org/10.1239/aap/1151337082). Section 4.9 there notes it for trees, and so for paths. Other papers from the same field treat further classes of graphs, see the paper.
-- **Models with screening:** S. R. Fleurke, M. Formentin, C. Külske, [arXiv:1003.4599](https://arxiv.org/abs/1003.4599).
+- **Models with screening:** S. R. Fleurke, M. Formentin, C. Külske, [arXiv:1003.4599](https://arxiv.org/abs/1003.4599). S. Fleurke and A. C. D. van Enter, *Multiple-layer parking with screening*, [arXiv:1508.05351](https://arxiv.org/abs/1508.05351), compute the densities for three sites with screening.
 
 **What the searches found.** Searches of the web, Crossref, zbMATH and DataCite on 23 December 2026 found no proof of these statements. GitHub was searched by name and topic, code and issues, on the same day, and nothing on this question was found. Two Lean projects there treat other questions on sequential parking. Work that is not indexed, or that uses other terms, can be missed. If you know of earlier work, please open an issue.
 

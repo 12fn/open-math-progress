@@ -86,6 +86,8 @@ The first line needs Python 3.9 or later and no packages. The tests use whole nu
 - **H. Mann (1935):** a finite-dimensional normed space is Euclidean if all the sets L are convex, as the theorem is quoted in the literature. In dimension 3 or more this follows from our theorem. The other direction does not follow in a formal way: in the plane L + L ⊆ L holds for every norm.
 - **The origin of property (A):** a question of Gy. Maksa and P. Volkmann (2000) on functions from a group to a normed space. We do not answer it in dimension 3 or more.
 
+- **Another characterisation by bisectors, for planes:** J. Cabello Sánchez and A. Gordillo-Merino, *A characterisation of Euclidean normed planes via bisectors*, Bull. Aust. Math. Soc. 99 (2019), 121–129, [arXiv:2402.05769](https://arxiv.org/abs/2402.05769). We read the introduction and the main statement. It is about two bisectors B(−x, x) and B(−λx, λx) with a common point, a different condition from ours.
+
 **What we have not read:**
 
 - S. Rădulescu, M. Rădulescu, *On the Maksa–Volkmann conjecture*, talk at the 7th Congress of Romanian Mathematicians, Brașov 2011. It treated property (A). **We found no text of it.** A result there could contain a part of ours. Of a later paper by the same authors (Carpathian J. Math. 30 (2014), 253–256) we read only the abstract, which does not mention property (A)

@@ -75,6 +75,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [Many transmitters and a receiver that hears only plus or minus: taking turns is optimal for up to 102328 transmitters, not for 102329](one-bit-receiver-many-users/) (computer-assisted)
 - [How far from its mean can a sum of many small symmetric effects be? A sharp Chebyshev inequality for symmetric infinitely divisible laws](chebyshev-infinitely-divisible/) (computer-assisted, two independent programs; by hand for small distances)
 - [How long does a fair game keep you ahead? Long positive stretches of mean-zero random walks](pathak-random-walk-series/) (main theorem in **Lean**)
+- [How far apart can two points on a tetrahedron be? The diameter is at least 2/√3 times the radius](tetrahedron-diameter-radius/)
 
 ## Analysis, polynomials and recurrences
 

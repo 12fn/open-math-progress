@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite J. Itoh, J. Rouyer and C. Vîlcu for the problem."
+title: "Diameter and radius of the surface of a tetrahedron"
+type: software
+abstract: >-
+  Draft paper with tests, not peer reviewed. J. Itoh, J. Rouyer and C. Vîlcu asked for a proof that the intrinsic diameter
+  of the surface of a tetrahedron is at least 2/sqrt(3) times its intrinsic radius, with equality for the regular
+  tetrahedron. The paper proves this for every non-degenerate tetrahedron, with equality only for the regular one. No
+  point has a distance larger than sqrt(3)/2 times the diameter from the midpoint of a longest edge.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/tetrahedron-diameter-radius"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/tetrahedron-diameter-radius"
+license: Apache-2.0
+keywords:
+  - tetrahedron
+  - convex polyhedra
+  - intrinsic distance
+  - diameter
+  - radius
+  - unfolding
+references:
+  - type: article
+    authors:
+      - family-names: Itoh
+        given-names: Jin-ichi
+      - family-names: Rouyer
+        given-names: Joël
+      - family-names: Vîlcu
+        given-names: Costin
+    title: "Some inequalities for tetrahedra"
+    journal: "Beiträge zur Algebra und Geometrie"
+    volume: 62
+    year: 2021
+    start: 705
+    end: 715
+    doi: 10.1007/s13366-020-00549-w
+    url: "https://arxiv.org/abs/1906.11965"

@@ -113,8 +113,9 @@ This needs g++ with C++17, and Python 3.9 or later with mpmath and numpy. The va
 - **The case p = 1:** S. E. Alm and S. Linusson, "A counter-intuitive correlation in a random tournament", [arXiv:0906.0240](https://arxiv.org/abs/0906.0240).
 - **The comparison with percolation:** S. Linusson, "A note on correlations in randomly oriented graphs", [arXiv:0905.2881](https://arxiv.org/abs/0905.2881), Lemma 2.2, which extends a lemma of C. McDiarmid (1981).
 - **Small p:** S. E. Alm, S. Janson and S. Linusson, "First critical probability for a problem on random orientations in G(n,p)", [arXiv:1304.2016](https://arxiv.org/abs/1304.2016).
+- **Another pair of events:** for any graph, the events that s reaches a and that s reaches b are positively correlated: B. Narayanan, *Connections in randomly oriented graphs*, Combin. Probab. Comput. 27 (2018), 667–671, [arXiv:1609.01003](https://arxiv.org/abs/1609.01003). A stronger form is due to F. Bienvenu, [arXiv:1711.08815](https://arxiv.org/abs/1711.08815). We read only the abstracts.
 
-**What the searches found.** AI sessions searched arXiv, zbMATH, DataCite, Zenodo and the web on 23 December 2026 and found no proof of the two conjectures. Issues and pull requests on GitHub were searched for the arXiv number on the same day: nothing found. **We could not obtain a list of the papers that cite the source, so papers up to 2026 that cite it are not covered.** If you know of earlier work, please open an issue.
+**What the searches found.** AI sessions searched arXiv, zbMATH, DataCite, Zenodo and the web on 23 December 2026 and found no proof of the two conjectures. Issues and pull requests on GitHub were searched for the arXiv number on the same day: nothing found. On 24 December, zbMATH and OpenCitations each listed one paper that cites the source, the one of Narayanan. Papers that are not in these lists are not covered. If you know of earlier work, please open an issue.
 
 ## What is still open
 

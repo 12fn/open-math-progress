@@ -1,0 +1,350 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.88in,top=0.59in,bottom=0.57in,footskip=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{etoolbox}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\DeclareMathOperator{\Diam}{Diam}
+\DeclareMathOperator{\Rad}{Rad}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\Dm}{\Delta}
+\newcommand{\ang}[1]{\angle #1}
+\newcommand{\dg}{^\circ}
+\newcommand{\om}{\omega}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title[Diameter and radius of tetrahedra]{Diameter and radius of the surface of a tetrahedron}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/tetrahedron-diameter-radius}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\setlength{\abovedisplayskip}{4.5pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{4.5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\begin{abstract}
+Measure distances on the surface $T$ of a tetrahedron along the surface. J.~Itoh, J.~Rouyer and C.~V\^\i lcu asked for a proof that the diameter of $T$ is at least $2/\sqrt3$ times its radius, with equality for the regular tetrahedron. We prove this for every non-degenerate tetrahedron, and we show that equality holds only for the regular one. More precisely, no point of $T$ has a distance larger than $\frac{\sqrt3}2\,\Diam(T)$ from the midpoint of a longest edge. This bound for the midpoint is attained by many other tetrahedra. The proof is elementary. If some point were too far from the midpoint, then an explicit second point would be farther from an endpoint of the edge than the diameter.
+\end{abstract}
+\maketitle
+\vspace{-1.5em}
+
+\section{The question and the answer}\label{sec:intro}
+
+Let $T$ be the surface of a tetrahedron whose vertices $a,b,c,d$ do not lie in one plane. For $x,y\in T$ let $\rho(x,y)$ be the length of a shortest path on $T$ from $x$ to $y$, and
+\[
+\Diam(T)=\max_{x,y\in T}\rho(x,y),\qquad \Rad_x=\max_{y\in T}\rho(x,y),\qquad \Rad(T)=\min_{x\in T}\Rad_x .
+\]
+J.~Itoh, J.~Rouyer and C.~V\^\i lcu \cite{IRV} proved $1<\Diam/\Rad\le2$ for all convex polyhedra, where $2$ is attained by certain thin tetrahedra (Proposition~2). The lower bound $1$ is not sharp, and they ask:
+\begin{quote}
+\emph{Open Problem 1. Prove that $\frac2{\sqrt3}\le\frac{\Diam(T)}{\Rad(T)}$, with equality for the regular tetrahedron.}
+\end{quote}
+
+\begin{theorem}\label{main}
+Let $T$ be the surface of a non-degenerate tetrahedron, and $o$ the midpoint of a longest edge. Then
+\begin{equation}\label{mid}
+\rho(o,y)\le\tfrac{\sqrt3}2\,\Diam(T)\qquad\text{for all }y\in T .
+\end{equation}
+Hence $\Diam(T)/\Rad(T)\ge2/\sqrt3$. Equality holds here if and only if $T$ is regular.
+\end{theorem}
+
+For $\diam(T)$, the length of a longest edge, the authors of \cite{IRV} prove $\Diam(T)\le\frac2{\sqrt3}\diam(T)$ (Theorem~1) and $\Rad(T)\le\diam(T)$, with equality only for the regular tetrahedron (Theorem~2). They remark that a solution of the problem, together with Theorem~1, would give the inequality of Theorem~2 again. Our starting point is taken from their proof of Theorem~2: they also use the midpoint $o$ of a longest edge, and for the points of the two faces at this edge they have the bound $\frac{\sqrt3}2\diam(T)$ (our Case~1). For the other points they get $\rho(o,y)\le\diam(T)$.
+
+\emph{Flat tetrahedra.} If $a,b,c,d$ lie in a plane, $T$ is a doubly covered triangle or quadrilateral. Diameter and radius depend continuously on the tetrahedron, so the inequality $\Diam(T)\ge\frac2{\sqrt3}\Rad(T)$ holds for these limits too. We do not discuss equality for them.
+
+\emph{The idea.} Let $ab$ be a longest edge and $|ab|=1$. Suppose that a point $y$ is too far from $o$, that is, $\rho(o,y)=\frac{\sqrt3}2K$ with $K>\Diam(T)$. We want a point $X$ with $\rho(b,X)\ge K$ or $\rho(a,X)\ge K$. Look first at a special case. Suppose that the face $abc$ is equilateral. In an equilateral triangle the height is $\frac{\sqrt3}2$ times the side. So the rotation about $c$ by $30\dg$, together with an enlargement by the factor $\frac2{\sqrt3}$, takes the midpoint $o$ of $ab$ to $b$, and it takes a segment from $o$ to $y$, of length $\frac{\sqrt3}2K$, to a segment from $b$ to a point $X$, of length $K$ (Figure~\ref{fig}, right). In general the face is not equilateral, and one has to check two things. First, a far point $y$ needs large angles at $a$ and $b$, and they are at most as large as in the special case (Sections~\ref{sec:angles} and~\ref{sec:level}). Second, the point $X$ really lies on the surface, in a place where its distance can be read off from an unfolding (Section~\ref{sec:end}).
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{.49\textwidth}\centering\input{../figure/unfolding.tikz}\end{minipage}\hfill
+\begin{minipage}{.49\textwidth}\centering\input{../figure/testpoint.tikz}\end{minipage}
+\caption{Left: the unfolding for $a,b=(\mp\frac12,0,0)$, $c=(0.02,0.72,0.44)$, $d=(-0.05,0.70,-0.40)$ and $y=0.1\,b+0.6\,c+0.3\,d$. The shortest path from $a$ to $y$ crosses the edge $cd$ in $z$. The faces $abc$ and $abd$ are attached to $acd$ and give the images $b_1$, $b_2$ of $b$. Right: the test point $X_b$ in the borderline case $|ca|=|cb|=1$, drawn for $A=34\dg$ and $v=\frac15$. The point $o_1$ is the midpoint of $a'b_1$, and the triangle $a'cb_1$ is equilateral. The rotation about $c$ by $30\dg$ with the factor $2/\sqrt3$ takes $o_1$ to $b_1$ and $y$ to $X_b$. So $|b_1X_b|=\frac2{\sqrt3}|o_1y|=K$, and also $|bX_b|=K$.}\label{fig}
+\end{figure}
+
+\section{Three tools}\label{sec:tools}
+
+Angles are in degrees. From now on $ab$ is a longest edge, $|ab|=1$, and $o$ is its midpoint. So all edges are at most $1$. We write $\Dm=\Diam(T)$; then $\Dm\ge\rho(a,b)=1$.
+
+\begin{lemma}\label{tools}
+\textup{(a)} Let $y$ lie in the face $bcd$. Unfold the faces $abc$, $abd$, $acd$ over the edges $bc$, $bd$, $cd$ into the plane of $bcd$, and let $a_1,a_2,a'$ be the images of $a$. Then a shortest path from $a$ to $y$ crosses exactly one of these three edges, and it is a straight segment in the unfolding. So $\rho(a,y)\ge\min(|a_1y|,|a_2y|,|a'y|)$.
+
+\textup{(b)} Let two shortest paths of lengths $l_1,l_2$ start at a point $P$, and let one of the two sectors between them have the angle $t\le180\dg$. Then the distance of their ends is at most $(l_1^2+l_2^2-2l_1l_2\cos t)^{1/2}$.
+
+\textup{(c)} In the unfolding of $acd$ and $bcd$ into one plane, on different sides of $cd$, we have $|a'b|>1$.
+\end{lemma}
+\begin{proof}
+(a) A shortest path meets each face in one segment, because the segment is the shortest curve between two of its points. The path starts straight in a face at $a$. It can leave this face only through the edge opposite to $a$, and this is an edge of $bcd$. (If $y$ lies on this edge, the path ends there.) Then it stays in $bcd$. (b) This follows from Alexandrov's comparison theorem for convex surfaces \cite{Al}: the angle between two shortest paths, that is, the angle of the smaller sector, is at least the angle of the planar triangle with the same three side lengths. So (b) holds for the smaller sector by the law of cosines, and the bound increases with $t$. (c) The dihedral angle at $cd$ is less than $180\dg$. Opening it to $180\dg$ increases the distance of $a$ and $b$ strictly.
+\end{proof}
+Part (a) also holds with $a$ and $b$ exchanged, for points of $acd$.
+
+\step{Case 1: $y$ lies in $abc$ or $abd$.} Say in $abc$. Then $\rho(o,y)\le|oy|\le\max(\frac12,|oc|)\le\frac{\sqrt3}2\le\frac{\sqrt3}2\Dm$, because
+\begin{equation}\label{case1}
+|oc|^2=\tfrac12(|ac|^2+|bc|^2)-\tfrac14\le\tfrac34 .
+\end{equation}
+\step{Case 2: $y$ lies in $bcd$, and a shortest path from $a$ to $y$ crosses $bc$ or $bd$.} Say $bc$. In the unfolding, the segment $a_1y$ crosses $bc$. So the sector at $b$ between $bo$ and $by$ through $c$ is the angle at $b$ of the planar triangle $a_1by$, and it is less than $180\dg$. By Lemma~\ref{tools}(b), $\rho(o,y)$ is at most the distance of $y$ from the midpoint of $a_1b$. This is a median of the triangle. Since $|by|\le1\le\Dm$, we get
+\begin{equation}\label{case2}
+\rho(o,y)^2\le\tfrac12\bigl(\rho(a,y)^2+|by|^2\bigr)-\tfrac14\le\tfrac12\Dm^2+\tfrac14\le\tfrac34\Dm^2 .
+\end{equation}
+
+\step{Case 3: the main case.} If $y$ lies in $acd$, we exchange $a$ and $b$. So in what is left $y$ lies in $bcd$, but not on $bc$ or $bd$, and every shortest path from $a$ to $y$ crosses $cd$ (or ends there). Put
+\[
+r=\rho(a,y)=|a'y|\le\Dm,\qquad s=|by|\le1,\qquad F=\rho(o,y)^2,\qquad K=\sqrt{4F/3}.
+\]
+\textbf{We suppose $K>\Dm$ and look for a contradiction.} So $K>1$, $F>\frac34$, $r<K$ and $s<K$. By the triangle inequality, $\rho(o,y)\le s+\frac12$. So always $F\le\frac94$ and $K\le\sqrt3$.
+
+\section{The figure in the plane}\label{sec:fig}
+
+Unfold $acd$ and $bcd$ into one plane, on different sides of $cd$ (Figure~\ref{fig}, left). The segment $a'y$ meets $cd$ in a point $z$, and $z\ne c,d$, because a shortest path does not pass through a vertex and $y\ne c,d$. So $c$ and $d$ lie strictly on different sides of the line $a'y$. Around $y$ we see $a',c,b,d$ in this cyclic order. The four angles between neighbours are less than $180\dg$, and their sum is $360\dg$. We name $c$ and $d$ so that $\ang{a'yc}+\ang{cyb}\ge180\dg$. Then the rest of the full angle, from $yb$ to $ya'$, is at most $180\dg$, so \emph{$y$ lies in the triangle $a'cb$}. This triangle is not degenerate, because $c$ is not on the line $a'y$.
+
+\emph{Coordinates.} Let $a'=(0,0)$, $b=(l,0)$, let $c$ lie above the axis, and $y=(x,v)$ with $v\ge0$. Put $p=|ca|\le1$, $q=|cb|\le1$. By Lemma~\ref{tools}(c), $1<l<p+q\le2$. So
+\[
+C:=l/2=\cos A\quad\text{with }0<A<60\dg,\qquad\text{and we put}\quad S:=60\dg+A .
+\]
+The point $c$ has distance at most $1$ from $a'$ and from $b$. Hence its height $c_y$ satisfies $c_y^2\le1-C^2$, and
+\begin{equation}\label{height}
+0\le v\le c_y\le\sin A<\tfrac{\sqrt3}2 .
+\end{equation}
+Since $l>1\ge p,q$, the triangle $a'cb$ has acute angles at $a'$ and $b$. We also have $0<x<l$.
+
+\emph{Angles.} At $a$, the edge $ab$ and the path to $y$ form two sectors, one through $c$ and one through $d$:
+\[
+\varphi_1=\ang{bac}+\ang{ca'y},\qquad \varphi_2=\ang{bad}+\ang{da'y},\qquad \varphi_1+\varphi_2<360\dg .
+\]
+At $b$ we have in the same way $\psi_1=\ang{abc}+\ang{cby}$ and $\psi_2=\ang{abd}+\ang{dby}$. We measure from the axis instead of $y$ and put
+\[
+\varphi=\ang{bac}+\ang{ca'b}=\varphi_1+\ang{ya'b},\qquad \psi=\ang{abc}+\ang{cba'}=\psi_1+\ang{yba'} .
+\]
+Now attach the faces $abc$ and $abd$ to $acd$, over $ac$ and $ad$. Let $b_1$ and $b_2$ be the images of $b$. They have distance $1$ from $a'$. The ray $a'b_1$ has the direction $\varphi$. We get the ray $a'b_2$ if we turn the ray $a'y$ clockwise by $\varphi_2$. In the same way $a_1,a_2$ have distance $1$ from $b$, in the directions given by $\psi$ and $\psi_2$.
+
+\begin{table}[ht]
+\footnotesize
+\begin{tabular}{@{}ll@{\quad}ll@{}}
+$a',a_1,a_2$; $b_1,b_2$ & images of $a$ and of $b$ & $\varphi,\psi$ & angles at $a$, $b$ through $c$, from $a'b$\\
+$l=|a'b|=2C$ & $C=\cos A$, $S=60\dg+A$ & $\varphi_1,\varphi_2,\psi_1,\psi_2$ & the same, from the path to $y$\\
+$y=(x,v)$ & $\rho(o,y)=\sqrt F=\frac{\sqrt3}2K$ & $\tau(u)$ & direction of $(u,v)$ seen from $a'$\\
+$r=\rho(a,y)$, $s=|by|$ & both less than $K$ & $w(u)$, $\om=w(C)$ & level angle, see \eqref{level}\\
+\end{tabular}
+\smallskip
+\caption{Notation of the main case.}\label{tab}
+\end{table}
+
+\section{How large the angles can be}\label{sec:angles}
+
+\begin{lemma}\label{angles}
+$2\varphi+\psi\le3S$ and $\varphi+2\psi\le3S$. If one of them is an equality, then $p=q=1$. In particular $\varphi,\psi<180\dg$.
+\end{lemma}
+\begin{proof}
+By symmetry we take the first one. Fix $l$ and $p$, and let $q$ grow to $1$. The triangles $abc$ and $a'bc$ continue to exist. The angles $\ang{bac}$ and $\ang{ca'b}$ lie opposite to the side of length $q$, and the two other sides are fixed. So they grow, and $\varphi$ grows. The angle sums of the two triangles give $\varphi+\psi=360\dg-\ang{acb}-\ang{a'cb}$. Here
+\[
+\frac{\partial}{\partial q}\,\frac{p^2+q^2-m^2}{2pq}=\frac{q^2+m^2-p^2}{2pq^2}>0\qquad(m=1\text{ or }m=l),
+\]
+so $\ang{acb}$ and $\ang{a'cb}$ decrease. Hence $2\varphi+\psi=\varphi+(\varphi+\psi)$ increases strictly, and it is enough to take $q=1$.
+
+Now $|bc|=|ba|=1$, so $2\ang{bac}+\ang{abc}=180\dg$. Let $u=\ang{cba'}$ and $t=\ang{ca'b}$. Then $2\varphi+\psi=180\dg+2t+u$. With $p^2=1+l^2-2l\cos u$ and $\tan t=\sin u/(l-\cos u)$ we find
+\[
+\frac{dt}{du}=\frac{l\cos u-1}{p^2},\qquad \frac{d(2t+u)}{du}=\frac{l^2-1}{p^2}>0 .
+\]
+The condition $p\le1$ says $\cos u\ge l/2=\cos A$, that is, $u\le A$. For $u=A$ we have $p=1$ and $t=A$, and $2\varphi+\psi=180\dg+3A=3S$. The last claim follows from $2\varphi<3S<360\dg$ and $2\psi<3S$.
+\end{proof}
+
+\section{Level angles}\label{sec:level}
+
+For $0<u<l$ let $Y=(u,v)$ be the point at the height of $y$, let $D=|Y|$, and let $\tau(u)\in[0\dg,90\dg)$ be its direction. The function
+\[
+f(u,w)=\bigl|Y-\tfrac12(\cos w,\sin w)\bigr|^2=D^2+\tfrac14-D\cos(w-\tau(u))
+\]
+increases while $w$ goes from $\tau(u)$ to $\tau(u)+180\dg$. Let the \emph{level angle} $w(u)$ be the solution of $f(u,w)=F$ in this interval, if there is one. With $m=F-\frac14>\frac12$ this means
+\begin{equation}\label{level}
+\cos\bigl(w(u)-\tau(u)\bigr)=D-\frac mD .
+\end{equation}
+In words: the point at distance $\frac12$ from $a'$ in the direction $w(u)$ has the distance $\sqrt F$ from $Y$. The right side of \eqref{level} increases with $u$. So the set of all $u$ for which $w(u)$ exists is an interval.
+
+\step{The angles of $T$ are at least the level angles.} Apply Lemma~\ref{tools}(b) at $a$ to $ao$ and the path to $y$, with the sector $\varphi_1\le\varphi<180\dg$. It gives $F\le f(x,\varphi)$. The least value of $f(x,\cdot)$ is $(r-\frac12)^2$, and this is less than $F$, because $r<K=\frac2{\sqrt3}\sqrt F$ and $\frac14<F\le\frac94$. So $w(x)$ exists and
+\begin{equation}\label{phi}
+\varphi\ge w(x),\qquad \varphi_1\ge w(x)-\tau(x),\qquad \varphi_2\ge w(x)-\tau(x) .
+\end{equation}
+For $\varphi_2$ use Lemma~\ref{tools}(b) if $\varphi_2\le180\dg$; otherwise the claim is trivial. At $b$ we get in the same way, with $s<K$,
+\begin{equation}\label{psi}
+\psi\ge w(l-x),\qquad \psi_1,\psi_2\ge w(l-x)-\tau(l-x) .
+\end{equation}
+
+\emph{Symmetry.} If we exchange $a$ and $b$ and reflect the figure, $x$ becomes $l-x$. All facts collected so far that we use in this and in the next section are symmetric. \textbf{So we assume $x\le C$ until the end of Section~\ref{sec:test}}, and write $x=C-e$, $l-x=C+e$ with $e\ge0$. As $w(u)$ exists for $u=x$ and for $u=l-x$, it exists for all $u$ between them. For $u\le C+e$ we have $D\le\max(r,s)<K$. For $u\le C$ we have $D^2\le C^2+v^2\le\cos^2\!A+\sin^2\!A=1$, hence $D-m/D<D-1/(2D)\le\frac12$ and
+\begin{equation}\label{sixty}
+w(u)>60\dg+\tau(u)\qquad(x\le u\le C).
+\end{equation}
+
+\begin{proposition}\label{omega}
+Let $\om:=w(C)$. Then $60\dg<\om\le S$.
+\end{proposition}
+\begin{proof}
+The first inequality is \eqref{sixty}. If $e=0$, then $\varphi,\psi\ge\om$, and $3\om\le3S$ by Lemma~\ref{angles}. Let $e>0$. We show that $h:=-dw/du$ satisfies
+\begin{equation}\label{hh}
+0<h(u_2)\le2h(u_1)\qquad\text{for }C-e\le u_1\le C\le u_2\le C+e .
+\end{equation}
+Integration then gives $w(C)-w(C+e)\le2\,(w(C-e)-w(C))$, and with \eqref{phi}, \eqref{psi} and Lemma~\ref{angles}
+\[
+3\om\le2w(C-e)+w(C+e)\le2\varphi+\psi\le3S .
+\]
+
+\emph{Two formulas for $h$.} The angle $w(u)-\tau(u)$ is never $0\dg$ or $180\dg$ on $[C-e,C+e]$. It is not $0\dg$ since $(D-\frac12)^2<F$, as above. It is largest at $u=x$, by \eqref{level}, and there it is at most $\varphi_1<180\dg$. So $w$ is differentiable. Let $O=\frac12(\cos w,\sin w)$ with $w=w(u)$, and let $j$ be the direction of the vector $OY$. Then $|OY|=\sqrt F$. Consider the triangle $a'OY$ with the sides $|a'O|=\frac12$, $|OY|=\sqrt F$, $|a'Y|=D$. Let $n$ be its angle at $O$ and $g$ its angle at $Y$. Then $j=\tau(u)-g$ and $n=180\dg-(w-j)$. If $u$ changes by $du$, the vector $dY-dO$ is orthogonal to $OY$, that is, $\cos j\,du=\frac12\sin(j-w)\,dw$. Together with $D\sin g=\frac12\sin n$ this gives
+\begin{equation}\label{h}
+h=\frac{2\cos j}{\sin n}=\frac{\cos(\tau(u)-g)}{D\sin g}=\frac{v+u\cot g}{D^2} .
+\end{equation}
+By the law of sines $\sin g\le1/(2\sqrt F)<1/\sqrt3$. The angle $g$ is acute, because it is opposite to the side $\frac12<\sqrt F$. So $g<36\dg$, $\cot g\ge\sqrt{4F-1}>\sqrt2$, and
+\begin{equation}\label{hlow}
+h>\frac{v+\sqrt2\,u}{D^2}\ge\frac1D>0 .
+\end{equation}
+
+\emph{Claim: $\cos j\ge\frac12$ for $u\le C$.} We have $-36\dg<j<90\dg$, and we need $j\le60\dg$. By \eqref{sixty} and since $w$ decreases, $60\dg<w\le w(x)\le\varphi<180\dg$. Let $\sigma=\sin w$. By \eqref{height}
+\[
+\sqrt F\sin j=v-\tfrac12\sigma\le\tfrac12(\sqrt3-\sigma),\qquad \sqrt F\cos j=u-\tfrac12\cos w .
+\]
+If $\sigma\ge\frac{\sqrt3}2$, then $\sin j\le\frac{\sqrt3}4/\sqrt F<\frac12$. If $\sigma<\frac{\sqrt3}2$, then $w>120\dg$ and $\sqrt F\cos j\ge\frac12\sqrt{1-\sigma^2}$. So $\tan j\le(\sqrt3-\sigma)/\sqrt{1-\sigma^2}\le\sqrt3$, because $3(1-\sigma^2)-(\sqrt3-\sigma)^2=2\sigma(\sqrt3-2\sigma)\ge0$.
+
+\emph{Proof of \eqref{hh}.} Let the indices $1,2$ belong to $u_1,u_2$. So $D_1\le D_2<K$ and $D_1\le1$. By the law of cosines $\cos n=(F+\frac14-D^2)/\sqrt F$.
+
+(i) Let $D_2^2\le F+\frac14$. Then $\cos n_1\ge\cos n_2\ge0$, so $\sin n_1\le\sin n_2$. By the claim $h(u_1)\ge1/\sin n_1\ge1/\sin n_2\ge\frac12h(u_2)$.
+
+(ii) Let $D_2^2>F+\frac14$. Then $0<D_2^2-F-\frac14<\frac43F-F-\frac14=\frac F3-\frac14$, and
+\[
+\cos^2n_2\le\frac{(\frac F3-\frac14)^2}F\le\frac19 ,
+\]
+since the fraction increases for $F\ge\frac34$ and equals $\frac19$ for $F=\frac94$. So $h(u_2)\le2/\sin n_2\le3/\sqrt2$. It is enough to show $h(u_1)\ge3/(2\sqrt2)=1.0606\ldots$. If $D_1\le0.94$, this follows from $h>1/D$. If $0.94<D_1\le1$, then $h(u_1)>v+\sqrt2\,u_1$. On the arc $|Y|=D_1$, $0\le v\le\frac{\sqrt3}2$, this is a concave function of the angle, so its minimum is at an end. For $v=0$ it is $\sqrt2D_1>1.3$. For $v=\frac{\sqrt3}2$ we have $u_1>0.36$, and it is more than $1.3$ too.
+\end{proof}
+
+\section{The test point}\label{sec:test}
+
+We still assume $x\le C$. Put
+\[
+k=\sqrt{K^2-v^2}>0,\qquad X=l-k,\qquad X_b=(X,v),\qquad B=(\cos\om,\sin\om).
+\]
+So $|bX_b|=K$, and $X_b$ is at the height of $y$. The point $B$ takes the place of $b_1$, with $\om$ instead of $\varphi$.
+
+\begin{proposition}\label{test}
+\textup{(a)} $v/\sqrt3<X<x$. \quad \textup{(b)} $|BX_b|\ge K$, with equality only for $\om=S$. \quad \textup{(c)} $|b_1X_b|\ge|BX_b|$ and $|b_2X_b|\ge|BX_b|$. So $X_b$ has distance at least $K$ from $b$, $b_1$ and $b_2$.
+\end{proposition}
+\begin{proof}
+Direct computation gives, for every $w$, with $C_1=\cos(w-60\dg)$ and $k_1=(2\sin w-v)/\sqrt3$,
+\begin{equation}\label{ident}
+f(C_1,w)=\sin^2w-v\sin w+v^2=\tfrac34(k_1^2+v^2),\qquad 2C_1-k_1=\cos w+\tfrac1{\sqrt3}(\sin w+v).
+\end{equation}
+
+(a) From $(l-x)^2+v^2=s^2<K^2$ we get $l-x<k$, that is, $X<x$. For $w=S$ we have $C_1=\cos A=C$. As $\tau(C)\le\om\le S<\tau(C)+180\dg$, we get $\frac34(k^2+v^2)=F=f(C,\om)\le f(C,S)$. By \eqref{ident} this means $k\le(2\sin S-v)/\sqrt3$. The right side is positive, since $\sin S>\frac{\sqrt3}2>v$. So
+\[
+X=2C-k\ge\cos S+\tfrac1{\sqrt3}(\sin S+v)=\tfrac2{\sqrt3}\sin(60\dg-A)+\tfrac v{\sqrt3}>\tfrac v{\sqrt3} .
+\]
+
+(b) We have to show $P\ge0$ for
+\[
+P:=|BX_b|^2-K^2=1+4C^2-4Ck+(2k-4C)\cos\om-2v\sin\om .
+\]
+We keep $\om$ and $v$ fixed and replace $C$ by a variable $C_*$ that runs from $C$ to $C_1=\cos(\om-60\dg)$. Here $C_1\ge C$, because $0<\om-60\dg\le A$. The number $k$ becomes $k_*>0$ with $\frac34(k_*^2+v^2)=f(C_*,\om)$. Let $J=4C_*-2\cos\om$. Then $J>2-1>0$. So $f(C_*,\om)$ increases with $C_*$, we have $k_*\ge k>0$, and $dk_*/dC_*=J/(3k_*)$. Therefore
+\[
+\frac{dP}{dC_*}=2J-4k_*-\frac{J^2}{3k_*}=-\frac{(J-3k_*)^2+3k_*^2}{3k_*}<0 .
+\]
+At the end $C_*=C_1$ we have $k_*=k_1$, because $k_1>0$ (note $\sin\om>\frac{\sqrt3}2>v$). By \eqref{ident} the test point is $(\cos\om+(\sin\om+v)/\sqrt3,\,v)$, and its squared distance from $B$ is $\frac13(\sin\om+v)^2+(\sin\om-v)^2=\frac43(\sin^2\om-v\sin\om+v^2)=k_1^2+v^2$. So $P=0$ there. Hence $P\ge0$ for $C_*=C$, with equality only if $C=C_1$, that is, $\om=S$.
+
+(c) Let $\theta$ be the direction of $X_b$ seen from $a'$. By (a), $X>0$ and $\tan\theta<\sqrt3$, so $\tau(x)\le\theta<60\dg<\om$. The points $B,b_1,b_2$ all have distance $1$ from $a'$. So we only have to show that the angles between $a'X_b$ and $a'b_1$, $a'b_2$ are at least $\om-\theta$. For $b_1$ the angle is $\varphi-\theta$, and $\om=w(C)\le w(x)\le\varphi<180\dg$. For $b_2$ put $i=\theta-\tau(x)\ge0$ and $w_0=w(x)-\tau(x)$. Turning clockwise from $X_b$ to $b_2$ we pass the angle $\varphi_2+i$. By \eqref{phi}, $w_0\le\varphi_2\le360\dg-\varphi_1\le360\dg-w_0$. So $\varphi_2+i$ lies between $w_0-i$ and $360\dg-(w_0-i)$. Here $w_0-i=w(x)-\theta\ge\om-\theta$.
+\end{proof}
+For $C_*=C_1$ the equality $P=0$ is the rotation with enlargement of Figure~\ref{fig} (right), about the point $(C_1,\sin(\om-60\dg))$.
+
+\section{The end of the proof of the inequality}\label{sec:end}
+
+Let $x\le C$. The test point lies at the height of $y$, to the left of $y$ and to the right of $a'$. We look at its position with respect to the line $a'c$.
+
+\step{$X_b$ is not on the right of the line $a'c$ or on it.} The horizontal line through $y$ meets the triangle $a'cy$ in the segment from $y$ to the side $a'c$. So $X_b$ would lie in the triangle $a'cy$. This is the union of $a'cz$, which is contained in $acd$, and $czy$, which is contained in $bcd$. If $X_b$ is a point of $bcd$, then $K=|bX_b|\le1$, a contradiction. If $X_b$ is a point of $acd$, then Lemma~\ref{tools}(a) for $b$ and Proposition~\ref{test} give
+\[
+\rho(b,X_b)\ge\min(|bX_b|,|b_1X_b|,|b_2X_b|)\ge K>\Dm ,
+\]
+a contradiction.
+
+\step{$X_b$ is not on the left of the line $a'c$.} Otherwise $X_b$ lies in the triangle with the corners $a'$, $c$ and $c_0=(0,c_y)$, because $X>0$ and $v\le c_y$. We show that this triangle is contained in the unit disc about $b_1$. Then $|b_1X_b|\le1<K$, a contradiction to Proposition~\ref{test}. We have $|b_1a'|=1$ and $|b_1c|=q\le1$. Moreover $|b_1c_0|^2=1+c_y^2-2c_y\sin\varphi$, and this is less than $1$ if $c_y<2\sin\varphi$. Now $\varphi\ge\om>60\dg$. By \eqref{psi} and \eqref{level}, $\psi$ is at least the angle with the cosine $s-m/s$. Since $s<K$, $m=\frac34K^2-\frac14$ and $1<K\le\sqrt3$,
+\[
+s-\frac ms<K-\frac mK=\frac K4+\frac1{4K}\le\frac1{\sqrt3} .
+\]
+So $\psi>54\dg$, and $2\varphi\le3S-\psi<360\dg-54\dg$ by Lemma~\ref{angles}, that is, $\varphi<153\dg$. Hence $2\sin\varphi>2\sin153\dg>0.9>\frac{\sqrt3}2>c_y$.
+
+\step{The mirror case $x\ge C$.} Sections~\ref{sec:level} and~\ref{sec:test} apply to the reflected figure. They give the test point $X_a=(k,v)$, which has distance $K$ from $a'$ and at least $K$ from $a_1$ and $a_2$. It is at the height of $y$, to the right of $y$ (because $r<K$), and to the left of $b$. If it is not beyond the line $bc$, then it lies in the triangle $bcy$, which is contained in the face $bcd$. Then Lemma~\ref{tools}(a) gives $\rho(a,X_a)\ge\min(|a'X_a|,|a_1X_a|,|a_2X_a|)\ge K>\Dm$, a contradiction. If it is beyond this line, then it is in the unit disc about $a_1$. This is shown as above, with $p$, $\psi$, $r$ in place of $q$, $\varphi$, $s$, and it is a contradiction again.
+
+So $K\le\Dm$ in all cases, and \eqref{mid} is proved. It follows that $\Rad(T)\le\Rad_o\le\frac{\sqrt3}2\Diam(T)$.\qed
+
+\section{Equality}\label{sec:equality}
+
+\begin{proposition}[J.~Rouyer \cite{R}; Lemma 5 of \cite{IRV}]\label{regular}
+For the regular tetrahedron with edge $1$, $\Diam=2/\sqrt3$ and $\Rad=1$.
+\end{proposition}
+\begin{proof}
+We have not read \cite{R}, so here is a short proof. Let $\Lambda$ be the triangular lattice with side $1$. If we roll the tetrahedron over the plane, we see that $T$ is the quotient of the plane by the group generated by the half-turns about the points of $\Lambda$. Shortest paths do not pass through vertices and can be lifted. So $\rho$ is the distance of orbits, and the orbit of $x$ is $(x+2\Lambda)\cup(-x+2\Lambda)$. Every point has a distance of at most $2/\sqrt3$ from $x+2\Lambda$, so $\Rad_x\le2/\sqrt3$, with equality for a vertex $x$, because then the two parts of the orbit are equal. This gives the diameter, and $\Rad\le1$ by \eqref{mid}. Now suppose $\Rad_x<1$ for some $x$. Then the open unit discs about $x+2\Lambda$ and those about $-x+2\Lambda$ cover the plane. The discs of the first kind are disjoint and touch each other. What they leave uncovered is a union of closed curved triangles that hang together at the points of contact. It is connected and unbounded. It would have to be covered by the discs of the second kind, which are open and disjoint, and so by a single one of them. This is impossible.
+\end{proof}
+
+So the regular tetrahedron has equality in Theorem~\ref{main}. Now let $T$ be any non-degenerate tetrahedron with $\Rad(T)=\frac{\sqrt3}2\Diam(T)$. We show that $T$ is regular. By \eqref{mid}, $\Rad_o=\frac{\sqrt3}2\Diam(T)$ for the midpoint $o$ of \emph{every} longest edge. As before let $ab$ be a longest edge with $|ab|=1$.
+
+\begin{proposition}\label{three}
+Let $\rho(o,y)=\frac{\sqrt3}2\Dm$. Then one of the following holds:
+\begin{enumerate}
+\item[(E1)] $y=c$, $|ca|=|cb|=1$ and $\Dm=1$;
+\item[(E2)] $y=d$, $|da|=|db|=1$ and $\Dm=1$;
+\item[(E3)] $|ca|=|cb|=|da|=|db|=1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In Case 1, equality holds only for $\Dm=1$ and $|oy|=\frac{\sqrt3}2$. Then $y$ is a vertex, and \eqref{case1} gives (E1) or (E2). In Case 2, equality in \eqref{case2} needs $\Dm=1$ and $|by|=1$, so $y$ is $c$ or $d$, and we are in Case~1. So let $y$ be a point of Case~3. It is not a vertex, and therefore $s<1$. We go through Sections~\ref{sec:fig} to~\ref{sec:end} again with $K=\Dm\ge1$, $F=\frac34K^2\ge\frac34$, $r\le K$ and $s<1\le K$.
+
+\emph{What remains true.} Lemma~\ref{angles} and \eqref{phi}, \eqref{psi} remain true, because $(r-\frac12)^2<F$ still holds. In \eqref{sixty}, \eqref{hlow} and Proposition~\ref{omega} some strict inequalities become $\ge$, but still $h>0$, and \eqref{hh} and $60\dg\le\om\le S$ hold. The proof of Proposition~\ref{test} remains valid, and $\theta<60\dg\le\om$. Only $X<x$ needs a remark. For $x\le C$ it is still strict because of $s<K$. In the mirror case, $X_a$ is to the right of $y$ or equal to $y$.
+
+\emph{Let $x\le C$. The place of $X_b$.} Suppose that $X_b$ is on the left of $a'c$. Then $K\le|b_1X_b|\le1$, so $K=1$, and $X_b$ is a point of the triangle $a'cc_0$ at distance $1$ from $b_1$. Only $a'$ and $c$ can be such points, because $|b_1c_0|<1$ and $|b_1c|\le1$. But $X>0$, and $X_b=c$ means $v=c_y$ and so $y=c$. Both are excluded. Suppose that $X_b$ is in $bcd$. Then $K=|bX_b|=1$ and $X_b$ is $c$ or $d$. The first is excluded as before, and $d$ is not in the triangle $a'cy$. So $X_b$ is in $acd$, but not on $cd$. It is not on $ac$, because there $|b_1X_b|\le1$ with equality only in $a'$ and $c$. It is not on $ad$, because the triangle $a'cy$ meets $ad$ only in $a'$. So $X_b$ is an inner point of the face $acd$.
+
+\emph{Three contacts.} Near $X_b$ the function $\rho(b,\cdot)$ is at least the minimum of the distances from $b$, $b_1$, $b_2$. At $X_b$ all three are at least $K=\Dm$. So we cannot move $X_b$ in such a way that all those distances grow that are equal to $K$. Hence $X_b$ lies in the convex hull of those of the points $b,b_1,b_2$ that have distance $K$ from it. One of them is $b$, and $b$ alone is not enough. If they are $b$ and $b_1$, then $X_b$ is the midpoint of $bb_1$, and $2K=|bb_1|\le|bc|+|cb_1|\le2$. So $c$ is also the midpoint, and $X_b=c$, which is excluded. In the same way $b$ and $b_2$ would give $X_b=d$. So $|b_1X_b|=|b_2X_b|=K$.
+
+\emph{Consequences.} By Proposition~\ref{test}, $|b_1X_b|=|BX_b|=K$. So $\om=S$, and the angles in part (c) agree: $\varphi=w(x)=w(C)=S$. Since $w$ decreases strictly, $x=C$. Then $\psi\ge w(l-x)=w(C)=S$ as well, and Lemma~\ref{angles} gives $p=q=1$, that is, $|ca|=|cb|=1$. Now we use $|b_2X_b|=|BX_b|$. It means $\varphi_2+i=w_0-i$ or $\varphi_2+i=360\dg-(w_0-i)$. The second gives $\varphi_1+\varphi_2\ge w_0+360\dg-w_0$, which is impossible. The first and $\varphi_2\ge w_0$ give $i=0$. So $X_b$ and $y$ have the same direction and the same height, but $X<x$. Hence $v=0$, and $y$ lies on the segment $a'b$. Then $\ang{a'yd}+\ang{dyb}=180\dg$, and we could have chosen $d$ in place of $c$. This gives $|da|=|db|=1$, and (E3) holds.
+
+\emph{Let $x\ge C$.} It is enough to show $x=C$; then the first part applies. As before we find that $X_a$ is an inner point of the face $bcd$. Indeed, if it is beyond the line $bc$, or on $bc$, then its distance from $a_1$ is at most $1$, with equality only in $b$ and $c$. If it is on $cd$, then $|a'X_a|\le1$, with equality only in $c$ and $d$. The points $b$, $c$, $d$ are excluded, and the triangle $bcy$ meets $bd$ only in $b$. The three contacts now are $a'$, $a_1$, $a_2$. Again two of them are not enough: $a'$ and $a_1$ would give $X_a=c$, and $a'$ and $a_2$ would give $X_a=d$. So $|a_1X_a|=K$, and Proposition~\ref{test} for the reflected figure gives $\om=S$ and $\psi=w(l-x)=w(C)$. Hence $x=C$.
+\end{proof}
+
+\begin{lemma}\label{E3}
+If \textup{(E3)} holds, then $\Dm>1$.
+\end{lemma}
+\begin{proof}
+Let $|cd|=2\sin A$. Since $|cd|\le1$, we have $0<A\le30\dg$. Unfold $acd$ and $bcd$ as before. Then $c,d=(C,\pm\sin A)$ with $C=\cos A$, and $\varphi=\ang{bac}+A=S$. The point $X=(\frac2{\sqrt3}\sin(60\dg-A),0)$ lies in $acd$, because $\frac2{\sqrt3}\sin(60\dg-A)=\cos A-\frac1{\sqrt3}\sin A$. Its distance from $b$ is $\cos A+\frac1{\sqrt3}\sin A=\frac2{\sqrt3}\sin(60\dg+A)>1$. It has the same distance from $b_1$, by the last computation in the proof of Proposition~\ref{test}(b) with $v=0$ and $\om=S$, and by symmetry from $b_2$. So $\Dm\ge\rho(b,X)>1$ by Lemma~\ref{tools}(a).
+\end{proof}
+
+\step{End of the proof of Theorem~\ref{main}.} Suppose first that (E3) holds. Then $\Dm>1$, and $ac$ is a longest edge too. We apply Proposition~\ref{three} to $ac$ and a farthest point from its midpoint. Since $\Dm>1$, only (E3) is possible, and for the edge $ac$ it says $|ba|=|bc|=|da|=|dc|=1$. So all six edges have length $1$.
+
+Suppose now that (E3) does not hold. By Proposition~\ref{three} the farthest points of $o$ are among $c$ and $d$. If both were farthest points, (E1) and (E2) would give (E3). So there is only one, say $c$, and $\Dm=1$, $\rho(o,c)=|oc|=\frac{\sqrt3}2$. The straight segment $oc$ is the only curve of this length in space from $o$ to $c$, so it is the only shortest path. Move $o$ along it by a small $t>0$ to the point $x_t$, and let $y_t$ be farthest from $x_t$. For $t\to0$ we have $y_t\to c$, because $c$ is the only farthest point of $o$, and the shortest paths from $o$ to $y_t$ converge to $oc$. Near $o$ the surface is flat, and these paths start with a straight piece of a fixed length. So their angle $\beta_t$ with $oc$ at $o$ tends to $0$. With $L_t=\rho(o,y_t)\le\frac{\sqrt3}2$ and Lemma~\ref{tools}(b),
+\[
+\rho(x_t,y_t)^2\le L_t^2-t\,(2L_t\cos\beta_t-t)<\tfrac34
+\]
+for small $t$. So $\Rad(T)\le\Rad_{x_t}<\frac{\sqrt3}2=\frac{\sqrt3}2\Dm$, a contradiction.\qed
+
+\section{Remarks}\label{sec:remarks}
+
+\emph{Equality in \eqref{mid} is common.} It does not make $T$ regular. For example, let $abc$ be equilateral with side $1$, and let $d$ be close enough to the centre of $abc$. Then $\rho(o,c)=|oc|=\frac{\sqrt3}2$. We show that $\Dm=1$, so that there is equality for a family with three parameters. By Lemma~4 of \cite{IRV}, a consequence of a theorem of J.~O'Rourke and C.~A.~Schevon \cite{OS}, the diameter is attained at a vertex. In the three faces at a vertex all distances from it are at most $1$. So let $y\in bcd$. The sector at $b$ between $ba$ and $by$ through $d$ is at most $t_b:=\ang{abd}+\ang{dbc}$, which is close to $60\dg$. So Lemma~\ref{tools}(b) at $b$ gives $\rho(a,y)\le1$ if $|by|\le2\cos t_b$, a number close to $1$. The same holds with $c$. For $d$ close to the centre each $y\in bcd$ satisfies one of the two conditions, because the smaller one of $|by|$ and $|cy|$ is at most a number close to $\frac1{\sqrt3}$. So $\Rad_a=1$, and likewise for $b$ and $c$. Finally, each $y\in abc$ has distance at most $\frac12$ from the midpoint of some edge of $abc$. The path from $d$ to this midpoint and then straight to $y$ has at most a length close to $\frac1{2\sqrt3}+\frac12<1$.
+
+\emph{An open point.} We have no list of all tetrahedra with equality in \eqref{mid} for some $y$. Proposition~\ref{three} gives necessary conditions. In computations (E3) is also sufficient.
+
+\section{Programs, searches and status}\label{sec:status}
+
+\emph{Programs.} The proof does not use a computer. The script \file{check/run.sh} takes less than a minute. It checks the identities and the numerical constants of the proof exactly. With floating-point numbers it tests \eqref{mid} on $1400$ random tetrahedra and 13 inequalities from Sections~\ref{sec:angles} to~\ref{sec:end} on $30\,000$ figures. The distance function is compared with a second formula for tetrahedra with equal opposite edges and with shortest paths in a graph. On real tetrahedra $K>\Dm$ never occurs. So the program takes about $6000$ positions with $r,s\le K$ and $K\ge1$, and tests that the test point lies on the surface at distance at least $K$ from $a$ or $b$. Planted errors have to be noticed.
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, zbMATH, OpenCitations and public lists of recent proofs made with AI, and we made one extended web search. We found no solution of the problem in these places. The review of the journal version in zbMATH states the same question. OpenCitations lists two works that cite \cite{IRV}, both by J.~O'Rourke and C.~V\^\i lcu: \cite{OV1} and the book \cite{OV2}. We searched the text of \cite{OV1} for diameters, radii and tetrahedra: it cites \cite{IRV} for another fact and does not treat the question. We have not read the book. GitHub, Crossref and Google Scholar were not searched. We read \cite{IRV} only in the arXiv version.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proof and wrote the text and the programs. A second AI session refereed the notes: it proved every step again, tested it with its own programs, and found no gap. Its corrections of the wording are included. A third session wrote this paper and proved every statement again. It added the short proof of Proposition~\ref{regular} and the first remark in Section~\ref{sec:remarks}, and it shortened the mirror case in the proof of Proposition~\ref{three}. A fourth session refereed the present text on 24 December 2026, these parts first. It proved every step by hand again, ran the programs, planted ten more errors, and found no wrong statement. One of the errors was not noticed. A test for it and a few short missing steps are added. No human expert has checked the paper. There is no formal proof.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Al} A. D. Alexandrov, \emph{Selected Works II: Intrinsic Geometry of Convex Surfaces}, Chapman \& Hall/CRC, 2006 (Russian original 1948). Cited from memory; the place of the theorem was not looked up.
+\bibitem{IRV} J. Itoh, J. Rouyer, C. V\^\i lcu, \emph{Some inequalities for tetrahedra}, Beitr. Algebra Geom. \textbf{62} (2021), 705--715, \href{https://doi.org/10.1007/s13366-020-00549-w}{doi:10.1007/s13366-020-00549-w}. Quotations and numbers follow \href{https://arxiv.org/abs/1906.11965v1}{arXiv:1906.11965v1}.
+\bibitem{OS} J. O'Rourke, C. A. Schevon, \emph{Computing the geodesic diameter of a 3-polytope}, Proc. 5th ACM Symp. Comput. Geom. (1989), 370--379. Quoted from \cite{IRV}.
+\bibitem{OV1} J. O'Rourke, C. V\^\i lcu, \emph{Reshaping Convex Polyhedra}, \href{https://arxiv.org/abs/2107.03153}{arXiv:2107.03153}.
+\bibitem{OV2} J. O'Rourke, C. V\^\i lcu, \emph{Reshaping Convex Polyhedra}, Springer, 2024, \href{https://doi.org/10.1007/978-3-031-47511-5}{doi:10.1007/978-3-031-47511-5}. Not read.
+\bibitem{R} J. Rouyer, \emph{Antipodes sur un t\'etra\`edre r\'egulier}, J. Geom. \textbf{77} (2003), 152--170. Not read.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=3.5cm,y=3.5cm,line join=round,font=\small]
+\definecolor{hot}{HTML}{C23B22}\definecolor{cool}{HTML}{1F5F8B}
+\draw[draw=none,fill=black!7] (0.0000,0.0000) -- (0.8795,0.4571) -- (0.8392,-0.3851) -- cycle;
+\draw[draw=none,fill=black!14] (1.7359,-0.0000) -- (0.8795,0.4571) -- (0.8392,-0.3851) -- cycle;
+\draw[black!55,dashed] (0.0000,0.0000) -- (0.8795,0.4571) -- (0.0729,0.9973) -- cycle;
+\draw[black!55,dashed] (0.0000,0.0000) -- (0.8392,-0.3851) -- (0.0787,-0.9969) -- cycle;
+\draw[black!80] (0.0000,0.0000) -- (0.8795,0.4571) -- (1.7359,-0.0000) -- (0.8392,-0.3851) -- cycle;
+\draw[black!80] (0.8795,0.4571) -- (0.8392,-0.3851);
+\draw[black!40,dotted] (0.0000,0.0000) -- (1.7359,-0.0000);
+\draw[hot,very thick] (0.0000,0.0000) -- (0.9530,0.1587);
+\draw[cool,thick] (0.9530,0.1587) -- (1.7359,-0.0000);
+\draw[hot,->] (0.3000,0.0000) arc[start angle=0.000,end angle=85.817,radius=0.3];\node[hot,font=\footnotesize] at (0.1655,0.3084) {$\varphi$};
+\draw[black!70,->] (0.2170,0.0361) arc[start angle=9.455,end angle=-85.484,radius=0.22];\node[black!70,font=\footnotesize] at (0.2403,-0.1878) {$\varphi_2$};
+\fill[black] (0.0000,0.0000) circle[radius=1.4pt] node[left,black] {$a'$};
+\fill[black] (1.7359,-0.0000) circle[radius=1.4pt] node[right,black] {$b$};
+\fill[black] (0.8795,0.4571) circle[radius=1.4pt] node[above right,black] {$c$};
+\fill[black] (0.8392,-0.3851) circle[radius=1.4pt] node[below right,black] {$d$};
+\fill[black] (0.0729,0.9973) circle[radius=1.4pt] node[left,black] {$b_1$};
+\fill[black] (0.0787,-0.9969) circle[radius=1.4pt] node[left,black] {$b_2$};
+\fill[black] (0.8645,0.1440) circle[radius=1.4pt] node[below right=-1pt and 0pt,black] {$z$};
+\fill[hot] (0.9530,0.1587) circle[radius=1.4pt] node[above right=-1pt and -1pt,hot] {$y$};
+\node[black!60,font=\footnotesize] at (0.3175,0.4848) {$abc$};
+\node[black!60,font=\footnotesize] at (0.3060,-0.4607) {$abd$};
+\node[black!60,font=\footnotesize] at (0.7473,-0.1536) {$acd$};
+\node[black!60,font=\footnotesize] at (1.1302,-0.1777) {$bcd$};
+\node[cool] at (1.3445,0.1244) {$s$};
+\node[hot] at (0.5909,0.1484) {$r$};
+\end{tikzpicture}
