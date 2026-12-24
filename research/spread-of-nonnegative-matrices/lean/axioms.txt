@@ -1,0 +1,7 @@
+'Spread.radius_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.lower_bound_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.k_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.k_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.k_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.k_five' depends on axioms: [propext, Classical.choice, Quot.sound]

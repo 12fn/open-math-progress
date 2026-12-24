@@ -1,0 +1,6 @@
+'DelayedRational.odd_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedRational.two_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedRational.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedRational.multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedRational.root_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedRational.six' depends on axioms: [propext, Classical.choice, Quot.sound]

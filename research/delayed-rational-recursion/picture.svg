@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Even delays: the equilibrium is stable only for small delays or small p</title>
+<desc id="d">Left: two solutions for p = 0.96 after 3000 steps. With delay m = 6 the solution stays at the
+equilibrium 1.6. With delay m = 8 it oscillates between 1.14 and 2.80. Right: for the even delays 2 to 20
+the interval 3/4 to 1 for p is split into a stable and an unstable part. For m = 2 and 4 all of it is stable.
+For m = 6 it is unstable only above 0.996, for m = 8 above 0.898, for m = 20 above 0.779.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.grid{stroke:#dcdcdc}
+.main{stroke:#257de0}.mainf{fill:#257de0}.up{stroke:#c2570c}.upf{fill:#c2570c}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#9c9c9c}
+.grid{stroke:#383838}.main{stroke:#4a9bf0}.mainf{fill:#4a9bf0}.up{stroke:#ea7a2f}.upf{fill:#ea7a2f}}
+</style>
+<rect class="bg" width="860" height="480"/>
+<text class="ink" x="50" y="28" font-size="16" font-weight="600">With an even delay the equilibrium can lose its stability, from m = 6 on</text>
+<text class="sub" x="50" y="49">The recursion x(n+1) = 1 + p x(n−m) / x(n)² for p between 3/4 and 1.</text>
+<text class="ink" x="50" y="92" font-weight="600">Two solutions for p = 0.96</text>
+<path class="grid" d="M50 420.0h350"/>
+<text class="sub" x="43" y="425.0" text-anchor="end">1.0</text>
+<path class="grid" d="M50 340.0h350"/>
+<text class="sub" x="43" y="345.0" text-anchor="end">1.5</text>
+<path class="grid" d="M50 260.0h350"/>
+<text class="sub" x="43" y="265.0" text-anchor="end">2.0</text>
+<path class="grid" d="M50 180.0h350"/>
+<text class="sub" x="43" y="185.0" text-anchor="end">2.5</text>
+<path class="grid" d="M50 100.0h350"/>
+<text class="sub" x="43" y="105.0" text-anchor="end">3.0</text>
+<text class="sub" x="50.0" y="441" text-anchor="middle">3000</text>
+<text class="sub" x="166.7" y="441" text-anchor="middle">3020</text>
+<text class="sub" x="283.3" y="441" text-anchor="middle">3040</text>
+<text class="sub" x="400.0" y="441" text-anchor="middle">3060</text>
+<text class="sub" x="225.0" y="464" text-anchor="middle">step n</text>
+<path class="up" fill="none" stroke-width="1.5" stroke-linejoin="round" d="M50.0 138.8L55.8 394.9L61.7 195.2L67.5 379.7L73.3 270.6L79.2 333.4L85.0 339.2L90.8 236.7L96.7 381.6L102.5 144.6L108.3 396.0L114.2 140.7L120.0 394.5L125.8 199.1L131.7 378.2L137.5 274.6L143.3 329.5L149.2 342.3L155.0 230.6L160.8 382.9L166.7 141.9L172.5 396.2L178.3 142.8L184.2 394.1L190.0 202.9L195.8 376.7L201.7 278.6L207.5 325.5L213.3 345.3L219.2 224.6L225.0 384.2L230.8 139.6L236.7 396.4L242.5 145.0L248.3 393.6L254.2 206.8L260.0 375.1L265.8 282.6L271.7 321.2L277.5 348.1L283.3 218.7L289.2 385.5L295.0 137.5L300.8 396.6L306.7 147.4L312.5 393.1L318.3 210.8L324.2 373.3L330.0 286.6L335.8 316.9L341.7 351.0L347.5 212.7L353.3 386.6L359.2 135.8L365.0 396.7L370.8 149.9L376.7 392.5L382.5 214.8L388.3 371.5L394.2 290.5L400.0 312.3"/>
+<path class="main" fill="none" stroke-width="2.5" stroke-linejoin="round" d="M50.0 324.0L55.8 324.0L61.7 324.0L67.5 324.0L73.3 324.0L79.2 324.0L85.0 324.0L90.8 324.0L96.7 324.0L102.5 324.0L108.3 324.0L114.2 324.0L120.0 324.0L125.8 324.0L131.7 324.0L137.5 324.0L143.3 324.0L149.2 324.0L155.0 324.0L160.8 324.0L166.7 324.0L172.5 324.0L178.3 324.0L184.2 324.0L190.0 324.0L195.8 324.0L201.7 324.0L207.5 324.0L213.3 324.0L219.2 324.0L225.0 324.0L230.8 324.0L236.7 324.0L242.5 324.0L248.3 324.0L254.2 324.0L260.0 324.0L265.8 324.0L271.7 324.0L277.5 324.0L283.3 324.0L289.2 324.0L295.0 324.0L300.8 324.0L306.7 324.0L312.5 324.0L318.3 324.0L324.2 324.0L330.0 324.0L335.8 324.0L341.7 324.0L347.5 324.0L353.3 324.0L359.2 324.0L365.0 324.0L370.8 324.0L376.7 324.0L382.5 324.0L388.3 324.0L394.2 324.0L400.0 324.0"/>
+<text class="upf" x="225.0" y="119.2" text-anchor="middle">delay m = 8: oscillates</text>
+<text class="mainf" x="225.0" y="413.6" text-anchor="middle">delay m = 6: stays at 1.6</text>
+<text class="ink" x="490" y="92" font-weight="600">Even delays: where is the equilibrium stable?</text>
+<rect class="mainf" x="490" y="106" width="12" height="12"/><text class="ink" x="508" y="117">stable</text>
+<rect class="upf" x="570" y="106" width="12" height="12"/><text class="ink" x="588" y="117">unstable</text>
+<path class="grid" d="M490 420.0h350"/>
+<text class="sub" x="483" y="425.0" text-anchor="end">0.75</text>
+<path class="grid" d="M490 364.0h350"/>
+<text class="sub" x="483" y="369.0" text-anchor="end">0.80</text>
+<path class="grid" d="M490 308.0h350"/>
+<text class="sub" x="483" y="313.0" text-anchor="end">0.85</text>
+<path class="grid" d="M490 252.0h350"/>
+<text class="sub" x="483" y="257.0" text-anchor="end">0.90</text>
+<path class="grid" d="M490 196.0h350"/>
+<text class="sub" x="483" y="201.0" text-anchor="end">0.95</text>
+<path class="grid" d="M490 140.0h350"/>
+<text class="sub" x="483" y="145.0" text-anchor="end">1.00</text>
+<rect class="mainf" x="495.0" y="140.0" width="27" height="280.0"/>
+<text class="sub" x="508.5" y="441" text-anchor="middle">2</text>
+<rect class="mainf" x="529.5" y="140.0" width="27" height="280.0"/>
+<text class="sub" x="543.0" y="441" text-anchor="middle">4</text>
+<rect class="mainf" x="564.0" y="144.5" width="27" height="275.5"/>
+<rect class="upf" x="564.0" y="140.0" width="27" height="3.5"/>
+<text class="sub" x="577.5" y="441" text-anchor="middle">6</text>
+<rect class="mainf" x="598.5" y="254.0" width="27" height="166.0"/>
+<rect class="upf" x="598.5" y="140.0" width="27" height="112.0"/>
+<text class="sub" x="612.0" y="441" text-anchor="middle">8</text>
+<rect class="mainf" x="633.0" y="307.7" width="27" height="112.3"/>
+<rect class="upf" x="633.0" y="140.0" width="27" height="165.7"/>
+<text class="sub" x="646.5" y="441" text-anchor="middle">10</text>
+<rect class="mainf" x="667.5" y="338.5" width="27" height="81.5"/>
+<rect class="upf" x="667.5" y="140.0" width="27" height="196.5"/>
+<text class="sub" x="681.0" y="441" text-anchor="middle">12</text>
+<rect class="mainf" x="702.0" y="358.0" width="27" height="62.0"/>
+<rect class="upf" x="702.0" y="140.0" width="27" height="216.0"/>
+<text class="sub" x="715.5" y="441" text-anchor="middle">14</text>
+<rect class="mainf" x="736.5" y="371.1" width="27" height="48.9"/>
+<rect class="upf" x="736.5" y="140.0" width="27" height="229.1"/>
+<text class="sub" x="750.0" y="441" text-anchor="middle">16</text>
+<rect class="mainf" x="771.0" y="380.4" width="27" height="39.6"/>
+<rect class="upf" x="771.0" y="140.0" width="27" height="238.4"/>
+<text class="sub" x="784.5" y="441" text-anchor="middle">18</text>
+<rect class="mainf" x="805.5" y="387.3" width="27" height="32.7"/>
+<rect class="upf" x="805.5" y="140.0" width="27" height="245.3"/>
+<text class="sub" x="819.0" y="441" text-anchor="middle">20</text>
+<text class="sub" x="665" y="464" text-anchor="middle">even delay m</text>
+<text class="sub" x="446" y="285" text-anchor="middle" transform="rotate(-90 446 285)">p</text>
+</svg>
