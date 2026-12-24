@@ -12,7 +12,7 @@
 
 3. **The bad $`n`$ for a fixed $`\alpha`$ form an interval, up to effects at the edges.**
 
-   Evidence: for $`\alpha=0.002`$ and $`0.001`$ only the first and the last failing $`n`$ are certified. Gaps inside were not looked for. Gaps near both ends are likely, because the walk is discrete.
+   Evidence: for $`\alpha=0.002`$ and $`0.001`$ only the first and the last failing $`n`$ are certified. Both are below the range of the source's table. Gaps near the ends are to be expected, because the walk is discrete, and there is one: at $`\alpha=0.002`$ formula (7) fails for $`n=2352`$ and $`2354`$ and holds for $`n=2356`$ (`gap2356.py`). Gaps elsewhere were not looked for.
 
 4. **The limit in Theorem 3 is reached slowly.** The theorem proves $`\ln N(\alpha)/z_\alpha\to4`$, where $`N(\alpha)`$ is the last failing $`n`$. Computed: $`\ln(80743)/2.878=3.93`$ at $`\alpha=0.002`$ and $`\ln(210576)/3.090=3.97`$ at $`\alpha=0.001`$. That these are already near 4 may be partly accident. The correction terms are not worked out.
 

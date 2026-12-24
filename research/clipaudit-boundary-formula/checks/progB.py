@@ -2,7 +2,8 @@
 sum over first-passage points of (fair probability) * g, g(t,s)=2^t C(n-t,A-a)/C(n,A) (ratio of path probabilities).
 Ordinary round-to-nearest doubles with an a-priori error bound: additions of nonnegative numbers and halving give a factor
 (1+u) per step, g costs at most 8 roundings per step, so the relative error is below 12 n u (+ abs. underflow, < 1e-290).
-Low states below -7.5 sqrt t are dropped and their mass counted as risk (upper) or ignored (lower)."""
+Low states below -fl sqrt t (default fl=7.5) are dropped and their fair probability is counted as risk without the factor g (upper) or ignored (lower).
+This is an upper bound because g(t,s)<=1 for such s: conditions (2) and (3) of proof.md hold there, so g does not decrease with n, and its limit is 1."""
 import sys, math
 import numpy as np
 if not __debug__: sys.exit("run without -O")

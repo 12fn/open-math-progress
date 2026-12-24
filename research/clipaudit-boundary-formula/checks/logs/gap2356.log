@@ -1,0 +1,4 @@
+n=2352 alpha=1/500: 3.596939815 <= F <= 3.596939817, threshold 3596940/10^6 is above F, exact risk / alpha = 1.0001633: formula (7) fails
+n=2354 alpha=1/500: 3.597003563 <= F <= 3.597003565, threshold 3597004/10^6 is above F, exact risk / alpha = 1.0005276: formula (7) fails
+n=2356 alpha=1/500: 3.597067258 <= F <= 3.597067260, threshold 3597067/10^6 is at most F, exact risk / alpha = 0.9956857: formula (7) holds
+ALL OK

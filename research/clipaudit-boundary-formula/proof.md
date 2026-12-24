@@ -64,6 +64,8 @@ For fixed $`(t,s)`$, $`g_n\to1`$ as $`n\to\infty`$, so $`g_n\le1`$, which is the
 
 So the walk without replacement lies directly below the fair walk, without a factor 2.
 
+The growth with $`n`$ is implicit in Rivest's paper, which advises to "round n up" when $`n`$ is not in its table (sections 3 and 4). We have not found it stated as a result or proved.
+
 ## 3. Odd n with last sum +1
 
 **Theorem B.** For $`b>\sqrt2`$ the function $`R_n(b)`$ is nondecreasing in odd $`n`$ and at most the risk of the fair walk up to time $`n`$.
@@ -137,6 +139,8 @@ Repeat down to the end of the range. So $`F`$ is needed at $`n_1`$ only and the 
 
 **Second program.** `check_cert.py` proves every line again with `progB.py`, which uses (1), the fair walk times $`g`$, in round-to-nearest arithmetic with an a-priori error bound, and `erfc` of mpmath for $`F`$. It also compares the two risks.
 
+Every 256 steps `progB.py` drops the states below about $`-7.5\sqrt t`$ ($`-14.5\sqrt t`$ in most checks for $`G`$ and for the failures). For upper bounds it adds their probability under the fair walk, without the weight $`g`$; for lower bounds it ignores them. The upper bound is correct because $`g_n(t,s)\le1`$ in these states. Condition (2) depends on $`s^2`$ only, and (3) holds as well, since $`s<0`$ and $`s^2\ge t`$ give $`(s-1)^2>t+1`$. So $`g_n(t,s)`$ does not decrease with $`n`$ once the prefix is possible, its limit is 1, and it is 0 for an impossible prefix. Given such a state, the walk without replacement reaches the curve later with probability at most 1, so the lost risk is at most the fair probability of the state.
+
 ## 6. Beyond 10^6
 
 Here $`b=F(n,\alpha)\ge F(10^6,1/2)>2`$, so for both parities $`R_n(b)`$ is at most the probability that the fair walk reaches $`b\sqrt t`$ for some $`t\le n`$. Let $`T_0=4194304`$. `freeA.cpp` gives upper bounds $`P_0(b)`$ for this probability, for several $`n`$ from $`10^6`$ to $`T_0`$, with upward rounding, on a grid of $`b`$. The value at the grid point below $`b`$ is an upper bound.
@@ -146,6 +150,8 @@ Here $`b=F(n,\alpha)\ge F(10^6,1/2)>2`$, so for both parities $`R_n(b)`$ is at m
 ```math
 \min\Bigl(X,\ X\,\Phi\bigl(b\tanh(L/4)\bigr)+\frac{1.12}{\sqrt T}\Bigr).
 ```
+
+The first bound is known. It is the bound for one epoch in the proof of Theorem 1 of Howard, Ramdas, McAuliffe and Sekhon ([arXiv:1810.08240](https://arxiv.org/abs/1810.08240)): their constant $`k_1=(\eta^{1/4}+\eta^{-1/4})/\sqrt2`$ has $`k_1^2=2\cosh^2(L/4)`$. Adding such bounds over blocks of geometric length is the standard method called peeling. We include the short proof. The second bound refines the first by using that the curve was not reached before.
 
 *Proof.* $`b\sqrt t`$ is concave, so on $`[T,\eta T]`$ it lies above its chord $`\ell(t)=x+\kappa t`$, where $`\kappa=b/(\sqrt T(1+\sqrt\eta))`$ and $`x=b\sqrt T\sqrt\eta/(1+\sqrt\eta)`$. Since $`\cosh u\le e^{u^2/2}`$, $`\exp(2\kappa S_t-2\kappa^2t)`$ is a supermartingale that starts from 1, and it is at least $`e^{2\kappa x}`$ when $`S_t\ge\ell(t)`$. By Ville's inequality the probability is at most $`e^{-2\kappa x}`$, and $`2\kappa x=2b^2\sqrt\eta/(1+\sqrt\eta)^2=(b^2/2)/\cosh^2(L/4)`$. This is $`X`$.
 
@@ -189,7 +195,7 @@ The paper makes no claim here: every failure below, for $`n\ge4`$, has $`\alpha<
 
 *Proof.* Let $`x=\ln n\ge10.3`$, $`k=\lceil x^2\rceil<x^2+1`$, and let $`P=\prod_{i<k}(A-i)/(n-i)`$, $`A\ge n/2`$, be the probability that the first $`k`$ ballots are all $`+`$. On this event $`S_k/\sqrt k=\sqrt k`$. So for $`\alpha<P`$ every $`b<\sqrt k`$ has $`R_n^{>}(b)\ge P>\alpha`$, that is $`\beta(n,\alpha)\ge\sqrt k\ge x`$.
 
-As $`(A-i)/(n-i)\ge\frac12(1-i/(n-i))`$ and $`-\ln(1-y)\le y/(1-y)`$, we have $`\ln(1/P)\le k\ln2+\delta`$ with $`\delta=\sum_{i<k}i/(n-2i)\le k^2/(2(n-2k))`$. At $`n=30000`$ this is at most 0.194, and it decreases with $`n`$.
+As $`(A-i)/(n-i)\ge\frac12(1-i/(n-i))`$ and $`-\ln(1-y)\le y/(1-y)`$, we have $`\ln(1/P)\le k\ln2+\delta`$ with $`\delta=\sum_{i<k}i/(n-2i)\le k^2/(2(n-2k))`$. As $`k<x^2+1`$, this is at most $`h(x)=\frac{(x^2+1)^2}{2(e^x-2(x^2+1))}`$. At $`n=30000`$ this is less than 0.194, and it decreases for $`x\ge10.3`$, because $`(\ln h)'=\frac{4x}{x^2+1}-\frac{e^x-4x}{e^x-2x^2-2}<\frac4x-1<0`$.
 
 From $`Q(z)\le e^{-z^2/2}/2`$ we get $`z_P\le\sqrt{2\ln(1/(2P))}\le\sqrt{2(k-1)\ln2+2\delta}\le1.17742x+0.85\,\delta/x`$. So
 
@@ -220,7 +226,7 @@ This $`\alpha`$ is about $`2^{-(\ln n)^2}`$. For fixed $`n`$ and $`\alpha\to0`$ 
 R_n(b)\le0.0004+\bigl(b\ln(n/T_0)/4+1\bigr)e^{1/2-b^2/2},
 ```
 
-which is at most $`0.0004+0.0005`$ and $`0.0004+0.0003`$ (`closed45.py`). The second program is `check_ranges.py`. We do not claim that every $`n`$ between the first and the last fails.
+which is at most $`0.0004+0.0005`$ and $`0.0004+0.0003`$ (`closed45.py`). The second program is `check_ranges.py`. Not every $`n`$ between the first and the last fails: at $`\alpha=0.002`$, (7) fails for $`n=2352`$ and $`2354`$ and holds for $`n=2356`$, by exact counts of paths (`gap2356.py`).
 
 ## 7a. Small n, all alpha (computed)
 
