@@ -1,0 +1,34 @@
+1. the recursion agrees with the game, played for all rankings, for all 126 words with 1 to 6 letters
+   LRLR: Luis 20/3, Rita 45/8, partition [1, 0]
+   LRRL: Luis 6, Rita 25/4, partition [1, 1]
+   RLLR: Luis 25/4, Rita 6, partition [2, 0]
+2. the partitions of page 18, the signs in Table 1 and two values of page 29 agree
+3. boxes up to 5 x 5: Conjecture 10 is true, and all dominance relations come from the moves
+4. 72 items: rows [3, 0] against [2, 1], change for Luis -95/264, for Rita -949/2640, for the advantage -1/2640
+4. 76 items: rows [2, 0] against [1, 1], change for Luis -205/1188, for Rita -7/41, for the advantage -89/48708
+   both formulas of PROOF.md are right for n up to 48
+5. all moves in all boxes up to 36 x 36: Conjecture 10 holds up to 70 items, and at 72 items the only
+   type of move that fails is k = 1 with the end RRRRRR (up to exchange of the players)
+6. items, smallest |L_adv| in the Boolean set, smaller total there, best smaller total in the set, and of all
+    2  0.5000000     1.500000     1.500000     1.500000  true
+    4  0.2500000     6.000000     6.000000     6.000000  true
+    6  0.0750000    13.125000    13.125000    13.125000  true
+    8  0.2750000    22.725000    22.725000    22.725000  true
+   10  0.0500000    35.200000    35.200000    35.200000  true
+   12  0.0050392    50.268398    50.268398    50.268398  true
+   14  0.0297619    67.928571    67.928571    67.928571  true
+   16  0.0186480    88.312500    88.312500    88.312500  true
+   18  0.0047939   111.322307   111.326096   111.326096  FALSE
+   20  0.0018883   137.032721   137.032721   137.032721  true
+   22  0.0034204   165.360938   165.391670   165.391670  FALSE
+   24  0.0006926   196.407688   196.414325   196.414325  FALSE
+   26  0.0004625   230.069665   230.101089   230.104207  FALSE
+   28  0.0004201   266.446161   266.460962   266.465522  FALSE
+   30  0.0009353   305.433984   305.494124   305.494124  FALSE
+   32  0.0000329   347.121573   347.188773   347.188773  FALSE
+   34  0.0000172   391.505258   391.535501   391.535501  FALSE
+   36  0.0000029   438.484684   438.558667   438.558667  FALSE
+   true for 2, 4, 6, 8, 10, 12, 14, 16, 20 items, false for 18, 22, 24, 26, 28, 30, 32, 34, 36 items
+   the min-max optimal policies are outside the Boolean set for 26 and 28 items
+7. Theorem 11 of the paper agrees for all words of the Boolean set up to 16 items
+ALL TESTS PASS
