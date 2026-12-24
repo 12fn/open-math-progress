@@ -103,7 +103,7 @@ With two arms there is no third arm, and statement 3 is not needed. With three o
 * **Chen, Lin and Zhang** ([J. Appl. Probab. 61 (2024), 121–136](https://doi.org/10.1017/jpr.2023.24), [arXiv:2206.00821](https://arxiv.org/abs/2206.00821)): everything for two arms, for general pay-off laws and utilities. The condition (C) is theirs, and they showed that it is necessary.
 * **Feldman** (1962) and **Rodman** (1978): the expected number of wins.
 * **Banks and Sundaram** (1992): independent arms, expected discounted reward, no end.
-* **New here, as far as we searched:** three or more arms with $`2\le k\le n-1`$, and the general statement for three or more arms.
+* **We found no earlier proof for:** three or more arms with $`2\le k\le n-1`$, and the general statement for three or more arms.
 
 We found no earlier proof for three or more arms beyond the cases above. We could not read Rodman's paper in full, so we make no claim of novelty for the expected number of wins with several good arms. The references, what we read of each, and what we did not search are in [PRIOR_WORK.md](PRIOR_WORK.md).
 
