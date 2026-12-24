@@ -1,0 +1,2 @@
+part 1: 40000 functions; number of sign changes of G: {0: 0, 1: 83806, 2: 7906, 3: 9148}
+part 2: 200 linear programmes for each balance; patterns: {'births=n(0) 01': 176, 'births=n(0) 0101': 24, 'paper balance 01': 176, 'paper balance 0101': 24} ; solved again on a finer grid: 0 ; no solution: 0

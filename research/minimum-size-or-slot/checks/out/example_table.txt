@@ -1,0 +1,4 @@
+best rule       : leave below 0.4192, fish to 0.5265, leave to 0.7153, fish above; food level 0.84982; yield 0.5837197
+best single size: fish above 0.5944; food level 0.85688; yield 0.5197732
+gain of the best rule over the best single size: 12.30 percent
+one size at any constant rate up to 5: rate 1.746 above 0.3956; food level 0.85387; yield 0.5528804; gain of the best rule 5.58 percent

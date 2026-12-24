@@ -1,0 +1,5 @@
+k=.5 phi=10 m=.7 r=150 h=.05: Theorem 5 holds for every f in [0.81585, f1]; cells 772; least margin 1.66e-06
+no stock at f=0.8178 A=6
+A=6: LP pattern 0101 at every food level tried (after refinement where printed); best so far (np.float64(0.12415802452855088), np.float64(0.899406510706778), 6.0, '0101', (np.float64(0.449), np.float64(0.471), np.float64(0.849)))
+A=9 f=0.8178: coarse grid says 01, 8x finer grid 0101 at sizes [0.4886 0.489  0.8078], yield per food 0.00467904 -> 0.00467918
+A=9: LP pattern 0101 at every food level tried (after refinement where printed); best so far (np.float64(0.1281740028142954), np.float64(0.899406510706778), 9.0, '0101', (np.float64(0.446), np.float64(0.47), np.float64(0.888)))

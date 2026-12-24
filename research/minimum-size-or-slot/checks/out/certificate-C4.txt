@@ -1,0 +1,4 @@
+float optimum f=0.58196734 Y=0.638824692 pat=0101; range f0=0.544650 f1=0.649654
+best yield at f=0.565000 in [0.633305714,0.633306828] pattern 010 proved
+best yield at f=0.570000 in [0.630972976,0.630976811] pattern 0101 proved
+best yield at f=0.581600 in [0.638811674,0.638811681] pattern 0101 proved

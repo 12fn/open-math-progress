@@ -1,0 +1,6 @@
+m=0.54465 f=0.565000 LP Y=0.6333031 pattern 0101 sizes [0.4834, 0.5236, 0.565] ; other program 0.633306 ; relative differences for n=1500,3000,6000: ['-3.0e-05', '-9.8e-07', '-4.5e-06']
+m=0.54465 f=0.570000 LP Y=0.6309763 pattern 0101 sizes [0.4896, 0.5197, 0.57] ; other program 0.630975 ; relative differences for n=1500,3000,6000: ['-3.7e-05', '6.0e-06', '2.0e-06']
+m=0.54465 f=0.581600 LP Y=0.6388115 pattern 0101 sizes [0.5039, 0.5083, 0.5715] ; other program 0.638812 ; relative differences for n=1500,3000,6000: ['-3.8e-06', '-3.4e-06', '-8.2e-07']
+m=0.2 f=0.945796 LP Y=0.08863486 pattern 01 sizes [0.1059] ; other program 0.0886348 ; relative differences for n=1500,3000,6000: ['-3.6e-06', '1.3e-07', '6.8e-07']
+m=0.38 f=0.980750 LP Y=0.05005362 pattern 0101 sizes [0.3115, 0.3521, 0.3936] ; other program 0.0500536 ; relative differences for n=1500,3000,6000: ['-2.7e-06', '-1.8e-07', '3.8e-07']
+m=0.48 f=0.992310 LP Y=0.005481689 pattern 01 sizes [0.6436] ; other program 0.00548169 ; relative differences for n=1500,3000,6000: ['-4.3e-05', '-8.3e-06', '-2.1e-07']

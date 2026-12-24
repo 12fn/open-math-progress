@@ -1,0 +1,3 @@
+main example LP: Y=0.583720 pattern 0101 switches [0.4179 0.5255 0.7149]
+best single there: q=0.61486 (LP 0.69179), Theorem 2 margin 0.001689 >0
+random cases 50 : Theorem 2 says single 32 , not single 16 , skipped near boundary 2 ; LP patterns {'01': 32, '0101': 18}

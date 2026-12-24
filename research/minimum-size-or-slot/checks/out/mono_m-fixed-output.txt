@@ -1,0 +1,2 @@
+:9345 S:57 Sx:18895 x:1703 
+cases where the single size fails and holds again: 0 ; cases with nothing to compare: 9345

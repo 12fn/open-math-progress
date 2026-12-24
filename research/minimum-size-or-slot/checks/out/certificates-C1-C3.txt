@@ -1,0 +1,13 @@
+float optimum f=0.84982228 Y=0.583719708 pat=0101; range f0=0.641736 f1=0.952381
+Y at optimum in [0.583719486,0.583719718] pattern 0101
+crude bound covers f>=0.941586
+cells 2406, of which 2113 excluded by weak duality ; f that can be optimal lies in [0.849528,0.850115]; patterns there: 0101(293 cells, f in [0.849528,0.850115])  RESULT CERTIFIED
+float optimum f=0.94586282 Y=0.088634815 pat=01; range f0=0.797981 f1=0.997009
+Y at optimum in [0.088634800,0.088634825] pattern 01
+f>=0.985241 infeasible: births exceed 1 even under full fishing
+crude bound covers f>=0.985241
+cells 1826, of which 1745 excluded by weak duality ; f that can be optimal lies in [0.945699,0.946024]; patterns there: 01(81 cells, f in [0.945699,0.946024])  RESULT CERTIFIED
+float optimum f=0.99232553 Y=0.005481718 pat=01; range f0=0.981248 f1=0.997009
+Y at optimum in [0.005481702,0.005481732] pattern 01
+crude bound covers f>=0.996983
+cells 585, of which 503 excluded by weak duality ; f that can be optimal lies in [0.992284,0.992367]; patterns there: 01(82 cells, f in [0.992284,0.992367])  RESULT CERTIFIED

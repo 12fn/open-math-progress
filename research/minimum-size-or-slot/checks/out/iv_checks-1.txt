@@ -1,0 +1,2 @@
+m=.38 four-piece rule yields 0.05005358612125332 0.05005358612125433
+m=.38: all single sizes at all food levels yield < 0.04995345293801317 <.998* 0.05005358612125332 ; cells 4699 ; no stock below f= 0.9012424397317702

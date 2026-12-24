@@ -1,0 +1,2 @@
+Theorem 4 cases K<M, K=M, K>M: {-1: 12, 0: 27, 1: 32}
+random cases 400 : single fails (exact) 231 ; Theorem 3 applies 117 ; Theorem 5 applies 42
