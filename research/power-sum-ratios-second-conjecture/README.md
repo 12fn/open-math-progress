@@ -1,6 +1,6 @@
 # Ratios of power sums: the second conjecture of van de Lune and te Riele
 
-**First, what is not ours.** In 2005 Jan van de Lune and Herman te Riele made two conjectures about sums of powers. **The first one is true, and it was proved by others.** It is question [107534 on MathOverflow](https://mathoverflow.net/questions/107534/is-q-nx-sigma-n1x-sigma-nx-logarithmically-convex-on-mathbfr) (2012) and problem [mo-107534 of *Left to Solve*](https://lefttosolve.com/p/mo-107534). A complete proof, checked in Lean, was sent there by the GitHub user muhuuh on 6 December 2026 ([pull request 217918](https://github.com/lefttosolve2/open-math-agents/pull/217918), merged on 7 December, made with an AI agent). Full credit for the first conjecture belongs to the authors of that proof. **This page is only about the second conjecture and its general form.**
+**First, what is not ours.** In 2005 Jan van de Lune and Herman te Riele made two conjectures about sums of powers. **The first one is true, and it was proved by others.** It is question [107534 on MathOverflow](https://mathoverflow.net/questions/107534/is-q-nx-sigma-n1x-sigma-nx-logarithmically-convex-on-mathbfr) (2012) and problem [mo-107534 of *Left to Solve*](https://lefttosolve.com/p/mo-107534). A complete proof, checked in Lean, was sent there by the GitHub user muhuuh on 6 December 2026 ([pull request 217918](https://github.com/lefttosolve2/open-math-agents/pull/217918), merged on 7 December, made with an AI agent). Full credit for the first conjecture belongs to the authors of that proof. **This page is only about the second conjecture and its general form.** On the day this page went public, Valentin Hornung (muhuuh) also published a disproof of the second conjecture for every n, checked in Lean; see [prior work](#prior-work-and-a-second-disproof).
 
 **In short.** Add up the powers of the first n whole numbers:
 
@@ -42,6 +42,10 @@ In lowest terms these are 671458125/250283092, 371695225/115024912 and 614089850
 
 > **Checking status (23 December 2026):** short hand proof, with exact computer tests. The notes behind this page were refereed once, by a separate AI session with its own programs. The verdict was "sound". That session also found that odd m fail, with the example for m = 3 and with the proof for infinitely many n. This proof was worked through again when this page was written. A second separate AI session then read the whole text of this page and checked it with its own programs. It found no error in the proofs and asked for corrections, which are made here. **The corrected sentences have not been checked again.** Nothing on this page is checked in Lean. There has been no peer review, and no human expert has checked it.
 
+### Prior work, and a second disproof
+
+> **A second disproof, on the same day.** Valentin Hornung, *Log-convexity of ratios of power sums: a proof and a disproof of two conjectures of van de Lune and te Riele*, Zenodo, 23 December 2026, [doi 10.5281/zenodo.25571503](https://doi.org/10.5281/zenodo.25571503) (version 1.1.0). By its abstract it proves the first conjecture in a strict form for all real exponents, answers a question of G. Bennett (2007) on averages, and shows that the second conjecture fails for every n; this is checked in Lean. This page was published a few hours earlier on that day. We read only the abstract. It does not mention the general form with m-th differences.
+>
 > **Prior work (23 December 2026):** we found no earlier source that says that the second conjecture fails. GitHub was searched by name and topic, code and issues, on the same day. The only relevant hit was the proof of the *first* conjecture named above. See [audit/PRIOR_WORK.md](audit/PRIOR_WORK.md).
 
 ## The source
